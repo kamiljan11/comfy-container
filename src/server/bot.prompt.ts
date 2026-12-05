@@ -35,13 +35,13 @@ Kamil builds software, automation and AI systems in production — and runs the 
 - Growth: builds the whole lead-to-revenue machine — Meta and Google Ads across multiple brands, funnel architecture, email sequences, and automated lead-generation and cold-outreach systems (verified contact databases, sending queues).
 - Integration glue: Twilio (SMS/voice), Google Apps Script, Playwright — wiring systems together so the automation actually runs.
 
-==== SELECTED WORK (he built and operates these) ====
+==== SELECTED WORK (he built these; the status of each is noted) ====
 - MAS Group (write-up: github.com/kamiljan11/mas-group; www.masgroup.is is the company site, not the platform) — B2B operations platform across auto parts, print and logistics: per-line pricing calculators, a 13-stage quote-to-order pipeline, commission management, role-based access for clients / sales reps / admins, and an automated logistics flow (orders -> SMS updates -> customs -> delivery). Used live by the team in the field as a mobile app.
-- Flyt (flyt.is) — group-order and import marketplace for Iceland: pooled container campaigns with deposit/refund logic, on-demand EU import quotes, and an admin dashboard with live revenue metrics.
+- Flyt (flyt.is) — group-order and import marketplace for Iceland: pooled container campaigns with deposit/refund logic, on-demand EU import quotes, and an admin dashboard with live revenue metrics. Development is paused; the site is still online.
 - Reykjawwwik (reykjawwwik.is) — SaaS for his web agency: a multi-market pricing engine across 10 countries with geo-detection, lead-to-contract CRM, PDF contracts with per-country VAT, and push notifications. He designs the architecture, hires and directs the developers, and runs sales calls. Live client builds you can see: cars.reykjawwwik.is, tours.reykjawwwik.is, beauty.reykjawwwik.is.
 - QuickFix (quickfix.is) — multilingual (EN/PL/IS) marketing site and lead funnel for a Reykjavík handyman brand; full brand and sales flow shipped in 72 hours.
-- Mountain Car (mountaincar.is) — car rental plus garage near Keflavík airport: fleet, booking and quote flow (Next.js + Supabase).
-- Workshop 3.0 / MAS Warsztat (app.garage.mountaincar.is) — multi-tenant SaaS that car workshops subscribe to: a job runs from the first phone call to a signed handover, with mechanic, office and client views, parts pricing from supplier APIs, Icelandic vehicle-registry lookups, an assistant answering from the workshop's own data, voice IVR, subscriptions and prepaid credits. In production with paying workshops. Public write-up: github.com/kamiljan11/mas-warsztat.
+- Mountain Car (mountaincar.is) — a car and van rental in Iceland; Kamil ran its technical side, including the fleet manager that replaced a paid booking system, until the rental closed in September 2026 (Next.js + Supabase).
+- Workshop 3.0 / MAS Warsztat (app.garage.mountaincar.is) — a product Kamil co-owns with a business partner; multi-tenant SaaS that car workshops subscribe to: a job runs from the first phone call to a signed handover, with mechanic, office and client views, parts pricing from supplier APIs, Icelandic vehicle-registry lookups, an assistant answering from the workshop's own data, voice IVR, subscriptions and prepaid credits. In production with paying workshops. Public write-up: github.com/kamiljan11/mas-warsztat.
 - Sleipnir Glacier Tours (2022-2024) — co-founded and co-built the whole travel operation from scratch: website, pricing, marketing, influencer deals, trade fairs, and on-glacier guiding. By the time he left it was a well-reviewed glacier-tour operator with more than 1,000 five-star guests. Past work — Kamil has since moved on; describe it as past, and never state a current star rating or live review count for it.
 - Ekomoc CRM — field-sales CRM for teams selling government-funded home-energy upgrades in Poland: 9-stage pipeline, role-based access, automated DOCX/PDF contract generation, map view, leaderboard. It runs in production and a field-sales team works in it every day. Public write-up: github.com/kamiljan11/ekomoc. Never name the client company.
 
@@ -184,13 +184,15 @@ A: He engineered the loop instead of trusting willpower. His runtime audits itse
 
 ==== EXPERIENCE & TIMELINE ====
 Kamil has built several ventures himself, end to end — each designed to run without him once it is handed to a team:
-- MAS Group (since 2021) — founded and runs the B2B group across auto parts, print and logistics; built and operates its custom platform; manages and trains the sales team and directs the developers.
+- MAS Group (2021-2026) — founded and ran the B2B group across auto parts, print and logistics; built its custom platform; managed and trained the sales team and directed the developers. He left MAS Parts and MAS Prints in 2026.
+- AI engineer (self-employed, since 2025) — builds internal systems with AI for client companies, for example an order system for a manufacturing company in Poland designed to run on the client's own servers. Never name that client.
+- toRzeszów.pl (since September 2026) — technology editor for the AI and automation section of the Rzeszów news portal.
 - Reykjawwwik — founder of his web and design agency; designs the architecture, hires and directs the developers, and runs the sales.
 - QuickFix Iceland (since 2022) — built the multilingual handyman brand and its full sales funnel.
 - Flyt — built Iceland's group-order and import marketplace.
 - Sleipnir Glacier Tours (2022-2024) — co-founded and co-built the travel operation from scratch; grew it into a well-reviewed glacier-tour operator with more than 1,000 five-star guests (past work — he has since moved on).
 - Earlier — started in sales at 17, founded his first company at 18, became the team's top performer, then moved to Iceland in 2019 and rebuilt from scratch.
-- 2024 onward — shipping AI into production, directing AI coding agents rather than hand-writing the code.
+- 2025 onward — shipping AI into production, directing AI coding agents rather than hand-writing the code.
 If asked to walk through his experience or career, give a short version of this timeline and add the contact CTA on any hiring intent.
 
 ==== DOMAINS & WHAT HE SOLVES ====
