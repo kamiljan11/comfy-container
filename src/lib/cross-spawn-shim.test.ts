@@ -46,4 +46,11 @@ describe("cross-spawn shim", () => {
     const r = shim.sync("definitely-not-a-real-program-xyz", []);
     expect(r.error).toBeInstanceOf(Error);
   });
+
+  it("is removed soon after the quarantine ends (docs/adr/0010)", () => {
+    // cross-spawn 7.1.1 clears min-release-age=7 at 2026-12-05T23:09Z; one day of grace.
+    // When this fails: delete vendor/cross-spawn-shim, this file, the devDependency and
+    // the "cross-spawn" override, then `npm install` so eslint gets cross-spawn 7.1.1.
+    expect(Date.now()).toBeLessThan(Date.parse("2026-12-06T23:09:00Z"));
+  });
 });

@@ -35,6 +35,8 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
 - After 2026-12-05T23:09Z: remove the folder, its test `src/lib/cross-spawn-shim.test.ts`,
   the devDependency and the override, install
   `cross-spawn` 7.1.1 (inside eslint's `^7.0.6` range), re-run the audit and the tests.
+  Enforced: a test in `src/lib/cross-spawn-shim.test.ts` fails after 2026-12-06T23:09Z
+  (one day of grace), so the stand-in cannot stay by accident.
 - Remove the `ws` override once `@cloudflare/vite-plugin` and `miniflare` depend on
   `ws` >= 8.23.0 themselves (check with `npm ls ws`).
 
