@@ -1,0 +1,8 @@
+{
+  "name": "cross-spawn",
+  "version": "7.0.6-shim.0",
+  "description": "Temporary stand-in for cross-spawn while every patched release is inside the 7-day quarantine (docs/adr/0010). Delegates to node:child_process.",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js"
+}

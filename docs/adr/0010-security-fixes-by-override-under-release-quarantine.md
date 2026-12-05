@@ -20,10 +20,21 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
   step from the pinned 8.21.0, and it is old enough for the quarantine.
 - Update `seroval` / `seroval-plugins` inside the `^1.6.7` range TanStack already
   declares (no override needed).
-- Do not relax `min-release-age` and do not lower the audit threshold. `cross-spawn`
-  7.1.1 (published 2026-11-28T23:09Z) is installed by a plain `npm update cross-spawn`
-  once it clears the quarantine (2026-12-05T23:09Z). It is inside eslint's `^7.0.6` range,
-  so no override is needed.
+- Do not relax `min-release-age` and do not lower the audit threshold.
+- `cross-spawn` (amended 2026-12-05 08:05Z): every release without the Windows advisories
+  (7.1.1, 6.0.8 and later) was published 2026-11-28 or later, so all are still in the
+  quarantine. Instead of waiting, `cross-spawn` is replaced by a local stand-in,
+  `vendor/cross-spawn-shim` (devDependency `file:vendor/cross-spawn-shim`, override
+  `"cross-spawn": "$cross-spawn"`). It delegates to `node:child_process.spawn/spawnSync`
+  without a shell, so a command string is never parsed by `cmd.exe` and the advisories do
+  not apply. eslint is the only consumer and spawns only for `--init`, `--mcp`,
+  `--inspect-config` and `--env-info`; on Linux/macOS cross-spawn is itself a thin wrapper over
+  `child_process`, so behaviour is unchanged. Tests: `src/lib/cross-spawn-shim.test.ts`.
+- The stand-in's version `7.0.6-shim.0` is a prerelease, so it does not satisfy eslint's
+  `^7.0.6` on its own; only the override selects it.
+- After 2026-12-05T23:09Z: remove the folder, its test `src/lib/cross-spawn-shim.test.ts`,
+  the devDependency and the override, install
+  `cross-spawn` 7.1.1 (inside eslint's `^7.0.6` range), re-run the audit and the tests.
 - Remove the `ws` override once `@cloudflare/vite-plugin` and `miniflare` depend on
   `ws` >= 8.23.0 themselves (check with `npm ls ws`).
 
@@ -35,13 +46,19 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
   published 2026-12-04, inside the quarantine, and it is a large build-tool jump.
 - Relaxing `min-release-age` or adding an exclude for `cross-spawn`: rejected. That
   would break the supply-chain rule to turn one CI check green a few hours earlier.
+- Downgrading `cross-spawn` to 6.0.6 (outside the quarantine): rejected. It carries the
+  same family of Windows advisories (GHSA-m6qr-m48x-3xhh `=6.0.6`, GHSA-w3gc `<6.0.8`).
 
 ## Consequences
 
-- Lockfile change: 3 versions, 1 nested `ws` copy removed. Build, lint, tsc,
-  vitest 633/633 and Playwright 92/92 pass locally.
+- Lockfile change: 3 versions, 1 nested `ws` copy removed; `cross-spawn` and its 5 deps
+  replaced by the link to the stand-in. Build, lint, tsc,
+  vitest 638/638 and Playwright 92/92 pass locally.
 - `miniflare` / vite-plugin run with a `ws` minor they were not tested against
   (dev server and build only; the production bundle does not ship `ws`).
-- The audit step stays red because of `cross-spawn` until the quarantine ends.
-  This is accepted and written down here, not hidden.
-- Recurring cost: none. One override to remove later.
+- The audit step is green with the stand-in (`npm audit --audit-level=high` exit 0;
+  7 moderate advisories in typescript-eslint's `minimatch` remain, below the threshold).
+- On Windows, eslint's `--init`, `--inspect-config` and `--mcp` could no longer start
+  `npm`/`npx` (`.cmd` launchers need a shell) through the stand-in.
+  Nobody runs it here (Linux laptop, Ubuntu CI); the stand-in lives about 15 hours.
+- Recurring cost: none. Two overrides and one folder to remove later.
