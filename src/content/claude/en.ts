@@ -19,9 +19,9 @@ export const en: Content = {
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
     { n: "202", label: "past failures turned into checks" },
-    { n: "15", label: "hooks on 8 kinds of event" },
+    { n: "16", label: "hooks on 8 kinds of event" },
     { n: "9", label: "specialist AI reviewers" },
-    { n: "81", label: "tools that use no AI tokens" },
+    { n: "82", label: "tools that use no AI tokens" },
     { n: "757", label: "checks in the gate test battery" },
     { n: "17", label: "public versions in 67 days" },
     { n: "32 / 58", label: "repos under strict branch protection" },
@@ -664,7 +664,7 @@ export const en: Content = {
         },
         {
           label: "What the public export contains (December 5):",
-          body: "15 hooks, 3 git gates, 81 zero-token tools with 74 test suites, 9 reviewer departments, the doctrine with 202 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 19 skills, an uninstaller, and docs with the diagrams from this page: 568 files.",
+          body: "16 hooks, 3 git gates, 82 zero-token tools with 76 test suites, 9 reviewer departments, the doctrine with 202 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 19 skills, an uninstaller, and docs with the diagrams from this page: 573 files.",
         },
         {
           label: "Language:",
@@ -1247,7 +1247,7 @@ export const en: Content = {
         },
       ],
       rollback: "an uninstaller comes in the same repository",
-      caption: "The public export of December 5: 568 files, cleaned of private data.",
+      caption: "The public export of December 5: 573 files, cleaned of private data.",
     },
   },
   explain: explainEn,

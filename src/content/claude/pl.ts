@@ -19,9 +19,9 @@ export const pl: Content = {
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
     { n: "202", label: "awarie zamienione w kontrole" },
-    { n: "15", label: "hooków na 8 rodzajach zdarzeń" },
+    { n: "16", label: "hooków na 8 rodzajach zdarzeń" },
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
-    { n: "81", label: "narzędzi bez tokenów AI" },
+    { n: "82", label: "narzędzia bez tokenów AI" },
     { n: "757", label: "sprawdzeń w testach bramek" },
     { n: "17", label: "wersji publicznych w 67 dni" },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
@@ -660,7 +660,7 @@ export const pl: Content = {
         },
         {
           label: "Co zawiera publiczny eksport (5 grudnia):",
-          body: "15 hooków, 3 bramki gita, 81 narzędzi bez tokenów z 74 zestawami testów, 9 działów recenzentów, doktrynę z 202 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 568 plików.",
+          body: "16 hooków, 3 bramki gita, 82 narzędzia bez tokenów z 76 zestawami testów, 9 działów recenzentów, doktrynę z 202 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 573 pliki.",
         },
         {
           label: "Język:",
@@ -1257,7 +1257,7 @@ export const pl: Content = {
         },
       ],
       rollback: "deinstalator jest w tym samym repozytorium",
-      caption: "Publiczny eksport z 5 grudnia: 568 plików oczyszczonych z prywatnych danych.",
+      caption: "Publiczny eksport z 5 grudnia: 573 pliki oczyszczonych z prywatnych danych.",
     },
   },
   explain: explainPl,

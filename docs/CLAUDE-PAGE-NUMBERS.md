@@ -4,9 +4,9 @@ Kazda liczba na kamiljan.com/claude (pliki `src/content/claude/en.ts` i `pl.ts`)
 Objasnienia elementow rysunkow (`explain.en.ts` / `explain.pl.ts`) nie wprowadzaja wlasnych liczb: kazda liczba z nich
 musi juz stac w artykule w tym samym jezyku (pilnuje `src/components/claude/Explain.test.ts`). To samo dla ostatniej
 czesci (`tell.en.ts` / `tell.pl.ts`: wersje skrocone i pytania; pilnuje `src/content/claude/content.test.ts`). Test widzi tylko liczby zapisane cyframi; slowne ("piec minut", "osiem do dziesieciu") sprawdzasz recznie. Przeliczasz artykul -> sprawdz tez je.
-Rysunki `ideas`, `guards` i `install` tez nie maja wlasnych liczb (79 %, 202, 75.8 %, Node 20+, 568 plikow pochodza z
+Rysunki `ideas`, `guards` i `install` tez nie maja wlasnych liczb (79 %, 202, 75.8 %, Node 20+, 573 pliki pochodza z
 sekcji obok; pilnuje `content.test.ts`).
-Stan: 5 grudnia 2026, PG 1.10.0 + eksport z 5 grudnia (prywatne PG: main `16eacdd`; poprzednio 4 listopada, PG 1.9.0). Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
+Stan: 5 grudnia 2026, PG 1.10.0 + eksport z 5 grudnia (prywatne PG: main `7c0c58e`; poprzednio 4 listopada, PG 1.9.0). Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
 `src/content/claude/content.test.ts`. Wersja PG stoi tez poza plikami tresci: opis strony w `src/routes/claude.tsx`
 (meta `description`, wyniki wyszukiwania i podglady linkow); ten sam test pilnuje, ze ma te sama wersje co `versionLine`.
 Data konca paska wersji stoi slownie w objasnieniu paska (`explain.*.ts`, klucz `strip`; ostatnie wydanie, 17 listopada).
@@ -20,17 +20,17 @@ tu jest tylko, co liczy dana komenda, bez prywatnych sciezek.
 
 ## Publiczne repo (kazdy moze przeliczyc)
 
-Checkout `kamiljan11/coding-higher-mind` po scaleniu eksportu z 5 grudnia (PR kamiljan11/coding-higher-mind#41, galaz `sync/pg-a308b6b`; przed scaleniem ten sam wynik daje
-`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `16eacdd`). Poprzedni stan: commit `7c26d75` (PG 1.9.0).
+Checkout `kamiljan11/coding-higher-mind` po scaleniu eksportu z 5 grudnia (PR kamiljan11/coding-higher-mind#41 i #42, ten drugi scalony jako `b3201db`; ten sam wynik daje
+`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `7c0c58e`). Poprzedni stan: commit `7c26d75` (PG 1.9.0).
 
 | liczba na stronie                                                   | komenda                                                                                                                                                                                                     | wynik 5.12              |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 15 hookow na 8 zdarzeniach                                          | `python3 -c "import json;h=json.load(open('settings.pg-hooks.json'))['hooks'];print(len(h), len({c['command'].split('/')[-1].split()[0].strip('\"') for e in h.values() for m in e for c in m['hooks']}))"` | `8 15` (4.11: `8 14`)   |
+| 16 hookow na 8 zdarzeniach                                          | `python3 -c "import json;h=json.load(open('settings.pg-hooks.json'))['hooks'];print(len(h), len({c['command'].split('/')[-1].split()[0].strip('\"') for e in h.values() for m in e for c in m['hooks']}))"` | `8 16` (4.11: `8 14`)   |
 | 202 blizny                                                          | `grep -cE '^\| [A-Z][A-Z0-9-]+ \|' pg/cases.md`                                                                                                                                                             | 202 (4.11: 185)         |
-| 81 narzedzi, 74 zestawy testow                                      | `ls bin \| grep -v '^test_' \| grep -vc '^lib$'` ; `ls bin \| grep -c '^test_'`                                                                                                                             | 81 ; 74 (4.11: 61 ; 46) |
+| 82 narzedzia, 76 zestawow testow                                    | `ls bin \| grep -v '^test_' \| grep -vc '^lib$'` ; `ls bin \| grep -c '^test_'`                                                                                                                             | 82 ; 76 (4.11: 61 ; 46) |
 | 9 recenzentow (7 dzialow + weryfikator + adwokat diabla `catfish`)  | `ls agents \| grep -vc landscape-reader` (`landscape-reader` to czytnik obcych repo, nie recenzent)                                                                                                         | 9                       |
 | 19 skilli w eksporcie                                               | `python3 -c "import json;print(len(json.load(open('skills.json'))['skills']))"`                                                                                                                             | 19                      |
-| 568 plikow                                                          | `git ls-tree -r --name-only HEAD \| wc -l`                                                                                                                                                                  | 568 (4.11: 464)         |
+| 573 pliki                                                           | `git ls-tree -r --name-only HEAD \| wc -l`                                                                                                                                                                  | 573 (4.11: 464)         |
 | 17 wersji w 67 dni (z dniem wydania 1.0.0)                          | `grep -E '^## \[?[0-9]' CHANGELOG.md` (1.0.0 = 2026-09-12 ... 1.10.0 = 2026-11-17)                                                                                                                          | 17 (4.11: 16)           |
 | rundy recenzji 1.7.0 (1+11, 1+13, 0+11, 0+8, 0+9, 0+8, koncowe 1+2) | `pg/adr/0004-bramki-wdrozenia-bake-watch-rollback.md`, akapity "Aktualizacja v2" ... "v7-v8" (koncowe = r7 1 blocker + 1 major, r8 1 major)                                                                 | jak obok                |
 | progi 1.8.0 (400 -> 1500 linii, 6x w 3 plikach, ...)                | wpis `[1.8.0]` w `CHANGELOG.md`                                                                                                                                                                             | jak w tabeli kalibracji |

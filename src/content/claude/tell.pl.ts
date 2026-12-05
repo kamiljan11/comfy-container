@@ -95,7 +95,7 @@ export const tellSectionsPl: Section[] = [
       },
       {
         label: "Czym jest.",
-        body: "PG, skrót od Prompt-Guard, zaczęło się od reguł dopisywanych do każdego polecenia i urosło w cały system jakości. Nazwa Higher Mind pochodzi z mojego drugiego projektu, przewodnika po praktycznej duchowości: reguła, którą zamierzasz stosować, jest przekonaniem, a kontrola, która uruchamia się sama, jest praktyką. Ma 15 hooków, małych programów odpalanych w stałych momentach, bramki gita przy commicie i pushu, 9 recenzentów AI ze specjalnościami, 81 narzędzi bez tokenów AI i katalog 202 blizn. To publiczne repozytorium, które zainstalujesz w pięć minut.",
+        body: "PG, skrót od Prompt-Guard, zaczęło się od reguł dopisywanych do każdego polecenia i urosło w cały system jakości. Nazwa Higher Mind pochodzi z mojego drugiego projektu, przewodnika po praktycznej duchowości: reguła, którą zamierzasz stosować, jest przekonaniem, a kontrola, która uruchamia się sama, jest praktyką. Ma 16 hooków, małych programów odpalanych w stałych momentach, bramki gita przy commicie i pushu, 9 recenzentów AI ze specjalnościami, 82 narzędzia bez tokenów AI i katalog 202 blizn. To publiczne repozytorium, które zainstalujesz w pięć minut.",
       },
       {
         label: "Jedna zmiana od początku do końca.",

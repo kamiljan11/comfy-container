@@ -95,7 +95,7 @@ export const tellSectionsEn: Section[] = [
       },
       {
         label: "What it is.",
-        body: "PG, short for Prompt-Guard, began as rules added to every prompt and grew into the whole quality system. The name Higher Mind comes from my other project, a guidebook on practical spirituality: a rule you intend to follow is a belief, a check that runs on its own is a practice. It has 15 hooks, small programs that fire at fixed moments, git gates at commit and push, 9 specialist AI reviewers, 81 tools that use no AI tokens and a catalogue of 202 scars. It is a public repository you can install in five minutes.",
+        body: "PG, short for Prompt-Guard, began as rules added to every prompt and grew into the whole quality system. The name Higher Mind comes from my other project, a guidebook on practical spirituality: a rule you intend to follow is a belief, a check that runs on its own is a practice. It has 16 hooks, small programs that fire at fixed moments, git gates at commit and push, 9 specialist AI reviewers, 82 tools that use no AI tokens and a catalogue of 202 scars. It is a public repository you can install in five minutes.",
       },
       {
         label: "One change, start to finish.",

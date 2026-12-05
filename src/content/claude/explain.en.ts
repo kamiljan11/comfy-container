@@ -633,7 +633,7 @@ export const explainEn: Explains = {
     {
       id: "back",
       term: "Uninstaller",
-      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public export of December 5 has 568 files, cleaned of private data.",
+      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public export of December 5 has 573 files, cleaned of private data.",
     },
   ],
 };
