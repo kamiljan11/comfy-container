@@ -28,7 +28,7 @@ export const explainPl: Explains = {
     {
       id: "vault",
       term: "Sejf na hasła",
-      body: "193 haseł i kluczy API (kodów, którymi programy się ze sobą dogadują) leży w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. W czacie klucz nie pojawia się nigdy.",
+      body: "193 hasła i klucze API (kody, którymi programy się ze sobą dogadują) leżą w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. W czacie klucz nie pojawia się nigdy.",
     },
     {
       id: "memory",
@@ -75,7 +75,7 @@ export const explainPl: Explains = {
     {
       id: "branch-4",
       term: "Spisane zasady",
-      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 202 „blizn”, czyli prawdziwych porażek z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
+      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 202 „blizny”, czyli prawdziwe porażki z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
     },
     {
       id: "branch-5",
@@ -206,7 +206,7 @@ export const explainPl: Explains = {
     {
       id: "step-2",
       term: "Zapisanie blizny",
-      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Blizn jest 202. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
+      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Jest ich 202. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
     },
     {
       id: "step-3",
@@ -228,7 +228,7 @@ export const explainPl: Explains = {
     {
       id: "vault",
       term: "Własny sejf na hasła",
-      body: "193 haseł i kluczy leży na moim własnym serwerze, nie w cudzej chmurze. AI nie może ich przeglądać.",
+      body: "193 hasła i klucze leżą na moim własnym serwerze, nie w cudzej chmurze. AI nie może ich przeglądać.",
     },
     {
       id: "bridge",

@@ -6,7 +6,7 @@ musi juz stac w artykule w tym samym jezyku (pilnuje `src/components/claude/Expl
 czesci (`tell.en.ts` / `tell.pl.ts`: wersje skrocone i pytania; pilnuje `src/content/claude/content.test.ts`). Test widzi tylko liczby zapisane cyframi; slowne ("piec minut", "osiem do dziesieciu") sprawdzasz recznie. Przeliczasz artykul -> sprawdz tez je.
 Rysunki `ideas`, `guards` i `install` tez nie maja wlasnych liczb (79 %, 202, 75.8 %, Node 20+, 567 plikow pochodza z
 sekcji obok; pilnuje `content.test.ts`).
-Stan: 5 grudnia 2026, PG 1.10.0 + eksport z 5 grudnia (prywatne PG: main `f9ab1b6`; poprzednio 4 listopada, PG 1.9.0). Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
+Stan: 5 grudnia 2026, PG 1.10.0 + eksport z 5 grudnia (prywatne PG: main `a308b6b`; poprzednio 4 listopada, PG 1.9.0). Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
 `src/content/claude/content.test.ts`. Wersja PG stoi tez poza plikami tresci: opis strony w `src/routes/claude.tsx`
 (meta `description`, wyniki wyszukiwania i podglady linkow); ten sam test pilnuje, ze ma te sama wersje co `versionLine`.
 Data konca paska wersji stoi slownie w objasnieniu paska (`explain.*.ts`, klucz `strip`; ostatnie wydanie, 17 listopada).
@@ -20,8 +20,8 @@ tu jest tylko, co liczy dana komenda, bez prywatnych sciezek.
 
 ## Publiczne repo (kazdy moze przeliczyc)
 
-Checkout `kamiljan11/coding-higher-mind` po scaleniu eksportu z 5 grudnia (galaz `sync/pg-f9ab1b6`; przed scaleniem ten sam wynik daje
-`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `f9ab1b6`). Poprzedni stan: commit `7c26d75` (PG 1.9.0).
+Checkout `kamiljan11/coding-higher-mind` po scaleniu eksportu z 5 grudnia (PR kamiljan11/coding-higher-mind#41, galaz `sync/pg-a308b6b`; przed scaleniem ten sam wynik daje
+`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `a308b6b`). Poprzedni stan: commit `7c26d75` (PG 1.9.0).
 
 | liczba na stronie                                                   | komenda                                                                                                                                                                                                     | wynik 5.12              |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |

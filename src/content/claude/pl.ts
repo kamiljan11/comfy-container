@@ -18,14 +18,14 @@ export const pl: Content = {
     "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, nigdy ich nie widząc. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Dwie rzeczy nie działają: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich ustawień po przeprowadzce na nowy komputer. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
-    { n: "202", label: "awarii zamienionych w kontrole" },
+    { n: "202", label: "awarie zamienione w kontrole" },
     { n: "15", label: "hooków na 8 rodzajach zdarzeń" },
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
     { n: "81", label: "narzędzi bez tokenów AI" },
     { n: "757", label: "sprawdzeń w testach bramek" },
     { n: "17", label: "wersji publicznych w 67 dni" },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
-    { n: "193", label: "kluczy i haseł, których AI nie widzi" },
+    { n: "193", label: "klucze i hasła, których AI nie widzi" },
   ],
   statsNote:
     "Policzone 5 grudnia 2026: hooki, narzędzia, recenzenci i blizny w publicznym eksporcie; testy, ochrona gałęzi i sekrety na moim komputerze i na GitHubie.",
@@ -97,7 +97,7 @@ export const pl: Content = {
         },
         {
           label: "Każda awaria staje się kontrolą (blizna → bramka):",
-          body: "202 prawdziwych awarii z moich projektów jest skatalogowanych, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje incydent albo źródło, z którego powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
+          body: "202 prawdziwe awarie z moich projektów są skatalogowane, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje incydent albo źródło, z którego powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
         },
         {
           label: "Dowód, nie deklaracja:",
@@ -140,7 +140,7 @@ export const pl: Content = {
         },
         {
           label: "W CI i przy scalaniu:",
-          body: "te same kontrole idą jeszcze raz, do tego skaner sekretów (gitleaks) i testy mutacyjne na zmienionych plikach: narzędzie celowo podsadza drobne błędy, a test, który nie łapie żadnego, jest teatrem. 31 z moich 50 repozytoriów ma ścisłą ochronę gałęzi wygenerowaną z nazw zadań CI. Pull request scala się tylko wtedy, gdy jego kontrole przeszły na aktualnym wyniku scalenia: raz zielone kontrole na nieaktualnej bazie zepsuły główną gałąź.",
+          body: "te same kontrole idą jeszcze raz, do tego skaner sekretów (gitleaks) i testy mutacyjne na zmienionych plikach: narzędzie celowo podsadza drobne błędy, a test, który nie łapie żadnego, jest teatrem. 32 z moich 58 repozytoriów ma ścisłą ochronę gałęzi wygenerowaną z nazw zadań CI. Pull request scala się tylko wtedy, gdy jego kontrole przeszły na aktualnym wyniku scalenia: raz zielone kontrole na nieaktualnej bazie zepsuły główną gałąź.",
         },
       ],
     },
@@ -313,7 +313,7 @@ export const pl: Content = {
         },
         {
           label: "Skąd macierz:",
-          body: "audyt z 6 października policzył 437 nazwanych opcji z kursu projektowania systemów: PG umiał wybrać spośród 46% z nich, kolejne 26% znał tylko z nazwy, a 28% nie znał wcale. Nic też nie zmuszało architekta do przejścia przez wszystkie obszary. Tego samego dnia na aplikacji klienta rada wypełniła wszystkie 37 wierszy i wypisała około 60 luk z dowodami; przynajmniej jedna okazała się fałszywym alarmem, więc luki dalej przegląda człowiek.",
+          body: "audyt z 6 października policzył 437 nazwanych opcji z kursu projektowania systemów: PG umiał wybrać spośród 46% z nich, kolejne 26% znał tylko z nazwy, a 28% nie znał wcale. Nic też nie zmuszało architekta do przejścia przez wszystkie obszary. Tego samego dnia na aplikacji klienta rada wypełniła wszystkie 37 wierszy (31 z decyzją, 5 nie dotyczy, 1 czeka na mierzalny sygnał) i wypisała około 60 luk z dowodami; przynajmniej jedna okazała się fałszywym alarmem, więc luki dalej przegląda człowiek.",
         },
         {
           label: "Kod pilnuje uczciwości:",
@@ -399,7 +399,7 @@ export const pl: Content = {
         },
         {
           label: "Rutyny patrzą tylko na żywą pracę:",
-          body: "skrypt czyta historię GitHuba i zostawia repozytoria z prawdziwą pracą w ostatnich 30 dniach, pomijając dni, w których PG przeczesywał całą flotę, tę samą zmianę rozesłaną wszędzie i boty od zależności. Na 4 listopada to 13 z 50.",
+          body: "skrypt czyta historię GitHuba i zostawia repozytoria z prawdziwą pracą w ostatnich 30 dniach, pomijając dni, w których PG przeczesywał całą flotę, tę samą zmianę rozesłaną wszędzie i boty od zależności. Na 5 grudnia to 15 z 58.",
         },
         {
           label: "Czystsze liczby:",
@@ -471,7 +471,7 @@ export const pl: Content = {
       items: [
         {
           label: "Sejf na moim własnym sprzęcie:",
-          body: "193 kluczy API, tokenów i loginów leży w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
+          body: "193 klucze API, tokeny i loginy leżą w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
         },
       ],
     },
@@ -692,7 +692,7 @@ export const pl: Content = {
       coworkSub2: "outreach · design · operacje",
       shared: "te same reguły · ta sama pamięć",
       vault: "SEJF",
-      vaultSub: "193 sekretów",
+      vaultSub: "193 sekrety",
       vaultNote1: "klucze trafiają do procesu,",
       vaultNote2: "nigdy do czatu",
       memory: "PAMIĘĆ",
@@ -737,7 +737,7 @@ export const pl: Content = {
         },
         {
           title: "Doktryna",
-          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "202 blizn"],
+          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "202 blizny"],
         },
         {
           title: "Szablon repo",
@@ -1084,7 +1084,7 @@ export const pl: Content = {
     },
     vault: {
       vault: "SEJF",
-      vaultSub: "193 sekretów · self-hosted",
+      vaultSub: "193 sekrety · self-hosted",
       bridge: "POŚREDNIK",
       bridgeSub: "przekazuje do procesu",
       target: "PROCES DOCELOWY",
@@ -1124,7 +1124,6 @@ export const pl: Content = {
         { day: 0, label: "12 wrz" },
         { day: 19, label: "1 paź" },
         { day: 32, label: "14 paź" },
-        { day: 53, label: "4 lis" },
         { day: 66, label: "17 lis" },
       ],
       points: [
@@ -1194,7 +1193,7 @@ export const pl: Content = {
           idea: "Każda awaria staje się kontrolą",
           before: "pomyłka, a potem obietnica, że będziemy ostrożniejsi",
           after: "blizna zapisana z przyczyną, a potem nowa bramka albo punkt listy kontrolnej",
-          why: "202 prawdziwych awarii jest skatalogowanych jako blizny, a każdy punkt listy kontrolnej wskazuje incydent albo źródło",
+          why: "202 prawdziwe awarie są skatalogowane jako blizny, a każdy punkt listy kontrolnej wskazuje incydent albo źródło",
         },
         {
           idea: "Dowód, nie deklaracja",

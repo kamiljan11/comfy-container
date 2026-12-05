@@ -78,7 +78,7 @@ export const tellSectionsPl: Section[] = [
     title: "W 3 minuty",
     paragraphs: [
       "Najpierw problem. Agenci AI piszą kod szybko, ale zawyżają sukces: w jednym badaniu 75,8% ich porażek zostało zgłoszonych jako sukces. Kiedy zrobiłem audyt własnych projektów, każda reguła zapisana tylko tekstem była łamana na dużą skalę: 6 z 7 repozytoriów nie miało zapisów decyzji architektonicznych, dziennik zmian był 105 commitów w tyle, a 79% commitów szło prosto na gałąź główną.",
-      "Przestałem więc pisać reguły i zamieniłem je w mechanizmy. Całość niosą trzy idee. Kontrole zamiast spisanych reguł: wszystko, co ważne, uruchamia się samo, gdy coś się dzieje; taką kontrolę nazywam bramką. Każda wpadka staje się kontrolą: 202 prawdziwych wpadek jest zapisanych jako blizny, czyli wpadki spisane razem z przyczyną, a każda bramka wskazuje tę, z której się wzięła. Dowód zamiast deklaracji: „gotowe” znaczy, że komenda się wykonała i jej wynik sprawdzono, a każdy raport kończy się słowem VERIFIED, UNVERIFIED albo FAILED.",
+      "Przestałem więc pisać reguły i zamieniłem je w mechanizmy. Całość niosą trzy idee. Kontrole zamiast spisanych reguł: wszystko, co ważne, uruchamia się samo, gdy coś się dzieje; taką kontrolę nazywam bramką. Każda wpadka staje się kontrolą: 202 prawdziwe wpadki są zapisane jako blizny, czyli wpadki spisane razem z przyczyną, a każda bramka wskazuje tę, z której się wzięła. Dowód zamiast deklaracji: „gotowe” znaczy, że komenda się wykonała i jej wynik sprawdzono, a każdy raport kończy się słowem VERIFIED, UNVERIFIED albo FAILED.",
       "W praktyce każda zmiana dostaje poziom ryzyka liczony z tego, co naprawdę się zmieniło, nigdy z tego, jak brzmiała prośba. Dokumentacja jest nisko, płatności i logowanie wysoko, a im wyższy poziom, tym więcej sprawdzania. Ryzykowną zmianę czyta kilku recenzentów AI, niezależnie, każdy pod swoim kątem: kod, bezpieczeństwo, dane, utrzymanie. Ich uwagi łączy skrypt, nie model, a osobny weryfikator próbuje je obalić. Zmiana wchodzi do głównego kodu beze mnie tylko z dowodem recenzji, a logowanie, płatności, zmiany struktury bazy danych i zależności dalej czekają na moją frazę.",
       "I uczciwie: system jest sprawdzony w skali jednego właściciela i kilkudziesięciu repozytoriów, nie dużej firmy. Recenzenci kosztują tokeny, przy najbardziej ryzykownych zmianach osiem do dziesięciu razy tyle co jedna recenzja, więc darmowe kontrole skryptów idą pierwsze. Potok wydań nie miał jeszcze próby na żywym projekcie, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich konfiguracji.",
     ],
@@ -142,7 +142,7 @@ export const tellSectionsPl: Section[] = [
       },
       {
         label: "Gdzie są hasła i klucze?",
-        body: "W sejfie na moim własnym sprzęcie: 193 kluczy, tokenów i loginów. Pośrednik podaje wartość prosto do procesu, który jej potrzebuje, więc nigdy nie pojawia się na czacie, w kodzie ani w logach. Sekret wpisany w komendę jest blokowany, a automatyczne skany trzymają sekrety z dala od kodu.",
+        body: "W sejfie na moim własnym sprzęcie: 193 klucze, tokeny i loginy. Pośrednik podaje wartość prosto do procesu, który jej potrzebuje, więc nigdy nie pojawia się na czacie, w kodzie ani w logach. Sekret wpisany w komendę jest blokowany, a automatyczne skany trzymają sekrety z dala od kodu.",
       },
       {
         label: "Czy ktoś inny przejmie mój projekt?",

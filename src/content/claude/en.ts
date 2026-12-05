@@ -144,7 +144,7 @@ export const en: Content = {
         },
         {
           label: "In CI and at merge:",
-          body: "the same checks run again, plus a secret scanner (gitleaks) and mutation testing on the changed files: the tool plants small bugs on purpose, and a test that catches none of them is theatre. 31 of my 50 repositories have strict branch protection generated from the names of their CI jobs. A pull request merges only if its checks ran on the current merge result: once, green checks on an outdated base broke main.",
+          body: "the same checks run again, plus a secret scanner (gitleaks) and mutation testing on the changed files: the tool plants small bugs on purpose, and a test that catches none of them is theatre. 32 of my 58 repositories have strict branch protection generated from the names of their CI jobs. A pull request merges only if its checks ran on the current merge result: once, green checks on an outdated base broke main.",
         },
       ],
     },
@@ -317,7 +317,7 @@ export const en: Content = {
         },
         {
           label: "Why the matrix exists:",
-          body: "the October 6 audit counted 437 named options in a system-design course: PG could choose between 46 % of them, knew another 26 % only by name and missed 28 %. Nothing made the architect walk through every area. On a client app the same day the council filled all 37 rows and listed about 60 gaps with evidence; at least one was a false alarm, so a person still reviews them.",
+          body: "the October 6 audit counted 437 named options in a system-design course: PG could choose between 46 % of them, knew another 26 % only by name and missed 28 %. Nothing made the architect walk through every area. On a client app the same day the council filled all 37 rows (31 decided, 5 not applicable, 1 waiting for a measurable signal) and listed about 60 gaps with evidence; at least one was a false alarm, so a person still reviews them.",
         },
         {
           label: "Kept honest by the code:",
@@ -1124,7 +1124,6 @@ export const en: Content = {
         { day: 0, label: "Sep 12" },
         { day: 19, label: "Oct 1" },
         { day: 32, label: "Oct 14" },
-        { day: 53, label: "Nov 4" },
         { day: 66, label: "Nov 17" },
       ],
       points: [
