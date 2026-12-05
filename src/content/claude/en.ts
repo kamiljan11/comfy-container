@@ -664,7 +664,7 @@ export const en: Content = {
         },
         {
           label: "What the public export contains (December 5):",
-          body: "15 hooks, 3 git gates, 81 zero-token tools with 74 test suites, 9 reviewer departments, the doctrine with 202 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 19 skills, an uninstaller, and docs with the diagrams from this page: 567 files.",
+          body: "15 hooks, 3 git gates, 81 zero-token tools with 74 test suites, 9 reviewer departments, the doctrine with 202 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 19 skills, an uninstaller, and docs with the diagrams from this page: 568 files.",
         },
         {
           label: "Language:",
@@ -1247,7 +1247,7 @@ export const en: Content = {
         },
       ],
       rollback: "an uninstaller comes in the same repository",
-      caption: "The public export of December 5: 567 files, cleaned of private data.",
+      caption: "The public export of December 5: 568 files, cleaned of private data.",
     },
   },
   explain: explainEn,

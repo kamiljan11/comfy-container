@@ -633,7 +633,7 @@ export const explainPl: Explains = {
     {
       id: "back",
       term: "Deinstalator",
-      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczny eksport z 5 grudnia ma 567 plików, oczyszczonych z prywatnych danych.",
+      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczny eksport z 5 grudnia ma 568 plików, oczyszczonych z prywatnych danych.",
     },
   ],
 };

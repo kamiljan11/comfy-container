@@ -660,7 +660,7 @@ export const pl: Content = {
         },
         {
           label: "Co zawiera publiczny eksport (5 grudnia):",
-          body: "15 hooków, 3 bramki gita, 81 narzędzi bez tokenów z 74 zestawami testów, 9 działów recenzentów, doktrynę z 202 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 567 plików.",
+          body: "15 hooków, 3 bramki gita, 81 narzędzi bez tokenów z 74 zestawami testów, 9 działów recenzentów, doktrynę z 202 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 568 plików.",
         },
         {
           label: "Język:",
@@ -1257,7 +1257,7 @@ export const pl: Content = {
         },
       ],
       rollback: "deinstalator jest w tym samym repozytorium",
-      caption: "Publiczny eksport z 5 grudnia: 567 plików oczyszczonych z prywatnych danych.",
+      caption: "Publiczny eksport z 5 grudnia: 568 plików oczyszczonych z prywatnych danych.",
     },
   },
   explain: explainPl,
