@@ -1473,10 +1473,211 @@ export const FEATURED: CaseStudy[] = [
       "One-command repo bootstrap (fleet templates)",
     ],
   },
+  {
+    slug: "worktime-human-and-agent-hours",
+    title: "Billing by the hour when half the work is done by agents",
+    resultsPreview:
+      "A tool that counts the hours of people and of their AI agents per client project, from data each machine already has: Claude Code transcripts and git history. Finished days freeze into a hash-chained ledger, only daily totals leave the machine, and a minute that can't be tied to a client with a stated reason is never billed silently. Python standard library only, 611 tests on Linux and Windows.",
+    problem:
+      "When a client pays by the hour, the fair question is: what happened in those hours? With AI agents, part of the work runs while I'm doing something else, and one Claude Code session can move from one client's code to another's halfway through. A timer I start and stop by hand misses the agent time and catches my coffee breaks. Rebuilding the week from memory on Friday is worse: it produces exactly the number a client trusts least.\n\nI wanted hours that can explain themselves: every billed minute tied to a project, with the reason it was tied there.",
+    context:
+      "Two people bill client work together: me on Linux and my business partner on Windows. Both of us work with Claude Code agents. The transcripts those agents leave behind hold prompts, file paths and client data, so they must never leave the machine they were written on. One maintainer, no budget for new servers, and the setup on my partner's side has to be one command and a desktop shortcut.\n\nThe tool started on 20 November 2026, built for one client project, with room for more companies from the start.",
+    myRole:
+      "I set the rules: what counts as work, which signals decide the client, what must never leave the machine, and what a billed hour has to be able to prove. Every one of those calls is written down as a decision record, 11 of them so far. Claude Code agents wrote the code and the tests under those rules; I reviewed the decisions and checked the numbers against days I remembered.",
+    decisions: [
+      {
+        decision:
+          "Measure from data that already exists, read-only: agent transcripts, git commits, an optional presence log, plus manual entries for meetings and calls.",
+        why: "Nobody has to remember to press start, and agent time gets counted at all. A background job measures every 15 minutes whether anyone looks at it or not.",
+        rejected:
+          "A manual timer, or tagging every session by hand. Both depend on discipline at the end of a long day. Tagging survives only as an override for a session the rules got wrong.",
+        tradeoff:
+          "The tool depends on the transcript format of software I don't control. So the health check runs a bundled sample transcript with a known result, and fails loudly when the format or the rules change.",
+      },
+      {
+        decision:
+          "Assign time to a project per turn of the conversation, as 'certain' or 'probable'. Probable time is shown, but billed only after the person accepts it.",
+        why: "A single session can switch clients mid-way, and orchestrator sessions run in a scratch folder that isn't any client's repo. Per-turn evidence (which repo a tool touched, which client domain a page came from) puts each stretch where it belongs, with reason codes attached.",
+        rejected:
+          "One project per session, decided by the working folder. Simple and explainable, but orchestrator sessions would count as nothing and every mid-session switch would be charged to the wrong client.",
+        tradeoff:
+          "Some time waits for a human decision instead of being counted automatically. For an invoice, that is the right default.",
+      },
+      {
+        decision:
+          "Freeze finished days into an append-only ledger where every record carries the hash of the one before it. A manual entry is never edited or deleted, only cancelled by a new record.",
+        why: "A billing question months later needs to show who added or removed what, and when. Any edit to an old record breaks the chain, and the check names the record that broke it.",
+        rejected:
+          "An editable file, where a change leaves no trace, and a SQLite database, which is solid but binary and editable row by row unless I build the audit trail myself.",
+        tradeoff:
+          "It is tamper-evident, not tamper-proof: someone with the file can rewrite the whole chain. And corrections pile up as new records instead of tidy edits.",
+      },
+      {
+        decision:
+          "Share only per-day totals between the two people, through a 'data' branch of a private git repository.",
+        why: "Git gives history, conflict handling and access control for free, and both of us already have it. The exported files are built from an allowlist of fields, so a path or a prompt can't leak by accident.",
+        rejected:
+          "A shared drive folder, a hosted database, and CSV files by email. Each one either adds infrastructure or loses the history.",
+        tradeoff:
+          "The second person needs Git and a GitHub account, and totals arrive with up to a 15-minute delay.",
+      },
+    ],
+    build:
+      "A command-line tool and a small local window called 'Czas pracy' (a standard-library web server opened as an app window). One setup command configures the machine: on Linux it installs systemd timers, on Windows a Task Scheduler task. A sync runs every 15 minutes, a report at 23:50: daily totals, probable time waiting for review, and a readable summary.\n\nLater additions all follow one rule: they are shown next to the hours, never subtracted from them, and never sent to the other machine. Time lost to network drops, after a day when the Wi-Fi kept failing mid-session. Agent work priced at API list prices and as a share of the weekly subscription limit. GitHub Actions minutes per project at list price.\n\nUpdates are automatic: each sync moves the code forward to a 'stable' branch, so my partner never has to update anything by hand.",
+    evals:
+      "611 tests, run in CI on Linux and on Windows. Attribution is checked against a labelled set of synthetic sessions: a client switch mid-session, orchestrator sessions, a pasted log that mentions another client, a session for a different company. Each turn has a known correct answer, and the test compares it with what the tool decided.\n\nA 'doctor' command checks source coverage, the ledger chain, the last heartbeat of each person and the sample transcript.\n\nOne more check came for free. To publish the code I replaced the client's name, its domains and my partner's name with neutral placeholders across the code, the docs and the tests, and the full test suite still passed. That is decent evidence that no client is hard-coded into the logic.",
+    limitations:
+      "Accuracy is measured on synthetic sessions, not against a real, hand-checked month. That comparison is the next honest step.\n\nThe Windows side is covered by CI, but so far the tool runs daily only on my machine; my partner's first real day on Windows will be the true acceptance test.\n\nIt also measures time, not value. An hour of an agent going in circles counts the same as an hour of good work, and judging that is still my job.",
+    results:
+      "In daily use since late November 2026: the ledger is written every day, and the report says for each client day how much was certain, how much is waiting for review and how much was lost to the network. Questions like 'what would this project have cost on the API?' are now a report section instead of an afternoon with a calculator.\n\nThe code is public, with the client anonymised, so anyone billing agent work can see how the counting is done.",
+    principle:
+      "A number that goes on an invoice should be able to explain itself. Count from evidence, not memory; let uncertain time wait for a person instead of guessing; and make the history impossible to edit quietly, because the day someone asks is always months later.",
+    stack: [
+      "Python 3.11+ (standard library only)",
+      "Claude Code transcripts (read-only)",
+      "Git data branch for sync",
+      "Hash-chained JSONL ledger",
+      "systemd timers / Windows Task Scheduler",
+      "GitHub Actions (Linux + Windows CI)",
+    ],
+  },
+  {
+    slug: "talking-head-video-pipeline",
+    title: "One recording in, a long video and shorts out",
+    resultsPreview:
+      "A local editing pipeline for my YouTube channel: one talking-head recording goes in, a long 16:9 video and vertical shorts come out. Transcript, cut plan, face-aware framing, motion cards and music, with an automatic critic of 13 checks between the steps and a browser editor on top for what the machine gets wrong. The most useful lesson so far: my first video from it came out well, and piling on more rules made the next ones worse.",
+    problem:
+      "Editing a talking-head video takes longer than recording it, and every short cut from it is another small edit. Paying an editor for each one doesn't fit a channel that is just starting. I wanted something that edits the way I would, on my own laptop, and that gets better each time I point out a mistake instead of repeating it.",
+    context:
+      "Everything runs on my Linux laptop with free, open-source tools: whisper.cpp for the transcript, ffmpeg for the render, headless Chrome for the animated cards. I record with my own teleprompter and camera setup, which has its own case study. Both repositories, the pipeline and its editor, are public on GitHub under the MIT licence.",
+    myRole:
+      "I decide how the videos should be edited and I review every output. Each correction I give goes into a rules file, so a mistake reported once becomes something the critic checks. Claude Code agents wrote the scripts and run the edit; my part is deciding what 'good' means, what the critic must catch, and when a rule is doing more harm than good.",
+    decisions: [
+      {
+        decision:
+          "Keep the edit as data and render last: the cut is a JSON plan and an edit decision list (EDL), and ffmpeg only turns it into video at the end.",
+        why: "Every fix is a change to a file that can be re-rendered from the command line or from the editor. Nothing is hidden inside a project file of some editing app.",
+        rejected:
+          "Exporting to a classic editor. I checked Kdenlive and the browser editor OpenCut: neither understands our zooms, cards or rules, and changes made there never come back into the plan.",
+        tradeoff:
+          "I had to build my own editing panel on top of the plan files instead of using a mature editor.",
+      },
+      {
+        decision:
+          "Put an automatic critic between the steps, with a mode that fixes what it finds.",
+        why: "The critic runs 13 checks: static stretches, cards colliding, hook timing, choppy shots, caption length, loudness at -14 LUFS, clipped speech, numbers shown on screen without a source, and more. Most problems get caught before anything is rendered.",
+        rejected:
+          "Watching every render and noting problems by hand. It works for one video, not for a long video plus a set of shorts every time.",
+        tradeoff:
+          "A critic only finds what it checks for. Once every check was green and the voice was still late against the lips, because nothing compared picture with sound. Lip sync is now measured and gates the render.",
+      },
+      {
+        decision:
+          "Guard the boundary to ffmpeg: a plan may pass only numbers, local paths and allow-listed filters into the render command.",
+        why: "The plan is written by a model. Without a guard, one odd string in a plan file could become a shell or filter injection on my own machine.",
+        rejected:
+          "Trusting the plan because I generated it. Generated by a model is not the same as checked.",
+        tradeoff: "Every new visual effect needs an entry in the allowlist before it can be used.",
+      },
+      {
+        decision:
+          "Shorts first: cut the shorts from the recording first, then assemble the long video from short scenes that already passed review.",
+        why: "A short is a small, fast quality gate. A problem found in a 40-second clip is cheaper to fix than the same problem inside a 15-minute video.",
+        rejected:
+          "Editing the long video first and cutting shorts out of it afterwards, which is how it worked until December 2026.",
+        tradeoff:
+          "This order is days old. It is a bet, and the next few videos will show whether it holds.",
+      },
+    ],
+    build:
+      "The chain: transcript with word timings (whisper.cpp), edit moments found by an editing grammar (hooks, numbers, contrasts, lists), an EDL that cuts on word boundaries and trims dead air, face tracking that keeps the head in frame in both 16:9 and 9:16, HTML cards rendered by Chrome with a transparent background, text placed behind the speaker with a video matte, free stock b-roll, generated music beds ducked under the voice, and the final ffmpeg render.\n\nOn top sits the editor: a live player of the current plan, a timeline with critic markers, a transcript where clicking a word cuts or restores it, one-click auto-fixes shown as a diff, undo history and a render queue. It never edits video itself, only the plan, so anything done in the panel can be re-rendered from the command line.",
+    evals:
+      "Beyond the critic, the finished video gets checked against what it was supposed to be. It is transcribed again and compared with the script, so a clipped word shows up at once. Sound is checked against the moments planned for captions and cards, and lip sync is measured. After that I still watch the whole thing myself.\n\nThe most valuable result was a failure. The first video from the pipeline came out well. Then I turned each of my corrections into another rule, the rule set grew, and the edits got worse: the model applied the rules selectively. The direction since then: fewer rules written as prose, and more of them turned into checks that measure something. Two of the decision records are about exactly that.",
+    limitations:
+      "It is built for one channel and one person's style, not as a general product. Long videos still need more of my attention than shorts.\n\nThe review step is the part we are working on now. The goal: I pause the video in the editor, type in plain words what is wrong at that moment, and the pipeline turns the note into changes to the plan and renders again. That flow is not finished yet, so I am not claiming it works; I'll update this page when it does.",
+    results:
+      "Videos on my channel are edited by it, among them the one about MIT's finding that 95% of companies see no return from AI. The editing grammar, the critic and every ADR are public, so the reasoning can be read, not just the code.\n\nThe rules file holds every correction I have made, and each one either became a check or was dropped on purpose.",
+    principle:
+      "A rule you can't measure is a wish. When the output gets worse as the instructions grow, the answer is rarely another instruction: it's fewer rules, each one with a check that can say no.",
+    stack: [
+      "Python",
+      "ffmpeg",
+      "whisper.cpp",
+      "YuNet face tracking",
+      "Headless Chrome (HTML motion cards)",
+      "FastAPI + vanilla JS editor",
+    ],
+  },
+  {
+    slug: "voice-teleprompter-recording-setup",
+    title: "A teleprompter that listens, and a camera that remembers its settings",
+    resultsPreview:
+      "My recording setup on a Linux laptop, built around hardware whose makers don't support Linux. A teleprompter scrolls as I speak, with Polish speech recognition running offline. A camera panel keeps one measured settings profile, and a recorder writes 1440p video that survives a crash. The parts talk to each other: one key starts the take, and the prompter shows when the camera has drifted from its profile.",
+    problem:
+      "Recording alone means doing the crew's job too. A prompter usually needs someone to scroll it. Camera settings drift between sessions, so footage from Monday doesn't match Thursday's. A recording that crashes at minute twelve is a lost take. And the Elgato Prompter's own app doesn't run on Linux at all.",
+    context:
+      "The kit: a Razer Kiyo Pro Ultra camera, an Elgato Prompter that works as a small USB monitor in front of the lens, a RODE Wireless ME microphone and an Ubuntu 26.04 laptop. Scripts come from the teleprompter scripts I write for my channel, in Polish. The finished recordings feed my video-editing pipeline.",
+    myRole:
+      "I decided how each part should behave: what the prompter does when I go off script, which camera settings are right, what must never be lost. I tested everything in real recordings and reported what broke. Claude Code agents wrote the code and its tests.",
+    decisions: [
+      {
+        decision:
+          "Run speech recognition offline on the laptop (Vosk with a small Polish model), not in the cloud.",
+        why: "The prompter must react while I speak, with no dependency on the network, and no audio has to leave the room. The speech engine sits in one module, so swapping it later touches nothing else.",
+        rejected:
+          "A cloud speech API. Better accuracy, but latency and a network failure would show up mid-sentence.",
+        tradeoff:
+          "The small model makes mistakes and doesn't recognise numbers written as digits, so I write numbers out as words in my scripts.",
+      },
+      {
+        decision:
+          "Match speech to the script with explicit rules: move word by word while I read, stand still when I improvise, look up to 40 words ahead to find my place again, and step back when I repeat about 4 or more words.",
+        why: "Real speaking isn't reading. I add words, skip some and repeat a sentence when I trip. Common Polish words like 'nie' or 'jest' appear everywhere, so they don't count as proof of position.",
+        rejected:
+          "Scrolling at a fixed speed, which only works if you never pause, and trusting each recognised word on its own.",
+        tradeoff:
+          "A sentence I add that happens to match a later line can still pull the text forward. Those cases are covered by tests built from synthetic Polish speech.",
+      },
+      {
+        decision:
+          "Keep one camera profile, chosen by measurement, and load it automatically every time the camera is plugged in. The panel and the recorder set only the video format, never the image settings.",
+        why: "Judging brightness and sharpness by eye on a laptop screen misleads. ffmpeg's signal statistics and blur detection gave numbers to compare, and a service restores the profile on connect, so a reboot doesn't undo it.",
+        rejected: "Adjusting the camera by eye before each session.",
+        tradeoff:
+          "The profile fits one room and one kind of light. A new place means measuring again.",
+      },
+      {
+        decision:
+          "Record into a crash-safe file first and keep it until the final MP4 is verified.",
+        why: "An MP4 cut off by a crash is often unreadable; a Matroska (MKV) file isn't. At stop, the take is repackaged into MP4, and the MKV is deleted only when the lengths match. A takeover process finishes the file if ffmpeg dies, and orphaned takes are recovered on the next start.",
+        rejected: "Writing MP4 directly and hoping nothing crashes.",
+        tradeoff: "Extra disk space while recording and a few seconds of work after each take.",
+      },
+    ],
+    build:
+      "The teleprompter is a small local server with a browser window on the Elgato screen. Keys handle everything: start listening, jump a word, mirror the text, change font size, open the script list, edit. A status bar shows the loaded script, the microphone and whether the camera is still on its profile; a red record button drives the recorder.\n\nThe recorder writes H.264 at 1440p30 through the laptop's graphics chip, at YouTube's recommended settings. After each take it brings loudness to -14 LUFS in two passes and checks the result. It warns when the camera repeats more than 2% of frames, after I measured that in low light it delivers 25 to 30 frames per second instead of 30.\n\nThe microphone is picked automatically, wireless first, and the prompter switches within seconds when it is plugged in or out. A read-aloud mode uses a synthetic voice to read the script to me before I record it.",
+    evals:
+      "The prompter's matching is tested with synthetic Polish speech files, so it runs without a microphone. The recorder passed six crash scenarios, from a killed ffmpeg to an MKV without a duration. Loudness was checked on a real recording: from -37.7 LUFS to -15.0 LUFS in 2.7 seconds for a 31-second take, close to the target.\n\nThe real test is the recording itself: I record my YouTube videos with this setup.",
+    limitations:
+      "It is built for my hardware and my folder layout, so it is a working example, not an installable product.\n\nThe Elgato screen needs a DisplayLink kernel driver that is rebuilt on every kernel update, and a failed rebuild means no prompter until it is fixed. The read-aloud voice needs the internet. Some of the camera's extras, like HDR, are not exposed on Linux.",
+    results:
+      "One person can record a take without help: the text follows the voice, the camera starts from the same settings every time, the sound arrives at YouTube loudness, and a crash no longer means a lost take. Scripts go from my writing straight into the prompter's list.\n\nThe code is public, so anyone with a similar kit on Linux can see how the parts fit.",
+    principle:
+      "When you are the whole crew, the tools have to notice what a crew would notice: where you are in the script, whether the camera drifted, whether the file is safe. Make each of those a check, not something to remember.",
+    stack: [
+      "Python",
+      "Vosk (offline Polish speech recognition)",
+      "Server-Sent Events",
+      "GTK + cameractrls",
+      "ffmpeg (VAAPI H.264)",
+      "PipeWire",
+      "systemd user services",
+    ],
+  },
 ];
 
 export const SECONDARY: SecondaryStudy[] = [];
 
-/** The twenty studies per language, same slugs and order in both. English is
+/** The twenty-three studies per language, same slugs and order in both. English is
  *  the source of truth for facts; ./caseStudies.pl.ts is its translation. */
 export const CASE_STUDIES: Record<Lang, CaseStudy[]> = { en: FEATURED, pl: FEATURED_PL };

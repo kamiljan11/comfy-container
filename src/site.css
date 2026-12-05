@@ -3451,7 +3451,7 @@ section {
 .cs-fold {
   max-width: 860px;
   margin: 0 auto 18px;
-  /* a #slug deep link (JSON-LD publishes twenty) lands below the fixed menu */
+  /* a #slug deep link (JSON-LD publishes twenty-three) lands below the fixed menu */
   scroll-margin-top: calc(var(--header-h) + 16px);
   background: #fdfdfb;
   color: #1f2328;
