@@ -21,7 +21,7 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
 - Update `seroval` / `seroval-plugins` inside the `^1.6.7` range TanStack already
   declares (no override needed).
 - Do not relax `min-release-age` and do not lower the audit threshold.
-- `cross-spawn` (amended 2026-12-05 08:05Z): every release without the Windows advisories
+- `cross-spawn` (amended 2026-12-05 08:05Z, temporary, removed 23:15Z, see below): every release without the Windows advisories
   (7.1.1, 6.0.8 and later) was published 2026-11-28 or later, so all are still in the
   quarantine. Instead of waiting, `cross-spawn` is replaced by a local stand-in,
   `vendor/cross-spawn-shim` (devDependency `file:vendor/cross-spawn-shim`, override
@@ -35,8 +35,11 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
 - After 2026-12-05T23:09Z: remove the folder, its test `src/lib/cross-spawn-shim.test.ts`,
   the devDependency and the override, install
   `cross-spawn` 7.1.1 (inside eslint's `^7.0.6` range), re-run the audit and the tests.
-  Enforced: a test in `src/lib/cross-spawn-shim.test.ts` fails after 2026-12-06T23:09Z
-  (one day of grace), so the stand-in cannot stay by accident.
+  While it existed, a dated test in `src/lib/cross-spawn-shim.test.ts` would have failed
+  CI after 2026-12-06T23:09Z, so the stand-in could not stay by accident.
+- Done 2026-12-05 23:15Z: stand-in, its test, the devDependency and the override removed;
+  eslint now gets `cross-spawn` 7.1.1 (same publisher `satazor`, same dependencies, tarball
+  diff = Windows escaping fix + fd close in readShebang; integrity matches the registry).
 - Remove the `ws` override once `@cloudflare/vite-plugin` and `miniflare` depend on
   `ws` >= 8.23.0 themselves (check with `npm ls ws`).
 
@@ -53,14 +56,13 @@ runtime) had two moderate injection advisories. The critical one is `cross-spawn
 
 ## Consequences
 
-- Lockfile change: 3 versions, 1 nested `ws` copy removed; `cross-spawn` and its 5 deps
-  replaced by the link to the stand-in. Build, lint, tsc,
-  vitest 638/638 and Playwright 92/92 pass locally.
+- Lockfile change, net: 4 versions (`ws`, `seroval`, `seroval-plugins`, `cross-spawn`),
+  1 nested `ws` copy removed. Build, lint, tsc, vitest and Playwright pass locally.
 - `miniflare` / vite-plugin run with a `ws` minor they were not tested against
   (dev server and build only; the production bundle does not ship `ws`).
-- The audit step is green with the stand-in (`npm audit --audit-level=high` exit 0;
+- The audit step is green (`npm audit --audit-level=high` exit 0, with the stand-in and after it;
   7 moderate advisories in typescript-eslint's `minimatch` remain, below the threshold).
 - On Windows, eslint's `--init`, `--inspect-config` and `--mcp` could no longer start
   `npm`/`npx` (`.cmd` launchers need a shell) through the stand-in.
-  Nobody runs it here (Linux laptop, Ubuntu CI); the stand-in lives about 15 hours.
-- Recurring cost: none. Two overrides and one folder to remove later.
+  Nobody runs it here (Linux laptop, Ubuntu CI); the stand-in lived about 15 hours.
+- Recurring cost: none. One override (`ws`) to remove later.

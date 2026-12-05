@@ -84,7 +84,6 @@
     "@types/react-dom": "^19.2.0",
     "@types/three": "^0.184.1",
     "@vitejs/plugin-react": "^5.0.4",
-    "cross-spawn": "file:vendor/cross-spawn-shim",
     "esbuild": "^0.28.1",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
@@ -102,7 +101,6 @@
     "@ai-sdk/provider-utils": {
       "undici": "^6.29.1"
     },
-    "cross-spawn": "$cross-spawn",
     "miniflare": {
       "undici": "^7.30.1"
     },
