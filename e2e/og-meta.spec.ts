@@ -29,6 +29,7 @@ const PAGES = [
   "/blog/czat-ai-a-agent-ai",
   "/blog/orzeczenia-ktore-mowily-co-innego",
   "/blog/dane-klienta-w-czacie-ai",
+  "/blog/7-zachowan-ai-ktore-cie-zawodza",
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,
