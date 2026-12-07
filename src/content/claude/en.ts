@@ -3,7 +3,7 @@ import type { Content } from "../../components/claude/types";
 import { explainEn, explainUiEn } from "./explain.en";
 import { tellPartEn, tellSectionsEn } from "./tell.en";
 
-// Every number on this page was recounted on 2026-12-05 (sources and commands: docs/CLAUDE-PAGE-NUMBERS.md). A number that was not recounted says so and carries its own date.
+// Every number on this page was recounted on 2026-12-07, private counts on 2026-12-05 (sources and commands: docs/CLAUDE-PAGE-NUMBERS.md). A number that was not recounted says so and carries its own date.
 
 export const en: Content = {
   title: "Coding Higher Mind: the AI system behind the work",
@@ -13,22 +13,22 @@ export const en: Content = {
   mapLead:
     "Seven parts. Pick the one you came for; every section has its own link, and a small square marks the ones with a chart. In a hurry? The last part tells the whole system in 30 seconds.",
   versionLine:
-    "PG v1.10.0 plus the export of December 5, 2026. Seventeen public versions in 67 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0, 1.10.0 and the December export collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
+    "PG v1.11.0 of December 7, 2026. Eighteen public versions in 87 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0, 1.10.0 and 1.11.0 collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
   intro:
     "My CV says AI coding agents write the code, while I own the specification, the review and the deploy. A claim like that needs evidence, so this page shows the system itself: what runs in the background, what it enforces, how it learns from its own failures, and where it stops. PG (Prompt-Guard) is not a project; it sits under all of them. Whatever repository an agent opens on my machine, the same rules apply: a change written by AI does not reach a product without passing automatic checks, the AI shows proof before it says “done”, and it uses passwords and keys without ever seeing them. Everything below runs today unless a section says otherwise. Two things do not: the release pipeline from version 1.7.0 has not had its first drill on a test project yet, and the scheduled routines are switched off until I fix their setup after a computer move. The whole system is a public repository you can install in five minutes.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
-    { n: "202", label: "past failures turned into checks" },
+    { n: "211", label: "past failures turned into checks" },
     { n: "16", label: "hooks on 8 kinds of event" },
     { n: "9", label: "specialist AI reviewers" },
-    { n: "82", label: "tools that use no AI tokens" },
+    { n: "83", label: "tools that use no AI tokens" },
     { n: "757", label: "checks in the gate test battery" },
-    { n: "17", label: "public versions in 67 days" },
+    { n: "18", label: "public versions in 87 days" },
     { n: "32 / 58", label: "repos under strict branch protection" },
     { n: "193", label: "keys and passwords the AI never sees" },
   ],
   statsNote:
-    "Counted on December 5, 2026: hooks, tools, reviewers and scars in the public export; tests, protection and secrets on my machine and on GitHub.",
+    "Counted on December 7, 2026: hooks, tools, reviewers and scars in the public export. Tests, protection and secrets counted on December 5, on my machine and on GitHub.",
   parts: [
     { title: "What it is", blurb: "The system on one map, and the three ideas it rests on." },
     {
@@ -51,7 +51,7 @@ export const en: Content = {
     },
     {
       title: "History and use",
-      blurb: "Seventeen versions, how to install it, and the honest limits.",
+      blurb: "Eighteen versions, how to install it, and the honest limits.",
     },
     tellPartEn,
   ],
@@ -101,7 +101,7 @@ export const en: Content = {
         },
         {
           label: "Every failure becomes a check (scar → gate):",
-          body: "202 real failures from my projects are catalogued, each with a rule id. I call them scars. Every checklist item cites the incident or source it came from, a habit taken from Google SRE. A postmortem ends with a new gate or a new scar, never with “be more careful”.",
+          body: "211 real failures from my projects are catalogued, each with a rule id. I call them scars. Every checklist item cites the incident or source it came from, a habit taken from Google SRE. A postmortem ends with a new gate or a new scar, never with “be more careful”.",
         },
         {
           label: "Proof, not claims:",
@@ -558,7 +558,7 @@ export const en: Content = {
       id: "many-sessions",
       part: 4,
       title: "Several sessions at once, one coordinator",
-      lead: "On November 14 I ran five projects in parallel, each in its own Claude Code session. One more session watched the whole thing and wrote no code itself. It is a protocol and templates from one day of work (v0), not a platform.",
+      lead: "On November 14 I ran five projects in parallel, each in its own Claude Code session. One more session watched the whole thing and wrote no code itself. It is a protocol and templates, not a platform. Since December 7 it lives in the public repository, in pg/orchestrator.",
       items: [
         {
           label: "Who does what:",
@@ -578,13 +578,17 @@ export const en: Content = {
         },
         {
           label: "What the first day taught:",
-          body: "19 lessons, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A pull request list given from memory was out of date. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. The computer went to sleep because the sleep lock was held by a session I had archived.",
+          body: "19 lessons from the first day and 10 more from the three weeks after it, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. One message from the coordinator started a test run in the background while I was playing a game. A long render failed five times in one night, each time in a different check, and only one of them had been run beforehand. A render filled the shared disk from 40 to 22 GB free in an hour while nobody watched it.",
         },
         {
           label: "What it is not:",
-          body: "nothing here is automated: the ledger is a table in a file edited by hand, and I start the coordinator myself. There is no interface, daemon or database, and for now none is planned. It counts as switched on after one day in which no row is left without an owner at any check and no claim reaches me unchecked. I have not measured such a day yet. The repository with the protocol is private.",
+          body: "nothing here is automated: the ledger is a table in a file edited by hand, and I start the coordinator myself. There is no interface, daemon or database, and for now none is planned. It counts as switched on after one day in which no row is left without an owner at any check and no claim reaches me unchecked. I have not measured such a day yet.",
         },
       ],
+      link: {
+        href: REPO_URL + "/tree/main/pg/orchestrator",
+        text: "Read the protocol and the 29 lessons →",
+      },
     },
 
     {
@@ -620,7 +624,7 @@ export const en: Content = {
     {
       id: "history",
       part: 5,
-      title: "Seventeen versions in 67 days",
+      title: "Eighteen versions in 87 days",
       lead: "Each release answered something real: an audit, a comparison with other projects, a failure, or friction in my own work. The details of every version are in the public changelog.",
       figure: "versions",
       items: [
@@ -644,6 +648,10 @@ export const en: Content = {
           label: "Six known failures, six checks (December 5):",
           body: "the December export answers six ways an AI agent fails: a catalogue rebuilt from part of a folder, made-up links, a rewrite that silently drops text, a work stream closed without two clean review rounds, banned characters in texts for people, and giving in under pressure without new evidence. It also adds a card for every step of an execution plan and a queue for the decisions the weekly loop prepares. The new hooks only log or remind and block nothing; the rest are tools run when needed.",
         },
+        {
+          label: "The whole system in the open (December 7):",
+          body: "1.11.0 adds the parts that until then lived only on my laptop: the coordinator protocol for several sessions at once with its 29 lessons, the single-use virtual machine that runs pull request checks of private repositories on the laptop, and the check that stops a push which would spend paid GitHub minutes. It also adds a colour skill built on Sanzo Wada's dictionary of colour combinations.",
+        },
       ],
     },
     {
@@ -663,8 +671,8 @@ export const en: Content = {
           body: "without --force it does not overwrite a file you changed (the other version lands next to yours; with --force it makes a backup first), merges your settings instead of replacing them, and adds its rules between markers so an update replaces only that block. Git hooks are optional. It ends with a self-test, and the green output is the proof, not the installer's word.",
         },
         {
-          label: "What the public export contains (December 5):",
-          body: "16 hooks, 3 git gates, 82 zero-token tools with 76 test suites, 9 reviewer departments, the doctrine with 202 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 19 skills, an uninstaller, and docs with the diagrams from this page: 573 files.",
+          label: "What the public export contains (December 7):",
+          body: "16 hooks, 3 git gates, 83 zero-token tools with 79 test suites, 9 reviewer departments, the doctrine with 211 scars, a repository template with CI and parsed boundary blocks, routine definitions for both tools, 21 skills, the coordinator protocol, the CI virtual machine, an uninstaller, and docs with the diagrams from this page: 615 files.",
         },
         {
           label: "Language:",
@@ -738,7 +746,7 @@ export const en: Content = {
             "verifier · devil's advocate",
           ],
         },
-        { title: "Doctrine", leaves: ["design before code", "“done” per risk tier", "202 scars"] },
+        { title: "Doctrine", leaves: ["design before code", "“done” per risk tier", "211 scars"] },
         {
           title: "Repo template",
           leaves: ["CI + mutation testing", "parsed boundaries", "QA matrix · privacy · runbook"],
@@ -1125,6 +1133,7 @@ export const en: Content = {
         { day: 19, label: "Oct 1" },
         { day: 32, label: "Oct 14" },
         { day: 66, label: "Nov 17" },
+        { day: 86, label: "Dec 7" },
       ],
       points: [
         { v: "1.0.0", date: "Sep 12", day: 0, theme: "first public export of Prompt-Guard" },
@@ -1167,6 +1176,12 @@ export const en: Content = {
         { v: "1.8.0", date: "Oct 14", day: 32, theme: "proportionality, then maintenance mode" },
         { v: "1.9.0", date: "Nov 4", day: 53, theme: "measurement in maintenance mode" },
         { v: "1.10.0", date: "Nov 17", day: 66, theme: "which sources the system really uses" },
+        {
+          v: "1.11.0",
+          date: "Dec 7",
+          day: 86,
+          theme: "the coordinator and the CI virtual machine in the open",
+        },
       ],
       caption:
         "The strip has one cell per day; a filled cell is a release, and a number means several that day.",
@@ -1183,7 +1198,7 @@ export const en: Content = {
           idea: "Every failure becomes a check",
           before: "a mistake, then a promise to be more careful",
           after: "a scar written down with its cause, then a new gate or checklist item",
-          why: "202 real failures are catalogued as scars, and every checklist item cites an incident or a source",
+          why: "211 real failures are catalogued as scars, and every checklist item cites an incident or a source",
         },
         {
           idea: "Proof, not claims",
@@ -1247,7 +1262,7 @@ export const en: Content = {
         },
       ],
       rollback: "an uninstaller comes in the same repository",
-      caption: "The public export of December 5: 573 files, cleaned of private data.",
+      caption: "The public export of December 7: 615 files, cleaned of private data.",
     },
   },
   explain: explainEn,
