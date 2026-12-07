@@ -75,7 +75,7 @@ export const explainEn: Explains = {
     {
       id: "branch-4",
       term: "The written playbook",
-      body: 'Short documents read when they are needed: design before code, what "done" means at each risk level, and 202 "scars", real failures from the past. Every rule points to the mistake it came from.',
+      body: 'Short documents read when they are needed: design before code, what "done" means at each risk level, and 211 "scars", real failures from the past. Every rule points to the mistake it came from.',
     },
     {
       id: "branch-5",
@@ -206,7 +206,7 @@ export const explainEn: Explains = {
     {
       id: "step-2",
       term: "Write the scar down",
-      body: 'The failure goes into a register as a "scar" with an ID: what happened, the proof and the rule it produced. There are 202. Each rule carries the ID of the failure behind it, so nobody has to guess why it exists.',
+      body: 'The failure goes into a register as a "scar" with an ID: what happened, the proof and the rule it produced. There are 211. Each rule carries the ID of the failure behind it, so nobody has to guess why it exists.',
     },
     {
       id: "step-3",
@@ -591,7 +591,7 @@ export const explainEn: Explains = {
     {
       id: "strip",
       term: "The calendar strip",
-      body: "One cell per day, from September 12 to November 17. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.",
+      body: "One cell per day, from September 12 to December 7. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.",
     },
     {
       id: "number",
@@ -633,7 +633,7 @@ export const explainEn: Explains = {
     {
       id: "back",
       term: "Uninstaller",
-      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public export of December 5 has 573 files, cleaned of private data.",
+      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public export of December 7 has 615 files, cleaned of private data.",
     },
   ],
 };

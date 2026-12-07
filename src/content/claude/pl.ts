@@ -3,7 +3,7 @@ import type { Content } from "../../components/claude/types";
 import { explainPl, explainUiPl } from "./explain.pl";
 import { tellPartPl, tellSectionsPl } from "./tell.pl";
 
-// Każdą liczbę na tej stronie przeliczyłem 5 grudnia 2026 (źródła i komendy: docs/CLAUDE-PAGE-NUMBERS.md). Liczba, której nie przeliczałem, mówi to wprost i ma własną datę.
+// Każdą liczbę na tej stronie przeliczyłem 7 grudnia 2026, prywatne liczby 5 grudnia (źródła i komendy: docs/CLAUDE-PAGE-NUMBERS.md). Liczba, której nie przeliczałem, mówi to wprost i ma własną datę.
 
 export const pl: Content = {
   title: "Coding Higher Mind: system AI, na którym stoi ta praca",
@@ -13,22 +13,22 @@ export const pl: Content = {
   mapLead:
     "Siedem części. Wybierz tę, której szukasz; każda sekcja ma własny link, a mały kwadrat oznacza te z wykresem. Mało czasu? Ostatnia część opowiada cały system w 30 sekund.",
   versionLine:
-    "PG v1.10.0 plus eksport z 5 grudnia 2026. Siedemnaście wersji publicznych w 67 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; 1.9.0, 1.10.0 i grudniowy eksport zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
+    "PG v1.11.0 z 7 grudnia 2026. Osiemnaście wersji publicznych w 87 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; 1.9.0, 1.10.0 i 1.11.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
   intro:
     "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, nigdy ich nie widząc. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Dwie rzeczy nie działają: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich ustawień po przeprowadzce na nowy komputer. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
-    { n: "202", label: "awarie zamienione w kontrole" },
+    { n: "211", label: "awarie zamienione w kontrole" },
     { n: "16", label: "hooków na 8 rodzajach zdarzeń" },
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
-    { n: "82", label: "narzędzia bez tokenów AI" },
+    { n: "83", label: "narzędzia bez tokenów AI" },
     { n: "757", label: "sprawdzeń w testach bramek" },
-    { n: "17", label: "wersji publicznych w 67 dni" },
+    { n: "18", label: "wersji publicznych w 87 dni" },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
     { n: "193", label: "klucze i hasła, których AI nie widzi" },
   ],
   statsNote:
-    "Policzone 5 grudnia 2026: hooki, narzędzia, recenzenci i blizny w publicznym eksporcie; testy, ochrona gałęzi i sekrety na moim komputerze i na GitHubie.",
+    "Policzone 7 grudnia 2026: hooki, narzędzia, recenzenci i blizny w publicznym eksporcie. Testy, ochrona gałęzi i sekrety policzone 5 grudnia, na moim komputerze i na GitHubie.",
   parts: [
     { title: "Czym to jest", blurb: "System na jednej mapie i trzy idee, na których stoi." },
     {
@@ -48,7 +48,7 @@ export const pl: Content = {
       title: "Zaufanie i codzienna praca",
       blurb: "Słowa statusu, sekrety, rutyny, pamięć i to, czy całość wytrzymuje skalę.",
     },
-    { title: "Historia i użycie", blurb: "Siedemnaście wersji, instalacja i uczciwe granice." },
+    { title: "Historia i użycie", blurb: "Osiemnaście wersji, instalacja i uczciwe granice." },
     tellPartPl,
   ],
   sections: [
@@ -97,7 +97,7 @@ export const pl: Content = {
         },
         {
           label: "Każda awaria staje się kontrolą (blizna → bramka):",
-          body: "202 prawdziwe awarie z moich projektów są skatalogowane, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje incydent albo źródło, z którego powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
+          body: "211 prawdziwych awarii z moich projektów jest skatalogowanych, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje incydent albo źródło, z którego powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
         },
         {
           label: "Dowód, nie deklaracja:",
@@ -554,7 +554,7 @@ export const pl: Content = {
       id: "many-sessions",
       part: 4,
       title: "Kilka sesji naraz, jeden koordynator",
-      lead: "14 listopada prowadziłem pięć projektów równolegle, każdy we własnej sesji Claude Code. Do pilnowania całości wyznaczyłem jedną sesję, która sama nie pisze kodu. To protokół i szablony z jednego dnia pracy (v0), nie platforma.",
+      lead: "14 listopada prowadziłem pięć projektów równolegle, każdy we własnej sesji Claude Code. Do pilnowania całości wyznaczyłem jedną sesję, która sama nie pisze kodu. To protokół i szablony, nie platforma. Od 7 grudnia leży w publicznym repozytorium, w pg/orchestrator.",
       items: [
         {
           label: "Podział ról:",
@@ -574,13 +574,17 @@ export const pl: Content = {
         },
         {
           label: "Czego nauczył pierwszy dzień:",
-          body: "19 lekcji, każda z zaobserwowanej awarii. Kilka z nich: trzy sesje naraz uważały się za koordynatora. Lista pull requestów podawana z pamięci była nieaktualna. Sesja stanęła przy 82% okna kontekstu i nic jej nie wznowiło. Pobłażliwy weryfikator ukrył źródło, które zawodziło: u niego 10%, u surowszego 36%. Komputer zasnął, bo blokadę uśpienia trzymała sesja, którą zarchiwizowałem.",
+          body: "19 lekcji z pierwszego dnia i 10 kolejnych z trzech tygodni po nim, każda z zaobserwowanej awarii. Kilka z nich: trzy sesje naraz uważały się za koordynatora. Sesja stanęła przy 82% okna kontekstu i nic jej nie wznowiło. Pobłażliwy weryfikator ukrył źródło, które zawodziło: u niego 10%, u surowszego 36%. Jedna wiadomość koordynatora uruchomiła w tle testy, kiedy grałem w grę. Długi render padł w jedną noc pięć razy, za każdym razem na innym sprawdzeniu, a wcześniej puszczone było tylko jedno z nich. Render zapełnił wspólny dysk z 40 do 22 GB wolnego w godzinę, a nikt go nie pilnował.",
         },
         {
           label: "Czym to nie jest:",
-          body: "nic tu nie jest zautomatyzowane: rejestr to tabela w pliku edytowana ręcznie, a koordynatora uruchamiam sam. Nie ma interfejsu, demona ani bazy danych i na razie mają nie powstać. Miarą włączenia będzie dzień, w którym przy każdym sprawdzeniu żaden wiersz nie zostaje bez właściciela i żadne twierdzenie nie trafia do mnie niesprawdzone. Takiego dnia jeszcze nie zmierzyłem. Repozytorium z protokołem jest prywatne.",
+          body: "nic tu nie jest zautomatyzowane: rejestr to tabela w pliku edytowana ręcznie, a koordynatora uruchamiam sam. Nie ma interfejsu, demona ani bazy danych i na razie mają nie powstać. Miarą włączenia będzie dzień, w którym przy każdym sprawdzeniu żaden wiersz nie zostaje bez właściciela i żadne twierdzenie nie trafia do mnie niesprawdzone. Takiego dnia jeszcze nie zmierzyłem.",
         },
       ],
+      link: {
+        href: REPO_URL + "/tree/main/pg/orchestrator",
+        text: "Protokół i 29 lekcji w repozytorium →",
+      },
     },
 
     {
@@ -616,7 +620,7 @@ export const pl: Content = {
     {
       id: "history",
       part: 5,
-      title: "Siedemnaście wersji w 67 dni",
+      title: "Osiemnaście wersji w 87 dni",
       lead: "Każde wydanie odpowiadało na coś prawdziwego: audyt, porównanie z innymi projektami, awarię albo tarcie w mojej własnej pracy. Szczegóły każdej wersji są w publicznym changelogu.",
       figure: "versions",
       items: [
@@ -640,6 +644,10 @@ export const pl: Content = {
           label: "Sześć znanych wpadek, sześć kontroli (5 grudnia):",
           body: "grudniowy eksport odpowiada na sześć sposobów, w jakie agent AI zawodzi: spis odbudowany z części folderu, zmyślone linki, przeróbka tekstu, która po cichu gubi fragmenty, wątek pracy zamknięty bez dwóch czystych rund recenzji, zakazane znaki w tekstach dla ludzi i ustępowanie pod presją bez nowych dowodów. Dodaje też kartę każdego kroku planu wykonawczego i kolejkę decyzji, które przygotowuje cotygodniowa pętla. Nowe hooki tylko zapisują albo przypominają i niczego nie blokują; reszta to narzędzia uruchamiane w razie potrzeby.",
         },
+        {
+          label: "Cały system na widoku (7 grudnia):",
+          body: "1.11.0 dodaje części, które do tej pory żyły tylko na moim laptopie: protokół koordynatora kilku sesji naraz z 29 lekcjami, jednorazową maszynę wirtualną, która na laptopie uruchamia sprawdzenia pull requestów prywatnych repozytoriów, i kontrolę, która zatrzymuje push wydający płatne minuty GitHuba. Do tego skill kolorów oparty na słowniku kombinacji kolorów Sanzo Wady.",
+        },
       ],
     },
     {
@@ -659,8 +667,8 @@ export const pl: Content = {
           body: "bez --force nie nadpisze pliku, który zmieniłeś (druga wersja ląduje obok twojej; z --force najpierw robi kopię), scala twoje ustawienia zamiast je zastępować i dopisuje swoje reguły między znacznikami, więc aktualizacja wymienia tylko ten blok. Hooki gita są opcjonalne. Na koniec uruchamia autotest, a dowodem jest zielony wynik, nie słowo instalatora.",
         },
         {
-          label: "Co zawiera publiczny eksport (5 grudnia):",
-          body: "16 hooków, 3 bramki gita, 82 narzędzia bez tokenów z 76 zestawami testów, 9 działów recenzentów, doktrynę z 202 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 573 pliki.",
+          label: "Co zawiera publiczny eksport (7 grudnia):",
+          body: "16 hooków, 3 bramki gita, 83 narzędzia bez tokenów z 79 zestawami testów, 9 działów recenzentów, doktrynę z 211 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 21 skilli, protokół koordynatora, maszynę wirtualną CI, deinstalator i dokumentację z diagramami z tej strony: 615 plików.",
         },
         {
           label: "Język:",
@@ -737,7 +745,7 @@ export const pl: Content = {
         },
         {
           title: "Doktryna",
-          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "202 blizny"],
+          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "211 blizn"],
         },
         {
           title: "Szablon repo",
@@ -1125,6 +1133,7 @@ export const pl: Content = {
         { day: 19, label: "1 paź" },
         { day: 32, label: "14 paź" },
         { day: 66, label: "17 lis" },
+        { day: 86, label: "7 gru" },
       ],
       points: [
         { v: "1.0.0", date: "12 wrz", day: 0, theme: "pierwszy publiczny eksport Prompt-Guard" },
@@ -1177,6 +1186,12 @@ export const pl: Content = {
         { v: "1.8.0", date: "14 paź", day: 32, theme: "proporcjonalność, potem tryb utrzymania" },
         { v: "1.9.0", date: "4 lis", day: 53, theme: "pomiar w trybie utrzymania" },
         { v: "1.10.0", date: "17 lis", day: 66, theme: "z jakich źródeł system naprawdę korzysta" },
+        {
+          v: "1.11.0",
+          date: "7 gru",
+          day: 86,
+          theme: "koordynator i maszyna wirtualna CI na widoku",
+        },
       ],
       caption:
         "Pasek ma jedną komórkę na dzień; wypełniona komórka to wydanie, a liczba oznacza kilka wydań tego dnia.",
@@ -1193,7 +1208,7 @@ export const pl: Content = {
           idea: "Każda awaria staje się kontrolą",
           before: "pomyłka, a potem obietnica, że będziemy ostrożniejsi",
           after: "blizna zapisana z przyczyną, a potem nowa bramka albo punkt listy kontrolnej",
-          why: "202 prawdziwe awarie są skatalogowane jako blizny, a każdy punkt listy kontrolnej wskazuje incydent albo źródło",
+          why: "211 prawdziwych awarii jest skatalogowanych jako blizny, a każdy punkt listy kontrolnej wskazuje incydent albo źródło",
         },
         {
           idea: "Dowód, nie deklaracja",
@@ -1257,7 +1272,7 @@ export const pl: Content = {
         },
       ],
       rollback: "deinstalator jest w tym samym repozytorium",
-      caption: "Publiczny eksport z 5 grudnia: 573 pliki oczyszczonych z prywatnych danych.",
+      caption: "Publiczny eksport z 7 grudnia: 615 plików oczyszczonych z prywatnych danych.",
     },
   },
   explain: explainPl,

@@ -4,12 +4,12 @@ Kazda liczba na kamiljan.com/claude (pliki `src/content/claude/en.ts` i `pl.ts`)
 Objasnienia elementow rysunkow (`explain.en.ts` / `explain.pl.ts`) nie wprowadzaja wlasnych liczb: kazda liczba z nich
 musi juz stac w artykule w tym samym jezyku (pilnuje `src/components/claude/Explain.test.ts`). To samo dla ostatniej
 czesci (`tell.en.ts` / `tell.pl.ts`: wersje skrocone i pytania; pilnuje `src/content/claude/content.test.ts`). Test widzi tylko liczby zapisane cyframi; slowne ("piec minut", "osiem do dziesieciu") sprawdzasz recznie. Przeliczasz artykul -> sprawdz tez je.
-Rysunki `ideas`, `guards` i `install` tez nie maja wlasnych liczb (79 %, 202, 75.8 %, Node 20+, 573 pliki pochodza z
+Rysunki `ideas`, `guards` i `install` tez nie maja wlasnych liczb (79 %, 211, 75.8 %, Node 20+, 615 plikow pochodza z
 sekcji obok; pilnuje `content.test.ts`).
-Stan: 5 grudnia 2026, PG 1.10.0 + eksport z 5 grudnia (prywatne PG: main `7c0c58e`; poprzednio 4 listopada, PG 1.9.0). Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
+Stan: 7 grudnia 2026, PG 1.11.0 (prywatne PG: main `c45605a`; poprzednio 5 grudnia, PG 1.10.0 + eksport). Liczby prywatne (testy, ochrona galezi, sekrety) z 5 grudnia. Wyjatek: zdanie o skillach (61 / 58 / 41) ma na stronie wlasna date 4 listopada (sekcja Prywatne). Liczby w obu jezykach musza byc identyczne — pilnuje tego
 `src/content/claude/content.test.ts`. Wersja PG stoi tez poza plikami tresci: opis strony w `src/routes/claude.tsx`
 (meta `description`, wyniki wyszukiwania i podglady linkow); ten sam test pilnuje, ze ma te sama wersje co `versionLine`.
-Data konca paska wersji stoi slownie w objasnieniu paska (`explain.*.ts`, klucz `strip`; ostatnie wydanie, 17 listopada).
+Data konca paska wersji stoi slownie w objasnieniu paska (`explain.*.ts`, klucz `strip`; ostatnie wydanie, 7 grudnia).
 Status rysunku rutyn (`figures.cadence.status`) ma wlasna date stanu rutyn (15 listopada: wlaczenie zegara kontroli
 zdrowia); obie sprawdzasz recznie. Kiedy przeliczasz: po wydaniu `kamiljan11/coding-higher-mind`
 albo gdy zdanie w artykule przestaje byc prawda (PG jest w trybie utrzymania, wiec rzadko).
@@ -20,18 +20,18 @@ tu jest tylko, co liczy dana komenda, bez prywatnych sciezek.
 
 ## Publiczne repo (kazdy moze przeliczyc)
 
-Checkout `kamiljan11/coding-higher-mind` po scaleniu eksportu z 5 grudnia (PR kamiljan11/coding-higher-mind#41 i #42, ten drugi scalony jako `b3201db`; ten sam wynik daje
-`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `7c0c58e`). Poprzedni stan: commit `7c26d75` (PG 1.9.0).
+Checkout `kamiljan11/coding-higher-mind` eksportu 1.11.0 z 7 grudnia (PR kamiljan11/coding-higher-mind#43, galaz `export/20261207-144321`; ten sam wynik daje
+`python3 ~/.claude/bin/pg-export-public.py --out <katalog>` na prywatnym `c45605a`). Poprzedni stan: `b3201db` (eksport z 5 grudnia).
 
-| liczba na stronie                                                   | komenda                                                                                                                                                                                                     | wynik 5.12              |
+| liczba na stronie                                                   | komenda                                                                                                                                                                                                     | wynik 7.12              |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 16 hookow na 8 zdarzeniach                                          | `python3 -c "import json;h=json.load(open('settings.pg-hooks.json'))['hooks'];print(len(h), len({c['command'].split('/')[-1].split()[0].strip('\"') for e in h.values() for m in e for c in m['hooks']}))"` | `8 16` (4.11: `8 14`)   |
-| 202 blizny                                                          | `grep -cE '^\| [A-Z][A-Z0-9-]+ \|' pg/cases.md`                                                                                                                                                             | 202 (4.11: 185)         |
-| 82 narzedzia, 76 zestawow testow                                    | `ls bin \| grep -v '^test_' \| grep -vc '^lib$'` ; `ls bin \| grep -c '^test_'`                                                                                                                             | 82 ; 76 (4.11: 61 ; 46) |
+| 16 hookow na 8 zdarzeniach                                          | `python3 -c "import json;h=json.load(open('settings.pg-hooks.json'))['hooks'];print(len(h), len({c['command'].split('/')[-1].split()[0].strip('\"') for e in h.values() for m in e for c in m['hooks']}))"` | `8 16` (5.12: `8 16`)   |
+| 211 blizn                                                           | `grep -cE '^\| [A-Z][A-Z0-9-]+ \|' pg/cases.md`                                                                                                                                                             | 211 (5.12: 202)         |
+| 83 narzedzia, 79 zestawow testow                                    | `ls bin \| grep -v '^test_' \| grep -vc '^lib$'` ; `ls bin \| grep -c '^test_'`                                                                                                                             | 83 ; 79 (5.12: 82 ; 76) |
 | 9 recenzentow (7 dzialow + weryfikator + adwokat diabla `catfish`)  | `ls agents \| grep -vc landscape-reader` (`landscape-reader` to czytnik obcych repo, nie recenzent)                                                                                                         | 9                       |
-| 19 skilli w eksporcie                                               | `python3 -c "import json;print(len(json.load(open('skills.json'))['skills']))"`                                                                                                                             | 19                      |
-| 573 pliki                                                           | `git ls-tree -r --name-only HEAD \| wc -l`                                                                                                                                                                  | 573 (4.11: 464)         |
-| 17 wersji w 67 dni (z dniem wydania 1.0.0)                          | `grep -E '^## \[?[0-9]' CHANGELOG.md` (1.0.0 = 2026-09-12 ... 1.10.0 = 2026-11-17)                                                                                                                          | 17 (4.11: 16)           |
+| 21 skilli w eksporcie                                               | `python3 -c "import json;print(len(json.load(open('skills.json'))['skills']))"`                                                                                                                             | 21 (5.12: 19)           |
+| 615 plikow                                                          | `git ls-tree -r --name-only HEAD \| wc -l`                                                                                                                                                                  | 615 (5.12: 573)         |
+| 18 wersji w 87 dni (z dniem wydania 1.0.0)                          | `grep -E '^## \[?[0-9]' CHANGELOG.md` (1.0.0 = 2026-09-12 ... 1.11.0 = 2026-12-07)                                                                                                                          | 18 (5.12: 17)           |
 | rundy recenzji 1.7.0 (1+11, 1+13, 0+11, 0+8, 0+9, 0+8, koncowe 1+2) | `pg/adr/0004-bramki-wdrozenia-bake-watch-rollback.md`, akapity "Aktualizacja v2" ... "v7-v8" (koncowe = r7 1 blocker + 1 major, r8 1 major)                                                                 | jak obok                |
 | progi 1.8.0 (400 -> 1500 linii, 6x w 3 plikach, ...)                | wpis `[1.8.0]` w `CHANGELOG.md`                                                                                                                                                                             | jak w tabeli kalibracji |
 
