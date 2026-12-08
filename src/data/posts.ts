@@ -90,7 +90,7 @@ export const POSTS: Post[] = [
         title: "7 zachowań AI, które Cię zawodzą, i zdania, które je naprawiają",
         description:
           "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem powtarzalnych zachowań, przy każdym gotowe zdanie do zwykłego czatu i sposób, w jaki pilnuję tego we własnym systemie.",
-        lead: "AI potrafi napisać „zrobione”, choć nic nie zrobiło. Kazałem AI przejrzeć skargi programistów i moje poprawki z ostatnich tygodni. Wyszło 7 powtarzalnych zachowań. Przy każdym dostajesz jedno zdanie do wpisania w zwykłym czacie i to, jak pilnuję tego u siebie. Całość z przykładami na ekranie pokazuję też w [filmie na YouTube](https://youtu.be/Y9b6oxJnbE0).",
+        lead: "AI potrafi napisać „zrobione”, choć nic nie zrobiło. Kazałem AI przejrzeć skargi programistów i moje poprawki z ostatnich tygodni. Wyszło 7 powtarzalnych zachowań. Przy każdym dostajesz jedno zdanie do wpisania w zwykłym czacie i to, jak pilnuję tego u siebie.",
         blocks: [
           {
             t: "p",
@@ -369,7 +369,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Te siedem zachowań traktuję jak mapę: pokazują, gdzie AI zawodzi, więc wiem, gdzie postawić zabezpieczenie. Nie mam wszystkiego rozwiązanego. Przy tym filmie wyszła kolejna dziura: nic nie sprawdzało, czy linki w moich tekstach prowadzą do prawdziwych stron. Przykłady na ekranie zobaczysz w [filmie](https://youtu.be/Y9b6oxJnbE0).",
+            text: "Te siedem zachowań traktuję jak mapę: pokazują, gdzie AI zawodzi, więc wiem, gdzie postawić zabezpieczenie. Nie mam wszystkiego rozwiązanego. Przy tym filmie wyszła kolejna dziura: nic nie sprawdzało, czy linki w moich tekstach prowadzą do prawdziwych stron. Źródła, na które się tu powołuję, i mój plik z bliznami pokazuję na ekranie w [filmie](https://youtu.be/Y9b6oxJnbE0) na górze strony.",
           },
           {
             t: "p",
@@ -381,7 +381,7 @@ export const POSTS: Post[] = [
         title: "7 ways AI lets you down, and the sentences that fix them",
         description:
           "AI agrees with you, makes things up and reports done when nothing was done. Seven repeatable behaviours, each with a sentence for an ordinary chat and the way I guard against it in my own system.",
-        lead: "AI can write done when nothing was done. I had AI go through developers' complaints and my own corrections from recent weeks. 7 repeatable behaviours came out. For each you get one sentence to type into an ordinary chat and how I guard against it myself. The whole thing, with examples on screen, is also in the [video on YouTube](https://youtu.be/Y9b6oxJnbE0).",
+        lead: "AI can write done when nothing was done. I had AI go through developers' complaints and my own corrections from recent weeks. 7 repeatable behaviours came out. For each you get one sentence to type into an ordinary chat and how I guard against it myself.",
         blocks: [
           {
             t: "p",
@@ -656,7 +656,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "I treat these seven behaviours as a map: they show where AI fails, so I know where to put a safeguard. I have not solved everything; this video showed another gap: nothing checked whether the links in my texts lead to real pages. You can see the examples on screen in the [video](https://youtu.be/Y9b6oxJnbE0).",
+            text: "I treat these seven behaviours as a map: they show where AI fails, so I know where to put a safeguard. I have not solved everything; this video showed another gap: nothing checked whether the links in my texts lead to real pages. The sources I cite here and my scars file are on screen in the [video](https://youtu.be/Y9b6oxJnbE0) at the top of the page.",
           },
           {
             t: "p",
