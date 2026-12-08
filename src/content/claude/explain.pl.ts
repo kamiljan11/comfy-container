@@ -75,7 +75,7 @@ export const explainPl: Explains = {
     {
       id: "branch-4",
       term: "Spisane zasady",
-      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 202 „blizny”, czyli prawdziwe porażki z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
+      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 211 „blizn”, czyli prawdziwe porażki z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
     },
     {
       id: "branch-5",
@@ -206,7 +206,7 @@ export const explainPl: Explains = {
     {
       id: "step-2",
       term: "Zapisanie blizny",
-      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Jest ich 202. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
+      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Jest ich 211. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
     },
     {
       id: "step-3",
@@ -591,7 +591,7 @@ export const explainPl: Explains = {
     {
       id: "strip",
       term: "Pasek kalendarza",
-      body: "Jedna komórka na dzień, od 12 września do 17 listopada. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.",
+      body: "Jedna komórka na dzień, od 12 września do 7 grudnia. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.",
     },
     {
       id: "number",
@@ -633,7 +633,7 @@ export const explainPl: Explains = {
     {
       id: "back",
       term: "Deinstalator",
-      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczny eksport z 5 grudnia ma 573 pliki, oczyszczonych z prywatnych danych.",
+      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczny eksport z 7 grudnia ma 615 plików, oczyszczonych z prywatnych danych.",
     },
   ],
 };
