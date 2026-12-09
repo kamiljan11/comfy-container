@@ -1,3 +1,4 @@
+import { SAME_AS } from "@/lib/social";
 import {
   Outlet,
   Link,
@@ -39,7 +40,7 @@ const PERSON_SCHEMA = {
     "LLM Workflows",
     "Voice Agents",
   ],
-  sameAs: ["https://linkedin.com/in/kamiljan11", "https://github.com/kamiljan11"],
+  sameAs: SAME_AS,
   author: [
     {
       "@type": "Book",

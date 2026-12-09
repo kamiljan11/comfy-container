@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/social";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { T, type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
@@ -142,13 +143,18 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="https://linkedin.com/in/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href="https://github.com/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.github} target="_blank" rel="noreferrer">
                 GitHub
+              </a>
+            </li>
+            <li>
+              <a href={SOCIAL.youtube} target="_blank" rel="noreferrer">
+                YouTube
               </a>
             </li>
           </ul>
