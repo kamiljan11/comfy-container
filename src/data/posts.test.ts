@@ -116,6 +116,15 @@ describe("posts", () => {
     expect(findPost("dane-klienta-w-czacie-ai")?.external?.url).toBe(
       "https://torzeszow.pl/news/wklejasz-do-czatu-ai-maila-od-klienta-najpierw-usun-z-niego-nazwisko-adres-i-numery",
     );
+    expect(findPost("ksef-najmniejsze-firmy")?.external?.url).toBe(
+      "https://torzeszow.pl/news/od-1-stycznia-ksef-takze-dla-najmniejszych-firm-kary-odroczone-ale-obowiazek-zostaje",
+    );
+    expect(findPost("aplikacje-rozbierajace-zakazane")?.external?.url).toBe(
+      "https://torzeszow.pl/news/aplikacje-ai-rozbierajace-ludzi-ze-zdjec-zakazane-od-2-grudnia-gdzie-zglosic-przerobke",
+    );
+    expect(findPost("ksef-bez-przepisywania")?.external?.url).toBe(
+      "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy",
+    );
   });
 
   it("the video post embeds its video in both languages", () => {
