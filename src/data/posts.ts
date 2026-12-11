@@ -65,6 +65,13 @@ const HALUCYNACJE_NSA =
 const DANE_KLIENTA =
   "https://torzeszow.pl/news/wklejasz-do-czatu-ai-maila-od-klienta-najpierw-usun-z-niego-nazwisko-adres-i-numery";
 
+const KSEF_NAJMNIEJSZE_FIRMY =
+  "https://torzeszow.pl/news/od-1-stycznia-ksef-takze-dla-najmniejszych-firm-kary-odroczone-ale-obowiazek-zostaje";
+const APLIKACJE_ROZBIERAJACE =
+  "https://torzeszow.pl/news/aplikacje-ai-rozbierajace-ludzi-ze-zdjec-zakazane-od-2-grudnia-gdzie-zglosic-przerobke";
+const KSEF_BEZ_PRZEPISYWANIA =
+  "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy";
+
 const MONITOR = {
   t: "img",
   src: "/blog/claude-autoshutdown/monitor.webp",
@@ -73,6 +80,75 @@ const MONITOR = {
 } as const;
 
 export const POSTS: Post[] = [
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-08 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-bez-przepisywania",
+    date: "2026-12-08",
+    external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-bez-przepisywania/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane, z napisem: Faktura z KSeF nie wymaga przepisywania.",
+        en: "A woman in glasses at a desk using a calculator and writing down figures, with the Polish title: an invoice from KSeF does not need retyping.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Faktura z KSeF nie wymaga przepisywania. Od stycznia system obejmie też najmniejsze firmy. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Napisałem dla toRzeszów.pl, dlaczego faktury z KSeF nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu kosztuje to Twoją firmę.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego faktury z Krajowego Systemu e-Faktur nie trzeba przepisywać do programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Od 1 lutego 2026 r. każda firma odbiera faktury w KSeF, a w pierwszych dwóch miesiącach system przyjął **ponad 87 mln faktur**. Od **1 stycznia 2027 r.** dołączą ostatni, m.in. firmy ze sprzedażą na fakturach do 10 tys. zł brutto miesięcznie. Kary za błędy mają być odroczone do końca 2027 r., ale sam obowiązek zostaje.",
+          },
+          {
+            t: "p",
+            text: "Faktura w KSeF to plik XML, w którym każda informacja ma **stałe miejsce**: NIP w polu na NIP, kwota podatku w polu na podatek. PDF powstał dla ludzkiego oka, plik z KSeF jest od razu dla programu. Żeby trafił do programu sam, **nie potrzeba AI**, wystarczy zwykła automatyzacja.",
+          },
+          { t: "h2", id: "co-radze", text: "Co możesz zrobić w dziesięć minut" },
+          {
+            t: "list",
+            items: [
+              "**Policz faktury** kosztowe z ostatniego miesiąca.",
+              "**Zmierz jedną.** Przy 80 fakturach i trzech minutach na każdą wychodzą cztery godziny miesięcznie.",
+              "**Zapytaj**, czy Twój program albo biuro rachunkowe pobiera faktury z KSeF samo.",
+              "**Zapisz się na bezpłatne szkolenie** „Środy z KSeF” podkarpackiej administracji skarbowej.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście opisuję też trzy sposoby, żeby skończyć z przepisywaniem, od darmowej e-mikrofirmy po własną automatyzację, oraz na co uważać, kiedy faktury przychodzą same: fałszywe faktury w KSeF i token, który trzeba chronić jak dane do logowania w banku.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "An invoice from KSeF does not need retyping. From January the system covers the smallest firms too. My article on toRzeszów.pl",
+        description:
+          "From 1 January KSeF, Poland's national e-invoicing system, covers the last group of firms. I wrote for toRzeszów.pl why its invoices need no retyping from PDFs. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on why invoices from KSeF, Poland's national e-invoicing system, do not need to be retyped. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "An invoice in KSeF is an XML file where every piece of data has a **fixed place**, so a program can read it directly. A PDF is made for the human eye. Getting KSeF invoices into your software takes plain automation, **no AI needed**.",
+          },
+          {
+            t: "p",
+            text: "The article gives a ten-minute test: count last month's cost invoices, time how long one takes to retype, and ask whether your accounting software already downloads them from KSeF by itself.",
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "7-zachowan-ai-ktore-cie-zawodza",
     date: "2026-12-06",
@@ -661,6 +737,75 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "Do not start by building a system. Start with a habit: do not take AI at its word. And if you want to bring AI into your company, write to me through this site. Which of these seven behaviours do you see most often?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-30 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "aplikacje-rozbierajace-zakazane",
+    date: "2026-11-30",
+    external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/aplikacje-rozbierajace-zakazane/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie, z napisem: Aplikacje rozbierające ze zdjęć zakazane od 2 grudnia.",
+        en: "A teenage girl looking sadly at her phone by a window, with the Polish title: AI apps that undress people in photos banned from 2 December.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Aplikacje AI „rozbierające” ludzi ze zdjęć zakazane od 2 grudnia. Gdzie zgłosić przeróbkę. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 2 grudnia 2026 r. w całej Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Napisałem dla toRzeszów.pl, kogo obejmuje zakaz i co zrobić, gdy ktoś przerobi zdjęcie.",
+        lead: "Napisałem dla toRzeszów.pl tekst o nowym unijnym zakazie aplikacji AI, które „rozbierają” ludzi na zdjęciach, i o tym, gdzie zgłosić przerobione zdjęcie. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Podkarpacka policja nagrała z uczniami z Tyczyna spot o Mai, której wizerunek trafia do fałszywego materiału przerobionego przez AI. Dyżurnet.pl, zespół NASK, odnotował w 2025 r. **wzrost o prawie 300 proc.** liczby wygenerowanych lub przerobionych materiałów przedstawiających seksualne wykorzystywanie dzieci.",
+          },
+          {
+            t: "p",
+            text: "Od **2 grudnia 2026 r.** akt o AI zakazuje wprowadzania na rynek programów, które bez zgody tworzą realistyczne intymne zdjęcia albo nagrania osoby, którą da się rozpoznać. Pod zakaz mogą podpaść też **zwykłe generatory obrazów**, jeśli robią to bez trudu, bo dostawca nie założył blokad.",
+          },
+          { t: "h2", id: "co-radze", text: "Co zrobić, gdy ktoś przerobi zdjęcie" },
+          {
+            t: "list",
+            items: [
+              "**Nie przesyłaj materiału dalej**, bo każde kolejne udostępnienie zwiększa krzywdę.",
+              "**Powiedz dorosłemu**, któremu ufasz, a przy podejrzeniu przestępstwa zawiadom komisariat.",
+              "**Zapisz tylko adres** strony albo nazwę profilu. Jeśli materiał przedstawia dziecko, nie rób zrzutu ekranu i nie pobieraj go.",
+              "**Zgłoś treść na dyzurnet.pl**, a aplikację w skardze do Komisji Rozwoju i Bezpieczeństwa Sztucznej Inteligencji.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście wyjaśniam też, czego zakaz nie zmienia, oraz drugą zmianę z 2 grudnia: obowiązek oznaczania treści z generatorów AI, który ciąży na ich dostawcach.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "AI apps that undress people in photos are banned from 2 December. Where to report a fake. My article on toRzeszów.pl",
+        description:
+          "From 2 December 2026 the EU bans AI programs that undress people in photos without consent. I wrote for toRzeszów.pl who the ban covers and what to do when someone fakes a photo. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on the new EU ban on AI apps that undress people in photos. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "From **2 December 2026** the EU AI Act bans programs that create realistic intimate images of a recognisable person without consent. Ordinary image generators can fall under it too if they do this easily because the provider added no safeguards.",
+          },
+          {
+            t: "p",
+            text: "The article lists the steps for a family: do not forward the material, tell a trusted adult, note only the address, and report the content to Dyżurnet.pl and the app to the Polish AI commission.",
           },
         ],
       },
@@ -1456,6 +1601,76 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "In your work with AI, does anyone check “done” before you call the matter closed?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-02 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-najmniejsze-firmy",
+    date: "2026-11-02",
+    external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
+    // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
+    // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
+    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-najmniejsze-firmy/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop, z napisem: Od 1 stycznia KSeF także dla najmniejszych firm.",
+        en: "A woman at a desk going through receipts next to a calculator and a laptop, with the Polish title: KSeF for the smallest firms from 1 January.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Od 1 stycznia KSeF także dla najmniejszych firm. Kary odroczone, ale obowiązek zostaje. Mój tekst na toRzeszów.pl",
+        description:
+          "Firmy, które sprzedają na fakturach za nie więcej niż 10 tys. zł brutto miesięcznie, od 1 stycznia 2027 r. też muszą korzystać z KSeF. Napisałem dla toRzeszów.pl, kogo to dotyczy i jak zacząć za darmo.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, kogo od 1 stycznia obejmie Krajowy System e-Faktur i jak korzystać z niego bez kupowania programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Do końca 2026 r. poza KSeF mogą fakturować firmy, których sprzedaż na fakturach nie przekracza **10 tys. zł brutto miesięcznie**. Kto w którymś miesiącu przebije limit, musi wystawić w KSeF już fakturę, która go przebiła, i wszystkie kolejne. Od **1 stycznia 2027 r.** limit przestaje mieć znaczenie.",
+          },
+          {
+            t: "p",
+            text: "Rząd chce, żeby za błędy przy stosowaniu KSeF **nie karano do końca 2027 r.**, ale to projekt ustawy, a ministerstwo nie rezygnuje z samego obowiązku. Do wystawiania faktur w KSeF **nie trzeba kupować programu**: ministerstwo udostępnia za darmo m.in. e-mikrofirmę i Aplikację Podatnika KSeF.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Sprawdź, czy limit nie został już przekroczony.**",
+              "**Wybierz narzędzie** i ustal, kto w firmie albo w biurze rachunkowym ma dostęp do KSeF.",
+              "**Wygeneruj certyfikat KSeF**, który przyda się przy wystawianiu faktury bez internetu.",
+              "**Wystaw pierwszą fakturę w KSeF jeszcze w grudniu**, zanim system stanie się obowiązkowy.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście piszę też, kiedy firmie opłaca się automatyczna obsługa faktur kosztowych z KSeF, a kiedy lepiej zostać przy darmowych narzędziach ministerstwa.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "From 1 January KSeF covers the smallest firms too. Fines are postponed, the obligation stays. My article on toRzeszów.pl",
+        description:
+          "From 1 January 2027 even firms invoicing up to 10,000 PLN gross a month must use KSeF, Poland's national e-invoicing system. I wrote for toRzeszów.pl who it covers and how to start for free. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on who KSeF, Poland's national e-invoicing system, covers from 1 January and how to use it for free. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "Until the end of 2026, firms invoicing up to **10,000 PLN gross a month** can still issue invoices outside KSeF. From **1 January 2027** that exception ends. The government plans no fines for KSeF mistakes until the end of 2027, but the obligation itself stays.",
+          },
+          {
+            t: "p",
+            text: "The article explains the free tools from the Ministry of Finance and gives a checklist for December: check the limit, pick a tool, set up access and issue the first invoice in KSeF before the new year.",
           },
         ],
       },
