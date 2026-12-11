@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/social";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import Hero3D from "./Hero3D";
@@ -634,12 +635,16 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
             </a>
             <div className="contact-alts">
               {t.contact.findMe}
-              <a href="https://linkedin.com/in/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
               &middot;
-              <a href="https://github.com/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.github} target="_blank" rel="noreferrer">
                 GitHub
+              </a>
+              &middot;
+              <a href={SOCIAL.youtube} target="_blank" rel="noreferrer">
+                YouTube
               </a>
               &middot;
               <a href="/cv">CV</a>
