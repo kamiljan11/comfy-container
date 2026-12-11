@@ -110,9 +110,9 @@ export const POSTS: Post[] = [
             t: "list",
             items: [
               "Polska: pierwszy wyrok o głosie lektora podrobionym przez AI, MON kupuje AI od Palantira, nowy Bielik, dane GUS o tym, ilu Polaków korzysta z AI, i jak nie dać się oszukać sklonowanym głosem.",
-              "Pieniądze: Anthropic wchodzi na Nasdaq, a Nvidia w ciągu niespełna dwóch tygodni traci i odzyskuje prezesa.",
+              "Pieniądze: Anthropic wchodzi na Nasdaq, a Nvidia w listopadzie traci i odzyskuje prezesa.",
               "Modele: Claude Fable 5.2, GPT-6.2 i Gemini 4 oraz ranking tego, czego ludzie naprawdę używają.",
-              "Bezpieczeństwo: ostrzeżenie FBI przed narzędziem, w którym agenci AI włamują się prawie bez człowieka.",
+              "Bezpieczeństwo: ostrzeżenie FBI przed narzędziem, w którym agenci AI włamują się sami.",
               "Na koniec branża miesiąca (HR), ciekawostka i kalendarz na grudzień.",
             ],
           },
@@ -123,7 +123,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "kolejny-odcinek", text: "Kolejny odcinek" },
           {
             t: "p",
-            text: "Odcinek o grudniu wyjdzie na początku stycznia. Jaką branżę mam w nim wziąć pod lupę? Napisz w komentarzu pod filmem, wygrywa ta z największą liczbą głosów.",
+            text: "Jaką branżę mam wziąć pod lupę w odcinku o grudniu? Napisz w komentarzu pod filmem, wygrywa ta z największą liczbą głosów.",
           },
         ],
       },
@@ -144,9 +144,9 @@ export const POSTS: Post[] = [
             t: "list",
             items: [
               "Poland: the first ruling on a voice actor's voice faked with AI, the defence ministry buys AI from Palantir, a new Bielik model, Statistics Poland on how many Poles use AI, and how to spot a cloned-voice scam.",
-              "Money: Anthropic lists on Nasdaq, and Nvidia loses and regains its CEO in under two weeks.",
+              "Money: Anthropic lists on Nasdaq, and Nvidia loses and regains its CEO in November.",
               "Models: Claude Fable 5.2, GPT-6.2 and Gemini 4, plus a ranking of what people actually use.",
-              "Security: an FBI warning about a tool in which AI agents break in almost without a human.",
+              "Security: an FBI warning about a tool in which AI agents break in on their own.",
               "And the industry of the month (HR), a curiosity and the December calendar.",
             ],
           },
@@ -157,7 +157,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "next-episode", text: "Next episode" },
           {
             t: "p",
-            text: "The December episode comes out in early January. Which industry should it look at? Say so in a comment under the video; the one with the most votes wins.",
+            text: "Which industry should the December episode look at? Say so in a comment under the video; the one with the most votes wins.",
           },
         ],
       },
