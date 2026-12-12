@@ -1,13 +1,17 @@
-// "Wybrane projekty": the year speaks the page's language, never wraps, and
+// "Wybrane projekty": an open year speaks the page's language, never wraps, and
 // the hover arrow never lands on it (Kamil's screenshot showed the arrow over
 // "2021–now"). Waits on the arrow's own end state, not on a timer.
 import { test, expect, type Page } from "@playwright/test";
 
-async function firstRow(page: Page, lang: "pl" | "en") {
+async function openYearRow(page: Page, lang: "pl" | "en", label: string) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/?lang=${lang}`);
   await page.waitForLoadState("networkidle");
-  const row = page.locator(".work-row-link").first();
+  // the first row whose year is still open ("now" / "obecnie"); ended projects show a closed range
+  const row = page
+    .locator(".work-row-link")
+    .filter({ has: page.locator(".work-year", { hasText: label }) })
+    .first();
   await row.scrollIntoViewIfNeeded();
   // the row slides in on reveal (up, and sideways since the alternating
   // slide-in); hovering a moving row loses the pointer, so wait for both axes
@@ -30,7 +34,7 @@ for (const [lang, label] of [
   test(`${lang}: the year reads '${label}', stays on one line, and the arrow clears it`, async ({
     page,
   }) => {
-    const row = await firstRow(page, lang);
+    const row = await openYearRow(page, lang, label);
     const year = row.locator(".work-year");
     await expect(year).toContainText(label);
     await expect(year).toHaveCSS("white-space", "nowrap");
