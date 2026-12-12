@@ -61,10 +61,16 @@ describe("skillsCatalog", () => {
   it("detects the description language for the lang attribute", () => {
     expect(detectLang("Recenzja dzialowa diffu: finderzy rownolegle i weryfikator")).toBe("pl");
     expect(detectLang("Systematyczny debugging zamiast zgadywania i latania objawow")).toBe("pl");
-    // real snapshot entries: an English text naming toRzeszów stays English, a short Polish one is Polish
+    // real snapshot entries (skills.json of 2026-12-05): an English source description stays English, a Polish one is Polish
     const summary = (name: string) => raw.skills.find((x) => x.name === name)?.summary ?? "";
-    expect(detectLang(summary("humanizer"))).toBe("en");
-    expect(detectLang(summary("ultra-loop"))).toBe("pl");
+    expect(detectLang(summary("verify-audit"))).toBe("en");
+    expect(detectLang(summary("systematic-debugging"))).toBe("pl");
+    // a Polish place name inside an English sentence does not flip it (was the humanizer entry before 2026-12-05)
+    expect(
+      detectLang(
+        "Every piece of writing that leaves the workshop (social posts, captions, emails, newsletters, video scripts, YouTube descriptions, articles and columns such as toRzeszów, portfolio and case studies, client documents, website copy, outreach…",
+      ),
+    ).toBe("en");
     expect(detectLang("Master architecture-decision skill: choose the right architecture")).toBe(
       "en",
     );

@@ -36,7 +36,7 @@
     {
       "name": "verify-audit",
       "category": "Review i jakosc",
-      "summary": "Adversarial verification protocol.",
+      "summary": "Adversarial verification: treat a claim as FALSE until the live source proves it.",
       "plugin": true,
       "path": "skills/verify-audit",
       "files": 1,
@@ -46,7 +46,7 @@
     {
       "name": "ultra-loop",
       "category": "Petle agentow",
-      "summary": "Autonomiczna metoda „poproś raz → zbiegnij do perfekcji\".",
+      "summary": "Autonomous 'ask once, converge to done': sets a definition-of-done rubric, then loops implement -> verify -> deploy -> score until every dimension hits target or only human blockers remain.",
       "plugin": true,
       "path": "skills/ultra-loop",
       "files": 1,
@@ -56,7 +56,7 @@
     {
       "name": "gauntlet-build",
       "category": "Petle agentow",
-      "summary": "Multiagentowa pętla budowy „spec → jednostki → builder/krytyk (świeży kontekst) → bramki deterministyczne → weryfikator → fix → aż do poprzeczki\".",
+      "summary": "Multi-agent build loop from an existing spec: units -> builder/critic with fresh context -> deterministic gates -> verifier -> fix, until the bar is met.",
       "plugin": true,
       "path": "skills/gauntlet-build",
       "files": 5,
@@ -66,10 +66,10 @@
     {
       "name": "architecture-advisor",
       "category": "Architektura i decyzje",
-      "summary": "Master architecture-decision skill: choose the right architecture for a new project, audit an existing one, and propose changes — through trade-offs and real context, not hype.",
+      "summary": "Architecture decisions through trade-offs and real context, not hype (may answer 'you don't need that yet'): stack for a new project, audit of an existing one, how it should evolve.",
       "plugin": true,
       "path": "skills/architecture-advisor",
-      "files": 22,
+      "files": 32,
       "summary_pl": "Decyzje architektoniczne przez kompromisy i realny kontekst, a nie modę: wybór architektury nowego projektu, audyt istniejącej i propozycje zmian.",
       "summary_en": "Architecture decisions through trade-offs and real context, not hype: choosing an architecture for a new project, auditing an existing one and proposing changes."
     },
@@ -116,7 +116,7 @@
     {
       "name": "diagrams",
       "category": "Architektura i decyzje",
-      "summary": "Auto-generates and updates architecture diagrams whenever a system, flow, or structure is being designed, discussed, or built.",
+      "summary": "Picks the RIGHT diagram for the question and the reader (catalog: C4 Context / Container / Component / Deployment / Dynamic / Landscape, plus sequence, ER, state, process, context map, journey), draws it in Mermaid in the repo, and keeps…",
       "plugin": true,
       "path": "skills/diagrams",
       "files": 1,
@@ -126,7 +126,7 @@
     {
       "name": "humanizer",
       "category": "Pisanie",
-      "summary": "Every piece of writing that leaves the workshop (social posts, captions, emails, newsletters, video scripts, YouTube descriptions, articles and columns such as toRzeszów, portfolio and case studies, client documents, website copy, outreach…",
+      "summary": "Also on \"brzmi jak AI\", \"zrób to bardziej ludzkie\", \"humanize this\", \"za sztywne\".",
       "plugin": true,
       "path": "skills/humanizer",
       "files": 3,
@@ -136,7 +136,7 @@
     {
       "name": "book-typesetting",
       "category": "Pisanie",
-      "summary": "Turn raw text/markdown (including messy webpage captures) into a professionally typeset, navigable book PDF — without changing a word of the author's content.",
+      "summary": "Typeset raw text or markdown (incl.",
       "plugin": true,
       "path": "skills/book-typesetting",
       "files": 3,
@@ -146,7 +146,7 @@
     {
       "name": "landing-design-patterns",
       "category": "Frontend",
-      "summary": "Katalog sprawdzonych „bajerów” projektowych do landingów B2B (Next.js + Tailwind 4) z gotowym kodem: przycisk z wędrującym światłem po obrysie, skośne panele menu, lista 01-06 z panelem (ARIA tabs), talia kart sticky, karty procesu na tle…",
+      "summary": "Proven B2B landing patterns with ready code (Next.js + Tailwind 4): light-tracing button, skewed menu panels, 01-06 list with panel (ARIA tabs), sticky card deck, dotted process cards, app-screen hero carousel.",
       "plugin": true,
       "path": "skills/landing-design-patterns",
       "files": 1,
@@ -156,17 +156,17 @@
     {
       "name": "mobile-optimization",
       "category": "Frontend",
-      "summary": "Mobile optimization system — audits a site's mobile version with real measurements (touch targets, input font sizes, Core Web Vitals, overflow, images), diagnoses against current standards, and applies fixes plus app-like patterns (toggles…",
+      "summary": "Audits a site's mobile version with real measurements (touch targets, input fonts, Core Web Vitals, overflow, images) and applies fixes plus app-like patterns (carousels, accordions, bottom sheets, skeletons).",
       "plugin": true,
       "path": "skills/mobile-optimization",
-      "files": 9,
+      "files": 11,
       "summary_pl": "Audyt wersji mobilnej na prawdziwych pomiarach (cele dotyku, czcionki, Core Web Vitals, przepełnienia, obrazy) i poprawki, także wzorce znane z aplikacji.",
       "summary_en": "Audits a site's mobile version with real measurements (touch targets, font sizes, Core Web Vitals, overflow, images) and applies fixes, including app-like patterns."
     },
     {
       "name": "web-bajery",
       "category": "Frontend",
-      "summary": "Encyklopedia ~230 efektow webowych (\"bajerow\"): nazwany katalog z fraza do googlowania, biblioteka i tagiem mobile dla kazdego.",
+      "summary": "Catalog of ~230 named web effects (search phrase, library, mobile tag).",
       "plugin": true,
       "path": "skills/web-bajery",
       "files": 16,

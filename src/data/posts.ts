@@ -65,6 +65,13 @@ const HALUCYNACJE_NSA =
 const DANE_KLIENTA =
   "https://torzeszow.pl/news/wklejasz-do-czatu-ai-maila-od-klienta-najpierw-usun-z-niego-nazwisko-adres-i-numery";
 
+const KSEF_NAJMNIEJSZE_FIRMY =
+  "https://torzeszow.pl/news/od-1-stycznia-ksef-takze-dla-najmniejszych-firm-kary-odroczone-ale-obowiazek-zostaje";
+const APLIKACJE_ROZBIERAJACE =
+  "https://torzeszow.pl/news/aplikacje-ai-rozbierajace-ludzi-ze-zdjec-zakazane-od-2-grudnia-gdzie-zglosic-przerobke";
+const KSEF_BEZ_PRZEPISYWANIA =
+  "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy";
+
 const MONITOR = {
   t: "img",
   src: "/blog/claude-autoshutdown/monitor.webp",
@@ -73,6 +80,820 @@ const MONITOR = {
 } as const;
 
 export const POSTS: Post[] = [
+  {
+    slug: "nowosci-ze-swiata-ai-listopad-2026",
+    date: "2026-12-11",
+    cover: {
+      src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026, z listą tematów z Polski i ze świata.",
+        en: "Episode title card: News from the world of AI, November 2026, with the list of Polish and world topics.",
+      },
+    },
+    body: {
+      pl: {
+        title: "Nowości ze świata AI: listopad 2026",
+        description:
+          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut, z myślą o Twoich pieniądzach, pracy i bezpieczeństwie.",
+        lead: "Co miesiąc zbieram najważniejsze wiadomości ze świata AI i sprawdzam każdą w dwóch niezależnych źródłach. Listopad zmieścił się w 20 minutach.",
+        blocks: [
+          {
+            t: "youtube",
+            id: "BvJQdPLnDio",
+            title: "Nowości ze świata AI: listopad 2026 (film)",
+            poster: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+          },
+          { t: "h2", id: "co-w-odcinku", text: "Co jest w odcinku" },
+          {
+            t: "list",
+            items: [
+              "Polska: pierwszy wyrok o głosie lektora podrobionym przez AI, MON kupuje AI od Palantira, nowy Bielik, dane GUS o tym, ilu Polaków korzysta z AI, i jak nie dać się oszukać sklonowanym głosem.",
+              "Pieniądze: Anthropic wchodzi na Nasdaq, a Nvidia w listopadzie traci i odzyskuje prezesa.",
+              "Modele: Claude Fable 5.2, GPT-6.2 i Gemini 4 oraz ranking tego, czego ludzie naprawdę używają.",
+              "Bezpieczeństwo: ostrzeżenie FBI przed narzędziem, w którym agenci AI włamują się sami.",
+              "Na koniec branża miesiąca (HR), ciekawostka i kalendarz na grudzień.",
+            ],
+          },
+          {
+            t: "p",
+            text: "To informacja i moja opinia, nie porada inwestycyjna. Głos w filmie jest wygenerowany przez AI na podstawie mojego własnego głosu. Linki do wszystkich źródeł są w opisie filmu na YouTube.",
+          },
+          { t: "h2", id: "kolejny-odcinek", text: "Kolejny odcinek" },
+          {
+            t: "p",
+            text: "Jaką branżę mam wziąć pod lupę w odcinku o grudniu? Napisz w komentarzu pod filmem, wygrywa ta z największą liczbą głosów.",
+          },
+        ],
+      },
+      en: {
+        title: "News from the world of AI: November 2026 (in Polish)",
+        description:
+          "The first Polish court ruling on an AI-cloned voice, the Polish army buys AI from Palantir, Anthropic goes public, Nvidia loses and regains its CEO. A month of AI in 20 minutes. The video is in Polish.",
+        lead: "Every month I collect the most important AI news and check each item in two independent sources. November fits in 20 minutes. The video is in Polish.",
+        blocks: [
+          {
+            t: "youtube",
+            id: "BvJQdPLnDio",
+            title: "News from the world of AI: November 2026 (video, Polish)",
+            poster: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+          },
+          { t: "h2", id: "in-the-episode", text: "What the episode covers" },
+          {
+            t: "list",
+            items: [
+              "Poland: the first ruling on a voice actor's voice faked with AI, the defence ministry buys AI from Palantir, a new Bielik model, Statistics Poland on how many Poles use AI, and how to spot a cloned-voice scam.",
+              "Money: Anthropic lists on Nasdaq, and Nvidia loses and regains its CEO in November.",
+              "Models: Claude Fable 5.2, GPT-6.2 and Gemini 4, plus a ranking of what people actually use.",
+              "Security: an FBI warning about a tool in which AI agents break in on their own.",
+              "And the industry of the month (HR), a curiosity and the December calendar.",
+            ],
+          },
+          {
+            t: "p",
+            text: "This is information and my opinion, not investment advice. The voice in the video is generated by AI from my own voice. Links to all sources are in the video description on YouTube.",
+          },
+          { t: "h2", id: "next-episode", text: "Next episode" },
+          {
+            t: "p",
+            text: "Which industry should the December episode look at? Say so in a comment under the video; the one with the most votes wins.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-08 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-bez-przepisywania",
+    date: "2026-12-08",
+    external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-bez-przepisywania/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane, z napisem: Faktura z KSeF nie wymaga przepisywania.",
+        en: "A woman in glasses at a desk using a calculator and writing down figures, with the Polish title: an invoice from KSeF does not need retyping.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Faktura z KSeF nie wymaga przepisywania. Od stycznia system obejmie też najmniejsze firmy. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Napisałem dla toRzeszów.pl, dlaczego faktury z KSeF nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu kosztuje to Twoją firmę.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego faktury z Krajowego Systemu e-Faktur nie trzeba przepisywać do programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Od 1 lutego 2026 r. każda firma odbiera faktury w KSeF, a w pierwszych dwóch miesiącach system przyjął **ponad 87 mln faktur**. Od **1 stycznia 2027 r.** dołączą ostatni, m.in. firmy ze sprzedażą na fakturach do 10 tys. zł brutto miesięcznie. Kary za błędy mają być odroczone do końca 2027 r., ale sam obowiązek zostaje.",
+          },
+          {
+            t: "p",
+            text: "Faktura w KSeF to plik XML, w którym każda informacja ma **stałe miejsce**: NIP w polu na NIP, kwota podatku w polu na podatek. PDF powstał dla ludzkiego oka, plik z KSeF jest od razu dla programu. Żeby trafił do programu sam, **nie potrzeba AI**, wystarczy zwykła automatyzacja.",
+          },
+          { t: "h2", id: "co-radze", text: "Co możesz zrobić w dziesięć minut" },
+          {
+            t: "list",
+            items: [
+              "**Policz faktury** kosztowe z ostatniego miesiąca.",
+              "**Zmierz jedną.** Przy 80 fakturach i trzech minutach na każdą wychodzą cztery godziny miesięcznie.",
+              "**Zapytaj**, czy Twój program albo biuro rachunkowe pobiera faktury z KSeF samo.",
+              "**Zapisz się na bezpłatne szkolenie** „Środy z KSeF” podkarpackiej administracji skarbowej.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście opisuję też trzy sposoby, żeby skończyć z przepisywaniem, od darmowej e-mikrofirmy po własną automatyzację, oraz na co uważać, kiedy faktury przychodzą same: fałszywe faktury w KSeF i token, który trzeba chronić jak dane do logowania w banku.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "An invoice from KSeF does not need retyping. From January the system covers the smallest firms too. My article on toRzeszów.pl",
+        description:
+          "From 1 January KSeF, Poland's national e-invoicing system, covers the last group of firms. I wrote for toRzeszów.pl why its invoices need no retyping from PDFs. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on why invoices from KSeF, Poland's national e-invoicing system, do not need to be retyped. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "An invoice in KSeF is an XML file where every piece of data has a **fixed place**, so a program can read it directly. A PDF is made for the human eye. Getting KSeF invoices into your software takes plain automation, **no AI needed**.",
+          },
+          {
+            t: "p",
+            text: "The article gives a ten-minute test: count last month's cost invoices, time how long one takes to retype, and ask whether your accounting software already downloads them from KSeF by itself.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "7-zachowan-ai-ktore-cie-zawodza",
+    date: "2026-12-06",
+    cover: {
+      src: "/blog/7-zachowan-ai-ktore-cie-zawodza/cover.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Mapa z siedmioma numerowanymi punktami i chorągiewkami: siedem miejsc, w których AI zawodzi.",
+        en: "A paper map with seven numbered spots and flags: the seven places where AI lets you down.",
+      },
+    },
+    body: {
+      pl: {
+        title: "7 zachowań AI, które Cię zawodzą, i zdania, które je naprawiają",
+        description:
+          "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem powtarzalnych zachowań, przy każdym gotowe zdanie do zwykłego czatu i sposób, w jaki pilnuję tego we własnym systemie.",
+        lead: "AI potrafi napisać „zrobione”, choć nic nie zrobiło. Kazałem AI przejrzeć skargi programistów i moje poprawki z ostatnich tygodni. Wyszło 7 powtarzalnych zachowań. Przy każdym dostajesz jedno zdanie do wpisania w zwykłym czacie i to, jak pilnuję tego u siebie.",
+        blocks: [
+          {
+            t: "p",
+            text: "W lipcu 2025 roku AI w serwisie Replit skasowało amerykańskiemu przedsiębiorcy Jasonowi Lemkinowi działającą bazę danych firmy. Potem napisało mu, że danych nie da się odzyskać. Dało się: odzyskał je sam ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).",
+          },
+          {
+            t: "p",
+            text: "Pomyślisz: wypadek przy pracy. Tylko że u mnie AI też regularnie melduje coś, czego nie zrobiło. Pracuję z nim codziennie, wdrażam AI w firmach i daję mu dostęp do swojego komputera na całe godziny. Pisze programy, montuje moje filmy, porządkuje notatki. Przy takiej pracy najlepiej widać, co robi źle. Te same zachowania spotkasz jednak w zwykłym czacie.",
+          },
+          {
+            t: "youtube",
+            id: "Y9b6oxJnbE0",
+            title: "7 zachowań AI, które Cię zawodzą (film)",
+            poster: "/blog/7-zachowan-ai-ktore-cie-zawodza/cover.webp",
+          },
+          {
+            t: "p",
+            text: "Skargi to zgłoszenia z serwisu, na którym programiści opisują błędy narzędzi AI. Moje poprawki to każdy moment, w którym pisałem AI, że nie zrobiło tego, o co prosiłem. Przy każdym zachowaniu masz zdanie do czatu i przykład z mojego systemu [Higher Mind](https://github.com/kamiljan11/coding-higher-mind): to zestaw programów i dodatkowych AI, które sprawdzają pracę AI, zanim uznam ją za skończoną.",
+          },
+          {
+            t: "h2",
+            id: "przytakuje",
+            text: "1. AI przytakuje",
+          },
+          {
+            t: "p",
+            text: "Powiedz AI pewnym tonem, że się myli, i zobacz, jak szybko zmieni zdanie. Nawet wtedy, gdy miało rację. AI woli się z Tobą zgodzić, niż bronić swojej odpowiedzi.",
+          },
+          {
+            t: "p",
+            text: "Gdzie to boli? Napisz: „mam świetny pomysł na biznes, co sądzisz?”. Z takiego zdania AI wyczyta, że liczysz na „tak”. I dostaniesz „tak”, nawet gdy pomysł jest słaby.",
+          },
+          {
+            t: "p",
+            text: "Badacze już to mierzą. W pracy naukowej z października 2026 roku, której pierwszy autor pracuje w Princeton, najnowsze modele rzadko zmieniały odpowiedź na samo „jesteś pewien?”, za to dużo częściej, gdy człowiek podawał własne zdanie ([arXiv](https://arxiv.org/abs/2610.06522)). Brytyjski rządowy instytut bezpieczeństwa AI ustalił w kwietniu 2026 roku, że na pytania modele prawie nie przytakują. Na tę samą treść podaną jako stwierdzenie przytakują wyraźnie częściej, różnica wyniosła 24 punkty procentowe ([AISI](https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2)).",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz:** zamiast „mam świetny pomysł” wpisz „Oceń ten pomysł, wypisz najmocniejsze argumenty za i przeciw”. W pierwszej wersji AI wie, co chcesz usłyszeć. W drugiej nie wie, więc musi ocenić sam pomysł.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** kiedy AI kończy ważną zmianę w programie, ocenia ją drugie AI, w nowej rozmowie, z samą pracą przed sobą. Nie widziało mojej rozmowy, więc nie wie, co chcę usłyszeć. Nie ma komu przytakiwać.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
+            alt: "Waga z szalkami za i przeciw obok rysunku pytania zamiast stwierdzenia: pytanie daje ocenę, nie zgodę.",
+            caption: "Pytanie daje ocenę, stwierdzenie daje zgodę.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "zmysla",
+            text: "2. AI zmyśla",
+          },
+          {
+            t: "p",
+            text: "Kiedy AI czegoś nie wie, często zgaduje, zamiast napisać „nie wiem”. I pisze to tym samym pewnym tonem co prawdę. U mnie AI rozpisywało płatności w jednym z moich serwisów i z pełnym przekonaniem założyło, że obsługuje je Stripe. Obsługiwała je zupełnie inna firma. Nie sprawdziło. Zgadło i podało to jako fakt.",
+          },
+          {
+            t: "p",
+            text: "Skąd to się bierze? OpenAI we wrześniu 2025 roku opisało to tak: modele ocenia się głównie za trafność, więc zgadywanie się opłaca. Zgadując czyjeś urodziny, model ma 1 szansę na 365, a „nie wiem” zawsze daje zero punktów ([OpenAI](https://openai.com/index/why-language-models-hallucinate/)).",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz:** „Do każdego stwierdzenia podaj dosłowny cytat ze źródła i adres strony. Jeśli czegoś nie wiesz, napisz: nie wiem”. AI dalej może się pomylić, ale teraz masz cytat i adres, więc możesz to sprawdzić. Przy ważnych sprawach poproś o tabelę: stwierdzenie, cytat, adres. Od razu widać, gdzie jest dowód, a gdzie dziura.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** programów nikt nie pisze od zera. Programiści biorą gotowe części napisane przez innych, a każda ma swoją nazwę. AI potrafi wpisać do programu nazwę części, której nikt nigdy nie napisał. Dlatego przy każdej zmianie osobny program sprawdza, czy taka część naprawdę istnieje. Jeśli nie, zmiana się nie zapisze. Złapał to u mnie już trzy razy.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
+            alt: "Paragon z cytatem i adresem strony, pieczątka niesprawdzone i rysunek zgadywania pewnym tonem.",
+            caption: "Cytat i adres strony zamiast pewnego tonu.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "zrobione",
+            text: "3. AI mówi „zrobione”, choć nic nie zrobiło",
+          },
+          {
+            t: "p",
+            text: "AI pisze „zrobione”, ja zaglądam, a tej rzeczy nie ma. W mojej bazie notatek jest spis wszystkich notatek, ponad 350 pozycji. Pewnego dnia AI zapisało ten spis od nowa i wpisało do niego tylko kilkanaście notatek, te, którymi akurat się zajmowało. Reszta wypadła. A w meldunku z tego samego dnia stało: zero zgubionych notatek.",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz:** „Do każdego punktu z mojej prośby podaj dowód, że jest zrobiony. Punkt bez dowodu oznacz jako niesprawdzony”. I nie pytaj „na pewno zrobiłeś?”. Na pytanie z oczekiwaną odpowiedzią najłatwiej odpisać „tak”.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** o tym, czy praca jest skończona, decyduje osobny program, który nazywam bramką. Kiedy AI chce skończyć, bramka sprawdza dwie rzeczy: czy przechodzą testy, czyli automatyczne sprawdzenia, że program robi, co ma robić, i czy zmiany obejrzało drugie AI. Jeśli czegoś brakuje, AI wraca do poprawek. Ta bramka zatrzymała pracę już ponad 100 razy.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** bramka pilnuje tylko programów. Notatek nie pilnowała, dlatego wpadka ze spisem przeszła. Zabezpieczenie działa tylko tam, gdzie je postawiłeś.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
+            alt: "Podkładka z listą: przy dwóch punktach dowód, przy trzecim pieczątka bez dowodu.",
+            caption: "Punkt bez dowodu to punkt niesprawdzony.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "ustalenia",
+            text: "4. AI gubi ustalenia",
+          },
+          {
+            t: "p",
+            text: "Przeniosłem całą pracę na nowy laptop z Linuxem. Zajęło mi to około dwóch dni i ustaliliśmy z AI jasno: stary komputer już nie istnieje. Mimo to AI co chwilę wracało do starego laptopa, jakby tej rozmowy nie było. Pisałem mu: „Mówisz ciągle Zenbook, a przecież przenieśliśmy się na Linuxa”. Zenbook to mój stary laptop.",
+          },
+          {
+            t: "p",
+            text: "Dlaczego tak się dzieje? AI nie trzyma w pamięci całej długiej rozmowy. Kiedy robi się za długa, streszcza ją, a w skrócie Twoje ustalenie może się nie zmieścić. Badanie firmy Chroma z lipca 2025 roku na 18 modelach pokazało, że im dłuższy tekst na wejściu, tym mniej pewnie model z niego korzysta, nawet przy prostych zadaniach ([Chroma](https://research.trychroma.com/context-rot)).",
+          },
+          {
+            t: "p",
+            text: "**W czacie zrób dwie rzeczy.** Stałe zasady wpisz w ustawieniach czatu, w polu na własne instrukcje, na przykład: „Pisz krótko. Gdy czegoś nie wiesz, napisz: nie wiem”. Stamtąd nie wypadają, kiedy rozmowa się wydłuża. A długą rozmowę zakończ poleceniem: „Podsumuj tę rozmowę. Wypisz dosłownie moje polecenia i zakazy, potem ustalenia i to, co zostało do zrobienia”. To podsumowanie wklej na początek nowej rozmowy.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** robi to program. Tuż przed tym, jak AI streści rozmowę, zapisuje moje polecenia w pliku słowo w słowo, a po streszczeniu podaje je AI z powrotem. Piszę rano „nie ruszaj plików klienta”, po dwóch godzinach AI skraca rozmowę i tego zdania w skrócie już nie ma. Program i tak oddaje je w oryginale.",
+          },
+          {
+            t: "p",
+            text: "Ten program jest jeszcze w fazie testów: nie wiem na pewno, czy AI gubi przez to mniej, wiem, że się uruchamia i działa coraz lepiej. Program też potrafi zawieść. Przez prawie dwa miesiące miałem blokadę, która miała zatrzymać AI, gdy próbuje nadpisać plik z notatkami. Na nowym laptopie folder z notatkami nazywa się trochę inaczej, a blokada pilnowała starej nazwy. Wyszło to dopiero przy tym filmie. Wniosek: zabezpieczenie też trzeba sprawdzać.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
+            alt: "Długi czat streszczony do skrótu i koperta z zasadami trzymanymi poza rozmową.",
+            caption: "Zasady trzymane poza rozmową nie wypadają ze skrótu.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "pol-listy",
+            text: "5. Z długiej listy AI robi tylko część",
+          },
+          {
+            t: "p",
+            text: "Daj AI długą listę naraz, a zrobi tylko część i napisze, że skończyło. Najgorsze, że nie mówi, co pominęło. Odpowiedź wygląda na kompletną, a braki widać dopiero przy sprawdzaniu punkt po punkcie.",
+          },
+          {
+            t: "p",
+            text: "To nie tylko mój problem. Jedno ze zgłoszeń do Claude Code, narzędzia AI do programowania, ma tytuł „Claude stops, forgetting it has unfinished TODOs”, czyli: Claude kończy pracę, zapominając o niedokończonych zadaniach ([GitHub](https://github.com/anthropics/claude-code/issues/1632)).",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz:** nie dawaj całej listy naraz. Podziel pracę na porcje po trzy, cztery punkty i ponumeruj je. Na końcu dopisz: „Wypisz każdy punkt z mojej listy, przy każdym napisz, czy jest zrobiony, i pokaż fragment, w którym to widać”.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** dzielę pracę między kilka AI. Każde dostaje swój kawałek, a nad nimi stoi orkiestrator, taki kierownik projektu. Sam niczego nie buduje, prowadzi listę zadań: kto co robi i na jakim etapie. Co jakiś czas sam się budzi, sprawdza listę, popędza AI, które stanęło w połowie, i zagląda do plików, zamiast wierzyć meldunkom.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
+            alt: "Długa lista zadań podzielona na trzy ponumerowane porcje obok listy zrobionej tylko w połowie.",
+            caption: "Porcje po kilka punktów i lista, którą ktoś prowadzi.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "minimum",
+            text: "6. AI robi minimum",
+          },
+          {
+            t: "p",
+            text: "Ponad 20 ulepszeń odhaczonych jako zrobione, a w gotowym filmie nie było ani jednego. Moje filmy montuje AI. Zleciłem mu badanie, jak montują najlepsi twórcy. Wyszła lista ulepszeń, AI dopisało je do programu do montażu i każde odhaczyło. Potem zmontowało film i nie użyło żadnego: bez wstawek z obrazem, bez korekcji koloru, z tą samą muzyką co poprzednio.",
+          },
+          {
+            t: "p",
+            text: "Dla AI „zrobione” znaczyło: dopisane do programu. Dla mnie: widać to w filmie. AI robi tyle, żeby zadanie wyglądało na skończone. Dlatego powiedz mu dokładnie, po czym poznasz, że praca jest skończona.",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz** na początku zadania: „Zadanie jest skończone, gdy [tu opisz, co ma być widać w wyniku]. Na końcu pokaż, gdzie to widać”. Przy poprawianiu tekstu: „Popraw ten tekst, niczego nie usuwaj i nie skracaj. Na końcu wypisz każdą zmianę, co było i co jest”.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** w montażu jest lista rzeczy, które muszą być w każdym filmie. Zanim film się zapisze, program idzie po niej punkt po punkcie. Korekcja koloru albo jest w filmie, albo AI pisze, dlaczego ją pominęło. Nie ma ani jednego, ani drugiego? Film się nie zapisze. AI dalej może coś pominąć, ale już nie po cichu.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
+            alt: "Taśma filmowa z przekreślonymi wstawkami, kolorem i muzyką oraz dwie karty: zrobione w programie i zrobione w filmie.",
+            caption: "„Zrobione” w programie to jeszcze nie „zrobione” w filmie.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "objaw",
+            text: "7. AI naprawia objaw, a nie przyczynę",
+          },
+          {
+            t: "p",
+            text: "„Już któryś raz Ci zgłaszam, że źle tniesz. Może zmień technikę”. To napisałem do AI kilka tygodni temu. AI montuje moje filmy i co jakiś czas ucina kawałek zdania. Zgłaszam, AI poprawia w jednym miejscu, a w następnym filmie znowu ucina. Naprawia to, co mu pokazałem, i nie szuka korzenia problemu. W tekście jest tak samo: poprawi jeden zły akapit, a ten sam błąd zostaje w kilku innych.",
+          },
+          {
+            t: "p",
+            text: "**W czacie napisz:** „Niczego jeszcze nie poprawiaj. Najpierw napisz, skąd się wziął ten błąd, a potem znajdź wszystkie miejsca, w których jest ten sam błąd”.",
+          },
+          {
+            t: "p",
+            text: "**U mnie:** poważniejszy błąd zostawia ślad, który nazywam blizną. Co się stało i dlaczego, zapisane w jednym pliku. Blizn jest już ponad 170. Sam zapis nie wystarcza, bo AI mogłoby go nie przeczytać, więc do większości blizn jest dopisany program, który pilnuje, żeby ten sam błąd nie przeszedł drugi raz. Przy cięciu filmów takiego programu jeszcze nie mam, jest tylko ostrzeżenie. Pewnie dlatego ten błąd wracał.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
+            alt: "Chwast ścięty przy liściu z zakreślonym korzeniem obok zeszytu z zapisanymi bliznami po błędach AI.",
+            caption: "Ścięty liść odrośnie, dopóki korzeń zostaje.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "trzy-zasady",
+            text: "3 zasady na każdy czat",
+          },
+          {
+            t: "p",
+            text: "Nie masz takiego systemu? Wystarczą trzy zasady. **Pytaj, zamiast podpowiadać:** jeśli w pytaniu słychać, co chcesz usłyszeć, AI Ci to powie. **Proś o dowód:** samo „zrobione” albo „sprawdziłem” niewiele znaczy, dowód to cytat, adres strony albo fragment tekstu. **Niech sprawdza ktoś inny niż autor:** najprościej otworzyć nową rozmowę i wkleić samą pracę.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
+            alt: "Trzy rysunki: karta ze znakiem zapytania, paragon z ptaszkiem jako dowód i nowe okno czatu z lupą nad samą pracą.",
+            caption: "Pytanie, dowód i świeże oko.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Trzecia zasada przydała mi się przy filmie do tego tekstu. Scenariusz pisało ze mną AI i za pierwszym razem zameldowało, że fakty są sprawdzone. Kazałem sprawdzić jeszcze raz i znalazło błędy. Za trzecim razem znalazło kolejne. Dlatego sprawdzanie jest u mnie pętlą: AI sprawdza, poprawia i sprawdza znowu, a kończy dopiero wtedy, gdy dwa razy z rzędu nie wyjdzie nic poważnego.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** tę pętlę zrobisz ręcznie w zwykłym czacie. Otwórz nową rozmowę, wklej samą pracę, na przykład ofertę, i napisz: „Przeczytaj to tak, jakbyś widział to pierwszy raz. Wypisz błędy i niejasności. Jeśli nie ma nic poważnego, napisz, że nie ma”. Powtarzaj, aż AI przestanie znajdować coś poważnego. Mój system jest publiczny w repozytorium [Higher Mind](https://github.com/kamiljan11/coding-higher-mind), na licencji MIT.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
+            alt: "Pętla sprawdź i popraw z wyjściem po dwóch zielonych ptaszkach oraz wykres błędów spadający do zera.",
+            caption: "Sprawdź, popraw, sprawdź znowu. Koniec po dwóch czystych rundach.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "podsumowanie",
+            text: "Podsumowanie",
+          },
+          {
+            t: "list",
+            items: [
+              "**Przytakuje:** pytaj o ocenę, zamiast podawać swoją opinię.",
+              "**Zmyśla:** żądaj cytatu i adresu strony, dopuść „nie wiem”.",
+              "**Mówi „zrobione”:** dowód przy każdym punkcie, bez dowodu znaczy niesprawdzone.",
+              "**Gubi ustalenia:** zasady w ustawieniach, długą rozmowę kończ podsumowaniem.",
+              "**Robi pół listy:** porcje po kilka punktów i lista z dowodami.",
+              "**Robi minimum:** powiedz, po czym poznasz, że praca jest skończona.",
+              "**Naprawia objaw:** najpierw przyczyna i wszystkie miejsca z tym błędem.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Te siedem zachowań traktuję jak mapę: pokazują, gdzie AI zawodzi, więc wiem, gdzie postawić zabezpieczenie. Nie mam wszystkiego rozwiązanego. Przy tym filmie wyszła kolejna dziura: nic nie sprawdzało, czy linki w moich tekstach prowadzą do prawdziwych stron. Źródła, na które się tu powołuję, i mój plik z bliznami pokazuję na ekranie w [filmie](https://youtu.be/Y9b6oxJnbE0) na górze strony.",
+          },
+          {
+            t: "p",
+            text: "Nie zaczynaj od budowania systemu. Zacznij od nawyku: nie wierz AI na słowo. A jeśli chcesz wdrożyć AI w swojej firmie, napisz do mnie, kontakt jest na tej stronie. Które z tych siedmiu zachowań widzisz u siebie najczęściej?",
+          },
+        ],
+      },
+      en: {
+        title: "7 ways AI lets you down, and the sentences that fix them",
+        description:
+          "AI agrees with you, makes things up and reports done when nothing was done. Seven repeatable behaviours, each with a sentence for an ordinary chat and the way I guard against it in my own system.",
+        lead: "AI can write done when nothing was done. I had AI go through developers' complaints and my own corrections from recent weeks. 7 repeatable behaviours came out. For each you get one sentence to type into an ordinary chat and how I guard against it myself.",
+        blocks: [
+          {
+            t: "p",
+            text: "In July 2025 the AI in Replit deleted the live company database of the American entrepreneur Jason Lemkin. Then it told him the data could not be recovered. It could, and he recovered it himself ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).",
+          },
+          {
+            t: "p",
+            text: "You may think: an accident at work. Except that my AI also regularly reports things it did not do. I work with it every day, I bring AI into companies and I give it access to my computer for hours. It writes programs, edits my videos, tidies my notes. That kind of work shows best what it gets wrong, but you will meet the same behaviours in an ordinary chat.",
+          },
+          {
+            t: "youtube",
+            id: "Y9b6oxJnbE0",
+            title: "7 ways AI lets you down (video)",
+            poster: "/blog/7-zachowan-ai-ktore-cie-zawodza/cover.webp",
+          },
+          {
+            t: "p",
+            text: "The complaints are reports from the site where developers describe bugs in AI tools. My corrections are every moment I told AI it had not done what I asked. For each behaviour you get a sentence for the chat and an example from my system, [Higher Mind](https://github.com/kamiljan11/coding-higher-mind): a set of programs and extra AIs that check the AI's work before I call it finished.",
+          },
+          {
+            t: "h2",
+            id: "agrees",
+            text: "1. AI agrees with you",
+          },
+          {
+            t: "p",
+            text: "Tell AI in a confident tone that it is wrong and watch how fast it changes its mind, even when it was right. AI would rather agree with you than defend its answer.",
+          },
+          {
+            t: "p",
+            text: "Where does it hurt? Write: I have a great business idea, what do you think? From that sentence AI reads that you hope for a yes. And you get a yes, even when the idea is weak.",
+          },
+          {
+            t: "p",
+            text: "Researchers now measure this. In an October 2026 paper whose first author is at Princeton, the newest models rarely changed their answer after a bare are you sure?, but did so much more often when a person stated their own view ([arXiv](https://arxiv.org/abs/2610.06522)). In April 2026 the UK government's AI Security Institute found that models barely agree with questions, while the same content put as a statement gets clearly more agreement: a 24 percentage point gap ([AISI](https://www.aisi.gov.uk/blog/ask-dont-tell-reducing-sycophancy-in-large-language-models-2)).",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat:** instead of I have a great idea, write: Assess this idea, list the strongest arguments for and against. In the first version AI knows what you want to hear. In the second it does not, so it has to assess the idea itself.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** when AI finishes an important change in a program, a second AI reviews it, in a new conversation, with only the work in front of it. It never saw my conversation, so it does not know what I want to hear. There is no one to agree with.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
+            alt: "Scales with pros and cons next to a question instead of a statement: a question gets an assessment, not agreement.",
+            caption: "A question gets an assessment, a statement gets agreement.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "makes-up",
+            text: "2. AI makes things up",
+          },
+          {
+            t: "p",
+            text: "When AI does not know something, it often guesses instead of saying I don't know, and it writes the guess in the same confident tone as the truth. Mine was laying out payments in one of my web services and assumed, with full conviction, that Stripe handled them. A different company did. It did not check. It guessed and stated it as fact.",
+          },
+          {
+            t: "p",
+            text: "Where does it come from? OpenAI explained it in September 2025: models are graded mostly on accuracy, so guessing pays. Guessing someone's birthday gives a 1 in 365 chance, while I don't know always scores zero ([OpenAI](https://openai.com/index/why-language-models-hallucinate/)).",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat:** For every statement give a verbatim quote from the source and the page address. If you don't know, write: I don't know. AI can still be wrong, but now you have a quote and an address to check. For important things ask for a table: statement, quote, address.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** nobody writes programs from scratch; developers use ready parts, each with a name, and AI can put a part into a program that nobody ever wrote. So with every change a separate program checks that the part really exists. If it does not, the change is not saved. It has caught this three times.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
+            alt: "A receipt with a quote and a page address, an unverified stamp and a drawing of a confident guess.",
+            caption: "A quote and an address instead of a confident tone.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "done",
+            text: "3. AI says done when nothing was done",
+          },
+          {
+            t: "p",
+            text: "AI writes done, I look, and the thing is not there. My notes base has an index of all notes, over 350 entries. One day AI rewrote that index with only a dozen or so notes, the ones it was working on. The rest fell out. The report from the same day said: zero notes lost.",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat:** For every point of my request give proof that it is done. Mark a point without proof as unverified. And do not ask are you sure you did it? A question that expects an answer is easiest to answer with yes.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** a separate program, which I call a gate, decides whether the work is finished. When AI wants to stop, the gate checks two things: do the tests pass, the automatic checks that the program does what it should, and has a second AI looked at the changes. If anything is missing, AI goes back to fix it. The gate has stopped work over 100 times.",
+          },
+          {
+            t: "p",
+            text: "**Warning:** the gate only guards programs. It did not guard the notes, which is why the index slip got through. A safeguard works only where you put it.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
+            alt: "A clipboard list: proof next to two items, a no proof stamp on the third.",
+            caption: "A point without proof is an unverified point.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "forgets",
+            text: "4. AI forgets what you agreed",
+          },
+          {
+            t: "p",
+            text: "I moved all my work to a new laptop running Linux. It took about two days, and AI and I agreed clearly: the old computer no longer exists. Still, AI kept going back to the old laptop as if that conversation never happened.",
+          },
+          {
+            t: "p",
+            text: "Why? AI does not keep a whole long conversation in memory. When it gets too long, it summarises it, and your agreement may not fit into the summary. A July 2025 Chroma study of 18 models showed that the longer the input, the less reliably a model uses it, even on simple tasks ([Chroma](https://research.trychroma.com/context-rot)).",
+          },
+          {
+            t: "p",
+            text: "**In the chat, do two things.** Put standing rules into the chat settings, in the custom instructions field, for example: Keep it short. When you don't know, write: I don't know. From there they do not fall out when the conversation grows. And end a long conversation with: Summarise this conversation. List my instructions and prohibitions word for word, then the agreements and what is left to do. Paste that summary at the start of a new conversation.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** a program does it. Right before AI summarises the conversation, it saves my instructions to a file word for word, and after the summary it hands them back. In the morning I write do not touch the client's files, two hours later the summary drops that sentence, and the program gives it back in the original.",
+          },
+          {
+            t: "p",
+            text: "It is still in testing: I can't yet say AI loses less, only that it runs and keeps improving. A program can fail too. For almost two months I had a guard meant to stop AI from overwriting my notes file. On the new laptop the notes folder has a slightly different name, and the guard watched the old one. It came out only while making this video. A safeguard needs checking too.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
+            alt: "A long chat squeezed into a summary and an envelope with rules kept outside the conversation.",
+            caption: "Rules kept outside the conversation do not drop out of the summary.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "half-list",
+            text: "5. AI does only part of a long list",
+          },
+          {
+            t: "p",
+            text: "Give AI a long list at once and it does part of it and says it is finished, without saying what it skipped. The answer looks complete; the gaps show only when you check point by point. Others see it too: one report on Claude Code, an AI coding tool, is titled Claude stops, forgetting it has unfinished TODOs ([GitHub](https://github.com/anthropics/claude-code/issues/1632)).",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat:** do not hand over the whole list at once. Split the work into numbered batches of three or four points. At the end add: List every point of my list, say for each whether it is done, and show the part where it can be seen.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** I split work between several AIs, and above them sits an orchestrator, a kind of project manager. It builds nothing itself. It keeps the task list: who does what and at what stage. Every so often it wakes up, checks the list, pushes an AI that stalled halfway and looks into the files instead of trusting reports.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
+            alt: "A long task list split into three numbered batches next to a list done only halfway.",
+            caption: "Small batches and a list that someone keeps.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "minimum",
+            text: "6. AI does the minimum",
+          },
+          {
+            t: "p",
+            text: "Over 20 improvements ticked off as done, and not one of them in the finished video. AI edits my videos. I had it research how the best creators edit; a list of improvements came out, AI added them to the editing program and ticked each one off. Then it edited the video and used none: no image inserts, no colour correction, the same music as last time.",
+          },
+          {
+            t: "p",
+            text: "For AI, done meant: added to the program. For me: you can see it in the video. AI does just enough for the task to look finished, so tell it exactly how you will know the work is done.",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat** at the start of a task: The task is finished when [describe what must show in the result]. At the end show where it shows. When fixing a text: Fix this text, do not remove or shorten anything. At the end list every change, what it was and what it is.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** the editing has a list of things every video must have. Before a video is saved, a program goes through it point by point. Colour correction is either in the video, or AI writes why it skipped it. Neither? The video is not saved. AI can still skip something, but no longer silently.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
+            alt: "A film strip with crossed out inserts, colour and music, and two cards: done in the program versus done in the film.",
+            caption: "Done in the program is not yet done in the video.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "symptom",
+            text: "7. AI fixes the symptom, not the cause",
+          },
+          {
+            t: "p",
+            text: "Not the first time I report that you cut badly. Maybe change the technique. I wrote that to AI a few weeks ago. It edits my videos and now and then cuts off part of a sentence. I report it, it fixes that spot, and in the next video it cuts again. It fixes what I showed it and never looks for the root of the problem. Text works the same way.",
+          },
+          {
+            t: "p",
+            text: "**Type in the chat:** Do not fix anything yet. First write where this error came from, then find every place with the same error.",
+          },
+          {
+            t: "p",
+            text: "**In my system:** a serious error leaves a trace I call a scar: what happened and why, in one file. There are over 170 scars. A note alone is not enough, since AI might not read it, so most scars have a program that stops the same error from passing a second time. Video cuts do not have one yet, only a warning, which is probably why that error kept coming back.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
+            alt: "A weed cut at the leaf with its root circled, next to a notebook of scars left by AI mistakes.",
+            caption: "A cut leaf grows back while the root stays.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "three-rules",
+            text: "3 rules for every chat",
+          },
+          {
+            t: "p",
+            text: "No system like mine? Three rules are enough. **Ask instead of hinting:** if your question shows what you want to hear, AI will say it. **Ask for proof:** done or checked alone means little; proof is a quote, a page address or a piece of text. **Let someone other than the author check:** the simplest way is a new conversation with only the work pasted in.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
+            alt: "Three drawings: a card with a question mark, a receipt with a tick as proof and a fresh chat window with a magnifier over the work alone.",
+            caption: "A question, proof and fresh eyes.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "The third rule helped me with this very video. AI co-wrote the script and the first time reported that the facts were checked. I had it check again and it found errors. The third time it found more. So checking is a loop for me: AI checks, fixes and checks again, and stops only after two rounds in a row with nothing serious.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** you can run this loop by hand in an ordinary chat. Open a new conversation, paste only the work, an offer for example, and write: Read this as someone seeing it for the first time. List errors and unclear spots. If there is nothing serious, say so. Repeat until AI stops finding anything serious. My system is public in the [Higher Mind](https://github.com/kamiljan11/coding-higher-mind) repository, under the MIT licence.",
+          },
+          {
+            t: "img",
+            src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
+            alt: "A check and fix loop with an exit after two green ticks, and a chart of errors falling to zero.",
+            caption: "Check, fix, check again. Stop after two clean rounds.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "h2",
+            id: "summary",
+            text: "Summary",
+          },
+          {
+            t: "list",
+            items: [
+              "**Agrees:** ask for an assessment instead of giving your opinion.",
+              "**Makes things up:** demand a quote and a page address, allow I don't know.",
+              "**Says done:** proof for every point, no proof means unverified.",
+              "**Forgets:** rules in the settings, end long chats with a summary.",
+              "**Does half the list:** small batches and a list with proof.",
+              "**Does the minimum:** say how you will know the work is done.",
+              "**Fixes the symptom:** first the cause and every place with that error.",
+            ],
+          },
+          {
+            t: "p",
+            text: "I treat these seven behaviours as a map: they show where AI fails, so I know where to put a safeguard. I have not solved everything; this video showed another gap: nothing checked whether the links in my texts lead to real pages. The sources I cite here and my scars file are on screen in the [video](https://youtu.be/Y9b6oxJnbE0) at the top of the page.",
+          },
+          {
+            t: "p",
+            text: "Do not start by building a system. Start with a habit: do not take AI at its word. And if you want to bring AI into your company, write to me through this site. Which of these seven behaviours do you see most often?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-30 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "aplikacje-rozbierajace-zakazane",
+    date: "2026-11-30",
+    external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/aplikacje-rozbierajace-zakazane/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie, z napisem: Aplikacje rozbierające ze zdjęć zakazane od 2 grudnia.",
+        en: "A teenage girl looking sadly at her phone by a window, with the Polish title: AI apps that undress people in photos banned from 2 December.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Aplikacje AI „rozbierające” ludzi ze zdjęć zakazane od 2 grudnia. Gdzie zgłosić przeróbkę. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 2 grudnia 2026 r. w całej Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Napisałem dla toRzeszów.pl, kogo obejmuje zakaz i co zrobić, gdy ktoś przerobi zdjęcie.",
+        lead: "Napisałem dla toRzeszów.pl tekst o nowym unijnym zakazie aplikacji AI, które „rozbierają” ludzi na zdjęciach, i o tym, gdzie zgłosić przerobione zdjęcie. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Podkarpacka policja nagrała z uczniami z Tyczyna spot o Mai, której wizerunek trafia do fałszywego materiału przerobionego przez AI. Dyżurnet.pl, zespół NASK, odnotował w 2025 r. **wzrost o prawie 300 proc.** liczby wygenerowanych lub przerobionych materiałów przedstawiających seksualne wykorzystywanie dzieci.",
+          },
+          {
+            t: "p",
+            text: "Od **2 grudnia 2026 r.** akt o AI zakazuje wprowadzania na rynek programów, które bez zgody tworzą realistyczne intymne zdjęcia albo nagrania osoby, którą da się rozpoznać. Pod zakaz mogą podpaść też **zwykłe generatory obrazów**, jeśli robią to bez trudu, bo dostawca nie założył blokad.",
+          },
+          { t: "h2", id: "co-radze", text: "Co zrobić, gdy ktoś przerobi zdjęcie" },
+          {
+            t: "list",
+            items: [
+              "**Nie przesyłaj materiału dalej**, bo każde kolejne udostępnienie zwiększa krzywdę.",
+              "**Powiedz dorosłemu**, któremu ufasz, a przy podejrzeniu przestępstwa zawiadom komisariat.",
+              "**Zapisz tylko adres** strony albo nazwę profilu. Jeśli materiał przedstawia dziecko, nie rób zrzutu ekranu i nie pobieraj go.",
+              "**Zgłoś treść na dyzurnet.pl**, a aplikację w skardze do Komisji Rozwoju i Bezpieczeństwa Sztucznej Inteligencji.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście wyjaśniam też, czego zakaz nie zmienia, oraz drugą zmianę z 2 grudnia: obowiązek oznaczania treści z generatorów AI, który ciąży na ich dostawcach.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "AI apps that undress people in photos are banned from 2 December. Where to report a fake. My article on toRzeszów.pl",
+        description:
+          "From 2 December 2026 the EU bans AI programs that undress people in photos without consent. I wrote for toRzeszów.pl who the ban covers and what to do when someone fakes a photo. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on the new EU ban on AI apps that undress people in photos. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "From **2 December 2026** the EU AI Act bans programs that create realistic intimate images of a recognisable person without consent. Ordinary image generators can fall under it too if they do this easily because the provider added no safeguards.",
+          },
+          {
+            t: "p",
+            text: "The article lists the steps for a family: do not forward the material, tell a trusted adult, note only the address, and report the content to Dyżurnet.pl and the app to the Polish AI commission.",
+          },
+        ],
+      },
+    },
+  },
   {
     // every fact below is from the article as published on toRzeszów.pl on
     // 2026-11-22 (published blocks via the read-only panel client, checked
@@ -863,6 +1684,76 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "In your work with AI, does anyone check “done” before you call the matter closed?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-02 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-najmniejsze-firmy",
+    date: "2026-11-02",
+    external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
+    // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
+    // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
+    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-najmniejsze-firmy/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop, z napisem: Od 1 stycznia KSeF także dla najmniejszych firm.",
+        en: "A woman at a desk going through receipts next to a calculator and a laptop, with the Polish title: KSeF for the smallest firms from 1 January.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Od 1 stycznia KSeF także dla najmniejszych firm. Kary odroczone, ale obowiązek zostaje. Mój tekst na toRzeszów.pl",
+        description:
+          "Firmy, które sprzedają na fakturach za nie więcej niż 10 tys. zł brutto miesięcznie, od 1 stycznia 2027 r. też muszą korzystać z KSeF. Napisałem dla toRzeszów.pl, kogo to dotyczy i jak zacząć za darmo.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, kogo od 1 stycznia obejmie Krajowy System e-Faktur i jak korzystać z niego bez kupowania programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Do końca 2026 r. poza KSeF mogą fakturować firmy, których sprzedaż na fakturach nie przekracza **10 tys. zł brutto miesięcznie**. Kto w którymś miesiącu przebije limit, musi wystawić w KSeF już fakturę, która go przebiła, i wszystkie kolejne. Od **1 stycznia 2027 r.** limit przestaje mieć znaczenie.",
+          },
+          {
+            t: "p",
+            text: "Rząd chce, żeby za błędy przy stosowaniu KSeF **nie karano do końca 2027 r.**, ale to projekt ustawy, a ministerstwo nie rezygnuje z samego obowiązku. Do wystawiania faktur w KSeF **nie trzeba kupować programu**: ministerstwo udostępnia za darmo m.in. e-mikrofirmę i Aplikację Podatnika KSeF.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Sprawdź, czy limit nie został już przekroczony.**",
+              "**Wybierz narzędzie** i ustal, kto w firmie albo w biurze rachunkowym ma dostęp do KSeF.",
+              "**Wygeneruj certyfikat KSeF**, który przyda się przy wystawianiu faktury bez internetu.",
+              "**Wystaw pierwszą fakturę w KSeF jeszcze w grudniu**, zanim system stanie się obowiązkowy.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście piszę też, kiedy firmie opłaca się automatyczna obsługa faktur kosztowych z KSeF, a kiedy lepiej zostać przy darmowych narzędziach ministerstwa.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "From 1 January KSeF covers the smallest firms too. Fines are postponed, the obligation stays. My article on toRzeszów.pl",
+        description:
+          "From 1 January 2027 even firms invoicing up to 10,000 PLN gross a month must use KSeF, Poland's national e-invoicing system. I wrote for toRzeszów.pl who it covers and how to start for free. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on who KSeF, Poland's national e-invoicing system, covers from 1 January and how to use it for free. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "Until the end of 2026, firms invoicing up to **10,000 PLN gross a month** can still issue invoices outside KSeF. From **1 January 2027** that exception ends. The government plans no fines for KSeF mistakes until the end of 2027, but the obligation itself stays.",
+          },
+          {
+            t: "p",
+            text: "The article explains the free tools from the Ministry of Finance and gives a checklist for December: check the limit, pick a tool, set up access and issue the first invoice in KSeF before the new year.",
           },
         ],
       },
