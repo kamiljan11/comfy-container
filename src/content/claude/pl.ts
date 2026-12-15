@@ -574,7 +574,11 @@ export const pl: Content = {
         },
         {
           label: "Czego nauczył pierwszy dzień:",
-          body: "19 lekcji z pierwszego dnia i 10 kolejnych z trzech tygodni po nim, każda z zaobserwowanej awarii. Kilka z nich: trzy sesje naraz uważały się za koordynatora. Sesja stanęła przy 82% okna kontekstu i nic jej nie wznowiło. Pobłażliwy weryfikator ukrył źródło, które zawodziło: u niego 10%, u surowszego 36%. Jedna wiadomość koordynatora uruchomiła w tle testy, kiedy grałem w grę. Długi render padł w jedną noc pięć razy, za każdym razem na innym sprawdzeniu, a wcześniej puszczone było tylko jedno z nich. Render zapełnił wspólny dysk z 40 do 22 GB wolnego w godzinę, a nikt go nie pilnował.",
+          body: "19 lekcji z pierwszego dnia, 10 z trzech tygodni po nim i 15 z jednej nocy renderowania filmu 15 grudnia, każda z zaobserwowanej awarii. Kilka z nich: trzy sesje naraz uważały się za koordynatora. Sesja stanęła przy 82% okna kontekstu i nic jej nie wznowiło. Pobłażliwy weryfikator ukrył źródło, które zawodziło: u niego 10%, u surowszego 36%. Jedna wiadomość koordynatora uruchomiła w tle testy, kiedy grałem w grę. Długi render padł w jedną noc pięć razy, za każdym razem na innym sprawdzeniu, a wcześniej puszczone było tylko jedno z nich. Render zapełnił wspólny dysk z 40 do 22 GB wolnego w godzinę, a nikt go nie pilnował.",
+        },
+        {
+          label: "Zmiana metody zamiast kolejnej próby:",
+          body: "gdy ten sam etap pada drugi raz, koordynator zatrzymuje ponawianie i pyta, czemu ten rodzaj błędu w ogóle dochodzi do drogiego etapu. Najpierw tańsze sprawdzenie przed nim, potem test samego przyrządu pomiarowego na dobrych przykładach, potem porównanie środowiska z dokumentacją narzędzia. Tej nocy dźwięk filmu sprawdzany był dopiero po 30 minutach renderu na karcie graficznej; teraz te same kontrole idą w 6 minut na procesorze, zanim render ruszy. Każda taka poprawka trafia do lekcji w tej samej turze, a w pierwszym bezpiecznym momencie staje się automatycznym sprawdzeniem. Lekcja, która niczego nie złapała, wypada.",
         },
         {
           label: "Czym to nie jest:",
@@ -583,7 +587,7 @@ export const pl: Content = {
       ],
       link: {
         href: REPO_URL + "/tree/main/pg/orchestrator",
-        text: "Protokół i 29 lekcji w repozytorium →",
+        text: "Protokół i 44 lekcje w repozytorium →",
       },
     },
 
