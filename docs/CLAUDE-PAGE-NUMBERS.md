@@ -64,6 +64,7 @@ przeliczasz dopiero, gdy zdanie przestaje byc prawda (np. raport zacznie wskazyw
 | 0 trafien w ok. 5300 komendach Dockera                                    | ADR-0014, wiersz 1 tabeli (replay na 8778 transkryptach)                                                                                                                                          | 0 / ok. 5300             |
 | 2 pliki na 2964 migracje                                                  | ADR-0014, wiersz 3 tabeli (26 repo)                                                                                                                                                               | 2 / 2964                 |
 | 19 lekcji, 82 % okna, 10 % -> 36 %                                        | `LESSONS.md` w prywatnym repo `claude-orchestrator` (wiersze 3 i 8; liczba wierszy tabeli = 19)                                                                                                   | 19 ; 82 % ; 10 % -> 36 % |
+| 44 lekcje (19 + 10 + 15), 30 min, 6 min (sekcja koordynatora, 15 grudnia) | `pg/orchestrator/LESSONS.md` w Coding Higher Mind (`grep -c '^| [0-9]' LESSONS.md` = 44; wiersze 38-44 z 15.12); 30 min = render przed bramką dźwięku, 6 min = `assemble --checks-only` na CPU (5:50, raport sesji filmu 15.12) | 44 ; 30 ; 6 |
 
 ## GitHub (konto kamiljan11)
 
