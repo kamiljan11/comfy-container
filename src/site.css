@@ -5011,7 +5011,8 @@ section {
 .post-body p {
   margin: 0 0 1.1em;
 }
-.post-body a {
+.post-body a,
+.post-lead a {
   color: var(--teal-2);
   text-decoration: underline;
   text-underline-offset: 3px;

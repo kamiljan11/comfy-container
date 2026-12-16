@@ -186,7 +186,10 @@ function PostPage() {
           {formatDate(post.date, lang)}
         </time>
         <h1 className="post-h1">{b.title}</h1>
-        <p className="post-lead">{b.lead}</p>
+        {/* the lead links the film as markdown, like the paragraphs (article_check wants the film linked before the first h2) */}
+        <p className="post-lead">
+          <Inline text={b.lead} />
+        </p>
         {post.repo && (
           <a className="post-repo" href={post.repo} target="_blank" rel="noreferrer">
             {c.repo} ↗
