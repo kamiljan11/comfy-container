@@ -81,6 +81,555 @@ const MONITOR = {
 
 export const POSTS: Post[] = [
   {
+    slug: "ile-naprawde-kosztuje-ai-w-firmie",
+    date: "2026-12-13",
+    cover: {
+      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+      width: 1080,
+      height: 1350,
+      alt: {
+        pl: "Grafika: 20 dolarów z cennika to cena na próbę, ile naprawdę kosztuje AI w firmie",
+        en: "Graphic: 20 dollars from the price list is a trial price, what AI really costs a company",
+      },
+    },
+    body: {
+      pl: {
+        title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+        description:
+          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem, ile AI naprawdę kosztuje małą firmę w pierwszym miesiącu: limity, dane, opis procesów, błędy, pomiar czasu i wdrożenie, ze źródłami.",
+        lead: "Większość ludzi powie, że AI kosztuje 20 dolarów miesięcznie. Policzyłem rachunek małej firmy, która pisze oferty z AI: w pierwszym miesiącu wychodzi 1500 zł. Niżej 6 kosztów spoza cennika, każdy ze źródłem i z tym, czego nie zmieściłem w filmie. Sam płacę za AI 15 razy więcej niż 20 dolarów, a abonament i tak jest najmniej ważną liczbą na moim rachunku. [Obejrzyj film na YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "Przykład w filmie jest prosty: mała firma pisze oferty dla klientów. Szuka cen, przepisuje opisy, poprawia szczegóły. Zespół spędza na tym 50 godzin miesięcznie. Właściciel słyszy, że AI napisze ofertę w minutę, i kupuje abonament. Sprawdźmy, ile go to naprawdę kosztuje.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "abonament",
+            text: "Abonament i limity: 20 dolarów to cena na próbę",
+          },
+          {
+            t: "p",
+            text: "Do nauki AI wystarczy darmowa wersja. Przestaje wystarczać w trzech sytuacjach: kiedy wklejasz dane klientów, kiedy limit kończy się w środku pracy i kiedy z AI korzysta cały zespół, każdy po swojemu. Mała firma, która pisze oferty, zwykle jest we wszystkich trzech naraz.",
+          },
+          {
+            t: "p",
+            text: "Z mojego doświadczenia sensownie zaczyna się od planu za 100 dolarów. I na nim limit odnawia się co 5 godzin, więc potrafi przerwać pracę w połowie. Sam mam dwa konta, jedno za 200 i drugie za 100 dolarów, i też dobijam do limitów. Do tego mam osobne konta dla każdego klienta.",
+          },
+          {
+            t: "p",
+            text: "Jak to wygląda dziś w [cenniku Claude](https://claude.com/pricing): plan Pro kosztuje 20 dolarów przy płatności co miesiąc i 17 dolarów miesięcznie przy płatności z góry za rok. Plan Max za 100 dolarów daje 5 razy więcej użycia niż Pro, liczone w oknie 5 godzin i w oknie tygodniowym. Cenniki zmieniają się często, więc przed zakupem sprawdź je sam.",
+          },
+          {
+            t: "p",
+            text: "Jest też haczyk, którego w cenniku nie widać: za tę samą cenę możesz z dnia na dzień dostać mniej AI. Anthropic [ogłosił 28 lipca 2025](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) drugi limit, tygodniowy, obok tego, który odnawia się co 5 godzin. Nowy limit wszedł w życie pod koniec sierpnia, a firma szacowała, że dotknie mniej niż 5 % subskrybentów. Cena została ta sama, a dla tych, którzy pracują z AI cały dzień, pracy mieściło się w niej zauważalnie mniej.",
+          },
+          {
+            t: "p",
+            text: "Kiedy limit się kończy, zostają dwa wyjścia i oba kosztują. Możesz płacić za każde użycie osobno przez API, co przy intensywnej pracy wychodzi drożej niż abonament. Albo zmieniasz narzędzie. Tylko że im dłużej pracujesz na jednym, tym trudniej się przesiąść, a przesiadka to godziny, za które ktoś płaci.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** nie opieraj całej firmy na jednym narzędziu. Trzymaj instrukcje, opisy procesów i polecenia w zwykłych plikach tekstowych, a nie tylko w ustawieniach jednej aplikacji. Wtedy przesiadka kosztuje mniej godzin, bo opis firmy przenosisz razem z sobą.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Grafika: 20 dolarów z cennika to cena na próbę, darmowa wersja, plan za 100 dolarów i godziny ludzi",
+            caption: "Abonament to najmniej ważna liczba na rachunku.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "dane",
+            text: "Dane: prywatne konta wynoszą wiedzę z firmy",
+          },
+          {
+            t: "p",
+            text: "Przy wyborze planu jest rzecz ważniejsza od limitów: dane. Inżynierowie Samsunga wkleili do czatu AI tajny kod firmy. Kod trafił na serwery innej firmy i nikt w Samsungu nie miał już nad nim kontroli. [Samsung ograniczył potem ChatGPT i podobne narzędzia](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) na firmowych telefonach, tabletach i komputerach. Było to w maju 2023.",
+          },
+          {
+            t: "p",
+            text: "Mała firma ma ten sam problem w mniejszej skali. W ofertach są ceny, rabaty i nazwiska klientów. Jeśli pracownicy piszą oferty na prywatnych kontach, ich rozmowy mogą służyć do uczenia AI.",
+          },
+          {
+            t: "p",
+            text: "Co dokładnie mówią zasady? Anthropic [zmienił warunki dla kont prywatnych](https://www.anthropic.com/news/updates-to-our-consumer-terms): rozmowy z planów Free, Pro i Max trafiają do uczenia modeli, jeśli użytkownik ma włączone to ustawienie. Wybór robi każdy sam w ustawieniach prywatności i może go zmienić w każdej chwili. Zmiana nie dotyczy planów firmowych Team i Enterprise ani API, bo te działają na warunkach komercyjnych.",
+          },
+          {
+            t: "p",
+            text: "W planie firmowym nikogo nie trzeba pilnować, bo tam [domyślnie nie ma uczenia modeli na treściach firmy](https://claude.com/pricing). Na prywatnych kontach musiałby o tym pamiętać każdy pracownik z osobna.",
+          },
+          {
+            t: "p",
+            text: "Prywatne konta mają jeszcze jedną wadę. Kiedy pracownik odchodzi, jego rozmowy z AI na prywatnym koncie odchodzą razem z nim, a w nich wiedza o firmie, której często nikt inny nie zapisał.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** zanim wybierzesz plan, sprawdź trzy rzeczy. Na jakich kontach pracuje dziś zespół. Czy na tych kontach jest włączone uczenie modeli. Czy po odejściu pracownika jego rozmowy zostają w firmie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Grafika: prywatne konto AI wynosi wiedzę firmy, Samsung, konta prywatne, plan firmowy i odejście pracownika",
+            caption: "Sprawdź dziś ustawienia swojego konta.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "opis-firmy",
+            text: "Opis firmy: pierwszy koszt, którego nie ma na fakturze",
+          },
+          {
+            t: "p",
+            text: "Abonament kupiony, teraz zaczynają się koszty, których na fakturze nie ma. Zanim AI napisze pierwszą dobrą ofertę, ktoś musi mu opisać firmę. To trudniejsze, niż brzmi.",
+          },
+          {
+            t: "p",
+            text: "Wdrożenia robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
+          },
+          {
+            t: "p",
+            text: "Jedna wersja to jeszcze nie wszystko. Ludzie opisują idealny dzień, spokojny poniedziałek rano. A potem ktoś jest chory, brakuje towaru, klient dzwoni w połowie zamówienia. Tego AI nie zgadnie, bo bez danych zakłada najbardziej prawdopodobny scenariusz.",
+          },
+          {
+            t: "p",
+            text: "Mam to na własnej skórze. Aplikację dla warsztatów samochodowych budowałem z założeniem, że nad jednym samochodem pracuje jeden mechanik. W warsztacie okazało się, że czasem pracuje dwóch. Miałem wszystko pięknie zanotowane, a i tak musiałem przebudować część logiki. Człowiek nauczyłby się tego w biegu. AI zna tylko to, co dostanie na piśmie, więc wyjątki też trzeba dopisać.",
+          },
+          {
+            t: "p",
+            text: "Wszystkiego nie da się wypytać za pierwszym razem, dlatego Arek jedzie do firmy czasem kilka razy. Na jeden prosty proces przyjmuję na start 10 godzin, razem z nauką samego narzędzia. To absolutna dolna granica. Płaci się raz, ale w żadnym budżecie jej realnie nie ma.",
+          },
+          {
+            t: "p",
+            text: "Jeśli zaczynasz sam, wyjątki łatwiej wyciągnąć pytaniami o to, co poszło nie tak, niż o to, jak powinno być:",
+          },
+          {
+            t: "list",
+            items: [
+              "Co w tym procesie zepsuło się ostatnio i kto to naprawił?",
+              "Co robisz, kiedy brakuje towaru albo danych od klienta?",
+              "Kto Cię zastępuje, kiedy chorujesz, i skąd wie, co robić?",
+              "Co klient najczęściej zmienia w połowie zamówienia?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Grafika: 4 osoby opisały 4 wersje procesu, idealny poniedziałek, wyjątki i AI bez danych",
+            caption: "Ktoś z zewnątrz ustala jedną wersję, potem opisuje ją dla AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "bledy",
+            text: "Błędy: kto płaci, gdy AI pomyli cenę",
+          },
+          {
+            t: "p",
+            text: "Firma opisana, AI pisze oferty. Wtedy pojawia się następny koszt: błędy. AI potrafi wpisać do oferty złą cenę i zrobić to bardzo pewnym tonem. Fachowo nazywa się to halucynacją: AI składa odpowiedź, która brzmi wiarygodnie, ale nie sprawdza, czy jest prawdziwa.",
+          },
+          {
+            t: "p",
+            text: "Kto odpowiada za taki błąd? Firma, która z AI korzysta. Przekonała się o tym Air Canada. Jej chatbot obiecał klientowi zwrot części pieniędzy za bilet, choć takiej zasady nie było. Linia tłumaczyła się, że za słowa chatbota nie odpowiada. [Trybunał w Kolumbii Brytyjskiej](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) uznał inaczej i w lutym 2024 kazał jej zapłacić nieco ponad 650 dolarów kanadyjskich odszkodowania. Kwota mała, zasada jasna.",
+          },
+          {
+            t: "p",
+            text: "Cena, którą wpisało AI, wiąże firmę. Dlatego każdą ofertę ktoś musi przeczytać, zanim trafi do klienta. Najbezpieczniej, gdy AI w ogóle nie wymyśla cen, tylko bierze je z cennika, który ktoś utrzymuje, a człowiek przed wysłaniem sprawdza zgodność.",
+          },
+          {
+            t: "p",
+            text: "Są też błędy, których czytanie nie wyłapie, bo wychodzą dopiero po miesiącach. Na początku pracy z AI miałem w systemie mechanizm, który po jakimś czasie sam usuwał dane. Nie wiedziałem o nim. Wynikał z chęci trzymania się zasad RODO, bardzo sumiennie, powiedziałbym, że nadgorliwie. Aplikacja działała pół roku, wszyscy byli zadowoleni, aż pewnego dnia zniknęła nam połowa bazy klientów.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** takich miejsc szukaj od pierwszego dnia. Każdy mechanizm, który sam coś usuwa, nadpisuje albo wysyła, sprawdź na kopii danych, zanim puścisz go na prawdziwe. Zapytaj AI wprost, co w systemie dzieje się samo, bez kliknięcia człowieka, a każdą odpowiedź sprawdź w kodzie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Grafika: za błąd AI płaci firma, nie chatbot, sprawa Air Canada i usunięta połowa bazy klientów",
+            caption: "Cena, którą wpisało AI, wiąże firmę.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "czas",
+            text: "Czas: zmierz, zanim uwierzysz",
+          },
+          {
+            t: "p",
+            text: "Czytanie ofert i szukanie takich miejsc zajmuje czas. Ile? W [ankiecie Pax8](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % decydentów z małych i średnich firm przyznało, że osobiście spędza 3 godziny tygodniowo lub więcej na sprawdzaniu, poprawianiu i weryfikowaniu pracy AI. Ankieta objęła 1150 osób z firm zatrudniających od 5 do 499 osób w USA, Wielkiej Brytanii, Niemczech i Szwecji.",
+          },
+          {
+            t: "p",
+            text: "Dla przykładowej firmy liczę ostrożniej: polecenia, czytanie ofert i poprawki to 10 godzin miesięcznie. U mnie tego czasu nie ubywa, choć pracuję z AI od rana do wieczora. Mam własny system, w którym jedno AI pilnuje pracy pozostałych, i bywa, że rano robota z nocy jest zrobiona. Ale przy trudniejszych rzeczach i tak siedzę i patrzę, czy całość idzie w dobrym kierunku.",
+          },
+          {
+            t: "p",
+            text: "Skąd więc filmy, w których AI robi aplikację w 5 minut? Zwykle mówią prawdę, tylko że powstaje prototyp: ładne ekrany, które działają, dopóki wszystko idzie zgodnie z planem. Aplikacje, które buduję, zajmują od 3 do 6 miesięcy. Tę dla warsztatów budowałem około 6 miesięcy: około 70 ekranów, płatności, osobne konta dla właściciela i pracowników, około 250 do 400 godzin pracy z narzędziem.",
+          },
+          {
+            t: "p",
+            text: "Właściciel godzi się na te koszty, bo liczy, że AI odda mu więcej czasu, niż zabierze. Tylko skąd będzie wiedział? [Badanie METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sprawdziło 16 doświadczonych programistów na ich własnych projektach. Przed startem spodziewali się, że AI przyspieszy ich o 24 %. Zmierzony czas pokazał, że z AI zadania trwały o 19 % dłużej. Po wszystkim i tak oceniali, że AI przyspieszyło ich o 20 %. W filmie mówię o 20 % dłużej, liczba z badania to 19 %.",
+          },
+          {
+            t: "p",
+            text: "Narzędzia mieli starsze niż dzisiejsze, a [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sam zaznacza, że te wyniki są już nieaktualne. Wniosek zostaje: AI daje złudzenie szybkości. Skoro mylą się zawodowcy, pomyli się też właściciel firmy.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** przez miesiąc zapisuj, ile trwa jedna oferta z AI i ile bez niego. Wystarczy arkusz z czterema kolumnami: data, zadanie, z AI czy bez, minuty. Po miesiącu masz liczbę zamiast poczucia.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Grafika: programiści byli pewni, że AI ich przyspiesza, zmierzony czas pokazał, że pracowali wolniej",
+            caption: "Badanie METR: poczucie kontra pomiar.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "wdrozenie",
+            text: "Wdrożenie kończy się miesiąc później",
+          },
+          {
+            t: "p",
+            text: "Właściciel sprawdza jeszcze drugą rzecz: czy ludzie w ogóle z AI korzystają. Nieużywane narzędzie nie oddaje ani godziny. Nie ma nic droższego niż narobić się przy wdrożeniu i pozwolić ludziom wrócić do starych nawyków.",
+          },
+          {
+            t: "p",
+            text: "Z Arkiem mamy zasadę: wdrożenie kończy się wtedy, kiedy ludzie używają narzędzia przynajmniej miesiąc później, bez przypomnienia. Do tego czasu stara metoda działa równolegle, żeby firma nie stanęła, kiedy coś się wysypie. W tym samym rozwiązaniu jest panel, w którym widać, czy ludzie naprawdę z niego korzystają, i gdzie są wąskie gardła.",
+          },
+          {
+            t: "p",
+            text: "Taki panel nie musi być skomplikowany. Wystarczy, że pokazuje, kto i kiedy ostatnio użył narzędzia i ile zadań przez nie przeszło w tygodniu. Osoba, która dawno go nie używała, to sygnał do rozmowy, a nie do upomnienia: zwykle coś w narzędziu nie pasuje do jej prawdziwej pracy.",
+          },
+          {
+            t: "h2",
+            id: "rachunek",
+            text: "Rachunek: 1500 zł w pierwszym miesiącu",
+          },
+          {
+            t: "p",
+            text: "Mamy wszystkie liczby. W pierwszym miesiącu AI kosztuje przykładową firmę 1500 zł, a nie 20 dolarów. Składa się na to abonament za zespół, około 500 zł, i 20 godzin ludzi po 50 zł: 10 na start i 10 na polecenia, czytanie i poprawki. 50 zł to ostrożna, przykładowa stawka. Ktoś, kto zawodowo prowadzi AI w firmach, bierze kilka razy więcej, więc w wielu firmach ten koszt będzie wyższy.",
+          },
+          {
+            t: "p",
+            text: "Po drugiej stronie stoi odzyskany czas. Jeśli AI przejmie połowę pisania ofert, czyli 25 z 50 godzin miesięcznie, pierwszy miesiąc zwykle kończy się lekkim minusem. Od drugiego godziny na start odpadają i rachunek wychodzi na plus. Na początku wszystko spowalnia, bo każdy się uczy i przestawia.",
+          },
+          {
+            t: "p",
+            text: "Cały ten plus stoi na założeniu, że AI przejmie połowę pracy. To nie jest pewne. W [ankiecie oddziału Fed w St. Louis](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) użytkownicy generatywnego AI oszczędzali średnio 5,4 % czasu pracy, czyli przy 40 godzinach tygodniowo około 2,2 godziny tygodniowo, mniej więcej 9 godzin miesięcznie. Przy takim wyniku przykładowa firma dopłacałaby do AI co miesiąc.",
+          },
+          {
+            t: "p",
+            text: "Średnia nic Ci nie powie o Twojej firmie. Wybierz jeden proces, który zabiera najwięcej czasu, i zacznij od niego. Dopiero na jednym widać, czy AI coś daje. Wpisz abonament, godziny ludzi i to, ile czasu AI ma oddać. Jeśli wyjdzie, że u Ciebie się nie zwraca, to też dobra wiadomość, bo wiesz to, zanim wydasz pieniądze.",
+          },
+          {
+            t: "list",
+            items: [
+              "Abonament: 20 dolarów to cena na próbę, sensowny start to plan za 100 dolarów, a limity potrafią się zmienić bez zmiany ceny.",
+              "Dane: plan firmowy domyślnie nie uczy AI na danych firmy, prywatne konta trzeba pilnować.",
+              "Opis firmy: co najmniej 10 godzin na jeden prosty proces, razem z wyjątkami.",
+              "Błędy: cena wpisana przez AI wiąże firmę, każdą ofertę ktoś czyta.",
+              "Czas: mierz przez miesiąc, z AI i bez, zamiast ufać poczuciu.",
+              "Wdrożenie: kończy się, gdy ludzie używają narzędzia miesiąc później bez przypomnienia.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Cały rachunek, krok po kroku, pokazuję w filmie: [obejrzyj na YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Który z tych kosztów był dla Ciebie największym zaskoczeniem?",
+          },
+        ],
+      },
+      en: {
+        title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+        description:
+          "A 20 dollar subscription is the smallest part of the bill. I worked out what AI really costs a small company in its first month: limits, data, describing processes, errors, measuring time and rollout, with sources.",
+        lead: "Most people will say AI costs 20 dollars a month. I worked out the bill of a small company that writes quotes with AI: the first month comes to 1500 PLN. Below: 6 costs missing from the price list, each with a source and what did not fit in the film. I pay 15 times more than 20 dollars for AI, and the subscription is still the least important number on my bill. [Watch the film on YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "The example in the film is simple: a small company writes quotes for its clients. It looks up prices, rewrites descriptions, fixes details. The team spends 50 hours a month on it. The owner hears that AI writes a quote in a minute and buys a subscription. Let us check what it really costs.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "subscription",
+            text: "Subscription and limits: 20 dollars is a trial price",
+          },
+          {
+            t: "p",
+            text: "The free version is enough to learn AI. It stops being enough in three situations: when you paste client data, when the limit runs out in the middle of work, and when the whole team uses AI, each in their own way. A small company that writes quotes is usually in all three at once.",
+          },
+          {
+            t: "p",
+            text: "In my experience a sensible start is the 100 dollar plan. Even there the limit resets every 5 hours, so it can stop you halfway through a task. I have two accounts myself, one for 200 and one for 100 dollars, and I still hit the limits. I also keep separate accounts for each client.",
+          },
+          {
+            t: "p",
+            text: "What the [Claude price list](https://claude.com/pricing) says today: Pro costs 20 dollars billed monthly or 17 dollars a month billed yearly. Max at 100 dollars gives 5 times the usage of Pro, counted in a 5 hour window and a weekly window. Prices change often, so check them yourself before you buy.",
+          },
+          {
+            t: "p",
+            text: "There is a catch the price list does not show: for the same price you can get less AI overnight. On 28 July 2025 Anthropic [announced a second, weekly limit](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) next to the one that resets every 5 hours. It took effect at the end of August, and the company estimated it would affect fewer than 5 % of subscribers. The price stayed the same; for people who work with AI all day, noticeably less work fit into it.",
+          },
+          {
+            t: "p",
+            text: "When the limit runs out, you have two ways out and both cost money. You can pay for every use separately through the API, which for heavy work costs more than the subscription. Or you switch tools. But the longer you work on one, the harder it is to move, and moving takes hours someone pays for.",
+          },
+          {
+            t: "p",
+            text: "**Note:** do not build the whole company on one tool. Keep instructions, process descriptions and prompts in plain text files, not only in the settings of one app. Then switching costs fewer hours, because you take the description of your company with you.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Graphic: 20 dollars from the price list is a trial price, the free version, the 100 dollar plan and people's hours",
+            caption: "The subscription is the least important number on the bill.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "data",
+            text: "Data: private accounts carry company knowledge out the door",
+          },
+          {
+            t: "p",
+            text: "When you choose a plan, one thing matters more than limits: data. Samsung engineers pasted secret company code into an AI chat. The code ended up on another company's servers and nobody at Samsung controlled it any more. [Samsung then restricted ChatGPT and similar tools](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) on company phones, tablets and computers. That was in May 2023.",
+          },
+          {
+            t: "p",
+            text: "A small company has the same problem on a smaller scale. Quotes contain prices, discounts and client names. If employees write quotes on private accounts, their chats may be used to train AI.",
+          },
+          {
+            t: "p",
+            text: "What do the rules say? Anthropic [changed its consumer terms](https://www.anthropic.com/news/updates-to-our-consumer-terms): chats from Free, Pro and Max plans are used to train models when the user has that setting on. Each person chooses in the privacy settings and can change it at any time. The change does not apply to the Team and Enterprise plans or the API, which run under commercial terms.",
+          },
+          {
+            t: "p",
+            text: "On a business plan nobody has to be policed, because there is [no model training on company content by default](https://claude.com/pricing). On private accounts every employee would have to remember it on their own.",
+          },
+          {
+            t: "p",
+            text: "Private accounts have one more flaw. When an employee leaves, their AI chats on a private account leave with them, and with them knowledge about the company that often nobody else wrote down.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** before you choose a plan, check three things. Which accounts the team uses today. Whether model training is on for those accounts. Whether an employee's chats stay in the company after they leave.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Graphic: a private AI account carries company knowledge out, Samsung, private accounts, business plan and an employee leaving",
+            caption: "Check your account settings today.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "describing-the-company",
+            text: "Describing the company: the first cost that is not on the invoice",
+          },
+          {
+            t: "p",
+            text: "The subscription is bought; now the costs that are not on the invoice begin. Before AI writes its first good quote, someone has to describe the company to it. That is harder than it sounds.",
+          },
+          {
+            t: "p",
+            text: "I do rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
+          },
+          {
+            t: "p",
+            text: "One version is not everything. People describe an ideal day, a quiet Monday morning. Then someone is ill, stock is missing, a client calls in the middle of an order. AI will not guess that, because without data it assumes the most likely scenario.",
+          },
+          {
+            t: "p",
+            text: "I learned this first hand. I built my app for car workshops on the assumption that one mechanic works on one car. In the workshop it turned out that sometimes two do. I had everything neatly written down and still had to rebuild part of the logic. A person would learn this on the fly. AI knows only what it gets in writing, so the exceptions have to be written down too.",
+          },
+          {
+            t: "p",
+            text: "You cannot ask about everything the first time, which is why Arek sometimes visits a company several times. For one simple process I assume 10 hours to start, including learning the tool. That is the absolute minimum. You pay it once, but it is in nobody's budget.",
+          },
+          {
+            t: "p",
+            text: "If you start on your own, exceptions come out more easily when you ask what went wrong rather than how it should work:",
+          },
+          {
+            t: "list",
+            items: [
+              "What broke in this process recently, and who fixed it?",
+              "What do you do when stock or client data is missing?",
+              "Who covers for you when you are ill, and how do they know what to do?",
+              "What do clients most often change halfway through an order?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Graphic: 4 people described 4 versions of one process, the ideal Monday, exceptions and AI without data",
+            caption: "Someone from outside agrees on one version, then describes it for AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "errors",
+            text: "Errors: who pays when AI gets a price wrong",
+          },
+          {
+            t: "p",
+            text: "The company is described and AI writes quotes. Then the next cost appears: errors. AI can put a wrong price in a quote and do it in a very confident tone. The technical term is hallucination: AI puts together an answer that sounds credible but does not check whether it is true.",
+          },
+          {
+            t: "p",
+            text: "Who is liable for such an error? The company that uses AI. Air Canada found that out. Its chatbot promised a customer a partial refund on a ticket, although no such rule existed. The airline argued it was not responsible for what the chatbot said. [A British Columbia tribunal](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) disagreed and in February 2024 ordered it to pay just over 650 Canadian dollars in damages. A small sum, a clear rule.",
+          },
+          {
+            t: "p",
+            text: "A price written by AI binds the company. So someone has to read every quote before it reaches the client. It is safest when AI does not invent prices at all but takes them from a price list someone maintains, and a person checks they match before sending.",
+          },
+          {
+            t: "p",
+            text: "There are also errors reading will not catch, because they show up only months later. Early in my work with AI I had a mechanism in a system that deleted data on its own after a while. I did not know about it. It came from wanting to follow GDPR, very conscientiously, I would say overzealously. The app ran for half a year, everyone was happy, until one day half of our client base was gone.",
+          },
+          {
+            t: "p",
+            text: "**Note:** look for such places from day one. Any mechanism that deletes, overwrites or sends something on its own, test on a copy of the data before you let it touch the real thing. Ask AI directly what happens in the system without a human click, and check every answer in the code.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Graphic: the company pays for an AI error, not the chatbot, the Air Canada case and half a client base deleted",
+            caption: "A price written by AI binds the company.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "time",
+            text: "Time: measure before you believe",
+          },
+          {
+            t: "p",
+            text: "Reading quotes and hunting for such places takes time. How much? In a [Pax8 survey](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % of decision makers at small and mid-sized companies said they personally spend 3 hours a week or more reviewing, editing or fact-checking AI work. It covered 1150 people at companies with 5 to 499 employees in the US, the UK, Germany and Sweden.",
+          },
+          {
+            t: "p",
+            text: "For the example company I count more cautiously: prompts, reading quotes and fixes take 10 hours a month. My own time does not shrink, although I work with AI from morning till night. I have my own system in which one AI checks the work of the others, and sometimes the work from the night is done by morning. But with harder things I still sit and watch whether it is heading the right way.",
+          },
+          {
+            t: "p",
+            text: "So where do the videos come from in which AI builds an app in 5 minutes? They usually tell the truth, but what you get is a prototype: nice screens that work as long as everything goes to plan. The apps I build take 3 to 6 months. The workshop app took me about 6 months: about 70 screens, payments, separate accounts for the owner and the staff, about 250 to 400 hours of work with the tool.",
+          },
+          {
+            t: "p",
+            text: "The owner accepts these costs because he expects AI to give back more time than it takes. But how will he know? [The METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) followed 16 experienced developers on their own projects. Before starting they expected AI to speed them up by 24 %. Measured time showed that with AI tasks took 19 % longer. Afterwards they still believed AI had sped them up by 20 %.",
+          },
+          {
+            t: "p",
+            text: "In the film I say 20 % longer; the [study's figure](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) is 19 %.",
+          },
+          {
+            t: "p",
+            text: "Their tools were older than today's, and [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) itself notes these results are out of date. The lesson stands: AI gives an illusion of speed. If professionals get it wrong, so will a company owner.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** for a month, write down how long one quote takes with AI and without it. A sheet with four columns is enough: date, task, with or without AI, minutes. After a month you have a number instead of a feeling.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Graphic: developers were sure AI sped them up, measured time showed they worked slower",
+            caption: "The METR study: feeling versus measurement.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "rollout",
+            text: "A rollout ends a month later",
+          },
+          {
+            t: "p",
+            text: "The owner checks a second thing: whether people use AI at all. An unused tool gives back no hours. Nothing is more expensive than putting in the work on a rollout and then letting people go back to old habits.",
+          },
+          {
+            t: "p",
+            text: "Arek and I have a rule: a rollout ends when people still use the tool at least a month later without a reminder. Until then the old method runs in parallel, so the company does not stop when something breaks. The same solution has a dashboard that shows whether people really use it and where the bottlenecks are.",
+          },
+          {
+            t: "p",
+            text: "Such a dashboard does not need to be complex. It is enough that it shows who last used the tool and when, and how many tasks went through it in a week. Someone who has not used it for a while is a reason to talk, not to reprimand: usually something in the tool does not fit their real work.",
+          },
+          {
+            t: "h2",
+            id: "the-bill",
+            text: "The bill: 1500 PLN in the first month",
+          },
+          {
+            t: "p",
+            text: "We have all the numbers. In the first month AI costs the example company 1500 PLN, not 20 dollars. That is the team subscription, about 500 PLN, plus 20 hours of people's time at 50 PLN: 10 to start and 10 for prompts, reading and fixes. 50 PLN is a cautious example rate. Someone who runs AI for companies professionally charges several times more, so in many companies the cost will be higher.",
+          },
+          {
+            t: "p",
+            text: "On the other side is the time you get back. If AI takes over half of quote writing, 25 of the 50 hours a month, the first month usually ends slightly in the red. From the second month the start-up hours drop away and the bill turns positive. At first everything slows down, because everyone is learning and adjusting.",
+          },
+          {
+            t: "p",
+            text: "That whole plus rests on the assumption that AI takes over half the work. That is not certain. In a [survey by the St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) generative AI users saved on average 5.4 % of their working hours, about 2.2 hours a week for a 40 hour week, roughly 9 hours a month. With that result the example company would pay extra for AI every month.",
+          },
+          {
+            t: "p",
+            text: "An average tells you nothing about your company. Pick the one process that takes the most time and start there. Only on one process can you see whether AI gives you anything. Enter the subscription, people's hours and how much time AI should give back. If it turns out it does not pay off for you, that is good news too: you know before you spend the money.",
+          },
+          {
+            t: "list",
+            items: [
+              "Subscription: 20 dollars is a trial price, a sensible start is the 100 dollar plan, and limits can change without the price changing.",
+              "Data: a business plan does not train AI on company data by default; private accounts need watching.",
+              "Describing the company: at least 10 hours for one simple process, exceptions included.",
+              "Errors: a price written by AI binds the company; someone reads every quote.",
+              "Time: measure for a month, with AI and without, instead of trusting the feeling.",
+              "Rollout: it ends when people use the tool a month later without a reminder.",
+            ],
+          },
+          {
+            t: "p",
+            text: "The whole bill, step by step, is in the film: [watch on YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Which of these costs surprised you the most?",
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: "nowosci-ze-swiata-ai-listopad-2026",
     date: "2026-12-11",
     cover: {
