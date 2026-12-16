@@ -121,4 +121,6 @@ test("a post lead renders its film link as a link, not as markdown text", async 
     "Watch the film on YouTube",
   );
   await expect(lead).not.toContainText("](");
+  // pg-review 16.12 ux-1: a link in the lead looks like a link (the global "a" has no underline)
+  await expect(lead.locator("a").first()).toHaveCSS("text-decoration-line", "underline");
 });
