@@ -112,3 +112,13 @@ test("a video post contacts YouTube only after the reader clicks play", async ({
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("a post lead renders its film link as a link, not as markdown text", async ({ page }) => {
+  // 2026-12-16: the lead of ile-naprawde-kosztuje-ai-w-firmie showed "[Watch the film on YouTube](https://youtu.be/...)" raw
+  await page.goto("/blog/ile-naprawde-kosztuje-ai-w-firmie?lang=en");
+  const lead = page.locator(".post-lead");
+  await expect(lead.locator('a[href="https://youtu.be/6sbutNsnNws"]')).toHaveText(
+    "Watch the film on YouTube",
+  );
+  await expect(lead).not.toContainText("](");
+});
