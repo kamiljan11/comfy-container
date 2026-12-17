@@ -34,6 +34,7 @@ const PAGES = [
   "/blog/ksef-najmniejsze-firmy",
   "/blog/7-zachowan-ai-ktore-cie-zawodza",
   "/blog/ile-naprawde-kosztuje-ai-w-firmie",
+  "/blog/deepfake-jak-sie-chronic",
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,
