@@ -125,6 +125,9 @@ describe("posts", () => {
     expect(findPost("ksef-bez-przepisywania")?.external?.url).toBe(
       "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy",
     );
+    expect(findPost("deepfake-jak-sie-chronic")?.external?.url).toBe(
+      "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+    );
   });
 
   it("the video post embeds its video in both languages", () => {
