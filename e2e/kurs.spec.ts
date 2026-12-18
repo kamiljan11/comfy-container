@@ -520,6 +520,8 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater");
   // what it ran back out of is bitten
   await expect(page.locator("[data-eaten]").first()).toBeAttached();
+  // the signup button is never bitten
+  await expect(page.locator('[data-thread="end"]')).toHaveCSS("mask-image", "none");
   // down again: whole again, and lines already typed are not typed again
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator(".kurs-thread")).not.toHaveAttribute("data-rewind", "");

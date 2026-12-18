@@ -44,8 +44,13 @@ export function HeroXray({
       el.setAttribute("data-xray", "");
     };
     const leave = () => el.removeAttribute("data-xray");
-    // a click with the lens on a bug catches it; links and buttons keep working as they are
+    // a click with the lens on a bug catches it; links and buttons keep working as they are. Only
+    // with the lens out (a mouse over the hero): a tap on a touch screen or the end of a text
+    // selection catches nothing it cannot see.
     const click = (e: MouseEvent) => {
+      if (!el.hasAttribute("data-xray")) return;
+      if ("pointerType" in e && (e as PointerEvent).pointerType === "touch") return;
+      if (window.getSelection()?.toString()) return;
       if ((e.target as Element | null)?.closest("a, button, input, label, summary")) return;
       const r = el.getBoundingClientRect();
       const i = bugAt(

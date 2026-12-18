@@ -979,7 +979,7 @@ html:has(.kurs-page) .sf {
 .kurs-form .kurs-dance {
   position: relative;
   justify-self: start;
-  --orbit-x: min(150px, 40vw);
+  --orbit-x: min(150px, 34vw);
   --orbit-y: 46px;
 }
 .kurs-dancer {
@@ -1009,13 +1009,14 @@ html:has(.kurs-page) .sf {
   opacity: 1;
   transform: none;
   /* an ellipse around the button: x and y swing a quarter turn apart */
-  animation: kurs-orbit-x 1.8s ease-in-out infinite alternate;
+  /* a dance, not a loop: 8 swings (about 15 s), then it stands by the button (WCAG 2.2.2) */
+  animation: kurs-orbit-x 1.8s ease-in-out 8 alternate;
 }
 .kurs-dance:has(> [data-lit]) .kurs-dancer-y {
-  animation: kurs-orbit-y 1.8s ease-in-out -0.9s infinite alternate;
+  animation: kurs-orbit-y 1.8s ease-in-out -0.9s 8 alternate;
 }
 .kurs-dance:has(> [data-lit]) .kurs-dancer-body {
-  animation: kurs-dance-wiggle 0.45s ease-in-out infinite alternate;
+  animation: kurs-dance-wiggle 0.45s ease-in-out 32 alternate;
 }
 .kurs-bot-arm {
   fill: none;
@@ -1034,10 +1035,10 @@ html:has(.kurs-page) .sf {
 .kurs-dance:has(> [data-lit]) .kurs-bot-arm {
   animation:
     kurs-arm-grow 0.5s 0.3s var(--ease-expo, ease-out) forwards,
-    kurs-arm-wave 0.45s 0.8s ease-in-out infinite alternate;
+    kurs-arm-wave 0.45s 0.8s ease-in-out 32 alternate;
 }
 .kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
-  animation: kurs-bot-talk 0.36s steps(1) infinite;
+  animation: kurs-bot-talk 0.36s steps(1) 40;
 }
 @keyframes kurs-orbit-x {
   from {
@@ -2081,7 +2082,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind) 70%, transparent));
 }
 @media screen {
-  .kurs-thread [data-eaten] {
+  /* never the signup button, and whole again under the pointer or keyboard focus: what the reader
+     comes back to read is readable */
+  .kurs-thread [data-eaten]:not([data-thread="end"]):not(:hover):not(:focus-within) {
     /* three bites out of the top-right corner, about half the element */
     mask-image:
       radial-gradient(ellipse 36% 46% at 100% 0, #0000 98%, #000),

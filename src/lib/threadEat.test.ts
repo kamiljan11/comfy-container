@@ -1,12 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { isRewinding, stopState } from "./threadEat";
+import { FORWARD_PX, nextDirection, REWIND_PX, stopState } from "./threadEat";
 
-describe("isRewinding", () => {
-  it("follows the drawn length's direction and keeps it while still", () => {
-    expect(isRewinding(100, 80, false)).toBe(true);
-    expect(isRewinding(80, 100, true)).toBe(false);
-    expect(isRewinding(100, 100.2, true)).toBe(true);
-    expect(isRewinding(100, 100.2, false)).toBe(false);
+describe("nextDirection", () => {
+  const down = (extreme: number) => ({ rewinding: false, extreme });
+  const back = (extreme: number) => ({ rewinding: true, extreme });
+  it("going down, keeps the furthest point", () => {
+    expect(nextDirection(down(100), 150)).toEqual(down(150));
+    expect(nextDirection(down(150), 150)).toEqual(down(150));
+  });
+  it("a small nudge back is not a turn", () => {
+    expect(nextDirection(down(500), 500 - REWIND_PX)).toEqual(down(500));
+    expect(nextDirection(down(500), 460)).toEqual(down(500));
+  });
+  it("turns to rewinding past REWIND_PX back from the furthest point", () => {
+    expect(nextDirection(down(500), 500 - REWIND_PX - 1)).toEqual(back(500 - REWIND_PX - 1));
+  });
+  it("rewinding, keeps the highest point and turns forward past FORWARD_PX down", () => {
+    expect(nextDirection(back(300), 250)).toEqual(back(250));
+    expect(nextDirection(back(250), 250 + FORWARD_PX)).toEqual(back(250));
+    expect(nextDirection(back(250), 250 + FORWARD_PX + 1)).toEqual(down(250 + FORWARD_PX + 1));
   });
 });
 

@@ -150,15 +150,16 @@ function KursPage() {
   const [live, setLive] = useState(false);
   /** what the robot types: the line for the section the thread is drawing (kept past one without) */
   const [botLine, setBotLine] = useState<string | null>(null);
+  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
+  // once, the one the thread is drawing waits for its line (onThreadSection below).
   const revealTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(revealTimer.current), []);
-  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
-  // once, the one the thread is drawing waits for its line.
+  // Back up the page the robot eats its way along (onThreadRewind). Turning back from the signup
+  // button it was dancing around, it first asks where you are going, then turns into the eater
+  // (red eyes); turning down again it is pleased (blue eyes) and rebuilds.
   const rewinding = useRef(false);
   const surpriseTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(surpriseTimer.current), []);
-  // Back up the page the robot eats its way along. Turning back from the signup button it was
-  // dancing around, it first asks where you are going, then turns into the eater.
   const [botMood, setBotMood] = useState<BotMood>(null);
   const moodTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(moodTimer.current), []);

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { sectionAt } from "../../lib/threadBot";
-import { isRewinding, stopState } from "../../lib/threadEat";
+import { nextDirection, stopState, type Direction } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
@@ -158,7 +158,7 @@ export function PageThread({
     const el = host.current;
     if (!el) return;
     let drawing: string | null = null;
-    let prevLen = 0;
+    let dir: Direction = { rewinding: false, extreme: 0 };
     let rewinding = false;
     const paint = (len: number) => {
       const g = geoRef.current;
@@ -166,8 +166,8 @@ export function PageThread({
       if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
-      const back = isRewinding(prevLen, len, rewinding);
-      prevLen = len;
+      dir = nextDirection(dir, len);
+      const back = dir.rewinding;
       if (back !== rewinding) {
         rewinding = back;
         el.toggleAttribute("data-rewind", back);
@@ -175,7 +175,8 @@ export function PageThread({
       }
       for (const s of g.stops) {
         const prev = { lit: s.el.hasAttribute("data-lit"), eaten: s.el.hasAttribute("data-eaten") };
-        const next = stopState(prev, s.at, len, rewinding);
+        // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
+        const next = stopState(prev, s.at, rewinding ? len : dir.extreme, rewinding);
         if (prev.lit !== next.lit) s.el.toggleAttribute("data-lit", next.lit);
         if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
       }
