@@ -494,7 +494,7 @@ export const intro = {
   ],
   skip: "pomiń animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
-  xrayHint: "najedź na nagłówek: pod spodem są polecenia, które zbudowały tę stronę",
+  xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
   agentDone: "gotowe",
   agentWaiting: "czeka",
   toolsUnit: "narzędzi",

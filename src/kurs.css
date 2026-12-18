@@ -1672,17 +1672,15 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 1;
 }
 
-/* ── the lens over the hero (HeroXray): the commands and markup under the finished page ── */
-.kurs-hero-copy {
-  position: relative;
-}
+/* ── the lens over the hero (HeroXray): the commands and markup under the finished page; it covers
+   the whole top section (copy, terminal, drawing) and only that ── */
 .kurs-xray {
   position: absolute;
-  inset: -24px;
+  inset: 0;
   z-index: 3;
   pointer-events: none;
-  padding: 24px;
-  border-radius: 18px;
+  /* the code lines up with the page's own column */
+  padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
   background: var(--k-ink);
   color: color-mix(in srgb, var(--k-paper) 70%, transparent);
   font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
@@ -1712,13 +1710,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 0;
   transition: opacity 0.2s;
 }
-.kurs-hero-copy[data-xray] .kurs-xray {
+.kurs-hero[data-xray] .kurs-xray {
   clip-path: circle(90px at var(--x, 50%) var(--y, 50%));
 }
-.kurs-hero-copy[data-xray] .kurs-xray-ring {
+.kurs-hero[data-xray] .kurs-xray-ring {
   opacity: 1;
 }
-.kurs-hero-copy[data-xray] {
+.kurs-hero[data-xray] {
   cursor: none;
 }
 .kurs-xray-hint {

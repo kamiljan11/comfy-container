@@ -145,7 +145,7 @@ function KursPage() {
   const [stage, setStage] = useState<Stage>("intro");
   const [live, setLive] = useState(false);
   const [printed, setPrinted] = useState(0);
-  const heroCopy = useRef<HTMLDivElement>(null);
+  const heroTop = useRef<HTMLElement>(null);
   const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
   const stairs = parts.includes("stairs");
@@ -197,7 +197,9 @@ function KursPage() {
     >
       {stage === "intro" && <KursIntro targetId={TERM_ID} onDone={built} onSkip={still} />}
       {/* 1. promise */}
-      <section className="kurs-hero">
+      <section className="kurs-hero" ref={heroTop}>
+        {/* the lens works over the whole top of the page, like the reference (krokowski.pl), and nowhere else */}
+        <HeroXray area={heroTop} lines={xray} enabled={!animating} />
         <div className="kurs-guides" aria-hidden="true">
           <span className="is-h" style={{ top: "22%" }} />
           <span className="is-h" style={{ top: "78%" }} />
@@ -206,8 +208,7 @@ function KursPage() {
           <span className="is-v" style={{ left: "92%" }} />
         </div>
         <div className="kurs-wrap kurs-hero-grid">
-          <div className="kurs-hero-copy" ref={heroCopy}>
-            <HeroXray area={heroCopy} lines={xray} enabled={!animating} />
+          <div className="kurs-hero-copy">
             {lang === "en" && (
               <div className="kurs-lang-note" lang="en" role="note">
                 <span className="kurs-flag" aria-hidden="true" />

@@ -276,10 +276,10 @@ test("a client-side move to /kurs plays the intro even after a #hash entry skipp
   await expect(page.locator(".kurs-intro")).toBeVisible();
 });
 
-test("the lens over the headline shows the commands that built it", async ({ page }) => {
+test("the lens over the top of the page shows the commands that built it", async ({ page }) => {
   await page.goto("/kurs?lang=pl#zapis");
   await page.evaluate(() => window.scrollTo(0, 0));
-  const copy = page.locator(".kurs-hero-copy");
+  const copy = page.locator(".kurs-hero");
   await expect(page.locator(".kurs-xray-hint")).toBeVisible();
   await expect(page.locator(".kurs-xray")).toContainText("> napisz nagłówek");
   const h1 = await page.locator("h1.kurs-h1").boundingBox();
@@ -288,6 +288,16 @@ test("the lens over the headline shows the commands that built it", async ({ pag
   await page.mouse.move(h1.x + 80, h1.y + 40);
   await expect(copy).toHaveAttribute("data-xray", "");
   await expect(page.locator(".kurs-xray-ring")).toHaveCSS("opacity", "1");
-  await page.mouse.move(5, 600);
+  // the whole top works, the terminal side too
+  const term = await page.locator(".kurs-hero-side").boundingBox();
+  if (!term) throw new Error("no hero side box");
+  await page.mouse.move(term.x + term.width / 2, term.y + 40);
+  await expect(copy).toHaveAttribute("data-xray", "");
+  // and only the top: below the hero the lens is gone
+  await page.mouse.move(term.x + 20, term.y + 40);
+  await page.evaluate(() => window.scrollBy(0, 1400));
+  await page.mouse.move(400, 500);
+  await page.mouse.move(420, 520);
   await expect(copy).not.toHaveAttribute("data-xray", "");
+  expect(await page.locator("[data-xray]").count()).toBe(0);
 });
