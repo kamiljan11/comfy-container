@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
 import { INTRO_GATE_SCRIPT, markIntroSeen, shouldSkipIntro } from "../lib/kursIntroGate";
@@ -30,6 +37,7 @@ import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
+import { useScrollProgress } from "../hooks/useScrollProgress";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -126,6 +134,8 @@ function safeSessionStorage(): Storage | null {
 }
 
 function KursPage() {
+  const levelsRef = useRef<HTMLDivElement>(null);
+  useScrollProgress(levelsRef, ".kurs-level");
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
@@ -158,12 +168,14 @@ function KursPage() {
     };
     const opts = { passive: true } as const;
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", still, opts);
+    // click, not pointerdown: a skip on press moves the hero mid-click, so the click (a CTA, a form
+    // choice) landed on another element and went nowhere
+    window.addEventListener("click", still, opts);
     window.addEventListener("wheel", still, opts);
     window.addEventListener("touchmove", still, opts);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", still);
+      window.removeEventListener("click", still);
       window.removeEventListener("wheel", still);
       window.removeEventListener("touchmove", still);
     };
@@ -265,7 +277,9 @@ function KursPage() {
             Program: {totals.lessons} lekcji w trzech poziomach
           </h2>
           <p className="kurs-note">{programNote}</p>
-          <div className="kurs-levels">
+          <div className="kurs-levels" ref={levelsRef}>
+            {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
+            <span className="kurs-path-dot" aria-hidden="true" />
             {levels.map((lv) => (
               <div key={lv.step} className="kurs-level">
                 <div className="kurs-level-head">
@@ -292,7 +306,7 @@ function KursPage() {
                           </span>
                         </summary>
                         <div className="kurs-lesson-body">
-                          <p>
+                          <p className="kurs-outcome">
                             <strong>Po lekcji umiesz:</strong> {l.outcome}.
                           </p>
                           {l.myth && (
@@ -300,11 +314,16 @@ function KursPage() {
                               Obalamy mit: <em>„{l.myth}”</em>
                             </p>
                           )}
-                          <ul>
-                            {l.films.map((f) => (
-                              <li key={f}>{f}</li>
+                          <ol className="kurs-films" role="list" aria-label="Filmiki w lekcji">
+                            {l.films.map((f, i) => (
+                              <li key={f}>
+                                <span className="kurs-film-n">
+                                  {l.n}.{i + 1}
+                                </span>
+                                {f}
+                              </li>
                             ))}
-                          </ul>
+                          </ol>
                         </div>
                       </details>
                     </li>
