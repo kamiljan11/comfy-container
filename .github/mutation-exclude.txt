@@ -12,3 +12,6 @@ src/components/kurs/Stairs.tsx # rysunek SVG w hero /kurs (geometria schodow), b
 src/components/kurs/Sketches.tsx # sciezki SVG ikon do rysunkow /kurs, czyste dane rysunku
 src/components/kurs/StickyCta.tsx # przycisk "Zapisz sie" przyklejony na dole /kurs (IntersectionObserver na widocznosc), bez danych; e2e/kurs.spec.ts
 src/lib/waitlist.functions.ts # tylko podpiecie createServerFn; walidacja wejscia w src/lib/waitlistInput.ts (testy), logika w src/server/waitlist.server.ts (testy)
+src/components/SiteFooter.tsx # uklad stopki (lista linkow z src/data i src/lib/social.ts, testy social.test.ts); zachowanie sprawdza e2e/footer.spec.ts — PR #128: mutanty "no coverage" bez logiki
+src/components/HomePage.tsx # uklad strony glownej z danych; linki kontaktowe z src/lib/social.ts (testy); obecnosc YouTube i sameAs sprawdza e2e/footer.spec.ts — PR #128
+src/routes/__root.tsx # szkielet strony i schema Person (sameAs z src/lib/social.ts, testy social.test.ts); sprawdza e2e/footer.spec.ts i e2e/og-meta.spec.ts — PR #128
