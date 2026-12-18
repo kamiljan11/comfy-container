@@ -18,3 +18,6 @@ src/routes/__root.tsx # szkielet strony i schema Person (sameAs z src/lib/social
 src/components/ConsultForm.tsx # formularz konsultacji: uklad pol i wywolanie submitLead; walidacja w src/lib/leadInput.ts (testy), logika w src/server/lead.server.ts (testy); zachowanie sprawdza e2e/consult-form.spec.ts — PR #139: 101 mutantow "no coverage" bez logiki
 src/router.tsx # konfiguracja routera (opcje createRouter, bez logiki); zachowanie przejsc i bledow sprawdza e2e (kurs.spec.ts, smoke.spec.ts, network-portrait.spec.ts) — PR #140: Stryker "No tests were executed"
 src/components/DefaultErrorComponent.tsx # statyczny ekran bledu routera (przeniesiony 1:1 z router.tsx), bez logiki — PR #140
+src/components/kurs/KursIntro.tsx # render klatki intro /kurs; cala logika czasu w src/lib/kursIntro.ts (testy kursIntro.test.ts); przebieg, Esc i reduced motion sprawdza e2e/kurs.spec.ts
+src/components/kurs/HeroTerminal.tsx # render terminala w hero; czas pisania w src/lib/kursIntro.ts (testy); e2e/kurs.spec.ts sprawdza tekst i rysowanie schodow
+src/routes/kurs.tsx # uklad strony kursu z danych src/content/kurs/pl.ts; etapy intro (data-stage) sprawdza e2e/kurs.spec.ts
