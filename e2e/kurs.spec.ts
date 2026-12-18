@@ -197,3 +197,19 @@ test("a client-side move to /kurs plays the intro even after a #hash entry skipp
   await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
   await expect(page.locator(".kurs-intro")).toBeVisible();
 });
+
+test("the lens over the headline shows the commands that built it", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const copy = page.locator(".kurs-hero-copy");
+  await expect(page.locator(".kurs-xray-hint")).toBeVisible();
+  await expect(page.locator(".kurs-xray")).toContainText("> napisz nagłówek");
+  const h1 = await page.locator("h1.kurs-h1").boundingBox();
+  if (!h1) throw new Error("no headline box");
+  await page.mouse.move(h1.x + 60, h1.y + 30);
+  await page.mouse.move(h1.x + 80, h1.y + 40);
+  await expect(copy).toHaveAttribute("data-xray", "");
+  await expect(page.locator(".kurs-xray-ring")).toHaveCSS("opacity", "1");
+  await page.mouse.move(5, 600);
+  await expect(copy).not.toHaveAttribute("data-xray", "");
+});

@@ -645,25 +645,6 @@ html:has(.kurs-page) .sf {
   font-weight: 700;
   color: var(--k-ink) !important;
 }
-.kurs-quote {
-  margin: 22px 0 0;
-  padding: 16px 20px;
-  border-left: 4px solid var(--k-marker);
-  background: var(--k-paper);
-  border-radius: 0 12px 12px 0;
-}
-.kurs-quote p {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  color: var(--k-ink) !important;
-  margin: 0 0 6px;
-}
-.kurs-quote cite {
-  font-size: 0.85rem;
-  font-style: normal;
-  color: var(--k-ink-2);
-}
 .kurs-voice {
   background: var(--k-paper);
   border: 2px solid var(--k-ink);
@@ -1073,15 +1054,6 @@ html:has(.kurs-page) .sf {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-.kurs-paid {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--k-marker);
-  border: 1px solid var(--k-ink);
-  color: var(--k-ink);
-  font-size: 0.78rem;
-  font-weight: 600;
 }
 .kurs-myth-q {
   font-size: 1rem !important;
@@ -1631,4 +1603,71 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-rise,
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-side,
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed {
   opacity: 1;
+}
+
+/* ── the lens over the hero (HeroXray): the commands and markup under the finished page ── */
+.kurs-hero-copy {
+  position: relative;
+}
+.kurs-xray {
+  position: absolute;
+  inset: -24px;
+  z-index: 3;
+  pointer-events: none;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--k-ink);
+  color: color-mix(in srgb, var(--k-paper) 70%, transparent);
+  font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.25s var(--ease-expo, ease-out);
+  overflow: hidden;
+}
+.kurs-xray pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kurs-xray .is-cmd {
+  color: var(--k-marker);
+}
+.kurs-xray-ring {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  border: 3px solid var(--k-accent);
+  box-shadow: 0 0 0 2px var(--k-paper);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kurs-hero-copy[data-xray] .kurs-xray {
+  clip-path: circle(90px at var(--x, 50%) var(--y, 50%));
+}
+.kurs-hero-copy[data-xray] .kurs-xray-ring {
+  opacity: 1;
+}
+.kurs-hero-copy[data-xray] {
+  cursor: none;
+}
+.kurs-xray-hint {
+  display: none;
+  margin: 10px 0 0;
+  font: 500 0.78rem/1.4 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-ink-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kurs-page[data-stage="still"] .kurs-xray-hint,
+  .kurs-page[data-stairs] .kurs-xray-hint {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-xray {
+    transition: none;
+  }
 }

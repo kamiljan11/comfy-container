@@ -40,8 +40,8 @@ export const polishOnly = {
 export const hero = {
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
-  lead: "Pełny kurs po polsku dla ludzi, którzy nie programują. Krok po kroku, od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma.",
-  facts: ["18 lekcji", "60 krótkich filmików", "zadanie po każdej lekcji"],
+  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować.",
+  facts: ["18 lekcji", "nagrania krok po kroku", "zadanie po każdej lekcji"],
   status:
     "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
   secondary: "Zobacz program",
@@ -52,8 +52,8 @@ export const problem = {
   items: [
     {
       icon: "chat",
-      title: "Piszesz z czatem i na tym koniec",
-      text: "Claude czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Większość osób zostaje przy pytaniu i odpowiedzi.",
+      title: "Claude umie więcej, niż pokazuje czat",
+      text: "Czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Nikt nie pokazuje tego po kolei, więc większość osób zostaje przy pytaniu i odpowiedzi.",
     },
     {
       icon: "check",
@@ -289,18 +289,18 @@ export const later: LaterEdition[] = [
 ];
 
 export const programNote =
-  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy.";
+  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy. Dużą część zrobisz na darmowym planie Claude.";
 
 export const lessonAnatomy = {
   title: "Jak wygląda jedna lekcja",
   steps: [
     {
-      title: "Trzy albo cztery krótkie filmiki",
-      text: "Każdy filmik to jedna rzecz. Celuję w mniej niż sześć minut, bo po tym czasie uwaga widza wyraźnie spada (Guo, Kim i Rubin, 2014).",
+      title: "Nagranie krok po kroku",
+      text: "Jeden temat w jednym fragmencie, więc łatwo wrócić do jednej rzeczy bez przewijania całej lekcji.",
     },
     {
       title: "Klikamy razem",
-      text: "Pokazuję na ekranie, gdzie co jest. Menu Claude jest po angielsku, więc każdą nazwę od razu tłumaczę.",
+      text: "Widzisz, gdzie co jest i co wpisuję. Menu Claude jest po angielsku, więc każdą nazwę od razu tłumaczę.",
     },
     {
       title: "Twoja kolej",
@@ -344,10 +344,8 @@ export const author = {
   name: "Kamil Jan",
   paragraphs: [
     "Buduję firmom systemy z AI. Nie mam studiów informatycznych, wszystkiego uczyłem się sam, na własnych błędach.",
-    "U mnie Claude sam wykonuje zadania o stałych porach: sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie, zbiera nowości o AI. Cały system, którego używam do pracy, jest za darmo na kamiljan.com/claude.",
+    "Sam używam tego, czego uczę. Mój Claude o stałych porach sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie i zbiera nowości o AI. Cały ten system pokazuję za darmo na kamiljan.com/claude, więc możesz zobaczyć, jak to wygląda, zanim się zapiszesz.",
   ],
-  quote: "Będę się starał, żeby ten kurs płatny był rozszerzeniem rzeczy",
-  quoteSource: "z darmowego kursu na YouTube",
   voice: {
     title: "Uczciwie o głosie",
     text: "Wstęp i zakończenie każdej lekcji nagrywam sam, do kamery. Resztę, czyli pokazy na ekranie i rysunki, czyta mój klon głosu. Mówię to od razu, żeby nie było niespodzianki.",
@@ -360,20 +358,20 @@ export const subscription = {
     { title: "Ten kurs", text: "18 lekcji pierwszej edycji, a potem kolejne edycje." },
     {
       title: "Zamknięta społeczność",
-      text: "Miejsce na pytania i wymianę. Jeszcze jej nie ma, powstaje razem z kursem.",
+      text: "Miejsce na pytania i wymianę z innymi, którzy przechodzą ten sam kurs.",
     },
     {
       title: "Kursy innych praktyków",
-      text: "Na przykład o procesach, czyli co zrobić, zanim zbudujesz rozwiązanie, i o marketingu.",
+      text: "Prowadzą je ludzie, którzy na co dzień robią to, czego uczą. Praktyka z pracy, nie teoria z uczelni.",
     },
   ],
 };
 
 export const freeStart = {
-  title: "Zacznij od darmowego filmu",
-  text: "Na YouTube jest darmowa część: 2 godziny 18 minut, cztery poziomy, od założenia konta do tego, jak pracuję na co dzień. Kurs płatny przechodzi te same tematy spokojniej, z zadaniami na twoich sprawach.",
+  title: "Sprawdź, czy pasuje ci mój sposób uczenia",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Płatny kurs przechodzi te same tematy wolniej i z zadaniami na twoich sprawach.",
   links: [
-    { label: "Kanał na YouTube", href: "https://www.youtube.com/@kamiljan11" },
+    { label: "Obejrzyj darmowy kurs", href: "https://youtu.be/LaEbM3B53w4" },
     { label: "Mój system pracy z Claude", href: "/claude" },
   ],
 };
@@ -444,6 +442,13 @@ export const confirm = {
 };
 
 /** Totals shown on the page, counted from the data so they never drift from the program. */
+/** "3 tematy", "5 tematów": a lesson's topic count in Polish. */
+export function topicsLabel(n: number): string {
+  const tens = n % 100;
+  const few = n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14);
+  return `${n} ${n === 1 ? "temat" : few ? "tematy" : "tematów"}`;
+}
+
 export function programTotals(ls: Level[] = levels) {
   const lessons = ls.flatMap((l) => l.lessons);
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
@@ -462,11 +467,11 @@ export const intro = {
   plan: "Składam kurs: 4 agenty pracują równolegle.",
   agents: [
     { name: "Program", note: "18 lekcji, 3 poziomy", tools: 6 },
-    { name: "Filmiki", note: "60 krótkich", tools: 9 },
+    { name: "Nagrania", note: "krok po kroku", tools: 9 },
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
   ],
-  verbs: ["Układam program", "Nagrywam filmiki", "Piszę zadania", "Sprawdzam całość"],
+  verbs: ["Układam program", "Nagrywam lekcje", "Piszę zadania", "Sprawdzam całość"],
   done: "Gotowe. Ten terminal zostaje na stronie.",
   agentsDone: "agenty skończyły",
   docking: "Zwijam sesję do strony…",
@@ -475,7 +480,7 @@ export const intro = {
     { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
     {
       cmd: "dodaj konkrety",
-      out: "18 lekcji · 60 krótkich filmików · zadanie po każdej lekcji",
+      out: "18 lekcji · nagrania krok po kroku · zadanie po każdej lekcji",
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
@@ -486,6 +491,8 @@ export const intro = {
     },
   ],
   skip: "pomiń animację",
+  // the lens over the hero headline (HeroXray): what is under the finished page
+  xrayHint: "najedź na nagłówek: pod spodem są polecenia, które zbudowały tę stronę",
   agentDone: "gotowe",
   agentWaiting: "czeka",
   toolsUnit: "narzędzi",

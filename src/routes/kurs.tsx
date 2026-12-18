@@ -1,7 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
+import { xraySource } from "../lib/heroXray";
+import { HeroXray } from "../components/kurs/HeroXray";
 import { INTRO_GATE_SCRIPT, markIntroSeen, shouldSkipIntro } from "../lib/kursIntroGate";
 import {
   author,
@@ -20,6 +30,7 @@ import {
   programTotals,
   signup,
   subscription,
+  topicsLabel,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
@@ -78,7 +89,7 @@ export const Route = createFileRoute("/kurs")({
       ...pageMeta({
         title: "Kurs Claude od zera do pracy za ciebie | Kamil Jan",
         description:
-          "Pełny kurs Claude po polsku dla ludzi, którzy nie programują: 18 lekcji, 60 krótkich filmików i zadanie na Twoich sprawach po każdej lekcji. Kurs w przygotowaniu, zapisz się na listę.",
+          "Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: 18 lekcji, nagrania krok po kroku i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.",
         url: "https://kamiljan.com/kurs",
         locale: "pl_PL",
       }),
@@ -131,6 +142,8 @@ function KursPage() {
   const [stage, setStage] = useState<Stage>("intro");
   const [live, setLive] = useState(false);
   const [printed, setPrinted] = useState(0);
+  const heroCopy = useRef<HTMLDivElement>(null);
+  const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
   const stairs = parts.includes("stairs");
   // Before paint: the intro plays once per session, never with reduced motion or on a #hash link.
@@ -158,12 +171,14 @@ function KursPage() {
     };
     const opts = { passive: true } as const;
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", still, opts);
+    // click, not pointerdown: a skip on press moves the hero mid-click, so a click on the CTA
+    // landed on its parent and went nowhere
+    window.addEventListener("click", still, opts);
     window.addEventListener("wheel", still, opts);
     window.addEventListener("touchmove", still, opts);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", still);
+      window.removeEventListener("click", still);
       window.removeEventListener("wheel", still);
       window.removeEventListener("touchmove", still);
     };
@@ -188,7 +203,8 @@ function KursPage() {
           <span className="is-v" style={{ left: "92%" }} />
         </div>
         <div className="kurs-wrap kurs-hero-grid">
-          <div className="kurs-hero-copy">
+          <div className="kurs-hero-copy" ref={heroCopy}>
+            <HeroXray area={heroCopy} lines={xray} enabled={!animating} />
             {lang === "en" && (
               <div className="kurs-lang-note" lang="en" role="note">
                 <span className="kurs-flag" aria-hidden="true" />
@@ -225,6 +241,9 @@ function KursPage() {
             </div>
             <p className="kurs-status kurs-rise" data-part="actions" style={rise(1)}>
               {hero.status}
+            </p>
+            <p className="kurs-xray-hint" aria-hidden="true">
+              {intro.xrayHint}
             </p>
           </div>
           <div className="kurs-hero-side">
@@ -286,10 +305,7 @@ function KursPage() {
                         <summary>
                           <span className="kurs-lesson-n">{l.n}</span>
                           <span className="kurs-lesson-title">{l.title}</span>
-                          <span className="kurs-lesson-meta">
-                            {l.films.length} filmiki
-                            {l.paid && <span className="kurs-paid">płatny plan</span>}
-                          </span>
+                          <span className="kurs-lesson-meta">{topicsLabel(l.films.length)}</span>
                         </summary>
                         <div className="kurs-lesson-body">
                           <p>
@@ -361,10 +377,6 @@ function KursPage() {
             {author.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <blockquote className="kurs-quote">
-              <p>„{author.quote}…”</p>
-              <cite>{author.quoteSource}</cite>
-            </blockquote>
           </div>
           <aside className="kurs-voice" aria-labelledby="kurs-voice-h">
             <Sketch name="robot" className="kurs-card-icon" />
