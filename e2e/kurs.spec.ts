@@ -173,7 +173,8 @@ test("the author section shows Kamil's photo", async ({ page }) => {
   const photo = page.locator("img.kurs-author-photo");
   await photo.scrollIntoViewIfNeeded();
   await expect(photo).toBeVisible();
-  await expect(photo).toHaveAttribute("alt", "Kamil Jan");
+  // decorative: the name stands next to it, so screen readers skip the image
+  await expect(photo).toHaveAttribute("alt", "");
   // the file really loads (a broken path renders a 0-width image)
   await expect
     .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
