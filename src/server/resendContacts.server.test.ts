@@ -125,7 +125,10 @@ describe("upsertContact", () => {
           : [200, "{}"],
     );
     expect(await upsertContact(f.resend, { ...lead, segmentId: "seg_1" })).toBe(true);
-    expect(warn).toHaveBeenCalledWith("[lead] contact saved, segment add failed", { status: 500 });
+    expect(warn).toHaveBeenCalledWith("[contacts] contact saved, segment add failed", {
+      tag: "lead",
+      status: 500,
+    });
     warn.mockRestore();
   });
 
@@ -133,13 +136,18 @@ describe("upsertContact", () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
     const refused = fakeResend(() => [500, "down"]);
     expect(await upsertContact(refused.resend, lead)).toBe(false);
-    expect(err).toHaveBeenCalledWith("[lead] contact not saved", { status: 500, body: "down" });
+    expect(err).toHaveBeenCalledWith("[contacts] contact not saved", {
+      tag: "lead",
+      status: 500,
+      body: "down",
+    });
 
     const thrower: Resend = async () => {
       throw new Error("ECONNRESET");
     };
     expect(await upsertContact(thrower, lead)).toBe(false);
-    expect(err).toHaveBeenCalledWith("[lead] contact request failed", {
+    expect(err).toHaveBeenCalledWith("[contacts] contact request failed", {
+      tag: "lead",
       error: "Error: ECONNRESET",
     });
     err.mockRestore();

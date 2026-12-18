@@ -44,7 +44,7 @@ export type ContactWrite = {
   /** Set only on an explicit, fresh opt-in (the waitlist confirmation click). */
   resubscribe?: boolean;
   segmentId?: string;
-  /** Log prefix, e.g. "waitlist" or "lead". */
+  /** Which flow wrote the contact, logged as `tag` (e.g. "waitlist" or "lead"). */
   tag: string;
 };
 
@@ -101,18 +101,22 @@ export async function upsertContact(resend: Resend, c: ContactWrite): Promise<bo
       if (w.ok && c.segmentId) {
         const seg = await resend(`/contacts/${id}/segments/${c.segmentId}`, "POST");
         if (!seg.ok)
-          console.warn(`[${c.tag}] contact saved, segment add failed`, { status: seg.status });
+          console.warn("[contacts] contact saved, segment add failed", {
+            tag: c.tag,
+            status: seg.status,
+          });
       }
     }
     if (!w.ok) {
-      console.error(`[${c.tag}] contact not saved`, {
+      console.error("[contacts] contact not saved", {
+        tag: c.tag,
         status: w.status,
         body: w.text.slice(0, 300),
       });
     }
     return w.ok;
   } catch (err) {
-    console.error(`[${c.tag}] contact request failed`, { error: String(err) });
+    console.error("[contacts] contact request failed", { tag: c.tag, error: String(err) });
     return false;
   }
 }
