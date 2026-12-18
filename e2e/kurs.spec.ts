@@ -223,6 +223,19 @@ test("opening a lesson moves the path marker without a scroll", async ({ page })
   await expect.poll(p).toBeCloseTo(200 / h1, 2);
 });
 
+test("the author section shows Kamil's photo", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  const photo = page.locator("img.kurs-author-photo");
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  // decorative: the name stands next to it, so screen readers skip the image
+  await expect(photo).toHaveAttribute("alt", "");
+  // the file really loads (a broken path renders a 0-width image)
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
 test("the terminal builds the hero part by part as its lines print", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
   const main = page.locator("main.kurs-page");
