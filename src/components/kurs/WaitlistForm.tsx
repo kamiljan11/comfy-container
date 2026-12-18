@@ -117,7 +117,7 @@ export function WaitlistForm({ id }: { id: string }) {
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button className="kurs-btn" type="submit" disabled={status === "sending"}>
+      <button className="kurs-btn" type="submit" disabled={status === "sending"} data-thread="end">
         {status === "sending" ? signup.sending : CTA}
       </button>
       <p id={`${id}-note`} className="kurs-form-note">

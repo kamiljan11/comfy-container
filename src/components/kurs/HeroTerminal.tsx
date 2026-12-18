@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Ref } from "react";
 import { heroTerminalEndMs, heroTerminalFrame, type HeroLine } from "../../lib/kursIntro";
 
 /**
@@ -9,12 +9,15 @@ import { heroTerminalEndMs, heroTerminalFrame, type HeroLine } from "../../lib/k
  */
 export function HeroTerminal({
   id,
+  ref,
   title,
   lines,
   running,
   onProgress,
 }: {
   id: string;
+  /** the page thread comes out of this terminal (PageThread measures it) */
+  ref?: Ref<HTMLDivElement>;
   title: string;
   lines: ReadonlyArray<HeroLine>;
   running: boolean;
@@ -48,7 +51,7 @@ export function HeroTerminal({
   }, [running, finished, onProgress]);
   return (
     // decorative: the same facts are in the hero copy, so screen readers skip the typing
-    <div className="kurs-term" id={id} aria-hidden="true">
+    <div className="kurs-term" id={id} ref={ref} aria-hidden="true">
       <div className="kurs-intro-bar">
         <span className="kurs-intro-dot" />
         {title}
@@ -66,7 +69,7 @@ export function HeroTerminal({
           </div>
         ))}
         {!frame.typing && (
-          <p className="kurs-term-cmd">
+          <p className="kurs-term-cmd" data-thread-out="">
             <span className="kurs-intro-gt">&gt;</span> <span className="kurs-intro-caret" />
           </p>
         )}

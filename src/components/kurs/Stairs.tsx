@@ -1,16 +1,20 @@
 import type { LaterEdition, Level } from "../../content/kurs/pl";
+import { useLiveDrawing, type StairsDraw } from "./useLiveDrawing";
 import { SketchGroup, type SketchName } from "./Sketches";
 
 /**
  * Hero drawing: the course as hand-drawn stairs on a notebook page (Kamil in the free film:
  * "poziomy to schody"). Edition 1 levels are solid paper blocks with a number, a name and an icon;
- * later editions are dashed ghost steps. A stick figure stands at the foot with a "Ty" note. Lines draw once on load in CSS; without JS or with reduced motion the
- * finished drawing is simply there. All text that matters is repeated in the figcaption.
+ * later editions are dashed ghost steps. A stick figure stands at the foot with a "Ty" note.
+ *
+ * It is the answer to the hero terminal's last command ("narysuj drogę od zera"): a bar on top says
+ * so, and the drawing is drawn live by a pencil, mark by mark, in the order a hand would (ground,
+ * figure, "Ty", then each step: outline, tread, icon, badge, name). Marks carry data-draw (stroke,
+ * text or reveal) and data-draw-order; lib/drawSchedule times them. `draw`: "hidden" before the
+ * terminal gets there, "drawing" from then, "done" when skipped. Without JS or with reduced motion
+ * the finished drawing is simply there. All text that matters is repeated in the figcaption.
  */
 
-const ICONS: SketchName[] = ["chat", "plug", "robot"];
-
-// Slightly uneven rectangle, so the blocks look drawn by hand rather than by a ruler.
 function wobbleRect(x: number, y: number, w: number, h: number, seed: number): string {
   const j = (k: number) => ((seed * 7 + k * 13) % 5) / 2 - 1; // -1..1, deterministic
   return (
@@ -28,7 +32,24 @@ function twoLines(name: string): [string, string] {
   return [words[0], words.slice(1).join(" ")];
 }
 
-export function Stairs({ levels, later }: { levels: Level[]; later: LaterEdition[] }) {
+export type { StairsDraw };
+
+const ICONS: SketchName[] = ["chat", "plug", "robot"];
+
+export function Stairs({
+  levels,
+  later,
+  draw = "done",
+  bar,
+}: {
+  levels: Level[];
+  later: LaterEdition[];
+  draw?: StairsDraw;
+  /** the command this drawing answers, and the status while and after it is drawn */
+  bar: { cmd: string; drawing: string; done: string };
+}) {
+  const { svgRef, pencilRef, finished } = useLiveDrawing(draw);
+
   const W = 104; // step width
   const H = 64; // step rise
   const x0 = 64; // left edge of the first step
@@ -55,8 +76,17 @@ export function Stairs({ levels, later }: { levels: Level[]; later: LaterEdition
   const top = (i: number) => g - (i + 1) * H;
 
   return (
-    <figure className="kurs-stairs" aria-labelledby="kurs-stairs-cap">
-      <svg viewBox="0 0 612 410" role="presentation" aria-hidden="true">
+    <figure
+      className="kurs-stairs"
+      aria-labelledby="kurs-stairs-cap"
+      data-draw-state={finished ? "done" : draw}
+    >
+      <div className="kurs-stairs-bar" aria-hidden="true">
+        <span className="kurs-intro-gt">&gt;</span>
+        <span className="kurs-stairs-cmd">{bar.cmd}</span>
+        <span className="kurs-stairs-status">{finished ? bar.done : bar.drawing}</span>
+      </div>
+      <svg viewBox="0 0 612 410" role="presentation" aria-hidden="true" ref={svgRef}>
         {/* notebook margin line */}
         <path className="kurs-stairs-margin" d="M34 10v392" />
         {steps.map((s, i) => {
@@ -66,54 +96,115 @@ export function Stairs({ levels, later }: { levels: Level[]; later: LaterEdition
           const nameY = l2 ? y - 30 : y - 12; // first name line, above the tread
           const tagY = nameY - 30; // badge / edition label above the name
           return (
-            <g
-              key={s.key}
-              className={s.later ? "kurs-step is-later" : "kurs-step"}
-              style={{ animationDelay: `${0.35 + i * 0.22}s` }}
-            >
+            <g key={s.key} className={s.later ? "kurs-step is-later" : "kurs-step"}>
               <path
                 className="kurs-step-block"
                 d={wobbleRect(x, y, W, g - y, i + 1)}
                 pathLength={1}
+                data-draw={s.later ? "reveal" : "stroke"}
+                data-draw-order={10 + i}
               />
-              {!s.later && <path className="kurs-step-tread" d={`M${x + 4} ${y + 1}h${W - 8}`} />}
+              {!s.later && (
+                <path
+                  className="kurs-step-tread"
+                  d={`M${x + 4} ${y + 1}h${W - 8}`}
+                  data-draw="stroke"
+                  data-draw-order={10 + i}
+                />
+              )}
+              {s.icon && (
+                <SketchGroup
+                  name={s.icon}
+                  x={x + W / 2 - 18}
+                  y={y + 14}
+                  size={36}
+                  drawOrder={10 + i}
+                />
+              )}
               {s.num ? (
                 <g className="kurs-step-badge">
-                  <circle cx={x + 14} cy={tagY - 5} r="13" />
-                  <text x={x + 14} y={tagY + 1} textAnchor="middle">
+                  <circle
+                    cx={x + 14}
+                    cy={tagY - 5}
+                    r="13"
+                    data-draw="stroke"
+                    data-draw-order={10 + i}
+                  />
+                  <text
+                    x={x + 14}
+                    y={tagY + 1}
+                    textAnchor="middle"
+                    data-draw="text"
+                    data-draw-order={10 + i}
+                  >
                     {s.num}
                   </text>
                 </g>
               ) : (
-                <text x={x + 4} y={tagY} className="kurs-step-label">
+                <text
+                  x={x + 4}
+                  y={tagY}
+                  className="kurs-step-label"
+                  data-draw="text"
+                  data-draw-order={10 + i}
+                >
                   {s.label}
                 </text>
               )}
-              <text x={x + 4} y={nameY} className="kurs-step-name">
+              <text
+                x={x + 4}
+                y={nameY}
+                className="kurs-step-name"
+                data-draw="text"
+                data-draw-order={10 + i}
+              >
                 {l1}
               </text>
               {l2 && (
-                <text x={x + 4} y={nameY + 19} className="kurs-step-name">
+                <text
+                  x={x + 4}
+                  y={nameY + 19}
+                  className="kurs-step-name"
+                  data-draw="text"
+                  data-draw-order={10 + i}
+                >
                   {l2}
                 </text>
               )}
-              {s.icon && <SketchGroup name={s.icon} x={x + W / 2 - 18} y={y + 14} size={36} />}
             </g>
           );
         })}
         {/* ground */}
-        <path className="kurs-stairs-ground" d={`M24 ${g}c140-2 380 2 556-1`} pathLength={1} />
+        <path
+          className="kurs-stairs-ground"
+          d={`M24 ${g}c140-2 380 2 556-1`}
+          pathLength={1}
+          data-draw="stroke"
+          data-draw-order={0}
+        />
         {/* the learner at the foot of the stairs */}
         <g className="kurs-stairs-figure" transform={`translate(${x0 - 48} ${g - 52})`}>
-          <circle cx="12" cy="8" r="7" />
-          <path d="M12 15v20M12 22l-9 7M12 22l11-6M12 35l-7 15M12 35l8 15" />
+          <circle cx="12" cy="8" r="7" data-draw="stroke" data-draw-order={1} />
+          <path
+            d="M12 15v20M12 22l-9 7M12 22l11-6M12 35l-7 15M12 35l8 15"
+            data-draw="stroke"
+            data-draw-order={1}
+          />
         </g>
         <g className="kurs-stairs-you">
-          <text x={x0 - 58} y={g - 92}>
+          <text x={x0 - 58} y={g - 92} data-draw="text" data-draw-order={2}>
             Ty
           </text>
-          <path d={`M${x0 - 44} ${g - 86}c-4 8-4 14 0 20`} />
-          <path d={`M${x0 - 49} ${g - 71}l5 5 4-6`} />
+          <path d={`M${x0 - 44} ${g - 86}c-4 8-4 14 0 20`} data-draw="stroke" data-draw-order={2} />
+          <path d={`M${x0 - 49} ${g - 71}l5 5 4-6`} data-draw="stroke" data-draw-order={2} />
+        </g>
+        {/* the pencil that draws it all; shown only while drawing */}
+        <g className="kurs-stairs-pencil" ref={pencilRef}>
+          <g transform="rotate(-38)">
+            <path className="kurs-pencil-body" d="M0 0l5-9h46v18H5z" />
+            <path className="kurs-pencil-tip" d="M0 0l5-9v18z" />
+            <path className="kurs-pencil-end" d="M44-9h7v18h-7z" />
+          </g>
         </g>
       </svg>
       <figcaption id="kurs-stairs-cap" className="sr-only">

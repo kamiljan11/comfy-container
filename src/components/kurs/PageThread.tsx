@@ -1,0 +1,257 @@
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { trackProgress } from "../../lib/scrollProgress";
+import { sectionAt } from "../../lib/threadBot";
+import { createFlow } from "../../lib/threadFlow";
+import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
+import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
+
+/** Where the reading line sits: 80 % down the viewport. */
+const ANCHOR = 0.8;
+/** How far outside the content edge the lanes run. */
+const LANE_GAP = 24;
+/** How fast the drawn line flows towards the reading line, px per second. */
+const FLOW_SPEED = 2600;
+const SECTION = ":scope > .kurs-section";
+const KINDS: readonly StopKind[] = ["cross", "pass", "tap", "end"];
+
+interface Geometry {
+  path: ThreadPath;
+  width: number;
+  height: number;
+  /** the elements the line goes through, and the length at which it reaches each */
+  stops: { el: HTMLElement; at: number }[];
+  /** each section's top and the id of its heading (what the robot types about) */
+  sectionTops: number[];
+  sectionIds: (string | null)[];
+}
+
+/** `el`'s top-left on the page, summed over offset parents (transform-safe, like boxWithin). */
+function pageOffset(el: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { left, top };
+}
+
+/**
+ * Where the line comes out of the source (the hero terminal): from inside it, at the prompt line
+ * (data-thread-out), so it emerges from the terminal's side; down the gutter left of it.
+ */
+function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number): ThreadSource {
+  const h = pageOffset(host);
+  const s = pageOffset(source);
+  const out = source.querySelector<HTMLElement>("[data-thread-out]");
+  const outTop = out
+    ? pageOffset(out).top + out.offsetHeight / 2
+    : s.top + source.offsetHeight - 24;
+  const left = s.left - h.left;
+  return {
+    x: left + Math.min(40, source.offsetWidth / 4),
+    y: outTop - h.top,
+    gutter: Math.max(leftLane, left - LANE_GAP),
+  };
+}
+
+/** `el`'s box inside `host`, summed over offset parents: a sliding (transformed) section does not skew it. */
+function boxWithin(el: HTMLElement, host: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== host) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { left, top, width: el.offsetWidth, height: el.offsetHeight };
+}
+
+function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
+  const sections = [...host.querySelectorAll<HTMLElement>(SECTION)];
+  const width = host.offsetWidth;
+  const height = host.offsetHeight;
+  const wrap = sections[0]?.querySelector<HTMLElement>(".kurs-wrap");
+  let left = 8;
+  let right = width - 8;
+  if (wrap) {
+    const cs = getComputedStyle(wrap);
+    const box = boxWithin(wrap, host);
+    left = Math.max(8, box.left + parseFloat(cs.paddingLeft) - LANE_GAP);
+    right = Math.min(width - 8, box.left + box.width - parseFloat(cs.paddingRight) + LANE_GAP);
+  }
+  const els = [...host.querySelectorAll<HTMLElement>("[data-thread]")].filter(
+    (el) => el.offsetParent !== null, // displayed
+  );
+  const stops: Stop[] = els.map((el) => {
+    const kind = el.dataset.thread as StopKind;
+    const column = el.closest<HTMLElement>("[data-thread-column]");
+    const colBox = column ? boxWithin(column, host) : null;
+    return {
+      ...boxWithin(el, host),
+      kind: KINDS.includes(kind) ? kind : "tap",
+      section: sections.findIndex((s) => s.contains(el)),
+      columnBottom: colBox ? colBox.top + colBox.height : undefined,
+    };
+  });
+  const route = routeThread({
+    left,
+    right,
+    height,
+    sectionTops: sections.map((s) => s.offsetTop),
+    stops,
+    source: source ? measureSource(source, host, left) : undefined,
+  });
+  const path = buildThreadPath(route.points);
+  return {
+    path,
+    width,
+    height,
+    stops: els.map((el, i) => ({ el, at: path.vertexLengths[route.arrivals[i]] ?? 0 })),
+    sectionTops: sections.map((s) => s.offsetTop),
+    sectionIds: sections.map((s) => s.getAttribute("aria-labelledby")),
+  };
+}
+
+/**
+ * The thread down /kurs under the hero: one line that goes through the page's elements (routed by
+ * lib/threadRoute from data-thread marks in the markup) and lights each up (data-lit) as the current
+ * reaches it. It flows at a steady speed towards the reading line, so it visibly runs into a card,
+ * through a row, into the photo and back. Sections rise in as the reading line reaches them
+ * (data-reached, kurs.css). Decorative: hidden from screen readers. Reduced motion: drawn whole at
+ * once. No JS: no line, everything visible.
+ */
+export function PageThread({
+  host,
+  source,
+  ready = true,
+  onSection,
+}: {
+  host: RefObject<HTMLElement | null>;
+  /** where the line comes out (the hero terminal); it runs from there */
+  source?: RefObject<HTMLElement | null>;
+  /** false while the hero is still being built: the line waits in the source */
+  ready?: boolean;
+  /** the heading id of the section the line's tip is drawing now (null: still in the hero) */
+  onSection?: (headingId: string | null) => void;
+}) {
+  const [geo, setGeo] = useState<Geometry | null>(null);
+  const fill = useRef<SVGPathElement>(null);
+  const tip = useRef<SVGCircleElement>(null);
+  const geoRef = useRef<Geometry | null>(null);
+  /** set up by the effect below: re-aim after a new shape */
+  const reshape = useRef<(() => void) | null>(null);
+  const readyRef = useRef(ready);
+  const onSectionRef = useRef(onSection);
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    let drawing: string | null = null;
+    const paint = (len: number) => {
+      const g = geoRef.current;
+      if (!g) return;
+      if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
+      const at = pointAtLength(g.path, len);
+      tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      for (const s of g.stops) {
+        const lit = s.at <= len + 0.5;
+        if (s.el.hasAttribute("data-lit") !== lit) s.el.toggleAttribute("data-lit", lit);
+      }
+      const i = sectionAt(g.sectionTops, at.y);
+      const id = len > 0 && i >= 0 ? g.sectionIds[i] : null;
+      if (id !== drawing) {
+        drawing = id;
+        onSectionRef.current?.(id);
+      }
+    };
+    const flow = createFlow(
+      {
+        requestAnimationFrame: (cb) => window.requestAnimationFrame(cb),
+        cancelAnimationFrame: (id) => window.cancelAnimationFrame(id),
+        now: () => performance.now(),
+      },
+      paint,
+      { speed: FLOW_SPEED, instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
+    );
+    let progress = 0;
+    const aim = () => {
+      const g = geoRef.current;
+      if (g) flow.aim(readyRef.current ? lengthAtY(g.path, progress * g.height) : 0);
+    };
+    reshape.current = () => {
+      const g = geoRef.current;
+      if (!g) return;
+      flow.reset(Math.min(flow.drawn(), g.path.total));
+      aim();
+    };
+    let measureFrame = 0;
+    const remeasure = () => {
+      cancelAnimationFrame(measureFrame);
+      measureFrame = requestAnimationFrame(() => setGeo(measure(el, source?.current ?? null)));
+    };
+    remeasure();
+    // opening a lesson, a font arriving or a narrower window all move the elements
+    const ro = new ResizeObserver(remeasure);
+    ro.observe(el);
+    // the terminal grows as it types: its prompt line moves
+    if (source?.current) ro.observe(source.current);
+    const stop = trackProgress(
+      el,
+      [...el.querySelectorAll<HTMLElement>(SECTION)],
+      window,
+      ANCHOR,
+      (p) => {
+        progress = p;
+        aim();
+      },
+    );
+    return () => {
+      stop();
+      ro.disconnect();
+      flow.stop();
+      cancelAnimationFrame(measureFrame);
+      reshape.current = null;
+    };
+  }, [host, source]);
+
+  useEffect(() => {
+    onSectionRef.current = onSection;
+  }, [onSection]);
+
+  useEffect(() => {
+    readyRef.current = ready;
+    reshape.current?.();
+  }, [ready]);
+
+  useEffect(() => {
+    geoRef.current = geo;
+    // the program's own path gives way only once this line is there (kurs.css)
+    host.current?.toggleAttribute("data-drawn", geo !== null);
+    reshape.current?.();
+  }, [geo, host]);
+
+  if (!geo) return null;
+  return (
+    <svg
+      className="kurs-thread-svg"
+      aria-hidden="true"
+      focusable="false"
+      width={geo.width}
+      height={geo.height}
+      viewBox={`0 0 ${geo.width} ${geo.height}`}
+    >
+      <path className="kurs-thread-track" d={geo.path.d} />
+      <path
+        className="kurs-thread-fill"
+        d={geo.path.d}
+        ref={fill}
+        style={{ strokeDasharray: `${geo.path.total}`, strokeDashoffset: `${geo.path.total}` }}
+      />
+      <circle className="kurs-thread-tip" ref={tip} r={6} />
+    </svg>
+  );
+}

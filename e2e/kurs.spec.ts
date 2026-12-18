@@ -207,6 +207,9 @@ test("opening a lesson moves the path marker without a scroll", async ({ page })
   await page.goto("/kurs?lang=pl");
   await page.waitForLoadState("networkidle");
   const levels = page.locator(".kurs-levels");
+  // the program section slides in (page thread); measure it where it lands
+  await levels.scrollIntoViewIfNeeded();
+  await expect(page.locator("#program > .kurs-wrap")).toHaveCSS("transform", "none");
   // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1
   await levels.evaluate((el) => {
     const top = el.getBoundingClientRect().top + window.scrollY;
@@ -251,16 +254,15 @@ test("the terminal builds the hero part by part as its lines print", async ({ pa
   await expect(main).toHaveAttribute("data-stairs", "");
 });
 
-test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
+test("the intro flies in again on every reload", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
-  await expect(page.locator(".kurs-intro")).toHaveCount(0);
-  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
-  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
+  await expect(page.locator("html")).not.toHaveAttribute("data-kurs-intro", "skip");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "intro");
 });
 
 test("a client-side move to /kurs plays the intro even after a #hash entry skipped it", async ({
@@ -274,4 +276,154 @@ test("a client-side move to /kurs plays the intro even after a #hash entry skipp
   await page.locator('a[href="/kurs"]:visible').first().click();
   await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
   await expect(page.locator(".kurs-intro")).toBeVisible();
+});
+
+test("one thread runs down the page: sections show up and elements light up as it reaches them", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const thread = page.locator(".kurs-thread");
+  const sections = thread.locator(":scope > .kurs-section");
+  const p = () => thread.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.2);
+  await expect(sections.last()).not.toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "0");
+  await expect(page.locator('[data-thread="end"]')).not.toHaveAttribute("data-lit", "");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(sections.last()).toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+  // the current has run through every element on its way down, the signup button last
+  await expect(page.locator("[data-thread]:not([data-lit])")).toHaveCount(0);
+  // a lit level circle takes the accent, whatever the program's own "reached" state says
+  const step = page.locator(".kurs-level-step").first();
+  const accent = await step.evaluate((el) => getComputedStyle(el).borderColor);
+  await expect(step).toHaveCSS("background-color", accent);
+});
+
+for (const width of [1440, 375]) {
+  test(`at ${width}px the thread goes through the elements, not beside them`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
+    const missed = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+      const origin = svg.getBoundingClientRect();
+      const total = path.getTotalLength();
+      const samples: DOMPoint[] = [];
+      for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
+      // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
+      // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+      return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          const x = r.left + r.width / 2 - origin.left;
+          const y = r.top + r.height / 2 - origin.top;
+          return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
+        })
+        .map((el) => el.className);
+    });
+    expect(missed).toEqual([]);
+    // the line runs behind the page's content: each section's content is one layer above it
+    const layers = await page.evaluate(() => [
+      getComputedStyle(document.querySelector(".kurs-thread-svg")!).zIndex,
+      getComputedStyle(document.querySelector(".kurs-thread > .kurs-section > .kurs-wrap")!).zIndex,
+    ]);
+    expect(Number(layers[1])).toBeGreaterThan(Number(layers[0]));
+    // it comes out of the hero terminal: its first point is inside the terminal, at the prompt line
+    const start = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const first = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!.getPointAtLength(0);
+      const o = svg.getBoundingClientRect();
+      const term = document.querySelector(".kurs-term")!.getBoundingClientRect();
+      const x = first.x + o.left;
+      const y = first.y + o.top;
+      return x > term.left && x < term.right && y > term.top && y < term.bottom;
+    });
+    expect(start).toBe(true);
+    // the line never widens the page, and once drawn it replaces the program's own path
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await expect(page.locator(".kurs-thread")).toHaveAttribute("data-drawn", "");
+    await expect(page.locator(".kurs-path-dot")).toBeHidden();
+  });
+}
+
+test("with reduced motion the whole thread and every section show at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const sections = page.locator(".kurs-thread > .kurs-section");
+  const n = await sections.count();
+  expect(n).toBeGreaterThan(5);
+  for (let i = 0; i < n; i++) await expect(sections.nth(i)).toHaveAttribute("data-reached", "");
+});
+
+test("off the hero, the terminal turns into a robot that types what the thread draws", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const bot = page.locator(".kurs-bot");
+  // the terminal is on screen: no robot
+  await expect(bot).not.toHaveAttribute("data-shown", "");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-program-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  await expect(bot).toHaveAttribute("data-shown", "");
+  await expect(bot.locator(".kurs-bot-say")).toContainText("prowadzę przez poziomy 0, 1 i 2");
+  // back to the hero: the terminal takes over again
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bot).not.toHaveAttribute("data-shown", "");
+});
+
+test("the robot's mouth moves while it types and rests after", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  const bot = page.locator(".kurs-bot");
+  const mouth = bot.locator(".kurs-bot-mouth");
+  await expect(bot).toHaveAttribute("data-typing", "");
+  await expect(mouth).not.toHaveCSS("animation-name", "none");
+  await expect(bot).not.toHaveAttribute("data-typing", "");
+  await expect(mouth).toHaveCSS("animation-name", "none");
+});
+
+test("the stairs are drawn live as the answer to the terminal's last command", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const stairs = page.locator(".kurs-stairs");
+  await expect(stairs.locator(".kurs-stairs-bar")).toContainText("narysuj drogę od zera");
+  // before the terminal gets there nothing is drawn; then a pencil draws it; then it is done
+  await expect(stairs).toHaveAttribute("data-draw-state", "drawing", { timeout: 15_000 });
+  await expect(stairs.locator(".kurs-stairs-pencil")).toHaveAttribute("data-on", "");
+  await expect(stairs).toHaveAttribute("data-draw-state", "done", { timeout: 20_000 });
+  await expect(stairs.locator(".kurs-stairs-status")).toHaveText("gotowe");
+  // finished: no mark keeps a hiding style
+  expect(
+    await stairs.evaluate(
+      (el) =>
+        [...el.querySelectorAll<SVGElement>("[data-draw]")].filter((m) => m.style.opacity === "0")
+          .length,
+    ),
+  ).toBe(0);
+});
+
+test("skipping the build shows the stairs drawn at once", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-stairs")).toHaveAttribute("data-draw-state", "done");
 });

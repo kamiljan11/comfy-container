@@ -42,9 +42,12 @@ export function trackProgress(
   steps: readonly ProgressStep[],
   env: ProgressEnv,
   anchor = 0.6,
+  /** also told every progress, for drawing that CSS alone cannot do */
+  onProgress?: (progress: number) => void,
 ): () => void {
   const set = (progress: number) => {
     block.style.setProperty("--p", progress.toFixed(4));
+    onProgress?.(progress);
     const line = progress * block.offsetHeight;
     for (const step of steps) step.toggleAttribute("data-reached", step.offsetTop <= line + 1);
   };
@@ -64,6 +67,9 @@ export function trackProgress(
   update();
   env.addEventListener("scroll", schedule, { passive: true });
   env.addEventListener("resize", schedule);
+  // a part of the block that slides in (transform) is measured mid-move; re-measure once it lands
+  // (transitions inside the block bubble here too; one rAF-coalesced measure each, never a loop)
+  block.addEventListener("transitionend", schedule);
   const observer = new env.ResizeObserver(schedule);
   observer.observe(block);
   return () => {
@@ -71,5 +77,6 @@ export function trackProgress(
     env.cancelAnimationFrame(frame);
     env.removeEventListener("scroll", schedule);
     env.removeEventListener("resize", schedule);
+    block.removeEventListener("transitionend", schedule);
   };
 }
