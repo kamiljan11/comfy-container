@@ -85,7 +85,7 @@ test("the hero intro builds the course, docks into the hero terminal and then dr
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built");
   const term = page.locator("#kurs-term");
-  await expect(term).toContainText("pokaż drogę od zera", { timeout: 8000 });
+  await expect(term).toContainText("narysuj drogę od zera", { timeout: 8000 });
   await expect(term).toContainText("Claude pracuje sam");
   await expect(main).toHaveAttribute("data-stairs", "");
   await expect(page.locator(".kurs-step").last()).toHaveCSS("opacity", "1", { timeout: 6000 });
@@ -99,7 +99,7 @@ test("Esc skips the intro and shows the whole hero at once", async ({ page }) =>
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "still");
   await expect(main).toHaveAttribute("data-stairs", "");
-  await expect(page.locator("#kurs-term")).toContainText("co dostanę?");
+  await expect(page.locator("#kurs-term")).toContainText("napisz nagłówek");
   await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
 });
 
@@ -157,4 +157,30 @@ test("on a phone the intro fades in place and the page is built", async ({ brows
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
   await expect(page.locator("h1.kurs-h1")).toBeInViewport();
   await ctx.close();
+});
+
+test("the terminal builds the hero part by part as its lines print", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  // before any line has printed, the headline and the sign-up are not there yet
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "0");
+  await expect(main).toHaveAttribute("data-built", /title/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", /facts/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", "title facts actions stairs", {
+    timeout: 8000,
+  });
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "1");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
 });

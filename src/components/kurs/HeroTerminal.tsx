@@ -3,21 +3,22 @@ import { heroTerminalEndMs, heroTerminalFrame, type HeroLine } from "../../lib/k
 
 /**
  * The terminal the intro docks into. `running`: types its lines from the moment it turns true and
- * calls `onFinished` after the last output (the page then draws the stairs). Not running: every
- * line is already there (server render, reduced motion, skipped intro).
+ * reports how many have printed their output (`onProgress`), so the page builds each line's part
+ * of the hero as it prints. Not running: every line is already there (server render, reduced
+ * motion, skipped intro).
  */
 export function HeroTerminal({
   id,
   title,
   lines,
   running,
-  onFinished,
+  onProgress,
 }: {
   id: string;
   title: string;
   lines: ReadonlyArray<HeroLine>;
   running: boolean;
-  onFinished: () => void;
+  onProgress: (finished: number) => void;
 }) {
   const [t, setT] = useState<number | null>(null);
 
@@ -30,18 +31,21 @@ export function HeroTerminal({
       const elapsed = now - t0;
       setT(elapsed);
       if (elapsed < end) raf = requestAnimationFrame(tick);
-      else onFinished();
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [running, lines, onFinished]);
+  }, [running, lines]);
 
+  const live = running && t !== null ? heroTerminalFrame(lines, t) : null;
   const frame =
-    running && t !== null
-      ? heroTerminalFrame(lines, t)
-      : running
-        ? { lines: [], typing: false }
-        : { lines: lines.map((l) => ({ cmd: l.cmd, out: l.out })), typing: false };
+    live ??
+    (running
+      ? { lines: [], typing: false }
+      : { lines: lines.map((l) => ({ cmd: l.cmd, out: l.out })), typing: false });
+  const finished = live?.finished ?? 0;
+  useEffect(() => {
+    if (running) onProgress(finished);
+  }, [running, finished, onProgress]);
   return (
     // decorative: the same facts are in the hero copy, so screen readers skip the typing
     <div className="kurs-term" id={id} aria-hidden="true">

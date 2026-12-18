@@ -1357,9 +1357,14 @@ html:has(.kurs-page) .sf {
 .kurs-page[data-stage="intro"] .kurs-hero-side {
   opacity: 0;
 }
+/* built: each part waits for the terminal line that builds it (data-built, kurs.tsx) */
 .kurs-page[data-stage="built"] .kurs-rise {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"][data-built~="facts"] .kurs-rise[data-part="facts"],
+.kurs-page[data-stage="built"][data-built~="actions"] .kurs-rise[data-part="actions"] {
   animation: kurs-rise 0.7s var(--ease-expo, ease-out) both;
-  animation-delay: calc(var(--rise, 0) * 90ms);
+  animation-delay: calc(var(--rise, 0) * 120ms);
 }
 .kurs-page[data-stage="built"] .kurs-hero-side {
   animation: kurs-fade 0.4s ease-out both;
@@ -1499,7 +1504,10 @@ html:has(.kurs-page) .sf {
 }
 .kurs-page[data-stage="built"] .kurs-guides {
   display: block;
-  animation: kurs-guides-out 0.6s ease-in 1.9s both;
+}
+/* the construction lines stay while the hero is being built, then fade */
+.kurs-page[data-stage="built"][data-built~="stairs"] .kurs-guides {
+  animation: kurs-guides-out 0.6s ease-in 0.8s both;
 }
 .kurs-guides span {
   position: absolute;
@@ -1522,18 +1530,23 @@ html:has(.kurs-page) .sf {
 .kurs-page[data-stage="intro"] .kurs-typed {
   opacity: 0;
 }
-.kurs-page[data-stage="built"] .kurs-ch {
-  animation:
-    kurs-ch-in 0.01s steps(1) both,
-    kurs-ch-ink 0.9s ease-out both;
-  animation-delay: calc(0.25s + var(--c, 0) * 30ms), calc(0.25s + var(--c, 0) * 30ms + 0.35s);
+.kurs-page[data-stage="built"]:not([data-built~="title"]) .kurs-typed {
+  opacity: 0;
 }
-.kurs-page[data-stage="built"] .kurs-rise {
-  animation-delay: calc(1.25s + var(--rise, 0) * 90ms);
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-ch {
+  animation:
+    /* linear, not steps(1): Chrome can finish a 10 ms step at 69.999 of 70 ms and leave the letter
+       at opacity 0 for good (seen on "Claude": the a and u stayed invisible) */
+    kurs-ch-in 0.06s linear both,
+    kurs-ch-ink 0.9s ease-out both;
+  animation-delay: calc(var(--c, 0) * 30ms), calc(var(--c, 0) * 30ms + 0.35s);
 }
 /* a new animation name, so the marker draws again after the headline (it ran unseen under the intro) */
 .kurs-page[data-stage="built"] .kurs-marker path {
-  animation: kurs-redraw 0.9s 1.25s var(--ease-expo, ease-out) both;
+  opacity: 0;
+}
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-marker path {
+  animation: kurs-redraw 0.9s 1s var(--ease-expo, ease-out) both;
 }
 @keyframes kurs-redraw {
   from {
@@ -1593,7 +1606,10 @@ html:has(.kurs-page) .sf {
 /* the highlighter sweeps in after the marked words are typed, not before */
 .kurs-page[data-stage="built"] .kurs-mark {
   background-repeat: no-repeat;
-  animation: kurs-mark-in 0.6s var(--ease-expo, ease-out) 1.05s both;
+  background-size: 0% 100%;
+}
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-mark {
+  animation: kurs-mark-in 0.6s var(--ease-expo, ease-out) 0.8s both;
 }
 @keyframes kurs-mark-in {
   from {
@@ -1602,4 +1618,15 @@ html:has(.kurs-page) .sf {
   to {
     background-size: 100% 100%;
   }
+}
+
+/* intro already seen in this session, reduced motion or a #hash link (set in <head> before the
+   first paint by kursIntroGate.ts): the finished page from the start, no intro flash */
+html[data-kurs-intro="skip"] .kurs-intro {
+  display: none;
+}
+html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-rise,
+html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-hero-side,
+html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-typed {
+  opacity: 1;
 }
