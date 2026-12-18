@@ -51,7 +51,9 @@ export type LeadResult = { ok: true } | { ok: false; error: string };
 // the email still goes out, only without the AI brief — a global refusal
 // would let one script lock real visitors out. See rateLimit.ts for why
 // in-memory is enough here.
-const perClient = createLimiter({ windowMs: 10 * 60_000, max: 5 });
+/** Window of the per-client limit; the privacy policy states it ("10 minut"), privacy.test.ts pins both. */
+export const LEAD_CLIENT_WINDOW_MS = 10 * 60_000;
+const perClient = createLimiter({ windowMs: LEAD_CLIENT_WINDOW_MS, max: 5 });
 const briefBudget = createLimiter({ windowMs: 60 * 60_000, max: 40 });
 // Contact writes per instance: the address is never verified, so a script must not be able to
 // fill the list (or the plan's contact limit) with other people's addresses. Past 30 an hour the
