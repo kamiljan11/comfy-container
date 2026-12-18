@@ -18,7 +18,14 @@ export function ClaudeDancers({
 }) {
   const wonAt = useRef(0);
   const [mode, setMode] = useState<DancerMode>("portal");
-  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const [at, setSpot] = useState<{ x: number; y: number } | null>(null);
+  // re-render only when they move (it is checked often)
+  const setAt = (next: { x: number; y: number }) =>
+    setSpot((prev) =>
+      prev && Math.round(prev.x) === Math.round(next.x) && Math.round(prev.y) === Math.round(next.y)
+        ? prev
+        : next,
+    );
 
   useEffect(() => {
     if (!origin) return;

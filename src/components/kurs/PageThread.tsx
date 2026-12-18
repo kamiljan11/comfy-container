@@ -142,6 +142,7 @@ export function PageThread({
   ready = true,
   onSection,
   onRewind,
+  onLight,
 }: {
   host: RefObject<HTMLElement | null>;
   /** where the line comes out (the hero terminal); it runs from there */
@@ -152,6 +153,8 @@ export function PageThread({
   onSection?: (headingId: string | null) => void;
   /** the thread turned back up (true) or down again (false) */
   onRewind?: (rewinding: boolean) => void;
+  /** an element the line just reached going down (a level, a myth): the robot may say its data-say */
+  onLight?: (el: HTMLElement) => void;
 }) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
@@ -162,6 +165,7 @@ export function PageThread({
   const readyRef = useRef(ready);
   const onSectionRef = useRef(onSection);
   const onRewindRef = useRef(onRewind);
+  const onLightRef = useRef(onLight);
 
   useEffect(() => {
     const el = host.current;
@@ -191,6 +195,7 @@ export function PageThread({
         // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
         const next = stopState(prev, s.at, rewinding ? len : dir.extreme, rewinding);
         if (prev.lit !== next.lit) s.el.toggleAttribute("data-lit", next.lit);
+        if (next.lit && !prev.lit && !rewinding) onLightRef.current?.(s.el);
         if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
       }
       const i = sectionAt(g.sectionTops, at.y);
@@ -264,7 +269,8 @@ export function PageThread({
   useEffect(() => {
     onSectionRef.current = onSection;
     onRewindRef.current = onRewind;
-  }, [onSection, onRewind]);
+    onLightRef.current = onLight;
+  }, [onSection, onRewind, onLight]);
 
   useEffect(() => {
     readyRef.current = ready;

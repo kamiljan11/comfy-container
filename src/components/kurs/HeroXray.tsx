@@ -103,8 +103,8 @@ export function HeroXray({
     if (!el || !lens || !enabled) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine && !touch) return;
-    // switched on by touch: the lens starts in the middle and the page under it stops scrolling
-    // (kurs.css touch-action) until it is switched off again
+    // switched on by touch: the lens starts in the middle of the screen; a tap moves it there, the page
+    // still scrolls under a drag
     if (touch) {
       const r = el.getBoundingClientRect();
       lens.style.setProperty("--x", `${r.width / 2}px`);
@@ -185,7 +185,8 @@ export function HeroXray({
   useEffect(() => {
     const el = area.current;
     const bp = blueprint.current;
-    if (!el || !bp || !enabled) return;
+    // kept through the portal, so the lens shows the blueprint until it closes
+    if (!el || !bp || (!enabled && !portal)) return;
     const TAGGED =
       "h1, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term, .kurs-stairs";
     const build = () => {
@@ -251,7 +252,9 @@ export function HeroXray({
       copy.querySelectorAll("a, button").forEach((n) => {
         const twin = document.createElement("span");
         for (const at of n.attributes) {
-          if (at.name !== "href" && at.name !== "type") twin.setAttribute(at.name, at.value);
+          if (at.name !== "href" && at.name !== "type" && !at.name.startsWith("on")) {
+            twin.setAttribute(at.name, at.value);
+          }
         }
         twin.append(...n.childNodes);
         n.replaceWith(twin);
@@ -285,7 +288,7 @@ export function HeroXray({
       window.removeEventListener("resize", rebuild);
       bp.replaceChildren();
     };
-  }, [area, enabled, commands]);
+  }, [area, enabled, portal, commands]);
 
   // won: the lens stays open where it is and swirls (kurs.css data-portal), the Claudes jump out,
   // then it closes; `enabled` is off by then, so it does not open again

@@ -358,6 +358,9 @@ export const threadBotSurprise = "hej, gdzie idziesz? tutaj jest przycisk!";
 /** What the robot says when the reader turns down again after it ate its way up: it rebuilds. */
 export const threadBotChangedMind = "czyli jednak zmieniłeś zdanie? odbudowuję!";
 
+/** What the robot types as the line crosses out a myth (followed by the myth itself). */
+export const threadBotMyth = "przekreślam:";
+
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
  * of the section's heading. A section without a line keeps the last one.
@@ -529,8 +532,7 @@ export const intro = {
   xrayTouchOn:
     "włącz rentgen i przesuń palcem po górze strony: pod spodem są polecenia, które ją zbudowały",
   xrayTouchOff: "wyłącz rentgen",
-  /** the switch's name for a screen reader (its state is aria-pressed) */
-  xrayTouchLabel: "rentgen",
+
   /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
   lensGame: {
     start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",

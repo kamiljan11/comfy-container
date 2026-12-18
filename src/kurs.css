@@ -2749,11 +2749,12 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* they stand in their poses and step from place to place without a walk or a spin */
   .kurs-dancers,
-  .kurs-claude,
+  .kurs-dancers *,
   .kurs-hero[data-portal] .kurs-xray-ring {
-    animation: none;
-    transition: none;
+    animation: none !important;
+    transition: none !important;
   }
 }
 @media print {

@@ -35,6 +35,7 @@ import {
   threadBot,
   threadBotRewind,
   threadBotChangedMind,
+  threadBotMyth,
   threadBotSurprise,
   topicsLabel,
 } from "../content/kurs/pl";
@@ -198,6 +199,10 @@ function KursPage() {
       revealDelay(threadBotSurprise, still ? 0 : BOT_MS_PER_CHAR) + 900,
     );
   }, []);
+  // robot lines queue (busyUntil): a level or myth line waits until the current line is typed
+  const busyUntil = useRef(0);
+  const sayTimers = useRef<number[]>([]);
+  useEffect(() => () => sayTimers.current.forEach((t) => window.clearTimeout(t)), []);
   const onThreadSection = useCallback((id: string | null) => {
     const host = threadRef.current;
     if (!id) setBotLine(null);
@@ -207,6 +212,10 @@ function KursPage() {
     if (!typedIds.current.has(id) && !rewinding.current) {
       typedIds.current.add(id);
       setBotLine((last) => threadBot[id] ?? last);
+      // a new section's line comes first: what was queued for the last one is dropped
+      sayTimers.current.forEach((t) => window.clearTimeout(t));
+      sayTimers.current = [];
+      busyUntil.current = performance.now() + revealDelay(threadBot[id], BOT_MS_PER_CHAR) + 700;
     }
     const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
     const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
@@ -224,6 +233,24 @@ function KursPage() {
     revealTimer.current = window.setTimeout(
       () => byId(after)?.setAttribute("data-said", ""),
       revealDelay(threadBot[after], still ? 0 : BOT_MS_PER_CHAR),
+    );
+  }, []);
+  // Finer than a section: the line reaching a level or a myth makes the robot say it (data-say), once
+  // each, never while it runs back up.
+  // They queue behind the line being typed (busyUntil), so a section's line is finished first.
+  const onThreadLight = useCallback((el: HTMLElement) => {
+    const say = el.dataset.say;
+    if (!say || rewinding.current) return;
+    const key = `say:${say}`;
+    if (typedIds.current.has(key)) return;
+    typedIds.current.add(key);
+    const now = performance.now();
+    const at = Math.max(now, busyUntil.current);
+    busyUntil.current = at + revealDelay(say, BOT_MS_PER_CHAR) + 700;
+    sayTimers.current.push(
+      window.setTimeout(() => {
+        if (!rewinding.current) setBotLine(say);
+      }, at - now),
     );
   }, []);
   const [printed, setPrinted] = useState(0);
@@ -407,8 +434,7 @@ function KursPage() {
               <button
                 type="button"
                 className="kurs-xray-hint-touch"
-                aria-label={intro.xrayTouchLabel}
-                aria-pressed={lensTouch}
+                aria-expanded={lensTouch}
                 onClick={() => setLensTouch((on) => !on)}
               >
                 {lensTouch ? intro.xrayTouchOff : intro.xrayTouchOn}
@@ -452,6 +478,7 @@ function KursPage() {
           ready={threadReady}
           onSection={onThreadSection}
           onRewind={onThreadRewind}
+          onLight={onThreadLight}
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
@@ -487,7 +514,12 @@ function KursPage() {
               {levels.map((lv) => (
                 <div key={lv.step} className="kurs-level">
                   <div className="kurs-level-head">
-                    <span className="kurs-level-step" aria-hidden="true" data-thread="pass">
+                    <span
+                      className="kurs-level-step"
+                      aria-hidden="true"
+                      data-thread="pass"
+                      data-say={`poziom ${lv.step}: ${lv.name}`}
+                    >
                       {lv.step}
                     </span>
                     <div>
@@ -636,7 +668,12 @@ function KursPage() {
             </h2>
             <ul className="kurs-myths">
               {myths.items.map((m) => (
-                <li key={m.myth} className="kurs-myth" data-thread="cross">
+                <li
+                  key={m.myth}
+                  className="kurs-myth"
+                  data-thread="cross"
+                  data-say={`${threadBotMyth} ${m.myth}`}
+                >
                   <p className="kurs-myth-q">
                     <span className="kurs-strike">{m.myth}</span>
                   </p>

@@ -790,3 +790,33 @@ test.describe("phone", () => {
     }
   });
 });
+
+test("the robot names each level and crosses out each myth as the line reaches them", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const say = page.locator(".kurs-bot-say");
+  // read down at a steady pace to the third level
+  const steps = page.locator(".kurs-level-step");
+  for (let i = 0; i < 3; i++) {
+    await steps
+      .nth(i)
+      .evaluate((el) =>
+        window.scrollTo(
+          0,
+          el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3,
+        ),
+      );
+    await expect(steps.nth(i)).toHaveAttribute("data-lit", "", { timeout: 8000 });
+    await expect(say).toContainText(`poziom ${i}`, { timeout: 6000 });
+  }
+  // and on to the myths
+  const myth = page.locator(".kurs-myth").first();
+  await myth.evaluate((el) =>
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3),
+  );
+  await expect(myth).toHaveAttribute("data-lit", "", { timeout: 8000 });
+  await expect(say).toContainText("przekreślam:", { timeout: 6000 });
+});
