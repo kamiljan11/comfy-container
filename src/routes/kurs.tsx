@@ -41,6 +41,7 @@ import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
+import { useScrollProgress } from "../hooks/useScrollProgress";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -137,6 +138,8 @@ function safeSessionStorage(): Storage | null {
 }
 
 function KursPage() {
+  const levelsRef = useRef<HTMLDivElement>(null);
+  useScrollProgress(levelsRef, ".kurs-level");
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
@@ -171,8 +174,8 @@ function KursPage() {
     };
     const opts = { passive: true } as const;
     window.addEventListener("keydown", onKey);
-    // click, not pointerdown: a skip on press moves the hero mid-click, so a click on the CTA
-    // landed on its parent and went nowhere
+    // click, not pointerdown: a skip on press moves the hero mid-click, so the click (a CTA, a form
+    // choice) landed on another element and went nowhere
     window.addEventListener("click", still, opts);
     window.addEventListener("wheel", still, opts);
     window.addEventListener("touchmove", still, opts);
@@ -284,7 +287,9 @@ function KursPage() {
             Program: {totals.lessons} lekcji w trzech poziomach
           </h2>
           <p className="kurs-note">{programNote}</p>
-          <div className="kurs-levels">
+          <div className="kurs-levels" ref={levelsRef}>
+            {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
+            <span className="kurs-path-dot" aria-hidden="true" />
             {levels.map((lv) => (
               <div key={lv.step} className="kurs-level">
                 <div className="kurs-level-head">
@@ -308,7 +313,7 @@ function KursPage() {
                           <span className="kurs-lesson-meta">{topicsLabel(l.films.length)}</span>
                         </summary>
                         <div className="kurs-lesson-body">
-                          <p>
+                          <p className="kurs-outcome">
                             <strong>Po lekcji umiesz:</strong> {l.outcome}.
                           </p>
                           {l.myth && (
@@ -316,11 +321,16 @@ function KursPage() {
                               Obalamy mit: <em>„{l.myth}”</em>
                             </p>
                           )}
-                          <ul>
-                            {l.films.map((f) => (
-                              <li key={f}>{f}</li>
+                          <ol className="kurs-films" role="list" aria-label="Filmiki w lekcji">
+                            {l.films.map((f, i) => (
+                              <li key={f}>
+                                <span className="kurs-film-n">
+                                  {l.n}.{i + 1}
+                                </span>
+                                {f}
+                              </li>
                             ))}
-                          </ul>
+                          </ol>
                         </div>
                       </details>
                     </li>
@@ -373,7 +383,18 @@ function KursPage() {
             <h2 id="kurs-author-h" className="kurs-h2">
               {author.title}
             </h2>
-            <p className="kurs-author-name">{author.name}</p>
+            <div className="kurs-author-head">
+              <img
+                className="kurs-author-photo"
+                src={author.photo}
+                alt={author.photoAlt}
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="kurs-author-name">{author.name}</p>
+            </div>
             {author.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}

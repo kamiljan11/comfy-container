@@ -1,6 +1,21 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// React attaches the skip keys, clicks and form state only after hydration; the server HTML is
+// already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
+const hydrated = (page: Page) =>
+  expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
+
+// scrollY unchanged over a few frames: smooth scrolling (scroll-behavior or a focus jump) is over
+const scrollSettled = (page: Page) =>
+  page.waitForFunction(
+    () =>
+      new Promise<boolean>((done) => {
+        const y = window.scrollY;
+        setTimeout(() => done(window.scrollY === y), 150);
+      }),
+  );
 
 test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
   page,
@@ -26,12 +41,15 @@ test("the signup form needs a goal, then reports a server problem with the conta
   page,
 }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await page.waitForLoadState("networkidle");
   const form = page.locator("#zapis form");
   await form.locator('input[name="email"]').fill("test@example.pl");
   await form.locator('button[type="submit"]').click();
   // goal is required: the browser blocks the submit, nothing is shown yet
   await expect(form.locator('[role="alert"]')).toHaveCount(0);
+  // the blocked submit smooth-scrolls to the missing field; a click aimed mid-scroll lands beside it
+  await scrollSettled(page);
   await form.locator('input[name="goal"][value="firma"]').check({ force: true });
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('[role="alert"]')).toContainText("hello@kamiljan.com");
@@ -93,6 +111,7 @@ test("the hero intro builds the course, docks into the hero terminal and then dr
 
 test("Esc skips the intro and shows the whole hero at once", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
@@ -121,6 +140,7 @@ test("with reduced motion, or from a link to a section, there is no intro", asyn
 
 test("the page building after the intro can be skipped too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.keyboard.press("Space");
@@ -142,6 +162,7 @@ test("when the JavaScript never runs, the intro gives way to the page by itself"
 
 test("a click skips the page building too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.mouse.click(5, 400);
@@ -157,6 +178,62 @@ test("on a phone the intro fades in place and the page is built", async ({ brows
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
   await expect(page.locator("h1.kurs-h1")).toBeInViewport();
   await ctx.close();
+});
+
+test("the program path follows the reader: marker moves and levels light up", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  const levels = page.locator(".kurs-levels");
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.3);
+  await expect(page.locator(".kurs-level").first()).toHaveAttribute("data-reached", "");
+  await expect(page.locator(".kurs-level").last()).not.toHaveAttribute("data-reached", "");
+  await page.locator(".kurs-level").last().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 1500);
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(page.locator(".kurs-level").last()).toHaveAttribute("data-reached", "");
+});
+
+test("an open lesson lists its films numbered like the course", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  await hydrated(page);
+  await page.locator(".kurs-lesson summary").first().click();
+  const films = page.locator(".kurs-lesson").first().locator(".kurs-films li");
+  await expect(films).toHaveCount(3);
+  await expect(films.first().locator(".kurs-film-n")).toHaveText("1.1");
+});
+
+test("opening a lesson moves the path marker without a scroll", async ({ page }) => {
+  // no #hash: the router's own jump to #program could land after ours
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  const levels = page.locator(".kurs-levels");
+  // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1
+  await levels.evaluate((el) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top - window.innerHeight * 0.6 + 200);
+  });
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  const height = () => levels.evaluate((el) => el.getBoundingClientRect().height);
+  const h0 = await height();
+  await expect.poll(p).toBeCloseTo(200 / h0, 2);
+  // the first lesson sits below the reading line: opening it only adds height, so --p drops
+  await page.locator(".kurs-lesson summary").first().click();
+  await expect.poll(height).toBeGreaterThan(h0);
+  const h1 = await height();
+  await expect.poll(p).toBeCloseTo(200 / h1, 2);
+});
+
+test("the author section shows Kamil's photo", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  const photo = page.locator("img.kurs-author-photo");
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  // decorative: the name stands next to it, so screen readers skip the image
+  await expect(photo).toHaveAttribute("alt", "");
+  // the file really loads (a broken path renders a 0-width image)
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
 });
 
 test("the terminal builds the hero part by part as its lines print", async ({ page }) => {
@@ -176,6 +253,7 @@ test("the terminal builds the hero part by part as its lines print", async ({ pa
 
 test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.reload();

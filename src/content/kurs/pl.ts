@@ -342,6 +342,8 @@ export const myths = {
 export const author = {
   title: "Kto prowadzi",
   name: "Kamil Jan",
+  photo: "/kamil-cv.webp",
+  photoAlt: "", // decorative: the name is right next to it
   paragraphs: [
     "Buduję firmom systemy z AI. Nie mam studiów informatycznych, wszystkiego uczyłem się sam, na własnych błędach.",
     "Sam używam tego, czego uczę. Mój Claude o stałych porach sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie i zbiera nowości o AI. Cały ten system pokazuję za darmo na kamiljan.com/claude, więc możesz zobaczyć, jak to wygląda, zanim się zapiszesz.",
