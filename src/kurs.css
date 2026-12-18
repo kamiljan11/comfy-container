@@ -2083,7 +2083,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   fill: var(--k-rewind);
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind) 70%, transparent));
 }
-@media screen {
+/* reduced motion: nothing is eaten, the thread just runs back */
+@media screen and (prefers-reduced-motion: no-preference) {
   /* never the signup button, and whole again under the pointer or keyboard focus: what the reader
      comes back to read is readable */
   .kurs-thread [data-eaten]:not([data-thread="end"]):not(:hover):not(:focus-within) {

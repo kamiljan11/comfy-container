@@ -228,7 +228,13 @@ export function PageThread({
         aim();
       },
     );
+    // a tap (or click) on a bitten element gives it back: on a touch screen there is no hover
+    const unbite = (e: MouseEvent) => {
+      (e.target as Element | null)?.closest("[data-eaten]")?.removeAttribute("data-eaten");
+    };
+    el.addEventListener("click", unbite);
     return () => {
+      el.removeEventListener("click", unbite);
       stop();
       ro.disconnect();
       flow.stop();

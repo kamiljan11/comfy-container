@@ -456,6 +456,7 @@ test("the lens over the top of the page shows the commands that built it", async
 
 test("under the lens hide five bugs: catch them all with clicks", async ({ page }) => {
   await page.goto("/kurs?lang=pl#zapis");
+  await hydrated(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   const hero = page.locator(".kurs-hero");
   const score = page.locator(".kurs-xray-score");
@@ -512,7 +513,7 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-dancer")).toHaveCSS("opacity", "1");
   await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "0");
   // back up: the thread runs back in orange, the robot first asks where you are going
-  await page.evaluate(() => window.scrollBy(0, -900));
+  await page.evaluate(() => window.scrollBy(0, -2700));
   await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
   await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
   await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
@@ -520,6 +521,12 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater");
   // what it ran back out of is bitten
   await expect(page.locator("[data-eaten]").first()).toBeAttached();
+  // a tap gives a bitten element back
+  const eaten = page.locator('[data-eaten]:not([data-thread="end"])');
+  const before = await eaten.count();
+  expect(before).toBeGreaterThan(0);
+  await eaten.first().dispatchEvent("click");
+  await expect(eaten).toHaveCount(before - 1);
   // the signup button is never bitten
   await expect(page.locator('[data-thread="end"]')).toHaveCSS("mask-image", "none");
   // down again: whole again, and lines already typed are not typed again
