@@ -4,6 +4,7 @@ import {
   createResend,
   isDuplicateContact,
   isMissingPropertyError,
+  redactBody,
   upsertContact,
   type ContactWrite,
   type Resend,
@@ -88,6 +89,26 @@ describe("upsertContact", () => {
     expect(patch.body).toEqual({ properties: lead.properties });
   });
 
+  it("leaves an existing contact untouched on a create-only write, and counts it as saved", async () => {
+    const f = fakeResend((c) => (c.path === "/contacts" ? [409, "already exists"] : [200, "{}"]));
+    expect(await upsertContact(f.resend, { ...lead, createOnly: true, segmentId: "seg" })).toBe(
+      true,
+    );
+    expect(f.calls.map((c) => `${c.method} ${c.path}`)).toEqual(["POST /contacts"]);
+  });
+
+  it("still reports a refused create-only write that is not a duplicate", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const f = fakeResend(() => [422, "invalid"]);
+    expect(await upsertContact(f.resend, { ...lead, createOnly: true })).toBe(false);
+    expect(err).toHaveBeenCalledWith("[contacts] contact not saved", {
+      tag: "lead",
+      status: 422,
+      body: "invalid",
+    });
+    err.mockRestore();
+  });
+
   it("resubscribes an existing contact only when asked to", async () => {
     const f = fakeResend((c) => (c.path === "/contacts" ? [409, "already exists"] : [200, "{}"]));
     const fresh = { ...lead, unsubscribed: false, resubscribe: true, firstName: "Jan" };
@@ -151,6 +172,20 @@ describe("upsertContact", () => {
       error: "Error: ECONNRESET",
     });
     err.mockRestore();
+  });
+});
+
+describe("redactBody", () => {
+  it("masks email addresses in a Resend error body", () => {
+    expect(redactBody('{"message":"jan.nowak+x@example.pl is invalid"}')).toBe(
+      '{"message":"[email] is invalid"}',
+    );
+    expect(redactBody("a@b.pl, c@d.com")).toBe("[email], [email]");
+  });
+
+  it("leaves text without an address as it is, cut to 300 characters", () => {
+    expect(redactBody("down")).toBe("down");
+    expect(redactBody("x".repeat(400))).toHaveLength(300);
   });
 });
 

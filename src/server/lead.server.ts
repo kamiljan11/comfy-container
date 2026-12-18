@@ -68,9 +68,10 @@ const PAGE_RX = /^\/[a-z0-9/_-]{0,80}$/;
 /**
  * The Resend contact for one lead, so every lead lands in the same list as the course waitlist.
  * A NEW contact is created unsubscribed: writing to Kamil is not consent to a newsletter, so a
- * broadcast to the list never reaches a lead. An existing contact keeps its subscription
- * (upsertContact never resubscribes without `resubscribe`). The name goes to `lead_imie`, not
- * first_name, so a lead never renames a waitlist member. Pure: `at` is passed in.
+ * broadcast to the list never reaches a lead. An existing contact is not touched at all
+ * (`createOnly`): the address is unverified, so a lead must not change anyone's contact, and the
+ * first lead's date and page stay. The name goes to `lead_imie`, not first_name. Pure: `at` is
+ * passed in.
  */
 export function leadContact(
   lead: { name: string; email: string; source?: string },
@@ -87,6 +88,7 @@ export function leadContact(
     },
     unsubscribed: true,
     tag: "lead",
+    createOnly: true,
   };
 }
 
@@ -187,17 +189,18 @@ export async function sendLead(input: LeadInput): Promise<LeadResult> {
     (tr ? `--- transcript ---\n${tr}` : "");
 
   const resend = createResend(apiKey);
-  const [sent] = await Promise.all([
-    deliverLead(resend, {
-      from,
-      to: [to],
-      reply_to: email,
-      subject: `New lead from kamiljan.com: ${name || email}`,
-      html,
-      text,
-    }),
-    fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now),
-  ]);
+  // The email first, then the contact: Resend allows 10 requests a second for the whole team
+  // (no burst), and a contact write can take several requests. Sent side by side they could push
+  // the email into a 429, and the email is the only thing that must not be lost (PR #139 review).
+  const sent = await deliverLead(resend, {
+    from,
+    to: [to],
+    reply_to: email,
+    subject: `New lead from kamiljan.com: ${name || email}`,
+    html,
+    text,
+  });
+  await fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now);
   return sent;
 }
 

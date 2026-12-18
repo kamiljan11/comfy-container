@@ -46,7 +46,18 @@ export type ContactWrite = {
   segmentId?: string;
   /** Which flow wrote the contact, logged as `tag` (e.g. "waitlist" or "lead"). */
   tag: string;
+  /**
+   * Create only: an existing contact is left exactly as it is and the write counts as saved. For
+   * writes from an unverified address (a lead), so nobody can change someone else's contact by
+   * typing their address (PR #139 security review).
+   */
+  createOnly?: boolean;
 };
+
+/** A Resend error body for the log, with any email address in it masked. */
+export function redactBody(text: string): string {
+  return text.slice(0, 300).replace(/[^\s@"'<>,;]+@[^\s@"'<>,;]+/g, "[email]");
+}
 
 async function ensureProperties(resend: Resend, keys: string[]): Promise<void> {
   // In parallel, so a slow Resend costs one timeout, not one per key. An existing key comes back
@@ -75,7 +86,7 @@ async function writeOnce(
 }
 
 /**
- * Creates the contact, or updates it when it already exists. An update never changes the
+ * Creates the contact, or updates it when it already exists (unless `createOnly`). An update never changes the
  * subscription unless `resubscribe` is set: a lead who writes to Kamil must not be put back on a
  * list they left, and a waitlist member who later writes must stay on it. Segment membership is
  * best effort and does not change the result. Network errors count as "not saved", never throw.
@@ -91,6 +102,7 @@ export async function upsertContact(resend: Resend, c: ContactWrite): Promise<bo
       properties: c.properties,
       ...(c.segmentId ? { segments: [{ id: c.segmentId }] } : {}),
     });
+    if (!w.ok && isDuplicateContact(w.status, w.text) && c.createOnly) return true;
     if (!w.ok && isDuplicateContact(w.status, w.text)) {
       const id = encodeURIComponent(c.email);
       w = await writeOnce(resend, keys, `/contacts/${id}`, "PATCH", {
@@ -111,7 +123,7 @@ export async function upsertContact(resend: Resend, c: ContactWrite): Promise<bo
       console.error("[contacts] contact not saved", {
         tag: c.tag,
         status: w.status,
-        body: w.text.slice(0, 300),
+        body: redactBody(w.text),
       });
     }
     return w.ok;

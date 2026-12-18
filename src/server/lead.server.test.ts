@@ -67,6 +67,7 @@ describe("leadContact", () => {
         },
         unsubscribed: true,
         tag: "lead",
+        createOnly: true,
       },
     );
   });
@@ -207,16 +208,39 @@ describe("sendLead (env, request, Resend)", () => {
     expect(await sendLead(lead)).toEqual({ ok: false, error: "rate-limited" });
   });
 
+  it("sends the email before it writes the contact, so the two never compete for Resend's rate limit", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await sendLead(lead)).toEqual({ ok: true });
+    expect(fetchMock.mock.calls.map(pathOf)).toEqual(["/emails", "/contacts"]);
+  });
+
+  it("keeps the delivered result when Resend answers the contact write with 429", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (url: string) =>
+          url.endsWith("/contacts") ? new Response("rate_limit_exceeded", { status: 429 }) : ok(),
+        ),
+    );
+    expect(await sendLead(lead)).toEqual({ ok: true });
+  });
+
   it("stops filing contacts past the hourly budget but still emails every lead", async () => {
+    // a fresh module, so the budget starts full and the count below is exact
+    vi.resetModules();
+    const fresh = await import("./lead.server");
     const fetchMock = vi.fn().mockImplementation(async () => ok());
     vi.stubGlobal("fetch", fetchMock);
     for (let i = 0; i < 31; i += 1) {
       header.value = `192.0.2.${i}`; // distinct clients, so only the global budget applies
-      expect(await sendLead(lead)).toEqual({ ok: true });
+      expect(await fresh.sendLead(lead)).toEqual({ ok: true });
     }
     const paths = fetchMock.mock.calls.map(pathOf);
     expect(paths.filter((p) => p === "/emails")).toHaveLength(31);
-    expect(paths.filter((p) => p === "/contacts").length).toBeLessThanOrEqual(30);
+    expect(paths.filter((p) => p === "/contacts")).toHaveLength(30);
     expect(console.warn).toHaveBeenCalledWith(
       "[lead] contact budget spent this hour, lead emailed but not filed",
     );
