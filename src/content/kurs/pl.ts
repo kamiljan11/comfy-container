@@ -475,4 +475,9 @@ export const intro = {
     { cmd: "pokaż drogę od zera", out: "rysuję schody: rozmowa → aplikacje → Claude pracuje sam" },
   ],
   skip: "pomiń animację",
+  agentDone: "gotowe",
+  agentWaiting: "czeka",
+  toolsUnit: "narzędzi",
+  tokensUnit: "tokenów",
+  locale: "pl-PL",
 };

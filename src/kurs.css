@@ -1155,7 +1155,7 @@ html:has(.kurs-page) .sf {
   position: fixed;
   inset: 0;
   z-index: 300; /* above the site header (100) */
-  pointer-events: none; /* clicks reach the page; any click also skips (KursIntro) */
+  pointer-events: none; /* clicks reach the page; any click also skips (kurs.tsx) */
 }
 .kurs-intro-stage {
   position: absolute;
@@ -1238,7 +1238,8 @@ html:has(.kurs-page) .sf {
   margin-left: 2px;
   vertical-align: -0.2em;
   background: var(--ki-accent);
-  animation: kurs-blink 1s steps(1) infinite;
+  /* a few blinks, then it stays lit (WCAG 2.2.2: nothing blinks for more than 5 s) */
+  animation: kurs-blink 1s steps(1) 4;
 }
 .kurs-intro-line {
   margin: 12px 0 0;
@@ -1404,7 +1405,31 @@ html:has(.kurs-page) .sf {
     animation-play-state: running;
   }
 }
+/* JavaScript loaded but broken (the intro never ends): after 8 s the page shows anyway. The intro
+   takes under 5 s, so this never cuts a working one short. */
+.kurs-page[data-stage="intro"] .kurs-intro {
+  animation: kurs-failsafe-hide 0.3s 8s both;
+}
+.kurs-page[data-stage="intro"] .kurs-rise,
+.kurs-page[data-stage="intro"] .kurs-hero-side,
+.kurs-page[data-stage="intro"] .kurs-typed {
+  animation: kurs-failsafe-show 0.3s 8s both;
+}
+@keyframes kurs-failsafe-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes kurs-failsafe-show {
+  to {
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .kurs-intro-caret {
+    animation: none;
+  }
   .kurs-intro {
     display: none;
   }
@@ -1502,7 +1527,7 @@ html:has(.kurs-page) .sf {
 }
 /* a new animation name, so the marker draws again after the headline (it ran unseen under the intro) */
 .kurs-page[data-stage="built"] .kurs-marker path {
-  animation: kurs-redraw 0.9s 1.25s var(--ease-expo) both;
+  animation: kurs-redraw 0.9s 1.25s var(--ease-expo, ease-out) both;
 }
 @keyframes kurs-redraw {
   from {

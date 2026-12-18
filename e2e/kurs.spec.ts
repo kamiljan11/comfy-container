@@ -117,3 +117,22 @@ test("with reduced motion, or from a link to a section, there is no intro", asyn
   await expect(linked.locator(".kurs-intro")).toHaveCount(0);
   await plain.close();
 });
+
+test("the page building after the intro can be skipped too", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await page.keyboard.press("Space");
+  await expect(main).toHaveAttribute("data-stage", "still");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("when the JavaScript never runs, the intro gives way to the page by itself", async ({
+  page,
+}) => {
+  await page.route(/\.(js|mjs)(\?|$)/, (route) => route.abort());
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1", { timeout: 10_000 });
+  await expect(page.locator(".kurs-intro")).toBeHidden();
+});

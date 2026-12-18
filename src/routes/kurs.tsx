@@ -97,6 +97,19 @@ function Cta({ id }: { id?: string }) {
   );
 }
 
+const SKIP_KEYS = new Set([
+  "Escape",
+  " ",
+  "Enter",
+  "Tab",
+  "PageDown",
+  "PageUp",
+  "ArrowDown",
+  "ArrowUp",
+  "End",
+  "Home",
+]);
+
 function KursPage() {
   const totals = programTotals();
   const [lang] = useLang("pl");
@@ -109,6 +122,26 @@ function KursPage() {
   const built = useCallback(() => setStage("built"), []);
   const still = useCallback(() => setStage("still"), []);
   const drawStairs = useCallback(() => setStairs(true), []);
+  // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
+  // scrolling/focus key shows the finished page at once.
+  const animating = stage === "intro" || (stage === "built" && !stairs);
+  useEffect(() => {
+    if (!animating) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (SKIP_KEYS.has(e.key)) still();
+    };
+    const opts = { passive: true } as const;
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", still, opts);
+    window.addEventListener("wheel", still, opts);
+    window.addEventListener("touchmove", still, opts);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", still);
+      window.removeEventListener("wheel", still);
+      window.removeEventListener("touchmove", still);
+    };
+  }, [animating, still]);
   return (
     <main
       className="kurs-page"

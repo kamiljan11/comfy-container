@@ -6,8 +6,8 @@ import { TIMING, introFrame, introPlan } from "../../lib/kursIntro";
  * Full-screen session that "builds" /kurs: the prompt types itself, four agents tick through their
  * work, then the window flies into the hero terminal (`targetId`) and the page is shown. Pure
  * timeline in src/lib/kursIntro.ts; this only renders a frame per animation tick.
- * Esc, a click, a scroll or the skip button end it at once (`onSkip`). The page decides whether to
- * mount it at all (reduced motion, a #hash link). Decorative: aria-hidden, the page underneath is
+ * The skip button ends it (`onSkip`); keys, clicks and scrolling are handled by the page, which
+ * also decides whether to mount it at all (reduced motion, a #hash link). Decorative: aria-hidden, the page underneath is
  * the content.
  */
 export function KursIntro({
@@ -20,10 +20,10 @@ export function KursIntro({
   onSkip: () => void;
 }) {
   const plan = useMemo(() => introPlan(intro), []);
-  const [t, setT] = useState(0);
+  const [elapsedMs, setElapsedMs] = useState(0);
   const win = useRef<HTMLDivElement>(null);
   const docked = useRef(false);
-  const frame = introFrame(intro, t, plan);
+  const frame = introFrame(intro, elapsedMs, plan);
 
   // clock
   useEffect(() => {
@@ -31,28 +31,12 @@ export function KursIntro({
     const t0 = performance.now();
     const tick = (now: number) => {
       const elapsed = now - t0;
-      setT(elapsed);
+      setElapsedMs(elapsed);
       if (elapsed < plan.endMs) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [plan.endMs]);
-
-  // skip: Esc, any click or scroll
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onSkip();
-    };
-    const opts = { passive: true } as const;
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onSkip, opts);
-    window.addEventListener("wheel", onSkip, opts);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onSkip);
-      window.removeEventListener("wheel", onSkip);
-    };
-  }, [onSkip]);
 
   // dock: fly the window onto the hero terminal, then hand over to the page
   useEffect(() => {
@@ -65,6 +49,15 @@ export function KursIntro({
     const from = win.current?.getBoundingClientRect();
     const to = document.getElementById(targetId)?.getBoundingClientRect();
     if (!win.current || !from || !to || !from.width || !from.height) return;
+    // the target below the fold (a phone): fade out in place instead of flying off-screen
+    if (to.top >= window.innerHeight || to.bottom <= 0) {
+      win.current.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(0.96)" }], {
+        duration: TIMING.dockMs,
+        easing: "ease-in",
+        fill: "forwards",
+      });
+      return;
+    }
     win.current.animate(
       [
         { transform: "none", opacity: 1 },
@@ -112,7 +105,11 @@ export function KursIntro({
                         <b>{a.name}</b>
                         <span className="kurs-intro-note">{a.note}</span>
                         <span className="kurs-intro-count">
-                          {st.done ? "gotowe" : st.started ? `${st.tools} narzędzi` : "czeka"}
+                          {st.done
+                            ? intro.agentDone
+                            : st.started
+                              ? `${st.tools} ${intro.toolsUnit}`
+                              : intro.agentWaiting}
                         </span>
                       </li>
                     );
@@ -121,7 +118,7 @@ export function KursIntro({
                 {busy && (
                   <p className="kurs-intro-status">
                     <span className="kurs-intro-spin">✻</span> {frame.verb}… · {frame.seconds}s · ↓{" "}
-                    {frame.tokens.toLocaleString("pl-PL")} tokenów
+                    {frame.tokens.toLocaleString(intro.locale)} {intro.tokensUnit}
                   </p>
                 )}
                 {frame.phase === "dock" && (
