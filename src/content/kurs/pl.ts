@@ -357,6 +357,12 @@ export const author = {
 /** What the robot types when the reader scrolls back up and the thread runs back, eating as it goes. */
 export const threadBotRewind = "cofam się i zjadam po drodze, mniam";
 
+/** What the robot says when the reader turns back from the signup button it is dancing around. */
+export const threadBotSurprise = "hej, gdzie idziesz? tutaj jest przycisk!";
+
+/** What the robot says when the reader turns down again after it ate its way up: it rebuilds. */
+export const threadBotChangedMind = "czyli jednak zmieniłeś zdanie? odbudowuję!";
+
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
  * of the section's heading. A section without a line keeps the last one.
@@ -521,6 +527,12 @@ export const intro = {
   skip: "pomiń animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
   xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
+  /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
+  lensGame: {
+    start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",
+    count: "złapane bugi: {n} z {total}",
+    win: "wszystkie bugi złapane. Testy zielone, można wdrażać",
+  },
   agentDone: "gotowe",
   agentWaiting: "czeka",
   toolsUnit: "narzędzi",

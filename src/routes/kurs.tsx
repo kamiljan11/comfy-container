@@ -11,6 +11,7 @@ import {
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
 import { xraySource } from "../lib/heroXray";
+import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
 import { INTRO_GATE_SCRIPT, shouldSkipIntro } from "../lib/kursIntroGate";
 import {
@@ -33,6 +34,8 @@ import {
   subscription,
   threadBot,
   threadBotRewind,
+  threadBotChangedMind,
+  threadBotSurprise,
   topicsLabel,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
@@ -46,7 +49,7 @@ import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
-import { ThreadBot } from "../components/kurs/ThreadBot";
+import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
 import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal } from "../lib/threadBot";
 
 /**
@@ -152,6 +155,41 @@ function KursPage() {
   // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
   // once, the one the thread is drawing waits for its line.
   const rewinding = useRef(false);
+  const surpriseTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(surpriseTimer.current), []);
+  // Back up the page the robot eats its way along. Turning back from the signup button it was
+  // dancing around, it first asks where you are going, then turns into the eater.
+  const [botMood, setBotMood] = useState<BotMood>(null);
+  const moodTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(moodTimer.current), []);
+  const onThreadRewind = useCallback((back: boolean) => {
+    const wasBack = rewinding.current;
+    rewinding.current = back;
+    window.clearTimeout(surpriseTimer.current);
+    window.clearTimeout(moodTimer.current);
+    if (!back) {
+      // turned down again after eating its way up: pleased, it rebuilds, then calms down
+      if (!wasBack) return;
+      setBotMood("happy");
+      setBotLine(threadBotChangedMind);
+      moodTimer.current = window.setTimeout(() => setBotMood(null), 4000);
+      return;
+    }
+    setBotMood("eater");
+    const fromEnd = threadRef.current?.querySelector('[data-thread="end"][data-lit]') != null;
+    if (!fromEnd) {
+      setBotLine(threadBotRewind);
+      return;
+    }
+    setBotLine(threadBotSurprise);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    surpriseTimer.current = window.setTimeout(
+      () => {
+        if (rewinding.current) setBotLine(threadBotRewind);
+      },
+      revealDelay(threadBotSurprise, still ? 0 : BOT_MS_PER_CHAR) + 900,
+    );
+  }, []);
   const onThreadSection = useCallback((id: string | null) => {
     const host = threadRef.current;
     if (!id) setBotLine(null);
@@ -176,6 +214,7 @@ function KursPage() {
   }, []);
   const [printed, setPrinted] = useState(0);
   const heroTop = useRef<HTMLElement>(null);
+  const [bugsCaught, setBugsCaught] = useState(0);
   const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
@@ -228,7 +267,7 @@ function KursPage() {
       {/* 1. promise */}
       <section className="kurs-hero" ref={heroTop}>
         {/* the lens works over the whole top of the page, like the reference (krokowski.pl), and nowhere else */}
-        <HeroXray area={heroTop} lines={xray} enabled={!animating} />
+        <HeroXray area={heroTop} lines={xray} enabled={!animating} onCatch={setBugsCaught} />
         <div className="kurs-guides" aria-hidden="true">
           <span className="is-h" style={{ top: "22%" }} />
           <span className="is-h" style={{ top: "78%" }} />
@@ -277,6 +316,16 @@ function KursPage() {
             </p>
             <p className="kurs-xray-hint" aria-hidden="true">
               {intro.xrayHint}
+              <br />
+              <span
+                className="kurs-xray-score"
+                data-won={bugsCaught >= BUGS.length ? "" : undefined}
+              >
+                {scoreLine(bugsCaught, BUGS.length, {
+                  ...intro.lensGame,
+                  start: intro.lensGame.start.replace("{total}", String(BUGS.length)),
+                })}
+              </span>
             </p>
           </div>
           <div className="kurs-hero-side">
@@ -307,10 +356,7 @@ function KursPage() {
           source={termRef}
           ready={threadReady}
           onSection={onThreadSection}
-          onRewind={(back) => {
-            rewinding.current = back;
-            if (back) setBotLine(threadBotRewind);
-          }}
+          onRewind={onThreadRewind}
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
@@ -557,7 +603,7 @@ function KursPage() {
       </div>
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
-      <ThreadBot line={botLine} terminalId={TERM_ID} />
+      <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
     </main>
   );
 }

@@ -453,3 +453,78 @@ test("the lens over the top of the page shows the commands that built it", async
   await expect(copy).not.toHaveAttribute("data-xray", "");
   expect(await page.locator("[data-xray]").count()).toBe(0);
 });
+
+test("under the lens hide five bugs: catch them all with clicks", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const hero = page.locator(".kurs-hero");
+  const score = page.locator(".kurs-xray-score");
+  await expect(score).toContainText("5 bugów");
+  const box = await hero.boundingBox();
+  if (!box) throw new Error("no hero box");
+  const bugs = await page
+    .locator(".kurs-xray-bug")
+    .evaluateAll((els) =>
+      els.map((el) => [
+        parseFloat((el as SVGElement).style.left),
+        parseFloat((el as SVGElement).style.top),
+      ]),
+    );
+  expect(bugs).toHaveLength(5);
+  for (const [i, [x, y]] of bugs.entries()) {
+    const at = { x: box.x + (box.width * x) / 100, y: box.y + (box.height * y) / 100 };
+    await page.mouse.move(at.x - 10, at.y - 10);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.click(at.x, at.y);
+    await expect(page.locator(".kurs-xray-bug").nth(i)).toHaveAttribute("data-caught", "");
+  }
+  await expect(score).toHaveAttribute("data-won", "");
+  await expect(score).toContainText("wszystkie bugi złapane");
+});
+
+test("the robot types first, then the section comes in", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  const section = page.locator('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]');
+  await expect(section).toHaveAttribute("data-reached", "");
+  // reached, but the robot is still typing: the content waits
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-typing", "");
+  await expect(section).not.toHaveAttribute("data-said", "");
+  // typed: it comes in
+  await expect(section).toHaveAttribute("data-said", "");
+  await expect(section.locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+});
+
+test("at the end the robot dances at the button; turning back it asks, then eats its way up", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const button = page.locator('[data-thread="end"]');
+  await expect(button).toHaveAttribute("data-lit", "");
+  await expect(page.locator(".kurs-dancer")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "0");
+  // back up: the thread runs back in orange, the robot first asks where you are going
+  await page.evaluate(() => window.scrollBy(0, -900));
+  await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
+  await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
+  await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
+  // eater mode: red eyes
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater");
+  // what it ran back out of is bitten
+  await expect(page.locator("[data-eaten]").first()).toBeAttached();
+  // down again: whole again, and lines already typed are not typed again
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator(".kurs-thread")).not.toHaveAttribute("data-rewind", "");
+  await expect(page.locator("[data-eaten]")).toHaveCount(0);
+  // pleased it changed its mind: blue eyes, it says so
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
+  await expect(page.locator(".kurs-bot-say")).toContainText("zmieniłeś zdanie");
+});
