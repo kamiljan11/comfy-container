@@ -15,3 +15,4 @@ src/lib/waitlist.functions.ts # tylko podpiecie createServerFn; walidacja wejsci
 src/components/SiteFooter.tsx # uklad stopki (lista linkow z src/data i src/lib/social.ts, testy social.test.ts); zachowanie sprawdza e2e/footer.spec.ts — PR #128: mutanty "no coverage" bez logiki
 src/components/HomePage.tsx # uklad strony glownej z danych; linki kontaktowe z src/lib/social.ts (testy); obecnosc YouTube i sameAs sprawdza e2e/footer.spec.ts — PR #128
 src/routes/__root.tsx # szkielet strony i schema Person (sameAs z src/lib/social.ts, testy social.test.ts); sprawdza e2e/footer.spec.ts i e2e/og-meta.spec.ts — PR #128
+src/components/ConsultForm.tsx # formularz konsultacji: uklad pol i wywolanie submitLead; walidacja w src/lib/leadInput.ts (testy), logika w src/server/lead.server.ts (testy); zachowanie sprawdza e2e/consult-form.spec.ts — PR #139: 101 mutantow "no coverage" bez logiki

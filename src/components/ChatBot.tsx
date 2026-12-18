@@ -460,7 +460,6 @@ export default function ChatBot({ lang }: { lang: Lang }) {
           email: leadEmail,
           message: leadMsg,
           hp: leadHp,
-          source: "chat",
           transcript: msgs.map((m) => ({ role: m.role, content: m.content })),
         },
       });
