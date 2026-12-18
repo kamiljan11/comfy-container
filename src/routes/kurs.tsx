@@ -32,6 +32,7 @@ import {
   stairsBar,
   subscription,
   threadBot,
+  threadBotRewind,
   topicsLabel,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
@@ -46,6 +47,7 @@ import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
 import { ThreadBot } from "../components/kurs/ThreadBot";
+import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal } from "../lib/threadBot";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -145,10 +147,39 @@ function KursPage() {
   const [live, setLive] = useState(false);
   /** what the robot types: the line for the section the thread is drawing (kept past one without) */
   const [botLine, setBotLine] = useState<string | null>(null);
+  const revealTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(revealTimer.current), []);
+  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
+  // once, the one the thread is drawing waits for its line.
+  const rewinding = useRef(false);
+  const onThreadSection = useCallback((id: string | null) => {
+    const host = threadRef.current;
+    if (!id) setBotLine(null);
+    if (!id || !host) return;
+    // a section the robot has already typed is not typed again (nor while the thread runs back)
+    const typed = host
+      .querySelector(`:scope > [aria-labelledby="${id}"]`)
+      ?.hasAttribute("data-said");
+    if (!typed && !rewinding.current) setBotLine((last) => threadBot[id] ?? last);
+    const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
+    const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
+    const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
+    const { now, after } = sectionsToReveal(order, id);
+    for (const h of now) byId(h)?.setAttribute("data-said", "");
+    if (!after) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.clearTimeout(revealTimer.current);
+    revealTimer.current = window.setTimeout(
+      () => byId(after)?.setAttribute("data-said", ""),
+      revealDelay(threadBot[after], still ? 0 : BOT_MS_PER_CHAR),
+    );
+  }, []);
   const [printed, setPrinted] = useState(0);
   const heroTop = useRef<HTMLElement>(null);
   const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
+  // out of the terminal once it has printed its last line (or the build was skipped)
+  const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
   const stairs = parts.includes("stairs");
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
@@ -269,13 +300,17 @@ function KursPage() {
       </section>
 
       {/* 2. problem */}
-      <div className="kurs-thread" ref={threadRef}>
+      {/* data-sync: the thread is drawing, so a section waits for the robot's line (kurs.css) */}
+      <div className="kurs-thread" ref={threadRef} data-sync={threadReady ? "" : undefined}>
         <PageThread
           host={threadRef}
           source={termRef}
-          // out of the terminal once it has printed its last line (or the build was skipped)
-          ready={stage === "still" || (stage === "built" && printed >= intro.heroLines.length)}
-          onSection={(id) => setBotLine((last) => (id ? (threadBot[id] ?? last) : null))}
+          ready={threadReady}
+          onSection={onThreadSection}
+          onRewind={(back) => {
+            rewinding.current = back;
+            if (back) setBotLine(threadBotRewind);
+          }}
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
@@ -418,7 +453,7 @@ function KursPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <aside className="kurs-voice" aria-labelledby="kurs-voice-h">
+            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
               <Sketch name="robot" className="kurs-card-icon" />
               <h3 id="kurs-voice-h">{author.voice.title}</h3>
               <p>{author.voice.text}</p>

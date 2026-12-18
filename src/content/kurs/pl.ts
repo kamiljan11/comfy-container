@@ -349,10 +349,13 @@ export const author = {
     "Sam używam tego, czego uczę. Mój Claude o stałych porach sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie i zbiera nowości o AI. Cały ten system pokazuję za darmo na kamiljan.com/claude, więc możesz zobaczyć, jak to wygląda, zanim się zapiszesz.",
   ],
   voice: {
-    title: "Uczciwie o głosie",
-    text: "Wstęp i zakończenie każdej lekcji nagrywam sam, do kamery. Resztę, czyli pokazy na ekranie i rysunki, czyta mój klon głosu. Mówię to od razu, żeby nie było niespodzianki.",
+    title: "Mój głos, sklonowany",
+    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. To przy okazji pokaz tego, co AI potrafi dziś zrobić z głosem i obrazem: posłuchaj i sam oceń, czy słychać różnicę.",
   },
 };
+
+/** What the robot types when the reader scrolls back up and the thread runs back, eating as it goes. */
+export const threadBotRewind = "cofam się i zjadam po drodze, mniam";
 
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id

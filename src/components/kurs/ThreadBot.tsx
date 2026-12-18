@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { typedLength } from "../../lib/threadBot";
+import { BOT_MS_PER_CHAR as MS_PER_CHAR, typedLength } from "../../lib/threadBot";
 
-/** Typing speed of the robot, ms per character. */
-const MS_PER_CHAR = 32;
 /** How long a typed line stays up before the bubble folds away (the robot stays). */
 const LINGER_MS = 3200;
 

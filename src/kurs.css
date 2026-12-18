@@ -1876,6 +1876,55 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 0;
   transform: translateY(28px);
 }
+/* scrolling back up: the thread runs back in orange and takes bites out of what it leaves
+   (PageThread, lib/threadEat); going down again restores everything */
+.kurs-thread-fill,
+.kurs-thread-tip {
+  transition:
+    stroke 0.3s,
+    fill 0.3s;
+}
+.kurs-thread[data-rewind] .kurs-thread-fill {
+  stroke: var(--k-rewind, #f97316);
+}
+.kurs-thread[data-rewind] .kurs-thread-tip {
+  fill: var(--k-rewind, #f97316);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind, #f97316) 70%, transparent));
+}
+@media screen {
+  .kurs-thread [data-eaten] {
+    /* three bites out of the top-right corner, about half the element */
+    mask-image:
+      radial-gradient(ellipse 36% 46% at 100% 0, #0000 98%, #000),
+      radial-gradient(ellipse 22% 30% at 64% 0, #0000 98%, #000),
+      radial-gradient(ellipse 24% 32% at 100% 52%, #0000 98%, #000);
+    mask-composite: intersect;
+    animation: kurs-chomp 0.35s ease-out;
+  }
+}
+@keyframes kurs-chomp {
+  30% {
+    transform: translate(2px, -1px) rotate(1deg);
+  }
+  60% {
+    transform: translate(-2px, 1px) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-thread [data-eaten] {
+    animation: none;
+  }
+}
+/* the robot types first, then the section comes in: a reached section waits for its line (data-said,
+   set by the page once the robot has typed it). Screen only and only with motion; never for focus. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kurs-thread[data-sync][style*="--p"]
+    > .kurs-section[data-reached]:not([data-said]):not(:focus-within)
+    > .kurs-wrap {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 /* never hide what the keyboard is on, nor anything on paper */
 .kurs-thread[style*="--p"] > .kurs-section:focus-within > .kurs-wrap {
   opacity: 1;

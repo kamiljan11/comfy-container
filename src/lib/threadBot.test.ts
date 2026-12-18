@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sectionAt, typedLength } from "./threadBot";
+import { revealDelay, sectionAt, sectionsToReveal, typedLength } from "./threadBot";
 
 describe("sectionAt", () => {
   const tops = [0, 500, 1200];
@@ -24,5 +24,27 @@ describe("typedLength", () => {
   it("shows the whole line at once with no step (reduced motion), never a negative length", () => {
     expect(typedLength("abc", 0, 0)).toBe(3);
     expect(typedLength("abc", -50, 30)).toBe(0);
+  });
+});
+
+describe("revealDelay", () => {
+  it("waits for the line to be typed, then a beat", () => {
+    expect(revealDelay("abcd", 32)).toBe(4 * 32 + 150);
+  });
+  it("shows at once without a line or without typing", () => {
+    expect(revealDelay(undefined, 32)).toBe(0);
+    expect(revealDelay("", 32)).toBe(0);
+    expect(revealDelay("abcd", 0)).toBe(0);
+  });
+});
+
+describe("sectionsToReveal", () => {
+  const order = ["a", "b", "c", "d"];
+  it("shows everything above at once and the current one after its line", () => {
+    expect(sectionsToReveal(order, "c")).toEqual({ now: ["a", "b"], after: "c" });
+    expect(sectionsToReveal(order, "a")).toEqual({ now: [], after: "a" });
+  });
+  it("does nothing for an unknown section", () => {
+    expect(sectionsToReveal(order, "x")).toEqual({ now: [], after: null });
   });
 });

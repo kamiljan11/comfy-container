@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { sectionAt } from "../../lib/threadBot";
+import { isRewinding, stopState } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
@@ -121,7 +122,9 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
  * lib/threadRoute from data-thread marks in the markup) and lights each up (data-lit) as the current
  * reaches it. It flows at a steady speed towards the reading line, so it visibly runs into a card,
  * through a row, into the photo and back. Sections rise in as the reading line reaches them
- * (data-reached, kurs.css). Decorative: hidden from screen readers. Reduced motion: drawn whole at
+ * (data-reached, kurs.css). Scrolling back up it runs back in orange (data-rewind on the host) and
+ * takes a bite out of each element it leaves (data-eaten, lib/threadEat); going down restores them.
+ * Decorative: hidden from screen readers. Reduced motion: drawn whole at
  * once. No JS: no line, everything visible.
  */
 export function PageThread({
@@ -129,6 +132,7 @@ export function PageThread({
   source,
   ready = true,
   onSection,
+  onRewind,
 }: {
   host: RefObject<HTMLElement | null>;
   /** where the line comes out (the hero terminal); it runs from there */
@@ -137,6 +141,8 @@ export function PageThread({
   ready?: boolean;
   /** the heading id of the section the line's tip is drawing now (null: still in the hero) */
   onSection?: (headingId: string | null) => void;
+  /** the thread turned back up (true) or down again (false) */
+  onRewind?: (rewinding: boolean) => void;
 }) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
@@ -146,20 +152,32 @@ export function PageThread({
   const reshape = useRef<(() => void) | null>(null);
   const readyRef = useRef(ready);
   const onSectionRef = useRef(onSection);
+  const onRewindRef = useRef(onRewind);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
     let drawing: string | null = null;
+    let prevLen = 0;
+    let rewinding = false;
     const paint = (len: number) => {
       const g = geoRef.current;
       if (!g) return;
       if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      const back = isRewinding(prevLen, len, rewinding);
+      prevLen = len;
+      if (back !== rewinding) {
+        rewinding = back;
+        el.toggleAttribute("data-rewind", back);
+        onRewindRef.current?.(back);
+      }
       for (const s of g.stops) {
-        const lit = s.at <= len + 0.5;
-        if (s.el.hasAttribute("data-lit") !== lit) s.el.toggleAttribute("data-lit", lit);
+        const prev = { lit: s.el.hasAttribute("data-lit"), eaten: s.el.hasAttribute("data-eaten") };
+        const next = stopState(prev, s.at, len, rewinding);
+        if (prev.lit !== next.lit) s.el.toggleAttribute("data-lit", next.lit);
+        if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
       }
       const i = sectionAt(g.sectionTops, at.y);
       const id = len > 0 && i >= 0 ? g.sectionIds[i] : null;
@@ -220,7 +238,8 @@ export function PageThread({
 
   useEffect(() => {
     onSectionRef.current = onSection;
-  }, [onSection]);
+    onRewindRef.current = onRewind;
+  }, [onSection, onRewind]);
 
   useEffect(() => {
     readyRef.current = ready;
