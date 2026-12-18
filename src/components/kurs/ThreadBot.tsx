@@ -31,7 +31,11 @@ export function ThreadBot({
   useEffect(() => {
     const term = document.getElementById(terminalId);
     if (!term || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setTerminalGone(!e.isIntersecting));
+    // gone = scrolled away above the screen; on a phone the terminal sits below the hero copy, and
+    // "not on screen yet" must not bring the robot over the top of the page
+    const io = new IntersectionObserver(([e]) =>
+      setTerminalGone(!e.isIntersecting && e.boundingClientRect.bottom < 0),
+    );
     io.observe(term);
     return () => io.disconnect();
   }, [terminalId]);

@@ -1940,11 +1940,58 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     rotate: 260deg;
   }
 }
-.kurs-xray-bug ellipse {
+.kurs-xray-bug .is-shell {
   fill: color-mix(in srgb, var(--k-marker) 35%, transparent);
 }
+.kurs-xray-bug.is-ladybug .is-shell {
+  fill: color-mix(in srgb, var(--k-danger) 70%, transparent);
+}
+.kurs-xray-bug.is-spider .is-shell {
+  fill: color-mix(in srgb, #a78bfa 55%, transparent);
+}
+.kurs-xray-bug.is-caterpillar .is-shell {
+  fill: color-mix(in srgb, #4ade80 55%, transparent);
+}
+.kurs-xray-bug .is-dots {
+  stroke-width: 2.6;
+}
+/* the splat stays hidden until the bug is caught */
+.kurs-xray-splat {
+  fill: color-mix(in srgb, var(--k-marker) 55%, transparent);
+  stroke: none;
+  opacity: 0;
+  transform-origin: 12px 14px;
+}
+/* caught: it stops, flattens into the page and leaves a splat that fades */
 .kurs-xray-bug[data-caught] {
-  animation: kurs-bug-squash 0.4s ease-out forwards;
+  pointer-events: none;
+  animation: kurs-bug-gone 0.2s 1.6s forwards;
+}
+.kurs-xray-bug[data-caught] .kurs-bug-shape {
+  transform-origin: 12px 14px;
+  animation: kurs-bug-squash 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+}
+.kurs-xray-bug[data-caught] .kurs-xray-splat {
+  animation: kurs-splat 1.6s ease-out forwards;
+}
+@keyframes kurs-splat {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes kurs-bug-gone {
+  to {
+    visibility: hidden;
+  }
 }
 @keyframes kurs-bug-crawl {
   from {
@@ -1955,9 +2002,12 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 @keyframes kurs-bug-squash {
+  40% {
+    transform: scale(1.7, 0.25);
+  }
   to {
-    transform: scale(1.6, 0.2);
-    opacity: 0;
+    transform: scale(1.9, 0.12);
+    opacity: 0.5;
   }
 }
 .kurs-xray-score {
@@ -1997,11 +2047,33 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   color: var(--k-marker);
   font-weight: 700;
 }
-@media (hover: hover) and (pointer: fine) {
-  .kurs-page[data-stage="still"] .kurs-xray-hint,
-  .kurs-page[data-stairs] .kurs-xray-hint {
-    display: flex;
+.kurs-page[data-stage="still"] .kurs-xray-hint,
+.kurs-page[data-stairs] .kurs-xray-hint {
+  display: flex;
+}
+/* a mouse reads the hint; a touch screen gets the switch */
+.kurs-xray-hint-touch {
+  display: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .kurs-xray-hint-fine {
+    display: none;
   }
+  .kurs-xray-hint-touch {
+    display: block;
+  }
+}
+/* x-ray switched on by touch: a finger moves the lens instead of scrolling the top of the page */
+.kurs-hero[data-xray-touch] {
+  touch-action: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-xray {
@@ -2009,7 +2081,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
   /* the bugs sit still; a caught one just disappears */
   .kurs-xray-bug,
-  .kurs-xray-bug[data-caught] {
+  .kurs-xray-bug[data-caught],
+  .kurs-xray-bug[data-caught] .kurs-bug-shape,
+  .kurs-xray-bug[data-caught] .kurs-xray-splat {
     animation: none;
   }
   .kurs-xray-bug[data-caught] {
@@ -2608,5 +2682,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
   100% {
     transform: perspective(200px) rotateY(360deg) translateY(0);
+  }
+}
+
+/* phones: the robot's bubble stays narrow, so it covers as little of the page as it can */
+@media (max-width: 640px) {
+  .kurs-bot .kurs-bot-say {
+    max-width: 62vw;
+    font-size: 0.72rem;
   }
 }

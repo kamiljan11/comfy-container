@@ -225,6 +225,7 @@ function KursPage() {
   const [printed, setPrinted] = useState(0);
   const heroTop = useRef<HTMLElement>(null);
   const [bugsCaught, setBugsCaught] = useState(0);
+  const [lensTouch, setLensTouch] = useState(false);
   const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
@@ -332,6 +333,7 @@ function KursPage() {
           lines={xray}
           enabled={!animating}
           onCatch={setBugsCaught}
+          touch={lensTouch}
           secret={scoreLine(0, BUGS.length, intro.lensGame)}
         />
         <div className="kurs-guides" aria-hidden="true">
@@ -382,12 +384,23 @@ function KursPage() {
             </p>
             {/* a label of its own, not part of the copy: a lens badge; the game's invitation is
                 hidden under the lens (HeroXray `secret`), the score shows once a bug is caught */}
-            <p className="kurs-xray-hint" aria-hidden="true">
-              <svg className="kurs-xray-hint-icon" viewBox="0 0 24 24">
+            <p className="kurs-xray-hint">
+              <svg className="kurs-xray-hint-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="10" cy="10" r="6.5" />
                 <path d="M15 15l6 6" />
               </svg>
-              <span>{intro.xrayHint}</span>
+              {/* a mouse: a hint; a touch screen: a switch for the x-ray (kurs.css shows one) */}
+              <span className="kurs-xray-hint-fine" aria-hidden="true">
+                {intro.xrayHint}
+              </span>
+              <button
+                type="button"
+                className="kurs-xray-hint-touch"
+                aria-pressed={lensTouch}
+                onClick={() => setLensTouch((on) => !on)}
+              >
+                {lensTouch ? intro.xrayTouchOff : intro.xrayTouchOn}
+              </button>
               {bugsCaught > 0 && (
                 <span
                   className="kurs-xray-score"

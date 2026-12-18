@@ -662,3 +662,63 @@ test("a fast flick down shows what is on screen at once, no blank page", async (
     )
     .toBe(true);
 });
+
+test.describe("phone", () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  test("the robot stays off the top of the page; the x-ray is a switch and a tap catches a bug", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(600);
+    // the terminal is below the copy on a phone: the robot must not cover the top meanwhile
+    await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-shown", "");
+    // the badge is a switch here
+    const sw = page.locator(".kurs-xray-hint-touch");
+    await expect(sw).toBeVisible();
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // drag the lens onto a bug and tap it
+    const bug = page.locator(".kurs-xray-bug").first();
+    await expect(async () => {
+      const b = await bug.boundingBox();
+      if (!b) throw new Error("no bug");
+      const x = b.x + b.width / 2;
+      const y = b.y + b.height / 2;
+      await page.evaluate(
+        ([x, y]) => {
+          const hero = document.querySelector(".kurs-hero")!;
+          hero.dispatchEvent(
+            new PointerEvent("pointermove", {
+              clientX: x,
+              clientY: y,
+              pointerType: "touch",
+              bubbles: true,
+            }),
+          );
+        },
+        [x, y],
+      );
+      await page.touchscreen.tap(x, y);
+      await expect(bug).toHaveAttribute("data-caught", "", { timeout: 300 });
+    }).toPass({ timeout: 8000 });
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("nothing widens the page, from top to bottom and back", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    for (const y of [0, 1500, 3000, 6000, 99999, 4000]) {
+      await page.evaluate((y) => window.scrollTo(0, y), y);
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        375,
+      );
+    }
+  });
+});

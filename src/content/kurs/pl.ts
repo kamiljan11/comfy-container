@@ -522,6 +522,10 @@ export const intro = {
   skip: "pomiń animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
   xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
+  /** on a touch screen the badge is a switch: on, a finger moves the x-ray lens */
+  xrayTouchOn:
+    "włącz rentgen i przesuń palcem po górze strony: pod spodem są polecenia, które ją zbudowały",
+  xrayTouchOff: "wyłącz rentgen",
   /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
   lensGame: {
     start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",
