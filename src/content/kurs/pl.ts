@@ -448,3 +448,36 @@ export function programTotals(ls: Level[] = levels) {
   const lessons = ls.flatMap((l) => l.lessons);
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
 }
+
+/**
+ * Hero intro: a short session that "builds" the page, then docks into the hero as a terminal that
+ * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
+ * tool calls an agent ticks through before it reports done (sets the pace, not a real count).
+ */
+export const intro = {
+  bar: "kamiljan.com · sesja",
+  welcome: "Kurs Claude · edycja 1",
+  cwd: "~/kurs-claude",
+  prompt: "zbuduj kurs Claude od zera",
+  plan: "Składam kurs: 4 agenty pracują równolegle.",
+  agents: [
+    { name: "Program", note: "18 lekcji, 3 poziomy", tools: 6 },
+    { name: "Filmiki", note: "60 krótkich", tools: 9 },
+    { name: "Zadania", note: "po każdej lekcji", tools: 5 },
+    { name: "Zapisy", note: "lista oczekujących", tools: 3 },
+  ],
+  verbs: ["Układam program", "Nagrywam filmiki", "Piszę zadania", "Sprawdzam całość"],
+  done: "Gotowe. Ten terminal zostaje na stronie.",
+  agentsDone: "agenty skończyły",
+  docking: "Zwijam sesję do strony…",
+  heroLines: [
+    { cmd: "co dostanę?", out: "18 lekcji · 60 krótkich filmików · zadanie po każdej lekcji" },
+    { cmd: "pokaż drogę od zera", out: "rysuję schody: rozmowa → aplikacje → Claude pracuje sam" },
+  ],
+  skip: "pomiń animację",
+  agentDone: "gotowe",
+  agentWaiting: "czeka",
+  toolsUnit: "narzędzi",
+  tokensUnit: "tokenów",
+  locale: "pl-PL",
+};

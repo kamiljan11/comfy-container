@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import kursCss from "../kurs.css?url";
 import {
   author,
@@ -6,6 +7,7 @@ import {
   faq,
   freeStart,
   hero,
+  intro,
   later,
   lessonAnatomy,
   levels,
@@ -18,6 +20,8 @@ import {
   subscription,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
+import { HeroTerminal } from "../components/kurs/HeroTerminal";
+import { KursIntro } from "../components/kurs/KursIntro";
 import { Stairs } from "../components/kurs/Stairs";
 import { StickyCta } from "../components/kurs/StickyCta";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
@@ -36,6 +40,34 @@ import { useLang } from "../hooks/useLang";
 
 const FORM_ID = "zapis";
 const HERO_CTA_ID = "kurs-hero-cta";
+const TERM_ID = "kurs-term";
+
+/**
+ * Hero stages. intro: the build session plays over a hidden hero (server render starts here, so
+ * there is no flash). built: the hero rises in and its terminal types, then the stairs draw.
+ * still: everything shown at once (reduced motion, a #hash link, intro skipped). Without
+ * JavaScript kurs.css shows the finished page (@media (scripting: none)).
+ */
+type Stage = "intro" | "built" | "still";
+
+/**
+ * Headline letters as spans, so the build stage can type them in (kurs.css .kurs-typed); the h1
+ * keeps its text in aria-label. `from` = index of the first letter in the whole headline.
+ */
+function Typed({ text, from }: { text: string; from: number }) {
+  return (
+    <span aria-hidden="true">
+      {[...text].map((ch, i) => (
+        <span key={i} className="kurs-ch" style={{ "--c": from + i } as CSSProperties}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Stagger index for one rising hero element. */
+const rise = (i: number) => ({ "--rise": i }) as CSSProperties;
 
 export const Route = createFileRoute("/kurs")({
   head: () => ({
@@ -65,13 +97,68 @@ function Cta({ id }: { id?: string }) {
   );
 }
 
+const SKIP_KEYS = new Set([
+  "Escape",
+  " ",
+  "Enter",
+  "Tab",
+  "PageDown",
+  "PageUp",
+  "ArrowDown",
+  "ArrowUp",
+  "End",
+  "Home",
+]);
+
 function KursPage() {
   const totals = programTotals();
   const [lang] = useLang("pl");
+  const [stage, setStage] = useState<Stage>("intro");
+  const [stairs, setStairs] = useState(false);
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || window.location.hash) setStage("still");
+  }, []);
+  const built = useCallback(() => setStage("built"), []);
+  const still = useCallback(() => setStage("still"), []);
+  const drawStairs = useCallback(() => setStairs(true), []);
+  // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
+  // scrolling/focus key shows the finished page at once.
+  const animating = stage === "intro" || (stage === "built" && !stairs);
+  useEffect(() => {
+    if (!animating) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (SKIP_KEYS.has(e.key)) still();
+    };
+    const opts = { passive: true } as const;
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", still, opts);
+    window.addEventListener("wheel", still, opts);
+    window.addEventListener("touchmove", still, opts);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", still);
+      window.removeEventListener("wheel", still);
+      window.removeEventListener("touchmove", still);
+    };
+  }, [animating, still]);
   return (
-    <main className="kurs-page" lang="pl">
+    <main
+      className="kurs-page"
+      lang="pl"
+      data-stage={stage}
+      data-stairs={stage === "still" || stairs ? "" : undefined}
+    >
+      {stage === "intro" && <KursIntro targetId={TERM_ID} onDone={built} onSkip={still} />}
       {/* 1. promise */}
       <section className="kurs-hero">
+        <div className="kurs-guides" aria-hidden="true">
+          <span className="is-h" style={{ top: "22%" }} />
+          <span className="is-h" style={{ top: "78%" }} />
+          <span className="is-v" style={{ left: "8%" }} />
+          <span className="is-v" style={{ left: "52%" }} />
+          <span className="is-v" style={{ left: "92%" }} />
+        </div>
         <div className="kurs-wrap kurs-hero-grid">
           <div className="kurs-hero-copy">
             {lang === "en" && (
@@ -81,29 +168,42 @@ function KursPage() {
                 <span>{polishOnly.en.text}</span>
               </div>
             )}
-            <h1 className="kurs-h1">
-              {hero.title}{" "}
+            <h1 className="kurs-h1 kurs-typed" aria-label={`${hero.title} ${hero.titleMarked}`}>
+              <Typed text={`${hero.title} `} from={0} />
               <span className="kurs-mark">
-                {hero.titleMarked}
+                <Typed text={hero.titleMarked} from={hero.title.length + 1} />
                 <MarkerUnderline />
               </span>
             </h1>
-            <p className="kurs-lead">{hero.lead}</p>
-            <ul className="kurs-facts" aria-label="Kurs w liczbach">
+            <p className="kurs-lead kurs-rise" style={rise(1)}>
+              {hero.lead}
+            </p>
+            <ul className="kurs-facts kurs-rise" style={rise(2)} aria-label="Kurs w liczbach">
               {hero.facts.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <div className="kurs-hero-actions">
+            <div className="kurs-hero-actions kurs-rise" style={rise(3)}>
               <Cta id={HERO_CTA_ID} />
               <a className="kurs-link" href="#program">
                 {hero.secondary}
               </a>
               <ArrowDoodle className="kurs-hero-arrow" />
             </div>
-            <p className="kurs-status">{hero.status}</p>
+            <p className="kurs-status kurs-rise" style={rise(4)}>
+              {hero.status}
+            </p>
           </div>
-          <Stairs levels={levels} later={later} />
+          <div className="kurs-hero-side">
+            <HeroTerminal
+              id={TERM_ID}
+              title={intro.bar}
+              lines={intro.heroLines}
+              running={stage === "built"}
+              onFinished={drawStairs}
+            />
+            <Stairs levels={levels} later={later} />
+          </div>
         </div>
       </section>
 

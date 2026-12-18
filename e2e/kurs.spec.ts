@@ -73,3 +73,88 @@ test("/kurs is light but keeps the dark header, also after a client-side move", 
   await expect(page.locator(".kurs-page")).toBeVisible();
   expect(await navBg()).toBe(dark);
 });
+
+test("the hero intro builds the course, docks into the hero terminal and then draws the stairs", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  const intro = page.locator(".kurs-intro");
+  await expect(intro).toContainText("zbuduj kurs Claude od zera");
+  await expect(intro).toContainText("4 agenty skończyły");
+  await expect(intro).toHaveCount(0, { timeout: 8000 });
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built");
+  const term = page.locator("#kurs-term");
+  await expect(term).toContainText("pokaż drogę od zera", { timeout: 8000 });
+  await expect(term).toContainText("Claude pracuje sam");
+  await expect(main).toHaveAttribute("data-stairs", "");
+  await expect(page.locator(".kurs-step").last()).toHaveCSS("opacity", "1", { timeout: 6000 });
+});
+
+test("Esc skips the intro and shows the whole hero at once", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "still");
+  await expect(main).toHaveAttribute("data-stairs", "");
+  await expect(page.locator("#kurs-term")).toContainText("co dostanę?");
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
+});
+
+test("with reduced motion, or from a link to a section, there is no intro", async ({ browser }) => {
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await reduced.newPage();
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await reduced.close();
+
+  const plain = await browser.newContext();
+  const linked = await plain.newPage();
+  await linked.goto("/kurs?lang=pl#zapis");
+  await expect(linked.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(linked.locator(".kurs-intro")).toHaveCount(0);
+  await plain.close();
+});
+
+test("the page building after the intro can be skipped too", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await page.keyboard.press("Space");
+  await expect(main).toHaveAttribute("data-stage", "still");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("when the JavaScript never runs, the intro gives way to the page by itself", async ({
+  page,
+}) => {
+  await page.route(/\.(js|mjs)(\?|$)/, (route) => route.abort());
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1", { timeout: 10_000 });
+  await expect(page.locator(".kurs-intro")).toBeHidden();
+  // the stairs stand drawn, not paused at their first frame
+  await expect(page.locator(".kurs-step").first()).toHaveCSS("opacity", "1");
+});
+
+test("a click skips the page building too", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await page.mouse.click(5, 400);
+  await expect(main).toHaveAttribute("data-stage", "still");
+});
+
+test("on a phone the intro fades in place and the page is built", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await expect(page.locator("h1.kurs-h1")).toBeInViewport();
+  await ctx.close();
+});
