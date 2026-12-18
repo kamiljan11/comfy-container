@@ -578,7 +578,11 @@ export const en: Content = {
         },
         {
           label: "What the first day taught:",
-          body: "19 lessons from the first day and 10 more from the three weeks after it, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. One message from the coordinator started a test run in the background while I was playing a game. A long render failed five times in one night, each time in a different check, and only one of them had been run beforehand. A render filled the shared disk from 40 to 22 GB free in an hour while nobody watched it.",
+          body: "19 lessons from the first day, 10 from the three weeks after it and 15 from one night of rendering a film on 15 December, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. One message from the coordinator started a test run in the background while I was playing a game. A long render failed five times in one night, each time in a different check, and only one of them had been run beforehand. A render filled the shared disk from 40 to 22 GB free in an hour while nobody watched it.",
+        },
+        {
+          label: "Changing the method instead of trying again:",
+          body: "when the same stage fails a second time, the coordinator stops the retries and asks why this kind of failure reaches the expensive stage at all. First a cheaper check placed before it, then a test of the measuring instrument itself on known-good examples, then a comparison of the setup with the tool's own docs. That night the film's audio was checked only after 30 minutes of rendering on the graphics card; now the same checks run in 6 minutes on the processor before the render starts. Each such fix goes into the lessons in the same turn and becomes an automatic check at the first safe moment. A lesson that never caught anything is dropped.",
         },
         {
           label: "What it is not:",
@@ -587,7 +591,7 @@ export const en: Content = {
       ],
       link: {
         href: REPO_URL + "/tree/main/pg/orchestrator",
-        text: "Read the protocol and the 29 lessons →",
+        text: "Read the protocol and the 44 lessons →",
       },
     },
 

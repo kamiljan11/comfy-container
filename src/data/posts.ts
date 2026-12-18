@@ -65,6 +65,15 @@ const HALUCYNACJE_NSA =
 const DANE_KLIENTA =
   "https://torzeszow.pl/news/wklejasz-do-czatu-ai-maila-od-klienta-najpierw-usun-z-niego-nazwisko-adres-i-numery";
 
+const KSEF_NAJMNIEJSZE_FIRMY =
+  "https://torzeszow.pl/news/od-1-stycznia-ksef-takze-dla-najmniejszych-firm-kary-odroczone-ale-obowiazek-zostaje";
+const APLIKACJE_ROZBIERAJACE =
+  "https://torzeszow.pl/news/aplikacje-ai-rozbierajace-ludzi-ze-zdjec-zakazane-od-2-grudnia-gdzie-zglosic-przerobke";
+const KSEF_BEZ_PRZEPISYWANIA =
+  "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy";
+const DEEPFAKE_OCHRONA =
+  "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai";
+
 const MONITOR = {
   t: "img",
   src: "/blog/claude-autoshutdown/monitor.webp",
@@ -73,6 +82,776 @@ const MONITOR = {
 } as const;
 
 export const POSTS: Post[] = [
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-13 (published blocks read from the live page on 2026-12-17, because
+    // the panel's read-only client returns HTTP 500 since 2026-12-10; not the draft)
+    slug: "deepfake-jak-sie-chronic",
+    date: "2026-12-13",
+    external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/deepfake-jak-sie-chronic/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu, z napisem: Fałszywy policjant na wideo. Jak chronić się przed AI?",
+        en: "A man looks at his phone in disbelief, with the Polish title: a fake police officer on video. How to protect yourself from AI?",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Deepfake'i z ministrami i fałszywy policjant na wideo. Jak chronić się przed atakami AI. Mój tekst na toRzeszów.pl",
+        description:
+          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” wygenerowany przez AI namówił kobietę do wpłaty 50 tys. zł. Napisałem dla toRzeszów.pl, jak się chronić: trzy poziomy ochrony.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sztuczna inteligencja pomaga oszustom i szpiegom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "20 listopada 2026 r., po ostrzeżeniach na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako **deepfake'i**. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie. Według policji nagranie było deepfakiem. Pieniądze udało się zablokować.",
+          },
+          {
+            t: "p",
+            text: "Rządowe sprawozdanie o cyberbezpieczeństwie za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**. Według Microsoftu w wiadomość phishingową przygotowaną automatycznie przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Zastrzeż PESEL** w aplikacji mObywatel. Zastrzeżenie działa od razu i jest bezpłatne.",
+              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska.",
+              "**Rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
+              "**Włącz weryfikację dwuetapową**, zacznij od poczty i mediów społecznościowych, a zdjęcia i dokumenty chroń kopią zapasową według zasady 3:2:1.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście są trzy poziomy ochrony: dziesięć minut z telefonem, pół godziny przy komputerze i kroki, przy których przyda się ktoś, kto zna się na komputerach. Na początek: jeszcze dziś zastrzeż PESEL i włącz weryfikację dwuetapową na poczcie, to razem kwadrans.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "Deepfakes of ministers and a fake police officer on video. How to protect yourself from AI attacks. My article on toRzeszów.pl",
+        description:
+          "After an alert in Podkarpacie, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on how AI helps scammers and spies and what each of us can do about it. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: 'AI did not invent new scams. It makes old ones look and sound far more convincing. A Polish government report calls it a "force multiplier" for attackers, and a 58-year-old woman paid **50,000 PLN** after a video call with a man in a police uniform that the police say was a deepfake. The money was blocked in time.',
+          },
+          {
+            t: "p",
+            text: "The article gives three levels of protection: ten minutes with your phone (restrict your PESEL number in mObywatel, forward suspicious texts to 8080, hang up and call back), half an hour at the computer (two-step verification, a leak check, a different password for every service) and steps to do with someone who knows computers (3:2:1 backups, new router passwords).",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "ile-naprawde-kosztuje-ai-w-firmie",
+    date: "2026-12-13",
+    cover: {
+      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+      width: 1080,
+      height: 1350,
+      alt: {
+        pl: "Grafika: 20 dolarów z cennika to cena na próbę, ile naprawdę kosztuje AI w firmie",
+        en: "Graphic: 20 dollars from the price list is a trial price, what AI really costs a company",
+      },
+    },
+    body: {
+      pl: {
+        title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+        description:
+          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem, ile AI naprawdę kosztuje małą firmę w pierwszym miesiącu: limity, dane, opis procesów, błędy, pomiar czasu i wdrożenie, ze źródłami.",
+        lead: "Większość ludzi powie, że AI kosztuje 20 dolarów miesięcznie. Policzyłem rachunek małej firmy, która pisze oferty z AI: w pierwszym miesiącu wychodzi 1500 zł. Niżej 6 kosztów spoza cennika, każdy ze źródłem i z tym, czego nie zmieściłem w filmie. Sam płacę za AI 15 razy więcej niż 20 dolarów, a abonament i tak jest najmniej ważną liczbą na moim rachunku. [Obejrzyj film na YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "Przykład w filmie jest prosty: mała firma pisze oferty dla klientów. Szuka cen, przepisuje opisy, poprawia szczegóły. Zespół spędza na tym 50 godzin miesięcznie. Właściciel słyszy, że AI napisze ofertę w minutę, i kupuje abonament. Sprawdźmy, ile go to naprawdę kosztuje.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "abonament",
+            text: "Abonament i limity: 20 dolarów to cena na próbę",
+          },
+          {
+            t: "p",
+            text: "Do nauki AI wystarczy darmowa wersja. Przestaje wystarczać w trzech sytuacjach: kiedy wklejasz dane klientów, kiedy limit kończy się w środku pracy i kiedy z AI korzysta cały zespół, każdy po swojemu. Mała firma, która pisze oferty, zwykle jest we wszystkich trzech naraz.",
+          },
+          {
+            t: "p",
+            text: "Z mojego doświadczenia sensownie zaczyna się od planu za 100 dolarów. I na nim limit odnawia się co 5 godzin, więc potrafi przerwać pracę w połowie. Sam mam dwa konta, jedno za 200 i drugie za 100 dolarów, i też dobijam do limitów. Do tego mam osobne konta dla każdego klienta.",
+          },
+          {
+            t: "p",
+            text: "Jak to wygląda dziś w [cenniku Claude](https://claude.com/pricing): plan Pro kosztuje 20 dolarów przy płatności co miesiąc i 17 dolarów miesięcznie przy płatności z góry za rok. Plan Max za 100 dolarów daje 5 razy więcej użycia niż Pro, liczone w oknie 5 godzin i w oknie tygodniowym. Cenniki zmieniają się często, więc przed zakupem sprawdź je sam.",
+          },
+          {
+            t: "p",
+            text: "Jest też haczyk, którego w cenniku nie widać: za tę samą cenę możesz z dnia na dzień dostać mniej AI. Anthropic [ogłosił 28 lipca 2025](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) drugi limit, tygodniowy, obok tego, który odnawia się co 5 godzin. Nowy limit wszedł w życie pod koniec sierpnia, a firma szacowała, że dotknie mniej niż 5 % subskrybentów. Cena została ta sama, a dla tych, którzy pracują z AI cały dzień, pracy mieściło się w niej zauważalnie mniej.",
+          },
+          {
+            t: "p",
+            text: "Kiedy limit się kończy, zostają dwa wyjścia i oba kosztują. Możesz płacić za każde użycie osobno przez API, co przy intensywnej pracy wychodzi drożej niż abonament. Albo zmieniasz narzędzie. Tylko że im dłużej pracujesz na jednym, tym trudniej się przesiąść, a przesiadka to godziny, za które ktoś płaci.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** nie opieraj całej firmy na jednym narzędziu. Trzymaj instrukcje, opisy procesów i polecenia w zwykłych plikach tekstowych, a nie tylko w ustawieniach jednej aplikacji. Wtedy przesiadka kosztuje mniej godzin, bo opis firmy przenosisz razem z sobą.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Grafika: 20 dolarów z cennika to cena na próbę, darmowa wersja, plan za 100 dolarów i godziny ludzi",
+            caption: "Abonament to najmniej ważna liczba na rachunku.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "dane",
+            text: "Dane: prywatne konta wynoszą wiedzę z firmy",
+          },
+          {
+            t: "p",
+            text: "Przy wyborze planu jest rzecz ważniejsza od limitów: dane. Inżynierowie Samsunga wkleili do czatu AI tajny kod firmy. Kod trafił na serwery innej firmy i nikt w Samsungu nie miał już nad nim kontroli. [Samsung ograniczył potem ChatGPT i podobne narzędzia](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) na firmowych telefonach, tabletach i komputerach. Było to w maju 2023.",
+          },
+          {
+            t: "p",
+            text: "Mała firma ma ten sam problem w mniejszej skali. W ofertach są ceny, rabaty i nazwiska klientów. Jeśli pracownicy piszą oferty na prywatnych kontach, ich rozmowy mogą służyć do uczenia AI.",
+          },
+          {
+            t: "p",
+            text: "Co dokładnie mówią zasady? Anthropic [zmienił warunki dla kont prywatnych](https://www.anthropic.com/news/updates-to-our-consumer-terms): rozmowy z planów Free, Pro i Max trafiają do uczenia modeli, jeśli użytkownik ma włączone to ustawienie. Wybór robi każdy sam w ustawieniach prywatności i może go zmienić w każdej chwili. Zmiana nie dotyczy planów firmowych Team i Enterprise ani API, bo te działają na warunkach komercyjnych.",
+          },
+          {
+            t: "p",
+            text: "W planie firmowym nikogo nie trzeba pilnować, bo tam [domyślnie nie ma uczenia modeli na treściach firmy](https://claude.com/pricing). Na prywatnych kontach musiałby o tym pamiętać każdy pracownik z osobna.",
+          },
+          {
+            t: "p",
+            text: "Prywatne konta mają jeszcze jedną wadę. Kiedy pracownik odchodzi, jego rozmowy z AI na prywatnym koncie odchodzą razem z nim, a w nich wiedza o firmie, której często nikt inny nie zapisał.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** zanim wybierzesz plan, sprawdź trzy rzeczy. Na jakich kontach pracuje dziś zespół. Czy na tych kontach jest włączone uczenie modeli. Czy po odejściu pracownika jego rozmowy zostają w firmie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Grafika: prywatne konto AI wynosi wiedzę firmy, Samsung, konta prywatne, plan firmowy i odejście pracownika",
+            caption: "Sprawdź dziś ustawienia swojego konta.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "opis-firmy",
+            text: "Opis firmy: pierwszy koszt, którego nie ma na fakturze",
+          },
+          {
+            t: "p",
+            text: "Abonament kupiony, teraz zaczynają się koszty, których na fakturze nie ma. Zanim AI napisze pierwszą dobrą ofertę, ktoś musi mu opisać firmę. To trudniejsze, niż brzmi.",
+          },
+          {
+            t: "p",
+            text: "Wdrożenia robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
+          },
+          {
+            t: "p",
+            text: "Jedna wersja to jeszcze nie wszystko. Ludzie opisują idealny dzień, spokojny poniedziałek rano. A potem ktoś jest chory, brakuje towaru, klient dzwoni w połowie zamówienia. Tego AI nie zgadnie, bo bez danych zakłada najbardziej prawdopodobny scenariusz.",
+          },
+          {
+            t: "p",
+            text: "Mam to na własnej skórze. Aplikację dla warsztatów samochodowych budowałem z założeniem, że nad jednym samochodem pracuje jeden mechanik. W warsztacie okazało się, że czasem pracuje dwóch. Miałem wszystko pięknie zanotowane, a i tak musiałem przebudować część logiki. Człowiek nauczyłby się tego w biegu. AI zna tylko to, co dostanie na piśmie, więc wyjątki też trzeba dopisać.",
+          },
+          {
+            t: "p",
+            text: "Wszystkiego nie da się wypytać za pierwszym razem, dlatego Arek jedzie do firmy czasem kilka razy. Na jeden prosty proces przyjmuję na start 10 godzin, razem z nauką samego narzędzia. To absolutna dolna granica. Płaci się raz, ale w żadnym budżecie jej realnie nie ma.",
+          },
+          {
+            t: "p",
+            text: "Jeśli zaczynasz sam, wyjątki łatwiej wyciągnąć pytaniami o to, co poszło nie tak, niż o to, jak powinno być:",
+          },
+          {
+            t: "list",
+            items: [
+              "Co w tym procesie zepsuło się ostatnio i kto to naprawił?",
+              "Co robisz, kiedy brakuje towaru albo danych od klienta?",
+              "Kto Cię zastępuje, kiedy chorujesz, i skąd wie, co robić?",
+              "Co klient najczęściej zmienia w połowie zamówienia?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Grafika: 4 osoby opisały 4 wersje procesu, idealny poniedziałek, wyjątki i AI bez danych",
+            caption: "Ktoś z zewnątrz ustala jedną wersję, potem opisuje ją dla AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "bledy",
+            text: "Błędy: kto płaci, gdy AI pomyli cenę",
+          },
+          {
+            t: "p",
+            text: "Firma opisana, AI pisze oferty. Wtedy pojawia się następny koszt: błędy. AI potrafi wpisać do oferty złą cenę i zrobić to bardzo pewnym tonem. Fachowo nazywa się to halucynacją: AI składa odpowiedź, która brzmi wiarygodnie, ale nie sprawdza, czy jest prawdziwa.",
+          },
+          {
+            t: "p",
+            text: "Kto odpowiada za taki błąd? Firma, która z AI korzysta. Przekonała się o tym Air Canada. Jej chatbot obiecał klientowi zwrot części pieniędzy za bilet, choć takiej zasady nie było. Linia tłumaczyła się, że za słowa chatbota nie odpowiada. [Trybunał w Kolumbii Brytyjskiej](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) uznał inaczej i w lutym 2024 kazał jej zapłacić nieco ponad 650 dolarów kanadyjskich odszkodowania. Kwota mała, zasada jasna.",
+          },
+          {
+            t: "p",
+            text: "Cena, którą wpisało AI, wiąże firmę. Dlatego każdą ofertę ktoś musi przeczytać, zanim trafi do klienta. Najbezpieczniej, gdy AI w ogóle nie wymyśla cen, tylko bierze je z cennika, który ktoś utrzymuje, a człowiek przed wysłaniem sprawdza zgodność.",
+          },
+          {
+            t: "p",
+            text: "Są też błędy, których czytanie nie wyłapie, bo wychodzą dopiero po miesiącach. Na początku pracy z AI miałem w systemie mechanizm, który po jakimś czasie sam usuwał dane. Nie wiedziałem o nim. Wynikał z chęci trzymania się zasad RODO, bardzo sumiennie, powiedziałbym, że nadgorliwie. Aplikacja działała pół roku, wszyscy byli zadowoleni, aż pewnego dnia zniknęła nam połowa bazy klientów.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** takich miejsc szukaj od pierwszego dnia. Każdy mechanizm, który sam coś usuwa, nadpisuje albo wysyła, sprawdź na kopii danych, zanim puścisz go na prawdziwe. Zapytaj AI wprost, co w systemie dzieje się samo, bez kliknięcia człowieka, a każdą odpowiedź sprawdź w kodzie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Grafika: za błąd AI płaci firma, nie chatbot, sprawa Air Canada i usunięta połowa bazy klientów",
+            caption: "Cena, którą wpisało AI, wiąże firmę.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "czas",
+            text: "Czas: zmierz, zanim uwierzysz",
+          },
+          {
+            t: "p",
+            text: "Czytanie ofert i szukanie takich miejsc zajmuje czas. Ile? W [ankiecie Pax8](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % decydentów z małych i średnich firm przyznało, że osobiście spędza 3 godziny tygodniowo lub więcej na sprawdzaniu, poprawianiu i weryfikowaniu pracy AI. Ankieta objęła 1150 osób z firm zatrudniających od 5 do 499 osób w USA, Wielkiej Brytanii, Niemczech i Szwecji.",
+          },
+          {
+            t: "p",
+            text: "Dla przykładowej firmy liczę ostrożniej: polecenia, czytanie ofert i poprawki to 10 godzin miesięcznie. U mnie tego czasu nie ubywa, choć pracuję z AI od rana do wieczora. Mam własny system, w którym jedno AI pilnuje pracy pozostałych, i bywa, że rano robota z nocy jest zrobiona. Ale przy trudniejszych rzeczach i tak siedzę i patrzę, czy całość idzie w dobrym kierunku.",
+          },
+          {
+            t: "p",
+            text: "Skąd więc filmy, w których AI robi aplikację w 5 minut? Zwykle mówią prawdę, tylko że powstaje prototyp: ładne ekrany, które działają, dopóki wszystko idzie zgodnie z planem. Aplikacje, które buduję, zajmują od 3 do 6 miesięcy. Tę dla warsztatów budowałem około 6 miesięcy: około 70 ekranów, płatności, osobne konta dla właściciela i pracowników, około 250 do 400 godzin pracy z narzędziem.",
+          },
+          {
+            t: "p",
+            text: "Właściciel godzi się na te koszty, bo liczy, że AI odda mu więcej czasu, niż zabierze. Tylko skąd będzie wiedział? [Badanie METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sprawdziło 16 doświadczonych programistów na ich własnych projektach. Przed startem spodziewali się, że AI przyspieszy ich o 24 %. Zmierzony czas pokazał, że z AI zadania trwały o 19 % dłużej. Po wszystkim i tak oceniali, że AI przyspieszyło ich o 20 %. W filmie mówię o 20 % dłużej, liczba z badania to 19 %.",
+          },
+          {
+            t: "p",
+            text: "Narzędzia mieli starsze niż dzisiejsze, a [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sam zaznacza, że te wyniki są już nieaktualne. Wniosek zostaje: AI daje złudzenie szybkości. Skoro mylą się zawodowcy, pomyli się też właściciel firmy.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** przez miesiąc zapisuj, ile trwa jedna oferta z AI i ile bez niego. Wystarczy arkusz z czterema kolumnami: data, zadanie, z AI czy bez, minuty. Po miesiącu masz liczbę zamiast poczucia.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Grafika: programiści byli pewni, że AI ich przyspiesza, zmierzony czas pokazał, że pracowali wolniej",
+            caption: "Badanie METR: poczucie kontra pomiar.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "wdrozenie",
+            text: "Wdrożenie kończy się miesiąc później",
+          },
+          {
+            t: "p",
+            text: "Właściciel sprawdza jeszcze drugą rzecz: czy ludzie w ogóle z AI korzystają. Nieużywane narzędzie nie oddaje ani godziny. Nie ma nic droższego niż narobić się przy wdrożeniu i pozwolić ludziom wrócić do starych nawyków.",
+          },
+          {
+            t: "p",
+            text: "Z Arkiem mamy zasadę: wdrożenie kończy się wtedy, kiedy ludzie używają narzędzia przynajmniej miesiąc później, bez przypomnienia. Do tego czasu stara metoda działa równolegle, żeby firma nie stanęła, kiedy coś się wysypie. W tym samym rozwiązaniu jest panel, w którym widać, czy ludzie naprawdę z niego korzystają, i gdzie są wąskie gardła.",
+          },
+          {
+            t: "p",
+            text: "Taki panel nie musi być skomplikowany. Wystarczy, że pokazuje, kto i kiedy ostatnio użył narzędzia i ile zadań przez nie przeszło w tygodniu. Osoba, która dawno go nie używała, to sygnał do rozmowy, a nie do upomnienia: zwykle coś w narzędziu nie pasuje do jej prawdziwej pracy.",
+          },
+          {
+            t: "h2",
+            id: "rachunek",
+            text: "Rachunek: 1500 zł w pierwszym miesiącu",
+          },
+          {
+            t: "p",
+            text: "Mamy wszystkie liczby. W pierwszym miesiącu AI kosztuje przykładową firmę 1500 zł, a nie 20 dolarów. Składa się na to abonament za zespół, około 500 zł, i 20 godzin ludzi po 50 zł: 10 na start i 10 na polecenia, czytanie i poprawki. 50 zł to ostrożna, przykładowa stawka. Ktoś, kto zawodowo prowadzi AI w firmach, bierze kilka razy więcej, więc w wielu firmach ten koszt będzie wyższy.",
+          },
+          {
+            t: "p",
+            text: "Po drugiej stronie stoi odzyskany czas. Jeśli AI przejmie połowę pisania ofert, czyli 25 z 50 godzin miesięcznie, pierwszy miesiąc zwykle kończy się lekkim minusem. Od drugiego godziny na start odpadają i rachunek wychodzi na plus. Na początku wszystko spowalnia, bo każdy się uczy i przestawia.",
+          },
+          {
+            t: "p",
+            text: "Cały ten plus stoi na założeniu, że AI przejmie połowę pracy. To nie jest pewne. W [ankiecie oddziału Fed w St. Louis](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) użytkownicy generatywnego AI oszczędzali średnio 5,4 % czasu pracy, czyli przy 40 godzinach tygodniowo około 2,2 godziny tygodniowo, mniej więcej 9 godzin miesięcznie. Przy takim wyniku przykładowa firma dopłacałaby do AI co miesiąc.",
+          },
+          {
+            t: "p",
+            text: "Średnia nic Ci nie powie o Twojej firmie. Wybierz jeden proces, który zabiera najwięcej czasu, i zacznij od niego. Dopiero na jednym widać, czy AI coś daje. Wpisz abonament, godziny ludzi i to, ile czasu AI ma oddać. Jeśli wyjdzie, że u Ciebie się nie zwraca, to też dobra wiadomość, bo wiesz to, zanim wydasz pieniądze.",
+          },
+          {
+            t: "list",
+            items: [
+              "Abonament: 20 dolarów to cena na próbę, sensowny start to plan za 100 dolarów, a limity potrafią się zmienić bez zmiany ceny.",
+              "Dane: plan firmowy domyślnie nie uczy AI na danych firmy, prywatne konta trzeba pilnować.",
+              "Opis firmy: co najmniej 10 godzin na jeden prosty proces, razem z wyjątkami.",
+              "Błędy: cena wpisana przez AI wiąże firmę, każdą ofertę ktoś czyta.",
+              "Czas: mierz przez miesiąc, z AI i bez, zamiast ufać poczuciu.",
+              "Wdrożenie: kończy się, gdy ludzie używają narzędzia miesiąc później bez przypomnienia.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Cały rachunek, krok po kroku, pokazuję w filmie: [obejrzyj na YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Który z tych kosztów był dla Ciebie największym zaskoczeniem?",
+          },
+        ],
+      },
+      en: {
+        title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+        description:
+          "A 20 dollar subscription is the smallest part of the bill. I worked out what AI really costs a small company in its first month: limits, data, describing processes, errors, measuring time and rollout, with sources.",
+        lead: "Most people will say AI costs 20 dollars a month. I worked out the bill of a small company that writes quotes with AI: the first month comes to 1500 PLN. Below: 6 costs missing from the price list, each with a source and what did not fit in the film. I pay 15 times more than 20 dollars for AI, and the subscription is still the least important number on my bill. [Watch the film on YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "The example in the film is simple: a small company writes quotes for its clients. It looks up prices, rewrites descriptions, fixes details. The team spends 50 hours a month on it. The owner hears that AI writes a quote in a minute and buys a subscription. Let us check what it really costs.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "subscription",
+            text: "Subscription and limits: 20 dollars is a trial price",
+          },
+          {
+            t: "p",
+            text: "The free version is enough to learn AI. It stops being enough in three situations: when you paste client data, when the limit runs out in the middle of work, and when the whole team uses AI, each in their own way. A small company that writes quotes is usually in all three at once.",
+          },
+          {
+            t: "p",
+            text: "In my experience a sensible start is the 100 dollar plan. Even there the limit resets every 5 hours, so it can stop you halfway through a task. I have two accounts myself, one for 200 and one for 100 dollars, and I still hit the limits. I also keep separate accounts for each client.",
+          },
+          {
+            t: "p",
+            text: "What the [Claude price list](https://claude.com/pricing) says today: Pro costs 20 dollars billed monthly or 17 dollars a month billed yearly. Max at 100 dollars gives 5 times the usage of Pro, counted in a 5 hour window and a weekly window. Prices change often, so check them yourself before you buy.",
+          },
+          {
+            t: "p",
+            text: "There is a catch the price list does not show: for the same price you can get less AI overnight. On 28 July 2025 Anthropic [announced a second, weekly limit](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) next to the one that resets every 5 hours. It took effect at the end of August, and the company estimated it would affect fewer than 5 % of subscribers. The price stayed the same; for people who work with AI all day, noticeably less work fit into it.",
+          },
+          {
+            t: "p",
+            text: "When the limit runs out, you have two ways out and both cost money. You can pay for every use separately through the API, which for heavy work costs more than the subscription. Or you switch tools. But the longer you work on one, the harder it is to move, and moving takes hours someone pays for.",
+          },
+          {
+            t: "p",
+            text: "**Note:** do not build the whole company on one tool. Keep instructions, process descriptions and prompts in plain text files, not only in the settings of one app. Then switching costs fewer hours, because you take the description of your company with you.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Graphic: 20 dollars from the price list is a trial price, the free version, the 100 dollar plan and people's hours",
+            caption: "The subscription is the least important number on the bill.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "data",
+            text: "Data: private accounts carry company knowledge out the door",
+          },
+          {
+            t: "p",
+            text: "When you choose a plan, one thing matters more than limits: data. Samsung engineers pasted secret company code into an AI chat. The code ended up on another company's servers and nobody at Samsung controlled it any more. [Samsung then restricted ChatGPT and similar tools](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) on company phones, tablets and computers. That was in May 2023.",
+          },
+          {
+            t: "p",
+            text: "A small company has the same problem on a smaller scale. Quotes contain prices, discounts and client names. If employees write quotes on private accounts, their chats may be used to train AI.",
+          },
+          {
+            t: "p",
+            text: "What do the rules say? Anthropic [changed its consumer terms](https://www.anthropic.com/news/updates-to-our-consumer-terms): chats from Free, Pro and Max plans are used to train models when the user has that setting on. Each person chooses in the privacy settings and can change it at any time. The change does not apply to the Team and Enterprise plans or the API, which run under commercial terms.",
+          },
+          {
+            t: "p",
+            text: "On a business plan nobody has to be policed, because there is [no model training on company content by default](https://claude.com/pricing). On private accounts every employee would have to remember it on their own.",
+          },
+          {
+            t: "p",
+            text: "Private accounts have one more flaw. When an employee leaves, their AI chats on a private account leave with them, and with them knowledge about the company that often nobody else wrote down.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** before you choose a plan, check three things. Which accounts the team uses today. Whether model training is on for those accounts. Whether an employee's chats stay in the company after they leave.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Graphic: a private AI account carries company knowledge out, Samsung, private accounts, business plan and an employee leaving",
+            caption: "Check your account settings today.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "describing-the-company",
+            text: "Describing the company: the first cost that is not on the invoice",
+          },
+          {
+            t: "p",
+            text: "The subscription is bought; now the costs that are not on the invoice begin. Before AI writes its first good quote, someone has to describe the company to it. That is harder than it sounds.",
+          },
+          {
+            t: "p",
+            text: "I do rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
+          },
+          {
+            t: "p",
+            text: "One version is not everything. People describe an ideal day, a quiet Monday morning. Then someone is ill, stock is missing, a client calls in the middle of an order. AI will not guess that, because without data it assumes the most likely scenario.",
+          },
+          {
+            t: "p",
+            text: "I learned this first hand. I built my app for car workshops on the assumption that one mechanic works on one car. In the workshop it turned out that sometimes two do. I had everything neatly written down and still had to rebuild part of the logic. A person would learn this on the fly. AI knows only what it gets in writing, so the exceptions have to be written down too.",
+          },
+          {
+            t: "p",
+            text: "You cannot ask about everything the first time, which is why Arek sometimes visits a company several times. For one simple process I assume 10 hours to start, including learning the tool. That is the absolute minimum. You pay it once, but it is in nobody's budget.",
+          },
+          {
+            t: "p",
+            text: "If you start on your own, exceptions come out more easily when you ask what went wrong rather than how it should work:",
+          },
+          {
+            t: "list",
+            items: [
+              "What broke in this process recently, and who fixed it?",
+              "What do you do when stock or client data is missing?",
+              "Who covers for you when you are ill, and how do they know what to do?",
+              "What do clients most often change halfway through an order?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Graphic: 4 people described 4 versions of one process, the ideal Monday, exceptions and AI without data",
+            caption: "Someone from outside agrees on one version, then describes it for AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "errors",
+            text: "Errors: who pays when AI gets a price wrong",
+          },
+          {
+            t: "p",
+            text: "The company is described and AI writes quotes. Then the next cost appears: errors. AI can put a wrong price in a quote and do it in a very confident tone. The technical term is hallucination: AI puts together an answer that sounds credible but does not check whether it is true.",
+          },
+          {
+            t: "p",
+            text: "Who is liable for such an error? The company that uses AI. Air Canada found that out. Its chatbot promised a customer a partial refund on a ticket, although no such rule existed. The airline argued it was not responsible for what the chatbot said. [A British Columbia tribunal](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) disagreed and in February 2024 ordered it to pay just over 650 Canadian dollars in damages. A small sum, a clear rule.",
+          },
+          {
+            t: "p",
+            text: "A price written by AI binds the company. So someone has to read every quote before it reaches the client. It is safest when AI does not invent prices at all but takes them from a price list someone maintains, and a person checks they match before sending.",
+          },
+          {
+            t: "p",
+            text: "There are also errors reading will not catch, because they show up only months later. Early in my work with AI I had a mechanism in a system that deleted data on its own after a while. I did not know about it. It came from wanting to follow GDPR, very conscientiously, I would say overzealously. The app ran for half a year, everyone was happy, until one day half of our client base was gone.",
+          },
+          {
+            t: "p",
+            text: "**Note:** look for such places from day one. Any mechanism that deletes, overwrites or sends something on its own, test on a copy of the data before you let it touch the real thing. Ask AI directly what happens in the system without a human click, and check every answer in the code.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Graphic: the company pays for an AI error, not the chatbot, the Air Canada case and half a client base deleted",
+            caption: "A price written by AI binds the company.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "time",
+            text: "Time: measure before you believe",
+          },
+          {
+            t: "p",
+            text: "Reading quotes and hunting for such places takes time. How much? In a [Pax8 survey](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % of decision makers at small and mid-sized companies said they personally spend 3 hours a week or more reviewing, editing or fact-checking AI work. It covered 1150 people at companies with 5 to 499 employees in the US, the UK, Germany and Sweden.",
+          },
+          {
+            t: "p",
+            text: "For the example company I count more cautiously: prompts, reading quotes and fixes take 10 hours a month. My own time does not shrink, although I work with AI from morning till night. I have my own system in which one AI checks the work of the others, and sometimes the work from the night is done by morning. But with harder things I still sit and watch whether it is heading the right way.",
+          },
+          {
+            t: "p",
+            text: "So where do the videos come from in which AI builds an app in 5 minutes? They usually tell the truth, but what you get is a prototype: nice screens that work as long as everything goes to plan. The apps I build take 3 to 6 months. The workshop app took me about 6 months: about 70 screens, payments, separate accounts for the owner and the staff, about 250 to 400 hours of work with the tool.",
+          },
+          {
+            t: "p",
+            text: "The owner accepts these costs because he expects AI to give back more time than it takes. But how will he know? [The METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) followed 16 experienced developers on their own projects. Before starting they expected AI to speed them up by 24 %. Measured time showed that with AI tasks took 19 % longer. Afterwards they still believed AI had sped them up by 20 %.",
+          },
+          {
+            t: "p",
+            text: "In the film I say 20 % longer; the [study's figure](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) is 19 %.",
+          },
+          {
+            t: "p",
+            text: "Their tools were older than today's, and [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) itself notes these results are out of date. The lesson stands: AI gives an illusion of speed. If professionals get it wrong, so will a company owner.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** for a month, write down how long one quote takes with AI and without it. A sheet with four columns is enough: date, task, with or without AI, minutes. After a month you have a number instead of a feeling.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Graphic: developers were sure AI sped them up, measured time showed they worked slower",
+            caption: "The METR study: feeling versus measurement.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "rollout",
+            text: "A rollout ends a month later",
+          },
+          {
+            t: "p",
+            text: "The owner checks a second thing: whether people use AI at all. An unused tool gives back no hours. Nothing is more expensive than putting in the work on a rollout and then letting people go back to old habits.",
+          },
+          {
+            t: "p",
+            text: "Arek and I have a rule: a rollout ends when people still use the tool at least a month later without a reminder. Until then the old method runs in parallel, so the company does not stop when something breaks. The same solution has a dashboard that shows whether people really use it and where the bottlenecks are.",
+          },
+          {
+            t: "p",
+            text: "Such a dashboard does not need to be complex. It is enough that it shows who last used the tool and when, and how many tasks went through it in a week. Someone who has not used it for a while is a reason to talk, not to reprimand: usually something in the tool does not fit their real work.",
+          },
+          {
+            t: "h2",
+            id: "the-bill",
+            text: "The bill: 1500 PLN in the first month",
+          },
+          {
+            t: "p",
+            text: "We have all the numbers. In the first month AI costs the example company 1500 PLN, not 20 dollars. That is the team subscription, about 500 PLN, plus 20 hours of people's time at 50 PLN: 10 to start and 10 for prompts, reading and fixes. 50 PLN is a cautious example rate. Someone who runs AI for companies professionally charges several times more, so in many companies the cost will be higher.",
+          },
+          {
+            t: "p",
+            text: "On the other side is the time you get back. If AI takes over half of quote writing, 25 of the 50 hours a month, the first month usually ends slightly in the red. From the second month the start-up hours drop away and the bill turns positive. At first everything slows down, because everyone is learning and adjusting.",
+          },
+          {
+            t: "p",
+            text: "That whole plus rests on the assumption that AI takes over half the work. That is not certain. In a [survey by the St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) generative AI users saved on average 5.4 % of their working hours, about 2.2 hours a week for a 40 hour week, roughly 9 hours a month. With that result the example company would pay extra for AI every month.",
+          },
+          {
+            t: "p",
+            text: "An average tells you nothing about your company. Pick the one process that takes the most time and start there. Only on one process can you see whether AI gives you anything. Enter the subscription, people's hours and how much time AI should give back. If it turns out it does not pay off for you, that is good news too: you know before you spend the money.",
+          },
+          {
+            t: "list",
+            items: [
+              "Subscription: 20 dollars is a trial price, a sensible start is the 100 dollar plan, and limits can change without the price changing.",
+              "Data: a business plan does not train AI on company data by default; private accounts need watching.",
+              "Describing the company: at least 10 hours for one simple process, exceptions included.",
+              "Errors: a price written by AI binds the company; someone reads every quote.",
+              "Time: measure for a month, with AI and without, instead of trusting the feeling.",
+              "Rollout: it ends when people use the tool a month later without a reminder.",
+            ],
+          },
+          {
+            t: "p",
+            text: "The whole bill, step by step, is in the film: [watch on YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Which of these costs surprised you the most?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "nowosci-ze-swiata-ai-listopad-2026",
+    date: "2026-12-11",
+    cover: {
+      src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026, z listą tematów z Polski i ze świata.",
+        en: "Episode title card: News from the world of AI, November 2026, with the list of Polish and world topics.",
+      },
+    },
+    body: {
+      pl: {
+        title: "Nowości ze świata AI: listopad 2026",
+        description:
+          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut, z myślą o Twoich pieniądzach, pracy i bezpieczeństwie.",
+        lead: "Co miesiąc zbieram najważniejsze wiadomości ze świata AI i sprawdzam każdą w dwóch niezależnych źródłach. Listopad zmieścił się w 20 minutach.",
+        blocks: [
+          {
+            t: "youtube",
+            id: "BvJQdPLnDio",
+            title: "Nowości ze świata AI: listopad 2026 (film)",
+            poster: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+          },
+          { t: "h2", id: "co-w-odcinku", text: "Co jest w odcinku" },
+          {
+            t: "list",
+            items: [
+              "Polska: pierwszy wyrok o głosie lektora podrobionym przez AI, MON kupuje AI od Palantira, nowy Bielik, dane GUS o tym, ilu Polaków korzysta z AI, i jak nie dać się oszukać sklonowanym głosem.",
+              "Pieniądze: Anthropic wchodzi na Nasdaq, a Nvidia w listopadzie traci i odzyskuje prezesa.",
+              "Modele: Claude Fable 5.2, GPT-6.2 i Gemini 4 oraz ranking tego, czego ludzie naprawdę używają.",
+              "Bezpieczeństwo: ostrzeżenie FBI przed narzędziem, w którym agenci AI włamują się sami.",
+              "Na koniec branża miesiąca (HR), ciekawostka i kalendarz na grudzień.",
+            ],
+          },
+          {
+            t: "p",
+            text: "To informacja i moja opinia, nie porada inwestycyjna. Głos w filmie jest wygenerowany przez AI na podstawie mojego własnego głosu. Linki do wszystkich źródeł są w opisie filmu na YouTube.",
+          },
+          { t: "h2", id: "kolejny-odcinek", text: "Kolejny odcinek" },
+          {
+            t: "p",
+            text: "Jaką branżę mam wziąć pod lupę w odcinku o grudniu? Napisz w komentarzu pod filmem, wygrywa ta z największą liczbą głosów.",
+          },
+        ],
+      },
+      en: {
+        title: "News from the world of AI: November 2026 (in Polish)",
+        description:
+          "The first Polish court ruling on an AI-cloned voice, the Polish army buys AI from Palantir, Anthropic goes public, Nvidia loses and regains its CEO. A month of AI in 20 minutes. The video is in Polish.",
+        lead: "Every month I collect the most important AI news and check each item in two independent sources. November fits in 20 minutes. The video is in Polish.",
+        blocks: [
+          {
+            t: "youtube",
+            id: "BvJQdPLnDio",
+            title: "News from the world of AI: November 2026 (video, Polish)",
+            poster: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+          },
+          { t: "h2", id: "in-the-episode", text: "What the episode covers" },
+          {
+            t: "list",
+            items: [
+              "Poland: the first ruling on a voice actor's voice faked with AI, the defence ministry buys AI from Palantir, a new Bielik model, Statistics Poland on how many Poles use AI, and how to spot a cloned-voice scam.",
+              "Money: Anthropic lists on Nasdaq, and Nvidia loses and regains its CEO in November.",
+              "Models: Claude Fable 5.2, GPT-6.2 and Gemini 4, plus a ranking of what people actually use.",
+              "Security: an FBI warning about a tool in which AI agents break in on their own.",
+              "And the industry of the month (HR), a curiosity and the December calendar.",
+            ],
+          },
+          {
+            t: "p",
+            text: "This is information and my opinion, not investment advice. The voice in the video is generated by AI from my own voice. Links to all sources are in the video description on YouTube.",
+          },
+          { t: "h2", id: "next-episode", text: "Next episode" },
+          {
+            t: "p",
+            text: "Which industry should the December episode look at? Say so in a comment under the video; the one with the most votes wins.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-08 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-bez-przepisywania",
+    date: "2026-12-08",
+    external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-bez-przepisywania/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane, z napisem: Faktura z KSeF nie wymaga przepisywania.",
+        en: "A woman in glasses at a desk using a calculator and writing down figures, with the Polish title: an invoice from KSeF does not need retyping.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Faktura z KSeF nie wymaga przepisywania. Od stycznia system obejmie też najmniejsze firmy. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Napisałem dla toRzeszów.pl, dlaczego faktury z KSeF nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu kosztuje to Twoją firmę.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego faktury z Krajowego Systemu e-Faktur nie trzeba przepisywać do programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Od 1 lutego 2026 r. każda firma odbiera faktury w KSeF, a w pierwszych dwóch miesiącach system przyjął **ponad 87 mln faktur**. Od **1 stycznia 2027 r.** dołączą ostatni, m.in. firmy ze sprzedażą na fakturach do 10 tys. zł brutto miesięcznie. Kary za błędy mają być odroczone do końca 2027 r., ale sam obowiązek zostaje.",
+          },
+          {
+            t: "p",
+            text: "Faktura w KSeF to plik XML, w którym każda informacja ma **stałe miejsce**: NIP w polu na NIP, kwota podatku w polu na podatek. PDF powstał dla ludzkiego oka, plik z KSeF jest od razu dla programu. Żeby trafił do programu sam, **nie potrzeba AI**, wystarczy zwykła automatyzacja.",
+          },
+          { t: "h2", id: "co-radze", text: "Co możesz zrobić w dziesięć minut" },
+          {
+            t: "list",
+            items: [
+              "**Policz faktury** kosztowe z ostatniego miesiąca.",
+              "**Zmierz jedną.** Przy 80 fakturach i trzech minutach na każdą wychodzą cztery godziny miesięcznie.",
+              "**Zapytaj**, czy Twój program albo biuro rachunkowe pobiera faktury z KSeF samo.",
+              "**Zapisz się na bezpłatne szkolenie** „Środy z KSeF” podkarpackiej administracji skarbowej.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście opisuję też trzy sposoby, żeby skończyć z przepisywaniem, od darmowej e-mikrofirmy po własną automatyzację, oraz na co uważać, kiedy faktury przychodzą same: fałszywe faktury w KSeF i token, który trzeba chronić jak dane do logowania w banku.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "An invoice from KSeF does not need retyping. From January the system covers the smallest firms too. My article on toRzeszów.pl",
+        description:
+          "From 1 January KSeF, Poland's national e-invoicing system, covers the last group of firms. I wrote for toRzeszów.pl why its invoices need no retyping from PDFs. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on why invoices from KSeF, Poland's national e-invoicing system, do not need to be retyped. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "An invoice in KSeF is an XML file where every piece of data has a **fixed place**, so a program can read it directly. A PDF is made for the human eye. Getting KSeF invoices into your software takes plain automation, **no AI needed**.",
+          },
+          {
+            t: "p",
+            text: "The article gives a ten-minute test: count last month's cost invoices, time how long one takes to retype, and ask whether your accounting software already downloads them from KSeF by itself.",
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "7-zachowan-ai-ktore-cie-zawodza",
     date: "2026-12-06",
@@ -661,6 +1440,75 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "Do not start by building a system. Start with a habit: do not take AI at its word. And if you want to bring AI into your company, write to me through this site. Which of these seven behaviours do you see most often?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-30 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "aplikacje-rozbierajace-zakazane",
+    date: "2026-11-30",
+    external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/aplikacje-rozbierajace-zakazane/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie, z napisem: Aplikacje rozbierające ze zdjęć zakazane od 2 grudnia.",
+        en: "A teenage girl looking sadly at her phone by a window, with the Polish title: AI apps that undress people in photos banned from 2 December.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Aplikacje AI „rozbierające” ludzi ze zdjęć zakazane od 2 grudnia. Gdzie zgłosić przeróbkę. Mój tekst na toRzeszów.pl",
+        description:
+          "Od 2 grudnia 2026 r. w całej Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Napisałem dla toRzeszów.pl, kogo obejmuje zakaz i co zrobić, gdy ktoś przerobi zdjęcie.",
+        lead: "Napisałem dla toRzeszów.pl tekst o nowym unijnym zakazie aplikacji AI, które „rozbierają” ludzi na zdjęciach, i o tym, gdzie zgłosić przerobione zdjęcie. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Podkarpacka policja nagrała z uczniami z Tyczyna spot o Mai, której wizerunek trafia do fałszywego materiału przerobionego przez AI. Dyżurnet.pl, zespół NASK, odnotował w 2025 r. **wzrost o prawie 300 proc.** liczby wygenerowanych lub przerobionych materiałów przedstawiających seksualne wykorzystywanie dzieci.",
+          },
+          {
+            t: "p",
+            text: "Od **2 grudnia 2026 r.** akt o AI zakazuje wprowadzania na rynek programów, które bez zgody tworzą realistyczne intymne zdjęcia albo nagrania osoby, którą da się rozpoznać. Pod zakaz mogą podpaść też **zwykłe generatory obrazów**, jeśli robią to bez trudu, bo dostawca nie założył blokad.",
+          },
+          { t: "h2", id: "co-radze", text: "Co zrobić, gdy ktoś przerobi zdjęcie" },
+          {
+            t: "list",
+            items: [
+              "**Nie przesyłaj materiału dalej**, bo każde kolejne udostępnienie zwiększa krzywdę.",
+              "**Powiedz dorosłemu**, któremu ufasz, a przy podejrzeniu przestępstwa zawiadom komisariat.",
+              "**Zapisz tylko adres** strony albo nazwę profilu. Jeśli materiał przedstawia dziecko, nie rób zrzutu ekranu i nie pobieraj go.",
+              "**Zgłoś treść na dyzurnet.pl**, a aplikację w skardze do Komisji Rozwoju i Bezpieczeństwa Sztucznej Inteligencji.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście wyjaśniam też, czego zakaz nie zmienia, oraz drugą zmianę z 2 grudnia: obowiązek oznaczania treści z generatorów AI, który ciąży na ich dostawcach.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "AI apps that undress people in photos are banned from 2 December. Where to report a fake. My article on toRzeszów.pl",
+        description:
+          "From 2 December 2026 the EU bans AI programs that undress people in photos without consent. I wrote for toRzeszów.pl who the ban covers and what to do when someone fakes a photo. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on the new EU ban on AI apps that undress people in photos. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "From **2 December 2026** the EU AI Act bans programs that create realistic intimate images of a recognisable person without consent. Ordinary image generators can fall under it too if they do this easily because the provider added no safeguards.",
+          },
+          {
+            t: "p",
+            text: "The article lists the steps for a family: do not forward the material, tell a trusted adult, note only the address, and report the content to Dyżurnet.pl and the app to the Polish AI commission.",
           },
         ],
       },
@@ -1456,6 +2304,76 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "In your work with AI, does anyone check “done” before you call the matter closed?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-11-02 (read from the live published page on 2026-12-11; the panel
+    // client was down with HTTP 500, so not the draft)
+    slug: "ksef-najmniejsze-firmy",
+    date: "2026-11-02",
+    external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
+    // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
+    // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
+    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/ksef-najmniejsze-firmy/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop, z napisem: Od 1 stycznia KSeF także dla najmniejszych firm.",
+        en: "A woman at a desk going through receipts next to a calculator and a laptop, with the Polish title: KSeF for the smallest firms from 1 January.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Od 1 stycznia KSeF także dla najmniejszych firm. Kary odroczone, ale obowiązek zostaje. Mój tekst na toRzeszów.pl",
+        description:
+          "Firmy, które sprzedają na fakturach za nie więcej niż 10 tys. zł brutto miesięcznie, od 1 stycznia 2027 r. też muszą korzystać z KSeF. Napisałem dla toRzeszów.pl, kogo to dotyczy i jak zacząć za darmo.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, kogo od 1 stycznia obejmie Krajowy System e-Faktur i jak korzystać z niego bez kupowania programu. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "Do końca 2026 r. poza KSeF mogą fakturować firmy, których sprzedaż na fakturach nie przekracza **10 tys. zł brutto miesięcznie**. Kto w którymś miesiącu przebije limit, musi wystawić w KSeF już fakturę, która go przebiła, i wszystkie kolejne. Od **1 stycznia 2027 r.** limit przestaje mieć znaczenie.",
+          },
+          {
+            t: "p",
+            text: "Rząd chce, żeby za błędy przy stosowaniu KSeF **nie karano do końca 2027 r.**, ale to projekt ustawy, a ministerstwo nie rezygnuje z samego obowiązku. Do wystawiania faktur w KSeF **nie trzeba kupować programu**: ministerstwo udostępnia za darmo m.in. e-mikrofirmę i Aplikację Podatnika KSeF.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Sprawdź, czy limit nie został już przekroczony.**",
+              "**Wybierz narzędzie** i ustal, kto w firmie albo w biurze rachunkowym ma dostęp do KSeF.",
+              "**Wygeneruj certyfikat KSeF**, który przyda się przy wystawianiu faktury bez internetu.",
+              "**Wystaw pierwszą fakturę w KSeF jeszcze w grudniu**, zanim system stanie się obowiązkowy.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście piszę też, kiedy firmie opłaca się automatyczna obsługa faktur kosztowych z KSeF, a kiedy lepiej zostać przy darmowych narzędziach ministerstwa.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "From 1 January KSeF covers the smallest firms too. Fines are postponed, the obligation stays. My article on toRzeszów.pl",
+        description:
+          "From 1 January 2027 even firms invoicing up to 10,000 PLN gross a month must use KSeF, Poland's national e-invoicing system. I wrote for toRzeszów.pl who it covers and how to start for free. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on who KSeF, Poland's national e-invoicing system, covers from 1 January and how to use it for free. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "Until the end of 2026, firms invoicing up to **10,000 PLN gross a month** can still issue invoices outside KSeF. From **1 January 2027** that exception ends. The government plans no fines for KSeF mistakes until the end of 2027, but the obligation itself stays.",
+          },
+          {
+            t: "p",
+            text: "The article explains the free tools from the Ministry of Finance and gives a checklist for December: check the limit, pick a tool, set up access and issue the first invoice in KSeF before the new year.",
           },
         ],
       },

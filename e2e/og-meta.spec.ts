@@ -29,7 +29,12 @@ const PAGES = [
   "/blog/czat-ai-a-agent-ai",
   "/blog/orzeczenia-ktore-mowily-co-innego",
   "/blog/dane-klienta-w-czacie-ai",
+  "/blog/ksef-bez-przepisywania",
+  "/blog/aplikacje-rozbierajace-zakazane",
+  "/blog/ksef-najmniejsze-firmy",
   "/blog/7-zachowan-ai-ktore-cie-zawodza",
+  "/blog/ile-naprawde-kosztuje-ai-w-firmie",
+  "/blog/deepfake-jak-sie-chronic",
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,

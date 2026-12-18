@@ -8,7 +8,7 @@ test("/blog lists the posts newest first and links to them", async ({ page }) =>
   await page.goto("/blog?lang=pl");
   await page.waitForLoadState("networkidle");
   const first = page.locator(".blog-item h2 a").first();
-  await expect(first).toHaveAttribute("href", "/blog/7-zachowan-ai-ktore-cie-zawodza");
+  await expect(first).toHaveAttribute("href", "/blog/deepfake-jak-sie-chronic");
   // it was noindex while empty; with a post it must be indexable
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   // every card opens with a thumbnail that actually loaded
@@ -38,7 +38,7 @@ test("a post published elsewhere is labelled on the list and opens out in a new 
   });
   await expect(card.locator(".blog-source")).toContainText("toRzeszów.pl");
   // only the external posts carry the label
-  await expect(page.locator(".blog-source")).toHaveCount(8);
+  await expect(page.locator(".blog-source")).toHaveCount(12);
 
   await card.locator("h2 a").click();
   await expect(page).toHaveURL(/\/blog\/oszusci-moga-podrobic-glos-wnuczka/);
@@ -111,4 +111,16 @@ test("a video post contacts YouTube only after the reader clicks play", async ({
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("a post lead renders its film link as a link, not as markdown text", async ({ page }) => {
+  // 2026-12-16: the lead of ile-naprawde-kosztuje-ai-w-firmie showed "[Watch the film on YouTube](https://youtu.be/...)" raw
+  await page.goto("/blog/ile-naprawde-kosztuje-ai-w-firmie?lang=en");
+  const lead = page.locator(".post-lead");
+  await expect(lead.locator('a[href="https://youtu.be/6sbutNsnNws"]')).toHaveText(
+    "Watch the film on YouTube",
+  );
+  await expect(lead).not.toContainText("](");
+  // pg-review 16.12 ux-1: a link in the lead looks like a link (the global "a" has no underline)
+  await expect(lead.locator("a").first()).toHaveCSS("text-decoration-line", "underline");
 });
