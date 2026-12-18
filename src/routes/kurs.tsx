@@ -26,6 +26,7 @@ import {
   programNote,
   programTotals,
   signup,
+  stairsBar,
   subscription,
   threadBot,
 } from "../content/kurs/pl";
@@ -245,7 +246,13 @@ function KursPage() {
               running={stage === "built"}
               onProgress={setPrinted}
             />
-            <Stairs levels={levels} later={later} />
+            <Stairs
+              levels={levels}
+              later={later}
+              bar={stairsBar}
+              // drawn live once the terminal prints "narysuj drogę od zera"; whole when skipped
+              draw={stage === "still" ? "done" : stairs ? "drawing" : "hidden"}
+            />
           </div>
         </div>
       </section>

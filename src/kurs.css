@@ -334,8 +334,6 @@ html:has(.kurs-page) .sf {
   stroke: var(--k-ink);
   stroke-width: 2.4;
   stroke-dasharray: 1;
-  animation: kurs-draw 0.9s var(--ease-expo) both;
-  animation-delay: inherit;
 }
 .kurs-step.is-later .kurs-step-block {
   fill: transparent !important;
@@ -381,14 +379,59 @@ html:has(.kurs-page) .sf {
   stroke: var(--k-accent);
   stroke-width: 2.2;
 }
-.kurs-step {
-  animation: kurs-fade 0.5s both;
-}
 .kurs-stairs-ground {
   stroke: var(--k-ink);
   stroke-width: 2.2;
   stroke-dasharray: 1;
-  animation: kurs-draw 0.8s 0.1s ease-out both;
+}
+/* the bar on top: this drawing is the answer to the terminal's "narysuj drogę od zera" */
+.kurs-stairs .kurs-stairs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -14px -10px 10px;
+  padding: 8px 14px;
+  font-family: var(--ki-mono);
+  font-size: 12.5px;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border-radius: 16px 16px 0 0;
+}
+.kurs-stairs-status {
+  margin-left: auto;
+  color: var(--k-accent);
+}
+.kurs-stairs[data-draw-state="drawing"] .kurs-stairs-status::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
+}
+/* the pencil drawing it; only while drawing */
+.kurs-stairs-pencil {
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.kurs-stairs-pencil[data-on] {
+  opacity: 1;
+}
+.kurs-stairs .kurs-pencil-body {
+  fill: var(--k-marker);
+  stroke: var(--k-ink);
+  stroke-width: 1.6;
+}
+.kurs-stairs .kurs-pencil-tip {
+  fill: var(--k-ink);
+}
+.kurs-stairs .kurs-pencil-end {
+  fill: var(--k-accent);
+  stroke: var(--k-ink);
+  stroke-width: 1.6;
 }
 .kurs-stairs-figure path,
 .kurs-stairs-figure circle,
@@ -1435,17 +1478,6 @@ html:has(.kurs-page) .sf {
 }
 .kurs-page[data-stage="built"] .kurs-hero-side {
   animation: kurs-fade 0.4s ease-out both;
-}
-/* Under the intro the stairs stand finished (no animation), so the 8 s failsafe and reduced motion
-   before hydration show them drawn. Leaving "intro" restarts their animation, paused below until
-   the hero terminal is done. */
-.kurs-page[data-stage="intro"] .kurs-stairs,
-.kurs-page[data-stage="intro"] .kurs-stairs * {
-  animation: none;
-}
-.kurs-page[data-stage]:not([data-stairs]) .kurs-stairs,
-.kurs-page[data-stage]:not([data-stairs]) .kurs-stairs * {
-  animation-play-state: paused;
 }
 
 @keyframes kurs-rise {

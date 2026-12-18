@@ -400,3 +400,30 @@ test("the robot's mouth moves while it types and rests after", async ({ page }) 
   await expect(bot).not.toHaveAttribute("data-typing", "");
   await expect(mouth).toHaveCSS("animation-name", "none");
 });
+
+test("the stairs are drawn live as the answer to the terminal's last command", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const stairs = page.locator(".kurs-stairs");
+  await expect(stairs.locator(".kurs-stairs-bar")).toContainText("narysuj drogę od zera");
+  // before the terminal gets there nothing is drawn; then a pencil draws it; then it is done
+  await expect(stairs).toHaveAttribute("data-draw-state", "drawing", { timeout: 15_000 });
+  await expect(stairs.locator(".kurs-stairs-pencil")).toHaveAttribute("data-on", "");
+  await expect(stairs).toHaveAttribute("data-draw-state", "done", { timeout: 20_000 });
+  await expect(stairs.locator(".kurs-stairs-status")).toHaveText("gotowe");
+  // finished: no mark keeps a hiding style
+  expect(
+    await stairs.evaluate(
+      (el) =>
+        [...el.querySelectorAll<SVGElement>("[data-draw]")].filter((m) => m.style.opacity === "0")
+          .length,
+    ),
+  ).toBe(0);
+});
+
+test("skipping the build shows the stairs drawn at once", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-stairs")).toHaveAttribute("data-draw-state", "done");
+});

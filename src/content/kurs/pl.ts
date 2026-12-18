@@ -372,6 +372,13 @@ export const threadBot: Readonly<Record<string, string>> = {
   "kurs-signup-h": "kończę w przycisku zapisu",
 };
 
+/** The bar on the hero drawing: it answers the terminal's last command (Stairs). */
+export const stairsBar = {
+  cmd: "narysuj drogę od zera",
+  drawing: "rysuję…",
+  done: "gotowe",
+};
+
 export const subscription = {
   title: "Co będzie w subskrypcji",
   items: [
