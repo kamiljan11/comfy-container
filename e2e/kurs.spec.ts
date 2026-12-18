@@ -179,3 +179,24 @@ test("an open lesson lists its films numbered like the course", async ({ page })
   await expect(films).toHaveCount(3);
   await expect(films.first().locator(".kurs-film-n")).toHaveText("1.1");
 });
+
+test("opening a lesson moves the path marker without a scroll", async ({ page }) => {
+  // no #hash: the router's own jump to #program could land after ours
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  const levels = page.locator(".kurs-levels");
+  // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1
+  await levels.evaluate((el) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, top - window.innerHeight * 0.6 + 200);
+  });
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  const height = () => levels.evaluate((el) => el.getBoundingClientRect().height);
+  const h0 = await height();
+  await expect.poll(p).toBeCloseTo(200 / h0, 2);
+  // the first lesson sits below the reading line: opening it only adds height, so --p drops
+  await page.locator(".kurs-lesson summary").first().click();
+  await expect.poll(height).toBeGreaterThan(h0);
+  const h1 = await height();
+  await expect.poll(p).toBeCloseTo(200 / h1, 2);
+});

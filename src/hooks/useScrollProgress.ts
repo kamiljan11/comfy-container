@@ -32,7 +32,11 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, stepSelect
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    // opening a lesson changes the block's height without a scroll
+    const ro = new ResizeObserver(schedule);
+    ro.observe(el);
     return () => {
+      ro.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);

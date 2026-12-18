@@ -272,10 +272,10 @@ function KursPage() {
                               Obalamy mit: <em>„{l.myth}”</em>
                             </p>
                           )}
-                          <ol className="kurs-films" aria-label="Filmiki w lekcji">
+                          <ol className="kurs-films" role="list" aria-label="Filmiki w lekcji">
                             {l.films.map((f, i) => (
                               <li key={f}>
-                                <span className="kurs-film-n" aria-hidden="true">
+                                <span className="kurs-film-n">
                                   {l.n}.{i + 1}
                                 </span>
                                 {f}
