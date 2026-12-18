@@ -9,7 +9,7 @@ import {
 } from "react";
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
-import { INTRO_GATE_SCRIPT, markIntroSeen, shouldSkipIntro } from "../lib/kursIntroGate";
+import { INTRO_GATE_SCRIPT, shouldSkipIntro } from "../lib/kursIntroGate";
 import {
   author,
   CTA,
@@ -128,14 +128,6 @@ const SKIP_KEYS = new Set([
   "Home",
 ]);
 
-function safeSessionStorage(): Storage | null {
-  try {
-    return window.sessionStorage;
-  } catch {
-    return null;
-  }
-}
-
 function KursPage() {
   const levelsRef = useRef<HTMLDivElement>(null);
   useScrollProgress(levelsRef, ".kurs-level");
@@ -151,17 +143,14 @@ function KursPage() {
   const [printed, setPrinted] = useState(0);
   const parts = builtParts(intro.heroLines, printed);
   const stairs = parts.includes("stairs");
-  // Before paint: the intro plays once per session, never with reduced motion or on a #hash link.
+  // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
-    const storage = safeSessionStorage();
     const skip = shouldSkipIntro({
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       hash: window.location.hash,
-      storage,
     });
     setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
     if (skip) setStage("still");
-    else markIntroSeen(storage); // marked as it starts, so a reload mid-intro does not replay it
   }, []);
   const built = useCallback(() => setStage("built"), []);
   const still = useCallback(() => setStage("still"), []);

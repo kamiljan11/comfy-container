@@ -254,16 +254,15 @@ test("the terminal builds the hero part by part as its lines print", async ({ pa
   await expect(main).toHaveAttribute("data-stairs", "");
 });
 
-test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
+test("the intro flies in again on every reload", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
-  await expect(page.locator(".kurs-intro")).toHaveCount(0);
-  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
-  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
+  await expect(page.locator("html")).not.toHaveAttribute("data-kurs-intro", "skip");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "intro");
 });
 
 test("a client-side move to /kurs plays the intro even after a #hash entry skipped it", async ({
@@ -384,4 +383,20 @@ test("off the hero, the terminal turns into a robot that types what the thread d
   // back to the hero: the terminal takes over again
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(bot).not.toHaveAttribute("data-shown", "");
+});
+
+test("the robot's mouth moves while it types and rests after", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  const bot = page.locator(".kurs-bot");
+  const mouth = bot.locator(".kurs-bot-mouth");
+  await expect(bot).toHaveAttribute("data-typing", "");
+  await expect(mouth).not.toHaveCSS("animation-name", "none");
+  await expect(bot).not.toHaveAttribute("data-typing", "");
+  await expect(mouth).toHaveCSS("animation-name", "none");
 });

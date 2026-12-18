@@ -68,9 +68,11 @@ export function ThreadBot({ line, terminalId }: { line: string | null; terminalI
         <circle className="kurs-bot-dot" cx="15" cy="20" r="2" />
         <rect className="kurs-bot-screen" x="13" y="25" width="38" height="22" rx="5" />
         <g className="kurs-bot-eyes">
-          <rect x="21" y="31" width="6" height="8" rx="2" />
-          <rect x="37" y="31" width="6" height="8" rx="2" />
+          <rect x="21" y="29" width="6" height="7" rx="2" />
+          <rect x="37" y="29" width="6" height="7" rx="2" />
         </g>
+        {/* the mouth: a line at rest, it opens and closes while the robot types */}
+        <rect className="kurs-bot-mouth" x="26" y="39.5" width="12" height="3" rx="1.5" />
         <path className="kurs-bot-feet" d="M20 53v6M44 53v6" />
       </svg>
     </div>
