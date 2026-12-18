@@ -799,6 +799,18 @@ test.describe("phone", () => {
     await expect(sw).toBeVisible();
     await sw.tap();
     await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // the lens opens over the badge: its secret shows at once, no second tap on the switch needed
+    await expect(page.locator(".kurs-xr-bp .kurs-xray-secret")).toContainText("znajdź 5 robaków");
+    const lens = await page.evaluate(() => {
+      const l = getComputedStyle(document.querySelector(".kurs-xray")!);
+      const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      const b = document
+        .querySelector(".kurs-hero > .kurs-hero-grid .kurs-xray-hint")!
+        .getBoundingClientRect();
+      return { y: parseFloat(l.getPropertyValue("--y")) + hero.top, top: b.top, bottom: b.bottom };
+    });
+    expect(lens.y).toBeGreaterThan(lens.top);
+    expect(lens.y).toBeLessThan(lens.bottom);
     // drag the lens onto a bug and tap it
     const bug = page.locator(".kurs-xray-bug").first();
     await expect(async () => {

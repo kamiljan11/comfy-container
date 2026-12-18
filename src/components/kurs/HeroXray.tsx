@@ -103,13 +103,16 @@ export function HeroXray({
     if (!el || !lens || !enabled) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine && !touch) return;
-    // switched on by touch: the lens starts in the middle of the screen; a tap moves it there, the page
-    // still scrolls under a drag
+    // switched on by touch: the lens starts over the badge the reader just tapped, so the secret under
+    // it shows at once (on a phone the badge is the switch: a tap there would switch it off); a tap
+    // elsewhere moves the lens, the page still scrolls under a drag
     if (touch) {
       const r = el.getBoundingClientRect();
-      lens.style.setProperty("--x", `${r.width / 2}px`);
-      // in the middle of the screen, where the reader is looking
-      lens.style.setProperty("--y", `${Math.max(0, window.innerHeight / 2 - r.top)}px`);
+      const badge = el.querySelector(".kurs-xray-hint")?.getBoundingClientRect();
+      const x = badge ? badge.left + badge.width / 2 - r.left : r.width / 2;
+      const y = badge ? badge.top + badge.height / 2 - r.top : window.innerHeight / 2 - r.top;
+      lens.style.setProperty("--x", `${x}px`);
+      lens.style.setProperty("--y", `${Math.max(0, y)}px`);
       el.setAttribute("data-xray", "");
       el.setAttribute("data-xray-touch", "");
     }
@@ -145,7 +148,9 @@ export function HeroXray({
         take(Number(onBug.dataset.bug));
         return;
       }
-      if ((e.target as Element | null)?.closest("a, button, input, label, summary")) return;
+      const onControl = (e.target as Element | null)?.closest("a, button, input, label, summary");
+      // a mouse: links and buttons keep working as they are. The x-ray switch always works.
+      if (onControl && (!touch || onControl.closest(".kurs-xray-hint"))) return;
       // touch: a tap puts the lens there (a drag scrolls the page, it does not move the lens)
       if (touch) {
         const box = el.getBoundingClientRect();
@@ -169,7 +174,12 @@ export function HeroXray({
         r.height,
         touch ? 44 : 28,
       );
-      if (i >= 0) take(i);
+      // touch, x-ray on: a bug under the finger wins over the link it crawls on; no bug there, the
+      // link works as usual
+      if (i >= 0) {
+        if (onControl) e.preventDefault();
+        take(i);
+      }
     };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
