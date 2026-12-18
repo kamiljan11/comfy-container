@@ -54,3 +54,22 @@ test("/kurs/potwierdz confirms only on a click", async ({ page }) => {
   await button.click();
   await expect(page.locator('[role="alert"]')).toBeVisible();
 });
+
+test("/kurs is light but keeps the dark header, also after a client-side move", async ({
+  page,
+}) => {
+  const dark = "rgba(6, 16, 26, 0.82)";
+  const navBg = () => page.locator(".nav").evaluate((n) => getComputedStyle(n).backgroundColor);
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-page")).toBeVisible();
+  expect(await navBg()).toBe(dark);
+  expect(
+    await page.evaluate(() => getComputedStyle(document.querySelector(".kurs-page")!).color),
+  ).toBe("rgb(16, 34, 43)");
+
+  await page.goto("/?lang=pl");
+  await page.locator('footer a[href="/kurs"]').click();
+  await expect(page).toHaveURL(/\/kurs/);
+  await expect(page.locator(".kurs-page")).toBeVisible();
+  expect(await navBg()).toBe(dark);
+});
