@@ -53,3 +53,24 @@ export function scoreLine(
   if (caught >= total) return fill(text.win);
   return fill(text.count);
 }
+
+/** Where the bugs are now (they crawl), from their boxes on screen, as fractions of the area. */
+export function liveSpots(
+  boxes: readonly { left: number; top: number; width: number; height: number }[],
+  area: { left: number; top: number; width: number; height: number },
+): Bug[] {
+  return boxes.map((b) => ({
+    x: area.width > 0 ? (b.left + b.width / 2 - area.left) / area.width : 0,
+    y: area.height > 0 ? (b.top + b.height / 2 - area.top) / area.height : 0,
+  }));
+}
+
+/** The caught set after bug `i` is caught; the same set when it was caught already or `i` is no bug. */
+export function catchBug(
+  caught: ReadonlySet<number>,
+  i: number,
+  total: number,
+): ReadonlySet<number> {
+  if (!Number.isInteger(i) || i < 0 || i >= total || caught.has(i)) return caught;
+  return new Set(caught).add(i);
+}

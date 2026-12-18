@@ -1,11 +1,22 @@
+import { useEffect, useState } from "react";
+
 /**
  * The prize for catching every bug under the lens: a row of Claudes dancing, each in its own style
  * (flamenco, hip-hop, disco, ballet; `styles` from content/kurs/pl.ts). Shown for a while after the
  * win, then they bow out (kurs.css). Decorative: hidden from screen readers; the score line under
  * the lens says the same in words. Reduced motion: they stand still in their poses.
  */
+/** How long they dance before they leave (also with reduced motion, where CSS does not fade them). */
+const DANCE_MS = 12_600;
+
 export function ClaudeDancers({ show, styles }: { show: boolean; styles: readonly string[] }) {
-  if (!show) return null;
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    if (!show) return;
+    const t = window.setTimeout(() => setGone(true), DANCE_MS);
+    return () => window.clearTimeout(t);
+  }, [show]);
+  if (!show || gone) return null;
   return (
     <div className="kurs-dancers" aria-hidden="true">
       {styles.map((label, i) => (

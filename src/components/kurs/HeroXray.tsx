@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { BUGS, bugAt } from "../../lib/lensGame";
+import type { XrayLine } from "../../lib/heroXray";
+import { BUGS, bugAt, catchBug, liveSpots } from "../../lib/lensGame";
 
 /** Five kinds of bug, so the hunt is not five copies of one. */
 const BUG_LOOKS = ["ladybug", "beetle", "ant", "spider", "caterpillar"] as const;
@@ -51,7 +52,6 @@ function BugShape({ look }: { look: BugLook }) {
       );
   }
 }
-import type { XrayLine } from "../../lib/heroXray";
 
 /**
  * The lens over the hero copy: where the pointer is, a circle shows what is "under" the page, the
@@ -121,29 +121,29 @@ export function HeroXray({
       if (!el.hasAttribute("data-xray")) return;
       if ("pointerType" in e && (e as PointerEvent).pointerType === "touch" && !touch) return;
       if (window.getSelection()?.toString()) return;
+      const take = (i: number) => {
+        const next = catchBug(caughtRef.current, i, BUGS.length);
+        if (next === caughtRef.current) return;
+        caughtRef.current = next;
+        setCaught(next);
+        onCatchRef.current?.(next.size);
+      };
       // a bug takes the click itself (it sits above the page, and only inside the lens: clip-path)
       const onBug = (e.target as Element | null)?.closest<SVGElement>(".kurs-xray-bug");
       if (onBug) {
         e.preventDefault();
-        const i = Number(onBug.dataset.bug);
-        if (!caughtRef.current.has(i)) {
-          const next = new Set(caughtRef.current).add(i);
-          caughtRef.current = next;
-          setCaught(next);
-          onCatchRef.current?.(next.size);
-        }
+        take(Number(onBug.dataset.bug));
         return;
       }
       if ((e.target as Element | null)?.closest("a, button, input, label, summary")) return;
       const r = el.getBoundingClientRect();
       // the bugs crawl about (kurs.css): catch them where they are now, not where they started
-      const now = [...lens.querySelectorAll<SVGElement>(".kurs-xray-bug")].map((b) => {
-        const br = b.getBoundingClientRect();
-        return {
-          x: (br.left + br.width / 2 - r.left) / r.width,
-          y: (br.top + br.height / 2 - r.top) / r.height,
-        };
-      });
+      const now = liveSpots(
+        [...lens.querySelectorAll<SVGElement>(".kurs-xray-bug")].map((b) =>
+          b.getBoundingClientRect(),
+        ),
+        r,
+      );
       const i = bugAt(
         now.length === BUGS.length ? now : BUGS,
         caughtRef.current,
@@ -151,13 +151,9 @@ export function HeroXray({
         e.clientY - r.top,
         r.width,
         r.height,
-        28,
+        touch ? 44 : 28,
       );
-      if (i < 0) return;
-      const next = new Set(caughtRef.current).add(i);
-      caughtRef.current = next;
-      setCaught(next);
-      onCatchRef.current?.(next.size);
+      if (i >= 0) take(i);
     };
     el.addEventListener("pointerdown", move);
     el.addEventListener("pointermove", move);

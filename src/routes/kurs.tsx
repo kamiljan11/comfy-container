@@ -403,6 +403,7 @@ function KursPage() {
               </button>
               {bugsCaught > 0 && (
                 <span
+                  role="status"
                   className="kurs-xray-score"
                   data-won={bugsCaught >= BUGS.length ? "" : undefined}
                 >

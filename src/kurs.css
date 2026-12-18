@@ -31,6 +31,11 @@ html:has(.kurs-page) {
   --k-rewind: #f97316;
   --k-danger: #e5383b;
   --k-happy: #3a86ff;
+  /* the x-ray's code, the bug hunt's bugs, and Claude's orange */
+  --k-xray-ink: #7dd3fc;
+  --k-bug-violet: #a78bfa;
+  --k-bug-green: #4ade80;
+  --k-claude: #d97757;
   --k-line: rgba(16, 34, 43, 0.12);
   --k-grid: rgba(14, 116, 144, 0.06);
   color-scheme: light;
@@ -1854,10 +1859,10 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   /* the code lines up with the page's own column */
   padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
   /* an x-ray, not a cover: the page under the lens stays readable, seen as a negative, and the
-     commands that built it show through faintly (Kamil 2026-12-18: the lens must not hide the copy) */
+     commands that built it show through faintly (the lens must not hide the copy) */
   background: transparent;
   backdrop-filter: invert(1) hue-rotate(180deg);
-  color: color-mix(in srgb, #7dd3fc 45%, transparent);
+  color: color-mix(in srgb, var(--k-xray-ink) 45%, transparent);
   font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
   clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
   transition: clip-path 0.25s var(--ease-expo, ease-out);
@@ -1947,10 +1952,10 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   fill: color-mix(in srgb, var(--k-danger) 70%, transparent);
 }
 .kurs-xray-bug.is-spider .is-shell {
-  fill: color-mix(in srgb, #a78bfa 55%, transparent);
+  fill: color-mix(in srgb, var(--k-bug-violet) 55%, transparent);
 }
 .kurs-xray-bug.is-caterpillar .is-shell {
-  fill: color-mix(in srgb, #4ade80 55%, transparent);
+  fill: color-mix(in srgb, var(--k-bug-green) 55%, transparent);
 }
 .kurs-xray-bug .is-dots {
   stroke-width: 2.6;
@@ -1965,11 +1970,12 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 /* caught: it stops, flattens into the page and leaves a splat that fades */
 .kurs-xray-bug[data-caught] {
   pointer-events: none;
-  animation: kurs-bug-gone 0.2s 1.6s forwards;
+  /* it stops where it was caught: the squash and the splat happen there, not back at its start */
+  animation-play-state: paused;
 }
 .kurs-xray-bug[data-caught] .kurs-bug-shape {
   transform-origin: 12px 14px;
-  animation: kurs-bug-squash 0.35s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+  animation: kurs-bug-squash 1.2s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
 }
 .kurs-xray-bug[data-caught] .kurs-xray-splat {
   animation: kurs-splat 1.6s ease-out forwards;
@@ -1988,11 +1994,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     transform: scale(1.4);
   }
 }
-@keyframes kurs-bug-gone {
-  to {
-    visibility: hidden;
-  }
-}
+
 @keyframes kurs-bug-crawl {
   from {
     transform: translate(-3px, 0) rotate(-8deg);
@@ -2005,9 +2007,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   40% {
     transform: scale(1.7, 0.25);
   }
+  70% {
+    transform: scale(1.9, 0.12);
+    opacity: 0.6;
+  }
   to {
     transform: scale(1.9, 0.12);
-    opacity: 0.5;
+    opacity: 0;
   }
 }
 .kurs-xray-score {
@@ -2074,6 +2080,19 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 /* x-ray switched on by touch: a finger moves the lens instead of scrolling the top of the page */
 .kurs-hero[data-xray-touch] {
   touch-action: none;
+}
+/* the switch stays in reach while the x-ray holds the finger: pinned to the top of the screen */
+.kurs-hero[data-xray-touch] .kurs-xray-hint {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 95;
+  translate: -50% 0;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+/* and the bugs slow down for a finger */
+.kurs-hero[data-xray-touch] .kurs-xray-bug {
+  animation-duration: 16s, 0.7s;
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-xray {
@@ -2545,7 +2564,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 .kurs-claude-spark rect,
 .kurs-claude-spark circle:not(.kurs-claude-eye) {
-  fill: #d97757;
+  fill: var(--k-claude);
 }
 .kurs-claude-eye {
   fill: var(--k-ink);
