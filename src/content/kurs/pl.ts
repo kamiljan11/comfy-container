@@ -538,7 +538,7 @@ export const intro = {
 
   /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
   lensGame: {
-    start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",
+    start: "znajdź {total} robaków, złap je i zobacz, co się stanie",
     count: "złapane bugi: {n} z {total}",
     win: "wszystkie bugi złapane. Testy zielone, można wdrażać",
     /** the prize: Claudes dancing, one style each (ClaudeDancers) */

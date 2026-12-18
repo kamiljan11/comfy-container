@@ -61,8 +61,12 @@ export function aheadOfThread(
   return order.slice(0, Math.min(readerIndex, order.length - 1) + 1);
 }
 
+/** The terminal's bottom above this share of the screen: the robot comes out of it. */
+export const BOT_OUT_AT = 0.3;
+
 /**
- * Whether the robot is out of the terminal: once the terminal has scrolled away above the screen, or,
+ * Whether the robot is out of the terminal: once the terminal is leaving the top of the screen (above
+ * BOT_OUT_AT of it, still in sight, so its turn into the robot is seen), or,
  * running back up, while the line's tip is still below the terminal (the robot rides it and eats; it
  * jumps back into the terminal when the tip gets there). On a phone the terminal sits below the copy:
  * not being on screen yet does not count.
@@ -74,7 +78,20 @@ export function botOut(s: {
   rewinding: boolean;
   tipY: number | null;
 }): boolean {
-  if (s.termBottom < 0) return true;
+  // out as the terminal leaves the top of the screen (still in sight, so its turn into the robot is
+  // seen); back in once it is well on screen again
+  if (s.termBottom < s.viewHeight * BOT_OUT_AT) return true;
   if (s.termBottom <= s.viewHeight) return false;
   return s.rewinding && s.tipY !== null && s.tipY > s.termBottom + 24;
+}
+
+/** Scrolling faster than this (px per ms, over FLICK_WINDOW): a flick, what is on screen shows at once. */
+export const FLICK_SPEED = 2.5;
+/** The time the speed is measured over (ms): one wheel step is a jump, not a flick. */
+export const FLICK_WINDOW = 250;
+
+/** Whether a scroll of `dy` px over `dt` ms is a flick (an instant jump counts too). */
+export function isFlick(dy: number, dt: number): boolean {
+  if (dt <= 0) return Math.abs(dy) > 0;
+  return Math.abs(dy) / dt > FLICK_SPEED;
 }

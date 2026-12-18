@@ -447,6 +447,13 @@ html:has(.kurs-page) .sf {
   stroke: var(--k-ink);
   stroke-width: 1.6;
 }
+.kurs-stairs-figure .kurs-stairs-crown {
+  fill: var(--k-marker);
+  stroke-linejoin: round;
+}
+.kurs-stairs-figure .kurs-stairs-cape {
+  fill: color-mix(in srgb, var(--k-danger) 22%, transparent);
+}
 .kurs-stairs-figure path,
 .kurs-stairs-figure circle,
 .kurs-stairs-you path {
@@ -1895,6 +1902,10 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   outline: 1px dashed color-mix(in srgb, var(--k-bp-ink) 75%, transparent);
   outline-offset: 4px;
 }
+/* the terminal clips its rounded corners: in the copy it must not clip its own tag */
+.kurs-xr-bp .kurs-term.kurs-xr-box {
+  overflow: visible;
+}
 /* each element's tag: selector · font · size · the command that built it */
 .kurs-xr-box::before {
   content: attr(data-xr-label);
@@ -1918,12 +1929,11 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   white-space: pre;
   overflow: hidden;
 }
-.kurs-xray-secret {
-  position: absolute;
-  left: max(24px, calc((100% - 1120px) / 2 + 24px));
-  top: 104px;
-  margin: 0;
-  font: 700 0.82rem/1.4 var(--font-mono, ui-monospace, monospace);
+/* the secret under the badge: solid, not a wire outline like the rest of the copy */
+.kurs-xr-bp .kurs-xray-secret {
+  font: 700 0.86rem/1.4 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-marker) !important;
+  -webkit-text-stroke: 0;
 }
 
 .kurs-xray-ring {
@@ -2105,10 +2115,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   stroke-width: 2.5;
   stroke-linecap: round;
 }
-.kurs-xray-secret {
-  color: var(--k-marker);
-  font-weight: 700;
-}
 .kurs-page[data-stage="still"] .kurs-xray-hint,
 .kurs-page[data-stairs] .kurs-xray-hint {
   display: flex;
@@ -2272,9 +2278,10 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   box-shadow: 0 0 0 6px color-mix(in srgb, var(--k-accent) 22%, transparent);
 }
 .kurs-thread > .kurs-section > .kurs-wrap {
+  /* quick: a reader scrolling on should not wait for the page to arrive */
   transition:
-    opacity 0.6s ease-out,
-    transform 0.6s var(--ease-expo, ease-out);
+    opacity 0.3s ease-out,
+    transform 0.35s var(--ease-expo, ease-out);
 }
 .kurs-thread[style*="--p"] > .kurs-section:not([data-reached]) > .kurs-wrap {
   opacity: 0;
@@ -2315,15 +2322,20 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
         #000
       );
     mask-composite: intersect;
-    animation: kurs-chomp 0.35s ease-out;
+    animation: kurs-chomp 0.28s ease-out;
   }
 }
+/* the bite: a quick shake and an orange flash, so each one is seen */
 @keyframes kurs-chomp {
-  30% {
-    transform: translate(2px, -1px) rotate(1deg);
+  0% {
+    filter: drop-shadow(0 0 0 var(--k-rewind));
   }
-  60% {
-    transform: translate(-2px, 1px) rotate(-1deg);
+  25% {
+    transform: translate(3px, -2px) rotate(1.5deg) scale(0.97);
+    filter: drop-shadow(0 0 10px var(--k-rewind));
+  }
+  55% {
+    transform: translate(-3px, 2px) rotate(-1.5deg) scale(0.98);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2665,81 +2677,75 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     opacity: 0;
   }
 }
+/* the crabs: small and scattered around the group's point, each a little apart (no row) */
+.kurs-dancers {
+  width: 220px;
+  height: 90px;
+}
 .kurs-claude {
-  margin: 0;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
+  position: absolute;
   animation: kurs-dancer-in 0.5s var(--ease-expo, ease-out) both;
 }
+.kurs-claude.is-0 {
+  left: 0;
+  top: 52px;
+}
 .kurs-claude.is-1 {
+  left: 64px;
+  top: 8px;
   animation-delay: 0.12s;
 }
 .kurs-claude.is-2 {
+  left: 128px;
+  top: 46px;
   animation-delay: 0.24s;
 }
 .kurs-claude.is-3 {
+  left: 178px;
+  top: 0;
   animation-delay: 0.36s;
 }
-.kurs-claude figcaption {
-  font: 600 0.75rem/1 var(--font-mono, ui-monospace, monospace);
-  color: var(--k-ink);
-  background: var(--k-marker);
-  padding: 3px 8px;
-  border-radius: 999px;
-}
 .kurs-claude-body {
-  width: clamp(56px, 9vw, 84px);
+  display: block;
+  width: 36px;
   overflow: visible;
 }
-.kurs-claude-spark rect,
-.kurs-claude-spark circle:not(.kurs-claude-eye) {
+.kurs-crab-shell,
+.kurs-crab-claw {
   fill: var(--k-claude);
+  stroke: color-mix(in srgb, var(--k-claude) 60%, var(--k-ink));
+  stroke-width: 1.5;
 }
-.kurs-claude-eye {
-  fill: var(--k-ink);
-}
-.kurs-claude-smile,
-.kurs-claude-arm,
-.kurs-claude-leg,
-.kurs-claude-cap {
+.kurs-crab-eyes,
+.kurs-crab-smile,
+.kurs-claude-leg {
   fill: none;
-  stroke: var(--k-ink);
-  stroke-width: 3;
+  stroke: color-mix(in srgb, var(--k-claude) 55%, var(--k-ink));
+  stroke-width: 2;
   stroke-linecap: round;
 }
-.kurs-claude-arm,
-.kurs-claude-leg {
+.kurs-crab-eye {
+  fill: var(--k-ink);
+}
+.kurs-claude-leg,
+.kurs-crab-claw {
   transform-box: fill-box;
-}
-.kurs-claude-arm.is-left {
-  transform-origin: right bottom;
-}
-.kurs-claude-arm.is-right {
-  transform-origin: left bottom;
 }
 .kurs-claude-leg {
   transform-origin: center top;
 }
-.kurs-claude-rose {
-  fill: var(--k-danger);
+.kurs-crab-claw.is-left {
+  transform-origin: right bottom;
 }
-.kurs-claude-ball {
-  fill: var(--k-happy);
-}
-.kurs-claude-cap {
-  stroke: var(--k-accent);
-  stroke-width: 5;
-}
-.kurs-claude-tutu {
-  fill: color-mix(in srgb, var(--k-danger) 35%, var(--k-paper));
+.kurs-crab-claw.is-right {
+  transform-origin: left bottom;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* flamenco: arms up, a turn and a stamp */
+  /* flamenco: a turn and claws up */
   .kurs-claude.is-0 .kurs-claude-body {
     animation: kurs-flamenco 1.2s ease-in-out infinite;
   }
-  .kurs-claude.is-0 .kurs-claude-arm {
+  .kurs-claude.is-0 .kurs-crab-claw {
     animation: kurs-arms-up 0.6s ease-in-out infinite alternate;
   }
   /* hip-hop: bounce and kick */
@@ -2749,18 +2755,18 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   .kurs-claude.is-1 .kurs-claude-leg.is-right {
     animation: kurs-kick 0.84s ease-in-out infinite;
   }
-  /* disco: point up, point down */
-  .kurs-claude.is-2 .kurs-claude-arm.is-right {
+  /* disco: one claw up, then down */
+  .kurs-claude.is-2 .kurs-crab-claw.is-right {
     animation: kurs-point 0.5s steps(1) infinite;
   }
   .kurs-claude.is-2 .kurs-claude-body {
     animation: kurs-sway 1s ease-in-out infinite alternate;
   }
-  /* ballet: a pirouette on tiptoe */
+  /* ballet: a pirouette */
   .kurs-claude.is-3 .kurs-claude-body {
     animation: kurs-pirouette 1.6s ease-in-out infinite;
   }
-  .kurs-claude.is-3 .kurs-claude-arm {
+  .kurs-claude.is-3 .kurs-crab-claw {
     animation: kurs-arms-up 1.6s ease-in-out infinite;
   }
 }
@@ -2836,5 +2842,33 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   .kurs-bot .kurs-bot-say {
     max-width: 62vw;
     font-size: 0.72rem;
+  }
+}
+
+/* the terminal turns into the robot: as the robot jumps out (ThreadBot), the terminal shrinks toward
+   the corner it jumps to and fades; it comes back the same way */
+.kurs-term {
+  transition:
+    transform 0.5s var(--ease-expo, ease-out),
+    opacity 0.4s ease-out,
+    filter 0.4s ease-out;
+}
+.kurs-term[data-bot-out] {
+  transform: translate(18%, 30%) scale(0.35) rotate(-8deg);
+  transform-origin: right bottom;
+  opacity: 0;
+  filter: blur(2px);
+  /* gone for clicks, focus and screen readers too, once it has folded */
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--ease-expo, ease-out),
+    opacity 0.4s ease-out,
+    filter 0.4s ease-out,
+    visibility 0s 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-term {
+    transition: none;
   }
 }

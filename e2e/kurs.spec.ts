@@ -462,12 +462,38 @@ test("the lens over the top of the page shows the commands that built it", async
 test("under the lens five crawling bugs hide: catch them all, and Claudes dance", async ({
   page,
 }) => {
-  await page.goto("/kurs?lang=pl#zapis");
+  // no #zapis here: the browser would scroll to the form while the test measures
+  await page.goto("/kurs?lang=pl");
   await hydrated(page);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  // the invitation is a secret of the lens; the badge shows no score until a bug is caught
-  await expect(page.locator(".kurs-xray-secret")).toContainText("5 bugów");
-  await expect(page.locator(".kurs-xray-hint")).toBeVisible();
+  await page.keyboard.press("Escape");
+  // the page puts itself at the top in its first frames (a load starts at the top): let it
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  // the invitation is a secret of the lens: x-ray the badge and it is there, in its place
+  const hint = page.locator(".kurs-hero > .kurs-hero-grid .kurs-xray-hint");
+  await expect(hint).toBeVisible();
+  // the badge sits low in the hero: bring it on screen first
+  await hint.evaluate((el) =>
+    window.scrollTo({
+      top: el.getBoundingClientRect().top + window.scrollY - 300,
+      behavior: "instant",
+    }),
+  );
+  await scrollSettled(page);
+  const hb = await hint.boundingBox();
+  const secret = page.locator(".kurs-xr-bp .kurs-xray-secret");
+  // the lens listens once its effect is up after hydration: move until it opens
+  await expect(async () => {
+    await page.mouse.move(hb!.x + 20, hb!.y + 10);
+    await page.mouse.move(hb!.x + 40, hb!.y + 15);
+    await expect(secret).toContainText("znajdź 5 robaków, złap je i zobacz, co się stanie", {
+      timeout: 500,
+    });
+  }).toPass({ timeout: 6000 });
+  const sb = await secret.boundingBox();
+  expect(Math.abs(sb!.y - hb!.y)).toBeLessThan(hb!.height);
+  // back to the top, where the bugs crawl
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   // the real badge (the blueprint copy under the lens repeats it, hidden)
   const score = page.locator(".kurs-hero > .kurs-hero-grid .kurs-xray-score");
   await expect(score).toHaveText("");
@@ -494,8 +520,10 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   await expect(score).toContainText("wszystkie bugi złapane");
   // the prize: four Claudes, each dancing its own style
   await expect(page.locator(".kurs-claude")).toHaveCount(4);
-  await expect(page.locator(".kurs-dancers")).toContainText("flamenco");
-  await expect(page.locator(".kurs-dancers")).toContainText("hip-hop");
+  // small crabs, no captions; each its own dance
+  await expect(page.locator('.kurs-claude[data-style="flamenco"]')).toHaveCount(1);
+  await expect(page.locator('.kurs-claude[data-style="hip-hop"]')).toHaveCount(1);
+  await expect(page.locator(".kurs-dancers")).toHaveText("");
   // out of the portal, then the portal closes: the lens does not open again
   const dancers = page.locator(".kurs-dancers");
   await expect(dancers).toHaveAttribute("data-mode", "portal");
@@ -630,18 +658,39 @@ test("the robot types first, then the section comes in", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await page.keyboard.press("Escape");
+  // record when the robot starts the section's line and when the section shows
   await page.evaluate(() => {
-    const h = document.getElementById("kurs-anatomy-h")!;
-    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+    const w = window as unknown as { order: string[] };
+    w.order = [];
+    const section = document.querySelector('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]')!;
+    const say = document.querySelector(".kurs-bot-say")!;
+    new MutationObserver(() => {
+      if (say.textContent?.includes("rozkładam") && !w.order.includes("line")) w.order.push("line");
+      if (section.hasAttribute("data-said") && !w.order.includes("said")) w.order.push("said");
+    }).observe(document.body, {
+      subtree: true,
+      attributes: true,
+      childList: true,
+      characterData: true,
+    });
   });
+  // read down at a reading pace (a jump would be a flick, which shows everything at once)
+  const target = await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    return h.getBoundingClientRect().top + window.scrollY - 150;
+  });
+  for (let y = 0; y < target; y += 100) {
+    await page.evaluate((y) => window.scrollTo(0, y), Math.min(y + 100, target));
+    await page.waitForTimeout(110);
+  }
   const section = page.locator('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]');
-  await expect(section).toHaveAttribute("data-reached", "");
-  // reached, but the robot is still typing: the content waits
-  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-typing", "");
-  await expect(section).not.toHaveAttribute("data-said", "");
-  // typed: it comes in
-  await expect(section).toHaveAttribute("data-said", "");
+  await expect(section).toHaveAttribute("data-said", "", { timeout: 8000 });
   await expect(section.locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+  // the robot's line came first, the section after it
+  expect(await page.evaluate(() => (window as unknown as { order: string[] }).order)).toEqual([
+    "line",
+    "said",
+  ]);
 });
 
 test("at the end the robot dances at the button; turning back it asks, then eats its way up", async ({
@@ -820,4 +869,38 @@ test("the robot names each level and crosses out each myth as the line reaches t
   );
   await expect(myth).toHaveAttribute("data-lit", "", { timeout: 8000 });
   await expect(say).toContainText("przekreślam:", { timeout: 6000 });
+});
+
+test("the learner stands crowned on the last step; scrolling on, the terminal folds into the robot", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // the crown is on top of the last step, the "Ty" note next to it
+  const geo = await page.evaluate(() => {
+    const crown = document.querySelector(".kurs-hero .kurs-stairs-crown")!.getBoundingClientRect();
+    const steps = [...document.querySelectorAll(".kurs-hero .kurs-step-block")];
+    const last = steps[steps.length - 1].getBoundingClientRect();
+    return {
+      crownBottom: crown.bottom,
+      crownX: crown.left + crown.width / 2,
+      lastTop: last.top,
+      lastL: last.left,
+      lastR: last.right,
+    };
+  });
+  expect(geo.crownBottom).toBeLessThan(geo.lastTop);
+  expect(geo.crownX).toBeGreaterThan(geo.lastL);
+  expect(geo.crownX).toBeLessThan(geo.lastR);
+  // scrolled until the terminal leaves the top: it folds away and the robot is out
+  const term = page.locator(".kurs-hero .kurs-term");
+  await term.evaluate((el) =>
+    window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY - 120),
+  );
+  await expect(term).toHaveAttribute("data-bot-out", "");
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-shown", "", { timeout: 8000 });
+  // back up: the terminal is whole again
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(term).not.toHaveAttribute("data-bot-out", "", { timeout: 10000 });
 });

@@ -5,7 +5,7 @@ import { SketchGroup, type SketchName } from "./Sketches";
 /**
  * Hero drawing: the course as hand-drawn stairs on a notebook page (Kamil in the free film:
  * "poziomy to schody"). Edition 1 levels are solid paper blocks with a number, a name and an icon;
- * later editions are dashed ghost steps. A stick figure stands at the foot with a "Ty" note.
+ * later editions are dashed ghost steps. The learner ("Ty") stands crowned on the last step.
  *
  * It is the answer to the hero terminal's last command ("narysuj drogę od zera"): a bar on top says
  * so, and the drawing is drawn live by a pencil, mark by mark, in the order a hand would (ground,
@@ -74,6 +74,11 @@ export function Stairs({
   ];
   const solid = levels.length;
   const top = (i: number) => g - (i + 1) * H;
+  // the learner ends up on the last step, crowned (Kamil 2026-12-18); that step's labels go inside
+  // its block so the figure has room on top
+  const king = steps.length - 1;
+  const kingX = x0 + king * W + W / 2;
+  const kingY = top(king);
 
   return (
     <figure
@@ -94,8 +99,10 @@ export function Stairs({
           const x = x0 + i * W;
           const y = top(i);
           const [l1, l2] = twoLines(s.name);
-          const nameY = l2 ? y - 30 : y - 12; // first name line, above the tread
-          const tagY = nameY - 30; // badge / edition label above the name
+          const inside = i === king;
+          // first name line above the tread (inside the block for the crowned step)
+          const nameY = inside ? y + 52 : l2 ? y - 30 : y - 12;
+          const tagY = inside ? y + 28 : nameY - 30; // badge / edition label above the name
           return (
             <g key={s.key} className={s.later ? "kurs-step is-later" : "kurs-step"}>
               <path
@@ -183,21 +190,49 @@ export function Stairs({
           data-draw="stroke"
           data-draw-order={0}
         />
-        {/* the learner at the foot of the stairs */}
-        <g className="kurs-stairs-figure" transform={`translate(${x0 - 48} ${g - 52})`}>
-          <circle cx="12" cy="8" r="7" data-draw="stroke" data-draw-order={1} />
+        {/* the learner, crowned on the last step: drawn last, after the stairs it climbed */}
+        <g className="kurs-stairs-figure" transform={`translate(${kingX - 20} ${kingY - 66})`}>
+          {/* crown */}
           <path
-            d="M12 15v20M12 22l-9 7M12 22l11-6M12 35l-7 15M12 35l8 15"
+            className="kurs-stairs-crown"
+            d="M11 9l2-8 5 5 2-6 2 6 5-5 2 8z"
             data-draw="stroke"
-            data-draw-order={1}
+            data-draw-order={10 + king + 1}
+          />
+          {/* head with a face */}
+          <circle cx="20" cy="16" r="7" data-draw="stroke" data-draw-order={10 + king + 1} />
+          <path
+            d="M17.5 15h.01M22.5 15h.01M17.5 18.5q2.5 2 5 0"
+            data-draw="stroke"
+            data-draw-order={10 + king + 1}
+          />
+          {/* cape, body, arms up in triumph, legs and feet */}
+          <path
+            className="kurs-stairs-cape"
+            d="M15 25q-9 16-6 36h22q3-20-6-36"
+            data-draw="stroke"
+            data-draw-order={10 + king + 1}
+          />
+          <path
+            d="M20 23v20M20 28l-9-11M20 28l9-11M20 43l-6 21M20 43l6 21M14 64h-4M26 64h4"
+            data-draw="stroke"
+            data-draw-order={10 + king + 1}
           />
         </g>
         <g className="kurs-stairs-you">
-          <text x={x0 - 58} y={g - 92} data-draw="text" data-draw-order={2}>
+          <text x={kingX - 78} y={kingY - 36} data-draw="text" data-draw-order={10 + king + 2}>
             Ty
           </text>
-          <path d={`M${x0 - 44} ${g - 86}c-4 8-4 14 0 20`} data-draw="stroke" data-draw-order={2} />
-          <path d={`M${x0 - 49} ${g - 71}l5 5 4-6`} data-draw="stroke" data-draw-order={2} />
+          <path
+            d={`M${kingX - 54} ${kingY - 44}q14-10 26-2`}
+            data-draw="stroke"
+            data-draw-order={10 + king + 2}
+          />
+          <path
+            d={`M${kingX - 32} ${kingY - 50}l4 8-8 1`}
+            data-draw="stroke"
+            data-draw-order={10 + king + 2}
+          />
         </g>
         {/* the pencil that draws it all; shown only while drawing */}
         <g className="kurs-stairs-pencil" ref={pencilRef}>

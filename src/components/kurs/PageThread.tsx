@@ -172,6 +172,7 @@ export function PageThread({
     if (!el) return;
     let drawing: string | null = null;
     let dir: Direction = { rewinding: false, extreme: 0 };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rewinding = false;
     const paint = (len: number) => {
       const g = geoRef.current;
@@ -183,7 +184,8 @@ export function PageThread({
       const box = el.getBoundingClientRect();
       el.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
       el.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
-      dir = nextDirection(dir, len);
+      // reduced motion draws the whole line, then sets it at the reader: that is no turn back
+      dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
       const back = dir.rewinding;
       if (back !== rewinding) {
         rewinding = back;
