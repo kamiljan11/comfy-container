@@ -77,6 +77,13 @@ function setup({ reduced = false, top = 0, height = 1000, viewportH = 1000 } = {
       return box.height;
     },
     style: { setProperty: (n: string, v: string) => void props.set(n, v) },
+    addEventListener: (type: string, cb: Listener) => {
+      if (type === "transitionend") listeners.transitionend.push(cb);
+    },
+    removeEventListener: (type: string, cb: Listener) => {
+      if (type === "transitionend")
+        listeners.transitionend = listeners.transitionend.filter((l) => l !== cb);
+    },
     getBoundingClientRect: () => ({ top: box.top, height: box.height }),
   } as unknown as ProgressBlock;
   const mkStep = (offsetTop: number) => {

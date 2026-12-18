@@ -1,102 +1,139 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { lengthAtY, threadPathD, threadPoints, type Point } from "../../lib/pageThread";
 import { trackProgress } from "../../lib/scrollProgress";
+import { createFlow } from "../../lib/threadFlow";
+import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
+import { routeThread, type Stop, type StopKind } from "../../lib/threadRoute";
 
-/** Where the thread's tip sits while reading: 80 % down the viewport. */
+/** Where the reading line sits: 80 % down the viewport. */
 const ANCHOR = 0.8;
-/** How far outside the content edge the thread runs. */
+/** How far outside the content edge the lanes run. */
 const LANE_GAP = 24;
+/** How fast the drawn line flows towards the reading line, px per second. */
+const FLOW_SPEED = 2600;
 const SECTION = ":scope > .kurs-section";
+const KINDS: readonly StopKind[] = ["cross", "pass", "tap", "end"];
 
 interface Geometry {
-  d: string;
-  knots: Point[];
+  path: ThreadPath;
   width: number;
   height: number;
+  /** the elements the line goes through, and the length at which it reaches each */
+  stops: { el: HTMLElement; at: number }[];
 }
 
-/** `el`'s top inside `ancestor`, summed over offset parents (a heading may sit in a positioned box). */
-function topWithin(el: HTMLElement, ancestor: HTMLElement): number {
-  let y = 0;
+/** `el`'s box inside `host`, summed over offset parents: a sliding (transformed) section does not skew it. */
+function boxWithin(el: HTMLElement, host: HTMLElement) {
+  let left = 0;
+  let top = 0;
   let node: HTMLElement | null = el;
-  while (node && node !== ancestor) {
-    y += node.offsetTop;
+  while (node && node !== host) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
     node = node.offsetParent as HTMLElement | null;
   }
-  return y;
+  return { left, top, width: el.offsetWidth, height: el.offsetHeight };
 }
 
-/** Measures the sections of `host` (offsets, so a section sliding in does not skew it). */
 function measure(host: HTMLElement): Geometry {
   const sections = [...host.querySelectorAll<HTMLElement>(SECTION)];
-  const wrap = sections[0]?.querySelector<HTMLElement>(".kurs-wrap");
   const width = host.offsetWidth;
   const height = host.offsetHeight;
+  const wrap = sections[0]?.querySelector<HTMLElement>(".kurs-wrap");
   let left = 8;
   let right = width - 8;
   if (wrap) {
     const cs = getComputedStyle(wrap);
-    const contentLeft = wrap.offsetLeft + parseFloat(cs.paddingLeft);
-    const contentRight = wrap.offsetLeft + wrap.offsetWidth - parseFloat(cs.paddingRight);
-    left = Math.max(8, contentLeft - LANE_GAP);
-    right = Math.min(width - 8, contentRight + LANE_GAP);
+    const box = boxWithin(wrap, host);
+    left = Math.max(8, box.left + parseFloat(cs.paddingLeft) - LANE_GAP);
+    right = Math.min(width - 8, box.left + box.width - parseFloat(cs.paddingRight) + LANE_GAP);
   }
-  const layout = {
+  const els = [...host.querySelectorAll<HTMLElement>("[data-thread]")].filter(
+    (el) => el.offsetParent !== null, // displayed
+  );
+  const stops: Stop[] = els.map((el) => {
+    const kind = el.dataset.thread as StopKind;
+    const column = el.closest<HTMLElement>("[data-thread-column]");
+    const colBox = column ? boxWithin(column, host) : null;
+    return {
+      ...boxWithin(el, host),
+      kind: KINDS.includes(kind) ? kind : "tap",
+      section: sections.findIndex((s) => s.contains(el)),
+      columnBottom: colBox ? colBox.top + colBox.height : undefined,
+    };
+  });
+  const route = routeThread({
     left,
     right,
     height,
-    sections: sections.map((s) => {
-      const h = s.querySelector<HTMLElement>("h2");
-      const headingY = s.offsetTop + (h ? topWithin(h, s) + h.offsetHeight / 2 : 0);
-      return { top: s.offsetTop, bottom: s.offsetTop + s.offsetHeight, headingY };
-    }),
+    sectionTops: sections.map((s) => s.offsetTop),
+    stops,
+  });
+  const path = buildThreadPath(route.points);
+  return {
+    path,
+    width,
+    height,
+    stops: els.map((el, i) => ({ el, at: path.vertexLengths[route.arrivals[i]] ?? 0 })),
   };
-  const { points, knots } = threadPoints(layout);
-  return { d: threadPathD(points), knots, width, height };
 }
 
 /**
- * The thread down /kurs under the hero: an SVG line that ties a knot at each section heading and
- * swings from side to side between sections, drawn as far as the reader has got; each section rises
- * in when the tip reaches it (data-reached, CSS in kurs.css). Decorative: hidden from screen readers.
- * Reduced motion: drawn whole at once (trackProgress). No JS: no line, every section visible.
+ * The thread down /kurs under the hero: one line that goes through the page's elements (routed by
+ * lib/threadRoute from data-thread marks in the markup) and lights each up (data-lit) as the current
+ * reaches it. It flows at a steady speed towards the reading line, so it visibly runs into a card,
+ * through a row, into the photo and back. Sections rise in as the reading line reaches them
+ * (data-reached, kurs.css). Decorative: hidden from screen readers. Reduced motion: drawn whole at
+ * once. No JS: no line, everything visible.
  */
 export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
   const tip = useRef<SVGCircleElement>(null);
-  const knotsRef = useRef<SVGGElement>(null);
-  const progress = useRef(0);
-
-  // draws the line up to the current progress; called on every scroll frame and after a re-measure
-  const draw = useRef(() => {});
-  draw.current = () => {
-    const path = fill.current;
-    const el = host.current;
-    if (!path || !el || !geo) return;
-    const total = path.getTotalLength();
-    const y = progress.current * geo.height;
-    const len = lengthAtY((l) => path.getPointAtLength(l), total, y);
-    path.style.strokeDasharray = `${total}`;
-    path.style.strokeDashoffset = `${total - len}`;
-    const at = path.getPointAtLength(len);
-    tip.current?.setAttribute("cx", at.x.toFixed(1));
-    tip.current?.setAttribute("cy", at.y.toFixed(1));
-    knotsRef.current?.querySelectorAll("circle").forEach((c, i) => {
-      c.toggleAttribute("data-reached", (geo.knots[i]?.y ?? Infinity) <= y + 1);
-    });
-  };
+  const geoRef = useRef<Geometry | null>(null);
+  /** set up by the effect below: re-aim after a new shape */
+  const reshape = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    let frame = 0;
+    const paint = (len: number) => {
+      const g = geoRef.current;
+      if (!g) return;
+      if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
+      const at = pointAtLength(g.path, len);
+      tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      for (const s of g.stops) {
+        const lit = s.at <= len + 0.5;
+        if (s.el.hasAttribute("data-lit") !== lit) s.el.toggleAttribute("data-lit", lit);
+      }
+    };
+    const flow = createFlow(
+      {
+        requestAnimationFrame: (cb) => window.requestAnimationFrame(cb),
+        cancelAnimationFrame: (id) => window.cancelAnimationFrame(id),
+        now: () => performance.now(),
+      },
+      paint,
+      { speed: FLOW_SPEED, instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
+    );
+    let progress = 0;
+    const aim = () => {
+      const g = geoRef.current;
+      if (g) flow.aim(lengthAtY(g.path, progress * g.height));
+    };
+    reshape.current = () => {
+      const g = geoRef.current;
+      if (!g) return;
+      flow.reset(Math.min(flow.drawn(), g.path.total));
+      aim();
+    };
+    let measureFrame = 0;
     const remeasure = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setGeo(measure(el)));
+      cancelAnimationFrame(measureFrame);
+      measureFrame = requestAnimationFrame(() => setGeo(measure(el)));
     };
     remeasure();
-    // opening a lesson, a font arriving or a narrower window all move the sections
+    // opening a lesson, a font arriving or a narrower window all move the elements
     const ro = new ResizeObserver(remeasure);
     ro.observe(el);
     const stop = trackProgress(
@@ -105,18 +142,23 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
       window,
       ANCHOR,
       (p) => {
-        progress.current = p;
-        draw.current();
+        progress = p;
+        aim();
       },
     );
     return () => {
       stop();
       ro.disconnect();
-      cancelAnimationFrame(frame);
+      flow.stop();
+      cancelAnimationFrame(measureFrame);
+      reshape.current = null;
     };
   }, [host]);
 
-  useEffect(() => draw.current(), [geo]);
+  useEffect(() => {
+    geoRef.current = geo;
+    reshape.current?.();
+  }, [geo]);
 
   if (!geo) return null;
   return (
@@ -128,14 +170,14 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
       height={geo.height}
       viewBox={`0 0 ${geo.width} ${geo.height}`}
     >
-      <path className="kurs-thread-track" d={geo.d} />
-      <path className="kurs-thread-fill" d={geo.d} ref={fill} />
-      <g ref={knotsRef}>
-        {geo.knots.map((k) => (
-          <circle key={`${k.x}-${k.y}`} className="kurs-thread-knot" cx={k.x} cy={k.y} r={6} />
-        ))}
-      </g>
-      <circle className="kurs-thread-tip" ref={tip} r={7} cx={geo.knots[0]?.x ?? 0} cy={0} />
+      <path className="kurs-thread-track" d={geo.path.d} />
+      <path
+        className="kurs-thread-fill"
+        d={geo.path.d}
+        ref={fill}
+        style={{ strokeDasharray: `${geo.path.total}`, strokeDashoffset: `${geo.path.total}` }}
+      />
+      <circle className="kurs-thread-tip" ref={tip} r={6} />
     </svg>
   );
 }

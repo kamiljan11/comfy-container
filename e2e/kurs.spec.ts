@@ -279,7 +279,7 @@ test("a client-side move to /kurs plays the intro even after a #hash entry skipp
   await expect(page.locator(".kurs-intro")).toBeVisible();
 });
 
-test("one thread runs down the page: sections show up as its tip reaches them", async ({
+test("one thread runs down the page: sections show up and elements light up as it reaches them", async ({
   page,
 }) => {
   await page.goto("/kurs?lang=pl");
@@ -291,15 +291,49 @@ test("one thread runs down the page: sections show up as its tip reaches them", 
   await expect.poll(p).toBeLessThan(0.2);
   await expect(sections.last()).not.toHaveAttribute("data-reached", "");
   await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "0");
+  await expect(page.locator('[data-thread="end"]')).not.toHaveAttribute("data-lit", "");
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect.poll(p).toBeGreaterThan(0.9);
   await expect(sections.last()).toHaveAttribute("data-reached", "");
   await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
-  // the drawn line ties a knot at every heading it has passed: all of them at the bottom
-  const knots = page.locator(".kurs-thread-knot");
-  await expect(knots).toHaveCount(await sections.count());
-  await expect(page.locator(".kurs-thread-knot:not([data-reached])")).toHaveCount(0);
+  // the current has run through every element on its way down, the signup button last
+  await expect(page.locator("[data-thread]:not([data-lit])")).toHaveCount(0);
 });
+
+for (const width of [1440, 375]) {
+  test(`at ${width}px the thread goes through the elements, not beside them`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
+    const missed = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+      const origin = svg.getBoundingClientRect();
+      const total = path.getTotalLength();
+      const samples: DOMPoint[] = [];
+      for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
+      // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
+      // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+      return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          const x = r.left + r.width / 2 - origin.left;
+          const y = r.top + r.height / 2 - origin.top;
+          return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
+        })
+        .map((el) => el.className);
+    });
+    expect(missed).toEqual([]);
+    // the line runs behind the page's content: each section's content is one layer above it
+    const layers = await page.evaluate(() => [
+      getComputedStyle(document.querySelector(".kurs-thread-svg")!).zIndex,
+      getComputedStyle(document.querySelector(".kurs-thread > .kurs-section > .kurs-wrap")!).zIndex,
+    ]);
+    expect(Number(layers[1])).toBeGreaterThan(Number(layers[0]));
+  });
+}
 
 test("with reduced motion the whole thread and every section show at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

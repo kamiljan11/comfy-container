@@ -1700,11 +1700,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 1;
 }
 
-/* ── the thread: one line down the page under the hero (PageThread) ──
-   An SVG line in two lanes just outside the content: a knot at each section heading, a swing to the
-   other side in the gap between sections, drawn as far as the reader has got (tip at 80 % of the
-   viewport). Each section rises in when the tip reaches it. Without JS or with reduced motion every
-   section is reached, so nothing is hidden. */
+/* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
+   It goes through the page's elements (data-thread in the markup): behind each card of a row, down
+   through the program's level circles, into the author photo and back, and ends in the signup
+   button. The SVG sits under the marked elements and above the section backgrounds, so the line
+   shows in the gaps and disappears into what it passes through. A reached element lights up
+   (data-lit); a section rises in when the reading line reaches it (data-reached). Without JS or with
+   reduced motion every section is reached, so nothing is hidden. */
 .kurs-thread {
   position: relative;
   /* the line's z-index stays inside the thread: the fixed site header keeps drawing on top */
@@ -1717,6 +1719,21 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   overflow: visible;
   pointer-events: none;
 }
+/* site.css makes every <section> its own layer (z-index 1), which would paint the sections over the
+   line. Here the sections stay flat (their backgrounds under the line) and each section's content sits
+   one layer above it: the line runs behind cards, circles, photo and button, never over them. */
+.kurs-thread > .kurs-section {
+  position: relative;
+  z-index: auto;
+}
+.kurs-thread > .kurs-section > .kurs-wrap {
+  position: relative;
+  z-index: 2;
+}
+/* the "later" cards are see-through: give them paper so the line goes behind, not across the text */
+.kurs-thread .kurs-later-card[data-thread] {
+  background: var(--k-paper);
+}
 .kurs-thread-track,
 .kurs-thread-fill {
   fill: none;
@@ -1726,37 +1743,54 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-thread-track {
   stroke: var(--k-line);
   stroke-width: 2;
-  stroke-dasharray: 2 8;
+  stroke-dasharray: 2 7;
 }
 .kurs-thread-fill {
   stroke: var(--k-accent);
   stroke-width: 3;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 45%, transparent));
-}
-.kurs-thread-knot {
-  fill: var(--k-paper);
-  stroke: var(--k-line);
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    fill 0.3s,
-    stroke 0.3s,
-    transform 0.4s var(--ease-expo, ease-out);
-}
-.kurs-thread-knot[data-reached] {
-  fill: var(--k-accent);
-  stroke: var(--k-accent);
-  transform: scale(1.25);
 }
 .kurs-thread-tip {
   fill: var(--k-accent);
   stroke: var(--k-paper);
   stroke-width: 3;
-  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--k-accent) 70%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 70%, transparent));
 }
-.kurs-thread > .kurs-section {
-  position: relative;
+/* the thread replaces the program's own drawn path: it runs through the level circles itself */
+.kurs-thread .kurs-levels::before,
+.kurs-thread .kurs-levels::after,
+.kurs-thread .kurs-path-dot {
+  display: none;
+}
+/* lit: the current has reached it */
+.kurs-thread [data-thread] {
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s,
+    transform 0.35s var(--ease-expo, ease-out);
+}
+.kurs-thread [data-thread][data-lit]:not(.kurs-level-step):not(.kurs-author-photo):not(.kurs-btn) {
+  border-color: var(--k-accent);
+  box-shadow:
+    4px 4px 0 color-mix(in srgb, var(--k-accent) 35%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--k-accent) 14%, transparent);
+}
+.kurs-thread [data-thread][data-lit] .kurs-card-icon {
+  color: var(--k-accent);
+}
+.kurs-thread .kurs-level-step[data-lit] {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  color: var(--k-paper);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--k-accent) 22%, transparent);
+}
+.kurs-thread .kurs-author-photo[data-lit] {
+  border-color: var(--k-accent);
+  box-shadow:
+    4px 4px 0 var(--k-accent),
+    0 0 0 6px color-mix(in srgb, var(--k-accent) 18%, transparent);
+}
+.kurs-thread .kurs-btn[data-lit] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--k-accent) 22%, transparent);
 }
 .kurs-thread > .kurs-section > .kurs-wrap {
   transition:
@@ -1767,9 +1801,23 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 0;
   transform: translateY(28px);
 }
+/* never hide what the keyboard is on, nor anything on paper */
+.kurs-thread[style*="--p"] > .kurs-section:focus-within > .kurs-wrap {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .kurs-thread-svg {
+    display: none;
+  }
+  .kurs-thread[style*="--p"] > .kurs-section > .kurs-wrap {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .kurs-thread > .kurs-section > .kurs-wrap,
-  .kurs-thread-knot {
+  .kurs-thread [data-thread] {
     transition: none;
   }
 }

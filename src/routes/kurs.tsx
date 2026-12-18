@@ -265,7 +265,7 @@ function KursPage() {
             </h2>
             <div className="kurs-cards3">
               {problem.items.map((p) => (
-                <article key={p.title} className="kurs-card">
+                <article key={p.title} className="kurs-card" data-thread="cross">
                   <Sketch name={p.icon as SketchName} className="kurs-card-icon" />
                   <h3>{p.title}</h3>
                   <p>{p.text}</p>
@@ -286,13 +286,13 @@ function KursPage() {
               Program: {totals.lessons} lekcji w trzech poziomach
             </h2>
             <p className="kurs-note">{programNote}</p>
-            <div className="kurs-levels" ref={levelsRef}>
+            <div className="kurs-levels" ref={levelsRef} data-thread-column="">
               {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
               <span className="kurs-path-dot" aria-hidden="true" />
               {levels.map((lv) => (
                 <div key={lv.step} className="kurs-level">
                   <div className="kurs-level-head">
-                    <span className="kurs-level-step" aria-hidden="true">
+                    <span className="kurs-level-step" aria-hidden="true" data-thread="pass">
                       {lv.step}
                     </span>
                     <div>
@@ -343,7 +343,7 @@ function KursPage() {
             </div>
             <div className="kurs-later">
               {later.map((e) => (
-                <div key={e.name} className="kurs-later-card">
+                <div key={e.name} className="kurs-later-card" data-thread="cross">
                   <h3>
                     {e.name} <span>(+{e.lessons} lekcji, później)</span>
                   </h3>
@@ -365,7 +365,7 @@ function KursPage() {
             </h2>
             <ol className="kurs-steps">
               {lessonAnatomy.steps.map((s, i) => (
-                <li key={s.title} className="kurs-step-card">
+                <li key={s.title} className="kurs-step-card" data-thread="cross">
                   <Sketch
                     name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
                     className="kurs-card-icon"
@@ -388,6 +388,7 @@ function KursPage() {
               <div className="kurs-author-head">
                 <img
                   className="kurs-author-photo"
+                  data-thread="tap"
                   src={author.photo}
                   alt={author.photoAlt}
                   width={96}
@@ -415,7 +416,7 @@ function KursPage() {
 
         {/* 6. free start as proof */}
         <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
-          <div className="kurs-wrap kurs-free-box">
+          <div className="kurs-wrap kurs-free-box" data-thread="cross">
             <Sketch name="book" className="kurs-free-icon" />
             <div>
               <h2 id="kurs-free-h" className="kurs-h2">
@@ -447,7 +448,7 @@ function KursPage() {
             </h2>
             <ul className="kurs-myths">
               {myths.items.map((m) => (
-                <li key={m.myth} className="kurs-myth">
+                <li key={m.myth} className="kurs-myth" data-thread="cross">
                   <p className="kurs-myth-q">
                     <span className="kurs-strike">{m.myth}</span>
                   </p>
@@ -466,7 +467,7 @@ function KursPage() {
             </h2>
             <div className="kurs-cards3">
               {subscription.items.map((s, i) => (
-                <article key={s.title} className="kurs-card">
+                <article key={s.title} className="kurs-card" data-thread="cross">
                   <Sketch
                     name={(["book", "people", "plug"] as const)[i] ?? "book"}
                     className="kurs-card-icon"

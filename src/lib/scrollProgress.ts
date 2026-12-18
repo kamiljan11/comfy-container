@@ -14,12 +14,8 @@ export interface ProgressEnv {
   matchMedia(query: string): { matches: boolean };
   requestAnimationFrame(cb: () => void): number;
   cancelAnimationFrame(id: number): void;
-  addEventListener(
-    type: "scroll" | "resize" | "transitionend",
-    cb: () => void,
-    opts?: { passive: boolean },
-  ): void;
-  removeEventListener(type: "scroll" | "resize" | "transitionend", cb: () => void): void;
+  addEventListener(type: "scroll" | "resize", cb: () => void, opts?: { passive: boolean }): void;
+  removeEventListener(type: "scroll" | "resize", cb: () => void): void;
   ResizeObserver: new (cb: () => void) => { observe(el: Element): void; disconnect(): void };
 }
 
@@ -71,8 +67,9 @@ export function trackProgress(
   update();
   env.addEventListener("scroll", schedule, { passive: true });
   env.addEventListener("resize", schedule);
-  // a block that slides in (transform) is measured mid-move; re-measure once it lands
-  env.addEventListener("transitionend", schedule);
+  // a part of the block that slides in (transform) is measured mid-move; re-measure once it lands
+  // (only the block's own transitions, not every hover on the page)
+  block.addEventListener("transitionend", schedule);
   const observer = new env.ResizeObserver(schedule);
   observer.observe(block);
   return () => {
@@ -80,6 +77,6 @@ export function trackProgress(
     env.cancelAnimationFrame(frame);
     env.removeEventListener("scroll", schedule);
     env.removeEventListener("resize", schedule);
-    env.removeEventListener("transitionend", schedule);
+    block.removeEventListener("transitionend", schedule);
   };
 }
