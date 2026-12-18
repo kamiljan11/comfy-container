@@ -41,6 +41,7 @@ html:has(.kurs-page) {
   --k-bug-violet: #a78bfa;
   --k-bug-green: #4ade80;
   --k-claude: #d97757;
+  --k-crab-eye: #1f1e1d;
   --k-line: rgba(16, 34, 43, 0.12);
   --k-grid: rgba(14, 116, 144, 0.06);
   color-scheme: light;
@@ -2640,11 +2641,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-dancers[data-mode="flee"] .kurs-claude-body {
   animation: kurs-run 0.24s ease-in-out infinite alternate !important;
 }
-.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-left {
-  animation: kurs-kick 0.24s ease-in-out infinite;
-}
-.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-right {
-  animation: kurs-kick 0.24s ease-in-out -0.12s infinite;
+.kurs-dancers[data-mode="flee"] .kurs-claude-leg {
+  animation: kurs-crab-legs 0.12s steps(2) infinite;
 }
 @keyframes kurs-run {
   from {
@@ -2717,7 +2715,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   fill: var(--k-claude);
 }
 .kurs-crab-shell .kurs-crab-eye {
-  fill: #1f1e1d;
+  fill: var(--k-crab-eye);
 }
 .kurs-crab-claws,
 .kurs-claude-leg {
@@ -2822,52 +2820,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   from {
     opacity: 0;
     transform: translateY(60px) scale(0.6);
-  }
-}
-
-@keyframes kurs-flamenco {
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-  50% {
-    transform: rotate(8deg) translateY(-4px);
-  }
-}
-@keyframes kurs-arms-up {
-  to {
-    transform: rotate(-50deg);
-  }
-}
-@keyframes kurs-bounce {
-  to {
-    transform: translateY(-10px) scaleY(0.96);
-  }
-}
-@keyframes kurs-kick {
-  50% {
-    transform: rotate(-55deg);
-  }
-}
-@keyframes kurs-point {
-  50% {
-    transform: rotate(110deg);
-  }
-}
-@keyframes kurs-sway {
-  to {
-    transform: translateX(10px) rotate(6deg);
-  }
-}
-@keyframes kurs-pirouette {
-  0% {
-    transform: perspective(200px) rotateY(0) translateY(0);
-  }
-  50% {
-    transform: perspective(200px) rotateY(180deg) translateY(-8px);
-  }
-  100% {
-    transform: perspective(200px) rotateY(360deg) translateY(0);
   }
 }
 
