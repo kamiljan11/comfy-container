@@ -1,8 +1,10 @@
-// Pure-helper tests only — sendLead() itself does network I/O (Resend + Anthropic)
-// and is exercised manually/in prod, not here. See docs/ARCHITECTURE.md for the
-// full lead-capture flow.
-import { describe, expect, it } from "vitest";
-import { br, esc, isValidEmail } from "./lead.server";
+// Pure helpers, plus sendLead() against a stubbed fetch (Resend) with no ANTHROPIC_API_KEY, so no AI
+// brief is requested. See docs/ARCHITECTURE.md for the full lead-capture flow.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { br, esc, isValidEmail, leadContact, sendLead } from "./lead.server";
+
+const header = { value: "" };
+vi.mock("@tanstack/react-start/server", () => ({ getRequestHeader: () => header.value }));
 
 describe("esc", () => {
   it("escapes the characters that would break the lead email's HTML", () => {
@@ -47,5 +49,176 @@ describe("isValidEmail", () => {
 
   it("rejects embedded whitespace", () => {
     expect(isValidEmail("visitor @example.com")).toBe(false);
+  });
+});
+
+describe("leadContact", () => {
+  const at = new Date("2026-12-18T11:30:00Z");
+
+  it("files a chat lead as an UNSUBSCRIBED contact, name in a property, not first_name", () => {
+    expect(leadContact({ name: "Jan Nowak", email: "Jan@Example.pl", source: "chat" }, at)).toEqual(
+      {
+        email: "jan@example.pl",
+        properties: {
+          lead_zrodlo: "czat",
+          lead_strona: "brak",
+          lead_imie: "Jan Nowak",
+          lead_data: "2026-12-18",
+        },
+        unsubscribed: true,
+        tag: "lead",
+      },
+    );
+  });
+
+  it("files a consultation form lead with the page it came from", () => {
+    const c = leadContact({ name: "", email: "a@b.pl", source: "/uslugi/automatyzacja" }, at);
+    expect(c.properties).toMatchObject({
+      lead_zrodlo: "formularz",
+      lead_strona: "/uslugi/automatyzacja",
+      lead_imie: "brak",
+    });
+  });
+
+  it("stores no page that is not a plain site path", () => {
+    for (const source of ["https://evil.example", "/x?y=1", "/A", `/${"a".repeat(81)}`, ""]) {
+      expect(leadContact({ name: "", email: "a@b.pl", source }, at).properties).toMatchObject({
+        lead_zrodlo: "czat",
+        lead_strona: "brak",
+      });
+    }
+  });
+});
+
+describe("sendLead (env, request, Resend)", () => {
+  let ip = 0;
+  const lead = {
+    name: "Jan",
+    email: "jan@example.pl",
+    message: "Potrzebuję pomocy",
+    source: "/kontakt",
+  };
+  const ok = () => new Response("{}", { status: 200 });
+  const pathOf = (call: unknown[]) => new URL(call[0] as string).pathname;
+
+  beforeEach(() => {
+    ip += 1;
+    header.value = `203.0.113.${ip}`; // a fresh client per test, the limiter is module-wide
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("emails Kamil and saves the lead as a contact", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await sendLead(lead)).toEqual({ ok: true });
+    expect(fetchMock.mock.calls.map(pathOf).sort()).toEqual(["/contacts", "/emails"]);
+    const contact = fetchMock.mock.calls.find((c) => pathOf(c) === "/contacts");
+    const body = JSON.parse((contact?.[1] as RequestInit).body as string);
+    expect(body).toMatchObject({
+      email: "jan@example.pl",
+      unsubscribed: true,
+      properties: { lead_zrodlo: "formularz", lead_strona: "/kontakt" },
+    });
+    expect(body).not.toHaveProperty("first_name");
+    const email = fetchMock.mock.calls.find((c) => pathOf(c) === "/emails");
+    expect(JSON.parse((email?.[1] as RequestInit).body as string)).toMatchObject({
+      to: ["hello@kamiljan.com"],
+      reply_to: "jan@example.pl",
+      subject: "New lead from kamiljan.com: Jan",
+    });
+  });
+
+  it("still reports delivered when only the contact write fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (url: string) =>
+          url.endsWith("/contacts") ? new Response("down", { status: 500 }) : ok(),
+        ),
+    );
+    expect(await sendLead(lead)).toEqual({ ok: true });
+  });
+
+  it("reports send-failed when the email is refused or the request throws", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockImplementation(async (url: string) =>
+          url.endsWith("/emails") ? new Response("no", { status: 403 }) : ok(),
+        ),
+    );
+    expect(await sendLead(lead)).toEqual({ ok: false, error: "send-failed" });
+    header.value = "203.0.113.250";
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("ECONNRESET")));
+    expect(await sendLead(lead)).toEqual({ ok: false, error: "send-failed" });
+  });
+
+  it("writes nothing for a honeypot, a bad address, an empty message or a missing key", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(await sendLead({ ...lead, hp: "bot" })).toEqual({ ok: true });
+    expect(await sendLead({ ...lead, email: "nope" })).toEqual({ ok: false, error: "bad-email" });
+    expect(await sendLead({ ...lead, message: " " })).toEqual({ ok: false, error: "empty" });
+    vi.stubEnv("RESEND_API_KEY", "");
+    expect(await sendLead(lead)).toEqual({ ok: false, error: "unconfigured" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("answers within the deadline when the contact write hangs, the email decides", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockImplementation((url: string) =>
+            url.endsWith("/contacts") ? new Promise<Response>(() => {}) : Promise.resolve(ok()),
+          ),
+      );
+      const result = sendLead(lead);
+      await vi.advanceTimersByTimeAsync(4_000);
+      expect(await result).toEqual({ ok: true });
+      expect(console.warn).toHaveBeenCalledWith(
+        "[lead] contact write slower than the deadline, not awaited",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("refuses a sixth lead from one client within ten minutes", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(async () => ok()),
+    );
+    for (let i = 0; i < 5; i += 1) expect((await sendLead(lead)).ok).toBe(true);
+    expect(await sendLead(lead)).toEqual({ ok: false, error: "rate-limited" });
+  });
+
+  it("stops filing contacts past the hourly budget but still emails every lead", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    for (let i = 0; i < 31; i += 1) {
+      header.value = `192.0.2.${i}`; // distinct clients, so only the global budget applies
+      expect(await sendLead(lead)).toEqual({ ok: true });
+    }
+    const paths = fetchMock.mock.calls.map(pathOf);
+    expect(paths.filter((p) => p === "/emails")).toHaveLength(31);
+    expect(paths.filter((p) => p === "/contacts").length).toBeLessThanOrEqual(30);
+    expect(console.warn).toHaveBeenCalledWith(
+      "[lead] contact budget spent this hour, lead emailed but not filed",
+    );
   });
 });

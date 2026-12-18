@@ -13,5 +13,6 @@ export const submitLead = createServerFn({ method: "POST" })
     message: typeof data?.message === "string" ? data.message : "",
     transcript: Array.isArray(data?.transcript) ? data.transcript : [],
     hp: typeof data?.hp === "string" ? data.hp : "",
+    source: typeof data?.source === "string" ? data.source.slice(0, 100) : "",
   }))
   .handler(async ({ data }): Promise<LeadResult> => sendLead(data));

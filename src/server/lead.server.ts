@@ -14,6 +14,12 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 import { generateText } from "ai";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
+import {
+  createResend,
+  upsertContact,
+  type ContactWrite,
+  type Resend,
+} from "./resendContacts.server";
 
 const MODEL = "claude-haiku-4-5-20251001";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -34,6 +40,8 @@ export type LeadInput = {
   message?: string;
   transcript?: LeadMessage[];
   hp?: string; // honeypot, real users never fill this
+  /** "chat", or the path of the page the consultation form sat on (e.g. "/kontakt"). */
+  source?: string;
 };
 export type LeadResult = { ok: true } | { ok: false; error: string };
 
@@ -45,6 +53,40 @@ export type LeadResult = { ok: true } | { ok: false; error: string };
 // in-memory is enough here.
 const perClient = createLimiter({ windowMs: 10 * 60_000, max: 5 });
 const briefBudget = createLimiter({ windowMs: 60 * 60_000, max: 40 });
+// Contact writes per instance: the address is never verified, so a script must not be able to
+// fill the list (or the plan's contact limit) with other people's addresses. Past 30 an hour the
+// lead is still emailed, only not filed.
+const contactBudget = createLimiter({ windowMs: 60 * 60_000, max: 30 });
+// The visitor waits at most this long for the contact write; the email decides the result.
+const CONTACT_DEADLINE_MS = 4_000;
+
+// A page path as the consultation form sends it; anything else is not stored.
+const PAGE_RX = /^\/[a-z0-9/_-]{0,80}$/;
+
+/**
+ * The Resend contact for one lead, so every lead lands in the same list as the course waitlist.
+ * A NEW contact is created unsubscribed: writing to Kamil is not consent to a newsletter, so a
+ * broadcast to the list never reaches a lead. An existing contact keeps its subscription
+ * (upsertContact never resubscribes without `resubscribe`). The name goes to `lead_imie`, not
+ * first_name, so a lead never renames a waitlist member. Pure: `at` is passed in.
+ */
+export function leadContact(
+  lead: { name: string; email: string; source?: string },
+  at: Date,
+): ContactWrite {
+  const page = lead.source && PAGE_RX.test(lead.source) ? lead.source : "";
+  return {
+    email: lead.email.toLowerCase(),
+    properties: {
+      lead_zrodlo: page ? "formularz" : "czat",
+      lead_strona: page || "brak",
+      lead_imie: lead.name || "brak",
+      lead_data: at.toISOString().slice(0, 10),
+    },
+    unsubscribed: true,
+    tag: "lead",
+  };
+}
 
 /** HTML-escape a string. Pure — exported for tests, no I/O. */
 export function esc(s: string) {
@@ -90,6 +132,10 @@ async function buildBrief(transcript: LeadMessage[], message: string): Promise<s
   }
 }
 
+/**
+ * Sends the lead to Kamil and saves it as a Resend contact, in parallel. The visitor's result is the
+ * email's: a lead that reached Kamil's inbox is delivered even if the list write failed (it is logged).
+ */
 export async function sendLead(input: LeadInput): Promise<LeadResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -138,19 +184,45 @@ export async function sendLead(input: LeadInput): Promise<LeadResult> {
     (summary ? `AI brief:\n${summary}\n\n` : "") +
     (tr ? `--- transcript ---\n${tr}` : "");
 
+  const resend = createResend(apiKey);
+  const [sent] = await Promise.all([
+    deliverLead(resend, {
+      from,
+      to: [to],
+      reply_to: email,
+      subject: `New lead from kamiljan.com: ${name || email}`,
+      html,
+      text,
+    }),
+    fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now),
+  ]);
+  return sent;
+}
+
+/** Files the lead in Resend Contacts, within the hourly budget and a short deadline. Never throws. */
+async function fileLead(resend: Resend, c: ContactWrite, now: number): Promise<boolean> {
+  if (!contactBudget.hit("all", now)) {
+    console.warn("[lead] contact budget spent this hour, lead emailed but not filed");
+    return false;
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<boolean>((resolve) => {
+    timer = setTimeout(() => {
+      console.warn("[lead] contact write slower than the deadline, not awaited");
+      resolve(false);
+    }, CONTACT_DEADLINE_MS);
+  });
   try {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email,
-        subject: `New lead from kamiljan.com: ${name || email}`,
-        html,
-        text,
-      }),
-    });
+    return await Promise.race([upsertContact(resend, c), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function deliverLead(resend: Resend, msg: Record<string, unknown>): Promise<LeadResult> {
+  try {
+    // Same client as the contact write: 10 s timeout, so a hung Resend never holds the form.
+    const r = await resend("/emails", "POST", msg);
     if (!r.ok) {
       console.error("[lead] Resend rejected the email", { status: r.status });
       return { ok: false, error: "send-failed" };
