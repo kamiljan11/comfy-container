@@ -104,13 +104,19 @@ export function introFrame(s: IntroScript, t: number, plan: IntroPlan = introPla
 }
 
 export const HERO = {
-  startMs: 600, // hero builds first, then the terminal starts typing
+  startMs: 600, // the terminal fades in, then starts typing; each line builds a part of the hero
   perCharMs: 55,
   outAfterMs: 250, // command typed -> its output appears
   lineGapMs: 700, // output -> next command
 } as const;
 
-export type HeroLine = { cmd: string; out: string };
+/** A hero terminal line; `builds` names the part of the hero it builds once its output prints. */
+export type HeroLine = { cmd: string; out: string; builds?: string };
+
+/** The hero parts built by the first `finished` lines, for the page's data-built attribute. */
+export function builtParts(lines: ReadonlyArray<HeroLine>, finished: number): string[] {
+  return lines.slice(0, finished).flatMap((l) => (l.builds ? [l.builds] : []));
+}
 
 export type HeroTerminalFrame = {
   lines: Array<{ cmd: string; out: string | null }>; // out null = not printed yet

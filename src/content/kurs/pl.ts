@@ -472,9 +472,20 @@ export const intro = {
   done: "Gotowe. Ten terminal zostaje na stronie.",
   agentsDone: "agenty skończyły",
   docking: "Zwijam sesję do strony…",
+  // each command builds its part of the hero when its output prints (kurs.css [data-built])
   heroLines: [
-    { cmd: "co dostanę?", out: "18 lekcji · 60 krótkich filmików · zadanie po każdej lekcji" },
-    { cmd: "pokaż drogę od zera", out: "rysuję schody: rozmowa → aplikacje → Claude pracuje sam" },
+    { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
+    {
+      cmd: "dodaj konkrety",
+      out: "18 lekcji · 60 krótkich filmików · zadanie po każdej lekcji",
+      builds: "facts",
+    },
+    { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
+    {
+      cmd: "narysuj drogę od zera",
+      out: "rozmowa → aplikacje → Claude pracuje sam",
+      builds: "stairs",
+    },
   ],
   skip: "pomiń animację",
   agentDone: "gotowe",

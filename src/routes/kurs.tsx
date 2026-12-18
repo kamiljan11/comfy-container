@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import kursCss from "../kurs.css?url";
+import { builtParts } from "../lib/kursIntro";
+import { INTRO_GATE_SCRIPT, markIntroSeen, shouldSkipIntro } from "../lib/kursIntroGate";
 import {
   author,
   CTA,
@@ -44,7 +46,8 @@ const TERM_ID = "kurs-term";
 
 /**
  * Hero stages. intro: the build session plays over a hidden hero (server render starts here, so
- * there is no flash). built: the hero rises in and its terminal types, then the stairs draw.
+ * there is no flash). built: the hero terminal types and each printed line builds its part of the
+ * hero (data-built: title, facts, actions, stairs).
  * still: everything shown at once (reduced motion, a #hash link, intro skipped). Without
  * JavaScript kurs.css shows the finished page (@media (scripting: none)).
  */
@@ -84,7 +87,11 @@ export const Route = createFileRoute("/kurs")({
       { rel: "stylesheet", href: kursCss },
       { rel: "canonical", href: "https://kamiljan.com/kurs" },
     ],
-    scripts: [{ type: "application/ld+json", children: faqJsonLd(faq) }],
+    scripts: [
+      { type: "application/ld+json", children: faqJsonLd(faq) },
+      // before the first paint: a returning visitor never sees the intro flash (kursIntroGate.ts)
+      { children: INTRO_GATE_SCRIPT },
+    ],
   }),
   component: KursPage,
 });
@@ -110,18 +117,37 @@ const SKIP_KEYS = new Set([
   "Home",
 ]);
 
+function safeSessionStorage(): Storage | null {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
 function KursPage() {
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
-  const [stairs, setStairs] = useState(false);
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || window.location.hash) setStage("still");
+  const [live, setLive] = useState(false);
+  const [printed, setPrinted] = useState(0);
+  const parts = builtParts(intro.heroLines, printed);
+  const stairs = parts.includes("stairs");
+  // Before paint: the intro plays once per session, never with reduced motion or on a #hash link.
+  useLayoutEffect(() => {
+    const storage = safeSessionStorage();
+    const skip = shouldSkipIntro({
+      reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      hash: window.location.hash,
+      storage,
+    });
+    setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
+    if (skip) setStage("still");
+    else markIntroSeen(storage); // marked as it starts, so a reload mid-intro does not replay it
   }, []);
   const built = useCallback(() => setStage("built"), []);
   const still = useCallback(() => setStage("still"), []);
-  const drawStairs = useCallback(() => setStairs(true), []);
+
   // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
   // scrolling/focus key shows the finished page at once.
   const animating = stage === "intro" || (stage === "built" && !stairs);
@@ -147,6 +173,8 @@ function KursPage() {
       className="kurs-page"
       lang="pl"
       data-stage={stage}
+      data-live={live ? "" : undefined}
+      data-built={stage === "built" ? parts.join(" ") : undefined}
       data-stairs={stage === "still" || stairs ? "" : undefined}
     >
       {stage === "intro" && <KursIntro targetId={TERM_ID} onDone={built} onSkip={still} />}
@@ -175,22 +203,27 @@ function KursPage() {
                 <MarkerUnderline />
               </span>
             </h1>
-            <p className="kurs-lead kurs-rise" style={rise(1)}>
+            <p className="kurs-lead kurs-rise" data-part="facts" style={rise(0)}>
               {hero.lead}
             </p>
-            <ul className="kurs-facts kurs-rise" style={rise(2)} aria-label="Kurs w liczbach">
+            <ul
+              className="kurs-facts kurs-rise"
+              data-part="facts"
+              style={rise(1)}
+              aria-label="Kurs w liczbach"
+            >
               {hero.facts.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            <div className="kurs-hero-actions kurs-rise" style={rise(3)}>
+            <div className="kurs-hero-actions kurs-rise" data-part="actions" style={rise(0)}>
               <Cta id={HERO_CTA_ID} />
               <a className="kurs-link" href="#program">
                 {hero.secondary}
               </a>
               <ArrowDoodle className="kurs-hero-arrow" />
             </div>
-            <p className="kurs-status kurs-rise" style={rise(4)}>
+            <p className="kurs-status kurs-rise" data-part="actions" style={rise(1)}>
               {hero.status}
             </p>
           </div>
@@ -200,7 +233,7 @@ function KursPage() {
               title={intro.bar}
               lines={intro.heroLines}
               running={stage === "built"}
-              onFinished={drawStairs}
+              onProgress={setPrinted}
             />
             <Stairs levels={levels} later={later} />
           </div>
