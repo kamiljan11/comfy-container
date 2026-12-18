@@ -1,24 +1,80 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { dancerMode, type DancerMode } from "../../lib/dancerTrip";
 
 /**
- * The prize for catching every bug under the lens: a row of Claudes dancing, each in its own style
- * (flamenco, hip-hop, disco, ballet; `styles` from content/kurs/pl.ts). Shown for a while after the
- * win, then they bow out (kurs.css). Decorative: hidden from screen readers; the score line under
- * the lens says the same in words. Reduced motion: they stand still in their poses.
+ * The prize for catching every bug under the lens: four Claudes, each dancing its own style
+ * (flamenco, hip-hop, disco, ballet; `styles` from content/kurs/pl.ts). They jump out of the lens like
+ * out of a portal (`origin`: where the last bug was caught), then go along with the reader
+ * (lib/dancerTrip): down the page at the bottom of the screen, a party with the robot at the signup
+ * button, running back up ahead of the eating robot, home in the top of the page. Decorative: hidden
+ * from screen readers. Reduced motion: they stand in their poses and move without the walk.
  */
-/** How long they dance before they leave (also with reduced motion, where CSS does not fade them). */
-const DANCE_MS = 12_600;
+export function ClaudeDancers({
+  origin,
+  styles,
+}: {
+  origin: { x: number; y: number } | null;
+  styles: readonly string[];
+}) {
+  const wonAt = useRef(0);
+  const [mode, setMode] = useState<DancerMode>("portal");
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
 
-export function ClaudeDancers({ show, styles }: { show: boolean; styles: readonly string[] }) {
-  const [gone, setGone] = useState(false);
   useEffect(() => {
-    if (!show) return;
-    const t = window.setTimeout(() => setGone(true), DANCE_MS);
-    return () => window.clearTimeout(t);
-  }, [show]);
-  if (!show || gone) return null;
+    if (!origin) return;
+    wonAt.current = performance.now();
+    setAt(origin);
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      const hero = document.querySelector(".kurs-hero")?.getBoundingClientRect();
+      const end = document.querySelector('[data-thread="end"]');
+      const next = dancerMode({
+        sinceWin: performance.now() - wonAt.current,
+        rewinding: document.querySelector(".kurs-thread[data-rewind]") !== null,
+        endLit: end?.hasAttribute("data-lit") ?? false,
+        heroInView: hero ? hero.bottom > window.innerHeight * 0.55 : false,
+      });
+      setMode(next);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const phone = w <= 640;
+      // where the group stands: (x, y) = its bottom centre on screen
+      if (next === "portal") setAt(origin);
+      else if (next === "party" && end) {
+        const r = end.getBoundingClientRect();
+        setAt({ x: r.left + r.width / 2, y: r.top - 12 });
+      } else if (next === "flee") setAt({ x: w / 2, y: phone ? 190 : 230 });
+      else if (next === "home" && hero) {
+        setAt({
+          x: hero.left + hero.width * (phone ? 0.5 : 0.62),
+          y: Math.min(hero.bottom, h) - 24,
+        });
+      } else setAt({ x: w / 2, y: h - (phone ? 84 : 16) });
+    };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(place);
+    };
+    // after the portal, and now and then (the thread and the robot change without a scroll)
+    const tick = window.setInterval(soon, 400);
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    return () => {
+      window.clearInterval(tick);
+      window.removeEventListener("scroll", soon);
+      window.removeEventListener("resize", soon);
+      cancelAnimationFrame(frame);
+    };
+  }, [origin]);
+
+  if (!origin || !at) return null;
   return (
-    <div className="kurs-dancers" aria-hidden="true">
+    <div
+      className="kurs-dancers"
+      aria-hidden="true"
+      data-mode={mode}
+      style={{ left: `${Math.round(at.x)}px`, top: `${Math.round(at.y)}px` }}
+    >
       {styles.map((label, i) => (
         <figure key={label} className={`kurs-claude is-${i}`}>
           <svg viewBox="0 0 80 110" className="kurs-claude-body">

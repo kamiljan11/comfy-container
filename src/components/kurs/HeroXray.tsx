@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import type { XrayLine } from "../../lib/heroXray";
+import { xrLabel, xxd } from "../../lib/heroXray";
+import { PORTAL_MS } from "../../lib/dancerTrip";
 import { BUGS, bugAt, catchBug, liveSpots } from "../../lib/lensGame";
 
 /** Five kinds of bug, so the hunt is not five copies of one. */
@@ -54,31 +55,39 @@ function BugShape({ look }: { look: BugLook }) {
 }
 
 /**
- * The lens over the hero copy: where the pointer is, a circle shows what is "under" the page, the
- * commands to Claude and the markup they wrote. Mouse and pen only (hover); touch, keyboard and
+ * The lens over the hero: where the pointer is, a circle shows the page's blueprint, an x-ray of the
+ * same hero with every element in its own place (a copy of the real markup, measured live): outlined,
+ * tagged with its selector, font, size on screen and the terminal command that built it; the terminal
+ * shows its own bytes (xxd). Like the reference (krokowski.pl): it does not cover the page, it shows
+ * what is behind it. Mouse and pen only (hover); touch, keyboard and
  * screen readers get the page as it is, so the layer is aria-hidden. `area` = the element the lens
  * moves over; it gets data-xray while the lens is out.
  *
  * A game under it (lib/lensGame): bugs hide in the code; a click with the lens on one catches it.
- * `onCatch(n)` reports the count so the page can show the score.
+ * `onCatch(n, at)` reports the count and where on screen the bug was caught (the last one opens the
+ * portal the dancing Claudes jump out of). `portal`: the hunt is won, the lens swirls and closes.
  */
 export function HeroXray({
   area,
-  lines,
+  commands,
   enabled,
   onCatch,
+  portal = false,
   secret,
   touch = false,
 }: {
   area: RefObject<HTMLElement | null>;
-  lines: ReadonlyArray<XrayLine>;
+  /** which command built which part of the hero (lib/heroXray heroCommands) */
+  commands: Readonly<Record<string, string>>;
   enabled: boolean;
   /** on a touch screen the reader switched the x-ray on (the badge): a finger moves the lens */
   touch?: boolean;
   /** a line only the lens shows: the game's invitation */
   secret?: string;
   /** the number of bugs caught so far */
-  onCatch?: (caught: number) => void;
+  onCatch?: (caught: number, at: { x: number; y: number }) => void;
+  /** the hunt is won: the lens opens as a portal, then closes for good */
+  portal?: boolean;
 }) {
   const layer = useRef<HTMLDivElement>(null);
   const [caught, setCaught] = useState<ReadonlySet<number>>(() => new Set());
@@ -126,7 +135,7 @@ export function HeroXray({
         if (next === caughtRef.current) return;
         caughtRef.current = next;
         setCaught(next);
-        onCatchRef.current?.(next.size);
+        onCatchRef.current?.(next.size, { x: e.clientX, y: e.clientY });
       };
       // a bug takes the click itself (it sits above the page, and only inside the lens: clip-path)
       const onBug = (e.target as Element | null)?.closest<SVGElement>(".kurs-xray-bug");
@@ -170,17 +179,123 @@ export function HeroXray({
     };
   }, [area, enabled, touch]);
 
+  // The blueprint: a copy of the hero's own markup, laid over it exactly, each element tagged
+  // (xrLabel); the terminal swapped for its bytes (xxd). Built when the lens comes out, measured then.
+  const blueprint = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = area.current;
+    const bp = blueprint.current;
+    if (!el || !bp || !enabled) return;
+    const TAGGED =
+      "h1, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term, .kurs-stairs";
+    const build = () => {
+      const grid = el.querySelector<HTMLElement>(".kurs-hero-grid");
+      if (!grid) return;
+      const copy = grid.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+      // the badge keeps its room (the column lays out the same), it just is not drawn
+      copy
+        .querySelectorAll<HTMLElement>(".kurs-xray-hint")
+        .forEach((n) => (n.style.visibility = "hidden"));
+      const hb = el.getBoundingClientRect();
+      const gb = grid.getBoundingClientRect();
+      copy.style.cssText = `position:absolute;margin:0;left:${gb.left - hb.left}px;top:${gb.top - hb.top}px;width:${gb.width}px`;
+      const real = [...grid.querySelectorAll<HTMLElement>(TAGGED)];
+      const copies = [...copy.querySelectorAll<HTMLElement>(TAGGED)];
+      real.forEach((o, i) => {
+        const c = copies[i];
+        if (!c) return;
+        const cs = getComputedStyle(o);
+        const r = o.getBoundingClientRect();
+        const part =
+          o.tagName === "H1"
+            ? "title"
+            : o.classList.contains("kurs-stairs")
+              ? "stairs"
+              : o.closest<HTMLElement>("[data-part]")?.dataset.part;
+        c.classList.add("kurs-xr-box");
+        c.setAttribute(
+          "data-xr-label",
+          xrLabel({
+            tag: o.tagName,
+            className: typeof o.className === "string" ? o.className : "",
+            font: cs.fontFamily,
+            fontSize: cs.fontSize,
+            width: r.width,
+            height: r.height,
+            cmd: part ? commands[part] : undefined,
+          }),
+        );
+      });
+      // the terminal: its own text as raw bytes
+      const body = copy.querySelector(".kurs-term-body");
+      const text = grid.querySelector(".kurs-term-body")?.textContent ?? "";
+      if (body) {
+        const pre = document.createElement("pre");
+        pre.className = "kurs-xr-hex";
+        pre.textContent = xxd(text.replace(/\s+/g, " ").trim()).slice(0, 14).join("\n");
+        body.replaceChildren(pre);
+      }
+      // a picture, not a second page: no links or buttons in it (same classes, so it looks alike);
+      // the heading stays a heading so it lays out the same; the layer is aria-hidden and lives
+      // only while the lens is out
+      copy.querySelectorAll("a, button").forEach((n) => {
+        const twin = document.createElement("span");
+        for (const at of n.attributes) {
+          if (at.name !== "href" && at.name !== "type") twin.setAttribute(at.name, at.value);
+        }
+        twin.append(...n.childNodes);
+        n.replaceWith(twin);
+      });
+      bp.replaceChildren(copy);
+    };
+    // only while the lens is out (data-xray): the copy repeats the hero's classes, and a page that
+    // nobody is x-raying should not carry it
+    let t = 0;
+    const sync = () => {
+      window.clearTimeout(t);
+      if (el.hasAttribute("data-xray")) {
+        if (!bp.firstChild) build();
+      } else {
+        // after the lens has shrunk shut
+        t = window.setTimeout(() => {
+          if (!el.hasAttribute("data-xray")) bp.replaceChildren();
+        }, 400);
+      }
+    };
+    const mo = new MutationObserver(sync);
+    mo.observe(el, { attributes: true, attributeFilter: ["data-xray"] });
+    sync();
+    const rebuild = () => {
+      if (el.hasAttribute("data-xray")) build();
+    };
+    window.addEventListener("resize", rebuild);
+    return () => {
+      mo.disconnect();
+      window.clearTimeout(t);
+      window.removeEventListener("resize", rebuild);
+      bp.replaceChildren();
+    };
+  }, [area, enabled, commands]);
+
+  // won: the lens stays open where it is and swirls (kurs.css data-portal), the Claudes jump out,
+  // then it closes; `enabled` is off by then, so it does not open again
+  useEffect(() => {
+    const el = area.current;
+    if (!portal || !el) return;
+    el.setAttribute("data-portal", "");
+    const t = window.setTimeout(() => {
+      el.removeAttribute("data-portal");
+      el.removeAttribute("data-xray");
+    }, PORTAL_MS);
+    return () => window.clearTimeout(t);
+  }, [area, portal]);
+
   return (
     <div className="kurs-xray" ref={layer} aria-hidden="true">
-      <pre>
-        {secret && <span className="kurs-xray-secret">{`// ${secret}\n`}</span>}
-        {lines.map((l, i) => (
-          <span key={i} className={l.kind === "cmd" ? "is-cmd" : undefined}>
-            {l.text}
-            {"\n"}
-          </span>
-        ))}
-      </pre>
+      {/* the blueprint copy of the hero goes here (built in the browser, see the effect above) */}
+      <div className="kurs-xr-bp" ref={blueprint} />
+      {secret && <p className="kurs-xray-secret">{`// ${secret}`}</p>}
       {BUGS.map((b, i) => (
         <svg
           key={i}

@@ -10,7 +10,7 @@ import {
 } from "react";
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
-import { xraySource } from "../lib/heroXray";
+import { heroCommands } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
 import { INTRO_GATE_SCRIPT, shouldSkipIntro, startsAtTop } from "../lib/kursIntroGate";
@@ -212,6 +212,10 @@ function KursPage() {
     const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
     const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
     tipSection.current = order.indexOf(id);
+    // sections the tip has passed count as typed, also one it skipped in a single frame of a fast
+    // catch-up; so do sections it passes while running back: none is typed later out of turn
+    for (const h of order.slice(0, Math.max(0, order.indexOf(id)))) typedIds.current.add(h);
+    if (rewinding.current) typedIds.current.add(id);
     const { now, after } = sectionsToReveal(order, id);
     for (const h of now) byId(h)?.setAttribute("data-said", "");
     if (!after) return;
@@ -225,8 +229,14 @@ function KursPage() {
   const [printed, setPrinted] = useState(0);
   const heroTop = useRef<HTMLElement>(null);
   const [bugsCaught, setBugsCaught] = useState(0);
+  // where the last bug was caught: the portal the dancing Claudes jump out of
+  const [portalAt, setPortalAt] = useState<{ x: number; y: number } | null>(null);
+  const onCatch = useCallback((n: number, at: { x: number; y: number }) => {
+    setBugsCaught(n);
+    if (n >= BUGS.length) setPortalAt(at);
+  }, []);
   const [lensTouch, setLensTouch] = useState(false);
-  const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
+  const xrayCommands = useMemo(() => heroCommands(intro.heroLines), []);
   const parts = builtParts(intro.heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
   const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
@@ -330,9 +340,10 @@ function KursPage() {
         {/* the lens works over the whole top of the page, like the reference (krokowski.pl), and nowhere else */}
         <HeroXray
           area={heroTop}
-          lines={xray}
-          enabled={!animating}
-          onCatch={setBugsCaught}
+          commands={xrayCommands}
+          enabled={!animating && portalAt === null}
+          onCatch={onCatch}
+          portal={portalAt !== null}
           touch={lensTouch}
           secret={scoreLine(0, BUGS.length, intro.lensGame)}
         />
@@ -396,20 +407,20 @@ function KursPage() {
               <button
                 type="button"
                 className="kurs-xray-hint-touch"
+                aria-label={intro.xrayTouchLabel}
                 aria-pressed={lensTouch}
                 onClick={() => setLensTouch((on) => !on)}
               >
                 {lensTouch ? intro.xrayTouchOff : intro.xrayTouchOn}
               </button>
-              {bugsCaught > 0 && (
-                <span
-                  role="status"
-                  className="kurs-xray-score"
-                  data-won={bugsCaught >= BUGS.length ? "" : undefined}
-                >
-                  {scoreLine(bugsCaught, BUGS.length, intro.lensGame)}
-                </span>
-              )}
+              {/* always there (empty until a catch), so a screen reader announces the score */}
+              <span
+                role="status"
+                className="kurs-xray-score"
+                data-won={bugsCaught >= BUGS.length ? "" : undefined}
+              >
+                {bugsCaught > 0 ? scoreLine(bugsCaught, BUGS.length, intro.lensGame) : ""}
+              </span>
             </p>
           </div>
           <div className="kurs-hero-side">
@@ -688,7 +699,7 @@ function KursPage() {
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
-      <ClaudeDancers show={bugsCaught >= BUGS.length} styles={intro.lensGame.dancers} />
+      <ClaudeDancers origin={portalAt} styles={intro.lensGame.dancers} />
     </main>
   );
 }

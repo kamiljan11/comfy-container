@@ -529,6 +529,8 @@ export const intro = {
   xrayTouchOn:
     "włącz rentgen i przesuń palcem po górze strony: pod spodem są polecenia, które ją zbudowały",
   xrayTouchOff: "wyłącz rentgen",
+  /** the switch's name for a screen reader (its state is aria-pressed) */
+  xrayTouchLabel: "rentgen",
   /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
   lensGame: {
     start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",

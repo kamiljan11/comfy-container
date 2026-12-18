@@ -31,8 +31,12 @@ html:has(.kurs-page) {
   --k-rewind: #f97316;
   --k-danger: #e5383b;
   --k-happy: #3a86ff;
-  /* the x-ray's code, the bug hunt's bugs, and Claude's orange */
-  --k-xray-ink: #7dd3fc;
+  /* the lens's blueprint, the bug hunt's bugs, and Claude's orange */
+  --k-bp: #0b1220;
+  --k-bp-grid: rgba(96, 165, 250, 0.14);
+  --k-bp-ink: #60a5fa;
+  --k-bp-tag: #2563eb;
+  --k-bp-hex: #93c5fd;
   --k-bug-violet: #a78bfa;
   --k-bug-green: #4ade80;
   --k-claude: #d97757;
@@ -1856,34 +1860,78 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   pointer-events: none;
   /* a picture of the code, not page text: Ctrl+A and copying skip it */
   user-select: none;
-  /* the code lines up with the page's own column */
-  padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
-  /* an x-ray, not a cover: the page under the lens stays readable, seen as a negative, and the
-     commands that built it show through faintly (the lens must not hide the copy) */
-  background: transparent;
-  backdrop-filter: invert(1) hue-rotate(180deg);
-  color: color-mix(in srgb, var(--k-xray-ink) 45%, transparent);
-  font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
+  /* a blueprint of the same hero: dark paper with a grid; the copy of the page inside it lines up
+     with the real one (HeroXray), so the lens shows what is behind each element, not a cover */
+  background-color: var(--k-bp);
+  background-image:
+    linear-gradient(var(--k-bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--k-bp-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
   clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
   transition: clip-path 0.25s var(--ease-expo, ease-out);
   overflow: hidden;
 }
-.kurs-xray pre {
+/* the copy: every element outlined in blue, text as a wire outline, nothing filled */
+.kurs-xr-bp,
+.kurs-xr-bp * {
+  animation: none !important;
+  transition: none !important;
+}
+.kurs-xr-bp * {
+  color: transparent !important;
+  -webkit-text-stroke: 0.7px var(--k-bp-ink);
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--k-bp-ink) 40%, transparent) !important;
+  box-shadow: none !important;
+  text-decoration-color: var(--k-bp-ink) !important;
+}
+.kurs-xr-bp svg * {
+  fill: none !important;
+  stroke: var(--k-bp-ink) !important;
+}
+.kurs-xr-box {
+  position: relative;
+  outline: 1px dashed color-mix(in srgb, var(--k-bp-ink) 75%, transparent);
+  outline-offset: 4px;
+}
+/* each element's tag: selector · font · size · the command that built it */
+.kurs-xr-box::before {
+  content: attr(data-xr-label);
+  position: absolute;
+  left: -5px;
+  bottom: calc(100% + 6px);
+  z-index: 1;
+  padding: 2px 7px;
+  font: 600 11px/1.4 var(--font-mono, ui-monospace, monospace);
+  color: #fff !important;
+  -webkit-text-stroke: 0;
+  background: var(--k-bp-tag) !important;
+  white-space: nowrap;
+}
+/* the terminal as its own bytes */
+.kurs-xr-bp .kurs-xr-hex {
   margin: 0;
-  font: inherit;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  font: 500 11px/1.6 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-bp-hex) !important;
+  -webkit-text-stroke: 0;
+  white-space: pre;
+  overflow: hidden;
 }
-.kurs-xray .is-cmd {
-  color: color-mix(in srgb, var(--k-marker) 60%, transparent);
+.kurs-xray-secret {
+  position: absolute;
+  left: max(24px, calc((100% - 1120px) / 2 + 24px));
+  top: 104px;
+  margin: 0;
+  font: 700 0.82rem/1.4 var(--font-mono, ui-monospace, monospace);
 }
+
 .kurs-xray-ring {
   position: absolute;
   left: var(--x, 50%);
   top: var(--y, 50%);
-  width: 180px;
-  height: 180px;
-  margin: -90px 0 0 -90px;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
   border-radius: 50%;
   border: 3px solid var(--k-accent);
   box-shadow: 0 0 0 2px var(--k-paper);
@@ -1891,7 +1939,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   transition: opacity 0.2s;
 }
 .kurs-hero[data-xray] .kurs-xray {
-  clip-path: circle(90px at var(--x, 50%) var(--y, 50%));
+  clip-path: circle(130px at var(--x, 50%) var(--y, 50%));
 }
 .kurs-hero[data-xray] .kurs-xray-ring {
   opacity: 1;
@@ -2020,6 +2068,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   flex-basis: 100%;
   color: var(--k-accent-ink);
 }
+/* empty until the first catch: kept in the page for screen readers, takes no room */
+.kurs-xray-score:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .kurs-xray-score[data-won] {
   font-weight: 700;
 }
@@ -2077,20 +2132,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     display: block;
   }
 }
-/* x-ray switched on by touch: a finger moves the lens instead of scrolling the top of the page */
-.kurs-hero[data-xray-touch] {
-  touch-action: none;
-}
-/* the switch stays in reach while the x-ray holds the finger: pinned to the top of the screen */
-.kurs-hero[data-xray-touch] .kurs-xray-hint {
-  position: fixed;
-  top: 76px;
-  left: 50%;
-  z-index: 95;
-  translate: -50% 0;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
-}
-/* and the bugs slow down for a finger */
+/* x-ray switched on by touch: a tap puts the lens there (the page still scrolls under a drag),
+   and the bugs slow down for a finger */
 .kurs-hero[data-xray-touch] .kurs-xray-bug {
   animation-duration: 16s, 0.7s;
 }
@@ -2336,15 +2379,29 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   gap: 10px;
   pointer-events: none;
   opacity: 0;
-  transform: translate(12px, 12px) scale(0.4);
+  /* hidden = back in the terminal: it shrinks into where the terminal is (--jump-x/-y, ThreadBot) */
+  transform: translate(var(--jump-x, 12px), var(--jump-y, 12px)) scale(0.3);
   transform-origin: bottom right;
   transition:
-    opacity 0.3s ease-out,
-    transform 0.45s var(--ease-expo, ease-out);
+    opacity 0.35s ease-in,
+    transform 0.55s var(--ease-expo, ease-out);
 }
 .kurs-bot[data-shown] {
   opacity: 1;
   transform: none;
+  /* out of the terminal: a jump in an arc from it into the corner */
+  animation: kurs-bot-jump 0.7s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+@keyframes kurs-bot-jump {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--jump-x, 0), var(--jump-y, 0)) scale(1.3) rotate(-25deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--jump-x, 0) * 0.45), calc(var(--jump-y, 0) * 0.45 - 90px))
+      scale(1.1) rotate(10deg);
+  }
 }
 .kurs-bot .kurs-bot-say {
   margin: 0 0 22px;
@@ -2526,14 +2583,71 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 /* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style; about 12 s,
    then they bow out. Fixed along the bottom of the screen, never in the way of a click. ── */
 .kurs-dancers {
+  /* left/top: the group's bottom centre on screen, set by ClaudeDancers for its mode */
   position: fixed;
-  inset: auto 0 12px;
   z-index: 90;
   display: flex;
   justify-content: center;
-  gap: clamp(8px, 4vw, 56px);
+  gap: clamp(6px, 2.5vw, 28px);
   pointer-events: none;
-  animation: kurs-dancers-out 0.6s ease-in 12s forwards;
+  transform: translate(-50%, -100%);
+  transition:
+    left 0.9s ease-in-out,
+    top 0.9s ease-in-out;
+}
+/* out of the portal: from a dot in the lens, spinning, into full size */
+.kurs-dancers[data-mode="portal"] {
+  animation: kurs-portal-out 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes kurs-portal-out {
+  from {
+    transform: translate(-50%, -100%) scale(0) rotate(-200deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+/* running back up ahead of the robot: leaning forward, quick steps */
+.kurs-dancers[data-mode="flee"] .kurs-claude-body {
+  animation: kurs-run 0.24s ease-in-out infinite alternate !important;
+}
+.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-left {
+  animation: kurs-kick 0.24s ease-in-out infinite;
+}
+.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-right {
+  animation: kurs-kick 0.24s ease-in-out -0.12s infinite;
+}
+@keyframes kurs-run {
+  from {
+    transform: rotate(-14deg) translateY(0);
+  }
+  to {
+    transform: rotate(-14deg) translateY(-6px);
+  }
+}
+/* the lens as a portal when the hunt is won: the ring spins, grows, and closes */
+.kurs-hero[data-portal] .kurs-xray-ring {
+  opacity: 1;
+  border-style: dashed;
+  border-width: 4px;
+  animation: kurs-portal-ring 1.4s ease-in forwards;
+}
+.kurs-hero[data-portal] .kurs-xray {
+  clip-path: circle(130px at var(--x, 50%) var(--y, 50%));
+}
+@keyframes kurs-portal-ring {
+  30% {
+    transform: rotate(240deg) scale(1.25);
+  }
+  80% {
+    transform: rotate(600deg) scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(720deg) scale(0);
+    opacity: 0;
+  }
 }
 .kurs-claude {
   margin: 0;
@@ -2636,8 +2750,10 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-dancers,
-  .kurs-claude {
+  .kurs-claude,
+  .kurs-hero[data-portal] .kurs-xray-ring {
     animation: none;
+    transition: none;
   }
 }
 @media print {
@@ -2651,13 +2767,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     transform: translateY(60px) scale(0.6);
   }
 }
-@keyframes kurs-dancers-out {
-  to {
-    opacity: 0;
-    transform: translateY(40px);
-    visibility: hidden;
-  }
-}
+
 @keyframes kurs-flamenco {
   0%,
   100% {

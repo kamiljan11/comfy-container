@@ -60,3 +60,21 @@ export function aheadOfThread(
   if (readerIndex < tipIndex + 2 || readerIndex < 0) return [];
   return order.slice(0, Math.min(readerIndex, order.length - 1) + 1);
 }
+
+/**
+ * Whether the robot is out of the terminal: once the terminal has scrolled away above the screen, or,
+ * running back up, while the line's tip is still below the terminal (the robot rides it and eats; it
+ * jumps back into the terminal when the tip gets there). On a phone the terminal sits below the copy:
+ * not being on screen yet does not count.
+ */
+export function botOut(s: {
+  termBottom: number;
+  /** the screen's height: a terminal whole on screen has the robot back */
+  viewHeight: number;
+  rewinding: boolean;
+  tipY: number | null;
+}): boolean {
+  if (s.termBottom < 0) return true;
+  if (s.termBottom <= s.viewHeight) return false;
+  return s.rewinding && s.tipY !== null && s.tipY > s.termBottom + 24;
+}

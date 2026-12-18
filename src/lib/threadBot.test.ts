@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { aheadOfThread, revealDelay, sectionAt, sectionsToReveal, typedLength } from "./threadBot";
+import {
+  aheadOfThread,
+  botOut,
+  revealDelay,
+  sectionAt,
+  sectionsToReveal,
+  typedLength,
+} from "./threadBot";
 
 describe("aheadOfThread", () => {
   const order = ["a", "b", "c", "d"];
@@ -65,5 +72,24 @@ describe("sectionsToReveal", () => {
   });
   it("does nothing for an unknown section", () => {
     expect(sectionsToReveal(order, "x")).toEqual({ now: [], after: null });
+  });
+});
+
+describe("botOut", () => {
+  const view = 900;
+  it("out once the terminal has scrolled away above", () => {
+    expect(botOut({ termBottom: -5, viewHeight: view, rewinding: false, tipY: null })).toBe(true);
+  });
+  it("back in as soon as the terminal is on screen again, also running back", () => {
+    expect(botOut({ termBottom: 300, viewHeight: view, rewinding: false, tipY: 600 })).toBe(false);
+    expect(botOut({ termBottom: 300, viewHeight: view, rewinding: true, tipY: 600 })).toBe(false);
+  });
+  it("terminal still below the screen (a phone): out only when running back with the tip below it", () => {
+    expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: false, tipY: null })).toBe(
+      false,
+    );
+    expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: 1400 })).toBe(true);
+    expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: 1210 })).toBe(false);
+    expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: null })).toBe(false);
   });
 });
