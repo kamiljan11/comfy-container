@@ -1849,6 +1849,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   inset: 0;
   z-index: 3;
   pointer-events: none;
+  /* a picture of the code, not page text: Ctrl+A and copying skip it */
+  user-select: none;
   /* the code lines up with the page's own column */
   padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
   background: var(--k-ink);

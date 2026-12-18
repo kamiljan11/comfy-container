@@ -13,7 +13,7 @@ import { builtParts } from "../lib/kursIntro";
 import { xraySource } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
-import { INTRO_GATE_SCRIPT, shouldSkipIntro } from "../lib/kursIntroGate";
+import { INTRO_GATE_SCRIPT, shouldSkipIntro, startsAtTop } from "../lib/kursIntroGate";
 import {
   author,
   CTA,
@@ -138,6 +138,9 @@ const SKIP_KEYS = new Set([
   "Home",
 ]);
 
+/** Set on the first mount of /kurs in this document: a later mount is a navigation inside the site. */
+let mountedBefore = false;
+
 function KursPage() {
   const levelsRef = useRef<HTMLDivElement>(null);
   useScrollProgress(levelsRef, ".kurs-level");
@@ -232,9 +235,12 @@ function KursPage() {
   }, []);
   // A reload starts at the top (Kamil, 2026-12-18), also when the browser or the router remembered
   // the middle: the router restores scroll after mount, so the top is set again on the next frames.
-  // A #hash link keeps its section. (Intro skipping listens to wheel/touch/keys, not to this scroll.)
+  // A #hash link keeps its section; coming back inside the site keeps the router's place
+  // (startsAtTop). Intro skipping listens to wheel/touch/keys, not to this scroll.
   useEffect(() => {
-    if (window.location.hash) return;
+    const firstMount = !mountedBefore;
+    mountedBefore = true;
+    if (!startsAtTop({ hash: window.location.hash, firstMount })) return;
     const top = () => {
       if (window.scrollY !== 0) window.scrollTo(0, 0);
     };

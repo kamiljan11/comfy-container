@@ -539,6 +539,19 @@ test("a reload starts at the top, even from the middle of the page", async ({ pa
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
   await page.reload();
   await hydrated(page);
-  await page.waitForTimeout(500);
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("coming back to /kurs inside the site keeps the place", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const link = page.locator('.kurs-form a[href*="polityka-prywatnosci"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  await link.click();
+  await page.waitForURL(/polityka-prywatnosci/);
+  await page.goBack();
+  await page.waitForURL(/\/kurs/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
 });

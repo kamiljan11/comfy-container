@@ -16,6 +16,15 @@ export type IntroEnv = {
   hash: string;
 };
 
+/**
+ * Whether the page is set to the top on mount: on the first mount in this document (a load or a
+ * reload) without a #hash. A later mount is a navigation inside the site (back from the privacy
+ * policy, say): there the router puts the reader back where they were.
+ */
+export function startsAtTop(env: { hash: string; firstMount: boolean }): boolean {
+  return env.firstMount && env.hash === "";
+}
+
 /** True when the intro must not play. */
 export function shouldSkipIntro(env: IntroEnv): boolean {
   return env.reducedMotion || env.hash !== "";

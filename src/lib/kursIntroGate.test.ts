@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INTRO_GATE_SCRIPT, INTRO_SKIP_ATTR, shouldSkipIntro } from "./kursIntroGate";
+import { INTRO_GATE_SCRIPT, INTRO_SKIP_ATTR, shouldSkipIntro, startsAtTop } from "./kursIntroGate";
 
 const fresh = { reducedMotion: false, hash: "" };
 
@@ -11,6 +11,18 @@ describe("shouldSkipIntro", () => {
   it("skips it with reduced motion or on a link to a section", () => {
     expect(shouldSkipIntro({ ...fresh, reducedMotion: true })).toBe(true);
     expect(shouldSkipIntro({ ...fresh, hash: "#zapis" })).toBe(true);
+  });
+});
+
+describe("startsAtTop", () => {
+  it("a load or reload without a #hash starts at the top", () => {
+    expect(startsAtTop({ hash: "", firstMount: true })).toBe(true);
+  });
+  it("a #hash link keeps its section", () => {
+    expect(startsAtTop({ hash: "#zapis", firstMount: true })).toBe(false);
+  });
+  it("coming back inside the site keeps the router's place", () => {
+    expect(startsAtTop({ hash: "", firstMount: false })).toBe(false);
   });
 });
 
