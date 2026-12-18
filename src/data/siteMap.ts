@@ -23,7 +23,7 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Roles, companies, experience" },
     { to: "/claude", label: "AI system", hint: "How I build with AI agents" },
-    { to: "/ksiazki", label: "Books", hint: "Two free guidebooks" },
+    { to: "/ksiazki", label: "Books", hint: "Practical spirituality, two free guides" },
     { to: "/kurs", label: "Claude course", hint: "Waitlist, course in Polish" },
   ],
   pl: [
@@ -37,7 +37,7 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Role, firmy, doświadczenie" },
     { to: "/claude", label: "System AI", hint: "Jak buduję z agentami AI" },
-    { to: "/ksiazki", label: "Książki", hint: "Dwa darmowe przewodniki" },
+    { to: "/ksiazki", label: "Książki", hint: "Praktyczna duchowość, dwa darmowe przewodniki" },
     { to: "/kurs", label: "Kurs Claude", hint: "Zapisy na listę oczekujących" },
   ],
 };
