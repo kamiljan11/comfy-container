@@ -158,3 +158,15 @@ test("on a phone the intro fades in place and the page is built", async ({ brows
   await expect(page.locator("h1.kurs-h1")).toBeInViewport();
   await ctx.close();
 });
+
+test("the author section shows Kamil's photo", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  const photo = page.locator("img.kurs-author-photo");
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute("alt", "Kamil Jan");
+  // the file really loads (a broken path renders a 0-width image)
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+});
