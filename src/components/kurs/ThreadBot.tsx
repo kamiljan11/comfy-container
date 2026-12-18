@@ -49,14 +49,7 @@ export function ThreadBot({
       });
       // the terminal folds away as the robot comes out of it (kurs.css), and back
       term.toggleAttribute("data-bot-out", out);
-      setTerminalGone(
-        botOut({
-          termBottom: r.bottom,
-          viewHeight: window.innerHeight,
-          rewinding: thread?.hasAttribute("data-rewind") ?? false,
-          tipY: Number.isFinite(tip) ? tip : null,
-        }),
-      );
+      setTerminalGone(out);
       const el = bot.current;
       if (el) {
         const cx = r.left + r.width / 2;

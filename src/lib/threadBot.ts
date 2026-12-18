@@ -61,15 +61,16 @@ export function aheadOfThread(
   return order.slice(0, Math.min(readerIndex, order.length - 1) + 1);
 }
 
+/** The terminal's bottom above this share of the screen: the robot comes out of it. */
+export const BOT_OUT_AT = 0.3;
+
 /**
- * Whether the robot is out of the terminal: once the terminal has scrolled away above the screen, or,
+ * Whether the robot is out of the terminal: once the terminal is leaving the top of the screen (above
+ * BOT_OUT_AT of it, still in sight, so its turn into the robot is seen), or,
  * running back up, while the line's tip is still below the terminal (the robot rides it and eats; it
  * jumps back into the terminal when the tip gets there). On a phone the terminal sits below the copy:
  * not being on screen yet does not count.
  */
-/** The terminal's bottom above this share of the screen: the robot comes out of it. */
-export const BOT_OUT_AT = 0.3;
-
 export function botOut(s: {
   termBottom: number;
   /** the screen's height: a terminal whole on screen has the robot back */

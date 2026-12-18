@@ -2858,6 +2858,14 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   transform-origin: right bottom;
   opacity: 0;
   filter: blur(2px);
+  /* gone for clicks, focus and screen readers too, once it has folded */
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--ease-expo, ease-out),
+    opacity 0.4s ease-out,
+    filter 0.4s ease-out,
+    visibility 0s 0.5s;
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-term {
