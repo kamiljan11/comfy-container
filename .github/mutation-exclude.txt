@@ -26,3 +26,4 @@ src/components/kurs/HeroXray.tsx # podpiecie zdarzen lupy w hero /kurs; zrodlo p
 src/components/kurs/ThreadBot.tsx # render robota /kurs; czas pisania i sekcje w src/lib/threadBot.ts (testy); e2e/kurs.spec.ts sprawdza pisanie, nastroje i taniec — PR #148
 src/components/kurs/RobotFigure.tsx # sam rysunek SVG robota (dane rysunku), bez logiki — PR #148
 src/components/kurs/WaitlistForm.tsx # formularz zapisu: uklad pol i wywolanie joinWaitlist; walidacja w src/lib/waitlistInput.ts (testy), logika w src/server/waitlist.server.ts (testy); zachowanie i taniec przy przycisku sprawdza e2e/kurs.spec.ts — PR #148: 99 mutantow "no coverage", jak ConsultForm w PR #139
+src/components/kurs/ClaudeDancers.tsx # render i pozycje tanczacych krabow /kurs; tryb (portal/follow/party/flee/home) w src/lib/dancerTrip.ts (testy), piksele kraba w src/lib/pixelCrab.ts (testy); zachowanie sprawdza e2e/kurs.spec.ts — PR #152: 161 mutantow "no coverage" (vitest w node, bez DOM)

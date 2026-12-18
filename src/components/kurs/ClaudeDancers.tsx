@@ -1,8 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { dancerMode, type DancerMode } from "../../lib/dancerTrip";
+import { crabEyes, crabPixels } from "../../lib/pixelCrab";
+
+/** A terminal cell is about twice as tall as wide, so is each quadrant of a block character. */
+const CELL_H = 2;
+
+/** The crab, split once: claws (the outer columns), legs (the bottom rows), the body in between. */
+const CRAB = crabPixels();
+const CRAB_EYES = crabEyes();
+const CRAB_PARTS = {
+  claws: CRAB.pixels.filter((p) => p.y < 4 && (p.x <= 1 || p.x >= CRAB.width - 2)),
+  legs: CRAB.pixels.filter((p) => p.y >= 4),
+  body: CRAB.pixels.filter((p) => p.y < 4 && p.x > 1 && p.x < CRAB.width - 2),
+};
 
 /**
- * The prize for catching every bug under the lens: four small crabs, each dancing its own style
+ * The prize for catching every bug under the lens: four small pixel crabs (Claude Code's Clawd,
+ * Anthropic's mascot, shown as a nod to the tool; the owner accepted that), each dancing its own style
  * (flamenco, hip-hop, disco, ballet; `styles` from content/kurs/pl.ts, kept as data-style, no
  * captions). They jump out of the lens like
  * out of a portal (`origin`: where the last bug was caught), then go along with the reader
@@ -87,17 +101,37 @@ export function ClaudeDancers({
       {styles.map((style, i) => (
         // scattered, not in a row: each crab has its own spot around the group's point (kurs.css)
         <span key={style} className={`kurs-claude is-${i}`} data-style={style}>
-          <svg viewBox="0 0 48 36" className="kurs-claude-body">
-            {/* a small orange crab: claws up, eyes on stalks, legs to dance with */}
-            <path className="kurs-crab-claw is-left" d="M10 14 4 6q-3-4 1-5 3 0 3 4l3 6" />
-            <path className="kurs-crab-claw is-right" d="M38 14l6-8q3-4-1-5-3 0-3 4l-3 6" />
-            <ellipse className="kurs-crab-shell" cx="24" cy="20" rx="13" ry="9" />
-            <path className="kurs-crab-eyes" d="M20 11V7M28 11V7" />
-            <circle className="kurs-crab-eye" cx="20" cy="6" r="1.8" />
-            <circle className="kurs-crab-eye" cx="28" cy="6" r="1.8" />
-            <path className="kurs-claude-leg is-left" d="M13 24 7 30M15 27l-4 7" />
-            <path className="kurs-claude-leg is-right" d="M35 24l6 6M33 27l4 7" />
-            <path className="kurs-crab-smile" d="M21 21q3 2 6 0" />
+          <svg
+            viewBox={`0 0 ${CRAB.width} ${CRAB.height * CELL_H}`}
+            className="kurs-claude-body"
+            shapeRendering="crispEdges"
+          >
+            {/* Claude Code's pixel crab, from its start-up art (lib/pixelCrab): claws, body, legs */}
+            <g className="kurs-crab-claws">
+              {CRAB_PARTS.claws.map((p) => (
+                <rect key={`${p.x}-${p.y}`} x={p.x} y={p.y * CELL_H} width="1" height={CELL_H} />
+              ))}
+            </g>
+            <g className="kurs-crab-shell">
+              {CRAB_PARTS.body.map((p) => (
+                <rect key={`${p.x}-${p.y}`} x={p.x} y={p.y * CELL_H} width="1" height={CELL_H} />
+              ))}
+              {CRAB_EYES.map((p) => (
+                <rect
+                  key={`e${p.x}-${p.y}`}
+                  className="kurs-crab-eye"
+                  x={p.x}
+                  y={p.y * CELL_H}
+                  width="1"
+                  height={CELL_H}
+                />
+              ))}
+            </g>
+            <g className="kurs-claude-leg">
+              {CRAB_PARTS.legs.map((p) => (
+                <rect key={`${p.x}-${p.y}`} x={p.x} y={p.y * CELL_H} width="1" height={CELL_H} />
+              ))}
+            </g>
           </svg>
         </span>
       ))}

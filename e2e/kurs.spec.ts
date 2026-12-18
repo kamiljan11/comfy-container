@@ -799,6 +799,18 @@ test.describe("phone", () => {
     await expect(sw).toBeVisible();
     await sw.tap();
     await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // the lens opens over the badge: its secret shows at once, no second tap on the switch needed
+    await expect(page.locator(".kurs-xr-bp .kurs-xray-secret")).toContainText("znajdź 5 robaków");
+    const lens = await page.evaluate(() => {
+      const l = getComputedStyle(document.querySelector(".kurs-xray")!);
+      const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      const b = document
+        .querySelector(".kurs-hero > .kurs-hero-grid .kurs-xray-hint")!
+        .getBoundingClientRect();
+      return { y: parseFloat(l.getPropertyValue("--y")) + hero.top, top: b.top, bottom: b.bottom };
+    });
+    expect(lens.y).toBeGreaterThan(lens.top);
+    expect(lens.y).toBeLessThan(lens.bottom);
     // drag the lens onto a bug and tap it
     const bug = page.locator(".kurs-xray-bug").first();
     await expect(async () => {
@@ -825,6 +837,42 @@ test.describe("phone", () => {
     }).toPass({ timeout: 8000 });
     await sw.tap();
     await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("x-ray on: a bug on a link is caught by a tap; with no bug there the link works", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(150);
+    const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // pin a bug still on the signup button of the hero
+    const cta = page.locator(".kurs-hero > .kurs-hero-grid .kurs-hero-actions .kurs-btn");
+    await cta.evaluate((btn) =>
+      window.scrollTo({
+        top: btn.getBoundingClientRect().top + window.scrollY - 200,
+        behavior: "instant",
+      }),
+    );
+    await cta.evaluate((btn) => {
+      const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      const b = btn.getBoundingClientRect();
+      const bug = document.querySelector<SVGElement>(".kurs-xray-bug")!;
+      bug.style.animation = "none";
+      bug.style.left = `${((b.left + b.width / 2 - hero.left) / hero.width) * 100}%`;
+      bug.style.top = `${((b.top + b.height / 2 - hero.top) / hero.height) * 100}%`;
+    });
+    const url = page.url();
+    const box = await cta.boundingBox();
+    await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page.locator(".kurs-xray-bug").first()).toHaveAttribute("data-caught", "");
+    expect(page.url()).toBe(url);
+    // no bug left there: the same tap now follows the link
+    await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page).toHaveURL(/#zapis/);
   });
 
   test("nothing widens the page, from top to bottom and back", async ({ page }) => {

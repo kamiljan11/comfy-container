@@ -41,6 +41,7 @@ html:has(.kurs-page) {
   --k-bug-violet: #a78bfa;
   --k-bug-green: #4ade80;
   --k-claude: #d97757;
+  --k-crab-eye: #1f1e1d;
   --k-line: rgba(16, 34, 43, 0.12);
   --k-grid: rgba(14, 116, 144, 0.06);
   color-scheme: light;
@@ -2640,11 +2641,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-dancers[data-mode="flee"] .kurs-claude-body {
   animation: kurs-run 0.24s ease-in-out infinite alternate !important;
 }
-.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-left {
-  animation: kurs-kick 0.24s ease-in-out infinite;
-}
-.kurs-dancers[data-mode="flee"] .kurs-claude-leg.is-right {
-  animation: kurs-kick 0.24s ease-in-out -0.12s infinite;
+.kurs-dancers[data-mode="flee"] .kurs-claude-leg {
+  animation: kurs-crab-legs 0.12s steps(2) infinite;
 }
 @keyframes kurs-run {
   from {
@@ -2707,67 +2705,101 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 .kurs-claude-body {
   display: block;
-  width: 36px;
+  width: 40px;
   overflow: visible;
 }
-.kurs-crab-shell,
-.kurs-crab-claw {
+/* Clawd's colours: the body, dark eyes */
+.kurs-crab-shell rect,
+.kurs-crab-claws rect,
+.kurs-claude-leg rect {
   fill: var(--k-claude);
-  stroke: color-mix(in srgb, var(--k-claude) 60%, var(--k-ink));
-  stroke-width: 1.5;
 }
-.kurs-crab-eyes,
-.kurs-crab-smile,
+.kurs-crab-shell .kurs-crab-eye {
+  fill: var(--k-crab-eye);
+}
+.kurs-crab-claws,
 .kurs-claude-leg {
-  fill: none;
-  stroke: color-mix(in srgb, var(--k-claude) 55%, var(--k-ink));
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.kurs-crab-eye {
-  fill: var(--k-ink);
-}
-.kurs-claude-leg,
-.kurs-crab-claw {
   transform-box: fill-box;
+  transform-origin: center bottom;
 }
-.kurs-claude-leg {
-  transform-origin: center top;
-}
-.kurs-crab-claw.is-left {
-  transform-origin: right bottom;
-}
-.kurs-crab-claw.is-right {
-  transform-origin: left bottom;
-}
+/* the dances: frame by frame (steps), like pixel art */
 @media (prefers-reduced-motion: no-preference) {
-  /* flamenco: a turn and claws up */
+  /* flamenco: a sway from side to side, claws up and down */
   .kurs-claude.is-0 .kurs-claude-body {
-    animation: kurs-flamenco 1.2s ease-in-out infinite;
+    animation: kurs-crab-sway 1.2s steps(4) infinite alternate;
   }
-  .kurs-claude.is-0 .kurs-crab-claw {
-    animation: kurs-arms-up 0.6s ease-in-out infinite alternate;
+  .kurs-claude.is-0 .kurs-crab-claws {
+    animation: kurs-crab-claws 0.6s steps(2) infinite alternate;
   }
-  /* hip-hop: bounce and kick */
+  /* hip-hop: bounce, and now and then a spin on the head */
   .kurs-claude.is-1 .kurs-claude-body {
-    animation: kurs-bounce 0.42s ease-in-out infinite alternate;
+    animation: kurs-crab-hiphop 2.4s steps(12) infinite;
   }
-  .kurs-claude.is-1 .kurs-claude-leg.is-right {
-    animation: kurs-kick 0.84s ease-in-out infinite;
-  }
-  /* disco: one claw up, then down */
-  .kurs-claude.is-2 .kurs-crab-claw.is-right {
-    animation: kurs-point 0.5s steps(1) infinite;
-  }
+  /* disco: a moonwalk to the side and back */
   .kurs-claude.is-2 .kurs-claude-body {
-    animation: kurs-sway 1s ease-in-out infinite alternate;
+    animation: kurs-crab-moonwalk 1.6s steps(8) infinite alternate;
   }
-  /* ballet: a pirouette */
+  .kurs-claude.is-2 .kurs-claude-leg {
+    animation: kurs-crab-legs 0.4s steps(2) infinite;
+  }
+  /* ballet: up on its legs and a turn */
   .kurs-claude.is-3 .kurs-claude-body {
-    animation: kurs-pirouette 1.6s ease-in-out infinite;
+    animation: kurs-crab-turn 2s steps(10) infinite;
   }
-  .kurs-claude.is-3 .kurs-crab-claw {
-    animation: kurs-arms-up 1.6s ease-in-out infinite;
+  .kurs-claude.is-3 .kurs-crab-claws {
+    animation: kurs-crab-claws 1s steps(2) infinite alternate;
+  }
+}
+@keyframes kurs-crab-sway {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg) translateY(-2px);
+  }
+}
+@keyframes kurs-crab-claws {
+  to {
+    transform: translateY(-2px) scaleY(1.2);
+  }
+}
+@keyframes kurs-crab-hiphop {
+  0%,
+  50% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-6px);
+  }
+  75% {
+    transform: translateY(-10px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+@keyframes kurs-crab-moonwalk {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px) scaleX(-1);
+  }
+}
+@keyframes kurs-crab-legs {
+  to {
+    transform: translateY(-1px);
+  }
+}
+@keyframes kurs-crab-turn {
+  0% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-180deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-360deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2788,52 +2820,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   from {
     opacity: 0;
     transform: translateY(60px) scale(0.6);
-  }
-}
-
-@keyframes kurs-flamenco {
-  0%,
-  100% {
-    transform: rotate(-8deg);
-  }
-  50% {
-    transform: rotate(8deg) translateY(-4px);
-  }
-}
-@keyframes kurs-arms-up {
-  to {
-    transform: rotate(-50deg);
-  }
-}
-@keyframes kurs-bounce {
-  to {
-    transform: translateY(-10px) scaleY(0.96);
-  }
-}
-@keyframes kurs-kick {
-  50% {
-    transform: rotate(-55deg);
-  }
-}
-@keyframes kurs-point {
-  50% {
-    transform: rotate(110deg);
-  }
-}
-@keyframes kurs-sway {
-  to {
-    transform: translateX(10px) rotate(6deg);
-  }
-}
-@keyframes kurs-pirouette {
-  0% {
-    transform: perspective(200px) rotateY(0) translateY(0);
-  }
-  50% {
-    transform: perspective(200px) rotateY(180deg) translateY(-8px);
-  }
-  100% {
-    transform: perspective(200px) rotateY(360deg) translateY(0);
   }
 }
 
