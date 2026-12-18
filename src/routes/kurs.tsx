@@ -36,6 +36,7 @@ import {
   threadBotRewind,
   threadBotChangedMind,
   threadBotMyth,
+  threadBotLevel,
   threadBotSurprise,
   topicsLabel,
 } from "../content/kurs/pl";
@@ -171,16 +172,26 @@ function KursPage() {
   const [botMood, setBotMood] = useState<BotMood>(null);
   const moodTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(moodTimer.current), []);
+  // robot lines queue (busyUntil): a level or myth line waits until the current line is typed
+  const busyUntil = useRef(0);
+  const sayTimers = useRef<number[]>([]);
+  useEffect(() => () => sayTimers.current.forEach((t) => window.clearTimeout(t)), []);
   const onThreadRewind = useCallback((back: boolean) => {
     const wasBack = rewinding.current;
     rewinding.current = back;
     window.clearTimeout(surpriseTimer.current);
     window.clearTimeout(moodTimer.current);
+    // a turn drops what was queued for the robot to say: it is about the turn now
+    sayTimers.current.forEach((t) => window.clearTimeout(t));
+    sayTimers.current = [];
+    busyUntil.current = 0;
     if (!back) {
       // turned down again after eating its way up: pleased, it rebuilds, then calms down
       if (!wasBack) return;
       setBotMood("happy");
       setBotLine(threadBotChangedMind);
+      busyUntil.current =
+        performance.now() + revealDelay(threadBotChangedMind, BOT_MS_PER_CHAR) + 1500;
       moodTimer.current = window.setTimeout(() => setBotMood(null), 4000);
       return;
     }
@@ -199,10 +210,6 @@ function KursPage() {
       revealDelay(threadBotSurprise, still ? 0 : BOT_MS_PER_CHAR) + 900,
     );
   }, []);
-  // robot lines queue (busyUntil): a level or myth line waits until the current line is typed
-  const busyUntil = useRef(0);
-  const sayTimers = useRef<number[]>([]);
-  useEffect(() => () => sayTimers.current.forEach((t) => window.clearTimeout(t)), []);
   const onThreadSection = useCallback((id: string | null) => {
     const host = threadRef.current;
     if (!id) setBotLine(null);
@@ -243,13 +250,16 @@ function KursPage() {
     if (!say || rewinding.current) return;
     const key = `say:${say}`;
     if (typedIds.current.has(key)) return;
-    typedIds.current.add(key);
     const now = performance.now();
     const at = Math.max(now, busyUntil.current);
     busyUntil.current = at + revealDelay(say, BOT_MS_PER_CHAR) + 700;
     sayTimers.current.push(
       window.setTimeout(() => {
-        if (!rewinding.current) setBotLine(say);
+        if (rewinding.current) return;
+        // said only when it is actually typed: dropped from the queue by a new section, it can
+        // still be said when the line reaches it again
+        typedIds.current.add(key);
+        setBotLine(say);
       }, at - now),
     );
   }, []);
@@ -434,7 +444,7 @@ function KursPage() {
               <button
                 type="button"
                 className="kurs-xray-hint-touch"
-                aria-expanded={lensTouch}
+                aria-pressed={lensTouch}
                 onClick={() => setLensTouch((on) => !on)}
               >
                 {lensTouch ? intro.xrayTouchOff : intro.xrayTouchOn}
@@ -518,7 +528,7 @@ function KursPage() {
                       className="kurs-level-step"
                       aria-hidden="true"
                       data-thread="pass"
-                      data-say={`poziom ${lv.step}: ${lv.name}`}
+                      data-say={`${threadBotLevel} ${lv.step}: ${lv.name}`}
                     >
                       {lv.step}
                     </span>

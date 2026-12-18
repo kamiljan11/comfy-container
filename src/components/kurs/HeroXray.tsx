@@ -145,6 +145,12 @@ export function HeroXray({
         return;
       }
       if ((e.target as Element | null)?.closest("a, button, input, label, summary")) return;
+      // touch: a tap puts the lens there (a drag scrolls the page, it does not move the lens)
+      if (touch) {
+        const box = el.getBoundingClientRect();
+        lens.style.setProperty("--x", `${e.clientX - box.left}px`);
+        lens.style.setProperty("--y", `${e.clientY - box.top}px`);
+      }
       const r = el.getBoundingClientRect();
       // the bugs crawl about (kurs.css): catch them where they are now, not where they started
       const now = liveSpots(
@@ -164,13 +170,11 @@ export function HeroXray({
       );
       if (i >= 0) take(i);
     };
-    el.addEventListener("pointerdown", move);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("click", click);
     return () => {
       el.removeEventListener("click", click);
-      el.removeEventListener("pointerdown", move);
       el.removeEventListener("pointermove", move);
       el.removeAttribute("data-xray-touch");
       if (touch) el.removeAttribute("data-xray");

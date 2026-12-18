@@ -195,7 +195,8 @@ export function PageThread({
         // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
         const next = stopState(prev, s.at, rewinding ? len : dir.extreme, rewinding);
         if (prev.lit !== next.lit) s.el.toggleAttribute("data-lit", next.lit);
-        if (next.lit && !prev.lit && !rewinding) onLightRef.current?.(s.el);
+        // reached going down for real, not rebuilt after the robot ate it on the way up
+        if (next.lit && !prev.lit && !prev.eaten && !rewinding) onLightRef.current?.(s.el);
         if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
       }
       const i = sectionAt(g.sectionTops, at.y);

@@ -58,6 +58,7 @@ export function ThreadBot({
       }
     };
     const soon = () => {
+      if (document.hidden) return;
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();

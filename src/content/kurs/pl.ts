@@ -361,6 +361,9 @@ export const threadBotChangedMind = "czyli jednak zmieniłeś zdanie? odbudowuj�
 /** What the robot types as the line crosses out a myth (followed by the myth itself). */
 export const threadBotMyth = "przekreślam:";
 
+/** What the robot types as the line reaches a level of the program (then its number and name). */
+export const threadBotLevel = "poziom";
+
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
  * of the section's heading. A section without a line keeps the last one.

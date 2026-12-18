@@ -2114,7 +2114,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 /* a mouse reads the hint; a touch screen gets the switch */
 .kurs-xray-hint-touch {
-  display: none;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -2124,12 +2123,26 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   min-height: 44px;
   cursor: pointer;
 }
-@media not ((hover: hover) and (pointer: fine)) {
+/* the touch switch by default; a mouse gets the hint instead (a positive query: old browsers that
+   do not know "not (…)" still get the switch) */
+.kurs-xray-hint-fine {
+  display: none;
+}
+.kurs-xray-hint-touch {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) {
   .kurs-xray-hint-fine {
-    display: none;
+    display: inline;
   }
   .kurs-xray-hint-touch {
-    display: block;
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .kurs-dancers[data-mode="follow"] {
+    scale: 0.62;
+    transform-origin: left bottom;
   }
 }
 /* x-ray switched on by touch: a tap puts the lens there (the page still scrolls under a drag),
@@ -2580,8 +2593,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 
-/* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style; about 12 s,
-   then they bow out. Fixed along the bottom of the screen, never in the way of a click. ── */
+/* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style. They come
+   along with the reader for the rest of the visit (Kamil's request), never in the way of a click;
+   on a phone, small and in a corner while the reader reads. ── */
 .kurs-dancers {
   /* left/top: the group's bottom centre on screen, set by ClaudeDancers for its mode */
   position: fixed;
