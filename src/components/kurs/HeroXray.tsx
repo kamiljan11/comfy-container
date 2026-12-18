@@ -108,7 +108,12 @@ export function HeroXray({
     // elsewhere moves the lens, the page still scrolls under a drag
     if (touch) {
       const r = el.getBoundingClientRect();
-      const badge = el.querySelector(".kurs-xray-hint")?.getBoundingClientRect();
+      // the real badge, not its copy under the lens
+      const seen = el
+        .querySelector(":scope > .kurs-hero-grid .kurs-xray-hint")
+        ?.getBoundingClientRect();
+      // a hidden badge (no size) is no place to start: then the middle of the screen
+      const badge = seen && seen.width > 0 && seen.height > 0 ? seen : undefined;
       const x = badge ? badge.left + badge.width / 2 - r.left : r.width / 2;
       const y = badge ? badge.top + badge.height / 2 - r.top : window.innerHeight / 2 - r.top;
       lens.style.setProperty("--x", `${x}px`);
