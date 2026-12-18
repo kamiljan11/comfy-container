@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { sectionAt } from "../../lib/threadBot";
-import { nextDirection, stopState, type Direction } from "../../lib/threadEat";
+import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
@@ -51,10 +51,13 @@ function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number)
     ? pageOffset(out).top + out.offsetHeight / 2
     : s.top + source.offsetHeight - 24;
   const left = s.left - h.left;
+  // the drawing under the terminal (data-thread-through, the stairs): the line goes down through it
+  const through = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
   return {
     x: left + Math.min(40, source.offsetWidth / 4),
     y: outTop - h.top,
     gutter: Math.max(leftLane, left - LANE_GAP),
+    through: through ? pageOffset(through).top + through.offsetHeight + 16 - h.top : undefined,
   };
 }
 
@@ -107,6 +110,12 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     source: source ? measureSource(source, host, left) : undefined,
   });
   const path = buildThreadPath(route.points);
+  // each element is bitten where the thread meets it (kurs.css [data-eaten] reads these)
+  els.forEach((el, i) => {
+    const bite = bitePoint(route.points[route.arrivals[i]] ?? { x: 0, y: 0 }, stops[i]);
+    el.style.setProperty("--bite-x", `${bite.x}%`);
+    el.style.setProperty("--bite-y", `${bite.y}%`);
+  });
   return {
     path,
     width,
@@ -166,6 +175,10 @@ export function PageThread({
       if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot)
+      const box = el.getBoundingClientRect();
+      el.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+      el.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       dir = nextDirection(dir, len);
       const back = dir.rewinding;
       if (back !== rewinding) {
@@ -194,7 +207,12 @@ export function PageThread({
         now: () => performance.now(),
       },
       paint,
-      { speed: FLOW_SPEED, instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
+      {
+        speed: FLOW_SPEED,
+        instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        // far behind (a fast scroll) it catches up quickly, so the reader is not left waiting
+        catchUp: 8,
+      },
     );
     let progress = 0;
     const aim = () => {

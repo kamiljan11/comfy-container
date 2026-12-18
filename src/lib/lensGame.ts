@@ -12,11 +12,11 @@ export interface Bug {
 
 /** Fixed spots spread over the hero, all within the first screen (1280x720 up), so everyone gets the same game (and SSR matches). */
 export const BUGS: readonly Bug[] = [
-  { x: 0.12, y: 0.32 },
-  { x: 0.41, y: 0.71 },
-  { x: 0.63, y: 0.2 },
-  { x: 0.86, y: 0.55 },
-  { x: 0.22, y: 0.6 },
+  { x: 0.12, y: 0.3 },
+  { x: 0.44, y: 0.5 },
+  { x: 0.63, y: 0.18 },
+  { x: 0.86, y: 0.44 },
+  { x: 0.2, y: 0.55 },
 ];
 
 /** The uncaught bug within `radius` px of the click at (px, py) in an area `w` x `h`, else -1. */

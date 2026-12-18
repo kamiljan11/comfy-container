@@ -454,33 +454,108 @@ test("the lens over the top of the page shows the commands that built it", async
   expect(await page.locator("[data-xray]").count()).toBe(0);
 });
 
-test("under the lens hide five bugs: catch them all with clicks", async ({ page }) => {
+test("under the lens five crawling bugs hide: catch them all, and Claudes dance", async ({
+  page,
+}) => {
   await page.goto("/kurs?lang=pl#zapis");
   await hydrated(page);
   await page.evaluate(() => window.scrollTo(0, 0));
-  const hero = page.locator(".kurs-hero");
+  // the invitation is a secret of the lens; the badge shows no score until a bug is caught
+  await expect(page.locator(".kurs-xray-secret")).toContainText("5 bugów");
+  await expect(page.locator(".kurs-xray-hint")).toBeVisible();
   const score = page.locator(".kurs-xray-score");
-  await expect(score).toContainText("5 bugów");
-  const box = await hero.boundingBox();
-  if (!box) throw new Error("no hero box");
-  const bugs = await page
-    .locator(".kurs-xray-bug")
-    .evaluateAll((els) =>
-      els.map((el) => [
-        parseFloat((el as SVGElement).style.left),
-        parseFloat((el as SVGElement).style.top),
-      ]),
-    );
-  expect(bugs).toHaveLength(5);
-  for (const [i, [x, y]] of bugs.entries()) {
-    const at = { x: box.x + (box.width * x) / 100, y: box.y + (box.height * y) / 100 };
-    await page.mouse.move(at.x - 10, at.y - 10);
-    await page.mouse.move(at.x, at.y);
-    await page.mouse.click(at.x, at.y);
-    await expect(page.locator(".kurs-xray-bug").nth(i)).toHaveAttribute("data-caught", "");
+  await expect(score).toHaveCount(0);
+  const bugs = page.locator(".kurs-xray-bug");
+  await expect(bugs).toHaveCount(5);
+  // they move: a bug is not where it was a second ago
+  const first = await bugs.first().boundingBox();
+  await page.waitForTimeout(1200);
+  const later = await bugs.first().boundingBox();
+  expect(Math.hypot(later!.x - first!.x, later!.y - first!.y)).toBeGreaterThan(3);
+  for (let i = 0; i < 5; i++) {
+    // aim at where it is now
+    await expect(async () => {
+      const b = await bugs.nth(i).boundingBox();
+      if (!b) throw new Error("no bug box");
+      const at = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+      await page.mouse.move(at.x - 8, at.y - 8);
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.click(at.x, at.y);
+      await expect(bugs.nth(i)).toHaveAttribute("data-caught", "", { timeout: 300 });
+    }).toPass({ timeout: 8000 });
   }
   await expect(score).toHaveAttribute("data-won", "");
   await expect(score).toContainText("wszystkie bugi złapane");
+  // the prize: four Claudes, each dancing its own style
+  await expect(page.locator(".kurs-claude")).toHaveCount(4);
+  await expect(page.locator(".kurs-dancers")).toContainText("flamenco");
+  await expect(page.locator(".kurs-dancers")).toContainText("hip-hop");
+});
+
+test("the lens is an x-ray: the copy under it stays readable", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  await hydrated(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const xray = page.locator(".kurs-xray");
+  await expect(xray).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  expect(await xray.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("invert");
+});
+
+test("fast scrolling down and up keeps the thread, the robot and the sections in step", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.mouse.move(640, 400);
+  // flick down hard, then up hard, then down again, with no pauses
+  for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 900);
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, -900);
+  for (let i = 0; i < 30; i++) await page.mouse.wheel(0, 1200);
+  // it settles: at the bottom the button is lit, nothing stays eaten, the robot is not stuck eating
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "", {
+    timeout: 15000,
+  });
+  await expect(page.locator(".kurs-thread")).not.toHaveAttribute("data-rewind", "");
+  await expect(page.locator("[data-eaten]")).toHaveCount(0);
+  await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-mood", "eater", {
+    timeout: 6000,
+  });
+  // every section the reader passed is shown, none stuck invisible
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            [...document.querySelectorAll(".kurs-thread > .kurs-section > .kurs-wrap")].filter(
+              (w) => getComputedStyle(w).opacity !== "1",
+            ).length,
+        ),
+      { timeout: 8000 },
+    )
+    .toBe(0);
+});
+
+test("the line goes through the stairs drawing and through every question", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // through the stairs: the path has a point inside the drawing's box
+  const inStairs = await page.evaluate(() => {
+    const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+    const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+    const o = svg.getBoundingClientRect();
+    const st = document.querySelector(".kurs-stairs")!.getBoundingClientRect();
+    for (let l = 0; l < 3000; l += 10) {
+      const p = path.getPointAtLength(l);
+      const x = p.x + o.left;
+      const y = p.y + o.top;
+      if (x > st.left && x < st.right && y > st.top + 20 && y < st.bottom - 20) return true;
+    }
+    return false;
+  });
+  expect(inStairs).toBe(true);
+  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(6);
 });
 
 test("the robot types first, then the section comes in", async ({ page }) => {
@@ -561,4 +636,29 @@ test("coming back to /kurs inside the site keeps the place", async ({ page }) =>
   await page.goBack();
   await page.waitForURL(/\/kurs/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+});
+
+test("a fast flick down shows what is on screen at once, no blank page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.mouse.move(640, 400);
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 1000);
+  // within half a second the section in the middle of the screen is shown, not waiting for the thread
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const mid = window.innerHeight / 2;
+          const s = [
+            ...document.querySelectorAll<HTMLElement>(".kurs-thread > .kurs-section"),
+          ].find((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top < mid && r.bottom > mid;
+          });
+          return s?.hasAttribute("data-said") ?? false;
+        }),
+      { timeout: 500, intervals: [50] },
+    )
+    .toBe(true);
 });

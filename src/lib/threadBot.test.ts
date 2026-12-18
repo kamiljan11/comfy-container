@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { revealDelay, sectionAt, sectionsToReveal, typedLength } from "./threadBot";
+import { aheadOfThread, revealDelay, sectionAt, sectionsToReveal, typedLength } from "./threadBot";
+
+describe("aheadOfThread", () => {
+  const order = ["a", "b", "c", "d"];
+  it("reading at the thread's pace: nothing extra, the robot types first", () => {
+    expect(aheadOfThread(order, 2, 2)).toEqual([]);
+    expect(aheadOfThread(order, 2, 1)).toEqual([]);
+    // one section ahead is ordinary reading too: the thread catches up in a moment
+    expect(aheadOfThread(order, 1, 2)).toEqual([]);
+  });
+  it("a fast scroll past the thread: everything up to the reader shows now", () => {
+    expect(aheadOfThread(order, 0, 2)).toEqual(["a", "b", "c"]);
+    expect(aheadOfThread(order, -1, 1)).toEqual(["a", "b"]);
+    expect(aheadOfThread(order, 1, 3)).toEqual(order);
+  });
+  it("never past the last section, nothing before the first", () => {
+    expect(aheadOfThread(order, 0, 9)).toEqual(order);
+    expect(aheadOfThread(order, -1, -1)).toEqual([]);
+  });
+});
 
 describe("sectionAt", () => {
   const tops = [0, 500, 1200];

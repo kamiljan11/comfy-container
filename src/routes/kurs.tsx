@@ -50,7 +50,8 @@ import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
-import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal } from "../lib/threadBot";
+import { ClaudeDancers } from "../components/kurs/ClaudeDancers";
+import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal, aheadOfThread } from "../lib/threadBot";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -157,6 +158,9 @@ function KursPage() {
   // once, the one the thread is drawing waits for its line (onThreadSection below).
   const revealTimer = useRef(0);
   useEffect(() => () => window.clearTimeout(revealTimer.current), []);
+  // the section the thread's tip is drawing (index in the thread), for the fast-scroll check below
+  const tipSection = useRef(-1);
+  const typedIds = useRef(new Set<string>());
   // Back up the page the robot eats its way along (onThreadRewind). Turning back from the signup
   // button it was dancing around, it first asks where you are going, then turns into the eater
   // (red eyes); turning down again it is pleased (blue eyes) and rebuilds.
@@ -198,14 +202,16 @@ function KursPage() {
     const host = threadRef.current;
     if (!id) setBotLine(null);
     if (!id || !host) return;
-    // a section the robot has already typed is not typed again (nor while the thread runs back)
-    const typed = host
-      .querySelector(`:scope > [aria-labelledby="${id}"]`)
-      ?.hasAttribute("data-said");
-    if (!typed && !rewinding.current) setBotLine((last) => threadBot[id] ?? last);
+    // a section the robot has already typed is not typed again (nor while the thread runs back); kept
+    // apart from data-said, which a fast scroll sets before the robot gets there
+    if (!typedIds.current.has(id) && !rewinding.current) {
+      typedIds.current.add(id);
+      setBotLine((last) => threadBot[id] ?? last);
+    }
     const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
     const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
     const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
+    tipSection.current = order.indexOf(id);
     const { now, after } = sectionsToReveal(order, id);
     for (const h of now) byId(h)?.setAttribute("data-said", "");
     if (!after) return;
@@ -223,6 +229,34 @@ function KursPage() {
   const parts = builtParts(intro.heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
   const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
+  // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
+  // once instead of waiting blank for the thread and the robot (Kamil 2026-12-18, aheadOfThread).
+  useEffect(() => {
+    const host = threadRef.current;
+    if (!host || !threadReady) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
+      const eye = window.innerHeight * 0.8;
+      let reader = -1;
+      sections.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < eye) reader = i;
+      });
+      const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
+      for (const id of aheadOfThread(order, tipSection.current, reader)) {
+        sections[order.indexOf(id)]?.setAttribute("data-said", "");
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [threadReady]);
   const stairs = parts.includes("stairs");
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
@@ -293,7 +327,13 @@ function KursPage() {
       {/* 1. promise */}
       <section className="kurs-hero" ref={heroTop}>
         {/* the lens works over the whole top of the page, like the reference (krokowski.pl), and nowhere else */}
-        <HeroXray area={heroTop} lines={xray} enabled={!animating} onCatch={setBugsCaught} />
+        <HeroXray
+          area={heroTop}
+          lines={xray}
+          enabled={!animating}
+          onCatch={setBugsCaught}
+          secret={scoreLine(0, BUGS.length, intro.lensGame)}
+        />
         <div className="kurs-guides" aria-hidden="true">
           <span className="is-h" style={{ top: "22%" }} />
           <span className="is-h" style={{ top: "78%" }} />
@@ -340,15 +380,22 @@ function KursPage() {
             <p className="kurs-status kurs-rise" data-part="actions" style={rise(1)}>
               {hero.status}
             </p>
+            {/* a label of its own, not part of the copy: a lens badge; the game's invitation is
+                hidden under the lens (HeroXray `secret`), the score shows once a bug is caught */}
             <p className="kurs-xray-hint" aria-hidden="true">
-              {intro.xrayHint}
-              <br />
-              <span
-                className="kurs-xray-score"
-                data-won={bugsCaught >= BUGS.length ? "" : undefined}
-              >
-                {scoreLine(bugsCaught, BUGS.length, intro.lensGame)}
-              </span>
+              <svg className="kurs-xray-hint-icon" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.5" />
+                <path d="M15 15l6 6" />
+              </svg>
+              <span>{intro.xrayHint}</span>
+              {bugsCaught > 0 && (
+                <span
+                  className="kurs-xray-score"
+                  data-won={bugsCaught >= BUGS.length ? "" : undefined}
+                >
+                  {scoreLine(bugsCaught, BUGS.length, intro.lensGame)}
+                </span>
+              )}
             </p>
           </div>
           <div className="kurs-hero-side">
@@ -604,7 +651,7 @@ function KursPage() {
             </h2>
             <div className="kurs-faq">
               {faq.map((f) => (
-                <details key={f.q}>
+                <details key={f.q} data-thread="cross">
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>
                 </details>
@@ -627,6 +674,7 @@ function KursPage() {
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
+      <ClaudeDancers show={bugsCaught >= BUGS.length} styles={intro.lensGame.dancers} />
     </main>
   );
 }

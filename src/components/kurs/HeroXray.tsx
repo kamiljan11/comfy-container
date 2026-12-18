@@ -16,10 +16,13 @@ export function HeroXray({
   lines,
   enabled,
   onCatch,
+  secret,
 }: {
   area: RefObject<HTMLElement | null>;
   lines: ReadonlyArray<XrayLine>;
   enabled: boolean;
+  /** a line only the lens shows: the game's invitation */
+  secret?: string;
   /** the number of bugs caught so far */
   onCatch?: (caught: number) => void;
 }) {
@@ -51,10 +54,31 @@ export function HeroXray({
       if (!el.hasAttribute("data-xray")) return;
       if ("pointerType" in e && (e as PointerEvent).pointerType === "touch") return;
       if (window.getSelection()?.toString()) return;
+      // a bug takes the click itself (it sits above the page, and only inside the lens: clip-path)
+      const onBug = (e.target as Element | null)?.closest<SVGElement>(".kurs-xray-bug");
+      if (onBug) {
+        e.preventDefault();
+        const i = Number(onBug.dataset.bug);
+        if (!caughtRef.current.has(i)) {
+          const next = new Set(caughtRef.current).add(i);
+          caughtRef.current = next;
+          setCaught(next);
+          onCatchRef.current?.(next.size);
+        }
+        return;
+      }
       if ((e.target as Element | null)?.closest("a, button, input, label, summary")) return;
       const r = el.getBoundingClientRect();
+      // the bugs crawl about (kurs.css): catch them where they are now, not where they started
+      const now = [...lens.querySelectorAll<SVGElement>(".kurs-xray-bug")].map((b) => {
+        const br = b.getBoundingClientRect();
+        return {
+          x: (br.left + br.width / 2 - r.left) / r.width,
+          y: (br.top + br.height / 2 - r.top) / r.height,
+        };
+      });
       const i = bugAt(
-        BUGS,
+        now.length === BUGS.length ? now : BUGS,
         caughtRef.current,
         e.clientX - r.left,
         e.clientY - r.top,
@@ -82,6 +106,7 @@ export function HeroXray({
   return (
     <div className="kurs-xray" ref={layer} aria-hidden="true">
       <pre>
+        {secret && <span className="kurs-xray-secret">{`// ${secret}\n`}</span>}
         {lines.map((l, i) => (
           <span key={i} className={l.kind === "cmd" ? "is-cmd" : undefined}>
             {l.text}
@@ -93,6 +118,7 @@ export function HeroXray({
         <svg
           key={i}
           className="kurs-xray-bug"
+          data-bug={i}
           viewBox="0 0 24 24"
           style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%` }}
           data-caught={caught.has(i) ? "" : undefined}

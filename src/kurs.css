@@ -1853,8 +1853,11 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   user-select: none;
   /* the code lines up with the page's own column */
   padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
-  background: var(--k-ink);
-  color: color-mix(in srgb, var(--k-paper) 70%, transparent);
+  /* an x-ray, not a cover: the page under the lens stays readable, seen as a negative, and the
+     commands that built it show through faintly (Kamil 2026-12-18: the lens must not hide the copy) */
+  background: transparent;
+  backdrop-filter: invert(1) hue-rotate(180deg);
+  color: color-mix(in srgb, #7dd3fc 45%, transparent);
   font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
   clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
   transition: clip-path 0.25s var(--ease-expo, ease-out);
@@ -1867,7 +1870,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   overflow-wrap: anywhere;
 }
 .kurs-xray .is-cmd {
-  color: var(--k-marker);
+  color: color-mix(in srgb, var(--k-marker) 60%, transparent);
 }
 .kurs-xray-ring {
   position: absolute;
@@ -1902,7 +1905,40 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   stroke: var(--k-marker);
   stroke-width: 1.6;
   stroke-linecap: round;
-  animation: kurs-bug-crawl 1.4s ease-in-out infinite alternate;
+  /* clickable themselves, though the layer is not: only inside the lens (clip-path) */
+  pointer-events: auto;
+  cursor: crosshair;
+  /* they crawl around their spot: catch them where they are now (HeroXray measures them) */
+  animation:
+    kurs-bug-wander 7s ease-in-out infinite,
+    kurs-bug-crawl 0.5s ease-in-out infinite alternate;
+}
+.kurs-xray-bug:nth-of-type(2n) {
+  animation-duration: 9s, 0.45s;
+  animation-direction: reverse, alternate;
+}
+.kurs-xray-bug:nth-of-type(3n) {
+  animation-duration: 11s, 0.55s;
+  animation-delay: -4s, 0s;
+}
+@keyframes kurs-bug-wander {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 50px -24px;
+    rotate: 60deg;
+  }
+  50% {
+    translate: 24px 34px;
+    rotate: 160deg;
+  }
+  75% {
+    translate: -44px 16px;
+    rotate: 260deg;
+  }
 }
 .kurs-xray-bug ellipse {
   fill: color-mix(in srgb, var(--k-marker) 35%, transparent);
@@ -1925,21 +1961,46 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 .kurs-xray-score {
+  flex-basis: 100%;
   color: var(--k-accent-ink);
 }
 .kurs-xray-score[data-won] {
   font-weight: 700;
 }
+/* the lens badge: clearly a label on the page, not a line of its copy */
 .kurs-xray-hint {
   display: none;
-  margin: 10px 0 0;
-  font: 500 0.78rem/1.4 var(--font-mono, ui-monospace, monospace);
-  color: var(--k-ink-2);
+  margin: 18px 0 0;
+  padding: 6px 12px 6px 8px;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 600 0.76rem/1.35 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-ink);
+  background: color-mix(in srgb, var(--k-marker) 45%, var(--k-paper));
+  border: 1.5px dashed var(--k-accent);
+  border-radius: 12px;
+  transform: rotate(-1deg);
+}
+.kurs-xray-hint-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--k-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.kurs-xray-secret {
+  color: var(--k-marker);
+  font-weight: 700;
 }
 @media (hover: hover) and (pointer: fine) {
   .kurs-page[data-stage="still"] .kurs-xray-hint,
   .kurs-page[data-stairs] .kurs-xray-hint {
-    display: block;
+    display: flex;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2088,11 +2149,20 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   /* never the signup button, and whole again under the pointer or keyboard focus: what the reader
      comes back to read is readable */
   .kurs-thread [data-eaten]:not([data-thread="end"]):not(:hover):not(:focus-within) {
-    /* three bites out of the top-right corner, about half the element */
+    /* bitten where the thread runs through it (--bite-x/-y, set by PageThread): one big mouthful
+       on the line and two at its sides, about half the element */
     mask-image:
-      radial-gradient(ellipse 36% 46% at 100% 0, #0000 98%, #000),
-      radial-gradient(ellipse 22% 30% at 64% 0, #0000 98%, #000),
-      radial-gradient(ellipse 24% 32% at 100% 52%, #0000 98%, #000);
+      radial-gradient(ellipse 32% 46% at var(--bite-x, 100%) var(--bite-y, 0), #0000 98%, #000),
+      radial-gradient(
+        ellipse 18% 28% at calc(var(--bite-x, 100%) + 22%) calc(var(--bite-y, 0) - 20%),
+        #0000 98%,
+        #000
+      ),
+      radial-gradient(
+        ellipse 18% 28% at calc(var(--bite-x, 100%) - 20%) calc(var(--bite-y, 0) + 22%),
+        #0000 98%,
+        #000
+      );
     mask-composite: intersect;
     animation: kurs-chomp 0.35s ease-out;
   }
@@ -2244,6 +2314,24 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   transform-box: fill-box;
   transform-origin: center;
 }
+/* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
+   line and eats along it (--tip-x/-y: the tip on screen, set by PageThread); the speech bubble goes
+   to its right, away from the left lane */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
+    right: auto;
+    bottom: auto;
+    left: var(--tip-x, auto);
+    top: var(--tip-y, auto);
+    flex-direction: row-reverse;
+    align-items: center;
+    transform: translate(-32px, -50%);
+    transition:
+      left 0.12s linear,
+      top 0.12s linear,
+      opacity 0.3s ease-out;
+  }
+}
 /* moods (ThreadBot): eater = red eyes and angry brows while it eats its way back up; happy = blue
    eyes and a smile when the reader turns down again */
 .kurs-bot-brows,
@@ -2339,5 +2427,186 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   .kurs-bot[data-typing] .kurs-bot-light {
     transition: none;
     animation: none;
+  }
+}
+
+/* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style; about 12 s,
+   then they bow out. Fixed along the bottom of the screen, never in the way of a click. ── */
+.kurs-dancers {
+  position: fixed;
+  inset: auto 0 12px;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 4vw, 56px);
+  pointer-events: none;
+  animation: kurs-dancers-out 0.6s ease-in 12s forwards;
+}
+.kurs-claude {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  animation: kurs-dancer-in 0.5s var(--ease-expo, ease-out) both;
+}
+.kurs-claude.is-1 {
+  animation-delay: 0.12s;
+}
+.kurs-claude.is-2 {
+  animation-delay: 0.24s;
+}
+.kurs-claude.is-3 {
+  animation-delay: 0.36s;
+}
+.kurs-claude figcaption {
+  font: 600 0.75rem/1 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-ink);
+  background: var(--k-marker);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.kurs-claude-body {
+  width: clamp(56px, 9vw, 84px);
+  overflow: visible;
+}
+.kurs-claude-spark rect,
+.kurs-claude-spark circle:not(.kurs-claude-eye) {
+  fill: #d97757;
+}
+.kurs-claude-eye {
+  fill: var(--k-ink);
+}
+.kurs-claude-smile,
+.kurs-claude-arm,
+.kurs-claude-leg,
+.kurs-claude-cap {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.kurs-claude-arm,
+.kurs-claude-leg {
+  transform-box: fill-box;
+}
+.kurs-claude-arm.is-left {
+  transform-origin: right bottom;
+}
+.kurs-claude-arm.is-right {
+  transform-origin: left bottom;
+}
+.kurs-claude-leg {
+  transform-origin: center top;
+}
+.kurs-claude-rose {
+  fill: var(--k-danger);
+}
+.kurs-claude-ball {
+  fill: var(--k-happy);
+}
+.kurs-claude-cap {
+  stroke: var(--k-accent);
+  stroke-width: 5;
+}
+.kurs-claude-tutu {
+  fill: color-mix(in srgb, var(--k-danger) 35%, var(--k-paper));
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* flamenco: arms up, a turn and a stamp */
+  .kurs-claude.is-0 .kurs-claude-body {
+    animation: kurs-flamenco 1.2s ease-in-out infinite;
+  }
+  .kurs-claude.is-0 .kurs-claude-arm {
+    animation: kurs-arms-up 0.6s ease-in-out infinite alternate;
+  }
+  /* hip-hop: bounce and kick */
+  .kurs-claude.is-1 .kurs-claude-body {
+    animation: kurs-bounce 0.42s ease-in-out infinite alternate;
+  }
+  .kurs-claude.is-1 .kurs-claude-leg.is-right {
+    animation: kurs-kick 0.84s ease-in-out infinite;
+  }
+  /* disco: point up, point down */
+  .kurs-claude.is-2 .kurs-claude-arm.is-right {
+    animation: kurs-point 0.5s steps(1) infinite;
+  }
+  .kurs-claude.is-2 .kurs-claude-body {
+    animation: kurs-sway 1s ease-in-out infinite alternate;
+  }
+  /* ballet: a pirouette on tiptoe */
+  .kurs-claude.is-3 .kurs-claude-body {
+    animation: kurs-pirouette 1.6s ease-in-out infinite;
+  }
+  .kurs-claude.is-3 .kurs-claude-arm {
+    animation: kurs-arms-up 1.6s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-dancers,
+  .kurs-claude {
+    animation: none;
+  }
+}
+@media print {
+  .kurs-dancers {
+    display: none;
+  }
+}
+@keyframes kurs-dancer-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.6);
+  }
+}
+@keyframes kurs-dancers-out {
+  to {
+    opacity: 0;
+    transform: translateY(40px);
+    visibility: hidden;
+  }
+}
+@keyframes kurs-flamenco {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-4px);
+  }
+}
+@keyframes kurs-arms-up {
+  to {
+    transform: rotate(-50deg);
+  }
+}
+@keyframes kurs-bounce {
+  to {
+    transform: translateY(-10px) scaleY(0.96);
+  }
+}
+@keyframes kurs-kick {
+  50% {
+    transform: rotate(-55deg);
+  }
+}
+@keyframes kurs-point {
+  50% {
+    transform: rotate(110deg);
+  }
+}
+@keyframes kurs-sway {
+  to {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+@keyframes kurs-pirouette {
+  0% {
+    transform: perspective(200px) rotateY(0) translateY(0);
+  }
+  50% {
+    transform: perspective(200px) rotateY(180deg) translateY(-8px);
+  }
+  100% {
+    transform: perspective(200px) rotateY(360deg) translateY(0);
   }
 }

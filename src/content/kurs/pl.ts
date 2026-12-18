@@ -527,6 +527,8 @@ export const intro = {
     start: "pod lupą ukryło się {total} bugów: złap je kliknięciem",
     count: "złapane bugi: {n} z {total}",
     win: "wszystkie bugi złapane. Testy zielone, można wdrażać",
+    /** the prize: Claudes dancing, one style each (ClaudeDancers) */
+    dancers: ["flamenco", "hip-hop", "disco", "balet"],
   },
   agentDone: "gotowe",
   agentWaiting: "czeka",
