@@ -21,7 +21,7 @@ export function typedLength(text: string, elapsedMs: number, msPerChar: number):
 }
 
 /** Typing speed of the robot, ms per character (ThreadBot). */
-export const BOT_MS_PER_CHAR = 32;
+export const BOT_MS_PER_CHAR = 20;
 
 /**
  * How long a section waits before it shows: the robot first types its line, then the section comes
@@ -43,4 +43,38 @@ export function sectionsToReveal(
   const i = order.indexOf(current);
   if (i < 0) return { now: [], after: null };
   return { now: order.slice(0, i), after: current };
+}
+
+/**
+ * Sections to show at once because the reader is ahead of the thread (a fast scroll): everything up
+ * to and including the section at the reader's eye (`readerIndex`) when that is past the section the
+ * thread is drawing (`tipIndex`, -1 = none yet). Reading at the thread's pace returns nothing: there
+ * the robot types first.
+ */
+export function aheadOfThread(
+  order: readonly string[],
+  tipIndex: number,
+  readerIndex: number,
+): string[] {
+  // one section ahead is ordinary reading (the thread catches up in a moment); two or more is a flick
+  if (readerIndex < tipIndex + 2 || readerIndex < 0) return [];
+  return order.slice(0, Math.min(readerIndex, order.length - 1) + 1);
+}
+
+/**
+ * Whether the robot is out of the terminal: once the terminal has scrolled away above the screen, or,
+ * running back up, while the line's tip is still below the terminal (the robot rides it and eats; it
+ * jumps back into the terminal when the tip gets there). On a phone the terminal sits below the copy:
+ * not being on screen yet does not count.
+ */
+export function botOut(s: {
+  termBottom: number;
+  /** the screen's height: a terminal whole on screen has the robot back */
+  viewHeight: number;
+  rewinding: boolean;
+  tipY: number | null;
+}): boolean {
+  if (s.termBottom < 0) return true;
+  if (s.termBottom <= s.viewHeight) return false;
+  return s.rewinding && s.tipY !== null && s.tipY > s.termBottom + 24;
 }

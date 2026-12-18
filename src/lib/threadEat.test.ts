@@ -1,5 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { FORWARD_PX, nextDirection, REWIND_PX, stopState } from "./threadEat";
+import { bitePoint, FORWARD_PX, nextDirection, REWIND_PX, stopState } from "./threadEat";
+
+describe("bitePoint", () => {
+  const box = { left: 100, top: 200, width: 400, height: 100 };
+  it("is where the thread meets the element, in percent of its box", () => {
+    expect(bitePoint({ x: 300, y: 250 }, box)).toEqual({ x: 50, y: 50 });
+    expect(bitePoint({ x: 200, y: 225 }, box)).toEqual({ x: 25, y: 25 });
+  });
+  it("keeps off the very edge", () => {
+    expect(bitePoint({ x: 100, y: 200 }, box)).toEqual({ x: 8, y: 8 });
+    expect(bitePoint({ x: 900, y: 900 }, box)).toEqual({ x: 92, y: 92 });
+  });
+  it("an empty box bites the middle", () => {
+    expect(bitePoint({ x: 1, y: 1 }, { left: 0, top: 0, width: 0, height: 0 })).toEqual({
+      x: 50,
+      y: 50,
+    });
+  });
+});
 
 describe("nextDirection", () => {
   const down = (extreme: number) => ({ rewinding: false, extreme });

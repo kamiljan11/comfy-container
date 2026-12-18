@@ -78,6 +78,7 @@ export function Stairs({
   return (
     <figure
       className="kurs-stairs"
+      data-thread-through=""
       aria-labelledby="kurs-stairs-cap"
       data-draw-state={finished ? "done" : draw}
     >

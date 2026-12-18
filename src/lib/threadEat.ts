@@ -48,3 +48,16 @@ export function stopState(
   if (lit) return { lit, eaten: false };
   return { lit, eaten: prev.eaten || (rewinding && prev.lit) };
 }
+
+/**
+ * Where the bite goes in an element: the point the thread meets it, as percentages of its box (kept
+ * off the very edge, so the bite takes a mouthful of content, not of the margin).
+ */
+export function bitePoint(
+  at: { x: number; y: number },
+  box: { left: number; top: number; width: number; height: number },
+): { x: number; y: number } {
+  const pct = (v: number, size: number) =>
+    size > 0 ? Math.round(Math.min(92, Math.max(8, (v / size) * 100))) : 50;
+  return { x: pct(at.x - box.left, box.width), y: pct(at.y - box.top, box.height) };
+}

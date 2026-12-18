@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RobotFigure } from "./RobotFigure";
-import { BOT_MS_PER_CHAR as MS_PER_CHAR, typedLength } from "../../lib/threadBot";
+import { BOT_MS_PER_CHAR as MS_PER_CHAR, botOut, typedLength } from "../../lib/threadBot";
 
 /** How long a typed line stays up before the bubble folds away (the robot stays). */
 const LINGER_MS = 3200;
@@ -28,12 +28,49 @@ export function ThreadBot({
   const [typed, setTyped] = useState(0);
   const [quiet, setQuiet] = useState(false);
 
+  // Out of the terminal and back (lib/threadBot botOut): checked on scroll and now and then (the
+  // thread runs back without a scroll). The robot jumps from where the terminal is (--jump-x/-y:
+  // the terminal's centre relative to the robot's corner), so the terminal "turns into" it.
+  const bot = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const term = document.getElementById(terminalId);
-    if (!term || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setTerminalGone(!e.isIntersecting));
-    io.observe(term);
-    return () => io.disconnect();
+    if (!term) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const r = term.getBoundingClientRect();
+      const thread = document.querySelector<HTMLElement>(".kurs-thread");
+      const tip = parseFloat(thread?.style.getPropertyValue("--tip-y") ?? "");
+      setTerminalGone(
+        botOut({
+          termBottom: r.bottom,
+          viewHeight: window.innerHeight,
+          rewinding: thread?.hasAttribute("data-rewind") ?? false,
+          tipY: Number.isFinite(tip) ? tip : null,
+        }),
+      );
+      const el = bot.current;
+      if (el) {
+        const cx = r.left + r.width / 2;
+        const cy = Math.min(Math.max(r.top + r.height / 2, -40), window.innerHeight);
+        el.style.setProperty("--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
+        el.style.setProperty("--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
+      }
+    };
+    const soon = () => {
+      if (document.hidden) return;
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    const tick = window.setInterval(soon, 300);
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    return () => {
+      window.clearInterval(tick);
+      window.removeEventListener("scroll", soon);
+      window.removeEventListener("resize", soon);
+      cancelAnimationFrame(frame);
+    };
   }, [terminalId]);
 
   // type each new line from its start
@@ -62,6 +99,7 @@ export function ThreadBot({
   const text = line ?? "";
   return (
     <div
+      ref={bot}
       className="kurs-bot"
       data-shown={shown ? "" : undefined}
       data-typing={shown && typed < text.length ? "" : undefined}

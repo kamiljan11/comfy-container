@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { sectionAt } from "../../lib/threadBot";
-import { nextDirection, stopState, type Direction } from "../../lib/threadEat";
+import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
@@ -51,10 +51,13 @@ function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number)
     ? pageOffset(out).top + out.offsetHeight / 2
     : s.top + source.offsetHeight - 24;
   const left = s.left - h.left;
+  // the drawing under the terminal (data-thread-through, the stairs): the line goes down through it
+  const through = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
   return {
     x: left + Math.min(40, source.offsetWidth / 4),
     y: outTop - h.top,
     gutter: Math.max(leftLane, left - LANE_GAP),
+    through: through ? pageOffset(through).top + through.offsetHeight + 16 - h.top : undefined,
   };
 }
 
@@ -107,6 +110,12 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     source: source ? measureSource(source, host, left) : undefined,
   });
   const path = buildThreadPath(route.points);
+  // each element is bitten where the thread meets it (kurs.css [data-eaten] reads these)
+  els.forEach((el, i) => {
+    const bite = bitePoint(route.points[route.arrivals[i]] ?? { x: 0, y: 0 }, stops[i]);
+    el.style.setProperty("--bite-x", `${bite.x}%`);
+    el.style.setProperty("--bite-y", `${bite.y}%`);
+  });
   return {
     path,
     width,
@@ -133,6 +142,7 @@ export function PageThread({
   ready = true,
   onSection,
   onRewind,
+  onLight,
 }: {
   host: RefObject<HTMLElement | null>;
   /** where the line comes out (the hero terminal); it runs from there */
@@ -143,6 +153,8 @@ export function PageThread({
   onSection?: (headingId: string | null) => void;
   /** the thread turned back up (true) or down again (false) */
   onRewind?: (rewinding: boolean) => void;
+  /** an element the line just reached going down (a level, a myth): the robot may say its data-say */
+  onLight?: (el: HTMLElement) => void;
 }) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
@@ -153,6 +165,7 @@ export function PageThread({
   const readyRef = useRef(ready);
   const onSectionRef = useRef(onSection);
   const onRewindRef = useRef(onRewind);
+  const onLightRef = useRef(onLight);
 
   useEffect(() => {
     const el = host.current;
@@ -166,6 +179,10 @@ export function PageThread({
       if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot)
+      const box = el.getBoundingClientRect();
+      el.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+      el.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       dir = nextDirection(dir, len);
       const back = dir.rewinding;
       if (back !== rewinding) {
@@ -178,6 +195,8 @@ export function PageThread({
         // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
         const next = stopState(prev, s.at, rewinding ? len : dir.extreme, rewinding);
         if (prev.lit !== next.lit) s.el.toggleAttribute("data-lit", next.lit);
+        // reached going down for real, not rebuilt after the robot ate it on the way up
+        if (next.lit && !prev.lit && !prev.eaten && !rewinding) onLightRef.current?.(s.el);
         if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
       }
       const i = sectionAt(g.sectionTops, at.y);
@@ -194,7 +213,12 @@ export function PageThread({
         now: () => performance.now(),
       },
       paint,
-      { speed: FLOW_SPEED, instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches },
+      {
+        speed: FLOW_SPEED,
+        instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        // far behind (a fast scroll) it catches up quickly, so the reader is not left waiting
+        catchUp: 8,
+      },
     );
     let progress = 0;
     const aim = () => {
@@ -246,7 +270,8 @@ export function PageThread({
   useEffect(() => {
     onSectionRef.current = onSection;
     onRewindRef.current = onRewind;
-  }, [onSection, onRewind]);
+    onLightRef.current = onLight;
+  }, [onSection, onRewind, onLight]);
 
   useEffect(() => {
     readyRef.current = ready;

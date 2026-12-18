@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BUGS, bugAt, scoreLine } from "./lensGame";
+import { BUGS, bugAt, catchBug, liveSpots, scoreLine } from "./lensGame";
 
 describe("BUGS", () => {
   it("are five, inside the area and not on top of each other", () => {
@@ -46,5 +46,37 @@ describe("scoreLine", () => {
     expect(scoreLine(0, 5, text)).toBe("find 5");
     expect(scoreLine(2, 5, text)).toBe("2 of 5");
     expect(scoreLine(5, 5, text)).toBe("all!");
+  });
+});
+
+describe("liveSpots", () => {
+  it("turns boxes on screen into fractions of the area", () => {
+    const area = { left: 100, top: 50, width: 400, height: 200 };
+    expect(liveSpots([{ left: 190, top: 90, width: 20, height: 20 }], area)).toEqual([
+      { x: 0.25, y: 0.25 },
+    ]);
+  });
+  it("an empty area gives 0, not NaN", () => {
+    expect(
+      liveSpots([{ left: 1, top: 1, width: 2, height: 2 }], {
+        left: 0,
+        top: 0,
+        width: 0,
+        height: 0,
+      }),
+    ).toEqual([{ x: 0, y: 0 }]);
+  });
+});
+
+describe("catchBug", () => {
+  it("adds a new catch", () => {
+    expect([...catchBug(new Set([1]), 3, 5)].sort()).toEqual([1, 3]);
+  });
+  it("keeps the same set for a repeat, a non-bug or NaN", () => {
+    const s = new Set([2]);
+    expect(catchBug(s, 2, 5)).toBe(s);
+    expect(catchBug(s, 7, 5)).toBe(s);
+    expect(catchBug(s, -1, 5)).toBe(s);
+    expect(catchBug(s, Number.NaN, 5)).toBe(s);
   });
 });
