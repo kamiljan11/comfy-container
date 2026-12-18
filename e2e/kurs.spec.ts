@@ -1,0 +1,56 @@
+// /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
+// CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
+import { test, expect } from "@playwright/test";
+
+test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("h1.kurs-h1")).toContainText("Claude od zera");
+  await expect(page.locator(".kurs-lesson")).toHaveCount(18);
+  await expect(page.locator(".kurs-lang-note")).toHaveCount(0);
+  await expect(page.locator("#zapis form")).toBeVisible();
+  // the hero CTA leads to the form
+  await page.locator("#kurs-hero-cta").click();
+  await expect(page).toHaveURL(/#zapis$/);
+});
+
+test("/kurs in the English site says the course is in Polish only", async ({ page }) => {
+  await page.goto("/kurs?lang=en");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".kurs-lang-note")).toContainText("Polish only");
+});
+
+test("the signup form needs a goal, then reports a server problem with the contact address", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("#zapis form");
+  await form.locator('input[name="email"]').fill("test@example.pl");
+  await form.locator('button[type="submit"]').click();
+  // goal is required: the browser blocks the submit, nothing is shown yet
+  await expect(form.locator('[role="alert"]')).toHaveCount(0);
+  await form.locator('input[name="goal"][value="firma"]').check({ force: true });
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('[role="alert"]')).toContainText("hello@kamiljan.com");
+});
+
+test("/kurs/potwierdz is not indexed and needs a link from the email", async ({ page }) => {
+  await page.goto("/kurs/potwierdz");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
+  await expect(page.locator('[role="alert"]')).toContainText("Ten link nie działa");
+  await expect(page.getByRole("button", { name: "Potwierdzam zapis" })).toHaveCount(0);
+});
+
+test("/kurs/potwierdz confirms only on a click", async ({ page }) => {
+  await page.goto("/kurs/potwierdz?t=abc.def");
+  await page.waitForLoadState("networkidle");
+  const button = page.getByRole("button", { name: "Potwierdzam zapis" });
+  await expect(button).toBeVisible();
+  await expect(page.locator('[role="alert"]')).toHaveCount(0);
+  await button.click();
+  await expect(page.locator('[role="alert"]')).toBeVisible();
+});

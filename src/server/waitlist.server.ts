@@ -223,10 +223,10 @@ export async function saveContact(resend: Resend, s: Signup, segmentId?: string)
 async function sendEmail(resend: Resend, what: string, msg: Record<string, unknown>) {
   try {
     const r = await resend("/emails", "POST", msg);
-    if (!r.ok) console.error(`[waitlist] ${what} rejected`, { status: r.status });
+    if (!r.ok) console.error("[waitlist] email rejected", { what, status: r.status });
     return r.ok;
   } catch (err) {
-    console.error(`[waitlist] ${what} request failed`, { error: String(err) });
+    console.error("[waitlist] email request failed", { what, error: String(err) });
     return false;
   }
 }
