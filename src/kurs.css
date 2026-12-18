@@ -27,6 +27,10 @@ html:has(.kurs-page) {
   --k-accent: #0e7490;
   --k-accent-ink: #0b5f76;
   --k-marker: #ffe58a;
+  /* the thread running back up, and the robot's moods (eater, happy) */
+  --k-rewind: #f97316;
+  --k-danger: #e5383b;
+  --k-happy: #3a86ff;
   --k-line: rgba(16, 34, 43, 0.12);
   --k-grid: rgba(14, 116, 144, 0.06);
   color-scheme: light;
@@ -1939,6 +1943,19 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   .kurs-xray {
     transition: none;
   }
+  /* the bugs sit still; a caught one just disappears */
+  .kurs-xray-bug,
+  .kurs-xray-bug[data-caught] {
+    animation: none;
+  }
+  .kurs-xray-bug[data-caught] {
+    opacity: 0;
+  }
+}
+@media print {
+  .kurs-xray-hint {
+    display: none !important;
+  }
 }
 
 /* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
@@ -2057,11 +2074,11 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     fill 0.3s;
 }
 .kurs-thread[data-rewind] .kurs-thread-fill {
-  stroke: var(--k-rewind, #f97316);
+  stroke: var(--k-rewind);
 }
 .kurs-thread[data-rewind] .kurs-thread-tip {
-  fill: var(--k-rewind, #f97316);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind, #f97316) 70%, transparent));
+  fill: var(--k-rewind);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind) 70%, transparent));
 }
 @media screen {
   .kurs-thread [data-eaten] {
@@ -2090,7 +2107,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 /* the line runs from the photo to the voice card through the name: a label, so it goes behind it */
 .kurs-thread .kurs-author-name {
   padding: 4px 14px;
-  background: #fff;
+  background: var(--k-paper);
   border: 1.5px solid var(--k-ink);
   border-radius: 999px;
 }
@@ -2109,7 +2126,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
    set by the page once the robot has typed it). Screen only and only with motion; never for focus. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .kurs-thread[data-sync][style*="--p"]
-    > .kurs-section[data-reached]:not([data-said]):not(:focus-within)
+    > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target):not(
+      :has(:target)
+    )
     > .kurs-wrap {
     opacity: 0;
     transform: translateY(28px);
@@ -2238,16 +2257,16 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 .kurs-bot[data-mood="eater"] .kurs-bot-eyes rect,
 .kurs-bot[data-mood="eater"] .kurs-bot-light {
-  fill: #e5383b;
+  fill: var(--k-danger);
 }
 .kurs-bot[data-mood="eater"] .kurs-bot-brows {
   opacity: 1;
 }
 .kurs-bot[data-mood="eater"] .kurs-bot-screen {
-  fill: color-mix(in srgb, #e5383b 16%, var(--ki-win));
+  fill: color-mix(in srgb, var(--k-danger) 16%, var(--ki-win));
 }
 .kurs-bot[data-mood="happy"] .kurs-bot-eyes rect {
-  fill: #3a86ff;
+  fill: var(--k-happy);
 }
 .kurs-bot[data-mood="happy"]:not([data-typing]) .kurs-bot-smile {
   opacity: 1;

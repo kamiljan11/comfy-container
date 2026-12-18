@@ -48,7 +48,8 @@ export function scoreLine(
   total: number,
   text: { start: string; count: string; win: string },
 ): string {
-  if (caught <= 0) return text.start;
-  if (caught >= total) return text.win;
-  return text.count.replace("{n}", String(caught)).replace("{total}", String(total));
+  const fill = (s: string) => s.replace("{n}", String(caught)).replace("{total}", String(total));
+  if (caught <= 0) return fill(text.start);
+  if (caught >= total) return fill(text.win);
+  return fill(text.count);
 }

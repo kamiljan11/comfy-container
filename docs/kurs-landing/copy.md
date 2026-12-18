@@ -53,7 +53,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 2. Data startu albo choćby miesiąc.
 3. Nazwa kursu (robocza: „Kurs Claude w praktyce”).
 4. Platforma społeczności (Skool? Discord? własna).
-5. Link do longa na YT (na razie link do kanału @kamiljan11).
+5. Link do longa na YT: strona /kurs linkuje prosto do filmu https://youtu.be/LaEbM3B53w4 (Kamil 2026-12-18); mail z podziękowaniem nadal linkuje do kanału @kamiljan11 (do zmiany osobno).
 6. Mail do zapisanego: TAK, double opt-in (ADR 0011). Formularz -> mail z podziękowaniem i linkiem; dopiero klik na `/kurs/potwierdz` zapisuje kontakt w Resend i wysyła powiadomienie do Kamila.
 7. Zgoda przy formularzu: jedna linia pod przyciskiem z linkiem do /polityka-prywatnosci (sekcja „Lista oczekujących na kurs”, podstawa: zgoda). Retencja 2 lata do potwierdzenia przez Kamila.
 8. Metryka: liczba zapisów (maile z tematem „[kurs] zapis na listę”); celu liczbowego brak.

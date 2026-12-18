@@ -5,14 +5,15 @@ import { BOT_MS_PER_CHAR as MS_PER_CHAR, typedLength } from "../../lib/threadBot
 /** How long a typed line stays up before the bubble folds away (the robot stays). */
 const LINGER_MS = 3200;
 
+/** eater: red eyes and angry brows while it eats its way up; happy: blue eyes and a smile */
+export type BotMood = "eater" | "happy" | null;
+
 /**
  * Once the hero terminal is off screen, it "turns into" a small robot in the bottom-right corner
  * that types what the page thread is drawing (`line`, one per section). Scrolling back to the hero
  * hands over to the terminal again. Decorative and a repeat of the headings: hidden from screen
  * readers. Reduced motion: the line shows whole, no blinking.
  */
-export type BotMood = "eater" | "happy" | null;
-
 export function ThreadBot({
   line,
   terminalId,

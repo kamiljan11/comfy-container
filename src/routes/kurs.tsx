@@ -238,11 +238,11 @@ function KursPage() {
       if (window.scrollY !== 0) window.scrollTo(0, 0);
     };
     top();
+    let f2 = 0;
     const f1 = requestAnimationFrame(() => {
       top();
       f2 = requestAnimationFrame(top);
     });
-    let f2 = 0;
     return () => {
       cancelAnimationFrame(f1);
       cancelAnimationFrame(f2);
@@ -340,10 +340,7 @@ function KursPage() {
                 className="kurs-xray-score"
                 data-won={bugsCaught >= BUGS.length ? "" : undefined}
               >
-                {scoreLine(bugsCaught, BUGS.length, {
-                  ...intro.lensGame,
-                  start: intro.lensGame.start.replace("{total}", String(BUGS.length)),
-                })}
+                {scoreLine(bugsCaught, BUGS.length, intro.lensGame)}
               </span>
             </p>
           </div>

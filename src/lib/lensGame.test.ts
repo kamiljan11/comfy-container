@@ -42,7 +42,8 @@ describe("bugAt", () => {
 describe("scoreLine", () => {
   const text = { start: "find {total}", count: "{n} of {total}", win: "all!" };
   it("invites, counts, then wins", () => {
-    expect(scoreLine(0, 5, text)).toBe("find {total}");
+    // every line has its placeholders filled, the invitation too
+    expect(scoreLine(0, 5, text)).toBe("find 5");
     expect(scoreLine(2, 5, text)).toBe("2 of 5");
     expect(scoreLine(5, 5, text)).toBe("all!");
   });

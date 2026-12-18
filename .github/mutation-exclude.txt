@@ -21,3 +21,8 @@ src/components/DefaultErrorComponent.tsx # statyczny ekran bledu routera (przeni
 src/components/kurs/KursIntro.tsx # render klatki intro /kurs; cala logika czasu w src/lib/kursIntro.ts (testy kursIntro.test.ts); przebieg, Esc i reduced motion sprawdza e2e/kurs.spec.ts
 src/components/kurs/HeroTerminal.tsx # render terminala w hero; czas pisania w src/lib/kursIntro.ts (testy); e2e/kurs.spec.ts sprawdza tekst i rysowanie schodow
 src/routes/kurs.tsx # uklad strony kursu z danych src/content/kurs/pl.ts; etapy intro (data-stage) sprawdza e2e/kurs.spec.ts
+src/components/kurs/PageThread.tsx # pomiar DOM i podpiecie efektow linii /kurs; cala logika w src/lib/{threadPath,threadRoute,threadFlow,threadEat,threadBot,scrollProgress}.ts (testy); przebieg sprawdza e2e/kurs.spec.ts — PR #148: 180 mutantow "no coverage" (vitest w srodowisku node, bez DOM)
+src/components/kurs/HeroXray.tsx # podpiecie zdarzen lupy w hero /kurs; zrodlo pod lupa w src/lib/heroXray.ts, gra (trafienia, licznik) w src/lib/lensGame.ts (testy); lupe i gre sprawdza e2e/kurs.spec.ts — PR #148
+src/components/kurs/ThreadBot.tsx # render robota /kurs; czas pisania i sekcje w src/lib/threadBot.ts (testy); e2e/kurs.spec.ts sprawdza pisanie, nastroje i taniec — PR #148
+src/components/kurs/RobotFigure.tsx # sam rysunek SVG robota (dane rysunku), bez logiki — PR #148
+src/components/kurs/WaitlistForm.tsx # formularz zapisu: uklad pol i wywolanie joinWaitlist; walidacja w src/lib/waitlistInput.ts (testy), logika w src/server/waitlist.server.ts (testy); zachowanie i taniec przy przycisku sprawdza e2e/kurs.spec.ts — PR #148: 99 mutantow "no coverage", jak ConsultForm w PR #139

@@ -12,8 +12,6 @@ export type Lesson = {
   films: string[];
   /** Myth the lesson takes apart, when it has one. */
   myth?: string;
-  /** The lesson needs a paid Claude plan for its main demo. */
-  paid?: boolean;
 };
 
 export type Level = {
@@ -121,7 +119,6 @@ export const levels: Level[] = [
           "Twoja kolej: sprawdź jedną rzecz",
         ],
         myth: "brzmi pewnie, więc to prawda",
-        paid: true,
       },
       {
         n: 6,
@@ -211,14 +208,12 @@ export const levels: Level[] = [
           "Twoja kolej: twoje zlecenie",
         ],
         myth: "jak zlecę, to nie muszę sprawdzać",
-        paid: true,
       },
       {
         n: 14,
         title: "Poranny raport, czyli zadanie zaplanowane",
         outcome: "ustawić zadanie, które Claude robi sam o stałej porze",
         films: ["Polecenie na poranny raport", "Harmonogram i test", "Twoja kolej: twój raport"],
-        paid: true,
       },
       {
         n: 15,
@@ -475,7 +470,6 @@ export const confirm = {
   back: "Wróć do strony kursu",
 };
 
-/** Totals shown on the page, counted from the data so they never drift from the program. */
 /** "3 tematy", "5 tematów": a lesson's topic count in Polish. */
 export function topicsLabel(n: number): string {
   const tens = n % 100;
@@ -483,6 +477,7 @@ export function topicsLabel(n: number): string {
   return `${n} ${n === 1 ? "temat" : few ? "tematy" : "tematów"}`;
 }
 
+/** Totals shown on the page, counted from the data so they never drift from the program. */
 export function programTotals(ls: Level[] = levels) {
   const lessons = ls.flatMap((l) => l.lessons);
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
