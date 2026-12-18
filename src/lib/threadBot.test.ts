@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   aheadOfThread,
+  BOT_OUT_AT,
+  FLICK_SPEED,
+  isFlick,
   botOut,
   revealDelay,
   sectionAt,
@@ -77,12 +80,16 @@ describe("sectionsToReveal", () => {
 
 describe("botOut", () => {
   const view = 900;
-  it("out once the terminal has scrolled away above", () => {
+  const at = view * BOT_OUT_AT;
+  it("out as the terminal leaves the top of the screen, while it is still in sight", () => {
+    expect(botOut({ termBottom: at - 1, viewHeight: view, rewinding: false, tipY: null })).toBe(
+      true,
+    );
     expect(botOut({ termBottom: -5, viewHeight: view, rewinding: false, tipY: null })).toBe(true);
   });
-  it("back in as soon as the terminal is on screen again, also running back", () => {
-    expect(botOut({ termBottom: 300, viewHeight: view, rewinding: false, tipY: 600 })).toBe(false);
-    expect(botOut({ termBottom: 300, viewHeight: view, rewinding: true, tipY: 600 })).toBe(false);
+  it("back in once the terminal is well on screen, also running back", () => {
+    expect(botOut({ termBottom: 600, viewHeight: view, rewinding: false, tipY: 800 })).toBe(false);
+    expect(botOut({ termBottom: 600, viewHeight: view, rewinding: true, tipY: 800 })).toBe(false);
   });
   it("terminal still below the screen (a phone): out only when running back with the tip below it", () => {
     expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: false, tipY: null })).toBe(
@@ -91,5 +98,20 @@ describe("botOut", () => {
     expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: 1400 })).toBe(true);
     expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: 1210 })).toBe(false);
     expect(botOut({ termBottom: 1200, viewHeight: view, rewinding: true, tipY: null })).toBe(false);
+  });
+});
+
+describe("isFlick", () => {
+  it("fast is a flick, reading is not", () => {
+    expect(isFlick(2000, 100)).toBe(true);
+    expect(isFlick(-2000, 100)).toBe(true);
+    expect(isFlick(100, 200)).toBe(false);
+    expect(isFlick(FLICK_SPEED * 100, 100)).toBe(false);
+    // reading with the wheel: about a step of 100 px every few hundred ms
+    expect(isFlick(400, 250)).toBe(false);
+  });
+  it("a jump in no time counts; no move does not", () => {
+    expect(isFlick(500, 0)).toBe(true);
+    expect(isFlick(0, 0)).toBe(false);
   });
 });

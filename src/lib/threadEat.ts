@@ -5,7 +5,7 @@
  */
 
 /** How far back (px of thread) the reader must scroll before the robot starts eating: a nudge is not a turn. */
-export const REWIND_PX = 80;
+export const REWIND_PX = 40;
 /** How far down again before it counts as going forward (and the robot is pleased). */
 export const FORWARD_PX = 8;
 

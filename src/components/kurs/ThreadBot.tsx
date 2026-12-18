@@ -41,6 +41,14 @@ export function ThreadBot({
       const r = term.getBoundingClientRect();
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
       const tip = parseFloat(thread?.style.getPropertyValue("--tip-y") ?? "");
+      const out = botOut({
+        termBottom: r.bottom,
+        viewHeight: window.innerHeight,
+        rewinding: thread?.hasAttribute("data-rewind") ?? false,
+        tipY: Number.isFinite(tip) ? tip : null,
+      });
+      // the terminal folds away as the robot comes out of it (kurs.css), and back
+      term.toggleAttribute("data-bot-out", out);
       setTerminalGone(
         botOut({
           termBottom: r.bottom,

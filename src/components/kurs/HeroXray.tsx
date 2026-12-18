@@ -199,11 +199,17 @@ export function HeroXray({
       if (!grid) return;
       const copy = grid.cloneNode(true) as HTMLElement;
       copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
-      // the badge keeps its room (the column lays out the same), it just is not drawn; its switch
-      // becomes a plain span below, like every link and button in the copy
-      copy
-        .querySelectorAll<HTMLElement>(".kurs-xray-hint")
-        .forEach((n) => (n.style.visibility = "hidden"));
+      // Under the badge, the x-ray finds a secret: the game's invitation, in the badge's own place
+      // and size (the column lays out the same).
+      const badge = grid.querySelector<HTMLElement>(".kurs-xray-hint");
+      copy.querySelectorAll<HTMLElement>(".kurs-xray-hint").forEach((n) => {
+        n.style.boxSizing = "border-box";
+        n.style.height = `${badge?.offsetHeight ?? 0}px`;
+        const note = document.createElement("span");
+        note.className = "kurs-xray-secret";
+        note.textContent = secret ? `// ${secret}` : "";
+        n.replaceChildren(note);
+      });
       const hb = el.getBoundingClientRect();
       const gb = grid.getBoundingClientRect();
       copy.style.cssText = `position:absolute;margin:0;left:${gb.left - hb.left}px;top:${gb.top - hb.top}px;width:${gb.width}px`;
@@ -221,6 +227,10 @@ export function HeroXray({
               ? "stairs"
               : o.closest<HTMLElement>("[data-part]")?.dataset.part;
         c.classList.add("kurs-xr-box");
+        // pinned to the real one's layout size, so the copy lines up whatever its CSS does
+        c.style.boxSizing = "border-box";
+        c.style.width = `${o.offsetWidth}px`;
+        c.style.height = `${o.offsetHeight}px`;
         c.setAttribute(
           "data-xr-label",
           xrLabel({
@@ -296,7 +306,7 @@ export function HeroXray({
       window.removeEventListener("resize", rebuild);
       bp.replaceChildren();
     };
-  }, [area, enabled, portal, commands]);
+  }, [area, enabled, portal, commands, secret]);
 
   // won: the lens stays open where it is and swirls (kurs.css data-portal), the Claudes jump out,
   // then it closes; `enabled` is off by then, so it does not open again
@@ -315,7 +325,6 @@ export function HeroXray({
     <div className="kurs-xray" ref={layer} aria-hidden="true">
       {/* the blueprint copy of the hero goes here (built in the browser, see the effect above) */}
       <div className="kurs-xr-bp" ref={blueprint} />
-      {secret && <p className="kurs-xray-secret">{`// ${secret}`}</p>}
       {BUGS.map((b, i) => (
         <svg
           key={i}

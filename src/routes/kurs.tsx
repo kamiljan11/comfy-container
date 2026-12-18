@@ -53,7 +53,14 @@ import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
 import { ClaudeDancers } from "../components/kurs/ClaudeDancers";
-import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal, aheadOfThread } from "../lib/threadBot";
+import {
+  BOT_MS_PER_CHAR,
+  revealDelay,
+  sectionsToReveal,
+  aheadOfThread,
+  FLICK_WINDOW,
+  isFlick,
+} from "../lib/threadBot";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -283,6 +290,8 @@ function KursPage() {
     const host = threadRef.current;
     if (!host || !threadReady) return;
     let frame = 0;
+    // scroll positions over the last FLICK_WINDOW ms: the speed is measured over that, not per frame
+    let samples: { y: number; t: number }[] = [];
     const check = () => {
       frame = 0;
       const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
@@ -294,6 +303,18 @@ function KursPage() {
       const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
       for (const id of aheadOfThread(order, tipSection.current, reader)) {
         sections[order.indexOf(id)]?.setAttribute("data-said", "");
+      }
+      // a flick: whatever is on screen shows now, it does not wait for the thread or the robot
+      const now = performance.now();
+      samples = [
+        ...samples.filter((p) => now - p.t <= FLICK_WINDOW),
+        { y: window.scrollY, t: now },
+      ];
+      const first = samples[0];
+      if (now - first.t >= FLICK_WINDOW / 2 && isFlick(window.scrollY - first.y, now - first.t)) {
+        sections.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.setAttribute("data-said", "");
+        });
       }
     };
     const onScroll = () => {
