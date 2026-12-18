@@ -430,6 +430,8 @@ test("skipping the build shows the stairs drawn at once", async ({ page }) => {
 
 test("the lens over the top of the page shows the commands that built it", async ({ page }) => {
   await page.goto("/kurs?lang=pl#zapis");
+  // the lens listens only once React has hydrated; the SSR markup is there earlier
+  await hydrated(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   const copy = page.locator(".kurs-hero");
   await expect(page.locator(".kurs-xray-hint")).toBeVisible();

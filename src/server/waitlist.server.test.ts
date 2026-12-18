@@ -2,6 +2,7 @@
 // runConfirm are tested against a fake Resend that records calls; joinWaitlist / confirmWaitlist (env,
 // request header, rate limit) against a stubbed fetch.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { FREE_FILM_URL } from "../content/kurs/pl";
 import {
   buildConfirmEmail,
   buildWaitlistNotice,
@@ -122,6 +123,13 @@ describe("messages", () => {
     expect(m.html).toContain('href="https://kamiljan.com/kurs/potwierdz?t=abc.def"');
     expect(m.text).toContain("tylko po polsku");
     expect(m.text).not.toMatch(/\d+\s?(zł|PLN)/);
+  });
+
+  it("links the free course film, the same one as the page", () => {
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def");
+    expect(m.text).toContain(FREE_FILM_URL);
+    expect(m.html).toContain(`href="${FREE_FILM_URL}"`);
+    expect(m.text).not.toContain("@kamiljan11");
   });
 
   it("never turns the name into a link", () => {

@@ -1,5 +1,6 @@
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
+import { FREE_FILM_URL } from "../content/kurs/pl";
 import { esc, isValidEmail } from "./lead.server";
 import { signToken, verifyToken } from "./waitlistToken";
 import { createResend, upsertContact, type Resend } from "./resendContacts.server";
@@ -126,7 +127,7 @@ export function buildConfirmEmail(s: Signup, link: string) {
     "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, razem z ceną i datą startu.",
     "Kurs jest nagrany tylko po polsku.",
     "",
-    "Zanim ruszy, możesz zacząć od darmowej części na YouTube: https://www.youtube.com/@kamiljan11",
+    `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`,
     "",
     "Jeśli to nie Ty, zignoruj tę wiadomość.",
     "",
@@ -147,7 +148,7 @@ export function buildConfirmEmail(s: Signup, link: string) {
         "razem z ceną i datą startu. Kurs jest nagrany tylko po polsku.",
     ) +
     p(
-      'Zanim ruszy, możesz zacząć od darmowej części na YouTube: <a href="https://www.youtube.com/@kamiljan11">youtube.com/@kamiljan11</a>',
+      `Zanim ruszy, możesz zacząć od darmowej części na YouTube: <a href="${FREE_FILM_URL}">obejrzyj darmowy kurs</a>`,
     ) +
     p("Jeśli to nie Ty, zignoruj tę wiadomość.") +
     p("Kamil Jan<br/>kamiljan.com") +

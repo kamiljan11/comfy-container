@@ -396,11 +396,14 @@ export const subscription = {
   ],
 };
 
+/** The free course on YouTube: one link for the page and the confirmation email. */
+export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
+
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
   text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Płatny kurs przechodzi te same tematy wolniej i z zadaniami na twoich sprawach.",
   links: [
-    { label: "Obejrzyj darmowy kurs", href: "https://youtu.be/LaEbM3B53w4" },
+    { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
     { label: "Mój system pracy z Claude", href: "/claude" },
   ],
 };
