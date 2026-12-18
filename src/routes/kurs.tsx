@@ -129,6 +129,7 @@ function KursPage() {
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
+  const [live, setLive] = useState(false);
   const [printed, setPrinted] = useState(0);
   const parts = builtParts(intro.heroLines, printed);
   const stairs = parts.includes("stairs");
@@ -140,6 +141,7 @@ function KursPage() {
       hash: window.location.hash,
       storage,
     });
+    setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
     if (skip) setStage("still");
     else markIntroSeen(storage); // marked as it starts, so a reload mid-intro does not replay it
   }, []);
@@ -171,6 +173,7 @@ function KursPage() {
       className="kurs-page"
       lang="pl"
       data-stage={stage}
+      data-live={live ? "" : undefined}
       data-built={stage === "built" ? parts.join(" ") : undefined}
       data-stairs={stage === "still" || stairs ? "" : undefined}
     >

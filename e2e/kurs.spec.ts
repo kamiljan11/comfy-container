@@ -184,3 +184,16 @@ test("the intro plays once per session: a reload shows the finished page", async
   await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
   await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
 });
+
+test("a client-side move to /kurs plays the intro even after a #hash entry skipped it", async ({
+  page,
+}) => {
+  // #hash entry: the head script marks <html> skip, and the intro is not counted as seen
+  await page.goto("/kurs?lang=pl#zapis");
+  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
+  await page.locator("a.nav-sig-wrap").click();
+  await expect(page).not.toHaveURL(/kurs/);
+  await page.locator('a[href="/kurs"]:visible').first().click();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+});

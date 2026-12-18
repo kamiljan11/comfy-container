@@ -1621,12 +1621,14 @@ html:has(.kurs-page) .sf {
 }
 
 /* intro already seen in this session, reduced motion or a #hash link (set in <head> before the
-   first paint by kursIntroGate.ts): the finished page from the start, no intro flash */
-html[data-kurs-intro="skip"] .kurs-intro {
+   first paint by kursIntroGate.ts): the finished page from the start, no intro flash. Only until
+   hydration (data-live): TanStack re-runs head scripts on client moves, so after that the stage
+   decides alone. */
+html[data-kurs-intro="skip"] .kurs-page:not([data-live]) .kurs-intro {
   display: none;
 }
-html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-rise,
-html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-hero-side,
-html[data-kurs-intro="skip"] .kurs-page[data-stage] .kurs-typed {
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-rise,
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-side,
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed {
   opacity: 1;
 }
