@@ -38,6 +38,7 @@ import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
+import { PageThread } from "../components/kurs/PageThread";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -136,6 +137,8 @@ function safeSessionStorage(): Storage | null {
 function KursPage() {
   const levelsRef = useRef<HTMLDivElement>(null);
   useScrollProgress(levelsRef, ".kurs-level");
+  // one thread through the whole page under the hero (PageThread)
+  const threadRef = useRef<HTMLDivElement>(null);
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
@@ -253,250 +256,257 @@ function KursPage() {
       </section>
 
       {/* 2. problem */}
-      <section className="kurs-section" aria-labelledby="kurs-problem">
-        <div className="kurs-wrap">
-          <h2 id="kurs-problem" className="kurs-h2">
-            {problem.title}
-          </h2>
-          <div className="kurs-cards3">
-            {problem.items.map((p) => (
-              <article key={p.title} className="kurs-card">
-                <Sketch name={p.icon as SketchName} className="kurs-card-icon" />
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. program */}
-      <section id="program" className="kurs-section kurs-program" aria-labelledby="kurs-program-h">
-        <div className="kurs-wrap">
-          <h2 id="kurs-program-h" className="kurs-h2">
-            Program: {totals.lessons} lekcji w trzech poziomach
-          </h2>
-          <p className="kurs-note">{programNote}</p>
-          <div className="kurs-levels" ref={levelsRef}>
-            {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
-            <span className="kurs-path-dot" aria-hidden="true" />
-            {levels.map((lv) => (
-              <div key={lv.step} className="kurs-level">
-                <div className="kurs-level-head">
-                  <span className="kurs-level-step" aria-hidden="true">
-                    {lv.step}
-                  </span>
-                  <div>
-                    <h3>
-                      Poziom {lv.step}: {lv.name}
-                    </h3>
-                    <p>{lv.summary}</p>
-                  </div>
-                </div>
-                <ol className="kurs-lessons">
-                  {lv.lessons.map((l) => (
-                    <li key={l.n} className="kurs-lesson">
-                      <details>
-                        <summary>
-                          <span className="kurs-lesson-n">{l.n}</span>
-                          <span className="kurs-lesson-title">{l.title}</span>
-                          <span className="kurs-lesson-meta">
-                            {l.films.length} filmiki
-                            {l.paid && <span className="kurs-paid">płatny plan</span>}
-                          </span>
-                        </summary>
-                        <div className="kurs-lesson-body">
-                          <p className="kurs-outcome">
-                            <strong>Po lekcji umiesz:</strong> {l.outcome}.
-                          </p>
-                          {l.myth && (
-                            <p className="kurs-myth-chip">
-                              Obalamy mit: <em>„{l.myth}”</em>
-                            </p>
-                          )}
-                          <ol className="kurs-films" role="list" aria-label="Filmiki w lekcji">
-                            {l.films.map((f, i) => (
-                              <li key={f}>
-                                <span className="kurs-film-n">
-                                  {l.n}.{i + 1}
-                                </span>
-                                {f}
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-                      </details>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-          <div className="kurs-later">
-            {later.map((e) => (
-              <div key={e.name} className="kurs-later-card">
-                <h3>
-                  {e.name} <span>(+{e.lessons} lekcji, później)</span>
-                </h3>
-                <p>{e.topics.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-          <div className="kurs-mid-cta">
-            <Cta />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. how a lesson works */}
-      <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
-        <div className="kurs-wrap">
-          <h2 id="kurs-anatomy-h" className="kurs-h2">
-            {lessonAnatomy.title}
-          </h2>
-          <ol className="kurs-steps">
-            {lessonAnatomy.steps.map((s, i) => (
-              <li key={s.title} className="kurs-step-card">
-                <Sketch
-                  name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
-                  className="kurs-card-icon"
-                />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 5. who teaches */}
-      <section className="kurs-section" aria-labelledby="kurs-author-h">
-        <div className="kurs-wrap kurs-author">
-          <div>
-            <h2 id="kurs-author-h" className="kurs-h2">
-              {author.title}
+      <div className="kurs-thread" ref={threadRef}>
+        <PageThread host={threadRef} />
+        <section className="kurs-section" aria-labelledby="kurs-problem">
+          <div className="kurs-wrap">
+            <h2 id="kurs-problem" className="kurs-h2">
+              {problem.title}
             </h2>
-            <div className="kurs-author-head">
-              <img
-                className="kurs-author-photo"
-                src={author.photo}
-                alt={author.photoAlt}
-                width={96}
-                height={96}
-                loading="lazy"
-                decoding="async"
-              />
-              <p className="kurs-author-name">{author.name}</p>
+            <div className="kurs-cards3">
+              {problem.items.map((p) => (
+                <article key={p.title} className="kurs-card">
+                  <Sketch name={p.icon as SketchName} className="kurs-card-icon" />
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </article>
+              ))}
             </div>
-            {author.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <blockquote className="kurs-quote">
-              <p>„{author.quote}…”</p>
-              <cite>{author.quoteSource}</cite>
-            </blockquote>
           </div>
-          <aside className="kurs-voice" aria-labelledby="kurs-voice-h">
-            <Sketch name="robot" className="kurs-card-icon" />
-            <h3 id="kurs-voice-h">{author.voice.title}</h3>
-            <p>{author.voice.text}</p>
-          </aside>
-        </div>
-      </section>
+        </section>
 
-      {/* 6. free start as proof */}
-      <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
-        <div className="kurs-wrap kurs-free-box">
-          <Sketch name="book" className="kurs-free-icon" />
-          <div>
-            <h2 id="kurs-free-h" className="kurs-h2">
-              {freeStart.title}
+        {/* 3. program */}
+        <section
+          id="program"
+          className="kurs-section kurs-program"
+          aria-labelledby="kurs-program-h"
+        >
+          <div className="kurs-wrap">
+            <h2 id="kurs-program-h" className="kurs-h2">
+              Program: {totals.lessons} lekcji w trzech poziomach
             </h2>
-            <p>{freeStart.text}</p>
-            <p className="kurs-free-links">
-              {freeStart.links.map((l) =>
-                l.href.startsWith("/") ? (
-                  <Link key={l.href} to={l.href} className="kurs-link">
-                    {l.label}
-                  </Link>
-                ) : (
-                  <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
-                    {l.label}
-                  </a>
-                ),
-              )}
-            </p>
+            <p className="kurs-note">{programNote}</p>
+            <div className="kurs-levels" ref={levelsRef}>
+              {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
+              <span className="kurs-path-dot" aria-hidden="true" />
+              {levels.map((lv) => (
+                <div key={lv.step} className="kurs-level">
+                  <div className="kurs-level-head">
+                    <span className="kurs-level-step" aria-hidden="true">
+                      {lv.step}
+                    </span>
+                    <div>
+                      <h3>
+                        Poziom {lv.step}: {lv.name}
+                      </h3>
+                      <p>{lv.summary}</p>
+                    </div>
+                  </div>
+                  <ol className="kurs-lessons">
+                    {lv.lessons.map((l) => (
+                      <li key={l.n} className="kurs-lesson">
+                        <details>
+                          <summary>
+                            <span className="kurs-lesson-n">{l.n}</span>
+                            <span className="kurs-lesson-title">{l.title}</span>
+                            <span className="kurs-lesson-meta">
+                              {l.films.length} filmiki
+                              {l.paid && <span className="kurs-paid">płatny plan</span>}
+                            </span>
+                          </summary>
+                          <div className="kurs-lesson-body">
+                            <p className="kurs-outcome">
+                              <strong>Po lekcji umiesz:</strong> {l.outcome}.
+                            </p>
+                            {l.myth && (
+                              <p className="kurs-myth-chip">
+                                Obalamy mit: <em>„{l.myth}”</em>
+                              </p>
+                            )}
+                            <ol className="kurs-films" role="list" aria-label="Filmiki w lekcji">
+                              {l.films.map((f, i) => (
+                                <li key={f}>
+                                  <span className="kurs-film-n">
+                                    {l.n}.{i + 1}
+                                  </span>
+                                  {f}
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        </details>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <div className="kurs-later">
+              {later.map((e) => (
+                <div key={e.name} className="kurs-later-card">
+                  <h3>
+                    {e.name} <span>(+{e.lessons} lekcji, później)</span>
+                  </h3>
+                  <p>{e.topics.join(" · ")}</p>
+                </div>
+              ))}
+            </div>
+            <div className="kurs-mid-cta">
+              <Cta />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 7. who it is for */}
-      <section className="kurs-section" aria-labelledby="kurs-myths-h">
-        <div className="kurs-wrap">
-          <h2 id="kurs-myths-h" className="kurs-h2">
-            {myths.title}
-          </h2>
-          <ul className="kurs-myths">
-            {myths.items.map((m) => (
-              <li key={m.myth} className="kurs-myth">
-                <p className="kurs-myth-q">
-                  <span className="kurs-strike">{m.myth}</span>
-                </p>
-                <p className="kurs-myth-a">{m.truth}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        {/* 4. how a lesson works */}
+        <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
+          <div className="kurs-wrap">
+            <h2 id="kurs-anatomy-h" className="kurs-h2">
+              {lessonAnatomy.title}
+            </h2>
+            <ol className="kurs-steps">
+              {lessonAnatomy.steps.map((s, i) => (
+                <li key={s.title} className="kurs-step-card">
+                  <Sketch
+                    name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
+                    className="kurs-card-icon"
+                  />
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-      {/* 8. subscription */}
-      <section className="kurs-section" aria-labelledby="kurs-sub-h">
-        <div className="kurs-wrap">
-          <h2 id="kurs-sub-h" className="kurs-h2">
-            {subscription.title}
-          </h2>
-          <div className="kurs-cards3">
-            {subscription.items.map((s, i) => (
-              <article key={s.title} className="kurs-card">
-                <Sketch
-                  name={(["book", "people", "plug"] as const)[i] ?? "book"}
-                  className="kurs-card-icon"
+        {/* 5. who teaches */}
+        <section className="kurs-section" aria-labelledby="kurs-author-h">
+          <div className="kurs-wrap kurs-author">
+            <div>
+              <h2 id="kurs-author-h" className="kurs-h2">
+                {author.title}
+              </h2>
+              <div className="kurs-author-head">
+                <img
+                  className="kurs-author-photo"
+                  src={author.photo}
+                  alt={author.photoAlt}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
                 />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
+                <p className="kurs-author-name">{author.name}</p>
+              </div>
+              {author.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <blockquote className="kurs-quote">
+                <p>„{author.quote}…”</p>
+                <cite>{author.quoteSource}</cite>
+              </blockquote>
+            </div>
+            <aside className="kurs-voice" aria-labelledby="kurs-voice-h">
+              <Sketch name="robot" className="kurs-card-icon" />
+              <h3 id="kurs-voice-h">{author.voice.title}</h3>
+              <p>{author.voice.text}</p>
+            </aside>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 9. FAQ */}
-      <section className="kurs-section" aria-labelledby="kurs-faq-h">
-        <div className="kurs-wrap kurs-narrow">
-          <h2 id="kurs-faq-h" className="kurs-h2">
-            Pytania
-          </h2>
-          <div className="kurs-faq">
-            {faq.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+        {/* 6. free start as proof */}
+        <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
+          <div className="kurs-wrap kurs-free-box">
+            <Sketch name="book" className="kurs-free-icon" />
+            <div>
+              <h2 id="kurs-free-h" className="kurs-h2">
+                {freeStart.title}
+              </h2>
+              <p>{freeStart.text}</p>
+              <p className="kurs-free-links">
+                {freeStart.links.map((l) =>
+                  l.href.startsWith("/") ? (
+                    <Link key={l.href} to={l.href} className="kurs-link">
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
+                      {l.label}
+                    </a>
+                  ),
+                )}
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 10. signup */}
-      <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
-        <div className="kurs-wrap kurs-narrow">
-          <h2 id="kurs-signup-h" className="kurs-h2">
-            {signup.title}
-          </h2>
-          <p className="kurs-note">{polishOnly.pl}</p>
-          <WaitlistForm id="kurs-form" />
-        </div>
-      </section>
+        {/* 7. who it is for */}
+        <section className="kurs-section" aria-labelledby="kurs-myths-h">
+          <div className="kurs-wrap">
+            <h2 id="kurs-myths-h" className="kurs-h2">
+              {myths.title}
+            </h2>
+            <ul className="kurs-myths">
+              {myths.items.map((m) => (
+                <li key={m.myth} className="kurs-myth">
+                  <p className="kurs-myth-q">
+                    <span className="kurs-strike">{m.myth}</span>
+                  </p>
+                  <p className="kurs-myth-a">{m.truth}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 8. subscription */}
+        <section className="kurs-section" aria-labelledby="kurs-sub-h">
+          <div className="kurs-wrap">
+            <h2 id="kurs-sub-h" className="kurs-h2">
+              {subscription.title}
+            </h2>
+            <div className="kurs-cards3">
+              {subscription.items.map((s, i) => (
+                <article key={s.title} className="kurs-card">
+                  <Sketch
+                    name={(["book", "people", "plug"] as const)[i] ?? "book"}
+                    className="kurs-card-icon"
+                  />
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. FAQ */}
+        <section className="kurs-section" aria-labelledby="kurs-faq-h">
+          <div className="kurs-wrap kurs-narrow">
+            <h2 id="kurs-faq-h" className="kurs-h2">
+              Pytania
+            </h2>
+            <div className="kurs-faq">
+              {faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10. signup */}
+        <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
+          <div className="kurs-wrap kurs-narrow">
+            <h2 id="kurs-signup-h" className="kurs-h2">
+              {signup.title}
+            </h2>
+            <p className="kurs-note">{polishOnly.pl}</p>
+            <WaitlistForm id="kurs-form" />
+          </div>
+        </section>
+      </div>
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
     </main>

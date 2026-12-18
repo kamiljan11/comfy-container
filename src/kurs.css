@@ -1699,3 +1699,77 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed {
   opacity: 1;
 }
+
+/* ── the thread: one line down the page under the hero (PageThread) ──
+   An SVG line in two lanes just outside the content: a knot at each section heading, a swing to the
+   other side in the gap between sections, drawn as far as the reader has got (tip at 80 % of the
+   viewport). Each section rises in when the tip reaches it. Without JS or with reduced motion every
+   section is reached, so nothing is hidden. */
+.kurs-thread {
+  position: relative;
+  /* the line's z-index stays inside the thread: the fixed site header keeps drawing on top */
+  isolation: isolate;
+}
+.kurs-thread-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+.kurs-thread-track,
+.kurs-thread-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kurs-thread-track {
+  stroke: var(--k-line);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+}
+.kurs-thread-fill {
+  stroke: var(--k-accent);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 45%, transparent));
+}
+.kurs-thread-knot {
+  fill: var(--k-paper);
+  stroke: var(--k-line);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.3s,
+    stroke 0.3s,
+    transform 0.4s var(--ease-expo, ease-out);
+}
+.kurs-thread-knot[data-reached] {
+  fill: var(--k-accent);
+  stroke: var(--k-accent);
+  transform: scale(1.25);
+}
+.kurs-thread-tip {
+  fill: var(--k-accent);
+  stroke: var(--k-paper);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--k-accent) 70%, transparent));
+}
+.kurs-thread > .kurs-section {
+  position: relative;
+}
+.kurs-thread > .kurs-section > .kurs-wrap {
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s var(--ease-expo, ease-out);
+}
+.kurs-thread[style*="--p"] > .kurs-section:not([data-reached]) > .kurs-wrap {
+  opacity: 0;
+  transform: translateY(28px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-thread > .kurs-section > .kurs-wrap,
+  .kurs-thread-knot {
+    transition: none;
+  }
+}

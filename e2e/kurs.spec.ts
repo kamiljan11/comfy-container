@@ -207,6 +207,9 @@ test("opening a lesson moves the path marker without a scroll", async ({ page })
   await page.goto("/kurs?lang=pl");
   await page.waitForLoadState("networkidle");
   const levels = page.locator(".kurs-levels");
+  // the program section slides in (page thread); measure it where it lands
+  await levels.scrollIntoViewIfNeeded();
+  await expect(page.locator("#program > .kurs-wrap")).toHaveCSS("transform", "none");
   // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1
   await levels.evaluate((el) => {
     const top = el.getBoundingClientRect().top + window.scrollY;
@@ -274,4 +277,36 @@ test("a client-side move to /kurs plays the intro even after a #hash entry skipp
   await page.locator('a[href="/kurs"]:visible').first().click();
   await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
   await expect(page.locator(".kurs-intro")).toBeVisible();
+});
+
+test("one thread runs down the page: sections show up as its tip reaches them", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const thread = page.locator(".kurs-thread");
+  const sections = thread.locator(":scope > .kurs-section");
+  const p = () => thread.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.2);
+  await expect(sections.last()).not.toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "0");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(sections.last()).toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+  // the drawn line ties a knot at every heading it has passed: all of them at the bottom
+  const knots = page.locator(".kurs-thread-knot");
+  await expect(knots).toHaveCount(await sections.count());
+  await expect(page.locator(".kurs-thread-knot:not([data-reached])")).toHaveCount(0);
+});
+
+test("with reduced motion the whole thread and every section show at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const sections = page.locator(".kurs-thread > .kurs-section");
+  const n = await sections.count();
+  expect(n).toBeGreaterThan(5);
+  for (let i = 0; i < n; i++) await expect(sections.nth(i)).toHaveAttribute("data-reached", "");
 });
