@@ -6,6 +6,7 @@ import { Link } from "@tanstack/react-router";
 import { joinCourseWaitlist } from "../../lib/waitlist.functions";
 import { CTA, freeStart, signup } from "../../content/kurs/pl";
 import { waitlistErrorText } from "./waitlistErrors";
+import { RobotFigure } from "./RobotFigure";
 import { GOALS, LEVELS } from "../../lib/waitlistOptions";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -117,9 +118,22 @@ export function WaitlistForm({ id }: { id: string }) {
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button className="kurs-btn" type="submit" disabled={status === "sending"} data-thread="end">
-        {status === "sending" ? signup.sending : CTA}
-      </button>
+      {/* the thread ends in the button; the robot jumps here and dances around it (kurs.css) */}
+      <div className="kurs-dance">
+        <button
+          className="kurs-btn"
+          type="submit"
+          disabled={status === "sending"}
+          data-thread="end"
+        >
+          {status === "sending" ? signup.sending : CTA}
+        </button>
+        <span className="kurs-dancer" aria-hidden="true">
+          <span className="kurs-dancer-y">
+            <RobotFigure className="kurs-dancer-body" arms />
+          </span>
+        </span>
+      </div>
       <p id={`${id}-note`} className="kurs-form-note">
         {signup.text} <Link to="/polityka-prywatnosci">{signup.privacy}</Link>
       </p>

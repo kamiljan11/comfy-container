@@ -19,3 +19,28 @@ export function typedLength(text: string, elapsedMs: number, msPerChar: number):
   if (msPerChar <= 0) return text.length;
   return Math.min(text.length, Math.max(0, Math.floor(elapsedMs / msPerChar)));
 }
+
+/** Typing speed of the robot, ms per character (ThreadBot). */
+export const BOT_MS_PER_CHAR = 32;
+
+/**
+ * How long a section waits before it shows: the robot first types its line, then the section comes
+ * in. No line (or no typing, reduced motion) = at once.
+ */
+export function revealDelay(line: string | undefined, msPerChar: number): number {
+  if (!line || msPerChar <= 0) return 0;
+  return line.length * msPerChar + 150;
+}
+
+/**
+ * Which sections show now and which one after the robot's line, when the thread reaches `current`:
+ * everything above it at once (a fast scroll may skip their lines), `current` itself after the line.
+ */
+export function sectionsToReveal(
+  order: readonly string[],
+  current: string,
+): { now: string[]; after: string | null } {
+  const i = order.indexOf(current);
+  if (i < 0) return { now: [], after: null };
+  return { now: order.slice(0, i), after: current };
+}

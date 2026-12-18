@@ -53,10 +53,19 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 2. Data startu albo choćby miesiąc.
 3. Nazwa kursu (robocza: „Kurs Claude w praktyce”).
 4. Platforma społeczności (Skool? Discord? własna).
-5. Link do longa na YT (na razie link do kanału @kamiljan11).
+5. Link do longa na YT: strona /kurs linkuje prosto do filmu https://youtu.be/LaEbM3B53w4 (Kamil 2026-12-18); mail z podziękowaniem nadal linkuje do kanału @kamiljan11 (do zmiany osobno).
 6. Mail do zapisanego: TAK, double opt-in (ADR 0011). Formularz -> mail z podziękowaniem i linkiem; dopiero klik na `/kurs/potwierdz` zapisuje kontakt w Resend i wysyła powiadomienie do Kamila.
 7. Zgoda przy formularzu: jedna linia pod przyciskiem z linkiem do /polityka-prywatnosci (sekcja „Lista oczekujących na kurs”, podstawa: zgoda). Retencja 2 lata do potwierdzenia przez Kamila.
-8. Metryka: liczba zapisów (maile z tematem „[kurs] zapis na listę”); celu liczbowego brak.
+8. Metryka: liczba zapisów (maile z tematem „[kurs] zapis na listę”); celu liczbowego brak. Lupa z grą i taniec robota nie mają własnej metryki (świadomie: to zabawa i pokaz, nie lejek); oceniamy je tylko przez liczbę zapisów przed i po wdrożeniu #148.
+
+## Decyzje Kamila o zachowaniu strony (2026-12-18, PR #147 i #148)
+
+- Nitka przez całą stronę, przez środek elementów, wychodzi z terminala w hero; robot w rogu pisze, co rysuje.
+- Robot najpierw pisze, potem sekcja się pokazuje („zgraj animacje w czasie”).
+- Lupa tylko nad górną sekcją (wzór: krokowski.pl), pod nią polecenia, które ją zbudowały; mini gra: 5 bugów do złapania kliknięciem.
+- Przewijanie w górę: linia cofa się na pomarańczowo, robot (czerwone oczy) zjada elementy, z których się cofa; w dół: „czyli jednak zmieniłeś zdanie?”, niebieskie oczy, odbudowuje. Przycisk zapisu nigdy nie jest zjadany; stuknięcie albo kursor oddaje element. Przy reduced motion nic nie jest zjadane.
+- Na końcu robot przeskakuje na „Zapisz się na listę” i tańczy (ok. 15 s); przy powrocie: „hej, gdzie idziesz? tutaj jest przycisk!”.
+- Przeładowanie zawsze od góry; powrót w obrębie strony zostawia miejsce.
 
 ## Status
 

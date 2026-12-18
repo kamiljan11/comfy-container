@@ -3,13 +3,17 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
 import kursCss from "../kurs.css?url";
 import { builtParts } from "../lib/kursIntro";
-import { INTRO_GATE_SCRIPT, shouldSkipIntro } from "../lib/kursIntroGate";
+import { xraySource } from "../lib/heroXray";
+import { BUGS, scoreLine } from "../lib/lensGame";
+import { HeroXray } from "../components/kurs/HeroXray";
+import { INTRO_GATE_SCRIPT, shouldSkipIntro, startsAtTop } from "../lib/kursIntroGate";
 import {
   author,
   CTA,
@@ -29,6 +33,10 @@ import {
   stairsBar,
   subscription,
   threadBot,
+  threadBotRewind,
+  threadBotChangedMind,
+  threadBotSurprise,
+  topicsLabel,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
@@ -41,7 +49,8 @@ import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
-import { ThreadBot } from "../components/kurs/ThreadBot";
+import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
+import { BOT_MS_PER_CHAR, revealDelay, sectionsToReveal } from "../lib/threadBot";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -90,7 +99,7 @@ export const Route = createFileRoute("/kurs")({
       ...pageMeta({
         title: "Kurs Claude od zera do pracy za ciebie | Kamil Jan",
         description:
-          "Pełny kurs Claude po polsku dla ludzi, którzy nie programują: 18 lekcji, 60 krótkich filmików i zadanie na Twoich sprawach po każdej lekcji. Kurs w przygotowaniu, zapisz się na listę.",
+          "Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: 18 lekcji, nagrania krok po kroku i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.",
         url: "https://kamiljan.com/kurs",
         locale: "pl_PL",
       }),
@@ -129,6 +138,9 @@ const SKIP_KEYS = new Set([
   "Home",
 ]);
 
+/** Set on the first mount of /kurs in this document: a later mount is a navigation inside the site. */
+let mountedBefore = false;
+
 function KursPage() {
   const levelsRef = useRef<HTMLDivElement>(null);
   useScrollProgress(levelsRef, ".kurs-level");
@@ -141,8 +153,76 @@ function KursPage() {
   const [live, setLive] = useState(false);
   /** what the robot types: the line for the section the thread is drawing (kept past one without) */
   const [botLine, setBotLine] = useState<string | null>(null);
+  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
+  // once, the one the thread is drawing waits for its line (onThreadSection below).
+  const revealTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(revealTimer.current), []);
+  // Back up the page the robot eats its way along (onThreadRewind). Turning back from the signup
+  // button it was dancing around, it first asks where you are going, then turns into the eater
+  // (red eyes); turning down again it is pleased (blue eyes) and rebuilds.
+  const rewinding = useRef(false);
+  const surpriseTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(surpriseTimer.current), []);
+  const [botMood, setBotMood] = useState<BotMood>(null);
+  const moodTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(moodTimer.current), []);
+  const onThreadRewind = useCallback((back: boolean) => {
+    const wasBack = rewinding.current;
+    rewinding.current = back;
+    window.clearTimeout(surpriseTimer.current);
+    window.clearTimeout(moodTimer.current);
+    if (!back) {
+      // turned down again after eating its way up: pleased, it rebuilds, then calms down
+      if (!wasBack) return;
+      setBotMood("happy");
+      setBotLine(threadBotChangedMind);
+      moodTimer.current = window.setTimeout(() => setBotMood(null), 4000);
+      return;
+    }
+    setBotMood("eater");
+    const fromEnd = threadRef.current?.querySelector('[data-thread="end"][data-lit]') != null;
+    if (!fromEnd) {
+      setBotLine(threadBotRewind);
+      return;
+    }
+    setBotLine(threadBotSurprise);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    surpriseTimer.current = window.setTimeout(
+      () => {
+        if (rewinding.current) setBotLine(threadBotRewind);
+      },
+      revealDelay(threadBotSurprise, still ? 0 : BOT_MS_PER_CHAR) + 900,
+    );
+  }, []);
+  const onThreadSection = useCallback((id: string | null) => {
+    const host = threadRef.current;
+    if (!id) setBotLine(null);
+    if (!id || !host) return;
+    // a section the robot has already typed is not typed again (nor while the thread runs back)
+    const typed = host
+      .querySelector(`:scope > [aria-labelledby="${id}"]`)
+      ?.hasAttribute("data-said");
+    if (!typed && !rewinding.current) setBotLine((last) => threadBot[id] ?? last);
+    const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
+    const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
+    const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
+    const { now, after } = sectionsToReveal(order, id);
+    for (const h of now) byId(h)?.setAttribute("data-said", "");
+    if (!after) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.clearTimeout(revealTimer.current);
+    revealTimer.current = window.setTimeout(
+      () => byId(after)?.setAttribute("data-said", ""),
+      revealDelay(threadBot[after], still ? 0 : BOT_MS_PER_CHAR),
+    );
+  }, []);
   const [printed, setPrinted] = useState(0);
+  const heroTop = useRef<HTMLElement>(null);
+  const [bugsCaught, setBugsCaught] = useState(0);
+  const xray = useMemo(() => xraySource(hero, intro.heroLines, CTA), []);
   const parts = builtParts(intro.heroLines, printed);
+  // out of the terminal once it has printed its last line (or the build was skipped)
+  const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
   const stairs = parts.includes("stairs");
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
@@ -152,6 +232,28 @@ function KursPage() {
     });
     setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
     if (skip) setStage("still");
+  }, []);
+  // A reload starts at the top (Kamil, 2026-12-18), also when the browser or the router remembered
+  // the middle: the router restores scroll after mount, so the top is set again on the next frames.
+  // A #hash link keeps its section; coming back inside the site keeps the router's place
+  // (startsAtTop). Intro skipping listens to wheel/touch/keys, not to this scroll.
+  useEffect(() => {
+    const firstMount = !mountedBefore;
+    mountedBefore = true;
+    if (!startsAtTop({ hash: window.location.hash, firstMount })) return;
+    const top = () => {
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    top();
+    let f2 = 0;
+    const f1 = requestAnimationFrame(() => {
+      top();
+      f2 = requestAnimationFrame(top);
+    });
+    return () => {
+      cancelAnimationFrame(f1);
+      cancelAnimationFrame(f2);
+    };
   }, []);
   const built = useCallback(() => setStage("built"), []);
   const still = useCallback(() => setStage("still"), []);
@@ -189,7 +291,9 @@ function KursPage() {
     >
       {stage === "intro" && <KursIntro targetId={TERM_ID} onDone={built} onSkip={still} />}
       {/* 1. promise */}
-      <section className="kurs-hero">
+      <section className="kurs-hero" ref={heroTop}>
+        {/* the lens works over the whole top of the page, like the reference (krokowski.pl), and nowhere else */}
+        <HeroXray area={heroTop} lines={xray} enabled={!animating} onCatch={setBugsCaught} />
         <div className="kurs-guides" aria-hidden="true">
           <span className="is-h" style={{ top: "22%" }} />
           <span className="is-h" style={{ top: "78%" }} />
@@ -236,6 +340,16 @@ function KursPage() {
             <p className="kurs-status kurs-rise" data-part="actions" style={rise(1)}>
               {hero.status}
             </p>
+            <p className="kurs-xray-hint" aria-hidden="true">
+              {intro.xrayHint}
+              <br />
+              <span
+                className="kurs-xray-score"
+                data-won={bugsCaught >= BUGS.length ? "" : undefined}
+              >
+                {scoreLine(bugsCaught, BUGS.length, intro.lensGame)}
+              </span>
+            </p>
           </div>
           <div className="kurs-hero-side">
             <HeroTerminal
@@ -258,13 +372,14 @@ function KursPage() {
       </section>
 
       {/* 2. problem */}
-      <div className="kurs-thread" ref={threadRef}>
+      {/* data-sync: the thread is drawing, so a section waits for the robot's line (kurs.css) */}
+      <div className="kurs-thread" ref={threadRef} data-sync={threadReady ? "" : undefined}>
         <PageThread
           host={threadRef}
           source={termRef}
-          // out of the terminal once it has printed its last line (or the build was skipped)
-          ready={stage === "still" || (stage === "built" && printed >= intro.heroLines.length)}
-          onSection={(id) => setBotLine((last) => (id ? (threadBot[id] ?? last) : null))}
+          ready={threadReady}
+          onSection={onThreadSection}
+          onRewind={onThreadRewind}
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
@@ -317,10 +432,7 @@ function KursPage() {
                           <summary>
                             <span className="kurs-lesson-n">{l.n}</span>
                             <span className="kurs-lesson-title">{l.title}</span>
-                            <span className="kurs-lesson-meta">
-                              {l.films.length} filmiki
-                              {l.paid && <span className="kurs-paid">płatny plan</span>}
-                            </span>
+                            <span className="kurs-lesson-meta">{topicsLabel(l.films.length)}</span>
                           </summary>
                           <div className="kurs-lesson-body">
                             <p className="kurs-outcome">
@@ -409,12 +521,8 @@ function KursPage() {
               {author.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <blockquote className="kurs-quote">
-                <p>„{author.quote}…”</p>
-                <cite>{author.quoteSource}</cite>
-              </blockquote>
             </div>
-            <aside className="kurs-voice" aria-labelledby="kurs-voice-h">
+            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
               <Sketch name="robot" className="kurs-card-icon" />
               <h3 id="kurs-voice-h">{author.voice.title}</h3>
               <p>{author.voice.text}</p>
@@ -518,7 +626,7 @@ function KursPage() {
       </div>
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
-      <ThreadBot line={botLine} terminalId={TERM_ID} />
+      <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
     </main>
   );
 }

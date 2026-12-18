@@ -27,6 +27,10 @@ html:has(.kurs-page) {
   --k-accent: #0e7490;
   --k-accent-ink: #0b5f76;
   --k-marker: #ffe58a;
+  /* the thread running back up, and the robot's moods (eater, happy) */
+  --k-rewind: #f97316;
+  --k-danger: #e5383b;
+  --k-happy: #3a86ff;
   --k-line: rgba(16, 34, 43, 0.12);
   --k-grid: rgba(14, 116, 144, 0.06);
   color-scheme: light;
@@ -763,25 +767,6 @@ html:has(.kurs-page) .sf {
   font-weight: 700;
   color: var(--k-ink) !important;
 }
-.kurs-quote {
-  margin: 22px 0 0;
-  padding: 16px 20px;
-  border-left: 4px solid var(--k-marker);
-  background: var(--k-paper);
-  border-radius: 0 12px 12px 0;
-}
-.kurs-quote p {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  color: var(--k-ink) !important;
-  margin: 0 0 6px;
-}
-.kurs-quote cite {
-  font-size: 0.85rem;
-  font-style: normal;
-  color: var(--k-ink-2);
-}
 .kurs-voice {
   background: var(--k-paper);
   border: 2px solid var(--k-ink);
@@ -989,6 +974,134 @@ html:has(.kurs-page) .sf {
 .kurs-form .kurs-btn {
   justify-self: start;
 }
+/* ── the end of the thread: the robot jumps off its corner onto the signup button, grows arms and
+   dances around it (WaitlistForm, RobotFigure). Shown once the thread has lit the button. ── */
+.kurs-form .kurs-dance {
+  position: relative;
+  justify-self: start;
+  --orbit-x: min(150px, 34vw);
+  --orbit-y: 46px;
+}
+.kurs-dancer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease-expo, ease-out);
+}
+.kurs-dancer-y,
+.kurs-dancer-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kurs-dancer-body {
+  overflow: visible;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer {
+  opacity: 1;
+  transform: none;
+  /* an ellipse around the button: x and y swing a quarter turn apart */
+  /* a dance, not a loop: 8 swings (about 15 s), then it stands by the button (WCAG 2.2.2) */
+  animation: kurs-orbit-x 1.8s ease-in-out 8 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer-y {
+  animation: kurs-orbit-y 1.8s ease-in-out -0.9s 8 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer-body {
+  animation: kurs-dance-wiggle 0.45s ease-in-out 32 alternate;
+}
+.kurs-bot-arm {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform: scale(0);
+}
+.kurs-bot-arm.is-left {
+  transform-origin: 100% 100%;
+}
+.kurs-bot-arm.is-right {
+  transform-origin: 0 100%;
+}
+.kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+  animation:
+    kurs-arm-grow 0.5s 0.3s var(--ease-expo, ease-out) forwards,
+    kurs-arm-wave 0.45s 0.8s ease-in-out 32 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+  animation: kurs-bot-talk 0.36s steps(1) 40;
+}
+@keyframes kurs-orbit-x {
+  from {
+    transform: translateX(calc(-1 * var(--orbit-x)));
+  }
+  to {
+    transform: translateX(var(--orbit-x));
+  }
+}
+@keyframes kurs-orbit-y {
+  from {
+    transform: translateY(calc(-1 * var(--orbit-y)));
+  }
+  to {
+    transform: translateY(var(--orbit-y));
+  }
+}
+@keyframes kurs-dance-wiggle {
+  from {
+    transform: rotate(-12deg) translateY(0);
+  }
+  to {
+    transform: rotate(12deg) translateY(-6px);
+  }
+}
+@keyframes kurs-arm-grow {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes kurs-arm-wave {
+  from {
+    transform: scale(1) rotate(-25deg);
+  }
+  to {
+    transform: scale(1) rotate(25deg);
+  }
+}
+/* the corner robot has jumped onto the button */
+.kurs-page:has([data-thread="end"][data-lit]) .kurs-bot {
+  opacity: 0;
+  transform: translate(-30vw, -25vh) scale(0.3) rotate(-30deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-dance:has(> [data-lit]) .kurs-dancer,
+  .kurs-dance:has(> [data-lit]) .kurs-dancer-y,
+  .kurs-dance:has(> [data-lit]) .kurs-dancer-body,
+  .kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+    animation: none;
+  }
+  .kurs-dance:has(> [data-lit]) .kurs-dancer {
+    transform: translateX(calc(var(--orbit-x) * -1));
+  }
+  .kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+    animation: none;
+    transform: none;
+  }
+}
+@media print {
+  .kurs-dancer {
+    display: none;
+  }
+}
 .kurs-form-note {
   font-size: 1rem !important;
   margin: 0 !important;
@@ -1132,6 +1245,12 @@ html:has(.kurs-page) .sf {
   .kurs-form .kurs-btn {
     justify-self: stretch;
   }
+  .kurs-form .kurs-dance {
+    justify-self: stretch;
+  }
+  .kurs-form .kurs-dance .kurs-btn {
+    width: 100%;
+  }
   .kurs-sticky {
     display: block;
   }
@@ -1183,15 +1302,6 @@ html:has(.kurs-page) .sf {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-.kurs-paid {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--k-marker);
-  border: 1px solid var(--k-ink);
-  color: var(--k-ink);
-  font-size: 0.78rem;
-  font-weight: 600;
 }
 .kurs-myth-q {
   font-size: 1rem !important;
@@ -1732,6 +1842,125 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 1;
 }
 
+/* ── the lens over the hero (HeroXray): the commands and markup under the finished page; it covers
+   the whole top section (copy, terminal, drawing) and only that ── */
+.kurs-xray {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  /* a picture of the code, not page text: Ctrl+A and copying skip it */
+  user-select: none;
+  /* the code lines up with the page's own column */
+  padding: 168px max(24px, calc((100% - 1120px) / 2 + 24px)) 72px;
+  background: var(--k-ink);
+  color: color-mix(in srgb, var(--k-paper) 70%, transparent);
+  font: 500 0.82rem/1.7 var(--font-mono, ui-monospace, monospace);
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.25s var(--ease-expo, ease-out);
+  overflow: hidden;
+}
+.kurs-xray pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kurs-xray .is-cmd {
+  color: var(--k-marker);
+}
+.kurs-xray-ring {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  border: 3px solid var(--k-accent);
+  box-shadow: 0 0 0 2px var(--k-paper);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kurs-hero[data-xray] .kurs-xray {
+  clip-path: circle(90px at var(--x, 50%) var(--y, 50%));
+}
+.kurs-hero[data-xray] .kurs-xray-ring {
+  opacity: 1;
+}
+.kurs-hero[data-xray] {
+  /* aim the lens, then click: a crosshair for the game */
+  cursor: crosshair;
+}
+/* the game: bugs in the code under the lens; caught ones get squashed */
+.kurs-xray-bug {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  fill: none;
+  stroke: var(--k-marker);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: kurs-bug-crawl 1.4s ease-in-out infinite alternate;
+}
+.kurs-xray-bug ellipse {
+  fill: color-mix(in srgb, var(--k-marker) 35%, transparent);
+}
+.kurs-xray-bug[data-caught] {
+  animation: kurs-bug-squash 0.4s ease-out forwards;
+}
+@keyframes kurs-bug-crawl {
+  from {
+    transform: translate(-3px, 0) rotate(-8deg);
+  }
+  to {
+    transform: translate(3px, -2px) rotate(8deg);
+  }
+}
+@keyframes kurs-bug-squash {
+  to {
+    transform: scale(1.6, 0.2);
+    opacity: 0;
+  }
+}
+.kurs-xray-score {
+  color: var(--k-accent-ink);
+}
+.kurs-xray-score[data-won] {
+  font-weight: 700;
+}
+.kurs-xray-hint {
+  display: none;
+  margin: 10px 0 0;
+  font: 500 0.78rem/1.4 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-ink-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kurs-page[data-stage="still"] .kurs-xray-hint,
+  .kurs-page[data-stairs] .kurs-xray-hint {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-xray {
+    transition: none;
+  }
+  /* the bugs sit still; a caught one just disappears */
+  .kurs-xray-bug,
+  .kurs-xray-bug[data-caught] {
+    animation: none;
+  }
+  .kurs-xray-bug[data-caught] {
+    opacity: 0;
+  }
+}
+@media print {
+  .kurs-xray-hint {
+    display: none !important;
+  }
+}
+
 /* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
    It goes through the page's elements (data-thread in the markup): behind each card of a row, down
    through the program's level circles, into the author photo and back, and ends in the signup
@@ -1839,6 +2068,78 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   opacity: 0;
   transform: translateY(28px);
 }
+/* scrolling back up: the thread runs back in orange and takes bites out of what it leaves
+   (PageThread, lib/threadEat); going down again restores everything */
+.kurs-thread-fill,
+.kurs-thread-tip {
+  transition:
+    stroke 0.3s,
+    fill 0.3s;
+}
+.kurs-thread[data-rewind] .kurs-thread-fill {
+  stroke: var(--k-rewind);
+}
+.kurs-thread[data-rewind] .kurs-thread-tip {
+  fill: var(--k-rewind);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind) 70%, transparent));
+}
+/* reduced motion: nothing is eaten, the thread just runs back */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* never the signup button, and whole again under the pointer or keyboard focus: what the reader
+     comes back to read is readable */
+  .kurs-thread [data-eaten]:not([data-thread="end"]):not(:hover):not(:focus-within) {
+    /* three bites out of the top-right corner, about half the element */
+    mask-image:
+      radial-gradient(ellipse 36% 46% at 100% 0, #0000 98%, #000),
+      radial-gradient(ellipse 22% 30% at 64% 0, #0000 98%, #000),
+      radial-gradient(ellipse 24% 32% at 100% 52%, #0000 98%, #000);
+    mask-composite: intersect;
+    animation: kurs-chomp 0.35s ease-out;
+  }
+}
+@keyframes kurs-chomp {
+  30% {
+    transform: translate(2px, -1px) rotate(1deg);
+  }
+  60% {
+    transform: translate(-2px, 1px) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-thread [data-eaten] {
+    animation: none;
+  }
+}
+/* the line runs from the photo to the voice card through the name: a label, so it goes behind it */
+.kurs-thread .kurs-author-name {
+  padding: 4px 14px;
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-ink);
+  border-radius: 999px;
+}
+/* on paper the drawing is always whole: no half-drawn marks, no pencil */
+@media print {
+  .kurs-stairs [data-draw] {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    clip-path: none !important;
+  }
+  .kurs-stairs-pencil {
+    display: none;
+  }
+}
+/* the robot types first, then the section comes in: a reached section waits for its line (data-said,
+   set by the page once the robot has typed it). Screen only and only with motion; never for focus. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kurs-thread[data-sync][style*="--p"]
+    > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target):not(
+      :has(:target)
+    )
+    > .kurs-wrap {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
 /* never hide what the keyboard is on, nor anything on paper */
 .kurs-thread[style*="--p"] > .kurs-section:focus-within > .kurs-wrap {
   opacity: 1;
@@ -1942,6 +2243,42 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-bot-mouth {
   transform-box: fill-box;
   transform-origin: center;
+}
+/* moods (ThreadBot): eater = red eyes and angry brows while it eats its way back up; happy = blue
+   eyes and a smile when the reader turns down again */
+.kurs-bot-brows,
+.kurs-bot-smile {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kurs-bot-smile {
+  stroke: var(--k-accent);
+}
+.kurs-bot-eyes rect {
+  transition: fill 0.25s;
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-eyes rect,
+.kurs-bot[data-mood="eater"] .kurs-bot-light {
+  fill: var(--k-danger);
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-brows {
+  opacity: 1;
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-screen {
+  fill: color-mix(in srgb, var(--k-danger) 16%, var(--ki-win));
+}
+.kurs-bot[data-mood="happy"] .kurs-bot-eyes rect {
+  fill: var(--k-happy);
+}
+.kurs-bot[data-mood="happy"]:not([data-typing]) .kurs-bot-smile {
+  opacity: 1;
+}
+.kurs-bot[data-mood="happy"]:not([data-typing]) .kurs-bot-mouth {
+  opacity: 0;
 }
 /* talking: the mouth opens and closes, a little unevenly, while a line is typed */
 .kurs-bot[data-typing] .kurs-bot-mouth {
