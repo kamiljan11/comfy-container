@@ -229,6 +229,25 @@ function KursPage() {
     setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
     if (skip) setStage("still");
   }, []);
+  // A reload starts at the top (Kamil, 2026-12-18), also when the browser or the router remembered
+  // the middle: the router restores scroll after mount, so the top is set again on the next frames.
+  // A #hash link keeps its section. (Intro skipping listens to wheel/touch/keys, not to this scroll.)
+  useEffect(() => {
+    if (window.location.hash) return;
+    const top = () => {
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    top();
+    const f1 = requestAnimationFrame(() => {
+      top();
+      f2 = requestAnimationFrame(top);
+    });
+    let f2 = 0;
+    return () => {
+      cancelAnimationFrame(f1);
+      cancelAnimationFrame(f2);
+    };
+  }, []);
   const built = useCallback(() => setStage("built"), []);
   const still = useCallback(() => setStage("still"), []);
 

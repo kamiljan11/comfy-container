@@ -528,3 +528,15 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
   await expect(page.locator(".kurs-bot-say")).toContainText("zmieniłeś zdanie");
 });
+
+test("a reload starts at the top, even from the middle of the page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
+  await page.reload();
+  await hydrated(page);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});

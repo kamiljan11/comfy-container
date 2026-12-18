@@ -19,6 +19,10 @@ describe("INTRO_GATE_SCRIPT", () => {
     expect(INTRO_GATE_SCRIPT).toContain(`"${INTRO_SKIP_ATTR}","skip"`);
     expect(INTRO_GATE_SCRIPT).toContain("prefers-reduced-motion: reduce");
     expect(INTRO_GATE_SCRIPT).toContain("location.hash");
+    // a reload starts at the top: no scroll restoration without a #hash
+    expect(INTRO_GATE_SCRIPT).toContain(
+      'if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual"',
+    );
     expect(INTRO_GATE_SCRIPT).not.toContain("Storage");
   });
 });
