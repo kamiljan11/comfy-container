@@ -744,7 +744,8 @@ test.describe("phone", () => {
     // the terminal is below the copy on a phone: the robot must not cover the top meanwhile
     await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-shown", "");
     // the badge is a switch here
-    const sw = page.locator(".kurs-xray-hint-touch");
+    // the real switch (the blueprint copy under the lens repeats the hero's classes, as spans)
+    const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
     await expect(sw).toBeVisible();
     await sw.tap();
     await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");

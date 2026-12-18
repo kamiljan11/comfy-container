@@ -193,7 +193,8 @@ export function HeroXray({
       if (!grid) return;
       const copy = grid.cloneNode(true) as HTMLElement;
       copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
-      // the badge keeps its room (the column lays out the same), it just is not drawn
+      // the badge keeps its room (the column lays out the same), it just is not drawn; its switch
+      // becomes a plain span below, like every link and button in the copy
       copy
         .querySelectorAll<HTMLElement>(".kurs-xray-hint")
         .forEach((n) => (n.style.visibility = "hidden"));
@@ -229,10 +230,18 @@ export function HeroXray({
       });
       // the terminal: its own text as raw bytes
       const body = copy.querySelector(".kurs-term-body");
-      const text = grid.querySelector(".kurs-term-body")?.textContent ?? "";
+      const realBody = grid.querySelector<HTMLElement>(".kurs-term-body");
+      const text = realBody?.textContent ?? "";
       if (body) {
         const pre = document.createElement("pre");
         pre.className = "kurs-xr-hex";
+        // as tall as the real terminal's text, so everything under it stays in its place
+        if (realBody) {
+          const pad = getComputedStyle(realBody);
+          const inner =
+            realBody.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+          pre.style.height = `${Math.max(0, inner)}px`;
+        }
         pre.textContent = xxd(text.replace(/\s+/g, " ").trim()).slice(0, 14).join("\n");
         body.replaceChildren(pre);
       }
