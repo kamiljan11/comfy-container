@@ -114,7 +114,8 @@ export function HeroXray({
       el.setAttribute("data-xray-touch", "");
     }
     const move = (e: PointerEvent) => {
-      if (e.pointerType === "touch" && !touch) return;
+      // a finger moves the lens only by a tap (click below); its drag scrolls the page
+      if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
       lens.style.setProperty("--x", `${e.clientX - r.left}px`);
       lens.style.setProperty("--y", `${e.clientY - r.top}px`);
@@ -270,17 +271,20 @@ export function HeroXray({
     let t = 0;
     const sync = () => {
       window.clearTimeout(t);
-      if (el.hasAttribute("data-xray")) {
+      // open: the lens is out, or the portal is still swirling after the win
+      const open = el.hasAttribute("data-xray") || el.hasAttribute("data-portal");
+      if (open) {
         if (!bp.firstChild) build();
       } else {
         // after the lens has shrunk shut
         t = window.setTimeout(() => {
-          if (!el.hasAttribute("data-xray")) bp.replaceChildren();
+          if (!el.hasAttribute("data-xray") && !el.hasAttribute("data-portal"))
+            bp.replaceChildren();
         }, 400);
       }
     };
     const mo = new MutationObserver(sync);
-    mo.observe(el, { attributes: true, attributeFilter: ["data-xray"] });
+    mo.observe(el, { attributes: true, attributeFilter: ["data-xray", "data-portal"] });
     sync();
     const rebuild = () => {
       if (el.hasAttribute("data-xray")) build();

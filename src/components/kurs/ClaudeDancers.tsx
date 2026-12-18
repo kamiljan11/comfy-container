@@ -57,8 +57,7 @@ export function ClaudeDancers({
           x: hero.left + hero.width * (phone ? 0.5 : 0.62),
           y: Math.min(hero.bottom, h) - 24,
         });
-      } else if (phone) setAt({ x: 96, y: h - 84 });
-      else setAt({ x: w / 2, y: h - 16 });
+      } else setAt({ x: w / 2, y: h - (phone ? 84 : 16) });
     };
     const soon = () => {
       if (document.hidden) return;

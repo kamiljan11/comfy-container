@@ -468,7 +468,8 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   // the invitation is a secret of the lens; the badge shows no score until a bug is caught
   await expect(page.locator(".kurs-xray-secret")).toContainText("5 bugów");
   await expect(page.locator(".kurs-xray-hint")).toBeVisible();
-  const score = page.locator(".kurs-xray-score");
+  // the real badge (the blueprint copy under the lens repeats it, hidden)
+  const score = page.locator(".kurs-hero > .kurs-hero-grid .kurs-xray-score");
   await expect(score).toHaveText("");
   const bugs = page.locator(".kurs-xray-bug");
   await expect(bugs).toHaveCount(5);

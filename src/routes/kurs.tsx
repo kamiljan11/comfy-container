@@ -444,7 +444,6 @@ function KursPage() {
               <button
                 type="button"
                 className="kurs-xray-hint-touch"
-                aria-pressed={lensTouch}
                 onClick={() => setLensTouch((on) => !on)}
               >
                 {lensTouch ? intro.xrayTouchOff : intro.xrayTouchOn}
