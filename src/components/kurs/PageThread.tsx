@@ -150,6 +150,7 @@ export function PageThread({
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    let drawing: string | null = null;
     const paint = (len: number) => {
       const g = geoRef.current;
       if (!g) return;
@@ -167,7 +168,6 @@ export function PageThread({
         onSectionRef.current?.(id);
       }
     };
-    let drawing: string | null = null;
     const flow = createFlow(
       {
         requestAnimationFrame: (cb) => window.requestAnimationFrame(cb),
