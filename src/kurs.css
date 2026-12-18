@@ -1138,3 +1138,437 @@ html:has(.kurs-page) .sf {
   vertical-align: -2px;
   border-color: var(--k-ink);
 }
+
+/* ── hero intro: build session -> docks into the hero terminal (src/components/kurs/KursIntro.tsx) ── */
+.kurs-page {
+  --ki-bg: #06101a;
+  --ki-win: #0b1822;
+  --ki-line: rgba(127, 181, 200, 0.18);
+  --ki-text: #e0eff5;
+  --ki-dim: #7fb5c8;
+  --ki-accent: #22d3ee;
+  --ki-warm: #ffe58a;
+  --ki-ok: #5eead4;
+  --ki-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+.kurs-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300; /* above the site header (100) */
+  pointer-events: none; /* clicks reach the page; any click also skips (KursIntro) */
+}
+.kurs-intro-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 20px 0;
+  background: var(--ki-bg);
+  transition: background-color 0.5s ease;
+}
+.kurs-intro.is-dock .kurs-intro-stage {
+  background: transparent;
+}
+.kurs-intro-win {
+  width: min(760px, 100%);
+  transform-origin: 0 0;
+  font-family: var(--ki-mono);
+  font-size: clamp(12px, 1.6vw, 15px);
+  line-height: 1.7;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 1px solid var(--ki-line);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.kurs-intro-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ki-line);
+  font-family: var(--ki-mono);
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ki-dim);
+}
+.kurs-intro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--ki-accent);
+}
+.kurs-intro-body {
+  padding: 18px 20px 20px;
+  min-height: 320px;
+}
+.kurs-intro-welcome {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--ki-warm);
+  border-radius: 8px;
+}
+.kurs-intro-welcome b {
+  color: var(--ki-text);
+}
+.kurs-intro-welcome b::first-letter {
+  color: var(--ki-warm);
+}
+.kurs-intro-welcome span {
+  color: var(--ki-dim);
+}
+.kurs-intro-prompt,
+.kurs-term-cmd {
+  margin: 0;
+  color: var(--ki-text);
+}
+.kurs-intro-gt {
+  color: var(--ki-dim);
+}
+.kurs-intro-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--ki-accent);
+  animation: kurs-blink 1s steps(1) infinite;
+}
+.kurs-intro-line {
+  margin: 12px 0 0;
+  color: var(--ki-text);
+}
+.kurs-intro-bullet {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ki-text);
+  vertical-align: 0.1em;
+}
+.kurs-intro-line.is-done .kurs-intro-bullet {
+  background: var(--ki-ok);
+}
+.kurs-intro-agents {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0 0 0 4px;
+}
+.kurs-intro-agents li {
+  display: grid;
+  grid-template-columns: 2.2em 6.5em minmax(0, 1fr) auto;
+  gap: 8px;
+  color: var(--ki-dim);
+  opacity: 0.45;
+}
+.kurs-intro-agents li.is-run,
+.kurs-intro-agents li.is-done {
+  opacity: 1;
+}
+.kurs-intro-agents li b {
+  color: var(--ki-text);
+}
+.kurs-intro-agents li.is-done .kurs-intro-count {
+  color: var(--ki-ok);
+}
+.kurs-intro-tree {
+  color: var(--ki-line);
+}
+.kurs-intro-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kurs-intro-status {
+  margin: 12px 0 0;
+  color: var(--ki-warm);
+}
+.kurs-intro-spin {
+  display: inline-block;
+  animation: kurs-spin 1.2s linear infinite;
+}
+.kurs-intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  pointer-events: auto;
+  font-family: var(--ki-mono);
+  font-size: 13px;
+  color: var(--ki-dim);
+  background: none;
+  border: 0;
+  padding: 10px 6px; /* 44 px tap target with the line height */
+  min-height: 44px;
+  cursor: pointer;
+}
+.kurs-intro-skip span {
+  color: var(--ki-warm);
+}
+.kurs-intro-skip kbd {
+  font: inherit;
+  opacity: 0.7;
+}
+.kurs-intro-skip:focus-visible {
+  outline: 2px solid var(--ki-accent);
+  outline-offset: 2px;
+}
+.kurs-intro.is-dock .kurs-intro-skip {
+  opacity: 0;
+}
+
+/* hero terminal: the docked window, keeps typing */
+.kurs-hero-side {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.kurs-term {
+  font-family: var(--ki-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 2px solid var(--k-ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--k-ink);
+  overflow: hidden;
+}
+.kurs-term .kurs-intro-bar {
+  font-size: 11px;
+}
+.kurs-term-body {
+  min-height: 132px;
+  padding: 12px 16px 14px;
+}
+.kurs-term-out {
+  margin: 0 0 6px;
+  color: var(--ki-dim);
+}
+
+/* hero build: hidden under the intro, rises after it; the stairs wait for the terminal */
+.kurs-page[data-stage="intro"] .kurs-rise,
+.kurs-page[data-stage="intro"] .kurs-hero-side {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"] .kurs-rise {
+  animation: kurs-rise 0.7s var(--ease-expo, ease-out) both;
+  animation-delay: calc(var(--rise, 0) * 90ms);
+}
+.kurs-page[data-stage="built"] .kurs-hero-side {
+  animation: kurs-fade 0.4s ease-out both;
+}
+.kurs-page[data-stage]:not([data-stairs]) .kurs-stairs,
+.kurs-page[data-stage]:not([data-stairs]) .kurs-stairs * {
+  animation-play-state: paused;
+}
+
+@keyframes kurs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kurs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes kurs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* no JavaScript or reduced motion: the finished page, no intro */
+@media (scripting: none) {
+  .kurs-intro {
+    display: none;
+  }
+  .kurs-page[data-stage] .kurs-rise,
+  .kurs-page[data-stage] .kurs-hero-side {
+    opacity: 1;
+  }
+  .kurs-page[data-stage] .kurs-stairs,
+  .kurs-page[data-stage] .kurs-stairs * {
+    animation-play-state: running;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-intro {
+    display: none;
+  }
+  .kurs-page[data-stage] .kurs-rise,
+  .kurs-page[data-stage] .kurs-hero-side {
+    opacity: 1;
+  }
+}
+@media (max-width: 720px) {
+  .kurs-intro-stage {
+    padding-top: 9vh;
+  }
+  .kurs-intro-body {
+    min-height: 0;
+  }
+  .kurs-intro-agents li {
+    grid-template-columns: 1.8em 5.2em minmax(0, 1fr);
+  }
+  .kurs-intro-count {
+    display: none;
+  }
+  .kurs-term {
+    font-size: 12.5px;
+  }
+}
+
+/* the page's paragraph style (.kurs-page p) must not reach the terminals */
+.kurs-page .kurs-intro p,
+.kurs-page .kurs-term p {
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--ki-text);
+  margin: 0;
+}
+.kurs-page .kurs-intro .kurs-intro-line,
+.kurs-page .kurs-intro .kurs-intro-status {
+  margin-top: 12px;
+}
+.kurs-page .kurs-intro .kurs-intro-status {
+  color: var(--ki-warm);
+}
+.kurs-page .kurs-term .kurs-term-out {
+  margin-bottom: 6px;
+  color: var(--ki-dim);
+}
+/* room for the final lines from the start, so the hero does not shift while the terminal types */
+.kurs-page .kurs-term-body {
+  min-height: 13em;
+}
+
+/* build stage, like a page being drawn: guide lines first, the headline typed letter by letter in
+   the accent colour that settles to ink, then the rest rises (delays after the headline) */
+.kurs-hero {
+  position: relative;
+}
+.kurs-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.kurs-page[data-stage="built"] .kurs-guides {
+  display: block;
+  animation: kurs-guides-out 0.6s ease-in 1.9s both;
+}
+.kurs-guides span {
+  position: absolute;
+  border: 0 dashed rgba(14, 116, 144, 0.45);
+}
+.kurs-guides .is-h {
+  left: 0;
+  right: 0;
+  border-top-width: 1px;
+  transform-origin: 0 50%;
+  animation: kurs-guide-x 0.7s var(--ease-expo, ease-out) both;
+}
+.kurs-guides .is-v {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1px;
+  transform-origin: 50% 0;
+  animation: kurs-guide-y 0.7s var(--ease-expo, ease-out) 0.15s both;
+}
+.kurs-page[data-stage="intro"] .kurs-typed {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"] .kurs-ch {
+  animation:
+    kurs-ch-in 0.01s steps(1) both,
+    kurs-ch-ink 0.9s ease-out both;
+  animation-delay: calc(0.25s + var(--c, 0) * 30ms), calc(0.25s + var(--c, 0) * 30ms + 0.35s);
+}
+.kurs-page[data-stage="built"] .kurs-rise {
+  animation-delay: calc(1.25s + var(--rise, 0) * 90ms);
+}
+/* a new animation name, so the marker draws again after the headline (it ran unseen under the intro) */
+.kurs-page[data-stage="built"] .kurs-marker path {
+  animation: kurs-redraw 0.9s 1.25s var(--ease-expo) both;
+}
+@keyframes kurs-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes kurs-guide-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes kurs-guide-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kurs-guides-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes kurs-ch-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes kurs-ch-ink {
+  from {
+    color: var(--k-accent);
+  }
+}
+.kurs-intro-win {
+  animation: kurs-win-in 0.45s var(--ease-expo, ease-out) 0.12s both;
+}
+@keyframes kurs-win-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@media (scripting: none) {
+  .kurs-page[data-stage] .kurs-typed {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-page[data-stage] .kurs-typed {
+    opacity: 1;
+  }
+}
+/* the highlighter sweeps in after the marked words are typed, not before */
+.kurs-page[data-stage="built"] .kurs-mark {
+  background-repeat: no-repeat;
+  animation: kurs-mark-in 0.6s var(--ease-expo, ease-out) 1.05s both;
+}
+@keyframes kurs-mark-in {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
