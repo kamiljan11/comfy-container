@@ -32,7 +32,7 @@ type Listener = () => void;
 
 /** A browser stand-in: the test moves the block (`top`) and runs the queued frame itself. */
 function setup({ reduced = false, top = 0, height = 1000, viewportH = 1000 } = {}) {
-  const listeners: Record<string, Listener[]> = { scroll: [], resize: [] };
+  const listeners: Record<string, Listener[]> = { scroll: [], resize: [], transitionend: [] };
   const passive: Record<string, boolean | undefined> = {};
   const frames = new Map<number, Listener>();
   const observers: { cb: Listener; observed: Element[]; disconnected: boolean }[] = [];
@@ -77,6 +77,13 @@ function setup({ reduced = false, top = 0, height = 1000, viewportH = 1000 } = {
       return box.height;
     },
     style: { setProperty: (n: string, v: string) => void props.set(n, v) },
+    addEventListener: (type: string, cb: Listener) => {
+      if (type === "transitionend") listeners.transitionend.push(cb);
+    },
+    removeEventListener: (type: string, cb: Listener) => {
+      if (type === "transitionend")
+        listeners.transitionend = listeners.transitionend.filter((l) => l !== cb);
+    },
     getBoundingClientRect: () => ({ top: box.top, height: box.height }),
   } as unknown as ProgressBlock;
   const mkStep = (offsetTop: number) => {
@@ -121,6 +128,16 @@ describe("trackProgress", () => {
     expect(steps.map((s) => s.reached())).toEqual([true, true, true, false]);
   });
 
+  it("tells onProgress every progress it writes", () => {
+    const t = setup({ top: 0, height: 1000, viewportH: 1000 });
+    const seen: number[] = [];
+    trackProgress(t.block, [], t.env, 0.6, (p) => seen.push(p));
+    t.box.top = -200;
+    t.listeners.scroll[0]();
+    t.runFrames();
+    expect(seen).toEqual([0.6, 0.8]);
+  });
+
   it("uses the given anchor for the line", () => {
     const t = setup({ top: 0, height: 1000, viewportH: 1000 });
     trackProgress(t.block, [], t.env, 0.8);
@@ -151,6 +168,16 @@ describe("trackProgress", () => {
     // a new burst gets a new frame
     t.listeners.scroll[0]();
     expect(t.frames.size).toBe(1);
+  });
+
+  it("re-measures when a transition ends (the block slid in under the reader)", () => {
+    const t = setup({ top: 28, height: 1000, viewportH: 1000 });
+    trackProgress(t.block, [], t.env);
+    expect(t.props.get("--p")).toBe("0.5720");
+    t.box.top = 0;
+    t.listeners.transitionend[0]();
+    t.runFrames();
+    expect(t.props.get("--p")).toBe("0.6000");
   });
 
   it("follows the block's own size change (an opened lesson) without a scroll", () => {
@@ -184,6 +211,7 @@ describe("trackProgress", () => {
     stop();
     expect(t.listeners.scroll).toHaveLength(0);
     expect(t.listeners.resize).toHaveLength(0);
+    expect(t.listeners.transitionend).toHaveLength(0);
     expect(t.observers[0].disconnected).toBe(true);
     expect(t.cancelled).toEqual([pending]);
     expect(t.frames.size).toBe(0);
