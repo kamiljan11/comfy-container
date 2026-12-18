@@ -1,6 +1,11 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// React attaches the skip keys, clicks and form state only after hydration; the server HTML is
+// already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
+const hydrated = (page: Page) =>
+  expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
 
 test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
   page,
@@ -26,6 +31,7 @@ test("the signup form needs a goal, then reports a server problem with the conta
   page,
 }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await page.waitForLoadState("networkidle");
   const form = page.locator("#zapis form");
   await form.locator('input[name="email"]').fill("test@example.pl");
@@ -85,7 +91,7 @@ test("the hero intro builds the course, docks into the hero terminal and then dr
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built");
   const term = page.locator("#kurs-term");
-  await expect(term).toContainText("pokaż drogę od zera", { timeout: 8000 });
+  await expect(term).toContainText("narysuj drogę od zera", { timeout: 8000 });
   await expect(term).toContainText("Claude pracuje sam");
   await expect(main).toHaveAttribute("data-stairs", "");
   await expect(page.locator(".kurs-step").last()).toHaveCSS("opacity", "1", { timeout: 6000 });
@@ -93,13 +99,14 @@ test("the hero intro builds the course, docks into the hero terminal and then dr
 
 test("Esc skips the intro and shows the whole hero at once", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "still");
   await expect(main).toHaveAttribute("data-stairs", "");
-  await expect(page.locator("#kurs-term")).toContainText("co dostanę?");
+  await expect(page.locator("#kurs-term")).toContainText("napisz nagłówek");
   await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
 });
 
@@ -121,6 +128,7 @@ test("with reduced motion, or from a link to a section, there is no intro", asyn
 
 test("the page building after the intro can be skipped too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.keyboard.press("Space");
@@ -142,6 +150,7 @@ test("when the JavaScript never runs, the intro gives way to the page by itself"
 
 test("a click skips the page building too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.mouse.click(5, 400);
@@ -174,6 +183,7 @@ test("the program path follows the reader: marker moves and levels light up", as
 
 test("an open lesson lists its films numbered like the course", async ({ page }) => {
   await page.goto("/kurs?lang=pl#program");
+  await hydrated(page);
   await page.locator(".kurs-lesson summary").first().click();
   const films = page.locator(".kurs-lesson").first().locator(".kurs-films li");
   await expect(films).toHaveCount(3);
@@ -199,4 +209,44 @@ test("opening a lesson moves the path marker without a scroll", async ({ page })
   await expect.poll(height).toBeGreaterThan(h0);
   const h1 = await height();
   await expect.poll(p).toBeCloseTo(200 / h1, 2);
+});
+
+test("the terminal builds the hero part by part as its lines print", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  // before any line has printed, the headline and the sign-up are not there yet
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "0");
+  await expect(main).toHaveAttribute("data-built", /title/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", /facts/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", "title facts actions stairs", {
+    timeout: 8000,
+  });
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "1");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
+});
+
+test("a client-side move to /kurs plays the intro even after a #hash entry skipped it", async ({
+  page,
+}) => {
+  // #hash entry: the head script marks <html> skip, and the intro is not counted as seen
+  await page.goto("/kurs?lang=pl#zapis");
+  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
+  await page.locator("a.nav-sig-wrap").click();
+  await expect(page).not.toHaveURL(/kurs/);
+  await page.locator('a[href="/kurs"]:visible').first().click();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
 });
