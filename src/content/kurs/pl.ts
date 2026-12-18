@@ -1,0 +1,450 @@
+// Content of the /kurs landing (paid Claude course, waitlist). Data, not code: copy changes go here.
+// Sources: course plan ~/Dane/kurs-claude/films.json (lessons -> short films), "STRUKTURA EDYCJI 1 v2"
+// (outcomes, myths, levels), "PLAN EDYCJI v1" (editions 2-3), free YouTube course transcript
+// (community, subscription, author facts). The edition plan is still a proposal: the page says so.
+
+export type Lesson = {
+  n: number;
+  title: string;
+  /** "Po lekcji umiesz…" from the edition structure. */
+  outcome: string;
+  /** Short films of the lesson, one thing per film. */
+  films: string[];
+  /** Myth the lesson takes apart, when it has one. */
+  myth?: string;
+  /** The lesson needs a paid Claude plan for its main demo. */
+  paid?: boolean;
+};
+
+export type Level = {
+  step: number;
+  name: string;
+  summary: string;
+  lessons: Lesson[];
+};
+
+export type LaterEdition = { name: string; short: string; lessons: number; topics: string[] };
+
+export const CTA = "Zapisz się na listę";
+
+/** Shown near the top in both languages: the site has an English toggle and browsers translate pages. */
+export const polishOnly = {
+  pl: "Kurs jest nagrany tylko po polsku.",
+  /** Shown only when the site runs in English (header toggle or an English browser). */
+  en: {
+    title: "This course is available in Polish only",
+    text: "Every lesson and video is recorded in Polish. The page below stays in Polish; if your browser translates it, the course itself is still in Polish.",
+  },
+};
+
+export const hero = {
+  title: "Claude od zera",
+  titleMarked: "do pracy za ciebie",
+  lead: "Pełny kurs po polsku dla ludzi, którzy nie programują. Krok po kroku, od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma.",
+  facts: ["18 lekcji", "60 krótkich filmików", "zadanie po każdej lekcji"],
+  status:
+    "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
+  secondary: "Zobacz program",
+};
+
+export const problem = {
+  title: "Zacząć jest łatwo. Trudniej wiedzieć, co dalej",
+  items: [
+    {
+      icon: "chat",
+      title: "Piszesz z czatem i na tym koniec",
+      text: "Claude czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Większość osób zostaje przy pytaniu i odpowiedzi.",
+    },
+    {
+      icon: "check",
+      title: "Brzmi pewnie, a bywa zmyślone",
+      text: "Model układa najbardziej prawdopodobną odpowiedź, więc potrafi podać zły przepis albo cytat z pełnym przekonaniem. Sprawdzanie źródła to osobna umiejętność.",
+    },
+    {
+      icon: "gauge",
+      title: "Limit kończy się w połowie pracy",
+      text: "Długie rozmowy, zły model i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej.",
+    },
+  ],
+};
+
+export const levels: Level[] = [
+  {
+    step: 0,
+    name: "Rozmowa",
+    summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
+    lessons: [
+      {
+        n: 1,
+        title: "Wprowadzenie i mapa możliwości",
+        outcome: "zadać pierwsze pytanie i wybrać trzy rzeczy, których chcesz się nauczyć",
+        films: ["Kim jestem i czym jest Claude", "Mapa możliwości", "Jak działa ten kurs"],
+        myth: "pisanie z czatem to już umiejętność AI",
+      },
+      {
+        n: 2,
+        title: "Konto, ustawienia, prywatność i gdzie działa Claude",
+        outcome: "założyć konto, ustawić prywatność i wpisać opis siebie",
+        films: [
+          "Konto i aplikacje",
+          "Prywatność: co ustawić i czego nie wklejać",
+          "Opis „kim jestem”",
+        ],
+        myth: "rozmowy są prywatne z automatu",
+      },
+      {
+        n: 3,
+        title: "Jak pytać, żeby dostać dobrą odpowiedź",
+        outcome: "napisać polecenie z trzech części",
+        films: [
+          "Szablon dobrego polecenia",
+          "Cztery zasady lepszych poleceń",
+          "Rozmowa zamiast jednego strzału",
+        ],
+        myth: "są magiczne słowa",
+      },
+      {
+        n: 4,
+        title: "Pisma, zdjęcia i PDF-y",
+        outcome: "odczytać pismo i umowę ze zdjęcia razem z terminami",
+        films: ["Pismo ze zdjęcia", "Umowa i długi PDF", "Twoja kolej: pismo albo umowa"],
+        myth: "na tej odpowiedzi oprę decyzję",
+      },
+      {
+        n: 5,
+        title: "Szukanie, Research i sprawdzanie faktów",
+        outcome: "sprawdzić źródło w dwie minuty",
+        films: [
+          "Skąd się bierze zmyślanie",
+          "Jak sprawdzić źródło",
+          "Research: raport z wielu stron",
+          "Twoja kolej: sprawdź jedną rzecz",
+        ],
+        myth: "brzmi pewnie, więc to prawda",
+        paid: true,
+      },
+      {
+        n: 6,
+        title: "Excel, Word i prezentacje",
+        outcome: "zrobić prawdziwy plik i go sprawdzić",
+        films: ["Excel z bałaganu", "Word i prezentacja", "Twoja kolej: twój plik"],
+        myth: "AI liczy bezbłędnie",
+      },
+      {
+        n: 7,
+        title: "Małe narzędzia i artefakty",
+        outcome: "zbudować i udostępnić proste narzędzie",
+        films: [
+          "Twoje pierwsze narzędzie",
+          "Quiz i udostępnianie",
+          "Narzędzie z Claude'em w środku",
+        ],
+        myth: "do aplikacji trzeba programisty",
+      },
+      {
+        n: 8,
+        title: "Projekty, instrukcje i pamięć",
+        outcome: "założyć projekt z własną instrukcją",
+        films: [
+          "Zakładamy projekt",
+          "Instrukcja projektu",
+          "Pamięć",
+          "Import z ChatGPT i twoja kolej",
+        ],
+        myth: "Claude uczy się z moich rozmów",
+      },
+      {
+        n: 9,
+        title: "Modele, wysiłek i limity",
+        outcome: "dobrać model i oszczędzać limit",
+        films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
+        myth: "droższy plan to mądrzejszy Claude",
+      },
+    ],
+  },
+  {
+    step: 1,
+    name: "Aplikacje",
+    summary:
+      "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
+    lessons: [
+      {
+        n: 10,
+        title: "Poczta, kalendarz i dysk",
+        outcome: "podłączyć Google i bezpiecznie pytać o pocztę",
+        films: [
+          "Podłączamy pocztę, kalendarz i dysk",
+          "Poczta: lista i szkic odpowiedzi",
+          "Kalendarz i dysk",
+          "Bezpieczeństwo i twoje zasady",
+        ],
+        myth: "konektor widzi tylko to, o co pytam",
+      },
+      {
+        n: 11,
+        title: "Inne aplikacje (konektory)",
+        outcome: "podłączyć aplikację z katalogu",
+        films: ["Katalog aplikacji", "Claude działa w aplikacji", "Bezpieczeństwo i twoja kolej"],
+      },
+      {
+        n: 12,
+        title: "Claude pisze twoim stylem",
+        outcome: "zapisać opis własnego stylu pisania",
+        films: ["Opis twojego stylu", "Test i zapis stylu", "Twoja kolej: twój styl"],
+        myth: "AI zawsze pisze jak AI",
+      },
+    ],
+  },
+  {
+    step: 2,
+    name: "Claude pracuje sam",
+    summary: "Zlecenia, zadania o stałej porze, skille, dostęp do folderów i notatek.",
+    lessons: [
+      {
+        n: 13,
+        title: "Cowork: co zlecać i jak",
+        outcome: "zlecić dłuższe zadanie i odebrać wynik",
+        films: [
+          "Czym jest Cowork",
+          "Pierwsze zlecenie i odbiór",
+          "Bezpieczeństwo w Coworku",
+          "Twoja kolej: twoje zlecenie",
+        ],
+        myth: "jak zlecę, to nie muszę sprawdzać",
+        paid: true,
+      },
+      {
+        n: 14,
+        title: "Poranny raport, czyli zadanie zaplanowane",
+        outcome: "ustawić zadanie, które Claude robi sam o stałej porze",
+        films: ["Polecenie na poranny raport", "Harmonogram i test", "Twoja kolej: twój raport"],
+        paid: true,
+      },
+      {
+        n: 15,
+        title: "Skill i pluginy",
+        outcome: "zapisać własny skill",
+        films: [
+          "Czym jest skill",
+          "Twój własny skill",
+          "Pluginy i bezpieczeństwo",
+          "Twoja kolej: twój skill",
+        ],
+      },
+      {
+        n: 16,
+        title: "Desktop Commander i Obsidian",
+        outcome: "dać Claude'owi bezpieczny dostęp do folderu i notatek",
+        films: [
+          "Desktop Commander: Claude na twoich plikach",
+          "Obsidian jako pamięć",
+          "Twoja kolej: porządek w folderze",
+        ],
+      },
+      {
+        n: 17,
+        title: "Co jeszcze potrafi Claude",
+        outcome: "wybrać jedną lub dwie rzeczy, w które pójdziesz dalej",
+        films: [
+          "Co jeszcze potrafi Claude na co dzień",
+          "Spotkania, Office i przeglądarka",
+          "Dla tych, którzy chcą iść dalej",
+          "Jak to wygląda u mnie i twoja lista",
+        ],
+        myth: "Claude robi obrazki",
+      },
+      {
+        n: 18,
+        title: "Od zestawu do usługi. Podsumowanie kursu",
+        outcome: "opisać jedną rzecz, którą umiesz zrobić z Claude, jako usługę",
+        films: [
+          "Twój zestaw i gdzie jest wartość",
+          "Opis jednej rzeczy i pierwsza wiadomość",
+          "Twoja kolej i koniec kursu",
+        ],
+      },
+    ],
+  },
+];
+
+export const later: LaterEdition[] = [
+  {
+    name: "Edycja 2: szerzej, dalej bez programowania",
+    short: "szerzej",
+    lessons: 7,
+    topics: [
+      "rozmowa głosem i telefon",
+      "grafika i Canva",
+      "spotkania",
+      "Excel, Word i PowerPoint",
+      "przeglądarka",
+    ],
+  },
+  {
+    name: "Edycja 3: ścieżka zaawansowana",
+    short: "zaawansowane",
+    lessons: 9,
+    topics: ["MCP", "Claude Code", "agenci", "API i klucze", "GitHub i Docker", "lokalne modele"],
+  },
+];
+
+export const programNote =
+  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy.";
+
+export const lessonAnatomy = {
+  title: "Jak wygląda jedna lekcja",
+  steps: [
+    {
+      title: "Trzy albo cztery krótkie filmiki",
+      text: "Każdy filmik to jedna rzecz. Celuję w mniej niż sześć minut, bo po tym czasie uwaga widza wyraźnie spada (Guo, Kim i Rubin, 2014).",
+    },
+    {
+      title: "Klikamy razem",
+      text: "Pokazuję na ekranie, gdzie co jest. Menu Claude jest po angielsku, więc każdą nazwę od razu tłumaczę.",
+    },
+    {
+      title: "Twoja kolej",
+      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie, potem szkielet, a pod koniec kursu piszesz sam.",
+    },
+    {
+      title: "Trzy pytania kontrolne",
+      text: "Krótkie sprawdzenie, czy zostało w głowie. Co kilka lekcji jest większa powtórka.",
+    },
+  ],
+};
+
+export const myths = {
+  title: "Ten kurs jest dla ciebie, jeśli myślisz, że",
+  items: [
+    {
+      myth: "trzeba umieć programować",
+      truth:
+        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Programowanie z Claude Code jest dopiero w edycji trzeciej.",
+    },
+    {
+      myth: "najpierw trzeba kupić plan",
+      truth:
+        "Pierwszą część zrobisz prawie w całości na darmowym planie. Lekcje, które w całości wymagają płatnego planu, są oznaczone w programie.",
+    },
+    {
+      myth: "Claude uczy się z moich rozmów",
+      truth:
+        "Pamięć to nie uczenie modelu. W lekcji ósmej pokazuję, co Claude zapamiętuje i gdzie to wyłączyć.",
+    },
+    {
+      myth: "jak zlecę, to nie muszę sprawdzać",
+      truth:
+        "Zlecenie oszczędza czas, odbiór dalej jest twój. Lekcja trzynasta uczy, jak sprawdzić wynik, zanim go użyjesz.",
+    },
+  ],
+};
+
+export const author = {
+  title: "Kto prowadzi",
+  name: "Kamil Jan",
+  paragraphs: [
+    "Buduję firmom systemy z AI. Nie mam studiów informatycznych, wszystkiego uczyłem się sam, na własnych błędach.",
+    "U mnie Claude sam wykonuje zadania o stałych porach: sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie, zbiera nowości o AI. Cały system, którego używam do pracy, jest za darmo na kamiljan.com/claude.",
+  ],
+  quote: "Będę się starał, żeby ten kurs płatny był rozszerzeniem rzeczy",
+  quoteSource: "z darmowego kursu na YouTube",
+  voice: {
+    title: "Uczciwie o głosie",
+    text: "Wstęp i zakończenie każdej lekcji nagrywam sam, do kamery. Resztę, czyli pokazy na ekranie i rysunki, czyta mój klon głosu. Mówię to od razu, żeby nie było niespodzianki.",
+  },
+};
+
+export const subscription = {
+  title: "Co będzie w subskrypcji",
+  items: [
+    { title: "Ten kurs", text: "18 lekcji pierwszej edycji, a potem kolejne edycje." },
+    {
+      title: "Zamknięta społeczność",
+      text: "Miejsce na pytania i wymianę. Jeszcze jej nie ma, powstaje razem z kursem.",
+    },
+    {
+      title: "Kursy innych praktyków",
+      text: "Na przykład o procesach, czyli co zrobić, zanim zbudujesz rozwiązanie, i o marketingu.",
+    },
+  ],
+};
+
+export const freeStart = {
+  title: "Zacznij od darmowego filmu",
+  text: "Na YouTube jest darmowa część: 2 godziny 18 minut, cztery poziomy, od założenia konta do tego, jak pracuję na co dzień. Kurs płatny przechodzi te same tematy spokojniej, z zadaniami na twoich sprawach.",
+  links: [
+    { label: "Kanał na YouTube", href: "https://www.youtube.com/@kamiljan11" },
+    { label: "Mój system pracy z Claude", href: "/claude" },
+  ],
+};
+
+export const faq = [
+  {
+    q: "Kiedy kurs ruszy?",
+    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
+  },
+  {
+    q: "Ile to będzie kosztować?",
+    a: "Cenę podam przy starcie. Plan jest taki, że to jedna subskrypcja: ten kurs, społeczność i kursy innych praktyków.",
+  },
+  {
+    q: "Czy potrzebuję płatnego Claude?",
+    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku.",
+  },
+  {
+    q: "Czy darmowy film nie wystarczy?",
+    a: "Na początek wystarczy. Kurs jest dla tych, którzy chcą przejść każdą rzecz krok po kroku, na swoich przykładach, z zadaniami i powtórkami.",
+  },
+  {
+    q: "Czy wszystko jest po polsku?",
+    a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
+  },
+  {
+    q: "Co się stanie z moim adresem e-mail?",
+    a: "Najpierw dostajesz mail z podziękowaniem i linkiem. Na moją listę kursu (w usłudze Resend, razem z odpowiedziami z formularza) trafiasz dopiero po kliknięciu. Potem jedna wiadomość, gdy kurs ruszy. Jeśli zmienisz zdanie, odpisz na dowolny mail, a usunę adres.",
+  },
+];
+
+export const signup = {
+  title: "Zapisz się na listę",
+  text: "Dostaniesz mail z podziękowaniem i linkiem do potwierdzenia, a potem jedną wiadomość, gdy kurs ruszy. Bez newslettera.",
+  nameLabel: "Imię (opcjonalnie)",
+  emailLabel: "E-mail",
+  goalLabel: "Do czego chcesz używać Claude przede wszystkim?",
+  levelLabel: "Czy używasz już Claude? (opcjonalnie)",
+  doneNext:
+    "Kliknij link w mailu, a będziesz na liście. Nie widzisz maila? Zajrzyj do spamu. Zanim kurs ruszy, możesz zacząć od darmowej części:",
+  sending: "Zapisuję…",
+  done: "Dzięki! Sprawdź skrzynkę.",
+  errors: {
+    "bad-email": "To nie wygląda na adres e-mail. Sprawdź i spróbuj jeszcze raz.",
+    "bad-goal": "Wybierz, do czego chcesz używać Claude.",
+    "rate-limited": "Za dużo prób z tego miejsca. Spróbuj za kilka minut.",
+    other: "Nie udało się zapisać. Spróbuj za chwilę albo napisz na hello@kamiljan.com.",
+  },
+  privacy: "Polityka prywatności",
+};
+
+/** Texts of /kurs/potwierdz, the page behind the link in the confirmation email. */
+export const confirm = {
+  title: "Potwierdź zapis na listę",
+  text: "Jedno kliknięcie i jesteś na liście kursu. Napiszę, gdy kurs ruszy.",
+  button: "Potwierdzam zapis",
+  sending: "Potwierdzam…",
+  doneTitle: "Jesteś na liście. Dzięki!",
+  doneText:
+    "Napiszę, gdy kurs ruszy, razem z ceną i datą startu. Do tego czasu nic więcej nie wyślę.",
+  errors: {
+    invalid: "Ten link nie działa. Skopiuj go z maila w całości albo zapisz się jeszcze raz.",
+    expired: "Link wygasł po 7 dniach. Zapisz się jeszcze raz, to zajmie chwilę.",
+    "rate-limited": "Za dużo prób z tego miejsca. Spróbuj za kilka minut.",
+    other: "Nie udało się potwierdzić. Spróbuj za chwilę albo napisz na hello@kamiljan.com.",
+  },
+  back: "Wróć do strony kursu",
+};
+
+/** Totals shown on the page, counted from the data so they never drift from the program. */
+export function programTotals(ls: Level[] = levels) {
+  const lessons = ls.flatMap((l) => l.lessons);
+  return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
+}

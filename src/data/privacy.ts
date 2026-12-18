@@ -32,7 +32,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-11-15";
+export const PRIVACY_UPDATED = "2026-12-18";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -60,6 +60,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Wiadomości wpisane w czacie trafiają do modelu AI (Anthropic), który przygotowuje odpowiedź. Historia rozmowy jest przechowywana tylko w Twojej przeglądarce (sessionStorage) i znika po zamknięciu karty.",
           "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza. Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
           "Nie wpisuj w czacie danych wrażliwych, na przykład o zdrowiu.",
+        ],
+      },
+      {
+        h: "Lista oczekujących na kurs",
+        p: [
+          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go nagrywam.",
+          "Po wysłaniu formularza dostajesz mail z linkiem potwierdzającym; do tego czasu strona niczego nie zapisuje. Po kliknięciu zapis trafia na listę kontaktów w usłudze Resend (Resend, Inc., USA) oraz mailem do mojej skrzynki pocztowej. Strona nie ma własnej bazy danych.",
+          "Podstawa prawna: art. 6 ust. 1 lit. a RODO (Twoja zgoda, wyrażona zapisem i potwierdzona kliknięciem linku). Możesz ją wycofać w każdej chwili, pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Dane z listy usuwam najpóźniej 2 lata po zapisie, jeśli kurs do tego czasu nie ruszy.",
         ],
       },
       {
@@ -119,6 +127,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Messages you type in the chat go to an AI model (Anthropic) that writes the reply. The conversation history is kept only in your browser (sessionStorage) and disappears when you close the tab.",
           "If you leave contact details in the chat, the conversation reaches me the same way a form request does. Legal basis: Art. 6(1)(f) GDPR.",
           "Please don't type sensitive data, such as health information, into the chat.",
+        ],
+      },
+      {
+        h: "Course waitlist",
+        p: [
+          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am recording it for.",
+          "After you send the form you get an email with a confirmation link; until you click it the site stores nothing. After the click the signup is saved to a contact list at Resend (Resend, Inc., USA) and sent to my inbox by email. The site has no database of its own.",
+          "Legal basis: Art. 6(1)(a) GDPR (your consent, given by signing up and confirmed by clicking the link). You can withdraw it at any time by writing to hello@kamiljan.com, and I remove your address from the list. If the course has not opened within 2 years of your signup, I delete it.",
         ],
       },
       {

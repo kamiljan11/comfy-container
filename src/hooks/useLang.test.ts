@@ -32,6 +32,7 @@ describe("ssrLangFor", () => {
       "/ksiazki",
       "/obszary",
       "/obszary/hr-i-rekrutacja",
+      "/kurs",
     ]) {
       expect(ssrLangFor(p)).toBe("pl");
     }
@@ -47,6 +48,7 @@ describe("ssrLangFor", () => {
       "/blogroll",
       "/kontakty",
       "/o-mniej",
+      "/kursy",
     ]) {
       expect(ssrLangFor(p)).toBe("en");
     }
