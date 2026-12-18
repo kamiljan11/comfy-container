@@ -365,3 +365,23 @@ test("with reduced motion the whole thread and every section show at once", asyn
   expect(n).toBeGreaterThan(5);
   for (let i = 0; i < n; i++) await expect(sections.nth(i)).toHaveAttribute("data-reached", "");
 });
+
+test("off the hero, the terminal turns into a robot that types what the thread draws", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const bot = page.locator(".kurs-bot");
+  // the terminal is on screen: no robot
+  await expect(bot).not.toHaveAttribute("data-shown", "");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-program-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  await expect(bot).toHaveAttribute("data-shown", "");
+  await expect(bot.locator(".kurs-bot-say")).toContainText("prowadzę przez poziomy 0, 1 i 2");
+  // back to the hero: the terminal takes over again
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bot).not.toHaveAttribute("data-shown", "");
+});

@@ -27,6 +27,7 @@ import {
   programTotals,
   signup,
   subscription,
+  threadBot,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
@@ -39,6 +40,7 @@ import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
+import { ThreadBot } from "../components/kurs/ThreadBot";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -144,6 +146,8 @@ function KursPage() {
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
   const [live, setLive] = useState(false);
+  /** what the robot types: the line for the section the thread is drawing (kept past one without) */
+  const [botLine, setBotLine] = useState<string | null>(null);
   const [printed, setPrinted] = useState(0);
   const parts = builtParts(intro.heroLines, printed);
   const stairs = parts.includes("stairs");
@@ -264,6 +268,7 @@ function KursPage() {
           source={termRef}
           // out of the terminal once it has printed its last line (or the build was skipped)
           ready={stage === "still" || (stage === "built" && printed >= intro.heroLines.length)}
+          onSection={(id) => setBotLine((last) => (id ? (threadBot[id] ?? last) : null))}
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
@@ -517,6 +522,7 @@ function KursPage() {
       </div>
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
+      <ThreadBot line={botLine} terminalId={TERM_ID} />
     </main>
   );
 }

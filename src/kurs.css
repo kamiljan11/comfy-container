@@ -1827,3 +1827,124 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     transition: none;
   }
 }
+
+/* ── the robot: the hero terminal "turned into" a small robot once it is off screen (ThreadBot) ──
+   It types what the page thread is drawing. Bottom right; on a phone above the sticky signup bar. */
+.kurs-bot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(12px, 12px) scale(0.4);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.45s var(--ease-expo, ease-out);
+}
+.kurs-bot[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+.kurs-bot .kurs-bot-say {
+  margin: 0 0 22px;
+  max-width: min(320px, calc(100vw - 130px));
+  padding: 9px 12px;
+  font-family: var(--ki-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 2px solid var(--k-ink);
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: 4px 4px 0 var(--k-ink);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.35s var(--ease-expo, ease-out);
+}
+/* the line has been up a while: the bubble folds into the robot, the robot stays */
+.kurs-bot[data-quiet] .kurs-bot-say {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.kurs-bot-body {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  overflow: visible;
+}
+.kurs-bot-head {
+  fill: var(--ki-win);
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+}
+.kurs-bot-screen {
+  fill: color-mix(in srgb, var(--k-accent) 18%, var(--ki-win));
+}
+.kurs-bot-eyes rect,
+.kurs-bot-dot,
+.kurs-bot-light {
+  fill: var(--k-accent);
+}
+.kurs-bot-antenna,
+.kurs-bot-feet {
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.kurs-bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kurs-bot-blink 4.5s infinite;
+}
+.kurs-bot[data-typing] .kurs-bot-light {
+  animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes kurs-bot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes kurs-bot-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 720px) {
+  .kurs-bot {
+    right: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .kurs-bot .kurs-bot-say {
+    font-size: 12px;
+  }
+  .kurs-bot-body {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media print {
+  .kurs-bot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-bot,
+  .kurs-bot .kurs-bot-say,
+  .kurs-bot-eyes,
+  .kurs-bot[data-typing] .kurs-bot-light {
+    transition: none;
+    animation: none;
+  }
+}

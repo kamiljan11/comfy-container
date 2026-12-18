@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
+import { sectionAt } from "../../lib/threadBot";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
@@ -19,6 +20,9 @@ interface Geometry {
   height: number;
   /** the elements the line goes through, and the length at which it reaches each */
   stops: { el: HTMLElement; at: number }[];
+  /** each section's top and the id of its heading (what the robot types about) */
+  sectionTops: number[];
+  sectionIds: (string | null)[];
 }
 
 /** `el`'s top-left on the page, summed over offset parents (transform-safe, like boxWithin). */
@@ -107,6 +111,8 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     width,
     height,
     stops: els.map((el, i) => ({ el, at: path.vertexLengths[route.arrivals[i]] ?? 0 })),
+    sectionTops: sections.map((s) => s.offsetTop),
+    sectionIds: sections.map((s) => s.getAttribute("aria-labelledby")),
   };
 }
 
@@ -122,12 +128,15 @@ export function PageThread({
   host,
   source,
   ready = true,
+  onSection,
 }: {
   host: RefObject<HTMLElement | null>;
   /** where the line comes out (the hero terminal); it runs from there */
   source?: RefObject<HTMLElement | null>;
   /** false while the hero is still being built: the line waits in the source */
   ready?: boolean;
+  /** the heading id of the section the line's tip is drawing now (null: still in the hero) */
+  onSection?: (headingId: string | null) => void;
 }) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
@@ -136,6 +145,7 @@ export function PageThread({
   /** set up by the effect below: re-aim after a new shape */
   const reshape = useRef<(() => void) | null>(null);
   const readyRef = useRef(ready);
+  const onSectionRef = useRef(onSection);
 
   useEffect(() => {
     const el = host.current;
@@ -150,7 +160,14 @@ export function PageThread({
         const lit = s.at <= len + 0.5;
         if (s.el.hasAttribute("data-lit") !== lit) s.el.toggleAttribute("data-lit", lit);
       }
+      const i = sectionAt(g.sectionTops, at.y);
+      const id = len > 0 && i >= 0 ? g.sectionIds[i] : null;
+      if (id !== drawing) {
+        drawing = id;
+        onSectionRef.current?.(id);
+      }
     };
+    let drawing: string | null = null;
     const flow = createFlow(
       {
         requestAnimationFrame: (cb) => window.requestAnimationFrame(cb),
@@ -200,6 +217,10 @@ export function PageThread({
       reshape.current = null;
     };
   }, [host, source]);
+
+  useEffect(() => {
+    onSectionRef.current = onSection;
+  }, [onSection]);
 
   useEffect(() => {
     readyRef.current = ready;

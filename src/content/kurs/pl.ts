@@ -356,6 +356,22 @@ export const author = {
   },
 };
 
+/**
+ * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
+ * of the section's heading. A section without a line keeps the last one.
+ */
+export const threadBot: Readonly<Record<string, string>> = {
+  "kurs-problem": "łączę trzy miejsca, w których ludzie utykają",
+  "kurs-program-h": "prowadzę przez poziomy 0, 1 i 2",
+  "kurs-anatomy-h": "rozkładam lekcję na cztery kroki",
+  "kurs-author-h": "podłączam autora kursu",
+  "kurs-free-h": "zaglądam do darmowego filmu",
+  "kurs-myths-h": "przekreślam mity",
+  "kurs-sub-h": "dokładam, co przyjdzie w subskrypcji",
+  "kurs-faq-h": "zbieram pytania i odpowiedzi",
+  "kurs-signup-h": "kończę w przycisku zapisu",
+};
+
 export const subscription = {
   title: "Co będzie w subskrypcji",
   items: [
