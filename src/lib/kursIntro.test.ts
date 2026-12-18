@@ -3,6 +3,7 @@ import { intro } from "../content/kurs/pl";
 import {
   HERO,
   TIMING,
+  builtParts,
   heroTerminalEndMs,
   heroTerminalFrame,
   introFrame,
@@ -144,5 +145,24 @@ describe("heroTerminalFrame", () => {
 
   it("ends at the start time when there are no lines", () => {
     expect(heroTerminalEndMs([])).toBe(HERO.startMs);
+  });
+});
+
+describe("builtParts", () => {
+  const lines = [
+    { cmd: "a", out: "1", builds: "title" },
+    { cmd: "b", out: "2" },
+    { cmd: "c", out: "3", builds: "stairs" },
+  ];
+  it("names the parts of the lines that have printed, skipping lines that build nothing", () => {
+    expect(builtParts(lines, 0)).toEqual([]);
+    expect(builtParts(lines, 1)).toEqual(["title"]);
+    expect(builtParts(lines, 2)).toEqual(["title"]);
+    expect(builtParts(lines, 3)).toEqual(["title", "stairs"]);
+  });
+
+  it("builds every part of the real hero, the stairs last", () => {
+    const parts = builtParts(intro.heroLines, intro.heroLines.length);
+    expect(parts).toEqual(["title", "facts", "actions", "stairs"]);
   });
 });
