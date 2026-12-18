@@ -37,17 +37,31 @@ html:has(.kurs-page) body {
   color: var(--text);
 }
 
-/* shared chrome, light on this page only */
-html:has(.kurs-page) .nav {
-  background: rgba(246, 248, 247, 0.88);
+/* The header stays dark like on every other page (Kamil 2026-12-18): the light tokens above are
+   put back to the site's dark ones inside the bar and the mobile menu, so only the page turns light. */
+html:has(.kurs-page) .nav,
+html:has(.kurs-page) .mobile-menu {
+  --bg: #06101a;
+  --bg-alt: #09161f;
+  --bg-deep: #040c14;
+  --surface: #0e1e2a;
+  --surface-2: #122530;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-2: rgba(255, 255, 255, 0.13);
+  --border-teal: rgba(8, 145, 178, 0.3);
+  --teal: #0891b2;
+  --teal-2: #22d3ee;
+  --teal-dim: #0a3a4a;
+  --teal-glow: rgba(8, 145, 178, 0.09);
+  --teal-glow-2: rgba(8, 145, 178, 0.2);
+  --text: #e0eff5;
+  --text-2: #7fb5c8;
+  --muted: #2d5568;
+  color: var(--text);
 }
-html:has(.kurs-page) .nav-sig,
 html:has(.kurs-page) .sf-sig {
   filter: brightness(0);
   opacity: 0.85;
-}
-html:has(.kurs-page) .nav-cta:hover {
-  color: #fff;
 }
 html:has(.kurs-page) .sf {
   background: var(--bg-alt);
