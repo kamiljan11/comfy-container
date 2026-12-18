@@ -13,8 +13,10 @@ export const getRouter = () => {
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultErrorComponent,
     // Cross-fade between pages (View Transitions API; site.css styles it, reduced motion turns it
-    // off). Browsers without the API just switch pages as before.
-    defaultViewTransition: true,
+    // off). Only when the path changes: a ?lang or #hash update right after load would start a
+    // second transition, which skips the first and throws "Transition was skipped" (PR #140 e2e).
+    // Browsers without the API just switch pages as before.
+    defaultViewTransition: { types: ({ pathChanged }) => (pathChanged ? ["page"] : false) },
   });
 
   return router;
