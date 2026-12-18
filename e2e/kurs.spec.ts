@@ -1,6 +1,11 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// React attaches the skip keys, clicks and form state only after hydration; the server HTML is
+// already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
+const hydrated = (page: Page) =>
+  expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
 
 test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
   page,
@@ -26,6 +31,7 @@ test("the signup form needs a goal, then reports a server problem with the conta
   page,
 }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await page.waitForLoadState("networkidle");
   const form = page.locator("#zapis form");
   await form.locator('input[name="email"]').fill("test@example.pl");
@@ -93,6 +99,7 @@ test("the hero intro builds the course, docks into the hero terminal and then dr
 
 test("Esc skips the intro and shows the whole hero at once", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
@@ -121,6 +128,7 @@ test("with reduced motion, or from a link to a section, there is no intro", asyn
 
 test("the page building after the intro can be skipped too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.keyboard.press("Space");
@@ -142,6 +150,7 @@ test("when the JavaScript never runs, the intro gives way to the page by itself"
 
 test("a click skips the page building too", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
   await page.mouse.click(5, 400);
@@ -188,6 +197,7 @@ test("the terminal builds the hero part by part as its lines print", async ({ pa
 
 test("the intro plays once per session: a reload shows the finished page", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
+  await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.reload();
