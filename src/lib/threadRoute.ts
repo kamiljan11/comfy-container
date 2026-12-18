@@ -87,92 +87,131 @@ export function groupStops(stops: readonly Stop[]): Group[] {
   return groups;
 }
 
+type Side = "L" | "R";
+
+/** The line being laid down: where it is, which lane it is in, and what it went through last. */
+class Router {
+  readonly points: Point[];
+  readonly arrivals: number[];
+  /** null = in a column of markers, not in a lane */
+  side: Side | null = "L";
+  /** bottom of what the line last went through in the current section; -1 = nothing yet */
+  lastBottom = -1;
+  lastSection = -1;
+
+  constructor(private readonly layout: ThreadLayout) {
+    this.points = [{ x: layout.left, y: 0 }];
+    this.arrivals = new Array(layout.stops.length).fill(0);
+  }
+
+  lane(side: Side) {
+    return side === "L" ? this.layout.left : this.layout.right;
+  }
+  nearest(x: number): Side {
+    return Math.abs(x - this.layout.left) <= Math.abs(x - this.layout.right) ? "L" : "R";
+  }
+  here() {
+    return this.points[this.points.length - 1];
+  }
+  inLane() {
+    return this.side !== null && this.here().x === this.lane(this.side);
+  }
+  to(x: number, y: number) {
+    const p = this.here();
+    if (p.x !== x || p.y !== y) this.points.push({ x, y });
+  }
+  down(y: number) {
+    this.to(this.here().x, Math.max(this.here().y, y));
+  }
+  across(x: number) {
+    this.to(x, this.here().y);
+  }
+  arrive(stop: number, x: number, y: number) {
+    this.to(x, y);
+    this.arrivals[stop] = this.points.length - 1;
+  }
+  /** onto a lane, switching at height `band` (never up, never below `max`) */
+  toLane(want: Side, band: number, max: number) {
+    if (this.side === want && this.here().x === this.lane(want)) return;
+    this.down(Math.min(Math.max(band, this.here().y), max));
+    this.across(this.lane(want));
+    this.side = want;
+  }
+  /** the empty band before a group: the section's top padding, or the gap after the last element */
+  bandBefore(stops: readonly Stop[]) {
+    const first = stops[0];
+    const top = Math.min(...stops.map((s) => s.top));
+    if (first.section !== this.lastSection || this.lastBottom < 0) {
+      return (this.layout.sectionTops[first.section] ?? top) + SECTION_BAND;
+    }
+    return (this.lastBottom + top) / 2;
+  }
+
+  /** through a row of cards, from the current lane (or the lane nearer the line) to the other one */
+  crossRow(ids: number[]) {
+    const stops = this.layout.stops;
+    const row = ids.map((i) => stops[i]);
+    const rowY = row.reduce((sum, s) => sum + cy(s), 0) / row.length;
+    const from: Side = this.inLane() ? (this.side as Side) : this.nearest(this.here().x);
+    this.toLane(from, this.bandBefore(row), rowY);
+    this.down(rowY);
+    const order = [...ids].sort((a, b) =>
+      from === "L" ? stops[a].left - stops[b].left : stops[b].left - stops[a].left,
+    );
+    for (const i of order) {
+      const s = stops[i];
+      this.arrive(i, from === "L" ? s.left : s.left + s.width, rowY);
+    }
+    this.side = from === "L" ? "R" : "L";
+    this.across(this.lane(this.side));
+    this.lastBottom = Math.max(...row.map((s) => s.top + s.height));
+  }
+
+  /** down through a column of markers, to the end of the column */
+  passColumn(ids: number[]) {
+    const stops = this.layout.stops;
+    const first = stops[ids[0]];
+    const x = cx(first);
+    this.toLane(this.nearest(x), this.bandBefore([first]), cy(first));
+    this.down(cy(first));
+    for (const i of ids) this.arrive(i, x, cy(stops[i]));
+    const last = stops[ids[ids.length - 1]];
+    this.down(first.columnBottom ?? last.top + last.height);
+    this.lastBottom = this.here().y;
+    this.side = null;
+  }
+
+  /** into one element's middle; back to the lane unless the line ends there */
+  branch(id: number, ends: boolean) {
+    const s = this.layout.stops[id];
+    const want = this.nearest(cx(s));
+    this.toLane(want, this.bandBefore([s]), cy(s));
+    this.down(cy(s));
+    this.arrive(id, cx(s), cy(s));
+    if (ends) return;
+    this.across(this.lane(want));
+    this.lastBottom = s.top + s.height;
+  }
+
+  /** after the last element: out of a column if in one, then down to the bottom */
+  finish() {
+    if (this.side === null) {
+      this.side = this.nearest(this.here().x);
+      this.across(this.lane(this.side));
+    }
+    this.down(this.layout.height);
+  }
+}
+
 export function routeThread(layout: ThreadLayout): Route {
-  const { left, right, height, sectionTops, stops } = layout;
-  const lane = (side: "L" | "R") => (side === "L" ? left : right);
-  const nearest = (x: number): "L" | "R" => (Math.abs(x - left) <= Math.abs(x - right) ? "L" : "R");
-  const points: Point[] = [{ x: left, y: 0 }];
-  const arrivals: number[] = new Array(stops.length).fill(0);
-  let side: "L" | "R" | null = "L";
-  let ended = false;
-  /** bottom of what the line last went through, in the current section; -1 = none yet */
-  let lastBottom = -1;
-  let lastSection = -1;
-
-  const here = () => points[points.length - 1];
-  const to = (x: number, y: number) => {
-    const p = here();
-    if (p.x !== x || p.y !== y) points.push({ x, y });
-  };
-  const down = (y: number) => to(here().x, Math.max(here().y, y));
-  const across = (x: number) => to(x, here().y);
-  const arrive = (stop: number, x: number, y: number) => {
-    to(x, y);
-    arrivals[stop] = points.length - 1;
-  };
-  /** onto a lane, switching in the band at `band` (clamped so the line never goes up or past `max`) */
-  const toLane = (want: "L" | "R", band: number, max: number) => {
-    if (side === want && here().x === lane(want)) return;
-    down(Math.min(Math.max(band, here().y), max));
-    across(lane(want));
-    side = want;
-  };
-
-  for (const g of groupStops(stops)) {
-    if (ended) break;
-    const first = stops[g.stops[0]];
-    const topOfGroup = Math.min(...g.stops.map((i) => stops[i].top));
-    const band =
-      first.section !== lastSection || lastBottom < 0
-        ? (sectionTops[first.section] ?? topOfGroup) + SECTION_BAND
-        : (lastBottom + topOfGroup) / 2;
-    const y = cy(first);
-
-    if (g.kind === "cross") {
-      const rowY = g.stops.reduce((sum, i) => sum + cy(stops[i]), 0) / g.stops.length;
-      // already in a lane: cross from it; else (out of a column) to the lane nearer the line
-      const from: "L" | "R" = side !== null && here().x === lane(side) ? side : nearest(here().x);
-      toLane(from, band, rowY);
-      down(rowY);
-      const order = [...g.stops].sort((a, b) =>
-        from === "L" ? stops[a].left - stops[b].left : stops[b].left - stops[a].left,
-      );
-      for (const i of order) {
-        const s = stops[i];
-        arrive(i, from === "L" ? s.left : s.left + s.width, rowY);
-      }
-      side = from === "L" ? "R" : "L";
-      across(lane(side));
-      lastBottom = Math.max(...g.stops.map((i) => stops[i].top + stops[i].height));
-    } else if (g.kind === "pass") {
-      toLane(nearest(cx(first)), band, y);
-      down(y);
-      arrive(g.stops[0], cx(first), y);
-      for (const i of g.stops.slice(1)) arrive(i, cx(first), cy(stops[i]));
-      const lastStop = stops[g.stops[g.stops.length - 1]];
-      down(first.columnBottom ?? lastStop.top + lastStop.height);
-      lastBottom = here().y;
-      side = null; // in the column, not in a lane
-    } else {
-      const want = nearest(cx(first));
-      toLane(want, band, y);
-      down(y);
-      arrive(g.stops[0], cx(first), y);
-      if (g.kind === "end") ended = true;
-      else {
-        across(lane(want));
-        lastBottom = first.top + first.height;
-      }
-    }
-    lastSection = first.section;
+  const r = new Router(layout);
+  for (const g of groupStops(layout.stops)) {
+    if (g.kind === "cross") r.crossRow(g.stops);
+    else if (g.kind === "pass") r.passColumn(g.stops);
+    else r.branch(g.stops[0], g.kind === "end");
+    r.lastSection = layout.stops[g.stops[0]].section;
+    if (g.kind === "end") return { points: r.points, arrivals: r.arrivals };
   }
-  if (!ended) {
-    if (side === null) {
-      // left a column: out to the nearer lane before running down
-      side = nearest(here().x);
-      across(lane(side));
-    }
-    down(height);
-  }
-  return { points, arrivals };
+  r.finish();
+  return { points: r.points, arrivals: r.arrivals };
 }

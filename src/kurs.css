@@ -1755,15 +1755,20 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   stroke-width: 3;
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 70%, transparent));
 }
-/* the thread replaces the program's own drawn path: it runs through the level circles itself */
-.kurs-thread .kurs-levels::before,
-.kurs-thread .kurs-levels::after,
-.kurs-thread .kurs-path-dot {
-  display: none;
+/* once the thread is drawn (data-drawn) it replaces the program's own path: it runs through the level
+   circles itself. Without JS, before the first measure and on paper the program keeps its own path. */
+@media screen {
+  .kurs-thread[data-drawn] .kurs-levels::before,
+  .kurs-thread[data-drawn] .kurs-levels::after,
+  .kurs-thread[data-drawn] .kurs-path-dot {
+    display: none;
+  }
 }
 /* lit: the current has reached it */
 .kurs-thread [data-thread] {
+  /* the elements' own transitions (button hover, level circle) kept, plus the lit ones */
   transition:
+    background-color 0.3s,
     border-color 0.35s,
     box-shadow 0.35s,
     transform 0.35s var(--ease-expo, ease-out);
@@ -1777,7 +1782,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-thread [data-thread][data-lit] .kurs-card-icon {
   color: var(--k-accent);
 }
-.kurs-thread .kurs-level-step[data-lit] {
+/* beats the program's own "not reached yet" look (.kurs-levels[style*="--p"] .kurs-level:not(...)):
+   the thread decides when a circle lights up */
+.kurs-thread .kurs-levels .kurs-level .kurs-level-step[data-lit][data-lit] {
   background: var(--k-accent);
   border-color: var(--k-accent);
   color: var(--k-paper);

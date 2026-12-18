@@ -298,6 +298,10 @@ test("one thread runs down the page: sections show up and elements light up as i
   await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
   // the current has run through every element on its way down, the signup button last
   await expect(page.locator("[data-thread]:not([data-lit])")).toHaveCount(0);
+  // a lit level circle takes the accent, whatever the program's own "reached" state says
+  const step = page.locator(".kurs-level-step").first();
+  const accent = await step.evaluate((el) => getComputedStyle(el).borderColor);
+  await expect(step).toHaveCSS("background-color", accent);
 });
 
 for (const width of [1440, 375]) {
@@ -332,6 +336,12 @@ for (const width of [1440, 375]) {
       getComputedStyle(document.querySelector(".kurs-thread > .kurs-section > .kurs-wrap")!).zIndex,
     ]);
     expect(Number(layers[1])).toBeGreaterThan(Number(layers[0]));
+    // the line never widens the page, and once drawn it replaces the program's own path
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await expect(page.locator(".kurs-thread")).toHaveAttribute("data-drawn", "");
+    await expect(page.locator(".kurs-path-dot")).toBeHidden();
   });
 }
 

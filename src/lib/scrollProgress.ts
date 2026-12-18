@@ -68,7 +68,7 @@ export function trackProgress(
   env.addEventListener("scroll", schedule, { passive: true });
   env.addEventListener("resize", schedule);
   // a part of the block that slides in (transform) is measured mid-move; re-measure once it lands
-  // (only the block's own transitions, not every hover on the page)
+  // (transitions inside the block bubble here too; one rAF-coalesced measure each, never a loop)
   block.addEventListener("transitionend", schedule);
   const observer = new env.ResizeObserver(schedule);
   observer.observe(block);

@@ -157,8 +157,10 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
 
   useEffect(() => {
     geoRef.current = geo;
+    // the program's own path gives way only once this line is there (kurs.css)
+    host.current?.toggleAttribute("data-drawn", geo !== null);
     reshape.current?.();
-  }, [geo]);
+  }, [geo, host]);
 
   if (!geo) return null;
   return (
