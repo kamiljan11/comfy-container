@@ -7984,3 +7984,31 @@ header[id] {
 .cv-pro .cv-job-main h3 a {
   color: inherit;
 }
+
+/* ── Page transitions (router defaultViewTransition) ──
+   The header has its own name, so it stays put while the page under it cross-fades: going to the
+   light /kurs page the content fades from dark to light instead of flashing. */
+.nav {
+  view-transition-name: site-nav;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease-expo);
+}
+::view-transition-new(root) {
+  animation-name: page-in;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

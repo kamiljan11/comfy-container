@@ -16,3 +16,5 @@ src/components/SiteFooter.tsx # uklad stopki (lista linkow z src/data i src/lib/
 src/components/HomePage.tsx # uklad strony glownej z danych; linki kontaktowe z src/lib/social.ts (testy); obecnosc YouTube i sameAs sprawdza e2e/footer.spec.ts — PR #128
 src/routes/__root.tsx # szkielet strony i schema Person (sameAs z src/lib/social.ts, testy social.test.ts); sprawdza e2e/footer.spec.ts i e2e/og-meta.spec.ts — PR #128
 src/components/ConsultForm.tsx # formularz konsultacji: uklad pol i wywolanie submitLead; walidacja w src/lib/leadInput.ts (testy), logika w src/server/lead.server.ts (testy); zachowanie sprawdza e2e/consult-form.spec.ts — PR #139: 101 mutantow "no coverage" bez logiki
+src/router.tsx # konfiguracja routera (opcje createRouter, bez logiki); zachowanie przejsc i bledow sprawdza e2e (kurs.spec.ts, smoke.spec.ts, network-portrait.spec.ts) — PR #140: Stryker "No tests were executed"
+src/components/DefaultErrorComponent.tsx # statyczny ekran bledu routera (przeniesiony 1:1 z router.tsx), bez logiki — PR #140
