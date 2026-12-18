@@ -2087,6 +2087,24 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     animation: none;
   }
 }
+/* the line runs from the photo to the voice card through the name: a label, so it goes behind it */
+.kurs-thread .kurs-author-name {
+  padding: 4px 14px;
+  background: #fff;
+  border: 1.5px solid var(--k-ink);
+  border-radius: 999px;
+}
+/* on paper the drawing is always whole: no half-drawn marks, no pencil */
+@media print {
+  .kurs-stairs [data-draw] {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    clip-path: none !important;
+  }
+  .kurs-stairs-pencil {
+    display: none;
+  }
+}
 /* the robot types first, then the section comes in: a reached section waits for its line (data-said,
    set by the page once the robot has typed it). Screen only and only with motion; never for focus. */
 @media screen and (prefers-reduced-motion: no-preference) {
