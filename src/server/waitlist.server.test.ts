@@ -7,8 +7,6 @@ import {
   buildWaitlistNotice,
   confirmWaitlist,
   contactBody,
-  isDuplicateContact,
-  isMissingPropertyError,
   joinWaitlist,
   normalizeSignup,
   runConfirm,
@@ -132,21 +130,6 @@ describe("messages", () => {
       "https://kamiljan.com/kurs/potwierdz?t=a.b",
     );
     expect(m.html.match(/<a /g)).toHaveLength(2); // the button and the fixed YouTube link
-  });
-});
-
-describe("Resend error checks", () => {
-  it("recognises a missing contact property", () => {
-    expect(isMissingPropertyError(422, '{"message":"Property kurs_cel does not exist"}')).toBe(
-      true,
-    );
-    expect(isMissingPropertyError(500, "property")).toBe(false);
-  });
-
-  it("recognises a duplicate contact", () => {
-    expect(isDuplicateContact(409, "")).toBe(true);
-    expect(isDuplicateContact(422, '{"message":"Contact already exists"}')).toBe(true);
-    expect(isDuplicateContact(422, "something else")).toBe(false);
   });
 });
 

@@ -2,6 +2,7 @@
 // facts it states to the code, so a change on one side fails the build.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { LEAD_CLIENT_WINDOW_MS } from "../server/lead.server";
 import { PRIVACY, PRIVACY_UPDATED } from "./privacy";
 
 const src = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -36,7 +37,8 @@ describe("privacy policy", () => {
   }
 
   it("states the IP window the rate limiter really uses", () => {
-    expect(src("../server/lead.server.ts")).toContain("windowMs: 10 * 60_000");
+    // the constant, not the source text: Stryker rewrites the source of a mutated file (PR #139)
+    expect(LEAD_CLIENT_WINDOW_MS).toBe(10 * 60_000);
     expect(text("pl")).toContain("10 minut");
   });
 
