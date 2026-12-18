@@ -141,6 +141,39 @@ describe("routeThread", () => {
     expect(arrivals[1]).toBe(0);
   });
 
+  it("comes out of a source above the thread, down its gutter, into the first row", () => {
+    const { points, arrivals } = routeThread({
+      ...base,
+      sectionTops: [0],
+      stops: [card(200, 100, 0)],
+      source: { x: 400, y: -300, gutter: 350 },
+    });
+    expect(points.slice(0, 4)).toEqual([
+      { x: 400, y: -300 },
+      { x: 350, y: -300 },
+      // down the gutter to the section's band, then to the lane nearer the gutter
+      { x: 350, y: SECTION_BAND },
+      { x: 500, y: SECTION_BAND },
+    ]);
+    // crossing from the right lane: the card is reached at its right edge
+    expect(points[arrivals[0]]).toEqual({ x: 300, y: 140 });
+    expectOrthogonalDown(points);
+  });
+
+  it("from a source with nothing to go through, still ends down a lane", () => {
+    const { points } = routeThread({
+      ...base,
+      sectionTops: [],
+      stops: [],
+      source: { x: 30, y: -50, gutter: 10 },
+    });
+    expect(points).toEqual([
+      { x: 30, y: -50 },
+      { x: 10, y: -50 },
+      { x: 10, y: 2000 },
+    ]);
+  });
+
   it("with no stops runs straight down the left lane", () => {
     expect(routeThread({ ...base, sectionTops: [], stops: [] }).points).toEqual([
       { x: 10, y: 0 },

@@ -1765,10 +1765,9 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 /* lit: the current has reached it */
-.kurs-thread [data-thread] {
-  /* the elements' own transitions (button hover, level circle) kept, plus the lit ones */
+/* cards light up smoothly; the button and the level circles keep their own transitions */
+.kurs-thread [data-thread]:not(.kurs-btn):not(.kurs-level-step) {
   transition:
-    background-color 0.3s,
     border-color 0.35s,
     box-shadow 0.35s,
     transform 0.35s var(--ease-expo, ease-out);
@@ -1824,7 +1823,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-thread > .kurs-section > .kurs-wrap,
-  .kurs-thread [data-thread] {
+  .kurs-thread [data-thread]:not(.kurs-btn):not(.kurs-level-step) {
     transition: none;
   }
 }

@@ -6,8 +6,10 @@
  * - "pass": runs vertically through a column of markers (the program's level circles);
  * - "tap": branches into one element (the author photo) and back to its lane;
  * - "end": ends inside an element (the signup button).
- * Lanes switch only in empty bands: a section's top padding or the gap between two rows. The line
- * never goes up, so a height on the page maps to one length on it. Pure: the component measures.
+ * It starts in a source above the thread (the hero terminal): out of its side into the gutter beside
+ * it, down the gutter, then on into the route. Lanes switch only in empty bands: a section's top
+ * padding or the gap between two rows. The line never goes up, so a height on the page maps to one
+ * length on it. Pure: the component measures.
  */
 export interface Point {
   x: number;
@@ -31,6 +33,13 @@ export interface Stop extends Box {
   columnBottom?: number;
 }
 
+/** Where the line comes from: a point above the thread (negative y) and the gutter x it runs down. */
+export interface ThreadSource {
+  x: number;
+  y: number;
+  gutter: number;
+}
+
 export interface ThreadLayout {
   /** x of the left and right lane */
   left: number;
@@ -40,6 +49,7 @@ export interface ThreadLayout {
   sectionTops: readonly number[];
   /** in page order */
   stops: readonly Stop[];
+  source?: ThreadSource;
 }
 
 export interface Route {
@@ -102,6 +112,13 @@ class Router {
   constructor(private readonly layout: ThreadLayout) {
     this.points = [{ x: layout.left, y: 0 }];
     this.arrivals = new Array(layout.stops.length).fill(0);
+    const src = layout.source;
+    if (src) {
+      // out of the source's side into its gutter: not in a lane until the first band
+      this.points[0] = { x: src.x, y: Math.min(src.y, 0) };
+      this.across(src.gutter);
+      this.side = null;
+    }
   }
 
   lane(side: Side) {

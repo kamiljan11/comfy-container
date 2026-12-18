@@ -336,6 +336,17 @@ for (const width of [1440, 375]) {
       getComputedStyle(document.querySelector(".kurs-thread > .kurs-section > .kurs-wrap")!).zIndex,
     ]);
     expect(Number(layers[1])).toBeGreaterThan(Number(layers[0]));
+    // it comes out of the hero terminal: its first point is inside the terminal, at the prompt line
+    const start = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const first = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!.getPointAtLength(0);
+      const o = svg.getBoundingClientRect();
+      const term = document.querySelector(".kurs-term")!.getBoundingClientRect();
+      const x = first.x + o.left;
+      const y = first.y + o.top;
+      return x > term.left && x < term.right && y > term.top && y < term.bottom;
+    });
+    expect(start).toBe(true);
     // the line never widens the page, and once drawn it replaces the program's own path
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,

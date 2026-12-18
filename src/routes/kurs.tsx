@@ -139,6 +139,7 @@ function KursPage() {
   useScrollProgress(levelsRef, ".kurs-level");
   // one thread through the whole page under the hero (PageThread)
   const threadRef = useRef<HTMLDivElement>(null);
+  const termRef = useRef<HTMLDivElement>(null);
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
@@ -245,6 +246,7 @@ function KursPage() {
           <div className="kurs-hero-side">
             <HeroTerminal
               id={TERM_ID}
+              ref={termRef}
               title={intro.bar}
               lines={intro.heroLines}
               running={stage === "built"}
@@ -257,7 +259,12 @@ function KursPage() {
 
       {/* 2. problem */}
       <div className="kurs-thread" ref={threadRef}>
-        <PageThread host={threadRef} />
+        <PageThread
+          host={threadRef}
+          source={termRef}
+          // out of the terminal once it has printed its last line (or the build was skipped)
+          ready={stage === "still" || (stage === "built" && printed >= intro.heroLines.length)}
+        />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
             <h2 id="kurs-problem" className="kurs-h2">

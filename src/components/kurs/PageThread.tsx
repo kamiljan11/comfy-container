@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
-import { routeThread, type Stop, type StopKind } from "../../lib/threadRoute";
+import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
 
 /** Where the reading line sits: 80 % down the viewport. */
 const ANCHOR = 0.8;
@@ -21,6 +21,38 @@ interface Geometry {
   stops: { el: HTMLElement; at: number }[];
 }
 
+/** `el`'s top-left on the page, summed over offset parents (transform-safe, like boxWithin). */
+function pageOffset(el: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { left, top };
+}
+
+/**
+ * Where the line comes out of the source (the hero terminal): from inside it, at the prompt line
+ * (data-thread-out), so it emerges from the terminal's side; down the gutter left of it.
+ */
+function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number): ThreadSource {
+  const h = pageOffset(host);
+  const s = pageOffset(source);
+  const out = source.querySelector<HTMLElement>("[data-thread-out]");
+  const outTop = out
+    ? pageOffset(out).top + out.offsetHeight / 2
+    : s.top + source.offsetHeight - 24;
+  const left = s.left - h.left;
+  return {
+    x: left + Math.min(40, source.offsetWidth / 4),
+    y: outTop - h.top,
+    gutter: Math.max(leftLane, left - LANE_GAP),
+  };
+}
+
 /** `el`'s box inside `host`, summed over offset parents: a sliding (transformed) section does not skew it. */
 function boxWithin(el: HTMLElement, host: HTMLElement) {
   let left = 0;
@@ -34,7 +66,7 @@ function boxWithin(el: HTMLElement, host: HTMLElement) {
   return { left, top, width: el.offsetWidth, height: el.offsetHeight };
 }
 
-function measure(host: HTMLElement): Geometry {
+function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
   const sections = [...host.querySelectorAll<HTMLElement>(SECTION)];
   const width = host.offsetWidth;
   const height = host.offsetHeight;
@@ -67,6 +99,7 @@ function measure(host: HTMLElement): Geometry {
     height,
     sectionTops: sections.map((s) => s.offsetTop),
     stops,
+    source: source ? measureSource(source, host, left) : undefined,
   });
   const path = buildThreadPath(route.points);
   return {
@@ -85,13 +118,24 @@ function measure(host: HTMLElement): Geometry {
  * (data-reached, kurs.css). Decorative: hidden from screen readers. Reduced motion: drawn whole at
  * once. No JS: no line, everything visible.
  */
-export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
+export function PageThread({
+  host,
+  source,
+  ready = true,
+}: {
+  host: RefObject<HTMLElement | null>;
+  /** where the line comes out (the hero terminal); it runs from there */
+  source?: RefObject<HTMLElement | null>;
+  /** false while the hero is still being built: the line waits in the source */
+  ready?: boolean;
+}) {
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
   const tip = useRef<SVGCircleElement>(null);
   const geoRef = useRef<Geometry | null>(null);
   /** set up by the effect below: re-aim after a new shape */
   const reshape = useRef<(() => void) | null>(null);
+  const readyRef = useRef(ready);
 
   useEffect(() => {
     const el = host.current;
@@ -119,7 +163,7 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
     let progress = 0;
     const aim = () => {
       const g = geoRef.current;
-      if (g) flow.aim(lengthAtY(g.path, progress * g.height));
+      if (g) flow.aim(readyRef.current ? lengthAtY(g.path, progress * g.height) : 0);
     };
     reshape.current = () => {
       const g = geoRef.current;
@@ -130,12 +174,14 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
     let measureFrame = 0;
     const remeasure = () => {
       cancelAnimationFrame(measureFrame);
-      measureFrame = requestAnimationFrame(() => setGeo(measure(el)));
+      measureFrame = requestAnimationFrame(() => setGeo(measure(el, source?.current ?? null)));
     };
     remeasure();
     // opening a lesson, a font arriving or a narrower window all move the elements
     const ro = new ResizeObserver(remeasure);
     ro.observe(el);
+    // the terminal grows as it types: its prompt line moves
+    if (source?.current) ro.observe(source.current);
     const stop = trackProgress(
       el,
       [...el.querySelectorAll<HTMLElement>(SECTION)],
@@ -153,7 +199,12 @@ export function PageThread({ host }: { host: RefObject<HTMLElement | null> }) {
       cancelAnimationFrame(measureFrame);
       reshape.current = null;
     };
-  }, [host]);
+  }, [host, source]);
+
+  useEffect(() => {
+    readyRef.current = ready;
+    reshape.current?.();
+  }, [ready]);
 
   useEffect(() => {
     geoRef.current = geo;
