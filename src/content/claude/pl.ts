@@ -13,7 +13,7 @@ export const pl: Content = {
   mapLead:
     "Siedem części. Wybierz tę, której szukasz; każda sekcja ma własny link, a mały kwadrat oznacza te z wykresem. Mało czasu? Ostatnia część opowiada cały system w 30 sekund.",
   versionLine:
-    "PG v1.11.0 z 7 grudnia 2026. Osiemnaście wersji publicznych w 87 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; 1.9.0, 1.10.0 i 1.11.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
+    "PG v1.12.0 z 18 grudnia 2026. Dziewiętnaście wersji publicznych w 98 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; wersje od 1.9.0 do 1.12.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
   intro:
     "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, nigdy ich nie widząc. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Dwie rzeczy nie działają: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich ustawień po przeprowadzce na nowy komputer. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
@@ -23,7 +23,7 @@ export const pl: Content = {
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
     { n: "83", label: "narzędzia bez tokenów AI" },
     { n: "757", label: "sprawdzeń w testach bramek" },
-    { n: "18", label: "wersji publicznych w 87 dni" },
+    { n: "19", label: "wersji publicznych w 98 dni" },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
     { n: "193", label: "klucze i hasła, których AI nie widzi" },
   ],
@@ -48,7 +48,7 @@ export const pl: Content = {
       title: "Zaufanie i codzienna praca",
       blurb: "Słowa statusu, sekrety, rutyny, pamięć i to, czy całość wytrzymuje skalę.",
     },
-    { title: "Historia i użycie", blurb: "Osiemnaście wersji, instalacja i uczciwe granice." },
+    { title: "Historia i użycie", blurb: "Dziewiętnaście wersji, instalacja i uczciwe granice." },
     tellPartPl,
   ],
   sections: [
@@ -266,6 +266,34 @@ export const pl: Content = {
       ],
     },
     {
+      id: "scars-by-tool",
+      part: 1,
+      title: "Blizny trafiają do rejestru przez narzędzie, nie z pamięci",
+      lead: "Blizna to zapisana wpadka razem z kontrolą, która ją teraz zatrzymuje. Do 18 grudnia uwaga, którą recenzenci kazali poprawiać raz po raz, stawała się blizną tylko wtedy, gdy ktoś pamiętał, żeby ją zapisać. Teraz znajduje je skrypt.",
+      items: [
+        {
+          label: "Czego szuka narzędzie:",
+          body: "pg-scars czyta dawne przebiegi recenzji i wypisuje każdą regułę, którą recenzenci kazali poprawić jako blocker albo poważną uwagę w co najmniej dwóch przebiegach, a której nadal nie ma w rejestrze. Wypisuje też lekcje bez odnośnika do przypadku, bramki albo reguły. Nie zużywa tokenów AI.",
+        },
+        {
+          label: "Pierwszy przebieg:",
+          body: "w rejestrze brakowało 19 powtarzających się reguł z recenzji. Teraz to 13 wierszy, bo kilka było tym samym błędem pod różnymi nazwami.",
+        },
+        {
+          label: "Jedna nazwa na jeden błąd:",
+          body: "każdy wiersz rejestru wymienia swoje synonimy, a agregator recenzji zamienia synonim recenzenta na nazwę kanoniczną, zanim zacznie liczyć. Dwóch recenzentów, którzy ten sam błąd nazwali inaczej, liczy się teraz jako zgodnych, a liczby blizn się sumują.",
+        },
+        {
+          label: "Stan:",
+          body: "tryb obserwacji: narzędzie raportuje i niczego nie blokuje. Sesja uruchomiona w folderze samego systemu widzi jedną linię z otwartymi kandydatami.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0028-blizny-mechanizm-observe.md",
+        text: "Przeczytaj zapis decyzji →",
+      },
+    },
+    {
       id: "guarding-the-guards",
       part: 1,
       title: "Pilnowanie strażników",
@@ -387,6 +415,34 @@ export const pl: Content = {
       ],
     },
     {
+      id: "model-routing",
+      part: 3,
+      title: "Który model i ile myślenia, z jednej tabeli",
+      lead: "Każde wywołanie subagenta może wskazać model i poziom wysiłku, czyli jak długo model myśli. 18 grudnia zmierzyłem, co moje sesje naprawdę robiły. Odpowiedź: prawie nigdy tego nie robiły.",
+      items: [
+        {
+          label: "Stan wyjściowy:",
+          body: "w 7 dni 4798 wywołań subagentów. 5 z nich podało poziom wysiłku, 49 poszło na haiku, a żadne nie trzymało się tabeli, bo tabeli nie było: reguła żyła prozą w czterech miejscach, które sobie przeczyły.",
+        },
+        {
+          label: "Jedna tabela:",
+          body: "teraz rodzaj zadania wyznacza model i poziom wysiłku. Wyszukiwanie idzie do sonnet z niskim wysiłkiem, pisanie i recenzja do sonnet ze średnim, trudne rozumowanie i bezpieczeństwo do opus z wysokim. Haiku nie jest używane wcale: loader odrzuca tabelę, która na nie pozwala.",
+        },
+        {
+          label: "Zmierzone, nie założone:",
+          body: "pg-route --eval czyta transkrypty i raportuje, ile wywołań trzyma się tabeli, ile nie podaje poziomu wysiłku, ile nadal używa haiku i jak często każda trasa potrzebuje drugiej rundy poprawek. Proponuje zmiany, ale samej tabeli nigdy nie edytuje.",
+        },
+        {
+          label: "Czego to nie umie:",
+          body: "żaden hook nie przełączy modelu wywołania, więc dźwignią jest model i wysiłek wpisane wprost w każde wywołanie. Sprawdzian 18 stycznia: ponad 60 % wywołań zgodnych z tabelą, zero na haiku, mniej niż 20 % bez poziomu wysiłku. Wyniku jeszcze nie znam.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0027-routing-modeli-i-effort-observe.md",
+        text: "Przeczytaj zapis decyzji →",
+      },
+    },
+    {
       id: "proportionality",
       part: 3,
       title: "Proporcjonalność: mniej blokad przy tym samym bezpieczeństwie",
@@ -472,6 +528,27 @@ export const pl: Content = {
         {
           label: "Sejf na moim własnym sprzęcie:",
           body: "193 klucze API, tokeny i loginy leżą w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
+        },
+      ],
+    },
+    {
+      id: "export-leak",
+      part: 4,
+      title:
+        "Wyciek w publicznym pull requeście i eksporter, który teraz zamyka się przy wątpliwości",
+      lead: "Publiczne repozytorium buduje skrypt, który kopiuje mój prywatny system i usuwa z niego prywatne dane. 18 grudnia pull request zbudowany przez ten skrypt niósł prywatne ścieżki z dysku i nazwę prywatnego projektu.",
+      items: [
+        {
+          label: "Co się stało:",
+          body: "lista zakazanych słów w skrypcie znała nazwiska i nazwy firm, ale nie moje ścieżki ani nazwy projektów, więc jego własna kontrola zgłosiła zero problemów. Pull request został zamknięty bez scalenia; nic z niego nie trafiło do głównej gałęzi.",
+        },
+        {
+          label: "Co się zmieniło:",
+          body: "eksporter zamienia teraz moje ścieżki i nazwy projektów w każdej pisowni, którą zna, a osobna lista nazw projektów zatrzymuje cały eksport, jeśli zostanie choć jedna. Przy wątpliwości nic nie wychodzi. Bieżący plik lekcji koordynatora, który wymienia klientów, w ogóle już nie wychodzi; repozytorium trzyma sprawdzoną kopię.",
+        },
+        {
+          label: "Blizna:",
+          body: "wpadka jest wierszem w rejestrze jak każda inna. Poprawka tego samego wieczoru sprawiła, że nowa reguła przestała przepisywać zwykłe słowo w pliku z danymi; ten błąd złapało publiczne CI.",
         },
       ],
     },
@@ -624,7 +701,7 @@ export const pl: Content = {
     {
       id: "history",
       part: 5,
-      title: "Osiemnaście wersji w 87 dni",
+      title: "Dziewiętnaście wersji w 98 dni",
       lead: "Każde wydanie odpowiadało na coś prawdziwego: audyt, porównanie z innymi projektami, awarię albo tarcie w mojej własnej pracy. Szczegóły każdej wersji są w publicznym changelogu.",
       figure: "versions",
       items: [
@@ -651,6 +728,10 @@ export const pl: Content = {
         {
           label: "Cały system na widoku (7 grudnia):",
           body: "1.11.0 dodaje części, które do tej pory żyły tylko na moim laptopie: protokół koordynatora kilku sesji naraz z 29 lekcjami, jednorazową maszynę wirtualną, która na laptopie uruchamia sprawdzenia pull requestów prywatnych repozytoriów, i kontrolę, która zatrzymuje push wydający płatne minuty GitHuba. Do tego skill kolorów oparty na słowniku kombinacji kolorów Sanzo Wady.",
+        },
+        {
+          label: "Wybór modelu, blizny i bezpieczniejszy eksport (18 grudnia):",
+          body: "1.12.0 kieruje każde wywołanie subagenta według jednej tabeli modelu i wysiłku, narzędziem znajduje powtarzające się uwagi z recenzji, których brakuje w rejestrze, i sprawia, że eksporter budujący publiczne repozytorium zamyka się przy wątpliwości, po tym jak pull request z prywatnymi ścieżkami został zamknięty bez scalenia.",
         },
       ],
     },
@@ -1138,6 +1219,7 @@ export const pl: Content = {
         { day: 32, label: "14 paź" },
         { day: 66, label: "17 lis" },
         { day: 86, label: "7 gru" },
+        { day: 97, label: "18 gru" },
       ],
       points: [
         { v: "1.0.0", date: "12 wrz", day: 0, theme: "pierwszy publiczny eksport Prompt-Guard" },
@@ -1195,6 +1277,12 @@ export const pl: Content = {
           date: "7 gru",
           day: 86,
           theme: "koordynator i maszyna wirtualna CI na widoku",
+        },
+        {
+          v: "1.12.0",
+          date: "18 gru",
+          day: 97,
+          theme: "model z tabeli, blizny z narzędzia, bezpieczniejszy eksport",
         },
       ],
       caption:

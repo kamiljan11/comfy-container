@@ -189,7 +189,7 @@ export const tellSectionsPl: Section[] = [
       },
       {
         label: "Jak szybko to się zmienia?",
-        body: "Osiemnaście publicznych wersji w 87 dni, każda odpowiadała na coś prawdziwego: audyt, porównanie z 35 projektami open source, wpadkę albo tarcie w mojej własnej pracy. Od 14 października system jest w trybie utrzymania: zmienia się po incydencie, zepsutym hooku albo na moją prośbę, nie dla samej zmiany.",
+        body: "Dziewiętnaście publicznych wersji w 98 dni, każda odpowiadała na coś prawdziwego: audyt, porównanie z 35 projektami open source, wpadkę albo tarcie w mojej własnej pracy. Od 14 października system jest w trybie utrzymania: zmienia się po incydencie, zepsutym hooku albo na moją prośbę, nie dla samej zmiany.",
       },
     ],
   },
