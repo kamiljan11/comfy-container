@@ -137,7 +137,7 @@ async function buildBrief(transcript: LeadMessage[], message: string): Promise<s
 }
 
 /**
- * Sends the lead to Kamil and saves it as a Resend contact, in parallel. The visitor's result is the
+ * Sends the lead to Kamil, then (only once it is delivered) saves it as a Resend contact. The visitor's result is the
  * email's: a lead that reached Kamil's inbox is delivered even if the list write failed (it is logged).
  */
 export async function sendLead(input: LeadInput): Promise<LeadResult> {
@@ -200,7 +200,10 @@ export async function sendLead(input: LeadInput): Promise<LeadResult> {
     html,
     text,
   });
-  await fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now);
+  // Only a delivered lead is filed: on send-failed the visitor is told to write again, and an
+  // address nobody's lead reached Kamil with must not land in the list (PR #139 review).
+  if (sent.ok)
+    await fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now);
   return sent;
 }
 
@@ -213,7 +216,9 @@ async function fileLead(resend: Resend, c: ContactWrite, now: number): Promise<b
   let timer: ReturnType<typeof setTimeout> | undefined;
   const deadline = new Promise<boolean>((resolve) => {
     timer = setTimeout(() => {
-      console.warn("[lead] contact write slower than the deadline, not awaited");
+      console.warn("[lead] contact write slower than the deadline, not awaited", {
+        deadlineMs: CONTACT_DEADLINE_MS,
+      });
       resolve(false);
     }, CONTACT_DEADLINE_MS);
   });

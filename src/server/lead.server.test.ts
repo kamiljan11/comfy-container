@@ -151,15 +151,15 @@ describe("sendLead (env, request, Resend)", () => {
 
   it("reports send-failed when the email is refused or the request throws", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal(
-      "fetch",
-      vi
-        .fn()
-        .mockImplementation(async (url: string) =>
-          url.endsWith("/emails") ? new Response("no", { status: 403 }) : ok(),
-        ),
-    );
+    const refused = vi
+      .fn()
+      .mockImplementation(async (url: string) =>
+        url.endsWith("/emails") ? new Response("no", { status: 403 }) : ok(),
+      );
+    vi.stubGlobal("fetch", refused);
     expect(await sendLead(lead)).toEqual({ ok: false, error: "send-failed" });
+    // nothing is filed for a lead that did not reach Kamil
+    expect(refused.mock.calls.map(pathOf)).toEqual(["/emails"]);
     header.value = "203.0.113.250";
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("ECONNRESET")));
     expect(await sendLead(lead)).toEqual({ ok: false, error: "send-failed" });
@@ -193,6 +193,7 @@ describe("sendLead (env, request, Resend)", () => {
       expect(await result).toEqual({ ok: true });
       expect(console.warn).toHaveBeenCalledWith(
         "[lead] contact write slower than the deadline, not awaited",
+        { deadlineMs: 4_000 },
       );
     } finally {
       vi.useRealTimers();

@@ -24,6 +24,8 @@ The course waitlist already keeps its people in Resend Contacts (ADR 0011). Kami
 - The email is sent first, the contact written after it: Resend allows 10 requests a second for the
   whole team with no burst, so the two must not compete (PR #139 review).
 - The visitor's result is the email's. A failed contact write is logged and does not fail the lead.
+- Only a delivered lead is filed. When the email fails the visitor is told so and writes again;
+  nothing goes to the list for a lead that never reached Kamil.
 - One module writes contacts for both flows: `src/server/resendContacts.server.ts`
   (`upsertContact`). The waitlist resubscribes only on its confirmation click (`resubscribe`).
 - The message text is NOT stored in the contact; it stays in the email.
