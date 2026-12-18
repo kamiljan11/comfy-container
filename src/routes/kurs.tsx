@@ -357,7 +357,18 @@ function KursPage() {
             <h2 id="kurs-author-h" className="kurs-h2">
               {author.title}
             </h2>
-            <p className="kurs-author-name">{author.name}</p>
+            <div className="kurs-author-head">
+              <img
+                className="kurs-author-photo"
+                src={author.photo}
+                alt={author.photoAlt}
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+              />
+              <p className="kurs-author-name">{author.name}</p>
+            </div>
             {author.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}

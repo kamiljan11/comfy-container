@@ -640,6 +640,25 @@ html:has(.kurs-page) .sf {
   gap: 40px;
   align-items: start;
 }
+.kurs-author-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 14px;
+}
+.kurs-author-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--k-ink);
+  box-shadow: 4px 4px 0 var(--k-ink);
+  flex: none;
+}
+.kurs-author-head .kurs-author-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
 .kurs-author-name {
   font-family: var(--font-head);
   font-weight: 700;
