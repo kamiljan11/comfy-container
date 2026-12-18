@@ -2,6 +2,7 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
 import { esc, isValidEmail } from "./lead.server";
 import { signToken, verifyToken } from "./waitlistToken";
+import { createResend, upsertContact, type Resend } from "./resendContacts.server";
 import {
   GOALS,
   LEVELS,
@@ -40,12 +41,7 @@ export type Signup = { email: string; name: string; goal: Goal; level: Experienc
 const MAX_NAME_CHARS = 60;
 const MAX_EMAIL_CHARS = 254;
 export const WAITLIST_TAG = "kurs-claude";
-/** Contact properties the list uses; created in Resend on first need (see ensureProperties). */
-export const CONTACT_PROPERTIES = ["kurs_cel", "kurs_poziom", "kurs_zrodlo"] as const;
 
-const RESEND = "https://api.resend.com";
-const TIMEOUT_MS = 10_000;
-const USER_AGENT = "kamiljan.com-waitlist/1.0";
 const DEFAULT_SITE = "https://kamiljan.com";
 
 // One person signs up once; 5 in 10 minutes from one client is already a script.
@@ -159,65 +155,21 @@ export function buildConfirmEmail(s: Signup, link: string) {
   return { subject: "Potwierdź zapis na listę kursu Claude od zera", text, html };
 }
 
-type Resend = (path: string, method: "POST" | "PATCH", body?: unknown) => Promise<Response>;
-
-/** True when Resend refused a contact because a property key does not exist yet. Pure. */
-export function isMissingPropertyError(status: number, body: string): boolean {
-  return status >= 400 && status < 500 && /propert/i.test(body);
-}
-
-/** True when the contact already exists, so it has to be updated instead. Pure. */
-export function isDuplicateContact(status: number, body: string): boolean {
-  return status === 409 || (status >= 400 && status < 500 && /already exist/i.test(body));
-}
-
-async function ensureProperties(resend: Resend): Promise<void> {
-  for (const key of CONTACT_PROPERTIES) {
-    // An existing key comes back as an error: that is fine, the goal is that it exists.
-    await resend("/contact-properties", "POST", { key, type: "string" });
-  }
-}
-
-/** One write, retried once after creating missing properties. */
-async function writeOnce(
-  resend: Resend,
-  path: string,
-  method: "POST" | "PATCH",
-  body: unknown,
-): Promise<{ ok: boolean; status: number; text: string }> {
-  let r = await resend(path, method, body);
-  let text = r.ok ? "" : await r.text();
-  if (!r.ok && isMissingPropertyError(r.status, text) && !isDuplicateContact(r.status, text)) {
-    await ensureProperties(resend);
-    r = await resend(path, method, body);
-    text = r.ok ? "" : await r.text();
-  }
-  return { ok: r.ok, status: r.status, text };
-}
-
 /**
- * Saves a CONFIRMED signup as a Resend contact. An existing contact (e.g. someone who signs up again,
- * or unsubscribed before) is updated with the same fields, including unsubscribed=false: the click on
- * the confirmation link is their fresh consent. Segment membership is best effort and does not change
- * the result: the contact itself is the list.
+ * Saves a CONFIRMED signup as a Resend contact. The click on the confirmation link is fresh consent,
+ * so an existing contact (someone who signs up again, or unsubscribed before) is resubscribed.
  */
-export async function saveContact(resend: Resend, s: Signup, segmentId?: string): Promise<boolean> {
-  const body = contactBody(s, segmentId);
-  let w = await writeOnce(resend, "/contacts", "POST", body);
-  if (!w.ok && isDuplicateContact(w.status, w.text)) {
-    const id = encodeURIComponent(s.email);
-    const { segments: _segments, email: _email, ...update } = body;
-    w = await writeOnce(resend, `/contacts/${id}`, "PATCH", update);
-    if (w.ok && segmentId) {
-      const seg = await resend(`/contacts/${id}/segments/${segmentId}`, "POST");
-      if (!seg.ok)
-        console.warn("[waitlist] contact saved, segment add failed", { status: seg.status });
-    }
-  }
-  if (!w.ok) {
-    console.error("[waitlist] contact not saved", { status: w.status, body: w.text.slice(0, 300) });
-  }
-  return w.ok;
+export function saveContact(resend: Resend, s: Signup, segmentId?: string): Promise<boolean> {
+  const b = contactBody(s, segmentId);
+  return upsertContact(resend, {
+    email: b.email,
+    firstName: s.name || undefined,
+    properties: b.properties,
+    unsubscribed: false,
+    resubscribe: true,
+    segmentId,
+    tag: "waitlist",
+  });
 }
 
 async function sendEmail(resend: Resend, what: string, msg: Record<string, unknown>) {
@@ -288,18 +240,7 @@ export async function runConfirm(token: string, d: SignupDeps): Promise<ConfirmR
 function deps(): SignupDeps | null {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null;
-  const resend: Resend = (path, method, body) =>
-    fetch(`${RESEND}${path}`, {
-      method,
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "User-Agent": USER_AGENT,
-      },
-      // A hung Resend call must not hold the visitor's form spinner forever.
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
+  const resend = createResend(apiKey);
   return {
     resend,
     from: {

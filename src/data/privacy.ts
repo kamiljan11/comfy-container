@@ -50,7 +50,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "Formularz konsultacji",
         p: [
           "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
-          "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Strona nie zapisuje zgłoszeń w żadnej bazie danych. Zostają w mojej skrzynce pocztowej.",
+          "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Adres e-mail, imię, źródło (formularz albo czat), stronę, z której przyszło zgłoszenie, i datę zapisuję też na liście kontaktów w usłudze Resend (Resend, Inc., USA), żeby żadne zgłoszenie nie zginęło. Ten wpis jest oznaczony jako wypisany z wysyłek: nie wysyłam na niego newslettera. Treść wiadomości zostaje tylko w mojej skrzynce pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy) oraz art. 6 ust. 1 lit. f RODO (odpowiedź na wiadomość). Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć.",
         ],
       },
@@ -58,7 +58,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "Asystent na czacie",
         p: [
           "Wiadomości wpisane w czacie trafiają do modelu AI (Anthropic), który przygotowuje odpowiedź. Historia rozmowy jest przechowywana tylko w Twojej przeglądarce (sessionStorage) i znika po zamknięciu karty.",
-          "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza. Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
+          "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza, a adres e-mail, imię i datę zapisuję na liście kontaktów w Resend (jak wyżej, bez newslettera). Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
           "Nie wpisuj w czacie danych wrażliwych, na przykład o zdrowiu.",
         ],
       },
@@ -117,7 +117,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "The consultation form",
         p: [
           "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. I use them only to reply to your request and to talk about working together.",
-          "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. The site does not store requests in any database. They stay in my inbox.",
+          "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. Your email address, name, the source (form or chat), the page the request came from and the date are also saved to a contact list at Resend (Resend, Inc., USA), so no request gets lost. That entry is marked as unsubscribed from mailings: I do not send newsletters to it. The message itself stays only in my inbox. The site has no database of its own.",
           "Legal basis: Art. 6(1)(b) GDPR (steps taken at your request before a contract) and Art. 6(1)(f) GDPR (replying to your message). Giving the data is voluntary, but without an email address I can't reply.",
         ],
       },
@@ -125,7 +125,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "The chat assistant",
         p: [
           "Messages you type in the chat go to an AI model (Anthropic) that writes the reply. The conversation history is kept only in your browser (sessionStorage) and disappears when you close the tab.",
-          "If you leave contact details in the chat, the conversation reaches me the same way a form request does. Legal basis: Art. 6(1)(f) GDPR.",
+          "If you leave contact details in the chat, the conversation reaches me the same way a form request does, and your email address, name and the date are saved to the contact list at Resend (as above, no newsletter). Legal basis: Art. 6(1)(f) GDPR.",
           "Please don't type sensitive data, such as health information, into the chat.",
         ],
       },

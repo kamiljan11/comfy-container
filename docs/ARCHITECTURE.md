@@ -7,7 +7,7 @@
 kamiljan.com — Kamil Jan's personal site and CV. It sells one thing: hiring or contracting Kamil,
 to a recruiter or a company deciding whether to work with him. No customers, no payments, no
 database — the only "transaction" is a visitor becoming a lead, captured by an AI chat widget and
-a contact form and emailed straight to Kamil.
+a contact form, emailed straight to Kamil and filed as a Resend contact (ADR 0012).
 
 ## Stack (boring, with versions — from `package.json`)
 
@@ -50,7 +50,8 @@ _result_, not which adapter produced it.
 | `src/lib/*.functions.ts`                                                      | Client-callable server functions (`createServerFn`) — thin input validation, delegate to `src/server/*.server.ts`                                                                                                                                                                                                                  | `askBot`, `submitLead`, `submitContactForm`, `subscribeToNewsletter` | T2        |
 | `src/server/bot.prompt.ts`                                                    | The chat bot's entire knowledge base as one adversarially-reviewed system prompt (privacy rules, positioning, Q&A). Text only; `bot.prompt.test.ts` checks it names every service, area, case study and blog post                                                                                                                  | `SYSTEM`                                                             | T2        |
 | `src/server/bot.server.ts`                                                    | The Anthropic call with the prompt from `bot.prompt.ts`, and markdown stripping of the reply                                                                                                                                                                                                                                       | `runBot()`                                                           | T2        |
-| `src/server/lead.server.ts`                                                   | Validates a lead (honeypot, email regex, length caps), asks Anthropic for a 2-3 sentence brief, emails it via Resend                                                                                                                                                                                                               | `sendLead()`                                                         | T2        |
+| `src/server/lead.server.ts`                                                   | Validates a lead (honeypot, email regex, length caps), asks Anthropic for a 2-3 sentence brief, emails it via Resend and files it as an unsubscribed Resend contact                                                                                                                                                                                                              | `sendLead()`                                                         | T2        |
+| `src/server/resendContacts.server.ts`                                         | The one writer of Resend Contacts (waitlist and leads): create or update, create missing properties, never resubscribe unless asked                                                                                                                                                                                              | `upsertContact()`, `createResend()`                                  | T2        |
 | `src/server/waitlist.server.ts` + `waitlistToken.ts`                          | `/kurs` waitlist with double opt-in: email with a signed link, then on the confirm click a Resend contact with category properties and a notice to Kamil                                                                                                                                                                           | `joinWaitlist()`, `confirmWaitlist()`                                | T2        |
 | `src/server/email.server.ts`                                                  | Pluggable mail transport (`stub` console-log vs `resend`); contact form + newsletter both route through here                                                                                                                                                                                                                       | `sendEmail()`                                                        | T1        |
 | `src/server/subscribers.server.ts`                                            | Newsletter subscriber storage — in-memory stub today; a commented-out Cloudflare KV transport is ready to uncomment                                                                                                                                                                                                                | `saveSubscriber()`                                                   | T1        |
@@ -106,6 +107,7 @@ flowchart LR
   LEADSRV -->|2-3 sentence brief, same model| ANTH
   LEADSRV -->|POST /emails| RESEND[(Resend API)]
   RESEND -->|inbox| KAMIL[hello@kamiljan.com]
+  LEADSRV -->|POST /contacts, unsubscribed| CONTACTS[(Resend Contacts)]
 ```
 
 The contact form and newsletter signup follow the same shape, minus the AI brief step:
