@@ -1345,7 +1345,6 @@ html:has(.kurs-page) .sf {
   font-size: 11px;
 }
 .kurs-term-body {
-  min-height: 132px;
   padding: 12px 16px 14px;
 }
 .kurs-term-out {
@@ -1364,6 +1363,13 @@ html:has(.kurs-page) .sf {
 }
 .kurs-page[data-stage="built"] .kurs-hero-side {
   animation: kurs-fade 0.4s ease-out both;
+}
+/* Under the intro the stairs stand finished (no animation), so the 8 s failsafe and reduced motion
+   before hydration show them drawn. Leaving "intro" restarts their animation, paused below until
+   the hero terminal is done. */
+.kurs-page[data-stage="intro"] .kurs-stairs,
+.kurs-page[data-stage="intro"] .kurs-stairs * {
+  animation: none;
 }
 .kurs-page[data-stage]:not([data-stairs]) .kurs-stairs,
 .kurs-page[data-stage]:not([data-stairs]) .kurs-stairs * {
@@ -1497,7 +1503,7 @@ html:has(.kurs-page) .sf {
 }
 .kurs-guides span {
   position: absolute;
-  border: 0 dashed rgba(14, 116, 144, 0.45);
+  border: 0 dashed color-mix(in srgb, var(--k-accent) 45%, transparent);
 }
 .kurs-guides .is-h {
   left: 0;

@@ -43,7 +43,8 @@ export function HeroTerminal({
         ? { lines: [], typing: false }
         : { lines: lines.map((l) => ({ cmd: l.cmd, out: l.out })), typing: false };
   return (
-    <div className="kurs-term" id={id}>
+    // decorative: the same facts are in the hero copy, so screen readers skip the typing
+    <div className="kurs-term" id={id} aria-hidden="true">
       <div className="kurs-intro-bar">
         <span className="kurs-intro-dot" />
         {title}
