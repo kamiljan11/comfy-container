@@ -158,3 +158,24 @@ test("on a phone the intro fades in place and the page is built", async ({ brows
   await expect(page.locator("h1.kurs-h1")).toBeInViewport();
   await ctx.close();
 });
+
+test("the program path follows the reader: marker moves and levels light up", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  const levels = page.locator(".kurs-levels");
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.3);
+  await expect(page.locator(".kurs-level").first()).toHaveAttribute("data-reached", "");
+  await expect(page.locator(".kurs-level").last()).not.toHaveAttribute("data-reached", "");
+  await page.locator(".kurs-level").last().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 1500);
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(page.locator(".kurs-level").last()).toHaveAttribute("data-reached", "");
+});
+
+test("an open lesson lists its films numbered like the course", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  await page.locator(".kurs-lesson summary").first().click();
+  const films = page.locator(".kurs-lesson").first().locator(".kurs-films li");
+  await expect(films).toHaveCount(3);
+  await expect(films.first().locator(".kurs-film-n")).toHaveText("1.1");
+});

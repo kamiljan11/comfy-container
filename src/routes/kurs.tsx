@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import kursCss from "../kurs.css?url";
 import {
   author,
@@ -28,6 +28,7 @@ import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
+import { useScrollProgress } from "../hooks/useScrollProgress";
 
 /**
  * /kurs: waitlist landing for the paid Claude course (edition 1). Light page on a dark site: kurs.css
@@ -111,6 +112,8 @@ const SKIP_KEYS = new Set([
 ]);
 
 function KursPage() {
+  const levelsRef = useRef<HTMLDivElement>(null);
+  useScrollProgress(levelsRef, ".kurs-level");
   const totals = programTotals();
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
@@ -232,7 +235,9 @@ function KursPage() {
             Program: {totals.lessons} lekcji w trzech poziomach
           </h2>
           <p className="kurs-note">{programNote}</p>
-          <div className="kurs-levels">
+          <div className="kurs-levels" ref={levelsRef}>
+            {/* the reader's marker: rides down the path as the program scrolls by (--p) */}
+            <span className="kurs-path-dot" aria-hidden="true" />
             {levels.map((lv) => (
               <div key={lv.step} className="kurs-level">
                 <div className="kurs-level-head">
@@ -259,7 +264,7 @@ function KursPage() {
                           </span>
                         </summary>
                         <div className="kurs-lesson-body">
-                          <p>
+                          <p className="kurs-outcome">
                             <strong>Po lekcji umiesz:</strong> {l.outcome}.
                           </p>
                           {l.myth && (
@@ -267,11 +272,16 @@ function KursPage() {
                               Obalamy mit: <em>„{l.myth}”</em>
                             </p>
                           )}
-                          <ul>
-                            {l.films.map((f) => (
-                              <li key={f}>{f}</li>
+                          <ol className="kurs-films" aria-label="Filmiki w lekcji">
+                            {l.films.map((f, i) => (
+                              <li key={f}>
+                                <span className="kurs-film-n" aria-hidden="true">
+                                  {l.n}.{i + 1}
+                                </span>
+                                {f}
+                              </li>
                             ))}
-                          </ul>
+                          </ol>
                         </div>
                       </details>
                     </li>
