@@ -168,12 +168,14 @@ function KursPage() {
     };
     const opts = { passive: true } as const;
     window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", still, opts);
+    // click, not pointerdown: a skip on press moves the hero mid-click, so the click (a CTA, a form
+    // choice) landed on another element and went nowhere
+    window.addEventListener("click", still, opts);
     window.addEventListener("wheel", still, opts);
     window.addEventListener("touchmove", still, opts);
     return () => {
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", still);
+      window.removeEventListener("click", still);
       window.removeEventListener("wheel", still);
       window.removeEventListener("touchmove", still);
     };

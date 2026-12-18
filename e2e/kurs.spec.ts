@@ -7,6 +7,16 @@ import { test, expect, type Page } from "@playwright/test";
 const hydrated = (page: Page) =>
   expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
 
+// scrollY unchanged over a few frames: smooth scrolling (scroll-behavior or a focus jump) is over
+const scrollSettled = (page: Page) =>
+  page.waitForFunction(
+    () =>
+      new Promise<boolean>((done) => {
+        const y = window.scrollY;
+        setTimeout(() => done(window.scrollY === y), 150);
+      }),
+  );
+
 test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
   page,
 }) => {
@@ -38,6 +48,8 @@ test("the signup form needs a goal, then reports a server problem with the conta
   await form.locator('button[type="submit"]').click();
   // goal is required: the browser blocks the submit, nothing is shown yet
   await expect(form.locator('[role="alert"]')).toHaveCount(0);
+  // the blocked submit smooth-scrolls to the missing field; a click aimed mid-scroll lands beside it
+  await scrollSettled(page);
   await form.locator('input[name="goal"][value="firma"]').check({ force: true });
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('[role="alert"]')).toContainText("hello@kamiljan.com");
