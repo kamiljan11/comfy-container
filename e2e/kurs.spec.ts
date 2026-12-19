@@ -930,6 +930,8 @@ test.describe("phone", () => {
     const y0 = Math.max(box.y, 0) + 250;
     await touch("touchStart", x0, y0);
     await expect(hero).toHaveAttribute("data-xray-hold", "");
+    // the ring shows the hold has taken the lens
+    await expect(page.locator(".kurs-xray-ring")).toHaveCSS("border-top-width", "5px");
     const before = await page.evaluate(() => window.scrollY);
     for (let i = 1; i <= 6; i++) await touch("touchMove", x0 - i * 10, y0 + i * 15);
     const lens = await page.evaluate(() => {

@@ -2123,6 +2123,14 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   animation-duration: 16s, 0.7s;
 }
 /* a finger held on the hero takes the lens (HeroXray): no text selection or phone menu meanwhile */
+/* the hold has taken the lens: a thicker, glowing ring says the finger now moves it */
+.kurs-hero[data-xray-hold] .kurs-xray-ring {
+  opacity: 1;
+  border-width: 5px;
+  box-shadow:
+    0 0 0 3px var(--k-paper),
+    0 0 18px var(--k-accent);
+}
 .kurs-hero[data-xray-touch] {
   -webkit-touch-callout: none;
   -webkit-user-select: none;
