@@ -29,6 +29,8 @@ import {
   problem,
   programNote,
   programTotals,
+  sectionLabels,
+  sectionNumber,
   signup,
   stairsBar,
   subscription,
@@ -39,6 +41,7 @@ import {
   threadBotLevel,
   threadBotSurprise,
   topicsLabel,
+  type SectionKey,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
@@ -101,6 +104,15 @@ function Typed({ text, from }: { text: string; from: number }) {
 
 /** Stagger index for one rising hero element. */
 const rise = (i: number) => ({ "--rise": i }) as CSSProperties;
+
+/** "01 · Problem" over a section heading: where the reader is on the page (decoration, the h2 names it). */
+function SectionLabel({ id }: { id: SectionKey }) {
+  return (
+    <p className="kurs-eyebrow" aria-hidden="true">
+      <span className="kurs-eyebrow-n">{sectionNumber(id)}</span> {sectionLabels[id]}
+    </p>
+  );
+}
 
 export const Route = createFileRoute("/kurs")({
   head: () => ({
@@ -519,6 +531,7 @@ function KursPage() {
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
+            <SectionLabel id="problem" />
             <h2 id="kurs-problem" className="kurs-h2">
               {problem.title}
             </h2>
@@ -546,6 +559,7 @@ function KursPage() {
           aria-labelledby="kurs-program-h"
         >
           <div className="kurs-wrap">
+            <SectionLabel id="program" />
             <h2 id="kurs-program-h" className="kurs-h2">
               Program: {totals.lessons} lekcji w trzech poziomach
             </h2>
@@ -626,6 +640,7 @@ function KursPage() {
         {/* 4. how a lesson works */}
         <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
           <div className="kurs-wrap">
+            <SectionLabel id="anatomy" />
             <h2 id="kurs-anatomy-h" className="kurs-h2">
               {lessonAnatomy.title}
             </h2>
@@ -653,6 +668,7 @@ function KursPage() {
         <section className="kurs-section" aria-labelledby="kurs-author-h">
           <div className="kurs-wrap kurs-author">
             <div>
+              <SectionLabel id="author" />
               <h2 id="kurs-author-h" className="kurs-h2">
                 {author.title}
               </h2>
@@ -686,6 +702,7 @@ function KursPage() {
           <div className="kurs-wrap kurs-free-box" data-thread="cross">
             <Sketch name="book" className="kurs-free-icon" />
             <div>
+              <SectionLabel id="free" />
               <h2 id="kurs-free-h" className="kurs-h2">
                 {freeStart.title}
               </h2>
@@ -710,6 +727,7 @@ function KursPage() {
         {/* 7. who it is for */}
         <section className="kurs-section" aria-labelledby="kurs-myths-h">
           <div className="kurs-wrap">
+            <SectionLabel id="myths" />
             <h2 id="kurs-myths-h" className="kurs-h2">
               {myths.title}
             </h2>
@@ -739,6 +757,7 @@ function KursPage() {
         {/* 8. subscription */}
         <section className="kurs-section" aria-labelledby="kurs-sub-h">
           <div className="kurs-wrap">
+            <SectionLabel id="subscription" />
             <h2 id="kurs-sub-h" className="kurs-h2">
               {subscription.title}
             </h2>
@@ -765,6 +784,7 @@ function KursPage() {
         {/* 9. FAQ */}
         <section className="kurs-section" aria-labelledby="kurs-faq-h">
           <div className="kurs-wrap kurs-narrow">
+            <SectionLabel id="faq" />
             <h2 id="kurs-faq-h" className="kurs-h2">
               Pytania
             </h2>
@@ -782,6 +802,7 @@ function KursPage() {
         {/* 10. signup */}
         <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
           <div className="kurs-wrap kurs-narrow">
+            <SectionLabel id="signup" />
             <h2 id="kurs-signup-h" className="kurs-h2">
               {signup.title}
             </h2>
