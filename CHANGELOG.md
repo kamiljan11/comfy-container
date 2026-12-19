@@ -7,6 +7,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ### Changed
 
+- `/kurs`: each section has a small numbered label over its heading ("01 · Problem" … "09 · Zapis"), so a reader sees where they are on a long page (pattern from automation.cetuspro.com). On a phone this adds 0.3 of a screen (14.8 → 15.1 at 375×667).
 - `/kurs` on a phone held upright is shorter to read: 14.8 screens instead of 19.4 (measured at 375×667; 16.4 at 320 px, and nothing scrolls sideways). The four rows of cards (the problem, how a lesson works, the myths, the subscription) are swiped sideways, the next card peeking in, and the program shows each lesson as one tight line (open it for its topics). The page line runs through the card in view.
 - `/kurs` bug-hunt prize: one dancing Claude crab instead of four, in a top hat, sunglasses and a bow tie, dancing a smooth routine (bounce and side steps, raise the roof, a body roll, a hop and spin, a slide) on transform only. It stays in one spot of the hero instead of following the reader down the page (Kamil 2026-12-19: four were chaos and stuttered; the per-400 ms reposition is gone).
 - `/kurs` on a phone: no sticky signup bar at the bottom any more (Kamil 2026-12-19: it took the screen and pulled the eye); the robot moves down into that room. The hero CTA and the form stay. E2E now also checks that nothing widens the page at 320, 768 and 1024 px.
