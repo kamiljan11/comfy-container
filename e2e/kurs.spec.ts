@@ -909,7 +909,8 @@ test.describe("phone", () => {
     );
     expect(fixedAtBottom).toBe(0);
     const bot = await page.locator(".kurs-bot").boundingBox();
-    expect(812 - (bot!.y + bot!.height)).toBeLessThan(40);
+    const view = page.viewportSize()!;
+    expect(view.height - (bot!.y + bot!.height)).toBeLessThan(40);
   });
 });
 
