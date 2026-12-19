@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { xrLabel, xxd } from "../../lib/heroXray";
+import { lensRadius, xrLabel, xxd } from "../../lib/heroXray";
 import { PORTAL_MS } from "../../lib/dancerTrip";
 import { BUGS, bugAt, catchBug, liveSpots } from "../../lib/lensGame";
+
+/** What a reader clicks: the lens never covers these, and a click on one is never a catch. */
+const CONTROLS = "a, button, input, label, summary, select, textarea";
 
 /** Five kinds of bug, so the hunt is not five copies of one. */
 const BUG_LOOKS = ["ladybug", "beetle", "ant", "spider", "caterpillar"] as const;
@@ -103,6 +106,15 @@ export function HeroXray({
     if (!el || !lens || !enabled) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine && !touch) return;
+    // where the lens is and how big: it shrinks to nothing at the area's edges and over a link or a
+    // button (lensRadius); the page's own arrow pointer hides while the lens is out (kurs.css)
+    const place = (box: DOMRect, x: number, y: number, overControl: boolean) => {
+      lens.style.setProperty("--x", `${x}px`);
+      lens.style.setProperty("--y", `${y}px`);
+      const radius = lensRadius({ x, y, width: box.width, height: box.height, overControl });
+      lens.style.setProperty("--r", `${radius}px`);
+      el.toggleAttribute("data-lens-shut", radius === 0);
+    };
     // switched on by touch: the lens starts over the badge the reader just tapped, so the secret under
     // it shows at once (on a phone the badge is the switch: a tap there would switch it off); a tap
     // elsewhere moves the lens, the page still scrolls under a drag
@@ -116,8 +128,7 @@ export function HeroXray({
       const badge = seen && seen.width > 0 && seen.height > 0 ? seen : undefined;
       const x = badge ? badge.left + badge.width / 2 - r.left : r.width / 2;
       const y = badge ? badge.top + badge.height / 2 - r.top : window.innerHeight / 2 - r.top;
-      lens.style.setProperty("--x", `${x}px`);
-      lens.style.setProperty("--y", `${Math.max(0, y)}px`);
+      place(r, x, Math.max(0, y), false);
       el.setAttribute("data-xray", "");
       el.setAttribute("data-xray-touch", "");
     }
@@ -125,8 +136,8 @@ export function HeroXray({
       // a finger moves the lens only by a tap (click below); its drag scrolls the page
       if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
-      lens.style.setProperty("--x", `${e.clientX - r.left}px`);
-      lens.style.setProperty("--y", `${e.clientY - r.top}px`);
+      const overControl = !!(e.target as Element | null)?.closest(CONTROLS);
+      place(r, e.clientX - r.left, e.clientY - r.top, overControl);
       el.setAttribute("data-xray", "");
     };
     const leave = () => {
@@ -153,14 +164,13 @@ export function HeroXray({
         take(Number(onBug.dataset.bug));
         return;
       }
-      const onControl = (e.target as Element | null)?.closest("a, button, input, label, summary");
+      const onControl = (e.target as Element | null)?.closest(CONTROLS);
       // a mouse: links and buttons keep working as they are. The x-ray switch always works.
       if (onControl && (!touch || onControl.closest(".kurs-xray-hint"))) return;
       // touch: a tap puts the lens there (a drag scrolls the page, it does not move the lens)
       if (touch) {
         const box = el.getBoundingClientRect();
-        lens.style.setProperty("--x", `${e.clientX - box.left}px`);
-        lens.style.setProperty("--y", `${e.clientY - box.top}px`);
+        place(box, e.clientX - box.left, e.clientY - box.top, false);
       }
       const r = el.getBoundingClientRect();
       // the bugs crawl about (kurs.css): catch them where they are now, not where they started

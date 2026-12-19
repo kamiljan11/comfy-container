@@ -48,3 +48,23 @@ export function xrLabel(el: {
   if (el.cmd) parts.push(`> ${el.cmd}`);
   return parts.join(" · ");
 }
+
+/** The x-ray lens radius in px when it has room. */
+export const LENS_R = 130;
+
+/**
+ * The lens radius at a point of its area (px, relative to the area): full size inside, shrinking
+ * smoothly to nothing as it nears an edge, so it is never cut into a half circle; nothing over a
+ * link or button, so the lens never hides what the reader is about to click (testers 2026-12-19).
+ */
+export function lensRadius(p: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  overControl: boolean;
+}): number {
+  if (p.overControl) return 0;
+  const edge = Math.min(p.x, p.width - p.x, p.y, p.height - p.y);
+  return Math.round(Math.max(0, Math.min(LENS_R, edge)));
+}
