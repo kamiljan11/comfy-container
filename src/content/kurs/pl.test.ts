@@ -9,6 +9,7 @@ import {
   levels,
   myths,
   programNote,
+  problem,
   programTotals,
   signup,
   topicsLabel,
@@ -24,6 +25,10 @@ describe("/kurs program data", () => {
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
     expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
     expect(faq).toHaveLength(9);
+    // the hero counts the films the program lists
+    expect(hero.facts).toContain(`${programTotals().films} krótkich nagrań`);
+    // the top worry in the research (price and plans) is one of the problems the page names
+    expect(problem.items.map((i) => i.title)).toContain("Darmowy, Pro czy Max?");
     const qs = faq.map((f) => f.q);
     expect(qs.slice(0, 2)).toEqual(["Ile to będzie kosztować?", "Czy potrzebuję płatnego Claude?"]);
     expect(qs).toContain("Pro czy Max?");

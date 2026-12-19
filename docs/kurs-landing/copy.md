@@ -38,7 +38,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 | #   | sekcja                       | H2                                        | dowód / źródło                               |
 | --- | ---------------------------- | ----------------------------------------- | -------------------------------------------- |
 | 1   | hero                         | Kurs Claude w praktyce                    | film: krótkie lekcje ~20 min, klikamy razem  |
-| 2   | problem                      | Zacząć jest łatwo. Gorzej z tym, co dalej | ch2, ch8, ch18                               |
+| 2   | problem                      | Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić (19.12: wg rankingu pytań) | ch2, ch8, ch18                               |
 | 3   | 4 poziomy (schody, rysowane) | Cztery poziomy, jak w darmowym filmie     | ch2 + tematy rozdziałów                      |
 | 4   | co dostajesz                 | Co będzie w kursie                        | w23058-23182                                 |
 | 5   | dla kogo (mit / prawda)      | Ten kurs jest dla Ciebie, jeśli           | ch1, ch2, ch4                                |

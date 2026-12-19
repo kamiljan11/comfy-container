@@ -43,14 +43,14 @@ export const hero = {
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
   lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować ani kupować planu na start.",
-  facts: ["18 lekcji", "nagrania krok po kroku", "zadanie po każdej lekcji"],
+  facts: ["18 lekcji", "61 krótkich nagrań", "zadanie po każdej lekcji"],
   status:
     "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
   secondary: "Zobacz program",
 };
 
 export const problem = {
-  title: "Zacząć jest łatwo. Trudniej wiedzieć, co dalej",
+  title: "Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić",
   items: [
     {
       icon: "chat",
@@ -58,9 +58,9 @@ export const problem = {
       text: "Czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Nikt nie pokazuje tego po kolei, więc większość osób zostaje przy pytaniu i odpowiedzi.",
     },
     {
-      icon: "check",
-      title: "Brzmi pewnie, a bywa zmyślone",
-      text: "Model układa najbardziej prawdopodobną odpowiedź, więc potrafi podać zły przepis albo cytat z pełnym przekonaniem. Sprawdzanie źródła to osobna umiejętność.",
+      icon: "question",
+      title: "Darmowy, Pro czy Max?",
+      text: "O cenę i plany ludzie pytają o Claude najczęściej. Przy każdej lekcji mówię, czy wystarczy darmowy plan, a w lekcji drugiej pokazuję, kiedy dopłata ma sens.",
     },
     {
       icon: "gauge",
@@ -86,7 +86,7 @@ export const levels: Level[] = [
       {
         n: 2,
         title: "Konto, ustawienia, prywatność i gdzie działa Claude",
-        outcome: "założyć konto, ustawić prywatność i wpisać opis siebie",
+        outcome: "założyć konto, wybrać plan, ustawić prywatność i wpisać opis siebie",
         films: [
           "Konto i aplikacje",
           "Ile to kosztuje i który plan",
@@ -158,7 +158,7 @@ export const levels: Level[] = [
       {
         n: 9,
         title: "Modele, wysiłek i limity",
-        outcome: "dobrać model i oszczędzać limit",
+        outcome: "dobrać model, oszczędzać limit i wiedzieć, gdzie szukać pomocy",
         films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
         myth: "droższy plan to mądrzejszy Claude",
       },
@@ -364,7 +364,7 @@ export const author = {
   ],
   voice: {
     title: "Mój głos, sklonowany",
-    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. To przy okazji pokaz tego, co AI potrafi dziś zrobić z głosem i obrazem: posłuchaj i sam oceń, czy słychać różnicę.",
+    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. To przy okazji pokaz tego, co AI potrafi dziś zrobić z głosem i obrazem: posłuchaj i oceń, czy słychać różnicę.",
   },
 };
 
