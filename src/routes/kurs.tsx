@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import kursCss from "../kurs.css?url";
-import { builtParts } from "../lib/kursIntro";
+import { PHONE_MAX_WIDTH, builtParts, heroLinesFor } from "../lib/kursIntro";
 import { heroCommands } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
@@ -23,12 +23,18 @@ import {
   intro,
   later,
   lessonAnatomy,
+  compare,
+  faqTitle,
+  lessonRef,
+  metaDescription,
   levels,
   myths,
   polishOnly,
   problem,
   programNote,
   programTotals,
+  sectionLabels,
+  sectionNumber,
   signup,
   stairsBar,
   subscription,
@@ -39,12 +45,12 @@ import {
   threadBotLevel,
   threadBotSurprise,
   topicsLabel,
+  type SectionKey,
 } from "../content/kurs/pl";
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
 import { KursIntro } from "../components/kurs/KursIntro";
 import { Stairs } from "../components/kurs/Stairs";
-import { StickyCta } from "../components/kurs/StickyCta";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
@@ -52,7 +58,7 @@ import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
-import { ClaudeDancers } from "../components/kurs/ClaudeDancers";
+import { ClaudeDancer } from "../components/kurs/ClaudeDancer";
 import {
   BOT_MS_PER_CHAR,
   revealDelay,
@@ -103,14 +109,23 @@ function Typed({ text, from }: { text: string; from: number }) {
 /** Stagger index for one rising hero element. */
 const rise = (i: number) => ({ "--rise": i }) as CSSProperties;
 
+/** "01 · Problem" over a section heading: where the reader is on the page (decoration, the h2 names it). */
+function SectionLabel({ id }: { id: SectionKey }) {
+  return (
+    <p className="kurs-eyebrow" aria-hidden="true">
+      <span className="kurs-eyebrow-n">{sectionNumber(id)}</span> {sectionLabels[id]}
+    </p>
+  );
+}
+
 export const Route = createFileRoute("/kurs")({
   head: () => ({
     meta: [
       ...pageMeta({
         title: "Kurs Claude od zera do pracy za ciebie | Kamil Jan",
-        description:
-          "Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: 18 lekcji, nagrania krok po kroku i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.",
+        description: metaDescription(),
         url: "https://kamiljan.com/kurs",
+        image: "https://kamiljan.com/og/kurs.png",
         locale: "pl_PL",
       }),
     ],
@@ -163,10 +178,8 @@ function KursPage() {
   const [live, setLive] = useState(false);
   /** what the robot types: the line for the section the thread is drawing (kept past one without) */
   const [botLine, setBotLine] = useState<string | null>(null);
-  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
-  // once, the one the thread is drawing waits for its line (onThreadSection below).
-  const revealTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(revealTimer.current), []);
+  // A section shows when the thread reaches it (data-said, kurs.css); the robot types its line
+  // alongside (onThreadSection below).
   // the section the thread's tip is drawing (index in the thread), for the fast-scroll check below
   const tipSection = useRef(-1);
   const typedIds = useRef(new Set<string>());
@@ -239,15 +252,7 @@ function KursPage() {
     // catch-up; so do sections it passes while running back: none is typed later out of turn
     for (const h of order.slice(0, Math.max(0, order.indexOf(id)))) typedIds.current.add(h);
     if (rewinding.current) typedIds.current.add(id);
-    const { now, after } = sectionsToReveal(order, id);
-    for (const h of now) byId(h)?.setAttribute("data-said", "");
-    if (!after) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.clearTimeout(revealTimer.current);
-    revealTimer.current = window.setTimeout(
-      () => byId(after)?.setAttribute("data-said", ""),
-      revealDelay(threadBot[after], still ? 0 : BOT_MS_PER_CHAR),
-    );
+    for (const h of sectionsToReveal(order, id)) byId(h)?.setAttribute("data-said", "");
   }, []);
   // Finer than a section: the line reaching a level or a myth makes the robot say it (data-say), once
   // each, never while it runs back up.
@@ -280,10 +285,15 @@ function KursPage() {
     if (n >= BUGS.length) setPortalAt(at);
   }, []);
   const [lensTouch, setLensTouch] = useState(false);
-  const xrayCommands = useMemo(() => heroCommands(intro.heroLines), []);
-  const parts = builtParts(intro.heroLines, printed);
+  // a phone leaves the stairs out, and the terminal line that draws them (heroLinesFor)
+  const [phone, setPhone] = useState(false);
+  const heroLines = useMemo(() => heroLinesFor(intro.heroLines, phone), [phone]);
+  // on a phone the rows of cards are swiped (kurs.css): a keyboard reaches them by Tab
+  const swipeTab = phone ? 0 : undefined;
+  const xrayCommands = useMemo(() => heroCommands(heroLines), [heroLines]);
+  const parts = builtParts(heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
-  const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
+  const threadReady = stage === "still" || (stage === "built" && printed >= heroLines.length);
   // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
   // once instead of waiting blank for the thread and the robot (Kamil 2026-12-18, aheadOfThread).
   useEffect(() => {
@@ -327,6 +337,14 @@ function KursPage() {
     };
   }, [threadReady]);
   const stairs = parts.includes("stairs");
+  // phone = the same width as kurs.css @media (max-width: 720px); it follows a turn of the phone
+  useLayoutEffect(() => {
+    const query = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
+    const follow = () => setPhone(query.matches);
+    follow();
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, []);
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
     const skip = shouldSkipIntro({
@@ -363,7 +381,9 @@ function KursPage() {
 
   // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
   // scrolling/focus key shows the finished page at once.
-  const animating = stage === "intro" || (stage === "built" && !stairs);
+  // (a phone has no stairs: there the build ends with the terminal's last line)
+  const buildDone = stairs || (phone && printed >= heroLines.length);
+  const animating = stage === "intro" || (stage === "built" && !buildDone);
   useEffect(() => {
     if (!animating) return;
     const onKey = (e: KeyboardEvent) => {
@@ -421,6 +441,9 @@ function KursPage() {
                 <span>{polishOnly.en.text}</span>
               </div>
             )}
+            <p className="kurs-edition kurs-rise" data-part="facts" style={rise(0)}>
+              {hero.edition}
+            </p>
             <h1 className="kurs-h1 kurs-typed" aria-label={`${hero.title} ${hero.titleMarked}`}>
               <Typed text={`${hero.title} `} from={0} />
               <span className="kurs-mark">
@@ -484,7 +507,7 @@ function KursPage() {
               id={TERM_ID}
               ref={termRef}
               title={intro.bar}
-              lines={intro.heroLines}
+              lines={heroLines}
               running={stage === "built"}
               onProgress={setPrinted}
             />
@@ -512,10 +535,16 @@ function KursPage() {
         />
         <section className="kurs-section" aria-labelledby="kurs-problem">
           <div className="kurs-wrap">
+            <SectionLabel id="problem" />
             <h2 id="kurs-problem" className="kurs-h2">
               {problem.title}
             </h2>
-            <div className="kurs-cards3">
+            <div
+              className="kurs-cards3"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-problem"
+            >
               {problem.items.map((p) => (
                 <article key={p.title} className="kurs-card" data-thread="cross">
                   <Sketch name={p.icon as SketchName} className="kurs-card-icon" />
@@ -527,15 +556,106 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 3. program */}
+        {/* 3. who teaches: trust before the mechanics */}
+        <section className="kurs-section" aria-labelledby="kurs-author-h">
+          <div className="kurs-wrap kurs-author">
+            <div>
+              <SectionLabel id="author" />
+              <h2 id="kurs-author-h" className="kurs-h2">
+                {author.title}
+              </h2>
+              <div className="kurs-author-head">
+                <img
+                  className="kurs-author-photo"
+                  data-thread="tap"
+                  src={author.photo}
+                  alt={author.photoAlt}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p className="kurs-author-name">{author.name}</p>
+              </div>
+              {author.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
+              <Sketch name="robot" className="kurs-card-icon" />
+              <h3 id="kurs-voice-h">{author.voice.title}</h3>
+              <p>{author.voice.text}</p>
+            </aside>
+          </div>
+        </section>
+
+        {/* 4. free start as proof, then the first ask after the proof */}
+        <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
+          <div className="kurs-wrap kurs-free-box" data-thread="cross">
+            <Sketch name="book" className="kurs-free-icon" />
+            <div>
+              <SectionLabel id="free" />
+              <h2 id="kurs-free-h" className="kurs-h2">
+                {freeStart.title}
+              </h2>
+              <p>{freeStart.text}</p>
+              <p className="kurs-free-links">
+                {freeStart.links.map((l) =>
+                  l.href.startsWith("/") ? (
+                    <Link key={l.href} to={l.href} className="kurs-link">
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
+                      {l.label}
+                    </a>
+                  ),
+                )}
+              </p>
+              <div className="kurs-free-cta">
+                <Cta />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. how a lesson works */}
+        <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
+          <div className="kurs-wrap">
+            <SectionLabel id="anatomy" />
+            <h2 id="kurs-anatomy-h" className="kurs-h2">
+              {lessonAnatomy.title}
+            </h2>
+            <ol
+              className="kurs-steps"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-anatomy-h"
+            >
+              {lessonAnatomy.steps.map((s, i) => (
+                <li key={s.title} className="kurs-step-card" data-thread="cross">
+                  <Sketch
+                    name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
+                    className="kurs-card-icon"
+                  />
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 6. program */}
         <section
           id="program"
           className="kurs-section kurs-program"
           aria-labelledby="kurs-program-h"
         >
           <div className="kurs-wrap">
+            <SectionLabel id="program" />
             <h2 id="kurs-program-h" className="kurs-h2">
-              Program: {totals.lessons} lekcji w trzech poziomach
+              Program: {totals.lessons} lekcji w czterech częściach
             </h2>
             <p className="kurs-note">{programNote}</p>
             <div className="kurs-levels" ref={levelsRef} data-thread-column="">
@@ -554,7 +674,7 @@ function KursPage() {
                     </span>
                     <div>
                       <h3>
-                        Poziom {lv.step}: {lv.name}
+                        Część {lv.step}: {lv.name}
                       </h3>
                       <p>{lv.summary}</p>
                     </div>
@@ -611,92 +731,54 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 4. how a lesson works */}
-        <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
+        {/* 7. a plain chat vs Claude set up for you: what the course changes, lesson by lesson */}
+        <section className="kurs-section" aria-labelledby="kurs-compare-h">
           <div className="kurs-wrap">
-            <h2 id="kurs-anatomy-h" className="kurs-h2">
-              {lessonAnatomy.title}
+            <SectionLabel id="compare" />
+            <h2 id="kurs-compare-h" className="kurs-h2">
+              {compare.title}
             </h2>
-            <ol className="kurs-steps">
-              {lessonAnatomy.steps.map((s, i) => (
-                <li key={s.title} className="kurs-step-card" data-thread="cross">
-                  <Sketch
-                    name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
-                    className="kurs-card-icon"
-                  />
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <table className="kurs-compare" data-thread="cross">
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">{compare.topic}</span>
+                  </th>
+                  <th scope="col">{compare.plain}</th>
+                  <th scope="col" className="kurs-compare-set">
+                    {compare.setUp}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.rows.map((r) => (
+                  <tr key={r.topic}>
+                    <th scope="row">{r.topic}</th>
+                    <td data-col={compare.plain}>{r.plain}</td>
+                    <td data-col={compare.setUp} className="kurs-compare-set">
+                      {r.setUp} <span className="kurs-compare-ref">{lessonRef(r)}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="kurs-note kurs-compare-note">{compare.note}</p>
           </div>
         </section>
 
-        {/* 5. who teaches */}
-        <section className="kurs-section" aria-labelledby="kurs-author-h">
-          <div className="kurs-wrap kurs-author">
-            <div>
-              <h2 id="kurs-author-h" className="kurs-h2">
-                {author.title}
-              </h2>
-              <div className="kurs-author-head">
-                <img
-                  className="kurs-author-photo"
-                  data-thread="tap"
-                  src={author.photo}
-                  alt={author.photoAlt}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <p className="kurs-author-name">{author.name}</p>
-              </div>
-              {author.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
-              <Sketch name="robot" className="kurs-card-icon" />
-              <h3 id="kurs-voice-h">{author.voice.title}</h3>
-              <p>{author.voice.text}</p>
-            </aside>
-          </div>
-        </section>
-
-        {/* 6. free start as proof */}
-        <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
-          <div className="kurs-wrap kurs-free-box" data-thread="cross">
-            <Sketch name="book" className="kurs-free-icon" />
-            <div>
-              <h2 id="kurs-free-h" className="kurs-h2">
-                {freeStart.title}
-              </h2>
-              <p>{freeStart.text}</p>
-              <p className="kurs-free-links">
-                {freeStart.links.map((l) =>
-                  l.href.startsWith("/") ? (
-                    <Link key={l.href} to={l.href} className="kurs-link">
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
-                      {l.label}
-                    </a>
-                  ),
-                )}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. who it is for */}
+        {/* 8. objections, answered before the ask */}
         <section className="kurs-section" aria-labelledby="kurs-myths-h">
           <div className="kurs-wrap">
+            <SectionLabel id="myths" />
             <h2 id="kurs-myths-h" className="kurs-h2">
               {myths.title}
             </h2>
-            <ul className="kurs-myths">
+            <ul
+              className="kurs-myths"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-myths-h"
+            >
               {myths.items.map((m) => (
                 <li
                   key={m.myth}
@@ -714,13 +796,19 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 8. subscription */}
+        {/* 9. subscription */}
         <section className="kurs-section" aria-labelledby="kurs-sub-h">
           <div className="kurs-wrap">
+            <SectionLabel id="subscription" />
             <h2 id="kurs-sub-h" className="kurs-h2">
               {subscription.title}
             </h2>
-            <div className="kurs-cards3">
+            <div
+              className="kurs-cards3"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-sub-h"
+            >
               {subscription.items.map((s, i) => (
                 <article key={s.title} className="kurs-card" data-thread="cross">
                   <Sketch
@@ -735,11 +823,12 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 9. FAQ */}
+        {/* 10. FAQ */}
         <section className="kurs-section" aria-labelledby="kurs-faq-h">
           <div className="kurs-wrap kurs-narrow">
+            <SectionLabel id="faq" />
             <h2 id="kurs-faq-h" className="kurs-h2">
-              Pytania
+              {faqTitle}
             </h2>
             <div className="kurs-faq">
               {faq.map((f) => (
@@ -752,9 +841,10 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 10. signup */}
+        {/* 11. signup */}
         <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
           <div className="kurs-wrap kurs-narrow">
+            <SectionLabel id="signup" />
             <h2 id="kurs-signup-h" className="kurs-h2">
               {signup.title}
             </h2>
@@ -764,9 +854,8 @@ function KursPage() {
         </section>
       </div>
 
-      <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
-      <ClaudeDancers origin={portalAt} styles={intro.lensGame.dancers} />
+      <ClaudeDancer origin={portalAt} />
     </main>
   );
 }

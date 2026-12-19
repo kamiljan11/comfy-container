@@ -1,7 +1,9 @@
 // Content of the /kurs landing (paid Claude course, waitlist). Data, not code: copy changes go here.
 // Sources: course plan ~/Dane/kurs-claude/films.json (lessons -> short films), "STRUKTURA EDYCJI 1 v2"
-// (outcomes, myths, levels), "PLAN EDYCJI v1" (editions 2-3), free YouTube course transcript
-// (community, subscription, author facts). The edition plan is still a proposal: the page says so.
+// (outcomes, myths, levels), "PLAN EDYCJI v2 - wg pytań ludzi" (editions 2-3), free YouTube course
+// transcript (community, subscription, author facts). The edition plan is still a proposal: the page
+// says so. FAQ order and the hero lead follow what people ask most in Polish
+// (Obsidian: Kurs Claude - edycja 1/materialy/pytania-ludzi, ranking of 2026-12-19).
 
 export type Lesson = {
   n: number;
@@ -15,8 +17,11 @@ export type Lesson = {
 };
 
 export type Level = {
+  /** The part's number, as lesson 1 counts them on its board (1..4). */
   step: number;
   name: string;
+  /** The name on the stairs drawing, one short line. */
+  short: string;
   summary: string;
   lessons: Lesson[];
 };
@@ -36,17 +41,19 @@ export const polishOnly = {
 };
 
 export const hero = {
+  /** Which edition and version of the course the page describes. */
+  edition: "Edycja 1 · wersja 1.0",
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
-  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować.",
-  facts: ["18 lekcji", "nagrania krok po kroku", "zadanie po każdej lekcji"],
+  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować ani kupować planu na start.",
+  facts: ["18 lekcji", "61 krótkich nagrań", "zadanie po każdej lekcji"],
   status:
-    "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
+    "Kurs jest w przygotowaniu. Nie podaję ceny ani daty, dopóki ich nie znam. Osoby z listy dowiedzą się pierwsze.",
   secondary: "Zobacz program",
 };
 
 export const problem = {
-  title: "Zacząć jest łatwo. Trudniej wiedzieć, co dalej",
+  title: "Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić",
   items: [
     {
       icon: "chat",
@@ -54,22 +61,23 @@ export const problem = {
       text: "Czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Nikt nie pokazuje tego po kolei, więc większość osób zostaje przy pytaniu i odpowiedzi.",
     },
     {
-      icon: "check",
-      title: "Brzmi pewnie, a bywa zmyślone",
-      text: "Model układa najbardziej prawdopodobną odpowiedź, więc potrafi podać zły przepis albo cytat z pełnym przekonaniem. Sprawdzanie źródła to osobna umiejętność.",
+      icon: "question",
+      title: "Darmowy plan czy płatny?",
+      text: "O cenę i plany ludzie pytają najczęściej. Przy każdej lekcji mówię, czy wystarczy darmowy plan, a w lekcji drugiej pokazuję, kiedy płatny plan ma sens.",
     },
     {
       icon: "gauge",
       title: "Limit kończy się w połowie pracy",
-      text: "Długie rozmowy, zły model i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej.",
+      text: "Długie rozmowy, za mocny model do prostej sprawy i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej.",
     },
   ],
 };
 
 export const levels: Level[] = [
   {
-    step: 0,
-    name: "Rozmowa",
+    step: 1,
+    name: "Start i codzienna praca",
+    short: "Start",
     summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
     lessons: [
       {
@@ -82,9 +90,10 @@ export const levels: Level[] = [
       {
         n: 2,
         title: "Konto, ustawienia, prywatność i gdzie działa Claude",
-        outcome: "założyć konto, ustawić prywatność i wpisać opis siebie",
+        outcome: "założyć konto, wybrać plan, ustawić prywatność i wpisać opis siebie",
         films: [
           "Konto i aplikacje",
+          "Ile to kosztuje i który plan",
           "Prywatność: co ustawić i czego nie wklejać",
           "Opis „kim jestem”",
         ],
@@ -130,7 +139,7 @@ export const levels: Level[] = [
       {
         n: 7,
         title: "Małe narzędzia i artefakty",
-        outcome: "zbudować i udostępnić proste narzędzie",
+        outcome: "zbudować proste narzędzie i wiedzieć, kiedy możesz je udostępnić linkiem",
         films: [
           "Twoje pierwsze narzędzie",
           "Quiz i udostępnianie",
@@ -153,15 +162,16 @@ export const levels: Level[] = [
       {
         n: 9,
         title: "Modele, wysiłek i limity",
-        outcome: "dobrać model i oszczędzać limit",
+        outcome: "dobrać model, oszczędzać limit i wiedzieć, gdzie szukać pomocy",
         films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
         myth: "droższy plan to mądrzejszy Claude",
       },
     ],
   },
   {
-    step: 1,
-    name: "Aplikacje",
+    step: 2,
+    name: "Twoje aplikacje",
+    short: "Aplikacje",
     summary:
       "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
     lessons: [
@@ -193,9 +203,11 @@ export const levels: Level[] = [
     ],
   },
   {
-    step: 2,
-    name: "Claude pracuje sam",
-    summary: "Zlecenia, zadania o stałej porze, skille, dostęp do folderów i notatek.",
+    step: 3,
+    name: "Claude robi pracę sam",
+    short: "Claude sam",
+    summary:
+      "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
     lessons: [
       {
         n: 13,
@@ -236,6 +248,15 @@ export const levels: Level[] = [
           "Twoja kolej: porządek w folderze",
         ],
       },
+    ],
+  },
+  {
+    step: 4,
+    name: "Co dalej i jak na tym zarobić",
+    short: "Co dalej",
+    summary:
+      "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
+    lessons: [
       {
         n: 17,
         title: "Co jeszcze potrafi Claude",
@@ -266,25 +287,39 @@ export const later: LaterEdition[] = [
   {
     name: "Edycja 2: szerzej, dalej bez programowania",
     short: "szerzej",
-    lessons: 7,
+    lessons: 9,
     topics: [
-      "rozmowa głosem i telefon",
+      "rozmowa głosem i dyktowanie po polsku",
+      "nauka z Claude'em",
       "grafika i Canva",
       "spotkania",
-      "Excel, Word i PowerPoint",
+      "praca w zespole i Claude wbudowany w Excela, Worda i PowerPointa",
       "przeglądarka",
+      "sprawy z życia: wyjazdy i posty",
+      "Claude Code bez programowania",
+      "pierwsza własna strona",
     ],
   },
   {
     name: "Edycja 3: ścieżka zaawansowana",
     short: "zaawansowane",
     lessons: 9,
-    topics: ["MCP", "Claude Code", "agenci", "API i klucze", "GitHub i Docker", "lokalne modele"],
+    topics: [
+      "MCP",
+      "Claude Code dla zaawansowanych",
+      "agenci",
+      "hooki i uprawnienia",
+      "API i klucze",
+      "GitHub, Docker i hosting",
+      "lokalne modele",
+      "automatyzacje",
+      "studia przypadków",
+    ],
   },
 ];
 
 export const programNote =
-  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy. Dużą część zrobisz na darmowym planie Claude.";
+  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy, a kolejne edycje są na razie propozycją. Dużą część zrobisz na darmowym planie Claude.";
 
 export const lessonAnatomy = {
   title: "Jak wygląda jedna lekcja",
@@ -299,7 +334,7 @@ export const lessonAnatomy = {
     },
     {
       title: "Twoja kolej",
-      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie, potem szkielet, a pod koniec kursu piszesz sam.",
+      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie z pustymi miejscami, potem piszesz własne.",
     },
     {
       title: "Trzy pytania kontrolne",
@@ -308,28 +343,82 @@ export const lessonAnatomy = {
   ],
 };
 
+/**
+ * A plain chat next to Claude set up for you: what the course changes. Only features the course
+ * teaches, each row names its lesson (research: SYNTEZA.md §5, 2026-12-19).
+ */
+export const compare = {
+  title: "Zwykły czat a Claude ustawiony pod ciebie",
+  /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
+  topic: "Sprawa",
+  plain: "Zwykły czat",
+  setUp: "Claude ustawiony pod ciebie",
+  rows: [
+    {
+      topic: "Kim jesteś",
+      plain: "tłumaczysz od nowa w każdej rozmowie",
+      setUp: "opis w ustawieniach działa w każdej rozmowie",
+      lessons: [2],
+    },
+    {
+      topic: "Twoje dokumenty",
+      plain: "wklejasz za każdym razem",
+      setUp: "leżą w projekcie razem z instrukcją",
+      lessons: [8],
+    },
+    {
+      topic: "Twój styl",
+      plain: "tekst brzmi jak od każdego",
+      setUp: "opis stylu w projekcie albo skillu",
+      lessons: [12, 15],
+    },
+    {
+      topic: "Poranny przegląd",
+      plain: "pytasz, kiedy sobie przypomnisz",
+      setUp: "zadanie o stałej porze przygotowuje raport",
+      lessons: [14],
+      paid: true,
+    },
+  ],
+  note: "Wszystko to ustawiasz sam w kursie, krok po kroku. Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie.",
+};
+
+/**
+ * "lekcja 2", "lekcje 12 i 15", "lekcja 14, plan płatny": the lesson tag of a comparison row, made
+ * from lesson numbers so a renumbered program cannot leave the table pointing at the old lessons.
+ */
+export function lessonRef(row: { lessons: readonly number[]; paid?: boolean }): string {
+  const ns = row.lessons;
+  if (ns.length === 0) return "";
+  const head =
+    ns.length === 1
+      ? `lekcja ${ns[0]}`
+      : `lekcje ${ns.slice(0, -1).join(", ")} i ${ns[ns.length - 1]}`;
+  return row.paid ? `${head}, plan płatny` : head;
+}
+
 export const myths = {
-  title: "Ten kurs jest dla ciebie, jeśli myślisz, że",
+  title: "Zanim się zapiszesz",
   items: [
     {
       myth: "trzeba umieć programować",
       truth:
-        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Programowanie z Claude Code jest dopiero w edycji trzeciej.",
+        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Do budowania własnych programów służy Claude Code, osobne narzędzie, w którym Claude pisze kod za ciebie. Uczę go w kolejnych edycjach, najpierw w wersji dla osób, które nie programują.",
     },
     {
       myth: "najpierw trzeba kupić plan",
       truth:
-        "Pierwszą część zrobisz prawie w całości na darmowym planie. Lekcje, które w całości wymagają płatnego planu, są oznaczone w programie.",
+        "Części 1 i 2, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Wcześniej płatny przyda się tylko przy kilku funkcjach, na przykład przy trybie Research. Od części 3 jest potrzebny, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
     },
     {
-      myth: "Claude uczy się z moich rozmów",
+      myth: "to, co wkleję, gdzieś wycieknie",
       truth:
-        "Pamięć to nie uczenie modelu. W lekcji ósmej pokazuję, co Claude zapamiętuje i gdzie to wyłączyć.",
+        "Zależy od tego, co wklejasz i co ustawisz. W lekcji drugiej pokazuję przełącznik prywatności i listę rzeczy, których nie wklejasz do żadnego AI.",
     },
     {
-      myth: "jak zlecę, to nie muszę sprawdzać",
+      myth: "ChatGPT i Claude to jedno i to samo",
       truth:
-        "Zlecenie oszczędza czas, odbiór dalej jest twój. Lekcja trzynasta uczy, jak sprawdzić wynik, zanim go użyjesz.",
+        "Robią podobne rzeczy, a który jest lepszy, zależy od zadania. To, czego uczysz się tutaj o pytaniu i sprawdzaniu odpowiedzi, przyda ci się w obu.",
     },
   ],
 };
@@ -345,7 +434,7 @@ export const author = {
   ],
   voice: {
     title: "Mój głos, sklonowany",
-    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. To przy okazji pokaz tego, co AI potrafi dziś zrobić z głosem i obrazem: posłuchaj i sam oceń, czy słychać różnicę.",
+    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
   },
 };
 
@@ -356,13 +445,13 @@ export const threadBotRewind = "cofam się i zjadam po drodze, mniam";
 export const threadBotSurprise = "hej, gdzie idziesz? tutaj jest przycisk!";
 
 /** What the robot says when the reader turns down again after it ate its way up: it rebuilds. */
-export const threadBotChangedMind = "czyli jednak zmieniłeś zdanie? odbudowuję!";
+export const threadBotChangedMind = "czyli jednak w dół? odbudowuję!";
 
 /** What the robot types as the line crosses out a myth (followed by the myth itself). */
 export const threadBotMyth = "przekreślam:";
 
 /** What the robot types as the line reaches a level of the program (then its number and name). */
-export const threadBotLevel = "poziom";
+export const threadBotLevel = "część";
 
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
@@ -370,10 +459,11 @@ export const threadBotLevel = "poziom";
  */
 export const threadBot: Readonly<Record<string, string>> = {
   "kurs-problem": "łączę trzy miejsca, w których ludzie utykają",
-  "kurs-program-h": "prowadzę przez poziomy 0, 1 i 2",
+  "kurs-program-h": "prowadzę przez cztery części kursu",
   "kurs-anatomy-h": "rozkładam lekcję na cztery kroki",
   "kurs-author-h": "podłączam autora kursu",
   "kurs-free-h": "zaglądam do darmowego filmu",
+  "kurs-compare-h": "stawiam zwykły czat obok ustawionego",
   "kurs-myths-h": "przekreślam mity",
   "kurs-sub-h": "dokładam, co przyjdzie w subskrypcji",
   "kurs-faq-h": "zbieram pytania i odpowiedzi",
@@ -388,7 +478,7 @@ export const stairsBar = {
 };
 
 export const subscription = {
-  title: "Co będzie w subskrypcji",
+  title: "Co planuję w subskrypcji",
   items: [
     { title: "Ten kurs", text: "18 lekcji pierwszej edycji, a potem kolejne edycje." },
     {
@@ -397,7 +487,7 @@ export const subscription = {
     },
     {
       title: "Kursy innych praktyków",
-      text: "Prowadzą je ludzie, którzy na co dzień robią to, czego uczą. Praktyka z pracy, nie teoria z uczelni.",
+      text: "Prowadzą je osoby, które na co dzień robią to, czego uczą. To na razie plan: zakres i cenę podam przy starcie.",
     },
   ],
 };
@@ -407,33 +497,57 @@ export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Płatny kurs przechodzi te same tematy wolniej i z zadaniami na twoich sprawach.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Jeśli chcesz to samo wolniej, z zadaniami na swoich sprawach, kurs jest dla ciebie.",
   links: [
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
     { label: "Mój system pracy z Claude", href: "/claude" },
   ],
 };
 
+export const faqTitle = "Pytania, które wracają najczęściej";
+
 export const faq = [
-  {
-    q: "Kiedy kurs ruszy?",
-    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
-  },
   {
     q: "Ile to będzie kosztować?",
     a: "Cenę podam przy starcie. Plan jest taki, że to jedna subskrypcja: ten kurs, społeczność i kursy innych praktyków.",
   },
   {
+    // Pro price and Cowork on paid plans only: checked 2026-12-19 on claude.com/pricing and
+    // support.claude.com (~/Dane/kurs-claude/pytania-ludzi/weryfikacja-2026-12-19.md). Recheck before launch.
     q: "Czy potrzebuję płatnego Claude?",
-    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku.",
+    a: "Na start nie. Lekcje od 1 do 12 zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, czyli raporcie z wielu stron. Potrzebujesz go przy Coworku, czyli zlecaniu Claude'owi dłuższych zadań. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus VAT. Płacisz za niego firmie Anthropic, która robi Claude'a, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
   },
   {
-    q: "Czy darmowy film nie wystarczy?",
-    a: "Na początek wystarczy. Kurs jest dla tych, którzy chcą przejść każdą rzecz krok po kroku, na swoich przykładach, z zadaniami i powtórkami.",
+    q: "Pro czy Max?",
+    a: "Do kursu wystarcza Pro. Max ma sens dopiero wtedy, gdy na Pro regularnie brakuje ci limitu. W lekcji dziewiątej pokazuję, jak oszczędzać limit, zanim zapłacisz za wyższy plan.",
+  },
+  {
+    q: "Który model Claude wybrać?",
+    a: "To zależy od zadania. W lekcji dziewiątej pokazuję, czym różnią się modele i kiedy mocniejszy model jest wart tego, że szybciej zużywa limit.",
+  },
+  {
+    q: "Co to jest Claude?",
+    a: "Claude to asystent AI od firmy Anthropic, podobny do ChatGPT. Piszesz do niego po polsku, a on odpowiada, czyta pliki i pomaga w pracy. W lekcji pierwszej pokazuję całą mapę tego, co potrafi.",
+  },
+  {
+    q: "Na jakim urządzeniu działa Claude?",
+    a: "W przeglądarce na stronie claude.ai, w aplikacji na komputer i w aplikacji na telefon. Wszędzie logujesz się na to samo konto. Ćwiczenia w kursie robimy na komputerze.",
   },
   {
     q: "Czy wszystko jest po polsku?",
     a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
+  },
+  {
+    q: "Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?",
+    a: "Tak. Claude, ChatGPT i Gemini robią podobne rzeczy, a który jest lepszy, zależy od zadania. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
+  },
+  {
+    q: "Czy darmowy film nie wystarczy?",
+    a: "Na początek wystarczy. Kurs jest dla osób, które chcą przejść każdą rzecz po kolei, na swoich przykładach, z zadaniami i powtórkami. Jeśli już zlecasz Claude zadania o stałej porze i piszesz własne skille, pierwsza edycja niewiele ci doda.",
+  },
+  {
+    q: "Kiedy kurs ruszy?",
+    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
   },
   {
     q: "Co się stanie z moim adresem e-mail?",
@@ -492,6 +606,12 @@ export function programTotals(ls: Level[] = levels) {
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
 }
 
+/** The search and share description of /kurs: its numbers come from the program, not by hand. */
+export function metaDescription(ls: Level[] = levels): string {
+  const t = programTotals(ls);
+  return `Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: ${t.lessons} lekcji, ${t.films} krótkich nagrań i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
+}
+
 /**
  * Hero intro: a short session that "builds" the page, then docks into the hero as a terminal that
  * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
@@ -504,7 +624,7 @@ export const intro = {
   prompt: "zbuduj kurs Claude od zera",
   plan: "Składam kurs: 4 agenty pracują równolegle.",
   agents: [
-    { name: "Program", note: "18 lekcji, 3 poziomy", tools: 6 },
+    { name: "Program", note: "18 lekcji, 4 części", tools: 6 },
     { name: "Nagrania", note: "krok po kroku", tools: 9 },
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
@@ -518,7 +638,7 @@ export const intro = {
     { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
     {
       cmd: "dodaj konkrety",
-      out: "18 lekcji · nagrania krok po kroku · zadanie po każdej lekcji",
+      out: "18 lekcji · 61 krótkich nagrań · zadanie po każdej lekcji",
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
@@ -541,8 +661,6 @@ export const intro = {
     start: "znajdź {total} robaków, złap je i zobacz, co się stanie",
     count: "złapane bugi: {n} z {total}",
     win: "wszystkie bugi złapane. Testy zielone, można wdrażać",
-    /** the prize: Claudes dancing, one style each (ClaudeDancers) */
-    dancers: ["flamenco", "hip-hop", "disco", "balet"],
   },
   agentDone: "gotowe",
   agentWaiting: "czeka",
@@ -550,3 +668,27 @@ export const intro = {
   tokensUnit: "tokenów",
   locale: "pl-PL",
 };
+
+/**
+ * Short labels over the section headings, in page order (point 13, after automation.cetuspro.com):
+ * the page numbers them 01, 02… so a reader sees where they are. Order here = order on the page.
+ */
+export const sectionLabels = {
+  problem: "Problem",
+  author: "Kto prowadzi",
+  free: "Za darmo",
+  anatomy: "Jedna lekcja",
+  program: "Program",
+  compare: "Co się zmienia",
+  myths: "Wątpliwości",
+  subscription: "Subskrypcja",
+  faq: "Pytania",
+  signup: "Zapis",
+} as const;
+
+export type SectionKey = keyof typeof sectionLabels;
+
+/** "01" for the first section, "10" for the tenth. */
+export function sectionNumber(key: SectionKey): string {
+  return String(Object.keys(sectionLabels).indexOf(key) + 1).padStart(2, "0");
+}

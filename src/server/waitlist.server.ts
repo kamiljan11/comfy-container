@@ -108,6 +108,14 @@ export function buildWaitlistNotice(s: Signup, at: string, listed: boolean) {
 }
 
 /**
+ * One question in the confirmation email (kurs-content-sync 2026-12-19): the answers, in the
+ * reader's own words, feed the page and the course. A reply goes straight to Kamil (reply_to).
+ */
+export const CONFIRM_QUESTION = "Z czym najbardziej chcesz, żeby Claude ci pomógł?";
+export const CONFIRM_QUESTION_HINT =
+  "Odpisz na tę wiadomość, wystarczy jedno zdanie. Odpowiedź trafi prosto do mnie.";
+
+/**
  * The one email a signup gets: thanks in Polish plus the confirmation link. Pure. Only the name is
  * user input; it is already restricted by NAME_RX and escaped. Links are fixed, never built from input
  * except the token, whose alphabet is [A-Za-z0-9_.-].
@@ -128,6 +136,9 @@ export function buildConfirmEmail(s: Signup, link: string) {
     "Kurs jest nagrany tylko po polsku.",
     "",
     `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`,
+    "",
+    `Jedno pytanie: ${CONFIRM_QUESTION}`,
+    CONFIRM_QUESTION_HINT,
     "",
     "Jeśli to nie Ty, zignoruj tę wiadomość.",
     "",
@@ -150,6 +161,7 @@ export function buildConfirmEmail(s: Signup, link: string) {
     p(
       `Zanim ruszy, możesz zacząć od darmowej części na YouTube: <a href="${FREE_FILM_URL}">obejrzyj darmowy kurs</a>`,
     ) +
+    p(`<b>Jedno pytanie: ${CONFIRM_QUESTION}</b><br/>${CONFIRM_QUESTION_HINT}`) +
     p("Jeśli to nie Ty, zignoruj tę wiadomość.") +
     p("Kamil Jan<br/>kamiljan.com") +
     `</div>`;

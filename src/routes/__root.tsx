@@ -120,7 +120,7 @@ export const Route = createRootRoute({
         content:
           "Reykjavík-based builder who ships AI in production and trains teams to actually use it. Available as an AI enablement lead, co-founder, advisor, or senior hire.",
       },
-      { property: "og:image", content: "https://kamiljan.com/og-image.png" },
+      { property: "og:image", content: "https://kamiljan.com/og/home.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -133,7 +133,7 @@ export const Route = createRootRoute({
         content:
           "Reykjavík-based builder who ships AI in production and trains teams to actually use it. Available as an AI enablement lead, co-founder, advisor, or senior hire.",
       },
-      { name: "twitter:image", content: "https://kamiljan.com/og-image.png" },
+      { name: "twitter:image", content: "https://kamiljan.com/og/home.png" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

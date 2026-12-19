@@ -53,7 +53,7 @@ why deferred, and the risk of leaving it.
   compared the strict-baseline proposal against the live config yet.
 
 - **Mutation testing skips five `/kurs` components (PR #148, 2026-12-18):** `PageThread`, `HeroXray`,
-  `ThreadBot`, `RobotFigure`, `WaitlistForm` are on `.github/mutation-exclude.txt`. Their logic is in
+  `ThreadBot`, `RobotFigure`, `WaitlistForm` (and `ClaudeDancers`, PR #152) are on `.github/mutation-exclude.txt`. Their logic is in
   tested `src/lib` modules and e2e covers behaviour, but vitest runs in `node` (no DOM), so the
   client-side wiring is not mutation-tested. `WaitlistForm`'s submit/status handling is the riskiest
   of them (the signup path). Return to it when a DOM test environment (jsdom + testing-library) is

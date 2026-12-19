@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { RobotFigure } from "./RobotFigure";
+import { pageOffset } from "../../lib/pageOffset";
 import { BOT_MS_PER_CHAR as MS_PER_CHAR, botOut, typedLength } from "../../lib/threadBot";
+
+/** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
+function layoutBox(el: HTMLElement) {
+  const { left, top } = pageOffset(el);
+  const y = top - window.scrollY;
+  return {
+    top: y,
+    left: left - window.scrollX,
+    width: el.offsetWidth,
+    height: el.offsetHeight,
+    bottom: y + el.offsetHeight,
+  };
+}
 
 /** How long a typed line stays up before the bubble folds away (the robot stays). */
 const LINGER_MS = 3200;
@@ -36,16 +50,20 @@ export function ThreadBot({
     const term = document.getElementById(terminalId);
     if (!term) return;
     let frame = 0;
+    let out = false;
     const check = () => {
       frame = 0;
-      const r = term.getBoundingClientRect();
+      // the terminal's layout box, not getBoundingClientRect: folding away moves and shrinks it with
+      // a transform, and measuring that made it unfold again at the edge, in a loop
+      const r = layoutBox(term);
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
       const tip = parseFloat(thread?.style.getPropertyValue("--tip-y") ?? "");
-      const out = botOut({
+      out = botOut({
         termBottom: r.bottom,
         viewHeight: window.innerHeight,
         rewinding: thread?.hasAttribute("data-rewind") ?? false,
         tipY: Number.isFinite(tip) ? tip : null,
+        wasOut: out,
       });
       // the terminal folds away as the robot comes out of it (kurs.css), and back
       term.toggleAttribute("data-bot-out", out);

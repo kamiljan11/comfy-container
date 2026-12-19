@@ -24,8 +24,8 @@ export function typedLength(text: string, elapsedMs: number, msPerChar: number):
 export const BOT_MS_PER_CHAR = 20;
 
 /**
- * How long a section waits before it shows: the robot first types its line, then the section comes
- * in. No line (or no typing, reduced motion) = at once.
+ * How long the robot takes to type `line` (the queue of its lines waits for that). No line (or no
+ * typing, reduced motion) = 0.
  */
 export function revealDelay(line: string | undefined, msPerChar: number): number {
   if (!line || msPerChar <= 0) return 0;
@@ -33,16 +33,13 @@ export function revealDelay(line: string | undefined, msPerChar: number): number
 }
 
 /**
- * Which sections show now and which one after the robot's line, when the thread reaches `current`:
- * everything above it at once (a fast scroll may skip their lines), `current` itself after the line.
+ * Which sections show when the thread reaches `current`: everything above it and `current` itself,
+ * at once. The robot types its line alongside; a section never waits for it, so the line is never
+ * ahead of what it reaches (Kamil 2026-12-19: on a fast scroll the elements came in after the line).
  */
-export function sectionsToReveal(
-  order: readonly string[],
-  current: string,
-): { now: string[]; after: string | null } {
+export function sectionsToReveal(order: readonly string[], current: string): string[] {
   const i = order.indexOf(current);
-  if (i < 0) return { now: [], after: null };
-  return { now: order.slice(0, i), after: current };
+  return i < 0 ? [] : order.slice(0, i + 1);
 }
 
 /**
@@ -63,6 +60,12 @@ export function aheadOfThread(
 
 /** The terminal's bottom above this share of the screen: the robot comes out of it. */
 export const BOT_OUT_AT = 0.3;
+/**
+ * Once out, the robot goes back into the terminal only when its bottom is below this share of the
+ * screen. The gap to BOT_OUT_AT keeps a reader who stops at the edge from seeing the terminal fold
+ * and unfold in a loop (Kamil 2026-12-19: "either one or the other, never in between").
+ */
+export const BOT_IN_AT = 0.45;
 
 /**
  * Whether the robot is out of the terminal: once the terminal is leaving the top of the screen (above
@@ -77,10 +80,12 @@ export function botOut(s: {
   viewHeight: number;
   rewinding: boolean;
   tipY: number | null;
+  /** whether the robot is out now: it then stays out until the terminal is past BOT_IN_AT */
+  wasOut?: boolean;
 }): boolean {
   // out as the terminal leaves the top of the screen (still in sight, so its turn into the robot is
   // seen); back in once it is well on screen again
-  if (s.termBottom < s.viewHeight * BOT_OUT_AT) return true;
+  if (s.termBottom < s.viewHeight * (s.wasOut ? BOT_IN_AT : BOT_OUT_AT)) return true;
   if (s.termBottom <= s.viewHeight) return false;
   return s.rewinding && s.tipY !== null && s.tipY > s.termBottom + 24;
 }

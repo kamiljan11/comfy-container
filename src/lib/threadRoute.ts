@@ -237,3 +237,12 @@ export function routeThread(layout: ThreadLayout): Route {
   r.finish();
   return { points: r.points, arrivals: r.arrivals };
 }
+
+/**
+ * Whether an element is on the page across: a card in a row the reader swipes (a phone) sits to
+ * the right of the screen until swiped in, and the thread must not run off the page to reach it.
+ */
+export function onPage(box: { left: number; width: number }, pageWidth: number): boolean {
+  const middle = box.left + box.width / 2;
+  return middle > 0 && middle < pageWidth;
+}

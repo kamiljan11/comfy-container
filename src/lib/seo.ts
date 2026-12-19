@@ -12,12 +12,18 @@ export type PageMetaInput = {
   url: string;
   /** og:locale; the root default is en_US, Polish pages pass pl_PL */
   locale?: "en_US" | "pl_PL";
+  /**
+   * The share picture, a 1200x630 screenshot of this page (public/og/, made by
+   * scripts/share-images.mjs from the live page). Without it the root's
+   * site-wide picture is used.
+   */
+  image?: string;
 };
 
 export type MetaTag =
   { title: string } | { name: string; content: string } | { property: string; content: string };
 
-export function pageMeta({ title, description, url, locale }: PageMetaInput): MetaTag[] {
+export function pageMeta({ title, description, url, locale, image }: PageMetaInput): MetaTag[] {
   const tags: MetaTag[] = [
     { title },
     { name: "description", content: description },
@@ -28,5 +34,15 @@ export function pageMeta({ title, description, url, locale }: PageMetaInput): Me
     { name: "twitter:description", content: description },
   ];
   if (locale) tags.push({ property: "og:locale", content: locale });
+  if (image) {
+    tags.push(
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: `Screenshot: ${title}` },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: `Screenshot: ${title}` },
+    );
+  }
   return tags;
 }

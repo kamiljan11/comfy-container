@@ -35,6 +35,7 @@ const PAGES = [
   "/blog/7-zachowan-ai-ktore-cie-zawodza",
   "/blog/ile-naprawde-kosztuje-ai-w-firmie",
   "/blog/deepfake-jak-sie-chronic",
+  "/blog/claude-od-zera-darmowy-kurs",
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,
@@ -69,5 +70,32 @@ test("every page has its own og:title, matching its <title>, and its own og:url"
     expect(meta(html, "og:url"), path).toBe(`https://kamiljan.com${path}`);
     expect(seen.get(ogTitle ?? ""), `${path} shares og:title with`).toBeUndefined();
     seen.set(ogTitle ?? "", path);
+  }
+});
+
+test("pages shared on LinkedIn show a screenshot of themselves, served as a 1200x630 png", async ({
+  request,
+}) => {
+  // public/og/ comes from scripts/share-images.mjs; the rest of the site shares the homepage's
+  const own: Record<string, string> = {
+    "/": "home",
+    "/kurs": "kurs",
+    "/claude": "claude",
+    "/case-studies": "case-studies",
+    "/blog": "home",
+  };
+  for (const [path, name] of Object.entries(own)) {
+    const html = await (await request.get(path)).text();
+    const url = `https://kamiljan.com/og/${name}.png`;
+    // one picture, not the root's plus the page's: crawlers often read the first
+    expect(html.match(/property="og:image"/g)?.length, path).toBe(1);
+    expect(meta(html, "og:image"), path).toBe(url);
+    expect(meta(html, "twitter:image"), path).toBe(url);
+    const img = await request.get(`/og/${name}.png`);
+    expect(img.status(), name).toBe(200);
+    expect(img.headers()["content-type"], name).toBe("image/png");
+    // PNG header: width and height are big-endian at bytes 16 and 20
+    const png = await img.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)], name).toEqual([1200, 630]);
   }
 });
