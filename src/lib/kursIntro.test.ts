@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { intro } from "../content/kurs/pl";
 import {
+  heroLinesFor,
   HERO,
   TIMING,
   builtParts,
@@ -164,5 +165,19 @@ describe("builtParts", () => {
   it("builds every part of the real hero, the stairs last", () => {
     const parts = builtParts(intro.heroLines, intro.heroLines.length);
     expect(parts).toEqual(["title", "facts", "actions", "stairs"]);
+  });
+});
+
+describe("heroLinesFor", () => {
+  const lines = [
+    { cmd: "a", out: "1", builds: "title" },
+    { cmd: "b", out: "2" },
+    { cmd: "c", out: "3", builds: "stairs" },
+  ];
+  it("a phone drops the line that draws the stairs, and only that one", () => {
+    expect(heroLinesFor(lines, true).map((l) => l.cmd)).toEqual(["a", "b"]);
+  });
+  it("a larger screen keeps every line", () => {
+    expect(heroLinesFor(lines, false)).toBe(lines);
   });
 });

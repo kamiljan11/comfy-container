@@ -5,7 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
-- `/kurs` on a phone (up to 720 px): the hero leaves out the stairs drawing and the terminal line that asks for it ("narysuj drogę od zera"); on a phone it sat a long scroll below the hero and was never seen being drawn. The page thread skips a hidden drawing.
+- `/kurs` on a phone (up to 720 px): the hero leaves out the stairs drawing, and the terminal does not type the line that asks for it ("narysuj drogę od zera"): on a phone the drawing sat a long scroll below the hero and was never seen being drawn. The build ends with the last line the phone shows; the page thread skips a hidden drawing.
 
 - Leads are now kept, not only emailed: every lead from the chat and the consultation form is also saved as a Resend contact (`lead_zrodlo` = czat/formularz, `lead_strona`, `lead_imie`, `lead_data`), so the waitlist and the leads are one list to filter and export (ADR 0012). A new lead contact is created unsubscribed, because writing to Kamil is not consent to a newsletter; an existing contact keeps its subscription, and the name goes to `lead_imie`, never `first_name`. The email to Kamil still decides the visitor's result; a failed list write is logged. One module now owns Resend contact writes (`src/server/resendContacts.server.ts`), shared with the course waitlist. Privacy policy (PL/EN) updated.
 

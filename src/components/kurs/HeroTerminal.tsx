@@ -58,7 +58,7 @@ export function HeroTerminal({
       </div>
       <div className="kurs-term-body" aria-live="off">
         {frame.lines.map((l, i) => (
-          <div key={lines[i].cmd} data-builds={lines[i].builds}>
+          <div key={lines[i].cmd}>
             <p className="kurs-term-cmd">
               <span className="kurs-intro-gt">&gt;</span> {l.cmd}
               {frame.typing && i === frame.lines.length - 1 && (
