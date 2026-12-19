@@ -1,0 +1,1182 @@
+// /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
+// CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
+import { test, expect, type Page } from "@playwright/test";
+import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
+
+// React attaches the skip keys, clicks and form state only after hydration; the server HTML is
+// already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
+const hydrated = (page: Page) =>
+  expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
+
+// scrollY unchanged over a few frames: smooth scrolling (scroll-behavior or a focus jump) is over
+const scrollSettled = (page: Page) =>
+  page.waitForFunction(
+    () =>
+      new Promise<boolean>((done) => {
+        const y = window.scrollY;
+        setTimeout(() => done(window.scrollY === y), 150);
+      }),
+  );
+
+test("/kurs shows the promise, the whole program and the signup form, in Polish", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("h1.kurs-h1")).toContainText("Claude od zera");
+  await expect(page.locator(".kurs-lesson")).toHaveCount(18);
+  await expect(page.locator(".kurs-lang-note")).toHaveCount(0);
+  await expect(page.locator("#zapis form")).toBeVisible();
+  // the hero CTA leads to the form
+  await page.locator("#kurs-hero-cta").click();
+  await expect(page).toHaveURL(/#zapis$/);
+});
+
+test("/kurs in the English site says the course is in Polish only", async ({ page }) => {
+  await page.goto("/kurs?lang=en");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".kurs-lang-note")).toContainText("Polish only");
+});
+
+test("the signup form needs a goal, then reports a server problem with the contact address", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.waitForLoadState("networkidle");
+  const form = page.locator("#zapis form");
+  await form.locator('input[name="email"]').fill("test@example.pl");
+  await form.locator('button[type="submit"]').click();
+  // goal is required: the browser blocks the submit, nothing is shown yet
+  await expect(form.locator('[role="alert"]')).toHaveCount(0);
+  // the blocked submit smooth-scrolls to the missing field; a click aimed mid-scroll lands beside it
+  await scrollSettled(page);
+  await form.locator('input[name="goal"][value="firma"]').check({ force: true });
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('[role="alert"]')).toContainText("hello@kamiljan.com");
+});
+
+test("/kurs/potwierdz is not indexed and needs a link from the email", async ({ page }) => {
+  await page.goto("/kurs/potwierdz");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
+  await expect(page.locator('[role="alert"]')).toContainText("Ten link nie działa");
+  await expect(page.getByRole("button", { name: "Potwierdzam zapis" })).toHaveCount(0);
+});
+
+test("/kurs/potwierdz confirms only on a click", async ({ page }) => {
+  await page.goto("/kurs/potwierdz?t=abc.def");
+  await page.waitForLoadState("networkidle");
+  const button = page.getByRole("button", { name: "Potwierdzam zapis" });
+  await expect(button).toBeVisible();
+  await expect(page.locator('[role="alert"]')).toHaveCount(0);
+  await button.click();
+  await expect(page.locator('[role="alert"]')).toBeVisible();
+});
+
+test("/kurs is light but keeps the dark header, also after a client-side move", async ({
+  page,
+}) => {
+  const dark = "rgba(6, 16, 26, 0.82)";
+  const navBg = () => page.locator(".nav").evaluate((n) => getComputedStyle(n).backgroundColor);
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-page")).toBeVisible();
+  expect(await navBg()).toBe(dark);
+  expect(
+    await page.evaluate(() => getComputedStyle(document.querySelector(".kurs-page")!).color),
+  ).toBe("rgb(16, 34, 43)");
+
+  await page.goto("/?lang=pl");
+  await page.locator('footer a[href="/kurs"]').click();
+  await expect(page).toHaveURL(/\/kurs/);
+  await expect(page.locator(".kurs-page")).toBeVisible();
+  expect(await navBg()).toBe(dark);
+});
+
+test("the hero intro builds the course, docks into the hero terminal and then draws the stairs", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  const intro = page.locator(".kurs-intro");
+  await expect(intro).toContainText("zbuduj kurs Claude od zera");
+  await expect(intro).toContainText("4 agenty skończyły");
+  await expect(intro).toHaveCount(0, { timeout: 8000 });
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built");
+  const term = page.locator("#kurs-term");
+  await expect(term).toContainText("narysuj drogę od zera", { timeout: 8000 });
+  await expect(term).toContainText("Claude pracuje sam");
+  await expect(main).toHaveAttribute("data-stairs", "");
+  await expect(page.locator(".kurs-step").last()).toHaveCSS("opacity", "1", { timeout: 6000 });
+});
+
+test("Esc skips the intro and shows the whole hero at once", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "still");
+  await expect(main).toHaveAttribute("data-stairs", "");
+  await expect(page.locator("#kurs-term")).toContainText("napisz nagłówek");
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1");
+});
+
+test("with reduced motion, or from a link to a section, there is no intro", async ({ browser }) => {
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await reduced.newPage();
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await reduced.close();
+
+  const plain = await browser.newContext();
+  const linked = await plain.newPage();
+  await linked.goto("/kurs?lang=pl#zapis");
+  await expect(linked.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
+  await expect(linked.locator(".kurs-intro")).toHaveCount(0);
+  await plain.close();
+});
+
+test("the page building after the intro can be skipped too", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await page.keyboard.press("Space");
+  await expect(main).toHaveAttribute("data-stage", "still");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("when the JavaScript never runs, the intro gives way to the page by itself", async ({
+  page,
+}) => {
+  await page.route(/\.(js|mjs)(\?|$)/, (route) => route.abort());
+  await page.goto("/kurs?lang=pl");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1", { timeout: 10_000 });
+  await expect(page.locator(".kurs-intro")).toBeHidden();
+  // the stairs stand drawn, not paused at their first frame
+  await expect(page.locator(".kurs-step").first()).toHaveCSS("opacity", "1");
+});
+
+test("a click skips the page building too", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await page.mouse.click(5, 400);
+  await expect(main).toHaveAttribute("data-stage", "still");
+});
+
+test("on a phone the intro fades in place and the page is built", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  await expect(page.locator(".kurs-intro")).toHaveCount(0);
+  await expect(page.locator("h1.kurs-h1")).toBeInViewport();
+  await ctx.close();
+});
+
+test("the program path follows the reader: marker moves and levels light up", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  const levels = page.locator(".kurs-levels");
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.3);
+  await expect(page.locator(".kurs-level").first()).toHaveAttribute("data-reached", "");
+  await expect(page.locator(".kurs-level").last()).not.toHaveAttribute("data-reached", "");
+  await page.locator(".kurs-level").last().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 1500);
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(page.locator(".kurs-level").last()).toHaveAttribute("data-reached", "");
+});
+
+test("an open lesson lists its films numbered like the course", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#program");
+  await hydrated(page);
+  await page.locator(".kurs-lesson summary").first().click();
+  const films = page.locator(".kurs-lesson").first().locator(".kurs-films li");
+  await expect(films).toHaveCount(3);
+  await expect(films.first().locator(".kurs-film-n")).toHaveText("1.1");
+});
+
+test("opening a lesson moves the path marker without a scroll", async ({ page }) => {
+  // no #hash: the router's own jump to #program could land after ours
+  await page.goto("/kurs?lang=pl");
+  await page.waitForLoadState("networkidle");
+  const levels = page.locator(".kurs-levels");
+  // the program section slides in (page thread); measure it where it lands
+  await levels.scrollIntoViewIfNeeded();
+  await expect(page.locator("#program > .kurs-wrap")).toHaveCSS("transform", "none");
+  const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  const height = () => levels.evaluate((el) => el.getBoundingClientRect().height);
+  const h0 = await height();
+  // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1.
+  // Scrolled again until it holds: a late layout shift above (the hero drawing finishing) can move
+  // the page under the first scroll, which left --p at 0 in full CI runs (PR #166, #168).
+  await expect(async () => {
+    await levels.evaluate((el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top - window.innerHeight * 0.6 + 200);
+    });
+    expect(await p()).toBeCloseTo(200 / h0, 2);
+  }).toPass({ timeout: 10_000 });
+  // the first lesson sits below the reading line: opening it only adds height, so --p drops
+  await page.locator(".kurs-lesson summary").first().click();
+  await expect.poll(height).toBeGreaterThan(h0);
+  const h1 = await height();
+  await expect.poll(p).toBeCloseTo(200 / h1, 2);
+});
+
+test("the author section shows Kamil's photo", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  const photo = page.locator("img.kurs-author-photo");
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toBeVisible();
+  // decorative: the name stands next to it, so screen readers skip the image
+  await expect(photo).toHaveAttribute("alt", "");
+  // the file really loads (a broken path renders a 0-width image)
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
+test("the terminal builds the hero part by part as its lines print", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  const main = page.locator("main.kurs-page");
+  await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
+  // before any line has printed, the headline and the sign-up are not there yet
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "0");
+  await expect(main).toHaveAttribute("data-built", /title/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", /facts/, { timeout: 5000 });
+  await expect(main).toHaveAttribute("data-built", "title facts actions stairs", {
+    timeout: 8000,
+  });
+  await expect(page.locator(".kurs-hero-actions")).toHaveCSS("opacity", "1");
+  await expect(main).toHaveAttribute("data-stairs", "");
+});
+
+test("the intro flies in again on every reload", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-kurs-intro", "skip");
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "intro");
+});
+
+test("a client-side move to /kurs plays the intro even after a #hash entry skipped it", async ({
+  page,
+}) => {
+  // #hash entry: the head script marks <html> skip, and the intro is not counted as seen
+  await page.goto("/kurs?lang=pl#zapis");
+  await expect(page.locator("html")).toHaveAttribute("data-kurs-intro", "skip");
+  await page.locator("a.nav-sig-wrap").click();
+  await expect(page).not.toHaveURL(/kurs/);
+  await page.locator('a[href="/kurs"]:visible').first().click();
+  await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", /intro|built/);
+  await expect(page.locator(".kurs-intro")).toBeVisible();
+});
+
+test("one thread runs down the page: sections show up and elements light up as it reaches them", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const thread = page.locator(".kurs-thread");
+  const sections = thread.locator(":scope > .kurs-section");
+  const p = () => thread.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+  await expect.poll(p).toBeLessThan(0.2);
+  await expect(sections.last()).not.toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "0");
+  await expect(page.locator('[data-thread="end"]')).not.toHaveAttribute("data-lit", "");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect.poll(p).toBeGreaterThan(0.9);
+  await expect(sections.last()).toHaveAttribute("data-reached", "");
+  await expect(sections.last().locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+  // the current has run through every element on its way down, the signup button last
+  await expect(page.locator("[data-thread]:not([data-lit])")).toHaveCount(0);
+  // a lit level circle takes the accent, whatever the program's own "reached" state says
+  const step = page.locator(".kurs-level-step").first();
+  const accent = await step.evaluate((el) => getComputedStyle(el).borderColor);
+  await expect(step).toHaveCSS("background-color", accent);
+});
+
+for (const width of [1440, 375]) {
+  test(`at ${width}px the thread goes through the elements, not beside them`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
+    const missed = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+      const origin = svg.getBoundingClientRect();
+      const total = path.getTotalLength();
+      const samples: DOMPoint[] = [];
+      for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
+      // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
+      // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+      // a card waiting off screen in a swiped row (a phone, #55) is not on the thread until swiped in
+      const onPage = (r: DOMRect) => r.left + r.width / 2 > 0 && r.left + r.width / 2 < innerWidth;
+      return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          if (!onPage(r)) return false;
+          const x = r.left + r.width / 2 - origin.left;
+          const y = r.top + r.height / 2 - origin.top;
+          return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
+        })
+        .map((el) => el.className);
+    });
+    expect(missed).toEqual([]);
+    // the line runs behind the page's content: each section's content is one layer above it
+    const layers = await page.evaluate(() => [
+      getComputedStyle(document.querySelector(".kurs-thread-svg")!).zIndex,
+      getComputedStyle(document.querySelector(".kurs-thread > .kurs-section > .kurs-wrap")!).zIndex,
+    ]);
+    expect(Number(layers[1])).toBeGreaterThan(Number(layers[0]));
+    // it comes out of the hero terminal: its first point is inside the terminal, at the prompt line
+    const start = await page.evaluate(() => {
+      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+      const first = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!.getPointAtLength(0);
+      const o = svg.getBoundingClientRect();
+      const term = document.querySelector(".kurs-term")!.getBoundingClientRect();
+      const x = first.x + o.left;
+      const y = first.y + o.top;
+      return x > term.left && x < term.right && y > term.top && y < term.bottom;
+    });
+    expect(start).toBe(true);
+    // the line never widens the page, and once drawn it replaces the program's own path
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await expect(page.locator(".kurs-thread")).toHaveAttribute("data-drawn", "");
+    await expect(page.locator(".kurs-path-dot")).toBeHidden();
+  });
+}
+
+test("with reduced motion the whole thread and every section show at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const sections = page.locator(".kurs-thread > .kurs-section");
+  const n = await sections.count();
+  expect(n).toBeGreaterThan(5);
+  for (let i = 0; i < n; i++) await expect(sections.nth(i)).toHaveAttribute("data-reached", "");
+});
+
+test("off the hero, the terminal turns into a robot that types what the thread draws", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const bot = page.locator(".kurs-bot");
+  // the terminal is on screen: no robot
+  await expect(bot).not.toHaveAttribute("data-shown", "");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-program-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  await expect(bot).toHaveAttribute("data-shown", "");
+  await expect(bot.locator(".kurs-bot-say")).toContainText("prowadzę przez cztery części kursu");
+  // back to the hero: the robot rides the line back up and jumps into the terminal once the line's
+  // tip gets there; then the terminal has it again
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bot).not.toHaveAttribute("data-shown", "", { timeout: 10000 });
+});
+
+test("the robot's mouth moves while it types and rests after", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
+  });
+  const bot = page.locator(".kurs-bot");
+  const mouth = bot.locator(".kurs-bot-mouth");
+  await expect(bot).toHaveAttribute("data-typing", "");
+  await expect(mouth).not.toHaveCSS("animation-name", "none");
+  await expect(bot).not.toHaveAttribute("data-typing", "");
+  await expect(mouth).toHaveCSS("animation-name", "none");
+});
+
+test("the stairs are drawn live as the answer to the terminal's last command", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const stairs = page.locator(".kurs-stairs");
+  await expect(stairs.locator(".kurs-stairs-bar")).toContainText("narysuj drogę od zera");
+  // before the terminal gets there nothing is drawn; then a pencil draws it; then it is done
+  await expect(stairs).toHaveAttribute("data-draw-state", "drawing", { timeout: 15_000 });
+  await expect(stairs.locator(".kurs-stairs-pencil")).toHaveAttribute("data-on", "");
+  await expect(stairs).toHaveAttribute("data-draw-state", "done", { timeout: 20_000 });
+  await expect(stairs.locator(".kurs-stairs-status")).toHaveText("gotowe");
+  // finished: no mark keeps a hiding style
+  expect(
+    await stairs.evaluate(
+      (el) =>
+        [...el.querySelectorAll<SVGElement>("[data-draw]")].filter((m) => m.style.opacity === "0")
+          .length,
+    ),
+  ).toBe(0);
+});
+
+test("skipping the build shows the stairs drawn at once", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-stairs")).toHaveAttribute("data-draw-state", "done");
+});
+
+test("the lens over the top of the page shows the commands that built it", async ({ page }) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  // the lens listens only once React has hydrated; the SSR markup is there earlier
+  await hydrated(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const copy = page.locator(".kurs-hero");
+  await expect(page.locator(".kurs-xray-hint")).toBeVisible();
+
+  const h1 = await page.locator("h1.kurs-h1").boundingBox();
+  if (!h1) throw new Error("no headline box");
+  await page.mouse.move(h1.x + 60, h1.y + 30);
+  await page.mouse.move(h1.x + 80, h1.y + 40);
+  await expect(copy).toHaveAttribute("data-xray", "");
+  await expect(page.locator(".kurs-xray-ring")).toHaveCSS("opacity", "1");
+  // each element is tagged under the lens with the command that built it
+  await expect(page.locator('.kurs-xr-bp [data-xr-label*="> napisz nagłówek"]')).toHaveCount(1);
+  // the whole top works, the terminal side too
+  const term = await page.locator(".kurs-hero > .kurs-hero-grid .kurs-hero-side").boundingBox();
+  if (!term) throw new Error("no hero side box");
+  await page.mouse.move(term.x + term.width / 2, term.y + 40);
+  await expect(copy).toHaveAttribute("data-xray", "");
+  // and only the top: below the hero the lens is gone
+  await page.mouse.move(term.x + 20, term.y + 40);
+  await page.evaluate(() => window.scrollBy(0, 1400));
+  await page.mouse.move(400, 500);
+  await page.mouse.move(420, 520);
+  await expect(copy).not.toHaveAttribute("data-xray", "");
+  expect(await page.locator("[data-xray]").count()).toBe(0);
+});
+
+test("under the lens five crawling bugs hide: catch them all, and Claudes dance", async ({
+  page,
+}) => {
+  // no #zapis here: the browser would scroll to the form while the test measures
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // the page puts itself at the top in its first frames (a load starts at the top): let it
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  // the invitation is a secret of the lens: x-ray the badge and it is there, in its place
+  const hint = page.locator(".kurs-hero > .kurs-hero-grid .kurs-xray-hint");
+  await expect(hint).toBeVisible();
+  // the badge sits low in the hero: bring it on screen first
+  await hint.evaluate((el) =>
+    window.scrollTo({
+      top: el.getBoundingClientRect().top + window.scrollY - 300,
+      behavior: "instant",
+    }),
+  );
+  await scrollSettled(page);
+  const hb = await hint.boundingBox();
+  const secret = page.locator(".kurs-xr-bp .kurs-xray-secret");
+  // the lens listens once its effect is up after hydration: move until it opens
+  await expect(async () => {
+    await page.mouse.move(hb!.x + 20, hb!.y + 10);
+    await page.mouse.move(hb!.x + 40, hb!.y + 15);
+    await expect(secret).toContainText("znajdź 5 robaków, złap je i zobacz, co się stanie", {
+      timeout: 500,
+    });
+  }).toPass({ timeout: 6000 });
+  const sb = await secret.boundingBox();
+  expect(Math.abs(sb!.y - hb!.y)).toBeLessThan(hb!.height);
+  // back to the top, where the bugs crawl
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  // the real badge (the blueprint copy under the lens repeats it, hidden)
+  const score = page.locator(".kurs-hero > .kurs-hero-grid .kurs-xray-score");
+  await expect(score).toHaveText("");
+  const bugs = page.locator(".kurs-xray-bug");
+  await expect(bugs).toHaveCount(5);
+  // they move: a bug is not where it was a second ago
+  const first = await bugs.first().boundingBox();
+  await page.waitForTimeout(1200);
+  const later = await bugs.first().boundingBox();
+  expect(Math.hypot(later!.x - first!.x, later!.y - first!.y)).toBeGreaterThan(3);
+  for (let i = 0; i < 5; i++) {
+    // aim at where it is now
+    await expect(async () => {
+      const b = await bugs.nth(i).boundingBox();
+      if (!b) throw new Error("no bug box");
+      const at = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+      await page.mouse.move(at.x - 8, at.y - 8);
+      await page.mouse.move(at.x, at.y);
+      await page.mouse.click(at.x, at.y);
+      await expect(bugs.nth(i)).toHaveAttribute("data-caught", "", { timeout: 300 });
+    }).toPass({ timeout: 8000 });
+  }
+  await expect(score).toHaveAttribute("data-won", "");
+  await expect(score).toContainText("wszystkie bugi złapane");
+  // the prize: one Claude in a top hat, sunglasses and a bow tie, dancing (Kamil 2026-12-19)
+  const dancer = page.locator(".kurs-dancer-crab");
+  await expect(dancer).toHaveCount(1);
+  await expect(page.locator(".kurs-claude")).toHaveCount(1);
+  await expect(dancer.locator(".kurs-crab-hat rect")).not.toHaveCount(0);
+  await expect(dancer.locator(".kurs-crab-glasses")).not.toHaveCount(0);
+  await expect(dancer.locator(".kurs-crab-tie")).not.toHaveCount(0);
+  await expect(dancer).toHaveText("");
+  // out of the portal, then the portal closes: the lens does not open again
+  await expect(dancer).toHaveAttribute("data-mode", "portal");
+  // it pops out firing a party popper from each claw: confetti flies up and out of both claws
+  const pieces = dancer.locator(".kurs-fanfare i");
+  await expect(pieces).toHaveCount(24);
+  await expect(pieces.first()).toHaveCSS("animation-name", "kurs-fanfare");
+  await expect(dancer).toHaveAttribute("data-mode", "home", { timeout: 4000 });
+  // the confetti is gone once it is home: it does not follow it to its spot
+  await expect(pieces).toHaveCount(0);
+  await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray", "");
+  // the real title, not its copy under the closing lens
+  const h1 = await page.locator("h1.kurs-h1:not(.kurs-xr-bp *)").boundingBox();
+  await page.mouse.move(h1!.x + 40, h1!.y + 30);
+  await page.mouse.move(h1!.x + 60, h1!.y + 40);
+  await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray", "");
+  // it dances in one spot of the hero and stays there: it lives in the hero, it does not follow
+  await expect(page.locator(".kurs-hero .kurs-dancer-crab")).toHaveCount(1);
+  const hero = await page.locator(".kurs-hero").boundingBox();
+  await page.waitForTimeout(1000);
+  const spot = await dancer.locator(".kurs-claude").boundingBox();
+  expect(spot!.y + spot!.height).toBeLessThanOrEqual(hero!.y + hero!.height + 1);
+  expect(spot!.y).toBeGreaterThanOrEqual(hero!.y);
+  // the dance is transform-only on the compositor: nothing animates its layout
+  const anim = await dancer
+    .locator(".kurs-claude-body")
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe("kurs-crab-routine");
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await page.waitForTimeout(500);
+  await expect(dancer).toHaveAttribute("data-mode", "home");
+  await expect(page.locator(".kurs-hero .kurs-dancer-crab")).toHaveCount(1);
+});
+
+test("the lens is a blueprint: every element in its own place, tagged; the terminal as bytes", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl#zapis");
+  await hydrated(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  // the copy exists only while the lens is out
+  await expect(page.locator(".kurs-xr-bp > *")).toHaveCount(0);
+  const h = await page.locator("h1.kurs-h1").boundingBox();
+  await page.mouse.move(h!.x + 30, h!.y + 20);
+  await page.mouse.move(h!.x + 50, h!.y + 30);
+  await expect(page.locator(".kurs-xr-bp [data-xr-label]")).toHaveCount(9);
+  // one per element, each laid exactly over the real one (element by element)
+  const pairs = await page.evaluate(() => {
+    const sel = [
+      ".kurs-edition",
+      "h1",
+      ".kurs-lead",
+      ".kurs-facts",
+      ".kurs-hero-actions .kurs-btn",
+      ".kurs-link",
+      ".kurs-status",
+      ".kurs-term",
+      ".kurs-stairs",
+    ];
+    const grid = document.querySelector(".kurs-hero > .kurs-hero-grid")!;
+    const bp = document.querySelector(".kurs-xr-bp")!;
+    return sel.map((s) => {
+      const real = grid.querySelector(s)!.getBoundingClientRect();
+      const copy = bp.querySelectorAll<HTMLElement>("[data-xr-label]")[sel.indexOf(s)];
+      const c = copy.getBoundingClientRect();
+      return {
+        s,
+        label: copy.dataset.xrLabel ?? "",
+        dx: Math.abs(c.left - real.left),
+        dy: Math.abs(c.top - real.top),
+        dw: Math.abs(c.width - real.width),
+      };
+    });
+  });
+  for (const p of pairs) {
+    expect(p.label, p.s).toMatch(/px · \d+×\d+/);
+    expect(p.dx, p.s).toBeLessThan(3);
+    expect(p.dy, p.s).toBeLessThan(3);
+    expect(p.dw, p.s).toBeLessThan(3);
+  }
+  // a picture, not a second page: one h1, no links in the copy
+  await expect(page.locator("h1:not(.kurs-xr-bp *)")).toHaveCount(1);
+  await expect(page.locator(".kurs-xr-bp a, .kurs-xr-bp button")).toHaveCount(0);
+  // the terminal under the lens: its own bytes, xxd style
+  await expect(page.locator(".kurs-xr-hex")).toContainText("0000: ");
+});
+
+test("fast scrolling down and up keeps the thread, the robot and the sections in step", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.mouse.move(640, 400);
+  // flick down hard, then up hard, then down again, with no pauses
+  for (let i = 0; i < 25; i++) await page.mouse.wheel(0, 900);
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, -900);
+  for (let i = 0; i < 30; i++) await page.mouse.wheel(0, 1200);
+  // it settles: at the bottom the button is lit, nothing stays eaten, the robot is not stuck eating
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "", {
+    timeout: 15000,
+  });
+  await expect(page.locator(".kurs-thread")).not.toHaveAttribute("data-rewind", "");
+  await expect(page.locator("[data-eaten]")).toHaveCount(0);
+  await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-mood", "eater", {
+    timeout: 6000,
+  });
+  // every section the reader passed is shown, none stuck invisible
+  await expect
+    .poll(
+      () =>
+        page.evaluate(
+          () =>
+            [...document.querySelectorAll(".kurs-thread > .kurs-section > .kurs-wrap")].filter(
+              (w) => getComputedStyle(w).opacity !== "1",
+            ).length,
+        ),
+      { timeout: 8000 },
+    )
+    .toBe(0);
+});
+
+test("the line goes through the stairs drawing and through every question", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // through the stairs: the path has a point inside the drawing's box
+  const inStairs = await page.evaluate(() => {
+    const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+    const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+    const o = svg.getBoundingClientRect();
+    const st = document.querySelector(".kurs-stairs")!.getBoundingClientRect();
+    for (let l = 0; l < 3000; l += 10) {
+      const p = path.getPointAtLength(l);
+      const x = p.x + o.left;
+      const y = p.y + o.top;
+      if (x > st.left && x < st.right && y > st.top + 20 && y < st.bottom - 20) return true;
+    }
+    return false;
+  });
+  expect(inStairs).toBe(true);
+  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(faq.length);
+});
+
+test("a section shows when the line reaches it; the robot types alongside, it does not hold it back", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // what the robot had typed at the moment the section showed
+  await page.evaluate(() => {
+    const w = window as unknown as { typedAtShow: string | null };
+    w.typedAtShow = null;
+    const section = document.querySelector('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]')!;
+    const say = document.querySelector(".kurs-bot-say")!;
+    new MutationObserver(() => {
+      if (w.typedAtShow === null && section.hasAttribute("data-said")) {
+        w.typedAtShow = say.textContent ?? "";
+      }
+    }).observe(section, { attributes: true, attributeFilter: ["data-said"] });
+  });
+  // read down at a reading pace (a jump would be a flick, which shows everything at once)
+  const target = await page.evaluate(() => {
+    const h = document.getElementById("kurs-anatomy-h")!;
+    return h.getBoundingClientRect().top + window.scrollY - 150;
+  });
+  for (let y = 0; y < target; y += 100) {
+    await page.evaluate((y) => window.scrollTo(0, y), Math.min(y + 100, target));
+    await page.waitForTimeout(110);
+  }
+  const section = page.locator('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]');
+  await expect(section).toHaveAttribute("data-said", "", { timeout: 8000 });
+  await expect(section.locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
+  // Kamil 2026-12-19: the section must not come in after the line. It shows when the line reaches
+  // it, before the robot has finished typing its line ("rozkładam lekcję na cztery kroki").
+  const typed = await page.evaluate(
+    () => (window as unknown as { typedAtShow: string | null }).typedAtShow,
+  );
+  expect(typed).not.toBeNull();
+  expect(typed).not.toContain("cztery kroki");
+});
+
+test("at the end the robot dances at the button; turning back it asks, then eats its way up", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const button = page.locator('[data-thread="end"]');
+  await expect(button).toHaveAttribute("data-lit", "");
+  await expect(page.locator(".kurs-dancer")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "0");
+  // back up: the thread runs back in orange, the robot first asks where you are going
+  await page.evaluate(() => window.scrollBy(0, -2700));
+  await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
+  await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
+  await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
+  // eater mode: red eyes
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater");
+  // what it ran back out of is bitten
+  await expect(page.locator("[data-eaten]").first()).toBeAttached();
+  // a tap gives a bitten element back
+  const eaten = page.locator('[data-eaten]:not([data-thread="end"])');
+  const before = await eaten.count();
+  expect(before).toBeGreaterThan(0);
+  await eaten.first().dispatchEvent("click");
+  await expect(eaten).toHaveCount(before - 1);
+  // the signup button is never bitten
+  await expect(page.locator('[data-thread="end"]')).toHaveCSS("mask-image", "none");
+  // down again: whole again, and lines already typed are not typed again
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator(".kurs-thread")).not.toHaveAttribute("data-rewind", "");
+  await expect(page.locator("[data-eaten]")).toHaveCount(0);
+  // pleased it changed its mind: blue eyes, it says so
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
+  await expect(page.locator(".kurs-bot-say")).toContainText(threadBotChangedMind);
+});
+
+test("a reload starts at the top, even from the middle of the page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2000);
+  await page.reload();
+  await hydrated(page);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("coming back to /kurs inside the site keeps the place", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const link = page.locator('.kurs-form a[href*="polityka-prywatnosci"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  await link.click();
+  await page.waitForURL(/polityka-prywatnosci/);
+  await page.goBack();
+  await page.waitForURL(/\/kurs/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+});
+
+test("a fast flick down shows what is on screen at once, no blank page", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.mouse.move(640, 400);
+  for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 1000);
+  // within half a second the section in the middle of the screen is shown, not waiting for the thread
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const mid = window.innerHeight / 2;
+          const s = [
+            ...document.querySelectorAll<HTMLElement>(".kurs-thread > .kurs-section"),
+          ].find((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top < mid && r.bottom > mid;
+          });
+          return s?.hasAttribute("data-said") ?? false;
+        }),
+      { timeout: 500, intervals: [50] },
+    )
+    .toBe(true);
+});
+
+test.describe("phone", () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  // Kamil 2026-12-19: the stairs are a long scroll below the hero on a phone, nobody sees them drawn
+  test("leaves the stairs drawing and its terminal line out; the thread still starts", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".kurs-hero .kurs-hero-grid .kurs-stairs")).toBeHidden();
+    const term = page.locator("#kurs-term");
+    await expect(term).toContainText("dodaj zapis");
+    await expect(term.getByText("narysuj drogę od zera")).toBeHidden();
+    await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
+    const d = await page.locator(".kurs-thread-fill").getAttribute("d");
+    expect(d ?? "").not.toMatch(/NaN/);
+  });
+
+  test("the robot stays off the top of the page; the x-ray is a switch and a tap catches a bug", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(600);
+    // the terminal is below the copy on a phone: the robot must not cover the top meanwhile
+    await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-shown", "");
+    // the badge is a switch here
+    // the real switch (the blueprint copy under the lens repeats the hero's classes, as spans)
+    const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
+    await expect(sw).toBeVisible();
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // the lens opens over the badge: its secret shows at once, no second tap on the switch needed
+    await expect(page.locator(".kurs-xr-bp .kurs-xray-secret")).toContainText("znajdź 5 robaków");
+    const lens = await page.evaluate(() => {
+      const l = getComputedStyle(document.querySelector(".kurs-xray")!);
+      const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      const b = document
+        .querySelector(".kurs-hero > .kurs-hero-grid .kurs-xray-hint")!
+        .getBoundingClientRect();
+      return { y: parseFloat(l.getPropertyValue("--y")) + hero.top, top: b.top, bottom: b.bottom };
+    });
+    expect(lens.y).toBeGreaterThan(lens.top);
+    expect(lens.y).toBeLessThan(lens.bottom);
+    // drag the lens onto a bug and tap it
+    const bug = page.locator(".kurs-xray-bug").first();
+    await expect(async () => {
+      const b = await bug.boundingBox();
+      if (!b) throw new Error("no bug");
+      const x = b.x + b.width / 2;
+      const y = b.y + b.height / 2;
+      await page.evaluate(
+        ([x, y]) => {
+          const hero = document.querySelector(".kurs-hero")!;
+          hero.dispatchEvent(
+            new PointerEvent("pointermove", {
+              clientX: x,
+              clientY: y,
+              pointerType: "touch",
+              bubbles: true,
+            }),
+          );
+        },
+        [x, y],
+      );
+      await page.touchscreen.tap(x, y);
+      await expect(bug).toHaveAttribute("data-caught", "", { timeout: 300 });
+    }).toPass({ timeout: 8000 });
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("x-ray on: a bug on a link is caught by a tap; with no bug there the link works", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(150);
+    const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
+    await sw.tap();
+    await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray-touch", "");
+    // pin a bug still on the signup button of the hero
+    const cta = page.locator(".kurs-hero > .kurs-hero-grid .kurs-hero-actions .kurs-btn");
+    await cta.evaluate((btn) =>
+      window.scrollTo({
+        top: btn.getBoundingClientRect().top + window.scrollY - 200,
+        behavior: "instant",
+      }),
+    );
+    await cta.evaluate((btn) => {
+      const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      const b = btn.getBoundingClientRect();
+      const bug = document.querySelector<SVGElement>(".kurs-xray-bug")!;
+      bug.style.animation = "none";
+      bug.style.left = `${((b.left + b.width / 2 - hero.left) / hero.width) * 100}%`;
+      bug.style.top = `${((b.top + b.height / 2 - hero.top) / hero.height) * 100}%`;
+    });
+    const url = page.url();
+    const box = await cta.boundingBox();
+    await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page.locator(".kurs-xray-bug").first()).toHaveAttribute("data-caught", "");
+    expect(page.url()).toBe(url);
+    // no bug left there: the same tap now follows the link
+    await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page).toHaveURL(/#zapis/);
+  });
+
+  test("nothing widens the page, from top to bottom and back", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    for (const y of [0, 1500, 3000, 6000, 99999, 4000]) {
+      await page.evaluate((y) => window.scrollTo(0, y), y);
+      await page.waitForTimeout(400);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        375,
+      );
+    }
+  });
+
+  test("no bar sticks to the bottom; the robot sits low in its place", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await page.waitForTimeout(600);
+    // Kamil 2026-12-19: the sticky signup bar took the screen and pulled the eye
+    const fixedAtBottom = await page.evaluate(
+      () =>
+        [...document.querySelectorAll<HTMLElement>(".kurs-page *")].filter((el) => {
+          const cs = getComputedStyle(el);
+          if (cs.position !== "fixed" || cs.display === "none" || el.closest(".kurs-bot"))
+            return false;
+          const r = el.getBoundingClientRect();
+          return (
+            r.width > window.innerWidth * 0.8 && r.bottom >= window.innerHeight - 2 && r.height > 0
+          );
+        }).length,
+    );
+    expect(fixedAtBottom).toBe(0);
+    const bot = await page.locator(".kurs-bot").boundingBox();
+    const view = page.viewportSize()!;
+    expect(view.height - (bot!.y + bot!.height)).toBeLessThan(40);
+  });
+
+  test("rows of cards are swiped, lesson rows are one tight line: the page is shorter", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    // Kamil #55: on a phone the page measured 19.4 screens; rows of cards now swipe sideways
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".kurs-cards3, .kurs-steps, .kurs-myths")].map(
+        (el) => ({
+          swipes: el.scrollWidth > el.clientWidth + 20,
+          oneHigh: el.offsetHeight < (el.firstElementChild as HTMLElement).offsetHeight + 60,
+          tab: el.tabIndex,
+        }),
+      ),
+    );
+    expect(rows.length).toBe(4);
+    for (const r of rows) expect(r).toEqual({ swipes: true, oneHigh: true, tab: 0 });
+    const lesson = await page.locator(".kurs-lesson").first().boundingBox();
+    expect(lesson!.height).toBeLessThan(80);
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test("a swiped row takes the thread to the card now in view", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    const row = page.locator(".kurs-myths");
+    await row.scrollIntoViewIfNeeded();
+    const bitten = () =>
+      row.evaluate((el) =>
+        [...el.children].map((c) => (c as HTMLElement).style.getPropertyValue("--bite-x") !== ""),
+      );
+    // before a swipe only the first card is on the page, so only it is on the thread
+    await expect.poll(bitten).toEqual([true, false, false, false]);
+    await row.evaluate((el) => {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = (el.lastElementChild as HTMLElement).offsetLeft;
+    });
+    await expect.poll(async () => (await bitten())[3]).toBe(true);
+  });
+});
+
+// RWD across widths, the narrowest phone included (tester 2026-12-19: check at 320 px)
+for (const width of [320, 768, 1024]) {
+  test.describe(`at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+    test("nothing widens the page, from top to bottom and back", async ({ page }) => {
+      await page.goto("/kurs?lang=pl");
+      await hydrated(page);
+      await page.keyboard.press("Escape");
+      for (const y of [0, 1500, 3000, 6000, 99999, 4000]) {
+        await page.evaluate((y) => window.scrollTo(0, y), y);
+        await page.waitForTimeout(300);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        );
+      }
+    });
+  });
+}
+
+test("the robot names each level and crosses out each myth as the line reaches them", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  const say = page.locator(".kurs-bot-say");
+  // read down at a steady pace to the last part
+  const steps = page.locator(".kurs-level-step");
+  for (let i = 0; i < 4; i++) {
+    await steps
+      .nth(i)
+      .evaluate((el) =>
+        window.scrollTo(
+          0,
+          el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3,
+        ),
+      );
+    await expect(steps.nth(i)).toHaveAttribute("data-lit", "", { timeout: 8000 });
+    await expect(say).toContainText(`część ${i + 1}`, { timeout: 6000 });
+  }
+  // and on to the myths
+  const myth = page.locator(".kurs-myth").first();
+  await myth.evaluate((el) =>
+    window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3),
+  );
+  await expect(myth).toHaveAttribute("data-lit", "", { timeout: 8000 });
+  await expect(say).toContainText("przekreślam:", { timeout: 6000 });
+});
+
+test("the learner stands crowned on the last step; scrolling on, the terminal folds into the robot", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  // the crown is on top of the last step, the "Ty" note next to it
+  const geo = await page.evaluate(() => {
+    const crown = document.querySelector(".kurs-hero .kurs-stairs-crown")!.getBoundingClientRect();
+    const steps = [...document.querySelectorAll(".kurs-hero .kurs-step-block")];
+    const last = steps[steps.length - 1].getBoundingClientRect();
+    return {
+      crownBottom: crown.bottom,
+      crownX: crown.left + crown.width / 2,
+      lastTop: last.top,
+      lastL: last.left,
+      lastR: last.right,
+    };
+  });
+  expect(geo.crownBottom).toBeLessThan(geo.lastTop);
+  expect(geo.crownX).toBeGreaterThan(geo.lastL);
+  expect(geo.crownX).toBeLessThan(geo.lastR);
+  // scrolled until the terminal leaves the top: it folds away and the robot is out
+  const term = page.locator(".kurs-hero .kurs-term");
+  await term.evaluate((el) =>
+    window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY - 120),
+  );
+  await expect(term).toHaveAttribute("data-bot-out", "");
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-shown", "", { timeout: 8000 });
+  // back up: the terminal is whole again
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(term).not.toHaveAttribute("data-bot-out", "", { timeout: 10000 });
+});
+
+test.describe("phone, the robot's comment", () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  test("is small type on one line, so it covers as little of the page as it can", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    // read down to the program at a reading pace: the robot comes out and types its line
+    const target = await page.evaluate(() => {
+      const h = document.getElementById("kurs-program-h")!;
+      return h.getBoundingClientRect().top + window.scrollY - 300;
+    });
+    for (let y = 0; y < target; y += 120) {
+      await page.evaluate((y) => window.scrollTo(0, y), Math.min(y + 120, target));
+      await page.waitForTimeout(100);
+    }
+    const say = page.locator(".kurs-bot-say");
+    // the program's line or the first level's, whichever the robot is on by now
+    await expect(say).toHaveText(
+      /prowadzę przez cztery części kursu|część 1: Start i codzienna praca/,
+      {
+        timeout: 8000,
+      },
+    );
+    const box = await say.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        font: parseFloat(cs.fontSize),
+        lines: Math.round(
+          (el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) /
+            parseFloat(cs.lineHeight),
+        ),
+      };
+    });
+    expect(box.font).toBeLessThanOrEqual(10.5);
+    expect(box.lines).toBe(1);
+  });
+});
+
+test("each section carries its number over the heading, 01 to 10 down the page", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const labels = page.locator(".kurs-section .kurs-eyebrow-n");
+  await expect(labels).toHaveText(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]);
+  // the label sits right above its section's heading
+  const next = await page
+    .locator(".kurs-eyebrow")
+    .evaluateAll((els) => els.map((e) => e.nextElementSibling?.tagName));
+  expect(next.every((t) => t === "H2")).toBe(true);
+});
+
+test("proof comes before the program: author, free film and a signup button, then the lessons", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const order = await page
+    .locator(".kurs-thread > .kurs-section")
+    .evaluateAll((els) => els.map((e) => e.getAttribute("aria-labelledby")));
+  const at = (id: string) => order.indexOf(id);
+  expect(at("kurs-author-h")).toBeLessThan(at("kurs-program-h"));
+  expect(at("kurs-free-h")).toBeLessThan(at("kurs-program-h"));
+  expect(at("kurs-program-h")).toBeLessThan(at("kurs-myths-h"));
+  // the second ask sits right after the proof and leads to the form
+  const cta = page.locator(".kurs-free-cta .kurs-btn");
+  await expect(cta).toHaveAttribute("href", "#zapis");
+});
+
+for (const width of [1280, 375]) {
+  test(`the plain chat vs set-up table reads row by row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    // reduced motion shows every section at once, so the table is measured where it lands
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    const table = page.locator("table.kurs-compare");
+    await table.scrollIntoViewIfNeeded();
+    await expect(table).toBeVisible();
+    await expect(table.locator("tbody tr")).toHaveCount(4);
+    // nothing sticks out of the page on a phone
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    const box = await table.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    if (width < 720) {
+      // the column names move into each cell, so a stacked row still says which side it is
+      const before = await table
+        .locator("tbody td")
+        .first()
+        .evaluate((el) => getComputedStyle(el, "::before").content);
+      expect(before).toContain("Zwykły czat");
+    }
+  });
+}

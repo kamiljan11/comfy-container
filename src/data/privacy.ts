@@ -3,7 +3,8 @@ import { type Lang } from "../i18n";
 /**
  * The privacy policy (/polityka-prywatnosci), as data.
  *
- * Written from what the code actually does, checked on 2026-09-21:
+ * Written from what the code actually does, checked on 2026-09-21 (YouTube
+ * player after a click added 2026-11-15, ADR 0009):
  * - the consultation form and the chat's lead step send name, email, company
  *   and message to the server, which asks Anthropic for a short summary and
  *   emails both to Kamil through Resend (src/server/lead.server.ts); nothing
@@ -31,7 +32,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-09-21";
+export const PRIVACY_UPDATED = "2026-12-18";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -49,7 +50,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "Formularz konsultacji",
         p: [
           "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
-          "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Strona nie zapisuje zgłoszeń w żadnej bazie danych. Zostają w mojej skrzynce pocztowej.",
+          "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Adres e-mail, imię, źródło (formularz albo czat), stronę, z której przyszło zgłoszenie, i datę zapisuję też na liście kontaktów w usłudze Resend (Resend, Inc., USA), żeby żadne zgłoszenie nie zginęło. Ten wpis jest oznaczony jako wypisany z wysyłek: nie wysyłam na niego newslettera. Treść wiadomości zostaje tylko w mojej skrzynce pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy) oraz art. 6 ust. 1 lit. f RODO (odpowiedź na wiadomość). Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć.",
         ],
       },
@@ -57,8 +58,16 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "Asystent na czacie",
         p: [
           "Wiadomości wpisane w czacie trafiają do modelu AI (Anthropic), który przygotowuje odpowiedź. Historia rozmowy jest przechowywana tylko w Twojej przeglądarce (sessionStorage) i znika po zamknięciu karty.",
-          "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza. Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
+          "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza, a adres e-mail, imię i datę zapisuję na liście kontaktów w Resend (jak wyżej, bez newslettera). Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
           "Nie wpisuj w czacie danych wrażliwych, na przykład o zdrowiu.",
+        ],
+      },
+      {
+        h: "Lista oczekujących na kurs",
+        p: [
+          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go nagrywam.",
+          "Po wysłaniu formularza dostajesz mail z linkiem potwierdzającym; do tego czasu strona niczego nie zapisuje. Po kliknięciu zapis trafia na listę kontaktów w usłudze Resend (Resend, Inc., USA) oraz mailem do mojej skrzynki pocztowej. Strona nie ma własnej bazy danych.",
+          "Podstawa prawna: art. 6 ust. 1 lit. a RODO (Twoja zgoda, wyrażona zapisem i potwierdzona kliknięciem linku). Możesz ją wycofać w każdej chwili, pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Dane z listy usuwam najpóźniej 2 lata po zapisie, jeśli kurs do tego czasu nie ruszy.",
         ],
       },
       {
@@ -66,13 +75,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         p: [
           "Żeby chronić formularz przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci, bez zapisu na dysk. Serwery hostingu (Vercel) prowadzą standardowe logi techniczne.",
           "Czcionki ładują się z Google Fonts, więc Twoja przeglądarka łączy się z serwerami Google, które widzą adres IP.",
+          "Niektóre wpisy na blogu pokazują moje filmy z YouTube. Dopóki nie klikniesz w film, strona nie łączy się z YouTube. Po kliknięciu odtwarzacz ładuje się z youtube-nocookie.com (tryb rozszerzonej prywatności YouTube, usługa Google), który może zapisać w przeglądarce własne dane i widzi adres IP.",
           "W przeglądarce zapisuję jedną rzecz: wybrany język strony (localStorage). Strona nie używa narzędzi analitycznych ani ciasteczek reklamowych.",
         ],
       },
       {
         h: "Komu przekazuję dane",
         p: [
-          "Dane przetwarzają w moim imieniu dostawcy usług: Vercel (hosting), Resend (wysyłka e-maili), Anthropic (model AI) i Google (czcionki). Mają siedziby w USA. Przekazanie danych poza Europejski Obszar Gospodarczy odbywa się na podstawie mechanizmów przewidzianych w RODO, czyli decyzji Komisji Europejskiej o adekwatności (EU-US Data Privacy Framework) albo standardowych klauzul umownych.",
+          "Dane przetwarzają w moim imieniu dostawcy usług: Vercel (hosting), Resend (wysyłka e-maili), Anthropic (model AI) i Google (czcionki, filmy z YouTube po kliknięciu). Mają siedziby w USA. Przekazanie danych poza Europejski Obszar Gospodarczy odbywa się na podstawie mechanizmów przewidzianych w RODO, czyli decyzji Komisji Europejskiej o adekwatności (EU-US Data Privacy Framework) albo standardowych klauzul umownych.",
           "Nie sprzedaję danych i nie przekazuję ich nikomu w celach marketingowych.",
         ],
       },
@@ -107,7 +117,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "The consultation form",
         p: [
           "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. I use them only to reply to your request and to talk about working together.",
-          "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. The site does not store requests in any database. They stay in my inbox.",
+          "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. Your email address, name, the source (form or chat), the page the request came from and the date are also saved to a contact list at Resend (Resend, Inc., USA), so no request gets lost. That entry is marked as unsubscribed from mailings: I do not send newsletters to it. The message itself stays only in my inbox. The site has no database of its own.",
           "Legal basis: Art. 6(1)(b) GDPR (steps taken at your request before a contract) and Art. 6(1)(f) GDPR (replying to your message). Giving the data is voluntary, but without an email address I can't reply.",
         ],
       },
@@ -115,8 +125,16 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "The chat assistant",
         p: [
           "Messages you type in the chat go to an AI model (Anthropic) that writes the reply. The conversation history is kept only in your browser (sessionStorage) and disappears when you close the tab.",
-          "If you leave contact details in the chat, the conversation reaches me the same way a form request does. Legal basis: Art. 6(1)(f) GDPR.",
+          "If you leave contact details in the chat, the conversation reaches me the same way a form request does, and your email address, name and the date are saved to the contact list at Resend (as above, no newsletter). Legal basis: Art. 6(1)(f) GDPR.",
           "Please don't type sensitive data, such as health information, into the chat.",
+        ],
+      },
+      {
+        h: "Course waitlist",
+        p: [
+          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am recording it for.",
+          "After you send the form you get an email with a confirmation link; until you click it the site stores nothing. After the click the signup is saved to a contact list at Resend (Resend, Inc., USA) and sent to my inbox by email. The site has no database of its own.",
+          "Legal basis: Art. 6(1)(a) GDPR (your consent, given by signing up and confirmed by clicking the link). You can withdraw it at any time by writing to hello@kamiljan.com, and I remove your address from the list. If the course has not opened within 2 years of your signup, I delete it.",
         ],
       },
       {
@@ -124,13 +142,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         p: [
           "To protect the form from automated floods, the server remembers the IP address for 10 minutes, in memory only, never written to disk. The hosting servers (Vercel) keep standard technical logs.",
           "Fonts load from Google Fonts, so your browser connects to Google's servers, which see your IP address.",
+          "Some blog posts show my YouTube videos. Until you click a video, the page does not connect to YouTube. After the click the player loads from youtube-nocookie.com (YouTube's privacy-enhanced mode, a Google service), which may store its own data in your browser and sees your IP address.",
           "The site saves one thing in your browser: the language you picked (localStorage). It uses no analytics tools and no advertising cookies.",
         ],
       },
       {
         h: "Who else processes the data",
         p: [
-          "Service providers process data on my behalf: Vercel (hosting), Resend (email delivery), Anthropic (AI model) and Google (fonts). They are based in the USA. Transfers outside the European Economic Area rely on the mechanisms the GDPR provides: the European Commission's adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses.",
+          "Service providers process data on my behalf: Vercel (hosting), Resend (email delivery), Anthropic (AI model) and Google (fonts, YouTube videos after a click). They are based in the USA. Transfers outside the European Economic Area rely on the mechanisms the GDPR provides: the European Commission's adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses.",
           "I don't sell data and don't pass it to anyone for marketing.",
         ],
       },

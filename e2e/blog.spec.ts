@@ -1,5 +1,6 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
 import { test, expect } from "@playwright/test";
+import { POSTS } from "../src/data/posts";
 
 const EXTERNAL = "https://torzeszow.pl/news/oszusci-moga-podrobic-glos-wnuczka";
 
@@ -7,7 +8,9 @@ test("/blog lists the posts newest first and links to them", async ({ page }) =>
   await page.goto("/blog?lang=pl");
   await page.waitForLoadState("networkidle");
   const first = page.locator(".blog-item h2 a").first();
-  await expect(first).toHaveAttribute("href", "/blog/szkola-750-tys-na-cyberbezpieczenstwo");
+  // the newest by date, as blog.index.tsx sorts (a hard-coded slug broke on every new post)
+  const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date))[0];
+  await expect(first).toHaveAttribute("href", `/blog/${newest.slug}`);
   // it was noindex while empty; with a post it must be indexable
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   // every card opens with a thumbnail that actually loaded
@@ -37,7 +40,7 @@ test("a post published elsewhere is labelled on the list and opens out in a new 
   });
   await expect(card.locator(".blog-source")).toContainText("toRzeszów.pl");
   // only the external posts carry the label
-  await expect(page.locator(".blog-source")).toHaveCount(5);
+  await expect(page.locator(".blog-source")).toHaveCount(12);
 
   await card.locator("h2 a").click();
   await expect(page).toHaveURL(/\/blog\/oszusci-moga-podrobic-glos-wnuczka/);
@@ -76,4 +79,50 @@ test("a post renders headings, screenshot, code and the repo link", async ({ pag
 test("an unknown post is a 404, not an empty page", async ({ page }) => {
   const res = await page.goto("/blog/nie-ma-takiego-wpisu");
   expect(res?.status()).toBe(404);
+});
+
+// The first post made from a film (video-pipeline adds a `youtube` block after the
+// first paragraph); skipped until one is published.
+const FILM = POSTS.find((p) => p.body.pl.blocks.some((x) => x.t === "youtube"));
+
+test("a video post contacts YouTube only after the reader clicks play", async ({ page }) => {
+  test.skip(!FILM, "no post with a youtube block yet");
+  const youtube: string[] = [];
+  page.on("request", (r) => {
+    if (/youtube|ytimg|googlevideo/.test(r.url())) youtube.push(r.url());
+  });
+  await page.goto(`/blog/${FILM?.slug}?lang=pl`);
+  await page.waitForLoadState("networkidle");
+  const play = page.getByRole("button", { name: /Odtwórz film/ });
+  await play.scrollIntoViewIfNeeded();
+  await expect(play.locator("img")).toBeVisible();
+  expect(youtube).toEqual([]);
+  await play.click();
+  const frame = page.locator(".post-video iframe");
+  // keyboard and screen reader users land in the player, not back at the top
+  await expect(frame).toBeFocused();
+  await expect(frame).toHaveAttribute(
+    "src",
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}\?autoplay=1&rel=0$/,
+  );
+  await expect(frame).toHaveAttribute("allowfullscreen", "");
+  // 16:9 box that never runs wider than the page
+  const box = await frame.boundingBox();
+  expect(box && Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.02);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("a post lead renders its film link as a link, not as markdown text", async ({ page }) => {
+  // 2026-12-16: the lead of ile-naprawde-kosztuje-ai-w-firmie showed "[Watch the film on YouTube](https://youtu.be/...)" raw
+  await page.goto("/blog/ile-naprawde-kosztuje-ai-w-firmie?lang=en");
+  const lead = page.locator(".post-lead");
+  await expect(lead.locator('a[href="https://youtu.be/6sbutNsnNws"]')).toHaveText(
+    "Watch the film on YouTube",
+  );
+  await expect(lead).not.toContainText("](");
+  // pg-review 16.12 ux-1: a link in the lead looks like a link (the global "a" has no underline)
+  await expect(lead.locator("a").first()).toHaveCSS("text-decoration-line", "underline");
 });

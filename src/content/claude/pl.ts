@@ -3,7 +3,7 @@ import type { Content } from "../../components/claude/types";
 import { explainPl, explainUiPl } from "./explain.pl";
 import { tellPartPl, tellSectionsPl } from "./tell.pl";
 
-// Każdą liczbę na tej stronie przeliczyłem 4 listopada 2026 (źródła i komendy: docs/CLAUDE-PAGE-NUMBERS.md). Liczba, której nie przeliczałem, mówi to wprost i ma własną datę.
+// Każdą liczbę na tej stronie przeliczyłem 7 grudnia 2026, prywatne liczby 5 grudnia (źródła i komendy: docs/CLAUDE-PAGE-NUMBERS.md). Liczba, której nie przeliczałem, mówi to wprost i ma własną datę.
 
 export const pl: Content = {
   title: "Coding Higher Mind: system AI, na którym stoi ta praca",
@@ -13,22 +13,22 @@ export const pl: Content = {
   mapLead:
     "Siedem części. Wybierz tę, której szukasz; każda sekcja ma własny link, a mały kwadrat oznacza te z wykresem. Mało czasu? Ostatnia część opowiada cały system w 30 sekund.",
   versionLine:
-    "PG v1.9.0, stan na 4 listopada 2026. Szesnaście wersji publicznych w 54 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; 1.9.0 zbiera trzy tygodnie zmian zrobionych według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
+    "PG v1.12.0 z 18 grudnia 2026. Dziewiętnaście wersji publicznych w 98 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; wersje od 1.9.0 do 1.12.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
   intro:
     "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, nigdy ich nie widząc. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Dwie rzeczy nie działają: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich ustawień po przeprowadzce na nowy komputer. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
-    { n: "185", label: "awarii zamienionych w kontrole" },
-    { n: "14", label: "hooków na 8 rodzajach zdarzeń" },
+    { n: "211", label: "awarie zamienione w kontrole" },
+    { n: "16", label: "hooków na 8 rodzajach zdarzeń" },
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
-    { n: "61", label: "narzędzi bez tokenów AI" },
-    { n: "730", label: "sprawdzeń w testach bramek" },
-    { n: "16", label: "wersji publicznych w 54 dni" },
-    { n: "31 / 50", label: "repo pod ścisłą ochroną gałęzi" },
-    { n: "165", label: "kluczy i haseł, których AI nie widzi" },
+    { n: "83", label: "narzędzia bez tokenów AI" },
+    { n: "757", label: "sprawdzeń w testach bramek" },
+    { n: "19", label: "wersji publicznych w 98 dni" },
+    { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
+    { n: "193", label: "klucze i hasła, których AI nie widzi" },
   ],
   statsNote:
-    "Policzone 4 listopada 2026: hooki, narzędzia, recenzenci i blizny w publicznym repozytorium; testy, ochrona gałęzi i sekrety na moim komputerze i na GitHubie.",
+    "Policzone 7 grudnia 2026: hooki, narzędzia, recenzenci i blizny w publicznym eksporcie. Testy, ochrona gałęzi i sekrety policzone 5 grudnia, na moim komputerze i na GitHubie.",
   parts: [
     { title: "Czym to jest", blurb: "System na jednej mapie i trzy idee, na których stoi." },
     {
@@ -48,7 +48,7 @@ export const pl: Content = {
       title: "Zaufanie i codzienna praca",
       blurb: "Słowa statusu, sekrety, rutyny, pamięć i to, czy całość wytrzymuje skalę.",
     },
-    { title: "Historia i użycie", blurb: "Szesnaście wersji, instalacja i uczciwe granice." },
+    { title: "Historia i użycie", blurb: "Dziewiętnaście wersji, instalacja i uczciwe granice." },
     tellPartPl,
   ],
   sections: [
@@ -70,7 +70,7 @@ export const pl: Content = {
         },
         {
           label: "78 skilli:",
-          body: "wersjonowane pakiety instrukcji, do których trafiają zadania: 61 w narzędziu do kodu i 58 na pulpicie, z czego 41 zainstalowanych w obu. Router dopasowuje zadanie według stałych reguł i przed startem ogłasza, jakie kroki uruchomi.",
+          body: "wersjonowane pakiety instrukcji, do których trafiają zadania: 61 w narzędziu do kodu i 58 na pulpicie, z czego 41 zainstalowanych w obu (stan na 4 listopada). Router dopasowuje zadanie według stałych reguł i przed startem ogłasza, jakie kroki uruchomi.",
         },
         {
           label: "Właściwy model do zadania:",
@@ -97,11 +97,11 @@ export const pl: Content = {
         },
         {
           label: "Każda awaria staje się kontrolą (blizna → bramka):",
-          body: "185 prawdziwych awarii z moich projektów jest skatalogowanych, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje bliznę, z której powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
+          body: "211 prawdziwych awarii z moich projektów jest skatalogowanych, każda z numerem reguły. Nazywam je bliznami. Każdy punkt listy kontrolnej wskazuje incydent albo źródło, z którego powstał; ten nawyk wziąłem z Google SRE. Analiza incydentu kończy się nową bramką albo nową blizną, nigdy „bądźmy ostrożniejsi”.",
         },
         {
           label: "Dowód, nie deklaracja:",
-          body: "„gotowe” znaczy, że komenda się wykonała, zwróciła kod wyjścia, a stan po niej został sprawdzony. Każdy raport kończy się jednym słowem: VERIFIED, UNVERIFIED albo FAILED. Agenci AI mierzalnie zawyżają sukces (w jednym benchmarku 75,8% zgłoszonych sukcesów nie miało dowodu) i ustępują pod naciskiem. Słowo statusu to przeciwwaga.",
+          body: "„gotowe” znaczy, że komenda się wykonała, zwróciła kod wyjścia, a stan po niej został sprawdzony. Każdy raport kończy się jednym słowem: VERIFIED, UNVERIFIED albo FAILED. Agenci AI mierzalnie zawyżają sukces (w jednym benchmarku 75,8% ich porażek zostało zgłoszonych jako sukces) i ustępują pod naciskiem. Słowo statusu to przeciwwaga.",
         },
       ],
     },
@@ -124,11 +124,11 @@ export const pl: Content = {
         },
         {
           label: "Przy każdej komendzie w terminalu:",
-          body: "strażnik blokuje te groźne: pomijanie kontroli (--no-verify), przepisywanie albo wyrzucanie historii (force-push, twardy reset), rekursywne kasowanie poza folderami builda, scalanie innym skryptem niż ten, który żąda dowodu recenzji, sekrety wpisane w komendę i pobrany skrypt uruchomiony prosto w powłoce (curl | sh). Czyta komendę tak, jak przeczyta ją powłoka, więc widzi też komendy schowane w sh -c, $(…), w heredocach, których treść powłoka wykona, w zakodowanym PowerShellu albo w sztuczkach typu rm${IFS}-rf.",
+          body: "strażnik blokuje te groźne: pomijanie kontroli (--no-verify), przepisywanie albo wyrzucanie historii (force-push, twardy reset), rekursywne kasowanie poza folderami builda, scalanie innym skryptem niż ten, który żąda dowodu recenzji, sekrety wpisane w komendę i pobrany skrypt uruchomiony prosto w powłoce (curl | sh). Czyta komendę tak, jak przeczyta ją powłoka, więc widzi też komendy schowane w sh -c, $(…), w heredocach, których treść powłoka wykona, albo w sztuczkach typu rm${IFS}-rf. Zakodowany PowerShell na razie tylko zapisuje do dziennika.",
         },
         {
           label: "Gdy sesja się kończy:",
-          body: "bramka stop mierzy poziom ryzyka z tego, co się faktycznie zmieniło (ścieżki i rozmiar, nigdy treść polecenia), uruchamia lint, typy i testy na wszystkim, co się zmieniło, i nie zamyka sesji na poziomie T2 lub wyższym, dopóki wymagani recenzenci jej nie sprawdzą. Werdykt testów pochodzi z kodu wyjścia: błąd importu albo zero uruchomionych testów to czerwień, nie „pominięte”.",
+          body: "bramka stop mierzy poziom ryzyka z tego, co się faktycznie zmieniło (ścieżki i rozmiar, nigdy treść polecenia), uruchamia lint, typy i testy w zmienionych repozytoriach, które mają je skonfigurowane, i nie zamyka sesji na poziomie T2 lub wyższym, dopóki wymagani recenzenci jej nie sprawdzą. Werdykt testów pochodzi z kodu wyjścia: błąd importu albo zero uruchomionych testów to czerwień, nie „pominięte”.",
         },
         {
           label: "Przy każdym commicie:",
@@ -140,7 +140,7 @@ export const pl: Content = {
         },
         {
           label: "W CI i przy scalaniu:",
-          body: "te same kontrole idą jeszcze raz, do tego skaner sekretów (gitleaks) i testy mutacyjne na zmienionych plikach: narzędzie celowo podsadza drobne błędy, a test, który nie łapie żadnego, jest teatrem. 31 z moich 50 repozytoriów ma ścisłą ochronę gałęzi wygenerowaną z nazw zadań CI. Pull request scala się tylko wtedy, gdy jego kontrole przeszły na aktualnym wyniku scalenia: raz zielone kontrole na nieaktualnej bazie zepsuły główną gałąź.",
+          body: "te same kontrole idą jeszcze raz, do tego skaner sekretów (gitleaks) i testy mutacyjne na zmienionych plikach: narzędzie celowo podsadza drobne błędy, a test, który nie łapie żadnego, jest teatrem. 32 z moich 58 repozytoriów ma ścisłą ochronę gałęzi wygenerowaną z nazw zadań CI. Pull request scala się tylko wtedy, gdy jego kontrole przeszły na aktualnym wyniku scalenia: raz zielone kontrole na nieaktualnej bazie zepsuły główną gałąź.",
         },
       ],
     },
@@ -224,7 +224,7 @@ export const pl: Content = {
         },
         {
           label: "Każdy recenzent czyta swój wycinek:",
-          body: "jeden audyt pokazał, że recenzenci z diffem na 9799 linii czytali z niego około 10–30%, a zepsuty blok CSS przeszedł obok trzech z nich. Teraz skrypt tnie diff według działów, a drugi skrypt uruchamia 21 mechanicznych reguł wyszukiwania i oddaje trafienia recenzentowi do oceny.",
+          body: "jeden audyt pokazał, że recenzenci z diffem na 9799 linii czytali z niego około 10–30%, a zepsuty blok CSS przeszedł obok trzech z nich. Teraz skrypt tnie diff według działów, a drugi skrypt uruchamia 27 mechanicznych reguł wyszukiwania i oddaje trafienia recenzentowi do oceny.",
         },
         {
           label: "Dlaczego czysta karta:",
@@ -264,6 +264,34 @@ export const pl: Content = {
           body: "wartość domyślna po cichu podmieniła sprzedawcę po usunięciu profilu. Ciche wartości zastępcze w polu, które ma konsekwencje, są teraz blokerem w liście recenzenta kodu: gdy nie ma dopasowania, kod musi zatrzymać się z nazwanym błędem.",
         },
       ],
+    },
+    {
+      id: "scars-by-tool",
+      part: 1,
+      title: "Blizny trafiają do rejestru przez narzędzie, nie z pamięci",
+      lead: "Blizna to zapisana wpadka razem z kontrolą, która ją teraz zatrzymuje. Do 18 grudnia uwaga, którą recenzenci kazali poprawiać raz po raz, stawała się blizną tylko wtedy, gdy ktoś pamiętał, żeby ją zapisać. Teraz znajduje je skrypt.",
+      items: [
+        {
+          label: "Czego szuka narzędzie:",
+          body: "pg-scars czyta dawne przebiegi recenzji i wypisuje każdą regułę, którą recenzenci kazali poprawić jako blocker albo poważną uwagę w co najmniej dwóch przebiegach, a której nadal nie ma w rejestrze. Wypisuje też lekcje bez odnośnika do przypadku, bramki albo reguły. Nie zużywa tokenów AI.",
+        },
+        {
+          label: "Pierwszy przebieg:",
+          body: "w rejestrze brakowało 19 powtarzających się reguł z recenzji. Teraz to 13 wierszy, bo kilka było tym samym błędem pod różnymi nazwami.",
+        },
+        {
+          label: "Jedna nazwa na jeden błąd:",
+          body: "każdy wiersz rejestru wymienia swoje synonimy, a agregator recenzji zamienia synonim recenzenta na nazwę kanoniczną, zanim zacznie liczyć. Dwóch recenzentów, którzy ten sam błąd nazwali inaczej, liczy się teraz jako zgodnych, a liczby blizn się sumują.",
+        },
+        {
+          label: "Stan:",
+          body: "tryb obserwacji: narzędzie raportuje i niczego nie blokuje. Sesja uruchomiona w folderze samego systemu widzi jedną linię z otwartymi kandydatami.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0028-blizny-mechanizm-observe.md",
+        text: "Przeczytaj zapis decyzji →",
+      },
     },
     {
       id: "guarding-the-guards",
@@ -313,7 +341,7 @@ export const pl: Content = {
         },
         {
           label: "Skąd macierz:",
-          body: "audyt z 6 października policzył 437 nazwanych opcji z kursu projektowania systemów: PG umiał wybrać spośród 46% z nich, kolejne 26% znał tylko z nazwy, a 28% nie znał wcale. Nic też nie zmuszało architekta do przejścia przez wszystkie obszary. Tego samego dnia na aplikacji klienta rada wypełniła wszystkie 37 wierszy i wypisała około 60 luk z dowodami; przynajmniej jedna okazała się fałszywym alarmem, więc luki dalej przegląda człowiek.",
+          body: "audyt z 6 października policzył 437 nazwanych opcji z kursu projektowania systemów: PG umiał wybrać spośród 46% z nich, kolejne 26% znał tylko z nazwy, a 28% nie znał wcale. Nic też nie zmuszało architekta do przejścia przez wszystkie obszary. Tego samego dnia na aplikacji klienta rada wypełniła wszystkie 37 wierszy (31 z decyzją, 5 nie dotyczy, 1 czeka na mierzalny sygnał) i wypisała około 60 luk z dowodami; przynajmniej jedna okazała się fałszywym alarmem, więc luki dalej przegląda człowiek.",
         },
         {
           label: "Kod pilnuje uczciwości:",
@@ -382,9 +410,37 @@ export const pl: Content = {
         },
         {
           label: "Okno kontekstu wybrane świadomie:",
-          body: "Claude mieści milion tokenów, ale każda wiadomość wysyła całość od nowa. W moich zapisach pracy okno 1M zużywało około 2,3 razy więcej tygodniowego limitu niż 400k, więc okno zostaje na 400k. Próba z 600k rusza 17 października z regułą ustaloną z góry: zostaje, jeśli tydzień skończy się poniżej 90% limitu i nic się nie zablokuje.",
+          body: "Claude mieści milion tokenów, ale każda wiadomość wysyła całość od nowa. W moich zapisach pracy okno 1M zużywało około 2,3 razy więcej tygodniowego limitu niż 400k, więc okno zostaje na 400k. Próba z 600k dostała regułę ustaloną z góry: zostaje, jeśli tydzień skończy się poniżej 90% limitu i nic się nie zablokuje. Wyniku tej próby jeszcze nie zapisałem.",
         },
       ],
+    },
+    {
+      id: "model-routing",
+      part: 3,
+      title: "Który model i ile myślenia, z jednej tabeli",
+      lead: "Każde wywołanie subagenta może wskazać model i poziom wysiłku, czyli jak długo model myśli. 18 grudnia zmierzyłem, co moje sesje naprawdę robiły. Odpowiedź: prawie nigdy tego nie robiły.",
+      items: [
+        {
+          label: "Stan wyjściowy:",
+          body: "w 7 dni 4798 wywołań subagentów. 5 z nich podało poziom wysiłku, 49 poszło na haiku, a żadne nie trzymało się tabeli, bo tabeli nie było: reguła żyła prozą w czterech miejscach, które sobie przeczyły.",
+        },
+        {
+          label: "Jedna tabela:",
+          body: "teraz rodzaj zadania wyznacza model i poziom wysiłku. Wyszukiwanie idzie do sonnet z niskim wysiłkiem, pisanie i recenzja do sonnet ze średnim, trudne rozumowanie i bezpieczeństwo do opus z wysokim. Haiku nie jest używane wcale: loader odrzuca tabelę, która na nie pozwala.",
+        },
+        {
+          label: "Zmierzone, nie założone:",
+          body: "pg-route --eval czyta transkrypty i raportuje, ile wywołań trzyma się tabeli, ile nie podaje poziomu wysiłku, ile nadal używa haiku i jak często każda trasa potrzebuje drugiej rundy poprawek. Proponuje zmiany, ale samej tabeli nigdy nie edytuje.",
+        },
+        {
+          label: "Czego to nie umie:",
+          body: "żaden hook nie przełączy modelu wywołania, więc dźwignią jest model i wysiłek wpisane wprost w każde wywołanie. Sprawdzian 18 stycznia: ponad 60 % wywołań zgodnych z tabelą, zero na haiku, mniej niż 20 % bez poziomu wysiłku. Wyniku jeszcze nie znam.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0027-routing-modeli-i-effort-observe.md",
+        text: "Przeczytaj zapis decyzji →",
+      },
     },
     {
       id: "proportionality",
@@ -399,7 +455,7 @@ export const pl: Content = {
         },
         {
           label: "Rutyny patrzą tylko na żywą pracę:",
-          body: "skrypt czyta historię GitHuba i zostawia repozytoria z prawdziwą pracą w ostatnich 30 dniach, pomijając dni, w których PG przeczesywał całą flotę, tę samą zmianę rozesłaną wszędzie i boty od zależności. Dziś to 13 z 50.",
+          body: "skrypt czyta historię GitHuba i zostawia repozytoria z prawdziwą pracą w ostatnich 30 dniach, pomijając dni, w których PG przeczesywał całą flotę, tę samą zmianę rozesłaną wszędzie i boty od zależności. Na 5 grudnia to 15 z 58.",
         },
         {
           label: "Czystsze liczby:",
@@ -407,7 +463,7 @@ export const pl: Content = {
         },
         {
           label: "Zrecenzowane przed wydaniem:",
-          body: "cztery rundy niezależnych recenzentów. Wyłapali między innymi, że jedna czkawka GitHuba mogła po cichu kosztować miesiąc kontroli podatności, a pusta odpowiedź GitHuba wyglądałaby jak spokojny miesiąc; oba przypadki kończą się teraz widoczną porażką.",
+          body: "kilka rund niezależnych recenzentów. Wyłapali między innymi, że jedna czkawka GitHuba mogła po cichu kosztować miesiąc kontroli podatności, a pusta odpowiedź GitHuba wyglądałaby jak spokojny miesiąc; oba przypadki kończą się teraz widoczną porażką.",
         },
       ],
     },
@@ -428,7 +484,7 @@ export const pl: Content = {
         },
         {
           label: "Co znaczy tryb utrzymania:",
-          body: "PG zmienia się tylko po incydencie, który przeszedł mimo bramek, gdy aktualizacja narzędzia albo modelu zepsuje hook, albo gdy o to poproszę. Cotygodniowa kontrola zdrowia dalej uruchamia swoje skrypty; żaden nowy mechanizm nie powstaje dla samego siebie. Jakość pracy ma wynikać z kontroli, które istnieją, a nie z ich liczby.",
+          body: "PG zmienia się tylko po incydencie, który przeszedł mimo bramek, gdy aktualizacja narzędzia albo modelu zepsuje hook, albo gdy o to poproszę. 15 listopada włączyłem z powrotem skrypt kontroli zdrowia jako cotygodniowy zegar systemowy bez wywołań modelu, a jego dawna rutyna zostaje wyłączona razem z pozostałymi; żaden nowy mechanizm nie powstaje dla samego siebie. Jakość pracy ma wynikać z kontroli, które istnieją, a nie z ich liczby.",
         },
       ],
     },
@@ -455,7 +511,7 @@ export const pl: Content = {
         },
         {
           label: "Po co to jest:",
-          body: "gdy użytkownik naciska błędnym twierdzeniem, modele zgadzają się w około 58% przypadków, a przewidują 61–77% sukcesu przy osiąganych 22–35%. Słowo statusu zmusza każde twierdzenie do pokazania dowodu albo przyznania, że go nie ma, a „jesteś pewien?” każe modelowi jeszcze raz sprawdzić dowody, zamiast grzecznie zmienić odpowiedź.",
+          body: "gdy użytkownik naciska błędnym twierdzeniem, modele w badaniach ustępują w około 58% przypadków, a w jednym benchmarku agenci przewidywali 61–77% sukcesu przy osiąganych 22–35%. Słowo statusu zmusza każde twierdzenie do pokazania dowodu albo przyznania, że go nie ma, a „jesteś pewien?” każe modelowi jeszcze raz sprawdzić dowody, zamiast grzecznie zmienić odpowiedź.",
         },
         {
           label: "W Claude Desktop i zadaniach w tle:",
@@ -471,7 +527,28 @@ export const pl: Content = {
       items: [
         {
           label: "Sejf na moim własnym sprzęcie:",
-          body: "165 kluczy API, tokenów i loginów leży w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
+          body: "193 klucze API, tokeny i loginy leżą w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
+        },
+      ],
+    },
+    {
+      id: "export-leak",
+      part: 4,
+      title:
+        "Wyciek w publicznym pull requeście i eksporter, który teraz zamyka się przy wątpliwości",
+      lead: "Publiczne repozytorium buduje skrypt, który kopiuje mój prywatny system i usuwa z niego prywatne dane. 18 grudnia pull request zbudowany przez ten skrypt niósł prywatne ścieżki z dysku i nazwę prywatnego projektu.",
+      items: [
+        {
+          label: "Co się stało:",
+          body: "lista zakazanych słów w skrypcie znała nazwiska i nazwy firm, ale nie moje ścieżki ani nazwy projektów, więc jego własna kontrola zgłosiła zero problemów. Pull request został zamknięty bez scalenia; nic z niego nie trafiło do głównej gałęzi.",
+        },
+        {
+          label: "Co się zmieniło:",
+          body: "eksporter zamienia teraz moje ścieżki i nazwy projektów w każdej pisowni, którą zna, a osobna lista nazw projektów zatrzymuje cały eksport, jeśli zostanie choć jedna. Przy wątpliwości nic nie wychodzi. Bieżący plik lekcji koordynatora, który wymienia klientów, w ogóle już nie wychodzi; repozytorium trzyma sprawdzoną kopię.",
+        },
+        {
+          label: "Blizna:",
+          body: "wpadka jest wierszem w rejestrze jak każda inna. Poprawka tego samego wieczoru sprawiła, że nowa reguła przestała przepisywać zwykłe słowo w pliku z danymi; ten błąd złapało publiczne CI.",
         },
       ],
     },
@@ -491,19 +568,19 @@ export const pl: Content = {
           body: "przegląda otwarte pull requesty w aktywnych repozytoriach tak, jak zrobiłby to starszy inżynier. Mechaniczne poprawki lądują jako osobne commity z dowodem; uwagi o projekcie i bezpieczeństwie zostają komentarzami do mojej decyzji.",
         },
         {
-          label: "Kontrola zdrowia (co tydzień):",
+          label: "Kontrola zdrowia (cotygodniowy zegar systemowy, włączony 15 listopada):",
           body: "skrypty sprawdzają, czy system jakości jest dalej wpięty: hooki zarejestrowane, bramki dalej blokują, które wyjątki były użyte i która rutyna zaczęła, ale nie skończyła. Nieudany albo przerwany przebieg dowolnej rutyny to czerwień.",
         },
         {
           label: "Nadzór podatności (co miesiąc):",
-          body: "skrypt czyta alerty podatności z samego GitHuba (włączone w 44 z 50 repozytoriów) i audytuje plik blokady zależności. Odróżnia „brak skanu” od „brak znalezisk”, więc pusty albo nieudany odczyt nigdy nie liczy się jako spokojny miesiąc. Poprawki to aktualizacje patch albo minor, zawsze jako pull request z dowodem.",
+          body: "skrypt czyta alerty podatności z samego GitHuba (włączone w 44 z 58 repozytoriów) i audytuje plik blokady zależności. Odróżnia „brak skanu” od „brak znalezisk”, więc pusty albo nieudany odczyt nigdy nie liczy się jako spokojny miesiąc. Poprawki to aktualizacje patch albo minor, zawsze jako pull request z dowodem.",
         },
       ],
     },
     {
       id: "fleet",
       part: 4,
-      title: "50 repozytoriów i 13, które żyją",
+      title: "58 repozytoriów i 15, które żyją",
       lead: "Większość moich projektów jest skończona. PG dalej pilnuje wszystkich, ale rutyny poświęcają czas tylko tam, gdzie dzieje się praca.",
       figure: "waffle",
     },
@@ -514,7 +591,7 @@ export const pl: Content = {
       items: [
         {
           label: "Trwała pamięć:",
-          body: "lokalna baza ponad 2600 notatek; potrzebna część ładuje się na starcie każdej sesji, a każda sesja zapisuje notatkę na koniec, więc następna zaczyna od punktu kontrolnego, a nie od zera. Jedna uczciwa luka: sesje uruchomione w tymczasowym folderze roboczym nie zawsze zostawiają zapis pracy dla tej notatki, a kontrola zdrowia to zgłasza.",
+          body: "lokalna baza ponad 3100 notatek; potrzebna część ładuje się na starcie każdej sesji, a każda sesja zapisuje notatkę na koniec, więc następna zaczyna od punktu kontrolnego, a nie od zera. Jedna uczciwa luka: sesje uruchomione w tymczasowym folderze roboczym nie zawsze zostawiają zapis pracy dla tej notatki, a kontrola zdrowia to zgłasza.",
         },
         {
           label: "Telemetria, nie odczucia:",
@@ -537,7 +614,7 @@ export const pl: Content = {
       items: [
         {
           label: "Uczciwa odpowiedź:",
-          body: "jedna funkcja jest łatwa. System na 200 tysięcy linii z niespisanymi założeniami o architekturze to miejsce, gdzie spójność się rozjeżdża. Dlatego założenia są zapisane tam, gdzie skrypt może je przeczytać: dokument architektury każdego repozytorium ma czytelny dla maszyny blok warstw i zakazanych importów, a bramka pusha blokuje nowy cykl importów albo złamaną warstwę. Stare cykle tylko ostrzegają, a historycznego długu nikt nie sprząta automatycznie.",
+          body: "jedna funkcja jest łatwa. System na 200 tysięcy linii z niespisanymi założeniami o architekturze to miejsce, gdzie spójność się rozjeżdża. Dlatego założenia są zapisane tam, gdzie skrypt może je przeczytać: dokument architektury w repozytoriach z szablonu ma czytelny dla maszyny blok warstw i zakazanych importów, a bramka pusha blokuje nowy cykl importów albo złamaną warstwę. Stare cykle tylko ostrzegają, a historycznego długu nikt nie sprząta automatycznie.",
         },
         {
           label: "Sprawdzenie zasięgu przed edycją:",
@@ -550,25 +627,111 @@ export const pl: Content = {
       ],
     },
 
+    {
+      id: "many-sessions",
+      part: 4,
+      title: "Kilka sesji naraz, jeden koordynator",
+      lead: "14 listopada prowadziłem pięć projektów równolegle, każdy we własnej sesji Claude Code. Do pilnowania całości wyznaczyłem jedną sesję, która sama nie pisze kodu. To protokół i szablony, nie platforma. Od 7 grudnia leży w publicznym repozytorium, w pg/orchestrator.",
+      items: [
+        {
+          label: "Podział ról:",
+          body: "koordynator jest dokładnie jeden. Prowadzi rejestr zadań i zbiera decyzje, które mogę podjąć tylko ja. Każdy projekt ma własną sesję i własną kopię roboczą repozytorium, a każdy plik ma jednego piszącego. Koordynator nie edytuje plików projektów, nie scala i nie wydaje pieniędzy.",
+        },
+        {
+          label: "Co robi w każdym obiegu:",
+          body: "sprawdza, czy sesje żyją i czy żadna nie stoi z otwartą pracą, choć nie czeka na mnie. Każde twierdzenie z raportu sprawdza u źródła: w stanie pull requesta, w historii gita, w pliku na dysku. Każde zgłoszone kiedykolwiek zadanie musi być w jednym stanie: zrobione z dowodem, w toku z właścicielem, czeka na mnie, odłożone albo porzucone z powodem. Wiersz bez właściciela to zgubione zadanie.",
+        },
+        {
+          label: "Raport sesji:",
+          body: "cztery linie: zrobione z dowodem, w toku, następne, odłożone albo porzucone z powodem. Ostatnia jest obowiązkowa, bo właśnie tam wychodzą na jaw zadania, które po cichu wypadły.",
+        },
+        {
+          label: "Kiedy przestać:",
+          body: "sesja z pustą kolejką robi jeden przegląd świeżym okiem. Przy pełnej pętli dwa przeglądy z rzędu bez poważnego znaleziska znaczą, że dalsze przebiegi niewiele dają, i praca nad tym projektem się kończy. Nie każdy projekt dostaje tę samą pętlę i ten sam próg: ustalam je dla każdego z osobna, zanim praca ruszy.",
+        },
+        {
+          label: "Czego nauczył pierwszy dzień:",
+          body: "19 lekcji z pierwszego dnia, 10 z trzech tygodni po nim i 15 z jednej nocy renderowania filmu 15 grudnia, każda z zaobserwowanej awarii. Kilka z nich: trzy sesje naraz uważały się za koordynatora. Sesja stanęła przy 82% okna kontekstu i nic jej nie wznowiło. Pobłażliwy weryfikator ukrył źródło, które zawodziło: u niego 10%, u surowszego 36%. Jedna wiadomość koordynatora uruchomiła w tle testy, kiedy grałem w grę. Długi render padł w jedną noc pięć razy, za każdym razem na innym sprawdzeniu, a wcześniej puszczone było tylko jedno z nich. Render zapełnił wspólny dysk z 40 do 22 GB wolnego w godzinę, a nikt go nie pilnował.",
+        },
+        {
+          label: "Zmiana metody zamiast kolejnej próby:",
+          body: "gdy ten sam etap pada drugi raz, koordynator zatrzymuje ponawianie i pyta, czemu ten rodzaj błędu w ogóle dochodzi do drogiego etapu. Najpierw tańsze sprawdzenie przed nim, potem test samego przyrządu pomiarowego na dobrych przykładach, potem porównanie środowiska z dokumentacją narzędzia. Tej nocy dźwięk filmu sprawdzany był dopiero po 30 minutach renderu na karcie graficznej; teraz te same kontrole idą w 6 minut na procesorze, zanim render ruszy. Każda taka poprawka trafia do lekcji w tej samej turze, a w pierwszym bezpiecznym momencie staje się automatycznym sprawdzeniem. Lekcja, która niczego nie złapała, wypada.",
+        },
+        {
+          label: "Czym to nie jest:",
+          body: "nic tu nie jest zautomatyzowane: rejestr to tabela w pliku edytowana ręcznie, a koordynatora uruchamiam sam. Nie ma interfejsu, demona ani bazy danych i na razie mają nie powstać. Miarą włączenia będzie dzień, w którym przy każdym sprawdzeniu żaden wiersz nie zostaje bez właściciela i żadne twierdzenie nie trafia do mnie niesprawdzone. Takiego dnia jeszcze nie zmierzyłem.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/tree/main/pg/orchestrator",
+        text: "Protokół i 44 lekcje w repozytorium →",
+      },
+    },
+
+    {
+      id: "usage-loop",
+      part: 4,
+      title: "Poprawki z użycia zamiast z nowości",
+      lead: "Przez dwa miesiące dokładałem do systemu reguły z kursów, cudzych repozytoriów i własnych awarii. 15 listopada odwróciłem kierunek: raz w tygodniu skrypt liczy z logów samego systemu, które reguły warto zmienić. Nie wywołuje modelu, więc taki tydzień kosztuje zero tokenów.",
+      items: [
+        {
+          label: "Trzy pytania do logów:",
+          body: "która reguła nie zadziałała ani razu przez sześć tygodni pracy, którą bramkę omijam częściej, niż jej słucham, i który błąd recenzenci naprawiają w kółko w różnych repozytoriach. Pierwsza to kandydat do usunięcia, druga do poluzowania albo naprawy, trzeci do zamiany w automatyczne sprawdzenie.",
+        },
+        {
+          label: "Pierwszy raport na prawdziwych danych:",
+          body: "ośmiu kandydatów, z których raport pokazuje najwyżej pięciu na tydzień. Bramkę wielkości zmiany ominąłem po blokadzie 14 razy na 14. W ciągu 28 dni recenzenci doprowadzili do naprawy braku testu ścieżki błędu 36 razy w 14 repozytoriach, cichego fallbacku 22 razy w 9, niezapisanej decyzji architektonicznej 21 razy w 9 i danych wpisanych w kod 12 razy w 8.",
+        },
+        {
+          label: "Decyzja zostaje u mnie:",
+          body: "raport niczego nie blokuje, nie usuwa i nie zmienia. Przy kandydacie wpisuję „przyjęte” albo „odrzucone”, a kandydat bez decyzji wraca za tydzień. Przyjęta zmiana idzie potem zwykłą drogą: gałąź, recenzja, moja zgoda.",
+        },
+        {
+          label: "Nowe reguły tylko tam, gdzie była awaria i luka:",
+          body: "tego samego dnia zestawiłem 188 zapisanych do tego czasu awarii (4 listopada było ich 185) z tym, co bramki naprawdę widzą, i dopisałem wykrywacze tam, gdzie awaria się zdarzyła, a nic jej nie łapało. Każdy zaczyna w trybie obserwacji: zapisuje, co by zablokował, i niczego nie blokuje. Sprawdziłem je na historii. Reguła na komendy kasujące wolumeny Dockera: 0 trafień w około 5300 komendach. Hurtowe nadawanie uprawnień w migracjach: 2 pliki na 2964. Jeden wykrywacz po recenzji wyrzuciłem, bo nie miał dziś czego wykrywać.",
+        },
+        {
+          label: "Czego jeszcze nie ma:",
+          body: "pętla i wykrywacze zostały scalone 15 listopada, a tygodniowe uruchamianie jest włączone. Martwych reguł raport na razie nie wskaże, bo potrzebuje sześciu tygodni cotygodniowych migawek, a ma dopiero pierwszą. Czy system rzeczywiście poprawia się od samego używania, będzie widać po kilku tygodniach decyzji. Dziś tego nie wiem.",
+        },
+      ],
+    },
+
     /* ── Część 6: historia i użycie ── */
     {
       id: "history",
       part: 5,
-      title: "Szesnaście wersji w 54 dni",
+      title: "Dziewiętnaście wersji w 98 dni",
       lead: "Każde wydanie odpowiadało na coś prawdziwego: audyt, porównanie z innymi projektami, awarię albo tarcie w mojej własnej pracy. Szczegóły każdej wersji są w publicznym changelogu.",
       figure: "versions",
       items: [
         {
           label: "Porównanie z 35 projektami open source (26 września):",
-          body: "agenci przeszli przez 35 publicznych repozytoriów z podobnym pomysłem i wypisali 23 rzeczy, które inni zrobili lepiej, każdą z plikiem i linią. Projekt zmian przeszedł recenzję bezpieczeństwa przed pierwszą linią kodu (15 problemów, z czego 3 zepsułyby samą recenzję), a każda nowa reguła strażnika przeszła przez 40 824 prawdziwe komendy z 2853 plików zapisów pracy, zanim mogła cokolwiek zablokować.",
+          body: "agenci przeszli przez 35 publicznych repozytoriów z podobnym pomysłem i z porównania wyszedł plan z 23 pozycjami, każda z plikiem i linią. Projekt zmian przeszedł recenzję bezpieczeństwa przed pierwszą linią kodu, a każda nowa reguła strażnika była odtwarzana na prawdziwych komendach z zapisów pracy, zanim mogła cokolwiek zablokować.",
         },
         {
           label: "Sześć poprawek jednego dnia (28 września):",
-          body: "bramka stop ufała wynikom testów zamiast kodom wyjścia, więc zepsuta konfiguracja testów mogła przejść jako „pominięte”. Sześć wydań później werdykt pochodzi wyłącznie z kodu wyjścia.",
+          body: "bramka stop ufała wynikom testów zamiast kodom wyjścia, więc zepsuta konfiguracja testów mogła przejść jako „pominięte”. Od wersji 1.2.2 werdykt pochodzi wyłącznie z kodu wyjścia.",
         },
         {
           label: "Trzy tygodnie w trybie utrzymania (4 listopada):",
           body: "1.9.0 zbiera to, co zmieniło się według reguły utrzymania: bramki mierzą same siebie, większe zmiany dostają plan przed kodem, więcej języków jest sprawdzanych po każdej edycji, a to, co agent wysyła po przeczytaniu treści z zewnątrz, trafia do dziennika. Większość działa w trybie obserwacji: liczy, nie blokuje.",
+        },
+        {
+          label: "Z czego system naprawdę korzysta (17 listopada):",
+          body: "1.10.0 dodaje rejestr, który sprawdza, z jakich źródeł system naprawdę czyta, mapę procesów trzymaną jako dane, cotygodniową pętlę, która proponuje zmiany reguł z istniejących już dzienników, i instalator, który można uruchomić ponownie bez szkód.",
+        },
+        {
+          label: "Sześć znanych wpadek, sześć kontroli (5 grudnia):",
+          body: "grudniowy eksport odpowiada na sześć sposobów, w jakie agent AI zawodzi: spis odbudowany z części folderu, zmyślone linki, przeróbka tekstu, która po cichu gubi fragmenty, wątek pracy zamknięty bez dwóch czystych rund recenzji, zakazane znaki w tekstach dla ludzi i ustępowanie pod presją bez nowych dowodów. Dodaje też kartę każdego kroku planu wykonawczego i kolejkę decyzji, które przygotowuje cotygodniowa pętla. Nowe hooki tylko zapisują albo przypominają i niczego nie blokują; reszta to narzędzia uruchamiane w razie potrzeby.",
+        },
+        {
+          label: "Cały system na widoku (7 grudnia):",
+          body: "1.11.0 dodaje części, które do tej pory żyły tylko na moim laptopie: protokół koordynatora kilku sesji naraz z 29 lekcjami, jednorazową maszynę wirtualną, która na laptopie uruchamia sprawdzenia pull requestów prywatnych repozytoriów, i kontrolę, która zatrzymuje push wydający płatne minuty GitHuba. Do tego skill kolorów oparty na słowniku kombinacji kolorów Sanzo Wady.",
+        },
+        {
+          label: "Wybór modelu, blizny i bezpieczniejszy eksport (18 grudnia):",
+          body: "1.12.0 kieruje każde wywołanie subagenta według jednej tabeli modelu i wysiłku, narzędziem znajduje powtarzające się uwagi z recenzji, których brakuje w rejestrze, i sprawia, że eksporter budujący publiczne repozytorium zamyka się przy wątpliwości, po tym jak pull request z prywatnymi ścieżkami został zamknięty bez scalenia.",
         },
       ],
     },
@@ -586,11 +749,11 @@ export const pl: Content = {
       items: [
         {
           label: "Co obiecuje instalator:",
-          body: "nigdy nie nadpisze pliku, który zmieniłeś (druga wersja ląduje obok twojej), scala twoje ustawienia zamiast je zastępować i dopisuje swoje reguły między znacznikami, więc aktualizacja wymienia tylko ten blok. Hooki gita są opcjonalne. Na koniec uruchamia autotest, a dowodem jest zielony wynik, nie słowo instalatora.",
+          body: "bez --force nie nadpisze pliku, który zmieniłeś (druga wersja ląduje obok twojej; z --force najpierw robi kopię), scala twoje ustawienia zamiast je zastępować i dopisuje swoje reguły między znacznikami, więc aktualizacja wymienia tylko ten blok. Hooki gita są opcjonalne. Na koniec uruchamia autotest, a dowodem jest zielony wynik, nie słowo instalatora.",
         },
         {
-          label: "Co zawiera publiczne 1.9.0:",
-          body: "14 hooków, 3 bramki gita, 61 narzędzi bez tokenów z 46 zestawami testów, 9 działów recenzentów, doktrynę ze 185 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 19 skilli, deinstalator i dokumentację z diagramami z tej strony: 464 pliki.",
+          label: "Co zawiera publiczny eksport (7 grudnia):",
+          body: "16 hooków, 3 bramki gita, 83 narzędzia bez tokenów z 79 zestawami testów, 9 działów recenzentów, doktrynę z 211 bliznami, szablon repozytorium z CI i parsowanymi blokami granic, definicje rutyn dla obu narzędzi, 21 skilli, protokół koordynatora, maszynę wirtualną CI, deinstalator i dokumentację z diagramami z tej strony: 615 plików.",
         },
         {
           label: "Język:",
@@ -622,18 +785,18 @@ export const pl: Content = {
       coworkSub2: "outreach · design · operacje",
       shared: "te same reguły · ta sama pamięć",
       vault: "SEJF",
-      vaultSub: "165 sekretów",
+      vaultSub: "193 sekrety",
       vaultNote1: "klucze trafiają do procesu,",
       vaultNote2: "nigdy do czatu",
       memory: "PAMIĘĆ",
-      memorySub: "2600+ notatek",
+      memorySub: "3100+ notatek",
       memoryNote1: "ładowana na starcie sesji,",
       memoryNote2: "sesje same się opisują",
       gates: "PG · BRAMKI",
       gatesList:
         "prompt · edycja · komenda · stop · commit · push · CI · review · dowód z produkcji",
       projects: "KAŻDY PROJEKT",
-      projectsSub: "50 repozytoriów: aplikacje, strony, automatyzacje",
+      projectsSub: "58 repozytoriów: aplikacje, strony, automatyzacje",
       caption:
         "PG to warstwa meta: te same bramki leżą pod każdym projektem, jakikolwiek by był. Ja wyznaczam kierunek; dowody wracają w górę.",
     },
@@ -667,7 +830,7 @@ export const pl: Content = {
         },
         {
           title: "Doktryna",
-          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "185 blizn"],
+          leaves: ["projekt przed kodem", "„gotowe” wg poziomu ryzyka", "211 blizn"],
         },
         {
           title: "Szablon repo",
@@ -683,7 +846,7 @@ export const pl: Content = {
         },
         {
           title: "Samotesty",
-          leaves: ["każda bramka ma test", "pokrycie reguła → bramka", "cotygodniowy audyt"],
+          leaves: ["każda bramka ma test", "pokrycie reguła → bramka", "audyt zdrowia"],
         },
       ],
       caption:
@@ -751,7 +914,7 @@ export const pl: Content = {
         },
       ],
       caption:
-        "Poziom wynika ze ścieżek i rozmiaru zmiany, nigdy z polecenia. Bezpieczeństwo, dane i weryfikację przy T3 recenzuje najmocniejszy model.",
+        "Poziom wynika ze ścieżek i rozmiaru zmiany, nigdy z polecenia. Bezpieczeństwo przy T3 recenzuje najmocniejszy model; dane też, gdy zmiana dotyka schematu albo migracji.",
     },
     exceptions: {
       whoLabel: "kto decyduje",
@@ -777,7 +940,7 @@ export const pl: Content = {
         {
           level: "C · tylko ja",
           who: "ja, frazą wpisaną w czacie",
-          window: "30 minut, 3 użycia (60 minut przy pracy nad samym PG)",
+          window: "30 minut, 3 użycia (60 minut i do 200 użyć przy pracy nad samym PG)",
           examples:
             "zmiany w bramkach, push na main, sekrety w commicie, osłabione CI, force-push, usunięcie repozytorium",
           tone: "b",
@@ -843,11 +1006,11 @@ export const pl: Content = {
         "analiza przyczyn: pięć „dlaczego”",
         "blizna + numer reguły",
         "bramka + test, że blokuje",
-        "każda reguła ma bramkę",
-        "cotygodniowy audyt",
+        "skrypt liczy reguły bez bramki",
+        "audyt zdrowia",
       ],
       caption:
-        "Pętla napędza się sama: cotygodniowy audyt wyłapuje kontrole, które przestały działać, i każda z nich staje się nową blizną.",
+        "Pętla napędza się sama: audyt zdrowia (cotygodniowy zegar, włączony 15 listopada) wyłapuje kontrole, które przestały działać, i każda z nich staje się nową blizną.",
     },
     matrix: {
       rows: [
@@ -973,7 +1136,7 @@ export const pl: Content = {
           before: "linia w każdym pull requeście",
           after: "zbierany z tytułów przy wydaniu",
         },
-        { gate: "zasięg rutyn", before: "każde repozytorium", after: "tylko aktywne: 13 z 50" },
+        { gate: "zasięg rutyn", before: "każde repozytorium", after: "tylko aktywne: 15 z 58" },
       ],
       caption:
         "Progi przestrojone według dziennika bramek, z odsianymi przebiegami testów. Każda zmiana mówi, jak ją cofnąć.",
@@ -1014,7 +1177,7 @@ export const pl: Content = {
     },
     vault: {
       vault: "SEJF",
-      vaultSub: "165 sekretów · self-hosted",
+      vaultSub: "193 sekrety · self-hosted",
       bridge: "POŚREDNIK",
       bridgeSub: "przekazuje do procesu",
       target: "PROCES DOCELOWY",
@@ -1023,10 +1186,11 @@ export const pl: Content = {
       caption: "Agent może użyć hasła lub klucza, którego nigdy nie zobaczy.",
     },
     cadence: {
-      status: "Stan na 4 listopada: wszystkie rutyny PG wyłączone do czasu naprawy ustawień.",
+      status:
+        "Stan na 15 listopada: rutyny PG wyłączone do czasu naprawy ustawień; kontrola zdrowia działa zamiast tego jako zegar systemowy.",
       rows: [
         { name: "Recenzja pull requestów", dots: 5, freq: "dni robocze · wraca" },
-        { name: "Kontrola zdrowia", dots: 1, freq: "co tydzień · wraca" },
+        { name: "Kontrola zdrowia", dots: 1, freq: "co tydzień · zegar od 15 listopada" },
         { name: "Nadzór podatności", dots: 1, freq: "co miesiąc · wraca" },
         { name: "Kalibracja recenzentów", dots: 1, freq: "co miesiąc · zostaje wył." },
         { name: "Przegląd podobnych projektów", dots: 1, freq: "co miesiąc · zostaje wył." },
@@ -1038,22 +1202,24 @@ export const pl: Content = {
     },
     waffle: {
       groups: [
-        { label: "aktywne w ostatnich 30 dniach", count: 13, tone: "a" },
-        { label: "skończone albo w spoczynku", count: 36, tone: "n" },
+        { label: "aktywne w ostatnich 30 dniach", count: 15, tone: "a" },
+        { label: "skończone albo w spoczynku", count: 42, tone: "n" },
         { label: "nigdy nie sprawdzane przez rutyny", count: 1, tone: "b" },
       ],
       facts: [
-        { n: "33", label: "z ochroną gałęzi, w tym 31 ścisłą" },
+        { n: "36", label: "z ochroną gałęzi, w tym 32 ścisłą" },
         { n: "44", label: "z włączonymi alertami podatności GitHuba" },
       ],
-      caption: "Jeden kwadrat to jedno repozytorium; policzone z GitHuba 4 listopada 2026.",
+      caption: "Jeden kwadrat to jedno repozytorium; policzone z GitHuba 5 grudnia 2026.",
     },
     versions: {
       ticks: [
         { day: 0, label: "12 wrz" },
         { day: 19, label: "1 paź" },
         { day: 32, label: "14 paź" },
-        { day: 53, label: "4 lis" },
+        { day: 66, label: "17 lis" },
+        { day: 86, label: "7 gru" },
+        { day: 97, label: "18 gru" },
       ],
       points: [
         { v: "1.0.0", date: "12 wrz", day: 0, theme: "pierwszy publiczny eksport Prompt-Guard" },
@@ -1105,6 +1271,19 @@ export const pl: Content = {
         },
         { v: "1.8.0", date: "14 paź", day: 32, theme: "proporcjonalność, potem tryb utrzymania" },
         { v: "1.9.0", date: "4 lis", day: 53, theme: "pomiar w trybie utrzymania" },
+        { v: "1.10.0", date: "17 lis", day: 66, theme: "z jakich źródeł system naprawdę korzysta" },
+        {
+          v: "1.11.0",
+          date: "7 gru",
+          day: 86,
+          theme: "koordynator i maszyna wirtualna CI na widoku",
+        },
+        {
+          v: "1.12.0",
+          date: "18 gru",
+          day: 97,
+          theme: "model z tabeli, blizny z narzędzia, bezpieczniejszy eksport",
+        },
       ],
       caption:
         "Pasek ma jedną komórkę na dzień; wypełniona komórka to wydanie, a liczba oznacza kilka wydań tego dnia.",
@@ -1121,14 +1300,14 @@ export const pl: Content = {
           idea: "Każda awaria staje się kontrolą",
           before: "pomyłka, a potem obietnica, że będziemy ostrożniejsi",
           after: "blizna zapisana z przyczyną, a potem nowa bramka albo punkt listy kontrolnej",
-          why: "185 prawdziwych awarii jest skatalogowanych jako blizny, a każdy punkt listy kontrolnej wskazuje jedną z nich",
+          why: "211 prawdziwych awarii jest skatalogowanych jako blizny, a każdy punkt listy kontrolnej wskazuje incydent albo źródło",
         },
         {
           idea: "Dowód, nie deklaracja",
           before: "„gotowe”, bo agent tak mówi",
           after:
             "komenda się wykonała, wynik sprawdzono, a raport kończy się słowem VERIFIED, UNVERIFIED albo FAILED",
-          why: "w jednym benchmarku 75,8% sukcesów zgłoszonych przez agentów AI nie miało dowodu",
+          why: "w jednym benchmarku 75,8% porażek agentów kodujących, którzy sami oceniali wynik, zostało zgłoszonych jako sukces",
         },
       ],
       beforeLabel: "Zamiast",
@@ -1144,7 +1323,7 @@ export const pl: Content = {
       guards: [
         {
           label: "Pieczęć:",
-          body: "sumy kontrolne na warstwie kontrolnej; zmiana poza oknem, które otworzyłem, pokazuje się w następnej sesji i w cotygodniowym audycie",
+          body: "sumy kontrolne na warstwie kontrolnej; zmiana poza oknem, które otworzyłem, pokazuje się w następnej sesji i w audycie zdrowia",
         },
         {
           label: "Rozszerzenia:",
@@ -1175,7 +1354,7 @@ export const pl: Content = {
         { title: "próba na sucho", detail: "pokazuje plan i niczego nie rusza", tone: "a" },
         {
           title: "instalacja",
-          detail: "kopiuje do ~/.claude i nigdy nie nadpisze pliku, który zmieniłeś",
+          detail: "kopiuje do ~/.claude i bez --force nie nadpisze pliku, który zmieniłeś",
           tone: "a",
         },
         {
@@ -1185,7 +1364,7 @@ export const pl: Content = {
         },
       ],
       rollback: "deinstalator jest w tym samym repozytorium",
-      caption: "Publiczne 1.9.0: 464 pliki oczyszczone z prywatnych danych.",
+      caption: "Publiczny eksport z 7 grudnia: 615 plików oczyszczonych z prywatnych danych.",
     },
   },
   explain: explainPl,

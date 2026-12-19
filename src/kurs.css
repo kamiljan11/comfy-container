@@ -1,0 +1,3070 @@
+/* ============================================================
+   /kurs — light "notebook with drawings" template.
+   Loaded only by src/routes/kurs.tsx. The site is dark; while .kurs-page is mounted
+   the site tokens switch to light, so the shared header and footer turn light too.
+   ============================================================ */
+
+html:has(.kurs-page) {
+  --bg: #f6f8f7;
+  --bg-alt: #eef3f2;
+  --bg-deep: #e6eeed;
+  --surface: #ffffff;
+  --surface-2: #f1f5f4;
+  --border: rgba(16, 34, 43, 0.1);
+  --border-2: rgba(16, 34, 43, 0.18);
+  --border-teal: rgba(14, 116, 144, 0.35);
+  --teal: #0e7490;
+  --teal-2: #0b5f76;
+  --teal-dim: #d5ecef;
+  --teal-glow: rgba(14, 116, 144, 0.08);
+  --teal-glow-2: rgba(14, 116, 144, 0.16);
+  --text: #10222b;
+  --text-2: #4b5f68;
+  --muted: #8a9aa1;
+  --k-ink: #10222b;
+  --k-ink-2: #4b5f68;
+  --k-paper: #ffffff;
+  --k-accent: #0e7490;
+  --k-accent-ink: #0b5f76;
+  --k-marker: #ffe58a;
+  /* the thread running back up, and the robot's moods (eater, happy) */
+  --k-rewind: #f97316;
+  --k-danger: #e5383b;
+  --k-happy: #3a86ff;
+  /* the lens's blueprint, the bug hunt's bugs, and Claude's orange */
+  --k-bp: #0b1220;
+  --k-bp-grid: rgba(96, 165, 250, 0.14);
+  --k-bp-ink: #60a5fa;
+  --k-bp-tag: #2563eb;
+  --k-bp-label: #ffffff;
+  --k-bp-hex: #93c5fd;
+  --k-bug-violet: #a78bfa;
+  --k-bug-green: #4ade80;
+  --k-claude: #d97757;
+  --k-crab-eye: #1f1e1d;
+  --k-line: rgba(16, 34, 43, 0.12);
+  --k-grid: rgba(14, 116, 144, 0.06);
+  color-scheme: light;
+  background: var(--bg);
+}
+html:has(.kurs-page) body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The header stays dark like on every other page (Kamil 2026-12-18): the light tokens above are
+   put back to the site's dark ones inside the bar and the mobile menu, so only the page turns light. */
+html:has(.kurs-page) .nav,
+html:has(.kurs-page) .mobile-menu {
+  --bg: #06101a;
+  --bg-alt: #09161f;
+  --bg-deep: #040c14;
+  --surface: #0e1e2a;
+  --surface-2: #122530;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-2: rgba(255, 255, 255, 0.13);
+  --border-teal: rgba(8, 145, 178, 0.3);
+  --teal: #0891b2;
+  --teal-2: #22d3ee;
+  --teal-dim: #0a3a4a;
+  --teal-glow: rgba(8, 145, 178, 0.09);
+  --teal-glow-2: rgba(8, 145, 178, 0.2);
+  --text: #e0eff5;
+  --text-2: #7fb5c8;
+  --muted: #2d5568;
+  color: var(--text);
+}
+html:has(.kurs-page) .sf-sig {
+  filter: brightness(0);
+  opacity: 0.85;
+}
+html:has(.kurs-page) .sf {
+  background: var(--bg-alt);
+}
+
+/* ── page frame ── */
+.kurs-page {
+  font-family: var(--font-body);
+  color: var(--k-ink);
+  background-color: var(--bg);
+  /* faint notebook grid */
+  background-image:
+    linear-gradient(var(--k-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--k-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  overflow-x: clip;
+}
+.kurs-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+/* narrow sections keep the page's left edge; only the content is narrower */
+.kurs-narrow > * {
+  max-width: 760px;
+}
+.kurs-section {
+  padding: 88px 0;
+  scroll-margin-top: 130px;
+}
+.kurs-section + .kurs-section {
+  border-top: 1px dashed var(--k-line);
+}
+
+/* ── type ── */
+.kurs-h1 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 18px 0 20px;
+  text-wrap: balance;
+}
+/* "01 · Problem" over a section heading (point 13) */
+.kurs-page .kurs-eyebrow {
+  /* .kurs-page p sets body text size and spacing: a label is smaller and sits tight on its heading */
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-ink-2);
+}
+.kurs-eyebrow-n {
+  color: var(--k-accent-ink);
+  margin-right: 6px;
+}
+.kurs-eyebrow-n::after {
+  content: " ·";
+  color: var(--k-ink-2);
+}
+.kurs-h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.kurs-page h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.kurs-page p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--k-ink-2);
+  margin: 0 0 12px;
+}
+.kurs-lead {
+  font-size: 1.18rem;
+  max-width: 54ch;
+}
+.kurs-note {
+  max-width: 68ch;
+  font-size: 1rem;
+}
+
+/* marker word in the H1 */
+.kurs-mark {
+  position: relative;
+  display: inline;
+  z-index: 0;
+  background: linear-gradient(transparent 62%, var(--k-marker) 62% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.kurs-marker {
+  display: none;
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.06em;
+  width: 104%;
+  height: 0.42em;
+  z-index: -1;
+  overflow: visible;
+}
+.kurs-marker path {
+  fill: none;
+  stroke: var(--k-marker);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: kurs-draw 0.9s 0.35s var(--ease-expo) both;
+}
+
+/* ── buttons & links ── */
+.kurs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--k-ink);
+  background: var(--k-accent);
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--k-ink);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.2s;
+}
+.kurs-btn:hover {
+  background: var(--k-accent-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--k-ink);
+}
+.kurs-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--k-ink);
+}
+.kurs-btn:focus-visible,
+.kurs-link:focus-visible,
+.kurs-page summary:focus-visible,
+.kurs-chip input:focus-visible + span {
+  outline: 3px solid var(--k-accent);
+  outline-offset: 3px;
+}
+.kurs-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.kurs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--k-accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.kurs-link:hover {
+  text-decoration-color: var(--k-marker);
+}
+
+/* ── hero ── */
+.kurs-hero {
+  padding: 168px 0 72px;
+}
+.kurs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+.kurs-lang-note {
+  display: block;
+  border-color: var(--k-ink) !important;
+  background: var(--k-marker) !important;
+  max-width: 60ch;
+  padding: 8px 14px;
+  border: 1.5px solid var(--k-line);
+  border-radius: 12px;
+  background: var(--k-paper);
+  font-size: 1rem;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+}
+.kurs-lang-note strong {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  color: var(--k-ink);
+}
+.kurs-lang-note > span:last-child {
+  display: block;
+  margin-top: 2px;
+  color: var(--k-ink-2);
+}
+.kurs-flag {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: 1px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: linear-gradient(#fff 0 50%, #dc143c 50% 100%);
+  color: var(--k-ink);
+  border: 1px solid var(--k-line);
+  text-shadow: 0 0 2px #fff;
+}
+/* a block of its own width, not inline-block: an inline box sits on a line with the font's strut,
+   and the x-ray copy (pinned sizes) lost that strut and shifted the whole column by 5 px */
+.kurs-edition {
+  display: block;
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--k-ink);
+  border-radius: 6px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--k-ink);
+  background: var(--k-paper);
+}
+.kurs-lang-note + .kurs-edition {
+  margin-top: 14px;
+}
+.kurs-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kurs-facts li {
+  padding: 6px 14px;
+  border: 1.5px dashed var(--k-accent);
+  border-radius: 999px;
+  background: var(--k-paper);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--k-ink);
+}
+.kurs-hero-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 26px;
+}
+.kurs-hero-arrow {
+  width: 70px;
+  height: 46px;
+  color: var(--k-ink-2);
+}
+.kurs-status {
+  margin-top: 18px !important;
+  font-size: 1rem !important;
+}
+
+/* hero stairs drawing */
+.kurs-stairs {
+  margin: 0;
+  padding: 14px 10px 6px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, rgba(14, 116, 144, 0.1) 27px 28px), var(--k-paper);
+  border: 2px solid var(--k-ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--k-ink);
+  transform: rotate(0.6deg);
+}
+.kurs-stairs svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kurs-stairs path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kurs-stairs-margin {
+  stroke: rgba(220, 20, 60, 0.35);
+  stroke-width: 1.5;
+}
+.kurs-step-block {
+  fill: #fff !important;
+  stroke: var(--k-ink);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+}
+.kurs-step.is-later .kurs-step-block {
+  fill: transparent !important;
+  stroke: var(--k-ink-2);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 6;
+  animation: none;
+}
+.kurs-step-tread {
+  stroke: var(--k-accent);
+  stroke-width: 6;
+}
+.kurs-step-badge circle {
+  fill: var(--k-marker);
+  stroke: var(--k-ink);
+  stroke-width: 2;
+}
+.kurs-step-badge text {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 16px;
+  fill: var(--k-ink);
+}
+.kurs-step-label {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16px;
+  fill: #4b5f68;
+}
+.kurs-step-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 17px;
+  fill: var(--k-ink);
+}
+.kurs-step.is-later .kurs-step-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  fill: #4b5f68;
+}
+.kurs-step .kurs-sketch path {
+  stroke: var(--k-accent);
+  stroke-width: 2.2;
+}
+.kurs-stairs-ground {
+  stroke: var(--k-ink);
+  stroke-width: 2.2;
+  stroke-dasharray: 1;
+}
+/* the bar on top: this drawing is the answer to the terminal's "narysuj drogę od zera" */
+.kurs-stairs .kurs-stairs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -14px -10px 10px;
+  padding: 8px 14px;
+  font-family: var(--ki-mono);
+  font-size: 12.5px;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border-radius: 16px 16px 0 0;
+}
+.kurs-stairs-status {
+  margin-left: auto;
+  color: var(--k-accent);
+}
+.kurs-stairs[data-draw-state="drawing"] .kurs-stairs-status::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
+}
+/* the pencil drawing it; only while drawing */
+.kurs-stairs-pencil {
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.kurs-stairs-pencil[data-on] {
+  opacity: 1;
+}
+.kurs-stairs .kurs-pencil-body {
+  fill: var(--k-marker);
+  stroke: var(--k-ink);
+  stroke-width: 1.6;
+}
+.kurs-stairs .kurs-pencil-tip {
+  fill: var(--k-ink);
+}
+.kurs-stairs .kurs-pencil-end {
+  fill: var(--k-accent);
+  stroke: var(--k-ink);
+  stroke-width: 1.6;
+}
+.kurs-stairs-figure .kurs-stairs-crown {
+  fill: var(--k-marker);
+  stroke-linejoin: round;
+}
+.kurs-stairs-figure .kurs-stairs-cape {
+  fill: color-mix(in srgb, var(--k-danger) 22%, transparent);
+}
+.kurs-stairs-figure path,
+.kurs-stairs-figure circle,
+.kurs-stairs-you path {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.kurs-stairs-you text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  fill: var(--k-accent-ink);
+}
+.kurs-stairs-flag path {
+  stroke: var(--k-ink);
+  stroke-width: 2.2;
+}
+.kurs-stairs-flag .kurs-flag-cloth {
+  fill: var(--k-marker);
+}
+.kurs-stairs-cap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── sketches (icons) ── */
+.kurs-sketch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kurs-card-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--k-accent);
+  margin-bottom: 12px;
+}
+.kurs-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ── cards ── */
+.kurs-cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.kurs-card,
+.kurs-step-card {
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-ink);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 4px 4px 0 var(--k-line);
+}
+.kurs-card p,
+.kurs-step-card p {
+  margin: 0;
+}
+
+/* ── program ── */
+.kurs-levels {
+  position: relative;
+  display: grid;
+  gap: 34px;
+  margin-top: 36px;
+  padding-left: 30px;
+}
+/* the drawn path along the program */
+.kurs-levels::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(var(--k-line) 0 10px, transparent 10px 16px);
+}
+/* the walked part of the path: fills to the reader's progress (--p from useScrollProgress; 1 with
+   no JS or reduced motion) */
+.kurs-levels::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(var(--k-accent) 0 10px, transparent 10px 16px);
+  clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0);
+}
+.kurs-path-dot {
+  position: absolute;
+  z-index: 2;
+  left: 3px;
+  top: calc(10px + var(--p, 1) * (100% - 20px) - 7px);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  border: 2px solid var(--k-paper);
+  box-shadow: 0 0 0 2px var(--k-accent);
+  pointer-events: none;
+}
+/* a level lights up once the marker has reached it */
+.kurs-level .kurs-level-step {
+  transition:
+    background-color 0.3s,
+    transform 0.3s var(--ease-expo, ease-out);
+}
+.kurs-levels[style*="--p"] .kurs-level:not([data-reached]) .kurs-level-step {
+  background: var(--k-paper);
+  transform: scale(0.9);
+}
+.kurs-level-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.kurs-level-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-left: -50px;
+  border-radius: 50%;
+  border: 2px solid var(--k-ink);
+  background: var(--k-marker);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--k-ink);
+}
+.kurs-level-head p {
+  margin: 0;
+}
+.kurs-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.kurs-lesson details {
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-line);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.kurs-lesson details[open] {
+  border-color: var(--k-ink);
+}
+.kurs-lesson summary {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.kurs-lesson summary::-webkit-details-marker,
+.kurs-faq summary::-webkit-details-marker {
+  display: none;
+}
+.kurs-lesson-n {
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: var(--k-accent);
+}
+.kurs-lesson-title {
+  font-weight: 600;
+  color: var(--k-ink);
+}
+.kurs-lesson-meta {
+  font-size: 0.82rem;
+  color: var(--k-ink-2);
+  white-space: nowrap;
+}
+.kurs-lesson-body {
+  padding: 0 16px 16px 62px;
+}
+.kurs-outcome {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: var(--k-ink-2);
+}
+.kurs-outcome strong {
+  color: var(--k-ink);
+}
+.kurs-lesson-body .kurs-myth-chip {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+}
+/* the lesson's films: one row each, numbered like the course (1.1, 1.2), on a quiet panel */
+.kurs-films {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  border-top: 1.5px dashed var(--k-line);
+}
+.kurs-films li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 8px 0;
+  color: var(--k-ink);
+  line-height: 1.45;
+}
+.kurs-films li + li {
+  border-top: 1px solid color-mix(in srgb, var(--k-line) 60%, transparent);
+}
+.kurs-film-n {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-accent);
+}
+.kurs-myth-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--k-marker);
+  color: var(--k-ink) !important;
+  font-size: 1rem;
+}
+.kurs-later {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 34px;
+}
+.kurs-later-card {
+  border: 1.5px dashed var(--k-ink-2);
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: transparent;
+}
+.kurs-later-card h3 span {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--k-ink-2);
+}
+.kurs-later-card p {
+  margin: 0;
+  font-size: 1rem;
+}
+.kurs-mid-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* ── how a lesson works ── */
+.kurs-steps {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  counter-reset: kstep;
+}
+.kurs-step-card {
+  position: relative;
+  counter-increment: kstep;
+}
+.kurs-step-card::before {
+  content: counter(kstep);
+  position: absolute;
+  top: -14px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--k-ink);
+  background: var(--k-marker);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ── author ── */
+.kurs-author {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.kurs-author-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0 14px;
+}
+.kurs-author-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--k-ink);
+  box-shadow: 4px 4px 0 var(--k-ink);
+  flex: none;
+}
+.kurs-author-head .kurs-author-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.kurs-author-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--k-ink) !important;
+}
+.kurs-voice {
+  background: var(--k-paper);
+  border: 2px solid var(--k-ink);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 5px 5px 0 var(--k-marker);
+}
+
+/* ── free start ── */
+.kurs-free-box {
+  max-width: calc(1120px - 48px);
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  background: var(--teal-dim);
+  border: 2px solid var(--k-ink);
+  border-radius: 20px;
+  padding: 34px;
+}
+.kurs-free-icon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  color: var(--k-accent-ink);
+}
+.kurs-free-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 16px !important;
+}
+
+.kurs-free-cta {
+  margin-top: 22px;
+}
+
+/* ── a plain chat vs Claude set up for you ── */
+.kurs-compare {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 30px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--k-paper);
+  border: 2px solid var(--k-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.kurs-compare th,
+.kurs-compare td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--border-2);
+}
+.kurs-compare thead th {
+  border-top: 0;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--k-ink);
+}
+.kurs-compare tbody th {
+  font-weight: 700;
+  color: var(--k-ink);
+  white-space: nowrap;
+}
+.kurs-compare td {
+  color: var(--k-ink-2);
+}
+/* the column the course gets you to: marked, not shouted */
+.kurs-compare .kurs-compare-set {
+  background: var(--teal-dim);
+  color: var(--k-ink);
+}
+.kurs-compare-ref {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--k-accent-ink);
+  white-space: nowrap;
+}
+.kurs-compare-note {
+  margin-top: 18px !important;
+}
+@media (max-width: 720px) {
+  /* a phone has no room for three columns: each row becomes a card, the column names move inline */
+  .kurs-compare,
+  .kurs-compare tbody,
+  .kurs-compare tr,
+  .kurs-compare th,
+  .kurs-compare td {
+    display: block;
+  }
+  .kurs-compare thead {
+    display: none;
+  }
+  .kurs-compare tbody tr + tr {
+    border-top: 2px solid var(--k-ink);
+  }
+  .kurs-compare tbody th {
+    border-top: 0;
+    white-space: normal;
+    padding-bottom: 4px;
+  }
+  .kurs-compare td {
+    border-top: 0;
+    padding-top: 6px;
+  }
+  .kurs-compare td::before {
+    content: attr(data-col) ": ";
+    font-weight: 700;
+    color: var(--k-ink);
+  }
+}
+
+/* ── myths / who it is for ── */
+.kurs-myths {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.kurs-myth {
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-line);
+  border-radius: 16px;
+  padding: 22px;
+}
+.kurs-myth-q {
+  font-weight: 600;
+  color: var(--k-ink-2) !important;
+}
+.kurs-strike {
+  text-decoration: line-through;
+  text-decoration-color: #d9534f;
+  text-decoration-thickness: 2px;
+}
+.kurs-myth-a {
+  margin: 0 !important;
+  color: var(--k-ink) !important;
+}
+.kurs-myth-a::before {
+  content: "→ ";
+  color: var(--k-accent);
+  font-weight: 700;
+}
+
+/* ── FAQ ── */
+.kurs-faq {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.kurs-faq details {
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-line);
+  border-radius: 12px;
+}
+.kurs-faq details[open] {
+  border-color: var(--k-ink);
+}
+.kurs-faq summary {
+  position: relative;
+  min-height: 52px;
+  padding: 14px 48px 14px 18px;
+  font-weight: 600;
+  color: var(--k-ink);
+  cursor: pointer;
+  list-style: none;
+}
+.kurs-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  color: var(--k-accent);
+  transition: transform 0.2s;
+}
+.kurs-faq details[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+.kurs-faq details p {
+  padding: 0 18px 16px;
+  margin: 0;
+}
+
+/* ── signup form ── */
+.kurs-signup {
+  background: var(--k-paper);
+}
+.kurs-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+  padding: 28px;
+  border: 2px solid var(--k-ink);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 6px 6px 0 var(--k-accent);
+}
+.kurs-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.kurs-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--k-ink);
+}
+.kurs-field input {
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--k-ink-2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--k-ink);
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px; /* no iOS zoom */
+}
+.kurs-field input:focus-visible,
+.kurs-field input:focus {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 2px;
+  border-color: var(--k-accent);
+}
+.kurs-form-done:focus {
+  outline: none;
+}
+.kurs-choice {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.kurs-choice legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--k-ink);
+  margin-bottom: 10px;
+  padding: 0;
+}
+.kurs-choice-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kurs-chip {
+  position: relative;
+  cursor: pointer;
+}
+.kurs-chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.kurs-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--k-ink-2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--k-ink);
+  font-size: 0.95rem;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.kurs-chip:hover span {
+  border-color: var(--k-ink);
+}
+.kurs-chip input:checked + span {
+  background: var(--k-marker);
+  border-color: var(--k-ink);
+  font-weight: 600;
+}
+.kurs-form .kurs-btn {
+  justify-self: start;
+}
+/* ── the end of the thread: the robot jumps off its corner onto the signup button, grows arms and
+   dances around it (WaitlistForm, RobotFigure). Shown once the thread has lit the button. ── */
+.kurs-form .kurs-dance {
+  position: relative;
+  justify-self: start;
+  --orbit-x: min(150px, 34vw);
+  --orbit-y: 46px;
+}
+.kurs-dancer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease-expo, ease-out);
+}
+.kurs-dancer-y,
+.kurs-dancer-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kurs-dancer-body {
+  overflow: visible;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer {
+  opacity: 1;
+  transform: none;
+  /* an ellipse around the button: x and y swing a quarter turn apart */
+  /* a dance, not a loop: 8 swings (about 15 s), then it stands by the button (WCAG 2.2.2) */
+  animation: kurs-orbit-x 1.8s ease-in-out 8 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer-y {
+  animation: kurs-orbit-y 1.8s ease-in-out -0.9s 8 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-dancer-body {
+  animation: kurs-dance-wiggle 0.45s ease-in-out 32 alternate;
+}
+.kurs-bot-arm {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform: scale(0);
+}
+.kurs-bot-arm.is-left {
+  transform-origin: 100% 100%;
+}
+.kurs-bot-arm.is-right {
+  transform-origin: 0 100%;
+}
+.kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+  animation:
+    kurs-arm-grow 0.5s 0.3s var(--ease-expo, ease-out) forwards,
+    kurs-arm-wave 0.45s 0.8s ease-in-out 32 alternate;
+}
+.kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+  animation: kurs-bot-talk 0.36s steps(1) 40;
+}
+@keyframes kurs-orbit-x {
+  from {
+    transform: translateX(calc(-1 * var(--orbit-x)));
+  }
+  to {
+    transform: translateX(var(--orbit-x));
+  }
+}
+@keyframes kurs-orbit-y {
+  from {
+    transform: translateY(calc(-1 * var(--orbit-y)));
+  }
+  to {
+    transform: translateY(var(--orbit-y));
+  }
+}
+@keyframes kurs-dance-wiggle {
+  from {
+    transform: rotate(-12deg) translateY(0);
+  }
+  to {
+    transform: rotate(12deg) translateY(-6px);
+  }
+}
+@keyframes kurs-arm-grow {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes kurs-arm-wave {
+  from {
+    transform: scale(1) rotate(-25deg);
+  }
+  to {
+    transform: scale(1) rotate(25deg);
+  }
+}
+/* the corner robot has jumped onto the button */
+.kurs-page:has([data-thread="end"][data-lit]) .kurs-bot {
+  opacity: 0;
+  transform: translate(-30vw, -25vh) scale(0.3) rotate(-30deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-dance:has(> [data-lit]) .kurs-dancer,
+  .kurs-dance:has(> [data-lit]) .kurs-dancer-y,
+  .kurs-dance:has(> [data-lit]) .kurs-dancer-body,
+  .kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+    animation: none;
+  }
+  .kurs-dance:has(> [data-lit]) .kurs-dancer {
+    transform: translateX(calc(var(--orbit-x) * -1));
+  }
+  .kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+    animation: none;
+    transform: none;
+  }
+}
+@media print {
+  .kurs-dancer {
+    display: none;
+  }
+}
+.kurs-form-note {
+  font-size: 1rem !important;
+  margin: 0 !important;
+}
+.kurs-form-note a {
+  color: var(--k-accent-ink);
+}
+.kurs-form-error {
+  margin: 0 !important;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fde8e8;
+  color: #8a1c1c !important;
+  font-weight: 600;
+}
+.kurs-form-done {
+  margin-top: 20px;
+  padding: 28px;
+  border: 2px solid var(--k-ink);
+  border-radius: 20px;
+  background: var(--k-marker);
+}
+.kurs-form-done-title {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--k-ink) !important;
+}
+.kurs-form-done a {
+  color: var(--k-ink);
+  font-weight: 600;
+}
+.kurs-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── animations ── */
+@keyframes kurs-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes kurs-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-page *,
+  .kurs-page *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── responsive ── */
+@media (max-width: 960px) {
+  .kurs-hero-grid,
+  .kurs-author {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kurs-stairs {
+    max-width: 560px;
+  }
+  .kurs-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .kurs-hero {
+    padding: 112px 0 48px;
+  }
+  /* Kamil 2026-12-19: on a phone the stairs sit a long scroll below the hero and nobody sees them
+     drawn, so the drawing is left out (and the terminal line that asks for it: heroLinesFor) */
+  .kurs-stairs {
+    display: none;
+  }
+  .kurs-section {
+    padding: 60px 0;
+    scroll-margin-top: 80px;
+  }
+  .kurs-wrap {
+    padding: 0 18px;
+  }
+  .kurs-cards3,
+  .kurs-later,
+  .kurs-myths,
+  .kurs-steps,
+  .kurs-form-row {
+    grid-template-columns: 1fr;
+  }
+  .kurs-hero-arrow {
+    display: none;
+  }
+  .kurs-lesson summary {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .kurs-lesson-meta {
+    grid-column: 2;
+  }
+  .kurs-lesson-body {
+    padding-left: 16px;
+  }
+  .kurs-free-box {
+    flex-direction: column;
+    padding: 24px;
+  }
+  .kurs-form {
+    padding: 20px;
+  }
+  .kurs-form .kurs-btn {
+    justify-self: stretch;
+  }
+  .kurs-form .kurs-dance {
+    justify-self: stretch;
+  }
+  .kurs-form .kurs-dance .kurs-btn {
+    width: 100%;
+  }
+}
+
+/* ── /kurs/potwierdz ── */
+.kurs-confirm .kurs-section {
+  padding-top: 168px;
+  min-height: 70vh;
+}
+.kurs-confirm .kurs-form {
+  justify-items: start;
+}
+.kurs-confirm-back {
+  margin-top: 24px !important;
+}
+@media (max-width: 720px) {
+  .kurs-confirm .kurs-section {
+    padding-top: 112px;
+  }
+}
+
+/* ── polish: numerals, lesson rows ── */
+/* Syne's numerals read as letters at small sizes (0 like o); numbers use Inter */
+.kurs-level-step,
+.kurs-lesson-n,
+.kurs-step-card::before {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+.kurs-lesson summary {
+  grid-template-columns: 34px minmax(0, 1fr) auto 18px;
+}
+.kurs-lesson summary::after {
+  content: "+";
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--k-accent);
+  transition: transform 0.2s;
+}
+.kurs-lesson details[open] summary::after {
+  transform: rotate(45deg);
+}
+.kurs-lesson-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kurs-myth-q {
+  font-size: 1rem !important;
+}
+.kurs-strike {
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(185, 28, 28, 0.75);
+}
+@media (max-width: 720px) {
+  .kurs-free-box {
+    margin-inline: 18px;
+  }
+  .kurs-lesson summary {
+    grid-template-columns: 28px minmax(0, 1fr) 18px;
+  }
+  .kurs-lesson summary::after {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .kurs-lesson-meta {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* h3 in Inter: Syne's numerals ("Poziom 0", "Edycja 2") read as letters */
+.kurs-page h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.kurs-level-step {
+  position: relative;
+  z-index: 1;
+}
+.kurs-step-label {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+/* step names in Inter: Syne is too wide for a 104px step */
+.kurs-step-name {
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+}
+
+.kurs-step:not(.is-later) .kurs-step-name {
+  font-size: 15px;
+}
+.kurs-flag {
+  width: 22px;
+  height: 14px;
+  padding: 0;
+  vertical-align: -2px;
+  border-color: var(--k-ink);
+}
+
+/* ── hero intro: build session -> docks into the hero terminal (src/components/kurs/KursIntro.tsx) ── */
+.kurs-page {
+  --ki-bg: #06101a;
+  --ki-win: #0b1822;
+  --ki-line: rgba(127, 181, 200, 0.18);
+  --ki-text: #e0eff5;
+  --ki-dim: #7fb5c8;
+  --ki-accent: #22d3ee;
+  --ki-warm: #ffe58a;
+  --ki-ok: #5eead4;
+  --ki-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+.kurs-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300; /* above the site header (100) */
+  pointer-events: none; /* clicks reach the page; any click also skips (kurs.tsx) */
+}
+.kurs-intro-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 20px 0;
+  background: var(--ki-bg);
+  transition: background-color 0.5s ease;
+}
+.kurs-intro.is-dock .kurs-intro-stage {
+  background: transparent;
+}
+.kurs-intro-win {
+  width: min(760px, 100%);
+  transform-origin: 0 0;
+  font-family: var(--ki-mono);
+  font-size: clamp(12px, 1.6vw, 15px);
+  line-height: 1.7;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 1px solid var(--ki-line);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.kurs-intro-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ki-line);
+  font-family: var(--ki-mono);
+  font-size: 0.78em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ki-dim);
+}
+.kurs-intro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--ki-accent);
+}
+.kurs-intro-body {
+  padding: 18px 20px 20px;
+  min-height: 320px;
+}
+.kurs-intro-welcome {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--ki-warm);
+  border-radius: 8px;
+}
+.kurs-intro-welcome b {
+  color: var(--ki-text);
+}
+.kurs-intro-welcome b::first-letter {
+  color: var(--ki-warm);
+}
+.kurs-intro-welcome span {
+  color: var(--ki-dim);
+}
+.kurs-intro-prompt,
+.kurs-term-cmd {
+  margin: 0;
+  color: var(--ki-text);
+}
+.kurs-intro-gt {
+  color: var(--ki-dim);
+}
+.kurs-intro-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--ki-accent);
+  /* a few blinks, then it stays lit (WCAG 2.2.2: nothing blinks for more than 5 s) */
+  animation: kurs-blink 1s steps(1) 4;
+}
+.kurs-intro-line {
+  margin: 12px 0 0;
+  color: var(--ki-text);
+}
+.kurs-intro-bullet {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ki-text);
+  vertical-align: 0.1em;
+}
+.kurs-intro-line.is-done .kurs-intro-bullet {
+  background: var(--ki-ok);
+}
+.kurs-intro-agents {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0 0 0 4px;
+}
+.kurs-intro-agents li {
+  display: grid;
+  grid-template-columns: 2.2em 6.5em minmax(0, 1fr) auto;
+  gap: 8px;
+  color: var(--ki-dim);
+  opacity: 0.45;
+}
+.kurs-intro-agents li.is-run,
+.kurs-intro-agents li.is-done {
+  opacity: 1;
+}
+.kurs-intro-agents li b {
+  color: var(--ki-text);
+}
+.kurs-intro-agents li.is-done .kurs-intro-count {
+  color: var(--ki-ok);
+}
+.kurs-intro-tree {
+  color: var(--ki-line);
+}
+.kurs-intro-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kurs-intro-status {
+  margin: 12px 0 0;
+  color: var(--ki-warm);
+}
+.kurs-intro-spin {
+  display: inline-block;
+  animation: kurs-spin 1.2s linear infinite;
+}
+.kurs-intro-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  pointer-events: auto;
+  font-family: var(--ki-mono);
+  font-size: 13px;
+  color: var(--ki-dim);
+  background: none;
+  border: 0;
+  padding: 10px 6px; /* 44 px tap target with the line height */
+  min-height: 44px;
+  cursor: pointer;
+}
+.kurs-intro-skip span {
+  color: var(--ki-warm);
+}
+.kurs-intro-skip kbd {
+  font: inherit;
+  opacity: 0.7;
+}
+.kurs-intro-skip:focus-visible {
+  outline: 2px solid var(--ki-accent);
+  outline-offset: 2px;
+}
+.kurs-intro.is-dock .kurs-intro-skip {
+  opacity: 0;
+}
+
+/* hero terminal: the docked window, keeps typing */
+.kurs-hero-side {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.kurs-term {
+  font-family: var(--ki-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 2px solid var(--k-ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--k-ink);
+  overflow: hidden;
+}
+.kurs-term .kurs-intro-bar {
+  font-size: 11px;
+}
+.kurs-term-body {
+  padding: 12px 16px 14px;
+}
+.kurs-term-out {
+  margin: 0 0 6px;
+  color: var(--ki-dim);
+}
+
+/* hero build: hidden under the intro, rises after it; the stairs wait for the terminal */
+.kurs-page[data-stage="intro"] .kurs-rise,
+.kurs-page[data-stage="intro"] .kurs-hero-side {
+  opacity: 0;
+}
+/* built: each part waits for the terminal line that builds it (data-built, kurs.tsx) */
+.kurs-page[data-stage="built"] .kurs-rise {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"][data-built~="facts"] .kurs-rise[data-part="facts"],
+.kurs-page[data-stage="built"][data-built~="actions"] .kurs-rise[data-part="actions"] {
+  animation: kurs-rise 0.7s var(--ease-expo, ease-out) both;
+  animation-delay: calc(var(--rise, 0) * 120ms);
+}
+.kurs-page[data-stage="built"] .kurs-hero-side {
+  animation: kurs-fade 0.4s ease-out both;
+}
+
+@keyframes kurs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kurs-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes kurs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* no JavaScript or reduced motion: the finished page, no intro */
+@media (scripting: none) {
+  .kurs-intro {
+    display: none;
+  }
+  .kurs-page[data-stage] .kurs-rise,
+  .kurs-page[data-stage] .kurs-hero-side {
+    opacity: 1;
+  }
+  .kurs-page[data-stage] .kurs-stairs,
+  .kurs-page[data-stage] .kurs-stairs * {
+    animation-play-state: running;
+  }
+}
+/* JavaScript loaded but broken (the intro never ends): after 8 s the page shows anyway. The intro
+   takes under 5 s, so this never cuts a working one short. */
+.kurs-page[data-stage="intro"] .kurs-intro {
+  animation: kurs-failsafe-hide 0.3s 8s both;
+}
+.kurs-page[data-stage="intro"] .kurs-rise,
+.kurs-page[data-stage="intro"] .kurs-hero-side,
+.kurs-page[data-stage="intro"] .kurs-typed {
+  animation: kurs-failsafe-show 0.3s 8s both;
+}
+@keyframes kurs-failsafe-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes kurs-failsafe-show {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-intro-caret {
+    animation: none;
+  }
+  .kurs-intro {
+    display: none;
+  }
+  .kurs-page[data-stage] .kurs-rise,
+  .kurs-page[data-stage] .kurs-hero-side {
+    opacity: 1;
+  }
+}
+@media (max-width: 720px) {
+  .kurs-intro-stage {
+    padding-top: 9vh;
+  }
+  .kurs-intro-body {
+    min-height: 0;
+  }
+  .kurs-intro-agents li {
+    grid-template-columns: 1.8em 5.2em minmax(0, 1fr);
+  }
+  .kurs-intro-count {
+    display: none;
+  }
+  .kurs-term {
+    font-size: 12.5px;
+  }
+}
+
+/* the page's paragraph style (.kurs-page p) must not reach the terminals */
+.kurs-page .kurs-intro p,
+.kurs-page .kurs-term p {
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--ki-text);
+  margin: 0;
+}
+.kurs-page .kurs-intro .kurs-intro-line,
+.kurs-page .kurs-intro .kurs-intro-status {
+  margin-top: 12px;
+}
+.kurs-page .kurs-intro .kurs-intro-status {
+  color: var(--ki-warm);
+}
+.kurs-page .kurs-term .kurs-term-out {
+  margin-bottom: 6px;
+  color: var(--ki-dim);
+}
+/* room for the final lines from the start, so the hero does not shift while the terminal types */
+.kurs-page .kurs-term-body {
+  min-height: 13em;
+}
+
+/* build stage, like a page being drawn: guide lines first, the headline typed letter by letter in
+   the accent colour that settles to ink, then the rest rises (delays after the headline) */
+.kurs-hero {
+  position: relative;
+}
+.kurs-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.kurs-page[data-stage="built"] .kurs-guides {
+  display: block;
+}
+/* the construction lines stay while the hero is being built, then fade */
+.kurs-page[data-stage="built"][data-built~="stairs"] .kurs-guides {
+  animation: kurs-guides-out 0.6s ease-in 0.8s both;
+}
+.kurs-guides span {
+  position: absolute;
+  border: 0 dashed color-mix(in srgb, var(--k-accent) 45%, transparent);
+}
+.kurs-guides .is-h {
+  left: 0;
+  right: 0;
+  border-top-width: 1px;
+  transform-origin: 0 50%;
+  animation: kurs-guide-x 0.7s var(--ease-expo, ease-out) both;
+}
+.kurs-guides .is-v {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1px;
+  transform-origin: 50% 0;
+  animation: kurs-guide-y 0.7s var(--ease-expo, ease-out) 0.15s both;
+}
+.kurs-page[data-stage="intro"] .kurs-typed {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"]:not([data-built~="title"]) .kurs-typed {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-ch {
+  animation:
+    /* linear, not steps(1): Chrome can finish a 10 ms step at 69.999 of 70 ms and leave the letter
+       at opacity 0 for good (seen on "Claude": the a and u stayed invisible) */
+    kurs-ch-in 0.06s linear both,
+    kurs-ch-ink 0.9s ease-out both;
+  animation-delay: calc(var(--c, 0) * 30ms), calc(var(--c, 0) * 30ms + 0.35s);
+}
+/* a new animation name, so the marker draws again after the headline (it ran unseen under the intro) */
+.kurs-page[data-stage="built"] .kurs-marker path {
+  opacity: 0;
+}
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-marker path {
+  animation: kurs-redraw 0.9s 1s var(--ease-expo, ease-out) both;
+}
+@keyframes kurs-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes kurs-guide-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes kurs-guide-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kurs-guides-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes kurs-ch-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes kurs-ch-ink {
+  from {
+    color: var(--k-accent);
+  }
+}
+.kurs-intro-win {
+  animation: kurs-win-in 0.45s var(--ease-expo, ease-out) 0.12s both;
+}
+@keyframes kurs-win-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+@media (scripting: none) {
+  .kurs-page[data-stage] .kurs-typed {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-page[data-stage] .kurs-typed {
+    opacity: 1;
+  }
+}
+/* the highlighter sweeps in after the marked words are typed, not before */
+.kurs-page[data-stage="built"] .kurs-mark {
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+.kurs-page[data-stage="built"][data-built~="title"] .kurs-mark {
+  animation: kurs-mark-in 0.6s var(--ease-expo, ease-out) 0.8s both;
+}
+@keyframes kurs-mark-in {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* intro already seen in this session, reduced motion or a #hash link (set in <head> before the
+   first paint by kursIntroGate.ts): the finished page from the start, no intro flash. Only until
+   hydration (data-live): TanStack re-runs head scripts on client moves, so after that the stage
+   decides alone. */
+html[data-kurs-intro="skip"] .kurs-page:not([data-live]) .kurs-intro {
+  display: none;
+}
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-rise,
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-side,
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed {
+  opacity: 1;
+}
+
+/* ── the lens over the hero (HeroXray): the commands and markup under the finished page; it covers
+   the whole top section (copy, terminal, drawing) and only that ── */
+.kurs-xray {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  /* a picture of the code, not page text: Ctrl+A and copying skip it */
+  user-select: none;
+  /* a blueprint of the same hero: dark paper with a grid; the copy of the page inside it lines up
+     with the real one (HeroXray), so the lens shows what is behind each element, not a cover */
+  background-color: var(--k-bp);
+  background-image:
+    linear-gradient(var(--k-bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--k-bp-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.25s var(--ease-expo, ease-out);
+  overflow: hidden;
+}
+/* the copy: every element outlined in blue, text as a wire outline, nothing filled */
+.kurs-xr-bp,
+.kurs-xr-bp * {
+  animation: none !important;
+  transition: none !important;
+}
+.kurs-xr-bp * {
+  color: transparent !important;
+  -webkit-text-stroke: 0.7px var(--k-bp-ink);
+  background: transparent !important;
+  border-color: color-mix(in srgb, var(--k-bp-ink) 40%, transparent) !important;
+  box-shadow: none !important;
+  text-decoration-color: var(--k-bp-ink) !important;
+}
+.kurs-xr-bp svg * {
+  fill: none !important;
+  stroke: var(--k-bp-ink) !important;
+}
+.kurs-xr-box {
+  position: relative;
+  outline: 1px dashed color-mix(in srgb, var(--k-bp-ink) 75%, transparent);
+  outline-offset: 4px;
+}
+/* the terminal clips its rounded corners: in the copy it must not clip its own tag */
+.kurs-xr-bp .kurs-term.kurs-xr-box {
+  overflow: visible;
+}
+/* each element's tag: selector · font · size · the command that built it */
+.kurs-xr-box::before {
+  content: attr(data-xr-label);
+  position: absolute;
+  left: -5px;
+  bottom: calc(100% + 6px);
+  z-index: 1;
+  padding: 2px 7px;
+  font: 600 11px/1.4 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-bp-label) !important;
+  -webkit-text-stroke: 0;
+  background: var(--k-bp-tag) !important;
+  white-space: nowrap;
+}
+/* the terminal as its own bytes */
+.kurs-xr-bp .kurs-xr-hex {
+  margin: 0;
+  font: 500 11px/1.6 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-bp-hex) !important;
+  -webkit-text-stroke: 0;
+  white-space: pre;
+  overflow: hidden;
+}
+/* the secret under the badge: solid, not a wire outline like the rest of the copy */
+.kurs-xr-bp .kurs-xray-secret {
+  font: 700 0.86rem/1.4 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-marker) !important;
+  -webkit-text-stroke: 0;
+}
+
+.kurs-xray-ring {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: calc(var(--r, 130px) * 2);
+  height: calc(var(--r, 130px) * 2);
+  margin: calc(var(--r, 130px) * -1) 0 0 calc(var(--r, 130px) * -1);
+  border-radius: 50%;
+  border: 3px solid var(--k-accent);
+  box-shadow: 0 0 0 2px var(--k-paper);
+  opacity: 0;
+  /* size follows --r with no transition of its own, so the ring stays on the clipped circle */
+  transition: opacity 0.2s;
+}
+.kurs-hero[data-xray] .kurs-xray {
+  clip-path: circle(var(--r, 130px) at var(--x, 50%) var(--y, 50%));
+}
+/* one pointer under the lens: the crosshair; the page's drawn arrow (Cursor.tsx) trails a frame
+   behind and showed as a second pointer. Over a link or button the lens shuts and the arrow is back. */
+body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
+  visibility: hidden;
+}
+.kurs-hero[data-xray]:not([data-lens-shut]) .kurs-xray-ring {
+  opacity: 1;
+}
+.kurs-hero[data-xray] {
+  /* aim the lens, then click: a crosshair for the game */
+  cursor: crosshair;
+}
+/* the game: bugs in the code under the lens; caught ones get squashed */
+.kurs-xray-bug {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  fill: none;
+  stroke: var(--k-marker);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  /* clickable themselves, though the layer is not: only inside the lens (clip-path) */
+  pointer-events: auto;
+  cursor: crosshair;
+  /* they crawl around their spot: catch them where they are now (HeroXray measures them) */
+  animation:
+    kurs-bug-wander 7s ease-in-out infinite,
+    kurs-bug-crawl 0.5s ease-in-out infinite alternate;
+}
+.kurs-xray-bug:nth-of-type(2n) {
+  animation-duration: 9s, 0.45s;
+  animation-direction: reverse, alternate;
+}
+.kurs-xray-bug:nth-of-type(3n) {
+  animation-duration: 11s, 0.55s;
+  animation-delay: -4s, 0s;
+}
+@keyframes kurs-bug-wander {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 50px -24px;
+    rotate: 60deg;
+  }
+  50% {
+    translate: 24px 34px;
+    rotate: 160deg;
+  }
+  75% {
+    translate: -44px 16px;
+    rotate: 260deg;
+  }
+}
+.kurs-xray-bug .is-shell {
+  fill: color-mix(in srgb, var(--k-marker) 35%, transparent);
+}
+.kurs-xray-bug.is-ladybug .is-shell {
+  fill: color-mix(in srgb, var(--k-danger) 70%, transparent);
+}
+.kurs-xray-bug.is-spider .is-shell {
+  fill: color-mix(in srgb, var(--k-bug-violet) 55%, transparent);
+}
+.kurs-xray-bug.is-caterpillar .is-shell {
+  fill: color-mix(in srgb, var(--k-bug-green) 55%, transparent);
+}
+.kurs-xray-bug .is-dots {
+  stroke-width: 2.6;
+}
+/* the splat stays hidden until the bug is caught */
+.kurs-xray-splat {
+  fill: color-mix(in srgb, var(--k-marker) 55%, transparent);
+  stroke: none;
+  opacity: 0;
+  transform-origin: 12px 14px;
+}
+/* caught: it stops, flattens into the page and leaves a splat that fades */
+.kurs-xray-bug[data-caught] {
+  pointer-events: none;
+  /* it stops where it was caught: the squash and the splat happen there, not back at its start */
+  animation-play-state: paused;
+}
+.kurs-xray-bug[data-caught] .kurs-bug-shape {
+  transform-origin: 12px 14px;
+  animation: kurs-bug-squash 1.2s cubic-bezier(0.3, 1.6, 0.6, 1) forwards;
+}
+.kurs-xray-bug[data-caught] .kurs-xray-splat {
+  animation: kurs-splat 1.6s ease-out forwards;
+}
+@keyframes kurs-splat {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes kurs-bug-crawl {
+  from {
+    transform: translate(-3px, 0) rotate(-8deg);
+  }
+  to {
+    transform: translate(3px, -2px) rotate(8deg);
+  }
+}
+@keyframes kurs-bug-squash {
+  40% {
+    transform: scale(1.7, 0.25);
+  }
+  70% {
+    transform: scale(1.9, 0.12);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.9, 0.12);
+    opacity: 0;
+  }
+}
+.kurs-xray-score {
+  flex-basis: 100%;
+  color: var(--k-accent-ink);
+}
+/* empty until the first catch: kept in the page for screen readers, takes no room */
+.kurs-xray-score:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.kurs-xray-score[data-won] {
+  font-weight: 700;
+}
+/* the lens badge: clearly a label on the page, not a line of its copy */
+.kurs-xray-hint {
+  display: none;
+  margin: 18px 0 0;
+  padding: 6px 12px 6px 8px;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 600 0.76rem/1.35 var(--font-mono, ui-monospace, monospace);
+  color: var(--k-ink);
+  background: color-mix(in srgb, var(--k-marker) 45%, var(--k-paper));
+  border: 1.5px dashed var(--k-accent);
+  border-radius: 12px;
+  transform: rotate(-1deg);
+}
+.kurs-xray-hint-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--k-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.kurs-page[data-stage="still"] .kurs-xray-hint,
+.kurs-page[data-stairs] .kurs-xray-hint {
+  display: flex;
+}
+/* a mouse reads the hint; a touch screen gets the switch */
+.kurs-xray-hint-touch {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+/* the touch switch by default; a mouse gets the hint instead (a positive query: old browsers that
+   do not know "not (…)" still get the switch) */
+.kurs-xray-hint-fine {
+  display: none;
+}
+.kurs-xray-hint-touch {
+  display: block;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kurs-xray-hint-fine {
+    display: inline;
+  }
+  .kurs-xray-hint-touch {
+    display: none;
+  }
+}
+/* x-ray switched on by touch: a tap puts the lens there (the page still scrolls under a drag),
+   and the bugs slow down for a finger */
+.kurs-hero[data-xray-touch] .kurs-xray-bug {
+  animation-duration: 16s, 0.7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-xray {
+    transition: none;
+  }
+  /* the bugs sit still; a caught one just disappears */
+  .kurs-xray-bug,
+  .kurs-xray-bug[data-caught],
+  .kurs-xray-bug[data-caught] .kurs-bug-shape,
+  .kurs-xray-bug[data-caught] .kurs-xray-splat {
+    animation: none;
+  }
+  .kurs-xray-bug[data-caught] {
+    opacity: 0;
+  }
+}
+@media print {
+  .kurs-xray-hint {
+    display: none !important;
+  }
+}
+
+/* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
+   It goes through the page's elements (data-thread in the markup): behind each card of a row, down
+   through the program's level circles, into the author photo and back, and ends in the signup
+   button. The SVG sits under the marked elements and above the section backgrounds, so the line
+   shows in the gaps and disappears into what it passes through. A reached element lights up
+   (data-lit); a section rises in when the reading line reaches it (data-reached). Without JS or with
+   reduced motion every section is reached, so nothing is hidden. */
+.kurs-thread {
+  position: relative;
+  /* the line's z-index stays inside the thread: the fixed site header keeps drawing on top */
+  isolation: isolate;
+}
+.kurs-thread-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+/* site.css makes every <section> its own layer (z-index 1), which would paint the sections over the
+   line. Here the sections stay flat (their backgrounds under the line) and each section's content sits
+   one layer above it: the line runs behind cards, circles, photo and button, never over them. */
+.kurs-thread > .kurs-section {
+  position: relative;
+  z-index: auto;
+}
+.kurs-thread > .kurs-section > .kurs-wrap {
+  position: relative;
+  z-index: 2;
+}
+/* the "later" cards are see-through: give them paper so the line goes behind, not across the text */
+.kurs-thread .kurs-later-card[data-thread] {
+  background: var(--k-paper);
+}
+.kurs-thread-track,
+.kurs-thread-fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kurs-thread-track {
+  stroke: var(--k-line);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+}
+.kurs-thread-fill {
+  stroke: var(--k-accent);
+  stroke-width: 3;
+}
+.kurs-thread-tip {
+  fill: var(--k-accent);
+  stroke: var(--k-paper);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 70%, transparent));
+}
+/* once the thread is drawn (data-drawn) it replaces the program's own path: it runs through the level
+   circles itself. Without JS, before the first measure and on paper the program keeps its own path. */
+@media screen {
+  .kurs-thread[data-drawn] .kurs-levels::before,
+  .kurs-thread[data-drawn] .kurs-levels::after,
+  .kurs-thread[data-drawn] .kurs-path-dot {
+    display: none;
+  }
+}
+/* lit: the current has reached it */
+/* cards light up smoothly; the button and the level circles keep their own transitions */
+.kurs-thread [data-thread]:not(.kurs-btn):not(.kurs-level-step) {
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s,
+    transform 0.35s var(--ease-expo, ease-out);
+}
+.kurs-thread [data-thread][data-lit]:not(.kurs-level-step):not(.kurs-author-photo):not(.kurs-btn) {
+  border-color: var(--k-accent);
+  box-shadow:
+    4px 4px 0 color-mix(in srgb, var(--k-accent) 35%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--k-accent) 14%, transparent);
+}
+.kurs-thread [data-thread][data-lit] .kurs-card-icon {
+  color: var(--k-accent);
+}
+/* beats the program's own "not reached yet" look (.kurs-levels[style*="--p"] .kurs-level:not(...)):
+   the thread decides when a circle lights up */
+.kurs-thread .kurs-levels .kurs-level .kurs-level-step[data-lit][data-lit] {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+  color: var(--k-paper);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--k-accent) 22%, transparent);
+}
+.kurs-thread .kurs-author-photo[data-lit] {
+  border-color: var(--k-accent);
+  box-shadow:
+    4px 4px 0 var(--k-accent),
+    0 0 0 6px color-mix(in srgb, var(--k-accent) 18%, transparent);
+}
+.kurs-thread .kurs-btn[data-lit] {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--k-accent) 22%, transparent);
+}
+.kurs-thread > .kurs-section > .kurs-wrap {
+  /* quick: a reader scrolling on should not wait for the page to arrive */
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.25s var(--ease-expo, ease-out);
+}
+.kurs-thread[style*="--p"] > .kurs-section:not([data-reached]) > .kurs-wrap {
+  opacity: 0;
+  transform: translateY(28px);
+}
+/* scrolling back up: the thread runs back in orange and takes bites out of what it leaves
+   (PageThread, lib/threadEat); going down again restores everything */
+.kurs-thread-fill,
+.kurs-thread-tip {
+  transition:
+    stroke 0.3s,
+    fill 0.3s;
+}
+.kurs-thread[data-rewind] .kurs-thread-fill {
+  stroke: var(--k-rewind);
+}
+.kurs-thread[data-rewind] .kurs-thread-tip {
+  fill: var(--k-rewind);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-rewind) 70%, transparent));
+}
+/* reduced motion: nothing is eaten, the thread just runs back */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* never the signup button, and whole again under the pointer or keyboard focus: what the reader
+     comes back to read is readable */
+  .kurs-thread [data-eaten]:not([data-thread="end"]):not(:hover):not(:focus-within) {
+    /* bitten where the thread runs through it (--bite-x/-y, set by PageThread): one big mouthful
+       on the line and two at its sides, about half the element */
+    mask-image:
+      radial-gradient(ellipse 32% 46% at var(--bite-x, 100%) var(--bite-y, 0), #0000 98%, #000),
+      radial-gradient(
+        ellipse 18% 28% at calc(var(--bite-x, 100%) + 22%) calc(var(--bite-y, 0) - 20%),
+        #0000 98%,
+        #000
+      ),
+      radial-gradient(
+        ellipse 18% 28% at calc(var(--bite-x, 100%) - 20%) calc(var(--bite-y, 0) + 22%),
+        #0000 98%,
+        #000
+      );
+    mask-composite: intersect;
+    animation: kurs-chomp 0.28s ease-out;
+  }
+}
+/* the bite: a quick shake and an orange flash, so each one is seen */
+@keyframes kurs-chomp {
+  0% {
+    filter: drop-shadow(0 0 0 var(--k-rewind));
+  }
+  25% {
+    transform: translate(3px, -2px) rotate(1.5deg) scale(0.97);
+    filter: drop-shadow(0 0 10px var(--k-rewind));
+  }
+  55% {
+    transform: translate(-3px, 2px) rotate(-1.5deg) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-thread [data-eaten] {
+    animation: none;
+  }
+}
+/* the line runs from the photo to the voice card through the name: a label, so it goes behind it */
+.kurs-thread .kurs-author-name {
+  padding: 4px 14px;
+  background: var(--k-paper);
+  border: 1.5px solid var(--k-ink);
+  border-radius: 999px;
+}
+/* on paper the drawing is always whole: no half-drawn marks, no pencil */
+@media print {
+  .kurs-stairs [data-draw] {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    clip-path: none !important;
+  }
+  .kurs-stairs-pencil {
+    display: none;
+  }
+}
+/* a reached section waits for the thread (data-said, set by the page when the thread's tip gets
+   there); the robot types its line alongside. Screen only and only with motion; never for focus. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kurs-thread[data-sync][style*="--p"]
+    > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target):not(
+      :has(:target)
+    )
+    > .kurs-wrap {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+/* never hide what the keyboard is on, nor anything on paper */
+.kurs-thread[style*="--p"] > .kurs-section:focus-within > .kurs-wrap {
+  opacity: 1;
+  transform: none;
+}
+@media print {
+  .kurs-thread-svg {
+    display: none;
+  }
+  .kurs-thread[style*="--p"] > .kurs-section > .kurs-wrap {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-thread > .kurs-section > .kurs-wrap,
+  .kurs-thread [data-thread]:not(.kurs-btn):not(.kurs-level-step) {
+    transition: none;
+  }
+}
+
+/* ── the robot: the hero terminal "turned into" a small robot once it is off screen (ThreadBot) ──
+   It types what the page thread is drawing. Bottom right. (A phone has no sticky signup bar since 2026-12-19: Kamil, it took the screen
+   and pulled the eye; the robot gets that room.) */
+.kurs-bot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  /* hidden = back in the terminal: it shrinks into where the terminal is (--jump-x/-y, ThreadBot) */
+  transform: translate(var(--jump-x, 12px), var(--jump-y, 12px)) scale(0.3);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.35s ease-in,
+    transform 0.55s var(--ease-expo, ease-out);
+}
+.kurs-bot[data-shown] {
+  opacity: 1;
+  transform: none;
+  /* out of the terminal: a jump in an arc from it into the corner */
+  animation: kurs-bot-jump 0.7s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+@keyframes kurs-bot-jump {
+  from {
+    opacity: 0.4;
+    transform: translate(var(--jump-x, 0), var(--jump-y, 0)) scale(1.3) rotate(-25deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--jump-x, 0) * 0.45), calc(var(--jump-y, 0) * 0.45 - 90px))
+      scale(1.1) rotate(10deg);
+  }
+}
+.kurs-bot .kurs-bot-say {
+  margin: 0 0 22px;
+  max-width: min(320px, calc(100vw - 130px));
+  padding: 9px 12px;
+  font-family: var(--ki-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ki-text);
+  background: var(--ki-win);
+  border: 2px solid var(--k-ink);
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: 4px 4px 0 var(--k-ink);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.35s var(--ease-expo, ease-out);
+}
+/* the line has been up a while: the bubble folds into the robot, the robot stays */
+.kurs-bot[data-quiet] .kurs-bot-say {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.kurs-bot-body {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  overflow: visible;
+}
+.kurs-bot-head {
+  fill: var(--ki-win);
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+}
+.kurs-bot-screen {
+  fill: color-mix(in srgb, var(--k-accent) 18%, var(--ki-win));
+}
+.kurs-bot-eyes rect,
+.kurs-bot-mouth,
+.kurs-bot-dot,
+.kurs-bot-light {
+  fill: var(--k-accent);
+}
+.kurs-bot-antenna,
+.kurs-bot-feet {
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.kurs-bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kurs-bot-blink 4.5s infinite;
+}
+.kurs-bot[data-typing] .kurs-bot-light {
+  animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
+}
+.kurs-bot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
+   line and eats along it (--tip-x/-y: the tip on screen, set by PageThread); the speech bubble goes
+   to its right, away from the left lane */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
+    right: auto;
+    bottom: auto;
+    left: var(--tip-x, auto);
+    top: var(--tip-y, auto);
+    flex-direction: row-reverse;
+    align-items: center;
+    transform: translate(-32px, -50%);
+    transition:
+      left 0.12s linear,
+      top 0.12s linear,
+      opacity 0.3s ease-out;
+  }
+}
+/* moods (ThreadBot): eater = red eyes and angry brows while it eats its way back up; happy = blue
+   eyes and a smile when the reader turns down again */
+.kurs-bot-brows,
+.kurs-bot-smile {
+  fill: none;
+  stroke: var(--k-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kurs-bot-smile {
+  stroke: var(--k-accent);
+}
+.kurs-bot-eyes rect {
+  transition: fill 0.25s;
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-eyes rect,
+.kurs-bot[data-mood="eater"] .kurs-bot-light {
+  fill: var(--k-danger);
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-brows {
+  opacity: 1;
+}
+.kurs-bot[data-mood="eater"] .kurs-bot-screen {
+  fill: color-mix(in srgb, var(--k-danger) 16%, var(--ki-win));
+}
+.kurs-bot[data-mood="happy"] .kurs-bot-eyes rect {
+  fill: var(--k-happy);
+}
+.kurs-bot[data-mood="happy"]:not([data-typing]) .kurs-bot-smile {
+  opacity: 1;
+}
+.kurs-bot[data-mood="happy"]:not([data-typing]) .kurs-bot-mouth {
+  opacity: 0;
+}
+/* talking: the mouth opens and closes, a little unevenly, while a line is typed */
+.kurs-bot[data-typing] .kurs-bot-mouth {
+  animation: kurs-bot-talk 0.36s steps(1) infinite;
+}
+@keyframes kurs-bot-talk {
+  0% {
+    transform: scale(0.85, 2.2);
+  }
+  25% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.7, 2.8);
+  }
+  75% {
+    transform: scale(1.1, 1.4);
+  }
+}
+@keyframes kurs-bot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes kurs-bot-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 720px) {
+  .kurs-bot {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .kurs-bot .kurs-bot-say {
+    font-size: 12px;
+  }
+  .kurs-bot-body {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media print {
+  .kurs-bot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-bot,
+  .kurs-bot .kurs-bot-say,
+  .kurs-bot-eyes,
+  .kurs-bot[data-typing] .kurs-bot-mouth,
+  .kurs-bot[data-typing] .kurs-bot-light {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ── the prize for the bug hunt (ClaudeDancer): the lens opens as a portal and one dancing Claude
+   jumps out, then dances in one spot of the hero, never in the way of a click. ── */
+/* the lens as a portal when the hunt is won: the ring spins, grows, and closes */
+.kurs-hero[data-portal] .kurs-xray-ring {
+  opacity: 1;
+  border-style: dashed;
+  border-width: 4px;
+  animation: kurs-portal-ring 1.4s ease-in forwards;
+}
+.kurs-hero[data-portal] .kurs-xray {
+  clip-path: circle(130px at var(--x, 50%) var(--y, 50%));
+}
+@keyframes kurs-portal-ring {
+  30% {
+    transform: rotate(240deg) scale(1.25);
+  }
+  80% {
+    transform: rotate(600deg) scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+/* ── the dancer: one crab in a top hat, sunglasses and a bow tie (ClaudeDancer), in one spot of
+   the hero. Its spot: an inline transform from ClaudeDancer (after the portal, and on a resize).
+   Smooth eased moves on
+   transform only, so it stays on the compositor and never stutters (Kamil 2026-12-19). ── */
+.kurs-dancer-crab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+.kurs-claude {
+  /* its bottom centre stands on the spot */
+  translate: -50% -100%;
+  will-change: transform;
+}
+.kurs-dancer-crab[data-mode="portal"] .kurs-claude {
+  animation: kurs-portal-out 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes kurs-portal-out {
+  from {
+    transform: scale(0) rotate(-200deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.kurs-claude-body {
+  display: block;
+  width: 72px;
+  overflow: visible;
+}
+@media (max-width: 640px) {
+  .kurs-claude-body {
+    width: 56px;
+  }
+}
+/* Clawd's colours: the body, dark eyes; the outfit in ink, the hat band in the page accent */
+.kurs-crab-shell rect,
+.kurs-crab-claws rect,
+.kurs-claude-leg rect {
+  fill: var(--k-claude);
+}
+.kurs-crab-shell .kurs-crab-eye {
+  fill: var(--k-crab-eye);
+}
+.kurs-crab-shell .kurs-crab-glasses,
+.kurs-crab-shell .kurs-crab-knot,
+.kurs-crab-hat rect {
+  fill: var(--k-ink);
+}
+/* the bow tie in the accent, so it reads as cloth, not as a mouth */
+.kurs-crab-shell .kurs-crab-tie {
+  fill: var(--k-accent);
+}
+.kurs-crab-shell .kurs-crab-shine {
+  fill: var(--k-paper);
+  opacity: 0.55;
+}
+.kurs-crab-hat .kurs-crab-band {
+  fill: var(--k-accent);
+}
+.kurs-crab-claws,
+.kurs-claude-leg,
+.kurs-crab-hat {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+/* the routine, 4.8 s at a 0.6 s beat: bounce on the beat with side steps, raise the roof, a body
+   roll, a hop and a spin, a slide and back, a pose. The hat follows a beat late (secondary motion),
+   the claws pump on the beat, the legs step. */
+@media (prefers-reduced-motion: no-preference) {
+  .kurs-dancer-crab[data-mode="home"] .kurs-claude-body {
+    animation: kurs-crab-routine 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    transform-origin: center bottom;
+  }
+  .kurs-dancer-crab[data-mode="home"] .kurs-crab-claws {
+    animation: kurs-crab-pump 0.6s cubic-bezier(0.3, 0, 0.3, 1) infinite alternate;
+  }
+  .kurs-dancer-crab[data-mode="home"] .kurs-claude-leg {
+    animation: kurs-crab-step 0.3s ease-in-out infinite alternate;
+  }
+  .kurs-dancer-crab[data-mode="home"] .kurs-crab-hat {
+    animation: kurs-crab-hat 0.6s cubic-bezier(0.3, 0, 0.3, 1) 0.12s infinite alternate;
+  }
+}
+@keyframes kurs-crab-routine {
+  /* bounce + side steps */
+  0%,
+  12.5%,
+  25% {
+    transform: translate(0, 0) rotate(0);
+  }
+  6.25% {
+    transform: translate(-10px, -6px) rotate(-6deg);
+  }
+  18.75% {
+    transform: translate(10px, -6px) rotate(6deg);
+  }
+  /* raise the roof: up on the toes, twice */
+  31.25% {
+    transform: translate(0, -10px) scale(1.04, 0.96);
+  }
+  37.5% {
+    transform: translate(0, 0) scale(0.97, 1.03);
+  }
+  43.75% {
+    transform: translate(0, -10px) scale(1.04, 0.96);
+  }
+  /* a body roll */
+  50% {
+    transform: translate(0, 0) skewX(10deg);
+  }
+  56.25% {
+    transform: translate(0, -2px) skewX(-10deg);
+  }
+  /* a hop and a spin */
+  62.5% {
+    transform: translate(0, 0) rotate(0);
+  }
+  68.75% {
+    transform: translate(0, -22px) rotate(180deg);
+  }
+  75% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+  /* a slide out and back, then the pose */
+  84% {
+    transform: translate(18px, 0) rotate(360deg) skewX(-12deg);
+  }
+  93% {
+    transform: translate(0, 0) rotate(360deg) skewX(8deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+@keyframes kurs-crab-pump {
+  from {
+    transform: translateY(1px);
+  }
+  to {
+    transform: translateY(-3px) scaleY(1.25);
+  }
+}
+@keyframes kurs-crab-step {
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes kurs-crab-hat {
+  /* a tilt only: the brim stays on the shell */
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+/* its fanfare: a party popper fires from each claw as it pops out of the portal (fanfare() in
+   lib/dancerTrip.ts gives each piece its end point, spin and delay). Pieces fly up and out, then
+   drop a little and fade; all over within the portal jump (PORTAL_MS), on transform and opacity only. */
+.kurs-fanfare i {
+  position: absolute;
+  left: calc(var(--side) * 30px);
+  top: -34px;
+  width: 6px;
+  height: 9px;
+  margin: -4px 0 0 -3px;
+  background: var(--k-claude);
+  opacity: 0;
+  animation: kurs-fanfare var(--flight) cubic-bezier(0.15, 0.75, 0.3, 1) var(--delay) both;
+}
+.kurs-fanfare i[data-tone="1"] {
+  background: var(--k-happy);
+}
+.kurs-fanfare i[data-tone="2"] {
+  background: var(--k-bug-green);
+}
+.kurs-fanfare i[data-tone="3"] {
+  background: var(--k-bug-violet);
+  width: 9px;
+  height: 4px;
+}
+@media (max-width: 640px) {
+  .kurs-fanfare i {
+    left: calc(var(--side) * 23px);
+    top: -26px;
+    /* the crab is smaller here (56px): so are its pieces */
+    width: 5px;
+    height: 7px;
+  }
+  .kurs-fanfare i[data-tone="3"] {
+    width: 7px;
+    height: 3px;
+  }
+}
+@keyframes kurs-fanfare {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.9), var(--y)) rotate(calc(var(--turn) * 0.7)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 28px)) rotate(var(--turn)) scale(0.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* it stands in its outfit, no confetti; the portal ring does not spin */
+  .kurs-dancer-crab,
+  .kurs-dancer-crab *,
+  .kurs-hero[data-portal] .kurs-xray-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+  .kurs-fanfare {
+    display: none;
+  }
+}
+@media print {
+  .kurs-dancer-crab {
+    display: none;
+  }
+}
+
+/* phones: the robot's comment is one short line wherever it can be, so it covers as little of the
+   page as it can (Kamil 2026-12-19: smaller type on a phone). A narrow bubble in 11.5 px type broke
+   every comment into two lines over the card under it; 10 px type in a bubble as wide as the corner
+   allows keeps a section's comment on one line at 375 px. */
+@media (max-width: 640px) {
+  .kurs-bot {
+    gap: 6px;
+  }
+  .kurs-bot .kurs-bot-say {
+    /* the whole width left of the robot: 12 px edges, the 48 px robot and the gap */
+    max-width: calc(100vw - 82px);
+    margin-bottom: 14px;
+    padding: 5px 9px;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    border-radius: 9px 9px 3px 9px;
+    box-shadow: 3px 3px 0 var(--k-ink);
+  }
+  .kurs-bot-body {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* the terminal turns into the robot: as the robot jumps out (ThreadBot), the terminal shrinks toward
+   the corner it jumps to and fades; it comes back the same way */
+.kurs-term {
+  transition:
+    transform 0.5s var(--ease-expo, ease-out),
+    opacity 0.4s ease-out,
+    filter 0.4s ease-out;
+}
+.kurs-term[data-bot-out] {
+  transform: translate(18%, 30%) scale(0.35) rotate(-8deg);
+  transform-origin: right bottom;
+  opacity: 0;
+  filter: blur(2px);
+  /* gone for clicks, focus and screen readers too, once it has folded */
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--ease-expo, ease-out),
+    opacity 0.4s ease-out,
+    filter 0.4s ease-out,
+    visibility 0s 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kurs-term {
+    transition: none;
+  }
+}
+
+/* ── a phone in portrait (Kamil 2026-12-19, #55): the page measured 19.4 screens at 375×667.
+   Rows of cards become a row you swipe (the next card peeks in, so it reads as more), and the
+   program's lesson rows are one tight line each. The thread goes only through the card in view
+   (PageThread onPage). ── */
+@media (max-width: 720px) {
+  .kurs-cards3,
+  .kurs-steps,
+  .kurs-myths {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 18px;
+    margin-inline: -18px;
+    padding: 4px 18px 12px;
+    scrollbar-width: thin;
+  }
+  /* the step's number badge sits over the card's top edge: room for it inside the row */
+  .kurs-steps {
+    padding-top: 18px;
+  }
+  [data-swipe]:focus-visible {
+    outline: 2px solid var(--k-accent);
+    outline-offset: 2px;
+  }
+  .kurs-cards3 > *,
+  .kurs-steps > *,
+  .kurs-myths > * {
+    scroll-snap-align: start;
+  }
+  .kurs-lesson summary {
+    min-height: 44px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .kurs-lesson-title {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  /* the topic count is in the open row (its films); the closed row keeps only the title */
+  .kurs-lesson-meta {
+    display: none;
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .kurs-cards3,
+  .kurs-steps,
+  .kurs-myths {
+    scroll-behavior: smooth;
+  }
+}

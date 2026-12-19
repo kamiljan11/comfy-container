@@ -45,6 +45,7 @@ export const Route = createFileRoute("/case-studies")({
         description:
           "Engineering case studies by Kamil Jan Włodarczyk, AI automation & implementation engineer. How real production systems were built: the problem, the decisions and rejected alternatives, how I knew it worked, and the honest trade-offs.",
         url: "https://kamiljan.com/case-studies",
+        image: "https://kamiljan.com/og/case-studies.png",
       }),
     ],
     links: [{ rel: "canonical", href: "https://kamiljan.com/case-studies" }],
@@ -80,7 +81,7 @@ const UI: Record<
   en: {
     h1: "Case studies",
     intro:
-      "Twenty projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
+      "Twenty-three projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
     problem: "The problem",
     context: "Context & constraints",
     role: "My role.",
@@ -101,7 +102,7 @@ const UI: Record<
   pl: {
     h1: "Realizacje",
     intro:
-      "Dwadzieścia projektów, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
+      "Dwadzieścia trzy projekty, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
     problem: "Problem",
     context: "Kontekst i ograniczenia",
     role: "Moja rola.",
@@ -207,7 +208,7 @@ function CaseStudiesPage() {
         <details key={cs.slug} id={cs.slug} className="cs-fold">
           {/* Collapsed, this is one card: title, preview and a few tags are
               always visible: the same info the old separate TOC cards
-              showed, so twenty of these scan in a screen or two without a
+              showed, so twenty-three of these scan in a screen or two without a
               second, duplicate list above them. Everything else waits until
               it is opened. */}
           <summary className="cs-fold-sum">

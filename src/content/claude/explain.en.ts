@@ -28,12 +28,12 @@ export const explainEn: Explains = {
     {
       id: "vault",
       term: "Safe for passwords",
-      body: "165 passwords and API keys (the codes programs use to talk to each other) are kept in one place. A program receives a key only at the moment it needs it, like a hotel desk handing over a room key. The key never appears in the chat.",
+      body: "193 passwords and API keys (the codes programs use to talk to each other) are kept in one place. A program receives a key only at the moment it needs it, like a hotel desk handing over a room key. The key never appears in the chat.",
     },
     {
       id: "memory",
       term: "Shared notebook",
-      body: "More than 2,600 notes that the AI reads when a session starts, so it remembers decisions from weeks ago. After each session it writes a short summary of what happened, like a shift log in a factory.",
+      body: "More than 3,100 notes that the AI reads when a session starts, so it remembers decisions from weeks ago. After each session it writes a short summary of what happened, like a shift log in a factory.",
     },
     {
       id: "gates",
@@ -42,8 +42,8 @@ export const explainEn: Explains = {
     },
     {
       id: "projects",
-      term: "All 50 projects",
-      body: "50 repositories (folders of code kept under version control): apps, websites and automations. The same checks cover a client's shop and a small tool, so quality does not depend on which project it is.",
+      term: "All 58 projects",
+      body: "58 repositories (folders of code kept under version control): apps, websites and automations. The same checks cover a client's shop and a small tool, so quality does not depend on which project it is.",
     },
   ],
   mind: [
@@ -75,7 +75,7 @@ export const explainEn: Explains = {
     {
       id: "branch-4",
       term: "The written playbook",
-      body: 'Short documents read when they are needed: design before code, what "done" means at each risk level, and 185 "scars", real failures from the past. Every rule points to the mistake it came from.',
+      body: 'Short documents read when they are needed: design before code, what "done" means at each risk level, and 211 "scars", real failures from the past. Every rule points to the mistake it came from.',
     },
     {
       id: "branch-5",
@@ -90,7 +90,7 @@ export const explainEn: Explains = {
     {
       id: "branch-7",
       term: "The system tests itself",
-      body: "Every check has a test proving that it blocks its own case. A script verifies that each written rule has a matching check, and a weekly audit looks for checks that stopped working. Like the test button on a smoke alarm.",
+      body: "Every check has a test proving that it blocks its own case. A script verifies that each written rule has a matching check, and a health audit (a weekly timer, switched on November 15) looks for checks that stopped working. Like the test button on a smoke alarm.",
     },
   ],
   pipe: [
@@ -206,7 +206,7 @@ export const explainEn: Explains = {
     {
       id: "step-2",
       term: "Write the scar down",
-      body: 'The failure goes into a register as a "scar" with an ID: what happened, the proof and the rule it produced. There are 185. Each rule carries the ID of the failure behind it, so nobody has to guess why it exists.',
+      body: 'The failure goes into a register as a "scar" with an ID: what happened, the proof and the rule it produced. There are 211. Each rule carries the ID of the failure behind it, so nobody has to guess why it exists.',
     },
     {
       id: "step-3",
@@ -228,7 +228,7 @@ export const explainEn: Explains = {
     {
       id: "vault",
       term: "Self-hosted password safe",
-      body: "165 passwords and keys sit on my own server, not in someone else's cloud. The AI cannot browse them.",
+      body: "193 passwords and keys sit on my own server, not in someone else's cloud. The AI cannot browse them.",
     },
     {
       id: "bridge",
@@ -250,7 +250,7 @@ export const explainEn: Explains = {
     {
       id: "row-0",
       term: "Daily pull request review",
-      body: "On weekdays an AI reads open pull requests (proposed changes) in active projects and reports problems. Active means touched in the last 30 days: 13 of 50 today. One of three routines due to return.",
+      body: "On weekdays an AI reads open pull requests (proposed changes) in active projects and reports problems. Active means touched in the last 30 days: 15 of 58 on December 5. One of three routines due to return.",
     },
     {
       id: "row-1",
@@ -520,7 +520,7 @@ export const explainEn: Explains = {
     {
       id: "row-5",
       term: "Routines' scope",
-      body: "Routines are checks that run on a schedule. When they run, they look only at the 13 of 50 repositories with real work in the last 30 days. Right now they are switched off until their setup is fixed.",
+      body: "Routines are checks that run on a schedule. When they run, they look only at the 15 of 58 repositories with real work in the last 30 days. Right now they are switched off until their setup is fixed.",
     },
   ],
   limits: [
@@ -574,12 +574,12 @@ export const explainEn: Explains = {
     {
       id: "group-2",
       term: "Never checked by routines",
-      body: "One repository is never part of the routines' runs. It is still counted here, so the total stays 50.",
+      body: "One repository is never part of the routines' runs. It is still counted here, so the total stays 58.",
     },
     {
       id: "fact-0",
       term: "Branch protection",
-      body: "A GitHub setting that stops a change from reaching the main branch without passing its checks. 33 repositories have it, 31 of them strict: the checks must pass on the latest code, not on an older copy.",
+      body: "A GitHub setting that stops a change from reaching the main branch without passing its checks. 36 repositories have it, 32 of them strict: the checks must pass on the latest code, not on an older copy.",
     },
     {
       id: "fact-1",
@@ -591,7 +591,7 @@ export const explainEn: Explains = {
     {
       id: "strip",
       term: "The calendar strip",
-      body: "One cell per day, from September 12 to November 4. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.",
+      body: "One cell per day, from September 12 to December 18. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.",
     },
     {
       id: "number",
@@ -601,12 +601,12 @@ export const explainEn: Explains = {
     {
       id: "compare",
       term: "Compared with others",
-      body: "Agents went through 35 public projects with a similar idea and listed 23 things they did better, each with a file and line. The design of the changes was reviewed for security before any code was written.",
+      body: "Agents went through 35 public projects with a similar idea and the comparison produced a plan of 23 items, each with a file and line. The design of the changes was reviewed for security before any code was written.",
     },
     {
       id: "patches",
       term: "Six fixes in one day",
-      body: "The stop gate believed what the tests printed instead of their exit code, the number a program returns when it ends, so a broken test setup could pass as skipped. Six patch releases later, a verdict comes only from the exit code.",
+      body: "The stop gate believed what the tests printed instead of their exit code, the number a program returns when it ends, so a broken test setup could pass as skipped. Since version 1.2.2 a verdict comes only from the exit code.",
     },
   ],
   install: [
@@ -623,7 +623,7 @@ export const explainEn: Explains = {
     {
       id: "step-2",
       term: "Install",
-      body: "Files go into ~/.claude, the folder Claude Code reads its settings from. A file you changed is never overwritten: the new version lands next to yours, settings are merged, and the rules sit between markers so an update replaces only that block.",
+      body: "Files go into ~/.claude, the folder Claude Code reads its settings from. A file you changed is not overwritten without --force: the new version lands next to yours, settings are merged, and the rules sit between markers so an update replaces only that block.",
     },
     {
       id: "step-3",
@@ -633,7 +633,7 @@ export const explainEn: Explains = {
     {
       id: "back",
       term: "Uninstaller",
-      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public 1.9.0 has 464 files, cleaned of private data.",
+      body: "The same repository has an uninstaller, so trying the system does not lock you in. The public export of December 7 has 615 files, cleaned of private data.",
     },
   ],
 };

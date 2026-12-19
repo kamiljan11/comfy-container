@@ -101,9 +101,11 @@ describe("both languages", () => {
         .map((o) =>
           o === "own product"
             ? "produkt własny"
-            : o === "own venture"
-              ? "własne przedsięwzięcie"
-              : o,
+            : o === "co-owned product"
+              ? "produkt współwłasny"
+              : o === "own venture"
+                ? "własne przedsięwzięcie"
+                : o,
         ),
     );
   });

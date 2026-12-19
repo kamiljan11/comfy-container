@@ -1,7 +1,7 @@
 import { type CaseStudy } from "./caseStudies";
 
 /**
- * Polish edition of the twenty case studies in ./caseStudies.ts — same slugs,
+ * Polish edition of the twenty-three case studies in ./caseStudies.ts — same slugs,
  * same order, same facts. Translated one study at a time and then checked by
  * an independent reviewer against the English original for anything that
  * changed a number, a date, a name or a claim (2026-09-13). The stack lists
@@ -895,7 +895,7 @@ export const FEATURED_PL: CaseStudy[] = [
     slug: "fleet-manager-saas-replacement",
     title: "Wymiana SaaS-u do wynajmu, a potem audyt własnej migracji",
     resultsPreview:
-      "Wypożyczalnia działała na płatnym SaaS-ie bez eksportu i bez API, do którego moglibyśmy się dobić, więc wyciągnąłem dane scrapingiem i zbudowałem zamiennik: jedną oś czasu zasobów dla całej floty, kartoteki klientów, generowane umowy z protokołami zdawczo-odbiorczymi i alerty przed wygaśnięciem dat ubezpieczenia i przeglądu. Potem zrobiłem audyt własnej migracji i okazało się, że po cichu zgubiła 32 z 82 wpisów kalendarza, w tym pięć aktywnych blokad na busach, które nowa aplikacja pokazywała jako wolne. Ruszyła produkcyjnie 1 lipca i od tego czasu jest codziennym narzędziem wypożyczalni. To jakieś pięć tygodni, a nie sezon. Największa rzecz, której wciąż nie robi, to pilnowanie pieniędzy.",
+      "Wypożyczalnia działała na płatnym SaaS-ie bez eksportu i bez API, do którego moglibyśmy się dobić, więc wyciągnąłem dane scrapingiem i zbudowałem zamiennik: jedną oś czasu zasobów dla całej floty, kartoteki klientów, generowane umowy z protokołami zdawczo-odbiorczymi i alerty przed wygaśnięciem dat ubezpieczenia i przeglądu. Potem zrobiłem audyt własnej migracji i okazało się, że po cichu zgubiła 32 z 82 wpisów kalendarza, w tym pięć aktywnych blokad na busach, które nowa aplikacja pokazywała jako wolne. Ruszyła produkcyjnie 1 lipca i była codziennym narzędziem wypożyczalni aż do jej zamknięcia we wrześniu 2026. To było jakieś dziesięć tygodni, a nie sezon. Największa rzecz, której nigdy nie robiła, to pilnowanie pieniędzy.",
     problem:
       "Wszystko, co wypożyczalnia wiedziała, leżało w płatnym SaaS-ie, który nie chciał tego oddać. Bez eksportu i bez API, do którego dałoby się dobić z zewnątrz produktu. Jeśli chcieliśmy mieć własną historię rezerwacji, jedyną drogą na zewnątrz było odczytanie jej z ekranu.\n\nTo narzędzie dzieliło też rezerwacje i blokady na dwa osobne byty, a lista rezerwacji pokazywała tylko jeden z nich. Więc uczciwa odpowiedź na pytanie „ile mamy rezerwacji” zależała od tego, na który ekran się patrzyło. Myślałem, że mamy 33 rezerwacje. W kalendarzu były 82 wpisy.\n\nI płaciliśmy co miesiąc za mnóstwo rzeczy, których nigdy nie dotykaliśmy, a brakowało jedynej, która naprawdę miała znaczenie na co dzień: widoku każdego pojazdu jako równoległego toru na jednej osi czasu, z rezerwacjami, blokadami i serwisem na tej samej osi.",
     context:
@@ -1465,6 +1465,208 @@ export const FEATURED_PL: CaseStudy[] = [
       "Self-built uptime monitor (Actions cron + Issues)",
       "Supply-chain IOC scanner",
       "One-command repo bootstrap (fleet templates)",
+    ],
+  },
+  {
+    slug: "worktime-human-and-agent-hours",
+    title: "Rozliczanie godzin, kiedy połowę pracy robią agenci",
+    resultsPreview:
+      "Narzędzie, które liczy godziny ludzi i ich agentów AI w podziale na projekty klientów, z danych, które każdy komputer już ma: zapisów sesji Claude Code i historii gita. Zakończone dni zamrażają się w rejestrze, w którym każdy wpis jest powiązany skrótem z poprzednim, z komputera wychodzą tylko dzienne sumy, a minuta, której nie da się przypisać do klienta z podanym powodem, nigdy nie trafia po cichu na fakturę. Tylko biblioteka standardowa Pythona, 611 testów na Linuksie i Windowsie.",
+    problem:
+      "Kiedy klient płaci za godziny, uczciwe pytanie brzmi: co się działo w tych godzinach? Z agentami AI część pracy idzie wtedy, gdy ja robię coś innego, a jedna sesja Claude Code potrafi w połowie przejść z kodu jednego klienta do kodu drugiego. Stoper włączany i wyłączany ręcznie nie widzi czasu agentów, za to łapie moje przerwy na kawę. Odtwarzanie tygodnia z pamięci w piątek jest jeszcze gorsze: daje dokładnie tę liczbę, której klient ufa najmniej.\n\nChciałem godzin, które same się tłumaczą: każda rozliczona minuta przypisana do projektu razem z powodem, dla którego tam trafiła.",
+    context:
+      "Prace dla klientów rozliczamy we dwóch: ja na Linuksie, mój wspólnik na Windowsie. Obaj pracujemy z agentami Claude Code. Zapisy, które zostawiają ci agenci, zawierają polecenia, ścieżki plików i dane klienta, więc nie mogą opuścić komputera, na którym powstały. Jeden opiekun kodu, zero budżetu na nowe serwery, a instalacja po stronie wspólnika ma się sprowadzać do jednego polecenia i skrótu na pulpicie.\n\nNarzędzie powstało 20 listopada 2026, na początku dla jednego projektu klienta, z miejscem na kolejne firmy od pierwszego dnia.",
+    myRole:
+      "Ustaliłem zasady: co liczy się jako praca, które sygnały decydują o kliencie, co nigdy nie może opuścić komputera i co rozliczona godzina musi umieć udowodnić. Każda z tych decyzji jest spisana jako osobny zapis decyzji, na razie jest ich 11. Kod i testy napisały agenty Claude Code według tych zasad, a ja przeglądałem decyzje i sprawdzałem liczby na dniach, które pamiętałem.",
+    decisions: [
+      {
+        decision:
+          "Mierzyć z danych, które już istnieją, tylko do odczytu: zapisów sesji agentów, commitów w gicie, opcjonalnego dziennika obecności, a do tego ręcznych wpisów na spotkania i telefony.",
+        why: "Nikt nie musi pamiętać o włączeniu stopera, a czas agentów w ogóle zostaje policzony. Zadanie w tle mierzy co 15 minut, niezależnie od tego, czy ktoś na nie patrzy.",
+        rejected:
+          "Ręczny stoper albo oznaczanie każdej sesji ręcznie. Jedno i drugie zależy od dyscypliny pod koniec długiego dnia. Ręczne oznaczanie zostało tylko jako poprawka dla sesji, którą reguły przypisały źle.",
+        tradeoff:
+          "Narzędzie zależy od formatu zapisów programu, nad którym nie mam kontroli. Dlatego kontrola stanu uruchamia dołączony przykładowy zapis ze znanym wynikiem i głośno zgłasza błąd, gdy zmieni się format albo reguły.",
+      },
+      {
+        decision:
+          "Przypisywać czas do projektu dla każdej wymiany w rozmowie, jako „pewny” albo „prawdopodobny”. Czas prawdopodobny jest pokazywany, ale trafia do rozliczenia dopiero po akceptacji człowieka.",
+        why: "Jedna sesja może zmienić klienta w połowie, a sesje koordynujące innych agentów działają w folderze roboczym, który nie jest repozytorium żadnego klienta. Dowody z każdej wymiany (którego repozytorium dotknęło narzędzie, z domeny którego klienta pochodziła strona) kładą każdy odcinek tam, gdzie należy, razem z kodami powodów.",
+        rejected:
+          "Jeden projekt na sesję, wybierany po folderze roboczym. Proste i łatwe do wyjaśnienia, ale sesje koordynujące liczyłyby się jako nic, a każda zmiana klienta w trakcie sesji szłaby na konto złego klienta.",
+        tradeoff:
+          "Część czasu czeka na decyzję człowieka, zamiast liczyć się automatycznie. Przy fakturze to właściwe ustawienie domyślne.",
+      },
+      {
+        decision:
+          "Zamrażać zakończone dni w rejestrze, do którego można tylko dopisywać, a każdy wpis niesie skrót poprzedniego. Ręcznego wpisu nigdy się nie edytuje ani nie kasuje, tylko anuluje nowym wpisem.",
+        why: "Pytanie o rozliczenie po kilku miesiącach wymaga pokazania, kto co dodał albo usunął i kiedy. Każda zmiana starego wpisu przerywa łańcuch, a kontrola wskazuje wpis, który go przerwał.",
+        rejected:
+          "Zwykły plik do edycji, w którym zmiana nie zostawia śladu, oraz baza SQLite, solidna, ale binarna i edytowalna wiersz po wierszu, chyba że sam zbuduję ślad zmian.",
+        tradeoff:
+          "To zabezpieczenie pokazuje ingerencję, ale jej nie uniemożliwia: ktoś z dostępem do pliku może przepisać cały łańcuch. A poprawki zbierają się jako nowe wpisy zamiast schludnych edycji.",
+      },
+      {
+        decision:
+          "Wymieniać między dwiema osobami tylko dzienne sumy, przez gałąź „data” prywatnego repozytorium git.",
+        why: "Git daje za darmo historię, obsługę konfliktów i kontrolę dostępu, a obaj już go mamy. Eksportowane pliki są budowane z listy dozwolonych pól, więc ścieżka ani treść polecenia nie wyciekną przypadkiem.",
+        rejected:
+          "Wspólny folder na dysku sieciowym, baza danych w chmurze i pliki CSV wysyłane mailem. Każde z tych rozwiązań albo dokłada infrastrukturę, albo gubi historię.",
+        tradeoff:
+          "Druga osoba potrzebuje Gita i konta na GitHubie, a sumy przychodzą z opóźnieniem do 15 minut.",
+      },
+    ],
+    build:
+      "Narzędzie wiersza poleceń i małe lokalne okno „Czas pracy” (serwer WWW z biblioteki standardowej, otwierany jak aplikacja). Jedno polecenie konfiguruje komputer: na Linuksie instaluje timery systemd, na Windowsie zadanie w Harmonogramie zadań. Synchronizacja idzie co 15 minut, raport o 23:50: dzienne sumy, czas prawdopodobny czekający na decyzję i czytelne podsumowanie.\n\nWszystko, co doszło później, trzyma się jednej zasady: jest pokazywane obok godzin, nigdy od nich nie odejmowane i nigdy nie wysyłane na drugi komputer. Czas stracony przez zrywane połączenie, dodany po dniu, w którym Wi-Fi padało w środku sesji. Praca agentów wyceniona po cennikowych stawkach API i jako część tygodniowego limitu subskrypcji. Minuty GitHub Actions na projekt po cenie z cennika.\n\nAktualizacje są automatyczne: każda synchronizacja przesuwa kod do gałęzi „stable”, więc wspólnik nigdy nie musi niczego aktualizować ręcznie.",
+    evals:
+      "611 testów uruchamianych w CI na Linuksie i na Windowsie. Przypisywanie czasu jest sprawdzane na opisanym zestawie syntetycznych sesji: zmiana klienta w połowie sesji, sesje koordynujące, wklejony log wspominający innego klienta, sesja dla zupełnie innej firmy. Każda wymiana ma znaną poprawną odpowiedź, a test porównuje ją z tym, co zdecydowało narzędzie.\n\nPolecenie „doctor” sprawdza pokrycie źródeł, łańcuch rejestru, ostatni sygnał życia każdej osoby i przykładowy zapis.\n\nJedna kontrola przyszła gratis. Żeby opublikować kod, zamieniłem nazwę klienta, jego domeny i nazwisko wspólnika na neutralne zastępniki w kodzie, dokumentacji i testach, a cały zestaw testów nadal przeszedł. To dość mocny dowód, że żaden klient nie jest wpisany na sztywno w logikę.",
+    limitations:
+      "Trafność jest mierzona na syntetycznych sesjach, a nie na prawdziwym, ręcznie sprawdzonym miesiącu. To porównanie jest następnym uczciwym krokiem.\n\nStronę Windowsa pokrywa CI, ale na razie narzędzie działa codziennie tylko na moim komputerze. Prawdziwym testem odbioru będzie pierwszy dzień wspólnika na Windowsie.\n\nNarzędzie mierzy też czas, a nie wartość. Godzina agenta, który kręci się w kółko, liczy się tak samo jak godzina dobrej roboty, a ocena tego to dalej moja praca.",
+    results:
+      "W codziennym użyciu od końca listopada 2026: rejestr zapisuje się każdego dnia, a raport mówi dla każdego dnia klienta, ile czasu było pewne, ile czeka na decyzję i ile zjadło połączenie. Pytania w rodzaju „ile ten projekt kosztowałby na API?” to teraz sekcja raportu, a nie popołudnie z kalkulatorem.\n\nKod jest publiczny, z zanonimizowanym klientem, więc każdy, kto rozlicza pracę agentów, może zobaczyć, jak to jest liczone.",
+    principle:
+      "Liczba, która trafia na fakturę, powinna umieć się wytłumaczyć. Licz z dowodów, a nie z pamięci, niepewny czas zostaw do decyzji człowieka zamiast zgadywać i zrób tak, żeby historii nie dało się po cichu poprawić, bo ktoś zawsze pyta kilka miesięcy później.",
+    stack: [
+      "Python 3.11+ (standard library only)",
+      "Claude Code transcripts (read-only)",
+      "Git data branch for sync",
+      "Hash-chained JSONL ledger",
+      "systemd timers / Windows Task Scheduler",
+      "GitHub Actions (Linux + Windows CI)",
+    ],
+  },
+  {
+    slug: "talking-head-video-pipeline",
+    title: "Jedno nagranie na wejściu, długi film i shorty na wyjściu",
+    resultsPreview:
+      "Lokalny system montażu dla mojego kanału na YouTube: na wejściu jedno nagranie, na którym mówię do kamery, na wyjściu długi film 16:9 i pionowe shorty. Transkrypcja, plan cięć, kadrowanie pilnujące twarzy, animowane plansze i muzyka, między krokami automatyczny krytyk z 13 kontrolami, a na górze edytor w przeglądarce do poprawiania tego, co maszyna zrobiła źle. Najcenniejsza lekcja jak dotąd: pierwszy film wyszedł dobrze, a dokładanie kolejnych reguł pogorszyło następne.",
+    problem:
+      "Montaż filmu, w którym mówię do kamery, trwa dłużej niż samo nagranie, a każdy short wycięty z niego to kolejny mały montaż. Płacenie montażyście za każdy z nich nie pasuje do kanału, który dopiero startuje. Chciałem czegoś, co montuje tak, jak ja bym montował, na moim laptopie, i co po każdym wskazanym błędzie robi się lepsze, zamiast go powtarzać.",
+    context:
+      "Wszystko działa na moim laptopie z Linuksem, na darmowych narzędziach open source: whisper.cpp do transkrypcji, ffmpeg do renderu, Chrome bez okna do animowanych plansz. Nagrywam na własnym zestawie z teleprompterem i kamerą, który ma osobne case study. Oba repozytoria, system montażu i jego edytor, są publiczne na GitHubie na licencji MIT.",
+    myRole:
+      "Decyduję, jak filmy mają być zmontowane, i przeglądam każdy wynik. Każda moja uwaga trafia do pliku zasad, więc błąd zgłoszony raz staje się czymś, co sprawdza krytyk. Skrypty napisały agenty Claude Code i to one robią montaż. Moja część to decyzja, co znaczy „dobrze”, co krytyk musi wyłapać i kiedy reguła robi więcej szkody niż pożytku.",
+    decisions: [
+      {
+        decision:
+          "Trzymać montaż jako dane i renderować na końcu: cięcie to plan w JSON i lista decyzji montażowych (EDL), a ffmpeg zamienia je w film dopiero na samym końcu.",
+        why: "Każda poprawka to zmiana w pliku, którą można przerenderować z wiersza poleceń albo z edytora. Nic nie jest schowane w pliku projektu jakiegoś programu do montażu.",
+        rejected:
+          "Eksport do klasycznego edytora. Sprawdziłem Kdenlive i przeglądarkowy OpenCut: żaden nie rozumie naszych najazdów, plansz ani reguł, a zmiany zrobione w nich nigdy nie wracają do planu.",
+        tradeoff:
+          "Musiałem zbudować własny panel montażowy nad plikami planu, zamiast użyć dojrzałego edytora.",
+      },
+      {
+        decision:
+          "Postawić między krokami automatycznego krytyka, z trybem, który sam poprawia to, co znajdzie.",
+        why: "Krytyk wykonuje 13 kontroli: nieruchome fragmenty, nachodzące na siebie plansze, czas haczyka na początku, poszarpane ujęcia, długość napisów, głośność na poziomie -14 LUFS, ucięte słowa, liczby na ekranie bez źródła i inne. Większość problemów wychodzi, zanim cokolwiek się wyrenderuje.",
+        rejected:
+          "Oglądanie każdego renderu i ręczne notowanie problemów. Da się tak przy jednym filmie, ale nie przy długim filmie i zestawie shortów za każdym razem.",
+        tradeoff:
+          "Krytyk znajduje tylko to, co sprawdza. Raz wszystkie kontrole były zielone, a głos i tak spóźniał się względem ruchu ust, bo nic nie porównywało obrazu z dźwiękiem. Teraz synchronizacja ust jest mierzona i blokuje render.",
+      },
+      {
+        decision:
+          "Pilnować granicy z ffmpeg: plan może przekazać do polecenia renderu tylko liczby, lokalne ścieżki i filtry z listy dozwolonych.",
+        why: "Plan pisze model. Bez tej bramki jeden dziwny ciąg znaków w pliku planu mógłby stać się wstrzyknięciem polecenia albo filtra na moim własnym komputerze.",
+        rejected:
+          "Zaufanie do planu, bo przecież sam go wygenerowałem. Wygenerowane przez model to nie to samo co sprawdzone.",
+        tradeoff: "Każdy nowy efekt wizualny musi najpierw trafić na listę dozwolonych.",
+      },
+      {
+        decision:
+          "Najpierw shorty: najpierw wycinamy z nagrania shorty, a długi film składamy ze scen shortów, które już przeszły przegląd.",
+        why: "Short to mała, szybka bramka jakości. Błąd znaleziony w 40-sekundowym klipie taniej poprawić niż ten sam błąd w środku 15-minutowego filmu.",
+        rejected:
+          "Montaż najpierw długiego filmu, a potem wycinanie z niego shortów, czyli to, jak system działał do grudnia 2026.",
+        tradeoff:
+          "Ta kolejność ma kilka dni. To zakład, a kilka najbliższych filmów pokaże, czy się sprawdza.",
+      },
+    ],
+    build:
+      "Kolejne kroki: transkrypcja z czasem każdego słowa (whisper.cpp), momenty montażowe wyszukiwane przez gramatykę montażu (haczyki, liczby, kontrasty, wyliczenia), EDL, który tnie na granicach słów i wycina martwe pauzy, śledzenie twarzy trzymające głowę w kadrze w 16:9 i 9:16, plansze HTML renderowane przez Chrome z przezroczystym tłem, tekst umieszczany za mówiącym dzięki masce wideo, darmowe ujęcia przebitkowe, wygenerowane podkłady muzyczne ściszane pod głosem i końcowy render w ffmpeg.\n\nNa górze siedzi edytor: odtwarzacz aktualnego planu na żywo, oś czasu ze znacznikami krytyka, transkrypcja, w której kliknięcie słowa wycina je albo przywraca, automatyczne poprawki jednym kliknięciem pokazane jako różnica, historia z cofaniem i kolejka renderu. Sam nigdy nie montuje wideo, zmienia tylko plan, więc wszystko, co zrobię w panelu, da się przerenderować z wiersza poleceń.",
+    evals:
+      "Poza krytykiem gotowy film jest porównywany z tym, czym miał być. Jest jeszcze raz przepisywany na tekst i porównywany ze scenariuszem, więc ucięte słowo wychodzi od razu. Dźwięk jest sprawdzany względem miejsc zaplanowanych na napisy i plansze, a synchronizacja ust jest mierzona. Potem i tak oglądam całość sam.\n\nNajcenniejszym wynikiem była porażka. Pierwszy film z systemu wyszedł dobrze. Potem każdą moją uwagę zamieniałem w kolejną regułę, zestaw reguł rósł, a montaż robił się gorszy: model stosował reguły wybiórczo. Kierunek od tamtej pory: mniej reguł opisanych słowami, a więcej zamienionych w kontrole, które coś mierzą. Dwa zapisy decyzji są dokładnie o tym.",
+    limitations:
+      "System jest zbudowany pod jeden kanał i styl jednej osoby, a nie jako ogólny produkt. Długie filmy nadal wymagają ode mnie więcej uwagi niż shorty.\n\nNad etapem przeglądu pracujemy teraz. Cel: zatrzymuję film w edytorze, wpisuję zwykłymi słowami, co jest nie tak w tym momencie, a system zamienia tę uwagę w zmiany w planie i renderuje od nowa. To jeszcze nie jest gotowe, więc nie twierdzę, że działa. Zaktualizuję tę stronę, kiedy zadziała.",
+    results:
+      "Filmy na moim kanale montuje ten system, między innymi ten o badaniu MIT, według którego 95% firm nie widzi zwrotu z AI. Gramatyka montażu, krytyk i wszystkie zapisy decyzji są publiczne, więc da się przeczytać tok rozumowania, a nie tylko kod.\n\nPlik zasad zawiera każdą poprawkę, jaką zgłosiłem, i każda albo stała się kontrolą, albo została świadomie odrzucona.",
+    principle:
+      "Reguła, której nie da się zmierzyć, to życzenie. Kiedy wynik pogarsza się w miarę dokładania instrukcji, odpowiedzią rzadko jest kolejna instrukcja: lepiej mniej reguł, każda z kontrolą, która potrafi powiedzieć „nie”.",
+    stack: [
+      "Python",
+      "ffmpeg",
+      "whisper.cpp",
+      "YuNet face tracking",
+      "Headless Chrome (HTML motion cards)",
+      "FastAPI + vanilla JS editor",
+    ],
+  },
+  {
+    slug: "voice-teleprompter-recording-setup",
+    title: "Teleprompter, który słucha, i kamera, która pamięta ustawienia",
+    resultsPreview:
+      "Mój zestaw do nagrywania na laptopie z Linuksem, zbudowany wokół sprzętu, którego producenci nie wspierają Linuksa. Teleprompter przewija tekst, kiedy mówię, a rozpoznawanie polskiej mowy działa bez internetu. Panel kamery trzyma jeden zmierzony profil ustawień, a nagrywarka zapisuje obraz 1440p, który przetrwa awarię. Części rozmawiają ze sobą: jeden klawisz zaczyna ujęcie, a prompter pokazuje, kiedy kamera odjechała od swojego profilu.",
+    problem:
+      "Nagrywanie w pojedynkę oznacza robienie też roboty ekipy. Prompter zwykle ktoś przewija. Ustawienia kamery rozjeżdżają się między sesjami, więc materiał z poniedziałku nie pasuje do czwartkowego. Nagranie, które wysypie się w dwunastej minucie, to stracone ujęcie. A aplikacja producenta Elgato Prompter w ogóle nie działa na Linuksie.",
+    context:
+      "Sprzęt: kamera Razer Kiyo Pro Ultra, Elgato Prompter, który działa jak mały monitor USB przed obiektywem, mikrofon RODE Wireless ME i laptop z Ubuntu 26.04. Teksty to skrypty, które piszę na swój kanał, po polsku. Gotowe nagrania trafiają do mojego systemu montażu.",
+    myRole:
+      "Zdecydowałem, jak każda część ma się zachowywać: co robi prompter, kiedy odchodzę od tekstu, które ustawienia kamery są właściwe, czego nie wolno stracić. Wszystko testowałem na prawdziwych nagraniach i zgłaszałem, co się psuło. Kod i testy napisały agenty Claude Code.",
+    decisions: [
+      {
+        decision:
+          "Rozpoznawać mowę lokalnie na laptopie (Vosk z małym polskim modelem), a nie w chmurze.",
+        why: "Prompter musi reagować, kiedy mówię, bez zależności od sieci, a dźwięk nie musi opuszczać pokoju. Silnik mowy siedzi w jednym module, więc jego wymiana niczego więcej nie rusza.",
+        rejected:
+          "Rozpoznawanie mowy w chmurze. Lepsza trafność, ale opóźnienie i awaria sieci wyszłyby w połowie zdania.",
+        tradeoff:
+          "Mały model się myli i nie rozpoznaje liczb zapisanych cyframi, więc w skryptach piszę liczby słownie.",
+      },
+      {
+        decision:
+          "Dopasowywać mowę do tekstu według jawnych reguł: przesuwać słowo po słowie, kiedy czytam, stać w miejscu, kiedy improwizuję, szukać do 40 słów do przodu, żeby znaleźć miejsce, i cofać się, kiedy powtarzam mniej więcej 4 słowa lub więcej.",
+        why: "Prawdziwe mówienie to nie czytanie. Dodaję słowa, pomijam niektóre i powtarzam zdanie, kiedy się potknę. Częste polskie słowa jak „nie” czy „jest” są wszędzie, więc nie liczą się jako dowód pozycji.",
+        rejected:
+          "Przewijanie ze stałą prędkością, które działa tylko wtedy, gdy nigdy się nie zatrzymujesz, oraz ufanie każdemu rozpoznanemu słowu z osobna.",
+        tradeoff:
+          "Dodane przeze mnie zdanie, które przypadkiem pasuje do dalszej linijki, nadal może pociągnąć tekst do przodu. Te przypadki sprawdzają testy zbudowane z syntetycznej polskiej mowy.",
+      },
+      {
+        decision:
+          "Trzymać jeden profil kamery, dobrany pomiarem, i wczytywać go automatycznie przy każdym podłączeniu kamery. Panel i nagrywarka ustawiają tylko format obrazu, nigdy ustawienia obrazu.",
+        why: "Ocena jasności i ostrości na oko na ekranie laptopa wprowadza w błąd. Statystyki sygnału i wykrywanie rozmycia w ffmpeg dały liczby do porównania, a usługa przywraca profil przy podłączeniu, więc restart go nie kasuje.",
+        rejected: "Ustawianie kamery na oko przed każdą sesją.",
+        tradeoff:
+          "Profil pasuje do jednego pokoju i jednego rodzaju światła. Nowe miejsce oznacza nowy pomiar.",
+      },
+      {
+        decision:
+          "Nagrywać najpierw do pliku odpornego na awarię i trzymać go, dopóki końcowy MP4 nie zostanie sprawdzony.",
+        why: "MP4 ucięty przez awarię często nie da się otworzyć, a plik Matroska (MKV) tak. Po zatrzymaniu ujęcie jest przepakowywane do MP4, a MKV znika dopiero wtedy, gdy długości się zgadzają. Osobny proces-strażnik kończy plik, jeśli ffmpeg padnie, a osierocone ujęcia są odzyskiwane przy następnym starcie.",
+        rejected: "Zapis prosto do MP4 i nadzieja, że nic się nie wysypie.",
+        tradeoff:
+          "Dodatkowe miejsce na dysku w trakcie nagrania i kilka sekund pracy po każdym ujęciu.",
+      },
+    ],
+    build:
+      "Teleprompter to mały lokalny serwer z oknem przeglądarki na ekranie Elgato. Wszystko obsługują klawisze: start słuchania, skok o słowo, lustro, wielkość czcionki, lista skryptów, edycja. Pasek stanu pokazuje wczytany skrypt, mikrofon i to, czy kamera nadal jest na swoim profilu, a czerwony przycisk nagrywania steruje nagrywarką.\n\nNagrywarka zapisuje H.264 w 1440p30 przez układ graficzny laptopa, w ustawieniach zalecanych przez YouTube. Po każdym ujęciu w dwóch przebiegach doprowadza głośność do -14 LUFS i sprawdza wynik. Ostrzega, kiedy kamera powtarza więcej niż 2% klatek. Dodałem to po tym, jak zmierzyłem, że przy słabym świetle kamera daje od 25 do 30 klatek na sekundę zamiast 30.\n\nMikrofon wybiera się sam, bezprzewodowy ma pierwszeństwo, a prompter przełącza się w kilka sekund po podłączeniu albo odłączeniu. Tryb czytania na głos czyta mi skrypt syntetycznym głosem, zanim go nagram.",
+    evals:
+      "Dopasowanie w prompterze jest testowane na plikach z syntetyczną polską mową, więc testy działają bez mikrofonu. Nagrywarka przeszła sześć scenariuszy awarii, od zabitego ffmpeg po plik MKV bez zapisanej długości. Głośność sprawdziłem na prawdziwym nagraniu: z -37.7 LUFS do -15.0 LUFS w 2.7 sekundy dla 31-sekundowego ujęcia, blisko celu.\n\nPrawdziwym testem jest samo nagrywanie: na tym zestawie nagrywam swoje filmy na YouTube.",
+    limitations:
+      "Zestaw jest zbudowany pod mój sprzęt i mój układ folderów, więc to działający przykład, a nie produkt do instalacji.\n\nEkran Elgato potrzebuje sterownika DisplayLink w jądrze, który przebudowuje się przy każdej aktualizacji jądra, a nieudana przebudowa oznacza brak promptera, dopóki się tego nie naprawi. Głos do czytania na głos potrzebuje internetu. Część dodatków kamery, na przykład HDR, nie jest dostępna na Linuksie.",
+    results:
+      "Jedna osoba nagrywa ujęcie bez pomocy: tekst idzie za głosem, kamera za każdym razem startuje z tych samych ustawień, dźwięk ma głośność pod YouTube, a awaria nie oznacza już straconego ujęcia. Skrypty trafiają z mojego pisania prosto na listę w prompterze.\n\nKod jest publiczny, więc każdy z podobnym sprzętem na Linuksie może zobaczyć, jak te części do siebie pasują.",
+    principle:
+      "Kiedy jesteś całą ekipą, narzędzia muszą zauważać to, co zauważyłaby ekipa: gdzie jesteś w tekście, czy kamera odjechała, czy plik jest bezpieczny. Każda z tych rzeczy ma być kontrolą, a nie czymś do zapamiętania.",
+    stack: [
+      "Python",
+      "Vosk (offline Polish speech recognition)",
+      "Server-Sent Events",
+      "GTK + cameractrls",
+      "ffmpeg (VAAPI H.264)",
+      "PipeWire",
+      "systemd user services",
     ],
   },
 ];

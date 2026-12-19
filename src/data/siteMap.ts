@@ -5,7 +5,7 @@ import { type Lang } from "../i18n";
  * the command palette, so both always offer the same pages in the same words.
  */
 export type AboutItem = {
-  to: "/o-mnie" | "/cv" | "/claude" | "/ksiazki";
+  to: "/o-mnie" | "/cv" | "/claude" | "/ksiazki" | "/kurs";
   hash?: string;
   label: string;
   hint: string;
@@ -23,7 +23,8 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Roles, companies, experience" },
     { to: "/claude", label: "AI system", hint: "How I build with AI agents" },
-    { to: "/ksiazki", label: "Books", hint: "Two free guidebooks" },
+    { to: "/ksiazki", label: "Books", hint: "Practical spirituality" },
+    { to: "/kurs", label: "Claude course", hint: "Waitlist, course in Polish" },
   ],
   pl: [
     { to: "/o-mnie", label: "O mnie", hint: "Kim jestem i jak pracuję" },
@@ -36,6 +37,7 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Role, firmy, doświadczenie" },
     { to: "/claude", label: "System AI", hint: "Jak buduję z agentami AI" },
-    { to: "/ksiazki", label: "Książki", hint: "Dwa darmowe przewodniki" },
+    { to: "/ksiazki", label: "Książki", hint: "Praktyczna duchowość" },
+    { to: "/kurs", label: "Kurs Claude", hint: "Zapisy na listę oczekujących" },
   ],
 };

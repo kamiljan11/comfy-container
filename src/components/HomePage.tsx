@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/social";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import Hero3D from "./Hero3D";
@@ -111,8 +112,9 @@ const STACK = [
   "n8n",
   "MCP",
   "RAG",
-  "Pinecone",
-  "OpenAI",
+  "PostgreSQL",
+  "Docker",
+  "Claude API",
   "RetellAI",
   "Twilio",
   "fal.ai",
@@ -144,7 +146,7 @@ const PROJECT_META = [
     logo: "/logos/masgroup.webp",
     name: "MAS Group",
     tags: ["Operations", "B2B"],
-    year: "2021–now",
+    year: "2021–2026",
     href: "https://github.com/kamiljan11/mas-group" as string | null,
   },
   {
@@ -152,7 +154,7 @@ const PROJECT_META = [
     logo: "/logos/flyt.webp",
     name: "Flyt",
     tags: ["Marketplace", "SaaS"],
-    year: "2026",
+    year: "2023–2026",
     href: "https://github.com/kamiljan11/flyt-marketplace" as string | null,
   },
   {
@@ -160,7 +162,7 @@ const PROJECT_META = [
     logo: "/logos/quickfix.webp",
     name: "QuickFix",
     tags: ["Brand", "Growth"],
-    year: "2026",
+    year: "2022–2026",
     href: "https://github.com/kamiljan11/quickfix-iceland" as string | null,
   },
   {
@@ -177,7 +179,7 @@ const PROJECT_META = [
     logo: "/logos/reykjawwwik.svg",
     name: "Reykjawwwik",
     tags: ["Agency", "Product"],
-    year: "2026",
+    year: "2023–now",
     href: "https://github.com/kamiljan11/reykjawwwik-platform" as string | null,
   },
   {
@@ -185,7 +187,7 @@ const PROJECT_META = [
     logo: "/logos/ekomoc.webp",
     name: "Ekomoc CRM",
     tags: ["SaaS", "CRM"],
-    year: "2026",
+    year: "2025–2026",
     href: "https://github.com/kamiljan11/ekomoc" as string | null,
   },
   {
@@ -193,7 +195,7 @@ const PROJECT_META = [
     logo: "/logos/mountaincar-garage.webp",
     name: "Workshop 3.0",
     tags: ["SaaS", "AI"],
-    year: "2026",
+    year: "2026–now",
     href: "https://github.com/kamiljan11/mas-warsztat" as string | null,
   },
 ];
@@ -634,12 +636,16 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
             </a>
             <div className="contact-alts">
               {t.contact.findMe}
-              <a href="https://linkedin.com/in/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
               &middot;
-              <a href="https://github.com/kamiljan11" target="_blank" rel="noreferrer">
+              <a href={SOCIAL.github} target="_blank" rel="noreferrer">
                 GitHub
+              </a>
+              &middot;
+              <a href={SOCIAL.youtube} target="_blank" rel="noreferrer">
+                YouTube
               </a>
               &middot;
               <a href="/cv">CV</a>

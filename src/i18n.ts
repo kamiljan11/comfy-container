@@ -67,7 +67,7 @@ export const T: Record<Lang, SiteTranslation> = {
     difference: {
       label: "The difference",
       title: "Business context, not just code",
-      p1: "Most engineers start from the technology. I start from the business, because I have run companies myself: six of my own, and twelve-plus years on the side that pays for software. I know how a solution has to be built to really work inside a company, with the people, the processes and the mess that are actually there, not the ones on a slide.",
+      p1: "Most engineers start from the technology. I start from the business, because I have built and run companies myself, and spent twelve-plus years on the side that pays for software. I know how a solution has to be built to really work inside a company, with the people, the processes and the mess that are actually there, not the ones on a slide.",
       p2a: "And I build only what pays off: ",
       p2b: "what saves time, saves money and cuts the chaos",
       p2c: ". If something will not earn back its cost, I will tell you before you pay for it.",
@@ -82,7 +82,7 @@ export const T: Record<Lang, SiteTranslation> = {
     stats: ["Businesses built", "Active verticals", "Years building", "Countries"],
     about: {
       label: "About",
-      p1a: "Twelve-plus years of running companies, six of them my own, put me on the paying side of software long before I shipped any. So when I build, I already know ",
+      p1a: "Twelve-plus years of building and running companies put me on the paying side of software long before I shipped any. So when I build, I already know ",
       p1b: "where the money comes from, which module sits closest to revenue, and what a wrong build costs",
       p1c: ", because it has been my budget. That is also why I would rather tell you ",
       p1d: "what not to build",
@@ -99,11 +99,11 @@ export const T: Record<Lang, SiteTranslation> = {
         },
         {
           year: "2021",
-          desc: "CEO & Operator. Built MAS Group from scratch (auto parts, print, freight, and rental) with dedicated team leads in each vertical.",
+          desc: "CEO & Operator. Built MAS Group from scratch (auto parts, print, freight and rental) and ran it until 2026.",
         },
         {
-          year: "2024",
-          desc: "Builder-operator. Shipping websites, AI systems, and automations into production with AI coding agents.",
+          year: "2025",
+          desc: "Builder-operator. Shipping websites, AI systems and automations into production with AI coding agents.",
         },
       ],
     },
@@ -149,7 +149,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         outcome:
-          "Built an AI-native workshop management system: quoting computed from the shop's own labor-time history, calendar, customer SMS and approval flow, plus an assistant grounded in the shop's real data with a zero-token fast path for diagnostic codes. Live in production at a Keflavík garage.",
+          "Built an AI-native workshop management system: quoting computed from the shop's own labor-time history, calendar, customer SMS and approval flow, plus an assistant grounded in the shop's real data with a zero-token fast path for diagnostic codes. Live in production at a working repair shop in Iceland; a product I co-own.",
       },
     ],
     caps: [
@@ -235,7 +235,7 @@ export const T: Record<Lang, SiteTranslation> = {
     difference: {
       label: "Różnica",
       title: "Kontekst biznesowy, nie tylko kod",
-      p1: "Większość inżynierów zaczyna od technologii. Ja zaczynam od biznesu, bo sam prowadziłem firmy: sześć własnych i ponad dwanaście lat po stronie, która za oprogramowanie płaci. Wiem, jak zbudować rozwiązanie, żeby naprawdę działało w firmie, z ludźmi, procesami i bałaganem, które są tam naprawdę, a nie na slajdzie.",
+      p1: "Większość inżynierów zaczyna od technologii. Ja zaczynam od biznesu, bo sam budowałem i prowadziłem firmy, a ponad dwanaście lat spędziłem po stronie, która za oprogramowanie płaci. Wiem, jak zbudować rozwiązanie, żeby naprawdę działało w firmie, z ludźmi, procesami i bałaganem, które są tam naprawdę, a nie na slajdzie.",
       p2a: "I buduję tylko to, co się opłaca: ",
       p2b: "co oszczędza czas, pieniądze i zmniejsza chaos",
       p2c: ". Jeśli coś nie zarobi na siebie, powiem to, zanim za to zapłacisz.",
@@ -250,7 +250,7 @@ export const T: Record<Lang, SiteTranslation> = {
     stats: ["Zbudowanych biznesów", "Aktywnych pionów", "Lat budowania", "Krajów"],
     about: {
       label: "O mnie",
-      p1a: "Ponad dwanaście lat prowadzenia firm, w tym sześciu własnych, postawiło mnie po stronie płacącej za oprogramowanie na długo, zanim sam cokolwiek wdrożyłem. Dlatego kiedy buduję, wiem już ",
+      p1a: "Ponad dwanaście lat budowania i prowadzenia firm postawiło mnie po stronie płacącej za oprogramowanie na długo, zanim sam cokolwiek wdrożyłem. Dlatego kiedy buduję, wiem już ",
       p1b: "skąd biorą się pieniądze, który moduł stoi najbliżej przychodu i ile kosztuje zła decyzja",
       p1c: ", bo to był mój budżet. Z tego samego powodu wolę powiedzieć, ",
       p1d: "czego nie budować",
@@ -267,10 +267,10 @@ export const T: Record<Lang, SiteTranslation> = {
         },
         {
           year: "2021",
-          desc: "CEO i Operator. MAS Group od zera (części, druk, logistyka, wynajem) z dedykowanymi liderami w każdym pionie.",
+          desc: "CEO i Operator. MAS Group od zera (części, druk, logistyka, wynajem), prowadzone do 2026 roku.",
         },
         {
-          year: "2024",
+          year: "2025",
           desc: "Builder-operator. Strony, systemy AI i automatyzacje wdrażane na produkcję z agentami AI.",
         },
       ],
@@ -317,7 +317,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         outcome:
-          "Zbudowałem AI-natywny system zarządzania warsztatem: wyceny liczone z historii rzeczywistych czasów pracy warsztatu, kalendarz, SMS-y do klientów i flow akceptacji, plus asystent osadzony w danych warsztatu z zero-tokenową szybką ścieżką dla kodów diagnostycznych. Działa produkcyjnie w warsztacie w Keflavíku.",
+          "Zbudowałem AI-natywny system zarządzania warsztatem: wyceny liczone z historii rzeczywistych czasów pracy warsztatu, kalendarz, SMS-y do klientów i flow akceptacji, plus asystent osadzony w danych warsztatu z zero-tokenową szybką ścieżką dla kodów diagnostycznych. Działa produkcyjnie w warsztacie na Islandii; produkt, którego jestem współwłaścicielem.",
       },
     ],
     caps: [

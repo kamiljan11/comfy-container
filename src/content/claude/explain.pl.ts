@@ -28,12 +28,12 @@ export const explainPl: Explains = {
     {
       id: "vault",
       term: "Sejf na hasła",
-      body: "165 haseł i kluczy API (kodów, którymi programy się ze sobą dogadują) leży w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. W czacie klucz nie pojawia się nigdy.",
+      body: "193 hasła i klucze API (kody, którymi programy się ze sobą dogadują) leżą w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. W czacie klucz nie pojawia się nigdy.",
     },
     {
       id: "memory",
       term: "Wspólny notatnik",
-      body: "Ponad 2600 notatek, które AI czyta na początku sesji, żeby pamiętać decyzje sprzed tygodni. Po sesji samo dopisuje krótkie podsumowanie, jak dziennik zmiany w fabryce.",
+      body: "Ponad 3100 notatek, które AI czyta na początku sesji, żeby pamiętać decyzje sprzed tygodni. Po sesji samo dopisuje krótkie podsumowanie, jak dziennik zmiany w fabryce.",
     },
     {
       id: "gates",
@@ -42,8 +42,8 @@ export const explainPl: Explains = {
     },
     {
       id: "projects",
-      term: "Wszystkie 50 projektów",
-      body: "50 repozytoriów (folderów z kodem pod kontrolą wersji): aplikacje, strony i automatyzacje. Te same kontrole obejmują sklep klienta i małe narzędzie, więc jakość nie zależy od tego, który to projekt.",
+      term: "Wszystkie 58 projektów",
+      body: "58 repozytoriów (folderów z kodem pod kontrolą wersji): aplikacje, strony i automatyzacje. Te same kontrole obejmują sklep klienta i małe narzędzie, więc jakość nie zależy od tego, który to projekt.",
     },
   ],
   mind: [
@@ -75,7 +75,7 @@ export const explainPl: Explains = {
     {
       id: "branch-4",
       term: "Spisane zasady",
-      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 185 „blizn”, czyli prawdziwych porażek z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
+      body: "Krótkie dokumenty czytane wtedy, gdy są potrzebne: projekt przed kodem, co znaczy „gotowe” przy danym poziomie ryzyka, oraz 211 „blizn”, czyli prawdziwe porażki z przeszłości. Każda reguła wskazuje błąd, z którego powstała.",
     },
     {
       id: "branch-5",
@@ -90,7 +90,7 @@ export const explainPl: Explains = {
     {
       id: "branch-7",
       term: "System testuje sam siebie",
-      body: "Każda kontrola ma test dowodzący, że naprawdę blokuje swój przypadek. Skrypt sprawdza, czy do każdej spisanej reguły jest kontrola, a cotygodniowy audyt szuka tych, które przestały działać. Jak przycisk testowy w czujniku dymu.",
+      body: "Każda kontrola ma test dowodzący, że naprawdę blokuje swój przypadek. Skrypt sprawdza, czy do każdej spisanej reguły jest kontrola, a audyt zdrowia (cotygodniowy zegar, włączony 15 listopada) szuka tych, które przestały działać. Jak przycisk testowy w czujniku dymu.",
     },
   ],
   pipe: [
@@ -206,7 +206,7 @@ export const explainPl: Explains = {
     {
       id: "step-2",
       term: "Zapisanie blizny",
-      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Blizn jest 185. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
+      body: "Porażka trafia do rejestru jako „blizna” z numerem: co się stało, jaki jest dowód i jaką regułę wywołała. Jest ich 211. Każda reguła niesie numer błędu, z którego powstała, więc nikt nie musi zgadywać, po co istnieje.",
     },
     {
       id: "step-3",
@@ -228,7 +228,7 @@ export const explainPl: Explains = {
     {
       id: "vault",
       term: "Własny sejf na hasła",
-      body: "165 haseł i kluczy leży na moim własnym serwerze, nie w cudzej chmurze. AI nie może ich przeglądać.",
+      body: "193 hasła i klucze leżą na moim własnym serwerze, nie w cudzej chmurze. AI nie może ich przeglądać.",
     },
     {
       id: "bridge",
@@ -250,7 +250,7 @@ export const explainPl: Explains = {
     {
       id: "row-0",
       term: "Codzienny przegląd pull requestów",
-      body: "W dni robocze AI czyta otwarte pull requesty (propozycje zmian) w aktywnych projektach i zgłasza problemy. Aktywny znaczy ruszany w ostatnich 30 dniach: dziś 13 z 50. Jedna z trzech rutyn, które mają wrócić.",
+      body: "W dni robocze AI czyta otwarte pull requesty (propozycje zmian) w aktywnych projektach i zgłasza problemy. Aktywny znaczy ruszany w ostatnich 30 dniach: na 5 grudnia 15 z 58. Jedna z trzech rutyn, które mają wrócić.",
     },
     {
       id: "row-1",
@@ -520,7 +520,7 @@ export const explainPl: Explains = {
     {
       id: "row-5",
       term: "Zasięg rutyn",
-      body: "Rutyny to kontrole uruchamiane według harmonogramu. Gdy działają, patrzą tylko na 13 z 50 repozytoriów, w których była prawdziwa praca w ostatnich 30 dniach. Teraz są wyłączone do czasu naprawy ustawień.",
+      body: "Rutyny to kontrole uruchamiane według harmonogramu. Gdy działają, patrzą tylko na 15 z 58 repozytoriów, w których była prawdziwa praca w ostatnich 30 dniach. Teraz są wyłączone do czasu naprawy ustawień.",
     },
   ],
   limits: [
@@ -574,12 +574,12 @@ export const explainPl: Explains = {
     {
       id: "group-2",
       term: "Nigdy nie sprawdzane przez rutyny",
-      body: "Jedno repozytorium nigdy nie bierze udziału w przebiegach rutyn. Dalej jest tu policzone, więc suma to 50.",
+      body: "Jedno repozytorium nigdy nie bierze udziału w przebiegach rutyn. Dalej jest tu policzone, więc suma to 58.",
     },
     {
       id: "fact-0",
       term: "Ochrona gałęzi",
-      body: "Ustawienie GitHuba, które nie wpuszcza zmiany do głównej gałęzi bez przejścia jej kontroli. Mają ją 33 repozytoria, w tym 31 ścisłą: kontrole muszą przejść na najnowszym kodzie, a nie na starszej kopii.",
+      body: "Ustawienie GitHuba, które nie wpuszcza zmiany do głównej gałęzi bez przejścia jej kontroli. Mają ją 36 repozytoriów, w tym 32 ścisłą: kontrole muszą przejść na najnowszym kodzie, a nie na starszej kopii.",
     },
     {
       id: "fact-1",
@@ -591,7 +591,7 @@ export const explainPl: Explains = {
     {
       id: "strip",
       term: "Pasek kalendarza",
-      body: "Jedna komórka na dzień, od 12 września do 4 listopada. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.",
+      body: "Jedna komórka na dzień, od 12 września do 18 grudnia. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.",
     },
     {
       id: "number",
@@ -601,12 +601,12 @@ export const explainPl: Explains = {
     {
       id: "compare",
       term: "Porównanie z innymi",
-      body: "Agenci przeszli przez 35 publicznych projektów o podobnym pomyśle i wypisali 23 rzeczy, które inni robili lepiej, każdą z plikiem i linią. Projekt zmian przeszedł przegląd bezpieczeństwa, zanim powstała jakakolwiek linia kodu.",
+      body: "Agenci przeszli przez 35 publicznych projektów o podobnym pomyśle i z porównania wyszedł plan z 23 pozycjami, każda z plikiem i linią. Projekt zmian przeszedł przegląd bezpieczeństwa, zanim powstała jakakolwiek linia kodu.",
     },
     {
       id: "patches",
       term: "Sześć poprawek jednego dnia",
-      body: "Bramka końca sesji wierzyła temu, co wypisały testy, a nie ich kodowi wyjścia, czyli liczbie, którą program zwraca na koniec, więc zepsuta konfiguracja testów mogła przejść jako pominięta. Sześć wydań później werdykt pochodzi tylko z kodu wyjścia.",
+      body: "Bramka końca sesji wierzyła temu, co wypisały testy, a nie ich kodowi wyjścia, czyli liczbie, którą program zwraca na koniec, więc zepsuta konfiguracja testów mogła przejść jako pominięta. Od wersji 1.2.2 werdykt pochodzi tylko z kodu wyjścia.",
     },
   ],
   install: [
@@ -623,7 +623,7 @@ export const explainPl: Explains = {
     {
       id: "step-2",
       term: "Instalacja",
-      body: "Pliki trafiają do ~/.claude, folderu, z którego Claude Code czyta ustawienia. Plik, który zmieniłeś, nigdy nie jest nadpisywany: nowa wersja ląduje obok twojej, ustawienia są scalane, a reguły stoją między znacznikami, więc aktualizacja wymienia tylko ten blok.",
+      body: "Pliki trafiają do ~/.claude, folderu, z którego Claude Code czyta ustawienia. Plik, który zmieniłeś, nie jest nadpisywany bez --force: nowa wersja ląduje obok twojej, ustawienia są scalane, a reguły stoją między znacznikami, więc aktualizacja wymienia tylko ten blok.",
     },
     {
       id: "step-3",
@@ -633,7 +633,7 @@ export const explainPl: Explains = {
     {
       id: "back",
       term: "Deinstalator",
-      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczne 1.9.0 ma 464 pliki, oczyszczone z prywatnych danych.",
+      body: "W tym samym repozytorium jest deinstalator, więc wypróbowanie systemu do niczego nie zobowiązuje. Publiczny eksport z 7 grudnia ma 615 plików, oczyszczonych z prywatnych danych.",
     },
   ],
 };

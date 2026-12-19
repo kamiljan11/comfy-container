@@ -5,3 +5,26 @@
 src/routes/claude.tsx # strona /claude: uklad i nawigacja (mapa strony, separatory czesci); zachowanie sprawdzaja e2e/page-map.spec.ts i e2e/mobile.spec.ts, nie unit testy — PR #37, #49, #69 konczyly sie bledem Strykera zamiast wyniku
 src/content/claude/en.ts # tresc artykulu /claude jako dane (EN), bez logiki; liczby pilnuje src/content/claude/content.test.ts
 src/content/claude/pl.ts # tresc artykulu /claude jako dane (PL), bez logiki; liczby pilnuje src/content/claude/content.test.ts
+src/routes/blog.$slug.tsx # strona wpisu: tylko uklad blokow z src/data/posts.ts (logika w src/lib/youtube.ts, src/lib/inline.ts, YouTubeFacade z testami); zachowanie sprawdza e2e/blog.spec.ts, bez unit testow — PR #117: 103 mutanty "no coverage" zbijaly wynik do 14 %
+src/server/bot.prompt.ts # tekst promptu czatbota (baza wiedzy), bez logiki; nadazanie za strona (uslugi, obszary, case studies, wpisy bloga) pilnuje src/server/bot.prompt.test.ts; logika (plain, runBot) zostaje w bot.server.ts
+src/routes/kurs.tsx # strona /kurs: uklad sekcji z danych src/content/kurs/pl.ts (tresc pilnuje pl.test.ts); zachowanie sprawdza e2e/kurs.spec.ts — PR #137: 57 mutantow "no coverage" bez logiki
+src/components/kurs/Stairs.tsx # rysunek SVG w hero /kurs (geometria schodow), bez logiki biznesowej; wyglad sprawdzany zrzutami, obecnosc e2e/kurs.spec.ts
+src/components/kurs/Sketches.tsx # sciezki SVG ikon do rysunkow /kurs, czyste dane rysunku
+src/components/kurs/StickyCta.tsx # przycisk "Zapisz sie" przyklejony na dole /kurs (IntersectionObserver na widocznosc), bez danych; e2e/kurs.spec.ts
+src/lib/waitlist.functions.ts # tylko podpiecie createServerFn; walidacja wejscia w src/lib/waitlistInput.ts (testy), logika w src/server/waitlist.server.ts (testy)
+src/components/SiteFooter.tsx # uklad stopki (lista linkow z src/data i src/lib/social.ts, testy social.test.ts); zachowanie sprawdza e2e/footer.spec.ts — PR #128: mutanty "no coverage" bez logiki
+src/components/HomePage.tsx # uklad strony glownej z danych; linki kontaktowe z src/lib/social.ts (testy); obecnosc YouTube i sameAs sprawdza e2e/footer.spec.ts — PR #128
+src/routes/__root.tsx # szkielet strony i schema Person (sameAs z src/lib/social.ts, testy social.test.ts); sprawdza e2e/footer.spec.ts i e2e/og-meta.spec.ts — PR #128
+src/components/ConsultForm.tsx # formularz konsultacji: uklad pol i wywolanie submitLead; walidacja w src/lib/leadInput.ts (testy), logika w src/server/lead.server.ts (testy); zachowanie sprawdza e2e/consult-form.spec.ts — PR #139: 101 mutantow "no coverage" bez logiki
+src/router.tsx # konfiguracja routera (opcje createRouter, bez logiki); zachowanie przejsc i bledow sprawdza e2e (kurs.spec.ts, smoke.spec.ts, network-portrait.spec.ts) — PR #140: Stryker "No tests were executed"
+src/components/DefaultErrorComponent.tsx # statyczny ekran bledu routera (przeniesiony 1:1 z router.tsx), bez logiki — PR #140
+src/components/kurs/KursIntro.tsx # render klatki intro /kurs; cala logika czasu w src/lib/kursIntro.ts (testy kursIntro.test.ts); przebieg, Esc i reduced motion sprawdza e2e/kurs.spec.ts
+src/components/kurs/HeroTerminal.tsx # render terminala w hero; czas pisania w src/lib/kursIntro.ts (testy); e2e/kurs.spec.ts sprawdza tekst i rysowanie schodow
+src/routes/kurs.tsx # uklad strony kursu z danych src/content/kurs/pl.ts; etapy intro (data-stage) sprawdza e2e/kurs.spec.ts
+src/components/kurs/PageThread.tsx # pomiar DOM i podpiecie efektow linii /kurs; cala logika w src/lib/{threadPath,threadRoute,threadFlow,threadEat,threadBot,scrollProgress}.ts (testy); przebieg sprawdza e2e/kurs.spec.ts — PR #148: 180 mutantow "no coverage" (vitest w srodowisku node, bez DOM)
+src/components/kurs/HeroXray.tsx # podpiecie zdarzen lupy w hero /kurs; zrodlo pod lupa w src/lib/heroXray.ts, gra (trafienia, licznik) w src/lib/lensGame.ts (testy); lupe i gre sprawdza e2e/kurs.spec.ts — PR #148
+src/components/kurs/ThreadBot.tsx # render robota /kurs; czas pisania i sekcje w src/lib/threadBot.ts (testy); e2e/kurs.spec.ts sprawdza pisanie, nastroje i taniec — PR #148
+src/components/kurs/RobotFigure.tsx # sam rysunek SVG robota (dane rysunku), bez logiki — PR #148
+src/components/kurs/WaitlistForm.tsx # formularz zapisu: uklad pol i wywolanie joinWaitlist; walidacja w src/lib/waitlistInput.ts (testy), logika w src/server/waitlist.server.ts (testy); zachowanie i taniec przy przycisku sprawdza e2e/kurs.spec.ts — PR #148: 99 mutantow "no coverage", jak ConsultForm w PR #139
+src/components/kurs/ClaudeDancer.tsx # render i miejsce tanczacego kraba /kurs; tryb (portal/home) i miejsce (danceSpot) w src/lib/dancerTrip.ts (testy), piksele kraba i stroj w src/lib/pixelCrab.ts (testy); zachowanie sprawdza e2e/kurs.spec.ts — PR #152: 161 mutantow "no coverage" (vitest w node, bez DOM)
+src/routes/case-studies.tsx # strona /case-studies: uklad listy z src/data/caseStudies*.ts; meta (pageMeta) testuje seo.test.ts, strone sprawdzaja e2e/og-meta.spec.ts i e2e case-studies — PR #167: mutanty "no coverage" ukladu zbijaly wynik do 21 % przy seo.ts 95 %
