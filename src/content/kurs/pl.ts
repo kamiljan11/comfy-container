@@ -341,14 +341,14 @@ export const myths = {
         "Pierwszą część zrobisz prawie w całości na darmowym planie. Przy każdej lekcji mówię, czy potrzebujesz płatnego.",
     },
     {
-      myth: "Claude uczy się z moich rozmów",
+      myth: "to, co wkleję, gdzieś wycieknie",
       truth:
-        "Pamięć to nie uczenie modelu. W lekcji ósmej pokazuję, co Claude zapamiętuje i gdzie to wyłączyć.",
+        "Zależy od tego, co wklejasz i co ustawisz. W lekcji drugiej pokazuję przełącznik prywatności i listę rzeczy, których nie wklejasz do żadnego AI.",
     },
     {
-      myth: "jak zlecę, to nie muszę sprawdzać",
+      myth: "ChatGPT i Claude to to samo",
       truth:
-        "Zlecenie oszczędza czas, odbiór dalej jest twój. Lekcja trzynasta uczy, jak sprawdzić wynik, zanim go użyjesz.",
+        "Robią podobne rzeczy, a który jest lepszy, zależy od zadania. To, czego uczysz się tutaj o pytaniu i sprawdzaniu odpowiedzi, przyda ci się w obu.",
     },
   ],
 };

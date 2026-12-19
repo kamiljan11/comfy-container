@@ -63,7 +63,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 - Nitka przez całą stronę, przez środek elementów, wychodzi z terminala w hero; robot w rogu pisze, co rysuje.
 - Robot najpierw pisze, potem sekcja się pokazuje („zgraj animacje w czasie”).
 - Lupa tylko nad górną sekcją (wzór: krokowski.pl), pod nią polecenia, które ją zbudowały; mini gra: 5 bugów do złapania kliknięciem.
-- Przewijanie w górę: linia cofa się na pomarańczowo, robot (czerwone oczy) zjada elementy, z których się cofa; w dół: „czyli jednak zmieniłeś zdanie?”, niebieskie oczy, odbudowuje. Przycisk zapisu nigdy nie jest zjadany; stuknięcie albo kursor oddaje element. Przy reduced motion nic nie jest zjadane.
+- Przewijanie w górę: linia cofa się na pomarańczowo, robot (czerwone oczy) zjada elementy, z których się cofa; w dół: „czyli jednak w dół?”, niebieskie oczy, odbudowuje. Przycisk zapisu nigdy nie jest zjadany; stuknięcie albo kursor oddaje element. Przy reduced motion nic nie jest zjadane.
 - Na końcu robot przeskakuje na „Zapisz się na listę” i tańczy (ok. 15 s); przy powrocie: „hej, gdzie idziesz? tutaj jest przycisk!”.
 - Przeładowanie zawsze od góry; powrót w obrębie strony zostawia miejsce.
 

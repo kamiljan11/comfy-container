@@ -41,6 +41,14 @@ describe("/kurs program data", () => {
   // the program has no "paid plan" marker per lesson, so the page must not say it has one
   it("does not promise a paid-plan marker the program does not have", () => {
     expect(JSON.stringify({ myths, faq, programNote })).not.toMatch(/oznacz\w+/i);
+    // the page myths are the ones people actually ask about (pytania-ludzi ranking 2026-12-19):
+    // programming (G01), paying (A01-A03), data leaks (D02), Claude vs ChatGPT (B01)
+    expect(myths.items.map((m) => m.myth)).toEqual([
+      "trzeba umieć programować",
+      "najpierw trzeba kupić plan",
+      "to, co wkleję, gdzieś wycieknie",
+      "ChatGPT i Claude to to samo",
+    ]);
   });
 
   it("numbers lessons 1..18 in order across the levels", () => {
