@@ -1,6 +1,7 @@
 import type { LaterEdition, Level } from "../../content/kurs/pl";
 import { useLiveDrawing, type StairsDraw } from "./useLiveDrawing";
 import { SketchGroup, type SketchName } from "./Sketches";
+import { stepNameLines } from "../../lib/stairsLabel";
 
 /**
  * Hero drawing: the course as hand-drawn stairs on a notebook page (Kamil in the free film:
@@ -25,16 +26,9 @@ function wobbleRect(x: number, y: number, w: number, h: number, seed: number): s
   );
 }
 
-/** Splits a step name into at most two short lines so it fits inside a block. */
-function twoLines(name: string): [string, string] {
-  if (name.length <= 11) return [name, ""];
-  const words = name.split(" ");
-  return [words[0], words.slice(1).join(" ")];
-}
-
 export type { StairsDraw };
 
-const ICONS: SketchName[] = ["chat", "plug", "robot"];
+const ICONS: SketchName[] = ["chat", "plug", "robot", "people"];
 
 export function Stairs({
   levels,
@@ -50,16 +44,18 @@ export function Stairs({
 }) {
   const { svgRef, pencilRef, finished } = useLiveDrawing(draw);
 
-  const W = 104; // step width
-  const H = 64; // step rise
   const x0 = 64; // left edge of the first step
   const g = 392; // ground line
+  const count = levels.length + later.length;
+  // the steps share the same width and height whatever their number: 5 steps were 104 x 64
+  const W = Math.min(104, Math.floor(520 / count)); // step width
+  const H = Math.min(64, Math.floor(320 / count)); // step rise
   const steps = [
     ...levels.map((l, i) => ({
       key: `l${l.step}`,
       num: String(l.step),
-      label: `Poziom ${l.step}`,
-      name: l.name,
+      label: `Część ${l.step}`,
+      name: l.short,
       icon: ICONS[i] ?? null,
       later: false,
     })),
@@ -98,7 +94,7 @@ export function Stairs({
         {steps.map((s, i) => {
           const x = x0 + i * W;
           const y = top(i);
-          const [l1, l2] = twoLines(s.name);
+          const [l1, l2] = stepNameLines(s.name, W);
           const inside = i === king;
           // first name line above the tread (inside the block for the crowned step)
           const nameY = inside ? y + 52 : l2 ? y - 30 : y - 12;
@@ -244,8 +240,8 @@ export function Stairs({
         </g>
       </svg>
       <figcaption id="kurs-stairs-cap" className="sr-only">
-        Ścieżka kursu jak schody: {levels.map((l) => `poziom ${l.step} ${l.name}`).join(", ")};
-        dalej edycje 2 i 3.
+        Ścieżka kursu jak schody: {levels.map((l) => `część ${l.step} ${l.name}`).join(", ")}; dalej
+        edycje 2 i 3.
       </figcaption>
     </figure>
   );
