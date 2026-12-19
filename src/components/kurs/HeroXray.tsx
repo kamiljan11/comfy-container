@@ -214,20 +214,28 @@ export function HeroXray({
       const box = el.getBoundingClientRect();
       place(box, t.clientX - box.left, t.clientY - box.top, false);
     };
+    // where the finger is now (the timer fires after it may have crept within HOLD_SLOP_PX)
+    let last: Touch | null = null;
     const touchStart = (e: TouchEvent) => {
-      if (!touch || e.touches.length !== 1) return;
+      // a second finger (a pinch) is no hold
+      window.clearTimeout(hold);
+      start = null;
+      if (e.touches.length !== 1) return;
+      // a link or a button keeps its own long press (the phone's menu: open, copy)
+      if ((e.target as Element | null)?.closest(CONTROLS)) return;
       const t = e.touches[0];
       start = { x: t.clientX, y: t.clientY };
-      window.clearTimeout(hold);
+      last = t;
       hold = window.setTimeout(() => {
         holding = true;
         el.setAttribute("data-xray-hold", "");
-        follow(t);
+        if (last) follow(last);
       }, HOLD_MS);
     };
     const touchMove = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t) return;
+      last = t;
       if (holding) {
         // the finger has the lens: no scroll
         if (e.cancelable) e.preventDefault();
@@ -248,16 +256,20 @@ export function HeroXray({
     };
     // a held finger brings up the phone's own menu (copy, look up): not while it moves the lens
     const menu = (e: Event) => {
-      if (touch && (holding || start)) e.preventDefault();
+      if (holding || start) e.preventDefault();
     };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("click", click);
-    el.addEventListener("touchstart", touchStart, { passive: true });
-    el.addEventListener("touchmove", touchMove, { passive: false });
-    el.addEventListener("touchend", touchEnd);
-    el.addEventListener("touchcancel", touchEnd);
-    el.addEventListener("contextmenu", menu);
+    // only with the x-ray switched on by touch: a non-passive touchmove makes the browser wait for it
+    // before every scroll of the hero
+    if (touch) {
+      el.addEventListener("touchstart", touchStart, { passive: true });
+      el.addEventListener("touchmove", touchMove, { passive: false });
+      el.addEventListener("touchend", touchEnd);
+      el.addEventListener("touchcancel", touchEnd);
+      el.addEventListener("contextmenu", menu);
+    }
     return () => {
       window.clearTimeout(hold);
       el.removeEventListener("touchstart", touchStart);

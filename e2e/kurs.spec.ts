@@ -777,7 +777,8 @@ test("at the very end a short scroll back gets the robot's answer at once", asyn
   await page.keyboard.press("Escape");
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
-  await page.waitForTimeout(500);
+  // the robot has jumped onto the button (hidden in its corner)
+  await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "0");
   await page.evaluate(() => window.scrollBy(0, -150));
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater", { timeout: 1000 });
   await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
@@ -928,7 +929,6 @@ test.describe("phone", () => {
     // inside the hero, below the sticky header (the tap above scrolled the page to the switch)
     const y0 = Math.max(box.y, 0) + 250;
     await touch("touchStart", x0, y0);
-    await page.waitForTimeout(400);
     await expect(hero).toHaveAttribute("data-xray-hold", "");
     const before = await page.evaluate(() => window.scrollY);
     for (let i = 1; i <= 6; i++) await touch("touchMove", x0 - i * 10, y0 + i * 15);

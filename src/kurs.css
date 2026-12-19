@@ -2125,6 +2125,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 /* a finger held on the hero takes the lens (HeroXray): no text selection or phone menu meanwhile */
 .kurs-hero[data-xray-touch] {
   -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 @media (prefers-reduced-motion: reduce) {
