@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Content refresh (2026-12): CV (EN + PL) now lists the technology editor role at toRzeszów.pl and self-employed AI engineering (an order system for a manufacturing client, not named, and a tender radar), puts the ended roles (Mountain Car Rental, MAS Parts) in the past tense, drops the claim that a pilot order system is already in use at a client, calls Workshop 3.0 a co-owned product and marks Flyt as paused. Home page: the stack strip loses Pinecone and OpenAI and gains PostgreSQL, Docker and Claude API; selected-work years match LinkedIn (MAS Group 2021–2026, Flyt 2023–2026, QuickFix 2022–2026, Reykjawwwik 2023–now, Ekomoc 2025–2026); the milestone moves AI work from 2024 to 2025; "six of my own" companies is replaced by wording without a count. Case study 13 (fleet manager) is now in the past tense up to the rental's closure in September 2026. The chat assistant's facts (`src/server/bot.prompt.ts`) follow the same changes.
 ### Changed
 
 - `/kurs` bug-hunt prize: the crab pops out of the lens firing a party popper from each claw (Kamil 2026-12-19): 24 pieces of confetti in the page colours fly up and out and fade before it reaches its dancing spot. Same burst every time (no randomness); reduced motion shows none.

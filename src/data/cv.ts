@@ -99,7 +99,27 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "Deliver the build side of CetusPro's AI automation offer: a working prototype for a client's process, then the production system.",
-          "Document the systems and train the people who run them; a pilot order system for a client is live.",
+          "Document the systems and train the people who run them.",
+        ],
+      },
+      {
+        role: "Technology Editor, AI & Automation",
+        org: "toRzeszów.pl",
+        url: "https://torzeszow.pl",
+        loc: "Rzeszów, Poland · remote",
+        dates: "2026",
+        bullets: [
+          "Run the AI and automation section of a regional news portal: guides on what AI can already do and how to use it safely at work, each built on first-hand sources.",
+        ],
+      },
+      {
+        role: "AI Engineer",
+        org: "Self-employed",
+        loc: "Remote",
+        dates: "2025",
+        bullets: [
+          "Built an order system for a manufacturing company in Poland: mobile ordering, office approval, a warehouse queue, a client portal and an AI assistant, on the client's own virtual machine (Supabase in Docker, VPN access).",
+          "Built a tender radar for an IT company that collects IT tenders daily from Polish and EU procurement databases and runs the bid pipeline.",
         ],
       },
       {
@@ -109,7 +129,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Iceland · hybrid",
         dates: "2026",
         bullets: [
-          "Own the technical side of a car and van rental: rebuilt the [mountaincar.is](https://mountaincar.is) front end and built the fleet manager app the rental runs on (see Selected projects).",
+          "Owned the technical side of a car and van rental until it closed in September 2026: rebuilt the [mountaincar.is](https://mountaincar.is) front end and built the fleet manager app the rental ran on (see Selected projects).",
         ],
       },
       {
@@ -119,8 +139,8 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Iceland · hybrid",
         dates: "2026",
         bullets: [
-          "Built the B2B operations platform: price calculators per product line, a 13-stage quote-to-order pipeline, commissions and role-based access. The sales team uses it in the field as a mobile app.",
-          "Built the order system (Google Apps Script, Twilio, email) that runs a 16-step logistics workflow with SMS reminders, status tracking and team alerts across Poland and Iceland.",
+          "Built the B2B operations platform: price calculators per product line, a 13-stage quote-to-order pipeline, commissions and role-based access. The sales team used it in the field as a mobile app.",
+          "Built the order system (Google Apps Script, Twilio, email) that ran a 16-step logistics workflow with SMS reminders, status tracking and team alerts across Poland and Iceland.",
         ],
       },
       {
@@ -182,8 +202,8 @@ export const CV_CONTENT: Record<Lang, CV> = {
         ],
       },
       {
-        role: "MAS Warsztat, workshop management app",
-        org: "own product",
+        role: "Workshop 3.0, workshop management app",
+        org: "co-owned product",
         url: "https://github.com/kamiljan11/mas-warsztat",
         loc: "In production at a working repair shop",
         dates: "2026",
@@ -198,7 +218,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "Booking, contract and alert system for a rental fleet in Iceland, replacing a paid system that had no export and no API. React, TypeScript, Supabase, Vercel.",
-          "Audited the data migration before go-live and found 32 of 82 calendar entries silently dropped, five of them live bookings. In daily use since July 2026.",
+          "Audited the data migration before go-live and found 32 of 82 calendar entries silently dropped, five of them live bookings. Used daily from July 2026 until the rental closed in September 2026.",
         ],
       },
       {
@@ -214,7 +234,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         role: "Flyt, freight exchange and group-import marketplace",
         org: "own venture, flyt.is",
         url: "https://flyt.is",
-        loc: "Live, built solo",
+        loc: "Built solo; site online, development paused",
         dates: "2023",
         bullets: [
           "Freight exchange: a customer posts a delivery, verified carriers bid, the customer picks an offer. Real competing prices instead of one fixed rate card.",
@@ -234,7 +254,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       },
     ],
     openTo:
-      "AI automation & implementation engineer · AI integration engineer · AI engineer · AI solutions engineer.",
+      "AI engineer · full-stack developer · AI automation & implementation engineer · AI solutions engineer.",
   },
 
   pl: {
@@ -284,7 +304,27 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "Realizacja wykonawczej części oferty automatyzacji AI CetusPro: działający prototyp procesu klienta, potem system produkcyjny.",
-          "Dokumentacja systemów i szkolenie osób, które z nich korzystają; pilotażowy system zamówień jest już u klienta w użyciu.",
+          "Dokumentacja systemów i szkolenie osób, które z nich korzystają.",
+        ],
+      },
+      {
+        role: "Redaktor technologiczny, AI i automatyzacja",
+        org: "toRzeszów.pl",
+        url: "https://torzeszow.pl",
+        loc: "Rzeszów · zdalnie",
+        dates: "2026",
+        bullets: [
+          "Prowadzenie działu AI i automatyzacji regionalnego portalu: poradniki o tym, co AI już potrafi i jak bezpiecznie używać go w pracy, oparte na źródłach z pierwszej ręki.",
+        ],
+      },
+      {
+        role: "AI Engineer",
+        org: "Self-employed",
+        loc: "Zdalnie",
+        dates: "2025",
+        bullets: [
+          "System zamówień dla firmy produkcyjnej w Polsce: zamówienia z telefonu, akceptacja w biurze, kolejka magazynu, portal klienta i asystent AI; na maszynie wirtualnej klienta (Supabase w Dockerze, dostęp przez VPN).",
+          "Radar przetargów dla firmy IT: codzienne pobieranie przetargów IT z polskich i unijnych baz zamówień publicznych oraz prowadzenie lejka ofert.",
         ],
       },
       {
@@ -294,7 +334,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Islandia · hybrydowo",
         dates: "2026",
         bullets: [
-          "Odpowiedzialność za technologię wypożyczalni aut i dostawczaków: przebudowa frontendu [mountaincar.is](https://mountaincar.is) i system zarządzania flotą, z którego korzysta wypożyczalnia (zob. Wybrane projekty).",
+          "Odpowiedzialność za technologię wypożyczalni aut i dostawczaków: przebudowa frontendu [mountaincar.is](https://mountaincar.is) i system zarządzania flotą (zob. Wybrane projekty). Wypożyczalnia zamknięta we wrześniu 2026.",
         ],
       },
       {
@@ -304,7 +344,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Islandia · hybrydowo",
         dates: "2026",
         bullets: [
-          "Budowa platformy operacyjnej B2B: kalkulatory cen dla linii produktów, 13-etapowy proces od oferty do zamówienia, prowizje, dostęp według ról. Zespół sprzedaży korzysta z niej w terenie jako z aplikacji mobilnej.",
+          "Budowa platformy operacyjnej B2B: kalkulatory cen dla linii produktów, 13-etapowy proces od oferty do zamówienia, prowizje, dostęp według ról. Aplikacja mobilna dla zespołu sprzedaży w terenie.",
           "System zamówień (Google Apps Script, Twilio, e-mail) prowadzący 16-etapowy proces logistyczny: przypomnienia SMS, śledzenie statusu, powiadomienia zespołów w Polsce i na Islandii.",
         ],
       },
@@ -367,8 +407,8 @@ export const CV_CONTENT: Record<Lang, CV> = {
         ],
       },
       {
-        role: "MAS Warsztat, aplikacja do zarządzania warsztatem",
-        org: "produkt własny",
+        role: "Workshop 3.0, aplikacja do zarządzania warsztatem",
+        org: "produkt współwłasny",
         url: "https://github.com/kamiljan11/mas-warsztat",
         loc: "Na produkcji w działającym warsztacie",
         dates: "2026",
@@ -383,7 +423,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "System rezerwacji, umów i alertów dla floty wypożyczalni na Islandii, zastępujący płatny system bez eksportu i API. React, TypeScript, Supabase, Vercel.",
-          "Audyt migracji danych przed uruchomieniem: wykrycie 32 z 82 wpisów kalendarza utraconych po cichu, w tym pięciu realnych rezerwacji. W codziennym użyciu od lipca 2026.",
+          "Audyt migracji danych przed uruchomieniem: wykrycie 32 z 82 wpisów kalendarza utraconych po cichu, w tym pięciu realnych rezerwacji. W codziennym użyciu od lipca 2026 do zamknięcia wypożyczalni we wrześniu 2026.",
         ],
       },
       {
@@ -399,7 +439,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         role: "Flyt, giełda transportowa i marketplace importu grupowego",
         org: "własne przedsięwzięcie, flyt.is",
         url: "https://flyt.is",
-        loc: "Działa, zbudowany samodzielnie",
+        loc: "Zbudowany samodzielnie; strona działa, rozwój wstrzymany",
         dates: "2023",
         bullets: [
           "Giełda transportowa: klient publikuje przesyłkę, zweryfikowani przewoźnicy licytują, klient wybiera ofertę. Realne, konkurencyjne ceny zamiast jednego sztywnego cennika.",
@@ -422,6 +462,6 @@ export const CV_CONTENT: Record<Lang, CV> = {
       },
     ],
     openTo:
-      "Inżynier automatyzacji i wdrożeń AI · inżynier integracji AI · inżynier AI · inżynier rozwiązań AI.",
+      "Inżynier AI · full-stack developer · inżynier automatyzacji i wdrożeń AI · inżynier rozwiązań AI.",
   },
 };
