@@ -63,6 +63,12 @@ export function aheadOfThread(
 
 /** The terminal's bottom above this share of the screen: the robot comes out of it. */
 export const BOT_OUT_AT = 0.3;
+/**
+ * Once out, the robot goes back into the terminal only when its bottom is below this share of the
+ * screen. The gap to BOT_OUT_AT keeps a reader who stops at the edge from seeing the terminal fold
+ * and unfold in a loop (Kamil 2026-12-19: "either one or the other, never in between").
+ */
+export const BOT_IN_AT = 0.45;
 
 /**
  * Whether the robot is out of the terminal: once the terminal is leaving the top of the screen (above
@@ -77,10 +83,12 @@ export function botOut(s: {
   viewHeight: number;
   rewinding: boolean;
   tipY: number | null;
+  /** whether the robot is out now: it then stays out until the terminal is past BOT_IN_AT */
+  wasOut?: boolean;
 }): boolean {
   // out as the terminal leaves the top of the screen (still in sight, so its turn into the robot is
   // seen); back in once it is well on screen again
-  if (s.termBottom < s.viewHeight * BOT_OUT_AT) return true;
+  if (s.termBottom < s.viewHeight * (s.wasOut ? BOT_IN_AT : BOT_OUT_AT)) return true;
   if (s.termBottom <= s.viewHeight) return false;
   return s.rewinding && s.tipY !== null && s.tipY > s.termBottom + 24;
 }
