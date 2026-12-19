@@ -285,8 +285,11 @@ html:has(.kurs-page) .sf {
   border: 1px solid var(--k-line);
   text-shadow: 0 0 2px #fff;
 }
+/* a block of its own width, not inline-block: an inline box sits on a line with the font's strut,
+   and the x-ray copy (pinned sizes) lost that strut and shifted the whole column by 5 px */
 .kurs-edition {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin: 0 0 14px;
   padding: 3px 10px;
   border: 1.5px solid var(--k-ink);
