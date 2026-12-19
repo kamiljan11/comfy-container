@@ -52,7 +52,9 @@ function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number)
     : s.top + source.offsetHeight - 24;
   const left = s.left - h.left;
   // the drawing under the terminal (data-thread-through, the stairs): the line goes down through it
-  const through = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
+  // not shown (a phone leaves the stairs out: display none, no offset parent) = not on the route
+  const drawing = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
+  const through = drawing?.offsetParent ? drawing : null;
   return {
     x: left + Math.min(40, source.offsetWidth / 4),
     y: outTop - h.top,
