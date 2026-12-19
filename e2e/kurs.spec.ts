@@ -1,6 +1,7 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, newBoundedContext } from "./fixtures";
+import type { Page } from "@playwright/test";
 import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
 
 // React attaches the skip keys, clicks and form state only after hydration; the server HTML is
@@ -124,14 +125,14 @@ test("Esc skips the intro and shows the whole hero at once", async ({ page }) =>
 });
 
 test("with reduced motion, or from a link to a section, there is no intro", async ({ browser }) => {
-  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const reduced = await newBoundedContext(browser, { reducedMotion: "reduce" });
   const page = await reduced.newPage();
   await page.goto("/kurs?lang=pl");
   await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
   await reduced.close();
 
-  const plain = await browser.newContext();
+  const plain = await newBoundedContext(browser);
   const linked = await plain.newPage();
   await linked.goto("/kurs?lang=pl#zapis");
   await expect(linked.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
@@ -171,7 +172,7 @@ test("a click skips the page building too", async ({ page }) => {
 });
 
 test("on a phone the intro fades in place and the page is built", async ({ browser }) => {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const ctx = await newBoundedContext(browser, { viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto("/kurs?lang=pl");
   const main = page.locator("main.kurs-page");

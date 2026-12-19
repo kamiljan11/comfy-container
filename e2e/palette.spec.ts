@@ -3,7 +3,8 @@
 // within /case-studies. That second jump is the regression: a router
 // navigation renders before pushState, so the page used to read the previous
 // hash and open the previous study (src/lib/caseStudyHash.ts).
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 // the palette's own dialog: the home page also has the chat bot panel, which
 // is a role="dialog" too

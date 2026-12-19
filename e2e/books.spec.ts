@@ -1,6 +1,6 @@
 // The books live on /ksiazki only: the folded "Beyond work" aside was removed
 // from /o-mnie (Kamil, 2026-09-21) and its flowing waves moved to the books page.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("/ksiazki has the flowing waves behind the books", async ({ page }) => {
   await page.goto("/ksiazki?lang=pl");

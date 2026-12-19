@@ -1,6 +1,6 @@
 // /claude has two tabs: the system (default) and ?tab=skills (catalogue of skills and reviewer agents).
 // The tab is a shareable link, so switching must keep ?lang= and mark exactly one tab as current.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("skills tab: cards, one current tab, links to GitHub", async ({ page }) => {
   await page.goto("/claude?tab=skills&lang=pl");

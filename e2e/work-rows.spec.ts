@@ -1,6 +1,6 @@
 // Kamil: "Wybrane projekty" rows slide in from alternating sides on scroll.
 // Desktop only; the phone carousel keeps its rows still.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("project rows start offset left, right, left, then settle at 0", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });

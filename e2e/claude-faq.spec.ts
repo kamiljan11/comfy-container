@@ -1,7 +1,7 @@
 // The last part of /claude: the short versions and the questions with answers. An answer opens with a click
 // or the keyboard, the page map lists the new part, and on paper every answer is printed, while the
 // explanation panels from the figures print only when opened.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("a question opens its answer with a click and with the keyboard", async ({ page }) => {
   await page.goto("/claude?lang=en");

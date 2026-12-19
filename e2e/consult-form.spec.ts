@@ -1,7 +1,7 @@
 // The consultation form lives on every service and area page now (Kamil: a form
 // on the page, not a trip to /kontakt). Submits are intercepted: nothing here
 // may send a real lead.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("a service page carries the form, and its hero button scrolls to it", async ({ page }) => {
   await page.goto("/uslugi/integracje?lang=pl");

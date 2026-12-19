@@ -1,5 +1,5 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 import { POSTS } from "../src/data/posts";
 
 const EXTERNAL = "https://torzeszow.pl/news/oszusci-moga-podrobic-glos-wnuczka";

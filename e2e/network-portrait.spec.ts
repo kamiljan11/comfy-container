@@ -1,7 +1,8 @@
 // The contact portrait is Kamil's photo with the hero's network drawn over it
 // (src/components/NetworkPortrait.tsx). The canvas is read through its pixels
 // and the node count the component writes to data-nodes.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 const litPixels = (page: Page) =>
   page.evaluate(() => {
