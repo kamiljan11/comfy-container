@@ -38,7 +38,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 | #   | sekcja                       | H2                                        | dowód / źródło                               |
 | --- | ---------------------------- | ----------------------------------------- | -------------------------------------------- |
 | 1   | hero                         | Kurs Claude w praktyce                    | film: krótkie lekcje ~20 min, klikamy razem  |
-| 2   | problem                      | Zacząć jest łatwo. Gorzej z tym, co dalej | ch2, ch8, ch18                               |
+| 2   | problem                      | Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić (19.12: wg rankingu pytań) | ch2, ch8, ch18                               |
 | 3   | 4 poziomy (schody, rysowane) | Cztery poziomy, jak w darmowym filmie     | ch2 + tematy rozdziałów                      |
 | 4   | co dostajesz                 | Co będzie w kursie                        | w23058-23182                                 |
 | 5   | dla kogo (mit / prawda)      | Ten kurs jest dla Ciebie, jeśli           | ch1, ch2, ch4                                |
@@ -63,7 +63,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 - Nitka przez całą stronę, przez środek elementów, wychodzi z terminala w hero; robot w rogu pisze, co rysuje.
 - Robot najpierw pisze, potem sekcja się pokazuje („zgraj animacje w czasie”).
 - Lupa tylko nad górną sekcją (wzór: krokowski.pl), pod nią polecenia, które ją zbudowały; mini gra: 5 bugów do złapania kliknięciem.
-- Przewijanie w górę: linia cofa się na pomarańczowo, robot (czerwone oczy) zjada elementy, z których się cofa; w dół: „czyli jednak zmieniłeś zdanie?”, niebieskie oczy, odbudowuje. Przycisk zapisu nigdy nie jest zjadany; stuknięcie albo kursor oddaje element. Przy reduced motion nic nie jest zjadane.
+- Przewijanie w górę: linia cofa się na pomarańczowo, robot (czerwone oczy) zjada elementy, z których się cofa; w dół: „czyli jednak w dół?”, niebieskie oczy, odbudowuje. Przycisk zapisu nigdy nie jest zjadany; stuknięcie albo kursor oddaje element. Przy reduced motion nic nie jest zjadane.
 - Na końcu robot przeskakuje na „Zapisz się na listę” i tańczy (ok. 15 s); przy powrocie: „hej, gdzie idziesz? tutaj jest przycisk!”.
 - Przeładowanie zawsze od góry; powrót w obrębie strony zostawia miejsce.
 
