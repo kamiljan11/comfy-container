@@ -1,32 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { RobotFigure } from "./RobotFigure";
+import { pageOffset } from "../../lib/pageOffset";
 import { BOT_MS_PER_CHAR as MS_PER_CHAR, botOut, typedLength } from "../../lib/threadBot";
 
-/**
- * An element's box on screen from layout (offsetTop/offsetLeft up the offset parents), so a CSS
- * transform on it does not count: getBoundingClientRect would include it.
- */
-function layoutBox(el: HTMLElement): {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-  bottom: number;
-} {
-  let top = 0;
-  let left = 0;
-  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) {
-    top += n.offsetTop;
-    left += n.offsetLeft;
-  }
-  top -= window.scrollY;
-  left -= window.scrollX;
+/** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
+function layoutBox(el: HTMLElement) {
+  const { left, top } = pageOffset(el);
+  const y = top - window.scrollY;
   return {
-    top,
-    left,
+    top: y,
+    left: left - window.scrollX,
     width: el.offsetWidth,
     height: el.offsetHeight,
-    bottom: top + el.offsetHeight,
+    bottom: y + el.offsetHeight,
   };
 }
 
