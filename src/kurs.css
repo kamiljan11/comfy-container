@@ -1179,29 +1179,6 @@ html:has(.kurs-page) .sf {
   overflow: hidden;
 }
 
-/* ── sticky mobile CTA ── */
-.kurs-sticky {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 90;
-  display: none;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  background: rgba(246, 248, 247, 0.94);
-  border-top: 1.5px solid var(--k-ink);
-  backdrop-filter: blur(10px);
-  transform: translateY(110%);
-  transition: transform 0.3s var(--ease-expo);
-}
-.kurs-sticky .kurs-btn {
-  width: 100%;
-  box-shadow: none;
-}
-.kurs-sticky.is-shown {
-  transform: none;
-}
-
 /* ── animations ── */
 @keyframes kurs-draw {
   from {
@@ -1292,12 +1269,6 @@ html:has(.kurs-page) .sf {
   }
   .kurs-form .kurs-dance .kurs-btn {
     width: 100%;
-  }
-  .kurs-sticky {
-    display: block;
-  }
-  .kurs-page {
-    padding-bottom: 76px;
   }
 }
 
@@ -2419,7 +2390,8 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 }
 
 /* ── the robot: the hero terminal "turned into" a small robot once it is off screen (ThreadBot) ──
-   It types what the page thread is drawing. Bottom right; on a phone above the sticky signup bar. */
+   It types what the page thread is drawing. Bottom right. (A phone has no sticky signup bar since 2026-12-19: Kamil, it took the screen
+   and pulled the eye; the robot gets that room.) */
 .kurs-bot {
   position: fixed;
   right: 20px;
@@ -2605,7 +2577,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 @media (max-width: 720px) {
   .kurs-bot {
     right: 12px;
-    bottom: calc(84px + env(safe-area-inset-bottom));
+    bottom: calc(12px + env(safe-area-inset-bottom));
   }
   .kurs-bot .kurs-bot-say {
     font-size: 12px;
