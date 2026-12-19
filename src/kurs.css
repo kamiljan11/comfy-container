@@ -855,6 +855,90 @@ html:has(.kurs-page) .sf {
   margin-top: 16px !important;
 }
 
+.kurs-free-cta {
+  margin-top: 22px;
+}
+
+/* ── a plain chat vs Claude set up for you ── */
+.kurs-compare {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 30px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--k-paper);
+  border: 2px solid var(--k-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.kurs-compare th,
+.kurs-compare td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--border-2);
+}
+.kurs-compare thead th {
+  border-top: 0;
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--k-ink);
+}
+.kurs-compare tbody th {
+  font-weight: 700;
+  color: var(--k-ink);
+  white-space: nowrap;
+}
+.kurs-compare td {
+  color: var(--k-ink-2);
+}
+/* the column the course gets you to: marked, not shouted */
+.kurs-compare .kurs-compare-set {
+  background: var(--teal-dim);
+  color: var(--k-ink);
+}
+.kurs-compare-ref {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--k-accent-ink);
+  white-space: nowrap;
+}
+.kurs-compare-note {
+  margin-top: 18px !important;
+}
+@media (max-width: 720px) {
+  /* a phone has no room for three columns: each row becomes a card, the column names move inline */
+  .kurs-compare,
+  .kurs-compare tbody,
+  .kurs-compare tr,
+  .kurs-compare th,
+  .kurs-compare td {
+    display: block;
+  }
+  .kurs-compare thead {
+    display: none;
+  }
+  .kurs-compare tbody tr + tr {
+    border-top: 2px solid var(--k-ink);
+  }
+  .kurs-compare tbody th {
+    border-top: 0;
+    white-space: normal;
+    padding-bottom: 4px;
+  }
+  .kurs-compare td {
+    border-top: 0;
+    padding-top: 6px;
+  }
+  .kurs-compare td::before {
+    content: attr(data-col) ": ";
+    font-weight: 700;
+    color: var(--k-ink);
+  }
+}
+
 /* ── myths / who it is for ── */
 .kurs-myths {
   list-style: none;

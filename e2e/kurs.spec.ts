@@ -1116,16 +1116,61 @@ test.describe("phone, the robot's comment", () => {
   });
 });
 
-test("each section carries its number over the heading, 01 to 09 down the page", async ({
+test("each section carries its number over the heading, 01 to 10 down the page", async ({
   page,
 }) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   const labels = page.locator(".kurs-section .kurs-eyebrow-n");
-  await expect(labels).toHaveText(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+  await expect(labels).toHaveText(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]);
   // the label sits right above its section's heading
   const next = await page
     .locator(".kurs-eyebrow")
     .evaluateAll((els) => els.map((e) => e.nextElementSibling?.tagName));
   expect(next.every((t) => t === "H2")).toBe(true);
 });
+
+test("proof comes before the program: author, free film and a signup button, then the lessons", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const order = await page
+    .locator(".kurs-thread > .kurs-section")
+    .evaluateAll((els) => els.map((e) => e.getAttribute("aria-labelledby")));
+  const at = (id: string) => order.indexOf(id);
+  expect(at("kurs-author-h")).toBeLessThan(at("kurs-program-h"));
+  expect(at("kurs-free-h")).toBeLessThan(at("kurs-program-h"));
+  expect(at("kurs-program-h")).toBeLessThan(at("kurs-myths-h"));
+  // the second ask sits right after the proof and leads to the form
+  const cta = page.locator(".kurs-free-cta .kurs-btn");
+  await expect(cta).toHaveAttribute("href", "#zapis");
+});
+
+for (const width of [1280, 375]) {
+  test(`the plain chat vs set-up table reads row by row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    // reduced motion shows every section at once, so the table is measured where it lands
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    const table = page.locator("table.kurs-compare");
+    await table.scrollIntoViewIfNeeded();
+    await expect(table).toBeVisible();
+    await expect(table.locator("tbody tr")).toHaveCount(4);
+    // nothing sticks out of the page on a phone
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    const box = await table.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    if (width < 720) {
+      // the column names move into each cell, so a stacked row still says which side it is
+      const before = await table
+        .locator("tbody td")
+        .first()
+        .evaluate((el) => getComputedStyle(el, "::before").content);
+      expect(before).toContain("Zwykły czat");
+    }
+  });
+}
