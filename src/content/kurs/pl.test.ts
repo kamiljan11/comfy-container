@@ -12,6 +12,8 @@ import {
   programNote,
   problem,
   programTotals,
+  sectionLabels,
+  sectionNumber,
   signup,
   topicsLabel,
 } from "./pl";
@@ -141,5 +143,21 @@ describe("/kurs program data", () => {
     const office = topics.filter((t) => /excel|word|powerpoint/.test(t));
     expect(office.length).toBeGreaterThan(0);
     expect(office.every((t) => t.includes("wbudowany"))).toBe(true);
+  });
+});
+
+describe("/kurs section labels", () => {
+  it("numbers the sections 01..09 in the order they are listed", () => {
+    const keys = Object.keys(sectionLabels) as (keyof typeof sectionLabels)[];
+    expect(keys.map(sectionNumber)).toEqual(
+      Array.from({ length: keys.length }, (_, i) => String(i + 1).padStart(2, "0")),
+    );
+    expect(keys).toHaveLength(9);
+  });
+
+  it("gives every section a short label of its own", () => {
+    const labels = Object.values(sectionLabels);
+    expect(new Set(labels).size).toBe(labels.length);
+    for (const l of labels) expect(l.length).toBeLessThanOrEqual(24);
   });
 });
