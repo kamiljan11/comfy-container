@@ -36,6 +36,8 @@ export const polishOnly = {
 };
 
 export const hero = {
+  /** Which edition and version of the course the page describes. */
+  edition: "Edycja 1 · wersja 1.0",
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
   lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować.",
@@ -271,7 +273,7 @@ export const later: LaterEdition[] = [
       "rozmowa głosem i telefon",
       "grafika i Canva",
       "spotkania",
-      "Excel, Word i PowerPoint",
+      "Claude wbudowany w Excela, Worda i PowerPointa",
       "przeglądarka",
     ],
   },

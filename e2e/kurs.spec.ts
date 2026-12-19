@@ -565,10 +565,11 @@ test("the lens is a blueprint: every element in its own place, tagged; the termi
   const h = await page.locator("h1.kurs-h1").boundingBox();
   await page.mouse.move(h!.x + 30, h!.y + 20);
   await page.mouse.move(h!.x + 50, h!.y + 30);
-  await expect(page.locator(".kurs-xr-bp [data-xr-label]")).toHaveCount(8);
+  await expect(page.locator(".kurs-xr-bp [data-xr-label]")).toHaveCount(9);
   // one per element, each laid exactly over the real one (element by element)
   const pairs = await page.evaluate(() => {
     const sel = [
+      ".kurs-edition",
       "h1",
       ".kurs-lead",
       ".kurs-facts",
