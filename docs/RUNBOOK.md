@@ -86,6 +86,23 @@ PG jest w trybie utrzymania od 2026-10-14 (ADR 0008), wiec artykul nie dostaje j
 5. Gdy wydanie zmienilo skille lub agentow: odswiez migawke (sekcja wyzej) w tym samym PR, po merge'u PR eksportu.
 6. Bramki: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`, `npx playwright test e2e/page-map.spec.ts e2e/mobile.spec.ts e2e/claude-explain.spec.ts e2e/claude-faq.spec.ts e2e/claude-figures.spec.ts`, podglad PL i EN na desktopie i telefonie (`npx vite dev`), pg-review (code, ops, ux, product), merge przez `pg-merge-bezpieczny.py`.
 
+## Obrazki do udostepniania (og:image)
+
+Podglad linku na LinkedIn/Facebook/X to zrzut strony 1200x630 z `public/og/` (`home.png` = domyslny dla calej strony; `kurs.png`, `claude.png`, `case-studies.png` = wlasne, przez `pageMeta({ image })`).
+Po widocznej zmianie gory tych stron (albo przed dodaniem linku na LinkedIn):
+
+```bash
+# zmiana jeszcze nie na produkcji (zwykly przypadek: zrzut idzie w tym samym PR co zmiana):
+NITRO_PRESET=node-server npx vite build && PORT=5392 node .output/server/index.mjs &
+node scripts/share-images.mjs http://localhost:5392
+# wyglad juz na produkcji, tylko odswiezasz obrazki:
+node scripts/share-images.mjs https://kamiljan.com
+```
+
+Nowa strona z wlasnym obrazkiem: wpis w `SHARE_PAGES` (`scripts/share-images.mjs`), `image: "https://kamiljan.com/og/<plik>.png"` w jej `pageMeta(...)`, wiersz w tescie `e2e/og-meta.spec.ts` ("pages shared on LinkedIn show a screenshot of themselves").
+
+Commit `public/og/`, deploy, potem odswiez podglad w LinkedIn Post Inspector (`https://www.linkedin.com/post-inspector/`), bo LinkedIn trzyma stary obrazek w cache.
+
 ## Monitoring
 
 - Bledy runtime: **brak APM/Sentry w tym repo** (Sentry pojawia sie w tresci case studies jako
