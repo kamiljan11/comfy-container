@@ -718,9 +718,9 @@ function KursPage() {
               {later.map((e) => (
                 <div key={e.name} className="kurs-later-card" data-thread="cross">
                   <h3>
-                    {e.name} <span>(+{e.lessons} lekcji, później)</span>
+                    {e.name} <span>· później</span>
                   </h3>
-                  <p>{e.topics.join(" · ")}</p>
+                  <p>{e.summary}</p>
                 </div>
               ))}
             </div>
@@ -737,6 +737,7 @@ function KursPage() {
             <h2 id="kurs-compare-h" className="kurs-h2">
               {compare.title}
             </h2>
+            <p className="kurs-note kurs-compare-lead">{compare.lead}</p>
             <table className="kurs-compare" data-thread="cross">
               <thead>
                 <tr>

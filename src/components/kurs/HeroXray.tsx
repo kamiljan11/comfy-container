@@ -6,6 +6,14 @@ import { BUGS, bugAt, catchBug, liveSpots } from "../../lib/lensGame";
 /** What a reader clicks: the lens never covers these, and a click on one is never a catch. */
 const CONTROLS = "a, button, input, label, summary, select, textarea";
 
+/**
+ * On a touch screen with the x-ray on, a finger held still this long (ms) takes the lens: it then
+ * follows the finger and the page does not scroll (Kamil 2026-12-19: a tap alone was not intuitive).
+ * Moving more than HOLD_SLOP_PX before that is a scroll, as usual.
+ */
+const HOLD_MS = 250;
+const HOLD_SLOP_PX = 10;
+
 /** Five kinds of bug, so the hunt is not five copies of one. */
 const BUG_LOOKS = ["ladybug", "beetle", "ant", "spider", "caterpillar"] as const;
 type BugLook = (typeof BUG_LOOKS)[number];
@@ -62,8 +70,9 @@ function BugShape({ look }: { look: BugLook }) {
  * same hero with every element in its own place (a copy of the real markup, measured live): outlined,
  * tagged with its selector, font, size on screen and the terminal command that built it; the terminal
  * shows its own bytes (xxd). Like the reference (krokowski.pl): it does not cover the page, it shows
- * what is behind it. Mouse and pen only (hover); touch, keyboard and
- * screen readers get the page as it is, so the layer is aria-hidden. `area` = the element the lens
+ * what is behind it. Mouse and pen (hover); on a touch screen once the badge switches it on, where a
+ * tap puts the lens and a held finger drags it. Keyboard and screen readers get the page as it is,
+ * so the layer is aria-hidden. `area` = the element the lens
  * moves over; it gets data-xray while the lens is out.
  *
  * A game under it (lib/lensGame): bugs hide in the code; a click with the lens on one catches it.
@@ -133,7 +142,7 @@ export function HeroXray({
       el.setAttribute("data-xray-touch", "");
     }
     const move = (e: PointerEvent) => {
-      // a finger moves the lens only by a tap (click below); its drag scrolls the page
+      // a finger moves the lens by a tap (click below) or a hold (touchMove); a quick drag scrolls
       if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
       const overControl = !!(e.target as Element | null)?.closest(CONTROLS);
@@ -167,7 +176,7 @@ export function HeroXray({
       const onControl = (e.target as Element | null)?.closest(CONTROLS);
       // a mouse: links and buttons keep working as they are. The x-ray switch always works.
       if (onControl && (!touch || onControl.closest(".kurs-xray-hint"))) return;
-      // touch: a tap puts the lens there (a drag scrolls the page, it does not move the lens)
+      // touch: a tap puts the lens there (a held finger drags it, touchMove)
       if (touch) {
         const box = el.getBoundingClientRect();
         place(box, e.clientX - box.left, e.clientY - box.top, false);
@@ -196,10 +205,67 @@ export function HeroXray({
         take(i);
       }
     };
+    // touch, x-ray on: hold a finger still and the lens follows it, the page stays put (a quick
+    // drag still scrolls); lifting it leaves the lens where it was
+    let hold = 0;
+    let holding = false;
+    let start: { x: number; y: number } | null = null;
+    const follow = (t: Touch) => {
+      const box = el.getBoundingClientRect();
+      place(box, t.clientX - box.left, t.clientY - box.top, false);
+    };
+    const touchStart = (e: TouchEvent) => {
+      if (!touch || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      start = { x: t.clientX, y: t.clientY };
+      window.clearTimeout(hold);
+      hold = window.setTimeout(() => {
+        holding = true;
+        el.setAttribute("data-xray-hold", "");
+        follow(t);
+      }, HOLD_MS);
+    };
+    const touchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      if (holding) {
+        // the finger has the lens: no scroll
+        if (e.cancelable) e.preventDefault();
+        follow(t);
+        return;
+      }
+      if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > HOLD_SLOP_PX) {
+        window.clearTimeout(hold);
+        start = null;
+      }
+    };
+    const touchEnd = () => {
+      window.clearTimeout(hold);
+      start = null;
+      if (!holding) return;
+      holding = false;
+      el.removeAttribute("data-xray-hold");
+    };
+    // a held finger brings up the phone's own menu (copy, look up): not while it moves the lens
+    const menu = (e: Event) => {
+      if (touch && (holding || start)) e.preventDefault();
+    };
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("click", click);
+    el.addEventListener("touchstart", touchStart, { passive: true });
+    el.addEventListener("touchmove", touchMove, { passive: false });
+    el.addEventListener("touchend", touchEnd);
+    el.addEventListener("touchcancel", touchEnd);
+    el.addEventListener("contextmenu", menu);
     return () => {
+      window.clearTimeout(hold);
+      el.removeEventListener("touchstart", touchStart);
+      el.removeEventListener("touchmove", touchMove);
+      el.removeEventListener("touchend", touchEnd);
+      el.removeEventListener("touchcancel", touchEnd);
+      el.removeEventListener("contextmenu", menu);
+      el.removeAttribute("data-xray-hold");
       el.removeEventListener("click", click);
       el.removeEventListener("pointermove", move);
       el.removeAttribute("data-xray-touch");

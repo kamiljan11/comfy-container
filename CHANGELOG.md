@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), wersjonowanie:
 Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wersji z data.
 
 ## [Unreleased]
+
+- /kurs: scrolling back up, the robot eats the line near the bottom of the screen, not beside the text being read; it reacts to the turn at once (taken from the page's scroll), so going back from the very end it no longer sits still or stays hidden on the signup button while the footer scrolls by.
+- /kurs on a phone: with the x-ray on, a finger held still drags the lens and the page does not scroll (a tap still moves it); the switch says so.
+- /kurs: editions 2 and 3 are one short line each (no lesson count, no topic list: the plan is not settled); the page no longer sends beginners to the coding system (/claude): no link, no description of it in "Kto prowadzi"; the plain chat vs set-up table (06) says above it what the two columns are, and its rows are plainer.
 - /kurs: the hero stairs drawing ("narysuj drogę od zera") is gone, with its terminal line and code (Stairs, live drawing, its marks and schedule); on a wide screen the course status and the x-ray badge fill its place under the terminal, on one column they stand under the copy, above the terminal. The x-ray badge keeps its room from the start (hidden, not removed) so the hero does not grow after the thread measured it. On a phone the robot types while the terminal is not whole on screen.
 - /kurs: running back up, the eating robot rides the line on screen (the line's tip was set where the robot could not read it, so it ate its way up off screen, on a phone and on a computer).
 - /kurs on a phone: the robot is out and types from the first screen (the hero terminal sits below the copy there, out of sight); the intro says "przesuń, żeby pominąć animację" instead of Esc; rows of cards that swipe sideways get dots (the card in view filled) and "przesuń w bok", so it is clear which rows move.
@@ -13,8 +17,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 - /cv: Flyt is dated 2024 instead of 2023 (EN, PL and the PDF CV).
 
-
 - Content refresh (2026-12): CV (EN + PL) now lists the technology editor role at toRzeszów.pl and self-employed AI engineering (an order system for a manufacturing client, not named, and a tender radar), puts the ended roles (Mountain Car Rental, MAS Parts) in the past tense, drops the claim that a pilot order system is already in use at a client, calls Workshop 3.0 a co-owned product and marks Flyt as paused. Home page: the stack strip loses Pinecone and OpenAI and gains PostgreSQL, Docker and Claude API; selected-work years match LinkedIn (MAS Group 2021–2026, Flyt 2023–2026, QuickFix 2022–2026, Reykjawwwik 2023–now, Ekomoc 2025–2026); the milestone moves AI work from 2024 to 2025; "six of my own" companies is replaced by wording without a count. Case study 13 (fleet manager) is now in the past tense up to the rental's closure in September 2026. The chat assistant's facts (`src/server/bot.prompt.ts`) follow the same changes.
+
 ### Changed
 
 - e2e: every spec takes `test` from `e2e/fixtures.ts`, which fetches Google Fonts with a 5 s limit and answers empty after it. The font stylesheet blocks the page's `load`; on CI it once hung 28.8 s (PR #153, run 50532621894), so `/kurs` "path marker" failed on the 30 s test limit with no failing assertion. `e2e/fixtures.spec.ts` tests the handler and fails if a spec imports `test` from `@playwright/test`.

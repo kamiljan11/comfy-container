@@ -640,7 +640,11 @@ const robotOnTheTip = (page: Page) =>
             r.top >= 0 &&
             r.bottom <= window.innerHeight;
           const atTip = Math.abs(r.top + r.height / 2 - tipY) < 40;
-          return onScreen && atTip ? "on the tip" : `${JSON.stringify(r)} tip ${tipY}`;
+          // it eats near the screen's bottom, not beside the text being read (Kamil 2026-12-19)
+          const atBottom = r.bottom > window.innerHeight - 140;
+          return onScreen && atTip && atBottom
+            ? "on the tip"
+            : `${JSON.stringify(r)} tip ${tipY} view ${window.innerHeight}`;
         }),
       { timeout: 6000 },
     )
@@ -765,6 +769,22 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-bot-say")).toContainText(threadBotChangedMind);
 });
 
+test("at the very end a short scroll back gets the robot's answer at once", async ({ page }) => {
+  // Kamil 2026-12-19: at the end the line stays whole for a long scroll back (the footer is below
+  // it), and the robot sat there as if stuck
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+  await page.waitForTimeout(500);
+  await page.evaluate(() => window.scrollBy(0, -150));
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater", { timeout: 1000 });
+  await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
+  // back from the button it was dancing on, in sight
+  await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "1");
+});
+
 test("a reload starts at the top, even from the middle of the page", async ({ page }) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
@@ -885,6 +905,48 @@ test.describe("phone", () => {
     }).toPass({ timeout: 8000 });
     await sw.tap();
     await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("a held finger drags the x-ray lens and the page does not scroll", async ({ page }) => {
+    // Kamil 2026-12-19: on a phone a tap alone was not intuitive; hold and drag
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
+    await sw.tap();
+    const hero = page.locator(".kurs-hero");
+    await expect(hero).toHaveAttribute("data-xray-touch", "");
+    const box = (await hero.boundingBox())!;
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", x: number, y: number) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    const x0 = box.x + box.width / 2;
+    // inside the hero, below the sticky header (the tap above scrolled the page to the switch)
+    const y0 = Math.max(box.y, 0) + 250;
+    await touch("touchStart", x0, y0);
+    await page.waitForTimeout(400);
+    await expect(hero).toHaveAttribute("data-xray-hold", "");
+    const before = await page.evaluate(() => window.scrollY);
+    for (let i = 1; i <= 6; i++) await touch("touchMove", x0 - i * 10, y0 + i * 15);
+    const lens = await page.evaluate(() => {
+      const l = getComputedStyle(document.querySelector(".kurs-xray")!);
+      const h = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+      return {
+        x: parseFloat(l.getPropertyValue("--x")) + h.left,
+        y: parseFloat(l.getPropertyValue("--y")) + h.top,
+        scrollY: window.scrollY,
+      };
+    });
+    // the lens is under the finger, and the page stayed where it was
+    expect(Math.abs(lens.x - (x0 - 60))).toBeLessThan(3);
+    expect(Math.abs(lens.y - (y0 + 90))).toBeLessThan(3);
+    expect(lens.scrollY).toBe(before);
+    await touch("touchEnd", 0, 0);
+    await expect(hero).not.toHaveAttribute("data-xray-hold", "");
   });
 
   test("the robot types the hero's commands from the first screen, the terminal is below", async ({

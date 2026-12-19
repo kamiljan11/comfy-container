@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import * as content from "./pl";
 import {
+  author,
+  freeStart,
   CTA,
   compare,
   faq,
@@ -47,11 +49,22 @@ describe("/kurs program data", () => {
     expect(qs).toContain("Na jakim urządzeniu działa Claude?");
   });
 
-  // plan of editions v2: Claude Code for people who do not program moved into edition 2
-  it("lists the later editions the way the edition plan does", () => {
-    expect(later.map((e) => e.lessons)).toEqual([9, 9]);
-    expect(later.every((e) => e.topics.length === e.lessons)).toBe(true);
-    expect(later[0]?.topics).toContain("Claude Code bez programowania");
+  // Kamil 2026-12-19: editions 2 and 3 are not planned in detail, so the page says each in one short
+  // line instead of a list of topics and a lesson count
+  it("says each later edition in one short line, without a lesson count", () => {
+    expect(later.map((e) => e.name)).toEqual(["Edycja 2", "Edycja 3"]);
+    for (const e of later) {
+      expect(e.summary.length).toBeLessThanOrEqual(130);
+      expect(e.summary).not.toMatch(/\d+ lekcj/);
+    }
+    expect(later[0]?.summary).toContain("bez programowania");
+  });
+
+  // Kamil 2026-12-19: the coding system is hard to follow for a beginner; the course page does not
+  // send people to it
+  it("does not link or point to the coding system (/claude)", () => {
+    expect(freeStart.links.map((l) => l.href)).not.toContain("/claude");
+    expect(JSON.stringify({ author, freeStart })).not.toMatch(/kamiljan\.com\/claude|\/claude"/);
   });
 
   // the program has no "paid plan" marker per lesson, so the page must not say it has one
@@ -147,16 +160,10 @@ describe("/kurs program data", () => {
 
   // Kamil 2026-12-19: edition 1 already teaches making Excel, Word and PowerPoint files (lesson 6);
   // edition 2 teaches Claude built into those apps, so the page must not promise the files again
-  it("does not list a later-edition topic that edition 1 already teaches", () => {
-    const e1 = levels.flatMap((l) => l.lessons.map((x) => x.title.toLowerCase()));
-    const topics = later.flatMap((e) => e.topics.map((t) => t.toLowerCase()));
-    // an exact repeat of an edition 1 lesson title
-    expect(topics.filter((t) => e1.includes(t))).toEqual([]);
-    // Office files are taught in edition 1, so a later topic may name Excel only as Claude built
-    // into it (a title check alone would miss "Excel, Word i PowerPoint" vs "…i prezentacje")
-    const office = topics.filter((t) => /excel|word|powerpoint/.test(t));
-    expect(office.length).toBeGreaterThan(0);
-    expect(office.every((t) => t.includes("wbudowany"))).toBe(true);
+  it("names Office in a later edition only as Claude inside the app", () => {
+    const text = later.map((e) => e.summary.toLowerCase()).join(" ");
+    expect(text).toMatch(/claude w excelu/);
+    expect(text).not.toMatch(/pliki|dokumenty/);
   });
 });
 
@@ -231,6 +238,12 @@ describe("/kurs plain chat vs set-up comparison", () => {
     const scheduled = compare.rows.find((r) => r.lessons.includes(14));
     expect(scheduled && lessonRef(scheduled)).toBe("lekcja 14, plan płatny");
     expect(compare.note).toContain("sprawdzanie zostaje po twojej stronie");
+  });
+
+  // Kamil 2026-12-19: section 06 did not say what it compares
+  it("says above the table what the two columns are", () => {
+    expect(compare.lead).toMatch(/Po lewej/);
+    expect(compare.lead).toMatch(/Po prawej/);
   });
 });
 
