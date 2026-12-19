@@ -252,7 +252,7 @@ export const levels: Level[] = [
   },
   {
     step: 4,
-    name: "Co dalej",
+    name: "Co dalej i jak na tym zarobić",
     short: "Co dalej",
     summary:
       "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
