@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import kursCss from "../kurs.css?url";
-import { builtParts } from "../lib/kursIntro";
+import { PHONE_MAX_WIDTH, builtParts, heroLinesFor } from "../lib/kursIntro";
 import { heroCommands } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
@@ -280,10 +280,13 @@ function KursPage() {
     if (n >= BUGS.length) setPortalAt(at);
   }, []);
   const [lensTouch, setLensTouch] = useState(false);
-  const xrayCommands = useMemo(() => heroCommands(intro.heroLines), []);
-  const parts = builtParts(intro.heroLines, printed);
+  // a phone leaves the stairs out, and the terminal line that draws them (heroLinesFor)
+  const [phone, setPhone] = useState(false);
+  const heroLines = useMemo(() => heroLinesFor(intro.heroLines, phone), [phone]);
+  const xrayCommands = useMemo(() => heroCommands(heroLines), [heroLines]);
+  const parts = builtParts(heroLines, printed);
   // out of the terminal once it has printed its last line (or the build was skipped)
-  const threadReady = stage === "still" || (stage === "built" && printed >= intro.heroLines.length);
+  const threadReady = stage === "still" || (stage === "built" && printed >= heroLines.length);
   // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
   // once instead of waiting blank for the thread and the robot (Kamil 2026-12-18, aheadOfThread).
   useEffect(() => {
@@ -329,6 +332,7 @@ function KursPage() {
   const stairs = parts.includes("stairs");
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
+    setPhone(window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches);
     const skip = shouldSkipIntro({
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       hash: window.location.hash,
@@ -363,7 +367,9 @@ function KursPage() {
 
   // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
   // scrolling/focus key shows the finished page at once.
-  const animating = stage === "intro" || (stage === "built" && !stairs);
+  // (a phone has no stairs: there the build ends with the terminal's last line)
+  const buildDone = stairs || (phone && printed >= heroLines.length);
+  const animating = stage === "intro" || (stage === "built" && !buildDone);
   useEffect(() => {
     if (!animating) return;
     const onKey = (e: KeyboardEvent) => {
@@ -487,7 +493,7 @@ function KursPage() {
               id={TERM_ID}
               ref={termRef}
               title={intro.bar}
-              lines={intro.heroLines}
+              lines={heroLines}
               running={stage === "built"}
               onProgress={setPrinted}
             />
