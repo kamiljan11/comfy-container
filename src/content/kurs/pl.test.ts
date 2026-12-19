@@ -69,8 +69,12 @@ describe("/kurs program data", () => {
   it("does not list a later-edition topic that edition 1 already teaches", () => {
     const e1 = levels.flatMap((l) => l.lessons.map((x) => x.title.toLowerCase()));
     const topics = later.flatMap((e) => e.topics.map((t) => t.toLowerCase()));
+    // an exact repeat of an edition 1 lesson title
     expect(topics.filter((t) => e1.includes(t))).toEqual([]);
-    expect(topics).not.toContain("excel, word i powerpoint");
-    expect(topics.some((t) => t.includes("wbudowany") && t.includes("excel"))).toBe(true);
+    // Office files are taught in edition 1, so a later topic may name Excel only as Claude built
+    // into it (a title check alone would miss "Excel, Word i PowerPoint" vs "…i prezentacje")
+    const office = topics.filter((t) => /excel|word|powerpoint/.test(t));
+    expect(office.length).toBeGreaterThan(0);
+    expect(office.every((t) => t.includes("wbudowany"))).toBe(true);
   });
 });
