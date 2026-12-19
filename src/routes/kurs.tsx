@@ -23,6 +23,9 @@ import {
   intro,
   later,
   lessonAnatomy,
+  compare,
+  faqTitle,
+  metaDescription,
   levels,
   myths,
   polishOnly,
@@ -119,8 +122,7 @@ export const Route = createFileRoute("/kurs")({
     meta: [
       ...pageMeta({
         title: "Kurs Claude od zera do pracy za ciebie | Kamil Jan",
-        description:
-          "Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: 18 lekcji, nagrania krok po kroku i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.",
+        description: metaDescription(),
         url: "https://kamiljan.com/kurs",
         image: "https://kamiljan.com/og/kurs.png",
         locale: "pl_PL",
@@ -553,7 +555,97 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 3. program */}
+        {/* 3. who teaches: trust before the mechanics */}
+        <section className="kurs-section" aria-labelledby="kurs-author-h">
+          <div className="kurs-wrap kurs-author">
+            <div>
+              <SectionLabel id="author" />
+              <h2 id="kurs-author-h" className="kurs-h2">
+                {author.title}
+              </h2>
+              <div className="kurs-author-head">
+                <img
+                  className="kurs-author-photo"
+                  data-thread="tap"
+                  src={author.photo}
+                  alt={author.photoAlt}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p className="kurs-author-name">{author.name}</p>
+              </div>
+              {author.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
+              <Sketch name="robot" className="kurs-card-icon" />
+              <h3 id="kurs-voice-h">{author.voice.title}</h3>
+              <p>{author.voice.text}</p>
+            </aside>
+          </div>
+        </section>
+
+        {/* 4. free start as proof, then the first ask after the proof */}
+        <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
+          <div className="kurs-wrap kurs-free-box" data-thread="cross">
+            <Sketch name="book" className="kurs-free-icon" />
+            <div>
+              <SectionLabel id="free" />
+              <h2 id="kurs-free-h" className="kurs-h2">
+                {freeStart.title}
+              </h2>
+              <p>{freeStart.text}</p>
+              <p className="kurs-free-links">
+                {freeStart.links.map((l) =>
+                  l.href.startsWith("/") ? (
+                    <Link key={l.href} to={l.href} className="kurs-link">
+                      {l.label}
+                    </Link>
+                  ) : (
+                    <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
+                      {l.label}
+                    </a>
+                  ),
+                )}
+              </p>
+              <div className="kurs-free-cta">
+                <Cta />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. how a lesson works */}
+        <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
+          <div className="kurs-wrap">
+            <SectionLabel id="anatomy" />
+            <h2 id="kurs-anatomy-h" className="kurs-h2">
+              {lessonAnatomy.title}
+            </h2>
+            <ol
+              className="kurs-steps"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-anatomy-h"
+            >
+              {lessonAnatomy.steps.map((s, i) => (
+                <li key={s.title} className="kurs-step-card" data-thread="cross">
+                  <Sketch
+                    name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
+                    className="kurs-card-icon"
+                  />
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 6. program */}
         <section
           id="program"
           className="kurs-section kurs-program"
@@ -638,94 +730,40 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 4. how a lesson works */}
-        <section className="kurs-section kurs-anatomy" aria-labelledby="kurs-anatomy-h">
+        {/* 7. a plain chat vs Claude set up for you: what the course changes, lesson by lesson */}
+        <section className="kurs-section" aria-labelledby="kurs-compare-h">
           <div className="kurs-wrap">
-            <SectionLabel id="anatomy" />
-            <h2 id="kurs-anatomy-h" className="kurs-h2">
-              {lessonAnatomy.title}
+            <SectionLabel id="compare" />
+            <h2 id="kurs-compare-h" className="kurs-h2">
+              {compare.title}
             </h2>
-            <ol
-              className="kurs-steps"
-              tabIndex={swipeTab}
-              data-swipe=""
-              aria-labelledby="kurs-anatomy-h"
-            >
-              {lessonAnatomy.steps.map((s, i) => (
-                <li key={s.title} className="kurs-step-card" data-thread="cross">
-                  <Sketch
-                    name={(["film", "cursor", "task", "question"] as const)[i] ?? "film"}
-                    className="kurs-card-icon"
-                  />
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </li>
-              ))}
-            </ol>
+            <table className="kurs-compare" data-thread="cross">
+              <thead>
+                <tr>
+                  <td />
+                  <th scope="col">{compare.plain}</th>
+                  <th scope="col" className="kurs-compare-set">
+                    {compare.setUp}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.rows.map((r) => (
+                  <tr key={r.topic}>
+                    <th scope="row">{r.topic}</th>
+                    <td data-col={compare.plain}>{r.plain}</td>
+                    <td data-col={compare.setUp} className="kurs-compare-set">
+                      {r.setUp} <span className="kurs-compare-ref">{r.ref}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="kurs-note kurs-compare-note">{compare.note}</p>
           </div>
         </section>
 
-        {/* 5. who teaches */}
-        <section className="kurs-section" aria-labelledby="kurs-author-h">
-          <div className="kurs-wrap kurs-author">
-            <div>
-              <SectionLabel id="author" />
-              <h2 id="kurs-author-h" className="kurs-h2">
-                {author.title}
-              </h2>
-              <div className="kurs-author-head">
-                <img
-                  className="kurs-author-photo"
-                  data-thread="tap"
-                  src={author.photo}
-                  alt={author.photoAlt}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <p className="kurs-author-name">{author.name}</p>
-              </div>
-              {author.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
-              <Sketch name="robot" className="kurs-card-icon" />
-              <h3 id="kurs-voice-h">{author.voice.title}</h3>
-              <p>{author.voice.text}</p>
-            </aside>
-          </div>
-        </section>
-
-        {/* 6. free start as proof */}
-        <section className="kurs-section kurs-free" aria-labelledby="kurs-free-h">
-          <div className="kurs-wrap kurs-free-box" data-thread="cross">
-            <Sketch name="book" className="kurs-free-icon" />
-            <div>
-              <SectionLabel id="free" />
-              <h2 id="kurs-free-h" className="kurs-h2">
-                {freeStart.title}
-              </h2>
-              <p>{freeStart.text}</p>
-              <p className="kurs-free-links">
-                {freeStart.links.map((l) =>
-                  l.href.startsWith("/") ? (
-                    <Link key={l.href} to={l.href} className="kurs-link">
-                      {l.label}
-                    </Link>
-                  ) : (
-                    <a key={l.href} href={l.href} className="kurs-link" rel="noopener">
-                      {l.label}
-                    </a>
-                  ),
-                )}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. who it is for */}
+        {/* 8. objections, answered before the ask */}
         <section className="kurs-section" aria-labelledby="kurs-myths-h">
           <div className="kurs-wrap">
             <SectionLabel id="myths" />
@@ -755,7 +793,7 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 8. subscription */}
+        {/* 9. subscription */}
         <section className="kurs-section" aria-labelledby="kurs-sub-h">
           <div className="kurs-wrap">
             <SectionLabel id="subscription" />
@@ -782,12 +820,12 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 9. FAQ */}
+        {/* 10. FAQ */}
         <section className="kurs-section" aria-labelledby="kurs-faq-h">
           <div className="kurs-wrap kurs-narrow">
             <SectionLabel id="faq" />
             <h2 id="kurs-faq-h" className="kurs-h2">
-              Pytania
+              {faqTitle}
             </h2>
             <div className="kurs-faq">
               {faq.map((f) => (
@@ -800,7 +838,7 @@ function KursPage() {
           </div>
         </section>
 
-        {/* 10. signup */}
+        {/* 11. signup */}
         <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
           <div className="kurs-wrap kurs-narrow">
             <SectionLabel id="signup" />

@@ -2,12 +2,14 @@ import { describe, expect, it } from "vitest";
 import * as content from "./pl";
 import {
   CTA,
+  compare,
   faq,
   hero,
   intro,
   later,
   lessonAnatomy,
   levels,
+  metaDescription,
   myths,
   programNote,
   problem,
@@ -147,17 +149,80 @@ describe("/kurs program data", () => {
 });
 
 describe("/kurs section labels", () => {
-  it("numbers the sections 01..09 in the order they are listed", () => {
+  it("numbers the sections 01..10 in the order they are listed", () => {
     const keys = Object.keys(sectionLabels) as (keyof typeof sectionLabels)[];
     expect(keys.map(sectionNumber)).toEqual(
       Array.from({ length: keys.length }, (_, i) => String(i + 1).padStart(2, "0")),
     );
-    expect(keys).toHaveLength(9);
+    expect(keys).toHaveLength(10);
   });
 
   it("gives every section a short label of its own", () => {
     const labels = Object.values(sectionLabels);
     expect(new Set(labels).size).toBe(labels.length);
     for (const l of labels) expect(l.length).toBeLessThanOrEqual(24);
+  });
+});
+
+// Research 2026-12-19 (wzorce narracji, B/C): trust and proof before the mechanics, objections after
+// the program, so a reader is not asked to believe the program before knowing who teaches it
+describe("/kurs narrative order", () => {
+  it("puts the author and the free film before the lesson anatomy and the program", () => {
+    const keys = Object.keys(sectionLabels);
+    const at = (k: string) => keys.indexOf(k);
+    expect(at("author")).toBeLessThan(at("anatomy"));
+    expect(at("free")).toBeLessThan(at("anatomy"));
+    expect(at("anatomy")).toBeLessThan(at("program"));
+    expect(at("program")).toBeLessThan(at("myths"));
+    expect(keys[0]).toBe("problem");
+    expect(keys.at(-1)).toBe("signup");
+  });
+
+  it("titles the objections as objections, not as a list of things the reader believes", () => {
+    expect(myths.title).toBe("Zanim się zapiszesz");
+    // the FAQ eyebrow said the same before: two sections must not share one name
+    expect(sectionLabels.faq).not.toBe(myths.title);
+  });
+});
+
+describe("/kurs plain chat vs set-up comparison", () => {
+  const lessons = levels.flatMap((l) => l.lessons);
+  const lessonNumbers = (ref: string) => [...ref.matchAll(/\d+/g)].map((m) => Number(m[0]));
+
+  it("points every row at lessons that exist in the program", () => {
+    expect(compare.rows).toHaveLength(4);
+    for (const r of compare.rows) {
+      const ns = lessonNumbers(r.ref);
+      expect(ns.length).toBeGreaterThan(0);
+      for (const n of ns) expect(lessons.some((l) => l.n === n)).toBe(true);
+    }
+  });
+
+  it("only claims what the named lessons teach", () => {
+    const title = (n: number) => lessons.find((l) => l.n === n)?.title ?? "";
+    const outcome = (n: number) => lessons.find((l) => l.n === n)?.outcome ?? "";
+    expect(outcome(2)).toContain("opis siebie");
+    expect(title(8)).toContain("Projekty");
+    expect(title(12)).toContain("stylem");
+    expect(title(15)).toContain("Skill");
+    expect(outcome(14)).toContain("o stałej porze");
+  });
+
+  it("says the scheduled task needs a paid plan and that checking stays with the reader", () => {
+    expect(compare.rows.find((r) => r.ref.includes("14"))?.ref).toContain("plan płatny");
+    expect(compare.note).toContain("sprawdzanie zostaje po twojej stronie");
+  });
+});
+
+describe("/kurs meta description", () => {
+  it("states the lesson and recording counts the program has", () => {
+    const t = programTotals();
+    expect(metaDescription()).toContain(`${t.lessons} lekcji, ${t.films} krótkich nagrań`);
+  });
+
+  it("follows the program when it changes", () => {
+    const one = levels.slice(0, 1);
+    const t = programTotals(one);
+    expect(metaDescription(one)).toContain(`${t.lessons} lekcji, ${t.films} krótkich nagrań`);
   });
 });
