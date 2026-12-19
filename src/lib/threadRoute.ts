@@ -38,8 +38,6 @@ export interface ThreadSource {
   x: number;
   y: number;
   gutter: number;
-  /** a drawing under the source the line goes down through first (the stairs): its bottom y */
-  through?: number;
 }
 
 export interface ThreadLayout {
@@ -118,9 +116,6 @@ class Router {
     if (src) {
       // out of the source's side into its gutter: not in a lane until the first band
       this.points[0] = { x: src.x, y: Math.min(src.y, 0) };
-      // straight down through the drawing under it first, then out to the gutter
-      if (src.through !== undefined && src.through > this.here().y)
-        this.down(Math.min(src.through, 0));
       this.across(src.gutter);
       this.side = null;
     }

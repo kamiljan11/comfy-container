@@ -66,7 +66,6 @@ export function ThreadBot({
       const tip = parseFloat(page?.style.getPropertyValue("--tip-y") ?? "");
       out = botOut({
         termBottom: r.bottom,
-        termTop: r.top,
         phone: phone.matches,
         viewHeight: window.innerHeight,
         rewinding: thread?.hasAttribute("data-rewind") ?? false,

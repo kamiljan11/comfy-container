@@ -20,13 +20,11 @@ export type Level = {
   /** The part's number, as lesson 1 counts them on its board (1..4). */
   step: number;
   name: string;
-  /** The name on the stairs drawing, one short line. */
-  short: string;
   summary: string;
   lessons: Lesson[];
 };
 
-export type LaterEdition = { name: string; short: string; lessons: number; topics: string[] };
+export type LaterEdition = { name: string; lessons: number; topics: string[] };
 
 export const CTA = "Zapisz się na listę";
 
@@ -77,7 +75,6 @@ export const levels: Level[] = [
   {
     step: 1,
     name: "Start i codzienna praca",
-    short: "Start",
     summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
     lessons: [
       {
@@ -171,7 +168,6 @@ export const levels: Level[] = [
   {
     step: 2,
     name: "Twoje aplikacje",
-    short: "Aplikacje",
     summary:
       "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
     lessons: [
@@ -205,7 +201,6 @@ export const levels: Level[] = [
   {
     step: 3,
     name: "Claude robi pracę sam",
-    short: "Claude sam",
     summary:
       "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
     lessons: [
@@ -253,7 +248,6 @@ export const levels: Level[] = [
   {
     step: 4,
     name: "Co dalej i jak na tym zarobić",
-    short: "Co dalej",
     summary:
       "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
     lessons: [
@@ -286,7 +280,6 @@ export const levels: Level[] = [
 export const later: LaterEdition[] = [
   {
     name: "Edycja 2: szerzej, dalej bez programowania",
-    short: "szerzej",
     lessons: 9,
     topics: [
       "rozmowa głosem i dyktowanie po polsku",
@@ -302,7 +295,6 @@ export const later: LaterEdition[] = [
   },
   {
     name: "Edycja 3: ścieżka zaawansowana",
-    short: "zaawansowane",
     lessons: 9,
     topics: [
       "MCP",
@@ -468,13 +460,6 @@ export const threadBot: Readonly<Record<string, string>> = {
   "kurs-sub-h": "dokładam, co przyjdzie w subskrypcji",
   "kurs-faq-h": "zbieram pytania i odpowiedzi",
   "kurs-signup-h": "kończę w przycisku zapisu",
-};
-
-/** The bar on the hero drawing: it answers the terminal's last command (Stairs). */
-export const stairsBar = {
-  cmd: "narysuj drogę od zera",
-  drawing: "rysuję…",
-  done: "gotowe",
 };
 
 export const subscription = {
@@ -645,11 +630,6 @@ export const intro = {
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
-    {
-      cmd: "narysuj drogę od zera",
-      out: "rozmowa → aplikacje → Claude pracuje sam",
-      builds: "stairs",
-    },
   ],
   skip: "pomiń animację",
   /** a touch screen has no Esc: a swipe skips the intro there (kurs.tsx, touchmove) */

@@ -113,21 +113,8 @@ export const HERO = {
 /** A hero terminal line; `builds` names the part of the hero it builds once its output prints. */
 export type HeroLine = { cmd: string; out: string; builds?: string };
 
-/** Hero parts a phone leaves out (Kamil 2026-12-19: the stairs sit a long scroll below the hero). */
-export const PHONE_SKIPS: ReadonlySet<string> = new Set(["stairs"]);
 /** Up to this width the page is laid out for a phone (kurs.css uses the same 720 px). */
 export const PHONE_MAX_WIDTH = 720;
-
-/**
- * The terminal's lines for this screen: a phone drops the lines that build a part it leaves out,
- * so the terminal neither types them hidden (time lost) nor ends on a line nobody sees.
- */
-export function heroLinesFor(
-  lines: ReadonlyArray<HeroLine>,
-  phone: boolean,
-): ReadonlyArray<HeroLine> {
-  return phone ? lines.filter((l) => !(l.builds && PHONE_SKIPS.has(l.builds))) : lines;
-}
 
 /** The hero parts built by the first `finished` lines, for the page's data-built attribute. */
 export function builtParts(lines: ReadonlyArray<HeroLine>, finished: number): string[] {

@@ -7,7 +7,6 @@ import {
   BOT_IN_AT,
   botOut,
   PHONE_BOT_IN_PX,
-  PHONE_BOT_OUT_PX,
   revealDelay,
   sectionAt,
   sectionsToReveal,
@@ -136,27 +135,20 @@ describe("isFlick", () => {
     expect(isFlick(500, 0)).toBe(true);
     expect(isFlick(0, 0)).toBe(false);
   });
-  it("on a phone the robot types from the first screen, while the terminal is below it", () => {
+  it("on a phone the robot types while the terminal is not whole on screen", () => {
     // Kamil 2026-12-19: the terminal is below the copy on a phone, nobody sees it type
-    const view = 900;
+    const view = 812;
     const phone = { viewHeight: view, rewinding: false, tipY: null, phone: true };
-    expect(botOut({ ...phone, termTop: 1100, termBottom: 1400 })).toBe(true);
-    // a sliver at the bottom edge is not a terminal anyone sees (375 x 812: its top at 805)
-    expect(botOut({ ...phone, termTop: view - 7, termBottom: 1200 })).toBe(true);
-    // coming into view takes it back, but only well inside the screen once it is out
-    expect(
-      botOut({ ...phone, termTop: view - PHONE_BOT_OUT_PX - 1, termBottom: 1200, wasOut: true }),
-    ).toBe(true);
-    expect(
-      botOut({ ...phone, termTop: view - PHONE_BOT_IN_PX - 1, termBottom: 1100, wasOut: true }),
-    ).toBe(false);
-    // not out yet: it comes out only once less than PHONE_BOT_OUT_PX shows
-    expect(botOut({ ...phone, termTop: view - PHONE_BOT_OUT_PX - 1, termBottom: 1200 })).toBe(
-      false,
-    );
+    // below the screen, or only its top showing (375 x 812: top at 697, bottom at 1010)
+    expect(botOut({ ...phone, termBottom: 1400 })).toBe(true);
+    expect(botOut({ ...phone, termBottom: 1010 })).toBe(true);
+    // whole on screen: back in, but once out only with a margin, so the edge does not loop
+    expect(botOut({ ...phone, termBottom: view - 1 })).toBe(false);
+    expect(botOut({ ...phone, termBottom: view - 1, wasOut: true })).toBe(true);
+    expect(botOut({ ...phone, termBottom: view - PHONE_BOT_IN_PX - 1, wasOut: true })).toBe(false);
     // leaving the top it comes out again, as on a computer
-    expect(botOut({ ...phone, termTop: -300, termBottom: 100 })).toBe(true);
+    expect(botOut({ ...phone, termBottom: 100 })).toBe(true);
     // not a phone: a terminal below the screen keeps the robot in
-    expect(botOut({ ...phone, phone: false, termTop: 1100, termBottom: 1400 })).toBe(false);
+    expect(botOut({ ...phone, phone: false, termBottom: 1400 })).toBe(false);
   });
 });

@@ -76,7 +76,6 @@ describe("/kurs program data", () => {
       "13,14,15,16",
       "17,18",
     ]);
-    for (const l of levels) expect(l.short.length).toBeLessThanOrEqual(11);
   });
 
   it("numbers lessons 1..18 in order across the levels", () => {

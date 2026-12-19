@@ -45,15 +45,10 @@ function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number)
     ? pageOffset(out).top + out.offsetHeight / 2
     : s.top + source.offsetHeight - 24;
   const left = s.left - h.left;
-  // the drawing under the terminal (data-thread-through, the stairs): the line goes down through it
-  // not shown (a phone leaves the stairs out: display none, no offset parent) = not on the route
-  const drawing = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
-  const through = drawing?.offsetParent ? drawing : null;
   return {
     x: left + Math.min(40, source.offsetWidth / 4),
     y: outTop - h.top,
     gutter: Math.max(leftLane, left - LANE_GAP),
-    through: through ? pageOffset(through).top + through.offsetHeight + 16 - h.top : undefined,
   };
 }
 
