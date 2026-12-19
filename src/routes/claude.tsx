@@ -20,6 +20,7 @@ export const Route = createFileRoute("/claude")({
         description:
           "The meta layer under every project Kamil Jan builds with AI: hardened prompts, automatic checks at every step, reviewer departments with fresh context, and a loop that turns failures into checks. PG 1.11.0, counted rather than estimated, with charts. Open source.",
         url: "https://kamiljan.com/claude",
+        image: "https://kamiljan.com/og/claude.png",
       }),
     ],
     links: [{ rel: "canonical", href: "https://kamiljan.com/claude" }],
