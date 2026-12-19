@@ -622,6 +622,31 @@ test("the lens is a blueprint: every element in its own place, tagged; the termi
   await expect(page.locator(".kurs-xr-hex")).toContainText("0000: ");
 });
 
+// Running back up, the robot rides the line's tip: whole on screen, at the tip's height (kurs.css
+// .kurs-bot under data-rewind). Before 2026-12-19 the tip was set on the thread, which the robot is
+// not inside, so it ate its way up off screen, on a phone and on a computer alike.
+const robotOnTheTip = (page: Page) =>
+  expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const bot = document.querySelector<HTMLElement>(".kurs-bot");
+          const pageEl = document.querySelector<HTMLElement>(".kurs-page");
+          if (!bot || !pageEl) return "no robot";
+          const r = bot.getBoundingClientRect();
+          const tipY = parseFloat(pageEl.style.getPropertyValue("--tip-y"));
+          const onScreen =
+            r.left >= 0 &&
+            r.right <= window.innerWidth &&
+            r.top >= 0 &&
+            r.bottom <= window.innerHeight;
+          const atTip = Math.abs(r.top + r.height / 2 - tipY) < 40;
+          return onScreen && atTip ? "on the tip" : `${JSON.stringify(r)} tip ${tipY}`;
+        }),
+      { timeout: 6000 },
+    )
+    .toBe("on the tip");
+
 test("fast scrolling down and up keeps the thread, the robot and the sections in step", async ({
   page,
 }) => {
@@ -734,8 +759,9 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
   await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
   await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
-  // eater mode: red eyes
+  // eater mode: red eyes, and it rides the line where the reader can see it
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater");
+  await robotOnTheTip(page);
   // what it ran back out of is bitten
   await expect(page.locator("[data-eaten]").first()).toBeAttached();
   // a tap gives a bitten element back
@@ -878,6 +904,19 @@ test.describe("phone", () => {
     }).toPass({ timeout: 8000 });
     await sw.tap();
     await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("running back up, the eating robot stays on screen on the line", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+    await page.evaluate(() => window.scrollBy(0, -2700));
+    await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater", {
+      timeout: 8000,
+    });
+    await robotOnTheTip(page);
   });
 
   test("x-ray on: a bug on a link is caught by a tap; with no bug there the link works", async ({

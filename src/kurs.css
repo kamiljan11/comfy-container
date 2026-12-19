@@ -2597,11 +2597,12 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
     right: auto;
     bottom: auto;
-    left: var(--tip-x, auto);
-    top: var(--tip-y, auto);
+    /* on a phone the line runs 8 px from the edge: the robot stays whole on screen */
+    left: max(8px, calc(var(--tip-x) - 32px));
+    top: var(--tip-y);
     flex-direction: row-reverse;
     align-items: center;
-    transform: translate(-32px, -50%);
+    transform: translateY(-50%);
     transition:
       left 0.12s linear,
       top 0.12s linear,

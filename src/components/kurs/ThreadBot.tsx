@@ -57,7 +57,9 @@ export function ThreadBot({
       // a transform, and measuring that made it unfold again at the edge, in a loop
       const r = layoutBox(term);
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
-      const tip = parseFloat(thread?.style.getPropertyValue("--tip-y") ?? "");
+      // PageThread sets the tip on the page, which holds both the thread and this robot
+      const page = document.querySelector<HTMLElement>(".kurs-page");
+      const tip = parseFloat(page?.style.getPropertyValue("--tip-y") ?? "");
       out = botOut({
         termBottom: r.bottom,
         viewHeight: window.innerHeight,
