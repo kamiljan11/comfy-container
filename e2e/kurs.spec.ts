@@ -1070,3 +1070,40 @@ test("the learner stands crowned on the last step; scrolling on, the terminal fo
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(term).not.toHaveAttribute("data-bot-out", "", { timeout: 10000 });
 });
+
+test.describe("phone, the robot's comment", () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  test("is small type on one line, so it covers as little of the page as it can", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    // read down to the program at a reading pace: the robot comes out and types its line
+    const target = await page.evaluate(() => {
+      const h = document.getElementById("kurs-program-h")!;
+      return h.getBoundingClientRect().top + window.scrollY - 300;
+    });
+    for (let y = 0; y < target; y += 120) {
+      await page.evaluate((y) => window.scrollTo(0, y), Math.min(y + 120, target));
+      await page.waitForTimeout(100);
+    }
+    const say = page.locator(".kurs-bot-say");
+    // the program's line or the first level's, whichever the robot is on by now
+    await expect(say).toHaveText(/prowadzę przez poziomy 0, 1 i 2|poziom 0: Rozmowa/, {
+      timeout: 8000,
+    });
+    const box = await say.evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        font: parseFloat(cs.fontSize),
+        lines: Math.round(
+          (el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) /
+            parseFloat(cs.lineHeight),
+        ),
+      };
+    });
+    expect(box.font).toBeLessThanOrEqual(10.5);
+    expect(box.lines).toBe(1);
+  });
+});

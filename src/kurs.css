@@ -2804,11 +2804,27 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   }
 }
 
-/* phones: the robot's bubble stays narrow, so it covers as little of the page as it can */
+/* phones: the robot's comment is one short line wherever it can be, so it covers as little of the
+   page as it can (Kamil 2026-12-19: smaller type on a phone). A narrow bubble in 11.5 px type broke
+   every comment into two lines over the card under it; 10 px type in a bubble as wide as the corner
+   allows keeps a section's comment on one line at 375 px. */
 @media (max-width: 640px) {
+  .kurs-bot {
+    gap: 6px;
+  }
   .kurs-bot .kurs-bot-say {
-    max-width: 62vw;
-    font-size: 0.72rem;
+    /* the whole width left of the robot: 12 px edges, the 48 px robot and the gap */
+    max-width: calc(100vw - 82px);
+    margin-bottom: 14px;
+    padding: 5px 9px;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    border-radius: 9px 9px 3px 9px;
+    box-shadow: 3px 3px 0 var(--k-ink);
+  }
+  .kurs-bot-body {
+    width: 48px;
+    height: 48px;
   }
 }
 
