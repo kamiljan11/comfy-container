@@ -1648,6 +1648,19 @@ html:has(.kurs-page) .sf {
 .kurs-intro-skip span {
   color: var(--ki-warm);
 }
+/* a touch screen has no Esc: it is told to swipe (the touch line by default, a mouse gets Esc; a
+   positive query, as for the x-ray hint) */
+.kurs-intro-skip-fine {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kurs-intro-skip-fine {
+    display: inline;
+  }
+  .kurs-intro-skip-touch {
+    display: none;
+  }
+}
 .kurs-intro-skip kbd {
   font: inherit;
   opacity: 0.7;
@@ -3019,6 +3032,10 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
    Rows of cards become a row you swipe (the next card peeks in, so it reads as more), and the
    program's lesson rows are one tight line each. The thread goes only through the card in view
    (PageThread onPage). ── */
+/* the dots under a swiped row: only where the row swipes */
+.kurs-swipe-dots {
+  display: none;
+}
 @media (max-width: 720px) {
   .kurs-cards3,
   .kurs-steps,
@@ -3047,6 +3064,35 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   .kurs-steps > *,
   .kurs-myths > * {
     scroll-snap-align: start;
+  }
+  /* which rows move sideways (Kamil 2026-12-19: it was not clear): dots, the card in view filled,
+     and the word to swipe; the word goes once the last card is in */
+  .kurs-swipe-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font: 600 0.72rem/1 var(--font-mono, ui-monospace, monospace);
+    color: var(--k-ink);
+  }
+  .kurs-swipe-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--k-accent);
+    transition: background-color 0.2s;
+  }
+  .kurs-swipe-dots i[data-on] {
+    background: var(--k-accent);
+  }
+  .kurs-swipe-label {
+    margin-left: 6px;
+  }
+  .kurs-swipe-label::after {
+    content: " →";
+  }
+  .kurs-swipe-dots[data-at-end] .kurs-swipe-label {
+    visibility: hidden;
   }
   .kurs-lesson summary {
     min-height: 44px;

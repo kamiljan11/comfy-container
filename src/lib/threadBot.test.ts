@@ -6,6 +6,8 @@ import {
   isFlick,
   BOT_IN_AT,
   botOut,
+  PHONE_BOT_IN_PX,
+  PHONE_BOT_OUT_PX,
   revealDelay,
   sectionAt,
   sectionsToReveal,
@@ -133,5 +135,28 @@ describe("isFlick", () => {
   it("a jump in no time counts; no move does not", () => {
     expect(isFlick(500, 0)).toBe(true);
     expect(isFlick(0, 0)).toBe(false);
+  });
+  it("on a phone the robot types from the first screen, while the terminal is below it", () => {
+    // Kamil 2026-12-19: the terminal is below the copy on a phone, nobody sees it type
+    const view = 900;
+    const phone = { viewHeight: view, rewinding: false, tipY: null, phone: true };
+    expect(botOut({ ...phone, termTop: 1100, termBottom: 1400 })).toBe(true);
+    // a sliver at the bottom edge is not a terminal anyone sees (375 x 812: its top at 805)
+    expect(botOut({ ...phone, termTop: view - 7, termBottom: 1200 })).toBe(true);
+    // coming into view takes it back, but only well inside the screen once it is out
+    expect(
+      botOut({ ...phone, termTop: view - PHONE_BOT_OUT_PX - 1, termBottom: 1200, wasOut: true }),
+    ).toBe(true);
+    expect(
+      botOut({ ...phone, termTop: view - PHONE_BOT_IN_PX - 1, termBottom: 1100, wasOut: true }),
+    ).toBe(false);
+    // not out yet: it comes out only once less than PHONE_BOT_OUT_PX shows
+    expect(botOut({ ...phone, termTop: view - PHONE_BOT_OUT_PX - 1, termBottom: 1200 })).toBe(
+      false,
+    );
+    // leaving the top it comes out again, as on a computer
+    expect(botOut({ ...phone, termTop: -300, termBottom: 100 })).toBe(true);
+    // not a phone: a terminal below the screen keeps the robot in
+    expect(botOut({ ...phone, phone: false, termTop: 1100, termBottom: 1400 })).toBe(false);
   });
 });

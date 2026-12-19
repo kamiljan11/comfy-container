@@ -20,6 +20,24 @@ describe("dancerMode", () => {
 });
 
 describe("danceSpot", () => {
+  it("stands on top of the x-ray badge, centred, when there is one", () => {
+    // Kamil 2026-12-19: it dances on the box that set the bug-hunt task
+    expect(
+      danceSpot({ width: 1000, height: 700 }, false, { left: 40, top: 520, width: 300 }),
+    ).toEqual({ x: 190, y: 520 });
+    expect(
+      danceSpot({ width: 375, height: 900 }, true, { left: 20, top: 610, width: 280 }),
+    ).toEqual({
+      x: 160,
+      y: 610,
+    });
+  });
+  it("a badge with no width (hidden) falls back to the old spot", () => {
+    expect(danceSpot({ width: 1000, height: 700 }, false, { left: 0, top: 0, width: 0 })).toEqual({
+      x: 250,
+      y: 676,
+    });
+  });
   it("dances under the left column on a wide screen, centred on a phone", () => {
     expect(danceSpot({ width: 1000, height: 700 }, false)).toEqual({ x: 250, y: 676 });
     expect(danceSpot({ width: 375, height: 900 }, true)).toEqual({ x: 187.5, y: 876 });

@@ -115,6 +115,10 @@ test("Esc skips the intro and shows the whole hero at once", async ({ page }) =>
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await expect(page.locator(".kurs-intro")).toBeVisible();
+  // a mouse and keyboard are told Esc; the swipe line is for a touch screen
+  await expect(page.locator(".kurs-intro-skip-fine")).toBeVisible();
+  await expect(page.locator(".kurs-intro-skip-fine kbd")).toHaveText("esc");
+  await expect(page.locator(".kurs-intro-skip-touch")).toBeHidden();
   await page.keyboard.press("Escape");
   await expect(page.locator(".kurs-intro")).toHaveCount(0);
   const main = page.locator("main.kurs-page");
@@ -349,7 +353,12 @@ for (const width of [1440, 375]) {
       const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
       const first = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!.getPointAtLength(0);
       const o = svg.getBoundingClientRect();
-      const term = document.querySelector(".kurs-term")!.getBoundingClientRect();
+      // its layout box: on a phone the robot is out and the terminal folded away with a transform
+      const el = document.querySelector<HTMLElement>(".kurs-term")!;
+      const folded = el.style.transform;
+      el.style.transform = "none";
+      const term = el.getBoundingClientRect();
+      el.style.transform = folded;
       const x = first.x + o.left;
       const y = first.y + o.top;
       return x > term.left && x < term.right && y > term.top && y < term.bottom;
@@ -557,6 +566,20 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   const spot = await dancer.locator(".kurs-claude").boundingBox();
   expect(spot!.y + spot!.height).toBeLessThanOrEqual(hero!.y + hero!.height + 1);
   expect(spot!.y).toBeGreaterThanOrEqual(hero!.y);
+  // its spot is on top of the x-ray badge, the box that set the task (Kamil 2026-12-19)
+  const onBadge = await dancer.evaluate((crab) => {
+    const hero = document.querySelector(".kurs-hero")!.getBoundingClientRect();
+    const b = document
+      .querySelector(".kurs-hero > .kurs-hero-grid .kurs-xray-hint")!
+      .getBoundingClientRect();
+    const m = new DOMMatrix(getComputedStyle(crab).transform);
+    return {
+      dx: Math.abs(m.e - (b.left - hero.left + b.width / 2)),
+      dy: Math.abs(m.f - (b.top - hero.top)),
+    };
+  });
+  expect(onBadge.dx).toBeLessThan(2);
+  expect(onBadge.dy).toBeLessThan(2);
   // the dance is transform-only on the compositor: nothing animates its layout
   const anim = await dancer
     .locator(".kurs-claude-body")
@@ -850,7 +873,7 @@ test.describe("phone", () => {
     expect(d ?? "").not.toMatch(/NaN/);
   });
 
-  test("the robot stays off the top of the page; the x-ray is a switch and a tap catches a bug", async ({
+  test("the robot is out at the top, taps go through it; the x-ray is a switch and a tap catches a bug", async ({
     page,
   }) => {
     await page.goto("/kurs?lang=pl");
@@ -858,8 +881,10 @@ test.describe("phone", () => {
     await page.keyboard.press("Escape");
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(600);
-    // the terminal is below the copy on a phone: the robot must not cover the top meanwhile
-    await expect(page.locator(".kurs-bot")).not.toHaveAttribute("data-shown", "");
+    // the terminal is below the copy on a phone, so the robot is out from the first screen
+    // (Kamil 2026-12-19); it never takes a tap from what is under it
+    await expect(page.locator(".kurs-bot")).toHaveAttribute("data-shown", "");
+    await expect(page.locator(".kurs-bot")).toHaveCSS("pointer-events", "none");
     // the badge is a switch here
     // the real switch (the blueprint copy under the lens repeats the hero's classes, as spans)
     const sw = page.locator(".kurs-hero > .kurs-hero-grid button.kurs-xray-hint-touch");
@@ -904,6 +929,41 @@ test.describe("phone", () => {
     }).toPass({ timeout: 8000 });
     await sw.tap();
     await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray-touch", "");
+  });
+
+  test("the robot types the hero's commands from the first screen, the terminal is below", async ({
+    page,
+  }) => {
+    // Kamil 2026-12-19: nobody sees the terminal type below the copy on a phone
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "built", {
+      timeout: 8000,
+    });
+    const bot = page.locator(".kurs-bot");
+    await expect(bot).toHaveAttribute("data-shown", "");
+    await expect(page.locator(".kurs-bot-say")).toContainText("napisz", { timeout: 4000 });
+    const box = await bot.boundingBox();
+    const view = page.viewportSize()!;
+    expect(box!.y + box!.height).toBeLessThanOrEqual(view.height);
+    // the terminal really is below the screen meanwhile
+    const termTop = await page
+      .locator("#kurs-term")
+      .evaluate((el) => el.getBoundingClientRect().top);
+    expect(termTop).toBeGreaterThan(view.height);
+  });
+
+  test("the intro says to swipe, not Esc, and a swipe skips it", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await expect(page.locator(".kurs-intro")).toBeVisible();
+    await expect(page.locator(".kurs-intro-skip-touch")).toHaveText(
+      "przesuń, żeby pominąć animację",
+    );
+    await expect(page.locator(".kurs-intro-skip-fine")).toBeHidden();
+    await page.evaluate(() => window.dispatchEvent(new TouchEvent("touchmove")));
+    await expect(page.locator(".kurs-intro")).toHaveCount(0);
+    await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "still");
   });
 
   test("running back up, the eating robot stays on screen on the line", async ({ page }) => {
@@ -1019,6 +1079,35 @@ test.describe("phone", () => {
     expect(pageOverflow).toBeLessThanOrEqual(0);
   });
 
+  test("every row that swipes says so: a dot per card, the one in view filled", async ({
+    page,
+  }) => {
+    // Kamil 2026-12-19: on a phone it was not clear which rows move sideways and which do not
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    const rows = page.locator("[data-swipe]");
+    await expect(rows).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      const row = rows.nth(i);
+      const dots = row.locator("xpath=following-sibling::*[1]");
+      await expect(dots).toHaveClass(/kurs-swipe-dots/);
+      await dots.scrollIntoViewIfNeeded();
+      await expect(dots).toBeVisible();
+      const cards = await row.evaluate((el) => el.children.length);
+      await expect(dots.locator("i")).toHaveCount(cards);
+      await expect(dots.locator("i").first()).toHaveAttribute("data-on", "");
+      await expect(dots.locator(".kurs-swipe-label")).toHaveText("przesuń w bok");
+      // swiped to the end: the last dot is on and the word to swipe goes
+      await row.evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+      await expect(dots.locator("i").last()).toHaveAttribute("data-on", "");
+      await expect(dots).toHaveAttribute("data-at-end", "");
+      await expect(dots.locator(".kurs-swipe-label")).toBeHidden();
+    }
+    // rows that do not swipe carry no dots
+    await expect(page.locator(".kurs-swipe-dots")).toHaveCount(4);
+  });
+
   test("a swiped row takes the thread to the card now in view", async ({ page }) => {
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
@@ -1057,6 +1146,14 @@ for (const width of [320, 768, 1024]) {
     });
   });
 }
+
+test("on a wide screen the rows are grids: no swipe dots", async ({ page }) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".kurs-swipe-dots")).toHaveCount(4);
+  for (const d of await page.locator(".kurs-swipe-dots").all()) await expect(d).toBeHidden();
+});
 
 test("the robot names each level and crosses out each myth as the line reaches them", async ({
   page,

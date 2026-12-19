@@ -497,7 +497,7 @@ export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Jeśli chcesz to samo wolniej, z zadaniami na swoich sprawach, kurs jest dla ciebie.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: 18 lekcji i 61 krótkich nagrań, a po każdej lekcji zadanie na twoich własnych sprawach, więc kończysz z rzeczami, które Claude już robi za ciebie.",
   links: [
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
     { label: "Mój system pracy z Claude", href: "/claude" },
@@ -617,6 +617,9 @@ export function metaDescription(ls: Level[] = levels): string {
  * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
  * tool calls an agent ticks through before it reports done (sets the pace, not a real count).
  */
+/** under a row of cards that swipes sideways on a phone (SwipeDots) */
+export const swipeLabel = "przesuń w bok";
+
 export const intro = {
   bar: "kamiljan.com · sesja",
   welcome: "Kurs Claude · edycja 1",
@@ -649,6 +652,8 @@ export const intro = {
     },
   ],
   skip: "pomiń animację",
+  /** a touch screen has no Esc: a swipe skips the intro there (kurs.tsx, touchmove) */
+  skipTouch: "przesuń, żeby pominąć animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
   xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
   /** on a touch screen the badge is a switch: on, a finger moves the x-ray lens */

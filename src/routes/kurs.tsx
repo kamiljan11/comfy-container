@@ -38,6 +38,7 @@ import {
   signup,
   stairsBar,
   subscription,
+  swipeLabel,
   threadBot,
   threadBotRewind,
   threadBotChangedMind,
@@ -57,6 +58,7 @@ import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
+import { SwipeDots } from "../components/kurs/SwipeDots";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
 import { ClaudeDancer } from "../components/kurs/ClaudeDancer";
 import {
@@ -292,6 +294,10 @@ function KursPage() {
   const swipeTab = phone ? 0 : undefined;
   const xrayCommands = useMemo(() => heroCommands(heroLines), [heroLines]);
   const parts = builtParts(heroLines, printed);
+  // a phone: the terminal is below the copy, so the robot types the command the hero is being built
+  // by now (ThreadBot is out from the first screen there; Kamil 2026-12-19)
+  const heroBotLine =
+    phone && stage === "built" && printed < heroLines.length ? heroLines[printed].cmd : null;
   // out of the terminal once it has printed its last line (or the build was skipped)
   const threadReady = stage === "still" || (stage === "built" && printed >= heroLines.length);
   // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
@@ -553,6 +559,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
+            <SwipeDots count={problem.items.length} label={swipeLabel} />
           </div>
         </section>
 
@@ -643,6 +650,7 @@ function KursPage() {
                 </li>
               ))}
             </ol>
+            <SwipeDots count={lessonAnatomy.steps.length} label={swipeLabel} />
           </div>
         </section>
 
@@ -793,6 +801,7 @@ function KursPage() {
                 </li>
               ))}
             </ul>
+            <SwipeDots count={myths.items.length} label={swipeLabel} />
           </div>
         </section>
 
@@ -820,6 +829,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
+            <SwipeDots count={subscription.items.length} label={swipeLabel} />
           </div>
         </section>
 
@@ -854,7 +864,7 @@ function KursPage() {
         </section>
       </div>
 
-      <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
+      <ThreadBot line={heroBotLine ?? botLine} terminalId={TERM_ID} mood={botMood} />
       <ClaudeDancer origin={portalAt} />
     </main>
   );
