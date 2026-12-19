@@ -5,8 +5,8 @@ import { CRAB_OUTFIT, crabEyes, crabPixels, type Pixel } from "../../lib/pixelCr
 
 /** A terminal cell is about twice as tall as wide, so is each quadrant of a block character. */
 const CELL_H = 2;
-/** Rows above the shell, for the hat. */
-const HAT_ROWS = 4;
+/** Rows above the shell: as many as the outfit's highest pixel needs (the hat). */
+const HAT_ROWS = -Math.min(0, ...Object.values(CRAB_OUTFIT).flatMap((px) => px.map((p) => p.y)));
 
 const CRAB = crabPixels();
 const CRAB_EYES = crabEyes();
@@ -42,13 +42,7 @@ function Pixels({ of, className }: { of: readonly Pixel[]; className?: string })
  * It lives inside the hero, so the page scrolls it with no script at all. Decorative: hidden from
  * screen readers. Reduced motion: it stands in its outfit.
  */
-export function ClaudeDancer({
-  origin,
-  style,
-}: {
-  origin: { x: number; y: number } | null;
-  style: string;
-}) {
+export function ClaudeDancer({ origin }: { origin: { x: number; y: number } | null }) {
   const [hero, setHero] = useState<HTMLElement | null>(null);
   const [mode, setMode] = useState<DancerMode>("portal");
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
@@ -61,11 +55,15 @@ export function ClaudeDancer({
     const box = el.getBoundingClientRect();
     setMode(dancerMode(0));
     setAt({ x: origin.x - box.left, y: origin.y - box.top });
+    let settled = false;
     const home = () => {
+      // a resize during the portal jump waits for it: the spot is taken only once it has landed
+      if (!settled) return;
       const r = el.getBoundingClientRect();
       setAt(danceSpot({ width: r.width, height: r.height }, window.innerWidth <= 640));
     };
     const settle = window.setTimeout(() => {
+      settled = true;
       setMode(dancerMode(PORTAL_MS));
       home();
     }, PORTAL_MS);
@@ -82,7 +80,6 @@ export function ClaudeDancer({
       className="kurs-dancer-crab"
       aria-hidden="true"
       data-mode={mode}
-      data-style={style}
       style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }}
     >
       <div className="kurs-claude">

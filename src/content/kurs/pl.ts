@@ -541,8 +541,6 @@ export const intro = {
     start: "znajdź {total} robaków, złap je i zobacz, co się stanie",
     count: "złapane bugi: {n} z {total}",
     win: "wszystkie bugi złapane. Testy zielone, można wdrażać",
-    /** the prize: one Claude dancing in a top hat (ClaudeDancer); its style, kept as data-style */
-    dancer: "disco",
   },
   agentDone: "gotowe",
   agentWaiting: "czeka",

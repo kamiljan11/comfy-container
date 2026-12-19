@@ -2601,9 +2601,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 
-/* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style. They come
-   along with the reader for the rest of the visit (Kamil's request), never in the way of a click;
-   on a phone, small and in a corner while the reader reads. ── */
+/* ── the prize for the bug hunt (ClaudeDancer): the lens opens as a portal and one dancing Claude
+   jumps out, then dances in one spot of the hero, never in the way of a click. ── */
 /* the lens as a portal when the hunt is won: the ring spins, grows, and closes */
 .kurs-hero[data-portal] .kurs-xray-ring {
   opacity: 1;
@@ -2628,7 +2627,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   }
 }
 /* ── the dancer: one crab in a top hat, sunglasses and a bow tie (ClaudeDancer), in one spot of
-   the hero. Its spot: --x/--y via transform (set once, after the portal). Smooth eased moves on
+   the hero. Its spot: an inline transform from ClaudeDancer (after the portal, and on a resize).
+   Smooth eased moves on
    transform only, so it stays on the compositor and never stutters (Kamil 2026-12-19). ── */
 .kurs-dancer-crab {
   position: absolute;
@@ -2684,7 +2684,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   fill: var(--k-accent);
 }
 .kurs-crab-shell .kurs-crab-shine {
-  fill: #fff;
+  fill: var(--k-paper);
   opacity: 0.55;
 }
 .kurs-crab-hat .kurs-crab-band {

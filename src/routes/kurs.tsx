@@ -766,7 +766,7 @@ function KursPage() {
 
       <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
-      <ClaudeDancer origin={portalAt} style={intro.lensGame.dancer} />
+      <ClaudeDancer origin={portalAt} />
     </main>
   );
 }
