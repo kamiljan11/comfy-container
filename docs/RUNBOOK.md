@@ -92,8 +92,14 @@ Podglad linku na LinkedIn/Facebook/X to zrzut strony 1200x630 z `public/og/` (`h
 Po widocznej zmianie gory tych stron (albo przed dodaniem linku na LinkedIn):
 
 ```bash
-node scripts/share-images.mjs https://kamiljan.com   # albo adres lokalnego buildu
+# zmiana jeszcze nie na produkcji (zwykly przypadek: zrzut idzie w tym samym PR co zmiana):
+NITRO_PRESET=node-server npx vite build && PORT=5392 node .output/server/index.mjs &
+node scripts/share-images.mjs http://localhost:5392
+# wyglad juz na produkcji, tylko odswiezasz obrazki:
+node scripts/share-images.mjs https://kamiljan.com
 ```
+
+Nowa strona z wlasnym obrazkiem: wpis w `SHARE_PAGES` (`scripts/share-images.mjs`), `image: "https://kamiljan.com/og/<plik>.png"` w jej `pageMeta(...)`, wiersz w tescie `e2e/og-meta.spec.ts` ("pages shared on LinkedIn show a screenshot of themselves").
 
 Commit `public/og/`, deploy, potem odswiez podglad w LinkedIn Post Inspector (`https://www.linkedin.com/post-inspector/`), bo LinkedIn trzyma stary obrazek w cache.
 
