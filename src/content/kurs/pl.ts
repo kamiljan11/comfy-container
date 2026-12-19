@@ -135,7 +135,7 @@ export const levels: Level[] = [
       {
         n: 7,
         title: "Małe narzędzia i artefakty",
-        outcome: "zbudować proste narzędzie (udostępnianie linkiem wymaga płatnego planu)",
+        outcome: "zbudować proste narzędzie i wiedzieć, kiedy możesz je udostępnić linkiem",
         films: [
           "Twoje pierwsze narzędzie",
           "Quiz i udostępnianie",
