@@ -189,7 +189,7 @@ export const tellSectionsEn: Section[] = [
       },
       {
         label: "How fast does it change?",
-        body: "Eighteen public versions in 87 days, each answering something real: an audit, a comparison with 35 open-source projects, a failure, or friction in my own work. Since October 14 it is in maintenance mode: it changes after an incident, a broken hook or my request, not for its own sake.",
+        body: "Nineteen public versions in 98 days, each answering something real: an audit, a comparison with 35 open-source projects, a failure, or friction in my own work. Since October 14 it is in maintenance mode: it changes after an incident, a broken hook or my request, not for its own sake.",
       },
     ],
   },
