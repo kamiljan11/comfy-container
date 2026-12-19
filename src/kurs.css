@@ -1246,6 +1246,11 @@ html:has(.kurs-page) .sf {
   .kurs-hero {
     padding: 112px 0 48px;
   }
+  /* Kamil 2026-12-19: on a phone the stairs sit a long scroll below the hero and nobody sees them
+     drawn, so the drawing is left out (and the terminal line that asks for it: heroLinesFor) */
+  .kurs-stairs {
+    display: none;
+  }
   .kurs-section {
     padding: 60px 0;
     scroll-margin-top: 80px;
