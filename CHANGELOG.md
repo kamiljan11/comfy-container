@@ -8,6 +8,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 ### Fixed
 
 - `/kurs` x-ray lens: it shrinks smoothly to nothing near the hero's edges instead of being cut into a half circle, and it shuts over a link or button so it never hides what the reader is about to click (testers 2026-12-19). Under the lens there is one pointer, the crosshair; the page's drawn arrow, which trailed behind it, hides while the lens is open.
+- `/kurs`: the hero names the edition and version it describes ("Edycja 1 · wersja 1.0"). Edition 2 no longer lists "Excel, Word i PowerPoint" as a later topic, because edition 1 (lesson 6) already teaches making those files; it now says what edition 2 adds: Claude built into Excel, Word and PowerPoint.
 
 - Leads are now kept, not only emailed: every lead from the chat and the consultation form is also saved as a Resend contact (`lead_zrodlo` = czat/formularz, `lead_strona`, `lead_imie`, `lead_data`), so the waitlist and the leads are one list to filter and export (ADR 0012). A new lead contact is created unsubscribed, because writing to Kamil is not consent to a newsletter; an existing contact keeps its subscription, and the name goes to `lead_imie`, never `first_name`. The email to Kamil still decides the visitor's result; a failed list write is logged. One module now owns Resend contact writes (`src/server/resendContacts.server.ts`), shared with the course waitlist. Privacy policy (PL/EN) updated.
 
