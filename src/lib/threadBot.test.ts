@@ -6,6 +6,7 @@ import {
   isFlick,
   BOT_IN_AT,
   botOut,
+  PHONE_BOT_IN_PX,
   revealDelay,
   sectionAt,
   sectionsToReveal,
@@ -133,5 +134,21 @@ describe("isFlick", () => {
   it("a jump in no time counts; no move does not", () => {
     expect(isFlick(500, 0)).toBe(true);
     expect(isFlick(0, 0)).toBe(false);
+  });
+  it("on a phone the robot types while the terminal is not whole on screen", () => {
+    // Kamil 2026-12-19: the terminal is below the copy on a phone, nobody sees it type
+    const view = 812;
+    const phone = { viewHeight: view, rewinding: false, tipY: null, phone: true };
+    // below the screen, or only its top showing (375 x 812: top at 697, bottom at 1010)
+    expect(botOut({ ...phone, termBottom: 1400 })).toBe(true);
+    expect(botOut({ ...phone, termBottom: 1010 })).toBe(true);
+    // whole on screen: back in, but once out only with a margin, so the edge does not loop
+    expect(botOut({ ...phone, termBottom: view - 1 })).toBe(false);
+    expect(botOut({ ...phone, termBottom: view - 1, wasOut: true })).toBe(true);
+    expect(botOut({ ...phone, termBottom: view - PHONE_BOT_IN_PX - 1, wasOut: true })).toBe(false);
+    // leaving the top it comes out again, as on a computer
+    expect(botOut({ ...phone, termBottom: 100 })).toBe(true);
+    // not a phone: a terminal below the screen keeps the robot in
+    expect(botOut({ ...phone, phone: false, termBottom: 1400 })).toBe(false);
   });
 });

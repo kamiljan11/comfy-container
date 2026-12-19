@@ -357,172 +357,6 @@ html:has(.kurs-page) .sf {
   font-size: 1rem !important;
 }
 
-/* hero stairs drawing */
-.kurs-stairs {
-  margin: 0;
-  padding: 14px 10px 6px;
-  background:
-    repeating-linear-gradient(transparent 0 27px, rgba(14, 116, 144, 0.1) 27px 28px), var(--k-paper);
-  border: 2px solid var(--k-ink);
-  border-radius: 18px;
-  box-shadow: 6px 6px 0 var(--k-ink);
-  transform: rotate(0.6deg);
-}
-.kurs-stairs svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.kurs-stairs path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.kurs-stairs-margin {
-  stroke: rgba(220, 20, 60, 0.35);
-  stroke-width: 1.5;
-}
-.kurs-step-block {
-  fill: #fff !important;
-  stroke: var(--k-ink);
-  stroke-width: 2.4;
-  stroke-dasharray: 1;
-}
-.kurs-step.is-later .kurs-step-block {
-  fill: transparent !important;
-  stroke: var(--k-ink-2);
-  stroke-width: 1.8;
-  stroke-dasharray: 5 6;
-  animation: none;
-}
-.kurs-step-tread {
-  stroke: var(--k-accent);
-  stroke-width: 6;
-}
-.kurs-step-badge circle {
-  fill: var(--k-marker);
-  stroke: var(--k-ink);
-  stroke-width: 2;
-}
-.kurs-step-badge text {
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 16px;
-  fill: var(--k-ink);
-}
-.kurs-step-label {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 16px;
-  fill: #4b5f68;
-}
-.kurs-step-name {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 17px;
-  fill: var(--k-ink);
-}
-.kurs-step.is-later .kurs-step-name {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 15px;
-  fill: #4b5f68;
-}
-.kurs-step .kurs-sketch path {
-  stroke: var(--k-accent);
-  stroke-width: 2.2;
-}
-.kurs-stairs-ground {
-  stroke: var(--k-ink);
-  stroke-width: 2.2;
-  stroke-dasharray: 1;
-}
-/* the bar on top: this drawing is the answer to the terminal's "narysuj drogę od zera" */
-.kurs-stairs .kurs-stairs-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: -14px -10px 10px;
-  padding: 8px 14px;
-  font-family: var(--ki-mono);
-  font-size: 12.5px;
-  color: var(--ki-text);
-  background: var(--ki-win);
-  border-radius: 16px 16px 0 0;
-}
-.kurs-stairs-status {
-  margin-left: auto;
-  color: var(--k-accent);
-}
-.kurs-stairs[data-draw-state="drawing"] .kurs-stairs-status::after {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-left: 8px;
-  border-radius: 50%;
-  background: var(--k-accent);
-  animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
-}
-/* the pencil drawing it; only while drawing */
-.kurs-stairs-pencil {
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none;
-}
-.kurs-stairs-pencil[data-on] {
-  opacity: 1;
-}
-.kurs-stairs .kurs-pencil-body {
-  fill: var(--k-marker);
-  stroke: var(--k-ink);
-  stroke-width: 1.6;
-}
-.kurs-stairs .kurs-pencil-tip {
-  fill: var(--k-ink);
-}
-.kurs-stairs .kurs-pencil-end {
-  fill: var(--k-accent);
-  stroke: var(--k-ink);
-  stroke-width: 1.6;
-}
-.kurs-stairs-figure .kurs-stairs-crown {
-  fill: var(--k-marker);
-  stroke-linejoin: round;
-}
-.kurs-stairs-figure .kurs-stairs-cape {
-  fill: color-mix(in srgb, var(--k-danger) 22%, transparent);
-}
-.kurs-stairs-figure path,
-.kurs-stairs-figure circle,
-.kurs-stairs-you path {
-  fill: none;
-  stroke: var(--k-ink);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-.kurs-stairs-you text {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
-  fill: var(--k-accent-ink);
-}
-.kurs-stairs-flag path {
-  stroke: var(--k-ink);
-  stroke-width: 2.2;
-}
-.kurs-stairs-flag .kurs-flag-cloth {
-  fill: var(--k-marker);
-}
-.kurs-stairs-cap {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 /* ── sketches (icons) ── */
 .kurs-sketch {
   fill: none;
@@ -1315,8 +1149,18 @@ html:has(.kurs-page) .sf {
   .kurs-author {
     grid-template-columns: minmax(0, 1fr);
   }
-  .kurs-stairs {
-    max-width: 560px;
+  /* one column: the status and the x-ray badge go back under the copy, above the terminal. The
+     bugs crawl over the copy, so the switch that shows them stands there (the side's own rules
+     for the intro and the build are repeated for the terminal: a contents box has no opacity) */
+  .kurs-hero-grid {
+    row-gap: 0;
+  }
+  .kurs-hero-grid > .kurs-hero-side {
+    display: contents;
+  }
+  .kurs-hero-grid > .kurs-hero-side > .kurs-term {
+    order: 1;
+    margin-top: 40px;
   }
   .kurs-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1325,11 +1169,6 @@ html:has(.kurs-page) .sf {
 @media (max-width: 720px) {
   .kurs-hero {
     padding: 112px 0 48px;
-  }
-  /* Kamil 2026-12-19: on a phone the stairs sit a long scroll below the hero and nobody sees them
-     drawn, so the drawing is left out (and the terminal line that asks for it: heroLinesFor) */
-  .kurs-stairs {
-    display: none;
   }
   .kurs-section {
     padding: 60px 0;
@@ -1645,8 +1484,21 @@ html:has(.kurs-page) .sf {
   min-height: 44px;
   cursor: pointer;
 }
-.kurs-intro-skip span {
+.kurs-intro-skip-star {
   color: var(--ki-warm);
+}
+/* a touch screen has no Esc: it is told to swipe (the touch line by default, a mouse gets Esc; a
+   positive query, as for the x-ray hint) */
+.kurs-intro-skip-fine {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kurs-intro-skip-fine {
+    display: inline;
+  }
+  .kurs-intro-skip-touch {
+    display: none;
+  }
 }
 .kurs-intro-skip kbd {
   font: inherit;
@@ -1688,9 +1540,10 @@ html:has(.kurs-page) .sf {
   color: var(--ki-dim);
 }
 
-/* hero build: hidden under the intro, rises after it; the stairs wait for the terminal */
+/* hero build: hidden under the intro, rises after it; each part waits for the terminal */
 .kurs-page[data-stage="intro"] .kurs-rise,
-.kurs-page[data-stage="intro"] .kurs-hero-side {
+.kurs-page[data-stage="intro"] .kurs-hero-side,
+.kurs-page[data-stage="intro"] .kurs-hero-side > .kurs-term {
   opacity: 0;
 }
 /* built: each part waits for the terminal line that builds it (data-built, kurs.tsx) */
@@ -1702,7 +1555,8 @@ html:has(.kurs-page) .sf {
   animation: kurs-rise 0.7s var(--ease-expo, ease-out) both;
   animation-delay: calc(var(--rise, 0) * 120ms);
 }
-.kurs-page[data-stage="built"] .kurs-hero-side {
+.kurs-page[data-stage="built"] .kurs-hero-side,
+.kurs-page[data-stage="built"] .kurs-hero-side > .kurs-term {
   animation: kurs-fade 0.4s ease-out both;
 }
 
@@ -1733,12 +1587,9 @@ html:has(.kurs-page) .sf {
     display: none;
   }
   .kurs-page[data-stage] .kurs-rise,
-  .kurs-page[data-stage] .kurs-hero-side {
+  .kurs-page[data-stage] .kurs-hero-side,
+  .kurs-page[data-stage] .kurs-hero-side > .kurs-term {
     opacity: 1;
-  }
-  .kurs-page[data-stage] .kurs-stairs,
-  .kurs-page[data-stage] .kurs-stairs * {
-    animation-play-state: running;
   }
 }
 /* JavaScript loaded but broken (the intro never ends): after 8 s the page shows anyway. The intro
@@ -1748,6 +1599,7 @@ html:has(.kurs-page) .sf {
 }
 .kurs-page[data-stage="intro"] .kurs-rise,
 .kurs-page[data-stage="intro"] .kurs-hero-side,
+.kurs-page[data-stage="intro"] .kurs-hero-side > .kurs-term,
 .kurs-page[data-stage="intro"] .kurs-typed {
   animation: kurs-failsafe-show 0.3s 8s both;
 }
@@ -1770,7 +1622,8 @@ html:has(.kurs-page) .sf {
     display: none;
   }
   .kurs-page[data-stage] .kurs-rise,
-  .kurs-page[data-stage] .kurs-hero-side {
+  .kurs-page[data-stage] .kurs-hero-side,
+  .kurs-page[data-stage] .kurs-hero-side > .kurs-term {
     opacity: 1;
   }
 }
@@ -1831,7 +1684,7 @@ html:has(.kurs-page) .sf {
   display: block;
 }
 /* the construction lines stay while the hero is being built, then fade */
-.kurs-page[data-stage="built"][data-built~="stairs"] .kurs-guides {
+.kurs-page[data-stage="built"][data-built~="actions"] .kurs-guides {
   animation: kurs-guides-out 0.6s ease-in 0.8s both;
 }
 .kurs-guides span {
@@ -1954,6 +1807,7 @@ html[data-kurs-intro="skip"] .kurs-page:not([data-live]) .kurs-intro {
 }
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-rise,
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-side,
+html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-hero-side > .kurs-term,
 html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed {
   opacity: 1;
 }
@@ -2196,7 +2050,12 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 }
 /* the lens badge: clearly a label on the page, not a line of its copy */
 .kurs-xray-hint {
-  display: none;
+  /* in the layout from the start, shown once the hero is built: under the terminal its arrival
+     would make the hero taller after the page thread has measured it (Kamil 2026-12-19) */
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
   margin: 18px 0 0;
   padding: 6px 12px 6px 8px;
   width: fit-content;
@@ -2221,8 +2080,9 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   stroke-linecap: round;
 }
 .kurs-page[data-stage="still"] .kurs-xray-hint,
-.kurs-page[data-stairs] .kurs-xray-hint {
-  display: flex;
+.kurs-page[data-done] .kurs-xray-hint {
+  visibility: visible;
+  opacity: 1;
 }
 /* a mouse reads the hint; a touch screen gets the switch */
 .kurs-xray-hint-touch {
@@ -2448,17 +2308,6 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   border: 1.5px solid var(--k-ink);
   border-radius: 999px;
 }
-/* on paper the drawing is always whole: no half-drawn marks, no pencil */
-@media print {
-  .kurs-stairs [data-draw] {
-    opacity: 1 !important;
-    stroke-dashoffset: 0 !important;
-    clip-path: none !important;
-  }
-  .kurs-stairs-pencil {
-    display: none;
-  }
-}
 /* a reached section waits for the thread (data-said, set by the page when the thread's tip gets
    there); the robot types its line alongside. Screen only and only with motion; never for focus. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -2591,17 +2440,18 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform-origin: center;
 }
 /* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
-   line and eats along it (--tip-x/-y: the tip on screen, set by PageThread); the speech bubble goes
+   line and eats along it (--tip-x/-y: the tip on screen, set on the robot by PageThread); the speech bubble goes
    to its right, away from the left lane */
 @media screen and (prefers-reduced-motion: no-preference) {
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
     right: auto;
     bottom: auto;
-    left: var(--tip-x, auto);
-    top: var(--tip-y, auto);
+    /* on a phone the line runs 8 px from the edge: the robot stays whole on screen */
+    left: max(8px, calc(var(--tip-x, 40px) - 32px));
+    top: var(--tip-y, 50vh);
     flex-direction: row-reverse;
     align-items: center;
-    transform: translate(-32px, -50%);
+    transform: translateY(-50%);
     transition:
       left 0.12s linear,
       top 0.12s linear,
@@ -3018,6 +2868,10 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
    Rows of cards become a row you swipe (the next card peeks in, so it reads as more), and the
    program's lesson rows are one tight line each. The thread goes only through the card in view
    (PageThread onPage). ── */
+/* the dots under a swiped row: only where the row swipes */
+.kurs-swipe-dots {
+  display: none;
+}
 @media (max-width: 720px) {
   .kurs-cards3,
   .kurs-steps,
@@ -3046,6 +2900,35 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   .kurs-steps > *,
   .kurs-myths > * {
     scroll-snap-align: start;
+  }
+  /* which rows move sideways (Kamil 2026-12-19: it was not clear): dots, the card in view filled,
+     and the word to swipe; the word goes once the last card is in */
+  .kurs-swipe-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font: 600 0.72rem/1 var(--font-mono, ui-monospace, monospace);
+    color: var(--k-ink);
+  }
+  .kurs-swipe-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--k-accent);
+    transition: background-color 0.2s;
+  }
+  .kurs-swipe-dots i[data-on] {
+    background: var(--k-accent);
+  }
+  .kurs-swipe-label {
+    margin-left: 6px;
+  }
+  .kurs-swipe-label::after {
+    content: " →";
+  }
+  .kurs-swipe-dots[data-at-end] .kurs-swipe-label {
+    visibility: hidden;
   }
   .kurs-lesson summary {
     min-height: 44px;

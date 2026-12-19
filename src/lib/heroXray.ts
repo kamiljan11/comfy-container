@@ -1,7 +1,7 @@
 import type { HeroLine } from "./kursIntro";
 
 /**
- * Which terminal command built which part of the hero (title, facts, actions, stairs): the lens tags
+ * Which terminal command built which part of the hero (title, facts, actions): the lens tags
  * each element with the command that made it.
  */
 export function heroCommands(lines: ReadonlyArray<HeroLine>): Record<string, string> {

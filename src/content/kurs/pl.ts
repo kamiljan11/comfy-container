@@ -20,13 +20,11 @@ export type Level = {
   /** The part's number, as lesson 1 counts them on its board (1..4). */
   step: number;
   name: string;
-  /** The name on the stairs drawing, one short line. */
-  short: string;
   summary: string;
   lessons: Lesson[];
 };
 
-export type LaterEdition = { name: string; short: string; lessons: number; topics: string[] };
+export type LaterEdition = { name: string; lessons: number; topics: string[] };
 
 export const CTA = "Zapisz się na listę";
 
@@ -77,7 +75,6 @@ export const levels: Level[] = [
   {
     step: 1,
     name: "Start i codzienna praca",
-    short: "Start",
     summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
     lessons: [
       {
@@ -171,7 +168,6 @@ export const levels: Level[] = [
   {
     step: 2,
     name: "Twoje aplikacje",
-    short: "Aplikacje",
     summary:
       "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
     lessons: [
@@ -205,7 +201,6 @@ export const levels: Level[] = [
   {
     step: 3,
     name: "Claude robi pracę sam",
-    short: "Claude sam",
     summary:
       "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
     lessons: [
@@ -253,7 +248,6 @@ export const levels: Level[] = [
   {
     step: 4,
     name: "Co dalej i jak na tym zarobić",
-    short: "Co dalej",
     summary:
       "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
     lessons: [
@@ -286,7 +280,6 @@ export const levels: Level[] = [
 export const later: LaterEdition[] = [
   {
     name: "Edycja 2: szerzej, dalej bez programowania",
-    short: "szerzej",
     lessons: 9,
     topics: [
       "rozmowa głosem i dyktowanie po polsku",
@@ -302,7 +295,6 @@ export const later: LaterEdition[] = [
   },
   {
     name: "Edycja 3: ścieżka zaawansowana",
-    short: "zaawansowane",
     lessons: 9,
     topics: [
       "MCP",
@@ -470,13 +462,6 @@ export const threadBot: Readonly<Record<string, string>> = {
   "kurs-signup-h": "kończę w przycisku zapisu",
 };
 
-/** The bar on the hero drawing: it answers the terminal's last command (Stairs). */
-export const stairsBar = {
-  cmd: "narysuj drogę od zera",
-  drawing: "rysuję…",
-  done: "gotowe",
-};
-
 export const subscription = {
   title: "Co planuję w subskrypcji",
   items: [
@@ -497,7 +482,7 @@ export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Jeśli chcesz to samo wolniej, z zadaniami na swoich sprawach, kurs jest dla ciebie.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: 18 lekcji i 61 krótkich nagrań, a po każdej lekcji zadanie na twoich własnych sprawach, więc kończysz z rzeczami, które Claude już robi za ciebie.",
   links: [
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
     { label: "Mój system pracy z Claude", href: "/claude" },
@@ -612,6 +597,9 @@ export function metaDescription(ls: Level[] = levels): string {
   return `Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: ${t.lessons} lekcji, ${t.films} krótkich nagrań i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
 }
 
+/** under a row of cards that swipes sideways on a phone (SwipeDots) */
+export const swipeLabel = "przesuń w bok";
+
 /**
  * Hero intro: a short session that "builds" the page, then docks into the hero as a terminal that
  * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
@@ -642,13 +630,10 @@ export const intro = {
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
-    {
-      cmd: "narysuj drogę od zera",
-      out: "rozmowa → aplikacje → Claude pracuje sam",
-      builds: "stairs",
-    },
   ],
   skip: "pomiń animację",
+  /** a touch screen has no Esc: a swipe skips the intro there (kurs.tsx, touchmove) */
+  skipTouch: "przesuń, żeby pominąć animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
   xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
   /** on a touch screen the badge is a switch: on, a finger moves the x-ray lens */

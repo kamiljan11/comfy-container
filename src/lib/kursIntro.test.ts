@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { intro } from "../content/kurs/pl";
 import {
-  heroLinesFor,
   HERO,
   TIMING,
   builtParts,
@@ -153,31 +152,17 @@ describe("builtParts", () => {
   const lines = [
     { cmd: "a", out: "1", builds: "title" },
     { cmd: "b", out: "2" },
-    { cmd: "c", out: "3", builds: "stairs" },
+    { cmd: "c", out: "3", builds: "actions" },
   ];
   it("names the parts of the lines that have printed, skipping lines that build nothing", () => {
     expect(builtParts(lines, 0)).toEqual([]);
     expect(builtParts(lines, 1)).toEqual(["title"]);
     expect(builtParts(lines, 2)).toEqual(["title"]);
-    expect(builtParts(lines, 3)).toEqual(["title", "stairs"]);
+    expect(builtParts(lines, 3)).toEqual(["title", "actions"]);
   });
 
-  it("builds every part of the real hero, the stairs last", () => {
+  it("builds every part of the real hero, the signup last (no stairs drawing since 2026-12-19)", () => {
     const parts = builtParts(intro.heroLines, intro.heroLines.length);
-    expect(parts).toEqual(["title", "facts", "actions", "stairs"]);
-  });
-});
-
-describe("heroLinesFor", () => {
-  const lines = [
-    { cmd: "a", out: "1", builds: "title" },
-    { cmd: "b", out: "2" },
-    { cmd: "c", out: "3", builds: "stairs" },
-  ];
-  it("a phone drops the line that draws the stairs, and only that one", () => {
-    expect(heroLinesFor(lines, true).map((l) => l.cmd)).toEqual(["a", "b"]);
-  });
-  it("a larger screen keeps every line", () => {
-    expect(heroLinesFor(lines, false)).toBe(lines);
+    expect(parts).toEqual(["title", "facts", "actions"]);
   });
 });

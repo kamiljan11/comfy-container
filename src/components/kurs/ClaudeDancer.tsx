@@ -46,8 +46,8 @@ function Pixels({ of, className }: { of: readonly Pixel[]; className?: string })
  * The prize for catching every bug under the lens: one pixel crab (Claude Code's Clawd, Anthropic's
  * mascot, shown as a nod to the tool; the owner accepted that) in a top hat, sunglasses and a bow
  * tie, dancing a smooth routine (kurs.css: bounce, side steps, raise the roof, a spin, a slide). It
- * jumps out of the lens like out of a portal (`origin`, on screen) and dances in one spot of the hero
- * from then on (Kamil 2026-12-19: one dancer, in one place; four following the reader were chaos).
+ * jumps out of the lens like out of a portal (`origin`, on screen) and dances on top of the x-ray
+ * badge, the box that set the task (Kamil 2026-12-19: one dancer, in one place, on that box).
  * It lives inside the hero, so the page scrolls it with no script at all. Decorative: hidden from
  * screen readers. As it pops out it fires a party popper from each claw (`fanfare`; Kamil
  * 2026-12-19), over before it reaches its spot. Reduced motion: it stands in its outfit, no confetti.
@@ -70,7 +70,11 @@ export function ClaudeDancer({ origin }: { origin: { x: number; y: number } | nu
       // a resize during the portal jump waits for it: the spot is taken only once it has landed
       if (!settled) return;
       const r = el.getBoundingClientRect();
-      setAt(danceSpot({ width: r.width, height: r.height }, window.innerWidth <= 640));
+      // the real badge, not its blueprint copy under the lens
+      const badge = el.querySelector<HTMLElement>(":scope > .kurs-hero-grid .kurs-xray-hint");
+      const b = badge?.getBoundingClientRect();
+      const hint = b ? { left: b.left - r.left, top: b.top - r.top, width: b.width } : null;
+      setAt(danceSpot({ width: r.width, height: r.height }, window.innerWidth <= 640, hint));
     };
     const settle = window.setTimeout(() => {
       settled = true;

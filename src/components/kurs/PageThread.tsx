@@ -45,15 +45,10 @@ function measureSource(source: HTMLElement, host: HTMLElement, leftLane: number)
     ? pageOffset(out).top + out.offsetHeight / 2
     : s.top + source.offsetHeight - 24;
   const left = s.left - h.left;
-  // the drawing under the terminal (data-thread-through, the stairs): the line goes down through it
-  // not shown (a phone leaves the stairs out: display none, no offset parent) = not on the route
-  const drawing = source.parentElement?.querySelector<HTMLElement>("[data-thread-through]");
-  const through = drawing?.offsetParent ? drawing : null;
   return {
     x: left + Math.min(40, source.offsetWidth / 4),
     y: outTop - h.top,
     gutter: Math.max(leftLane, left - LANE_GAP),
-    through: through ? pageOffset(through).top + through.offsetHeight + 16 - h.top : undefined,
   };
 }
 
@@ -173,16 +168,21 @@ export function PageThread({
     let dir: Direction = { rewinding: false, extreme: 0 };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rewinding = false;
+    // the robot (ThreadBot) rides the tip running back up: looked up once, not every scroll frame
+    const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot") ?? null;
     const paint = (len: number) => {
       const g = geoRef.current;
       if (!g) return;
       if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
-      // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot)
+      // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot). Set
+      // on the robot itself: it is the thread's sibling, so a value on the thread never reached it
+      // and it ate its way up off screen (Kamil 2026-12-19); on the page root every scroll frame
+      // would restyle the whole page
       const box = el.getBoundingClientRect();
-      el.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
-      el.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
+      bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+      bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       // reduced motion draws the whole line, then sets it at the reader: that is no turn back
       dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
       const back = dir.rewinding;

@@ -218,7 +218,7 @@ export function HeroXray({
     // kept through the portal, so the lens shows the blueprint until it closes
     if (!el || !bp || (!enabled && !portal)) return;
     const TAGGED =
-      "h1, .kurs-edition, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term, .kurs-stairs";
+      "h1, .kurs-edition, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term";
     const build = () => {
       const grid = el.querySelector<HTMLElement>(".kurs-hero-grid");
       if (!grid) return;
@@ -246,11 +246,7 @@ export function HeroXray({
         const cs = getComputedStyle(o);
         const r = o.getBoundingClientRect();
         const part =
-          o.tagName === "H1"
-            ? "title"
-            : o.classList.contains("kurs-stairs")
-              ? "stairs"
-              : o.closest<HTMLElement>("[data-part]")?.dataset.part;
+          o.tagName === "H1" ? "title" : o.closest<HTMLElement>("[data-part]")?.dataset.part;
         c.classList.add("kurs-xr-box");
         // pinned to the real one's layout size, so the copy lines up whatever its CSS does
         c.style.boxSizing = "border-box";

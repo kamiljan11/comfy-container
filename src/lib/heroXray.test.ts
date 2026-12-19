@@ -6,8 +6,7 @@ describe("heroCommands", () => {
   it("maps each hero part to the command that built it, from the page's own terminal lines", () => {
     const c = heroCommands(intro.heroLines);
     expect(c.title).toBe("napisz nagłówek");
-    expect(c.stairs).toBe("narysuj drogę od zera");
-    expect(Object.keys(c).sort()).toEqual(["actions", "facts", "stairs", "title"]);
+    expect(Object.keys(c).sort()).toEqual(["actions", "facts", "title"]);
   });
   it("the first command for a part wins; lines that build nothing are left out", () => {
     expect(

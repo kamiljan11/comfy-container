@@ -68,14 +68,24 @@ export const BOT_OUT_AT = 0.3;
 export const BOT_IN_AT = 0.45;
 
 /**
+ * On a phone, once out, the robot goes back into the terminal only when the terminal's bottom is
+ * this far (px) above the screen's bottom: the gap keeps a reader stopping with the terminal at the
+ * edge from a fold-unfold loop.
+ */
+export const PHONE_BOT_IN_PX = 40;
+
+/**
  * Whether the robot is out of the terminal: once the terminal is leaving the top of the screen (above
  * BOT_OUT_AT of it, still in sight, so its turn into the robot is seen), or,
  * running back up, while the line's tip is still below the terminal (the robot rides it and eats; it
- * jumps back into the terminal when the tip gets there). On a phone the terminal sits below the copy:
- * not being on screen yet does not count.
+ * jumps back into the terminal when the tip gets there). On a phone (`phone`) the robot is also out
+ * while the terminal is not whole on screen: it sits below the copy there, and the line it is typing
+ * (its last) is under the screen's edge (Kamil 2026-12-19: nobody sees it type), so the robot types it.
  */
 export function botOut(s: {
   termBottom: number;
+  /** a phone: the terminal sits below the copy, so the robot types until it is whole on screen */
+  phone?: boolean;
   /** the screen's height: a terminal whole on screen has the robot back */
   viewHeight: number;
   rewinding: boolean;
@@ -83,6 +93,7 @@ export function botOut(s: {
   /** whether the robot is out now: it then stays out until the terminal is past BOT_IN_AT */
   wasOut?: boolean;
 }): boolean {
+  if (s.phone && s.termBottom > s.viewHeight - (s.wasOut ? PHONE_BOT_IN_PX : 0)) return true;
   // out as the terminal leaves the top of the screen (still in sight, so its turn into the robot is
   // seen); back in once it is well on screen again
   if (s.termBottom < s.viewHeight * (s.wasOut ? BOT_IN_AT : BOT_OUT_AT)) return true;

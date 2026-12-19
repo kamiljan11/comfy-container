@@ -167,22 +167,7 @@ describe("routeThread", () => {
     expectOrthogonalDown(points);
   });
 
-  it("goes down through the drawing under the source before the gutter", () => {
-    const { points } = routeThread({
-      ...base,
-      sectionTops: [0],
-      stops: [card(200, 100, 0)],
-      source: { x: 400, y: -300, gutter: 350, through: -60 },
-    });
-    expect(points.slice(0, 3)).toEqual([
-      { x: 400, y: -300 },
-      { x: 400, y: -60 },
-      { x: 350, y: -60 },
-    ]);
-    expectOrthogonalDown(points);
-  });
-
-  it("from a source with nothing to go through, still ends down a lane", () => {
+  it("from its source the line goes out to the gutter and ends down a lane", () => {
     const { points } = routeThread({
       ...base,
       sectionTops: [],

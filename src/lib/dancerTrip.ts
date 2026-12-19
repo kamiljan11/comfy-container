@@ -13,11 +13,17 @@ export function dancerMode(sinceWin: number): DancerMode {
 }
 
 /**
- * Where it dances, in the hero's own coordinates (its bottom centre): below the copy on a phone,
- * under the left column on a wider screen (the right one ends in the stairs drawing, which it
- * would stand on), clear of the hero's bottom edge.
+ * Where it dances, in the hero's own coordinates (its bottom centre). On the x-ray badge, the box
+ * that set the task of finding the bugs (`hint`, in hero coordinates; Kamil 2026-12-19: it dances
+ * on that box): standing on its top edge, centred. Without the badge, as before: below the copy on
+ * a phone, under the left column on a wider screen, clear of the hero's bottom edge.
  */
-export function danceSpot(hero: { width: number; height: number }, phone: boolean) {
+export function danceSpot(
+  hero: { width: number; height: number },
+  phone: boolean,
+  hint: { left: number; top: number; width: number } | null = null,
+) {
+  if (hint && hint.width > 0) return { x: hint.left + hint.width / 2, y: Math.max(0, hint.top) };
   return { x: hero.width * (phone ? 0.5 : 0.25), y: Math.max(0, hero.height - 24) };
 }
 

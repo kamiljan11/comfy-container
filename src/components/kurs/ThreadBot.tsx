@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { RobotFigure } from "./RobotFigure";
 import { pageOffset } from "../../lib/pageOffset";
 import { BOT_MS_PER_CHAR as MS_PER_CHAR, botOut, typedLength } from "../../lib/threadBot";
+import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
 
 /** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
 function layoutBox(el: HTMLElement) {
@@ -24,7 +25,9 @@ export type BotMood = "eater" | "happy" | null;
 
 /**
  * Once the hero terminal is off screen, it "turns into" a small robot in the bottom-right corner
- * that types what the page thread is drawing (`line`, one per section). Scrolling back to the hero
+ * that types what the page thread is drawing (`line`, one per section). On a phone the terminal is
+ * below the copy, out of sight, so the robot is out from the first screen and types the commands
+ * that build the hero (Kamil 2026-12-19). Scrolling back to the hero
  * hands over to the terminal again. Decorative and a repeat of the headings: hidden from screen
  * readers. Reduced motion: the line shows whole, no blinking.
  */
@@ -51,15 +54,18 @@ export function ThreadBot({
     if (!term) return;
     let frame = 0;
     let out = false;
+    const phone = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
     const check = () => {
       frame = 0;
       // the terminal's layout box, not getBoundingClientRect: folding away moves and shrinks it with
       // a transform, and measuring that made it unfold again at the edge, in a loop
       const r = layoutBox(term);
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
-      const tip = parseFloat(thread?.style.getPropertyValue("--tip-y") ?? "");
+      // PageThread sets the line's tip on this robot (it rides it running back up)
+      const tip = parseFloat(bot.current?.style.getPropertyValue("--tip-y") ?? "");
       out = botOut({
         termBottom: r.bottom,
+        phone: phone.matches,
         viewHeight: window.innerHeight,
         rewinding: thread?.hasAttribute("data-rewind") ?? false,
         tipY: Number.isFinite(tip) ? tip : null,

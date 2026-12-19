@@ -9,7 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import kursCss from "../kurs.css?url";
-import { PHONE_MAX_WIDTH, builtParts, heroLinesFor } from "../lib/kursIntro";
+import { PHONE_MAX_WIDTH, builtParts } from "../lib/kursIntro";
 import { heroCommands } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
@@ -36,8 +36,8 @@ import {
   sectionLabels,
   sectionNumber,
   signup,
-  stairsBar,
   subscription,
+  swipeLabel,
   threadBot,
   threadBotRewind,
   threadBotChangedMind,
@@ -50,13 +50,13 @@ import {
 import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../components/kurs/Sketches";
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
 import { KursIntro } from "../components/kurs/KursIntro";
-import { Stairs } from "../components/kurs/Stairs";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
+import { SwipeDots } from "../components/kurs/SwipeDots";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
 import { ClaudeDancer } from "../components/kurs/ClaudeDancer";
 import {
@@ -84,7 +84,7 @@ const TERM_ID = "kurs-term";
 /**
  * Hero stages. intro: the build session plays over a hidden hero (server render starts here, so
  * there is no flash). built: the hero terminal types and each printed line builds its part of the
- * hero (data-built: title, facts, actions, stairs).
+ * hero (data-built: title, facts, actions).
  * still: everything shown at once (reduced motion, a #hash link, intro skipped). Without
  * JavaScript kurs.css shows the finished page (@media (scripting: none)).
  */
@@ -285,13 +285,16 @@ function KursPage() {
     if (n >= BUGS.length) setPortalAt(at);
   }, []);
   const [lensTouch, setLensTouch] = useState(false);
-  // a phone leaves the stairs out, and the terminal line that draws them (heroLinesFor)
   const [phone, setPhone] = useState(false);
-  const heroLines = useMemo(() => heroLinesFor(intro.heroLines, phone), [phone]);
+  const heroLines = intro.heroLines;
   // on a phone the rows of cards are swiped (kurs.css): a keyboard reaches them by Tab
   const swipeTab = phone ? 0 : undefined;
   const xrayCommands = useMemo(() => heroCommands(heroLines), [heroLines]);
   const parts = builtParts(heroLines, printed);
+  // a phone: the terminal is below the copy, so the robot types the command the hero is being built
+  // by now (ThreadBot is out from the first screen there; Kamil 2026-12-19)
+  const heroBotLine =
+    phone && stage === "built" && printed < heroLines.length ? heroLines[printed].cmd : null;
   // out of the terminal once it has printed its last line (or the build was skipped)
   const threadReady = stage === "still" || (stage === "built" && printed >= heroLines.length);
   // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
@@ -336,7 +339,6 @@ function KursPage() {
       cancelAnimationFrame(frame);
     };
   }, [threadReady]);
-  const stairs = parts.includes("stairs");
   // phone = the same width as kurs.css @media (max-width: 720px); it follows a turn of the phone
   useLayoutEffect(() => {
     const query = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
@@ -381,8 +383,8 @@ function KursPage() {
 
   // While anything still animates (the intro, then the page building), Esc, a click, a scroll or a
   // scrolling/focus key shows the finished page at once.
-  // (a phone has no stairs: there the build ends with the terminal's last line)
-  const buildDone = stairs || (phone && printed >= heroLines.length);
+  // the build ends with the terminal's last line (Kamil 2026-12-19: no stairs drawing after it)
+  const buildDone = printed >= heroLines.length;
   const animating = stage === "intro" || (stage === "built" && !buildDone);
   useEffect(() => {
     if (!animating) return;
@@ -410,7 +412,7 @@ function KursPage() {
       data-stage={stage}
       data-live={live ? "" : undefined}
       data-built={stage === "built" ? parts.join(" ") : undefined}
-      data-stairs={stage === "still" || stairs ? "" : undefined}
+      data-done={stage === "still" || buildDone ? "" : undefined}
     >
       {stage === "intro" && <KursIntro targetId={TERM_ID} onDone={built} onSkip={still} />}
       {/* 1. promise */}
@@ -471,6 +473,18 @@ function KursPage() {
               </a>
               <ArrowDoodle className="kurs-hero-arrow" />
             </div>
+          </div>
+          <div className="kurs-hero-side">
+            <HeroTerminal
+              id={TERM_ID}
+              ref={termRef}
+              title={intro.bar}
+              lines={heroLines}
+              running={stage === "built"}
+              onProgress={setPrinted}
+            />
+            {/* under the terminal (Kamil 2026-12-19: the stairs drawing that stood here added
+                nothing; the status and the x-ray badge fill its place) */}
             <p className="kurs-status kurs-rise" data-part="actions" style={rise(1)}>
               {hero.status}
             </p>
@@ -501,23 +515,6 @@ function KursPage() {
                 {bugsCaught > 0 ? scoreLine(bugsCaught, BUGS.length, intro.lensGame) : ""}
               </span>
             </p>
-          </div>
-          <div className="kurs-hero-side">
-            <HeroTerminal
-              id={TERM_ID}
-              ref={termRef}
-              title={intro.bar}
-              lines={heroLines}
-              running={stage === "built"}
-              onProgress={setPrinted}
-            />
-            <Stairs
-              levels={levels}
-              later={later}
-              bar={stairsBar}
-              // drawn live once the terminal prints "narysuj drogę od zera"; whole when skipped
-              draw={stage === "still" ? "done" : stairs ? "drawing" : "hidden"}
-            />
           </div>
         </div>
       </section>
@@ -553,6 +550,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -643,6 +641,7 @@ function KursPage() {
                 </li>
               ))}
             </ol>
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -793,6 +792,7 @@ function KursPage() {
                 </li>
               ))}
             </ul>
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -820,6 +820,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -854,7 +855,7 @@ function KursPage() {
         </section>
       </div>
 
-      <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
+      <ThreadBot line={heroBotLine ?? botLine} terminalId={TERM_ID} mood={botMood} />
       <ClaudeDancer origin={portalAt} />
     </main>
   );

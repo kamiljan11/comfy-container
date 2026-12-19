@@ -87,32 +87,6 @@ export function Sketch({ name, className }: { name: SketchName; className?: stri
 
 export type { SketchName };
 
-/** The same strokes as a <g>, for drawing an icon inside a larger SVG (e.g. the hero stairs). */
-export function SketchGroup({
-  name,
-  x,
-  y,
-  size = 40,
-  drawOrder,
-}: {
-  name: SketchName;
-  x: number;
-  y: number;
-  size?: number;
-  /** drawn live in this order (Stairs, lib/drawSchedule); omit for a static icon */
-  drawOrder?: number;
-}) {
-  const draw =
-    drawOrder === undefined ? {} : { "data-draw": "stroke", "data-draw-order": drawOrder };
-  return (
-    <g className="kurs-sketch" transform={`translate(${x} ${y}) scale(${size / 40})`}>
-      {PATHS[name].map((d) => (
-        <path key={d} d={d} {...draw} />
-      ))}
-    </g>
-  );
-}
-
 /** Marker stroke under a highlighted phrase; drawn once on load (CSS), static when motion is reduced. */
 export function MarkerUnderline() {
   return (

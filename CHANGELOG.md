@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), wersjonowanie:
 Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wersji z data.
 
 ## [Unreleased]
+- /kurs: the hero stairs drawing ("narysuj drogę od zera") is gone, with its terminal line and code (Stairs, live drawing, its marks and schedule); on a wide screen the course status and the x-ray badge fill its place under the terminal, on one column they stand under the copy, above the terminal. The x-ray badge keeps its room from the start (hidden, not removed) so the hero does not grow after the thread measured it. On a phone the robot types while the terminal is not whole on screen.
+- /kurs: running back up, the eating robot rides the line on screen (the line's tip was set where the robot could not read it, so it ate its way up off screen, on a phone and on a computer).
+- /kurs on a phone: the robot is out and types from the first screen (the hero terminal sits below the copy there, out of sight); the intro says "przesuń, żeby pominąć animację" instead of Esc; rows of cards that swipe sideways get dots (the card in view filled) and "przesuń w bok", so it is clear which rows move.
+- /kurs: the Claude that jumps out of the x-ray dances on top of the x-ray badge, the box that set the bug hunt.
+- /kurs: the free-film section ends with what the course adds (18 lessons, 61 short films, a task after each lesson) instead of "the same, slower".
 - /cv: removed "voice agents (Twilio)" from Core skills (replaced with "Twilio (SMS)"); the phone-answering voice line is planned, not built, so it must not be claimed. Same fix in the PDF CV and cover letter.
 
 - /cv: Flyt is dated 2024 instead of 2023 (EN, PL and the PDF CV).
