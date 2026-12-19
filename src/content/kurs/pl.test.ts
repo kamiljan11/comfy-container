@@ -241,9 +241,11 @@ describe("/kurs plain chat vs set-up comparison", () => {
   });
 
   // Kamil 2026-12-19: section 06 did not say what it compares
-  it("says above the table what the two columns are", () => {
-    expect(compare.lead).toMatch(/Po lewej/);
-    expect(compare.lead).toMatch(/Po prawej/);
+  it("says above the table what each row compares", () => {
+    expect(compare.lead).toMatch(/zwykłym czacie/);
+    expect(compare.lead).toMatch(/ustawisz Claude'a/);
+    // on a phone the rows stack, so there is no left or right
+    expect(compare.lead).not.toMatch(/lewej|prawej/i);
   });
 });
 

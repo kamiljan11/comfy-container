@@ -322,7 +322,8 @@ export const lessonAnatomy = {
 export const compare = {
   title: "Zwykły czat a Claude ustawiony pod ciebie",
   /** Says what the table compares (Kamil 2026-12-19: without it, it was not clear what it is about). */
-  lead: "Po lewej: tak wygląda rozmowa z Claude'em, zanim cokolwiek ustawisz. Po prawej: to samo, gdy w kursie raz go ustawisz. Przy każdym wierszu lekcja, w której to robisz.",
+  // no "left/right": on a phone the rows stack (kurs.css)
+  lead: "Każdy wiersz to jedna sprawa: jak wygląda w zwykłym czacie, zanim cokolwiek ustawisz, i jak wygląda, gdy w kursie raz ustawisz Claude'a pod siebie. Przy każdej lekcja, w której to robisz.",
   /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
   topic: "Sprawa",
   plain: "Zwykły czat",
@@ -467,7 +468,8 @@ export const freeStart = {
   text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: 18 lekcji i 61 krótkich nagrań, a po każdej lekcji zadanie na twoich własnych sprawach, więc kończysz z rzeczami, które Claude już robi za ciebie.",
   links: [
     // one link only: the coding system (/claude) is hard to follow for a beginner and pulls them
-    // away from the course (Kamil 2026-12-19)
+    // away from the course (Kamil 2026-12-19); the course page does not describe or link it
+    // (pl.test.ts guards this)
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
   ],
 };
