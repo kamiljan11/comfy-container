@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as content from "./pl";
 import {
   CTA,
   faq,
@@ -7,6 +8,9 @@ import {
   later,
   lessonAnatomy,
   levels,
+  myths,
+  programNote,
+  problem,
   programTotals,
   sectionLabels,
   sectionNumber,
@@ -15,8 +19,49 @@ import {
 } from "./pl";
 
 describe("/kurs program data", () => {
-  it("matches the course plan: 18 lessons, 60 topics", () => {
-    expect(programTotals()).toEqual({ lessons: 18, films: 60 });
+  it("matches the course plan: 18 lessons, 61 topics", () => {
+    expect(programTotals()).toEqual({ lessons: 18, films: 61 });
+  });
+
+  // 2026-12-19: price and plan choice are what people ask most (materialy/pytania-ludzi), so
+  // lesson 2 has its own film on it and the FAQ answers it before anything else
+  it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
+    expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
+    expect(faq).toHaveLength(11);
+    // the hero counts the films the program lists
+    expect(hero.facts).toContain(`${programTotals().films} krótkich nagrań`);
+    // the page-building intro prints the same facts as the hero
+    expect(intro.heroLines.find((l) => l.builds === "facts")?.out).toBe(hero.facts.join(" · "));
+    // the top worry in the research (price and plans) is one of the problems the page names
+    expect(problem.items.map((i) => i.title)).toContain("Darmowy plan czy płatny?");
+    const qs = faq.map((f) => f.q);
+    expect(qs.slice(0, 2)).toEqual(["Ile to będzie kosztować?", "Czy potrzebuję płatnego Claude?"]);
+    expect(qs).toContain("Pro czy Max?");
+    expect(qs).toContain("Czy wszystko jest po polsku?");
+    expect(qs).toContain("Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?");
+    // "what is Claude" and "where does it run" are in the top 15 of the ranking
+    expect(qs).toContain("Co to jest Claude?");
+    expect(qs).toContain("Na jakim urządzeniu działa Claude?");
+  });
+
+  // plan of editions v2: Claude Code for people who do not program moved into edition 2
+  it("lists the later editions the way the edition plan does", () => {
+    expect(later.map((e) => e.lessons)).toEqual([9, 9]);
+    expect(later.every((e) => e.topics.length === e.lessons)).toBe(true);
+    expect(later[0]?.topics).toContain("Claude Code bez programowania");
+  });
+
+  // the program has no "paid plan" marker per lesson, so the page must not say it has one
+  it("does not promise a paid-plan marker the program does not have", () => {
+    expect(JSON.stringify({ myths, faq, programNote })).not.toMatch(/oznacz\w+/i);
+    // the page myths are the ones people actually ask about (pytania-ludzi ranking 2026-12-19):
+    // programming (G01), paying (A01-A03), data leaks (D02), Claude vs ChatGPT (B01)
+    expect(myths.items.map((m) => m.myth)).toEqual([
+      "trzeba umieć programować",
+      "najpierw trzeba kupić plan",
+      "to, co wkleję, gdzieś wycieknie",
+      "ChatGPT i Claude to jedno i to samo",
+    ]);
   });
 
   it("numbers lessons 1..18 in order across the levels", () => {
@@ -55,9 +100,29 @@ describe("/kurs program data", () => {
 
   it("never puts a price or a start date on the page", () => {
     const text = JSON.stringify({ hero, faq });
-    expect(text).not.toMatch(/\d+\s?(zł|PLN|€|\$)/);
+    // currency on either side of the number, the same list in both directions
+    const symbols = "zł|PLN|€|\\$";
+    const names = `${symbols}|dolar|USD|euro`;
+    expect(text).not.toMatch(new RegExp(`\\d+\\s?(${symbols})|(${symbols})\\s?\\d`, "i"));
+    // the one amount allowed is Anthropic's own Pro plan, in the answer about the paid plan,
+    // and that answer says it is paid apart from the course
+    const money = new RegExp(`\\d+\\s?(${names})|(${names})\\s?\\d`, "i");
+    // every string the page data exports, not only the hero and the FAQ
+    const strings: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === "string") strings.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(Object.values(content));
+    const withMoney = strings.filter((s) => money.test(s));
+    expect(withMoney).toEqual([faq.find((f) => f.q === "Czy potrzebuję płatnego Claude?")?.a]);
+    expect(withMoney[0]).toMatch(/osobno od kursu/);
+    // the free part is named by lesson numbers, the same in the FAQ and in the myths
+    expect(withMoney[0]).toMatch(/Lekcje od 1 do 12/);
+    expect(myths.items[1]?.truth).toMatch(/lekcje od 1 do 12/);
     expect(text).not.toMatch(
-      /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\w*\s20\d\d/i,
+      /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\p{L}*\s20\d\d/iu,
     );
   });
 
