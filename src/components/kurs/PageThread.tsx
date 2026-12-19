@@ -4,7 +4,13 @@ import { sectionAt } from "../../lib/threadBot";
 import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
-import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
+import {
+  onPage,
+  routeThread,
+  type Stop,
+  type StopKind,
+  type ThreadSource,
+} from "../../lib/threadRoute";
 import { pageOffset } from "../../lib/pageOffset";
 
 /** Where the reading line sits: 80 % down the viewport. */
@@ -61,6 +67,8 @@ function boxWithin(el: HTMLElement, host: HTMLElement) {
     top += node.offsetTop;
     node = node.offsetParent as HTMLElement | null;
   }
+  // a card in a row the reader swipes (data-swipe, a phone) is where the row has scrolled it to
+  left -= el.closest<HTMLElement>("[data-swipe]")?.scrollLeft ?? 0;
   return { left, top, width: el.offsetWidth, height: el.offsetHeight };
 }
 
@@ -78,7 +86,8 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     right = Math.min(width - 8, box.left + box.width - parseFloat(cs.paddingRight) + LANE_GAP);
   }
   const els = [...host.querySelectorAll<HTMLElement>("[data-thread]")].filter(
-    (el) => el.offsetParent !== null, // displayed
+    // displayed, and on the page across (not a card waiting off screen in a swiped row)
+    (el) => el.offsetParent !== null && onPage(boxWithin(el, host), width),
   );
   const stops: Stop[] = els.map((el) => {
     const kind = el.dataset.thread as StopKind;
@@ -234,6 +243,9 @@ export function PageThread({
     ro.observe(el);
     // the terminal grows as it types: its prompt line moves
     if (source?.current) ro.observe(source.current);
+    // a swiped row brings another card on the page: the thread goes through that one
+    const rows = [...el.querySelectorAll<HTMLElement>("[data-swipe]")];
+    rows.forEach((row) => row.addEventListener("scrollend", remeasure));
     const stop = trackProgress(
       el,
       [...el.querySelectorAll<HTMLElement>(SECTION)],
@@ -253,6 +265,7 @@ export function PageThread({
       el.removeEventListener("click", unbite);
       stop();
       ro.disconnect();
+      rows.forEach((row) => row.removeEventListener("scrollend", remeasure));
       flow.stop();
       cancelAnimationFrame(measureFrame);
       reshape.current = null;

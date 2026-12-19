@@ -319,9 +319,12 @@ for (const width of [1440, 375]) {
       for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
       // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
       // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+      // a card waiting off screen in a swiped row (a phone, #55) is not on the thread until swiped in
+      const onPage = (r: DOMRect) => r.left + r.width / 2 > 0 && r.left + r.width / 2 < innerWidth;
       return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
         .filter((el) => {
           const r = el.getBoundingClientRect();
+          if (!onPage(r)) return false;
           const x = r.left + r.width / 2 - origin.left;
           const y = r.top + r.height / 2 - origin.top;
           return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
@@ -937,6 +940,51 @@ test.describe("phone", () => {
     const bot = await page.locator(".kurs-bot").boundingBox();
     const view = page.viewportSize()!;
     expect(view.height - (bot!.y + bot!.height)).toBeLessThan(40);
+  });
+
+  test("rows of cards are swiped, lesson rows are one tight line: the page is shorter", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    // Kamil #55: on a phone the page measured 19.4 screens; rows of cards now swipe sideways
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".kurs-cards3, .kurs-steps, .kurs-myths")].map(
+        (el) => ({
+          swipes: el.scrollWidth > el.clientWidth + 20,
+          oneHigh: el.offsetHeight < (el.firstElementChild as HTMLElement).offsetHeight + 60,
+          tab: el.tabIndex,
+        }),
+      ),
+    );
+    expect(rows.length).toBe(4);
+    for (const r of rows) expect(r).toEqual({ swipes: true, oneHigh: true, tab: 0 });
+    const lesson = await page.locator(".kurs-lesson").first().boundingBox();
+    expect(lesson!.height).toBeLessThan(80);
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+  });
+
+  test("a swiped row takes the thread to the card now in view", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    const row = page.locator(".kurs-myths");
+    await row.scrollIntoViewIfNeeded();
+    const bitten = () =>
+      row.evaluate((el) =>
+        [...el.children].map((c) => (c as HTMLElement).style.getPropertyValue("--bite-x") !== ""),
+      );
+    // before a swipe only the first card is on the page, so only it is on the thread
+    await expect.poll(bitten).toEqual([true, false, false, false]);
+    await row.evaluate((el) => {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = (el.lastElementChild as HTMLElement).offsetLeft;
+    });
+    await expect.poll(async () => (await bitten())[3]).toBe(true);
   });
 });
 
