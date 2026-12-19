@@ -25,6 +25,7 @@ import {
   lessonAnatomy,
   compare,
   faqTitle,
+  lessonRef,
   metaDescription,
   levels,
   myths,
@@ -740,7 +741,9 @@ function KursPage() {
             <table className="kurs-compare" data-thread="cross">
               <thead>
                 <tr>
-                  <td />
+                  <th scope="col">
+                    <span className="sr-only">{compare.topic}</span>
+                  </th>
                   <th scope="col">{compare.plain}</th>
                   <th scope="col" className="kurs-compare-set">
                     {compare.setUp}
@@ -753,7 +756,7 @@ function KursPage() {
                     <th scope="row">{r.topic}</th>
                     <td data-col={compare.plain}>{r.plain}</td>
                     <td data-col={compare.setUp} className="kurs-compare-set">
-                      {r.setUp} <span className="kurs-compare-ref">{r.ref}</span>
+                      {r.setUp} <span className="kurs-compare-ref">{lessonRef(r)}</span>
                     </td>
                   </tr>
                 ))}

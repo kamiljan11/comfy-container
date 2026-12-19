@@ -880,8 +880,7 @@ html:has(.kurs-page) .sf {
   vertical-align: top;
   border-top: 1px solid var(--border-2);
 }
-.kurs-compare thead th,
-.kurs-compare thead td {
+.kurs-compare thead th {
   border-top: 0;
   font-family: inherit;
   font-weight: 700;

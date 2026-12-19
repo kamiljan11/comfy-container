@@ -8,6 +8,7 @@ import {
   intro,
   later,
   lessonAnatomy,
+  lessonRef,
   levels,
   metaDescription,
   myths,
@@ -187,15 +188,20 @@ describe("/kurs narrative order", () => {
 
 describe("/kurs plain chat vs set-up comparison", () => {
   const lessons = levels.flatMap((l) => l.lessons);
-  const lessonNumbers = (ref: string) => [...ref.matchAll(/\d+/g)].map((m) => Number(m[0]));
 
   it("points every row at lessons that exist in the program", () => {
     expect(compare.rows).toHaveLength(4);
     for (const r of compare.rows) {
-      const ns = lessonNumbers(r.ref);
-      expect(ns.length).toBeGreaterThan(0);
-      for (const n of ns) expect(lessons.some((l) => l.n === n)).toBe(true);
+      expect(r.lessons.length).toBeGreaterThan(0);
+      for (const n of r.lessons) expect(lessons.some((l) => l.n === n)).toBe(true);
     }
+  });
+
+  it("writes the lesson tag in Polish from the numbers", () => {
+    expect(lessonRef({ lessons: [2] })).toBe("lekcja 2");
+    expect(lessonRef({ lessons: [12, 15] })).toBe("lekcje 12 i 15");
+    expect(lessonRef({ lessons: [3, 4, 5] })).toBe("lekcje 3, 4 i 5");
+    expect(lessonRef({ lessons: [14], paid: true })).toBe("lekcja 14, plan płatny");
   });
 
   it("only claims what the named lessons teach", () => {
@@ -209,7 +215,8 @@ describe("/kurs plain chat vs set-up comparison", () => {
   });
 
   it("says the scheduled task needs a paid plan and that checking stays with the reader", () => {
-    expect(compare.rows.find((r) => r.ref.includes("14"))?.ref).toContain("plan płatny");
+    const scheduled = compare.rows.find((r) => r.lessons.includes(14));
+    expect(scheduled && lessonRef(scheduled)).toBe("lekcja 14, plan płatny");
     expect(compare.note).toContain("sprawdzanie zostaje po twojej stronie");
   });
 });

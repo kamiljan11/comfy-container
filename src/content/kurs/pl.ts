@@ -334,6 +334,8 @@ export const lessonAnatomy = {
  */
 export const compare = {
   title: "Zwykły czat a Claude ustawiony pod ciebie",
+  /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
+  topic: "Sprawa",
   plain: "Zwykły czat",
   setUp: "Claude ustawiony pod ciebie",
   rows: [
@@ -341,29 +343,43 @@ export const compare = {
       topic: "Kim jesteś",
       plain: "tłumaczysz od nowa w każdej rozmowie",
       setUp: "opis w ustawieniach działa w każdej rozmowie",
-      ref: "lekcja 2",
+      lessons: [2],
     },
     {
       topic: "Twoje dokumenty",
       plain: "wklejasz za każdym razem",
       setUp: "leżą w projekcie razem z instrukcją",
-      ref: "lekcja 8",
+      lessons: [8],
     },
     {
       topic: "Twój styl",
       plain: "tekst brzmi jak od każdego",
       setUp: "opis stylu w projekcie albo skillu",
-      ref: "lekcje 12 i 15",
+      lessons: [12, 15],
     },
     {
       topic: "Poranny przegląd",
       plain: "pytasz, kiedy sobie przypomnisz",
       setUp: "zadanie o stałej porze przygotowuje raport",
-      ref: "lekcja 14, plan płatny",
+      lessons: [14],
+      paid: true,
     },
   ],
   note: "Wszystko to ustawiasz sam w kursie, krok po kroku. Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie.",
 };
+
+/**
+ * "lekcja 2", "lekcje 12 i 15", "lekcja 14, plan płatny": the lesson tag of a comparison row, made
+ * from lesson numbers so a renumbered program cannot leave the table pointing at the old lessons.
+ */
+export function lessonRef(row: { lessons: readonly number[]; paid?: boolean }): string {
+  const ns = row.lessons;
+  const head =
+    ns.length === 1
+      ? `lekcja ${ns[0]}`
+      : `lekcje ${ns.slice(0, -1).join(", ")} i ${ns[ns.length - 1]}`;
+  return row.paid ? `${head}, plan płatny` : head;
+}
 
 export const myths = {
   title: "Zanim się zapiszesz",
@@ -648,7 +664,7 @@ export const sectionLabels = {
   anatomy: "Jedna lekcja",
   program: "Program",
   compare: "Co się zmienia",
-  myths: "Mity",
+  myths: "Wątpliwości",
   subscription: "Subskrypcja",
   faq: "Pytania",
   signup: "Zapis",
