@@ -1,6 +1,13 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { danceSpot, dancerMode, fanfare, PORTAL_MS, type DancerMode } from "../../lib/dancerTrip";
+import {
+  danceSpot,
+  dancerMode,
+  fanfare,
+  FANFARE_FLIGHT_MS,
+  PORTAL_MS,
+  type DancerMode,
+} from "../../lib/dancerTrip";
 import { CRAB_OUTFIT, crabEyes, crabPixels, type Pixel } from "../../lib/pixelCrab";
 
 /** A terminal cell is about twice as tall as wide, so is each quadrant of a block character. */
@@ -86,7 +93,10 @@ export function ClaudeDancer({ origin }: { origin: { x: number; y: number } | nu
       style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }}
     >
       {mode === "portal" && (
-        <div className="kurs-fanfare">
+        <div
+          className="kurs-fanfare"
+          style={{ "--flight": `${FANFARE_FLIGHT_MS}ms` } as CSSProperties}
+        >
           {FANFARE.map((s, i) => (
             <i
               key={i}

@@ -2820,7 +2820,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   margin: -4px 0 0 -3px;
   background: var(--k-claude);
   opacity: 0;
-  animation: kurs-fanfare 1s cubic-bezier(0.15, 0.75, 0.3, 1) var(--delay) both;
+  animation: kurs-fanfare var(--flight) cubic-bezier(0.15, 0.75, 0.3, 1) var(--delay) both;
 }
 .kurs-fanfare i[data-tone="1"] {
   background: var(--k-happy);

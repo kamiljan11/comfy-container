@@ -38,6 +38,9 @@ export type Streamer = {
 
 export const FANFARE_TONES = 4;
 
+/** How long one piece flies (ms); ClaudeDancer hands it to kurs.css as --flight. */
+export const FANFARE_FLIGHT_MS = 1000;
+
 /**
  * As it jumps out of the portal the crab fires two party poppers, one from each claw (Kamil
  * 2026-12-19: "niech ten krab też strzela na początku fanfarami"). Each claw shoots a cone up and

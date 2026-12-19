@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dancerMode, danceSpot, fanfare, FANFARE_TONES, PORTAL_MS } from "./dancerTrip";
+import {
+  dancerMode,
+  danceSpot,
+  fanfare,
+  FANFARE_FLIGHT_MS,
+  FANFARE_TONES,
+  PORTAL_MS,
+} from "./dancerTrip";
 
 describe("dancerMode", () => {
   it("first it jumps out of the portal", () => {
@@ -36,8 +43,7 @@ describe("fanfare", () => {
     }
   });
   it("is over before the crab leaves the portal, so it never trails it to its spot", () => {
-    const FLIGHT_MS = 1000; // kurs.css .kurs-fanfare i animation
-    for (const s of burst) expect(s.delay + FLIGHT_MS).toBeLessThanOrEqual(PORTAL_MS);
+    for (const s of burst) expect(s.delay + FANFARE_FLIGHT_MS).toBeLessThanOrEqual(PORTAL_MS);
   });
   it("uses every colour and is the same burst every time", () => {
     expect(new Set(burst.map((s) => s.tone)).size).toBe(FANFARE_TONES);
