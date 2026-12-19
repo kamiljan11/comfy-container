@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { danceSpot, dancerMode, PORTAL_MS, type DancerMode } from "../../lib/dancerTrip";
+import { danceSpot, dancerMode, fanfare, PORTAL_MS, type DancerMode } from "../../lib/dancerTrip";
 import { CRAB_OUTFIT, crabEyes, crabPixels, type Pixel } from "../../lib/pixelCrab";
 
 /** A terminal cell is about twice as tall as wide, so is each quadrant of a block character. */
@@ -9,6 +9,8 @@ const CELL_H = 2;
 const HAT_ROWS = -Math.min(0, ...Object.values(CRAB_OUTFIT).flatMap((px) => px.map((p) => p.y)));
 
 const CRAB = crabPixels();
+/** The two party poppers it fires as it pops out of the portal (kurs.css .kurs-fanfare). */
+const FANFARE = fanfare(24);
 const CRAB_EYES = crabEyes();
 const CRAB_PARTS = {
   claws: CRAB.pixels.filter((p) => p.y < 4 && (p.x <= 1 || p.x >= CRAB.width - 2)),
@@ -40,7 +42,8 @@ function Pixels({ of, className }: { of: readonly Pixel[]; className?: string })
  * jumps out of the lens like out of a portal (`origin`, on screen) and dances in one spot of the hero
  * from then on (Kamil 2026-12-19: one dancer, in one place; four following the reader were chaos).
  * It lives inside the hero, so the page scrolls it with no script at all. Decorative: hidden from
- * screen readers. Reduced motion: it stands in its outfit.
+ * screen readers. As it pops out it fires a party popper from each claw (`fanfare`; Kamil
+ * 2026-12-19), over before it reaches its spot. Reduced motion: it stands in its outfit, no confetti.
  */
 export function ClaudeDancer({ origin }: { origin: { x: number; y: number } | null }) {
   const [hero, setHero] = useState<HTMLElement | null>(null);
@@ -82,6 +85,25 @@ export function ClaudeDancer({ origin }: { origin: { x: number; y: number } | nu
       data-mode={mode}
       style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }}
     >
+      {mode === "portal" && (
+        <div className="kurs-fanfare">
+          {FANFARE.map((s, i) => (
+            <i
+              key={i}
+              data-tone={s.tone}
+              style={
+                {
+                  "--side": s.side,
+                  "--x": `${s.x}px`,
+                  "--y": `${s.y}px`,
+                  "--turn": `${s.turn}deg`,
+                  "--delay": `${s.delay}ms`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      )}
       <div className="kurs-claude">
         <svg
           viewBox={`0 ${-HAT_ROWS * CELL_H} ${CRAB.width} ${(CRAB.height + HAT_ROWS) * CELL_H}`}

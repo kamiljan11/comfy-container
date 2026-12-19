@@ -532,7 +532,13 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   await expect(dancer).toHaveText("");
   // out of the portal, then the portal closes: the lens does not open again
   await expect(dancer).toHaveAttribute("data-mode", "portal");
+  // it pops out firing a party popper from each claw: confetti flies up and out of both claws
+  const pieces = dancer.locator(".kurs-fanfare i");
+  await expect(pieces).toHaveCount(24);
+  await expect(pieces.first()).toHaveCSS("animation-name", "kurs-fanfare");
   await expect(dancer).toHaveAttribute("data-mode", "home", { timeout: 4000 });
+  // the confetti is gone once it is home: it does not follow it to its spot
+  await expect(pieces).toHaveCount(0);
   await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray", "");
   // the real title, not its copy under the closing lens
   const h1 = await page.locator("h1.kurs-h1:not(.kurs-xr-bp *)").boundingBox();

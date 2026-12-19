@@ -2808,13 +2808,61 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     transform: rotate(6deg);
   }
 }
+/* its fanfare: a party popper fires from each claw as it pops out of the portal (fanfare() in
+   lib/dancerTrip.ts gives each piece its end point, spin and delay). Pieces fly up and out, then
+   drop a little and fade; all over within the portal jump (PORTAL_MS), on transform and opacity only. */
+.kurs-fanfare i {
+  position: absolute;
+  left: calc(var(--side) * 30px);
+  top: -34px;
+  width: 6px;
+  height: 9px;
+  margin: -4px 0 0 -3px;
+  background: var(--k-claude);
+  opacity: 0;
+  animation: kurs-fanfare 1s cubic-bezier(0.15, 0.75, 0.3, 1) var(--delay) both;
+}
+.kurs-fanfare i[data-tone="1"] {
+  background: var(--k-happy);
+}
+.kurs-fanfare i[data-tone="2"] {
+  background: var(--k-bug-green);
+}
+.kurs-fanfare i[data-tone="3"] {
+  background: var(--k-bug-violet);
+  width: 9px;
+  height: 4px;
+}
+@media (max-width: 640px) {
+  .kurs-fanfare i {
+    left: calc(var(--side) * 23px);
+    top: -26px;
+  }
+}
+@keyframes kurs-fanfare {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.9), var(--y)) rotate(calc(var(--turn) * 0.7)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 28px)) rotate(var(--turn)) scale(0.9);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  /* it stands in its outfit; the portal ring does not spin */
+  /* it stands in its outfit, no confetti; the portal ring does not spin */
   .kurs-dancer-crab,
   .kurs-dancer-crab *,
   .kurs-hero[data-portal] .kurs-xray-ring {
     animation: none !important;
     transition: none !important;
+  }
+  .kurs-fanfare {
+    display: none;
   }
 }
 @media print {
