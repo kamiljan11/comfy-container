@@ -98,10 +98,13 @@ describe("/kurs program data", () => {
 
   it("never puts a price or a start date on the page", () => {
     const text = JSON.stringify({ hero, faq });
-    expect(text).not.toMatch(/\d+\s?(zł|PLN|€|\$)/);
+    // currency on either side of the number, the same list in both directions
+    const symbols = "zł|PLN|€|\\$";
+    const names = `${symbols}|dolar|USD|euro`;
+    expect(text).not.toMatch(new RegExp(`\\d+\\s?(${symbols})|(${symbols})\\s?\\d`, "i"));
     // the one amount allowed is Anthropic's own Pro plan, in the answer about the paid plan,
     // and that answer says it is paid apart from the course
-    const money = /\d+\s?(zł|PLN|€|\$|dolar|USD|euro)|(PLN|€|\$|USD)\s?\d/i;
+    const money = new RegExp(`\\d+\\s?(${names})|(${names})\\s?\\d`, "i");
     // every string the page data exports, not only the hero and the FAQ
     const strings: string[] = [];
     const walk = (v: unknown): void => {
