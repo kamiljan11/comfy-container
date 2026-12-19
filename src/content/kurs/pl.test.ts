@@ -7,14 +7,37 @@ import {
   later,
   lessonAnatomy,
   levels,
+  myths,
   programTotals,
   signup,
   topicsLabel,
 } from "./pl";
 
 describe("/kurs program data", () => {
-  it("matches the course plan: 18 lessons, 60 topics", () => {
-    expect(programTotals()).toEqual({ lessons: 18, films: 60 });
+  it("matches the course plan: 18 lessons, 61 topics", () => {
+    expect(programTotals()).toEqual({ lessons: 18, films: 61 });
+  });
+
+  // 2026-12-19: price and plan choice are what people ask most (materialy/pytania-ludzi), so
+  // lesson 2 has its own film on it and the FAQ answers it before anything else
+  it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
+    expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
+    const qs = faq.map((f) => f.q);
+    expect(qs.slice(0, 2)).toEqual(["Ile to będzie kosztować?", "Czy potrzebuję płatnego Claude?"]);
+    expect(qs).toContain("Czy wszystko jest po polsku?");
+    expect(qs).toContain("Używam ChatGPT. Czy ten kurs jest dla mnie?");
+  });
+
+  // plan of editions v2: Claude Code for people who do not program moved into edition 2
+  it("lists the later editions the way the edition plan does", () => {
+    expect(later.map((e) => e.lessons)).toEqual([9, 9]);
+    expect(later.every((e) => e.topics.length === e.lessons)).toBe(true);
+    expect(later[0]?.topics).toContain("Claude Code bez programowania");
+  });
+
+  // the program has no "paid plan" marker per lesson, so the page must not say it has one
+  it("does not promise a paid-plan marker the program does not have", () => {
+    expect(JSON.stringify(myths)).not.toMatch(/oznaczone w programie/);
   });
 
   it("numbers lessons 1..18 in order across the levels", () => {

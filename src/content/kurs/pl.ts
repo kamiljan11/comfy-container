@@ -1,7 +1,9 @@
 // Content of the /kurs landing (paid Claude course, waitlist). Data, not code: copy changes go here.
 // Sources: course plan ~/Dane/kurs-claude/films.json (lessons -> short films), "STRUKTURA EDYCJI 1 v2"
-// (outcomes, myths, levels), "PLAN EDYCJI v1" (editions 2-3), free YouTube course transcript
-// (community, subscription, author facts). The edition plan is still a proposal: the page says so.
+// (outcomes, myths, levels), "PLAN EDYCJI v2 - wg pytań ludzi" (editions 2-3), free YouTube course
+// transcript (community, subscription, author facts). The edition plan is still a proposal: the page
+// says so. FAQ order and the hero lead follow what people ask most in Polish
+// (Obsidian: Kurs Claude - edycja 1/materialy/pytania-ludzi, ranking of 2026-12-19).
 
 export type Lesson = {
   n: number;
@@ -40,7 +42,7 @@ export const hero = {
   edition: "Edycja 1 · wersja 1.0",
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
-  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować.",
+  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować ani kupować planu na start.",
   facts: ["18 lekcji", "nagrania krok po kroku", "zadanie po każdej lekcji"],
   status:
     "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
@@ -87,6 +89,7 @@ export const levels: Level[] = [
         outcome: "założyć konto, ustawić prywatność i wpisać opis siebie",
         films: [
           "Konto i aplikacje",
+          "Ile to kosztuje i który plan",
           "Prywatność: co ustawić i czego nie wklejać",
           "Opis „kim jestem”",
         ],
@@ -268,20 +271,34 @@ export const later: LaterEdition[] = [
   {
     name: "Edycja 2: szerzej, dalej bez programowania",
     short: "szerzej",
-    lessons: 7,
+    lessons: 9,
     topics: [
-      "rozmowa głosem i telefon",
+      "rozmowa głosem i dyktowanie po polsku",
+      "nauka z Claude'em",
       "grafika i Canva",
       "spotkania",
       "Claude wbudowany w Excela, Worda i PowerPointa",
+      "Claude dla zespołu",
       "przeglądarka",
+      "Claude Code bez programowania",
+      "pierwsza własna strona",
     ],
   },
   {
     name: "Edycja 3: ścieżka zaawansowana",
     short: "zaawansowane",
     lessons: 9,
-    topics: ["MCP", "Claude Code", "agenci", "API i klucze", "GitHub i Docker", "lokalne modele"],
+    topics: [
+      "MCP",
+      "Claude Code dla zaawansowanych",
+      "agenci",
+      "hooki i uprawnienia",
+      "API i klucze",
+      "GitHub, Docker i hosting",
+      "lokalne modele",
+      "automatyzacje",
+      "studia przypadków",
+    ],
   },
 ];
 
@@ -316,12 +333,12 @@ export const myths = {
     {
       myth: "trzeba umieć programować",
       truth:
-        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Programowanie z Claude Code jest dopiero w edycji trzeciej.",
+        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Budowanie własnych programów z Claude Code jest w kolejnych edycjach, najpierw w wersji dla osób, które nie programują.",
     },
     {
       myth: "najpierw trzeba kupić plan",
       truth:
-        "Pierwszą część zrobisz prawie w całości na darmowym planie. Lekcje, które w całości wymagają płatnego planu, są oznaczone w programie.",
+        "Pierwszą część zrobisz prawie w całości na darmowym planie. Przy każdej lekcji mówię, czy potrzebujesz płatnego.",
     },
     {
       myth: "Claude uczy się z moich rozmów",
@@ -418,24 +435,28 @@ export const freeStart = {
 
 export const faq = [
   {
-    q: "Kiedy kurs ruszy?",
-    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
-  },
-  {
     q: "Ile to będzie kosztować?",
     a: "Cenę podam przy starcie. Plan jest taki, że to jedna subskrypcja: ten kurs, społeczność i kursy innych praktyków.",
   },
   {
     q: "Czy potrzebuję płatnego Claude?",
-    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku.",
+    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus podatek, płacisz firmie Anthropic. W lekcji drugiej pokazuję wszystkie plany i mówię, kiedy warto dopłacić.",
+  },
+  {
+    q: "Czy wszystko jest po polsku?",
+    a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
+  },
+  {
+    q: "Używam ChatGPT. Czy ten kurs jest dla mnie?",
+    a: "Tak. Claude i ChatGPT robią podobne rzeczy i żaden nie wygrywa we wszystkim. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
   },
   {
     q: "Czy darmowy film nie wystarczy?",
     a: "Na początek wystarczy. Kurs jest dla tych, którzy chcą przejść każdą rzecz krok po kroku, na swoich przykładach, z zadaniami i powtórkami.",
   },
   {
-    q: "Czy wszystko jest po polsku?",
-    a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
+    q: "Kiedy kurs ruszy?",
+    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
   },
   {
     q: "Co się stanie z moim adresem e-mail?",
