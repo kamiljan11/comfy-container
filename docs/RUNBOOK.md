@@ -43,7 +43,7 @@
   ma `.env`, wiec normalnie konczy sie to stanem bledu; do sprawdzania stanu bledu uzywaj przechwycenia jak w tescie.
 - Nowy spec: `import { test, expect } from "./fixtures"`, nie z `@playwright/test` (pilnuje `e2e/fixtures.spec.ts`).
   Fixture przepuszcza fonty Google przez fetch z limitem 5 s, a po nim oddaje pusta odpowiedz: arkusz fontow
-  blokuje `load`, a w CI raz wisial 28,8 s i test padal na limicie 30 s bez zadnej asercji (PR #153).
+  blokuje `load`, a w CI raz wisial 28,8 s i test padal na limicie 30 s bez zadnej asercji (CI PR #153, run 50532621894).
   W logu CI `[e2e fonts] ... gave no answer` = Google nie odpowiedzial, test szedl na fontach zastepczych.
 - Porazka: `test-results/<test>/error-context.md` (snapshot strony) + `npx playwright show-trace test-results/<test>/trace.zip`.
 - W CI: przy porazce artefakt `playwright-test-results` (Summary runu, 7 dni) = ten sam `test-results/`;

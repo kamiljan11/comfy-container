@@ -1,7 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { APIResponse, Route } from "@playwright/test";
-import { test, expect, boundedFontFetch, FONT_HOSTS, FONT_FETCH_TIMEOUT_MS } from "./fixtures";
+import type { APIResponse, Browser, Route } from "@playwright/test";
+import {
+  test,
+  expect,
+  boundedFontFetch,
+  newBoundedContext,
+  FONT_HOSTS,
+  FONT_FETCH_TIMEOUT_MS,
+} from "./fixtures";
 
 type Fulfilled = Parameters<Route["fulfill"]>[0];
 
@@ -99,4 +106,20 @@ test("no spec opens its own context past the font bound", () => {
     .filter((f) => f.endsWith(".spec.ts"))
     .filter((f) => /\bbrowser\.newContext\(/.test(readFileSync(join(dir, f), "utf8")));
   expect(offenders).toEqual([]);
+});
+
+test("a context opened by a spec gets the same font bound", async () => {
+  const routes: unknown[][] = [];
+  const opened: unknown[] = [];
+  const context = { route: async (...args: unknown[]) => void routes.push(args) };
+  const browser = {
+    newContext: async (options: unknown) => {
+      opened.push(options);
+      return context;
+    },
+  } as unknown as Browser;
+  const got = await newBoundedContext(browser, { reducedMotion: "reduce" });
+  expect(got).toBe(context);
+  expect(opened).toEqual([{ reducedMotion: "reduce" }]);
+  expect(routes).toEqual([[FONT_HOSTS, boundedFontFetch]]);
 });
