@@ -1,6 +1,6 @@
 // Share previews (LinkedIn, Facebook, X) read og:* from the server HTML. Before
 // this test every page except blog posts sent the homepage's og:title.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 // English pages keep the root en_US; everything else is Polish on the server
 const EN = new Set(["/case-studies", "/claude", "/cv"]);

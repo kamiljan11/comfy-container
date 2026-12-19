@@ -1,6 +1,6 @@
 // The figures added for sections that had only text: the three ideas, guarding the guards, and installing.
 // Each draws its parts, the two diagrams explain a part on a tap, and on a phone they fold into one column.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("the three ideas and the guards draw their parts and explain one on a click", async ({
   page,

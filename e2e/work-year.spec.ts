@@ -1,7 +1,8 @@
 // "Wybrane projekty": the year speaks the page's language, never wraps, and
 // the hover arrow never lands on it (Kamil's screenshot showed the arrow over
 // "2021–now"). Waits on the arrow's own end state, not on a timer.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 async function firstRow(page: Page, lang: "pl" | "en") {
   await page.setViewportSize({ width: 1280, height: 900 });

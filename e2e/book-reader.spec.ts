@@ -1,7 +1,7 @@
 // /ksiazki: both books readable as a flipbook (ADR 0005). Checks it turns
 // pages by button and keyboard, switches books, only downloads the pages
 // near the one being read, and logs no errors.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("the reader turns pages, switches books and loads only nearby pages", async ({ page }) => {
   const errors: string[] = [];

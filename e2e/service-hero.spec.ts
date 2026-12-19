@@ -3,7 +3,8 @@
 // fact splitting "przenoszenie" in two without a hyphen: overflow was the wrong
 // thing to measure. This checks what a reader sees, that every word of the
 // heading fits on one line, plus that the drawing is big enough to read.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 const PAGES = [
   "/uslugi/systemy-dla-firm",

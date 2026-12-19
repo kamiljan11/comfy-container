@@ -1,6 +1,7 @@
 // /claude figures explain their parts in plain words: pointing at a part, tapping it, or picking its button
 // shows the explanation under the figure; Esc hides it. Checked with a mouse, a keyboard and a touch screen.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 const panelOf = (page: Page, i = 0) => page.locator(".ax-wrap").nth(i).locator(".ax-panel");
 

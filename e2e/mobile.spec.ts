@@ -1,7 +1,8 @@
 // Phone-sized checks for the mobile pass (PR #42). Runs in the "mobile" project
 // (Pixel 7 emulation, 412 px wide, touch); the desktop project skips this file.
 // Each test pins a problem the mobile audit measured, so it cannot come back unnoticed.
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 const ROUTES = [
   "/?lang=pl",

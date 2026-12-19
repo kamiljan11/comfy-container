@@ -1,6 +1,6 @@
 // One footer on every route (Kamil: most subpages had none). It is rendered by
 // __root, so a page cannot forget it and none can have two.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 const PAGES = [
   "/",

@@ -1,6 +1,6 @@
 // Added with the letsautomate comparison: area pages list concrete uses, every
 // page has a mid-page way to the form and answers "is it secure".
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("an area page lists its uses and a mid-page link to the form", async ({ page }) => {
   await page.goto("/obszary/obsluga-klienta?lang=pl");

@@ -7,6 +7,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ### Changed
 
+- e2e: every spec takes `test` from `e2e/fixtures.ts`, which fetches Google Fonts with a 5 s limit and answers empty after it. The font stylesheet blocks the page's `load`; on CI it once hung 28.8 s, so `/kurs` "path marker" failed on the 30 s test limit with no failing assertion (PR #153). `e2e/fixtures.spec.ts` tests the handler and fails if a spec imports `test` from `@playwright/test`.
 - `/kurs` bug-hunt prize: the crab pops out of the lens firing a party popper from each claw (Kamil 2026-12-19): 24 pieces of confetti in the page colours fly up and out and fade before it reaches its dancing spot. Same burst every time (no randomness); reduced motion shows none.
 - `/kurs` signup: the confirmation email asks one question to answer by reply: "Z czym najbardziej chcesz, żeby Claude ci pomógł?". The reply goes straight to Kamil, so the page and the course learn the readers' own words.
 - `/kurs` tells its story in a new order: problem, who teaches, the free film (with a second signup button right after it), how a lesson works, the program, a new table "Zwykły czat a Claude ustawiony pod ciebie" (four rows, each naming the lesson that teaches it; on a phone each row is a card), the objections (now titled "Zanim się zapiszesz"), the subscription, the FAQ ("Pytania, które wracają najczęściej") and the signup. Sections are numbered 01 to 10. The search description now counts the recordings from the program instead of saying "nagrania krok po kroku".

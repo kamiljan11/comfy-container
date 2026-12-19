@@ -2,7 +2,7 @@
 // a card per part with a link to every section. These checks pin that it lists every section, that its
 // links land on the heading they name, and that the anchors stay the same when the language changes
 // (a shared /claude#review link must open the same section in either language).
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("the page map links every section and jumps to one", async ({ page }) => {
   await page.goto("/claude?lang=pl");

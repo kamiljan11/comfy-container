@@ -1,6 +1,6 @@
 // E2E smoke — minimalny test dymny: strona wstaje, renderuje sie, konsola czysta.
 // Wymaga playwright.config.ts z ustawionym baseURL (dev server albo preview).
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("strona glowna wstaje i renderuje bez bledow konsoli", async ({ page }) => {
   const errors: string[] = [];

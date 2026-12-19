@@ -1,5 +1,5 @@
 // GDPR notice: every form links the policy, the footer links it, the page exists.
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures";
 
 test("the policy page names the controller", async ({ page }) => {
   const res = await page.goto("/polityka-prywatnosci?lang=pl");
