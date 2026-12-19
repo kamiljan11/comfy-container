@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dancerMode, danceSpot, PORTAL_MS } from "./dancerTrip";
+import {
+  dancerMode,
+  danceSpot,
+  fanfare,
+  FANFARE_FLIGHT_MS,
+  FANFARE_TONES,
+  PORTAL_MS,
+} from "./dancerTrip";
 
 describe("dancerMode", () => {
   it("first it jumps out of the portal", () => {
@@ -19,5 +26,30 @@ describe("danceSpot", () => {
   });
   it("never above the hero's top, even in a tiny hero", () => {
     expect(danceSpot({ width: 300, height: 10 }, true).y).toBe(0);
+  });
+});
+
+describe("fanfare", () => {
+  const burst = fanfare(24);
+  it("fires the same number of pieces from each claw", () => {
+    expect(burst).toHaveLength(24);
+    expect(burst.filter((s) => s.side === -1)).toHaveLength(12);
+    expect(burst.filter((s) => s.side === 1)).toHaveLength(12);
+  });
+  it("shoots up and outwards from the claw that fires it", () => {
+    for (const s of burst) {
+      expect(s.y).toBeLessThan(0);
+      expect(Math.sign(s.x)).toBe(s.side);
+    }
+  });
+  it("is over before the crab leaves the portal, so it never trails it to its spot", () => {
+    for (const s of burst) expect(s.delay + FANFARE_FLIGHT_MS).toBeLessThanOrEqual(PORTAL_MS);
+  });
+  it("uses every colour and is the same burst every time", () => {
+    expect(new Set(burst.map((s) => s.tone)).size).toBe(FANFARE_TONES);
+    expect(fanfare(24)).toEqual(burst);
+  });
+  it("fires nothing for no pieces", () => {
+    expect(fanfare(0)).toEqual([]);
   });
 });
