@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import * as content from "./pl";
 import {
   CTA,
   faq,
@@ -101,7 +102,15 @@ describe("/kurs program data", () => {
     // the one amount allowed is Anthropic's own Pro plan, in the answer about the paid plan,
     // and that answer says it is paid apart from the course
     const money = /\d+\s?(zł|PLN|€|\$|dolar|USD|euro)/i;
-    const withMoney = [hero.lead, hero.status, ...faq.map((f) => f.a)].filter((s) => money.test(s));
+    // every string the page data exports, not only the hero and the FAQ
+    const strings: string[] = [];
+    const walk = (v: unknown): void => {
+      if (typeof v === "string") strings.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(Object.values(content));
+    const withMoney = strings.filter((s) => money.test(s));
     expect(withMoney).toEqual([faq.find((f) => f.q === "Czy potrzebuję płatnego Claude?")?.a]);
     expect(withMoney[0]).toMatch(/osobno od kursu/);
     // the free part is named by lesson numbers, the same in the FAQ and in the myths
