@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { groupStops, routeThread, SECTION_BAND, type Stop, type ThreadLayout } from "./threadRoute";
+import {
+  groupStops,
+  onPage,
+  routeThread,
+  SECTION_BAND,
+  type Stop,
+  type ThreadLayout,
+} from "./threadRoute";
 
 const card = (left: number, top: number, section: number, kind: Stop["kind"] = "cross"): Stop => ({
   kind,
@@ -194,5 +201,17 @@ describe("routeThread", () => {
       { x: 10, y: 0 },
       { x: 10, y: 2000 },
     ]);
+  });
+});
+
+describe("onPage", () => {
+  it("keeps an element whose middle is on the page", () => {
+    expect(onPage({ left: 18, width: 300 }, 375)).toBe(true);
+  });
+  it("leaves out a card waiting to the right in a swiped row", () => {
+    expect(onPage({ left: 345, width: 300 }, 375)).toBe(false);
+  });
+  it("leaves out an element off the left edge", () => {
+    expect(onPage({ left: -320, width: 300 }, 375)).toBe(false);
   });
 });

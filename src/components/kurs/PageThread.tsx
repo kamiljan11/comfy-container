@@ -4,7 +4,13 @@ import { sectionAt } from "../../lib/threadBot";
 import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
-import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
+import {
+  onPage,
+  routeThread,
+  type Stop,
+  type StopKind,
+  type ThreadSource,
+} from "../../lib/threadRoute";
 import { pageOffset } from "../../lib/pageOffset";
 
 /** Where the reading line sits: 80 % down the viewport. */
@@ -78,7 +84,8 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     right = Math.min(width - 8, box.left + box.width - parseFloat(cs.paddingRight) + LANE_GAP);
   }
   const els = [...host.querySelectorAll<HTMLElement>("[data-thread]")].filter(
-    (el) => el.offsetParent !== null, // displayed
+    // displayed, and on the page across (not a card waiting off screen in a swiped row)
+    (el) => el.offsetParent !== null && onPage(boxWithin(el, host), width),
   );
   const stops: Stop[] = els.map((el) => {
     const kind = el.dataset.thread as StopKind;

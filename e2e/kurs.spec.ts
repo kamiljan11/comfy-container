@@ -938,6 +938,32 @@ test.describe("phone", () => {
     const view = page.viewportSize()!;
     expect(view.height - (bot!.y + bot!.height)).toBeLessThan(40);
   });
+
+  test("rows of cards are swiped, lesson rows are one tight line: the page is shorter", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    // Kamil #55: on a phone the page measured 19.4 screens; rows of cards now swipe sideways
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".kurs-cards3, .kurs-steps, .kurs-myths")].map(
+        (el) => ({
+          swipes: el.scrollWidth > el.clientWidth + 20,
+          oneHigh: el.offsetHeight < (el.firstElementChild as HTMLElement).offsetHeight + 60,
+          tab: el.tabIndex,
+        }),
+      ),
+    );
+    expect(rows.length).toBe(4);
+    for (const r of rows) expect(r).toEqual({ swipes: true, oneHigh: true, tab: 0 });
+    const lesson = await page.locator(".kurs-lesson").first().boundingBox();
+    expect(lesson!.height).toBeLessThan(80);
+    const pageOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(pageOverflow).toBeLessThanOrEqual(0);
+  });
 });
 
 // RWD across widths, the narrowest phone included (tester 2026-12-19: check at 320 px)

@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- `/kurs` on a phone in portrait is shorter: 19.4 screens at 375×667 measured on production, 14.8 now (16.4 at 320 px, nothing scrolls sideways). The four rows of cards (the problem, how a lesson works, the myths, the subscription) are swiped sideways with the next card peeking in, and reachable by Tab; the program's lesson rows are one tight line each (the topic count stays inside the opened row). The thread runs only through the card in view (`onPage` in `lib/threadRoute`).
 ### Changed
 
 - `/kurs` bug-hunt prize: one dancing Claude crab instead of four, in a top hat, sunglasses and a bow tie, dancing a smooth routine (bounce and side steps, raise the roof, a body roll, a hop and spin, a slide) on transform only. It stays in one spot of the hero instead of following the reader down the page (Kamil 2026-12-19: four were chaos and stuttered; the per-400 ms reposition is gone).
