@@ -121,6 +121,25 @@ html:has(.kurs-page) .sf {
   margin: 18px 0 20px;
   text-wrap: balance;
 }
+/* "01 · Problem" over a section heading (point 13) */
+.kurs-page .kurs-eyebrow {
+  /* .kurs-page p sets body text size and spacing: a label is smaller and sits tight on its heading */
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--k-ink-2);
+}
+.kurs-eyebrow-n {
+  color: var(--k-accent-ink);
+  margin-right: 6px;
+}
+.kurs-eyebrow-n::after {
+  content: " ·";
+  color: var(--k-ink-2);
+}
 .kurs-h2 {
   font-family: var(--font-head);
   font-weight: 700;

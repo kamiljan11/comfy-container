@@ -1107,3 +1107,17 @@ test.describe("phone, the robot's comment", () => {
     expect(box.lines).toBe(1);
   });
 });
+
+test("each section carries its number over the heading, 01 to 09 down the page", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const labels = page.locator(".kurs-section .kurs-eyebrow-n");
+  await expect(labels).toHaveText(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+  // the label sits right above its section's heading
+  const next = await page
+    .locator(".kurs-eyebrow")
+    .evaluateAll((els) => els.map((e) => e.nextElementSibling?.tagName));
+  expect(next.every((t) => t === "H2")).toBe(true);
+});

@@ -550,3 +550,26 @@ export const intro = {
   tokensUnit: "tokenów",
   locale: "pl-PL",
 };
+
+/**
+ * Short labels over the section headings, in page order (point 13, after automation.cetuspro.com):
+ * the page numbers them 01, 02… so a reader sees where they are. Order here = order on the page.
+ */
+export const sectionLabels = {
+  problem: "Problem",
+  program: "Program",
+  anatomy: "Jedna lekcja",
+  author: "Kto prowadzi",
+  free: "Za darmo",
+  myths: "Mity",
+  subscription: "Subskrypcja",
+  faq: "Zanim się zapiszesz",
+  signup: "Zapis",
+} as const;
+
+export type SectionKey = keyof typeof sectionLabels;
+
+/** "01" for the first section, "09" for the ninth. */
+export function sectionNumber(key: SectionKey): string {
+  return String(Object.keys(sectionLabels).indexOf(key) + 1).padStart(2, "0");
+}
