@@ -6,6 +6,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 ## [Unreleased]
 
 - `/kurs`: the hero terminal no longer folds into the robot and back in a loop when the reader stops near the edge. The fold is measured on the terminal's layout box (its own fold transform moved the measured edge back across the line), and once out the robot stays out until the terminal is well back on screen (`BOT_IN_AT`).
+- `/kurs`: the hero names the edition and version it describes ("Edycja 1 · wersja 1.0"). Edition 2 no longer lists "Excel, Word i PowerPoint" as a later topic, because edition 1 (lesson 6) already teaches making those files; it now says what edition 2 adds: Claude built into Excel, Word and PowerPoint.
 
 - Leads are now kept, not only emailed: every lead from the chat and the consultation form is also saved as a Resend contact (`lead_zrodlo` = czat/formularz, `lead_strona`, `lead_imie`, `lead_data`), so the waitlist and the leads are one list to filter and export (ADR 0012). A new lead contact is created unsubscribed, because writing to Kamil is not consent to a newsletter; an existing contact keeps its subscription, and the name goes to `lead_imie`, never `first_name`. The email to Kamil still decides the visitor's result; a failed list write is logged. One module now owns Resend contact writes (`src/server/resendContacts.server.ts`), shared with the course waitlist. Privacy policy (PL/EN) updated.
 
