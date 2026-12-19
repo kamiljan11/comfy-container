@@ -5,6 +5,7 @@ import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/t
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import { routeThread, type Stop, type StopKind, type ThreadSource } from "../../lib/threadRoute";
+import { pageOffset } from "../../lib/pageOffset";
 
 /** Where the reading line sits: 80 % down the viewport. */
 const ANCHOR = 0.8;
@@ -24,19 +25,6 @@ interface Geometry {
   /** each section's top and the id of its heading (what the robot types about) */
   sectionTops: number[];
   sectionIds: (string | null)[];
-}
-
-/** `el`'s top-left on the page, summed over offset parents (transform-safe, like boxWithin). */
-function pageOffset(el: HTMLElement) {
-  let left = 0;
-  let top = 0;
-  let node: HTMLElement | null = el;
-  while (node) {
-    left += node.offsetLeft;
-    top += node.offsetTop;
-    node = node.offsetParent as HTMLElement | null;
-  }
-  return { left, top };
 }
 
 /**
