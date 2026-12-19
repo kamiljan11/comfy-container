@@ -39,7 +39,9 @@ export function pageMeta({ title, description, url, locale, image }: PageMetaInp
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: `Screenshot: ${title}` },
       { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: `Screenshot: ${title}` },
     );
   }
   return tags;

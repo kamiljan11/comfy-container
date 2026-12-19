@@ -42,6 +42,15 @@ describe("pageMeta", () => {
     });
     expect(find(own, "og:image:width")).toEqual({ property: "og:image:width", content: "1200" });
     expect(find(own, "og:image:height")).toEqual({ property: "og:image:height", content: "630" });
+    // the picture is a screenshot full of text: say what it shows
+    expect(find(own, "og:image:alt")).toEqual({
+      property: "og:image:alt",
+      content: "Screenshot: T",
+    });
+    expect(find(own, "twitter:image:alt")).toEqual({
+      name: "twitter:image:alt",
+      content: "Screenshot: T",
+    });
     const none = pageMeta({ title: "T", description: "D", url: "u" });
     expect(find(none, "og:image")).toBeUndefined();
     expect(find(none, "twitter:image")).toBeUndefined();

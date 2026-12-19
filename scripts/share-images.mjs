@@ -8,7 +8,7 @@
 import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
-export const SHARE_PAGES = [
+const SHARE_PAGES = [
   { file: "home.png", path: "/?lang=en" },
   { file: "kurs.png", path: "/kurs?lang=pl" },
   { file: "claude.png", path: "/claude?lang=en" },
