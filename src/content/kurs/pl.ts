@@ -45,7 +45,7 @@ export const hero = {
   lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować ani kupować planu na start.",
   facts: ["18 lekcji", "61 krótkich nagrań", "zadanie po każdej lekcji"],
   status:
-    "Kurs jest w przygotowaniu. Ceny i daty startu jeszcze nie ma: osoby z listy dowiedzą się pierwsze.",
+    "Kurs jest w przygotowaniu. Nie podaję ceny ani daty, dopóki ich nie znam. Osoby z listy dowiedzą się pierwsze.",
   secondary: "Zobacz program",
 };
 
@@ -59,13 +59,13 @@ export const problem = {
     },
     {
       icon: "question",
-      title: "Darmowy, Pro czy Max?",
-      text: "O cenę i plany ludzie pytają o Claude najczęściej. Przy każdej lekcji mówię, czy wystarczy darmowy plan, a w lekcji drugiej pokazuję, kiedy dopłata ma sens.",
+      title: "Darmowy plan czy płatny?",
+      text: "O cenę i plany ludzie pytają najczęściej. Przy każdej lekcji mówię, czy wystarczy darmowy plan, a w lekcji drugiej pokazuję, kiedy płatny plan ma sens.",
     },
     {
       icon: "gauge",
       title: "Limit kończy się w połowie pracy",
-      text: "Długie rozmowy, zły model i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej.",
+      text: "Długie rozmowy, za mocny model do prostej sprawy i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej.",
     },
   ],
 };
@@ -135,7 +135,7 @@ export const levels: Level[] = [
       {
         n: 7,
         title: "Małe narzędzia i artefakty",
-        outcome: "zbudować i udostępnić proste narzędzie",
+        outcome: "zbudować proste narzędzie (udostępnianie linkiem wymaga płatnego planu)",
         films: [
           "Twoje pierwsze narzędzie",
           "Quiz i udostępnianie",
@@ -200,7 +200,8 @@ export const levels: Level[] = [
   {
     step: 2,
     name: "Claude pracuje sam",
-    summary: "Zlecenia, zadania o stałej porze, skille, dostęp do folderów i notatek.",
+    summary:
+      "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
     lessons: [
       {
         n: 13,
@@ -318,7 +319,7 @@ export const lessonAnatomy = {
     },
     {
       title: "Twoja kolej",
-      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie, potem szkielet, a pod koniec kursu piszesz sam.",
+      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie z pustymi miejscami, potem piszesz własne.",
     },
     {
       title: "Trzy pytania kontrolne",
@@ -333,12 +334,12 @@ export const myths = {
     {
       myth: "trzeba umieć programować",
       truth:
-        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Budowanie własnych programów z Claude Code jest w kolejnych edycjach, najpierw w wersji dla osób, które nie programują.",
+        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Do budowania własnych programów służy Claude Code, osobne narzędzie, w którym Claude pisze kod za ciebie. Uczę go w kolejnych edycjach, najpierw w wersji dla osób, które nie programują.",
     },
     {
       myth: "najpierw trzeba kupić plan",
       truth:
-        "Pierwszą część zrobisz prawie w całości na darmowym planie. Przy każdej lekcji mówię, czy potrzebujesz płatnego.",
+        "Poziomy 0 i 1, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Płatny plan jest potrzebny od poziomu 2, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
     },
     {
       myth: "to, co wkleję, gdzieś wycieknie",
@@ -364,7 +365,7 @@ export const author = {
   ],
   voice: {
     title: "Mój głos, sklonowany",
-    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. To przy okazji pokaz tego, co AI potrafi dziś zrobić z głosem i obrazem: posłuchaj i oceń, czy słychać różnicę.",
+    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
   },
 };
 
@@ -407,7 +408,7 @@ export const stairsBar = {
 };
 
 export const subscription = {
-  title: "Co będzie w subskrypcji",
+  title: "Co planuję w subskrypcji",
   items: [
     { title: "Ten kurs", text: "18 lekcji pierwszej edycji, a potem kolejne edycje." },
     {
@@ -416,7 +417,7 @@ export const subscription = {
     },
     {
       title: "Kursy innych praktyków",
-      text: "Prowadzą je ludzie, którzy na co dzień robią to, czego uczą. Praktyka z pracy, nie teoria z uczelni.",
+      text: "Prowadzą je osoby, które na co dzień robią to, czego uczą. To na razie plan: zakres i cenę podam przy starcie.",
     },
   ],
 };
@@ -426,7 +427,7 @@ export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Płatny kurs przechodzi te same tematy wolniej i z zadaniami na twoich sprawach.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Jeśli chcesz to samo wolniej, z zadaniami na swoich sprawach, kurs jest dla ciebie.",
   links: [
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
     { label: "Mój system pracy z Claude", href: "/claude" },
@@ -440,7 +441,7 @@ export const faq = [
   },
   {
     q: "Czy potrzebuję płatnego Claude?",
-    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku. Wtedy wystarcza plan Pro samego Claude: 20 dolarów miesięcznie plus podatek. Płacisz za niego firmie Anthropic, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
+    a: "Na start nie. Lekcje od 1 do 12 zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, czyli raporcie z wielu stron. Potrzebujesz go przy Coworku, czyli zlecaniu Claude'owi dłuższych zadań. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus VAT. Płacisz za niego firmie Anthropic, która robi Claude'a, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
   },
   {
     q: "Pro czy Max?",
@@ -451,16 +452,24 @@ export const faq = [
     a: "To zależy od zadania. W lekcji dziewiątej pokazuję, czym różnią się modele i kiedy mocniejszy model jest wart tego, że szybciej zużywa limit.",
   },
   {
+    q: "Co to jest Claude?",
+    a: "Claude to asystent AI od firmy Anthropic, podobny do ChatGPT. Piszesz do niego po polsku, a on odpowiada, czyta pliki i pomaga w pracy. W lekcji pierwszej pokazuję całą mapę tego, co potrafi.",
+  },
+  {
+    q: "Na jakim urządzeniu działa Claude?",
+    a: "W przeglądarce na stronie claude.ai, w aplikacji na komputer i w aplikacji na telefon. Wszędzie logujesz się na to samo konto. Ćwiczenia w kursie robimy na komputerze.",
+  },
+  {
     q: "Czy wszystko jest po polsku?",
     a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
   },
   {
-    q: "Używam ChatGPT. Czy ten kurs jest dla mnie?",
-    a: "Tak. Claude i ChatGPT robią podobne rzeczy, a który jest lepszy, zależy od zadania. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
+    q: "Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?",
+    a: "Tak. Claude, ChatGPT i Gemini robią podobne rzeczy, a który jest lepszy, zależy od zadania. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
   },
   {
     q: "Czy darmowy film nie wystarczy?",
-    a: "Na początek wystarczy. Kurs jest dla tych, którzy chcą przejść każdą rzecz krok po kroku, na swoich przykładach, z zadaniami i powtórkami.",
+    a: "Na początek wystarczy. Kurs jest dla osób, które chcą przejść każdą rzecz po kolei, na swoich przykładach, z zadaniami i powtórkami. Jeśli już zlecasz Claude zadania o stałej porze i piszesz własne skille, pierwsza edycja niewiele ci doda.",
   },
   {
     q: "Kiedy kurs ruszy?",

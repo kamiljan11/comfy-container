@@ -24,18 +24,21 @@ describe("/kurs program data", () => {
   // lesson 2 has its own film on it and the FAQ answers it before anything else
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
     expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
-    expect(faq).toHaveLength(9);
+    expect(faq).toHaveLength(11);
     // the hero counts the films the program lists
     expect(hero.facts).toContain(`${programTotals().films} krótkich nagrań`);
     // the page-building intro prints the same facts as the hero
     expect(intro.heroLines.find((l) => l.builds === "facts")?.out).toBe(hero.facts.join(" · "));
     // the top worry in the research (price and plans) is one of the problems the page names
-    expect(problem.items.map((i) => i.title)).toContain("Darmowy, Pro czy Max?");
+    expect(problem.items.map((i) => i.title)).toContain("Darmowy plan czy płatny?");
     const qs = faq.map((f) => f.q);
     expect(qs.slice(0, 2)).toEqual(["Ile to będzie kosztować?", "Czy potrzebuję płatnego Claude?"]);
     expect(qs).toContain("Pro czy Max?");
     expect(qs).toContain("Czy wszystko jest po polsku?");
-    expect(qs).toContain("Używam ChatGPT. Czy ten kurs jest dla mnie?");
+    expect(qs).toContain("Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?");
+    // "what is Claude" and "where does it run" are in the top 15 of the ranking
+    expect(qs).toContain("Co to jest Claude?");
+    expect(qs).toContain("Na jakim urządzeniu działa Claude?");
   });
 
   // plan of editions v2: Claude Code for people who do not program moved into edition 2
@@ -101,6 +104,9 @@ describe("/kurs program data", () => {
     const withMoney = [hero.lead, hero.status, ...faq.map((f) => f.a)].filter((s) => money.test(s));
     expect(withMoney).toEqual([faq.find((f) => f.q === "Czy potrzebuję płatnego Claude?")?.a]);
     expect(withMoney[0]).toMatch(/osobno od kursu/);
+    // the free part is named by lesson numbers, the same in the FAQ and in the myths
+    expect(withMoney[0]).toMatch(/Lekcje od 1 do 12/);
+    expect(myths.items[1]?.truth).toMatch(/lekcje od 1 do 12/);
     expect(text).not.toMatch(
       /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\p{L}*\s20\d\d/iu,
     );
