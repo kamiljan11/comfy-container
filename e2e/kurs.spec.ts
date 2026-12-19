@@ -319,9 +319,12 @@ for (const width of [1440, 375]) {
       for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
       // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
       // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+      // a card waiting off screen in a swiped row (a phone, #55) is not on the thread until swiped in
+      const onPage = (r: DOMRect) => r.left + r.width / 2 > 0 && r.left + r.width / 2 < innerWidth;
       return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
         .filter((el) => {
           const r = el.getBoundingClientRect();
+          if (!onPage(r)) return false;
           const x = r.left + r.width / 2 - origin.left;
           const y = r.top + r.height / 2 - origin.top;
           return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
