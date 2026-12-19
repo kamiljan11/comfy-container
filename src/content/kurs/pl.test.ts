@@ -4,6 +4,7 @@ import {
   faq,
   hero,
   intro,
+  later,
   lessonAnatomy,
   levels,
   programTotals,
@@ -56,5 +57,20 @@ describe("/kurs program data", () => {
     expect(text).not.toMatch(
       /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\w*\s20\d\d/i,
     );
+  });
+
+  // Kamil 2026-12-19: the page names the edition and version it describes
+  it("names the edition and version in the hero", () => {
+    expect(hero.edition).toMatch(/^Edycja 1 · wersja \d+\.\d+$/);
+  });
+
+  // Kamil 2026-12-19: edition 1 already teaches making Excel, Word and PowerPoint files (lesson 6);
+  // edition 2 teaches Claude built into those apps, so the page must not promise the files again
+  it("does not list a later-edition topic that edition 1 already teaches", () => {
+    const e1 = levels.flatMap((l) => l.lessons.map((x) => x.title.toLowerCase()));
+    const topics = later.flatMap((e) => e.topics.map((t) => t.toLowerCase()));
+    expect(topics.filter((t) => e1.includes(t))).toEqual([]);
+    expect(topics).not.toContain("excel, word i powerpoint");
+    expect(topics.some((t) => t.includes("wbudowany") && t.includes("excel"))).toBe(true);
   });
 });

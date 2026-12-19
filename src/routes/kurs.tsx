@@ -421,6 +421,9 @@ function KursPage() {
                 <span>{polishOnly.en.text}</span>
               </div>
             )}
+            <p className="kurs-edition kurs-rise" data-part="facts" style={rise(0)}>
+              {hero.edition}
+            </p>
             <h1 className="kurs-h1 kurs-typed" aria-label={`${hero.title} ${hero.titleMarked}`}>
               <Typed text={`${hero.title} `} from={0} />
               <span className="kurs-mark">

@@ -208,7 +208,7 @@ export function HeroXray({
     // kept through the portal, so the lens shows the blueprint until it closes
     if (!el || !bp || (!enabled && !portal)) return;
     const TAGGED =
-      "h1, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term, .kurs-stairs";
+      "h1, .kurs-edition, .kurs-lead, .kurs-facts, .kurs-hero-actions .kurs-btn, .kurs-link, .kurs-status, .kurs-term, .kurs-stairs";
     const build = () => {
       const grid = el.querySelector<HTMLElement>(".kurs-hero-grid");
       if (!grid) return;

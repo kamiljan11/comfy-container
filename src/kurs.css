@@ -285,6 +285,22 @@ html:has(.kurs-page) .sf {
   border: 1px solid var(--k-line);
   text-shadow: 0 0 2px #fff;
 }
+.kurs-edition {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--k-ink);
+  border-radius: 6px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--k-ink);
+  background: var(--k-paper);
+}
+.kurs-lang-note + .kurs-edition {
+  margin-top: 14px;
+}
 .kurs-facts {
   list-style: none;
   padding: 0;
