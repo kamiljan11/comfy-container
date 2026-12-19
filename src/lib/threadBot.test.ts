@@ -4,6 +4,7 @@ import {
   BOT_OUT_AT,
   FLICK_SPEED,
   isFlick,
+  BOT_IN_AT,
   botOut,
   revealDelay,
   sectionAt,
@@ -81,6 +82,25 @@ describe("sectionsToReveal", () => {
 describe("botOut", () => {
   const view = 900;
   const at = view * BOT_OUT_AT;
+  // Kamil 2026-12-19: stopping at the edge folded and unfolded the terminal in a loop
+  it("stays out until the terminal is well back: no flip-flop at the edge", () => {
+    const edge = at + 10; // just below the out line
+    expect(botOut({ termBottom: edge, viewHeight: view, rewinding: false, tipY: null })).toBe(
+      false,
+    );
+    expect(
+      botOut({ termBottom: edge, viewHeight: view, rewinding: false, tipY: null, wasOut: true }),
+    ).toBe(true);
+    expect(
+      botOut({
+        termBottom: view * BOT_IN_AT + 1,
+        viewHeight: view,
+        rewinding: false,
+        tipY: null,
+        wasOut: true,
+      }),
+    ).toBe(false);
+  });
   it("out as the terminal leaves the top of the screen, while it is still in sight", () => {
     expect(botOut({ termBottom: at - 1, viewHeight: view, rewinding: false, tipY: null })).toBe(
       true,
