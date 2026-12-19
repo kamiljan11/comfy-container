@@ -964,6 +964,25 @@ test.describe("phone", () => {
     );
     expect(pageOverflow).toBeLessThanOrEqual(0);
   });
+
+  test("a swiped row takes the thread to the card now in view", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    const row = page.locator(".kurs-myths");
+    await row.scrollIntoViewIfNeeded();
+    const bitten = () =>
+      row.evaluate((el) =>
+        [...el.children].map((c) => (c as HTMLElement).style.getPropertyValue("--bite-x") !== ""),
+      );
+    // before a swipe only the first card is on the page, so only it is on the thread
+    await expect.poll(bitten).toEqual([true, false, false, false]);
+    await row.evaluate((el) => {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = (el.lastElementChild as HTMLElement).offsetLeft;
+    });
+    await expect.poll(async () => (await bitten())[3]).toBe(true);
+  });
 });
 
 // RWD across widths, the narrowest phone included (tester 2026-12-19: check at 320 px)

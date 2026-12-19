@@ -331,9 +331,16 @@ function KursPage() {
     };
   }, [threadReady]);
   const stairs = parts.includes("stairs");
+  // phone = the same width as kurs.css @media (max-width: 720px); it follows a turn of the phone
+  useLayoutEffect(() => {
+    const query = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
+    const follow = () => setPhone(query.matches);
+    follow();
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, []);
   // Before paint: the intro plays on every load, never with reduced motion or on a #hash link.
   useLayoutEffect(() => {
-    setPhone(window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches);
     const skip = shouldSkipIntro({
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       hash: window.location.hash,
@@ -525,7 +532,12 @@ function KursPage() {
             <h2 id="kurs-problem" className="kurs-h2">
               {problem.title}
             </h2>
-            <div className="kurs-cards3" tabIndex={swipeTab}>
+            <div
+              className="kurs-cards3"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-problem"
+            >
               {problem.items.map((p) => (
                 <article key={p.title} className="kurs-card" data-thread="cross">
                   <Sketch name={p.icon as SketchName} className="kurs-card-icon" />
@@ -627,7 +639,12 @@ function KursPage() {
             <h2 id="kurs-anatomy-h" className="kurs-h2">
               {lessonAnatomy.title}
             </h2>
-            <ol className="kurs-steps" tabIndex={swipeTab}>
+            <ol
+              className="kurs-steps"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-anatomy-h"
+            >
               {lessonAnatomy.steps.map((s, i) => (
                 <li key={s.title} className="kurs-step-card" data-thread="cross">
                   <Sketch
@@ -706,7 +723,12 @@ function KursPage() {
             <h2 id="kurs-myths-h" className="kurs-h2">
               {myths.title}
             </h2>
-            <ul className="kurs-myths" tabIndex={swipeTab}>
+            <ul
+              className="kurs-myths"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-myths-h"
+            >
               {myths.items.map((m) => (
                 <li
                   key={m.myth}
@@ -730,7 +752,12 @@ function KursPage() {
             <h2 id="kurs-sub-h" className="kurs-h2">
               {subscription.title}
             </h2>
-            <div className="kurs-cards3" tabIndex={swipeTab}>
+            <div
+              className="kurs-cards3"
+              tabIndex={swipeTab}
+              data-swipe=""
+              aria-labelledby="kurs-sub-h"
+            >
               {subscription.items.map((s, i) => (
                 <article key={s.title} className="kurs-card" data-thread="cross">
                   <Sketch

@@ -67,6 +67,8 @@ function boxWithin(el: HTMLElement, host: HTMLElement) {
     top += node.offsetTop;
     node = node.offsetParent as HTMLElement | null;
   }
+  // a card in a row the reader swipes (data-swipe, a phone) is where the row has scrolled it to
+  left -= el.closest<HTMLElement>("[data-swipe]")?.scrollLeft ?? 0;
   return { left, top, width: el.offsetWidth, height: el.offsetHeight };
 }
 
@@ -241,6 +243,9 @@ export function PageThread({
     ro.observe(el);
     // the terminal grows as it types: its prompt line moves
     if (source?.current) ro.observe(source.current);
+    // a swiped row brings another card on the page: the thread goes through that one
+    const rows = [...el.querySelectorAll<HTMLElement>("[data-swipe]")];
+    rows.forEach((row) => row.addEventListener("scrollend", remeasure));
     const stop = trackProgress(
       el,
       [...el.querySelectorAll<HTMLElement>(SECTION)],
@@ -260,6 +265,7 @@ export function PageThread({
       el.removeEventListener("click", unbite);
       stop();
       ro.disconnect();
+      rows.forEach((row) => row.removeEventListener("scrollend", remeasure));
       flow.stop();
       cancelAnimationFrame(measureFrame);
       reshape.current = null;
