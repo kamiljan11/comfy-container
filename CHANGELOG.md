@@ -5,6 +5,9 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+### Changed
+
+- `/kurs` on a phone: no sticky signup bar at the bottom any more (Kamil 2026-12-19: it took the screen and pulled the eye); the robot moves down into that room. The hero CTA and the form stay. E2E now also checks that nothing widens the page at 320, 768 and 1024 px.
 ### Fixed
 
 - `/kurs` x-ray lens: it shrinks smoothly to nothing near the hero's edges instead of being cut into a half circle, and it shuts over a link or button so it never hides what the reader is about to click (testers 2026-12-19). Under the lens there is one pointer, the crosshair; the page's drawn arrow, which trailed behind it, hides while the lens is open.
