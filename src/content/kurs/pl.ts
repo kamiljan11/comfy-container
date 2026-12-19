@@ -17,8 +17,11 @@ export type Lesson = {
 };
 
 export type Level = {
+  /** The part's number, as lesson 1 counts them on its board (1..4). */
   step: number;
   name: string;
+  /** The name on the stairs drawing, one short line. */
+  short: string;
   summary: string;
   lessons: Lesson[];
 };
@@ -72,8 +75,9 @@ export const problem = {
 
 export const levels: Level[] = [
   {
-    step: 0,
-    name: "Rozmowa",
+    step: 1,
+    name: "Start i codzienna praca",
+    short: "Start",
     summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
     lessons: [
       {
@@ -165,8 +169,9 @@ export const levels: Level[] = [
     ],
   },
   {
-    step: 1,
-    name: "Aplikacje",
+    step: 2,
+    name: "Twoje aplikacje",
+    short: "Aplikacje",
     summary:
       "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
     lessons: [
@@ -198,8 +203,9 @@ export const levels: Level[] = [
     ],
   },
   {
-    step: 2,
-    name: "Claude pracuje sam",
+    step: 3,
+    name: "Claude robi pracę sam",
+    short: "Claude sam",
     summary:
       "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
     lessons: [
@@ -242,6 +248,15 @@ export const levels: Level[] = [
           "Twoja kolej: porządek w folderze",
         ],
       },
+    ],
+  },
+  {
+    step: 4,
+    name: "Co dalej i jak na tym zarobić",
+    short: "Co dalej",
+    summary:
+      "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
+    lessons: [
       {
         n: 17,
         title: "Co jeszcze potrafi Claude",
@@ -339,7 +354,7 @@ export const myths = {
     {
       myth: "najpierw trzeba kupić plan",
       truth:
-        "Poziomy 0 i 1, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Wcześniej płatny przyda się tylko przy kilku funkcjach, na przykład przy trybie Research. Od poziomu 2 jest potrzebny, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
+        "Części 1 i 2, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Wcześniej płatny przyda się tylko przy kilku funkcjach, na przykład przy trybie Research. Od części 3 jest potrzebny, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
     },
     {
       myth: "to, co wkleję, gdzieś wycieknie",
@@ -382,7 +397,7 @@ export const threadBotChangedMind = "czyli jednak w dół? odbudowuję!";
 export const threadBotMyth = "przekreślam:";
 
 /** What the robot types as the line reaches a level of the program (then its number and name). */
-export const threadBotLevel = "poziom";
+export const threadBotLevel = "część";
 
 /**
  * What the robot in the corner types while the page thread draws a section (ThreadBot), by the id
@@ -390,7 +405,7 @@ export const threadBotLevel = "poziom";
  */
 export const threadBot: Readonly<Record<string, string>> = {
   "kurs-problem": "łączę trzy miejsca, w których ludzie utykają",
-  "kurs-program-h": "prowadzę przez poziomy 0, 1 i 2",
+  "kurs-program-h": "prowadzę przez cztery części kursu",
   "kurs-anatomy-h": "rozkładam lekcję na cztery kroki",
   "kurs-author-h": "podłączam autora kursu",
   "kurs-free-h": "zaglądam do darmowego filmu",
@@ -546,7 +561,7 @@ export const intro = {
   prompt: "zbuduj kurs Claude od zera",
   plan: "Składam kurs: 4 agenty pracują równolegle.",
   agents: [
-    { name: "Program", note: "18 lekcji, 3 poziomy", tools: 6 },
+    { name: "Program", note: "18 lekcji, 4 części", tools: 6 },
     { name: "Nagrania", note: "krok po kroku", tools: 9 },
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
