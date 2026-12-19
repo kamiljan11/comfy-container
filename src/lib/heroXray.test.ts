@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { intro } from "../content/kurs/pl";
-import { heroCommands, xrLabel, xxd } from "./heroXray";
+import { LENS_R, heroCommands, lensRadius, xrLabel, xxd } from "./heroXray";
 
 describe("heroCommands", () => {
   it("maps each hero part to the command that built it, from the page's own terminal lines", () => {
@@ -55,5 +55,23 @@ describe("xrLabel", () => {
   });
   it("an element without a class is just its tag", () => {
     expect(xrLabel({ ...base, className: "" })).toBe("h1 · Syne 52px · 600×120");
+  });
+});
+
+describe("lensRadius", () => {
+  const area = { width: 1200, height: 800, overControl: false };
+  it("is full size with room around it", () => {
+    expect(lensRadius({ ...area, x: 600, y: 400 })).toBe(LENS_R);
+  });
+  it("shrinks as the lens nears an edge, so it never sticks out of the area", () => {
+    expect(lensRadius({ ...area, x: 600, y: 60 })).toBe(60);
+    expect(lensRadius({ ...area, x: 1150, y: 400 })).toBe(50);
+    expect(lensRadius({ ...area, x: 600, y: 0 })).toBe(0);
+  });
+  it("is gone outside the area", () => {
+    expect(lensRadius({ ...area, x: 600, y: -40 })).toBe(0);
+  });
+  it("is gone over a link or a button", () => {
+    expect(lensRadius({ ...area, x: 600, y: 400, overControl: true })).toBe(0);
   });
 });

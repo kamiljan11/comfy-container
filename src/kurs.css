@@ -1965,19 +1965,25 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   position: absolute;
   left: var(--x, 50%);
   top: var(--y, 50%);
-  width: 260px;
-  height: 260px;
-  margin: -130px 0 0 -130px;
+  width: calc(var(--r, 130px) * 2);
+  height: calc(var(--r, 130px) * 2);
+  margin: calc(var(--r, 130px) * -1) 0 0 calc(var(--r, 130px) * -1);
   border-radius: 50%;
   border: 3px solid var(--k-accent);
   box-shadow: 0 0 0 2px var(--k-paper);
   opacity: 0;
+  /* size follows --r with no transition of its own, so the ring stays on the clipped circle */
   transition: opacity 0.2s;
 }
 .kurs-hero[data-xray] .kurs-xray {
-  clip-path: circle(130px at var(--x, 50%) var(--y, 50%));
+  clip-path: circle(var(--r, 130px) at var(--x, 50%) var(--y, 50%));
 }
-.kurs-hero[data-xray] .kurs-xray-ring {
+/* one pointer under the lens: the crosshair; the page's drawn arrow (Cursor.tsx) trails a frame
+   behind and showed as a second pointer. Over a link or button the lens shuts and the arrow is back. */
+body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
+  visibility: hidden;
+}
+.kurs-hero[data-xray]:not([data-lens-shut]) .kurs-xray-ring {
   opacity: 1;
 }
 .kurs-hero[data-xray] {
