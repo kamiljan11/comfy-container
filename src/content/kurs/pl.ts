@@ -346,7 +346,7 @@ export const myths = {
         "Zależy od tego, co wklejasz i co ustawisz. W lekcji drugiej pokazuję przełącznik prywatności i listę rzeczy, których nie wklejasz do żadnego AI.",
     },
     {
-      myth: "ChatGPT i Claude to to samo",
+      myth: "ChatGPT i Claude to jedno i to samo",
       truth:
         "Robią podobne rzeczy, a który jest lepszy, zależy od zadania. To, czego uczysz się tutaj o pytaniu i sprawdzaniu odpowiedzi, przyda ci się w obu.",
     },

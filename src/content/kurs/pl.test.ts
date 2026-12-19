@@ -52,7 +52,7 @@ describe("/kurs program data", () => {
       "trzeba umieć programować",
       "najpierw trzeba kupić plan",
       "to, co wkleję, gdzieś wycieknie",
-      "ChatGPT i Claude to to samo",
+      "ChatGPT i Claude to jedno i to samo",
     ]);
   });
 
