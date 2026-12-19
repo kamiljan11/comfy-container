@@ -202,6 +202,8 @@ describe("/kurs plain chat vs set-up comparison", () => {
     expect(lessonRef({ lessons: [12, 15] })).toBe("lekcje 12 i 15");
     expect(lessonRef({ lessons: [3, 4, 5] })).toBe("lekcje 3, 4 i 5");
     expect(lessonRef({ lessons: [14], paid: true })).toBe("lekcja 14, plan płatny");
+    // no lesson, no tag (never "lekcje  i undefined")
+    expect(lessonRef({ lessons: [] })).toBe("");
   });
 
   it("only claims what the named lessons teach", () => {

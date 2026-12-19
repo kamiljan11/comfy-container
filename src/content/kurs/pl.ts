@@ -374,6 +374,7 @@ export const compare = {
  */
 export function lessonRef(row: { lessons: readonly number[]; paid?: boolean }): string {
   const ns = row.lessons;
+  if (ns.length === 0) return "";
   const head =
     ns.length === 1
       ? `lekcja ${ns[0]}`
