@@ -35,6 +35,7 @@ const PAGES = [
   "/blog/7-zachowan-ai-ktore-cie-zawodza",
   "/blog/ile-naprawde-kosztuje-ai-w-firmie",
   "/blog/deepfake-jak-sie-chronic",
+  "/blog/claude-od-zera-darmowy-kurs",
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,
