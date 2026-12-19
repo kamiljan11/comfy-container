@@ -1948,11 +1948,8 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   border: 3px solid var(--k-accent);
   box-shadow: 0 0 0 2px var(--k-paper);
   opacity: 0;
-  transition:
-    opacity 0.2s,
-    width 0.25s var(--ease-expo, ease-out),
-    height 0.25s var(--ease-expo, ease-out),
-    margin 0.25s var(--ease-expo, ease-out);
+  /* size follows --r with no transition of its own, so the ring stays on the clipped circle */
+  transition: opacity 0.2s;
 }
 .kurs-hero[data-xray] .kurs-xray {
   clip-path: circle(var(--r, 130px) at var(--x, 50%) var(--y, 50%));
