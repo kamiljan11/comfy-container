@@ -54,3 +54,29 @@ export function crabEyes(rows: readonly string[] = CRAB_ROWS): Pixel[] {
   });
   return eyes;
 }
+
+/**
+ * The dancer's outfit, in the crab's pixel grid (y < 0 is above the shell): a top hat with a band,
+ * sunglasses over the eyes, a bow tie (wings and knot) on the chest. Kamil 2026-12-19: "ubierz go w jakieś ubrania".
+ */
+export const CRAB_OUTFIT: Readonly<
+  Record<"hat" | "band" | "glasses" | "shine" | "tie" | "knot", Pixel[]>
+> = {
+  hat: [
+    ...range(6, 11).flatMap((x) => [-4, -3].map((y) => ({ x, y }))),
+    ...range(4, 13).map((x) => ({ x, y: -1 })),
+  ],
+  band: range(6, 11).map((x) => ({ x, y: -2 })),
+  glasses: [...range(4, 7), ...range(10, 13), 8, 9].map((x) => ({ x, y: 1 })),
+  shine: [
+    { x: 4, y: 1 },
+    { x: 10, y: 1 },
+  ],
+  // the bow: two wings on the chest, the knot between them
+  tie: [6, 7, 10, 11].map((x) => ({ x, y: 3 })),
+  knot: [8, 9].map((x) => ({ x, y: 3 })),
+};
+
+function range(from: number, to: number): number[] {
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i);
+}

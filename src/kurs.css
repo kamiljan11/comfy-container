@@ -2147,13 +2147,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     display: none;
   }
 }
-@media (max-width: 640px) {
-  /* small while the reader reads, shrunk around their middle so none goes off the edge */
-  .kurs-dancers[data-mode="follow"] {
-    scale: 0.62;
-    transform-origin: center bottom;
-  }
-}
 /* x-ray switched on by touch: a tap puts the lens there (the page still scrolls under a drag),
    and the bugs slow down for a finger */
 .kurs-hero[data-xray-touch] .kurs-xray-bug {
@@ -2611,47 +2604,6 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 /* ── the prize for the bug hunt (ClaudeDancers): Claudes dancing, each in its own style. They come
    along with the reader for the rest of the visit (Kamil's request), never in the way of a click;
    on a phone, small and in a corner while the reader reads. ── */
-.kurs-dancers {
-  /* left/top: the group's bottom centre on screen, set by ClaudeDancers for its mode */
-  position: fixed;
-  z-index: 90;
-  display: flex;
-  justify-content: center;
-  gap: clamp(6px, 2.5vw, 28px);
-  pointer-events: none;
-  transform: translate(-50%, -100%);
-  transition:
-    left 0.9s ease-in-out,
-    top 0.9s ease-in-out;
-}
-/* out of the portal: from a dot in the lens, spinning, into full size */
-.kurs-dancers[data-mode="portal"] {
-  animation: kurs-portal-out 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-@keyframes kurs-portal-out {
-  from {
-    transform: translate(-50%, -100%) scale(0) rotate(-200deg);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
-  }
-}
-/* running back up ahead of the robot: leaning forward, quick steps */
-.kurs-dancers[data-mode="flee"] .kurs-claude-body {
-  animation: kurs-run 0.24s ease-in-out infinite alternate !important;
-}
-.kurs-dancers[data-mode="flee"] .kurs-claude-leg {
-  animation: kurs-crab-legs 0.12s steps(2) infinite;
-}
-@keyframes kurs-run {
-  from {
-    transform: rotate(-14deg) translateY(0);
-  }
-  to {
-    transform: rotate(-14deg) translateY(-6px);
-  }
-}
 /* the lens as a portal when the hunt is won: the ring spins, grows, and closes */
 .kurs-hero[data-portal] .kurs-xray-ring {
   opacity: 1;
@@ -2675,40 +2627,45 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
     opacity: 0;
   }
 }
-/* the crabs: small and scattered around the group's point, each a little apart (no row) */
-.kurs-dancers {
-  width: 220px;
-  height: 90px;
+/* ── the dancer: one crab in a top hat, sunglasses and a bow tie (ClaudeDancer), in one spot of
+   the hero. Its spot: --x/--y via transform (set once, after the portal). Smooth eased moves on
+   transform only, so it stays on the compositor and never stutters (Kamil 2026-12-19). ── */
+.kurs-dancer-crab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.5, 1);
 }
 .kurs-claude {
-  position: absolute;
-  animation: kurs-dancer-in 0.5s var(--ease-expo, ease-out) both;
+  /* its bottom centre stands on the spot */
+  translate: -50% -100%;
+  will-change: transform;
 }
-.kurs-claude.is-0 {
-  left: 0;
-  top: 52px;
+.kurs-dancer-crab[data-mode="portal"] .kurs-claude {
+  animation: kurs-portal-out 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
-.kurs-claude.is-1 {
-  left: 64px;
-  top: 8px;
-  animation-delay: 0.12s;
-}
-.kurs-claude.is-2 {
-  left: 128px;
-  top: 46px;
-  animation-delay: 0.24s;
-}
-.kurs-claude.is-3 {
-  left: 178px;
-  top: 0;
-  animation-delay: 0.36s;
+@keyframes kurs-portal-out {
+  from {
+    transform: scale(0) rotate(-200deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
 }
 .kurs-claude-body {
   display: block;
-  width: 40px;
+  width: 72px;
   overflow: visible;
 }
-/* Clawd's colours: the body, dark eyes */
+@media (max-width: 640px) {
+  .kurs-claude-body {
+    width: 56px;
+  }
+}
+/* Clawd's colours: the body, dark eyes; the outfit in ink, the hat band in the page accent */
 .kurs-crab-shell rect,
 .kurs-crab-claws rect,
 .kurs-claude-leg rect {
@@ -2717,109 +2674,131 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 .kurs-crab-shell .kurs-crab-eye {
   fill: var(--k-crab-eye);
 }
+.kurs-crab-shell .kurs-crab-glasses,
+.kurs-crab-shell .kurs-crab-knot,
+.kurs-crab-hat rect {
+  fill: var(--k-ink);
+}
+/* the bow tie in the accent, so it reads as cloth, not as a mouth */
+.kurs-crab-shell .kurs-crab-tie {
+  fill: var(--k-accent);
+}
+.kurs-crab-shell .kurs-crab-shine {
+  fill: #fff;
+  opacity: 0.55;
+}
+.kurs-crab-hat .kurs-crab-band {
+  fill: var(--k-accent);
+}
 .kurs-crab-claws,
-.kurs-claude-leg {
+.kurs-claude-leg,
+.kurs-crab-hat {
   transform-box: fill-box;
   transform-origin: center bottom;
 }
-/* the dances: frame by frame (steps), like pixel art */
+/* the routine, 4.8 s at a 0.6 s beat: bounce on the beat with side steps, raise the roof, a body
+   roll, a hop and a spin, a slide and back, a pose. The hat follows a beat late (secondary motion),
+   the claws pump on the beat, the legs step. */
 @media (prefers-reduced-motion: no-preference) {
-  /* flamenco: a sway from side to side, claws up and down */
-  .kurs-claude.is-0 .kurs-claude-body {
-    animation: kurs-crab-sway 1.2s steps(4) infinite alternate;
+  .kurs-dancer-crab[data-mode="home"] .kurs-claude-body {
+    animation: kurs-crab-routine 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    transform-origin: center bottom;
   }
-  .kurs-claude.is-0 .kurs-crab-claws {
-    animation: kurs-crab-claws 0.6s steps(2) infinite alternate;
+  .kurs-dancer-crab[data-mode="home"] .kurs-crab-claws {
+    animation: kurs-crab-pump 0.6s cubic-bezier(0.3, 0, 0.3, 1) infinite alternate;
   }
-  /* hip-hop: bounce, and now and then a spin on the head */
-  .kurs-claude.is-1 .kurs-claude-body {
-    animation: kurs-crab-hiphop 2.4s steps(12) infinite;
+  .kurs-dancer-crab[data-mode="home"] .kurs-claude-leg {
+    animation: kurs-crab-step 0.3s ease-in-out infinite alternate;
   }
-  /* disco: a moonwalk to the side and back */
-  .kurs-claude.is-2 .kurs-claude-body {
-    animation: kurs-crab-moonwalk 1.6s steps(8) infinite alternate;
-  }
-  .kurs-claude.is-2 .kurs-claude-leg {
-    animation: kurs-crab-legs 0.4s steps(2) infinite;
-  }
-  /* ballet: up on its legs and a turn */
-  .kurs-claude.is-3 .kurs-claude-body {
-    animation: kurs-crab-turn 2s steps(10) infinite;
-  }
-  .kurs-claude.is-3 .kurs-crab-claws {
-    animation: kurs-crab-claws 1s steps(2) infinite alternate;
+  .kurs-dancer-crab[data-mode="home"] .kurs-crab-hat {
+    animation: kurs-crab-hat 0.6s cubic-bezier(0.3, 0, 0.3, 1) 0.12s infinite alternate;
   }
 }
-@keyframes kurs-crab-sway {
-  from {
-    transform: rotate(-10deg);
-  }
-  to {
-    transform: rotate(10deg) translateY(-2px);
-  }
-}
-@keyframes kurs-crab-claws {
-  to {
-    transform: translateY(-2px) scaleY(1.2);
-  }
-}
-@keyframes kurs-crab-hiphop {
+@keyframes kurs-crab-routine {
+  /* bounce + side steps */
   0%,
-  50% {
-    transform: translateY(0);
-  }
+  12.5%,
   25% {
-    transform: translateY(-6px);
+    transform: translate(0, 0) rotate(0);
+  }
+  6.25% {
+    transform: translate(-10px, -6px) rotate(-6deg);
+  }
+  18.75% {
+    transform: translate(10px, -6px) rotate(6deg);
+  }
+  /* raise the roof: up on the toes, twice */
+  31.25% {
+    transform: translate(0, -10px) scale(1.04, 0.96);
+  }
+  37.5% {
+    transform: translate(0, 0) scale(0.97, 1.03);
+  }
+  43.75% {
+    transform: translate(0, -10px) scale(1.04, 0.96);
+  }
+  /* a body roll */
+  50% {
+    transform: translate(0, 0) skewX(10deg);
+  }
+  56.25% {
+    transform: translate(0, -2px) skewX(-10deg);
+  }
+  /* a hop and a spin */
+  62.5% {
+    transform: translate(0, 0) rotate(0);
+  }
+  68.75% {
+    transform: translate(0, -22px) rotate(180deg);
   }
   75% {
-    transform: translateY(-10px) rotate(180deg);
+    transform: translate(0, 0) rotate(360deg);
+  }
+  /* a slide out and back, then the pose */
+  84% {
+    transform: translate(18px, 0) rotate(360deg) skewX(-12deg);
+  }
+  93% {
+    transform: translate(0, 0) rotate(360deg) skewX(8deg);
   }
   100% {
-    transform: translateY(0) rotate(360deg);
+    transform: translate(0, 0) rotate(360deg);
   }
 }
-@keyframes kurs-crab-moonwalk {
+@keyframes kurs-crab-pump {
   from {
-    transform: translateX(-10px);
+    transform: translateY(1px);
   }
   to {
-    transform: translateX(10px) scaleX(-1);
+    transform: translateY(-3px) scaleY(1.25);
   }
 }
-@keyframes kurs-crab-legs {
+@keyframes kurs-crab-step {
   to {
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
   }
 }
-@keyframes kurs-crab-turn {
-  0% {
-    transform: translateY(0) rotate(0);
+@keyframes kurs-crab-hat {
+  /* a tilt only: the brim stays on the shell */
+  from {
+    transform: rotate(-6deg);
   }
-  50% {
-    transform: translateY(-8px) rotate(-180deg);
-  }
-  100% {
-    transform: translateY(0) rotate(-360deg);
+  to {
+    transform: rotate(6deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* they stand in their poses and step from place to place without a walk or a spin */
-  .kurs-dancers,
-  .kurs-dancers *,
+  /* it stands in its outfit; the portal ring does not spin */
+  .kurs-dancer-crab,
+  .kurs-dancer-crab *,
   .kurs-hero[data-portal] .kurs-xray-ring {
     animation: none !important;
     transition: none !important;
   }
 }
 @media print {
-  .kurs-dancers {
+  .kurs-dancer-crab {
     display: none;
-  }
-}
-@keyframes kurs-dancer-in {
-  from {
-    opacity: 0;
-    transform: translateY(60px) scale(0.6);
   }
 }
 

@@ -1,25 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { dancerMode, PORTAL_MS } from "./dancerTrip";
-
-const scene = { sinceWin: PORTAL_MS + 1, rewinding: false, endLit: false, heroInView: false };
+import { dancerMode, danceSpot, PORTAL_MS } from "./dancerTrip";
 
 describe("dancerMode", () => {
-  it("first they jump out of the portal, whatever the page does", () => {
-    expect(dancerMode({ ...scene, sinceWin: 0, rewinding: true, endLit: true })).toBe("portal");
-    expect(dancerMode({ ...scene, sinceWin: PORTAL_MS - 1 })).toBe("portal");
+  it("first it jumps out of the portal", () => {
+    expect(dancerMode(0)).toBe("portal");
+    expect(dancerMode(PORTAL_MS - 1)).toBe("portal");
   });
-  it("then they go along down the page", () => {
-    expect(dancerMode(scene)).toBe("follow");
+  it("then it stays home in the hero, whatever the page does", () => {
+    expect(dancerMode(PORTAL_MS)).toBe("home");
+    expect(dancerMode(10 * 60_000)).toBe("home");
   });
-  it("at the end they party with the robot at the signup button", () => {
-    expect(dancerMode({ ...scene, endLit: true })).toBe("party");
+});
+
+describe("danceSpot", () => {
+  it("dances under the left column on a wide screen, centred on a phone", () => {
+    expect(danceSpot({ width: 1000, height: 700 }, false)).toEqual({ x: 250, y: 676 });
+    expect(danceSpot({ width: 375, height: 900 }, true)).toEqual({ x: 187.5, y: 876 });
   });
-  it("running back up they flee ahead of the eating robot, also from the party", () => {
-    expect(dancerMode({ ...scene, rewinding: true })).toBe("flee");
-    expect(dancerMode({ ...scene, rewinding: true, endLit: true })).toBe("flee");
-  });
-  it("at the top of the page they are home", () => {
-    expect(dancerMode({ ...scene, heroInView: true })).toBe("home");
-    expect(dancerMode({ ...scene, heroInView: true, rewinding: true })).toBe("home");
+  it("never above the hero's top, even in a tiny hero", () => {
+    expect(danceSpot({ width: 300, height: 10 }, true).y).toBe(0);
   });
 });
