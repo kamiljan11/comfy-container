@@ -887,7 +887,50 @@ test.describe("phone", () => {
       );
     }
   });
+
+  test("no bar sticks to the bottom; the robot sits low in its place", async ({ page }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    await page.waitForTimeout(600);
+    // Kamil 2026-12-19: the sticky signup bar took the screen and pulled the eye
+    const fixedAtBottom = await page.evaluate(
+      () =>
+        [...document.querySelectorAll<HTMLElement>(".kurs-page *")].filter((el) => {
+          const cs = getComputedStyle(el);
+          if (cs.position !== "fixed" || cs.display === "none" || el.closest(".kurs-bot"))
+            return false;
+          const r = el.getBoundingClientRect();
+          return (
+            r.width > window.innerWidth * 0.8 && r.bottom >= window.innerHeight - 2 && r.height > 0
+          );
+        }).length,
+    );
+    expect(fixedAtBottom).toBe(0);
+    const bot = await page.locator(".kurs-bot").boundingBox();
+    expect(812 - (bot!.y + bot!.height)).toBeLessThan(40);
+  });
 });
+
+// RWD across widths, the narrowest phone included (tester 2026-12-19: check at 320 px)
+for (const width of [320, 768, 1024]) {
+  test.describe(`at ${width}px`, () => {
+    test.use({ viewport: { width, height: 800 } });
+    test("nothing widens the page, from top to bottom and back", async ({ page }) => {
+      await page.goto("/kurs?lang=pl");
+      await hydrated(page);
+      await page.keyboard.press("Escape");
+      for (const y of [0, 1500, 3000, 6000, 99999, 4000]) {
+        await page.evaluate((y) => window.scrollTo(0, y), y);
+        await page.waitForTimeout(300);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        );
+      }
+    });
+  });
+}
 
 test("the robot names each level and crosses out each myth as the line reaches them", async ({
   page,

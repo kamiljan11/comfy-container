@@ -44,7 +44,6 @@ import { ArrowDoodle, MarkerUnderline, Sketch, type SketchName } from "../compon
 import { HeroTerminal } from "../components/kurs/HeroTerminal";
 import { KursIntro } from "../components/kurs/KursIntro";
 import { Stairs } from "../components/kurs/Stairs";
-import { StickyCta } from "../components/kurs/StickyCta";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageMeta } from "../lib/seo";
@@ -764,7 +763,6 @@ function KursPage() {
         </section>
       </div>
 
-      <StickyCta watchId={HERO_CTA_ID} formId={FORM_ID} />
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
       <ClaudeDancers origin={portalAt} styles={intro.lensGame.dancers} />
     </main>
