@@ -4,7 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), wersjonowanie:
 Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wersji z data.
 
 ## [Unreleased]
+- /cv: removed "voice agents (Twilio)" from Core skills (replaced with "Twilio (SMS)"); the phone-answering voice line is planned, not built, so it must not be claimed. Same fix in the PDF CV and cover letter.
 
+- /cv: Flyt is dated 2024 instead of 2023 (EN, PL and the PDF CV).
+
+
+- Content refresh (2026-12): CV (EN + PL) now lists the technology editor role at toRzeszów.pl and self-employed AI engineering (an order system for a manufacturing client, not named, and a tender radar), puts the ended roles (Mountain Car Rental, MAS Parts) in the past tense, drops the claim that a pilot order system is already in use at a client, calls Workshop 3.0 a co-owned product and marks Flyt as paused. Home page: the stack strip loses Pinecone and OpenAI and gains PostgreSQL, Docker and Claude API; selected-work years match LinkedIn (MAS Group 2021–2026, Flyt 2023–2026, QuickFix 2022–2026, Reykjawwwik 2023–now, Ekomoc 2025–2026); the milestone moves AI work from 2024 to 2025; "six of my own" companies is replaced by wording without a count. Case study 13 (fleet manager) is now in the past tense up to the rental's closure in September 2026. The chat assistant's facts (`src/server/bot.prompt.ts`) follow the same changes.
 ### Changed
 
 - e2e: every spec takes `test` from `e2e/fixtures.ts`, which fetches Google Fonts with a 5 s limit and answers empty after it. The font stylesheet blocks the page's `load`; on CI it once hung 28.8 s, so `/kurs` "path marker" failed on the 30 s test limit with no failing assertion (PR #153). `e2e/fixtures.spec.ts` tests the handler and fails if a spec imports `test` from `@playwright/test`.
