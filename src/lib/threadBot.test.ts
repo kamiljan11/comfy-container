@@ -70,12 +70,12 @@ describe("revealDelay", () => {
 
 describe("sectionsToReveal", () => {
   const order = ["a", "b", "c", "d"];
-  it("shows everything above at once and the current one after its line", () => {
-    expect(sectionsToReveal(order, "c")).toEqual({ now: ["a", "b"], after: "c" });
-    expect(sectionsToReveal(order, "a")).toEqual({ now: [], after: "a" });
+  it("shows everything above and the section the line reached, at once", () => {
+    expect(sectionsToReveal(order, "c")).toEqual(["a", "b", "c"]);
+    expect(sectionsToReveal(order, "a")).toEqual(["a"]);
   });
   it("does nothing for an unknown section", () => {
-    expect(sectionsToReveal(order, "x")).toEqual({ now: [], after: null });
+    expect(sectionsToReveal(order, "x")).toEqual([]);
   });
 });
 
