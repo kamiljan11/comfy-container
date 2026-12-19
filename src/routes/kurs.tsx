@@ -122,6 +122,7 @@ export const Route = createFileRoute("/kurs")({
         description:
           "Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: 18 lekcji, nagrania krok po kroku i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.",
         url: "https://kamiljan.com/kurs",
+        image: "https://kamiljan.com/og/kurs.png",
         locale: "pl_PL",
       }),
     ],
