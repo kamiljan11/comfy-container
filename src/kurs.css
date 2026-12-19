@@ -2275,8 +2275,8 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 .kurs-thread > .kurs-section > .kurs-wrap {
   /* quick: a reader scrolling on should not wait for the page to arrive */
   transition:
-    opacity 0.3s ease-out,
-    transform 0.35s var(--ease-expo, ease-out);
+    opacity 0.2s ease-out,
+    transform 0.25s var(--ease-expo, ease-out);
 }
 .kurs-thread[style*="--p"] > .kurs-section:not([data-reached]) > .kurs-wrap {
   opacity: 0;
@@ -2356,8 +2356,8 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     display: none;
   }
 }
-/* the robot types first, then the section comes in: a reached section waits for its line (data-said,
-   set by the page once the robot has typed it). Screen only and only with motion; never for focus. */
+/* a reached section waits for the thread (data-said, set by the page when the thread's tip gets
+   there); the robot types its line alongside. Screen only and only with motion; never for focus. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .kurs-thread[data-sync][style*="--p"]
     > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target):not(

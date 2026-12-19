@@ -162,10 +162,8 @@ function KursPage() {
   const [live, setLive] = useState(false);
   /** what the robot types: the line for the section the thread is drawing (kept past one without) */
   const [botLine, setBotLine] = useState<string | null>(null);
-  // The robot types first, then the section comes in (data-said, kurs.css): sections above show at
-  // once, the one the thread is drawing waits for its line (onThreadSection below).
-  const revealTimer = useRef(0);
-  useEffect(() => () => window.clearTimeout(revealTimer.current), []);
+  // A section shows when the thread reaches it (data-said, kurs.css); the robot types its line
+  // alongside (onThreadSection below).
   // the section the thread's tip is drawing (index in the thread), for the fast-scroll check below
   const tipSection = useRef(-1);
   const typedIds = useRef(new Set<string>());
@@ -238,15 +236,7 @@ function KursPage() {
     // catch-up; so do sections it passes while running back: none is typed later out of turn
     for (const h of order.slice(0, Math.max(0, order.indexOf(id)))) typedIds.current.add(h);
     if (rewinding.current) typedIds.current.add(id);
-    const { now, after } = sectionsToReveal(order, id);
-    for (const h of now) byId(h)?.setAttribute("data-said", "");
-    if (!after) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.clearTimeout(revealTimer.current);
-    revealTimer.current = window.setTimeout(
-      () => byId(after)?.setAttribute("data-said", ""),
-      revealDelay(threadBot[after], still ? 0 : BOT_MS_PER_CHAR),
-    );
+    for (const h of sectionsToReveal(order, id)) byId(h)?.setAttribute("data-said", "");
   }, []);
   // Finer than a section: the line reaching a level or a myth makes the robot say it (data-say), once
   // each, never while it runs back up.

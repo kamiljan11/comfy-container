@@ -667,7 +667,9 @@ test("the line goes through the stairs drawing and through every question", asyn
   await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(6);
 });
 
-test("the robot types first, then the section comes in", async ({ page }) => {
+test("a section shows when the line reaches it; the robot types alongside, it does not hold it back", async ({
+  page,
+}) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await page.keyboard.press("Escape");
@@ -699,11 +701,11 @@ test("the robot types first, then the section comes in", async ({ page }) => {
   const section = page.locator('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]');
   await expect(section).toHaveAttribute("data-said", "", { timeout: 8000 });
   await expect(section.locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
-  // the robot's line came first, the section after it
-  expect(await page.evaluate(() => (window as unknown as { order: string[] }).order)).toEqual([
-    "line",
+  // Kamil 2026-12-19: the section must not come in after the line. It shows when the line reaches
+  // it, before the robot has finished typing (or even started) its line.
+  expect((await page.evaluate(() => (window as unknown as { order: string[] }).order))[0]).toBe(
     "said",
-  ]);
+  );
 });
 
 test("at the end the robot dances at the button; turning back it asks, then eats its way up", async ({
