@@ -549,7 +549,7 @@ export const intro = {
     { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
     {
       cmd: "dodaj konkrety",
-      out: "18 lekcji · nagrania krok po kroku · zadanie po każdej lekcji",
+      out: "18 lekcji · 61 krótkich nagrań · zadanie po każdej lekcji",
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },

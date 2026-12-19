@@ -27,6 +27,8 @@ describe("/kurs program data", () => {
     expect(faq).toHaveLength(9);
     // the hero counts the films the program lists
     expect(hero.facts).toContain(`${programTotals().films} krótkich nagrań`);
+    // the page-building intro prints the same facts as the hero
+    expect(intro.heroLines.find((l) => l.builds === "facts")?.out).toBe(hero.facts.join(" · "));
     // the top worry in the research (price and plans) is one of the problems the page names
     expect(problem.items.map((i) => i.title)).toContain("Darmowy, Pro czy Max?");
     const qs = faq.map((f) => f.q);
