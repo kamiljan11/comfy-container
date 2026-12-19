@@ -15,10 +15,12 @@ import { Route as ClaudeRouteImport } from './routes/claude'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as KontaktRouteImport } from './routes/kontakt'
 import { Route as KsiazkiRouteImport } from './routes/ksiazki'
+import { Route as KursRouteImport } from './routes/kurs'
 import { Route as OMnieRouteImport } from './routes/o-mnie'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as KursPotwierdzRouteImport } from './routes/kurs_.potwierdz'
 import { Route as ObszaryIndexRouteImport } from './routes/obszary.index'
 import { Route as ObszarySlugRouteImport } from './routes/obszary.$slug'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi.index'
@@ -54,6 +56,11 @@ const KsiazkiRoute = KsiazkiRouteImport.update({
   path: '/ksiazki',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KursRoute = KursRouteImport.update({
+  id: '/kurs',
+  path: '/kurs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OMnieRoute = OMnieRouteImport.update({
   id: '/o-mnie',
   path: '/o-mnie',
@@ -72,6 +79,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KursPotwierdzRoute = KursPotwierdzRouteImport.update({
+  id: '/kurs_/potwierdz',
+  path: '/kurs/potwierdz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObszaryIndexRoute = ObszaryIndexRouteImport.update({
@@ -102,9 +114,11 @@ export interface FileRoutesByFullPath {
   '/cv': typeof CvRoute
   '/kontakt': typeof KontaktRoute
   '/ksiazki': typeof KsiazkiRoute
+  '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -118,9 +132,11 @@ export interface FileRoutesByTo {
   '/cv': typeof CvRoute
   '/kontakt': typeof KontaktRoute
   '/ksiazki': typeof KsiazkiRoute
+  '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -135,9 +151,11 @@ export interface FileRoutesById {
   '/cv': typeof CvRoute
   '/kontakt': typeof KontaktRoute
   '/ksiazki': typeof KsiazkiRoute
+  '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/kurs_/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -153,9 +171,11 @@ export interface FileRouteTypes {
     | '/cv'
     | '/kontakt'
     | '/ksiazki'
+    | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
     | '/blog/$slug'
+    | '/kurs/potwierdz'
     | '/obszary/$slug'
     | '/uslugi/$slug'
     | '/blog/'
@@ -169,9 +189,11 @@ export interface FileRouteTypes {
     | '/cv'
     | '/kontakt'
     | '/ksiazki'
+    | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
     | '/blog/$slug'
+    | '/kurs/potwierdz'
     | '/obszary/$slug'
     | '/uslugi/$slug'
     | '/blog'
@@ -185,9 +207,11 @@ export interface FileRouteTypes {
     | '/cv'
     | '/kontakt'
     | '/ksiazki'
+    | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
     | '/blog/$slug'
+    | '/kurs_/potwierdz'
     | '/obszary/$slug'
     | '/uslugi/$slug'
     | '/blog/'
@@ -202,9 +226,11 @@ export interface RootRouteChildren {
   CvRoute: typeof CvRoute
   KontaktRoute: typeof KontaktRoute
   KsiazkiRoute: typeof KsiazkiRoute
+  KursRoute: typeof KursRoute
   OMnieRoute: typeof OMnieRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  KursPotwierdzRoute: typeof KursPotwierdzRoute
   ObszarySlugRoute: typeof ObszarySlugRoute
   UslugiSlugRoute: typeof UslugiSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -256,6 +282,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KsiazkiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kurs': {
+      id: '/kurs'
+      path: '/kurs'
+      fullPath: '/kurs'
+      preLoaderRoute: typeof KursRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/o-mnie': {
       id: '/o-mnie'
       path: '/o-mnie'
@@ -282,6 +315,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kurs_/potwierdz': {
+      id: '/kurs_/potwierdz'
+      path: '/kurs/potwierdz'
+      fullPath: '/kurs/potwierdz'
+      preLoaderRoute: typeof KursPotwierdzRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obszary/': {
@@ -322,9 +362,11 @@ const rootRouteChildren: RootRouteChildren = {
   CvRoute: CvRoute,
   KontaktRoute: KontaktRoute,
   KsiazkiRoute: KsiazkiRoute,
+  KursRoute: KursRoute,
   OMnieRoute: OMnieRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
   BlogSlugRoute: BlogSlugRoute,
+  KursPotwierdzRoute: KursPotwierdzRoute,
   ObszarySlugRoute: ObszarySlugRoute,
   UslugiSlugRoute: UslugiSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
