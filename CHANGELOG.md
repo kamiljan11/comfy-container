@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- `/kurs` on a phone (up to 720 px): the hero leaves out the stairs drawing, and the terminal does not type the line that asks for it ("narysuj drogę od zera"): on a phone the drawing sat a long scroll below the hero and was never seen being drawn. The build ends with the last line the phone shows; the page thread skips a hidden drawing.
 - `/kurs`: the hero terminal no longer folds into the robot and back in a loop when the reader stops near the edge. The fold is measured on the terminal's layout box (its own fold transform moved the measured edge back across the line), and once out the robot stays out until the terminal is well back on screen (`BOT_IN_AT`).
 - `/kurs`: the hero names the edition and version it describes ("Edycja 1 · wersja 1.0"). Edition 2 no longer lists "Excel, Word i PowerPoint" as a later topic, because edition 1 (lesson 6) already teaches making those files; it now says what edition 2 adds: Claude built into Excel, Word and PowerPoint.
 
