@@ -1,6 +1,7 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
 import { test, expect, type Page } from "@playwright/test";
+import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
 
 // React attaches the skip keys, clicks and form state only after hydration; the server HTML is
 // already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
@@ -664,28 +665,26 @@ test("the line goes through the stairs drawing and through every question", asyn
     return false;
   });
   expect(inStairs).toBe(true);
-  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(6);
+  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(faq.length);
 });
 
-test("the robot types first, then the section comes in", async ({ page }) => {
+test("a section shows when the line reaches it; the robot types alongside, it does not hold it back", async ({
+  page,
+}) => {
   await page.goto("/kurs?lang=pl");
   await hydrated(page);
   await page.keyboard.press("Escape");
-  // record when the robot starts the section's line and when the section shows
+  // what the robot had typed at the moment the section showed
   await page.evaluate(() => {
-    const w = window as unknown as { order: string[] };
-    w.order = [];
+    const w = window as unknown as { typedAtShow: string | null };
+    w.typedAtShow = null;
     const section = document.querySelector('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]')!;
     const say = document.querySelector(".kurs-bot-say")!;
     new MutationObserver(() => {
-      if (say.textContent?.includes("rozkładam") && !w.order.includes("line")) w.order.push("line");
-      if (section.hasAttribute("data-said") && !w.order.includes("said")) w.order.push("said");
-    }).observe(document.body, {
-      subtree: true,
-      attributes: true,
-      childList: true,
-      characterData: true,
-    });
+      if (w.typedAtShow === null && section.hasAttribute("data-said")) {
+        w.typedAtShow = say.textContent ?? "";
+      }
+    }).observe(section, { attributes: true, attributeFilter: ["data-said"] });
   });
   // read down at a reading pace (a jump would be a flick, which shows everything at once)
   const target = await page.evaluate(() => {
@@ -699,11 +698,13 @@ test("the robot types first, then the section comes in", async ({ page }) => {
   const section = page.locator('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]');
   await expect(section).toHaveAttribute("data-said", "", { timeout: 8000 });
   await expect(section.locator(":scope > .kurs-wrap")).toHaveCSS("opacity", "1");
-  // the robot's line came first, the section after it
-  expect(await page.evaluate(() => (window as unknown as { order: string[] }).order)).toEqual([
-    "line",
-    "said",
-  ]);
+  // Kamil 2026-12-19: the section must not come in after the line. It shows when the line reaches
+  // it, before the robot has finished typing its line ("rozkładam lekcję na cztery kroki").
+  const typed = await page.evaluate(
+    () => (window as unknown as { typedAtShow: string | null }).typedAtShow,
+  );
+  expect(typed).not.toBeNull();
+  expect(typed).not.toContain("cztery kroki");
 });
 
 test("at the end the robot dances at the button; turning back it asks, then eats its way up", async ({
@@ -740,7 +741,7 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator("[data-eaten]")).toHaveCount(0);
   // pleased it changed its mind: blue eyes, it says so
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
-  await expect(page.locator(".kurs-bot-say")).toContainText("zmieniłeś zdanie");
+  await expect(page.locator(".kurs-bot-say")).toContainText(threadBotChangedMind);
 });
 
 test("a reload starts at the top, even from the middle of the page", async ({ page }) => {
@@ -1069,4 +1070,18 @@ test("the learner stands crowned on the last step; scrolling on, the terminal fo
   // back up: the terminal is whole again
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(term).not.toHaveAttribute("data-bot-out", "", { timeout: 10000 });
+});
+
+test("each section carries its number over the heading, 01 to 09 down the page", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const labels = page.locator(".kurs-section .kurs-eyebrow-n");
+  await expect(labels).toHaveText(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+  // the label sits right above its section's heading
+  const next = await page
+    .locator(".kurs-eyebrow")
+    .evaluateAll((els) => els.map((e) => e.nextElementSibling?.tagName));
+  expect(next.every((t) => t === "H2")).toBe(true);
 });
