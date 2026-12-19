@@ -343,8 +343,62 @@ export const lessonAnatomy = {
   ],
 };
 
+/**
+ * A plain chat next to Claude set up for you: what the course changes. Only features the course
+ * teaches, each row names its lesson (research: SYNTEZA.md §5, 2026-12-19).
+ */
+export const compare = {
+  title: "Zwykły czat a Claude ustawiony pod ciebie",
+  /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
+  topic: "Sprawa",
+  plain: "Zwykły czat",
+  setUp: "Claude ustawiony pod ciebie",
+  rows: [
+    {
+      topic: "Kim jesteś",
+      plain: "tłumaczysz od nowa w każdej rozmowie",
+      setUp: "opis w ustawieniach działa w każdej rozmowie",
+      lessons: [2],
+    },
+    {
+      topic: "Twoje dokumenty",
+      plain: "wklejasz za każdym razem",
+      setUp: "leżą w projekcie razem z instrukcją",
+      lessons: [8],
+    },
+    {
+      topic: "Twój styl",
+      plain: "tekst brzmi jak od każdego",
+      setUp: "opis stylu w projekcie albo skillu",
+      lessons: [12, 15],
+    },
+    {
+      topic: "Poranny przegląd",
+      plain: "pytasz, kiedy sobie przypomnisz",
+      setUp: "zadanie o stałej porze przygotowuje raport",
+      lessons: [14],
+      paid: true,
+    },
+  ],
+  note: "Wszystko to ustawiasz sam w kursie, krok po kroku. Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie.",
+};
+
+/**
+ * "lekcja 2", "lekcje 12 i 15", "lekcja 14, plan płatny": the lesson tag of a comparison row, made
+ * from lesson numbers so a renumbered program cannot leave the table pointing at the old lessons.
+ */
+export function lessonRef(row: { lessons: readonly number[]; paid?: boolean }): string {
+  const ns = row.lessons;
+  if (ns.length === 0) return "";
+  const head =
+    ns.length === 1
+      ? `lekcja ${ns[0]}`
+      : `lekcje ${ns.slice(0, -1).join(", ")} i ${ns[ns.length - 1]}`;
+  return row.paid ? `${head}, plan płatny` : head;
+}
+
 export const myths = {
-  title: "Ten kurs jest dla ciebie, jeśli myślisz, że",
+  title: "Zanim się zapiszesz",
   items: [
     {
       myth: "trzeba umieć programować",
@@ -409,6 +463,7 @@ export const threadBot: Readonly<Record<string, string>> = {
   "kurs-anatomy-h": "rozkładam lekcję na cztery kroki",
   "kurs-author-h": "podłączam autora kursu",
   "kurs-free-h": "zaglądam do darmowego filmu",
+  "kurs-compare-h": "stawiam zwykły czat obok ustawionego",
   "kurs-myths-h": "przekreślam mity",
   "kurs-sub-h": "dokładam, co przyjdzie w subskrypcji",
   "kurs-faq-h": "zbieram pytania i odpowiedzi",
@@ -448,6 +503,8 @@ export const freeStart = {
     { label: "Mój system pracy z Claude", href: "/claude" },
   ],
 };
+
+export const faqTitle = "Pytania, które wracają najczęściej";
 
 export const faq = [
   {
@@ -549,6 +606,12 @@ export function programTotals(ls: Level[] = levels) {
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
 }
 
+/** The search and share description of /kurs: its numbers come from the program, not by hand. */
+export function metaDescription(ls: Level[] = levels): string {
+  const t = programTotals(ls);
+  return `Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: ${t.lessons} lekcji, ${t.films} krótkich nagrań i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
+}
+
 /**
  * Hero intro: a short session that "builds" the page, then docks into the hero as a terminal that
  * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
@@ -612,19 +675,20 @@ export const intro = {
  */
 export const sectionLabels = {
   problem: "Problem",
-  program: "Program",
-  anatomy: "Jedna lekcja",
   author: "Kto prowadzi",
   free: "Za darmo",
-  myths: "Mity",
+  anatomy: "Jedna lekcja",
+  program: "Program",
+  compare: "Co się zmienia",
+  myths: "Wątpliwości",
   subscription: "Subskrypcja",
-  faq: "Zanim się zapiszesz",
+  faq: "Pytania",
   signup: "Zapis",
 } as const;
 
 export type SectionKey = keyof typeof sectionLabels;
 
-/** "01" for the first section, "09" for the ninth. */
+/** "01" for the first section, "10" for the tenth. */
 export function sectionNumber(key: SectionKey): string {
   return String(Object.keys(sectionLabels).indexOf(key) + 1).padStart(2, "0");
 }
