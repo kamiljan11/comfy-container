@@ -25,6 +25,7 @@ for (const path of PAGES) {
     await expect(footer.locator('a[href="/uslugi/integracje"]')).toHaveCount(1);
     await expect(footer.locator('a[href="/cv"]')).toHaveCount(1);
     await expect(footer.locator('a[href="mailto:hello@kamiljan.com"]')).toHaveCount(1);
+    await expect(footer.locator('a[href="https://www.youtube.com/@kamiljan11"]')).toHaveCount(1);
     // nothing on the page comes after it
     const last = await page.evaluate(() => {
       const f = document.querySelector("footer.sf");
@@ -41,4 +42,16 @@ test("the CV prints without the footer", async ({ page }) => {
   await page.goto("/cv?lang=pl");
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("footer.sf")).toBeHidden();
+});
+
+test("the home contact block and the Person schema list YouTube", async ({ page }) => {
+  await page.goto("/?lang=pl");
+  // one in the home contact block, one in the footer
+  await expect(page.locator('a[href="https://www.youtube.com/@kamiljan11"]')).toHaveCount(2);
+  const sameAs = await page.evaluate(() =>
+    [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((s) => s.textContent || "")
+      .find((t) => t.includes('"sameAs"')),
+  );
+  expect(sameAs).toContain("https://www.youtube.com/@kamiljan11");
 });

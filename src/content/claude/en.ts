@@ -13,7 +13,7 @@ export const en: Content = {
   mapLead:
     "Seven parts. Pick the one you came for; every section has its own link, and a small square marks the ones with a chart. In a hurry? The last part tells the whole system in 30 seconds.",
   versionLine:
-    "PG v1.11.0 of December 7, 2026. Eighteen public versions in 87 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0, 1.10.0 and 1.11.0 collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
+    "PG v1.12.0 of December 18, 2026. Nineteen public versions in 98 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0 to 1.12.0 collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
   intro:
     "My CV says AI coding agents write the code, while I own the specification, the review and the deploy. A claim like that needs evidence, so this page shows the system itself: what runs in the background, what it enforces, how it learns from its own failures, and where it stops. PG (Prompt-Guard) is not a project; it sits under all of them. Whatever repository an agent opens on my machine, the same rules apply: a change written by AI does not reach a product without passing automatic checks, the AI shows proof before it says “done”, and it uses passwords and keys without ever seeing them. Everything below runs today unless a section says otherwise. Two things do not: the release pipeline from version 1.7.0 has not had its first drill on a test project yet, and the scheduled routines are switched off until I fix their setup after a computer move. The whole system is a public repository you can install in five minutes.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
@@ -23,7 +23,7 @@ export const en: Content = {
     { n: "9", label: "specialist AI reviewers" },
     { n: "83", label: "tools that use no AI tokens" },
     { n: "757", label: "checks in the gate test battery" },
-    { n: "18", label: "public versions in 87 days" },
+    { n: "19", label: "public versions in 98 days" },
     { n: "32 / 58", label: "repos under strict branch protection" },
     { n: "193", label: "keys and passwords the AI never sees" },
   ],
@@ -51,7 +51,7 @@ export const en: Content = {
     },
     {
       title: "History and use",
-      blurb: "Eighteen versions, how to install it, and the honest limits.",
+      blurb: "Nineteen versions, how to install it, and the honest limits.",
     },
     tellPartEn,
   ],
@@ -270,6 +270,34 @@ export const en: Content = {
       ],
     },
     {
+      id: "scars-by-tool",
+      part: 1,
+      title: "Scars reach the register by a tool, not by memory",
+      lead: "A scar is a recorded failure together with the check that now stops it. Until December 18 a finding that reviewers kept getting fixed became a scar only if someone remembered to write it down. Now a script finds them.",
+      items: [
+        {
+          label: "What the tool looks for:",
+          body: "pg-scars reads past review runs and lists every rule that reviewers had fixed as a blocker or a major finding in at least two runs and that is still missing from the register. It also lists lessons with no link to a case, a gate or a rule. It uses no AI tokens.",
+        },
+        {
+          label: "Its first run:",
+          body: "19 recurring review rules were missing from the register. They are now 13 rows, because several were the same mistake under different names.",
+        },
+        {
+          label: "One name per mistake:",
+          body: "every register row lists its synonyms, and the review aggregator renames a reviewer's synonym to the canonical name before it counts. Two reviewers who name the same bug differently now count as agreeing, and the scar counts add up.",
+        },
+        {
+          label: "Status:",
+          body: "observe mode: the tool reports and blocks nothing. A session started in the system's own folder sees one line with the open candidates.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0028-blizny-mechanizm-observe.md",
+        text: "Read the decision record →",
+      },
+    },
+    {
       id: "guarding-the-guards",
       part: 1,
       title: "Guarding the guards",
@@ -391,6 +419,34 @@ export const en: Content = {
       ],
     },
     {
+      id: "model-routing",
+      part: 3,
+      title: "Which model and how much thinking, from one table",
+      lead: "Every subagent call can name a model and an effort level, that is, how long the model thinks. On December 18 I measured what my sessions actually did. The answer: almost never.",
+      items: [
+        {
+          label: "The baseline:",
+          body: "in 7 days, 4798 subagent calls. 5 of them set an effort level, 49 ran on haiku, and none followed a table, because there was no table: the rule lived in prose in four places that disagreed with each other.",
+        },
+        {
+          label: "One table:",
+          body: "now a kind of task maps to a model and an effort level. A lookup goes to sonnet with low effort, writing and review to sonnet with medium effort, hard reasoning and security to opus with high effort. Haiku is never used: the loader refuses a table that allows it.",
+        },
+        {
+          label: "Measured, not hoped for:",
+          body: "pg-route --eval reads the transcripts and reports how many calls follow the table, how many give no effort level, how many still use haiku and how often each route needs a second round of fixes. It suggests changes and never edits the table itself.",
+        },
+        {
+          label: "What it cannot do:",
+          body: "no hook can switch the model of a call, so the lever is the model and effort written explicitly into each call. The check is on January 18: more than 60 % of calls on the table, none on haiku, fewer than 20 % without an effort level. I do not know the result yet.",
+        },
+      ],
+      link: {
+        href: REPO_URL + "/blob/main/pg/adr/0027-routing-modeli-i-effort-observe.md",
+        text: "Read the decision record →",
+      },
+    },
+    {
       id: "proportionality",
       part: 3,
       title: "Proportionality: fewer blocks for the same safety",
@@ -476,6 +532,26 @@ export const en: Content = {
         {
           label: "A vault on my own hardware:",
           body: "193 API keys, tokens and logins live in a self-hosted vault. A bridge passes a value straight into the process that needs it, as an environment variable, so it never appears in the chat, the code or the logs. The command guard blocks a secret typed into a command, and the scans at commit time and in CI keep it that way.",
+        },
+      ],
+    },
+    {
+      id: "export-leak",
+      part: 4,
+      title: "A leak in a public pull request, and an exporter that now fails closed",
+      lead: "The public repository is built by a script that copies my private system and strips private data. On December 18 a pull request built by that script carried private disk paths and the name of a private project.",
+      items: [
+        {
+          label: "What happened:",
+          body: "the script's list of forbidden words knew names of people and firms, but not my disk paths or project names, so its own check reported zero problems. The pull request was closed without merging; none of it reached the main branch.",
+        },
+        {
+          label: "What changed:",
+          body: "the exporter now replaces my paths and project names in every spelling it knows, and a separate list of project names stops the whole export if any spelling is left. It fails closed: when in doubt, nothing goes out. The live file of coordinator lessons, which names clients, no longer goes out at all; the repository keeps a reviewed copy.",
+        },
+        {
+          label: "The scar:",
+          body: "the failure is a row in the register like every other one. A follow-up fix the same evening stopped the new rule from rewriting an ordinary word in a data file, a mistake the public CI caught.",
         },
       ],
     },
@@ -578,7 +654,11 @@ export const en: Content = {
         },
         {
           label: "What the first day taught:",
-          body: "19 lessons from the first day and 10 more from the three weeks after it, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. One message from the coordinator started a test run in the background while I was playing a game. A long render failed five times in one night, each time in a different check, and only one of them had been run beforehand. A render filled the shared disk from 40 to 22 GB free in an hour while nobody watched it.",
+          body: "19 lessons from the first day, 10 from the three weeks after it and 15 from one night of rendering a film on 15 December, each from a failure I saw. A few of them: three sessions acted as the coordinator at once. A session stopped at 82 % of its context window and nothing restarted it. A lenient verifier hid a failing source: 10 % with it, 36 % with a stricter one. One message from the coordinator started a test run in the background while I was playing a game. A long render failed five times in one night, each time in a different check, and only one of them had been run beforehand. A render filled the shared disk from 40 to 22 GB free in an hour while nobody watched it.",
+        },
+        {
+          label: "Changing the method instead of trying again:",
+          body: "when the same stage fails a second time, the coordinator stops the retries and asks why this kind of failure reaches the expensive stage at all. First a cheaper check placed before it, then a test of the measuring instrument itself on known-good examples, then a comparison of the setup with the tool's own docs. That night the film's audio was checked only after 30 minutes of rendering on the graphics card; now the same checks run in 6 minutes on the processor before the render starts. Each such fix goes into the lessons in the same turn and becomes an automatic check at the first safe moment. A lesson that never caught anything is dropped.",
         },
         {
           label: "What it is not:",
@@ -587,7 +667,7 @@ export const en: Content = {
       ],
       link: {
         href: REPO_URL + "/tree/main/pg/orchestrator",
-        text: "Read the protocol and the 29 lessons →",
+        text: "Read the protocol and the 44 lessons →",
       },
     },
 
@@ -624,7 +704,7 @@ export const en: Content = {
     {
       id: "history",
       part: 5,
-      title: "Eighteen versions in 87 days",
+      title: "Nineteen versions in 98 days",
       lead: "Each release answered something real: an audit, a comparison with other projects, a failure, or friction in my own work. The details of every version are in the public changelog.",
       figure: "versions",
       items: [
@@ -651,6 +731,10 @@ export const en: Content = {
         {
           label: "The whole system in the open (December 7):",
           body: "1.11.0 adds the parts that until then lived only on my laptop: the coordinator protocol for several sessions at once with its 29 lessons, the single-use virtual machine that runs pull request checks of private repositories on the laptop, and the check that stops a push which would spend paid GitHub minutes. It also adds a colour skill built on Sanzo Wada's dictionary of colour combinations.",
+        },
+        {
+          label: "Model choice, scars and a safer export (December 18):",
+          body: "1.12.0 routes every subagent call by one table of model and effort, finds recurring review findings missing from the register with a tool, and makes the exporter that builds the public repository fail closed after a pull request with private paths was closed unmerged.",
         },
       ],
     },
@@ -1134,6 +1218,7 @@ export const en: Content = {
         { day: 32, label: "Oct 14" },
         { day: 66, label: "Nov 17" },
         { day: 86, label: "Dec 7" },
+        { day: 97, label: "Dec 18" },
       ],
       points: [
         { v: "1.0.0", date: "Sep 12", day: 0, theme: "first public export of Prompt-Guard" },
@@ -1181,6 +1266,12 @@ export const en: Content = {
           date: "Dec 7",
           day: 86,
           theme: "the coordinator and the CI virtual machine in the open",
+        },
+        {
+          v: "1.12.0",
+          date: "Dec 18",
+          day: 97,
+          theme: "model choice by table, scars by tool, safer export",
         },
       ],
       caption:

@@ -45,6 +45,7 @@ export const Route = createFileRoute("/case-studies")({
         description:
           "Engineering case studies by Kamil Jan Włodarczyk, AI automation & implementation engineer. How real production systems were built: the problem, the decisions and rejected alternatives, how I knew it worked, and the honest trade-offs.",
         url: "https://kamiljan.com/case-studies",
+        image: "https://kamiljan.com/og/case-studies.png",
       }),
     ],
     links: [{ rel: "canonical", href: "https://kamiljan.com/case-studies" }],

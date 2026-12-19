@@ -71,6 +71,8 @@ const APLIKACJE_ROZBIERAJACE =
   "https://torzeszow.pl/news/aplikacje-ai-rozbierajace-ludzi-ze-zdjec-zakazane-od-2-grudnia-gdzie-zglosic-przerobke";
 const KSEF_BEZ_PRZEPISYWANIA =
   "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy";
+const DEEPFAKE_OCHRONA =
+  "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai";
 
 const MONITOR = {
   t: "img",
@@ -80,6 +82,1393 @@ const MONITOR = {
 } as const;
 
 export const POSTS: Post[] = [
+  {
+    slug: "claude-od-zera-darmowy-kurs",
+    date: "2026-12-30",
+    cover: {
+      src: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Okładka poradnika: napis Claude od zera i lista czterech poziomów, od czatu po mój system",
+        en: "Guide cover: the words Claude from scratch and a list of four levels, from the chat to my own system",
+      },
+    },
+    body: {
+      pl: {
+        title: "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
+        description:
+          "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude oraz mój system pracy. Dokładne kliknięcia, gotowe polecenia i rzeczy do sprawdzenia.",
+        lead: "Ten poradnik prowadzi przez 4 poziomy Claude: od założenia konta po AI, które pracuje, gdy Ciebie nie ma. Każdy krok ma kliknięcia, gotowe polecenia i rzecz do sprawdzenia. Nagrałem wszystko w jednym filmie, który trwa 2 godziny, a tu masz wersję do robienia krok po kroku. [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
+        blocks: [
+          {
+            t: "p",
+            text: "Poziomy to schody. Na pierwszym tylko pytasz, na drugim Claude sam zagląda do Twoich aplikacji, na trzecim robi rzeczy za Ciebie o stałej porze, a czwarty pokazuje, jak ja pracuję od środka. Nie musisz wchodzić na samą górę: jeśli dopiero zaczynasz, spokojnie skończ po drugim poziomie. Film dzieli się na rozdziały, więc przy każdej sekcji dałem link do miejsca, gdzie pokazuję to na ekranie.",
+          },
+          {
+            t: "youtube",
+            id: "LaEbM3B53w4",
+            title:
+              "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
+            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** wszystko o planach, cenach, limitach i funkcjach to stan na początek grudnia 2026 roku. Claude zmienia się co kilka tygodni, więc jeśli czytasz to później, coś mogło się przesunąć. Aktualną informację sprawdzisz w pomocy technicznej Anthropic albo po prostu zapytasz Claude, a on poszuka.",
+          },
+          {
+            t: "h2",
+            id: "start",
+            text: "Start: konto, prywatność i pierwsze pytanie",
+          },
+          {
+            t: "p",
+            text: 'Claude to asystent AI firmy Anthropic. Fachowo to duży model językowy, czyli program, który uczył się na ogromnej ilości tekstu i układa odpowiedź słowo po słowie, wybierając to, co najbardziej prawdopodobne. Z tego wynika jedna zasada na cały poradnik: model nie sprawdza faktów w żadnej bazie, więc potrafi je pomylić. Gdy ktoś mówi "Claude", ma na myśli albo model, który pisze odpowiedzi, albo aplikację, w której z nim rozmawiasz. Nazwę czytasz mniej więcej "Klod", bo to francuskie imię.',
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/toc1.webp",
+            alt: "Karta z filmu: spis treści startu, rozdziały Konto i pierwsze pytanie, z Kamilem w ramce w rogu",
+            caption: "Spis treści startu w filmie.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Z Claude korzystasz na trzy sposoby: w przeglądarce, w aplikacji na telefon i w aplikacji na komputer. Wszystkie trzy działają na darmowym planie i logujesz się wszędzie tym samym kontem, więc rozmowę zaczętą na telefonie skończysz na komputerze. Na start wystarczy przeglądarka albo telefon. Aplikacja na komputer przyda się dopiero na poziomie trzecim.",
+          },
+          {
+            t: "p",
+            text: "Konto zakładasz tak:",
+          },
+          {
+            t: "list",
+            items: [
+              "Wejdź na [claude.ai](https://claude.ai) albo pobierz aplikację z oficjalnego sklepu. Sprawdź, że wydawcą jest Anthropic, bo w sklepach jest sporo podróbek z podobną nazwą i ikoną.",
+              "Zaloguj się kontem Google albo adresem e-mail.",
+              "Podaj prawdziwy numer komórkowy i przepisz kod z SMS. Bez tego konta nie założysz, a numer z internetowej bramki nie zadziała.",
+              "Zanim napiszesz pierwszą wiadomość, wejdź w ustawienia prywatności. Sprawdź, czy Twoje rozmowy mogą służyć do ulepszania modeli, i wyłącz to, jeśli tego nie chcesz.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Do rozmowy nie wklejaj numeru PESEL, numeru konta, haseł, wyników badań ani danych klientów. Jeśli musisz pracować na takim dokumencie, zamień nazwiska i numery na coś ogólnego albo je zakryj. Krok po kroku zakładanie konta pokazuję w rozdziale [Jak założyć konto w Claude](https://www.youtube.com/watch?v=LaEbM3B53w4&t=534s).",
+          },
+          {
+            t: "p",
+            text: "Pierwsze pytanie piszesz inaczej niż w Google. Tam wpisujesz kilka słów kluczowych, tu piszesz pełne zdania, tak jakbyś mówił do kolegi, który zna się na temacie. Im więcej Claude wie o Twojej sytuacji, tym lepsza odpowiedź. Dobre polecenie, czyli po angielsku prompt, mówi, kim jesteś, czego potrzebujesz i w jakiej formie chcesz wynik.",
+          },
+          {
+            t: "code",
+            code: "Jadę z dwójką dzieci na tydzień nad morze w lipcu.\nCo spakować, żeby nie przesadzić?\nOdpowiedz krótko, w formie listy.",
+          },
+          {
+            t: "p",
+            text: "Zamiast dziesięciu linków dostajesz odpowiedź dopasowaną do siebie. Nie szukaj magicznej formułki: pisz, patrz na odpowiedź i poprawiaj. Rozdział [Jak zadać pierwsze pytanie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=676s) pokazuje to na żywo.",
+          },
+          {
+            t: "h2",
+            id: "poziom-1",
+            text: "Poziom 1: wszystko, co masz w samym czacie",
+          },
+          {
+            t: "p",
+            text: "Na tym poziomie niczego nie instalujesz ani nie podpinasz, a prawie wszystko działa za darmo. Przejdźmy przez funkcje po kolei, a przy każdej: co daje, czego potrzebujesz i co sprawdzić.",
+          },
+          {
+            t: "p",
+            text: 'Zdjęcie i dokument. Zrób telefonem zdjęcie pisma, które przyszło pocztą, zasłoń swoje dane i napisz: "Wyjaśnij mi prostym językiem, czego ode mnie chcą i do kiedy." Dostajesz trzy rzeczy: o co chodzi, co masz zrobić i jaki jest termin. To samo zadziała z paragonem, umową w PDF, instrukcją pralki po niemiecku albo zdjęciem tablicy po spotkaniu. Taka zdolność nazywa się multimodalnością. Jest w darmowym planie. Zobacz [rozdział o zdjęciu i dokumencie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=817s).',
+          },
+          {
+            t: "p",
+            text: "Tryb głosowy. Włączasz go w aplikacji na telefon, mówisz, a Claude odpowiada na głos i możesz mu przerwać w pół zdania. Inne języki niż angielski są w trybie głosowym wciąż w wersji testowej, więc zanim zaczniesz, sprawdź w ustawieniach głosu, czy jest tam polski. Język rozmowy wybierasz tam osobno od języka menu.",
+          },
+          {
+            t: "p",
+            text: "Wyszukiwanie w internecie. Gdy pytasz o coś, co dzieje się teraz, na przykład o ceny albo przepisy, Claude szuka w sieci i podaje linki do źródeł. Powiedz mu wprost, żeby podał, skąd to wie. Kliknij w link za każdym razem, gdy coś Cię zaskoczy. Jest też tryb Research, który robi wiele wyszukiwań jedno po drugim i po kilku minutach oddaje raport ze źródłami. Wymaga płatnego planu i zużywa limit szybciej niż zwykła rozmowa. Zobacz [rozdział o szukaniu w internecie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=994s).",
+          },
+          {
+            t: "code",
+            code: "Jakie są w tym roku zasady zwrotu towaru kupionego przez internet w Polsce?\nPodaj źródła i zaznacz, które informacje są oficjalne.",
+          },
+          {
+            t: "p",
+            text: "Zmyślanie. To jedyny rozdział, który polecam obejrzeć w całości. AI potrafi zmyślić przepis, liczbę albo cytat z pełnym przekonaniem, a nazywa się to halucynacją. W 2023 roku w Nowym Jorku prawnicy złożyli w sądzie pismo z wyrokami wymyślonymi przez ChatGPT, takie sprawy się nigdy nie odbyły, a sąd ukarał ich grzywną 5 tysięcy dolarów. Zasada brzmi: Claude pisze, a Ty odpowiadasz za fakty. Liczby, daty, przepisy i nazwiska sprawdzasz w źródle. Jak to robić, pokazuję w rozdziale [Dlaczego Claude zmyśla fakty](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+          },
+          {
+            t: "p",
+            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat z źródła, a obok kolumna "zgadza się / nie jestem pewien":',
+          },
+          {
+            t: "code",
+            code: "Dla każdego zdania odpowiedzi podaj w tabeli:\n1. cytat z mojego dokumentu, który je potwierdza,\n2. ocenę: zgadza się / nie jestem pewien / nie znalazłem.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** przy pieniądzach, zdrowiu i prawie zawsze sprawdź odpowiedź w źródle albo u człowieka, który się na tym zna. Umowa od Claude to szkic, a nie porada prawna. Grzyba z lasu też nie zjadaj tylko dlatego, że AI powiedziało, że jest jadalny.",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card1.webp",
+            alt: "Karta rozdziału z filmu: poziom 1, rozdział 6 z 39, Dlaczego Claude zmyśla fakty?",
+            caption: "Rozdział o zmyślaniu faktów.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: 'Pliki. Claude robi prawdziwe pliki: Excela, Worda, PowerPointa i PDF, które pobierasz zamiast kopiować tekst. Napisz na przykład: "Zrób mi arkusz z domowym budżetem na rok, kategorie wydatków, miesiące w kolumnach i sumy, które liczą się same." Otwórz plik i sprawdź, czy formuły działają. Jeśli nic się nie pojawia, wejdź w ustawienia, w zakładkę Capabilities, i włącz opcję Create and Edit Files (tworzenie i edycja plików). Szczegóły w rozdziale [Jak Claude robi Excela, Worda i PDF](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1298s).',
+          },
+          {
+            t: "p",
+            text: "Artefakty. To małe narzędzia i dokumenty, które powstają obok rozmowy, na przykład kalkulator wydatków na paliwo, quiz do słówek albo planer treningów. Możesz je zapisać i poprawiać kolejnymi wiadomościami. Artefakt możesz też udostępnić linkiem, a zmiany pojawiają się pod tym samym adresem, więc nie krążą pliki w 10 wersjach. Na darmowym planie udostępnisz linkiem dokumenty, slajdy i arkusze, jeśli konto ma co najmniej 30 dni. W filmie mówię, że nie jestem pewien, czy odbiorca bez konta otworzy taki link, więc przetestuj to na znajomym. [Rozdział o artefaktach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
+          },
+          {
+            t: "p",
+            text: "Claude Design. To osobne narzędzie do prezentacji i projektów wizualnych: po lewej rozmawiasz, po prawej powstaje projekt, który możesz klikać, komentować i eksportować do PDF albo PowerPointa. Jest też w darmowym planie, z mniejszym limitem. Najważniejsza rada: im dokładniej opiszesz, co ma być na slajdzie, jakie czcionki i ile slajdów, tym lepszy wynik. Wgraj swoje kolory, czcionki i logo jako system marki, a wszystko, co powstaje, będzie wyglądać jak Twoje. [Rozdział o Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card2.webp",
+            alt: "Karta rozdziału z filmu: poziom 1, rozdział 13 z 39, Czym jest Claude Design?",
+            caption: "Rozdział o Claude Design.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Pięć codziennych zastosowań, które możesz zrobić na darmowym planie. Każde zacznij od polecenia, które da się skopiować:",
+          },
+          {
+            t: "list",
+            items: [
+              'Wyjazd: "Lecę z Gdańska w lipcu, z dzieckiem, budżet taki i taki. Zrób plan dzień po dniu i porównanie lotów i hoteli w artefakcie." Cen i dostępności i tak sprawdź na stronie przewoźnika, zanim zapłacisz.',
+              'Posty: "Prowadzę mały sklep z rowerami. Zrób plan 20 postów na Facebooka na kwiecień, krótkie podpisy, bez hasztagów." Przeczytaj każdy tekst przed publikacją i usuń to, co brzmi jak napisane przez maszynę.',
+              'Pisma: "Przygotuj projekt reklamacji" albo umowy sprzedaży samochodu z danymi, ceną i warunkami. To szkic. Przy dużych pieniądzach pokaż go prawnikowi.',
+              "Komputer: opisz problem albo wrzuć zrzut ekranu z błędem. Zanim zgodzisz się na usunięcie czegokolwiek, zapytaj, co dokładnie to robi i czy da się to cofnąć, a ważne pliki skopiuj.",
+              'Nauka: "Wytłumacz mi fakturę za prąd jak komuś, kto nic o tym nie wie, a potem zadaj mi trzy pytania sprawdzające." Claude nie męczy się pytaniem zadanym dziesięć razy.',
+            ],
+          },
+          {
+            t: "p",
+            text: "Projekty i pamięć. Projekt to osobne miejsce na jedną sprawę, z własnymi dokumentami i instrukcją. Weźmy remont mieszkania: wgraj plan, wyceny i umowę z ekipą, a w instrukcji napisz, żeby pilnował budżetu i terminów. Od tej pory każda rozmowa w projekcie zna te dokumenty. Znajdziesz je w lewym menu pod nazwą Projects, a na darmowym planie możesz mieć ich najwyżej 5. W ustawieniach raz napiszesz, kim jesteś i jak Claude ma odpowiadać, a pamięć Claude buduje sam: zawsze zobaczysz, co pamięta, i możesz to poprawić albo usunąć. Zobacz [rozdział o projektach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2485s) i [o pamięci](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2611s).",
+          },
+          {
+            t: "code",
+            code: "Mam dwoje dzieci, pracuję jako księgowa, odpowiadaj mi krótko.\nZapamiętaj, że rok rozliczeniowy w mojej firmie zaczyna się w kwietniu.",
+          },
+          {
+            t: "p",
+            text: 'Pamięć z innego czatu. Jeśli używałeś ChatGPT, nie zaczynasz od zera. W ustawieniach Claude wybierz Import Pamięci, skopiuj gotowe polecenie, wklej je do ChatGPT, a odpowiedź wklej z powrotem do Claude. Dostępne w darmowym planie. Claude potrafi też przeszukać stare rozmowy ("Znajdź naszą rozmowę o umowie najmu i kontynuujmy"), a rozmowa w trybie incognito nie zapisuje się w historii i nie jest później przeszukiwana. [Rozdział o przenoszeniu pamięci](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2696s).',
+          },
+          {
+            t: "p",
+            text: "Model i wysiłek. W okienku czatu wybierasz model: najmocniejszy w tym filmie to Fable, za nim Opus i Sonnet, a najlżejszy to Haiku. Darmowy plan ma Sonnet i Haiku, a Opus i Fable są w płatnych planach. Obok wybierasz poziom wysiłku (low, medium, high, extra high, max): wyższy daje dokładniejsze odpowiedzi, ale trwa dłużej i szybciej zużywa limit. Na start zostaw ustawienia domyślne, a mocniejszy model i wyższy wysiłek włączaj dopiero przy trudnych rzeczach. [Którego modelu użyć](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
+          },
+          {
+            t: "p",
+            text: "Limity i cena. Claude liczy pracę w tokenach, czyli małych kawałkach tekstu. Im dłuższa rozmowa, tym więcej tekstu bierze pod uwagę przy każdej odpowiedzi, więc limit znika szybciej. Limity są dwa i mają je wszystkie plany: sesja, która odnawia się po 5 godzinach od pierwszej wiadomości, oraz limit tygodniowy wspólny dla przeglądarki, komputera i telefonu. Ile zostało, zobaczysz w ustawieniach w zakładce Usage. Cztery sposoby, żeby nie przepalać: nowy temat to nowa rozmowa, stałe dokumenty wgraj raz do projektu, do prostych rzeczy użyj lżejszego modelu i wrzucaj tylko potrzebne pliki. [Skąd się biorą limity](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+          },
+          {
+            t: "p",
+            text: "Cena według filmu: darmowy plan z limitami, plan Pro za około 20 dolarów miesięcznie, Max za 100 dolarów (5 razy więcej niż Pro) i Ultra za 200 dolarów dla osób pracujących z Claude na co dzień. Moja rada: jeśli przez 2 albo 3 tygodnie na darmowym planie regularnie trafiasz w limit, Claude Ci się naprawdę przydaje. Wtedy weź Pro na miesiąc i sprawdź, czy różnica jest warta pieniędzy. Gdy Claude nie odpowiada, najpierw sprawdź, czy to nie limit, a potem [status.claude.com](https://status.claude.com), gdzie Anthropic pokazuje awarie. [Ile kosztuje Claude](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
+          },
+          {
+            t: "p",
+            text: "Zadanie na koniec poziomu: zrób telefonem zdjęcie jakiegoś pisma albo rachunku i poproś Claude, żeby wytłumaczył je prostymi słowami. Sygnał do wejścia wyżej: łapiesz się na tym, że ciągle kopiujesz do Claude maile, pliki albo terminy z kalendarza.",
+          },
+          {
+            t: "h2",
+            id: "poziom-2",
+            text: "Poziom 2: Claude zagląda do Twoich aplikacji",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card3.webp",
+            alt: "Karta rozdziału z filmu: poziom 2, rozdział 4 z 19, Jak podpiąć Gmaila i kalendarz?",
+            caption: "Rozdział o Gmailu i kalendarzu.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Zasada na ten poziom: Claude widzi tylko to, co mu dasz, i tylko to, do czego Ty masz dostęp. Podpinasz pocztę, to widzi pocztę. Podpinaj tylko to, czego potrzebujesz, a firmowych danych nie podawaj bez zgody szefa albo działu IT. Zobacz [wstęp do poziomu drugiego](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3430s).",
+          },
+          {
+            t: "p",
+            text: "Konektor to gotowe połączenie Claude z aplikacją. W lewym menu wejdź w zakładkę Plugins, wyszukaj aplikację (jest ich ponad 1000), kliknij połącz i zaloguj się na swoje konto. Podpinasz raz. Na telefonie często trzeba podpiąć osobno, więc to sprawdź. Konektory z katalogu działają też na darmowym planie, ale własny konektor spoza katalogu dostaniesz tam tylko jeden. Za konektorami stoi standard o nazwie [MCP](https://modelcontextprotocol.io): mały program (serwer), który mówi Claude, gdzie jest poczta, gdzie pliki i jak z nich korzystać. Ty tylko klikasz połącz.",
+          },
+          {
+            t: "p",
+            text: "Gmail, Kalendarz i Dysk Google to pierwsza rzecz, którą podpina prawie każdy. Potem możesz pytać zwykłym językiem. Claude odpowiada z odnośnikami do konkretnych wiadomości, może przygotować odpowiedź, a nawet ją wysłać. [Rozdział o Gmailu i kalendarzu](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3581s).",
+          },
+          {
+            t: "code",
+            code: "Jakie mam spotkania w tym tygodniu i na które muszę coś przygotować?\nZnajdź maila od przewoźnika z numerem przesyłki.\nPrzygotuj odpowiedź na ostatnią wiadomość od klienta, ale jej nie wysyłaj.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** gdy Claude ma wysłać e-mail, domyślnie zapyta o zgodę. W trybie auto nie pyta o zgodę przed wysłaniem, a w trybie Bypass praktycznie wcale. Na początku zostań przy pytaniu o zgodę i nie dawaj Claude wysyłania poczty bez Twojego kliknięcia.",
+          },
+          {
+            t: "p",
+            text: 'Wbudowane połączenie z Google działa z jednym kontem naraz: drugie zastąpi pierwsze. Są dwa obejścia. Pierwsze to zewnętrzna firma, na przykład Composio, która robi jedno połączenie z wieloma kontami. Drugie, z którego sam korzystam, to własny serwer MCP na komputerze. Działa tylko przy włączonym komputerze i wymaga haseł aplikacji. Najprościej poproś Claude o pomoc: "Zrób mi multiskrzynkę, która łączy kilka kont Gmail przez serwer MCP, i powiedz mi, jakie konto aplikacji muszę podać i gdzie je znaleźć." Zobacz [rozdział o kilku kontach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3747s).',
+          },
+          {
+            t: "p",
+            text: "Jeśli Twoja firma pracuje na Microsoft, jest osobny konektor do Microsoft 365: Outlook, Teams, OneDrive i SharePoint. Claude potrafi też działać wewnątrz Excela, Worda, PowerPointa i Outlooka jako dodatek z boku okienka oraz przenosić dane między plikami, na przykład z arkusza do prezentacji. Według filmu potrzebny jest do tego płatny plan i zainstalowanie dodatku. Ja pracuję na Linuksie, więc tego nie pokazałem na żywo. [Rozdział o Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
+          },
+          {
+            t: "p",
+            text: 'Inne aplikacje to na przykład Notion (notatki i plany), Canva (grafiki), Slack (rozmowy w zespole) i Figma (projekty wyglądu). Zanim zbudujesz większy układ, poproś Claude o rozrysowanie: "Daj mi trzy sposoby, jak osiągnąć taki wynik, z plusami i minusami, w tym darmowy." Uważaj na konektory i skille pobrane z internetu od nieznanych osób: mogą wysyłać Twoje pliki do obcych. [Rozdział o aplikacjach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3952s).',
+          },
+          {
+            t: "p",
+            text: "Obrazy, muzyka i wideo. Claude sam nie robi zdjęć ani ilustracji, muzyki ani filmów. Jeśli chcesz tylko to, prościej będzie w ChatGPT albo Gemini. Ja używam Claude do wszystkiego, tylko podpinam narzędzia: do grafik fal.ai, do notatek ze spotkań Fireflies, a do muzyki i wideo lokalne silniki na komputerze. Z Canvą Claude zrobi gotowy projekt, ale często szuka drogi na skróty z gotowych szablonów, więc napisz wprost, że ma zrobić coś od zera. Gdy nagrywasz spotkanie, uprzedź uczestników, a cudzego głosu bez zgody nie używaj.",
+          },
+          {
+            t: "p",
+            text: "W planach firmowych Claude może dołączyć do spotkania w Google Meet jako widoczny uczestnik, od razu informuje wszystkich, że jest, robi notatki i rysuje tablicę z planem. To była wtedy wersja testowa. Poziom drugi zamknij zadaniem: podepnij jedną aplikację i sprawdź, czy realnie Ci pomaga, a nie jest tylko ciekawostką. Sygnał do wejścia wyżej: co tydzień prosisz Claude o to samo i za każdym razem tłumaczysz wszystko od nowa.",
+          },
+          {
+            t: "h2",
+            id: "poziom-3",
+            text: "Poziom 3: Claude pracuje za Ciebie",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card4.webp",
+            alt: "Karta rozdziału z filmu: poziom 3, rozdział 5 z 32, Jak Claude sam klika po stronach?",
+            caption: "Rozdział o Claude w przeglądarce.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: 'Czat to rozmowa krok po kroku. Zlecenie to cel, który opisujesz, a Claude sam pracuje na Twoich plikach, w przeglądarce i w podpiętych narzędziach, a Ty wracasz do gotowego wyniku. Praktyczna granica: jeśli sprawa zamyka się w kilku wiadomościach, to rozmowa, a jeśli to pół godziny pracy, na przykład "uporządkuj ten folder i zrób z niego raport", to zlecenie. W planach Pro, Max i Ultra Anthropic łączy czat i co-work w jedno. Dłuższe zadania działają na serwerach Anthropic, więc możesz zamknąć laptopa, a praca idzie dalej. Wyjątek: praca na plikach na Twoim komputerze wymaga włączonego komputera. [Czym różni się rozmowa od zlecenia](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4627s).',
+          },
+          {
+            t: "p",
+            text: "Kto go pilnuje? Domyślnie Claude pracuje w trybie auto: nie pyta o zgodę przy każdym kroku, a jego działania sprawdza automat. Przy ważnych plikach albo gdy coś ma zostać wysłane, przełącz w okienku wiadomości na tryb manual, wtedy pyta przed każdym działaniem. Opcja Bypass pyta jeszcze mniej. [Tryb auto i manual](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+          },
+          {
+            t: "p",
+            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (działa też w przeglądarkach na silniku Chrome, na przykład w Brave), logujesz się i otwierasz panel z boku. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
+          },
+          {
+            t: "code",
+            code: "Znajdź mi trzy oferty wynajmu samochodu w Gdańsku na przyszły weekend i porównaj ceny.",
+          },
+          {
+            t: "p",
+            text: 'Płatności i zakupy Claude zostawia Ci do potwierdzenia, więc nie omijaj tego na początku. Najważniejsze zagrożenie to prompt injection: na stronach albo w mailach bywają ukryte instrukcje, nawet białą, malutką czcionką, które mają oszukać model, żeby wykradł Twoje dane albo zrobił coś niebezpiecznego. Instrukcja w ustawieniach pomaga, ale nie daje gwarancji. Lepiej powiedz wprost: "Przy każdej niebezpiecznej akcji zatrzymaj się i poproś mnie o pozwolenie." I nie każ szukać podejrzanych rzeczy. [Zakupy i bezpieczeństwo](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). Cały rozdział o przeglądarce: [Jak Claude sam klika po stronach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+          },
+          {
+            t: "p",
+            text: "Zadania zaplanowane. Ustawiasz zadanie i godzinę, a Claude robi je sam: codziennie, co tydzień albo o wybranej porze. Pomysły: co rano krótki raport z poczty i kalendarza, co poniedziałek podsumowanie tego, co działo się w zespole, co piątek zestawienie wydatków. Płatny plan jest tu najprawdopodobniej potrzebny, a jeśli zadanie używa plików z Twojego komputera, komputer musi być włączony. Zadanie zaplanowane robi to, co raz mu opiszesz. [Jak Claude pracuje, gdy śpisz](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
+          },
+          {
+            t: "code",
+            code: "Codziennie o 7:30 przejrzyj moją pocztę i kalendarz.\nZrób krótki raport: co jest pilne, jakie mam dziś spotkania, na co muszę odpowiedzieć.",
+          },
+          {
+            t: "p",
+            text: 'Skill to zapisany sposób zrobienia konkretnej rzeczy: folder z instrukcjami, czasem ze skryptami. Jeśli co tydzień tłumaczysz Claude, jak ma wyglądać Twój raport, zapisz to raz. Skill robisz rozmową: dopracuj z Claude raport, aż będzie taki, jak chcesz, i napisz "Zapisz, jak to zrobiliśmy, jako skill". Ja dopisuję jeszcze: "Zapisz ścieżkę, którą przeszliśmy, jako lekcję", żeby nie powtarzać błędów. Dobry moment na skill to trzeci raz, gdy tłumaczysz to samo. MCP daje dostęp do narzędzia, a skill uczy, jak z niego dobrze korzystać. Skille działają w darmowym planie. [Czym jest skill](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5203s).',
+          },
+          {
+            t: "p",
+            text: "Skill [caveman](https://github.com/JuliusBrussee/caveman) sprawia, że Claude mówi jak jaskiniowiec: same konkrety, bez uprzejmości, więc zużywa mniej limitu. Używam go do pracy technicznej, a do tekstów dla ludzi zwykłego języka i skilla [Humanizer](https://github.com/blader/humanizer). Gotowe skille znajdziesz w zakładce Plugins, a cudze z internetu pobieraj tylko ze sprawdzonych źródeł: ukryte instrukcje w skillu mogą wykraść dane. Najlepiej zrób własny, na podstawie tego, co już ktoś zbudował. [Caveman i limit](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5353s).",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** [Desktop Commander](https://desktopcommander.app) to rozszerzenie niezależne od Anthropic, więc pobieraj je tylko z oficjalnej strony i szukaj oficjalnego repozytorium, a nie reklam. Daj mu dostęp do jednego folderu i poszerzaj go dopiero, gdy widzisz, że wszystko działa.",
+          },
+          {
+            t: "p",
+            text: 'Ręce na komputerze. Do pracy na plikach potrzebujesz aplikacji Claude na komputer ([pobierz tutaj](https://claude.com/download)), bo sama strona nie wystarczy. W aplikacji instalujesz rozszerzenia, a każde daje dostęp do konkretnej rzeczy, na przykład do folderu z fakturami. Desktop Commander jest najmocniejszym z nich: pisze i czyta pliki, uruchamia programy i pracuje w terminalu. Zacznij od prostego zadania na jednym folderze: "Znajdź w tym folderze niepotrzebne pliki, wypisz je i zdecyduj, które można bezpiecznie usunąć, ale niczego nie usuwaj bez mojej zgody." Przy takiej pracy używaj mocniejszego modelu, bo ryzyko błędu jest mniejsze. [Jak dać Claude ręce](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5602s).',
+          },
+          {
+            t: "p",
+            text: '[Obsidian](https://obsidian.md) to darmowy program do notatek, w którym każda notatka jest zwykłym plikiem na Twoim komputerze. To drugi, własny mózg AI: na początku pracy Claude czyta notatki i wie, jakie są projekty i zasady, a po pracy dopisuje nowe. Nie komplikuj tego, jak ja na początku. Wystarczy powiedzieć: "Tu jest folder Obsidiana, korzystaj z niego i zapisz to do stałej pamięci." Bez Obsidiana działa zwykły folder z plikami tekstowymi. [Obsidian jako mózg AI](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5933s).',
+          },
+          {
+            t: "p",
+            text: "Własne programy. Do tego służy [Claude Code](https://claude.com/product/claude-code): osobne narzędzie, w którym Claude pisze kod, uruchamia go i poprawia. Potrzebujesz płatnego planu i trochę wiedzy o architekturze i bezpieczeństwie, jeśli chcesz na tym zarabiać. Nie zaczynaj od tego, jeśli dopiero poznajesz AI, bo łatwo się zniechęcić. Mój system i programy: [kamiljan.com/claude](https://kamiljan.com/claude?utm_source=youtube&utm_medium=long&utm_campaign=kurs-claude), [GitHub](https://github.com/kamiljan11) oraz [Video Pipeline](https://github.com/kamiljan11/video-pipeline). [Czym jest Claude Code](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6112s).",
+          },
+          {
+            t: "p",
+            text: "Zadanie na koniec poziomu: weź jedną rzecz, którą robisz co tydzień albo codziennie, dopracuj ją z Claude i zamień w skill albo zadanie zaplanowane. Zaczynaj od małych uprawnień i dokładaj je, gdy widzisz, że wszystko działa.",
+          },
+          {
+            t: "h2",
+            id: "poziom-4",
+            text: "Poziom 4: mój system od kuchni",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card5.webp",
+            alt: "Karta z filmu: spis treści poziomu 4, Jak pracuję z Claude od środka, z Kamilem w ramce",
+            caption: "Spis treści poziomu czwartego.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Ten poziom nie jest potrzebny do dobrego korzystania z Claude. Pokazuje, z czego składa się moja codzienna praca, żebyś wiedział, że taka droga istnieje. Agent to Claude, który sam wykonuje zadania w wielu krokach: sięga po narzędzia, szuka, otwiera pliki i sprawdza wynik. Subagenci to pomocnicy, których główny Claude uruchamia do części pracy. U mnie najmocniejszy model robi plan i ryzykowne rzeczy, Opus na średnim wysiłku jest głównym agentem, a lżejsze Sonnety wykonują kolejne kroki. Haiku nie używam. [Claude jako zespół](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6594s).",
+          },
+          {
+            t: "p",
+            text: "Instrukcja to nie zabezpieczenie: Claude może o zasadzie zapomnieć. Dlatego są hooki, czyli małe programy uruchamiane w konkretnym momencie, na przykład zanim Claude wykona polecenie albo zanim powie, że skończył. U mnie sprawdzają, czy nie próbuje uruchomić niebezpiecznej komendy, i nie pozwalają mu zgłosić końca, dopóki nie sprawdzi swojej pracy. Drugi bezpiecznik to recenzenci: osobni agenci, którzy nie widzą rozmowy, w której praca powstała, więc nie da się ich przekonać tłumaczeniem. Mam ich dziewięciu i patrzą pod kątem bezpieczeństwa, wygody użytkownika i jakości kodu. [Hooki i zabezpieczenia](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6753s).",
+          },
+          {
+            t: "p",
+            text: "Gdy działa kilka rozmów naraz, łatwo się zgubić. Dlatego mam orkiestratora: jedna rozmowa, której jedynym zadaniem jest sprawdzać, gdzie co stoi, budzić zadania, które utknęły, i odpowiadać, co się dzieje. Całość nazwałem Higher Mind: ktoś pilnuje, ktoś wykonuje, ktoś inny sprawdza. Są w nim skille z zasadami, hooki, recenzenci, pamięć między rozmowami i testy, czyli małe programy sprawdzające, czy kod działa. Opis jest na [kamiljan.com/claude](https://kamiljan.com/claude?utm_source=youtube&utm_medium=long&utm_campaign=kurs-claude), a kod na [Coding Higher Mind](https://github.com/kamiljan11/coding-higher-mind). Sprawdź, czy działa u Ciebie, bo ja pracuję na Linuksie. [Wiele rozmów naraz](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6888s).",
+          },
+          {
+            t: "p",
+            text: "Gdy mnie nie ma, pracują zadania zaplanowane. Mam ich prawie 30: jedno raz w miesiącu sprawdza biblioteki pod kątem luk bezpieczeństwa, inne przegląda zmiany w kodzie, inne zbiera nowości o AI. Uwaga: zadanie zaplanowane potrafi po cichu przestać działać, więc mam osobny program, który sprawdza, czy się wykonują, wysyła powiadomienie na telefon i wznawia te, które można. Do tego prawie 30 małych programów w tle, tak zwanych cron albo timer, które robią kopie notatek, haseł i baz danych. [Cron i timery](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+          },
+          {
+            t: "p",
+            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube, Google Maps i Twilio (wirtualny numer i automatyczna sekretarka), a do grafik fal.ai. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+          },
+          {
+            t: "p",
+            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, tak że Claude go nigdy nie widzi. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+          },
+          {
+            t: "p",
+            text: "Kod trzymam na GitHubie, który zapisuje każdą wersję, więc zawsze wrócę do stanu sprzed zmiany. Do testów używam [Dockera](https://www.docker.com): aplikacja działa w odizolowanym kontenerze, więc testuję ją na kopii bazy na laptopie, a nie na tej, na której pracują klienci. Maszyna wirtualna to osobny komputer w komputerze: odpalam w niej testy zamiast płacić za minuty na cudzych serwerach, a jeśli kod jest zły, szkoda zostaje w maszynie. [GitHub](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7692s) i [maszyna wirtualna](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7833s).",
+          },
+          {
+            t: "p",
+            text: "Lokalne modele AI możesz zainstalować na swoim laptopie, a bez dostępu do internetu nie wyślą niczego w świat. Są jednak słabsze i wolniejsze niż Claude, więc to opcja na dane, których nie chcesz wysyłać do chmury. [Czy AI może działać lokalnie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) to darmowe narzędzie do automatyzacji, w którym łączysz aplikacje w łańcuchy z klocków. Robi zawsze dokładnie to samo krok po kroku, chyba że wstawisz w środku bramkę AI. U mnie działa cały czas w tle. [Czym jest n8n](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+          },
+          {
+            t: "h2",
+            id: "dalej",
+            text: "Co dalej po tym poradniku",
+          },
+          {
+            t: "p",
+            text: "Z całego filmu zapamiętaj trzy rzeczy z poziomu czwartego: zabezpieczenia, czyli hooki, które pilnują pracy; podział na mocny model, który planuje, i lżejsze, które wykonują; oraz zasadę, że hasła i klucze trzymasz w sejfie, a nie w rozmowie. Wszystkiego nie nauczysz się na raz. Potraktuj film jako mapę, a ten poradnik jako listę kroków do odhaczenia.",
+          },
+          {
+            t: "list",
+            items: [
+              "Poziom 1: konto, prywatność, zdjęcia i dokumenty, szukanie w sieci, pliki, artefakty, projekty i pamięć. Fakty sprawdzasz w źródle, a nowy temat to nowa rozmowa.",
+              "Poziom 2: konektory i MCP do poczty, kalendarza, Microsoft 365 i innych aplikacji. Podpinaj tylko to, czego potrzebujesz.",
+              "Poziom 3: zlecenia zamiast rozmów, Claude w przeglądarce, zadania zaplanowane, skille, Desktop Commander, Obsidian i Claude Code. Zaczynaj od małych uprawnień.",
+              "Poziom 4: agenci, hooki, recenzenci, orkiestrator, API, sejf na klucze, Docker i n8n. To mapa, nie obowiązek.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Film z nagraniem całości obejrzysz tutaj: [Claude od zera, darmowy kurs po polsku](https://www.youtube.com/watch?v=LaEbM3B53w4). Rozdziały pozwalają skoczyć tam, gdzie potrzebujesz, a nagrania ekranu krok po kroku będą w płatnym kursie, o którym piszę w opisie filmu. Cały mój system opisuję na [kamiljan.com/claude](https://kamiljan.com/claude?utm_source=youtube&utm_medium=long&utm_campaign=kurs-claude).",
+          },
+          {
+            t: "p",
+            text: "Którą jedną rzecz, którą robisz co tydzień, zamienisz najpierw w skill albo zadanie zaplanowane?",
+          },
+        ],
+      },
+      en: {
+        title: "Claude from scratch: 4 levels, from your first question to AI that works for you",
+        description:
+          "A free guide in Polish and English: account and privacy, chat, connectors, tasks for Claude and my own working setup. Exact clicks, ready prompts and things to check.",
+        lead: "This guide walks through 4 levels of Claude, from creating an account to AI that works while you are away. Every step has clicks, ready prompts and one thing to check. I recorded it all in one film of about 2 hours, and this is the version you can follow step by step. [Watch the film on YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
+        blocks: [
+          {
+            t: "p",
+            text: "The levels are stairs. On the first you only ask, on the second Claude looks into your apps, on the third it does things for you at a set time, and the fourth shows how I work from the inside. You do not have to climb to the top: if you are just starting, stopping after level two is perfectly fine. The film is split into chapters, so every section below links to the place where I show it on screen.",
+          },
+          {
+            t: "youtube",
+            id: "LaEbM3B53w4",
+            title:
+              "Claude from scratch: 4 levels, from your first question to AI that works for you",
+            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+          },
+          {
+            t: "p",
+            text: "**Warning:** everything about plans, prices, limits and features is the state at the beginning of December 2026. Claude changes every few weeks, so if you read this later, something may have moved. You can check the current state in Anthropic's help pages or simply ask Claude, who will look it up. (The film and its chapter titles are in Polish.)",
+          },
+          {
+            t: "h2",
+            id: "start",
+            text: "Start: account, privacy and your first question",
+          },
+          {
+            t: "p",
+            text: 'Claude is an AI assistant made by Anthropic. Technically it is a large language model: a program trained on an enormous amount of text that builds an answer word by word, choosing what is most probable. One rule for this whole guide follows from that: the model does not check facts in any database, so it can get them wrong. When people say "Claude", they mean either the model that writes the answers or the app in which you talk to it. It is a French name, read roughly as "Klod".',
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/toc1.webp",
+            alt: "Card from the film: the table of contents of the start part, chapters on the account and the first question, with Kamil in a frame in the corner",
+            caption: "Table of contents of the start part.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "You can use Claude in three ways: in a browser, in the phone app and in the desktop app. All three work on the free plan and you log in with the same account everywhere, so a conversation started on the phone can be finished on the computer. To start, a browser or a phone is enough. The desktop app only becomes useful at level three.",
+          },
+          {
+            t: "p",
+            text: "To create the account:",
+          },
+          {
+            t: "list",
+            items: [
+              "Go to [claude.ai](https://claude.ai) or install the app from an official store. Check that the publisher is Anthropic, because the stores are full of fakes with a similar name and icon.",
+              "Log in with a Google account or an e-mail address.",
+              "Give a real mobile number and type in the SMS code. Without it you cannot create the account, and a number from an internet gateway will not work.",
+              "Before you write the first message, open the privacy settings. Check whether your conversations may be used to improve the models, and switch that off if you do not want it.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Do not paste personal ID numbers, bank account numbers, passwords, test results or client data into the chat. If you must work on such a document, replace names and numbers with something generic or cover them. The chapter [How to create a Claude account](https://www.youtube.com/watch?v=LaEbM3B53w4&t=534s) shows the sign-up step by step.",
+          },
+          {
+            t: "p",
+            text: "You write the first question differently than in Google. There you type a few keywords, here you write full sentences, as if talking to a friend who knows the subject. The more Claude knows about your situation, the better the answer. A good prompt says who you are, what you need and in what form you want the result.",
+          },
+          {
+            t: "code",
+            code: "I am travelling with two kids to the seaside for a week in July.\nWhat should I pack so I do not overdo it?\nAnswer briefly, as a list.",
+          },
+          {
+            t: "p",
+            text: "Instead of ten links you get an answer fitted to you. Do not look for a magic formula: write, read the answer and adjust. The chapter [How to ask the first question](https://www.youtube.com/watch?v=LaEbM3B53w4&t=676s) shows it live.",
+          },
+          {
+            t: "h2",
+            id: "poziom-1",
+            text: "Level 1: everything you get in the chat itself",
+          },
+          {
+            t: "p",
+            text: "On this level you install and connect nothing, and almost everything works for free. We go through the features one by one, and for each of them: what it gives, what you need and what to check.",
+          },
+          {
+            t: "p",
+            text: 'Photo and document. Take a photo of a letter that came in the post, cover your personal data and write: "Explain in plain language what they want from me and by when." You get three things: what it is about, what you have to do and the deadline. The same works with a receipt, a PDF contract, a washing machine manual in German or a photo of a whiteboard after a meeting. This ability is called multimodality, and it is on the free plan. See the [chapter on the photo and the document](https://www.youtube.com/watch?v=LaEbM3B53w4&t=817s).',
+          },
+          {
+            t: "p",
+            text: "Voice mode. You switch it on in the phone app, you speak and Claude answers aloud, and you can interrupt it mid-sentence. Languages other than English are still in beta in voice mode, so before you start, check in the voice settings whether Polish is there. You choose the conversation language there, separately from the menu language.",
+          },
+          {
+            t: "p",
+            text: "Web search. When you ask about something happening now, such as prices or regulations, Claude searches the web and gives links to its sources. Tell it explicitly to say where it knows that from, and click the link whenever something surprises you. There is also a Research mode that runs many searches one after another and returns a report with sources after a few minutes. It needs a paid plan and uses your limit faster than a normal chat. See the [chapter on web search](https://www.youtube.com/watch?v=LaEbM3B53w4&t=994s).",
+          },
+          {
+            t: "code",
+            code: "What are this year's rules for returning goods bought online in Poland?\nGive sources and mark which pieces of information are official.",
+          },
+          {
+            t: "p",
+            text: "Made-up facts. This is the one chapter I recommend watching in full. AI can invent a regulation, a number or a quote with total confidence, and this is called a hallucination. In 2023 in New York, lawyers filed a court paper with rulings invented by ChatGPT, such cases never existed, and the court fined them 5 thousand dollars. The rule: Claude writes, you answer for the facts. Numbers, dates, regulations and names you check in the source. I show how in the chapter [Why Claude makes up facts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+          },
+          {
+            t: "p",
+            text: 'Two ways to lower the risk. First, paste your own material, for example the terms and conditions, and ask about it instead of asking from memory. Second, ask for a table in which every sentence has a quote from the source and a column "matches / not sure":',
+          },
+          {
+            t: "code",
+            code: "For every sentence of the answer, give in a table:\n1. a quote from my document that confirms it,\n2. a rating: matches / not sure / not found.",
+          },
+          {
+            t: "p",
+            text: "**Warning:** with money, health and law, always check the answer in the source or with a person who knows the subject. A contract from Claude is a draft, not legal advice. And do not eat a mushroom from the forest just because AI said it is edible.",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card1.webp",
+            alt: "Chapter card from the film: level 1, chapter 6 of 39, why Claude makes up facts",
+            caption: "The chapter on made-up facts.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: 'Files. Claude makes real files: Excel, Word, PowerPoint and PDF that you download instead of copying text. Write for example: "Make me a spreadsheet with a home budget for the year, expense categories, months in columns and sums that calculate themselves." Open the file and check that the formulas work. If nothing appears, open the settings, the Capabilities tab, and switch on the option Create and Edit Files. Details in the chapter [How Claude makes Excel, Word and PDF](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1298s).',
+          },
+          {
+            t: "p",
+            text: "Artifacts. These are small tools and documents that appear next to the conversation, for example a fuel cost calculator, a vocabulary quiz or a training planner. You can save them and improve them with further messages. You can also share an artifact with a link, and changes appear under the same address, so files do not circulate in 10 versions. On the free plan you can share documents, slides and spreadsheets by link if the account is at least 30 days old. In the film I say I am not sure whether a person without an account can open such a link, so test it on a friend. [Chapter on artifacts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
+          },
+          {
+            t: "p",
+            text: "Claude Design. A separate tool for presentations and visual projects: you talk on the left, and on the right the project appears, which you can click, comment on and export to PDF or PowerPoint. It is also on the free plan, with a smaller limit. The key advice: the more exactly you describe what goes on the slide, which fonts and how many slides, the better the result. Upload your colours, fonts and logo as a brand system, and everything that is made will look like yours. [Chapter on Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card2.webp",
+            alt: "Chapter card from the film: level 1, chapter 13 of 39, what Claude Design is",
+            caption: "The chapter on Claude Design.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "Five everyday uses you can do on the free plan. Start each with a prompt you can copy:",
+          },
+          {
+            t: "list",
+            items: [
+              'Travel: "I fly from Gdansk in July, with a child, budget so and so. Make a day by day plan and a comparison of flights and hotels in an artifact." Check prices and availability on the carrier\'s page before you pay.',
+              'Posts: "I run a small bicycle shop. Make a plan of 20 Facebook posts for April, short captions, no hashtags." Read every text before publishing and remove whatever sounds machine-written.',
+              'Letters: "Prepare a draft complaint" or a car sale contract with the data, price and terms. It is a draft. With big money, show it to a lawyer.',
+              "Computer: describe the problem or upload a screenshot of the error. Before you agree to delete anything, ask what exactly it does and whether it can be undone, and copy important files.",
+              'Learning: "Explain my electricity bill like to someone who knows nothing about it, then ask me three check questions." Claude does not get tired of a question asked ten times.',
+            ],
+          },
+          {
+            t: "p",
+            text: "Projects and memory. A project is a separate place for one matter, with its own documents and instructions. Take a flat renovation: upload the plan, the quotes and the contract with the crew, and write in the instructions that it should watch the budget and the deadlines. From then on every conversation in the project knows those documents. You find them in the left menu under Projects, and on the free plan you can have at most 5. In the settings you write once who you are and how Claude should answer, and Claude builds the memory itself: you can always see what it remembers and correct or delete it. See the [chapter on projects](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2485s) and [on memory](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2611s).",
+          },
+          {
+            t: "code",
+            code: "I have two children, I work as an accountant, answer me briefly.\nRemember that my company's financial year starts in April.",
+          },
+          {
+            t: "p",
+            text: 'Memory from another chat. If you used ChatGPT, you do not start from zero. In the Claude settings choose Import Memory, copy the ready prompt, paste it into ChatGPT and paste its answer back into Claude. It is available on the free plan. Claude can also search old conversations ("Find our conversation about the rental contract and let us continue"), and a conversation in incognito mode is not saved in the history and is not searched later. [Chapter on moving memory](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2696s).',
+          },
+          {
+            t: "p",
+            text: "Model and effort. In the chat box you choose a model: the strongest in this film is Fable, then Opus and Sonnet, and the lightest is Haiku. The free plan has Sonnet and Haiku, while Opus and Fable are in paid plans. Next to it you choose an effort level (low, medium, high, extra high, max): a higher one gives more precise answers but takes longer and uses the limit faster. At the start leave the defaults, and switch on a stronger model and higher effort only for hard things. [Which model to use](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
+          },
+          {
+            t: "p",
+            text: "Limits and price. Claude counts work in tokens, small pieces of text. The longer the conversation, the more text it considers with each answer, so the limit disappears faster. There are two limits and every plan has them: a session that renews 5 hours after your first message, and a weekly limit shared by the browser, the computer and the phone. You see what is left in the settings, in the Usage tab. Four ways not to burn it: a new topic is a new conversation, upload fixed documents once to a project, use a lighter model for simple things and upload only the files you need. [Where limits come from](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+          },
+          {
+            t: "p",
+            text: "The price according to the film: a free plan with limits, the Pro plan for about 20 dollars a month, Max for 100 dollars (5 times more than Pro) and Ultra for 200 dollars for people who work with Claude daily. My advice: if for 2 or 3 weeks on the free plan you regularly hit the limit, Claude is truly useful to you. Then take Pro for a month and check whether the difference is worth the money. When Claude does not answer, first check whether it is the limit, and then [status.claude.com](https://status.claude.com), where Anthropic shows outages. [How much Claude costs](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
+          },
+          {
+            t: "p",
+            text: "Homework for the end of the level: take a photo of some letter or bill and ask Claude to explain it in simple words. The signal to move up: you catch yourself constantly copying e-mails, files or calendar dates into Claude.",
+          },
+          {
+            t: "h2",
+            id: "poziom-2",
+            text: "Level 2: Claude looks into your apps",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card3.webp",
+            alt: "Chapter card from the film: level 2, chapter 4 of 19, how to connect Gmail and the calendar",
+            caption: "The chapter on Gmail and the calendar.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "The rule for this level: Claude sees only what you give it, and only what you have access to. Connect your mail and it sees your mail. Connect only what you need, and do not give company data without your boss's or IT department's consent. See the [introduction to level two](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3430s).",
+          },
+          {
+            t: "p",
+            text: "A connector is a ready connection between Claude and an app. In the left menu open the Plugins tab, search for an app (there are over 1000), click connect and log in to your account. You connect once. On the phone you often have to connect separately, so check that. Connectors from the catalogue also work on the free plan, but a custom connector from outside the catalogue you get only one there. Behind connectors stands a standard called [MCP](https://modelcontextprotocol.io): a small program (a server) that tells Claude where the mail is, where the files are and how to use them. You only click connect.",
+          },
+          {
+            t: "p",
+            text: "Gmail, Google Calendar and Google Drive are the first thing almost everybody connects. After that you can ask in plain language. Claude answers with links to specific messages, can prepare a reply and can even send it. [Chapter on Gmail and the calendar](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3581s).",
+          },
+          {
+            t: "code",
+            code: "What meetings do I have this week and which of them need preparation?\nFind the e-mail from the carrier with the parcel number.\nPrepare a reply to the latest message from the client, but do not send it.",
+          },
+          {
+            t: "p",
+            text: "**Warning:** when Claude is to send an e-mail, it asks for your consent by default. In auto mode it does not ask before sending, and in Bypass mode practically never. At the start stay with asking for consent and do not let Claude send mail without your click.",
+          },
+          {
+            t: "p",
+            text: 'The built-in Google connection works with one account at a time: a second one replaces the first. There are two workarounds. The first is an outside company, for example Composio, which makes one connection to many accounts. The second, which I use, is my own MCP server on the computer. It works only when the computer is on and needs app passwords. The easiest is to ask Claude for help: "Make me a multi-mailbox that joins several Gmail accounts through an MCP server, and tell me which app account I must give and where to find it." See the [chapter on several accounts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3747s).',
+          },
+          {
+            t: "p",
+            text: "If your company works on Microsoft, there is a separate Microsoft 365 connector: Outlook, Teams, OneDrive and SharePoint. Claude can also work inside Excel, Word, PowerPoint and Outlook as an add-in at the side of the window and move data between files, for example from a spreadsheet to a presentation. According to the film you need a paid plan and the add-in installed. I work on Linux, so I did not show this live. [Chapter on Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
+          },
+          {
+            t: "p",
+            text: 'Other apps are for example Notion (notes and plans), Canva (graphics), Slack (team chat) and Figma (interface design). Before you build a bigger setup, ask Claude to sketch it: "Give me three ways to reach this result, with pros and cons, including a free one." Be careful with connectors and skills downloaded from the internet from unknown people: they can send your files to strangers. [Chapter on apps](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3952s).',
+          },
+          {
+            t: "p",
+            text: "Images, music and video. Claude itself does not make photos or illustrations, music or films. If that is all you want, ChatGPT or Gemini will be simpler. I use Claude for everything, I just connect tools: fal.ai for graphics, Fireflies for meeting notes, and local engines on the computer for music and video. With Canva Claude makes a finished design, but it often takes shortcuts from ready templates, so say explicitly that it should make something from scratch. When you record a meeting, tell the participants, and do not use somebody's voice without consent.",
+          },
+          {
+            t: "p",
+            text: "In company plans Claude can join a Google Meet meeting as a visible participant, immediately tells everyone it is there, takes notes and draws a board with the plan. That was a beta version at the time. Close level two with a task: connect one app and check whether it truly helps you rather than being just a curiosity. The signal to move up: every week you ask Claude for the same thing and every time explain everything from scratch.",
+          },
+          {
+            t: "h2",
+            id: "poziom-3",
+            text: "Level 3: Claude works for you",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card4.webp",
+            alt: "Chapter card from the film: level 3, chapter 5 of 32, how Claude clicks through websites by itself",
+            caption: "The chapter on Claude in the browser.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: 'A chat is a conversation step by step. A task is a goal you describe, and Claude works by itself on your files, in the browser and in connected tools while you come back to a finished result. The practical boundary: if the matter closes in a few messages, it is a conversation, and if it is half an hour of work, for example "tidy this folder and make a report from it", it is a task. In the Pro, Max and Ultra plans Anthropic merges chat and co-work into one. Longer tasks run on Anthropic\'s servers, so you can close the laptop and the work goes on. The exception: work on files on your computer needs the computer to be on. [How a conversation differs from a task](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4627s).',
+          },
+          {
+            t: "p",
+            text: "Who watches it? By default Claude works in auto mode: it does not ask for consent at every step, and its actions are checked by an automatic checker. With important files, or when something is to be sent, switch to manual mode in the message box, and then it asks before every action. The Bypass option asks even less. [Auto and manual mode](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+          },
+          {
+            t: "p",
+            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it also works in Chrome based browsers, for example Brave), log in and open the side panel. You write what it should do, and it clicks, types and fills in forms.",
+          },
+          {
+            t: "code",
+            code: "Find me three car rental offers in Gdansk for next weekend and compare the prices.",
+          },
+          {
+            t: "p",
+            text: 'Claude leaves payments and purchases to your confirmation, so do not bypass that at the start. The biggest threat is prompt injection: on websites or in e-mails there are sometimes hidden instructions, even in tiny white text, meant to trick the model into stealing your data or doing something dangerous. An instruction in the settings helps but gives no guarantee. Better say it plainly: "Before any dangerous action, stop and ask me for permission." And do not send it looking for suspicious things. [Purchases and safety](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). The whole browser chapter: [How Claude clicks through websites by itself](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+          },
+          {
+            t: "p",
+            text: "Scheduled tasks. You set a task and a time, and Claude does it on its own: daily, weekly or at a chosen hour. Ideas: every morning a short report from mail and calendar, every Monday a summary of what happened in the team, every Friday a list of the week's expenses. A paid plan is most probably needed here, and if the task uses files from your computer, the computer must be on. A scheduled task does what you describe once. [How Claude works while you sleep](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
+          },
+          {
+            t: "code",
+            code: "Every day at 7:30 go through my mail and calendar.\nMake a short report: what is urgent, what meetings I have today, what I must answer.",
+          },
+          {
+            t: "p",
+            text: 'A skill is a saved way of doing one specific thing: a folder with instructions, sometimes with scripts. If every week you explain to Claude how your report should look, save it once. You make a skill by talking: refine the report with Claude until it is as you want and write "Save how we did this as a skill". I add: "Save the path we took as a lesson", so that mistakes are not repeated. A good moment for a skill is the third time you explain the same. MCP gives access to a tool, and a skill teaches how to use that tool well. Skills work on the free plan. [What a skill is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5203s).',
+          },
+          {
+            t: "p",
+            text: "The [caveman](https://github.com/JuliusBrussee/caveman) skill makes Claude talk like a caveman: only facts, no politeness, so it uses less of the limit. I use it for technical work, and for texts for people I use normal language and the [Humanizer](https://github.com/blader/humanizer) skill. Ready skills are in the Plugins tab, and skills from the internet you should download only from trusted sources: hidden instructions in a skill can steal data. It is best to make your own, based on what somebody has already built. [Caveman and the limit](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5353s).",
+          },
+          {
+            t: "p",
+            text: "**Resource:** [Desktop Commander](https://desktopcommander.app) is an extension independent of Anthropic, so download it only from the official site and look for the official repository, not ads. Give it access to one folder and widen it only when you see everything works.",
+          },
+          {
+            t: "p",
+            text: 'Hands on the computer. For work on files you need the Claude app for the computer ([download here](https://claude.com/download)), because the website alone is not enough. In the app you install extensions, and each gives access to one specific thing, for example the folder with invoices. Desktop Commander is the strongest of them: it writes and reads files, runs programs and works in the terminal. Start with a simple task on one folder: "Find unneeded files in this folder, list them and decide which can be safely deleted, but delete nothing without my consent." For such work use a stronger model, because the risk of a mistake is lower. [How to give Claude hands](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5602s).',
+          },
+          {
+            t: "p",
+            text: '[Obsidian](https://obsidian.md) is a free note taking program in which every note is an ordinary file on your computer. It is a second, own brain for AI: at the start of work Claude reads the notes and knows the projects and rules, and after work it adds new ones. Do not complicate it the way I did at first. It is enough to say: "Here is the Obsidian folder, use it and save that to permanent memory." Without Obsidian an ordinary folder with text files works. [Obsidian as an AI brain](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5933s).',
+          },
+          {
+            t: "p",
+            text: "Your own programs. For that there is [Claude Code](https://claude.com/product/claude-code): a separate tool in which Claude writes code, runs it and fixes it. You need a paid plan and some knowledge of architecture and security if you want to earn on it. Do not start with it if you are only learning AI, because it is easy to get discouraged. My system and programs: [kamiljan.com/claude](https://kamiljan.com/claude?utm_source=youtube&utm_medium=long&utm_campaign=kurs-claude), [GitHub](https://github.com/kamiljan11) and [Video Pipeline](https://github.com/kamiljan11/video-pipeline). [What Claude Code is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6112s).",
+          },
+          {
+            t: "p",
+            text: "Homework for the end of the level: take one thing you do weekly or daily, refine it with Claude and turn it into a skill or a scheduled task. Start with small permissions and add them when you see everything works.",
+          },
+          {
+            t: "h2",
+            id: "poziom-4",
+            text: "Level 4: my system from the inside",
+          },
+          {
+            t: "img",
+            src: "/blog/claude-od-zera-darmowy-kurs/card5.webp",
+            alt: "Card from the film: table of contents of level 4, how I work with Claude from the inside, with Kamil in a frame",
+            caption: "Table of contents of level four.",
+            width: 1600,
+            height: 900,
+          },
+          {
+            t: "p",
+            text: "You do not need this level to use Claude well. It shows what my daily work consists of, so you know such a road exists. An agent is Claude that carries out tasks by itself in many steps: it reaches for tools, searches, opens files and checks the result. Subagents are helpers the main Claude starts for part of the work. In my setup the strongest model makes the plan and handles risky things, Opus on medium effort is the main agent, and lighter Sonnets carry out the next steps. I do not use Haiku. [Claude as a team](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6594s).",
+          },
+          {
+            t: "p",
+            text: "An instruction is not a safeguard: Claude can forget a rule. That is why there are hooks, small programs run at a specific moment, for example before Claude executes a command or before it says it has finished. In my setup they check that it does not try to run a dangerous command, and they do not let it report the end until it has checked its work. The second safeguard is reviewers: separate agents who do not see the conversation in which the work was made, so they cannot be persuaded by an explanation. I have nine of them, and they look at security, user comfort and code quality. [Hooks and safeguards](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6753s).",
+          },
+          {
+            t: "p",
+            text: "When several conversations run at once, it is easy to get lost. That is why I have an orchestrator: one conversation whose only job is to check where everything stands, wake tasks that got stuck and answer what is going on. I named the whole thing Higher Mind: someone watches, someone executes, someone else checks. It has skills with rules, hooks, reviewers, memory between conversations and tests, small programs that check whether the code works. The description is at [kamiljan.com/claude](https://kamiljan.com/claude?utm_source=youtube&utm_medium=long&utm_campaign=kurs-claude) and the code at [Coding Higher Mind](https://github.com/kamiljan11/coding-higher-mind). Check whether it works for you, because I work on Linux. [Many conversations at once](https://www.youtube.com/watch?v=LaEbM3B53w4&t=6888s).",
+          },
+          {
+            t: "p",
+            text: "When I am away, scheduled tasks work. I have almost 30: one checks once a month the libraries for security holes, another reviews code changes, another collects AI news. Note: a scheduled task can quietly stop working, so I have a separate program that checks whether they run, sends a phone notification and resumes those that can be resumed. On top of that almost 30 small programs in the background, called cron or timers, which back up notes, passwords and databases. [Cron and timers](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+          },
+          {
+            t: "p",
+            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube, Google Maps and Twilio APIs (a virtual number and an automatic receptionist), and fal.ai for graphics. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+          },
+          {
+            t: "p",
+            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude never sees it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+          },
+          {
+            t: "p",
+            text: "I keep code on GitHub, which saves every version, so I can always go back to the state before a change. For testing I use [Docker](https://www.docker.com): the application runs in an isolated container, so I test it on a copy of the database on the laptop and not on the one the clients work on. A virtual machine is a separate computer inside the computer: I run tests in it instead of paying for minutes on someone else's servers, and if the code is bad, the damage stays in the machine. [GitHub](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7692s) and [the virtual machine](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7833s).",
+          },
+          {
+            t: "p",
+            text: "Local AI models you can install on your own laptop, and without internet access they send nothing out into the world. They are weaker and slower than Claude, though, so it is an option for data you do not want to send to the cloud. [Can AI run locally](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) is a free automation tool in which you join apps into chains of blocks. It always does exactly the same, step by step, unless you put an AI gate in the middle. In my setup it runs in the background all the time. [What n8n is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+          },
+          {
+            t: "h2",
+            id: "dalej",
+            text: "What next after this guide",
+          },
+          {
+            t: "p",
+            text: "From the whole film remember three things from level four: safeguards, that is hooks that watch the work; the split between a strong model that plans and lighter ones that execute; and the rule that passwords and keys live in a vault, not in a conversation. You will not learn everything at once. Treat the film as a map and this guide as a list of steps to tick off.",
+          },
+          {
+            t: "list",
+            items: [
+              "Level 1: account, privacy, photos and documents, web search, files, artifacts, projects and memory. You check facts in the source, and a new topic is a new conversation.",
+              "Level 2: connectors and MCP for mail, calendar, Microsoft 365 and other apps. Connect only what you need.",
+              "Level 3: tasks instead of conversations, Claude in the browser, scheduled tasks, skills, Desktop Commander, Obsidian and Claude Code. Start with small permissions.",
+              "Level 4: agents, hooks, reviewers, orchestrator, API, a vault for keys, Docker and n8n. It is a map, not an obligation.",
+            ],
+          },
+          {
+            t: "p",
+            text: "You can watch the whole recording here: [Claude from scratch, a free course in Polish](https://www.youtube.com/watch?v=LaEbM3B53w4). The chapters let you jump where you need, and the step by step screen recordings will be in the paid course described in the film's description.",
+          },
+          {
+            t: "p",
+            text: "Which one thing that you do every week will you turn first into a skill or a scheduled task?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-13 (published blocks read from the live page on 2026-12-17, because
+    // the panel's read-only client returns HTTP 500 since 2026-12-10; not the draft)
+    slug: "deepfake-jak-sie-chronic",
+    date: "2026-12-13",
+    external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/deepfake-jak-sie-chronic/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu, z napisem: Fałszywy policjant na wideo. Jak chronić się przed AI?",
+        en: "A man looks at his phone in disbelief, with the Polish title: a fake police officer on video. How to protect yourself from AI?",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Deepfake'i z ministrami i fałszywy policjant na wideo. Jak chronić się przed atakami AI. Mój tekst na toRzeszów.pl",
+        description:
+          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” wygenerowany przez AI namówił kobietę do wpłaty 50 tys. zł. Napisałem dla toRzeszów.pl, jak się chronić: trzy poziomy ochrony.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sztuczna inteligencja pomaga oszustom i szpiegom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "20 listopada 2026 r., po ostrzeżeniach na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako **deepfake'i**. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie. Według policji nagranie było deepfakiem. Pieniądze udało się zablokować.",
+          },
+          {
+            t: "p",
+            text: "Rządowe sprawozdanie o cyberbezpieczeństwie za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**. Według Microsoftu w wiadomość phishingową przygotowaną automatycznie przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Zastrzeż PESEL** w aplikacji mObywatel. Zastrzeżenie działa od razu i jest bezpłatne.",
+              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska.",
+              "**Rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
+              "**Włącz weryfikację dwuetapową**, zacznij od poczty i mediów społecznościowych, a zdjęcia i dokumenty chroń kopią zapasową według zasady 3:2:1.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście są trzy poziomy ochrony: dziesięć minut z telefonem, pół godziny przy komputerze i kroki, przy których przyda się ktoś, kto zna się na komputerach. Na początek: jeszcze dziś zastrzeż PESEL i włącz weryfikację dwuetapową na poczcie, to razem kwadrans.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "Deepfakes of ministers and a fake police officer on video. How to protect yourself from AI attacks. My article on toRzeszów.pl",
+        description:
+          "After an alert in Podkarpacie, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on how AI helps scammers and spies and what each of us can do about it. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: 'AI did not invent new scams. It makes old ones look and sound far more convincing. A Polish government report calls it a "force multiplier" for attackers, and a 58-year-old woman paid **50,000 PLN** after a video call with a man in a police uniform that the police say was a deepfake. The money was blocked in time.',
+          },
+          {
+            t: "p",
+            text: "The article gives three levels of protection: ten minutes with your phone (restrict your PESEL number in mObywatel, forward suspicious texts to 8080, hang up and call back), half an hour at the computer (two-step verification, a leak check, a different password for every service) and steps to do with someone who knows computers (3:2:1 backups, new router passwords).",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "ile-naprawde-kosztuje-ai-w-firmie",
+    date: "2026-12-13",
+    cover: {
+      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+      width: 1080,
+      height: 1350,
+      alt: {
+        pl: "Grafika: 20 dolarów z cennika to cena na próbę, ile naprawdę kosztuje AI w firmie",
+        en: "Graphic: 20 dollars from the price list is a trial price, what AI really costs a company",
+      },
+    },
+    body: {
+      pl: {
+        title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+        description:
+          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem, ile AI naprawdę kosztuje małą firmę w pierwszym miesiącu: limity, dane, opis procesów, błędy, pomiar czasu i wdrożenie, ze źródłami.",
+        lead: "Większość ludzi powie, że AI kosztuje 20 dolarów miesięcznie. Policzyłem rachunek małej firmy, która pisze oferty z AI: w pierwszym miesiącu wychodzi 1500 zł. Niżej 6 kosztów spoza cennika, każdy ze źródłem i z tym, czego nie zmieściłem w filmie. Sam płacę za AI 15 razy więcej niż 20 dolarów, a abonament i tak jest najmniej ważną liczbą na moim rachunku. [Obejrzyj film na YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "Przykład w filmie jest prosty: mała firma pisze oferty dla klientów. Szuka cen, przepisuje opisy, poprawia szczegóły. Zespół spędza na tym 50 godzin miesięcznie. Właściciel słyszy, że AI napisze ofertę w minutę, i kupuje abonament. Sprawdźmy, ile go to naprawdę kosztuje.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "abonament",
+            text: "Abonament i limity: 20 dolarów to cena na próbę",
+          },
+          {
+            t: "p",
+            text: "Do nauki AI wystarczy darmowa wersja. Przestaje wystarczać w trzech sytuacjach: kiedy wklejasz dane klientów, kiedy limit kończy się w środku pracy i kiedy z AI korzysta cały zespół, każdy po swojemu. Mała firma, która pisze oferty, zwykle jest we wszystkich trzech naraz.",
+          },
+          {
+            t: "p",
+            text: "Z mojego doświadczenia sensownie zaczyna się od planu za 100 dolarów. I na nim limit odnawia się co 5 godzin, więc potrafi przerwać pracę w połowie. Sam mam dwa konta, jedno za 200 i drugie za 100 dolarów, i też dobijam do limitów. Do tego mam osobne konta dla każdego klienta.",
+          },
+          {
+            t: "p",
+            text: "Jak to wygląda dziś w [cenniku Claude](https://claude.com/pricing): plan Pro kosztuje 20 dolarów przy płatności co miesiąc i 17 dolarów miesięcznie przy płatności z góry za rok. Plan Max za 100 dolarów daje 5 razy więcej użycia niż Pro, liczone w oknie 5 godzin i w oknie tygodniowym. Cenniki zmieniają się często, więc przed zakupem sprawdź je sam.",
+          },
+          {
+            t: "p",
+            text: "Jest też haczyk, którego w cenniku nie widać: za tę samą cenę możesz z dnia na dzień dostać mniej AI. Anthropic [ogłosił 28 lipca 2025](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) drugi limit, tygodniowy, obok tego, który odnawia się co 5 godzin. Nowy limit wszedł w życie pod koniec sierpnia, a firma szacowała, że dotknie mniej niż 5 % subskrybentów. Cena została ta sama, a dla tych, którzy pracują z AI cały dzień, pracy mieściło się w niej zauważalnie mniej.",
+          },
+          {
+            t: "p",
+            text: "Kiedy limit się kończy, zostają dwa wyjścia i oba kosztują. Możesz płacić za każde użycie osobno przez API, co przy intensywnej pracy wychodzi drożej niż abonament. Albo zmieniasz narzędzie. Tylko że im dłużej pracujesz na jednym, tym trudniej się przesiąść, a przesiadka to godziny, za które ktoś płaci.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** nie opieraj całej firmy na jednym narzędziu. Trzymaj instrukcje, opisy procesów i polecenia w zwykłych plikach tekstowych, a nie tylko w ustawieniach jednej aplikacji. Wtedy przesiadka kosztuje mniej godzin, bo opis firmy przenosisz razem z sobą.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Grafika: 20 dolarów z cennika to cena na próbę, darmowa wersja, plan za 100 dolarów i godziny ludzi",
+            caption: "Abonament to najmniej ważna liczba na rachunku.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "dane",
+            text: "Dane: prywatne konta wynoszą wiedzę z firmy",
+          },
+          {
+            t: "p",
+            text: "Przy wyborze planu jest rzecz ważniejsza od limitów: dane. Inżynierowie Samsunga wkleili do czatu AI tajny kod firmy. Kod trafił na serwery innej firmy i nikt w Samsungu nie miał już nad nim kontroli. [Samsung ograniczył potem ChatGPT i podobne narzędzia](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) na firmowych telefonach, tabletach i komputerach. Było to w maju 2023.",
+          },
+          {
+            t: "p",
+            text: "Mała firma ma ten sam problem w mniejszej skali. W ofertach są ceny, rabaty i nazwiska klientów. Jeśli pracownicy piszą oferty na prywatnych kontach, ich rozmowy mogą służyć do uczenia AI.",
+          },
+          {
+            t: "p",
+            text: "Co dokładnie mówią zasady? Anthropic [zmienił warunki dla kont prywatnych](https://www.anthropic.com/news/updates-to-our-consumer-terms): rozmowy z planów Free, Pro i Max trafiają do uczenia modeli, jeśli użytkownik ma włączone to ustawienie. Wybór robi każdy sam w ustawieniach prywatności i może go zmienić w każdej chwili. Zmiana nie dotyczy planów firmowych Team i Enterprise ani API, bo te działają na warunkach komercyjnych.",
+          },
+          {
+            t: "p",
+            text: "W planie firmowym nikogo nie trzeba pilnować, bo tam [domyślnie nie ma uczenia modeli na treściach firmy](https://claude.com/pricing). Na prywatnych kontach musiałby o tym pamiętać każdy pracownik z osobna.",
+          },
+          {
+            t: "p",
+            text: "Prywatne konta mają jeszcze jedną wadę. Kiedy pracownik odchodzi, jego rozmowy z AI na prywatnym koncie odchodzą razem z nim, a w nich wiedza o firmie, której często nikt inny nie zapisał.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** zanim wybierzesz plan, sprawdź trzy rzeczy. Na jakich kontach pracuje dziś zespół. Czy na tych kontach jest włączone uczenie modeli. Czy po odejściu pracownika jego rozmowy zostają w firmie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Grafika: prywatne konto AI wynosi wiedzę firmy, Samsung, konta prywatne, plan firmowy i odejście pracownika",
+            caption: "Sprawdź dziś ustawienia swojego konta.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "opis-firmy",
+            text: "Opis firmy: pierwszy koszt, którego nie ma na fakturze",
+          },
+          {
+            t: "p",
+            text: "Abonament kupiony, teraz zaczynają się koszty, których na fakturze nie ma. Zanim AI napisze pierwszą dobrą ofertę, ktoś musi mu opisać firmę. To trudniejsze, niż brzmi.",
+          },
+          {
+            t: "p",
+            text: "Wdrożenia robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
+          },
+          {
+            t: "p",
+            text: "Jedna wersja to jeszcze nie wszystko. Ludzie opisują idealny dzień, spokojny poniedziałek rano. A potem ktoś jest chory, brakuje towaru, klient dzwoni w połowie zamówienia. Tego AI nie zgadnie, bo bez danych zakłada najbardziej prawdopodobny scenariusz.",
+          },
+          {
+            t: "p",
+            text: "Mam to na własnej skórze. Aplikację dla warsztatów samochodowych budowałem z założeniem, że nad jednym samochodem pracuje jeden mechanik. W warsztacie okazało się, że czasem pracuje dwóch. Miałem wszystko pięknie zanotowane, a i tak musiałem przebudować część logiki. Człowiek nauczyłby się tego w biegu. AI zna tylko to, co dostanie na piśmie, więc wyjątki też trzeba dopisać.",
+          },
+          {
+            t: "p",
+            text: "Wszystkiego nie da się wypytać za pierwszym razem, dlatego Arek jedzie do firmy czasem kilka razy. Na jeden prosty proces przyjmuję na start 10 godzin, razem z nauką samego narzędzia. To absolutna dolna granica. Płaci się raz, ale w żadnym budżecie jej realnie nie ma.",
+          },
+          {
+            t: "p",
+            text: "Jeśli zaczynasz sam, wyjątki łatwiej wyciągnąć pytaniami o to, co poszło nie tak, niż o to, jak powinno być:",
+          },
+          {
+            t: "list",
+            items: [
+              "Co w tym procesie zepsuło się ostatnio i kto to naprawił?",
+              "Co robisz, kiedy brakuje towaru albo danych od klienta?",
+              "Kto Cię zastępuje, kiedy chorujesz, i skąd wie, co robić?",
+              "Co klient najczęściej zmienia w połowie zamówienia?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Grafika: 4 osoby opisały 4 wersje procesu, idealny poniedziałek, wyjątki i AI bez danych",
+            caption: "Ktoś z zewnątrz ustala jedną wersję, potem opisuje ją dla AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "bledy",
+            text: "Błędy: kto płaci, gdy AI pomyli cenę",
+          },
+          {
+            t: "p",
+            text: "Firma opisana, AI pisze oferty. Wtedy pojawia się następny koszt: błędy. AI potrafi wpisać do oferty złą cenę i zrobić to bardzo pewnym tonem. Fachowo nazywa się to halucynacją: AI składa odpowiedź, która brzmi wiarygodnie, ale nie sprawdza, czy jest prawdziwa.",
+          },
+          {
+            t: "p",
+            text: "Kto odpowiada za taki błąd? Firma, która z AI korzysta. Przekonała się o tym Air Canada. Jej chatbot obiecał klientowi zwrot części pieniędzy za bilet, choć takiej zasady nie było. Linia tłumaczyła się, że za słowa chatbota nie odpowiada. [Trybunał w Kolumbii Brytyjskiej](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) uznał inaczej i w lutym 2024 kazał jej zapłacić nieco ponad 650 dolarów kanadyjskich odszkodowania. Kwota mała, zasada jasna.",
+          },
+          {
+            t: "p",
+            text: "Cena, którą wpisało AI, wiąże firmę. Dlatego każdą ofertę ktoś musi przeczytać, zanim trafi do klienta. Najbezpieczniej, gdy AI w ogóle nie wymyśla cen, tylko bierze je z cennika, który ktoś utrzymuje, a człowiek przed wysłaniem sprawdza zgodność.",
+          },
+          {
+            t: "p",
+            text: "Są też błędy, których czytanie nie wyłapie, bo wychodzą dopiero po miesiącach. Na początku pracy z AI miałem w systemie mechanizm, który po jakimś czasie sam usuwał dane. Nie wiedziałem o nim. Wynikał z chęci trzymania się zasad RODO, bardzo sumiennie, powiedziałbym, że nadgorliwie. Aplikacja działała pół roku, wszyscy byli zadowoleni, aż pewnego dnia zniknęła nam połowa bazy klientów.",
+          },
+          {
+            t: "p",
+            text: "**Uwaga:** takich miejsc szukaj od pierwszego dnia. Każdy mechanizm, który sam coś usuwa, nadpisuje albo wysyła, sprawdź na kopii danych, zanim puścisz go na prawdziwe. Zapytaj AI wprost, co w systemie dzieje się samo, bez kliknięcia człowieka, a każdą odpowiedź sprawdź w kodzie.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Grafika: za błąd AI płaci firma, nie chatbot, sprawa Air Canada i usunięta połowa bazy klientów",
+            caption: "Cena, którą wpisało AI, wiąże firmę.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "czas",
+            text: "Czas: zmierz, zanim uwierzysz",
+          },
+          {
+            t: "p",
+            text: "Czytanie ofert i szukanie takich miejsc zajmuje czas. Ile? W [ankiecie Pax8](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % decydentów z małych i średnich firm przyznało, że osobiście spędza 3 godziny tygodniowo lub więcej na sprawdzaniu, poprawianiu i weryfikowaniu pracy AI. Ankieta objęła 1150 osób z firm zatrudniających od 5 do 499 osób w USA, Wielkiej Brytanii, Niemczech i Szwecji.",
+          },
+          {
+            t: "p",
+            text: "Dla przykładowej firmy liczę ostrożniej: polecenia, czytanie ofert i poprawki to 10 godzin miesięcznie. U mnie tego czasu nie ubywa, choć pracuję z AI od rana do wieczora. Mam własny system, w którym jedno AI pilnuje pracy pozostałych, i bywa, że rano robota z nocy jest zrobiona. Ale przy trudniejszych rzeczach i tak siedzę i patrzę, czy całość idzie w dobrym kierunku.",
+          },
+          {
+            t: "p",
+            text: "Skąd więc filmy, w których AI robi aplikację w 5 minut? Zwykle mówią prawdę, tylko że powstaje prototyp: ładne ekrany, które działają, dopóki wszystko idzie zgodnie z planem. Aplikacje, które buduję, zajmują od 3 do 6 miesięcy. Tę dla warsztatów budowałem około 6 miesięcy: około 70 ekranów, płatności, osobne konta dla właściciela i pracowników, około 250 do 400 godzin pracy z narzędziem.",
+          },
+          {
+            t: "p",
+            text: "Właściciel godzi się na te koszty, bo liczy, że AI odda mu więcej czasu, niż zabierze. Tylko skąd będzie wiedział? [Badanie METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sprawdziło 16 doświadczonych programistów na ich własnych projektach. Przed startem spodziewali się, że AI przyspieszy ich o 24 %. Zmierzony czas pokazał, że z AI zadania trwały o 19 % dłużej. Po wszystkim i tak oceniali, że AI przyspieszyło ich o 20 %. W filmie mówię o 20 % dłużej, liczba z badania to 19 %.",
+          },
+          {
+            t: "p",
+            text: "Narzędzia mieli starsze niż dzisiejsze, a [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) sam zaznacza, że te wyniki są już nieaktualne. Wniosek zostaje: AI daje złudzenie szybkości. Skoro mylą się zawodowcy, pomyli się też właściciel firmy.",
+          },
+          {
+            t: "p",
+            text: "**Zasób:** przez miesiąc zapisuj, ile trwa jedna oferta z AI i ile bez niego. Wystarczy arkusz z czterema kolumnami: data, zadanie, z AI czy bez, minuty. Po miesiącu masz liczbę zamiast poczucia.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Grafika: programiści byli pewni, że AI ich przyspiesza, zmierzony czas pokazał, że pracowali wolniej",
+            caption: "Badanie METR: poczucie kontra pomiar.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "wdrozenie",
+            text: "Wdrożenie kończy się miesiąc później",
+          },
+          {
+            t: "p",
+            text: "Właściciel sprawdza jeszcze drugą rzecz: czy ludzie w ogóle z AI korzystają. Nieużywane narzędzie nie oddaje ani godziny. Nie ma nic droższego niż narobić się przy wdrożeniu i pozwolić ludziom wrócić do starych nawyków.",
+          },
+          {
+            t: "p",
+            text: "Z Arkiem mamy zasadę: wdrożenie kończy się wtedy, kiedy ludzie używają narzędzia przynajmniej miesiąc później, bez przypomnienia. Do tego czasu stara metoda działa równolegle, żeby firma nie stanęła, kiedy coś się wysypie. W tym samym rozwiązaniu jest panel, w którym widać, czy ludzie naprawdę z niego korzystają, i gdzie są wąskie gardła.",
+          },
+          {
+            t: "p",
+            text: "Taki panel nie musi być skomplikowany. Wystarczy, że pokazuje, kto i kiedy ostatnio użył narzędzia i ile zadań przez nie przeszło w tygodniu. Osoba, która dawno go nie używała, to sygnał do rozmowy, a nie do upomnienia: zwykle coś w narzędziu nie pasuje do jej prawdziwej pracy.",
+          },
+          {
+            t: "h2",
+            id: "rachunek",
+            text: "Rachunek: 1500 zł w pierwszym miesiącu",
+          },
+          {
+            t: "p",
+            text: "Mamy wszystkie liczby. W pierwszym miesiącu AI kosztuje przykładową firmę 1500 zł, a nie 20 dolarów. Składa się na to abonament za zespół, około 500 zł, i 20 godzin ludzi po 50 zł: 10 na start i 10 na polecenia, czytanie i poprawki. 50 zł to ostrożna, przykładowa stawka. Ktoś, kto zawodowo prowadzi AI w firmach, bierze kilka razy więcej, więc w wielu firmach ten koszt będzie wyższy.",
+          },
+          {
+            t: "p",
+            text: "Po drugiej stronie stoi odzyskany czas. Jeśli AI przejmie połowę pisania ofert, czyli 25 z 50 godzin miesięcznie, pierwszy miesiąc zwykle kończy się lekkim minusem. Od drugiego godziny na start odpadają i rachunek wychodzi na plus. Na początku wszystko spowalnia, bo każdy się uczy i przestawia.",
+          },
+          {
+            t: "p",
+            text: "Cały ten plus stoi na założeniu, że AI przejmie połowę pracy. To nie jest pewne. W [ankiecie oddziału Fed w St. Louis](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) użytkownicy generatywnego AI oszczędzali średnio 5,4 % czasu pracy, czyli przy 40 godzinach tygodniowo około 2,2 godziny tygodniowo, mniej więcej 9 godzin miesięcznie. Przy takim wyniku przykładowa firma dopłacałaby do AI co miesiąc.",
+          },
+          {
+            t: "p",
+            text: "Średnia nic Ci nie powie o Twojej firmie. Wybierz jeden proces, który zabiera najwięcej czasu, i zacznij od niego. Dopiero na jednym widać, czy AI coś daje. Wpisz abonament, godziny ludzi i to, ile czasu AI ma oddać. Jeśli wyjdzie, że u Ciebie się nie zwraca, to też dobra wiadomość, bo wiesz to, zanim wydasz pieniądze.",
+          },
+          {
+            t: "list",
+            items: [
+              "Abonament: 20 dolarów to cena na próbę, sensowny start to plan za 100 dolarów, a limity potrafią się zmienić bez zmiany ceny.",
+              "Dane: plan firmowy domyślnie nie uczy AI na danych firmy, prywatne konta trzeba pilnować.",
+              "Opis firmy: co najmniej 10 godzin na jeden prosty proces, razem z wyjątkami.",
+              "Błędy: cena wpisana przez AI wiąże firmę, każdą ofertę ktoś czyta.",
+              "Czas: mierz przez miesiąc, z AI i bez, zamiast ufać poczuciu.",
+              "Wdrożenie: kończy się, gdy ludzie używają narzędzia miesiąc później bez przypomnienia.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Cały rachunek, krok po kroku, pokazuję w filmie: [obejrzyj na YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Który z tych kosztów był dla Ciebie największym zaskoczeniem?",
+          },
+        ],
+      },
+      en: {
+        title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+        description:
+          "A 20 dollar subscription is the smallest part of the bill. I worked out what AI really costs a small company in its first month: limits, data, describing processes, errors, measuring time and rollout, with sources.",
+        lead: "Most people will say AI costs 20 dollars a month. I worked out the bill of a small company that writes quotes with AI: the first month comes to 1500 PLN. Below: 6 costs missing from the price list, each with a source and what did not fit in the film. I pay 15 times more than 20 dollars for AI, and the subscription is still the least important number on my bill. [Watch the film on YouTube](https://youtu.be/6sbutNsnNws).",
+        blocks: [
+          {
+            t: "p",
+            text: "The example in the film is simple: a small company writes quotes for its clients. It looks up prices, rewrites descriptions, fixes details. The team spends 50 hours a month on it. The owner hears that AI writes a quote in a minute and buys a subscription. Let us check what it really costs.",
+          },
+          {
+            t: "youtube",
+            id: "6sbutNsnNws",
+            title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+          },
+          {
+            t: "h2",
+            id: "subscription",
+            text: "Subscription and limits: 20 dollars is a trial price",
+          },
+          {
+            t: "p",
+            text: "The free version is enough to learn AI. It stops being enough in three situations: when you paste client data, when the limit runs out in the middle of work, and when the whole team uses AI, each in their own way. A small company that writes quotes is usually in all three at once.",
+          },
+          {
+            t: "p",
+            text: "In my experience a sensible start is the 100 dollar plan. Even there the limit resets every 5 hours, so it can stop you halfway through a task. I have two accounts myself, one for 200 and one for 100 dollars, and I still hit the limits. I also keep separate accounts for each client.",
+          },
+          {
+            t: "p",
+            text: "What the [Claude price list](https://claude.com/pricing) says today: Pro costs 20 dollars billed monthly or 17 dollars a month billed yearly. Max at 100 dollars gives 5 times the usage of Pro, counted in a 5 hour window and a weekly window. Prices change often, so check them yourself before you buy.",
+          },
+          {
+            t: "p",
+            text: "There is a catch the price list does not show: for the same price you can get less AI overnight. On 28 July 2025 Anthropic [announced a second, weekly limit](https://techcrunch.com/2025/07/28/anthropic-unveils-new-rate-limits-to-curb-claude-code-power-users/) next to the one that resets every 5 hours. It took effect at the end of August, and the company estimated it would affect fewer than 5 % of subscribers. The price stayed the same; for people who work with AI all day, noticeably less work fit into it.",
+          },
+          {
+            t: "p",
+            text: "When the limit runs out, you have two ways out and both cost money. You can pay for every use separately through the API, which for heavy work costs more than the subscription. Or you switch tools. But the longer you work on one, the harder it is to move, and moving takes hours someone pays for.",
+          },
+          {
+            t: "p",
+            text: "**Note:** do not build the whole company on one tool. Keep instructions, process descriptions and prompts in plain text files, not only in the settings of one app. Then switching costs fewer hours, because you take the description of your company with you.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/rachunek.webp",
+            alt: "Graphic: 20 dollars from the price list is a trial price, the free version, the 100 dollar plan and people's hours",
+            caption: "The subscription is the least important number on the bill.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "data",
+            text: "Data: private accounts carry company knowledge out the door",
+          },
+          {
+            t: "p",
+            text: "When you choose a plan, one thing matters more than limits: data. Samsung engineers pasted secret company code into an AI chat. The code ended up on another company's servers and nobody at Samsung controlled it any more. [Samsung then restricted ChatGPT and similar tools](https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak) on company phones, tablets and computers. That was in May 2023.",
+          },
+          {
+            t: "p",
+            text: "A small company has the same problem on a smaller scale. Quotes contain prices, discounts and client names. If employees write quotes on private accounts, their chats may be used to train AI.",
+          },
+          {
+            t: "p",
+            text: "What do the rules say? Anthropic [changed its consumer terms](https://www.anthropic.com/news/updates-to-our-consumer-terms): chats from Free, Pro and Max plans are used to train models when the user has that setting on. Each person chooses in the privacy settings and can change it at any time. The change does not apply to the Team and Enterprise plans or the API, which run under commercial terms.",
+          },
+          {
+            t: "p",
+            text: "On a business plan nobody has to be policed, because there is [no model training on company content by default](https://claude.com/pricing). On private accounts every employee would have to remember it on their own.",
+          },
+          {
+            t: "p",
+            text: "Private accounts have one more flaw. When an employee leaves, their AI chats on a private account leave with them, and with them knowledge about the company that often nobody else wrote down.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** before you choose a plan, check three things. Which accounts the team uses today. Whether model training is on for those accounts. Whether an employee's chats stay in the company after they leave.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/prywatne-konta.webp",
+            alt: "Graphic: a private AI account carries company knowledge out, Samsung, private accounts, business plan and an employee leaving",
+            caption: "Check your account settings today.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "describing-the-company",
+            text: "Describing the company: the first cost that is not on the invoice",
+          },
+          {
+            t: "p",
+            text: "The subscription is bought; now the costs that are not on the invoice begin. Before AI writes its first good quote, someone has to describe the company to it. That is harder than it sounds.",
+          },
+          {
+            t: "p",
+            text: "I do rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
+          },
+          {
+            t: "p",
+            text: "One version is not everything. People describe an ideal day, a quiet Monday morning. Then someone is ill, stock is missing, a client calls in the middle of an order. AI will not guess that, because without data it assumes the most likely scenario.",
+          },
+          {
+            t: "p",
+            text: "I learned this first hand. I built my app for car workshops on the assumption that one mechanic works on one car. In the workshop it turned out that sometimes two do. I had everything neatly written down and still had to rebuild part of the logic. A person would learn this on the fly. AI knows only what it gets in writing, so the exceptions have to be written down too.",
+          },
+          {
+            t: "p",
+            text: "You cannot ask about everything the first time, which is why Arek sometimes visits a company several times. For one simple process I assume 10 hours to start, including learning the tool. That is the absolute minimum. You pay it once, but it is in nobody's budget.",
+          },
+          {
+            t: "p",
+            text: "If you start on your own, exceptions come out more easily when you ask what went wrong rather than how it should work:",
+          },
+          {
+            t: "list",
+            items: [
+              "What broke in this process recently, and who fixed it?",
+              "What do you do when stock or client data is missing?",
+              "Who covers for you when you are ill, and how do they know what to do?",
+              "What do clients most often change halfway through an order?",
+            ],
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cztery-wersje.webp",
+            alt: "Graphic: 4 people described 4 versions of one process, the ideal Monday, exceptions and AI without data",
+            caption: "Someone from outside agrees on one version, then describes it for AI.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "errors",
+            text: "Errors: who pays when AI gets a price wrong",
+          },
+          {
+            t: "p",
+            text: "The company is described and AI writes quotes. Then the next cost appears: errors. AI can put a wrong price in a quote and do it in a very confident tone. The technical term is hallucination: AI puts together an answer that sounds credible but does not check whether it is true.",
+          },
+          {
+            t: "p",
+            text: "Who is liable for such an error? The company that uses AI. Air Canada found that out. Its chatbot promised a customer a partial refund on a ticket, although no such rule existed. The airline argued it was not responsible for what the chatbot said. [A British Columbia tribunal](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling/) disagreed and in February 2024 ordered it to pay just over 650 Canadian dollars in damages. A small sum, a clear rule.",
+          },
+          {
+            t: "p",
+            text: "A price written by AI binds the company. So someone has to read every quote before it reaches the client. It is safest when AI does not invent prices at all but takes them from a price list someone maintains, and a person checks they match before sending.",
+          },
+          {
+            t: "p",
+            text: "There are also errors reading will not catch, because they show up only months later. Early in my work with AI I had a mechanism in a system that deleted data on its own after a while. I did not know about it. It came from wanting to follow GDPR, very conscientiously, I would say overzealously. The app ran for half a year, everyone was happy, until one day half of our client base was gone.",
+          },
+          {
+            t: "p",
+            text: "**Note:** look for such places from day one. Any mechanism that deletes, overwrites or sends something on its own, test on a copy of the data before you let it touch the real thing. Ask AI directly what happens in the system without a human click, and check every answer in the code.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/kto-placi.webp",
+            alt: "Graphic: the company pays for an AI error, not the chatbot, the Air Canada case and half a client base deleted",
+            caption: "A price written by AI binds the company.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "time",
+            text: "Time: measure before you believe",
+          },
+          {
+            t: "p",
+            text: "Reading quotes and hunting for such places takes time. How much? In a [Pax8 survey](https://www.pax8.com/en-us/news-post/pax8-research-finds-small-businesses-are-building-ai-faster-than-they-can-govern-it/) 55 % of decision makers at small and mid-sized companies said they personally spend 3 hours a week or more reviewing, editing or fact-checking AI work. It covered 1150 people at companies with 5 to 499 employees in the US, the UK, Germany and Sweden.",
+          },
+          {
+            t: "p",
+            text: "For the example company I count more cautiously: prompts, reading quotes and fixes take 10 hours a month. My own time does not shrink, although I work with AI from morning till night. I have my own system in which one AI checks the work of the others, and sometimes the work from the night is done by morning. But with harder things I still sit and watch whether it is heading the right way.",
+          },
+          {
+            t: "p",
+            text: "So where do the videos come from in which AI builds an app in 5 minutes? They usually tell the truth, but what you get is a prototype: nice screens that work as long as everything goes to plan. The apps I build take 3 to 6 months. The workshop app took me about 6 months: about 70 screens, payments, separate accounts for the owner and the staff, about 250 to 400 hours of work with the tool.",
+          },
+          {
+            t: "p",
+            text: "The owner accepts these costs because he expects AI to give back more time than it takes. But how will he know? [The METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) followed 16 experienced developers on their own projects. Before starting they expected AI to speed them up by 24 %. Measured time showed that with AI tasks took 19 % longer. Afterwards they still believed AI had sped them up by 20 %.",
+          },
+          {
+            t: "p",
+            text: "In the film I say 20 % longer; the [study's figure](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) is 19 %.",
+          },
+          {
+            t: "p",
+            text: "Their tools were older than today's, and [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) itself notes these results are out of date. The lesson stands: AI gives an illusion of speed. If professionals get it wrong, so will a company owner.",
+          },
+          {
+            t: "p",
+            text: "**Resource:** for a month, write down how long one quote takes with AI and without it. A sheet with four columns is enough: date, task, with or without AI, minutes. After a month you have a number instead of a feeling.",
+          },
+          {
+            t: "img",
+            src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/pomiar.webp",
+            alt: "Graphic: developers were sure AI sped them up, measured time showed they worked slower",
+            caption: "The METR study: feeling versus measurement.",
+            width: 1080,
+            height: 1350,
+          },
+          {
+            t: "h2",
+            id: "rollout",
+            text: "A rollout ends a month later",
+          },
+          {
+            t: "p",
+            text: "The owner checks a second thing: whether people use AI at all. An unused tool gives back no hours. Nothing is more expensive than putting in the work on a rollout and then letting people go back to old habits.",
+          },
+          {
+            t: "p",
+            text: "Arek and I have a rule: a rollout ends when people still use the tool at least a month later without a reminder. Until then the old method runs in parallel, so the company does not stop when something breaks. The same solution has a dashboard that shows whether people really use it and where the bottlenecks are.",
+          },
+          {
+            t: "p",
+            text: "Such a dashboard does not need to be complex. It is enough that it shows who last used the tool and when, and how many tasks went through it in a week. Someone who has not used it for a while is a reason to talk, not to reprimand: usually something in the tool does not fit their real work.",
+          },
+          {
+            t: "h2",
+            id: "the-bill",
+            text: "The bill: 1500 PLN in the first month",
+          },
+          {
+            t: "p",
+            text: "We have all the numbers. In the first month AI costs the example company 1500 PLN, not 20 dollars. That is the team subscription, about 500 PLN, plus 20 hours of people's time at 50 PLN: 10 to start and 10 for prompts, reading and fixes. 50 PLN is a cautious example rate. Someone who runs AI for companies professionally charges several times more, so in many companies the cost will be higher.",
+          },
+          {
+            t: "p",
+            text: "On the other side is the time you get back. If AI takes over half of quote writing, 25 of the 50 hours a month, the first month usually ends slightly in the red. From the second month the start-up hours drop away and the bill turns positive. At first everything slows down, because everyone is learning and adjusting.",
+          },
+          {
+            t: "p",
+            text: "That whole plus rests on the assumption that AI takes over half the work. That is not certain. In a [survey by the St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2025/feb/impact-generative-ai-work-productivity) generative AI users saved on average 5.4 % of their working hours, about 2.2 hours a week for a 40 hour week, roughly 9 hours a month. With that result the example company would pay extra for AI every month.",
+          },
+          {
+            t: "p",
+            text: "An average tells you nothing about your company. Pick the one process that takes the most time and start there. Only on one process can you see whether AI gives you anything. Enter the subscription, people's hours and how much time AI should give back. If it turns out it does not pay off for you, that is good news too: you know before you spend the money.",
+          },
+          {
+            t: "list",
+            items: [
+              "Subscription: 20 dollars is a trial price, a sensible start is the 100 dollar plan, and limits can change without the price changing.",
+              "Data: a business plan does not train AI on company data by default; private accounts need watching.",
+              "Describing the company: at least 10 hours for one simple process, exceptions included.",
+              "Errors: a price written by AI binds the company; someone reads every quote.",
+              "Time: measure for a month, with AI and without, instead of trusting the feeling.",
+              "Rollout: it ends when people use the tool a month later without a reminder.",
+            ],
+          },
+          {
+            t: "p",
+            text: "The whole bill, step by step, is in the film: [watch on YouTube](https://youtu.be/6sbutNsnNws).",
+          },
+          {
+            t: "p",
+            text: "Which of these costs surprised you the most?",
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "nowosci-ze-swiata-ai-listopad-2026",
     date: "2026-12-11",
