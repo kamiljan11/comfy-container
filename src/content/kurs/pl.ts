@@ -277,9 +277,9 @@ export const later: LaterEdition[] = [
       "nauka z Claude'em",
       "grafika i Canva",
       "spotkania",
-      "Claude wbudowany w Excela, Worda i PowerPointa",
-      "Claude dla zespołu",
+      "praca w zespole i Claude wbudowany w Excela, Worda i PowerPointa",
       "przeglądarka",
+      "sprawy z życia: wyjazdy i posty",
       "Claude Code bez programowania",
       "pierwsza własna strona",
     ],
@@ -303,7 +303,7 @@ export const later: LaterEdition[] = [
 ];
 
 export const programNote =
-  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy. Dużą część zrobisz na darmowym planie Claude.";
+  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy, a kolejne edycje są na razie propozycją. Dużą część zrobisz na darmowym planie Claude.";
 
 export const lessonAnatomy = {
   title: "Jak wygląda jedna lekcja",
@@ -375,7 +375,7 @@ export const threadBotRewind = "cofam się i zjadam po drodze, mniam";
 export const threadBotSurprise = "hej, gdzie idziesz? tutaj jest przycisk!";
 
 /** What the robot says when the reader turns down again after it ate its way up: it rebuilds. */
-export const threadBotChangedMind = "czyli jednak zmieniłeś zdanie? odbudowuję!";
+export const threadBotChangedMind = "czyli jednak w dół? odbudowuję!";
 
 /** What the robot types as the line crosses out a myth (followed by the myth itself). */
 export const threadBotMyth = "przekreślam:";
@@ -440,7 +440,15 @@ export const faq = [
   },
   {
     q: "Czy potrzebuję płatnego Claude?",
-    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus podatek, płacisz firmie Anthropic. W lekcji drugiej pokazuję wszystkie plany i mówię, kiedy warto dopłacić.",
+    a: "Na start nie. Pierwszą część zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, a na dobre przy Coworku. Wtedy wystarcza plan Pro samego Claude: 20 dolarów miesięcznie plus podatek. Płacisz za niego firmie Anthropic, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
+  },
+  {
+    q: "Pro czy Max?",
+    a: "Do kursu wystarcza Pro. Max ma sens dopiero wtedy, gdy na Pro regularnie brakuje ci limitu. W lekcji dziewiątej pokazuję, jak oszczędzać limit, zanim zapłacisz za wyższy plan.",
+  },
+  {
+    q: "Który model Claude wybrać?",
+    a: "To zależy od zadania. W lekcji dziewiątej pokazuję, czym różnią się modele i kiedy mocniejszy model jest wart tego, że szybciej zużywa limit.",
   },
   {
     q: "Czy wszystko jest po polsku?",
@@ -448,7 +456,7 @@ export const faq = [
   },
   {
     q: "Używam ChatGPT. Czy ten kurs jest dla mnie?",
-    a: "Tak. Claude i ChatGPT robią podobne rzeczy i żaden nie wygrywa we wszystkim. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
+    a: "Tak. Claude i ChatGPT robią podobne rzeczy, a który jest lepszy, zależy od zadania. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT.",
   },
   {
     q: "Czy darmowy film nie wystarczy?",

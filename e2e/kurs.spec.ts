@@ -1,6 +1,7 @@
 // /kurs: the course landing (Polish only) and /kurs/potwierdz, the page behind the link in the waitlist email.
 // CI has no RESEND_API_KEY, so a submit exercises the error path without sending anything.
 import { test, expect, type Page } from "@playwright/test";
+import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
 
 // React attaches the skip keys, clicks and form state only after hydration; the server HTML is
 // already visible before that, so a test acting at once can race it (data-live: kurs.tsx)
@@ -664,7 +665,7 @@ test("the line goes through the stairs drawing and through every question", asyn
     return false;
   });
   expect(inStairs).toBe(true);
-  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(6);
+  await expect(page.locator('.kurs-faq details[data-thread="cross"]')).toHaveCount(faq.length);
 });
 
 test("the robot types first, then the section comes in", async ({ page }) => {
@@ -740,7 +741,7 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   await expect(page.locator("[data-eaten]")).toHaveCount(0);
   // pleased it changed its mind: blue eyes, it says so
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
-  await expect(page.locator(".kurs-bot-say")).toContainText("zmieniłeś zdanie");
+  await expect(page.locator(".kurs-bot-say")).toContainText(threadBotChangedMind);
 });
 
 test("a reload starts at the top, even from the middle of the page", async ({ page }) => {

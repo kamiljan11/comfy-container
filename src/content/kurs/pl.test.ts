@@ -8,6 +8,7 @@ import {
   lessonAnatomy,
   levels,
   myths,
+  programNote,
   programTotals,
   signup,
   topicsLabel,
@@ -22,8 +23,10 @@ describe("/kurs program data", () => {
   // lesson 2 has its own film on it and the FAQ answers it before anything else
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
     expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
+    expect(faq).toHaveLength(9);
     const qs = faq.map((f) => f.q);
     expect(qs.slice(0, 2)).toEqual(["Ile to będzie kosztować?", "Czy potrzebuję płatnego Claude?"]);
+    expect(qs).toContain("Pro czy Max?");
     expect(qs).toContain("Czy wszystko jest po polsku?");
     expect(qs).toContain("Używam ChatGPT. Czy ten kurs jest dla mnie?");
   });
@@ -37,7 +40,7 @@ describe("/kurs program data", () => {
 
   // the program has no "paid plan" marker per lesson, so the page must not say it has one
   it("does not promise a paid-plan marker the program does not have", () => {
-    expect(JSON.stringify(myths)).not.toMatch(/oznaczone w programie/);
+    expect(JSON.stringify({ myths, faq, programNote })).not.toMatch(/oznacz\w+/i);
   });
 
   it("numbers lessons 1..18 in order across the levels", () => {
@@ -77,8 +80,14 @@ describe("/kurs program data", () => {
   it("never puts a price or a start date on the page", () => {
     const text = JSON.stringify({ hero, faq });
     expect(text).not.toMatch(/\d+\s?(zł|PLN|€|\$)/);
+    // the one amount allowed is Anthropic's own Pro plan, in the answer about the paid plan,
+    // and that answer says it is paid apart from the course
+    const money = /\d+\s?(zł|PLN|€|\$|dolar|USD|euro)/i;
+    const withMoney = [hero.lead, hero.status, ...faq.map((f) => f.a)].filter((s) => money.test(s));
+    expect(withMoney).toEqual([faq.find((f) => f.q === "Czy potrzebuję płatnego Claude?")?.a]);
+    expect(withMoney[0]).toMatch(/osobno od kursu/);
     expect(text).not.toMatch(
-      /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\w*\s20\d\d/i,
+      /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\p{L}*\s20\d\d/iu,
     );
   });
 
