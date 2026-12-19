@@ -175,12 +175,13 @@ export function PageThread({
       const at = pointAtLength(g.path, len);
       tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
       // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot). Set
-      // on the page, not the thread: the robot is the thread's sibling, so a value on the thread never
-      // reached it and it ate its way up off screen (Kamil 2026-12-19, "not visible on a phone")
+      // on the robot itself: it is the thread's sibling, so a value on the thread never reached it
+      // and it ate its way up off screen (Kamil 2026-12-19); on the page root every scroll frame
+      // would restyle the whole page
       const box = el.getBoundingClientRect();
-      const page = el.closest<HTMLElement>(".kurs-page") ?? el;
-      page.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
-      page.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
+      const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot");
+      bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+      bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       // reduced motion draws the whole line, then sets it at the reader: that is no turn back
       dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
       const back = dir.rewinding;

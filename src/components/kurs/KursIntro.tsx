@@ -138,7 +138,9 @@ export function KursIntro({
         </div>
       </div>
       <button type="button" className="kurs-intro-skip" onClick={onSkip}>
-        <span aria-hidden="true">✻</span>{" "}
+        <span className="kurs-intro-skip-star" aria-hidden="true">
+          ✻
+        </span>{" "}
         <span className="kurs-intro-skip-fine">
           {intro.skip} <kbd>esc</kbd>
         </span>

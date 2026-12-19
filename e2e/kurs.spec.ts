@@ -631,10 +631,9 @@ const robotOnTheTip = (page: Page) =>
       () =>
         page.evaluate(() => {
           const bot = document.querySelector<HTMLElement>(".kurs-bot");
-          const pageEl = document.querySelector<HTMLElement>(".kurs-page");
-          if (!bot || !pageEl) return "no robot";
+          if (!bot) return "no robot";
           const r = bot.getBoundingClientRect();
-          const tipY = parseFloat(pageEl.style.getPropertyValue("--tip-y"));
+          const tipY = parseFloat(bot.style.getPropertyValue("--tip-y"));
           const onScreen =
             r.left >= 0 &&
             r.right <= window.innerWidth &&

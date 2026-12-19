@@ -1484,7 +1484,7 @@ html:has(.kurs-page) .sf {
   min-height: 44px;
   cursor: pointer;
 }
-.kurs-intro-skip span {
+.kurs-intro-skip-star {
   color: var(--ki-warm);
 }
 /* a touch screen has no Esc: it is told to swipe (the touch line by default, a mouse gets Esc; a
@@ -2440,7 +2440,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform-origin: center;
 }
 /* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
-   line and eats along it (--tip-x/-y: the tip on screen, set by PageThread); the speech bubble goes
+   line and eats along it (--tip-x/-y: the tip on screen, set on the robot by PageThread); the speech bubble goes
    to its right, away from the left lane */
 @media screen and (prefers-reduced-motion: no-preference) {
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {

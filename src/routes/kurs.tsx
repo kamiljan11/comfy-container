@@ -550,7 +550,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
-            <SwipeDots count={problem.items.length} label={swipeLabel} />
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -641,7 +641,7 @@ function KursPage() {
                 </li>
               ))}
             </ol>
-            <SwipeDots count={lessonAnatomy.steps.length} label={swipeLabel} />
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -792,7 +792,7 @@ function KursPage() {
                 </li>
               ))}
             </ul>
-            <SwipeDots count={myths.items.length} label={swipeLabel} />
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 
@@ -820,7 +820,7 @@ function KursPage() {
                 </article>
               ))}
             </div>
-            <SwipeDots count={subscription.items.length} label={swipeLabel} />
+            <SwipeDots label={swipeLabel} />
           </div>
         </section>
 

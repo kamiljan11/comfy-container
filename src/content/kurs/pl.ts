@@ -597,14 +597,14 @@ export function metaDescription(ls: Level[] = levels): string {
   return `Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: ${t.lessons} lekcji, ${t.films} krótkich nagrań i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
 }
 
+/** under a row of cards that swipes sideways on a phone (SwipeDots) */
+export const swipeLabel = "przesuń w bok";
+
 /**
  * Hero intro: a short session that "builds" the page, then docks into the hero as a terminal that
  * keeps typing. Timing lives in src/lib/kursIntro.ts; this is only the text. `tools` = how many
  * tool calls an agent ticks through before it reports done (sets the pace, not a real count).
  */
-/** under a row of cards that swipes sideways on a phone (SwipeDots) */
-export const swipeLabel = "przesuń w bok";
-
 export const intro = {
   bar: "kamiljan.com · sesja",
   welcome: "Kurs Claude · edycja 1",
