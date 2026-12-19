@@ -339,7 +339,7 @@ export const myths = {
     {
       myth: "najpierw trzeba kupić plan",
       truth:
-        "Poziomy 0 i 1, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Płatny plan jest potrzebny od poziomu 2, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
+        "Poziomy 0 i 1, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Wcześniej płatny przyda się tylko przy kilku funkcjach, na przykład przy trybie Research. Od poziomu 2 jest potrzebny, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz.",
     },
     {
       myth: "to, co wkleję, gdzieś wycieknie",

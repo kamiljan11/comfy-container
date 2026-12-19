@@ -101,7 +101,7 @@ describe("/kurs program data", () => {
     expect(text).not.toMatch(/\d+\s?(zł|PLN|€|\$)/);
     // the one amount allowed is Anthropic's own Pro plan, in the answer about the paid plan,
     // and that answer says it is paid apart from the course
-    const money = /\d+\s?(zł|PLN|€|\$|dolar|USD|euro)/i;
+    const money = /\d+\s?(zł|PLN|€|\$|dolar|USD|euro)|(PLN|€|\$|USD)\s?\d/i;
     // every string the page data exports, not only the hero and the FAQ
     const strings: string[] = [];
     const walk = (v: unknown): void => {
