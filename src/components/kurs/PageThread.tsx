@@ -168,6 +168,8 @@ export function PageThread({
     let dir: Direction = { rewinding: false, extreme: 0 };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rewinding = false;
+    // the robot (ThreadBot) rides the tip running back up: looked up once, not every scroll frame
+    const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot") ?? null;
     const paint = (len: number) => {
       const g = geoRef.current;
       if (!g) return;
@@ -179,7 +181,6 @@ export function PageThread({
       // and it ate its way up off screen (Kamil 2026-12-19); on the page root every scroll frame
       // would restyle the whole page
       const box = el.getBoundingClientRect();
-      const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot");
       bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
       bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       // reduced motion draws the whole line, then sets it at the reader: that is no turn back

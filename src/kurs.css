@@ -2447,8 +2447,8 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     right: auto;
     bottom: auto;
     /* on a phone the line runs 8 px from the edge: the robot stays whole on screen */
-    left: max(8px, calc(var(--tip-x) - 32px));
-    top: var(--tip-y);
+    left: max(8px, calc(var(--tip-x, 40px) - 32px));
+    top: var(--tip-y, 50vh);
     flex-direction: row-reverse;
     align-items: center;
     transform: translateY(-50%);
