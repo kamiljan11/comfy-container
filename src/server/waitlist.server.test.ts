@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FREE_FILM_URL } from "../content/kurs/pl";
 import {
   buildConfirmEmail,
+  CONFIRM_QUESTION,
   buildWaitlistNotice,
   confirmWaitlist,
   contactBody,
@@ -132,6 +133,16 @@ describe("messages", () => {
     expect(m.text).not.toContain("@kamiljan11");
   });
 
+  it("asks one question to answer by reply, after the link and before the sign-off", () => {
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def");
+    for (const body of [m.text, m.html]) {
+      expect(body.split(CONFIRM_QUESTION)).toHaveLength(2); // exactly once
+      expect(body.indexOf(CONFIRM_QUESTION)).toBeGreaterThan(body.indexOf("potwierdz?t=abc.def"));
+      expect(body.indexOf(CONFIRM_QUESTION)).toBeLessThan(body.indexOf("Kamil Jan"));
+    }
+    expect(m.text).toContain("Odpisz na tę wiadomość");
+  });
+
   it("never turns the name into a link", () => {
     const m = buildConfirmEmail(
       { ...anna, name: "Ann" },
@@ -179,6 +190,14 @@ describe("runSignup (step 1: the form)", () => {
     expect((f.calls[0].body as { text: string }).text).toMatch(
       /https:\/\/kamiljan\.com\/kurs\/potwierdz\?t=[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/,
     );
+  });
+
+  it("asks its one question with the reply going to Kamil, where the answer is read", async () => {
+    const f = fakeResend(() => [200, "{}"]);
+    await runSignup(anna, deps(f.resend));
+    const body = f.calls[0].body as { reply_to: string; text: string };
+    expect(body.reply_to).toBe("hello@kamiljan.com");
+    expect(body.text).toContain(CONFIRM_QUESTION);
   });
 
   it("reports send-failed when the email is rejected", async () => {
