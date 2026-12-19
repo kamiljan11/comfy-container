@@ -562,7 +562,7 @@ function KursPage() {
           <div className="kurs-wrap">
             <SectionLabel id="program" />
             <h2 id="kurs-program-h" className="kurs-h2">
-              Program: {totals.lessons} lekcji w trzech poziomach
+              Program: {totals.lessons} lekcji w czterech częściach
             </h2>
             <p className="kurs-note">{programNote}</p>
             <div className="kurs-levels" ref={levelsRef} data-thread-column="">
@@ -581,7 +581,7 @@ function KursPage() {
                     </span>
                     <div>
                       <h3>
-                        Poziom {lv.step}: {lv.name}
+                        Część {lv.step}: {lv.name}
                       </h3>
                       <p>{lv.summary}</p>
                     </div>

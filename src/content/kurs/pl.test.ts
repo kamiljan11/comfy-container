@@ -64,6 +64,18 @@ describe("/kurs program data", () => {
     ]);
   });
 
+  it("splits the program into the four parts lesson 1 draws on its board", () => {
+    // lesson 1, block 10: "Kurs ma cztery części" (1-9 start, 10-12 apps, 13-16 Claude alone, 17-18 next)
+    expect(levels.map((l) => l.step)).toEqual([1, 2, 3, 4]);
+    expect(levels.map((l) => l.lessons.map((x) => x.n).join(","))).toEqual([
+      "1,2,3,4,5,6,7,8,9",
+      "10,11,12",
+      "13,14,15,16",
+      "17,18",
+    ]);
+    for (const l of levels) expect(l.short.length).toBeLessThanOrEqual(11);
+  });
+
   it("numbers lessons 1..18 in order across the levels", () => {
     expect(levels.flatMap((l) => l.lessons.map((x) => x.n))).toEqual(
       Array.from({ length: 18 }, (_, i) => i + 1),

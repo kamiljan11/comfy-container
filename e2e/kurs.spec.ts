@@ -211,15 +211,19 @@ test("opening a lesson moves the path marker without a scroll", async ({ page })
   // the program section slides in (page thread); measure it where it lands
   await levels.scrollIntoViewIfNeeded();
   await expect(page.locator("#program > .kurs-wrap")).toHaveCSS("transform", "none");
-  // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1
-  await levels.evaluate((el) => {
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, top - window.innerHeight * 0.6 + 200);
-  });
   const p = () => levels.evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
   const height = () => levels.evaluate((el) => el.getBoundingClientRect().height);
   const h0 = await height();
-  await expect.poll(p).toBeCloseTo(200 / h0, 2);
+  // a fixed spot: the path's top 200 px above the reading line, so --p is between 0 and 1.
+  // Scrolled again until it holds: a late layout shift above (the hero drawing finishing) can move
+  // the page under the first scroll, which left --p at 0 in full CI runs (PR #166, #168).
+  await expect(async () => {
+    await levels.evaluate((el) => {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top - window.innerHeight * 0.6 + 200);
+    });
+    expect(await p()).toBeCloseTo(200 / h0, 2);
+  }).toPass({ timeout: 10_000 });
   // the first lesson sits below the reading line: opening it only adds height, so --p drops
   await page.locator(".kurs-lesson summary").first().click();
   await expect.poll(height).toBeGreaterThan(h0);
@@ -383,7 +387,7 @@ test("off the hero, the terminal turns into a robot that types what the thread d
     window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 150);
   });
   await expect(bot).toHaveAttribute("data-shown", "");
-  await expect(bot.locator(".kurs-bot-say")).toContainText("prowadzę przez poziomy 0, 1 i 2");
+  await expect(bot.locator(".kurs-bot-say")).toContainText("prowadzę przez cztery części kursu");
   // back to the hero: the robot rides the line back up and jumps into the terminal once the line's
   // tip gets there; then the terminal has it again
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -1021,9 +1025,9 @@ test("the robot names each level and crosses out each myth as the line reaches t
   await hydrated(page);
   await page.keyboard.press("Escape");
   const say = page.locator(".kurs-bot-say");
-  // read down at a steady pace to the third level
+  // read down at a steady pace to the last part
   const steps = page.locator(".kurs-level-step");
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     await steps
       .nth(i)
       .evaluate((el) =>
@@ -1033,7 +1037,7 @@ test("the robot names each level and crosses out each myth as the line reaches t
         ),
       );
     await expect(steps.nth(i)).toHaveAttribute("data-lit", "", { timeout: 8000 });
-    await expect(say).toContainText(`poziom ${i}`, { timeout: 6000 });
+    await expect(say).toContainText(`część ${i + 1}`, { timeout: 6000 });
   }
   // and on to the myths
   const myth = page.locator(".kurs-myth").first();
@@ -1097,9 +1101,12 @@ test.describe("phone, the robot's comment", () => {
     }
     const say = page.locator(".kurs-bot-say");
     // the program's line or the first level's, whichever the robot is on by now
-    await expect(say).toHaveText(/prowadzę przez poziomy 0, 1 i 2|poziom 0: Rozmowa/, {
-      timeout: 8000,
-    });
+    await expect(say).toHaveText(
+      /prowadzę przez cztery części kursu|część 1: Start i codzienna praca/,
+      {
+        timeout: 8000,
+      },
+    );
     const box = await say.evaluate((el) => {
       const cs = getComputedStyle(el);
       return {

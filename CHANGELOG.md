@@ -8,6 +8,9 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 ### Changed
 
 - `/kurs` bug-hunt prize: the crab pops out of the lens firing a party popper from each claw (Kamil 2026-12-19): 24 pieces of confetti in the page colours fly up and out and fade before it reaches its dancing spot. Same burst every time (no randomness); reduced motion shows none.
+- /kurs: the program is split into the four parts lesson 1 draws on its board (start and everyday work, your apps, Claude works alone, what next), not three levels: headings, stairs drawing, the robot, the FAQ and the meta say "część"; a flaky e2e (path marker after opening a lesson) now re-scrolls until its spot holds.
+
+>>>>>>> 9227e744846b614a2f68c62544eca91b1b08610c
 - Share previews (LinkedIn, Facebook, X) show a real, current screenshot of the page: `/kurs`, `/claude` and `/case-studies` have their own picture, every other page shows today's homepage instead of the May 2026 one. The pictures live in `public/og/` and `node scripts/share-images.mjs [base-url]` makes them again from the live page.
 - `/kurs` on a phone: the robot's comment in the corner is smaller (10 px type, a 48 px robot) and as wide as the corner allows, so a section's comment stays on one line at 375 px instead of breaking into two over the card under it.
 - `/kurs` on a fast scroll: a section shows the moment the page line reaches it. It no longer waits for the robot to type its comment first (the robot types alongside), and it fades in faster (0.2 s). Measured on a fast wheel scroll at 1440 px: a section stayed blank under the line for up to 1.04 s, now at most 0.16 s (the fade itself).
