@@ -24,4 +24,26 @@ describe("pageMeta", () => {
       find(pageMeta({ title: "T", description: "D", url: "u", locale: "pl_PL" }), "og:locale"),
     ).toEqual({ property: "og:locale", content: "pl_PL" });
   });
+
+  it("gives a page its own share picture when it has one, else the root's stays", () => {
+    const own = pageMeta({
+      title: "T",
+      description: "D",
+      url: "u",
+      image: "https://kamiljan.com/og/kurs.png",
+    });
+    expect(find(own, "og:image")).toEqual({
+      property: "og:image",
+      content: "https://kamiljan.com/og/kurs.png",
+    });
+    expect(find(own, "twitter:image")).toEqual({
+      name: "twitter:image",
+      content: "https://kamiljan.com/og/kurs.png",
+    });
+    expect(find(own, "og:image:width")).toEqual({ property: "og:image:width", content: "1200" });
+    expect(find(own, "og:image:height")).toEqual({ property: "og:image:height", content: "630" });
+    const none = pageMeta({ title: "T", description: "D", url: "u" });
+    expect(find(none, "og:image")).toBeUndefined();
+    expect(find(none, "twitter:image")).toBeUndefined();
+  });
 });
