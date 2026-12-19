@@ -51,7 +51,7 @@ import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
 import { ThreadBot, type BotMood } from "../components/kurs/ThreadBot";
-import { ClaudeDancers } from "../components/kurs/ClaudeDancers";
+import { ClaudeDancer } from "../components/kurs/ClaudeDancer";
 import {
   BOT_MS_PER_CHAR,
   revealDelay,
@@ -773,7 +773,7 @@ function KursPage() {
       </div>
 
       <ThreadBot line={botLine} terminalId={TERM_ID} mood={botMood} />
-      <ClaudeDancers origin={portalAt} styles={intro.lensGame.dancers} />
+      <ClaudeDancer origin={portalAt} />
     </main>
   );
 }

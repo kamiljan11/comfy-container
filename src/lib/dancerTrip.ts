@@ -1,29 +1,22 @@
 /**
- * Where the dancing Claudes are, after the bug hunt is won (ClaudeDancers). They jump out of the lens
- * like out of a portal, then go along with the reader: down the page with them, a party with the
- * robot at the signup button at the end, and running back up ahead of the robot when it eats its way
- * up, home to the top of the page. Pure: the mode from what the page is doing.
+ * The dancing Claude, after the bug hunt is won (ClaudeDancer). It jumps out of the lens like out of
+ * a portal, then dances in one spot of the hero and stays there (Kamil 2026-12-19: four crabs
+ * following the reader down the page were chaos and stuttered). Pure: the mode and the spot.
  */
-export type DancerMode = "portal" | "follow" | "party" | "flee" | "home";
+export type DancerMode = "portal" | "home";
 
-/** How long the jump out of the portal takes before they go along (ms). */
+/** How long the jump out of the portal takes before it settles (ms). */
 export const PORTAL_MS = 1400;
 
-export interface DancerScene {
-  /** ms since the bug hunt was won */
-  sinceWin: number;
-  /** the thread is running back up (the robot eats) */
-  rewinding: boolean;
-  /** the signup button at the end is lit (the robot dances there) */
-  endLit: boolean;
-  /** the top of the page (the hero) still fills much of the screen */
-  heroInView: boolean;
+export function dancerMode(sinceWin: number): DancerMode {
+  return sinceWin < PORTAL_MS ? "portal" : "home";
 }
 
-export function dancerMode(s: DancerScene): DancerMode {
-  if (s.sinceWin < PORTAL_MS) return "portal";
-  if (s.heroInView) return "home";
-  if (s.rewinding) return "flee";
-  if (s.endLit) return "party";
-  return "follow";
+/**
+ * Where it dances, in the hero's own coordinates (its bottom centre): below the copy on a phone,
+ * under the left column on a wider screen (the right one ends in the stairs drawing, which it
+ * would stand on), clear of the hero's bottom edge.
+ */
+export function danceSpot(hero: { width: number; height: number }, phone: boolean) {
+  return { x: hero.width * (phone ? 0.5 : 0.25), y: Math.max(0, hero.height - 24) };
 }

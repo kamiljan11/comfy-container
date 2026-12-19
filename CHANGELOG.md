@@ -7,6 +7,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ### Changed
 
+- `/kurs` bug-hunt prize: one dancing Claude crab instead of four, in a top hat, sunglasses and a bow tie, dancing a smooth routine (bounce and side steps, raise the roof, a body roll, a hop and spin, a slide) on transform only. It stays in one spot of the hero instead of following the reader down the page (Kamil 2026-12-19: four were chaos and stuttered; the per-400 ms reposition is gone).
 - `/kurs` on a phone: no sticky signup bar at the bottom any more (Kamil 2026-12-19: it took the screen and pulled the eye); the robot moves down into that room. The hero CTA and the form stay. E2E now also checks that nothing widens the page at 320, 768 and 1024 px.
 ### Fixed
 

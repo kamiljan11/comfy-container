@@ -518,31 +518,40 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   }
   await expect(score).toHaveAttribute("data-won", "");
   await expect(score).toContainText("wszystkie bugi złapane");
-  // the prize: four Claudes, each dancing its own style
-  await expect(page.locator(".kurs-claude")).toHaveCount(4);
-  // small crabs, no captions; each its own dance
-  await expect(page.locator('.kurs-claude[data-style="flamenco"]')).toHaveCount(1);
-  await expect(page.locator('.kurs-claude[data-style="hip-hop"]')).toHaveCount(1);
-  await expect(page.locator(".kurs-dancers")).toHaveText("");
+  // the prize: one Claude in a top hat, sunglasses and a bow tie, dancing (Kamil 2026-12-19)
+  const dancer = page.locator(".kurs-dancer-crab");
+  await expect(dancer).toHaveCount(1);
+  await expect(page.locator(".kurs-claude")).toHaveCount(1);
+  await expect(dancer.locator(".kurs-crab-hat rect")).not.toHaveCount(0);
+  await expect(dancer.locator(".kurs-crab-glasses")).not.toHaveCount(0);
+  await expect(dancer.locator(".kurs-crab-tie")).not.toHaveCount(0);
+  await expect(dancer).toHaveText("");
   // out of the portal, then the portal closes: the lens does not open again
-  const dancers = page.locator(".kurs-dancers");
-  await expect(dancers).toHaveAttribute("data-mode", "portal");
-  await expect(dancers).not.toHaveAttribute("data-mode", "portal", { timeout: 4000 });
+  await expect(dancer).toHaveAttribute("data-mode", "portal");
+  await expect(dancer).toHaveAttribute("data-mode", "home", { timeout: 4000 });
   await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray", "");
-  const h1 = await page.locator("h1.kurs-h1").boundingBox();
+  // the real title, not its copy under the closing lens
+  const h1 = await page.locator("h1.kurs-h1:not(.kurs-xr-bp *)").boundingBox();
   await page.mouse.move(h1!.x + 40, h1!.y + 30);
   await page.mouse.move(h1!.x + 60, h1!.y + 40);
   await expect(page.locator(".kurs-hero")).not.toHaveAttribute("data-xray", "");
-  // they come along: down the page, a party at the signup button, fleeing back up, home at the top
+  // it dances in one spot of the hero and stays there: it lives in the hero, it does not follow
+  await expect(page.locator(".kurs-hero .kurs-dancer-crab")).toHaveCount(1);
+  const hero = await page.locator(".kurs-hero").boundingBox();
+  await page.waitForTimeout(1000);
+  const spot = await dancer.locator(".kurs-claude").boundingBox();
+  expect(spot!.y + spot!.height).toBeLessThanOrEqual(hero!.y + hero!.height + 1);
+  expect(spot!.y).toBeGreaterThanOrEqual(hero!.y);
+  // the dance is transform-only on the compositor: nothing animates its layout
+  const anim = await dancer
+    .locator(".kurs-claude-body")
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe("kurs-crab-routine");
   await page.keyboard.press("Escape");
   await page.evaluate(() => window.scrollTo(0, 2500));
-  await expect(dancers).toHaveAttribute("data-mode", "follow");
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await expect(dancers).toHaveAttribute("data-mode", "party", { timeout: 15000 });
-  await page.evaluate(() => window.scrollBy(0, -2700));
-  await expect(dancers).toHaveAttribute("data-mode", "flee", { timeout: 6000 });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(dancers).toHaveAttribute("data-mode", "home", { timeout: 6000 });
+  await page.waitForTimeout(500);
+  await expect(dancer).toHaveAttribute("data-mode", "home");
+  await expect(page.locator(".kurs-hero .kurs-dancer-crab")).toHaveCount(1);
 });
 
 test("the lens is a blueprint: every element in its own place, tagged; the terminal as bytes", async ({

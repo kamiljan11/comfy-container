@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CRAB_ROWS, crabEyes, crabPixels } from "./pixelCrab";
+import { CRAB_OUTFIT, CRAB_ROWS, crabEyes, crabPixels } from "./pixelCrab";
 
 describe("crabPixels", () => {
   it("turns each block character into its quadrants", () => {
@@ -40,5 +40,27 @@ describe("crabEyes", () => {
   });
   it("no rows, no eyes", () => {
     expect(crabEyes([])).toEqual([]);
+  });
+});
+
+describe("CRAB_OUTFIT", () => {
+  const crab = crabPixels();
+  it("the sunglasses cover both eyes", () => {
+    for (const e of crabEyes()) {
+      expect(CRAB_OUTFIT.glasses.some((p) => p.x === e.x && p.y === e.y)).toBe(true);
+    }
+  });
+  it("the hat sits on top of the shell, inside the crab's width", () => {
+    const top = Math.min(...crab.pixels.map((p) => p.y));
+    for (const p of [...CRAB_OUTFIT.hat, ...CRAB_OUTFIT.band]) {
+      expect(p.y).toBeLessThan(top);
+      expect(p.x).toBeGreaterThanOrEqual(0);
+      expect(p.x).toBeLessThan(crab.width);
+    }
+  });
+  it("the bow tie lies on the body", () => {
+    for (const p of [...CRAB_OUTFIT.tie, ...CRAB_OUTFIT.knot]) {
+      expect(crab.pixels.some((c) => c.x === p.x && c.y === p.y)).toBe(true);
+    }
   });
 });
