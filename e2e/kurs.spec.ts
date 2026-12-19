@@ -784,6 +784,22 @@ test("a fast flick down shows what is on screen at once, no blank page", async (
 test.describe("phone", () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
+  // Kamil 2026-12-19: the stairs are a long scroll below the hero on a phone, nobody sees them drawn
+  test("leaves the stairs drawing and its terminal line out; the thread still starts", async ({
+    page,
+  }) => {
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".kurs-hero .kurs-hero-grid .kurs-stairs")).toBeHidden();
+    const term = page.locator("#kurs-term");
+    await expect(term).toContainText("dodaj zapis");
+    await expect(term.getByText("narysuj drogę od zera")).toBeHidden();
+    await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
+    const d = await page.locator(".kurs-thread-fill").getAttribute("d");
+    expect(d ?? "").not.toMatch(/NaN/);
+  });
+
   test("the robot stays off the top of the page; the x-ray is a switch and a tap catches a bug", async ({
     page,
   }) => {
