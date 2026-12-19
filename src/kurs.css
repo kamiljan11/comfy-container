@@ -2837,6 +2837,13 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   .kurs-fanfare i {
     left: calc(var(--side) * 23px);
     top: -26px;
+    /* the crab is smaller here (56px): so are its pieces */
+    width: 5px;
+    height: 7px;
+  }
+  .kurs-fanfare i[data-tone="3"] {
+    width: 7px;
+    height: 3px;
   }
 }
 @keyframes kurs-fanfare {

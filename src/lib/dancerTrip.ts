@@ -22,7 +22,7 @@ export function danceSpot(hero: { width: number; height: number }, phone: boolea
 }
 
 /** One piece of confetti from the crab's party poppers (Fanfare). */
-export type Streamer = {
+export type ConfettiPiece = {
   /** which claw fires it: -1 the left, 1 the right */
   side: -1 | 1;
   /** where it ends up, from the claw (px; y up is negative) */
@@ -47,8 +47,8 @@ export const FANFARE_FLIGHT_MS = 1000;
  * out; the pieces spread evenly (golden-angle steps, no randomness: the same burst every time and
  * in every test). Pure: the burst's geometry only.
  */
-export function fanfare(count: number): Streamer[] {
-  const out: Streamer[] = [];
+export function fanfare(count: number): ConfettiPiece[] {
+  const out: ConfettiPiece[] = [];
   for (let i = 0; i < count; i++) {
     const side: -1 | 1 = i % 2 === 0 ? -1 : 1;
     const t = (i * 0.618034) % 1; // spread over the cone, evenly but not in rows
