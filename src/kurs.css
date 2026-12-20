@@ -1843,6 +1843,13 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
   animation: none !important;
   transition: none !important;
 }
+/* with no animation, the copy has to stand in its finished state: on a page the intro built
+   (data-stage="built") these parts are opacity 0 and only their rise animation shows them, so the
+   lens showed the bare grid over them (Kamil 2026-12-20). The lens is on only once the build is done. */
+.kurs-xr-bp .kurs-rise {
+  opacity: 1 !important;
+  transform: none !important;
+}
 .kurs-xr-bp * {
   color: transparent !important;
   -webkit-text-stroke: 0.7px var(--k-bp-ink);

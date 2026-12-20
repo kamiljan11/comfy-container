@@ -455,6 +455,53 @@ test("the lens over the top of the page shows the commands that built it", async
   expect(await page.locator("[data-xray]").count()).toBe(0);
 });
 
+// Kamil 2026-12-20: after the intro had built the page (data-stage="built"), the lens over the lead,
+// the chips and the button showed only the dark grid. The copy under it drops every animation, and
+// those parts are shown on the built page only by their rise animation (opacity 0 without it).
+test("after the intro has built the page, the lens shows the copy of every part, not an empty grid", async ({
+  page,
+}) => {
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  const main = page.locator("main.kurs-page");
+  await expect(page.locator(".kurs-intro")).toHaveCount(0, { timeout: 8000 });
+  await expect(main).toHaveAttribute("data-stage", "built");
+  await expect(main).toHaveAttribute("data-done", "", { timeout: 8000 });
+  const lead = page.locator(".kurs-hero > .kurs-hero-grid .kurs-lead");
+  await expect(lead).toHaveCSS("opacity", "1", { timeout: 6000 });
+
+  const box = await lead.boundingBox();
+  if (!box) throw new Error("no lead box");
+  await page.mouse.move(box.x + 40, box.y + box.height / 2);
+  await page.mouse.move(box.x + 60, box.y + box.height / 2);
+  await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray", "");
+  // every part the terminal built is drawn in the copy under the lens, above its dark paper
+  for (const part of [
+    ".kurs-edition",
+    ".kurs-lead",
+    ".kurs-facts",
+    ".kurs-hero-actions",
+    ".kurs-status",
+  ]) {
+    const twin = page.locator(`.kurs-xr-bp ${part}`);
+    await expect(twin, part).toHaveCount(1);
+    await expect(twin, part).toHaveCSS("opacity", "1");
+    await expect(twin, part).toHaveCSS("visibility", "visible");
+  }
+  // and nothing between it and the lens layer fades it out (an ancestor at opacity 0 hides it too)
+  const shown = await page.evaluate(() => {
+    const twin = document.querySelector<HTMLElement>(".kurs-xr-bp .kurs-lead");
+    let el: HTMLElement | null = twin;
+    let opacity = 1;
+    while (el && !el.classList.contains("kurs-xray")) {
+      opacity *= Number(getComputedStyle(el).opacity);
+      el = el.parentElement;
+    }
+    return opacity;
+  });
+  expect(shown).toBe(1);
+});
+
 test("under the lens five crawling bugs hide: catch them all, and Claudes dance", async ({
   page,
 }) => {

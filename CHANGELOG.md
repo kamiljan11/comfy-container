@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /kurs: after the intro has built the page, the x-ray lens again shows the copy of the lead, the chips, the button and the status (it showed only the dark grid there: the copy drops all animation, and those parts are shown on the built page only by their rise animation).
 - /kurs: scrolling back up, the robot eats the line near the bottom of the screen, not beside the text being read; it reacts to the turn at once (taken from the page's scroll), so going back from the very end it no longer sits still or stays hidden on the signup button while the footer scrolls by.
 - /kurs on a phone: with the x-ray on, a finger held still drags the lens and the page does not scroll (a tap still moves it); the switch says so.
 - /kurs: editions 2 and 3 are one short line each saying what they are about, from the edition plan v2 (no lesson count, no list of nine topics: the plan is not settled); the page no longer sends beginners to the coding system (/claude): no link, no description of it in "Kto prowadzi"; the plain chat vs set-up table (06) says above it what the two columns are, and its rows are plainer.
