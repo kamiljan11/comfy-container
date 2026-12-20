@@ -24,7 +24,8 @@ export type Level = {
   lessons: Lesson[];
 };
 
-export type LaterEdition = { name: string; lessons: number; topics: string[] };
+/** A later edition: one short line (Kamil 2026-12-19: a list of topics was hard to follow, and the plan is not settled). */
+export type LaterEdition = { name: string; summary: string };
 
 export const CTA = "Zapisz się na listę";
 
@@ -279,34 +280,13 @@ export const levels: Level[] = [
 
 export const later: LaterEdition[] = [
   {
-    name: "Edycja 2: szerzej, dalej bez programowania",
-    lessons: 9,
-    topics: [
-      "rozmowa głosem i dyktowanie po polsku",
-      "nauka z Claude'em",
-      "grafika i Canva",
-      "spotkania",
-      "praca w zespole i Claude wbudowany w Excela, Worda i PowerPointa",
-      "przeglądarka",
-      "sprawy z życia: wyjazdy i posty",
-      "Claude Code bez programowania",
-      "pierwsza własna strona",
-    ],
+    name: "Edycja 2",
+    summary:
+      "Claude w codziennej pracy: głos, spotkania, Claude w Excelu i Wordzie, pierwsza własna strona. Dalej bez programowania.",
   },
   {
-    name: "Edycja 3: ścieżka zaawansowana",
-    lessons: 9,
-    topics: [
-      "MCP",
-      "Claude Code dla zaawansowanych",
-      "agenci",
-      "hooki i uprawnienia",
-      "API i klucze",
-      "GitHub, Docker i hosting",
-      "lokalne modele",
-      "automatyzacje",
-      "studia przypadków",
-    ],
+    name: "Edycja 3",
+    summary: "Dla zaawansowanych: Claude Code, agenci i automatyzacje.",
   },
 ];
 
@@ -341,6 +321,9 @@ export const lessonAnatomy = {
  */
 export const compare = {
   title: "Zwykły czat a Claude ustawiony pod ciebie",
+  /** Says what the table compares (Kamil 2026-12-19: without it, it was not clear what it is about). */
+  // no "left/right": on a phone the rows stack (kurs.css)
+  lead: "Każdy wiersz to jedna sprawa: jak wygląda w zwykłym czacie, zanim cokolwiek ustawisz, i jak wygląda, gdy w kursie raz ustawisz Claude'a pod siebie. Przy każdej lekcja, w której to robisz.",
   /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
   topic: "Sprawa",
   plain: "Zwykły czat",
@@ -348,31 +331,31 @@ export const compare = {
   rows: [
     {
       topic: "Kim jesteś",
-      plain: "tłumaczysz od nowa w każdej rozmowie",
-      setUp: "opis w ustawieniach działa w każdej rozmowie",
+      plain: "w każdej rozmowie tłumaczysz od nowa, kim jesteś i czym się zajmujesz",
+      setUp: "piszesz to raz w ustawieniach i działa w każdej rozmowie",
       lessons: [2],
     },
     {
       topic: "Twoje dokumenty",
-      plain: "wklejasz za każdym razem",
-      setUp: "leżą w projekcie razem z instrukcją",
+      plain: "przy każdym pytaniu wklejasz te same pliki",
+      setUp: "wrzucasz je raz do projektu, razem z instrukcją, jak ich używać",
       lessons: [8],
     },
     {
       topic: "Twój styl",
-      plain: "tekst brzmi jak od każdego",
-      setUp: "opis stylu w projekcie albo skillu",
+      plain: "teksty brzmią ogólnie, jak od każdego",
+      setUp: "Claude pisze twoim stylem, bo opisujesz go raz w projekcie albo w skillu",
       lessons: [12, 15],
     },
     {
       topic: "Poranny przegląd",
-      plain: "pytasz, kiedy sobie przypomnisz",
-      setUp: "zadanie o stałej porze przygotowuje raport",
+      plain: "pytasz Claude'a, kiedy sobie przypomnisz",
+      setUp: "Claude sam przygotowuje raport o stałej porze, na przykład rano",
       lessons: [14],
       paid: true,
     },
   ],
-  note: "Wszystko to ustawiasz sam w kursie, krok po kroku. Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie.",
+  note: "Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie.",
 };
 
 /**
@@ -422,7 +405,7 @@ export const author = {
   photoAlt: "", // decorative: the name is right next to it
   paragraphs: [
     "Buduję firmom systemy z AI. Nie mam studiów informatycznych, wszystkiego uczyłem się sam, na własnych błędach.",
-    "Sam używam tego, czego uczę. Mój Claude o stałych porach sprawdza biblioteki pod kątem luk, przegląda zmiany w kodzie i zbiera nowości o AI. Cały ten system pokazuję za darmo na kamiljan.com/claude, więc możesz zobaczyć, jak to wygląda, zanim się zapiszesz.",
+    "Sam używam tego, czego uczę: mój Claude o stałych porach zbiera dla mnie nowości o AI.",
   ],
   voice: {
     title: "Mój głos, sklonowany",
@@ -484,8 +467,10 @@ export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
   text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: 18 lekcji i 61 krótkich nagrań, a po każdej lekcji zadanie na twoich własnych sprawach, więc kończysz z rzeczami, które Claude już robi za ciebie.",
   links: [
+    // one link only: the coding system (/claude) is hard to follow for a beginner and pulls them
+    // away from the course (Kamil 2026-12-19); the course page does not describe or link it
+    // (pl.test.ts guards this)
     { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL },
-    { label: "Mój system pracy z Claude", href: "/claude" },
   ],
 };
 
@@ -636,9 +621,9 @@ export const intro = {
   skipTouch: "przesuń, żeby pominąć animację",
   // the lens over the hero headline (HeroXray): what is under the finished page
   xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
-  /** on a touch screen the badge is a switch: on, a finger moves the x-ray lens */
+  /** on a touch screen the badge is a switch: on, a held finger drags the x-ray lens (a tap moves it too) */
   xrayTouchOn:
-    "włącz rentgen i przesuń palcem po górze strony: pod spodem są polecenia, które ją zbudowały",
+    "włącz rentgen, przytrzymaj palec na górze strony i przesuwaj: pod spodem są polecenia, które ją zbudowały",
   xrayTouchOff: "wyłącz rentgen",
 
   /** the game under the lens (lib/lensGame); {n} and {total} are filled in */

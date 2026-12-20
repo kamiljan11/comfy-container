@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bitePoint, FORWARD_PX, nextDirection, REWIND_PX, stopState } from "./threadEat";
+import { aimLength, bitePoint, FORWARD_PX, nextDirection, REWIND_PX, stopState } from "./threadEat";
 
 describe("bitePoint", () => {
   const box = { left: 100, top: 200, width: 400, height: 100 };
@@ -59,5 +59,29 @@ describe("stopState", () => {
     const eaten = { lit: false, eaten: true };
     expect(stopState(eaten, 50, 30, false)).toEqual(eaten);
     expect(stopState(eaten, 50, 70, false)).toEqual(on);
+  });
+});
+
+describe("aimLength", () => {
+  it("reading on, follows the reading line", () => {
+    expect(aimLength({ reading: 500, eating: 700, prev: 400, rewinding: false })).toBe(500);
+  });
+  it("a nudge up while reading on leaves the line where it was", () => {
+    expect(aimLength({ reading: 470, eating: 670, prev: 500, rewinding: false })).toBe(500);
+  });
+  it("running back, the line waits until the eating line near the bottom passes its tip", () => {
+    // the reader went back 100 px: the eating line (200 px lower) is still below the tip
+    expect(aimLength({ reading: 400, eating: 600, prev: 500, rewinding: true })).toBe(500);
+  });
+  it("running back further, the line is eaten along the eating line, not the reading line", () => {
+    expect(aimLength({ reading: 200, eating: 400, prev: 500, rewinding: true })).toBe(400);
+  });
+  it("reading on again after running back, the line waits for the reading line", () => {
+    expect(aimLength({ reading: 300, eating: 500, prev: 400, rewinding: false })).toBe(400);
+    expect(aimLength({ reading: 450, eating: 650, prev: 400, rewinding: false })).toBe(450);
+  });
+  it("a new shape starts fresh: the reading line, or the eating line running back", () => {
+    expect(aimLength({ reading: 300, eating: 500, prev: null, rewinding: false })).toBe(300);
+    expect(aimLength({ reading: 300, eating: 500, prev: null, rewinding: true })).toBe(500);
   });
 });

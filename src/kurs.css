@@ -739,6 +739,9 @@ html:has(.kurs-page) .sf {
   color: var(--k-accent-ink);
   white-space: nowrap;
 }
+.kurs-compare-lead {
+  margin-top: 12px;
+}
 .kurs-compare-note {
   margin-top: 18px !important;
 }
@@ -1051,8 +1054,10 @@ html:has(.kurs-page) .sf {
     transform: scale(1) rotate(25deg);
   }
 }
-/* the corner robot has jumped onto the button */
-.kurs-page:has([data-thread="end"][data-lit]) .kurs-bot {
+/* the corner robot has jumped onto the button; once the reader turns back (eater) it is out again
+   at once, though the button stays lit until the line is eaten up to it (Kamil 2026-12-19: going
+   back from the very end, it was gone as if stuck) */
+.kurs-page:has([data-thread="end"][data-lit]) .kurs-bot:not([data-mood="eater"]) {
   opacity: 0;
   transform: translate(-30vw, -25vh) scale(0.3) rotate(-30deg);
 }
@@ -2111,10 +2116,25 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     display: none;
   }
 }
-/* x-ray switched on by touch: a tap puts the lens there (the page still scrolls under a drag),
+/* x-ray switched on by touch: a tap puts the lens there, a held finger drags it (the page still
+   scrolls under a quick drag),
    and the bugs slow down for a finger */
 .kurs-hero[data-xray-touch] .kurs-xray-bug {
   animation-duration: 16s, 0.7s;
+}
+/* a finger held on the hero takes the lens (HeroXray): no text selection or phone menu meanwhile */
+/* the hold has taken the lens: a thicker, glowing ring says the finger now moves it */
+.kurs-hero[data-xray-hold] .kurs-xray-ring {
+  opacity: 1;
+  border-width: 5px;
+  box-shadow:
+    0 0 0 3px var(--k-paper),
+    0 0 18px var(--k-accent);
+}
+.kurs-hero[data-xray-touch] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-xray {
@@ -2440,7 +2460,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform-origin: center;
 }
 /* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
-   line and eats along it (--tip-x/-y: the tip on screen, set on the robot by PageThread); the speech bubble goes
+   line near the screen's bottom and eats along it (--tip-x/-y: the tip on screen, set on the robot by PageThread); the speech bubble goes
    to its right, away from the left lane */
 @media screen and (prefers-reduced-motion: no-preference) {
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
@@ -2448,7 +2468,8 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     bottom: auto;
     /* on a phone the line runs 8 px from the edge: the robot stays whole on screen */
     left: max(8px, calc(var(--tip-x, 40px) - 32px));
-    top: var(--tip-y, 50vh);
+    /* it eats near the screen's bottom (lib/threadEat EAT_ABOVE_BOTTOM_PX); kept whole on screen */
+    top: clamp(46px, var(--tip-y, 50vh), calc(100dvh - 46px));
     flex-direction: row-reverse;
     align-items: center;
     transform: translateY(-50%);

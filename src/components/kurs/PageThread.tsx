@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { trackProgress } from "../../lib/scrollProgress";
 import { sectionAt } from "../../lib/threadBot";
-import { bitePoint, nextDirection, stopState, type Direction } from "../../lib/threadEat";
+import {
+  aimLength,
+  bitePoint,
+  EAT_ABOVE_BOTTOM_PX,
+  nextDirection,
+  stopState,
+  type Direction,
+} from "../../lib/threadEat";
 import { createFlow } from "../../lib/threadFlow";
 import { buildThreadPath, lengthAtY, pointAtLength, type ThreadPath } from "../../lib/threadPath";
 import {
@@ -125,8 +132,9 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
  * lib/threadRoute from data-thread marks in the markup) and lights each up (data-lit) as the current
  * reaches it. It flows at a steady speed towards the reading line, so it visibly runs into a card,
  * through a row, into the photo and back. Sections rise in as the reading line reaches them
- * (data-reached, kurs.css). Scrolling back up it runs back in orange (data-rewind on the host) and
- * takes a bite out of each element it leaves (data-eaten, lib/threadEat); going down restores them.
+ * (data-reached, kurs.css). Scrolling back up (onRewind at once, from the page's scroll) it runs back
+ * in orange from the screen's bottom (data-rewind on the host while it is eaten, lib/threadEat
+ * aimLength) and takes a bite out of each element it leaves (data-eaten); going down restores them.
  * Decorative: hidden from screen readers. Reduced motion: drawn whole at
  * once. No JS: no line, everything visible.
  */
@@ -167,7 +175,23 @@ export function PageThread({
     let drawing: string | null = null;
     let dir: Direction = { rewinding: false, extreme: 0 };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // eating: the line runs back while the reader goes up (data-rewind: the robot rides the tip)
     let rewinding = false;
+    // the reader's own direction, from the page's scroll: not from the line, which at the end of the
+    // page stays whole for a long scroll back (the reading line is past it) and the robot sat there
+    // as if stuck (Kamil 2026-12-19). Running back, the line is eaten near the screen's bottom
+    // (aimLength), so the robot eats there, not beside the text being read.
+    let reader: Direction = { rewinding: false, extreme: 0 };
+    let turnedBack = false;
+    let target: number | null = null;
+    const syncEating = () => {
+      // turning down again, the robot leaves the line at once, though the line waits for the
+      // reading line to reach its tip
+      const back = dir.rewinding && reader.rewinding;
+      if (back === rewinding) return;
+      rewinding = back;
+      el.toggleAttribute("data-rewind", back);
+    };
     // the robot (ThreadBot) rides the tip running back up: looked up once, not every scroll frame
     const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot") ?? null;
     const paint = (len: number) => {
@@ -185,12 +209,7 @@ export function PageThread({
       bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
       // reduced motion draws the whole line, then sets it at the reader: that is no turn back
       dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
-      const back = dir.rewinding;
-      if (back !== rewinding) {
-        rewinding = back;
-        el.toggleAttribute("data-rewind", back);
-        onRewindRef.current?.(back);
-      }
+      syncEating();
       for (const s of g.stops) {
         const prev = { lit: s.el.hasAttribute("data-lit"), eaten: s.el.hasAttribute("data-eaten") };
         // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
@@ -224,12 +243,33 @@ export function PageThread({
     let progress = 0;
     const aim = () => {
       const g = geoRef.current;
-      if (g) flow.aim(readyRef.current ? lengthAtY(g.path, progress * g.height) : 0);
+      if (!g) return;
+      if (!readyRef.current) {
+        target = null;
+        flow.aim(0);
+        return;
+      }
+      const reading = lengthAtY(g.path, progress * g.height);
+      const bottom = window.innerHeight - EAT_ABOVE_BOTTOM_PX - el.getBoundingClientRect().top;
+      const eating = lengthAtY(g.path, Math.min(g.height, Math.max(0, bottom)));
+      reader = still ? reader : nextDirection(reader, window.scrollY);
+      if (reader.rewinding !== turnedBack) {
+        // the robot reacts to the turn at once (its mood and line), wherever the line is
+        turnedBack = reader.rewinding;
+        onRewindRef.current?.(turnedBack);
+      }
+      syncEating();
+      target = still
+        ? reading
+        : aimLength({ reading, eating, prev: target, rewinding: reader.rewinding });
+      flow.aim(target);
     };
     reshape.current = () => {
       const g = geoRef.current;
       if (!g) return;
       flow.reset(Math.min(flow.drawn(), g.path.total));
+      // a new shape: lengths along the old one mean nothing on it
+      target = null;
       aim();
     };
     let measureFrame = 0;
