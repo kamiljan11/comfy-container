@@ -1061,6 +1061,13 @@ html:has(.kurs-page) .sf {
   opacity: 0;
   transform: translate(-30vw, -25vh) scale(0.3) rotate(-30deg);
 }
+/* and the other way: it is one robot, so while it is out in its corner again (eater) the dancer
+   leaves the button, though the button is still lit (Kamil 2026-12-20: two robots at once) */
+.kurs-page:has(.kurs-bot[data-shown][data-mood="eater"]) .kurs-dancer {
+  opacity: 0;
+  transform: scale(0.2);
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .kurs-dance:has(> [data-lit]) .kurs-dancer,
   .kurs-dance:has(> [data-lit]) .kurs-dancer-y,
@@ -2484,6 +2491,24 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
       left 0.12s linear,
       top 0.12s linear,
       opacity 0.3s ease-out;
+  }
+  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] .kurs-bot-say {
+    /* the room right of the robot, so the bubble never runs off screen */
+    max-width: min(320px, calc(var(--tip-r, 50vw) - 60px));
+  }
+  /* the line is on the right half (data-say-left, PageThread): the bubble goes to the robot's left,
+     the robot kept on the line by its right edge (--tip-r: the tip from the screen's right) */
+  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown][data-say-left] {
+    left: auto;
+    right: max(8px, calc(var(--tip-r, 40px) - 32px));
+    flex-direction: row;
+    transition:
+      right 0.12s linear,
+      top 0.12s linear,
+      opacity 0.3s ease-out;
+  }
+  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown][data-say-left] .kurs-bot-say {
+    max-width: min(320px, calc(var(--tip-x, 50vw) - 60px));
   }
 }
 /* moods (ThreadBot): eater = red eyes and angry brows while it eats its way back up; happy = blue

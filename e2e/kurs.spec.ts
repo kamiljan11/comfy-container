@@ -689,9 +689,13 @@ const robotOnTheTip = (page: Page) =>
           const atTip = Math.abs(r.top + r.height / 2 - tipY) < 40;
           // it eats near the screen's bottom, not beside the text being read (Kamil 2026-12-19)
           const atBottom = r.bottom > window.innerHeight - 140;
-          return onScreen && atTip && atBottom
+          // its bubble too, wide enough to read: on the right of the screen it ran off it, a
+          // word to a line (Kamil 2026-12-20)
+          const say = bot.querySelector(".kurs-bot-say")!.getBoundingClientRect();
+          const sayReadable = say.left >= 0 && say.right <= window.innerWidth && say.width >= 100;
+          return onScreen && atTip && atBottom && sayReadable
             ? "on the tip"
-            : `${JSON.stringify(r)} tip ${tipY} view ${window.innerHeight}`;
+            : `${JSON.stringify(r)} say ${JSON.stringify(say)} tip ${tipY} view ${window.innerHeight}`;
         }),
       { timeout: 6000 },
     )
@@ -831,6 +835,10 @@ test("at the very end a short scroll back gets the robot's answer at once", asyn
   await expect(page.locator(".kurs-bot-say")).toContainText("gdzie idziesz");
   // back from the button it was dancing on, in sight
   await expect(page.locator(".kurs-bot")).toHaveCSS("opacity", "1");
+  // one robot: the dancer has left the button, though the button is still lit (Kamil 2026-12-20:
+  // two robots at once, one at the button and one in the corner)
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+  await expect(page.locator(".kurs-dancer")).toHaveCSS("opacity", "0");
 });
 
 test("a reload starts at the top, even from the middle of the page", async ({ page }) => {
