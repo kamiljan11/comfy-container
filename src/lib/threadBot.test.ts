@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   aheadOfThread,
+  bubbleOnLeft,
+  followStep,
+  FOLLOW_MAX_DT,
+  FOLLOW_MAX_SPEED,
   BOT_OUT_AT,
   FLICK_SPEED,
   isFlick,
@@ -150,5 +154,38 @@ describe("isFlick", () => {
     expect(botOut({ ...phone, termBottom: 100 })).toBe(true);
     // not a phone: a terminal below the screen keeps the robot in
     expect(botOut({ ...phone, phone: false, termBottom: 1400 })).toBe(false);
+  });
+});
+
+describe("followStep", () => {
+  it("never moves faster than the top speed, however far the target", () => {
+    const next = followStep({ x: 0, y: 0 }, { x: 1200, y: 0 }, 16);
+    expect(next.x).toBeCloseTo(FOLLOW_MAX_SPEED * 16, 5);
+    expect(next.y).toBe(0);
+  });
+  it("eases in close to the target, and gets there", () => {
+    let cur = { x: 0, y: 0 };
+    for (let i = 0; i < 120; i++) cur = followStep(cur, { x: 30, y: -20 }, 16);
+    expect(cur.x).toBeCloseTo(30, 1);
+    expect(cur.y).toBeCloseTo(-20, 1);
+    const near = followStep({ x: 0, y: 0 }, { x: 10, y: 0 }, 16);
+    expect(near.x).toBeGreaterThan(0);
+    expect(near.x).toBeLessThan(10);
+  });
+  it("a stalled frame does not make it jump", () => {
+    const next = followStep({ x: 0, y: 0 }, { x: 5000, y: 0 }, 2000);
+    expect(next.x).toBeCloseTo(FOLLOW_MAX_SPEED * FOLLOW_MAX_DT, 5);
+  });
+  it("a frame of no time does not move it", () => {
+    expect(followStep({ x: 3, y: 4 }, { x: 100, y: 100 }, 0)).toEqual({ x: 3, y: 4 });
+  });
+});
+
+describe("bubbleOnLeft", () => {
+  it("turns left only past the right mark and back only past the left mark", () => {
+    expect(bubbleOnLeft(false, 500, 1000)).toBe(false);
+    expect(bubbleOnLeft(false, 601, 1000)).toBe(true);
+    expect(bubbleOnLeft(true, 500, 1000)).toBe(true);
+    expect(bubbleOnLeft(true, 399, 1000)).toBe(false);
   });
 });
