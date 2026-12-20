@@ -9,6 +9,7 @@ import {
   hero,
   intro,
   later,
+  isStartLesson,
   lessonAnatomy,
   lessonRef,
   levels,
@@ -16,21 +17,47 @@ import {
   myths,
   programNote,
   problem,
+  plannedLessons,
   programTotals,
   sectionLabels,
   sectionNumber,
+  START_LESSONS,
   signup,
   topicsLabel,
 } from "./pl";
 
 describe("/kurs program data", () => {
-  it("matches the course plan: 18 lessons, 61 topics", () => {
-    expect(programTotals()).toEqual({ lessons: 18, films: 61 });
+  // ~/Dane/kurs-claude/films.json, lessons 1-18 without the movable closing film 18.4 "Bądź na bieżąco"
+  it("matches the course plan: 18 lessons, 62 topics", () => {
+    expect(programTotals()).toEqual({ lessons: 18, films: 62 });
+  });
+
+  // Kamil 2026-12-21: edition 1 is the absolute minimum to launch, later lessons come one at a time
+  it("starts with lessons 1-5 and marks only those as in the course from the start", () => {
+    const ns = levels.flatMap((l) => l.lessons.map((x) => x.n));
+    expect(ns.filter(isStartLesson)).toEqual([1, 2, 3, 4, 5]);
+    expect(START_LESSONS).toBe(5);
+    expect(hero.facts).toContain(`na start ${START_LESSONS} lekcji`);
+    expect(programNote).toMatch(/od 1 do 5/);
+    expect(programNote).toMatch(/po jednej/);
+  });
+
+  it("lists the later lessons 19-36 in order, every title a question", () => {
+    const ns = later.flatMap((e) => e.lessons.map((x) => x.n));
+    expect(ns).toEqual(Array.from({ length: 18 }, (_, i) => i + 19));
+    for (const e of later) for (const x of e.lessons) expect(x.title).toMatch(/\?$/);
+    expect(plannedLessons()).toBe(36);
+    expect(hero.facts).toContain(`${plannedLessons()} lekcji w planie`);
+  });
+
+  // decision 2026-12-20: every lesson title is a question in people's words
+  it("titles every lesson of the four parts as a question", () => {
+    for (const l of levels.flatMap((x) => x.lessons)) expect(l.title).toMatch(/\?$/);
   });
 
   it("teaches the browser in lesson 16 and leaves whole-computer work to edition 2 (decision 2026-12-20)", () => {
     const lessons = levels.flatMap((l) => l.lessons);
-    expect(lessons.find((l) => l.n === 16)?.title).toBe("Claude w przeglądarce");
+    expect(lessons.find((l) => l.n === 16)?.title).toMatch(/w przeglądarce Chrome/);
     expect(lessons.some((l) => /Desktop Commander/.test(l.title))).toBe(false);
     expect(later[0].summary).toMatch(/całym komputerze/);
   });
@@ -40,8 +67,6 @@ describe("/kurs program data", () => {
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
     expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
     expect(faq).toHaveLength(11);
-    // the hero counts the films the program lists
-    expect(hero.facts).toContain(`${programTotals().films} krótkich nagrań`);
     // the page-building intro prints the same facts as the hero
     expect(intro.heroLines.find((l) => l.builds === "facts")?.out).toBe(hero.facts.join(" · "));
     // the top worry in the research (price and plans) is one of the problems the page names
@@ -58,8 +83,8 @@ describe("/kurs program data", () => {
 
   // Kamil 2026-12-19: editions 2 and 3 are not planned in detail, so the page says each in one short
   // line instead of a list of topics and a lesson count
-  it("says each later edition in one short line, without a lesson count", () => {
-    expect(later.map((e) => e.name)).toEqual(["Edycja 2", "Edycja 3"]);
+  it("says each later group in one short line, without a lesson count", () => {
+    expect(later.map((e) => e.name)).toEqual(["Więcej na co dzień", "Dla zaawansowanych"]);
     for (const e of later) {
       expect(e.summary.length).toBeLessThanOrEqual(130);
       expect(e.summary).not.toMatch(/\d+ lekcj/);
@@ -105,8 +130,8 @@ describe("/kurs program data", () => {
   });
 
   it("states the totals in the hero the way the data counts them", () => {
-    const t = programTotals();
-    expect(hero.facts).toContain(`${t.lessons} lekcji`);
+    expect(hero.facts).toContain(`${plannedLessons()} lekcji w planie`);
+    expect(metaDescription()).toContain(`${plannedLessons()} w planie`);
   });
 
   // Kamil 2026-12-18: recordings are not finished, so no film count or length is promised
@@ -235,9 +260,11 @@ describe("/kurs plain chat vs set-up comparison", () => {
     const title = (n: number) => lessons.find((l) => l.n === n)?.title ?? "";
     const outcome = (n: number) => lessons.find((l) => l.n === n)?.outcome ?? "";
     expect(outcome(2)).toContain("opis siebie");
-    expect(title(8)).toContain("Projekty");
-    expect(title(12)).toContain("stylem");
-    expect(title(15)).toContain("Skill");
+    // titles are questions since 2026-12-21, so the films name the feature
+    const films = (n: number) => (lessons.find((l) => l.n === n)?.films ?? []).join(" ");
+    expect(films(8)).toContain("projekt");
+    expect(title(12)).toContain("pisał jak ty");
+    expect(title(15)).toContain("skille");
     expect(outcome(14)).toContain("o stałej porze");
   });
 
@@ -257,14 +284,13 @@ describe("/kurs plain chat vs set-up comparison", () => {
 });
 
 describe("/kurs meta description", () => {
-  it("states the lesson and recording counts the program has", () => {
-    const t = programTotals();
-    expect(metaDescription()).toContain(`${t.lessons} lekcji, ${t.films} krótkich nagrań`);
+  it("states the start lessons and the planned total the program has", () => {
+    expect(metaDescription()).toContain(`na start ${START_LESSONS} lekcji`);
+    expect(metaDescription()).toContain(`${plannedLessons()} w planie`);
   });
 
   it("follows the program when it changes", () => {
     const one = levels.slice(0, 1);
-    const t = programTotals(one);
-    expect(metaDescription(one)).toContain(`${t.lessons} lekcji, ${t.films} krótkich nagrań`);
+    expect(metaDescription(one)).toContain(`${plannedLessons(one)} w planie`);
   });
 });

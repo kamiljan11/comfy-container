@@ -27,6 +27,7 @@ import {
   faqTitle,
   lessonRef,
   metaDescription,
+  isStartLesson,
   levels,
   myths,
   polishOnly,
@@ -654,7 +655,7 @@ function KursPage() {
           <div className="kurs-wrap">
             <SectionLabel id="program" />
             <h2 id="kurs-program-h" className="kurs-h2">
-              Program: {totals.lessons} lekcji w czterech częściach
+              Program: {totals.lessons} lekcji w czterech częściach, potem kolejne
             </h2>
             <p className="kurs-note">{programNote}</p>
             <div className="kurs-levels" ref={levelsRef} data-thread-column="">
@@ -685,7 +686,12 @@ function KursPage() {
                           <summary>
                             <span className="kurs-lesson-n">{l.n}</span>
                             <span className="kurs-lesson-title">{l.title}</span>
-                            <span className="kurs-lesson-meta">{topicsLabel(l.films.length)}</span>
+                            <span className="kurs-lesson-meta">
+                              {topicsLabel(l.films.length)}
+                              {isStartLesson(l.n) && (
+                                <span className="kurs-lesson-start">na start</span>
+                              )}
+                            </span>
                           </summary>
                           <div className="kurs-lesson-body">
                             <p className="kurs-outcome">
@@ -718,9 +724,17 @@ function KursPage() {
               {later.map((e) => (
                 <div key={e.name} className="kurs-later-card" data-thread="cross">
                   <h3>
-                    {e.name} <span>· później</span>
+                    {e.name} <span>· dogrywane po jednej</span>
                   </h3>
                   <p>{e.summary}</p>
+                  <ol className="kurs-later-list">
+                    {e.lessons.map((x) => (
+                      <li key={x.n}>
+                        <span className="kurs-film-n">{x.n}</span>
+                        {x.title}
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               ))}
             </div>

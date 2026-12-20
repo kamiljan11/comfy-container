@@ -24,8 +24,28 @@ export type Level = {
   lessons: Lesson[];
 };
 
-/** A later edition: one short line (Kamil 2026-12-19: a list of topics was hard to follow, and the plan is not settled). */
-export type LaterEdition = { name: string; summary: string };
+/**
+ * A group of lessons recorded after the start, one lesson at a time (Kamil 2026-12-21). Lesson numbers
+ * 19+ are working numbers: a lesson gets its final number on the day it is recorded.
+ */
+export type LaterEdition = {
+  name: string;
+  summary: string;
+  lessons: { n: number; title: string }[];
+};
+
+/**
+ * Edition 1 is the absolute minimum to launch (Kamil 2026-12-21): lessons 1..START_LESSONS. Every
+ * later lesson comes out on its own, in number order; lessons only refer back to lower numbers, so
+ * nothing recorded has to change. Why 1-5: they answer what beginners ask most (price and the free
+ * plan, Claude vs ChatGPT, data safety, made-up answers, files from the phone), all on the free plan.
+ */
+export const START_LESSONS = 5;
+
+/** True for a lesson that is in the course from the start. */
+export function isStartLesson(n: number): boolean {
+  return n >= 1 && n <= START_LESSONS;
+}
 
 export const CTA = "Zapisz się na listę";
 
@@ -41,11 +61,13 @@ export const polishOnly = {
 
 export const hero = {
   /** Which edition and version of the course the page describes. */
-  edition: "Edycja 1 · wersja 1.0",
+  edition: "Edycja 1 · wersja 1.1",
   title: "Claude od zera",
   titleMarked: "do pracy za ciebie",
-  lead: "Pełny kurs po polsku, krok po kroku: od pierwszej rozmowy do zadań, które Claude robi sam, kiedy ciebie nie ma. Nie musisz umieć programować ani kupować planu na start.",
-  facts: ["18 lekcji", "61 krótkich nagrań", "zadanie po każdej lekcji"],
+  // Kamil 2026-12-21: "the one AI course you need". Said as what is true and checkable: one course
+  // from the first chat to Claude working alone, growing lesson by lesson; no "only/best" claim.
+  lead: "Jeden kurs po polsku: od pierwszej rozmowy do pracy, którą Claude robi sam. Bez programowania. Nowe lekcje dochodzą po kolei, więc nie szukasz kolejnego kursu.",
+  facts: ["na start 5 lekcji", "36 lekcji w planie", "zadanie po każdej lekcji"],
   status:
     "Kurs jest w przygotowaniu. Nie podaję ceny ani daty, dopóki ich nie znam. Osoby z listy dowiedzą się pierwsze.",
   secondary: "Zobacz program",
@@ -80,14 +102,14 @@ export const levels: Level[] = [
     lessons: [
       {
         n: 1,
-        title: "Wprowadzenie i mapa możliwości",
+        title: "Co to jest Claude i do czego się przydaje?",
         outcome: "zadać pierwsze pytanie i wybrać trzy rzeczy, których chcesz się nauczyć",
         films: ["Kim jestem i czym jest Claude", "Mapa możliwości", "Jak działa ten kurs"],
         myth: "pisanie z czatem to już umiejętność AI",
       },
       {
         n: 2,
-        title: "Konto, ustawienia, prywatność i gdzie działa Claude",
+        title: "Ile kosztuje Claude, jak założyć konto i czy moje dane są bezpieczne?",
         outcome: "założyć konto, wybrać plan, ustawić prywatność i wpisać opis siebie",
         films: [
           "Konto i aplikacje",
@@ -99,44 +121,45 @@ export const levels: Level[] = [
       },
       {
         n: 3,
-        title: "Jak pytać, żeby dostać dobrą odpowiedź",
+        title: "Jak pytać, żeby dostać dobrą odpowiedź?",
         outcome: "napisać polecenie z trzech części",
         films: [
           "Szablon dobrego polecenia",
           "Cztery zasady lepszych poleceń",
-          "Rozmowa zamiast jednego strzału",
+          "Rozmowa zamiast jednego strzału i nauka",
         ],
         myth: "są magiczne słowa",
       },
       {
         n: 4,
-        title: "Pisma, zdjęcia i PDF-y",
+        title: "Czy Claude przeczyta pismo, zdjęcie albo PDF i wytłumaczy, o co chodzi?",
         outcome: "odczytać pismo i umowę ze zdjęcia razem z terminami",
         films: ["Pismo ze zdjęcia", "Umowa i długi PDF", "Twoja kolej: pismo albo umowa"],
         myth: "na tej odpowiedzi oprę decyzję",
       },
       {
         n: 5,
-        title: "Szukanie, Research i sprawdzanie faktów",
+        title: "Czy Claude zmyśla i jak sprawdzić jego odpowiedź?",
         outcome: "sprawdzić źródło w dwie minuty",
         films: [
           "Skąd się bierze zmyślanie",
           "Jak sprawdzić źródło",
           "Research: raport z wielu stron",
+          "Zdrowie, prawo, pieniądze: jak pytać bezpiecznie",
           "Twoja kolej: sprawdź jedną rzecz",
         ],
         myth: "brzmi pewnie, więc to prawda",
       },
       {
         n: 6,
-        title: "Excel, Word i prezentacje",
+        title: "Czy Claude zrobi Excela, Worda i prezentację?",
         outcome: "zrobić prawdziwy plik i go sprawdzić",
         films: ["Excel z bałaganu", "Word i prezentacja", "Twoja kolej: twój plik"],
         myth: "AI liczy bezbłędnie",
       },
       {
         n: 7,
-        title: "Małe narzędzia i artefakty",
+        title: "Jak zrobić małe narzędzie bez programowania i dać je komuś?",
         outcome: "zbudować proste narzędzie i wiedzieć, kiedy możesz je udostępnić linkiem",
         films: [
           "Twoje pierwsze narzędzie",
@@ -147,7 +170,7 @@ export const levels: Level[] = [
       },
       {
         n: 8,
-        title: "Projekty, instrukcje i pamięć",
+        title: "Czy Claude pamięta poprzednie rozmowy i jak to ustawić?",
         outcome: "założyć projekt z własną instrukcją",
         films: [
           "Zakładamy projekt",
@@ -159,7 +182,7 @@ export const levels: Level[] = [
       },
       {
         n: 9,
-        title: "Modele, wysiłek i limity",
+        title: "Który model wybrać i dlaczego limit kończy się tak szybko?",
         outcome: "dobrać model, oszczędzać limit i wiedzieć, gdzie szukać pomocy",
         films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
         myth: "droższy plan to mądrzejszy Claude",
@@ -174,7 +197,7 @@ export const levels: Level[] = [
     lessons: [
       {
         n: 10,
-        title: "Poczta, kalendarz i dysk",
+        title: "Jak podłączyć Gmaila, kalendarz i dysk?",
         outcome: "podłączyć Google i bezpiecznie pytać o pocztę",
         films: [
           "Podłączamy pocztę, kalendarz i dysk",
@@ -186,13 +209,13 @@ export const levels: Level[] = [
       },
       {
         n: 11,
-        title: "Inne aplikacje (konektory)",
+        title: "Co to konektory i jak podłączyć inne aplikacje?",
         outcome: "podłączyć aplikację z katalogu",
         films: ["Katalog aplikacji", "Claude działa w aplikacji", "Bezpieczeństwo i twoja kolej"],
       },
       {
         n: 12,
-        title: "Claude pisze twoim stylem",
+        title: "Jak sprawić, żeby Claude pisał jak ty?",
         outcome: "zapisać opis własnego stylu pisania",
         films: ["Opis twojego stylu", "Test i zapis stylu", "Twoja kolej: twój styl"],
         myth: "AI zawsze pisze jak AI",
@@ -207,7 +230,7 @@ export const levels: Level[] = [
     lessons: [
       {
         n: 13,
-        title: "Cowork: co zlecać i jak",
+        title: "Co to Cowork i co mu zlecić?",
         outcome: "zlecić dłuższe zadanie i odebrać wynik",
         films: [
           "Czym jest Cowork",
@@ -219,13 +242,13 @@ export const levels: Level[] = [
       },
       {
         n: 14,
-        title: "Poranny raport, czyli zadanie zaplanowane",
+        title: "Czy Claude może sam robić coś o stałej porze i czy komputer musi być włączony?",
         outcome: "ustawić zadanie, które Claude robi sam o stałej porze",
         films: ["Polecenie na poranny raport", "Harmonogram i test", "Twoja kolej: twój raport"],
       },
       {
         n: 15,
-        title: "Skill i pluginy",
+        title: "Co to skille i jak zrobić własny?",
         outcome: "zapisać własny skill",
         films: [
           "Czym jest skill",
@@ -236,7 +259,7 @@ export const levels: Level[] = [
       },
       {
         n: 16,
-        title: "Claude w przeglądarce",
+        title: "Co potrafi Claude w przeglądarce Chrome i czy to bezpieczne?",
         outcome: "zebrać z Claude'em dane z kilku stron, zatwierdzając każdy jego krok",
         films: [
           "Claude w przeglądarce: co to jest i jak zainstalować",
@@ -248,13 +271,13 @@ export const levels: Level[] = [
   },
   {
     step: 4,
-    name: "Co dalej i jak na tym zarobić",
+    name: "Co dalej: usprawnienie albo usługa",
     summary:
-      "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usługę albo usprawnienie, które ktoś doceni.",
+      "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usprawnienie u siebie albo usługę dla innych.",
     lessons: [
       {
         n: 17,
-        title: "Co jeszcze potrafi Claude",
+        title: "Co jeszcze potrafi Claude: głos, telefon, cały komputer?",
         outcome: "wybrać jedną lub dwie rzeczy, w które pójdziesz dalej",
         films: [
           "Co jeszcze potrafi Claude na co dzień",
@@ -266,12 +289,13 @@ export const levels: Level[] = [
       },
       {
         n: 18,
-        title: "Od zestawu do usługi. Podsumowanie kursu",
-        outcome: "opisać jedną rzecz, którą umiesz zrobić z Claude, jako usługę",
+        title: "Jak zrobić z tego zestawu usprawnienie albo usługę?",
+        outcome:
+          "wybrać jedno usprawnienie u siebie albo usługę dla innych i napisać pierwszą wiadomość",
         films: [
           "Twój zestaw i gdzie jest wartość",
           "Opis jednej rzeczy i pierwsza wiadomość",
-          "Twoja kolej i koniec kursu",
+          "Twoja kolej i podsumowanie",
         ],
       },
     ],
@@ -280,18 +304,43 @@ export const levels: Level[] = [
 
 export const later: LaterEdition[] = [
   {
-    name: "Edycja 2",
+    name: "Więcej na co dzień",
     summary:
-      "Głos, spotkania, Claude w Excelu i Wordzie, Claude na całym komputerze, pierwsza własna strona. Dalej bez programowania.",
+      "Głos, nauka, grafika, spotkania, Claude w Excelu i Wordzie, Claude na całym komputerze. Dalej bez programowania.",
+    lessons: [
+      { n: 19, title: "Czy można rozmawiać z Claude'em głosem i dyktować po polsku?" },
+      { n: 20, title: "Jak uczyć się z Claude'em: szkoła, studia, język?" },
+      { n: 21, title: "Czy Claude zrobi grafikę i projekt w Canvie?" },
+      { n: 22, title: "Jak Claude pomoże przy spotkaniach i notatkach?" },
+      { n: 23, title: "Jak używać Claude'a w zespole i w programach Microsoftu?" },
+      { n: 24, title: "Czy Claude może sam obsługiwać cały komputer?" },
+      { n: 25, title: "Jak załatwiać z Claude'em sprawy z życia: wyjazd, plan postów?" },
+    ],
   },
   {
-    name: "Edycja 3",
-    summary: "Dla zaawansowanych: Claude Code, agenci i automatyzacje.",
+    name: "Dla zaawansowanych",
+    summary: "Claude Code od zera, własna strona, agenci, API, automatyzacje i lokalne modele.",
+    lessons: [
+      { n: 26, title: "Co to Claude Code i czy trzeba umieć programować?" },
+      { n: 27, title: "Jak zbudować stronę z Claude Code i ją opublikować?" },
+      { n: 28, title: "Co to MCP i jak podłączyć kilka skrzynek naraz?" },
+      { n: 29, title: "Jak pracować w Claude Code: terminal, kontekst, tryb planu?" },
+      { n: 30, title: "Jak działają agenci i zespół modeli?" },
+      { n: 31, title: "Jak pilnować Claude'a, który pracuje sam: uprawnienia, hooki, recenzenci?" },
+      { n: 32, title: "API czy subskrypcja: kiedy potrzebny klucz i ile to kosztuje?" },
+      {
+        n: 33,
+        title: "Git, GitHub, Docker i hosting: gdzie trzymać i uruchamiać to, co budujesz?",
+      },
+      { n: 34, title: "Czy można używać lokalnych modeli na własnym komputerze?" },
+      { n: 35, title: "Jak zrobić automatyzacje, które działają bez ciebie?" },
+      { n: 36, title: "Co zbudowałem z Claude'em i jak?" },
+    ],
   },
 ];
 
 export const programNote =
-  "To plan pierwszej edycji. Kolejność i tytuły mogą się jeszcze zmienić, zanim kurs ruszy, a kolejne edycje są na razie propozycją. Dużą część zrobisz na darmowym planie Claude.";
+  "Na start nagrywam lekcje od 1 do 5, z dopiskiem „na start” na liście. Każdą kolejną lekcję dogrywam osobno, po jednej, w kolejności numerów. Tytuły dalszych lekcji mogą się jeszcze zmienić. Dużą część zrobisz na darmowym planie Claude.";
 
 export const lessonAnatomy = {
   title: "Jak wygląda jedna lekcja",
@@ -378,7 +427,7 @@ export const myths = {
     {
       myth: "trzeba umieć programować",
       truth:
-        "Nie trzeba. W pierwszej edycji nie piszesz kodu. Do budowania własnych programów służy Claude Code, osobne narzędzie, w którym Claude pisze kod za ciebie. Uczę go w kolejnych edycjach, najpierw w wersji dla osób, które nie programują.",
+        "Nie trzeba. W lekcjach od 1 do 18 nie piszesz kodu. Do budowania własnych programów służy Claude Code, osobne narzędzie, w którym Claude pisze kod za ciebie. Uczę go w lekcjach dla zaawansowanych, najpierw w wersji dla osób, które nie programują.",
     },
     {
       myth: "najpierw trzeba kupić plan",
@@ -448,7 +497,7 @@ export const threadBot: Readonly<Record<string, string>> = {
 export const subscription = {
   title: "Co planuję w subskrypcji",
   items: [
-    { title: "Ten kurs", text: "18 lekcji pierwszej edycji, a potem kolejne edycje." },
+    { title: "Ten kurs", text: "Na start lekcje od 1 do 5, a potem kolejne, dogrywane po jednej." },
     {
       title: "Zamknięta społeczność",
       text: "Miejsce na pytania i wymianę z innymi, którzy przechodzą ten sam kurs.",
@@ -465,7 +514,7 @@ export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: 18 lekcji i 61 krótkich nagrań, a po każdej lekcji zadanie na twoich własnych sprawach, więc kończysz z rzeczami, które Claude już robi za ciebie.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: na start pięć lekcji, a potem kolejne, dogrywane po jednej. Po każdej lekcji jest zadanie na twoich własnych sprawach, więc zostajesz z rzeczami, które Claude już robi za ciebie.",
   links: [
     // one link only: the coding system (/claude) is hard to follow for a beginner and pulls them
     // away from the course (Kamil 2026-12-19); the course page does not describe or link it
@@ -513,7 +562,7 @@ export const faq = [
   },
   {
     q: "Czy darmowy film nie wystarczy?",
-    a: "Na początek wystarczy. Kurs jest dla osób, które chcą przejść każdą rzecz po kolei, na swoich przykładach, z zadaniami i powtórkami. Jeśli już zlecasz Claude zadania o stałej porze i piszesz własne skille, pierwsza edycja niewiele ci doda.",
+    a: "Na początek wystarczy. Kurs jest dla osób, które chcą przejść każdą rzecz po kolei, na swoich przykładach, z zadaniami i powtórkami. Jeśli już zlecasz Claude zadania o stałej porze i piszesz własne skille, lekcje od 1 do 18 niewiele ci dodadzą.",
   },
   {
     q: "Kiedy kurs ruszy?",
@@ -576,10 +625,16 @@ export function programTotals(ls: Level[] = levels) {
   return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
 }
 
+/** All lessons in the plan: the four parts plus the groups recorded later. */
+export function plannedLessons(ls: Level[] = levels, lt: LaterEdition[] = later): number {
+  return (
+    ls.reduce((s, l) => s + l.lessons.length, 0) + lt.reduce((s, e) => s + e.lessons.length, 0)
+  );
+}
+
 /** The search and share description of /kurs: its numbers come from the program, not by hand. */
 export function metaDescription(ls: Level[] = levels): string {
-  const t = programTotals(ls);
-  return `Pełny kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: ${t.lessons} lekcji, ${t.films} krótkich nagrań i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
+  return `Kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: na start ${START_LESSONS} lekcji, potem kolejne po jednej, ${plannedLessons(ls)} w planie, i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
 }
 
 /** under a row of cards that swipes sideways on a phone (SwipeDots) */
@@ -597,7 +652,7 @@ export const intro = {
   prompt: "zbuduj kurs Claude od zera",
   plan: "Składam kurs: 4 agenty pracują równolegle.",
   agents: [
-    { name: "Program", note: "18 lekcji, 4 części", tools: 6 },
+    { name: "Program", note: "na start 5 lekcji, potem po jednej", tools: 6 },
     { name: "Nagrania", note: "krok po kroku", tools: 9 },
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
@@ -611,7 +666,7 @@ export const intro = {
     { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
     {
       cmd: "dodaj konkrety",
-      out: "18 lekcji · 61 krótkich nagrań · zadanie po każdej lekcji",
+      out: "na start 5 lekcji · 36 lekcji w planie · zadanie po każdej lekcji",
       builds: "facts",
     },
     { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" },
