@@ -205,8 +205,16 @@ export function PageThread({
       // and it ate its way up off screen (Kamil 2026-12-19); on the page root every scroll frame
       // would restyle the whole page
       const box = el.getBoundingClientRect();
-      bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+      const tipX = Math.round(box.left + at.x);
+      const viewW = document.documentElement.clientWidth;
+      bot?.style.setProperty("--tip-x", `${tipX}px`);
+      bot?.style.setProperty("--tip-r", `${viewW - tipX}px`);
       bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
+      // on the right half of the screen its bubble goes to its left: to the right it ran off
+      // screen, a word to a line (Kamil 2026-12-20)
+      const sayLeft = tipX > viewW / 2;
+      if (bot && bot.hasAttribute("data-say-left") !== sayLeft)
+        bot.toggleAttribute("data-say-left", sayLeft);
       // reduced motion draws the whole line, then sets it at the reader: that is no turn back
       dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
       syncEating();

@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /kurs: one robot at a time: turning back from the signup button, the dancer leaves the button while the robot is out eating in its corner (both were on screen). Eating its way up along a line on the right half of the screen, the robot's bubble goes to its left: to the right it ran off screen, a word to a line.
 - /kurs: after the intro has built the page, the x-ray lens again shows the copy of the lead, the chips, the button and the status (it showed only the dark grid there: the copy drops all animation, and those parts are shown on the built page only by their rise animation).
 - /kurs: scrolling back up, the robot eats the line near the bottom of the screen, not beside the text being read; it reacts to the turn at once (taken from the page's scroll), so going back from the very end it no longer sits still or stays hidden on the signup button while the footer scrolls by.
 - /kurs on a phone: with the x-ray on, a finger held still drags the lens and the page does not scroll (a tap still moves it); the switch says so.
