@@ -28,6 +28,13 @@ describe("/kurs program data", () => {
     expect(programTotals()).toEqual({ lessons: 18, films: 61 });
   });
 
+  it("teaches the browser in lesson 16 and leaves whole-computer work to edition 2 (decision 2026-12-20)", () => {
+    const lessons = levels.flatMap((l) => l.lessons);
+    expect(lessons.find((l) => l.n === 16)?.title).toBe("Claude w przeglądarce");
+    expect(lessons.some((l) => /Desktop Commander/.test(l.title))).toBe(false);
+    expect(later[0].summary).toMatch(/całym komputerze/);
+  });
+
   // 2026-12-19: price and plan choice are what people ask most (materialy/pytania-ludzi), so
   // lesson 2 has its own film on it and the FAQ answers it before anything else
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {

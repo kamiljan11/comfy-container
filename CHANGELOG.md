@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /kurs program: lesson 16 is now "Claude w przeglądarce" (Claude in Chrome: install, approving each step, safe use, a table from three sites); Desktop Commander and Obsidian move to edition 2 ("Claude na całym komputerze" in its line). Part 3 and the lesson 17 film title say so. Kamil's decision 2026-12-20, from the questions ranking: the browser extension is searched about twice as often as Claude running the computer.
 - /kurs: the robot moves smoothly. Running back up it no longer jumps from its corner onto the line, or from side to side of the screen as the line turns, in one frame: it glides there (eased, with a top speed) and does not chase every turn of the line. Its bubble hangs off it, so turning the bubble to the other side never moves the robot. Its jumps out of the terminal and onto the signup button ease in and out instead of setting off at full speed.
 - /kurs: one robot at a time: turning back from the signup button, the dancer leaves the button while the robot is out eating in its corner (both were on screen). Eating its way up along a line on the right half of the screen, the robot's bubble goes to its left: to the right it ran off screen, a word to a line.
 - /kurs: after the intro has built the page, the x-ray lens again shows the copy of the lead, the chips, the button and the status (it showed only the dark grid there: the copy drops all animation, and those parts are shown on the built page only by their rise animation).

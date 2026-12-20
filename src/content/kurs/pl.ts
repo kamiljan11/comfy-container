@@ -203,7 +203,7 @@ export const levels: Level[] = [
     step: 3,
     name: "Claude robi pracę sam",
     summary:
-      "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille), dostęp do folderów i notatek.",
+      "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille) i Claude, który sam przechodzi po stronach w przeglądarce.",
     lessons: [
       {
         n: 13,
@@ -236,12 +236,12 @@ export const levels: Level[] = [
       },
       {
         n: 16,
-        title: "Desktop Commander i Obsidian",
-        outcome: "dać Claude'owi bezpieczny dostęp do folderu i notatek",
+        title: "Claude w przeglądarce",
+        outcome: "zebrać z Claude'em dane z kilku stron, zatwierdzając każdy jego krok",
         films: [
-          "Desktop Commander: Claude na twoich plikach",
-          "Obsidian jako pamięć",
-          "Twoja kolej: porządek w folderze",
+          "Claude w przeglądarce: co to jest i jak zainstalować",
+          "Bezpiecznie w przeglądarce i pokaz",
+          "Twoja kolej: tabela z trzech stron",
         ],
       },
     ],
@@ -258,7 +258,7 @@ export const levels: Level[] = [
         outcome: "wybrać jedną lub dwie rzeczy, w które pójdziesz dalej",
         films: [
           "Co jeszcze potrafi Claude na co dzień",
-          "Spotkania, Office i przeglądarka",
+          "Spotkania, Office i cały komputer",
           "Dla tych, którzy chcą iść dalej",
           "Jak to wygląda u mnie i twoja lista",
         ],
@@ -282,7 +282,7 @@ export const later: LaterEdition[] = [
   {
     name: "Edycja 2",
     summary:
-      "Claude w codziennej pracy: głos, spotkania, Claude w Excelu i Wordzie, pierwsza własna strona. Dalej bez programowania.",
+      "Głos, spotkania, Claude w Excelu i Wordzie, Claude na całym komputerze, pierwsza własna strona. Dalej bez programowania.",
   },
   {
     name: "Edycja 3",
