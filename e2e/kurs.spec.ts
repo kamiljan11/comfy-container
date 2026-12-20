@@ -693,9 +693,16 @@ const robotOnTheTip = (page: Page) =>
           // word to a line (Kamil 2026-12-20)
           const say = bot.querySelector(".kurs-bot-say")!.getBoundingClientRect();
           const sayReadable = say.left >= 0 && say.right <= window.innerWidth && say.width >= 100;
-          return onScreen && atTip && atBottom && sayReadable
+          // on the right half of the screen the bubble is on the robot's left, else on its right
+          const body = bot.querySelector(".kurs-bot-body")!.getBoundingClientRect();
+          const tipX = parseFloat(bot.style.getPropertyValue("--tip-x"));
+          const left = bot.hasAttribute("data-say-left");
+          const sideOk =
+            left === tipX > document.documentElement.clientWidth / 2 &&
+            (left ? say.right <= body.left + 1 : say.left >= body.right - 1);
+          return onScreen && atTip && atBottom && sayReadable && sideOk
             ? "on the tip"
-            : `${JSON.stringify(r)} say ${JSON.stringify(say)} tip ${tipY} view ${window.innerHeight}`;
+            : `${JSON.stringify(r)} say ${JSON.stringify(say)} left ${left} tip ${tipX},${tipY} view ${window.innerHeight}`;
         }),
       { timeout: 6000 },
     )
@@ -818,6 +825,34 @@ test("at the end the robot dances at the button; turning back it asks, then eats
   // pleased it changed its mind: blue eyes, it says so
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "happy");
   await expect(page.locator(".kurs-bot-say")).toContainText(threadBotChangedMind);
+});
+
+test("eating up a line on the right of the screen, the robot's bubble is on its left, whole", async ({
+  page,
+}) => {
+  // Kamil 2026-12-20: with the line on the right, the bubble went to the robot's right and ran off
+  // the screen, a word to a line
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+  let right = false;
+  for (let i = 0; i < 30 && !right; i++) {
+    await page.evaluate(() => window.scrollBy(0, -250));
+    await page.waitForTimeout(250);
+    right = await page.evaluate(() => {
+      const bot = document.querySelector<HTMLElement>(".kurs-bot");
+      const x = parseFloat(bot?.style.getPropertyValue("--tip-x") ?? "");
+      return (
+        document.querySelector(".kurs-thread")?.hasAttribute("data-rewind") === true &&
+        x > document.documentElement.clientWidth / 2
+      );
+    });
+  }
+  expect(right).toBe(true);
+  await expect(page.locator(".kurs-bot")).toHaveAttribute("data-say-left", "");
+  await robotOnTheTip(page);
 });
 
 test("at the very end a short scroll back gets the robot's answer at once", async ({ page }) => {
