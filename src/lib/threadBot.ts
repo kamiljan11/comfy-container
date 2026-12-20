@@ -111,3 +111,47 @@ export function isFlick(dy: number, dt: number): boolean {
   if (dt <= 0) return Math.abs(dy) > 0;
   return Math.abs(dy) / dt > FLICK_SPEED;
 }
+
+/** How fast the robot closes on where it should be (ms of an exponential ease): slow enough that
+ * it does not chase every turn of the line across the page, which zigzags as it runs back. */
+export const FOLLOW_EASE_MS = 260;
+/** Its top speed (px per ms): a long way across the screen takes a moment, never one frame. */
+export const FOLLOW_MAX_SPEED = 1;
+/** Longest frame it catches up for at once (a stalled tab must not make it jump). */
+export const FOLLOW_MAX_DT = 32;
+
+/**
+ * One frame of the robot moving toward where it should be: eased, never faster than
+ * FOLLOW_MAX_SPEED (Kamil 2026-12-20: it jumped across the screen in one frame and it hurt to watch).
+ */
+export function followStep(
+  cur: { x: number; y: number },
+  target: { x: number; y: number },
+  dtMs: number,
+): { x: number; y: number } {
+  const dt = Math.min(Math.max(dtMs, 0), FOLLOW_MAX_DT);
+  const k = 1 - Math.exp(-dt / FOLLOW_EASE_MS);
+  let dx = (target.x - cur.x) * k;
+  let dy = (target.y - cur.y) * k;
+  const len = Math.hypot(dx, dy);
+  const max = FOLLOW_MAX_SPEED * dt;
+  if (len > max) {
+    dx *= max / len;
+    dy *= max / len;
+  }
+  return { x: cur.x + dx, y: cur.y + dy };
+}
+
+/** Where its bubble turns to its left (share of the screen's width), and back to its right. */
+export const SAY_LEFT_AT = 0.6;
+export const SAY_RIGHT_AT = 0.4;
+
+/**
+ * Whether the robot's bubble is on its left while it eats along the line: on the right of the
+ * screen it would run off it. Some slack between the two marks, so the line's turns across the
+ * page do not swap it back and forth.
+ */
+export function bubbleOnLeft(wasLeft: boolean, centerX: number, viewWidth: number): boolean {
+  if (wasLeft) return centerX > viewWidth * SAY_RIGHT_AT;
+  return centerX > viewWidth * SAY_LEFT_AT;
+}

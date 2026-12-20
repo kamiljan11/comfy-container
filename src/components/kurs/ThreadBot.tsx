@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { RobotFigure } from "./RobotFigure";
 import { pageOffset } from "../../lib/pageOffset";
-import { BOT_MS_PER_CHAR as MS_PER_CHAR, botOut, typedLength } from "../../lib/threadBot";
+import {
+  BOT_MS_PER_CHAR as MS_PER_CHAR,
+  botOut,
+  bubbleOnLeft,
+  followStep,
+  typedLength,
+} from "../../lib/threadBot";
 import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
 
 /** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
@@ -97,6 +103,69 @@ export function ThreadBot({
       cancelAnimationFrame(frame);
     };
   }, [terminalId]);
+
+  // Off its corner and back, the robot moves (translate) eased and never faster than a top speed
+  // (lib/threadBot followStep): running back up it rides the line's tip near the screen's bottom
+  // (--tip-x/-y, set by PageThread), wherever the line turns. It used to be placed there by CSS and
+  // jumped across the screen in one frame (Kamil 2026-12-20). Reduced motion: it stays in its corner.
+  useEffect(() => {
+    const el = bot.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let last = 0;
+    let cur = { x: 0, y: 0 };
+    let sayLeft = false;
+    const step = (now: number) => {
+      frame = 0;
+      const dt = last ? now - last : 16;
+      last = now;
+      const thread = document.querySelector(".kurs-thread");
+      const eating =
+        !still.matches &&
+        el.hasAttribute("data-shown") &&
+        thread?.hasAttribute("data-rewind") === true;
+      // its corner: layout (offsetLeft/Top of a fixed box), so the translate and jumps do not count
+      const half = el.offsetWidth / 2;
+      const cx = el.offsetLeft + half;
+      const cy = el.offsetTop + el.offsetHeight / 2;
+      const viewW = document.documentElement.clientWidth;
+      let target = { x: 0, y: 0 };
+      if (eating) {
+        const tx = parseFloat(el.style.getPropertyValue("--tip-x"));
+        const ty = parseFloat(el.style.getPropertyValue("--tip-y"));
+        if (Number.isFinite(tx) && Number.isFinite(ty)) {
+          // whole on screen; it eats near the screen's bottom (lib/threadEat EAT_ABOVE_BOTTOM_PX)
+          const x = Math.min(Math.max(tx, 8 + half), viewW - 8 - half);
+          const y = Math.min(Math.max(ty, 46), window.innerHeight - 46);
+          target = { x: x - cx, y: y - cy };
+        }
+      }
+      cur = followStep(cur, target, dt);
+      el.style.translate = `${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px`;
+      const at = cx + cur.x;
+      sayLeft = eating && bubbleOnLeft(sayLeft, at, viewW);
+      if (el.hasAttribute("data-say-left") !== sayLeft)
+        el.toggleAttribute("data-say-left", sayLeft);
+      // the room for its bubble on that side: 12 px from the screen's edge
+      const room = sayLeft ? at - half - 22 : viewW - at - half - 22;
+      el.style.setProperty("--say-room", `${Math.max(Math.round(room), 120)}px`);
+      const settled = Math.hypot(target.x - cur.x, target.y - cur.y) < 0.5;
+      if (eating || !settled) frame = requestAnimationFrame(step);
+      else last = 0;
+    };
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    kick();
+    const tick = window.setInterval(kick, 300);
+    window.addEventListener("scroll", kick, { passive: true });
+    return () => {
+      window.clearInterval(tick);
+      window.removeEventListener("scroll", kick);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // type each new line from its start
   useEffect(() => {

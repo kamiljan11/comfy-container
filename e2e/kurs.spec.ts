@@ -693,13 +693,11 @@ const robotOnTheTip = (page: Page) =>
           // word to a line (Kamil 2026-12-20)
           const say = bot.querySelector(".kurs-bot-say")!.getBoundingClientRect();
           const sayReadable = say.left >= 0 && say.right <= window.innerWidth && say.width >= 100;
-          // on the right half of the screen the bubble is on the robot's left, else on its right
+          // the bubble is beside the robot, on the side data-say-left says
           const body = bot.querySelector(".kurs-bot-body")!.getBoundingClientRect();
           const tipX = parseFloat(bot.style.getPropertyValue("--tip-x"));
           const left = bot.hasAttribute("data-say-left");
-          const sideOk =
-            left === tipX > document.documentElement.clientWidth / 2 &&
-            (left ? say.right <= body.left + 1 : say.left >= body.right - 1);
+          const sideOk = left ? say.right <= body.left + 1 : say.left >= body.right - 1;
           return onScreen && atTip && atBottom && sayReadable && sideOk
             ? "on the tip"
             : `${JSON.stringify(r)} say ${JSON.stringify(say)} left ${left} tip ${tipX},${tipY} view ${window.innerHeight}`;
@@ -846,13 +844,63 @@ test("eating up a line on the right of the screen, the robot's bubble is on its 
       const x = parseFloat(bot?.style.getPropertyValue("--tip-x") ?? "");
       return (
         document.querySelector(".kurs-thread")?.hasAttribute("data-rewind") === true &&
-        x > document.documentElement.clientWidth / 2
+        x > document.documentElement.clientWidth * 0.7
       );
     });
   }
   expect(right).toBe(true);
   await expect(page.locator(".kurs-bot")).toHaveAttribute("data-say-left", "");
   await robotOnTheTip(page);
+});
+
+test("the robot moves smoothly: no jump across the screen in one frame", async ({ page }) => {
+  // Kamil 2026-12-20: it jumped from its corner onto the line, and from side to side of the screen
+  // as the line turned, in one frame; it hurt to watch
+  await page.goto("/kurs?lang=pl");
+  await hydrated(page);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+  await page.waitForTimeout(800);
+  await page.evaluate(() => {
+    const w = window as unknown as { fastest: number; moved: number; at: string; lastTr: string };
+    w.fastest = 0;
+    w.moved = 0;
+    let prev: { x: number; y: number; t: number } | null = null;
+    const tick = (t: number) => {
+      const bot = document.querySelector<HTMLElement>(".kurs-bot")!;
+      const b = bot.querySelector(".kurs-bot-body")!.getBoundingClientRect();
+      const cur = { x: b.left + b.width / 2, y: b.top + b.height / 2, t };
+      const eating = document.querySelector(".kurs-thread")?.hasAttribute("data-rewind");
+      if (prev && eating && parseFloat(getComputedStyle(bot).opacity) > 0.5) {
+        const d = Math.hypot(cur.x - prev.x, cur.y - prev.y);
+        w.moved += d;
+        const v = d;
+        if (v > w.fastest) {
+          w.fastest = v;
+          w.at = `${JSON.stringify(prev)} -> ${JSON.stringify(cur)} ${getComputedStyle(bot).transform} ${bot.style.translate} ol ${bot.offsetLeft} ow ${bot.offsetWidth} prevtr ${w.lastTr}`;
+        }
+      }
+      prev = cur;
+      w.lastTr = bot.style.translate;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  for (let i = 0; i < 20; i++) {
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(1000);
+  const { fastest, moved, at } = await page.evaluate(() => {
+    const w = window as unknown as { fastest: number; moved: number; at: string };
+    return { fastest: w.fastest, moved: w.moved, at: w.at };
+  });
+  // it did travel along the line (from its corner and across the page)
+  expect(moved).toBeGreaterThan(500);
+  // no frame moves it further than its top speed allows (lib/threadBot: 1 px/ms, at most 32 ms of
+  // catching up at once), with some slack
+  expect(fastest, at).toBeLessThan(40);
 });
 
 test("at the very end a short scroll back gets the robot's answer at once", async ({ page }) => {

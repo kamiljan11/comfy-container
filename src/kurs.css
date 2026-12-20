@@ -2383,23 +2383,26 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   right: 20px;
   bottom: 20px;
   z-index: 85;
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  /* the box is the robot alone, its bubble hangs off it (absolute): moving the robot or turning its
+     bubble to the other side never moves the robot by a jump (Kamil 2026-12-20). Off the corner
+     it moves by `translate` (ThreadBot: eased, with a top speed). */
+  --say-gap: 10px;
   pointer-events: none;
   opacity: 0;
   /* hidden = back in the terminal: it shrinks into where the terminal is (--jump-x/-y, ThreadBot) */
   transform: translate(var(--jump-x, 12px), var(--jump-y, 12px)) scale(0.3);
   transform-origin: bottom right;
+  /* ease in and out, not expo: expo set off at full speed and the robot flew a fifth of the screen
+     in the first frame (Kamil 2026-12-20) */
   transition:
-    opacity 0.35s ease-in,
-    transform 0.55s var(--ease-expo, ease-out);
+    opacity 0.45s ease-in,
+    transform 0.8s cubic-bezier(0.45, 0, 0.25, 1);
 }
 .kurs-bot[data-shown] {
   opacity: 1;
   transform: none;
   /* out of the terminal: a jump in an arc from it into the corner */
-  animation: kurs-bot-jump 0.7s cubic-bezier(0.3, 1.2, 0.5, 1);
+  animation: kurs-bot-jump 0.95s cubic-bezier(0.4, 0.1, 0.3, 1);
 }
 @keyframes kurs-bot-jump {
   from {
@@ -2413,7 +2416,11 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   }
 }
 .kurs-bot .kurs-bot-say {
-  margin: 0 0 22px;
+  position: absolute;
+  right: calc(100% + var(--say-gap));
+  bottom: 22px;
+  margin: 0;
+  width: max-content;
   max-width: min(320px, calc(100vw - 130px));
   padding: 9px 12px;
   font-family: var(--ki-mono);
@@ -2435,9 +2442,9 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform: scale(0.6);
 }
 .kurs-bot-body {
+  display: block;
   width: 76px;
   height: 76px;
-  flex: none;
   overflow: visible;
 }
 .kurs-bot-head {
@@ -2473,42 +2480,22 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform-box: fill-box;
   transform-origin: center;
 }
-/* running back up (data-rewind on the thread), the robot jumps off its corner onto the tip of the
-   line near the screen's bottom and eats along it (--tip-x/-y: the tip on screen, set on the robot by PageThread); the speech bubble goes
-   to its right, away from the left lane */
+/* running back up (data-rewind on the thread), the robot leaves its corner for the tip of the line
+   near the screen's bottom and eats along it (ThreadBot moves it there: `translate`, eased). Its
+   bubble goes to its right, or to its left once it is on the right of the screen (data-say-left, with
+   some slack so it does not swap at every turn of the line), in the room on that side (--say-room). */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] {
-    right: auto;
-    bottom: auto;
-    /* on a phone the line runs 8 px from the edge: the robot stays whole on screen */
-    left: max(8px, calc(var(--tip-x, 40px) - 32px));
-    /* it eats near the screen's bottom (lib/threadEat EAT_ABOVE_BOTTOM_PX); kept whole on screen */
-    top: clamp(46px, var(--tip-y, 50vh), calc(100dvh - 46px));
-    flex-direction: row-reverse;
-    align-items: center;
-    transform: translateY(-50%);
-    transition:
-      left 0.12s linear,
-      top 0.12s linear,
-      opacity 0.3s ease-out;
-  }
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] .kurs-bot-say {
-    /* the room right of the robot, so the bubble never runs off screen */
-    max-width: min(320px, calc(var(--tip-r, 50vw) - 60px));
-  }
-  /* the line is on the right half (data-say-left, PageThread): the bubble goes to the robot's left,
-     the robot kept on the line by its right edge (--tip-r: the tip from the screen's right) */
-  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown][data-say-left] {
-    left: auto;
-    right: max(8px, calc(var(--tip-r, 40px) - 32px));
-    flex-direction: row;
-    transition:
-      right 0.12s linear,
-      top 0.12s linear,
-      opacity 0.3s ease-out;
+    right: auto;
+    left: calc(100% + var(--say-gap));
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+    max-width: min(320px, var(--say-room, 320px));
   }
   .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown][data-say-left] .kurs-bot-say {
-    max-width: min(320px, calc(var(--tip-x, 50vw) - 60px));
+    left: auto;
+    right: calc(100% + var(--say-gap));
   }
 }
 /* moods (ThreadBot): eater = red eyes and angry brows while it eats its way back up; happy = blue
@@ -2871,12 +2858,12 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
    allows keeps a section's comment on one line at 375 px. */
 @media (max-width: 640px) {
   .kurs-bot {
-    gap: 6px;
+    --say-gap: 6px;
   }
   .kurs-bot .kurs-bot-say {
     /* the whole width left of the robot: 12 px edges, the 48 px robot and the gap */
     max-width: calc(100vw - 82px);
-    margin-bottom: 14px;
+    bottom: 14px;
     padding: 5px 9px;
     font-size: 0.625rem;
     line-height: 1.4;
