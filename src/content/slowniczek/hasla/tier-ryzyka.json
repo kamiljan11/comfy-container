@@ -1,0 +1,36 @@
+{
+  "slug": "tier-ryzyka",
+  "haslo": "tier ryzyka",
+  "en": "risk tier",
+  "wymowa": "tir ryzyka",
+  "czescMowy": "rzecz.",
+  "krotko": "Poziom ryzyka zmiany, od którego zależy, jak dokładnie trzeba ją sprawdzić.",
+  "dluzej": "Nie każda zmiana jest tak samo groźna. Zmiana koloru przycisku to niski poziom, a zmiana w logowaniu, płatnościach albo bazie to wysoki. Im wyższy poziom, tym więcej sprawdzania: recenzja, testy, plan cofnięcia. Poziomy ustala się z góry według prostej tabeli.",
+  "poCo": "Dzięki temu drobiazgi idą szybko, a ryzykowne zmiany dostają uwagę, jakiej potrzebują.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób tę zmianę szybko.",
+      "lepiej": "Oceń poziom ryzyka tej zmiany: czy dotyka logowania, płatności, danych osobowych albo migracji bazy? Dla wysokiego poziomu zaproponuj dodatkowe sprawdzenie."
+    },
+    {
+      "slabo": "Czy trzeba to testować?",
+      "lepiej": "Dla każdej zmiany w tej gałęzi wpisz tier ryzyka (niski, średni, wysoki) i jednym zdaniem dlaczego. Wysokie oznacz do ręcznej recenzji."
+    },
+    {
+      "slabo": "Wdrażamy w piątek.",
+      "lepiej": "Które zmiany w tym wydaniu mają wysoki tier ryzyka? Czy dla nich mamy plan rollbacku?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["code-review", "rollback", "recenzja-wielodzialowa", "regresja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "mantine",
+  "haslo": "Mantine",
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowa biblioteka elementów interfejsu, takich jak przyciski, formularze i tabele.",
+  "dluzej": "Mantine to zestaw gotowych komponentów dla aplikacji napisanych w Reakcie. Programista nie rysuje każdego przycisku od zera, tylko bierze gotowy, spójny wygląd i go dostosowuje. Przyspiesza to budowę paneli i formularzy.",
+  "poCo": "Gdy wykonawca wymienia Mantine, wiesz, że panel opiera się na gotowych elementach, więc wygląd łatwo ujednolicić, a prace idą szybciej.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób panel admina.",
+      "lepiej": "Zbuduj panel admina z użyciem Mantine: tabela zamówień z filtrami, formularz edycji i powiadomienia po zapisaniu."
+    },
+    {
+      "slabo": "Przyciski wyglądają różnie.",
+      "lepiej": "Ujednolić wygląd przycisków i formularzy, używając motywu Mantine. Kolory i zaokrąglenia ustaw w jednym miejscu."
+    },
+    {
+      "slabo": "Dlaczego wybraliście tę bibliotekę?",
+      "lepiej": "Czy Mantine jest dobrym wyborem dla naszego panelu? Podaj plusy i minusy w porównaniu z pisaniem własnych komponentów."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["framework", "biblioteka", "ui-ux-designer", "css"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

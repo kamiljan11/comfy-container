@@ -1,0 +1,35 @@
+{
+  "slug": "indeksy",
+  "haslo": "indeksy",
+  "en": "database indexes",
+  "czescMowy": "rzecz.",
+  "krotko": "Spis ułatwiający bazie szybkie znalezienie danych, jak skorowidz w książce.",
+  "dluzej": "Bez indeksu baza przy wyszukiwaniu może przeglądać wszystko po kolei. Z indeksem zagląda do skorowidza i od razu wie, gdzie szukać. Zapytania są szybsze, ale indeks zajmuje miejsce i spowalnia zapisywanie, więc nie zakłada się go na wszystko.",
+  "poCo": "Gdy strona zwalnia wraz ze wzrostem danych, pytasz, czy są indeksy tam, gdzie się często szuka.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wyszukiwarka klientów jest wolna.",
+      "lepiej": "Sprawdź zapytanie wyszukiwania klientów po nazwisku i mailu. Czy są indeksy? Zaproponuj jeden i pokaż czas przed i po."
+    },
+    {
+      "slabo": "Dodaj indeksy wszędzie.",
+      "lepiej": "Wskaż 3 kolumny, po których najczęściej filtrujemy, i zaproponuj indeksy tylko dla nich. Opisz koszt dla zapisu."
+    },
+    {
+      "slabo": "Raport trwa minutę.",
+      "lepiej": "Przeanalizuj plan wykonania tego zapytania i wskaż, gdzie baza przegląda całą tabelę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-danych", "waskie-gardlo", "wyszukiwanie-pelnotekstowe", "paginacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

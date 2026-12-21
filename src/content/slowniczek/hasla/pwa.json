@@ -1,0 +1,35 @@
+{
+  "slug": "pwa",
+  "haslo": "PWA",
+  "en": "Progressive Web App",
+  "czescMowy": "skrót",
+  "krotko": "Strona internetowa, którą można zainstalować na telefonie i używać jak aplikację.",
+  "dluzej": "PWA to Progressive Web App. Wygląda i działa jak aplikacja: ma ikonę na ekranie, otwiera się bez paska przeglądarki i może pokazywać powiadomienia. Nie trzeba jej pobierać ze sklepu. Możliwości bywają jednak mniejsze niż w aplikacji natywnej.",
+  "poCo": "Gdy potrzebujesz czegoś w telefonie, a nie chcesz kosztów aplikacji ze sklepów, pytasz, czy wystarczy PWA.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację na telefon.",
+      "lepiej": "Czy wystarczy nam PWA zamiast aplikacji natywnej? Wypisz, czego PWA nie umie na iPhonie i Androidzie, a my tego potrzebujemy."
+    },
+    {
+      "slabo": "Zrób to jak aplikację.",
+      "lepiej": "Przerób stronę na PWA: ikona na ekranie głównym, działanie bez paska przeglądarki i komunikat, gdy brak internetu."
+    },
+    {
+      "slabo": "Czy to trzeba dawać do sklepu?",
+      "lepiej": "Wyjaśnij różnice: PWA, aplikacja w sklepie i strona responsywna. Podaj koszty utrzymania i ograniczenia każdej opcji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["aplikacja-natywna", "responsywnosc", "sklepy-mobilne", "spa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "petla",
+  "haslo": "pętla",
+  "en": "loop",
+  "czescMowy": "rzecz.",
+  "krotko": "Fragment programu, który powtarza tę samą czynność wiele razy.",
+  "dluzej": "Jeśli masz sto zdjęć do zmniejszenia, nie piszesz stu poleceń. Piszesz jedno i mówisz, że ma się powtórzyć dla każdego. To jest pętla. Kończy się, gdy skończą się elementy albo spełni się warunek. Błędnie napisana może się nie skończyć nigdy.",
+  "poCo": "Rozumiesz opisy kodu i wiesz, że AI robi coś dla każdego elementu listy, zamiast kopiować to ręcznie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób to dla wszystkich plików.",
+      "lepiej": "Napisz skrypt, który w pętli przejdzie po wszystkich plikach .jpg w folderze, zmniejszy je do 800 pikseli szerokości i zapisze w folderze wyjściowym."
+    },
+    {
+      "slabo": "Program się zawiesił.",
+      "lepiej": "Sprawdź, czy w kodzie nie ma pętli, która się nie kończy. Wskaż warunek, który powinien ją zatrzymać."
+    },
+    {
+      "slabo": "Co robi ten fragment?",
+      "lepiej": "Wyjaśnij mi prostym językiem, co robi ta pętla, przez jakie elementy przechodzi i ile razy się wykona dla listy 20 elementów."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zmienna", "funkcja", "petla-zrob-sprawdz-popraw", "off-by-one"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

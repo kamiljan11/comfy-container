@@ -1,0 +1,33 @@
+{
+  "slug": "saas",
+  "haslo": "SaaS",
+  "en": "software as a service",
+  "wymowa": "sas",
+  "czescMowy": "skrót",
+  "krotko": "Program, za który płacisz abonament i używasz go przez przeglądarkę, bez instalowania.",
+  "dluzej": "Nie kupujesz programu raz na zawsze, tylko wynajmujesz dostęp co miesiąc lub rok. Dostawca utrzymuje serwery i aktualizacje. Przykład: system do fakturowania dostępny po zalogowaniu.",
+  "poCo": "Liczysz koszt w skali lat, nie jednej faktury. Pytasz też, co z Twoimi danymi, gdy przestaniesz płacić.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to się opłaca?",
+      "lepiej": "Porównaj koszt abonamentu SaaS po 3 latach z kosztem zlecenia własnej aplikacji, z utrzymaniem. Podaj założenia osobno, żebym mógł je poprawić.",
+      "dlaczego": "Porównanie w czasie, a nie na starcie."
+    },
+    {
+      "slabo": "Co jeśli zrezygnuję?",
+      "lepiej": "Zaproponuj pytania do dostawcy SaaS: czy mogę wyeksportować dane, w jakim formacie i jak długo po rezygnacji są przechowywane."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["vendor-lock-in", "utrzymanie", "wersja-darmowa-i-platna", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

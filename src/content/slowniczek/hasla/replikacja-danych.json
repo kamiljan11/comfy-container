@@ -1,0 +1,31 @@
+{
+  "slug": "replikacja-danych",
+  "haslo": "replikacja danych",
+  "en": "data replication",
+  "czescMowy": "rzecz.",
+  "krotko": "Automatyczne kopiowanie danych z jednej bazy do drugiej na bieżąco.",
+  "dluzej": "Każda zmiana w głównej bazie trafia do jednej lub kilku kopii. Gdy główna padnie, kopia może przejąć pracę, a raporty liczy się na kopii, bez spowalniania aplikacji. To nie to samo co backup: błędnie skasowane dane znikną też z kopii.",
+  "poCo": "Wiesz, że replikacja chroni przed awarią sprzętu, ale nie przed pomyłką człowieka, do tego potrzebny jest backup.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy nasze dane są bezpieczne?",
+      "lepiej": "Czy baza jest replikowana, a osobno backupowana? Co się stanie, jeśli ktoś przez pomyłkę skasuje tabelę, i jak szybko to odzyskamy?"
+    },
+    {
+      "slabo": "System jest wolny przy raportach.",
+      "lepiej": "Czy raporty można liczyć na replice bazy, żeby nie obciążały głównej bazy aplikacji?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backup", "replika-do-odczytu", "baza-danych", "spojnosc-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

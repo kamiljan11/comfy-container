@@ -1,0 +1,34 @@
+{
+  "slug": "frontend-developer",
+  "haslo": "frontend developer",
+  "czescMowy": "rzecz.",
+  "krotko": "Programista od tego, co widzisz i klikasz: wygląd i zachowanie strony.",
+  "dluzej": "Frontend to ta część aplikacji, która działa w przeglądarce albo telefonie: przyciski, formularze, układ, animacje. Frontend developer dba, żeby było to czytelne na różnych ekranach i szybko się ładowało. Dane i logikę po stronie serwera robi ktoś inny albo ta sama osoba.",
+  "poCo": "Wiesz, do kogo kierować uwagi o wyglądzie i działaniu strony, a do kogo o zapisywaniu danych.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Strona jest brzydka.",
+      "lepiej": "Przycisk „Zamów” jest za mały na telefonie. Napisz z tego zgłoszenie dla frontend developera: ekran, urządzenie, oczekiwany rozmiar."
+    },
+    {
+      "slabo": "Kto to zrobi?",
+      "lepiej": "Opisz, co w tym zadaniu należy do frontend developera, a co do backendu: formularz, walidacja, zapis do bazy, wysłanie maila."
+    },
+    {
+      "slabo": "Formularz nie działa.",
+      "lepiej": "Formularz kontaktowy nie wysyła się na iPhonie. Sprawdź po stronie frontu: walidację, komunikaty błędu i widoczność przycisku. Wypisz kroki do powtórzenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backend-developer", "fullstack-developer", "frontend-i-backend", "ui-ux-designer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

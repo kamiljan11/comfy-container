@@ -1,0 +1,32 @@
+{
+  "slug": "asp-net-core",
+  "haslo": "ASP.NET Core",
+  "wymowa": "ej es pi dot net kor",
+  "czescMowy": "rzecz.",
+  "krotko": "Framework Microsoftu do budowania aplikacji webowych i API w języku C#.",
+  "dluzej": "To jedna z popularnych technologii do pisania części serwerowej, szczególnie w firmach. Działa na Windowsie, Linuksie i w kontenerach. Zbudujesz w niej stronę, API albo cały system.",
+  "poCo": "Gdy software house proponuje ten stos, wiesz, że to technologia z ekosystemu .NET i że szukasz programistów C#.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jakiej technologii użyjecie?",
+      "lepiej": "Dlaczego proponujecie ASP.NET Core, a nie inną technologię? Jak łatwo będzie znaleźć programistów do utrzymania systemu po projekcie?",
+      "dlaczego": "Pytanie o utrzymanie jest ważniejsze niż moda."
+    },
+    {
+      "slabo": "Mamy już system w .NET.",
+      "lepiej": "Czy nowy moduł możemy napisać w ASP.NET Core, żeby pasował do istniejącego systemu? Jakie są koszty integracji?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dotnet", "framework", "backend-developer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "release",
+  "haslo": "release",
+  "wymowa": "rilis",
+  "czescMowy": "rzecz.",
+  "krotko": "Wydanie nowej wersji programu, którą dostają użytkownicy.",
+  "dluzej": "Release to moment, w którym zebrane zmiany przechodzą z kodu do rąk ludzi. Zwykle ma numer wersji i krótki opis zmian. Dobre wydanie jest przygotowane: przetestowane, z planem wycofania, gdyby coś poszło nie tak.",
+  "poCo": "Umawiasz się na daty wydań i wiesz, że o godzinę wydania i o plan wycofania trzeba zapytać z wyprzedzeniem.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wrzućcie to na produkcję.",
+      "lepiej": "Przygotuj plan wydania: co sprawdzamy przed, jak wygląda wdrożenie, po czym poznamy, że się udało, i jak wracamy do poprzedniej wersji, jeśli nie.",
+      "dlaczego": "Plan wycofania powstaje przed wydaniem."
+    },
+    {
+      "slabo": "(do software house) Kiedy wychodzi?",
+      "lepiej": "Jaki jest kalendarz wydań? Co wchodzi do najbliższego release'u i kto zatwierdza wydanie po mojej stronie?"
+    },
+    {
+      "slabo": "Co się zmieniło?",
+      "lepiej": "Napisz notatkę do wydania dla użytkowników: trzy zdania o tym, co nowego, bez żargonu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deploy", "wersjonowanie", "rollback", "hotfix"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "spojnosc-danych",
+  "haslo": "spójność danych",
+  "en": "data consistency",
+  "czescMowy": "rzecz.",
+  "krotko": "Pewność, że wszyscy widzą te same, aktualne dane, czasem kosztem szybkości.",
+  "dluzej": "Gdy dane leżą w kilku miejscach, po zmianie jedno z nich może przez chwilę pokazywać starą wartość. Silna spójność oznacza, że wszyscy zawsze widzą to samo, ale bywa wolniejsza. Przy awarii sieci system rozproszony musi wybrać: spójność albo dostępność (twierdzenie CAP).",
+  "poCo": "Wiesz, że saldo konta i liczba biletów wymagają spójności, a licznik polubień może się spóźnić. Pytasz więc, co u Ciebie musi być zawsze dokładne.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Użytkownicy widzą różne liczby.",
+      "lepiej": "Dwóch klientów kupiło ostatnią sztukę. Wyjaśnij, czy to problem spójności danych, i zaproponuj kontrolę stanu przy zapisie zamówienia."
+    },
+    {
+      "slabo": "Zrób, żeby zawsze było szybko.",
+      "lepiej": "Dla każdej z tych danych: stan magazynu, liczba wyświetleń, saldo, określ, czy musi być spójna od razu, czy może się opóźnić o kilka sekund."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["replikacja-danych", "replika-do-odczytu", "wspolbieznosc", "idempotencja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

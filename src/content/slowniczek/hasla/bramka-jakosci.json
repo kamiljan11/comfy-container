@@ -1,0 +1,38 @@
+{
+  "slug": "bramka-jakosci",
+  "haslo": "bramka jakości",
+  "en": "quality gate",
+  "czescMowy": "rzecz.",
+  "krotko": "Automatyczny punkt kontrolny: bez zielonego wyniku zmiana nie idzie dalej.",
+  "dluzej": "Zanim kod trafi do głównej wersji, system sam sprawdza: czy testy przechodzą, czy linter jest czysty, czy nie ma znanych luk. Jeśli coś jest czerwone, zmiana stoi. Bramka nie zależy od humoru ani pośpiechu człowieka.",
+  "poCo": "Prosisz zespół albo AI o bramki i masz pewność, że kontrola jest zawsze, a nie tylko wtedy, gdy ktoś pamięta.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Pilnuj jakości kodu.",
+      "lepiej": "Dodaj bramkę jakości w CI: bez przechodzących testów i czystego lintera nie da się scalić zmiany do głównej gałęzi.",
+      "dlaczego": "Reguła jest wykonywana przez system."
+    },
+    {
+      "slabo": "Poprawiamy to bez testów, bo się spieszymy.",
+      "lepiej": "Pokaż, które bramki zablokowały zmianę, i napraw przyczynę. Nie wyłączaj bramki.",
+      "dlaczego": "Wyłączona bramka przestaje chronić."
+    },
+    {
+      "slabo": "Jak sprawdzacie, że nic się nie psuje?",
+      "lepiej": "Jakie bramki jakości macie ustawione w projekcie i co się dzieje, gdy któraś jest czerwona?",
+      "dlaczego": "Pytanie do software house'u."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["ci-cd", "linter", "testy-automatyczne", "definicja-ukonczenia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

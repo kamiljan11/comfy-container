@@ -1,0 +1,32 @@
+{
+  "slug": "tester-qa",
+  "haslo": "tester / QA",
+  "en": "QA engineer, quality assurance",
+  "wymowa": "kju ej",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która sprawdza, czy program działa tak, jak obiecano, i szuka błędów.",
+  "dluzej": "QA to skrót od „quality assurance”, czyli dbanie o jakość. Tester przechodzi przez program jak użytkownik, także w nietypowy sposób: puste pola, zły format, wolny internet. Zgłasza błędy z opisem, jak je odtworzyć.",
+  "poCo": "Wiesz, że programista sprawdzający własny kod to za mało, i pytasz, kto testuje i według jakiej listy.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przetestuj to.",
+      "lepiej": "Jesteś testerem. Przejdź przez formularz zamówienia i wypisz, co może pójść źle: puste pola, zły numer telefonu, podwójne kliknięcie. Do każdego przypadku podaj kroki i oczekiwany wynik."
+    },
+    {
+      "slabo": "Coś nie działa.",
+      "lepiej": "Pomóż mi opisać błąd dla wykonawcy: co kliknąłem, co się stało, co powinno się stać, na jakim telefonie i w jakiej przeglądarce."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["testy-automatyczne", "uat", "regresja", "kryteria-akceptacji"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

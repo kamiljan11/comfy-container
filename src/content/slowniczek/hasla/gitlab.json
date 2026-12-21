@@ -1,0 +1,31 @@
+{
+  "slug": "gitlab",
+  "haslo": "GitLab",
+  "czescMowy": "rzecz.",
+  "krotko": "Serwis do przechowywania kodu, w którym zespoły też zarządzają pracą i automatycznymi testami.",
+  "dluzej": "Pełni podobną rolę jak GitHub. Trzyma repozytoria z kodem, pozwala przeglądać zmiany i uruchamia automatyczne sprawdzanie. Można go mieć w chmurze albo na własnym serwerze, co ceni wiele firm.",
+  "poCo": "Wiesz, gdzie leży Twój kod i kto ma do niego dostęp, bo to pytanie przy każdym projekcie.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Gdzie jest nasz kod?",
+      "lepiej": "Czy kod naszego projektu jest w repozytorium GitLab? Kto ma dostęp i czy mogę mieć konto właściciela?",
+      "dlaczego": "Dostęp do kodu to Twoje zabezpieczenie."
+    },
+    {
+      "slabo": "Chcemy mieć wszystko u siebie.",
+      "lepiej": "Jak wyglądałoby postawienie GitLaba na naszym serwerze i co by to zmieniło w kosztach utrzymania?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["repozytorium", "ci-cd", "pull-request"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

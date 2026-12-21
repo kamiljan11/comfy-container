@@ -1,0 +1,32 @@
+{
+  "slug": "lancuch-mysli",
+  "haslo": "łańcuch myśli",
+  "en": "chain of thought",
+  "czescMowy": "rzecz.",
+  "krotko": "AI rozpisuje rozumowanie krok po kroku, zanim poda wynik.",
+  "dluzej": "Przy liczeniu i trudnych pytaniach AI zwykle myli się rzadziej, gdy najpierw pokaże kroki. Każdy krok widać i można go sprawdzić. Często wystarczy napisać: rozpisz to krok po kroku, a na końcu podaj wynik.",
+  "poCo": "Przy liczeniu kosztów, terminów lub podziałów prosisz o rozpisanie. Wtedy widzisz, gdzie AI mogło się pomylić, zanim ktoś zrobi przelew.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Podziel koszty wyjazdu na 5 osób.",
+      "lepiej": "Podziel koszty wyjazdu na 5 osób. Rozpisz obliczenia krok po kroku, a na końcu podaj kwotę dla każdej osoby.",
+      "dlaczego": "Widzisz kroki, więc możesz je sprawdzić."
+    },
+    {
+      "slabo": "Czy ta oferta jest opłacalna?",
+      "lepiej": "Porównaj dwie oferty. Rozpisz założenia i obliczenia krok po kroku, zanim podasz rekomendację."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["halucynacja", "model-z-rozumowaniem", "sprawdzanie-odpowiedzi", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

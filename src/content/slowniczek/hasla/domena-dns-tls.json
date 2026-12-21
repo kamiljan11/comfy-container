@@ -1,0 +1,32 @@
+{
+  "slug": "domena-dns-tls",
+  "haslo": "domena, DNS i TLS",
+  "en": "domain, DNS and TLS",
+  "wymowa": "de en es, te el es",
+  "czescMowy": "rzecz.",
+  "krotko": "Adres strony, książka adresowa, która go tłumaczy, i szyfrowanie z kłódką.",
+  "dluzej": "Domena to nazwa, na przykład firma.pl. DNS zamienia ją na adres serwera, jak książka telefoniczna. TLS to szyfrowanie połączenia, dzięki któremu w przeglądarce jest kłódka (https); certyfikat trzeba odnawiać. Zmiany DNS nie rozchodzą się po internecie od razu.",
+  "poCo": "Gdy strona nagle nie działa albo wyskakuje ostrzeżenie, wiesz, czy szukać przyczyny w domenie, DNS czy certyfikacie.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona pokazuje ostrzeżenie o bezpieczeństwie.",
+      "lepiej": "Przeglądarka pisze, że połączenie nie jest bezpieczne. Sprawdźcie, czy certyfikat TLS wygasł i czy odnawia się automatycznie."
+    },
+    {
+      "slabo": "Przenosimy stronę do nowej firmy.",
+      "lepiej": "Opiszcie plan zmiany DNS: co zmieniamy, kiedy, jak długo mogą trwać zmiany i jak sprawdzimy, że wszystko działa. Kto trzyma dostęp do domeny?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["hosting", "reverse-proxy", "cdn", "serwer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

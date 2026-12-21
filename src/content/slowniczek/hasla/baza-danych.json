@@ -1,0 +1,40 @@
+{
+  "slug": "baza-danych",
+  "haslo": "baza danych",
+  "en": "database",
+  "czescMowy": "rzecz.",
+  "krotko": "Uporządkowane miejsce, w którym aplikacja trwale zapisuje swoje dane.",
+  "dluzej": "Baza danych przechowuje na przykład klientów, zamówienia i produkty. Program zapisuje je i odczytuje na żądanie, szybciej i pewniej niż plik w arkuszu. Dane przeżywają wyłączenie programu, dlatego ważne są kopie zapasowe.",
+  "poCo": "Wiesz, że to tam leżą Twoje dane. Pytasz, gdzie jest baza, kto ma dostęp i czy jest kopia zapasowa.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Gdzie to jest zapisywane?",
+      "lepiej": "W jakiej bazie danych zapisują się zamówienia, gdzie ona stoi, kto ma do niej dostęp i jak często robimy kopię zapasową?"
+    },
+    {
+      "slabo": "Dodaj pole na telefon klienta.",
+      "lepiej": "Dodaj do tabeli klientów pole na numer telefonu. Zrób to migracją, bez utraty istniejących danych, i pokaż, jak to cofnąć."
+    },
+    {
+      "slabo": "Strona wolno się ładuje.",
+      "lepiej": "Sprawdź, które zapytania do bazy są najwolniejsze i czy brakuje indeksów. Pokaż czasy przed zmianą i po niej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Baza relacyjna trzyma dane w tabelach powiązanych kluczami, a baza dokumentowa w elastycznych dokumentach. Wybór zależy od tego, jak dane są używane."
+    }
+  ],
+  "powiazane": ["baza-relacyjna", "baza-dokumentowa", "indeksy", "backup"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

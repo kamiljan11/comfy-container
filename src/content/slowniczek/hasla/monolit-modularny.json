@@ -1,0 +1,32 @@
+{
+  "slug": "monolit-modularny",
+  "haslo": "monolit modularny",
+  "en": "modular monolith",
+  "czescMowy": "rzecz.",
+  "krotko": "Jedna aplikacja, w środku podzielona na wyraźne moduły, zamiast wielu osobnych usług.",
+  "dluzej": "Wszystko wdrażasz razem, ale kod jest pocięty na części z jasnymi granicami. To prostsze niż wiele osobnych usług i wystarcza większości projektów. Jeśli kiedyś trzeba, moduł można wydzielić.",
+  "poCo": "Nie komplikujesz projektu za wcześnie. Wiele osobnych usług, czyli mikroserwisy, na starcie często daje więcej pracy niż korzyści.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zróbmy to na mikroserwisach.",
+      "lepiej": "Dlaczego mikroserwisy, a nie monolit modularny? Pokaż, jaki problem rozwiązują u nas i ile dodatkowej pracy kosztują.",
+      "dlaczego": "Mikroserwisy mają realny koszt utrzymania."
+    },
+    {
+      "slabo": "Kod robi się coraz bardziej splątany.",
+      "lepiej": "Podziel aplikację na moduły z jasnymi granicami i pozwól im komunikować się tylko przez opisane interfejsy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monolit", "spojnosc-i-sprzezenie", "skalowalnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

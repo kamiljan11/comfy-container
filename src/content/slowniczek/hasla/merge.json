@@ -1,0 +1,31 @@
+{
+  "slug": "merge",
+  "haslo": "merge",
+  "wymowa": "merdż",
+  "czescMowy": "rzecz.",
+  "krotko": "Włączenie zmian z jednej gałęzi kodu do głównej wersji programu.",
+  "dluzej": "Pracujesz na kopii (gałęzi), żeby nie zepsuć działającej wersji. Gdy zmiana jest gotowa i sprawdzona, robisz merge: trafia do głównej wersji. Jeśli dwie osoby zmieniły to samo miejsce, powstaje konflikt i ktoś musi zdecydować, co zostaje.",
+  "poCo": "Merge to moment, od którego zmiana staje się częścią programu, więc przed nim trzeba ją sprawdzić.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wrzuć to do głównego kodu.",
+      "lepiej": "Zrób merge mojej gałęzi do głównej, ale najpierw pokaż mi listę zmienionych plików i powiedz, czy są konflikty."
+    },
+    {
+      "slabo": "Coś się zepsuło po poprawce.",
+      "lepiej": "Po ostatnim merge'u przestał działać formularz. Pokaż, które zmiany w nim weszły, i zaproponuj, jak je cofnąć."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["galaz", "pull-request", "code-review", "repozytorium"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

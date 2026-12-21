@@ -1,0 +1,36 @@
+{
+  "slug": "regresja",
+  "haslo": "regresja",
+  "en": "regression",
+  "czescMowy": "rzecz.",
+  "krotko": "Coś, co wcześniej działało, a po nowej zmianie przestało.",
+  "dluzej": "Dodajesz nową funkcję i nagle psuje się stara, na przykład po zmianie koszyka nie działa płatność. Dzieje się tak, bo części programu są ze sobą powiązane. Najlepszą obroną są testy, które po każdej zmianie sprawdzają także stare funkcje.",
+  "poCo": "Gdy coś się psuje po poprawce, wiesz, że to normalny problem z nazwą, i prosisz o testy, które go wyłapią następnym razem.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Teraz nie działa logowanie, a nic nie ruszałem.",
+      "lepiej": "Po ostatniej zmianie przestało działać logowanie. Znajdź zmianę, która to zepsuła, napisz test pokazujący ten błąd i dopiero wtedy poprawiaj.",
+      "dlaczego": "Najpierw test, potem naprawa."
+    },
+    {
+      "slabo": "(do software house) Poprawka coś zepsuła.",
+      "lepiej": "To jest regresja: coś, co działało, przestało po Waszej zmianie. Jak zapobiegniecie temu w przyszłości, czy dodacie testy i kiedy?"
+    },
+    {
+      "slabo": "Dodaj funkcję.",
+      "lepiej": "Dodaj funkcję, a potem uruchom wszystkie testy i sprawdź ręcznie logowanie i płatność, bo to są ważne ścieżki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["testy-automatyczne", "hotfix", "rollback", "uat"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

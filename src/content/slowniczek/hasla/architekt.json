@@ -1,0 +1,36 @@
+{
+  "slug": "architekt",
+  "haslo": "architekt",
+  "en": "software architect",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która decyduje, z jakich części składa się system i jak się ze sobą łączą.",
+  "dluzej": "Architekt zadaje pytania o ruch, koszty, bezpieczeństwo i plany rozwoju, a potem wybiera podejście: jeden program czy kilka, jaka baza, gdzie hostować. Zapisuje te decyzje i powody. Nie musi pisać najwięcej kodu.",
+  "poCo": "Wiesz, kto odpowiada za wybór kierunku i kogo zapytać „dlaczego tak”, zanim zaczniesz dopłacać do rozwiązań, których nie potrzebujesz.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Jak to zbudujecie?",
+      "lepiej": "Kto u Was podejmuje decyzje architektoniczne i czy dostanę krótki dokument: jakie opcje rozważaliście, co wybraliście i dlaczego?",
+      "dlaczego": "Pytasz o uzasadnienie, a nie tylko o wynik."
+    },
+    {
+      "slabo": "Zaprojektuj mi system.",
+      "lepiej": "Zachowuj się jak architekt. Zadaj mi pytania o liczbę użytkowników, budżet, plany na rok i wymagania prawne, a potem zaproponuj dwa podejścia z wadami i zaletami."
+    },
+    {
+      "slabo": "Czy to nie przesada?",
+      "lepiej": "Oceń, czy ta architektura jest za duża jak na stronę z kilkuset odwiedzinami dziennie. Co mógłbym uprościć?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["architektura-systemu", "adr", "monolit", "dlug-technologiczny"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

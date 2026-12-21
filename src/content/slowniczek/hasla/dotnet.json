@@ -1,0 +1,31 @@
+{
+  "slug": "dotnet",
+  "haslo": ".NET",
+  "wymowa": "dot net",
+  "czescMowy": "rzecz.",
+  "krotko": "Platforma Microsoftu do pisania programów, popularna w firmach i w dużych systemach.",
+  "dluzej": ".NET to zestaw narzędzi i bibliotek, w którym programiści piszą aplikacje, najczęściej w języku C#. Działa też na Linuksie i Macu. .NET Core to jego nowsza, wieloplatformowa odsłona, dziś zwykle mówi się po prostu „.NET”.",
+  "poCo": "Gdy wykonawca mówi „robimy w .NET”, wiesz, że to powszechny wybór, i możesz zapytać, kto to później utrzyma.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "W czym to napisać?",
+      "lepiej": "Doradź, czy dla wewnętrznego systemu firmy lepszy będzie .NET czy Node.js. Weź pod uwagę, że dział IT zna środowisko Microsoftu. Pokaż plusy i minusy w tabeli."
+    },
+    {
+      "slabo": "Dlaczego .NET?",
+      "lepiej": "Dlaczego proponujecie .NET do tego projektu, a nie inną technologię? Kto na rynku utrzymuje takie systemy i jak to wpływa na koszt?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["asp-net-core", "backend-developer", "framework", "vendor-lock-in"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

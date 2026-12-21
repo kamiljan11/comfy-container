@@ -1,0 +1,37 @@
+{
+  "slug": "czlowiek-w-petli",
+  "haslo": "człowiek w pętli",
+  "en": "human in the loop",
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób pracy, w którym AI robi robotę, ale ważne kroki zatwierdza człowiek.",
+  "dluzej": "AI przygotowuje, człowiek decyduje. Na przykład AI pisze odpowiedź do klienta, a Ty czytasz i wysyłasz, albo AI proponuje zmianę w kodzie, a Ty ją akceptujesz. Im poważniejsze skutki, tym więcej takich punktów kontrolnych.",
+  "poCo": "Wiesz, które kroki zostawić sobie, na przykład płatności, wysyłkę maili i usuwanie danych.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Odpowiadaj klientom za mnie.",
+      "lepiej": "Przygotuj odpowiedzi do tych maili jako szkice. Niczego nie wysyłaj, ja je przejrzę i zatwierdzę.",
+      "dlaczego": "Szkic to punkt kontrolny."
+    },
+    {
+      "slabo": "Posprzątaj ten folder.",
+      "lepiej": "Pokaż listę plików, które chcesz usunąć, i poczekaj na moje zatwierdzenie. Niczego nie kasuj sam.",
+      "dlaczego": "Usuwanie to krok, którego nie da się cofnąć."
+    },
+    {
+      "slabo": "Zrób to automatycznie.",
+      "lepiej": "Zaprojektuj automat, który sam robi rutynowe rzeczy, ale przy płatnościach i zmianach cen pyta mnie o zgodę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["petla", "agent-ai", "bramka-jakosci"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

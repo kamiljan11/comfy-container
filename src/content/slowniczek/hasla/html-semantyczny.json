@@ -1,0 +1,36 @@
+{
+  "slug": "html-semantyczny",
+  "haslo": "semantyczny HTML",
+  "en": "semantic HTML",
+  "czescMowy": "rzecz.",
+  "krotko": "Pisanie strony tak, żeby znaczniki mówiły, czym są elementy: nagłówek, menu, przycisk.",
+  "dluzej": "Zamiast wszędzie jednego neutralnego pojemnika używa się znaczników z sensem, na przykład nav dla menu, main dla głównej treści i button dla przycisku. Czytniki ekranu i wyszukiwarki lepiej wtedy rozumieją stronę, a przyciski działają też z klawiatury.",
+  "poCo": "Prosisz AI o stronę z poprawnymi nagłówkami i przyciskami, więc działa dla osób niewidzących i lepiej wypada w wyszukiwarce.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę firmową.",
+      "lepiej": "Zrób stronę firmową w semantycznym HTML: jeden nagłówek główny, nawigacja w znaczniku nav, treść w main, stopka w footer, a przyciski jako prawdziwe przyciski.",
+      "dlaczego": "Wymieniasz elementy, które mają się zgadzać."
+    },
+    {
+      "slabo": "Strona jest niedostępna.",
+      "lepiej": "Sprawdź tę stronę pod kątem semantyki i dostępności: kolejność nagłówków, opisy obrazków, etykiety pól formularza. Wypisz poprawki."
+    },
+    {
+      "slabo": "Przycisk nie działa z klawiatury.",
+      "lepiej": "Ten przycisk to zwykły blok z kliknięciem. Zamień go na prawdziwy przycisk i sprawdź, czy da się go użyć klawiaturą."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["css", "formularz-html", "responsywnosc", "frontend-developer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

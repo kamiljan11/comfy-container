@@ -1,0 +1,35 @@
+{
+  "slug": "pull-request",
+  "haslo": "pull request",
+  "wymowa": "pul rekłest",
+  "czescMowy": "rzecz.",
+  "krotko": "Propozycja zmian w kodzie, którą ktoś sprawdza, zanim trafi do głównej wersji.",
+  "dluzej": "Programista pracuje na osobnej gałęzi, a potem zgłasza pull request: prośbę o dołączenie zmian do głównego kodu. Inna osoba, a czasem automaty, oglądają zmiany, komentują i dopiero wtedy je zatwierdzają. Często skraca się to do PR.",
+  "poCo": "Gdy software house mówi o PR, wiesz, że to etap sprawdzania zmian, a nie wdrożenia. Możesz zapytać, kto go zatwierdza.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wrzuć to na główną wersję.",
+      "lepiej": "Zrób zmiany na osobnej gałęzi i otwórz pull request z opisem: co się zmienia, jak to sprawdziłeś i co może się zepsuć. Do głównej wersji nic nie łącz."
+    },
+    {
+      "slabo": "Czy ta zmiana jest już na stronie?",
+      "lepiej": "Napisz do software house'u: czy zmiana jest już zmergowana, czy to jeszcze pull request w trakcie przeglądu? Kto go zatwierdza?"
+    },
+    {
+      "slabo": "Sprawdź kod.",
+      "lepiej": "Zrób review tego pull requesta: poszukaj błędów, brakujących testów i zmian, które nie mają związku z zadaniem. Wypisz uwagi od najważniejszej."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["merge", "galaz", "code-review", "commit"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

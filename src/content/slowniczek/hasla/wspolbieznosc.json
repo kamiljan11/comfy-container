@@ -1,0 +1,36 @@
+{
+  "slug": "wspolbieznosc",
+  "haslo": "współbieżność",
+  "en": "concurrency",
+  "czescMowy": "rzecz.",
+  "krotko": "Sytuacja, gdy kilka działań rusza naraz na tych samych danych, i mogą sobie wejść w drogę.",
+  "dluzej": "Dwie osoby kupują ostatni bilet w tej samej sekundzie. Obie widzą „dostępny” i obie klikają, a system sprzedaje go dwa razy. Programiści nazywają to wyścigiem (race condition). Zapobiega się temu blokadami, kolejką albo sprawdzeniem warunku w chwili zapisu.",
+  "poCo": "Pytasz wykonawcę, co się dzieje, gdy dwóch klientów robi to samo naraz, bo tam często kryją się błędy, których nie widać przy testach.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Sprzedaje się za dużo biletów.",
+      "lepiej": "Czasem sprzedajemy więcej biletów niż mamy. Sprawdź, czy to wyścig: dwóch klientów kupuje ostatni bilet jednocześnie. Zaproponuj poprawkę i test, który to odtwarza.",
+      "dlaczego": "Test pozwala to powtórzyć."
+    },
+    {
+      "slabo": "(pytanie do software house’u) Co przy dużym ruchu?",
+      "lepiej": "Co się stanie, gdy dwóch klientów kupi ostatnią sztukę w tej samej chwili? Jak to zabezpieczacie?"
+    },
+    {
+      "slabo": "Zamówienie zapisało się dwa razy.",
+      "lepiej": "Klient kliknął dwa razy i powstały dwa zamówienia. Dodaj zabezpieczenie, żeby to samo zamówienie nie zapisało się podwójnie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["idempotencja", "spojnosc-danych", "baza-danych", "kolejka"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

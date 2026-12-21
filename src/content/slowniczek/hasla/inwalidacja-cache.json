@@ -1,0 +1,37 @@
+{
+  "slug": "inwalidacja-cache",
+  "haslo": "inwalidacja cache",
+  "en": "cache invalidation",
+  "wymowa": "inwalidacja kesz",
+  "czescMowy": "rzecz.",
+  "krotko": "Unieważnienie zapamiętanej kopii, żeby użytkownik nie widział starych danych.",
+  "dluzej": "Cache to podręczna kopia, która przyspiesza stronę. Gdy zmienisz cenę, kopia nadal pokazuje starą, dopóki ktoś jej nie unieważni albo ona sama nie wygaśnie. Rozstrzygasz, kiedy i które kopie kasować, i bywa to trudniejsze, niż się wydaje.",
+  "poCo": "Gdy zmieniasz treść, a strona pokazuje starą, wiesz, że prawdopodobnie winny jest cache, i wiesz, o co zapytać.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zmieniłem cenę, a strona pokazuje starą.",
+      "lepiej": "Zmieniłem cenę, a strona nadal pokazuje starą. Sprawdź warstwy cache: przeglądarkę, CDN i aplikację. Powiedz, gdzie jest stara wartość i jak ją unieważnić.",
+      "dlaczego": "Wymieniasz miejsca, w których kopia może siedzieć."
+    },
+    {
+      "slabo": "(pytanie do software house’u) Jak szybko widać zmiany?",
+      "lepiej": "Po ile czasu zmiana ceny jest widoczna dla wszystkich? Kto i jak unieważnia cache po publikacji?"
+    },
+    {
+      "slabo": "Dodaj cache.",
+      "lepiej": "Dodaj cache do listy produktów i opisz, w jakich sytuacjach będzie unieważniany: zmiana ceny, nowy produkt, usunięcie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["cache", "cdn", "spojnosc-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "commit",
+  "haslo": "commit",
+  "en": "commit",
+  "wymowa": "komit",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapisany w historii kodu punkt: co się zmieniło, kiedy i dlaczego.",
+  "dluzej": "Jak „zapisz grę” z krótkim opisem. Programista albo AI zbiera kilka zmian w kodzie i zapisuje je razem jako jeden commit. Dzięki temu można zobaczyć, co kto zmienił, i wrócić do wcześniejszego stanu, gdy coś się zepsuje.",
+  "poCo": "Prosisz AI o commit po każdym działającym kroku, więc zawsze masz dokąd wrócić, jeśli kolejna zmiana wszystko popsuje.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj formularz kontaktowy.",
+      "lepiej": "Dodaj formularz kontaktowy. Gdy będzie działał, zrób osobny commit z krótkim opisem po angielsku i napisz, co dokładnie w nim jest.",
+      "dlaczego": "Jedna zmiana = jeden commit, łatwiej wrócić."
+    },
+    {
+      "slabo": "Coś się zepsuło, napraw.",
+      "lepiej": "Zanim cokolwiek zmienisz, zrób commit obecnego stanu. Potem napraw błąd w osobnym commicie."
+    },
+    {
+      "slabo": "Co się zmieniło?",
+      "lepiej": "Pokaż mi listę ostatnich pięciu commitów i napisz własnymi słowami, co każdy zmienił."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Dobre commity są małe i mają jeden cel, a ich opisy tworzą czytelną historię projektu. Pomaga to w przeglądzie kodu i w szukaniu zmiany, która coś zepsuła."
+    }
+  ],
+  "powiazane": ["repozytorium", "galaz", "pull-request", "diff"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

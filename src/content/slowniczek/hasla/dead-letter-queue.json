@@ -1,0 +1,31 @@
+{
+  "slug": "dead-letter-queue",
+  "haslo": "dead letter queue",
+  "wymowa": "ded leter kju",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobna kolejka na zadania, których mimo ponowień nie udało się wykonać.",
+  "dluzej": "System kolejki ponawia nieudane zadanie kilka razy. Gdy dalej się nie udaje, zadanie nie ginie ani nie blokuje reszty, tylko trafia do osobnej kolejki, w skrócie DLQ. Człowiek może je tam obejrzeć, naprawić przyczynę i puścić jeszcze raz.",
+  "poCo": "Jedno uszkodzone zamówienie nie blokuje setek innych i nic nie ginie po cichu.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czasem maile się nie wysyłają.",
+      "lepiej": "Dodajcie dead letter queue dla wysyłki maili: po 3 nieudanych próbach zadanie trafia tam, a my dostajemy powiadomienie."
+    },
+    {
+      "slabo": "Co się dzieje z błędnymi zamówieniami?",
+      "lepiej": "Dokąd trafiają zadania, które nie przeszły mimo ponowień? Chcę widzieć ich listę i móc je puścić ponownie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kolejka", "ponawianie-z-odczekiwaniem", "idempotencja", "worker"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "ponawianie-z-odczekiwaniem",
+  "haslo": "ponawianie z odczekiwaniem",
+  "en": "exponential backoff",
+  "czescMowy": "rzecz.",
+  "krotko": "Gdy coś zawiedzie, program próbuje jeszcze raz, za każdym razem po dłuższej przerwie.",
+  "dluzej": "Zewnętrzna usługa potrafi chwilowo nie odpowiadać. Zamiast poddać się albo walić w nią bez przerwy, program ponawia po sekundzie, potem po dwóch, czterech i tak dalej. Zwykle dodaje się odrobinę losowości, żeby tysiąc klientów nie ponowiło w tej samej chwili.",
+  "poCo": "Wiesz, że „jak się nie uda, spróbuj jeszcze raz” wymaga reguł: ile prób, jak długa przerwa i co po ostatniej porażce.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jeśli płatność się nie uda, spróbuj znowu.",
+      "lepiej": "Dodaj ponawianie wywołania usługi płatności: maksymalnie 5 prób, przerwy rosnące dwukrotnie, z losowym odchyleniem. Ponawiaj tylko przy błędach tymczasowych, nie przy odmowie karty. Po ostatniej próbie zapisz błąd w logu."
+    },
+    {
+      "slabo": "Czasem wysyłka maili się wysypuje.",
+      "lepiej": "Sprawdź, czy ponowienie wysyłki nie wyśle tego samego maila dwa razy. Jeśli może, zaproponuj zabezpieczenie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["idempotencja", "circuit-breaker", "kolejka", "dead-letter-queue"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

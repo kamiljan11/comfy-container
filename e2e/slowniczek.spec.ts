@@ -7,7 +7,7 @@ test("the dictionary opens with the word of the day and every entry A-Z", async 
   await page.goto("/slowniczek");
   await expect(page.getByRole("heading", { level: 1, name: "Słowniczek EJ AJ" })).toBeVisible();
   await expect(page.getByText("Słowo dnia")).toBeVisible();
-  await expect(page.locator(".slw-count")).toHaveText(/\d+ haseł/);
+  await expect(page.locator(".slw-count")).toHaveText(/\d+ has(eł|ła|ło)/);
   const items = await page.locator(".slw-item").count();
   expect(items).toBeGreaterThanOrEqual(16);
 });
@@ -29,7 +29,12 @@ test("search ignores Polish marks and filters narrow the list", async ({ page })
   await expect(page.getByText("Nie ma jeszcze takiego słowa")).toBeVisible();
   await page.getByLabel("Szukaj słowa").fill("");
   await page.getByLabel("Poziom").selectOption("3");
-  await expect(page.locator(".slw-item-head")).toHaveText(["cache", "kolejka"]);
+  // every listed entry is level 3, and level 3 words are there
+  await expect(page.locator(".slw-item-meta").first()).toContainText("Lv3");
+  await expect(page.locator(".slw-item-head", { hasText: /^kolejka$/ })).toBeVisible();
+  const metas = await page.locator(".slw-item-meta").allInnerTexts();
+  expect(metas.length).toBeGreaterThan(10);
+  expect(metas.every((m) => m.includes("Lv3"))).toBe(true);
 });
 
 test("an entry shows weak and better prompts and copies the better one", async ({

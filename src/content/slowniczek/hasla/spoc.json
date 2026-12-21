@@ -1,0 +1,32 @@
+{
+  "slug": "spoc",
+  "haslo": "SPOC",
+  "en": "single point of contact",
+  "wymowa": "spok",
+  "czescMowy": "skrót",
+  "krotko": "Jedna osoba, do której kierujesz wszystkie sprawy projektu.",
+  "dluzej": "SPOC to skrót od „single point of contact”, czyli jedno miejsce kontaktu. Po stronie wykonawcy albo klienta wyznacza się jedną osobę. Pytania i uwagi idą do niej, a ona rozdziela je w zespole. Jest mniej wiadomości do wielu osób i mniej sprzecznych odpowiedzi.",
+  "poCo": "Wiesz, kogo pytać i że nikt po Waszej stronie nie wydaje poleceń zespołowi z pominięciem tej osoby.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kto jest od tego projektu?",
+      "lepiej": "Wskażcie jedną osobę kontaktową po Waszej stronie, jej zastępcę na czas urlopu i kanał, którym piszemy w pilnych sprawach."
+    },
+    {
+      "slabo": "Napisz do zespołu.",
+      "lepiej": "Napisz mail do naszej osoby kontaktowej u wykonawcy z trzema pytaniami o status, tak żeby mogła odpowiedzieć jednym zdaniem na każde."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["project-manager", "handoff", "outsourcing", "change-request"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

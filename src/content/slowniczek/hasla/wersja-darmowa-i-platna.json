@@ -1,0 +1,31 @@
+{
+  "slug": "wersja-darmowa-i-platna",
+  "haslo": "wersja darmowa i płatna",
+  "en": "free and paid version",
+  "czescMowy": "rzecz.",
+  "krotko": "Darmowy czat ma limity i słabszy model, a płatny daje więcej wiadomości i funkcji.",
+  "dluzej": "W darmowej wersji zwykle możesz zadać mniej pytań dziennie, a czasem dostajesz mniejszy model i mniej funkcji. W płatnej limity są większe i dochodzą dodatki. Dokładne różnice się zmieniają, więc sprawdzaj stronę dostawcy.",
+  "poCo": "Wiesz, że „czat się zablokował” to często limit wersji, a nie awaria, i oceniasz, czy płatna wersja się Tobie opłaca.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu czat nie odpowiada?",
+      "lepiej": "Dostałem informację o limicie. Czy to limit wersji darmowej? Podaj, co mogę zrobić dziś bez płacenia, a co wymaga planu płatnego."
+    },
+    {
+      "slabo": "Czy warto płacić?",
+      "lepiej": "Używam czatu głównie do maili i streszczeń, kilka razy w tygodniu. Pomóż mi ocenić, czy płatna wersja ma dla mnie sens, i jakie pytania mam sobie zadać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["limit-wiadomosci", "limit-uzycia", "model-ai", "dobor-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

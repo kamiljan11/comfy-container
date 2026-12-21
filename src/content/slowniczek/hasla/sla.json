@@ -1,0 +1,42 @@
+{
+  "slug": "sla",
+  "haslo": "SLA",
+  "en": "Service Level Agreement",
+  "czescMowy": "skrót",
+  "krotko": "Umowa o tym, jak szybko wykonawca reaguje na awarię i jak długo system może nie działać.",
+  "dluzej": "Skrót od angielskiego Service Level Agreement. Spisujesz w niej, w jakim czasie ktoś odpowie na zgłoszenie, w jakim czasie naprawi usterkę i w jakich godzinach jest dostępny. Opisuje też, co się dzieje, gdy tych terminów nie dotrzyma.",
+  "poCo": "Zanim system trafi do ludzi, wiesz, kto i w jakim czasie ruszy, gdy w sobotę wieczorem strona przestanie działać.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Czy zajmiecie się utrzymaniem?",
+      "lepiej": "Jakie SLA oferujecie na utrzymanie: w jakich godzinach przyjmujecie zgłoszenia, w jakim czasie reagujecie na awarię krytyczną, a w jakim na zwykłą usterkę?",
+      "dlaczego": "Pytasz o konkretne czasy, a nie o „szybką pomoc”."
+    },
+    {
+      "slabo": "Napisz umowę utrzymaniową.",
+      "lepiej": "Przygotuj szkic zapisów SLA dla małego sklepu internetowego: definicje awarii krytycznej i zwykłej, czas reakcji, godziny wsparcia. Oznacz miejsca, które muszę uzgodnić z wykonawcą.",
+      "dlaczego": "To szkic do pokazania prawnikowi, a nie gotowa umowa."
+    },
+    {
+      "slabo": "Co jak się zepsuje?",
+      "lepiej": "Co dokładnie dzieje się w naszej umowie, jeśli system nie działa dłużej niż ustalono?"
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W SLA często pojawia się procent dostępności w skali miesiąca i sposób jego liczenia. Pytaj, co jest wliczane do przerw, na przykład planowane prace."
+    }
+  ],
+  "powiazane": ["utrzymanie", "monitoring", "kary-umowne", "post-mortem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

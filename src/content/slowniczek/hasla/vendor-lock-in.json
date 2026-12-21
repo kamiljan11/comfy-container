@@ -1,0 +1,31 @@
+{
+  "slug": "vendor-lock-in",
+  "haslo": "vendor lock-in",
+  "wymowa": "wendor lok-in",
+  "czescMowy": "rzecz.",
+  "krotko": "Sytuacja, w której zmiana dostawcy kosztuje tyle, że praktycznie utknąłeś.",
+  "dluzej": "Im bardziej Twój system korzysta z unikalnych funkcji jednego dostawcy, tym trudniej go zmienić: dane w specyficznym formacie, kod pod jeden interfejs, umowy. To nie zawsze źle, bo gotowe usługi oszczędzają czas. Chodzi o świadomy wybór i plan wyjścia.",
+  "poCo": "Przy wyborze usługi pytasz: jak wyciągnę swoje dane i ile kosztowałaby przeprowadzka.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Użyjmy tej platformy.",
+      "lepiej": "Oceń vendor lock-in w tej platformie: które elementy projektu da się przenieść bez przepisywania, jak wyeksportować dane i jaki byłby przybliżony zakres pracy przy zmianie."
+    },
+    {
+      "slabo": "Czy da się to zmienić później?",
+      "lepiej": "Zaproponuj, jak oddzielić kod rozmowy z dostawcą od reszty aplikacji, żeby wymiana dostawcy dotykała jednego miejsca."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["drzwi-jednokierunkowe", "supabase", "licencja", "kanoniczny-model-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

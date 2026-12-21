@@ -1,0 +1,31 @@
+{
+  "slug": "klon-glosu",
+  "haslo": "klon głosu",
+  "en": "voice cloning",
+  "czescMowy": "rzecz.",
+  "krotko": "Sztuczny głos brzmiący jak konkretna osoba, zrobiony z próbki jej nagrania.",
+  "dluzej": "Programy potrafią z krótkiej próbki nagrania nauczyć się czyjegoś głosu i czytać nim dowolny tekst. Przydaje się do lektora albo audiobooka własnym głosem. Tak samo da się podrobić czyjś głos bez jego wiedzy.",
+  "poCo": "Wiesz, że telefonowi z głosem bliskiej osoby, która prosi o pieniądze, nie wolno ufać bez sprawdzenia, a swój głos klonujesz tylko świadomie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zrobić głos jak mój?",
+      "lepiej": "Chcę, żeby moje teksty czytał mój własny sklonowany głos. Jakie narzędzia to robią, ile nagrania potrzeba i co muszę wiedzieć o zgodzie i prawach do głosu?"
+    },
+    {
+      "slabo": "Czy ktoś mógł podrobić głos mojej mamy?",
+      "lepiej": "Dostałem telefon, w którym głos jak mojej mamy prosi o szybki przelew. Napisz mi krótką procedurę sprawdzenia, czy to na pewno ona, i podpowiedz, jak ustalić w rodzinie hasło na takie sytuacje."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deepfake", "oszustwo-z-ai", "tryb-glosowy", "asystent-glosowy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

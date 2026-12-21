@@ -1,0 +1,31 @@
+{
+  "slug": "reverse-proxy",
+  "haslo": "reverse proxy",
+  "wymowa": "rewers proksi",
+  "czescMowy": "rzecz.",
+  "krotko": "Pośrednik przed Twoimi serwerami: przyjmuje ruch z internetu i przekazuje go dalej.",
+  "dluzej": "Użytkownik łączy się z jednym adresem, a reverse proxy decyduje, do którego serwera wysłać zapytanie. Może też obsłużyć szyfrowanie, zapamiętywać odpowiedzi i odrzucać podejrzany ruch. Jak recepcja w biurowcu: nikt nie wchodzi prosto do gabinetów.",
+  "poCo": "Rozumiesz, czemu serwer aplikacji nie stoi prosto w sieci, i co znaczy „postawimy serwer pośredniczący przed aplikacją”.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zabezpiecz serwer.",
+      "lepiej": "Skonfiguruj reverse proxy przed aplikacją: ma przyjmować ruch HTTPS, przekazywać go na port aplikacji i nie ujawniać adresu serwera wewnętrznego. Pokaż konfigurację i jak ją przetestować."
+    },
+    {
+      "slabo": "Dlaczego strona jest wolna?",
+      "lepiej": "Czy reverse proxy może tu przyspieszyć, zapamiętując odpowiedzi na często powtarzane zapytania? Co by to zmieniło dla zalogowanych użytkowników?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["load-balancer", "cache", "cdn", "api-gateway"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

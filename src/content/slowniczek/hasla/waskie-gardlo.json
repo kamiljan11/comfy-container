@@ -1,0 +1,32 @@
+{
+  "slug": "waskie-gardlo",
+  "haslo": "wąskie gardło",
+  "en": "bottleneck",
+  "czescMowy": "rzecz.",
+  "krotko": "Miejsce w systemie, które ogranicza tempo całości, na przykład baza albo jeden wolny krok.",
+  "dluzej": "Szerokie rury nic nie dadzą, gdy jedno miejsce jest wąskie. Skalowanie zaczyna się od znalezienia tego miejsca, a nie od kupowania mocniejszych serwerów. Często wystarczy poprawić jedno zapytanie, dodać kolejkę albo zapamiętać wynik.",
+  "poCo": "Zamiast płacić za więcej mocy, najpierw pytasz, co faktycznie zwalnia system.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona jest wolna, kupmy większy serwer.",
+      "lepiej": "Zmierz, gdzie system traci czas: zapytania do bazy, zewnętrzne API czy kod. Wskaż wąskie gardło, zanim zaproponujesz więcej mocy.",
+      "dlaczego": "Pomiar wygrywa ze zgadywaniem."
+    },
+    {
+      "slabo": "Wszyscy logują się o 8:00.",
+      "lepiej": "Co jest wąskim gardłem przy tylu logowaniach naraz i jak to złagodzić: kolejką, cache czy limitem?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["skalowalnosc", "cache", "kolejka", "monitoring"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

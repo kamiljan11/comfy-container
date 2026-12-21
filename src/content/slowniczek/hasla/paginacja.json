@@ -1,0 +1,32 @@
+{
+  "slug": "paginacja",
+  "haslo": "paginacja",
+  "en": "pagination",
+  "czescMowy": "rzecz.",
+  "krotko": "Dzielenie dużej listy na strony, żeby nie ładować wszystkiego naraz.",
+  "dluzej": "Gdy masz 50 tysięcy zamówień, nie wysyłasz ich wszystkich do przeglądarki. Pokazujesz po 20 i dajesz przycisk „dalej”. Strona działa szybciej, a serwer nie dusi się przy dużych tabelach.",
+  "poCo": "Gdy lista długo się ładuje albo się wiesza, pytasz, czy jest paginacja. Dla dużych tabel to standard.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Lista zamówień się wiesza.",
+      "lepiej": "Dodaj paginację do listy zamówień: 25 pozycji na stronę, sortowanie od najnowszych i licznik wyników. Sprawdź, jak zachowuje się strona przy 100 tysiącach rekordów.",
+      "dlaczego": "Test dużej liczby rekordów ujawnia problem."
+    },
+    {
+      "slabo": "Czym się różni numer strony od kursora?",
+      "lepiej": "Porównaj paginację numerem strony z paginacją kursorem. Która jest lepsza dla listy, do której ciągle dopisywane są nowe wpisy?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-danych", "indeksy", "endpoint", "waskie-gardlo"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

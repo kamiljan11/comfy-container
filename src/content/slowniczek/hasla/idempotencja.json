@@ -1,0 +1,32 @@
+{
+  "slug": "idempotencja",
+  "haslo": "idempotencja",
+  "en": "idempotency",
+  "czescMowy": "rzecz.",
+  "krotko": "Cecha operacji: wykonana dwa razy daje ten sam skutek co raz.",
+  "dluzej": "Gdy klikniesz „Zapłać” i sieć się zawiesi, aplikacja może ponowić próbę. Bez ochrony zapłacisz podwójnie. Dlatego do żądania dołącza się klucz idempotencji. Mówi serwerowi: to ta sama operacja, nie wykonuj jej drugi raz.",
+  "poCo": "Przy płatnościach i zamówieniach pytasz, co się stanie przy podwójnym kliknięciu lub ponowieniu zapytania.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Klient zapłacił dwa razy.",
+      "lepiej": "Dodaj klucz idempotencji do płatności: to samo żądanie z tym samym kluczem ma zwrócić ten sam wynik i nie obciążać karty drugi raz. Dodaj test z podwójnym wysłaniem.",
+      "dlaczego": "Test odtwarza dokładnie ten problem."
+    },
+    {
+      "slabo": "Webhook przyszedł dwa razy.",
+      "lepiej": "Zabezpiecz obsługę webhooka przed duplikatami: zapisuj identyfikator zdarzenia i ignoruj ten, który już przetworzyliśmy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["webhook", "ponawianie-z-odczekiwaniem", "outbox", "spojnosc-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

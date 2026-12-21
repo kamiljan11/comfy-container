@@ -1,0 +1,30 @@
+{
+  "slug": "recenzja-wielodzialowa",
+  "haslo": "recenzja wielodziałowa",
+  "czescMowy": "rzecz.",
+  "krotko": "Przegląd zmiany przez kilku niezależnych recenzentów, każdy patrzy na inny obszar.",
+  "dluzej": "Zamiast jednej osoby sprawdzającej wszystko kilku recenzentów, często agentów AI, patrzy osobno: jeden na bezpieczeństwo, inny na dane, inny na wygląd. Każdy zaczyna z czystą głową i nie widzi opinii pozostałych. Potem uwagi się zbiera i porównuje.",
+  "poCo": "Jedna recenzja przeoczy to, co zauważy ktoś patrzący pod innym kątem. Przy płatnościach i danych to tańsze niż błąd na produkcji.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Sprawdź ten kod.",
+      "lepiej": "Zrób przegląd tej zmiany osobno z trzech stron: bezpieczeństwo, dane i obsługa błędów. Każdą część opisz osobno i wskaż plik oraz linię."
+    },
+    {
+      "slabo": "Czy to można wdrożyć?",
+      "lepiej": "Oceń ryzyko tej zmiany (płatności, logowanie, baza?). Dla wyższego ryzyka zrób przegląd z kilku perspektyw i podaj, co blokuje wdrożenie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["code-review", "tier-ryzyka", "bramka-jakosci", "subagent"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

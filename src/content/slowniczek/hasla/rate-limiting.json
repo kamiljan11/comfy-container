@@ -1,0 +1,31 @@
+{
+  "slug": "rate-limiting",
+  "haslo": "rate limiting",
+  "wymowa": "rejt limiting",
+  "czescMowy": "rzecz.",
+  "krotko": "Limit, ile razy ktoś może o coś poprosić system w danym czasie.",
+  "dluzej": "Na przykład maksymalnie 5 prób logowania na minutę. Chroni przed zgadywaniem haseł, zalaniem systemu i przypadkowymi pętlami w cudzym programie. Po przekroczeniu limitu system odpowiada, że trzeba poczekać.",
+  "poCo": "Gdy ktoś zasypie Twój formularz lub API zapytaniami, limit sprawia, że reszta użytkowników nadal korzysta z systemu.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Ktoś ciągle wysyła nam fałszywe zgłoszenia.",
+      "lepiej": "Dodajcie limit zgłoszeń z formularza, na przykład 3 na godzinę z jednego adresu IP, i komunikat dla zablokowanych."
+    },
+    {
+      "slabo": "Zabezpieczcie logowanie.",
+      "lepiej": "Dodajcie rate limiting dla logowania: po 5 błędnych próbach przerwa 15 minut, i zapis zdarzeń w logu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api-gateway", "waf", "limit-uzycia", "ponawianie-z-odczekiwaniem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

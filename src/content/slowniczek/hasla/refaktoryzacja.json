@@ -1,0 +1,31 @@
+{
+  "slug": "refaktoryzacja",
+  "haslo": "refaktoryzacja",
+  "en": "refactoring",
+  "czescMowy": "rzecz.",
+  "krotko": "Porządkowanie kodu tak, żeby program robił to samo, ale łatwiej było go zmieniać.",
+  "dluzej": "Jak sprzątanie szuflady: wszystko wciąż tam jest, ale znajdziesz to szybciej. Użytkownik nic nie widzi, więc łatwo ją odkładać. Bezpieczna jest tylko wtedy, gdy są testy, które pokażą, że nic się nie zepsuło.",
+  "poCo": "Wiesz, że prośba o porządki to nie strata czasu, tylko spłata długu, która obniża koszt kolejnych zmian.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ten kod jest brzydki, popraw.",
+      "lepiej": "Zrefaktoryzuj ten plik: te same funkcje, czytelniejsza struktura. Najpierw uruchom testy, po zmianie uruchom ponownie i pokaż, że przechodzą."
+    },
+    {
+      "slabo": "Dodaj funkcję.",
+      "lepiej": "Zanim dodasz funkcję, powiedz, czy kod w tym miejscu wymaga refaktoryzacji. Jeśli tak, zrób ją osobnym krokiem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dlug-technologiczny", "testy-automatyczne", "regresja", "ai-assisted-coding"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "asystent-glosowy",
+  "haslo": "asystent głosowy",
+  "en": "voice assistant",
+  "czescMowy": "rzecz.",
+  "krotko": "Asystent w telefonie, któremu mówisz, co zrobić, zamiast pisać.",
+  "dluzej": "Mówisz do telefonu: ustaw budzik, zadzwoń do mamy, jaka będzie pogoda. Starsze asystenty reagowały na gotowe polecenia. Nowsze coraz częściej korzystają z AI i rozumieją luźne zdania. Czym innym jest tryb głosowy w czacie, ale idea jest podobna: mówisz zamiast pisać.",
+  "poCo": "Gdy masz zajęte ręce, załatwiasz sprawę głosem. Pamiętaj, że nagrania Twoich poleceń mogą trafiać do firmy, która robi asystenta.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ustaw coś na jutro.",
+      "lepiej": "Ustaw budzik na 6:30 w dni robocze i przypomnienie o spotkaniu jutro o 10:00."
+    },
+    {
+      "slabo": "Co ten asystent o mnie wie?",
+      "lepiej": "Pokaż, jak sprawdzić i usunąć zapisane nagrania moich poleceń głosowych w ustawieniach telefonu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["tryb-glosowy", "transkrypcja", "prywatnosc-w-czacie", "multimodalnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

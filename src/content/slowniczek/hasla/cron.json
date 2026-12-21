@@ -1,0 +1,32 @@
+{
+  "slug": "cron",
+  "haslo": "cron",
+  "en": "cron job",
+  "czescMowy": "rzecz.",
+  "krotko": "Zegarek, który uruchamia wskazane zadanie o ustalonej porze albo co jakiś czas.",
+  "dluzej": "Mówisz serwerowi: o trzeciej w nocy zrób kopię, co godzinę sprawdź płatności, w poniedziałek rano wyślij raport. Taki harmonogram nazywa się cron, a pojedyncze zadanie to zadanie cykliczne. Działa bez niczyjego klikania.",
+  "poCo": "Dowiadujesz się, że rzeczy powtarzalne nie wymagają człowieka. Pytasz też, kto sprawdza, czy zadanie nadal się wykonuje.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcę co tydzień dostawać raport.",
+      "lepiej": "Ustaw zadanie cykliczne (cron): w poniedziałek o 8:00 wyślij raport sprzedaży na mój mail. Jeśli zadanie się nie uda, wyślij mi powiadomienie.",
+      "dlaczego": "Czas, akcja i reakcja na błąd."
+    },
+    {
+      "slabo": "Kopia zapasowa jest robiona?",
+      "lepiej": "Pokaż listę wszystkich zadań cron na serwerze, kiedy ostatnio się wykonały i które zakończyły się błędem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backup", "worker", "monitoring", "kolejka"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "sekrety",
+  "haslo": "sekrety",
+  "en": "secrets",
+  "czescMowy": "rzecz.",
+  "krotko": "Hasła i klucze, których nie wolno pokazywać, trzymane osobno od kodu, zwykle w pliku .env.",
+  "dluzej": "Aplikacja często potrzebuje klucza do płatności, bazy lub poczty. Kto go zna, może robić rzeczy na Twój koszt. Dlatego klucze zapisuje się w osobnym pliku .env na serwerze albo w specjalnym sejfie, a nie w kodzie, który ktoś może zobaczyć lub wrzucić do internetu.",
+  "poCo": "Nie wklejasz kluczy do czatu ani do kodu, który idzie do repozytorium. Gdy klucz wycieknie, trzeba go wymienić.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Oto mój klucz do bazy, podłącz ją.",
+      "lepiej": "Podłącz bazę danych, ale klucz odczytuj ze zmiennej środowiskowej. Nie wpisuj go w kod, dodaj plik .env.example z samymi nazwami i dopisz .env do .gitignore.",
+      "dlaczego": "AI dostaje nazwę zmiennej, a nie sam klucz."
+    },
+    {
+      "slabo": "Czy mój kod jest bezpieczny?",
+      "lepiej": "Przejrzyj kod i wskaż miejsca, gdzie hasła, tokeny lub klucze są wpisane na stałe. Zaproponuj, gdzie je przenieść."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W firmie klucze trzyma się w menedżerze sekretów z logiem dostępu i regularną rotacją."
+    }
+  ],
+  "powiazane": ["api", "token", "repozytorium", "najmniejsze-uprawnienia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

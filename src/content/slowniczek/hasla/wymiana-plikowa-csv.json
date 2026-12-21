@@ -1,0 +1,31 @@
+{
+  "slug": "wymiana-plikowa-csv",
+  "haslo": "wymiana plikowa",
+  "en": "file-based data exchange",
+  "czescMowy": "rzecz.",
+  "krotko": "Przekazywanie danych między systemami przez plik, najczęściej CSV, a nie przez bezpośrednie połączenie.",
+  "dluzej": "Jeden system wyrzuca plik z danymi, drugi go wczytuje, ręcznie albo o ustalonej godzinie. CSV to zwykła tabela zapisana tekstem, da się ją otworzyć w Excelu. To proste i działa wszędzie, ale dane są tak świeże, jak ostatni plik, a błędy formatu łatwo przeoczyć.",
+  "poCo": "Przy starszych systemach często to jedyna możliwość. Wiesz, o co dopytać: format, częstotliwość i co się stanie przy błędnym pliku.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przeniesiemy dane z naszego starego programu.",
+      "lepiej": "Stary system eksportuje CSV. Opiszcie, jak wczytacie plik, co zrobicie z błędnymi wierszami i jak sprawdzicie, że liczba rekordów się zgadza."
+    },
+    {
+      "slabo": "Czemu dane na stronie są z wczoraj?",
+      "lepiej": "Jak często robimy wymianę plikami i czy da się ją zastąpić bezpośrednim połączeniem (API), żeby dane były na bieżąco?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "cron", "json", "polling"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

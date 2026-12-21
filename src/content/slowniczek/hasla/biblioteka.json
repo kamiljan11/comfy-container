@@ -1,0 +1,32 @@
+{
+  "slug": "biblioteka",
+  "haslo": "biblioteka",
+  "en": "library",
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowy kawałek kodu napisany przez kogoś innego, który wstawiasz do swojego programu.",
+  "dluzej": "Zamiast pisać od zera kalendarz czy wysyłanie maili, programista dołącza bibliotekę. Oszczędza to czas. Trzeba tylko pilnować, czy biblioteka jest zaufana i aktualizowana, bo jej błąd staje się Twoim błędem. Programiści mówią też „paczka” albo „zależność”.",
+  "poCo": "Gdy AI dodaje do projektu nową bibliotekę, pytasz: po co, kto ją utrzymuje i czy bez niej się nie obejdzie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj kalendarz do strony.",
+      "lepiej": "Dodaj kalendarz do strony. Najpierw powiedz, jakiej biblioteki chcesz użyć, dlaczego i czy jest aktywnie rozwijana. Nie dodawaj nic, czego nie potrzebujemy.",
+      "dlaczego": "Zanim coś wejdzie do projektu, uzasadnij wybór."
+    },
+    {
+      "slabo": "Skąd te nowe pliki w projekcie?",
+      "lepiej": "Wypisz wszystkie biblioteki użyte w projekcie i napisz jednym zdaniem, do czego służy każda."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["framework", "licencja", "vendor-lock-in"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

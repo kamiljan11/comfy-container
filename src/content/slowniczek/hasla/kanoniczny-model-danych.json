@@ -1,0 +1,35 @@
+{
+  "slug": "kanoniczny-model-danych",
+  "haslo": "kanoniczny model danych",
+  "en": "canonical data model",
+  "czescMowy": "rzecz.",
+  "krotko": "Jeden wspólny opis klienta, zamówienia i innych pojęć, do którego tłumaczą się wszystkie systemy.",
+  "dluzej": "Gdy łączysz kilka systemów, każdy nazywa klienta inaczej i trzyma inne pola. Zamiast tłumaczyć każdy z każdym, ustalasz jeden wspólny model. Każdy system tłumaczy się tylko do niego i z niego. Dodanie kolejnego systemu to jedno nowe tłumaczenie, a nie kilka.",
+  "poCo": "Przy integracjach pytasz, czy jest jeden wspólny model, żeby nie mnożyć powiązań między systemami.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Połączcie sklep z księgowością.",
+      "lepiej": "Zanim zbudujesz integrację, opisz wspólny model klienta i zamówienia. Zmapuj pola ze sklepu i księgowości na ten model."
+    },
+    {
+      "slabo": "Dodajemy trzeci system.",
+      "lepiej": "Ile zmian wymaga dodanie systemu CRM, jeśli mamy kanoniczny model? Co by było bez niego?"
+    },
+    {
+      "slabo": "Pole nazywa się inaczej w każdym systemie.",
+      "lepiej": "Zrób tabelę: pole w sklepie, pole w CRM, pole w modelu wspólnym i reguła konwersji. Oznacz pola bez odpowiednika."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["warstwa-antykorupcyjna", "api", "json", "spojnosc-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

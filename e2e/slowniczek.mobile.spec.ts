@@ -62,6 +62,6 @@ test("after one visit the dictionary and its entries open offline", async ({ pag
   await expect(page.getByText("Jesteś offline")).toBeVisible();
   await page.goto("/slowniczek");
   await page.getByLabel("Szukaj słowa").fill("webhook");
-  await expect(page.locator(".slw-item-head")).toHaveText(["webhook"]);
+  await expect(page.locator(".slw-item-head").first()).toHaveText("webhook");
   await context.setOffline(false);
 });

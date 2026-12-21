@@ -1,0 +1,31 @@
+{
+  "slug": "project-manager",
+  "haslo": "project manager",
+  "wymowa": "projekt menedżer",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która pilnuje terminu, budżetu i tego, żeby wszyscy wiedzieli, co robić.",
+  "dluzej": "PM zwykle nie pisze kodu, tylko organizuje: dzieli pracę, zbiera pytania, raportuje postępy i zgłasza ryzyka. To z nim ustalasz zmiany zakresu. Dobry PM mówi o problemie wcześniej, a nie dzień przed terminem.",
+  "poCo": "Wiesz, kogo prosić o status i kto odpowiada za to, żeby projekt się nie rozjeżdżał.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak idzie projekt?",
+      "lepiej": "Wysyłajcie nam co tydzień krótki raport: co zrobione, co w toku, co zagraża terminowi i jakich decyzji od nas potrzebujecie."
+    },
+    {
+      "slabo": "Pomóż mi prowadzić projekt.",
+      "lepiej": "Pierwszy raz prowadzę mały projekt strony. Zrób mi krótką listę kontrolną rzeczy, które osoba prowadząca sprawdza co tydzień."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["spoc", "backlog", "scope-creep", "estymacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

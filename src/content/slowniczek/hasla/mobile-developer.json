@@ -1,0 +1,31 @@
+{
+  "slug": "mobile-developer",
+  "haslo": "mobile developer",
+  "wymowa": "mobajl deweloper",
+  "czescMowy": "rzecz.",
+  "krotko": "Programista, który buduje aplikacje na telefony.",
+  "dluzej": "Pisze aplikacje na iPhone'a, Androida albo jedną, która działa na obu. Zna zasady sklepów z aplikacjami oraz ograniczenia telefonu, jak bateria i słaby internet. To inny zawód niż twórca stron.",
+  "poCo": "Wiesz, kogo szukać, gdy potrzebujesz aplikacji w sklepie, a nie samej strony.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Potrzebuję programisty do aplikacji.",
+      "lepiej": "Szukam mobile developera do aplikacji na iPhone'a i Androida. Czy robicie jedną aplikację na oba systemy, i co to zmienia w koszcie?"
+    },
+    {
+      "slabo": "Czy aplikacja będzie w sklepie?",
+      "lepiej": "Kto zakłada konto w sklepach z aplikacjami i kto odpowiada za zatwierdzenie aplikacji i aktualizacje?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["aplikacja-natywna", "expo", "sklepy-mobilne", "pwa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

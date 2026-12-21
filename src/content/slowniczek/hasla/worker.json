@@ -1,0 +1,37 @@
+{
+  "slug": "worker",
+  "haslo": "worker",
+  "en": "background worker",
+  "wymowa": "łorker",
+  "czescMowy": "rzecz.",
+  "krotko": "Program pracujący w tle, który bierze zadania z kolejki i wykonuje je, gdy strona robi swoje.",
+  "dluzej": "Strona wysyła zadanie, na przykład „wyślij raport”, a worker zajmuje się nim osobno, w swoim tempie. Użytkownik nie czeka na zakończenie, a gdy zadań przybywa, można uruchomić kilku workerów.",
+  "poCo": "Wiesz, że ciężkie zadania, takie jak wysyłki, raporty i obróbka zdjęć, powinny iść do workera, a nie obciążać strony.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Raport się długo generuje.",
+      "lepiej": "Przenieś generowanie raportu do workera w tle. Użytkownik od razu widzi „raport w przygotowaniu” i dostaje mail z linkiem, gdy jest gotowy.",
+      "dlaczego": "Strona odpowiada od razu."
+    },
+    {
+      "slabo": "(do software house) Co jak zadanie się wysypie?",
+      "lepiej": "Co robi worker, gdy zadanie się nie powiedzie: ponawia, zapisuje błąd, daje znać? Kto to zobaczy?"
+    },
+    {
+      "slabo": "Dużo wysyłek naraz.",
+      "lepiej": "Jak ustawić workery, żeby nie wysyłały więcej niż 50 maili na minutę, i co zrobić, gdy dostawca poczty odrzuci wiadomość?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kolejka", "cron", "dead-letter-queue", "ponawianie-z-odczekiwaniem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

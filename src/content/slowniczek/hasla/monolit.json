@@ -1,0 +1,32 @@
+{
+  "slug": "monolit",
+  "haslo": "monolit",
+  "en": "monolith",
+  "czescMowy": "rzecz.",
+  "krotko": "Aplikacja zbudowana i wdrażana jako jeden program.",
+  "dluzej": "Wszystkie funkcje, na przykład logowanie, zamówienia i panel, siedzą w jednym programie. Jest prostszy w budowie, testowaniu i wdrożeniu. Wiele dobrych systemów zaczyna jako monolit i dopiero później się dzieli, gdy naprawdę musi.",
+  "poCo": "Słysząc, że ktoś proponuje „mikroserwisy”, pytasz, czy to potrzebne teraz. Często monolit wystarczy na lata.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zróbmy to na mikroserwisach.",
+      "lepiej": "Oceń, czy dla aplikacji z 500 użytkownikami lepszy jest monolit czy mikroserwisy. Podaj koszt utrzymania i moment, w którym warto się podzielić.",
+      "dlaczego": "Wymuszasz porównanie, zamiast przyjąć modne rozwiązanie."
+    },
+    {
+      "slabo": "Aplikacja rośnie i zespoły wchodzą sobie w drogę.",
+      "lepiej": "Wskaż, które części monolitu można wydzielić jako pierwsze i jakie dane trzeba będzie rozdzielić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monolit-modularny", "serwer", "skalowalnosc", "architektura-systemu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

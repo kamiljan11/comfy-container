@@ -1,0 +1,36 @@
+{
+  "slug": "migracja-bazy",
+  "haslo": "migracja bazy",
+  "en": "database migration",
+  "czescMowy": "rzecz.",
+  "krotko": "Zmiana układu danych w bazie, zapisana jako skrypt, który da się powtórzyć.",
+  "dluzej": "Gdy do aplikacji dochodzi nowa funkcja, baza często potrzebuje nowej tabeli albo kolumny. Migracja to plik z opisem takiej zmiany, uruchamiany po kolei na każdym środowisku. Dzięki temu test i produkcja wyglądają tak samo, a zmianę widać w historii.",
+  "poCo": "Wiesz, że zmiany w bazie powinny być w plikach w repozytorium, a nie klikane ręcznie, i że przed nimi robi się kopię.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj pole telefon do klientów.",
+      "lepiej": "Napisz migrację bazy, która dodaje kolumnę „telefon” do tabeli klientów, bez usuwania istniejących danych. Dodaj sposób wycofania zmiany i napisz, co sprawdzić po uruchomieniu."
+    },
+    {
+      "slabo": "Zmień bazę.",
+      "lepiej": "Przed migracją zrób kopię, uruchom ją najpierw na środowisku testowym i pokaż mi wynik. Na produkcję dopiero po mojej zgodzie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Migracje bez przestoju: najpierw dodajesz nowe, potem przełączasz kod, na końcu usuwasz stare, każdy krok osobno."
+    }
+  ],
+  "powiazane": ["baza-danych", "backup", "srodowisko-testowe", "rollback"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

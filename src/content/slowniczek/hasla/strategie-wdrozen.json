@@ -1,0 +1,31 @@
+{
+  "slug": "strategie-wdrozen",
+  "haslo": "strategie wdrożeń",
+  "en": "deployment strategies",
+  "czescMowy": "rzecz.",
+  "krotko": "Sposoby wypuszczania nowej wersji tak, żeby ewentualny błąd dotknął jak najmniej osób.",
+  "dluzej": "Canary: nowa wersja trafia najpierw do małej części użytkowników, a jeśli jest dobrze, do wszystkich. Blue-green: obok działającej wersji stoi druga, gotowa, i ruch przełączasz jednym ruchem, a w razie kłopotów wracasz.",
+  "poCo": "Przy systemie, który nie może stanąć, pytasz, jak wdrażacie nową wersję i jak szybko da się wrócić.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wypuśćcie nową wersję.",
+      "lepiej": "Wdróżcie nową wersję strategią canary: najpierw 5% ruchu, obserwacja błędów przez godzinę, potem reszta. Opiszcie, jak wrócicie do starej wersji."
+    },
+    {
+      "slabo": "Czy podczas wdrożenia strona będzie niedostępna?",
+      "lepiej": "Czy wdrożenie odbywa się bez przerwy w działaniu? Jak wygląda cofnięcie zmian (rollback) i ile trwa?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deploy", "rollback", "feature-flag", "srodowisko-testowe"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

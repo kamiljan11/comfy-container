@@ -1,0 +1,40 @@
+{
+  "slug": "wyszukiwanie-w-sieci",
+  "haslo": "wyszukiwanie w sieci",
+  "en": "web search",
+  "czescMowy": "rzecz.",
+  "krotko": "Funkcja czatu, w której AI przed odpowiedzią sprawdza strony w internecie.",
+  "dluzej": "Sam model zna tylko to, czego nauczył się do pewnego dnia. Gdy ma włączone wyszukiwanie, czyta aktualne strony i odpowiada na ich podstawie, zwykle z linkami. Nie każdy czat ma tę funkcję, a czasem trzeba ją włączyć w ustawieniach lub poprosić o nią w pytaniu.",
+  "poCo": "Przy cenach, przepisach, kursach i nowościach prosisz o wyszukanie, zamiast dostać odpowiedź z pamięci modelu.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile kosztuje bilet miesięczny w moim mieście?",
+      "lepiej": "Wyszukaj w internecie aktualną cenę biletu miesięcznego w Rzeszowie. Podaj kwotę, datę strony i link do przewoźnika."
+    },
+    {
+      "slabo": "Jakie są nowe przepisy o urlopach?",
+      "lepiej": "Sprawdź w sieci, jakie przepisy o urlopie wypoczynkowym obowiązują dziś. Korzystaj ze stron rządowych i podaj linki, żebym mógł zajrzeć do źródła."
+    },
+    {
+      "slabo": "Czy ta firma jest wiarygodna?",
+      "lepiej": "Wyszukaj opinie o firmie X z kilku niezależnych źródeł. Rozdziel, co jest faktem, a co opinią, i podaj linki."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W programie wyszukiwanie podłącza się do modelu jako narzędzie, a wyniki trafiają do kontekstu rozmowy."
+    }
+  ],
+  "powiazane": ["data-odciecia-wiedzy", "zrodla-w-odpowiedzi-ai", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "spojnosc-i-sprzezenie",
+  "haslo": "spójność i sprzężenie",
+  "en": "cohesion and coupling",
+  "czescMowy": "rzecz.",
+  "krotko": "Dwie miary porządku w kodzie: co trzyma się razem i jak mocno części od siebie zależą.",
+  "dluzej": "Wysoka spójność znaczy, że jedna część robi jedną rzecz. Niskie sprzężenie znaczy, że zmiana w jednym miejscu nie wymusza zmian w pięciu innych. Dobry system ma jedno i drugie, bo wtedy da się go zmieniać po kawałku.",
+  "poCo": "Rozumiesz, dlaczego jedna drobna prośba bywa droga, gdy części systemu są mocno splątane.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dodaj to do systemu.",
+      "lepiej": "Zanim dodasz tę funkcję, powiedz, które części kodu będą musiały się zmienić. Jeśli więcej niż dwie, zaproponuj podział z niższym sprzężeniem.",
+      "dlaczego": "Liczba dotkniętych miejsc to miara sprzężenia."
+    },
+    {
+      "slabo": "Ten plik robi wszystko.",
+      "lepiej": "Podziel ten plik tak, żeby każda część miała jedno zadanie. Nie zmieniaj działania programu.",
+      "dlaczego": "To poprawia spójność."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["refaktoryzacja", "dlug-technologiczny", "monolit-modularny"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

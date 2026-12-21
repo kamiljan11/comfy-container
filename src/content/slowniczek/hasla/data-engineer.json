@@ -1,0 +1,35 @@
+{
+  "slug": "data-engineer",
+  "haslo": "data engineer",
+  "wymowa": "dejta indżinir",
+  "czescMowy": "rzecz.",
+  "krotko": "Specjalista od przepływu danych: zbiera je, czyści i przygotowuje do raportów i AI.",
+  "dluzej": "Dane w firmie leżą w wielu miejscach: sklep, księgowość, mailing. Data engineer buduje automatyczne przepływy danych, tak zwane pipeline'y, które je zbierają, porządkują i składują tak, żeby dało się je wiarygodnie policzyć. Analityk i AI korzystają potem z jego pracy.",
+  "poCo": "Gdy raporty się nie zgadzają albo AI ma odpowiadać z Twoich danych, zwykle potrzebna jest ta rola, a nie kolejny dashboard.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Raporty pokazują różne liczby.",
+      "lepiej": "Opisz, skąd bierze się różnica między sprzedażą w sklepie i w księgowości. Wskaż, gdzie dane są kopiowane i zmieniane po drodze."
+    },
+    {
+      "slabo": "Chcemy czatbota z naszych danych.",
+      "lepiej": "Przygotuj plan zbierania danych do czatbota: źródła, jak często odświeżać, jak usuwać duplikaty i kto za co odpowiada."
+    },
+    {
+      "slabo": "Zrób nam hurtownię.",
+      "lepiej": "Zanim zaczniesz, ustal: jakie pytania biznesowe ma obsłużyć raport, jakie systemy są źródłem i co jest dziś ręcznie poprawiane."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-danych", "warstwa-raportowa", "analityk-biznesowy", "replikacja-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

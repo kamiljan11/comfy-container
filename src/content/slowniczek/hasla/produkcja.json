@@ -1,0 +1,35 @@
+{
+  "slug": "produkcja",
+  "haslo": "produkcja",
+  "en": "production",
+  "czescMowy": "rzecz.",
+  "krotko": "Prawdziwa, działająca wersja, z której korzystają klienci.",
+  "dluzej": "Produkcja, w żargonie prod, to środowisko, na które wchodzą prawdziwi użytkownicy z prawdziwymi danymi. Odróżnia się ją od środowiska testowego, gdzie można bezpiecznie próbować. Błąd na produkcji widzą klienci, więc zmiany robi się tam ostrożnie.",
+  "poCo": "Gdy słyszysz, że coś jest już na prodzie, wiesz, że klienci to widzą. Pytasz, czy było to wcześniej sprawdzone na testowym.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wrzućcie to od razu na stronę.",
+      "lepiej": "Najpierw wdróż na środowisko testowe, pokaż mi link i listę sprawdzonych rzeczy. Na produkcję dopiero po mojej zgodzie."
+    },
+    {
+      "slabo": "Coś się zepsuło u klientów.",
+      "lepiej": "Czy błąd jest na produkcji, czy tylko na testowym? Od kiedy, ilu użytkowników dotyczy i czy możemy cofnąć ostatnią zmianę?"
+    },
+    {
+      "slabo": "Przetestuj na prawdziwych danych.",
+      "lepiej": "Nie używaj danych z produkcji do testów. Zrób testowe dane wyglądające jak prawdziwe, bez nazwisk i numerów klientów."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["srodowisko", "srodowisko-testowe", "deploy", "rollback"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

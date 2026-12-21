@@ -1,0 +1,35 @@
+{
+  "slug": "ssr",
+  "haslo": "SSR",
+  "en": "server-side rendering",
+  "czescMowy": "skrót",
+  "krotko": "Strona jest składana na serwerze i do przeglądarki trafia już gotowa.",
+  "dluzej": "SSR to server-side rendering. Zamiast wysyłać pustą stronę, którą przeglądarka dopiero uzupełnia, serwer przygotowuje pełną treść. Strona szybciej się pokazuje i łatwiej ją czyta Google. Kosztem jest większe obciążenie serwera.",
+  "poCo": "Przy stronach, które mają się wyświetlać w Google i szybko ładować, pytasz, czy wykonawca użył SSR.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strony nie widać w Google.",
+      "lepiej": "Sprawdź, czy treść strony jest już w HTML, który wysyła serwer (widać to w „Pokaż źródło strony”). Jeśli nie, zaproponuj SSR albo wersję statyczną."
+    },
+    {
+      "slabo": "Wybierz technologię.",
+      "lepiej": "Porównaj SSR, stronę statyczną i aplikację SPA dla naszego sklepu pod kątem szybkości, SEO i kosztu utrzymania."
+    },
+    {
+      "slabo": "Strona ładuje się wolno.",
+      "lepiej": "Zmierz czas do pokazania treści. Czy SSR i cache poprawią wynik? Pokaż pomiar przed zmianą i po niej."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["spa", "strona-statyczna", "next-js", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

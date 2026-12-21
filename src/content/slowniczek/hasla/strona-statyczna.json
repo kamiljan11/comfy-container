@@ -1,0 +1,36 @@
+{
+  "slug": "strona-statyczna",
+  "haslo": "strona statyczna",
+  "en": "static site",
+  "czescMowy": "rzecz.",
+  "krotko": "Strona z gotowych plików: nic nie jest budowane przy wejściu, więc ładuje się szybko i jest tania.",
+  "dluzej": "Każda podstrona leży gotowa jak wydrukowana ulotka. Nie ma bazy danych ani logowania, więc jest mniej do zepsucia i do zhakowania. Zmiana treści wymaga ponownego zbudowania strony, ale to zwykle chwila.",
+  "poCo": "Dla wizytówki firmy, bloga albo strony oferty to często wystarczy, a hosting może kosztować grosze. Płacić za coś większego warto dopiero wtedy, gdy potrzebujesz logowania albo zamówień.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę dla mojego salonu.",
+      "lepiej": "Zrób stronę salonu jako stronę statyczną: oferta, cennik, kontakt, mapa. Bez bazy danych i logowania. Napisz, jak będę zmieniał ceny.",
+      "dlaczego": "Prosisz o prostotę i pytasz o edycję."
+    },
+    {
+      "slabo": "(do software house) Czy potrzebujemy bazy?",
+      "lepiej": "Czy ta strona wymaga bazy danych i serwera, czy wystarczy strona statyczna? Co stracimy, jeśli wybierzemy statyczną?"
+    },
+    {
+      "slabo": "Chcę tu formularz.",
+      "lepiej": "Strona jest statyczna. Zaproponuj, jak dodać formularz kontaktowy bez budowy własnego serwera."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["hosting", "cdn", "ssr", "spa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

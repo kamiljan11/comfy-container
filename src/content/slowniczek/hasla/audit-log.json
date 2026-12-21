@@ -1,0 +1,37 @@
+{
+  "slug": "audit-log",
+  "haslo": "audit log",
+  "en": "audit log",
+  "wymowa": "audyt log",
+  "czescMowy": "rzecz.",
+  "krotko": "Dziennik zapisujący, kto, kiedy i co zmienił w systemie.",
+  "dluzej": "Różni się od zwykłych logów technicznych: nie służy do szukania błędów, tylko do rozliczalności. Nie powinno dać się go edytować. Przy sporach, kontrolach i wycieku danych pokazuje, kto miał dostęp i co zrobił.",
+  "poCo": "Gdy ktoś usunie fakturę albo zmieni cenę, wiesz, kto to zrobił i kiedy, a nie zgadujesz.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Ktoś zmienił dane w systemie.",
+      "lepiej": "Czy system ma audit log? Chcę zobaczyć, kto i kiedy zmienił to zamówienie, jaka była wartość przed i po."
+    },
+    {
+      "slabo": "Zadbajcie o bezpieczeństwo.",
+      "lepiej": "Dodajcie audit log dla zmian cen, uprawnień i usunięć: kto, kiedy, co zmienił i z jakiego konta. Wpisów nie da się edytować, a trzymamy je tyle, ile ustalimy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "logi",
+    "uwierzytelnianie-i-autoryzacja",
+    "najmniejsze-uprawnienia",
+    "retencja-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

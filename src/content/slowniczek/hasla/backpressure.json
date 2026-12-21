@@ -1,0 +1,31 @@
+{
+  "slug": "backpressure",
+  "haslo": "backpressure",
+  "wymowa": "bek preszer",
+  "czescMowy": "rzecz.",
+  "krotko": "Sygnał od systemu, który nie nadąża: zwolnij, przyślij mniej.",
+  "dluzej": "Gdy zadań przychodzi więcej, niż system zdąży wykonać, każe nadawcy poczekać. Pokrewny sposób to load shedding: celowe odrzucenie części zapytań, żeby reszta działała. Lepiej odmówić kilku osobom niż przewrócić się dla wszystkich.",
+  "poCo": "Przed dużą akcją, jak wyprzedaż czy mailing, wiesz, o co zapytać: co system zrobi, gdy ruch przekroczy jego możliwości.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Będziemy mieć wielką wyprzedaż.",
+      "lepiej": "Co się stanie, gdy w ciągu godziny przyjdzie dziesięć razy więcej zamówień niż zwykle? Czy system zwolni, odrzuci część ruchu, czy się wywróci?"
+    },
+    {
+      "slabo": "Czemu wszystko się zawiesza?",
+      "lepiej": "Gdzie jest wąskie gardło? Dodajcie ograniczenie napływu zapytań i czytelny komunikat „spróbuj za chwilę” zamiast przeciążenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kolejka", "rate-limiting", "waskie-gardlo", "circuit-breaker"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

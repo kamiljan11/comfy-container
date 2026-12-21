@@ -1,0 +1,42 @@
+{
+  "slug": "dane-treningowe",
+  "haslo": "dane treningowe",
+  "en": "training data",
+  "czescMowy": "rzecz.",
+  "krotko": "Ogromna ilość tekstów, z których AI uczyło się mówić i odpowiadać.",
+  "dluzej": "Zanim model trafił do Ciebie, czytał miliardy tekstów: książki, strony, artykuły, kod. Z nich nauczył się, jak ludzie piszą i odpowiadają. Nie ma w sobie bazy faktów do sprawdzenia, tylko nauczone wzorce. Teksty zebrano do pewnego dnia, więc model sam z siebie nie zna nowszych wydarzeń.",
+  "poCo": "Rozumiesz, skąd AI wie to, co wie, i dlaczego bywa nieaktualne albo myli się w rzadkich tematach.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Skąd to wiesz?",
+      "lepiej": "Skąd możesz to wiedzieć? Powiedz, czy to z tego, czego się nauczyłeś, czy możesz to potwierdzić źródłem. Jeśli nie masz źródła, napisz to wprost.",
+      "dlaczego": "Czat nie wskazuje źródeł z samej pamięci, więc trzeba o to poprosić."
+    },
+    {
+      "slabo": "Kto wygrał wczoraj mecz?",
+      "lepiej": "Czy to mogło się wydarzyć po dniu, do którego sięga Twoja wiedza? Jeśli tak, sprawdź to w sieci albo powiedz, że nie wiesz.",
+      "dlaczego": "Dane treningowe mają datę końcową."
+    },
+    {
+      "slabo": "Napisz o mojej małej firmie.",
+      "lepiej": "Nie znasz mojej firmy z nauki, więc zadawaj pytania. Zapytaj o branżę, klientów i to, czym się różnimy, a dopiero potem napisz opis."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Modele dotrenowuje się na własnych danych (fine-tuning), ale często taniej jest dać im potrzebne dokumenty w momencie pytania, czyli użyć RAG."
+    }
+  ],
+  "powiazane": ["data-odciecia-wiedzy", "halucynacja", "model-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

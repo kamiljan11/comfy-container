@@ -1,0 +1,32 @@
+{
+  "slug": "lorawan",
+  "haslo": "LoRaWAN",
+  "en": "Long Range Wide Area Network",
+  "wymowa": "lora łan",
+  "czescMowy": "skrót",
+  "krotko": "Sieć radiowa dla małych czujników: daleki zasięg, mało prądu, malutkie porcje danych.",
+  "dluzej": "LoRaWAN łączy czujniki, na przykład temperatury w magazynie albo wilgotności gleby, z internetem przez bramki radiowe. Zasięg jest duży, a bateria może wytrzymać długo, ale przesyłasz tylko krótkie wiadomości, nie zdjęcia czy wideo.",
+  "poCo": "Gdy ktoś proponuje czujniki w terenie, wiesz, czemu nie zawsze potrzeba karty SIM i Wi-Fi, i o co pytać: zasięg, bramka, cena sprzętu.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jak podłączyć czujniki?",
+      "lepiej": "Mam 30 czujników temperatury w kilku halach, każdy wysyła krótki odczyt co kilka minut. Porównaj LoRaWAN, Wi-Fi i kartę SIM: koszt sprzętu, zasięg, zużycie baterii i utrzymanie."
+    },
+    {
+      "slabo": "Czy LoRaWAN jest dobry?",
+      "lepiej": "Co muszę sprawdzić przed wyborem LoRaWAN: czy jest zasięg w mojej lokalizacji, kto stawia bramkę i dokąd trafiają dane z czujników?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["mqtt", "real-time", "monitoring"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

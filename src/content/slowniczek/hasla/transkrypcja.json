@@ -1,0 +1,36 @@
+{
+  "slug": "transkrypcja",
+  "haslo": "transkrypcja",
+  "en": "transcription",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis mowy jako tekst, na przykład z nagrania spotkania albo wiadomości głosowej.",
+  "dluzej": "Narzędzie słucha nagrania i zamienia je na tekst. Zwykle robi to dobrze, ale myli się przy nazwiskach, nazwach firm, liczbach i gdy kilka osób mówi naraz. Z tekstu AI może potem zrobić streszczenie, listę zadań albo notatkę.",
+  "poCo": "Z godzinnego spotkania dostajesz notatkę w kilka minut, ale nazwiska i kwoty sprawdzasz, bo tam najłatwiej o pomyłkę.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Streść to nagranie.",
+      "lepiej": "To jest transkrypcja spotkania. Zrób z niej notatkę: decyzje, kto co robi i do kiedy. Nazwiska i kwoty wypisz osobno, żebym mógł je sprawdzić.",
+      "dlaczego": "Prosisz o osobną listę tego, co najłatwiej pomylić."
+    },
+    {
+      "slabo": "Zamień wiadomość głosową na tekst.",
+      "lepiej": "Zrób transkrypcję tej wiadomości głosowej i popraw oczywiste przekręcenia słów. Nie dopisuj niczego od siebie."
+    },
+    {
+      "slabo": "Co on powiedział?",
+      "lepiej": "Znajdź w tej transkrypcji miejsca, w których ustalono termin lub kwotę, i zacytuj je dokładnie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["streszczenie", "tryb-glosowy", "asystent-glosowy", "prywatnosc-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

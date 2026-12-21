@@ -1,0 +1,31 @@
+{
+  "slug": "klasa",
+  "haslo": "klasa i obiekt",
+  "en": "class and object",
+  "czescMowy": "rzecz.",
+  "krotko": "Klasa to projekt, obiekt to konkretna rzecz zrobiona według tego projektu.",
+  "dluzej": "Klasa „Klient” opisuje, co ma każdy klient (imię, mail) i co potrafi (na przykład zmienić adres). Obiekt to jeden konkretny klient, Anna Kowalska. Z jednej klasy robisz wiele obiektów, jak z jednej foremki wiele ciastek.",
+  "poCo": "Gdy AI pisze kod w tym stylu, rozumiesz słowa „klasa” i „obiekt” w jego opisach i możesz poprosić o prostsze wyjaśnienie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz klasy.",
+      "lepiej": "Wytłumacz klasę i obiekt na przykładzie klienta sklepu, bez żargonu. Potem pokaż 10 linijek kodu w Pythonie z klasą Klient i dwoma obiektami i opisz każdą linię po polsku."
+    },
+    {
+      "slabo": "Co to jest self?",
+      "lepiej": "W tym kodzie wskaż, które linie definiują klasę, a które tworzą obiekty, i wyjaśnij, po co jest „self”."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["funkcja", "zmienna", "framework", "biblioteka"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

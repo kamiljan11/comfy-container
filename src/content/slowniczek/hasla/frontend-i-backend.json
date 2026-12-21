@@ -1,0 +1,33 @@
+{
+  "slug": "frontend-i-backend",
+  "haslo": "frontend i backend",
+  "en": "frontend vs backend",
+  "wymowa": "frontend i bekend",
+  "czescMowy": "rzecz.",
+  "krotko": "Frontend to to, co widzisz i klikasz. Backend to to, co pracuje po stronie serwera.",
+  "dluzej": "W restauracji frontend to sala, menu i kelner, a backend to kuchnia i magazyn. Użytkownik widzi tylko salę, ale bez kuchni nic się nie wydarzy. W programie frontend wysyła prośbę, a backend ją wykonuje i odsyła wynik.",
+  "poCo": "Wiesz, której części dotyczy Twoja prośba i kogo trzeba zaangażować, gdy coś nie działa.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przycisk nie działa.",
+      "lepiej": "Sprawdź, czy problem jest we frontendzie, czyli w tym, co klika użytkownik, czy w backendzie, czyli w tym, co dzieje się po kliknięciu. Podaj, jak to ustaliłeś.",
+      "dlaczego": "Pozwala od razu zawęzić poszukiwania."
+    },
+    {
+      "slabo": "Dodaj konto użytkownika.",
+      "lepiej": "Powiedz, co trzeba zrobić we frontendzie, a co w backendzie, żeby dodać rejestrację i logowanie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["frontend-developer", "backend-developer", "fullstack-developer", "api"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

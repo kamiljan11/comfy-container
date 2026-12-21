@@ -67,7 +67,12 @@ function SlowniczekPage() {
 
   const results = useMemo(() => searchEntries(ENTRIES, f), [f]);
   const filtering = f.q.trim() !== "" || f.category !== "all" || f.level !== "all";
-  const groups = useMemo(() => groupAZ(results), [results]);
+  // with a typed query the list is one block in order of relevance (best match first); otherwise A-Z
+  const searching = f.q.trim() !== "";
+  const groups = useMemo(
+    () => (searching ? [{ letter: "", entries: results }] : groupAZ(results)),
+    [results, searching],
+  );
   const reportFor = haslo ? (ENTRIES.find((e) => e.slug === haslo)?.haslo ?? "") : "";
 
   function onRandom() {
@@ -200,8 +205,12 @@ function SlowniczekPage() {
               </nav>
             )}
             {groups.map((g) => (
-              <section key={g.letter} className="slw-group" id={`litera-${g.letter}`}>
-                <h3 className="slw-letter">{g.letter}</h3>
+              <section
+                key={g.letter || "wyniki"}
+                className="slw-group"
+                id={g.letter ? `litera-${g.letter}` : undefined}
+              >
+                {g.letter && <h3 className="slw-letter">{g.letter}</h3>}
                 <ul className="slw-list">
                   {g.entries.map((e) => (
                     <li key={e.slug}>

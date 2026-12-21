@@ -1,0 +1,36 @@
+{
+  "slug": "next-js",
+  "haslo": "Next.js",
+  "wymowa": "nekst dżej es",
+  "czescMowy": "rzecz.",
+  "krotko": "Popularny framework do budowy stron i aplikacji internetowych, oparty na React.",
+  "dluzej": "Next.js to framework, czyli gotowy szkielet, od którego programiści zaczynają pracę. Pomaga przy podziale na podstrony, szybkim ładowaniu i przygotowaniu stron na serwerze. Wiele zespołów i narzędzi AI wybiera go domyślnie.",
+  "poCo": "Gdy wykonawca pisze, że zrobi to w Next.js, wiesz, że to powszechny wybór i że znajdziesz innych fachowców, którzy go znają.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób mi stronę firmową.",
+      "lepiej": "Zrób stronę firmową w Next.js z podstronami: oferta, o nas, kontakt. Strony statyczne tam, gdzie treść się nie zmienia często.",
+      "dlaczego": "Wskazujesz technologię i które części mogą być statyczne."
+    },
+    {
+      "slabo": "(do software house) W czym to piszecie?",
+      "lepiej": "Dlaczego Next.js do tego projektu? Co dostajemy względem prostszych rozwiązań i jaki to koszt utrzymania?"
+    },
+    {
+      "slabo": "Czemu to jest wolne?",
+      "lepiej": "Sprawdź, które podstrony w tym projekcie Next.js są generowane przy każdym wejściu, a które z wyprzedzeniem, i zaproponuj, co przestawić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["framework", "ssr", "spa", "strona-statyczna"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

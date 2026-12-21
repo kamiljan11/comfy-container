@@ -1,0 +1,32 @@
+{
+  "slug": "oauth",
+  "haslo": "OAuth",
+  "wymowa": "o-ałt",
+  "czescMowy": "rzecz.",
+  "krotko": "Standard, dzięki któremu logujesz się kontem Google czy Microsoft, a strona nie poznaje Twojego hasła.",
+  "dluzej": "Twoja aplikacja nie dostaje hasła użytkownika. Dostaje od Google potwierdzenie, kim jest, oraz zgodę na konkretne dane. OAuth zajmuje się uprawnieniami, a OIDC, czyli OpenID Connect, dodaje do niego tożsamość.",
+  "poCo": "Użytkownicy nie wymyślają kolejnego hasła, a Ty nie musisz ich przechowywać.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dodaj logowanie przez Google.",
+      "lepiej": "Dodaj logowanie przez Google z użyciem OAuth/OIDC. Poproś tylko o adres e-mail i imię i nie zapisuj niczego więcej.",
+      "dlaczego": "Najmniejszy zakres zgód to mniejsze ryzyko."
+    },
+    {
+      "slabo": "Jak jest zabezpieczone logowanie?",
+      "lepiej": "Opisz przebieg logowania OAuth w naszej aplikacji krok po kroku i wskaż, co dostajemy od dostawcy tożsamości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["uwierzytelnianie-i-autoryzacja", "najmniejsze-uprawnienia", "sekrety"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

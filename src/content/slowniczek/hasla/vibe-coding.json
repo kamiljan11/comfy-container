@@ -1,0 +1,40 @@
+{
+  "slug": "vibe-coding",
+  "haslo": "vibe coding",
+  "wymowa": "wajb koding",
+  "czescMowy": "rzecz.",
+  "krotko": "Budowanie programu przez opisywanie go AI, bez pisania kodu samemu.",
+  "dluzej": "Mówisz, co ma powstać, AI pisze kod, Ty uruchamiasz wynik i mówisz, co poprawić. Nie czytasz kodu linijka po linijce, patrzysz, czy program robi to, czego chcesz. Przy małych rzeczach działa świetnie, przy dużych bałagan rośnie szybko.",
+  "poCo": "Wiesz, czego się spodziewać: prototyp w jeden wieczór tak, system dla firmy bez przeglądu kodu nie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób mi aplikację do zamówień.",
+      "lepiej": "Zbuduj prostą stronę do przyjmowania zamówień: formularz (imię, telefon, produkt, ilość), lista zamówień dla mnie. Najpierw napisz plan w 5 punktach i poczekaj na moje OK."
+    },
+    {
+      "slabo": "Nie działa, popraw.",
+      "lepiej": "Po kliknięciu „Wyślij” nic się nie dzieje. Znajdź przyczynę, napraw i powiedz, co zmieniłeś. Nie ruszaj reszty strony."
+    },
+    {
+      "slabo": "Dodaj jeszcze płatności i logowanie.",
+      "lepiej": "Zanim dodasz płatności i logowanie, powiedz, co z tego jest bezpieczne zrobić samemu, a co lepiej oddać programiście."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy kodzie, którego nikt nie czytał, rośnie ryzyko luk i długu. Pomagają testy, przegląd kodu i bramki jakości."
+    }
+  ],
+  "powiazane": ["ai-assisted-coding", "prototyp", "dlug-technologiczny", "plan-przed-kodem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

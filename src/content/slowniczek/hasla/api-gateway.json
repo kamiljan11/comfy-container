@@ -1,0 +1,36 @@
+{
+  "slug": "api-gateway",
+  "haslo": "API gateway",
+  "wymowa": "ej pi aj gejtłej",
+  "czescMowy": "rzecz.",
+  "krotko": "Jedno wspólne wejście do wielu usług, które sprawdza, kto pyta, i kieruje dalej.",
+  "dluzej": "Zamiast kilku adresów dla kilku usług aplikacja łączy się z jednym. Brama sprawdza, czy pytający ma prawo, pilnuje limitów zapytań i przekazuje pytanie do właściwej usługi. Można tam też zbierać statystyki i zmieniać usługi bez wiedzy aplikacji.",
+  "poCo": "Rozumiesz, po co wykonawca dokłada jeszcze jedną warstwę, i wiesz, że przy małym systemie bramy zwykle nie potrzebujesz.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "(do software house) Po co ta brama?",
+      "lepiej": "Po co w tym systemie API gateway? Co by się zmieniło, gdyby aplikacja łączyła się z usługami bezpośrednio?",
+      "dlaczego": "Pytasz o realny powód, a nie o modę."
+    },
+    {
+      "slabo": "Zabezpiecz moje API.",
+      "lepiej": "Jakie funkcje API gateway są potrzebne w moim projekcie: sprawdzanie kluczy, limity zapytań, logi? Co mogę zrobić bez osobnej bramy?"
+    },
+    {
+      "slabo": "Za dużo zapytań.",
+      "lepiej": "Dodaj limit zapytań na jednego użytkownika, na przykład w ramach bramy lub serwera, i opisz, co zobaczy użytkownik po przekroczeniu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "rate-limiting", "reverse-proxy", "uwierzytelnianie-i-autoryzacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

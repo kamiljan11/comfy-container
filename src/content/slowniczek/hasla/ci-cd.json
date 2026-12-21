@@ -1,0 +1,38 @@
+{
+  "slug": "ci-cd",
+  "haslo": "CI/CD",
+  "en": "continuous integration and continuous delivery",
+  "wymowa": "ce i ce de",
+  "czescMowy": "skrót",
+  "krotko": "Automat, który po każdej zmianie sam sprawdza kod, a potem wypuszcza go na serwer.",
+  "dluzej": "CI to ciągła integracja: po każdej zmianie same odpalają się testy. CD to ciągłe dostarczanie albo wdrażanie: gdy testy przejdą, nowa wersja jest gotowa do wypuszczenia albo sama trafia do użytkowników, bez ręcznego kopiowania plików. Zamiast „u mnie działało” masz stały, powtarzalny proces.",
+  "poCo": "Pytasz wykonawcę, czy ma CI/CD. Jeśli nie, każda wersja jest wypuszczana ręcznie i łatwo o pomyłkę.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak wypuszczamy nową wersję?",
+      "lepiej": "Opisz krok po kroku nasz proces CI/CD: co się uruchamia po każdej zmianie, jakie testy muszą przejść i kiedy nowa wersja trafia na produkcję.",
+      "dlaczego": "Chcesz widzieć kroki, nie obietnicę."
+    },
+    {
+      "slabo": "Ktoś znowu wgrał błąd na stronę.",
+      "lepiej": "Zaproponuj bramkę w CI, która blokuje wdrożenie, jeśli testy nie przejdą, i powiadamia nas, co się zepsuło."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Dochodzą środowiska pośrednie, automatyczny rollback i kontrola jakości przed każdym etapem."
+    }
+  ],
+  "powiazane": ["deploy", "testy-automatyczne", "pull-request", "rollback"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

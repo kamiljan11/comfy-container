@@ -1,0 +1,35 @@
+{
+  "slug": "losowosc-odpowiedzi",
+  "haslo": "losowość odpowiedzi",
+  "czescMowy": "rzecz.",
+  "krotko": "AI przy każdym słowie wybiera jedno z kilku pasujących, trochę jak rzut kostką.",
+  "dluzej": "Dlatego to samo pytanie zadane drugi raz daje inną odpowiedź. W czacie jest przycisk, który każe AI odpowiedzieć jeszcze raz, zwykle strzałka zawinięta w kółko. Gdy dwie odpowiedzi na to samo pytanie mówią co innego, to znak, że sprawę trzeba sprawdzić gdzie indziej.",
+  "poCo": "Pierwsza wersja maila Ci nie leży? Kliknij i zobacz drugą. Przy ważnych faktach porównaj odpowiedzi, a różnice traktuj jako sygnał ostrzegawczy.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz mi tekst na stronę.",
+      "lepiej": "Daj mi trzy różne wersje tego tekstu: jedną rzeczową, jedną ciepłą i jedną krótką. Przy każdej napisz jednym zdaniem, czym się różni."
+    },
+    {
+      "slabo": "Czy ta odpowiedź jest prawdziwa?",
+      "lepiej": "Odpowiedz jeszcze raz na to samo pytanie bez patrzenia na poprzednią odpowiedź. Jeśli różnią się w faktach, wskaż, w czym, i napisz, co trzeba sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W narzędziach dla programistów losowość reguluje parametr zwany temperaturą. Niższa daje bardziej powtarzalne odpowiedzi."
+    }
+  ],
+  "powiazane": ["halucynacja", "sprawdzanie-odpowiedzi", "model-ai", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

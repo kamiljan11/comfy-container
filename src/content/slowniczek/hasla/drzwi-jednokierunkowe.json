@@ -1,0 +1,31 @@
+{
+  "slug": "drzwi-jednokierunkowe",
+  "haslo": "drzwi jednokierunkowe",
+  "en": "one-way door",
+  "czescMowy": "rzecz.",
+  "krotko": "Decyzja, której nie da się łatwo cofnąć, więc wymaga namysłu przed podjęciem.",
+  "dluzej": "Ten podział spopularyzował Jeff Bezos z Amazona. Drzwi dwukierunkowe: wchodzisz, nie podoba Ci się, wracasz, więc decydujesz szybko. Przez jednokierunkowe nie wrócisz: usunięcie danych, wybór bazy, wysyłka maila do wszystkich klientów. Przy nich zwalniasz, robisz kopię i pytasz o zgodę.",
+  "poCo": "Wiesz, które kroki w projekcie wymagają zgody i kopii, a które możesz robić śmiało i szybko.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Usuń stare dane.",
+      "lepiej": "Zanim usuniesz stare dane, zrób kopię i powiedz mi dokładnie, co zniknie i czy da się to odzyskać. Usuwaj dopiero, gdy potwierdzę."
+    },
+    {
+      "slabo": "Zmień bazę na inną.",
+      "lepiej": "To wygląda na decyzję nieodwracalną. Opisz, co stracimy przy zmianie bazy, jak wrócić do poprzedniej i jak to sprawdzić na kopii, zanim ruszymy produkcję."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rollback", "backup", "migracja-bazy", "czlowiek-w-petli"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

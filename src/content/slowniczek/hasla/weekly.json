@@ -1,0 +1,37 @@
+{
+  "slug": "weekly",
+  "haslo": "weekly",
+  "en": "weekly meeting",
+  "wymowa": "łikli",
+  "czescMowy": "rzecz.",
+  "krotko": "Krótkie spotkanie raz w tygodniu: co zrobione, co dalej, co blokuje.",
+  "dluzej": "Zespół i klient spotykają się o stałej porze, zwykle na kilkanaście do kilkudziesięciu minut. Omawiają postęp, plan na kolejny tydzień i rzeczy, które stoją w miejscu. Dzięki temu nikt nie dowiaduje się o problemie po miesiącu.",
+  "poCo": "Wiesz, czego oczekiwać od spotkań i co przygotować, żeby nie czekały na Ciebie ani decyzje, ani materiały.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Jak będziemy w kontakcie?",
+      "lepiej": "Proponuję weekly, 30 minut w stałym dniu. Czy po każdym dostaniemy krótką notatkę z ustaleń i listą rzeczy, które czekają na moją decyzję?",
+      "dlaczego": "Notatka zostaje po spotkaniu."
+    },
+    {
+      "slabo": "Przygotuj mnie na spotkanie.",
+      "lepiej": "Mam jutro weekly z zespołem. Na podstawie tych notatek przygotuj listę: co ukończone, co w toku, co mnie blokuje i o co mam zapytać."
+    },
+    {
+      "slabo": "Podsumuj to spotkanie.",
+      "lepiej": "Z tej transkrypcji zrób notatkę: decyzje, kto co robi i do kiedy, otwarte pytania."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["project-manager", "bloker", "backlog", "protokol-odbioru"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

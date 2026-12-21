@@ -1,0 +1,32 @@
+{
+  "slug": "load-balancer",
+  "haslo": "load balancer",
+  "wymowa": "lołd balanser",
+  "czescMowy": "rzecz.",
+  "krotko": "Rozdzielacz ruchu: przekazuje zapytania na kilka serwerów, żeby żaden się nie przeciążył.",
+  "dluzej": "Jak kasjer, który kieruje klientów do wolnych kas. Gdy jeden serwer pada, load balancer wysyła ruch na pozostałe, więc użytkownicy tego nie zauważają. Pozwala też dołożyć kolejne serwery, gdy ruch rośnie.",
+  "poCo": "Wiesz, że za stabilność przy dużym ruchu często odpowiada jeden element na wejściu, który rozdziela ruch.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona pada przy większym ruchu.",
+      "lepiej": "Czy potrzebujemy load balancera? Ile serwerów, jak sprawdza się, że działają, i co się dzieje, gdy jeden padnie?",
+      "dlaczego": "Pytania ujawniają, czy system ma zapas."
+    },
+    {
+      "slabo": "Chcemy uniknąć przerw.",
+      "lepiej": "Zaproponuj układ z load balancerem i co najmniej dwoma serwerami, żeby aktualizacja jednego nie wyłączała strony."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["reverse-proxy", "health-check", "skalowalnosc", "waskie-gardlo"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

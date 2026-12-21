@@ -1,0 +1,31 @@
+{
+  "slug": "readme",
+  "haslo": "README",
+  "wymowa": "ridmi",
+  "czescMowy": "rzecz.",
+  "krotko": "Plik na wejściu do projektu, który mówi, co to jest i jak to uruchomić.",
+  "dluzej": "To pierwszy plik, który otwiera nowa osoba. Powinien mówić, do czego służy projekt, jak go uruchomić i gdzie szukać reszty informacji. Zwykle nazywa się README.md.",
+  "poCo": "Przy zmianie wykonawcy README często decyduje, czy nowa osoba ruszy w dzień, czy w tydzień.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Opisz projekt.",
+      "lepiej": "Napisz README dla tego projektu: do czego służy, jak go uruchomić krok po kroku od zera i gdzie są ustawienia. Pisz tak, żeby zrozumiał to ktoś, kto go nie widział."
+    },
+    {
+      "slabo": "Oddajemy projekt innej firmie.",
+      "lepiej": "Przygotuj README do przekazania projektu: co jest w repozytorium, jak odpalić lokalnie, jakie usługi zewnętrzne są podłączone i gdzie są dostępy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["repozytorium", "specyfikacja", "plik-instrukcji-agenta", "adr"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

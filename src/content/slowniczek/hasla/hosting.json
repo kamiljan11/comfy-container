@@ -1,0 +1,30 @@
+{
+  "slug": "hosting",
+  "haslo": "hosting",
+  "czescMowy": "rzecz.",
+  "krotko": "Wynajęte miejsce w internecie, gdzie leży Twoja strona lub aplikacja i jest dostępna dla ludzi.",
+  "dluzej": "Strona musi stać na komputerze, który działa całą dobę i jest podłączony do sieci. Firma hostingowa go wynajmuje. Oferty różnią się ceną, szybkością i tym, ile pracy zostaje po Twojej stronie.",
+  "poCo": "Wiesz, że hosting to osobny, stały koszt, że ma właściciela konta i że to konto powinno być na Twoją firmę.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Gdzie to postawić?",
+      "lepiej": "Poleć 2-3 sposoby hostowania prostej strony firmowej z formularzem kontaktowym. Porównaj cenę miesięczną, łatwość utrzymania i co się dzieje, gdy ruch wzrośnie."
+    },
+    {
+      "slabo": "Ile kosztuje strona rocznie?",
+      "lepiej": "Na czyim koncie jest hosting, ile kosztuje miesięcznie i kto go opłaca? Chcemy mieć dostęp administratora do tego konta."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["serwer", "domena-dns-tls", "deploy", "utrzymanie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

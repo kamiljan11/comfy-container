@@ -1,0 +1,32 @@
+{
+  "slug": "user-story",
+  "haslo": "user story",
+  "wymowa": "juzer stori",
+  "czescMowy": "rzecz.",
+  "krotko": "Jedno zdanie opisujące, czego chce użytkownik i po co, zamiast technicznego opisu.",
+  "dluzej": "Wzór: „Jako [kto] chcę [co], żeby [po co]”. Na przykład: jako klient chcę zobaczyć status zamówienia, żeby nie dzwonić do sklepu. Dzięki temu cały zespół widzi cel, a nie tylko zadanie do odhaczenia.",
+  "poCo": "Piszesz wymagania tak, że programista rozumie powód. Łatwiej wtedy zaproponować coś lepszego niż to, o co prosiłeś.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób panel dla klienta.",
+      "lepiej": "Zamień ten opis w historyjki użytkownika w formie: jako [kto] chcę [co], żeby [po co]. Przy każdej dopisz kryteria akceptacji.",
+      "dlaczego": "Historyjka plus kryteria, które da się sprawdzić."
+    },
+    {
+      "slabo": "Czy to są dobre wymagania?",
+      "lepiej": "Oceń te historyjki: które są niejasne, które za duże i które nie mają celu. Zaproponuj poprawki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kryteria-akceptacji", "backlog", "analityk-biznesowy", "mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

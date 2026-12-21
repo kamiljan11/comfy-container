@@ -1,0 +1,36 @@
+{
+  "slug": "traceback",
+  "haslo": "traceback",
+  "wymowa": "trejsbek",
+  "czescMowy": "rzecz.",
+  "krotko": "Komunikat o błędzie, który pokazuje, co poszło nie tak i w którym miejscu kodu.",
+  "dluzej": "Gdy program przerywa pracę z błędem, wypisuje długi komunikat. W Pythonie ostatnia linia mówi, co to za błąd, a linie wyżej, w którym pliku i w której linii to się stało. Wygląda groźnie, ale to dokładna wskazówka. Najlepiej wkleić go AI w całości.",
+  "poCo": "Nie boisz się czerwonego tekstu. Kopiujesz go w całości i dostajesz diagnozę, zamiast zgadywać, co się zepsuło.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie działa!",
+      "lepiej": "Dostaję taki błąd. Wklejam cały komunikat poniżej. Wyjaśnij, co znaczy ostatnia linia, w którym miejscu kodu jest problem i jak to naprawić.",
+      "dlaczego": "Cały komunikat, nie tylko jego część."
+    },
+    {
+      "slabo": "Poprawiłeś, a dalej błąd.",
+      "lepiej": "Po Twojej poprawce pojawił się nowy błąd, wklejam go poniżej. Zanim coś zmienisz, napisz, czym różni się od poprzedniego."
+    },
+    {
+      "slabo": "Skąd to się wzięło?",
+      "lepiej": "Wytłumacz mi, jak czytać taki komunikat: od której linii zacząć i na co patrzeć. Użyj mojego przykładu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["logi", "funkcja", "zmienna", "linter"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

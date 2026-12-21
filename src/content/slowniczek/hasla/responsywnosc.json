@@ -1,0 +1,31 @@
+{
+  "slug": "responsywnosc",
+  "haslo": "responsywność",
+  "en": "responsive design",
+  "czescMowy": "rzecz.",
+  "krotko": "Strona, która dopasowuje układ do szerokości ekranu: telefonu, tabletu, komputera.",
+  "dluzej": "Te same treści układają się inaczej na wąskim i szerokim ekranie. Robią to reguły w CSS zwane media queries: jeśli ekran jest węższy niż tyle, ułóż jedną kolumnę. Telefon to często większość odwiedzin, więc sprawdzaj stronę najpierw na nim.",
+  "poCo": "Wiesz, że „działa na komputerze” to za mało i że testujesz stronę także na telefonie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Na telefonie strona wygląda źle.",
+      "lepiej": "Strona na ekranie 375 px szerokości ma poziome przewijanie i za małe przyciski. Zrób układ responsywny: jedna kolumna, przyciski min. 44 px."
+    },
+    {
+      "slabo": "Zrób nowoczesną stronę.",
+      "lepiej": "Zaprojektuj stronę najpierw na telefon, potem poszerz dla tabletu i komputera. Pokaż zrzuty ekranu dla trzech szerokości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["css", "flexbox-i-grid", "frontend-developer", "ui-ux-designer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

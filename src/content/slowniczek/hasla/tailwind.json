@@ -1,0 +1,32 @@
+{
+  "slug": "tailwind",
+  "haslo": "Tailwind",
+  "en": "Tailwind CSS",
+  "wymowa": "tejlłind",
+  "czescMowy": "rzecz.",
+  "krotko": "Narzędzie do stylowania stron, w którym wygląd opisujesz krótkimi klasami przy elemencie.",
+  "dluzej": "Zamiast osobnego pliku z regułami wyglądu piszesz przy elemencie nazwy w rodzaju „text-xl bg-blue-500 rounded”, czyli duży tekst, niebieskie tło, zaokrąglone rogi. Buduje się szybko i łatwo zachować spójność. Wiele narzędzi AI generuje strony właśnie w nim.",
+  "poCo": "Gdy w kodzie widzisz długie ciągi takich nazw, wiesz, że to wygląd, i możesz poprosić AI o zmianę koloru czy odstępów prostym zdaniem.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób ładniej.",
+      "lepiej": "Użyj Tailwinda: karta produktu z zaokrąglonymi rogami, delikatnym cieniem, zdjęciem u góry i przyciskiem na całą szerokość. Na telefonie jedna kolumna, na komputerze trzy."
+    },
+    {
+      "slabo": "Zmień kolor przycisku.",
+      "lepiej": "Zmień kolor wszystkich głównych przycisków na zielony z naszej palety w jednym miejscu, tak żeby nie trzeba było poprawiać każdego z osobna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["css", "responsywnosc", "flexbox-i-grid", "framework"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

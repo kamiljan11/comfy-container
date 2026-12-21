@@ -1,0 +1,33 @@
+{
+  "slug": "css",
+  "haslo": "CSS",
+  "en": "Cascading Style Sheets",
+  "wymowa": "ce es es",
+  "czescMowy": "skrót",
+  "krotko": "Język, który mówi stronie, jak ma wyglądać: kolory, odstępy, litery, układ.",
+  "dluzej": "HTML mówi, co jest na stronie, a CSS jak to wygląda. Pełna nazwa to kaskadowe arkusze stylów. „Kaskadowe”, bo gdy kilka reguł dotyczy tego samego elementu, wygrywa ta bardziej szczegółowa albo późniejsza. Dlatego jedna zmiana czasem wpływa na pół strony.",
+  "poCo": "Rozumiesz, dlaczego drobna poprawka wyglądu bywa kłopotliwa, i wiesz, jak o nią poprosić.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmień kolor przycisku.",
+      "lepiej": "Zmień kolor tylko przycisku „Wyślij” na stronie kontaktowej. Nie zmieniaj innych przycisków i pokaż, w którym pliku to zmieniłeś.",
+      "dlaczego": "Wskazujesz zakres zmiany."
+    },
+    {
+      "slabo": "Coś się rozjechało na telefonie.",
+      "lepiej": "Sprawdź, które reguły CSS wpływają na ten element na małym ekranie, i popraw je tak, żeby nie psuć widoku na komputerze."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["html-semantyczny", "tailwind", "flexbox-i-grid", "responsywnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

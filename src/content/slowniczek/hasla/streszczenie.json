@@ -1,0 +1,36 @@
+{
+  "slug": "streszczenie",
+  "haslo": "streszczenie",
+  "en": "summary",
+  "czescMowy": "rzecz.",
+  "krotko": "Krótka wersja dłuższego tekstu, z najważniejszymi punktami.",
+  "dluzej": "AI dobrze streszcza pisma, artykuły, maile i dokumenty. Im dokładniej napiszesz, jakiego streszczenia chcesz, tym lepsze będzie. Streszczenie może pominąć ważny szczegół albo coś przekręcić, więc przy liczbach i terminach zajrzyj do oryginału.",
+  "poCo": "Oszczędzasz czas na czytaniu, ale wiesz, że ważne rzeczy trzeba sprawdzić w źródle.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Streść to.",
+      "lepiej": "Streść ten list w trzech zdaniach i napisz osobno, co mam zrobić i do kiedy."
+    },
+    {
+      "slabo": "Podsumuj mail.",
+      "lepiej": "Streść ten wątek maili w 5 punktach: co ustalono, co jest otwarte, kto ma coś zrobić i do kiedy. Podaj dokładne daty z tekstu."
+    },
+    {
+      "slabo": "Przeczytaj za mnie umowę.",
+      "lepiej": "Streść umowę w prostym języku i wypisz osobno kary, terminy wypowiedzenia i opłaty. Wskaż zapisy, które warto pokazać prawnikowi.",
+      "dlaczego": "Przy umowach streszczenie nie zastąpi czytania i prawnika."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["plik-w-czacie", "halucynacja", "zrodla-w-odpowiedzi-ai", "sprawdzanie-odpowiedzi"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

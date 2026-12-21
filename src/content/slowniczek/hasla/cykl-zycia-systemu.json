@@ -1,0 +1,31 @@
+{
+  "slug": "cykl-zycia-systemu",
+  "haslo": "cykl życia systemu",
+  "en": "system life cycle",
+  "czescMowy": "rzecz.",
+  "krotko": "Etapy życia systemu: pomysł, budowa, działanie, rozwój i wyłączenie.",
+  "dluzej": "System nie kończy się na wdrożeniu. Najpierw jest analiza i projekt, potem budowa i testy, wdrożenie, a po nim utrzymanie i zmiany. Na końcu system bywa wyłączony, a dane przenosi się gdzie indziej. Etap działania trwa zwykle najdłużej.",
+  "poCo": "Planujesz budżet nie tylko na budowę, ale też na utrzymanie, rozwój i przyszłe wyłączenie.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile kosztuje taka aplikacja?",
+      "lepiej": "Podajcie koszt budowy i osobno roczny koszt utrzymania: hosting, aktualizacje, poprawki. Co się dzieje z danymi, gdy kiedyś z systemu zrezygnujemy?"
+    },
+    {
+      "slabo": "Kiedy to będzie skończone?",
+      "lepiej": "Opiszcie etapy od analizy do utrzymania i kto jest odpowiedzialny na każdym z nich."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["utrzymanie", "go-live", "discovery", "sla"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

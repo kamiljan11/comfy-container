@@ -1,0 +1,31 @@
+{
+  "slug": "architektura-systemu",
+  "haslo": "architektura systemu",
+  "en": "system architecture",
+  "czescMowy": "rzecz.",
+  "krotko": "Plan, z jakich części składa się system i jak się one ze sobą łączą.",
+  "dluzej": "Jak rzut budynku: pokazuje, co jest gdzie, a nie jaki kolor mają ściany. Wskazuje bazę, serwery, zewnętrzne usługi i drogę danych. Zła architektura nie psuje się od razu, ale każda późniejsza zmiana kosztuje więcej.",
+  "poCo": "Prosisz o diagram architektury i rozmawiasz z wykonawcą o konkretach, a nie ogólnikach.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jak to będzie zbudowane?",
+      "lepiej": "Proszę o prosty diagram architektury: z jakich części składa się system, co łączy się z czym i gdzie leżą dane."
+    },
+    {
+      "slabo": "Dlaczego tak, a nie inaczej?",
+      "lepiej": "Zapiszcie decyzje architektoniczne i ich uzasadnienie. Jakie alternatywy odrzuciliście i co się stanie, jak ruch wzrośnie dziesięciokrotnie?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["architekt", "adr", "monolit", "frontend-i-backend"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

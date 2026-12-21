@@ -1,0 +1,36 @@
+{
+  "slug": "fullstack-developer",
+  "haslo": "fullstack developer",
+  "czescMowy": "rzecz.",
+  "krotko": "Programista, który potrafi zrobić zarówno to, co widać na ekranie, jak i to, co działa na serwerze.",
+  "dluzej": "Frontend to wygląd i klikanie, backend to dane i logika. Fullstack ogarnia oba. Dla małego projektu to wygoda, bo jedna osoba rozumie całość. Przy dużych systemach zwykle i tak potrzeba specjalistów.",
+  "poCo": "Przy małym zleceniu jeden fullstack często wystarczy. Przy większym pytasz, kto odpowiada za bezpieczeństwo, bazę i testy.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Szukam kogoś do zrobienia strony ze sklepem.",
+      "lepiej": "Napisz ogłoszenie dla fullstack developera do małego sklepu: co ma umieć na froncie i backendzie, jak sprawdzić jego prace i czego nie wymagać.",
+      "dlaczego": "Jasne wymagania na obie strony."
+    },
+    {
+      "slabo": "Czy to zrobi jedna osoba?",
+      "lepiej": "Oceń, czy ten projekt: sklep z płatnościami i panelem zamówień, da się powierzyć jednemu fullstackowi, czy lepiej dołożyć kogoś od bezpieczeństwa lub testów."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "frontend-developer",
+    "backend-developer",
+    "frontend-i-backend",
+    "mobile-developer"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

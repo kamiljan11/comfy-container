@@ -1,0 +1,32 @@
+{
+  "slug": "go-live",
+  "haslo": "go-live",
+  "wymowa": "goł lajw",
+  "czescMowy": "rzecz.",
+  "krotko": "Dzień, w którym gotowy program trafia do prawdziwych użytkowników.",
+  "dluzej": "Przed go-live system działa u twórców i testerów. W dniu uruchomienia przenosi się go na serwer produkcyjny, przełącza adres i zaczyna używać naprawdę. Dobrze mieć plan, kto pilnuje i jak cofnąć zmianę, jeśli coś pójdzie nie tak.",
+  "poCo": "Ustalasz z wykonawcą datę, listę sprawdzeń przed startem i plan awaryjny. Unikasz uruchomienia w piątek wieczorem bez nikogo na dyżurze.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kiedy możemy wystartować?",
+      "lepiej": "Przygotuj listę kontrolną na go-live: kopia danych, test płatności, plan cofnięcia zmian, kto pilnuje pierwszego dnia i jak zgłaszać błędy.",
+      "dlaczego": "Konkretna lista zamiast „jakoś pójdzie”."
+    },
+    {
+      "slabo": "Czy da się to uruchomić w piątek?",
+      "lepiej": "Porównaj uruchomienie w piątek po południu z uruchomieniem we wtorek rano: co może pójść źle i kto będzie na miejscu, żeby to naprawić. Na końcu napisz, co polecasz i dlaczego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["produkcja", "rollback", "protokol-odbioru", "deploy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

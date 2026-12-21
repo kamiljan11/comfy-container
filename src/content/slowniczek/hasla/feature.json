@@ -1,0 +1,36 @@
+{
+  "slug": "feature",
+  "haslo": "feature",
+  "wymowa": "ficzer",
+  "czescMowy": "rzecz.",
+  "krotko": "Pojedyncza funkcja produktu, którą użytkownik widzi albo z której korzysta.",
+  "dluzej": "Na przykład logowanie, koszyk, wyszukiwarka albo eksport do PDF. W rozmowach o projektach mówi się: dodajemy nowy feature, ten feature wchodzi do pierwszej wersji, ten idzie na później. Mała funkcja to czasem godziny pracy, duża to tygodnie.",
+  "poCo": "Dzielisz swój pomysł na osobne funkcje, a każdą możesz wycenić, odłożyć albo wyciąć, bez ruszania reszty.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację do zamówień.",
+      "lepiej": "Rozbij ten pomysł na listę feature'ów, po jednym zdaniu każdy. Oznacz, które są niezbędne w pierwszej wersji, a które mogą poczekać.",
+      "dlaczego": "Z jednego dużego pomysłu robisz listę do wyceny."
+    },
+    {
+      "slabo": "(do software house) Ile kosztuje?",
+      "lepiej": "Czy możemy wycenić każdy feature osobno? Chcę zobaczyć, ile kosztuje każdy z nich i co mogę odłożyć."
+    },
+    {
+      "slabo": "Dodaj jeszcze to.",
+      "lepiej": "Zanim dodasz ten nowy feature, napisz, które istniejące miejsca w kodzie dotknie i co może się przez to zepsuć."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["funkcja", "feature-flag", "mvp", "user-story"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

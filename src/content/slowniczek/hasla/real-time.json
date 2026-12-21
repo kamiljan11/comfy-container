@@ -1,0 +1,31 @@
+{
+  "slug": "real-time",
+  "haslo": "real-time",
+  "wymowa": "ril tajm",
+  "czescMowy": "rzecz.",
+  "krotko": "Dane pokazują się u użytkownika od razu po zmianie, bez odświeżania strony.",
+  "dluzej": "Czat, tablica wyników i mapa z autem kuriera działają w czasie rzeczywistym: zmiana pojawia się po ułamku sekundy. Zwykle wymaga to stałego połączenia przeglądarki z serwerem zamiast pytania co chwilę „czy coś nowego”. Jest droższe i trudniejsze niż zwykła strona.",
+  "poCo": "Przed prośbą o „wszystko na żywo” pytasz: czy opóźnienie 30 sekund by przeszkadzało? Często nie, a kosztuje dużo mniej.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Chcę, żeby wszystko było na żywo.",
+      "lepiej": "Które z tych widoków muszą być w czasie rzeczywistym, a które wystarczy odświeżać co 30 sekund: czat z klientem, lista zamówień, raport sprzedaży? Uzasadnij koszt i złożoność każdego."
+    },
+    {
+      "slabo": "Powiadomienia mają się pojawiać od razu.",
+      "lepiej": "Zaproponuj, jak pokazywać nowe zamówienie w panelu bez odświeżania strony, i porównaj odpytywanie co kilka sekund z trwałym połączeniem pod kątem złożoności i kosztu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["polling", "webhook", "mqtt", "skalowalnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

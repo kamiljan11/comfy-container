@@ -1,0 +1,31 @@
+{
+  "slug": "kompakcja-kontekstu",
+  "haslo": "kompakcja kontekstu",
+  "en": "context compaction",
+  "czescMowy": "rzecz.",
+  "krotko": "Streszczenie długiej rozmowy, żeby AI mogło pracować dalej bez zapełnienia pamięci roboczej.",
+  "dluzej": "AI ma ograniczone okno, w którym mieści rozmowę. Gdy się zapełnia, narzędzie zastępuje starsze części krótkim streszczeniem. Zyskujesz miejsce, ale szczegóły mogą zniknąć, więc ważne rzeczy warto mieć zapisane w pliku.",
+  "poCo": "Rozumiesz, czemu po długiej sesji AI „zapomina” ustalenia, i wiesz, że ustalenia trzyma się w pliku, a nie w rozmowie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Pamiętasz, co ustaliliśmy?",
+      "lepiej": "Zanim rozmowa się skompaktuje, zapisz do pliku USTALENIA.md: decyzje, numery zadań, polecenia, które mają obowiązywać, i następny krok."
+    },
+    {
+      "slabo": "Kontynuuj.",
+      "lepiej": "Zrób streszczenie tej sesji do wklejenia w nową rozmowę: co zrobione, co zostało, jakie są ograniczenia i decyzje, które pliki ruszaliśmy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kontekst", "pamiec-czatu", "streszczenie", "plik-instrukcji-agenta"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

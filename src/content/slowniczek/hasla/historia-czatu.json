@@ -1,0 +1,36 @@
+{
+  "slug": "historia-czatu",
+  "haslo": "historia czatu",
+  "en": "chat history",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis Twoich dotychczasowych rozmów z AI, do którego możesz wrócić.",
+  "dluzej": "Większość czatów zapisuje rozmowy na liście, więc możesz do nich wrócić i kontynuować. Historia bywa też wykorzystywana do tzw. pamięci i, zależnie od ustawień, do ulepszania modelu. Możesz ją zwykle usunąć lub wyłączyć w ustawieniach.",
+  "poCo": "Wiesz, że rozmowy zostają. Nie wklejaj tam rzeczy, których nie chcesz zostawiać, i sprawdź ustawienia prywatności.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Gdzie jest to, o czym rozmawialiśmy tydzień temu?",
+      "lepiej": "Wracam do rozmowy z zeszłego tygodnia o planie remontu. Podsumuj, co ustaliliśmy, na podstawie historii tej rozmowy."
+    },
+    {
+      "slabo": "Czy ktoś widzi moje rozmowy?",
+      "lepiej": "Wyjaśnij, gdzie zapisuje się historia rozmów w tym czacie, czy jest używana do uczenia modelu i jak ją usunąć."
+    },
+    {
+      "slabo": "Zacznij od nowa, zapomnij o tamtym.",
+      "lepiej": "(otwierasz nowy czat) Pomóż mi zaplanować oszczędzanie na wakacje: budżet 3000 zł, wyjazd za 8 miesięcy. Rozpisz, ile odkładać co miesiąc.",
+      "dlaczego": "Nowy czat zaczyna od czystej kartki, stara rozmowa nie miesza się do nowego tematu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["pamiec-czatu", "prywatnosc-w-czacie", "kontekst", "kompakcja-kontekstu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "warstwa-antykorupcyjna",
+  "haslo": "warstwa antykorupcyjna",
+  "en": "anti-corruption layer",
+  "czescMowy": "rzecz.",
+  "krotko": "Tłumacz między Twoim systemem a obcym, żeby cudzy bałagan nie wchodził do środka.",
+  "dluzej": "Gdy łączysz się ze starym albo dziwnie zaprojektowanym systemem, jego nazwy i struktury mogą zacząć rządzić Twoim kodem. Warstwa antykorupcyjna zamienia jego dane na Twój własny, czysty model i tylko ona zna cudze dziwactwa. Gdy cudzy system się zmieni, poprawiasz jedno miejsce.",
+  "poCo": "Wiesz, jak chronić nowy system przed długiem technologicznym starego, z którym musi współpracować.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Połącz się z naszym starym systemem.",
+      "lepiej": "Połącz się ze starym systemem przez warstwę antykorupcyjną: reszta aplikacji ma używać naszych nazw i struktur, a cudzy format zna tylko ta warstwa.",
+      "dlaczego": "Cudzy format zostaje w jednym miejscu."
+    },
+    {
+      "slabo": "Stary system zmienił format.",
+      "lepiej": "Pokaż, w ilu miejscach kodu trzeba poprawić zmianę formatu. Jeśli w więcej niż jednym, zaproponuj warstwę tłumaczącą."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kanoniczny-model-danych", "dlug-technologiczny", "spojnosc-i-sprzezenie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

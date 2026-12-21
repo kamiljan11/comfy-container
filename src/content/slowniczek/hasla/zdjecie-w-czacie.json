@@ -1,0 +1,37 @@
+{
+  "slug": "zdjecie-w-czacie",
+  "haslo": "zdjęcie w czacie",
+  "en": "image in chat",
+  "czescMowy": "rzecz.",
+  "krotko": "Zdjęcie, które wrzucasz do czatu, żeby AI je opisało albo odczytało.",
+  "dluzej": "Wiele czatów przyjmuje zdjęcia. AI widzi wtedy obraz, opisze go, odczyta tekst, na przykład z paragonu, i odpowie na pytania. Może się mylić, zwłaszcza przy niewyraźnym zdjęciu, małych literach i liczbach.",
+  "poCo": "Fotografujesz rachunek, roślinę czy błąd na ekranie i dostajesz pomoc od razu. Ważne liczby sprawdzasz na oryginale, a zdjęć z cudzymi danymi nie wrzucasz bez potrzeby.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co to jest?",
+      "lepiej": "Co to za roślina i jak o nią dbać? Jeśli nie jesteś pewien gatunku, napisz, co jeszcze mógłbym sfotografować, żeby go ustalić.",
+      "dlaczego": "AI może powiedzieć, że nie jest pewne."
+    },
+    {
+      "slabo": "Odczytaj to.",
+      "lepiej": "Odczytaj z tego paragonu datę, sumę i nazwę sklepu. Jeśli coś jest nieczytelne, napisz „nieczytelne”, a nie zgaduj.",
+      "dlaczego": "To ogranicza zmyślanie."
+    },
+    {
+      "slabo": "(wrzucasz zrzut ekranu z błędem bez słowa)",
+      "lepiej": "To zrzut ekranu z błędem. Wyjaśnij prostym językiem, co znaczy, i podaj 3 kroki, które mogę zrobić sam."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["multimodalnosc", "plik-w-czacie", "prywatnosc-w-czacie", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "tablica",
+  "haslo": "tablica i indeks",
+  "en": "array and index",
+  "czescMowy": "rzecz.",
+  "krotko": "Lista rzeczy w programie, z których każda ma numer, zwykle liczony od zera.",
+  "dluzej": "Jak lista zakupów, na której pierwsza pozycja ma numer 0, a nie 1. Numer to indeks. Stąd bierze się klasyczny błąd o jeden: program sięga o jeden element za daleko albo za blisko. Trzeci element listy ma indeks 2.",
+  "poCo": "Gdy AI pisze program z listami, wiesz, skąd bierze się błąd „pierwszy element pominięty” albo „ostatni zniknął”.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Brakuje ostatniej pozycji na liście.",
+      "lepiej": "Na liście zamówień nie widać ostatniej pozycji. Sprawdź, czy pętla nie ma błędu o jeden w indeksie, i napisz test dla listy z jednym elementem i pustej."
+    },
+    {
+      "slabo": "Wyświetl pierwszy produkt.",
+      "lepiej": "Pobierz pierwszy element listy produktów (indeks 0). Co się stanie, jeśli lista jest pusta? Obsłuż ten przypadek."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["off-by-one", "zmienna", "petla", "json"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

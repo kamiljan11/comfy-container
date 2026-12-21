@@ -1,0 +1,34 @@
+{
+  "slug": "hotfix",
+  "haslo": "hotfix",
+  "czescMowy": "rzecz.",
+  "krotko": "Szybka, mała poprawka błędu na produkcji, wdrażana poza zwykłym planem.",
+  "dluzej": "Gdy na działającej stronie wystąpi poważny błąd, nie czeka się na następne wydanie. Robi się hotfix: minimalną zmianę, która naprawia jeden problem. Mimo pośpiechu powinna przejść podstawowe sprawdzenie, bo w pośpiechu łatwo o drugi błąd.",
+  "poCo": "Wiesz, że hotfix jest wyjątkiem. Pytasz, co dokładnie zmienia i czy po nim zrobiono pełniejszą naprawę.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw to szybko, klienci narzekają.",
+      "lepiej": "Zrób hotfix: tylko poprawka tego jednego błędu, bez dodatkowych zmian. Opisz, co zmieniłeś i jak sprawdziłeś, że działa."
+    },
+    {
+      "slabo": "Czy to była pełna naprawa?",
+      "lepiej": "Po wdrożeniu hotfixa zaplanuj właściwą naprawę przyczyny i dodaj test, który wykryje ten błąd w przyszłości."
+    },
+    {
+      "slabo": "Płatności nie przechodzą.",
+      "lepiej": "Przed hotfixem opisz, co się psuje, ilu klientów dotyczy i jak można cofnąć poprawkę, jeśli nie pomoże."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rollback", "release", "regresja", "produkcja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

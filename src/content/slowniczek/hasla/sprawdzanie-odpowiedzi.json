@@ -1,0 +1,45 @@
+{
+  "slug": "sprawdzanie-odpowiedzi",
+  "haslo": "sprawdzanie odpowiedzi AI",
+  "czescMowy": "rzecz.",
+  "krotko": "Nawyk potwierdzania ważnych odpowiedzi AI w niezależnym źródle, zanim oprzesz na nich decyzję.",
+  "dluzej": "AI brzmi pewnie nawet wtedy, gdy się myli. Sprawdzasz więc to, co ma skutki: liczby, daty, nazwy, przepisy, zdrowie. Prosisz o źródło i je otwierasz, zadajesz to samo pytanie drugi raz albo porównujesz z oficjalną stroną. Jeśli odpowiedzi się różnią, trzeba zajrzeć głębiej.",
+  "poCo": "Wiesz, które odpowiedzi możesz przyjąć od ręki, jak pomysł na prezent, a które sprawdzić, jak kwotę podatku, i masz na to prosty sposób.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to prawda?",
+      "lepiej": "Podaj, skąd to wiesz: link do strony albo nazwę dokumentu. Zaznacz, co jest pewne, a co jest Twoim przypuszczeniem, i napisz, co jeszcze powinienem sprawdzić samodzielnie."
+    },
+    {
+      "slabo": "Jesteś pewien?",
+      "lepiej": "Wypisz wszystkie liczby i daty z Twojej odpowiedzi w tabeli i do każdej dopisz źródło. Tam, gdzie źródła nie masz, napisz „brak źródła”.",
+      "dlaczego": "Tabela ze źródłami pokazuje, co da się sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W kodzie sprawdzianem są uruchomienie programu i testy, nie sama pewność tonu odpowiedzi."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Ewaluacje i osobny weryfikator, który szuka błędów, a nie potwierdzeń."
+    }
+  ],
+  "powiazane": [
+    "halucynacja",
+    "zrodla-w-odpowiedzi-ai",
+    "wyszukiwanie-w-sieci",
+    "czlowiek-w-petli"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

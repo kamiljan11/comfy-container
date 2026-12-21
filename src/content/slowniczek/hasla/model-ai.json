@@ -1,0 +1,42 @@
+{
+  "slug": "model-ai",
+  "haslo": "model AI",
+  "en": "AI model, LLM",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który nauczył się z ogromu tekstów i na tej podstawie układa odpowiedzi.",
+  "dluzej": "Model to „mózg” czatu. Dostał do przeczytania ogromną liczbę tekstów i nauczył się, jakie słowa zwykle idą po sobie. Dlatego pisze gładko, ale nie sprawdza sam, czy to prawda. Czat to okienko do rozmowy, a model to to, co w środku odpowiada.",
+  "poCo": "Gdy ktoś mówi „ten model jest lepszy”, wiesz, że chodzi o silnik pod czatem. Różne modele są różnie dobre, szybkie i drogie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Który czat jest najlepszy?",
+      "lepiej": "Mam do napisania maila reklamacyjnego i do policzenia kosztów wyjazdu. Jakiego typu model AI nadaje się do każdego z tych zadań i czym się różnią?",
+      "dlaczego": "Wiesz, że chodzi o różne modele, a nie o jeden czat do wszystkiego."
+    },
+    {
+      "slabo": "Jak działasz?",
+      "lepiej": "Wytłumacz prostymi słowami, czym jest model AI, z którym teraz rozmawiam, i co może zrobić źle. Maksymalnie 5 zdań."
+    },
+    {
+      "slabo": "Sprawdź to.",
+      "lepiej": "Odpowiedz, a potem napisz, które z Twoich zdań mogłeś zmyślić i co powinienem sprawdzić gdzie indziej.",
+      "dlaczego": "Model nie wie, co jest pewne, więc prosisz go o oddzielenie jednego od drugiego."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Modele różnią się wielkością, ceną i szybkością. Do prostych rzeczy wystarczy mniejszy, do trudnych lepiej większy."
+    }
+  ],
+  "powiazane": ["halucynacja", "data-odciecia-wiedzy", "dane-treningowe", "dobor-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

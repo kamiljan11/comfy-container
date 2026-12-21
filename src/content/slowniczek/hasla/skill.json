@@ -1,0 +1,30 @@
+{
+  "slug": "skill",
+  "haslo": "skill",
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowa instrukcja, którą agent AI wczytuje, gdy zadanie jej dotyczy.",
+  "dluzej": "To plik z opisem, jak wykonać dany rodzaj pracy, na przykład jak pisać oferty w Twoim stylu. Agent nie trzyma wszystkiego w głowie, tylko wczytuje skill wtedy, kiedy jest potrzebny. Możesz napisać własny.",
+  "poCo": "Raz opisujesz, jak ma wyglądać dana robota, a nie tłumaczysz tego w każdej rozmowie od nowa.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz ofertę dla klienta.",
+      "lepiej": "Użyj skilla do ofert: ton rzeczowy, cena na końcu, maksymalnie strona. Jeśli czegoś brakuje do oferty, zapytaj, zanim zaczniesz."
+    },
+    {
+      "slabo": "Znowu muszę Ci tłumaczyć, jak robię raporty.",
+      "lepiej": "Zapiszmy to, jak robię raporty tygodniowe, jako skill: kroki, format, czego nie robić. Zadaj mi pytania i napisz plik."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "plik-instrukcji-agenta", "prompt-systemowy", "subagent"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

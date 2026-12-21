@@ -1,0 +1,31 @@
+{
+  "slug": "framework",
+  "haslo": "framework",
+  "wymowa": "frejmłork",
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowy szkielet aplikacji, w którym programista uzupełnia tylko to, co Twoje.",
+  "dluzej": "Logowanie, adresy stron czy połączenie z bazą powtarzają się w każdej aplikacji. Framework daje to gotowe i narzuca sposób układania kodu. Przykłady to Next.js i ASP.NET Core. Biblioteka to pojedyncze narzędzie, które Ty wywołujesz, a framework wyznacza ramy całej pracy.",
+  "poCo": "Wybór frameworku wpływa na to, kogo łatwo zatrudnić i jak trudno później zmienić technologię.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "W czym to napiszecie?",
+      "lepiej": "Jaki framework proponujecie i dlaczego? Jak łatwo znaleźć innych programistów, którzy go znają, gdyby trzeba było zmienić wykonawcę?"
+    },
+    {
+      "slabo": "Zrób stronę w czymś nowoczesnym.",
+      "lepiej": "Zbuduj to w Next.js. Uzasadnij w dwóch zdaniach, dlaczego ten framework pasuje do tej strony, i wskaż jego ograniczenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["biblioteka", "next-js", "asp-net-core", "vendor-lock-in"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

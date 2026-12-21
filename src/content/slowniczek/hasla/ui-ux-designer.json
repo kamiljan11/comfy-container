@@ -1,0 +1,32 @@
+{
+  "slug": "ui-ux-designer",
+  "haslo": "UI/UX designer",
+  "wymowa": "ju aj ju eks",
+  "czescMowy": "rzecz.",
+  "krotko": "Projektant, który planuje, jak aplikacja wygląda i jak się z niej korzysta.",
+  "dluzej": "UX to wygoda: czy użytkownik wie, gdzie kliknąć i szybko dojdzie do celu. UI to wygląd: kolory, przyciski, litery. Jedna osoba często robi oba, zanim programista zacznie pisać kod.",
+  "poCo": "Wiesz, że dobry projekt kosztuje mniej niż przerabianie gotowej aplikacji, bo ekran poprawia się szybciej niż kod.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zróbcie ładną aplikację.",
+      "lepiej": "Potrzebuję makiet 5 głównych ekranów aplikacji, zaczynając od najczęstszej ścieżki użytkownika. Chcę je zobaczyć przed rozpoczęciem programowania.",
+      "dlaczego": "Makieta jest tańsza do zmiany niż gotowy kod."
+    },
+    {
+      "slabo": "Użytkownicy nie wiedzą, gdzie kliknąć.",
+      "lepiej": "Przejrzyj ten ekran jako UX designer: gdzie użytkownik może się zgubić i co poprawić?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prototyp", "frontend-developer", "responsywnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

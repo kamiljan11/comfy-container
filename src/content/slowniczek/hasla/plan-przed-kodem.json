@@ -1,0 +1,35 @@
+{
+  "slug": "plan-przed-kodem",
+  "haslo": "plan przed kodem",
+  "czescMowy": "rzecz.",
+  "krotko": "Najpierw AI pokazuje plan, Ty go zatwierdzasz, dopiero potem powstaje kod.",
+  "dluzej": "Zamiast od razu pisać, AI rozpisuje, co zbuduje, w jakiej kolejności i co może pójść źle. Ty poprawiasz plan, a to tańsze niż poprawianie gotowego kodu. Przy czymś większym niż drobna poprawka to dobry nawyk.",
+  "poCo": "Łapiesz nieporozumienie w minutę, a nie po godzinie pracy AI w złą stronę.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zbuduj sklep internetowy.",
+      "lepiej": "Zanim napiszesz kod, daj plan: z jakich części złoży się sklep, w jakiej kolejności je zrobisz i co jest ryzykowne. Zapytaj mnie o to, czego nie wiesz. Zaczniesz dopiero po mojej zgodzie."
+    },
+    {
+      "slabo": "Dodaj logowanie.",
+      "lepiej": "Przedstaw plan dodania logowania w kilku krokach i napisz, które pliki ruszysz. Nic nie zmieniaj, dopóki nie napiszę „jedziemy”."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Plan dzieli się na kroki, które da się cofnąć osobno, a przed krokiem nieodwracalnym stoi bramka zgody."
+    }
+  ],
+  "powiazane": ["specyfikacja", "prototyp", "drzwi-jednokierunkowe", "petla-zrob-sprawdz-popraw"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

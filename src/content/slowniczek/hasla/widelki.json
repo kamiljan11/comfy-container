@@ -1,0 +1,35 @@
+{
+  "slug": "widelki",
+  "haslo": "widełki",
+  "en": "estimate range",
+  "czescMowy": "rzecz.",
+  "krotko": "Wycena podana jako przedział od do, a nie jedna kwota.",
+  "dluzej": "Na początku projektu wiele rzeczy jest jeszcze niejasnych, więc uczciwa wycena to przedział, na przykład od 40 do 60 tysięcy. Im więcej szczegółów dostarczysz, tym węższy przedział. Widełki to nie to samo co stała cena.",
+  "poCo": "Wiesz, że widełki to szacunek, a nie obietnica. Pytasz, co by je zawęziło i co może wyjść poza górną granicę.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to będzie kosztować?",
+      "lepiej": "Poproszę o wycenę w widełkach. Co zakładacie przy dolnej granicy, a co przy górnej, i jakie informacje od nas zawęziłyby przedział?"
+    },
+    {
+      "slabo": "Wycena jest za duża.",
+      "lepiej": "Wskaż 3 funkcje, które najbardziej podnoszą górną granicę widełek. Co by się zmieniło, gdyby je odłożyć na drugi etap?"
+    },
+    {
+      "slabo": "Czy górna granica to maksimum?",
+      "lepiej": "Napisz wprost, czy górna granica widełek jest gwarantowana, czy to szacunek, i co by ją przekroczyło."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["estymacja", "fixed-price", "time-and-material", "zakres"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "feature-flag",
+  "haslo": "feature flag",
+  "wymowa": "ficzer flag",
+  "czescMowy": "rzecz.",
+  "krotko": "Przełącznik, który włącza lub wyłącza funkcję w działającym programie bez nowego wdrożenia.",
+  "dluzej": "Nową funkcję można wdrożyć wyłączoną, a włączyć później, dla wybranych osób albo dla wszystkich. Gdy coś pójdzie źle, wyłączasz ją jednym kliknięciem. Oddziela wdrożenie kodu od decyzji, kiedy użytkownicy to zobaczą.",
+  "poCo": "Wiesz, że ryzykowną zmianę da się wprowadzać stopniowo i szybko cofnąć.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dodaj nowy kreator zamówień.",
+      "lepiej": "Dodaj nowy kreator zamówień za feature flagą: domyślnie wyłączony, włączany w ustawieniach dla wybranych kont testowych. Stary kreator ma dalej działać."
+    },
+    {
+      "slabo": "Wycofaj to, jeśli będą problemy.",
+      "lepiej": "Opisz, jak wyłączyć nową funkcję w ciągu minuty, jeśli klienci zaczną zgłaszać błędy, i kto ma do tego uprawnienia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rollback", "deploy", "strategie-wdrozen", "produkcja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}
