@@ -54,6 +54,8 @@ export const Route = createFileRoute("/slowniczek/")({
         description: meta.description,
         url: `${SITE_URL}/slowniczek`,
         locale: "pl_PL",
+        image: `${SITE_URL}/og/slowniczek/index.jpg`,
+        imageAlt: `${TITLE}: trudne słowa z AI i IT po ludzku`,
       }),
       ...pwaHead.meta,
     ],

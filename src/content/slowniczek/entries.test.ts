@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseEntries } from "../../lib/slowniczek/entry";
 import { ENTRIES, PARSE_PROBLEMS } from "./index";
@@ -6,6 +7,13 @@ describe("slowniczek entries (hasla/*.json)", () => {
   it("every file passes the schema, matches its file name and links only to existing words", () => {
     expect(PARSE_PROBLEMS).toEqual([]);
     expect(ENTRIES.length).toBeGreaterThanOrEqual(16);
+  });
+
+  it("every entry and the index have a share card (run scripts/slowniczek-og.mjs after adding one)", () => {
+    const card = (name: string) =>
+      new URL(`../../../public/og/slowniczek/${name}.jpg`, import.meta.url);
+    const missing = ["index", ...ENTRIES.map((e) => e.slug)].filter((n) => !existsSync(card(n)));
+    expect(missing).toEqual([]);
   });
 
   it("each level of the series is present", () => {
