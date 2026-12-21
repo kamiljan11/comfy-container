@@ -155,8 +155,10 @@ export function contactFor(p: Payload, day: string, segmentId?: string) {
       slownik_zgoda_wersja: p.v,
     },
     unsubscribed: false,
-    // the click is a fresh, explicit opt-in to this list
-    resubscribe: true,
+    // A new contact starts subscribed. An existing one keeps its flag: the confirmation link works for
+    // 7 days and more than once, so an old click must not undo an unsubscribe (Resend has one flag per
+    // contact, shared with the /kurs list). Re-joining after an unsubscribe = Kamil by hand.
+    resubscribe: false,
     segmentId,
     tag: "slowniczek",
   };

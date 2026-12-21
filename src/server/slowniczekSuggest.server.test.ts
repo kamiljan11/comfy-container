@@ -161,8 +161,9 @@ describe("runConfirm", () => {
     const t = await signPayload("slowniczek-confirm", payload, d.secret);
     expect(await runConfirm(t, d)).toEqual({ ok: false, error: "save-failed" });
   });
-  it("contactFor resubscribes (fresh explicit opt-in)", () => {
-    expect(contactFor(payload, "2026-12-21").resubscribe).toBe(true);
+  it("contactFor never undoes an unsubscribe (old links can be clicked again)", () => {
+    expect(contactFor(payload, "2026-12-21").resubscribe).toBe(false);
+    expect(contactFor(payload, "2026-12-21").unsubscribed).toBe(false);
   });
 });
 
@@ -217,6 +218,11 @@ describe("suggestWord / confirmSuggestion (env, request, limits)", () => {
     const thanks = JSON.parse(fetchMock.mock.calls[1][1].body);
     expect(thanks.to).toEqual(["anna@example.pl"]);
     expect(thanks.text).toContain("https://kamiljan.com/slowniczek/potwierdz?t=");
+  });
+
+  it("reports send-failed when Resend cannot be reached (network error or timeout)", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("timeout")));
+    expect(await suggestWord({ word: "RAG" })).toEqual({ ok: false, error: "send-failed" });
   });
 
   it("rate-limits the sixth suggestion from one client within 10 minutes", async () => {

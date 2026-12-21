@@ -23,6 +23,7 @@ export const hero = {
 
 export const ui = {
   dayLabel: "Słowo dnia",
+  englishShort: "ang.",
   randomLabel: "Wylosowane słowo",
   volume: "Tom I",
   levelShort: (n: number) => `Lv${n}`,

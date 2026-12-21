@@ -10,7 +10,12 @@ export function EntryMeta({ e }: { e: Entry }) {
     <p className="slw-meta">
       {e.wymowa && <span className="slw-say">/{e.wymowa}/ </span>}
       <i>{e.czescMowy}</i>
-      {e.en && e.en.toLowerCase() !== e.haslo.toLowerCase() && <> · ang. {e.en}</>}
+      {e.en && e.en.toLowerCase() !== e.haslo.toLowerCase() && (
+        <>
+          {" "}
+          · {ui.englishShort} {e.en}
+        </>
+      )}
       {" · "}
       {CATEGORIES[e.kategoria].label} · {LEVEL_NAMES[e.poziom]}
     </p>

@@ -34,8 +34,9 @@ export function SuggestForm({
 
   // after a field error, move focus to that field so keyboard and screen-reader users land on it
   useEffect(() => {
-    const id = error ? FIELD_OF[error] : undefined;
-    if (id) document.getElementById(id)?.focus();
+    if (!error) return;
+    // a field error -> that field; any other error (offline, server) -> the message under the button
+    document.getElementById(FIELD_OF[error] ?? "slw-form-error")?.focus();
   }, [error]);
 
   async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
@@ -188,7 +189,7 @@ export function SuggestForm({
         {form.note} <Link to="/polityka-prywatnosci">{form.privacy}</Link>
       </p>
       {status === "error" && error && !fieldId && (
-        <p id="slw-form-error" className="slw-error" role="alert">
+        <p id="slw-form-error" className="slw-error" role="alert" tabIndex={-1}>
           {form.errors[error]}
         </p>
       )}

@@ -11,7 +11,7 @@ why deferred, and the risk of leaving it.
   It points at `https://kamiljan.com/spirituality`, which doesn't exist as a route (see the
   orphaned-content item below) — the real files are served at
   `/books/Simplified-Practical-Spirituality.pdf` (used correctly elsewhere: `src/routes/index.tsx`,
-  `src/routes/__root.tsx`). `welcomeSequence[0]` sends immediately (only *additional* future
+  `src/routes/__root.tsx`). `welcomeSequence[0]` sends immediately (only _additional_ future
   messages need the not-yet-built scheduler, per this file's own comment) and IS wired: every
   newsletter signup (`src/lib/newsletter.functions.ts` `subscribeToNewsletter` ->
   `startWelcomeSequence`) sends it to the real subscriber address, via whichever transport is
@@ -61,16 +61,29 @@ why deferred, and the risk of leaving it.
 
 ## Structure (files over the size guideline — not split in this PR, per the "don't split >1000-line files here" rule in `~/.claude/pg/github-ready.md`)
 
-| File | LOC | Why not split now |
-|---|---|---|
-| `src/data/caseStudies.ts` | ~1540 | Content (case-study copy as data), not logic density |
-| `src/data/services.ts` | ~1389 | Same — service-page copy as data |
+| File                                | LOC        | Why not split now                                                               |
+| ----------------------------------- | ---------- | ------------------------------------------------------------------------------- |
+| `src/data/caseStudies.ts`           | ~1540      | Content (case-study copy as data), not logic density                            |
+| `src/data/services.ts`              | ~1389      | Same — service-page copy as data                                                |
 | `src/content/claude/en.ts`, `pl.ts` | ~1000 each | Content (the /claude article as data, ADR 0008); the route itself is ~270 lines |
 
 `src/routes/index.tsx`'s `HomePage` component is ~585 lines (over the 60-line-function
 guideline) — same reasoning: a single marketing page, not control-flow complexity. Splitting any
 of these is a real refactor with real regression risk on carefully-worded, adversarially-reviewed
 copy; do it as its own PR with a diff a reviewer can actually read, not folded into a docs pass.
+
+## /slowniczek — open decisions for Kamil (pg-review 2026-12-21, PR feat/slowniczek)
+
+- **Re-joining after an unsubscribe.** A confirmation click never flips an existing contact back to
+  subscribed (`resubscribe: false` in `contactFor`): Resend has one flag per contact, shared with /kurs,
+  and the link is reusable for 7 days. Cost: someone who unsubscribed and later suggests a word with a
+  fresh consent stays unsubscribed until Kamil re-adds them. Options: keep; one-time link (nonce store).
+- **Separate signing secret.** Links are signed with `RESEND_API_KEY` (as /kurs, ADR 0011/0013): a key
+  rotation voids unclicked links; a leaked key could forge confirmations. Option: `CONFIRM_LINK_SECRET`.
+- **Global cap 60/h is per instance and shared.** A few IPs can block the form for an hour; the
+  per-recipient cap (2/day) is per serverless instance. Option: shared store (KV) if abuse shows up.
+- **E-mail in the confirmation URL.** `?t=` carries the e-mail base64-encoded (signed, not encrypted):
+  it lands in request logs and browser history. Option: opaque id + server store.
 
 ## Tracking
 
@@ -83,7 +96,7 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
   dev tooling (not touched here — could be intentional if Kamil uses bun locally).
 - **`npm install`/`npm ci` silently overrides the global MAS git hooks for this repo.** The tracked
   `prepare` script (`scripts/setup-hooks.mjs`) runs `git config core.hooksPath scripts/git-hooks`
-  on every install, which is a *local* (repo-scoped) override that wins over the global
+  on every install, which is a _local_ (repo-scoped) override that wins over the global
   `core.hooksPath` (`~/.claude/git-hooks/`) set up for the Senior Quality Pipeline. Confirmed on
   this worktree: `git config core.hooksPath` reads `scripts/git-hooks` after `npm ci`, not the
   global path. The local `scripts/git-hooks/pre-commit` only checks for smart-quote/encoding
