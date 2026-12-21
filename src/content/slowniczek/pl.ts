@@ -42,7 +42,6 @@ export const ui = {
   searchLabel: "Szukaj słowa",
   searchPlaceholder: "np. halucynacja, API, cache",
   all: "Wszystkie",
-  categoryLabel: "Kategoria",
   levelLabel: "Poziom",
   azLabel: "Wszystkie słowa",
   count: (n: number) =>

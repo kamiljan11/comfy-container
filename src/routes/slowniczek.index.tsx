@@ -99,11 +99,19 @@ function SlowniczekPage() {
     [results, searching],
   );
 
+  const tilesRef = useRef<HTMLHeadingElement>(null);
+  // the clicked tile or back button disappears, so focus moves to the new view's heading
+  // (keyboard and screen reader users would otherwise land on <body>)
   function openCategory(c: CategoryId | undefined) {
     void navigate({ search: (s) => ({ ...s, dzial: c }), resetScroll: false });
     setN({ ...n, q: "" });
-    requestAnimationFrame(() => listRef.current?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => {
+      const target = c ? listRef.current : tilesRef.current;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
+    });
   }
+
   const reportFor = haslo ? (ENTRIES.find((e) => e.slug === haslo)?.haslo ?? "") : "";
 
   function onRandom() {
@@ -174,7 +182,7 @@ function SlowniczekPage() {
       </section>
 
       <section className="slw-wrap slw-browse" aria-labelledby="slw-az">
-        <h2 id="slw-az" className="slw-h2">
+        <h2 id="slw-az" className="slw-h2" ref={tilesRef} tabIndex={-1}>
           {ui.azLabel}
         </h2>
         <div className="slw-filters">
@@ -224,12 +232,7 @@ function SlowniczekPage() {
           <ul className="slw-tiles" aria-label={ui.categoriesNav}>
             {CATEGORY_IDS.map((c) => (
               <li key={c}>
-                <button
-                  type="button"
-                  className="slw-tile"
-                  onClick={() => openCategory(c)}
-                  disabled={counts[c] === 0}
-                >
+                <button type="button" className="slw-tile" onClick={() => openCategory(c)}>
                   <span className="slw-tile-name">{CATEGORIES[c].label}</span>
                   <span className="slw-tile-count">{ui.count(counts[c])}</span>
                   <span className="slw-tile-hint">{CATEGORIES[c].hint}</span>

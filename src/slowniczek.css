@@ -699,9 +699,6 @@ abbr[title] {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-.slw-tile:disabled {
-  opacity: 0.45;
-}
 .slw-tile-name {
   font-weight: 700;
   font-size: 1.15rem;

@@ -16,6 +16,8 @@ test("the dictionary opens with category tiles, not 300 words; a tile opens its 
   await tile.click();
   await expect(page).toHaveURL(/dzial=architektura/);
   await expect(page.getByRole("heading", { level: 3, name: "Architektura" })).toBeVisible();
+  // keyboard focus follows to the list heading (the clicked tile is gone)
+  await expect(page.getByRole("heading", { level: 3, name: "Architektura" })).toBeFocused();
   await expect(page.locator(".slw-item")).toHaveCount(shown);
   // the phone's back button returns to the tiles
   await page.goBack();
@@ -23,6 +25,7 @@ test("the dictionary opens with category tiles, not 300 words; a tile opens its 
   await page.locator(".slw-tile", { hasText: "Technologie" }).click();
   await page.getByRole("button", { name: "← Wszystkie działy" }).click();
   await expect(page.locator(".slw-tile")).toHaveCount(6);
+  await expect(page.getByRole("heading", { level: 2, name: "Wszystkie słowa" })).toBeFocused();
 });
 
 test("random word replaces the word of the day", async ({ page }) => {
