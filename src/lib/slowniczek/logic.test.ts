@@ -1,0 +1,129 @@
+import { describe, expect, it } from "vitest";
+import type { Entry } from "./entry";
+import { dayKey, fold, groupAZ, pickRandom, searchEntries, sortPl, wordOfDay } from "./logic";
+
+const e = (slug: string, haslo: string, extra: Partial<Entry> = {}): Entry => ({
+  slug,
+  haslo,
+  czescMowy: "rzecz.",
+  krotko: "krótko",
+  dluzej: "dłużej",
+  poCo: "po co",
+  kategoria: "rozmowa-z-ai",
+  poziom: 1,
+  prompty: [
+    { slabo: "a", lepiej: "b" },
+    { slabo: "c", lepiej: "d" },
+  ],
+  glebiej: [],
+  powiazane: [],
+  zrodla: [{ nazwa: "x", url: null }],
+  film: null,
+  dodano: "2026-12-21",
+  ...extra,
+});
+
+const L = [
+  e("lama", "lama"),
+  e("lodz", "łódź"),
+  e("zrodlo", "źródło", { krotko: "skąd to wiesz" }),
+  e("zebra", "zebra"),
+  e("api", "API", {
+    en: "Application Programming Interface",
+    kategoria: "budowanie-z-ai",
+    poziom: 2,
+  }),
+  e("cache", "cache", { dluzej: "kopia blisko, jak kartka na lodówce", poziom: 3 }),
+];
+
+describe("fold", () => {
+  it("drops Polish marks, including ł", () => {
+    expect(fold("Dług Źródło Łódź")).toBe("dlug zrodlo lodz");
+  });
+});
+
+describe("sortPl / groupAZ", () => {
+  it("puts ł after l and ź after z (Polish order)", () => {
+    expect(sortPl(L).map((x) => x.slug)).toEqual([
+      "api",
+      "cache",
+      "lama",
+      "lodz",
+      "zebra",
+      "zrodlo",
+    ]);
+  });
+  it("keeps Ł and Ź as their own letters, in Polish order", () => {
+    expect(groupAZ(L).map((g) => g.letter)).toEqual(["A", "C", "L", "Ł", "Z", "Ź"]);
+  });
+});
+
+describe("searchEntries", () => {
+  const all = { q: "", category: "all" as const, level: "all" as const };
+  it("finds a word typed without Polish marks", () => {
+    expect(searchEntries(L, { ...all, q: "zrodlo" }).map((x) => x.slug)).toEqual(["zrodlo"]);
+    expect(searchEntries(L, { ...all, q: "lodz" }).map((x) => x.slug)).toEqual(["lodz"]);
+  });
+  it("ranks headword matches before definition matches", () => {
+    const r = searchEntries([...L, e("karta", "kartka", { krotko: "inne" })], {
+      ...all,
+      q: "kart",
+    });
+    expect(r.map((x) => x.slug)).toEqual(["karta", "cache"]);
+  });
+  it("matches the English name", () => {
+    expect(searchEntries(L, { ...all, q: "programming" }).map((x) => x.slug)).toEqual(["api"]);
+  });
+  it("filters by category and level", () => {
+    expect(searchEntries(L, { ...all, category: "budowanie-z-ai" }).map((x) => x.slug)).toEqual([
+      "api",
+    ]);
+    expect(searchEntries(L, { ...all, level: 3 }).map((x) => x.slug)).toEqual(["cache"]);
+  });
+  it("returns nothing for a word that is not there", () => {
+    expect(searchEntries(L, { ...all, q: "kwantowy" })).toEqual([]);
+  });
+});
+
+describe("dayKey", () => {
+  it("uses the Polish date, not UTC", () => {
+    // 23:30 UTC on 21 Dec is already 22 Dec in Warsaw (UTC+1)
+    expect(dayKey(new Date("2026-12-21T23:30:00Z"))).toBe("2026-12-22");
+    expect(dayKey(new Date("2026-12-21T10:00:00Z"))).toBe("2026-12-21");
+  });
+});
+
+describe("wordOfDay", () => {
+  it("is the same for the same day, whatever the input order", () => {
+    const a = wordOfDay(L, "2026-12-21");
+    const b = wordOfDay([...L].reverse(), "2026-12-21");
+    expect(a?.slug).toBe(b?.slug);
+  });
+  it("changes from day to day and covers every entry over n days", () => {
+    const seen = new Set<string>();
+    for (let d = 1; d <= L.length; d++) {
+      seen.add(wordOfDay(L, `2027-01-${String(d).padStart(2, "0")}`)!.slug);
+    }
+    expect(seen.size).toBe(L.length);
+  });
+  it("covers every entry when the count is a multiple of 7", () => {
+    const seven = Array.from({ length: 7 }, (_, i) => e(`s${i}`, `s${i}`));
+    const seen = new Set<string>();
+    for (let d = 1; d <= 7; d++) seen.add(wordOfDay(seven, `2027-01-0${d}`)!.slug);
+    expect(seen.size).toBe(7);
+  });
+  it("returns undefined for an empty list", () => {
+    expect(wordOfDay([], "2026-12-21")).toBeUndefined();
+  });
+});
+
+describe("pickRandom", () => {
+  it("never returns the current word when there is another", () => {
+    for (const r of [0, 0.2, 0.5, 0.99999]) {
+      expect(pickRandom(L, "api", r)?.slug).not.toBe("api");
+    }
+  });
+  it("returns the only word when it is the only one", () => {
+    expect(pickRandom([L[0]], "lama", 0.5)?.slug).toBe("lama");
+  });
+});

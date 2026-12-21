@@ -1,0 +1,32 @@
+{
+  "slug": "cache",
+  "haslo": "cache",
+  "en": "cache",
+  "wymowa": "kesz",
+  "czescMowy": "rzecz.",
+  "krotko": "Podręczna kopia danych, żeby nie liczyć ani nie pobierać ich za każdym razem od nowa.",
+  "dluzej": "Jak kartka z numerem telefonu na lodówce: szybciej niż szukać w książce. Kłopot zaczyna się, gdy numer się zmieni, a kartka zostaje stara. Dlatego przy cache zawsze ustala się, kiedy kopia traci ważność.",
+  "poCo": "Gdy strona pokazuje starą cenę albo stary tekst, wiesz, że winny może być cache, i wiesz, o co zapytać.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona jest wolna, przyspiesz ją.",
+      "lepiej": "Sprawdź, które dane na stronie można trzymać w cache i jak długo. Ceny i stany magazynowe muszą być zawsze aktualne."
+    },
+    {
+      "slabo": "Zmieniłem cenę, a strona pokazuje starą.",
+      "lepiej": "Zmieniłem cenę, a strona pokazuje starą. Sprawdź, czy to cache, i ustaw, żeby po zmianie ceny kopia od razu się odświeżała."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

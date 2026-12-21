@@ -1,0 +1,74 @@
+// /slowniczek on a desktop browser: word of the day, random, search, filters, entry page, copy,
+// error report link, and the form's checks (ADR 0013). No RESEND_API_KEY in E2E, so a valid
+// suggestion ends in the "form is down" message: that also proves the server was reached.
+import { test, expect } from "./fixtures";
+
+test("the dictionary opens with the word of the day and every entry A-Z", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await expect(page.getByRole("heading", { level: 1, name: "Słowniczek EJ AJ" })).toBeVisible();
+  await expect(page.getByText("Słowo dnia")).toBeVisible();
+  await expect(page.locator(".slw-count")).toHaveText(/\d+ haseł/);
+  const items = await page.locator(".slw-item").count();
+  expect(items).toBeGreaterThanOrEqual(16);
+});
+
+test("random word replaces the word of the day", async ({ page }) => {
+  await page.goto("/slowniczek");
+  const before = await page.locator(".slw-day .slw-head").innerText();
+  await page.getByRole("button", { name: "Losuj słowo" }).click();
+  await expect(page.locator(".slw-day .slw-head")).not.toHaveText(before);
+  await expect(page.getByText("Wylosowane słowo")).toBeVisible();
+});
+
+test("search ignores Polish marks and filters narrow the list", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Szukaj słowa").fill("dlug");
+  // the headword match comes first; words whose definitions say "długość" / "długo" follow it
+  await expect(page.locator(".slw-item-head").first()).toHaveText("dług technologiczny");
+  await page.getByLabel("Szukaj słowa").fill("kwantowy");
+  await expect(page.getByText("Nie ma jeszcze takiego słowa")).toBeVisible();
+  await page.getByLabel("Szukaj słowa").fill("");
+  await page.getByLabel("Poziom").selectOption("3");
+  await expect(page.locator(".slw-item-head")).toHaveText(["cache", "kolejka"]);
+});
+
+test("an entry shows weak and better prompts and copies the better one", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/slowniczek/halucynacja");
+  await expect(page.getByRole("heading", { level: 1, name: "halucynacja" })).toBeVisible();
+  await expect(page.getByText("Po co to znać")).toBeVisible();
+  await page.getByRole("button", { name: "Kopiuj" }).first().click();
+  await expect(page.getByRole("button", { name: "Skopiowane" })).toBeVisible();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("Podaj link do strony");
+});
+
+test("an unknown entry answers 404", async ({ page }) => {
+  const r = await page.goto("/slowniczek/nie-ma-takiego");
+  expect(r?.status()).toBe(404);
+});
+
+test("'Zgłoś błąd' opens the form as an error report for that entry", async ({ page }) => {
+  await page.goto("/slowniczek/api");
+  await page.getByRole("link", { name: "Zgłoś błąd w tym haśle" }).click();
+  await expect(page.getByLabel("Błąd w haśle")).toBeChecked();
+  await expect(page.getByLabel("Którego hasła dotyczy")).toHaveValue("API");
+});
+
+test("an e-mail without the consent is refused with a clear message", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Słowo", { exact: true }).fill("tokenizacja");
+  await page.getByLabel("E-mail (opcjonalnie)").fill("ktos@example.com");
+  await page.getByRole("button", { name: "Zgłoś słowo" }).click();
+  await expect(page.getByRole("alert")).toHaveText(/zaznacz zgodę/);
+});
+
+test("a valid suggestion reaches the server (no mail key in E2E)", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Słowo", { exact: true }).fill("tokenizacja");
+  await page.getByRole("button", { name: "Zgłoś słowo" }).click();
+  await expect(page.getByRole("alert")).toHaveText(/chwilowo nie działa/);
+});

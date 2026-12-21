@@ -1,0 +1,41 @@
+{
+  "slug": "kontekst",
+  "haslo": "kontekst",
+  "en": "context",
+  "czescMowy": "rzecz.",
+  "krotko": "Wszystko, co AI widzi w jednej rozmowie.",
+  "dluzej": "Twoje wiadomości, odpowiedzi AI i teksty, które wkleiłeś. Ta pamięć rozmowy ma granicę: po dziesiątkach wiadomości AI potrafi zgubić to, co było na początku.",
+  "poCo": "Wiesz, kiedy otworzyć nowy czat i co wkleić na start, żeby AI nie zgubiło wątku.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "(po 60 wiadomościach) To jak miało być z tym budżetem?",
+      "lepiej": "Podsumuj w punktach, co ustaliliśmy. (Potem otwórz nowy czat i wklej tam to podsumowanie.)"
+    },
+    {
+      "slabo": "Popraw ten tekst.",
+      "lepiej": "Popraw ten tekst. To opis oferty dla klientów z Rzeszowa, czytają go na telefonie, ma zostać poniżej 100 słów.",
+      "dlaczego": "AI wie, dla kogo i gdzie ten tekst jest."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Co dać AI przy budowie: pliki projektu, plik z instrukcjami, nowy czat na nowe zadanie."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Okno kontekstu, kompakcja i agenci pomocniczy z czystym kontekstem."
+    }
+  ],
+  "powiazane": ["token", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „kontekst”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

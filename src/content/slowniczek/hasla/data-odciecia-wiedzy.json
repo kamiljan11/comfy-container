@@ -1,0 +1,32 @@
+{
+  "slug": "data-odciecia-wiedzy",
+  "haslo": "data odcięcia wiedzy",
+  "en": "knowledge cutoff",
+  "wymowa": "nolidż katof",
+  "czescMowy": "rzecz.",
+  "krotko": "Dzień, do którego AI zna świat.",
+  "dluzej": "Model uczy się na tekstach zebranych do pewnej daty. Tego, co stało się później, sam z siebie nie wie, a czasem i tak odpowie, jakby wiedział.",
+  "poCo": "Przy cenach, przepisach, kursach walut i nowościach wiesz, że AI ma szukać w sieci.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile kosztuje bilet miesięczny w Rzeszowie?",
+      "lepiej": "Wyszukaj w internecie aktualną cenę biletu miesięcznego w Rzeszowie i podaj link do źródła."
+    },
+    {
+      "slabo": "Jakie są przepisy o zwolnieniu lekarskim?",
+      "lepiej": "Do kiedy sięga twoja wiedza? Jeśli możesz szukać w sieci, sprawdź, czy przepisy o zwolnieniu lekarskim zmieniły się w tym roku, i podaj linki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „data odcięcia wiedzy”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

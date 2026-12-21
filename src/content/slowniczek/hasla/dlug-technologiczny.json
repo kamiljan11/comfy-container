@@ -1,0 +1,31 @@
+{
+  "slug": "dlug-technologiczny",
+  "haslo": "dług technologiczny",
+  "en": "technical debt",
+  "czescMowy": "rzecz.",
+  "krotko": "Bałagan w kodzie, który dziś działa, ale przez który każda kolejna zmiana kosztuje więcej.",
+  "dluzej": "Jak przedłużacz puszczony pod dywanem zamiast kabla w ścianie: działa, ale każda przeróbka w mieszkaniu jest trudniejsza. AI też chodzi na skróty. Dług spłaca się porządkami, fachowo refaktoryzacją: program robi to samo, a w środku jest ład.",
+  "poCo": "Wiesz, kiedy poprosić AI o porządki, zanim każda poprawka zacznie psuć coś innego.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj jeszcze jedną funkcję.",
+      "lepiej": "Zanim dodasz nową funkcję, uporządkuj kod, który już napisałeś. Nie zmieniaj tego, co program robi, i sprawdź, czy wszystko dalej działa."
+    },
+    {
+      "slabo": "Napraw ten błąd.",
+      "lepiej": "Napraw ten błąd i powiedz, czy w kodzie są miejsca zrobione na skróty, które za chwilę mogą sprawić podobny kłopot."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „dług technologiczny”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

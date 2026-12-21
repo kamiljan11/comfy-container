@@ -33,6 +33,8 @@ describe("ssrLangFor", () => {
       "/obszary",
       "/obszary/hr-i-rekrutacja",
       "/kurs",
+      "/slowniczek",
+      "/slowniczek/rag",
     ]) {
       expect(ssrLangFor(p)).toBe("pl");
     }

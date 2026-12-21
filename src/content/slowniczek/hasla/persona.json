@@ -1,0 +1,36 @@
+{
+  "slug": "persona",
+  "haslo": "persona",
+  "czescMowy": "rzecz.",
+  "krotko": "Rola, którą dajesz AI na początku polecenia.",
+  "dluzej": "„Jesteś doświadczonym księgowym” sprawia, że AI mówi jak ktoś z tej branży i zwraca uwagę na inne rzeczy. Wie dalej to samo, zmienia się sposób mówienia. Persona lekarza nie robi z AI lekarza.",
+  "poCo": "Ta sama prośba daje odpowiedź na Twoim poziomie: dla dziecka, dla klienta albo dla fachowca.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz mi, co to inflacja.",
+      "lepiej": "Jesteś nauczycielką w pierwszej klasie. Wytłumacz, co to inflacja, na przykładzie cukierków."
+    },
+    {
+      "slabo": "Sprawdź moją umowę najmu.",
+      "lepiej": "Jesteś skrupulatnym prawnikiem od najmu. Wypisz punkty tej umowy, o które warto dopytać przed podpisaniem.",
+      "dlaczego": "Przy ważnej decyzji i tak pytasz człowieka. AI pomaga przygotować pytania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Osobni agenci-recenzenci: jeden patrzy na bezpieczeństwo, drugi na dane, trzeci na wygląd."
+    }
+  ],
+  "powiazane": ["prompt", "few-shot"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „persona”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "deploy",
+  "haslo": "deploy",
+  "en": "deployment",
+  "wymowa": "di-plój",
+  "czescMowy": "rzecz.",
+  "krotko": "Wypuszczenie nowej wersji programu albo strony tam, gdzie widzą ją ludzie.",
+  "dluzej": "Dopóki program działa tylko na Twoim komputerze, nikt poza Tobą go nie zobaczy. Deploy, po polsku wdrożenie, przenosi go na serwer w internecie. Dobrze ustawiony deploy da się cofnąć, gdy nowa wersja coś zepsuje.",
+  "poCo": "Wiesz, o co zapytać AI, zanim strona trafi do ludzi: gdzie będzie stała, ile to kosztuje i jak wrócić do poprzedniej wersji.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wrzuć moją stronę do internetu.",
+      "lepiej": "Zaproponuj, gdzie postawić moją stronę, i podaj koszt miesięczny. Opisz deploy krok po kroku i powiedz, jak wrócić do poprzedniej wersji, gdy coś się zepsuje."
+    },
+    {
+      "slabo": "Zaktualizuj stronę.",
+      "lepiej": "Zanim zrobisz deploy, sprawdź na wersji testowej, czy formularz kontaktowy dalej wysyła wiadomości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backup", "mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "halucynacja",
+  "haslo": "halucynacja",
+  "en": "hallucination",
+  "wymowa": "ha-lu-cy-na-cja",
+  "czescMowy": "rzecz.",
+  "krotko": "Kiedy AI zmyśla, a brzmi przy tym bardzo pewnie.",
+  "dluzej": "AI dobiera słowa, które dobrze do siebie pasują. Czy to prawda, samo z siebie nie sprawdza. Stąd tytuły książek, których nikt nie napisał, złe daty i adresy stron, które nie istnieją.",
+  "poCo": "Wiesz, kiedy sprawdzać. Przy zdrowiu, pieniądzach i urzędach jedno zmyślenie kosztuje dużo.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jakie są objawy niedoboru witaminy D?",
+      "lepiej": "Jakie są objawy niedoboru witaminy D? Podaj link do strony, z której to wiesz, a jak nie wiesz, napisz, że nie wiesz.",
+      "dlaczego": "Link da się kliknąć i sprawdzić."
+    },
+    {
+      "slabo": "Poleć mi 5 książek o oszczędzaniu.",
+      "lepiej": "Poleć mi 5 książek o oszczędzaniu. Przy każdej podaj autora i rok wydania, żebym mógł sprawdzić, czy istnieje."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Zmyślone funkcje i biblioteki w kodzie. Sprawdzianem jest uruchomienie programu i testy."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Odpowiedzi oparte na dokumentach (RAG), ewaluacje i osobny weryfikator."
+    }
+  ],
+  "powiazane": ["data-odciecia-wiedzy", "kontekst", "rag"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „halucynacja”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}
