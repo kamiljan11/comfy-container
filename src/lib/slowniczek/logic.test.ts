@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Entry } from "./entry";
 import {
+  countByCategory,
   dayKey,
   fold,
   groupAZ,
   linkMentions,
+  listFilter,
   pickRandom,
   searchEntries,
   sortPl,
@@ -91,6 +93,35 @@ describe("searchEntries", () => {
   });
   it("returns nothing for a word that is not there", () => {
     expect(searchEntries(L, { ...all, q: "kwantowy" })).toEqual([]);
+  });
+});
+
+describe("listFilter / countByCategory", () => {
+  const none = { q: "", category: "all", level: "all" } as const;
+  it("shows the category tiles until a query is typed or a category is opened", () => {
+    expect(listFilter(none)).toBeNull();
+    expect(listFilter({ ...none, level: 2 })).toBeNull();
+    expect(listFilter({ ...none, q: "   " })).toBeNull();
+  });
+  it("an open category lists only that category, with the level kept", () => {
+    expect(listFilter({ ...none, category: "architektura", level: 3 })).toEqual({
+      q: "",
+      category: "architektura",
+      level: 3,
+    });
+  });
+  it("a typed query searches every category, even with one open", () => {
+    const f = listFilter({ ...none, q: "api", category: "architektura" });
+    expect(f).toEqual({ q: "api", category: "all", level: "all" });
+    expect(searchEntries(L, f!).map((x) => x.slug)).toEqual(["api"]);
+  });
+  it("counts entries per category, at the chosen level, with empty categories at 0", () => {
+    const all = countByCategory(L, "all");
+    expect(all["rozmowa-z-ai"]).toBe(5);
+    expect(all["budowanie-z-ai"]).toBe(1);
+    expect(all.technologie).toBe(0);
+    expect(countByCategory(L, 3)["rozmowa-z-ai"]).toBe(1);
+    expect(Object.values(all).reduce((a, b) => a + b, 0)).toBe(L.length);
   });
 });
 

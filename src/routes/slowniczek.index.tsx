@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import slwCss from "../slowniczek.css?url";
 import { ENTRIES } from "../content/slowniczek";
 import {
@@ -15,8 +15,10 @@ import {
 import { SOCIAL } from "../lib/social";
 import { CATEGORIES, CATEGORY_IDS, type CategoryId, type Level } from "../lib/slowniczek/entry";
 import {
+  countByCategory,
   dayKey,
   groupAZ,
+  listFilter,
   pickRandom,
   searchEntries,
   wordOfDay,
@@ -35,8 +37,12 @@ import type { SuggestKind } from "../server/slowniczekSuggest.server";
  * ?zglos=blad&haslo=<slug> opens the form as an error report for that entry.
  */
 export const Route = createFileRoute("/slowniczek/")({
-  validateSearch: (s: Record<string, unknown>): { zglos?: SuggestKind; haslo?: string } => ({
+  validateSearch: (
+    s: Record<string, unknown>,
+  ): { zglos?: SuggestKind; haslo?: string; dzial?: CategoryId } => ({
     ...(s.zglos === "blad" ? { zglos: "blad" as const } : {}),
+    // the open category lives in the address, so the phone's back button returns to the tiles
+    ...(CATEGORY_IDS.includes(s.dzial as CategoryId) ? { dzial: s.dzial as CategoryId } : {}),
     ...(typeof s.haslo === "string" && /^[a-z0-9-]{1,60}$/.test(s.haslo) ? { haslo: s.haslo } : {}),
   }),
   // the day is fixed on the server and shipped with the page, so the first client render matches it
@@ -60,14 +66,18 @@ export const Route = createFileRoute("/slowniczek/")({
   component: SlowniczekPage,
 });
 
-const ALL: Filter = { q: "", category: "all", level: "all" };
+type Narrow = { q: string; level: Level | "all" };
+const NONE: Narrow = { q: "", level: "all" };
 
 function SlowniczekPage() {
   const { day } = Route.useLoaderData();
-  const { zglos, haslo } = Route.useSearch();
+  const { zglos, haslo, dzial } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [current, setCurrent] = useState(() => wordOfDay(ENTRIES, day));
   const [isToday, setIsToday] = useState(true);
-  const [f, setF] = useState<Filter>(ALL);
+  const [n, setN] = useState<Narrow>(NONE);
+  const f: Filter = { ...n, category: dzial ?? "all" };
+  const listRef = useRef<HTMLHeadingElement>(null);
 
   // a page kept open past midnight, or opened offline from an old copy, moves to today's word
   useEffect(() => {
@@ -75,14 +85,33 @@ function SlowniczekPage() {
     if (today !== day) setCurrent(wordOfDay(ENTRIES, today));
   }, [day]);
 
-  const results = useMemo(() => searchEntries(ENTRIES, f), [f]);
-  const filtering = f.q.trim() !== "" || f.category !== "all" || f.level !== "all";
+  // tiles first, a list only for a typed query or an open category (listFilter)
+  const shown = listFilter(f);
+  const results = useMemo(() => {
+    const s = listFilter({ q: n.q, level: n.level, category: dzial ?? "all" });
+    return s ? searchEntries(ENTRIES, s) : [];
+  }, [n.q, n.level, dzial]);
+  const counts = useMemo(() => countByCategory(ENTRIES, n.level), [n.level]);
   // with a typed query the list is one block in order of relevance (best match first); otherwise A-Z
-  const searching = f.q.trim() !== "";
+  const searching = n.q.trim() !== "";
   const groups = useMemo(
     () => (searching ? [{ letter: "", entries: results }] : groupAZ(results)),
     [results, searching],
   );
+
+  const tilesRef = useRef<HTMLHeadingElement>(null);
+  // the clicked tile or back button disappears, so focus moves to the new view's heading
+  // (keyboard and screen reader users would otherwise land on <body>)
+  function openCategory(c: CategoryId | undefined) {
+    void navigate({ search: (s) => ({ ...s, dzial: c }), resetScroll: false });
+    setN({ ...n, q: "" });
+    requestAnimationFrame(() => {
+      const target = c ? listRef.current : tilesRef.current;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "start" });
+    });
+  }
+
   const reportFor = haslo ? (ENTRIES.find((e) => e.slug === haslo)?.haslo ?? "") : "";
 
   function onRandom() {
@@ -153,7 +182,7 @@ function SlowniczekPage() {
       </section>
 
       <section className="slw-wrap slw-browse" aria-labelledby="slw-az">
-        <h2 id="slw-az" className="slw-h2">
+        <h2 id="slw-az" className="slw-h2" ref={tilesRef} tabIndex={-1}>
           {ui.azLabel}
         </h2>
         <div className="slw-filters">
@@ -164,34 +193,19 @@ function SlowniczekPage() {
               type="search"
               value={f.q}
               placeholder={ui.searchPlaceholder}
-              onChange={(e) => setF({ ...f, q: e.target.value })}
+              onChange={(e) => setN({ ...n, q: e.target.value })}
               autoComplete="off"
               enterKeyHint="search"
             />
           </label>
           <label className="slw-select">
-            <span>{ui.categoryLabel}</span>
-            <select
-              id="slw-cat"
-              value={f.category}
-              onChange={(e) => setF({ ...f, category: e.target.value as CategoryId | "all" })}
-            >
-              <option value="all">{ui.all}</option>
-              {CATEGORY_IDS.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORIES[c].label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="slw-select">
             <span>{ui.levelLabel}</span>
             <select
               id="slw-lvl"
-              value={String(f.level)}
+              value={String(n.level)}
               onChange={(e) =>
-                setF({
-                  ...f,
+                setN({
+                  ...n,
                   level: e.target.value === "all" ? "all" : (Number(e.target.value) as Level),
                 })
               }
@@ -214,47 +228,77 @@ function SlowniczekPage() {
           </ul>
           <p>{LEVELS.order}</p>
         </details>
-        <p className="slw-count" aria-live="polite">
-          {ui.count(results.length)}
-        </p>
-        {results.length === 0 ? (
-          <p className="slw-empty">
-            {ui.empty} <a href="#zglos">{form.title}</a>
-          </p>
+        {!shown ? (
+          <ul className="slw-tiles" aria-label={ui.categoriesNav}>
+            {CATEGORY_IDS.map((c) => (
+              <li key={c}>
+                <button type="button" className="slw-tile" onClick={() => openCategory(c)}>
+                  <span className="slw-tile-name">{CATEGORIES[c].label}</span>
+                  <span className="slw-tile-count">{ui.count(counts[c])}</span>
+                  <span className="slw-tile-hint">{CATEGORIES[c].hint}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         ) : (
           <>
-            {!filtering && (
-              <nav className="slw-letters" aria-label={ui.lettersNav}>
+            <div className="slw-listhead">
+              <h3 className="slw-h3" ref={listRef} tabIndex={-1}>
+                {searching ? ui.results : CATEGORIES[f.category as CategoryId].label}
+              </h3>
+              <p className="slw-count" aria-live="polite">
+                {ui.count(results.length)}
+              </p>
+              {!searching && (
+                <button type="button" className="slw-back" onClick={() => openCategory(undefined)}>
+                  {ui.allCategories}
+                </button>
+              )}
+            </div>
+            {results.length === 0 ? (
+              <p className="slw-empty">
+                {ui.empty} <a href="#zglos">{form.title}</a>
+              </p>
+            ) : (
+              <>
+                {!searching && groups.length > 3 && (
+                  <nav className="slw-letters" aria-label={ui.lettersNav}>
+                    {groups.map((g) => (
+                      <a key={g.letter} href={`#litera-${g.letter}`}>
+                        {g.letter}
+                      </a>
+                    ))}
+                  </nav>
+                )}
                 {groups.map((g) => (
-                  <a key={g.letter} href={`#litera-${g.letter}`}>
-                    {g.letter}
-                  </a>
+                  <section
+                    key={g.letter || "wyniki"}
+                    className="slw-group"
+                    id={g.letter ? `litera-${g.letter}` : undefined}
+                  >
+                    {g.letter && <h3 className="slw-letter">{g.letter}</h3>}
+                    <ul className="slw-list">
+                      {g.entries.map((e) => (
+                        <li key={e.slug}>
+                          <Link
+                            to="/slowniczek/$slug"
+                            params={{ slug: e.slug }}
+                            className="slw-item"
+                          >
+                            <span className="slw-item-head">{e.haslo}</span>
+                            <span className="slw-item-meta">
+                              {e.czescMowy} · {CATEGORIES[e.kategoria].label} ·{" "}
+                              <abbr title={LEVELS[e.poziom]}>{ui.levelShort(e.poziom)}</abbr>
+                            </span>
+                            <span className="slw-item-short">{e.krotko}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </nav>
+              </>
             )}
-            {groups.map((g) => (
-              <section
-                key={g.letter || "wyniki"}
-                className="slw-group"
-                id={g.letter ? `litera-${g.letter}` : undefined}
-              >
-                {g.letter && <h3 className="slw-letter">{g.letter}</h3>}
-                <ul className="slw-list">
-                  {g.entries.map((e) => (
-                    <li key={e.slug}>
-                      <Link to="/slowniczek/$slug" params={{ slug: e.slug }} className="slw-item">
-                        <span className="slw-item-head">{e.haslo}</span>
-                        <span className="slw-item-meta">
-                          {e.czescMowy} · {CATEGORIES[e.kategoria].label} ·{" "}
-                          <abbr title={LEVELS[e.poziom]}>{ui.levelShort(e.poziom)}</abbr>
-                        </span>
-                        <span className="slw-item-short">{e.krotko}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
           </>
         )}
       </section>

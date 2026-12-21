@@ -669,3 +669,68 @@ abbr[title] {
   background: var(--s-ink);
   color: var(--s-paper, #f3ead3);
 }
+
+/* category tiles: the index starts with 6 tiles instead of 300 words on one scroll (Kamil 2026-12-21) */
+.slw-tiles {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.slw-tile {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  text-align: left;
+  padding: 1rem 1.1rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: none;
+}
+.slw-tile:hover,
+.slw-tile:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.slw-tile-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.slw-tile-count {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.slw-tile-hint {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  opacity: 0.85;
+}
+.slw-listhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+}
+.slw-h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.slw-back {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: none;
+}
