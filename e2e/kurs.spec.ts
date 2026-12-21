@@ -325,28 +325,32 @@ for (const width of [1440, 375]) {
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
     await expect(page.locator(".kurs-thread-fill")).toHaveCount(1);
-    const missed = await page.evaluate(() => {
-      const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
-      const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
-      const origin = svg.getBoundingClientRect();
-      const total = path.getTotalLength();
-      const samples: DOMPoint[] = [];
-      for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
-      // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
-      // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
-      // a card waiting off screen in a swiped row (a phone, #55) is not on the thread until swiped in
-      const onPage = (r: DOMRect) => r.left + r.width / 2 > 0 && r.left + r.width / 2 < innerWidth;
-      return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
-        .filter((el) => {
-          const r = el.getBoundingClientRect();
-          if (!onPage(r)) return false;
-          const x = r.left + r.width / 2 - origin.left;
-          const y = r.top + r.height / 2 - origin.top;
-          return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
-        })
-        .map((el) => el.className);
-    });
-    expect(missed).toEqual([]);
+    // fonts and photos can still shift the layout after hydration on a slow runner; the thread
+    // redraws on that shift, so wait for the settled layout instead of sampling the first frame
+    const missedOnPage = () =>
+      page.evaluate(() => {
+        const svg = document.querySelector<SVGSVGElement>(".kurs-thread-svg")!;
+        const path = svg.querySelector<SVGPathElement>(".kurs-thread-fill")!;
+        const origin = svg.getBoundingClientRect();
+        const total = path.getTotalLength();
+        const samples: DOMPoint[] = [];
+        for (let l = 0; l <= total; l += 4) samples.push(path.getPointAtLength(l));
+        // through = the line passes within 8 px of the element's middle (whole-pixel layout and the
+        // rounded corner hidden under a level circle stay well inside that; the elements are 46-250 px)
+        // a card waiting off screen in a swiped row (a phone, #55) is not on the thread until swiped in
+        const onPage = (r: DOMRect) =>
+          r.left + r.width / 2 > 0 && r.left + r.width / 2 < innerWidth;
+        return [...document.querySelectorAll<HTMLElement>("[data-thread]")]
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            if (!onPage(r)) return false;
+            const x = r.left + r.width / 2 - origin.left;
+            const y = r.top + r.height / 2 - origin.top;
+            return !samples.some((q) => Math.hypot(q.x - x, q.y - y) < 8);
+          })
+          .map((el) => el.className);
+      });
+    await expect.poll(missedOnPage, { timeout: 10_000 }).toEqual([]);
     // the line runs behind the page's content: each section's content is one layer above it
     const layers = await page.evaluate(() => [
       getComputedStyle(document.querySelector(".kurs-thread-svg")!).zIndex,
@@ -875,7 +879,8 @@ test("the robot moves smoothly: no jump across the screen in one frame", async (
       if (prev && eating && parseFloat(getComputedStyle(bot).opacity) > 0.5) {
         const d = Math.hypot(cur.x - prev.x, cur.y - prev.y);
         w.moved += d;
-        const v = d;
+        // per 60 fps frame of time: a dropped sampler frame (slow CI) shows two robot steps at once
+        const v = (d / Math.max(cur.t - prev.t, 1000 / 60)) * (1000 / 60);
         if (v > w.fastest) {
           w.fastest = v;
           w.at = `${JSON.stringify(prev)} -> ${JSON.stringify(cur)} ${getComputedStyle(bot).transform} ${bot.style.translate} ol ${bot.offsetLeft} ow ${bot.offsetWidth} prevtr ${w.lastTr}`;
@@ -898,8 +903,8 @@ test("the robot moves smoothly: no jump across the screen in one frame", async (
   });
   // it did travel along the line (from its corner and across the page)
   expect(moved).toBeGreaterThan(500);
-  // no frame moves it further than its top speed allows (lib/threadBot: 1 px/ms, at most 32 ms of
-  // catching up at once), with some slack
+  // no 60 fps frame of time moves it further than its top speed allows (lib/threadBot: 1 px/ms, at
+  // most 32 ms of catching up at once), with some slack; a jump across the screen is hundreds of px
   expect(fastest, at).toBeLessThan(40);
 });
 

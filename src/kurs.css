@@ -590,6 +590,32 @@ html:has(.kurs-page) .sf {
   margin: 0;
   font-size: 1rem;
 }
+/* lessons 1..START_LESSONS: in the course from the start (Kamil 2026-12-21); green as in the course map */
+.kurs-lesson-start {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #c8e6c9;
+  color: #1b3a1d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* lessons recorded later, one at a time: numbered like the program, quiet */
+.kurs-later-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 4px 0 0;
+  border-top: 1.5px dashed var(--k-line);
+}
+.kurs-later-list li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 6px 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--k-ink);
+}
 .kurs-mid-cta {
   margin-top: 40px;
   text-align: center;
