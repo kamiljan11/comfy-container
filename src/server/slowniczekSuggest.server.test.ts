@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  approveSuggestion,
+  buildApprovalEmail,
   buildNotice,
   buildThanksEmail,
   confirmSuggestion,
   contactFor,
   normalizeSuggestion,
+  runApprove,
   runConfirm,
   runSuggest,
   suggestWord,
@@ -131,13 +134,55 @@ describe("runSuggest", () => {
   });
 });
 
-describe("runConfirm", () => {
+describe("runConfirm (the person's click)", () => {
   const payload = { e: "a@b.pl", k: "slowo" as const, w: "RAG", v: CONSENT_VERSION, t: NOW };
 
-  it("saves a subscribed contact with consent date and version", async () => {
+  it("saves nothing and mails Kamil the add-to-list link", async () => {
     const { d, calls } = fakeDeps();
     const t = await signPayload("slowniczek-confirm", payload, d.secret);
     expect(await runConfirm(t, d)).toEqual({ ok: true });
+    expect(calls.map((c) => c.path)).toEqual(["/emails"]);
+    expect(calls[0].body.to).toEqual(["hello@kamiljan.com"]);
+    expect(calls[0].body.reply_to).toBe("a@b.pl");
+    expect(String(calls[0].body.text)).toContain("https://kamiljan.com/slowniczek/dodaj?t=");
+  });
+  it("refuses a waitlist link (other purpose)", async () => {
+    const { d, calls } = fakeDeps();
+    const t = await signPayload("kurs-waitlist-confirm", payload, d.secret);
+    expect(await runConfirm(t, d)).toEqual({ ok: false, error: "invalid" });
+    expect(calls).toEqual([]);
+  });
+  it("cannot be used as Kamil's add link (other purpose)", async () => {
+    const { d, calls } = fakeDeps();
+    const t = await signPayload("slowniczek-confirm", payload, d.secret);
+    expect(await runApprove(t, d)).toEqual({ ok: false, error: "invalid" });
+    expect(calls).toEqual([]);
+  });
+  it("a repeated click the same day mails Kamil only once", async () => {
+    const { d, calls } = fakeDeps();
+    const seen = new Set<string>();
+    d.firstApprovalMail = (email) => !seen.has(email) && Boolean(seen.add(email));
+    const t = await signPayload("slowniczek-confirm", payload, d.secret);
+    expect(await runConfirm(t, d)).toEqual({ ok: true });
+    expect(await runConfirm(t, d)).toEqual({ ok: true });
+    expect(calls).toHaveLength(1);
+  });
+  it("reports send-failed when the mail to Kamil cannot go out", async () => {
+    const { d } = fakeDeps(false);
+    const t = await signPayload("slowniczek-confirm", payload, d.secret);
+    expect(await runConfirm(t, d)).toEqual({ ok: false, error: "send-failed" });
+  });
+});
+
+describe("runApprove (Kamil's click)", () => {
+  // t = when the person confirmed: stored as the consent date
+  const confirmed = { e: "a@b.pl", k: "slowo" as const, w: "RAG", v: CONSENT_VERSION, t: NOW };
+
+  it("saves a subscribed contact with the person's confirmation date and consent version", async () => {
+    const { d, calls } = fakeDeps();
+    d.now = () => NOW + 3 * 86_400_000; // Kamil clicks three days later
+    const t = await signPayload("slowniczek-approve", confirmed, d.secret);
+    expect(await runApprove(t, d)).toEqual({ ok: true });
     expect(calls[0].path).toBe("/contacts");
     expect(calls[0].body).toMatchObject({
       email: "a@b.pl",
@@ -150,20 +195,32 @@ describe("runConfirm", () => {
       },
     });
   });
-  it("refuses a waitlist link (other purpose)", async () => {
+  it("the full path: the link mailed to Kamil adds the contact", async () => {
     const { d, calls } = fakeDeps();
-    const t = await signPayload("kurs-waitlist-confirm", payload, d.secret);
-    expect(await runConfirm(t, d)).toEqual({ ok: false, error: "invalid" });
-    expect(calls).toEqual([]);
+    const t1 = await signPayload("slowniczek-confirm", confirmed, d.secret);
+    await runConfirm(t1, d);
+    const link = String(calls[0].body.text).match(/dodaj\?t=([A-Za-z0-9_.-]+)/);
+    expect(link).not.toBeNull();
+    expect(await runApprove(link![1], d)).toEqual({ ok: true });
+    expect(calls[1].path).toBe("/contacts");
   });
   it("reports save-failed when Resend refuses", async () => {
     const { d } = fakeDeps(false);
-    const t = await signPayload("slowniczek-confirm", payload, d.secret);
-    expect(await runConfirm(t, d)).toEqual({ ok: false, error: "save-failed" });
+    const t = await signPayload("slowniczek-approve", confirmed, d.secret);
+    expect(await runApprove(t, d)).toEqual({ ok: false, error: "save-failed" });
   });
   it("contactFor never undoes an unsubscribe (old links can be clicked again)", () => {
-    expect(contactFor(payload, "2026-12-21").resubscribe).toBe(false);
-    expect(contactFor(payload, "2026-12-21").unsubscribed).toBe(false);
+    expect(contactFor(confirmed, "2026-12-21").resubscribe).toBe(false);
+    expect(contactFor(confirmed, "2026-12-21").unsubscribed).toBe(false);
+  });
+  it("buildApprovalEmail escapes the word and names the address", () => {
+    const m = buildApprovalEmail(
+      { ...confirmed, w: "<b>x</b>" },
+      "https://kamiljan.com/slowniczek/dodaj?t=a.b",
+    );
+    expect(m.subject).toBe("[slowniczek] Dodać do listy? a@b.pl");
+    expect(m.html).not.toContain("<b>x</b>");
+    expect(m.html).toContain("&lt;b&gt;x&lt;/b&gt;");
   });
 });
 
@@ -205,6 +262,7 @@ describe("suggestWord / confirmSuggestion (env, request, limits)", () => {
     vi.stubGlobal("fetch", vi.fn());
     expect(await suggestWord({ word: "RAG" })).toEqual({ ok: false, error: "unconfigured" });
     expect(await confirmSuggestion("x.y")).toEqual({ ok: false, error: "unconfigured" });
+    expect(await approveSuggestion("x.y")).toEqual({ ok: false, error: "unconfigured" });
   });
 
   it("sends the notice and the thanks with the fixed site origin", async () => {
@@ -258,11 +316,47 @@ describe("suggestWord / confirmSuggestion (env, request, limits)", () => {
       "test-key",
     );
     expect(await confirmSuggestion(token)).toEqual({ ok: true });
+    // the person's click saves nothing: one mail, to Kamil
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("https://api.resend.com/emails");
+    // clicked again: still confirmed, no second mail (one per address per day)
+    expect(await confirmSuggestion(token)).toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     const forged = await signPayload(
       "slowniczek-confirm",
       { e: "anna@example.pl", k: "slowo", w: "RAG", v: CONSENT_VERSION, t: Date.now() },
       "other-key",
     );
     expect((await confirmSuggestion(forged)).ok).toBe(false);
+  });
+});
+
+describe("approveSuggestion (env)", () => {
+  beforeEach(() => {
+    header.value = "198.51.100.250";
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+  it("saves the contact from Kamil's link and rejects a forged one", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const p = {
+      e: "anna@example.pl",
+      k: "slowo" as const,
+      w: "RAG",
+      v: CONSENT_VERSION,
+      t: Date.now(),
+    };
+    expect(await approveSuggestion(await signPayload("slowniczek-approve", p, "test-key"))).toEqual(
+      {
+        ok: true,
+      },
+    );
+    expect(fetchMock.mock.calls[0][0]).toBe("https://api.resend.com/contacts");
+    const forged = await signPayload("slowniczek-approve", p, "other-key");
+    expect((await approveSuggestion(forged)).ok).toBe(false);
   });
 });

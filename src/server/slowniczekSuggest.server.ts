@@ -35,12 +35,15 @@ export type SuggestError =
 /** thanksFailed: Kamil got the suggestion, the thank-you mail did not go out (nothing to retry). */
 export type SuggestResult =
   { ok: true; confirmSent: boolean; thanksFailed?: boolean } | { ok: false; error: SuggestError };
-export type ConfirmError = VerifyError | "rate-limited" | "unconfigured" | "save-failed";
+export type ConfirmError =
+  VerifyError | "rate-limited" | "unconfigured" | "send-failed" | "save-failed";
 export type ConfirmResult = { ok: true } | { ok: false; error: ConfirmError };
 
 export type Suggestion = { kind: SuggestKind; word: string; context: string; email: string };
 
 const PURPOSE = "slowniczek-confirm";
+// Kamil's "add to the list" link: another purpose, so a person's confirmation link cannot add itself.
+const APPROVE_PURPOSE = "slowniczek-approve";
 export const SOURCE_TAG = "slowniczek";
 const MAX_WORD = 60;
 const MAX_CONTEXT = 500;
@@ -50,6 +53,8 @@ const WORD_RX = /^[\p{L}\p{N}][\p{L}\p{N} .'+#/()-]*$/u;
 
 const perClient = createLimiter({ windowMs: 10 * 60_000, max: 5 });
 const perClientConfirm = createLimiter({ windowMs: 10 * 60_000, max: 20 });
+const perClientApprove = createLimiter({ windowMs: 10 * 60_000, max: 30 });
+const approvalMailPerEmail = createLimiter({ windowMs: 24 * 60 * 60_000, max: 1 });
 const perRecipient = createLimiter({ windowMs: 24 * 60 * 60_000, max: 2 });
 const allSuggestions = createLimiter({ windowMs: 60 * 60_000, max: 60, maxKeys: 1 });
 
@@ -76,6 +81,9 @@ export function normalizeSuggestion(
 
 const KIND_LABEL: Record<SuggestKind, string> = { slowo: "nowe słowo", blad: "błąd w haśle" };
 
+const AWAIT_APPROVAL =
+  "Gdy ta osoba potwierdzi adres, dostaniesz osobny mail z przyciskiem „Dodaj do listy”. Bez Twojego kliknięcia nikogo nie zapisuję.";
+
 /** The mail Kamil gets for every suggestion. Pure; all user text escaped. */
 export function buildNotice(s: Suggestion, at: string) {
   const who = s.email || "(bez e-maila)";
@@ -85,11 +93,35 @@ export function buildNotice(s: Suggestion, at: string) {
     text:
       `Zgłoszenie ze słowniczka (kamiljan.com/slowniczek)\n\n` +
       `Rodzaj: ${KIND_LABEL[s.kind]}\nSłowo: ${s.word}\nKontekst: ${ctx}\nE-mail: ${who}` +
-      `${s.email ? " (niepotwierdzony, zgoda zaznaczona)" : ""}\nKiedy: ${at}\n`,
+      `${s.email ? " (niepotwierdzony, zgoda zaznaczona)" : ""}\nKiedy: ${at}\n` +
+      (s.email ? `\n${AWAIT_APPROVAL}\n` : ""),
     html:
       `<h2 style="margin:0 0 12px">Zgłoszenie ze słowniczka: ${esc(KIND_LABEL[s.kind])}</h2>` +
       `<p><b>Słowo:</b> ${esc(s.word)}<br/><b>Kontekst:</b> ${esc(ctx).replace(/\n/g, "<br/>")}<br/>` +
-      `<b>E-mail:</b> ${esc(who)}${s.email ? " (niepotwierdzony)" : ""}<br/><b>Kiedy:</b> ${esc(at)}</p>`,
+      `<b>E-mail:</b> ${esc(who)}${s.email ? " (niepotwierdzony)" : ""}<br/><b>Kiedy:</b> ${esc(at)}</p>` +
+      (s.email ? `<p>${esc(AWAIT_APPROVAL)}</p>` : ""),
+  };
+}
+
+/**
+ * Mail to Kamil after the person confirmed the address: who, what, and the "add to the list" link.
+ * Pure; user text escaped. The contact is saved only when Kamil clicks (and presses the button).
+ */
+export function buildApprovalEmail(p: Payload, link: string) {
+  const kind = KIND_LABEL[p.k];
+  return {
+    subject: `[slowniczek] Dodać do listy? ${p.e}`,
+    text:
+      `${p.e} potwierdził(a) adres po zgłoszeniu w słowniczku.\n\n` +
+      `Rodzaj: ${kind}\nSłowo: ${p.w}\nWersja zgody: ${p.v}\n\n` +
+      `Dodaj do listy kontaktów (link działa 7 dni):\n${link}\n\n` +
+      `Nie chcesz? Zignoruj ten mail, nic się nie zapisze.\n`,
+    html:
+      `<p><b>${esc(p.e)}</b> potwierdził(a) adres po zgłoszeniu w słowniczku.</p>` +
+      `<p><b>Rodzaj:</b> ${esc(kind)}<br/><b>Słowo:</b> ${esc(p.w)}<br/><b>Wersja zgody:</b> ${esc(p.v)}</p>` +
+      `<p><a href="${link}" style="display:inline-block;background:#2a2018;color:#f4ecd8;padding:12px 22px;` +
+      `text-decoration:none;font-weight:bold">Dodaj do listy</a> (link działa 7 dni)</p>` +
+      `<p>Nie chcesz? Zignoruj ten mail, nic się nie zapisze.</p>`,
   };
 }
 
@@ -106,7 +138,7 @@ export function buildThanksEmail(link: string) {
     "Kliknij, żeby potwierdzić, że to Twój adres (link działa 7 dni):",
     link,
     "",
-    "Po potwierdzeniu dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili linkiem w każdym kolejnym mailu albo pisząc na hello@kamiljan.com.",
+    "Po potwierdzeniu przejrzę zgłoszenie i, jeśli je przyjmę, dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili linkiem w każdym kolejnym mailu albo pisząc na hello@kamiljan.com.",
     "",
     "Znalazłeś błąd w słowniczku albo masz kolejne słowo? Po prostu odpisz na tę wiadomość, trafi prosto do mnie.",
     "",
@@ -172,6 +204,11 @@ export type Deps = {
   secret: string;
   segmentId?: string;
   now: () => number;
+  /**
+   * False when this address already produced an "add to the list?" mail today: a confirmation link
+   * works for 7 days and can be clicked again, which must not flood Kamil's inbox. Omitted = always.
+   */
+  firstApprovalMail?: (email: string, now: number) => boolean;
 };
 
 async function sendEmail(resend: Resend, what: string, msg: Record<string, unknown>) {
@@ -214,7 +251,10 @@ export async function runSuggest(s: Suggestion, d: Deps): Promise<SuggestResult>
     : { ok: true, confirmSent: false, thanksFailed: true };
 }
 
-/** Step 2. The click: verify the link, save the contact. */
+/**
+ * Step 2. The person's click: verify the link, then mail Kamil the "add to the list" link.
+ * Saves nothing: the contact is written only in step 3, on Kamil's click.
+ */
 export async function runConfirm(token: string, d: Deps): Promise<ConfirmResult> {
   const v = await verifyPayload(PURPOSE, token, d.secret, d.now(), isPayload);
   if (!v.ok) return v;
@@ -225,7 +265,32 @@ export async function runConfirm(token: string, d: Deps): Promise<ConfirmResult>
     consent: "on",
   });
   if (!n.ok) return { ok: false, error: "invalid" };
-  const day = new Date(d.now()).toISOString().slice(0, 10);
+  // a repeated click: the address is confirmed, Kamil already has today's mail about it
+  if (d.firstApprovalMail && !d.firstApprovalMail(v.payload.e, d.now())) return { ok: true };
+  // t = the moment the person confirmed: that date is stored as the consent date
+  const approve: Payload = { ...v.payload, t: d.now() };
+  const token2 = await signPayload(APPROVE_PURPOSE, approve, d.secret);
+  const sent = await sendEmail(d.resend, "approval", {
+    from: d.from.notice,
+    to: [d.to],
+    reply_to: approve.e,
+    ...buildApprovalEmail(approve, `${d.site}/slowniczek/dodaj?t=${token2}`),
+  });
+  return sent ? { ok: true } : { ok: false, error: "send-failed" };
+}
+
+/** Step 3. Kamil's click on "Dodaj do listy": verify his link, save the contact. */
+export async function runApprove(token: string, d: Deps): Promise<ConfirmResult> {
+  const v = await verifyPayload(APPROVE_PURPOSE, token, d.secret, d.now(), isPayload);
+  if (!v.ok) return v;
+  const n = normalizeSuggestion({
+    kind: v.payload.k,
+    word: v.payload.w,
+    email: v.payload.e,
+    consent: "on",
+  });
+  if (!n.ok) return { ok: false, error: "invalid" };
+  const day = new Date(v.payload.t).toISOString().slice(0, 10);
   const saved = await upsertContact(d.resend, contactFor(v.payload, day, d.segmentId)).catch(
     (err: unknown) => {
       console.error("[slowniczek] contact request failed", { error: String(err) });
@@ -250,6 +315,7 @@ function deps(): Deps | null {
     secret: apiKey,
     segmentId: process.env.SLOWNIK_SEGMENT_ID || undefined,
     now: () => Date.now(),
+    firstApprovalMail: (email, now) => approvalMailPerEmail.hit(email.toLowerCase(), now),
   };
 }
 
@@ -288,4 +354,17 @@ export async function confirmSuggestion(token: string): Promise<ConfirmResult> {
     return { ok: false, error: "unconfigured" };
   }
   return runConfirm(token, d);
+}
+
+export async function approveSuggestion(token: string): Promise<ConfirmResult> {
+  if (!perClientApprove.hit(clientKey(), Date.now())) {
+    console.warn("[slowniczek] rate-limited: too many approvals");
+    return { ok: false, error: "rate-limited" };
+  }
+  const d = deps();
+  if (!d) {
+    console.error("[slowniczek] RESEND_API_KEY missing, contact not saved");
+    return { ok: false, error: "unconfigured" };
+  }
+  return runApprove(token, d);
 }

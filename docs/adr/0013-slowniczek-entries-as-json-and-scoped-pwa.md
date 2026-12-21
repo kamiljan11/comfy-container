@@ -36,3 +36,8 @@ code, that works on a phone offline, and a form where people suggest words (with
   hosting. Upkeep = adding entries and, when caching rules change, bumping `VERSION` in `public/slowniczek-sw.js`.
 - The link signing secret is `RESEND_API_KEY`, as for the /kurs waitlist (ADR 0011): rotating the key invalidates
   confirmation links already sent (they expire after 7 days anyway).
+- Amendment 2026-12-21 (Kamil): a contact is saved only after TWO clicks: the person confirms the address
+  (link in the thank-you mail, purpose `slowniczek-confirm`), which mails Kamil an "add to the list" link
+  (purpose `slowniczek-approve`, valid 7 days from that confirmation); his click on /slowniczek/dodaj saves
+  the contact. The consent date stored is the person's confirmation date. Unsubscribing never touches the
+  dictionary entries (they are JSON files Kamil adds by PR).
