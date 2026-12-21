@@ -66,8 +66,9 @@ async function precache(urls) {
       if (!r.ok) continue;
       await pages.put(pageKey(url), r.clone());
       await cacheAssets(assetsIn(await r.text()));
-    } catch {
-      return; // offline: try again on the next visit
+    } catch (e) {
+      // one page failed (offline or a timeout): keep going, the next visit tries the rest again
+      console.warn("[slowniczek-sw] precache skipped", url.pathname, String(e));
     }
   }
 }
@@ -86,7 +87,7 @@ function withTimeout(promise, ms) {
   ]);
 }
 
-async function page(request) {
+async function page(request, event) {
   const url = new URL(request.url);
   const key = pageKey(url);
   const cache = await caches.open(PAGES);
@@ -94,10 +95,14 @@ async function page(request) {
     const r = await withTimeout(fetch(request), NETWORK_TIMEOUT_MS);
     if (r.ok) {
       await cache.put(key, r.clone());
-      r.clone()
-        .text()
-        .then((html) => cacheAssets(assetsIn(html)))
-        .catch(() => {});
+      // the response goes out now; waitUntil keeps the worker alive until its assets are stored
+      event.waitUntil(
+        r
+          .clone()
+          .text()
+          .then((html) => cacheAssets(assetsIn(html)))
+          .catch((e) => console.warn("[slowniczek-sw] assets not cached", String(e))),
+      );
     }
     return r;
   } catch {
@@ -119,15 +124,16 @@ async function cacheFirst(request, name) {
   return r;
 }
 
-async function staleWhileRevalidate(request) {
+async function staleWhileRevalidate(request, event) {
   const cache = await caches.open(FONTS);
   const hit = await cache.match(request);
   const fresh = fetch(request)
-    .then((r) => {
-      if (r.ok || r.type === "opaque") cache.put(request, r.clone());
+    .then(async (r) => {
+      if (r.ok || r.type === "opaque") await cache.put(request, r.clone());
       return r;
     })
     .catch(() => hit);
+  event.waitUntil(fresh.then(() => undefined));
   return hit || fresh;
 }
 
@@ -136,10 +142,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (request.mode === "navigate" && inScope(url)) {
-    event.respondWith(page(request));
+    event.respondWith(page(request, event));
   } else if (url.origin === self.location.origin && url.pathname.startsWith("/assets/")) {
     event.respondWith(cacheFirst(request, ASSETS));
   } else if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(request, event));
   }
 });

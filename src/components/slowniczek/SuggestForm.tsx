@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CONSENT_TEXT, form } from "../../content/slowniczek/pl";
 import { suggestSlowniczekWord } from "../../lib/slowniczek.functions";
 import type { SuggestError, SuggestKind } from "../../server/slowniczekSuggest.server";
 
 type Status = "idle" | "sending" | "sent" | "error";
+type FormError = SuggestError | "offline" | "other";
+type Done = "email" | "no-email" | "mail-failed";
+
+// Errors that belong to one field: shown under it, the field gets focus and aria-invalid.
+const FIELD_OF: Partial<Record<FormError, string>> = {
+  "bad-word": "slw-word",
+  "bad-email": "slw-email",
+  "no-consent": "slw-consent",
+};
 
 // The button leaves the DOM on success: move keyboard focus to the message instead.
 const focusOnMount = (el: HTMLDivElement | null) => el?.focus();
@@ -20,15 +29,26 @@ export function SuggestForm({
   const [kind, setKind] = useState<SuggestKind>(initialKind);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<SuggestError | "other" | "">("");
-  const [withEmail, setWithEmail] = useState(false);
+  const [error, setError] = useState<FormError | "">("");
+  const [done, setDone] = useState<Done>("no-email");
+
+  // after a field error, move focus to that field so keyboard and screen-reader users land on it
+  useEffect(() => {
+    const id = error ? FIELD_OF[error] : undefined;
+    if (id) document.getElementById(id)?.focus();
+  }, [error]);
 
   async function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
     const f = ev.currentTarget;
     const data = new FormData(f);
-    setStatus("sending");
     setError("");
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setStatus("error");
+      setError("offline");
+      return;
+    }
+    setStatus("sending");
     try {
       const r = await suggestSlowniczekWord({
         data: {
@@ -41,7 +61,7 @@ export function SuggestForm({
         },
       });
       if (r.ok) {
-        setWithEmail(r.confirmSent);
+        setDone(r.thanksFailed ? "mail-failed" : r.confirmSent ? "email" : "no-email");
         setStatus("sent");
         f.reset();
         setEmail("");
@@ -60,7 +80,13 @@ export function SuggestForm({
     return (
       <div className="slw-form slw-done" role="status" tabIndex={-1} ref={focusOnMount}>
         <h3>{form.doneTitle}</h3>
-        <p>{withEmail ? form.doneEmail : form.doneNoEmail}</p>
+        <p>
+          {done === "email"
+            ? form.doneEmail
+            : done === "mail-failed"
+              ? form.doneMailFailed
+              : form.doneNoEmail}
+        </p>
         <button type="button" className="slw-btn slw-btn-2" onClick={() => setStatus("idle")}>
           {form.again}
         </button>
@@ -68,9 +94,22 @@ export function SuggestForm({
     );
   }
 
-  const errId = "slw-form-error";
-  const fieldErr = (codes: string[]) =>
-    codes.includes(error) ? { "aria-invalid": true, "aria-describedby": errId } : {};
+  const fieldId = error ? FIELD_OF[error] : undefined;
+  const errIdFor = (id: string) => `${id}-error`;
+  // aria props for a field: its own hint (if any) plus the error message when the error is about it
+  const describe = (id: string, hint?: string) => {
+    const ids = [hint, fieldId === id ? errIdFor(id) : undefined].filter(Boolean).join(" ");
+    return {
+      ...(ids ? { "aria-describedby": ids } : {}),
+      ...(fieldId === id ? { "aria-invalid": true } : {}),
+    };
+  };
+  const fieldError = (id: string) =>
+    status === "error" && error && fieldId === id ? (
+      <p id={errIdFor(id)} className="slw-error slw-field-error" role="alert">
+        {form.errors[error]}
+      </p>
+    ) : null;
 
   return (
     <form className="slw-form" onSubmit={onSubmit} noValidate>
@@ -99,9 +138,10 @@ export function SuggestForm({
           maxLength={60}
           defaultValue={initialWord}
           autoComplete="off"
-          {...fieldErr(["bad-word"])}
+          {...describe("slw-word")}
         />
       </label>
+      {fieldError("slw-word")}
       <label className="slw-field">
         <span>{form.contextLabel[kind]}</span>
         <textarea id="slw-context" name="context" maxLength={500} rows={3} />
@@ -116,10 +156,10 @@ export function SuggestForm({
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          aria-describedby="slw-email-hint"
-          {...fieldErr(["bad-email"])}
+          {...describe("slw-email", "slw-email-hint")}
         />
       </label>
+      {fieldError("slw-email")}
       <p id="slw-email-hint" className="slw-hint">
         {form.emailHint}
       </p>
@@ -129,14 +169,15 @@ export function SuggestForm({
           name="consent"
           type="checkbox"
           required={email.trim() !== ""}
-          {...fieldErr(["no-consent"])}
+          {...describe("slw-consent")}
         />
         <span>{CONSENT_TEXT}</span>
       </label>
+      {fieldError("slw-consent")}
       {/* honeypot: hidden from people and screen readers, bots fill it */}
       <div className="slw-hp" aria-hidden="true">
         <label>
-          Strona www
+          {form.hpLabel}
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
@@ -146,8 +187,8 @@ export function SuggestForm({
       <p className="slw-hint">
         {form.note} <Link to="/polityka-prywatnosci">{form.privacy}</Link>
       </p>
-      {status === "error" && error && (
-        <p id={errId} className="slw-error" role="alert">
+      {status === "error" && error && !fieldId && (
+        <p id="slw-form-error" className="slw-error" role="alert">
           {form.errors[error]}
         </p>
       )}

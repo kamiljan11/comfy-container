@@ -57,7 +57,7 @@ function EntryPage() {
             {ui.reportError}
           </Link>
         </p>
-        <nav className="slw-pager" aria-label="Sąsiednie hasła">
+        <nav className="slw-pager" aria-label={ui.pagerNav}>
           {prev ? (
             <Link to="/slowniczek/$slug" params={{ slug: prev.slug }} rel="prev">
               ← {prev.haslo}

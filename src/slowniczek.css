@@ -578,7 +578,8 @@ div.slw-better {
   .slw-search {
     grid-column: 1 / -1;
   }
-  .slw-entry-page {
+  .slw-entry-page,
+  .slw-narrow {
     padding-top: 92px;
   }
   div.slw-better {

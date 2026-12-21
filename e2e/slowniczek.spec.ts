@@ -72,3 +72,28 @@ test("a valid suggestion reaches the server (no mail key in E2E)", async ({ page
   await page.getByRole("button", { name: "Zgłoś słowo" }).click();
   await expect(page.getByRole("alert")).toHaveText(/chwilowo nie działa/);
 });
+
+test("sending offline says so instead of a generic error, and keeps the form", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Słowo", { exact: true }).fill("tokenizacja");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Zgłoś słowo" }).click();
+  await expect(page.getByRole("alert")).toHaveText(/po powrocie do sieci/);
+  await expect(page.getByLabel("Słowo", { exact: true })).toHaveValue("tokenizacja");
+  await context.setOffline(false);
+});
+
+test("a field error sits under that field and takes the focus", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Słowo", { exact: true }).fill("tokenizacja");
+  await page.getByLabel("E-mail (opcjonalnie)").fill("ktos@example.com");
+  await page.getByRole("button", { name: "Zgłoś słowo" }).click();
+  const consent = page.locator("#slw-consent");
+  await expect(consent).toBeFocused();
+  await expect(consent).toHaveAttribute("aria-invalid", "true");
+  await expect(consent).toHaveAttribute("aria-describedby", "slw-consent-error");
+  await expect(page.locator("#slw-email")).toHaveAttribute("aria-describedby", "slw-email-hint");
+});

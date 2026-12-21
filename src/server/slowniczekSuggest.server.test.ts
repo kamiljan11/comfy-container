@@ -1,15 +1,20 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildNotice,
   buildThanksEmail,
+  confirmSuggestion,
   contactFor,
   normalizeSuggestion,
   runConfirm,
   runSuggest,
+  suggestWord,
   type Deps,
 } from "./slowniczekSuggest.server";
 import { signPayload } from "./signedToken";
 import { CONSENT_VERSION } from "../content/slowniczek/pl";
+
+const header = vi.hoisted(() => ({ value: "203.0.113.1" }));
+vi.mock("@tanstack/react-start/server", () => ({ getRequestHeader: () => header.value }));
 
 const NOW = 1_766_300_000_000;
 
@@ -105,6 +110,18 @@ describe("runSuggest", () => {
     expect(calls.map((c) => c.path)).toEqual(["/emails", "/emails"]);
     expect(String(calls[1].body.text)).toContain("https://kamiljan.com/slowniczek/potwierdz?t=");
   });
+  it("reports success without a retry when Kamil got it but the thank-you mail failed", async () => {
+    const { d, calls } = fakeDeps();
+    let n = 0;
+    d.resend = vi.fn(async (path: string, _m: string, body?: unknown) => {
+      calls.push({ path, body: body as Record<string, unknown> });
+      n += 1;
+      return new Response(n === 1 ? "{}" : "nope", { status: n === 1 ? 200 : 500 });
+    });
+    const r = await runSuggest({ kind: "slowo", word: "RAG", context: "", email: "a@b.pl" }, d);
+    expect(r).toEqual({ ok: true, confirmSent: false, thanksFailed: true });
+    expect(calls).toHaveLength(2);
+  });
   it("reports send-failed when the mail cannot go out", async () => {
     const { d } = fakeDeps(false);
     expect(await runSuggest({ kind: "slowo", word: "RAG", context: "", email: "" }, d)).toEqual({
@@ -146,5 +163,100 @@ describe("runConfirm", () => {
   });
   it("contactFor resubscribes (fresh explicit opt-in)", () => {
     expect(contactFor(payload, "2026-12-21").resubscribe).toBe(true);
+  });
+});
+
+describe("suggestWord / confirmSuggestion (env, request, limits)", () => {
+  let ip = 0;
+  const ok = () => vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+  beforeEach(() => {
+    ip += 1;
+    header.value = `198.51.100.${ip}`; // a fresh client per test, the limiters are module-wide
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("drops a honeypot hit silently, without sending", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await suggestWord({ word: "RAG", hp: "http://spam" })).toEqual({
+      ok: true,
+      confirmSent: false,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("refuses an e-mail without consent before any mail goes out", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await suggestWord({ word: "RAG", email: "a@b.pl" })).toEqual({
+      ok: false,
+      error: "no-consent",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("says unconfigured when the Resend key is missing", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    vi.stubGlobal("fetch", vi.fn());
+    expect(await suggestWord({ word: "RAG" })).toEqual({ ok: false, error: "unconfigured" });
+    expect(await confirmSuggestion("x.y")).toEqual({ ok: false, error: "unconfigured" });
+  });
+
+  it("sends the notice and the thanks with the fixed site origin", async () => {
+    const fetchMock = ok();
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await suggestWord({ word: "RAG", email: "anna@example.pl", consent: "on" })).toEqual({
+      ok: true,
+      confirmSent: true,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const thanks = JSON.parse(fetchMock.mock.calls[1][1].body);
+    expect(thanks.to).toEqual(["anna@example.pl"]);
+    expect(thanks.text).toContain("https://kamiljan.com/slowniczek/potwierdz?t=");
+  });
+
+  it("rate-limits the sixth suggestion from one client within 10 minutes", async () => {
+    vi.stubGlobal("fetch", ok());
+    for (let i = 0; i < 5; i++) {
+      expect((await suggestWord({ word: `slowo${i}` })).ok).toBe(true);
+    }
+    expect(await suggestWord({ word: "slowo6" })).toEqual({ ok: false, error: "rate-limited" });
+  });
+
+  it("sends at most two thank-you mails to one address a day, whoever asks", async () => {
+    const fetchMock = ok();
+    vi.stubGlobal("fetch", fetchMock);
+    for (let i = 0; i < 2; i++) {
+      header.value = `192.0.2.${i + 1}`;
+      const r = await suggestWord({ word: "RAG", email: "victim@example.pl", consent: "on" });
+      expect(r.ok).toBe(true);
+    }
+    header.value = "192.0.2.99";
+    expect(await suggestWord({ word: "RAG", email: "victim@example.pl", consent: "on" })).toEqual({
+      ok: false,
+      error: "rate-limited",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("confirms a link it issued itself and rejects a forged one", async () => {
+    const fetchMock = ok();
+    vi.stubGlobal("fetch", fetchMock);
+    const token = await signPayload(
+      "slowniczek-confirm",
+      { e: "anna@example.pl", k: "slowo", w: "RAG", v: CONSENT_VERSION, t: Date.now() },
+      "test-key",
+    );
+    expect(await confirmSuggestion(token)).toEqual({ ok: true });
+    const forged = await signPayload(
+      "slowniczek-confirm",
+      { e: "anna@example.pl", k: "slowo", w: "RAG", v: CONSENT_VERSION, t: Date.now() },
+      "other-key",
+    );
+    expect((await confirmSuggestion(forged)).ok).toBe(false);
   });
 });

@@ -80,7 +80,9 @@ function SlowniczekPage() {
       <SlowniczekPwa />
       <header className="slw-mast">
         <div className="slw-wrap">
-          <p className="slw-vol">Tom I · {ui.count(ENTRIES.length)}</p>
+          <p className="slw-vol">
+            {ui.volume} · {ui.count(ENTRIES.length)}
+          </p>
           <h1 className="slw-title">{TITLE}</h1>
           <p className="slw-sub">{hero.sub}</p>
         </div>
@@ -89,7 +91,7 @@ function SlowniczekPage() {
       <section className="slw-wrap slw-top" aria-label={ui.dayLabel}>
         {current && (
           <div className="slw-day" key={current.slug}>
-            <p className="slw-day-label">{isToday ? ui.dayLabel : "Wylosowane słowo"}</p>
+            <p className="slw-day-label">{isToday ? ui.dayLabel : ui.randomLabel}</p>
             <h2 className="slw-head">
               <Link to="/slowniczek/$slug" params={{ slug: current.slug }}>
                 {current.haslo}
@@ -189,7 +191,7 @@ function SlowniczekPage() {
         ) : (
           <>
             {!filtering && (
-              <nav className="slw-letters" aria-label="Litery">
+              <nav className="slw-letters" aria-label={ui.lettersNav}>
                 {groups.map((g) => (
                   <a key={g.letter} href={`#litera-${g.letter}`}>
                     {g.letter}
@@ -206,7 +208,8 @@ function SlowniczekPage() {
                       <Link to="/slowniczek/$slug" params={{ slug: e.slug }} className="slw-item">
                         <span className="slw-item-head">{e.haslo}</span>
                         <span className="slw-item-meta">
-                          {e.czescMowy} · {CATEGORIES[e.kategoria].label} · Lv{e.poziom}
+                          {e.czescMowy} · {CATEGORIES[e.kategoria].label} ·{" "}
+                          {ui.levelShort(e.poziom)}
                         </span>
                         <span className="slw-item-short">{e.krotko}</span>
                       </Link>

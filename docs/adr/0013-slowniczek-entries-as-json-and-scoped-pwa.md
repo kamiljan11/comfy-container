@@ -31,3 +31,8 @@ code, that works on a phone offline, and a form where people suggest words (with
 - Adding a word = one file + PR. The word of the day changes order when words are added (acceptable).
 - Rolling back the PWA needs a "kill" service worker deployed at the same URL (RUNBOOK).
 - Dictionary contacts are subscribed (opt-in list for important news and products), unlike leads (ADR 0012).
+- Recurring cost: none new. Mail and contacts run on the Resend account already used by /kurs (a suggestion sends at
+  most 2 mails, capped by the rate limits); the service worker and the JSON entries are static files on the same
+  hosting. Upkeep = adding entries and, when caching rules change, bumping `VERSION` in `public/slowniczek-sw.js`.
+- The link signing secret is `RESEND_API_KEY`, as for the /kurs waitlist (ADR 0011): rotating the key invalidates
+  confirmation links already sent (they expire after 7 days anyway).

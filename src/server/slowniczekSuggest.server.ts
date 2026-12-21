@@ -32,7 +32,9 @@ export type SuggestError =
   | "rate-limited"
   | "unconfigured"
   | "send-failed";
-export type SuggestResult = { ok: true; confirmSent: boolean } | { ok: false; error: SuggestError };
+/** thanksFailed: Kamil got the suggestion, the thank-you mail did not go out (nothing to retry). */
+export type SuggestResult =
+  { ok: true; confirmSent: boolean; thanksFailed?: boolean } | { ok: false; error: SuggestError };
 export type ConfirmError = VerifyError | "rate-limited" | "unconfigured" | "save-failed";
 export type ConfirmResult = { ok: true } | { ok: false; error: ConfirmError };
 
@@ -104,11 +106,11 @@ export function buildThanksEmail(link: string) {
     "Kliknij, żeby potwierdzić, że to Twój adres (link działa 7 dni):",
     link,
     "",
-    "Po potwierdzeniu dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili.",
+    "Po potwierdzeniu dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili linkiem w każdym kolejnym mailu albo pisząc na hello@kamiljan.com.",
     "",
     "Znalazłeś błąd w słowniczku albo masz kolejne słowo? Po prostu odpisz na tę wiadomość, trafi prosto do mnie.",
     "",
-    "Jeśli to nie Ty, zignoruj tę wiadomość, nic nie zapiszę.",
+    "Jeśli to nie Ty albo nie chcesz być na liście, nie klikaj linku: nie zapiszę Twojego adresu.",
     "",
     "Kamil Jan",
     "kamiljan.com/slowniczek",
@@ -189,8 +191,8 @@ export async function runSuggest(s: Suggestion, d: Deps): Promise<SuggestResult>
     ...(s.email ? { reply_to: s.email } : {}),
     ...buildNotice(s, new Date(d.now()).toISOString()),
   });
-  if (!s.email)
-    return noticed ? { ok: true, confirmSent: false } : { ok: false, error: "send-failed" };
+  if (!noticed) return { ok: false, error: "send-failed" };
+  if (!s.email) return { ok: true, confirmSent: false };
   const token = await signPayload(
     PURPOSE,
     { e: s.email, k: s.kind, w: s.word, v: CONSENT_VERSION, t: d.now() } satisfies Payload,
@@ -202,8 +204,12 @@ export async function runSuggest(s: Suggestion, d: Deps): Promise<SuggestResult>
     reply_to: d.to,
     ...buildThanksEmail(`${d.site}/slowniczek/potwierdz?t=${token}`),
   });
-  // the person was promised a mail: without it the suggestion counts as not sent, even if Kamil got it
-  return sent ? { ok: true, confirmSent: true } : { ok: false, error: "send-failed" };
+  // Kamil already has the suggestion: a retry would only duplicate it, so report success and say the
+  // confirmation mail failed (no contact is saved without the click anyway)
+  if (!sent) console.error("[slowniczek] thank-you mail failed after the notice was sent");
+  return sent
+    ? { ok: true, confirmSent: true }
+    : { ok: true, confirmSent: false, thanksFailed: true };
 }
 
 /** Step 2. The click: verify the link, save the contact. */

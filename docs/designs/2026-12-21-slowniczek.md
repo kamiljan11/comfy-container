@@ -1,6 +1,6 @@
 # Design: /slowniczek — dictionary of hard AI and IT words (PWA) + "suggest a word" form
 
-Tier: T2 · Data: 2026-12-21 · Autor: Claude (session for Kamil) · Status: szkic
+Tier: T3 (risk-tier z diffu: formularz z e-mailem + podpis linku + service worker; repo floor T2) · Data: 2026-12-21 · Autor: Claude (session for Kamil) · Status: szkic
 
 ## 1. Problem
 
@@ -93,5 +93,6 @@ Vercel: PR -> preview -> merge by Kamil. Rollback = revert the PR; the SW unregi
 
 ## Status recenzji
 
-| Kiedy | Kto | Werdykt | Otwarte punkty |
-| ----- | --- | ------- | -------------- |
+| Kiedy      | Kto                                                                 | Werdykt                                                                                                                    | Otwarte punkty                                                                                                                           |
+| ---------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-21 | pg-review T3 (code, security, data, ops, ux, product + weryfikator) | REQUEST CHANGES -> 3 must_fix naprawione (testy wrapperów, polityka prywatności, błędy przy polach) + 13 note naprawionych | otwarte (decyzja Kamila): ponowny zapis po wypisaniu, wspólna flaga wypisu z /kurs, osobny sekret do podpisu linków, globalny limit 60/h |

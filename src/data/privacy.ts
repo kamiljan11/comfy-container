@@ -75,8 +75,8 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Propozycje słów do słowniczka",
         p: [
-          "Formularz pod słowniczkiem (/slowniczek) zbiera słowo albo nazwę hasła z błędem, opcjonalnie opis (gdzie usłyszałeś słowo albo co jest nie tak) i opcjonalnie adres e-mail. Słowo i opis trafiają mailem do mojej skrzynki przez usługę Resend.",
-          "Jeśli podasz e-mail, musisz zaznaczyć zgodę i dostajesz mail z podziękowaniem i linkiem do potwierdzenia; do kliknięcia strona niczego nie zapisuje. Po kliknięciu zapisuję adres, zgłoszone słowo, datę i wersję treści zgody na liście kontaktów w usłudze Resend (Resend, Inc., USA). Piszę, gdy Twoje słowo trafi do słowniczka, i w innych ważnych sprawach, na przykład gdy wypuszczam nowy produkt (kurs, narzędzie) albo gdy coś ważnego się zmienia. Nie wysyłam newslettera.",
+          "Formularz pod słowniczkiem (/slowniczek) zbiera słowo albo nazwę hasła z błędem, opcjonalnie opis (gdzie usłyszałeś słowo albo co jest nie tak) i opcjonalnie adres e-mail. Zgłoszenie trafia od razu mailem do mojej skrzynki przez usługę Resend; jeśli podasz e-mail, jest w tym mailu, żebym mógł Ci odpisać w sprawie zgłoszenia.",
+          "Jeśli podasz e-mail, musisz zaznaczyć zgodę i dostajesz mail z podziękowaniem i linkiem do potwierdzenia; do kliknięcia nie dopisuję Cię do listy kontaktów. Po kliknięciu zapisuję adres, zgłoszone słowo, datę i wersję treści zgody na liście kontaktów w usłudze Resend (Resend, Inc., USA). Piszę, gdy Twoje słowo trafi do słowniczka, i w innych ważnych sprawach, na przykład gdy wypuszczam nowy produkt (kurs, narzędzie) albo gdy coś ważnego się zmienia. Nie wysyłam newslettera.",
           "Podstawa prawna: art. 6 ust. 1 lit. a RODO (zgoda zaznaczona w formularzu i potwierdzona kliknięciem w mailu). Możesz ją wycofać w każdej chwili linkiem w każdym mailu albo pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Adres usuwam najpóźniej 2 lata po ostatnim kontakcie.",
         ],
       },
@@ -150,8 +150,8 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Word suggestions for the dictionary",
         p: [
-          "The form under the dictionary (/slowniczek) collects a word or the name of an entry with an error, optionally a note (where you heard the word or what is wrong) and optionally your email address. The word and the note are emailed to my inbox through Resend.",
-          "If you give an email address, you must tick the consent, and you get a thank-you email with a confirmation link; until you click it the site stores nothing. After the click I save the address, the word, the date and the version of the consent text to a contact list at Resend (Resend, Inc., USA). I write when your word is added to the dictionary and about other important things, for example when I release a new product (a course, a tool) or when something important changes. I do not send newsletters.",
+          "The form under the dictionary (/slowniczek) collects a word or the name of an entry with an error, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
+          "If you give an email address, you must tick the consent, and you get a thank-you email with a confirmation link; until you click it I do not add you to the contact list. After the click I save the address, the word, the date and the version of the consent text to a contact list at Resend (Resend, Inc., USA). I write when your word is added to the dictionary and about other important things, for example when I release a new product (a course, a tool) or when something important changes. I do not send newsletters.",
           "Legal basis: Art. 6(1)(a) GDPR (consent ticked in the form and confirmed by clicking the link). You can withdraw it at any time with the link in every email or by writing to hello@kamiljan.com, and I remove your address from the list. I delete the address at the latest 2 years after our last contact.",
         ],
       },

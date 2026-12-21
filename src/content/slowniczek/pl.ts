@@ -23,6 +23,11 @@ export const hero = {
 
 export const ui = {
   dayLabel: "Słowo dnia",
+  randomLabel: "Wylosowane słowo",
+  volume: "Tom I",
+  levelShort: (n: number) => `Lv${n}`,
+  lettersNav: "Litery",
+  pagerNav: "Sąsiednie hasła",
   random: "Losuj słowo",
   open: "Otwórz hasło",
   searchLabel: "Szukaj słowa",
@@ -77,13 +82,16 @@ export const form = {
     "Jeśli podasz e-mail, dopiszę go do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, a czasem też w innej ważnej sprawie: gdy wypuszczę nowy produkt, na przykład kurs, albo gdy coś ważnego się zmieni. Nie wysyłam newslettera i nie piszę o byle czym.",
   submit: { slowo: "Zgłoś słowo", blad: "Zgłoś błąd" },
   sending: "Wysyłam…",
-  note: "Jeśli podasz e-mail, dostaniesz jedną wiadomość z linkiem do potwierdzenia. Dopóki go nie klikniesz, nigdzie nie zapisuję Twojego adresu.",
+  note: "Jeśli podasz e-mail, dostaniesz jedną wiadomość z linkiem do potwierdzenia. Dopóki go nie klikniesz, nie dopisuję Cię do listy kontaktów.",
   privacy: "Polityka prywatności",
   doneTitle: "Dziękuję, że współtworzysz słowniczek",
   doneNoEmail:
     "Zgłoszenie trafiło do mnie. Najczęściej proponowane słowa trafią do słowniczka i do filmów.",
   doneEmail:
     "Zgłoszenie trafiło do mnie. Sprawdź skrzynkę: wysłałem link do potwierdzenia adresu. Jeśli nie widzisz maila, zajrzyj do spamu.",
+  doneMailFailed:
+    "Zgłoszenie trafiło do mnie, ale mail z linkiem do potwierdzenia nie wyszedł, więc Twojego adresu nie dopiszę. Odpiszę na zgłoszenie, jeśli będzie potrzeba.",
+  hpLabel: "Strona www",
   again: "Zgłoś coś jeszcze",
   errors: {
     "bad-word": "Wpisz słowo: litery, cyfry, spacje, do 60 znaków.",
@@ -92,6 +100,8 @@ export const form = {
     "bad-kind": "Wybierz, co zgłaszasz.",
     "rate-limited": "Za dużo zgłoszeń naraz. Spróbuj za kilka minut.",
     unconfigured: "Formularz chwilowo nie działa. Napisz na hello@kamiljan.com.",
+    offline:
+      "Jesteś offline. Słowniczek czytasz dalej, ale zgłoszenie wyślesz po powrocie do sieci.",
     "send-failed": "Nie udało się wysłać. Spróbuj jeszcze raz albo napisz na hello@kamiljan.com.",
     other: "Coś poszło nie tak. Spróbuj jeszcze raz albo napisz na hello@kamiljan.com.",
   },
