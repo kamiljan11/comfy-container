@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES, type Entry } from "../../lib/slowniczek/entry";
-import { LEVEL_NAMES, ui } from "../../content/slowniczek/pl";
+import { LEVEL_NAMES, LEVELS, ui } from "../../content/slowniczek/pl";
 import { ENTRIES, getEntry } from "../../content/slowniczek";
 import { linkMentions } from "../../lib/slowniczek/logic";
 
@@ -35,7 +35,8 @@ export function EntryMeta({ e }: { e: Entry }) {
         </>
       )}
       {" · "}
-      {CATEGORIES[e.kategoria].label} · {LEVEL_NAMES[e.poziom]}
+      {CATEGORIES[e.kategoria].label} ·{" "}
+      <abbr title={LEVELS[e.poziom]}>{LEVEL_NAMES[e.poziom]}</abbr>
     </p>
   );
 }

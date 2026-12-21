@@ -4,7 +4,7 @@ import { ENTRIES, getEntry } from "../content/slowniczek";
 import { SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { EntryView } from "../components/slowniczek/EntryView";
-import { SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { pwaHead } from "../lib/slowniczek/pwa";
 
 /** /slowniczek/<slug>: one entry of the dictionary, with neighbours in A-Z order. */
@@ -57,6 +57,7 @@ function EntryPage() {
             {ui.reportError}
           </Link>
         </p>
+        <InstallButton compact />
         <nav className="slw-pager" aria-label={ui.pagerNav}>
           {prev ? (
             <Link to="/slowniczek/$slug" params={{ slug: prev.slug }} rel="prev">

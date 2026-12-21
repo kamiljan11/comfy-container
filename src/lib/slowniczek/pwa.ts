@@ -23,3 +23,26 @@ export function precacheUrls(slugs: readonly string[]): string[] {
   const pages = slugs.length <= PRECACHE_MAX ? slugs.map((s) => `${SW_SCOPE}/${s}`) : [];
   return [SW_SCOPE, ...pages];
 }
+
+/** What the install button does: the browser's own install dialog, Safari's steps, or nothing. */
+export type InstallMode = "prompt" | "ios" | "none";
+
+/** iPhone or iPad (iPadOS reports a Mac with a touch screen). Pure. */
+export function isIos(userAgent: string, platform: string, maxTouchPoints: number): boolean {
+  return /iPad|iPhone|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+}
+
+/**
+ * Already installed -> nothing; the browser offered an install event (Android, Chrome, Edge) ->
+ * its dialog; iPhone/iPad Safari has no install API -> the Share steps; anything else -> nothing. Pure.
+ */
+export function installMode(env: {
+  standalone: boolean;
+  hasPrompt: boolean;
+  ios: boolean;
+}): InstallMode {
+  if (env.standalone) return "none";
+  if (env.hasPrompt) return "prompt";
+  if (env.ios) return "ios";
+  return "none";
+}

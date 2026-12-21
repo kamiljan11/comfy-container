@@ -2,7 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import slwCss from "../slowniczek.css?url";
 import { ENTRIES } from "../content/slowniczek";
-import { form, hero, LEVEL_NAMES, meta, SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
+import {
+  form,
+  hero,
+  LEVEL_NAMES,
+  LEVELS,
+  meta,
+  SITE_URL,
+  TITLE,
+  ui,
+} from "../content/slowniczek/pl";
+import { SOCIAL } from "../lib/social";
 import { CATEGORIES, CATEGORY_IDS, type CategoryId, type Level } from "../lib/slowniczek/entry";
 import {
   dayKey,
@@ -15,7 +25,7 @@ import {
 import { pageMeta } from "../lib/seo";
 import { EntryMeta } from "../components/slowniczek/EntryView";
 import { SuggestForm } from "../components/slowniczek/SuggestForm";
-import { SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { pwaHead } from "../lib/slowniczek/pwa";
 import type { SuggestKind } from "../server/slowniczekSuggest.server";
 
@@ -90,6 +100,7 @@ function SlowniczekPage() {
           </p>
           <h1 className="slw-title">{TITLE}</h1>
           <p className="slw-sub">{hero.sub}</p>
+          <p className="slw-plain">{hero.plain}</p>
         </div>
       </header>
 
@@ -129,7 +140,14 @@ function SlowniczekPage() {
         <div className="slw-intro">
           <p className="slw-lead">{hero.lead}</p>
           <p>{hero.more}</p>
-          <p className="slw-series">{hero.series}</p>
+          <p className="slw-series">
+            {hero.series} {hero.followBefore}
+            <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer">
+              {hero.followLink}
+            </a>
+            {hero.followAfter}
+          </p>
+          <InstallButton />
         </div>
       </section>
 
@@ -186,6 +204,15 @@ function SlowniczekPage() {
             </select>
           </label>
         </div>
+        <details className="slw-levels" id="poziomy">
+          <summary>{LEVELS.title}</summary>
+          <ul>
+            {([1, 2, 3] as const).map((l) => (
+              <li key={l}>{LEVELS[l]}</li>
+            ))}
+          </ul>
+          <p>{LEVELS.order}</p>
+        </details>
         <p className="slw-count" aria-live="polite">
           {ui.count(results.length)}
         </p>
@@ -218,7 +245,7 @@ function SlowniczekPage() {
                         <span className="slw-item-head">{e.haslo}</span>
                         <span className="slw-item-meta">
                           {e.czescMowy} · {CATEGORIES[e.kategoria].label} ·{" "}
-                          {ui.levelShort(e.poziom)}
+                          <abbr title={LEVELS[e.poziom]}>{ui.levelShort(e.poziom)}</abbr>
                         </span>
                         <span className="slw-item-short">{e.krotko}</span>
                       </Link>

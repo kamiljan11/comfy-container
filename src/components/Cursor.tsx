@@ -17,8 +17,13 @@ import { useEffect, useRef } from "react";
  * while dragging a text selection, when the browser is also repainting the
  * highlight. A transform stays on the compositor.
  *
- * Hidden under 768px by CSS; touch devices have no pointer to replace.
+ * Hidden by CSS on touch screens ((hover: none), (pointer: coarse)), which have no pointer to replace.
+ * Not by width: a narrow desktop window still has a mouse, and body keeps cursor: none.
  */
+/** Fields that show the native I-beam (same list as in site.css). Selects and checkboxes are not text. */
+export const TEXT_FIELDS =
+  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
+
 export function Cursor() {
   const ptrRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +48,7 @@ export function Cursor() {
       el.classList.toggle("hovering", !!t?.closest?.("a, button, summary, details"));
       // over a text field the native I-beam shows where the caret will land;
       // an arrow drawn on top of it hides exactly that
-      el.classList.toggle("texting", !!t?.closest?.("input, textarea, select, [contenteditable]"));
+      el.classList.toggle("texting", !!t?.closest?.(TEXT_FIELDS));
     };
 
     document.addEventListener("mousemove", onMove, { passive: true });
@@ -58,6 +63,7 @@ export function Cursor() {
   return (
     <div ref={ptrRef} className="cursor-ptr" aria-hidden="true">
       <svg
+        className="cursor-arrow"
         width="22"
         height="26"
         viewBox="0 0 22 26"
@@ -65,6 +71,20 @@ export function Cursor() {
         xmlns="http://www.w3.org/2000/svg"
       >
         <path d="M1.5 1.5L1.5 19L6 14.5L9 22L11.5 21L8.5 13.5H15L1.5 1.5Z" fill="#22d3ee" />
+      </svg>
+      {/* /slowniczek only (CSS swaps them): a fountain-pen nib in ink, tip at the hotspot */}
+      <svg
+        className="cursor-nib"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M1.5 1.5L11 5.5L21 15.5L15.5 21L5.5 11L1.5 1.5Z" fill="#2a2018" />
+        <path d="M1.5 1.5L8.2 8.2" stroke="#f3ead3" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="8.6" cy="8.6" r="1.6" fill="#f3ead3" />
+        <path d="M14 13.5L19 18.5" stroke="#8e2a1e" strokeWidth="2" strokeLinecap="round" />
       </svg>
     </div>
   );

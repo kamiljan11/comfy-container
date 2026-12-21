@@ -15,10 +15,15 @@ export const meta = {
 export const hero = {
   h1: "Słowniczek EJ AJ",
   sub: "Trudne słowa o AI i IT, wyjaśnione po ludzku",
+  plain:
+    "Każde hasło jest napisane prostym językiem, bez żargonu, tak żeby zrozumiała je osoba spoza IT, ale bez spłycania: znaczenie techniczne zostaje prawdziwe.",
   lead: "Fachowcy rozmawiają z AI krócej i dostają więcej. Nie dlatego, że znają sztuczki. Znają słowa.",
   more: "Kiedy wiesz, co to halucynacja, dopisujesz do pytania „podaj źródło”. Kiedy wiesz, co to MVP, prosisz o trzy funkcje zamiast stu. Jedno słowo zmienia polecenie, a polecenie zmienia wynik. Przy każdym haśle są dwa polecenia obok siebie: takie, jakie pisze większość ludzi, i takie, jakie napisałby fachowiec. Skopiuj lepsze i wklej do swojego czatu.",
   series:
     "Słowniczek rośnie. Dopisuję nowe słowa, także te, które zgłaszacie w formularzu na dole strony. Niedługo do haseł dojdą krótkie filmy „Słowniczek EJ AJ”.",
+  followBefore: "Obserwuj ",
+  followLink: "kanał Kamil Jan na YouTube",
+  followAfter: ", żeby być na bieżąco z serią.",
 };
 
 export const ui = {
@@ -53,9 +58,20 @@ export const ui = {
   back: "Wszystkie słowa",
   reportError: "Zgłoś błąd w tym haśle",
   offline: "Jesteś offline. Słowniczek działa dalej z zapisanej kopii.",
-  install:
-    "Dodaj słowniczek do ekranu telefonu: w menu przeglądarki wybierz „Dodaj do ekranu głównego”.",
+  install: "Zainstaluj słowniczek",
+  installHint: "Działa jak aplikacja, także bez internetu.",
+  installIos:
+    "Na iPhonie i iPadzie: otwórz tę stronę w Safari, stuknij Udostępnij (kwadrat ze strzałką w górę), a potem „Do ekranu początkowego”.",
 };
+
+/** What a level means, in one sentence each (Kamil's table, 15.12, SLOWNICZEK-PILOT.v6.md). */
+export const LEVELS = {
+  title: "Poziomy",
+  1: "Poziom 1, czat: dla osoby, która pisze w czacie z AI i nie zna IT. Słowa, które słyszysz przy każdej rozmowie z AI.",
+  2: "Poziom 2, budowanie: dla osoby, która prosi AI o stronę, sklep albo program. Słowa ludzi, którzy budują z AI.",
+  3: "Poziom 3, system: dla osoby, która prowadzi AI przy większym systemie. Słowa specjalistów, o problemach widocznych dopiero przy dużej skali.",
+  order: "Zacznij od poziomu 1. Kolejne zakładają, że znasz słowa z poprzednich.",
+} as const;
 
 export const LEVEL_NAMES = {
   1: "poziom 1: czat",
