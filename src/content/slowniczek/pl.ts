@@ -111,12 +111,12 @@ export const form = {
 export const confirm = {
   metaTitle: "Potwierdź adres | Słowniczek EJ AJ | Kamil Jan",
   title: "Potwierdź swój adres",
-  text: "Kliknij przycisk, żeby potwierdzić, że to Twój adres. Potem przejrzę zgłoszenie i dopiszę Cię do listy kontaktów.",
+  text: "Kliknij przycisk, żeby potwierdzić, że to Twój adres. Potem przejrzę zgłoszenie i, jeśli je przyjmę, dopiszę Cię do listy kontaktów.",
   button: "Potwierdzam",
   sending: "Potwierdzam…",
   doneTitle: "Gotowe, dziękuję",
   doneText:
-    "Adres potwierdzony, dziękuję. Przejrzę zgłoszenie i dopiszę Cię do listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i tylko w ważnych sprawach. Wypiszesz się linkiem w każdym mailu.",
+    "Adres potwierdzony, dziękuję. Przejrzę zgłoszenie i, jeśli je przyjmę, dopiszę Cię do listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i tylko w ważnych sprawach. Wypiszesz się linkiem w każdym mailu.",
   back: "Wróć do słowniczka",
   errors: {
     invalid: "Ten link jest niepełny albo nieprawidłowy. Skopiuj go z maila w całości.",

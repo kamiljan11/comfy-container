@@ -54,6 +54,7 @@ const WORD_RX = /^[\p{L}\p{N}][\p{L}\p{N} .'+#/()-]*$/u;
 const perClient = createLimiter({ windowMs: 10 * 60_000, max: 5 });
 const perClientConfirm = createLimiter({ windowMs: 10 * 60_000, max: 20 });
 const perClientApprove = createLimiter({ windowMs: 10 * 60_000, max: 30 });
+const approvalMailPerEmail = createLimiter({ windowMs: 24 * 60 * 60_000, max: 1 });
 const perRecipient = createLimiter({ windowMs: 24 * 60 * 60_000, max: 2 });
 const allSuggestions = createLimiter({ windowMs: 60 * 60_000, max: 60, maxKeys: 1 });
 
@@ -137,7 +138,7 @@ export function buildThanksEmail(link: string) {
     "Kliknij, żeby potwierdzić, że to Twój adres (link działa 7 dni):",
     link,
     "",
-    "Po potwierdzeniu przejrzę zgłoszenie i dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili linkiem w każdym kolejnym mailu albo pisząc na hello@kamiljan.com.",
+    "Po potwierdzeniu przejrzę zgłoszenie i, jeśli je przyjmę, dopiszę Cię do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i czasem w innej ważnej sprawie, na przykład gdy wypuszczę nowy produkt. Bez newslettera. Wypiszesz się w każdej chwili linkiem w każdym kolejnym mailu albo pisząc na hello@kamiljan.com.",
     "",
     "Znalazłeś błąd w słowniczku albo masz kolejne słowo? Po prostu odpisz na tę wiadomość, trafi prosto do mnie.",
     "",
@@ -203,6 +204,11 @@ export type Deps = {
   secret: string;
   segmentId?: string;
   now: () => number;
+  /**
+   * False when this address already produced an "add to the list?" mail today: a confirmation link
+   * works for 7 days and can be clicked again, which must not flood Kamil's inbox. Omitted = always.
+   */
+  firstApprovalMail?: (email: string, now: number) => boolean;
 };
 
 async function sendEmail(resend: Resend, what: string, msg: Record<string, unknown>) {
@@ -259,6 +265,8 @@ export async function runConfirm(token: string, d: Deps): Promise<ConfirmResult>
     consent: "on",
   });
   if (!n.ok) return { ok: false, error: "invalid" };
+  // a repeated click: the address is confirmed, Kamil already has today's mail about it
+  if (d.firstApprovalMail && !d.firstApprovalMail(v.payload.e, d.now())) return { ok: true };
   // t = the moment the person confirmed: that date is stored as the consent date
   const approve: Payload = { ...v.payload, t: d.now() };
   const token2 = await signPayload(APPROVE_PURPOSE, approve, d.secret);
@@ -307,6 +315,7 @@ function deps(): Deps | null {
     secret: apiKey,
     segmentId: process.env.SLOWNIK_SEGMENT_ID || undefined,
     now: () => Date.now(),
+    firstApprovalMail: (email, now) => approvalMailPerEmail.hit(email.toLowerCase(), now),
   };
 }
 

@@ -158,6 +158,15 @@ describe("runConfirm (the person's click)", () => {
     expect(await runApprove(t, d)).toEqual({ ok: false, error: "invalid" });
     expect(calls).toEqual([]);
   });
+  it("a repeated click the same day mails Kamil only once", async () => {
+    const { d, calls } = fakeDeps();
+    const seen = new Set<string>();
+    d.firstApprovalMail = (email) => !seen.has(email) && Boolean(seen.add(email));
+    const t = await signPayload("slowniczek-confirm", payload, d.secret);
+    expect(await runConfirm(t, d)).toEqual({ ok: true });
+    expect(await runConfirm(t, d)).toEqual({ ok: true });
+    expect(calls).toHaveLength(1);
+  });
   it("reports send-failed when the mail to Kamil cannot go out", async () => {
     const { d } = fakeDeps(false);
     const t = await signPayload("slowniczek-confirm", payload, d.secret);
@@ -310,6 +319,9 @@ describe("suggestWord / confirmSuggestion (env, request, limits)", () => {
     // the person's click saves nothing: one mail, to Kamil
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock.mock.calls[0][0]).toBe("https://api.resend.com/emails");
+    // clicked again: still confirmed, no second mail (one per address per day)
+    expect(await confirmSuggestion(token)).toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     const forged = await signPayload(
       "slowniczek-confirm",
       { e: "anna@example.pl", k: "slowo", w: "RAG", v: CONSENT_VERSION, t: Date.now() },
