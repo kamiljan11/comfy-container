@@ -22,6 +22,10 @@ export function SlowniczekPwa() {
         .register(SW_URL, { scope: SW_SCOPE })
         .then(() => navigator.serviceWorker.ready)
         .then((reg) => {
+          // "save data" on: keep only the pages the person opens, do not fetch the rest up front
+          const conn = (navigator as Navigator & { connection?: { saveData?: boolean } })
+            .connection;
+          if (conn?.saveData) return;
           reg.active?.postMessage({
             type: "precache",
             urls: precacheUrls(ENTRIES.map((e) => e.slug)),

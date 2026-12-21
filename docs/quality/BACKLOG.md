@@ -108,3 +108,5 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
   medium (secrets could reach a local commit unscanned before CI's Gitleaks job catches them on
   push) — flagging for Kamil to decide whether `scripts/setup-hooks.mjs` should chain to the global
   hooks instead of replacing them.
+- "koordynator wniosków" (catalogue, Lv2 role): no definition anywhere; Kamil to say what the role does, then add the entry.
+- PRECACHE_MAX = 400 (src/lib/slowniczek/pwa.ts): above it no entry page is stored up front, only visited ones. At ~350 entries decide: raise it or store only the A-Z list.
