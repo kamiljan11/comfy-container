@@ -1,0 +1,32 @@
+{
+  "slug": "backup",
+  "haslo": "backup",
+  "en": "backup",
+  "wymowa": "bek-ap",
+  "czescMowy": "rzecz.",
+  "krotko": "Kopia zapasowa danych, z której da się je odtworzyć po awarii.",
+  "dluzej": "Sama kopia nie wystarcza. Liczy się to, czy da się z niej coś odzyskać, dlatego fachowcy raz na jakiś czas próbują przywrócić dane z kopii. Dobra kopia leży też w innym miejscu niż oryginał.",
+  "poCo": "Pytasz AI nie tylko o to, czy kopia jest, ale też o to, czy ktoś z niej kiedyś coś odtworzył.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób backup.",
+      "lepiej": "Ustaw codzienną kopię zapasową bazy danych w innym miejscu niż serwer i opisz, jak krok po kroku odtworzyć z niej dane. Potem zróbmy razem próbne odtworzenie."
+    },
+    {
+      "slabo": "Czy mam kopię zapasową?",
+      "lepiej": "Sprawdź, kiedy powstała ostatnia kopia mojej strony, gdzie leży i ile trwałoby odtworzenie z niej wszystkiego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deploy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

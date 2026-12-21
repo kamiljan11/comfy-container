@@ -1,0 +1,33 @@
+{
+  "slug": "api",
+  "haslo": "API",
+  "en": "Application Programming Interface",
+  "wymowa": "a-pe-i, też ej-pi-aj",
+  "czescMowy": "skrót",
+  "krotko": "Umówiony sposób, w jaki jeden program prosi drugi o dane albo o zrobienie czegoś.",
+  "dluzej": "Jak okienko w urzędzie: nie wchodzisz na zaplecze, podajesz wniosek w ustalonej formie i dostajesz odpowiedź. Strona z pogodą pyta serwis pogodowy przez API, sklep pyta operatora płatności.",
+  "poCo": "Wiesz, o co prosić, gdy chcesz połączyć swoją stronę albo arkusz z innym serwisem.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Połącz moją stronę z kalendarzem.",
+      "lepiej": "Sprawdź, czy Kalendarz Google ma API do dodawania wydarzeń. Jeśli tak, wyjaśnij krok po kroku, jak go użyć na mojej stronie i gdzie trzymać klucz, żeby nie wyciekł."
+    },
+    {
+      "slabo": "Weź dane z tej strony.",
+      "lepiej": "Czy ten serwis ma oficjalne API? Jeśli tak, użyj go zamiast kopiowania danych ze strony.",
+      "dlaczego": "Oficjalne API rzadziej się psuje niż kopiowanie ze strony."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["webhook", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

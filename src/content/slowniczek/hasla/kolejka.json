@@ -1,0 +1,31 @@
+{
+  "slug": "kolejka",
+  "haslo": "kolejka",
+  "en": "queue",
+  "czescMowy": "rzecz.",
+  "krotko": "Lista zadań, które program wykonuje po kolei, w swoim tempie.",
+  "dluzej": "Jak numerki w urzędzie: każdy dostaje numer od razu, a okienko obsługuje po kolei. Wysłanie tysiąca maili albo zrobienie miniaturek zdjęć ląduje w kolejce, a strona w tym czasie działa dalej.",
+  "poCo": "Gdy coś trwa długo albo przychodzi naraz, wiesz, że rozwiązaniem może być kolejka, a nie mocniejszy serwer.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wyślij maila do wszystkich klientów.",
+      "lepiej": "Wysyłkę do wszystkich klientów zrób przez kolejkę: po kilkadziesiąt maili naraz, z ponowieniem, gdy wysyłka się nie uda, i z raportem, ile poszło."
+    },
+    {
+      "slabo": "Strona się zawiesza, gdy ktoś wgrywa zdjęcia.",
+      "lepiej": "Przenieś obróbkę wgranych zdjęć do kolejki, żeby strona od razu odpowiadała, a miniatury robiły się w tle."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["webhook"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

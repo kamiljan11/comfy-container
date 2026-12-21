@@ -15,6 +15,8 @@ import { type Lang } from "../i18n";
  *   (src/server/lead.server.ts, createLimiter);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);
  * - fonts load from Google Fonts; the site runs on Vercel;
+ * - the /slowniczek form mails suggestions to Kamil; a given email is stored in Resend only after
+ *   the ticked consent is confirmed by a click (src/server/slowniczekSuggest.server.ts, ADR 0013);
  * - no analytics, no advertising cookies, no newsletter in use.
  * If any of that changes, this file has to change in the same PR.
  *
@@ -32,7 +34,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-12-18";
+export const PRIVACY_UPDATED = "2026-12-21";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -68,6 +70,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go nagrywam.",
           "Po wysłaniu formularza dostajesz mail z linkiem potwierdzającym; do tego czasu strona niczego nie zapisuje. Po kliknięciu zapis trafia na listę kontaktów w usłudze Resend (Resend, Inc., USA) oraz mailem do mojej skrzynki pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. a RODO (Twoja zgoda, wyrażona zapisem i potwierdzona kliknięciem linku). Możesz ją wycofać w każdej chwili, pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Dane z listy usuwam najpóźniej 2 lata po zapisie, jeśli kurs do tego czasu nie ruszy.",
+        ],
+      },
+      {
+        h: "Propozycje słów do słowniczka",
+        p: [
+          "Formularz pod słowniczkiem (/slowniczek) zbiera słowo albo nazwę hasła z błędem, opcjonalnie opis (gdzie usłyszałeś słowo albo co jest nie tak) i opcjonalnie adres e-mail. Zgłoszenie trafia od razu mailem do mojej skrzynki przez usługę Resend; jeśli podasz e-mail, jest w tym mailu, żebym mógł Ci odpisać w sprawie zgłoszenia.",
+          "Jeśli podasz e-mail, musisz zaznaczyć zgodę i dostajesz mail z podziękowaniem i linkiem do potwierdzenia; do kliknięcia nie dopisuję Cię do listy kontaktów. Po kliknięciu zapisuję adres, zgłoszone słowo, datę i wersję treści zgody na liście kontaktów w usłudze Resend (Resend, Inc., USA). Piszę, gdy Twoje słowo trafi do słowniczka, i w innych ważnych sprawach, na przykład gdy wypuszczam nowy produkt (kurs, narzędzie) albo gdy coś ważnego się zmienia. Nie wysyłam newslettera.",
+          "Podstawa prawna: art. 6 ust. 1 lit. a RODO (zgoda zaznaczona w formularzu i potwierdzona kliknięciem w mailu). Możesz ją wycofać w każdej chwili linkiem w każdym mailu albo pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Adres usuwam najpóźniej 2 lata po ostatnim kontakcie.",
         ],
       },
       {
@@ -135,6 +145,14 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am recording it for.",
           "After you send the form you get an email with a confirmation link; until you click it the site stores nothing. After the click the signup is saved to a contact list at Resend (Resend, Inc., USA) and sent to my inbox by email. The site has no database of its own.",
           "Legal basis: Art. 6(1)(a) GDPR (your consent, given by signing up and confirmed by clicking the link). You can withdraw it at any time by writing to hello@kamiljan.com, and I remove your address from the list. If the course has not opened within 2 years of your signup, I delete it.",
+        ],
+      },
+      {
+        h: "Word suggestions for the dictionary",
+        p: [
+          "The form under the dictionary (/slowniczek) collects a word or the name of an entry with an error, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
+          "If you give an email address, you must tick the consent, and you get a thank-you email with a confirmation link; until you click it I do not add you to the contact list. After the click I save the address, the word, the date and the version of the consent text to a contact list at Resend (Resend, Inc., USA). I write when your word is added to the dictionary and about other important things, for example when I release a new product (a course, a tool) or when something important changes. I do not send newsletters.",
+          "Legal basis: Art. 6(1)(a) GDPR (consent ticked in the form and confirmed by clicking the link). You can withdraw it at any time with the link in every email or by writing to hello@kamiljan.com, and I remove your address from the list. I delete the address at the latest 2 years after our last contact.",
         ],
       },
       {

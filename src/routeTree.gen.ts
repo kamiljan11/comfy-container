@@ -23,6 +23,9 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as KursPotwierdzRouteImport } from './routes/kurs_.potwierdz'
 import { Route as ObszaryIndexRouteImport } from './routes/obszary.index'
 import { Route as ObszarySlugRouteImport } from './routes/obszary.$slug'
+import { Route as SlowniczekIndexRouteImport } from './routes/slowniczek.index'
+import { Route as SlowniczekSlugRouteImport } from './routes/slowniczek.$slug'
+import { Route as SlowniczekPotwierdzRouteImport } from './routes/slowniczek.potwierdz'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi.index'
 import { Route as UslugiSlugRouteImport } from './routes/uslugi.$slug'
 
@@ -96,6 +99,21 @@ const ObszarySlugRoute = ObszarySlugRouteImport.update({
   path: '/obszary/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlowniczekIndexRoute = SlowniczekIndexRouteImport.update({
+  id: '/slowniczek/',
+  path: '/slowniczek/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlowniczekSlugRoute = SlowniczekSlugRouteImport.update({
+  id: '/slowniczek/$slug',
+  path: '/slowniczek/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlowniczekPotwierdzRoute = SlowniczekPotwierdzRouteImport.update({
+  id: '/slowniczek/potwierdz',
+  path: '/slowniczek/potwierdz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UslugiIndexRoute = UslugiIndexRouteImport.update({
   id: '/uslugi/',
   path: '/uslugi/',
@@ -120,9 +138,12 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
+  '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/obszary/': typeof ObszaryIndexRoute
+  '/slowniczek/': typeof SlowniczekIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
 }
 export interface FileRoutesByTo {
@@ -138,9 +159,12 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
+  '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog': typeof BlogIndexRoute
   '/obszary': typeof ObszaryIndexRoute
+  '/slowniczek': typeof SlowniczekIndexRoute
   '/uslugi': typeof UslugiIndexRoute
 }
 export interface FileRoutesById {
@@ -157,9 +181,12 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs_/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
+  '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/obszary/': typeof ObszaryIndexRoute
+  '/slowniczek/': typeof SlowniczekIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
 }
 export interface FileRouteTypes {
@@ -177,9 +204,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
+    | '/slowniczek/$slug'
+    | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog/'
     | '/obszary/'
+    | '/slowniczek/'
     | '/uslugi/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -195,9 +225,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
+    | '/slowniczek/$slug'
+    | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog'
     | '/obszary'
+    | '/slowniczek'
     | '/uslugi'
   id:
     | '__root__'
@@ -213,9 +246,12 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/kurs_/potwierdz'
     | '/obszary/$slug'
+    | '/slowniczek/$slug'
+    | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog/'
     | '/obszary/'
+    | '/slowniczek/'
     | '/uslugi/'
   fileRoutesById: FileRoutesById
 }
@@ -232,9 +268,12 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   KursPotwierdzRoute: typeof KursPotwierdzRoute
   ObszarySlugRoute: typeof ObszarySlugRoute
+  SlowniczekSlugRoute: typeof SlowniczekSlugRoute
+  SlowniczekPotwierdzRoute: typeof SlowniczekPotwierdzRoute
   UslugiSlugRoute: typeof UslugiSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ObszaryIndexRoute: typeof ObszaryIndexRoute
+  SlowniczekIndexRoute: typeof SlowniczekIndexRoute
   UslugiIndexRoute: typeof UslugiIndexRoute
 }
 
@@ -338,6 +377,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObszarySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/slowniczek/': {
+      id: '/slowniczek/'
+      path: '/slowniczek'
+      fullPath: '/slowniczek/'
+      preLoaderRoute: typeof SlowniczekIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slowniczek/$slug': {
+      id: '/slowniczek/$slug'
+      path: '/slowniczek/$slug'
+      fullPath: '/slowniczek/$slug'
+      preLoaderRoute: typeof SlowniczekSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slowniczek/potwierdz': {
+      id: '/slowniczek/potwierdz'
+      path: '/slowniczek/potwierdz'
+      fullPath: '/slowniczek/potwierdz'
+      preLoaderRoute: typeof SlowniczekPotwierdzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uslugi/': {
       id: '/uslugi/'
       path: '/uslugi'
@@ -368,9 +428,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   KursPotwierdzRoute: KursPotwierdzRoute,
   ObszarySlugRoute: ObszarySlugRoute,
+  SlowniczekSlugRoute: SlowniczekSlugRoute,
+  SlowniczekPotwierdzRoute: SlowniczekPotwierdzRoute,
   UslugiSlugRoute: UslugiSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ObszaryIndexRoute: ObszaryIndexRoute,
+  SlowniczekIndexRoute: SlowniczekIndexRoute,
   UslugiIndexRoute: UslugiIndexRoute,
 }
 export const routeTree = rootRouteImport

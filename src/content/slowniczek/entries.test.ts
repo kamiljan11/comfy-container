@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { parseEntries } from "../../lib/slowniczek/entry";
+import { ENTRIES, PARSE_PROBLEMS } from "./index";
+
+describe("slowniczek entries (hasla/*.json)", () => {
+  it("every file passes the schema, matches its file name and links only to existing words", () => {
+    expect(PARSE_PROBLEMS).toEqual([]);
+    expect(ENTRIES.length).toBeGreaterThanOrEqual(16);
+  });
+
+  it("each level of the series is present", () => {
+    expect(new Set(ENTRIES.map((e) => e.poziom))).toEqual(new Set([1, 2, 3]));
+  });
+
+  it("a better prompt is never the same as the weak one", () => {
+    for (const e of ENTRIES) for (const p of e.prompty) expect(p.lepiej).not.toBe(p.slabo);
+  });
+});
+
+describe("parseEntries", () => {
+  const ok = ENTRIES[0];
+  it("reports a missing field and skips the file instead of throwing", () => {
+    const { entries, problems } = parseEntries({ "./hasla/zly.json": { slug: "zly" } });
+    expect(entries).toEqual([]);
+    expect(problems[0].file).toBe("./hasla/zly.json");
+  });
+  it("reports a slug that does not match the file name", () => {
+    const { problems } = parseEntries({ "./hasla/inny.json": ok });
+    expect(problems[0].problem).toMatch(/file name/);
+  });
+  it("reports a related word that does not exist", () => {
+    const { problems } = parseEntries({
+      [`./hasla/${ok.slug}.json`]: { ...ok, powiazane: ["nie-ma"] },
+    });
+    expect(problems.some((p) => p.problem.includes("nie-ma"))).toBe(true);
+  });
+  it("rejects fewer than two weak/better pairs", () => {
+    const { problems } = parseEntries({
+      [`./hasla/${ok.slug}.json`]: { ...ok, prompty: [ok.prompty[0]], powiazane: [] },
+    });
+    expect(problems.length).toBe(1);
+  });
+});

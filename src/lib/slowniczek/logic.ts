@@ -1,0 +1,98 @@
+import type { CategoryId, Entry, Level } from "./entry";
+
+/**
+ * Pure logic of /slowniczek: search, Polish A-Z, word of the day, random pick. No DOM, no clock:
+ * the date and the random number come in as arguments, so every rule is unit-tested.
+ */
+
+const COLLATOR = new Intl.Collator("pl", { sensitivity: "base" });
+
+/** Lower case without Polish marks: "Dług" -> "dlug", "źródło" -> "zrodlo". */
+export function fold(s: string): string {
+  return s.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/\p{M}/gu, "").trim();
+}
+
+/** Polish alphabetical order (ł after l, ś after s), by the headword. */
+export function sortPl(entries: readonly Entry[]): Entry[] {
+  return [...entries].sort((a, b) => COLLATOR.compare(a.haslo, b.haslo));
+}
+
+/** First letter of the headword, upper case, Polish letters kept ("Ł" is its own group). */
+export function letterOf(e: Entry): string {
+  return e.haslo.charAt(0).toLocaleUpperCase("pl");
+}
+
+/** Entries grouped under their first letter, groups and entries in Polish order. */
+export function groupAZ(entries: readonly Entry[]): { letter: string; entries: Entry[] }[] {
+  const groups = new Map<string, Entry[]>();
+  for (const e of sortPl(entries)) {
+    const l = letterOf(e);
+    groups.set(l, [...(groups.get(l) ?? []), e]);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => COLLATOR.compare(a, b))
+    .map(([letter, list]) => ({ letter, entries: list }));
+}
+
+export type Filter = { q: string; category: CategoryId | "all"; level: Level | "all" };
+
+/**
+ * Filters by category and level, then by the query. Ranking: headword starts with the query,
+ * then headword or English name contains it, then the definitions do. Marks are ignored both ways.
+ */
+export function searchEntries(entries: readonly Entry[], f: Filter): Entry[] {
+  const pool = sortPl(entries).filter(
+    (e) =>
+      (f.category === "all" || e.kategoria === f.category) &&
+      (f.level === "all" || e.poziom === f.level),
+  );
+  const q = fold(f.q);
+  if (!q) return pool;
+  const rank = (e: Entry): number => {
+    const head = fold(e.haslo);
+    if (head.startsWith(q)) return 0;
+    if (head.includes(q) || fold(e.en ?? "").includes(q)) return 1;
+    if (fold(`${e.krotko} ${e.dluzej}`).includes(q)) return 2;
+    return -1;
+  };
+  return pool
+    .map((e) => ({ e, r: rank(e) }))
+    .filter((x) => x.r >= 0)
+    .sort((a, b) => a.r - b.r)
+    .map((x) => x.e);
+}
+
+/** "YYYY-MM-DD" of `now` in Poland, the same on the server and in any visitor's browser. */
+export function dayKey(now: Date, timeZone = "Europe/Warsaw"): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/**
+ * The word of the day: the same for everybody on a given day, offline too. Days walk the list
+ * with a prime step, so neighbours in the alphabet do not follow each other.
+ */
+export function wordOfDay(entries: readonly Entry[], key: string): Entry | undefined {
+  const list = [...entries].sort((a, b) => a.slug.localeCompare(b.slug));
+  if (list.length === 0) return undefined;
+  const [y, m, d] = key.split("-").map(Number);
+  const day = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+  const step = list.length % 7 === 0 ? 1 : 7;
+  return list[(((day * step) % list.length) + list.length) % list.length];
+}
+
+/** A random entry other than `currentSlug` (when there is another). `rnd` in [0, 1). */
+export function pickRandom(
+  entries: readonly Entry[],
+  currentSlug: string | undefined,
+  rnd: number,
+): Entry | undefined {
+  const others = entries.filter((e) => e.slug !== currentSlug);
+  const pool = others.length > 0 ? others : entries;
+  if (pool.length === 0) return undefined;
+  return pool[Math.min(pool.length - 1, Math.floor(rnd * pool.length))];
+}

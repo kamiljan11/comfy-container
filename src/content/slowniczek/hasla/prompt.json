@@ -1,0 +1,41 @@
+{
+  "slug": "prompt",
+  "haslo": "prompt",
+  "czescMowy": "rzecz.",
+  "krotko": "Polecenie, które wpisujesz w czat.",
+  "dluzej": "Wszystko, co piszesz do AI, żeby coś dla Ciebie zrobiło. Im więcej konkretów (dla kogo, po co, jakim tonem, jak długo), tym mniej AI musi zgadywać.",
+  "poCo": "Dostajesz gotowy tekst za pierwszym razem, zamiast poprawiać go pięć razy.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz maila do szefa.",
+      "lepiej": "Napisz krótkiego, uprzejmego maila do szefa, że w piątek biorę wolne. Najwyżej trzy zdania.",
+      "dlaczego": "Mówisz, do kogo, po co, jakim tonem i jak długo."
+    },
+    {
+      "slabo": "Ułóż mi plan treningu.",
+      "lepiej": "Zanim ułożysz mi plan treningu, zadaj mi pytania o to, czego potrzebujesz.",
+      "dlaczego": "Nie musisz wiedzieć, co dopisać: AI samo o to zapyta."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Polecenie do budowania: cel, ograniczenia i kryteria, po których poznasz, że gotowe."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Prompt systemowy agenta i sprawdzanie promptów na zestawie przykładów."
+    }
+  ],
+  "powiazane": ["kontekst", "persona", "few-shot"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „prompt”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "webhook",
+  "haslo": "webhook",
+  "en": "webhook",
+  "wymowa": "łeb-huk",
+  "czescMowy": "rzecz.",
+  "krotko": "Powiadomienie, które jeden serwis sam wysyła do Twojego programu, gdy coś się wydarzy.",
+  "dluzej": "Zamiast co minutę dzwonić do sklepu z pytaniem, czy paczka już jest, zostawiasz numer i sklep sam dzwoni. Tak działa webhook: płatność przeszła, przyszło zamówienie, i Twój program dostaje wiadomość od razu.",
+  "poCo": "Wiesz, jak poprosić AI o połączenie dwóch serwisów tak, żeby reagowały od razu, bez ręcznego sprawdzania.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Niech mój arkusz wie o nowych zamówieniach.",
+      "lepiej": "Sprawdź, czy mój sklep wysyła webhook o nowym zamówieniu. Jeśli tak, ustaw, żeby każde zamówienie trafiało jako nowy wiersz do arkusza."
+    },
+    {
+      "slabo": "Podłącz płatności.",
+      "lepiej": "Obsłuż webhook o płatności tak, żeby ta sama wiadomość przysłana dwa razy nie zapisała zamówienia podwójnie, i sprawdzaj, czy przyszła naprawdę od operatora płatności.",
+      "dlaczego": "Serwisy czasem wysyłają to samo powiadomienie dwa razy, a ktoś może podszyć się pod operatora."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "kolejka"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

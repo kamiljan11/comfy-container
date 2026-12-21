@@ -1,0 +1,32 @@
+{
+  "slug": "mvp",
+  "haslo": "MVP",
+  "en": "Minimum Viable Product",
+  "wymowa": "em-wi-pi",
+  "czescMowy": "skrót",
+  "krotko": "Najmniejsza wersja produktu, która już rozwiązuje jeden prawdziwy problem.",
+  "dluzej": "Sklep bez programu lojalnościowego, ale taki, w którym da się zapłacić. Reszta funkcji czeka, aż pierwsza wersja się sprawdzi.",
+  "poCo": "AI zbuduje Ci trzy działające funkcje szybciej i porządniej niż sto naraz.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób mi aplikację do rezerwacji wizyt z płatnościami, czatem, programem lojalnościowym i raportami.",
+      "lepiej": "Zbuduj MVP aplikacji do rezerwacji wizyt: tylko kalendarz, formularz rezerwacji i mail z potwierdzeniem. Resztę zapisz w pliku „na później”."
+    },
+    {
+      "slabo": "Dodaj jeszcze eksport do Excela.",
+      "lepiej": "Zanim dodasz nową funkcję, powiedz, czy jest potrzebna w MVP, czy może poczekać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dlug-technologiczny", "deploy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „MVP”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

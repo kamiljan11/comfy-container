@@ -1,0 +1,32 @@
+{
+  "slug": "few-shot",
+  "haslo": "few-shot",
+  "en": "few-shot prompting",
+  "wymowa": "fju szot",
+  "czescMowy": "rzecz.",
+  "krotko": "Kilka przykładów w poleceniu zamiast długiego opisu.",
+  "dluzej": "Pokazujesz AI dwa albo trzy gotowe przykłady, a ono robi następny w tym samym stylu. Z przykładów łapie długość, ton i żart lepiej niż z samego opisu.",
+  "poCo": "Dostajesz teksty w swoim stylu bez tłumaczenia, czym jest Twój styl.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz zabawne życzenia dla Ani.",
+      "lepiej": "Napisz życzenia dla Ani, która kocha góry, w stylu tych dwóch: „Wszystkiego dobrego, Basiu, i więcej kawy niż poniedziałków.” „Sto lat, Marku, i szybkiego internetu wszędzie.”"
+    },
+    {
+      "slabo": "Opisz kubek termiczny do sklepu.",
+      "lepiej": "Oto dwa opisy z mojego sklepu: (wklej opis 1) (wklej opis 2). Napisz w tym samym stylu i tej samej długości opis kubka termicznego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prompt", "persona"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, odcinek „few-shot”",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,77 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import slwCss from "../slowniczek.css?url";
+import { ENTRIES, getEntry } from "../content/slowniczek";
+import { SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
+import { pageMeta } from "../lib/seo";
+import { EntryView } from "../components/slowniczek/EntryView";
+import { SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { pwaHead } from "../lib/slowniczek/pwa";
+
+/** /slowniczek/<slug>: one entry of the dictionary, with neighbours in A-Z order. */
+export const Route = createFileRoute("/slowniczek/$slug")({
+  loader: ({ params }) => {
+    if (!getEntry(params.slug)) throw notFound();
+  },
+  head: ({ params }) => {
+    const e = getEntry(params.slug);
+    const url = `${SITE_URL}/slowniczek/${params.slug}`;
+    return {
+      meta: e
+        ? [
+            ...pageMeta({
+              title: `${e.haslo}: co to znaczy | ${TITLE}`,
+              description: `${e.krotko} ${e.poCo}`.slice(0, 300),
+              url,
+              locale: "pl_PL",
+            }),
+            ...pwaHead.meta,
+          ]
+        : [{ title: `${TITLE} | Kamil Jan` }],
+      links: [
+        { rel: "stylesheet", href: slwCss },
+        { rel: "canonical", href: url },
+        ...pwaHead.links,
+      ],
+    };
+  },
+  component: EntryPage,
+});
+
+function EntryPage() {
+  const { slug } = Route.useParams();
+  const e = getEntry(slug);
+  if (!e) return null; // the loader already threw notFound
+  const i = ENTRIES.findIndex((x) => x.slug === slug);
+  const prev = ENTRIES[i - 1];
+  const next = ENTRIES[i + 1];
+  return (
+    <main className="slw-page" lang="pl">
+      <SlowniczekPwa />
+      <div className="slw-wrap slw-entry-page">
+        <p className="slw-crumbs">
+          <Link to="/slowniczek">← {ui.back}</Link> · {TITLE}
+        </p>
+        <EntryView e={e} />
+        <p className="slw-report">
+          <Link to="/slowniczek" search={{ zglos: "blad", haslo: e.slug }} hash="zglos">
+            {ui.reportError}
+          </Link>
+        </p>
+        <nav className="slw-pager" aria-label={ui.pagerNav}>
+          {prev ? (
+            <Link to="/slowniczek/$slug" params={{ slug: prev.slug }} rel="prev">
+              ← {prev.haslo}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link to="/slowniczek/$slug" params={{ slug: next.slug }} rel="next">
+              {next.haslo} →
+            </Link>
+          )}
+        </nav>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "rag",
+  "haslo": "RAG",
+  "en": "Retrieval-Augmented Generation",
+  "wymowa": "rag",
+  "czescMowy": "skrót",
+  "krotko": "AI najpierw szuka w Twoich dokumentach, a dopiero potem odpowiada.",
+  "dluzej": "System wybiera z bazy kilka fragmentów pasujących do pytania i podaje je AI razem z pytaniem. AI odpowiada na ich podstawie, a nie z pamięci, i może wskazać, skąd to wzięło.",
+  "poCo": "Tak powstaje czatbot, który odpowiada z regulaminu firmy albo z instrukcji, a nie z ogólnej wiedzy.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób czatbota, który zna naszą firmę.",
+      "lepiej": "Zbuduj czatbota w podejściu RAG: odpowiada tylko na podstawie dokumentów z folderu „baza”, przy każdej odpowiedzi podaje nazwę dokumentu, a jak nie znajdzie odpowiedzi, mówi, że nie wie."
+    },
+    {
+      "slabo": "(wklejasz 300 stron do jednego czatu)",
+      "lepiej": "Podziel te dokumenty na fragmenty według sekcji i przy każdym pytaniu wyszukuj tylko pasujące fragmenty."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Chunking, czyli jak dzielić dokumenty na fragmenty, żeby wyszukiwanie trafiało."
+    }
+  ],
+  "powiazane": ["halucynacja", "kontekst"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}
