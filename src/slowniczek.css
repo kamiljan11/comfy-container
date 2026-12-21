@@ -660,3 +660,12 @@ abbr[title] {
 .slw-install-compact {
   margin: 18px 0 0;
 }
+
+.slw-noen {
+  margin: 0;
+  padding: 10px 20px;
+  text-align: center;
+  font: 16px/1.4 var(--font-body);
+  background: var(--s-ink);
+  color: var(--s-paper, #f3ead3);
+}

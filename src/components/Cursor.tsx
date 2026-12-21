@@ -1,6 +1,14 @@
 import { useEffect, useRef } from "react";
 
 /**
+ * Fields that show the native I-beam. Same list as the `cursor: text` rule in site.css: CSS and TS
+ * cannot share a selector, so e2e/cursor.spec.ts checks both sides agree. Selects and checkboxes are
+ * not text fields.
+ */
+export const TEXT_FIELDS =
+  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
+
+/**
  * Custom SVG pointer. The stylesheet sets `cursor: none` on body, links and
  * buttons globally, so this has to render on every page — while it lived
  * inside the homepage route, /cv, /claude, /case-studies and /uslugi/* showed
@@ -20,10 +28,6 @@ import { useEffect, useRef } from "react";
  * Hidden by CSS on touch screens ((hover: none), (pointer: coarse)), which have no pointer to replace.
  * Not by width: a narrow desktop window still has a mouse, and body keeps cursor: none.
  */
-/** Fields that show the native I-beam (same list as in site.css). Selects and checkboxes are not text. */
-export const TEXT_FIELDS =
-  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
-
 export function Cursor() {
   const ptrRef = useRef<HTMLDivElement>(null);
 

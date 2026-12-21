@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ENTRIES } from "../../content/slowniczek";
+import { useLang } from "../../hooks/useLang";
 import { ui } from "../../content/slowniczek/pl";
 import {
   installMode,
@@ -131,5 +132,19 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
       {!compact && <span className="slw-install-hint">{ui.installHint}</span>}
       {mode === "ios" && showIos && <p className="slw-install-ios">{ui.installIos}</p>}
     </div>
+  );
+}
+
+/** Shown in English on top when the visitor chose English: the dictionary has no English version yet. */
+export const NO_EN_YET = "This dictionary is in Polish for now; the English version is coming.";
+
+/** The site language stays as chosen; only this page says it is Polish-only (until the EN version). */
+export function NoEnglishYet() {
+  const [lang] = useLang("pl");
+  if (lang !== "en") return null;
+  return (
+    <p className="slw-noen" lang="en" role="note">
+      {NO_EN_YET}
+    </p>
   );
 }

@@ -25,7 +25,7 @@ import {
 import { pageMeta } from "../lib/seo";
 import { EntryMeta } from "../components/slowniczek/EntryView";
 import { SuggestForm } from "../components/slowniczek/SuggestForm";
-import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, NoEnglishYet, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { pwaHead } from "../lib/slowniczek/pwa";
 import type { SuggestKind } from "../server/slowniczekSuggest.server";
 
@@ -92,6 +92,7 @@ function SlowniczekPage() {
 
   return (
     <main className="slw-page" lang="pl">
+      <NoEnglishYet />
       <SlowniczekPwa />
       <header className="slw-mast">
         <div className="slw-wrap">

@@ -165,3 +165,19 @@ test("the series note links to the YouTube channel and the levels are explained"
   await expect(page.locator(".slw-levels li")).toHaveCount(3);
   await expect(page.getByText(/bez spłycania/)).toBeVisible();
 });
+
+test("?lang=en says the dictionary is Polish-only for now; the content stays lang=pl", async ({
+  page,
+}) => {
+  for (const path of ["/slowniczek?lang=en", "/slowniczek/rag?lang=en"]) {
+    await page.goto(path);
+    const note = page.getByText(
+      "This dictionary is in Polish for now; the English version is coming.",
+    );
+    await expect(note).toBeVisible();
+    await expect(note).toHaveAttribute("lang", "en");
+    await expect(page.locator("main.slw-page")).toHaveAttribute("lang", "pl");
+  }
+  await page.goto("/slowniczek?lang=pl");
+  await expect(page.getByText(/English version is coming/)).toHaveCount(0);
+});

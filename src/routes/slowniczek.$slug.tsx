@@ -4,7 +4,7 @@ import { ENTRIES, getEntry } from "../content/slowniczek";
 import { SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { EntryView } from "../components/slowniczek/EntryView";
-import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, NoEnglishYet, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { pwaHead } from "../lib/slowniczek/pwa";
 
 /** /slowniczek/<slug>: one entry of the dictionary, with neighbours in A-Z order. */
@@ -46,6 +46,7 @@ function EntryPage() {
   const next = ENTRIES[i + 1];
   return (
     <main className="slw-page" lang="pl">
+      <NoEnglishYet />
       <SlowniczekPwa />
       <div className="slw-wrap slw-entry-page">
         <p className="slw-crumbs">
