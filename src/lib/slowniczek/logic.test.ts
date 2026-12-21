@@ -160,6 +160,16 @@ describe("linkMentions", () => {
   it("does not match inside a longer word", () => {
     expect(linkMentions("Fragmentaryczne RAGi", all, "x")).toEqual(["Fragmentaryczne RAGi"]);
   });
+  it("matches terms with punctuation as written: Next.js, CI/CD", () => {
+    const more = [e("next-js", "Next.js"), e("ci-cd", "CI/CD")];
+    expect(linkMentions("Strona w Next.js, wdrażana przez CI/CD.", more, "x")).toEqual([
+      "Strona w ",
+      { slug: "next-js", text: "Next.js" },
+      ", wdrażana przez ",
+      { slug: "ci-cd", text: "CI/CD" },
+      ".",
+    ]);
+  });
   it("returns plain text when nothing is mentioned", () => {
     expect(linkMentions("Nic tu nie ma.", all, "x")).toEqual(["Nic tu nie ma."]);
   });

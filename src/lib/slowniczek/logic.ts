@@ -100,19 +100,66 @@ export function pickRandom(
 /** A piece of entry text: plain, or a mention of another entry that becomes a link. */
 export type Piece = string | { slug: string; text: string };
 
-const LETTER = "\\p{L}\\p{N}";
-const escapeRx = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** A run of letters/digits, or a run of anything else; the text is the two, alternating. */
+type Tok = { s: string; word: boolean; at: number };
+const TOKEN = /[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu;
 
-/**
- * Pattern for one term: Polish words of 5+ letters also match their case endings
- * ("kolejka" -> "kolejki", "kolejkę"); short words, abbreviations and names match as written.
- */
-function termPattern(term: string): string {
-  return term
-    .trim()
-    .split(/\s+/)
-    .map((w) => (/^\p{Ll}{5,}$/u.test(w) ? `${escapeRx(w.slice(0, -1))}\\p{L}{0,3}` : escapeRx(w)))
-    .join("\\s+");
+function tokens(text: string): Tok[] {
+  return [...text.matchAll(TOKEN)].map((m) => ({
+    s: m[0],
+    word: /^[\p{L}\p{N}]/u.test(m[0]),
+    at: m.index ?? 0,
+  }));
+}
+
+/** One word of a term. Lowercase Polish words of 5+ letters also take a case ending of up to 3
+ *  letters ("kolejka" -> "kolejki", "kolejkę"); short words, abbreviations and names match as written. */
+type TermWord = { stem: string; maxExtra: number };
+type TermTok = { word: true; w: TermWord } | { word: false; sep: string };
+
+function termTokens(term: string): TermTok[] {
+  return tokens(term.trim()).map((t) =>
+    t.word
+      ? {
+          word: true as const,
+          w: /^\p{Ll}{5,}$/u.test(t.s)
+            ? { stem: t.s.slice(0, -1).toLowerCase(), maxExtra: 3 }
+            : { stem: t.s.toLowerCase(), maxExtra: 0 },
+        }
+      : { word: false as const, sep: t.s },
+  );
+}
+
+const isSpace = (s: string) => /^\s+$/u.test(s);
+
+function wordMatches(text: string, w: TermWord): boolean {
+  const t = text.toLowerCase();
+  if (!t.startsWith(w.stem)) return false;
+  const extra = t.length - w.stem.length;
+  return extra <= w.maxExtra && (extra === 0 || /^\p{L}+$/u.test(t.slice(w.stem.length)));
+}
+
+/** Where `term` first occurs in `toks` as whole words: [start, end) in the text, or null. Pure. */
+function findTerm(toks: readonly Tok[], term: readonly TermTok[]): [number, number] | null {
+  if (!term.length || !term[0].word) return null;
+  for (let i = 0; i < toks.length; i++) {
+    let k = 0;
+    let j = i;
+    for (; k < term.length && j < toks.length; k++, j++) {
+      const tt = term[k];
+      const tk = toks[j];
+      if (tt.word) {
+        if (!tk.word || !wordMatches(tk.s, tt.w)) break;
+      } else if (tk.word || !(tk.s === tt.sep || (isSpace(tk.s) && isSpace(tt.sep)))) {
+        break;
+      }
+    }
+    if (k === term.length) {
+      const last = toks[j - 1];
+      return [toks[i].at, last.at + last.s.length];
+    }
+  }
+  return null;
 }
 
 /**
@@ -121,7 +168,7 @@ function termPattern(term: string): string {
  */
 const NO_AUTO_LINK = new Set(["funkcja"]);
 
-const linkIndex = new WeakMap<readonly Entry[], { slug: string; rx: RegExp }[]>();
+const linkIndex = new WeakMap<readonly Entry[], { slug: string; term: TermTok[] }[]>();
 
 function indexFor(entries: readonly Entry[]) {
   let idx = linkIndex.get(entries);
@@ -134,10 +181,7 @@ function indexFor(entries: readonly Entry[]) {
           .map((t) => ({ slug: e.slug, t })),
       );
     terms.sort((a, b) => b.t.length - a.t.length); // "model AI" before "AI"
-    idx = terms.map(({ slug, t }) => ({
-      slug,
-      rx: new RegExp(`(?<![${LETTER}])${termPattern(t)}(?![${LETTER}])`, "iu"),
-    }));
+    idx = terms.map(({ slug, t }) => ({ slug, term: termTokens(t) }));
     linkIndex.set(entries, idx);
   }
   return idx;
@@ -150,12 +194,12 @@ function indexFor(entries: readonly Entry[]) {
 export function linkMentions(text: string, entries: readonly Entry[], selfSlug: string): Piece[] {
   const hits: { start: number; end: number; slug: string }[] = [];
   const seen = new Set<string>([selfSlug]);
-  for (const { slug, rx } of indexFor(entries)) {
+  const toks = tokens(text);
+  for (const { slug, term } of indexFor(entries)) {
     if (seen.has(slug)) continue;
-    const m = rx.exec(text);
+    const m = findTerm(toks, term);
     if (!m) continue;
-    const start = m.index;
-    const end = start + m[0].length;
+    const [start, end] = m;
     if (hits.some((h) => start < h.end && end > h.start)) continue;
     hits.push({ start, end, slug });
     seen.add(slug);
