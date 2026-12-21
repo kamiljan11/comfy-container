@@ -23,6 +23,9 @@ export const Route = createFileRoute("/slowniczek/$slug")({
               description: `${e.krotko} ${e.poCo}`.slice(0, 300),
               url,
               locale: "pl_PL",
+              // a card with the headword, English name and one-line definition (scripts/slowniczek-og.mjs)
+              image: `${SITE_URL}/og/slowniczek/${e.slug}.jpg`,
+              imageAlt: `${e.haslo}: ${e.krotko}`,
             }),
             ...pwaHead.meta,
           ]

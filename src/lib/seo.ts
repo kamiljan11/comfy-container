@@ -18,12 +18,22 @@ export type PageMetaInput = {
    * site-wide picture is used.
    */
   image?: string;
+  /** Alt text of the picture, when it is not a screenshot (e.g. the /slowniczek cards). */
+  imageAlt?: string;
 };
 
 export type MetaTag =
   { title: string } | { name: string; content: string } | { property: string; content: string };
 
-export function pageMeta({ title, description, url, locale, image }: PageMetaInput): MetaTag[] {
+export function pageMeta({
+  title,
+  description,
+  url,
+  locale,
+  image,
+  imageAlt,
+}: PageMetaInput): MetaTag[] {
+  const alt = imageAlt ?? `Screenshot: ${title}`;
   const tags: MetaTag[] = [
     { title },
     { name: "description", content: description },
@@ -39,9 +49,9 @@ export function pageMeta({ title, description, url, locale, image }: PageMetaInp
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: `Screenshot: ${title}` },
+      { property: "og:image:alt", content: alt },
       { name: "twitter:image", content: image },
-      { name: "twitter:image:alt", content: `Screenshot: ${title}` },
+      { name: "twitter:image:alt", content: alt },
     );
   }
   return tags;

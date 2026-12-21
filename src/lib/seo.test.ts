@@ -51,6 +51,19 @@ describe("pageMeta", () => {
       name: "twitter:image:alt",
       content: "Screenshot: T",
     });
+    // a drawn card (not a screenshot) says what it shows
+    const card = pageMeta({
+      title: "T",
+      description: "D",
+      url: "u",
+      image: "i",
+      imageAlt: "RAG: x",
+    });
+    expect(find(card, "og:image:alt")).toEqual({ property: "og:image:alt", content: "RAG: x" });
+    expect(find(card, "twitter:image:alt")).toEqual({
+      name: "twitter:image:alt",
+      content: "RAG: x",
+    });
     const none = pageMeta({ title: "T", description: "D", url: "u" });
     expect(find(none, "og:image")).toBeUndefined();
     expect(find(none, "twitter:image")).toBeUndefined();

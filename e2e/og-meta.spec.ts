@@ -99,3 +99,33 @@ test("pages shared on LinkedIn show a screenshot of themselves, served as a 1200
     expect([png.readUInt32BE(16), png.readUInt32BE(20)], name).toEqual([1200, 630]);
   }
 });
+
+// JPEG: the frame size sits in the first SOF marker (FFC0-FFC2): height at +5, width at +7
+const jpegSize = (b: Buffer): [number, number] => {
+  for (let i = 2; i < b.length - 9;) {
+    if (b[i] !== 0xff) return [0, 0];
+    const marker = b[i + 1];
+    if (marker >= 0xc0 && marker <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return [0, 0];
+};
+
+test("the dictionary and each entry share their own 1200x630 card", async ({ request }) => {
+  // public/og/slowniczek/ comes from scripts/slowniczek-og.mjs
+  for (const [path, name] of [
+    ["/slowniczek", "index"],
+    ["/slowniczek/rag", "rag"],
+  ]) {
+    const html = await (await request.get(path)).text();
+    const url = `https://kamiljan.com/og/slowniczek/${name}.jpg`;
+    expect(html.match(/property="og:image"/g)?.length, path).toBe(1);
+    expect(meta(html, "og:image"), path).toBe(url);
+    expect(meta(html, "twitter:image"), path).toBe(url);
+    expect(meta(html, "og:image:alt"), path).not.toMatch(/^Screenshot/);
+    const img = await request.get(`/og/slowniczek/${name}.jpg`);
+    expect(img.status(), name).toBe(200);
+    expect(img.headers()["content-type"], name).toBe("image/jpeg");
+    expect(jpegSize(await img.body()), name).toEqual([1200, 630]);
+  }
+});
