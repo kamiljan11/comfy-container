@@ -1,0 +1,41 @@
+{
+  "slug": "crm",
+  "haslo": "CRM",
+  "en": "CRM, customer relationship management",
+  "czescMowy": "skrót",
+  "krotko": "Program do przechowywania klientów i historii kontaktów z nimi.",
+  "dluzej": "CRM to baza klientów: kto kupił, kiedy się z nim rozmawiało, co mu obiecano. Dobrze wprowadzone dane pozwalają wysłać maila do właściwych osób i nie zapomnieć o nikim. Typowy CRM łączy się z formularzem na stronie, pocztą lub fakturami.",
+  "poCo": "W ofertach często pada zdanie „zintegrujemy z waszym CRM”. Wiesz wtedy, że chodzi o automatyczne przekazywanie danych, a nie o osobną aplikację do ręcznego kopiowania.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebuję CRM?",
+      "lepiej": "Prowadzę małą firmę z kilkudziesięcioma stałymi klientami i notuję wszystko w arkuszu. Zależy mi, żeby nie gubić kontaktów. Porównaj w tabeli arkusz i CRM: kiedy arkusz wystarczy, a kiedy warto przejść na CRM. Prostym językiem.",
+      "dlaczego": "Opisujesz skalę, więc porównanie pasuje do Twojej firmy."
+    },
+    {
+      "slabo": "Co znaczy integracja z CRM?",
+      "lepiej": "Software house obiecuje integrację formularza ze stroną z moim CRM. Jestem właścicielem sklepu. Napisz 5 pytań, które zadam, by wiedzieć, jakie dane będą przekazywane, co się stanie, gdy CRM nie odpowie, i kto będzie to utrzymywał.",
+      "dlaczego": "Pytania dotyczą granicy integracji, więc umowa nie zostawia luk."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["konektor", "api", "webhook", "kanoniczny-model-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

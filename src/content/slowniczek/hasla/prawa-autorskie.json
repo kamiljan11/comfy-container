@@ -10,16 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Podpiszmy umowę.",
-      "lepiej": "Czy umowa przenosi autorskie prawa majątkowe na nas? Od kiedy, na jakich polach eksploatacji i czy obejmuje też kod napisany przez AI?"
+      "slabo": "Co z umową na aplikację?",
+      "lepiej": "Zlecam software house'owi aplikację dla mojej firmy i zależy mi, żeby po zapłacie kod należał do mnie. Wyjaśnij prostym językiem, czym jest przeniesienie praw autorskich i które zapisy w umowie je zapewniają. Wymień trzy rzeczy do sprawdzenia, w tym pola eksploatacji. To nie zastępuje prawnika, ale pomoże mi przygotować pytania.",
+      "dlaczego": "Prosisz o rzeczy do sprawdzenia, więc rozmowa z prawnikiem jest lepiej przygotowana."
     },
     {
-      "slabo": "Wykonawca używa gotowych bibliotek.",
-      "lepiej": "Poproszę o listę bibliotek i licencji użytych w projekcie. Które mają ograniczenia dla użycia komercyjnego?"
+      "slabo": "Czy kod od AI jest mój?",
+      "lepiej": "Zbudowałem z AI aplikację do rezerwacji i chcę ją sprzedawać klientom. Wyjaśnij, co wiadomo o prawach do kodu napisanego z pomocą AI i na co zwrócić uwagę w licencjach użytych bibliotek. Napisz w najwyżej ośmiu zdaniach i zaznacz, co musi sprawdzić prawnik.",
+      "dlaczego": "Prosisz o granicę wiedzy i o to, co sprawdza prawnik, więc nie opierasz się na domysłach."
     },
     {
-      "slabo": "Co jeśli zmienimy firmę?",
-      "lepiej": "Zapisz w umowie prawo do zmiany wykonawcy: pełny dostęp do kodu, dokumentacji i środowisk po zapłacie."
+      "slabo": "Co jeśli wykonawca zniknie?",
+      "lepiej": "Zlecam aplikację freelancerowi i boję się, że po zakończeniu współpracy nie dostanę dostępu do kodu. Przygotuj listę zapisów, które warto dodać do umowy: przekazanie kodu, dokumentacja, dostęp do repozytorium i termin przeniesienia praw. Pod każdą dopisz jedno zdanie, po co jest.",
+      "dlaczego": "Prosisz o powód przy każdym zapisie, więc rozmowa o umowie jest rzeczowa."
     }
   ],
   "glebiej": [],

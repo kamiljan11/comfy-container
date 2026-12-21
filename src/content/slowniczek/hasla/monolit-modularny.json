@@ -10,13 +10,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zróbmy to na mikroserwisach.",
-      "lepiej": "Dlaczego mikroserwisy, a nie monolit modularny? Pokaż, jaki problem rozwiązują u nas i ile dodatkowej pracy kosztują.",
-      "dlaczego": "Mikroserwisy mają realny koszt utrzymania."
+      "slabo": "Czy dzielić na mikrousługi?",
+      "lepiej": "Jestem architektem w firmie z zespołem sześciu programistów i aplikacją do zarządzania zamówieniami. Rozważamy rozbicie na mikrousługi. Porównaj to z monolitem modularnym w tabeli: koszt wdrożeń, złożoność, niezależność zespołów. Zakończ rekomendacją na dwa zdania i wskaż, przy jakiej skali zmienisz zdanie.",
+      "dlaczego": "Podajesz wielkość zespołu i kryteria, więc rekomendacja jest osadzona."
     },
     {
-      "slabo": "Kod robi się coraz bardziej splątany.",
-      "lepiej": "Podziel aplikację na moduły z jasnymi granicami i pozwól im komunikować się tylko przez opisane interfejsy."
+      "slabo": "Jak podzielić aplikację na moduły?",
+      "lepiej": "Mamy jedną aplikację sklepu i kod miesza się między zamówieniami, płatnościami i magazynem. Zaproponuj podział na moduły z jasnymi granicami: co każdy z nich robi i do czego ma dostęp. Narysuj to jako listę zależności i wskaż, które łączenia trzeba zerwać w pierwszej kolejności.",
+      "dlaczego": "Prosisz o granice i pierwsze cięcia, więc refaktor ma plan."
     }
   ],
   "glebiej": [],

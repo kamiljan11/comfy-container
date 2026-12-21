@@ -4,24 +4,25 @@
   "en": "training data",
   "czescMowy": "rzecz.",
   "krotko": "Ogromna ilość tekstów, z których AI uczyło się mówić i odpowiadać.",
-  "dluzej": "Zanim model trafił do Ciebie, czytał miliardy tekstów: książki, strony, artykuły, kod. Z nich nauczył się, jak ludzie piszą i odpowiadają. Nie ma w sobie bazy faktów do sprawdzenia, tylko nauczone wzorce. Teksty zebrano do pewnego dnia, więc model sam z siebie nie zna nowszych wydarzeń.",
+  "dluzej": "Zanim model trafił do Ciebie, przeczytał ogromną ilość tekstów: książki, strony, artykuły, kod. Z nich nauczył się, jak ludzie piszą i odpowiadają. Nie ma w sobie bazy faktów do sprawdzenia, tylko nauczone wzorce. Teksty zebrano do pewnego dnia, więc model sam z siebie nie zna nowszych wydarzeń.",
   "poCo": "Rozumiesz, skąd AI wie to, co wie, i dlaczego bywa nieaktualne albo myli się w rzadkich tematach.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Skąd to wiesz?",
-      "lepiej": "Skąd możesz to wiedzieć? Powiedz, czy to z tego, czego się nauczyłeś, czy możesz to potwierdzić źródłem. Jeśli nie masz źródła, napisz to wprost.",
-      "dlaczego": "Czat nie wskazuje źródeł z samej pamięci, więc trzeba o to poprosić."
+      "slabo": "Skąd AI to wie?",
+      "lepiej": "Pracuję w małej księgarni i klientka zapytała mnie, skąd czat zna odpowiedzi. Wyjaśnij prostym językiem, czym są dane treningowe i skąd mogą pochodzić. Zależy mi na odpowiedzi w najwyżej sześciu zdaniach, bez żargonu, żebym mógł ją powtórzyć klientce przy ladzie.",
+      "dlaczego": "Podajesz odbiorcę i długość, więc wyjaśnienie da się powtórzyć."
     },
     {
-      "slabo": "Kto wygrał wczoraj mecz?",
-      "lepiej": "Czy to mogło się wydarzyć po dniu, do którego sięga Twoja wiedza? Jeśli tak, sprawdź to w sieci albo powiedz, że nie wiesz.",
-      "dlaczego": "Dane treningowe mają datę końcową."
+      "slabo": "Czy AI zna moją firmę?",
+      "lepiej": "Prowadzę niewielki zakład ślusarski i chcę wiedzieć, czy czat mógł się uczyć z mojej strony internetowej. Wyjaśnij, czym są dane treningowe i jak sprawdzić, czy mój tekst mógł się w nich znaleźć. Podaj prosty sposób, żeby to wypróbować, i napisz uczciwie, czego nie da się stwierdzić.",
+      "dlaczego": "Prosisz o granice pewności, więc odpowiedź nie udaje, że wie więcej."
     },
     {
-      "slabo": "Napisz o mojej małej firmie.",
-      "lepiej": "Nie znasz mojej firmy z nauki, więc zadawaj pytania. Zapytaj o branżę, klientów i to, czym się różnimy, a dopiero potem napisz opis."
+      "slabo": "Czy AI uczy się z moich rozmów?",
+      "lepiej": "Używam czatu na telefonie do spraw prywatnych i boję się, że moje rozmowy trafią do danych treningowych. Wskaż, gdzie w ustawieniach mogę to sprawdzić, i opisz w trzech krokach, jak wyłączyć wykorzystanie rozmów do uczenia. Napisz prostym językiem, bo nie jestem techniczny.",
+      "dlaczego": "Opisujesz obawę i poziom wiedzy, więc dostajesz kroki do wykonania."
     }
   ],
   "glebiej": [

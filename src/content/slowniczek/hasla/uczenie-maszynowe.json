@@ -1,0 +1,47 @@
+{
+  "slug": "uczenie-maszynowe",
+  "haslo": "uczenie maszynowe",
+  "en": "machine learning",
+  "czescMowy": "rzecz.",
+  "krotko": "Programy uczą się z przykładów, zamiast dostawać każdą regułę od programisty.",
+  "dluzej": "Zamiast pisać „jeśli mail zawiera to słowo, to spam”, pokazujesz programowi tysiące maili oznaczonych jako spam lub nie. Program sam znajduje wzorce i potem rozpoznaje nowe. Uczenie maszynowe to część AI, a modele z czatów są jego rozwiniętą odmianą.",
+  "poCo": "Rozumiesz, że jakość AI zależy od tego, na jakich przykładach się uczyła, więc złe dane dają złe wyniki.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak to się uczy?",
+      "lepiej": "Chcę w mojej firmie automatycznie sortować maile na pilne i zwykłe. Wytłumacz na tym przykładzie, jak działa uczenie maszynowe: co musiałbym przygotować, ile przykładów mniej więcej trzeba i dlaczego pomyłki będą się zdarzać. Prostym językiem, w maksymalnie 8 zdaniach.",
+      "dlaczego": "Przykład z Twojej firmy sprawia, że wyjaśnienie jest konkretne."
+    },
+    {
+      "slabo": "Czym to różni się od zwykłego programu?",
+      "lepiej": "Rozmawiam z programistą, który mówi, że do mojego problemu potrzebne jest uczenie maszynowe. Napisz mi, po czym poznać, kiedy zwykłe reguły wystarczą, a kiedy trzeba się uczyć z danych. Dodaj trzy pytania, które mam mu zadać o dane i o to, jak sprawdzimy jakość. W punktach.",
+      "dlaczego": "Prosisz o kryteria i pytania, które możesz użyć na spotkaniu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "sztuczna-inteligencja",
+    "siec-neuronowa",
+    "dane-treningowe",
+    "model-ai",
+    "uprzedzenia-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

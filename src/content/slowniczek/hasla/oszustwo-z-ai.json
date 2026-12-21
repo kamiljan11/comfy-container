@@ -11,17 +11,18 @@
   "prompty": [
     {
       "slabo": "Dostałem SMS od banku.",
-      "lepiej": "Oto wiadomość, którą dostałem (wklejasz). Napisz, czy może to być oszustwo, na jakie sygnały zwrócić uwagę i co zrobić, żeby bezpiecznie to sprawdzić.",
-      "dlaczego": "Czat pomaga ocenić, ale decyzja jest Twoja."
+      "lepiej": "Dostałem SMS, że moje konto zostanie zablokowane, jeśli nie kliknę w link. Wklejam jego treść niżej. Oceń, czy to wygląda na oszustwo, wskaż trzy sygnały ostrzegawcze i napisz, co mam zrobić teraz. Prostym językiem, najwyżej sześć zdań. Niczego nie klikam.",
+      "dlaczego": "Wklejasz treść i prosisz o sygnały, więc uczysz się rozpoznawać oszustwa."
     },
     {
       "slabo": "Dzwoni ktoś, kto brzmi jak mój syn.",
-      "lepiej": "Jakie pytania kontrolne mogę zadać osobie, która dzwoni i prosi o pieniądze, żeby sprawdzić, czy to naprawdę ona? Zaproponuj też ustalone hasło rodzinne.",
-      "dlaczego": "Hasło ustalone wcześniej wygrywa z podrobionym głosem."
+      "lepiej": "Ktoś zadzwonił głosem podobnym do mojego syna i prosił o szybki przelew. Zanim cokolwiek zrobię, napisz, jak sprawdzić, czy to naprawdę on, na przykład hasłem rodzinnym albo oddzwonieniem na znany numer. Przygotuj krótką instrukcję, którą wydrukuję i dam babci. Duże litery, pięć punktów.",
+      "dlaczego": "Wiadomo, dla kogo jest instrukcja, więc ma właściwą formę."
     },
     {
       "slabo": "Czy ten link jest bezpieczny?",
-      "lepiej": "Nie klikam linku. Powiedz, po czym poznać fałszywą stronę banku i jak wejść na prawdziwą z aplikacji."
+      "lepiej": "Dostałem mail z linkiem do rzekomej paczki. Wklejam niżej cały mail z adresem nadawcy. Wskaż, co w nim budzi podejrzenia, i powiedz, jak bezpiecznie sprawdzić, czy paczka istnieje, bez klikania. Odpowiedz listą kroków, najwyżej pięć.",
+      "dlaczego": "Podajesz materiał i zakaz klikania, więc kroki są bezpieczne."
     }
   ],
   "glebiej": [],

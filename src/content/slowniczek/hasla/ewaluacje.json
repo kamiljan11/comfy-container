@@ -3,7 +3,7 @@
   "haslo": "ewaluacje",
   "en": "evals",
   "czescMowy": "rzecz.",
-  "krotko": "Zestaw pytań z oczekiwanymi odpowiedziami, którym sprawdza się, czy AI działa dobrze.",
+  "krotko": "Zestaw pytań z oczekiwanymi odpowiedziami albo zasadami oceny, którym sprawdza się, czy AI działa dobrze.",
   "dluzej": "Ewaluacje, po angielsku evals, to jak sprawdzian dla modelu. Masz kilkadziesiąt typowych pytań i wiesz, jaka odpowiedź jest dobra. Po każdej zmianie promptu albo modelu puszczasz sprawdzian i widzisz, czy jest lepiej, czy gorzej.",
   "poCo": "Bez ewaluacji ocenisz poprawkę na wyczucie. Z nimi masz liczby, zanim klient zauważy pogorszenie.",
   "kategoria": "budowanie-z-ai",
@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Czy ten prompt jest lepszy?",
-      "lepiej": "Zbuduj zestaw 30 pytań testowych z oczekiwanymi odpowiedziami i uruchom go na starym i nowym prompcie. Pokaż, ile odpowiedzi poprawnych w każdym."
+      "lepiej": "Mam dwie wersje polecenia dla naszego czatbota obsługi klienta i nie wiem, która jest lepsza. Zaproponuj zestaw dwudziestu pytań testowych z oczekiwanymi odpowiedziami, w tym pięć trudnych przypadków. Odpowiedz tabelą: pytanie, oczekiwana odpowiedź, na co zwracamy uwagę.",
+      "dlaczego": "Prosisz o zestaw z oczekiwanymi wynikami, więc porównanie opiera się na liczbach."
     },
     {
       "slabo": "Zmieniamy model na tańszy.",
-      "lepiej": "Przed zmianą modelu uruchom ewaluacje na obu. Wynik zapisz w tabeli: poprawność, długość, czas i koszt."
+      "lepiej": "Chcemy zamienić model AI w naszym czatbocie na tańszy i boimy się spadku jakości. Zaproponuj, jak to sprawdzić przed zmianą: jaki zestaw pytań przygotować, jak porównać odpowiedzi obu modeli i jaki wynik uznać za akceptowalny. Plan w pięciu krokach, z liczbami.",
+      "dlaczego": "Prosisz o próg akceptacji, więc decyzja o zmianie modelu jest oparta na danych."
     },
     {
       "slabo": "Czatbot czasem myli się w cenach.",
-      "lepiej": "Dodaj do ewaluacji 10 pytań o ceny, w tym takie, na które odpowiedzi nie ma w bazie. Poprawnie jest wtedy powiedzieć, że nie wiadomo."
+      "lepiej": "Nasz czatbot sklepu czasem podaje złą cenę. Zależy mi, żeby to wyłapywać automatycznie po każdej zmianie. Zaproponuj ewaluacje: dwadzieścia pytań o ceny z poprawnymi odpowiedziami z cennika i sposób oceny, czy odpowiedź jest zgodna. Odpowiedz listą pytań i opisem oceniania.",
+      "dlaczego": "Zamieniasz pojedynczy błąd w stały test, który wyłapie go przy każdej zmianie."
     }
   ],
   "glebiej": [],

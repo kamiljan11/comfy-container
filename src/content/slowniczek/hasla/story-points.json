@@ -1,0 +1,42 @@
+{
+  "slug": "story-points",
+  "haslo": "story points",
+  "en": "story points, velocity",
+  "wymowa": "stori pojnts",
+  "czescMowy": "rzecz.",
+  "krotko": "Punkty, którymi zespół ocenia wielkość zadań. Velocity to suma punktów zrobionych w sprincie.",
+  "dluzej": "Zamiast zgadywać godziny, zespół porównuje zadania ze sobą: to jest mniej więcej dwa razy większe niż tamto. Po kilku sprintach widać średnią liczbę punktów, którą zespół kończy, czyli velocity. Dzięki temu da się z grubsza przewidzieć, ile zostało pracy. Punkty nie są godzinami i nie porównuje się nimi różnych zespołów.",
+  "poCo": "Gdy zespół mówi o punktach, wiesz, że to szacunek względny, a nie obietnica czasu czy ceny.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to zajmie?",
+      "lepiej": "Software house wycenia moje zadania w story points i nie wiem, co to dla mnie znaczy. Wyjaśnij prostym językiem, jak z punktów i velocity wynika termin. Dopisz, czego nie wolno z nich wyciągać (godziny, cena, ocena ludzi), i pięć pytań, które mogę zadać, żeby ocenić, czy ich szacunki są wiarygodne.",
+      "dlaczego": "Dostajesz zarówno wyjaśnienie, jak i granice, czego nie wolno z niego wnioskować."
+    },
+    {
+      "slabo": "Oszacuj te zadania.",
+      "lepiej": "Poniżej wklejam listę 8 zadań do naszej aplikacji. Przypisz każdemu punkty (1, 2, 3, 5, 8) według tego, jak duże jest względem innych, i do każdego dopisz jedno zdanie uzasadnienia. Zaznacz zadania, przy których brakuje informacji, bo ocenię je z zespołem.",
+      "dlaczego": "Prosisz o wstępną propozycję, którą zespół może poprawić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["estymacja", "sprint", "scrum", "backlog", "widelki"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile i Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

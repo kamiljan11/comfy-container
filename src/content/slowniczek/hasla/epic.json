@@ -1,0 +1,41 @@
+{
+  "slug": "epic",
+  "haslo": "epic",
+  "en": "epic",
+  "czescMowy": "rzecz.",
+  "krotko": "Duża funkcja podzielona na mniejsze zadania, na przykład „koszyk i płatności”.",
+  "dluzej": "Epic to wspólna nazwa dla grupy powiązanych historii użytkownika. W programach do zadań, na przykład w Jirze, widać go jako jedną pozycję z listą mniejszych pod spodem. Dzięki temu łatwo ocenić, ile z dużej funkcji jest już gotowe.",
+  "poCo": "W ofercie albo w tablicy zadań epic pokazuje duże bloki pracy. Patrząc na nie, rozumiesz postęp bez czytania każdego drobnego zadania.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podziel mi projekt na części.",
+      "lepiej": "Zamawiam sklep internetowy w software housie. Chcę zobaczyć projekt jako listę epiców, bo tak będzie wyglądała ich tablica zadań. Rozpisz 6 epiców dla prostego sklepu z jedną linijką opisu każdego, prostym językiem, kolejno od najważniejszego.",
+      "dlaczego": "Prosisz o epiki z celem i kolejnością, więc dostajesz listę gotową do porównania z ofertą."
+    },
+    {
+      "slabo": "Co oznacza ten epic w Jirze?",
+      "lepiej": "W tablicy projektu widzę epic „Panel klienta”, a pod nim 14 zadań, z czego 3 są zrobione. Jestem klientem i nie programuję. Wyjaśnij mi w 4 zdaniach, jak czytać taki postęp i o co zapytać zespół, jeśli epic stoi od tygodni.",
+      "dlaczego": "Opisujesz konkretną sytuację, więc odpowiedź dotyczy Twojej tablicy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["user-story", "backlog", "sprint", "ticket"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

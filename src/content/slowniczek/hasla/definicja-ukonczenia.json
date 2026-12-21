@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "Zrób stronę kontaktową.",
-      "lepiej": "Zrób stronę kontaktową. Zadanie jest skończone, gdy formularz wysyła maila, strona działa na telefonie, testy przechodzą i opisałeś, co zrobiłeś.",
-      "dlaczego": "Warunki zadajesz z góry, nie po fakcie."
+      "lepiej": "Jestem właścicielem małej firmy i zlecam AI stronę kontaktową. Zadanie jest skończone, gdy formularz wysyła maila na mój adres, strona dobrze wygląda na telefonie, a testy przechodzą. Powiedz, co sprawdziłeś, i dopiero wtedy napisz, że to gotowe, bo wcześniej zdarzało się, że „gotowe” oznaczało „zrobione na oko”.",
+      "dlaczego": "Warunki podajesz z góry, więc „gotowe” da się zweryfikować."
     },
     {
       "slabo": "Powiedz, jak skończysz.",
-      "lepiej": "Zanim zaczniesz, wypisz definicję ukończenia dla tej funkcji w 4-5 punktach i poczekaj, aż ją zatwierdzę."
+      "lepiej": "Zanim zaczniesz pisać funkcję przypominania o fakturach, zaproponuj definicję ukończenia w czterech lub pięciu punktach i poczekaj na moją akceptację. Zależy mi, żebyśmy się zgodzili co do kryteriów przed pracą, a nie po niej. Każdy punkt ma być sprawdzalny, na przykład „test przechodzi”.",
+      "dlaczego": "Kryteria zatwierdzasz przed pracą, więc nie ma sporu po fakcie."
     },
     {
       "slabo": "Czy to już gotowe?",
-      "lepiej": "Sprawdź po kolei punkty definicji ukończenia i przy każdym napisz: spełnione albo nie, razem z dowodem."
+      "lepiej": "Przejdź po kolei przez punkty definicji ukończenia, które ustaliliśmy, i przy każdym napisz: spełnione albo niespełnione, razem z dowodem (wynik testu, nazwa pliku, zrzut). Zależy mi na rzetelnym raporcie, bo na jego podstawie zdecyduję o wdrożeniu.",
+      "dlaczego": "Prosisz o dowód przy każdym punkcie, więc AI nie deklaruje na słowo."
     }
   ],
   "glebiej": [],

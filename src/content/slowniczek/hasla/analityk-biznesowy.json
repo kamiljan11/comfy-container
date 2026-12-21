@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Chcę aplikację dla mojej firmy.",
-      "lepiej": "Zadaj mi pytania jak analityk biznesowy: kto będzie jej używał, jakie zadania ma ułatwić, co dziś robimy ręcznie i co ma być w pierwszej wersji.",
-      "dlaczego": "AI prowadzi wywiad, zanim cokolwiek powstanie."
+      "lepiej": "Prowadzę małą firmę remontową i chcę aplikację do zleceń, ale nie wiem jeszcze, co dokładnie ma robić. Zachowuj się jak analityk biznesowy: zadaj mi pytania o to, kto z niej skorzysta, co dziś robimy ręcznie i co najbardziej nam zabiera czas. Pytaj po trzy naraz, a na końcu zrób z moich odpowiedzi listę wymagań, którą pokażę wykonawcy.",
+      "dlaczego": "Prosisz o wywiad i listę na końcu, więc AI nie zgaduje potrzeb."
     },
     {
       "slabo": "Spisz, co ustaliliśmy na spotkaniu.",
-      "lepiej": "Z notatek ze spotkania zrób listę wymagań w formie historyjek użytkownika, a pytania bez odpowiedzi wypisz osobno."
+      "lepiej": "Wklejam niżej notatki z spotkania z software housem, na którym ustalaliśmy zakres sklepu internetowego. Zrób z nich listę wymagań w formie historyjek użytkownika („jako klient chcę…, żeby…”), bo wykonawca tak pracuje. Pytania, na które nikt nie odpowiedział, wypisz osobno na końcu, żebym mógł je dopytać.",
+      "dlaczego": "Podajesz format i powód, a niejasności trafiają na osobną listę."
     }
   ],
   "glebiej": [

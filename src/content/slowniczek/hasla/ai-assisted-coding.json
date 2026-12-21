@@ -10,13 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz mi aplikację do zapisów.",
-      "lepiej": "Napisz formularz zapisów na zajęcia w jednym pliku HTML. Wyjaśnij krótko, co robi każda część, a na końcu napisz, co sprawdziłeś, a czego nie.",
-      "dlaczego": "Prosisz o wynik, który da się zweryfikować."
+      "slabo": "Napisz mi program do faktur.",
+      "lepiej": "Jestem właścicielem małej firmy remontowej i sam nie programuję, ale chcę z AI zbudować prosty program do wystawiania faktur. Zależy mi, żebyś pracował krok po kroku: najpierw pokaż plan, potem pisz kod po jednym kawałku, a po każdym powiedz mi prostym językiem, jak go sprawdzić. Zanim zaczniesz, zadaj mi pytania, jeśli czegoś brakuje.",
+      "dlaczego": "Prosisz o pracę etapami, więc możesz sprawdzać każdy kawałek kodu."
     },
     {
-      "slabo": "Dodaj logowanie.",
-      "lepiej": "Zanim dodasz logowanie, opisz plan w 5 punktach i wskaż, co może się zepsuć. Zmieniaj tylko pliki związane z logowaniem."
+      "slabo": "Popraw ten kod.",
+      "lepiej": "Prowadzę z kolegą sklep internetowy, a kod napisało nam AI. Wklejam niżej funkcję liczącą koszt dostawy, która czasem daje złą kwotę. Znajdź przyczynę, popraw tylko tę funkcję i dopisz dwa testy sprawdzające kwoty graniczne. Na końcu wypisz w trzech punktach, co zmieniłeś, żebym mógł to przejrzeć przed wdrożeniem.",
+      "dlaczego": "Ograniczasz zakres i prosisz o testy, więc nic nie zmienia się po cichu."
     }
   ],
   "glebiej": [

@@ -4,18 +4,20 @@
   "en": "responsive design",
   "czescMowy": "rzecz.",
   "krotko": "Strona, która dopasowuje układ do szerokości ekranu: telefonu, tabletu, komputera.",
-  "dluzej": "Te same treści układają się inaczej na wąskim i szerokim ekranie. Robią to reguły w CSS zwane media queries: jeśli ekran jest węższy niż tyle, ułóż jedną kolumnę. Telefon to często większość odwiedzin, więc sprawdzaj stronę najpierw na nim.",
+  "dluzej": "Te same treści układają się inaczej na wąskim i szerokim ekranie. Robią to głównie reguły w CSS, na przykład media queries: jeśli ekran jest węższy niż tyle, ułóż jedną kolumnę. Telefon to często większość odwiedzin, więc sprawdzaj stronę najpierw na nim.",
   "poCo": "Wiesz, że „działa na komputerze” to za mało i że testujesz stronę także na telefonie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Na telefonie strona wygląda źle.",
-      "lepiej": "Strona na ekranie 375 px szerokości ma poziome przewijanie i za małe przyciski. Zrób układ responsywny: jedna kolumna, przyciski min. 44 px."
+      "lepiej": "Moja strona restauracji na telefonie ma za małe przyciski i tekst wychodzi poza ekran. Wklejam kod. Popraw ją tak, żeby układ dopasowywał się do szerokości ekranu: menu zwijane, przyciski co najmniej czterdzieści osiem pikseli i czytelny tekst. Na końcu wymień, co zmieniłeś.",
+      "dlaczego": "Opisujesz objaw i wymagania, więc poprawki są mierzalne."
     },
     {
       "slabo": "Zrób nowoczesną stronę.",
-      "lepiej": "Zaprojektuj stronę najpierw na telefon, potem poszerz dla tabletu i komputera. Pokaż zrzuty ekranu dla trzech szerokości."
+      "lepiej": "Zbuduj stronę mojego studia jogi, która ma wyglądać dobrze na telefonie, tablecie i komputerze. Zacznij od widoku na telefon, potem rozszerzaj dla większych ekranów. Sprawdź układ dla trzech szerokości i opisz, co się zmienia. Prosty, spokojny wygląd, duże zdjęcia.",
+      "dlaczego": "Wskazujesz urządzenia i kolejność prac, więc strona nie jest tylko wersją na komputer."
     }
   ],
   "glebiej": [],

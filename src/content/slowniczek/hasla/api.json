@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Połącz moją stronę z kalendarzem.",
-      "lepiej": "Sprawdź, czy Kalendarz Google ma API do dodawania wydarzeń. Jeśli tak, wyjaśnij krok po kroku, jak go użyć na mojej stronie i gdzie trzymać klucz, żeby nie wyciekł."
+      "lepiej": "Prowadzę salon fryzjerski i mam prostą stronę z formularzem rezerwacji. Zależy mi, żeby nowe rezerwacje same wpadały do mojego Kalendarza Google, bo teraz przepisuję je ręcznie. Wyjaśnij, jak to zrobić przez API, krok po kroku, prostym językiem, bez zakładania, że znam programowanie.",
+      "dlaczego": "Cel i poziom wiedzy są jasne, więc instrukcja jest dopasowana do Ciebie."
     },
     {
       "slabo": "Weź dane z tej strony.",
-      "lepiej": "Czy ten serwis ma oficjalne API? Jeśli tak, użyj go zamiast kopiowania danych ze strony.",
-      "dlaczego": "Oficjalne API rzadziej się psuje niż kopiowanie ze strony."
+      "lepiej": "Pracuję nad stroną z kursami walut dla małej firmy. Zamiast przepisywać kursy ręcznie, chcę pobierać je automatycznie z publicznego API. Wskaż, jakie API z oficjalnym źródłem się do tego nadaje, i pokaż w kilku linijkach, jak pobrać dzisiejszy kurs euro. Dopisz, co zrobić, gdy API nie odpowie.",
+      "dlaczego": "Konkretne zadanie i warunek błędu sprawiają, że przykład nadaje się do użycia."
     }
   ],
   "glebiej": [],

@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Zorganizuj mi wyjazd do Krakowa.",
-      "lepiej": "Działaj jak agent: znajdź trzy opcje noclegu na weekend w Krakowie do 400 zł za noc i porównaj je w tabeli. Niczego nie rezerwuj ani nie płać. Przed każdym krokiem, który kosztuje pieniądze, zapytaj mnie o zgodę.",
-      "dlaczego": "Agent robi więcej sam, więc mówisz, czego mu nie wolno."
+      "lepiej": "Prowadzę małą firmę i planuję weekendowy wyjazd integracyjny do Krakowa dla czterech osób. Działaj jak agent: znajdź trzy opcje noclegu do 400 zł za noc i porównaj je w tabeli (cena, dojazd, ocena). Niczego nie rezerwuj ani nie płać, a przed każdym krokiem, który kosztuje pieniądze, zapytaj mnie o zgodę.",
+      "dlaczego": "Agent robi więcej sam, więc podajesz cel i granice, których nie wolno mu przekroczyć."
     },
     {
       "slabo": "Odpisz na moje maile.",
-      "lepiej": "Przejrzyj te maile i przygotuj szkice odpowiedzi. Niczego nie wysyłaj, pokaż mi szkice do akceptacji."
+      "lepiej": "Jestem sam w małej firmie i co rano mam kilkanaście maili od klientów. Przejrzyj te, które wklejam niżej, i przygotuj do każdego szkic odpowiedzi, krótki, uprzejmy, najwyżej cztery zdania. Zależy mi, żeby nic nie wyszło bez mojej wiedzy, więc niczego nie wysyłaj, tylko pokaż mi szkice do akceptacji.",
+      "dlaczego": "Szkic zamiast wysłania zostawia ostatnie słowo Tobie."
     }
   ],
   "glebiej": [

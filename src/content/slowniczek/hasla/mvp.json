@@ -5,18 +5,20 @@
   "wymowa": "em-wi-pi",
   "czescMowy": "skrót",
   "krotko": "Najmniejsza wersja produktu, która już rozwiązuje jeden prawdziwy problem.",
-  "dluzej": "Sklep bez programu lojalnościowego, ale taki, w którym da się zapłacić. Reszta funkcji czeka, aż pierwsza wersja się sprawdzi.",
+  "dluzej": "Sklep bez programu lojalnościowego, ale taki, w którym da się zapłacić. Dajesz ją prawdziwym ludziom, żeby sprawdzić, czy w ogóle tego chcą. Reszta funkcji czeka, aż pierwsza wersja się sprawdzi.",
   "poCo": "AI zbuduje Ci trzy działające funkcje szybciej i porządniej niż sto naraz.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi aplikację do rezerwacji wizyt z płatnościami, czatem, programem lojalnościowym i raportami.",
-      "lepiej": "Zbuduj MVP aplikacji do rezerwacji wizyt: tylko kalendarz, formularz rezerwacji i mail z potwierdzeniem. Resztę zapisz w pliku „na później”."
+      "slabo": "Zaplanuj moją aplikację.",
+      "lepiej": "Mam pomysł na aplikację, w której klienci rezerwują wizyty u mojego fryzjera, i zależy mi na MVP, żeby sprawdzić, czy ktokolwiek z niej korzysta. Zaproponuj najmniejszy zestaw funkcji, który rozwiązuje ten jeden problem, i wypisz, co świadomie odkładam na później. Odpowiedź w dwóch listach, po maksymalnie pięć pozycji.",
+      "dlaczego": "Prosisz o listę 'teraz' i 'później', więc zakres jest ograniczony."
     },
     {
-      "slabo": "Dodaj jeszcze eksport do Excela.",
-      "lepiej": "Zanim dodasz nową funkcję, powiedz, czy jest potrzebna w MVP, czy może poczekać."
+      "slabo": "Czy to już MVP?",
+      "lepiej": "Software house oddał nam pierwszą wersję sklepu i nie wiem, czy to jest MVP, czy dopiero początek. Wklejam niżej listę funkcji. Oceń, które są niezbędne, by sprzedać pierwszy produkt, a które to dodatki. Podaj w tabeli i na końcu napisz jednym zdaniem, czy mogę ruszać ze sprzedażą.",
+      "dlaczego": "Prosisz o rozróżnienie niezbędne kontra dodatki, więc decyzja o starcie jest jasna."
     }
   ],
   "glebiej": [],

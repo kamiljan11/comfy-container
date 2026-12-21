@@ -10,12 +10,14 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak zrobić głos jak mój?",
-      "lepiej": "Chcę, żeby moje teksty czytał mój własny sklonowany głos. Jakie narzędzia to robią, ile nagrania potrzeba i co muszę wiedzieć o zgodzie i prawach do głosu?"
+      "slabo": "Zrób mój głos.",
+      "lepiej": "Chciałbym nagrać audiobooka dla wnuków i zrobić z AI klon mojego głosu, żeby czytał dłuższe opowieści. Wyjaśnij prostym językiem, jak to działa, ile nagrania potrzeba i czy to bezpieczne. Wymień w trzech punktach, na co uważać, żeby nikt nie mógł użyć mojego głosu bez wiedzy.",
+      "dlaczego": "Pytasz o bezpieczeństwo od razu, więc dostajesz zasady, a nie samą reklamę."
     },
     {
-      "slabo": "Czy ktoś mógł podrobić głos mojej mamy?",
-      "lepiej": "Dostałem telefon, w którym głos jak mojej mamy prosi o szybki przelew. Napisz mi krótką procedurę sprawdzenia, czy to na pewno ona, i podpowiedz, jak ustalić w rodzinie hasło na takie sytuacje."
+      "slabo": "Czy mogę użyć głosu aktora?",
+      "lepiej": "Prowadzę mały kanał o gotowaniu i chcę, żeby film czytał głos podobny do znanego lektora. Wyjaśnij, czy mogę zrobić klon jego głosu, jakie są ryzyka prawne i co mogę zrobić legalnie. Odpowiedz w najwyżej sześciu zdaniach i zaznacz, że to nie jest porada prawna.",
+      "dlaczego": "Pytasz o ryzyko i granice, więc unikasz kłopotów z cudzym głosem."
     }
   ],
   "glebiej": [],

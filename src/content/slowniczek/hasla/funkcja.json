@@ -3,20 +3,21 @@
   "haslo": "funkcja",
   "en": "function",
   "czescMowy": "rzecz.",
-  "krotko": "Kawałek kodu z nazwą, który coś robi i zwraca wynik.",
-  "dluzej": "Jak przepis: dajesz składniki, a dostajesz danie. W kodzie podajesz dane, a funkcja po obróbce oddaje wynik poleceniem return. Dzięki temu nie piszesz tego samego wiele razy, wystarczy użyć funkcji po nazwie.",
+  "krotko": "Kawałek kodu z nazwą, który coś robi i zwykle zwraca wynik.",
+  "dluzej": "Jak przepis: dajesz składniki, a dostajesz danie. W kodzie podajesz dane, a funkcja po obróbce oddaje wynik, w wielu językach poleceniem return. Dzięki temu nie piszesz tego samego wiele razy, wystarczy użyć funkcji po nazwie.",
   "poCo": "Czytasz kod od AI bez strachu: widzisz funkcję, wiesz, że to mały kawałek robiący jedną rzecz.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Co robi ten fragment?",
-      "lepiej": "Wyjaśnij tę funkcję prostym językiem: co przyjmuje, co robi i co zwraca. Podaj jeden przykład z konkretnymi danymi.",
-      "dlaczego": "Przykład z liczbami pokazuje, co dzieje się w środku."
+      "lepiej": "Uczę się programowania i wklejam niżej funkcję, której nie rozumiem. Wyjaśnij prostym językiem, co przyjmuje, co robi krok po kroku i co zwraca. Dodaj jeden przykład z konkretnymi liczbami. Najwyżej dziesięć zdań, bez trudnych słów.",
+      "dlaczego": "Prosisz o rozbicie na wejście, działanie i wynik, więc łatwiej zrozumieć."
     },
     {
       "slabo": "Ten kod się powtarza.",
-      "lepiej": "Wydziel powtarzający się fragment do funkcji o jasnej nazwie. Nie zmieniaj działania programu."
+      "lepiej": "W kodzie mojej aplikacji ten sam fragment liczący rabat pojawia się w czterech miejscach. Zależy mi, żeby zmiana reguły rabatu była robiona w jednym miejscu. Wyodrębnij go do jednej funkcji z jasną nazwą i podmień powtórzenia. Najpierw pokaż plan zmian, potem kod.",
+      "dlaczego": "Podajesz cel i prosisz o plan, więc zmiana jest kontrolowana."
     }
   ],
   "glebiej": [],

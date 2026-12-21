@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodajmy jeszcze tylko jedną funkcję.",
-      "lepiej": "Mamy zatwierdzony zakres z listy poniżej. Oceń, czy ta nowa prośba mieści się w zakresie, ile godzin zajmie i co się przesunie, jeśli ją dodamy.",
-      "dlaczego": "Prośba trafia na wagę, nie jest dopisana po cichu."
+      "lepiej": "Prowadzę projekt strony ze software housem i co tydzień dokładam „małą” prośbę. Zależy mi, żeby nie przekroczyć budżetu. Napisz do nich maila z prośbą o oszacowanie nowej funkcji i pokazanie, co to zmienia w terminie i cenie, zanim zdecyduję. Uprzejmie, do pięciu zdań.",
+      "dlaczego": "Prosisz o wpływ na termin i cenę, więc decyzja o dodatku jest świadoma."
     },
     {
       "slabo": "Projekt się wydłuża.",
-      "lepiej": "Porównaj pierwotną specyfikację z listą aktualnych prac i pokaż, co zostało dodane po podpisaniu zakresu."
+      "lepiej": "Nasz projekt jest o dwa miesiące do tyłu i mam wrażenie, że zakres rósł. Wklejam niżej pierwotny zakres i listę dodanych rzeczy. Porównaj je, wskaż, co zostało dołożone, i zaproponuj, co wyciąć lub przenieść na później, żeby zmieścić się w terminie. Odpowiedz tabelą.",
+      "dlaczego": "Podajesz zakres pierwotny i obecny, więc porównanie pokazuje dokładnie, co urosło."
     }
   ],
   "glebiej": [],

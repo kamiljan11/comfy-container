@@ -1,0 +1,46 @@
+{
+  "slug": "wyjasnialnosc-ai",
+  "haslo": "wyjaśnialność AI",
+  "en": "explainable AI, XAI",
+  "czescMowy": "rzecz.",
+  "krotko": "Możliwość pokazania, dlaczego AI podjęła taką decyzję lub dała taką odpowiedź.",
+  "dluzej": "Zwykle model daje wynik, ale nie widać, jak do niego doszedł. Wyjaśnialność to techniki i opisy, które pokazują, na czym oparł decyzję: jakie dane, jakie reguły, jakie cytaty. Im ważniejsza decyzja, na przykład o kredycie czy rekrutacji, tym ważniejsza jest ta przejrzystość.",
+  "poCo": "Gdy AI wpływa na decyzje o ludziach, klient i regulator mogą zapytać „dlaczego”. Warto mieć odpowiedź, zanim system trafi do użycia.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak uzasadnić decyzję AI?",
+      "lepiej": "Używamy AI do wstępnej oceny zgłoszeń klientów. Prowadzę zespół obsługi w małej firmie. Napisz, jakie informacje system powinien zapisywać przy każdej ocenie, żeby można było wyjaśnić klientowi, dlaczego tak ocenił. Podaj listę 5 pól.",
+      "dlaczego": "Cel to przejrzystość wobec klienta, więc lista pól jest praktyczna."
+    },
+    {
+      "slabo": "Co zapytać dostawcę o wyjaśnialność?",
+      "lepiej": "Dostawca systemu AI do oceny kandydatów mówi, że system jest wyjaśnialny. Napisz 4 pytania, które pozwolą sprawdzić, co to znaczy w praktyce, i które mogę zadać na spotkaniu. Przy tym podpowiedz, co powinien umieć pokazać na demo.",
+      "dlaczego": "Prosisz o pytania i o test na demo, więc sprawdzasz deklarację."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Są metody pokazujące, które dane wejściowe najbardziej wpłynęły na wynik, ale nie zawsze dobrze opisują, jak działa sam model."
+    }
+  ],
+  "powiazane": ["ai-act", "guardrails", "czlowiek-w-petli", "uprzedzenia-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

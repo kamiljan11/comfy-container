@@ -2,7 +2,7 @@
   "slug": "expo",
   "haslo": "Expo",
   "czescMowy": "rzecz.",
-  "krotko": "Zestaw narzędzi do budowania aplikacji mobilnych w React Native.",
+  "krotko": "Zestaw narzędzi do budowania aplikacji mobilnych w React Native, czyli w JavaScripcie zamiast osobno dla iPhone'a i Androida.",
   "dluzej": "Pozwala napisać jedną aplikację, która działa na iPhonie i Androidzie, i ułatwia testowanie na prawdziwym telefonie. Bierze na siebie sporo konfiguracji, którą inaczej trzeba robić ręcznie.",
   "poCo": "Gdy ktoś mówi o aplikacji mobilnej na oba systemy, możesz zapytać, czy to Expo, i co to zmienia w koszcie i czasie.",
   "kategoria": "technologie",
@@ -10,12 +10,13 @@
   "prompty": [
     {
       "slabo": "Zróbcie aplikację na telefon.",
-      "lepiej": "Czy aplikację zbudujecie w Expo? Co będzie działać tak samo na iPhonie i Androidzie, a co trzeba zrobić osobno?",
-      "dlaczego": "Pokazuje, ile pracy jest wspólne."
+      "lepiej": "Zamawiam w software housie aplikację mobilną dla mojej firmy i słyszałem o Expo. Wyjaśnij prostym językiem, co to jest i co zmienia dla mnie jako klienta: koszt, czas, publikacja w sklepach. Zakończ pięcioma pytaniami do zespołu. Pisz bez żargonu, najwyżej dwanaście zdań.",
+      "dlaczego": "Pytasz z perspektywy klienta, więc dostajesz skutki dla budżetu, nie szczegóły techniczne."
     },
     {
       "slabo": "Chcę zobaczyć to na telefonie.",
-      "lepiej": "Skonfiguruj projekt w Expo tak, żebym mógł uruchomić aplikację na swoim telefonie i oglądać zmiany na żywo."
+      "lepiej": "Buduję aplikację w Expo i chcę sprawdzać ją na własnym telefonie, zanim trafi do sklepu. Opisz po kolei, jak uruchomić projekt na telefonie z iPhonem lub Androidem, i wypisz najczęstsze powody, dla których się to nie udaje. Krótka lista kroków, przy każdym jedno zdanie.",
+      "dlaczego": "Cel i sprzęt są jasne, więc instrukcja jest wykonalna."
     }
   ],
   "glebiej": [],

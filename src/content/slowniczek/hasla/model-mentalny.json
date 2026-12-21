@@ -10,13 +10,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wytłumacz mi, czym jest baza danych.",
-      "lepiej": "Wytłumacz, jak działa baza danych, używając analogii do biblioteki. Potem powiedz, w którym miejscu ta analogia przestaje działać.",
-      "dlaczego": "Granice analogii też są wiedzą."
+      "slabo": "Wyjaśnij, jak to działa.",
+      "lepiej": "Jestem prezesem niewielkiej firmy i mój software house mówi o kolejkach wiadomości, a ja nie umiem tego sobie wyobrazić. Wyjaśnij to przez porównanie z czymś z życia, na przykład z pocztą lub restauracją, i pokaż, co się dzieje, gdy jeden etap zwalnia. Zależy mi, żebym po lekturze umiał to opowiedzieć dalej.",
+      "dlaczego": "Prosisz o porównanie z życia, więc budujesz obraz w głowie."
     },
     {
-      "slabo": "Nie rozumiem, jak to się łączy.",
-      "lepiej": "Opisz krok po kroku drogę jednego kliknięcia: od przeglądarki, przez serwer, do bazy i z powrotem. Jedno zdanie na krok."
+      "slabo": "Dlaczego coś się zepsuło?",
+      "lepiej": "Zespół zgłosił, że po wdrożeniu strona zwolniła, i ja nie rozumiem, dlaczego. Zbuduj dla mnie uproszczony model, jak przechodzi prośba klienta przez system: przeglądarka, serwer, baza. Narysuj to w pięciu krokach i dla każdego napisz, co może zwolnić.",
+      "dlaczego": "Prosisz o model krok po kroku, więc potem sam przewidzisz źródło problemu."
     }
   ],
   "glebiej": [],

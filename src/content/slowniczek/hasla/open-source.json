@@ -1,0 +1,41 @@
+{
+  "slug": "open-source",
+  "haslo": "open source",
+  "wymowa": "open sors",
+  "czescMowy": "rzecz.",
+  "krotko": "Oprogramowanie z otwartym kodem, który każdy może zobaczyć. To nie znaczy, że wolno z nim zrobić wszystko.",
+  "dluzej": "Autorzy publikują kod, a inni mogą z niego korzystać na warunkach licencji. Licencje bywają bardzo różne: jedne pozwalają prawie na wszystko, inne wymagają, żeby zmieniony kod, gdy go dalej udostępniasz, też był otwarty. Z open source korzysta większość nowoczesnych aplikacji. Ryzyko to porzucone projekty i niezałatane luki.",
+  "poCo": "Wiesz, że „darmowe” nie oznacza „bez zasad” i warto zapytać dostawcę, z jakich otwartych elementów korzysta.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy mogę tego użyć?",
+      "lepiej": "Znalazłem na GitHubie bibliotekę, którą chciałbym użyć w płatnej aplikacji mojej firmy. Wytłumacz prostym językiem, czym różnią się popularne licencje open source (na przykład MIT i GPL) pod kątem użycia komercyjnego. Dopisz, co mam sprawdzić, i że ostateczną ocenę prawną zrobi prawnik.",
+      "dlaczego": "Prosisz o ogólne wyjaśnienie i zaznaczasz, że decyzja należy do prawnika."
+    },
+    {
+      "slabo": "Open source w ofercie.",
+      "lepiej": "W ofercie software house'u piszą, że aplikacja jest zbudowana na rozwiązaniach open source. Napisz pięć pytań, które mam zadać: z jakich elementów korzystają, na jakich licencjach, kto je aktualizuje, co jeśli projekt przestanie być rozwijany i czy dostanę listę użytych elementów. W punktach.",
+      "dlaczego": "Dostajesz gotowe pytania na rozmowę ze stroną techniczną."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["licencja", "biblioteka", "repozytorium", "vendor-lock-in", "framework"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

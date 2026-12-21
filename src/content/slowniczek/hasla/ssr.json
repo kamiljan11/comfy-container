@@ -10,16 +10,19 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strony nie widać w Google.",
-      "lepiej": "Sprawdź, czy treść strony jest już w HTML, który wysyła serwer (widać to w „Pokaż źródło strony”). Jeśli nie, zaproponuj SSR albo wersję statyczną."
+      "slabo": "Strona wolno pokazuje treść.",
+      "lepiej": "Prowadzę zespół frontendowy i nasz sklep wyświetla produkty dopiero po załadowaniu skryptów, przez co Google gorzej je widzi. Porównaj renderowanie po stronie klienta z SSR pod kątem szybkości pierwszego widoku i pozycjonowania. Zakończ rekomendacją i wskaż koszt wdrożenia dla naszego zespołu.",
+      "dlaczego": "Podajesz problem i kryteria, więc rekomendacja ma uzasadnienie."
     },
     {
-      "slabo": "Wybierz technologię.",
-      "lepiej": "Porównaj SSR, stronę statyczną i aplikację SPA dla naszego sklepu pod kątem szybkości, SEO i kosztu utrzymania."
+      "slabo": "Strona miga po załadowaniu.",
+      "lepiej": "Po włączeniu SSR użytkownicy widzą krótkie migotanie treści i błąd 'hydration mismatch' w konsoli. Wklejam niżej komunikat i komponent. Wyjaśnij przyczynę i pokaż poprawkę, żeby serwer i przeglądarka zwracały to samo. Dopisz, jak to wykryć w testach.",
+      "dlaczego": "Prosisz o przyczynę i wykrywanie w testach, więc błąd nie wróci."
     },
     {
-      "slabo": "Strona ładuje się wolno.",
-      "lepiej": "Zmierz czas do pokazania treści. Czy SSR i cache poprawią wynik? Pokaż pomiar przed zmianą i po niej."
+      "slabo": "Co renderować na serwerze?",
+      "lepiej": "Mamy aplikację z katalogiem produktów, panelem klienta i koszykiem. Zaproponuj, które strony renderować na serwerze, a które po stronie przeglądarki, i uzasadnij każdą w jednym zdaniu. Zależy mi, żeby obciążenie serwera było rozsądne.",
+      "dlaczego": "Prosisz o decyzję per strona, więc nie wrzucasz wszystkiego na serwer."
     }
   ],
   "glebiej": [],

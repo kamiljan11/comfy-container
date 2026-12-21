@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Wypuśćcie nową wersję.",
-      "lepiej": "Wdróżcie nową wersję strategią canary: najpierw 5% ruchu, obserwacja błędów przez godzinę, potem reszta. Opiszcie, jak wrócicie do starej wersji."
+      "lepiej": "Jestem tech leadem. Wdrażamy dużą zmianę w aplikacji z kilkoma tysiącami użytkowników. Zaproponuj strategię wdrożenia, która ograniczy skutki ewentualnego błędu: porównaj wdrożenie stopniowe (canary) i niebiesko-zielone. Odpowiedz tabelą: strategia, koszt, szybkość wycofania, kiedy wybrać.",
+      "dlaczego": "Podajesz skalę i cel, więc porównanie prowadzi do decyzji."
     },
     {
       "slabo": "Czy podczas wdrożenia strona będzie niedostępna?",
-      "lepiej": "Czy wdrożenie odbywa się bez przerwy w działaniu? Jak wygląda cofnięcie zmian (rollback) i ile trwa?"
+      "lepiej": "Zamawiam aplikację dla firmy i zależy mi, żeby klienci nie widzieli przerwy podczas wdrożeń. Napisz do software housu pytania: jak wdrażają bez przestoju, jak szybko cofną zmianę i czy wdrażają poza godzinami szczytu. Cztery pytania, rzeczowo.",
+      "dlaczego": "Pytasz o przestój i wycofanie, więc dostajesz konkretne zobowiązania."
     }
   ],
   "glebiej": [],

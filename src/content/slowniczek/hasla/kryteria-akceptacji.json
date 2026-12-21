@@ -11,17 +11,18 @@
   "prompty": [
     {
       "slabo": "Zrób koszyk w sklepie.",
-      "lepiej": "Zrób koszyk w sklepie. Kryteria akceptacji: da się dodać i usunąć produkt, suma przelicza się sama, pusty koszyk pokazuje komunikat. Po skończeniu sprawdź każdy punkt i napisz tak albo nie.",
-      "dlaczego": "AI ma checklistę, a Ty możesz ją odhaczyć."
+      "lepiej": "Rozmawiam z programistą o koszyku w moim sklepie i chcę z góry ustalić, kiedy uznam go za gotowy. Napisz pięć kryteriów akceptacji w formie: jeśli zrobię X, to zobaczę Y. Uwzględnij dodawanie, usuwanie, zmianę ilości i pusty koszyk. Prostym językiem, żebym mógł je wkleić do umowy.",
+      "dlaczego": "Mówisz, po co są kryteria i w jakiej formie, więc dostajesz użyteczne zdania."
     },
     {
       "slabo": "Czy to już gotowe?",
-      "lepiej": "Przejdź po kryteriach akceptacji jeden po drugim i przy każdym napisz, czy jest spełnione i skąd to wiesz."
+      "lepiej": "Wykonawca twierdzi, że formularz zamówienia jest gotowy. Wklejam niżej nasze kryteria akceptacji. Przygotuj mi listę kontrolną do sprawdzenia, krok po kroku, na telefonie i na komputerze. Przy każdym punkcie zostaw miejsce na zaznaczenie: działa, nie działa, uwagi.",
+      "dlaczego": "Kryteria są materiałem, więc lista testów wynika z nich."
     },
     {
       "slabo": "(na spotkaniu) Zrobicie to do piątku?",
-      "lepiej": "Zanim zaczniecie, spiszmy kryteria akceptacji dla tego zadania. Po czym poznamy, że jest skończone?",
-      "dlaczego": "Rozmowa o odbiorze przed pracą, a nie po niej."
+      "lepiej": "Mam spotkanie z wykonawcą i usłyszę termin bez żadnych warunków. Przygotuj trzy pytania, które pomogą mi ustalić, co dokładnie ma działać w piątek, żeby to uznać za zrobione. Pytania krótkie, zwykłym językiem, żebym zadał je na głos.",
+      "dlaczego": "Podajesz sytuację i formę, więc pytania nadają się do użycia od razu."
     }
   ],
   "glebiej": [],

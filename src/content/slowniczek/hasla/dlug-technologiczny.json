@@ -3,7 +3,7 @@
   "haslo": "dług technologiczny",
   "en": "technical debt",
   "czescMowy": "rzecz.",
-  "krotko": "Bałagan w kodzie, który dziś działa, ale przez który każda kolejna zmiana kosztuje więcej.",
+  "krotko": "Skróty i bałagan w kodzie: dziś wszystko działa, ale przez nie każda kolejna zmiana kosztuje więcej.",
   "dluzej": "Jak przedłużacz puszczony pod dywanem zamiast kabla w ścianie: działa, ale każda przeróbka w mieszkaniu jest trudniejsza. AI też chodzi na skróty. Dług spłaca się porządkami, fachowo refaktoryzacją: program robi to samo, a w środku jest ład.",
   "poCo": "Wiesz, kiedy poprosić AI o porządki, zanim każda poprawka zacznie psuć coś innego.",
   "kategoria": "budowanie-z-ai",
@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj jeszcze jedną funkcję.",
-      "lepiej": "Zanim dodasz nową funkcję, uporządkuj kod, który już napisałeś. Nie zmieniaj tego, co program robi, i sprawdź, czy wszystko dalej działa."
+      "lepiej": "Nasza aplikacja ma trzy lata, a każda nowa funkcja zajmuje coraz więcej czasu. Zanim dodasz kolejną, wskaż w kodzie trzy miejsca, które najbardziej spowalniają pracę, i oszacuj, co da ich uporządkowanie. Zależy mi na decyzji, czy spłacać dług teraz, czy po tej funkcji. Odpowiedz tabelą.",
+      "dlaczego": "Prosisz o ocenę kosztu zwlekania, więc masz podstawę do decyzji."
     },
     {
       "slabo": "Napraw ten błąd.",
-      "lepiej": "Napraw ten błąd i powiedz, czy w kodzie są miejsca zrobione na skróty, które za chwilę mogą sprawić podobny kłopot."
+      "lepiej": "Buduję z AI aplikację i ten sam błąd wraca w różnych miejscach, bo logika jest skopiowana w kilku plikach. Napraw go u źródła, a nie tylko w jednym miejscu: znajdź powtórzenia i zaproponuj, jak je połączyć. Zacznij od planu w trzech punktach, zanim cokolwiek zmienisz.",
+      "dlaczego": "Prosisz o naprawę przyczyny i plan wcześniej, więc dług nie rośnie."
     }
   ],
   "glebiej": [],

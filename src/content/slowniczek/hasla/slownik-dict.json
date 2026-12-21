@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Zapisz dane klienta.",
-      "lepiej": "Zapisz dane klienta jako obiekt z polami: imię, e-mail, miasto, lista zamówień. Pokaż przykład i wyjaśnij każde pole jednym zdaniem.",
-      "dlaczego": "Nazwy pól są częścią prośby."
+      "lepiej": "Uczę się programowania i chcę zapisać dane klienta w kodzie: imię, nazwisko, miasto i wiek. Pokaż mi to jako słownik w Pythonie i wyjaśnij prostym językiem, czym są klucze i wartości. Dodaj, jak odczytać miasto i jak zmienić wiek. Najwyżej dziesięć zdań.",
+      "dlaczego": "Prosisz o przykład i wyjaśnienie na swoich danych, więc łatwiej zapamiętać."
     },
     {
       "slabo": "Nie rozumiem tego pliku.",
-      "lepiej": "Wytłumacz tę strukturę JSON tak, jakbym nie programował: co jest nazwą, co wartością i co jest listą."
+      "lepiej": "Dostałem od programisty plik z ustawieniami w formacie JSON i nie wiem, co w nim jest. Wklejam go niżej. Wyjaśnij prostym językiem, co oznaczają poszczególne klucze i wartości, i wskaż, które z nich mogę bezpiecznie zmienić sam. Odpowiedz tabelą.",
+      "dlaczego": "Prosisz o rozróżnienie, co wolno zmienić, więc nie zepsujesz ustawień."
     }
   ],
   "glebiej": [],

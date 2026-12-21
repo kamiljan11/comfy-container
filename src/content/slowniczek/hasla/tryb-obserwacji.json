@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj regułę, która blokuje takie zmiany.",
-      "lepiej": "Dodaj tę regułę najpierw w trybie obserwacji: ma tylko zapisywać przypadki. Po tygodniu pokaż, ile było trafień i ile fałszywych."
+      "lepiej": "Chcę dodać do repozytorium regułę, która zgłasza zbyt duże zmiany w jednym pliku. Wprowadź ją w trybie obserwacji: najpierw tylko zapisuje naruszenia i nic nie blokuje. Opisz, co zbierać, jak długo i po czym zdecydujemy o włączeniu blokowania.",
+      "dlaczego": "Prosisz o kryterium przejścia, więc reguła nie zaskoczy zespołu."
     },
     {
       "slabo": "Reguła ciągle nas blokuje bez powodu.",
-      "lepiej": "Przełącz regułę z blokady z powrotem na obserwację i wypisz przypadki, w których zadziałała błędnie, żebyśmy ją poprawili."
+      "lepiej": "Nasza reguła w CI zatrzymuje wiele poprawnych zmian. Wklejam kilka ostatnich komunikatów. Zaproponuj, jak przełączyć ją na tydzień w tryb obserwacji, jakie dane zebrać i jak odróżnić prawdziwe naruszenia od fałszywych alarmów. Odpowiedz planem w czterech krokach.",
+      "dlaczego": "Podajesz dane i cel, więc plan opiera się na pomiarach, nie odczuciach."
     }
   ],
   "glebiej": [],

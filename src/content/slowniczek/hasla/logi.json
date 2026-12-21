@@ -4,19 +4,20 @@
   "en": "logs",
   "czescMowy": "rzecz.",
   "krotko": "Dziennik programu: zapisane, co się wydarzyło i kiedy, także gdy coś poszło nie tak.",
-  "dluzej": "Program zapisuje zdarzenia: ktoś się zalogował, płatność nie przeszła, serwer zgłosił błąd. Po awarii logi pozwalają odtworzyć, co się stało. Nie wolno w nich zapisywać haseł ani danych, których nie trzeba trzymać.",
+  "dluzej": "Program zapisuje zdarzenia: ktoś się zalogował, płatność nie przeszła, serwer zgłosił błąd. Po awarii logi pozwalają odtworzyć, co się stało. Nie powinno się w nich zapisywać haseł ani danych, których nie trzeba trzymać.",
   "poCo": "Gdy coś nie działa, prosisz wykonawcę o logi z tego momentu. Bez nich zostaje zgadywanie.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Strona wczoraj nie działała.",
-      "lepiej": "Przejrzyj logi z wczoraj między 14:00 a 15:00 i wskaż pierwszy błąd, który się pojawił, oraz co go wywołało.",
-      "dlaczego": "Podajesz przedział czasu i cel."
+      "lepiej": "Moja strona firmowa przestała działać wczoraj około 14:00 na pół godziny. Wklejam niżej fragment logów z tego czasu. Wskaż, co wydarzyło się tuż przed awarią, jaka jest najbardziej prawdopodobna przyczyna i czego jeszcze brakuje w logach, żeby mieć pewność. Prosty język, najwyżej osiem zdań.",
+      "dlaczego": "Podajesz godzinę i logi, więc analiza jest oparta na faktach."
     },
     {
       "slabo": "Czy logujemy zbyt dużo?",
-      "lepiej": "Sprawdź, czy w logach nie zapisują się hasła, tokeny ani dane osobowe, i zaproponuj, co usunąć."
+      "lepiej": "Nasza aplikacja zapisuje tyle logów, że nikt ich nie czyta, a rachunek za miejsce rośnie. Zaproponuj, co zostawić (błędy, ważne zdarzenia), co ograniczyć i na jakim poziomie ustawić szczegółowość. Uwzględnij, żeby w logach nie lądowały dane osobowe klientów. Odpowiedz tabelą.",
+      "dlaczego": "Cel i ograniczenie dotyczące danych osobowych są podane, więc zasady logowania są praktyczne."
     }
   ],
   "glebiej": [],

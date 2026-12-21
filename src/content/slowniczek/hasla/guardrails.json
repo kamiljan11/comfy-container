@@ -1,0 +1,37 @@
+{
+  "slug": "guardrails",
+  "haslo": "guardrails",
+  "en": "guardrails, safety",
+  "czescMowy": "rzecz.",
+  "krotko": "Zabezpieczenia, które blokują niewłaściwe zapytania i odpowiedzi AI.",
+  "dluzej": "To filtry i reguły wokół modelu: zatrzymują wulgarne treści, wycieki danych i odpowiedzi poza tematem. Mogą działać przed pytaniem i po odpowiedzi. Nie dają stuprocentowej pewności, więc człowiek nadal ma pilnować najważniejszych przypadków.",
+  "poCo": "Gdy wdrażasz czatbota dla klientów, guardrails decydują, o czym nie może mówić. Zapytaj, kto je ustawia i jak je testować.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak ograniczyć czatbota?",
+      "lepiej": "Mój czatbot ma odpowiadać tylko o produktach sklepu z ceramiką. Napisz zasady (guardrails) w 6 punktach: o czym wolno rozmawiać, czego nie ruszać, co mówić przy pytaniach spoza tematu i kiedy przekazać rozmowę człowiekowi.",
+      "dlaczego": "Dajesz zakres i prosisz o reguły z wyjściem awaryjnym."
+    },
+    {
+      "slabo": "Jak je przetestować?",
+      "lepiej": "Mam czatbota z regułami ograniczającymi tematy. Wymyśl 10 trudnych pytań, którymi sprawdzę, czy zasady działają: próby ominięcia, pytania poza tematem, prośby o dane. Do każdego podaj oczekiwaną reakcję.",
+      "dlaczego": "Prosisz o test z oczekiwanym wynikiem, więc masz kryterium zaliczenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prompt-injection", "czlowiek-w-petli", "czatbot", "wyjasnialnosc-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

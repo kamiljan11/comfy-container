@@ -1,0 +1,41 @@
+{
+  "slug": "retrospektywa",
+  "haslo": "retrospektywa",
+  "en": "retrospective",
+  "czescMowy": "rzecz.",
+  "krotko": "Spotkanie zespołu po sprincie: co poszło dobrze, co poprawić i jak.",
+  "dluzej": "Zespół siada razem i omawia ostatni odcinek pracy. Pyta, co działało, co przeszkadzało i co zmienić następnym razem. Wnioski kończą się konkretnymi, krótkimi ustaleniami. Rozmowa dotyczy sposobu pracy, a nie szukania winnych. Czasem zaprasza się na nią klienta.",
+  "poCo": "Wiesz, że to miejsce, gdzie możesz powiedzieć, co Ci przeszkadza we współpracy, a zespół ma szansę to poprawić.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak przeprowadzić retro?",
+      "lepiej": "Prowadzę czteroosobowy zespół i za tydzień pierwszy raz robię retrospektywę. Zaproponuj plan spotkania na 45 minut: jak zacząć, trzy pytania do zespołu, jak zebrać pomysły i jak zakończyć ustaleniami z właścicielem i terminem. W punktach, z czasem przy każdym kroku.",
+      "dlaczego": "Podajesz czas i skład zespołu, więc plan jest realny."
+    },
+    {
+      "slabo": "Podsumuj retro.",
+      "lepiej": "Poniżej wklejam moje notatki z retrospektywy. Pogrupuj je na trzy kolumny: co poszło dobrze, co nie poszło, co zmieniamy. Z ostatniej wybierz najwyżej trzy ustalenia, które mają największy wpływ, i dopisz do każdego, kto je zrobi.",
+      "dlaczego": "Prosisz o uporządkowanie notatek i o krótką listę ustaleń."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sprint", "scrum", "post-mortem", "sprint-review", "weekly"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

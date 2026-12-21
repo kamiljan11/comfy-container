@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Pojawia się błąd, że zmienna nie istnieje.",
-      "lepiej": "Błąd: zmienna nie jest zdefiniowana. Sprawdź, czy używam jej poza funkcją, w której powstała, i popraw zasięg."
+      "lepiej": "Uruchamiam skrypt i dostaję błąd, że zmienna „suma” nie istnieje, choć ją wcześniej ustawiłem. Wklejam niżej kod i komunikat. Wyjaśnij prostym językiem, dlaczego to błąd zasięgu zmiennej, i popraw kod. Jednym zdaniem napisz, jak tego unikać w przyszłości.",
+      "dlaczego": "Podajesz kod i komunikat, więc AI wskazuje dokładną przyczynę."
     },
     {
       "slabo": "Wartość zmienia się sama.",
-      "lepiej": "Znajdź miejsca, w których zmienna globalna jest zmieniana. Zaproponuj zmianę na lokalną z przekazywaniem wartości."
+      "lepiej": "W moim programie wartość zmiennej zmienia się w innym miejscu, niż się spodziewałem. Podejrzewam zmienną globalną. Wklejam kod niżej. Wskaż, gdzie zmienna jest nadpisywana, i zaproponuj, jak ograniczyć jej zasięg do jednej funkcji. Pokaż zmieniony fragment.",
+      "dlaczego": "Wskazujesz podejrzenie, więc AI sprawdza dokładnie ten trop."
     },
     {
       "slabo": "Uporządkuj kod.",
-      "lepiej": "Ogranicz zasięg zmiennych do najmniejszego możliwego i usuń zmienne globalne, które nie muszą nimi być."
+      "lepiej": "Mam skrypt z kilkunastoma zmiennymi globalnymi, który trudno zrozumieć. Zależy mi, żeby każda zmienna była widoczna tylko tam, gdzie jest potrzebna. Przeanalizuj kod, wypisz zmienne, które można ograniczyć, i zrób to krok po kroku, upewniając się, że wynik programu się nie zmienia.",
+      "dlaczego": "Prosisz o zachowanie wyniku, więc porządkowanie jest bezpieczne."
     }
   ],
   "glebiej": [],

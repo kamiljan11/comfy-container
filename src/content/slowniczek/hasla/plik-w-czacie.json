@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Co jest w tym pliku?",
-      "lepiej": "Streść ten list w trzech zdaniach i napisz, co mam zrobić i do kiedy."
+      "lepiej": "Wgrywam niżej umowę najmu mojego lokalu. Zależy mi, żeby zrozumieć, co w niej jest ważne. Streść ją w pięciu punktach prostym językiem: kwoty, terminy, wypowiedzenie i kary. Jeśli czegoś nie ma w dokumencie, napisz to wprost, a nie zgaduj.",
+      "dlaczego": "Wskazujesz, co wyciągnąć, i zakazujesz zgadywania, więc streszczenie jest sprawdzalne."
     },
     {
       "slabo": "Przeczytaj fakturę.",
-      "lepiej": "Z tej faktury wypisz kwotę, termin płatności i numer konta w tabeli. Jeśli czegoś nie widać wyraźnie, napisz to, nie zgaduj."
+      "lepiej": "Wgrywam zdjęcie faktury od dostawcy. Wypisz z niej w tabeli: nazwę sprzedawcy, numer faktury, datę, kwotę brutto i termin płatności. Jeśli któreś pole jest nieczytelne, zostaw je puste i oznacz. Potrzebuję tego do arkusza z kosztami firmy.",
+      "dlaczego": "Prosisz o konkretne pola i obsługę nieczytelnych, więc dane nadają się do arkusza."
     },
     {
       "slabo": "Wrzucam dokument z danymi osobowymi.",
-      "lepiej": "Zanim wgram dokument: wskaż, jakie dane osobowe zamazać, żeby pytanie o jego treść nadal miało sens."
+      "lepiej": "Chcę wgrać do czatu umowę z pracownikiem, żeby sprawdzić jej zapisy. Zanim to zrobię, powiedz, jak najlepiej zasłonić dane osobowe (imię, PESEL, adres), żeby nadal dało się ocenić treść. Podaj prosty sposób w czterech krokach.",
+      "dlaczego": "Pytasz o ochronę danych przed wgraniem, więc plik jest bezpieczny, a analiza możliwa."
     }
   ],
   "glebiej": [],

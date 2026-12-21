@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "Streść to nagranie.",
-      "lepiej": "To jest transkrypcja spotkania. Zrób z niej notatkę: decyzje, kto co robi i do kiedy. Nazwiska i kwoty wypisz osobno, żebym mógł je sprawdzić.",
-      "dlaczego": "Prosisz o osobną listę tego, co najłatwiej pomylić."
+      "lepiej": "Wklejam niżej transkrypcję spotkania z klientem. Zrób z niej notatkę: decyzje, kto co robi i do kiedy. Nazwiska i kwoty wypisz osobno, bo to rzeczy, które AI najłatwiej pomyli, i sprawdzę je sam. Notatka ma mieć najwyżej dwadzieścia linijek.",
+      "dlaczego": "Osobna lista rzeczy łatwych do pomylenia ułatwia sprawdzenie."
     },
     {
       "slabo": "Zamień wiadomość głosową na tekst.",
-      "lepiej": "Zrób transkrypcję tej wiadomości głosowej i popraw oczywiste przekręcenia słów. Nie dopisuj niczego od siebie."
+      "lepiej": "Mam wiadomość głosową od klienta i potrzebuję jej zapisu. Zrób transkrypcję i popraw oczywiste przekręcenia słów, i trzymaj się tego, co padło, bo tekst trafi do dokumentacji. Miejsca, których nie jesteś pewien, oznacz w nawiasie kwadratowym.",
+      "dlaczego": "Oznaczone wątpliwości pokazują, co trzeba sprawdzić."
     },
     {
       "slabo": "Co on powiedział?",
-      "lepiej": "Znajdź w tej transkrypcji miejsca, w których ustalono termin lub kwotę, i zacytuj je dokładnie."
+      "lepiej": "Wklejam niżej transkrypcję rozmowy. Znajdź miejsca, w których ustalono termin lub kwotę, i zacytuj je dokładnie, z informacją, kto to powiedział. Zależy mi na cytatach, bo od nich zależy rozliczenie z wykonawcą.",
+      "dlaczego": "Dokładne cytaty zamiast streszczenia dają dowód."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,39 @@
+{
+  "slug": "sprint",
+  "haslo": "sprint",
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki, z góry ustalony odcinek pracy zespołu, na koniec którego jest gotowy efekt.",
+  "dluzej": "Zespół ustala, co zrobi w tym czasie, pracuje, a na koniec pokazuje efekt i rozmawia o tym, co poprawić. Sprint zwykle trwa od jednego do kilku tygodni, a jego długość zespół ustala raz i trzyma. Zakres w trakcie sprintu zwykle się nie zmienia.",
+  "poCo": "Wiesz, kiedy zobaczysz kolejny efekt i że zmiana pomysłów w środku sprintu ma swoją cenę.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kiedy to będzie gotowe?",
+      "lepiej": "Zamawiam aplikację u software house'u, który pracuje w sprintach. Zależy mi, żebym wiedział, kiedy zobaczę pierwsze efekty. Napisz listę pytań, które mam zadać: ile trwa sprint, co zobaczę na końcu pierwszego, kto decyduje, co wejdzie do środka i co się dzieje, gdy chcę zmienić zakres w trakcie. Po jednym zdaniu."
+    },
+    {
+      "slabo": "Podsumuj sprint.",
+      "lepiej": "Poniżej wklejam notatki z naszego ostatniego sprintu. Zrób z nich podsumowanie dla klienta, który nie jest techniczny: co zostało zrobione, co przechodzi do następnego sprintu i co wymaga jego decyzji. Najwyżej 8 zdań, prostym językiem.",
+      "dlaczego": "Podajesz odbiorcę i formę, więc podsumowanie nie jest listą zadań technicznych."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["scrum", "backlog", "sprint-review", "retrospektywa", "story-points", "iteracja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile i Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

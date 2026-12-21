@@ -10,17 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyjaśnij mi ten kod.",
-      "lepiej": "Wyjaśnij mi ten kod linia po linii. Przy każdej zmiennej napisz, co w niej jest i skąd się wzięła.",
-      "dlaczego": "Mapa: co jest czym."
+      "slabo": "Co to jest zmienna?",
+      "lepiej": "Uczę się programować i zaczynam od zmiennych. Wyjaśnij prostym językiem, czym jest zmienna, na przykładzie sklepu: cena produktu, liczba sztuk i wartość zamówienia. Pokaż trzy linijki kodu w Pythonie i opisz każdą jednym zdaniem. Zakończ jednym ćwiczeniem do samodzielnego wykonania.",
+      "dlaczego": "Prosisz o przykład ze sklepu i ćwiczenie, więc pojęcie staje się praktyczne."
     },
     {
-      "slabo": "Zmień cenę w programie.",
-      "lepiej": "Cena jest wpisana w kilku miejscach. Zrób z niej jedną zmienną o jasnej nazwie, żebym mógł zmienić ją w jednym miejscu."
+      "slabo": "Program liczy źle.",
+      "lepiej": "Mój program liczy rabat i wynik jest zawsze zero, choć cena i procent są poprawne. Wklejam niżej kod. Sprawdź, czy zmienna nie jest nadpisana lub liczona w złej kolejności, i popraw. Wyjaśnij mi w dwóch zdaniach, co poszło nie tak.",
+      "dlaczego": "Prosisz o wskazanie błędu i krótkie wyjaśnienie, więc rozumiesz poprawkę."
     },
     {
-      "slabo": "Kod jest nieczytelny.",
-      "lepiej": "Zmień nazwy zmiennych tak, żeby każda mówiła, co przechowuje. Nie zmieniaj działania programu."
+      "slabo": "Jak nazywać zmienne?",
+      "lepiej": "Pracuję z AI nad aplikacją i zmienne mają nazwy typu x, tmp i data2. Zaproponuj zasady nazewnictwa, które sprawią, że kod będzie czytelny dla innej osoby. Podaj pięć zasad z przykładem 'źle' i 'dobrze' i przerób na ich podstawie trzy moje nazwy.",
+      "dlaczego": "Prosisz o przykłady przed i po, więc zasady są od razu widoczne."
     }
   ],
   "glebiej": [],

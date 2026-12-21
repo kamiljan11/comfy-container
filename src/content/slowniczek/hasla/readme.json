@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Opisz projekt.",
-      "lepiej": "Napisz README dla tego projektu: do czego służy, jak go uruchomić krok po kroku od zera i gdzie są ustawienia. Pisz tak, żeby zrozumiał to ktoś, kto go nie widział."
+      "lepiej": "Skończyłem z AI prostą aplikację do liczenia kosztów firmy i chcę ją zostawić tak, żeby ktoś obcy się odnalazł. Napisz README: do czego służy projekt, jak go uruchomić krok po kroku, jak zrobić testy i do kogo pisać z pytaniami. Prostym językiem, do jednej strony.",
+      "dlaczego": "Wymieniasz sekcje i odbiorcę, więc README nadaje się dla nowej osoby."
     },
     {
       "slabo": "Oddajemy projekt innej firmie.",
-      "lepiej": "Przygotuj README do przekazania projektu: co jest w repozytorium, jak odpalić lokalnie, jakie usługi zewnętrzne są podłączone i gdzie są dostępy."
+      "lepiej": "Przekazujemy utrzymanie aplikacji nowemu software housowi. Zależy mi na płynnym przejęciu. Poproś obecny zespół o README, który zawiera: opis systemu, wymagane dostępy i sekrety, uruchomienie lokalne, wdrożenie i znane problemy. Napisz tę prośbę mailem, uprzejmie, do pięciu zdań.",
+      "dlaczego": "Wymieniasz zawartość i podajesz powód, więc dostajesz kompletny dokument."
     }
   ],
   "glebiej": [],

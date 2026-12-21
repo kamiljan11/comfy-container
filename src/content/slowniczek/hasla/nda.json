@@ -5,19 +5,20 @@
   "wymowa": "en de a",
   "czescMowy": "skrót",
   "krotko": "Umowa o poufności: zobowiązujesz się nie ujawniać informacji, które ktoś Ci powierzył.",
-  "dluzej": "Podpisujesz ją przed rozmową o pomyśle, danych lub kodzie. Określa, co jest poufne, na jak długo i co grozi za złamanie. Pozwala swobodnie rozmawiać z wykonawcą, bez obaw, że pomysł trafi do konkurencji.",
+  "dluzej": "Podpisujesz ją przed rozmową o pomyśle, danych lub kodzie. Określa, co jest poufne, na jak długo i co grozi za złamanie. Ułatwia otwartą rozmowę z wykonawcą, ale nie gwarantuje, że nic nie wycieknie: daje Ci podstawę do roszczeń, gdy do tego dojdzie. Szczegóły, na przykład kary umowne, sprawdź z prawnikiem.",
   "poCo": "Zanim pokażesz wykonawcy dane klientów lub plan produktu, ustalasz NDA. Uważaj też, co wklejasz do czatu z AI, bo NDA może tego zabraniać.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Mam podpisać NDA.",
-      "lepiej": "Przeczytaj to NDA i wypisz: jakie informacje obejmuje, na jaki czas, jaka jest kara i czy pozwala mi korzystać z AI do pracy z poufnymi danymi. Nie zastępuj prawnika.",
-      "dlaczego": "AI pokazuje punkty do omówienia z prawnikiem."
+      "lepiej": "Software house przysłał mi NDA przed rozmową o moim projekcie. Wklejam jego treść niżej. Wyjaśnij prostym językiem, do czego mnie zobowiązuje, na jak długo i co jest wyłączone z poufności. Wskaż zapisy, o które warto dopytać prawnika. Przypomnij, że nie zastępujesz porady prawnej.",
+      "dlaczego": "Prosisz o wyjaśnienie i pytania do prawnika, więc nie podpisujesz w ciemno."
     },
     {
       "slabo": "Czy mogę wkleić dokumenty klienta do czatu?",
-      "lepiej": "Podaj, co muszę sprawdzić w umowie NDA i ustawieniach narzędzia, zanim wkleję fragmenty dokumentów klienta do AI."
+      "lepiej": "Mam podpisane NDA z klientem i chcę, żeby AI pomogło mi streścić jego umowę. Wyjaśnij, na co zwrócić uwagę przed wklejeniem: co mówi mój zapis o poufności, jak wygląda przetwarzanie danych przez czat i jak zanonimizować nazwy. Listą, do sześciu punktów.",
+      "dlaczego": "Pytasz o ryzyko przed wklejeniem, więc chronisz klienta i siebie."
     }
   ],
   "glebiej": [],

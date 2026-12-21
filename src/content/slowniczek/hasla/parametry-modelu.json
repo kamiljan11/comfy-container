@@ -1,0 +1,41 @@
+{
+  "slug": "parametry-modelu",
+  "haslo": "parametry modelu",
+  "en": "parameters, weights",
+  "czescMowy": "rzecz.",
+  "krotko": "Liczby w środku modelu, które powstały w trakcie nauki. „70B” to 70 miliardów takich liczb.",
+  "dluzej": "Podczas nauki model dopasowuje ogromną liczbę wewnętrznych liczb, czyli parametrów, zwanych też wagami. Im ich więcej, tym większy i zwykle droższy w użyciu model. Większy nie zawsze znaczy lepszy do Twojego zadania. „Otwarte wagi” oznaczają, że ktoś udostępnił te liczby do pobrania i uruchomienia u siebie.",
+  "poCo": "Rozumiesz opisy modeli w wiadomościach i potrafisz zapytać, czy do Twojego zadania naprawdę potrzebny jest największy model.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jaki model jest najlepszy?",
+      "lepiej": "Prowadzę biuro rachunkowe i chcę dla pracowników czatbota, który odpowiada na pytania o nasze procedury. Wyjaśnij w kilku zdaniach, co znaczy „model 8B” i „model 70B”, i jak rozmiar wpływa na jakość, szybkość i koszt. Na końcu podaj trzy pytania, które mam zadać dostawcy, zanim wybierze model.",
+      "dlaczego": "Zadanie i cel są konkretne, więc dostajesz pytania, a nie suchą definicję."
+    },
+    {
+      "slabo": "Co to są otwarte wagi?",
+      "lepiej": "Czytam, że nowy model ma „otwarte wagi”. Wytłumacz prostym językiem, co to znaczy i czym różni się od zwykłego modelu w chmurze. Napisz, co mogę dzięki temu zyskać jako mała firma, a co mnie może kosztować, na przykład sprzęt albo czas informatyka. Najwyżej 8 zdań.",
+      "dlaczego": "Prosisz o plusy i minusy dla swojej sytuacji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "siec-neuronowa", "model-bazowy", "trenowanie-modelu", "licencja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MIT Sloan EdTech, AI Glossary",
+      "url": "https://mitsloanedtech.mit.edu/ai/basics/glossary"
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

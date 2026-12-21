@@ -1,0 +1,41 @@
+{
+  "slug": "antropomorfizacja-ai",
+  "haslo": "antropomorfizacja AI",
+  "en": "anthropomorphism",
+  "czescMowy": "rzecz.",
+  "krotko": "Traktowanie AI jak człowieka, bo pisze jak człowiek.",
+  "dluzej": "AI odpowiada naturalnie, używa „ja” i okazuje empatię, więc łatwo przypisać jej uczucia i zamiary. To tylko sposób, w jaki została wytrenowana: przewiduje sensowne następne słowa, nie czuje i nie rozumie jak człowiek. Warto o tym pamiętać, zwłaszcza gdy prosisz ją o radę.",
+  "poCo": "Gdy wiesz, że to złudzenie, rzadziej wierzysz w „zapewnienia” AI i łatwiej sprawdzasz jej odpowiedzi. Pomaga to też dzieciom i starszym osobom, które mogą traktować czat jak przyjaciela.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy AI się na mnie obraziła?",
+      "lepiej": "Rozmawiam z AI codziennie i czasem mam wrażenie, że ma humory. Wyjaśnij w 5 zdaniach, dlaczego tak się wydaje i czego AI naprawdę nie odczuwa. Prostym językiem, bez żargonu.",
+      "dlaczego": "Opisujesz problem i prosisz o prosty język, więc dostajesz wyjaśnienie dla laika."
+    },
+    {
+      "slabo": "Jak rozmawiać z dzieckiem o AI?",
+      "lepiej": "Moje 9-letnie dziecko mówi, że AI jest jego przyjacielem. Podpowiedz, jak w 4 zdaniach wytłumaczyć mu, że AI pisze jak człowiek, ale nie czuje. Ton ciepły, bez straszenia.",
+      "dlaczego": "Podajesz wiek i ton, więc odpowiedź jest dopasowana do odbiorcy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "halucynacja", "czatbot", "zrodla-w-odpowiedzi-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MIT Sloan EdTech, AI Glossary",
+      "url": "https://mitsloanedtech.mit.edu/ai/basics/glossary"
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

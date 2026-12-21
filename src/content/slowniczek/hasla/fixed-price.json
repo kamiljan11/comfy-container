@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Podajcie cenę za całość.",
-      "lepiej": "Czy wyceniacie to jako fixed price? Jeśli tak, proszę o pisemny zakres, kryteria odbioru i zasady dla zmian."
+      "lepiej": "Chcę zamówić w software housie aplikację do zamówień i potrzebuję ceny stałej, żeby nie przekroczyć budżetu. Pomóż mi napisać zapytanie, które opisuje zakres, czego chcę i czego nie, oraz prosi o cenę fixed price z listą założeń. Zależy mi, żeby późniejsze zmiany nie były zaskoczeniem. Najwyżej jedna strona.",
+      "dlaczego": "Cel i ryzyko są nazwane, więc zapytanie wymusza jasny zakres."
     },
     {
       "slabo": "Czemu to dodatkowo płatne, skoro mamy stałą cenę?",
-      "lepiej": "Wskażcie w umowie, co dokładnie wchodzi w cenę, a co nie, i jak wyceniacie zmiany."
+      "lepiej": "Mamy umowę fixed price, a wykonawca doliczył opłatę za dodatkowy ekran, o który poprosiłem w trakcie. Wklejam niżej zapis zakresu z umowy. Sprawdź, czy ta prośba mieści się w zakresie, i napisz uprzejmego maila z pytaniem o podstawę. Ton spokojny, najwyżej sześć zdań.",
+      "dlaczego": "Materiał z umowy i ton maila są podane, więc AI nie zgaduje zakresu."
     }
   ],
   "glebiej": [],

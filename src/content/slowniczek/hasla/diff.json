@@ -9,13 +9,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zmień kolor przycisku.",
-      "lepiej": "Zmień kolor przycisku „Zamów” na zielony. Potem pokaż diff i potwierdź, że nie zmieniałeś niczego poza tym.",
-      "dlaczego": "Diff ujawni, czy AI nie ruszyło innych plików."
+      "slabo": "Co się zmieniło w pliku?",
+      "lepiej": "Jestem właścicielem sklepu i ekipa przysłała mi poprawkę, której nie rozumiem. Wklejam niżej diff. Wyjaśnij prostym językiem, co dokładnie zostało dodane, usunięte i zmienione, i czy któraś zmiana dotyka płatności lub danych klientów. Zakończ pytaniami, które warto zadać ekipie, zanim to zatwierdzę.",
+      "dlaczego": "Prosisz o ocenę ryzyka i pytania, więc diff służy do decyzji."
     },
     {
-      "slabo": "Czy ta poprawka jest bezpieczna?",
-      "lepiej": "Pokaż diff tej poprawki i opisz każdą zmienioną linię jednym zdaniem dla osoby, która nie programuje."
+      "slabo": "Sprawdź moje zmiany.",
+      "lepiej": "Napisałem z AI poprawkę do formularza kontaktowego i zanim wyślę ją do kolegi, chcę ją sprawdzić. Wklejam niżej diff. Znajdź w nim błędy, zmiany niezwiązane z zadaniem i miejsca, które mogą coś zepsuć. Wynik podaj jako listę, od najważniejszego, każdą pozycję z numerem linii.",
+      "dlaczego": "Prosisz o zmiany spoza zakresu, więc łapiesz niechciane skutki."
     }
   ],
   "glebiej": [],

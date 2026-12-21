@@ -4,7 +4,7 @@
   "en": "Tailwind CSS",
   "wymowa": "tejlłind",
   "czescMowy": "rzecz.",
-  "krotko": "Narzędzie do stylowania stron, w którym wygląd opisujesz krótkimi klasami przy elemencie.",
+  "krotko": "Narzędzie do stylowania stron, w którym wygląd opisujesz krótkimi nazwami (klasami) przy elemencie.",
   "dluzej": "Zamiast osobnego pliku z regułami wyglądu piszesz przy elemencie nazwy w rodzaju „text-xl bg-blue-500 rounded”, czyli duży tekst, niebieskie tło, zaokrąglone rogi. Buduje się szybko i łatwo zachować spójność. Wiele narzędzi AI generuje strony właśnie w nim.",
   "poCo": "Gdy w kodzie widzisz długie ciągi takich nazw, wiesz, że to wygląd, i możesz poprosić AI o zmianę koloru czy odstępów prostym zdaniem.",
   "kategoria": "technologie",
@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Zrób ładniej.",
-      "lepiej": "Użyj Tailwinda: karta produktu z zaokrąglonymi rogami, delikatnym cieniem, zdjęciem u góry i przyciskiem na całą szerokość. Na telefonie jedna kolumna, na komputerze trzy."
+      "lepiej": "Buduję stronę małego sklepu i używam Tailwinda. Zrób kartę produktu z zaokrąglonymi rogami, delikatnym cieniem, zdjęciem u góry i przyciskiem na całą szerokość. Zależy mi na prostym, czystym wyglądzie, bo klienci kupują głównie z telefonu, więc zadbaj o czytelność na małym ekranie.",
+      "dlaczego": "Opisujesz wygląd i miejsce użycia, więc efekt jest przewidywalny."
     },
     {
       "slabo": "Zmień kolor przycisku.",
-      "lepiej": "Zmień kolor wszystkich głównych przycisków na zielony z naszej palety w jednym miejscu, tak żeby nie trzeba było poprawiać każdego z osobna."
+      "lepiej": "Chcę zmienić kolor wszystkich głównych przycisków na zielony z naszej palety (#2E7D32), w jednym miejscu, żeby nie poprawiać każdego z osobna. Pokaż, które pliki zmieniasz, i dopisz zmienną koloru w konfiguracji Tailwinda.",
+      "dlaczego": "Jedno miejsce ustawień ułatwia późniejsze zmiany marki."
     }
   ],
   "glebiej": [],

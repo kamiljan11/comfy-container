@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Zrób, żeby działało dla wielu osób.",
-      "lepiej": "Oceń, co w mojej aplikacji pierwsze przestanie wystarczać, gdy użytkowników będzie 10 razy więcej: baza, serwer czy zewnętrzne usługi. Zaproponuj najtańszy pierwszy krok."
+      "lepiej": "Jestem tech leadem. Nasza aplikacja obsługuje dziś pięćset osób i szykujemy kampanię, po której może ich być dziesięć tysięcy. Wskaż trzy najbardziej prawdopodobne wąskie gardła i sposób sprawdzenia każdego testem obciążeniowym. Odpowiedz tabelą: element, ryzyko, jak sprawdzić.",
+      "dlaczego": "Podajesz liczby, więc dostajesz konkretne ryzyka i testy."
     },
     {
       "slabo": "Czy to jest skalowalne?",
-      "lepiej": "Opisz krok po kroku test obciążeniowy: przy ilu równoczesnych użytkownikach strona zwalnia i co jest wąskim gardłem?"
+      "lepiej": "Software house przedstawił nam plan aplikacji i twierdzi, że jest skalowalna. Zależy mi, żeby to zweryfikować bez wiedzy technicznej. Napisz pięć pytań, które pokażą, czy to prawda: przy jakiej liczbie użytkowników, co się wtedy zmienia, ile kosztuje i czy było to testowane.",
+      "dlaczego": "Pytania wymagają liczb i dowodów, więc odpowiedź „tak, jest” nie wystarczy."
     }
   ],
   "glebiej": [],

@@ -4,19 +4,20 @@
   "wymowa": "lołd balanser",
   "czescMowy": "rzecz.",
   "krotko": "Rozdzielacz ruchu: przekazuje zapytania na kilka serwerów, żeby żaden się nie przeciążył.",
-  "dluzej": "Jak kasjer, który kieruje klientów do wolnych kas. Gdy jeden serwer pada, load balancer wysyła ruch na pozostałe, więc użytkownicy tego nie zauważają. Pozwala też dołożyć kolejne serwery, gdy ruch rośnie.",
+  "dluzej": "Jak kasjer, który kieruje klientów do wolnych kas. Load balancer co chwilę sprawdza, które serwery odpowiadają. Gdy jeden pada, wysyła ruch na pozostałe, więc użytkownicy zwykle tego nie zauważają, choć trwające akurat zapytania mogą się nie udać. Pozwala też dołożyć kolejne serwery, gdy ruch rośnie.",
   "poCo": "Wiesz, że za stabilność przy dużym ruchu często odpowiada jeden element na wejściu, który rozdziela ruch.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Strona pada przy większym ruchu.",
-      "lepiej": "Czy potrzebujemy load balancera? Ile serwerów, jak sprawdza się, że działają, i co się dzieje, gdy jeden padnie?",
-      "dlaczego": "Pytania ujawniają, czy system ma zapas."
+      "lepiej": "Prowadzę sklep, którego strona zawiesza się, gdy ruch jest większy niż zwykle. Wyjaśnij, czy potrzebujemy load balancera. Napisz też pytania do wykonawcy: ile serwerów, jak sprawdzane jest, że działają, i co się dzieje, gdy jeden padnie. Odpowiedź w punktach i prostym językiem.",
+      "dlaczego": "Pytania sprawdzają, czy system ma zapas, a nie tylko nazwę."
     },
     {
       "slabo": "Chcemy uniknąć przerw.",
-      "lepiej": "Zaproponuj układ z load balancerem i co najmniej dwoma serwerami, żeby aktualizacja jednego nie wyłączała strony."
+      "lepiej": "Jestem architektem i chcę, żeby aktualizacja aplikacji nie wyłączała strony. Zaproponuj układ z load balancerem i co najmniej dwoma serwerami, w którym aktualizujemy jeden po drugim. Opisz kroki wdrożenia i co sprawdzać po każdym, w tabeli.",
+      "dlaczego": "Cel (brak przerw) wyznacza układ i kroki."
     }
   ],
   "glebiej": [],

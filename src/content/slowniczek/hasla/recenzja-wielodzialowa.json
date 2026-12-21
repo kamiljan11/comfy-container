@@ -9,12 +9,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Sprawdź ten kod.",
-      "lepiej": "Zrób przegląd tej zmiany osobno z trzech stron: bezpieczeństwo, dane i obsługa błędów. Każdą część opisz osobno i wskaż plik oraz linię."
+      "slabo": "Czy ta zmiana jest bezpieczna?",
+      "lepiej": "Jestem liderem zespołu i mamy poprawkę dotykającą logowania. Przeprowadź recenzję wielodziałową: jeden recenzent patrzy na bezpieczeństwo, drugi na dane, trzeci na testy. Każdy ma osobno wypisać uwagi z numerem linii. Na końcu zbierz wspólną listę i oznacz, co blokuje wdrożenie. Diff wklejam niżej.",
+      "dlaczego": "Rozdzielasz perspektywy i prosisz o zbiorczą listę blokad, więc recenzja jest kompletna."
     },
     {
-      "slabo": "Czy to można wdrożyć?",
-      "lepiej": "Oceń ryzyko tej zmiany (płatności, logowanie, baza?). Dla wyższego ryzyka zrób przegląd z kilku perspektyw i podaj, co blokuje wdrożenie."
+      "slabo": "Recenzenci się powtarzają.",
+      "lepiej": "W naszym zespole recenzenci piszą te same uwagi i przeoczają inne obszary. Zaproponuj podział recenzji na działy z krótkimi listami pytań dla każdego: bezpieczeństwo, dane, wydajność, użytkownik. Dla każdego działu podaj trzy pytania i sposób raportowania znalezisk.",
+      "dlaczego": "Prosisz o podział i listy pytań, więc recenzje się uzupełniają."
     }
   ],
   "glebiej": [],

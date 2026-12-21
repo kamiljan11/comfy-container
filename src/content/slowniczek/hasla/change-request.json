@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodajcie jeszcze eksport do Excela.",
-      "lepiej": "Traktujemy eksport do Excela jako change request. Proszę o wycenę w godzinach, wpływ na termin i co ewentualnie wypada z obecnego zakresu."
+      "lepiej": "Mamy z software housem umowę na portal klienta i w trakcie prac chcę dodać eksport raportów do Excela. Napisz do wykonawcy wiadomość, w której nazywasz to change requestem i prosisz o wycenę w godzinach, wpływ na termin oraz informację, co ewentualnie wypadnie z zakresu. Ton uprzejmy, najwyżej sześć zdań.",
+      "dlaczego": "Wiadomość dotyczy trzech konkretnych rzeczy, więc odpowiedź też taka będzie."
     },
     {
       "slabo": "Dlaczego to dodatkowo płatne?",
-      "lepiej": "Wskażcie w umowie lub specyfikacji punkt, z którego wynika, że ta funkcja jest poza zakresem."
+      "lepiej": "Wykonawca chce policzyć dodatkowo funkcję, którą uważam za część projektu. Wklejam niżej fragment umowy i specyfikacji. Sprawdź, czy z tekstu wynika, że funkcja jest poza zakresem, i zacytuj zapis, na którym się opierasz. Jeśli zapisów brakuje, powiedz to wprost, bo od tego zależy, czy zgłoszę to jako change request.",
+      "dlaczego": "Prosisz o cytat ze źródła, więc łatwo sprawdzisz odpowiedź."
     }
   ],
   "glebiej": [],

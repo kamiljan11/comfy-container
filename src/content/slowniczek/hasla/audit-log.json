@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Ktoś zmienił dane w systemie.",
-      "lepiej": "Czy system ma audit log? Chcę zobaczyć, kto i kiedy zmienił to zamówienie, jaka była wartość przed i po."
+      "lepiej": "Jestem tech leadem w firmie z systemem do faktur. Wczoraj ktoś zmienił dane kontrahenta i nikt nie wie kto. Chcę dodać audit log. Zaproponuj, co zapisywać przy każdej zmianie (kto, kiedy, co było przed i po) oraz jak go chronić, żeby nikt nie mógł go edytować. Odpowiedz listą pól i krótkim komentarzem.",
+      "dlaczego": "Opisujesz realny incydent i cel, więc dostajesz pola logu, a nie ogólną radę."
     },
     {
       "slabo": "Zadbajcie o bezpieczeństwo.",
-      "lepiej": "Dodajcie audit log dla zmian cen, uprawnień i usunięć: kto, kiedy, co zmienił i z jakiego konta. Wpisów nie da się edytować, a trzymamy je tyle, ile ustalimy."
+      "lepiej": "Zamawiam w software housie system, w którym kilka osób edytuje dane klientów. Zależy mi, żeby przy sporze dało się ustalić, kto co zmienił. Wpisz do zakresu prac audit log: kto, kiedy, co, z jakiego konta, przechowywany co najmniej rok i niemożliwy do edycji. Sformułuj to jako punkt umowy, dwa zdania.",
+      "dlaczego": "Zamieniasz ogólne słowo na mierzalny wymóg, który da się sprawdzić przy odbiorze."
     }
   ],
   "glebiej": [],

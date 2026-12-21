@@ -10,17 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób stronę dla mojego salonu.",
-      "lepiej": "Zrób stronę salonu jako stronę statyczną: oferta, cennik, kontakt, mapa. Bez bazy danych i logowania. Napisz, jak będę zmieniał ceny.",
-      "dlaczego": "Prosisz o prostotę i pytasz o edycję."
+      "slabo": "Zrób stronę dla firmy.",
+      "lepiej": "Prowadzę niewielką firmę ogrodniczą i chcę prostą stronę z ofertą i telefonem, bez logowania i bazy danych. Zbuduj stronę statyczną: strona główna, oferta i kontakt. Zależy mi, żeby była szybka, tania w utrzymaniu i dobrze wyglądała na telefonie. Powiedz, gdzie ją opublikować za darmo.",
+      "dlaczego": "Podajesz zakres i wymaganie taniego utrzymania, więc strona statyczna pasuje."
     },
     {
-      "slabo": "(do software house) Czy potrzebujemy bazy?",
-      "lepiej": "Czy ta strona wymaga bazy danych i serwera, czy wystarczy strona statyczna? Co stracimy, jeśli wybierzemy statyczną?"
+      "slabo": "Jak dodać formularz?",
+      "lepiej": "Mam stronę statyczną i potrzebuję formularza kontaktowego, ale nie mam serwera. Zaproponuj trzy sposoby obsługi formularza na takiej stronie i porównaj je pod kątem kosztu i spamu. Zależy mi, żeby wiadomości trafiały na mój e-mail, więc wskaż najprostszy wariant.",
+      "dlaczego": "Prosisz o porównanie i najprostszy wariant, więc wybierzesz bez budowania serwera."
     },
     {
-      "slabo": "Chcę tu formularz.",
-      "lepiej": "Strona jest statyczna. Zaproponuj, jak dodać formularz kontaktowy bez budowy własnego serwera."
+      "slabo": "Kiedy statyczna nie wystarczy?",
+      "lepiej": "Zastanawiam się, czy strona sklepu może być statyczna. Wypisz trzy sytuacje, w których strona statyczna przestaje wystarczać, i co wtedy dodać. Odpowiedź w tabeli: sytuacja, dlaczego nie wystarcza, rozwiązanie.",
+      "dlaczego": "Prosisz o granice rozwiązania, więc wiesz, kiedy zmienić podejście."
     }
   ],
   "glebiej": [],

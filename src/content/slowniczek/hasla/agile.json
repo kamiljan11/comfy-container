@@ -1,0 +1,42 @@
+{
+  "slug": "agile",
+  "haslo": "Agile",
+  "en": "Agile",
+  "wymowa": "ejdżajl",
+  "czescMowy": "rzecz.",
+  "krotko": "Praca w małych krokach, z częstym pokazywaniem efektów i możliwością zmiany planu.",
+  "dluzej": "Zamiast opisać wszystko na początku i pokazać gotowy produkt po roku, zespół robi mały kawałek, pokazuje go i poprawia kierunek. Przeciwieństwem jest podejście kaskadowe, gdzie plan jest sztywny. Agile to ogólna filozofia, a Scrum i Kanban to konkretne sposoby pracy według niej.",
+  "poCo": "W tym podejściu zakres zmienia się po drodze, dlatego takie projekty częściej rozlicza się za czas pracy niż sztywną ceną za z góry opisany zakres.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Agile czy sztywny plan?",
+      "lepiej": "Zamawiam system dla mojej firmy i nie wiem jeszcze dokładnie, czego potrzebuję. Wyjaśnij prostym językiem różnicę między pracą zwinną (Agile) a sztywnym planem z ustaloną ceną. Dopisz po trzy plusy i minusy dla zamawiającego w tabeli i wskaż, w jakich sytuacjach każde podejście jest lepsze.",
+      "dlaczego": "Prosisz o porównanie z perspektywy zamawiającego."
+    },
+    {
+      "slabo": "Czy to jest zwinne?",
+      "lepiej": "Software house twierdzi, że pracuje zwinnie. Napisz mi pięć konkretnych rzeczy, które powinienem zobaczyć, jeśli to prawda, na przykład częste pokazy efektów i możliwość zmiany priorytetów. Do każdej dopisz pytanie, które mogę zadać na spotkaniu.",
+      "dlaczego": "Dostajesz sprawdzalne oznaki zamiast ogólnych haseł."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["scrum", "kanban", "fixed-price", "time-and-material", "iteracja", "mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile i Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

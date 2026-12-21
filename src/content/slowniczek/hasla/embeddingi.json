@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Chcę wyszukiwać podobne dokumenty.",
-      "lepiej": "Zaproponuj, jak znajdować podobne opisy produktów przez embeddingi: jakiego modelu użyć, jak zapisać wektory i jak na 20 przykładowych zapytaniach sprawdzić, czy wyniki są trafne."
+      "lepiej": "Mamy kilka tysięcy umów i ludzie szukają podobnych po sensie, a nie po słowach. Wyjaśnij, jak do tego użyć embeddingów: co zapisujemy, gdzie i jak porównujemy. Opisz kroki od pliku do wyniku wyszukiwania i zaznacz miejsca, w których łatwo popełnić błąd. Zrób to w siedmiu punktach, dla programisty bez doświadczenia z AI.",
+      "dlaczego": "Podajesz cel i poziom odbiorcy, więc dostajesz plan, który da się wdrożyć."
     },
     {
       "slabo": "Zmień model na nowszy.",
-      "lepiej": "Co się stanie z istniejącymi embeddingami, jeśli zmienimy model? Rozpisz plan przeliczenia i sposób sprawdzenia, że wyszukiwanie nie pogorszyło się."
+      "lepiej": "Nasze wyszukiwanie semantyczne działa na embeddingach z jednego modelu i chcemy przejść na nowszy. Wyjaśnij, co się stanie z już zapisanymi liczbami i jak przeprowadzić zmianę bez przerwy w działaniu. Zależy mi, żeby wyniki nie pogorszyły się w trakcie. Napisz plan migracji w pięciu krokach.",
+      "dlaczego": "Prosisz o plan z warunkiem ciągłości działania, więc AI uwzględnia ryzyko."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,42 @@
+{
+  "slug": "gpt",
+  "haslo": "GPT",
+  "en": "GPT",
+  "wymowa": "dżi-pi-ti",
+  "czescMowy": "skrót",
+  "krotko": "Nazwa serii modeli OpenAI. Skrót oznacza: generujący, wstępnie wytrenowany, typ sieci „transformer”.",
+  "dluzej": "GPT to angielskie Generative Pre-trained Transformer. Generative znaczy, że tworzy tekst, pre-trained, że wcześniej nauczył się z ogromu tekstów, a transformer to rodzaj sieci neuronowej. ChatGPT to aplikacja do rozmowy zbudowana na modelach GPT, a „własne GPT” to wersja czatu ustawiona pod konkretne zadanie. Inne modele, jak Claude, nie noszą tej nazwy.",
+  "poCo": "Gdy ktoś mówi „zrób własne GPT”, wiesz, że to czat z Twoją instrukcją i plikami, a nie osobny, nowy model.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób własne GPT.",
+      "lepiej": "Prowadzę małą szkołę tańca i chcę czat, który odpowiada na pytania klientów o grafik i ceny. Napisz mi instrukcję dla takiego własnego GPT: kim jest, o czym odpowiada, w jakim tonie (życzliwie, krótko), co robi, gdy nie zna odpowiedzi. Na końcu dopisz listę plików, które mam mu dać.",
+      "dlaczego": "Prosisz o instrukcję z zakresem, tonem i zachowaniem na wypadek braku odpowiedzi."
+    },
+    {
+      "slabo": "Czym się różni ChatGPT od GPT?",
+      "lepiej": "Słyszę „GPT” i „ChatGPT” zamiennie i nie rozumiem różnicy. Wytłumacz prostym językiem, co to jest GPT, a co ChatGPT. Dodaj, czy Claude albo Gemini to też GPT. Najwyżej 6 zdań, w punktach, bo przekażę to zespołowi.",
+      "dlaczego": "Pytasz o konkretne pary pojęć i dajesz limit długości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "siec-neuronowa", "czatbot", "trenowanie-modelu", "model-bazowy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

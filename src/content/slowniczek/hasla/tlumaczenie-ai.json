@@ -11,18 +11,18 @@
   "prompty": [
     {
       "slabo": "Przetłumacz to.",
-      "lepiej": "Przetłumacz ten tekst z angielskiego na polski. Zachowaj oficjalny ton, a miejsca, w których nie jesteś pewien znaczenia, zaznacz.",
-      "dlaczego": "Pytasz o ton i o miejsca niepewne."
+      "lepiej": "Mam mail od niemieckiego dostawcy mojej firmy i chcę go dobrze zrozumieć. Wklejam niżej treść. Przetłumacz go na polski naturalnym językiem biznesowym i zaznacz fragmenty, w których możliwe są dwa znaczenia. Na końcu streść w dwóch zdaniach, czego ode mnie oczekuje.",
+      "dlaczego": "Prosisz o ton i zaznaczenie niejasności, więc rozumiesz sens, nie tylko słowa."
     },
     {
       "slabo": "Co jest napisane na tej ulotce?",
-      "lepiej": "(wklejasz zdjęcie ulotki) Przetłumacz na polski i wypisz tylko to, co dotyczy dawkowania. Zaznacz, jeśli coś jest nieczytelne.",
-      "dlaczego": "Przy leczeniu zawsze sprawdź też z farmaceutą."
+      "lepiej": "Wgrywam zdjęcie ulotki z lekarstwa kupionego za granicą po włosku. Przetłumacz ją na polski, ze szczególnym uwzględnieniem dawkowania i przeciwwskazań. Jeśli coś jest nieczytelne, napisz to wprost. Przypomnij, żeby pytanie o dawkę potwierdzić z farmaceutą.",
+      "dlaczego": "Nazywasz ważne fragmenty i prosisz o uczciwość przy nieczytelnych, więc nic nie jest zgadywane."
     },
     {
       "slabo": "Napisz po niemiecku.",
-      "lepiej": "Napisz krótką, uprzejmą wiadomość po niemiecku do właściciela apartamentu z prośbą o późniejsze zameldowanie. Potem podaj tłumaczenie na polski, żebym wiedział, co wysyłam.",
-      "dlaczego": "Dzięki polskiej wersji wiesz, co wysyłasz."
+      "lepiej": "Chcę napisać do niemieckiego hotelu z prośbą o pokój z łóżeczkiem dla dziecka na 12-15 lipca. Napisz uprzejmy mail po niemiecku, krótki, w formie, w jakiej pisze się do hotelu. Pod spodem dodaj tłumaczenie na polski, żebym wiedział, co wysyłam.",
+      "dlaczego": "Dodatkowe tłumaczenie pozwala Ci sprawdzić treść w języku, którego nie znasz."
     }
   ],
   "glebiej": [],

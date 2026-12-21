@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Wrzuć moją stronę do internetu.",
-      "lepiej": "Zaproponuj, gdzie postawić moją stronę, i podaj koszt miesięczny. Opisz deploy krok po kroku i powiedz, jak wrócić do poprzedniej wersji, gdy coś się zepsuje."
+      "lepiej": "Zrobiłem z AI prostą stronę wizytówkę dla mojej firmy i mam ją tylko na komputerze. Zależy mi, żeby była dostępna pod własnym adresem i żebym mógł ją sam później aktualizować. Opisz wdrożenie krok po kroku dla osoby, która nie jest programistą, z darmową lub tanią opcją hostingu.",
+      "dlaczego": "Podajesz poziom i oczekiwanie, więc dostajesz instrukcję na swój poziom."
     },
     {
       "slabo": "Zaktualizuj stronę.",
-      "lepiej": "Zanim zrobisz deploy, sprawdź na wersji testowej, czy formularz kontaktowy dalej wysyła wiadomości."
+      "lepiej": "Zmieniłem godziny otwarcia w kodzie strony mojej firmy, ale klienci nadal widzą stare. Wyjaśnij, jak wdrożyć tę zmianę i dlaczego mogę widzieć stary wariant mimo wdrożenia. Podaj trzy rzeczy do sprawdzenia, od najprostszej. Prosty język.",
+      "dlaczego": "Opisujesz objaw i prosisz o kolejność sprawdzania, więc rozwiązanie jest szybkie."
     }
   ],
   "glebiej": [],

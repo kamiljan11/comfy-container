@@ -45,10 +45,13 @@ test("an entry shows weak and better prompts and copies the better one", async (
   await page.goto("/slowniczek/halucynacja");
   await expect(page.getByRole("heading", { level: 1, name: "halucynacja" })).toBeVisible();
   await expect(page.getByText("Po co to znać")).toBeVisible();
+  // the copied text is exactly the first "Lepiej" prompt shown on the page (whatever its wording)
+  const shown = (await page.locator(".slw-better").first().innerText()).replace(/^Lepiej:\s*/, "");
   await page.getByRole("button", { name: "Kopiuj" }).first().click();
   await expect(page.getByRole("button", { name: "Skopiowane" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain("Podaj link do strony");
+  expect(copied.length).toBeGreaterThan(40);
+  expect(shown).toContain(copied.slice(0, 40));
 });
 
 test("an unknown entry answers 404", async ({ page }) => {
@@ -61,6 +64,13 @@ test("'Zgłoś błąd' opens the form as an error report for that entry", async 
   await page.getByRole("link", { name: "Zgłoś błąd w tym haśle" }).click();
   await expect(page.getByLabel("Błąd w haśle")).toBeChecked();
   await expect(page.getByLabel("Którego hasła dotyczy")).toHaveValue("API");
+});
+
+test("the form also takes a proposed category", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Nowa kategoria").check();
+  await expect(page.getByLabel("Nazwa kategorii")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Zgłoś kategorię" })).toBeVisible();
 });
 
 test("an e-mail without the consent is refused with a clear message", async ({ page }) => {
@@ -117,3 +127,57 @@ for (const [path, button] of [
     await expect(page.getByRole("alert")).toBeVisible();
   });
 }
+
+test("the install button appears on the browser's install event and opens its dialog", async ({
+  page,
+}) => {
+  await page.goto("/slowniczek");
+  await expect(page.getByRole("button", { name: "Zainstaluj słowniczek" })).toHaveCount(0);
+  await page.evaluate(() => {
+    const ev = new Event("beforeinstallprompt", { cancelable: true }) as Event & {
+      prompt: () => Promise<void>;
+      userChoice: Promise<{ outcome: string }>;
+    };
+    (window as unknown as { prompted: number }).prompted = 0;
+    ev.prompt = async () => {
+      (window as unknown as { prompted: number }).prompted++;
+    };
+    ev.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(ev);
+  });
+  const btn = page.getByRole("button", { name: "Zainstaluj słowniczek" });
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { prompted: number }).prompted))
+    .toBe(1);
+  await expect(btn).toHaveCount(0);
+});
+
+test("the series note links to the YouTube channel and the levels are explained", async ({
+  page,
+}) => {
+  await page.goto("/slowniczek");
+  const yt = page.getByRole("link", { name: "kanał Kamil Jan na YouTube" });
+  await expect(yt).toHaveAttribute("href", "https://www.youtube.com/@kamiljan11");
+  await expect(yt).toHaveAttribute("target", "_blank");
+  await page.getByText("Poziomy", { exact: true }).click();
+  await expect(page.locator(".slw-levels li")).toHaveCount(3);
+  await expect(page.getByText(/bez spłycania/)).toBeVisible();
+});
+
+test("?lang=en says the dictionary is Polish-only for now; the content stays lang=pl", async ({
+  page,
+}) => {
+  for (const path of ["/slowniczek?lang=en", "/slowniczek/rag?lang=en"]) {
+    await page.goto(path);
+    const note = page.getByText(
+      "This dictionary is in Polish for now; the English version is coming.",
+    );
+    await expect(note).toBeVisible();
+    await expect(note).toHaveAttribute("lang", "en");
+    await expect(page.locator("main.slw-page")).toHaveAttribute("lang", "pl");
+  }
+  await page.goto("/slowniczek?lang=pl");
+  await expect(page.getByText(/English version is coming/)).toHaveCount(0);
+});

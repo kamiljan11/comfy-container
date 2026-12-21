@@ -15,10 +15,15 @@ export const meta = {
 export const hero = {
   h1: "Słowniczek EJ AJ",
   sub: "Trudne słowa o AI i IT, wyjaśnione po ludzku",
+  plain:
+    "Każde hasło jest napisane prostym językiem, bez żargonu, tak żeby zrozumiała je osoba spoza IT, ale bez spłycania: znaczenie techniczne zostaje prawdziwe.",
   lead: "Fachowcy rozmawiają z AI krócej i dostają więcej. Nie dlatego, że znają sztuczki. Znają słowa.",
   more: "Kiedy wiesz, co to halucynacja, dopisujesz do pytania „podaj źródło”. Kiedy wiesz, co to MVP, prosisz o trzy funkcje zamiast stu. Jedno słowo zmienia polecenie, a polecenie zmienia wynik. Przy każdym haśle są dwa polecenia obok siebie: takie, jakie pisze większość ludzi, i takie, jakie napisałby fachowiec. Skopiuj lepsze i wklej do swojego czatu.",
   series:
-    "Słowa pochodzą z serii krótkich filmów „Słowniczek EJ AJ”. Z każdym filmem dochodzi nowe.",
+    "Słowniczek rośnie. Dopisuję nowe słowa, także te, które zgłaszacie w formularzu na dole strony. Niedługo do haseł dojdą krótkie filmy „Słowniczek EJ AJ”.",
+  followBefore: "Obserwuj ",
+  followLink: "kanał Kamil Jan na YouTube",
+  followAfter: ", żeby być na bieżąco z serią.",
 };
 
 export const ui = {
@@ -52,10 +57,22 @@ export const ui = {
   filmLabel: "Obejrzyj odcinek",
   back: "Wszystkie słowa",
   reportError: "Zgłoś błąd w tym haśle",
+  noEnglishYet: "This dictionary is in Polish for now; the English version is coming.",
   offline: "Jesteś offline. Słowniczek działa dalej z zapisanej kopii.",
-  install:
-    "Dodaj słowniczek do ekranu telefonu: w menu przeglądarki wybierz „Dodaj do ekranu głównego”.",
+  install: "Zainstaluj słowniczek",
+  installHint: "Działa jak aplikacja, także bez internetu.",
+  installIos:
+    "Na iPhonie i iPadzie: otwórz tę stronę w Safari, stuknij Udostępnij (kwadrat ze strzałką w górę), a potem „Do ekranu początkowego”.",
 };
+
+/** What a level means, in one sentence each (Kamil's table, 15.12, SLOWNICZEK-PILOT.v6.md). */
+export const LEVELS = {
+  title: "Poziomy",
+  1: "Poziom 1, czat: dla osoby, która pisze w czacie z AI i nie zna IT. Słowa, które słyszysz przy każdej rozmowie z AI.",
+  2: "Poziom 2, budowanie: dla osoby, która prosi AI o stronę, sklep albo program. Słowa ludzi, którzy budują z AI.",
+  3: "Poziom 3, system: dla osoby, która prowadzi AI przy większym systemie. Słowa specjalistów, o problemach widocznych dopiero przy dużej skali.",
+  order: "Zacznij od poziomu 1. Kolejne zakładają, że znasz słowa z poprzednich.",
+} as const;
 
 export const LEVEL_NAMES = {
   1: "poziom 1: czat",
@@ -64,30 +81,30 @@ export const LEVEL_NAMES = {
 } as const;
 
 /** Bump when CONSENT_TEXT changes: the version is stored with each confirmed contact. */
-export const CONSENT_VERSION = "2026-12-21";
+export const CONSENT_VERSION = "2026-12-21b";
 export const CONSENT_TEXT =
-  "Zgadzam się, żeby Kamil Jan zapisał mój e-mail na swojej liście kontaktów i pisał do mnie w ważnych sprawach: o moim zgłoszeniu, o nowych produktach (na przykład kursach) i o ważnych zmianach. Wymagane, jeśli podajesz e-mail. Zgodę wycofasz w każdej chwili linkiem w każdym mailu albo pisząc na hello@kamiljan.com.";
+  "Zgadzam się, żeby Kamil Jan zapisał mój e-mail i pisał do mnie o zgłoszeniu, nowych produktach (np. kursach) i ważnych zmianach. Zgodę wycofasz linkiem w każdym mailu albo na hello@kamiljan.com.";
 
 export const form = {
   title: "Współtwórz słowniczek",
-  lead: "Brakuje Ci słowa albo coś w haśle się nie zgadza? Napisz. Najczęściej proponowane słowa trafią do słowniczka i do filmów.",
+  lead: "Brakuje Ci słowa albo całej kategorii? Coś w haśle się nie zgadza? Napisz. Najczęściej proponowane słowa dopiszę do słowniczka.",
   kindLabel: "Co zgłaszasz",
-  kinds: { slowo: "Nowe słowo", blad: "Błąd w haśle" },
-  wordLabel: { slowo: "Słowo", blad: "Którego hasła dotyczy" },
+  kinds: { slowo: "Nowe słowo", blad: "Błąd w haśle", kategoria: "Nowa kategoria" },
+  wordLabel: { slowo: "Słowo", blad: "Którego hasła dotyczy", kategoria: "Nazwa kategorii" },
   contextLabel: {
     slowo: "Gdzie je usłyszałeś? (opcjonalnie)",
     blad: "Co jest nie tak? (opcjonalnie)",
+    kategoria: "Jakie słowa by do niej trafiły? (opcjonalnie)",
   },
   emailLabel: "E-mail (opcjonalnie)",
   emailHint:
-    "Jeśli podasz e-mail, dopiszę go do mojej listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, a czasem też w innej ważnej sprawie: gdy wypuszczę nowy produkt, na przykład kurs, albo gdy coś ważnego się zmieni. Nie wysyłam newslettera i nie piszę o byle czym.",
-  submit: { slowo: "Zgłoś słowo", blad: "Zgłoś błąd" },
+    "Napiszę, gdy Twoje słowo trafi do słowniczka. Czasem też o nowym kursie. Bez newslettera.",
+  submit: { slowo: "Zgłoś słowo", blad: "Zgłoś błąd", kategoria: "Zgłoś kategorię" },
   sending: "Wysyłam…",
-  note: "Jeśli podasz e-mail, dostaniesz jedną wiadomość z linkiem do potwierdzenia. Dopóki go nie klikniesz, nie dopisuję Cię do listy kontaktów.",
+  note: "Dostaniesz jeden mail z linkiem. Dopiszę Cię dopiero, gdy go klikniesz.",
   privacy: "Polityka prywatności",
   doneTitle: "Dziękuję, że współtworzysz słowniczek",
-  doneNoEmail:
-    "Zgłoszenie trafiło do mnie. Najczęściej proponowane słowa trafią do słowniczka i do filmów.",
+  doneNoEmail: "Zgłoszenie trafiło do mnie. Najczęściej proponowane słowa dopiszę do słowniczka.",
   doneEmail:
     "Zgłoszenie trafiło do mnie. Sprawdź skrzynkę: wysłałem link do potwierdzenia adresu. Jeśli nie widzisz maila, zajrzyj do spamu.",
   doneMailFailed:

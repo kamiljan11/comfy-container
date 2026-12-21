@@ -10,13 +10,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona jest wolna, kupmy większy serwer.",
-      "lepiej": "Zmierz, gdzie system traci czas: zapytania do bazy, zewnętrzne API czy kod. Wskaż wąskie gardło, zanim zaproponujesz więcej mocy.",
-      "dlaczego": "Pomiar wygrywa ze zgadywaniem."
+      "slabo": "Aplikacja jest wolna.",
+      "lepiej": "Jestem liderem zespołu i nasz system zamówień zwalnia przy obciążeniu, choć serwer ma wolne zasoby. Wskaż, jak znaleźć wąskie gardło: co zmierzyć, w jakiej kolejności i jak odróżnić problem bazy od problemu aplikacji. Podaj plan w pięciu krokach z narzędziem do każdego.",
+      "dlaczego": "Prosisz o plan pomiarów, więc szukasz przyczyny, a nie zgadujesz."
     },
     {
-      "slabo": "Wszyscy logują się o 8:00.",
-      "lepiej": "Co jest wąskim gardłem przy tylu logowaniach naraz i jak to złagodzić: kolejką, cache czy limitem?"
+      "slabo": "Dodaliśmy serwery i nic.",
+      "lepiej": "Podwoiliśmy liczbę serwerów aplikacji, a czas odpowiedzi prawie się nie zmienił. Wyjaśnij, dlaczego dodanie mocy nie pomogło i co może być wąskim gardłem. Zakończ listą trzech miejsc do sprawdzenia, zaczynając od bazy danych.",
+      "dlaczego": "Opisujesz objaw, więc dostajesz hipotezy do sprawdzenia."
     }
   ],
   "glebiej": [],

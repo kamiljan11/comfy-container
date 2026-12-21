@@ -4,19 +4,20 @@
   "wymowa": "ju aj ju eks",
   "czescMowy": "rzecz.",
   "krotko": "Projektant, który planuje, jak aplikacja wygląda i jak się z niej korzysta.",
-  "dluzej": "UX to wygoda: czy użytkownik wie, gdzie kliknąć i szybko dojdzie do celu. UI to wygląd: kolory, przyciski, litery. Jedna osoba często robi oba, zanim programista zacznie pisać kod.",
+  "dluzej": "UX to doświadczenie użytkownika: poznanie jego potrzeb i to, czy wie, gdzie kliknąć i szybko dojdzie do celu. UI to wygląd: kolory, przyciski, litery. Jedna osoba często robi oba, zanim programista zacznie pisać kod.",
   "poCo": "Wiesz, że dobry projekt kosztuje mniej niż przerabianie gotowej aplikacji, bo ekran poprawia się szybciej niż kod.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Zróbcie ładną aplikację.",
-      "lepiej": "Potrzebuję makiet 5 głównych ekranów aplikacji, zaczynając od najczęstszej ścieżki użytkownika. Chcę je zobaczyć przed rozpoczęciem programowania.",
-      "dlaczego": "Makieta jest tańsza do zmiany niż gotowy kod."
+      "lepiej": "Zamawiam aplikację do rezerwacji wizyt i rozmawiam z projektantem UI/UX. Napisz mi brief: poproś o makiety pięciu głównych ekranów, zaczynając od najczęstszej ścieżki użytkownika, i o pokazanie ich przed rozpoczęciem programowania. Powód: zmiana makiety jest tańsza niż zmiana gotowego kodu.",
+      "dlaczego": "Makieta przed kodem oszczędza pieniądze."
     },
     {
       "slabo": "Użytkownicy nie wiedzą, gdzie kliknąć.",
-      "lepiej": "Przejrzyj ten ekran jako UX designer: gdzie użytkownik może się zgubić i co poprawić?"
+      "lepiej": "Użytkownicy naszej aplikacji gubią się na ekranie zamówienia. Wklejam jego opis niżej. Przejrzyj go jak UX designer: gdzie użytkownik może się zgubić, co poprawić najpierw i jak to sprawdzić na pięciu osobach. Odpowiedz w trzech punktach.",
+      "dlaczego": "Prośba o sprawdzenie na użytkownikach zamienia opinię w dowód."
     }
   ],
   "glebiej": [],

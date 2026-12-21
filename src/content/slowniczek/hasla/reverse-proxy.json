@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Zabezpiecz serwer.",
-      "lepiej": "Skonfiguruj reverse proxy przed aplikacją: ma przyjmować ruch HTTPS, przekazywać go na port aplikacji i nie ujawniać adresu serwera wewnętrznego. Pokaż konfigurację i jak ją przetestować."
+      "lepiej": "Jestem tech leadem. Mamy trzy usługi na jednym serwerze i każda wystawiona osobno do internetu. Zaproponuj układ z reverse proxy: jak kierować ruch po adresach, gdzie obsłużyć HTTPS i co zabezpieczyć limitami. Odpowiedz schematem tekstowym i krótkim przykładem konfiguracji.",
+      "dlaczego": "Podajesz układ obecny, więc propozycja pokazuje konkretną zmianę."
     },
     {
       "slabo": "Dlaczego strona jest wolna?",
-      "lepiej": "Czy reverse proxy może tu przyspieszyć, zapamiętując odpowiedzi na często powtarzane zapytania? Co by to zmieniło dla zalogowanych użytkowników?"
+      "lepiej": "Strona naszej firmy zwalnia przy większym ruchu. Zastanawiam się, czy reverse proxy z pamięcią podręczną by pomógł. Wyjaśnij, co można tam przechować, a czego nie, i jak sprawdzić, czy efekt jest realny. Podaj trzy kroki testu. Prostym językiem.",
+      "dlaczego": "Prosisz o ograniczenia i sposób sprawdzenia, więc nie wdrażasz na ślepo."
     }
   ],
   "glebiej": [],

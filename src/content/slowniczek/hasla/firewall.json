@@ -1,0 +1,41 @@
+{
+  "slug": "firewall",
+  "haslo": "firewall",
+  "en": "firewall",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapora, która sprawdza ruch w sieci i blokuje to, co nie ma prawa wejść.",
+  "dluzej": "Firewall przepuszcza lub zatrzymuje połączenia według reguł. Może chronić pojedynczy komputer albo cały serwer czy sieć firmy. Nie zatrzyma wszystkiego, na przykład kogoś, kto loguje się ukradzionym hasłem, bo taki ruch wygląda na zwykły.",
+  "poCo": "Pytanie o firewall to prosty punkt na liście kontrolnej bezpieczeństwa. Gdy firma hostingowa mówi, że ma zaporę, możesz dopytać, co dokładnie ona chroni.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy mój serwer jest chroniony?",
+      "lepiej": "Mam sklep na serwerze od hostingu i zależy mi na bezpieczeństwie. Nie jestem programistą. Napisz mi 5 pytań do dostawcy hostingu o firewall: co blokuje, kto go konfiguruje i jak szybko reaguje na zagrożenia.",
+      "dlaczego": "Cel i odbiorca są jasne, więc pytania są do użycia od razu."
+    },
+    {
+      "slabo": "Co to znaczy w ofercie?",
+      "lepiej": "W ofercie stoi „hosting z firewallem”. Prowadzę małą firmę i chcę wiedzieć, co za to dostanę. Wyjaśnij w 5 zdaniach, czym firewall różni się od WAF i od antywirusa, i co jeszcze powinienem mieć poza nim.",
+      "dlaczego": "Prosisz o porównanie z sąsiednimi pojęciami, więc rozumiesz zakres."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["waf", "reverse-proxy", "najmniejsze-uprawnienia", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

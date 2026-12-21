@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Lista zamówień się wiesza.",
-      "lepiej": "Dodaj paginację do listy zamówień: 25 pozycji na stronę, sortowanie od najnowszych i licznik wyników. Sprawdź, jak zachowuje się strona przy 100 tysiącach rekordów.",
-      "dlaczego": "Test dużej liczby rekordów ujawnia problem."
+      "lepiej": "Moja aplikacja ładuje wszystkie zamówienia naraz i przy kilkunastu tysiącach strona się zawiesza. Dodaj paginację: pięćdziesiąt pozycji na stronę, przyciski następna i poprzednia, a w zapytaniu do bazy limit i przesunięcie. Pokaż kod i zaznacz jedną rzecz, która może się nie udać przy bardzo dużej liczbie rekordów.",
+      "dlaczego": "Objaw i parametry są podane, więc kod rozwiązuje ten problem."
     },
     {
       "slabo": "Czym się różni numer strony od kursora?",
-      "lepiej": "Porównaj paginację numerem strony z paginacją kursorem. Która jest lepsza dla listy, do której ciągle dopisywane są nowe wpisy?"
+      "lepiej": "Projektuję API z listą zdarzeń, które często się dopisują. Porównaj paginację numerami stron i kursorem w tabeli: wydajność, zachowanie przy dopisywaniu rekordów, złożoność. Na końcu wybierz jedną dla mojego przypadku i uzasadnij w trzech zdaniach.",
+      "dlaczego": "Podajesz cechę danych, więc wybór metody ma uzasadnienie."
     }
   ],
   "glebiej": [],

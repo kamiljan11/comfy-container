@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Zapłacimy procent od sprzedaży.",
-      "lepiej": "Spisz warunki wynagrodzenia success fee: procent od jakiego przychodu, jak ten przychód jest liczony, kto ma wgląd w dane, jak długo trwa i co się dzieje po rozwiązaniu umowy."
+      "lepiej": "Rozważam umowę z agencją na stronę sklepu, w której część wynagrodzenia to procent od sprzedaży. Zależy mi, żeby obie strony były chronione. Wypisz, co trzeba ustalić: co liczy się jako sprzedaż, od jakiej kwoty, na jak długo, jak jest mierzona i co przy braku wyników. Odpowiedz listą.",
+      "dlaczego": "Prosisz o elementy do ustalenia, więc nie zostawiasz luk w umowie."
     },
     {
       "slabo": "Czy to się opłaca?",
-      "lepiej": "Porównaj dwa modele na przykładowych liczbach: stała cena kontra procent od sprzedaży przez rok. Przy jakiej sprzedaży miesięcznej oba wychodzą tak samo? Zapytaj mnie o liczby, jeśli ich nie podam."
+      "lepiej": "Agencja proponuje 5 tysięcy złotych miesięcznie albo 10 procent od sprzedaży z ich kampanii. Moja sprzedaż z reklam to średnio 40 tysięcy miesięcznie. Porównaj oba warianty w trzech scenariuszach: słabym, średnim i dobrym. Pokaż w tabeli, który wychodzi taniej, i na co uważać.",
+      "dlaczego": "Podajesz liczby i prosisz o scenariusze, więc możesz porównać koszty."
     }
   ],
   "glebiej": [],

@@ -10,12 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcemy aplikację do rezerwacji.",
-      "lepiej": "Zróbcie najpierw prototyp: trzy ekrany (wybór terminu, dane, potwierdzenie), bez prawdziwej bazy. Pokażemy go pięciu klientom, zanim ruszy budowa."
+      "slabo": "Pokaż, jak to ma wyglądać.",
+      "lepiej": "Planuję aplikację dla klientów mojej siłowni, w której można rezerwować zajęcia, i chcę najpierw zobaczyć prototyp, zanim zapłacę programistom. Zbuduj klikalny prototyp trzech ekranów: lista zajęć, szczegóły i potwierdzenie. Zależy mi, żeby działał w przeglądarce na telefonie i bez prawdziwej bazy danych.",
+      "dlaczego": "Mówisz, że prototyp ma być bez bazy, więc dostajesz szybki, tani szkic."
     },
     {
-      "slabo": "Czy to już jest gotowy produkt?",
-      "lepiej": "Co z tego prototypu da się użyć w produkcie, a co trzeba napisać od nowa? Proszę o odpowiedź osobno dla ekranów, kodu i danych."
+      "slabo": "Jak to sprawdzić z klientami?",
+      "lepiej": "Mamy prototyp aplikacji i chcemy go pokazać pięciu klientom. Przygotuj krótki scenariusz rozmowy: trzy zadania do wykonania w prototypie i pytania, które zadam po każdym. Zależy mi na obserwacji, gdzie ludzie się gubią, więc dopisz, co zapisywać.",
+      "dlaczego": "Prosisz o zadania i pytania, więc test daje użyteczne obserwacje."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "scrum-master",
+  "haslo": "scrum master",
+  "en": "scrum master",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która pilnuje, żeby zespół pracował według zasad Scruma i nic mu nie przeszkadzało.",
+  "dluzej": "Scrum master nie zarządza ludźmi ani nie decyduje, co budować. Dba o rytm spotkań, usuwa przeszkody i uczy zespół zasad pracy. Często robi to jedna osoba z zespołu software house'u.",
+  "poCo": "Gdy w ofercie widzisz scrum mastera, wiesz, że płacisz też za osobę od porządku w pracy, nie tylko za programistów. Warto zapytać, ile jej czasu jest w cenie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Po co nam scrum master?",
+      "lepiej": "Dostałem ofertę od software house'u, w której jest pozycja scrum master. Jestem właścicielem małej firmy i nie znam tej roli. Wyjaśnij w 5 zdaniach, czym się zajmuje i czym różni się od kierownika projektu, żebym mógł zdecydować, czy ją zostawić w budżecie.",
+      "dlaczego": "Cel (decyzja o budżecie) i długość wskazują, co ma być w odpowiedzi."
+    },
+    {
+      "slabo": "Co wpisać w pytaniach do oferty?",
+      "lepiej": "Porównuję dwie oferty na aplikację i jedna ma scrum mastera, druga nie. Przygotuj 4 pytania, które zadam obu firmom o tę rolę: kto ją pełni, ile godzin to jest i co dokładnie dla mnie z tego wynika. Format: lista numerowana.",
+      "dlaczego": "Prosisz o konkretną listę pytań, którą od razu użyjesz."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["scrum", "project-manager", "product-owner", "daily"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

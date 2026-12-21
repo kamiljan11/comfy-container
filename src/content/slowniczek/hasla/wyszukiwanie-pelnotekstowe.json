@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Wyszukiwarka u nas nic nie znajduje.",
-      "lepiej": "Zaproponuj wyszukiwanie pełnotekstowe dla polskich tekstów: obsługa odmian i literówek, sortowanie po trafności i podświetlanie znalezionych słów.",
-      "dlaczego": "Precyzujesz zachowania, które liczą się dla użytkownika."
+      "lepiej": "Jestem tech leadem. Wyszukiwarka artykułów w naszej aplikacji nie znajduje wyników, gdy ktoś wpisze inną odmianę słowa, na przykład „faktury” zamiast „faktura”. Zaproponuj wyszukiwanie pełnotekstowe w naszej bazie: konfigurację słownika dla polskiego, sposób oceniania trafności i test z dziesięcioma zapytaniami.",
+      "dlaczego": "Podajesz przykład błędu, więc rozwiązanie odpowiada na polskie odmiany."
     },
     {
       "slabo": "Czy wystarczy zwykła baza?",
-      "lepiej": "Porównaj wbudowane wyszukiwanie w bazie i osobną wyszukiwarkę dla 10 tysięcy dokumentów. Kiedy warto dołożyć osobne narzędzie?"
+      "lepiej": "Mamy około dwudziestu tysięcy artykułów i myślimy o osobnym silniku wyszukiwania. Oceń, czy wystarczy wyszukiwanie pełnotekstowe w istniejącej bazie, czy opłaca się osobne narzędzie. Porównaj w tabeli koszt utrzymania, jakość trafień i szybkość wdrożenia, i daj rekomendację.",
+      "dlaczego": "Podajesz skalę i kryteria, więc rekomendacja jest uzasadniona."
     }
   ],
   "glebiej": [

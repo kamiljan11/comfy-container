@@ -3,19 +3,20 @@
   "haslo": "sprawdzanie odpowiedzi AI",
   "czescMowy": "rzecz.",
   "krotko": "Nawyk potwierdzania ważnych odpowiedzi AI w niezależnym źródle, zanim oprzesz na nich decyzję.",
-  "dluzej": "AI brzmi pewnie nawet wtedy, gdy się myli. Sprawdzasz więc to, co ma skutki: liczby, daty, nazwy, przepisy, zdrowie. Prosisz o źródło i je otwierasz, zadajesz to samo pytanie drugi raz albo porównujesz z oficjalną stroną. Jeśli odpowiedzi się różnią, trzeba zajrzeć głębiej.",
+  "dluzej": "AI brzmi pewnie nawet wtedy, gdy się myli. Sprawdzasz więc to, co ma skutki: liczby, daty, nazwy, przepisy, zdrowie. Prosisz o źródło i je otwierasz, zadajesz to samo pytanie drugi raz albo porównujesz z oficjalną stroną. Jeśli odpowiedzi się różnią, trzeba zajrzeć głębiej. Zgodne odpowiedzi AI to jeszcze nie dowód, dowodem jest źródło.",
   "poCo": "Wiesz, które odpowiedzi możesz przyjąć od ręki, jak pomysł na prezent, a które sprawdzić, jak kwotę podatku, i masz na to prosty sposób.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
       "slabo": "Czy to prawda?",
-      "lepiej": "Podaj, skąd to wiesz: link do strony albo nazwę dokumentu. Zaznacz, co jest pewne, a co jest Twoim przypuszczeniem, i napisz, co jeszcze powinienem sprawdzić samodzielnie."
+      "lepiej": "Czat powiedział mi, że świadczenie, o które się staram, przysługuje po trzech miesiącach, i chcę to sprawdzić przed złożeniem wniosku. Wskaż trzy oficjalne źródła, w których mogę to zweryfikować, i napisz, jakiego dokładnie zapisu mam tam szukać. Przyznaj, jeśli nie jesteś pewien.",
+      "dlaczego": "Prosisz o oficjalne źródła i o przyznanie niepewności, więc łatwo zweryfikujesz."
     },
     {
-      "slabo": "Jesteś pewien?",
-      "lepiej": "Wypisz wszystkie liczby i daty z Twojej odpowiedzi w tabeli i do każdej dopisz źródło. Tam, gdzie źródła nie masz, napisz „brak źródła”.",
-      "dlaczego": "Tabela ze źródłami pokazuje, co da się sprawdzić."
+      "slabo": "Dlaczego mam ci nie ufać?",
+      "lepiej": "Używam czatu do spraw zdrowotnych i chcę nabrać dobrych nawyków. Wypisz pięć zasad, jak sprawdzać jego odpowiedzi, zanim coś zrobię, na przykład porównanie z inną stroną i zapytanie lekarza. Pisz prostym językiem, do dwóch zdań na zasadę.",
+      "dlaczego": "Prosisz o krótkie zasady, więc możesz je zapamiętać i stosować."
     }
   ],
   "glebiej": [

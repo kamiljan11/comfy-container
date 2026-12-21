@@ -1,0 +1,41 @@
+{
+  "slug": "chmura",
+  "haslo": "chmura",
+  "en": "cloud (IaaS, PaaS)",
+  "czescMowy": "rzecz.",
+  "krotko": "Komputery należące do innej firmy, z których korzystasz przez internet zamiast kupować własne.",
+  "dluzej": "Zdjęcia w Google Photos czy iCloud i dokumenty na dysku w sieci to chmura. Firmy wynajmują w niej też całe komputery do swoich programów: IaaS to wynajęte maszyny, PaaS to gotowe miejsce na aplikację, SaaS to gotowa aplikacja. Gdy piszesz z czatem AI, Twój tekst trafia na komputery dostawcy, więc liczy się, co tam wklejasz.",
+  "poCo": "Odpowiedź na „czy to jest w chmurze” mówi Ci, gdzie leżą Twoje dane i kto ma do nich dostęp.",
+  "kategoria": "architektura",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to bezpieczne w chmurze?",
+      "lepiej": "Prowadzę gabinet i chcę trzymać dokumenty pacjentów w usłudze w chmurze. Wymień pytania, które mam zadać dostawcy: gdzie fizycznie są dane, kto ma do nich dostęp, jak szyfrowane, co się dzieje przy rezygnacji. Dopisz, że szczegóły zgodności z RODO sprawdzę z prawnikiem. Prostym językiem, w punktach.",
+      "dlaczego": "Zaznaczasz, że prawną ocenę zostawisz prawnikowi, więc AI nie udaje, że ją zastępuje."
+    },
+    {
+      "slabo": "Co to jest chmura?",
+      "lepiej": "Moja mama pyta, gdzie są jej zdjęcia, skoro telefon jest nowy, a wszystko się odnalazło. Wytłumacz to tak, jakbyś mówił do osoby starszej, w pięciu krótkich zdaniach, z przykładem z biblioteki lub banku. Na końcu napisz jedną rzecz, na którą powinna uważać.",
+      "dlaczego": "Opisujesz odbiorcę i długość, więc wyjaśnienie nadaje się do przekazania dalej."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["hosting", "saas", "prywatnosc-w-czacie", "serwer", "backup", "rodo"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

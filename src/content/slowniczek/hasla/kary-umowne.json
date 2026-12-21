@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Czy możemy dać karę za spóźnienie?",
-      "lepiej": "Wyjaśnij prostym językiem, czym są kary umowne za opóźnienie w projekcie IT. Przygotuj listę pytań dla prawnika: kwota za dzień, limit łączny, wyłączenia, gdy opóźnia się klient. Wiem, że to nie porada prawna."
+      "lepiej": "Podpisuję umowę ze software housem na stronę, która ma być gotowa przed kampanią w marcu. Zależy mi, żeby spóźnienie miało konsekwencje. Zaproponuj zapis o karze umownej za opóźnienie, z kwotą za każdy dzień, limitem i wyjątkiem na opóźnienia z mojej winy. Prostym językiem i zaznacz, że to wzór do sprawdzenia przez prawnika.",
+      "dlaczego": "Cel, termin i wyjątek są podane, więc zapis jest realny i uczciwy dla obu stron."
     },
     {
       "slabo": "Sprawdź umowę.",
-      "lepiej": "Wypisz z tej umowy wszystkie zapisy o karach i terminach w tabeli: za co, ile, od kiedy. Zaznacz to, co jest niejasne."
+      "lepiej": "Wklejam niżej umowę z wykonawcą mojej aplikacji. Zależy mi, żeby zrozumieć, za co mogę zapłacić karę. Wypisz wszystkie zapisy o karach umownych w tabeli: za co, ile, kiedy naliczana i czy jest limit. Dopisz, które wydają się niejasne.",
+      "dlaczego": "Prosisz o tabelę z konkretnymi kolumnami, więc zapisy łatwo porównać."
     }
   ],
   "glebiej": [],

@@ -10,12 +10,13 @@
   "prompty": [
     {
       "slabo": "Gdzie jest nasz kod?",
-      "lepiej": "Czy kod naszego projektu jest w repozytorium GitLab? Kto ma dostęp i czy mogę mieć konto właściciela?",
-      "dlaczego": "Dostęp do kodu to Twoje zabezpieczenie."
+      "lepiej": "Wchodzę do zespołu, w którym kod leży na GitLabie i nikt mi tego nie wyjaśnił. Wyjaśnij mi prostym językiem, jak GitLab jest zorganizowany: projekty, gałęzie, merge requesty i pipeline. Zakładam, że pracowałem tylko na GitHubie. Najwyżej siedem punktów.",
+      "dlaczego": "Podajesz punkt wyjścia, więc AI tłumaczy różnice, a nie wszystko od zera."
     },
     {
       "slabo": "Chcemy mieć wszystko u siebie.",
-      "lepiej": "Jak wyglądałoby postawienie GitLaba na naszym serwerze i co by to zmieniło w kosztach utrzymania?"
+      "lepiej": "Jesteśmy firmą z danymi, które nie mogą wyjść poza naszą infrastrukturę. Rozważamy własną instalację GitLaba. Wymień, co dostajemy, a co musimy utrzymywać sami (aktualizacje, kopie, zasoby), i oceń, kiedy to się opłaca przy zespole dwudziestu osób. Odpowiedz tabelą plusów i minusów.",
+      "dlaczego": "Podajesz powód i wielkość zespołu, więc ocena opłacalności jest dopasowana."
     }
   ],
   "glebiej": [],

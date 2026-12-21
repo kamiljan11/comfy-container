@@ -3,7 +3,7 @@
   "haslo": "wersja darmowa i płatna",
   "en": "free and paid version",
   "czescMowy": "rzecz.",
-  "krotko": "Darmowy czat ma limity i słabszy model, a płatny daje więcej wiadomości i funkcji.",
+  "krotko": "Darmowy czat ma mniejsze limity, a płatny daje więcej wiadomości, dodatki i czasem mocniejszy model.",
   "dluzej": "W darmowej wersji zwykle możesz zadać mniej pytań dziennie, a czasem dostajesz mniejszy model i mniej funkcji. W płatnej limity są większe i dochodzą dodatki. Dokładne różnice się zmieniają, więc sprawdzaj stronę dostawcy.",
   "poCo": "Wiesz, że „czat się zablokował” to często limit wersji, a nie awaria, i oceniasz, czy płatna wersja się Tobie opłaca.",
   "kategoria": "rozmowa-z-ai",
@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Czemu czat nie odpowiada?",
-      "lepiej": "Dostałem informację o limicie. Czy to limit wersji darmowej? Podaj, co mogę zrobić dziś bez płacenia, a co wymaga planu płatnego."
+      "lepiej": "Czat przestał mi odpowiadać i pokazuje komunikat o limicie. Używam wersji darmowej. Wyjaśnij prostym językiem, co to znaczy i co mogę zrobić teraz, a co dałaby wersja płatna. Odpowiedz w czterech krótkich punktach.",
+      "dlaczego": "Podajesz wersję i objaw, więc dostajesz właściwe wyjaśnienie."
     },
     {
       "slabo": "Czy warto płacić?",
-      "lepiej": "Używam czatu głównie do maili i streszczeń, kilka razy w tygodniu. Pomóż mi ocenić, czy płatna wersja ma dla mnie sens, i jakie pytania mam sobie zadać."
+      "lepiej": "Używam darmowego czatu raz w tygodniu do maili i planów zakupów, a ostatnio częściej trafiam na limit. Pomóż mi zdecydować, czy opłaca się wersja płatna. Zadaj mi trzy pytania o to, jak go używam, a potem napisz zalety i wady dla mnie, w tabeli.",
+      "dlaczego": "Prosisz o pytania o Twoje użycie, więc decyzja jest dla Ciebie."
     }
   ],
   "glebiej": [],

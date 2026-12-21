@@ -11,16 +11,19 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób tę zmianę szybko.",
-      "lepiej": "Oceń poziom ryzyka tej zmiany: czy dotyka logowania, płatności, danych osobowych albo migracji bazy? Dla wysokiego poziomu zaproponuj dodatkowe sprawdzenie."
+      "slabo": "Jak dokładnie to sprawdzić?",
+      "lepiej": "Jestem liderem zespołu i mamy zmianę w module płatności. Oceń tier ryzyka tej zmiany: wskaż, co ją podnosi, na przykład dane klientów i pieniądze, i jaki zakres sprawdzania z tego wynika. Wklejam niżej diff. Wynik podaj jako tier z uzasadnieniem w trzech punktach.",
+      "dlaczego": "Prosisz o uzasadnienie tieru, więc zakres kontroli jest przemyślany."
     },
     {
-      "slabo": "Czy trzeba to testować?",
-      "lepiej": "Dla każdej zmiany w tej gałęzi wpisz tier ryzyka (niski, średni, wysoki) i jednym zdaniem dlaczego. Wysokie oznacz do ręcznej recenzji."
+      "slabo": "Ustal zasady ryzyka dla zespołu.",
+      "lepiej": "Chcę wprowadzić w zespole trzy tiery ryzyka dla zmian w kodzie. Zaproponuj definicje każdego, przykłady zmian oraz wymagane kroki: testy, recenzja, zgoda lidera. Zależy mi, żeby drobne poprawki nie czekały tak długo jak zmiany w płatnościach. Wynik w tabeli.",
+      "dlaczego": "Wiążesz kroki z poziomem ryzyka, więc drobiazgi nie blokują pracy."
     },
     {
-      "slabo": "Wdrażamy w piątek.",
-      "lepiej": "Które zmiany w tym wydaniu mają wysoki tier ryzyka? Czy dla nich mamy plan rollbacku?"
+      "slabo": "Czy to zmiana niskiego ryzyka?",
+      "lepiej": "Programista zmienił tekst komunikatu i przy okazji poprawił walidację adresu e-mail. Oceń, czy to nadal niski tier. Wskaż, czy część dotycząca walidacji wymaga innego traktowania, i zaproponuj podział na dwie zmiany, jeśli trzeba. Odpowiedź w czterech zdaniach.",
+      "dlaczego": "Pytasz o mieszanie ryzyk w jednej zmianie, więc uczysz się je rozdzielać."
     }
   ],
   "glebiej": [],

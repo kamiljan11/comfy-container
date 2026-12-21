@@ -1,0 +1,41 @@
+{
+  "slug": "generatywna-ai",
+  "haslo": "generatywna AI",
+  "en": "generative AI",
+  "czescMowy": "rzecz.",
+  "krotko": "AI, która tworzy coś nowego: tekst, obraz, dźwięk albo kod.",
+  "dluzej": "Starsze programy AI głównie rozpoznawały i sortowały, na przykład spam w poczcie. Generatywna AI wytwarza nowe treści na Twoje polecenie: pisze maila, rysuje obrazek, układa plan, pisze kod. Czaty, takie jak Claude czy ChatGPT, to właśnie generatywna AI.",
+  "poCo": "Gdy ktoś mówi „generatywna AI”, wiesz, że chodzi o narzędzie, które coś dla Ciebie wytwarza, więc wynik trzeba sprawdzić, zanim go użyjesz.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi logo.",
+      "lepiej": "Prowadzę małą piekarnię rodzinną i zakładam stronę na Facebooku. Zależy mi na logo, które dobrze wygląda w małym kółku profilowym. Zaproponuj trzy pomysły słowami: co jest na obrazku, jakie kolory, jaki napis. Po dwa zdania na pomysł, prostym językiem, żebym wybrał, zanim zlecę rysunek.",
+      "dlaczego": "Podajesz cel i formę wyniku, więc AI nie zgaduje."
+    },
+    {
+      "slabo": "Napisz coś o mojej firmie.",
+      "lepiej": "Jestem fryzjerką i prowadzę salon w małym mieście. Potrzebuję krótkiego opisu salonu na stronę, bo klientki najpierw sprawdzają nas w sieci. Napisz trzy różne wersje, każda najwyżej 3 zdania, ciepłym tonem, a ja wybiorę najlepszą. Zanim zaczniesz, zapytaj mnie o to, czego Ci brakuje.",
+      "dlaczego": "Prosisz o kilka wersji, bo generatywna AI za każdym razem tworzy coś trochę innego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "halucynacja", "generowanie-obrazu", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

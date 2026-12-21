@@ -1,0 +1,42 @@
+{
+  "slug": "ticket",
+  "haslo": "ticket",
+  "en": "issue, ticket",
+  "wymowa": "tiket",
+  "czescMowy": "rzecz.",
+  "krotko": "Jedno zgłoszenie w systemie zadań: opis błędu, prośby albo pracy do zrobienia.",
+  "dluzej": "Ma tytuł, opis, status (nowe, w pracy, gotowe) i osobę odpowiedzialną. Zgłoszenia trafiają do systemów takich jak Jira, Trello albo GitHub Issues. Dzięki temu nic nie ginie w mailach, a Ty widzisz, na czym stoi sprawa. Dobre zgłoszenie mówi, co zrobić, gdzie i jak sprawdzić, że jest gotowe.",
+  "poCo": "Gdy dostajesz dostęp do Jiry, wiesz, że możesz sam zgłaszać problemy i śledzić ich status, zamiast pisać maile.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zgłoś błąd.",
+      "lepiej": "Mam aplikację zamówioną w software housie i znalazłem błąd w koszyku. Pomóż mi napisać zgłoszenie (ticket), które programista zrozumie bez dzwonienia do mnie. Zadaj mi pytania o kroki, co zobaczyłem i czego się spodziewałem, a potem ułóż tytuł i opis w krótkich punktach.",
+      "dlaczego": "Prosisz, by AI zadało pytania, więc zgłoszenie będzie kompletne."
+    },
+    {
+      "slabo": "Uporządkuj zgłoszenia.",
+      "lepiej": "Poniżej wklejam 15 zgłoszeń od klientów w jednym bałaganie. Pogrupuj je na błędy, prośby o nowe funkcje i pytania, a w każdej grupie wskaż trzy najpilniejsze z krótkim uzasadnieniem. Wynik w tabeli, bo przekażę ją zespołowi.",
+      "dlaczego": "Podajesz materiał i formę, więc dostajesz ułożoną listę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["bug", "backlog", "user-story", "kryteria-akceptacji", "kanban", "epic"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

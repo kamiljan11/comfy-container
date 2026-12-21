@@ -75,7 +75,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Propozycje słów do słowniczka",
         p: [
-          "Formularz pod słowniczkiem (/slowniczek) zbiera słowo albo nazwę hasła z błędem, opcjonalnie opis (gdzie usłyszałeś słowo albo co jest nie tak) i opcjonalnie adres e-mail. Zgłoszenie trafia od razu mailem do mojej skrzynki przez usługę Resend; jeśli podasz e-mail, jest w tym mailu, żebym mógł Ci odpisać w sprawie zgłoszenia.",
+          "Formularz pod słowniczkiem (/slowniczek) zbiera słowo, nazwę hasła z błędem albo propozycję nowej kategorii, opcjonalnie opis (gdzie usłyszałeś słowo albo co jest nie tak) i opcjonalnie adres e-mail. Zgłoszenie trafia od razu mailem do mojej skrzynki przez usługę Resend; jeśli podasz e-mail, jest w tym mailu, żebym mógł Ci odpisać w sprawie zgłoszenia.",
           "Jeśli podasz e-mail, musisz zaznaczyć zgodę i dostajesz mail z podziękowaniem i linkiem do potwierdzenia; do kliknięcia nie dopisuję Cię do listy kontaktów. Po kliknięciu przeglądam zgłoszenie i, jeśli je przyjmę, zapisuję adres, zgłoszone słowo, datę i wersję treści zgody na liście kontaktów w usłudze Resend (Resend, Inc., USA). Piszę, gdy Twoje słowo trafi do słowniczka, i w innych ważnych sprawach, na przykład gdy wypuszczam nowy produkt (kurs, narzędzie) albo gdy coś ważnego się zmienia. Nie wysyłam newslettera.",
           "Podstawa prawna: art. 6 ust. 1 lit. a RODO (zgoda zaznaczona w formularzu i potwierdzona kliknięciem w mailu). Możesz ją wycofać w każdej chwili linkiem w każdym mailu albo pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Adres usuwam najpóźniej 2 lata po ostatnim kontakcie.",
         ],

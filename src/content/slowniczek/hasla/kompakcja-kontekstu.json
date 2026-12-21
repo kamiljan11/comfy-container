@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Pamiętasz, co ustaliliśmy?",
-      "lepiej": "Zanim rozmowa się skompaktuje, zapisz do pliku USTALENIA.md: decyzje, numery zadań, polecenia, które mają obowiązywać, i następny krok."
+      "lepiej": "Pracujemy od kilku godzin nad moją aplikacją i rozmowa jest bardzo długa. Zależy mi, żeby nic ważnego nie zginęło. Przygotuj streszczenie do wklejenia w nową rozmowę: ustalone decyzje, wykonane kroki, otwarte pytania i następny krok. Pięć sekcji, razem do trzydziestu linii.",
+      "dlaczego": "Prosisz o streszczenie z konkretnymi sekcjami, więc nowa rozmowa zaczyna się bez straty."
     },
     {
       "slabo": "Kontynuuj.",
-      "lepiej": "Zrób streszczenie tej sesji do wklejenia w nową rozmowę: co zrobione, co zostało, jakie są ograniczenia i decyzje, które pliki ruszaliśmy."
+      "lepiej": "Wracam do projektu po tygodniu. Wklejam niżej streszczenie poprzedniej rozmowy. Przeczytaj je, powiedz własnymi słowami, co uważasz za ustalone i co za otwarte, i zapytaj, czy się zgadzamy. Dopiero potem zaproponuj następny krok.",
+      "dlaczego": "AI potwierdza zrozumienie przed pracą, więc nie ruszy w złą stronę."
     }
   ],
   "glebiej": [],

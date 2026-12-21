@@ -1,0 +1,41 @@
+{
+  "slug": "grounding",
+  "haslo": "grounding",
+  "en": "grounding",
+  "czescMowy": "rzecz.",
+  "krotko": "Oparcie odpowiedzi AI w podanych źródłach, żeby nie wymyślała.",
+  "dluzej": "Zamiast odpowiadać z pamięci, model dostaje wskazane dokumenty i ma z nich korzystać. Często dodaje też, skąd wziął informację. Zmniejsza to ryzyko halucynacji, ale ich nie wyklucza.",
+  "poCo": "Gdy dostawca obiecuje „brak halucynacji”, zapytaj o grounding: z jakich źródeł model korzysta i co robi, gdy nie znajdzie odpowiedzi.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak zmusić AI, żeby nie zmyślała?",
+      "lepiej": "Wklejam niżej regulamin mojego sklepu. Odpowiadaj na pytania klientów wyłącznie na jego podstawie i przy każdej odpowiedzi wskaż cytat. Jeśli regulamin nie odpowiada na pytanie, napisz „nie wiem”. Zależy mi na tym, żeby klient nie dostał błędnej informacji.",
+      "dlaczego": "Dajesz źródło, zasadę wskazywania cytatu i wyjście awaryjne, więc to praktyczny grounding."
+    },
+    {
+      "slabo": "Co pytać dostawcę?",
+      "lepiej": "Dostawca czatbota obiecuje, że odpowiedzi są oparte na naszych dokumentach. Prowadzę małą firmę. Napisz 5 pytań o grounding: skąd bierze źródła, jak je aktualizuje, czy pokazuje cytaty i co robi, gdy brak odpowiedzi.",
+      "dlaczego": "Pytasz o mechanizm, więc sprawdzasz obietnicę, a nie hasło."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rag", "halucynacja", "zrodla-w-odpowiedzi-ai", "baza-wektorowa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

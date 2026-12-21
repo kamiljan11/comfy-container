@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "(do software house) Ile kosztuje aplikacja?",
-      "lepiej": "Zanim dostanę wycenę, proszę o fazę Discovery. Co dokładnie będzie jej wynikiem: dokument, ekrany, lista funkcji, wycena?",
-      "dlaczego": "Prosisz o konkretny rezultat, a nie o samo „rozmowy”."
+      "lepiej": "Rozmawiam z software housem o aplikacji do obsługi zamówień w mojej firmie. Przygotuj krótką wiadomość, w której proszę o fazę Discovery przed wyceną i pytam, co będzie jej wynikiem: dokument, ekrany, lista funkcji, wycena. Zależy mi na konkretnym rezultacie, więc dopisz pytanie o czas i koszt tej fazy.",
+      "dlaczego": "Prosisz o konkretny wynik fazy, a nie o samo „porozmawiamy”."
     },
     {
       "slabo": "Mam pomysł na aplikację.",
-      "lepiej": "Mam pomysł na aplikację dla fryzjerów. Zadaj mi pytania, które zadałby zespół w fazie Discovery: o użytkowników, potrzeby, ryzyka i to, co wchodzi do pierwszej wersji."
+      "lepiej": "Mam pomysł na aplikację do rezerwacji dla fryzjerów, ale to jeszcze luźna myśl. Zachowuj się jak zespół w fazie Discovery i zadaj mi pytania o użytkowników, ich problemy i to, co robią dziś. Pytaj po trzy, a na końcu podsumuj, co już wiemy.",
+      "dlaczego": "AI prowadzi wywiad etapami, więc pomysł zamienia się w opis."
     },
     {
       "slabo": "Co dalej?",
-      "lepiej": "Na podstawie naszej rozmowy spisz zakres pierwszej wersji w punktach i osobno listę rzeczy, które trzeba jeszcze ustalić."
+      "lepiej": "Na podstawie naszej rozmowy opisz zakres pierwszej wersji aplikacji w punktach i osobno listę rzeczy, które trzeba jeszcze ustalić z klientem. Zależy mi, żeby dokument dało się przesłać wykonawcy, więc użyj krótkich zdań bez żargonu.",
+      "dlaczego": "Dwie listy, ustalone i otwarte, porządkują dalsze kroki."
     }
   ],
   "glebiej": [],

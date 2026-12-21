@@ -11,17 +11,18 @@
   "prompty": [
     {
       "slabo": "Podziel 3900 zł kosztów wyjazdu na 5 osób, bo ktoś zapłacił więcej.",
-      "lepiej": "Włącz tryb z rozumowaniem. Podziel koszty wyjazdu na 5 osób: Ania zapłaciła za hotel 2400 zł, Bartek za paliwo 900 zł, reszta po 200 zł. Napisz, kto komu ile przelewa.",
-      "dlaczego": "Konkretne liczby i trudniejsze zadanie to miejsce na dłuższe myślenie."
+      "lepiej": "Włącz tryb z rozumowaniem. Wracamy z wyjazdu w pięć osób: Ania zapłaciła za hotel 2400 zł, Bartek za paliwo 900 zł, reszta po 300 zł za jedzenie. Podziel koszty tak, żeby wszyscy wydali tyle samo, i pokaż, kto komu przelewa. Wynik w krótkiej tabeli.",
+      "dlaczego": "Trudniejsze liczenie z konkretnymi liczbami zasługuje na dłuższe myślenie."
     },
     {
       "slabo": "Co lepiej wybrać, dwie oferty?",
-      "lepiej": "Porównaj dwie oferty pracy. Rozważ pensję, dojazd i ryzyko. Najpierw rozpisz kroki, potem podaj rekomendację z uzasadnieniem w pięciu zdaniach."
+      "lepiej": "Mam dwie oferty pracy i muszę zdecydować do piątku: pierwsza płaci więcej, ale dojazd trwa godzinę, druga płaci mniej i ma pracę zdalną. Najpierw rozpisz krok po kroku, jak je porównać, uwzględniając pensję, czas dojazdu i ryzyko, a potem daj rekomendację z uzasadnieniem w pięciu zdaniach.",
+      "dlaczego": "Prosisz o kroki przed wnioskiem, więc rozumowanie widać."
     },
     {
       "slabo": "Przetłumacz: dzień dobry, jak się pan ma?",
-      "lepiej": "(tu nie włączaj trybu z rozumowaniem) Przetłumacz na angielski: dzień dobry, jak się pan ma?",
-      "dlaczego": "Proste zadanie nie potrzebuje dłuższego myślenia, a tryb kosztuje czas."
+      "lepiej": "Przetłumacz na angielski zdanie „dzień dobry, jak się pan ma?” w formie grzecznej, bo piszę do klienta. To proste zadanie, więc wybierz zwykły, szybki tryb bez rozumowania.",
+      "dlaczego": "Proste zadanie nie wymaga długiego myślenia, a oszczędzasz czas."
     }
   ],
   "glebiej": [

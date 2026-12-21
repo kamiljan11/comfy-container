@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Oto mój klucz do bazy, podłącz ją.",
-      "lepiej": "Podłącz bazę danych, ale klucz odczytuj ze zmiennej środowiskowej. Nie wpisuj go w kod, dodaj plik .env.example z samymi nazwami i dopisz .env do .gitignore.",
-      "dlaczego": "AI dostaje nazwę zmiennej, a nie sam klucz."
+      "lepiej": "Chcę podłączyć bazę danych do mojej aplikacji i mam klucz dostępu. Wyjaśnij, jak przechować go w pliku .env i odczytać w kodzie, zamiast wpisywać do kodu. Dopisz do .gitignore odpowiedni wpis i pokaż przykładowy plik .env.example z pustymi wartościami. Sam klucz zostaje u mnie i nie wklejam go do czatu.",
+      "dlaczego": "Podajesz sposób bezpiecznego przechowywania, więc klucz zostaje poza kodem."
     },
     {
       "slabo": "Czy mój kod jest bezpieczny?",
-      "lepiej": "Przejrzyj kod i wskaż miejsca, gdzie hasła, tokeny lub klucze są wpisane na stałe. Zaproponuj, gdzie je przenieść."
+      "lepiej": "Wklejam niżej fragment mojej aplikacji. Przejrzyj go pod kątem sekretów: haseł, kluczy i tokenów wpisanych w kodzie albo w historii repozytorium. Wypisz miejsca w tabeli z krótkim opisem i poprawką. Jeśli znajdziesz klucz, napisz, że trzeba go unieważnić, bo samo usunięcie nie wystarczy.",
+      "dlaczego": "Wskazujesz, czego szukać i jak raportować, więc przegląd jest konkretny."
     }
   ],
   "glebiej": [

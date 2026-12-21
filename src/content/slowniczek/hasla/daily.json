@@ -1,0 +1,41 @@
+{
+  "slug": "daily",
+  "haslo": "daily",
+  "en": "daily stand-up",
+  "czescMowy": "rzecz.",
+  "krotko": "Krótkie, codzienne spotkanie zespołu: co zrobiłem, co robię, co mi przeszkadza.",
+  "dluzej": "Zespół spotyka się na kilkanaście minut, zwykle rano i na stojąco. Każdy mówi, co skończył, nad czym pracuje i co go blokuje. To nie jest raport dla szefa, tylko sposób, żeby zespół nie utknął po cichu.",
+  "poCo": "Software house może zaprosić Cię na daily. Wiesz wtedy, że to nie miejsce na nowe pomysły, tylko na szybkie sygnały: co stoi i czego brakuje od Ciebie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co oni tam robią tydzień po tygodniu?",
+      "lepiej": "Jestem właścicielem małej firmy i zlecam sklep internetowy software house'owi. Chcę wiedzieć, co dzieje się między cotygodniowymi spotkaniami. Napisz mi 3 pytania, które mogę zadać na daily albo dopisać na czacie zespołu, żeby szybko wyłapać blokady. Prostym językiem, bez żargonu.",
+      "dlaczego": "Podajesz sytuację i cel, więc dostajesz pytania do użycia od razu."
+    },
+    {
+      "slabo": "Czy mam chodzić na daily?",
+      "lepiej": "Zlecam aplikację software house'owi i dostałem zaproszenie na daily. Zależy mi, żeby nie przeszkadzać, a nie przegapić swoich zadań. Wyjaśnij w 5 zdaniach, jak się zachować na takim spotkaniu i co zgłosić, jeśli blokuje ich brak mojej decyzji.",
+      "dlaczego": "Cel i limit zdań ustawiają formę odpowiedzi."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["weekly", "scrum", "sprint", "bloker"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

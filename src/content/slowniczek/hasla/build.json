@@ -1,0 +1,42 @@
+{
+  "slug": "build",
+  "haslo": "build",
+  "en": "build",
+  "wymowa": "bild",
+  "czescMowy": "rzecz.",
+  "krotko": "Zamiana kodu w aplikację gotową do uruchomienia: przetworzenie plików i złożenie ich w paczkę.",
+  "dluzej": "Kod napisany przez człowieka albo AI trzeba przed publikacją przetworzyć do postaci, którą uruchomi komputer lub przeglądarka, i złożyć w gotową paczkę. Przy okazji program często uruchamia sprawdzanie błędów. Gdy „build się wywalił”, coś w kodzie albo ustawieniach uniemożliwiło przygotowanie aplikacji. Komunikat błędu opisuje, co i gdzie.",
+  "poCo": "Gdy AI albo programista pisze „build przeszedł”, wiesz, że kod da się przygotować do publikacji. Nie wiesz jeszcze, czy działa tak, jak chcesz.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Build się wywalił.",
+      "lepiej": "Zbudowałem z pomocą AI prostą stronę i przy próbie publikacji dostaję czerwony błąd. Nie jestem programistą. Poniżej wklejam cały komunikat. Wytłumacz prostym językiem, co się stało, co poprawić i jak sprawdzić, że poprawka zadziałała. Podaj kroki po kolei, po jednym zdaniu.",
+      "dlaczego": "Wklejasz pełny komunikat i prosisz o kroki, więc dostajesz użyteczną naprawę."
+    },
+    {
+      "slabo": "Sprawdź, czy się buduje.",
+      "lepiej": "Przed każdą zmianą w moim projekcie uruchom build i napisz, czy przeszedł. Jeśli nie, podaj w trzech zdaniach przyczynę i napraw ją. Zależy mi, żebym nie publikował zepsutej wersji. Na końcu daj krótkie podsumowanie, co zmieniłeś.",
+      "dlaczego": "Prosisz o sprawdzanie przed publikacją i o podsumowanie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["ci-cd", "deploy", "bug", "logi", "traceback"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

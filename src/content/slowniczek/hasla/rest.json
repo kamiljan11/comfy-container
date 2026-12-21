@@ -10,12 +10,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Podłączcie to do naszego systemu.",
-      "lepiej": "Czy macie REST API? Proszę o dokumentację z listą adresów, przykładami zapytań i odpowiedzi oraz sposobem uwierzytelniania."
+      "slabo": "Zrób API do zamówień.",
+      "lepiej": "Buduję z zespołem API do systemu zamówień i chcę, żeby było zgodne z zasadami REST. Zaproponuj adresy i metody dla zamówień: lista, szczegóły, utworzenie, zmiana statusu i anulowanie. Dla każdej podaj kod odpowiedzi. Zależy mi na spójnych nazwach, żeby obcy programista zgadł adres bez dokumentacji.",
+      "dlaczego": "Prosisz o spójność, więc API jest przewidywalne dla innych."
     },
     {
-      "slabo": "Zrób integrację.",
-      "lepiej": "Napisz integrację z REST API sklepu: pobieranie zamówień z ostatnich 24 godzin, obsługa błędów i ponowienia, zapis do bazy."
+      "slabo": "Czy to jest REST?",
+      "lepiej": "Mamy API, w którym wszystko idzie przez POST na adres /action z nazwą działania w treści. Wyjaśnij, czemu to nie jest REST, i pokaż, jak przerobić trzy takie wywołania na bardziej standardowe. Zależy mi, żeby zmiana była zgodna wstecz, więc dopisz plan przejścia.",
+      "dlaczego": "Prosisz o przykłady przeróbki i plan zgodności, więc zmiana nie złamie klientów."
     }
   ],
   "glebiej": [],

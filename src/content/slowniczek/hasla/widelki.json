@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Ile to będzie kosztować?",
-      "lepiej": "Poproszę o wycenę w widełkach. Co zakładacie przy dolnej granicy, a co przy górnej, i jakie informacje od nas zawęziłyby przedział?"
+      "lepiej": "Zamawiam aplikację w software housie i chcę wycenę w widełkach. Napisz pytania do wykonawcy: co zakłada przy dolnej granicy, co przy górnej, i jakie informacje ode mnie zawęziłyby przedział. Pytania w punktach, rzeczowe, bez żargonu.",
+      "dlaczego": "Pytania o założenia zamieniają widełki w użyteczną informację."
     },
     {
       "slabo": "Wycena jest za duża.",
-      "lepiej": "Wskaż 3 funkcje, które najbardziej podnoszą górną granicę widełek. Co by się zmieniło, gdyby je odłożyć na drugi etap?"
+      "lepiej": "Wycena aplikacji przekracza mój budżet. Wskaż trzy funkcje, które najbardziej podnoszą górną granicę widełek, i napisz, co się zmieni, jeśli odłożę je na drugi etap. Odpowiedź w tabeli z przybliżonym wpływem każdej funkcji na koszt.",
+      "dlaczego": "Podział na etapy pokazuje, co obciąża budżet."
     },
     {
       "slabo": "Czy górna granica to maksimum?",
-      "lepiej": "Napisz wprost, czy górna granica widełek jest gwarantowana, czy to szacunek, i co by ją przekroczyło."
+      "lepiej": "Dostałem wycenę w widełkach i chcę wiedzieć, czy górna granica jest gwarantowana. Napisz uprzejme pytanie do wykonawcy: czy to szacunek, czy sztywna kwota, i co przekroczyłoby tę granicę. Wiadomość najwyżej cztery zdania.",
+      "dlaczego": "Pytanie wprost nie zostawia pola do domysłów."
     }
   ],
   "glebiej": [],

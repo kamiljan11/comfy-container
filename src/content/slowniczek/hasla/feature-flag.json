@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj nowy kreator zamówień.",
-      "lepiej": "Dodaj nowy kreator zamówień za feature flagą: domyślnie wyłączony, włączany w ustawieniach dla wybranych kont testowych. Stary kreator ma dalej działać."
+      "lepiej": "Jestem programistą w małym sklepie internetowym i dodaję nowy kreator zamówień, którego nie chcę pokazywać wszystkim od razu. Dodaj go za feature flagą: domyślnie wyłączoną i włączaną w ustawieniach dla kilku kont testowych. Dzięki temu sprawdzimy kreator na produkcji, zanim zobaczą go klienci. Dopisz test dla obu stanów flagi.",
+      "dlaczego": "Podajesz powód i oba stany flagi, więc kod jest bezpieczny w obu."
     },
     {
       "slabo": "Wycofaj to, jeśli będą problemy.",
-      "lepiej": "Opisz, jak wyłączyć nową funkcję w ciągu minuty, jeśli klienci zaczną zgłaszać błędy, i kto ma do tego uprawnienia."
+      "lepiej": "Za tydzień wdrażamy nową funkcję płatności i chcę mieć plan awaryjny. Opisz, jak wyłączyć ją w ciągu minuty, jeśli klienci zaczną zgłaszać błędy, kto ma do tego uprawnienia i jak sprawdzić, że wyłączenie zadziałało. Zapisz to jako krótką instrukcję w pięciu krokach dla dyżurnego.",
+      "dlaczego": "Prosisz o instrukcję dla konkretnej osoby, więc da się ją użyć w kryzysie."
     }
   ],
   "glebiej": [],

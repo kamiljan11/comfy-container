@@ -3,20 +3,20 @@
   "haslo": "post-mortem",
   "czescMowy": "rzecz.",
   "krotko": "Spokojny opis awarii po fakcie: co się stało, dlaczego i co zmieniamy, żeby się nie powtórzyła.",
-  "dluzej": "Po incydencie zespół spisuje oś czasu i przyczynę, nie szukając winnego. Najważniejsza jest jedna zmiana w procesie albo teście, która pilnuje, żeby ten sam błąd nie wrócił. Sam opis bez zmiany nic nie daje.",
+  "dluzej": "Po incydencie zespół spisuje oś czasu i przyczynę, nie szukając winnego. Najważniejsze są konkretne zmiany w procesie albo testach, która pilnuje, żeby ten sam błąd nie wrócił. Sam opis bez zmiany nic nie daje.",
   "poCo": "Po awarii pytasz nie tylko „kto zawinił”, ale „co teraz sprawdza się automatycznie”. Wiesz, czego żądać od dostawcy po poważnym incydencie.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Strona wczoraj nie działała.",
-      "lepiej": "Napisz post-mortem wczorajszej awarii: oś czasu, przyczyna, wpływ na klientów i jedna zmiana, która zapobiegnie powtórce. Bez szukania winnych.",
-      "dlaczego": "Chcesz zmiany w systemie, a nie wyjaśnień."
+      "lepiej": "Nasza strona sklepu nie działała wczoraj przez dwie godziny. Pomóż mi napisać post-mortem na podstawie notatek, które wklejam niżej: co się stało, dlaczego, jaki był wpływ na klientów i co zmieniamy. Ton spokojny, bez szukania winnych. Najwyżej jedna strona, w czterech częściach.",
+      "dlaczego": "Nazywasz części i ton, więc dokument jest o poprawie, a nie o winie."
     },
     {
       "slabo": "Naprawiłeś błąd, to wystarczy.",
-      "lepiej": "Dodaj test, który zawiedzie, jeśli ten sam błąd wróci, i zapisz w krótkiej notatce, czego nas to nauczyło.",
-      "dlaczego": "Zabezpieczeniem jest test albo reguła, a nie obietnica."
+      "lepiej": "Po awarii bazy danych naprawiliśmy problem, ale zespół uważa temat za zamknięty. Wklejam notatki z wydarzenia. Zaproponuj pięć działań, które zmniejszą ryzyko powtórki, każde z osobą odpowiedzialną i terminem. Zaznacz, które da się zrobić w tydzień.",
+      "dlaczego": "Prosisz o działania z właścicielem i terminem, więc wnioski się wykonują."
     }
   ],
   "glebiej": [],

@@ -11,13 +11,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to jest gotowe do odbioru?",
-      "lepiej": "Przygotuj listę 10 scenariuszy UAT dla tej aplikacji, każdy z krokami i oczekiwanym wynikiem, tak żebym mógł je sprawdzić sam.",
-      "dlaczego": "Scenariusze opisują zwykłe działania użytkownika."
+      "slabo": "Sprawdź, czy aplikacja jest gotowa.",
+      "lepiej": "Software house skończył aplikację do zamawiania materiałów dla mojej firmy budowlanej i chcę zrobić UAT z trzema pracownikami. Przygotuj scenariusze testów: pięć zadań, które mają wykonać, z oczekiwanym wynikiem. Zależy mi, żeby każdy scenariusz miał jedno zdanie opisu i miejsce na uwagę.",
+      "dlaczego": "Prosisz o scenariusze z oczekiwanym wynikiem, więc testerzy wiedzą, co sprawdzają."
     },
     {
-      "slabo": "Znalazłem błąd w testach.",
-      "lepiej": "Zapisz zgłoszenie: kroki, oczekiwany wynik, faktyczny wynik i zrzut ekranu. Oceń, czy blokuje odbiór."
+      "slabo": "Jak zebrać uwagi od testerów?",
+      "lepiej": "Po UAT mam dwadzieścia uwag od pracowników i część to błędy, a część życzenia. Wklejam je niżej. Posortuj je na: błąd blokujący, błąd drobny, nowa funkcja. Dla błędów blokujących dodaj proponowaną pilność. Wynik w tabeli, którą przekażę ekipie.",
+      "dlaczego": "Prosisz o podział błąd kontra życzenie, więc ekipa wie, co jest w umowie."
     }
   ],
   "glebiej": [],

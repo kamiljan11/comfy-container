@@ -5,18 +5,20 @@
   "wymowa": "storydż obiektowy",
   "czescMowy": "rzecz.",
   "krotko": "Magazyn na pliki, jak zdjęcia i dokumenty, dostępny przez adres i rosnący razem z potrzebami.",
-  "dluzej": "Zdjęć nie trzyma się w bazie danych, tylko w magazynie, a w bazie zapisuje się adres pliku. Magazyn obiektowy, na przykład S3, jest zwykle tańszy niż dysk serwera i sam rośnie razem z plikami. Nie jest bazą: nie odpytasz go o treść plików.",
+  "dluzej": "Zdjęć zwykle nie trzyma się w bazie danych, tylko w magazynie, a w bazie zapisuje się adres pliku. Magazyn obiektowy, na przykład S3, jest zwykle tańszy niż dysk serwera i sam rośnie razem z plikami. Nie jest bazą: nie odpytasz go o treść plików.",
   "poCo": "Gdy pliki użytkowników rosną, wiesz, gdzie je trzymać, żeby aplikacja nie zwolniła i nie zapchała serwera.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Użytkownicy wgrywają zdjęcia.",
-      "lepiej": "Trzymajcie wgrane zdjęcia w storage obiektowym, a w bazie tylko adres. Ustawcie, kto ma do nich dostęp i limit rozmiaru."
+      "lepiej": "Budujemy aplikację, w której użytkownicy wgrywają zdjęcia. Zaproponuj trzymanie plików w storage obiektowym, a w bazie tylko adresy do nich. Ustaw, kto ma dostęp do plików, i limit rozmiaru pliku, bo nie chcę, żeby jedna osoba zapełniła miejsce. Opisz wybory w krótkiej tabeli.",
+      "dlaczego": "Powód limitu i podział plików od bazy dają rozsądny projekt."
     },
     {
       "slabo": "Czy pliki są bezpieczne?",
-      "lepiej": "Czy storage ma kopie zapasowe i prywatne adresy z wygasaniem? Kto może pobrać pliki bez logowania?"
+      "lepiej": "Zamawiam aplikację, w której klienci wgrywają dokumenty. Napisz pytania do wykonawcy: czy storage ma kopie zapasowe, czy adresy plików są prywatne i wygasają, i kto może pobrać pliki bez logowania. Pytania w punktach, zrozumiałe dla osoby nietechnicznej.",
+      "dlaczego": "Pytania o dostęp i kopie ujawniają, czy pliki są chronione."
     }
   ],
   "glebiej": [],

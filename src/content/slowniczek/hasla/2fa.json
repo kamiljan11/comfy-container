@@ -1,0 +1,48 @@
+{
+  "slug": "2fa",
+  "haslo": "uwierzytelnianie dwuskładnikowe",
+  "en": "two-factor authentication, 2FA, MFA",
+  "wymowa": "tu-ef-ej",
+  "czescMowy": "skrót",
+  "krotko": "Drugi dowód, że to Ty, oprócz hasła: kod z aplikacji, SMS albo klucz sprzętowy.",
+  "dluzej": "Samo hasło może wyciec albo ktoś je odgadnie. Przy 2FA po wpisaniu hasła potrzebny jest jeszcze drugi składnik, którego nie ma osoba z samym hasłem. Kod z aplikacji w telefonie albo klucz sprzętowy są zwykle bezpieczniejsze niż SMS. Nikomu nie podawaj kodów, nawet gdy ktoś podaje się za bank.",
+  "poCo": "Włączysz je w pocztach, bankach i kontach w czatach. To jedna z najtańszych rzeczy, które chronią Twoje konta przed przejęciem.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak włączyć 2FA?",
+      "lepiej": "Jestem osobą po sześćdziesiątce i korzystam z telefonu, ale boję się technologii. Wytłumacz krok po kroku, jak włączyć dwuskładnikowe uwierzytelnianie w moim koncie Google. Każdy krok jako jedno krótkie zdanie, bez żargonu, a na końcu napisz, co zrobić, gdy zgubię telefon.",
+      "dlaczego": "Podajesz poziom i prosisz o kroki oraz plan awaryjny."
+    },
+    {
+      "slabo": "Dostałem kod w SMS-ie.",
+      "lepiej": "Dostałem SMS z kodem i telefon od osoby, która twierdzi, że jest z banku i prosi o ten kod. Wytłumacz prostym językiem, czy mam go podać, co może się stać i jak sprawdzić, czy rozmówca jest prawdziwy. Potem napisz trzy zasady, które mam sobie powtarzać przy takich telefonach.",
+      "dlaczego": "Opisujesz sytuację i prosisz o zasady, które zapamiętasz."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "uwierzytelnianie-i-autoryzacja",
+    "oszustwo-z-ai",
+    "sso",
+    "sekrety",
+    "najmniejsze-uprawnienia"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

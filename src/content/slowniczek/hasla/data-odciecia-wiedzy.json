@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Ile kosztuje bilet miesięczny w Rzeszowie?",
-      "lepiej": "Wyszukaj w internecie aktualną cenę biletu miesięcznego w Rzeszowie i podaj link do źródła."
+      "lepiej": "Planuję budżet na przyszły miesiąc i potrzebuję aktualnej ceny biletu miesięcznego komunikacji miejskiej w Rzeszowie. Jeśli nie masz dostępu do wyszukiwania i nie masz pewności, że dane są aktualne, powiedz to wprost i wskaż, gdzie sprawdzić oficjalną cenę. Odpowiedz w dwóch zdaniach.",
+      "dlaczego": "Prosisz o przyznanie się do niepewności, więc AI nie poda nieaktualnej ceny jak faktu."
     },
     {
       "slabo": "Jakie są przepisy o zwolnieniu lekarskim?",
-      "lepiej": "Do kiedy sięga twoja wiedza? Jeśli możesz szukać w sieci, sprawdź, czy przepisy o zwolnieniu lekarskim zmieniły się w tym roku, i podaj linki."
+      "lepiej": "Prowadzę małą firmę i zastanawiam się nad zasadami zwolnień lekarskich pracowników. Przepisy się zmieniają, więc podaj, do kiedy sięga Twoja wiedza, i oddziel to, co jest stałe, od tego, co trzeba sprawdzić w aktualnym źródle. Wypunktuj, najwyżej sześć punktów.",
+      "dlaczego": "Prosisz o datę wiedzy i podział na stałe i zmienne, więc wiesz, co sprawdzić."
     }
   ],
   "glebiej": [],

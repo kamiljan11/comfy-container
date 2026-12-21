@@ -10,12 +10,13 @@
   "prompty": [
     {
       "slabo": "Potrzebuję programisty do aplikacji.",
-      "lepiej": "Szukam backend developera do aplikacji z logowaniem, bazą danych i płatnościami online. Jakie doświadczenie jest potrzebne i jak to sprawdzić?",
-      "dlaczego": "Zawężasz rolę."
+      "lepiej": "Planuję aplikację do zamówień dla mojej piekarni: klienci składają zamówienia, a ja widzę listę na rano. Napisz ogłoszenie albo zapytanie do software housu o programistę backendowego. Wyjaśnij na początku jego zadania w trzech punktach, bo nie znam się na technice. Ton rzeczowy, najwyżej dwanaście linijek.",
+      "dlaczego": "Tłumaczysz sytuację i cel, więc AI może dobrać właściwe zadania, zamiast zgadywać."
     },
     {
       "slabo": "Kto zajmie się tą częścią?",
-      "lepiej": "Czy ta zmiana wymaga pracy backend developera, czy wystarczy frontend? Co dokładnie trzeba zmienić po stronie serwera?"
+      "lepiej": "Dostałem od software housu wycenę, w której są osobno pozycje frontend i backend, a ja mam tylko budżet na jedno. Wyjaśnij mi prostym językiem różnicę między tymi rolami na przykładzie aplikacji do zamówień. Potem powiedz, jakie pytania zadać zespołowi, żeby wiedzieć, kto za co odpowiada. Najwyżej siedem punktów.",
+      "dlaczego": "Pytasz o rzecz, którą naprawdę musisz zdecydować, więc odpowiedź jest użyteczna od razu."
     }
   ],
   "glebiej": [],

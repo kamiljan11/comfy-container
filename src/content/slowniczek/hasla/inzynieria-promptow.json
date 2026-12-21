@@ -1,0 +1,41 @@
+{
+  "slug": "inzynieria-promptow",
+  "haslo": "inżynieria promptów",
+  "en": "prompt engineering",
+  "czescMowy": "rzecz.",
+  "krotko": "Umiejętność układania poleceń tak, żeby AI dawało użyteczny wynik za pierwszym razem.",
+  "dluzej": "Zwykle sprowadza się do kilku nawyków: napisz, kim jesteś i w jakiej sytuacji, co ma powstać i po co, jak ma wyglądać wynik. Dodaj materiał albo przykład i popraw odpowiedź w rozmowie. Nie potrzebujesz magicznych formułek, tylko jasnego opisu zadania.",
+  "poCo": "Gdy zobaczysz kurs albo ofertę z tym hasłem, wiesz, że to dobrze sformułowane polecenia, a nie tajna wiedza.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz post.",
+      "lepiej": "Prowadzę kwiaciarnię i chcę zachęcić stałych klientów na Facebooku do promocji na rośliny doniczkowe od poniedziałku do środy. Napisz post, który brzmi jak sąsiad do sąsiada, najwyżej 5 zdań, z datami na końcu. Poniżej wklejam mój poprzedni post, żebyś złapał mój styl.",
+      "dlaczego": "Trzy części polecenia plus przykład stylu, więc AI niewiele musi zgadywać."
+    },
+    {
+      "slabo": "Nie podoba mi się, popraw.",
+      "lepiej": "Ten tekst jest za długi i brzmi zbyt oficjalnie, a pisze go dla klientów małego warsztatu. Skróć go do 6 zdań i przepisz zwykłym językiem, jakby mówił mechanik do znajomego. Zachowaj godziny otwarcia i adres bez zmian. Poprzednią wersję wklejam niżej.",
+      "dlaczego": "Mówisz, co zmienić i po co, zamiast samego „popraw”."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prompt", "inzynieria-kontekstu", "few-shot", "kontekst", "prompt-systemowy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    },
+    {
+      "nazwa": "MIT Sloan EdTech, AI Glossary",
+      "url": "https://mitsloanedtech.mit.edu/ai/basics/glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -11,18 +11,19 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób system zamówień.",
-      "lepiej": "Zrób najprostszy system zamówień, który obsłuży tylko to, co wypisałem. Nie dodawaj niczego na zapas, a pomysły na przyszłość wypisz osobno na końcu.",
-      "dlaczego": "Pomysły nie znikają, ale nie trafiają do kodu."
+      "slabo": "Dodaj wszystko, co się przyda.",
+      "lepiej": "Buduję z AI aplikację do zarządzania zamówieniami i skłaniam się, żeby od razu dodać role, raporty i integracje. Oceń to zasadą YAGNI: które z tych rzeczy są potrzebne dziś, a które na zapas. Podaj w tabeli i dla każdej napisz, co się stanie, gdy dodam ją później.",
+      "dlaczego": "Prosisz o skutek odłożenia, więc decyzja jest rzeczowa."
     },
     {
-      "slabo": "Dodaj panel admina.",
-      "lepiej": "Zanim dodasz panel admina, powiedz, kto go dziś potrzebuje i do czego. Jak nikt, pomiń go."
+      "slabo": "Ten kod jest za skomplikowany.",
+      "lepiej": "AI napisało mi funkcję zapisu zamówienia z trzema poziomami abstrakcji, choć mamy jeden sposób płatności. Wklejam ją niżej. Uprość ją zgodnie z YAGNI, zostawiając tylko to, co potrzebne teraz. Wypisz, co usunąłeś i jak łatwo to dodać, gdy się przyda.",
+      "dlaczego": "Prosisz o listę usunięć i drogę powrotu, więc upraszczasz bez ryzyka."
     },
     {
-      "slabo": "(na spotkaniu) Zróbmy to elastycznie.",
-      "lepiej": "Elastycznie na co konkretnie? Co z tego potrzebujemy w pierwszej wersji, a co dopiero, gdy się pojawi realna potrzeba?",
-      "dlaczego": "Elastyczność na zapas kosztuje."
+      "slabo": "Czy ta funkcja jest potrzebna?",
+      "lepiej": "Zespół proponuje dodać eksport do pięciu formatów, choć klienci poprosili o jeden. Oceń to zasadą YAGNI i napisz dwa pytania, które zadam zespołowi, zanim uznamy, że reszta jest potrzebna. Odpowiedź w czterech zdaniach, bez ironii.",
+      "dlaczego": "Prosisz o pytania do zespołu, więc rozmowa jest rzeczowa i spokojna."
     }
   ],
   "glebiej": [],

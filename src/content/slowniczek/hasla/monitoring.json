@@ -10,16 +10,18 @@
   "prompty": [
     {
       "slabo": "Czy strona działa?",
-      "lepiej": "Ustaw monitoring: co 5 minut sprawdzaj, czy strona główna i koszyk odpowiadają, a gdy nie, wyślij mi powiadomienie na maila.",
-      "dlaczego": "Wskazujesz co, jak często i dokąd ma iść alarm."
+      "lepiej": "Mam sklep internetowy i boję się, że strona padnie w nocy, a ja się dowiem rano. Wyjaśnij, jak ustawić monitoring: co sprawdzać (strona, koszyk, płatność), jak często i jak dostawać powiadomienia na telefon. Wskaż darmowe lub tanie narzędzie. Najwyżej pięć kroków.",
+      "dlaczego": "Opisujesz obawę i oczekiwany efekt, więc dostajesz konfigurację dopasowaną do sklepu."
     },
     {
       "slabo": "(do software house) Co po wdrożeniu?",
-      "lepiej": "Co jest monitorowane, kto dostaje alarm w nocy i w weekend i w jakim czasie ktoś reaguje?"
+      "lepiej": "Zamawiam w software housie aplikację dla firmy. Zależy mi, żebyśmy wiedzieli o awarii wcześniej niż klienci. Napisz zapytanie o monitoring po wdrożeniu: co jest monitorowane, kto dostaje alarmy, w jakim czasie reagują i co dostanę w raporcie. Uprzejmie, najwyżej sześć zdań.",
+      "dlaczego": "Pytasz o czas reakcji i raport, więc wiesz, na co możesz liczyć."
     },
     {
       "slabo": "Za dużo alarmów.",
-      "lepiej": "Przejrzyj nasze alarmy i zaproponuj, które da się wyłączyć albo połączyć, tak żeby każdy alarm wymagał jakiejś decyzji."
+      "lepiej": "Nasz system monitoringu wysyła dziesiątki alarmów dziennie, a większość nic nie znaczy, więc zespół je ignoruje. Zaproponuj, jak je uporządkować: które alarmy wymagają reakcji natychmiast, które można zebrać w raport dzienny, a które usunąć. Odpowiedz tabelą z progami.",
+      "dlaczego": "Prosisz o podział według pilności, więc ważny alarm nie ginie w szumie."
     }
   ],
   "glebiej": [],

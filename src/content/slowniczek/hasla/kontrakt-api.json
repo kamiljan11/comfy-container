@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Połącz nas z systemem magazynu.",
-      "lepiej": "Przed napisaniem integracji opisz kontrakt API: jakie endpointy, jakie pola, jakie kody błędów. Zapisz go w pliku, żebym mógł go zatwierdzić.",
-      "dlaczego": "Kontrakt najpierw, kod potem."
+      "lepiej": "Jestem tech leadem i integrujemy nasz sklep z systemem magazynu dostawcy. Zanim zaczniemy kodować, chcę spisać kontrakt API. Wklejam niżej dokumentację dostawcy. Opisz w tabeli: endpointy, wysyłane pola, możliwe odpowiedzi i kody błędów. Zaznacz miejsca, w których dokumentacja jest niejasna.",
+      "dlaczego": "Prosisz o kontrakt z błędami i lukami, więc integracja zaczyna się od pewnych ustaleń."
     },
     {
       "slabo": "Aktualizacja zepsuła aplikację mobilną.",
-      "lepiej": "Sprawdź, czy ostatnia zmiana API złamała kontrakt, i wskaż pola usunięte lub zmienione bez wersjonowania."
+      "lepiej": "Nasza aplikacja mobilna przestała działać po zmianie w API serwera. Zależy mi, żeby to się nie powtórzyło. Zaproponuj, jak zapisać kontrakt API i jak go testować przy każdej zmianie, żeby niezgodność wyszła przed wdrożeniem. Odpowiedz planem w czterech krokach.",
+      "dlaczego": "Zamieniasz awarię w proces, więc kolejna zmiana wyjdzie w testach, a nie u użytkowników."
     }
   ],
   "glebiej": [

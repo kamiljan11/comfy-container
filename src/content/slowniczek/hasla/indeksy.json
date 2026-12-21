@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Wyszukiwarka klientów jest wolna.",
-      "lepiej": "Sprawdź zapytanie wyszukiwania klientów po nazwisku i mailu. Czy są indeksy? Zaproponuj jeden i pokaż czas przed i po."
+      "lepiej": "Nasza wyszukiwarka klientów po nazwisku trwa kilka sekund przy dwustu tysiącach rekordów. Wklejam niżej zapytanie i strukturę tabeli. Zaproponuj indeks, który to przyspieszy, wyjaśnij, dlaczego ten, i pokaż, jak sprawdzić efekt poleceniem pokazującym plan zapytania.",
+      "dlaczego": "Podajesz zapytanie i strukturę, więc propozycja indeksu jest trafna i sprawdzalna."
     },
     {
       "slabo": "Dodaj indeksy wszędzie.",
-      "lepiej": "Wskaż 3 kolumny, po których najczęściej filtrujemy, i zaproponuj indeksy tylko dla nich. Opisz koszt dla zapisu."
+      "lepiej": "Mam w aplikacji dziesięć tabel i rozważam indeksy na każdej kolumnie, żeby było szybciej. Wyjaśnij, jakie są koszty nadmiaru indeksów, i pomóż wybrać, które kolumny mają sens. Podaj zasadę wyboru i przykład, w pięciu zdaniach.",
+      "dlaczego": "Pytasz o koszty i zasadę, więc nie dostajesz mechanicznego „dodaj wszędzie”."
     },
     {
       "slabo": "Raport trwa minutę.",
-      "lepiej": "Przeanalizuj plan wykonania tego zapytania i wskaż, gdzie baza przegląda całą tabelę."
+      "lepiej": "Miesięczny raport sprzedaży w naszej aplikacji liczy się minutę. Wklejam niżej zapytanie. Wskaż, które kolumny w filtrach i łączeniach powinny mieć indeks, i oszacuj, co się zmieni przy zapisie nowych danych. Odpowiedz listą indeksów z krótkim uzasadnieniem.",
+      "dlaczego": "Prosisz o wskazanie konkretnych kolumn razem z kosztem, więc możesz zdecydować."
     }
   ],
   "glebiej": [],

@@ -10,11 +10,13 @@
   "prompty": [
     {
       "slabo": "Gdzie to postawić?",
-      "lepiej": "Poleć 2-3 sposoby hostowania prostej strony firmowej z formularzem kontaktowym. Porównaj cenę miesięczną, łatwość utrzymania i co się dzieje, gdy ruch wzrośnie."
+      "lepiej": "Mam małą firmę usługową i potrzebuję prostej strony z formularzem kontaktowym. Poleć dwa lub trzy sposoby hostowania, a w tabeli porównaj cenę miesięczną, łatwość utrzymania i to, kto robi kopie zapasowe. Zależy mi na prostocie, bo nie mam informatyka, więc dodaj rekomendację w dwóch zdaniach.",
+      "dlaczego": "Tabela i rekomendacja dopasowane do Twojego poziomu."
     },
     {
       "slabo": "Ile kosztuje strona rocznie?",
-      "lepiej": "Na czyim koncie jest hosting, ile kosztuje miesięcznie i kto go opłaca? Chcemy mieć dostęp administratora do tego konta."
+      "lepiej": "Zamawiam stronę u wykonawcy i chcę mieć kontrolę nad hostingiem. Napisz pytania, które mam zadać: na czyim koncie będzie hosting, ile kosztuje miesięcznie, kto go opłaca i czy dostanę dostęp administratora. Pytania w punktach, w prostym języku.",
+      "dlaczego": "Pytania dotyczą własności konta, więc wiesz, kto ma kontrolę."
     }
   ],
   "glebiej": [],

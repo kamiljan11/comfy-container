@@ -4,20 +4,21 @@
   "en": "content delivery network",
   "wymowa": "ce de en",
   "czescMowy": "skrót",
-  "krotko": "Sieć serwerów rozstawionych po świecie, które trzymają kopię strony blisko odwiedzającego.",
-  "dluzej": "Zamiast wysyłać zdjęcia z jednego serwera w Polsce do kogoś w Australii, CDN odsyła je z najbliższego punktu. Strona ładuje się szybciej, a główny serwer ma mniej pracy. Dobrze działa dla obrazów, filmów i plików statycznych.",
+  "krotko": "Sieć serwerów rozstawionych po świecie, które trzymają kopie plików strony, np. zdjęć, blisko odwiedzającego.",
+  "dluzej": "Zamiast wysyłać zdjęcia z jednego serwera w Polsce do kogoś w Australii, CDN odsyła je z najbliższego punktu. Strona ładuje się szybciej, a główny serwer ma mniej pracy. Najlepiej działa dla obrazów, filmów i plików, które rzadko się zmieniają. Dane zmienne, np. koszyk, i tak idą z głównego serwera.",
   "poCo": "Gdy strona jest wolna dla odwiedzających z daleka, wiesz, że jedną z odpowiedzi jest CDN.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Strona wolno się ładuje.",
-      "lepiej": "Oceń, czy użycie CDN poprawi czas ładowania strony dla klientów z zagranicy. Jakie pliki powinny przez niego przechodzić i jak wyczyścić jego pamięć po zmianie obrazów?",
-      "dlaczego": "Pytasz też o odświeżanie, a nie tylko o przyspieszenie."
+      "lepiej": "Jestem tech leadem sklepu, którego klienci mieszkają w kilku krajach i skarżą się na wolne zdjęcia produktów. Wyjaśnij, jak CDN skraca czas ładowania, i wypisz, które zasoby warto tam przenieść, a które lepiej zostawić na serwerze. Zakończ krótką listą rzeczy do sprawdzenia po wdrożeniu, na przykład zasady odświeżania kopii.",
+      "dlaczego": "Podajesz problem i prosisz o kontrolę po wdrożeniu, więc nie kończy się na teorii."
     },
     {
-      "slabo": "Czy CDN jest bezpieczny?",
-      "lepiej": "Wyjaśnij, co zyskuję, a co ryzykuję, gdy ruch na stronie przechodzi przez zewnętrzny CDN: prywatność, awarie, koszt."
+      "slabo": "Zmieniłem obrazek, a strona pokazuje stary.",
+      "lepiej": "Mamy stronę za CDN i po podmianie baneru wciąż widać starą wersję. Wyjaśnij prostym językiem, dlaczego tak się dzieje, i podaj trzy sposoby wymuszenia nowej wersji, od najprostszego. Przy każdym dopisz, kiedy jest odpowiedni, bo odświeżanie całej sieci kosztuje.",
+      "dlaczego": "Prosisz o kolejność i koszt, więc wybierasz właściwy sposób."
     }
   ],
   "glebiej": [],

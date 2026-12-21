@@ -11,3 +11,22 @@ DOPASOWANIE: strona wygląda jak karta z filmu, więc widz z shorta od razu wie,
 Kontrast (WCAG): #2a2018 na #f3ead3 ≈ 13:1; #8e2a1e na #f3ead3 ≈ 7:1; #5c4f3d na #f3ead3 ≈ 6,6:1; zieleń #2f5e33 ≈ 6,3:1.
 Uwaga reguły R19/R32 („krem + serif + terakota”): świadomy wyjątek, powód = wybór Kamila i ciągłość z kartą z filmów.
 Ruch: 1 (wejście karty po losowaniu, 0,28 s, wyłączone przy prefers-reduced-motion) + hover/focus/press.
+
+## Plain, but true (Kamil, 2026-12-21, standing rule for every entry)
+
+- Plain language must not dumb things down. A specialist reading `krotko`, `dluzej`, `poCo` or `glebiej` must not be able to say "that is not what it is". Simplify the wording, never the facts.
+- Name the mechanism, not only the effect: RAG = search + pasting the found fragments into the model's context, not "AI knows your documents".
+- An analogy states its limit: "token ≈ kawałek słowa, nie całe słowo".
+- Lv1 text uses no unexplained technical word. Lv2 may use Lv1 words plus strona, program, baza danych, logowanie. Lv3 may use Lv1 and Lv2 words. A word with its own entry is linked automatically on the page.
+- Before publishing, a separate reviewer with fresh context checks every new or changed entry for technically false simplifications, unexplained jargon and invented facts, and logs each fix.
+
+## Prompts ("Słabo" / "Lepiej")
+
+"Lepiej" follows the three parts from the course, lesson 3, which is based on Anthropic's "Prompting best practices":
+1. who I am and my situation;
+2. the task and why I need it;
+3. what a good result looks like: for whom, how long, what tone and form.
+
+Optionally add a role, the material ("wklejam niżej…"), or "zanim odpowiesz, zadaj mi pytania". Say what to do, not what not to do, and give the reason for a constraint.
+
+"Słabo" is the short line most people type. "Dlaczego" names what made the better version better.

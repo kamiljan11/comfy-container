@@ -1,0 +1,47 @@
+{
+  "slug": "uprzedzenia-ai",
+  "haslo": "uprzedzenia AI",
+  "en": "bias",
+  "czescMowy": "rzecz.",
+  "krotko": "AI powtarza krzywe wzorce z tekstów, na których się uczyła, na przykład stereotypy.",
+  "dluzej": "Model uczył się z tekstów napisanych przez ludzi, a ci bywają jednostronni. Dlatego odpowiedzi mogą faworyzować jeden punkt widzenia, powielać stereotypy albo lepiej znać sprawy popularne w jednym języku czy kraju. Model nie robi tego ze złej woli, odbija głównie dane, z których się uczył, i wybory ludzi, którzy go trenowali.",
+  "poCo": "Wiesz, że przy ocenie ludzi, rekrutacji czy ważnych decyzjach nie wolno ślepo ufać jednej odpowiedzi AI.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Opisz idealnego kandydata.",
+      "lepiej": "Prowadzę małą firmę transportową i piszę ogłoszenie na stanowisko kierowcy. Zależy mi, żeby tekst zachęcał każdego, kto spełnia wymagania, a nie wybrane grupy. Napisz ogłoszenie na 8 linijek i dopisz listę słów lub zwrotów, które mogłyby kogoś zniechęcić, z krótkim uzasadnieniem.",
+      "dlaczego": "Prosisz o sprawdzenie własnego tekstu pod kątem uprzedzeń, co zwykle AI robi dobrze."
+    },
+    {
+      "slabo": "Co sądzisz o tej sprawie?",
+      "lepiej": "Przygotowuję krótkie wystąpienie o kontrowersyjnej sprawie i chcę zobaczyć ją z różnych stron. Przedstaw trzy najmocniejsze stanowiska, każde tak, jak powiedziałaby je osoba, która w nie wierzy, po 3 zdania. Zaznacz, gdzie fakty są sporne, żebym sam to sprawdził.",
+      "dlaczego": "Prosisz o kilka perspektyw, więc ograniczasz jednostronność odpowiedzi."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "dane-treningowe",
+    "trenowanie-modelu",
+    "halucynacja",
+    "wyjasnialnosc-ai",
+    "czlowiek-w-petli"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    },
+    {
+      "nazwa": "MIT Sloan EdTech, AI Glossary",
+      "url": "https://mitsloanedtech.mit.edu/ai/basics/glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

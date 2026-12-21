@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Połącz się z naszym starym systemem.",
-      "lepiej": "Połącz się ze starym systemem przez warstwę antykorupcyjną: reszta aplikacji ma używać naszych nazw i struktur, a cudzy format zna tylko ta warstwa.",
-      "dlaczego": "Cudzy format zostaje w jednym miejscu."
+      "lepiej": "Jestem architektem i integrujemy nową aplikację ze starym systemem magazynu, którego format danych jest chaotyczny. Połącz się z nim przez warstwę antykorupcyjną: reszta aplikacji używa naszych nazw i struktur, a cudzy format zostaje w jednym module. Opisz, jakie funkcje ma ta warstwa.",
+      "dlaczego": "Cudzy format zostaje w jednym miejscu, więc reszta systemu jest czysta."
     },
     {
       "slabo": "Stary system zmienił format.",
-      "lepiej": "Pokaż, w ilu miejscach kodu trzeba poprawić zmianę formatu. Jeśli w więcej niż jednym, zaproponuj warstwę tłumaczącą."
+      "lepiej": "Zewnętrzny system zmienił format danych i chcę wiedzieć, ile kodu trzeba poprawić. Pokaż, w ilu miejscach kodu jest używany stary format. Jeśli w więcej niż jednym, zaproponuj warstwę tłumaczącą i opisz, jak ją wprowadzić stopniowo.",
+      "dlaczego": "Liczba miejsc decyduje, czy warstwa jest potrzebna."
     }
   ],
   "glebiej": [],

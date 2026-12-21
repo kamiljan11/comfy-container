@@ -9,12 +9,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "To pilne, zróbcie od razu.",
-      "lepiej": "Chcę przenieść poprawkę formularza na górę backlogu. Co z obecnych pozycji się przez to opóźni i o ile?"
+      "slabo": "Uporządkuj nasze zadania.",
+      "lepiej": "Razem z software housem budujemy sklep internetowy i mamy czterdzieści luźnych pomysłów na funkcje. Zależy mi na backlogu, z którego wynika, co robić najpierw. Wklejam niżej listę. Pogrupuj ją według wartości dla klienta i pracy po stronie programistów, a wynik podaj w tabeli: zadanie, ważność, krótkie uzasadnienie. Wskaż pięć pozycji na pierwszy miesiąc.",
+      "dlaczego": "Kryteria ważności są jawne, więc kolejność da się obronić przed zespołem."
     },
     {
-      "slabo": "Co się dzieje w projekcie?",
-      "lepiej": "Proszę o aktualny backlog z priorytetami i szacunkiem pracy przy każdej pozycji."
+      "slabo": "Co mamy zrobić w projekcie?",
+      "lepiej": "Jestem właścicielem małej firmy i zlecam aplikację zewnętrznej ekipie. Chcę zrozumieć nasz backlog, więc wklejam niżej eksport z narzędzia. Wypisz, co jest już zrobione, w trakcie i jeszcze nie ruszone, po najwyżej jednej linijce na zadanie. Zakończ trzema zadaniami, o które powinienem dopytać ekipę, bo wyglądają na niejasne.",
+      "dlaczego": "Prosisz o stan i o pytania do ekipy, więc masz plan rozmowy."
     }
   ],
   "glebiej": [],

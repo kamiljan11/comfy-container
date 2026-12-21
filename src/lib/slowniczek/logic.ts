@@ -96,3 +96,122 @@ export function pickRandom(
   if (pool.length === 0) return undefined;
   return pool[Math.min(pool.length - 1, Math.floor(rnd * pool.length))];
 }
+
+/** A piece of entry text: plain, or a mention of another entry that becomes a link. */
+export type Piece = string | { slug: string; text: string };
+
+/** A run of letters/digits, or a run of anything else; the text is the two, alternating. */
+type Tok = { s: string; word: boolean; at: number };
+const TOKEN = /[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu;
+
+function tokens(text: string): Tok[] {
+  return [...text.matchAll(TOKEN)].map((m) => ({
+    s: m[0],
+    word: /^[\p{L}\p{N}]/u.test(m[0]),
+    at: m.index ?? 0,
+  }));
+}
+
+/** One word of a term. Lowercase Polish words of 5+ letters also take a case ending of up to 3
+ *  letters ("kolejka" -> "kolejki", "kolejkę"); short words, abbreviations and names match as written. */
+type TermWord = { stem: string; maxExtra: number };
+type TermTok = { word: true; w: TermWord } | { word: false; sep: string };
+
+function termTokens(term: string): TermTok[] {
+  return tokens(term.trim()).map((t) =>
+    t.word
+      ? {
+          word: true as const,
+          w: /^\p{Ll}{5,}$/u.test(t.s)
+            ? { stem: t.s.slice(0, -1).toLowerCase(), maxExtra: 3 }
+            : { stem: t.s.toLowerCase(), maxExtra: 0 },
+        }
+      : { word: false as const, sep: t.s },
+  );
+}
+
+const isSpace = (s: string) => /^\s+$/u.test(s);
+
+function wordMatches(text: string, w: TermWord): boolean {
+  const t = text.toLowerCase();
+  if (!t.startsWith(w.stem)) return false;
+  const extra = t.length - w.stem.length;
+  return extra <= w.maxExtra && (extra === 0 || /^\p{L}+$/u.test(t.slice(w.stem.length)));
+}
+
+/** Where `term` first occurs in `toks` as whole words: [start, end) in the text, or null. Pure. */
+function findTerm(toks: readonly Tok[], term: readonly TermTok[]): [number, number] | null {
+  if (!term.length || !term[0].word) return null;
+  for (let i = 0; i < toks.length; i++) {
+    let k = 0;
+    let j = i;
+    for (; k < term.length && j < toks.length; k++, j++) {
+      const tt = term[k];
+      const tk = toks[j];
+      if (tt.word) {
+        if (!tk.word || !wordMatches(tk.s, tt.w)) break;
+      } else if (tk.word || !(tk.s === tt.sep || (isSpace(tk.s) && isSpace(tt.sep)))) {
+        break;
+      }
+    }
+    if (k === term.length) {
+      const last = toks[j - 1];
+      return [toks[i].at, last.at + last.s.length];
+    }
+  }
+  return null;
+}
+
+/**
+ * Entries whose headword is also an everyday word with another meaning: never auto-linked.
+ * "funkcja" is a piece of code, but "funkcje aplikacji" in entry text means features.
+ */
+const NO_AUTO_LINK = new Set(["funkcja"]);
+
+const linkIndex = new WeakMap<readonly Entry[], { slug: string; term: TermTok[] }[]>();
+
+function indexFor(entries: readonly Entry[]) {
+  let idx = linkIndex.get(entries);
+  if (!idx) {
+    const terms = entries
+      .filter((e) => !NO_AUTO_LINK.has(e.slug))
+      .flatMap((e) =>
+        [e.haslo, e.en]
+          .filter((t): t is string => !!t && t.trim().length >= 3)
+          .map((t) => ({ slug: e.slug, t })),
+      );
+    terms.sort((a, b) => b.t.length - a.t.length); // "model AI" before "AI"
+    idx = terms.map(({ slug, t }) => ({ slug, term: termTokens(t) }));
+    linkIndex.set(entries, idx);
+  }
+  return idx;
+}
+
+/**
+ * Splits `text` so that the first mention of every other entry becomes a link. The entry itself
+ * (`selfSlug`) and overlapping mentions are skipped; longer terms win. Pure.
+ */
+export function linkMentions(text: string, entries: readonly Entry[], selfSlug: string): Piece[] {
+  const hits: { start: number; end: number; slug: string }[] = [];
+  const seen = new Set<string>([selfSlug]);
+  const toks = tokens(text);
+  for (const { slug, term } of indexFor(entries)) {
+    if (seen.has(slug)) continue;
+    const m = findTerm(toks, term);
+    if (!m) continue;
+    const [start, end] = m;
+    if (hits.some((h) => start < h.end && end > h.start)) continue;
+    hits.push({ start, end, slug });
+    seen.add(slug);
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const out: Piece[] = [];
+  let at = 0;
+  for (const h of hits) {
+    if (h.start > at) out.push(text.slice(at, h.start));
+    out.push({ slug: h.slug, text: text.slice(h.start, h.end) });
+    at = h.end;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  return out;
+}

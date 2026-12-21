@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Gdzie zapisujemy zamówienia?",
-      "lepiej": "Zaprojektuj tabele relacyjne dla klientów, zamówień i produktów. Pokaż, jak są powiązane, i narysuj to jako prosty schemat.",
-      "dlaczego": "Schemat pokazuje strukturę bez czytania kodu."
+      "lepiej": "Planuję z software housem sklep z kilkuset produktami i chcę zrozumieć, jak będą przechowywane dane. Zaprojektuj prostą bazę relacyjną dla klientów, zamówień i produktów i pokaż powiązania jako schemat w tekście (tabela: kolumny, klucze). Opisz to tak, żebym mógł sprawdzić z wykonawcą, czy niczego nie brakuje.",
+      "dlaczego": "Prosisz o schemat do sprawdzenia, więc możesz go pokazać wykonawcy."
     },
     {
       "slabo": "Dlaczego dane się rozjechały?",
-      "lepiej": "Sprawdź, czy w bazie są ograniczenia, które pilnują powiązań, na przykład że zamówienie nie może wskazywać nieistniejącego klienta."
+      "lepiej": "W naszej bazie zamówień zdarzają się zamówienia przypisane do klientów, których już nie ma. Jestem właścicielem sklepu i chcę wiedzieć, czy baza nie ma zabezpieczeń. Wyjaśnij prostym językiem, czym jest klucz obcy i ograniczenie w bazie relacyjnej i jakie pytania zadać programiście, żeby takie błędy się nie powtarzały.",
+      "dlaczego": "Opisujesz objaw i swój poziom wiedzy, więc dostajesz pytania do wykonawcy."
     }
   ],
   "glebiej": [],

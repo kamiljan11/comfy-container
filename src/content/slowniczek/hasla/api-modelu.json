@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj AI do mojej aplikacji.",
-      "lepiej": "Dodaj do aplikacji wywołanie API modelu językowego, które streszcza wiadomość klienta. Klucz API trzymaj w zmiennej środowiskowej, nie w kodzie.",
-      "dlaczego": "Klucz API to hasło, którego nie wolno pokazywać."
+      "lepiej": "Buduję z AI aplikację dla małego biura rachunkowego i chcę, żeby streszczała ona wiadomości klientów. Dodaj wywołanie API modelu językowego, które zwraca streszczenie w najwyżej trzech zdaniach. Klucz API ma być w zmiennej środowiskowej, bo to hasło, którego nie wolno wrzucać do kodu. Zanim zaczniesz, zapytaj mnie, jakiego dostawcy używam.",
+      "dlaczego": "Podajesz cel, format wyniku i powód dla klucza, więc kod nie wyda sekretu."
     },
     {
       "slabo": "Rachunek za AI jest wysoki.",
-      "lepiej": "Policz średnią liczbę tokenów na jedno wywołanie API i zaproponuj, jak ją zmniejszyć bez pogorszenia odpowiedzi."
+      "lepiej": "Nasza aplikacja woła API modelu około dwóch tysięcy razy dziennie, a rachunek rośnie szybciej niż liczba klientów. Zależy mi, żeby obniżyć koszt bez pogorszenia odpowiedzi. Wskaż, gdzie w wywołaniach ginie najwięcej tokenów, i zaproponuj trzy zmiany posortowane od największej oszczędności. Wklejam niżej przykładowe wywołanie.",
+      "dlaczego": "Podajesz skalę i cel, więc dostajesz konkretne zmiany, a nie ogólne rady."
     }
   ],
   "glebiej": [],

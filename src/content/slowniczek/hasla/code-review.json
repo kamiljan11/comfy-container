@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Sprawdź ten kod.",
-      "lepiej": "Zrób code review tej zmiany. Szukaj błędów, brakujących testów i miejsc, gdzie dane użytkownika mogłyby wyciec. Wypisz uwagi od najważniejszej, przy każdej podaj plik i linię."
+      "lepiej": "Jestem tech leadem w małym zespole i wklejam niżej zmianę w module płatności, która ma trafić na produkcję jutro. Zrób code review: szukaj błędów, brakujących testów i miejsc, w których dane użytkownika mogą wyciec. Wypisz uwagi od najważniejszych, a przy każdej podaj plik, linię i propozycję poprawki.",
+      "dlaczego": "Wiadomo, co jest ważne, więc uwagi są uporządkowane i do sprawdzenia."
     },
     {
       "slabo": "Czy ten kod jest dobry?",
-      "lepiej": "Oceń ten kod tak, jakbyś miał go utrzymywać przez dwa lata. Co by Ci przeszkadzało? Podaj trzy najważniejsze poprawki i nie przepisuj całości."
+      "lepiej": "Przejmuję moduł napisany przez kogoś, kto odszedł, i będę go utrzymywać co najmniej dwa lata. Wklejam kod niżej. Oceń go z tej perspektywy: co utrudni mi zmiany i co warto poprawić najpierw. Podaj trzy najważniejsze poprawki z krótkim uzasadnieniem.",
+      "dlaczego": "Podajesz perspektywę i limit trzech poprawek, więc ocena jest użyteczna."
     },
     {
       "slabo": "Czy ktoś to sprawdzał?",
-      "lepiej": "Kto u Was robi code review zmian przed wdrożeniem i gdzie to jest widoczne dla nas?"
+      "lepiej": "Zamawiam aplikację w software housie i chcę wiedzieć, jak pilnują jakości. Napisz mi trzy pytania o code review do zadania wykonawcy: kto je robi, czy każda zmiana jest sprawdzana przed wdrożeniem i czy będę miał wgląd w te sprawdzenia. Pytania mają być zrozumiałe dla osoby nietechnicznej.",
+      "dlaczego": "Prosisz o pytania dla nietechnicznej osoby, więc język jest prosty."
     }
   ],
   "glebiej": [

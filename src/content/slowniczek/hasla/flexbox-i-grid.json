@@ -5,22 +5,25 @@
   "wymowa": "fleksboks i grid",
   "czescMowy": "rzecz.",
   "krotko": "Dwa sposoby układania elementów strony: w rzędzie lub kolumnie i w siatce.",
-  "dluzej": "Flexbox ustawia elementy w jednym kierunku, na przykład menu w rzędzie, i dopasowuje ich odstępy. Grid układa je w siatce z wierszami i kolumnami, jak w tabeli. Oba to części CSS. Dzięki nim strona dobrze wygląda na różnych ekranach.",
+  "dluzej": "Flexbox ustawia elementy w jednym kierunku, na przykład menu w rzędzie, i dopasowuje ich odstępy. Grid układa je w siatce z wierszami i kolumnami, jak w tabeli. Oba to części CSS. Ułatwiają ułożenie strony tak, żeby dobrze wyglądała na różnych ekranach.",
   "poCo": "Możesz dokładniej opisać układ, a przy poprawkach rozumiesz, o co chodzi, gdy AI pisze o kolumnach i rzędach.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób ładny układ.",
-      "lepiej": "Ułóż karty produktów w siatce: 3 kolumny na komputerze, 2 na tablecie i 1 na telefonie, z równymi odstępami."
+      "slabo": "Ułóż elementy w rzędzie.",
+      "lepiej": "Pracuję nad stroną z kartami produktów i chcę, żeby na telefonie układały się w kolumnę, a na dużym ekranie w trzy kolumny. Wybierz między flexboxem a gridem i uzasadnij wybór jednym zdaniem. Pokaż kod CSS z przełączaniem układu, bo zależy mi, żeby karty miały równą wysokość.",
+      "dlaczego": "Podajesz układ docelowy, więc AI uzasadnia wybór narzędzia."
     },
     {
-      "slabo": "Menu się rozjeżdża.",
-      "lepiej": "Użyj flexboxa, żeby logo było po lewej, a menu po prawej, wyrównane do środka w pionie. Na telefonie zwiń menu."
+      "slabo": "Układ mi się rozjeżdża.",
+      "lepiej": "Mój nagłówek na telefonie zawija się i logo ucieka pod menu. Wklejam niżej HTML i CSS. Wyjaśnij, co robi flexbox w tym kodzie, i popraw tak, żeby logo było z lewej, a menu z prawej, także na wąskim ekranie. Dodaj komentarz przy każdej zmienionej linijce.",
+      "dlaczego": "Opisujesz cel układu i prosisz o komentarze, więc uczysz się przy okazji."
     },
     {
-      "slabo": "Elementy nie mieszczą się w rzędzie.",
-      "lepiej": "Dodaj zawijanie elementów do kolejnego wiersza, gdy brakuje miejsca, i zachowaj stałe odstępy między nimi."
+      "slabo": "Kiedy grid, a kiedy flexbox?",
+      "lepiej": "Prowadzę zespół frontendowy i junior pyta, czego użyć do układu strony, a czego do paska narzędzi. Napisz krótką ściągawkę z zasadą wyboru i dwoma przykładami do każdego. Zależy mi, żeby zmieściła się na jednej stronie i była zrozumiała dla osoby, która zna podstawy CSS.",
+      "dlaczego": "Podajesz odbiorcę i długość, więc ściągawka nadaje się dla juniora."
     }
   ],
   "glebiej": [],

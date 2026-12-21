@@ -5,23 +5,25 @@
   "wymowa": "autboks",
   "czescMowy": "rzecz.",
   "krotko": "Sposób, by wiadomość do innego systemu nie zginęła, nawet gdy coś padnie w trakcie.",
-  "dluzej": "Zamiast wysyłać wiadomość od razu, system zapisuje ją w tej samej chwili co zamówienie, w specjalnej tabeli, jak w skrzynce nadawczej. Osobny proces wysyła ją potem i ponawia do skutku. Zamówienie nie zostanie zapisane bez wiadomości ani odwrotnie.",
+  "dluzej": "Zamiast wysyłać wiadomość od razu, system zapisuje ją w tej samej chwili co zamówienie, w specjalnej tabeli, jak w skrzynce nadawczej. Osobny proces wysyła ją potem i ponawia do skutku. Zamówienie nie zostanie zapisane bez wiadomości ani odwrotnie. Przez ponawianie ta sama wiadomość może dojść dwa razy, więc odbiorca musi to znieść.",
   "poCo": "Gdy ważne jest, żeby po zamówieniu zawsze poszedł mail albo informacja do magazynu, wiesz, o co zapytać wykonawcę.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Po zamówieniu ma iść info do magazynu.",
-      "lepiej": "Po zapisaniu zamówienia informacja do magazynu musi dojść zawsze. Zastosuj wzorzec outbox: zapis w tej samej transakcji, a osobny proces wysyła i ponawia.",
-      "dlaczego": "Zlecasz konkretny wzorzec i cel."
+      "slabo": "Zamówienie nie zawsze trafia do magazynu.",
+      "lepiej": "Jestem architektem sklepu i czasem zamówienie zapisuje się w bazie, ale wiadomość do systemu magazynowego nie wychodzi. Zaproponuj wzorzec outbox: tabela z wiadomościami zapisywana w tej samej transakcji i proces, który je wysyła. Pokaż schemat tabeli i pseudokod procesu. Zależy mi, żeby żadna wiadomość nie zginęła ani nie poszła dwa razy.",
+      "dlaczego": "Opisujesz realny problem i dwa cele, więc rozwiązanie ma konkretne wymagania."
     },
     {
-      "slabo": "(pytanie do software house’u) A jak zginie wiadomość?",
-      "lepiej": "Co się stanie, gdy system zapisze zamówienie, ale wysyłka do magazynu się nie uda? Jak to zabezpieczacie?"
+      "slabo": "Jak wysyłać wiadomości bez duplikatów?",
+      "lepiej": "Mamy tabelę outbox i proces, który wysyła z niej wiadomości do kolejki. Przy awarii procesu niektóre wiadomości idą dwa razy. Wskaż, jak oznaczać wiadomości jako wysłane i jak zabezpieczyć odbiorcę przed duplikatem. Wynik podaj w trzech punktach z przykładem dla każdego.",
+      "dlaczego": "Opisujesz objaw i prosisz o dwa zabezpieczenia, więc obejmujesz obie strony."
     },
     {
-      "slabo": "Klient dostał dwa maile.",
-      "lepiej": "Odbiorca dostał ten sam komunikat dwa razy. Czy to może być skutek ponawiania z outboxa i jak sprawić, żeby powtórka nie szkodziła?"
+      "slabo": "Kiedy outbox ma sens?",
+      "lepiej": "Prowadzę zespół, który rozważa outbox w systemie rezerwacji. Napisz krótkie zestawienie: kiedy wzorzec się opłaca, kiedy to przesada i jaką alternatywę mamy. Zależy mi na odpowiedzi do pół strony, którą pokażę zespołowi przed decyzją.",
+      "dlaczego": "Prosisz o granice stosowania, więc nie wdrażasz wzorca z przyzwyczajenia."
     }
   ],
   "glebiej": [],

@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "(do software house) Po co ta brama?",
-      "lepiej": "Po co w tym systemie API gateway? Co by się zmieniło, gdyby aplikacja łączyła się z usługami bezpośrednio?",
-      "dlaczego": "Pytasz o realny powód, a nie o modę."
+      "lepiej": "Jestem właścicielem sklepu internetowego i zespół proponuje wspólną bramę przed naszymi usługami: koszykiem, płatnościami i kontami. Wyjaśnij mi prostym językiem, co ta brama robi, a czego nie zrobi sama. Zależy mi, żebym mógł zdecydować, czy to warte kosztu. Odpowiedz w pięciu punktach, z jednym przykładem z życia sklepu.",
+      "dlaczego": "Podajesz sytuację i cel decyzji, więc dostajesz odpowiedź do podjęcia decyzji, nie wykład."
     },
     {
       "slabo": "Zabezpiecz moje API.",
-      "lepiej": "Jakie funkcje API gateway są potrzebne w moim projekcie: sprawdzanie kluczy, limity zapytań, logi? Co mogę zrobić bez osobnej bramy?"
+      "lepiej": "Jestem tech leadem małego zespołu. Mamy trzy usługi, każda sama sprawdza logowanie, i chcę to przenieść do jednej bramy. Rozpisz, co powinno się dziać w bramie, a co zostać w usługach: logowanie, limity zapytań, zapisywanie żądań. Zrób tabelę z kolumnami: zadanie, w bramie czy w usłudze, dlaczego.",
+      "dlaczego": "Prosisz o konkretny podział w tabeli i z uzasadnieniem, więc nie dostajesz ogólników."
     },
     {
       "slabo": "Za dużo zapytań.",
-      "lepiej": "Dodaj limit zapytań na jednego użytkownika, na przykład w ramach bramy lub serwera, i opisz, co zobaczy użytkownik po przekroczeniu."
+      "lepiej": "Nasze API co wieczór dostaje fale zapytań z jednej aplikacji partnera i zwalnia dla pozostałych klientów. Pomóż mi zaplanować limit zapytań na poziomie bramy: jakie wartości sprawdzić, jak odpowiadać klientowi, który przekroczył limit, i co zapisywać w logach. Zacznij od pytań, jeśli brakuje Ci danych.",
+      "dlaczego": "Opisujesz objaw i cel, a prośbą o pytania unikasz zgadywania."
     }
   ],
   "glebiej": [],

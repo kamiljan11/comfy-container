@@ -1,0 +1,37 @@
+{
+  "slug": "ai-act",
+  "haslo": "AI Act",
+  "en": "EU AI Act",
+  "czescMowy": "rzecz.",
+  "krotko": "Unijne rozporządzenie o sztucznej inteligencji, które ustala zasady zależnie od ryzyka systemu.",
+  "dluzej": "AI Act dzieli systemy AI według poziomu ryzyka i nakłada obowiązki na ich twórców i użytkowników. Część zastosowań jest zakazana. Systemy wysokiego ryzyka, na przykład przy ocenie kandydatów do pracy albo zdolności kredytowej, mają najwięcej obowiązków. Czatbot musi zwykle powiedzieć, że jest AI. Zwykłe użycie, jak pisanie tekstów, ma niewiele wymagań. Szczegóły i terminy zmieniają się, więc sprawdź z prawnikiem, co dotyczy Twojej firmy.",
+  "poCo": "Klienci i dostawcy coraz częściej pytają, czy rozwiązanie jest zgodne z AI Act. Warto wiedzieć, do jakiej kategorii ryzyka należy Twoje użycie AI.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy AI Act mnie dotyczy?",
+      "lepiej": "Używamy AI do pisania maili i do wstępnej oceny zgłoszeń klientów. Prowadzę małą firmę. Napisz listę pytań, które pomogą mi ustalić, jaka kategoria ryzyka może nas dotyczyć, i zaznacz, co muszę potwierdzić z prawnikiem.",
+      "dlaczego": "Opisujesz użycie, więc pytania są dopasowane."
+    },
+    {
+      "slabo": "Co zapytać dostawcę?",
+      "lepiej": "Kupuję narzędzie AI od dostawcy i chcę wiedzieć, jak patrzy na AI Act. Napisz 5 pytań, które zadam: do jakiej kategorii ryzyka zalicza produkt, jaką dokumentację dostanę i kto odpowiada za zgodność.",
+      "dlaczego": "Pytania dotyczą odpowiedzialności, więc umowa jest jasna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rodo", "wyjasnialnosc-ai", "czlowiek-w-petli", "oznaczenie-tresci-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

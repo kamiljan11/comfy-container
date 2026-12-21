@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "Wrzućcie to na produkcję.",
-      "lepiej": "Przygotuj plan wydania: co sprawdzamy przed, jak wygląda wdrożenie, po czym poznamy, że się udało, i jak wracamy do poprzedniej wersji, jeśli nie.",
-      "dlaczego": "Plan wycofania powstaje przed wydaniem."
+      "lepiej": "Jestem właścicielem aplikacji i zespół chce wypuścić nową wersję. Zanim się zgodzę, przygotuj listę kontrolną release: testy, kopie bazy, plan wycofania, komunikat dla użytkowników. Zrób listę w kolejności wykonania, przy każdym punkcie jedno pytanie do zespołu.",
+      "dlaczego": "Prosisz o listę z pytaniami, więc masz co sprawdzić przed zgodą."
     },
     {
       "slabo": "(do software house) Kiedy wychodzi?",
-      "lepiej": "Jaki jest kalendarz wydań? Co wchodzi do najbliższego release'u i kto zatwierdza wydanie po mojej stronie?"
+      "lepiej": "Chcę poznać plan wydań w projekcie. Przygotuj dla mnie pytania do software housu: jak często wychodzą wersje, kto je zatwierdza, jak wiem, co się zmieniło, i jak szybko można wypuścić pilną poprawkę. Najwyżej siedem pytań, prostym językiem.",
+      "dlaczego": "Pytania są pod konkretną rozmowę, więc nie są ogólne."
     },
     {
       "slabo": "Co się zmieniło?",
-      "lepiej": "Napisz notatkę do wydania dla użytkowników: trzy zdania o tym, co nowego, bez żargonu."
+      "lepiej": "Po wydaniu nowej wersji aplikacji chcę wysłać klientom informację, co się zmieniło. Wklejam niżej listę zmian z repozytorium. Zamień ją na krótkie, zrozumiałe notatki do wydania dla zwykłych użytkowników: najpierw nowości, potem poprawki, bez żargonu. Najwyżej dziesięć linijek.",
+      "dlaczego": "Podajesz odbiorców i materiał, więc tekst jest zrozumiały dla klientów."
     }
   ],
   "glebiej": [],
