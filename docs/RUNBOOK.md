@@ -117,6 +117,15 @@ node scripts/share-images.mjs https://kamiljan.com
 
 Nowa strona z wlasnym obrazkiem: wpis w `SHARE_PAGES` (`scripts/share-images.mjs`), `image: "https://kamiljan.com/og/<plik>.png"` w jej `pageMeta(...)`, wiersz w tescie `e2e/og-meta.spec.ts` ("pages shared on LinkedIn show a screenshot of themselves").
 
+Slowniczek ma karty, nie zrzuty: `public/og/slowniczek/<slug>.jpg` + `index.jpg`, rysowane z JSON hasel przez `scripts/slowniczek-og.mjs` (Playwright; czcionki Newsreader i Inter z Google Fonts, wiec potrzebny internet, bez niego skrypt sie zatrzymuje). Po dodaniu albo zmianie hasla:
+
+```bash
+node scripts/slowniczek-og.mjs index <slug>   # nowe/zmienione haslo + karta spisu (liczba hasel)
+node scripts/slowniczek-og.mjs                # wszystkie (ok. 5 min)
+```
+
+Brak karty dla hasla wywala test `src/content/slowniczek/entries.test.ts`; nieaktualnej karty (stary `krotko`) test nie zlapie.
+
 Commit `public/og/`, deploy, potem odswiez podglad w LinkedIn Post Inspector (`https://www.linkedin.com/post-inspector/`), bo LinkedIn trzyma stary obrazek w cache.
 
 ## Monitoring

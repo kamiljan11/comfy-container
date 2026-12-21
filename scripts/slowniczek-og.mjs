@@ -57,7 +57,13 @@ const indexCard = (count) =>
 <p class="short">Trudne słowa z AI i IT po ludzku: ${count} ${hasla(count)}, przykład złego i dobrego promptu przy każdym.</p>
 <div class="foot"><span>Kamil Jan</span><b>kamiljan.com/slowniczek</b></div>`);
 
-const entryCard = (e) =>
+const entryCard = (e) => {
+  // the entry JSON is checked by the schema test; here only what the card prints must be present
+  if (!e.haslo || !e.krotko || ![1, 2, 3].includes(e.poziom))
+    throw new Error(`${e.slug}: haslo, krotko or poziom missing`);
+  return cardHtml(e);
+};
+const cardHtml = (e) =>
   page(`<div class="top"><span>Słowniczek EJ AJ · Tom I</span><b>Lv${e.poziom}</b></div>
 <h1 style="font-size:${headSize(e.haslo)}px">${esc(e.haslo)}</h1>
 ${e.en ? `<p class="en">${esc(e.en)}</p>` : ""}
@@ -81,7 +87,17 @@ try {
   });
   const shoot = async (html, file) => {
     await tab.setContent(html, { waitUntil: "networkidle" });
-    await tab.evaluate(() => document.fonts.ready);
+    // no network or no Google Fonts = fallback fonts on 305 committed cards: stop instead
+    const fontsOk = await tab.evaluate(async () => {
+      await document.fonts.ready;
+      const loaded = new Set(
+        [...document.fonts]
+          .filter((f) => f.status === "loaded")
+          .map((f) => f.family.replace(/"/g, "")),
+      );
+      return loaded.has("Newsreader") && loaded.has("Inter");
+    });
+    if (!fontsOk) throw new Error(`${file}: Newsreader/Inter did not load (offline?)`);
     // a long headline must not push the footer off the card
     const overflow = await tab.evaluate(() => document.body.scrollHeight > 630);
     if (overflow) throw new Error(`${file}: text does not fit 1200x630`);
