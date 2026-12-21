@@ -37,3 +37,5 @@ src/routes/slowniczek.potwierdz.tsx # strona z przyciskiem potwierdzenia; logika
 src/components/slowniczek/EntryView.tsx # render hasla (prompty, glebiej, powiazane); dane z JSON pilnowane schematem; e2e/slowniczek.spec.ts
 src/components/slowniczek/SuggestForm.tsx # formularz zgloszen: uklad pol i wywolanie suggestSlowniczekWord; walidacja w src/lib/slowniczek/suggestInput.ts i slowniczekSuggest.server.ts (testy); bledy przy polach, offline i zgode sprawdza e2e/slowniczek.spec.ts — jak ConsultForm (PR #139)
 src/components/slowniczek/SlowniczekPwa.tsx # rejestracja service workera i baner offline (API przegladarki, vitest w node bez DOM); stale w src/lib/slowniczek/pwa.ts (testy); offline sprawdza e2e/slowniczek.mobile.spec.ts
+src/routes/slowniczek.dodaj.tsx # strona Kamila z przyciskiem "Dodaj do listy"; logika w src/server/slowniczekSuggest.server.ts (testy runApprove, approveSuggestion)
+src/components/slowniczek/SignedLinkPage.tsx # wspolny uklad stron /slowniczek/potwierdz i /dodaj (przycisk -> server fn); logika w slowniczekSuggest.server.ts (testy); sprawdza e2e/slowniczek.spec.ts

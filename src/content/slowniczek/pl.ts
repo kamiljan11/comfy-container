@@ -111,19 +111,42 @@ export const form = {
 export const confirm = {
   metaTitle: "Potwierdź adres | Słowniczek EJ AJ | Kamil Jan",
   title: "Potwierdź swój adres",
-  text: "Kliknij przycisk, żeby potwierdzić, że to Twój adres. Dopiero wtedy zapiszę go na liście kontaktów.",
+  text: "Kliknij przycisk, żeby potwierdzić, że to Twój adres. Potem przejrzę zgłoszenie i dopiszę Cię do listy kontaktów.",
   button: "Potwierdzam",
   sending: "Potwierdzam…",
   doneTitle: "Gotowe, dziękuję",
   doneText:
-    "Adres potwierdzony. Napiszę, gdy Twoje słowo trafi do słowniczka, i tylko w ważnych sprawach. Wypiszesz się linkiem w każdym mailu.",
+    "Adres potwierdzony, dziękuję. Przejrzę zgłoszenie i dopiszę Cię do listy kontaktów. Napiszę, gdy Twoje słowo trafi do słowniczka, i tylko w ważnych sprawach. Wypiszesz się linkiem w każdym mailu.",
   back: "Wróć do słowniczka",
   errors: {
     invalid: "Ten link jest niepełny albo nieprawidłowy. Skopiuj go z maila w całości.",
     expired: "Link wygasł (działa 7 dni). Zgłoś słowo jeszcze raz, razem z e-mailem.",
     "rate-limited": "Za dużo prób naraz. Spróbuj za kilka minut.",
     unconfigured: "Potwierdzanie chwilowo nie działa. Napisz na hello@kamiljan.com.",
+    "send-failed": "Nie udało się potwierdzić. Spróbuj jeszcze raz za chwilę.",
     "save-failed": "Nie udało się zapisać. Spróbuj jeszcze raz za chwilę.",
+    other: "Coś poszło nie tak. Spróbuj jeszcze raz.",
+  },
+};
+
+/** /slowniczek/dodaj: Kamil's page behind "Dodaj do listy" in the approval mail. */
+export const approve = {
+  metaTitle: "Dodaj do listy | Słowniczek EJ AJ",
+  title: "Dodać tę osobę do listy kontaktów?",
+  text: "Osoba zaznaczyła zgodę i potwierdziła adres. Kliknij, żeby zapisać ją w Resend (adres, słowo, data i wersja zgody). Nie chcesz? Po prostu zamknij tę stronę.",
+  button: "Dodaj do listy",
+  sending: "Zapisuję…",
+  doneTitle: "Dodane",
+  doneText:
+    "Kontakt zapisany w Resend. Kto wcześniej wypisał się z listy, zostaje wypisany. Hasła w słowniczku to osobna sprawa: wypisanie niczego w nim nie zmienia.",
+  back: "Wróć do słowniczka",
+  errors: {
+    invalid: "Link jest niepełny albo nieprawidłowy. Skopiuj go z maila w całości.",
+    expired: "Link wygasł (działa 7 dni od potwierdzenia adresu). Dodaj kontakt ręcznie w Resend.",
+    "rate-limited": "Za dużo prób naraz. Spróbuj za kilka minut.",
+    unconfigured: "Brak klucza Resend na serwerze (RESEND_API_KEY).",
+    "send-failed": "Nie udało się. Spróbuj jeszcze raz.",
+    "save-failed": "Resend nie przyjął kontaktu. Spróbuj jeszcze raz za chwilę.",
     other: "Coś poszło nie tak. Spróbuj jeszcze raz.",
   },
 };

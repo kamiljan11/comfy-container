@@ -97,3 +97,18 @@ test("a field error sits under that field and takes the focus", async ({ page })
   await expect(consent).toHaveAttribute("aria-describedby", "slw-consent-error");
   await expect(page.locator("#slw-email")).toHaveAttribute("aria-describedby", "slw-email-hint");
 });
+
+for (const [path, button] of [
+  ["/slowniczek/potwierdz?t=abc.def", "Potwierdzam"],
+  ["/slowniczek/dodaj?t=abc.def", "Dodaj do listy"],
+] as const) {
+  test(`${path.split("?")[0]} acts only on the button click, and is not indexed`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.getByRole("button", { name: button }).click();
+    // no RESEND_API_KEY in E2E: the server answers, nothing is saved
+    await expect(page.getByRole("alert")).toBeVisible();
+  });
+}

@@ -60,6 +60,7 @@
 
 - **Nowe hasło:** skopiuj plik z `src/content/slowniczek/hasla/`, nazwa pliku = `slug`, zmień pola, `npm test` (test schematu wskaże złe pole), PR. Link do filmu: pole `film` (null do publikacji).
 - **Zmiana tekstu zgody** (`CONSENT_TEXT` w `src/content/slowniczek/pl.ts`): podbij `CONSENT_VERSION` i zaktualizuj politykę prywatności w tym samym PR.
+- **Kto trafia na listę:** zgłoszenie z e-mailem -> mail do Ciebie (info) -> osoba klika „Potwierdzam” -> dostajesz mail „[slowniczek] Dodać do listy? …” -> Twój klik „Dodaj do listy” na /slowniczek/dodaj zapisuje kontakt. Bez Twojego kliknięcia nikt nie jest zapisany. Link działa 7 dni od potwierdzenia; po tym czasie dodaj ręcznie w Resend. Wypisanie z listy nie zmienia haseł w słowniczku.
 - **Kontakty:** Resend → Contacts, filtr `slownik_zrodlo = slowniczek`; opcjonalnie segment `SLOWNIK_SEGMENT_ID`.
 - **Formularz nie działa / brak maili:** Vercel → Functions → logi z prefiksem `[slowniczek]` (`rate-limited`, `RESEND_API_KEY missing`, `email rejected`, `contact request failed`). Logi nie zawierają e-maila ani słowa. Rotacja `RESEND_API_KEY` unieważnia wysłane linki potwierdzające (klucz podpisuje linki); osoba po prostu zgłasza słowo jeszcze raz.
 - **Offline (przeglądarka):** DevTools → Application → Service workers (scope `/slowniczek`) i Cache storage `slw-*`; ostrzeżenia z prefiksem `[slowniczek-sw]` w konsoli.

@@ -25,6 +25,7 @@ import { Route as ObszaryIndexRouteImport } from './routes/obszary.index'
 import { Route as ObszarySlugRouteImport } from './routes/obszary.$slug'
 import { Route as SlowniczekIndexRouteImport } from './routes/slowniczek.index'
 import { Route as SlowniczekSlugRouteImport } from './routes/slowniczek.$slug'
+import { Route as SlowniczekDodajRouteImport } from './routes/slowniczek.dodaj'
 import { Route as SlowniczekPotwierdzRouteImport } from './routes/slowniczek.potwierdz'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi.index'
 import { Route as UslugiSlugRouteImport } from './routes/uslugi.$slug'
@@ -109,6 +110,11 @@ const SlowniczekSlugRoute = SlowniczekSlugRouteImport.update({
   path: '/slowniczek/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlowniczekDodajRoute = SlowniczekDodajRouteImport.update({
+  id: '/slowniczek/dodaj',
+  path: '/slowniczek/dodaj',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SlowniczekPotwierdzRoute = SlowniczekPotwierdzRouteImport.update({
   id: '/slowniczek/potwierdz',
   path: '/slowniczek/potwierdz',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/kurs_/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
   '/slowniczek/$slug': typeof SlowniczekSlugRoute
+  '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/kurs/potwierdz'
     | '/obszary/$slug'
     | '/slowniczek/$slug'
+    | '/slowniczek/dodaj'
     | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog/'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/kurs/potwierdz'
     | '/obszary/$slug'
     | '/slowniczek/$slug'
+    | '/slowniczek/dodaj'
     | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/kurs_/potwierdz'
     | '/obszary/$slug'
     | '/slowniczek/$slug'
+    | '/slowniczek/dodaj'
     | '/slowniczek/potwierdz'
     | '/uslugi/$slug'
     | '/blog/'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   KursPotwierdzRoute: typeof KursPotwierdzRoute
   ObszarySlugRoute: typeof ObszarySlugRoute
   SlowniczekSlugRoute: typeof SlowniczekSlugRoute
+  SlowniczekDodajRoute: typeof SlowniczekDodajRoute
   SlowniczekPotwierdzRoute: typeof SlowniczekPotwierdzRoute
   UslugiSlugRoute: typeof UslugiSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlowniczekSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/slowniczek/dodaj': {
+      id: '/slowniczek/dodaj'
+      path: '/slowniczek/dodaj'
+      fullPath: '/slowniczek/dodaj'
+      preLoaderRoute: typeof SlowniczekDodajRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/slowniczek/potwierdz': {
       id: '/slowniczek/potwierdz'
       path: '/slowniczek/potwierdz'
@@ -429,6 +449,7 @@ const rootRouteChildren: RootRouteChildren = {
   KursPotwierdzRoute: KursPotwierdzRoute,
   ObszarySlugRoute: ObszarySlugRoute,
   SlowniczekSlugRoute: SlowniczekSlugRoute,
+  SlowniczekDodajRoute: SlowniczekDodajRoute,
   SlowniczekPotwierdzRoute: SlowniczekPotwierdzRoute,
   UslugiSlugRoute: UslugiSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
