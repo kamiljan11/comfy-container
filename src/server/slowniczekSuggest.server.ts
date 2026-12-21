@@ -188,6 +188,7 @@ export function contactFor(p: Payload, day: string, segmentId?: string) {
     properties: {
       slownik_zrodlo: SOURCE_TAG,
       slownik_slowo: p.w,
+      slownik_rodzaj: p.k,
       slownik_zgoda: day,
       slownik_zgoda_wersja: p.v,
     },

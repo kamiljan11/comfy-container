@@ -203,6 +203,7 @@ describe("runApprove (Kamil's click)", () => {
       properties: {
         slownik_zrodlo: "slowniczek",
         slownik_slowo: "RAG",
+        slownik_rodzaj: "slowo",
         slownik_zgoda: "2025-12-21",
         slownik_zgoda_wersja: CONSENT_VERSION,
       },

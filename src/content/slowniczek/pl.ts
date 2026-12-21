@@ -57,6 +57,7 @@ export const ui = {
   filmLabel: "Obejrzyj odcinek",
   back: "Wszystkie słowa",
   reportError: "Zgłoś błąd w tym haśle",
+  noEnglishYet: "This dictionary is in Polish for now; the English version is coming.",
   offline: "Jesteś offline. Słowniczek działa dalej z zapisanej kopii.",
   install: "Zainstaluj słowniczek",
   installHint: "Działa jak aplikacja, także bez internetu.",

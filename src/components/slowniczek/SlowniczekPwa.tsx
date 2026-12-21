@@ -135,16 +135,13 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Shown in English on top when the visitor chose English: the dictionary has no English version yet. */
-export const NO_EN_YET = "This dictionary is in Polish for now; the English version is coming.";
-
 /** The site language stays as chosen; only this page says it is Polish-only (until the EN version). */
 export function NoEnglishYet() {
   const [lang] = useLang("pl");
   if (lang !== "en") return null;
   return (
     <p className="slw-noen" lang="en" role="note">
-      {NO_EN_YET}
+      {ui.noEnglishYet}
     </p>
   );
 }

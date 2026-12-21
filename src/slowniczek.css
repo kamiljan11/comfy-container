@@ -625,7 +625,7 @@ div.slw-better {
   font: 16px/1.5 var(--font-body);
 }
 .slw-levels summary {
-  cursor: pointer;
+  cursor: none; /* the drawn pointer (ink nib) shows instead */
   font-weight: 600;
 }
 .slw-levels ul {
@@ -638,7 +638,7 @@ div.slw-better {
 abbr[title] {
   text-decoration: underline dotted;
   text-underline-offset: 3px;
-  cursor: help;
+  cursor: none; /* the drawn pointer stays; a native "help" cursor would show next to it */
 }
 
 .slw-install {
