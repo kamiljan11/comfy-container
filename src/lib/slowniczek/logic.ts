@@ -1,4 +1,4 @@
-import type { CategoryId, Entry, Level } from "./entry";
+import { CATEGORY_IDS, type CategoryId, type Entry, type Level } from "./entry";
 
 /**
  * Pure logic of /slowniczek: search, Polish A-Z, word of the day, random pick. No DOM, no clock:
@@ -35,6 +35,27 @@ export function groupAZ(entries: readonly Entry[]): { letter: string; entries: E
 }
 
 export type Filter = { q: string; category: CategoryId | "all"; level: Level | "all" };
+
+/**
+ * What the index lists (Kamil 2026-12-21: 300 words on one scroll is too long). Nothing is listed,
+ * only the category tiles, until a query is typed or a category is opened; a typed query searches
+ * every category, so a word is found wherever it sits. Returns null for "show the tiles".
+ */
+export function listFilter(f: Filter): Filter | null {
+  if (f.q.trim() !== "") return { ...f, category: "all" };
+  if (f.category !== "all") return f;
+  return null;
+}
+
+/** How many entries each category holds at the chosen level: the numbers on the category tiles. */
+export function countByCategory(
+  entries: readonly Entry[],
+  level: Level | "all",
+): Record<CategoryId, number> {
+  const counts = Object.fromEntries(CATEGORY_IDS.map((c) => [c, 0])) as Record<CategoryId, number>;
+  for (const e of entries) if (level === "all" || e.poziom === level) counts[e.kategoria] += 1;
+  return counts;
+}
 
 /**
  * Filters by category and level, then by the query. Ranking: headword starts with the query,

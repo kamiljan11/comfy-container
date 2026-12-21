@@ -33,6 +33,9 @@ export const ui = {
   volume: "Tom I",
   levelShort: (n: number) => `Lv${n}`,
   lettersNav: "Litery",
+  categoriesNav: "Działy słowniczka",
+  results: "Wyniki wyszukiwania",
+  allCategories: "← Wszystkie działy",
   pagerNav: "Sąsiednie hasła",
   random: "Losuj słowo",
   open: "Otwórz hasło",
@@ -41,7 +44,7 @@ export const ui = {
   all: "Wszystkie",
   categoryLabel: "Kategoria",
   levelLabel: "Poziom",
-  azLabel: "Od A do Z",
+  azLabel: "Wszystkie słowa",
   count: (n: number) =>
     `${n} ${n === 1 ? "hasło" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "hasła" : "haseł"}`,
   empty: "Nie ma jeszcze takiego słowa. Zaproponuj je niżej, a może trafi do słowniczka.",

@@ -14,8 +14,9 @@ for (const route of ["/slowniczek", "/slowniczek/data-odciecia-wiedzy"]) {
 
 test("buttons and letters are at least 44 px tall", async ({ page }) => {
   await page.goto("/slowniczek");
-  const small = await page.$$eval(".slw-btn, .slw-letters a, .slw-chip span, .slw-copy", (els) =>
-    els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent),
+  const small = await page.$$eval(
+    ".slw-btn, .slw-letters a, .slw-chip span, .slw-copy, .slw-tile, .slw-back",
+    (els) => els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent),
   );
   expect(small).toEqual([]);
 });
