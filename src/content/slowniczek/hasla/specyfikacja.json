@@ -1,0 +1,36 @@
+{
+  "slug": "specyfikacja",
+  "haslo": "specyfikacja",
+  "en": "specification",
+  "czescMowy": "rzecz.",
+  "krotko": "Opis tego, co program ma robić, napisany zanim zacznie się budować.",
+  "dluzej": "Spec, jak się mówi w skrócie, to dokument z odpowiedziami: kto używa programu, co może zrobić, co dzieje się przy błędzie i czego program nie robi. Im jaśniej napisany, tym mniej niespodzianek przy odbiorze. AI buduje lepiej, gdy dostanie spec, a nie jedno zdanie.",
+  "poCo": "Wiesz, że sporów w stylu „to nie tak miało działać” unika się opisem na papierze przed pierwszą linijką kodu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób aplikację do rezerwacji wizyt.",
+      "lepiej": "Najpierw napisz specyfikację aplikacji do rezerwacji wizyt u fryzjera: kto z niej korzysta, lista funkcji, co się dzieje, gdy termin jest zajęty, i co jest poza zakresem. Kodu jeszcze nie pisz. Najpierw zadaj mi pytania."
+    },
+    {
+      "slabo": "Opisz, jak to ma działać.",
+      "lepiej": "Zamień moje notatki ze spotkania w specyfikację: osobno funkcje obowiązkowe i mile widziane, osobno lista pytań, na które nie znamy jeszcze odpowiedzi."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Spec jako źródło prawdy: kryteria akceptacji przy każdej funkcji i widok, która funkcja jest zrobiona i przetestowana."
+    }
+  ],
+  "powiazane": ["kryteria-akceptacji", "user-story", "zakres", "plan-przed-kodem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "code-review",
+  "haslo": "code review",
+  "wymowa": "kod riwju",
+  "czescMowy": "rzecz.",
+  "krotko": "Ktoś inny, albo AI, czyta zmiany w kodzie, zanim trafią do projektu.",
+  "dluzej": "Jak korekta tekstu przed drukiem: osoba inna niż autor czyta, co się zmieniło, i szuka błędów, luk w bezpieczeństwie i bałaganu. Zwykle dzieje się to w pull requeście. Code review może zrobić też AI, ale jego uwagi także trzeba ocenić.",
+  "poCo": "Wiesz, że przed wdrożeniem ktoś poza autorem powinien przeczytać zmiany, i możesz zapytać wykonawcę, kto to robi.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Sprawdź ten kod.",
+      "lepiej": "Zrób code review tej zmiany. Szukaj błędów, brakujących testów i miejsc, gdzie dane użytkownika mogłyby wyciec. Wypisz uwagi od najważniejszej, przy każdej podaj plik i linię."
+    },
+    {
+      "slabo": "Czy ten kod jest dobry?",
+      "lepiej": "Oceń ten kod tak, jakbyś miał go utrzymywać przez dwa lata. Co by Ci przeszkadzało? Podaj trzy najważniejsze poprawki i nie przepisuj całości."
+    },
+    {
+      "slabo": "Czy ktoś to sprawdzał?",
+      "lepiej": "Kto u Was robi code review zmian przed wdrożeniem i gdzie to jest widoczne dla nas?"
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Recenzja wielodziałowa: osobni recenzenci od bezpieczeństwa, danych i interfejsu, a poziom ryzyka zmiany decyduje, ilu ich potrzeba."
+    }
+  ],
+  "powiazane": ["pull-request", "recenzja-wielodzialowa", "testy-automatyczne", "bramka-jakosci"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

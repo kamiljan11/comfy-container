@@ -1,0 +1,32 @@
+{
+  "slug": "czatbot",
+  "haslo": "czatbot",
+  "en": "chatbot",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, z którym rozmawiasz pisemnie, jakbyś pisał do człowieka.",
+  "dluzej": "Dawniej czatbot odpowiadał z gotowych schematów. Dzisiejsze, jak Claude czy ChatGPT, używają modelu AI i rozumieją zwykłe zdania. Czatbot firmowy na stronie może mieć zawężoną wiedzę, tylko o tej firmie.",
+  "poCo": "Wiesz, że czatbot ze strony sklepu i czat z AI to różne rzeczy: ten pierwszy zna tylko to, czego go nauczono.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Pomóż mi.",
+      "lepiej": "Jesteś doradcą w sklepie z butami. Zapytam o rozmiar i wygodę. Odpowiadaj krótko i na końcu zapytaj, czy pomóc dalej."
+    },
+    {
+      "slabo": "Chcę buty.",
+      "lepiej": "Szukam butów do biegania po asfalcie, rozmiar 42, do 400 zł. Co masz w tej cenie?",
+      "dlaczego": "Czatbot w sklepie lepiej trafia, gdy od razu podasz, co, do czego i za ile."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "rag", "prompt-systemowy", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

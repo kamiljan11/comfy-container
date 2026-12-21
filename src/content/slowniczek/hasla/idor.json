@@ -1,0 +1,38 @@
+{
+  "slug": "idor",
+  "haslo": "IDOR",
+  "en": "insecure direct object reference",
+  "wymowa": "ajdor",
+  "czescMowy": "skrót",
+  "krotko": "Błąd, w którym zmiana numeru w adresie pokazuje cudze dane, bo system nie sprawdza uprawnień.",
+  "dluzej": "Widzisz fakturę pod adresem /faktura/123. Zmieniasz na 124 i widzisz cudzą. Tak działa IDOR: system ufa numerowi w adresie i nie sprawdza, czy ta faktura jest Twoja. To jeden z częstszych błędów bezpieczeństwa w aplikacjach.",
+  "poCo": "Przy odbiorze aplikacji prosisz o test: czy zalogowany klient może zobaczyć dane innego klienta po zmianie numeru w adresie?",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy moja aplikacja jest bezpieczna?",
+      "lepiej": "Sprawdź każdy endpoint, który przyjmuje identyfikator w adresie, i potwierdź, że serwer weryfikuje, czy ten zasób należy do zalogowanego użytkownika. Opisz miejsca, gdzie tego brakuje.",
+      "dlaczego": "Pytasz o konkretny błąd, a nie ogólne bezpieczeństwo."
+    },
+    {
+      "slabo": "Zrób testy bezpieczeństwa.",
+      "lepiej": "Napisz test, który loguje się jako użytkownik A, próbuje otworzyć zasób użytkownika B i oczekuje odmowy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "uwierzytelnianie-i-autoryzacja",
+    "endpoint",
+    "najmniejsze-uprawnienia",
+    "multi-tenancy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

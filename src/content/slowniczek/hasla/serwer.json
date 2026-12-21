@@ -1,0 +1,35 @@
+{
+  "slug": "serwer",
+  "haslo": "serwer",
+  "en": "server",
+  "czescMowy": "rzecz.",
+  "krotko": "Komputer albo program, który odpowiada na zapytania z innych urządzeń.",
+  "dluzej": "Gdy otwierasz stronę, Twoja przeglądarka pyta serwer o jej treść, a serwer ją odsyła. Serwer to też komputer, na którym to działa, zwykle w centrum danych, włączony cały czas. Może obsługiwać stronę, bazę danych, pocztę albo aplikację.",
+  "poCo": "Wiesz, gdzie działa Twoja strona i czemu to ma znaczenie: koszt, szybkość, kopie zapasowe i kto ma do niej dostęp.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Gdzie stoi moja strona?",
+      "lepiej": "Na jakim serwerze działa nasza strona, kto jest dostawcą, w jakim kraju stoi i kto ma do niego dostęp?"
+    },
+    {
+      "slabo": "Strona nie działa.",
+      "lepiej": "Sprawdź, czy serwer odpowiada, czy działa program i czy nie skończyło się miejsce na dysku. Wypisz kroki diagnozy."
+    },
+    {
+      "slabo": "Strona jest wolna przy dużym ruchu.",
+      "lepiej": "Czy problemem jest serwer, czy baza? Sprawdź obciążenie procesora i pamięci w godzinach największego ruchu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["hosting", "frontend-i-backend", "skalowalnosc", "serverless"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "limit-uzycia",
+  "haslo": "limit użycia",
+  "en": "usage limit",
+  "czescMowy": "rzecz.",
+  "krotko": "Ile możesz skorzystać z AI w danym okresie, zanim trzeba będzie poczekać albo dopłacić.",
+  "dluzej": "Dostawca ogranicza użycie modelu: w ciągu kilku godzin, w tygodniu albo w miesiącu. Długie rozmowy, duże pliki i mocniejsze modele zużywają limit szybciej. Po wyczerpaniu czekasz do odnowienia, przechodzisz na słabszy model albo płacisz więcej.",
+  "poCo": "Planujesz pracę tak, żeby limit nie skończył się w środku ważnego zadania. Mocnego modelu używasz tam, gdzie naprawdę trzeba.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(wklejasz całą książkę do czatu przy każdym pytaniu)",
+      "lepiej": "Przy kolejnych pytaniach nie wklejam całego dokumentu. Użyj tylko fragmentów, które wskażę, i odpowiadaj krótko.",
+      "dlaczego": "Mniej tekstu do przeczytania, wolniej schodzi limit."
+    },
+    {
+      "slabo": "Zrób wszystko naraz.",
+      "lepiej": "Podziel to zadanie na kroki. Najpierw plan w pięciu punktach, na tym etapie bez kodu. Dalej pójdziemy po kolei."
+    },
+    {
+      "slabo": "Mam już limit?",
+      "lepiej": "Jak w tym narzędziu sprawdzić, ile limitu mi zostało i kiedy się odnowi? Jeśli nie wiesz tego na pewno, napisz, gdzie mam to sprawdzić sam."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["limit-wiadomosci", "token", "dobor-modelu", "wersja-darmowa-i-platna"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

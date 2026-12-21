@@ -1,0 +1,31 @@
+{
+  "slug": "diff",
+  "haslo": "diff",
+  "czescMowy": "rzecz.",
+  "krotko": "Lista zmian: co dokładnie zostało dodane, usunięte albo zmienione w pliku.",
+  "dluzej": "Zamiast pokazywać cały plik, diff pokazuje tylko różnice. Linie dodane zwykle są zielone, usunięte czerwone. Dzięki temu widzisz od razu, co AI ruszyło, i nie musisz czytać całego kodu.",
+  "poCo": "Przed zatwierdzeniem pracy AI lub programisty prosisz o diff. Widzisz, czy zmiana dotyczy tego, o co prosiłeś, i czy nie ruszono rzeczy spoza zakresu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmień kolor przycisku.",
+      "lepiej": "Zmień kolor przycisku „Zamów” na zielony. Potem pokaż diff i potwierdź, że nie zmieniałeś niczego poza tym.",
+      "dlaczego": "Diff ujawni, czy AI nie ruszyło innych plików."
+    },
+    {
+      "slabo": "Czy ta poprawka jest bezpieczna?",
+      "lepiej": "Pokaż diff tej poprawki i opisz każdą zmienioną linię jednym zdaniem dla osoby, która nie programuje."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["commit", "pull-request", "code-review"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

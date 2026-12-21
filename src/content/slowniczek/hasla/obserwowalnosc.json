@@ -1,0 +1,35 @@
+{
+  "slug": "obserwowalnosc",
+  "haslo": "obserwowalność",
+  "en": "observability",
+  "czescMowy": "rzecz.",
+  "krotko": "Umiejętność zajrzenia do systemu i zobaczenia, co się w nim dzieje i dlaczego.",
+  "dluzej": "Obserwowalność to logi, wskaźniki i ślady zapytań. Razem pozwalają ustalić, dlaczego coś nie działa, bez zgadywania. Monitoring mówi, że system padł. Obserwowalność pomaga ustalić, gdzie i z jakiego powodu.",
+  "poCo": "Gdy użytkownicy zgłaszają błąd, którego nie da się powtórzyć, bez obserwowalności szukasz po omacku.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Klient mówi, że coś się zawiesza.",
+      "lepiej": "Jak sprawdzimy, co się stało przy zamówieniu numer 1234? Pokaż logi i ślad zapytania od przeglądarki do bazy."
+    },
+    {
+      "slabo": "Dodaj logi.",
+      "lepiej": "Dodaj logi z numerem zapytania i czasem trwania każdego kroku. Nie zapisuj haseł ani danych osobowych."
+    },
+    {
+      "slabo": "Jak będziemy wiedzieć o awarii?",
+      "lepiej": "Ustaw alerty dla błędów i czasu odpowiedzi. Do kogo trafiają i co ma zrobić osoba, która je dostanie?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monitoring", "logi", "health-check", "post-mortem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

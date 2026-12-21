@@ -1,0 +1,31 @@
+{
+  "slug": "hook",
+  "haslo": "hook",
+  "wymowa": "huk",
+  "czescMowy": "rzecz.",
+  "krotko": "Reguła, która uruchamia się sama w konkretnym momencie pracy, bez pamiętania o niej.",
+  "dluzej": "Hook to mały skrypt podpięty pod zdarzenie, na przykład „zanim zapiszesz plik” albo „po zakończeniu zadania”. W niektórych narzędziach do pracy z AI może sprawdzić kod, zablokować niebezpieczne polecenie albo dopisać notatkę. Działa zawsze, bo nie zależy od tego, czy ktoś o nim pamięta.",
+  "poCo": "Wiesz, że „proszę zawsze robić X” w czacie to prośba, a hook to wymuszenie. Do rzeczy, które nie mogą zawieść, wybierasz hook.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Pamiętaj, żeby zawsze uruchamiać testy.",
+      "lepiej": "Ustaw hook, który po każdej zmianie kodu sam uruchamia testy i blokuje zakończenie zadania, jeśli któryś test nie przechodzi. Powiedz mi, gdzie jest zapisana ta reguła."
+    },
+    {
+      "slabo": "Uważaj na usuwanie plików.",
+      "lepiej": "Dodaj hook, który przed każdym poleceniem usuwającym pliki zatrzymuje pracę i pyta mnie o zgodę, a polecenia w folderze „tmp” przepuszcza."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["bramka-jakosci", "ci-cd", "testy-automatyczne", "plik-instrukcji-agenta"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

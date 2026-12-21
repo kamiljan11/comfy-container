@@ -1,0 +1,35 @@
+{
+  "slug": "zasieg-zmiennej",
+  "haslo": "zasięg zmiennej",
+  "en": "variable scope",
+  "czescMowy": "rzecz.",
+  "krotko": "Informacja, w którym miejscu programu dana zmienna jest widoczna.",
+  "dluzej": "Zmienna lokalna istnieje tylko wewnątrz funkcji, w której ją stworzono. Globalna jest widoczna wszędzie. Lokalne są bezpieczniejsze, bo nic poza funkcją ich nie zmieni. Globalne bywają źródłem trudnych błędów, gdy dwa fragmenty programu zmieniają to samo.",
+  "poCo": "Gdy AI mówi o nieznanej zmiennej albo o jej nadpisaniu, wiesz, że może chodzić o zasięg.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Pojawia się błąd, że zmienna nie istnieje.",
+      "lepiej": "Błąd: zmienna nie jest zdefiniowana. Sprawdź, czy używam jej poza funkcją, w której powstała, i popraw zasięg."
+    },
+    {
+      "slabo": "Wartość zmienia się sama.",
+      "lepiej": "Znajdź miejsca, w których zmienna globalna jest zmieniana. Zaproponuj zmianę na lokalną z przekazywaniem wartości."
+    },
+    {
+      "slabo": "Uporządkuj kod.",
+      "lepiej": "Ogranicz zasięg zmiennych do najmniejszego możliwego i usuń zmienne globalne, które nie muszą nimi być."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zmienna", "funkcja", "klasa", "refaktoryzacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

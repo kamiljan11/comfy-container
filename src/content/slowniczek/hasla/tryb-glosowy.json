@@ -1,0 +1,37 @@
+{
+  "slug": "tryb-glosowy",
+  "haslo": "tryb głosowy",
+  "en": "voice mode",
+  "czescMowy": "rzecz.",
+  "krotko": "Rozmowa z AI na głos, jak przez telefon, bez pisania.",
+  "dluzej": "Mówisz do telefonu, a czat odpowiada głosem. Przydaje się w samochodzie, w kuchni i do ćwiczenia języka. Odpowiedzi bywają krótsze niż w pisaniu, a przy trudnych rzeczach łatwiej coś przeoczyć, bo nie widzisz tekstu.",
+  "poCo": "Wiesz, kiedy mówić do czatu, a kiedy lepiej pisać i mieć odpowiedź na ekranie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Pogadajmy po angielsku.",
+      "lepiej": "Chcę poćwiczyć rozmowę po angielsku. Zadawaj mi proste pytania, poczekaj na moją odpowiedź i krótko popraw błędy po każdym zdaniu.",
+      "dlaczego": "Tryb głosowy dobrze sprawdza się do ćwiczeń."
+    },
+    {
+      "slabo": "Podaj mi przepis.",
+      "lepiej": "Podaj przepis na naleśniki krok po kroku, po jednym kroku naraz, i czekaj, aż powiem „dalej”.",
+      "dlaczego": "Po jednym kroku łatwiej śledzić na głos."
+    },
+    {
+      "slabo": "Wyjaśnij mi umowę.",
+      "lepiej": "Wyjaśnij mi tę umowę w trzech punktach. Po rozmowie zapisz je też tekstem w czacie, żebym mógł je spokojnie przeczytać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["asystent-glosowy", "transkrypcja", "klon-glosu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

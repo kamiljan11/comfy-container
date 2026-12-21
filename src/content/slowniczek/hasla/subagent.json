@@ -1,0 +1,32 @@
+{
+  "slug": "subagent",
+  "haslo": "subagent",
+  "czescMowy": "rzecz.",
+  "krotko": "Pomocnik uruchamiany przez głównego agenta do jednego zadania, z własną, czystą pamięcią.",
+  "dluzej": "Główny agent może zlecić część pracy innemu agentowi: przeszukać projekt, sprawdzić kod, zebrać dane. Subagent robi swoje i odsyła krótki wynik. Dzięki temu rozmowa głównego agenta nie puchnie od szczegółów.",
+  "poCo": "Przy dużym projekcie podział pracy chroni główną rozmowę przed zapchaniem. Drugi agent bywa dobrym recenzentem.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Sprawdź cały projekt i napraw, co znajdziesz.",
+      "lepiej": "Zleć subagentowi przeszukanie folderu „src” pod kątem miejsc, gdzie hasła są wpisane na stałe. Chcę od niego tylko listę plików i numerów linii.",
+      "dlaczego": "Mały, jasny cel i krótki wynik."
+    },
+    {
+      "slabo": "Zrecenzuj swój własny kod.",
+      "lepiej": "Uruchom osobnego subagenta jako recenzenta tej zmiany. Nie podawaj mu swoich wniosków, niech sam szuka błędów.",
+      "dlaczego": "Świeży recenzent nie jest przywiązany do pomysłu autora."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "kontekst", "code-review", "kompakcja-kontekstu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

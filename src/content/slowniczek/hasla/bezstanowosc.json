@@ -1,0 +1,35 @@
+{
+  "slug": "bezstanowosc",
+  "haslo": "bezstanowość",
+  "en": "statelessness",
+  "czescMowy": "rzecz.",
+  "krotko": "Serwer nie pamięta Twojej poprzedniej wizyty. Każde zapytanie niesie wszystko, czego potrzeba.",
+  "dluzej": "Przy bezstanowym serwerze każde zapytanie jest kompletne i nie zależy od poprzednich. Dzięki temu dowolny z wielu serwerów może je obsłużyć, a gdy jeden padnie, inny przejmie ruch. Stan, jak koszyk, trzyma się w bazie albo po stronie klienta.",
+  "poCo": "Gdy ruch rośnie, bezstanowość pozwala dodać kolejne serwery. Gdy jej brak, skalowanie jest trudniejsze.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona musi obsłużyć dużo ludzi.",
+      "lepiej": "Czy nasza aplikacja jest bezstanowa? Gdzie trzymane są sesje i koszyki, i czy możemy uruchomić dwa serwery naraz?"
+    },
+    {
+      "slabo": "Po restarcie ludzie tracą koszyk.",
+      "lepiej": "Przenieś koszyk z pamięci serwera do bazy lub sesji współdzielonej, żeby restart nie kasował danych."
+    },
+    {
+      "slabo": "Dodajmy drugi serwer.",
+      "lepiej": "Wypisz, co w aplikacji trzyma stan lokalnie na serwerze: pliki, sesje, cache. Zaproponuj, jak to przenieść."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["skalowalnosc", "load-balancer", "serverless", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

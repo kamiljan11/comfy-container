@@ -1,0 +1,37 @@
+{
+  "slug": "prywatnosc-w-czacie",
+  "haslo": "prywatność w czacie",
+  "en": "privacy in chat",
+  "czescMowy": "rzecz.",
+  "krotko": "To, co wpisujesz do czatu, trafia na serwery firmy, więc pomyśl, zanim wkleisz.",
+  "dluzej": "Zależnie od czatu i ustawień rozmowy mogą być przechowywane, przeglądane przez ludzi albo użyte do uczenia kolejnych wersji AI. W wielu czatach część z tego da się wyłączyć w ustawieniach. Zasada: nie wpisuj niczego, czego nie powiedziałbyś na głos w tramwaju.",
+  "poCo": "Nie wklejasz haseł, numerów kart, PESEL-u ani danych klientów. Gdy musisz pokazać dokument, zamieniasz nazwiska na przykład na „Pan X”.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "(wklejasz umowę z danymi klienta)",
+      "lepiej": "Zamienię w tej umowie imiona, PESEL-e i adresy na oznaczenia, na przykład „Klient A”. Dopiero wtedy wkleję tekst. Powiedz, co jeszcze warto zanonimizować.",
+      "dlaczego": "Najpierw ukrywasz dane, potem pytasz."
+    },
+    {
+      "slabo": "Czy ktoś to czyta?",
+      "lepiej": "Jak wyłączyć używanie moich rozmów do uczenia modeli w tym czacie? Powiedz, gdzie to ustawić.",
+      "dlaczego": "Potem sprawdź to w ustawieniach."
+    },
+    {
+      "slabo": "Pomóż mi z wynikami badań.",
+      "lepiej": "Mam wyniki badań krwi. Wpiszę tylko nazwę badania i wynik, bez imienia, nazwiska i daty urodzenia. Wyjaśnij prostymi słowami, co znaczą, i powiedz, z czym iść do lekarza."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["pamiec-czatu", "plik-w-czacie", "historia-czatu", "zdjecie-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

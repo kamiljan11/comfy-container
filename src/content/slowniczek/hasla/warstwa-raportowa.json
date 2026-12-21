@@ -1,0 +1,32 @@
+{
+  "slug": "warstwa-raportowa",
+  "haslo": "warstwa raportowa",
+  "en": "reporting layer",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobne miejsce na dane do raportów, żeby ciężkie zestawienia nie spowalniały systemu.",
+  "dluzej": "Raport z całego roku potrafi mocno obciążyć bazę, z której korzystają też użytkownicy. Dlatego dane kopiuje się do osobnej, ułożonej pod raporty części. Użytkownicy pracują szybko, a raporty liczą się obok.",
+  "poCo": "Gdy raporty spowalniają aplikację, wiesz, że rozwiązaniem może być osobna warstwa, a nie kupowanie mocniejszego serwera.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Raporty muszą się szybko liczyć.",
+      "lepiej": "Zaproponuj osobną warstwę raportową: skąd kopiujemy dane, jak często i jak opóźnione dane są akceptowalne dla raportów.",
+      "dlaczego": "Opóźnienie danych trzeba zaakceptować z góry."
+    },
+    {
+      "slabo": "Aplikacja zwalnia przy raportach.",
+      "lepiej": "Sprawdź, czy ciężkie zapytania raportowe działają na tej samej bazie co aplikacja, i zaproponuj odseparowanie ich."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["replika-do-odczytu", "replikacja-danych", "baza-relacyjna", "waskie-gardlo"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

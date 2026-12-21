@@ -1,0 +1,31 @@
+{
+  "slug": "generowanie-wideo",
+  "haslo": "generowanie wideo",
+  "en": "video generation",
+  "czescMowy": "rzecz.",
+  "krotko": "AI robi krótki film z opisu tekstowego albo ze zdjęcia.",
+  "dluzej": "Opisujesz scenę, na przykład „kot biegnie po plaży o zachodzie słońca”, albo wrzucasz zdjęcie, które ma się poruszyć. AI zwraca kilkusekundowy klip. Zdarzają się dziwactwa: dłonie, napisy i ruchy bywają nienaturalne. Narzędzia różnią się ceną, długością filmu i jakością.",
+  "poCo": "Wiesz, jak opisać scenę, żeby wyszło coś użytecznego. Wiesz też, że taki film trzeba oznaczyć jako zrobiony przez AI i sprawdzić pod kątem praw.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób film o kawie.",
+      "lepiej": "Klip 6 sekund: ujęcie z góry na filiżankę kawy na drewnianym stole, para unosi się powoli, światło poranne z lewej, kamera wolno się zbliża. Bez napisów i ludzi w kadrze, format pionowy 9:16."
+    },
+    {
+      "slabo": "Ożyw to zdjęcie.",
+      "lepiej": "Ożyw to zdjęcie krajobrazu: delikatnie poruszają się chmury i trawa, kamera stoi w miejscu. Około 5 sekund."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["generowanie-obrazu", "deepfake", "oznaczenie-tresci-ai", "prawa-autorskie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

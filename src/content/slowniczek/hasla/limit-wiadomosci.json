@@ -1,0 +1,32 @@
+{
+  "slug": "limit-wiadomosci",
+  "haslo": "limit wiadomości",
+  "en": "message limit",
+  "czescMowy": "rzecz.",
+  "krotko": "Ograniczenie, ile wiadomości możesz wysłać do czatu w danym czasie.",
+  "dluzej": "Czaty mają limity, zwłaszcza w wersji darmowej. Po ich wyczerpaniu musisz poczekać albo wykupić więcej. W niektórych czatach długa rozmowa z plikami zużywa limit szybciej niż krótkie pytania.",
+  "poCo": "Planujesz pracę z czatem i nie marnujesz limitu na drobiazgi. Ważne rzeczy robisz, zanim limit się skończy.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz to jeszcze raz, jeszcze raz.",
+      "lepiej": "Zbierz wszystkie moje poprawki w jedną listę i przepisz tekst raz, uwzględniając je wszystkie.",
+      "dlaczego": "Jedna wiadomość zamiast dziesięciu."
+    },
+    {
+      "slabo": "Skończył mi się limit.",
+      "lepiej": "Przygotuj streszczenie tej rozmowy w 10 punktach, żebym mógł wkleić je do nowej rozmowy i kontynuować."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["limit-uzycia", "token", "wersja-darmowa-i-platna", "kontekst"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

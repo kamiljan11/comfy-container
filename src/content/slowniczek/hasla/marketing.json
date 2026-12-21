@@ -1,0 +1,30 @@
+{
+  "slug": "marketing",
+  "haslo": "marketing",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba lub zespół, który dba, żeby ludzie dowiedzieli się o produkcie i chcieli go użyć.",
+  "dluzej": "W projekcie IT marketing nie pisze kodu, ale wie, do kogo produkt trafia, jak go nazwać i jak o nim mówić. Dobrze włączyć go na początku, bo od tego zależą teksty, ekrany i to, co system mierzy, na przykład skąd przyszedł klient.",
+  "poCo": "Gdy cel marketingu znasz od początku, unikasz przeróbek, na przykład dokładania mierzenia wejść już po starcie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zróbcie stronę, a my dołożymy teksty.",
+      "lepiej": "Zanim zaczniecie, spotkajmy się z naszym marketingiem: kto jest klientem, jakie ma pytania i co mamy mierzyć na stronie."
+    },
+    {
+      "slabo": "Ma się dobrze sprzedawać.",
+      "lepiej": "Jaka jedna rzecz ma się wydarzyć po wejściu na stronę (zapis, telefon, zakup) i jak to zmierzymy?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["persona", "ui-ux-designer", "project-manager", "analityk-biznesowy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

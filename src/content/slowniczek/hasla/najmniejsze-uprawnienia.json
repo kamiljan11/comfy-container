@@ -1,0 +1,32 @@
+{
+  "slug": "najmniejsze-uprawnienia",
+  "haslo": "zasada najmniejszych uprawnień",
+  "en": "least privilege",
+  "czescMowy": "rzecz.",
+  "krotko": "Każdy człowiek i program dostaje tylko tyle dostępu, ile potrzebuje do swojej pracy.",
+  "dluzej": "Stażysta nie dostaje klucza do kasy, a program do wysyłania maili nie musi mieć wglądu do bazy klientów. Jeśli coś zostanie przejęte, szkody są ograniczone. Do tego dochodzi izolacja sieciowa: serwery rozmawiają tylko z tymi, z którymi muszą.",
+  "poCo": "Prosząc o dostęp do systemu, pytasz o konkretny zakres, a nie „daj mi admina”. Przy AI ograniczasz, do czego agent ma dostęp.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Daj agentowi dostęp do wszystkiego.",
+      "lepiej": "Nadaj agentowi dostęp tylko do folderu projektu i do odczytu bazy testowej. Zabroń zapisu na produkcji i wypisz, jakie uprawnienia dałeś.",
+      "dlaczego": "Lista uprawnień jest widoczna i do sprawdzenia."
+    },
+    {
+      "slabo": "Czy firma ma za dużo kont admina?",
+      "lepiej": "Przejrzyj listę kont z dostępem administratora i zaproponuj, komu można go odebrać lub ograniczyć do jednego systemu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["uwierzytelnianie-i-autoryzacja", "sekrety", "agent-ai", "waf"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

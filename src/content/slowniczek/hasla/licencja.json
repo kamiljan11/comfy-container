@@ -1,0 +1,31 @@
+{
+  "slug": "licencja",
+  "haslo": "licencja",
+  "en": "license",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis, co wolno Ci robić z cudzym programem, kodem, zdjęciem czy tekstem.",
+  "dluzej": "Kod, biblioteka czy grafika mają autora, a licencja mówi, na jakich warunkach możesz z nich korzystać: czy komercyjnie, czy z podaniem autora, czy możesz zmieniać i sprzedawać dalej. W projekcie od software house'u umowa mówi też, czy kod jest Twój, czy masz tylko prawo go używać.",
+  "poCo": "Przed użyciem cudzego zdjęcia lub biblioteki w firmie sprawdzasz licencję, bo złamanie jej może skończyć się roszczeniem.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Mogę użyć tego zdjęcia ze strony?",
+      "lepiej": "Jak sprawdzić, na jakiej licencji jest to zdjęcie? Chcę wiedzieć, czy mogę go użyć na stronie firmy i czy muszę podać autora."
+    },
+    {
+      "slabo": "Czyj będzie kod?",
+      "lepiej": "Proszę o zapis w umowie: czy po zapłacie kod jest nasz, czy mamy licencję, i na jakich warunkach. Jakie licencje mają biblioteki w projekcie?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prawa-autorskie", "prawnik-it", "biblioteka", "saas"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "ewaluacje",
+  "haslo": "ewaluacje",
+  "en": "evals",
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw pytań z oczekiwanymi odpowiedziami, którym sprawdza się, czy AI działa dobrze.",
+  "dluzej": "Ewaluacje, po angielsku evals, to jak sprawdzian dla modelu. Masz kilkadziesiąt typowych pytań i wiesz, jaka odpowiedź jest dobra. Po każdej zmianie promptu albo modelu puszczasz sprawdzian i widzisz, czy jest lepiej, czy gorzej.",
+  "poCo": "Bez ewaluacji ocenisz poprawkę na wyczucie. Z nimi masz liczby, zanim klient zauważy pogorszenie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy ten prompt jest lepszy?",
+      "lepiej": "Zbuduj zestaw 30 pytań testowych z oczekiwanymi odpowiedziami i uruchom go na starym i nowym prompcie. Pokaż, ile odpowiedzi poprawnych w każdym."
+    },
+    {
+      "slabo": "Zmieniamy model na tańszy.",
+      "lepiej": "Przed zmianą modelu uruchom ewaluacje na obu. Wynik zapisz w tabeli: poprawność, długość, czas i koszt."
+    },
+    {
+      "slabo": "Czatbot czasem myli się w cenach.",
+      "lepiej": "Dodaj do ewaluacji 10 pytań o ceny, w tym takie, na które odpowiedzi nie ma w bazie. Poprawnie jest wtedy powiedzieć, że nie wiadomo."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sprawdzanie-odpowiedzi", "halucynacja", "dobor-modelu", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

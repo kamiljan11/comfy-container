@@ -1,0 +1,36 @@
+{
+  "slug": "discovery",
+  "haslo": "Discovery",
+  "wymowa": "dyskawery",
+  "czescMowy": "rzecz.",
+  "krotko": "Faza przed budową: ustalasz, co dokładnie ma powstać, zanim ktoś zacznie pisać kod.",
+  "dluzej": "Zespół rozmawia z Tobą i z przyszłymi użytkownikami, spisuje potrzeby, rysuje ekrany i sprawdza, co jest trudne. Wynikiem jest dokument i zakres, na podstawie których można rzetelnie wycenić projekt. Daje to mniej zaskoczeń w trakcie budowy.",
+  "poCo": "Wiesz, że płatne rozeznanie przed wyceną jest normalne, a Ty dostajesz coś konkretnego: opis, zakres i listę pytań.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Ile kosztuje aplikacja?",
+      "lepiej": "Zanim dostanę wycenę, proszę o fazę Discovery. Co dokładnie będzie jej wynikiem: dokument, ekrany, lista funkcji, wycena?",
+      "dlaczego": "Prosisz o konkretny rezultat, a nie o samo „rozmowy”."
+    },
+    {
+      "slabo": "Mam pomysł na aplikację.",
+      "lepiej": "Mam pomysł na aplikację dla fryzjerów. Zadaj mi pytania, które zadałby zespół w fazie Discovery: o użytkowników, potrzeby, ryzyka i to, co wchodzi do pierwszej wersji."
+    },
+    {
+      "slabo": "Co dalej?",
+      "lepiej": "Na podstawie naszej rozmowy spisz zakres pierwszej wersji w punktach i osobno listę rzeczy, które trzeba jeszcze ustalić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["warsztat-discovery", "specyfikacja", "estymacja", "mvp", "zakres"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

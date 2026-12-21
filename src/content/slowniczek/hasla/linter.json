@@ -1,0 +1,31 @@
+{
+  "slug": "linter",
+  "haslo": "linter",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który sprawdza kod i wytyka błędy oraz bałagan, zanim ktoś uruchomi całość.",
+  "dluzej": "Działa jak sprawdzanie pisowni w edytorze tekstu. Zaznacza nieużywane zmienne, literówki, niespójny zapis i miejsca, które często kończą się błędem. Nie uruchamia programu, tylko czyta kod.",
+  "poCo": "Prosisz AI, żeby po sobie uruchomiło linter, i dostajesz kod z mniejszą liczbą prostych błędów.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Sprawdź, czy kod jest ok.",
+      "lepiej": "Uruchom linter na całym projekcie, napraw wszystkie błędy i ostrzeżenia, a na końcu napisz, czy zostało coś, czego nie umiesz naprawić.",
+      "dlaczego": "Konkretne narzędzie daje sprawdzalny wynik."
+    },
+    {
+      "slabo": "Kod wygląda chaotycznie.",
+      "lepiej": "Dodaj do projektu linter z domyślnymi zasadami i napraw to, co zgłasza. Nie zmieniaj działania programu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["testy-automatyczne", "ci-cd", "bramka-jakosci"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

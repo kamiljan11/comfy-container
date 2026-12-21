@@ -1,0 +1,31 @@
+{
+  "slug": "tryb-obserwacji",
+  "haslo": "tryb obserwacji",
+  "en": "observe mode",
+  "czescMowy": "rzecz.",
+  "krotko": "Reguła najpierw tylko zgłasza naruszenia, a dopiero potem zaczyna blokować.",
+  "dluzej": "Nowa reguła w trybie obserwacji niczego nie zatrzymuje, tylko zapisuje: tu bym zablokowała. Po kilku dniach widać, czy łapie prawdziwe błędy, czy fałszywe alarmy. Jeśli jest dobra, przełączasz ją na blokadę.",
+  "poCo": "Blokada, która od razu zatrzymuje pracę przez fałszywe alarmy, szybko ląduje wyłączona. Obserwacja chroni przed tym.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dodaj regułę, która blokuje takie zmiany.",
+      "lepiej": "Dodaj tę regułę najpierw w trybie obserwacji: ma tylko zapisywać przypadki. Po tygodniu pokaż, ile było trafień i ile fałszywych."
+    },
+    {
+      "slabo": "Reguła ciągle nas blokuje bez powodu.",
+      "lepiej": "Przełącz regułę z blokady z powrotem na obserwację i wypisz przypadki, w których zadziałała błędnie, żebyśmy ją poprawili."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["bramka-jakosci", "ci-cd", "feature-flag", "monitoring"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

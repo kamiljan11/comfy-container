@@ -1,0 +1,35 @@
+{
+  "slug": "poc",
+  "haslo": "PoC",
+  "en": "proof of concept",
+  "czescMowy": "skrót",
+  "krotko": "Mały, szybki test, który ma pokazać, że pomysł technicznie da się zrobić.",
+  "dluzej": "PoC to skrót od proof of concept, czyli dowód wykonalności. To nie jest gotowy produkt. Na małej próbce sprawdzasz jedno ryzykowne pytanie, na przykład czy AI dobrze czyta Twoje faktury. Wynik mówi, czy budować dalej.",
+  "poCo": "Zanim zapłacisz za cały system, możesz zapłacić za mały test najbardziej niepewnej części.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zróbcie nam system do faktur.",
+      "lepiej": "Proponujemy najpierw POC: 50 naszych prawdziwych faktur i jedno pytanie, czy AI poprawnie wyciąga kwotę i termin. Ile to potrwa i co uznamy za sukces?"
+    },
+    {
+      "slabo": "Czy to w ogóle zadziała?",
+      "lepiej": "Zdefiniuj POC dla tego pomysłu: jedno ryzyko do sprawdzenia, dane wejściowe, kryterium sukcesu (np. 90% poprawnych odczytów) i czas."
+    },
+    {
+      "slabo": "POC wyszedł dobrze, więc jest gotowe.",
+      "lepiej": "Wypisz, czego POC nie sprawdzał, a co będzie potrzebne w produkcie: logowanie, kopie zapasowe, błędy, uprawnienia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prototyp", "mvp", "discovery", "estymacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "change-request",
+  "haslo": "change request",
+  "wymowa": "czejndż rikłest",
+  "czescMowy": "rzecz.",
+  "krotko": "Formalna prośba o zmianę zakresu, który jest już ustalony w umowie.",
+  "dluzej": "Po podpisaniu zakresu pojawia się nowy pomysł. Zapisujecie go jako change request, w skrócie CR: co się zmienia, ile to kosztuje i jak wpływa na termin. Wykonawca zaczyna pracę dopiero po Twojej zgodzie.",
+  "poCo": "Chroni obie strony: Ty wiesz, ile zapłacisz, a wykonawca nie robi za darmo rzeczy spoza umowy.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodajcie jeszcze eksport do Excela.",
+      "lepiej": "Traktujemy eksport do Excela jako change request. Proszę o wycenę w godzinach, wpływ na termin i co ewentualnie wypada z obecnego zakresu."
+    },
+    {
+      "slabo": "Dlaczego to dodatkowo płatne?",
+      "lepiej": "Wskażcie w umowie lub specyfikacji punkt, z którego wynika, że ta funkcja jest poza zakresem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zakres", "scope-creep", "fixed-price", "estymacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

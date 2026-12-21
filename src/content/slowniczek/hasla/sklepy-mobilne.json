@@ -1,0 +1,36 @@
+{
+  "slug": "sklepy-mobilne",
+  "haslo": "konta w sklepach mobilnych",
+  "en": "app store accounts",
+  "czescMowy": "rzecz.",
+  "krotko": "Konta w App Store i Google Play, bez których nie opublikujesz aplikacji na telefony.",
+  "dluzej": "Aplikację do pobrania w sklepach Apple i Google wypuszcza się z konta wydawcy. Zwykle są opłaty, a konto firmowe wymaga weryfikacji. Każda wersja przechodzi sprawdzenie sklepu, które trwa i może zakończyć się odmową. To koszt i czas poza samym programowaniem.",
+  "poCo": "Zakładasz konta na swoją firmę, nie na wykonawcę, i planujesz czas na weryfikację i recenzję. Aktualne opłaty sprawdź u Apple i Google.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Opublikujecie to w sklepach?",
+      "lepiej": "Na czyim koncie wydawcy ma być aplikacja? Chcę założyć je na moją firmę. Co jeszcze jest potrzebne, na przykład polityka prywatności, ikony i zrzuty ekranu?",
+      "dlaczego": "Konto na Twoją firmę to Twoja własność aplikacji."
+    },
+    {
+      "slabo": "Wrzućmy to do sklepu.",
+      "lepiej": "Przygotuj listę rzeczy potrzebnych do publikacji aplikacji w App Store i Google Play: konta, opisy, grafiki, polityka prywatności, dane do weryfikacji."
+    },
+    {
+      "slabo": "Czy musimy być w sklepach?",
+      "lepiej": "Porównaj aplikację w sklepach z aplikacją webową, którą można dodać do ekranu telefonu. Dla mojego projektu: kiedy to wystarczy?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["aplikacja-natywna", "expo", "pwa", "release"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

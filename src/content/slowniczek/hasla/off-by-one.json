@@ -1,0 +1,32 @@
+{
+  "slug": "off-by-one",
+  "haslo": "błąd o jeden",
+  "en": "off-by-one error",
+  "czescMowy": "rzecz.",
+  "krotko": "Pomyłka o jedną sztukę, na przykład gdy pętla robi o jeden krok za dużo albo za mało.",
+  "dluzej": "Klasyk: liczysz od zera albo od jedynki. Płot o dziesięciu przęsłach potrzebuje jedenastu słupków. W programie przez to ostatni element listy pomija się albo program sięga po coś, czego nie ma.",
+  "poCo": "Gdy lista, strona czy zakres dat ma o jeden element za mało albo za dużo, wiesz, gdzie szukać.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Brakuje ostatniego wiersza.",
+      "lepiej": "Przejrzyj tę pętlę pod kątem błędu o jeden: czy zaczyna i kończy się na właściwych indeksach? Dopisz test dla pierwszego i ostatniego elementu.",
+      "dlaczego": "Testuj brzegi: pierwszy i ostatni element."
+    },
+    {
+      "slabo": "Ostatnia strona wyników jest pusta.",
+      "lepiej": "Sprawdź logikę paginacji pod kątem błędu o jeden i wskaż, jak liczysz liczbę stron."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["petla", "paginacja", "testy-automatyczne"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

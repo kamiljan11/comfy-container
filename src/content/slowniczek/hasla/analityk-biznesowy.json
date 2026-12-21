@@ -1,0 +1,37 @@
+{
+  "slug": "analityk-biznesowy",
+  "haslo": "analityk biznesowy",
+  "en": "business analyst, BA",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która zamienia potrzeby firmy na jasny opis tego, co program ma robić.",
+  "dluzej": "Analityk rozmawia z ludźmi, którzy będą używać systemu, pyta „po co” i spisuje wymagania tak, żeby programiści nie zgadywali. Często skraca się go BA. Jego praca zapobiega budowaniu czegoś, czego nikt nie potrzebował.",
+  "poCo": "Wiesz, kogo szukać, gdy nie umiesz opisać, co chcesz zamówić. Dobry opis na początku oszczędza poprawek później.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację dla mojej firmy.",
+      "lepiej": "Zadaj mi pytania jak analityk biznesowy: kto będzie jej używał, jakie zadania ma ułatwić, co dziś robimy ręcznie i co ma być w pierwszej wersji.",
+      "dlaczego": "AI prowadzi wywiad, zanim cokolwiek powstanie."
+    },
+    {
+      "slabo": "Spisz, co ustaliliśmy na spotkaniu.",
+      "lepiej": "Z notatek ze spotkania zrób listę wymagań w formie historyjek użytkownika, a pytania bez odpowiedzi wypisz osobno."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W dużych projektach analityk pilnuje też spójności wymagań z całym systemem i integracjami."
+    }
+  ],
+  "powiazane": ["user-story", "specyfikacja", "discovery", "kryteria-akceptacji"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "testy-automatyczne",
+  "haslo": "testy automatyczne",
+  "en": "automated tests",
+  "czescMowy": "rzecz.",
+  "krotko": "Małe programy, które same sprawdzają, czy Twój program nadal robi to, co ma.",
+  "dluzej": "Zamiast klikać po całej aplikacji, uruchamiasz jedną komendę. Testy przechodzą po ważnych miejscach i mówią: działa albo nie działa i gdzie. AI potrafi je napisać razem z kodem.",
+  "poCo": "Prosisz AI o testy do każdej nowej funkcji. Po każdej zmianie wiesz od razu, czy coś się nie rozsypało.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz funkcję liczącą rabat.",
+      "lepiej": "Napisz funkcję liczącą rabat i testy automatyczne do niej: rabat 0, 10 i 100 procent, ujemna cena i brak ceny. Uruchom testy i pokaż wynik.",
+      "dlaczego": "Wymieniasz przypadki brzegowe, które łatwo przeoczyć."
+    },
+    {
+      "slabo": "Czy to działa?",
+      "lepiej": "Uruchom wszystkie testy i napisz, które przeszły, a które nie. Nic nie poprawiaj, dopóki Ci nie powiem."
+    },
+    {
+      "slabo": "Popraw ten błąd.",
+      "lepiej": "Najpierw napisz test, który pokazuje ten błąd. Potem popraw kod, żeby test przeszedł.",
+      "dlaczego": "Test zostaje i pilnuje, żeby błąd nie wrócił."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["regresja", "petla-zrob-sprawdz-popraw", "ci-cd", "tester-qa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

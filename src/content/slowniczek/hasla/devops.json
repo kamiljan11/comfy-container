@@ -1,0 +1,36 @@
+{
+  "slug": "devops",
+  "haslo": "DevOps",
+  "wymowa": "dewops",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba lub praca, która dba, żeby program dało się bezpiecznie wypuścić i żeby działał na serwerze.",
+  "dluzej": "Programiści tworzą kod, a DevOps zajmuje się tym, co dzieje się dalej: serwery, automatyczne wdrożenia, kopie zapasowe, alarmy, koszty infrastruktury. Dobrze ustawione wdrożenie to jedno kliknięcie albo samo po zatwierdzeniu zmiany.",
+  "poCo": "Wiesz, kogo pytać o serwery, kopie zapasowe i wdrożenia. W małym projekcie te zadania często mają sami programiści.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "(do software house) Jak to się wdraża?",
+      "lepiej": "Kto u Was odpowiada za DevOps w tym projekcie? Jak wygląda wdrożenie nowej wersji, kopie zapasowe i wycofanie zmiany, gdy coś się zepsuje?",
+      "dlaczego": "Trzy konkretne tematy zamiast „czy to bezpieczne”."
+    },
+    {
+      "slabo": "Wrzuć to na serwer.",
+      "lepiej": "Przygotuj automatyczne wdrożenie: po zatwierdzeniu zmian uruchamiają się testy, a gdy przejdą, nowa wersja trafia na serwer testowy. Opisz kroki prostym językiem."
+    },
+    {
+      "slabo": "Co to znaczy?",
+      "lepiej": "Wytłumacz mi różnicę między programistą, DevOpsem i testerem na przykładzie sklepu internetowego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["ci-cd", "deploy", "monitoring", "srodowisko"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

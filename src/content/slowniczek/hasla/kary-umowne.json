@@ -1,0 +1,31 @@
+{
+  "slug": "kary-umowne",
+  "haslo": "kary umowne",
+  "en": "contractual penalties",
+  "czescMowy": "rzecz.",
+  "krotko": "Kwota z umowy, którą płaci strona, która nie dotrzymała ustalonego warunku, na przykład terminu.",
+  "dluzej": "Umowa może z góry mówić, ile zapłaci wykonawca za każdy dzień spóźnienia albo za nieusunięty błąd. Dzięki temu nie trzeba wyliczać szkody. W Polsce karę umowną zastrzega się za obowiązki inne niż zapłata pieniędzy, na przykład termin czy jakość. Szczegóły zależą od umowy, więc przy większych projektach sprawdza je prawnik.",
+  "poCo": "Wiesz, o co pytać przed podpisaniem: za co jest kara, ile, od jakiego dnia i czy jest limit.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy możemy dać karę za spóźnienie?",
+      "lepiej": "Wyjaśnij prostym językiem, czym są kary umowne za opóźnienie w projekcie IT. Przygotuj listę pytań dla prawnika: kwota za dzień, limit łączny, wyłączenia, gdy opóźnia się klient. Wiem, że to nie porada prawna."
+    },
+    {
+      "slabo": "Sprawdź umowę.",
+      "lepiej": "Wypisz z tej umowy wszystkie zapisy o karach i terminach w tabeli: za co, ile, od kiedy. Zaznacz to, co jest niejasne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["protokol-odbioru", "sla", "prawnik-it", "fixed-price"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

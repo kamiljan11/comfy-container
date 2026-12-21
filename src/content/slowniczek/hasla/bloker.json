@@ -1,0 +1,31 @@
+{
+  "slug": "bloker",
+  "haslo": "bloker",
+  "en": "blocker",
+  "czescMowy": "rzecz.",
+  "krotko": "Rzecz, która zatrzymuje dalszą pracę, dopóki nie zostanie rozwiązana.",
+  "dluzej": "Może to być brak decyzji, hasła do konta, treści od klienta albo błąd, bez którego naprawy nie da się iść dalej. Bloker zgłasza się od razu, nie na końcu tygodnia, bo każdy dzień czekania opóźnia cały projekt.",
+  "poCo": "Wiesz, że „czekamy na materiały od Was” to bloker po Twojej stronie i że termin przesuwa się razem z nim.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Mamy opóźnienie.",
+      "lepiej": "Wypisz aktualne blokery: co nas zatrzymuje, kto ma to rozwiązać i do kiedy, żeby termin nie przesunął się dalej."
+    },
+    {
+      "slabo": "Czekam na odpowiedź.",
+      "lepiej": "Oznaczam to jako bloker: bez dostępu do konta płatności nie dokończymy sklepu. Napisz krótkiego maila z prośbą o dostęp i terminem do piątku."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["project-manager", "backlog", "handoff", "weekly"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

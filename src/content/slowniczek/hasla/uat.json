@@ -1,0 +1,33 @@
+{
+  "slug": "uat",
+  "haslo": "UAT",
+  "en": "User Acceptance Testing",
+  "wymowa": "ju ej ti",
+  "czescMowy": "skrót",
+  "krotko": "Test, w którym przyszli użytkownicy sprawdzają, czy system robi to, co miał.",
+  "dluzej": "UAT to skrót od User Acceptance Testing. Po stronie klienta ktoś bierze zwykłe scenariusze, na przykład złożenie zamówienia, i próbuje je przejść w wersji testowej. Ich wynik decyduje, czy system można odebrać.",
+  "poCo": "To ostatnia okazja, żeby wychwycić, że coś działa technicznie, ale nie tak, jak potrzebujesz.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to jest gotowe do odbioru?",
+      "lepiej": "Przygotuj listę 10 scenariuszy UAT dla tej aplikacji, każdy z krokami i oczekiwanym wynikiem, tak żebym mógł je sprawdzić sam.",
+      "dlaczego": "Scenariusze opisują zwykłe działania użytkownika."
+    },
+    {
+      "slabo": "Znalazłem błąd w testach.",
+      "lepiej": "Zapisz zgłoszenie: kroki, oczekiwany wynik, faktyczny wynik i zrzut ekranu. Oceń, czy blokuje odbiór."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kryteria-akceptacji", "srodowisko-testowe", "protokol-odbioru"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "model-mentalny",
+  "haslo": "model mentalny",
+  "en": "mental model",
+  "czescMowy": "rzecz.",
+  "krotko": "Uproszczony obraz w głowie tego, jak coś działa, dzięki któremu przewidujesz, co się stanie.",
+  "dluzej": "Nie musisz znać silnika, żeby wiedzieć, że gaz przyspiesza. Podobnie przy systemie: wystarczy prosty obraz, że przeglądarka pyta serwer, a ten pyta bazę. Zły model mentalny prowadzi do złych decyzji, na przykład że „wystarczy kliknąć Zapisz”.",
+  "poCo": "Prosisz AI o analogię, żeby zbudować własny obraz. Dzięki temu sam wyłapiesz, gdy coś w propozycji do siebie nie pasuje.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz mi, czym jest baza danych.",
+      "lepiej": "Wytłumacz, jak działa baza danych, używając analogii do biblioteki. Potem powiedz, w którym miejscu ta analogia przestaje działać.",
+      "dlaczego": "Granice analogii też są wiedzą."
+    },
+    {
+      "slabo": "Nie rozumiem, jak to się łączy.",
+      "lepiej": "Opisz krok po kroku drogę jednego kliknięcia: od przeglądarki, przez serwer, do bazy i z powrotem. Jedno zdanie na krok."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["architektura-systemu", "frontend-i-backend", "baza-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

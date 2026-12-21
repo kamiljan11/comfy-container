@@ -1,0 +1,42 @@
+{
+  "slug": "s3",
+  "haslo": "S3",
+  "en": "Amazon S3",
+  "wymowa": "es trzy",
+  "czescMowy": "skrót",
+  "krotko": "Magazyn plików w internecie: zdjęcia, PDF-y i filmy trzymane poza Twoim serwerem.",
+  "dluzej": "S3 to usługa Amazona do przechowywania plików, a R2 to podobna usługa Cloudflare. Obie rozumieją ten sam sposób zapisu i odczytu plików, więc programy często działają z jedną i z drugą. Pliki mają adresy, można je udostępniać publicznie albo prywatnie.",
+  "poCo": "Gdy wykonawca mówi, że zdjęcia idą do S3 albo R2, wiesz, że to magazyn plików, a to, czy pliki są prywatne i ile to kosztuje, zależy od ustawień i ruchu.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Gdzie trzymać zdjęcia użytkowników?",
+      "lepiej": "Zaproponuj, gdzie przechowywać zdjęcia wgrywane przez użytkowników: w bazie czy w magazynie typu S3 lub R2. Opisz koszty i ryzyka prostym językiem."
+    },
+    {
+      "slabo": "(do software house) Gdzie są pliki?",
+      "lepiej": "Które pliki trzymacie w S3 lub R2, które są publiczne, a które prywatne, i jak robicie ich kopie zapasowe?",
+      "dlaczego": "Pytasz o dostęp i kopie, bo to tu najczęściej bywają pomyłki."
+    },
+    {
+      "slabo": "Pliki są dostępne dla wszystkich.",
+      "lepiej": "Sprawdź ustawienia magazynu plików i powiedz, które pliki są dostępne publicznie. Zaproponuj, jak je zabezpieczyć."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Do prywatnych plików używa się adresów podpisanych, ważnych tylko przez krótki czas. Zwykle łączy się magazyn z CDN, żeby pliki ładowały się szybciej."
+    }
+  ],
+  "powiazane": ["storage-obiektowy", "cdn", "backup", "najmniejsze-uprawnienia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

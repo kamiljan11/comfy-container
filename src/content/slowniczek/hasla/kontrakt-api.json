@@ -1,0 +1,37 @@
+{
+  "slug": "kontrakt-api",
+  "haslo": "kontrakt API",
+  "en": "API contract",
+  "czescMowy": "rzecz.",
+  "krotko": "Spisana umowa, jak dwa programy ze sobą rozmawiają: co wysyłają i czego mogą się spodziewać.",
+  "dluzej": "Opisuje adresy, dane wejściowe i wyjściowe, błędy i ich kody. Gdy obie strony trzymają się kontraktu, mogą pracować równolegle i niczego sobie nie psują. Zmiana kontraktu bez uprzedzenia psuje cudze programy.",
+  "poCo": "Przed integracją z zewnętrznym systemem prosisz o kontrakt. Ułatwia też zlecenie pracy dwóm zespołom jednocześnie.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Połącz nas z systemem magazynu.",
+      "lepiej": "Przed napisaniem integracji opisz kontrakt API: jakie endpointy, jakie pola, jakie kody błędów. Zapisz go w pliku, żebym mógł go zatwierdzić.",
+      "dlaczego": "Kontrakt najpierw, kod potem."
+    },
+    {
+      "slabo": "Aktualizacja zepsuła aplikację mobilną.",
+      "lepiej": "Sprawdź, czy ostatnia zmiana API złamała kontrakt, i wskaż pola usunięte lub zmienione bez wersjonowania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Kontrakt można zapisać maszynowo i testować automatycznie, żeby żadna zmiana nie przeszła bez wykrycia."
+    }
+  ],
+  "powiazane": ["api", "endpoint", "wersjonowanie", "rest"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

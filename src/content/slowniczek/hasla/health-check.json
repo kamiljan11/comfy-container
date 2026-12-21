@@ -1,0 +1,31 @@
+{
+  "slug": "health-check",
+  "haslo": "health check",
+  "wymowa": "helf czek",
+  "czescMowy": "rzecz.",
+  "krotko": "Mała, stała kontrola, czy program żyje i działa.",
+  "dluzej": "Specjalny adres w aplikacji odpowiada „ok”, gdy wszystko gra, a błędem, gdy nie. Monitoring albo system wdrożeniowy pyta go regularnie, na przykład co minutę. Przy awarii wysyła alarm albo sam restartuje usługę.",
+  "poCo": "Dowiadujesz się o awarii od systemu, a nie od klienta. Możesz też zapytać, co ta kontrola dokładnie sprawdza: sam proces czy też bazę.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Daj znać, jak coś padnie.",
+      "lepiej": "Dodaj adres /health, który sprawdza połączenie z bazą i z usługą płatności i zwraca 200 lub 503. Podepnij pod niego alarm mailowy, gdy test nie przejdzie trzy razy z rzędu."
+    },
+    {
+      "slabo": "Czy strona działa?",
+      "lepiej": "Zaproponuj, co powinna sprawdzać kontrola „czy działa” dla sklepu: nie tylko czy strona się otwiera, ale też czy da się dodać produkt do koszyka."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monitoring", "obserwowalnosc", "sla", "load-balancer"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "scope-creep",
+  "haslo": "scope creep",
+  "wymowa": "skołp krip",
+  "czescMowy": "rzecz.",
+  "krotko": "Zakres projektu, który po cichu rośnie z każdą małą prośbą „a dorzućmy jeszcze”.",
+  "dluzej": "Na początku jest lista funkcji i cena. Potem pada: „a może jeszcze to?”, i tak kilka razy. Każdy drobiazg wydaje się mały, ale razem opóźniają projekt i podnoszą koszt. Pomaga spisana lista zakresu i osobna decyzja przy każdej zmianie.",
+  "poCo": "Nowa prośba nie jest za darmo. Pytasz: ile to kosztuje i co odkładamy, żeby zmieścić się w terminie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodajmy jeszcze tylko jedną funkcję.",
+      "lepiej": "Mamy zatwierdzony zakres z listy poniżej. Oceń, czy ta nowa prośba mieści się w zakresie, ile godzin zajmie i co się przesunie, jeśli ją dodamy.",
+      "dlaczego": "Prośba trafia na wagę, nie jest dopisana po cichu."
+    },
+    {
+      "slabo": "Projekt się wydłuża.",
+      "lepiej": "Porównaj pierwotną specyfikację z listą aktualnych prac i pokaż, co zostało dodane po podpisaniu zakresu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zakres", "change-request", "mvp", "backlog"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

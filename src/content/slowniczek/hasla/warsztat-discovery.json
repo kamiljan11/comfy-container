@@ -1,0 +1,33 @@
+{
+  "slug": "warsztat-discovery",
+  "haslo": "warsztat discovery",
+  "en": "discovery workshop",
+  "czescMowy": "rzecz.",
+  "krotko": "Spotkanie na początku projektu, na którym ustalacie, co dokładnie budować.",
+  "dluzej": "Zespół software house'u i Ty omawiacie cele, użytkowników, najważniejsze funkcje i ryzyka. Efektem jest wspólne rozumienie projektu i często wstępny zakres. Zwykle odbywa się przed wyceną.",
+  "poCo": "Dzięki niemu nie płacisz za zgadywanie. Im lepiej się przygotujesz, tym dokładniejsza wycena.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację do zamówień.",
+      "lepiej": "Przed warsztatem spiszę: kto będzie używał aplikacji, 5 najważniejszych rzeczy, które ma robić, i co jest poza zakresem. Czy to wystarczy jako przygotowanie?",
+      "dlaczego": "Przygotowana lista skraca warsztat."
+    },
+    {
+      "slabo": "Jak wygląda pierwszy etap?",
+      "lepiej": "Co dostanę po warsztacie discovery: dokument, makiety, wycenę? Ile to trwa i ile kosztuje?",
+      "dlaczego": "Pytania do software house'u."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["discovery", "zakres", "estymacja", "specyfikacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

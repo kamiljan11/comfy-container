@@ -1,0 +1,32 @@
+{
+  "slug": "estymacja",
+  "haslo": "estymacja",
+  "en": "estimation",
+  "czescMowy": "rzecz.",
+  "krotko": "Szacunek, ile pracy zajmie zadanie. Zwykle w godzinach albo dniach, z widełkami.",
+  "dluzej": "To nie jest obietnica, tylko oparta na doświadczeniu ocena. Dobra estymacja podaje minimum i maksimum, bo część rzeczy wyjdzie dopiero w trakcie. Im mniej wiadomo o zadaniu, tym szersze widełki.",
+  "poCo": "Rozumiesz, dlaczego ta sama wycena bywa raz niższa, raz wyższa, i co zrobić, żeby była dokładniejsza.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to potrwa?",
+      "lepiej": "Podaj estymację w godzinach jako widełki min-max dla każdej funkcji osobno i wypisz założenia, od których zależy wynik.",
+      "dlaczego": "Założenia pokazują, skąd wzięły się liczby."
+    },
+    {
+      "slabo": "Czemu wycena się zmieniła?",
+      "lepiej": "Pokaż, które założenia z pierwszej estymacji się nie sprawdziły i co dodało godzin."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["widelki", "time-and-material", "fixed-price", "zakres"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

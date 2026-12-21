@@ -1,0 +1,37 @@
+{
+  "slug": "repozytorium",
+  "haslo": "repozytorium",
+  "en": "repository",
+  "czescMowy": "rzecz.",
+  "krotko": "Folder projektu z całą historią zmian, w którym trzyma się kod.",
+  "dluzej": "Repozytorium, w skrócie repo, to miejsce na pliki programu razem z zapisem, kto, kiedy i co zmienił. Można wrócić do wersji sprzed tygodnia albo sprawdzić, skąd wziął się błąd. Najczęściej mieszka na GitHubie lub GitLabie.",
+  "poCo": "Wiesz, o co poprosić wykonawcę na koniec: o dostęp do repo, bo tam jest Twój kod i jego historia.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zapisz mój projekt.",
+      "lepiej": "Załóż repozytorium dla tego projektu, dodaj plik README z opisem, jak go uruchomić, i zapisz pierwszą wersję z opisem „pierwsza wersja strony”."
+    },
+    {
+      "slabo": "Gdzie jest nasz kod?",
+      "lepiej": "Prosimy o dostęp do repozytorium z naszym kodem. Ma być na koncie założonym na naszą firmę, a nie na prywatnym koncie wykonawcy.",
+      "dlaczego": "Kto jest właścicielem konta, ten kontroluje kod."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Układ repo: jedno na całość czy osobne na frontend i backend, kto może zapisywać i które gałęzie są chronione."
+    }
+  ],
+  "powiazane": ["commit", "galaz", "pull-request", "readme"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

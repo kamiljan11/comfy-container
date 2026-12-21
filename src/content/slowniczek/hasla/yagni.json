@@ -1,0 +1,38 @@
+{
+  "slug": "yagni",
+  "haslo": "YAGNI",
+  "en": "You Aren't Gonna Need It",
+  "wymowa": "jagni",
+  "czescMowy": "skrót",
+  "krotko": "Nie pisz kodu na zapas: dodawaj tylko to, czego potrzebujesz teraz.",
+  "dluzej": "Skrót od angielskiego „You Aren't Gonna Need It”, czyli „nie będzie Ci to potrzebne”. AI chętnie dokłada funkcje, ustawienia i warstwy na wypadek, gdyby kiedyś się przydały. Każdą taką rzecz trzeba potem utrzymywać, testować i rozumieć.",
+  "poCo": "Pilnujesz, żeby AI robiło to, o co prosiłeś. Mniej kodu to mniej miejsc, w których coś się psuje, i tańsze zmiany.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób system zamówień.",
+      "lepiej": "Zrób najprostszy system zamówień, który obsłuży tylko to, co wypisałem. Nie dodawaj niczego na zapas, a pomysły na przyszłość wypisz osobno na końcu.",
+      "dlaczego": "Pomysły nie znikają, ale nie trafiają do kodu."
+    },
+    {
+      "slabo": "Dodaj panel admina.",
+      "lepiej": "Zanim dodasz panel admina, powiedz, kto go dziś potrzebuje i do czego. Jak nikt, pomiń go."
+    },
+    {
+      "slabo": "(na spotkaniu) Zróbmy to elastycznie.",
+      "lepiej": "Elastycznie na co konkretnie? Co z tego potrzebujemy w pierwszej wersji, a co dopiero, gdy się pojawi realna potrzeba?",
+      "dlaczego": "Elastyczność na zapas kosztuje."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dlug-technologiczny", "mvp", "scope-creep", "refaktoryzacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

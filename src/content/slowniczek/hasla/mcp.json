@@ -1,0 +1,35 @@
+{
+  "slug": "mcp",
+  "haslo": "MCP",
+  "en": "Model Context Protocol",
+  "czescMowy": "skrót",
+  "krotko": "Standard, dzięki któremu AI może korzystać z zewnętrznych narzędzi i danych.",
+  "dluzej": "MCP, czyli Model Context Protocol, to wspólny sposób podłączania narzędzi do AI. Serwer MCP udostępnia na przykład skrzynkę mailową, kalendarz albo bazę danych. Dzięki temu czat nie tylko odpowiada tekstem, ale potrafi też coś sprawdzić lub zrobić.",
+  "poCo": "Gdy ktoś mówi, że AI można podłączyć do Twoich narzędzi, zwykle chodzi o MCP. Pytasz wtedy, jakie uprawnienia dostaje.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podłącz AI do naszego CRM.",
+      "lepiej": "Czy da się podłączyć AI do CRM przez serwer MCP? Jeśli tak, to jakie akcje będzie mógł wykonać i czy tylko odczyt, czy też zapis?"
+    },
+    {
+      "slabo": "Niech AI wszystko robi samo.",
+      "lepiej": "Podłącz kalendarz przez MCP tylko do odczytu. Pokaż mi listę spotkań jutro, nic nie dodawaj ani nie usuwaj."
+    },
+    {
+      "slabo": "Jakie narzędzia ma agent?",
+      "lepiej": "Wypisz wszystkie narzędzia z serwerów MCP, do których masz dostęp, i napisz przy każdym, czy może coś zmieniać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "konektor", "api", "najmniejsze-uprawnienia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

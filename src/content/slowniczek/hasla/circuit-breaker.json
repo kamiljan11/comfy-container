@@ -1,0 +1,36 @@
+{
+  "slug": "circuit-breaker",
+  "haslo": "circuit breaker",
+  "wymowa": "serkit brejker",
+  "czescMowy": "rzecz.",
+  "krotko": "Bezpiecznik, który na chwilę przestaje wołać usługę, gdy ta ciągle zawodzi.",
+  "dluzej": "Jeśli zewnętrzny system, na przykład płatności, odpowiada błędami albo wcale, ciągłe próby tylko spowolnią Twój system. Po kilku porażkach bezpiecznik „wyskakuje” i przez jakiś czas od razu zwraca komunikat. Po chwili próbuje znów i wraca do normy, gdy usługa ożyje.",
+  "poCo": "Gdy zewnętrzny dostawca ma awarię, Twój system nie zawiesza się razem z nim, a użytkownik widzi jasny komunikat.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Płatności czasem nie odpowiadają.",
+      "lepiej": "Dodaj bezpiecznik (circuit breaker) dla operatora płatności: po pięciu błędach z rzędu przez minutę nie wywołuj go i pokaż klientowi komunikat, a po minucie spróbuj znowu.",
+      "dlaczego": "Liczby ustalisz razem z wykonawcą, są przykładem."
+    },
+    {
+      "slabo": "(do software house) Co gdy dostawca padnie?",
+      "lepiej": "Co zobaczy klient, gdy nasz dostawca płatności lub poczty przestanie odpowiadać? Czy macie bezpiecznik albo inny mechanizm?"
+    },
+    {
+      "slabo": "Strona się zawiesza.",
+      "lepiej": "Strona zawiesza się, gdy zewnętrzne API nie odpowiada. Zaproponuj limit czasu oczekiwania i bezpiecznik."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["ponawianie-z-odczekiwaniem", "backpressure", "health-check", "rate-limiting"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

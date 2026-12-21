@@ -1,0 +1,35 @@
+{
+  "slug": "oznaczenie-tresci-ai",
+  "haslo": "oznaczenie treści AI",
+  "en": "AI content labelling",
+  "czescMowy": "rzecz.",
+  "krotko": "Informacja, że tekst, obraz lub nagranie powstały z pomocą AI.",
+  "dluzej": "Coraz częściej treści tworzy AI. Oznaczenie, na przykład podpis albo znak na obrazku, mówi odbiorcy, że to nie zwykłe zdjęcie lub tekst napisany przez człowieka. Niektóre platformy i przepisy wymagają takiego oznaczenia, zwłaszcza przy obrazach i nagraniach, które mogą wprowadzić w błąd.",
+  "poCo": "Zanim opublikujesz coś z AI, sprawdzasz zasady platformy i uczciwie piszesz, co jest wygenerowane.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób zdjęcie jak prawdziwe.",
+      "lepiej": "Wygeneruj ilustrację do posta. Dodaj do opisu informację, że obraz powstał z pomocą AI."
+    },
+    {
+      "slabo": "Napisz post.",
+      "lepiej": "Napisz projekt posta. Ja go poprawię i opublikuję pod swoim nazwiskiem, z dopiskiem, że szkic przygotowało AI."
+    },
+    {
+      "slabo": "Czy muszę to oznaczać?",
+      "lepiej": "Wyjaśnij, jakie zasady oznaczania treści AI mają platformy Facebook, YouTube i TikTok. Podaj, skąd wiesz, i napisz, czego nie jesteś pewien."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deepfake", "generowanie-obrazu", "prawa-autorskie", "oszustwo-z-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

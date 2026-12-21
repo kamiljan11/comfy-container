@@ -1,0 +1,35 @@
+{
+  "slug": "waf",
+  "haslo": "WAF",
+  "en": "Web Application Firewall",
+  "czescMowy": "skrót",
+  "krotko": "Zapora na wejściu do strony, która odsiewa złośliwy ruch.",
+  "dluzej": "WAF to Web Application Firewall. Stoi przed stroną i sprawdza, kto i co wysyła: blokuje znane ataki i roboty, które masowo pytają o stronę. Zwykle da się ustawić też limity zapytań z jednego adresu. Czasem zablokuje też prawdziwego użytkownika, więc reguły trzeba dostroić.",
+  "poCo": "Gdy ktoś atakuje formularz albo robot zaśmieca stronę, pytasz o WAF i limity. Pytasz też, co się stanie z prawdziwymi użytkownikami.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dostajemy tysiące fałszywych zgłoszeń.",
+      "lepiej": "Zaproponuj ochronę przed botami dla formularza: WAF, limit zapytań i captcha. Co każda z nich blokuje i jaki ma wpływ na prawdziwych klientów?"
+    },
+    {
+      "slabo": "Czy strona jest bezpieczna?",
+      "lepiej": "Czy przed naszą stroną stoi WAF? Jakie reguły ma włączone i jak sprawdzamy, że nie blokuje prawdziwych użytkowników?"
+    },
+    {
+      "slabo": "Klient nie może się zalogować.",
+      "lepiej": "Sprawdź w logach WAF, czy nie zablokował zapytań tego klienta. Podaj regułę, która to zrobiła."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rate-limiting", "reverse-proxy", "cdn", "sql-injection"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "wyszukiwanie-pelnotekstowe",
+  "haslo": "wyszukiwanie pełnotekstowe",
+  "en": "full-text search",
+  "czescMowy": "rzecz.",
+  "krotko": "Wyszukiwanie po całej treści dokumentów, z rozumieniem odmian słów i ocenianiem trafności.",
+  "dluzej": "Zwykłe wyszukiwanie w bazie szuka dokładnego fragmentu. Pełnotekstowe potrafi znaleźć „faktury”, gdy wpiszesz „faktura”, i posortować wyniki od najtrafniejszych. Przydaje się w sklepach, bazach wiedzy i panelach z dużą liczbą dokumentów.",
+  "poCo": "Gdy użytkownicy narzekają, że „nic nie znajduje”, wiesz, że potrzebna jest lepsza wyszukiwarka, a nie więcej treści.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wyszukiwarka u nas nic nie znajduje.",
+      "lepiej": "Zaproponuj wyszukiwanie pełnotekstowe dla polskich tekstów: obsługa odmian i literówek, sortowanie po trafności i podświetlanie znalezionych słów.",
+      "dlaczego": "Precyzujesz zachowania, które liczą się dla użytkownika."
+    },
+    {
+      "slabo": "Czy wystarczy zwykła baza?",
+      "lepiej": "Porównaj wbudowane wyszukiwanie w bazie i osobną wyszukiwarkę dla 10 tysięcy dokumentów. Kiedy warto dołożyć osobne narzędzie?"
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wyszukiwanie semantyczne szuka po znaczeniu, nie po słowach, i często łączy się je z pełnotekstowym."
+    }
+  ],
+  "powiazane": ["baza-danych", "indeksy", "baza-wektorowa", "rag"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

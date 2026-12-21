@@ -1,0 +1,32 @@
+{
+  "slug": "slownik-dict",
+  "haslo": "obiekt i słownik",
+  "en": "object, dictionary (dict)",
+  "czescMowy": "rzecz.",
+  "krotko": "Zbiór danych zapisanych parami: nazwa i wartość, na przykład imię i „Anna”.",
+  "dluzej": "W kodzie często zapisujesz jedną rzecz jako kilka pól: {imię: Anna, wiek: 34}. Taki zbiór nazywa się obiektem albo słownikiem (w Pythonie dict). Znając nazwę, od razu odczytujesz wartość, bez szukania po liście.",
+  "poCo": "Czytając odpowiedź z internetu lub plik JSON, widzisz, że to po prostu pary nazwa-wartość. Łatwiej wtedy rozumiesz, o co prosisz AI.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zapisz dane klienta.",
+      "lepiej": "Zapisz dane klienta jako obiekt z polami: imię, e-mail, miasto, lista zamówień. Pokaż przykład i wyjaśnij każde pole jednym zdaniem.",
+      "dlaczego": "Nazwy pól są częścią prośby."
+    },
+    {
+      "slabo": "Nie rozumiem tego pliku.",
+      "lepiej": "Wytłumacz tę strukturę JSON tak, jakbym nie programował: co jest nazwą, co wartością i co jest listą."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["json", "zmienna", "klasa", "baza-dokumentowa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

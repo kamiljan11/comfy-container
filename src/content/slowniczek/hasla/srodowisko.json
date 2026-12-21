@@ -1,0 +1,36 @@
+{
+  "slug": "srodowisko",
+  "haslo": "środowisko",
+  "en": "environment",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobna kopia systemu do konkretnego celu: do pracy, testów albo dla prawdziwych użytkowników.",
+  "dluzej": "Często są trzy: lokalne u programisty, testowe i produkcyjne, czyli to, z którego korzystają klienci. Zmiany najpierw sprawdza się na testowym, żeby błąd nie dotknął prawdziwych zamówień. Każde ma własne dane i własne ustawienia.",
+  "poCo": "Przed publikacją prosisz o pokaz na środowisku testowym i nigdy nie klikasz na próbę w produkcji.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmień cenę w sklepie.",
+      "lepiej": "Zmianę ceny najpierw zrób na środowisku testowym i pokaż mi, jak wygląda. Na produkcję wrzucimy po mojej zgodzie.",
+      "dlaczego": "Zgoda przed publikacją, a nie po."
+    },
+    {
+      "slabo": "(do software house) Gdzie to zobaczę?",
+      "lepiej": "Na jakim środowisku będę oglądał postępy, czy ma osobne dane od produkcji i jak poznam, że to jest wersja testowa?"
+    },
+    {
+      "slabo": "Co jest czym?",
+      "lepiej": "Wytłumacz mi różnicę między środowiskiem lokalnym, testowym i produkcyjnym na przykładzie mojej strony."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["srodowisko-testowe", "produkcja", "deploy", "release"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "formularz-html",
+  "haslo": "formularz HTML",
+  "en": "HTML form",
+  "wymowa": "formularz ha te em el",
+  "czescMowy": "rzecz.",
+  "krotko": "Okienka i przyciski na stronie, w których wpisujesz dane i wysyłasz je do serwera.",
+  "dluzej": "Formularz to pola, na przykład imię i e-mail, oraz przycisk „Wyślij”. Po kliknięciu przeglądarka wysyła dane na adres, który je odbierze. Sam formularz nie zapisuje niczego: po drugiej stronie musi być program, który dane przyjmie.",
+  "poCo": "Gdy formularz „nie działa”, wiesz, że może chodzić o ekran albo o to, co stoi po stronie serwera. Pytasz o oba.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj formularz kontaktowy.",
+      "lepiej": "Dodaj formularz kontaktowy z polami: imię, e-mail, wiadomość. Sprawdź poprawność e-maila, pokaż komunikat po wysłaniu i wskaż, gdzie trafia wiadomość.",
+      "dlaczego": "Wiesz, dokąd trafiają dane."
+    },
+    {
+      "slabo": "Formularz wysyła, ale nic nie przychodzi.",
+      "lepiej": "Sprawdź krok po kroku, czy formularz wysyła dane, czy serwer je odbiera i czy mail jest wysyłany. Który krok się nie udaje?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["html-semantyczny", "endpoint", "frontend-i-backend", "spa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

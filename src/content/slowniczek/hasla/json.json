@@ -1,0 +1,36 @@
+{
+  "slug": "json",
+  "haslo": "JSON",
+  "wymowa": "dżejson",
+  "czescMowy": "skrót",
+  "krotko": "Prosty format zapisu danych tekstem, w którym wartości mają nazwy.",
+  "dluzej": "Wygląda tak: { \"imie\": \"Anna\", \"wiek\": 30 }. Człowiek go przeczyta, a program łatwo go przetworzy, więc służy do przesyłania danych między programami i do plików ustawień. Wystarczy brak jednego przecinka albo cudzysłowu, a program nie odczyta całego pliku.",
+  "poCo": "Rozpoznajesz JSON w plikach ustawień i odpowiedziach z API i możesz poprosić AI, żeby dane były w tym formacie albo żeby sprawdziło, czy plik jest poprawny.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wypisz mi dane z tej faktury.",
+      "lepiej": "Wypisz dane z tej faktury jako JSON z polami: numer, data, kwota_brutto, nip_sprzedawcy. Jak czegoś nie ma, wpisz null. Zwróć tylko JSON.",
+      "dlaczego": "Dostajesz dane gotowe do wklejenia w program."
+    },
+    {
+      "slabo": "Plik ustawień nie działa.",
+      "lepiej": "Ten plik JSON nie jest poprawny. Znajdź błąd (brakujący przecinek, cudzysłów albo nawias) i podaj poprawioną wersję."
+    },
+    {
+      "slabo": "(do software house) Jak to przesyłacie?",
+      "lepiej": "W jakim formacie system przesyła dane do innych systemów? Czy dostanę przykładowy JSON z opisem pól?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "endpoint", "baza-dokumentowa", "wymiana-plikowa-csv"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

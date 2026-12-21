@@ -1,0 +1,32 @@
+{
+  "slug": "time-and-material",
+  "haslo": "Time & Material",
+  "wymowa": "tajm end matiriał",
+  "czescMowy": "rzecz.",
+  "krotko": "Rozliczenie za faktycznie przepracowany czas, a nie za ustaloną z góry kwotę.",
+  "dluzej": "Płacisz za godziny pracy zespołu i ewentualne koszty, zwykle co miesiąc. Zakres może się zmieniać w trakcie. Zaletą jest elastyczność, wadą brak z góry znanej ostatecznej ceny, dlatego ustal miesięczny limit i raporty.",
+  "poCo": "Wiesz, kiedy ten model pasuje: gdy zakres nie jest jeszcze znany i będzie się zmieniał.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to będzie kosztować?",
+      "lepiej": "Przy rozliczeniu Time & Material chcę mieć miesięczny limit godzin, raport z przepracowanych godzin i prawo do zatrzymania prac. Czy to możliwe?",
+      "dlaczego": "Limit i raport ograniczają ryzyko budżetu."
+    },
+    {
+      "slabo": "Wolimy stałą cenę.",
+      "lepiej": "Co musi być ustalone z góry, żeby ten projekt mógł być rozliczony jako Fixed Price, a nie Time & Material?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["fixed-price", "estymacja", "zakres"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

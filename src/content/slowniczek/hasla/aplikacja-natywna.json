@@ -1,0 +1,31 @@
+{
+  "slug": "aplikacja-natywna",
+  "haslo": "aplikacja natywna",
+  "en": "native app",
+  "czescMowy": "rzecz.",
+  "krotko": "Aplikacja napisana pod konkretny system telefonu i instalowana ze sklepu.",
+  "dluzej": "Natywna działa płynnie i ma dostęp do wszystkich funkcji telefonu, jak kamera czy powiadomienia. Za to osobno powstaje wersja na iPhone'a i na Androida. Alternatywą jest strona działająca jak aplikacja (PWA) albo jedna aplikacja na oba systemy.",
+  "poCo": "Wybierasz między drogą, ale pełną możliwości aplikacją natywną, a tańszą stroną w telefonie, zależnie od tego, czego naprawdę potrzebujesz.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację na telefon.",
+      "lepiej": "Czy to musi być aplikacja natywna, czy wystarczy PWA? Potrzebujemy powiadomień i aparatu. Proszę o porównanie kosztów i ograniczeń."
+    },
+    {
+      "slabo": "Zróbcie na iPhone'a i Androida.",
+      "lepiej": "Czy dla obu systemów robicie jedną aplikację, czy dwie osobne? Jak to wpływa na utrzymanie i koszt aktualizacji?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["pwa", "expo", "mobile-developer", "sklepy-mobilne"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

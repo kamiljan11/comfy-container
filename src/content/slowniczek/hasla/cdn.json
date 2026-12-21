@@ -1,0 +1,33 @@
+{
+  "slug": "cdn",
+  "haslo": "CDN",
+  "en": "content delivery network",
+  "wymowa": "ce de en",
+  "czescMowy": "skrót",
+  "krotko": "Sieć serwerów rozstawionych po świecie, które trzymają kopię strony blisko odwiedzającego.",
+  "dluzej": "Zamiast wysyłać zdjęcia z jednego serwera w Polsce do kogoś w Australii, CDN odsyła je z najbliższego punktu. Strona ładuje się szybciej, a główny serwer ma mniej pracy. Dobrze działa dla obrazów, filmów i plików statycznych.",
+  "poCo": "Gdy strona jest wolna dla odwiedzających z daleka, wiesz, że jedną z odpowiedzi jest CDN.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Strona wolno się ładuje.",
+      "lepiej": "Oceń, czy użycie CDN poprawi czas ładowania strony dla klientów z zagranicy. Jakie pliki powinny przez niego przechodzić i jak wyczyścić jego pamięć po zmianie obrazów?",
+      "dlaczego": "Pytasz też o odświeżanie, a nie tylko o przyspieszenie."
+    },
+    {
+      "slabo": "Czy CDN jest bezpieczny?",
+      "lepiej": "Wyjaśnij, co zyskuję, a co ryzykuję, gdy ruch na stronie przechodzi przez zewnętrzny CDN: prywatność, awarie, koszt."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["cache", "inwalidacja-cache", "reverse-proxy", "strona-statyczna"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "storage-obiektowy",
+  "haslo": "storage obiektowy",
+  "en": "object storage",
+  "wymowa": "storydż obiektowy",
+  "czescMowy": "rzecz.",
+  "krotko": "Magazyn na pliki, jak zdjęcia i dokumenty, dostępny przez adres i rosnący razem z potrzebami.",
+  "dluzej": "Zdjęć nie trzyma się w bazie danych, tylko w magazynie, a w bazie zapisuje się adres pliku. Magazyn obiektowy, na przykład S3, jest zwykle tańszy niż dysk serwera i sam rośnie razem z plikami. Nie jest bazą: nie odpytasz go o treść plików.",
+  "poCo": "Gdy pliki użytkowników rosną, wiesz, gdzie je trzymać, żeby aplikacja nie zwolniła i nie zapchała serwera.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Użytkownicy wgrywają zdjęcia.",
+      "lepiej": "Trzymajcie wgrane zdjęcia w storage obiektowym, a w bazie tylko adres. Ustawcie, kto ma do nich dostęp i limit rozmiaru."
+    },
+    {
+      "slabo": "Czy pliki są bezpieczne?",
+      "lepiej": "Czy storage ma kopie zapasowe i prywatne adresy z wygasaniem? Kto może pobrać pliki bez logowania?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["s3", "baza-danych", "cdn", "backup"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

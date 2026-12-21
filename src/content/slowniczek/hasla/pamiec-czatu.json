@@ -1,0 +1,37 @@
+{
+  "slug": "pamiec-czatu",
+  "haslo": "pamięć czatu",
+  "en": "chat memory",
+  "czescMowy": "rzecz.",
+  "krotko": "Rzeczy o Tobie, które czat zapisuje sobie między rozmowami.",
+  "dluzej": "Czat może zapamiętać, że masz dwoje dzieci, piszesz po polsku albo jesteś na diecie, i użyć tego w następnej rozmowie. Nie każdy czat to ma. Tam, gdzie jest, zwykle da się ją przejrzeć, poprawić i wyłączyć.",
+  "poCo": "Nie tłumaczysz się za każdym razem od zera. Wiesz też, że czat mógł zapamiętać coś nieaktualnego albo coś, czego nie chcesz.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Poradź mi, co ugotować na obiad.",
+      "lepiej": "Poradź mi, co ugotować na obiad. Napisz też, co o mnie pamiętasz i co z tego wziąłeś pod uwagę.",
+      "dlaczego": "Zobaczysz, na jakiej podstawie czat Ci odpowiada."
+    },
+    {
+      "slabo": "Jestem na diecie.",
+      "lepiej": "Zapomnij, że jestem na diecie. Od teraz nie bierz tego pod uwagę w przepisach.",
+      "dlaczego": "Aktualizujesz pamięć zamiast zostawiać stary wpis."
+    },
+    {
+      "slabo": "Gdzie to się wyłącza?",
+      "lepiej": "Jak wyłączyć pamięć między rozmowami i usunąć to, co już o mnie zapisałeś? Jeśli nie wiesz na pewno, gdzie to jest w ustawieniach, napisz to."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["historia-czatu", "kontekst", "prywatnosc-w-czacie", "kompakcja-kontekstu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

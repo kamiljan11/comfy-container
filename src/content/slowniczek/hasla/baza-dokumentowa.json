@@ -1,0 +1,35 @@
+{
+  "slug": "baza-dokumentowa",
+  "haslo": "baza dokumentowa",
+  "en": "document database",
+  "czescMowy": "rzecz.",
+  "krotko": "Baza, która trzyma dane jako elastyczne dokumenty zamiast sztywnych tabel.",
+  "dluzej": "Zamiast tabeli z kolumnami masz dokumenty, mniej więcej jak karty z polami. Każda karta może mieć trochę inne pola. Przydaje się, gdy dane mają zmienną budowę, na przykład produkty o różnych cechach. Trudniej tu o łączenie danych i ścisłe reguły. Najbardziej znana taka baza to MongoDB.",
+  "poCo": "Gdy wykonawca proponuje taką bazę, pytasz, dlaczego i jak będziecie robić raporty łączące dane z kilku miejsc.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jaką bazę wybrać?",
+      "lepiej": "Porównaj bazę relacyjną i dokumentową dla naszego sklepu: katalog produktów, zamówienia, raporty. Podaj plusy i minusy."
+    },
+    {
+      "slabo": "Produkty mają różne cechy.",
+      "lepiej": "Zaproponuj sposób zapisu produktów o różnych polach. Czy baza dokumentowa wystarczy, czy lepsza relacyjna z polem JSON?"
+    },
+    {
+      "slabo": "Raporty są wolne.",
+      "lepiej": "Sprawdź, czy raporty łączące dane z kilku kolekcji nie wymagają przeniesienia ich do relacyjnej bazy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-relacyjna", "baza-danych", "json", "indeksy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

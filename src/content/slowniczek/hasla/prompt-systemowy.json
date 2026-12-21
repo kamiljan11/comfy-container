@@ -1,0 +1,42 @@
+{
+  "slug": "prompt-systemowy",
+  "haslo": "instrukcje własne",
+  "en": "custom instructions, system prompt",
+  "czescMowy": "rzecz.",
+  "krotko": "Stałe polecenie, które czat dostaje przed każdą Twoją rozmową.",
+  "dluzej": "Wpisujesz je raz, w ustawieniach, i nie musisz powtarzać. Na przykład: odpowiadaj po polsku, krótko, mów do mnie po imieniu, a jak czegoś nie wiesz, powiedz to. Fachowcy nazywają to promptem systemowym. Gdzie to wpisać, zależy od czatu.",
+  "poCo": "Nie zaczynasz każdej rozmowy od tych samych próśb. Jeśli nie wiesz, gdzie to ustawić, zapytaj sam czat.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Odpowiedz krótko.",
+      "lepiej": "Gdzie w tym czacie mogę wpisać stałe instrukcje dla ciebie? Potem pomóż mi napisać trzy zasady: odpowiadaj po polsku, krótko i bez list w punktach.",
+      "dlaczego": "Czat często wie, gdzie są jego ustawienia, a Ty nie musisz szukać."
+    },
+    {
+      "slabo": "Znowu napisałeś długo, miało być krótko.",
+      "lepiej": "Pomóż mi napisać instrukcje własne, które wkleję w ustawieniach: odpowiadasz najwyżej pięcioma zdaniami, mówisz do mnie po imieniu, a jak czegoś nie wiesz, mówisz to wprost.",
+      "dlaczego": "Jedna stała zasada zamiast przypominania w każdej rozmowie."
+    },
+    {
+      "slabo": "Pisz prościej.",
+      "lepiej": "Pomóż mi napisać instrukcje własne do tego czatu. Jestem początkujący, więc wyjaśniaj prostymi słowami i bez skrótów, a jak użyjesz trudnego słowa, wytłumacz je w nawiasie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W aplikacji, którą budujesz, prompt systemowy ustawia rolę i granice asystenta. Użytkownik go nie widzi, a model dostaje go przed każdą rozmową."
+    }
+  ],
+  "powiazane": ["persona", "prompt", "pamiec-czatu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

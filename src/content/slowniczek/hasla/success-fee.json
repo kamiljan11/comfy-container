@@ -1,0 +1,31 @@
+{
+  "slug": "success-fee",
+  "haslo": "success fee",
+  "wymowa": "sakses fi",
+  "czescMowy": "rzecz.",
+  "krotko": "Wynagrodzenie albo jego część wykonawca dostaje dopiero za osiągnięty efekt, na przykład za sprzedaż.",
+  "dluzej": "Zamiast płacić tylko za czas pracy, ustalasz zapłatę od wyniku: procent od sprzedaży, kwotę za pozyskanego klienta albo udział w oszczędnościach. Pokrewny model to revenue share, czyli udział w przychodzie przez dłuższy czas. Ryzyko na starcie jest mniejsze, ale umowa musi dokładnie mówić, co liczy się jako wynik i jak go mierzyć.",
+  "poCo": "Wiesz, o co dopytać: od czego liczony jest procent, kto mierzy wynik i czy jest limit czasu lub kwoty.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zapłacimy procent od sprzedaży.",
+      "lepiej": "Spisz warunki wynagrodzenia success fee: procent od jakiego przychodu, jak ten przychód jest liczony, kto ma wgląd w dane, jak długo trwa i co się dzieje po rozwiązaniu umowy."
+    },
+    {
+      "slabo": "Czy to się opłaca?",
+      "lepiej": "Porównaj dwa modele na przykładowych liczbach: stała cena kontra procent od sprzedaży przez rok. Przy jakiej sprzedaży miesięcznej oba wychodzą tak samo? Zapytaj mnie o liczby, jeśli ich nie podam."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["fixed-price", "time-and-material", "kary-umowne", "outsourcing"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "handoff",
+  "haslo": "handoff",
+  "wymowa": "hendof",
+  "czescMowy": "rzecz.",
+  "krotko": "Przekazanie gotowego systemu tak, żebyś mógł sam go prowadzić albo oddać komu innemu.",
+  "dluzej": "Po zakończeniu projektu dostajesz nie tylko działającą aplikację, ale też dostępy, kod, instrukcje i opis tego, jak wszystko jest zbudowane. Dobry handoff sprawia, że możesz zmienić wykonawcę bez zaczynania od zera.",
+  "poCo": "Chronisz się przed sytuacją, w której wiedza o Twoim systemie jest tylko w głowie jednej osoby.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kończymy projekt.",
+      "lepiej": "Przygotuj pakiet przekazania: dostępy, adres repozytorium, opis, jak uruchomić projekt, jak przekażesz hasła i jak zrobić kopię zapasową.",
+      "dlaczego": "Nazywasz, co ma się znaleźć w paczce."
+    },
+    {
+      "slabo": "Co jeśli zmienię software house?",
+      "lepiej": "Czy po zakończeniu dostanę kod, dostępy i dokumentację, tak żeby inny zespół mógł przejąć projekt bez Waszej pomocy?",
+      "dlaczego": "Pytanie do wykonawcy przed umową."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["readme", "repozytorium", "vendor-lock-in", "protokol-odbioru"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

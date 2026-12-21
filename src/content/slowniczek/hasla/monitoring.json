@@ -1,0 +1,35 @@
+{
+  "slug": "monitoring",
+  "haslo": "monitoring",
+  "czescMowy": "rzecz.",
+  "krotko": "Stałe sprawdzanie, czy system działa, i alarm, gdy przestaje.",
+  "dluzej": "Program co jakiś czas sprawdza stronę, serwer i najważniejsze funkcje, na przykład czy da się złożyć zamówienie. Gdy coś odbiega od normy, wysyła powiadomienie. Dzięki temu dowiadujesz się o awarii od systemu, a nie od klienta.",
+  "poCo": "Pytasz, kto dostanie alarm i o jakiej porze, zanim system trafi do klientów.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy strona działa?",
+      "lepiej": "Ustaw monitoring: co 5 minut sprawdzaj, czy strona główna i koszyk odpowiadają, a gdy nie, wyślij mi powiadomienie na maila.",
+      "dlaczego": "Wskazujesz co, jak często i dokąd ma iść alarm."
+    },
+    {
+      "slabo": "(do software house) Co po wdrożeniu?",
+      "lepiej": "Co jest monitorowane, kto dostaje alarm w nocy i w weekend i w jakim czasie ktoś reaguje?"
+    },
+    {
+      "slabo": "Za dużo alarmów.",
+      "lepiej": "Przejrzyj nasze alarmy i zaproponuj, które da się wyłączyć albo połączyć, tak żeby każdy alarm wymagał jakiejś decyzji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["obserwowalnosc", "logi", "health-check", "sla"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

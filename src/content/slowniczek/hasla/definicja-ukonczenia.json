@@ -1,0 +1,36 @@
+{
+  "slug": "definicja-ukonczenia",
+  "haslo": "definicja ukończenia",
+  "en": "definition of done (DoD)",
+  "czescMowy": "rzecz.",
+  "krotko": "Lista warunków, które muszą być spełnione, żeby zadanie uznać za skończone.",
+  "dluzej": "Bez niej „skończone” znaczy co innego dla każdego: dla jednego działa na jego komputerze, dla drugiego jest już u klienta. Zespół spisuje więc wspólne warunki dla każdego zadania, na przykład: kod sprawdzony przez drugą osobę, testy przechodzą, jest opis zmian. Kryteria akceptacji mówią, co ma robić konkretna funkcja, a definicja ukończenia jest jedna dla wszystkich. Skrót DoD pochodzi od angielskiego definition of done.",
+  "poCo": "Wiesz, kiedy możesz napisać „zrobione” albo odebrać pracę, i nikt nie kłóci się o to, co znaczy skończone.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę kontaktową.",
+      "lepiej": "Zrób stronę kontaktową. Zadanie jest skończone, gdy formularz wysyła maila, strona działa na telefonie, testy przechodzą i opisałeś, co zrobiłeś.",
+      "dlaczego": "Warunki zadajesz z góry, nie po fakcie."
+    },
+    {
+      "slabo": "Powiedz, jak skończysz.",
+      "lepiej": "Zanim zaczniesz, wypisz definicję ukończenia dla tej funkcji w 4-5 punktach i poczekaj, aż ją zatwierdzę."
+    },
+    {
+      "slabo": "Czy to już gotowe?",
+      "lepiej": "Sprawdź po kolei punkty definicji ukończenia i przy każdym napisz: spełnione albo nie, razem z dowodem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kryteria-akceptacji", "testy-automatyczne", "mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "petla-zrob-sprawdz-popraw",
+  "haslo": "pętla zrób-sprawdź-popraw",
+  "czescMowy": "rzecz.",
+  "krotko": "AI robi zadanie, samo sprawdza wynik, poprawia i powtarza, aż będzie dobrze.",
+  "dluzej": "Zamiast jednej odpowiedzi AI dostaje cel i sposób sprawdzenia, na przykład testy. Robi, sprawdza, widzi błędy, poprawia i znów sprawdza. Dobrze jest ustawić limit rund i warunek zatrzymania, żeby nie kręciło się bez końca.",
+  "poCo": "Dostajesz wynik już sprawdzony, a nie pierwszy szkic. Musisz tylko podać, po czym poznać, że jest dobrze.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw mi te błędy w programie.",
+      "lepiej": "Napraw błędy w programie. Po każdej poprawce uruchom testy. Powtarzaj, aż wszystkie przejdą, ale maksymalnie pięć rund. Jak to samo wciąż nie działa, zatrzymaj się i opisz, co próbowałeś.",
+      "dlaczego": "Limit rund chroni przed pętlą bez końca."
+    },
+    {
+      "slabo": "Popraw ten tekst.",
+      "lepiej": "Popraw ten tekst. Sprawdź go z listą: maksymalnie 150 słów, zwrot „Ty”, zero żargonu. Popraw to, co nie spełnia, i sprawdź jeszcze raz.",
+      "dlaczego": "Pętla działa też poza kodem."
+    },
+    {
+      "slabo": "Zrób stronę.",
+      "lepiej": "Zrób stronę zgodnie z kryteriami, które podałem. Po każdej wersji sprawdź kryteria i napisz, które jeszcze nie są spełnione."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych systemach sprawdzanie robi osobny agent ze świeżym kontekstem, a limit rund i warunek stopu ustala się z góry."
+    }
+  ],
+  "powiazane": ["testy-automatyczne", "kryteria-akceptacji", "agent-ai", "czlowiek-w-petli"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

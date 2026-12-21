@@ -1,0 +1,37 @@
+{
+  "slug": "deepfake",
+  "haslo": "deepfake",
+  "wymowa": "dipfejk",
+  "czescMowy": "rzecz.",
+  "krotko": "Podrobiony przez AI film, zdjęcie albo głos, który wygląda jak prawdziwa osoba.",
+  "dluzej": "AI potrafi nauczyć się twarzy lub głosu z kilku nagrań i pokazać tę osobę, jak mówi coś, czego nigdy nie powiedziała. Bywa to żart albo film, ale też narzędzie oszustów. Im lepsza jakość, tym trudniej to poznać gołym okiem.",
+  "poCo": "Zanim uwierzysz w nagranie, w którym ktoś sławny lub bliski prosi o pieniądze, sprawdzasz je innym kanałem. Dobra jakość nie jest dowodem prawdy.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to nagranie jest prawdziwe?",
+      "lepiej": "Dostałem nagranie, w którym znany prezes zachęca do inwestycji. Napisz, jak sprawdzić, czy to deepfake: na jakie szczegóły patrzeć i gdzie znaleźć oryginał.",
+      "dlaczego": "AI nie rozpozna fałszu z pewnością, ale podpowie, jak sprawdzić źródło."
+    },
+    {
+      "slabo": "Dostałem wiadomość głosową od syna z prośbą o pieniądze.",
+      "lepiej": "Dostałem wiadomość głosową od kogoś z rodziny, który prosi o szybki przelew. Co zrobić krok po kroku, żeby sprawdzić, czy to naprawdę on, zanim wyślę pieniądze?"
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Mechanizm jest ten sam co przy klonie głosu: model uczy się wzorca z próbek i generuje nowy materiał."
+    }
+  ],
+  "powiazane": ["klon-glosu", "oszustwo-z-ai", "oznaczenie-tresci-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

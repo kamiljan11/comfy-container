@@ -1,0 +1,31 @@
+{
+  "slug": "expo",
+  "haslo": "Expo",
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw narzędzi do budowania aplikacji mobilnych w React Native.",
+  "dluzej": "Pozwala napisać jedną aplikację, która działa na iPhonie i Androidzie, i ułatwia testowanie na prawdziwym telefonie. Bierze na siebie sporo konfiguracji, którą inaczej trzeba robić ręcznie.",
+  "poCo": "Gdy ktoś mówi o aplikacji mobilnej na oba systemy, możesz zapytać, czy to Expo, i co to zmienia w koszcie i czasie.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zróbcie aplikację na telefon.",
+      "lepiej": "Czy aplikację zbudujecie w Expo? Co będzie działać tak samo na iPhonie i Androidzie, a co trzeba zrobić osobno?",
+      "dlaczego": "Pokazuje, ile pracy jest wspólne."
+    },
+    {
+      "slabo": "Chcę zobaczyć to na telefonie.",
+      "lepiej": "Skonfiguruj projekt w Expo tak, żebym mógł uruchomić aplikację na swoim telefonie i oglądać zmiany na żywo."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["aplikacja-natywna", "mobile-developer", "sklepy-mobilne", "framework"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

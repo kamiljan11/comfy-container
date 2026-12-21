@@ -1,0 +1,32 @@
+{
+  "slug": "funkcja",
+  "haslo": "funkcja",
+  "en": "function",
+  "czescMowy": "rzecz.",
+  "krotko": "Kawałek kodu z nazwą, który coś robi i zwraca wynik.",
+  "dluzej": "Jak przepis: dajesz składniki, a dostajesz danie. W kodzie podajesz dane, a funkcja po obróbce oddaje wynik poleceniem return. Dzięki temu nie piszesz tego samego wiele razy, wystarczy użyć funkcji po nazwie.",
+  "poCo": "Czytasz kod od AI bez strachu: widzisz funkcję, wiesz, że to mały kawałek robiący jedną rzecz.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co robi ten fragment?",
+      "lepiej": "Wyjaśnij tę funkcję prostym językiem: co przyjmuje, co robi i co zwraca. Podaj jeden przykład z konkretnymi danymi.",
+      "dlaczego": "Przykład z liczbami pokazuje, co dzieje się w środku."
+    },
+    {
+      "slabo": "Ten kod się powtarza.",
+      "lepiej": "Wydziel powtarzający się fragment do funkcji o jasnej nazwie. Nie zmieniaj działania programu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zmienna", "klasa", "refaktoryzacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

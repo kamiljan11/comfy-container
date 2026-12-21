@@ -1,0 +1,31 @@
+{
+  "slug": "baza-wektorowa",
+  "haslo": "baza wektorowa",
+  "en": "vector database",
+  "czescMowy": "rzecz.",
+  "krotko": "Baza, która szuka po znaczeniu tekstu, a nie po dokładnych słowach.",
+  "dluzej": "Zwykła baza znajdzie „rower”, gdy wpiszesz „rower”. Wektorowa znajdzie też fragment o „jednośladzie”, bo porównuje znaczenia zapisane jako liczby, czyli embeddingi. Używa się jej w systemach, w których AI szuka odpowiedzi w Twoich dokumentach.",
+  "poCo": "Gdy ktoś mówi „potrzebujemy bazy wektorowej”, wiesz, że chodzi o wyszukiwanie po sensie, zwykle do czatbota na własnych dokumentach.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób wyszukiwarkę po dokumentach.",
+      "lepiej": "Zaprojektuj wyszukiwanie po znaczeniu dla kilku tysięcy dokumentów firmowych: jak je dzielić na fragmenty, gdzie trzymać embeddingi i czy wystarczy rozszerzenie zwykłej bazy zamiast osobnej bazy wektorowej."
+    },
+    {
+      "slabo": "Dlaczego nic nie znajduje?",
+      "lepiej": "Wyszukiwarka nie znajduje fragmentów o tym samym sensie, ale innych słowach. Sprawdź, czy przy zapisie i przy zapytaniu używamy tego samego modelu embeddingów, i pokaż 5 wyników z oceną podobieństwa."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["embeddingi", "rag", "chunking", "wyszukiwanie-pelnotekstowe"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

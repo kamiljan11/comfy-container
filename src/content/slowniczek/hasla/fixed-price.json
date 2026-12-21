@@ -1,0 +1,31 @@
+{
+  "slug": "fixed-price",
+  "haslo": "fixed price",
+  "wymowa": "fikst prajs",
+  "czescMowy": "rzecz.",
+  "krotko": "Umowa na z góry ustaloną cenę za z góry opisany zakres.",
+  "dluzej": "Wiesz, ile zapłacisz, ale tylko za to, co jest zapisane. Zmiana zakresu zwykle oznacza dopłatę. Dlatego opis zakresu musi być dokładny: wykonawca ryzykuje czas, a Ty ryzykujesz niedopowiedzenia.",
+  "poCo": "Fixed price daje pewność kosztu tylko wtedy, gdy zakres jest naprawdę jasny. Przy niejasnym zakresie częściej kończy się sporami.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podajcie cenę za całość.",
+      "lepiej": "Czy wyceniacie to jako fixed price? Jeśli tak, proszę o pisemny zakres, kryteria odbioru i zasady dla zmian."
+    },
+    {
+      "slabo": "Czemu to dodatkowo płatne, skoro mamy stałą cenę?",
+      "lepiej": "Wskażcie w umowie, co dokładnie wchodzi w cenę, a co nie, i jak wyceniacie zmiany."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["time-and-material", "zakres", "change-request", "specyfikacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

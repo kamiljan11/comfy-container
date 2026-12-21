@@ -1,0 +1,30 @@
+{
+  "slug": "backlog",
+  "haslo": "backlog",
+  "czescMowy": "rzecz.",
+  "krotko": "Lista wszystkiego, co jest do zrobienia w projekcie, uporządkowana według ważności.",
+  "dluzej": "Pomysły, poprawki i funkcje czekają tu na swoją kolej. Najważniejsze są na górze, a zespół bierze je po kolei. Backlog jest żywy: dopisujesz, przestawiasz i usuwasz. Tu masz realny wpływ: możesz zmienić kolejność.",
+  "poCo": "Zamiast mówić „zróbcie to teraz”, przesuwasz pozycję w backlogu i widzisz, co przez to się opóźni.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "To pilne, zróbcie od razu.",
+      "lepiej": "Chcę przenieść poprawkę formularza na górę backlogu. Co z obecnych pozycji się przez to opóźni i o ile?"
+    },
+    {
+      "slabo": "Co się dzieje w projekcie?",
+      "lepiej": "Proszę o aktualny backlog z priorytetami i szacunkiem pracy przy każdej pozycji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["user-story", "mvp", "scope-creep", "change-request"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

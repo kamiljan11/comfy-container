@@ -1,0 +1,31 @@
+{
+  "slug": "srodowisko-testowe",
+  "haslo": "środowisko testowe",
+  "en": "staging environment",
+  "czescMowy": "rzecz.",
+  "krotko": "Kopia aplikacji do wypróbowania zmian, zanim zobaczą je prawdziwi użytkownicy.",
+  "dluzej": "Wygląda i działa jak prawdziwa aplikacja, ale ma dane testowe, a błąd nikogo nie kosztuje. Tu klient i tester sprawdzają nową wersję. Dopiero gdy wszystko gra, wersja idzie na produkcję.",
+  "poCo": "Prosisz software house o link do środowiska testowego i klikasz sam, zanim zgodzisz się na wdrożenie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kiedy to będzie na stronie?",
+      "lepiej": "Proszę o link do środowiska testowego z nową wersją. Chcę przejść zamówienie od początku do końca, zanim ruszycie z wdrożeniem."
+    },
+    {
+      "slabo": "Czy to już działa?",
+      "lepiej": "Czy środowisko testowe ma te same ustawienia co produkcja? Co jest tam inaczej, na przykład płatności albo maile?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["srodowisko", "produkcja", "deploy", "uat", "tester-qa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

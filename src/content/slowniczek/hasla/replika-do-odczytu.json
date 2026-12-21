@@ -1,0 +1,36 @@
+{
+  "slug": "replika-do-odczytu",
+  "haslo": "replika do odczytu",
+  "en": "read replica",
+  "czescMowy": "rzecz.",
+  "krotko": "Kopia bazy danych tylko do czytania, która odciąża główną bazę.",
+  "dluzej": "Główna baza przyjmuje zapisy, a kopia ma te same dane i odpowiada na pytania, na przykład o raporty. Dzięki temu ciężkie zestawienia nie spowalniają sklepu. Kopia może mieć drobne opóźnienie, więc nowo zapisane dane widać na niej chwilę później.",
+  "poCo": "Gdy raporty zwalniają stronę, wiesz, że jednym z rozwiązań jest taka kopia, i pytasz, czy opóźnienie dla Ciebie ma znaczenie.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Raporty spowalniają sklep.",
+      "lepiej": "Raporty zwalniają działanie sklepu. Zaproponuj, jak przenieść je na replikę do odczytu, i opisz, co stracimy przez opóźnienie danych.",
+      "dlaczego": "Pytasz też o wadę."
+    },
+    {
+      "slabo": "(pytanie do software house’u) Jak skalujecie bazę?",
+      "lepiej": "Czy planujecie replikę do odczytu? Które zapytania na nią pójdą, a które muszą iść do głównej bazy?"
+    },
+    {
+      "slabo": "Dane na raporcie są stare.",
+      "lepiej": "Raport pokazuje dane sprzed kilku sekund. Czy to może być opóźnienie repliki? Jak to sprawdzić?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["replikacja-danych", "baza-danych", "spojnosc-danych", "warstwa-raportowa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

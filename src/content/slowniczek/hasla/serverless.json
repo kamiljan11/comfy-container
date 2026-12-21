@@ -1,0 +1,32 @@
+{
+  "slug": "serverless",
+  "haslo": "funkcja serverless",
+  "en": "serverless function",
+  "wymowa": "serwerles",
+  "czescMowy": "rzecz.",
+  "krotko": "Mały fragment kodu uruchamiany na żądanie, bez zarządzania własnym serwerem.",
+  "dluzej": "Serwery nadal istnieją, ale zajmuje się nimi dostawca. Ty wgrywasz funkcję, która odpala się, gdy ktoś jej potrzebuje, na przykład po wysłaniu formularza, a płacisz za faktyczne użycie. Minusy: wolniejszy pierwszy start i uzależnienie od dostawcy.",
+  "poCo": "Wiesz, że „bez serwera” to nie magia: przy małym ruchu bywa tańsze, ale ma limity i może Cię przywiązać do jednego dostawcy.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób obsługę formularza.",
+      "lepiej": "Obsłuż formularz kontaktowy funkcją serverless: odbiera dane, sprawdza je, wysyła mail i zwraca potwierdzenie. Sprawdź w dokumentacji dostawcy limit czasu działania funkcji i napisz, co zrobić z dłuższymi zadaniami."
+    },
+    {
+      "slabo": "Czy potrzebujemy serwera?",
+      "lepiej": "Porównaj dla mojego projektu funkcje serverless z własnym małym serwerem: koszt przy małym ruchu, wygoda utrzymania i co się dzieje przy nagłym wzroście."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["serwer", "vendor-lock-in", "skalowalnosc", "worker"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

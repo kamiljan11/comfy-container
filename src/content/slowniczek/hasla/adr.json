@@ -1,0 +1,35 @@
+{
+  "slug": "adr",
+  "haslo": "ADR",
+  "en": "Architecture Decision Record",
+  "czescMowy": "skrót",
+  "krotko": "Krótka notatka: jaką decyzję techniczną podjęto, dlaczego i co odrzucono.",
+  "dluzej": "ADR to skrót od Architecture Decision Record, czyli zapis decyzji architektonicznej. Zwykle ma kilka akapitów: kontekst, wybór, powody i skutki. Dzięki niemu za pół roku nikt nie pyta, czemu wybrano akurat tę bazę danych albo tego dostawcę.",
+  "poCo": "Gdy zmienia się zespół lub dostawca, ADR-y są pamięcią projektu. Możesz o nie poprosić przy odbiorze.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dlaczego użyliście tej bazy?",
+      "lepiej": "Prosimy o ADR dla wyboru bazy danych: jakie opcje rozważaliście, dlaczego ta i co by się musiało zmienić, żeby ją zmienić."
+    },
+    {
+      "slabo": "Zapisz, co ustaliliśmy.",
+      "lepiej": "Napisz ADR w 5 punktach: kontekst, decyzja, odrzucone opcje, skutki, data. Temat: logowanie przez Google zamiast własnych haseł."
+    },
+    {
+      "slabo": "Mamy sporo pomysłów na architekturę.",
+      "lepiej": "Zanim zaczniesz kodować, zaproponuj dwie opcje i zapisz wybraną w ADR z uzasadnieniem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["architekt", "readme", "specyfikacja", "architektura-systemu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

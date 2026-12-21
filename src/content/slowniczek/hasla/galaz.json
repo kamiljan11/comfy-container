@@ -1,0 +1,32 @@
+{
+  "slug": "galaz",
+  "haslo": "gałąź",
+  "en": "branch",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobna kopia kodu, w której pracujesz, nie psując wersji głównej.",
+  "dluzej": "Wyobraź sobie kopię dokumentu, w której robisz poprawki, a oryginał leży nietknięty. Gdy poprawki są dobre, dołącza się je do oryginału. Tak samo programiści pracują na gałęziach, a gotowe zmiany scala się z gałęzią główną.",
+  "poCo": "Wiesz, że nowa funkcja nie zepsuje działającej strony, dopóki ktoś jej świadomie nie włączy do głównej wersji.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj logowanie do projektu.",
+      "lepiej": "Utwórz nową gałąź o nazwie logowanie, zrób tam zmiany i nie ruszaj gałęzi głównej. Na końcu powiedz, co się zmieniło.",
+      "dlaczego": "Gałąź chroni działającą wersję."
+    },
+    {
+      "slabo": "Coś się zepsuło po Twojej zmianie.",
+      "lepiej": "Wróć do gałęzi głównej i pokaż, czym różni się od gałęzi, nad którą pracowaliśmy, żebym zobaczył, co się zepsuło."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["repozytorium", "merge", "pull-request"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

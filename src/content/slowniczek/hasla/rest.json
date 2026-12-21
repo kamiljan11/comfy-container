@@ -1,0 +1,31 @@
+{
+  "slug": "rest",
+  "haslo": "REST",
+  "en": "Representational State Transfer",
+  "czescMowy": "skrót",
+  "krotko": "Popularny sposób wymiany danych między programami przez zwykłe adresy w internecie.",
+  "dluzej": "Program prosi o dane pod adresem, na przykład /klienci/15, i dostaje odpowiedź, zwykle w formacie JSON. Osobne metody oznaczają pobranie (GET), dodanie (POST), zmianę (PUT lub PATCH) i usunięcie (DELETE). Tak działa wiele usług, z którymi się łączysz.",
+  "poCo": "Gdy ktoś mówi, że ma REST API, wiesz, że da się podłączyć system standardowym sposobem i że dokumentacja powinna opisywać adresy.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Podłączcie to do naszego systemu.",
+      "lepiej": "Czy macie REST API? Proszę o dokumentację z listą adresów, przykładami zapytań i odpowiedzi oraz sposobem uwierzytelniania."
+    },
+    {
+      "slabo": "Zrób integrację.",
+      "lepiej": "Napisz integrację z REST API sklepu: pobieranie zamówień z ostatnich 24 godzin, obsługa błędów i ponowienia, zapis do bazy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "endpoint", "json", "kontrakt-api"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

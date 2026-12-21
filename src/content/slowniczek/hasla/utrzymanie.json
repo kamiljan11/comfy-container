@@ -1,0 +1,31 @@
+{
+  "slug": "utrzymanie",
+  "haslo": "utrzymanie",
+  "en": "maintenance",
+  "czescMowy": "rzecz.",
+  "krotko": "Praca po wdrożeniu: poprawki, aktualizacje i czuwanie, żeby program dalej działał.",
+  "dluzej": "Oddanie programu to nie koniec. Biblioteki się starzeją, serwery trzeba aktualizować, zdarzają się awarie i drobne prośby o zmiany. Utrzymanie to umowa i budżet na tę pracę, zwykle miesięczny.",
+  "poCo": "Wiesz, że w ofercie ma być osobna pozycja utrzymania, bo bez niej nikt nie odpowiada za awarię w piątek wieczorem.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile kosztuje strona?",
+      "lepiej": "Poza ceną budowy proszę o wycenę utrzymania: co obejmuje opłata miesięczna, ile godzin poprawek w niej jest, jak szybko reagujecie na awarię i jak wygląda aktualizacja zabezpieczeń."
+    },
+    {
+      "slabo": "Czy będzie wsparcie po wdrożeniu?",
+      "lepiej": "Czy w ramach utrzymania są kopie zapasowe, monitoring i aktualizacje, a co jest płatne osobno?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sla", "monitoring", "backup", "hotfix"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

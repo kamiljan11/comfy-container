@@ -1,0 +1,35 @@
+{
+  "slug": "kontenery",
+  "haslo": "kontenery",
+  "en": "containers",
+  "czescMowy": "rzecz.",
+  "krotko": "Spakowany program razem ze wszystkim, czego potrzebuje, który działa tak samo wszędzie.",
+  "dluzej": "Kontener to paczka z programem i jego ustawieniami. Uruchomisz ją na laptopie, serwerze testowym i produkcyjnym i zachowa się tak samo. Znika problem, że u mnie działa, a u Ciebie nie. Najczęściej używanym narzędziem jest Docker.",
+  "poCo": "Gdy wykonawca mówi, że aplikacja jest w kontenerach, wiesz, że przeniesienie jej na inny serwer jest prostsze.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "U mnie działa, na serwerze nie.",
+      "lepiej": "Spakuj aplikację w kontener, żeby środowisko testowe i produkcyjne były takie same. Opisz, jak ją uruchomić jednym poleceniem."
+    },
+    {
+      "slabo": "Czy możemy zmienić hosting?",
+      "lepiej": "Czy aplikacja jest w kontenerach? Co trzeba zrobić, żeby przenieść ją do innego dostawcy?"
+    },
+    {
+      "slabo": "Chcemy uruchomić to u siebie.",
+      "lepiej": "Przygotuj plik, który uruchomi aplikację, bazę i usługi pomocnicze lokalnie jednym poleceniem, razem z krótką instrukcją."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["serverless", "hosting", "ci-cd", "srodowisko"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

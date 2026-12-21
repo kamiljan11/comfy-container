@@ -1,0 +1,33 @@
+{
+  "slug": "worktree",
+  "haslo": "worktree",
+  "en": "git worktree",
+  "wymowa": "łorktri",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobny folder z tym samym projektem na innej gałęzi, żeby pracować równolegle bez kolizji.",
+  "dluzej": "Zwykle jeden folder projektu to jedna gałąź. Worktree to druga kopia roboczego folderu podpięta do tego samego repozytorium. Dwóch agentów może pracować w dwóch folderach i nie nadpisują sobie plików.",
+  "poCo": "Gdy kilka sesji AI pracuje nad jednym projektem, worktree zapobiega sytuacji, w której dwie zmieniają ten sam plik naraz.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Pracuj nad dwiema funkcjami naraz.",
+      "lepiej": "Dla każdej funkcji utwórz osobny worktree na własnej gałęzi. Nie pracuj w głównym folderze i po skończeniu usuń worktree, który nie jest już potrzebny.",
+      "dlaczego": "Osobne foldery, osobne gałęzie, brak kolizji."
+    },
+    {
+      "slabo": "Czy ktoś jeszcze pracuje w tym repo?",
+      "lepiej": "Pokaż listę worktree i otwartych gałęzi. Powiedz, które są zmergowane i można je usunąć."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["galaz", "repozytorium", "merge", "subagent"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

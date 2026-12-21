@@ -1,0 +1,32 @@
+{
+  "slug": "plik-instrukcji-agenta",
+  "haslo": "plik instrukcji agenta",
+  "en": "agent instructions file",
+  "czescMowy": "rzecz.",
+  "krotko": "Plik w projekcie, w którym zapisujesz AI zasady pracy, żeby nie powtarzać ich za każdym razem.",
+  "dluzej": "Agent AI zaczyna każdą sesję bez pamięci o tym, jak pracujesz. W takim pliku, na przykład CLAUDE.md albo AGENTS.md, wpisujesz stałe zasady: jakiego stylu używać, czego nie ruszać, jak uruchomić testy. Agent czyta go na starcie.",
+  "poCo": "Raz opisane zasady działają przy każdej sesji. Nowa osoba lub AI wchodzą do projektu bez tłumaczenia od zera.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Pamiętaj, że piszemy po polsku i nie ruszamy bazy.",
+      "lepiej": "Utwórz plik instrukcji dla agenta. Wpisz: komunikaty dla użytkownika po polsku, nie zmieniamy plików w folderze „baza”, testy uruchamiamy poleceniem „npm test” przed zakończeniem pracy.",
+      "dlaczego": "Zasady zapisane raz zamiast powtarzania w czacie."
+    },
+    {
+      "slabo": "Dlaczego AI znowu zmieniło ten plik?",
+      "lepiej": "Dopisz do pliku instrukcji regułę: nigdy nie edytuj pliku konfiguracji bez mojej zgody, a przed zmianą napisz, co chcesz zmienić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "prompt-systemowy", "kontekst", "readme"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

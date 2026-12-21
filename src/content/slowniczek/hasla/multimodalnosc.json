@@ -1,0 +1,35 @@
+{
+  "slug": "multimodalnosc",
+  "haslo": "multimodalność",
+  "en": "multimodality",
+  "czescMowy": "rzecz.",
+  "krotko": "Gdy AI rozumie nie tylko tekst, ale też zdjęcia, głos i pliki.",
+  "dluzej": "Możesz napisać pytanie, nagrać je głosem albo zrobić zdjęcie i zapytać, co na nim jest. To to samo AI, tylko dostaje różne rodzaje danych. Nie każdy model i nie każda wersja umie wszystko, więc sprawdź, co potrafi Twój czat.",
+  "poCo": "Zamiast opisywać słowami zepsuty zawór albo pismo z urzędu, robisz zdjęcie i pytasz.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co to jest?",
+      "lepiej": "Na zdjęciu jest etykieta z lekarstwa. Przepisz tekst i wyjaśnij prostymi słowami, jak je brać. Jeśli czegoś nie widać, napisz, czego brakuje. Dawkowanie i tak sprawdzę w ulotce."
+    },
+    {
+      "slabo": "Pomóż mi z tym rachunkiem.",
+      "lepiej": "Na zdjęciu jest rachunek za prąd. Wypisz w tabeli pozycje i kwoty, i powiedz, która jest największa."
+    },
+    {
+      "slabo": "Opowiem Ci, co się stało.",
+      "lepiej": "(nagrywasz głosem) Wysłuchaj mnie, a potem napisz krótkie podsumowanie w trzech punktach i zapytaj o to, czego nie zrozumiałeś."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zdjecie-w-czacie", "tryb-glosowy", "generowanie-obrazu", "model-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

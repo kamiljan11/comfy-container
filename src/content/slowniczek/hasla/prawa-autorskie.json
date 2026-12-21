@@ -1,0 +1,35 @@
+{
+  "slug": "prawa-autorskie",
+  "haslo": "przeniesienie praw autorskich",
+  "en": "copyright transfer",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis w umowie, że po zapłacie kod należy do Ciebie, a nie do wykonawcy.",
+  "dluzej": "Kod jest utworem, więc prawa do niego ma twórca albo firma, która go zatrudnia. Żeby system był Twój, umowa musi przenosić autorskie prawa majątkowe, i to na piśmie. Zapisz, od kiedy (zwykle po zapłacie), na jakich polach eksploatacji i co z gotowymi bibliotekami, które zostają na swoich licencjach.",
+  "poCo": "Bez tego zapisu możesz płacić za system, którego nie wolno Ci zmieniać ani przekazać innemu wykonawcy. Poproś prawnika o sprawdzenie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podpiszmy umowę.",
+      "lepiej": "Czy umowa przenosi autorskie prawa majątkowe na nas? Od kiedy, na jakich polach eksploatacji i czy obejmuje też kod napisany przez AI?"
+    },
+    {
+      "slabo": "Wykonawca używa gotowych bibliotek.",
+      "lepiej": "Poproszę o listę bibliotek i licencji użytych w projekcie. Które mają ograniczenia dla użycia komercyjnego?"
+    },
+    {
+      "slabo": "Co jeśli zmienimy firmę?",
+      "lepiej": "Zapisz w umowie prawo do zmiany wykonawcy: pełny dostęp do kodu, dokumentacji i środowisk po zapłacie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["licencja", "nda", "prawnik-it", "outsourcing"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "kryteria-akceptacji",
+  "haslo": "kryteria akceptacji",
+  "en": "acceptance criteria",
+  "czescMowy": "rzecz.",
+  "krotko": "Warunki, które konkretna funkcja musi spełnić, żeby ją odebrać.",
+  "dluzej": "Zamiast „zrób logowanie” piszesz: da się zalogować mailem i hasłem, błędne hasło pokazuje komunikat, po trzech błędnych próbach trzeba odczekać kilka minut. Każdy punkt da się sprawdzić: tak albo nie. Bez nich każda strona inaczej rozumie słowo „gotowe”.",
+  "poCo": "Wiesz, kiedy możesz odebrać pracę i na co się umówiłeś z wykonawcą albo z AI.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób koszyk w sklepie.",
+      "lepiej": "Zrób koszyk w sklepie. Kryteria akceptacji: da się dodać i usunąć produkt, suma przelicza się sama, pusty koszyk pokazuje komunikat. Po skończeniu sprawdź każdy punkt i napisz tak albo nie.",
+      "dlaczego": "AI ma checklistę, a Ty możesz ją odhaczyć."
+    },
+    {
+      "slabo": "Czy to już gotowe?",
+      "lepiej": "Przejdź po kryteriach akceptacji jeden po drugim i przy każdym napisz, czy jest spełnione i skąd to wiesz."
+    },
+    {
+      "slabo": "(na spotkaniu) Zrobicie to do piątku?",
+      "lepiej": "Zanim zaczniecie, spiszmy kryteria akceptacji dla tego zadania. Po czym poznamy, że jest skończone?",
+      "dlaczego": "Rozmowa o odbiorze przed pracą, a nie po niej."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["user-story", "protokol-odbioru", "definicja-ukonczenia", "uat"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

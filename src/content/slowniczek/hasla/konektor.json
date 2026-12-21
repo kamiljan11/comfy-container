@@ -1,0 +1,32 @@
+{
+  "slug": "konektor",
+  "haslo": "konektor",
+  "en": "connector",
+  "czescMowy": "rzecz.",
+  "krotko": "Połączenie, dzięki któremu czat może zajrzeć do innej aplikacji, na przykład do poczty lub kalendarza.",
+  "dluzej": "Normalnie czat widzi tylko to, co mu napiszesz. Konektor pozwala mu, za Twoją zgodą, odczytać dane z innej usługi: pocztę, dysk lub kalendarz. Dzięki temu pytasz o swoje sprawy, nie przeklejając ich ręcznie.",
+  "poCo": "Przed połączeniem sprawdzasz, do czego dokładnie konektor ma dostęp i czy może tylko czytać, czy też zmieniać. Dostęp możesz odebrać w ustawieniach.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co mam jutro w kalendarzu?",
+      "lepiej": "Korzystając z konektora do kalendarza, pokaż moje jutrzejsze spotkania i zaznacz te, które nachodzą na siebie. Nic nie zmieniaj, tylko odczytaj.",
+      "dlaczego": "Zaznaczasz, że ma tylko czytać."
+    },
+    {
+      "slabo": "Przejrzyj moją pocztę.",
+      "lepiej": "Znajdź w poczcie maile od ostatnich 7 dni, na które nie odpowiedziałem, i zrób listę z nadawcą i tematem. Nie wysyłaj niczego."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["mcp", "agent-ai", "api", "prywatnosc-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "retencja-danych",
+  "haslo": "retencja danych",
+  "en": "data retention",
+  "czescMowy": "rzecz.",
+  "krotko": "Jak długo wolno i trzeba trzymać dane osobowe, a kiedy je usunąć.",
+  "dluzej": "Dane trzymasz tak długo, jak potrzeba do celu, dla którego je zebrano, albo jak wymaga prawo, na przykład przy fakturach. Tak wynika z RODO. Potem je usuwasz lub anonimizujesz, także z kopii zapasowych. Okresy ustala się z prawnikiem, nie z programistą.",
+  "poCo": "System, który niczego nie usuwa, z roku na rok trzyma więcej danych, za które odpowiadasz. Termin przechowywania ustalasz na początku projektu.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zbieramy dane klientów.",
+      "lepiej": "Jak długo system trzyma dane klientów po zakończeniu współpracy? Dodajcie automatyczne usuwanie po okresie, który ustalimy z prawnikiem."
+    },
+    {
+      "slabo": "Klient prosi o usunięcie danych.",
+      "lepiej": "Opiszcie, jak usuniemy dane jednego klienta z bazy, plików i kopii zapasowych oraz jak to potwierdzimy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backup", "prawnik-it", "audit-log", "baza-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

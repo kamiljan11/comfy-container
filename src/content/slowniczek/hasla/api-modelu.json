@@ -1,0 +1,32 @@
+{
+  "slug": "api-modelu",
+  "haslo": "API modelu językowego",
+  "en": "LLM API",
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób, w jaki Twój program rozmawia z AI bez otwierania czatu.",
+  "dluzej": "Zamiast pisać w okienku, program wysyła do modelu pytanie przez API i dostaje odpowiedź. Tak działają czatboty na stronach i funkcje AI w aplikacjach. Płaci się zwykle za ilość przetworzonego tekstu, liczoną w tokenach.",
+  "poCo": "Wiesz, że AI w aplikacji to osobna usługa z kosztem i limitami, a nie to samo co Twoja subskrypcja czatu.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj AI do mojej aplikacji.",
+      "lepiej": "Dodaj do aplikacji wywołanie API modelu językowego, które streszcza wiadomość klienta. Klucz API trzymaj w zmiennej środowiskowej, nie w kodzie.",
+      "dlaczego": "Klucz API to hasło, którego nie wolno pokazywać."
+    },
+    {
+      "slabo": "Rachunek za AI jest wysoki.",
+      "lepiej": "Policz średnią liczbę tokenów na jedno wywołanie API i zaproponuj, jak ją zmniejszyć bez pogorszenia odpowiedzi."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "token", "model-ai", "sekrety"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

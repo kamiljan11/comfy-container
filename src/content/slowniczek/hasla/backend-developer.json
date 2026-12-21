@@ -1,0 +1,31 @@
+{
+  "slug": "backend-developer",
+  "haslo": "backend developer",
+  "czescMowy": "rzecz.",
+  "krotko": "Programista od części niewidocznej dla użytkownika: serwera, danych i logiki.",
+  "dluzej": "Pracuje nad tym, co dzieje się za ekranem: zapisem zamówień, logowaniem, bazą danych, połączeniami z innymi systemami. Użytkownik nie widzi jego pracy, dopóki coś nie przestanie działać.",
+  "poCo": "Wiesz, kogo szukać, gdy potrzebujesz bazy, logowania, płatności albo połączenia z innym systemem.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Potrzebuję programisty do aplikacji.",
+      "lepiej": "Szukam backend developera do aplikacji z logowaniem, bazą danych i płatnościami online. Jakie doświadczenie jest potrzebne i jak to sprawdzić?",
+      "dlaczego": "Zawężasz rolę."
+    },
+    {
+      "slabo": "Kto zajmie się tą częścią?",
+      "lepiej": "Czy ta zmiana wymaga pracy backend developera, czy wystarczy frontend? Co dokładnie trzeba zmienić po stronie serwera?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["frontend-developer", "fullstack-developer", "frontend-i-backend", "baza-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

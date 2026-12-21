@@ -1,0 +1,37 @@
+{
+  "slug": "oszustwo-z-ai",
+  "haslo": "oszustwo z AI",
+  "en": "AI scams",
+  "czescMowy": "rzecz.",
+  "krotko": "Wiadomość albo telefon, w którym AI pomogło oszustowi brzmieć wiarygodnie.",
+  "dluzej": "AI pisze bezbłędne maile i SMS-y w każdym języku, a z krótkiego nagrania potrafi podrobić głos znajomej osoby. Dobra polszczyzna niczego więc nie dowodzi. Takie wyłudzanie danych fachowo nazywa się phishingiem.",
+  "poCo": "Stare zasady dalej działają: nie klikasz linków z prośbą o logowanie lub płatność i oddzwaniasz na numer, który znasz.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dostałem SMS od banku.",
+      "lepiej": "Oto wiadomość, którą dostałem (wklejasz). Napisz, czy może to być oszustwo, na jakie sygnały zwrócić uwagę i co zrobić, żeby bezpiecznie to sprawdzić.",
+      "dlaczego": "Czat pomaga ocenić, ale decyzja jest Twoja."
+    },
+    {
+      "slabo": "Dzwoni ktoś, kto brzmi jak mój syn.",
+      "lepiej": "Jakie pytania kontrolne mogę zadać osobie, która dzwoni i prosi o pieniądze, żeby sprawdzić, czy to naprawdę ona? Zaproponuj też ustalone hasło rodzinne.",
+      "dlaczego": "Hasło ustalone wcześniej wygrywa z podrobionym głosem."
+    },
+    {
+      "slabo": "Czy ten link jest bezpieczny?",
+      "lepiej": "Nie klikam linku. Powiedz, po czym poznać fałszywą stronę banku i jak wejść na prawdziwą z aplikacji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deepfake", "klon-glosu", "prywatnosc-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

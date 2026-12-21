@@ -1,0 +1,31 @@
+{
+  "slug": "prototyp",
+  "haslo": "prototyp",
+  "en": "prototype",
+  "czescMowy": "rzecz.",
+  "krotko": "Wczesna, uproszczona wersja do obejrzenia i kliknięcia, zanim powstanie prawdziwy system.",
+  "dluzej": "Pokazuje, jak coś ma wyglądać i działać, ale często nie ma prawdziwych danych ani zabezpieczeń. Służy do rozmowy i do wyłapania nieporozumień wcześnie, kiedy zmiana kosztuje mało. Nie zakładaj, że da się go po prostu dokończyć do produktu.",
+  "poCo": "Dzięki prototypowi widzisz pomysł, zanim zapłacisz za cały system.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcemy aplikację do rezerwacji.",
+      "lepiej": "Zróbcie najpierw prototyp: trzy ekrany (wybór terminu, dane, potwierdzenie), bez prawdziwej bazy. Pokażemy go pięciu klientom, zanim ruszy budowa."
+    },
+    {
+      "slabo": "Czy to już jest gotowy produkt?",
+      "lepiej": "Co z tego prototypu da się użyć w produkcie, a co trzeba napisać od nowa? Proszę o odpowiedź osobno dla ekranów, kodu i danych."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["poc", "mvp", "vibe-coding", "warsztat-discovery"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

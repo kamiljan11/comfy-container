@@ -1,0 +1,31 @@
+{
+  "slug": "embeddingi",
+  "haslo": "embeddingi",
+  "en": "embeddings",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis znaczenia tekstu jako listy liczb, żeby komputer mógł porównywać sensy.",
+  "dluzej": "Model AI zamienia zdanie na długą listę liczb tak, że zdania o podobnym sensie dostają podobne liczby. Dzięki temu komputer znajdzie „jak anulować zamówienie” pod hasłem „rezygnacja z zakupu”. Embeddingi trzyma się w bazie wektorowej.",
+  "poCo": "Rozumiesz, na czym polega wyszukiwanie po znaczeniu i czemu zmiana modelu embeddingów oznacza przeliczenie wszystkiego od nowa.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Chcę wyszukiwać podobne dokumenty.",
+      "lepiej": "Zaproponuj, jak znajdować podobne opisy produktów przez embeddingi: jakiego modelu użyć, jak zapisać wektory i jak na 20 przykładowych zapytaniach sprawdzić, czy wyniki są trafne."
+    },
+    {
+      "slabo": "Zmień model na nowszy.",
+      "lepiej": "Co się stanie z istniejącymi embeddingami, jeśli zmienimy model? Rozpisz plan przeliczenia i sposób sprawdzenia, że wyszukiwanie nie pogorszyło się."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-wektorowa", "rag", "chunking", "wyszukiwanie-pelnotekstowe"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

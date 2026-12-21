@@ -1,0 +1,32 @@
+{
+  "slug": "generowanie-obrazu",
+  "haslo": "generowanie obrazu",
+  "en": "image generation",
+  "czescMowy": "rzecz.",
+  "krotko": "AI tworzy nowy obraz na podstawie Twojego opisu słowami.",
+  "dluzej": "Opisujesz, co ma być na obrazku, a AI tworzy nowy obraz, którego wcześniej nie było. Im dokładniejszy opis, tym bliżej Twojego pomysłu. Zdarzają się błędy, na przykład w napisach albo w dłoniach.",
+  "poCo": "Piszesz konkretnie: co, w jakim stylu, w jakim formacie. Sprawdzasz, czy możesz użyć obrazu komercyjnie, zanim wrzucisz go do oferty.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Narysuj kota.",
+      "lepiej": "Narysuj rudego kota śpiącego na parapecie przy deszczowym oknie, w stylu akwareli, poziomy format, bez napisów na obrazku.",
+      "dlaczego": "Opis zawiera scenę, styl i format."
+    },
+    {
+      "slabo": "Zrób grafikę na post.",
+      "lepiej": "Zrób grafikę na post o ofercie kawy: filiżanka z parą, ciepłe kolory, miejsce na tekst u góry. Kwadratowy format."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["generowanie-wideo", "prompt", "prawa-autorskie", "oznaczenie-tresci-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

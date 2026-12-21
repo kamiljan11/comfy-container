@@ -1,0 +1,35 @@
+{
+  "slug": "rollback",
+  "haslo": "rollback",
+  "wymowa": "rolbek",
+  "czescMowy": "rzecz.",
+  "krotko": "Cofnięcie zmiany i powrót do poprzedniej, działającej wersji.",
+  "dluzej": "Po wdrożeniu nowej wersji okazuje się, że coś nie działa. Rollback to szybki powrót do wersji sprzed zmiany, zanim ktoś znajdzie i naprawi błąd. Da się to zrobić tylko wtedy, gdy poprzednia wersja jest zachowana, a zmiany w bazie danych nie zniszczyły starych danych.",
+  "poCo": "Przed ważnym wdrożeniem pytasz, jak wygląda plan cofnięcia i ile to trwa, a nie tylko, czy wdrożenie się uda.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to wdrożenie jest bezpieczne?",
+      "lepiej": "Opisz plan rollbacku dla tego wdrożenia: jak wrócić do poprzedniej wersji, ile to potrwa i czy migracja bazy da się cofnąć."
+    },
+    {
+      "slabo": "Po aktualizacji strona nie działa.",
+      "lepiej": "Po ostatnim wdrożeniu strona zwraca błąd. Cofnij do poprzedniej wersji i dopiero potem szukaj przyczyny. Napisz, co dokładnie cofnąłeś."
+    },
+    {
+      "slabo": "Zmień strukturę bazy.",
+      "lepiej": "Zmień strukturę bazy tak, żeby stara wersja programu dalej z nią działała. Dzięki temu rollback kodu nie zepsuje danych."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["deploy", "migracja-bazy", "hotfix", "wersjonowanie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

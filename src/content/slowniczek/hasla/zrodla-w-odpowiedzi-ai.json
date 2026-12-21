@@ -1,0 +1,36 @@
+{
+  "slug": "zrodla-w-odpowiedzi-ai",
+  "haslo": "źródła w odpowiedzi AI",
+  "en": "sources and citations",
+  "czescMowy": "rzecz.",
+  "krotko": "Link albo nazwa dokumentu, z którego AI wzięło informację, żebyś mógł to sprawdzić.",
+  "dluzej": "Czat może podać, skąd coś wie: adres strony, tytuł dokumentu, numer strony. Samo podanie źródła nie jest dowodem. AI potrafi wskazać stronę, która nie istnieje, albo taką, która mówi coś innego. Dopiero klik i przeczytanie potwierdzają odpowiedź.",
+  "poCo": "Przy zdrowiu, pieniądzach i urzędach prosisz o źródło i klikasz w nie, zanim cokolwiek zrobisz.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile wynosi ulga na dziecko?",
+      "lepiej": "Ile wynosi ulga na dziecko w tym roku? Wyszukaj w internecie, podaj link do strony urzędu i cytat, z którego to wynika. Jak nie znajdziesz, napisz, że nie znalazłeś.",
+      "dlaczego": "Cytat pozwala szybko znaleźć miejsce na stronie."
+    },
+    {
+      "slabo": "Czy ten lek można łączyć z alkoholem?",
+      "lepiej": "Czy ten lek można łączyć z alkoholem? Odpowiedz tylko na podstawie ulotki, którą wkleiłem, i wskaż zdanie, z którego to wynika."
+    },
+    {
+      "slabo": "Podaj źródła.",
+      "lepiej": "Przy każdej liczbie w odpowiedzi dopisz, skąd ją wziąłeś. Jak to Twoje przypuszczenie, oznacz je słowem „zgaduję”."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["halucynacja", "wyszukiwanie-w-sieci", "rag", "data-odciecia-wiedzy"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

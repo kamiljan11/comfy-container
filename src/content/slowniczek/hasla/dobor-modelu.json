@@ -1,0 +1,32 @@
+{
+  "slug": "dobor-modelu",
+  "haslo": "dobór modelu do zadania",
+  "en": "model routing",
+  "czescMowy": "rzecz.",
+  "krotko": "Wybór mniejszego albo większego modelu AI zależnie od tego, jak trudne jest zadanie.",
+  "dluzej": "Do prostych rzeczy, jak sortowanie czy krótkie streszczenie, wystarcza tańszy i szybszy model. Do trudnych, jak planowanie czy szukanie błędu, bierzesz mocniejszy. System może to robić sam, kierując każde zadanie do odpowiedniego modelu.",
+  "poCo": "Płacisz mniej i czekasz krócej, a ciężki model zostaje tam, gdzie naprawdę jest potrzebny.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Użyj najlepszego modelu do wszystkiego.",
+      "lepiej": "Zaproponuj, które zadania w tym systemie wymagają mocnego modelu, a z którymi poradzi sobie mały. Uzasadnij każdy wybór kosztem i jakością.",
+      "dlaczego": "Mały model do prostych rzeczy oszczędza pieniądze i czas."
+    },
+    {
+      "slabo": "Dlaczego to tyle kosztuje?",
+      "lepiej": "Pokaż, ile kosztuje każde wywołanie modelu w podziale na zadania, i wskaż te, które da się przenieść na tańszy model bez straty jakości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "token", "model-z-rozumowaniem", "api-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "uwierzytelnianie-i-autoryzacja",
+  "haslo": "uwierzytelnianie i autoryzacja",
+  "en": "authentication and authorization",
+  "czescMowy": "rzecz.",
+  "krotko": "Pierwsze sprawdza, kim jesteś. Drugie sprawdza, co Ci wolno.",
+  "dluzej": "Uwierzytelnianie to logowanie: system potwierdza, że jesteś tą osobą. Autoryzacja to uprawnienia: system decyduje, które dane i funkcje są dla Ciebie. Można być poprawnie zalogowanym i mimo to nie mieć prawa do cudzych faktur.",
+  "poCo": "Przy zamawianiu aplikacji pytasz o oba. Samo logowanie nie wystarczy, jeśli każdy zalogowany widzi cudze dane.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj logowanie.",
+      "lepiej": "Dodaj logowanie mailem i hasłem. Potem opisz osobno, kto co może zobaczyć: zwykły użytkownik tylko swoje zamówienia, administrator wszystkie.",
+      "dlaczego": "Logowanie i uprawnienia to dwa osobne zadania."
+    },
+    {
+      "slabo": "Czy nasza aplikacja jest bezpieczna?",
+      "lepiej": "Przejrzyj aplikację pod kątem autoryzacji. Dla każdej strony i endpointu napisz, kto ma do niego dostęp i czy serwer to sprawdza, a nie tylko ukrywa przycisk."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy wielu firmach w jednym systemie dochodzi izolacja danych: reguły na poziomie bazy pilnują, żeby klient A nie widział klienta B."
+    }
+  ],
+  "powiazane": ["oauth", "idor", "najmniejsze-uprawnienia", "audit-log"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

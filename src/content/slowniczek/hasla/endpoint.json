@@ -1,0 +1,32 @@
+{
+  "slug": "endpoint",
+  "haslo": "endpoint",
+  "wymowa": "endpojnt",
+  "czescMowy": "rzecz.",
+  "krotko": "Konkretny adres w systemie, pod który program wysyła prośbę i dostaje odpowiedź.",
+  "dluzej": "Jak okienko w urzędzie przeznaczone do jednej sprawy. Jeden endpoint zwraca listę produktów, inny przyjmuje zamówienie, jeszcze inny sprawdza logowanie. Z endpointów składa się API.",
+  "poCo": "Rozumiesz rozmowę o API: lista endpointów to lista tego, co system potrafi zrobić dla innych programów.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ma być połączenie z magazynem.",
+      "lepiej": "Wypisz endpointy, które będą potrzebne do połączenia ze sklepem: nazwa, co robi, co przyjmuje i co zwraca.",
+      "dlaczego": "Lista endpointów pokazuje zakres integracji."
+    },
+    {
+      "slabo": "Coś nie działa w API.",
+      "lepiej": "Który endpoint zwraca błąd? Podaj jego adres, wysłane dane i odpowiedź, którą dostajemy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["api", "rest", "kontrakt-api"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

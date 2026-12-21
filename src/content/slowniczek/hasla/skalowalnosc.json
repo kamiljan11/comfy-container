@@ -1,0 +1,31 @@
+{
+  "slug": "skalowalnosc",
+  "haslo": "skalowalność",
+  "en": "scalability",
+  "czescMowy": "rzecz.",
+  "krotko": "Zdolność systemu do obsłużenia większego ruchu bez przepisywania go od nowa.",
+  "dluzej": "Jeśli dziś korzysta z aplikacji 100 osób, a jutro 10 000, system skalowalny to udźwignie, dokładając moc, a nie zaczynając od zera. Nie każdy projekt tego potrzebuje na starcie. Przedwczesne skalowanie kosztuje czas i pieniądze.",
+  "poCo": "Wiesz, że pytasz „przy jakim ruchu to przestanie wystarczać”, zamiast płacić za system na miliony użytkowników, których jeszcze nie masz.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób, żeby działało dla wielu osób.",
+      "lepiej": "Oceń, co w mojej aplikacji pierwsze przestanie wystarczać, gdy użytkowników będzie 10 razy więcej: baza, serwer czy zewnętrzne usługi. Zaproponuj najtańszy pierwszy krok."
+    },
+    {
+      "slabo": "Czy to jest skalowalne?",
+      "lepiej": "Opisz krok po kroku test obciążeniowy: przy ilu równoczesnych użytkownikach strona zwalnia i co jest wąskim gardłem?"
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["waskie-gardlo", "load-balancer", "cache", "yagni"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

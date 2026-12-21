@@ -1,0 +1,31 @@
+{
+  "slug": "sql-injection",
+  "haslo": "SQL injection",
+  "wymowa": "es kju el indżekszyn",
+  "czescMowy": "rzecz.",
+  "krotko": "Atak, w którym ktoś wpisuje w formularz polecenie dla bazy danych zamiast zwykłego tekstu.",
+  "dluzej": "Jeśli program wkleja to, co wpisał użytkownik, prosto do polecenia dla bazy, sprytny wpis może kazać bazie ujawnić lub skasować dane. Obrona to zapytania z parametrami, w których wpisany tekst jest tylko danymi, nigdy poleceniem. Kod z AI też trzeba o to sprawdzić.",
+  "poCo": "Prosisz o sprawdzenie, czy formularze i wyszukiwarka są odporne, zanim ktoś sprawdzi to za Ciebie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy ten formularz jest bezpieczny?",
+      "lepiej": "Sprawdź cały kod pod kątem SQL injection: gdzie tekst od użytkownika trafia do zapytań bazy? Popraw na zapytania z parametrami i pokaż zmiany."
+    },
+    {
+      "slabo": "Zrób wyszukiwarkę w bazie.",
+      "lepiej": "Zrób wyszukiwarkę, która używa zapytań parametrycznych, bez sklejania tekstu użytkownika w SQL. Dodaj test z wpisem zawierającym apostrof i średnik."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["baza-relacyjna", "prompt-injection", "formularz-html", "code-review"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

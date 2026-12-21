@@ -1,0 +1,36 @@
+{
+  "slug": "zmienna",
+  "haslo": "zmienna",
+  "en": "variable",
+  "czescMowy": "rzecz.",
+  "krotko": "Nazwane pudełko w programie, w którym trzymasz wartość, żeby jej później użyć.",
+  "dluzej": "Piszesz na przykład cena = 50, a potem program używa słowa „cena” zamiast liczby. Zmieniasz wartość w jednym miejscu i zmienia się wszędzie. Nazwa zmiennej powinna mówić, co w niej jest, bo to ułatwia czytanie kodu.",
+  "poCo": "Czytasz kod od AI bez strachu: widzisz nazwę i wiesz, co się za nią kryje. Możesz też poprosić o lepsze nazwy.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wyjaśnij mi ten kod.",
+      "lepiej": "Wyjaśnij mi ten kod linia po linii. Przy każdej zmiennej napisz, co w niej jest i skąd się wzięła.",
+      "dlaczego": "Mapa: co jest czym."
+    },
+    {
+      "slabo": "Zmień cenę w programie.",
+      "lepiej": "Cena jest wpisana w kilku miejscach. Zrób z niej jedną zmienną o jasnej nazwie, żebym mógł zmienić ją w jednym miejscu."
+    },
+    {
+      "slabo": "Kod jest nieczytelny.",
+      "lepiej": "Zmień nazwy zmiennych tak, żeby każda mówiła, co przechowuje. Nie zmieniaj działania programu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zasieg-zmiennej", "funkcja", "json", "klasa"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

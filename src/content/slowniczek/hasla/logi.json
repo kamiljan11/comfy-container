@@ -1,0 +1,32 @@
+{
+  "slug": "logi",
+  "haslo": "logi",
+  "en": "logs",
+  "czescMowy": "rzecz.",
+  "krotko": "Dziennik programu: zapisane, co się wydarzyło i kiedy, także gdy coś poszło nie tak.",
+  "dluzej": "Program zapisuje zdarzenia: ktoś się zalogował, płatność nie przeszła, serwer zgłosił błąd. Po awarii logi pozwalają odtworzyć, co się stało. Nie wolno w nich zapisywać haseł ani danych, których nie trzeba trzymać.",
+  "poCo": "Gdy coś nie działa, prosisz wykonawcę o logi z tego momentu. Bez nich zostaje zgadywanie.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Strona wczoraj nie działała.",
+      "lepiej": "Przejrzyj logi z wczoraj między 14:00 a 15:00 i wskaż pierwszy błąd, który się pojawił, oraz co go wywołało.",
+      "dlaczego": "Podajesz przedział czasu i cel."
+    },
+    {
+      "slabo": "Czy logujemy zbyt dużo?",
+      "lepiej": "Sprawdź, czy w logach nie zapisują się hasła, tokeny ani dane osobowe, i zaproponuj, co usunąć."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monitoring", "obserwowalnosc", "traceback", "audit-log"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

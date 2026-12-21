@@ -1,0 +1,37 @@
+{
+  "slug": "ai-assisted-coding",
+  "haslo": "AI-assisted coding",
+  "wymowa": "ej aj asistid koding",
+  "czescMowy": "rzecz.",
+  "krotko": "Programowanie, w którym AI pisze kod, a człowiek nim kieruje i sprawdza wynik.",
+  "dluzej": "Opisujesz słowami, co ma powstać, AI proponuje kod, a Ty czytasz, uruchamiasz i poprawiasz. To nie to samo co zlecić wszystko AI i nie patrzeć. Człowiek zostaje odpowiedzialny za to, co trafia do ludzi.",
+  "poCo": "Wiesz, że kod od AI trzeba sprawdzić jak kod od człowieka. Rozmowa z software housem o tym, kto za co odpowiada, jest wtedy prostsza.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz mi aplikację do zapisów.",
+      "lepiej": "Napisz formularz zapisów na zajęcia w jednym pliku HTML. Wyjaśnij krótko, co robi każda część, a na końcu napisz, co sprawdziłeś, a czego nie.",
+      "dlaczego": "Prosisz o wynik, który da się zweryfikować."
+    },
+    {
+      "slabo": "Dodaj logowanie.",
+      "lepiej": "Zanim dodasz logowanie, opisz plan w 5 punktach i wskaż, co może się zepsuć. Zmieniaj tylko pliki związane z logowaniem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większym zespole to proces: recenzja kodu, testy w CI i jasny podział, co może zmienić AI, a co tylko człowiek."
+    }
+  ],
+  "powiazane": ["vibe-coding", "code-review", "testy-automatyczne", "plan-przed-kodem"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

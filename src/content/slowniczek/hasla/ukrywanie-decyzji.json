@@ -1,0 +1,40 @@
+{
+  "slug": "ukrywanie-decyzji",
+  "haslo": "ukrywanie informacji",
+  "en": "information hiding",
+  "czescMowy": "rzecz.",
+  "krotko": "Zasada podziału programu: to, co się często zmienia, chowa się w jednym miejscu.",
+  "dluzej": "Zasadę opisał David Parnas w 1972 roku. Zamiast dzielić program według kolejnych kroków, dzielisz go według decyzji, które mogą się zmienić: dostawca płatności, format danych, reguły rabatów. Każda taka decyzja siedzi w jednym module, a reszta programu jej nie zna, więc zmiana dotyka jednego miejsca.",
+  "poCo": "Pytasz, co się zmieni najczęściej, i prosisz, żeby to było schowane w jednym miejscu. Wymiana dostawcy dotyka wtedy jednego modułu, a nie całej aplikacji.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zintegruj płatności.",
+      "lepiej": "Zintegruj płatności tak, żeby dostawca był schowany w jednym module. Reszta aplikacji ma znać tylko nasz interfejs, nie nazwy z API dostawcy."
+    },
+    {
+      "slabo": "Zmieniamy reguły rabatów co miesiąc.",
+      "lepiej": "Wydziel reguły rabatów do jednego modułu albo pliku z danymi, żeby zmiana rabatu nie wymagała zmiany w trzech miejscach."
+    },
+    {
+      "slabo": "Co się zmieni najczęściej?",
+      "lepiej": "Zanim zaprojektujesz strukturę, wypisz 5 decyzji, które mogą się zmienić w ciągu roku, i przy każdej wskaż moduł, w którym ją schowasz."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "monolit-modularny",
+    "warstwa-antykorupcyjna",
+    "vendor-lock-in",
+    "architektura-systemu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}
