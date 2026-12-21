@@ -4,19 +4,20 @@
   "en": "IT lawyer",
   "czescMowy": "rzecz.",
   "krotko": "Prawnik, który zna umowy i przepisy związane z oprogramowaniem, danymi i prawami autorskimi.",
-  "dluzej": "Pomaga przy umowie z software housem, ochronie danych, licencjach i tym, kto jest właścicielem kodu. Nie programuje, ale wie, jakie zapisy chronią Ciebie. Zwykle wchodzi na początku i przy odbiorze.",
+  "dluzej": "Pomaga przy umowie z software housem, ochronie danych, licencjach i tym, kto jest właścicielem kodu. Nie programuje, ale wie, jakie zapisy chronią Ciebie. Najbardziej przydaje się przed podpisaniem umowy i przy odbiorze.",
   "poCo": "Nie podpisujesz umowy na aplikację, nie wiedząc, do kogo należy kod i co z danymi klientów. Prawnik IT sprawdza takie rzeczy.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Czy ta umowa jest ok?",
-      "lepiej": "Przeczytaj tę umowę z software housem jak prawnik IT i wypisz zapisy o prawach autorskich, odpowiedzialności za błędy i danych osobowych, które warto omówić. Nie zastępuj prawnika, pokaż pytania.",
-      "dlaczego": "AI porządkuje pytania, decyzję prawną podejmuje człowiek."
+      "lepiej": "Wklejam niżej umowę z software housem na aplikację dla mojej firmy. Przeczytaj ją jak prawnik IT i wypisz zapisy o prawach autorskich, odpowiedzialności za błędy i karach umownych. Przy każdym napisz prostym językiem, co to znaczy dla mnie i o co zapytać. Przypomnienie: to materiał do rozmowy z prawnikiem.",
+      "dlaczego": "AI porządkuje pytania, a decyzję prawną podejmuje człowiek."
     },
     {
       "slabo": "Kto jest właścicielem kodu?",
-      "lepiej": "Wytłumacz prostymi słowami, czym różni się przeniesienie praw autorskich od licencji i o co zapytać wykonawcę przed podpisaniem."
+      "lepiej": "Zamawiam aplikację i wykonawca w umowie pisze o licencji, a ja myślałem, że kupuję kod. Wytłumacz prostymi słowami, czym różni się przeniesienie praw autorskich od licencji i o co zapytać wykonawcę przed podpisaniem. Odpowiedz w pięciu punktach.",
+      "dlaczego": "Opisujesz nieporozumienie, więc wyjaśnienie trafia w sedno."
     }
   ],
   "glebiej": [],

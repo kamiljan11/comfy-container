@@ -1,0 +1,41 @@
+{
+  "slug": "wtyczka",
+  "haslo": "wtyczka",
+  "en": "plugin",
+  "czescMowy": "rzecz.",
+  "krotko": "Mały dodatek, który dokłada nową funkcję do programu, strony albo przeglądarki.",
+  "dluzej": "Wtyczka (plugin) nie działa sama, tylko w większym programie, na przykład w WordPressie, przeglądarce lub czacie z AI. Instalujesz ją, a program dostaje nową umiejętność: formularz, płatności, tłumaczenie. Każda wtyczka to też kod kogoś obcego, więc nie jest bez ryzyka.",
+  "poCo": "Wtyczka często zastępuje zlecanie własnej funkcji. Zanim zapłacisz za dopisanie czegoś, sprawdź, czy już nie istnieje gotowa i aktualizowana.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jaką wtyczkę zainstalować?",
+      "lepiej": "Mam małą stronę na WordPressie i chcę dodać formularz rezerwacji. Zależy mi na rozwiązaniu, które dobrze działa na telefonie i regularnie jest aktualizowane. Podaj, na co zwrócić uwagę przy wyborze wtyczki, w 5 punktach, prostym językiem.",
+      "dlaczego": "Cel i oczekiwania pozwalają dostać kryteria, a nie przypadkową listę."
+    },
+    {
+      "slabo": "Czy ta wtyczka jest bezpieczna?",
+      "lepiej": "Chcę zainstalować wtyczkę do WordPressa, której autor ma mało opinii. Prowadzę sklep i boję się o dane klientów. Napisz krótką listę kontrolną, co sprawdzić przed instalacją: data ostatniej aktualizacji, liczba instalacji, opinie, uprawnienia.",
+      "dlaczego": "Prosisz o konkretną listę kontrolną zamiast ogólnej opinii."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["biblioteka", "cms", "konektor", "mcp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

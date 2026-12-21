@@ -10,12 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wrzuć to do głównego kodu.",
-      "lepiej": "Zrób merge mojej gałęzi do głównej, ale najpierw pokaż mi listę zmienionych plików i powiedz, czy są konflikty."
+      "slabo": "Połącz moje zmiany.",
+      "lepiej": "Pracujemy z kolegą nad stroną firmową, każdy na własnej gałęzi, i teraz muszę włączyć jego zmiany do głównej wersji. Poprowadź mnie przez merge krok po kroku, prostym językiem. Wypisz polecenia do wpisania i powiedz, co zrobić, gdy pojawi się konflikt. Zależy mi, żeby nie stracić niczyjej pracy.",
+      "dlaczego": "Prosisz o kroki i obsługę konfliktu, więc merge przebiega bezpiecznie."
     },
     {
-      "slabo": "Coś się zepsuło po poprawce.",
-      "lepiej": "Po ostatnim merge'u przestał działać formularz. Pokaż, które zmiany w nim weszły, i zaproponuj, jak je cofnąć."
+      "slabo": "Mam konflikt w pliku.",
+      "lepiej": "Przy merge dostałem konflikt w pliku z cennikiem. Wklejam niżej fragment ze znacznikami. Wyjaśnij, co oznaczają, i pokaż poprawioną wersję, która zachowuje moją nową cenę z gałęzi i dodane przez kolegę opisy. Na końcu wypisz, co sprawdzić po scaleniu.",
+      "dlaczego": "Mówisz, co zachować z obu stron, więc konflikt rozwiązuje się świadomie."
     }
   ],
   "glebiej": [],

@@ -10,17 +10,18 @@
   "prompty": [
     {
       "slabo": "Napraw mi te błędy w programie.",
-      "lepiej": "Napraw błędy w programie. Po każdej poprawce uruchom testy. Powtarzaj, aż wszystkie przejdą, ale maksymalnie pięć rund. Jak to samo wciąż nie działa, zatrzymaj się i opisz, co próbowałeś.",
-      "dlaczego": "Limit rund chroni przed pętlą bez końca."
+      "lepiej": "Mój program ma kilka błędów w testach. Napraw je w pętli: uruchom testy, popraw kod, uruchom ponownie i tak dalej, aż wszystkie przejdą, ale najwyżej pięć razy. Jeśli ten sam błąd wróci dwa razy, zatrzymaj się i opisz, co próbowałeś. Na końcu pokaż wynik testów.",
+      "dlaczego": "Limit prób i warunek stopu chronią przed kręceniem się w kółko."
     },
     {
       "slabo": "Popraw ten tekst.",
-      "lepiej": "Popraw ten tekst. Sprawdź go z listą: maksymalnie 150 słów, zwrot „Ty”, zero żargonu. Popraw to, co nie spełnia, i sprawdź jeszcze raz.",
-      "dlaczego": "Pętla działa też poza kodem."
+      "lepiej": "Wklejam niżej opis oferty dla klienta. Popraw go w kilku przejściach: najpierw sprawdź błędy, potem długość, żeby zmieścił się w sześciu zdaniach, potem ton, żeby był ciepły. Po każdym przejściu napisz jednym zdaniem, co zmieniłeś, a na końcu podaj wersję końcową.",
+      "dlaczego": "Każde przejście ma własne kryterium, więc poprawki są uporządkowane."
     },
     {
       "slabo": "Zrób stronę.",
-      "lepiej": "Zrób stronę zgodnie z kryteriami, które podałem. Po każdej wersji sprawdź kryteria i napisz, które jeszcze nie są spełnione."
+      "lepiej": "Zbuduj prostą stronę wizytówkę mojej pracowni ceramiki. Po każdym kroku uruchom stronę i zrób zrzut ekranu, porównaj z moim opisem i popraw, co się nie zgadza. Powtarzaj, aż strona dobrze wygląda na telefonie i komputerze, najwyżej cztery razy. Na końcu wypisz, co sprawdziłeś.",
+      "dlaczego": "Wskazujesz, co AI ma sprawdzać, więc samo wykrywa braki."
     }
   ],
   "glebiej": [

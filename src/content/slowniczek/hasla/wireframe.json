@@ -1,0 +1,49 @@
+{
+  "slug": "wireframe",
+  "haslo": "wireframe",
+  "en": "wireframe, mockup",
+  "wymowa": "łajerfrejm",
+  "czescMowy": "rzecz.",
+  "krotko": "Prosty szkic ekranu: gdzie co stoi, bez kolorów i prawdziwych zdjęć.",
+  "dluzej": "To rysunek układu strony lub aplikacji z prostokątami i podpisami: tu menu, tu przycisk, tu formularz. Zatwierdzasz go przed budową, bo zmiana szkicu kosztuje mało, a zmiana gotowego programu dużo. Makieta (mockup) to bardziej dopracowana wersja z kolorami i fotografiami.",
+  "poCo": "Zanim ktoś zacznie budować, możesz zobaczyć układ i powiedzieć „tu brakuje czegoś ważnego”, i zapłacić za poprawkę grosze.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób układ strony.",
+      "lepiej": "Prowadzę małe biuro rachunkowe i potrzebuję strony z ofertą, cennikiem i formularzem kontaktowym. Zaproponuj wireframe głównej strony: lista sekcji od góry do dołu, a w każdej jedno zdanie, co tam jest i po co. Zależy mi, żeby klient w trzy sekundy zrozumiał, co robimy i jak się skontaktować.",
+      "dlaczego": "Podajesz cel strony i sposób użycia, więc układ jest uzasadniony."
+    },
+    {
+      "slabo": "Sprawdź szkice.",
+      "lepiej": "Poniżej opisuję szkice trzech ekranów aplikacji, którą zamawiam. Zadaj mi pytania o rzeczy, których w nich brakuje: stany błędów, ekran pusty, powrót do poprzedniego kroku. Potem napisz krótko, co poprawić przed zatwierdzeniem.",
+      "dlaczego": "Prosisz o recenzję szkiców przed pracą programistów."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "prototyp",
+    "ui-ux-designer",
+    "user-story",
+    "kryteria-akceptacji",
+    "zakres",
+    "change-request"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

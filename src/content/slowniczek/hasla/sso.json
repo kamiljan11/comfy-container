@@ -1,0 +1,41 @@
+{
+  "slug": "sso",
+  "haslo": "SSO",
+  "en": "single sign-on",
+  "czescMowy": "skrót",
+  "krotko": "Jedno logowanie, które działa w wielu aplikacjach firmy.",
+  "dluzej": "Zamiast osobnego hasła do każdego programu logujesz się raz, przez firmowe konto. Wszystkie połączone aplikacje wiedzą, że to Ty. Ułatwia to zarządzanie dostępem: wyłączasz konto pracownika w jednym miejscu.",
+  "poCo": "Więksi klienci często wymagają SSO w zamówieniach. Dla Ciebie to też wygoda i bezpieczeństwo, bo mniej haseł do zapamiętania i do zgubienia.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebujemy SSO?",
+      "lepiej": "Mamy w firmie 40 osób i 6 różnych aplikacji, w każdej inne hasło. Prowadzę administrację. Opisz w 6 punktach korzyści i koszty wdrożenia SSO oraz kiedy jest to opłacalne. Prostym językiem.",
+      "dlaczego": "Podajesz skalę, więc opłacalność jest policzalna."
+    },
+    {
+      "slabo": "O co zapytać software house?",
+      "lepiej": "Klient wymaga, aby nasza aplikacja obsługiwała SSO. Jestem właścicielem małej firmy IT. Napisz 5 pytań, które zadam zespołowi: jaki standard, kto utrzymuje, co z użytkownikami spoza firmy i ile to zajmie.",
+      "dlaczego": "Pytania obejmują koszt i wsparcie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["oauth", "uwierzytelnianie-i-autoryzacja", "2fa", "najmniejsze-uprawnienia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "GitHub Docs, glossary",
+      "url": "https://docs.github.com/en/get-started/learning-about-github/github-glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

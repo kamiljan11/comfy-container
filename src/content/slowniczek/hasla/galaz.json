@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj logowanie do projektu.",
-      "lepiej": "Utwórz nową gałąź o nazwie logowanie, zrób tam zmiany i nie ruszaj gałęzi głównej. Na końcu powiedz, co się zmieniło.",
-      "dlaczego": "Gałąź chroni działającą wersję."
+      "lepiej": "Pracuję nad aplikacją, która działa już u klientów, i chcę dodać logowanie, nie psując wersji głównej. Utwórz osobną gałąź na tę funkcję, nazwij ją czytelnie i opisz, jak do niej wrócić, gdyby coś poszło źle. Zmiany wprowadzaj tylko tam, a na końcu pokaż, co się zmieniło.",
+      "dlaczego": "Wiadomo, co chronisz, więc AI pracuje na osobnej kopii."
     },
     {
       "slabo": "Coś się zepsuło po Twojej zmianie.",
-      "lepiej": "Wróć do gałęzi głównej i pokaż, czym różni się od gałęzi, nad którą pracowaliśmy, żebym zobaczył, co się zepsuło."
+      "lepiej": "Po ostatniej zmianie w projekcie przestało działać wysyłanie formularza. Pracowaliśmy na gałęzi z nowym kodem. Sprawdź różnice między tą gałęzią a główną i wskaż zmiany, które mogły to spowodować. Nie łącz niczego z główną wersją, dopóki nie potwierdzę. Podaj wynik w punktach.",
+      "dlaczego": "Zakaz scalania z uzasadnieniem chroni działającą wersję."
     }
   ],
   "glebiej": [],

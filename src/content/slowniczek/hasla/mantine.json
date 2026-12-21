@@ -3,22 +3,25 @@
   "haslo": "Mantine",
   "czescMowy": "rzecz.",
   "krotko": "Gotowa biblioteka elementów interfejsu, takich jak przyciski, formularze i tabele.",
-  "dluzej": "Mantine to zestaw gotowych komponentów dla aplikacji napisanych w Reakcie. Programista nie rysuje każdego przycisku od zera, tylko bierze gotowy, spójny wygląd i go dostosowuje. Przyspiesza to budowę paneli i formularzy.",
+  "dluzej": "Mantine to zestaw gotowych komponentów dla aplikacji napisanych w Reakcie (popularnej bibliotece JavaScript do budowy interfejsów). Programista nie rysuje każdego przycisku od zera, tylko bierze gotowy, spójny wygląd i go dostosowuje. Przyspiesza to budowę paneli i formularzy.",
   "poCo": "Gdy wykonawca wymienia Mantine, wiesz, że panel opiera się na gotowych elementach, więc wygląd łatwo ujednolicić, a prace idą szybciej.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Zrób panel admina.",
-      "lepiej": "Zbuduj panel admina z użyciem Mantine: tabela zamówień z filtrami, formularz edycji i powiadomienia po zapisaniu."
+      "lepiej": "Buduję panel admina dla małego sklepu w React. Użyj Mantine do tabeli zamówień z filtrami, formularza edycji i powiadomień po zapisaniu. Zależy mi na spójnym wyglądzie bez pisania własnych komponentów, więc korzystaj z gotowych elementów biblioteki.",
+      "dlaczego": "Podajesz bibliotekę i elementy, więc kod ma spójny wygląd."
     },
     {
       "slabo": "Przyciski wyglądają różnie.",
-      "lepiej": "Ujednolić wygląd przycisków i formularzy, używając motywu Mantine. Kolory i zaokrąglenia ustaw w jednym miejscu."
+      "lepiej": "W naszej aplikacji przyciski i formularze wyglądają różnie na różnych stronach. Ujednolić je za pomocą motywu Mantine: kolory i zaokrąglenia ustaw w jednym miejscu, żeby zmiana marki wymagała edycji jednego pliku. Podaj, które pliki zmieniasz.",
+      "dlaczego": "Jedno miejsce ustawień ułatwia późniejsze zmiany."
     },
     {
       "slabo": "Dlaczego wybraliście tę bibliotekę?",
-      "lepiej": "Czy Mantine jest dobrym wyborem dla naszego panelu? Podaj plusy i minusy w porównaniu z pisaniem własnych komponentów."
+      "lepiej": "Wykonawca użył Mantine w naszym panelu i chcę ocenić ten wybór. Porównaj Mantine z pisaniem własnych komponentów pod kątem kosztu, czasu i utrzymania w trzech latach. Wynik w tabeli i rekomendacja w dwóch zdaniach, bo mam ją przedstawić zarządowi.",
+      "dlaczego": "Podajesz kryteria i odbiorcę, więc porównanie jest użyteczne."
     }
   ],
   "glebiej": [],

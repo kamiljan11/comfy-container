@@ -3,24 +3,26 @@
   "haslo": "chunking",
   "wymowa": "czanking",
   "czescMowy": "rzecz.",
-  "krotko": "Dzielenie długich dokumentów na kawałki, żeby AI mogło znaleźć właściwy fragment.",
-  "dluzej": "W podejściu RAG AI nie czyta całej bazy, tylko kilka pasujących fragmentów. Dlatego dokumenty tnie się na kawałki, na przykład według sekcji. Za małe fragmenty tracą sens, za duże przynoszą szum. Sposób podziału często decyduje, czy czatbot trafia z odpowiedzią.",
+  "krotko": "Dzielenie długich dokumentów na kawałki, żeby wyszukiwanie znalazło właściwy fragment i podało go AI.",
+  "dluzej": "W podejściu RAG system najpierw wyszukuje kilka fragmentów pasujących do pytania i wkleja je do kontekstu. Model czyta tylko je, nie całą bazę. Dlatego dokumenty tnie się na kawałki, na przykład według sekcji. Za małe fragmenty tracą sens, za duże przynoszą szum. Sposób podziału często decyduje, czy czatbot trafia z odpowiedzią.",
   "poCo": "Gdy czatbot oparty na Twoich dokumentach odpowiada nie na temat, jednym z pierwszych miejsc do sprawdzenia jest to, jak je pocięto.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Czatbot się myli.",
-      "lepiej": "Czatbot odpowiada nie na temat. Pokaż, jakie fragmenty dokumentów pobrał do odpowiedzi i oceń, czy chunking jest dobry: za długie, za krótkie, ucięte w pół zdania.",
-      "dlaczego": "Patrzysz na to, co AI dostało, a nie tylko na odpowiedź."
+      "lepiej": "Mój czatbot odpowiada na pytania z regulaminu sklepu, ale często zwraca fragmenty niepasujące do pytania. Podejrzewam, że problem jest w sposobie dzielenia dokumentu. Wyjaśnij, jak dobrać rozmiar fragmentów i zakładki między nimi, i zaproponuj trzy ustawienia do przetestowania. Odpowiedz tabelą.",
+      "dlaczego": "Podajesz objaw i hipotezę, więc dostajesz ustawienia do przetestowania."
     },
     {
       "slabo": "(do software house) Jak dzielicie dokumenty?",
-      "lepiej": "Jak dzielicie dokumenty na fragmenty w naszej bazie wiedzy? Czy łączycie fragmenty z tytułem sekcji i jak testujecie jakość wyszukiwania?"
+      "lepiej": "Zamawiamy czatbota opartego na naszych umowach i instrukcjach. Zależy mi, żebyśmy rozumieli, jak ich system dzieli dokumenty na fragmenty. Napisz do nich pytania: jaki rozmiar fragmentu, czy dzielą po nagłówkach, czy fragmenty się zachodzą i jak sprawdzają trafność. Najwyżej sześć pytań.",
+      "dlaczego": "Pytania dotyczą decyzji, które wpływają na jakość, więc odpowiedź coś Ci powie."
     },
     {
       "slabo": "Zbuduj bazę z regulaminu.",
-      "lepiej": "Podziel regulamin na fragmenty według paragrafów, dopisz do każdego tytuł dokumentu i numer paragrafu, żeby odpowiedź mogła się na nie powołać."
+      "lepiej": "Wklejam niżej regulamin sklepu na czterdzieści stron. Chcę, żeby czatbot odpowiadał klientom na jego podstawie. Zaproponuj podział na fragmenty z zachowaniem sensu: po rozdziałach i punktach, każdy z tytułem. Pokaż pierwsze trzy fragmenty i zasadę dla reszty.",
+      "dlaczego": "Materiał i zasada podziału są jasne, więc AI pokazuje przykład do oceny."
     }
   ],
   "glebiej": [],

@@ -9,14 +9,14 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz maila do szefa.",
-      "lepiej": "Napisz krótkiego, uprzejmego maila do szefa, że w piątek biorę wolne. Najwyżej trzy zdania.",
-      "dlaczego": "Mówisz, do kogo, po co, jakim tonem i jak długo."
+      "slabo": "Napisz mail.",
+      "lepiej": "Prowadzę małą firmę sprzątającą i klient spóźnia się z płatnością o dwa tygodnie. Napisz do niego maila z przypomnieniem. Zależy mi, żeby odzyskać pieniądze i nie zepsuć relacji. Najwyżej pięć zdań, uprzejmie, ale stanowczo, z terminem do piątku.",
+      "dlaczego": "Podajesz sytuację, cel i formę, więc AI nie zgaduje tonu."
     },
     {
-      "slabo": "Ułóż mi plan treningu.",
-      "lepiej": "Zanim ułożysz mi plan treningu, zadaj mi pytania o to, czego potrzebujesz.",
-      "dlaczego": "Nie musisz wiedzieć, co dopisać: AI samo o to zapyta."
+      "slabo": "Pomóż mi z jedzeniem.",
+      "lepiej": "Mieszkam sam, pracuję do późna i chcę gotować zdrowo przez cały tydzień bez marnowania jedzenia. Zaproponuj pięć obiadów z jednej listy zakupów, każdy do przygotowania w pół godziny. Podaj w tabeli: danie, składniki, czas. Mam tylko kuchenkę i jedną patelnię.",
+      "dlaczego": "Opisujesz ograniczenia i cel, więc dostajesz plan, który da się wykonać."
     }
   ],
   "glebiej": [

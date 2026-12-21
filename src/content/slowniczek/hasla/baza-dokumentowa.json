@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Jaką bazę wybrać?",
-      "lepiej": "Porównaj bazę relacyjną i dokumentową dla naszego sklepu: katalog produktów, zamówienia, raporty. Podaj plusy i minusy."
+      "lepiej": "Jestem architektem w zespole, który buduje katalog produktów, gdzie każdy produkt ma inny zestaw cech. Zastanawiamy się nad bazą dokumentową zamiast relacyjnej. Porównaj obie w tabeli pod kątem elastyczności schematu, zapytań łączących dane i spójności. Zakończ rekomendacją na dwa zdania, wskazując, kiedy zmieniłbyś zdanie.",
+      "dlaczego": "Podajesz konkretny przypadek i kryteria, więc rekomendacja ma sens."
     },
     {
-      "slabo": "Produkty mają różne cechy.",
-      "lepiej": "Zaproponuj sposób zapisu produktów o różnych polach. Czy baza dokumentowa wystarczy, czy lepsza relacyjna z polem JSON?"
+      "slabo": "Jak zapisać zamówienie w dokumencie?",
+      "lepiej": "Projektuję bazę dokumentową dla sklepu, gdzie zamówienie ma pozycje, adres i historię statusów. Pokaż przykładowy dokument w JSON i powiedz, co zagnieździć w środku, a co trzymać w osobnej kolekcji. Zależy mi, żeby odczyt zamówienia był jednym zapytaniem, więc uzasadnij każdy wybór jednym zdaniem.",
+      "dlaczego": "Cel odczytu uzasadnia wybory, więc projekt dokumentu nie jest losowy."
     },
     {
-      "slabo": "Raporty są wolne.",
-      "lepiej": "Sprawdź, czy raporty łączące dane z kilku kolekcji nie wymagają przeniesienia ich do relacyjnej bazy."
+      "slabo": "Przenieś dane do dokumentów.",
+      "lepiej": "Mam relacyjną bazę klientów w sklepie i chcę przenieść ją do bazy dokumentowej. Wklejam niżej schemat tabel. Zaproponuj plan migracji w krokach i wypisz miejsca, gdzie stracę spójność, bo dane przestaną być połączone kluczami. Wynik podaj jako listę ryzyk z krótkim sposobem obrony przed każdym.",
+      "dlaczego": "Prosisz o ryzyka z obroną, więc plan nie ukrywa kosztów migracji."
     }
   ],
   "glebiej": [],

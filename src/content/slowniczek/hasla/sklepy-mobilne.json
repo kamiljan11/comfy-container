@@ -10,17 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(do software house) Opublikujecie to w sklepach?",
-      "lepiej": "Na czyim koncie wydawcy ma być aplikacja? Chcę założyć je na moją firmę. Co jeszcze jest potrzebne, na przykład polityka prywatności, ikony i zrzuty ekranu?",
-      "dlaczego": "Konto na Twoją firmę to Twoja własność aplikacji."
+      "slabo": "Jak wrzucić aplikację do sklepu?",
+      "lepiej": "Mam gotową aplikację dla mojej siłowni i chcę ją opublikować w App Store i Google Play. Wypisz, jakie konta i opłaty są potrzebne, co przygotować przed zgłoszeniem i ile zwykle trwa akceptacja. Podaj w tabeli osobno dla każdego sklepu. Pisz prostym językiem.",
+      "dlaczego": "Prosisz o rozbicie na dwa sklepy, więc dostajesz kompletną listę."
     },
     {
-      "slabo": "Wrzućmy to do sklepu.",
-      "lepiej": "Przygotuj listę rzeczy potrzebnych do publikacji aplikacji w App Store i Google Play: konta, opisy, grafiki, polityka prywatności, dane do weryfikacji."
+      "slabo": "Sklep odrzucił moją aplikację.",
+      "lepiej": "Apple odrzucił aplikację mojej firmy i w wiadomości jest sformułowanie 'Guideline 5.1.1'. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, o co chodzi, i napisz, co poprawić, żeby zgłosić ponownie. Zakończ krótką odpowiedzią do recenzenta po angielsku.",
+      "dlaczego": "Prosisz o wyjaśnienie i gotową odpowiedź, więc szybciej zgłosisz ponownie."
     },
     {
-      "slabo": "Czy musimy być w sklepach?",
-      "lepiej": "Porównaj aplikację w sklepach z aplikacją webową, którą można dodać do ekranu telefonu. Dla mojego projektu: kiedy to wystarczy?"
+      "slabo": "Kto powinien założyć konto?",
+      "lepiej": "Zlecam aplikację software house'owi i nie wiem, czy konto w sklepie ma być moje, czy ich. Wyjaśnij, dlaczego warto, żeby było na moją firmę, i co się dzieje, gdy konto należy do wykonawcy. Podaj trzy zdania do wpisania w umowie.",
+      "dlaczego": "Prosisz o gotowe zdania do umowy, więc masz co zanieść na rozmowę."
     }
   ],
   "glebiej": [],

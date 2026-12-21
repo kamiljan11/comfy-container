@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Niech mój arkusz wie o nowych zamówieniach.",
-      "lepiej": "Sprawdź, czy mój sklep wysyła webhook o nowym zamówieniu. Jeśli tak, ustaw, żeby każde zamówienie trafiało jako nowy wiersz do arkusza."
+      "lepiej": "Prowadzę mały sklep i chcę, żeby każde nowe zamówienie trafiało do mojego arkusza. Sprawdź, czy mój sklep wysyła webhook o nowym zamówieniu, a jeśli tak, opisz krok po kroku, jak ustawić zapis do arkusza jako nowy wiersz. Pisz prostym językiem, bo nie jestem programistą.",
+      "dlaczego": "Prosisz o sprawdzenie i kroki, więc dostajesz działający plan."
     },
     {
       "slabo": "Podłącz płatności.",
-      "lepiej": "Obsłuż webhook o płatności tak, żeby ta sama wiadomość przysłana dwa razy nie zapisała zamówienia podwójnie, i sprawdzaj, czy przyszła naprawdę od operatora płatności.",
-      "dlaczego": "Serwisy czasem wysyłają to samo powiadomienie dwa razy, a ktoś może podszyć się pod operatora."
+      "lepiej": "Jestem programistą małego sklepu. Obsłuż webhook o płatności tak, żeby ta sama wiadomość przysłana dwa razy nie zapisała zamówienia podwójnie, i sprawdzaj podpis, żeby nikt nie podszył się pod operatora. Powód: serwisy płatnicze czasem ponawiają wysyłkę.",
+      "dlaczego": "Powody zabezpieczeń pomagają AI wybrać właściwe rozwiązanie."
     }
   ],
   "glebiej": [],

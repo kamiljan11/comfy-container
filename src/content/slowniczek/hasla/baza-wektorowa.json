@@ -4,18 +4,20 @@
   "en": "vector database",
   "czescMowy": "rzecz.",
   "krotko": "Baza, która szuka po znaczeniu tekstu, a nie po dokładnych słowach.",
-  "dluzej": "Zwykła baza znajdzie „rower”, gdy wpiszesz „rower”. Wektorowa znajdzie też fragment o „jednośladzie”, bo porównuje znaczenia zapisane jako liczby, czyli embeddingi. Używa się jej w systemach, w których AI szuka odpowiedzi w Twoich dokumentach.",
+  "dluzej": "Zwykła baza znajdzie „rower”, gdy wpiszesz „rower”. Wektorowa znajdzie też fragment o „jednośladzie”, Model AI zamienia każdy fragment tekstu na listę liczb (embeddingi), w której podobne znaczenia dają podobne liczby. Baza szybko znajduje fragmenty o liczbach najbliższych pytaniu. Trafność zależy od tego modelu, nie od samej bazy. Używa się jej w RAG: znalezione fragmenty trafiają do kontekstu AI.",
   "poCo": "Gdy ktoś mówi „potrzebujemy bazy wektorowej”, wiesz, że chodzi o wyszukiwanie po sensie, zwykle do czatbota na własnych dokumentach.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Zrób wyszukiwarkę po dokumentach.",
-      "lepiej": "Zaprojektuj wyszukiwanie po znaczeniu dla kilku tysięcy dokumentów firmowych: jak je dzielić na fragmenty, gdzie trzymać embeddingi i czy wystarczy rozszerzenie zwykłej bazy zamiast osobnej bazy wektorowej."
+      "lepiej": "Jestem tech leadem w firmie z tysiącem dokumentów wewnętrznych. Ludzie nie pamiętają dokładnych słów i nic nie znajdują. Zaproponuj wyszukiwarkę opartą na bazie wektorowej: jak podzielić dokumenty, jaki model osadzeń wybrać i jak sprawdzić jakość trafień. Odpowiedz planem w pięciu krokach.",
+      "dlaczego": "Opisujesz skalę i problem, więc plan jest dopasowany, a nie podręcznikowy."
     },
     {
       "slabo": "Dlaczego nic nie znajduje?",
-      "lepiej": "Wyszukiwarka nie znajduje fragmentów o tym samym sensie, ale innych słowach. Sprawdź, czy przy zapisie i przy zapytaniu używamy tego samego modelu embeddingów, i pokaż 5 wyników z oceną podobieństwa."
+      "lepiej": "Nasza wyszukiwarka po bazie wiedzy zwraca przypadkowe fragmenty, mimo że odpowiedź jest w dokumentach. Wklejam trzy zapytania i to, co zwróciła. Wskaż najbardziej prawdopodobne przyczyny po stronie bazy wektorowej (fragmenty, model osadzeń, liczba wyników) i kolejność sprawdzania, od najtańszej.",
+      "dlaczego": "Podajesz dane do analizy i prosisz o kolejność sprawdzania, więc masz plan diagnozy."
     }
   ],
   "glebiej": [],

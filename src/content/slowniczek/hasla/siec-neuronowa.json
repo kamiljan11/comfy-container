@@ -1,0 +1,41 @@
+{
+  "slug": "siec-neuronowa",
+  "haslo": "sieć neuronowa",
+  "en": "neural network, deep learning",
+  "czescMowy": "rzecz.",
+  "krotko": "Rodzaj programu zbudowany z warstw prostych obliczeń, który uczy się wzorców z przykładów.",
+  "dluzej": "Nazwa nawiązuje do mózgu, ale to tylko luźne porównanie. Sieć to wiele warstw liczb, które przy nauce są stopniowo poprawiane, aż wyniki zaczną się zgadzać z przykładami. Uczenie głębokie (deep learning) oznacza sieci z wieloma warstwami. Na takich sieciach działają dzisiejsze czaty, rozpoznawanie obrazu i tłumaczenia.",
+  "poCo": "Rozumiesz, że AI nie ma wpisanych reguł, tylko nauczone wzorce, więc nie zawsze da się powiedzieć, dlaczego dała taką odpowiedź.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz sieci neuronowe.",
+      "lepiej": "Jestem nauczycielką geografii i chcę w piątek powiedzieć klasie, jak działa AI. Wytłumacz sieć neuronową uczniom 14-letnim, używając porównania z codziennego życia, na przykład z uczeniem się rozpoznawania psów. Maksymalnie 8 zdań, bez wzorów, a na końcu jedno pytanie do klasy.",
+      "dlaczego": "Wiadomo, dla kogo jest tekst i jak ma wyglądać, więc od razu nadaje się do użycia."
+    },
+    {
+      "slabo": "Czym się różni AI od deep learningu?",
+      "lepiej": "Czytam artykuł o AI i gubię się w słowach: sztuczna inteligencja, uczenie maszynowe, sieć neuronowa, uczenie głębokie. Ułóż je w jednej tabeli od najogólniejszego do najbardziej szczegółowego, z jednym zdaniem i jednym przykładem przy każdym. Prostym językiem.",
+      "dlaczego": "Prosisz o uporządkowanie pojęć w tabeli, więc widzisz, jak się do siebie mają."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["uczenie-maszynowe", "sztuczna-inteligencja", "model-ai", "parametry-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -3,23 +3,26 @@
   "haslo": "kontenery",
   "en": "containers",
   "czescMowy": "rzecz.",
-  "krotko": "Spakowany program razem ze wszystkim, czego potrzebuje, który działa tak samo wszędzie.",
-  "dluzej": "Kontener to paczka z programem i jego ustawieniami. Uruchomisz ją na laptopie, serwerze testowym i produkcyjnym i zachowa się tak samo. Znika problem, że u mnie działa, a u Ciebie nie. Najczęściej używanym narzędziem jest Docker.",
+  "krotko": "Spakowany program razem ze wszystkim, czego potrzebuje, który działa tak samo na różnych komputerach.",
+  "dluzej": "Kontener to paczka z programem, jego bibliotekami i ustawieniami, odizolowana od reszty systemu. Uruchomisz ją na laptopie, serwerze testowym i produkcyjnym i zachowa się prawie tak samo. Znika większość problemów typu „u mnie działa, a u Ciebie nie”. Dane i hasła zwykle trzyma się poza paczką. Najczęściej używanym narzędziem jest Docker.",
   "poCo": "Gdy wykonawca mówi, że aplikacja jest w kontenerach, wiesz, że przeniesienie jej na inny serwer jest prostsze.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "U mnie działa, na serwerze nie.",
-      "lepiej": "Spakuj aplikację w kontener, żeby środowisko testowe i produkcyjne były takie same. Opisz, jak ją uruchomić jednym poleceniem."
+      "lepiej": "Jestem programistą w małym zespole i nasza aplikacja działa u mnie, a na serwerze testowym nie. Spakuj ją w kontener, żeby środowiska testowe i produkcyjne były takie same. Opisz w krótkiej instrukcji, jak ją uruchomić jednym poleceniem i co jest w środku.",
+      "dlaczego": "Cel (identyczne środowiska) i forma instrukcji są jasne."
     },
     {
       "slabo": "Czy możemy zmienić hosting?",
-      "lepiej": "Czy aplikacja jest w kontenerach? Co trzeba zrobić, żeby przenieść ją do innego dostawcy?"
+      "lepiej": "Chcę wiedzieć, czy mogę łatwo przenieść naszą aplikację do innego dostawcy. Napisz pytania do wykonawcy: czy aplikacja jest w kontenerach, co trzeba zrobić, żeby ją przenieść, i ile to potrwa. Pytania mają być zrozumiałe dla osoby nietechnicznej.",
+      "dlaczego": "Prosisz o pytania, więc rozmowa z wykonawcą jest konkretna."
     },
     {
       "slabo": "Chcemy uruchomić to u siebie.",
-      "lepiej": "Przygotuj plik, który uruchomi aplikację, bazę i usługi pomocnicze lokalnie jednym poleceniem, razem z krótką instrukcją."
+      "lepiej": "Chcemy uruchomić aplikację na komputerze testowym w naszej firmie. Przygotuj plik, który jednym poleceniem uruchomi aplikację, bazę i usługi pomocnicze lokalnie, razem z krótką instrukcją dla osoby bez doświadczenia. Instrukcja ma mieć najwyżej osiem kroków.",
+      "dlaczego": "Odbiorca i limit kroków sprawiają, że instrukcja da się wykonać."
     }
   ],
   "glebiej": [],

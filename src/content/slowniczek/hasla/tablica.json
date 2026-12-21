@@ -10,12 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Brakuje ostatniej pozycji na liście.",
-      "lepiej": "Na liście zamówień nie widać ostatniej pozycji. Sprawdź, czy pętla nie ma błędu o jeden w indeksie, i napisz test dla listy z jednym elementem i pustej."
+      "slabo": "Wypisz elementy listy.",
+      "lepiej": "Uczę się programować i mam w programie listę trzech imion. Napisz kod, który wypisuje je po kolei, i wyjaśnij prostym językiem, czym jest indeks i dlaczego pierwszy element ma numer zero. Pokaż też, co się stanie, gdy poproszę o element numer trzy.",
+      "dlaczego": "Prosisz o przykład błędu, więc rozumiesz granice indeksów."
     },
     {
-      "slabo": "Wyświetl pierwszy produkt.",
-      "lepiej": "Pobierz pierwszy element listy produktów (indeks 0). Co się stanie, jeśli lista jest pusta? Obsłuż ten przypadek."
+      "slabo": "Program mówi 'index out of range'.",
+      "lepiej": "Mój program kończy się błędem 'index out of range' przy pętli po liście zamówień. Wklejam niżej kod i komunikat. Znajdź, w którym miejscu pętla wychodzi poza listę, i popraw. Wyjaśnij, jak uniknąć tego błędu w przyszłości, w dwóch zdaniach.",
+      "dlaczego": "Prosisz o miejsce błędu i regułę na przyszłość, więc uczysz się, a nie tylko naprawiasz."
     }
   ],
   "glebiej": [],

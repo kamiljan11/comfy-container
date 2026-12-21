@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Kiedy to będzie na stronie?",
-      "lepiej": "Proszę o link do środowiska testowego z nową wersją. Chcę przejść zamówienie od początku do końca, zanim ruszycie z wdrożeniem."
+      "lepiej": "Zamówiłem nową funkcję w sklepie i wykonawca mówi, że jest na środowisku testowym. Wyjaśnij prostym językiem, co to znaczy, jak mam ją tam obejrzeć i co sprawdzić przed zgodą na wdrożenie. Zrób listę pięciu rzeczy do kliknięcia, w tym zamówienie próbne.",
+      "dlaczego": "Podajesz sytuację i prosisz o listę do sprawdzenia, więc możesz działać od razu."
     },
     {
       "slabo": "Czy to już działa?",
-      "lepiej": "Czy środowisko testowe ma te same ustawienia co produkcja? Co jest tam inaczej, na przykład płatności albo maile?"
+      "lepiej": "Programista przesłał link do środowiska testowego z nowym formularzem rezerwacji. Przygotuj mi scenariusz testu: co kliknąć, jakie dane wpisać, jakiej odpowiedzi się spodziewać. Dodaj trzy nietypowe przypadki, na przykład pusty formularz. Wynik w tabeli z kolumną na moje uwagi.",
+      "dlaczego": "Prosisz o scenariusz z nietypowymi przypadkami, więc test jest rzetelny."
     }
   ],
   "glebiej": [],

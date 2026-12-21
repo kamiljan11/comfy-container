@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "(do software house) Jak to się wdraża?",
-      "lepiej": "Kto u Was odpowiada za DevOps w tym projekcie? Jak wygląda wdrożenie nowej wersji, kopie zapasowe i wycofanie zmiany, gdy coś się zepsuje?",
-      "dlaczego": "Trzy konkretne tematy zamiast „czy to bezpieczne”."
+      "lepiej": "Zamawiam aplikację w software housie i nie wiem, kto zajmie się jej uruchomieniem na serwerze. Przygotuj dla mnie listę pytań do zespołu o wdrażanie: kto to robi, jak często, jak cofnąć zmianę i kto reaguje na awarię. Najwyżej osiem pytań, prostym językiem, żebym mógł je zadać na spotkaniu.",
+      "dlaczego": "Wiadomo, gdzie użyjesz wyniku, więc pytania pasują do spotkania."
     },
     {
       "slabo": "Wrzuć to na serwer.",
-      "lepiej": "Przygotuj automatyczne wdrożenie: po zatwierdzeniu zmian uruchamiają się testy, a gdy przejdą, nowa wersja trafia na serwer testowy. Opisz kroki prostym językiem."
+      "lepiej": "Mam małą aplikację zbudowaną z AI i chcę ją udostępnić klientom. Wyjaśnij mi, jakie kroki dzielą działający na moim komputerze program od strony w internecie: serwer, domena, zmienne środowiskowe, kopie zapasowe. Zrób listę kontrolną, przy każdym kroku jedno zdanie, po co jest.",
+      "dlaczego": "Podajesz punkt wyjścia i cel, więc dostajesz drogę, nie ogólnik."
     },
     {
       "slabo": "Co to znaczy?",
-      "lepiej": "Wytłumacz mi różnicę między programistą, DevOpsem i testerem na przykładzie sklepu internetowego."
+      "lepiej": "Wykonawca napisał mi, że potrzebny jest DevOps do projektu i dolicza za to osobną pozycję w wycenie. Wyjaśnij mi prostym językiem, co taka osoba robi na przykładzie mojej aplikacji do zamówień i kiedy ten koszt jest uzasadniony. Zakończ trzema pytaniami, które mogę zadać wykonawcy.",
+      "dlaczego": "Podajesz kontekst wyceny, więc odpowiedź pomaga w rozmowie o pieniądzach."
     }
   ],
   "glebiej": [],

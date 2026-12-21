@@ -1,0 +1,41 @@
+{
+  "slug": "graf-wiedzy",
+  "haslo": "graf wiedzy",
+  "en": "knowledge graph",
+  "czescMowy": "rzecz.",
+  "krotko": "Baza, w której rzeczy i powiązania między nimi są zapisane jak mapa.",
+  "dluzej": "Zamiast zwykłych wierszy w tabeli, zapisuje się osoby, firmy, produkty i relacje: „kupił”, „należy do”, „pracuje w”. Dzięki temu łatwo odpowiadać na pytania o powiązania. Bywa uzupełnieniem lub alternatywą dla RAG.",
+  "poCo": "Dostawca może proponować graf wiedzy zamiast zwykłego wyszukiwania. Zapytaj, jakie pytania ma to rozwiązać, bo budowa grafu jest pracochłonna.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebujemy grafu?",
+      "lepiej": "Mam firmę z wieloma produktami, dostawcami i klientami, a pytania często dotyczą powiązań, na przykład kto kupił produkt od danego dostawcy. Opisz w 6 punktach, kiedy graf wiedzy ma sens, a kiedy wystarczy zwykła baza.",
+      "dlaczego": "Przykład pytań pokazuje, do czego graf ma służyć."
+    },
+    {
+      "slabo": "O co zapytać dostawcę?",
+      "lepiej": "Dostawca proponuje graf wiedzy do naszego czatbota. Napisz 5 pytań o to, skąd dane, kto je aktualizuje, ile to kosztuje i jak się to ma do zwykłego RAG.",
+      "dlaczego": "Pytania porównują z prostszą opcją."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rag", "baza-danych", "baza-wektorowa", "embeddingi"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

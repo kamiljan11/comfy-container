@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Zbieramy dane klientów.",
-      "lepiej": "Jak długo system trzyma dane klientów po zakończeniu współpracy? Dodajcie automatyczne usuwanie po okresie, który ustalimy z prawnikiem."
+      "lepiej": "Prowadzimy sklep i zbieramy dane klientów, ale nikt nie ustalił, jak długo je trzymamy. Przygotuj pytania do wykonawcy i prawnika o okres przechowywania oraz automatyczne usuwanie po jego upływie. Wypisz, jakie kategorie danych mamy ustalić, i oznacz, które wymagają decyzji prawnej.",
+      "dlaczego": "Podział na kategorie i decyzje prawne porządkuje pracę."
     },
     {
       "slabo": "Klient prosi o usunięcie danych.",
-      "lepiej": "Opiszcie, jak usuniemy dane jednego klienta z bazy, plików i kopii zapasowych oraz jak to potwierdzimy."
+      "lepiej": "Klient poprosił o usunięcie swoich danych, a ja nie wiem, gdzie wszędzie one leżą. Opisz, jak usunąć dane jednego klienta z bazy, plików i kopii zapasowych oraz jak to potwierdzić. Przygotuj listę kroków, którą wykonawca może zastosować, i krótki wzór potwierdzenia dla klienta.",
+      "dlaczego": "Lista kroków i potwierdzenie domykają sprawę po obu stronach."
     }
   ],
   "glebiej": [],

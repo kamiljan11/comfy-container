@@ -1,0 +1,41 @@
+{
+  "slug": "url-i-https",
+  "haslo": "URL i HTTPS",
+  "en": "URL, HTTPS",
+  "czescMowy": "rzecz.",
+  "krotko": "URL to adres strony. HTTPS znaczy, że połączenie z nią jest szyfrowane.",
+  "dluzej": "URL to pełny adres, na przykład https://nazwa.pl/strona. Zaczyna się od sposobu połączenia (https://), potem jest nazwa strony, czyli domena, i dalsza ścieżka. Kłódka w przeglądarce znaczy tylko, że połączenie jest szyfrowane, a nie że strona jest uczciwa.",
+  "poCo": "Oszuści robią adresy łudząco podobne do prawdziwych. Gdy umiesz przeczytać adres od domeny w prawo, łatwiej zauważysz fałszywy link.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten link jest prawdziwy?",
+      "lepiej": "Dostałem SMS z linkiem do dopłaty za paczkę. Nie klikam. Wklejam adres niżej. Wyjaśnij mi krok po kroku, jak go przeczytać, gdzie jest domena i czy coś wygląda podejrzanie. Napisz prostym językiem, najwyżej 6 zdań.",
+      "dlaczego": "Prosisz o przeczytanie adresu krok po kroku, więc uczysz się, a nie tylko dostajesz werdykt."
+    },
+    {
+      "slabo": "Co znaczy kłódka?",
+      "lepiej": "Mój klient pyta, czy kłódka przy adresie strony znaczy, że można jej ufać. Jestem właścicielem małego sklepu. Wyjaśnij w 4 zdaniach, co dokładnie oznacza HTTPS, a czego nie gwarantuje, tak żebym mógł to powtórzyć klientowi.",
+      "dlaczego": "Podajesz odbiorcę i długość, więc dostajesz tekst do powtórzenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["domena-dns-tls", "oszustwo-z-ai", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

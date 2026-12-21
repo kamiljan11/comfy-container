@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Potrzebuję programisty do aplikacji.",
-      "lepiej": "Szukam mobile developera do aplikacji na iPhone'a i Androida. Czy robicie jedną aplikację na oba systemy, i co to zmienia w koszcie?"
+      "lepiej": "Prowadzę siłownię i chcę aplikację na telefon do rezerwacji zajęć, na iPhone i Androida. Napisz ogłoszenie dla mobile developera: czego szukam, jakie doświadczenie jest potrzebne, co jest do zrobienia na start i jak wygląda współpraca. Prostym językiem, do dwustu słów.",
+      "dlaczego": "Podajesz projekt i platformy, więc ogłoszenie trafia do właściwej osoby."
     },
     {
       "slabo": "Czy aplikacja będzie w sklepie?",
-      "lepiej": "Kto zakłada konto w sklepach z aplikacjami i kto odpowiada za zatwierdzenie aplikacji i aktualizacje?"
+      "lepiej": "Zamawiam aplikację mobilną i nie wiem, co jest potrzebne, żeby trafiła do App Store i Google Play. Napisz listę pytań do mobile developera: konta, opłaty, czas weryfikacji, kto je zakłada i kto odpowiada za aktualizacje. Sześć pytań, krótko.",
+      "dlaczego": "Pytasz o proces i odpowiedzialność, więc nie ma zaskoczeń przed premierą."
     }
   ],
   "glebiej": [],

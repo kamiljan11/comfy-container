@@ -1,0 +1,42 @@
+{
+  "slug": "cookies",
+  "haslo": "cookies",
+  "en": "cookies",
+  "wymowa": "kukis",
+  "czescMowy": "rzecz.",
+  "krotko": "Małe porcje danych, które strona zapisuje w Twojej przeglądarce, żeby Cię zapamiętać.",
+  "dluzej": "Dzięki nim strona pamięta, że jesteś zalogowany, co masz w koszyku i jaki język wybrałeś. Inne cookies służą do liczenia odwiedzin albo reklam. Dlatego pojawia się pytanie o zgodę. Niezbędne do działania strony zwykle nie wymagają zgody, a analityczne i reklamowe zwykle tak. Szczegóły sprawdź z prawnikiem.",
+  "poCo": "Zamawiając stronę, ustalasz, jakie cookies będą w niej działać i jak zbierana jest zgoda. To wpływa na to, co ją prawnie obowiązuje.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebuję banera?",
+      "lepiej": "Mam małą stronę z ofertą salonu kosmetycznego i licznik odwiedzin. Napisz prostym językiem, jakie rodzaje cookies mogą być na takiej stronie, które zwykle wymagają zgody, a które nie, i co mam sprawdzić. Zaznacz, że ostateczną ocenę zrobi prawnik. Najwyżej 8 zdań.",
+      "dlaczego": "Opisujesz stronę i zaznaczasz, kto podejmie ostateczną decyzję."
+    },
+    {
+      "slabo": "Co zbiera moja strona?",
+      "lepiej": "Rozmawiam z wykonawcą mojej strony sklepu. Napisz listę pytań o cookies: jakie ustawia, w jakim celu, na jak długo, czy są zewnętrzne (analityka, reklama) i jak wygląda baner ze zgodą. Wynik w tabeli, bo wezmę ją na spotkanie.",
+      "dlaczego": "Dostajesz tabelę pytań, którą można od razu użyć."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rodo", "prywatnosc-w-czacie", "retencja-danych", "url-i-https"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

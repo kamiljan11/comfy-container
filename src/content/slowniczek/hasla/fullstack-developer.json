@@ -10,12 +10,13 @@
   "prompty": [
     {
       "slabo": "Szukam kogoś do zrobienia strony ze sklepem.",
-      "lepiej": "Napisz ogłoszenie dla fullstack developera do małego sklepu: co ma umieć na froncie i backendzie, jak sprawdzić jego prace i czego nie wymagać.",
-      "dlaczego": "Jasne wymagania na obie strony."
+      "lepiej": "Prowadzę małą firmę i szukam fullstack developera do sklepu internetowego z płatnościami i prostym panelem zamówień. Napisz ogłoszenie, które opisuje, co ma umieć na froncie i na backendzie, i jak sprawdzę jego pracę przed zatrudnieniem. Ogłoszenie ma mieć około 150 słów i prosty język.",
+      "dlaczego": "Podajesz projekt i długość, więc ogłoszenie przyciągnie właściwych ludzi."
     },
     {
       "slabo": "Czy to zrobi jedna osoba?",
-      "lepiej": "Oceń, czy ten projekt: sklep z płatnościami i panelem zamówień, da się powierzyć jednemu fullstackowi, czy lepiej dołożyć kogoś od bezpieczeństwa lub testów."
+      "lepiej": "Planuję sklep z płatnościami i panelem zamówień. Oceń, czy jeden fullstack developer da radę zrobić to w pół roku, czy lepiej dołożyć osobę od frontu albo od backendu. Zależy mi na uczciwej odpowiedzi, więc wypisz ryzyka obu wariantów i wskaż, co zależy od doświadczenia kandydata.",
+      "dlaczego": "Prosisz o ryzyka i warunki, więc decyzja opiera się na faktach."
     }
   ],
   "glebiej": [],

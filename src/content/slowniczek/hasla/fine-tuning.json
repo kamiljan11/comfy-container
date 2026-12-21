@@ -1,0 +1,47 @@
+{
+  "slug": "fine-tuning",
+  "haslo": "fine-tuning",
+  "en": "fine-tuning",
+  "wymowa": "fajn tiuning",
+  "czescMowy": "rzecz.",
+  "krotko": "Dalsze uczenie gotowego modelu na własnych przykładach, np. żeby pisał w Twoim stylu albo formacie.",
+  "dluzej": "Bierzesz gotowy model i dokształcasz go na własnych przykładach pytań i dobrych odpowiedzi, od kilkudziesięciu do tysięcy, zależnie od zadania. Dzięki temu uczy się Twojego stylu, formatu odpowiedzi albo słownictwa. To inna droga niż podanie mu dokumentów przy pytaniu (RAG) i niż zwykła instrukcja w prompcie.",
+  "poCo": "Gdy software house proponuje fine-tuning, wiesz, że to dodatkowy koszt i praca na danych. Zapytaj, czy wystarczy lepszy prompt albo RAG.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Chcemy, żeby AI pisało jak my.",
+      "lepiej": "Prowadzimy mały sklep internetowy i mamy 300 maili do klientów, które uważamy za wzorowe. Zależy nam, żeby AI odpowiadało w tym samym tonie. Porównaj w tabeli trzy drogi: instrukcja w prompcie z kilkoma przykładami, RAG i fine-tuning. Przy każdej podaj, co trzeba przygotować i kiedy ma sens.",
+      "dlaczego": "Prosisz o porównanie opcji z kryteriami, więc nie dostajesz jednej odpowiedzi na ślepo."
+    },
+    {
+      "slabo": "Ile kosztuje fine-tuning?",
+      "lepiej": "Rozmawiam z software housem, który proponuje fine-tuning modelu dla naszego czatbota. Napisz mi listę pytań, które mam zadać, żebym zrozumiał koszt: skąd wezmą dane do nauki, kto je sprawdza, co się dzieje, gdy wyjdzie nowy model, i czym to się różni od RAG. Prostym językiem, w punktach.",
+      "dlaczego": "Dostajesz gotowe pytania na spotkanie, a nie ogólny wykład."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Fine-tuning zmienia zachowanie modelu, ale to RAG lepiej nadaje się do faktów, które często się zmieniają, bo dokumenty podmieniasz bez nowego treningu."
+    }
+  ],
+  "powiazane": ["rag", "dane-treningowe", "model-bazowy", "trenowanie-modelu", "prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Anthropic, słowniczek (Claude docs)",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

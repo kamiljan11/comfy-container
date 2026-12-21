@@ -4,22 +4,25 @@
   "en": "observability",
   "czescMowy": "rzecz.",
   "krotko": "Umiejętność zajrzenia do systemu i zobaczenia, co się w nim dzieje i dlaczego.",
-  "dluzej": "Obserwowalność to logi, wskaźniki i ślady zapytań. Razem pozwalają ustalić, dlaczego coś nie działa, bez zgadywania. Monitoring mówi, że system padł. Obserwowalność pomaga ustalić, gdzie i z jakiego powodu.",
+  "dluzej": "Obserwowalność to logi, wskaźniki i ślady zapytań, czyli zapis drogi pojedynczego zapytania przez kolejne części systemu. Razem pozwalają ustalić, dlaczego coś nie działa, bez zgadywania. Monitoring mówi, że system padł. Obserwowalność pomaga ustalić, gdzie i z jakiego powodu.",
   "poCo": "Gdy użytkownicy zgłaszają błąd, którego nie da się powtórzyć, bez obserwowalności szukasz po omacku.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Klient mówi, że coś się zawiesza.",
-      "lepiej": "Jak sprawdzimy, co się stało przy zamówieniu numer 1234? Pokaż logi i ślad zapytania od przeglądarki do bazy."
+      "lepiej": "Klient zgłasza, że zamówienie numer 1234 się zawiesiło, a my nie wiemy, co się stało. Jestem tech leadem i chcę zrozumieć, jak to sprawdzić. Opisz, jakie logi i ślady zapytań (od przeglądarki do bazy) powinniśmy mieć, żeby odtworzyć ten przypadek w kilka minut, i czego dziś brakuje, jeśli ich nie mamy.",
+      "dlaczego": "Konkretny przypadek pokazuje luki w obserwowalności."
     },
     {
       "slabo": "Dodaj logi.",
-      "lepiej": "Dodaj logi z numerem zapytania i czasem trwania każdego kroku. Nie zapisuj haseł ani danych osobowych."
+      "lepiej": "Dodaj do naszego API logi z numerem zapytania i czasem trwania każdego kroku, żebyśmy mogli szybko znaleźć wolne miejsca. Hasła i dane osobowe zastąp oznaczeniem „ukryte”, bo logi trafiają do zewnętrznego narzędzia. Pokaż przykład jednej linii logu.",
+      "dlaczego": "Powód i przykład linii sprawiają, że logi są użyteczne i bezpieczne."
     },
     {
       "slabo": "Jak będziemy wiedzieć o awarii?",
-      "lepiej": "Ustaw alerty dla błędów i czasu odpowiedzi. Do kogo trafiają i co ma zrobić osoba, która je dostanie?"
+      "lepiej": "Chcę, żebyśmy dowiadywali się o awarii przed klientami. Ustaw alerty dla błędów i czasu odpowiedzi, a w tabeli opisz: kto dostaje alert, kiedy i co ma zrobić. Dodaj progi, od których alert się włącza, i uzasadnij je.",
+      "dlaczego": "Alert z opisem działań prowadzi do reakcji, nie tylko do hałasu."
     }
   ],
   "glebiej": [],

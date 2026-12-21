@@ -1,0 +1,41 @@
+{
+  "slug": "opoznienie",
+  "haslo": "opóźnienie",
+  "en": "latency",
+  "czescMowy": "rzecz.",
+  "krotko": "Czas od wysłania polecenia do chwili, gdy dostajesz odpowiedź.",
+  "dluzej": "Przy AI mierzy się często dwa czasy: kiedy pojawi się pierwsze słowo i kiedy cała odpowiedź będzie gotowa. Opóźnienie zależy od rozmiaru modelu, długości pytania i odpowiedzi, obciążenia serwera i łącza. Szybszy model bywa gorszy w trudnych zadaniach, więc wybór to zawsze kompromis.",
+  "poCo": "Gdy użytkownicy narzekają, że „to wolno działa”, wiesz, co mierzyć, i potrafisz ustalić z dostawcą cel, na przykład czas odpowiedzi.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czemu to tak wolno działa?",
+      "lepiej": "Nasz czatbot na stronie odpowiada po kilku sekundach i klienci wychodzą. Napisz listę możliwych przyczyn opóźnienia w takim czatbocie, od najczęstszych: rozmiar modelu, długość odpowiedzi, wolne wyszukiwanie w dokumentach, sieć. Przy każdej dopisz, o co zapytać zespół. Prostym językiem, w tabeli.",
+      "dlaczego": "Rozbijasz problem na przyczyny i pytania, więc wiesz, od czego zacząć."
+    },
+    {
+      "slabo": "Ustalmy szybkość w umowie.",
+      "lepiej": "Ustalam z software housem warunki działania aplikacji z AI. Zależy mi, żeby użytkownik nie czekał zbyt długo. Zaproponuj, jak opisać oczekiwany czas odpowiedzi w umowie albo SLA: jaki czas mierzyć, w jakich warunkach i jak sprawdzić. Użyj miejsc na liczby (……), bo wartości ustalę sam.",
+      "dlaczego": "Prosisz o szkielet zapisu z lukami na własne wartości."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sla", "model-ai", "waskie-gardlo", "load-balancer", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Anthropic, słowniczek (Claude docs)",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Przetestuj to.",
-      "lepiej": "Jesteś testerem. Przejdź przez formularz zamówienia i wypisz, co może pójść źle: puste pola, zły numer telefonu, podwójne kliknięcie. Do każdego przypadku podaj kroki i oczekiwany wynik."
+      "lepiej": "Jestem właścicielem firmy i dostałem do odbioru aplikację do zamówień. Wcielasz się w testera QA. Napisz listę scenariuszy do sprawdzenia: składanie zamówienia, błędne dane, brak internetu i anulowanie. Każdy scenariusz w jednej linijce z oczekiwanym wynikiem. Dwanaście pozycji.",
+      "dlaczego": "Rola i forma są podane, więc dostajesz listę, którą da się odhaczać."
     },
     {
       "slabo": "Coś nie działa.",
-      "lepiej": "Pomóż mi opisać błąd dla wykonawcy: co kliknąłem, co się stało, co powinno się stać, na jakim telefonie i w jakiej przeglądarce."
+      "lepiej": "W aplikacji po kliknięciu „Zapisz” nic się nie dzieje. Pomóż mi napisać zgłoszenie dla testera i programisty: co robiłem, co się stało, czego się spodziewałem, na jakim urządzeniu i w jakiej przeglądarce. Zadaj mi pytania, jeśli brakuje informacji, i ułóż zgłoszenie w czterech sekcjach.",
+      "dlaczego": "Struktura zgłoszenia ułatwia programiście odtworzenie błędu."
     }
   ],
   "glebiej": [],

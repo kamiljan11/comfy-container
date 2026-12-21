@@ -1,0 +1,41 @@
+{
+  "slug": "sztuczna-inteligencja",
+  "haslo": "sztuczna inteligencja",
+  "en": "artificial intelligence, AI",
+  "czescMowy": "rzecz.",
+  "krotko": "Programy, które potrafią to, co zwykle wymaga ludzkiego myślenia: rozumieć język, rozpoznawać obrazy.",
+  "dluzej": "AI to nazwa na cały zbiór technik. Do niego należy filtr spamu, rozpoznawanie twarzy na zdjęciu, tłumacz i czat, z którym rozmawiasz. Nie jest to myśląca istota ani coś, co ma świadomość. Większość dzisiejszych AI to programy, które nauczyły się wzorców z ogromu przykładów i na nich działają.",
+  "poCo": "Wiesz, że „AI” to hasło-parasol. Gdy ktoś coś sprzedaje jako AI, możesz zapytać, co dokładnie robi i skąd się tego nauczyło.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co to jest AI?",
+      "lepiej": "Nie jestem informatykiem i chcę zrozumieć, czym jest sztuczna inteligencja, bo coraz częściej słyszę o niej w pracy. Wytłumacz to prostym językiem, bez żargonu, w pięciu zdaniach, i podaj dwa przykłady z życia, które znam z telefonu. Na końcu wymień jedną rzecz, której AI nie potrafi, żebym nie oczekiwał za dużo.",
+      "dlaczego": "Podajesz poziom wiedzy i długość, więc odpowiedź pasuje do Ciebie."
+    },
+    {
+      "slabo": "Czy AI zabierze mi pracę?",
+      "lepiej": "Pracuję w księgowości w małej firmie i boję się, że AI zastąpi część moich zadań. Rozpisz w tabeli, które moje typowe czynności (wprowadzanie faktur, przypomnienia o płatnościach, rozmowy z klientami) AI może przejąć, a które nadal wymagają człowieka. Do każdej dopisz krótkie uzasadnienie.",
+      "dlaczego": "Konkretna sytuacja i tabela dają użyteczną odpowiedź zamiast ogólnego pocieszenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["uczenie-maszynowe", "generatywna-ai", "model-ai", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

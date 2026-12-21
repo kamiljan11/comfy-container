@@ -520,6 +520,7 @@ div.slw-better {
   outline-offset: 2px;
 }
 .slw-hint {
+  display: block;
   font: 14px/1.45 var(--font-body);
   color: var(--s-ink-2);
   margin: -6px 0 0;
@@ -621,7 +622,7 @@ div.slw-better {
 }
 .slw-levels {
   margin: 12px 0 4px;
-  font: 15px/1.5 var(--font-body);
+  font: 16px/1.5 var(--font-body);
 }
 .slw-levels summary {
   cursor: pointer;

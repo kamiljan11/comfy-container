@@ -4,19 +4,20 @@
   "en": "cron job",
   "czescMowy": "rzecz.",
   "krotko": "Zegarek, który uruchamia wskazane zadanie o ustalonej porze albo co jakiś czas.",
-  "dluzej": "Mówisz serwerowi: o trzeciej w nocy zrób kopię, co godzinę sprawdź płatności, w poniedziałek rano wyślij raport. Taki harmonogram nazywa się cron, a pojedyncze zadanie to zadanie cykliczne. Działa bez niczyjego klikania.",
+  "dluzej": "Mówisz serwerowi: o trzeciej w nocy zrób kopię, co godzinę sprawdź płatności, w poniedziałek rano wyślij raport. Program, który pilnuje takiego harmonogramu na serwerze, to cron, a pojedyncze zadanie to zadanie cykliczne (cron job). Działa bez niczyjego klikania.",
   "poCo": "Dowiadujesz się, że rzeczy powtarzalne nie wymagają człowieka. Pytasz też, kto sprawdza, czy zadanie nadal się wykonuje.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Chcę co tydzień dostawać raport.",
-      "lepiej": "Ustaw zadanie cykliczne (cron): w poniedziałek o 8:00 wyślij raport sprzedaży na mój mail. Jeśli zadanie się nie uda, wyślij mi powiadomienie.",
-      "dlaczego": "Czas, akcja i reakcja na błąd."
+      "lepiej": "Prowadzę sklep internetowy i co poniedziałek rano chcę dostawać mailem podsumowanie sprzedaży z ostatniego tygodnia. Pomóż mi to zaplanować: wyjaśnij, jak ustawić zadanie uruchamiane cyklicznie o ósmej w poniedziałki, i pokaż zapis harmonogramu z objaśnieniem. Najpierw zapytaj, na jakim serwerze to ma działać.",
+      "dlaczego": "Opisujesz cel i rytm, a prośba o pytanie zamiast zgadywania serwera oszczędza poprawek."
     },
     {
       "slabo": "Kopia zapasowa jest robiona?",
-      "lepiej": "Pokaż listę wszystkich zadań cron na serwerze, kiedy ostatnio się wykonały i które zakończyły się błędem."
+      "lepiej": "W moim projekcie podobno jest zadanie robiące kopię bazy co noc, ale nikt nie wie, czy działa. Napisz mi krótką listę kroków, jak sprawdzić, czy to zadanie cron jest ustawione, kiedy ostatnio się uruchomiło i czy kopia da się odtworzyć. Zależy mi na prostym języku, bo nie jestem administratorem.",
+      "dlaczego": "Prosisz o sprawdzenie i podajesz poziom wiedzy, więc kroki są wykonalne."
     }
   ],
   "glebiej": [],

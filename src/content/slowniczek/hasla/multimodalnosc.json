@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Co to jest?",
-      "lepiej": "Na zdjęciu jest etykieta z lekarstwa. Przepisz tekst i wyjaśnij prostymi słowami, jak je brać. Jeśli czegoś nie widać, napisz, czego brakuje. Dawkowanie i tak sprawdzę w ulotce."
+      "lepiej": "Zrobiłem zdjęcie rośliny w ogrodzie, która pojawiła się sama, i wrzucam je do czatu. Powiedz, co to może być, i wymień trzy cechy na zdjęciu, po których to poznajesz. Napisz też, czego nie widać na zdjęciu, a co pomogłoby w rozpoznaniu. Prostym językiem, najwyżej pięć zdań.",
+      "dlaczego": "Prosisz o uzasadnienie i braki, więc wiesz, na ile odpowiedzi ufać."
     },
     {
       "slabo": "Pomóż mi z tym rachunkiem.",
-      "lepiej": "Na zdjęciu jest rachunek za prąd. Wypisz w tabeli pozycje i kwoty, i powiedz, która jest największa."
+      "lepiej": "Wrzucam zdjęcie rachunku za prąd. Wyjaśnij mi prostym językiem, ile mam zapłacić, do kiedy i skąd wzięła się kwota. Zaznacz pozycje, które wyglądają nietypowo. Jeśli coś jest nieczytelne na zdjęciu, zapytaj mnie, zamiast zgadywać.",
+      "dlaczego": "Pozwalasz AI zapytać o niewyraźne miejsca, więc nie zmyśla liczb."
     },
     {
       "slabo": "Opowiem Ci, co się stało.",
-      "lepiej": "(nagrywasz głosem) Wysłuchaj mnie, a potem napisz krótkie podsumowanie w trzech punktach i zapytaj o to, czego nie zrozumiałeś."
+      "lepiej": "Mówię do telefonu, bo szybciej niż pisanie: wczoraj w pracy pokłóciłem się z koleżanką o grafik. Najpierw podsumuj w trzech zdaniach, co zrozumiałeś. Potem zaproponuj, jak z nią porozmawiać. Spokojnym tonem, bez oceniania.",
+      "dlaczego": "Prosisz o podsumowanie przed radą, więc od razu widać, czy AI zrozumiało."
     }
   ],
   "glebiej": [],

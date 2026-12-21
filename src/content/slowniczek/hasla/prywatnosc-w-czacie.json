@@ -11,17 +11,18 @@
   "prompty": [
     {
       "slabo": "(wklejasz umowę z danymi klienta)",
-      "lepiej": "Zamienię w tej umowie imiona, PESEL-e i adresy na oznaczenia, na przykład „Klient A”. Dopiero wtedy wkleję tekst. Powiedz, co jeszcze warto zanonimizować.",
+      "lepiej": "Chcę poprosić o streszczenie umowy z klientem, ale najpierw ukryję jego dane. Zamienię w tekście imiona, PESEL-e i adresy na oznaczenia, na przykład „Klient A”, i dopiero wtedy wkleję umowę. Powiedz, czego jeszcze nie warto wklejać, a potem streść umowę w pięciu punktach.",
       "dlaczego": "Najpierw ukrywasz dane, potem pytasz."
     },
     {
       "slabo": "Czy ktoś to czyta?",
-      "lepiej": "Jak wyłączyć używanie moich rozmów do uczenia modeli w tym czacie? Powiedz, gdzie to ustawić.",
-      "dlaczego": "Potem sprawdź to w ustawieniach."
+      "lepiej": "Korzystam z czatu AI i nie chcę, żeby moje rozmowy służyły do uczenia modeli. Wyjaśnij krok po kroku, jak to wyłączyć w ustawieniach i jak usunąć historię rozmów. Zapisz to jako instrukcję w czterech krokach i zaznacz, czego nie mogę sprawdzić bez zajrzenia do ustawień.",
+      "dlaczego": "Instrukcja krok po kroku prowadzi do ustawień, które sprawdzasz sam."
     },
     {
       "slabo": "Pomóż mi z wynikami badań.",
-      "lepiej": "Mam wyniki badań krwi. Wpiszę tylko nazwę badania i wynik, bez imienia, nazwiska i daty urodzenia. Wyjaśnij prostymi słowami, co znaczą, i powiedz, z czym iść do lekarza."
+      "lepiej": "Mam wyniki badań krwi i chcę je zrozumieć. Wpiszę tylko nazwę badania i wynik, bez imienia, nazwiska i daty urodzenia. Wyjaśnij prostymi słowami, co oznaczają, i dopisz, o co zapytać lekarza. Zależy mi na spokojnym tonie.",
+      "dlaczego": "Podajesz tylko to, co potrzebne, więc chronisz swoje dane."
     }
   ],
   "glebiej": [],

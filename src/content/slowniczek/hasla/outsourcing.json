@@ -10,15 +10,18 @@
   "prompty": [
     {
       "slabo": "Znajdź nam firmę, która to zrobi.",
-      "lepiej": "Napisz brief do software house'u: cel, zakres, termin, budżet, co jest po naszej stronie i kto jest osobą decyzyjną."
+      "lepiej": "Prowadzimy małą firmę logistyczną i chcemy zlecić aplikację do planowania tras. Napisz brief do software housów: cel, zakres, termin, budżet, co jest po naszej stronie i kto podejmuje decyzje. Zależy mi, żeby oferty były porównywalne, więc brief ma mieć jedną stronę i numerowane punkty.",
+      "dlaczego": "Jednolity brief pozwala porównać oferty."
     },
     {
       "slabo": "Co zostaje u nas po projekcie?",
-      "lepiej": "Wypisz, co musimy dostać po zakończeniu: kod, dokumentację, dostępy do serwerów i kont, przeniesienie praw autorskich."
+      "lepiej": "Zlecamy aplikację zewnętrznemu wykonawcy i chcę wiedzieć, co dostaniemy na końcu. Wypisz listę rzeczy do ustalenia w umowie: kod, dokumentacja, dostępy do serwerów i kont, przeniesienie praw autorskich. Przy każdej pozycji dopisz krótko, dlaczego jest ważna.",
+      "dlaczego": "Lista z uzasadnieniem ułatwia negocjacje."
     },
     {
       "slabo": "Co jeśli wykonawca zniknie?",
-      "lepiej": "Zaproponuj zapisy w umowie na wypadek zmiany wykonawcy: dostęp do repozytorium, dokumentacja i przekazanie wiedzy."
+      "lepiej": "Boję się, że wykonawca przestanie odpowiadać w środku projektu. Zaproponuj zapisy do umowy na taki wypadek: dostęp do repozytorium, dokumentacja i przekazanie wiedzy nowemu zespołowi. Zapisz je w punktach do pokazania prawnikowi.",
+      "dlaczego": "Konkretny scenariusz daje konkretne zapisy."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "automatyzacja-procesow",
+  "haslo": "automatyzacja procesów",
+  "en": "process automation, RPA",
+  "czescMowy": "rzecz.",
+  "krotko": "Zlecanie programowi powtarzalnych czynności, które ktoś robił ręcznie.",
+  "dluzej": "Gdy w firmie kopiujesz dane między mailem, arkuszem i systemem, ten proces da się zautomatyzować. Robią to narzędzia typu n8n, które łączą aplikacje przez ich API, albo programy RPA (roboty programowe), które klikają w ekranach jak człowiek. Często to prostsze i tańsze niż pisanie własnej aplikacji.",
+  "poCo": "Przed zleceniem aplikacji zapytaj, czy problem nie rozwiąże prosta automatyzacja. Oszczędza to tygodnie pracy i budżet.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co mogę zautomatyzować?",
+      "lepiej": "Prowadzę małą firmę i co tydzień przepisuję zamówienia z maila do arkusza. Rozpisz proces krok po kroku i wskaż, które kroki da się zautomatyzować narzędziem typu n8n, a które nadal wymagają człowieka. Format: tabela.",
+      "dlaczego": "Opisujesz konkretny proces, więc dostajesz plan, a nie ogólnik."
+    },
+    {
+      "slabo": "Aplikacja czy automatyzacja?",
+      "lepiej": "Software house proponuje napisanie aplikacji do obsługi zamówień. Wypisz argumenty za i przeciw zamiast tego prostej automatyzacji. Chodzi mi o koszt, czas wdrożenia i późniejsze utrzymanie. Najwyżej 8 punktów.",
+      "dlaczego": "Dajesz kryteria porównania, więc dostajesz użyteczny wynik."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["webhook", "konektor", "cron", "mcp"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

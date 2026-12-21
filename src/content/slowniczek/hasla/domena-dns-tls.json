@@ -5,18 +5,20 @@
   "wymowa": "de en es, te el es",
   "czescMowy": "rzecz.",
   "krotko": "Adres strony, książka adresowa, która go tłumaczy, i szyfrowanie z kłódką.",
-  "dluzej": "Domena to nazwa, na przykład firma.pl. DNS zamienia ją na adres serwera, jak książka telefoniczna. TLS to szyfrowanie połączenia, dzięki któremu w przeglądarce jest kłódka (https); certyfikat trzeba odnawiać. Zmiany DNS nie rozchodzą się po internecie od razu.",
+  "dluzej": "Domena to nazwa, na przykład firma.pl. DNS zamienia ją na adres serwera, jak książka telefoniczna. TLS szyfruje połączenie i potwierdza, że serwer naprawdę należy do tej domeny; dzięki niemu w przeglądarce jest kłódka (https). Potwierdzeniem jest certyfikat, czyli cyfrowy dokument z datą ważności, więc trzeba go odnawiać. Zmiany DNS nie rozchodzą się po internecie od razu.",
   "poCo": "Gdy strona nagle nie działa albo wyskakuje ostrzeżenie, wiesz, czy szukać przyczyny w domenie, DNS czy certyfikacie.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona pokazuje ostrzeżenie o bezpieczeństwie.",
-      "lepiej": "Przeglądarka pisze, że połączenie nie jest bezpieczne. Sprawdźcie, czy certyfikat TLS wygasł i czy odnawia się automatycznie."
+      "slabo": "Strona nie działa po zmianie domeny.",
+      "lepiej": "Przeniosłem stronę firmy na nową domenę i część osób widzi starą, a w przeglądarce pojawia się ostrzeżenie o certyfikacie. Wyjaśnij, jak do tego mogły doprowadzić rekordy DNS i certyfikat TLS. Podaj kolejność sprawdzania w pięciu krokach, od najczęstszej przyczyny, i polecenie do każdego kroku.",
+      "dlaczego": "Prosisz o kolejność diagnozy, więc nie zgadujesz przyczyny po omacku."
     },
     {
-      "slabo": "Przenosimy stronę do nowej firmy.",
-      "lepiej": "Opiszcie plan zmiany DNS: co zmieniamy, kiedy, jak długo mogą trwać zmiany i jak sprawdzimy, że wszystko działa. Kto trzyma dostęp do domeny?"
+      "slabo": "Co to jest certyfikat?",
+      "lepiej": "Moja strona sklepu pokazuje 'Niezabezpieczona' i nie wiem, czy to groźne. Wyjaśnij prostym językiem, czym jest certyfikat TLS i co robi kłódka w adresie. Napisz, co zrobić, żeby go włączyć u typowego dostawcy hostingu. Zależy mi na odpowiedzi w najwyżej ośmiu zdaniach, bez żargonu.",
+      "dlaczego": "Poziom i długość są podane, więc odpowiedź jest zrozumiała dla właściciela."
     }
   ],
   "glebiej": [],

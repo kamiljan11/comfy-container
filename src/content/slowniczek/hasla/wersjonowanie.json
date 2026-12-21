@@ -4,19 +4,20 @@
   "en": "versioning",
   "czescMowy": "rzecz.",
   "krotko": "Numerowanie kolejnych wersji, żeby wiadomo było, co się zmieniło i do czego można wrócić.",
-  "dluzej": "Dotyczy kodu i API. Numer często ma postać 2.1.3: duża zmiana, nowa funkcja, poprawka. Gdy zmiana mogłaby zepsuć cudzy program, wydaje się nową wersję, na przykład v2, a stara działa dalej przez ustalony czas. Dzięki temu zewnętrzni użytkownicy mają czas na dostosowanie się.",
+  "dluzej": "Dotyczy kodu i API. Numer często ma postać 2.1.3: zmiana, która psuje zgodność z poprzednią wersją, nowa funkcja, poprawka. Gdy zmiana mogłaby zepsuć cudzy program, wydaje się nową wersję, na przykład v2, a stara działa dalej przez ustalony czas. Dzięki temu zewnętrzni użytkownicy mają czas na dostosowanie się.",
   "poCo": "Wiesz, że zmiana w API, z którego korzystają inni, nie może po prostu zepsuć ich programów.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zmieniamy format odpowiedzi.",
-      "lepiej": "Czy ta zmiana w API zepsuje istniejących klientów? Jeśli tak, zaproponuj wersję v2 i opisz, jak długo działa v1.",
-      "dlaczego": "Nowa wersja chroni starych użytkowników."
+      "slabo": "Jak numerować wersje?",
+      "lepiej": "Prowadzę zespół, który wydaje aplikację dla klientów i nasze wersje nazywają się 'nowa', 'poprawiona' i 'final2'. Zaproponuj schemat numeracji wersji i wyjaśnij, kiedy podnosić każdy numer: poprawka, nowa funkcja, zmiana łamiąca zgodność. Dodaj trzy przykłady z naszej aplikacji do rezerwacji.",
+      "dlaczego": "Prosisz o przykłady z naszej aplikacji, więc zasady są zrozumiałe."
     },
     {
-      "slabo": "Jak oznaczacie wydania?",
-      "lepiej": "Jak numerujecie wersje aplikacji i gdzie jest spisane, co zmieniło się w każdej z nich?"
+      "slabo": "Chcę wrócić do starej wersji.",
+      "lepiej": "Po ostatnim wdrożeniu aplikacja ma błąd i chcę wrócić do poprzedniej wersji, a baza danych została już zmieniona. Opisz, jak bezpiecznie przywrócić poprzednią wersję i co zrobić z bazą. Podaj plan w krokach i wskaż moment, w którym nie ma już odwrotu.",
+      "dlaczego": "Prosisz o punkt bez odwrotu, więc nie robisz ryzykownych ruchów."
     }
   ],
   "glebiej": [],

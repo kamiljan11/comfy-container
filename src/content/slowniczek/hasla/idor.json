@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Czy moja aplikacja jest bezpieczna?",
-      "lepiej": "Sprawdź każdy endpoint, który przyjmuje identyfikator w adresie, i potwierdź, że serwer weryfikuje, czy ten zasób należy do zalogowanego użytkownika. Opisz miejsca, gdzie tego brakuje.",
-      "dlaczego": "Pytasz o konkretny błąd, a nie ogólne bezpieczeństwo."
+      "lepiej": "Jestem programistą małej aplikacji z kontami klientów. Sprawdź każdy endpoint, który przyjmuje identyfikator w adresie, i potwierdź, że serwer weryfikuje, czy zasób należy do zalogowanego użytkownika (ochrona przed IDOR). Wypisz w tabeli endpoint, wynik sprawdzenia i proponowaną poprawkę. Chodzi mi o konkretny błąd, bo ogólne „bezpieczeństwo” jest zbyt szerokie.",
+      "dlaczego": "Pytasz o konkretny błąd, więc dostajesz konkretną listę."
     },
     {
       "slabo": "Zrób testy bezpieczeństwa.",
-      "lepiej": "Napisz test, który loguje się jako użytkownik A, próbuje otworzyć zasób użytkownika B i oczekuje odmowy."
+      "lepiej": "Do naszego API dodajemy testy bezpieczeństwa. Napisz test, który loguje się jako użytkownik A, próbuje pobrać zamówienie użytkownika B przez zmianę numeru w adresie i oczekuje odmowy (403 lub 404). Dodaj drugi test, który sprawdza, że A widzi własne zamówienie, żeby test nie przechodził tylko dlatego, że wszystko jest zablokowane.",
+      "dlaczego": "Dwa testy razem dowodzą, że blokada działa tylko tam, gdzie trzeba."
     }
   ],
   "glebiej": [],

@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Chcę aplikację na telefon.",
-      "lepiej": "Czy to musi być aplikacja natywna, czy wystarczy PWA? Potrzebujemy powiadomień i aparatu. Proszę o porównanie kosztów i ograniczeń."
+      "lepiej": "Mam małą siłownię i zlecam software housowi aplikację dla klientów: rezerwacje zajęć, powiadomienia przed treningiem i skan kodu QR przy wejściu. Porównaj aplikację natywną z PWA pod kątem tych trzech funkcji, kosztu i czasu wykonania. Zależy mi na decyzji, więc podaj rekomendację w trzech zdaniach, a porównanie w tabeli.",
+      "dlaczego": "Wymieniasz funkcje i kryteria, więc porównanie dotyczy Twojego przypadku."
     },
     {
       "slabo": "Zróbcie na iPhone'a i Androida.",
-      "lepiej": "Czy dla obu systemów robicie jedną aplikację, czy dwie osobne? Jak to wpływa na utrzymanie i koszt aktualizacji?"
+      "lepiej": "Zamawiam aplikację dla klientów małego sklepu i nie znam się na technice. Wyjaśnij prostym językiem, czym różni się jedna aplikacja na oba systemy od dwóch osobnych aplikacji natywnych. Zależy mi, żeby wiedzieć, jak to wpłynie na koszt aktualizacji w kolejnych latach, i jakie pytania zadać wykonawcy. Odpowiedz w pięciu punktach.",
+      "dlaczego": "Wiadomo, kim jesteś i po co pytasz, więc AI dobiera poziom języka."
     }
   ],
   "glebiej": [],

@@ -4,19 +4,20 @@
   "en": "chain of thought",
   "czescMowy": "rzecz.",
   "krotko": "AI rozpisuje rozumowanie krok po kroku, zanim poda wynik.",
-  "dluzej": "Przy liczeniu i trudnych pytaniach AI zwykle myli się rzadziej, gdy najpierw pokaże kroki. Każdy krok widać i można go sprawdzić. Często wystarczy napisać: rozpisz to krok po kroku, a na końcu podaj wynik.",
+  "dluzej": "Przy liczeniu i trudnych pytaniach AI zwykle myli się rzadziej, gdy najpierw pokaże kroki. Każdy krok widać i można go sprawdzić, choć rozpisane kroki nie zawsze dokładnie oddają, jak model doszedł do wyniku. Często wystarczy napisać: rozpisz to krok po kroku, a na końcu podaj wynik.",
   "poCo": "Przy liczeniu kosztów, terminów lub podziałów prosisz o rozpisanie. Wtedy widzisz, gdzie AI mogło się pomylić, zanim ktoś zrobi przelew.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podziel koszty wyjazdu na 5 osób.",
-      "lepiej": "Podziel koszty wyjazdu na 5 osób. Rozpisz obliczenia krok po kroku, a na końcu podaj kwotę dla każdej osoby.",
-      "dlaczego": "Widzisz kroki, więc możesz je sprawdzić."
+      "slabo": "Policz, czy mi się opłaca.",
+      "lepiej": "Mam małą firmę transportową i zastanawiam się, czy wynająć drugiego kierowcę, czy kupić używany samochód. Policz to krok po kroku: koszty miesięczne, przychód i czas zwrotu. Najpierw pokaż swoje rozumowanie, potem wynik w jednym zdaniu. Dane wpisuję niżej, a gdy czegoś brakuje, zapytaj.",
+      "dlaczego": "Prosisz o rozumowanie przed wynikiem, więc możesz wychwycić błąd w obliczeniach."
     },
     {
-      "slabo": "Czy ta oferta jest opłacalna?",
-      "lepiej": "Porównaj dwie oferty. Rozpisz założenia i obliczenia krok po kroku, zanim podasz rekomendację."
+      "slabo": "Który dostawca jest lepszy?",
+      "lepiej": "Wybieram dostawcę internetu do mojego sklepu i dostałem dwie oferty. Wklejam je niżej. Rozpisz, co przemawia za każdą z nich, pod kątem ceny, stabilności i obsługi, a na końcu wskaż jedną i uzasadnij w dwóch zdaniach. Zależy mi, żeby każdy krok dało się sprawdzić.",
+      "dlaczego": "Kroki przed werdyktem pozwalają zobaczyć, na czym opiera się wybór."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "xss",
+  "haslo": "XSS",
+  "en": "cross-site scripting",
+  "czescMowy": "skrót",
+  "krotko": "Atak, w którym ktoś podstawia na Twojej stronie własny kod, a przeglądarka odwiedzającego go uruchamia.",
+  "dluzej": "Gdy strona wstawia tekst od użytkownika (komentarz, imię) bez sprawdzenia, atakujący może w nim ukryć skrypt. Przeglądarka innej osoby uruchomi go tak, jakby był częścią strony. Może to przejąć zalogowanie ofiary (sesję) albo ukraść dane. Obrona to zawsze traktowanie wpisanego tekstu jak tekstu, nie jak kodu.",
+  "poCo": "Przy audycie lub prośbie do AI o formularz XSS jest jednym z pierwszych punktów do sprawdzenia. Wiesz wtedy, o co zapytać.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy mój formularz jest bezpieczny?",
+      "lepiej": "Poprosiłem AI o stronę z formularzem komentarzy. Prowadzę mały blog. Przejrzyj kod pod kątem XSS: wskaż miejsca, gdzie tekst od użytkownika trafia na stronę bez zabezpieczenia, i zaproponuj poprawki. Wklejam kod niżej.",
+      "dlaczego": "Prosisz o konkretny przegląd z poprawkami, więc dostajesz zmiany do użycia."
+    },
+    {
+      "slabo": "Dopisz bezpieczeństwo do polecenia.",
+      "lepiej": "Piszę polecenie dla AI do budowy strony z komentarzami. Dopisz do niego wymagania bezpieczeństwa związane z XSS w 4 punktach, prostym językiem, tak abym mógł je wkleić na koniec.",
+      "dlaczego": "Prosisz o gotowy fragment do wklejenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sql-injection", "idor", "prompt-injection", "waf"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "rlhf",
+  "haslo": "RLHF",
+  "en": "reinforcement learning from human feedback",
+  "czescMowy": "skrót",
+  "krotko": "Uczenie modelu na ocenach ludzi, żeby odpowiadał tak, jak ludzie wolą.",
+  "dluzej": "Ludzie porównują odpowiedzi modelu i wskazują lepsze. Z tych ocen powstaje osobny model-oceniacz, a główny model trenuje się potem tak, żeby dostawał od niego wysokie oceny. Dzięki temu chaty są uprzejme i pomocne. Skutek uboczny: model bywa zbyt zgodny z rozmówcą i mówi to, co chcesz usłyszeć.",
+  "poCo": "Wiesz, że miły ton AI nie dowodzi, że ma rację. Gdy prosisz o ocenę swojego pomysłu, poproś wprost o krytykę.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Dlaczego AI mi przytakuje?",
+      "lepiej": "Wklejam plan biznesowy. Jestem właścicielem małej firmy i chcę znaleźć jego słabe strony, a nie komplementy. Wskaż 5 największych ryzyk i do każdego napisz, co je potwierdza, a co obala. Ocena ma być krytyczna.",
+      "dlaczego": "Prosisz wprost o krytykę, więc przełamujesz skłonność modelu do zgadzania się."
+    },
+    {
+      "slabo": "Wyjaśnij RLHF prosto.",
+      "lepiej": "Piszę artykuł dla klientów firmy IT. Wyjaśnij w 4 zdaniach, czym jest RLHF i dlaczego chaty bywają zbyt uprzejme. Dodaj jeden przykład z życia. Prostym językiem, bez skrótów.",
+      "dlaczego": "Cel i forma są jasne, więc dostajesz tekst do użycia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dane-treningowe", "trenowanie-modelu", "halucynacja", "guardrails"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Anthropic, słownik",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+      "nazwa": "Google, słownik ML (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

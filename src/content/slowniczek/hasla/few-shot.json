@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Napisz zabawne życzenia dla Ani.",
-      "lepiej": "Napisz życzenia dla Ani, która kocha góry, w stylu tych dwóch: „Wszystkiego dobrego, Basiu, i więcej kawy niż poniedziałków.” „Sto lat, Marku, i szybkiego internetu wszędzie.”"
+      "lepiej": "Chcę życzenia urodzinowe dla koleżanki Ani, która lubi suchy humor. Moje poprzednie brzmiały tak: „Żyj długo, bo tort sam się nie zje” i „Rok starsza, nadal młodsza ode mnie”. Napisz trzy nowe w takim samym stylu, każde do dwudziestu słów.",
+      "dlaczego": "Dwa przykłady pokazują ton lepiej niż opis, więc życzenia brzmią jak Twoje."
     },
     {
       "slabo": "Opisz kubek termiczny do sklepu.",
-      "lepiej": "Oto dwa opisy z mojego sklepu: (wklej opis 1) (wklej opis 2). Napisz w tym samym stylu i tej samej długości opis kubka termicznego."
+      "lepiej": "Prowadzę mały sklep internetowy i chcę opis kubka termicznego. Poniżej wklejam dwa opisy innych produktów, które lubię: krótkie, konkretne, bez przesady. Napisz opis kubka w takim samym stylu, do osiemdziesięciu słów, z jedną ciekawą cechą na początku.",
+      "dlaczego": "Wzorce ustalają styl i długość, więc nie musisz ich opisywać."
     }
   ],
   "glebiej": [],

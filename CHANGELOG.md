@@ -5,6 +5,9 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /slowniczek: 304 entries. 60 new words come from a comparison with 13 public glossaries (Anthropic, Google ML, MDN, Agile Alliance, SAP and others), and the entries link those sources. Every "Lepiej" prompt was rewritten on the three-part template from the course (lesson 3, based on Anthropic's prompting guide). Every entry passed an expert accuracy check: 92 fixes, listed in docs/slowniczek/expert-review-2026-12-21.md.
+- /slowniczek: the form also takes a proposed category; entries link to the other entries they mention; there is an install button (the Android/Chrome install dialog, or the Safari steps on iPhone); the levels are explained; the series note links the YouTube channel; the form text is shorter; the page has its own pointer (an ink nib).
+- Site: the mouse pointer no longer disappears in a narrow desktop window, or over selects and checkboxes.
 - /slowniczek: the whole catalogue is in: 244 entries (was 16) on three levels: everyday AI chat, building with AI and working with a software house, larger systems. Duplicates in the catalogue were merged; "koordynator wniosków" waits for Kamil's definition.
 - /slowniczek: with a typed query the list shows the best match first (was A-Z). Offline: every entry page is stored after the first visit (cap 60 -> 400 pages, ~20 KB each); pages already stored are not downloaded again, and with "save data" on nothing is fetched up front.
 - /slowniczek: Kamil decides who joins the contact list. After the person confirms the address, Kamil gets an "add to the list?" mail; only his click on /slowniczek/dodaj saves the contact (Kamil 2026-12-21). Privacy policy says so.

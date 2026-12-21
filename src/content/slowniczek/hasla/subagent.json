@@ -10,13 +10,13 @@
   "prompty": [
     {
       "slabo": "Sprawdź cały projekt i napraw, co znajdziesz.",
-      "lepiej": "Zleć subagentowi przeszukanie folderu „src” pod kątem miejsc, gdzie hasła są wpisane na stałe. Chcę od niego tylko listę plików i numerów linii.",
-      "dlaczego": "Mały, jasny cel i krótki wynik."
+      "lepiej": "Pracuję z agentem AI nad moim sklepem. Zleć subagentowi przeszukanie folderu „src” pod kątem miejsc, gdzie hasła są wpisane na stałe w kodzie. Chcę od niego tylko listę plików i linii, bez poprawek, bo decyzje podejmę po jej przeczytaniu.",
+      "dlaczego": "Mały cel i krótki wynik chronią główne okno od szumu."
     },
     {
       "slabo": "Zrecenzuj swój własny kod.",
-      "lepiej": "Uruchom osobnego subagenta jako recenzenta tej zmiany. Nie podawaj mu swoich wniosków, niech sam szuka błędów.",
-      "dlaczego": "Świeży recenzent nie jest przywiązany do pomysłu autora."
+      "lepiej": "Uruchom osobnego subagenta jako recenzenta tej zmiany i przekaż mu tylko kod i opis zadania. Niech sam szuka błędów i brakujących testów, bez Twoich wniosków. Powód: świeży recenzent nie jest przywiązany do pomysłu autora. Wynik: lista uwag od najważniejszej.",
+      "dlaczego": "Świeży recenzent bez Twoich wniosków znajduje więcej błędów."
     }
   ],
   "glebiej": [],

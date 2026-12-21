@@ -4,7 +4,7 @@
   "en": "software as a service",
   "wymowa": "sas",
   "czescMowy": "skrót",
-  "krotko": "Program, za który płacisz abonament i używasz go przez przeglądarkę, bez instalowania.",
+  "krotko": "Program, za który płacisz abonament i używasz go przez internet, zwykle w przeglądarce, bez instalowania.",
   "dluzej": "Nie kupujesz programu raz na zawsze, tylko wynajmujesz dostęp co miesiąc lub rok. Dostawca utrzymuje serwery i aktualizacje. Przykład: system do fakturowania dostępny po zalogowaniu.",
   "poCo": "Liczysz koszt w skali lat, nie jednej faktury. Pytasz też, co z Twoimi danymi, gdy przestaniesz płacić.",
   "kategoria": "projekt-i-zespol",
@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Czy to się opłaca?",
-      "lepiej": "Porównaj koszt abonamentu SaaS po 3 latach z kosztem zlecenia własnej aplikacji, z utrzymaniem. Podaj założenia osobno, żebym mógł je poprawić.",
-      "dlaczego": "Porównanie w czasie, a nie na starcie."
+      "lepiej": "Zastanawiam się, czy płacić abonament za gotowy program SaaS do obsługi zamówień, czy zlecić własną aplikację. Porównaj koszt abonamentu po trzech latach z kosztem zlecenia i utrzymania własnej aplikacji. Założenia podaj osobno, żebym mógł je zmienić, a wynik w tabeli.",
+      "dlaczego": "Porównanie w czasie, z jawnymi założeniami, pokazuje prawdziwy koszt."
     },
     {
       "slabo": "Co jeśli zrezygnuję?",
-      "lepiej": "Zaproponuj pytania do dostawcy SaaS: czy mogę wyeksportować dane, w jakim formacie i jak długo po rezygnacji są przechowywane."
+      "lepiej": "Rozważam abonament SaaS i chcę wiedzieć, co z moimi danymi, jeśli zrezygnuję. Napisz pytania do dostawcy: czy mogę wyeksportować dane, w jakim formacie i jak długo są przechowywane po rezygnacji. Pytania w punktach, w prostym języku.",
+      "dlaczego": "Pytania o wyjście przed zakupem chronią przed uzależnieniem od dostawcy."
     }
   ],
   "glebiej": [],

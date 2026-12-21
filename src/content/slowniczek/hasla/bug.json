@@ -1,0 +1,42 @@
+{
+  "slug": "bug",
+  "haslo": "bug",
+  "en": "bug, debugging",
+  "wymowa": "bag",
+  "czescMowy": "rzecz.",
+  "krotko": "Błąd w programie: robi coś innego, niż miał. Debugowanie to szukanie i naprawa przyczyny.",
+  "dluzej": "Bug może być widoczny (przycisk nic nie robi) albo ukryty (źle liczy się rabat). Debugowanie to znajdowanie przyczyny, a nie tylko zaklejanie objawu. Przy pracy z AI najwięcej pomaga opis: co zrobiłeś, czego oczekiwałeś i co się stało zamiast tego, a do tego komunikat błędu i zrzut ekranu.",
+  "poCo": "Potrafisz zgłosić błąd tak, żeby dało się go naprawić szybko, a to oszczędza godziny rozmów.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie działa.",
+      "lepiej": "W mojej aplikacji do rezerwacji przycisk „Zarezerwuj” nic nie robi po kliknięciu. Spodziewam się potwierdzenia i maila do klienta. Poniżej wklejam kod formularza i komunikat z konsoli. Znajdź przyczynę, napraw ją i opisz w dwóch zdaniach, co było nie tak, żebym rozumiał, czemu to zadziałało.",
+      "dlaczego": "Opis oczekiwanego i rzeczywistego działania plus dane pomagają znaleźć przyczynę."
+    },
+    {
+      "slabo": "Jak zgłosić błąd?",
+      "lepiej": "Znalazłem błąd w aplikacji i chcę zgłosić go software house'owi. Zadaj mi pytania potrzebne do dobrego zgłoszenia, a potem ułóż je w krótki opis: kroki do powtórzenia, co zobaczyłem, czego oczekiwałem, na jakim urządzeniu. Najwyżej 8 zdań.",
+      "dlaczego": "Prosisz o pytania i gotowe zgłoszenie w ustalonej formie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["traceback", "regresja", "ticket", "logi", "hotfix", "testy-automatyczne"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

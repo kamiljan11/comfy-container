@@ -4,18 +4,20 @@
   "en": "data consistency",
   "czescMowy": "rzecz.",
   "krotko": "Pewność, że wszyscy widzą te same, aktualne dane, czasem kosztem szybkości.",
-  "dluzej": "Gdy dane leżą w kilku miejscach, po zmianie jedno z nich może przez chwilę pokazywać starą wartość. Silna spójność oznacza, że wszyscy zawsze widzą to samo, ale bywa wolniejsza. Przy awarii sieci system rozproszony musi wybrać: spójność albo dostępność (twierdzenie CAP).",
+  "dluzej": "Gdy dane leżą w kilku miejscach, po zmianie jedno z nich może przez chwilę pokazywać starą wartość. Silna spójność oznacza, że wszyscy zawsze widzą to samo, ale bywa wolniejsza. Przy awarii sieci system rozłożony na kilka serwerów musi wybrać: spójność albo dostępność (twierdzenie CAP).",
   "poCo": "Wiesz, że saldo konta i liczba biletów wymagają spójności, a licznik polubień może się spóźnić. Pytasz więc, co u Ciebie musi być zawsze dokładne.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Użytkownicy widzą różne liczby.",
-      "lepiej": "Dwóch klientów kupiło ostatnią sztukę. Wyjaśnij, czy to problem spójności danych, i zaproponuj kontrolę stanu przy zapisie zamówienia."
+      "lepiej": "Jestem tech leadem. W naszej aplikacji dwóch użytkowników widzi w tym samym czasie różne stany magazynu. Wskaż możliwe przyczyny (pamięć podręczna, replikacja bazy, brak transakcji) i zaproponuj, jak je po kolei wykluczyć. Odpowiedz listą od najtańszej do sprawdzenia.",
+      "dlaczego": "Opisujesz objaw, więc dostajesz hipotezy w kolejności sprawdzania."
     },
     {
       "slabo": "Zrób, żeby zawsze było szybko.",
-      "lepiej": "Dla każdej z tych danych: stan magazynu, liczba wyświetleń, saldo, określ, czy musi być spójna od razu, czy może się opóźnić o kilka sekund."
+      "lepiej": "Projektujemy panel, w którym stan zamówień ma być zawsze dokładny, ale też szybki. Wyjaśnij kompromis między spójnością a szybkością i zaproponuj, które dane muszą być zawsze aktualne, a które mogą się spóźniać o kilka sekund. Odpowiedz tabelą z uzasadnieniem.",
+      "dlaczego": "Prosisz o podział danych według wagi, więc decyzje o kompromisie są świadome."
     }
   ],
   "glebiej": [],

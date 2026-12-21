@@ -1,0 +1,41 @@
+{
+  "slug": "orkiestracja-agentow",
+  "haslo": "orkiestracja agentów",
+  "en": "multi-agent orchestration",
+  "czescMowy": "rzecz.",
+  "krotko": "Jeden program kieruje kilkoma agentami AI i dzieli między nich pracę.",
+  "dluzej": "Zamiast jednego agenta, który robi wszystko, jest kilku wyspecjalizowanych: jeden szuka, drugi pisze, trzeci sprawdza. Orkiestrator rozdaje zadania, zbiera wyniki i decyduje, co dalej. Więcej agentów to też więcej kosztów i więcej miejsc, w których coś może się pomylić.",
+  "poCo": "Dostawca może sprzedawać „zespół agentów”. Zapytaj, po co ich tylu i czy jeden prostszy agent nie wystarczy, bo każdy dokłada koszt i złożoność.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebujemy wielu agentów?",
+      "lepiej": "Prowadzę dział obsługi klienta w średniej firmie. Dostawca proponuje system wielu agentów AI. Napisz 5 pytań, które pozwolą ocenić, czy ta orkiestracja jest potrzebna: kto co robi, co jest kontrolowane przez człowieka, jak liczone są koszty i co się dzieje, gdy jeden agent się pomyli.",
+      "dlaczego": "Pytania dotyczą kosztu i błędu, więc oceniasz potrzebę, a nie modę."
+    },
+    {
+      "slabo": "Rozrysuj podział pracy.",
+      "lepiej": "Chcę zbudować system, który przyjmuje zapytania klientów, szuka w dokumentach i pisze odpowiedź do akceptacji człowieka. Zaproponuj podział na agentów i orkiestratora w tabeli: rola, zadanie, dane wejściowe, wynik. Najwyżej 4 role.",
+      "dlaczego": "Prosisz o tabelę z ograniczeniem, więc dostajesz projekt do przeglądu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "subagent", "tool-calling", "czlowiek-w-petli"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Salesforce, Generative AI Glossary",
+      "url": "https://www.salesforce.com/blog/generative-ai-glossary/"
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

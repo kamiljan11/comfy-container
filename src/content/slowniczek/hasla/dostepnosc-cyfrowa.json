@@ -1,0 +1,41 @@
+{
+  "slug": "dostepnosc-cyfrowa",
+  "haslo": "dostępność cyfrowa",
+  "en": "digital accessibility, a11y, WCAG",
+  "czescMowy": "rzecz.",
+  "krotko": "Strona czy aplikacja, z której mogą korzystać także osoby niewidome, niesłyszące i z ograniczeniami ruchu.",
+  "dluzej": "Chodzi o takie rzeczy jak opisy zdjęć dla czytników ekranu (programów, które czytają stronę na głos), dobry kontrast, napisy do filmów i obsługa bez myszki. Wytyczne WCAG opisują, jak to robić. W UE obowiązują przepisy dotyczące części serwisów i aplikacji, między innymi europejski akt o dostępności. Czy dotyczą Twojej firmy, sprawdź z prawnikiem.",
+  "poCo": "Zamawiając stronę albo aplikację, możesz od razu wpisać do wymagań dostępność, bo poprawianie jej później kosztuje więcej.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy moja strona jest dostępna?",
+      "lepiej": "Prowadzę sklep internetowy z odzieżą. Napisz listę dziesięciu rzeczy, które mogę sam sprawdzić na swojej stronie pod kątem dostępności: opisy zdjęć, kontrast, obsługa klawiaturą, formularze. Przy każdej napisz, jak to sprawdzić w minutę, prostym językiem.",
+      "dlaczego": "Prosisz o krótką listę, którą możesz sam wykonać."
+    },
+    {
+      "slabo": "Dostępność w zleceniu.",
+      "lepiej": "Zlecam software house'owi nową aplikację dla klientów. Napisz zapis do wymagań, że ma spełniać wytyczne WCAG na uzgodnionym poziomie (……), i listę pytań o to, jak to sprawdzą. Zaznacz, że kwestie prawne omówię z prawnikiem.",
+      "dlaczego": "Prosisz o gotowy zapis i pytania, a prawników zostawiasz prawnikom."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["responsywnosc", "html-semantyczny", "ui-ux-designer", "uat", "prawnik-it"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

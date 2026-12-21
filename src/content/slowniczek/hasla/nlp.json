@@ -1,0 +1,41 @@
+{
+  "slug": "nlp",
+  "haslo": "przetwarzanie języka naturalnego",
+  "en": "natural language processing",
+  "czescMowy": "skrót",
+  "krotko": "Dział informatyki, w którym komputery uczą się rozumieć i tworzyć ludzki język.",
+  "dluzej": "NLP obejmuje zadania takie jak tłumaczenie, streszczanie, rozpoznawanie, czy opinia jest pochwalna, wyciąganie nazwisk i dat z tekstu oraz rozmowa z użytkownikiem. Czaty AI to dziś najbardziej znane narzędzie z tego obszaru. W ofertach hasło NLP znaczy zwykle: program, który pracuje na tekście.",
+  "poCo": "Gdy dostawca pisze „moduł NLP”, wiesz, że chodzi o zadania na tekście, i możesz zapytać, jakie dokładnie i na jakim modelu.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co to NLP w tej ofercie?",
+      "lepiej": "W ofercie od software house'u jest punkt „moduł NLP do analizy opinii klientów”. Prowadzę sklep internetowy i zależy mi, żeby wiedzieć, na co klienci narzekają. Wyjaśnij prostym językiem, co taki moduł może robić, i napisz pięć pytań, które mam zadać dostawcy, żeby ocenić, czy jest wart swojej ceny.",
+      "dlaczego": "Wklejasz kontekst i prosisz o pytania na rozmowę, które da się od razu zadać."
+    },
+    {
+      "slabo": "Przeanalizuj opinie.",
+      "lepiej": "Wklejam niżej 40 opinii o moim sklepie. Pogrupuj je według tematu (dostawa, jakość, obsługa) i przy każdym temacie podaj, czy opinie są głównie pozytywne, czy negatywne, oraz dwa przykładowe cytaty. Wynik w tabeli, bo przekażę ją zespołowi.",
+      "dlaczego": "To właśnie zadanie NLP, opisane z celem i formą wyniku."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["czatbot", "model-ai", "transkrypcja", "tlumaczenie-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    },
+    {
+      "nazwa": "MIT Sloan EdTech, AI Glossary",
+      "url": "https://mitsloanedtech.mit.edu/ai/basics/glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

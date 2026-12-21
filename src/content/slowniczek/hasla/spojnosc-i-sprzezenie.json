@@ -11,13 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj to do systemu.",
-      "lepiej": "Zanim dodasz tę funkcję, powiedz, które części kodu będą musiały się zmienić. Jeśli więcej niż dwie, zaproponuj podział z niższym sprzężeniem.",
-      "dlaczego": "Liczba dotkniętych miejsc to miara sprzężenia."
+      "lepiej": "Jestem programistą i dodaję funkcję rabatów do systemu zamówień. Zanim napiszesz kod, wskaż, w którym module powinna się znaleźć, żeby spójność była wysoka, a sprzężenie z innymi częściami niskie. Opisz proponowane miejsce, zależności i jedno ryzyko w czterech zdaniach.",
+      "dlaczego": "Nazywasz kryterium, więc AI planuje strukturę, zanim pisze kod."
     },
     {
       "slabo": "Ten plik robi wszystko.",
-      "lepiej": "Podziel ten plik tak, żeby każda część miała jedno zadanie. Nie zmieniaj działania programu.",
-      "dlaczego": "To poprawia spójność."
+      "lepiej": "W naszym projekcie jeden plik liczy ceny, wysyła maile i zapisuje dane. Wklejam go niżej. Zaproponuj podział na mniejsze moduły według spójności: co powinno być razem, a co osobno. Zrób tabelę: fragment, nowy moduł, od czego zależy. Zmiany w kodzie rób dopiero po mojej akceptacji.",
+      "dlaczego": "Kryterium podziału i etap akceptacji sprawiają, że refaktoryzacja jest kontrolowana."
     }
   ],
   "glebiej": [],

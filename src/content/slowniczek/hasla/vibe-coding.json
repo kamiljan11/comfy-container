@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Zrób mi aplikację do zamówień.",
-      "lepiej": "Zbuduj prostą stronę do przyjmowania zamówień: formularz (imię, telefon, produkt, ilość), lista zamówień dla mnie. Najpierw napisz plan w 5 punktach i poczekaj na moje OK."
+      "lepiej": "Prowadzę małą piekarnię i chcę prostą aplikację do przyjmowania zamówień na tort, bez znajomości programowania. Najpierw zadaj mi pięć pytań o to, co klient ma widzieć i co ja mam dostać. Potem zbuduj najmniejszą wersję z jednym formularzem i listą zamówień, a na końcu napisz, jak ją uruchomić.",
+      "dlaczego": "Pytania i mały pierwszy krok sprawiają, że aplikacja pasuje do potrzeby."
     },
     {
       "slabo": "Nie działa, popraw.",
-      "lepiej": "Po kliknięciu „Wyślij” nic się nie dzieje. Znajdź przyczynę, napraw i powiedz, co zmieniłeś. Nie ruszaj reszty strony."
+      "lepiej": "Po Twojej ostatniej zmianie przycisk „Zamów” nic nie robi. Wklejam komunikat błędu z konsoli przeglądarki. Znajdź przyczynę, popraw tylko to, co do niej należy, i powiedz mi, jak sprawdzić, że działa. Niczego innego nie zmieniaj.",
+      "dlaczego": "Podajesz komunikat i zakres poprawki, więc AI nie psuje reszty."
     },
     {
       "slabo": "Dodaj jeszcze płatności i logowanie.",
-      "lepiej": "Zanim dodasz płatności i logowanie, powiedz, co z tego jest bezpieczne zrobić samemu, a co lepiej oddać programiście."
+      "lepiej": "Mam działającą wersję aplikacji do zamówień i chcę dodać logowanie, a potem płatności. Zacznij od samego logowania, na osobnej gałęzi, i po nim zatrzymaj się z opisem, co zrobiłeś. Płatności zaplanujemy osobno, bo wymagają ostrożności i testów. Dodawaj jedną rzecz naraz.",
+      "dlaczego": "Rozbicie na kroki z przystankiem pozwala sprawdzać każdą zmianę osobno."
     }
   ],
   "glebiej": [

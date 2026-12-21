@@ -1,0 +1,41 @@
+{
+  "slug": "scrum",
+  "haslo": "Scrum",
+  "wymowa": "skram",
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób pracy zespołu w krótkich cyklach, na koniec których jest działający kawałek produktu.",
+  "dluzej": "Zespół pracuje w sprintach, czyli odcinkach trwających najwyżej miesiąc, najczęściej tydzień lub dwa. Na początku bierze z listy zadań (backlogu) tyle, ile zdąży, a na końcu pokazuje efekt i rozmawia o tym, co poprawić. Role są trzy: product owner, który dba o to, co ma powstać, Scrum Master, który pilnuje zasad pracy, i developerzy, którzy budują.",
+  "poCo": "Gdy software house mówi „pracujemy w Scrumie”, wiesz, jak często zobaczysz efekty i kiedy możesz zmienić kierunek.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak pracujemy w Scrumie?",
+      "lepiej": "Zamawiam aplikację u software house'u, który pracuje w Scrumie, a ja nie znam tych słów. Opisz prostym językiem, jak wygląda typowy sprint, które spotkania będą ze mną i ile mam na nie czasu poświęcić. Na końcu napisz, co ja jako zamawiający powinienem przygotować przed pierwszym sprintem. Najwyżej 10 zdań.",
+      "dlaczego": "Opisujesz swoją rolę, więc dostajesz informację o własnych obowiązkach."
+    },
+    {
+      "slabo": "Czy Scrum jest dla nas?",
+      "lepiej": "Mam firmę z pięcioma osobami i robimy aplikację dla klienta, który często zmienia zdanie. Porównaj w tabeli pracę w Scrumie z umową na sztywny zakres i sztywną cenę: kto ponosi ryzyko zmian, jak wygląda płatność i co widzę po drodze. Na końcu napisz, kiedy wybrałbyś którą.",
+      "dlaczego": "Prosisz o porównanie z kryteriami, które są dla Ciebie ważne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["sprint", "backlog", "product-owner", "scrum-master", "retrospektywa", "agile"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

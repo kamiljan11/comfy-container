@@ -9,13 +9,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Sprawdź, czy kod jest ok.",
-      "lepiej": "Uruchom linter na całym projekcie, napraw wszystkie błędy i ostrzeżenia, a na końcu napisz, czy zostało coś, czego nie umiesz naprawić.",
-      "dlaczego": "Konkretne narzędzie daje sprawdzalny wynik."
+      "slabo": "Sprawdź czy kod jest ładny.",
+      "lepiej": "Pracuję z AI nad małą aplikacją i chcę, żeby kod był spójny. Skonfiguruj linter dla tego projektu z podstawowymi regułami, wyjaśnij w trzech zdaniach, co wyłapuje, i dodaj polecenie, które uruchamiam przed zapisem zmian. Zależy mi, żeby błędy były wypisane po polsku, jeśli się da.",
+      "dlaczego": "Prosisz o konfigurację i polecenie, więc linter da się uruchomić od razu."
     },
     {
-      "slabo": "Kod wygląda chaotycznie.",
-      "lepiej": "Dodaj do projektu linter z domyślnymi zasadami i napraw to, co zgłasza. Nie zmieniaj działania programu."
+      "slabo": "Linter wyświetla mnóstwo ostrzeżeń.",
+      "lepiej": "Po uruchomieniu lintera w naszym projekcie mam trzysta ostrzeżeń i nie wiem, od czego zacząć. Wklejam niżej fragment wyniku. Pogrupuj je według rodzaju, wskaż, które są naprawdę groźne, a które kosmetyczne, i zaproponuj kolejność naprawiania.",
+      "dlaczego": "Prosisz o grupowanie i priorytety, więc ostrzeżenia nie przytłaczają."
     }
   ],
   "glebiej": [],

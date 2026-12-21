@@ -12,11 +12,13 @@
   "prompty": [
     {
       "slabo": "Jak podłączyć czujniki?",
-      "lepiej": "Mam 30 czujników temperatury w kilku halach, każdy wysyła krótki odczyt co kilka minut. Porównaj LoRaWAN, Wi-Fi i kartę SIM: koszt sprzętu, zasięg, zużycie baterii i utrzymanie."
+      "lepiej": "Mam trzydzieści czujników wilgotności rozstawionych w szklarniach na kilku hektarach, bez dostępu do Wi-Fi. Wyjaśnij, czy LoRaWAN pasuje do tego przypadku i jak wygląda droga danych od czujnika do panelu: urządzenie, brama, serwer. Zrób schemat tekstowy i wypisz trzy ograniczenia, o których muszę wiedzieć.",
+      "dlaczego": "Opis skali i warunków pozwala AI ocenić, czy technologia pasuje."
     },
     {
       "slabo": "Czy LoRaWAN jest dobry?",
-      "lepiej": "Co muszę sprawdzić przed wyborem LoRaWAN: czy jest zasięg w mojej lokalizacji, kto stawia bramkę i dokąd trafiają dane z czujników?"
+      "lepiej": "Rozważam sieć LoRaWAN do monitorowania zużycia wody na dużym osiedlu i chcę ją porównać z Wi-Fi oraz siecią komórkową. Zrób tabelę: zasięg, zużycie prądu, rozmiar danych, koszt urządzeń. Na końcu napisz w dwóch zdaniach, kiedy LoRaWAN nie będzie dobrym wyborem.",
+      "dlaczego": "Podajesz zastosowanie i kryteria porównania, więc wynik pomaga wybrać."
     }
   ],
   "glebiej": [],

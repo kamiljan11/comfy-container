@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Pracuj nad dwiema funkcjami naraz.",
-      "lepiej": "Dla każdej funkcji utwórz osobny worktree na własnej gałęzi. Nie pracuj w głównym folderze i po skończeniu usuń worktree, który nie jest już potrzebny.",
-      "dlaczego": "Osobne foldery, osobne gałęzie, brak kolizji."
+      "lepiej": "Pracuję nad dwiema funkcjami w jednym projekcie: logowaniem i raportami. Utwórz dwa worktree, każdy na osobnej gałęzi, żebym mógł zmieniać jedno bez ruszania drugiego. Opisz, w którym folderze co się znajduje, i jak potem usunąć worktree po scaleniu.",
+      "dlaczego": "Podajesz cel i prosisz o mapę folderów, więc nie mylisz katalogów."
     },
     {
       "slabo": "Czy ktoś jeszcze pracuje w tym repo?",
-      "lepiej": "Pokaż listę worktree i otwartych gałęzi. Powiedz, które są zmergowane i można je usunąć."
+      "lepiej": "Pracuje tu kilka sesji AI i boję się, że zmieniają te same pliki. Sprawdź, jakie worktree istnieją i na których gałęziach, i które mają niezapisane zmiany. Wypisz je w tabeli. Niczego nie usuwaj i niczego nie scalaj, dopóki nie zdecyduję.",
+      "dlaczego": "Zakaz zmian w trakcie sprawdzania chroni cudzą pracę."
     }
   ],
   "glebiej": [],

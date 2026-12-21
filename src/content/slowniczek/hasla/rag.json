@@ -4,19 +4,21 @@
   "en": "Retrieval-Augmented Generation",
   "wymowa": "rag",
   "czescMowy": "skrót",
-  "krotko": "AI najpierw szuka w Twoich dokumentach, a dopiero potem odpowiada.",
-  "dluzej": "System wybiera z bazy kilka fragmentów pasujących do pytania i podaje je AI razem z pytaniem. AI odpowiada na ich podstawie, a nie z pamięci, i może wskazać, skąd to wzięło.",
+  "krotko": "Program najpierw wyszukuje pasujące fragmenty Twoich dokumentów i podaje je AI razem z pytaniem.",
+  "dluzej": "System wybiera z bazy kilka fragmentów pasujących do pytania i podaje je AI razem z pytaniem. AI ma odpowiadać na ich podstawie, a nie z pamięci, i może wskazać, skąd to wzięło. Gdy wyszukiwanie trafi w zły fragment, odpowiedź też będzie zła.",
   "poCo": "Tak powstaje czatbot, który odpowiada z regulaminu firmy albo z instrukcji, a nie z ogólnej wiedzy.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób czatbota, który zna naszą firmę.",
-      "lepiej": "Zbuduj czatbota w podejściu RAG: odpowiada tylko na podstawie dokumentów z folderu „baza”, przy każdej odpowiedzi podaje nazwę dokumentu, a jak nie znajdzie odpowiedzi, mówi, że nie wie."
+      "slabo": "Niech AI zna nasze dokumenty.",
+      "lepiej": "Prowadzę firmę instalacyjną i mamy sto stron instrukcji, o które klienci wciąż pytają. Zaplanuj asystenta typu RAG, który odpowiada na pytania tylko na podstawie tych dokumentów i podaje, z którego fragmentu to wziął. Zależy mi, żeby przy braku odpowiedzi napisał 'nie wiem'. Opisz kroki budowy w sześciu punktach.",
+      "dlaczego": "Prosisz o odpowiedź z cytowaniem i 'nie wiem', więc asystent nie zmyśla."
     },
     {
-      "slabo": "(wklejasz 300 stron do jednego czatu)",
-      "lepiej": "Podziel te dokumenty na fragmenty według sekcji i przy każdym pytaniu wyszukuj tylko pasujące fragmenty."
+      "slabo": "Asystent odpowiada nie na temat.",
+      "lepiej": "Nasz asystent z RAG często przytacza zły fragment dokumentu i odpowiada mylnie. Wklejam niżej trzy przykładowe pytania z odpowiedziami. Wskaż możliwe przyczyny: podział dokumentów, sposób szukania i zbyt długi kontekst. Dla każdej podaj sposób sprawdzenia, który mogę wykonać w godzinę.",
+      "dlaczego": "Prosisz o przyczyny i sposoby sprawdzenia, więc diagnoza jest konkretna."
     }
   ],
   "glebiej": [

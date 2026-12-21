@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "Zrób stronę firmową.",
-      "lepiej": "Zrób stronę firmową w semantycznym HTML: jeden nagłówek główny, nawigacja w znaczniku nav, treść w main, stopka w footer, a przyciski jako prawdziwe przyciski.",
-      "dlaczego": "Wymieniasz elementy, które mają się zgadzać."
+      "lepiej": "Prowadzę zakład stolarski i potrzebuję prostej strony firmowej. Zbuduj ją w HTML z prawidłowymi znacznikami: header, nav, main, section, footer, jeden nagłówek h1 i opisy obrazków. Zależy mi, żeby wyszukiwarka i czytniki ekranu rozumiały strukturę. Dodaj sekcje: oferta, galeria, kontakt.",
+      "dlaczego": "Wymieniasz elementy i powód, więc AI buduje strukturę, a nie sam wygląd."
     },
     {
       "slabo": "Strona jest niedostępna.",
-      "lepiej": "Sprawdź tę stronę pod kątem semantyki i dostępności: kolejność nagłówków, opisy obrazków, etykiety pól formularza. Wypisz poprawki."
+      "lepiej": "Moją stronę sprawdziła osoba korzystająca z czytnika ekranu i napisała, że nie wie, gdzie jest menu. Wklejam niżej kod. Wskaż miejsca, w których zamiast znaczników semantycznych użyłem samych div, i zaproponuj poprawki w kolejności ważności. Odpowiedz w tabeli: miejsce, problem, poprawka.",
+      "dlaczego": "Podajesz materiał i formę, więc poprawki są konkretne."
     },
     {
       "slabo": "Przycisk nie działa z klawiatury.",
-      "lepiej": "Ten przycisk to zwykły blok z kliknięciem. Zamień go na prawdziwy przycisk i sprawdź, czy da się go użyć klawiaturą."
+      "lepiej": "Na mojej stronie przycisk „Wyślij” jest zwykłym elementem div z kliknięciem i nie da się go aktywować klawiszem Tab ani Enter. Zamień go na prawidłowy element button, zachowaj wygląd i dopisz jedno zdanie, dlaczego ta zmiana poprawia dostępność. Kod wklejam niżej.",
+      "dlaczego": "Opisujesz objaw i oczekiwanie, więc zmiana jest ukierunkowana."
     }
   ],
   "glebiej": [],

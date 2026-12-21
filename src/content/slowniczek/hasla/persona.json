@@ -3,19 +3,20 @@
   "haslo": "persona",
   "czescMowy": "rzecz.",
   "krotko": "Rola, którą dajesz AI na początku polecenia.",
-  "dluzej": "„Jesteś doświadczonym księgowym” sprawia, że AI mówi jak ktoś z tej branży i zwraca uwagę na inne rzeczy. Wie dalej to samo, zmienia się sposób mówienia. Persona lekarza nie robi z AI lekarza.",
+  "dluzej": "„Jesteś doświadczonym księgowym” sprawia, że AI mówi jak ktoś z tej branży i zwraca uwagę na inne rzeczy. Wie dalej to samo, zmienia się sposób mówienia i to, na co zwraca uwagę. Persona lekarza nie robi z AI lekarza.",
   "poCo": "Ta sama prośba daje odpowiedź na Twoim poziomie: dla dziecka, dla klienta albo dla fachowca.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
       "slabo": "Wytłumacz mi, co to inflacja.",
-      "lepiej": "Jesteś nauczycielką w pierwszej klasie. Wytłumacz, co to inflacja, na przykładzie cukierków."
+      "lepiej": "Jesteś nauczycielką w pierwszej klasie. Wytłumacz mojej córce, co to inflacja, na przykładzie cukierków. Ma to być pięć krótkich zdań, bo ma siedem lat i szybko się nudzi.",
+      "dlaczego": "Rola i odbiorca ustawiają język odpowiedzi."
     },
     {
       "slabo": "Sprawdź moją umowę najmu.",
-      "lepiej": "Jesteś skrupulatnym prawnikiem od najmu. Wypisz punkty tej umowy, o które warto dopytać przed podpisaniem.",
-      "dlaczego": "Przy ważnej decyzji i tak pytasz człowieka. AI pomaga przygotować pytania."
+      "lepiej": "Jesteś skrupulatnym prawnikiem od najmu. Wynajmuję pierwsze mieszkanie i wklejam niżej umowę. Wypisz punkty, o które warto dopytać przed podpisaniem, i przy każdym krótko napisz dlaczego. Pytania i uwagi w prostym języku, bo to pytania do człowieka, nie wyrok.",
+      "dlaczego": "AI pomaga przygotować pytania, a decyzję podejmuje człowiek."
     }
   ],
   "glebiej": [

@@ -4,19 +4,20 @@
   "wymowa": "em kju ti ti",
   "czescMowy": "skrót",
   "krotko": "Lekki sposób, w jaki urządzenia, na przykład czujniki, wysyłają do siebie krótkie wiadomości.",
-  "dluzej": "Urządzenia nie łączą się wprost, tylko przez pośrednika zwanego brokerem. Czujnik „publikuje” wiadomość na temat, a każdy zainteresowany ją odbiera. Pasuje do internetu rzeczy, bo zużywa mało prądu i transferu.",
+  "dluzej": "Urządzenia nie łączą się wprost, tylko przez pośrednika zwanego brokerem. Czujnik „publikuje” wiadomość na temat, a odbiera ją każdy, kto zapisał się na ten temat. Pasuje do internetu rzeczy, bo zużywa mało prądu i transferu.",
   "poCo": "Gdy ktoś mówi, że czujniki gadają po MQTT, wiesz, że chodzi o lekkie wysyłanie odczytów przez pośrednika, a nie o zwykłą stronę internetową.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [
     {
       "slabo": "Czujnik ma wysyłać temperaturę.",
-      "lepiej": "Zaprojektuj wysyłanie temperatury z czujnika przez MQTT: nazwa tematu, format wiadomości w JSON, co się dzieje, gdy sieć zniknie na minutę.",
-      "dlaczego": "Pytasz o ustalenia, a nie tylko „zrób”."
+      "lepiej": "Jestem programistą i mam czujniki temperatury w chłodniach, które muszą wysyłać pomiar co minutę. Zaprojektuj komunikację przez MQTT: nazwy tematów, format wiadomości w JSON i zachowanie przy utracie sieci (wiadomości zapisane i wysłane po powrocie). Opisz też, jak wybrać poziom jakości usługi (QoS), i uzasadnij wybór.",
+      "dlaczego": "Prosisz o ustalenia, więc dostajesz projekt zamiast samego kodu."
     },
     {
       "slabo": "Czym to się różni od zwykłego API?",
-      "lepiej": "Porównaj MQTT i zwykłe zapytania API dla 200 czujników wysyłających dane co minutę. Zalety i wady."
+      "lepiej": "Mamy dwieście czujników wysyłających dane co minutę i zastanawiamy się, czy użyć MQTT, czy zwykłych zapytań API. Porównaj oba podejścia pod kątem obciążenia serwera, zużycia baterii czujników i niezawodności. Wynik w tabeli i rekomendacja w trzech zdaniach.",
+      "dlaczego": "Podajesz skalę i kryteria, więc porównanie jest konkretne."
     }
   ],
   "glebiej": [],

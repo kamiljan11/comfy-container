@@ -4,18 +4,20 @@
   "en": "license",
   "czescMowy": "rzecz.",
   "krotko": "Zapis, co wolno Ci robić z cudzym programem, kodem, zdjęciem czy tekstem.",
-  "dluzej": "Kod, biblioteka czy grafika mają autora, a licencja mówi, na jakich warunkach możesz z nich korzystać: czy komercyjnie, czy z podaniem autora, czy możesz zmieniać i sprzedawać dalej. W projekcie od software house'u umowa mówi też, czy kod jest Twój, czy masz tylko prawo go używać.",
+  "dluzej": "Kod, biblioteka czy grafika mają autora, a licencja mówi, na jakich warunkach możesz z nich korzystać: czy komercyjnie, czy z podaniem autora, czy możesz zmieniać i sprzedawać dalej. W projekcie od software house'u umowa mówi też, czy kod jest Twój, czy masz tylko prawo go używać. Przeniesienie praw wymaga zapisów w umowie, więc szczegóły sprawdź z prawnikiem.",
   "poCo": "Przed użyciem cudzego zdjęcia lub biblioteki w firmie sprawdzasz licencję, bo złamanie jej może skończyć się roszczeniem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Mogę użyć tego zdjęcia ze strony?",
-      "lepiej": "Jak sprawdzić, na jakiej licencji jest to zdjęcie? Chcę wiedzieć, czy mogę go użyć na stronie firmy i czy muszę podać autora."
+      "lepiej": "Mam stronę małej firmy i chcę użyć zdjęcia znalezionego w internecie. Wyjaśnij prostym językiem, jak sprawdzić, na jakiej licencji jest to zdjęcie, czy mogę użyć go komercyjnie i czy muszę podać autora. Zależy mi na uniknięciu roszczeń, więc dodaj listę trzech źródeł z bezpiecznymi zdjęciami.",
+      "dlaczego": "Cel i ryzyko są nazwane, więc odpowiedź jest praktyczna."
     },
     {
       "slabo": "Czyj będzie kod?",
-      "lepiej": "Proszę o zapis w umowie: czy po zapłacie kod jest nasz, czy mamy licencję, i na jakich warunkach. Jakie licencje mają biblioteki w projekcie?"
+      "lepiej": "Zamawiam aplikację w software housie i chcę wiedzieć, czyja będzie po projekcie. Przygotuj pytania do wykonawcy i zapis do umowy: czy po zapłacie kod jest nasz, czy mamy tylko licencję, na jakich warunkach i jakie licencje mają użyte biblioteki. Zapisz to jako krótką listę, którą pokażę prawnikowi.",
+      "dlaczego": "Pytania i zapis do umowy trafią do prawnika w gotowej formie."
     }
   ],
   "glebiej": [],

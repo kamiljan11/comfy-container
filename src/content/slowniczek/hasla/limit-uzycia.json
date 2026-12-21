@@ -10,17 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(wklejasz całą książkę do czatu przy każdym pytaniu)",
-      "lepiej": "Przy kolejnych pytaniach nie wklejam całego dokumentu. Użyj tylko fragmentów, które wskażę, i odpowiadaj krótko.",
-      "dlaczego": "Mniej tekstu do przeczytania, wolniej schodzi limit."
-    },
-    {
       "slabo": "Zrób wszystko naraz.",
-      "lepiej": "Podziel to zadanie na kroki. Najpierw plan w pięciu punktach, na tym etapie bez kodu. Dalej pójdziemy po kolei."
+      "lepiej": "Pracuję z AI nad ofertą dla klienta i dociera do mnie limit użycia. Zamiast jednej ogromnej prośby chcę rozbić zadanie na etapy. Zaproponuj plan w czterech krótkich krokach, tak żebym przy każdym wysłał mało tekstu i dostał krótką odpowiedź.",
+      "dlaczego": "Prosisz o plan oszczędzający limit, więc praca idzie krok po kroku."
     },
     {
       "slabo": "Mam już limit?",
-      "lepiej": "Jak w tym narzędziu sprawdzić, ile limitu mi zostało i kiedy się odnowi? Jeśli nie wiesz tego na pewno, napisz, gdzie mam to sprawdzić sam."
+      "lepiej": "Korzystam z AI codziennie do pisania maili i dochodzę do limitu przed południem. Wyjaśnij, co najbardziej zużywa limit (długie rozmowy, duże pliki, mocniejszy model) i podaj pięć sposobów, jak go oszczędzać bez gorszych wyników. Prostym językiem.",
+      "dlaczego": "Pytasz o przyczyny i sposoby, więc dostajesz sposoby na swój nawyk."
     }
   ],
   "glebiej": [],

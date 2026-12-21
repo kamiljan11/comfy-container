@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Usuń stare dane.",
-      "lepiej": "Zanim usuniesz stare dane, zrób kopię i powiedz mi dokładnie, co zniknie i czy da się to odzyskać. Usuwaj dopiero, gdy potwierdzę."
+      "lepiej": "Jestem tech leadem i planujemy usunąć stare rekordy klientów z produkcyjnej bazy, żeby zmniejszyć jej rozmiar. Zanim to wykonamy, oceń, czy to decyzja jednokierunkowa. Zaproponuj, co zrobić przed usunięciem (kopia, okres karencji, test na kopii) i jak zweryfikować wynik. Lista kroków z krótkim uzasadnieniem.",
+      "dlaczego": "Prosisz najpierw o ocenę odwracalności, więc bezpieczne kroki pojawiają się przed działaniem."
     },
     {
       "slabo": "Zmień bazę na inną.",
-      "lepiej": "To wygląda na decyzję nieodwracalną. Opisz, co stracimy przy zmianie bazy, jak wrócić do poprzedniej i jak to sprawdzić na kopii, zanim ruszymy produkcję."
+      "lepiej": "Rozważamy przeniesienie systemu z jednej bazy danych na inną. Zależy mi, żeby nie wpaść w sytuację bez odwrotu. Wskaż, które elementy tej zmiany są trudne do cofnięcia, i zaproponuj sposób, żeby przez pewien czas działać na obu bazach. Odpowiedz tabelą: element, odwracalność, zabezpieczenie.",
+      "dlaczego": "Pytasz o odwracalność każdego elementu, więc widzisz, gdzie ryzyko jest największe."
     }
   ],
   "glebiej": [],

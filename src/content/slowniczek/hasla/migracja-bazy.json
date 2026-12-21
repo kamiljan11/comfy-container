@@ -4,18 +4,20 @@
   "en": "database migration",
   "czescMowy": "rzecz.",
   "krotko": "Zmiana układu danych w bazie, zapisana jako skrypt, który da się powtórzyć.",
-  "dluzej": "Gdy do aplikacji dochodzi nowa funkcja, baza często potrzebuje nowej tabeli albo kolumny. Migracja to plik z opisem takiej zmiany, uruchamiany po kolei na każdym środowisku. Dzięki temu test i produkcja wyglądają tak samo, a zmianę widać w historii.",
+  "dluzej": "Gdy do aplikacji dochodzi nowa funkcja, baza często potrzebuje nowej tabeli albo kolumny. Migracja to plik z opisem takiej zmiany, uruchamiany po kolei na każdym środowisku. Dzięki temu test i produkcja mają ten sam układ tabel (dane są różne), a zmianę widać w historii.",
   "poCo": "Wiesz, że zmiany w bazie powinny być w plikach w repozytorium, a nie klikane ręcznie, i że przed nimi robi się kopię.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "Dodaj pole telefon do klientów.",
-      "lepiej": "Napisz migrację bazy, która dodaje kolumnę „telefon” do tabeli klientów, bez usuwania istniejących danych. Dodaj sposób wycofania zmiany i napisz, co sprawdzić po uruchomieniu."
+      "lepiej": "W naszej aplikacji są klienci w bazie i chcę dodać pole telefonu. Napisz migrację bazy, która dodaje kolumnę „telefon” do tabeli klientów, a istniejące dane zostają nietknięte. Dołącz sposób cofnięcia zmiany i krótkie sprawdzenie, że po migracji wszystko działa.",
+      "dlaczego": "Zabezpieczasz dane i cofnięcie, więc zmiana jest odwracalna."
     },
     {
       "slabo": "Zmień bazę.",
-      "lepiej": "Przed migracją zrób kopię, uruchom ją najpierw na środowisku testowym i pokaż mi wynik. Na produkcję dopiero po mojej zgodzie."
+      "lepiej": "Mam wprowadzić zmianę w bazie produkcyjnej sklepu. Zaproponuj plan: kopia zapasowa, uruchomienie migracji na środowisku testowym i pokazanie mi wyniku. Na produkcji wykonaj ją dopiero po mojej zgodzie, bo chcę sprawdzić, czy nic nie zginęło. Opisz kroki w punktach.",
+      "dlaczego": "Zgoda przed produkcją chroni dane i daje Ci kontrolę."
     }
   ],
   "glebiej": [

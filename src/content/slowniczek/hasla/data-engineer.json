@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Raporty pokazują różne liczby.",
-      "lepiej": "Opisz, skąd bierze się różnica między sprzedażą w sklepie i w księgowości. Wskaż, gdzie dane są kopiowane i zmieniane po drodze."
+      "lepiej": "Prowadzę sklep, a sprzedaż w panelu sklepu różni się od sprzedaży w programie księgowym o kilka procent. Opisz, jakie są najczęstsze powody takich różnic i jakie pytania zadać data engineerowi: gdzie dane są kopiowane, kiedy zmieniane i które źródło jest wiarygodne. Odpowiedz w punktach, prostym językiem.",
+      "dlaczego": "Opisujesz sytuację i prosisz o pytania do specjalisty, więc masz plan rozmowy."
     },
     {
       "slabo": "Chcemy czatbota z naszych danych.",
-      "lepiej": "Przygotuj plan zbierania danych do czatbota: źródła, jak często odświeżać, jak usuwać duplikaty i kto za co odpowiada."
+      "lepiej": "Mamy w firmie dokumenty w trzech miejscach i chcemy czatbota, który odpowiada klientom na ich podstawie. Przygotuj plan zbierania danych: źródła, jak często je odświeżać, jak usuwać duplikaty i kto za co odpowiada. Zapisz go w tabeli, żebym mógł przekazać go data engineerowi.",
+      "dlaczego": "Forma tabeli i odbiorca są jasne, więc plan da się wykorzystać."
     },
     {
       "slabo": "Zrób nam hurtownię.",
-      "lepiej": "Zanim zaczniesz, ustal: jakie pytania biznesowe ma obsłużyć raport, jakie systemy są źródłem i co jest dziś ręcznie poprawiane."
+      "lepiej": "Dostałem od wykonawcy propozycję hurtowni danych, ale nie wiem, czy jej potrzebujemy. Zanim cokolwiek zaproponujesz, zadaj mi pytania o to, na jakie pytania biznesowe mają odpowiadać raporty, z jakich systemów pochodzą dane i co dziś poprawiamy ręcznie. Dopiero potem oceń, czy hurtownia ma sens.",
+      "dlaczego": "AI najpierw dopytuje, więc rekomendacja opiera się na faktach."
     }
   ],
   "glebiej": [],

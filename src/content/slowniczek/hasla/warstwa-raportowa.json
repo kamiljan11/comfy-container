@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Raporty muszą się szybko liczyć.",
-      "lepiej": "Zaproponuj osobną warstwę raportową: skąd kopiujemy dane, jak często i jak opóźnione dane są akceptowalne dla raportów.",
-      "dlaczego": "Opóźnienie danych trzeba zaakceptować z góry."
+      "lepiej": "Jestem tech leadem. Raporty sprzedażowe obciążają główną bazę i spowalniają zamówienia. Zaproponuj warstwę raportową: osobną kopię danych, sposób jej odświeżania i które zestawienia warto policzyć z góry. Odpowiedz opisem architektury i listą kompromisów, w tym opóźnienia danych.",
+      "dlaczego": "Podajesz problem i prosisz o kompromisy, więc projekt jest realistyczny."
     },
     {
       "slabo": "Aplikacja zwalnia przy raportach.",
-      "lepiej": "Sprawdź, czy ciężkie zapytania raportowe działają na tej samej bazie co aplikacja, i zaproponuj odseparowanie ich."
+      "lepiej": "Kiedy księgowa generuje raport miesięczny, nasza aplikacja zwalnia dla wszystkich. Wyjaśnij prostym językiem, dlaczego tak się dzieje i jak osobne miejsce na dane do raportów by pomogło. Dodaj, jak aktualne byłyby wtedy dane. Do sześciu zdań.",
+      "dlaczego": "Prosisz o przyczynę i skutek uboczny, więc rozumiesz, co zyskasz i co stracisz."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "trenowanie-modelu",
+  "haslo": "trenowanie modelu",
+  "en": "model training, pretraining, post-training",
+  "czescMowy": "rzecz.",
+  "krotko": "Etap, w którym model uczy się języka z ogromu tekstów, zanim trafi do Ciebie.",
+  "dluzej": "Najpierw model czyta ogromne ilości tekstu i uczy się przewidywać, jaki kawałek tekstu pasuje dalej (to wstępny trening, pretraining). Potem dostaje dodatkowe lekcje, jak odpowiadać pomocnie i bezpiecznie (post-training). Po tym model jest gotowy. W trakcie zwykłej rozmowy nie uczy się nowych rzeczy, widzi tylko to, co jest w tej rozmowie.",
+  "poCo": "Rozumiesz, czemu model nie zna najnowszych wydarzeń i czemu musisz mu podać potrzebne informacje w rozmowie. Ustawienia prywatności swojego czatu sprawdź osobno.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Skąd ty to wiesz?",
+      "lepiej": "Pytam o to, bo chcę ocenić, ile mogę Ci ufać przy pisaniu pisma do urzędu. Wyjaśnij mi prostym językiem, jak się uczyłeś: z czego i do kiedy. Powiedz też, jakie rodzaje informacji mogą być u Ciebie nieaktualne albo błędne, żebym wiedział, co sprawdzać sam. Najwyżej 6 zdań.",
+      "dlaczego": "Dajesz powód pytania, więc odpowiedź dotyczy tego, co Cię naprawdę interesuje."
+    },
+    {
+      "slabo": "Czy AI uczy się z mojej rozmowy?",
+      "lepiej": "Wklejam do czatu dane swojej małej firmy i chcę wiedzieć, co się z nimi dzieje. Wyjaśnij, czym różni się trenowanie modelu od zwykłej rozmowy z nim. Potem napisz, co mam sprawdzić w ustawieniach prywatności swojego narzędzia, i w punktach, jakich danych lepiej nie wklejać.",
+      "dlaczego": "Prosisz o rozróżnienie dwóch pojęć i o konkretną listę kroków."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["dane-treningowe", "data-odciecia-wiedzy", "rlhf", "fine-tuning", "model-ai"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Anthropic, słowniczek (Claude docs)",
+      "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+    },
+    {
+      "nazwa": "Google, słowniczek uczenia maszynowego (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

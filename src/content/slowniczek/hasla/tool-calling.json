@@ -1,0 +1,37 @@
+{
+  "slug": "tool-calling",
+  "haslo": "tool calling",
+  "en": "tool calling, function calling",
+  "czescMowy": "rzecz.",
+  "krotko": "Model AI prosi program o wykonanie konkretnej czynności, na przykład sprawdzenia kalendarza.",
+  "dluzej": "Model sam nie wysyła maili ani nie czyta Twojej poczty. Dostaje listę narzędzi i może poprosić o użycie jednego z nich, podając, którego i z jakimi danymi. Program wykonuje czynność i oddaje wynik. Tak agent „robi rzeczy” w świecie.",
+  "poCo": "Zanim dasz agentowi dostęp do narzędzi, ustal, które mogą tylko czytać, a które zmieniać dane. Im mniej uprawnień, tym mniejsze ryzyko pomyłki.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co agent może zrobić?",
+      "lepiej": "Buduję asystenta, który ma sprawdzać dostępność terminów w kalendarzu i zapisywać klientów. Prowadzę małą firmę usługową. Rozpisz, jakie narzędzia (tool calling) są potrzebne, które tylko czytają, a które zmieniają dane, i gdzie powinno być potwierdzenie przez człowieka. Format: tabela.",
+      "dlaczego": "Rozróżniasz odczyt i zapis, więc ograniczasz ryzyko."
+    },
+    {
+      "slabo": "O co zapytać zespół?",
+      "lepiej": "Software house buduje agenta, który korzysta z narzędzi. Napisz 5 pytań o tool calling: jakie narzędzia ma agent, jakie uprawnienia, co jest logowane i co się dzieje przy błędzie.",
+      "dlaczego": "Pytania obejmują uprawnienia i logi."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agent-ai", "mcp", "skill", "najmniejsze-uprawnienia"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "SAP Polska, Słowniczek AI dla biznesu",
+      "url": "https://news.sap.com/poland/?p=3402"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

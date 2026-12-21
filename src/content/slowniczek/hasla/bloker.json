@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Mamy opóźnienie.",
-      "lepiej": "Wypisz aktualne blokery: co nas zatrzymuje, kto ma to rozwiązać i do kiedy, żeby termin nie przesunął się dalej."
+      "lepiej": "Prowadzę projekt sklepu z zewnętrznym wykonawcą i premiera ma być za trzy tygodnie. Wypisz w tabeli aktualne blokery: co zatrzymuje pracę, kto ma to rozwiązać i do kiedy. Zależy mi, żeby wiedzieć, które z nich przesuną termin premiery, więc oznacz je na górze listy.",
+      "dlaczego": "Cel i forma są jasne, więc dostajesz tabelę do działania."
     },
     {
       "slabo": "Czekam na odpowiedź.",
-      "lepiej": "Oznaczam to jako bloker: bez dostępu do konta płatności nie dokończymy sklepu. Napisz krótkiego maila z prośbą o dostęp i terminem do piątku."
+      "lepiej": "Wykonawca nie dokończy sklepu, dopóki nie dostanie dostępu do naszego konta płatności, a ja czekam na bank od tygodnia. Napisz krótkiego maila do osoby w banku, w którym nazywasz to blokerem i prosisz o konkretną datę. Mail ma mieć najwyżej pięć zdań, uprzejmy ton i jedno pytanie na końcu.",
+      "dlaczego": "Podajesz powód i długość, więc mail jest konkretny i krótki."
     }
   ],
   "glebiej": [],

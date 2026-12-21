@@ -4,18 +4,20 @@
   "wymowa": "frejmłork",
   "czescMowy": "rzecz.",
   "krotko": "Gotowy szkielet aplikacji, w którym programista uzupełnia tylko to, co Twoje.",
-  "dluzej": "Logowanie, adresy stron czy połączenie z bazą powtarzają się w każdej aplikacji. Framework daje to gotowe i narzuca sposób układania kodu. Przykłady to Next.js i ASP.NET Core. Biblioteka to pojedyncze narzędzie, które Ty wywołujesz, a framework wyznacza ramy całej pracy.",
+  "dluzej": "Logowanie, adresy stron czy połączenie z bazą powtarzają się w każdej aplikacji. Framework daje wiele z tego gotowe i narzuca sposób układania kodu. Przykłady to Next.js i ASP.NET Core. Biblioteka to pojedyncze narzędzie, które Ty wywołujesz, a framework wyznacza ramy całej pracy.",
   "poCo": "Wybór frameworku wpływa na to, kogo łatwo zatrudnić i jak trudno później zmienić technologię.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [
     {
       "slabo": "W czym to napiszecie?",
-      "lepiej": "Jaki framework proponujecie i dlaczego? Jak łatwo znaleźć innych programistów, którzy go znają, gdyby trzeba było zmienić wykonawcę?"
+      "lepiej": "Zamawiam w software housie aplikację do rezerwacji i chcę rozumieć ich wybór narzędzi. Poproś o odpowiedź: jakiego frameworka użyją, dlaczego ten, jak łatwo będzie znaleźć programistów do dalszej pracy i co się stanie, jeśli framework wyjdzie z użycia. Najwyżej pół strony.",
+      "dlaczego": "Pytasz o powody i przyszłość wyboru, więc dostajesz informacje do decyzji."
     },
     {
       "slabo": "Zrób stronę w czymś nowoczesnym.",
-      "lepiej": "Zbuduj to w Next.js. Uzasadnij w dwóch zdaniach, dlaczego ten framework pasuje do tej strony, i wskaż jego ograniczenia."
+      "lepiej": "Buduję z AI stronę dla mojej firmy i chcę, żeby po roku dało się ją łatwo rozwijać. Wybierz popularny framework i uzasadnij wybór w trzech zdaniach. Potem zbuduj prostą stronę główną z nagłówkiem, opisem usług i formularzem kontaktowym.",
+      "dlaczego": "Prosisz o uzasadnienie wyboru, więc nie dostajesz losowej modnej technologii."
     }
   ],
   "glebiej": [],

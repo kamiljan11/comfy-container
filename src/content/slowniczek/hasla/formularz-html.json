@@ -12,12 +12,13 @@
   "prompty": [
     {
       "slabo": "Dodaj formularz kontaktowy.",
-      "lepiej": "Dodaj formularz kontaktowy z polami: imię, e-mail, wiadomość. Sprawdź poprawność e-maila, pokaż komunikat po wysłaniu i wskaż, gdzie trafia wiadomość.",
-      "dlaczego": "Wiesz, dokąd trafiają dane."
+      "lepiej": "Mam stronę małej firmy i chcę, żeby klienci mogli napisać przez formularz. Dodaj formularz z polami: imię, e-mail, wiadomość. Sprawdzaj poprawność adresu, po wysłaniu pokaż potwierdzenie, a wiadomości kieruj na mój adres firmowy. Na końcu napisz, gdzie dokładnie trafiają dane, bo muszę to opisać w polityce prywatności.",
+      "dlaczego": "Opisujesz pola i cel, więc wiadomo, dokąd trafiają dane."
     },
     {
       "slabo": "Formularz wysyła, ale nic nie przychodzi.",
-      "lepiej": "Sprawdź krok po kroku, czy formularz wysyła dane, czy serwer je odbiera i czy mail jest wysyłany. Który krok się nie udaje?"
+      "lepiej": "Formularz na mojej stronie pokazuje „wysłano”, ale maile nie dochodzą. Jestem właścicielem strony i nie piszę kodu. Wypisz kroki diagnozy od przeglądarki do skrzynki: czy dane wychodzą, czy serwer je odbiera, czy mail jest wysyłany. Przy każdym kroku napisz, jak go sprawdzić i co oznacza wynik.",
+      "dlaczego": "Prosisz o kroki w kolejności, więc znajdziesz, gdzie urywa się droga."
     }
   ],
   "glebiej": [],

@@ -10,18 +10,19 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Poradź mi, co ugotować na obiad.",
-      "lepiej": "Poradź mi, co ugotować na obiad. Napisz też, co o mnie pamiętasz i co z tego wziąłeś pod uwagę.",
-      "dlaczego": "Zobaczysz, na jakiej podstawie czat Ci odpowiada."
+      "slabo": "Co ty o mnie wiesz?",
+      "lepiej": "Używam czatu od kilku miesięcy do spraw domowych i firmowych i chcę wiedzieć, co zapamiętał. Wypisz wszystko, co o mnie zapisałeś, w krótkiej liście. Zaznacz, które informacje wyglądają na prywatne, żebym mógł zdecydować, co usunąć.",
+      "dlaczego": "Prosisz o listę i oznaczenie prywatnych rzeczy, więc możesz zadecydować."
     },
     {
-      "slabo": "Jestem na diecie.",
-      "lepiej": "Zapomnij, że jestem na diecie. Od teraz nie bierz tego pod uwagę w przepisach.",
-      "dlaczego": "Aktualizujesz pamięć zamiast zostawiać stary wpis."
+      "slabo": "Zapamiętaj to na przyszłość.",
+      "lepiej": "Prowadzę małą cukiernię i w każdej rozmowie muszę tłumaczyć to samo. Zapamiętaj: moje wypieki są bez glutenu, klienci to głównie rodziny, a maile piszę ciepło i krótko, najwyżej pięć zdań. Potwierdź jednym zdaniem, co zapisałeś, żebym wiedział, że to zadziałało.",
+      "dlaczego": "Podajesz trzy konkretne fakty i prosisz o potwierdzenie, więc masz kontrolę."
     },
     {
-      "slabo": "Gdzie to się wyłącza?",
-      "lepiej": "Jak wyłączyć pamięć między rozmowami i usunąć to, co już o mnie zapisałeś? Jeśli nie wiesz na pewno, gdzie to jest w ustawieniach, napisz to."
+      "slabo": "Czy to jest bezpieczne?",
+      "lepiej": "Mam w czacie rozmowy o zdrowiu mamy i martwię się, że zostaną zapisane. Wyjaśnij prostym językiem, jak działa pamięć czatu i gdzie na telefonie ją wyłączyć lub wyczyścić. Podaj trzy kroki z nazwami opcji w ustawieniach.",
+      "dlaczego": "Prosisz o kroki z nazwami opcji, więc od razu to zrobisz."
     }
   ],
   "glebiej": [],

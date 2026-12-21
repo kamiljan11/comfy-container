@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Co mam jutro w kalendarzu?",
-      "lepiej": "Korzystając z konektora do kalendarza, pokaż moje jutrzejsze spotkania i zaznacz te, które nachodzą na siebie. Nic nie zmieniaj, tylko odczytaj.",
-      "dlaczego": "Zaznaczasz, że ma tylko czytać."
+      "lepiej": "Podłączyłem do czatu mój kalendarz. Sprawdź, co mam jutro, i ułóż spotkania w kolejności godzin w krótkiej liście. Zaznacz miejsca, w których dwa spotkania na siebie nachodzą. Potem zaproponuj, kiedy znajdę godzinę na zakupy.",
+      "dlaczego": "Wiesz, że konektor jest włączony, więc prosisz o konkretny wynik z kalendarza."
     },
     {
       "slabo": "Przejrzyj moją pocztę.",
-      "lepiej": "Znajdź w poczcie maile od ostatnich 7 dni, na które nie odpowiedziałem, i zrób listę z nadawcą i tematem. Nie wysyłaj niczego."
+      "lepiej": "Mam włączony konektor do poczty. Przejrzyj maile z ostatnich trzech dni i wypisz te, na które muszę odpowiedzieć, z jednym zdaniem o czym są. Niczego nie wysyłaj, nie usuwaj ani nie archiwizuj. Zależy mi, żebym sam zdecydował, co ruszyć.",
+      "dlaczego": "Dajesz dostęp do odczytu i zakaz zmian, więc AI nie robi niczego ponad prośbę."
     }
   ],
   "glebiej": [],

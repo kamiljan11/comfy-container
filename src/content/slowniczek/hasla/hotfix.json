@@ -10,15 +10,18 @@
   "prompty": [
     {
       "slabo": "Napraw to szybko, klienci narzekają.",
-      "lepiej": "Zrób hotfix: tylko poprawka tego jednego błędu, bez dodatkowych zmian. Opisz, co zmieniłeś i jak sprawdziłeś, że działa."
+      "lepiej": "Na produkcji przestał działać przycisk zamówienia i klienci piszą. Zależy mi na najmniejszej możliwej poprawce, bez dokładania nowych funkcji. Wskaż przyczynę, zaproponuj hotfix w jak najmniejszej liczbie linii i napisz, jak sprawdzić, że działa. Najpierw plan, potem kod.",
+      "dlaczego": "Prosisz o minimalną zmianę i sposób weryfikacji, więc poprawka jest bezpieczna."
     },
     {
       "slabo": "Czy to była pełna naprawa?",
-      "lepiej": "Po wdrożeniu hotfixa zaplanuj właściwą naprawę przyczyny i dodaj test, który wykryje ten błąd w przyszłości."
+      "lepiej": "Po ostatnim hotfixie system znów działa, ale podejrzewam, że to tylko doraźne obejście. Napisz mi listę pytań do zespołu: co dokładnie zmieniono, czego nie rozwiązano i kiedy planujemy pełną naprawę z testami. Pięć pytań, każde jednym zdaniem.",
+      "dlaczego": "Pytania oddzielają szybką łatkę od prawdziwej naprawy."
     },
     {
       "slabo": "Płatności nie przechodzą.",
-      "lepiej": "Przed hotfixem opisz, co się psuje, ilu klientów dotyczy i jak można cofnąć poprawkę, jeśli nie pomoże."
+      "lepiej": "Jestem właścicielem sklepu i od godziny płatności kartą się nie udają. Napisz krótką wiadomość do software housu: opisz objaw, godzinę początku i poproś o hotfix oraz o informację, co się stało, gdy będzie po wszystkim. Ton rzeczowy, najwyżej pięć zdań.",
+      "dlaczego": "Objaw, czas i oczekiwanie są w jednej wiadomości, więc zespół może działać od razu."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "core-web-vitals",
+  "haslo": "Core Web Vitals",
+  "en": "Core Web Vitals",
+  "czescMowy": "rzecz.",
+  "krotko": "Trzy liczby Google, które mówią, jak szybko i płynnie działa Twoja strona.",
+  "dluzej": "Mierzą, jak szybko pojawia się główna treść, jak szybko strona reaguje na kliknięcie i czy elementy skaczą w trakcie ładowania. Wynik widać w narzędziach Google. Wpływa na wygodę użytkowników i może wpływać na pozycję w wyszukiwarce.",
+  "poCo": "Raporty SEO lub audyty często zawierają te liczby. Gdy je rozumiesz, wiesz, co poprosić o poprawę: obrazy, skrypty, układ.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co znaczy ten raport?",
+      "lepiej": "Wklejam raport Core Web Vitals mojej strony. Prowadzę mały sklep. Wyjaśnij mi, co znaczy każda z trzech liczb, która wypada źle i co zlecić software house'owi w pierwszej kolejności. Odpowiedź w tabeli: wskaźnik, wynik, co poprawić.",
+      "dlaczego": "Wklejasz dane i prosisz o tabelę, więc dostajesz plan działań."
+    },
+    {
+      "slabo": "Jak ocenić wykonawcę?",
+      "lepiej": "Wykonawca obiecuje poprawić szybkość strony. Napisz 4 pytania, które zadam, aby wiedzieć, które wskaźniki poprawi, jak to zmierzy przed i po oraz kiedy zobaczę wynik.",
+      "dlaczego": "Pytasz o pomiar przed i po, więc masz kryterium odbioru."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["seo", "responsywnosc", "cdn", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -12,16 +12,18 @@
   "prompty": [
     {
       "slabo": "(do software house) Jak będziemy w kontakcie?",
-      "lepiej": "Proponuję weekly, 30 minut w stałym dniu. Czy po każdym dostaniemy krótką notatkę z ustaleń i listą rzeczy, które czekają na moją decyzję?",
-      "dlaczego": "Notatka zostaje po spotkaniu."
+      "lepiej": "Zaczynamy projekt z software housem i zależy mi na stałej, krótkiej komunikacji. Napisz propozycję cotygodniowego spotkania: dzień, dwadzieścia minut, stały porządek (co zrobione, co dalej, co blokuje) i notatka mailem po spotkaniu. Uprzejmie, najwyżej pięć zdań.",
+      "dlaczego": "Podajesz format i czas, więc spotkanie ma strukturę od pierwszego razu."
     },
     {
       "slabo": "Przygotuj mnie na spotkanie.",
-      "lepiej": "Mam jutro weekly z zespołem. Na podstawie tych notatek przygotuj listę: co ukończone, co w toku, co mnie blokuje i o co mam zapytać."
+      "lepiej": "Mam jutro weekly z zespołem, który buduje moją aplikację. Wklejam niżej notatki z poprzedniego spotkania. Przygotuj mnie: co było ustalone, co powinno być zrobione, trzy pytania, które warto zadać. Odpowiedz krótką listą, do dwunastu linii.",
+      "dlaczego": "Materiał i forma są podane, więc idziesz na spotkanie przygotowany."
     },
     {
       "slabo": "Podsumuj to spotkanie.",
-      "lepiej": "Z tej transkrypcji zrób notatkę: decyzje, kto co robi i do kiedy, otwarte pytania."
+      "lepiej": "Wklejam niżej luźne notatki z weekly. Ułóż z nich podsumowanie w trzech sekcjach: co zrobione, co dalej (z osobą i terminem) i co blokuje. Jeśli czegoś brakuje, zaznacz to pytaniem. Całość do piętnastu linii, do wysłania zespołowi.",
+      "dlaczego": "Sekcje odpowiadają formie weekly, więc podsumowanie od razu nadaje się do wysyłki."
     }
   ],
   "glebiej": [],

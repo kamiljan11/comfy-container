@@ -3,7 +3,7 @@
   "haslo": "kolejka",
   "en": "queue",
   "czescMowy": "rzecz.",
-  "krotko": "Lista zadań, które program wykonuje po kolei, w swoim tempie.",
+  "krotko": "Lista zadań czekających na wykonanie. Program w tle (worker) bierze je po kolei, w swoim tempie.",
   "dluzej": "Jak numerki w urzędzie: każdy dostaje numer od razu, a okienko obsługuje po kolei. Wysłanie tysiąca maili albo zrobienie miniaturek zdjęć ląduje w kolejce, a strona w tym czasie działa dalej.",
   "poCo": "Gdy coś trwa długo albo przychodzi naraz, wiesz, że rozwiązaniem może być kolejka, a nie mocniejszy serwer.",
   "kategoria": "architektura",
@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Wyślij maila do wszystkich klientów.",
-      "lepiej": "Wysyłkę do wszystkich klientów zrób przez kolejkę: po kilkadziesiąt maili naraz, z ponowieniem, gdy wysyłka się nie uda, i z raportem, ile poszło."
+      "lepiej": "Mam sklep z dwudziestoma tysiącami klientów i chcę wysłać newsletter. Zaprojektuj wysyłkę przez kolejkę: po kilkadziesiąt maili naraz, z ponowieniem po nieudanej próbie i raportem na końcu. Zależy mi, żeby dostawca poczty nie zablokował konta, więc dopisz, jak dobrać tempo.",
+      "dlaczego": "Cel (nieblokowanie konta) uzasadnia kolejkę i tempo wysyłki."
     },
     {
       "slabo": "Strona się zawiesza, gdy ktoś wgrywa zdjęcia.",
-      "lepiej": "Przenieś obróbkę wgranych zdjęć do kolejki, żeby strona od razu odpowiadała, a miniatury robiły się w tle."
+      "lepiej": "W naszej aplikacji strona zawiesza się na kilka sekund, gdy użytkownik wgrywa zdjęcie, bo miniatury robią się od razu. Przenieś obróbkę zdjęć do kolejki, żeby strona odpowiadała natychmiast, a miniatury powstawały w tle. Opisz, co zobaczy użytkownik, gdy miniatura jeszcze się nie zrobiła.",
+      "dlaczego": "Opisujesz objaw i oczekiwany efekt, więc rozwiązanie pasuje do problemu."
     }
   ],
   "glebiej": [],

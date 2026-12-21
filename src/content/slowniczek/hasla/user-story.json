@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Zrób panel dla klienta.",
-      "lepiej": "Zamień ten opis w historyjki użytkownika w formie: jako [kto] chcę [co], żeby [po co]. Przy każdej dopisz kryteria akceptacji.",
-      "dlaczego": "Historyjka plus kryteria, które da się sprawdzić."
+      "lepiej": "Zamawiam panel dla klientów mojej firmy sprzątającej i chcę go opisać historyjkami użytkownika. Napisz pięć user stories w formie: jako klient chcę … żeby …, każdą z jednym warunkiem ukończenia. Zacznij od zadania pytań o to, co klienci robią dziś mailem i telefonem.",
+      "dlaczego": "Prosisz o pytania i stały format, więc historyjki są prawdziwe i spójne."
     },
     {
       "slabo": "Czy to są dobre wymagania?",
-      "lepiej": "Oceń te historyjki: które są niejasne, które za duże i które nie mają celu. Zaproponuj poprawki."
+      "lepiej": "Wklejam niżej listę wymagań od wykonawcy, pisaną technicznie. Przepisz każde jako user story: kto, czego chce i po co. Zaznacz te, których nie da się zamienić, bo brakuje celu, i zapytaj mnie o brakujące informacje. Najwyżej jedno zdanie na punkt.",
+      "dlaczego": "Brak celu staje się widoczny, więc od razu wiadomo, co dopytać."
     }
   ],
   "glebiej": [],

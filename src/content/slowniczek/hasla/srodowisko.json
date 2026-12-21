@@ -11,16 +11,18 @@
   "prompty": [
     {
       "slabo": "Zmień cenę w sklepie.",
-      "lepiej": "Zmianę ceny najpierw zrób na środowisku testowym i pokaż mi, jak wygląda. Na produkcję wrzucimy po mojej zgodzie.",
-      "dlaczego": "Zgoda przed publikacją, a nie po."
+      "lepiej": "Chcę zmienić cenę produktu w moim sklepie, ale boję się, że coś zepsuję. Wyjaśnij prostym językiem, czy powinienem najpierw zrobić to na środowisku testowym, jak je rozpoznać i jak sprawdzić, że zmiana działa, zanim zobaczą ją klienci. Do pięciu kroków.",
+      "dlaczego": "Pytasz o bezpieczne wykonanie, więc najpierw działasz na kopii."
     },
     {
       "slabo": "(do software house) Gdzie to zobaczę?",
-      "lepiej": "Na jakim środowisku będę oglądał postępy, czy ma osobne dane od produkcji i jak poznam, że to jest wersja testowa?"
+      "lepiej": "Napisz do software housu prośbę o link do środowiska testowego z najnowszą wersją mojej aplikacji i dane logowania testowego konta. Poproś też o informację, czym to środowisko różni się od produkcji. Uprzejmie, najwyżej cztery zdania.",
+      "dlaczego": "Prosisz o dostęp i różnice, więc wiesz, czy to, co oglądasz, jest prawdziwe."
     },
     {
       "slabo": "Co jest czym?",
-      "lepiej": "Wytłumacz mi różnicę między środowiskiem lokalnym, testowym i produkcyjnym na przykładzie mojej strony."
+      "lepiej": "Mam w projekcie trzy adresy: lokalny, testowy i produkcyjny. Wyjaśnij prostym językiem, do czego służy każde środowisko i kto powinien z niego korzystać. Odpowiedz tabelą: nazwa, do czego, kto tam wchodzi, czy zmiany są groźne.",
+      "dlaczego": "Tabela z kolumną o ryzyku od razu pokazuje, gdzie wolno eksperymentować."
     }
   ],
   "glebiej": [],

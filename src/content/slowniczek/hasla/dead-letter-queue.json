@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Czasem maile się nie wysyłają.",
-      "lepiej": "Dodajcie dead letter queue dla wysyłki maili: po 3 nieudanych próbach zadanie trafia tam, a my dostajemy powiadomienie."
+      "lepiej": "Nasz system wysyła potwierdzenia zamówień kolejką zadań i część maili ginie bez śladu, bo po kilku nieudanych próbach zadanie znika. Zaproponuj, jak dodać dead letter queue: co do niej trafia, co zapisywać razem z zadaniem i jak ktoś ma dostać o tym znać. Opisz to w czterech punktach.",
+      "dlaczego": "Opisujesz, co ginie i jak, więc propozycja zamyka konkretną dziurę."
     },
     {
       "slabo": "Co się dzieje z błędnymi zamówieniami?",
-      "lepiej": "Dokąd trafiają zadania, które nie przeszły mimo ponowień? Chcę widzieć ich listę i móc je puścić ponownie."
+      "lepiej": "Jako tech lead chcę zrozumieć, co robimy z zamówieniami, których nie da się przetworzyć mimo ponowień. Wklejam niżej konfigurację kolejki. Wskaż, czy mamy osobną kolejkę na takie zadania, jak długo je trzymamy i kto je przegląda. Jeśli czegoś brakuje, zaproponuj minimalną poprawkę i opisz ryzyko.",
+      "dlaczego": "Podajesz materiał i oczekiwany wynik, więc AI ocenia konkretną konfigurację."
     }
   ],
   "glebiej": [],

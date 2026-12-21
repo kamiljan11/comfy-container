@@ -4,24 +4,25 @@
   "en": "custom instructions, system prompt",
   "czescMowy": "rzecz.",
   "krotko": "Stałe polecenie, które czat dostaje przed każdą Twoją rozmową.",
-  "dluzej": "Wpisujesz je raz, w ustawieniach, i nie musisz powtarzać. Na przykład: odpowiadaj po polsku, krótko, mów do mnie po imieniu, a jak czegoś nie wiesz, powiedz to. Fachowcy nazywają to promptem systemowym. Gdzie to wpisać, zależy od czatu.",
+  "dluzej": "Wpisujesz je raz, w ustawieniach, i nie musisz powtarzać. Na przykład: odpowiadaj po polsku, krótko, mów do mnie po imieniu, a jak czegoś nie wiesz, powiedz to. Czat dokleja je do swojego promptu systemowego, czyli ukrytych instrukcji, które model dostaje na początku rozmowy. Gdzie to wpisać, zależy od czatu.",
   "poCo": "Nie zaczynasz każdej rozmowy od tych samych próśb. Jeśli nie wiesz, gdzie to ustawić, zapytaj sam czat.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
       "slabo": "Odpowiedz krótko.",
-      "lepiej": "Gdzie w tym czacie mogę wpisać stałe instrukcje dla ciebie? Potem pomóż mi napisać trzy zasady: odpowiadaj po polsku, krótko i bez list w punktach.",
-      "dlaczego": "Czat często wie, gdzie są jego ustawienia, a Ty nie musisz szukać."
+      "lepiej": "Jestem właścicielem małej firmy i używam czatu głównie do maili do klientów. Zapisz mi instrukcje własne: odpowiadaj po polsku, uprzejmie, najwyżej pięcioma zdaniami, bez nagłówków i wypunktowań, chyba że poproszę. Zapytaj mnie, jeśli czegoś ważnego brakuje.",
+      "dlaczego": "Zapisujesz stałą preferencję raz, więc nie powtarzasz jej przy każdej rozmowie."
     },
     {
       "slabo": "Znowu napisałeś długo, miało być krótko.",
-      "lepiej": "Pomóż mi napisać instrukcje własne, które wkleję w ustawieniach: odpowiadasz najwyżej pięcioma zdaniami, mówisz do mnie po imieniu, a jak czegoś nie wiesz, mówisz to wprost.",
-      "dlaczego": "Jedna stała zasada zamiast przypominania w każdej rozmowie."
+      "lepiej": "Czat ciągle odpowiada za długo, a ja mam mało czasu. Zaproponuj trzy gotowe wersje instrukcji własnych, które ustawią krótkie odpowiedzi do trzech zdań, a przy trudnych pytaniach pozwolą na dłuższe. Każda wersja w dwóch zdaniach, żebym mógł wybrać.",
+      "dlaczego": "Prosisz o kilka wersji do wyboru, więc łatwo dobrać tę, która pasuje."
     },
     {
       "slabo": "Pisz prościej.",
-      "lepiej": "Pomóż mi napisać instrukcje własne do tego czatu. Jestem początkujący, więc wyjaśniaj prostymi słowami i bez skrótów, a jak użyjesz trudnego słowa, wytłumacz je w nawiasie."
+      "lepiej": "Chcę, żeby czat zawsze tłumaczył rzeczy tak, jakby mówił do osoby bez wiedzy technicznej. Napisz instrukcje własne: proste słowa, krótkie zdania, żargon zawsze z wyjaśnieniem w nawiasie, a na końcu jedno zdanie podsumowania. Do pięćdziesięciu słów.",
+      "dlaczego": "Opisujesz, jak ma wyglądać dobra odpowiedź, więc czat trzyma ją za każdym razem."
     }
   ],
   "glebiej": [

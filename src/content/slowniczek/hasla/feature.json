@@ -10,17 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcę aplikację do zamówień.",
-      "lepiej": "Rozbij ten pomysł na listę feature'ów, po jednym zdaniu każdy. Oznacz, które są niezbędne w pierwszej wersji, a które mogą poczekać.",
-      "dlaczego": "Z jednego dużego pomysłu robisz listę do wyceny."
+      "slabo": "Dodaj wyszukiwarkę.",
+      "lepiej": "Zlecam z kolegą sklep z częściami rowerowymi i chcemy dodać wyszukiwarkę produktów. Zależy mi, żeby klient znajdował część po nazwie i numerze katalogowym. Opisz tę funkcję jako feature: kto z niej korzysta, co robi, co się dzieje, gdy nic nie znajdzie. Zakończ trzema kryteriami, po których poznam, że działa.",
+      "dlaczego": "Prosisz o kryteria odbioru, więc wiesz, kiedy funkcja jest gotowa."
     },
     {
-      "slabo": "(do software house) Ile kosztuje?",
-      "lepiej": "Czy możemy wycenić każdy feature osobno? Chcę zobaczyć, ile kosztuje każdy z nich i co mogę odłożyć."
+      "slabo": "Mamy za dużo pomysłów.",
+      "lepiej": "Mamy aplikację dla klientów studia jogi i dziesięć pomysłów na nowe funkcje. Wklejam je niżej. Dla każdej napisz w jednym zdaniu, jaką korzyść daje klientowi, i oceń pracę w skali: mała, średnia, duża. Wskaż dwie, od których zacząć, bo mamy budżet na jedną na miesiąc.",
+      "dlaczego": "Podajesz ograniczenie budżetu, więc wybór jest uzasadniony."
     },
     {
-      "slabo": "Dodaj jeszcze to.",
-      "lepiej": "Zanim dodasz ten nowy feature, napisz, które istniejące miejsca w kodzie dotknie i co może się przez to zepsuć."
+      "slabo": "Funkcja działa inaczej, niż myślałem.",
+      "lepiej": "Software house oddał mi funkcję przypomnień o wizytach, ale wysyła ona SMS-y także w nocy. Zależy mi, żeby przypomnienia szły tylko między ósmą a dwudziestą. Napisz zgłoszenie dla ekipy: opis problemu, oczekiwane zachowanie i kryterium odbioru. Najwyżej osiem zdań, uprzejmie.",
+      "dlaczego": "Opisujesz oczekiwanie i kryterium, więc zgłoszenie nie wymaga domysłów."
     }
   ],
   "glebiej": [],

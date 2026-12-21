@@ -10,13 +10,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ma być połączenie z magazynem.",
-      "lepiej": "Wypisz endpointy, które będą potrzebne do połączenia ze sklepem: nazwa, co robi, co przyjmuje i co zwraca.",
-      "dlaczego": "Lista endpointów pokazuje zakres integracji."
+      "slabo": "Dodaj adres do pobierania zamówień.",
+      "lepiej": "Buduję z AI aplikację do obsługi zamówień w małej piekarni. Dodaj endpoint, który zwraca listę dzisiejszych zamówień jako JSON. Zależy mi, żeby zwracał tylko potrzebne pola: numer, produkt, godzinę odbioru. Zanim zaczniesz, pokaż, jak będzie wyglądać adres i przykładowa odpowiedź, żebym to zatwierdził.",
+      "dlaczego": "Prosisz o adres i odpowiedź przed kodem, więc łatwo go poprawić."
     },
     {
-      "slabo": "Coś nie działa w API.",
-      "lepiej": "Który endpoint zwraca błąd? Podaj jego adres, wysłane dane i odpowiedź, którą dostajemy."
+      "slabo": "Endpoint zwraca błąd.",
+      "lepiej": "Mój endpoint do dodawania klientów zwraca błąd 500, kiedy pole 'telefon' jest puste. Wklejam niżej kod i komunikat z logów. Znajdź przyczynę i popraw tak, żeby puste pole dawało czytelny komunikat 400 dla użytkownika. Dopisz test, który to pokrywa.",
+      "dlaczego": "Podajesz oczekiwane zachowanie i prosisz o test, więc poprawka jest sprawdzalna."
     }
   ],
   "glebiej": [],

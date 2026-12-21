@@ -11,17 +11,18 @@
   "prompty": [
     {
       "slabo": "Który czat jest najlepszy?",
-      "lepiej": "Mam do napisania maila reklamacyjnego i do policzenia kosztów wyjazdu. Jakiego typu model AI nadaje się do każdego z tych zadań i czym się różnią?",
-      "dlaczego": "Wiesz, że chodzi o różne modele, a nie o jeden czat do wszystkiego."
+      "lepiej": "Piszę dużo maili po polsku i czasem tłumaczę teksty na angielski. Wyjaśnij prostym językiem, czym różnią się modele AI w czatach i na co patrzeć przy wyborze: język polski, długość tekstu, cena. Zrób krótką listę pytań, na które mam sobie odpowiedzieć, zanim wybiorę. Najwyżej sześć punktów.",
+      "dlaczego": "Opisujesz, do czego używasz AI, więc kryteria wyboru są trafne."
     },
     {
       "slabo": "Jak działasz?",
-      "lepiej": "Wytłumacz prostymi słowami, czym jest model AI, z którym teraz rozmawiam, i co może zrobić źle. Maksymalnie 5 zdań."
+      "lepiej": "Nie znam się na technice i chcę zrozumieć, jak model AI układa odpowiedzi. Wytłumacz to na przykładzie, tak jak opowiadałbyś ósmoklasiście, w pięciu zdaniach. Dodaj jedno zdanie o tym, dlaczego model czasem mówi coś nieprawdziwego z pewnością w głosie.",
+      "dlaczego": "Podajesz poziom odbiorcy i długość, więc wyjaśnienie jest przystępne."
     },
     {
       "slabo": "Sprawdź to.",
-      "lepiej": "Odpowiedz, a potem napisz, które z Twoich zdań mogłeś zmyślić i co powinienem sprawdzić gdzie indziej.",
-      "dlaczego": "Model nie wie, co jest pewne, więc prosisz go o oddzielenie jednego od drugiego."
+      "lepiej": "Wklejam niżej fragment z internetu o zdrowiu i chcę wiedzieć, na ile można mu ufać. Powiedz, co wiesz na pewno, a czego możesz nie wiedzieć, bo model uczył się do pewnego momentu. Zaproponuj dwa sposoby sprawdzenia tego u innych źródeł. Najwyżej siedem zdań.",
+      "dlaczego": "Rozdzielasz to, co model wie, od tego, co trzeba sprawdzić gdzie indziej."
     }
   ],
   "glebiej": [

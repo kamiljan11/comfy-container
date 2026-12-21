@@ -11,12 +11,14 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób obsługę formularza.",
-      "lepiej": "Obsłuż formularz kontaktowy funkcją serverless: odbiera dane, sprawdza je, wysyła mail i zwraca potwierdzenie. Sprawdź w dokumentacji dostawcy limit czasu działania funkcji i napisz, co zrobić z dłuższymi zadaniami."
+      "slabo": "Czy wziąć serverless?",
+      "lepiej": "Prowadzę zespół, który ma prostą usługę wysyłającą potwierdzenia, używaną kilkaset razy dziennie, ze skokami przy promocjach. Oceń, czy opłaca się funkcja serverless, czy zwykły serwer. Porównaj koszt, czas pierwszego uruchomienia i utrzymanie w tabeli, i zakończ rekomendacją na dwa zdania.",
+      "dlaczego": "Podajesz wzorzec użycia, więc porównanie dotyczy Twojego przypadku."
     },
     {
-      "slabo": "Czy potrzebujemy serwera?",
-      "lepiej": "Porównaj dla mojego projektu funkcje serverless z własnym małym serwerem: koszt przy małym ruchu, wygoda utrzymania i co się dzieje przy nagłym wzroście."
+      "slabo": "Funkcja serverless jest wolna.",
+      "lepiej": "Nasza funkcja serverless po dłuższej przerwie odpowiada kilka sekund, a potem jest szybka. Wyjaśnij, że to zimny start, i zaproponuj trzy sposoby skrócenia czasu. Przy każdym podaj koszt, bo budżet mamy ograniczony.",
+      "dlaczego": "Prosisz o koszt przy każdym rozwiązaniu, więc wybierzesz w ramach budżetu."
     }
   ],
   "glebiej": [],

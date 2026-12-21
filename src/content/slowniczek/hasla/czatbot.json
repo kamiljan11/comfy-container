@@ -4,19 +4,20 @@
   "en": "chatbot",
   "czescMowy": "rzecz.",
   "krotko": "Program, z którym rozmawiasz pisemnie, jakbyś pisał do człowieka.",
-  "dluzej": "Dawniej czatbot odpowiadał z gotowych schematów. Dzisiejsze, jak Claude czy ChatGPT, używają modelu AI i rozumieją zwykłe zdania. Czatbot firmowy na stronie może mieć zawężoną wiedzę, tylko o tej firmie.",
-  "poCo": "Wiesz, że czatbot ze strony sklepu i czat z AI to różne rzeczy: ten pierwszy zna tylko to, czego go nauczono.",
+  "dluzej": "Dawniej czatbot odpowiadał z gotowych schematów. Dzisiejsze, jak Claude czy ChatGPT, używają modelu AI i rozumieją zwykłe zdania. Czatbot firmowy na stronie często działa na takim samym modelu, ale dostaje instrukcje i dokumenty tej firmy i ma trzymać się jej spraw.",
+  "poCo": "Wiesz, że czatbot ze strony sklepu to nie to samo co czat z AI: odpowiada z dokumentów i reguł, które dała mu firma, i może się w nich pomylić.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
       "slabo": "Pomóż mi.",
-      "lepiej": "Jesteś doradcą w sklepie z butami. Zapytam o rozmiar i wygodę. Odpowiadaj krótko i na końcu zapytaj, czy pomóc dalej."
+      "lepiej": "Prowadzę małą piekarnię i pierwszy raz rozmawiam z czatbotem. Chcę ułożyć tygodniowy grafik dla trzech pracowników, którzy pracują na zmiany. Zadaj mi najpierw pytania o to, kiedy kto może pracować. Potem pokaż grafik w tabeli, dni w wierszach.",
+      "dlaczego": "Opisujesz zadanie i prosisz o pytania, więc czatbot nie zgaduje."
     },
     {
       "slabo": "Chcę buty.",
-      "lepiej": "Szukam butów do biegania po asfalcie, rozmiar 42, do 400 zł. Co masz w tej cenie?",
-      "dlaczego": "Czatbot w sklepie lepiej trafia, gdy od razu podasz, co, do czego i za ile."
+      "lepiej": "Szukam butów do codziennych spacerów po mieście, w budżecie do 300 zł. Mam szeroką stopę i wrażliwe kolano. Podaj trzy rodzaje butów, które warto rozważyć, i na co zwracać uwagę w sklepie. Prostym językiem, najwyżej siedem zdań.",
+      "dlaczego": "Podajesz potrzebę, budżet i ograniczenia, więc odpowiedź jest użyteczna."
     }
   ],
   "glebiej": [],

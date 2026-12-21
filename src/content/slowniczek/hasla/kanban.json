@@ -1,0 +1,40 @@
+{
+  "slug": "kanban",
+  "haslo": "Kanban",
+  "czescMowy": "rzecz.",
+  "krotko": "Tablica z kolumnami, na której zadania przesuwają się od „do zrobienia” do „gotowe”.",
+  "dluzej": "Każde zadanie to karteczka. Kolumny pokazują etapy, na przykład: do zrobienia, w trakcie, do sprawdzenia, gotowe. Dzięki temu wszyscy widzą, na czym stoi praca. Ważna zasada to ograniczenie liczby zadań w toku, żeby zespół kończył jedno, zanim zacznie następne. Takie tablice są w Trello albo Jirze.",
+  "poCo": "Możesz sam zajrzeć na tablicę i bez dzwonienia do nikogo sprawdzić, co jest zrobione, a co utknęło.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób mi tablicę zadań.",
+      "lepiej": "Prowadzę małe biuro projektowe i mamy bałagan w zadaniach. Zaproponuj układ tablicy Kanban dla trzech osób: nazwy kolumn, limit zadań w toku w każdej i krótką zasadę, kiedy zadanie przechodzi dalej. Wynik jako tabela, żebym mógł ją skopiować do Trello.",
+      "dlaczego": "Prosisz o konkretny układ i formę, którą możesz od razu wkleić."
+    },
+    {
+      "slabo": "Dlaczego wszystko utknęło?",
+      "lepiej": "Poniżej wklejam listę zadań z naszej tablicy Kanban wraz z kolumnami. Wskaż, gdzie powstaje zator, czyli w której kolumnie jest najwięcej zadań, i zaproponuj trzy kroki, które odblokują pracę. Prostym językiem, w punktach.",
+      "dlaczego": "Pokazujesz dane i prosisz o diagnozę oraz kroki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["agile", "scrum", "backlog", "ticket", "waskie-gardlo"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

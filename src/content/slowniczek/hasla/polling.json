@@ -10,15 +10,18 @@
   "prompty": [
     {
       "slabo": "Chcę widzieć nowe zamówienia na bieżąco.",
-      "lepiej": "Czy dane o zamówieniach są pobierane pollingiem, czy przychodzą webhookiem? Jakie jest maksymalne opóźnienie i ile zapytań dziennie to generuje?"
+      "lepiej": "Jestem tech leadem i integrujemy system zamówień z zewnętrzną platformą. Sprawdź, czy dane o zamówieniach da się dostać webhookiem, czy trzeba je pobierać pollingiem. Podaj maksymalne opóźnienie, liczbę zapytań na dobę i koszt każdego wariantu, w tabeli.",
+      "dlaczego": "Porównanie z liczbami pomaga wybrać mechanizm."
     },
     {
       "slabo": "Integracja z systemem magazynu.",
-      "lepiej": "Magazyn nie ma webhooków. Zaproponuj polling co 5 minut z zapamiętaniem ostatniej zmiany, żeby nie pobierać wszystkiego od zera."
+      "lepiej": "Magazyn nie ma webhooków, a my chcemy znać stany w ciągu pięciu minut. Zaproponuj polling co pięć minut z zapamiętaniem ostatniej zmiany, żeby za każdym razem pobierać tylko nowe dane. Opisz, co zrobić, gdy zapytanie się nie powiedzie.",
+      "dlaczego": "Zapamiętanie ostatniej zmiany ogranicza ruch i koszt."
     },
     {
       "slabo": "Zewnętrzne API blokuje nas.",
-      "lepiej": "Zmniejsz częstotliwość pollingu i dodaj odczekiwanie przy błędzie, żeby nie przekroczyć limitów zapytań."
+      "lepiej": "Zewnętrzne API odrzuca część naszych zapytań z powodu limitów. Zmniejsz częstotliwość pollingu do rozsądnej i dodaj odczekiwanie przy błędzie (wykładnicze wydłużanie przerw), żeby nie przekraczać limitów. Podaj proponowane wartości i uzasadnienie.",
+      "dlaczego": "Prosisz o wartości z uzasadnieniem, więc możesz je ocenić."
     }
   ],
   "glebiej": [],

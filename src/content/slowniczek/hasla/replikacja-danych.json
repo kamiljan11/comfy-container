@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Czy nasze dane są bezpieczne?",
-      "lepiej": "Czy baza jest replikowana, a osobno backupowana? Co się stanie, jeśli ktoś przez pomyłkę skasuje tabelę, i jak szybko to odzyskamy?"
+      "lepiej": "Prowadzę sklep internetowy i chcę wiedzieć, jak chronione są nasze dane. Napisz pytania do wykonawcy: czy baza jest replikowana i osobno backupowana, co się stanie, gdy ktoś przez pomyłkę skasuje tabelę, i jak szybko odzyskamy dane. Zależy mi, żeby odpowiedzi były w godzinach i minutach.",
+      "dlaczego": "Pytanie o czas odzyskania wymusza konkretną odpowiedź."
     },
     {
       "slabo": "System jest wolny przy raportach.",
-      "lepiej": "Czy raporty można liczyć na replice bazy, żeby nie obciążały głównej bazy aplikacji?"
+      "lepiej": "Nasz system zwalnia, gdy księgowa generuje raporty. Jestem tech leadem i zastanawiam się nad repliką bazy. Oceń, czy raporty można liczyć na replice, żeby nie obciążały głównej bazy, i opisz ryzyka, na przykład opóźnienie danych. Odpowiedz w pięciu punktach.",
+      "dlaczego": "Ryzyka obok korzyści pozwalają podjąć decyzję."
     }
   ],
   "glebiej": [],

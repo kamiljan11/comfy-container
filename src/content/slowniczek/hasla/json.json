@@ -10,17 +10,19 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wypisz mi dane z tej faktury.",
-      "lepiej": "Wypisz dane z tej faktury jako JSON z polami: numer, data, kwota_brutto, nip_sprzedawcy. Jak czegoś nie ma, wpisz null. Zwróć tylko JSON.",
-      "dlaczego": "Dostajesz dane gotowe do wklejenia w program."
+      "slabo": "Zapisz dane o klientach.",
+      "lepiej": "Prowadzę małą firmę i mam trzy kontakty do klientów: imię, telefon, miasto. Zapisz je w formacie JSON jako listę, w której każda osoba ma te same nazwy pól. Zależy mi, żeby plik dał się wczytać w aplikacji bez poprawek, więc sprawdź cudzysłowy i przecinki.",
+      "dlaczego": "Prosisz o spójne nazwy pól i sprawdzenie składni, więc plik się wczyta."
     },
     {
-      "slabo": "Plik ustawień nie działa.",
-      "lepiej": "Ten plik JSON nie jest poprawny. Znajdź błąd (brakujący przecinek, cudzysłów albo nawias) i podaj poprawioną wersję."
+      "slabo": "Plik JSON się nie wczytuje.",
+      "lepiej": "Moja aplikacja nie wczytuje pliku konfiguracji i wyświetla błąd 'Unexpected token'. Wklejam niżej plik. Znajdź błąd składni i podaj poprawioną wersję całego pliku, a pod spodem wyjaśnij prostym językiem, co było nie tak.",
+      "dlaczego": "Prosisz o cały poprawiony plik i wyjaśnienie, więc rozumiesz przyczynę."
     },
     {
-      "slabo": "(do software house) Jak to przesyłacie?",
-      "lepiej": "W jakim formacie system przesyła dane do innych systemów? Czy dostanę przykładowy JSON z opisem pól?"
+      "slabo": "Przerób tekst na JSON.",
+      "lepiej": "Wklejam niżej cztery maile z zapytaniami o ofertę. Wyciągnij z każdego dane i zapisz je jako JSON z polami: nazwa firmy, osoba, temat, termin. Jeśli czegoś brakuje, wpisz null. Zależy mi, żeby wynik był gotowy do wczytania do arkusza.",
+      "dlaczego": "Podajesz pola i zasadę dla braków, więc wynik jest przewidywalny."
     }
   ],
   "glebiej": [],

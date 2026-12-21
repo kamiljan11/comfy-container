@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Dodaj logowanie.",
-      "lepiej": "Dodaj logowanie mailem i hasłem. Potem opisz osobno, kto co może zobaczyć: zwykły użytkownik tylko swoje zamówienia, administrator wszystkie.",
-      "dlaczego": "Logowanie i uprawnienia to dwa osobne zadania."
+      "lepiej": "Buduję aplikację do zamówień dla kilku firm. Dodaj logowanie mailem i hasłem, a potem osobno opisz, kto co może zobaczyć: zwykły użytkownik tylko swoje zamówienia, administrator wszystkie. Podziel odpowiedź na uwierzytelnianie i autoryzację, bo to dwa osobne zadania.",
+      "dlaczego": "Dwa osobne zadania dostają dwie osobne odpowiedzi."
     },
     {
       "slabo": "Czy nasza aplikacja jest bezpieczna?",
-      "lepiej": "Przejrzyj aplikację pod kątem autoryzacji. Dla każdej strony i endpointu napisz, kto ma do niego dostęp i czy serwer to sprawdza, a nie tylko ukrywa przycisk."
+      "lepiej": "Przejrzyj naszą aplikację pod kątem autoryzacji. Dla każdej strony i każdego endpointu napisz w tabeli, kto ma do niego dostęp i czy serwer to naprawdę sprawdza, a nie tylko ukrywa przycisk. Zaznacz miejsca, w których sprawdzenia brakuje.",
+      "dlaczego": "Tabela pokazuje luki zamiast ogólnych zapewnień."
     }
   ],
   "glebiej": [

@@ -1,0 +1,41 @@
+{
+  "slug": "product-owner",
+  "haslo": "product owner",
+  "en": "product owner",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która decyduje, co zespół ma zbudować i co jest najważniejsze.",
+  "dluzej": "Product owner pilnuje listy rzeczy do zrobienia i ustala ich kolejność. Odpowiada na pytania zespołu o to, jak coś ma działać. Po stronie klienta często jest to właściciel firmy albo ktoś przez niego wskazany.",
+  "poCo": "Jeśli zlecasz projekt, zwykle to Ty jesteś product ownerem. Zespół czeka wtedy na Twoje decyzje, a każda zwłoka opóźnia prace.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Co mam robić jako klient w projekcie?",
+      "lepiej": "Zamawiam aplikację w software housie i zespół poprosił, żebym był product ownerem. Pracuję na etacie i mam około godziny dziennie. Rozpisz w punktach, co ta rola ode mnie wymaga w tygodniu i co mogę zdelegować, żebym nie został wąskim gardłem.",
+      "dlaczego": "Podajesz swój czas, więc plan jest realny."
+    },
+    {
+      "slabo": "Napisz mi opis stanowiska product ownera.",
+      "lepiej": "Prowadzę małą firmę usługową i chcę wskazać po swojej stronie product ownera do projektu z software housem. Napisz krótki opis roli w 6 punktach, który mogę pokazać pracownikowi: za co odpowiada i jakie decyzje podejmuje sam.",
+      "dlaczego": "Wiadomo, dla kogo i w jakiej formie, więc tekst jest gotowy do użycia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["backlog", "scrum-master", "user-story", "project-manager"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Agile Alliance, Agile Glossary",
+      "url": "https://www.agilealliance.org/agile101/agile-glossary/"
+    },
+    {
+      "nazwa": "ClickUp, terminy Agile Scrum",
+      "url": "https://clickup.com/pl/blog/11467/zwinne-terminy-scrum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

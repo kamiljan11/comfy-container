@@ -10,13 +10,14 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Narysuj kota.",
-      "lepiej": "Narysuj rudego kota śpiącego na parapecie przy deszczowym oknie, w stylu akwareli, poziomy format, bez napisów na obrazku.",
-      "dlaczego": "Opis zawiera scenę, styl i format."
+      "slabo": "Zrób logo.",
+      "lepiej": "Zakładam małą kawiarnię z domowym ciastem i potrzebuję pomysłu na logo. Wygeneruj obraz: filiżanka z parą w kształcie serca, ciepłe kolory brązu i kremu, prosty płaski styl, tło białe. Zależy mi, żeby logo było czytelne na małej wizytówce, więc bez drobnych szczegółów.",
+      "dlaczego": "Podajesz motyw, styl i miejsce użycia, więc obraz ma kierunek."
     },
     {
-      "slabo": "Zrób grafikę na post.",
-      "lepiej": "Zrób grafikę na post o ofercie kawy: filiżanka z parą, ciepłe kolory, miejsce na tekst u góry. Kwadratowy format."
+      "slabo": "Zdjęcie do ogłoszenia.",
+      "lepiej": "Sprzedaję ręcznie robione świece i potrzebuję zdjęcia do ogłoszenia. Wygeneruj obraz trzech świec na drewnianym stole, w świetle okna, ciepła atmosfera, kadr poziomy. Zależy mi, żeby wyglądał jak prawdziwe zdjęcie, więc naturalne cienie i bez napisów.",
+      "dlaczego": "Opisujesz scenę, światło i format, więc dostajesz użyteczne zdjęcie."
     }
   ],
   "glebiej": [],

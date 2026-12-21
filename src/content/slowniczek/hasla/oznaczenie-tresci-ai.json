@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Zrób zdjęcie jak prawdziwe.",
-      "lepiej": "Wygeneruj ilustrację do posta. Dodaj do opisu informację, że obraz powstał z pomocą AI."
+      "lepiej": "Prowadzę małą pensjonatową stronę i chcę wygenerować ilustracyjne zdjęcie pokoju, którego nie mam. Zależy mi na uczciwości wobec gości. Zaproponuj, jak oznaczyć grafikę jako wygenerowaną przez AI i gdzie umieścić informację, żeby nikt nie pomyślał, że to realny pokój. Dwa zdania.",
+      "dlaczego": "Prosisz o oznaczenie od początku, więc ryzyko wprowadzenia w błąd znika."
     },
     {
       "slabo": "Napisz post.",
-      "lepiej": "Napisz projekt posta. Ja go poprawię i opublikuję pod swoim nazwiskiem, z dopiskiem, że szkic przygotowało AI."
+      "lepiej": "Prowadzę profil firmy w mediach społecznościowych i post o nowej usłudze napisałem z pomocą AI. Zależy mi, żeby być w zgodzie z zasadami platformy i uczciwie wobec klientów. Podpowiedz, czy i jak to oznaczyć, i zaproponuj krótką formułkę pod postem w naturalnym tonie.",
+      "dlaczego": "Pytasz o konkretną sytuację i formę, więc dostajesz gotową formułkę."
     },
     {
       "slabo": "Czy muszę to oznaczać?",
-      "lepiej": "Wyjaśnij, jakie zasady oznaczania treści AI mają platformy Facebook, YouTube i TikTok. Podaj, skąd wiesz, i napisz, czego nie jesteś pewien."
+      "lepiej": "Używam AI do przygotowania grafik reklamowych dla klientów mojej agencji. Wyjaśnij prostym językiem, w jakich sytuacjach oznaczenie treści AI jest wymagane lub zalecane (reklama, zdjęcia osób, treści informacyjne) i co robić, gdy nie jestem pewien. Zaznacz, żeby sprawdzić aktualne przepisy. Do sześciu punktów.",
+      "dlaczego": "Prosisz o rozróżnienie sytuacji i przypomnienie o sprawdzeniu przepisów."
     }
   ],
   "glebiej": [],

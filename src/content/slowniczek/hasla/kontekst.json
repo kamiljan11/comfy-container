@@ -4,19 +4,20 @@
   "en": "context",
   "czescMowy": "rzecz.",
   "krotko": "Wszystko, co AI widzi w jednej rozmowie.",
-  "dluzej": "Twoje wiadomości, odpowiedzi AI i teksty, które wkleiłeś. Ta pamięć rozmowy ma granicę: po dziesiątkach wiadomości AI potrafi zgubić to, co było na początku.",
+  "dluzej": "Twoje wiadomości, odpowiedzi AI i teksty, które wkleiłeś. Ta pamięć rozmowy ma limit długości. W długiej rozmowie najstarsze części mogą zostać ucięte albo streszczone, a AI gorzej trzyma się tego, co było na początku. Nowy czat zaczyna od pustego kontekstu.",
   "poCo": "Wiesz, kiedy otworzyć nowy czat i co wkleić na start, żeby AI nie zgubiło wątku.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "(po 60 wiadomościach) To jak miało być z tym budżetem?",
-      "lepiej": "Podsumuj w punktach, co ustaliliśmy. (Potem otwórz nowy czat i wklej tam to podsumowanie.)"
+      "slabo": "Dokończ to, o czym rozmawialiśmy.",
+      "lepiej": "Wracam do pracy nad ofertą dla klienta, ale to nowa rozmowa, więc nie masz historii. Wklejam niżej swoje notatki z poprzedniej: cel oferty, cenę, termin i uwagi klienta. Na tej podstawie dokończ ofertę w trzech akapitach, w uprzejmym, rzeczowym tonie. Jeśli czegoś brakuje, zapytaj, zanim zaczniesz.",
+      "dlaczego": "Wklejasz potrzebny kontekst, więc AI nie zgaduje, co ustaliliście."
     },
     {
-      "slabo": "Popraw ten tekst.",
-      "lepiej": "Popraw ten tekst. To opis oferty dla klientów z Rzeszowa, czytają go na telefonie, ma zostać poniżej 100 słów.",
-      "dlaczego": "AI wie, dla kogo i gdzie ten tekst jest."
+      "slabo": "Odpowiedzi robią się dziwne.",
+      "lepiej": "Rozmawiam z czatem od dwóch godzin o planie wesela i zaczął mylić daty i imiona. Wyjaśnij, dlaczego tak się dzieje przy długiej rozmowie. Napisz podsumowanie najważniejszych ustaleń w pięciu punktach, które wkleję do nowej rozmowy, żeby zacząć od czystego stołu.",
+      "dlaczego": "Prosisz o podsumowanie do nowej rozmowy, więc odzyskujesz porządek."
     }
   ],
   "glebiej": [

@@ -161,9 +161,9 @@ export function SuggestForm({
         />
       </label>
       {fieldError("slw-email")}
-      <p id="slw-email-hint" className="slw-hint">
+      <small id="slw-email-hint" className="slw-hint">
         {form.emailHint}
-      </p>
+      </small>
       <label className="slw-consent">
         <input
           id="slw-consent"
@@ -185,9 +185,9 @@ export function SuggestForm({
       <button type="submit" className="slw-btn" disabled={status === "sending"}>
         {status === "sending" ? form.sending : form.submit[kind]}
       </button>
-      <p className="slw-hint">
+      <small className="slw-hint">
         {form.note} <Link to="/polityka-prywatnosci">{form.privacy}</Link>
-      </p>
+      </small>
       {status === "error" && error && !fieldId && (
         <p id="slw-form-error" className="slw-error" role="alert" tabIndex={-1}>
           {form.errors[error]}

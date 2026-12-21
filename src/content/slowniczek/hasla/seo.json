@@ -1,0 +1,42 @@
+{
+  "slug": "seo",
+  "haslo": "SEO",
+  "en": "search engine optimization",
+  "wymowa": "es-i-o",
+  "czescMowy": "skrót",
+  "krotko": "Dbanie o to, żeby strona pojawiała się wysoko w wynikach wyszukiwarki bez płacenia za reklamę.",
+  "dluzej": "SEO to dopasowanie treści do tego, czego ludzie szukają, szybkie ładowanie, dobre działanie na telefonie, czytelne tytuły i adresy oraz linki z innych miejsc. Efekty przychodzą po tygodniach lub miesiącach. Nikt uczciwy nie obiecuje „pierwszego miejsca w Google”, bo wyszukiwarka sama decyduje o kolejności.",
+  "poCo": "Gdy dostawca obiecuje pozycję w Google, wiesz, że to powód do dodatkowych pytań. Zamawiając stronę, ustalasz, co z SEO jest w cenie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak być wyżej w Google?",
+      "lepiej": "Prowadzę warsztat samochodowy w małym mieście i chcę, żeby klienci z okolicy znajdowali mnie w Google. Napisz mi prosty plan na pierwsze trzy miesiące: pięć rzeczy do zrobienia na stronie i w wizytówce Google, każda z jednym zdaniem uzasadnienia. Prostym językiem, bez obietnic, że będę pierwszy.",
+      "dlaczego": "Prosisz o plan z krótkimi uzasadnieniami i bez obietnic."
+    },
+    {
+      "slabo": "Co to SEO w ofercie?",
+      "lepiej": "W ofercie na stronę internetową jest „podstawowa optymalizacja SEO”. Napisz listę pytań do wykonawcy, żeby ustalić, co dokładnie obejmuje: tytuły, opisy, szybkość, mapa strony, dane dla wyszukiwarek, raporty. Do każdego punktu dopisz, jak sprawdzę, że zostało zrobione.",
+      "dlaczego": "Prosisz o listę kontrolną do sprawdzenia oferty."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["core-web-vitals", "html-semantyczny", "cms", "marketing", "responsywnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    },
+    {
+      "nazwa": "cyberfolks, Słownik IT",
+      "url": "https://cyberfolks.pl/slownik/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

@@ -11,13 +11,14 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przycisk nie działa.",
-      "lepiej": "Sprawdź, czy problem jest we frontendzie, czyli w tym, co klika użytkownik, czy w backendzie, czyli w tym, co dzieje się po kliknięciu. Podaj, jak to ustaliłeś.",
-      "dlaczego": "Pozwala od razu zawęzić poszukiwania."
+      "slabo": "Co robi frontend, a co backend?",
+      "lepiej": "Zlecam sklep internetowy i na spotkaniu z software housem gubię się w rozmowie o frontendzie i backendzie. Wyjaśnij prostym językiem, za co odpowiada każda część, na przykładzie koszyka zakupowego. Zależy mi na tabeli: co widzi klient, co dzieje się na serwerze, kto za to odpowiada. Zakończ trzema pytaniami, które mogę zadać ekipie.",
+      "dlaczego": "Prosisz o przykład z koszykiem, więc podział staje się namacalny."
     },
     {
-      "slabo": "Dodaj konto użytkownika.",
-      "lepiej": "Powiedz, co trzeba zrobić we frontendzie, a co w backendzie, żeby dodać rejestrację i logowanie."
+      "slabo": "Przycisk nic nie robi.",
+      "lepiej": "Zbudowałem z AI formularz zapisu na zajęcia i po kliknięciu 'Zapisz' nic się nie dzieje. Wskaż, jak sprawdzić, czy problem leży po stronie frontendu, czy backendu, w trzech krokach, które wykonam w przeglądarce. Zależy mi na prostym języku, bo nie jestem programistą.",
+      "dlaczego": "Prosisz o kroki diagnozy, więc możesz rozstrzygnąć, gdzie szukać błędu."
     }
   ],
   "glebiej": [],

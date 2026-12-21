@@ -11,13 +11,13 @@
   "prompty": [
     {
       "slabo": "Kończymy projekt.",
-      "lepiej": "Przygotuj pakiet przekazania: dostępy, adres repozytorium, opis, jak uruchomić projekt, jak przekażesz hasła i jak zrobić kopię zapasową.",
-      "dlaczego": "Nazywasz, co ma się znaleźć w paczce."
+      "lepiej": "Za miesiąc kończymy projekt sklepu z software housem i chcę móc go samodzielnie prowadzić. Przygotuj listę elementów pakietu przekazania: dostępy, adres repozytorium, opis działania, instrukcja uruchomienia, sposób przekazania haseł i plan awaryjny. Zapisz ją jako listę kontrolną, którą wyślę wykonawcy.",
+      "dlaczego": "Nazywasz, co ma być w paczce, więc nic nie umknie."
     },
     {
       "slabo": "Co jeśli zmienię software house?",
-      "lepiej": "Czy po zakończeniu dostanę kod, dostępy i dokumentację, tak żeby inny zespół mógł przejąć projekt bez Waszej pomocy?",
-      "dlaczego": "Pytanie do wykonawcy przed umową."
+      "lepiej": "Zastanawiam się, co jeśli po projekcie będę chciał zmienić wykonawcę. Napisz pytanie do wykonawcy przed podpisaniem umowy: czy dostanę kod, dostępy i dokumentację tak, żeby inny zespół mógł przejąć projekt bez jego pomocy. Mail ma mieć najwyżej pięć zdań i uprzejmy, rzeczowy ton.",
+      "dlaczego": "Pytanie zadajesz przed umową, więc wykonawca odpowiada, zanim podpiszesz."
     }
   ],
   "glebiej": [],

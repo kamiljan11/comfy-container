@@ -11,13 +11,13 @@
   "prompty": [
     {
       "slabo": "Chcę aplikację do zamówień.",
-      "lepiej": "Przed warsztatem spiszę: kto będzie używał aplikacji, 5 najważniejszych rzeczy, które ma robić, i co jest poza zakresem. Czy to wystarczy jako przygotowanie?",
-      "dlaczego": "Przygotowana lista skraca warsztat."
+      "lepiej": "Przed warsztatem discovery z software housem chcę się przygotować. Prowadzę małą firmę cateringową i marzę o aplikacji do zamówień. Przygotuj dla mnie listę dziesięciu pytań, które pomogą mi uporządkować: kto z niej korzysta, co robi dziś na papierze, co jest najważniejsze, a co może poczekać.",
+      "dlaczego": "Opisujesz firmę i etap rozmowy, więc pytania pomagają w decyzjach."
     },
     {
       "slabo": "Jak wygląda pierwszy etap?",
-      "lepiej": "Co dostanę po warsztacie discovery: dokument, makiety, wycenę? Ile to trwa i ile kosztuje?",
-      "dlaczego": "Pytania do software house'u."
+      "lepiej": "Po warsztacie discovery wykonawca proponuje pierwszy etap za wskazaną cenę. Wklejam notatki z warsztatu. Wypisz, co powinno wejść do pierwszego etapu, a co odłożyć, w dwóch kolumnach z uzasadnieniem. Zależy mi, żeby pierwszy etap dawał użyteczny program, a nie połowę wszystkiego.",
+      "dlaczego": "Materiał z warsztatu i kryterium użyteczności sprawiają, że podział ma sens."
     }
   ],
   "glebiej": [],

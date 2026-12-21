@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Brakuje ostatniego wiersza.",
-      "lepiej": "Przejrzyj tę pętlę pod kątem błędu o jeden: czy zaczyna i kończy się na właściwych indeksach? Dopisz test dla pierwszego i ostatniego elementu.",
-      "dlaczego": "Testuj brzegi: pierwszy i ostatni element."
+      "lepiej": "W moim raporcie brakuje zawsze ostatniego wiersza z danych. Wklejam niżej pętlę, która go tworzy. Sprawdź, czy to błąd o jeden w warunku zakończenia, wskaż linię, napraw i wyjaśnij jednym zdaniem, dlaczego tak się działo. Dodaj test z trzema wierszami danych.",
+      "dlaczego": "Podajesz objaw i kod, więc AI szuka właśnie błędu granicy, a test to potwierdza."
     },
     {
       "slabo": "Ostatnia strona wyników jest pusta.",
-      "lepiej": "Sprawdź logikę paginacji pod kątem błędu o jeden i wskaż, jak liczysz liczbę stron."
+      "lepiej": "Mój podział wyników na strony po dziesięć pozycji pokazuje pustą ostatnią stronę, gdy mam dokładnie dwadzieścia wyników. Wklejam niżej kod liczący strony. Znajdź błąd o jeden i sprawdź go na wartościach 0, 10, 11 i 20 pozycji.",
+      "dlaczego": "Konkretne wartości graniczne pozwalają sprawdzić poprawkę."
     }
   ],
   "glebiej": [],

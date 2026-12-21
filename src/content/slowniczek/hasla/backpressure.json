@@ -11,11 +11,13 @@
   "prompty": [
     {
       "slabo": "Będziemy mieć wielką wyprzedaż.",
-      "lepiej": "Co się stanie, gdy w ciągu godziny przyjdzie dziesięć razy więcej zamówień niż zwykle? Czy system zwolni, odrzuci część ruchu, czy się wywróci?"
+      "lepiej": "Prowadzę sklep internetowy i za dwa tygodnie robimy wyprzedaż, po której spodziewam się dziesięć razy większego ruchu niż zwykle. Przygotuj listę pytań do software housu o backpressure: co system zrobi, gdy zamówień przyjdzie więcej, niż zdąży przyjąć. Zależy mi, żeby sklep zwolnił, a nie wywrócił się, więc pytania zapisz w punktach, z krótkim powodem przy każdym.",
+      "dlaczego": "Podajesz sytuację i cel, więc pytania dotyczą konkretnej wyprzedaży."
     },
     {
       "slabo": "Czemu wszystko się zawiesza?",
-      "lepiej": "Gdzie jest wąskie gardło? Dodajcie ograniczenie napływu zapytań i czytelny komunikat „spróbuj za chwilę” zamiast przeciążenia."
+      "lepiej": "Jestem tech leadem i przy większym obciążeniu nasze API zawiesza się dla wszystkich użytkowników naraz. Zaproponuj, jak dodać backpressure: ograniczenie liczby zapytań w kolejce i czytelną odpowiedź „spróbuj za chwilę” (kod 429 lub 503) dla nadmiaru. Porównaj to z odrzucaniem części ruchu i wskaż, co wybrać, jeśli ważniejsze jest przyjęcie zamówień niż odpowiedź na wyszukiwarkę.",
+      "dlaczego": "Opisujesz objaw i cel, a AI porównuje rozwiązania zamiast je wymieniać."
     }
   ],
   "glebiej": [],

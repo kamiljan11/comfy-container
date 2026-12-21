@@ -11,12 +11,13 @@
   "prompty": [
     {
       "slabo": "Kiedy możemy wystartować?",
-      "lepiej": "Przygotuj listę kontrolną na go-live: kopia danych, test płatności, plan cofnięcia zmian, kto pilnuje pierwszego dnia i jak zgłaszać błędy.",
-      "dlaczego": "Konkretna lista zamiast „jakoś pójdzie”."
+      "lepiej": "Jestem właścicielem sklepu i software house mówi, że aplikacja jest prawie gotowa. Przygotuj listę kontrolną przed go-live: testy, kopie zapasowe, domena, kto odbiera telefony w dniu startu i jak cofnąć zmiany. Zrób listę z polem na zaznaczenie i krótkim pytaniem do wykonawcy przy każdym punkcie.",
+      "dlaczego": "Cel i forma listy sprawiają, że dostajesz narzędzie do spotkania."
     },
     {
       "slabo": "Czy da się to uruchomić w piątek?",
-      "lepiej": "Porównaj uruchomienie w piątek po południu z uruchomieniem we wtorek rano: co może pójść źle i kto będzie na miejscu, żeby to naprawić. Na końcu napisz, co polecasz i dlaczego."
+      "lepiej": "Zespół proponuje start aplikacji w piątek po południu. Wyjaśnij mi, dlaczego to może być zły dzień na go-live i co powinno być gotowe wcześniej. Zaproponuj lepszy termin i uzasadnij go w trzech zdaniach. Zależy mi, żeby w razie problemu ktoś miał czas to naprawić.",
+      "dlaczego": "Podajesz ryzyko, o które dbasz, więc odpowiedź jest o tym, co ważne."
     }
   ],
   "glebiej": [],

@@ -1,0 +1,41 @@
+{
+  "slug": "destylacja-modelu",
+  "haslo": "destylacja modelu",
+  "en": "model distillation",
+  "czescMowy": "rzecz.",
+  "krotko": "Uczenie małego modelu na odpowiedziach dużego, żeby był tańszy i szybszy.",
+  "dluzej": "Duży model odpowiada na wiele pytań, a mały uczy się powtarzać te odpowiedzi. Efekt: mały model jest szybszy i tańszy w użyciu, ale zwykle słabszy w trudnych zadaniach. Często słychać o tym w wiadomościach o nowych, „lżejszych” modelach.",
+  "poCo": "Gdy dostawca proponuje „mały, szybki model”, pytanie o destylację pokaże, na czym go uczono i czego może nie umieć.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy mniejszy model wystarczy?",
+      "lepiej": "Mam czatbota, który odpowiada na proste pytania o godziny i ceny. Prowadzę małą firmę i chcę obniżyć koszty. Napisz plan testu, który pokaże, czy mniejszy, destylowany model da radę: 30 prawdziwych pytań, kryteria oceny i próg, od którego zostajemy przy dużym.",
+      "dlaczego": "Test na prawdziwych pytaniach daje decyzję opartą na danych."
+    },
+    {
+      "slabo": "O co zapytać dostawcę?",
+      "lepiej": "Dostawca oferuje destylowany model jako tańszą opcję. Napisz 4 pytania, które zadam o to, z jakiego modelu pochodzi, na jakich zadaniach jest słabszy i jak można to sprawdzić na naszych danych.",
+      "dlaczego": "Pytania dotyczą pochodzenia i słabych stron, więc widzisz kompromis."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["model-ai", "model-bazowy", "inferencja", "dobor-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Google, słownik ML (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

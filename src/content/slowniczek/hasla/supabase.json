@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Dodaj logowanie do aplikacji.",
-      "lepiej": "Dodaj logowanie przez Supabase Auth: rejestracja mailem, reset hasła i dostęp do danych tylko dla zalogowanego właściciela rekordu."
+      "lepiej": "Buduję aplikację do zapisów na zajęcia i chcę dodać logowanie mailem i hasłem w Supabase. Napisz kod i wyjaśnij konfigurację krok po kroku. Zadbaj o to, żeby każdy użytkownik widział tylko swoje zapisy, i opisz, jak to przetestować na dwóch kontach.",
+      "dlaczego": "Cel i warunek prywatności są podane, więc AI zajmuje się dostępem do danych."
     },
     {
       "slabo": "Gdzie są nasze dane?",
-      "lepiej": "W jakim regionie jest nasz projekt Supabase, kto ma do niego dostęp i jak wygląda kopia zapasowa?"
+      "lepiej": "Dostałem od wykonawcy aplikację na Supabase i chcę wiedzieć, gdzie leżą dane klientów. Wyjaśnij prostym językiem, co to jest projekt w Supabase, jak sprawdzić region i kto ma dostęp. Dopisz pięć pytań do wykonawcy o kopie zapasowe i przeniesienie projektu na moje konto.",
+      "dlaczego": "Podajesz perspektywę właściciela, więc pytania dotyczą kontroli nad danymi."
     },
     {
       "slabo": "Użytkownicy widzą cudze dane.",
-      "lepiej": "Sprawdź reguły dostępu na poziomie wierszy w Supabase. Każda tabela ma mieć włączone zabezpieczenia i politykę dla właściciela rekordu."
+      "lepiej": "W naszej aplikacji na Supabase użytkownik widzi zamówienia innych osób. Wyjaśnij, czym jest Row Level Security i jak je włączyć dla tabeli zamówień, żeby każdy widział tylko swoje. Napisz zasadę w SQL i test, który to sprawdza. Zaznacz, czego nie ruszać na produkcji bez kopii bazy.",
+      "dlaczego": "Opisujesz poważny objaw i prosisz o test, więc poprawka ma dowód."
     }
   ],
   "glebiej": [],

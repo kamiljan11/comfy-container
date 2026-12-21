@@ -4,23 +4,25 @@
   "en": "chat history",
   "czescMowy": "rzecz.",
   "krotko": "Zapis Twoich dotychczasowych rozmów z AI, do którego możesz wrócić.",
-  "dluzej": "Większość czatów zapisuje rozmowy na liście, więc możesz do nich wrócić i kontynuować. Historia bywa też wykorzystywana do tzw. pamięci i, zależnie od ustawień, do ulepszania modelu. Możesz ją zwykle usunąć lub wyłączyć w ustawieniach.",
+  "dluzej": "Większość czatów zapisuje rozmowy na liście, więc możesz do nich wrócić i kontynuować. Historia bywa też wykorzystywana do tzw. pamięci i, zależnie od ustawień, do ulepszania modelu. Możesz ją zwykle usunąć lub wyłączyć w ustawieniach, ale dostawca może jeszcze przez jakiś czas trzymać kopię usuniętych rozmów.",
   "poCo": "Wiesz, że rozmowy zostają. Nie wklejaj tam rzeczy, których nie chcesz zostawiać, i sprawdź ustawienia prywatności.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [
     {
       "slabo": "Gdzie jest to, o czym rozmawialiśmy tydzień temu?",
-      "lepiej": "Wracam do rozmowy z zeszłego tygodnia o planie remontu. Podsumuj, co ustaliliśmy, na podstawie historii tej rozmowy."
+      "lepiej": "Tydzień temu rozmawiałem z czatem o planie remontu mieszkania i teraz nie mogę znaleźć tej rozmowy. Wyjaśnij mi, jak jej szukać w historii czatu na telefonie i na komputerze. Podaj najprostsze kroki, najwyżej pięć, bez żargonu.",
+      "dlaczego": "Podajesz urządzenia i poziom wiedzy, więc kroki pasują do Ciebie."
     },
     {
       "slabo": "Czy ktoś widzi moje rozmowy?",
-      "lepiej": "Wyjaśnij, gdzie zapisuje się historia rozmów w tym czacie, czy jest używana do uczenia modelu i jak ją usunąć."
+      "lepiej": "Wpisuję do czatu rzeczy osobiste i martwię się, kto może je zobaczyć. Wyjaśnij prostym językiem, co dzieje się z moją historią czatu: kto ma do niej dostęp, jak ją usunąć i co zmienia wyłączenie zapisu. Najwyżej siedem zdań, bez prawniczego języka.",
+      "dlaczego": "Nazywasz obawę, więc odpowiedź dotyczy tego, co Cię martwi."
     },
     {
       "slabo": "Zacznij od nowa, zapomnij o tamtym.",
-      "lepiej": "(otwierasz nowy czat) Pomóż mi zaplanować oszczędzanie na wakacje: budżet 3000 zł, wyjazd za 8 miesięcy. Rozpisz, ile odkładać co miesiąc.",
-      "dlaczego": "Nowy czat zaczyna od czystej kartki, stara rozmowa nie miesza się do nowego tematu."
+      "lepiej": "Rozmowa z czatem o planie wakacji zrobiła się chaotyczna i chcę zacząć od nowa. Wyjaśnij, czy mam otworzyć nową rozmowę, czy wystarczy napisać, żebyś zapomniał, i jak przenieść do niej tylko najważniejsze ustalenia. Napisz mi gotowe krótkie podsumowanie do wklejenia.",
+      "dlaczego": "Cel jest jasny, więc AI proponuje konkretny sposób i gotowy tekst."
     }
   ],
   "glebiej": [],

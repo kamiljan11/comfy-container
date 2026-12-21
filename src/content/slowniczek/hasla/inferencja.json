@@ -1,0 +1,41 @@
+{
+  "slug": "inferencja",
+  "haslo": "inferencja",
+  "en": "inference",
+  "czescMowy": "rzecz.",
+  "krotko": "Moment, w którym gotowy model odpowiada na pytanie. Za to się płaci przy każdym użyciu.",
+  "dluzej": "Trenowanie modelu to nauka, a inferencja to jego praca: dostaje pytanie i generuje odpowiedź. Każda taka odpowiedź zużywa moc obliczeniową. Dlatego w ofertach pojawia się „koszt inferencji”, zwykle liczony od ilości przetworzonego tekstu.",
+  "poCo": "Gdy liczysz koszt narzędzia AI, liczysz inferencje: ile zapytań dziennie, jak długie. Mały błąd w założeniu potrafi zmienić rachunek wiele razy.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Policz koszt użycia.",
+      "lepiej": "Planuję czatbota dla sklepu: około 200 rozmów dziennie, każda po 10 wiadomości. Prowadzę małą firmę. Pokaż, jak policzyć miesięczny koszt inferencji, i o jakie liczby muszę zapytać dostawcę. Wynik w tabeli z założeniami.",
+      "dlaczego": "Podajesz skalę i prosisz o tabelę z założeniami, więc możesz je zmienić."
+    },
+    {
+      "slabo": "O co zapytać w ofercie?",
+      "lepiej": "W ofercie jest pozycja „koszt inferencji”. Napisz 5 pytań, które pozwolą zrozumieć, jak jest liczona, co się stanie przy wzroście ruchu i czy jest limit miesięczny.",
+      "dlaczego": "Pytasz o zasady rachunku, więc umowa jest jasna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["trenowanie-modelu", "token", "limit-uzycia", "opoznienie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Google, słownik ML (generatywna AI)",
+      "url": "https://developers.google.com/machine-learning/glossary/generative?hl=pl"
+    },
+    {
+      "nazwa": "android.com.pl, Słowniczek AI",
+      "url": "https://android.com.pl/tech/932910-slowniczek-ai/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

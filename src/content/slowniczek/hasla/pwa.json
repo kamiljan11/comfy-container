@@ -11,15 +11,18 @@
   "prompty": [
     {
       "slabo": "Chcę aplikację na telefon.",
-      "lepiej": "Czy wystarczy nam PWA zamiast aplikacji natywnej? Wypisz, czego PWA nie umie na iPhonie i Androidzie, a my tego potrzebujemy."
+      "lepiej": "Prowadzę salon fryzjerski i klienci rezerwują wizyty przez stronę. Zastanawiam się, czy wystarczy PWA, czy potrzebuję aplikacji ze sklepu. Porównaj obie opcje w tabeli: koszt, czas, powiadomienia, dostęp offline. Napisz, którą polecasz przy mojej skali, w trzech zdaniach.",
+      "dlaczego": "Podajesz skalę i kryteria, więc rekomendacja jest uzasadniona."
     },
     {
       "slabo": "Zrób to jak aplikację.",
-      "lepiej": "Przerób stronę na PWA: ikona na ekranie głównym, działanie bez paska przeglądarki i komunikat, gdy brak internetu."
+      "lepiej": "Mamy stronę w React i chcemy, żeby klienci mogli ją dodać do ekranu głównego i korzystać z niej bez internetu. Dodaj manifest i service worker, zadbaj o ikonę i start offline dla strony głównej. Wypisz, co sprawdzić na iPhonie i na Androidzie.",
+      "dlaczego": "Cel i platformy są jasne, więc zmiany mają właściwy zakres."
     },
     {
       "slabo": "Czy to trzeba dawać do sklepu?",
-      "lepiej": "Wyjaśnij różnice: PWA, aplikacja w sklepie i strona responsywna. Podaj koszty utrzymania i ograniczenia każdej opcji."
+      "lepiej": "Klient pyta, czy PWA trzeba publikować w App Store i Google Play. Wyjaśnij prostym językiem, jak ludzie ją instalują i czego brakuje w porównaniu z aplikacją ze sklepu. Zrób listę trzech wad i trzech zalet, żebym mógł przedstawić ją klientowi.",
+      "dlaczego": "Podajesz odbiorcę odpowiedzi, więc lista jest gotowa do rozmowy."
     }
   ],
   "glebiej": [],

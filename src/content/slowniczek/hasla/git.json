@@ -1,0 +1,40 @@
+{
+  "slug": "git",
+  "haslo": "Git",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który zapisuje całą historię zmian w projekcie i pozwala wrócić do dawnej wersji.",
+  "dluzej": "Każda zmiana w plikach zostaje zapisana z opisem, kto ją zrobił i kiedy. Kilka osób może pracować na tych samych plikach i potem scalić swoje zmiany. Git działa u programisty na komputerze. Serwisy takie jak GitHub albo GitLab przechowują kopię projektu w sieci.",
+  "poCo": "Wiesz, że w razie błędu można wrócić do wersji sprzed zmiany, i rozumiesz, o co chodzi, gdy ktoś mówi „wrzuć na gita”.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zepsułem projekt.",
+      "lepiej": "Zbudowałem prostą stronę z pomocą AI i po ostatniej zmianie przestała działać. Nie znam Gita. Wytłumacz krok po kroku, jak sprawdzić, co się zmieniło od ostatniej działającej wersji i jak do niej wrócić. Każdy krok jako jedno polecenie z opisem po polsku, co ono zrobi, żebym nie stracił plików.",
+      "dlaczego": "Wiadomo, że jesteś początkujący i czego się boisz, więc kroki są bezpieczne."
+    },
+    {
+      "slabo": "Dodaj to do projektu.",
+      "lepiej": "Przed każdą większą zmianą w moim projekcie zapisuj stan w Gicie osobnym zapisem (commit) z krótkim opisem po angielsku. Zależy mi, żebym mógł cofnąć pojedynczą zmianę, jeśli się nie sprawdzi. Po wszystkim wypisz mi listę zapisów z opisami.",
+      "dlaczego": "Prosisz AI o pracę w Gicie i o listę na końcu, którą możesz sprawdzić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["commit", "galaz", "merge", "repozytorium", "pull-request", "wersjonowanie"],
+  "zrodla": [
+    {
+      "nazwa": "Słowniczek EJ AJ, definicja własna",
+      "url": null
+    },
+    {
+      "nazwa": "Redwerk, software development terms for non-techies",
+      "url": "https://redwerk.com/blog/software-development-terms-vocabulary-for-non-techies-top-60-to-know/"
+    },
+    {
+      "nazwa": "MDN Web Docs, Glossary",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-21"
+}

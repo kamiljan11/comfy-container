@@ -10,17 +10,19 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Płatności czasem nie odpowiadają.",
-      "lepiej": "Dodaj bezpiecznik (circuit breaker) dla operatora płatności: po pięciu błędach z rzędu przez minutę nie wywołuj go i pokaż klientowi komunikat, a po minucie spróbuj znowu.",
-      "dlaczego": "Liczby ustalisz razem z wykonawcą, są przykładem."
+      "slabo": "Co robić, gdy zewnętrzny serwis pada?",
+      "lepiej": "Jestem architektem systemu zamówień, który woła zewnętrzną usługę płatności i przy jej awarii zawiesza się cała aplikacja. Zaproponuj użycie circuit breakera: opisz stany, progi otwarcia i zachowanie podczas przerwy, na przykład komunikat dla klienta. Zależy mi, żeby awaria partnera nie kładła naszego serwisu, więc dodaj sposób testowania.",
+      "dlaczego": "Cel i przykład zachowania są podane, więc opis nie jest ogólnikowy."
     },
     {
-      "slabo": "(do software house) Co gdy dostawca padnie?",
-      "lepiej": "Co zobaczy klient, gdy nasz dostawca płatności lub poczty przestanie odpowiadać? Czy macie bezpiecznik albo inny mechanizm?"
+      "slabo": "Ustaw bezpiecznik w kodzie.",
+      "lepiej": "Mój zespół pisze w C# usługę, która pobiera kursy walut z zewnętrznego API i czasem dostaje błędy. Wstaw w kod circuit breaker: po pięciu błędach z rzędu przerwa na trzydzieści sekund, potem jedna próba. Pokaż kod i test sprawdzający, że po przerwie wywołanie rusza ponownie.",
+      "dlaczego": "Podajesz liczby i test, więc dostajesz kod, który da się zweryfikować."
     },
     {
-      "slabo": "Strona się zawiesza.",
-      "lepiej": "Strona zawiesza się, gdy zewnętrzne API nie odpowiada. Zaproponuj limit czasu oczekiwania i bezpiecznik."
+      "slabo": "Czemu bezpiecznik się nie zamyka?",
+      "lepiej": "Nasz circuit breaker otworzył się po awarii i od godziny nie wraca do normy, choć usługa już działa. Wklejam niżej konfigurację i logi. Znajdź przyczynę i wskaż, który parametr trzeba zmienić. Zależy mi, żeby odpowiedź mówiła, jak potwierdzić poprawkę w logach.",
+      "dlaczego": "Prosisz o przyczynę i sposób potwierdzenia, więc wiesz, że naprawa zadziałała."
     }
   ],
   "glebiej": [],
