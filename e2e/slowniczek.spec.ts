@@ -63,6 +63,13 @@ test("'Zgłoś błąd' opens the form as an error report for that entry", async 
   await expect(page.getByLabel("Którego hasła dotyczy")).toHaveValue("API");
 });
 
+test("the form also takes a proposed category", async ({ page }) => {
+  await page.goto("/slowniczek");
+  await page.getByLabel("Nowa kategoria").check();
+  await expect(page.getByLabel("Nazwa kategorii")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Zgłoś kategorię" })).toBeVisible();
+});
+
 test("an e-mail without the consent is refused with a clear message", async ({ page }) => {
   await page.goto("/slowniczek");
   await page.getByLabel("Słowo", { exact: true }).fill("tokenizacja");

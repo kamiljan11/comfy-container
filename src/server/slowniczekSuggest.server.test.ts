@@ -45,6 +45,12 @@ describe("normalizeSuggestion", () => {
       s: { kind: "slowo", word: "tokenizacja", context: "", email: "" },
     });
   });
+  it("accepts a proposed category as its own kind", () => {
+    expect(normalizeSuggestion({ kind: "kategoria", word: "Prawo i AI" })).toEqual({
+      ok: true,
+      s: { kind: "kategoria", word: "Prawo i AI", context: "", email: "" },
+    });
+  });
   it("accepts real terms with marks: Next.js, C#, CI/CD", () => {
     for (const w of ["Next.js", "C#", "CI/CD", "few-shot"]) {
       expect(normalizeSuggestion({ word: w }).ok).toBe(true);
@@ -96,6 +102,13 @@ describe("mails", () => {
     );
     expect(n.html).not.toContain("<script>");
     expect(n.subject).toBe("[slowniczek] błąd w haśle: API");
+  });
+  it("a proposed category reaches Kamil with its own label", () => {
+    const n = buildNotice(
+      { kind: "kategoria", word: "Prawo i AI", context: "RODO, AI Act", email: "" },
+      "2026-12-21T10:00:00Z",
+    );
+    expect(n.subject).toBe("[slowniczek] nowa kategoria: Prawo i AI");
   });
 });
 

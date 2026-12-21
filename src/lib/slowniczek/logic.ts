@@ -96,3 +96,78 @@ export function pickRandom(
   if (pool.length === 0) return undefined;
   return pool[Math.min(pool.length - 1, Math.floor(rnd * pool.length))];
 }
+
+/** A piece of entry text: plain, or a mention of another entry that becomes a link. */
+export type Piece = string | { slug: string; text: string };
+
+const LETTER = "\\p{L}\\p{N}";
+const escapeRx = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Pattern for one term: Polish words of 5+ letters also match their case endings
+ * ("kolejka" -> "kolejki", "kolejkę"); short words, abbreviations and names match as written.
+ */
+function termPattern(term: string): string {
+  return term
+    .trim()
+    .split(/\s+/)
+    .map((w) => (/^\p{Ll}{5,}$/u.test(w) ? `${escapeRx(w.slice(0, -1))}\\p{L}{0,3}` : escapeRx(w)))
+    .join("\\s+");
+}
+
+/**
+ * Entries whose headword is also an everyday word with another meaning: never auto-linked.
+ * "funkcja" is a piece of code, but "funkcje aplikacji" in entry text means features.
+ */
+const NO_AUTO_LINK = new Set(["funkcja"]);
+
+const linkIndex = new WeakMap<readonly Entry[], { slug: string; rx: RegExp }[]>();
+
+function indexFor(entries: readonly Entry[]) {
+  let idx = linkIndex.get(entries);
+  if (!idx) {
+    const terms = entries
+      .filter((e) => !NO_AUTO_LINK.has(e.slug))
+      .flatMap((e) =>
+        [e.haslo, e.en]
+          .filter((t): t is string => !!t && t.trim().length >= 3)
+          .map((t) => ({ slug: e.slug, t })),
+      );
+    terms.sort((a, b) => b.t.length - a.t.length); // "model AI" before "AI"
+    idx = terms.map(({ slug, t }) => ({
+      slug,
+      rx: new RegExp(`(?<![${LETTER}])${termPattern(t)}(?![${LETTER}])`, "iu"),
+    }));
+    linkIndex.set(entries, idx);
+  }
+  return idx;
+}
+
+/**
+ * Splits `text` so that the first mention of every other entry becomes a link. The entry itself
+ * (`selfSlug`) and overlapping mentions are skipped; longer terms win. Pure.
+ */
+export function linkMentions(text: string, entries: readonly Entry[], selfSlug: string): Piece[] {
+  const hits: { start: number; end: number; slug: string }[] = [];
+  const seen = new Set<string>([selfSlug]);
+  for (const { slug, rx } of indexFor(entries)) {
+    if (seen.has(slug)) continue;
+    const m = rx.exec(text);
+    if (!m) continue;
+    const start = m.index;
+    const end = start + m[0].length;
+    if (hits.some((h) => start < h.end && end > h.start)) continue;
+    hits.push({ start, end, slug });
+    seen.add(slug);
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const out: Piece[] = [];
+  let at = 0;
+  for (const h of hits) {
+    if (h.start > at) out.push(text.slice(at, h.start));
+    out.push({ slug: h.slug, text: text.slice(h.start, h.end) });
+    at = h.end;
+  }
+  if (at < text.length) out.push(text.slice(at));
+  return out;
+}

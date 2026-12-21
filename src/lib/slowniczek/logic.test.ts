@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import type { Entry } from "./entry";
-import { dayKey, fold, groupAZ, pickRandom, searchEntries, sortPl, wordOfDay } from "./logic";
+import {
+  dayKey,
+  fold,
+  groupAZ,
+  linkMentions,
+  pickRandom,
+  searchEntries,
+  sortPl,
+  wordOfDay,
+} from "./logic";
 
 const e = (slug: string, haslo: string, extra: Partial<Entry> = {}): Entry => ({
   slug,
@@ -125,5 +134,33 @@ describe("pickRandom", () => {
   });
   it("returns the only word when it is the only one", () => {
     expect(pickRandom([L[0]], "lama", 0.5)?.slug).toBe("lama");
+  });
+});
+
+describe("linkMentions", () => {
+  const all = [
+    e("kolejka", "kolejka", { en: "queue" }),
+    e("model-ai", "model AI"),
+    e("api", "API"),
+    e("rag", "RAG"),
+  ];
+  it("links the first mention of another entry, also in a Polish case ending", () => {
+    expect(linkMentions("Zadania czekają do kolejki. Kolejka rośnie.", all, "rag")).toEqual([
+      "Zadania czekają do ",
+      { slug: "kolejka", text: "kolejki" },
+      ". Kolejka rośnie.",
+    ]);
+  });
+  it("never links the entry to itself and prefers the longer term", () => {
+    expect(linkMentions("Model AI przez API.", all, "api")).toEqual([
+      { slug: "model-ai", text: "Model AI" },
+      " przez API.",
+    ]);
+  });
+  it("does not match inside a longer word", () => {
+    expect(linkMentions("Fragmentaryczne RAGi", all, "x")).toEqual(["Fragmentaryczne RAGi"]);
+  });
+  it("returns plain text when nothing is mentioned", () => {
+    expect(linkMentions("Nic tu nie ma.", all, "x")).toEqual(["Nic tu nie ma."]);
   });
 });

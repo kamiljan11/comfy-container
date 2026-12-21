@@ -2,7 +2,25 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CATEGORIES, type Entry } from "../../lib/slowniczek/entry";
 import { LEVEL_NAMES, ui } from "../../content/slowniczek/pl";
-import { getEntry } from "../../content/slowniczek";
+import { ENTRIES, getEntry } from "../../content/slowniczek";
+import { linkMentions } from "../../lib/slowniczek/logic";
+
+/** Entry text with the other entries it mentions turned into links. */
+function Linked({ text, self }: { text: string; self: string }) {
+  return (
+    <>
+      {linkMentions(text, ENTRIES, self).map((p, i) =>
+        typeof p === "string" ? (
+          p
+        ) : (
+          <Link key={i} to="/slowniczek/$slug" params={{ slug: p.slug }} className="slw-mention">
+            {p.text}
+          </Link>
+        ),
+      )}
+    </>
+  );
+}
 
 /** "/fju szot/ rzecz. · ang. few-shot prompting": the dictionary line under a headword. */
 export function EntryMeta({ e }: { e: Entry }) {
@@ -50,7 +68,9 @@ export function EntryView({ e, headingLevel = 1 }: { e: Entry; headingLevel?: 1 
       <H className="slw-head">{e.haslo}</H>
       <EntryMeta e={e} />
       <p className="slw-short">{e.krotko}</p>
-      <p className="slw-long">{e.dluzej}</p>
+      <p className="slw-long">
+        <Linked text={e.dluzej} self={e.slug} />
+      </p>
       <div className="slw-why">
         <h3>{ui.whyLabel}</h3>
         <p>{e.poCo}</p>
@@ -77,7 +97,7 @@ export function EntryView({ e, headingLevel = 1 }: { e: Entry; headingLevel?: 1 
           <ul>
             {e.glebiej.map((g) => (
               <li key={g.poziom}>
-                <b>{LEVEL_NAMES[g.poziom]}:</b> {g.tekst}
+                <b>{LEVEL_NAMES[g.poziom]}:</b> <Linked text={g.tekst} self={e.slug} />
               </li>
             ))}
           </ul>

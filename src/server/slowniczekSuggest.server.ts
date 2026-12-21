@@ -15,7 +15,9 @@ import { CONSENT_VERSION } from "../content/slowniczek/pl";
  *      consent date and version (opt-in list for important news and products).
  */
 
-export type SuggestKind = "slowo" | "blad";
+export type SuggestKind = "slowo" | "blad" | "kategoria";
+const KINDS: readonly SuggestKind[] = ["slowo", "blad", "kategoria"];
+const isKind = (v: unknown): v is SuggestKind => KINDS.includes(v as SuggestKind);
 export type SuggestInput = {
   kind?: string;
   word?: string;
@@ -66,8 +68,7 @@ export function normalizeSuggestion(
 ):
   | { ok: true; s: Suggestion }
   | { ok: false; error: "bad-kind" | "bad-word" | "bad-email" | "no-consent" } {
-  const kind =
-    input.kind === "blad" ? "blad" : input.kind === "slowo" || !input.kind ? "slowo" : null;
+  const kind: SuggestKind | null = !input.kind ? "slowo" : isKind(input.kind) ? input.kind : null;
   if (!kind) return { ok: false, error: "bad-kind" };
   const word = (input.word || "").replace(/\s+/g, " ").trim();
   if (!word || word.length > MAX_WORD || !WORD_RX.test(word))
@@ -79,7 +80,11 @@ export function normalizeSuggestion(
   return { ok: true, s: { kind, word, context, email } };
 }
 
-const KIND_LABEL: Record<SuggestKind, string> = { slowo: "nowe słowo", blad: "błąd w haśle" };
+const KIND_LABEL: Record<SuggestKind, string> = {
+  slowo: "nowe słowo",
+  blad: "błąd w haśle",
+  kategoria: "nowa kategoria",
+};
 
 const AWAIT_APPROVAL =
   "Gdy ta osoba potwierdzi adres, dostaniesz osobny mail z przyciskiem „Dodaj do listy”. Bez Twojego kliknięcia nikogo nie zapisuję.";
@@ -169,7 +174,7 @@ function isPayload(v: unknown): v is Payload {
   const o = v as Record<string, unknown>;
   return (
     typeof o.e === "string" &&
-    (o.k === "slowo" || o.k === "blad") &&
+    isKind(o.k) &&
     typeof o.w === "string" &&
     typeof o.v === "string" &&
     typeof o.t === "number"
