@@ -1,0 +1,51 @@
+{
+  "slug": "odmowa-odpowiedzi",
+  "haslo": "odmowa odpowiedzi i filtry treści",
+  "en": "refusal, content moderation",
+  "inaczej": [
+    "AI odmawia",
+    "blokada treści",
+    "moderacja treści",
+    "nie mogę w tym pomóc"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sytuacja, gdy AI pisze, że nie może w czymś pomóc, albo narzędzie blokuje tekst lub obraz.",
+  "dluzej": "Odmowa ma kilka źródeł. Sam model jest uczony, by nie pomagać w szkodliwych sprawach, jak instrukcje wyrządzania krzywdy. Dochodzą do tego osobne filtry sprawdzające to, co wpisujesz lub co powstaje, zwłaszcza przy obrazach, oraz zasady dostawcy. Zdarza się też odmowa nadmierna: niewinna prośba zostaje odrzucona, bo przypomina groźną. Pomaga podanie prawdziwego kontekstu i celu. To co innego niż jailbreak, czyli próba oszukania zabezpieczeń.",
+  "poCo": "Rozumiesz, że odmowa nie zawsze oznacza coś zakazanego, i wiesz, co zrobić, gdy AI odmawia czegoś zwyczajnego.",
+  "przyAi": "Gdy AI odmawia, doprecyzuj cel i kontekst (kim jesteś, po co Ci to) zamiast powtarzać to samo. Jeśli prośba naprawdę dotyczy czegoś niebezpiecznego, odmowa jest zamierzona.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dlaczego nie chcesz odpowiedzieć?",
+      "lepiej": "Jestem opiekunką osoby starszej i chcę zrozumieć, czy dwa leki, które przyjmuje babcia, mogą się wzajemnie osłabiać lub szkodzić. Wklejam nazwy z ulotek. Wyjaśnij ogólnie, czego dotyczą takie interakcje, i przygotuj listę pytań do lekarza lub farmaceuty. Wiem, że nie zastąpisz lekarza. Chcę przyjść na wizytę przygotowana.",
+      "dlaczego": "Podajesz cel i granice, więc AI pomaga w tym, co bezpieczne, zamiast odmawiać."
+    },
+    {
+      "slabo": "Narysuj walkę.",
+      "lepiej": "Piszę powieść fantasy dla młodzieży i potrzebuję ilustracji sceny, w której dwaj rycerze toczą pojedynek na miecze na moście. Styl: ilustracja książkowa, ujęcie z dystansu, bez krwi i okrucieństwa. Narzędzie zablokowało moją poprzednią próbę, więc od razu podaję cel i ograniczenia.",
+      "dlaczego": "Podajesz cel i łagodzisz szczegóły, więc filtr rzadziej odrzuca niewinną prośbę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Odmowy wynikają m.in. z dostrajania modelu na przykładach i ludzkich ocenach (np. RLHF), z zasad dostawcy oraz z filtrów działających osobno od modelu."
+    }
+  ],
+  "powiazane": [
+    "jailbreak",
+    "guardrails",
+    "bezpieczenstwo-ai",
+    "prompt-systemowy",
+    "komunikat-o-bledzie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Content moderation",
+      "url": "https://en.wikipedia.org/wiki/Content_moderation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

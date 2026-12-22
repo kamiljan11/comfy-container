@@ -1,0 +1,45 @@
+{
+  "slug": "siec-lokalna",
+  "haslo": "sieć lokalna",
+  "en": "LAN",
+  "inaczej": [
+    "LAN",
+    "sieć biurowa",
+    "sieć domowa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sieć łącząca urządzenia w jednym miejscu, na przykład w biurze lub domu: komputery, drukarki, dysk sieciowy.",
+  "dluzej": "Urządzenia łączą się kablem lub przez wi-fi z routerem albo przełącznikiem i dostają adresy w tej samej sieci. Widzą się nawzajem bez wychodzenia do internetu, więc drukarka działa szybko, a pliki z dysku sieciowego (NAS) otwierają się wewnątrz biura. Do internetu wychodzi się przez router. Sieć lokalna jest zwykle ukryta przed światem, ale to ustawienia routera i urządzeń decydują, co jest dostępne z zewnątrz.",
+  "poCo": "Wiesz, co znaczy „serwer stoi u nas w biurze” i dlaczego usługa dostępna w biurze bywa nieosiągalna z domu.",
+  "przyAi": "Gdy AI radzi uruchomić coś na własnym komputerze lub serwerze, poda adres typu 192.168… albo localhost. Znając pojęcie, odróżnisz „działa tylko u mnie w sieci” od „działa w internecie”.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak podłączyć drukarkę?",
+      "lepiej": "W biurze mamy 8 komputerów, router i drukarkę sieciową. Jeden komputer jej nie widzi. Poprowadź mnie krok po kroku przez sprawdzenie, czy ten komputer jest w tej samej sieci lokalnej co drukarka i jak to potwierdzić. Pisz prostym językiem i zaznacz, co pominąć, gdy nie jestem pewien, co robię.",
+      "dlaczego": "Opisujesz sytuację i prosisz o kroki rozstrzygające, więc wiesz, gdzie szukać."
+    },
+    {
+      "slabo": "Dostęp do plików z domu.",
+      "lepiej": "W biurze mamy dysk sieciowy z dokumentami i chcę z niego korzystać z domu. Wypisz bezpieczne sposoby (na przykład VPN) i niebezpieczne (otwieranie dysku do internetu). Dla każdego napisz, co trzeba ustawić i co może pójść nie tak, żebym mógł zlecić to informatykowi.",
+      "dlaczego": "Prosisz o rozróżnienie bezpiecznych i ryzykownych opcji, więc nie otworzysz biura dla obcych."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "router",
+    "wi-fi",
+    "adres-ip",
+    "localhost",
+    "vpn"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Local area network",
+      "url": "https://en.wikipedia.org/wiki/Local_area_network"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

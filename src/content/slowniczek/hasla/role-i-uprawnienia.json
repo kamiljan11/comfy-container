@@ -1,0 +1,50 @@
+{
+  "slug": "role-i-uprawnienia",
+  "haslo": "role i uprawnienia użytkowników (RBAC)",
+  "en": "roles and permissions, RBAC",
+  "inaczej": [
+    "RBAC",
+    "kontrola dostępu oparta na rolach",
+    "uprawnienia"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Podział użytkowników na role, z których każda ma ustalone, co wolno jej zobaczyć i zmienić.",
+  "dluzej": "Zamiast ustawiać prawa każdej osobie osobno, tworzy się role, na przykład „klient”, „pracownik”, „administrator”, i przypisuje im uprawnienia. Nowa osoba dostaje rolę i system od razu wie, co jej wolno. Ten model nazywa się RBAC (role-based access control). Nie zastępuje on sprawdzania, czy dana osoba ma dostęp do konkretnego wpisu w bazie danych, na przykład cudzego zamówienia.",
+  "poCo": "Przy zamawianiu aplikacji potrafisz opisać, kto co ma widzieć, i wiesz, że warto to spisać przed budową.",
+  "przyAi": "Gdy prosisz AI o panel albo aplikację z logowaniem, opisz role i ich uprawnienia w tabeli. Bez tego AI zgaduje, a błędny podział daje zwykłym użytkownikom dostęp do ekranów administratora.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj panel admina.",
+      "lepiej": "Buduję aplikację do zarządzania wizytami w gabinecie. Mam trzy role: pacjent widzi tylko swoje wizyty, recepcjonistka widzi i zmienia wszystkie wizyty, ale nie widzi notatek lekarza, lekarz widzi notatki swoich pacjentów. Zaprojektuj role i uprawnienia w tabeli, a potem wskaż, gdzie w aplikacji trzeba je sprawdzać. Zapytaj mnie, jeśli czegoś brakuje.",
+      "dlaczego": "Podajesz role i granice, więc AI nie musi zgadywać, kto co widzi."
+    },
+    {
+      "slabo": "Kto może to edytować?",
+      "lepiej": "Przygotowuję zlecenie dla software house'u na system zamówień. Napisz mi listę ról użytkowników, jakie typowo występują w takim systemie, z jednym zdaniem, co każda może robić. Chcę ją poprawić i dołączyć do zlecenia, żeby wykonawca nie zgadywał.",
+      "dlaczego": "Dostajesz szkic do poprawy, z którego powstaje konkretny załącznik do zlecenia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych systemach role łączy się z regułami zależnymi od atrybutów (ABAC) i z izolacją najemców; sprawdzanie ról po stronie serwera jest obowiązkowe."
+    }
+  ],
+  "powiazane": [
+    "uwierzytelnianie-i-autoryzacja",
+    "najmniejsze-uprawnienia",
+    "panel-administracyjny",
+    "rls",
+    "audit-log"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Role-based access control",
+      "url": "https://en.wikipedia.org/wiki/Role-based_access_control"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

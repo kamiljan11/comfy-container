@@ -1,0 +1,43 @@
+{
+  "slug": "big-tech",
+  "haslo": "Big Tech",
+  "en": "Big Tech",
+  "inaczej": [
+    "GAFAM",
+    "giganci technologiczni"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Potoczna nazwa największych firm technologicznych świata, takich jak Google, Microsoft, Meta, Amazon i Apple.",
+  "dluzej": "Big Tech to nieformalne określenie największych firm internetowych i technologicznych, najczęściej Alphabet (Google), Amazon, Apple, Meta i Microsoft. Nie jest to nazwa prawna ani ścisła lista, więc czasem dolicza się inne firmy. W AI mają przewagę, bo dysponują pieniędzmi, ogromnymi komputerami i miliardami użytkowników. Same budują AI, inwestują w mniejsze laboratoria, a często wbudowują AI w swoje produkty.",
+  "poCo": "Rozumiesz, kto stoi za narzędziami, których używasz, i czemu w newsach o AI wciąż wracają te same nazwy.",
+  "przyAi": "Wybierając narzędzie AI, sprawdź, kto jest jego właścicielem i dostawcą oraz co ta firma robi z Twoimi danymi. Od tego zależą cena, zasady prywatności i ryzyko, że usługa się zmieni lub zniknie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Kto robi AI?",
+      "lepiej": "Jestem właścicielką biura rachunkowego i chcę zrozumieć, kto stoi za narzędziami AI, które mi polecano. Zrób tabelę: nazwa narzędzia, firma, która je tworzy, oraz czy jest to jedna z firm zwanych Big Tech, czy mniejsza firma. Dodaj jedno zdanie o tym, co to może znaczyć dla prywatności moich danych. Zaznacz, czego nie jesteś pewien, bo sprawdzę to na stronach producentów.",
+      "dlaczego": "Prosisz o tabelę i o zaznaczenie niepewności, więc łatwo sprawdzić każdy wiersz."
+    },
+    {
+      "slabo": "Czy Microsoft i Google to konkurenci w AI?",
+      "lepiej": "Piszę newsletter dla właścicieli małych firm i chcę w 150 słowach wyjaśnić, jak rywalizują w AI Google, Microsoft, Amazon, Meta i Apple. Interesuje mnie, kto ma własne modele, a kto głównie wbudowuje cudze. Pisz prostym językiem i zaznacz, które informacje mogły się zmienić po dacie odcięcia Twojej wiedzy.",
+      "dlaczego": "Prosisz o zaznaczenie, co mogło się zmienić, bo ten rynek zmienia się szybko."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "banka-ai",
+    "model-graniczny",
+    "centrum-danych",
+    "prywatnosc-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Big Tech",
+      "url": "https://en.wikipedia.org/wiki/Big_Tech"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

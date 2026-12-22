@@ -1,0 +1,48 @@
+{
+  "slug": "uprawnienia-pliku-i-sudo",
+  "haslo": "uprawnienia pliku i sudo",
+  "en": "file permissions, sudo",
+  "inaczej": [
+    "permission denied",
+    "chmod",
+    "uprawnienia administratora"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zasady mówiące, kto może czytać, zmieniać i uruchamiać plik, oraz polecenie sudo, które daje chwilową władzę administratora.",
+  "dluzej": "W systemach takich jak Linux każdy plik ma właściciela i trzy rodzaje praw: czytanie, zapis i uruchamianie, osobno dla właściciela, grupy i reszty. Gdy brakuje Ci prawa, widzisz „permission denied”. Polecenie sudo uruchamia jedną komendę z uprawnieniami administratora, zwykle po podaniu Twojego hasła. Takie uprawnienia pozwalają zmienić lub skasować prawie wszystko w systemie, więc wynik błędnego polecenia bywa trudny do cofnięcia.",
+  "poCo": "Wiesz, że „permission denied” to zabezpieczenie, a nie awaria, i że przed każdym sudo trzeba wiedzieć, co dokładnie robi polecenie.",
+  "przyAi": "AI często kończy poradę słowem „użyj sudo”. Poproś, żeby opisała, co polecenie zmieni i czy da się to cofnąć, i nie kopiuj poleceń z sudo, których nie rozumiesz, zwłaszcza z kasowaniem albo zmianą praw dla wszystkich.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Pisze permission denied, co robić?",
+      "lepiej": "Na serwerze z Ubuntu dostaję „permission denied”, gdy próbuję zapisać plik w folderze mojej strony. Nie jestem administratorem z zawodu. Najpierw wyjaśnij, co ten komunikat oznacza i jak sprawdzić, kto jest właścicielem folderu. Potem podaj najbezpieczniejszy sposób naprawy i powiedz, czego nie robić.",
+      "dlaczego": "Prosisz o diagnozę przed poleceniem i o najbezpieczniejszą drogę, więc unikasz ustawiania zbyt szerokich praw."
+    },
+    {
+      "slabo": "Daj komendę z sudo.",
+      "lepiej": "AI poleciło mi wykonać komendę z sudo. Wklejam ją niżej. Wytłumacz prostym językiem, co każda jej część robi, co może pójść nie tak i czy po jej wykonaniu da się wrócić do stanu sprzed. Jeśli jest bezpieczniejsza wersja, podaj ją.",
+      "dlaczego": "Prosisz o rozbiór komendy i odwracalność, więc decydujesz świadomie przed uruchomieniem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "linux",
+    "terminal",
+    "najmniejsze-uprawnienia",
+    "bash"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "sudo, strona projektu",
+      "url": "https://www.sudo.ws/"
+    },
+    {
+      "nazwa": "File-system permissions, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/File-system_permissions"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

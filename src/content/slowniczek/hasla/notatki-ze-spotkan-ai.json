@@ -1,0 +1,53 @@
+{
+  "slug": "notatki-ze-spotkan-ai",
+  "haslo": "notatki ze spotkań z AI",
+  "en": "AI notetaker, AI scribe",
+  "inaczej": [
+    "AI notetaker",
+    "bot na spotkanie",
+    "transkrypcja spotkań"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program nagrywa lub słucha spotkania online, zamienia mowę na tekst i przygotowuje streszczenie oraz listę zadań.",
+  "dluzej": "Narzędzia takie jak Fireflies czy Otter, a także funkcje w Teams, Meet czy Zoom, dołączają do spotkania lub nagrywają dźwięk, zamieniają mowę na tekst, a potem AI streszcza rozmowę i wyłapuje ustalenia oraz zadania. Wynik bywa błędny: nazwiska, liczby, żargon i nakładające się głosy łatwo przekręcić, a streszczenie potrafi pominąć niuanse albo przypisać komuś zadanie, którego nie przyjął. Nagrywanie to też sprawa zgody uczestników i ochrony danych.",
+  "poCo": "Oszczędzasz czas na pisaniu protokołów i wiesz, co sprawdzić, zanim notatki trafią do uczestników lub klienta.",
+  "przyAi": "Traktuj notatki AI jak szkic. Przed rozesłaniem sprawdź nazwiska, kwoty i terminy z nagraniem i uprzedź uczestników, że spotkanie jest nagrywane lub streszczane.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób notatki ze spotkania.",
+      "lepiej": "Wklejam niżej transkrypcję godzinnego spotkania z klientem w sprawie nowej strony. Jestem project managerem i piszę podsumowanie dla zespołu. Wypisz ustalenia, decyzje, zadania z osobą i terminem oraz pytania bez odpowiedzi. Jeśli czegoś nie da się ustalić z tekstu, zapisz „do potwierdzenia” zamiast zgadywać.",
+      "dlaczego": "Prosisz o „do potwierdzenia”, więc brak informacji nie zamienia się w zmyślone zadanie."
+    },
+    {
+      "slabo": "Czy mogę nagrywać spotkania?",
+      "lepiej": "Chcę używać narzędzia do notatek na spotkaniach z klientami z Polski. Przygotuj listę kontrolną: o czym uprzedzić uczestników, co zapisać w polityce prywatności, gdzie sprawdzić, gdzie są przechowywane nagrania i jak je usuwać. Potraktuj to jako listę pytań do konsultacji z prawnikiem lub inspektorem ochrony danych.",
+      "dlaczego": "Prosisz o listę pytań do konsultacji, więc AI pomaga się przygotować i nie udziela porady prawnej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Jakość zależy od rozpoznawania mowy (ASR) i od rozdzielania mówców, które przy nakładających się głosach bywa zawodne."
+    }
+  ],
+  "powiazane": [
+    "transkrypcja",
+    "streszczenie",
+    "dane-osobowe",
+    "rodo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Speech recognition",
+      "url": "https://en.wikipedia.org/wiki/Speech_recognition"
+    },
+    {
+      "nazwa": "UODO: strona główna (ochrona danych osobowych)",
+      "url": "https://uodo.gov.pl/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

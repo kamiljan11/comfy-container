@@ -1,0 +1,44 @@
+{
+  "slug": "marketplace",
+  "haslo": "marketplace",
+  "czescMowy": "rzecz.",
+  "krotko": "Internetowy rynek, na którym wielu sprzedawców wystawia towary w jednym miejscu, na przykład Allegro albo Amazon.",
+  "dluzej": "Marketplace udostępnia miejsce, w którym wielu sprzedawców wystawia oferty, a kupujący je porównują. Platforma pilnuje płatności, zasad i opinii, a w zamian zwykle pobiera prowizję od sprzedaży albo opłatę za konto. Własny sklep musi sam ściągnąć klientów, a na marketplace kupujący już są, ale wygląd ofert, zasady i część cen narzuca platforma. Sprzedawca może połączyć swój sklep z platformą, żeby oferty i stany magazynowe były w obu miejscach takie same.",
+  "poCo": "Wiesz, że sprzedaż na marketplace to inny model niż własny sklep, i potrafisz porównać koszty, zasięg i zależność od platformy.",
+  "przyAi": "Prosząc AI o plan sprzedaży online, podaj, czy chcesz własny sklep, marketplace czy oba. Plan, koszty i wymagane połączenia programów wyglądają wtedy zupełnie inaczej.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Gdzie sprzedawać moje świece?",
+      "lepiej": "Robię ręcznie świece i sprzedaję je na targach. Chcę zacząć sprzedawać w internecie i waham się między własnym sklepem a ofertami na Allegro. Porównaj oba rozwiązania pod kątem kosztów na start, prowizji, tego, skąd przyjdą klienci, i ile czasu zajmie mi obsługa. Pisz prostym językiem, najlepiej tabelką i krótkim wnioskiem dla osoby, która wystawia około 30 produktów.",
+      "dlaczego": "Podajesz swoją sytuację, skalę i kryteria porównania, więc dostajesz wniosek dopasowany do Ciebie."
+    },
+    {
+      "slabo": "Połącz sklep z Allegro.",
+      "lepiej": "Prowadzę sklep internetowy i chcę wystawiać te same produkty na Allegro. Opisz, jakie dane muszą się zgadzać między sklepem a platformą (ceny, stany magazynowe, zamówienia) i jakie są możliwe sposoby połączenia: wtyczka, gotowy pośrednik albo zamówione połączenie przez API. Dla każdego podaj plusy i minusy dla firmy bez własnego programisty.",
+      "dlaczego": "Pytasz o możliwości i kompromisy, więc możesz wybrać wariant, zanim ktoś zacznie pracę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Integracja ze sklepem zwykle korzysta z API platformy: program wysyła oferty i stany magazynowe, a odbiera zamówienia. Dostęp przyznaje się przez klucz lub OAuth, a limity i zasady zależą od danej platformy."
+    }
+  ],
+  "powiazane": [
+    "sklep-internetowy",
+    "woocommerce",
+    "shopify",
+    "integracja",
+    "api"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Online marketplace",
+      "url": "https://en.wikipedia.org/wiki/Online_marketplace"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

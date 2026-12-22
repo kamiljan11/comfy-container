@@ -1,0 +1,45 @@
+{
+  "slug": "planowanie-sprintu",
+  "haslo": "planowanie sprintu",
+  "en": "sprint planning",
+  "inaczej": [
+    "sprint planning",
+    "planning",
+    "planowanie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Spotkanie na początku sprintu, na którym zespół wybiera zadania na najbliższe tygodnie.",
+  "dluzej": "Zespół bierze zadania z backlogu, ocenia, ile zdoła zrobić, i ustala cel sprintu. Sprint trwa najwyżej miesiąc, w wielu zespołach dwa tygodnie. Efektem jest lista zadań na ten czas. Klient zwykle nie wybiera zadań sam, ale właściciel produktu mówi, co jest najważniejsze, więc kolejność wynika z jego priorytetów.",
+  "poCo": "Wiesz, kiedy możesz wpłynąć na kolejność prac, i że w trakcie sprintu zmiany zakresu są trudne.",
+  "przyAi": "AI pomoże uporządkować listę życzeń i przygotować priorytety przed planowaniem. Decyzję, co jest ważniejsze, podejmujesz Ty, bo model nie zna Twoich terminów i budżetu.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co robimy w sprincie?",
+      "lepiej": "Jestem właścicielką produktu w małym projekcie aplikacji dla szkoły tańca. W backlogu mamy 25 pozycji, a zespół ma dwa tygodnie. Pomóż mi wybrać priorytety na planowanie sprintu: pogrupuj pozycje według wartości dla uczniów i wysiłku. Dobry wynik to lista pięciu pozycji z krótkim uzasadnieniem.",
+      "dlaczego": "Podajesz rolę, skalę i czas, więc dostajesz propozycję priorytetów."
+    },
+    {
+      "slabo": "Przygotuj mnie.",
+      "lepiej": "Jutro uczestniczę w planowaniu sprintu jako przedstawiciel klienta i nie znam tego spotkania. Wyjaśnij krótko, jak przebiega, o co mogę pytać zespół i co powinienem przygotować. Zależy mi na liście pytań, bo chcę rozumieć, co zostanie zrobione do końca sprintu.",
+      "dlaczego": "Prosisz o listę pytań na swoją rolę, więc wiesz, jak się zachować na spotkaniu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "sprint",
+    "backlog",
+    "scrum",
+    "story-points",
+    "sprint-review"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Scrum Guide",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

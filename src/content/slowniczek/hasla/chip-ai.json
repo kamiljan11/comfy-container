@@ -1,0 +1,54 @@
+{
+  "slug": "chip-ai",
+  "haslo": "chip AI (akcelerator, Nvidia)",
+  "en": "AI accelerator, AI chip",
+  "inaczej": [
+    "akcelerator AI",
+    "układ AI",
+    "GPU od Nvidii"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Układ elektroniczny stworzony do wykonywania jednocześnie ogromnej liczby prostych obliczeń, na których opiera się AI.",
+  "dluzej": "Zwykły procesor ma kilka lub kilkadziesiąt rdzeni, dobrych w wielu różnych zadaniach. Model AI wymaga przede wszystkim mnożenia gigantycznych tabel liczb, co da się podzielić na tysiące równoległych działań. Robią to karty graficzne (GPU), w tym produkowane przez Nvidię, i inne akceleratory zbudowane pod AI. W wiadomościach o eksporcie chipów chodzi o to, że państwa ograniczają ich sprzedaż, a niedobór wynika też z ograniczonej produkcji samych chipów i szybkiej pamięci do nich.",
+  "poCo": "Rozumiesz, o co chodzi w wiadomościach o Nvidii, ograniczeniach eksportu i niedoborze podzespołów.",
+  "przyAi": "Cena i dostępność chipów wpływają na to, ile kosztuje korzystanie z AI i jak szybko działa. Przy własnym modelu na komputerze liczy się głównie karta graficzna.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu chipy są tak ważne?",
+      "lepiej": "Czytam wiadomości o tym, że chipy Nvidii są trudne do zdobycia i że państwa ograniczają ich eksport. Wyjaśnij prostym językiem, czym chip AI różni się od zwykłego procesora i dlaczego nie można po prostu użyć zwykłych komputerów. Pisz bez żargonu, dla osoby spoza IT, i dodaj jedną analogię wraz z jej ograniczeniem.",
+      "dlaczego": "Prosisz o analogię i jej granice, więc nie dostajesz uproszczenia wprowadzającego w błąd."
+    },
+    {
+      "slabo": "Czy kupić nowy laptop?",
+      "lepiej": "Zastanawiam się nad zakupem laptopa i widzę reklamy z napisem AI w nazwie. Planuję używać czatów w przeglądarce oraz czasem uruchamiać mniejszy model lokalnie do prywatnych notatek. Wyjaśnij, co taka etykieta może znaczyć, czy do czatów w przeglądarce potrzebny jest specjalny chip i które parametry sprawdzić w specyfikacji przy lokalnym modelu.",
+      "dlaczego": "Opisujesz plan użycia, więc odpowiedź dotyczy Twoich potrzeb, a nie marketingu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "GPU daje przewagę przy mnożeniu dużych tabel liczb (macierzy), a przy uruchamianiu modeli często ogranicza je ilość i szybkość pamięci karty, a nie sama liczba obliczeń."
+    }
+  ],
+  "powiazane": [
+    "gpu",
+    "procesor",
+    "moc-obliczeniowa",
+    "ai-na-urzadzeniu",
+    "centrum-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: AI accelerator",
+      "url": "https://en.wikipedia.org/wiki/AI_accelerator"
+    },
+    {
+      "nazwa": "Wikipedia: Graphics processing unit",
+      "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

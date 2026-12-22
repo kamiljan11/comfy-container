@@ -1,0 +1,52 @@
+{
+  "slug": "podglad-na-zywo",
+  "haslo": "podgląd na żywo",
+  "en": "hot reload, live preview",
+  "inaczej": [
+    "hot reload",
+    "live preview",
+    "HMR",
+    "hot module replacement",
+    "automatyczne odświeżanie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona w przeglądarce odświeża się sama zaraz po tym, jak zapiszesz zmianę.",
+  "dluzej": "Podczas pracy nad stroną na własnym komputerze działa mały serwer deweloperski, który obserwuje pliki. Gdy zapiszesz zmianę, odświeża stronę lub podmienia tylko zmieniony fragment, czasem z zachowaniem tego, co już wpisałeś. Podgląd pokazuje wersję roboczą. Opublikowanej strony w internecie nie zmienia, dopóki jej nie wdrożysz.",
+  "poCo": "Wiesz, czemu zmiany widać od razu i że to, co widzisz w podglądzie, jeszcze nie jest wersją dla klientów.",
+  "przyAi": "W generatorach aplikacji każdą zmianę od AI od razu oglądasz w podglądzie i sprawdzasz, zanim poprosisz o następną. Jeśli podgląd się nie odświeża, odśwież stronę ręcznie albo uruchom serwer ponownie i dopiero potem szukaj błędu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmieniłem, a nic nie widać.",
+      "lepiej": "Edytuję stronę mojego gabinetu w VS Code, a w przeglądarce otwartej na localhost nie widzę zmian po zapisaniu pliku. Jestem początkująca. Wymień po kolei możliwe przyczyny, od najprostszej: zapisany plik, odświeżenie bez pamięci podręcznej, działający serwer. Przy każdej napisz, jak to sprawdzić.",
+      "dlaczego": "Prosisz o przyczyny od najprostszej, więc sprawdzasz po kolei bez zgadywania."
+    },
+    {
+      "slabo": "Opublikuj zmiany.",
+      "lepiej": "W generatorze aplikacji zmieniłam telefon kontaktowy i widzę go w podglądzie. Wyjaśnij mi, czym różni się podgląd od opublikowanej strony i jak sprawdzić, że klienci już widzą nowy numer. Zaproponuj trzy kroki kontroli po publikacji.",
+      "dlaczego": "Prosisz o rozróżnienie i kontrolę, więc nie zakładasz, że zmiana jest już publiczna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Serwery deweloperskie, takie jak Vite, używają HMR: podmieniają zmieniony moduł w działającej stronie bez pełnego przeładowania."
+    }
+  ],
+  "powiazane": [
+    "localhost",
+    "deploy",
+    "produkcja",
+    "srodowisko-testowe",
+    "generator-aplikacji"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Vite: funkcje (Hot Module Replacement)",
+      "url": "https://vite.dev/guide/features"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

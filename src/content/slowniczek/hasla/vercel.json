@@ -1,0 +1,42 @@
+{
+  "slug": "vercel",
+  "haslo": "Vercel",
+  "czescMowy": "rzecz.",
+  "krotko": "Usługa, która wystawia Twoją stronę w internecie i po każdej zmianie w kodzie sama publikuje jej nową wersję.",
+  "dluzej": "Łączysz Vercel z repozytorium kodu, na przykład na GitHubie. Po każdej zmianie usługa sama buduje stronę z nowego kodu i ją publikuje. Zmiany z gałęzi roboczej dostają własny adres podglądu, więc możesz je obejrzeć, zanim trafią do wersji, którą widzą klienci. Firma Vercel rozwija też framework Next.js i jej usługa najlepiej z nim współpracuje, ale hostuje też inne rodzaje stron.",
+  "poCo": "Rozumiesz, skąd bierze się adres podglądu w wiadomości od programisty albo AI i co znaczy „wdrożyło się”. Wiesz też, że domenę i klucze ustawia się w panelu usługi.",
+  "przyAi": "Gdy AI buduje Ci stronę w Next.js, często proponuje publikację na Vercel. Poproś o kroki łączenia repozytorium i listę zmiennych do wpisania w panelu, bo bez nich budowanie może się nie udać albo strona zadziała bez części funkcji.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wrzuć moją stronę na Vercel.",
+      "lepiej": "Zbudowałem z AI prostą stronę firmową w Next.js i trzymam ją na GitHubie. Chcę ją opublikować na Vercel pod własną domeną. Opisz krok po kroku, co kliknąć w panelu i co wpisać w zmiennych środowiskowych. Napisz też, jak obejrzeć zmianę pod adresem podglądu, zanim trafi na moją domenę. Jestem początkujący.",
+      "dlaczego": "Podajesz, co masz i czego chcesz, więc dostajesz kroki dla swojej sytuacji."
+    },
+    {
+      "slabo": "Strona nie działa po wdrożeniu.",
+      "lepiej": "Moja strona w Next.js zbudowała się na Vercel bez błędów, ale po wejściu widzę pustą stronę albo błąd. Wklejam niżej log budowania i treść błędu z przeglądarki. Wskaż trzy najbardziej prawdopodobne przyczyny, od najczęstszej, i jak sprawdzić każdą w panelu Vercel.",
+      "dlaczego": "Log i błąd zawężają diagnozę, a prośba o kolejność daje plan sprawdzania."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "hosting",
+    "deploy",
+    "next-js",
+    "github"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Dokumentacja Vercel",
+      "url": "https://vercel.com/docs"
+    },
+    {
+      "nazwa": "Vercel, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vercel"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

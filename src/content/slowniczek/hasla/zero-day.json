@@ -1,0 +1,54 @@
+{
+  "slug": "zero-day",
+  "haslo": "exploit i zero-day",
+  "en": "exploit, zero-day",
+  "inaczej": [
+    "exploit",
+    "luka zero-day",
+    "0-day"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Exploit to sposób wykorzystania luki w programie; zero-day to luka, o której producent jeszcze nie wiedział lub nie ma poprawki.",
+  "dluzej": "Luka (podatność) to błąd w programie, który da się wykorzystać do niepożądanych działań. Exploit to konkretny kod albo sposób, który to robi. Nazwa „zero-day” bierze się stąd, że producent miał zero dni na poprawkę, bo atak ruszył, zanim łatka istniała. Po wydaniu łatki ryzyko dotyczy głównie tych, którzy jej nie zainstalowali.",
+  "poCo": "Rozumiesz, dlaczego aktualizacje są ważne i skąd się biorą pilne komunikaty o lukach.",
+  "przyAi": "AI może pomóc ocenić, czy komunikat o luce dotyczy Twoich narzędzi. Podaj jej dokładną nazwę i wersję programu. Wiedza modelu bywa przestarzała, więc numer wersji sprawdź u producenta.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to mnie dotyczy?",
+      "lepiej": "Przeczytałem wiadomość o poważnej luce w popularnym programie (nazwa i link niżej). Prowadzę biuro z kilkoma komputerami i serwerem plików. Wyjaśnij prostym językiem, co ta luka umożliwia, kogo dotyczy i jak sprawdzić, czy mam zagrożoną wersję. Zaznacz, które informacje muszę potwierdzić u producenta, bo możesz nie znać najnowszych.",
+      "dlaczego": "Podajesz sytuację i prosisz o rozdzielenie pewnych faktów od tych do sprawdzenia."
+    },
+    {
+      "slabo": "Jak się chronić przed atakami?",
+      "lepiej": "Odpowiadam za IT w małej firmie, bez dedykowanego specjalisty. Napisz krótką listę codziennych nawyków, które ograniczają skutki luk zero-day: aktualizacje, kopie zapasowe, ograniczenie uprawnień. Dla każdego punktu napisz w jednym zdaniu, dlaczego pomaga, żebym mógł przekonać zespół.",
+      "dlaczego": "Prosisz o powód przy każdym punkcie, więc lista nadaje się do przekonywania ludzi."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zero-day bywa sprzedawany lub wykorzystywany po cichu; ochrona opiera się na warstwach (ograniczenie uprawnień, segmentacja, monitoring), nie na samych łatkach."
+    }
+  ],
+  "powiazane": [
+    "podatnosc",
+    "aktualizacja-oprogramowania",
+    "malware",
+    "ransomware",
+    "pentest"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Zero-day vulnerability",
+      "url": "https://en.wikipedia.org/wiki/Zero-day_vulnerability"
+    },
+    {
+      "nazwa": "Wikipedia, Exploit (computer security)",
+      "url": "https://en.wikipedia.org/wiki/Exploit_(computer_security)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "dysk-w-chmurze",
+  "haslo": "dysk w chmurze",
+  "en": "cloud drive",
+  "inaczej": [
+    "Google Drive",
+    "OneDrive",
+    "Dropbox"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Miejsce na pliki na serwerach firmy, do którego wchodzisz po zalogowaniu z dowolnego urządzenia.",
+  "dluzej": "Pliki leżą na serwerach dostawcy, na przykład Google Drive, OneDrive lub Dropbox, a Ty przeglądasz je przez przeglądarkę albo aplikację. Możesz udostępnić folder konkretnej osobie lub każdemu, kto ma link, i wybrać, czy ktoś może tylko oglądać, czy też zmieniać. Dostęp zależy od konta, więc kto przejmie konto, widzi pliki. Dysk w chmurze nie zastępuje w pełni kopii zapasowej, bo plik skasowany na jednym urządzeniu zwykle znika też z pozostałych.",
+  "poCo": "Wiesz, jak udostępnić plik tak, żeby widziały go tylko właściwe osoby, i że chmura to nie to samo co kopia bezpieczeństwa.",
+  "przyAi": "Zanim wkleisz do czatu link do pliku z dysku, sprawdź, czy AI go otworzy: zwykle potrzebuje tekstu albo połączenia z kontem. Nie ustawiaj udostępniania „dla każdego z linkiem” przy plikach z danymi klientów.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak wysłać duży plik?",
+      "lepiej": "Muszę wysłać klientowi folder ze zdjęciami o wielkości kilku gigabajtów i poczta go nie przyjmuje. Opisz, jak udostępnić folder z dysku w chmurze tak, żeby klient mógł go tylko pobrać, a nie zmieniać. Podaj kroki dla Google Drive i opisz, jak później odebrać dostęp.",
+      "dlaczego": "Wskazujesz cel i ograniczenie, więc dostajesz właściwe ustawienia, a nie samo „wyślij link”."
+    },
+    {
+      "slabo": "Pliki zniknęły z dysku.",
+      "lepiej": "Usunąłem folder z dysku w chmurze, który był też zsynchronizowany na komputerze, i teraz brakuje go w obu miejscach. Opisz, gdzie szukać skasowanych plików w Google Drive i OneDrive, jak długo zwykle się je trzyma i jak ułożyć kopię zapasową, żeby to się nie powtórzyło.",
+      "dlaczego": "Opisujesz konkretną sytuację, więc odpowiedź prowadzi od odzyskania do prewencji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "chmura",
+    "synchronizacja",
+    "backup",
+    "google-workspace-i-microsoft-365"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Cloud storage, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cloud_storage"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

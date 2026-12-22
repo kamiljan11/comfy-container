@@ -1,0 +1,49 @@
+{
+  "slug": "piksel-sledzacy",
+  "haslo": "piksel śledzący",
+  "en": "tracking pixel, Meta Pixel",
+  "inaczej": [
+    "Meta Pixel",
+    "pixel Facebooka",
+    "tracking pixel"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Mały fragment kodu od platformy reklamowej, który zgłasza jej, kto odwiedził Twoją stronę i co na niej zrobił.",
+  "dluzej": "Platforma reklamowa, na przykład Meta, daje fragment kodu do wstawienia na stronę. Gdy ktoś ją otwiera lub kupuje, kod wysyła do platformy informację o tym zdarzeniu. Dzięki temu możesz mierzyć skuteczność reklam i pokazywać reklamy osobom, które już były na stronie, czyli prowadzić remarketing. W Unii takie śledzenie wymaga zwykle wcześniejszej zgody odwiedzającego na cookies i wpisu w polityce prywatności.",
+  "poCo": "Rozumiesz, po co wstawia się piksel, i wiesz, że uruchomienie go bez zgody odwiedzającego może naruszać przepisy.",
+  "przyAi": "Gdy AI buduje stronę z reklamami, może wstawić piksel od razu. Dopisz do polecenia, że ma się włączać dopiero po zgodzie na cookies, i poproś o wskazanie, co dokładnie wysyła do platformy.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dodaj piksel na stronę.",
+      "lepiej": "Chcę dodać piksel Meta do strony mojego sklepu. Jestem właścicielką firmy i nie znam się na kodzie. Opisz, co ten piksel robi, jakie dane wysyła, jak wstawić go tak, żeby uruchamiał się po zgodzie na cookies, i co dopisać w polityce prywatności. Zadaj mi pytania, jeśli czegoś trzeba.",
+      "dlaczego": "Prosisz o opis działania i zgodność, więc nie dostajesz tylko fragmentu kodu."
+    },
+    {
+      "slabo": "Reklamy bez wyników.",
+      "lepiej": "Prowadzę reklamy na Facebooku, ale Meta pokazuje mi, że nie mierzy zakupów w moim sklepie. Mam piksel na stronie. Wymień po kolei, co sprawdzić: czy piksel się ładuje, czy zdarzenie zakupu jest wysyłane i czy zgoda na cookies go nie blokuje. Podaj, jakie narzędzia diagnostyczne ma platforma.",
+      "dlaczego": "Podajesz objaw i dotychczasowy stan, więc lista sprawdzeń jest uporządkowana."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "google-tag-manager",
+    "zgoda-cookies",
+    "cookies",
+    "polityka-prywatnosci",
+    "rodo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Meta Pixel, strona Meta",
+      "url": "https://www.facebook.com/business/tools/meta-pixel"
+    },
+    {
+      "nazwa": "Web beacon, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Web_beacon"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

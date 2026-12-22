@@ -1,0 +1,44 @@
+{
+  "slug": "instrukcja-uzytkownika",
+  "haslo": "instrukcja użytkownika",
+  "en": "user manual",
+  "inaczej": [
+    "podręcznik użytkownika",
+    "instrukcja obsługi",
+    "user guide"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Opis dla zwykłej osoby, jak krok po kroku robić w programie to, do czego został zrobiony.",
+  "dluzej": "Instrukcja użytkownika odpowiada na pytania „jak to zrobić” z perspektywy osoby, która korzysta z programu na co dzień, nie tej, która go zbudowała. Dobra ma ekrany, kolejne kroki i opis tego, co zrobić, gdy coś pójdzie nie tak. Często jest częścią odbioru projektu, bo bez niej wiedza o obsłudze zostaje w głowach wykonawców.",
+  "poCo": "Wiesz, że instrukcję warto wpisać do umowy jako element odbioru i sprawdzić ją, wykonując opisane kroki sam.",
+  "przyAi": "AI szybko napisze instrukcję na podstawie opisu, ale może opisać przyciski, których nie ma. Wklej prawdziwe zrzuty ekranu lub listę funkcji i sprawdź każdy krok w programie.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz instrukcję do aplikacji.",
+      "lepiej": "Dostałem od software house'u panel do zarządzania zamówieniami w moim sklepie. Wklejam niżej opis funkcji, który dostałem. Napisz instrukcję dla mojej pracownicy, która nie zna IT: kroki dla trzech najczęstszych zadań (nowe zamówienie, zwrot, zmiana ceny), po kilka zdań na krok. Zaznacz miejsca, gdzie nie masz pewności, jak wygląda ekran.",
+      "dlaczego": "Własny opis funkcji i prośba o zaznaczenie niepewności ograniczają zmyślanie przycisków."
+    },
+    {
+      "slabo": "Czy ta instrukcja jest dobra?",
+      "lepiej": "Wklejam instrukcję od wykonawcy i będę ją sprawdzać przed odbiorem. Zrób z niej listę kontrolną: każdy krok jako pozycja do odhaczenia, z miejscem na uwagi. Wskaż też kroki, w których brakuje opisu, co zrobić, gdy wystąpi błąd.",
+      "dlaczego": "Zamiana na listę kontrolną ułatwia sprawdzenie w praktyce, a nie tylko czytanie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "protokol-odbioru",
+    "dokumentacja-techniczna",
+    "readme",
+    "uat"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: User guide",
+      "url": "https://en.wikipedia.org/wiki/User_guide"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

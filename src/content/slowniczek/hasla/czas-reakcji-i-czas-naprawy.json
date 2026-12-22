@@ -1,0 +1,45 @@
+{
+  "slug": "czas-reakcji-i-czas-naprawy",
+  "haslo": "czas reakcji i czas naprawy",
+  "en": "response time, resolution time",
+  "inaczej": [
+    "SLA response",
+    "SLA resolution",
+    "czas odpowiedzi na zgłoszenie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa różne terminy z umowy: w jakim czasie wykonawca odpowie na zgłoszenie i w jakim czasie usunie problem.",
+  "dluzej": "Czas reakcji to czas od zgłoszenia do pierwszej odpowiedzi osoby, która zajmuje się sprawą. Czas naprawy to czas do usunięcia problemu albo do obejścia, które pozwala pracować. Zwykle zależą od wagi problemu: awaria płatności ma krótsze terminy niż literówka. Zapis warto sprawdzić pod kątem godzin pracy i tego, czy czas liczy się od zgłoszenia, czy od potwierdzenia.",
+  "poCo": "Wiesz, że „odpowiadamy w 4 godziny” nie znaczy „naprawimy w 4 godziny”, i potrafisz to zapisać w umowie.",
+  "przyAi": "AI pomoże Ci porównać zapisy kilku ofert w tabeli i wychwycić niejasności. Wklej fragmenty umów i poproś o pytania do wykonawcy. Ocenę prawną zostaw prawnikowi.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Sprawdź SLA w umowie.",
+      "lepiej": "Wklejam fragment umowy utrzymaniowej od software house'u. Prowadzę sklep internetowy i liczy się dla mnie szybkie usuwanie awarii płatności. Wypisz osobno czas reakcji i czas naprawy dla każdej wagi problemu, wskaż niejasności (godziny pracy, od kiedy liczony czas) i ułóż pytania do wykonawcy. Ocenę prawną pomiń, opisz samo brzmienie zapisów.",
+      "dlaczego": "Rozdzielenie obu czasów i prośba o niejasności dają użyteczną listę, a zastrzeżenie o ocenie prawnej utrzymuje właściwy zakres."
+    },
+    {
+      "slabo": "Co zapisać o awariach?",
+      "lepiej": "Zamawiam utrzymanie aplikacji do rezerwacji, dla której przerwa w weekend oznacza utratę klientów. Zaproponuj trzy poziomy wagi zgłoszeń (np. krytyczna, ważna, drobna) z przykładami z mojej branży i sugestię, jakie czasy reakcji i naprawy zapytać wykonawcę. To punkt wyjścia do negocjacji.",
+      "dlaczego": "Przykład z własnej branży ułatwia klasyfikację, a punkt wyjścia do negocjacji ustawia rolę odpowiedzi."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "sla",
+    "uptime",
+    "awaria",
+    "wsparcie-powdrozeniowe",
+    "hotfix"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Service-level agreement",
+      "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

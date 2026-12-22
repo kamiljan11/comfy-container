@@ -1,0 +1,54 @@
+{
+  "slug": "wielojezycznosc",
+  "haslo": "wielojęzyczność",
+  "en": "multilingual, i18n",
+  "inaczej": [
+    "i18n",
+    "strona wielojęzyczna",
+    "lokalizacja"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona lub aplikacja pokazująca te same treści w kilku językach, z możliwością przełączania.",
+  "dluzej": "Teksty w każdym języku są trzymane osobno od programu, a program wybiera wersję według języka użytkownika albo adresu. Trzeba też zdecydować, jak wyglądają adresy (osobna domena, podkatalog, np. /en/), jak wyszukiwarka dowie się o wersjach językowych, i pamiętać o datach, walutach oraz długości tekstu, bo ten sam napis po niemiecku bywa dłuższy niż po polsku. Samo tłumaczenie to tylko część pracy.",
+  "poCo": "Wiesz, że „strona w dwóch językach” to kilka decyzji, a nie jedno zadanie, i możesz je omówić przed wyceną.",
+  "przyAi": "AI szybko tłumaczy teksty, ale nie widzi całej strony: menu, komunikaty o błędach i maile systemowe też trzeba objąć. Napisz, które części mają być w każdym języku i kto zatwierdza tłumaczenia.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj angielski do strony.",
+      "lepiej": "Mam stronę firmową po polsku i chcę dodać angielską wersję dla klientów z zagranicy. Wypisz, co poza tłumaczeniem tekstów muszę uwzględnić (menu, formularze, maile do klientów, adresy stron, ceny, wyszukiwarka). Dla każdego punktu daj krótkie pytanie, które zadam wykonawcy, żeby nic nie umknęło.",
+      "dlaczego": "Dostajesz listę pytań do wykonawcy, więc wycena obejmie całość."
+    },
+    {
+      "slabo": "Przetłumacz stronę.",
+      "lepiej": "Wklejam niżej teksty ze strony polskiej firmy, która szkoli pracowników. Przetłumacz je na angielski dla klientów z Wielkiej Brytanii. Zachowaj formalny, ale ciepły ton, nie tłumacz nazw własnych i zaznacz miejsca, w których sens zależy od kontekstu, żebym mógł je sprawdzić z kimś, kto zna język.",
+      "dlaczego": "Podajesz odbiorców, ton i prosisz o oznaczenie wątpliwych miejsc."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Biblioteki i18n mają wbudowane reguły liczby mnogiej, zamiast sklejania tekstów ręcznie. Polski ma trzy formy, nie zawsze według prostych przedziałów: 1 plik, 2 pliki, 5 plików, ale 12 plików i 22 pliki. Znacznik hreflang mówi wyszukiwarce, która wersja jest dla jakiego języka."
+    }
+  ],
+  "powiazane": [
+    "tlumaczenie-ai",
+    "seo",
+    "cms",
+    "domena-dns-tls",
+    "responsywnosc"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Search Central: wersje językowe i regionalne",
+      "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+    },
+    {
+      "nazwa": "Wikipedia: Internationalization and localization",
+      "url": "https://en.wikipedia.org/wiki/Internationalization_and_localization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

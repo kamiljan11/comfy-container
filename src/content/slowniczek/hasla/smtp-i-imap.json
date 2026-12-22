@@ -1,0 +1,43 @@
+{
+  "slug": "smtp-i-imap",
+  "haslo": "SMTP i IMAP",
+  "en": "SMTP, IMAP",
+  "czescMowy": "skrót",
+  "krotko": "Dwa sposoby, w jakie programy pocztowe rozmawiają z serwerem: SMTP wysyła listy, IMAP je pobiera i pokazuje.",
+  "dluzej": "SMTP służy do wysyłania wiadomości do serwera poczty i między serwerami. IMAP pozwala czytać pocztę, która zostaje na serwerze, więc ta sama skrzynka wygląda tak samo na telefonie i w komputerze. Starszy POP3 zwykle pobiera listy i zdejmuje je z serwera. Ustawienia poczty to nazwa serwera, numer portu, login, hasło i rodzaj szyfrowania. Zły serwer, port lub szyfrowanie dają zwykle błąd połączenia, a zły login lub hasło błąd logowania.",
+  "poCo": "Wiesz, o co chodzi w ustawieniach poczty i dlaczego formularz na stronie potrzebuje danych serwera wysyłkowego.",
+  "przyAi": "Gdy AI buduje formularz kontaktowy, często potrzebuje danych SMTP. Podaj je przez zmienne środowiskowe, nie wklejaj hasła w czacie, i zapytaj, czy do wysyłki lepsza jest usługa e-maili transakcyjnych.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ustaw wysyłkę maili.",
+      "lepiej": "Moja strona w Next.js ma formularz kontaktowy i chcę, żeby wiadomości przychodziły na moją firmową skrzynkę. Opisz, co to jest SMTP i jakie dane muszę mieć od dostawcy poczty. Pokaż, jak je bezpiecznie przekazać w kodzie, bez wpisywania hasła na stałe. Nie wpisuję żadnych prawdziwych haseł w tym czacie.",
+      "dlaczego": "Prosisz o wyjaśnienie, dane i bezpieczne przekazanie, więc dostajesz wzór bez ryzykownego hasła w kodzie."
+    },
+    {
+      "slabo": "Poczta nie loguje się w telefonie.",
+      "lepiej": "Skonfigurowałem firmową pocztę w telefonie i dostaję błąd logowania do serwera przychodzącego. Używam IMAP. Wymień, co w ustawieniach IMAP i SMTP najczęściej bywa błędne: nazwa serwera, port, szyfrowanie, login. Przy każdym powiedz, jak to sprawdzić u dostawcy poczty.",
+      "dlaczego": "Wiedząc, że używasz IMAP, AI zawęża sprawdzanie do właściwych ustawień."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "poczta-firmowa",
+    "e-mail-transakcyjny",
+    "zmienne-srodowiskowe",
+    "sekrety"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "SMTP, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol"
+    },
+    {
+      "nazwa": "IMAP, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Internet_Message_Access_Protocol"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

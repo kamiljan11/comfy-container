@@ -1,0 +1,49 @@
+{
+  "slug": "maly-model-jezykowy",
+  "haslo": "mały model językowy",
+  "en": "small language model (SLM)",
+  "inaczej": [
+    "SLM",
+    "mały model"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Model językowy znacznie mniejszy od największych: działa szybciej, kosztuje mniej i czasem mieści się na telefonie.",
+  "dluzej": "Model językowy ma ogromną liczbę liczb (parametrów) zapisanych podczas nauki: od milionów w najmniejszych po setki miliardów w największych. Mały model ma ich mniej, więc zajmuje mniej pamięci i szybciej odpowiada, kosztem szerokiej wiedzy i słabszego rozumowania w zawiłych sprawach. Ostrej granicy rozmiaru nie ma. Często powstaje przez destylację, czyli naukę małego modelu na odpowiedziach dużego. Dobrze radzi sobie z wąskimi zadaniami, jak sortowanie czy krótkie streszczenia. Wersja na telefonie może działać bez wysyłania tekstu do internetu, jeśli aplikacja jest tak zbudowana.",
+  "poCo": "Rozumiesz, czemu w menu są wersje „mini” czy „flash” i kiedy mały model wystarczy.",
+  "przyAi": "Do prostych, powtarzalnych zadań wybierz mały model: odpowiada szybciej i kosztuje mniej. Trudne rozumowanie i długie, zawiłe dokumenty zostaw większemu, a wynik sprawdź na kilku przykładach.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy mały model wystarczy?",
+      "lepiej": "Prowadzę biuro obsługi klienta i chcę automatycznie sortować maile na: reklamacje, pytania o cenę i inne. Wyjaśnij, czy do tego wystarczy mały model językowy, czy potrzebny jest duży. Zaproponuj, jak sprawdzę to w jeden dzień na 50 prawdziwych mailach i jaki odsetek poprawnych wyników uznam za wystarczający.",
+      "dlaczego": "Pytasz o konkretne zadanie i o test, więc zamiast opinii masz sposób sprawdzenia."
+    },
+    {
+      "slabo": "Co to jest model mini?",
+      "lepiej": "W menu mojego czatu widzę wersje „mini” i „pro”. Jestem copywriterką. Wyjaśnij, czym te wersje się różnią i do której pasują zadania z mojej pracy: hasła reklamowe, długie artykuły, poprawa literówek. Odpowiedz tabelą i zaznacz, że nazwy wersji u różnych firm znaczą różne rzeczy.",
+      "dlaczego": "Ostrzeżenie o różnych nazwach chroni przed założeniem, że „mini” zawsze znaczy to samo."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Mały model bywa pierwszym, tanim etapem systemu, który trudniejsze zapytania przekazuje większemu modelowi."
+    }
+  ],
+  "powiazane": [
+    "llm",
+    "wersje-modeli",
+    "destylacja-modelu",
+    "kwantyzacja",
+    "model-lokalny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

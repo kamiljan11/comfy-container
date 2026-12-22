@@ -1,0 +1,43 @@
+{
+  "slug": "branding",
+  "haslo": "branding",
+  "en": "branding",
+  "wymowa": "brendyng",
+  "inaczej": [
+    "budowanie marki",
+    "wizerunek marki"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wszystko, co sprawia, że ludzie rozpoznają Twoją firmę i wiedzą, czego się po niej spodziewać: nazwa, logo, kolory, sposób pisania.",
+  "dluzej": "Branding to świadome ustalenie, jak firma wygląda i brzmi, oraz trzymanie się tego w każdym miejscu: na stronie, w ofercie, na opakowaniu, w mailach. Logo to tylko jedna część. Do brandingu należą też kolory, czcionki, ton wypowiedzi i obietnica wobec klienta. Dobra agencja zaczyna od pytań o klienta i firmę, a rysowanie zostawia na później.",
+  "poCo": "Wiesz, co dokładnie kupujesz w ofercie „na branding” i o co pytać, żeby dostać spójny zestaw, a nie samo logo.",
+  "przyAi": "AI szybko wygeneruje logo, kolory i teksty, ale wyniki będą się różnić, jeśli nie podasz zasad marki. Spisz je raz (kolory, ton, dla kogo piszesz) i wklejaj do rozmów.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi logo dla mojej firmy.",
+      "lepiej": "Prowadzę jednoosobową firmę sprzątającą biura w Rzeszowie i nie mam żadnej identyfikacji. Chcę, żebyś zaproponował trzy kierunki wizualne: kolory, styl liter i jedno zdanie o tym, jaką firmą jesteśmy. Klienci to małe biura, cenią rzetelność i spokój. Dobry wynik to krótki opis każdego kierunku, który mogę pokazać grafikowi.",
+      "dlaczego": "Opis firmy i klientów daje AI punkt zaczepienia, a prośba o kierunki zamiast gotowego logo zostawia Ci wybór."
+    },
+    {
+      "slabo": "Napisz opis firmy na stronę.",
+      "lepiej": "Piszę stronę dla pracowni ceramiki. Wklejam niżej nasze zasady marki: ciepły, prosty ton, bez żargonu, mówimy do osób, które kupują prezenty. Napisz trzy akapity o nas w tym tonie, po 3-4 zdania. Zanim zaczniesz, zapytaj mnie, czego brakuje.",
+      "dlaczego": "Zasady marki sprawiają, że wszystkie teksty brzmią jak jedna firma."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "landing-page",
+    "persona",
+    "brief"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Brand",
+      "url": "https://en.wikipedia.org/wiki/Brand"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

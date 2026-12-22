@@ -1,0 +1,53 @@
+{
+  "slug": "grafika-wektorowa-i-rastrowa",
+  "haslo": "grafika wektorowa i rastrowa",
+  "en": "vector vs raster",
+  "inaczej": [
+    "wektor i raster",
+    "bitmapa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa sposoby zapisu obrazu: opis kształtów, który da się powiększać bez utraty ostrości, albo siatka kolorowych punktów.",
+  "dluzej": "Grafika rastrowa (zdjęcia, pliki JPG i PNG) to siatka maleńkich kolorowych punktów, czyli pikseli. Po dużym powiększeniu punkty stają się widoczne, a obraz rozmywa się. Grafika wektorowa to zapis kształtów i linii razem z opisem, jak je narysować, więc komputer rysuje je od nowa w dowolnym rozmiarze. Dlatego logo do druku na banerze powinno być wektorowe, a zdjęcie jest rastrowe.",
+  "poCo": "Wiesz, jaki plik logo zamówić u grafika i dlaczego z małego obrazka nie zrobisz dużego plakatu.",
+  "przyAi": "Generatory obrazów AI zwykle tworzą obrazy rastrowe, więc logo z nich nie powiększysz do druku bez utraty ostrości. Potrzebujesz wektora? Poproś o kod SVG albo zleć przerysowanie logo.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób logo na baner.",
+      "lepiej": "Prowadzę warsztat samochodowy i zamawiam baner 3 na 1 metr. Mam logo tylko jako mały plik PNG. Wyjaśnij prostym językiem, czy da się je użyć na baner i co poprosić grafika, żeby mi przekazał. Dodaj krótką listę formatów plików, które powinienem dostać do druku.",
+      "dlaczego": "Podajesz zastosowanie i rozmiar, więc AI wskazuje konkretne formaty."
+    },
+    {
+      "slabo": "Obraz z AI jest rozmyty.",
+      "lepiej": "Wygenerowałem w AI ilustrację na ulotkę A5, ale po wydrukowaniu jest niewyraźna. Nie znam się na grafice. Wyjaśnij, czy to kwestia rastra i rozmiaru, i podaj trzy sposoby poprawy: wygenerowanie w większej rozdzielczości, powiększenie programem do skalowania obrazów i przerysowanie jako grafikę wektorową. Przy każdym napisz, co daje i ile kosztuje.",
+      "dlaczego": "Prosisz o porównanie sposobów z kosztem, więc możesz wybrać rozsądnie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Obraz rastrowy da się zamienić na wektorowy automatycznym obrysowaniem kształtów (trasowaniem), ale przy zdjęciach i złożonych obrazach wynik jest przybliżeniem i wymaga poprawek."
+    }
+  ],
+  "powiazane": [
+    "svg",
+    "rozdzielczosc-i-dpi",
+    "format-obrazu",
+    "upscaling",
+    "generowanie-obrazu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Vector graphics",
+      "url": "https://en.wikipedia.org/wiki/Vector_graphics"
+    },
+    {
+      "nazwa": "Wikipedia: Raster graphics",
+      "url": "https://en.wikipedia.org/wiki/Raster_graphics"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "google-ads",
+  "haslo": "Google Ads",
+  "en": "Google Ads",
+  "inaczej": [
+    "reklamy w Google",
+    "AdWords",
+    "kampania w Google"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "System płatnych reklam Google: Twoja reklama pokazuje się obok wyników wyszukiwania i w innych miejscach sieci Google.",
+  "dluzej": "Opisujesz, kto ma zobaczyć reklamę (np. osoby wpisujące „fryzjer Rzeszów”), piszesz jej treść i ustawiasz budżet. Taki zestaw ustawień nazywa się kampanią. Gdy ktoś szuka, Google w ułamku sekundy rozstrzyga aukcję między reklamodawcami, a o miejscu decydują stawka i jakość reklamy. Reklamy w wynikach są oznaczone jako reklama. Poza wyszukiwarką system obsługuje też m.in. YouTube i reklamy graficzne na stronach partnerów.",
+  "poCo": "Wiesz, co zamawiasz u agencji albo ustawiasz sam, i skąd biorą się koszty.",
+  "przyAi": "AI pomoże napisać teksty reklam i przejrzeć wyniki, które wkleisz. Ustawień konta i wydawania pieniędzy nie zostawiaj jej bez nadzoru: budżet ustalasz Ty i Ty sprawdzasz, co zostało uruchomione.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi reklamę w Google.",
+      "lepiej": "Mam małą firmę sprzątającą w Krakowie i chcę pierwszy raz kupić reklamę w Google, budżet 800 zł na miesiąc. Opisz prostym językiem, jak ustawić kampanię krok po kroku: jakie frazy wybrać, jakie miasto zaznaczyć, jak ustawić dzienny limit wydatków. Na końcu daj listę rzeczy, które sprawdzę po tygodniu, żeby nie przepalać pieniędzy.",
+      "dlaczego": "Podajesz branżę, miasto i budżet, więc plan jest konkretny, a lista kontrolna chroni budżet."
+    },
+    {
+      "slabo": "Czemu reklama nie działa?",
+      "lepiej": "Moja reklama w Google ma 40 kliknięć w tygodniu, ale zero telefonów. Wklejam niżej tekst reklamy i adres strony, na którą prowadzi. Zaproponuj trzy możliwe przyczyny, od najbardziej prawdopodobnej, i przy każdej napisz, co sprawdzić w panelu albo na stronie. Jeśli do oceny brakuje Ci liczb, zapytaj mnie o nie.",
+      "dlaczego": "Dajesz materiał i prosisz o kolejność sprawdzania, więc dostajesz plan diagnozy zamiast ogólnych rad."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Frazy mają typy dopasowania (ścisłe, do wyrażenia, przybliżone) i wykluczenia, które odcinają niechciane zapytania."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Automatyczne strategie stawek uczą się na zapisanych konwersjach, więc błędne mierzenie konwersji psuje optymalizację."
+    }
+  ],
+  "powiazane": [
+    "ctr",
+    "cpc-i-cpm",
+    "seo",
+    "slowa-kluczowe",
+    "meta-ads"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Ads, centrum pomocy",
+      "url": "https://support.google.com/google-ads"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Google Ads”",
+      "url": "https://en.wikipedia.org/wiki/Google_Ads"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

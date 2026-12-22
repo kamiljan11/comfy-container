@@ -1,0 +1,49 @@
+{
+  "slug": "klucz-glowny-i-obcy",
+  "haslo": "klucz główny i obcy",
+  "en": "primary key and foreign key",
+  "inaczej": [
+    "PK i FK",
+    "klucz podstawowy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Klucz główny wskazuje jednoznacznie jeden wiersz tabeli, a klucz obcy łączy go z wierszem w innej tabeli.",
+  "dluzej": "Klucz główny to kolumna (zwykle ID), której wartość jest inna w każdym wierszu, więc nie ma wątpliwości, o który chodzi. Klucz obcy to kolumna w innej tabeli, w której leży taka wartość, na przykład numer klienta w tabeli zamówień. Baza pilnuje tej więzi: nie pozwoli dodać zamówienia dla nieistniejącego klienta ani usunąć klienta, którego zamówienia wciąż istnieją, chyba że ustawisz inne zachowanie.",
+  "poCo": "Rozumiesz schemat tabel od AI i potrafisz zapytać, co się stanie z zamówieniami, gdy usuniesz klienta.",
+  "przyAi": "Projektując tabele, AI wpisuje klucze według własnych założeń. Zapytaj, co ma się dziać z powiązanymi rekordami przy usuwaniu, i sprawdź, czy relacje z Twojego opisu zgadzają się z tym, co wygenerowało.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Połącz tabele.",
+      "lepiej": "Mam małą wypożyczalnię rowerów i potrzebuję bazy z klientami, rowerami i wypożyczeniami. Zaproponuj tabele z kluczami głównymi i obcymi i opisz słowami ich połączenia: która tabela wskazuje na którą. Wyjaśnij też, co się stanie z historią wypożyczeń, gdy usunę klienta, i zaproponuj bezpieczne ustawienie.",
+      "dlaczego": "Prosisz o opis połączeń i skutki usunięcia, więc od razu widzisz ryzyko."
+    },
+    {
+      "slabo": "Błąd foreign key constraint.",
+      "lepiej": "Przy dodawaniu zamówienia do bazy dostaję błąd o naruszeniu klucza obcego. Wklejam go niżej wraz z definicjami tabel klienci i zamówienia. Wyjaśnij prostym językiem, co baza uznała za nieprawidłowe, i pokaż, jak poprawić dane albo kolejność dodawania, żeby zamówienie się zapisało.",
+      "dlaczego": "Wklejasz błąd i strukturę, więc AI wskazuje konkretną kolumnę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Opcje przy kluczu obcym (usuń kaskadowo, zablokuj, ustaw pustą wartość) decydują o losie powiązanych rekordów. Kolumnę klucza obcego warto zwykle zindeksować, bo inaczej łączenia i usuwanie na dużych tabelach zwalniają."
+    }
+  ],
+  "powiazane": [
+    "tabela-w-bazie",
+    "baza-relacyjna",
+    "uuid-i-identyfikator",
+    "sql",
+    "indeksy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "PostgreSQL: ograniczenia (constraints)",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

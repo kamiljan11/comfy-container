@@ -1,0 +1,54 @@
+{
+  "slug": "zbior-danych",
+  "haslo": "zbiór danych",
+  "en": "dataset",
+  "inaczej": [
+    "dataset",
+    "dane do uczenia",
+    "korpus"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Uporządkowany zestaw przykładów, na którym uczy się albo testuje model AI.",
+  "dluzej": "Zbiór danych to zebrane i opisane przykłady: zdjęcia z podpisami, pytania z odpowiedziami, opinie klientów z oceną. Do uczenia modelu służy jedna część, a do sprawdzenia, czy się nauczył, osobna, której model wcześniej nie widział. Wartość zbioru zależy od jakości i uczciwego doboru przykładów, bo model uczy się też błędów i uprzedzeń, które w nim są.",
+  "poCo": "Wiesz, czemu o jakości AI decydują dane, i co sprawdzić, zanim ich użyjesz: skąd są, na jakiej licencji i czy zawierają dane osobowe.",
+  "przyAi": "Własny zbiór przykładów przydaje się do testowania, czy AI radzi sobie z Twoimi zadaniami. Przygotuj kilkadziesiąt prawdziwych pytań z poprawnymi odpowiedziami i sprawdzaj nimi każdą zmianę.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Gdzie znaleźć dane do projektu?",
+      "lepiej": "Chcę przetestować prosty model rozpoznający, czy opinia klienta jest pochwałą, czy skargą, dla mojego sklepu. Wskaż, gdzie szukać publicznych zbiorów danych z opiniami po polsku, na przykład na Hugging Face lub Kaggle, i jakie cechy sprawdzić przed użyciem: licencję, rozmiar, sposób opisania. Nie wskazuj nic, czego istnienia nie jesteś pewien.",
+      "dlaczego": "Prosisz o kryteria i uczciwe „nie wiem”, więc nie dostajesz zmyślonych nazw."
+    },
+    {
+      "slabo": "Zrób zbiór danych.",
+      "lepiej": "Prowadzę infolinię w małej firmie i chcę sprawdzać, czy asystent AI dobrze odpowiada na pytania klientów. Pomóż mi przygotować arkusz z 40 prawdziwymi pytaniami z maili: kolumny „pytanie”, „oczekiwana odpowiedź”, „kategoria”. Najpierw powiedz, jak zanonimizować dane klientów, zanim cokolwiek wpiszę.",
+      "dlaczego": "Prosisz o strukturę i ochronę danych osobowych na początku."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zbiór dzieli się zwykle na część treningową, walidacyjną i testową. Dane testowe nie mogą trafić do uczenia, bo wtedy wynik testu będzie zawyżony."
+    }
+  ],
+  "powiazane": [
+    "dane-treningowe",
+    "trenowanie-modelu",
+    "ewaluacje",
+    "dane-syntetyczne",
+    "anonimizacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Training, validation, and test data sets",
+      "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+    },
+    {
+      "nazwa": "Hugging Face: Datasets",
+      "url": "https://huggingface.co/docs/datasets"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

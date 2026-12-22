@@ -1,0 +1,45 @@
+{
+  "slug": "wlasnosc-intelektualna",
+  "haslo": "własność intelektualna",
+  "en": "intellectual property, IP",
+  "inaczej": [
+    "IP",
+    "prawa własności intelektualnej",
+    "intellectual property"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Prawa do tego, co ktoś wymyślił lub stworzył: kod, tekst, obraz, projekt czy logo.",
+  "dluzej": "Obejmuje na przykład prawa autorskie do kodu i grafik oraz znaki towarowe. Samo zapłacenie za program nie przenosi praw. Umowa musi wprost mówić, czy przenosi na Ciebie autorskie prawa majątkowe (w Polsce na piśmie i z wymienionymi polami eksploatacji), czy daje tylko licencję. W kodzie bywają też cudze biblioteki z własnymi licencjami. Zasady dotyczące dzieł tworzonych przez AI różnią się między krajami i wciąż się zmieniają.",
+  "poCo": "Wiesz, że przy zamawianiu oprogramowania pytasz o prawa do kodu na piśmie, nie tylko o cenę.",
+  "przyAi": "Prawa do tekstu, obrazu lub kodu z AI zależą od przepisów danego kraju i od regulaminu narzędzia. Przed użyciem w firmie sprawdź regulamin, a gdy opierasz na tym biznes, zapytaj prawnika.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czyje to jest?",
+      "lepiej": "Zamówiłem aplikację w software housie i część kodu pisało AI. Jestem właścicielem firmy i chcę wiedzieć, co powinno być w umowie o prawach do kodu. Wypisz tematy do omówienia z prawnikiem: przeniesienie praw, licencje cudzych bibliotek i kod wygenerowany przez AI. Zaznacz, czego nie jesteś pewien.",
+      "dlaczego": "Prosisz o listę tematów i niepewności, więc przygotowujesz się do rozmowy z prawnikiem."
+    },
+    {
+      "slabo": "Czy mogę używać grafik z AI?",
+      "lepiej": "Zamierzam użyć obrazów wygenerowanych przez AI jako grafik na stronie mojego sklepu. Podaj, na co zwrócić uwagę w regulaminie narzędzia i jakie pytania zadać prawnikowi o prawa do takich obrazów. Jestem właścicielem małej firmy w Polsce. Dobry wynik to krótka lista kontrolna.",
+      "dlaczego": "Podajesz kraj i zastosowanie, więc lista dotyczy Twojej sytuacji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "prawa-autorskie",
+    "licencja",
+    "kod-zrodlowy",
+    "software-house",
+    "umowa-o-dzielo-i-zlecenie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "WIPO: What is intellectual property?",
+      "url": "https://www.wipo.int/about-ip/en/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

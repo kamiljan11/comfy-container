@@ -1,0 +1,48 @@
+{
+  "slug": "model-graniczny",
+  "haslo": "model graniczny",
+  "en": "frontier model",
+  "inaczej": [
+    "frontier model",
+    "model z czołówki"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Model AI z samej czołówki: jeden z najmocniejszych, jakie branża potrafi dziś zbudować, zwykle też największy i najdroższy.",
+  "dluzej": "Model graniczny (z angielskiego frontier model) to model AI o możliwościach na czele obecnego stanu techniki, zwykle największy i najdroższy w budowie. Nie ma jednej oficjalnej listy ani wspólnej miary, więc granica jest umowna. Pojęcie pojawia się w regulacjach i deklaracjach firm AI, bo przy takich modelach trudno z góry przewidzieć, co potrafią, więc dodaje się osobne testy bezpieczeństwa.",
+  "poCo": "Gdy czytasz o „nowym modelu granicznym”, wiesz, że chodzi o flagowy produkt laboratorium, a nie o drobną aktualizację.",
+  "przyAi": "Najnowszy model graniczny nie zawsze jest najlepszym wyborem do Twojego zadania. Do prostych spraw często wystarcza tańszy i szybszy model, a mocniejszy warto brać tam, gdzie liczy się jakość rozumowania.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jaki model jest najlepszy?",
+      "lepiej": "Prowadzę sklep internetowy i używam AI do opisów produktów oraz odpowiedzi dla klientów. Wyjaśnij, czym różni się model graniczny od mniejszych modeli i do których zadań z mojej listy warto użyć mocniejszego, a do których wystarczy tańszy. Zadania: opisy produktów, tłumaczenia, analiza reklamacji. Podaj krótką tabelę z rekomendacją i uzasadnieniem.",
+      "dlaczego": "Podajesz zadania, więc dostajesz dopasowanie zamiast ogólnego „bierz najmocniejszy”."
+    },
+    {
+      "slabo": "Co to frontier model?",
+      "lepiej": "Czytam o regulacjach dotyczących AI i widzę pojęcie „frontier model”. Wyjaśnij je w pięciu zdaniach osobie bez wiedzy technicznej: co oznacza, kto go używa i dlaczego dla takich modeli bywają osobne zasady. Zaznacz, co jest umowne lub sporne, bo chcę dobrze powtórzyć to na spotkaniu zespołu.",
+      "dlaczego": "Prosisz o zaznaczenie tego, co sporne, więc nie powtórzysz uproszczenia jako faktu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W regulacjach i politykach bezpieczeństwa laboratoriów granicę wiąże się często z mocą obliczeniową użytą do trenowania albo z wynikami testów zdolności."
+    }
+  ],
+  "powiazane": [
+    "model-ai",
+    "wersje-modeli",
+    "bezpieczenstwo-ai",
+    "big-tech"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Frontier Model Forum",
+      "url": "https://www.frontiermodelforum.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

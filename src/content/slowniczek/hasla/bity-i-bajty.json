@@ -1,0 +1,47 @@
+{
+  "slug": "bity-i-bajty",
+  "haslo": "bity i bajty",
+  "en": "bit, byte, GB",
+  "inaczej": [
+    "bit",
+    "bajt",
+    "MB",
+    "GB",
+    "megabit"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Bit to najmniejsza porcja danych (0 albo 1), a bajt to 8 bitów: w bajtach mierzy się rozmiar plików i pamięci.",
+  "dluzej": "Komputer zapisuje wszystko jako ciągi zer i jedynek, a jedno zero lub jedynka to bit. Osiem bitów tworzy bajt. Tysiąc bajtów to kilobajt (KB), milion to megabajt (MB), miliard to gigabajt (GB). Rozmiar plików i pamięci podaje się w bajtach, a prędkość internetu zwykle w bitach na sekundę. Mała litera b oznacza bity, a duża B bajty. Niektóre programy liczą „tysiąc” jako 1000, inne jako 1024, więc dysk bywa pokazany jako nieco mniejszy niż na pudełku.",
+  "poCo": "Wiesz, czy „100 Mb” w ofercie dotyczy prędkości, czy rozmiaru, i potrafisz oszacować, ile potrwa wysłanie pliku.",
+  "przyAi": "Przy limitach plików w czacie, rozmiarach nagrań i planach z podanymi gigabajtami wiesz, co dokładnie dostajesz. Możesz też sprawdzić, czy AI nie pomyliło megabitów z megabajtami.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile to GB?",
+      "lepiej": "Wysyłam do AI plik PDF i dostaję komunikat o przekroczeniu limitu. Nie rozumiem jednostek. Wytłumacz prostym językiem różnicę między KB, MB i GB, pokaż, jak sprawdzić rozmiar pliku na komputerze, i podaj dwa sposoby na zmniejszenie PDF-a bez utraty czytelności. Nie zakładaj, że znam terminy informatyczne.",
+      "dlaczego": "Mówisz, że nie znasz terminów, więc odpowiedź jest prosta."
+    },
+    {
+      "slabo": "Megabity czy megabajty?",
+      "lepiej": "Dostawca internetu oferuje mi łącze 500 Mb/s, a pliki z pracy mają po 3 GB. Policz, ile mniej więcej potrwa pobranie jednego pliku, i pokaż rachunek krok po kroku, w tym zamianę bitów na bajty. Zaznacz, że w praktyce będzie wolniej, i podaj, czym to może być spowodowane.",
+      "dlaczego": "Prosisz o rachunek krok po kroku, więc możesz go sprawdzić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "przepustowosc-lacza",
+    "dysk",
+    "ram",
+    "vram",
+    "csv"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Byte",
+      "url": "https://en.wikipedia.org/wiki/Byte"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "testy-manualne",
+  "haslo": "testy manualne",
+  "en": "manual testing",
+  "inaczej": [
+    "testy ręczne",
+    "manual testing",
+    "klikanie po aplikacji"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sprawdzanie programu przez człowieka, który klika po nim i patrzy, czy wszystko działa jak w opisie.",
+  "dluzej": "Tester przechodzi po ekranach według listy scenariuszy, na przykład „zamów produkt z kodem rabatowym”, i zapisuje, co się zgadza, a co nie. Człowiek zauważy rzeczy, które trudno opisać regułą, jak niewygodny układ czy dziwny komunikat. Jest za to wolniejszy od testów automatycznych i nie powtórzy tego samego tysiąc razy.",
+  "poCo": "Wiesz, co sam możesz zrobić przed odbiorem: przejść po stronie ze swoją listą scenariuszy.",
+  "przyAi": "AI pomoże ułożyć scenariusze do przeklikania i poda przykłady dziwnych danych do wpisania. Samo kliknięcie w prawdziwej przeglądarce, na telefonie i na wolnym łączu nadal robisz Ty.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak sprawdzić stronę przed odbiorem?",
+      "lepiej": "Software house oddaje mi sklep internetowy i za tydzień mam go odebrać. Jestem właścicielką sklepu, nie programistką. Ułóż listę 15 scenariuszy do ręcznego przeklikania: zakup, zwrot, logowanie, formularz kontaktowy. Każdy opisz jednym zdaniem i dodaj, co powinnam zobaczyć na końcu.",
+      "dlaczego": "Podajesz kontekst odbioru i oczekiwaną formę, więc dostajesz listę do odhaczania."
+    },
+    {
+      "slabo": "Co jeszcze przetestować?",
+      "lepiej": "Wklejam niżej moje scenariusze testów ręcznych formularza zapisu na zajęcia. Wskaż, jakich przypadków brakuje, na przykład pustych pól, bardzo długich nazwisk i podwójnego kliknięcia. Zależy mi na liście do uzupełnienia przed jutrzejszym odbiorem.",
+      "dlaczego": "Prosisz o luki w gotowej liście, więc dostajesz konkretne dopiski."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Testy manualne opłaca się zostawić na sprawdzenia jednorazowe, często zmieniane ekrany i ocenę człowieka, a stabilne, powtarzalne ścieżki przenieść do testów automatycznych."
+    }
+  ],
+  "powiazane": [
+    "tester-qa",
+    "testy-automatyczne",
+    "uat",
+    "kryteria-akceptacji",
+    "protokol-odbioru"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Software testing",
+      "url": "https://en.wikipedia.org/wiki/Software_testing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "plik-konfiguracyjny",
+  "haslo": "plik konfiguracyjny",
+  "en": "config file",
+  "inaczej": [
+    "config",
+    "plik ustawień",
+    ".env",
+    "YAML",
+    "TOML"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Plik z ustawieniami, zwykle tekstowy, który program wczytuje, najczęściej przy uruchomieniu.",
+  "dluzej": "Program nie musi mieć wszystkiego wpisanego na stałe w kodzie. Ustawienia, takie jak adres bazy, język czy włączone funkcje, leżą w osobnym pliku, na przykład .json, .yaml lub .toml, i można je zmienić bez przepisywania programu. Pliki mają ścisły zapis: brakujący przecinek lub złe wcięcie potrafi uniemożliwić start. Zmiany zwykle działają dopiero po ponownym uruchomieniu.",
+  "poCo": "Wiesz, że „zmień config” to zmiana tekstu w jednym pliku, i gdzie szukać przyczyny, gdy program po takiej zmianie przestał się włączać.",
+  "przyAi": "Gdy AI każe zmienić config, poproś o nazwę pliku, jego folder i dokładną linijkę przed i po zmianie. Hasła i klucze trzymaj w osobnym pliku, którego nie wysyłasz razem z kodem ani nie wklejasz do czatu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmień config.",
+      "lepiej": "Mam stronę zrobioną z AI i chcę zmienić jej nazwę i adres e-mail kontaktowy, które AI wpisało w pliku konfiguracyjnym. Nie jestem programistką. Napisz, jak znaleźć ten plik w folderze projektu, pokaż linijkę przed i po zmianie i powiedz, czy trzeba coś uruchomić ponownie.",
+      "dlaczego": "Prosisz o linijkę przed i po, więc wiesz dokładnie, co zmieniasz."
+    },
+    {
+      "slabo": "Po zmianie nic nie działa.",
+      "lepiej": "Zmieniłem plik ustawień mojej aplikacji w formacie YAML, a po ponownym uruchomieniu pojawia się błąd. Wklejam niżej plik (bez haseł, zastąpiłem je słowem HASŁO) i komunikat. Sprawdź, czy zapis jest poprawny, czyli wcięcia, dwukropki i cudzysłowy, i wskaż linijkę, która psuje start.",
+      "dlaczego": "Ukrywasz hasła i wskazujesz typ błędu, więc AI sprawdza składnię."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Ustawienia zależne od środowiska zwykle trzyma się osobno dla testów i produkcji, a sekrety przekazuje przez zmienne środowiskowe, nie przez plik w repozytorium."
+    }
+  ],
+  "powiazane": [
+    "json",
+    "zmienne-srodowiskowe",
+    "sekrety",
+    "srodowisko",
+    "katalog-glowny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Configuration file",
+      "url": "https://en.wikipedia.org/wiki/Configuration_file"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

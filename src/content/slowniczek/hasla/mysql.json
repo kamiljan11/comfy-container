@@ -1,0 +1,49 @@
+{
+  "slug": "mysql",
+  "haslo": "MySQL",
+  "wymowa": "maj-es-kju-el",
+  "czescMowy": "rzecz.",
+  "krotko": "Popularny program do przechowywania danych w tabelach, często dostępny w panelu zwykłego hostingu.",
+  "dluzej": "MySQL to system zarządzania relacyjną bazą danych, rozwijany przez firmę Oracle i dostępny w otwartej wersji Community. Dane trzyma w tabelach, a pytania zadaje się w nim językiem SQL. WordPress zapisuje w nim posty, ustawienia i użytkowników (działa też z MariaDB, odgałęzieniem MySQL). Wiele hostingów współdzielonych daje bazę MySQL lub MariaDB do utworzenia kilkoma kliknięciami w panelu. Podobną rolę pełni PostgreSQL.",
+  "poCo": "Wiesz, czym jest baza z panelu hostingu, i rozumiesz, o co ktoś prosi, gdy chce danych dostępowych do MySQL.",
+  "przyAi": "Pisząc zapytania lub eksporty, AI musi wiedzieć, jaką masz bazę, bo MySQL i PostgreSQL różnią się szczegółami składni. Podaj nazwę bazy i jej wersję z panelu.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przenieś mi bazę.",
+      "lepiej": "Mam stronę na WordPressie na zwykłym hostingu i chcę przenieść ją do innego dostawcy. W panelu widzę bazę MySQL. Wyjaśnij prostym językiem, co z nią zrobić przy przenosinach, i daj listę kroków: eksport, import, zmiana danych dostępowych w pliku konfiguracyjnym i sprawdzenie, czy strona działa. Zaznacz, co mogę zepsuć.",
+      "dlaczego": "Opisujesz sytuację i prosisz o ryzyka, więc dostajesz plan z ostrzeżeniami."
+    },
+    {
+      "slabo": "Jaką bazę wybrać?",
+      "lepiej": "Planuję prostą aplikację do zamówień, którą zbuduję z pomocą AI. Mój hosting oferuje tylko MySQL, ale AI proponuje PostgreSQL. Porównaj oba w moim przypadku: kilkaset zamówień miesięcznie, jedna osoba w firmie. Powiedz, czy MySQL mi wystarczy, i wskaż jedną rzecz, która mogłaby mnie ograniczyć.",
+      "dlaczego": "Skala i ograniczenie hostingu sprawiają, że porównanie dotyczy Twojej sytuacji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Różnice dotyczą m.in. składni, typów i obsługi JSON. W MySQL domyślny silnik tabel InnoDB wspiera transakcje i klucze obce. Przeniesienie do PostgreSQL wymaga testów tych różnic."
+    }
+  ],
+  "powiazane": [
+    "baza-relacyjna",
+    "sql",
+    "postgresql",
+    "wordpress",
+    "panel-hostingowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: MySQL",
+      "url": "https://en.wikipedia.org/wiki/MySQL"
+    },
+    {
+      "nazwa": "Dokumentacja MySQL",
+      "url": "https://dev.mysql.com/doc/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

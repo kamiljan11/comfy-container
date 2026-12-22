@@ -1,0 +1,48 @@
+{
+  "slug": "rynek-pracy-ai",
+  "haslo": "AI a rynek pracy (automatyzacja stanowisk)",
+  "en": "AI and jobs",
+  "inaczej": [
+    "automatyzacja pracy",
+    "czy AI zabierze pracę"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pytanie, jak AI zmienia zawody: które zadania przejmuje, które role znikają, a które dopiero powstają.",
+  "dluzej": "AI zwykle automatyzuje pojedyncze zadania, a nie całe zawody: pisanie szkiców, streszczanie, tłumaczenie, proste programowanie. Zawód, w którym duża część zadań da się zautomatyzować, zmienia się albo wymaga mniej osób, ale pojawiają się też nowe role. Szacunki, ile miejsc pracy zniknie, bardzo się różnią i są prognozami, a nie pomiarem. Bywa, że firmy tłumaczą zwolnienia rozwojem AI, ale trudno ocenić, w jakim stopniu to on jest przyczyną.",
+  "poCo": "Czytasz nagłówki krytycznie i patrzysz na własne zadania: które da się przekazać AI, a w których liczy się Twój osąd.",
+  "przyAi": "Zamiast pytać, czy AI zastąpi Twój zawód, rozbij pracę na zadania i sprawdź w czacie, które AI wykonuje dobrze, a które wymagają Ciebie. Wynik traktuj jako początek rozmowy, a nie wyrok.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy AI zabierze mi pracę?",
+      "lepiej": "Jestem księgową w małej firmie i boję się, że AI przejmie moją pracę. Wypisz moje typowe zadania (przepisywanie faktur, uzgadnianie wyciągów, rozmowy z klientami, doradztwo podatkowe) i przy każdym oceń, jak bardzo AI może pomóc, a gdzie potrzebny jest człowiek. Na końcu zaproponuj trzy umiejętności, w które warto zainwestować. Zaznacz, że to ocena orientacyjna.",
+      "dlaczego": "Rozbijasz zawód na zadania, więc dostajesz użyteczną odpowiedź zamiast ogólnego „tak” lub „nie”."
+    },
+    {
+      "slabo": "Jakie zawody znikną?",
+      "lepiej": "Przygotowuję prezentację dla uczniów szkoły zawodowej o AI i pracy. Zrób zestawienie: które zadania w zawodach elektryk, fryzjer, kierowca i księgowy są dziś najłatwiejsze do zautomatyzowania, a które najtrudniejsze. Zaznacz, które informacje to prognozy, i podaj źródła, które mogę sprawdzić.",
+      "dlaczego": "Prosisz o oddzielenie prognoz od faktów i o źródła, więc możesz zweryfikować prezentację."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Ekonomiści badają wpływ AI na poziomie zadań, a nie całych zawodów, bo ten sam zawód składa się z zadań o różnej podatności na automatyzację."
+    }
+  ],
+  "powiazane": [
+    "generatywna-ai",
+    "automatyzacja-procesow",
+    "czlowiek-w-petli",
+    "agent-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Technological unemployment",
+      "url": "https://en.wikipedia.org/wiki/Technological_unemployment"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

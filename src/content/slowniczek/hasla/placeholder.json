@@ -1,0 +1,46 @@
+{
+  "slug": "placeholder",
+  "haslo": "placeholder",
+  "en": "placeholder",
+  "wymowa": "plejs-holder",
+  "inaczej": [
+    "tekst zastępczy",
+    "wypełniacz",
+    "lorem ipsum"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Tymczasowy tekst lub oznaczenie, które trzeba zastąpić prawdziwą treścią.",
+  "dluzej": "Placeholder zajmuje miejsce, dopóki nie wpiszesz właściwej treści. W odpowiedzi AI to zwykle napis w nawiasie, na przykład [TWÓJ_KLUCZ] albo [ADRES_STRONY], który musisz sam podmienić. Na stronach to także „lorem ipsum”, czyli pocięty łaciński tekst bez sensu, który wypełnia układ, oraz szara podpowiedź w polu formularza, która znika, gdy zaczniesz pisać.",
+  "poCo": "Wiesz, że takie oznaczenie to prośba o uzupełnienie. Zostawione na gotowej stronie wygląda jak niedokończona robota.",
+  "przyAi": "Podmieniaj placeholdery u siebie, w swoim pliku lub ustawieniach, a prawdziwych haseł i kluczy nie wklejaj z powrotem do czatu. Przed publikacją przeszukaj stronę pod kątem „lorem” i nawiasów kwadratowych.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz tekst na stronę.",
+      "lepiej": "Buduję stronę dla warsztatu rowerowego. Napisz teksty sekcji „O nas” i „Cennik”. Tam, gdzie nie znasz faktów, jak ceny i godziny otwarcia, wstaw oznaczenia w nawiasach kwadratowych, żebym nie przeoczyła uzupełnienia. Na końcu wypisz wszystkie takie miejsca w jednej liście.",
+      "dlaczego": "Prosisz o jawne placeholdery i listę, więc AI nie wymyśla cen."
+    },
+    {
+      "slabo": "Czy strona jest gotowa?",
+      "lepiej": "Przed publikacją strony mojej pracowni krawieckiej wklejam niżej cały tekst. Znajdź w nim wszystkie placeholdery: fragmenty „lorem ipsum”, nawiasy kwadratowe i zdania typu „tu wstaw”. Wypisz je z miejscem występowania, żebym mogła je uzupełnić i nic nie przeoczyć.",
+      "dlaczego": "Dajesz jasne kryterium wyszukiwania, więc lista jest kompletna do sprawdzenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "szablon",
+    "fragment-kodu",
+    "klucz-api",
+    "sekrety",
+    "landing-page"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Lorem ipsum",
+      "url": "https://en.wikipedia.org/wiki/Lorem_ipsum"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

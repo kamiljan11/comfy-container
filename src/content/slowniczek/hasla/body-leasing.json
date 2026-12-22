@@ -1,0 +1,47 @@
+{
+  "slug": "body-leasing",
+  "haslo": "body leasing",
+  "en": "body leasing, team augmentation",
+  "wymowa": "bodi lizing",
+  "inaczej": [
+    "team augmentation",
+    "staff augmentation",
+    "wynajem programistów",
+    "outstaffing"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wynajem programistów do Twojego zespołu: firma ich dostarcza, a Ty kierujesz ich pracą.",
+  "dluzej": "Dostawca przydziela konkretne osoby, a klient wyznacza im zadania i na bieżąco nimi zarządza. Płaci się za czas pracy, nie za gotowy produkt, więc odpowiedzialność za wynik i plan leży głównie po stronie klienta. W firmie, która wykonuje projekt od zamówienia do odbioru, jest odwrotnie, bo to ona odpowiada za rezultat. Zakres usługi zależy od umowy.",
+  "poCo": "Wiesz, kiedy wynajem osób ma sens, a kiedy lepiej zamówić gotowy rezultat, i kto odpowiada za wynik.",
+  "przyAi": "AI nie zastąpi zarządzania wynajętym zespołem, ale pomoże przygotować opis ról i zadań. Przy takiej współpracy to Ty ustalasz kolejność prac, więc jasne opisy zadań oszczędzają godziny płatnego czasu.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy wynająć programistów?",
+      "lepiej": "Mam małą firmę z jednym programistą i potrzebuję dwóch dodatkowych osób na pół roku do dokończenia aplikacji. Wyjaśnij, na czym polega body leasing i czym różni się od zlecenia całego projektu software house’owi. Dobry wynik to tabela porównująca, kto odpowiada za wynik, kto kieruje pracą i jak się rozlicza.",
+      "dlaczego": "Prosisz o tabelę z odpowiedzialnością i rozliczeniem, więc widzisz różnice w kosztach i ryzyku."
+    },
+    {
+      "slabo": "Jakie pytania zadać?",
+      "lepiej": "Rozmawiam z firmą, która wynajmuje programistów. Jestem właścicielem firmy, a nie kierownikiem IT. Ułóż listę pytań o doświadczenie osób, zastępstwo przy chorobie, okres wypowiedzenia i prawa do kodu. Zależy mi na liście do wydrukowania na rozmowę.",
+      "dlaczego": "Podajesz swoją rolę i cel listy, więc pytania pasują do spotkania."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "time-and-material",
+    "software-house",
+    "senior-mid-junior",
+    "stawka-godzinowa",
+    "prawa-autorskie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Staff augmentation",
+      "url": "https://en.wikipedia.org/wiki/Staff_augmentation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

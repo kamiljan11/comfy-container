@@ -1,0 +1,54 @@
+{
+  "slug": "token-dostepu",
+  "haslo": "token dostępu",
+  "en": "access token",
+  "inaczej": [
+    "access token",
+    "token OAuth",
+    "token odświeżający"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ciąg znaków, który program dostaje po zalogowaniu i okazuje serwerowi jako dowód, że ma prawo do danych.",
+  "dluzej": "Gdy łączysz dwa serwisy, na przykład klikasz „Zezwól tej aplikacji na dostęp do kalendarza” (tak działa standard OAuth), drugi serwis nie dostaje Twojego hasła. Dostaje token dostępu: ciąg znaków, który potwierdza zgodę na określony zakres i działa przez ograniczony czas. Po wygaśnięciu trzeba go odnowić (często osobnym tokenem odświeżającym) albo zalogować się ponownie. Kto zdobędzie token, może działać w Twoim imieniu do jego wygaśnięcia, więc traktuje się go jak hasło.",
+  "poCo": "Rozumiesz komunikat „token wygasł” i wiesz, że token trzeba chronić jak hasło.",
+  "przyAi": "Nie wklejaj tokenów do czatu ani do kodu, który trafia do wspólnego repozytorium (np. na GitHub). Poproś AI, żeby program czytał je z osobnych, tajnych ustawień serwera, i opisała, jak je odnawiać. Jeśli token wyciekł, unieważnij go.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Integracja przestała działać.",
+      "lepiej": "Moja automatyzacja łączy się z kalendarzem i od dwóch dni zwraca błąd o wygasłym tokenie. Wyjaśnij prostym językiem, co się stało, jak odnowić dostęp i jak zbudować to tak, żeby nie psuło się co kilka dni. Tokenu nie wklejam do czatu, więc opisz same kroki.",
+      "dlaczego": "Opisujesz objaw i wymagasz, by token nie trafiał do czatu."
+    },
+    {
+      "slabo": "Wkleiłem token w kod.",
+      "lepiej": "Wkleiłem token dostępu do pliku, który wrzuciłem na GitHub. Powiedz, co mam zrobić w pierwszej kolejności, jak unieważnić ten token, a potem jak zmienić kod, żeby sekrety nie były w plikach. Podaj kroki w kolejności, bo działam pod presją.",
+      "dlaczego": "Prosisz o kolejność działań, więc najpierw unieważniasz token, a dopiero potem sprzątasz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Krótki czas życia ogranicza szkody; tokeny odświeżające przechowuje się bezpieczniej niż dostępowe i można je unieważniać."
+    }
+  ],
+  "powiazane": [
+    "oauth",
+    "klucz-api",
+    "sekrety",
+    "zmienne-srodowiskowe",
+    "uwierzytelnianie-i-autoryzacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "RFC 6749, The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749"
+    },
+    {
+      "nazwa": "Wikipedia, Access token",
+      "url": "https://en.wikipedia.org/wiki/Access_token"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

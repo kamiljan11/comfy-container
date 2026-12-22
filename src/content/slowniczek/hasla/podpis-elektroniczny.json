@@ -1,0 +1,49 @@
+{
+  "slug": "podpis-elektroniczny",
+  "haslo": "podpis elektroniczny",
+  "en": "electronic signature",
+  "inaczej": [
+    "e-podpis",
+    "podpis kwalifikowany",
+    "podpis zaufany",
+    "e-signature"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób podpisania dokumentu w formie elektronicznej; mocniejsze rodzaje wiążą podpis z konkretną osobą i z treścią pliku.",
+  "dluzej": "Prawo UE (eIDAS) wyróżnia trzy rodzaje: zwykły, zaawansowany i kwalifikowany. Kwalifikowany wymaga specjalnego zaświadczenia (certyfikatu) wydanego przez zaufanego dostawcę i ma w całej Unii skutek równy podpisowi własnoręcznemu. W Polsce w kontakcie z urzędami służy też podpis zaufany z Profilu Zaufanego. Wiele umów między firmami można zawrzeć bez szczególnego podpisu, a znaczenie ma on tam, gdzie przepis lub umowa wymaga formy pisemnej albo elektronicznej.",
+  "poCo": "Wiesz, że podpis to nie jedna rzecz, i możesz zapytać wykonawcę, jakiego rodzaju potrzebuje umowa.",
+  "przyAi": "AI może wyjaśnić różnice między rodzajami podpisu, ale nie podpisuje za Ciebie. Gdy dokument dotyczy dużych pieniędzy, sprawdź wymagany rodzaj podpisu u prawnika.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak podpisać umowę online?",
+      "lepiej": "Podpisuję umowę na stronę internetową z software house'em z innego miasta i chcę zrobić to bez drukowania. Wyjaśnij prostym językiem różnicę między podpisem zwykłym, zaawansowanym, kwalifikowanym i zaufanym oraz kiedy który wystarcza w umowie między dwiema firmami. Dopisz pytania, które powinienem zadać prawnikowi przed wyborem.",
+      "dlaczego": "Prosisz o różnice i pytania do prawnika, więc dostajesz mapę, a nie gotowy werdykt."
+    },
+    {
+      "slabo": "Czy podpis ze skanu jest ważny?",
+      "lepiej": "Wykonawca przysłał umowę w PDF i prosi o podpisanie i odesłanie skanu. Opisz, co w takiej sytuacji realnie oznacza ważność umowy, czym skan podpisu różni się od podpisu elektronicznego i jakie ryzyko wynika z braku kwalifikowanego podpisu. Pisz dla osoby nietechnicznej i zaznacz, co zależy od rodzaju umowy.",
+      "dlaczego": "Prosisz o ryzyko i zastrzeżenie od rodzaju umowy, więc odpowiedź nie jest uproszczona do tak lub nie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "nda",
+    "protokol-odbioru",
+    "software-house",
+    "uwierzytelnianie-i-autoryzacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "EUR-Lex: Rozporządzenie eIDAS 910/2014",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/910/oj"
+    },
+    {
+      "nazwa": "Wikipedia: Electronic signature",
+      "url": "https://en.wikipedia.org/wiki/Electronic_signature"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

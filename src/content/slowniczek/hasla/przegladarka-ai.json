@@ -1,0 +1,50 @@
+{
+  "slug": "przegladarka-ai",
+  "haslo": "przeglądarka z AI",
+  "en": "AI browser",
+  "inaczej": [
+    "przeglądarka agentowa",
+    "agentic browser",
+    "asystent w przeglądarce"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Przeglądarka internetowa z wbudowanym asystentem AI, który streszcza strony, odpowiada na pytania i czasem sam klika.",
+  "dluzej": "W przeglądarce z AI asystent widzi otwartą stronę: może ją streścić, porównać oferty z kilku kart albo odpowiedzieć na pytanie o jej treść. W trybie agenta potrafi też wykonać kroki za Ciebie: wypełnić formularz, kliknąć przyciski, przejść przez kilka stron. Wymaga to dostępu do tego, co widzisz, a może też do zalogowanych kont. Ryzyko: tekst ukryty na stronie może podsuwać asystentowi własne polecenia (prompt injection).",
+  "poCo": "Wiesz, jakiej pomocy możesz oczekiwać od przeglądarki i jak ograniczyć ryzyko, gdy asystent działa w Twoich zalogowanych kontach.",
+  "przyAi": "Zanim pozwolisz asystentowi działać samodzielnie, zacznij od zadań, w których tylko czyta strony. Nie dawaj mu dostępu do banku i poczty, a każdy krok kończący się płatnością lub wysłaniem sprawdzaj sam.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Porównaj te strony.",
+      "lepiej": "Mam otwarte w kartach pięć ofert ubezpieczenia samochodu. Jestem kierowcą z 10-letnim doświadczeniem i szukam polisy do 1500 zł rocznie z assistance. Pracuj wyłącznie w trybie odczytu: czytaj strony, porównaj oferty w tabeli (cena, zakres, wyłączenia) i wskaż dwie warte uwagi, bez klikania i zakupów.",
+      "dlaczego": "Ograniczasz asystenta do czytania, więc zmniejszasz ryzyko niechcianych kliknięć. Polecenie go technicznie nie blokuje, dlatego kroki z płatnością pilnuj sam."
+    },
+    {
+      "slabo": "Zrób to za mnie.",
+      "lepiej": "Chcę umówić wizytę u dentysty przez stronę przychodni. Jestem dostępna we wtorek lub czwartek po 16. Przejdź przez formularz i zatrzymaj się przed ostatnim przyciskiem „Potwierdź”, żebym sama sprawdziła dane i kliknęła. Imię i telefon podam, gdy o nie zapytasz.",
+      "dlaczego": "Wyznaczasz punkt zatrzymania przed krokiem końcowym, więc ostatnią decyzję podejmujesz Ty."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Agent w przeglądarce może paść ofiarą prompt injection: tekst na stronie podszywa się pod polecenie użytkownika."
+    }
+  ],
+  "powiazane": [
+    "agent-ai",
+    "prompt-injection",
+    "obsluga-komputera-przez-ai",
+    "wyszukiwanie-w-sieci",
+    "konektor"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "OWASP Top 10 for LLM Applications",
+      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "onboarding",
+  "haslo": "onboarding",
+  "en": "onboarding",
+  "wymowa": "onbording",
+  "inaczej": [
+    "wdrożenie klienta",
+    "wdrożenie pracownika"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pierwsze tygodnie nowej osoby lub nowego klienta, w których dostaje dostępy, wiedzę i jasne zasady, żeby ruszyć z pracą.",
+  "dluzej": "Onboarding to uporządkowane wprowadzenie kogoś do nowej sytuacji: nowego pracownika do zespołu albo klienta do usługi lub narzędzia. Zwykle obejmuje dostępy, spotkanie startowe, wyjaśnienie zasad współpracy i pierwsze małe zadanie. Dobrze zrobiony skraca czas do pierwszych efektów i zmniejsza liczbę nieporozumień.",
+  "poCo": "Wiesz, czego zażądać od software house'u na starcie współpracy i co przygotować dla nowej osoby u siebie.",
+  "przyAi": "AI może zrobić z Twoich notatek plan pierwszych dni i listę dostępów do załatwienia. Podaj, kto przychodzi, na jaką rolę i co ma umieć po miesiącu.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób plan onboardingu.",
+      "lepiej": "Za tydzień zaczyna u mnie pierwsza pracownica, będzie obsługiwać zamówienia w małym sklepie internetowym i nie zna naszych narzędzi. Przygotuj plan pierwszych pięciu dni: co pokazać, jakie dostępy założyć i jakie małe zadanie dać na koniec. Dobry plan mieści się na jednej stronie.",
+      "dlaczego": "Rola, sytuacja i oczekiwany efekt pozwalają dostać plan, a nie ogólną listę."
+    },
+    {
+      "slabo": "Jak wdrożyć klienta?",
+      "lepiej": "Prowadzę małą agencję i podpisałem umowę z nowym klientem na stronę. Napisz mail powitalny i listę rzeczy, które klient ma nam dostarczyć w pierwszym tygodniu (teksty, zdjęcia, dostępy do domeny). Ton: ciepły i rzeczowy, do 150 słów.",
+      "dlaczego": "Wiadomo, kto pisze, do kogo i po co, więc mail od razu nadaje się do wysłania."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "spotkanie-startowe",
+    "brief",
+    "handoff"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Onboarding",
+      "url": "https://en.wikipedia.org/wiki/Onboarding"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

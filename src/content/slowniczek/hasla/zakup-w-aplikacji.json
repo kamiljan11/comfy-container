@@ -1,0 +1,54 @@
+{
+  "slug": "zakup-w-aplikacji",
+  "haslo": "zakup w aplikacji",
+  "en": "in-app purchase",
+  "inaczej": [
+    "IAP",
+    "in-app purchase",
+    "płatność w aplikacji"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Płatność wykonywana wewnątrz aplikacji mobilnej przez system sklepu (App Store lub Google Play), od której sklep pobiera prowizję.",
+  "dluzej": "Aplikacja prosi sklep o zakup, sklep pobiera pieniądze od użytkownika i przekazuje aplikacji potwierdzenie, na które program odblokowuje funkcję lub treść. W ten sposób sprzedaje się subskrypcje, monety w grach i dostęp do treści cyfrowych. Sklepy pobierają od tego prowizję, a zasady, stawki i wyjątki zależą od sklepu, kraju oraz zmieniają się z czasem, więc trzeba je sprawdzić przed wyceną. Zakupy towarów fizycznych zwykle idą inną drogą, przez zwykłą bramkę płatności.",
+  "poCo": "Wiesz, że płatność w aplikacji ma własne reguły i koszt, i uwzględnisz to w cenie oraz w ofercie.",
+  "przyAi": "Zlecając AI aplikację z płatnościami, napisz, co sprzedajesz: treści cyfrowe czy fizyczne rzeczy. Od tego zależy, czy płatność ma iść przez sklep, bramkę płatności, czy obie drogi.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj płatności do aplikacji.",
+      "lepiej": "Tworzę aplikację z kursem językowym, w której użytkownik ma kupić miesięczną subskrypcję. Wyjaśnij, czy płatność musi iść przez zakup w aplikacji w App Store i Google Play, co to oznacza dla ceny przez prowizję i co sprawdzić w aktualnych regulaminach sklepów. Zamiast stawek z pamięci wskaż, gdzie je znaleźć.",
+      "dlaczego": "Prosisz o źródła i wpływ na cenę zamiast liczb z pamięci."
+    },
+    {
+      "slabo": "Czemu użytkownik widzi płatną funkcję?",
+      "lepiej": "Aplikacja ma zakup w aplikacji, a zgłoszenia mówią, że niektórzy zachowują dostęp po zwrocie pieniędzy. Opisz, jak sklepy informują serwer o zwrotach i anulowaniach i jak serwer powinien na to reagować. Wynik jako lista kontrolna dla programisty, w której każdy punkt ma krótkie uzasadnienie.",
+      "dlaczego": "Opisujesz problem i prosisz o listę z uzasadnieniami, więc programista dostaje konkretne zadania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Serwer powinien sam sprawdzić potwierdzenie zakupu u sklepu i reagować na jego powiadomienia o odnowieniu, zwrocie i anulowaniu. Stan dostępu nie powinien zależeć od tego, co twierdzi aplikacja na telefonie."
+    }
+  ],
+  "powiazane": [
+    "bramka-platnosci",
+    "sklepy-mobilne",
+    "abonament",
+    "aplikacja-natywna",
+    "webhook"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Apple Developer: In-App Purchase",
+      "url": "https://developer.apple.com/in-app-purchase/"
+    },
+    {
+      "nazwa": "Android Developers: Google Play Billing",
+      "url": "https://developer.android.com/google/play/billing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

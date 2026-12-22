@@ -1,0 +1,49 @@
+{
+  "slug": "modul",
+  "haslo": "moduł",
+  "en": "module",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobny plik albo zestaw plików z kodem, który robi jedną rzecz i udostępnia reszcie programu tylko wybrane elementy.",
+  "dluzej": "Duży program dzieli się na moduły, np. osobny do płatności, do maili i do logowania. Inne części „importują” moduł i korzystają z tego, co udostępnia, jak z szuflady z narzędziami. Wnętrze modułu pozostaje ukryte, więc można je zmienić bez ruszania reszty, o ile udostępniane elementy się nie zmienią. Moduł może być własny albo pochodzić z zewnętrznej biblioteki.",
+  "poCo": "Wiesz, dlaczego AI dzieli kod na wiele plików i co znaczy „zaimportuj moduł”.",
+  "przyAi": "AI dzieli kod na moduły i dopisuje importy. Poproś o listę modułów z jednym zdaniem o ich roli, a przy zmianach wskaż, który moduł ma się zmienić, żeby AI nie przepisywało całego programu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Uporządkuj ten kod.",
+      "lepiej": "Mam program do wystawiania ofert napisany z AI. Wszystko jest w jednym długim pliku i trudno mi się w nim połapać. Zaproponuj podział na moduły, np. dane klienta, wyliczanie cen i wysyłkę maili. Wypisz moduły z jednym zdaniem o roli każdego i dopiero potem przenieś kod. Zmiany mają być małe, żeby dało się je przejrzeć.",
+      "dlaczego": "Prosisz o plan podziału przed zmianą kodu, więc możesz go ocenić."
+    },
+    {
+      "slabo": "Dodaj płatność kartą.",
+      "lepiej": "Mam aplikację zbudowaną z modułów: klienci, zamówienia i maile. Chcę dodać płatność kartą. Powiedz, który moduł powinien to obsługiwać, czy trzeba utworzyć nowy, i które istniejące moduły się zmienią. Pracujemy etapami, więc na początku daj sam plan, bez kodu.",
+      "dlaczego": "Pytasz, gdzie ma trafić zmiana, więc AI nie rozrzuca kodu po całym projekcie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Dobry moduł chowa wnętrze za prostym, stabilnym interfejsem. Dzięki temu można go wymienić bez zmian w reszcie programu, a od tego zależy, czy kod da się utrzymywać latami."
+    }
+  ],
+  "powiazane": [
+    "biblioteka",
+    "zaleznosc",
+    "funkcja",
+    "spojnosc-i-sprzezenie",
+    "monolit-modularny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Moduły JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+    },
+    {
+      "nazwa": "Wikipedia: Modular programming",
+      "url": "https://en.wikipedia.org/wiki/Modular_programming"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

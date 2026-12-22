@@ -1,0 +1,50 @@
+{
+  "slug": "przeplyw-uzytkownika",
+  "haslo": "przepływ użytkownika",
+  "en": "user flow",
+  "inaczej": [
+    "user flow",
+    "ścieżka użytkownika",
+    "ścieżka klienta"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Opis kolejnych kroków, którymi klient przechodzi przez stronę od wejścia do celu, na przykład do zakupu.",
+  "dluzej": "To schemat lub lista: wchodzi z reklamy, ogląda produkt, dodaje do koszyka, podaje adres, płaci, dostaje potwierdzenie. Przy każdym kroku zapisuje się, co widzi i dokąd może pójść dalej, także gdy coś się nie uda. Najlepiej powstaje przed rysowaniem ekranów, bo od niego zależy, ile ekranów jest potrzebnych.",
+  "poCo": "Widzisz miejsca, w których klient się gubi, i możesz je poprawić, zanim ktoś za nie zapłaci.",
+  "przyAi": "AI projektuje ekrany sprawniej, gdy dostanie opisaną ścieżkę klienta, a nie samą listę podstron. Opisując przepływ, dopisz też, co dzieje się przy błędzie, na przykład przy odrzuconej płatności.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę sklepu.",
+      "lepiej": "Prowadzę mały sklep z ceramiką i chcę zaplanować, jak klient kupuje na mojej stronie. Opisz przepływ użytkownika od wejścia z Instagrama do potwierdzenia zamówienia, w numerowanych krokach. Przy każdym kroku napisz, co widzi klient i co może pójść nie tak. Dobry wynik zmieści się na jednej stronie, bo pokażę go grafikowi.",
+      "dlaczego": "Prosisz o kroki i miejsca błędów, więc dostajesz materiał do rozmowy z projektantem."
+    },
+    {
+      "slabo": "Sprawdź ten proces zakupu.",
+      "lepiej": "Wklejam niżej mój przepływ zakupu w sześciu krokach. Jestem właścicielem sklepu i widzę, że dużo osób odchodzi przed płatnością. Wskaż trzy miejsca, w których klient może się zniechęcić, i zaproponuj po jednej zmianie dla każdego. Pisz prostym językiem, bo nie jestem projektantem.",
+      "dlaczego": "Podajesz materiał i objaw, więc odpowiedź dotyczy Twojej ścieżki, a nie ogólnych rad."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przepływ rysuje się też dla różnych typów użytkowników osobno, bo administrator i klient przechodzą przez te same ekrany inaczej."
+    }
+  ],
+  "powiazane": [
+    "wireframe",
+    "ux-i-ui",
+    "user-story",
+    "prototyp",
+    "mvp"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Nielsen Norman Group: User Journeys vs. User Flows",
+      "url": "https://www.nngroup.com/articles/user-journeys-vs-user-flows/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

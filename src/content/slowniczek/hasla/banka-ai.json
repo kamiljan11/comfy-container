@@ -1,0 +1,43 @@
+{
+  "slug": "banka-ai",
+  "haslo": "bańka AI",
+  "en": "AI bubble",
+  "inaczej": [
+    "AI bubble",
+    "bańka inwestycyjna w AI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Obawa, że wyceny firm AI i wydatki na AI urosły szybciej niż zyski i że ceny kiedyś gwałtownie spadną.",
+  "dluzej": "Bańka to sytuacja, gdy ceny akcji i inwestycje rosną głównie dlatego, że wszyscy liczą na dalsze wzrosty, a nie dlatego, że firmy tyle zarabiają. Przy AI chodzi o ogromne wydatki na centra danych i specjalne układy do liczenia oraz o wysokie wyceny firm, które jeszcze nie zarabiają porównywalnie. Czy to już bańka, specjaliści się spierają. Często porównuje się ją do internetu około roku 2000: technologia przetrwała, ale wiele firm upadło. Bańka nie oznacza, że sama technologia jest bezwartościowa.",
+  "poCo": "Rozumiesz nagłówki o „pęknięciu bańki” i wiesz, że cena akcji firmy to opinia inwestorów o jej przyszłości, a sama w sobie nie mówi, czy narzędzie jest dobre.",
+  "przyAi": "Narzędzia AI, na których opierasz pracę, tworzą firmy zależne od pieniędzy inwestorów. Warto mieć plan B: zapisuj swoje dane poza narzędziem, nie wiąż całego procesu z jednym dostawcą i licz się ze zmianą cen czy zasad.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy AI to bańka?",
+      "lepiej": "Mam małą firmę szkoleniową i zastanawiam się, czy kupić roczny abonament narzędzia AI, bo czytam o bańce AI. Wyjaśnij prostym językiem, co znaczy bańka na rynku, jakie są argumenty za tym, że to bańka, a jakie przeciw. Na końcu daj mi trzy pytania, które powinienem sobie zadać przed zakupem. Odpowiedź w maksymalnie 200 słowach.",
+      "dlaczego": "Podajesz swoją sytuację i prosisz o argumenty obu stron, więc dostajesz rozeznanie zamiast jednej opinii."
+    },
+    {
+      "slabo": "Co jak ta firma upadnie?",
+      "lepiej": "Cały mój zespół korzysta z jednego narzędzia AI i obawiam się, że jego dostawca może upaść albo mocno podnieść ceny. Przygotuj listę kontrolną na jedną stronę: co mam zapisywać i eksportować, jak sprawdzić zamienniki i po czym poznam, że czas zmienić narzędzie.",
+      "dlaczego": "Opisujesz ryzyko i oczekiwany format, więc odpowiedź jest planem działania, a nie ogólnikiem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "big-tech",
+    "centrum-danych",
+    "sztuczna-inteligencja",
+    "model-graniczny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Economic bubble",
+      "url": "https://en.wikipedia.org/wiki/Economic_bubble"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

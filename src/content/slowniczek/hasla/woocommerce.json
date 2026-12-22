@@ -1,0 +1,48 @@
+{
+  "slug": "woocommerce",
+  "haslo": "WooCommerce",
+  "czescMowy": "rzecz.",
+  "krotko": "Darmowy dodatek do WordPressa, który zamienia zwykłą stronę w sklep internetowy.",
+  "dluzej": "WordPress to popularny program do prowadzenia stron. WooCommerce dokłada do niego produkty, koszyk, zamówienia i płatności. Sam dodatek jest darmowy, ale sklep kosztuje: potrzebne jest miejsce na serwerze, często płatne rozszerzenia i opłaty operatora płatności. Sklep działa na Twoim hostingu, więc Ty (lub firma, która go prowadzi) odpowiadasz za aktualizacje, kopie zapasowe i szybkość.",
+  "poCo": "Wiesz, że „darmowy sklep” ma koszty utrzymania, i możesz je porównać z gotowymi platformami.",
+  "przyAi": "Gdy AI proponuje WooCommerce, dopytaj, kto będzie robił aktualizacje i kopie. AI chętnie opisuje instalację, ale o obowiązkach po starcie trzeba zapytać osobno.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi sklep na WordPressie.",
+      "lepiej": "Chcę uruchomić sklep z biżuterią (około 50 produktów) na WordPressie z WooCommerce. Nie jestem programistą. Napisz, co kupić i skonfigurować po kolei, ile to orientacyjnie kosztuje miesięcznie i co będę musiał robić regularnie po starcie. Na końcu wypisz trzy rzeczy, które najczęściej sprawiają kłopot początkującym.",
+      "dlaczego": "Pytasz o koszty i obowiązki po starcie, nie tylko o instalację."
+    },
+    {
+      "slabo": "WooCommerce czy Shopify?",
+      "lepiej": "Prowadzę małą firmę i chcę sklep internetowy z około 100 produktami. Mam podstawową wiedzę o WordPressie, ale nie mam czasu na aktualizacje. Porównaj WooCommerce i Shopify pod kątem kosztów w pierwszym roku, czasu obsługi i możliwości przeniesienia sklepu w przyszłości. Zakończ rekomendacją dla mojej sytuacji.",
+      "dlaczego": "Podajesz ograniczenie (brak czasu na aktualizacje), więc rekomendacja ma kryterium."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "WooCommerce działa na Twoim hostingu i trzyma produkty oraz zamówienia w bazie danych strony. Daje dużą kontrolę nad kodem, ale to Ty dbasz o wersje WordPressa i wtyczek, kopie zapasowe oraz wydajność."
+    }
+  ],
+  "powiazane": [
+    "wordpress",
+    "wtyczka",
+    "sklep-internetowy",
+    "shopify",
+    "hosting"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "WooCommerce, strona oficjalna",
+      "url": "https://woocommerce.com/"
+    },
+    {
+      "nazwa": "Wikipedia: WooCommerce",
+      "url": "https://en.wikipedia.org/wiki/WooCommerce"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

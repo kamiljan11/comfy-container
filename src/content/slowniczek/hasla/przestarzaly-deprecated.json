@@ -1,0 +1,49 @@
+{
+  "slug": "przestarzaly-deprecated",
+  "haslo": "przestarzały",
+  "en": "deprecated",
+  "inaczej": [
+    "wycofywane z użycia",
+    "oznaczone do usunięcia"
+  ],
+  "czescMowy": "przym.",
+  "krotko": "O funkcji albo wersji, która jeszcze działa, ale autorzy odradzają jej używanie i zapowiadają usunięcie.",
+  "dluzej": "Autor biblioteki albo usługi oznacza tak rzecz, którą z czasem zastąpi czymś nowym. Na razie stary sposób działa, więc program się uruchamia, a w konsoli lub dokumentacji pojawia się ostrzeżenie. W którejś z kolejnych wersji stara funkcja może zniknąć i wtedy kod, który z niej korzysta, przestanie działać. Podobnie dostawcy usług AI ogłaszają wycofanie starszych modeli i wersji API z terminem, po którym przestają odpowiadać.",
+  "poCo": "Rozumiesz ostrzeżenie „deprecated” i wiesz, że to zapowiedź przyszłej awarii, na którą masz jeszcze czas.",
+  "przyAi": "AI uczyło się na starszych tekstach, więc potrafi zaproponować funkcję, która już jest przestarzała. Poproś o rozwiązanie zgodne z aktualną dokumentacją i podaj wersję biblioteki, której używasz.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw ostrzeżenie w konsoli.",
+      "lepiej": "Mam stronę zbudowaną z pomocą AI i w konsoli widzę ostrzeżenie, że pewna funkcja jest „deprecated”. Wklejam je niżej razem z fragmentem kodu. Wyjaśnij prostym językiem, co to ostrzeżenie znaczy, do kiedy stary sposób będzie działał i czym go zastąpić. Zaproponuj poprawkę zgodną z aktualną dokumentacją tej biblioteki.",
+      "dlaczego": "Wklejasz ostrzeżenie i prosisz o aktualną dokumentację, więc nie dostajesz kolejnego starego rozwiązania."
+    },
+    {
+      "slabo": "Czy mogę dalej używać tego modelu?",
+      "lepiej": "Moja firma ma automatyzację, która wysyła zapytania do jednego z modeli AI przez API. Dostałem mail, że ten model zostanie wycofany. Powiedz, jak sprawdzić termin wycofania w dokumentacji dostawcy i co przetestować po zmianie modelu, żeby odpowiedzi nadal były dobre. Podaj listę kroków.",
+      "dlaczego": "Podajesz sytuację i prosisz o kroki, więc dostajesz plan zamiast ogólnej rady."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Dostawcy zwykle podają okres przejściowy i datę usunięcia. Warto, żeby testy zgłaszały ostrzeżenia o przestarzałych funkcjach, bo wtedy wykryjesz je przed zmianą wersji, a nie po awarii."
+    }
+  ],
+  "powiazane": [
+    "zmiana-lamiaca-zgodnosc",
+    "biblioteka",
+    "aktualizacja-oprogramowania",
+    "wersjonowanie",
+    "api"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Deprecation",
+      "url": "https://en.wikipedia.org/wiki/Deprecation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

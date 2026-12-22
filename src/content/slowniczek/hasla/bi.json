@@ -1,0 +1,48 @@
+{
+  "slug": "bi",
+  "haslo": "BI",
+  "en": "business intelligence",
+  "inaczej": [
+    "business intelligence",
+    "raportowanie zarządcze"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Zbieranie danych z różnych systemów firmy i pokazywanie ich w raportach i wskaźnikach, żeby łatwiej podejmować decyzje.",
+  "dluzej": "Dane z różnych systemów (sprzedaż, magazyn, księgowość) trafiają do jednego miejsca, gdzie się je porządkuje i łączy. Narzędzia takie jak Power BI czy Tableau łączą się ze źródłami, odświeżają dane i rysują panele dla zarządu. Wykres to tylko wierzchołek góry lodowej: dużo pracy to wspólne definicje liczb, np. co dokładnie znaczy „sprzedaż”.",
+  "poCo": "Rozumiesz oferty na raporty i panele dla zarządu i wiesz, że najwięcej pracy zwykle zajmuje przygotowanie danych.",
+  "przyAi": "AI potrafi zaplanować raport i opisać wskaźniki, ale liczby w nim pochodzą z Twoich danych. Zanim zlecisz raport, ustal, skąd bierze się każda liczba i kto odpowiada za jej poprawność.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób nam raporty.",
+      "lepiej": "Prowadzę sieć trzech salonów fryzjerskich. Rezerwacje mamy w jednym programie, koszty w arkuszu. Chcę raz w tygodniu widzieć na jednej stronie przychód na salon, liczbę wizyt i najczęstsze usługi. Zanim zaproponujesz narzędzie BI, zadaj mi pytania o to, skąd biorą się dane i kto będzie to oglądał.",
+      "dlaczego": "Opisujesz dane, odbiorców i cel, więc AI proponuje rozwiązanie do Twojej sytuacji."
+    },
+    {
+      "slabo": "Co to jest Power BI w tej ofercie?",
+      "lepiej": "Dostałem od software house'u ofertę na wdrożenie Power BI i wklejam ją niżej. Jestem właścicielem firmy handlowej i nie znam IT. Wyjaśnij prostym językiem, co dostanę, jakie dane trzeba podłączyć i które pozycje to porządkowanie danych, a które same wykresy. Dodaj pięć pytań do wykonawcy.",
+      "dlaczego": "Prosisz o rozdzielenie danych od wykresów i o pytania do wykonawcy, więc widzisz, za co płacisz."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "dashboard",
+    "warstwa-raportowa",
+    "kpi",
+    "baza-danych",
+    "csv"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Business intelligence",
+      "url": "https://en.wikipedia.org/wiki/Business_intelligence"
+    },
+    {
+      "nazwa": "Microsoft Learn: Czym jest Power BI",
+      "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

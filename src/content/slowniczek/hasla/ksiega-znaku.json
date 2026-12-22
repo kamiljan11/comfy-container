@@ -1,0 +1,47 @@
+{
+  "slug": "ksiega-znaku",
+  "haslo": "księga znaku",
+  "en": "brand book, style guide",
+  "inaczej": [
+    "brand book",
+    "brandbook",
+    "style guide",
+    "księga identyfikacji wizualnej",
+    "brand identity guide"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dokument z zasadami wyglądu marki: logo, kolory, czcionki i sposób ich używania.",
+  "dluzej": "Zapisuje, jak wygląda logo, ile ma mieć wolnego miejsca wokół siebie, jakie kolory i czcionki są dozwolone i jak z nich korzystać na stronie, ulotce czy w mediach społecznościowych. Dzięki niej różne osoby robią materiały w tym samym stylu. Programista bierze z niej konkretne kody kolorów i nazwy czcionek, więc im dokładniejsza, tym mniej pytań.",
+  "poCo": "Wiesz, co dać projektantom i programistom, żeby strona wyglądała jak Twoja marka, a nie jak szablon.",
+  "przyAi": "AI łatwiej trzyma się stylu, gdy wkleisz mu kolory i czcionki z księgi znaku, choć generatory obrazów nie zawsze trafią dokładny odcień. Podawaj te zasady w każdym zleceniu graficznym i porównuj wynik z księgą.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę w moich kolorach.",
+      "lepiej": "Mam małą firmę sprzątającą i buduję z Tobą stronę. Wklejam niżej kolory z mojej księgi znaku (kody) oraz nazwy dwóch czcionek. Zbuduj układ strony głównej, który używa tylko tych kolorów i czcionek, a w krótkim opisie napisz, gdzie którego użyłeś. Chcę, żeby wyglądała tak samo jak moje ulotki.",
+      "dlaczego": "Podajesz konkretne kody i cel spójności, więc AI nie wymyśla własnej palety."
+    },
+    {
+      "slabo": "Ułóż mi księgę znaku.",
+      "lepiej": "Zakładam pracownię ceramiki i mam logo, ale nie mam żadnych zasad wyglądu. Zaproponuj zawartość prostej księgi znaku na dwie strony: kolory z kodami, dwie czcionki, minimalny rozmiar logo i przykład użycia. Jestem grafikiem-amatorem. Dobry wynik zawiera krótkie uzasadnienie każdego wyboru, żebym go ocenił.",
+      "dlaczego": "Prosisz o uzasadnienie wyborów, więc możesz je świadomie przyjąć lub poprawić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "figma",
+    "ui-ux-designer",
+    "ux-i-ui",
+    "wireframe",
+    "prototyp"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Style guide",
+      "url": "https://en.wikipedia.org/wiki/Style_guide"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

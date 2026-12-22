@@ -1,0 +1,39 @@
+{
+  "slug": "subdomena",
+  "haslo": "subdomena",
+  "en": "subdomain",
+  "czescMowy": "rzecz.",
+  "krotko": "Dopisek przed nazwą strony, na przykład blog w blog.firma.pl, który może prowadzić do osobnego miejsca.",
+  "dluzej": "Adres strony składa się z kawałków rozdzielonych kropkami. Kawałek po lewej od nazwy firmy to subdomena. W ustawieniach domeny, u firmy, która nią zarządza, tworzysz osobny wpis i wskazujesz, dokąd ma prowadzić. Dzięki temu strona główna może być w jednym miejscu, sklep w drugim, a blog w trzecim, choć wszystko wygląda jak jedna marka.",
+  "poCo": "Wiesz, że „podepnij to pod subdomenę” oznacza nowy adres w tej samej domenie, i możesz go zamówić bez kupowania nowej domeny.",
+  "przyAi": "Gdy prosisz AI o nową aplikację, zaplanuj jej adres. Napisz, czy ma działać pod subdomeną, bo wtedy AI poda wpis do ustawień domeny, a nie sam kod.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Chcę osobny adres dla sklepu.",
+      "lepiej": "Mam stronę firmy pod adresem firma.pl i chcę dodać sklep pod adresem sklep.firma.pl. Nie znam się na informatyce. Opisz, co to jest subdomena, i krok po kroku, co zmienić w ustawieniach domeny, żeby ten adres prowadził do systemu sklepu. Zapytaj mnie najpierw, gdzie trzymam domenę.",
+      "dlaczego": "Podajesz adresy, a prośba o pytanie o rejestratora daje instrukcję dopasowaną do Ciebie."
+    },
+    {
+      "slabo": "Subdomena nie działa.",
+      "lepiej": "Dodałem subdomenę blog.firma.pl, ale po godzinie nadal nie otwiera się strona. Prowadzę małą firmę i nie jestem informatykiem. Wymień po kolei, co mogło pójść nie tak i jak sprawdzić każdą rzecz w ustawieniach domeny. Podaj też, ile zwykle czeka się na zmiany.",
+      "dlaczego": "Prosisz o listę przyczyn w kolejności i o czas oczekiwania, więc wiesz, kiedy to normalne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "domena-dns-tls",
+    "rekord-dns",
+    "hosting",
+    "url-i-https"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Subdomain, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Subdomain"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

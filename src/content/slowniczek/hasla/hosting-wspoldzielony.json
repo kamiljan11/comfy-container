@@ -1,0 +1,44 @@
+{
+  "slug": "hosting-wspoldzielony",
+  "haslo": "hosting współdzielony",
+  "en": "shared hosting",
+  "inaczej": [
+    "shared hosting",
+    "tani hosting"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Tania usługa, w której Twoja strona leży na tym samym komputerze w centrum danych co strony wielu innych klientów.",
+  "dluzej": "Hostingodawca wynajmuje jeden duży komputer, który jest stale podłączony do internetu, wielu klientom naraz. Każdy ma swoje miejsce na pliki, ale moc i pamięć są wspólne, a ustawienia narzucone z góry. Dlatego jest tani i prosty, ale przy większym ruchu strona może zwalniać, a wielu programów nie da się tam zainstalować.",
+  "poCo": "Wiesz, skąd bierze się niska cena i dlaczego strona na takim hostingu potrafi zwolnić albo nie obsłużyć nowej funkcji.",
+  "przyAi": "Gdy AI zbuduje Ci coś, co wymaga własnego programu na serwerze, taki hosting może to uniemożliwić. Zapytaj AI o wymagania i sprawdź, czy Twój plan je spełnia.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten hosting wystarczy?",
+      "lepiej": "Mam stronę wizytówkę mojego warsztatu na hostingu współdzielonym za kilkanaście złotych miesięcznie. Chcę dodać rezerwację wizyt online, którą zbudowała mi AI w nowoczesnym frameworku. Napisz prostym językiem, czy taki hosting zwykle to udźwignie i jakie pytania zadać dostawcy, zanim cokolwiek wgram.",
+      "dlaczego": "Wskazanie typu hostingu i planowanej funkcji daje listę pytań, które oszczędzą nieudanego wdrożenia."
+    },
+    {
+      "slabo": "Zmień hosting.",
+      "lepiej": "Chcę przenieść stronę firmową z hostingu współdzielonego do innego dostawcy bez przerwy w działaniu. Nie jestem programistą. Przygotuj listę kontrolną: co skopiować, co zrobić z domeną i pocztą firmową, co sprawdzić po przeniesieniu. Dobry wynik to lista do odhaczania.",
+      "dlaczego": "Wymienienie domeny i poczty zwraca uwagę na elementy, które najczęściej się zapomina."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "hosting",
+    "vps",
+    "serwer",
+    "domena-dns-tls",
+    "poczta-firmowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Shared web hosting service",
+      "url": "https://en.wikipedia.org/wiki/Shared_web_hosting_service"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

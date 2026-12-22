@@ -1,0 +1,54 @@
+{
+  "slug": "node-js",
+  "haslo": "Node.js",
+  "en": "Node.js",
+  "wymowa": "nołd dżej-es",
+  "inaczej": [
+    "Node",
+    "nodejs"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program pozwalający uruchamiać kod JavaScript poza przeglądarką, np. na serwerze albo na Twoim komputerze.",
+  "dluzej": "JavaScript powstał do przeglądarek. Node.js zawiera silnik JavaScriptu (V8, ten sam co w Chrome) i dodaje możliwości, których przeglądarka nie daje, np. czytanie plików z dysku i uruchomienie serwera przyjmującego zapytania z sieci. Dzięki temu w jednym języku można napisać zarówno stronę, jak i jej serwer. Wiele narzędzi do budowania stron z AI wymaga Node.js, bo korzysta z npm, instalowanego razem z nim programu do pobierania gotowych bibliotek.",
+  "poCo": "Wiesz, czemu instrukcje AI każą zainstalować Node.js i co on robi na Twoim komputerze.",
+  "przyAi": "AI często zaczyna instrukcję od „zainstaluj Node.js”. Zapytaj, jaka wersja jest potrzebna, i sprawdź swoją poleceniem node -v, bo niezgodna wersja to częsta przyczyna błędów przy uruchamianiu projektu.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie działa npm.",
+      "lepiej": "Próbuję uruchomić projekt strony od AI i w terminalu pojawia się komunikat, że polecenie npm nie istnieje. Używam Windowsa i jestem początkujący. Wyjaśnij, czy to znaczy, że nie mam Node.js, jak to sprawdzić i jak zainstalować właściwą wersję ze strony producenta. Opisz kroki po kolei i napisz, po czym poznam sukces.",
+      "dlaczego": "Podajesz system i poziom, więc kroki są dopasowane i weryfikowalne."
+    },
+    {
+      "slabo": "Czy potrzebuję serwera?",
+      "lepiej": "Mój software house proponuje backend w Node.js. Jestem właścicielem sklepu internetowego. Wyjaśnij prostym językiem, co to znaczy, jakie są zalety i ryzyka tej technologii oraz jakie pytania zadać wykonawcy o utrzymanie i aktualizacje. Odpowiedź ma być krótka, do jednej strony.",
+      "dlaczego": "Prosisz o zalety, ryzyka i pytania, więc możesz rozmawiać z wykonawcą jak partner."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Node.js obsługuje wiele zapytań naraz dzięki pętli zdarzeń i operacjom asynchronicznym. Ciężkie obliczenia w jednym wątku mogą zablokować pozostałe zapytania."
+    }
+  ],
+  "powiazane": [
+    "npm",
+    "html-i-javascript",
+    "jezyk-programowania",
+    "serwer",
+    "terminal"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Node.js",
+      "url": "https://nodejs.org/"
+    },
+    {
+      "nazwa": "Wikipedia: Node.js",
+      "url": "https://en.wikipedia.org/wiki/Node.js"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

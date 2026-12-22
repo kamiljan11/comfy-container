@@ -1,0 +1,49 @@
+{
+  "slug": "newsletter",
+  "haslo": "newsletter",
+  "en": "newsletter",
+  "inaczej": [
+    "biuletyn",
+    "list do subskrybentów"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wiadomość mailowa wysyłana regularnie do osób, które same się na nią zapisały.",
+  "dluzej": "Newsletter to cykliczna wiadomość do zapisanych odbiorców, np. raz w tygodniu z nowościami firmy albo poradą. Adresy trafiają na listę, gdy ktoś sam się zapisze i wyrazi zgodę, a każdy list powinien dawać prostą możliwość rezygnacji. Wysyła się go zwykle przez specjalne narzędzie, które pilnuje zgód, pokazuje statystyki (np. ile osób kliknęło w link) i pomaga, by wiadomości nie trafiały do spamu.",
+  "poCo": "Masz własny kanał do klientów, którego nie kontroluje portal społecznościowy, i wiesz, jak go zbudować zgodnie z przepisami.",
+  "przyAi": "AI napisze szkic numeru i temat maila, ale listę adresów i zgody prowadzisz Ty. Nie wklejaj do czatu cudzych adresów, jeśli nie wiesz, czy wolno Ci je tam przekazywać.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz newsletter.",
+      "lepiej": "Prowadzę księgarnię osiedlową i raz w miesiącu wysyłam list do około 300 stałych klientów. Napisz szkic numeru na grudzień: krótkie powitanie, trzy polecane książki na prezent (tytuły wstawię), jedno zdanie o godzinach w święta i zaproszenie na spotkanie autorskie. Ton ciepły i osobisty, całość do 250 słów, żeby dało się ją przeczytać na telefonie w minutę.",
+      "dlaczego": "Podajesz odbiorców, treść i długość, więc szkic jest od razu użyteczny."
+    },
+    {
+      "slabo": "Jak zbudować listę mailową?",
+      "lepiej": "Mam studio jogi i chcę zacząć zbierać adresy do newslettera. Zaproponuj trzy sposoby zachęcenia ludzi do zapisu (np. darmowa lekcja próbna, krótki poradnik) i krótki tekst formularza zapisu ze zgodą, napisany zrozumiałym językiem. Wskaż, jakie informacje o zapisie i rezygnacji powinny się w nim znaleźć, a które sprawdzę jeszcze z prawnikiem.",
+      "dlaczego": "Prosisz o gotowy tekst i listę rzeczy do weryfikacji, więc wiesz, co jest ogólne, a co wymaga prawnika."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Podwójne potwierdzenie (double opt-in): po zapisie przychodzi mail z linkiem, który trzeba kliknąć, co potwierdza adres i zgodę."
+    }
+  ],
+  "powiazane": [
+    "e-mail-marketing",
+    "cold-e-mail",
+    "rodo",
+    "crm",
+    "content-marketing"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Newsletter”",
+      "url": "https://en.wikipedia.org/wiki/Newsletter"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "ruch-organiczny",
+  "haslo": "ruch organiczny",
+  "en": "organic traffic",
+  "inaczej": [
+    "ruch z Google",
+    "ruch niepłatny"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wejścia na stronę ze zwykłych wyników wyszukiwarki, bez opłaty za każde kliknięcie.",
+  "dluzej": "Gdy ktoś wpisze hasło w wyszukiwarkę i kliknie zwykły wynik, a nie reklamę, to jest ruch organiczny. Pojawia się, gdy wyszukiwarka uzna stronę za dobrą odpowiedź na pytanie, więc zależy od treści, jej jakości i budowy strony. Budowanie go trwa dłużej niż płatne reklamy, ale wejścia nie kończą się z chwilą, gdy przestajesz płacić. Pomiar widać w Google Search Console i w narzędziu analitycznym.",
+  "poCo": "Wiesz, jak odróżnić wejścia z reklam od wejść „za darmo” i dlaczego pierwsze efekty pracy nad treścią przychodzą po tygodniach.",
+  "przyAi": "Prosząc AI o artykuły na bloga, napisz, dla jakich pytań klientów mają być i kto je czyta. Wyniki sprawdzaj w danych ze Search Console, bo AI sama nie wie, czy tekst przyciągnie ruch.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Chcę więcej wejść z Google.",
+      "lepiej": "Prowadzę gabinet fizjoterapii w Rzeszowie i mam stronę z samą ofertą. Chcę zwiększyć ruch organiczny. Zaproponuj pięć tematów wpisów na bloga, które odpowiadają na pytania pacjentów, i opisz, jak sprawdzić po trzech miesiącach, czy to działa. Pisz prostym językiem.",
+      "dlaczego": "Podajesz branżę i miasto, więc tematy są dla Twoich klientów, a nie ogólne."
+    },
+    {
+      "slabo": "Spadł ruch na stronie.",
+      "lepiej": "Prowadzę sklep internetowy i wejścia na moją stronę z wyszukiwarki spadły w tym miesiącu o jedną trzecią. Wklejam niżej dane z narzędzia analitycznego z dwóch miesięcy. Wskaż możliwe przyczyny, od najbardziej prawdopodobnej, i podaj, jak sprawdzić każdą w Google Search Console. Jeśli czegoś nie da się ocenić z tych danych, napisz, czego potrzebujesz.",
+      "dlaczego": "Wklejasz dane i prosisz o wskazanie braków, więc diagnoza ma oparcie w faktach."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "seo",
+    "google-search-console",
+    "analityka-internetowa",
+    "slowa-kluczowe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Podstawy SEO, Google Search Central",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "nazwa": "Organic search, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Organic_search"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

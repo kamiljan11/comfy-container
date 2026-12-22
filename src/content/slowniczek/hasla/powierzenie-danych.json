@@ -1,0 +1,46 @@
+{
+  "slug": "powierzenie-danych",
+  "haslo": "umowa powierzenia przetwarzania danych (DPA)",
+  "en": "data processing agreement, DPA",
+  "inaczej": [
+    "DPA",
+    "umowa powierzenia",
+    "umowa powierzenia danych",
+    "umowa powierzenia przetwarzania"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Umowa, w której firma zlecająca pozwala dostawcy przetwarzać dane osobowe swoich klientów i określa, na jakich zasadach.",
+  "dluzej": "Gdy Twoja firma jest administratorem danych, a dostawca przetwarza je w Twoim imieniu (sklep, system rezerwacji, narzędzie AI), RODO wymaga pisemnej umowy powierzenia. Określa ona cel i zakres przetwarzania, rodzaje danych, zabezpieczenia i podwykonawców. Dostawca ma przetwarzać dane tylko na Twoje polecenie i zgłosić Ci incydent. Odpowiedzialność za wybór rzetelnego dostawcy nadal ponosisz Ty.",
+  "poCo": "Wiesz, kiedy potrzebujesz takiej umowy i o co zapytać dostawcę, zanim zaczniesz wprowadzać dane klientów.",
+  "przyAi": "Zanim wkleisz do narzędzia AI dane klientów, sprawdź, czy dostawca oferuje umowę powierzenia i czy rozmowy nie służą do uczenia modeli. Konta prywatne zwykle takiej umowy nie obejmują.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebuję umowy z dostawcą?",
+      "lepiej": "Prowadzę małą firmę usługową i chcę używać narzędzia AI do odpowiadania na maile klientów. W mailach są imiona, adresy i opisy zleceń. Wyjaśnij prostym językiem, czy będę potrzebował umowy powierzenia i co powinno się w niej znaleźć. Dodaj listę pytań do dostawcy. Zaznacz, że to nie jest porada prawna.",
+      "dlaczego": "Podajesz, jakie dane i w jakim celu, więc odpowiedź dotyczy Twojej sytuacji."
+    },
+    {
+      "slabo": "Sprawdź tę umowę.",
+      "lepiej": "Dostałem od dostawcy systemu rezerwacji umowę powierzenia danych (wklejam ją niżej). Nie jestem prawnikiem. Wypisz w punktach, co w niej dostawca bierze na siebie, jakie ma prawa do podwykonawców, w ciągu ilu godzin zgłasza incydent i co dzieje się z danymi po zakończeniu współpracy. Zaznacz fragmenty, które warto pokazać prawnikowi.",
+      "dlaczego": "Prosisz o wyciągnięcie kluczowych punktów i wskazanie spraw dla prawnika."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "rodo",
+    "dane-osobowe",
+    "prywatnosc-w-czacie",
+    "wyciek-danych",
+    "polityka-prywatnosci"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "RODO, art. 28 (podmiot przetwarzający)",
+      "url": "https://gdpr-info.eu/art-28-gdpr/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

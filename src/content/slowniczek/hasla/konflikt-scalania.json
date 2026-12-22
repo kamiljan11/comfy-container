@@ -1,0 +1,48 @@
+{
+  "slug": "konflikt-scalania",
+  "haslo": "konflikt scalania",
+  "en": "merge conflict",
+  "inaczej": [
+    "konflikt merge"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sytuacja, gdy Git nie potrafi sam połączyć dwóch zmian, bo dotyczą tego samego fragmentu pliku.",
+  "dluzej": "Gdy dwie osoby (albo Ty i AI w dwóch gałęziach) zmienią te same linie pliku, Git przy łączeniu nie wie, którą wersję wybrać. Zatrzymuje się i zaznacza w pliku oba warianty znacznikami <<<<<<<, ======= i >>>>>>>. Ktoś musi zdecydować, co zostaje: jedna wersja, druga albo połączenie obu. Dopiero potem można zapisać wynik. Konflikt nie oznacza awarii, to prośba o decyzję człowieka.",
+  "poCo": "Nie wpadasz w panikę, gdy w pliku pojawiają się dziwne znaczniki, i wiesz, że trzeba zdecydować, którą wersję zachować.",
+  "przyAi": "AI sprawnie rozwiązuje proste konflikty, ale nie zna Twoich intencji. Napisz, która zmiana jest ważniejsza, a po rozwiązaniu sprawdź, czy zachowano obie potrzebne rzeczy i czy program wciąż działa.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw konflikt.",
+      "lepiej": "Przy łączeniu gałęzi dostałem konflikt w pliku cennik.html. Jedna zmiana poprawia ceny usług, druga dodaje nowy pakiet i obie są potrzebne. Wklejam plik ze znacznikami konfliktu niżej. Połącz obie zmiany w jedną wersję i wypisz, co wybrałeś w każdym miejscu konfliktu, żebym mógł to sprawdzić.",
+      "dlaczego": "Mówisz, że obie zmiany są potrzebne, więc AI łączy je zamiast wybierać jedną."
+    },
+    {
+      "slabo": "Co znaczą te znaczniki w pliku?",
+      "lepiej": "W moim pliku pojawiły się linie z <<<<<<< HEAD i >>>>>>>. Nie jestem programistą. Wyjaśnij prostym językiem, co znaczy każda część, skąd się wzięły i jak je bezpiecznie usunąć w edytorze. Na końcu napisz, jak upewnić się, że strona wciąż działa.",
+      "dlaczego": "Opisujesz swoją rolę i prosisz o kontrolę końcową."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Częstym źródłem konfliktów są długo żyjące gałęzie i pliki generowane automatycznie, np. pliki blokady zależności. Krótsze gałęzie i częste włączanie zmian z głównej gałęzi ograniczają ich liczbę."
+    }
+  ],
+  "powiazane": [
+    "merge",
+    "galaz",
+    "git",
+    "pull-request",
+    "push-i-pull"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Git: dokumentacja git-merge",
+      "url": "https://git-scm.com/docs/git-merge"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}
