@@ -6,6 +6,8 @@
  * and deletes caches starting with "slw-" (docs/RUNBOOK.md › Słowniczek PWA).
  * Bump VERSION when the caching rules change; old caches are deleted on activate. */
 const VERSION = "v1";
+// the same number as PRECACHE_MAX in src/lib/slowniczek/pwa.ts (pwa.test.ts fails when they differ)
+const PRECACHE_MAX = 800;
 const PAGES = `slw-pages-${VERSION}`;
 const ASSETS = `slw-assets-${VERSION}`;
 const FONTS = `slw-fonts-${VERSION}`;
@@ -79,7 +81,9 @@ async function precache(urls) {
 self.addEventListener("message", (event) => {
   const data = event.data;
   if (data && data.type === "precache" && Array.isArray(data.urls)) {
-    event.waitUntil(precache(data.urls.filter((u) => typeof u === "string").slice(0, 800)));
+    event.waitUntil(
+      precache(data.urls.filter((u) => typeof u === "string").slice(0, PRECACHE_MAX)),
+    );
   }
 });
 
