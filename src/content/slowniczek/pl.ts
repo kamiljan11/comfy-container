@@ -26,6 +26,12 @@ export const hero = {
   followAfter: ", żeby być na bieżąco z serią.",
 };
 
+/** Polish plural: 1 hasło, 2-4 hasła (but 12-14 haseł), 5+ haseł, 22 hasła. */
+export function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  return n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+}
+
 export const ui = {
   dayLabel: "Słowo dnia",
   englishShort: "ang.",
@@ -47,8 +53,7 @@ export const ui = {
   all: "Wszystkie",
   levelLabel: "Poziom",
   azLabel: "Wszystkie słowa",
-  count: (n: number) =>
-    `${n} ${n === 1 ? "hasło" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "hasła" : "haseł"}`,
+  count: (n: number) => `${n} ${plural(n, "hasło", "hasła", "haseł")}`,
   empty: "Nie ma jeszcze takiego słowa. Zaproponuj je niżej, a może trafi do słowniczka.",
   whyLabel: "Po co to znać",
   whyAiLabel: "Dlaczego to ważne przy pracy z AI",
@@ -172,4 +177,49 @@ export const approve = {
     "save-failed": "Resend nie przyjął kontaktu. Spróbuj jeszcze raz za chwilę.",
     other: "Coś poszło nie tak. Spróbuj jeszcze raz.",
   },
+};
+
+/** /slowniczek/mapa: the dictionary as a network. */
+export const mapa = {
+  metaTitle: "Mapa słów: jak hasła łączą się ze sobą | Słowniczek EJ AJ",
+  metaDescription:
+    "Wszystkie hasła słowniczka na jednej mapie. W środku słowa, które padają w każdej rozmowie z AI, dalej to, co z nimi powiązane. Kliknij punkt, żeby zobaczyć hasło i jego sąsiadów.",
+  title: "Mapa słów",
+  lead: "Każdy punkt to jedno hasło, każda linia to powiązanie między dwoma hasłami. W środku są słowa, które padają w każdej rozmowie z AI. Im dalej od środka, tym więcej kroków dzieli hasło od tych słów.",
+  linkFromIndex: "Zobacz mapę słów",
+  find: "Znajdź hasło na mapie",
+  findHint: "Wpisz początek słowa i wybierz z listy.",
+  noSuchWord: "Nie ma takiego hasła na mapie. Sprawdź pisownię albo wybierz z listy.",
+  noCategories: "Wszystkie działy są ukryte. Zaznacz choć jeden, żeby zobaczyć punkty.",
+  pick: "Kliknij punkt na mapie albo znajdź hasło powyżej. Klawisz Esc odznacza hasło.",
+  open: "Otwórz hasło",
+  clear: "Odznacz",
+  linkedWith: "Powiązane hasła",
+  legend: "Kroki od środka",
+  steps: (n: number) =>
+    n === 0
+      ? "środek: słowa z każdej rozmowy z AI"
+      : `${n} ${plural(n, "krok", "kroki", "kroków")}`,
+  stepsOf: (n: number | undefined) =>
+    n === undefined
+      ? "Nie łączy się ze środkiem mapy."
+      : n === 0
+        ? "W środku mapy: pada w każdej rozmowie z AI."
+        : `${n} ${plural(n, "krok", "kroki", "kroków")} od środka mapy.`,
+  links: (n: number) => `${n} ${plural(n, "powiązanie", "powiązania", "powiązań")}`,
+  zoomStep: (now: number, of: number) => `Powiększenie ${now} z ${of}`,
+  categories: "Pokaż działy:",
+  zoom: "Powiększenie mapy",
+  zoomIn: "Powiększ",
+  zoomOut: "Pomniejsz",
+  svgLabel: "Mapa powiązań między hasłami słowniczka",
+  reachTitle: "Jak daleko sięga słowniczek",
+  reach: (total: number, links: number, unreached: number, beyond: number) =>
+    `Na mapie jest ${total} haseł i ${links} powiązań. ` +
+    (unreached === 0
+      ? "Wszystkie łączą się w jedną sieć: od każdego hasła da się dojść do środka."
+      : `Haseł, które nie łączą się jeszcze ze środkiem: ${unreached}. Stoją na ostatnim pierścieniu.`) +
+    (beyond === 0 ? "" : ` Haseł dalszych niż ostatni pierścień: ${beyond}.`),
+  reachRule: (last: number) =>
+    `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} ${plural(last, "krok", "kroki", "kroków")} od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
 };
