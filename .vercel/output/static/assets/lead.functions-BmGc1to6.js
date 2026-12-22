@@ -1,1 +1,0 @@
-import{c as e}from"./createServerFn-Cdmb8-Ga.js";import{O as a}from"./index-BCJYagwO.js";const t=e({method:"POST"}).handler(a("272fe2af866bb262b95ed7b2753b6075302c7aea2b4b54d8a73862f90bab44ba"));export{t as s};

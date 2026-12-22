@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#f3ead3"/>
-  <rect x="56" y="56" width="400" height="400" fill="none" stroke="#2a2018" stroke-width="10"/>
-  <rect x="76" y="76" width="360" height="360" fill="none" stroke="#2a2018" stroke-width="4"/>
-  <text x="256" y="318" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="210" font-weight="600" fill="#2a2018" text-anchor="middle">S<tspan fill="#8e2a1e">ł</tspan></text>
-  <text x="256" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-style="italic" fill="#5c4f3d" text-anchor="middle">EJ AJ</text>
-</svg>
