@@ -16,11 +16,21 @@ const render = (initial?: string) =>
     }),
   );
 const count = (html: string, needle: string) => html.split(needle).length - 1;
+/**
+ * Rendered on first use and kept. The first use is always inside a test: the mutation runner
+ * links a mutant to the tests that ran its code, and code run while the file is only being
+ * collected belongs to no test.
+ */
+const cache = new Map<string, string>();
+const page = (initial?: string) => {
+  const key = initial ?? "";
+  if (!cache.has(key)) cache.set(key, render(initial));
+  return cache.get(key)!;
+};
 
 describe("MapView with nothing picked", () => {
-  const html = render();
-
   it("draws one point per entry and one path with all the links", () => {
+    const html = page();
     expect(count(html, "<circle")).toBe(ENTRIES.length);
     expect(count(html, 'class="slw-map-dot"')).toBe(ENTRIES.length);
     expect(count(html, 'class="slw-map-lines"')).toBe(1);
@@ -31,6 +41,7 @@ describe("MapView with nothing picked", () => {
   });
 
   it("names the hubs and nothing else", () => {
+    const html = page();
     const hubs = ENTRIES.filter((e) => graph.neighbours.get(e.slug)!.length >= 20);
     expect(hubs.length).toBeGreaterThan(5);
     expect(count(html, 'class="slw-map-name"')).toBe(hubs.length);
@@ -38,6 +49,7 @@ describe("MapView with nothing picked", () => {
   });
 
   it("shows the legend with the count of every ring", () => {
+    const html = page();
     const counts = countBySteps(graph);
     expect(count(html, "<li><i")).toBe(counts.length);
     for (const n of counts) expect(html).toContain(`(${n})</li>`);
@@ -45,11 +57,13 @@ describe("MapView with nothing picked", () => {
   });
 
   it("offers every category as a ticked box and every entry in the search list", () => {
+    const html = page();
     expect(count(html, 'type="checkbox" checked=""')).toBe(7);
     expect(count(html, "<option")).toBe(ENTRIES.length);
   });
 
   it("asks to pick a point and tells how far the dictionary reaches", () => {
+    const html = page();
     expect(html).toContain("Kliknij punkt na mapie");
     expect(html).toContain(
       `Na mapie jest ${ENTRIES.length} haseł i ${graph.edges.length} powiązań.`,
@@ -62,16 +76,17 @@ describe("MapView with nothing picked", () => {
   });
 
   it("starts with zooming out switched off and zooming in on", () => {
+    const html = page();
     expect(html).toMatch(/aria-disabled="true" aria-label="Pomniejsz"/);
     expect(html).toMatch(/aria-disabled="false" aria-label="Powiększ"/);
   });
 });
 
 describe("MapView with an entry picked", () => {
-  const html = render("rag");
   const near = graph.neighbours.get("rag")!;
 
   it("marks the point, draws its links and steps the others back", () => {
+    const html = page("rag");
     expect(count(html, 'class="slw-map-dot is-on"')).toBe(1);
     expect(html).toMatch(/class="slw-map-dot is-on"[^>]*data-slug="rag"/);
     expect(count(html, 'class="slw-map-dot is-dim"')).toBe(ENTRIES.length - 1 - near.length);
@@ -81,11 +96,13 @@ describe("MapView with an entry picked", () => {
   });
 
   it("names the entry and its neighbours, and no hub that is not a neighbour", () => {
+    const html = page("rag");
     expect(count(html, 'class="slw-map-name is-on"')).toBe(1);
     expect(count(html, 'class="slw-map-name"')).toBe(near.length);
   });
 
   it("shows the card: name, place, links, the way to the entry and its neighbours", () => {
+    const html = page("rag");
     const e = getEntry("rag")!;
     expect(html).toContain(`tabindex="-1">${e.haslo}</h2>`);
     expect(html).toContain(`${near.length} powiąza`);
@@ -97,10 +114,62 @@ describe("MapView with an entry picked", () => {
   });
 });
 
+describe("MapView drawing details", () => {
+  it("sizes a point by its number of links, between 3 and 7, and enlarges the picked one", () => {
+    const html = page("rag");
+    const r = (slug: string) =>
+      Number(html.match(new RegExp(`r="([\\d.]+)"[^>]*data-slug="${slug}"`))![1]);
+    const links = (slug: string) => graph.neighbours.get(slug)!.length;
+    const quiet = ENTRIES.find((e) => links(e.slug) === 6 && e.slug !== "rag")!;
+    const hub = ENTRIES.find((e) => links(e.slug) >= 24 && e.slug !== "rag")!;
+    expect(r(quiet.slug)).toBe(4);
+    expect(r(hub.slug)).toBe(7);
+    expect(r("rag")).toBeCloseTo(3 + Math.min(4, links("rag") / 6) + 3, 5);
+  });
+
+  it("draws the links of the picked entry from its own point", () => {
+    const html = page("rag");
+    const at = html.match(/cx="([\d.]+)" cy="([\d.]+)"[^>]*data-slug="rag"/)!;
+    const d = html.match(/class="slw-map-lines-on" d="([^"]+)"/)![1];
+    expect(d.startsWith(`M${at[1]} ${at[2]}L`)).toBe(true);
+  });
+
+  it("is a square picture that fills the frame at the first zoom step", () => {
+    const html = page();
+    expect(html).toContain('viewBox="0 0 1000 1000"');
+    expect(html).toContain('style="width:100%"');
+    expect(html).toContain('role="img"');
+  });
+
+  it("ties the search field to its label and its hint", () => {
+    const html = page();
+    const id = html.match(/<label for="([^"]+)">Znajdź hasło na mapie<\/label>/)![1];
+    expect(id).not.toBe("");
+    expect(html).toContain(`<input id="${id}"`);
+    const hint = html.match(/aria-describedby="([^"]+)"/)![1];
+    expect(hint).not.toBe("");
+    expect(hint).not.toBe(id);
+    expect(html).toContain(
+      `<small id="${hint}" class="slw-hint" role="status">Wpisz początek słowa`,
+    );
+    expect(html).not.toContain("Nie ma takiego hasła");
+    expect(html).not.toContain("Wszystkie działy są ukryte");
+  });
+
+  it("names a point above it, not on it", () => {
+    const html = page("rag");
+    const at = html.match(/cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"[^>]*data-slug="rag"/)!;
+    const name = html.match(/class="slw-map-name is-on" x="([\d.]+)" y="([\d.]+)"/)!;
+    expect(Number(name[1])).toBe(Number(at[1]));
+    // the picked point is drawn 3 larger than the radius its name is placed by
+    expect(Number(name[2])).toBeCloseTo(Number(at[2]) - (Number(at[3]) - 3) - 5, 5);
+  });
+});
+
 describe("MapView with a hub picked", () => {
   it("leaves the neighbours unnamed until the map is zoomed in: they are too many to read", () => {
     const hub = ENTRIES.find((e) => graph.neighbours.get(e.slug)!.length > 12)!;
-    const html = render(hub.slug);
+    const html = page(hub.slug);
     expect(count(html, 'class="slw-map-name is-on"')).toBe(1);
     expect(count(html, 'class="slw-map-name"')).toBe(0);
     expect(count(html, 'class="slw-map-jump"')).toBe(graph.neighbours.get(hub.slug)!.length);
@@ -109,6 +178,6 @@ describe("MapView with a hub picked", () => {
 
 describe("MapView with an unknown entry asked for", () => {
   it("opens with nothing picked", () => {
-    expect(render("nie-ma-takiego")).toContain("Kliknij punkt na mapie");
+    expect(page("nie-ma-takiego")).toContain("Kliknij punkt na mapie");
   });
 });
