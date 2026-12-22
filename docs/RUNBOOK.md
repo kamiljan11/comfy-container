@@ -19,6 +19,17 @@
 - Reczny fallback: `npm run build` lokalnie tylko do weryfikacji builda — nie wgrywa niczego,
   produkcja idzie wylacznie przez Vercel.
 
+### Okno po deployu (pliki strony 404)
+
+- Objaw: zaraz po deployu strona bez stylow albo bez myszki; w konsoli 404 na `/assets/*.css|js`.
+  Pomiar 2026-12-22 (curl co 2 s na kamiljan.com): #186 (maly diff) 3 s, #187 (201 hasel + 202 obrazki) ponad 20 s.
+  HTML i pliki przychodza wtedy z roznych buildow; przyczyna lezy po stronie hosta, nie w kodzie.
+- Co robi strona: `src/lib/assetReload.ts` (skrypt w `<head>`, `__root.tsx`) przeladowuje strone sama: po 2 s, 6 s,
+  15 s, najwyzej 3 razy na 2 minuty (licznik w `sessionStorage["asset-reload"]`). W konsoli: `[asset-reload] ...`.
+- Czego to NIE usuwa: samego okna. Gosc widzi zla strone przez pierwsze 2 s. Usuniecie okna = Skew Protection
+  w ustawieniach projektu Vercel (zalezy od planu konta) + identyfikator deployu przy plikach; decyzja Kamila.
+- Pomiar przy kolejnym deployu: petla `curl` na `/slowniczek`, wyciagnij `/assets/index-*.js` z HTML i sprawdz jego kod HTTP.
+
 ## Testy E2E (Playwright)
 
 - CI: job `E2E smoke (Playwright)` w `.github/workflows/quality.yml` (wymagany check) -> `npx playwright test`
