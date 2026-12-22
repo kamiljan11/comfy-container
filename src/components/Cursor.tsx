@@ -42,7 +42,12 @@ export function Cursor() {
       frame = 0;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     };
+    // The stylesheet hides the system pointer only under html.cursor-on (site.css). The class goes on
+    // with the first real mouse move, so when this script never runs (a tab left open across a
+    // deploy, a failed chunk, JS off) the visitor keeps the system pointer instead of none at all.
+    const root = document.documentElement;
     const onMove = (e: MouseEvent) => {
+      root.classList.add("cursor-on");
       x = e.clientX;
       y = e.clientY;
       if (!frame) frame = requestAnimationFrame(paint);
@@ -61,6 +66,7 @@ export function Cursor() {
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onOver);
       cancelAnimationFrame(frame);
+      root.classList.remove("cursor-on");
     };
   }, []);
 

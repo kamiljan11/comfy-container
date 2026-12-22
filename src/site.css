@@ -193,6 +193,26 @@ input[type="checkbox"],
 input[type="radio"] {
   cursor: none;
 }
+/* Until Cursor.tsx has seen a mouse move (html.cursor-on), the system pointer stays: every
+   `cursor: none` on the site is undone here, so a page whose script did not start still has a mouse. */
+html:not(.cursor-on) .cursor-ptr {
+  display: none;
+}
+html:not(.cursor-on) body,
+html:not(.cursor-on) body * {
+  cursor: auto !important;
+}
+html:not(.cursor-on) a,
+html:not(.cursor-on) a *,
+html:not(.cursor-on) button,
+html:not(.cursor-on) button *,
+html:not(.cursor-on) summary,
+html:not(.cursor-on) select,
+html:not(.cursor-on) label,
+html:not(.cursor-on) input[type="checkbox"],
+html:not(.cursor-on) input[type="radio"] {
+  cursor: pointer !important;
+}
 .cursor-ptr.texting {
   opacity: 0;
 }
