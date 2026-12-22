@@ -5,9 +5,11 @@ import {
   candidateSteps,
   CORE,
   countBySteps,
+  isNamed,
   layout,
   MAP_SIZE,
   MAX_STEPS,
+  nearestPoint,
   reach,
   ringOf,
 } from "./graph";
@@ -135,5 +137,68 @@ describe("the dictionary as a network", () => {
 
   it("the core is the category a reader meets in any chat", () => {
     expect(countBySteps(g)[0]).toBe(ENTRIES.filter((en) => en.kategoria === CORE).length);
+  });
+});
+
+describe("nearestPoint", () => {
+  const points = [
+    { slug: "a", x: 100, y: 100 },
+    { slug: "b", x: 120, y: 100 },
+    { slug: "c", x: 500, y: 500 },
+  ];
+  const all = () => true;
+
+  it("picks the closest point within reach", () => {
+    expect(nearestPoint(points, 104, 100, 30, all)).toBe("a");
+    expect(nearestPoint(points, 113, 100, 30, all)).toBe("b");
+    expect(nearestPoint(points, 100, 100, 30, all)).toBe("a");
+  });
+
+  it("picks nothing when no point is within reach, the edge of the reach included", () => {
+    expect(nearestPoint(points, 300, 300, 30, all)).toBeNull();
+    expect(nearestPoint(points, 130, 100, 30, (slug) => slug === "a")).toBeNull(); // exactly 30 away
+    expect(nearestPoint(points, 129, 100, 30, (slug) => slug === "a")).toBe("a");
+  });
+
+  it("skips points that are not allowed, even when they are closer", () => {
+    expect(nearestPoint(points, 119, 100, 30, (slug) => slug !== "b")).toBe("a");
+    expect(nearestPoint(points, 119, 100, 30, () => false)).toBeNull();
+  });
+
+  it("measures the distance in both directions", () => {
+    expect(nearestPoint(points, 100, 125, 30, all)).toBe("a");
+    expect(nearestPoint(points, 100, 135, 30, all)).toBeNull();
+  });
+});
+
+describe("isNamed", () => {
+  const base = {
+    isPicked: false,
+    isNeighbour: false,
+    isHub: false,
+    anyPicked: false,
+    neighbourCount: 0,
+    maxNames: 12,
+    zoomed: false,
+  };
+
+  it("with nothing picked, only hubs carry a name", () => {
+    expect(isNamed({ ...base, isHub: true })).toBe(true);
+    expect(isNamed(base)).toBe(false);
+  });
+
+  it("the picked entry always does", () => {
+    expect(isNamed({ ...base, isPicked: true, anyPicked: true })).toBe(true);
+  });
+
+  it("neighbours do when they are few, or when the map is zoomed in", () => {
+    const n = { ...base, isNeighbour: true, anyPicked: true };
+    expect(isNamed({ ...n, neighbourCount: 12 })).toBe(true);
+    expect(isNamed({ ...n, neighbourCount: 13 })).toBe(false);
+    expect(isNamed({ ...n, neighbourCount: 13, zoomed: true })).toBe(true);
+  });
+
+  it("with a pick, a hub that is not a neighbour steps back", () => {
+    expect(isNamed({ ...base, isHub: true, anyPicked: true })).toBe(false);
   });
 });

@@ -46,7 +46,15 @@ function MapPage() {
         </p>
         <h1 className="slw-head">{mapa.title}</h1>
         <p className="slw-lead">{mapa.lead}</p>
-        <MapView initial={haslo} />
+        <MapView
+          initial={haslo}
+          entryLink={(slug, label) => (
+            <Link className="slw-btn" to="/slowniczek/$slug" params={{ slug }}>
+              {label}
+            </Link>
+          )}
+          backLink={<Link to="/slowniczek">← {ui.back}</Link>}
+        />
       </div>
     </main>
   );

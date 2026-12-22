@@ -1,14 +1,23 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { ENTRIES, getEntry } from "../../content/slowniczek";
-import { mapa, ui } from "../../content/slowniczek/pl";
+import { mapa } from "../../content/slowniczek/pl";
 import { CATEGORIES, CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
 import {
   buildGraph,
   countBySteps,
+  isNamed,
   layout,
   MAP_SIZE,
   MAX_STEPS,
+  nearestPoint,
   reach,
   ringOf,
 } from "../../lib/slowniczek/graph";
@@ -43,7 +52,16 @@ const radius = (slug: string) => 3 + Math.min(4, GRAPH.neighbours.get(slug)!.len
  * the keyboard through the search field and the list of linked entries, so the 666 points are not
  * 666 tab stops.
  */
-export function MapView({ initial }: { initial?: string }) {
+export function MapView({
+  initial,
+  entryLink,
+  backLink,
+}: {
+  initial?: string;
+  /** The link to an entry's own page, made by the route (router links need the router around them). */
+  entryLink: (slug: string, label: string) => ReactNode;
+  backLink: ReactNode;
+}) {
   const [picked, setPicked] = useState<string | null>(initial && AT.has(initial) ? initial : null);
   const [shown, setShown] = useState<ReadonlySet<CategoryId>>(new Set(CATEGORY_IDS));
   const [zoom, setZoom] = useState(0);
@@ -107,16 +125,9 @@ export function MapView({ initial }: { initial?: string }) {
     const scale = MAP_SIZE / box.width;
     const x = (ev.clientX - box.left) * scale;
     const y = (ev.clientY - box.top) * scale;
-    let best: string | null = null;
-    let bestDistance = TAP_REACH_PX * scale;
-    for (const p of POINTS) {
-      if (!shown.has(getEntry(p.slug)!.kategoria)) continue;
-      const d = Math.hypot(p.x - x, p.y - y);
-      if (d < bestDistance) {
-        bestDistance = d;
-        best = p.slug;
-      }
-    }
+    const best = nearestPoint(POINTS, x, y, TAP_REACH_PX * scale, (slug) =>
+      shown.has(getEntry(slug)!.kategoria),
+    );
     if (best) setPicked(best === picked ? null : best);
   };
 
@@ -215,11 +226,15 @@ export function MapView({ initial }: { initial?: string }) {
             })}
             {POINTS.map((p) => {
               const e = getEntry(p.slug)!;
-              const hub = GRAPH.neighbours.get(p.slug)!.length >= HUB_LINKS;
-              // a hub has too many neighbours to name them all at this size: zoom in for that,
-              // the full list is under the map either way
-              const nearNamed = near.has(p.slug) && (near.size <= MAX_NAMES || zoom > 0);
-              const named = p.slug === picked || nearNamed || (picked === null && hub);
+              const named = isNamed({
+                isPicked: p.slug === picked,
+                isNeighbour: near.has(p.slug),
+                isHub: GRAPH.neighbours.get(p.slug)!.length >= HUB_LINKS,
+                anyPicked: picked !== null,
+                neighbourCount: near.size,
+                maxNames: MAX_NAMES,
+                zoomed: zoom > 0,
+              });
               if (!named || !shown.has(e.kategoria)) return null;
               return (
                 <text
@@ -262,9 +277,7 @@ export function MapView({ initial }: { initial?: string }) {
             </p>
             <p className="slw-short">{entry.krotko}</p>
             <div className="slw-actions">
-              <Link className="slw-btn" to="/slowniczek/$slug" params={{ slug: entry.slug }}>
-                {mapa.open}
-              </Link>
+              {entryLink(entry.slug, mapa.open)}
               <button type="button" className="slw-btn slw-btn-2" onClick={() => setPicked(null)}>
                 {mapa.clear}
               </button>
@@ -289,9 +302,7 @@ export function MapView({ initial }: { initial?: string }) {
         <h2>{mapa.reachTitle}</h2>
         <p>{mapa.reach(ENTRIES.length, GRAPH.edges.length, REACH.unreached, REACH.beyond)}</p>
         <p>{mapa.reachRule(MAX_STEPS)}</p>
-        <p>
-          <Link to="/slowniczek">← {ui.back}</Link>
-        </p>
+        <p>{backLink}</p>
       </section>
     </div>
   );

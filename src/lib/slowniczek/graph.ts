@@ -176,3 +176,46 @@ export function layout(entries: readonly Linked[], graph: Graph): Point[] {
   }
   return points;
 }
+
+/**
+ * The point a click or tap means: the nearest one within `reach` (in map units) among the points
+ * `allowed` lets through, or `null` when none is that close. A point alone is too small for a
+ * finger, so the map answers to a tap near it.
+ */
+export function nearestPoint(
+  points: readonly Point[],
+  x: number,
+  y: number,
+  reach: number,
+  allowed: (slug: string) => boolean,
+): string | null {
+  let best: string | null = null;
+  let bestDistance = reach;
+  for (const p of points) {
+    if (!allowed(p.slug)) continue;
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < bestDistance) {
+      bestDistance = d;
+      best = p.slug;
+    }
+  }
+  return best;
+}
+
+/**
+ * Whether a point carries its name on the map. With nothing picked: the hubs. With a pick: the
+ * picked entry, and its neighbours when they are few enough to read or the map is zoomed in.
+ */
+export function isNamed(o: {
+  isPicked: boolean;
+  isNeighbour: boolean;
+  isHub: boolean;
+  anyPicked: boolean;
+  neighbourCount: number;
+  maxNames: number;
+  zoomed: boolean;
+}): boolean {
+  if (o.isPicked) return true;
+  if (o.isNeighbour) return o.neighbourCount <= o.maxNames || o.zoomed;
+  return !o.anyPicked && o.isHub;
+}
