@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { plural } from "../../content/slowniczek/pl";
 import type { Entry } from "./entry";
 import {
   countByCategory,
@@ -218,5 +219,26 @@ describe("linkMentions", () => {
   });
   it("returns plain text when nothing is mentioned", () => {
     expect(linkMentions("Nic tu nie ma.", all, "x")).toEqual(["Nic tu nie ma."]);
+  });
+});
+
+describe("plural (Polish)", () => {
+  it("picks the form by the last digits, with 12-14 as the exception", () => {
+    const f = (n: number) => plural(n, "krok", "kroki", "kroków");
+    expect([1, 2, 4, 5, 11, 12, 14, 21, 22, 24, 25, 112, 122].map(f)).toEqual([
+      "krok",
+      "kroki",
+      "kroki",
+      "kroków",
+      "kroków",
+      "kroków",
+      "kroków",
+      "kroków",
+      "kroki",
+      "kroki",
+      "kroków",
+      "kroków",
+      "kroki",
+    ]);
   });
 });
