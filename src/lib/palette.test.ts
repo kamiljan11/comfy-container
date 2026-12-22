@@ -11,7 +11,7 @@ import {
 import { SERVICES, SERVICE_SLUGS } from "../data/services";
 import { AREAS, AREA_SLUGS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
-import { ABOUT_ITEMS } from "../data/siteMap";
+import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 
 describe("paletteItems", () => {
   for (const lang of ["pl", "en"] as const) {
@@ -26,6 +26,7 @@ describe("paletteItems", () => {
       for (const a of ABOUT_ITEMS[lang]) {
         expect(pageHrefs).toContain(a.hash ? `${a.to}#${a.hash}` : a.to);
       }
+      for (const k of KNOWLEDGE_ITEMS[lang]) expect(pageHrefs).toContain(k.to);
     });
 
     it(`gives every item a unique id and an internal link (${lang})`, () => {

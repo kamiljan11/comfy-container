@@ -6,7 +6,7 @@ import { AREAS } from "../data/areas";
 import { useLang, ssrLangFor } from "../hooks/useLang";
 import { LangToggle } from "./LangToggle";
 import { CommandPalette } from "./CommandPalette";
-import { ABOUT_ITEMS } from "../data/siteMap";
+import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { PALETTE_COPY } from "../lib/palette";
 import { useCommandPalette } from "../hooks/useCommandPalette";
 
@@ -22,7 +22,7 @@ import { useCommandPalette } from "../hooks/useCommandPalette";
  * router <Link>s, so moving between pages stays client-side.
  */
 
-type Menu = "services" | "areas" | "about";
+type Menu = "services" | "areas" | "knowledge" | "about";
 
 type Copy = {
   nav: string;
@@ -32,6 +32,7 @@ type Copy = {
   allAreas: string;
   cases: string;
   blog: string;
+  knowledge: string;
   about: string;
   cta: string;
   menu: string;
@@ -46,6 +47,7 @@ const COPY: Record<Lang, Copy> = {
     allAreas: "All areas",
     cases: "Case studies",
     blog: "Blog",
+    knowledge: "Knowledge",
     about: "About",
     cta: "Free consultation",
     menu: "Menu",
@@ -58,6 +60,7 @@ const COPY: Record<Lang, Copy> = {
     allAreas: "Wszystkie obszary",
     cases: "Realizacje",
     blog: "Blog",
+    knowledge: "Wiedza",
     about: "O mnie",
     cta: "Bezpłatna konsultacja",
     menu: "Menu",
@@ -86,6 +89,7 @@ export function SiteHeader() {
   const services = SERVICES[lang];
   const areas = AREAS[lang];
   const aboutItems = ABOUT_ITEMS[lang];
+  const knowledgeItems = KNOWLEDGE_ITEMS[lang];
   const paletteCopy = PALETTE_COPY[lang];
 
   const [open, setOpen] = useState<Menu | null>(null);
@@ -98,6 +102,7 @@ export function SiteHeader() {
   const buttons = useRef<Record<Menu, HTMLButtonElement | null>>({
     services: null,
     areas: null,
+    knowledge: null,
     about: null,
   });
 
@@ -239,6 +244,38 @@ export function SiteHeader() {
           <li className="nav-dd">
             <button
               ref={(el) => {
+                buttons.current.knowledge = el;
+              }}
+              type="button"
+              className="nav-dd-btn"
+              aria-expanded={open === "knowledge"}
+              aria-controls="dd-knowledge"
+              onClick={() => toggle("knowledge")}
+            >
+              {t.knowledge}
+              <Chevron />
+            </button>
+            <div
+              id="dd-knowledge"
+              className={`nav-dd-panel nav-dd-narrow${open === "knowledge" ? " open" : ""}`}
+            >
+              {knowledgeItems.map((k) => (
+                <Link
+                  key={k.to}
+                  className="nav-dd-item"
+                  to={k.to}
+                  aria-current={current(k.to)}
+                  onClick={() => setOpen(null)}
+                >
+                  <strong>{k.label}</strong>
+                  <span>{k.hint}</span>
+                </Link>
+              ))}
+            </div>
+          </li>
+          <li className="nav-dd">
+            <button
+              ref={(el) => {
                 buttons.current.about = el;
               }}
               type="button"
@@ -366,6 +403,25 @@ export function SiteHeader() {
         </div>
         <Link to="/case-studies">{t.cases}</Link>
         <Link to="/blog">{t.blog}</Link>
+        <div className="mm-group">
+          <button
+            type="button"
+            className="mm-toggle"
+            aria-expanded={sheetGroup === "knowledge"}
+            aria-controls="mm-knowledge"
+            onClick={() => setSheetGroup((g) => (g === "knowledge" ? null : "knowledge"))}
+          >
+            {t.knowledge}
+            <Chevron />
+          </button>
+          <div className="mm-sub" id="mm-knowledge" hidden={sheetGroup !== "knowledge"}>
+            {knowledgeItems.map((k) => (
+              <Link key={k.to} to={k.to}>
+                {k.label}
+              </Link>
+            ))}
+          </div>
+        </div>
         <div className="mm-group">
           <button
             type="button"

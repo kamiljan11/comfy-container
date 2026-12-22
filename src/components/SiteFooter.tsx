@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { T, type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
-import { ABOUT_ITEMS } from "../data/siteMap";
+import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { useLang, ssrLangFor } from "../hooks/useLang";
 
 /**
@@ -11,7 +11,7 @@ import { useLang, ssrLangFor } from "../hooks/useLang";
  * to exist only on the homepage, so every subpage ended in nothing.
  *
  * The link lists come from the same data as the header menu (SERVICES, AREAS,
- * ABOUT_ITEMS), so a page added there shows up here without a second edit.
+ * KNOWLEDGE_ITEMS, ABOUT_ITEMS), so a page added there shows up here without a second edit.
  * The tagline is the homepage hero line, for the same reason.
  */
 
@@ -20,6 +20,7 @@ type Copy = {
   allServices: string;
   areas: string;
   allAreas: string;
+  knowledge: string;
   about: string;
   cases: string;
   blog: string;
@@ -35,6 +36,7 @@ const COPY: Record<Lang, Copy> = {
     allServices: "All services",
     areas: "Areas",
     allAreas: "All areas",
+    knowledge: "Knowledge",
     about: "About",
     cases: "Case studies",
     blog: "Blog",
@@ -48,6 +50,7 @@ const COPY: Record<Lang, Copy> = {
     allServices: "Wszystkie usługi",
     areas: "Obszary",
     allAreas: "Wszystkie obszary",
+    knowledge: "Wiedza",
     about: "O mnie",
     cases: "Realizacje",
     blog: "Blog",
@@ -111,6 +114,17 @@ export function SiteFooter() {
                 {t.allAreas} →
               </Link>
             </li>
+          </ul>
+        </nav>
+
+        <nav className="sf-col" aria-label={t.knowledge}>
+          <h2 className="sf-h">{t.knowledge}</h2>
+          <ul>
+            {KNOWLEDGE_ITEMS[lang].map((k) => (
+              <li key={k.to}>
+                <Link to={k.to}>{k.label}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
 

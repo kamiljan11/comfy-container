@@ -940,7 +940,7 @@ section {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(250px, 1.4fr) repeat(5, minmax(0, 1fr));
   gap: 40px;
 }
 .sf-brand {
@@ -1011,6 +1011,17 @@ section {
   gap: 8px 24px;
   font-size: 12px;
   color: var(--text-2);
+}
+/* five link columns (Wiedza joined them, 21.12) leave ~115px each next to the
+   brand below 1200px, so the brand takes its own row and the columns share the
+   full width under it */
+@media (max-width: 1200px) {
+  .sf-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .sf-brand {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 1024px) {
   .sf-grid {
@@ -4585,6 +4596,17 @@ section {
 .nav-dd-narrow {
   width: 300px;
   grid-template-columns: 1fr;
+}
+/* six top-level items (Wiedza joined them, 21.12) no longer fit one row below
+   ~1000px; the bar already overflowed at 769-880px with five. Switch to the
+   sheet here instead of at 768px, so no width scrolls the bar sideways. */
+@media (max-width: 1000px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
 }
 .nav-links .nav-dd-item {
   display: flex;
