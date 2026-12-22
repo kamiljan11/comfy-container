@@ -6,6 +6,7 @@
   "krotko": "Prawnik, który zna umowy i przepisy związane z oprogramowaniem, danymi i prawami autorskimi.",
   "dluzej": "Pomaga przy umowie z software housem, ochronie danych, licencjach i tym, kto jest właścicielem kodu. Nie programuje, ale wie, jakie zapisy chronią Ciebie. Najbardziej przydaje się przed podpisaniem umowy i przy odbiorze.",
   "poCo": "Nie podpisujesz umowy na aplikację, nie wiedząc, do kogo należy kod i co z danymi klientów. Prawnik IT sprawdza takie rzeczy.",
+  "przyAi": "Z AI wiążą się pytania, których zwykły prawnik może nie znać: do kogo należy wygenerowany kod, co dzieje się z danymi wklejonymi do czatu i czy wolno uczyć model na danych klientów. Omów je z prawnikiem IT.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

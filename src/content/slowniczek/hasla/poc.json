@@ -6,6 +6,7 @@
   "krotko": "Mały, szybki test, który ma pokazać, że pomysł technicznie da się zrobić.",
   "dluzej": "PoC to skrót od proof of concept, czyli dowód wykonalności. To nie jest gotowy produkt. Na małej próbce sprawdzasz jedno ryzykowne pytanie, na przykład czy AI dobrze czyta Twoje faktury. Wynik mówi, czy budować dalej.",
   "poCo": "Zanim zapłacisz za cały system, możesz zapłacić za mały test najbardziej niepewnej części.",
+  "przyAi": "Przy projekcie z AI największe ryzyko to zwykle jakość jej odpowiedzi na Twoich realnych danych. Mały test na kilkudziesięciu prawdziwych przykładach pokaże ją, zanim zapłacisz za cały system.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

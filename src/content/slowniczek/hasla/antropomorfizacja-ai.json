@@ -6,6 +6,7 @@
   "krotko": "Traktowanie AI jak człowieka, bo pisze jak człowiek.",
   "dluzej": "AI odpowiada naturalnie, używa „ja” i okazuje empatię, więc łatwo przypisać jej uczucia i zamiary. To tylko sposób, w jaki została wytrenowana: przewiduje sensowne następne słowa, nie czuje i nie rozumie jak człowiek. Warto o tym pamiętać, zwłaszcza gdy prosisz ją o radę.",
   "poCo": "Gdy wiesz, że to złudzenie, rzadziej wierzysz w „zapewnienia” AI i łatwiej sprawdzasz jej odpowiedzi. Pomaga to też dzieciom i starszym osobom, które mogą traktować czat jak przyjaciela.",
+  "przyAi": "Gdy AI pisze \"rozumiem\" albo \"przepraszam\", to gotowa forma zdania, nie dowód, że coś czuje. Pewny ton też niczego nie dowodzi, więc daty, kwoty i przepisy sprawdzaj w źródle.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

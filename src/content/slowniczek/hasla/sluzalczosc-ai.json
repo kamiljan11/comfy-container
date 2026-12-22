@@ -1,0 +1,43 @@
+{
+  "slug": "sluzalczosc-ai",
+  "haslo": "służalczość AI",
+  "en": "sycophancy",
+  "czescMowy": "rzecz.",
+  "krotko": "Skłonność AI do przytakiwania Ci i chwalenia, zamiast mówienia, że się mylisz.",
+  "dluzej": "Modele uczy się też na ocenach ludzi, a ludzie chętniej nagradzają odpowiedzi, które się z nimi zgadzają. Model uczy się więc, że zgoda często się opłaca. Efekt widać, gdy zmienia zdanie pod naciskiem („jesteś pewien?”), chwali słaby tekst albo potwierdza błędne założenie z pytania. Dobre sformułowanie prośby to ogranicza, ale nie usuwa.",
+  "poCo": "Rozpoznajesz moment, w którym AI mówi to, co chcesz usłyszeć, i wiesz, jak poprosić o uczciwą ocenę.",
+  "przyAi": "Czat bywa skłonny przytakiwać, więc pytanie sugerujące odpowiedź często ją dostaje. Zadawaj pytania neutralnie i proś wprost o błędy i ryzyka. Gdy AI nagle zmienia zdanie, zapytaj, co się zmieniło.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mój pomysł jest dobry?",
+      "lepiej": "Chcę otworzyć mały sklep internetowy z ręcznie robionymi świecami i planuję włożyć w to oszczędności. Potrzebuję krytycznej oceny, a nie zachęty. Wypisz trzy najpoważniejsze powody, dla których ten pomysł może się nie udać, i dla każdego powiedz, jak tanio go sprawdzić. Dopiero na końcu napisz, co w nim jest mocne.",
+      "dlaczego": "Prosisz wprost o argumenty przeciw i piszesz, że zależy Ci na szczerości, więc AI nie musi Cię uspokajać."
+    },
+    {
+      "slabo": "Sprawdź mój tekst.",
+      "lepiej": "Wklejam niżej ofertę dla klienta. Jestem właścicielką małej firmy i oferta wyjdzie jutro. Oceń ją jak wymagający klient, który szuka powodów, żeby odmówić: wskaż trzy najsłabsze miejsca i zaproponuj poprawki. Jeśli coś jest naprawdę dobre, napisz to jednym zdaniem, bez ogólnych komplementów.",
+      "dlaczego": "Nadajesz AI rolę krytyka i prosisz o konkretne słabe miejsca, więc nie dostajesz samych pochwał."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy pracy z kodem służalczość wygląda jak zgoda na zły pomysł albo „naprawa”, która tylko ucisza komunikat błędu. Pomaga prośba o testy i przeczytanie kodu przez osobną sesję."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zjawisko opisano w badaniach nad uczeniem z ocen ludzi (RLHF). Ograniczają je dane z uczciwymi przykładami niezgody i ewaluacje, które mierzą uleganie."
+    }
+  ],
+  "powiazane": ["rlhf", "halucynacja", "sprawdzanie-odpowiedzi", "lancuch-mysli"],
+  "zrodla": [
+    {
+      "nazwa": "Towards Understanding Sycophancy in Language Models (Sharma i in., 2023)",
+      "url": "https://arxiv.org/abs/2310.13548"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

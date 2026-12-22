@@ -2,10 +2,12 @@
   "slug": "oznaczenie-tresci-ai",
   "haslo": "oznaczenie treści AI",
   "en": "AI content labelling",
+  "inaczej": ["znak wodny", "watermark"],
   "czescMowy": "rzecz.",
   "krotko": "Informacja, że tekst, obraz lub nagranie powstały z pomocą AI.",
   "dluzej": "Coraz częściej treści tworzy AI. Oznaczenie, na przykład podpis albo znak na obrazku, mówi odbiorcy, że to nie zwykłe zdjęcie lub tekst napisany przez człowieka. Niektóre platformy i przepisy wymagają takiego oznaczenia, zwłaszcza przy obrazach i nagraniach, które mogą wprowadzić w błąd.",
   "poCo": "Zanim opublikujesz coś z AI, sprawdzasz zasady platformy i uczciwie piszesz, co jest wygenerowane.",
+  "przyAi": "Tekst, obraz czy nagranie z AI wygląda jak zwykła praca człowieka, więc oznaczasz je sam. Przed publikacją sprawdź zasady platformy i przepisy, a w razie wątpliwości dopisz, że treść powstała z pomocą AI.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

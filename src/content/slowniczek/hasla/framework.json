@@ -6,6 +6,7 @@
   "krotko": "Gotowy szkielet aplikacji, w którym programista uzupełnia tylko to, co Twoje.",
   "dluzej": "Logowanie, adresy stron czy połączenie z bazą powtarzają się w każdej aplikacji. Framework daje wiele z tego gotowe i narzuca sposób układania kodu. Przykłady to Next.js i ASP.NET Core. Biblioteka to pojedyncze narzędzie, które Ty wywołujesz, a framework wyznacza ramy całej pracy.",
   "poCo": "Wybór frameworku wpływa na to, kogo łatwo zatrudnić i jak trudno później zmienić technologię.",
+  "przyAi": "AI najlepiej pisze w popularnych frameworkach, bo widziało ich dużo. Przy mniej znanym rośnie ryzyko błędów i wymyślonych funkcji. Zapytaj, czy AI zna dokładnie tę wersję, której używasz.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

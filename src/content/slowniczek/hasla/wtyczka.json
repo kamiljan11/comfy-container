@@ -2,10 +2,12 @@
   "slug": "wtyczka",
   "haslo": "wtyczka",
   "en": "plugin",
+  "inaczej": ["rozszerzenie"],
   "czescMowy": "rzecz.",
   "krotko": "Mały dodatek, który dokłada nową funkcję do programu, strony albo przeglądarki.",
   "dluzej": "Wtyczka (plugin) nie działa sama, tylko w większym programie, na przykład w WordPressie, przeglądarce lub czacie z AI. Instalujesz ją, a program dostaje nową umiejętność: formularz, płatności, tłumaczenie. Każda wtyczka to też kod kogoś obcego, więc nie jest bez ryzyka.",
   "poCo": "Wtyczka często zastępuje zlecanie własnej funkcji. Zanim zapłacisz za dopisanie czegoś, sprawdź, czy już nie istnieje gotowa i aktualizowana.",
+  "przyAi": "Zanim poprosisz AI o napisanie nowej funkcji, sprawdź, czy istnieje gotowa wtyczka. Wtyczki AI do czatów i edytorów dają asystentowi dodatkowe uprawnienia, więc instaluj tylko sprawdzone.",
   "kategoria": "technologie",
   "poziom": 1,
   "prompty": [

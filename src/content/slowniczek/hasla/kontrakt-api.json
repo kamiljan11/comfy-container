@@ -6,6 +6,7 @@
   "krotko": "Spisana umowa, jak dwa programy ze sobą rozmawiają: co wysyłają i czego mogą się spodziewać.",
   "dluzej": "Opisuje adresy, dane wejściowe i wyjściowe, błędy i ich kody. Gdy obie strony trzymają się kontraktu, mogą pracować równolegle i niczego sobie nie psują. Zmiana kontraktu bez uprzedzenia psuje cudze programy.",
   "poCo": "Przed integracją z zewnętrznym systemem prosisz o kontrakt. Ułatwia też zlecenie pracy dwóm zespołom jednocześnie.",
+  "przyAi": "Gdy prosisz AI o połączenie z innym systemem, opisz, co wysyłacie i co dostajecie z powrotem. Bez tego AI zgaduje format danych i kod łatwo się rozjeżdża.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

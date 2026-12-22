@@ -6,6 +6,7 @@
   "krotko": "Ogromna ilość tekstów, z których AI uczyło się mówić i odpowiadać.",
   "dluzej": "Zanim model trafił do Ciebie, przeczytał ogromną ilość tekstów: książki, strony, artykuły, kod. Z nich nauczył się, jak ludzie piszą i odpowiadają. Nie ma w sobie bazy faktów do sprawdzenia, tylko nauczone wzorce. Teksty zebrano do pewnego dnia, więc model sam z siebie nie zna nowszych wydarzeń.",
   "poCo": "Rozumiesz, skąd AI wie to, co wie, i dlaczego bywa nieaktualne albo myli się w rzadkich tematach.",
+  "przyAi": "AI powtarza wzorce z tekstów, na których się uczyło, więc może się mylić w rzadkich tematach i przy lokalnych przepisach. Przy takich pytaniach wklej własne źródło i każ odpowiadać tylko na jego podstawie.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Standard pozwoleń: strona dostaje od Google czy Microsoftu dostęp do wybranych danych, a Twojego hasła nie poznaje.",
   "dluzej": "Twoja aplikacja nie dostaje hasła użytkownika. Po zgodzie użytkownika Google wydaje jej token, czyli przepustkę do konkretnych danych. Samo OAuth dotyczy uprawnień. Logowanie „przez Google” to zwykle OIDC, czyli OpenID Connect: dodatek do OAuth, który potwierdza, kim jest użytkownik.",
   "poCo": "Użytkownicy nie wymyślają kolejnego hasła, a Ty nie musisz ich przechowywać.",
+  "przyAi": "Gdy AI ma korzystać z Twojej poczty lub dysku, powinno dostać zgodę przez takie logowanie, a nie Twoje hasło. Sprawdzasz na ekranie zgody, do czego prosi o dostęp, i możesz go później cofnąć.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

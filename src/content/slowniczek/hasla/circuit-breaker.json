@@ -6,6 +6,7 @@
   "krotko": "Bezpiecznik, który na chwilę przestaje wołać usługę, gdy ta ciągle zawodzi.",
   "dluzej": "Jeśli zewnętrzny system, na przykład płatności, odpowiada błędami albo wcale, ciągłe próby tylko spowolnią Twój system. Po kilku porażkach bezpiecznik „wyskakuje” i przez jakiś czas od razu zwraca komunikat. Po chwili próbuje znów i wraca do normy, gdy usługa ożyje.",
   "poCo": "Gdy zewnętrzny dostawca ma awarię, Twój system nie zawiesza się razem z nim, a użytkownik widzi jasny komunikat.",
+  "przyAi": "Aplikacje z AI wołają model przez sieć, a usługa bywa przeciążona lub niedostępna. Zapytaj wykonawcę, co zobaczy użytkownik, gdy model nie odpowie. Dobry system pokaże komunikat, a nie zawiesi się.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

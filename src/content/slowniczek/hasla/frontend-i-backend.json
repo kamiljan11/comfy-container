@@ -7,6 +7,7 @@
   "krotko": "Frontend to to, co widzisz i klikasz. Backend to to, co pracuje po stronie serwera.",
   "dluzej": "W restauracji frontend to sala, menu i kelner, a backend to kuchnia i magazyn. Użytkownik widzi tylko salę, ale bez kuchni nic się nie wydarzy. W programie frontend wysyła prośbę, a backend ją wykonuje i odsyła wynik.",
   "poCo": "Wiesz, której części dotyczy Twoja prośba i kogo trzeba zaangażować, gdy coś nie działa.",
+  "przyAi": "Opisując AI problem, podaj, czy chodzi o to, co widać na ekranie, czy o to, co dzieje się na serwerze. Wtedy AI szuka błędu we właściwym miejscu, zamiast zmieniać obie części naraz.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

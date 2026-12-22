@@ -6,6 +6,7 @@
   "krotko": "Rozmowa z AI na głos, jak przez telefon, bez pisania.",
   "dluzej": "Mówisz do telefonu, a czat odpowiada głosem. Przydaje się w samochodzie, w kuchni i do ćwiczenia języka. Odpowiedzi bywają krótsze niż w pisaniu, a przy trudnych rzeczach łatwiej coś przeoczyć, bo nie widzisz tekstu.",
   "poCo": "Wiesz, kiedy mówić do czatu, a kiedy lepiej pisać i mieć odpowiedź na ekranie.",
+  "przyAi": "W rozmowie na głos odpowiedzi bywają krótsze, a liczby i kroki trudniej zapamiętać ze słuchu. Na szybkie pytanie mów, a przy ustaleniach z liczbami lub listą kroków pisz i czytaj tekst.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

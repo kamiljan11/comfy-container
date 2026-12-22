@@ -2,10 +2,12 @@
   "slug": "uwierzytelnianie-i-autoryzacja",
   "haslo": "uwierzytelnianie i autoryzacja",
   "en": "authentication and authorization",
+  "inaczej": ["logowanie", "authn i authz"],
   "czescMowy": "rzecz.",
   "krotko": "Pierwsze sprawdza, kim jesteś. Drugie sprawdza, co Ci wolno.",
   "dluzej": "Uwierzytelnianie to logowanie: system potwierdza, że jesteś tą osobą. Autoryzacja to uprawnienia: system decyduje, które dane i funkcje są dla Ciebie. Można być poprawnie zalogowanym i mimo to nie mieć prawa do cudzych faktur.",
   "poCo": "Przy zamawianiu aplikacji pytasz o oba. Samo logowanie nie wystarczy, jeśli każdy zalogowany widzi cudze dane.",
+  "przyAi": "AI często generuje samo logowanie i pomija sprawdzanie uprawnień. Poproś wprost o osobne sprawdzanie, co wolno zalogowanemu użytkownikowi, i przetestuj konto jednego klienta wobec danych drugiego.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

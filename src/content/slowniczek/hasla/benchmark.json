@@ -1,0 +1,40 @@
+{
+  "slug": "benchmark",
+  "haslo": "benchmark",
+  "en": "benchmark",
+  "wymowa": "bencz-mark",
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw zadań z gotowymi odpowiedziami, na którym porównuje się modele AI.",
+  "dluzej": "Każdy model rozwiązuje te same zadania i dostaje wynik, zwykle w procentach. Wynik mówi tyle, ile mówi dany zestaw: czy zadania odpowiadają Twojej pracy i czy model nie widział ich w nauce. Jeśli pytania wyciekły do danych treningowych, wynik jest zawyżony. Dlatego tabela rankingowa nie zastępuje próby na własnych przykładach.",
+  "poCo": "Gdy ktoś chwali nowy model wynikiem w teście, wiesz, o co dopytać, i wiesz, że najlepszy sprawdzian to Twoje własne zadania.",
+  "przyAi": "Wyniki w testach to punkt wyjścia do wyboru modelu, ale zadania w nich nie są Twoimi zadaniami. Weź kilka własnych, typowych próśb i porównaj odpowiedzi dwóch modeli obok siebie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Który model jest najlepszy?",
+      "lepiej": "Prowadzę małą agencję i wybieram model do pisania ofert po polsku. Wyniki w rankingach mnie nie przekonują. Zaproponuj, jak w godzinę zrobić własny test na pięciu moich prawdziwych zadaniach: jakie wybrać, jak je ocenić w skali 1-5 i jak porównać wyniki dwóch modeli bez sugerowania się reklamą.",
+      "dlaczego": "Tłumaczysz, czemu ranking nie wystarcza, więc dostajesz własny prosty test zamiast kolejnego rankingu."
+    },
+    {
+      "slabo": "Co znaczy wynik w benchmarku?",
+      "lepiej": "Dostawca pisze, że jego model osiągnął 90 procent w znanym teście. Wyjaśnij mi, co to zazwyczaj oznacza, i podaj cztery pytania, które powinienem zadać, zanim uznam to za dowód jakości, na przykład czy zadania są podobne do mojej pracy. Pisz dla osoby spoza IT.",
+      "dlaczego": "Prosisz o pytania kontrolne, więc uczysz się czytać liczby, a nie tylko je przyjmować."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Znane problemy: nasycenie testów, zanieczyszczenie danych treningowych i uczenie pod test. Dlatego buduje się własne ewaluacje na przykładach z konkretnego zastosowania."
+    }
+  ],
+  "powiazane": ["ewaluacje", "model-ai", "dobor-modelu", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Measuring Massive Multitask Language Understanding (MMLU, Hendrycks i in., 2020)",
+      "url": "https://arxiv.org/abs/2009.03300"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

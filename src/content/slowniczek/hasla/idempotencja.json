@@ -6,6 +6,7 @@
   "krotko": "Cecha operacji: wykonana dwa razy daje ten sam skutek co raz.",
   "dluzej": "Gdy klikniesz „Zapłać” i sieć się zawiesi, aplikacja może ponowić próbę. Bez ochrony możesz zapłacić podwójnie. Dlatego do żądania dołącza się klucz idempotencji. Mówi serwerowi: to ta sama operacja, nie wykonuj jej drugi raz.",
   "poCo": "Przy płatnościach i zamówieniach pytasz, co się stanie przy podwójnym kliknięciu lub ponowieniu zapytania.",
+  "przyAi": "Przy ponowieniu zapytania system bez tej cechy może pobrać płatność dwa razy. Gdy AI pisze obsługę zamówień lub płatności, poproś, by zadbało o to, że powtórka nie zrobi szkody.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

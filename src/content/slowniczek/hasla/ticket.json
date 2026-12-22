@@ -7,6 +7,7 @@
   "krotko": "Jedno zgłoszenie w systemie zadań: opis błędu, prośby albo pracy do zrobienia.",
   "dluzej": "Ma tytuł, opis, status (nowe, w pracy, gotowe) i osobę odpowiedzialną. Zgłoszenia trafiają do systemów takich jak Jira, Trello albo GitHub Issues. Dzięki temu nic nie ginie w mailach, a Ty widzisz, na czym stoi sprawa. Dobre zgłoszenie mówi, co zrobić, gdzie i jak sprawdzić, że jest gotowe.",
   "poCo": "Gdy dostajesz dostęp do Jiry, wiesz, że możesz sam zgłaszać problemy i śledzić ich status, zamiast pisać maile.",
+  "przyAi": "Opis zgłoszenia możesz napisać z AI, ale zadbaj o kroki do odtworzenia i oczekiwany wynik. Dobry ticket pozwala wykonawcy, a czasem też asystentowi AI, zrozumieć problem bez dopytywania.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

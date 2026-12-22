@@ -1,0 +1,41 @@
+{
+  "slug": "landing-page",
+  "haslo": "landing page",
+  "en": "landing page",
+  "wymowa": "lendin pejdż",
+  "inaczej": ["strona docelowa", "strona lądowania"],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona zrobiona pod jeden cel, na którą trafiasz z reklamy lub linku i na której masz wykonać jedną czynność.",
+  "dluzej": "Zwykła strona główna ma wiele menu i dróg. Landing page, po polsku strona docelowa, ma jedną: zapis na listę, zakup albo prośbę o kontakt. Wszystko na niej prowadzi do tego jednego kroku. Działa, gdy to, co obiecuje reklama, widać od razu na stronie. Jedna strona nie zastąpi całej witryny, bo nie pokaże pełnej oferty ani nie pomoże w szukaniu.",
+  "poCo": "Zamawiasz stronę pod konkretny cel i opisujesz go tak, by AI zbudowało ją pod jedną czynność.",
+  "przyAi": "Dla AI landing page to wdzięczne zadanie, ale wymaga od Ciebie jednego celu i odbiorcy. Opisz, kto trafia na stronę, co obiecuje reklama i jaka jedna czynność ma się wydarzyć. Wtedy tekst i układ będą spójne.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi stronę.",
+      "lepiej": "Prowadzę studio jogi i chcę stronę, na którą kieruję reklamę na zajęcia próbne. Odbiorcy to osoby po trzydziestce, które nigdy nie próbowały jogi. Zaplanuj układ strony od góry do dołu: nagłówek, krótki opis, trzy obawy odwiedzających i odpowiedzi, opinie i jeden przycisk zapisu. Do każdej sekcji napisz jedno zdanie wyjaśnienia, po co tam jest.",
+      "dlaczego": "Podajesz odbiorców i jeden cel, więc układ pracuje na jedną czynność."
+    },
+    {
+      "slabo": "Dlaczego nikt nie zapisuje się?",
+      "lepiej": "Wklejam tekst mojej strony docelowej, na którą prowadzę reklamę kursu fotografii, i mam wejścia, ale prawie nikt się nie zapisuje. Sprawdź, czy treść zgadza się z obietnicą z reklamy, ile jest tam różnych przycisków i które fragmenty zbędnie odciągają uwagę. Podaj trzy zmiany w kolejności ważności.",
+      "dlaczego": "Prosisz o ocenę spójności z reklamą i o zmiany w kolejności, więc wiesz, od czego zacząć."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Formularz trzeba połączyć z miejscem, gdzie trafią zgłoszenia, na przykład arkuszem, CRM albo pocztą, i dodać zgodę na przetwarzanie danych."
+    }
+  ],
+  "powiazane": ["test-a-b", "analityka-internetowa", "seo", "formularz-html", "kpi"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Landing page",
+      "url": "https://en.wikipedia.org/wiki/Landing_page"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

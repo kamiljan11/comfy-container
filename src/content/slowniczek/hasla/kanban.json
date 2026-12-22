@@ -5,6 +5,7 @@
   "krotko": "Tablica z kolumnami, na której zadania przesuwają się od „do zrobienia” do „gotowe”.",
   "dluzej": "Każde zadanie to karteczka. Kolumny pokazują etapy, na przykład: do zrobienia, w trakcie, do sprawdzenia, gotowe. Dzięki temu wszyscy widzą, na czym stoi praca. Ważna zasada to ograniczenie liczby zadań w toku, żeby zespół kończył jedno, zanim zacznie następne. Takie tablice są w Trello albo Jirze.",
   "poCo": "Możesz sam zajrzeć na tablicę i bez dzwonienia do nikogo sprawdzić, co jest zrobione, a co utknęło.",
+  "przyAi": "Zleć AI rozpisanie pracy na zadania i ułóż je na tablicy. Widzisz wtedy, co jest zrobione, co czeka, a co utknęło, i nie musisz pytać o to wykonawcy.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

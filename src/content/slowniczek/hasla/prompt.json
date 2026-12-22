@@ -5,6 +5,7 @@
   "krotko": "Polecenie, które wpisujesz w czat.",
   "dluzej": "Wszystko, co piszesz do AI, żeby coś dla Ciebie zrobiło. Im więcej konkretów (dla kogo, po co, jakim tonem, jak długo), tym mniej AI musi zgadywać.",
   "poCo": "Dostajesz gotowy tekst za pierwszym razem, zamiast poprawiać go pięć razy.",
+  "przyAi": "Czat odpowiada na to, co napisałeś, więc ogólne polecenie daje ogólną odpowiedź. Podaj, kim jesteś, po co Ci wynik i jak ma wyglądać, a mniej będzie poprawek.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

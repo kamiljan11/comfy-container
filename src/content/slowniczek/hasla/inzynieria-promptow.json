@@ -6,6 +6,7 @@
   "krotko": "Umiejętność układania poleceń tak, żeby AI dawało użyteczny wynik za pierwszym razem.",
   "dluzej": "Zwykle sprowadza się do kilku nawyków: napisz, kim jesteś i w jakiej sytuacji, co ma powstać i po co, jak ma wyglądać wynik. Dodaj materiał albo przykład i popraw odpowiedź w rozmowie. Nie potrzebujesz magicznych formułek, tylko jasnego opisu zadania.",
   "poCo": "Gdy zobaczysz kurs albo ofertę z tym hasłem, wiesz, że to dobrze sformułowane polecenia, a nie tajna wiedza.",
+  "przyAi": "To zwykłe, dobrze sformułowane polecenia: kim jesteś, czego potrzebujesz i jak ma wyglądać dobry wynik. Wiedząc to, nie płacisz za kurs z rzekomą tajną wiedzą i sam poprawiasz swoje polecenia.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

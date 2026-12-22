@@ -6,6 +6,7 @@
   "krotko": "Osobna kopia systemu do konkretnego celu: do pracy, testów albo dla prawdziwych użytkowników.",
   "dluzej": "Często są trzy: lokalne u programisty, testowe i produkcyjne, czyli to, z którego korzystają klienci. Zmiany najpierw sprawdza się na testowym, żeby błąd nie dotknął prawdziwych zamówień. Każde ma własne dane i własne ustawienia.",
   "poCo": "Przed publikacją prosisz o pokaz na środowisku testowym i nigdy nie klikasz na próbę w produkcji.",
+  "przyAi": "Gdy AI ma dostęp do projektu, ustal, na którym środowisku pracuje. Zmiany próbuj na testowym, bo polecenie wykonane na produkcji dotyka prawdziwych danych i klientów.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Reguła najpierw tylko zgłasza naruszenia, a dopiero potem zaczyna blokować.",
   "dluzej": "Nowa reguła w trybie obserwacji niczego nie zatrzymuje, tylko zapisuje: tu bym zablokowała. Po kilku dniach widać, czy łapie prawdziwe błędy, czy fałszywe alarmy. Jeśli jest dobra, przełączasz ją na blokadę.",
   "poCo": "Blokada, która od razu zatrzymuje pracę przez fałszywe alarmy, szybko ląduje wyłączona. Obserwacja chroni przed tym.",
+  "przyAi": "Gdy wprowadzasz regułę, którą AI ma przestrzegać, na przykład kontrolę kodu, zacznij od samego zgłaszania. Po paru dniach widać fałszywe alarmy i dopiero wtedy włączasz blokadę.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

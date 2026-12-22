@@ -3,10 +3,12 @@
   "haslo": "cookies",
   "en": "cookies",
   "wymowa": "kukis",
+  "inaczej": ["ciasteczka", "pliki cookie"],
   "czescMowy": "rzecz.",
   "krotko": "Małe porcje danych, które strona zapisuje w Twojej przeglądarce, żeby Cię zapamiętać.",
   "dluzej": "Dzięki nim strona pamięta, że jesteś zalogowany, co masz w koszyku i jaki język wybrałeś. Inne cookies służą do liczenia odwiedzin albo reklam. Dlatego pojawia się pytanie o zgodę. Niezbędne do działania strony zwykle nie wymagają zgody, a analityczne i reklamowe zwykle tak. Szczegóły sprawdź z prawnikiem.",
   "poCo": "Zamawiając stronę, ustalasz, jakie cookies będą w niej działać i jak zbierana jest zgoda. To wpływa na to, co ją prawnie obowiązuje.",
+  "przyAi": "Gdy AI buduje stronę, może dodać skrypty zbierające dane, o których nie wspomniało. Proś o listę wszystkiego, co strona zapisuje u odwiedzających, bo od tego zależy baner zgody i obowiązki prawne.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

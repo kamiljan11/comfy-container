@@ -1,0 +1,43 @@
+{
+  "slug": "typescript",
+  "haslo": "TypeScript",
+  "wymowa": "tajpskrypt",
+  "czescMowy": "rzecz.",
+  "krotko": "Język programowania, który jest JavaScriptem z dopisanymi typami, czyli opisem, jakiego rodzaju dane ma przyjąć każdy element.",
+  "dluzej": "Programista dopisuje do zmiennych i funkcji typ, na przykład „to ma być liczba”. Specjalny program sprawdza to przed uruchomieniem i zgłasza pomyłkę, zanim zobaczy ją użytkownik. Potem kod jest zamieniany na zwykły JavaScript, który uruchamia przeglądarka albo serwer. Typy nie zastępują testów, bo łapią tylko błędy w rodzajach danych.",
+  "poCo": "Gdy AI buduje Ci stronę w TypeScripcie, wiesz, że część pomyłek wyłapie się automatycznie, a kod będzie łatwiejszy w dalszym utrzymaniu.",
+  "przyAi": "AI często pisze w TypeScripcie, bo typy pomagają mu pilnować, jakie dane gdzie trafiają. Jeśli kod się nie kompiluje, wklej komunikat o błędzie typów do czatu zamiast wyłączać sprawdzanie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz to w JavaScripcie.",
+      "lepiej": "Buduję z AI formularz zamówień dla firmy usługowej, który ma się dalej rozwijać. Napisz go w TypeScripcie, z opisanymi typami danych zamówienia (klient, kwota, termin). Powód: chcę, żeby pomyłki w danych wychodziły przy sprawdzaniu, a nie u klienta. Po kodzie wypisz w trzech punktach, co kod sprawdza za mnie.",
+      "dlaczego": "Podajesz powód wyboru języka, więc AI dopasowuje typy do danych, na których Ci zależy."
+    },
+    {
+      "slabo": "Wywala błąd typów.",
+      "lepiej": "Kompilator TypeScripta zgłasza błąd typów w mojej funkcji. Wklejam niżej kod i pełny komunikat. Wyjaśnij, co jest nie tak, i popraw tak, żeby typy zostały zachowane. Nie używaj typu any ani wyłączania sprawdzania, bo chcę, żeby kontrola działała. Na końcu napisz, jak to sprawdzić.",
+      "dlaczego": "Zakazujesz skrótu z any i podajesz powód, więc dostajesz naprawę przyczyny, a nie obejście."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Typy istnieją tylko do czasu zamiany na JavaScript, więc dane z zewnątrz (odpowiedzi usług, formularze) trzeba sprawdzać także w działającym programie, na przykład biblioteką do walidacji."
+    }
+  ],
+  "powiazane": ["react", "html-i-javascript", "framework", "linter", "next-js"],
+  "zrodla": [
+    {
+      "nazwa": "TypeScript, oficjalna strona",
+      "url": "https://www.typescriptlang.org/"
+    },
+    {
+      "nazwa": "Wikipedia, TypeScript",
+      "url": "https://en.wikipedia.org/wiki/TypeScript"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

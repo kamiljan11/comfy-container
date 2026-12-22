@@ -1,0 +1,49 @@
+{
+  "slug": "gnicie-kontekstu",
+  "haslo": "gnicie kontekstu",
+  "en": "context rot",
+  "czescMowy": "rzecz.",
+  "krotko": "Spadek jakości odpowiedzi AI w długiej rozmowie, choć wszystko mieści się w limicie.",
+  "dluzej": "Model czyta całą rozmowę za każdym razem od nowa. Gdy jest długa, uwaga rozkłada się na więcej tekstu: wcześniejsze ustalenia gubią się w środku, stare błędne wersje zostają w zasięgu i wpływają na nowe odpowiedzi. Badania pokazują, że model gorzej wykorzystuje informacje ze środka długiego tekstu niż z jego początku i końca. Skutek to zapominanie instrukcji i powtarzanie starych pomyłek.",
+  "poCo": "Wiesz, kiedy zacząć nowy czat z krótkim podsumowaniem zamiast ciągnąć rozmowę, która zaczęła się psuć.",
+  "przyAi": "W długiej rozmowie AI zaczyna gubić wcześniejsze ustalenia, choć limit nie został przekroczony. Gdy zauważysz, że odpowiedzi tracą ostrość, poproś o podsumowanie i zacznij nowy czat.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czemu AI się pogubiło?",
+      "lepiej": "Od trzech godzin pracuję z AI nad planem szkolenia i ostatnie odpowiedzi ignorują to, co ustaliliśmy na początku. Napisz mi krótkie podsumowanie ustaleń w punktach: cel, grupa, czas i tematy, które wykluczyłem. Wkleję je do nowego czatu, więc ma być samodzielne i zrozumiałe bez reszty rozmowy.",
+      "dlaczego": "Prosisz o samodzielne podsumowanie do nowego czatu, więc kontekst jest świeży i krótki."
+    },
+    {
+      "slabo": "Jak długo rozmawiać z AI?",
+      "lepiej": "Często prowadzę jedną bardzo długą rozmowę z AI nad kilkoma sprawami naraz. Wyjaśnij, co się dzieje z jakością odpowiedzi w długich rozmowach, i podaj trzy zasady, kiedy zacząć nowy czat, a kiedy kontynuować. Dodaj jeden przykład z pracy nad dokumentem.",
+      "dlaczego": "Prosisz o zasady z przykładem, więc dostajesz praktyczny nawyk, a nie ogólnik."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Odpowiedzią są kompakcja kontekstu, dzielenie pracy między podagentów z własnym, krótkim kontekstem i trzymanie ustaleń w plikach zamiast w historii."
+    }
+  ],
+  "powiazane": [
+    "kontekst",
+    "kompakcja-kontekstu",
+    "pamiec-czatu",
+    "historia-czatu",
+    "inzynieria-kontekstu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Lost in the Middle: How Language Models Use Long Contexts (Liu i in., 2023)",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "nazwa": "Chroma Research, Context Rot",
+      "url": "https://research.trychroma.com/context-rot"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

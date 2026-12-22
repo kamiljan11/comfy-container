@@ -1,0 +1,44 @@
+{
+  "slug": "markdown",
+  "haslo": "Markdown",
+  "en": "Markdown",
+  "wymowa": "markdałn",
+  "czescMowy": "rzecz.",
+  "krotko": "Prosty zapis formatowania zwykłym tekstem: gwiazdki, krzyżyki i myślniki, które robią pogrubienia, nagłówki i listy.",
+  "dluzej": "Markdown to umowa, jak oznaczać formatowanie znakami z klawiatury: dwie gwiazdki wokół słowa to pogrubienie, krzyżyk na początku linii to nagłówek, myślnik to punkt listy. Czaty AI piszą odpowiedzi w tym zapisie, a okno czatu zamienia znaki na ładny wygląd. Gdy aplikacja tego nie robi, widzisz same gwiazdki i krzyżyki w tekście. Możesz wtedy poprosić AI o zwykły tekst bez Markdown albo wkleić odpowiedź do programu, który ten zapis rozumie.",
+  "poCo": "Wiesz, skąd gwiazdki w odpowiedziach AI, jak się ich pozbyć i jak poprosić o tabelę, listę albo nagłówki.",
+  "przyAi": "Gwiazdki i krzyżyki w odpowiedziach AI to właśnie markdown. Możesz poprosić o odpowiedź bez formatowania albo o tabelę, listę i nagłówki, zależnie od tego, gdzie tekst wkleisz.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Usuń te gwiazdki.",
+      "lepiej": "Wklejam odpowiedź z czatu do maila do klienta i w tekście zostały gwiazdki oraz krzyżyki. Przepisz poniższy tekst jako zwykły tekst bez Markdown: nagłówki zamień na linie pisane wielkimi literami, punkty listy zostaw jako myślniki. Treść zachowaj bez zmian, a usuń same znaczniki formatowania.",
+      "dlaczego": "Mówisz, gdzie tekst trafi i jakiego wyglądu chcesz, więc AI zmienia samo formatowanie."
+    },
+    {
+      "slabo": "Zrób tabelę.",
+      "lepiej": "Porównuję trzy oferty hostingu dla strony mojej firmy. Zapisz dane w tabeli w Markdown: wiersze to oferty, kolumny to cena miesięczna, miejsce na dysku i wsparcie po polsku. Pod tabelą dodaj wniosek w dwóch zdaniach. Tabelę wkleję do notatnika, który rozumie Markdown, więc zadbaj o poprawny zapis ze znakami | i kreskami.",
+      "dlaczego": "Podajesz układ i miejsce docelowe, więc tabela wyświetli się poprawnie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Pliki README i notatki w repozytoriach są zwykle w Markdown (rozszerzenie .md). Rozszerzenia składni, na przykład tabele i bloki kodu w potrójnych apostrofach, różnią się między programami."
+    }
+  ],
+  "powiazane": ["readme", "prompt", "plik-w-czacie", "artefakt", "json"],
+  "zrodla": [
+    {
+      "nazwa": "Daring Fireball, John Gruber, Markdown (opis oryginalny)",
+      "url": "https://daringfireball.net/projects/markdown/"
+    },
+    {
+      "nazwa": "CommonMark, specyfikacja Markdown",
+      "url": "https://commonmark.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

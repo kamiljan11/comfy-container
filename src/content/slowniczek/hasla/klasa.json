@@ -6,6 +6,7 @@
   "krotko": "Klasa to projekt, obiekt to konkretna rzecz zrobiona według tego projektu.",
   "dluzej": "Klasa „Klient” opisuje, co ma każdy klient (imię, mail) i co potrafi (na przykład zmienić adres). Obiekt to jeden konkretny klient, Anna Kowalska. Z jednej klasy robisz wiele obiektów, jak z jednej foremki wiele ciastek.",
   "poCo": "Gdy AI pisze kod w tym stylu, rozumiesz słowa „klasa” i „obiekt” w jego opisach i możesz poprosić o prostsze wyjaśnienie.",
+  "przyAi": "AI często pisze kod z klasami i obiektami, a w komentarzach tych słów używa. Gdy ich nie rozumiesz, poproś o wyjaśnienie na przykładzie z Twojej dziedziny, żeby móc ocenić, czy kod robi to, o co prosiłeś.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

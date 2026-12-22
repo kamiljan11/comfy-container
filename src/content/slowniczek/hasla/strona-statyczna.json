@@ -6,6 +6,7 @@
   "krotko": "Strona z gotowych plików: nic nie jest budowane przy wejściu, więc ładuje się szybko i jest tania.",
   "dluzej": "Każda podstrona leży gotowa jak wydrukowana ulotka. Nie ma bazy danych ani logowania, więc jest mniej do zepsucia i do zhakowania. Zmiana treści wymaga ponownego zbudowania strony, ale to zwykle chwila.",
   "poCo": "Dla wizytówki firmy, bloga albo strony oferty to często wystarczy, a hosting może kosztować grosze. Płacić za coś większego warto dopiero wtedy, gdy potrzebujesz logowania albo zamówień.",
+  "przyAi": "Prosząc AI o stronę wizytówkę, poproś o statyczną. Dostajesz prosty, szybki wynik, który łatwo sprawdzić, bez serwera i bazy danych, które trzeba pilnować.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

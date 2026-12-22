@@ -6,6 +6,7 @@
   "krotko": "Zapis w umowie, że po zapłacie kod należy do Ciebie, a nie do wykonawcy.",
   "dluzej": "Kod jest utworem, więc prawa do niego ma twórca albo firma, która go zatrudnia. Żeby system był Twój, umowa musi przenosić autorskie prawa majątkowe, i to na piśmie. Zapisz, od kiedy (zwykle po zapłacie), na jakich polach eksploatacji i co z gotowymi bibliotekami, które zostają na swoich licencjach.",
   "poCo": "Bez tego zapisu możesz płacić za system, którego nie wolno Ci zmieniać ani przekazać innemu wykonawcy. Poproś prawnika o sprawdzenie.",
+  "przyAi": "Umowa z wykonawcą powinna mówić, do kogo należy kod, także ten wygenerowany przez AI. Poproś prawnika o sprawdzenie, bo status prawny treści tworzonych przez AI bywa niejasny i zależy od kraju.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

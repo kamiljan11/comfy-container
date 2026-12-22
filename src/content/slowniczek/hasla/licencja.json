@@ -6,6 +6,7 @@
   "krotko": "Zapis, co wolno Ci robić z cudzym programem, kodem, zdjęciem czy tekstem.",
   "dluzej": "Kod, biblioteka czy grafika mają autora, a licencja mówi, na jakich warunkach możesz z nich korzystać: czy komercyjnie, czy z podaniem autora, czy możesz zmieniać i sprzedawać dalej. W projekcie od software house'u umowa mówi też, czy kod jest Twój, czy masz tylko prawo go używać. Przeniesienie praw wymaga zapisów w umowie, więc szczegóły sprawdź z prawnikiem.",
   "poCo": "Przed użyciem cudzego zdjęcia lub biblioteki w firmie sprawdzasz licencję, bo złamanie jej może skończyć się roszczeniem.",
+  "przyAi": "AI potrafi wstawić do kodu cudzy fragment lub zaproponować bibliotekę, nie mówiąc o jej warunkach. Przy użyciu w firmie sprawdź licencję, a w przypadku obrazów i tekstów od AI zasady narzędzia.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

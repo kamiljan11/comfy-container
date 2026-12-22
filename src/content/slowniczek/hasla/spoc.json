@@ -7,6 +7,7 @@
   "krotko": "Jedna osoba, do której kierujesz wszystkie sprawy projektu.",
   "dluzej": "SPOC to skrót od „single point of contact”, czyli jedno miejsce kontaktu. Po stronie wykonawcy albo klienta wyznacza się jedną osobę. Pytania i uwagi idą do niej, a ona rozdziela je w zespole. Jest mniej wiadomości do wielu osób i mniej sprzecznych odpowiedzi.",
   "poCo": "Wiesz, kogo pytać i że nikt po Waszej stronie nie wydaje poleceń zespołowi z pominięciem tej osoby.",
+  "przyAi": "Gdy kilka osób wydaje polecenia AI i zespołowi, rośnie ryzyko sprzecznych zmian. Jedna osoba zbierająca prośby i decydująca, co trafia do agenta, ułatwia utrzymanie porządku.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

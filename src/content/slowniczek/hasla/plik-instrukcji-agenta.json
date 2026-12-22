@@ -2,10 +2,12 @@
   "slug": "plik-instrukcji-agenta",
   "haslo": "plik instrukcji agenta",
   "en": "agent instructions file",
+  "inaczej": ["CLAUDE.md", "AGENTS.md"],
   "czescMowy": "rzecz.",
   "krotko": "Plik w projekcie, w którym zapisujesz AI zasady pracy, żeby nie powtarzać ich za każdym razem.",
   "dluzej": "Agent AI zaczyna każdą sesję bez pamięci o tym, jak pracujesz. W takim pliku, na przykład CLAUDE.md albo AGENTS.md, wpisujesz stałe zasady: jakiego stylu używać, czego nie ruszać, jak uruchomić testy. Agent czyta go na starcie.",
   "poCo": "Raz opisane zasady działają przy każdej sesji. Nowa osoba lub AI wchodzą do projektu bez tłumaczenia od zera.",
+  "przyAi": "Agent AI nie pamięta wcześniejszych sesji, więc zasady pracy trzeba mu podać za każdym razem. Wpisz je raz do pliku w projekcie, a będzie je czytał na początku, zamiast popełniać te same błędy od nowa.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

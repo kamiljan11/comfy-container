@@ -1,0 +1,48 @@
+{
+  "slug": "csv",
+  "haslo": "CSV",
+  "en": "CSV (comma-separated values)",
+  "wymowa": "si-es-wi",
+  "czescMowy": "skrót",
+  "krotko": "Prosty plik tekstowy z tabelą, w którym każda linia to wiersz, a wartości oddziela przecinek lub średnik.",
+  "dluzej": "Nazwa pochodzi od angielskiego comma-separated values. Plik zawiera same wartości, bez kolorów, wzorów i kilku arkuszy, więc otwiera go arkusz i prawie każdy program. W polskim Excelu separatorem bywa średnik. Pułapki: krzaki w polskich literach, gdy plik zapisano w innym kodowaniu (sposobie zapisu liter) niż UTF-8, którego oczekuje program, oraz utrata zer z początku numeru (0123 jako 123).",
+  "poCo": "Eksportujesz dane ze sklepu lub arkusza do AI i innych programów, wiedząc, skąd biorą się krzaki w polskich literach.",
+  "przyAi": "CSV to najprostszy sposób, by dać AI tabelę z arkusza lub sklepu: wklejasz ją jako tekst albo wgrywasz plik. Zapisz plik w UTF-8, bo inaczej polskie litery zamienią się w krzaki, a wnioski AI będą oparte na błędnych danych.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Posprzątaj mi tę tabelę.",
+      "lepiej": "Wklejam niżej fragment pliku CSV z eksportu zamówień ze sklepu, mam w nim polskie znaki, kod pocztowy zaczynający się od zera i różne formaty dat. Wskaż, co w nim wygląda na błędy, i napisz, jak je poprawić w arkuszu bez programowania. Wynik daj jako listę: problem, przykład z pliku, sposób naprawy.",
+      "dlaczego": "Wklejasz próbkę i prosisz o przykład z pliku, więc poprawki są konkretne."
+    },
+    {
+      "slabo": "Plik do importu.",
+      "lepiej": "Przenoszę klientów ze starego programu do nowego i nowy chce pliku CSV z kolumnami: imię, nazwisko, e-mail, telefon, data dodania. Wklejam kilka przykładowych rekordów. Przerób je na ten układ, w UTF-8, ze średnikami jako separatorem, i opisz, jak sprawdzić po zapisie, czy polskie litery się zgadzają.",
+      "dlaczego": "Podajesz układ kolumn, kodowanie i separator, więc plik przejdzie import."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Pole z przecinkiem w środku trzeba objąć cudzysłowem, a nagłówek kolumn zwykle jest w pierwszym wierszu. Takie pliki wczytuje się do bazy danych albo wysyła między systemami."
+    },
+    {
+      "poziom": 3,
+      "tekst": "CSV nie zapisuje typów ani kodowania. Stąd pomylone daty i zera wiodące, a przy bardzo dużych plikach zwykle sięga się po formaty kolumnowe."
+    }
+  ],
+  "powiazane": ["wymiana-plikowa-csv", "json", "baza-danych", "plik-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "RFC 4180: Common Format for CSV Files",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180"
+    },
+    {
+      "nazwa": "Wikipedia: Comma-separated values",
+      "url": "https://en.wikipedia.org/wiki/Comma-separated_values"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

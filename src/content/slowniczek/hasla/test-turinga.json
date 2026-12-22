@@ -1,0 +1,43 @@
+{
+  "slug": "test-turinga",
+  "haslo": "test Turinga",
+  "en": "Turing test",
+  "czescMowy": "rzecz.",
+  "krotko": "Pomysł Alana Turinga, by pytanie „czy maszyna myśli?” zastąpić sprawdzianem: czy rozmówca odróżni ją od człowieka.",
+  "dluzej": "Turing opisał w 1950 roku grę w naśladowanie: sędzia pisze z ukrytym człowiekiem i z maszyną i ma wskazać, kto jest kim. Test sprawdza tylko, czy rozmowa brzmi jak ludzka. Nie sprawdza, czy maszyna rozumie albo ma świadomość. Dlatego dziś jego wartość jest bardziej historyczna: dobry czat może zmylić rozmówcę, choć nie dowodzi to, że ma umysł.",
+  "poCo": "Gdy ktoś pisze, że AI „zdała test Turinga”, wiesz, co ten test mierzył, a czego nie, i nie traktujesz tego jako dowodu na rozumienie.",
+  "przyAi": "Gdy AI pisze tak, że trudno ją odróżnić od człowieka, to jeszcze nic nie mówi o rozumieniu czy prawdziwości odpowiedzi. Sprawdzaj treść, a nie to, jak naturalnie brzmi.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy AI zdała test Turinga?",
+      "lepiej": "Czytam nagłówek, że AI zdała test Turinga. Wyjaśnij mi, czym jest ten test, jakie wersje były przeprowadzane i co naprawdę wynika z takiego wyniku. Pisz dla osoby spoza IT, w maksymalnie sześciu zdaniach, i dodaj jedno zdanie, czego ten test nie dowodzi.",
+      "dlaczego": "Prosisz o treść testu i jego granice, więc dostajesz to, co pozwala ocenić nagłówek."
+    },
+    {
+      "slabo": "Czemu to ważne?",
+      "lepiej": "Prowadzę zajęcia w bibliotece dla seniorów o sztucznej inteligencji. Przygotuj mi krótką opowieść o teście Turinga na ośmiu minut: kim był autor, na czym polega gra i dlaczego dziś nie uznajemy jej za miarę rozumienia. Dodaj dwa pytania do rozmowy z uczestnikami.",
+      "dlaczego": "Podajesz odbiorców i czas, więc opowieść jest dopasowana i gotowa do użycia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Sam Turing zastąpił pytanie „czy maszyny myślą?” pytaniem o zachowanie, bo to pierwsze uznał za zbyt niejasne. Krytycy, jak w argumencie chińskiego pokoju, twierdzą, że poprawne zachowanie nie dowodzi rozumienia."
+    }
+  ],
+  "powiazane": ["antropomorfizacja-ai", "papuga-stochastyczna", "agi", "czatbot"],
+  "zrodla": [
+    {
+      "nazwa": "Turing test, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Turing_test"
+    },
+    {
+      "nazwa": "A. M. Turing, Computing Machinery and Intelligence (Mind, 1950)",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "dashboard",
+  "haslo": "dashboard",
+  "en": "dashboard",
+  "wymowa": "daszbord",
+  "inaczej": ["pulpit", "panel wskaźników"],
+  "czescMowy": "rzecz.",
+  "krotko": "Jeden ekran z najważniejszymi liczbami i wykresami, zbierającymi dane z różnych miejsc.",
+  "dluzej": "Dashboard bierze dane ze źródła, na przykład arkusza, sklepu albo bazy, liczy z nich sumy i średnie i pokazuje je jako kafelki oraz wykresy. Odświeża się co jakiś czas albo na żywo. To jak kokpit samochodu, z tą różnicą, że kokpit pokazuje stałe wskazania, a na dashboardzie jest tylko to, co ktoś wybrał i policzył. Zły wybór liczb daje ładny, ale mylący obraz.",
+  "poCo": "Prosisz o pulpit z liczbami, które pomagają podejmować decyzje.",
+  "przyAi": "AI szybko narysuje pulpit z kafelkami i wykresami, ale to Ty mówisz, jakie liczby i z jakiego źródła ma pokazywać. Opisz, jaką decyzję pulpit ma ułatwić, i sprawdź kilka wartości z danymi źródłowymi.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi dashboard.",
+      "lepiej": "Prowadzę piekarnię z dwoma punktami sprzedaży i co tydzień wpisuję sprzedaż do arkusza. Zaproponuj sześć liczb na jednym ekranie dla właścicielki, która patrzy na niego rano przez minutę. Przy każdej podaj, jaką decyzję pomoże podjąć, i jak często ma się odświeżać. Pomiń to, co wygląda dobrze, ale do niczego nie służy.",
+      "dlaczego": "Prosisz o liczby powiązane z decyzją, więc pulpit nie jest ozdobą."
+    },
+    {
+      "slabo": "Pulpit z mojego pliku.",
+      "lepiej": "Wklejam niżej eksport sprzedaży z ostatnich trzech miesięcy w formacie CSV. Zbuduj prostą stronę z podsumowaniem: sprzedaż miesiąc do miesiąca, pięć najlepszych produktów i wykres tygodniowy. Dane mają zostać na moim komputerze. Na końcu wskaż trzy rzeczy w danych, które mogą mylić, na przykład brakujące dni.",
+      "dlaczego": "Określasz zawartość, miejsce danych i prosisz o ostrzeżenia, więc wynik da się sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Dashboard pobiera dane przez API albo odczytuje bazę danych, a ich świeżość zależy od harmonogramu odświeżania."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zapytania pulpitu obciążają bazę, dlatego przy większym ruchu liczy się je w osobnej warstwie raportowej albo na replice do odczytu."
+    }
+  ],
+  "powiazane": ["kpi", "csv", "warstwa-raportowa", "analityka-internetowa", "artefakt"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Dashboard (business)",
+      "url": "https://en.wikipedia.org/wiki/Dashboard_(business)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

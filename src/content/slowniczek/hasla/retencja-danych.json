@@ -6,6 +6,7 @@
   "krotko": "Jak długo wolno i trzeba trzymać dane osobowe, a kiedy je usunąć.",
   "dluzej": "Dane trzymasz tak długo, jak potrzeba do celu, dla którego je zebrano, albo jak wymaga prawo, na przykład przy fakturach. Tak wynika z RODO. Potem je usuwasz lub anonimizujesz, także z kopii zapasowych. Okresy ustala się z prawnikiem, nie z programistą.",
   "poCo": "System, który niczego nie usuwa, z roku na rok trzyma więcej danych, za które odpowiadasz. Termin przechowywania ustalasz na początku projektu.",
+  "przyAi": "To, co wpisujesz do czatu, bywa przechowywane przez określony czas, a system z AI zbiera dane, których nikt potem nie czyści. Ustal, jak długo dostawca trzyma rozmowy i kiedy usuwa dane klientów.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

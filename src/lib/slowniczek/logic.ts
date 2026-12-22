@@ -58,8 +58,9 @@ export function countByCategory(
 }
 
 /**
- * Filters by category and level, then by the query. Ranking: headword starts with the query,
- * then headword or English name contains it, then the definitions do. Marks are ignored both ways.
+ * Filters by category and level, then by the query. Ranking: headword or another name (`inaczej`)
+ * starts with the query, then one of them or the English name contains it, then the definitions do.
+ * Marks are ignored both ways.
  */
 export function searchEntries(entries: readonly Entry[], f: Filter): Entry[] {
   const pool = sortPl(entries).filter(
@@ -70,9 +71,9 @@ export function searchEntries(entries: readonly Entry[], f: Filter): Entry[] {
   const q = fold(f.q);
   if (!q) return pool;
   const rank = (e: Entry): number => {
-    const head = fold(e.haslo);
-    if (head.startsWith(q)) return 0;
-    if (head.includes(q) || fold(e.en ?? "").includes(q)) return 1;
+    const names = [e.haslo, ...(e.inaczej ?? [])].map(fold);
+    if (names.some((n) => n.startsWith(q))) return 0;
+    if (names.some((n) => n.includes(q)) || fold(e.en ?? "").includes(q)) return 1;
     if (fold(`${e.krotko} ${e.dluzej}`).includes(q)) return 2;
     return -1;
   };
@@ -197,7 +198,9 @@ function indexFor(entries: readonly Entry[]) {
     const terms = entries
       .filter((e) => !NO_AUTO_LINK.has(e.slug))
       .flatMap((e) =>
-        [e.haslo, e.en]
+        // of the other names only multi-word ones link: a short one ("bot", "testy") is too often
+        // an ordinary word in the sentence
+        [e.haslo, e.en, ...(e.inaczej ?? []).filter((a) => a.includes(" "))]
           .filter((t): t is string => !!t && t.trim().length >= 3)
           .map((t) => ({ slug: e.slug, t })),
       );

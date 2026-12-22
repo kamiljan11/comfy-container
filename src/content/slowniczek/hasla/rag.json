@@ -7,6 +7,7 @@
   "krotko": "Program najpierw wyszukuje pasujące fragmenty Twoich dokumentów i podaje je AI razem z pytaniem.",
   "dluzej": "System wybiera z bazy kilka fragmentów pasujących do pytania i podaje je AI razem z pytaniem. AI ma odpowiadać na ich podstawie, a nie z pamięci, i może wskazać, skąd to wzięło. Gdy wyszukiwanie trafi w zły fragment, odpowiedź też będzie zła.",
   "poCo": "Tak powstaje czatbot, który odpowiada z regulaminu firmy albo z instrukcji, a nie z ogólnej wiedzy.",
+  "przyAi": "Czatbot oparty na RAG odpowiada tylko tak dobrze, jak znalezione fragmenty. Gdy odpowiedź jest zła, sprawdź najpierw, czy system wyszukał właściwy kawałek dokumentu, a poproś też o wskazanie źródła.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

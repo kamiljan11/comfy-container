@@ -6,6 +6,7 @@
   "krotko": "Program do przechowywania klientów i historii kontaktów z nimi.",
   "dluzej": "CRM to baza klientów: kto kupił, kiedy się z nim rozmawiało, co mu obiecano. Dobrze wprowadzone dane pozwalają wysłać maila do właściwych osób i nie zapomnieć o nikim. Typowy CRM łączy się z formularzem na stronie, pocztą lub fakturami.",
   "poCo": "W ofertach często pada zdanie „zintegrujemy z waszym CRM”. Wiesz wtedy, że chodzi o automatyczne przekazywanie danych, a nie o osobną aplikację do ręcznego kopiowania.",
+  "przyAi": "Gdy AI ma pisać maile do klientów albo odpowiadać im, najlepsze dane dostaje z CRM. Zanim je tam udostępnisz, ustal, co wolno wysłać do zewnętrznego modelu, bo to dane osobowe Twoich klientów.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Pewność, że wszyscy widzą te same, aktualne dane, czasem kosztem szybkości.",
   "dluzej": "Gdy dane leżą w kilku miejscach, po zmianie jedno z nich może przez chwilę pokazywać starą wartość. Silna spójność oznacza, że wszyscy zawsze widzą to samo, ale bywa wolniejsza. Przy awarii sieci system rozłożony na kilka serwerów musi wybrać: spójność albo dostępność (twierdzenie CAP).",
   "poCo": "Wiesz, że saldo konta i liczba biletów wymagają spójności, a licznik polubień może się spóźnić. Pytasz więc, co u Ciebie musi być zawsze dokładne.",
+  "przyAi": "AI budujące system z kilkoma kopiami danych rzadko pyta, co musi być zawsze aktualne. Wskaż to z góry: stany konta lub zapasów wymagają dokładności, a liczniki mogą się chwilę spóźniać.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

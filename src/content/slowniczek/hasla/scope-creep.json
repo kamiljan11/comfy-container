@@ -6,6 +6,7 @@
   "krotko": "Zakres projektu, który po cichu rośnie z każdą małą prośbą „a dorzućmy jeszcze”.",
   "dluzej": "Na początku jest lista funkcji i cena. Potem pada: „a może jeszcze to?”, i tak kilka razy. Każdy drobiazg wydaje się mały, ale razem opóźniają projekt i podnoszą koszt. Pomaga spisana lista zakresu i osobna decyzja przy każdej zmianie.",
   "poCo": "Nowa prośba nie jest za darmo. Pytasz: ile to kosztuje i co odkładamy, żeby zmieścić się w terminie.",
+  "przyAi": "Z AI łatwo dorzucić kolejną funkcję jednym zdaniem, więc zakres rośnie szybciej niż zwykle. Przed każdym dopisaniem sprawdź, czy mieści się w planie, i spisz, co za to odkładasz.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

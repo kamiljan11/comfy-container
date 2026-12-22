@@ -2,10 +2,12 @@
   "slug": "limit-uzycia",
   "haslo": "limit użycia",
   "en": "usage limit",
+  "inaczej": ["limit tokenów", "rate limit"],
   "czescMowy": "rzecz.",
   "krotko": "Ile możesz skorzystać z AI w danym okresie, zanim trzeba będzie poczekać albo dopłacić.",
   "dluzej": "Dostawca ogranicza użycie modelu: w ciągu kilku godzin, w tygodniu albo w miesiącu. Długie rozmowy, duże pliki i mocniejsze modele zużywają limit szybciej. Po wyczerpaniu czekasz do odnowienia, przechodzisz na słabszy model albo płacisz więcej.",
   "poCo": "Planujesz pracę tak, żeby limit nie skończył się w środku ważnego zadania. Mocnego modelu używasz tam, gdzie naprawdę trzeba.",
+  "przyAi": "Długie rozmowy i duże pliki zużywają limit szybciej niż krótkie pytania. Planuj ważne zadania tak, by nie utknąć w połowie, i mocniejszy model wybieraj tam, gdzie naprawdę jest potrzebny.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Baza, która szuka po znaczeniu tekstu, a nie po dokładnych słowach.",
   "dluzej": "Zwykła baza znajdzie „rower”, gdy wpiszesz „rower”. Wektorowa znajdzie też fragment o „jednośladzie”, Model AI zamienia każdy fragment tekstu na listę liczb (embeddingi), w której podobne znaczenia dają podobne liczby. Baza szybko znajduje fragmenty o liczbach najbliższych pytaniu. Trafność zależy od tego modelu, nie od samej bazy. Używa się jej w RAG: znalezione fragmenty trafiają do kontekstu AI.",
   "poCo": "Gdy ktoś mówi „potrzebujemy bazy wektorowej”, wiesz, że chodzi o wyszukiwanie po sensie, zwykle do czatbota na własnych dokumentach.",
+  "przyAi": "Gdy AI ma odpowiadać na pytania z Twoich dokumentów, często szuka najpierw w takiej bazie najbliższych fragmentów. Jakość odpowiedzi zależy od tego, co tam trafiło, więc sprawdzaj, które fragmenty zostały użyte.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

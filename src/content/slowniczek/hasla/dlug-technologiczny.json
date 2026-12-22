@@ -2,10 +2,12 @@
   "slug": "dlug-technologiczny",
   "haslo": "dług technologiczny",
   "en": "technical debt",
+  "inaczej": ["dług techniczny", "tech debt"],
   "czescMowy": "rzecz.",
   "krotko": "Skróty i bałagan w kodzie: dziś wszystko działa, ale przez nie każda kolejna zmiana kosztuje więcej.",
   "dluzej": "Jak przedłużacz puszczony pod dywanem zamiast kabla w ścianie: działa, ale każda przeróbka w mieszkaniu jest trudniejsza. AI też chodzi na skróty. Dług spłaca się porządkami, fachowo refaktoryzacją: program robi to samo, a w środku jest ład.",
   "poCo": "Wiesz, kiedy poprosić AI o porządki, zanim każda poprawka zacznie psuć coś innego.",
+  "przyAi": "AI szybko dokłada kod, a skróty z kolejnych poprawek się kumulują i po czasie każda zmiana psuje coś innego. Poproś wtedy o uporządkowanie kodu, zanim dołożysz kolejne funkcje.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

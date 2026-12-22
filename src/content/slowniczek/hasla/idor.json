@@ -7,7 +7,8 @@
   "krotko": "Błąd, w którym zmiana numeru w adresie pokazuje cudze dane, bo system nie sprawdza uprawnień.",
   "dluzej": "Widzisz fakturę pod adresem /faktura/123. Zmieniasz na 124 i widzisz cudzą. Tak działa IDOR: system ufa numerowi w adresie i nie sprawdza, czy ta faktura jest Twoja. To jeden z częstszych błędów bezpieczeństwa w aplikacjach.",
   "poCo": "Przy odbiorze aplikacji prosisz o test: czy zalogowany klient może zobaczyć dane innego klienta po zmianie numeru w adresie?",
-  "kategoria": "budowanie-z-ai",
+  "przyAi": "Kod od AI może sprawdzać tylko, czy ktoś jest zalogowany, i pominąć to, czy dane należą do niego. Przy odbiorze poproś o test: zmieniasz numer w adresie i nie możesz zobaczyć cudzych danych.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 3,
   "prompty": [
     {

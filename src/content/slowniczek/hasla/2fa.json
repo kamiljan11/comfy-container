@@ -3,11 +3,13 @@
   "haslo": "uwierzytelnianie dwuskładnikowe",
   "en": "two-factor authentication, 2FA, MFA",
   "wymowa": "tu-ef-ej",
+  "inaczej": ["2FA", "MFA", "weryfikacja dwuetapowa"],
   "czescMowy": "skrót",
   "krotko": "Drugi dowód, że to Ty, oprócz hasła: kod z aplikacji, SMS albo klucz sprzętowy.",
   "dluzej": "Samo hasło może wyciec albo ktoś je odgadnie. Przy 2FA po wpisaniu hasła potrzebny jest jeszcze drugi składnik, którego nie ma osoba z samym hasłem. Kod z aplikacji w telefonie albo klucz sprzętowy są zwykle bezpieczniejsze niż SMS. Nikomu nie podawaj kodów, nawet gdy ktoś podaje się za bank.",
   "poCo": "Włączysz je w pocztach, bankach i kontach w czatach. To jedna z najtańszych rzeczy, które chronią Twoje konta przed przejęciem.",
-  "kategoria": "technologie",
+  "przyAi": "Konto w czacie z AI trzyma Twoje rozmowy i wgrane pliki, a często też płatną subskrypcję. Przejęte konto daje obcemu wgląd w to wszystko, więc włącz drugi składnik.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 1,
   "prompty": [
     {

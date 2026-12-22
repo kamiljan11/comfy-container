@@ -5,6 +5,7 @@
   "krotko": "AI robi zadanie, samo sprawdza wynik, poprawia i powtarza, aż będzie dobrze.",
   "dluzej": "Zamiast jednej odpowiedzi AI dostaje cel i sposób sprawdzenia, na przykład testy. Robi, sprawdza, widzi błędy, poprawia i znów sprawdza. Dobrze jest ustawić limit rund i warunek zatrzymania, żeby nie kręciło się bez końca.",
   "poCo": "Dostajesz wynik już sprawdzony, a nie pierwszy szkic. Musisz tylko podać, po czym poznać, że jest dobrze.",
+  "przyAi": "Wynik takiej pętli jest tak dobry, jak sprawdzian, który jej dasz. Podaj testy lub kryteria, limit rund i warunek zatrzymania, bo bez nich AI może krążyć w kółko albo uznać szkic za gotowy.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

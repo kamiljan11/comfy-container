@@ -2,10 +2,12 @@
   "slug": "lancuch-mysli",
   "haslo": "łańcuch myśli",
   "en": "chain of thought",
+  "inaczej": ["CoT"],
   "czescMowy": "rzecz.",
   "krotko": "AI rozpisuje rozumowanie krok po kroku, zanim poda wynik.",
   "dluzej": "Przy liczeniu i trudnych pytaniach AI zwykle myli się rzadziej, gdy najpierw pokaże kroki. Każdy krok widać i można go sprawdzić, choć rozpisane kroki nie zawsze dokładnie oddają, jak model doszedł do wyniku. Często wystarczy napisać: rozpisz to krok po kroku, a na końcu podaj wynik.",
   "poCo": "Przy liczeniu kosztów, terminów lub podziałów prosisz o rozpisanie. Wtedy widzisz, gdzie AI mogło się pomylić, zanim ktoś zrobi przelew.",
+  "przyAi": "Poproś AI, żeby rozpisało rozumowanie krok po kroku przy kosztach, terminach i podziałach. Widzisz wtedy, w którym miejscu mogło się pomylić, zanim oprzesz na wyniku decyzję.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -1,0 +1,48 @@
+{
+  "slug": "llm",
+  "haslo": "LLM",
+  "en": "large language model, LLM",
+  "wymowa": "el-el-em",
+  "czescMowy": "skrót",
+  "krotko": "Duży model językowy: program nauczony na ogromnych ilościach tekstu, który dopisuje do rozmowy kolejne kawałki tekstu.",
+  "dluzej": "Model językowy dostaje tekst i wylicza, jaki kawałek tekstu najlepiej pasuje dalej, potem kolejny i kolejny. Słowo „duży” odnosi się do liczby parametrów, czyli ustawianych w nauce liczb, i do ilości tekstu użytego w nauce. Tak działa większość czatów z AI. Czat to aplikacja zbudowana wokół takiego modelu.",
+  "poCo": "Rozumiesz, że za czatem stoi model dopisujący tekst, a nie baza faktów. Dzięki temu wiesz, czemu potrafi pisać gładko i czemu czasem się myli.",
+  "przyAi": "Za czatem stoi model, który dopisuje pasujące kolejne kawałki tekstu, a nie sprawdza faktów. Stąd płynne zdania, ale też pewne siebie błędy, więc ważne rzeczy weryfikuj osobno.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co to jest LLM?",
+      "lepiej": "Pracuję w biurze rachunkowym i słyszę o LLM na każdym szkoleniu, ale nikt nie tłumaczy, co to jest. Wyjaśnij mi to w pięciu zdaniach, bez żargonu, na przykładzie czatu, z którego korzystam. Na końcu napisz, jakie dwie rzeczy LLM robi dobrze, a w czym często zawodzi, żebym wiedziała, kiedy mu ufać.",
+      "dlaczego": "Podajesz, kim jesteś i do czego ci to potrzebne, więc dostajesz wyjaśnienie na swoim poziomie z uczciwym bilansem."
+    },
+    {
+      "slabo": "Czy ChatGPT to LLM?",
+      "lepiej": "Chcę zrozumieć różnicę między modelem a aplikacją. Opisz na przykładzie, czym jest LLM, a czym czat, który z niego korzysta, i co ta aplikacja dodaje od siebie, na przykład pamięć rozmowy albo wyszukiwanie w sieci. Odpowiedz w formie krótkiej tabeli, bo będę ją pokazywać w zespole.",
+      "dlaczego": "Prosisz o rozróżnienie dwóch pojęć i o konkretną formę, więc odpowiedź nadaje się do użycia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Modele różnią się liczbą parametrów, długością kontekstu i sposobem dostrajania, a jedną rodzinę modeli udostępnia się w kilku rozmiarach."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Nowoczesne LLM opierają się na architekturze transformera i uczą się najpierw na surowym tekście, a potem są dostrajane do rozmowy."
+    }
+  ],
+  "powiazane": ["model-ai", "token", "trenowanie-modelu", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "Large language model, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "nazwa": "Attention Is All You Need (Vaswani i in., 2017)",
+      "url": "https://arxiv.org/abs/1706.03762"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -5,6 +5,7 @@
   "krotko": "Zlecenie zadania lub całego projektu firmie z zewnątrz.",
   "dluzej": "Zamiast zatrudniać programistów u siebie, zlecasz ich pracę zewnętrznej firmie, na przykład software house'owi. Płacisz za efekt albo za czas. Zyskujesz wiedzę i elastyczność, ale musisz dobrze opisać, czego chcesz, i pilnować komunikacji.",
   "poCo": "Wiesz, co zlecasz, a co zostaje po Twojej stronie: decyzje, dostęp do kodu i wiedza o projekcie.",
+  "przyAi": "Zlecając budowę oprogramowania z AI firmie zewnętrznej, zapytaj, czy używa AI do kodu i jak sprawdza jego jakość. Ustal też, że dostęp do kodu i wiedza o projekcie zostają u Ciebie.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

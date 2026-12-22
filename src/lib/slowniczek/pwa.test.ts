@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { installMode, isIos, PRECACHE_MAX, precacheUrls } from "./pwa";
 
@@ -12,6 +13,13 @@ describe("precacheUrls", () => {
   it("keeps only the start page once there are too many entries", () => {
     const many = Array.from({ length: PRECACHE_MAX + 1 }, (_, i) => `s${i}`);
     expect(precacheUrls(many)).toEqual(["/slowniczek"]);
+  });
+});
+
+describe("service worker", () => {
+  it("caps the precache at the same number as the page", () => {
+    const sw = readFileSync(new URL("../../../public/slowniczek-sw.js", import.meta.url), "utf8");
+    expect(sw).toContain(`const PRECACHE_MAX = ${PRECACHE_MAX};`);
   });
 });
 

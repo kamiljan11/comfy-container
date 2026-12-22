@@ -34,6 +34,12 @@ export function EntryMeta({ e }: { e: Entry }) {
           · {ui.englishShort} {e.en}
         </>
       )}
+      {e.inaczej && (
+        <>
+          {" "}
+          · {ui.alsoCalled} {e.inaczej.join(", ")}
+        </>
+      )}
       {" · "}
       {CATEGORIES[e.kategoria].label} ·{" "}
       <abbr title={LEVELS[e.poziom]}>{LEVEL_NAMES[e.poziom]}</abbr>
@@ -76,6 +82,12 @@ export function EntryView({ e, headingLevel = 1 }: { e: Entry; headingLevel?: 1 
         <h3>{ui.whyLabel}</h3>
         <p>{e.poCo}</p>
       </div>
+      {e.przyAi && (
+        <div className="slw-why slw-why-ai">
+          <h3>{ui.whyAiLabel}</h3>
+          <p>{e.przyAi}</p>
+        </div>
+      )}
       <ol className="slw-prompts">
         {e.prompty.map((p) => (
           <li key={p.lepiej} className="slw-pair">

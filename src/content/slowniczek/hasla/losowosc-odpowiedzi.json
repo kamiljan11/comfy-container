@@ -1,10 +1,12 @@
 {
   "slug": "losowosc-odpowiedzi",
   "haslo": "losowość odpowiedzi",
+  "inaczej": ["temperatura", "temperature"],
   "czescMowy": "rzecz.",
   "krotko": "AI dobiera każdy kolejny kawałek tekstu losowo spośród pasujących, jak kostką, na której lepsze wypadają częściej.",
   "dluzej": "Dlatego to samo pytanie zadane drugi raz daje inną odpowiedź. W czacie jest przycisk, który każe AI odpowiedzieć jeszcze raz, zwykle strzałka zawinięta w kółko. Gdy dwie odpowiedzi na to samo pytanie mówią co innego, to znak, że sprawę trzeba sprawdzić gdzie indziej.",
   "poCo": "Pierwsza wersja maila Ci nie leży? Kliknij i zobacz drugą. Przy ważnych faktach porównaj odpowiedzi, a różnice traktuj jako sygnał ostrzegawczy.",
+  "przyAi": "To samo pytanie daje różne odpowiedzi, bo model losuje spośród pasujących słów. Gdy wersja Ci nie pasuje, poproś o kolejną. Przy ważnych faktach porównaj kilka odpowiedzi, a różnice traktuj jak ostrzeżenie.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

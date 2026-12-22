@@ -4,9 +4,9 @@ export const SW_URL = "/slowniczek-sw.js";
 export const SW_SCOPE = "/slowniczek";
 /**
  * Above this many entries only the visited pages are kept, not all of them up front. An entry page is
- * ~20 KB of HTML (assets are shared), so 400 pages is ~8 MB on the phone (2026-12-21: 244 entries).
+ * ~20 KB of HTML (assets are shared), so 800 pages is ~16 MB on the phone (2026-12-22: 388 entries).
  */
-export const PRECACHE_MAX = 400;
+export const PRECACHE_MAX = 800;
 export const PAPER = "#f3ead3";
 
 export const pwaHead = {

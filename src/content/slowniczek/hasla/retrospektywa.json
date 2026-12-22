@@ -6,6 +6,7 @@
   "krotko": "Spotkanie zespołu po sprincie: co poszło dobrze, co poprawić i jak.",
   "dluzej": "Zespół siada razem i omawia ostatni odcinek pracy. Pyta, co działało, co przeszkadzało i co zmienić następnym razem. Wnioski kończą się konkretnymi, krótkimi ustaleniami. Rozmowa dotyczy sposobu pracy, a nie szukania winnych. Czasem zaprasza się na nią klienta.",
   "poCo": "Wiesz, że to miejsce, gdzie możesz powiedzieć, co Ci przeszkadza we współpracy, a zespół ma szansę to poprawić.",
+  "przyAi": "Po sprincie warto omówić, jak zespół korzystał z AI: co przyspieszyło pracę, gdzie wygenerowany kod trzeba było poprawiać i jakie zasady dla agenta dopisać. Te wnioski zapisz, żeby były używane.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

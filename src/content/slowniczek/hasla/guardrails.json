@@ -6,6 +6,7 @@
   "krotko": "Zabezpieczenia, które blokują niewłaściwe zapytania i odpowiedzi AI.",
   "dluzej": "To filtry i reguły wokół modelu: zatrzymują wulgarne treści, wycieki danych i odpowiedzi poza tematem. Mogą działać przed pytaniem i po odpowiedzi. Nie dają stuprocentowej pewności, więc człowiek nadal ma pilnować najważniejszych przypadków.",
   "poCo": "Gdy wdrażasz czatbota dla klientów, guardrails decydują, o czym nie może mówić. Zapytaj, kto je ustawia i jak je testować.",
+  "przyAi": "Czatbot dla klientów bez zabezpieczeń odpowie na wszystko, także to, czego firma nie chce. Przy zamawianiu ustal, o czym asystent ma odmawiać, i zażądaj testów, które to sprawdzają.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

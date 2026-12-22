@@ -6,6 +6,7 @@
   "krotko": "Zegarek, który uruchamia wskazane zadanie o ustalonej porze albo co jakiś czas.",
   "dluzej": "Mówisz serwerowi: o trzeciej w nocy zrób kopię, co godzinę sprawdź płatności, w poniedziałek rano wyślij raport. Program, który pilnuje takiego harmonogramu na serwerze, to cron, a pojedyncze zadanie to zadanie cykliczne (cron job). Działa bez niczyjego klikania.",
   "poCo": "Dowiadujesz się, że rzeczy powtarzalne nie wymagają człowieka. Pytasz też, kto sprawdza, czy zadanie nadal się wykonuje.",
+  "przyAi": "Agent albo skrypt od AI może działać o stałych porach, na przykład co noc robić podsumowanie. To też oznacza, że może po cichu się zepsuć albo kosztować. Ustal, kto sprawdza, czy zadanie nadal działa.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

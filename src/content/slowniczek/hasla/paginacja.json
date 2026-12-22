@@ -6,6 +6,7 @@
   "krotko": "Dzielenie dużej listy na strony, żeby nie ładować wszystkiego naraz.",
   "dluzej": "Gdy masz 50 tysięcy zamówień, nie wysyłasz ich wszystkich do przeglądarki. Pokazujesz po 20 i dajesz przycisk „dalej”. Strona działa szybciej, a serwer nie dusi się przy dużych tabelach.",
   "poCo": "Gdy lista długo się ładuje albo się wiesza, pytasz, czy jest paginacja. Dla dużych tabel to standard.",
+  "przyAi": "AI przy prostych przykładach często wczytuje całą listę naraz, co działa na kilku wierszach i zawodzi na tysiącach. Przy dużych tabelach dopisz do polecenia, że wyniki mają być dzielone na strony.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

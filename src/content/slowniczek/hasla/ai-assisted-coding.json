@@ -6,6 +6,7 @@
   "krotko": "Programowanie, w którym AI pisze kod, a człowiek nim kieruje i sprawdza wynik.",
   "dluzej": "Opisujesz słowami, co ma powstać, AI proponuje kod, a Ty czytasz, uruchamiasz i poprawiasz. To nie to samo co zlecić wszystko AI i nie patrzeć. Człowiek zostaje odpowiedzialny za to, co trafia do ludzi.",
   "poCo": "Wiesz, że kod od AI trzeba sprawdzić jak kod od człowieka. Rozmowa z software housem o tym, kto za co odpowiada, jest wtedy prostsza.",
+  "przyAi": "Gdy opisujesz AI, co ma powstać, odpowiadasz za to, czy to działa. Proś o małe kroki, uruchamiaj wynik po każdym i każ AI wyjaśnić, co zmieniło. Kod, którego nikt nie zrozumiał, trudno później naprawić.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

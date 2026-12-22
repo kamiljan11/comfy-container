@@ -1,0 +1,43 @@
+{
+  "slug": "anonimizacja",
+  "haslo": "anonimizacja i pseudonimizacja",
+  "en": "anonymization and pseudonymization",
+  "czescMowy": "rzecz.",
+  "krotko": "Usuwanie z danych tego, co pozwala wskazać osobę, albo zastępowanie tego kodami.",
+  "dluzej": "Anonimizacja zmienia dane tak, że nikt, używając rozsądnie dostępnych środków, nie ustali, kogo dotyczą. Pseudonimizacja zastępuje imię czy PESEL kodem („Klient 17”), a klucz do kodów leży osobno, więc dane nadal wskazują osobę i podlegają RODO. Samo wykreślenie nazwiska rzadko wystarcza, bo osobę zdradzi też połączenie rzadkiego zawodu, miejscowości i daty. Zrób to przed wklejeniem danych do czatu z AI.",
+  "poCo": "Wiesz, jak przygotować dokument z danymi klientów, zanim pokażesz go AI, i że wykreślone nazwisko to nie anonimizacja.",
+  "przyAi": "Wklejone do czatu dane mogą trafić poza Twoją firmę, a jej usługa zwykle je przetwarza. Przed wklejeniem podmień nazwiska, numery i adresy na kody, a klucz z przypisaniem zostaw u siebie.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wklejam umowę z klientem.",
+      "lepiej": "Chcę, żebyś pomógł mi streścić umowę z klientem, a wcześniej muszę zastąpić w niej dane osobowe. Zaproponuj sposób oznaczania: jakie symbole zamiast imion, firm, adresów, numerów PESEL i kont, tak żebym po odpowiedzi mógł je z powrotem podstawić. Dodaj listę elementów, które mimo to zdradzają osobę, na przykład rzadkie stanowisko.",
+      "dlaczego": "Prosisz o schemat podmian z możliwością odwrócenia i o ostrzeżenie o pośrednich śladach."
+    },
+    {
+      "slabo": "Czy te dane da się jeszcze rozpoznać?",
+      "lepiej": "Prowadzę poradnię i chcę pokazać AI tabelę, w której zostawiłem tylko wiek, miejscowość i diagnozę, bez nazwisk. Oceń, czy ktoś mógłby na tej podstawie rozpoznać pacjenta, wskaż kolumny, które ryzykownie się łączą, i zaproponuj uogólnienia, na przykład przedziały wieku zamiast dokładnej liczby. Odpowiedz tabelą.",
+      "dlaczego": "Prosisz o konkretne uogólnienia, a nie tylko o zgodę lub odmowę, więc wiesz, co zmienić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Techniki formalne: k-anonimowość (każda kombinacja cech powtarza się u co najmniej k osób), uogólnianie, usuwanie wartości odstających i prywatność różnicowa, czyli dodawanie kontrolowanego szumu do wyników."
+    }
+  ],
+  "powiazane": ["rodo", "prywatnosc-w-czacie", "dane-syntetyczne", "szyfrowanie", "wyciek-danych"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Data anonymization",
+      "url": "https://en.wikipedia.org/wiki/Data_anonymization"
+    },
+    {
+      "nazwa": "RODO (rozporządzenie 2016/679) w EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

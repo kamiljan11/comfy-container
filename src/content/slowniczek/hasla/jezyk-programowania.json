@@ -1,0 +1,43 @@
+{
+  "slug": "jezyk-programowania",
+  "haslo": "język programowania",
+  "en": "programming language",
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw ścisłych reguł, którymi zapisuje się polecenia dla komputera, żeby wykonał dokładnie to, co chcesz.",
+  "dluzej": "Sam komputer nie radzi sobie ze zwykłą polszczyzną, bo to samo zdanie można w niej odczytać na kilka sposobów. Język programowania ma więc określone słowa i zasady zapisu, a każde polecenie ma jedno znaczenie. Języki różnią się przeznaczeniem i stylem: jedne służą głównie do stron internetowych, inne do aplikacji w telefonie, jeszcze inne do obróbki danych. Ten sam efekt da się często zapisać w kilku z nich.",
+  "poCo": "Gdy AI pyta, w jakim języku napisać program, wiesz, że to wybór z konsekwencjami (kto go utrzyma, gdzie zadziała), i umiesz zapytać, dlaczego akurat ten.",
+  "przyAi": "AI umie pisać w wielu językach i zwykle wybiera jeden sam. Podaj język w poleceniu, jeśli program ma pasować do istniejącego projektu lub ktoś będzie go utrzymywał, bo zmiana później kosztuje.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jaki język wybrać?",
+      "lepiej": "Jestem właścicielem małej firmy remontowej i chcę zamówić program do wycen, z którego będą korzystać cztery osoby w przeglądarce i na telefonie. Porównaj prostymi słowami trzy języki programowania, w których taki program zwykle powstaje. Przy każdym napisz, jak łatwo znaleźć kogoś do utrzymania programu i co może utrudnić rozwój. Na końcu poleć jeden i uzasadnij.",
+      "dlaczego": "Opisujesz sytuację i prosisz o porównanie z uzasadnieniem, więc dostajesz decyzję, a nie listę nazw."
+    },
+    {
+      "slabo": "Czy ten język jest dobry?",
+      "lepiej": "Software house zaproponował napisanie mojego sklepu w języku, którego nie znam. Przygotuj listę pytań do wykonawcy, które pozwolą ocenić ten wybór: jak łatwo znaleźć innych programistów, co się stanie, gdy wykonawca się wycofa, jakie są ograniczenia. Jeśli nie masz pewnych danych o rynku, napisz to wprost. Wydrukuję listę na spotkanie.",
+      "dlaczego": "Prosisz o pytania i o przyznanie się do braku danych, więc dostajesz materiał na spotkanie bez zmyślonych statystyk."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Niektóre języki wymagają opisania, jakiego rodzaju są dane, i sprawdzają zgodność przed uruchomieniem (Java, TypeScript). W innych (Python, JavaScript) część pomyłek wychodzi dopiero w działającym programie."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Wybór języka to wybór ekosystemu: dostępnych bibliotek, narzędzi, rynku programistów i sposobu uruchamiania. Zmiana języka w działającym systemie zwykle oznacza przepisanie go."
+    }
+  ],
+  "powiazane": ["python", "typescript", "kod-zrodlowy", "kompilator-i-interpreter", "framework"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Programming language",
+      "url": "https://en.wikipedia.org/wiki/Programming_language"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

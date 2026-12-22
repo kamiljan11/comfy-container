@@ -6,6 +6,7 @@
   "krotko": "Osoba, która pilnuje, żeby zespół pracował według zasad Scruma i nic mu nie przeszkadzało.",
   "dluzej": "Scrum master nie zarządza ludźmi ani nie decyduje, co budować. Dba o rytm spotkań, usuwa przeszkody i uczy zespół zasad pracy. Często robi to jedna osoba z zespołu software house'u.",
   "poCo": "Gdy w ofercie widzisz scrum mastera, wiesz, że płacisz też za osobę od porządku w pracy, nie tylko za programistów. Warto zapytać, ile jej czasu jest w cenie.",
+  "przyAi": "Gdy zespół zaczyna używać AI, ktoś musi dbać o ustalenia, jak z niego korzystać i jak sprawdzać jego pracę. Zapytaj, czy scrum master wprowadza takie zasady, a nie tylko organizuje spotkania.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Sztuczny głos brzmiący jak konkretna osoba, zrobiony z próbki jej nagrania.",
   "dluzej": "Programy potrafią z krótkiej próbki nagrania nauczyć się czyjegoś głosu i czytać nim dowolny tekst. Przydaje się do lektora albo audiobooka własnym głosem. Tak samo da się podrobić czyjś głos bez jego wiedzy.",
   "poCo": "Wiesz, że telefonowi z głosem bliskiej osoby, która prosi o pieniądze, nie wolno ufać bez sprawdzenia, a swój głos klonujesz tylko świadomie.",
+  "przyAi": "Ten sam głos da się podrobić z krótkiej próbki, więc telefon od bliskiej osoby proszącej o pieniądze może być oszustwem. Ustal w rodzinie hasło kontrolne i oddzwaniaj na znany numer.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

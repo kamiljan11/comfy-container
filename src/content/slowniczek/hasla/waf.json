@@ -6,7 +6,8 @@
   "krotko": "Zapora na wejściu do strony, która odsiewa złośliwy ruch.",
   "dluzej": "WAF to Web Application Firewall. Stoi przed stroną i sprawdza, kto i co wysyła: blokuje znane ataki i roboty, które masowo pytają o stronę. Zwykle da się ustawić też limity zapytań z jednego adresu. Czasem zablokuje też prawdziwego użytkownika, więc reguły trzeba dostroić.",
   "poCo": "Gdy ktoś atakuje formularz albo robot zaśmieca stronę, pytasz o WAF i limity. Pytasz też, co się stanie z prawdziwymi użytkownikami.",
-  "kategoria": "architektura",
+  "przyAi": "Gdy do aplikacji z AI trafia ruch od botów, zwłaszcza w formularzach i wyszukiwarce, sama aplikacja nie zawsze go odsiewa. Zapytaj, czy przed nią stoi zapora i limity żądań.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 3,
   "prompty": [
     {

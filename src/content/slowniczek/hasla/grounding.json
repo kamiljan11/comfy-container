@@ -6,6 +6,7 @@
   "krotko": "Oparcie odpowiedzi AI w podanych źródłach, żeby nie wymyślała.",
   "dluzej": "Zamiast odpowiadać z pamięci, model dostaje wskazane dokumenty i ma z nich korzystać. Często dodaje też, skąd wziął informację. Zmniejsza to ryzyko halucynacji, ale ich nie wyklucza.",
   "poCo": "Gdy dostawca obiecuje „brak halucynacji”, zapytaj o grounding: z jakich źródeł model korzysta i co robi, gdy nie znajdzie odpowiedzi.",
+  "przyAi": "AI zapytane o coś, czego nie wie, chętnie zmyśli. Jeśli zależy Ci na wiarygodności, podaj mu źródła i poproś, żeby odpowiadało tylko na ich podstawie oraz mówiło, gdy czegoś w nich nie ma.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Opis tego, co program ma robić, napisany zanim zacznie się budować.",
   "dluzej": "Spec, jak się mówi w skrócie, to dokument z odpowiedziami: kto używa programu, co może zrobić, co dzieje się przy błędzie i czego program nie robi. Im jaśniej napisany, tym mniej niespodzianek przy odbiorze. AI buduje lepiej, gdy dostanie spec, a nie jedno zdanie.",
   "poCo": "Wiesz, że sporów w stylu „to nie tak miało działać” unika się opisem na papierze przed pierwszą linijką kodu.",
+  "przyAi": "Agent AI dostaje cel i często zgaduje resztę. Dobrze opisana specyfikacja, czyli kto, co i jak przy błędzie, ogranicza zgadywanie i daje punkt odniesienia, do którego możesz porównać gotowy wynik.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Wycena podana jako przedział od do, a nie jedna kwota.",
   "dluzej": "Na początku projektu wiele rzeczy jest jeszcze niejasnych, więc uczciwa wycena to przedział, na przykład od 40 do 60 tysięcy. Im więcej szczegółów dostarczysz, tym węższy przedział. Widełki to nie to samo co stała cena.",
   "poCo": "Wiesz, że widełki to szacunek, a nie obietnica. Pytasz, co by je zawęziło i co może wyjść poza górną granicę.",
+  "przyAi": "Wycena projektu z AI rzadko jest dokładna, bo wynik zależy od próbowania i poprawek. Przy widełkach pytaj, od czego zależy górna granica i które założenia dałoby się sprawdzić na małym pilotażu.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

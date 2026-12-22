@@ -6,6 +6,7 @@
   "krotko": "Dane pokazują się u użytkownika od razu po zmianie, bez odświeżania strony.",
   "dluzej": "Czat, tablica wyników i mapa z autem kuriera działają w czasie rzeczywistym: zmiana pojawia się po ułamku sekundy. Zwykle wymaga to stałego połączenia przeglądarki z serwerem zamiast pytania co chwilę „czy coś nowego”. Jest droższe i trudniejsze niż zwykła strona.",
   "poCo": "Przed prośbą o „wszystko na żywo” pytasz: czy opóźnienie 30 sekund by przeszkadzało? Często nie, a kosztuje dużo mniej.",
+  "przyAi": "Prośba o aktualizację na żywo komplikuje system, a AI zwykle spełni ją bez pytania o koszt. Najpierw ustal, czy opóźnienie kilkunastu sekund przeszkadza, bo odpytywanie co jakiś czas bywa prostsze i tańsze.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Limit, ile razy ktoś może o coś poprosić system w danym czasie.",
   "dluzej": "Na przykład maksymalnie 5 prób logowania na minutę. Chroni przed zgadywaniem haseł, zalaniem systemu i przypadkowymi pętlami w cudzym programie. Po przekroczeniu limitu system odpowiada, że trzeba poczekać.",
   "poCo": "Gdy ktoś zasypie Twój formularz lub API zapytaniami, limit sprawia, że reszta użytkowników nadal korzysta z systemu.",
+  "przyAi": "Usługi AI i programy z nimi połączone mają limity zapytań, a agent w pętli potrafi je przekroczyć lub wygenerować wysoki rachunek. Ustal limity po stronie własnego systemu i dostawcy.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

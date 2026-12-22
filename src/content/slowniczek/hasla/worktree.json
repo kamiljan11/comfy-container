@@ -7,6 +7,7 @@
   "krotko": "Osobny folder z tym samym projektem na innej gałęzi, żeby pracować równolegle bez kolizji.",
   "dluzej": "Zwykle jeden folder projektu to jedna gałąź. Worktree to druga kopia roboczego folderu podpięta do tego samego repozytorium. Dwóch agentów może pracować w dwóch folderach i nie nadpisują sobie plików.",
   "poCo": "Gdy kilka sesji AI pracuje nad jednym projektem, worktree zapobiega sytuacji, w której dwie zmieniają ten sam plik naraz.",
+  "przyAi": "Gdy kilka agentów AI pracuje nad jednym projektem, dwa mogą zmienić ten sam plik i nadpisać swoją pracę. Osobny worktree dla każdego daje im własny folder, a zmiany łączysz po przeglądzie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Osoba, która decyduje, co zespół ma zbudować i co jest najważniejsze.",
   "dluzej": "Product owner pilnuje listy rzeczy do zrobienia i ustala ich kolejność. Odpowiada na pytania zespołu o to, jak coś ma działać. Po stronie klienta często jest to właściciel firmy albo ktoś przez niego wskazany.",
   "poCo": "Jeśli zlecasz projekt, zwykle to Ty jesteś product ownerem. Zespół czeka wtedy na Twoje decyzje, a każda zwłoka opóźnia prace.",
+  "przyAi": "Agent AI zwykle buduje to, co mu opiszesz, i rzadko sam zakwestionuje pomysł. Ktoś musi decydować, co jest ważne i po czym poznać gotowe, a przy własnym projekcie z AI jesteś w tej roli Ty.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

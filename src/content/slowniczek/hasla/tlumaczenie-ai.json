@@ -6,6 +6,7 @@
   "krotko": "AI tłumaczy teksty, rozmowy i napisy na zdjęciach, często lepiej niż proste tłumacze.",
   "dluzej": "Poza samym tekstem możesz podać AI zdjęcie menu albo instrukcji i poprosić o tłumaczenie. Możesz też wskazać ton: oficjalny albo luźny. Przy ważnych dokumentach, umowach i leczeniu tłumaczenie trzeba sprawdzić.",
   "poCo": "Dogadasz się za granicą, ale wiesz, że przy sprawach z konsekwencjami prosisz o drugą opinię człowieka.",
+  "przyAi": "AI tłumaczy płynnie, ale potrafi przekręcić liczbę, nazwę albo niuans prawny, nie dając znaku, że się pomyliła. Umowy i pisma urzędowe daj do sprawdzenia osobie, która zna język.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

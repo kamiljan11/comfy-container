@@ -6,6 +6,7 @@
   "krotko": "Jedna aplikacja, w środku podzielona na wyraźne moduły, zamiast wielu osobnych usług.",
   "dluzej": "Wszystko wdrażasz razem, ale kod jest pocięty na części z jasnymi granicami. To prostsze niż wiele osobnych usług i wystarcza większości projektów. Jeśli kiedyś trzeba, moduł można wydzielić.",
   "poCo": "Nie komplikujesz projektu za wcześnie. Wiele osobnych usług, czyli mikroserwisy, na starcie często daje więcej pracy niż korzyści.",
+  "przyAi": "Gdy AI buduje większy projekt, poproś o podział na wyraźne moduły w jednej aplikacji. Zmiany w jednym nie psują drugiego, a Ty nie płacisz za złożoność osobnych usług, której jeszcze nie potrzebujesz.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

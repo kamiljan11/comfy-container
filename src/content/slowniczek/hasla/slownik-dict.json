@@ -6,6 +6,7 @@
   "krotko": "Zbiór danych zapisanych parami: nazwa i wartość, na przykład imię i „Anna”.",
   "dluzej": "W kodzie często zapisujesz jedną rzecz jako kilka pól: {imię: Anna, wiek: 34}. Taki zbiór nazywa się obiektem albo słownikiem (w Pythonie dict). Znając nazwę, od razu odczytujesz wartość, bez szukania po liście.",
   "poCo": "Czytając odpowiedź z internetu lub plik JSON, widzisz, że to po prostu pary nazwa-wartość. Łatwiej wtedy rozumiesz, o co prosisz AI.",
+  "przyAi": "Gdy AI zwraca dane w postaci par nazwa-wartość, na przykład w JSON, możesz od razu sprawdzić, czy nazwy pól i wartości są takie, jakich oczekiwałeś. Podaj AI dokładne nazwy pól, które ma zwrócić.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Rzecz, która zatrzymuje dalszą pracę, dopóki nie zostanie rozwiązana.",
   "dluzej": "Może to być brak decyzji, hasła do konta, treści od klienta albo błąd, bez którego naprawy nie da się iść dalej. Bloker zgłasza się od razu, nie na końcu tygodnia, bo każdy dzień czekania opóźnia cały projekt.",
   "poCo": "Wiesz, że „czekamy na materiały od Was” to bloker po Twojej stronie i że termin przesuwa się razem z nim.",
+  "przyAi": "Gdy AI utknie, poproś, żeby wprost napisało, czego mu brakuje: dostępu, decyzji czy informacji. Inaczej może zgadywać albo wymyślać obejście, które tylko ukryje problem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

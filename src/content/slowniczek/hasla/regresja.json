@@ -6,6 +6,7 @@
   "krotko": "Coś, co wcześniej działało, a po nowej zmianie przestało.",
   "dluzej": "Dodajesz nową funkcję i nagle psuje się stara, na przykład po zmianie koszyka nie działa płatność. Dzieje się tak, bo części programu są ze sobą powiązane. Najlepszą obroną są testy, które po każdej zmianie sprawdzają także stare funkcje.",
   "poCo": "Gdy coś się psuje po poprawce, wiesz, że to normalny problem z nazwą, i prosisz o testy, które go wyłapią następnym razem.",
+  "przyAi": "AI poprawiając jedno miejsce potrafi zepsuć inne, które wcześniej działało. Po każdej większej zmianie uruchom testy lub sprawdź kluczowe ścieżki, a przy braku testów poproś AI o ich napisanie.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

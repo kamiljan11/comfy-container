@@ -2,10 +2,12 @@
   "slug": "halucynacja",
   "haslo": "halucynacja",
   "en": "hallucination",
+  "inaczej": ["konfabulacja", "zmyślanie"],
   "czescMowy": "rzecz.",
   "krotko": "Kiedy AI zmyśla, a brzmi przy tym bardzo pewnie.",
   "dluzej": "AI składa odpowiedź słowo po słowie i wybiera to, co według wzorców z nauki najczęściej pasuje dalej. Czy to prawda, samo z siebie nie sprawdza. Stąd tytuły książek, których nikt nie napisał, złe daty i adresy stron, które nie istnieją.",
   "poCo": "Wiesz, kiedy sprawdzać. Przy zdrowiu, pieniądzach i urzędach jedno zmyślenie kosztuje dużo.",
+  "przyAi": "Model nie wie, kiedy zmyśla, i podaje to tym samym pewnym tonem co fakty. Dlatego nazwiska, liczby, przepisy i adresy z odpowiedzi AI sprawdzasz w źródle, zanim na nich oprzesz decyzję.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

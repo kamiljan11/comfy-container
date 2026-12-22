@@ -6,6 +6,7 @@
   "krotko": "Duża funkcja podzielona na mniejsze zadania, na przykład „koszyk i płatności”.",
   "dluzej": "Epic to wspólna nazwa dla grupy powiązanych historii użytkownika. W programach do zadań, na przykład w Jirze, widać go jako jedną pozycję z listą mniejszych pod spodem. Dzięki temu łatwo ocenić, ile z dużej funkcji jest już gotowe.",
   "poCo": "W ofercie albo w tablicy zadań epic pokazuje duże bloki pracy. Patrząc na nie, rozumiesz postęp bez czytania każdego drobnego zadania.",
+  "przyAi": "Poproś AI o rozbicie dużej funkcji na mniejsze zadania i wykonuj je po kolei, każde z osobnym sprawdzeniem. Prośba o całe „koszyk i płatności” naraz zwykle daje wynik, którego nie da się dobrze zweryfikować.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

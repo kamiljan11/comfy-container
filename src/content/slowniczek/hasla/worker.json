@@ -7,6 +7,7 @@
   "krotko": "Program pracujący w tle, który bierze zadania z kolejki i wykonuje je, gdy strona robi swoje.",
   "dluzej": "Strona wysyła zadanie, na przykład „wyślij raport”, a worker zajmuje się nim osobno, w swoim tempie. Użytkownik nie czeka na zakończenie, a gdy zadań przybywa, można uruchomić kilku workerów.",
   "poCo": "Wiesz, że ciężkie zadania, takie jak wysyłki, raporty i obróbka zdjęć, powinny iść do workera, a nie obciążać strony.",
+  "przyAi": "Gdy zadanie dla AI trwa długo, na przykład analiza dokumentów lub generowanie obrazów, nie powinno blokować strony. Poproś, żeby je wykonywał worker w tle i by wynik pojawił się po zakończeniu.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

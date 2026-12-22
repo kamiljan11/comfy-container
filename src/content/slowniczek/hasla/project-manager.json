@@ -6,6 +6,7 @@
   "krotko": "Osoba, która pilnuje terminu, budżetu i tego, żeby wszyscy wiedzieli, co robić.",
   "dluzej": "PM zwykle nie pisze kodu, tylko organizuje: dzieli pracę, zbiera pytania, raportuje postępy i zgłasza ryzyka. To z nim ustalasz zmiany zakresu. Dobry PM mówi o problemie wcześniej, a nie dzień przed terminem.",
   "poCo": "Wiesz, kogo prosić o status i kto odpowiada za to, żeby projekt się nie rozjeżdżał.",
+  "przyAi": "Zlecając oprogramowanie z AI, zapytaj PM-a, jak zespół sprawdza pracę wygenerowaną przez AI i kto za nią odpowiada. Szybsze pisanie kodu nie zastępuje pilnowania terminu, zakresu i jakości.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

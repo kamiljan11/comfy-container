@@ -6,6 +6,7 @@
   "krotko": "Plik na wejściu do projektu, który mówi, co to jest i jak to uruchomić.",
   "dluzej": "To pierwszy plik, który otwiera nowa osoba. Powinien mówić, do czego służy projekt, jak go uruchomić i gdzie szukać reszty informacji. Zwykle nazywa się README.md.",
   "poCo": "Przy zmianie wykonawcy README często decyduje, czy nowa osoba ruszy w dzień, czy w tydzień.",
+  "przyAi": "AI czyta plik README, żeby zrozumieć projekt, więc jego treść wpływa na pracę agenta. Poproś AI o aktualizację pliku po większych zmianach, aby następna osoba lub agent nie zgadywali.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

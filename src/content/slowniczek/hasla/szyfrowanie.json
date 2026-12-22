@@ -1,0 +1,43 @@
+{
+  "slug": "szyfrowanie",
+  "haslo": "szyfrowanie",
+  "en": "encryption",
+  "czescMowy": "rzecz.",
+  "krotko": "Zamiana danych w nieczytelny ciąg tak, że odczyta je tylko ten, kto ma właściwy klucz.",
+  "dluzej": "Dane są przekształcane za pomocą klucza, czyli tajnej liczby, i bez niego wyglądają jak losowy szum. Szyfruje się dane w drodze (kłódka przy adresie strony), dane na dysku i wiadomości od końca do końca (end-to-end): klucze mają tylko nadawca i odbiorca, więc nawet usługa, która przenosi wiadomość, nie może jej przeczytać. Szyfrowanie zwykle nie ukrywa, kto z kim i kiedy się kontaktował, a treść ujawni się, jeśli ktoś przejmie Twój odblokowany telefon.",
+  "poCo": "Rozumiesz, co znaczy „szyfrowane end-to-end” w komunikatorze i czego to nie gwarantuje.",
+  "przyAi": "Wklejając do czatu dane firmy lub klientów, pamiętaj, że szyfrowanie chroni przesył, a nie to, co dostawca z tekstem robi. Sprawdź jego zasady przechowywania i uczenia na rozmowach.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten komunikator jest bezpieczny?",
+      "lepiej": "Wybieram komunikator do rozmów z klientami mojej kancelarii, także o sprawach poufnych. Wyjaśnij, co znaczy szyfrowanie end-to-end, a co szyfrowanie tylko w drodze do serwera. Podaj pytania, które powinienem zadać dostawcy albo sprawdzić w ustawieniach, i zaznacz, czego szyfrowanie nie chroni, np. kopii w chmurze i zrzutów ekranu.",
+      "dlaczego": "Prosisz o pytania kontrolne, więc możesz sam ocenić ofertę."
+    },
+    {
+      "slabo": "Zaszyfruj plik.",
+      "lepiej": "Muszę wysłać mailem skan umowy z danymi osobowymi do księgowej. Mam Windowsa i nie jestem techniczny. Opisz najprostszy sposób zaszyfrowania pliku i przekazania hasła do niego innym kanałem, np. telefonem. Wymień pułapki, które mogą zniweczyć to zabezpieczenie.",
+      "dlaczego": "Opisujesz sytuację i prosisz o pułapki, więc nie zostajesz z fałszywym poczuciem bezpieczeństwa."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Są dwa rodzaje: jeden wspólny klucz do zamykania i otwierania (symetryczne) oraz para kluczy, publiczny i prywatny (asymetryczne). W praktyce łączy się oba."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Samo szyfrowanie nie chroni przed zmianą danych. Dlatego stosuje się tryby z uwierzytelnieniem, np. AES-GCM, które wykrywają modyfikację szyfrogramu."
+    }
+  ],
+  "powiazane": ["url-i-https", "2fa", "vpn", "passkey", "rodo", "menedzer-hasel"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: End-to-end encryption",
+      "url": "https://en.wikipedia.org/wiki/End-to-end_encryption"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

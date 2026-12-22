@@ -2,10 +2,12 @@
   "slug": "time-and-material",
   "haslo": "Time & Material",
   "wymowa": "tajm end matiriał",
+  "inaczej": ["T&M", "Time and Material"],
   "czescMowy": "rzecz.",
   "krotko": "Rozliczenie za faktycznie przepracowany czas, a nie za ustaloną z góry kwotę.",
   "dluzej": "Płacisz za godziny pracy zespołu i ewentualne koszty, zwykle co miesiąc. Zakres może się zmieniać w trakcie. Zaletą jest elastyczność, wadą brak z góry znanej ostatecznej ceny, dlatego ustal miesięczny limit i raporty.",
   "poCo": "Wiesz, kiedy ten model pasuje: gdy zakres nie jest jeszcze znany i będzie się zmieniał.",
+  "przyAi": "Praca z AI często zmienia zakres w trakcie, bo wynik podpowiada nowe pomysły. Rozliczenie za czas pasuje wtedy lepiej niż stała kwota, o ile ustalicie limit i raportowanie.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

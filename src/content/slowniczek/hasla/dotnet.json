@@ -6,6 +6,7 @@
   "krotko": "Platforma Microsoftu do pisania programów, popularna w firmach i w dużych systemach.",
   "dluzej": ".NET to zestaw narzędzi i bibliotek, w którym programiści piszą aplikacje, najczęściej w języku C#. Działa też na Linuksie i Macu. .NET Core to jego nowsza, wieloplatformowa odsłona, dziś zwykle mówi się po prostu „.NET”.",
   "poCo": "Gdy wykonawca mówi „robimy w .NET”, wiesz, że to powszechny wybór, i możesz zapytać, kto to później utrzyma.",
+  "przyAi": "AI zna .NET i napisze w nim działający kod, ale to platforma, w której ktoś potem musi ten kod rozwijać. Przed wyborem technologii zapytaj, kto w Twojej firmie lub u wykonawcy ją zna.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

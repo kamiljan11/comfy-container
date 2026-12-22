@@ -1,0 +1,46 @@
+{
+  "slug": "gpu",
+  "haslo": "GPU",
+  "en": "GPU, graphics processing unit",
+  "wymowa": "dżi-pi-ju",
+  "czescMowy": "skrót",
+  "krotko": "Procesor graficzny: układ do tysięcy równoległych obliczeń, dziś główny silnik trenowania i uruchamiania modeli AI.",
+  "dluzej": "GPU powstało do rysowania grafiki, gdzie te same proste działania trzeba policzyć dla milionów punktów naraz. Praca modelu AI to w większości mnożenie wielkich tabel liczb, czyli ten sam rodzaj zadania, więc GPU liczy je wielokrotnie szybciej niż zwykły procesor. Żeby model działał szybko, musi zmieścić się w pamięci karty; to, co się nie zmieści, liczy wolniejszy procesor. Dlatego ilość tej pamięci często decyduje, jaki model da się wygodnie uruchomić.",
+  "poCo": "Rozumiesz, czemu serwery AI są drogie i czemu pamięć karty graficznej jest kluczowa przy uruchamianiu modeli u siebie.",
+  "przyAi": "Gdy ktoś chce uruchomić model AI na własnym sprzęcie, pierwsze pytanie dotyczy karty graficznej i jej pamięci. Od niej zależy, jak duży model w ogóle się zmieści i jak szybko odpowie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jaki komputer kupić do AI?",
+      "lepiej": "Prowadzę jednoosobowe biuro tłumaczeń i chcę uruchamiać modele AI na własnym komputerze, żeby dane klientów nie wychodziły na zewnątrz. Budżet to około 8000 zł. Wyjaśnij, na co patrzeć w karcie graficznej (pamięć, producent, sterowniki), i daj trzy konfiguracje z uzasadnieniem. Napisz też, jak sprawdzić, czy model zmieści się w pamięci karty.",
+      "dlaczego": "Podajesz cel, budżet i kształt odpowiedzi, więc dostajesz konkretne warianty."
+    },
+    {
+      "slabo": "Czemu moje AI działa wolno?",
+      "lepiej": "Uruchomiłem model na laptopie z kartą graficzną i słowa pojawiają się z dużym opóźnieniem. Niżej wklejam dane komputera i nazwę modelu. Sprawdź, czy model mieści się w pamięci karty czy działa na procesorze, powiedz, jak to u siebie zmierzyć, i daj trzy poprawki od najtańszej.",
+      "dlaczego": "Podajesz dane sprzętu, więc diagnoza jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Szybkość generowania tekstu często ogranicza przepustowość pamięci, a nie liczba rdzeni. Dlatego powstają też wyspecjalizowane układy do AI, jak TPU i NPU."
+    }
+  ],
+  "powiazane": [
+    "inferencja",
+    "trenowanie-modelu",
+    "model-lokalny",
+    "kwantyzacja",
+    "parametry-modelu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Graphics processing unit",
+      "url": "https://en.wikipedia.org/wiki/Graphics_processing_unit"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

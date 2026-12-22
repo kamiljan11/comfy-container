@@ -6,6 +6,7 @@
   "krotko": "URL to adres strony. HTTPS znaczy, że połączenie z nią jest szyfrowane.",
   "dluzej": "URL to pełny adres, na przykład https://nazwa.pl/strona. Zaczyna się od sposobu połączenia (https://), potem jest nazwa strony, czyli domena, i dalsza ścieżka. Kłódka w przeglądarce znaczy tylko, że połączenie jest szyfrowane, a nie że strona jest uczciwa.",
   "poCo": "Oszuści robią adresy łudząco podobne do prawdziwych. Gdy umiesz przeczytać adres od domeny w prawo, łatwiej zauważysz fałszywy link.",
+  "przyAi": "Odpowiedzi AI mogą zawierać linki, także nieistniejące lub złe. Zanim klikniesz, przeczytaj domenę w adresie, a przy logowaniu sprawdź, czy jest zgodna z oficjalną stroną.",
   "kategoria": "technologie",
   "poziom": 1,
   "prompty": [

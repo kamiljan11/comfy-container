@@ -2,10 +2,12 @@
   "slug": "tool-calling",
   "haslo": "tool calling",
   "en": "tool calling, function calling",
+  "inaczej": ["function calling", "wywoływanie narzędzi", "użycie narzędzi"],
   "czescMowy": "rzecz.",
   "krotko": "Model AI prosi program o wykonanie konkretnej czynności, na przykład sprawdzenia kalendarza.",
   "dluzej": "Model sam nie wysyła maili ani nie czyta Twojej poczty. Dostaje listę narzędzi i może poprosić o użycie jednego z nich, podając, którego i z jakimi danymi. Program wykonuje czynność i oddaje wynik. Tak agent „robi rzeczy” w świecie.",
   "poCo": "Zanim dasz agentowi dostęp do narzędzi, ustal, które mogą tylko czytać, a które zmieniać dane. Im mniej uprawnień, tym mniejsze ryzyko pomyłki.",
+  "przyAi": "Gdy agent AI ma narzędzia, może coś realnie zmienić: wysłać mail, zmienić wpis, usunąć plik. Daj mu najpierw tylko odczyt, a zapis dopiero tam, gdzie potwierdzisz każdą akcję.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

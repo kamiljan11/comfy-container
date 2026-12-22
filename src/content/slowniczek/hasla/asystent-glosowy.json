@@ -6,6 +6,7 @@
   "krotko": "Asystent w telefonie, któremu mówisz, co zrobić, zamiast pisać.",
   "dluzej": "Mówisz do telefonu: ustaw budzik, zadzwoń do mamy, jaka będzie pogoda. Starsze asystenty reagowały na gotowe polecenia. Nowsze coraz częściej korzystają z AI i rozumieją luźne zdania. Czym innym jest tryb głosowy w czacie, ale idea jest podobna: mówisz zamiast pisać.",
   "poCo": "Gdy masz zajęte ręce, załatwiasz sprawę głosem. Pamiętaj, że nagrania Twoich poleceń mogą trafiać do firmy, która robi asystenta.",
+  "przyAi": "Nowsze asystenty głosowe używają modeli AI, więc rozumieją swobodne zdania. Pamiętaj, że to, co mówisz, może trafić do firmy, która je robi. Poufnych informacji i haseł nie podawaj na głos.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

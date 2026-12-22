@@ -6,6 +6,7 @@
   "krotko": "Osobne miejsce na dane do raportów, żeby ciężkie zestawienia nie spowalniały systemu.",
   "dluzej": "Raport z całego roku potrafi mocno obciążyć bazę, z której korzystają też użytkownicy. Dlatego dane kopiuje się do osobnej, ułożonej pod raporty części. Użytkownicy pracują szybko, a raporty liczą się obok.",
   "poCo": "Gdy raporty spowalniają aplikację, wiesz, że rozwiązaniem może być osobna warstwa, a nie kupowanie mocniejszego serwera.",
+  "przyAi": "Pytania zadawane AI o dane firmy mogą obciążyć bazę, na której pracuje aplikacja. Daj asystentowi dostęp do osobnej kopii przeznaczonej do raportów, a nie do bazy produkcyjnej.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

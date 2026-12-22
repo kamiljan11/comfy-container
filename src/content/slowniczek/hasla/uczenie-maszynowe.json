@@ -6,6 +6,7 @@
   "krotko": "Programy uczą się z przykładów, zamiast dostawać każdą regułę od programisty.",
   "dluzej": "Zamiast pisać „jeśli mail zawiera to słowo, to spam”, pokazujesz programowi tysiące maili oznaczonych jako spam lub nie. Program sam znajduje wzorce i potem rozpoznaje nowe. Uczenie maszynowe to część AI, a modele z czatów są jego rozwiniętą odmianą.",
   "poCo": "Rozumiesz, że jakość AI zależy od tego, na jakich przykładach się uczyła, więc złe dane dają złe wyniki.",
+  "przyAi": "Systemy AI uczą się wzorców z przykładów, więc ich odpowiedzi odzwierciedlają te dane, także braki i błędy. Zamawiając rozwiązanie, pytaj, na jakich danych model został nauczony.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

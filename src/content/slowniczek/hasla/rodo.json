@@ -6,7 +6,8 @@
   "krotko": "Unijne przepisy o ochronie danych osobowych: kto może je zbierać i co z nimi robić.",
   "dluzej": "RODO (po angielsku GDPR) mówi, że dane osobowe zbiera się w jasnym celu i chroni. Daje ludziom prawo do wglądu, poprawienia i usunięcia swoich danych. Dotyczy każdej firmy, która przetwarza dane osób w UE, nawet małej.",
   "poCo": "Przy każdym projekcie z danymi klientów lub AI padnie pytanie o RODO. Wiesz wtedy, że trzeba ustalić, jakie dane, po co, jak długo i gdzie. Szczegóły sprawdź z prawnikiem.",
-  "kategoria": "projekt-i-zespol",
+  "przyAi": "Dane wpisane do czatu lub przetwarzane przez AI też podlegają RODO. Ustal, jakie dane trafiają do usługi AI, na jakiej podstawie, gdzie są przechowywane i czy dostawca używa ich do uczenia modelu.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 1,
   "prompty": [
     {

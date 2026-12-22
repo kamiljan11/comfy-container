@@ -1,0 +1,46 @@
+{
+  "slug": "passkey",
+  "haslo": "passkey",
+  "en": "passkey",
+  "wymowa": "pas-ki",
+  "czescMowy": "rzecz.",
+  "krotko": "Logowanie bez hasła: Twoje urządzenie potwierdza, że to Ty, odciskiem palca, twarzą lub kodem PIN.",
+  "dluzej": "Przy zakładaniu passkey powstaje para powiązanych kluczy, czyli długich liczb: jeden zostaje w Twoim urządzeniu lub menedżerze haseł, drugi trafia do serwisu. Przy logowaniu urządzenie potwierdza tożsamość swoim kluczem, a odcisk palca czy PIN tylko odblokowuje go u Ciebie i nie jest wysyłany do serwisu. Passkey działa wyłącznie ze stroną, dla której powstał, więc nie da się go wyłudzić na fałszywej. Zwykle można go przenosić między urządzeniami przez konto lub menedżer haseł.",
+  "poCo": "Wiesz, czemu to bezpieczniejsze niż hasło i że warto włączyć, gdy serwis daje wybór.",
+  "przyAi": "Gdy AI pomaga zakładać konta lub budować logowanie, poproś o passkey zamiast haseł. Prawdziwych haseł nie wklejaj do czatu, bo trafiają do dostawcy, a passkey nie ma hasła, które dałoby się wkleić.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mam włączyć passkey?",
+      "lepiej": "Mam konto Google i Apple, telefon iPhone i laptop z Windows, a nie jestem techniczny. Wyjaśnij prostymi słowami, co się zmieni, jeśli włączę passkey, co się stanie, gdy zgubię telefon, i jak to ustawić krok po kroku na moim sprzęcie. Napisz też, jakie awaryjne wejście zostawić.",
+      "dlaczego": "Opisujesz sprzęt i pytasz o scenariusz awarii, więc dostajesz bezpieczny plan."
+    },
+    {
+      "slabo": "Passkey czy hasło?",
+      "lepiej": "Odpowiadam w firmie z 15 osobami za konta w poczcie i księgowości. Porównaj w tabeli hasło z kodem SMS, hasło z aplikacją uwierzytelniającą i passkey: odporność na phishing, wygoda, co gdy pracownik zgubi telefon. Daj rekomendację na start i warunki, kiedy ją zmienić.",
+      "dlaczego": "Podajesz kryteria porównania, więc rekomendacja ma uzasadnienie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Passkey opiera się na standardach FIDO2 i WebAuthn. Serwis przechowuje tylko klucz publiczny, więc wyciek jego bazy nie daje nikomu możliwości zalogowania się."
+    }
+  ],
+  "powiazane": [
+    "2fa",
+    "phishing",
+    "menedzer-hasel",
+    "uwierzytelnianie-i-autoryzacja",
+    "szyfrowanie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

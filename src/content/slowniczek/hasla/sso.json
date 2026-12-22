@@ -2,10 +2,12 @@
   "slug": "sso",
   "haslo": "SSO",
   "en": "single sign-on",
+  "inaczej": ["logowanie jednokrotne"],
   "czescMowy": "skrót",
   "krotko": "Jedno logowanie, które działa w wielu aplikacjach firmy.",
   "dluzej": "Zamiast osobnego hasła do każdego programu logujesz się raz, przez firmowe konto. Wszystkie połączone aplikacje wiedzą, że to Ty. Ułatwia to zarządzanie dostępem: wyłączasz konto pracownika w jednym miejscu.",
   "poCo": "Więksi klienci często wymagają SSO w zamówieniach. Dla Ciebie to też wygoda i bezpieczeństwo, bo mniej haseł do zapamiętania i do zgubienia.",
+  "przyAi": "Zamawiając firmową aplikację z AI, dopisz do wymagań logowanie przez SSO, żeby pracownicy mieli jedno konto. Osobno ustal, do jakich danych asystent AI ma dostęp: nie powinien widzieć więcej niż zalogowany użytkownik.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

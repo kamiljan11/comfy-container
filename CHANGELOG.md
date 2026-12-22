@@ -5,6 +5,9 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /slowniczek: 388 entries (was 304). 84 new words: AI terms (LLM, AGI, jailbreak, benchmark, AI slop), chat features (deep research, artifacts, temporary chat), image generation, programming languages (Python, Java, PHP, SQL, Swift, Kotlin, Go, Rust and what a programming language is), security, data and marketing basics. Each new entry was checked by a separate expert reviewer (130 fixes, docs/slowniczek/expert-review-2026-12-22.md).
+- /slowniczek: every entry has a note "Dlaczego to ważne przy pracy z AI" (`przyAi`), also the words further from AI.
+- /slowniczek: a seventh category, "Bezpieczeństwo" (phishing, 2FA, passkey, XSS, VPN and others moved there); the random word can be drawn from chosen categories only; search finds an entry by its other names (`inaczej`: "okno kontekstowe" finds kontekst, "temperatura" finds losowość odpowiedzi), and the entry page shows them. Offline cap 400 -> 800 pages.
 - /slowniczek: 304 entries. 60 new words come from a comparison with 13 public glossaries (Anthropic, Google ML, MDN, Agile Alliance, SAP and others), and the entries link those sources. Every "Lepiej" prompt was rewritten on the three-part template from the course (lesson 3, based on Anthropic's prompting guide). Every entry passed an expert accuracy check: 92 fixes, listed in docs/slowniczek/expert-review-2026-12-21.md.
 - /slowniczek: the form also takes a proposed category; entries link to the other entries they mention; there is an install button (the Android/Chrome install dialog, or the Safari steps on iPhone); the levels are explained; the series note links the YouTube channel; the form text is shorter; the page has its own pointer (an ink nib).
 - Site: the mouse pointer no longer disappears in a narrow desktop window, or over selects and checkboxes.

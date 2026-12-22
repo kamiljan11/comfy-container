@@ -2,10 +2,12 @@
   "slug": "repozytorium",
   "haslo": "repozytorium",
   "en": "repository",
+  "inaczej": ["repo"],
   "czescMowy": "rzecz.",
   "krotko": "Folder projektu z całą historią zmian, w którym trzyma się kod.",
   "dluzej": "Repozytorium, w skrócie repo, to miejsce na pliki programu razem z zapisem, kto, kiedy i co zmienił. Można wrócić do wersji sprzed tygodnia albo sprawdzić, skąd wziął się błąd. Najczęściej mieszka na GitHubie lub GitLabie.",
   "poCo": "Wiesz, o co poprosić wykonawcę na koniec: o dostęp do repo, bo tam jest Twój kod i jego historia.",
+  "przyAi": "Agent AI pracuje na plikach z repozytorium i zapisuje w nim zmiany z historią. Dzięki niej możesz obejrzeć, co zmienił, i cofnąć to, więc nie dawaj AI do edycji kodu bez repozytorium.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

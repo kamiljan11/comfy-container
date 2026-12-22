@@ -6,6 +6,7 @@
   "krotko": "Programy, które potrafią to, co zwykle wymaga ludzkiego myślenia: rozumieć język, rozpoznawać obrazy.",
   "dluzej": "AI to nazwa na cały zbiór technik. Do niego należy filtr spamu, rozpoznawanie twarzy na zdjęciu, tłumacz i czat, z którym rozmawiasz. Nie jest to myśląca istota ani coś, co ma świadomość. Większość dzisiejszych AI to programy, które nauczyły się wzorców z ogromu przykładów i na nich działają.",
   "poCo": "Wiesz, że „AI” to hasło-parasol. Gdy ktoś coś sprzedaje jako AI, możesz zapytać, co dokładnie robi i skąd się tego nauczyło.",
+  "przyAi": "Gdy narzędzie reklamuje się jako AI, zapytaj, co dokładnie ma robić: rozumieć tekst, rozpoznawać obraz czy coś innego. Od tego zależy, czego możesz od niego wymagać.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Automatyczny punkt kontrolny: bez zielonego wyniku zmiana nie idzie dalej.",
   "dluzej": "Zanim kod trafi do głównej wersji, system sam sprawdza: czy testy przechodzą, czy linter jest czysty, czy nie ma znanych luk. Jeśli coś jest czerwone, zmiana stoi. Bramka nie zależy od humoru ani pośpiechu człowieka.",
   "poCo": "Prosisz zespół albo AI o bramki i masz pewność, że kontrola jest zawsze, a nie tylko wtedy, gdy ktoś pamięta.",
+  "przyAi": "AI zdarza się napisać kod, który wygląda dobrze, a po cichu psuje coś innego. Automatyczne kontrole po każdej zmianie wychwytują to bez Twojego udziału, więc warto je ustawić, zanim AI zacznie pisać dużo kodu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

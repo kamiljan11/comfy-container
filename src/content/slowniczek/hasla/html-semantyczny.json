@@ -6,6 +6,7 @@
   "krotko": "Pisanie strony tak, żeby znaczniki mówiły, czym są elementy: nagłówek, menu, przycisk.",
   "dluzej": "Zamiast wszędzie jednego neutralnego pojemnika używa się znaczników z sensem, na przykład nav dla menu, main dla głównej treści i button dla przycisku. Czytniki ekranu i wyszukiwarki lepiej wtedy rozumieją stronę, a przyciski działają też z klawiatury.",
   "poCo": "Prosisz AI o stronę z poprawnymi nagłówkami i przyciskami, więc działa dla osób niewidzących i lepiej wypada w wyszukiwarce.",
+  "przyAi": "AI często robi stronę, która wygląda dobrze, ale w środku ma bałagan w znacznikach. Poproś wprost o poprawne nagłówki, menu i przyciski, żeby strona działała z czytnikami ekranu i w wyszukiwarce.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

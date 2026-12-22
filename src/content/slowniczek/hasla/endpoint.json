@@ -6,6 +6,7 @@
   "krotko": "Konkretny adres w systemie, pod który program wysyła prośbę i dostaje odpowiedź.",
   "dluzej": "Jak okienko w urzędzie przeznaczone do jednej sprawy. Jeden endpoint zwraca listę produktów, inny przyjmuje zamówienie, jeszcze inny sprawdza logowanie. Z endpointów składa się API.",
   "poCo": "Rozumiesz rozmowę o API: lista endpointów to lista tego, co system potrafi zrobić dla innych programów.",
+  "przyAi": "Gdy AI pisze kod łączący się z jakimś serwisem, każdy adres, pod który wysyła zapytanie, to endpoint. Poproś o ich listę i sprawdź w dokumentacji serwisu, czy istnieją, bo AI czasem wymyśla adresy.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

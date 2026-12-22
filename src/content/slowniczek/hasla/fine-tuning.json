@@ -7,6 +7,7 @@
   "krotko": "Dalsze uczenie gotowego modelu na własnych przykładach, np. żeby pisał w Twoim stylu albo formacie.",
   "dluzej": "Bierzesz gotowy model i dokształcasz go na własnych przykładach pytań i dobrych odpowiedzi, od kilkudziesięciu do tysięcy, zależnie od zadania. Dzięki temu uczy się Twojego stylu, formatu odpowiedzi albo słownictwa. To inna droga niż podanie mu dokumentów przy pytaniu (RAG) i niż zwykła instrukcja w prompcie.",
   "poCo": "Gdy software house proponuje fine-tuning, wiesz, że to dodatkowy koszt i praca na danych. Zapytaj, czy wystarczy lepszy prompt albo RAG.",
+  "przyAi": "Zanim zlecisz dodatkowe uczenie modelu, spróbuj lepszego polecenia z przykładami albo podania dokumentów w rozmowie. Często to wystarcza, jest tańsze i da się je zmienić jednego dnia.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Aplikacja jednostronicowa: strona ładuje się raz i potem sama podmienia zawartość.",
   "dluzej": "Zwykła strona przy każdym kliknięciu ładuje się od nowa. SPA ładuje szkielet raz, a potem pobiera tylko dane, dzięki czemu działa płynniej, jak aplikacja. Nazwa pochodzi od angielskiego single-page application.",
   "poCo": "Rozumiesz, dlaczego takie aplikacje bywają trudniejsze dla wyszukiwarek i jak o to zapytać wykonawcę.",
+  "przyAi": "AI często buduje strony jako SPA, bo to popularny wzorzec. Jeśli zależy Ci na widoczności w wyszukiwarce lub szybkim pierwszym ładowaniu, zapytaj wprost, jak to rozwiązano.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

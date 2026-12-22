@@ -1,0 +1,40 @@
+{
+  "slug": "zero-shot",
+  "haslo": "zero-shot",
+  "en": "zero-shot prompting",
+  "wymowa": "zirou-szot",
+  "czescMowy": "rzecz.",
+  "krotko": "Zadanie dla AI podane bez żadnego przykładu, samym opisem.",
+  "dluzej": "Model dostaje samo polecenie i musi sam zgadnąć format oraz styl. Przy prostych zadaniach to wystarcza, bo model widział w nauce bardzo dużo podobnych tekstów. Gdy zależy Ci na konkretnej formie, zwykle pomaga dodanie jednego lub kilku przykładów, czyli few-shot. Zero-shot jest więc najprostszym punktem wyjścia, a nie gwarancją jakości.",
+  "poCo": "Wiesz, że przy kiepskim wyniku często wystarczy dołożyć przykład, zamiast przepisywać całe polecenie.",
+  "przyAi": "Pierwsza próba bez przykładu bywa ogólnikowa. Gdy odpowiedź jest obok tego, czego chcesz, dołóż do prośby jeden wzór pożądanego wyniku i zobacz, czy model zmienia styl i układ.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz opis produktu.",
+      "lepiej": "Prowadzę sklep z ceramiką i dziś robię opisy produktów. Poniżej wklejam nazwę, wymiary i materiał kubka. Napisz opis w czterech zdaniach, ciepłym tonem, dla osoby, która kupuje prezent. Jeśli wyjdzie za ogólnie, w następnej wiadomości wkleję swój wzór opisu.",
+      "dlaczego": "Opisujesz, kim jesteś, dla kogo piszesz i jaki ma być efekt, więc nawet bez przykładu wynik jest blisko celu."
+    },
+    {
+      "slabo": "Co to few-shot?",
+      "lepiej": "Mam z AI problem: za każdym razem formatuje mi wiadomości do klientów inaczej. Napisz instrukcję w trzech krokach, jak dołączyć do prośby dwa moje przykłady, żeby AI trzymało format. Podaj szablon, który wkleję do czatu, z miejscem na moje przykłady.",
+      "dlaczego": "Prosisz o szablon z miejscem na przykłady, więc przechodzisz od zero-shot do few-shot bez zgadywania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W badaniach zero-shot służy jako punkt odniesienia. Wyniki porównuje się z few-shot oraz z łańcuchem myśli, żeby zmierzyć, ile dają przykłady i rozumowanie krok po kroku."
+    }
+  ],
+  "powiazane": ["few-shot", "prompt", "inzynieria-promptow", "lancuch-mysli"],
+  "zrodla": [
+    {
+      "nazwa": "Language Models are Few-Shot Learners (Brown i in., 2020)",
+      "url": "https://arxiv.org/abs/2005.14165"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

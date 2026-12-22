@@ -2,10 +2,12 @@
   "slug": "kontekst",
   "haslo": "kontekst",
   "en": "context",
+  "inaczej": ["okno kontekstowe", "context window"],
   "czescMowy": "rzecz.",
   "krotko": "Wszystko, co AI widzi w jednej rozmowie.",
   "dluzej": "Twoje wiadomości, odpowiedzi AI i teksty, które wkleiłeś. Ta pamięć rozmowy ma limit długości. W długiej rozmowie najstarsze części mogą zostać ucięte albo streszczone, a AI gorzej trzyma się tego, co było na początku. Nowy czat zaczyna od pustego kontekstu.",
   "poCo": "Wiesz, kiedy otworzyć nowy czat i co wkleić na start, żeby AI nie zgubiło wątku.",
+  "przyAi": "AI pracuje na tym, co ma w tej rozmowie. Niektóre narzędzia mają osobną pamięć, ale nie licz na nią: na początku nowego czatu wklej potrzebne tło i dokumenty.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

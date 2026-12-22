@@ -6,6 +6,7 @@
   "krotko": "Automatyczne kopiowanie danych z jednej bazy do drugiej na bieżąco.",
   "dluzej": "Każda zmiana w głównej bazie trafia do jednej lub kilku kopii. Gdy główna padnie, kopia może przejąć pracę, a raporty liczy się na kopii, bez spowalniania aplikacji. To nie to samo co backup: błędnie skasowane dane znikną też z kopii.",
   "poCo": "Wiesz, że replikacja chroni przed awarią sprzętu, ale nie przed pomyłką człowieka, do tego potrzebny jest backup.",
+  "przyAi": "Replika kopiuje także pomyłki, więc usunięcie danych przez agenta AI znika również z kopii. Przed dostępem agenta do bazy zrób backup, z którego da się wrócić do stanu sprzed zmiany.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

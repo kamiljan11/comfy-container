@@ -7,6 +7,7 @@
   "krotko": "Prosty szkic ekranu: gdzie co stoi, bez kolorów i prawdziwych zdjęć.",
   "dluzej": "To rysunek układu strony lub aplikacji z prostokątami i podpisami: tu menu, tu przycisk, tu formularz. Zatwierdzasz go przed budową, bo zmiana szkicu kosztuje mało, a zmiana gotowego programu dużo. Makieta (mockup) to bardziej dopracowana wersja z kolorami i fotografiami.",
   "poCo": "Zanim ktoś zacznie budować, możesz zobaczyć układ i powiedzieć „tu brakuje czegoś ważnego”, i zapłacić za poprawkę grosze.",
+  "przyAi": "Szkic ekranu opisany słowami lub narysowany od ręki to dobry materiał dla AI do generowania interfejsu. Z wireframem model dopasowuje układ do Twojego szkicu, ale nadal może dodać elementy, więc sprawdź wynik.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

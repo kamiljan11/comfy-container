@@ -116,8 +116,19 @@ function SlowniczekPage() {
 
   const reportFor = haslo ? (ENTRIES.find((e) => e.slug === haslo)?.haslo ?? "") : "";
 
+  // categories the random word is drawn from; all of them until the reader unticks some
+  const [drawFrom, setDrawFrom] = useState<ReadonlySet<CategoryId>>(() => new Set(CATEGORY_IDS));
+  function toggleDraw(c: CategoryId) {
+    const next = new Set(drawFrom);
+    if (next.has(c)) next.delete(c);
+    else next.add(c);
+    setDrawFrom(next);
+  }
   function onRandom() {
-    setCurrent(pickRandom(ENTRIES, current?.slug, Math.random()));
+    const pool = ENTRIES.filter((e) => drawFrom.has(e.kategoria));
+    const next = pickRandom(pool, current?.slug, Math.random());
+    if (!next) return;
+    setCurrent(next);
     setIsToday(false);
   }
 
@@ -156,7 +167,12 @@ function SlowniczekPage() {
               </p>
             </div>
             <div className="slw-actions">
-              <button type="button" className="slw-btn" onClick={onRandom}>
+              <button
+                type="button"
+                className="slw-btn"
+                onClick={onRandom}
+                disabled={drawFrom.size === 0}
+              >
                 {ui.random}
               </button>
               <Link
@@ -167,6 +183,16 @@ function SlowniczekPage() {
                 {ui.open}
               </Link>
             </div>
+            <fieldset className="slw-draw">
+              <legend>{ui.drawFrom}</legend>
+              {CATEGORY_IDS.map((c) => (
+                <label key={c} className="slw-chip">
+                  <input type="checkbox" checked={drawFrom.has(c)} onChange={() => toggleDraw(c)} />
+                  <span>{CATEGORIES[c].label}</span>
+                </label>
+              ))}
+              {drawFrom.size === 0 && <small className="slw-hint">{ui.drawNone}</small>}
+            </fieldset>
           </div>
         )}
         <div className="slw-intro">

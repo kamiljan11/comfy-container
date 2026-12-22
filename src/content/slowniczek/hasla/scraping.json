@@ -1,0 +1,40 @@
+{
+  "slug": "scraping",
+  "haslo": "scraping",
+  "en": "web scraping",
+  "wymowa": "skrejping",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który sam pobiera strony i wyciąga z nich dane, na przykład ceny albo adresy.",
+  "dluzej": "Scraper pobiera stronę tak jak przeglądarka, wybiera z jej kodu wskazane fragmenty (cenę, tytuł, adres) i zapisuje je w tabeli. Działa, dopóki strona ma ten sam układ, a po zmianie układu przestaje działać. Jeśli usługa oferuje API, to ono jest lepszą drogą do tych danych. Granice prawne wynikają ogólnie z regulaminu strony, praw autorskich, ochrony baz danych i RODO, gdy zbierasz dane osób, nawet widoczne publicznie. To nie jest porada prawna.",
+  "poCo": "Wiesz, o co prosić AI, gdy chcesz zebrać dane ze stron, i o co zapytać prawnika, zanim zrobisz z tego usługę albo bazę kontaktów.",
+  "przyAi": "AI szybko napisze program zbierający dane ze stron, ale nie oceni, czy wolno to robić. Przed zbieraniem sprawdź regulamin strony, prawa autorskie i RODO, szczególnie przy danych osobowych.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ściągnij dane ze stron sklepów.",
+      "lepiej": "Chcę porównać ceny trzech sklepów z narzędziami na użytek własnej analizy rynku. Napisz prosty program, który raz dziennie pobierze nazwę i cenę produktów z jednej kategorii i zapisze je do pliku CSV. Zachowaj odstępy między zapytaniami, żeby nie obciążać stron, i najpierw sprawdź, czy sklepy udostępniają API. Wyjaśnij prostym językiem, jak program działa.",
+      "dlaczego": "Podajesz cel, skalę i powód odstępów, więc kod jest grzeczny dla stron, a Ty wiesz, co robi."
+    },
+    {
+      "slabo": "Czy mogę to legalnie zbierać?",
+      "lepiej": "Rozważam program, który zbiera ze stron firm publiczne adresy e-mail i telefony, żeby budować listę handlową. Nie jestem prawnikiem. Wypisz ogólnie, jakie kwestie trzeba sprawdzić: regulamin stron, prawa autorskie, RODO, zgody na kontakt marketingowy. Dla każdej napisz, o co zapytać prawnika. Zaznacz, że to nie porada prawna.",
+      "dlaczego": "Prosisz o listę pytań do prawnika, więc AI przygotowuje Cię do rozmowy i nie udaje, że rozstrzyga sprawę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Strony budowane skryptami w przeglądarce wymagają narzędzi, które uruchamiają przeglądarkę bez okna. Strony bronią się limitami zapytań i blokadami, a plik robots.txt jest umowną prośbą do robotów."
+    }
+  ],
+  "powiazane": ["api", "html-i-javascript", "rodo", "prawa-autorskie", "automatyzacja-procesow"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Web scraping",
+      "url": "https://en.wikipedia.org/wiki/Web_scraping"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

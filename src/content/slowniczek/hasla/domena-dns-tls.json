@@ -7,6 +7,7 @@
   "krotko": "Adres strony, książka adresowa, która go tłumaczy, i szyfrowanie z kłódką.",
   "dluzej": "Domena to nazwa, na przykład firma.pl. DNS zamienia ją na adres serwera, jak książka telefoniczna. TLS szyfruje połączenie i potwierdza, że serwer naprawdę należy do tej domeny; dzięki niemu w przeglądarce jest kłódka (https). Potwierdzeniem jest certyfikat, czyli cyfrowy dokument z datą ważności, więc trzeba go odnawiać. Zmiany DNS nie rozchodzą się po internecie od razu.",
   "poCo": "Gdy strona nagle nie działa albo wyskakuje ostrzeżenie, wiesz, czy szukać przyczyny w domenie, DNS czy certyfikacie.",
+  "przyAi": "Gdy AI pomaga uruchomić stronę, część zmian dzieje się poza kodem: adres domeny, wpisy DNS i certyfikat. Tego nie zrobi sam czat, więc poproś o instrukcję krok po kroku i sprawdź ją na własnym koncie.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

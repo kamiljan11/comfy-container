@@ -6,6 +6,7 @@
   "krotko": "Baza, w której rzeczy i powiązania między nimi są zapisane jak mapa.",
   "dluzej": "Zamiast zwykłych wierszy w tabeli, zapisuje się osoby, firmy, produkty i relacje: „kupił”, „należy do”, „pracuje w”. Dzięki temu łatwo odpowiadać na pytania o powiązania. Bywa uzupełnieniem lub alternatywą dla RAG.",
   "poCo": "Dostawca może proponować graf wiedzy zamiast zwykłego wyszukiwania. Zapytaj, jakie pytania ma to rozwiązać, bo budowa grafu jest pracochłonna.",
+  "przyAi": "Graf wiedzy pomaga AI odpowiadać o powiązaniach, na przykład kto kupił co i od kogo. Jego jakość zależy od tego, co do niego wpisano, więc zapytaj, kto go uzupełnia i jak sprawdza błędy.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

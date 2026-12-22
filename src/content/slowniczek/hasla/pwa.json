@@ -6,6 +6,7 @@
   "krotko": "Strona internetowa, którą można zainstalować na telefonie i używać jak aplikację.",
   "dluzej": "PWA to Progressive Web App. Wygląda i działa jak aplikacja: ma ikonę na ekranie, otwiera się bez paska przeglądarki i może pokazywać powiadomienia. Nie trzeba jej pobierać ze sklepu. Możliwości bywają jednak mniejsze niż w aplikacji natywnej.",
   "poCo": "Gdy potrzebujesz czegoś w telefonie, a nie chcesz kosztów aplikacji ze sklepów, pytasz, czy wystarczy PWA.",
+  "przyAi": "Prośba o aplikację na telefon nie musi kończyć się aplikacją ze sklepów. Zapytaj o PWA: to strona instalowana na ekranie telefonu, zwykle prostsza w budowie, ale z mniejszym dostępem do funkcji telefonu.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

@@ -7,6 +7,7 @@
   "krotko": "Zamiana kodu w aplikację gotową do uruchomienia: przetworzenie plików i złożenie ich w paczkę.",
   "dluzej": "Kod napisany przez człowieka albo AI trzeba przed publikacją przetworzyć do postaci, którą uruchomi komputer lub przeglądarka, i złożyć w gotową paczkę. Przy okazji program często uruchamia sprawdzanie błędów. Gdy „build się wywalił”, coś w kodzie albo ustawieniach uniemożliwiło przygotowanie aplikacji. Komunikat błędu opisuje, co i gdzie.",
   "poCo": "Gdy AI albo programista pisze „build przeszedł”, wiesz, że kod da się przygotować do publikacji. Nie wiesz jeszcze, czy działa tak, jak chcesz.",
+  "przyAi": "AI potrafi napisać, że wszystko gotowe, choć projekt nawet się nie buduje. Poproś, żeby uruchomiło build i pokazało wynik. Przejście tego kroku nie dowodzi jeszcze, że program robi to, czego chcesz.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

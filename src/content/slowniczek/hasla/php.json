@@ -1,0 +1,48 @@
+{
+  "slug": "php",
+  "haslo": "PHP",
+  "en": "PHP: Hypertext Preprocessor",
+  "wymowa": "pe-ha-pe",
+  "czescMowy": "skrót",
+  "krotko": "Język programowania działający na serwerze, w którym napisano bardzo wiele stron i sklepów, w tym WordPress.",
+  "dluzej": "Gdy ktoś otwiera stronę, serwer wykonuje kod w PHP: na przykład pobiera dane z bazy, układa z nich stronę i wysyła do przeglądarki gotowy wynik. Sam kod PHP przeglądarka nigdy nie widzi. W PHP napisane są WordPress i jego wtyczki, także WooCommerce. Wersje PHP się starzeją: stara wersja przestaje dostawać poprawki bezpieczeństwa, więc trzeba ją aktualizować.",
+  "poCo": "Gdy Twoja strona działa na WordPressie, wiesz, że pod spodem jest PHP, i rozumiesz, dlaczego hosting pyta o jego wersję.",
+  "przyAi": "AI generuje sporo kodu PHP dla WordPressa, ale wtyczka lub motyw musi pasować do wersji PHP na Twoim hostingu. Podaj ją w poleceniu i przed wgraniem na działającą stronę sprawdź kod na kopii.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Sprawdź wersję PHP.",
+      "lepiej": "Mam sklep na WordPressie z WooCommerce. Hosting wysłał mi komunikat, że moja wersja PHP wygasa. Nie jestem programistą. Wyjaśnij prostym językiem, co to oznacza dla bezpieczeństwa sklepu i co zrobić po kolei, zanim zmienię wersję w panelu hostingu (kopia zapasowa, test). Napisz też, co może przestać działać i jak to rozpoznam.",
+      "dlaczego": "Opisujesz konkretną sytuację i prosisz o kolejność kroków, więc dostajesz plan z zabezpieczeniem na wypadek awarii."
+    },
+    {
+      "slabo": "Napisz skrypt PHP do formularza.",
+      "lepiej": "Mam stronę na zwykłym hostingu z PHP i chcę formularz kontaktowy, który wysyła mi wiadomość mailem. Napisz go w PHP i wytłumacz, gdzie wgrać plik. Zadbaj o ochronę przed spamem i sprawdzanie danych z formularza, bo strona jest publiczna. Po kodzie napisz, jak go przetestować.",
+      "dlaczego": "Podajesz, że strona jest publiczna, więc AI doda zabezpieczenia zamiast gołego formularza."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Nowe projekty często pisze się we frameworkach PHP, na przykład Laravel czy Symfony, które dają gotowy porządek i zabezpieczenia."
+    },
+    {
+      "poziom": 3,
+      "tekst": "PHP zwykle obsługuje każde żądanie od nowa, bez trzymania danych w pamięci między żądaniami. Ułatwia to dokładanie serwerów, a stan trzyma się w bazie lub pamięci podręcznej."
+    }
+  ],
+  "powiazane": ["serwer", "baza-danych", "cms", "framework", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "PHP, oficjalna dokumentacja",
+      "url": "https://www.php.net/manual/en/introduction.php"
+    },
+    {
+      "nazwa": "Wikipedia, PHP",
+      "url": "https://en.wikipedia.org/wiki/PHP"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

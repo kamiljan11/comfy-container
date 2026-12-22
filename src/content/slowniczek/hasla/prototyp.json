@@ -6,6 +6,7 @@
   "krotko": "Wczesna, uproszczona wersja do obejrzenia i kliknięcia, zanim powstanie prawdziwy system.",
   "dluzej": "Pokazuje, jak coś ma wyglądać i działać, ale często nie ma prawdziwych danych ani zabezpieczeń. Służy do rozmowy i do wyłapania nieporozumień wcześnie, kiedy zmiana kosztuje mało. Nie zakładaj, że da się go po prostu dokończyć do produktu.",
   "poCo": "Dzięki prototypowi widzisz pomysł, zanim zapłacisz za cały system.",
+  "przyAi": "AI buduje klikalny prototyp w kilka minut, więc łatwo uznać go za gotowy produkt. Zwykle brakuje w nim zabezpieczeń i prawdziwych danych, a zaczynanie od niego pełnego systemu kosztuje.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

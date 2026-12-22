@@ -6,6 +6,7 @@
   "krotko": "Pośrednik przed Twoimi serwerami: przyjmuje ruch z internetu i przekazuje go dalej.",
   "dluzej": "Użytkownik łączy się z jednym adresem, a reverse proxy decyduje, do którego serwera wysłać zapytanie. Może też obsłużyć szyfrowanie, zapamiętywać odpowiedzi i odrzucać podejrzany ruch. Jak recepcja w biurowcu: nikt nie wchodzi prosto do gabinetów.",
   "poCo": "Rozumiesz, czemu serwer aplikacji nie stoi prosto w sieci, i co znaczy „postawimy serwer pośredniczący przed aplikacją”.",
+  "przyAi": "Przy aplikacji z AI pośrednik może chronić klucze do usług AI, ograniczać liczbę zapytań i ukrywać serwer. Bez niego klucz bywa wpisany w kod widoczny dla każdego, kto otworzy stronę.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

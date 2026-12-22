@@ -1,0 +1,47 @@
+{
+  "slug": "model-dyfuzyjny",
+  "haslo": "model dyfuzyjny",
+  "en": "diffusion model",
+  "czescMowy": "rzecz.",
+  "krotko": "Model AI do obrazów, który zaczyna od szumu i krok po kroku go usuwa, aż wyłoni się obraz pasujący do opisu.",
+  "dluzej": "Przy uczeniu do obrazów z bazy treningowej dodaje się coraz więcej szumu, a model uczy się odgadywać, jaki szum dodano. Przy tworzeniu obrazu proces idzie w drugą stronę: model dostaje losowy szum i opis tekstowy, po czym w wielu krokach odejmuje szum, za każdym razem lekko dopasowując obraz do opisu. To nie jest sklejanie gotowych obrazów z bazy: model uczy się wzorców i z nich tworzy nowy obraz. Przez losowy start ten sam opis daje różne wyniki.",
+  "poCo": "Rozumiesz, czemu ten sam opis daje różne obrazy i skąd biorą się seed, liczba kroków i inne suwaki w generatorach.",
+  "przyAi": "Te modele tworzą obraz z szumu, więc ten sam opis daje za każdym razem inny wynik. Gdy generator ma suwaki, jak seed i liczba kroków, to właśnie nimi sterujesz tym procesem.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dlaczego obraz wyszedł dziwny?",
+      "lepiej": "Robię plakaty dla mojej kawiarni w generatorze obrazów opartym na modelu dyfuzyjnym. Dostałem obraz, w którym dłoń ma za dużo palców. Wyjaśnij prostym językiem, dlaczego takie modele mylą się akurat w drobnych szczegółach, i podaj trzy zmiany w opisie albo ustawieniach, które mogę wypróbować. Odpowiedź w pięciu zdaniach.",
+      "dlaczego": "Prosisz o wyjaśnienie i konkretne próby, więc dostajesz plan poprawy zamiast ogólników."
+    },
+    {
+      "slabo": "Wygeneruj logo.",
+      "lepiej": "Jestem właścicielem małej piekarni i potrzebuję kilku szkiców logo. Napisz mi opis do generatora obrazów w trzech wariantach: styl prosty, retro i ręcznie rysowany. W każdym ujmij kolory, kompozycję i to, co ma być w centrum. Dopisz, które ustawienie generatora, na przykład seed, warto zmienić, żeby dostać kilka odmian.",
+      "dlaczego": "Podajesz cel, trzy style i formę wyniku, więc opisy da się od razu wkleić i porównać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wiele generatorów, na przykład Stable Diffusion, pracuje w przestrzeni utajonej (latent diffusion): szum usuwa się ze skompresowanej postaci obrazu i dopiero na końcu dekoduje się ją do pikseli, co obniża koszt obliczeń."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Dopasowanie do opisu reguluje m.in. classifier-free guidance: parametr (guidance scale, CFG) określa, jak mocno kolejne kroki podążają za opisem."
+    }
+  ],
+  "powiazane": ["generowanie-obrazu", "seed", "negative-prompt", "inpainting", "siec-neuronowa"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło Diffusion model",
+      "url": "https://en.wikipedia.org/wiki/Diffusion_model"
+    },
+    {
+      "nazwa": "Ho, Jain, Abbeel, Denoising Diffusion Probabilistic Models (arXiv)",
+      "url": "https://arxiv.org/abs/2006.11239"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -6,6 +6,7 @@
   "krotko": "Krótkie, codzienne spotkanie zespołu: co zrobiłem, co robię, co mi przeszkadza.",
   "dluzej": "Zespół spotyka się na kilkanaście minut, zwykle rano i na stojąco. Każdy mówi, co skończył, nad czym pracuje i co go blokuje. To nie jest raport dla szefa, tylko sposób, żeby zespół nie utknął po cichu.",
   "poCo": "Software house może zaprosić Cię na daily. Wiesz wtedy, że to nie miejsce na nowe pomysły, tylko na szybkie sygnały: co stoi i czego brakuje od Ciebie.",
+  "przyAi": "Przy zespole pracującym z AI codzienne spotkanie jest dobrym miejscem, by usłyszeć, co AI wygenerowało, co ktoś sprawdził i gdzie utknęło. Dobrze zapytać, które fragmenty przejrzał człowiek.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

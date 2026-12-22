@@ -1,0 +1,40 @@
+{
+  "slug": "sdk",
+  "haslo": "SDK",
+  "en": "Software Development Kit",
+  "wymowa": "es-di-kej",
+  "czescMowy": "skrót",
+  "krotko": "Gotowy zestaw narzędzi i kodu, dzięki któremu łatwo korzystać z cudzej usługi we własnym programie.",
+  "dluzej": "Usługa, na przykład bramka płatności albo model AI, ma API, czyli sposób rozmowy z nią przez sieć. SDK to paczka od jej producenta, która tę rozmowę robi za Ciebie: dostajesz gotowe funkcje w wybranym języku programowania, obsługę logowania i błędów, często dokumentację i przykłady. Zamiast składać zapytania ręcznie, wywołujesz funkcję. Płacisz zależnością od cudzej paczki i jej wersji.",
+  "poCo": "Wiesz, o co poprosić AI, gdy łączysz usługę z programem, i czemu najpierw warto sprawdzić, czy producent ma oficjalny SDK.",
+  "przyAi": "Poproszony o połączenie z usługą, AI może napisać zapytania ręcznie lub użyć nieaktualnego sposobu. Wskaż oficjalny SDK i poproś o aktualną dokumentację, bo producenci zmieniają sposób korzystania.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Połącz mnie z usługą płatności.",
+      "lepiej": "Buduję sklep w Pythonie i chcę przyjmować płatności. Sprawdź w dokumentacji operatora płatności, czy ma oficjalny SDK dla Pythona, i użyj go zamiast ręcznego wysyłania zapytań. Pokaż przykład utworzenia płatności na 49 zł, a w komentarzach wyjaśnij, co robi każda linia. Podaj, którą wersję SDK wybrałeś.",
+      "dlaczego": "Prosisz o oficjalny SDK i wersję, więc dostajesz rozwiązanie wspierane przez producenta."
+    },
+    {
+      "slabo": "Kod przestał działać po aktualizacji.",
+      "lepiej": "Po aktualizacji SDK do usługi, z której korzystam, mój program wyrzuca błąd, którego wcześniej nie było. Wklejam niżej błąd i fragment kodu. Sprawdź w opisie zmian tego SDK, czy coś zostało usunięte lub przemianowane, i zaproponuj najmniejszą poprawkę. Jeśli nie masz pewności co do opisu zmian, napisz o tym.",
+      "dlaczego": "Wskazujesz opis zmian jako źródło i pozwalasz na „nie wiem”, więc jest mniej zgadywania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "SDK bywa generowany automatycznie z opisu API. Wersje oznacza się numerami, a przypięcie wersji chroni przed niespodziewanymi zmianami po aktualizacji."
+    }
+  ],
+  "powiazane": ["api", "biblioteka", "zaleznosc", "api-modelu", "framework"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Software development kit",
+      "url": "https://en.wikipedia.org/wiki/Software_development_kit"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

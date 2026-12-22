@@ -1,0 +1,40 @@
+{
+  "slug": "seed",
+  "haslo": "seed",
+  "en": "seed",
+  "wymowa": "sid",
+  "czescMowy": "rzecz.",
+  "krotko": "Liczba ustalająca losowy szum, od którego generator zaczyna obraz; przy tych samych ustawieniach daje ten sam obraz.",
+  "dluzej": "Generator obrazów startuje od losowego szumu, a seed to liczba, z której ten szum jest wyliczany. Gdy zachowasz seed, model, opis i pozostałe ustawienia, dostaniesz ten sam albo bardzo podobny obraz. Inny seed daje inną odmianę. Przy zmianie samego opisu i tym samym seedzie często zostaje ogólny układ, a zmieniają się szczegóły. Powtarzalność bywa niepełna, bo zależy też od wersji programu i sprzętu, a wiele usług w ogóle nie pokazuje seeda.",
+  "poCo": "Możesz wrócić do udanego obrazu albo zmieniać jedną rzecz naraz i widzieć, co faktycznie ją zmieniło.",
+  "przyAi": "Nie każdy generator obrazów pokazuje seed, ale gdy tak jest, zapisz go razem z opisem i modelem. Bez któregoś z tych trzech elementów ta sama liczba da inny obraz i nie wrócisz do udanego wyniku.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób to samo, ale z kapeluszem.",
+      "lepiej": "Wygenerowałem w generatorze obraz kota w fotelu, którego układ mi się podoba, seed to 48213. Przygotuj opis do tego samego obrazu z jedną zmianą: kot ma mieć czerwony kapelusz. Resztę opisu zostaw bez zmian, żebym przy tym samym seedzie zobaczył różnicę wywołaną samym kapeluszem. Podaj gotowy tekst do wklejenia.",
+      "dlaczego": "Jedna zmiana przy stałym seedzie pokazuje, co dokładnie zmieniło wynik."
+    },
+    {
+      "slabo": "Za każdym razem wychodzi inaczej.",
+      "lepiej": "Robię serię ilustracji do bajki dla córki i chcę rysować tego samego lisa w różnych scenach. Wyjaśnij, jak seed pomaga zachować podobieństwo i czego nie gwarantuje. Napisz plan pracy: co zapisywać po każdym udanym obrazie i kiedy zmieniać seed. Jeśli mój generator nie pokazuje seeda, podaj inne sposoby na spójną postać.",
+      "dlaczego": "Pytasz o ograniczenia i plan zapisywania, więc dostajesz praktykę, a nie obietnice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Seed inicjuje generator liczb losowych, z którego powstaje początkowy szum. Pełna powtarzalność wymaga też tej samej wersji modelu, tego samego samplera i liczby kroków, a często także tego samego sprzętu."
+    }
+  ],
+  "powiazane": ["model-dyfuzyjny", "generowanie-obrazu", "losowosc-odpowiedzi", "negative-prompt"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło Random seed",
+      "url": "https://en.wikipedia.org/wiki/Random_seed"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

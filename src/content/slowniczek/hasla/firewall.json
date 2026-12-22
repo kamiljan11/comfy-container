@@ -6,7 +6,8 @@
   "krotko": "Zapora, która sprawdza ruch w sieci i blokuje to, co nie ma prawa wejść.",
   "dluzej": "Firewall przepuszcza lub zatrzymuje połączenia według reguł. Może chronić pojedynczy komputer albo cały serwer czy sieć firmy. Nie zatrzyma wszystkiego, na przykład kogoś, kto loguje się ukradzionym hasłem, bo taki ruch wygląda na zwykły.",
   "poCo": "Pytanie o firewall to prosty punkt na liście kontrolnej bezpieczeństwa. Gdy firma hostingowa mówi, że ma zaporę, możesz dopytać, co dokładnie ona chroni.",
-  "kategoria": "architektura",
+  "przyAi": "Gdy AI konfiguruje serwer, może otworzyć porty, by coś zadziałało, i zostawić je otwarte. Po takiej zmianie poproś o listę otwartych połączeń i sprawdź, czy każde jest potrzebne.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 2,
   "prompty": [
     {

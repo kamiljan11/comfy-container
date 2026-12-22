@@ -7,6 +7,7 @@
   "krotko": "Zapisany w historii kodu punkt: co się zmieniło, kiedy i dlaczego.",
   "dluzej": "Jak „zapisz grę” z krótkim opisem. Programista albo AI zbiera kilka zmian w kodzie i zapisuje je razem jako jeden commit. Dzięki temu można zobaczyć, co kto zmienił, i wrócić do wcześniejszego stanu, gdy coś się zepsuje.",
   "poCo": "Prosisz AI o commit po każdym działającym kroku, więc zawsze masz dokąd wrócić, jeśli kolejna zmiana wszystko popsuje.",
+  "przyAi": "Poproś AI o zapis zmian po każdym działającym kroku. Gdy kolejna zmiana wszystko zepsuje, wrócisz do ostatniego dobrego stanu, zamiast prosić czat o naprawę, która może pogorszyć sprawę.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

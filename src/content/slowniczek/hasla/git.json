@@ -5,6 +5,7 @@
   "krotko": "Program, który zapisuje całą historię zmian w projekcie i pozwala wrócić do dawnej wersji.",
   "dluzej": "Każda zmiana w plikach zostaje zapisana z opisem, kto ją zrobił i kiedy. Kilka osób może pracować na tych samych plikach i potem scalić swoje zmiany. Git działa u programisty na komputerze. Serwisy takie jak GitHub albo GitLab przechowują kopię projektu w sieci.",
   "poCo": "Wiesz, że w razie błędu można wrócić do wersji sprzed zmiany, i rozumiesz, o co chodzi, gdy ktoś mówi „wrzuć na gita”.",
+  "przyAi": "AI potrafi w sekundę zmienić dziesiątki plików naraz. Gdy projekt jest w gitcie, każdą zmianę widać i można ją cofnąć, więc eksperymenty z AI nie grożą utratą działającej wersji.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -2,10 +2,12 @@
   "slug": "embeddingi",
   "haslo": "embeddingi",
   "en": "embeddings",
+  "inaczej": ["osadzenia", "wektory"],
   "czescMowy": "rzecz.",
   "krotko": "Zapis znaczenia tekstu jako listy liczb, żeby komputer mógł porównywać sensy.",
   "dluzej": "Model AI zamienia zdanie na długą listę liczb tak, że zdania o podobnym sensie dostają podobne liczby. Dzięki temu komputer znajdzie „jak anulować zamówienie” pod hasłem „rezygnacja z zakupu”. Embeddingi trzyma się w bazie wektorowej.",
   "poCo": "Rozumiesz, na czym polega wyszukiwanie po znaczeniu i czemu zmiana modelu embeddingów oznacza przeliczenie wszystkiego od nowa.",
+  "przyAi": "To zapis znaczenia tekstu w liczbach, który pozwala AI znaleźć pasujące fragmenty w Twoich dokumentach. Zmiana modelu do tego zapisu wymaga przeliczenia wszystkich dokumentów, co ma swój koszt i czas.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

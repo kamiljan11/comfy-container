@@ -6,6 +6,7 @@
   "krotko": "Kopia bazy danych tylko do czytania, która odciąża główną bazę.",
   "dluzej": "Główna baza przyjmuje zapisy, a kopia ma te same dane i odpowiada na pytania, na przykład o raporty. Dzięki temu ciężkie zestawienia nie spowalniają sklepu. Kopia może mieć drobne opóźnienie, więc nowo zapisane dane widać na niej chwilę później.",
   "poCo": "Gdy raporty zwalniają stronę, wiesz, że jednym z rozwiązań jest taka kopia, i pytasz, czy opóźnienie dla Ciebie ma znaczenie.",
+  "przyAi": "Ciężkie raporty, także te generowane przez AI, mogą spowalniać główną bazę. Zapytaj, czy dałoby się je liczyć na kopii do odczytu, a agentowi, który tylko analizuje dane, dawaj dostęp wyłącznie do niej.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Formalna prośba o zmianę zakresu, który jest już ustalony w umowie.",
   "dluzej": "Po podpisaniu zakresu pojawia się nowy pomysł. Zapisujecie go jako change request, w skrócie CR: co się zmienia, ile to kosztuje i jak wpływa na termin. Wykonawca zaczyna pracę dopiero po Twojej zgodzie.",
   "poCo": "Chroni obie strony: Ty wiesz, ile zapłacisz, a wykonawca nie robi za darmo rzeczy spoza umowy.",
+  "przyAi": "Nowy pomysł rzucony w trakcie pracy z AI szybko rozrasta zakres. Przy umowie z wykonawcą, który używa AI, każda zmiana spoza ustaleń to osobna pozycja z ceną i terminem, zapisana, zanim ją zrobi.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Streszczenie długiej rozmowy, żeby AI mogło pracować dalej bez zapełnienia pamięci roboczej.",
   "dluzej": "AI ma ograniczone okno, w którym mieści rozmowę. Gdy się zapełnia, narzędzie zastępuje starsze części krótkim streszczeniem. Zyskujesz miejsce, ale szczegóły mogą zniknąć, więc ważne rzeczy warto mieć zapisane w pliku.",
   "poCo": "Rozumiesz, czemu po długiej sesji AI „zapomina” ustalenia, i wiesz, że ustalenia trzyma się w pliku, a nie w rozmowie.",
+  "przyAi": "W długiej sesji AI streszcza wcześniejszą rozmowę, więc część szczegółów znika. Ważne ustalenia zapisz w pliku, który AI odczyta ponownie, bo samej rozmowie po streszczeniu nie ufaj.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

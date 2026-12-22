@@ -7,6 +7,7 @@
   "krotko": "Sposób, by wiadomość do innego systemu nie zginęła, nawet gdy coś padnie w trakcie.",
   "dluzej": "Zamiast wysyłać wiadomość od razu, system zapisuje ją w tej samej chwili co zamówienie, w specjalnej tabeli, jak w skrzynce nadawczej. Osobny proces wysyła ją potem i ponawia do skutku. Zamówienie nie zostanie zapisane bez wiadomości ani odwrotnie. Przez ponawianie ta sama wiadomość może dojść dwa razy, więc odbiorca musi to znieść.",
   "poCo": "Gdy ważne jest, żeby po zamówieniu zawsze poszedł mail albo informacja do magazynu, wiesz, o co zapytać wykonawcę.",
+  "przyAi": "Gdy AI buduje system, w którym po zamówieniu ma pójść mail lub wiadomość do magazynu, łatwo o wersję gubiącą wysyłkę przy awarii. Opisz wprost wymóg, że wiadomość nie może zginąć, i zapytaj, jak to zapewniono.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

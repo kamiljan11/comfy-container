@@ -6,6 +6,7 @@
   "krotko": "Zdolność systemu do obsłużenia większego ruchu bez przepisywania go od nowa.",
   "dluzej": "Jeśli dziś korzysta z aplikacji 100 osób, a jutro 10 000, system skalowalny to udźwignie, dokładając moc, a nie zaczynając od zera. Nie każdy projekt tego potrzebuje na starcie. Przedwczesne skalowanie kosztuje czas i pieniądze.",
   "poCo": "Wiesz, że pytasz „przy jakim ruchu to przestanie wystarczać”, zamiast płacić za system na miliony użytkowników, których jeszcze nie masz.",
+  "przyAi": "AI zbuduje system pod miliony użytkowników, jeśli o to poprosisz, co kosztuje czas i pieniądze. Opisz realny ruch na najbliższy rok i poproś o rozwiązanie na taką skalę, z możliwością rozbudowy.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Zasada podziału programu: to, co się często zmienia, chowa się w jednym miejscu.",
   "dluzej": "Zasadę opisał David Parnas w 1972 roku. Zamiast dzielić program według kolejnych kroków, dzielisz go według decyzji, które mogą się zmienić: dostawca płatności, format danych, reguły rabatów. Każda taka decyzja siedzi w jednym module, a reszta programu jej nie zna, więc zmiana dotyka jednego miejsca.",
   "poCo": "Pytasz, co się zmieni najczęściej, i prosisz, żeby to było schowane w jednym miejscu. Wymiana dostawcy dotyka wtedy jednego modułu, a nie całej aplikacji.",
+  "przyAi": "AI lubi rozrzucać tę samą decyzję, na przykład wybór dostawcy, po wielu plikach. Poproś o schowanie jej w jednym module, żeby jej zmiana nie wymagała przeróbek w całym projekcie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

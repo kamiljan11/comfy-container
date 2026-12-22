@@ -1,0 +1,39 @@
+{
+  "slug": "papuga-stochastyczna",
+  "haslo": "papuga stochastyczna",
+  "en": "stochastic parrot",
+  "czescMowy": "rzecz.",
+  "krotko": "Obraz z głośnego artykułu naukowego: model składa słowa według prawdopodobieństwa, więc może nie rozumieć tego, co pisze.",
+  "dluzej": "Autorki artykułu z 2021 roku porównały duży model językowy do papugi, która składa zdania z wyuczonych wzorców, nie znając ich znaczenia. Spór dotyczy tego, czy dopasowywanie wzorców na ogromną skalę da coś więcej niż naśladowanie. Część badaczy wskazuje na wyniki modeli w zadaniach wymagających rozumowania, część na ich błędy w prostych sytuacjach. Nie ma tu zgody. Warto traktować to jako pytanie otwarte, a nie ustalony fakt.",
+  "poCo": "Gdy ktoś mówi „AI tylko papuguje” albo „AI myśli”, wiesz, że to dwa stanowiska w trwającym sporze, a nie wynik jednego dowodu.",
+  "przyAi": "Określenie przypomina, że płynna odpowiedź nie dowodzi zrozumienia ani prawdy. Dlatego fakty, liczby i cytaty z czatu sprawdzaj w źródle, niezależnie od tego, jak pewnie brzmią.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy AI rozumie?",
+      "lepiej": "Przygotowuję krótką prezentację dla zespołu i chcę uczciwie pokazać spór o to, czy model językowy rozumie to, co pisze. Przedstaw w pięciu punktach argumenty obu stron, w tym pojęcie papugi stochastycznej, oraz dwa przykłady, które każda strona uznaje za swój dowód. Zaznacz, gdzie nauka nie jest zgodna.",
+      "dlaczego": "Prosisz o obie strony z przykładami i zaznaczenie braku zgody, więc nie dostajesz jednej wygodnej tezy."
+    },
+    {
+      "slabo": "Czemu AI popełnia głupie błędy?",
+      "lepiej": "Zdarza mi się, że AI pisze coś mądrego, a chwilę później robi absurdalny błąd. Wyjaśnij na tym tle spór o papugę stochastyczną: co jedna strona uważa za dowód na brak rozumienia, co druga za dowód rozumowania. Pisz prosto i podaj, jak ja mam to praktycznie wykorzystać przy sprawdzaniu odpowiedzi.",
+      "dlaczego": "Łączysz pytanie o błędy ze sporem i prosisz o praktyczny wniosek, więc wynik pomaga w pracy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W artykule „On the Dangers of Stochastic Parrots” obok pytania o rozumienie pojawiają się zarzuty o koszty środowiskowe, zawartość danych treningowych i uprzedzenia. Nie jest to więc tylko spór filozoficzny."
+    }
+  ],
+  "powiazane": ["llm", "model-ai", "antropomorfizacja-ai", "halucynacja"],
+  "zrodla": [
+    {
+      "nazwa": "On the Dangers of Stochastic Parrots (Bender, Gebru i in., 2021)",
+      "url": "https://dl.acm.org/doi/10.1145/3442188.3445922"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

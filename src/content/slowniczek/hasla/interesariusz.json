@@ -1,0 +1,34 @@
+{
+  "slug": "interesariusz",
+  "haslo": "interesariusz",
+  "en": "stakeholder",
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba lub grupa, na którą projekt wpływa albo która może wpłynąć na projekt.",
+  "dluzej": "Należą do nich klient, który płaci, pracownicy, którzy będą używać nowego systemu, dział prawny, wykonawcy, a często także użytkownicy końcowi. Każdy ma inne oczekiwania i inny wpływ na decyzje. Przed startem warto je wypisać i ustalić, kogo trzeba pytać, kogo informować, a kto ma głos przy odbiorze. Przeoczony interesariusz zwykle odzywa się pod koniec, gdy zmiany są drogie.",
+  "poCo": "Wiesz, żeby przed projektem zapytać, kogo jeszcze to dotyczy, bo brakujący głos kosztuje później najwięcej.",
+  "przyAi": "AI może zaproponować listę osób, których projekt dotyczy, ale nie zna Twojej firmy. Sprawdź tę listę z ludźmi i podaj ją w poleceniu, zanim poprosisz o plan lub specyfikację.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Kto jeszcze ma coś do powiedzenia?",
+      "lepiej": "Firma wdraża nowy system do zamówień. Jestem właścicielem i prowadzę projekt, a wykonawca pyta o interesariuszy. Zadaj mi pytania, które pomogą ustalić, kogo to dotyczy: dział, osoby, klienci, księgowość. Na końcu zrób tabelę z kolumnami: kto, czego oczekuje, kiedy go pytać. Zanim zaczniesz, zapytaj, czego nie wiesz.",
+      "dlaczego": "Prosisz o pytania przed tabelą, więc nie pominiesz osoby, o której zapomniałeś."
+    },
+    {
+      "slabo": "Dwa działy chcą czego innego.",
+      "lepiej": "Sprzedaż chce w nowym systemie szybkiego dodawania zamówień, a księgowość dokładnych danych firmy przy każdym. Jestem kierownikiem projektu i muszę to pogodzić. Zaproponuj, jak przygotować spotkanie z oboma działami: pytania do każdego, możliwe kompromisy i sposób zapisania decyzji. Wynik w trzech krokach.",
+      "dlaczego": "Opisujesz konflikt i swoją rolę, więc dostajesz plan spotkania, a nie ogólne rady."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["product-owner", "project-manager", "zakres", "scope-creep", "analityk-biznesowy"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Project stakeholder",
+      "url": "https://en.wikipedia.org/wiki/Project_stakeholder"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

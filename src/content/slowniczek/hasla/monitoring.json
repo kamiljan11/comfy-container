@@ -5,6 +5,7 @@
   "krotko": "Stałe sprawdzanie, czy system działa, i alarm, gdy przestaje.",
   "dluzej": "Program co jakiś czas sprawdza stronę, serwer i najważniejsze funkcje, na przykład czy da się złożyć zamówienie. Gdy coś odbiega od normy, wysyła powiadomienie. Dzięki temu dowiadujesz się o awarii od systemu, a nie od klienta.",
   "poCo": "Pytasz, kto dostanie alarm i o jakiej porze, zanim system trafi do klientów.",
+  "przyAi": "Aplikacja zbudowana z AI może przestać działać w nocy i nikt się nie dowie. Zapytaj przed startem, kto dostanie alarm, jak szybko i co dokładnie jest sprawdzane.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

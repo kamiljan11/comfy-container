@@ -1,0 +1,43 @@
+{
+  "slug": "github",
+  "haslo": "GitHub",
+  "wymowa": "git-hab",
+  "czescMowy": "rzecz.",
+  "krotko": "Serwis internetowy, w którym zespoły trzymają kod programów i wspólnie nad nim pracują.",
+  "dluzej": "Działa na programie Git, który zapisuje historię zmian. GitHub dokłada do niego stronę w sieci: kopię projektu dostępną dla całego zespołu, przeglądanie cudzych zmian przed dołączeniem ich do projektu, zgłaszanie błędów i automatyczne sprawdzanie kodu. Projekt może być prywatny albo otwarty dla każdego. GitHub to nie to samo co Git: Git jest programem, a GitHub jednym z serwisów, które go używają.",
+  "poCo": "Gdy wykonawca mówi „kod jest na GitHubie”, wiesz, gdzie go szukać i o co prosić, żeby mieć do niego dostęp.",
+  "przyAi": "Gdy AI pomaga w kodzie, wynik zwykle ląduje w repozytorium na takim serwisie. Tam widzisz, co dokładnie zmieniło, i możesz to przejrzeć, zanim zmiana trafi do działającego programu.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co to jest ten GitHub?",
+      "lepiej": "Prowadzę małą firmę i software house zapisał w ofercie, że kod mojej aplikacji będzie na GitHubie. Wyjaśnij prostym językiem, co to znaczy i czego mogę oczekiwać jako właściciel: dostępu do kodu, historii zmian, kopii na wypadek problemów. Odpowiedz w pięciu punktach i dodaj trzy pytania, które warto zadać wykonawcy.",
+      "dlaczego": "Podajesz swoją rolę i prosisz o pytania do wykonawcy, więc dostajesz coś do użycia na spotkaniu."
+    },
+    {
+      "slabo": "Mam konto na GitHubie, co dalej?",
+      "lepiej": "Zbudowałem z pomocą AI prostą stronę dla swojej firmy i chcę ją bezpiecznie przechowywać. Nie jestem programistą. Opisz krok po kroku, jak założyć prywatny projekt na GitHubie i wgrać do niego pliki, a także jak sprawdzić, że nikt obcy go nie widzi. Każdy krok krótko, bez żargonu.",
+      "dlaczego": "Opisujesz swój poziom i cel, więc kroki są dopasowane i zawierają sprawdzenie prywatności."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy pracy zespołowej zmiany trafiają na osobne gałęzie i wchodzą do projektu przez pull request, czyli prośbę o włączenie zmian, którą inni przeglądają. GitHub Actions można ustawić tak, żeby po każdej zmianie same uruchamiały testy."
+    }
+  ],
+  "powiazane": ["git", "gitlab", "repozytorium", "pull-request", "ci-cd"],
+  "zrodla": [
+    {
+      "nazwa": "GitHub Docs, About GitHub and Git",
+      "url": "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
+    },
+    {
+      "nazwa": "Wikipedia, GitHub",
+      "url": "https://en.wikipedia.org/wiki/GitHub"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

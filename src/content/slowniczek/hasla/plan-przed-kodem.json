@@ -5,6 +5,7 @@
   "krotko": "Najpierw AI pokazuje plan, Ty go zatwierdzasz, dopiero potem powstaje kod.",
   "dluzej": "Zamiast od razu pisać, AI rozpisuje, co zbuduje, w jakiej kolejności i co może pójść źle. Ty poprawiasz plan, a to tańsze niż poprawianie gotowego kodu. Przy czymś większym niż drobna poprawka to dobry nawyk.",
   "poCo": "Łapiesz nieporozumienie w minutę, a nie po godzinie pracy AI w złą stronę.",
+  "przyAi": "Zanim AI zacznie pisać kod, poproś o plan i dopisz do niego, czego ma nie ruszać. Poprawienie planu zajmuje minutę, a poprawianie godziny wygenerowanego kodu w złym kierunku jest znacznie droższe.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

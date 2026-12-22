@@ -1,0 +1,48 @@
+{
+  "slug": "phishing",
+  "haslo": "phishing",
+  "en": "phishing",
+  "wymowa": "fiszing",
+  "czescMowy": "rzecz.",
+  "krotko": "Wiadomość lub telefon, w którym ktoś podszywa się pod zaufaną firmę lub osobę, żeby wyłudzić hasło, dane karty albo pieniądze.",
+  "dluzej": "Oszust wysyła maila, SMS lub wiadomość, w której podszywa się pod bank, kuriera, urząd albo szefa. Zwykle jest w niej pośpiech („konto zostanie zablokowane”) i odnośnik do fałszywej strony, która wygląda jak prawdziwa i zbiera to, co wpiszesz. AI pozwala pisać takie wiadomości bez błędów, dopasowywać je do odbiorcy i łatwo wysyłać do tysięcy osób, a głos i nagranie da się podrobić. Dawna rada „szukaj błędów językowych” już nie wystarcza.",
+  "poCo": "Rozpoznajesz schemat pośpiechu i podszywania się i wiesz, że zamiast klikać, wchodzisz na stronę sam.",
+  "przyAi": "AI pisze wiarygodne fałszywe maile i SMS-y, więc brak błędów przestał być sygnałem ostrzegawczym. Nadal pilnuj schematu: pośpiech, prośba o hasło lub płatność i link, którego nie otwierasz, tylko wchodzisz na stronę sam.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten mail jest prawdziwy?",
+      "lepiej": "Dostałem maila rzekomo od mojego banku z prośbą o potwierdzenie danych w ciągu 24 godzin. Niczego w nim nie kliknąłem. Niżej wklejam jego treść bez odnośników. Oceń, które elementy wyglądają na phishing, a które mogłyby być prawdziwe, i opisz, jak sprawdzić sprawę w banku bez używania odnośnika z maila. Odpowiedz w pięciu punktach.",
+      "dlaczego": "Prosisz o ocenę i bezpieczny sposób sprawdzenia, więc dostajesz kroki, a nie sam werdykt."
+    },
+    {
+      "slabo": "Zrób szkolenie o phishingu.",
+      "lepiej": "Prowadzę biuro rachunkowe z ośmioma pracownikami, którzy nie są informatykami. Przygotuj 15-minutowe szkolenie o phishingu: trzy realistyczne przykłady wiadomości z naszej branży, opisane jako ćwiczeniowe, z wyjaśnieniem, co zdradza oszustwo, a potem pięć zasad do wydrukowania na jednej kartce. Ton spokojny, bez straszenia.",
+      "dlaczego": "Podajesz odbiorców, czas i ton, więc materiał nadaje się do użycia od razu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Poza mailem: smishing (SMS) i vishing (telefon), a w firmach oszustwo na prezesa, czyli podszycie się pod przełożonego z prośbą o pilny przelew."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Techniczna obrona to m.in. SPF, DKIM i DMARC, które pomagają sprawdzić, czy mail pochodzi z domeny nadawcy, oraz passkey, których nie da się wyłudzić na fałszywej stronie."
+    }
+  ],
+  "powiazane": ["oszustwo-z-ai", "deepfake", "2fa", "passkey", "menedzer-hasel", "url-i-https"],
+  "zrodla": [
+    {
+      "nazwa": "CERT Polska",
+      "url": "https://cert.pl"
+    },
+    {
+      "nazwa": "Wikipedia: Phishing",
+      "url": "https://en.wikipedia.org/wiki/Phishing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

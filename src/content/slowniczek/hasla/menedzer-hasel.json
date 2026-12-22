@@ -1,0 +1,50 @@
+{
+  "slug": "menedzer-hasel",
+  "haslo": "menedżer haseł",
+  "en": "password manager",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który pamięta za Ciebie długie, różne hasła do każdej strony i wpisuje je, gdy trzeba.",
+  "dluzej": "Zamiast jednego hasła do wszystkiego masz w menedżerze osobne, losowo wygenerowane hasło do każdej strony. Wszystkie leżą w zaszyfrowanym sejfie, który otwierasz jednym długim hasłem głównym. Menedżer wpisuje hasło tylko na właściwej stronie, więc na fałszywej zwykle nic nie podpowie, co samo jest sygnałem ostrzegawczym. W wielu menedżerach zgubione hasło główne oznacza utratę sejfu, więc zapisz je w bezpiecznym miejscu.",
+  "poCo": "Gdy jedno hasło wycieknie, nie otworzy Ci kolejnych kont, a Ty nie musisz wymyślać ani pamiętać haseł.",
+  "przyAi": "Nigdy nie wklejaj haseł do czatu z AI. Jeśli asystent potrzebuje dostępu, daj mu osobny, ograniczony klucz, a prawdziwe hasła trzymaj w menedżerze, bo wklejone do rozmowy zostają w historii.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zarządzać hasłami?",
+      "lepiej": "Mam około 60 kont, a od lat używam trzech podobnych haseł. Nie jestem techniczny, mam telefon z Androidem i laptop z Windows. Ułóż plan przejścia na menedżer haseł w jeden weekend: jaki typ wybrać, w jakiej kolejności zmieniać hasła (najpierw poczta i bank), jak wymyślić hasło główne i gdzie je bezpiecznie zapisać. Pisz krótkimi krokami.",
+      "dlaczego": "Opisujesz sprzęt i punkt wyjścia, więc plan jest wykonalny."
+    },
+    {
+      "slabo": "Które hasło jest bezpieczne?",
+      "lepiej": "Wybieram hasło główne do menedżera haseł. Wyjaśnij, czemu długie hasło z kilku losowych słów jest lepsze od krótkiego z cyframi i symbolami, i opisz metodę, którą wymyślę takie hasło sam poza czatem, bo hasła wpisanego w czacie nie uznaję już za tajne.",
+      "dlaczego": "Prosisz o metodę, a nie o gotowe hasło, więc hasło nigdy nie trafia do czatu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Wiele menedżerów przechowuje też klucze passkey i kody drugiego składnika logowania, a niektóre pozwalają udostępniać wybrane hasła rodzinie lub zespołowi."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Z hasła głównego wylicza się klucz szyfrujący sejf, więc jego siła decyduje o tym, jak trudno złamać skradziony sejf."
+    }
+  ],
+  "powiazane": [
+    "2fa",
+    "passkey",
+    "phishing",
+    "szyfrowanie",
+    "sekrety",
+    "uwierzytelnianie-i-autoryzacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Password manager",
+      "url": "https://en.wikipedia.org/wiki/Password_manager"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

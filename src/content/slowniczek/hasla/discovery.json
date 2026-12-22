@@ -6,6 +6,7 @@
   "krotko": "Faza przed budową: ustalasz, co dokładnie ma powstać, zanim ktoś zacznie pisać kod.",
   "dluzej": "Zespół rozmawia z Tobą i z przyszłymi użytkownikami, spisuje potrzeby, rysuje ekrany i sprawdza, co jest trudne. Wynikiem jest dokument i zakres, na podstawie których można rzetelnie wycenić projekt. Daje to mniej zaskoczeń w trakcie budowy.",
   "poCo": "Wiesz, że płatne rozeznanie przed wyceną jest normalne, a Ty dostajesz coś konkretnego: opis, zakres i listę pytań.",
+  "przyAi": "Dobrze opisany zakres z tej fazy możesz wkleić AI jako polecenie, a także użyć go do sprawdzenia wyniku. Bez niego AI wypełnia luki własnymi założeniami, które łatwo przeoczyć, aż do odbioru.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

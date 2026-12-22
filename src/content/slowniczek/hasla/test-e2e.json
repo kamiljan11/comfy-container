@@ -1,0 +1,50 @@
+{
+  "slug": "test-e2e",
+  "haslo": "test end-to-end",
+  "en": "end-to-end test",
+  "wymowa": "i-tu-i",
+  "czescMowy": "rzecz.",
+  "krotko": "Automatyczny test, który przechodzi całą ścieżkę użytkownika w działającej aplikacji, na przykład od logowania do zamówienia.",
+  "dluzej": "Specjalny program otwiera aplikację w prawdziwej przeglądarce, klika, wpisuje dane i sprawdza, co pojawia się na ekranie. Dzięki temu łapie błędy, które wychodzą dopiero, gdy części systemu pracują razem. Takie testy trwają dłużej niż testy jednostkowe i bywają kapryśne, więc zwykle obejmują tylko najważniejsze ścieżki. Skrót e2e pochodzi od angielskiego „end-to-end”.",
+  "poCo": "Wiesz, że „działa u mnie” to za mało i prosisz o sprawdzenie głównych ścieżek, na przykład zakupu, zanim aplikacja wyjdzie do klientów.",
+  "przyAi": "AI może napisać kod, który przechodzi własne drobne testy, a i tak nie pozwala złożyć zamówienia. Poproś o test głównej ścieżki użytkownika i uruchom go przed oddaniem aplikacji.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Sprawdź, czy sklep działa.",
+      "lepiej": "Prowadzę sklep internetowy zbudowany z pomocą AI. Napisz test end-to-end, który wejdzie na stronę, doda produkt do koszyka, wypełni dane i dojdzie do ekranu potwierdzenia zamówienia bez realnej płatności. Powód: chcę mieć pewność, że po każdej zmianie klient dalej może kupić. Wyjaśnij, jak go uruchomić.",
+      "dlaczego": "Wskazujesz jedną najważniejszą ścieżkę i powód, więc test chroni to, co przynosi pieniądze."
+    },
+    {
+      "slabo": "Test e2e raz przechodzi, raz nie.",
+      "lepiej": "Mój test end-to-end czasem przechodzi, a czasem nie, bez zmian w kodzie. Wklejam niżej test i dwa komunikaty błędów. Wymień możliwe przyczyny, na przykład za krótkie czekanie na załadowanie strony lub zależność od danych, i dla każdej podaj poprawkę. Zależy mi na stabilności, a nie na szybkości.",
+      "dlaczego": "Podajesz, co jest ważniejsze, więc poprawki idą w stronę stabilności."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Testy e2e zajmują szczyt piramidy testów: jest ich mało, bo są wolne i kruche, a podstawę tworzą testy jednostkowe. Uruchamia się je w potoku CI na środowisku testowym z kontrolowanymi danymi."
+    }
+  ],
+  "powiazane": [
+    "test-jednostkowy",
+    "testy-automatyczne",
+    "regresja",
+    "srodowisko-testowe",
+    "ci-cd"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Martin Fowler, The Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+    },
+    {
+      "nazwa": "Playwright, Introduction",
+      "url": "https://playwright.dev/docs/intro"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

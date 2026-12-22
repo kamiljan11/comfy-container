@@ -5,6 +5,7 @@
   "krotko": "Programista, który potrafi zrobić zarówno to, co widać na ekranie, jak i to, co działa na serwerze.",
   "dluzej": "Frontend to wygląd i klikanie, backend to dane i logika. Fullstack ogarnia oba. Dla małego projektu to wygoda, bo jedna osoba rozumie całość. Przy dużych systemach zwykle i tak potrzeba specjalistów.",
   "poCo": "Przy małym zleceniu jeden fullstack często wystarczy. Przy większym pytasz, kto odpowiada za bezpieczeństwo, bazę i testy.",
+  "przyAi": "AI bywa używane jak taki programista, który robi wszystko naraz. Przy małym projekcie to wygodne, przy większym warto sprawdzić osobno wygląd, dane i bezpieczeństwo, bo błędy w jednym miejscu łatwo przeoczyć.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

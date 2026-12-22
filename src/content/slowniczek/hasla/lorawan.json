@@ -7,6 +7,7 @@
   "krotko": "Sieć radiowa dla małych czujników: daleki zasięg, mało prądu, malutkie porcje danych.",
   "dluzej": "LoRaWAN łączy czujniki, na przykład temperatury w magazynie albo wilgotności gleby, z internetem przez bramki radiowe. Zasięg jest duży, a bateria może wytrzymać długo, ale przesyłasz tylko krótkie wiadomości, nie zdjęcia czy wideo.",
   "poCo": "Gdy ktoś proponuje czujniki w terenie, wiesz, czemu nie zawsze potrzeba karty SIM i Wi-Fi, i o co pytać: zasięg, bramka, cena sprzętu.",
+  "przyAi": "Gdy AI ma analizować dane z czujników w terenie, ktoś musi je najpierw dostarczyć. Ta sieć służy do wysyłania małych porcji danych na duże odległości, więc pytasz o zasięg, bramkę i koszt sprzętu.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

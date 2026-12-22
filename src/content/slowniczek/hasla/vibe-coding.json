@@ -2,10 +2,12 @@
   "slug": "vibe-coding",
   "haslo": "vibe coding",
   "wymowa": "wajb koding",
+  "inaczej": ["wajbkoding"],
   "czescMowy": "rzecz.",
   "krotko": "Budowanie programu przez opisywanie go AI, bez pisania kodu samemu.",
   "dluzej": "Mówisz, co ma powstać, AI pisze kod, Ty uruchamiasz wynik i mówisz, co poprawić. Nie czytasz kodu linijka po linijce, patrzysz, czy program robi to, czego chcesz. Przy małych rzeczach działa świetnie, przy dużych bałagan rośnie szybko.",
   "poCo": "Wiesz, czego się spodziewać: prototyp w jeden wieczór tak, system dla firmy bez przeglądu kodu nie.",
+  "przyAi": "AI zbuduje działający prototyp z opisu, ale kod często ma dziury w uprawnieniach i obsłudze błędów. Zanim wejdą prawdziwi użytkownicy lub dane, daj go do przeglądu osobie, która czyta kod.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

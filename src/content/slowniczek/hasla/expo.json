@@ -5,6 +5,7 @@
   "krotko": "Zestaw narzędzi do budowania aplikacji mobilnych w React Native, czyli w JavaScripcie zamiast osobno dla iPhone'a i Androida.",
   "dluzej": "Pozwala napisać jedną aplikację, która działa na iPhonie i Androidzie, i ułatwia testowanie na prawdziwym telefonie. Bierze na siebie sporo konfiguracji, którą inaczej trzeba robić ręcznie.",
   "poCo": "Gdy ktoś mówi o aplikacji mobilnej na oba systemy, możesz zapytać, czy to Expo, i co to zmienia w koszcie i czasie.",
+  "przyAi": "AI często proponuje to narzędzie przy aplikacjach na telefon, bo pozwala napisać jedną wersję na oba systemy. Zapytaj, czy ta wersja pokryje potrzebne funkcje telefonu, i kto ją potem zaktualizuje.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

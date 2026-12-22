@@ -6,6 +6,7 @@
   "krotko": "Uporządkowane miejsce, w którym aplikacja trwale zapisuje swoje dane.",
   "dluzej": "Baza danych przechowuje na przykład klientów, zamówienia i produkty. Program zapisuje je i odczytuje na żądanie, szybciej i pewniej niż plik w arkuszu. Dane przeżywają wyłączenie programu, dlatego ważne są kopie zapasowe.",
   "poCo": "Wiesz, że to tam leżą Twoje dane. Pytasz, gdzie jest baza, kto ma dostęp i czy jest kopia zapasowa.",
+  "przyAi": "Gdy AI zmienia bazę danych, błąd może zniszczyć prawdziwe dane. Przed taką operacją poproś o opis zmiany własnymi słowami, zrób kopię i najpierw przetestuj na próbnych danych, a nie na prawdziwych klientach.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

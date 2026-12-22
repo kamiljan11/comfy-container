@@ -6,6 +6,7 @@
   "krotko": "HTML opisuje, co jest na stronie. JavaScript sprawia, że strona reaguje na kliknięcia.",
   "dluzej": "HTML to szkielet strony: nagłówki, akapity, przyciski, obrazy. JavaScript dodaje zachowanie: rozwija menu, sprawdza formularz, pokazuje nowe dane bez przeładowania. Do tego dochodzi CSS, który odpowiada za wygląd.",
   "poCo": "Gdy AI pisze Ci stronę, zwykle dostajesz właśnie te trzy rodzaje plików. Wiedząc, który za co odpowiada, wiesz, co poprosić o zmianę i gdzie szukać błędu.",
+  "przyAi": "Prosząc AI o stronę, dostajesz pliki HTML, JavaScript i wygląd. Gdy wiesz, który za co odpowiada, precyzyjnie opisujesz poprawkę, na przykład „przycisk nie reaguje”, i wskazujesz właściwy plik.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

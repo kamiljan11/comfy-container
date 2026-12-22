@@ -6,6 +6,7 @@
   "krotko": "Dobieranie, co dokładnie model ma przed oczami, żeby odpowiedział dobrze.",
   "dluzej": "Zamiast tylko dopracowywać jedno polecenie, decydujesz, jakie dokumenty, instrukcje i historia trafiają do modelu. Zbyt mało to zgadywanie, zbyt dużo to chaos i koszt. Ta umiejętność jest coraz ważniejsza przy agentach, które pracują długo.",
   "poCo": "Gdy agent zaczyna się mylić, często nie pomaga lepsze polecenie, tylko uporządkowanie tego, co widzi: usunięcie starych wątków, dodanie właściwych źródeł.",
+  "przyAi": "Gdy agent się myli, sprawdź najpierw, co widzi: stare wątki mogą zaśmiecać kontekst, a brakujące pliki i ustalenia zostawiają luki. Uporządkowanie tego często daje więcej niż przeredagowanie polecenia.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

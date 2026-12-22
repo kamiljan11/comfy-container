@@ -6,6 +6,7 @@
   "krotko": "AI, która tworzy coś nowego: tekst, obraz, dźwięk albo kod.",
   "dluzej": "Starsze programy AI głównie rozpoznawały i sortowały, na przykład spam w poczcie. Generatywna AI wytwarza nowe treści na Twoje polecenie: pisze maila, rysuje obrazek, układa plan, pisze kod. Czaty, takie jak Claude czy ChatGPT, to właśnie generatywna AI.",
   "poCo": "Gdy ktoś mówi „generatywna AI”, wiesz, że chodzi o narzędzie, które coś dla Ciebie wytwarza, więc wynik trzeba sprawdzić, zanim go użyjesz.",
+  "przyAi": "Narzędzie wytwarza treść, która brzmi wiarygodnie, ale nikt jej nie sprawdził. Dlatego fakty, liczby i kod zawsze czytasz i weryfikujesz sam, zanim ich użyjesz.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

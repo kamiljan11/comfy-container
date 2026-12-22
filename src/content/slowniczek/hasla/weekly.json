@@ -7,6 +7,7 @@
   "krotko": "Krótkie spotkanie raz w tygodniu: co zrobione, co dalej, co blokuje.",
   "dluzej": "Zespół i klient spotykają się o stałej porze, zwykle na kilkanaście do kilkudziesięciu minut. Omawiają postęp, plan na kolejny tydzień i rzeczy, które stoją w miejscu. Dzięki temu nikt nie dowiaduje się o problemie po miesiącu.",
   "poCo": "Wiesz, czego oczekiwać od spotkań i co przygotować, żeby nie czekały na Ciebie ani decyzje, ani materiały.",
+  "przyAi": "Przy projektach z AI zmiany idą szybko, więc krótkie spotkanie raz w tygodniu pomaga zauważyć, że projekt zbacza z planu. Przynieś to, co AI zrobiło, i listę decyzji, na które czeka zespół.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

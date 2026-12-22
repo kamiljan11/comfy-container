@@ -7,6 +7,7 @@
   "krotko": "Najmniejsza wersja produktu, która już rozwiązuje jeden prawdziwy problem.",
   "dluzej": "Sklep bez programu lojalnościowego, ale taki, w którym da się zapłacić. Dajesz ją prawdziwym ludziom, żeby sprawdzić, czy w ogóle tego chcą. Reszta funkcji czeka, aż pierwsza wersja się sprawdzi.",
   "poCo": "AI zbuduje Ci trzy działające funkcje szybciej i porządniej niż sto naraz.",
+  "przyAi": "Poproś AI o zbudowanie najpierw jednej funkcji, która rozwiązuje prawdziwy problem. Trzy działające funkcje są łatwiejsze do sprawdzenia niż sto naraz, a poprawki są tańsze.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

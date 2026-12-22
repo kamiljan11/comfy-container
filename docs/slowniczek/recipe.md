@@ -20,9 +20,14 @@ Ruch: 1 (wejście karty po losowaniu, 0,28 s, wyłączone przy prefers-reduced-m
 - Lv1 text uses no unexplained technical word. Lv2 may use Lv1 words plus strona, program, baza danych, logowanie. Lv3 may use Lv1 and Lv2 words. A word with its own entry is linked automatically on the page.
 - Before publishing, a separate reviewer with fresh context checks every new or changed entry for technically false simplifications, unexplained jargon and invented facts, and logs each fix.
 
+## "Dlaczego to ważne przy pracy z AI" (`przyAi`, Kamil 2026-12-22)
+
+Every entry has it: 1-2 sentences on what the reader does, asks or checks differently with AI because they know the word. It adds the AI angle and does not repeat `poCo`. Where the link to AI is weak, say honestly how it shows up (AI uses the word in answers; you need it to describe the task); never invent a strong link.
+
 ## Prompts ("Słabo" / "Lepiej")
 
 "Lepiej" follows the three parts from the course, lesson 3, which is based on Anthropic's "Prompting best practices":
+
 1. who I am and my situation;
 2. the task and why I need it;
 3. what a good result looks like: for whom, how long, what tone and form.

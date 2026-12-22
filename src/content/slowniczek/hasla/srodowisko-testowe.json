@@ -2,10 +2,12 @@
   "slug": "srodowisko-testowe",
   "haslo": "środowisko testowe",
   "en": "staging environment",
+  "inaczej": ["staging", "środowisko stagingowe"],
   "czescMowy": "rzecz.",
   "krotko": "Kopia aplikacji do wypróbowania zmian, zanim zobaczą je prawdziwi użytkownicy.",
   "dluzej": "Wygląda i działa jak prawdziwa aplikacja, ale ma dane testowe, a błąd nikogo nie kosztuje. Tu klient i tester sprawdzają nową wersję. Dopiero gdy wszystko gra, wersja idzie na produkcję.",
   "poCo": "Prosisz software house o link do środowiska testowego i klikasz sam, zanim zgodzisz się na wdrożenie.",
+  "przyAi": "Zmiany zrobione z pomocą AI najpierw wrzuć na środowisko testowe i kliknij sam. Wygenerowany kod potrafi działać z pozoru dobrze, a psuć coś dopiero w użyciu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Jedno powtórzenie: robisz wersję, patrzysz, poprawiasz i robisz kolejną.",
   "dluzej": "W projektach to krótki etap pracy zakończony czymś, co można obejrzeć. W rozmowie z AI to kolejna wersja polecenia albo odpowiedzi, poprawiona po tym, co wyszło. Chodzi o to, że nie trzeba trafić za pierwszym razem.",
   "poCo": "Wiesz, że pierwsza odpowiedź AI to dopiero start, a poprawki to normalna część pracy. W projekcie wiesz, że po każdej iteracji możesz coś zmienić, zanim koszt urośnie.",
+  "przyAi": "Traktuj pierwszą odpowiedź AI jak szkic. Oceń go, powiedz, co zmienić, i poproś o następną wersję. Dzięki temu dostajesz to, czego naprawdę chciałeś, a nie pierwsze, co AI zgadło.",
   "kategoria": "projekt-i-zespol",
   "poziom": 1,
   "prompty": [

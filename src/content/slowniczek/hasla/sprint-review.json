@@ -6,6 +6,7 @@
   "krotko": "Spotkanie po sprincie, na którym zespół pokazuje klientowi, co zrobił.",
   "dluzej": "Pod koniec sprintu zespół demonstruje działające rzeczy, najlepiej na żywo. Klient ogląda, zadaje pytania i mówi, co zmienić. Na tej podstawie ustala się, co robić dalej.",
   "poCo": "To Twoja najlepsza okazja, żeby zobaczyć postęp i zareagować, zanim zespół pójdzie dalej w złą stronę. Wpisz je do kalendarza i przychodź.",
+  "przyAi": "Na takim pokazie obejrzyj działanie na własnych przykładach, bo kod wygenerowany przez AI potrafi dobrze działać tylko na danych pokazowych. Zapytaj, co sprawdzał człowiek, a co AI.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

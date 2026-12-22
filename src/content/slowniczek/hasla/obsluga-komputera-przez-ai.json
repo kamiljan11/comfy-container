@@ -1,0 +1,45 @@
+{
+  "slug": "obsluga-komputera-przez-ai",
+  "haslo": "obsługa komputera przez AI",
+  "en": "computer use",
+  "czescMowy": "rzecz.",
+  "krotko": "AI patrzy na zrzuty ekranu i samo klika, wpisuje tekst i przewija, jak człowiek przy komputerze.",
+  "dluzej": "Program robi zrzut ekranu i wysyła go modelowi. Model odpowiada, co zrobić: kliknąć w dane miejsce, wpisać tekst, nacisnąć klawisz. Ten sam program wykonuje ruch, robi nowy zrzut i pętla powtarza się, aż zadanie jest skończone. Model nie zagląda do wnętrza aplikacji, widzi tyle, co Ty na ekranie. Dlatego działa na programach bez żadnego połączenia dla AI, ale jest wolniejszy od bezpośrednich połączeń i potrafi się pomylić w klikaniu.",
+  "poCo": "Wiesz, że takie AI działa na ekranie jak pracownik, więc dajesz mu tylko to, co może zobaczyć i zmienić, i patrzysz mu na ręce.",
+  "przyAi": "Taki asystent klika i wpisuje na ekranie jak pracownik, więc może też coś usunąć lub wysłać. Daj mu dostęp tylko do tego, co potrzebne, i obserwuj go przy ważnych krokach.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wypełnij ten formularz.",
+      "lepiej": "Pracuję w biurze rachunkowym i co tydzień przepisuję dane z faktur w PDF do formularza w przeglądarce. Otwórz dwie przykładowe faktury z folderu Testowe i wypełnij formularz, ale go nie wysyłaj. Zatrzymaj się przed przyciskiem Zatwierdź i pokaż mi, co wpisałeś. Chcę sprawdzić, czy robisz to poprawnie, zanim oddam Ci resztę.",
+      "dlaczego": "Zatrzymanie przed wysłaniem sprawia, że pomyłka w klikaniu nic nie kosztuje."
+    },
+    {
+      "slabo": "Zrób zakupy.",
+      "lepiej": "Potrzebuję porównać ceny trzech modeli ekspresu do kawy w trzech sklepach internetowych. Otwórz strony tych sklepów, wpisz nazwy modeli w wyszukiwarkę każdego z nich i zapisz cenę oraz koszt dostawy w tabeli. Koszyk zostaw pusty i do moich kont się nie loguj. Jeśli strona poprosi o hasło albo płatność, przerwij i napisz mi o tym.",
+      "dlaczego": "Granice działań i warunek przerwania ograniczają skutki pomyłki."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Strona lub dokument na ekranie może zawierać ukryte polecenia dla modelu (prompt injection), więc taki agent powinien działać w odizolowanym środowisku, z minimalnymi uprawnieniami i prosić o potwierdzenie przed krokami nieodwracalnymi."
+    }
+  ],
+  "powiazane": [
+    "agent-ai",
+    "prompt-injection",
+    "tool-calling",
+    "multimodalnosc",
+    "czlowiek-w-petli"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Anthropic, Computer use tool (dokumentacja)",
+      "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/computer-use-tool"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

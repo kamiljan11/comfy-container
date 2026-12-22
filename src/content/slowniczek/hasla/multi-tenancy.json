@@ -6,6 +6,7 @@
   "krotko": "Jedna aplikacja obsługuje wielu klientów, a każdy widzi tylko swoje dane.",
   "dluzej": "Zamiast stawiać oddzielny system każdej firmie, obsługujesz je wszystkie jednym kodem. Dane wszystkich firm często leżą w jednej bazie z oznaczeniem, do kogo należą, a system przy każdym zapytaniu pilnuje, żeby firma A nie zobaczyła danych firmy B. Obniża to koszty, ale błąd w rozdzieleniu jest poważny.",
   "poCo": "Jeśli budujesz usługę abonamentową, pytasz, jak system pilnuje, żeby jeden klient nie zobaczył cudzych danych.",
+  "przyAi": "Przy usłudze dla wielu klientów AI łatwo napisze kod, w którym ktoś zobaczy cudze dane. Wprost poproś o izolację danych każdego klienta i zażądaj testu, który to potwierdza.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Strona, która dopasowuje układ do szerokości ekranu: telefonu, tabletu, komputera.",
   "dluzej": "Te same treści układają się inaczej na wąskim i szerokim ekranie. Robią to głównie reguły w CSS, na przykład media queries: jeśli ekran jest węższy niż tyle, ułóż jedną kolumnę. Telefon to często większość odwiedzin, więc sprawdzaj stronę najpierw na nim.",
   "poCo": "Wiesz, że „działa na komputerze” to za mało i że testujesz stronę także na telefonie.",
+  "przyAi": "AI często pokazuje stronę wyglądającą dobrze na komputerze, a na telefonie rozjeżdżoną. Poproś wprost o układ na wąski ekran i sprawdź wynik na prawdziwym telefonie lub w podglądzie mobilnym.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

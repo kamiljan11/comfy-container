@@ -6,6 +6,7 @@
   "krotko": "Wyszukiwanie po całej treści dokumentów, z rozumieniem odmian słów i ocenianiem trafności.",
   "dluzej": "Zwykłe wyszukiwanie w bazie szuka dokładnego fragmentu. Pełnotekstowe potrafi znaleźć „faktury”, gdy wpiszesz „faktura”, i posortować wyniki od najtrafniejszych. Przydaje się w sklepach, bazach wiedzy i panelach z dużą liczbą dokumentów.",
   "poCo": "Gdy użytkownicy narzekają, że „nic nie znajduje”, wiesz, że potrzebna jest lepsza wyszukiwarka, a nie więcej treści.",
+  "przyAi": "Gdy chcesz pytać AI o własne dokumenty, ich wyszukiwanie decyduje, jakie fragmenty model zobaczy. Słaba wyszukiwarka daje odpowiedzi oparte na przypadkowych fragmentach, więc sprawdź, co zostało znalezione.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

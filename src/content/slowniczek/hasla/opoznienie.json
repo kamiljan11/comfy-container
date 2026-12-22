@@ -2,10 +2,12 @@
   "slug": "opoznienie",
   "haslo": "opóźnienie",
   "en": "latency",
+  "inaczej": ["lag"],
   "czescMowy": "rzecz.",
   "krotko": "Czas od wysłania polecenia do chwili, gdy dostajesz odpowiedź.",
   "dluzej": "Przy AI mierzy się często dwa czasy: kiedy pojawi się pierwsze słowo i kiedy cała odpowiedź będzie gotowa. Opóźnienie zależy od rozmiaru modelu, długości pytania i odpowiedzi, obciążenia serwera i łącza. Szybszy model bywa gorszy w trudnych zadaniach, więc wybór to zawsze kompromis.",
   "poCo": "Gdy użytkownicy narzekają, że „to wolno działa”, wiesz, co mierzyć, i potrafisz ustalić z dostawcą cel, na przykład czas odpowiedzi.",
+  "przyAi": "Odpowiedź AI nie pojawia się od razu, a dłuższe pytanie i dłuższa odpowiedź zwykle trwają dłużej. Zamawiając program z AI, ustal, jak długo użytkownik może czekać, i zmierz to na realnych pytaniach.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

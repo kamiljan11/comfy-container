@@ -6,6 +6,7 @@
   "krotko": "Strona jest składana na serwerze i do przeglądarki trafia już gotowa.",
   "dluzej": "SSR to server-side rendering. Zamiast wysyłać pustą stronę, którą przeglądarka dopiero uzupełnia, serwer przygotowuje pełną treść. Strona szybciej się pokazuje i łatwiej ją czyta Google. Kosztem jest większe obciążenie serwera.",
   "poCo": "Przy stronach, które mają się wyświetlać w Google i szybko ładować, pytasz, czy wykonawca użył SSR.",
+  "przyAi": "AI buduje strony różnymi sposobami i często nie mówi, którym. Jeśli strona ma być widoczna w Google, zapytaj, czy treść składa się na serwerze, i poproś o to wprost.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -1,0 +1,43 @@
+{
+  "slug": "wykrywacz-tresci-ai",
+  "haslo": "wykrywacz treści AI",
+  "en": "AI content detector",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który ocenia, czy tekst przypomina pisany przez AI, i podaje wynik w procentach. Często się myli.",
+  "dluzej": "Detektor szuka cech tekstu typowych dla modeli, na przykład bardzo przewidywalnych sformułowań. Takie cechy ma też tekst napisany przez człowieka, zwłaszcza prosty lub w języku obcym. Badania wykazały, że detektory częściej uznają za AI teksty osób piszących po angielsku jako drugim językiem. Wynik to więc poszlaka, a nie dowód, i nie powinien służyć do oskarżania.",
+  "poCo": "Nie uwierzysz ślepo wynikowi „92 procent AI”, ani u siebie, ani u ucznia, pracownika czy autora.",
+  "przyAi": "Takie programy podają prawdopodobieństwo, nie dowód, i mylą się w obie strony, także przy tekstach ludzi. Wynik traktuj jako wskazówkę do rozmowy, a nie podstawę zarzutu.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to napisało AI?",
+      "lepiej": "Jestem nauczycielką i uczeń oddał wypracowanie, które według detektora jest w 80 procentach z AI. Wyjaśnij, jak działają takie detektory i jak często się mylą, a potem podaj pięć pytań, które mogę zadać uczniowi w rozmowie, żeby sprawdzić, czy rozumie własny tekst. Chcę być sprawiedliwa wobec niego.",
+      "dlaczego": "Prosisz o rzetelne wyjaśnienie i sposób sprawdzenia przez rozmowę, więc nie opierasz decyzji na jednej liczbie."
+    },
+    {
+      "slabo": "Sprawdź czy to AI.",
+      "lepiej": "Napisałem artykuł sam, a program do wykrywania AI oznaczył go jako wygenerowany. Piszę dla redakcji, która ceni autentyczność. Wyjaśnij, czemu detektor mógł się pomylić, i podaj trzy sposoby, jak mogę udowodnić autorstwo, na przykład historia wersji dokumentu i notatki.",
+      "dlaczego": "Pytasz o przyczyny pomyłki i dowody autorstwa, więc masz argumenty zamiast samych tłumaczeń."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Producenci podają wynik jako procent, ale to ocena ich własnego algorytmu, zwykle bez opublikowanej trafności na tekstach takich jak Twój. Na pojedynczym tekście nie da się sprawdzić, czy jest trafna."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Obiecującym kierunkiem są znaki wodne zaszyte w tekście lub plikach przez dostawcę modelu. Działają tylko dla treści z modeli, które je stosują, i można je zatrzeć parafrazą."
+    }
+  ],
+  "powiazane": ["ai-slop", "oznaczenie-tresci-ai", "uprzedzenia-ai", "sprawdzanie-odpowiedzi"],
+  "zrodla": [
+    {
+      "nazwa": "GPT detectors are biased against non-native English writers (Liang i in., 2023)",
+      "url": "https://arxiv.org/abs/2304.02819"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

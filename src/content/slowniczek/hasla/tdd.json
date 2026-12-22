@@ -6,6 +6,7 @@
   "krotko": "Najpierw piszesz test, który ma się nie udać, a dopiero potem kod, który go spełni.",
   "dluzej": "Zamiast pisać kod i potem sprawdzać, zaczynasz od testu opisującego, co ma działać. Dopiero potem piszesz tyle kodu, żeby test przeszedł, a na końcu porządkujesz kod przy zielonych testach. Efekt: każda funkcja ma test, a program łatwiej zmieniać bez obawy o zepsucie.",
   "poCo": "Gdy AI pisze kod, TDD to dobry sposób na kontrolę: dajesz najpierw testy, a AI musi je spełnić. Wtedy „działa” znaczy coś konkretnego.",
+  "przyAi": "Przy kodzie od AI zacznij od testów opisujących oczekiwane zachowanie i każ je spełnić. Dopiero wtedy „działa” znaczy coś konkretnego, bo AI chętnie pisze kod, który tylko wygląda poprawnie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

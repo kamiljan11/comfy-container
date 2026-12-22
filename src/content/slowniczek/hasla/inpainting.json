@@ -1,0 +1,40 @@
+{
+  "slug": "inpainting",
+  "haslo": "inpainting",
+  "en": "inpainting",
+  "wymowa": "inpejnting",
+  "czescMowy": "rzecz.",
+  "krotko": "Zaznaczasz fragment obrazu, a AI generuje go na nowo, zostawiając resztę.",
+  "dluzej": "Do obrazu dodaje się maskę, czyli zaznaczony obszar. Model tworzy nową zawartość tylko tam, według opisu, i dopasowuje ją do otoczenia: światła, kolorów, perspektywy. Reszta obrazu zostaje taka sama albo zmienia się tylko lekko, zależnie od narzędzia. Tak usuwa się niechciany przedmiot, zmienia ubranie albo poprawia dłoń. Brzeg poprawki bywa widoczny, więc czasem trzeba zaznaczyć nieco większy obszar. Domalowanie obrazu poza jego brzegami to outpainting.",
+  "poCo": "Poprawiasz jeden element zamiast generować cały obraz od nowa i tracić to, co się udało.",
+  "przyAi": "Gdy w obrazie z AI podoba Ci się całość poza jednym elementem, zaznacz go i każ wygenerować tylko to miejsce. Reszta zostaje, a Ty nie zaczynasz od zera.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zmień koszulę.",
+      "lepiej": "Mam zdjęcie produktowe, na którym modelka ma niebieską koszulę, a klient chce zieloną. Zaznaczyłem maską tylko koszulę. Napisz opis do inpaintingu: zielona lniana koszula z tym samym kołnierzem, światło takie jak na reszcie zdjęcia. Dodaj, jak ustawić siłę zmiany (denoising strength), żeby fałdy materiału zostały podobne.",
+      "dlaczego": "Opisujesz tylko zaznaczony fragment i światło, więc nowy element pasuje do reszty."
+    },
+    {
+      "slabo": "Usuń to z tła.",
+      "lepiej": "Mam zdjęcie rodzinne z wakacji, na którym w tle stoi nieznajomy z czerwonym plecakiem. Wyjaśnij krok po kroku, jak go usunąć inpaintingiem w typowym edytorze zdjęć z AI: jak zaznaczyć maskę, co wpisać w opis tła (pusta kamienna ściana) i co zrobić, gdy brzeg poprawki będzie widoczny. Piszę jako zwykły użytkownik, bez wiedzy o grafice.",
+      "dlaczego": "Podajesz poziom wiedzy i sytuację, więc instrukcja jest prosta i dopasowana."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Część narzędzi używa modelu dotrenowanego do inpaintingu, który dostaje obraz, maskę i opis. Inne biorą zwykły model i w zamaskowanym obszarze mieszają jego wynik z oryginałem."
+    }
+  ],
+  "powiazane": ["model-dyfuzyjny", "generowanie-obrazu", "negative-prompt", "upscaling", "seed"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło Inpainting",
+      "url": "https://en.wikipedia.org/wiki/Inpainting"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -6,6 +6,7 @@
   "krotko": "Pomyłka o jedną sztukę, na przykład gdy pętla robi o jeden krok za dużo albo za mało.",
   "dluzej": "Klasyk: liczysz od zera albo od jedynki. Płot o dziesięciu przęsłach potrzebuje jedenastu słupków. W programie przez to ostatni element listy pomija się albo program sięga po coś, czego nie ma.",
   "poCo": "Gdy lista, strona czy zakres dat ma o jeden element za mało albo za dużo, wiesz, gdzie szukać.",
+  "przyAi": "AI często pisze pętle i zakresy, a pomyłka o jeden element to jeden z jego typowych błędów. Gdy w wyniku brakuje ostatniego wiersza albo jest o jeden za dużo, podaj to wprost i poproś o sprawdzenie granic.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

@@ -5,6 +5,7 @@
   "krotko": "Spokojny opis awarii po fakcie: co się stało, dlaczego i co zmieniamy, żeby się nie powtórzyła.",
   "dluzej": "Po incydencie zespół spisuje oś czasu i przyczynę, nie szukając winnego. Najważniejsze są konkretne zmiany w procesie albo testach, która pilnuje, żeby ten sam błąd nie wrócił. Sam opis bez zmiany nic nie daje.",
   "poCo": "Po awarii pytasz nie tylko „kto zawinił”, ale „co teraz sprawdza się automatycznie”. Wiesz, czego żądać od dostawcy po poważnym incydencie.",
+  "przyAi": "Gdy AI popsuje coś w projekcie, samo naprawienie błędu nie wystarczy. Po awarii zapisz, co się stało, i dodaj test lub regułę w instrukcji dla agenta, żeby ten sam błąd nie wrócił.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 3,
   "prompty": [

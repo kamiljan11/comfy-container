@@ -6,6 +6,7 @@
   "krotko": "Dwie miary porządku w kodzie: co trzyma się razem i jak mocno części od siebie zależą.",
   "dluzej": "Wysoka spójność znaczy, że jedna część robi jedną rzecz. Niskie sprzężenie znaczy, że zmiana w jednym miejscu nie wymusza zmian w pięciu innych. Dobry system ma jedno i drugie, bo wtedy da się go zmieniać po kawałku.",
   "poCo": "Rozumiesz, dlaczego jedna drobna prośba bywa droga, gdy części systemu są mocno splątane.",
+  "przyAi": "Kod od AI bywa splątany: jedna drobna zmiana rusza wiele miejsc. Poproś, by części były oddzielone i każda robiła jedną rzecz, bo wtedy kolejne prośby do AI mniej psują i mniej kosztują.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

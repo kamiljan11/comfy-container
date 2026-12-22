@@ -6,6 +6,7 @@
   "krotko": "Cofnięcie zmiany i powrót do poprzedniej, działającej wersji.",
   "dluzej": "Po wdrożeniu nowej wersji okazuje się, że coś nie działa. Rollback to szybki powrót do wersji sprzed zmiany, zanim ktoś znajdzie i naprawi błąd. Da się to zrobić tylko wtedy, gdy poprzednia wersja jest zachowana, a zmiany w bazie danych nie zniszczyły starych danych.",
   "poCo": "Przed ważnym wdrożeniem pytasz, jak wygląda plan cofnięcia i ile to trwa, a nie tylko, czy wdrożenie się uda.",
+  "przyAi": "Agent AI potrafi wprowadzić zmianę, która psuje działający system. Zanim pozwolisz mu coś wdrożyć, sprawdź, czy da się szybko wrócić do poprzedniej wersji, i ustal, jak to zrobić.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

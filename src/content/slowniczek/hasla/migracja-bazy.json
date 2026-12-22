@@ -6,6 +6,7 @@
   "krotko": "Zmiana układu danych w bazie, zapisana jako skrypt, który da się powtórzyć.",
   "dluzej": "Gdy do aplikacji dochodzi nowa funkcja, baza często potrzebuje nowej tabeli albo kolumny. Migracja to plik z opisem takiej zmiany, uruchamiany po kolei na każdym środowisku. Dzięki temu test i produkcja mają ten sam układ tabel (dane są różne), a zmianę widać w historii.",
   "poCo": "Wiesz, że zmiany w bazie powinny być w plikach w repozytorium, a nie klikane ręcznie, i że przed nimi robi się kopię.",
+  "przyAi": "Prosząc AI o zmianę struktury bazy, poproś o zapis jako plik migracji w repozytorium, a nie o ręczne klikanie. Przed uruchomieniem zrób kopię, bo błędna zmiana może usunąć dane.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

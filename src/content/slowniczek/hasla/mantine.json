@@ -5,6 +5,7 @@
   "krotko": "Gotowa biblioteka elementów interfejsu, takich jak przyciski, formularze i tabele.",
   "dluzej": "Mantine to zestaw gotowych komponentów dla aplikacji napisanych w Reakcie (popularnej bibliotece JavaScript do budowy interfejsów). Programista nie rysuje każdego przycisku od zera, tylko bierze gotowy, spójny wygląd i go dostosowuje. Przyspiesza to budowę paneli i formularzy.",
   "poCo": "Gdy wykonawca wymienia Mantine, wiesz, że panel opiera się na gotowych elementach, więc wygląd łatwo ujednolicić, a prace idą szybciej.",
+  "przyAi": "Gdy prosisz AI o panel z formularzami i tabelami, możesz wskazać gotową bibliotekę elementów, na przykład tę. Wygląd jest wtedy spójny, a AI nie wymyśla każdego przycisku od zera.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

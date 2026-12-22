@@ -6,6 +6,7 @@
   "krotko": "Komputery należące do innej firmy, z których korzystasz przez internet zamiast kupować własne.",
   "dluzej": "Zdjęcia w Google Photos czy iCloud i dokumenty na dysku w sieci to chmura. Firmy wynajmują w niej też całe komputery do swoich programów: IaaS to wynajęte maszyny, PaaS to gotowe miejsce na aplikację, SaaS to gotowa aplikacja. Gdy piszesz z czatem AI, Twój tekst trafia na komputery dostawcy, więc liczy się, co tam wklejasz.",
   "poCo": "Odpowiedź na „czy to jest w chmurze” mówi Ci, gdzie leżą Twoje dane i kto ma do nich dostęp.",
+  "przyAi": "Rozmowy z czatem AI zwykle przechodzą przez serwery dostawcy. Zanim wkleisz dane klientów, umowy albo hasła, sprawdź, gdzie trafiają, kto ma do nich dostęp i czy dostawca używa ich do dalszego uczenia modelu.",
   "kategoria": "architektura",
   "poziom": 1,
   "prompty": [

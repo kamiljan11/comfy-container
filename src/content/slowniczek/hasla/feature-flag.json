@@ -6,6 +6,7 @@
   "krotko": "Przełącznik, który włącza lub wyłącza funkcję w działającym programie bez nowego wdrożenia.",
   "dluzej": "Nową funkcję można wdrożyć wyłączoną, a włączyć później, dla wybranych osób albo dla wszystkich. Gdy coś pójdzie źle, wyłączasz ją jednym kliknięciem. Oddziela wdrożenie kodu od decyzji, kiedy użytkownicy to zobaczą.",
   "poCo": "Wiesz, że ryzykowną zmianę da się wprowadzać stopniowo i szybko cofnąć.",
+  "przyAi": "Przy funkcjach z AI przełącznik pozwala włączyć je najpierw dla kilku osób i szybko wyłączyć, gdy odpowiedzi zawodzą. Zapytaj wykonawcę, czy da się wyłączyć AI w programie bez nowego wdrożenia.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

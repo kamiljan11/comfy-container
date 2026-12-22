@@ -7,6 +7,7 @@
   "krotko": "Kilka przykładów w poleceniu zamiast długiego opisu.",
   "dluzej": "Pokazujesz AI dwa albo trzy gotowe przykłady, a ono robi następny w tym samym stylu. Z przykładów łapie długość, ton i żart lepiej niż z samego opisu.",
   "poCo": "Dostajesz teksty w swoim stylu bez tłumaczenia, czym jest Twój styl.",
+  "przyAi": "Gdy AI nie trafia w Twój styl, wklej dwa lub trzy własne przykłady i napisz, że kolejny ma być podobny. Często to skuteczniejsze niż długi opis: z przykładów widać długość, ton i formę.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

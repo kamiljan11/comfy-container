@@ -7,6 +7,7 @@
   "krotko": "Program, za który płacisz abonament i używasz go przez internet, zwykle w przeglądarce, bez instalowania.",
   "dluzej": "Nie kupujesz programu raz na zawsze, tylko wynajmujesz dostęp co miesiąc lub rok. Dostawca utrzymuje serwery i aktualizacje. Przykład: system do fakturowania dostępny po zalogowaniu.",
   "poCo": "Liczysz koszt w skali lat, nie jednej faktury. Pytasz też, co z Twoimi danymi, gdy przestaniesz płacić.",
+  "przyAi": "Wiele narzędzi AI to SaaS, więc to, co do nich wpiszesz, trafia na serwery dostawcy. Przed wyborem sprawdź, co dzieje się z Twoimi danymi, ile kosztuje użycie w skali lat i jak je wyeksportujesz.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [
