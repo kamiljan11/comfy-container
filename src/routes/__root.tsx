@@ -7,6 +7,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
+import { ASSET_RELOAD_SCRIPT } from "../lib/assetReload";
 import { Cursor } from "../components/Cursor";
 import { useLang, ssrLangFor } from "../hooks/useLang";
 import { SiteHeader } from "../components/SiteHeader";
@@ -171,6 +172,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang={lang}>
       <head>
+        {/* reloads the page when its own CSS or JS did not load (lib/assetReload.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: ASSET_RELOAD_SCRIPT }} />
         <HeadContent />
         <script
           type="application/ld+json"

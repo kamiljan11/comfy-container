@@ -163,6 +163,9 @@ test("when the JavaScript never runs, the intro gives way to the page by itself"
   page,
 }) => {
   await page.route(/\.(js|mjs)(\?|$)/, (route) => route.abort());
+  // A page whose scripts failed reloads itself a few times first (lib/assetReload.ts), and each
+  // reload restarts the intro. This test is about the state after that: attempts used up.
+  await page.addInitScript(() => sessionStorage.setItem("asset-reload", `4:${Date.now()}`));
   await page.goto("/kurs?lang=pl");
   await expect(page.locator(".kurs-intro")).toBeVisible();
   await expect(page.locator("h1.kurs-h1")).toHaveCSS("opacity", "1", { timeout: 10_000 });
