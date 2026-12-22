@@ -1,75 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  ASSET_RELOAD_SCRIPT,
-  decideReload,
-  failedAssetUrl,
-  RELOAD_DELAYS_MS,
-  RELOAD_WINDOW_MS,
-} from "./assetReload";
-
-const decide = (stored: string | null, now: number) =>
-  decideReload(stored, now, RELOAD_DELAYS_MS, RELOAD_WINDOW_MS);
-
-describe("decideReload", () => {
-  it("reloads after the first failure, with the shortest delay", () => {
-    expect(decide(null, 1000)).toEqual({ reload: true, delayMs: 2000, store: "1:1000" });
-  });
-
-  it("waits longer on each further failure and keeps the time of the first one", () => {
-    const second = decide("1:1000", 4000);
-    expect(second).toEqual({ reload: true, delayMs: 6000, store: "2:1000" });
-    expect(decide(second.store, 11000)).toEqual({ reload: true, delayMs: 15000, store: "3:1000" });
-    expect(decide("3:1000", 27000)).toEqual({ reload: true, delayMs: 30000, store: "4:1000" });
-  });
-
-  it("gives up after the last delay, so a file that is really gone cannot loop the page", () => {
-    expect(decide("4:1000", 60000)).toEqual({ reload: false, delayMs: 0, store: "4:1000" });
-  });
-
-  it("starts a new count once the window has passed", () => {
-    const now = 1000 + RELOAD_WINDOW_MS + 1;
-    expect(decide("4:1000", now)).toEqual({ reload: true, delayMs: 2000, store: `1:${now}` });
-    expect(decide("4:1000", 1000 + RELOAD_WINDOW_MS).reload).toBe(false);
-  });
-
-  it("treats a damaged stored value as no value", () => {
-    for (const bad of ["", "x", "2", "-1:5", "2:0", "a:b"])
-      expect(decide(bad, 500), bad).toEqual({ reload: true, delayMs: 2000, store: "1:500" });
-  });
-});
-
-describe("failedAssetUrl", () => {
-  const origin = "https://example.test";
-  const asset = `${origin}/assets/site-abc.css`;
-
-  it("names the site's own stylesheet, module preload or script", () => {
-    expect(failedAssetUrl({ tagName: "LINK", rel: "stylesheet", href: asset }, origin)).toBe(asset);
-    expect(failedAssetUrl({ tagName: "link", rel: "modulepreload", href: asset }, origin)).toBe(
-      asset,
-    );
-    expect(failedAssetUrl({ tagName: "SCRIPT", src: asset }, origin)).toBe(asset);
-  });
-
-  it("ignores images, other link kinds, other hosts and other folders", () => {
-    expect(failedAssetUrl({ tagName: "IMG", src: asset }, origin)).toBe("");
-    expect(failedAssetUrl({ tagName: "LINK", rel: "icon", href: asset }, origin)).toBe("");
-    expect(
-      failedAssetUrl(
-        { tagName: "LINK", rel: "stylesheet", href: "https://fonts.googleapis.com/css2" },
-        origin,
-      ),
-    ).toBe("");
-    expect(failedAssetUrl({ tagName: "SCRIPT", src: `${origin}/other/x.js` }, origin)).toBe("");
-    expect(failedAssetUrl({ tagName: "SCRIPT" }, origin)).toBe("");
-    expect(failedAssetUrl({ tagName: "LINK", rel: "stylesheet" }, origin)).toBe("");
-    expect(failedAssetUrl(null, origin)).toBe("");
-    expect(failedAssetUrl({}, origin)).toBe("");
-  });
-});
+import { ASSET_RELOAD_SCRIPT, RELOAD_DELAYS_MS, RELOAD_WINDOW_MS } from "./assetReload";
 
 describe("ASSET_RELOAD_SCRIPT", () => {
   /** Runs the inline script against a fake page and returns what it did. */
-  function run(stored: string | null, storageBroken = false, links: unknown[] = []) {
+  function run(stored: string | null, storageBroken = false, links: unknown[] = [], now = 1000) {
     const listeners = new Map<string, (e: unknown) => void>();
     const timers: Array<{ fn: () => void; ms: number }> = [];
     const warnings: string[] = [];
@@ -87,7 +21,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       location: { origin: "https://example.test", reload: () => void reloads++ },
       console: { warn: (m: string) => void warnings.push(m) },
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
-      Date: { now: () => 1000 },
+      Date: { now: () => now },
       document: {
         querySelectorAll: () => links,
         // every fake link stands before the script unless it says `after: true`
@@ -169,6 +103,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     page.fail(css);
     expect(page.timers).toHaveLength(0);
     expect(page.warnings[0]).toContain("giving up after 4 reloads");
+    expect(page.store.get("asset-reload")).toBe("4:900");
   });
 
   it("does not reload when storage is unavailable, because it could not count the attempts", () => {
@@ -183,5 +118,64 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     page.listeners.get("vite:preloadError")!({ payload: { message: "chunk x" } });
     expect(page.timers.map((t) => t.ms)).toEqual([2000]);
     expect(page.warnings[0]).toContain("chunk x");
+  });
+
+  describe("counting the attempts", () => {
+    const after = (stored: string | null, now = 1000) => {
+      const page = run(stored, false, [], now);
+      page.fail(css);
+      return { delays: page.timers.map((t) => t.ms), stored: page.store.get("asset-reload") };
+    };
+
+    it("waits longer on each further failure and keeps the time of the first one", () => {
+      expect(RELOAD_DELAYS_MS).toEqual([2000, 6000, 15000, 30000]);
+      expect(after(null)).toEqual({ delays: [2000], stored: "1:1000" });
+      expect(after("1:1000", 4000)).toEqual({ delays: [6000], stored: "2:1000" });
+      expect(after("2:1000", 11000)).toEqual({ delays: [15000], stored: "3:1000" });
+      expect(after("3:1000", 27000)).toEqual({ delays: [30000], stored: "4:1000" });
+    });
+
+    it("gives up after the last delay, so a file that is really gone cannot loop the page", () => {
+      expect(after("4:1000", 60000)).toEqual({ delays: [], stored: "4:1000" });
+    });
+
+    it("starts a new count once the window has passed, not a moment earlier", () => {
+      const later = 1000 + RELOAD_WINDOW_MS + 1;
+      expect(after("4:1000", later)).toEqual({ delays: [2000], stored: `1:${later}` });
+      expect(after("4:1000", 1000 + RELOAD_WINDOW_MS).delays).toEqual([]);
+    });
+
+    it("treats a damaged stored value as no value", () => {
+      for (const bad of ["", "x", "2", "-1:5", "2:0", "a:b"])
+        expect(after(bad, 500), bad).toEqual({ delays: [2000], stored: "1:500" });
+    });
+  });
+
+  describe("which failures count", () => {
+    const asset = "https://example.test/assets/site-abc.css";
+    const healed = (target: unknown) => {
+      const page = run(null);
+      page.fail(target);
+      return page.timers.length === 1;
+    };
+
+    it("the site's own stylesheet, module preload or script", () => {
+      expect(healed({ tagName: "LINK", rel: "stylesheet", href: asset })).toBe(true);
+      expect(healed({ tagName: "link", rel: "modulepreload", href: asset })).toBe(true);
+      expect(healed({ tagName: "SCRIPT", src: asset })).toBe(true);
+    });
+
+    it("not images, other link kinds, other hosts, other folders or the window itself", () => {
+      expect(healed({ tagName: "IMG", src: asset })).toBe(false);
+      expect(healed({ tagName: "LINK", rel: "icon", href: asset })).toBe(false);
+      expect(healed({ tagName: "LINK", rel: "stylesheet", href: "https://fonts.test/x.css" })).toBe(
+        false,
+      );
+      expect(healed({ tagName: "SCRIPT", src: "https://example.test/other/x.js" })).toBe(false);
+      expect(healed({ tagName: "SCRIPT" })).toBe(false);
+      expect(healed({ tagName: "LINK", rel: "stylesheet" })).toBe(false);
+      expect(healed(null)).toBe(false);
+      expect(healed({})).toBe(false);
+    });
   });
 });

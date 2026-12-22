@@ -28,7 +28,9 @@
   15 s i 30 s, najwyzej 4 razy na 2 minuty (licznik w `sessionStorage["asset-reload"]`). W konsoli: `[asset-reload] ...`.
 - Czego to NIE usuwa: samego okna. Gosc widzi zla strone przez pierwsze 2 s; po 4 nieudanych probach zostaje
   ze strona bez stylow, bez komunikatu (tylko wpis w konsoli). Tekst wpisany w formularz przepada przy przeladowaniu.
-  Brak metryki: przeladowan nie zliczamy (tylko konsola goscia). Usuniecie okna = Skew Protection
+  Brak metryki: przeladowan nie zliczamy (tylko konsola goscia).
+  Gdy skrypty strony sa trwale zablokowane u goscia, strona przeladuje sie 4 razy w ok. minute i dopiero potem
+  zostaje w wersji bez JS (na /kurs kazde przeladowanie zaczyna intro od nowa). Usuniecie okna = Skew Protection
   w ustawieniach projektu Vercel (zalezy od planu konta) + identyfikator deployu przy plikach; decyzja Kamila.
 - Pomiar przy kolejnym deployu: petla `curl` na `/slowniczek`, wyciagnij `/assets/index-*.js` z HTML i sprawdz jego kod HTTP.
 
