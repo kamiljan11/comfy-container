@@ -2,7 +2,7 @@ import { type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
-import { ABOUT_ITEMS } from "../data/siteMap";
+import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { normalizeText } from "./text";
 
 /**
@@ -140,6 +140,7 @@ export function paletteItems(lang: Lang): PaletteItem[] {
       hint: a.hint,
       href: a.hash ? `${a.to}#${a.hash}` : a.to,
     })),
+    ...KNOWLEDGE_ITEMS[lang].map((k) => ({ label: k.label, hint: k.hint, href: k.to })),
   ].map((p) => ({ id: `page:${p.href}`, group: "pages" as const, ...p }));
 
   const services = SERVICES[lang].map((s) => ({

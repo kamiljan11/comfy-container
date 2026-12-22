@@ -1,11 +1,12 @@
 import { type Lang } from "../i18n";
 
 /**
- * The "About" group of the site map — one list shared by the header menu and
- * the command palette, so both always offer the same pages in the same words.
+ * The "About" and "Knowledge" groups of the site map — lists shared by the header
+ * menu, the footer and the command palette, so all three offer the same pages in
+ * the same words.
  */
 export type AboutItem = {
-  to: "/o-mnie" | "/cv" | "/claude" | "/ksiazki" | "/kurs" | "/slowniczek";
+  to: "/o-mnie" | "/cv" | "/claude";
   hash?: string;
   label: string;
   hint: string;
@@ -23,9 +24,6 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Roles, companies, experience" },
     { to: "/claude", label: "AI system", hint: "How I build with AI agents" },
-    { to: "/ksiazki", label: "Books", hint: "Practical spirituality" },
-    { to: "/kurs", label: "Claude course", hint: "Waitlist, course in Polish" },
-    { to: "/slowniczek", label: "AI dictionary", hint: "Hard AI words explained, in Polish" },
   ],
   pl: [
     { to: "/o-mnie", label: "O mnie", hint: "Kim jestem i jak pracuję" },
@@ -38,8 +36,33 @@ export const ABOUT_ITEMS: Record<Lang, AboutItem[]> = {
     },
     { to: "/cv", label: "CV", hint: "Role, firmy, doświadczenie" },
     { to: "/claude", label: "System AI", hint: "Jak buduję z agentami AI" },
-    { to: "/ksiazki", label: "Książki", hint: "Praktyczna duchowość" },
+  ],
+};
+
+export type KnowledgeItem = {
+  to: "/kurs" | "/slowniczek" | "/ksiazki";
+  label: string;
+  hint: string;
+};
+
+/** "Wiedza" (Kamil 21.12): what anyone can learn from, apart from who Kamil is. */
+export const KNOWLEDGE_ITEMS: Record<Lang, KnowledgeItem[]> = {
+  en: [
+    { to: "/kurs", label: "Claude course", hint: "Waitlist, course in Polish" },
+    { to: "/slowniczek", label: "AI dictionary", hint: "Hard AI words explained, in Polish" },
+    {
+      to: "/ksiazki",
+      label: "Practical spirituality book",
+      hint: "Read on the page or download the PDF",
+    },
+  ],
+  pl: [
     { to: "/kurs", label: "Kurs Claude", hint: "Zapisy na listę oczekujących" },
     { to: "/slowniczek", label: "Słowniczek AI", hint: "Trudne słowa o AI po ludzku" },
+    {
+      to: "/ksiazki",
+      label: "Książka o praktycznej duchowości",
+      hint: "Czytaj na stronie albo pobierz PDF",
+    },
   ],
 };
