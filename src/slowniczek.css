@@ -873,6 +873,9 @@ abbr[title] {
   background: var(--s-panel);
   border: 1px solid var(--s-rule);
 }
+.slw-map-card .slw-head:focus {
+  outline: none; /* focus is moved here by the script after a pick, not by the Tab key */
+}
 .slw-map-meta {
   margin: 0.2rem 0 0.6rem;
   font: 15px var(--font-body);

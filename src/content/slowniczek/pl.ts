@@ -184,7 +184,9 @@ export const mapa = {
   linkFromIndex: "Zobacz mapę słów",
   find: "Znajdź hasło na mapie",
   findHint: "Wpisz początek słowa i wybierz z listy.",
-  pick: "Kliknij punkt na mapie albo znajdź hasło powyżej.",
+  noSuchWord: "Nie ma takiego hasła na mapie. Sprawdź pisownię albo wybierz z listy.",
+  noCategories: "Wszystkie działy są ukryte. Zaznacz choć jeden, żeby zobaczyć punkty.",
+  pick: "Kliknij punkt na mapie albo znajdź hasło powyżej. Klawisz Esc odznacza hasło.",
   open: "Otwórz hasło",
   clear: "Odznacz",
   linkedWith: "Powiązane hasła",
@@ -197,12 +199,16 @@ export const mapa = {
         : n < 5
           ? `${n} kroki`
           : `${n} kroków`,
-  stepsOf: (n: number) =>
-    n === 0
-      ? "W środku mapy: pada w każdej rozmowie z AI."
-      : n === 1
-        ? "1 krok od środka mapy."
-        : `${n} kroki od środka mapy.`,
+  stepsOf: (n: number | undefined) =>
+    n === undefined
+      ? "Nie łączy się ze środkiem mapy."
+      : n === 0
+        ? "W środku mapy: pada w każdej rozmowie z AI."
+        : n === 1
+          ? "1 krok od środka mapy."
+          : n < 5
+            ? `${n} kroki od środka mapy.`
+            : `${n} kroków od środka mapy.`,
   links: (n: number) => (n === 1 ? "1 powiązanie" : n < 5 ? `${n} powiązania` : `${n} powiązań`),
   categories: "Pokaż działy:",
   zoom: "Powiększenie mapy",
@@ -210,8 +216,12 @@ export const mapa = {
   zoomOut: "Pomniejsz",
   svgLabel: "Mapa powiązań między hasłami słowniczka",
   reachTitle: "Jak daleko sięga słowniczek",
-  reach: (total: number, links: number) =>
-    `Na mapie jest ${total} haseł i ${links} powiązań. Wszystkie łączą się w jedną sieć: od każdego hasła da się dojść do każdego innego.`,
-  reachRule:
-    "Po tym poznaję, kiedy przestać dopisywać: słowo, które wypadłoby dalej niż cztery kroki od środka, nie należy już do słowniczka o AI. Nowe hasła dopisuję tam, gdzie sieć ma dziury, czyli gdy w wielu hasłach pada słowo, które samo nie ma jeszcze wyjaśnienia.",
+  reach: (total: number, links: number, unreached: number, beyond: number) =>
+    `Na mapie jest ${total} haseł i ${links} powiązań. ` +
+    (unreached === 0
+      ? "Wszystkie łączą się w jedną sieć: od każdego hasła da się dojść do środka."
+      : `Haseł, które nie łączą się jeszcze ze środkiem: ${unreached}. Stoją na ostatnim pierścieniu.`) +
+    (beyond === 0 ? "" : ` Haseł dalszych niż ostatni pierścień: ${beyond}.`),
+  reachRule: (last: number) =>
+    `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} kroki od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
 };

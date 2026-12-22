@@ -1,15 +1,25 @@
 import { Link } from "@tanstack/react-router";
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
 import { ENTRIES, getEntry } from "../../content/slowniczek";
 import { mapa, ui } from "../../content/slowniczek/pl";
 import { CATEGORIES, CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
-import { buildGraph, countBySteps, layout, MAP_SIZE } from "../../lib/slowniczek/graph";
+import {
+  buildGraph,
+  countBySteps,
+  layout,
+  MAP_SIZE,
+  MAX_STEPS,
+  reach,
+  ringOf,
+} from "../../lib/slowniczek/graph";
 
 /** Heat by steps from the core: hot in the middle, cool at the rim. Same order as the legend. */
 const STEP_COLORS = ["#8e2a1e", "#c2571a", "#a8790a", "#4f7034", "#2f5d73"];
 /** Entries with at least this many links keep their name on the map at all times. */
 const HUB_LINKS = 20;
-const ZOOMS = [1, 1.75, 2.75];
+const ZOOMS = [1, 1.75, 2.75, 4];
+/** A tap picks the nearest point within this many screen pixels: a point alone is too small for a finger. */
+const TAP_REACH_PX = 24;
 /** Up to this many neighbours are named on the map without zooming in. */
 const MAX_NAMES = 12;
 
@@ -17,6 +27,7 @@ const GRAPH = buildGraph(ENTRIES);
 const POINTS = layout(ENTRIES, GRAPH);
 const AT = new Map(POINTS.map((p) => [p.slug, p]));
 const COUNTS = countBySteps(GRAPH);
+const REACH = reach(GRAPH);
 const line = (a: string, b: string) =>
   `M${AT.get(a)!.x} ${AT.get(a)!.y}L${AT.get(b)!.x} ${AT.get(b)!.y}`;
 const ALL_LINES = GRAPH.edges.map(([a, b]) => line(a, b)).join("");
@@ -33,6 +44,20 @@ export function MapView({ initial }: { initial?: string }) {
   const [zoom, setZoom] = useState(0);
   const [query, setQuery] = useState("");
   const listId = useId();
+  const cardTitle = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+
+  // A newly picked entry is shown in the card under the map: bring it into view and put the
+  // keyboard there, so a tap on a phone is answered and a press on a neighbour does not lose focus.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!picked) return;
+    cardTitle.current?.focus({ preventScroll: true });
+    cardTitle.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [picked]);
 
   const entry = picked ? getEntry(picked) : undefined;
   const near = useMemo(() => new Set(picked ? GRAPH.neighbours.get(picked) : []), [picked]);
@@ -44,14 +69,40 @@ export function MapView({ initial }: { initial?: string }) {
     else next.add(c);
     setShown(next);
   };
+  const wanted = query.trim().toLowerCase();
+  const noSuchWord = wanted !== "" && !ENTRIES.some((e) => e.haslo.toLowerCase().includes(wanted));
   const onFind = (value: string) => {
     setQuery(value);
     const hit = ENTRIES.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
     if (hit) setPicked(hit.slug);
   };
+  /** A click or tap anywhere on the drawing picks the nearest visible point, if one is close. */
+  const onMapClick = (ev: MouseEvent<SVGSVGElement>) => {
+    const box = ev.currentTarget.getBoundingClientRect();
+    if (box.width === 0) return;
+    const scale = MAP_SIZE / box.width;
+    const x = (ev.clientX - box.left) * scale;
+    const y = (ev.clientY - box.top) * scale;
+    let best: string | null = null;
+    let bestDistance = TAP_REACH_PX * scale;
+    for (const p of POINTS) {
+      if (!shown.has(getEntry(p.slug)!.kategoria)) continue;
+      const d = Math.hypot(p.x - x, p.y - y);
+      if (d < bestDistance) {
+        bestDistance = d;
+        best = p.slug;
+      }
+    }
+    if (best) setPicked(best === picked ? null : best);
+  };
 
   return (
-    <div className="slw-map">
+    <div
+      className="slw-map"
+      onKeyDown={(ev) => {
+        if (ev.key === "Escape" && picked) setPicked(null);
+      }}
+    >
       <div className="slw-map-tools">
         <label className="slw-map-find">
           <span>{mapa.find}</span>
@@ -62,8 +113,8 @@ export function MapView({ initial }: { initial?: string }) {
             onChange={(e) => onFind(e.target.value)}
             aria-describedby={`${listId}-hint`}
           />
-          <small id={`${listId}-hint`} className="slw-hint">
-            {mapa.findHint}
+          <small id={`${listId}-hint`} className="slw-hint" role="status">
+            {noSuchWord ? mapa.noSuchWord : mapa.findHint}
           </small>
           <datalist id={listId}>
             {ENTRIES.map((e) => (
@@ -110,6 +161,7 @@ export function MapView({ initial }: { initial?: string }) {
             style={{ width: `${ZOOMS[zoom] * 100}%` }}
             role="img"
             aria-label={mapa.svgLabel}
+            onClick={onMapClick}
           >
             <path className="slw-map-lines" d={ALL_LINES} />
             {picked && <path className="slw-map-lines-on" d={pickedLines} />}
@@ -124,9 +176,8 @@ export function MapView({ initial }: { initial?: string }) {
                   cx={p.x}
                   cy={p.y}
                   r={on ? radius(p.slug) + 3 : radius(p.slug)}
-                  fill={STEP_COLORS[GRAPH.steps.get(p.slug)!]}
+                  fill={STEP_COLORS[ringOf(GRAPH, p.slug)]}
                   data-slug={p.slug}
-                  onClick={() => setPicked(on ? null : p.slug)}
                 >
                   <title>{e.haslo}</title>
                 </circle>
@@ -155,6 +206,11 @@ export function MapView({ initial }: { initial?: string }) {
         </div>
       </div>
 
+      {shown.size === 0 && (
+        <p className="slw-hint" role="status">
+          {mapa.noCategories}
+        </p>
+      )}
       <ul className="slw-map-legend" aria-label={mapa.legend}>
         {COUNTS.map((n, d) => (
           <li key={d}>
@@ -164,12 +220,14 @@ export function MapView({ initial }: { initial?: string }) {
         ))}
       </ul>
 
-      <section className="slw-map-card" aria-live="polite">
+      <section className="slw-map-card">
         {entry ? (
           <>
-            <h2 className="slw-head">{entry.haslo}</h2>
+            <h2 className="slw-head" ref={cardTitle} tabIndex={-1}>
+              {entry.haslo}
+            </h2>
             <p className="slw-map-meta">
-              {CATEGORIES[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug)!)}{" "}
+              {CATEGORIES[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug))}{" "}
               {mapa.links(near.size)}.
             </p>
             <p className="slw-short">{entry.krotko}</p>
@@ -199,8 +257,8 @@ export function MapView({ initial }: { initial?: string }) {
 
       <section className="slw-map-reach">
         <h2>{mapa.reachTitle}</h2>
-        <p>{mapa.reach(ENTRIES.length, GRAPH.edges.length)}</p>
-        <p>{mapa.reachRule}</p>
+        <p>{mapa.reach(ENTRIES.length, GRAPH.edges.length, REACH.unreached, REACH.beyond)}</p>
+        <p>{mapa.reachRule(MAX_STEPS)}</p>
         <p>
           <Link to="/slowniczek">← {ui.back}</Link>
         </p>

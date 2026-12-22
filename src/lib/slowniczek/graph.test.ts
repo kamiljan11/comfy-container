@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { ENTRIES } from "../../content/slowniczek";
-import { buildGraph, CORE, countBySteps, layout, MAP_SIZE, MAX_STEPS } from "./graph";
+import {
+  buildGraph,
+  candidateSteps,
+  CORE,
+  countBySteps,
+  layout,
+  MAP_SIZE,
+  MAX_STEPS,
+  reach,
+  ringOf,
+} from "./graph";
 
 const e = (slug: string, kategoria: string, powiazane: string[] = []) =>
   ({ slug, kategoria, powiazane }) as Parameters<typeof buildGraph>[0][number];
@@ -35,12 +45,27 @@ describe("buildGraph", () => {
     expect(g.steps.get("rest")).toBe(3);
   });
 
-  it("puts everything further away, and anything unreachable, on the last ring", () => {
-    expect(g.steps.get("port")).toBe(MAX_STEPS);
-    expect(g.steps.get("gniazdo")).toBe(MAX_STEPS);
-    expect(g.steps.get("kabel")).toBe(MAX_STEPS);
-    expect(g.steps.get("samotne")).toBe(MAX_STEPS);
+  it("keeps the true number of steps, also past the last ring", () => {
+    expect(g.steps.get("port")).toBe(4);
+    expect(g.steps.get("gniazdo")).toBe(5);
+    expect(g.steps.get("kabel")).toBe(6);
+    expect(g.steps.has("samotne")).toBe(false);
+  });
+
+  it("draws everything further away, and anything unreachable, on the last ring and counts it", () => {
+    expect(ringOf(g, "port")).toBe(MAX_STEPS);
+    expect(ringOf(g, "kabel")).toBe(MAX_STEPS);
+    expect(ringOf(g, "samotne")).toBe(MAX_STEPS);
     expect(countBySteps(g)).toEqual([2, 1, 1, 1, 4]);
+    expect(reach(g)).toEqual({ unreached: 1, beyond: 2 });
+  });
+
+  it("tells where a word that is not an entry yet would land", () => {
+    expect(candidateSteps(g, ["prompt", "rest"])).toBe(1);
+    expect(candidateSteps(g, ["rest"])).toBe(4);
+    expect(candidateSteps(g, ["port", "nie-ma-takiego"])).toBe(5); // past the last ring: out of scope
+    expect(candidateSteps(g, ["samotne"])).toBeNull();
+    expect(candidateSteps(g, [])).toBeNull();
   });
 
   it("an entry without links still has an empty list, not a missing one", () => {
@@ -67,15 +92,15 @@ describe("layout", () => {
   });
 
   it("an entry more steps away is never closer to the middle than one with fewer steps", () => {
-    const reach = Array.from({ length: MAX_STEPS + 1 }, () => ({ min: Infinity, max: 0 }));
+    const bands = Array.from({ length: MAX_STEPS + 1 }, () => ({ min: Infinity, max: 0 }));
     for (const en of ENTRIES) {
       const r = fromCentre(en.slug);
-      const band = reach[g.steps.get(en.slug)!];
+      const band = bands[ringOf(g, en.slug)];
       band.min = Math.min(band.min, r);
       band.max = Math.max(band.max, r);
     }
     for (let d = 1; d <= MAX_STEPS; d++)
-      if (reach[d].max > 0) expect(reach[d].min, `ring ${d}`).toBeGreaterThan(reach[d - 1].max);
+      if (bands[d].max > 0) expect(bands[d].min, `ring ${d}`).toBeGreaterThan(bands[d - 1].max);
   });
 
   it("keeps the points apart, so each can be hit with a finger after zooming in", () => {
@@ -102,6 +127,10 @@ describe("the dictionary as a network", () => {
       (en) => en.slug,
     );
     expect(alone).toEqual([]);
+  });
+
+  it("is one network, and no entry is further than the last ring (the map page says so)", () => {
+    expect(reach(g)).toEqual({ unreached: 0, beyond: 0 });
   });
 
   it("the core is the category a reader meets in any chat", () => {

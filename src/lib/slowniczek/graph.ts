@@ -10,7 +10,12 @@ import { CATEGORY_IDS, type CategoryId, type Entry } from "./entry";
 /** Entries of this category are the core: 0 steps from AI. */
 export const CORE: CategoryId = "rozmowa-z-ai";
 
-/** Steps shown as separate rings; anything further (or unreachable) sits on the last one. */
+/**
+ * The last ring. An entry this many steps away is at the edge of the dictionary; one that would be
+ * further does not belong in it (see `candidateSteps`). Entries that are further, or not linked to
+ * the core at all, are still drawn on this ring, and `beyond` / `unreached` count them, so the
+ * page never claims more than the data shows.
+ */
 export const MAX_STEPS = 4;
 
 export type Graph = {
@@ -18,9 +23,14 @@ export type Graph = {
   neighbours: ReadonlyMap<string, readonly string[]>;
   /** each link once, as [a, b] with a < b */
   edges: readonly (readonly [string, string])[];
-  /** slug -> steps from the core, 0..MAX_STEPS */
+  /** slug -> true number of steps from the core; an entry not linked to the core is missing */
   steps: ReadonlyMap<string, number>;
 };
+
+/** The ring an entry is drawn on: its steps, capped at the last ring. */
+export function ringOf(graph: Graph, slug: string): number {
+  return Math.min(graph.steps.get(slug) ?? MAX_STEPS, MAX_STEPS);
+}
 
 type Linked = Pick<Entry, "slug" | "kategoria" | "powiazane">;
 
@@ -47,21 +57,42 @@ export function buildGraph(entries: readonly Linked[]): Graph {
     for (const slug of frontier) {
       for (const other of neighbours.get(slug)!) {
         if (steps.has(other)) continue;
-        steps.set(other, Math.min(d, MAX_STEPS));
+        steps.set(other, d);
         next.push(other);
       }
     }
     frontier = next;
   }
-  for (const e of entries) if (!steps.has(e.slug)) steps.set(e.slug, MAX_STEPS);
   return { neighbours, edges, steps };
 }
 
-/** How many entries sit on each ring: index = steps from the core. */
+/** How many entries sit on each ring: index = ring. */
 export function countBySteps(graph: Graph): number[] {
   const counts = Array.from({ length: MAX_STEPS + 1 }, () => 0);
-  for (const d of graph.steps.values()) counts[d] += 1;
+  for (const slug of graph.neighbours.keys()) counts[ringOf(graph, slug)] += 1;
   return counts;
+}
+
+/** What the map cannot show as a ring of its own. Both are 0 in a healthy dictionary. */
+export function reach(graph: Graph): { unreached: number; beyond: number } {
+  let unreached = 0;
+  let beyond = 0;
+  for (const slug of graph.neighbours.keys()) {
+    const d = graph.steps.get(slug);
+    if (d === undefined) unreached += 1;
+    else if (d > MAX_STEPS) beyond += 1;
+  }
+  return { unreached, beyond };
+}
+
+/**
+ * Where a word that is not an entry yet would land: one step past the closest of the entries it
+ * would be linked with. `null` = none of them is linked to the core. This is the stop rule, usable
+ * before the entry is written: a result above MAX_STEPS means the word is out of scope.
+ */
+export function candidateSteps(graph: Graph, related: readonly string[]): number | null {
+  const known = related.map((slug) => graph.steps.get(slug)).filter((d) => d !== undefined);
+  return known.length ? Math.min(...known) + 1 : null;
 }
 
 /** The picture is a square of this size; the core is in its middle. */
@@ -89,7 +120,7 @@ export type Point = { slug: string; x: number; y: number };
  * its disc alone. A band holds as many rows as its points need.
  */
 export function layout(entries: readonly Linked[], graph: Graph): Point[] {
-  const outer = entries.filter((e) => graph.steps.get(e.slug) !== 0);
+  const outer = entries.filter((e) => ringOf(graph, e.slug) !== 0);
   const sectors = new Map<CategoryId, readonly [number, number]>();
   let from = 0;
   for (const id of CATEGORY_IDS) {
@@ -100,7 +131,7 @@ export function layout(entries: readonly Linked[], graph: Graph): Point[] {
 
   const points: Point[] = [];
   for (let d = 0; d <= MAX_STEPS; d++) {
-    const ring = entries.filter((e) => graph.steps.get(e.slug) === d);
+    const ring = entries.filter((e) => ringOf(graph, e.slug) === d);
     const groups: { list: Linked[]; arc: readonly [number, number] }[] =
       d === 0
         ? [{ list: ring, arc: [0, 1] }]
