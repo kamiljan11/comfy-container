@@ -199,10 +199,12 @@ function findTerm(toks: readonly Tok[], term: readonly TermTok[]): [number, numb
  */
 const NO_AUTO_LINK = new Set(["funkcja"]);
 
-const linkIndex = new WeakMap<readonly Entry[], { slug: string; term: TermTok[] }[]>();
+type LinkIndex = { slug: string; term: TermTok[] }[];
+const linkIndex = new WeakMap<readonly Entry[], Partial<Record<MentionRule, LinkIndex>>>();
 
 function indexFor(entries: readonly Entry[], rule: MentionRule) {
-  let idx = linkIndex.get(entries);
+  const byRule = linkIndex.get(entries) ?? {};
+  let idx = byRule[rule];
   if (!idx) {
     const terms = entries
       .filter((e) => !NO_AUTO_LINK.has(e.slug))
@@ -215,7 +217,7 @@ function indexFor(entries: readonly Entry[], rule: MentionRule) {
       );
     terms.sort((a, b) => b.t.length - a.t.length); // "model AI" before "AI"
     idx = terms.map(({ slug, t }) => ({ slug, term: termTokens(t, rule) }));
-    linkIndex.set(entries, idx);
+    linkIndex.set(entries, { ...byRule, [rule]: idx });
   }
   return idx;
 }
@@ -223,7 +225,7 @@ function indexFor(entries: readonly Entry[], rule: MentionRule) {
 /**
  * Splits `text` so that the first mention of every other entry becomes a link. The entry itself
  * (`selfSlug`) and overlapping mentions are skipped; longer terms win. `rule` is the language of
- * `entries` (one list is always one language, so the index is kept per list). Pure.
+ * `entries`. Pure.
  */
 export function linkMentions(
   text: string,

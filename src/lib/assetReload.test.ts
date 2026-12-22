@@ -9,6 +9,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     links: unknown[] = [],
     now = 1000,
     readyState = "complete",
+    online?: boolean,
   ) {
     const listeners = new Map<string, (e: unknown) => void>();
     const timers: Array<{ fn: () => void; ms: number }> = [];
@@ -29,6 +30,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
       Date: { now: () => now },
       document: { querySelectorAll: () => links, readyState },
+      ...(online === undefined ? {} : { navigator: { onLine: online } }),
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
     const fail = (target: unknown) => listeners.get("error")!({ target });
@@ -191,5 +193,23 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       expect(healed(null)).toBe(false);
       expect(healed({})).toBe(false);
     });
+  });
+
+  it("does not reload offline: the file cannot arrive, and typed text would be lost", () => {
+    const page = run(null, false, [], 1000, "complete", false);
+    page.fail(css);
+    page.listeners.get("vite:preloadError")!({ payload: { message: "enEntries-x.js" } });
+    expect(page.timers).toEqual([]);
+    expect(page.store.has("asset-reload")).toBe(false);
+    expect(page.warnings).toEqual([
+      "[asset-reload] https://example.test/assets/site-abc.css failed; offline, no automatic reload",
+      "[asset-reload] enEntries-x.js failed; offline, no automatic reload",
+    ]);
+  });
+
+  it("reloads as usual when the browser says it is online", () => {
+    const page = run(null, false, [], 1000, "complete", true);
+    page.fail(css);
+    expect(page.timers.map((t) => t.ms)).toEqual([2000]);
   });
 });

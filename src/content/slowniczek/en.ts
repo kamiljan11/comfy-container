@@ -2,8 +2,9 @@ import type { Texts } from "./texts";
 
 /**
  * English copy of /slowniczek, the same shape as pl.ts (the type fails the build when a text is
- * missing). The consent text is a translation of CONSENT_TEXT in pl.ts: change one, change both
- * and bump CONSENT_VERSION there.
+ * missing). The e-mail field and the consent are not shown in English (SuggestForm.tsx says why), so
+ * emailLabel, emailHint, consentText and the e-mail errors are here only to keep the shape; they
+ * become live when the server records the language of a consent.
  */
 
 const s = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -96,7 +97,7 @@ export const EN: Texts = {
       "I will write when your word joins the dictionary. Sometimes also about a new course. No newsletter.",
     submit: { slowo: "Send the word", blad: "Report the mistake", kategoria: "Send the section" },
     sending: "Sending…",
-    note: "You will get one e-mail with a link. It is in Polish for now: the button says “Potwierdzam” (I confirm). I add you only after you click it.",
+    note: "The English form takes no e-mail address for now. To be told when your word joins the dictionary, switch the page to Polish and leave your e-mail there.",
     privacy: "Privacy policy",
     doneTitle: "Thank you for helping build the dictionary",
     doneNoEmail:

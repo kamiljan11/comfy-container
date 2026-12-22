@@ -3,7 +3,15 @@ import { ENTRIES } from "../../content/slowniczek";
 import { EN } from "../../content/slowniczek/en";
 import { PL } from "../../content/slowniczek/pl";
 import { langStore, useLang, useLangChosen } from "../../hooks/useLang";
-import { createEnStore, makeDict, pickDict, type Dict } from "../../lib/slowniczek/dictStore";
+import {
+  createEnStore,
+  englishNote,
+  makeDict,
+  pickDict,
+  wantsEnglish,
+  type Dict,
+  type EnglishNoteKind,
+} from "../../lib/slowniczek/dictStore";
 
 const PL_DICT = makeDict(PL, ENTRIES);
 
@@ -31,14 +39,13 @@ export function useDict(): Dict {
 function useWantsEnglish(): boolean {
   const [lang] = useLang("pl");
   const chosen = useLangChosen();
-  return lang === "en" && chosen;
+  return wantsEnglish(lang, chosen);
 }
 
 /** What to tell a reader about English: nothing, that it is on offer, or that it did not arrive. */
-export function useEnglishNote(): { kind: "none" | "offer" | "failed"; choose: () => void } {
+export function useEnglishNote(): { kind: EnglishNoteKind; choose: () => void } {
   const [lang] = useLang("pl");
   const chosen = useLangChosen();
   const state = useSyncExternalStore(store.subscribe, store.state, store.state);
-  const kind = lang !== "en" ? "none" : !chosen ? "offer" : state.failed ? "failed" : "none";
-  return { kind, choose: () => langStore.set("en") };
+  return { kind: englishNote(lang, chosen, state.failed), choose: () => langStore.set("en") };
 }

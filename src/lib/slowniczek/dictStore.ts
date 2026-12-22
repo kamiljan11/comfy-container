@@ -58,3 +58,21 @@ export function createEnStore(loadEn: () => Promise<Dict>) {
 export function pickDict(lang: "pl" | "en", state: EnState, pl: Dict): Dict {
   return lang === "en" && state.en ? state.en : pl;
 }
+
+/**
+ * English is shown only to a reader who picked it. A browser that merely reports English keeps the
+ * Polish dictionary: a search engine's browser reports English too, and the Polish pages must stay
+ * Polish for it (ADR 0014).
+ */
+export function wantsEnglish(lang: "pl" | "en", chosen: boolean): boolean {
+  return lang === "en" && chosen;
+}
+
+export type EnglishNoteKind = "none" | "offer" | "failed";
+
+/** What to tell a reader about English: nothing, that it is on offer, or that it did not arrive. */
+export function englishNote(lang: "pl" | "en", chosen: boolean, failed: boolean): EnglishNoteKind {
+  if (lang !== "en") return "none";
+  if (!chosen) return "offer";
+  return failed ? "failed" : "none";
+}

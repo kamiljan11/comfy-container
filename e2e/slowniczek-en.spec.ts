@@ -38,7 +38,10 @@ test("the index is in English: title, word of the day, sections, levels, form", 
     "Technologies",
   ]);
   await expect(page.getByRole("heading", { name: "Help build the dictionary" })).toBeVisible();
-  await expect(page.getByText(/I agree that Kamil Jan saves my e-mail/)).toBeVisible();
+  // no e-mail and no consent in English: the server keeps one consent text, the Polish one
+  await expect(page.locator("#slw-email")).toHaveCount(0);
+  await expect(page.locator("#slw-consent")).toHaveCount(0);
+  await expect(page.getByText(/The English form takes no e-mail address for now/)).toBeVisible();
   expect(await englishText(page)).not.toMatch(POLISH_LETTER);
 });
 

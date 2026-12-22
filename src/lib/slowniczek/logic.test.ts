@@ -285,4 +285,10 @@ describe("linkMentions, English rule", () => {
       " guess.",
     ]);
   });
+  it("keeps the two rules apart for the same list", () => {
+    const list = [e("token", "token")];
+    expect(linkMentions("He toked.", list, "x", "pl")).toHaveLength(3);
+    expect(linkMentions("He toked.", list, "x", "en")).toEqual(["He toked."]);
+    expect(linkMentions("He toked.", list, "x", "pl")).toHaveLength(3);
+  });
 });

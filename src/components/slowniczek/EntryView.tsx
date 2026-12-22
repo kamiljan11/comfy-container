@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ShownEntry } from "../../lib/slowniczek/entryEn";
 import { linkMentions } from "../../lib/slowniczek/logic";
+import { PL } from "../../content/slowniczek/pl";
 import { useDict } from "./useDict";
 
 /** Entry text with the other entries it mentions turned into links. */
@@ -77,7 +78,7 @@ function CopyButton({ text }: { text: string }) {
 }
 
 /** The source name of an own definition, as written in the entry files; shown in the reader's language. */
-const OWN_SOURCE = "Słowniczek EJ AJ, definicja własna";
+const OWN_SOURCE = PL.ui.ownSource;
 
 /** The whole entry, as on its own page. `headingLevel` 1 on the entry page, 2 inside a list page. */
 export function EntryView({ e, headingLevel = 1 }: { e: ShownEntry; headingLevel?: 1 | 2 }) {

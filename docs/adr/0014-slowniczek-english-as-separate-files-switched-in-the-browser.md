@@ -45,4 +45,9 @@ one language switch (`hooks/useLang`): the server renders a fixed language per p
 - Search engines see the Polish page only (docs/quality/BACKLOG.md › /slowniczek EN).
 - A reader with an English browser who lands on a dictionary page needs one click to get English; after that
   the choice is saved. Other Polish-first pages of the site still follow the browser language.
-- The form's consent text has an English translation in `en.ts`; change both texts together.
+- The English form takes suggestions without an e-mail address. The server stores one consent version (the
+  Polish text) and sends a Polish confirmation mail, so the e-mail field and the consent stay Polish-only
+  until the server records the language of a consent (BACKLOG).
+- Recurring cost: no new service. Each new or changed Polish entry needs its English file written and read
+  against the Polish one in the same PR (minutes per entry; the 666 existing ones took two review rounds,
+  docs/slowniczek/en-review-2026-12-22.md). Nothing counts how many readers pick English: no metric yet.

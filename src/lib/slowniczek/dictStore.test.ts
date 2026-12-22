@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { EN } from "../../content/slowniczek/en";
 import { PL } from "../../content/slowniczek/pl";
-import { createEnStore, makeDict, pickDict, type Dict } from "./dictStore";
+import {
+  createEnStore,
+  englishNote,
+  makeDict,
+  pickDict,
+  wantsEnglish,
+  type Dict,
+} from "./dictStore";
 import type { ShownEntry } from "./entryEn";
 
 const entry = (slug: string, haslo: string): ShownEntry => ({
@@ -98,5 +105,29 @@ describe("createEnStore", () => {
     store.load();
     await settle();
     expect(heard).not.toHaveBeenCalled();
+  });
+});
+
+describe("wantsEnglish", () => {
+  it("is true only for English that the reader picked", () => {
+    expect(wantsEnglish("en", true)).toBe(true);
+    expect(wantsEnglish("en", false)).toBe(false); // the browser's language alone (a search engine)
+    expect(wantsEnglish("pl", true)).toBe(false);
+    expect(wantsEnglish("pl", false)).toBe(false);
+  });
+});
+
+describe("englishNote", () => {
+  it("says nothing to a Polish reader, whatever else is true", () => {
+    expect(englishNote("pl", false, true)).toBe("none");
+    expect(englishNote("pl", true, true)).toBe("none");
+  });
+  it("offers English to a reader whose browser is English but who has not picked it", () => {
+    expect(englishNote("en", false, false)).toBe("offer");
+    expect(englishNote("en", false, true)).toBe("offer");
+  });
+  it("reports a failed download only to a reader who picked English", () => {
+    expect(englishNote("en", true, true)).toBe("failed");
+    expect(englishNote("en", true, false)).toBe("none");
   });
 });
