@@ -61,7 +61,13 @@ test("the map draws a point for every entry and explains a picked one", async ({
 
 test("the search field picks an entry, and a category can be hidden", async ({ page }) => {
   await page.goto("/slowniczek/mapa");
-  await page.getByLabel("Znajdź hasło na mapie").fill("halucynacja");
+  // typed key by key: "prompt" is an entry on the way to "prompt injection", and the keyboard
+  // must stay in the field
+  const find = page.getByLabel("Znajdź hasło na mapie");
+  await find.pressSequentially("prompt injection");
+  await expect(find).toBeFocused();
+  await expect(page.locator(".slw-map-card h2")).toHaveText("prompt injection");
+  await find.fill("halucynacja");
   await expect(page.locator(".slw-map-card h2")).toHaveText("halucynacja");
   await expect(page.locator('.slw-map-dot.is-on[data-slug="halucynacja"]')).toHaveCount(1);
 
@@ -69,7 +75,14 @@ test("the search field picks an entry, and a category can be hidden", async ({ p
   await page.locator(".slw-map .slw-chip", { hasText: "Technologie" }).click();
   expect(await page.locator(".slw-map-dot.is-dim").count()).toBeGreaterThan(100);
 
-  await page.getByLabel("Znajdź hasło na mapie").fill("qqqzzz");
+  // hiding the category of the picked entry closes its card
+  await find.fill("API");
+  await expect(page.locator(".slw-map-card h2")).toHaveText("API");
+  const apiCategory = (await page.locator(".slw-map-meta").innerText()).split(" · ")[0];
+  await page.locator(".slw-map .slw-chip", { hasText: apiCategory }).click();
+  await expect(page.locator(".slw-map-card h2")).toHaveCount(0);
+
+  await find.fill("qqqzzz");
   await expect(page.locator(".slw-map-find .slw-hint")).toContainText("Nie ma takiego hasła");
 });
 
@@ -86,7 +99,10 @@ test("on a phone the map fits the screen and zooms inside its own frame", async 
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
   expect(await overflow()).toBeLessThanOrEqual(1);
+  // at the smallest size only the picked entry is named; the hubs get their names one step in
+  await expect(page.locator(".slw-map-name:visible")).toHaveCount(0);
   await page.getByRole("button", { name: "Powiększ" }).click();
+  expect(await page.locator(".slw-map-name:visible").count()).toBeGreaterThan(5);
   expect(await overflow()).toBeLessThanOrEqual(1);
   const wider = await page
     .locator(".slw-map-scroll")
@@ -100,6 +116,13 @@ test("on a phone the map fits the screen and zooms inside its own frame", async 
   await tapNear(page, "halucynacja", 6);
   await expect(page.locator(".slw-map-card h2")).toHaveText("halucynacja");
   await expect(page.locator(".slw-map-card h2")).toBeInViewport();
+  // at the last step the button stays focusable and says so, instead of dropping the keyboard
+  const plus = page.getByRole("button", { name: "Powiększ" });
+  await plus.focus();
+  await page.keyboard.press("Enter");
+  await expect(plus).toHaveAttribute("aria-disabled", "true");
+  await expect(plus).toBeFocused();
+  await expect(page.locator(".slw-map-zoom-n")).toHaveText("Powiększenie 4 z 4");
   const small = await page.$$eval(
     ".slw-map .slw-btn, .slw-map .slw-chip span, .slw-map-jump",
     (els) => els.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.textContent),

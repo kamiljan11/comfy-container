@@ -26,6 +26,12 @@ export const hero = {
   followAfter: ", żeby być na bieżąco z serią.",
 };
 
+/** Polish plural: 1 hasło, 2-4 hasła (but 12-14 haseł), 5+ haseł, 22 hasła. */
+export function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  return n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+}
+
 export const ui = {
   dayLabel: "Słowo dnia",
   englishShort: "ang.",
@@ -47,8 +53,7 @@ export const ui = {
   all: "Wszystkie",
   levelLabel: "Poziom",
   azLabel: "Wszystkie słowa",
-  count: (n: number) =>
-    `${n} ${n === 1 ? "hasło" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "hasła" : "haseł"}`,
+  count: (n: number) => `${n} ${plural(n, "hasło", "hasła", "haseł")}`,
   empty: "Nie ma jeszcze takiego słowa. Zaproponuj je niżej, a może trafi do słowniczka.",
   whyLabel: "Po co to znać",
   whyAiLabel: "Dlaczego to ważne przy pracy z AI",
@@ -194,22 +199,15 @@ export const mapa = {
   steps: (n: number) =>
     n === 0
       ? "środek: słowa z każdej rozmowy z AI"
-      : n === 1
-        ? "1 krok"
-        : n < 5
-          ? `${n} kroki`
-          : `${n} kroków`,
+      : `${n} ${plural(n, "krok", "kroki", "kroków")}`,
   stepsOf: (n: number | undefined) =>
     n === undefined
       ? "Nie łączy się ze środkiem mapy."
       : n === 0
         ? "W środku mapy: pada w każdej rozmowie z AI."
-        : n === 1
-          ? "1 krok od środka mapy."
-          : n < 5
-            ? `${n} kroki od środka mapy.`
-            : `${n} kroków od środka mapy.`,
-  links: (n: number) => (n === 1 ? "1 powiązanie" : n < 5 ? `${n} powiązania` : `${n} powiązań`),
+        : `${n} ${plural(n, "krok", "kroki", "kroków")} od środka mapy.`,
+  links: (n: number) => `${n} ${plural(n, "powiązanie", "powiązania", "powiązań")}`,
+  zoomStep: (now: number, of: number) => `Powiększenie ${now} z ${of}`,
   categories: "Pokaż działy:",
   zoom: "Powiększenie mapy",
   zoomIn: "Powiększ",

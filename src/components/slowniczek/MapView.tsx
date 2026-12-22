@@ -13,7 +13,11 @@ import {
   ringOf,
 } from "../../lib/slowniczek/graph";
 
-/** Heat by steps from the core: hot in the middle, cool at the rim. Same order as the legend. */
+/**
+ * Heat by steps from the core: hot in the middle, cool at the rim. Same order as the legend.
+ * Contrast against the panel (#fbf6e8), measured: 7.8, 4.2, 3.6, 5.3, 6.6 (3:1 needed for a mark
+ * that is not text). The ring an entry stands on says the same thing as its colour.
+ */
 const STEP_COLORS = ["#8e2a1e", "#c2571a", "#a8790a", "#4f7034", "#2f5d73"];
 /** Entries with at least this many links keep their name on the map at all times. */
 const HUB_LINKS = 20;
@@ -46,6 +50,8 @@ export function MapView({ initial }: { initial?: string }) {
   const listId = useId();
   const cardTitle = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
+  /** Set while a pick comes from typing in the search field: the keyboard has to stay there. */
+  const typing = useRef(false);
 
   // A newly picked entry is shown in the card under the map: bring it into view and put the
   // keyboard there, so a tap on a phone is answered and a press on a neighbour does not lose focus.
@@ -55,6 +61,10 @@ export function MapView({ initial }: { initial?: string }) {
       return;
     }
     if (!picked) return;
+    if (typing.current) {
+      typing.current = false;
+      return;
+    }
     cardTitle.current?.focus({ preventScroll: true });
     cardTitle.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [picked]);
@@ -68,13 +78,18 @@ export function MapView({ initial }: { initial?: string }) {
     if (next.has(c)) next.delete(c);
     else next.add(c);
     setShown(next);
+    // a picked entry of a category that is now hidden would be a card about an invisible point
+    if (entry && !next.has(entry.kategoria)) setPicked(null);
   };
   const wanted = query.trim().toLowerCase();
   const noSuchWord = wanted !== "" && !ENTRIES.some((e) => e.haslo.toLowerCase().includes(wanted));
   const onFind = (value: string) => {
     setQuery(value);
     const hit = ENTRIES.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
-    if (hit) setPicked(hit.slug);
+    if (hit && hit.slug !== picked) {
+      typing.current = true;
+      setPicked(hit.slug);
+    }
   };
   /** A click or tap anywhere on the drawing picks the nearest visible point, if one is close. */
   const onMapClick = (ev: MouseEvent<SVGSVGElement>) => {
@@ -104,9 +119,10 @@ export function MapView({ initial }: { initial?: string }) {
       }}
     >
       <div className="slw-map-tools">
-        <label className="slw-map-find">
-          <span>{mapa.find}</span>
+        <div className="slw-map-find">
+          <label htmlFor={`${listId}-find`}>{mapa.find}</label>
           <input
+            id={`${listId}-find`}
             type="search"
             list={listId}
             value={query}
@@ -121,7 +137,7 @@ export function MapView({ initial }: { initial?: string }) {
               <option key={e.slug} value={e.haslo} />
             ))}
           </datalist>
-        </label>
+        </div>
         <fieldset className="slw-draw">
           <legend>{mapa.categories}</legend>
           {CATEGORY_IDS.map((c) => (
@@ -135,11 +151,12 @@ export function MapView({ initial }: { initial?: string }) {
 
       <div className="slw-map-frame">
         <div className="slw-map-zoom" role="group" aria-label={mapa.zoom}>
+          {/* aria-disabled, not disabled: a disabled button drops the keyboard focus to the page */}
           <button
             type="button"
             className="slw-btn slw-btn-2"
-            onClick={() => setZoom(zoom - 1)}
-            disabled={zoom === 0}
+            onClick={() => setZoom(Math.max(0, zoom - 1))}
+            aria-disabled={zoom === 0}
             aria-label={mapa.zoomOut}
           >
             −
@@ -147,16 +164,19 @@ export function MapView({ initial }: { initial?: string }) {
           <button
             type="button"
             className="slw-btn slw-btn-2"
-            onClick={() => setZoom(zoom + 1)}
-            disabled={zoom === ZOOMS.length - 1}
+            onClick={() => setZoom(Math.min(ZOOMS.length - 1, zoom + 1))}
+            aria-disabled={zoom === ZOOMS.length - 1}
             aria-label={mapa.zoomIn}
           >
             +
           </button>
+          <span className="slw-map-zoom-n" role="status">
+            {mapa.zoomStep(zoom + 1, ZOOMS.length)}
+          </span>
         </div>
         <div className="slw-map-scroll">
           <svg
-            className={picked ? "slw-map-svg has-pick" : "slw-map-svg"}
+            className={`slw-map-svg zoom-${zoom}${picked ? " has-pick" : ""}`}
             viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
             style={{ width: `${ZOOMS[zoom] * 100}%` }}
             role="img"

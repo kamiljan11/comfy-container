@@ -764,6 +764,8 @@ abbr[title] {
   display: grid;
   gap: 0.3rem;
   max-width: 26rem;
+}
+.slw-map-find label {
   font: 600 16px var(--font-body);
 }
 .slw-map-find input {
@@ -776,7 +778,6 @@ abbr[title] {
 }
 .slw-map-find .slw-hint {
   margin: 0;
-  font-weight: 400;
 }
 .slw-map-frame {
   position: relative;
@@ -799,6 +800,17 @@ abbr[title] {
   right: 8px;
   display: flex;
   gap: 6px;
+}
+.slw-map-zoom .slw-btn[aria-disabled="true"] {
+  opacity: 0.45;
+}
+.slw-map-zoom-n {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .slw-map-zoom .slw-btn {
   min-width: 44px;
@@ -849,6 +861,20 @@ abbr[title] {
 }
 .slw-map-name.is-on {
   font-size: 17px;
+}
+/* On a phone the picture is a third of its drawn size: names are drawn larger, and the names of
+   the hubs wait for the first zoom step, where there is room for them. */
+@media (max-width: 640px) {
+  .slw-map-name {
+    font-size: 26px;
+    stroke-width: 7px;
+  }
+  .slw-map-name.is-on {
+    font-size: 34px;
+  }
+  .zoom-0 .slw-map-name:not(.is-on) {
+    display: none;
+  }
 }
 .slw-map-legend {
   list-style: none;
