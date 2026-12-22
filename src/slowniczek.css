@@ -751,3 +751,166 @@ abbr[title] {
   margin-bottom: 0.4rem;
   font-size: 16px;
 }
+
+/* ── /slowniczek/mapa: the dictionary as a network ── */
+.slw-map {
+  margin-top: 1.25rem;
+}
+.slw-map-tools {
+  display: grid;
+  gap: 1rem;
+}
+.slw-map-find {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 26rem;
+  font: 600 16px var(--font-body);
+}
+.slw-map-find input {
+  min-height: 44px;
+  padding: 0 12px;
+  font: 16px var(--font-body);
+  color: var(--s-ink);
+  background: var(--s-panel);
+  border: 1px solid var(--s-rule);
+}
+.slw-map-find .slw-hint {
+  margin: 0;
+  font-weight: 400;
+}
+.slw-map-frame {
+  position: relative;
+  margin-top: 1rem;
+  background: var(--s-panel);
+  border: 1px solid var(--s-rule);
+}
+.slw-map-scroll {
+  overflow: auto;
+  max-height: 85vh;
+}
+.slw-map-svg {
+  display: block;
+  height: auto;
+}
+.slw-map-zoom {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+.slw-map-zoom .slw-btn {
+  min-width: 44px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  background: var(--s-panel);
+}
+.slw-map-lines {
+  fill: none;
+  stroke: var(--s-ink);
+  stroke-opacity: 0.06;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.has-pick .slw-map-lines {
+  stroke-opacity: 0.025;
+}
+.slw-map-lines-on {
+  fill: none;
+  stroke: var(--s-red);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.slw-map-dot {
+  cursor: none; /* the drawn pointer (ink nib) shows instead */
+  stroke: var(--s-panel);
+  stroke-width: 1;
+  transition: opacity 0.15s;
+}
+.slw-map-dot.is-dim {
+  opacity: 0.2;
+}
+.slw-map-dot.is-on {
+  stroke: var(--s-ink);
+  stroke-width: 2.5;
+}
+.slw-map-name {
+  font: 600 13px var(--font-body);
+  fill: var(--s-ink);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--s-panel);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+.slw-map-name.is-on {
+  font-size: 17px;
+}
+.slw-map-legend {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font: 15px var(--font-body);
+  color: var(--s-ink-2);
+}
+.slw-map-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.slw-map-card {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--s-panel);
+  border: 1px solid var(--s-rule);
+}
+.slw-map-meta {
+  margin: 0.2rem 0 0.6rem;
+  font: 15px var(--font-body);
+  color: var(--s-ink-2);
+}
+.slw-map-sub {
+  margin: 1.1rem 0 0.4rem;
+  font: 600 16px var(--font-body);
+}
+.slw-map-near {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.slw-map-jump {
+  min-height: 44px;
+  padding: 0 12px;
+  font: 16px var(--font-body);
+  color: var(--s-ink);
+  background: transparent;
+  border: 1px solid var(--s-rule);
+  cursor: none;
+}
+.slw-map-jump:hover,
+.slw-map-jump:focus-visible {
+  border-color: var(--s-ink);
+}
+.slw-map-reach {
+  margin-top: 2rem;
+  max-width: 42rem;
+}
+.slw-map-reach h2 {
+  font-size: 1.35rem;
+}
+.slw-map-link {
+  margin: 1rem 0 0;
+  font: 600 16px var(--font-body);
+}

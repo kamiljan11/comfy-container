@@ -173,3 +173,45 @@ export const approve = {
     other: "Coś poszło nie tak. Spróbuj jeszcze raz.",
   },
 };
+
+/** /slowniczek/mapa: the dictionary as a network. */
+export const mapa = {
+  metaTitle: "Mapa słów: jak hasła łączą się ze sobą | Słowniczek EJ AJ",
+  metaDescription:
+    "Wszystkie hasła słowniczka na jednej mapie. W środku słowa, które padają w każdej rozmowie z AI, dalej to, co z nimi powiązane. Kliknij punkt, żeby zobaczyć hasło i jego sąsiadów.",
+  title: "Mapa słów",
+  lead: "Każdy punkt to jedno hasło, każda linia to powiązanie między dwoma hasłami. W środku są słowa, które padają w każdej rozmowie z AI. Im dalej od środka, tym więcej kroków dzieli hasło od tych słów.",
+  linkFromIndex: "Zobacz mapę słów",
+  find: "Znajdź hasło na mapie",
+  findHint: "Wpisz początek słowa i wybierz z listy.",
+  pick: "Kliknij punkt na mapie albo znajdź hasło powyżej.",
+  open: "Otwórz hasło",
+  clear: "Odznacz",
+  linkedWith: "Powiązane hasła",
+  legend: "Kroki od środka",
+  steps: (n: number) =>
+    n === 0
+      ? "środek: słowa z każdej rozmowy z AI"
+      : n === 1
+        ? "1 krok"
+        : n < 5
+          ? `${n} kroki`
+          : `${n} kroków`,
+  stepsOf: (n: number) =>
+    n === 0
+      ? "W środku mapy: pada w każdej rozmowie z AI."
+      : n === 1
+        ? "1 krok od środka mapy."
+        : `${n} kroki od środka mapy.`,
+  links: (n: number) => (n === 1 ? "1 powiązanie" : n < 5 ? `${n} powiązania` : `${n} powiązań`),
+  categories: "Pokaż działy:",
+  zoom: "Powiększenie mapy",
+  zoomIn: "Powiększ",
+  zoomOut: "Pomniejsz",
+  svgLabel: "Mapa powiązań między hasłami słowniczka",
+  reachTitle: "Jak daleko sięga słowniczek",
+  reach: (total: number, links: number) =>
+    `Na mapie jest ${total} haseł i ${links} powiązań. Wszystkie łączą się w jedną sieć: od każdego hasła da się dojść do każdego innego.`,
+  reachRule:
+    "Po tym poznaję, kiedy przestać dopisywać: słowo, które wypadłoby dalej niż cztery kroki od środka, nie należy już do słowniczka o AI. Nowe hasła dopisuję tam, gdzie sieć ma dziury, czyli gdy w wielu hasłach pada słowo, które samo nie ma jeszcze wyjaśnienia.",
+};

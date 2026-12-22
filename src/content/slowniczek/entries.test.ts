@@ -16,6 +16,12 @@ describe("slowniczek entries (hasla/*.json)", () => {
     expect(missing).toEqual([]);
   });
 
+  it("no entry takes the address of another dictionary page", () => {
+    // /slowniczek/<slug> shares its folder with these routes; an entry with such a slug would be unreachable
+    const taken = ["mapa", "dodaj", "potwierdz"];
+    expect(ENTRIES.filter((e) => taken.includes(e.slug)).map((e) => e.slug)).toEqual([]);
+  });
+
   it("every entry says why it matters when working with AI", () => {
     expect(ENTRIES.filter((e) => !e.przyAi).map((e) => e.slug)).toEqual([]);
   });

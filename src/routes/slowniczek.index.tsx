@@ -7,6 +7,7 @@ import {
   hero,
   LEVEL_NAMES,
   LEVELS,
+  mapa,
   meta,
   SITE_URL,
   TITLE,
@@ -256,6 +257,9 @@ function SlowniczekPage() {
           </ul>
           <p>{LEVELS.order}</p>
         </details>
+        <p className="slw-map-link">
+          <Link to="/slowniczek/mapa">{mapa.linkFromIndex} →</Link>
+        </p>
         {!shown ? (
           <ul className="slw-tiles" aria-label={ui.categoriesNav}>
             {CATEGORY_IDS.map((c) => (
