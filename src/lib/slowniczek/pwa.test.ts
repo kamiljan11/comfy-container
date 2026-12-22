@@ -21,6 +21,12 @@ describe("service worker", () => {
     const sw = readFileSync(new URL("../../../public/slowniczek-sw.js", import.meta.url), "utf8");
     expect(sw).toContain(`const PRECACHE_MAX = ${PRECACHE_MAX};`);
   });
+  it("leaves room for the start page next to a full set of entries", () => {
+    const sw = readFileSync(new URL("../../../public/slowniczek-sw.js", import.meta.url), "utf8");
+    const full = Array.from({ length: PRECACHE_MAX }, (_, i) => `s${i}`);
+    expect(precacheUrls(full)).toHaveLength(PRECACHE_MAX + 1);
+    expect(sw).toContain(".slice(0, PRECACHE_MAX + 1)");
+  });
 });
 
 describe("installMode", () => {
