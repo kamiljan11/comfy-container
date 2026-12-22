@@ -1,0 +1,43 @@
+{
+  "slug": "synteza-mowy",
+  "haslo": "synteza mowy",
+  "en": "text-to-speech, TTS",
+  "czescMowy": "rzecz.",
+  "krotko": "Program zamienia napisany tekst w mówiony głos.",
+  "dluzej": "Tekst jest zamieniany na dźwięk, który brzmi jak czytający człowiek. Dawniej głos często składano z kawałków nagrań i brzmiał mechanicznie. Dziś robi to sieć neuronowa, która uczyła się na nagraniach mowy, jak brzmi czytany tekst, i tworzy dźwięk z intonacją i pauzami. Dlatego głos bywa naturalny, ale może przekręcić nazwisko, skrót albo liczbę: czyta zapis, a nie wie, co autor miał na myśli.",
+  "poCo": "Wiesz, jak zlecić lektora, audiobook albo czytanie tekstu na głos i na co uważać: nazwiska, liczby, skróty.",
+  "przyAi": "Głos generowany przez AI źle czyta nazwiska, skróty i liczby. Przed publikacją odsłuchaj całość, a trudne słowa popraw w tekście, na przykład zapisując je tak, jak brzmią.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Przeczytaj to na głos.",
+      "lepiej": "Przygotowuję nagranie powitalne do poczekalni mojego gabinetu fizjoterapii. Poniżej tekst. Zanim go przeczytasz, przepisz liczby i skróty tak, jak mają zabrzmieć, na przykład numer telefonu cyfra po cyfrze. Głos ma być spokojny i ciepły, tempo wolne, całość około pół minuty.",
+      "dlaczego": "Przygotowanie tekstu pod głos zmniejsza liczbę pomyłek w czytaniu."
+    },
+    {
+      "slabo": "Zrób audiobook.",
+      "lepiej": "Mam własny poradnik na piętnaście stron i chcę z niego zrobić wersję do słuchania w samochodzie. Podziel tekst na części po dwie, trzy minuty czytania, zamień odwołania typu „patrz tabela niżej” na zdania do słuchania i wstaw w nawiasach kwadratowych miejsca na dłuższą pauzę.",
+      "dlaczego": "Tekst do czytania i tekst do słuchania to dwie różne rzeczy, więc prosisz o przeróbkę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wiele usług przyjmuje tekst ze znacznikami, które sterują tempem, pauzami i wymową. Jednym ze standardów jest SSML, ale zestaw znaczników zależy od dostawcy."
+    }
+  ],
+  "powiazane": ["tryb-glosowy", "klon-glosu", "transkrypcja", "asystent-glosowy", "siec-neuronowa"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło Speech synthesis",
+      "url": "https://en.wikipedia.org/wiki/Speech_synthesis"
+    },
+    {
+      "nazwa": "W3C, Speech Synthesis Markup Language (SSML) 1.1",
+      "url": "https://www.w3.org/TR/speech-synthesis11/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

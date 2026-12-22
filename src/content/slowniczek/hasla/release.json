@@ -6,6 +6,7 @@
   "krotko": "Wydanie nowej wersji programu, którą dostają użytkownicy.",
   "dluzej": "Release to moment, w którym zebrane zmiany przechodzą z kodu do rąk ludzi. Zwykle ma numer wersji i krótki opis zmian. Dobre wydanie jest przygotowane: przetestowane, z planem wycofania, gdyby coś poszło nie tak.",
   "poCo": "Umawiasz się na daty wydań i wiesz, że o godzinę wydania i o plan wycofania trzeba zapytać z wyprzedzeniem.",
+  "przyAi": "Gdy AI przyspiesza pisanie zmian, wydań robi się więcej i trudniej je sprawdzić. Przed każdym ustal plan wycofania i kto sprawdza zmiany, zamiast wypuszczać wszystko, co agent wygenerował.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 3,
   "prompty": [

@@ -1,0 +1,45 @@
+{
+  "slug": "dane-syntetyczne",
+  "haslo": "dane syntetyczne",
+  "en": "synthetic data",
+  "czescMowy": "rzecz.",
+  "krotko": "Dane wytworzone sztucznie, przez program lub AI, żeby uczyć i testować systemy bez użycia prawdziwych danych.",
+  "dluzej": "Zamiast prawdziwych klientów program lub model AI generuje wymyślone rekordy: imiona, zamówienia, rozmowy. Służą do testowania aplikacji, pokazów i uczenia modeli, gdy prawdziwych danych jest za mało albo nie wolno ich użyć. Mają jednak tylko te cechy, które im nadano, a rzadkich, nietypowych przypadków z życia często brakuje. Jeśli powstały na bazie prawdziwych danych, mogą nadal ujawniać ich fragmenty.",
+  "poCo": "Możesz poprosić AI o dane do próbnej wersji sklepu bez wrzucania tam prawdziwych klientów i wiesz, czego takie dane nie sprawdzą.",
+  "przyAi": "Przy testach aplikacji z AI nie wklejaj prawdziwych klientów. Poproś o wymyślone dane w takim samym formacie. Pamiętaj, że rzadkie przypadki z życia mogą się w nich nie pojawić i wymagają osobnego sprawdzenia.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Daj dane do testu.",
+      "lepiej": "Buduję sklep internetowy z odzieżą i chcę przetestować koszyk i panel zamówień. Wygeneruj 30 wymyślonych zamówień w formacie CSV: polskie imiona, adresy z wymyślonymi nazwami ulic, różne statusy płatności i kilka zamówień z błędami, np. z pustym adresem. Powód: nie chcę używać danych prawdziwych klientów.",
+      "dlaczego": "Podajesz format, liczbę i powód, więc dane są użyteczne i bezpieczne."
+    },
+    {
+      "slabo": "Zrób dane do nauki modelu.",
+      "lepiej": "Robię czatbota dla biura rachunkowego i mam tylko 20 prawdziwych pytań klientów. Na ich podstawie napisz 50 nowych pytań o podobnej tematyce i różnym tonie, od uprzejmych po zdenerwowane. Oznacz je jako wymyślone, bo czatbota ocenię na prawdziwych pytaniach, a wymyślone posłużą tylko do dodatkowych prób.",
+      "dlaczego": "Rozdzielasz dane wymyślone od prawdziwych, więc ocena nie jest zafałszowana."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Uczenie modelu wyłącznie na własnych wytworach z pokolenia na pokolenie pogarsza jakość (zapadanie modelu), dlatego miesza się je z danymi prawdziwymi i filtruje."
+    }
+  ],
+  "powiazane": [
+    "dane-treningowe",
+    "rodo",
+    "testy-automatyczne",
+    "ewaluacje",
+    "prywatnosc-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Synthetic data",
+      "url": "https://en.wikipedia.org/wiki/Synthetic_data"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

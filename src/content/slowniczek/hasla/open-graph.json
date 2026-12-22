@@ -1,0 +1,40 @@
+{
+  "slug": "open-graph",
+  "haslo": "Open Graph",
+  "en": "Open Graph protocol, og:image",
+  "wymowa": "ołpen graf",
+  "czescMowy": "rzecz.",
+  "krotko": "Znaczniki na stronie, z których media społecznościowe biorą tytuł, opis i obrazek podglądu linku.",
+  "dluzej": "Gdy wklejasz link na Facebooku, LinkedInie czy w komunikatorze, program serwisu wchodzi na stronę i czyta z niewidocznej części jej kodu znaczniki og:title, og:description i og:image. Z nich składa kartę z obrazkiem. Gdy ich brak, serwis zgaduje albo pokazuje sam adres. Adres obrazka powinien być pełny i publiczny. Serwisy zapamiętują podgląd, więc po zmianie znaczników stary może się utrzymywać, dopóki nie odświeżysz go w narzędziu serwisu.",
+  "poCo": "Wiesz, dlaczego link do Twojej strony wygląda w mediach jak szara plansza i o co poprosić AI albo wykonawcę, żeby wyglądał jak zaproszenie.",
+  "przyAi": "Prośba do AI o stronę zwykle nie obejmuje podglądu linku. Dopisz ją wprost: tytuł, krótki opis i obrazek dla mediów społecznościowych, a potem wklej link do komunikatora i obejrzyj efekt.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Popraw wygląd linku.",
+      "lepiej": "Prowadzę stronę kawiarni i gdy wklejam jej link na Facebooku, pokazuje się sam adres, bez zdjęcia. Dodaj do strony znaczniki Open Graph: tytuł do 60 znaków, opis jednym zdaniem i obrazek 1200 na 630 pikseli z wnętrzem kawiarni. Napisz, gdzie wkleić kod i jak odświeżyć podgląd w narzędziu serwisu.",
+      "dlaczego": "Podajesz konkretne parametry i prosisz o instrukcję odświeżenia, więc efekt widać od razu."
+    },
+    {
+      "slabo": "Czemu zdjęcie jest stare?",
+      "lepiej": "Podmieniłem grafikę na stronie wydarzenia, ale po wklejeniu linku na LinkedIn wciąż widać starą. Wyjaśnij, czemu serwisy zapamiętują podgląd, i podaj kroki wymuszenia odświeżenia. Dodaj, co sprawdzić w kodzie strony: czy adres obrazka w og:image jest pełny i czy plik otwiera się bez logowania.",
+      "dlaczego": "Mechanizm plus lista kontrolna pozwalają znaleźć przyczynę zamiast zgadywać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Niektóre serwisy czytają też własne znaczniki, np. twitter:card. Czytnik podglądu zwykle nie uruchamia skryptów, więc przy stronach budowanych w przeglądarce znaczniki muszą być w kodzie wysyłanym przez serwer."
+    }
+  ],
+  "powiazane": ["seo", "url-i-https", "html-i-javascript", "cache"],
+  "zrodla": [
+    {
+      "nazwa": "The Open Graph protocol",
+      "url": "https://ogp.me/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

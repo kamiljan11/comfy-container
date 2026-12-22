@@ -6,6 +6,7 @@
   "krotko": "Prosty format zapisu danych tekstem, w którym wartości mają nazwy.",
   "dluzej": "Wygląda tak: { \"imie\": \"Anna\", \"wiek\": 30 }. Człowiek go przeczyta, a program łatwo go przetworzy, więc służy do przesyłania danych między programami i do plików ustawień. Wystarczy brak jednego przecinka albo cudzysłowu, a program nie odczyta całego pliku.",
   "poCo": "Rozpoznajesz JSON w plikach ustawień i odpowiedziach z API i możesz poprosić AI, żeby dane były w tym formacie albo żeby sprawdziło, czy plik jest poprawny.",
+  "przyAi": "AI chętnie zwraca dane i ustawienia w tym formacie, bo programy łatwo go czytają. Możesz poprosić o wynik jako JSON albo o sprawdzenie, czy wklejony plik jest poprawny, bo jeden przecinek psuje całość.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

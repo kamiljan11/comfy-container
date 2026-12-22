@@ -1,0 +1,48 @@
+{
+  "slug": "aktualizacja-oprogramowania",
+  "haslo": "aktualizacja oprogramowania",
+  "en": "software update",
+  "inaczej": ["łatka bezpieczeństwa", "patch"],
+  "czescMowy": "rzecz.",
+  "krotko": "Nowa wersja programu, która często naprawia luki, przez które można się włamać.",
+  "dluzej": "Luka to błąd w programie, który da się wykorzystać do włamania. Gdy producent wydaje łatkę, szczegóły luki zwykle stają się znane, więc przestępcy szukają urządzeń bez aktualizacji. Im dłużej zwlekasz, tym dłużej jesteś na liście łatwych celów. Aktualizacja niesie też nowe funkcje i czasem zmienia wygląd, ale ta część jest wygodą, a łatki są powodem, by nie odkładać.",
+  "poCo": "Włączasz automatyczne aktualizacje i wiesz, że stary telefon albo router bez wsparcia producenta to realne ryzyko.",
+  "przyAi": "Kod pisany przez AI korzysta z cudzych bibliotek, które też mają luki i łatki. Poproś, by wypisało używane wersje, i zaplanuj ich aktualizowanie, bo gotowa aplikacja sama się nie załata.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy muszę aktualizować?",
+      "lepiej": "Mam telefon sprzed sześciu lat, który ciągle pokazuje przypomnienie o aktualizacji, a boję się, że po niej zwolni. Używam go do bankowości. Wyjaśnij prostym językiem, co zyskuję i co ryzykuję, i jak sprawdzić, czy telefon dostaje jeszcze łatki od producenta. Podaj, co zrobić przed aktualizacją, na przykład kopię zapasową.",
+      "dlaczego": "Podajesz wiek telefonu i zastosowanie, więc ocena ryzyka pasuje do Ciebie."
+    },
+    {
+      "slabo": "Plan dla małej firmy.",
+      "lepiej": "Prowadzę firmę z pięcioma komputerami, routerem i drukarką sieciową, nikt się nie zajmuje IT. Ułóż jednostronicowy plan aktualizacji: co ustawić na automatyczne, co sprawdzać raz w miesiącu i co zrobić ze sprzętem, który nie dostaje już łatek. Użyj tabeli z kolumną: kto i kiedy.",
+      "dlaczego": "Prosisz o plan z podziałem na osoby i terminy, więc można go od razu wdrożyć."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Twój program stoi na bibliotekach, które też dostają łatki. Stare wersje to znane luki, dlatego narzędzia zgłaszają przestarzałe zależności, a po każdej aktualizacji uruchamia się testy."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zarządzanie podatnościami: skanowanie zależności, publiczne numery CVE, ustalone okna serwisowe i testy po aktualizacji."
+    }
+  ],
+  "powiazane": ["malware", "backup", "2fa", "utrzymanie", "zaleznosc"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Patch (computing)",
+      "url": "https://en.wikipedia.org/wiki/Patch_(computing)"
+    },
+    {
+      "nazwa": "CERT Polska",
+      "url": "https://cert.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

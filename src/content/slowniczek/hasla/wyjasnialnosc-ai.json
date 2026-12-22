@@ -6,6 +6,7 @@
   "krotko": "Możliwość pokazania, dlaczego AI podjęła taką decyzję lub dała taką odpowiedź.",
   "dluzej": "Zwykle model daje wynik, ale nie widać, jak do niego doszedł. Wyjaśnialność to techniki i opisy, które pokazują, na czym oparł decyzję: jakie dane, jakie reguły, jakie cytaty. Im ważniejsza decyzja, na przykład o kredycie czy rekrutacji, tym ważniejsza jest ta przejrzystość.",
   "poCo": "Gdy AI wpływa na decyzje o ludziach, klient i regulator mogą zapytać „dlaczego”. Warto mieć odpowiedź, zanim system trafi do użycia.",
+  "przyAi": "Model zwykle nie potrafi wiarygodnie pokazać, dlaczego dał taką odpowiedź, a jego wyjaśnienie może być tylko prawdopodobnym uzasadnieniem. Przy decyzjach o ludziach żądaj kryteriów i danych, które można sprawdzić.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 2,
   "prompty": [

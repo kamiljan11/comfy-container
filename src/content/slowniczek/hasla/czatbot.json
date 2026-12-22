@@ -2,10 +2,12 @@
   "slug": "czatbot",
   "haslo": "czatbot",
   "en": "chatbot",
+  "inaczej": ["bot"],
   "czescMowy": "rzecz.",
   "krotko": "Program, z którym rozmawiasz pisemnie, jakbyś pisał do człowieka.",
   "dluzej": "Dawniej czatbot odpowiadał z gotowych schematów. Dzisiejsze, jak Claude czy ChatGPT, używają modelu AI i rozumieją zwykłe zdania. Czatbot firmowy na stronie często działa na takim samym modelu, ale dostaje instrukcje i dokumenty tej firmy i ma trzymać się jej spraw.",
   "poCo": "Wiesz, że czatbot ze strony sklepu to nie to samo co czat z AI: odpowiada z dokumentów i reguł, które dała mu firma, i może się w nich pomylić.",
+  "przyAi": "Czatbot na stronie firmy działa na instrukcjach i dokumentach, które mu dano. Zanim go wdrożysz, przetestuj trudne pytania klientów i ustal, kiedy ma przekazać rozmowę człowiekowi, bo potrafi odpowiedzieć pewnie i błędnie.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

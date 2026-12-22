@@ -5,6 +5,7 @@
   "krotko": "Program co jakiś czas pyta, czy pojawiło się coś nowego.",
   "dluzej": "To jak zaglądanie do skrzynki co pięć minut. Prosto się go robi i jest przewidywalny, ale zapytania idą także wtedy, gdy nic się nie zmieniło, a wiadomość dociera z opóźnieniem. Alternatywą jest webhook, w którym system sam daje znać o zmianie.",
   "poCo": "Gdy dane muszą być na bieżąco, pytasz, czy to polling, i co z opóźnieniem i kosztem zapytań.",
+  "przyAi": "AI często wybiera cykliczne odpytywanie jako najprostsze rozwiązanie. Zapytaj, jak często program pyta i ile to kosztuje, bo przy płatnych usługach, w tym modelach AI, każde pytanie bywa liczone.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

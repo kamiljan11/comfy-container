@@ -1,0 +1,40 @@
+{
+  "slug": "kpi",
+  "haslo": "KPI",
+  "en": "KPI (key performance indicator)",
+  "inaczej": ["wskaźnik efektywności", "kluczowy wskaźnik"],
+  "czescMowy": "skrót",
+  "krotko": "Liczba wybrana po to, by sprawdzać, czy zbliżasz się do celu, razem z wartością, którą chcesz osiągnąć.",
+  "dluzej": "Skrót od key performance indicator. Zaczyna się od celu („więcej wracających klientów”), potem wybiera się liczbę, która go oddaje (udział klientów kupujących drugi raz w ciągu 90 dni), próg i okres. Liczba nie jest celem sama w sobie: gdy zacznie się ją gonić za wszelką cenę, ludzie poprawiają wynik, a nie sytuację. Kilka KPI łatwiej pilnować i trudniej obejść niż kilkadziesiąt.",
+  "poCo": "W rozmowie z software housem uzgadniasz, po czym poznacie, że projekt działa.",
+  "przyAi": "Poproszone o ocenę projektu AI odpowie ogólnikami, dopóki nie podasz, po czym poznasz sukces. Wybierz jedną liczbę i próg, a asystent pomoże zaplanować jej pomiar i sprawdzić, czy ją naprawdę mierzysz.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jakie KPI mam ustalić?",
+      "lepiej": "Otwieram sklep z ręcznie robionymi świecami i chcę, żeby nowa strona sprzedawała więcej. Zaproponuj cztery KPI, każde z definicją, sposobem liczenia, przykładowym progiem na pierwsze trzy miesiące i informacją, skąd wziąć dane. Zaznacz, które z nich mogą wprowadzać w błąd, i jak temu zapobiec.",
+      "dlaczego": "Prosisz o definicję i źródło danych, więc KPI da się naprawdę mierzyć."
+    },
+    {
+      "slabo": "Oceń moją listę KPI.",
+      "lepiej": "Wklejam niżej listę wskaźników, które chcę zapisać w umowie z software housem. Sprawdź, które są mierzalne, które zależą od czynników poza ich wpływem i które to tak zwane wskaźniki próżności, czyli ładne liczby bez wpływu na decyzje. Zaproponuj poprawioną wersję i zadaj mi pytania, jeśli czegoś brakuje.",
+      "dlaczego": "Prosisz o ocenę i pytania uzupełniające, więc lista staje się rozsądniejsza."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W umowach KPI łączy się z SLA, na przykład z dostępnością strony i czasem reakcji na awarię."
+    }
+  ],
+  "powiazane": ["dashboard", "analityka-internetowa", "mvp", "sla", "test-a-b"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Performance indicator",
+      "url": "https://en.wikipedia.org/wiki/Performance_indicator"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

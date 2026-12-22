@@ -1,0 +1,43 @@
+{
+  "slug": "zaleznosc",
+  "haslo": "zależność",
+  "en": "dependency",
+  "czescMowy": "rzecz.",
+  "krotko": "Cudzy gotowy pakiet kodu, bez którego Twój program nie działa, pobierany przez menedżer pakietów.",
+  "dluzej": "Program rzadko powstaje od zera. Korzysta z gotowych pakietów, na przykład do obsługi dat czy płatności, a menedżer pakietów (npm, pip) pobiera je z publicznego rejestru według listy zapisanej w projekcie. Każdy pakiet ma własne zależności, więc lista potrafi urosnąć do setek pozycji. Zyskujesz oszczędność pracy. Płacisz cudzym kodem w swoim programie: może mieć błędy, przestać być rozwijany albo zmienić licencję.",
+  "poCo": "Rozumiesz, czemu AI instaluje pakiety, i wiesz, że warto zapytać, po co dany pakiet jest, zanim trafi do projektu.",
+  "przyAi": "AI często dołącza gotowe pakiety, nawet takie, które są nieaktualne lub podejrzane. Zapytaj, po co każdy z nich jest, i sprawdź, czy pochodzi z wiarygodnego źródła.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zainstaluj, co trzeba.",
+      "lepiej": "Buduję z AI prostą stronę z formularzem zapisu na newsletter. Zanim dodasz nowy pakiet, napisz, jaki problem rozwiązuje, czy da się to zrobić bez niego i czy jest popularny oraz aktualnie rozwijany. Chcę mieć jak najmniej cudzych pakietów, bo będę musiał pilnować ich aktualizacji.",
+      "dlaczego": "Prosisz o uzasadnienie każdego pakietu, więc lista zależności zostaje krótka."
+    },
+    {
+      "slabo": "Czy to bezpieczne?",
+      "lepiej": "Dostałem od zespołu projekt i w pliku z listą pakietów jest ich kilkadziesiąt. Nie jestem programistą. Wyjaśnij, jak sprawdzić, czy któryś ma znaną lukę bezpieczeństwa albo jest porzucony, i jakie polecenie to robi. Wynik chcę dostać jako krótką listę: pakiet, problem, co zrobić.",
+      "dlaczego": "Opisujesz skąd masz projekt i jaki kształt ma mieć wynik, więc dostajesz listę do działania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Każdy pakiet ciągnie własne zależności (przechodnie). Plik blokady zapisuje ich dokładne wersje, skanery szukają znanych luk, a w atakach na łańcuch dostaw ktoś podszywa się pod popularny pakiet albo go przejmuje."
+    },
+    {
+      "poziom": 3,
+      "tekst": "AI zdarza się podać nazwę pakietu, który nie istnieje. Ktoś może taką nazwę zarejestrować ze złośliwym kodem, więc sprawdzaj nazwę w rejestrze przed instalacją."
+    }
+  ],
+  "powiazane": ["biblioteka", "framework", "licencja", "open-source", "repozytorium"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Package manager",
+      "url": "https://en.wikipedia.org/wiki/Package_manager"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

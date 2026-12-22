@@ -6,6 +6,7 @@
   "krotko": "Informacja, w którym miejscu programu dana zmienna jest widoczna.",
   "dluzej": "Zmienna lokalna istnieje tylko wewnątrz funkcji, w której ją stworzono. Globalna jest widoczna wszędzie. Lokalne są bezpieczniejsze, bo nic poza funkcją ich nie zmieni. Globalne bywają źródłem trudnych błędów, gdy dwa fragmenty programu zmieniają to samo.",
   "poCo": "Gdy AI mówi o nieznanej zmiennej albo o jej nadpisaniu, wiesz, że może chodzić o zasięg.",
+  "przyAi": "Błąd nieznanej zmiennej często oznacza problem z zasięgiem (zmienna istnieje, ale nie w tym miejscu), a bywa też literówką. Wklej AI cały fragment kodu i komunikat błędu, żeby wskazało przyczynę.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

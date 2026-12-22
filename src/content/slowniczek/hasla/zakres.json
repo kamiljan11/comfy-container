@@ -6,6 +6,7 @@
   "krotko": "Lista tego, co wchodzi do projektu, a co nie.",
   "dluzej": "Zakres, po angielsku scope, to ustalone funkcje i rzeczy do zrobienia za daną cenę i w danym terminie. Dobrze, gdy zapisano też, co jest poza zakresem. Każda dodatkowa prośba poza listą to zmiana zakresu i zwykle zmiana ceny albo terminu.",
   "poCo": "Wiesz, że krótkie „a dodajcie jeszcze” kosztuje. Zapis zakresu chroni Ciebie i wykonawcę przed sporem.",
+  "przyAi": "AI wykona to, o co poprosisz, i nie dopyta o resztę, więc luki w opisie wypełni po swojemu. Spisz, co wchodzi w zadanie, a co nie, zwłaszcza przy zleceniu aplikacji z AI.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

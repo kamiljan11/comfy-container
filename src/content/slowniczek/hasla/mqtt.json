@@ -6,6 +6,7 @@
   "krotko": "Lekki sposób, w jaki urządzenia, na przykład czujniki, wysyłają do siebie krótkie wiadomości.",
   "dluzej": "Urządzenia nie łączą się wprost, tylko przez pośrednika zwanego brokerem. Czujnik „publikuje” wiadomość na temat, a odbiera ją każdy, kto zapisał się na ten temat. Pasuje do internetu rzeczy, bo zużywa mało prądu i transferu.",
   "poCo": "Gdy ktoś mówi, że czujniki gadają po MQTT, wiesz, że chodzi o lekkie wysyłanie odczytów przez pośrednika, a nie o zwykłą stronę internetową.",
+  "przyAi": "Gdy dane z czujników mają trafić do analizy przez AI, przychodzą często właśnie takim kanałem. Rozpoznajesz, że to lekki przekaz krótkich odczytów przez pośrednika, a nie zwykła strona.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

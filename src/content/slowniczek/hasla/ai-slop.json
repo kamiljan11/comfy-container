@@ -1,0 +1,45 @@
+{
+  "slug": "ai-slop",
+  "haslo": "AI slop",
+  "en": "AI slop",
+  "wymowa": "ej-aj slop",
+  "czescMowy": "rzecz.",
+  "krotko": "Masowo produkowane, byle jakie treści z AI: teksty i obrazy, które nic nie wnoszą.",
+  "dluzej": "Wygenerowanie tekstu czy obrazu kosztuje prawie nic, więc łatwo zalać internet tysiącami podobnych, nieprzeczytanych przez człowieka materiałów. Typowe cechy to ogólniki, powtarzające się zwroty, brak konkretów i błędy, których nikt nie sprawdził. Sam fakt użycia AI nie czyni treści slopem. Decyduje to, czy człowiek ją sprawdził i czy coś wnosi.",
+  "poCo": "Umiesz poznać taką treść u innych i uniknąć jej we własnej pracy, zanim opublikujesz tekst z AI pod swoim nazwiskiem.",
+  "przyAi": "AI wygeneruje tekst w sekundę, więc pokusa wrzucenia go bez czytania jest duża. Poprawiaj treść własnymi przykładami, faktami i konkretami, bo czytelnicy szybko rozpoznają ogólnikowy tekst, który nic nie wnosi.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz post o mojej firmie.",
+      "lepiej": "Prowadzę warsztat rowerowy w małym mieście i piszę post na stronę. Mam trzy prawdziwe fakty: naprawiam hulajnogi, robię przeglądy w dzień i mamy psa na zapleczu. Napisz post w trzech akapitach, ciepło i konkretnie, tylko na tych faktach, bez ogólników o pasji i jakości. Wypisz na końcu, czego nie wiesz i co muszę dopisać sam.",
+      "dlaczego": "Dajesz prawdziwe fakty i zakaz ogólników przez wskazanie, co ma być w tekście, więc tekst nie jest slopem."
+    },
+    {
+      "slabo": "Czy ten tekst brzmi jak AI?",
+      "lepiej": "Wklejam niżej tekst, który przygotowało AI dla mojego bloga o ogrodnictwie. Wskaż fragmenty brzmiące ogólnikowo i powtarzalnie, a dla każdego zaproponuj, jakiego konkretu z mojego ogrodu brakuje. Zadam ci potem pytania o szczegóły i dopiszę własne doświadczenia.",
+      "dlaczego": "Prosisz o wskazanie miejsc bez konkretu, więc poprawiasz treść własnym doświadczeniem, a nie samym stylem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Dla stron i sklepów to ryzyko: wyszukiwarki obniżają wartość stron z masowo generowanymi, nieprzydatnymi treściami, a czytelnicy szybko to wyczuwają."
+    }
+  ],
+  "powiazane": [
+    "generatywna-ai",
+    "oznaczenie-tresci-ai",
+    "wykrywacz-tresci-ai",
+    "sprawdzanie-odpowiedzi"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "AI slop, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AI_slop"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -7,6 +7,7 @@
   "krotko": "Narzędzie do stylowania stron, w którym wygląd opisujesz krótkimi nazwami (klasami) przy elemencie.",
   "dluzej": "Zamiast osobnego pliku z regułami wyglądu piszesz przy elemencie nazwy w rodzaju „text-xl bg-blue-500 rounded”, czyli duży tekst, niebieskie tło, zaokrąglone rogi. Buduje się szybko i łatwo zachować spójność. Wiele narzędzi AI generuje strony właśnie w nim.",
   "poCo": "Gdy w kodzie widzisz długie ciągi takich nazw, wiesz, że to wygląd, i możesz poprosić AI o zmianę koloru czy odstępów prostym zdaniem.",
+  "przyAi": "AI często stylizuje strony tym narzędziem i wstawia długie ciągi klas przy elementach. Zmiany wyglądu zlecaj prostym opisem, na przykład inny kolor przycisku lub większe odstępy.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

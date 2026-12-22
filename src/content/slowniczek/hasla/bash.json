@@ -1,0 +1,44 @@
+{
+  "slug": "bash",
+  "haslo": "Bash",
+  "en": "Bash, Bourne Again Shell",
+  "wymowa": "besz",
+  "czescMowy": "rzecz.",
+  "krotko": "Powłoka i język poleceń w terminalu, popularne na Linuksie, w którym pisze się też krótkie skrypty automatyzujące pracę.",
+  "dluzej": "Bash to powłoka, czyli program w terminalu, który czyta wpisane polecenie i uruchamia odpowiedni program. Te same polecenia można zapisać w pliku (zwykle z końcówką .sh): powstaje skrypt, który wykonuje je po kolei i da się go uruchamiać automatycznie o ustalonej godzinie. Bash dobrze łączy gotowe programy, na przykład kopiuje pliki, przetwarza tekst albo uruchamia kopię zapasową. Do bardziej złożonej logiki zwykle lepszy jest Python, bo skrypty w Bashu łatwo psują się na nietypowych nazwach plików.",
+  "poCo": "Gdy AI daje Ci polecenie „w bashu” albo plik .sh, wiesz, gdzie je uruchomić. Wiesz też, że warto zapytać, co zrobi, bo bash wykonuje polecenia bez pytania o zgodę.",
+  "przyAi": "Agent AI z dostępem do terminala wykonuje polecenia bashowe sam, także kasujące pliki. Przeczytaj, co zamierza uruchomić, i na ważnych danych każ mu najpierw opisać skutek albo pokazać próbę bez zmian.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz skrypt bash do kopii.",
+      "lepiej": "Mam komputer z Linuksem, na którym stoi moja strona, i chcę codziennie o 3:00 kopiować folder z plikami klientów na osobny dysk. Napisz skrypt w Bashu, który to robi, dopisuje datę do nazwy kopii i usuwa kopie starsze niż 14 dni. Wyjaśnij każdą linię prostym językiem i pokaż, jak go najpierw uruchomić na próbnym folderze. Nie programuję.",
+      "dlaczego": "Podajesz harmonogram i zasady kasowania oraz prosisz o próbny przebieg, więc skrypt nie usunie niczego przypadkiem."
+    },
+    {
+      "slabo": "Co robi to polecenie?",
+      "lepiej": "Dostałem od AI polecenie do wklejenia w terminalu i boję się, że coś usunie. Wklejam je niżej. Rozbij je na części, napisz po jednym zdaniu, co robi każda, i powiedz wprost, czy któraś może usunąć lub nadpisać pliki. Jeśli tak, zaproponuj bezpieczniejszą wersję do sprawdzenia na próbnym folderze.",
+      "dlaczego": "Prosisz o rozbicie i ostrzeżenie o skutkach przed uruchomieniem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Skrypt kończy się kodem wyjścia (0 oznacza sukces), a automatyzacje, na przykład w CI/CD, opierają się na nim. Warto zaczynać skrypt od ustawień przerywających go przy pierwszym błędzie (set -euo pipefail)."
+    }
+  ],
+  "powiazane": ["terminal", "cron", "serwer", "python", "ci-cd"],
+  "zrodla": [
+    {
+      "nazwa": "GNU Bash, podręcznik",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "nazwa": "Wikipedia, Bash (Unix shell)",
+      "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

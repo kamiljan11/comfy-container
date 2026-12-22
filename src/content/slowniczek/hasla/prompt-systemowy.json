@@ -2,10 +2,12 @@
   "slug": "prompt-systemowy",
   "haslo": "instrukcje własne",
   "en": "custom instructions, system prompt",
+  "inaczej": ["prompt systemowy", "system prompt", "custom instructions"],
   "czescMowy": "rzecz.",
   "krotko": "Stałe polecenie, które czat dostaje przed każdą Twoją rozmową.",
   "dluzej": "Wpisujesz je raz, w ustawieniach, i nie musisz powtarzać. Na przykład: odpowiadaj po polsku, krótko, mów do mnie po imieniu, a jak czegoś nie wiesz, powiedz to. Czat dokleja je do swojego promptu systemowego, czyli ukrytych instrukcji, które model dostaje na początku rozmowy. Gdzie to wpisać, zależy od czatu.",
   "poCo": "Nie zaczynasz każdej rozmowy od tych samych próśb. Jeśli nie wiesz, gdzie to ustawić, zapytaj sam czat.",
+  "przyAi": "Stałe zasady wpisane w ustawieniach działają w każdej rozmowie, więc warto je sprawdzić, gdy odpowiedzi brzmią dziwnie. Jeśli ktoś dał Ci gotowego czatbota, jego zachowanie wynika też z ukrytego polecenia, którego nie widzisz.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

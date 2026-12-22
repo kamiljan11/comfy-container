@@ -1,0 +1,45 @@
+{
+  "slug": "ddos",
+  "haslo": "DDoS",
+  "en": "DDoS (distributed denial of service)",
+  "wymowa": "di-dos",
+  "inaczej": ["rozproszona odmowa usługi", "atak zalewowy"],
+  "czescMowy": "rzecz.",
+  "krotko": "Atak, w którym tysiące urządzeń naraz wysyłają zapytania do strony, aż strona przestaje działać dla zwykłych klientów.",
+  "dluzej": "Serwer obsługuje naraz ograniczoną liczbę zapytań. Przy DDoS (rozproszona odmowa usługi) atakujący każe tysiącom przejętych urządzeń, zwanych botnetem, wysyłać zapytania jednocześnie. Serwer lub łącze się zapychają i prawdziwi klienci dostają błąd albo wolną stronę. Takie ataki zwykle służą do zatrzymania działania, a nie do kradzieży danych.",
+  "poCo": "Rozpoznajesz, że strona przestała działać z przeciążenia, a nie przez błąd w programie, i wiesz, o co zapytać hosting albo software house.",
+  "przyAi": "Aplikacja zbudowana z pomocą AI często nie ma zabezpieczeń przed zalewem zapytań. Przy zamówieniu zapytaj, co ją chroni, i pamiętaj, że stronę lub usługę z AI, płatną za każde zapytanie, można też przeciążyć kosztowo.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Moja strona leży, co robić?",
+      "lepiej": "Prowadzę mały sklep internetowy i od godziny strona działa bardzo wolno albo wcale, a właśnie ruszyła promocja. Opisz, jak odróżnić zwykły duży ruch od ataku DDoS, jakie dane z panelu hostingu mam zebrać i o co zapytać pomoc techniczną. Odpowiedz listą kroków na dziś, prostym językiem, bo nie jestem programistą.",
+      "dlaczego": "Podajesz sytuację i prosisz o rozróżnienie i konkretne pytania, więc dostajesz plan, a nie ogólnik."
+    },
+    {
+      "slabo": "Czy mamy ochronę przed atakami?",
+      "lepiej": "Zlecam software house'owi sklep, który ma obsługiwać kilka tysięcy odwiedzin dziennie. Napisz mi listę siedmiu pytań o ochronę przed DDoS, które mogę zadać na spotkaniu, i przy każdym krótko wyjaśnij, jak brzmi dobra odpowiedź, a jak niepokojąca. Zależy mi, żeby umowa jasno mówiła, kto reaguje w nocy.",
+      "dlaczego": "Prosisz o pytania razem z oceną odpowiedzi, więc wiesz, co zapisać w umowie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Ataki wolumetryczne zalewają łącze ogromem danych, a ataki warstwy aplikacji (np. wiele ciężkich zapytań do wyszukiwarki w sklepie) męczą sam program przy małym ruchu. Obrona różni się dla każdego z nich."
+    }
+  ],
+  "powiazane": ["firewall", "waf", "rate-limiting", "cdn"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Denial-of-service attack",
+      "url": "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+    },
+    {
+      "nazwa": "Cloudflare: What is a DDoS attack?",
+      "url": "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

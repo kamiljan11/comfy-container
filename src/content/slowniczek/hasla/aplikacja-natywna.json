@@ -6,6 +6,7 @@
   "krotko": "Aplikacja napisana pod konkretny system telefonu i instalowana ze sklepu.",
   "dluzej": "Natywna działa płynnie i ma dostęp do wszystkich funkcji telefonu, jak kamera czy powiadomienia. Za to osobno powstaje wersja na iPhone'a i na Androida. Alternatywą jest strona działająca jak aplikacja (PWA) albo jedna aplikacja na oba systemy.",
   "poCo": "Wybierasz między drogą, ale pełną możliwości aplikacją natywną, a tańszą stroną w telefonie, zależnie od tego, czego naprawdę potrzebujesz.",
+  "przyAi": "AI potrafi szybko wygenerować prototyp aplikacji, ale sklepy z aplikacjami mają własne zasady, a część funkcji telefonu wymaga wersji natywnej. Zapytaj, czy wystarczy strona w telefonie, zanim zlecisz aplikację.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

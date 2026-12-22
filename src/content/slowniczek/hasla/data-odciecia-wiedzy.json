@@ -7,6 +7,7 @@
   "krotko": "Dzień, do którego AI zna świat.",
   "dluzej": "Model uczy się na tekstach zebranych do pewnej daty. Tego, co stało się później, sam z siebie nie wie, a czasem i tak odpowie, jakby wiedział.",
   "poCo": "Przy cenach, przepisach, kursach walut i nowościach wiesz, że AI ma szukać w sieci.",
+  "przyAi": "Przy cenach, kursach, przepisach, nowych wersjach programów i bieżących wydarzeniach poproś AI o wyszukanie w sieci i o podanie źródła. Bez tego może odpowiedzieć spokojnie i przestarzale.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

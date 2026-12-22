@@ -6,6 +6,7 @@
   "krotko": "Praca po wdrożeniu: poprawki, aktualizacje i czuwanie, żeby program dalej działał.",
   "dluzej": "Oddanie programu to nie koniec. Biblioteki się starzeją, serwery trzeba aktualizować, zdarzają się awarie i drobne prośby o zmiany. Utrzymanie to umowa i budżet na tę pracę, zwykle miesięczny.",
   "poCo": "Wiesz, że w ofercie ma być osobna pozycja utrzymania, bo bez niej nikt nie odpowiada za awarię w piątek wieczorem.",
+  "przyAi": "Kod od AI działa dziś, ale po zmianie bibliotek lub usług może przestać. Zaplanuj, kto aktualizuje i naprawia aplikację po wdrożeniu, bo sam asystent nie czuwa nad Twoim systemem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

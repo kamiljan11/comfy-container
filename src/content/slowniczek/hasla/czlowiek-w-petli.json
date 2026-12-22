@@ -2,10 +2,12 @@
   "slug": "czlowiek-w-petli",
   "haslo": "człowiek w pętli",
   "en": "human in the loop",
+  "inaczej": ["HITL"],
   "czescMowy": "rzecz.",
   "krotko": "Sposób pracy, w którym AI robi robotę, ale ważne kroki zatwierdza człowiek.",
   "dluzej": "AI przygotowuje, człowiek decyduje. Na przykład AI pisze odpowiedź do klienta, a Ty czytasz i wysyłasz, albo AI proponuje zmianę w kodzie, a Ty ją akceptujesz. Im poważniejsze skutki, tym więcej takich punktów kontrolnych.",
   "poCo": "Wiesz, które kroki zostawić sobie, na przykład płatności, wysyłkę maili i usuwanie danych.",
+  "przyAi": "Przy AI ten podział jest praktyczny: niech przygotowuje, a Ty zatwierdzasz wysyłkę, płatność i usuwanie. Ustaw to w poleceniu i w uprawnieniach narzędzia, bo samo „proszę pytać” bywa pomijane.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

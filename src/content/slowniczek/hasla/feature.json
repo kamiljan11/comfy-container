@@ -6,6 +6,7 @@
   "krotko": "Pojedyncza funkcja produktu, którą użytkownik widzi albo z której korzysta.",
   "dluzej": "Na przykład logowanie, koszyk, wyszukiwarka albo eksport do PDF. W rozmowach o projektach mówi się: dodajemy nowy feature, ten feature wchodzi do pierwszej wersji, ten idzie na później. Mała funkcja to czasem godziny pracy, duża to tygodnie.",
   "poCo": "Dzielisz swój pomysł na osobne funkcje, a każdą możesz wycenić, odłożyć albo wyciąć, bez ruszania reszty.",
+  "przyAi": "Gdy prosisz AI o jedną funkcję naraz, łatwiej sprawdzić wynik i cofnąć błąd. Opisz funkcję tak: co ma robić użytkownik, co ma się wtedy stać i po czym poznasz, że działa.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

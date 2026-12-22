@@ -3,10 +3,12 @@
   "haslo": "CI/CD",
   "en": "continuous integration and continuous delivery",
   "wymowa": "ce i ce de",
+  "inaczej": ["pipeline", "potok CI"],
   "czescMowy": "skrót",
   "krotko": "Automat, który po każdej zmianie sam sprawdza kod, a potem wypuszcza go na serwer.",
   "dluzej": "CI to ciągła integracja: po każdej zmianie same odpalają się testy. CD to ciągłe dostarczanie albo wdrażanie: gdy testy przejdą, nowa wersja jest gotowa do wypuszczenia albo sama trafia do użytkowników, bez ręcznego kopiowania plików. Zamiast „u mnie działało” masz stały, powtarzalny proces.",
   "poCo": "Pytasz wykonawcę, czy ma CI/CD. Jeśli nie, każda wersja jest wypuszczana ręcznie i łatwo o pomyłkę.",
+  "przyAi": "Przy kodzie od AI automatyczne testy po każdej zmianie to siatka bezpieczeństwa. AI może poprawić jedno i zepsuć drugie, a takie sprawdzenie wychwyci to, zanim zmiana trafi do ludzi.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

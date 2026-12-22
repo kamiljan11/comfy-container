@@ -6,6 +6,7 @@
   "krotko": "Włączenie zmian z jednej gałęzi kodu do głównej wersji programu.",
   "dluzej": "Pracujesz na kopii (gałęzi), żeby nie zepsuć działającej wersji. Gdy zmiana jest gotowa i sprawdzona, robisz merge: trafia do głównej wersji. Jeśli dwie osoby zmieniły to samo miejsce, powstaje konflikt i ktoś musi zdecydować, co zostaje.",
   "poCo": "Merge to moment, od którego zmiana staje się częścią programu, więc przed nim trzeba ją sprawdzić.",
+  "przyAi": "AI może przygotować zmiany na osobnej gałęzi, ale to Ty decydujesz o włączeniu ich do głównej wersji. Przed tym krokiem przejrzyj, co dokładnie zmieniono, bo potem trafia to do działającego programu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

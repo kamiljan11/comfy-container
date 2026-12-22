@@ -6,6 +6,7 @@
   "krotko": "Reguła, która uruchamia się sama w konkretnym momencie pracy, bez pamiętania o niej.",
   "dluzej": "Hook to mały skrypt podpięty pod zdarzenie, na przykład „zanim zapiszesz plik” albo „po zakończeniu zadania”. W niektórych narzędziach do pracy z AI może sprawdzić kod, zablokować niebezpieczne polecenie albo dopisać notatkę. Działa zawsze, bo nie zależy od tego, czy ktoś o nim pamięta.",
   "poCo": "Wiesz, że „proszę zawsze robić X” w czacie to prośba, a hook to wymuszenie. Do rzeczy, które nie mogą zawieść, wybierasz hook.",
+  "przyAi": "Prośba w czacie, żeby AI zawsze coś robiło, bywa pomijana. Hook wymusza zachowanie automatycznie w danym momencie, więc używa się go do rzeczy, które nie mogą zawieść, jak sprawdzanie kodu przed zapisem.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

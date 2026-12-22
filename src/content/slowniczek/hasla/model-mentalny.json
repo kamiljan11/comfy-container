@@ -6,6 +6,7 @@
   "krotko": "Uproszczony obraz w głowie tego, jak coś działa, dzięki któremu przewidujesz, co się stanie.",
   "dluzej": "Nie musisz znać silnika, żeby wiedzieć, że gaz przyspiesza. Podobnie przy systemie: wystarczy prosty obraz, że przeglądarka pyta serwer, a ten pyta bazę. Zły model mentalny prowadzi do złych decyzji, na przykład że „wystarczy kliknąć Zapisz”.",
   "poCo": "Prosisz AI o analogię, żeby zbudować własny obraz. Dzięki temu sam wyłapiesz, gdy coś w propozycji do siebie nie pasuje.",
+  "przyAi": "Gdy AI proponuje coś, czego nie rozumiesz, poproś o analogię z Twojej dziedziny. Z własnym obrazem, jak to działa, łatwiej wyłapać, że w propozycji coś się nie zgadza.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

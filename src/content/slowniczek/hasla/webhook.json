@@ -7,6 +7,7 @@
   "krotko": "Powiadomienie, które jeden serwis sam wysyła do Twojego programu, gdy coś się wydarzy.",
   "dluzej": "Zamiast co minutę dzwonić do sklepu z pytaniem, czy paczka już jest, zostawiasz numer i sklep sam dzwoni. Tak działa webhook: płatność przeszła, przyszło zamówienie, i Twój program dostaje wiadomość od razu.",
   "poCo": "Wiesz, jak poprosić AI o połączenie dwóch serwisów tak, żeby reagowały od razu, bez ręcznego sprawdzania.",
+  "przyAi": "Dzięki webhookom usługi mogą uruchamiać Twoją automatyzację z AI w chwili zdarzenia. Opisując zadanie, wskaż, co ma być sygnałem startu i co ma się stać, gdy powiadomienie nie dotrze.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

@@ -5,6 +5,7 @@
   "krotko": "Serwis do przechowywania kodu, w którym zespoły też zarządzają pracą i automatycznymi testami.",
   "dluzej": "Pełni podobną rolę jak GitHub. Trzyma repozytoria z kodem, pozwala przeglądać zmiany i uruchamia automatyczne sprawdzanie. Można go mieć w chmurze albo na własnym serwerze, co ceni wiele firm.",
   "poCo": "Wiesz, gdzie leży Twój kod i kto ma do niego dostęp, bo to pytanie przy każdym projekcie.",
+  "przyAi": "Zlecając oprogramowanie, ustal, na którym serwisie leży kod i kto ma dostęp. Dotyczy to też kodu napisanego z pomocą AI, bo to Ty musisz mieć do niego dostęp, gdy wykonawca zniknie.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

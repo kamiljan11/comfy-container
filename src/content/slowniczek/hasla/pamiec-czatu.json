@@ -6,6 +6,7 @@
   "krotko": "Rzeczy o Tobie, które czat zapisuje sobie między rozmowami.",
   "dluzej": "Czat może zapamiętać, że masz dwoje dzieci, piszesz po polsku albo jesteś na diecie, i użyć tego w następnej rozmowie. Nie każdy czat to ma. Tam, gdzie jest, zwykle da się ją przejrzeć, poprawić i wyłączyć.",
   "poCo": "Nie tłumaczysz się za każdym razem od zera. Wiesz też, że czat mógł zapamiętać coś nieaktualnego albo coś, czego nie chcesz.",
+  "przyAi": "Zapamiętane informacje wpływają na odpowiedzi, nawet gdy o nich nie pamiętasz. Zajrzyj do ustawień, usuń nieaktualne wpisy i nie zostawiaj tam danych wrażliwych, jeśli nie chcesz, żeby wracały.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -7,6 +7,7 @@
   "krotko": "Praca w małych krokach, z częstym pokazywaniem efektów i możliwością zmiany planu.",
   "dluzej": "Zamiast opisać wszystko na początku i pokazać gotowy produkt po roku, zespół robi mały kawałek, pokazuje go i poprawia kierunek. Przeciwieństwem jest podejście kaskadowe, gdzie plan jest sztywny. Agile to ogólna filozofia, a Scrum i Kanban to konkretne sposoby pracy według niej.",
   "poCo": "W tym podejściu zakres zmienia się po drodze, dlatego takie projekty częściej rozlicza się za czas pracy niż sztywną ceną za z góry opisany zakres.",
+  "przyAi": "Gdy kod powstaje z AI, pierwsza wersja pojawia się szybko, ale może być zła. Proś o krótkie etapy do obejrzenia, żeby poprawiać kierunek po drodze, a nie dopiero przy odbiorze.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

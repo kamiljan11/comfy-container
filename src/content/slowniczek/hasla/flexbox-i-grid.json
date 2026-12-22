@@ -7,6 +7,7 @@
   "krotko": "Dwa sposoby układania elementów strony: w rzędzie lub kolumnie i w siatce.",
   "dluzej": "Flexbox ustawia elementy w jednym kierunku, na przykład menu w rzędzie, i dopasowuje ich odstępy. Grid układa je w siatce z wierszami i kolumnami, jak w tabeli. Oba to części CSS. Ułatwiają ułożenie strony tak, żeby dobrze wyglądała na różnych ekranach.",
   "poCo": "Możesz dokładniej opisać układ, a przy poprawkach rozumiesz, o co chodzi, gdy AI pisze o kolumnach i rzędach.",
+  "przyAi": "Gdy AI układa stronę, mówi o rzędach, kolumnach i siatce. Dzięki tym słowom opiszesz poprawkę precyzyjnie: „ustaw te trzy karty w rzędzie, a na telefonie jedna pod drugą”.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Dziennik programu: zapisane, co się wydarzyło i kiedy, także gdy coś poszło nie tak.",
   "dluzej": "Program zapisuje zdarzenia: ktoś się zalogował, płatność nie przeszła, serwer zgłosił błąd. Po awarii logi pozwalają odtworzyć, co się stało. Nie powinno się w nich zapisywać haseł ani danych, których nie trzeba trzymać.",
   "poCo": "Gdy coś nie działa, prosisz wykonawcę o logi z tego momentu. Bez nich zostaje zgadywanie.",
+  "przyAi": "Gdy aplikacja od AI nie działa, wklej asystentowi komunikat z logów zamiast opisu „coś się zepsuło”. Z konkretnego zapisu o błędzie szybciej wskaże przyczynę niż po domysłach.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

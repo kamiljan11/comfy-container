@@ -10,13 +10,14 @@ same day, in order: Lovable AI Gateway -> Google Gemini direct -> Anthropic Clau
 model `claude-haiku-4-5` (`generateText`), reading `ANTHROPIC_API_KEY` server-side only.
 
 **Rozwazone alternatywy:**
+
 1. Lovable AI Gateway (`@ai-sdk/openai-compatible` through Lovable's proxy) — rejected first,
    same motivation as ADR-0001: remove the Lovable dependency (commit `e348883`).
 2. Google Gemini direct (`@ai-sdk/google`, `GEMINI_API_KEY`, free tier) — shipped for less than a
    day (commit `e348883`), then replaced by this decision (commit `0e942a4`). **[NIEPEWNE]**: the
-   commit message documents the *what* (provider swap, version pin `@ai-sdk/anthropic@3.0.14` for
+   commit message documents the _what_ (provider swap, version pin `@ai-sdk/anthropic@3.0.14` for
    `ai@6` compatibility, confirmed the system prompt stays server-side and never reaches the
-   client bundle) but not an explicit business *why* over Gemini — treat any cost/quality
+   client bundle) but not an explicit business _why_ over Gemini — treat any cost/quality
    rationale as inference, not fact, until confirmed with Kamil.
 
 **Konsekwencje:** Requires a paid `ANTHROPIC_API_KEY` in Vercel (Gemini's free tier is gone).

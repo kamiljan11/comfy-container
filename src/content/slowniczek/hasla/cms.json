@@ -7,6 +7,7 @@
   "krotko": "Panel, w którym sam zmieniasz treść strony, bez programisty. Najpopularniejszy to WordPress.",
   "dluzej": "CMS to system zarządzania treścią. Edytujesz teksty, zdjęcia i podstrony w przeglądarce, a strona sama się aktualizuje. Wadą bywa to, że takie systemy trzeba aktualizować, a dodatki mogą mieć luki w bezpieczeństwie. Są też strony budowane od zera, gdzie zmiany robi programista.",
   "poCo": "Przed zamówieniem strony decydujesz, co sam chcesz zmieniać (teksty, ceny, zdjęcia). To wpływa na wybór technologii i koszt utrzymania.",
+  "przyAi": "AI może zbudować stronę, ale zmiany tekstów nadal będą wymagać kodu, jeśli nie ma panelu. Zdecyduj od razu, co chcesz edytować sam, i poproś o panel albo plik z treścią, a nie o teksty zaszyte w kodzie.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

@@ -1,0 +1,44 @@
+{
+  "slug": "socjotechnika",
+  "haslo": "socjotechnika",
+  "en": "social engineering",
+  "inaczej": ["inżynieria społeczna"],
+  "czescMowy": "rzecz.",
+  "krotko": "Oszukiwanie człowieka, żeby sam wydał hasło, kod albo pieniądze, zamiast łamania zabezpieczeń.",
+  "dluzej": "Łatwiej namówić człowieka niż włamać się do systemu, więc oszust gra na emocjach: pośpiechu („konto zostanie zablokowane za godzinę”), autorytecie („dzwonię z banku”), zaufaniu i ciekawości. Phishing, czyli fałszywa wiadomość, to jedna z odmian. Do tego dochodzą telefony i dziś także sklonowany głos znajomej osoby. Skuteczna obrona to procedura, na przykład oddzwonienie na numer z oficjalnej strony.",
+  "poCo": "Zauważasz sygnały ostrzegawcze, zanim klikniesz albo przelejesz pieniądze, i wiesz, że każdy może się dać nabrać.",
+  "przyAi": "AI pozwala oszustom tanio pisać przekonujące wiadomości bez błędów i klonować głos znajomej osoby. Wiarygodny ton nie dowodzi prawdziwości, więc prośby o pieniądze lub kody potwierdzaj drugim kanałem.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten SMS to oszustwo?",
+      "lepiej": "Dostałem SMS, że paczka jest wstrzymana i mam dopłacić 1,50 zł pod podanym linkiem. Nie czekam na żadną paczkę. Wklejam treść niżej. Oceń, które elementy wiadomości wskazują na socjotechnikę, i napisz, co zrobić, jeśli już kliknąłem, a co, jeśli nie. Odpowiedz krótką listą dla osoby bez wiedzy technicznej.",
+      "dlaczego": "Wklejasz treść i prosisz o wskazanie sygnałów, więc uczysz się je rozpoznawać."
+    },
+    {
+      "slabo": "Jak chronić rodziców przed oszustami?",
+      "lepiej": "Moi rodzice mają ponad 70 lat i dostają telefony od osób podających się za bank i policję. Napisz mi jednostronicową ściągę, którą mogę wydrukować: pięć zasad, dwa zdania do powiedzenia, gdy ktoś naciska, i pomysł na hasło rodzinne na wypadek telefonu „od wnuka”. Pisz prostym językiem, krótkimi zdaniami, do druku dużą czcionką.",
+      "dlaczego": "Opisujesz odbiorców i formę, więc dostajesz gotowy materiał do użycia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W firmach częsty jest atak podszywania się pod prezesa albo dostawcę z prośbą o zmianę numeru konta do przelewu. Pomaga zasada: zmianę potwierdza się drugim kanałem, na przykład telefonem na znany numer."
+    }
+  ],
+  "powiazane": ["phishing", "oszustwo-z-ai", "klon-glosu", "2fa", "menedzer-hasel"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Social engineering (security)",
+      "url": "https://en.wikipedia.org/wiki/Social_engineering_(security)"
+    },
+    {
+      "nazwa": "CERT Polska",
+      "url": "https://cert.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

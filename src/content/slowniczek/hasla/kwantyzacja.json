@@ -1,0 +1,34 @@
+{
+  "slug": "kwantyzacja",
+  "haslo": "kwantyzacja",
+  "en": "quantization",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapisanie liczb modelu na mniejszej liczbie bitów, żeby zajmował mniej pamięci kosztem niewielkiej utraty dokładności.",
+  "dluzej": "Model to miliardy liczb zwanych parametrami, często zapisanych w 16 bitach. Kwantyzacja zaokrągla je do krótszych zapisów, np. 8 albo 4 bity, więc plik jest kilka razy mniejszy i mieści się w pamięci słabszej karty. Jak przy kompresji zdjęcia, kosztem są drobne straty: odpowiedzi bywają nieco gorsze, a zwykle tym bardziej, im krótszy zapis. Najczęściej kwantyzuje się model po treningu, a skala strat zależy od metody i zadania, więc trzeba ją sprawdzić na własnych przykładach.",
+  "poCo": "Rozumiesz oznaczenia w nazwach plików (np. Q4, 8-bit) i wybierasz wersję modelu pasującą do swojego komputera.",
+  "przyAi": "Modele do uruchamiania u siebie mają wersje z oznaczeniami typu Q4 lub 8-bit. Mniejsza liczba oznacza mniejszy plik i szybsze działanie kosztem trochę gorszych odpowiedzi, więc dobierasz wersję do swojego komputera.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Którą wersję modelu pobrać?",
+      "lepiej": "Mam kartę graficzną z 16 GB pamięci i chcę uruchomić model językowy do streszczania polskich umów. Wyjaśnij różnicę między wersjami 4-bitową, 8-bitową i pełną i powiedz, którą wybrać dla modelu o 14 miliardach parametrów. Napisz też, po czym poznam, że kwantyzacja pogorszyła wyniki na moich umowach.",
+      "dlaczego": "Podajesz sprzęt, zadanie i prosisz o sposób sprawdzenia, więc wybór nie jest ślepy."
+    },
+    {
+      "slabo": "Co znaczy Q4_K_M?",
+      "lepiej": "W nazwie pliku modelu widzę Q4_K_M i Q8_0 i nie wiem, co wybrać. Jestem początkujący i uruchamiam model na własnym komputerze do pisania maili. Rozwiń te oznaczenia prostym językiem, wskaż rozsądny kompromis i opisz, jak porównać dwie wersje na dwóch moich przykładowych zadaniach.",
+      "dlaczego": "Prosisz o rozwinięcie oznaczeń i test na własnych zadaniach, więc decyzja opiera się na wynikach."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["parametry-modelu", "model-lokalny", "gpu", "destylacja-modelu", "inferencja"],
+  "zrodla": [
+    {
+      "nazwa": "Hugging Face Transformers, Quantization overview",
+      "url": "https://huggingface.co/docs/transformers/quantization/overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

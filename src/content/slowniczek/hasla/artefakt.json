@@ -1,0 +1,45 @@
+{
+  "slug": "artefakt",
+  "haslo": "artefakt",
+  "en": "artifact, canvas",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobne okno obok czatu, w którym AI pokazuje gotowy dokument, stronę lub małą aplikację, a Ty prosisz o poprawki.",
+  "dluzej": "Zamiast wklejać długi tekst albo kod w środek rozmowy, czat otwiera go w panelu obok. Rozmowa toczy się po jednej stronie, a gotowy materiał po drugiej: możesz go obejrzeć, wypróbować, skopiować albo poprosić o zmianę, a czat poprawia ten sam materiał zamiast pisać od zera. Nazwa pochodzi z czatu Claude. Inne czaty mają podobne okno pod innymi nazwami, na przykład canvas, a możliwości zależą od producenta.",
+  "poCo": "Wiesz, o co prosić, żeby dostać dokument do dopracowania, a nie ścianę tekstu w rozmowie.",
+  "przyAi": "Gdy AI pokazuje wynik w osobnym oknie, poprawki zgłaszaj tam, wskazując fragment i zmianę. Cały dokument nie musi być pisany od nowa. Artefakt możesz też zapisać i wrócić do niego w kolejnej rozmowie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz ogłoszenie o pracę.",
+      "lepiej": "Prowadzę kawiarnię na dwanaście miejsc i szukam baristy na część etatu. Przygotuj ogłoszenie jako osobny dokument w oknie obok, żebym mógł je poprawiać razem z Tobą. Ma mieć nagłówek, listę obowiązków, wymagania i miejsce na widełki wynagrodzenia, które podam po pierwszej wersji. Ton ciepły, bez korporacyjnych zwrotów, całość na jedną stronę.",
+      "dlaczego": "Prosisz o osobny dokument i opisujesz jego wygląd, więc kolejne poprawki dotyczą jednego tekstu."
+    },
+    {
+      "slabo": "Zrób stronę.",
+      "lepiej": "Jestem fizjoterapeutką i chcę zobaczyć, jak mogłaby wyglądać prosta strona z cennikiem moich zabiegów. Zrób ją jako artefakt, który od razu obejrzę w oknie obok: nagłówek z moim imieniem, trzy zabiegi z cenami i przycisk Umów wizytę. Kolory spokojne. To szkic do rozmowy z wykonawcą, a nie gotowa strona.",
+      "dlaczego": "Mówisz, do czego służy wynik, więc AI nie buduje więcej, niż trzeba."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Artefakt bywa też działającą stroną albo małą aplikacją uruchamianą w przeglądarce w tym samym oknie. To podgląd w czacie: żeby korzystali z niej inni, program trzeba osobno opublikować."
+    }
+  ],
+  "powiazane": [
+    "prompt",
+    "plik-w-czacie",
+    "historia-czatu",
+    "ai-assisted-coding",
+    "html-i-javascript"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Claude Help Center, What are artifacts and how do I use them?",
+      "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

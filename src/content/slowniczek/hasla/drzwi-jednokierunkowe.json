@@ -6,6 +6,7 @@
   "krotko": "Decyzja, której nie da się łatwo cofnąć, więc wymaga namysłu przed podjęciem.",
   "dluzej": "Ten podział spopularyzował Jeff Bezos z Amazona. Drzwi dwukierunkowe: wchodzisz, nie podoba Ci się, wracasz, więc decydujesz szybko. Przez jednokierunkowe nie wrócisz: usunięcie danych, wybór bazy, wysyłka maila do wszystkich klientów. Przy nich zwalniasz, robisz kopię i pytasz o zgodę.",
   "poCo": "Wiesz, które kroki w projekcie wymagają zgody i kopii, a które możesz robić śmiało i szybko.",
+  "przyAi": "AI działa szybko i może wykonać nieodwracalny krok bez zatrzymania. Usuwanie danych, wysyłka maili i płatności to drzwi jednokierunkowe: wymagaj tu własnej zgody i miej kopię.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

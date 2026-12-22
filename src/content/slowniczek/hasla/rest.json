@@ -6,6 +6,7 @@
   "krotko": "Popularny sposób wymiany danych między programami przez zwykłe adresy w internecie.",
   "dluzej": "Program prosi o dane pod adresem, na przykład /klienci/15, i dostaje odpowiedź, zwykle w formacie JSON. Osobne metody oznaczają pobranie (GET), dodanie (POST), zmianę (PUT lub PATCH) i usunięcie (DELETE). Tak działa wiele usług, z którymi się łączysz.",
   "poCo": "Gdy ktoś mówi, że ma REST API, wiesz, że da się podłączyć system standardowym sposobem i że dokumentacja powinna opisywać adresy.",
+  "przyAi": "AI często opisuje i buduje połączenia między programami w stylu REST. Gdy znasz ten opis, możesz poprosić o listę adresów i metod, sprawdzić, co system pozwala zrobić, i zapytać o zabezpieczenie kasowania.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

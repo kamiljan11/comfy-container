@@ -6,6 +6,7 @@
   "krotko": "Konta w App Store i Google Play, bez których nie opublikujesz aplikacji na telefony.",
   "dluzej": "Aplikację do pobrania w sklepach Apple i Google wypuszcza się z konta wydawcy. Zwykle są opłaty, a konto firmowe wymaga weryfikacji. Każda wersja przechodzi sprawdzenie sklepu, które trwa i może zakończyć się odmową. To koszt i czas poza samym programowaniem.",
   "poCo": "Zakładasz konta na swoją firmę, nie na wykonawcę, i planujesz czas na weryfikację i recenzję. Aktualne opłaty sprawdź u Apple i Google.",
+  "przyAi": "AI napisze kod aplikacji, ale konta w sklepach, weryfikację i recenzję trzeba załatwić samemu. Załóż je na swoją firmę zawczasu i zaplanuj czas na sprawdzenie aplikacji przez Apple i Google.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

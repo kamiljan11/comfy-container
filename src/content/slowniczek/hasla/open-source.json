@@ -6,6 +6,7 @@
   "krotko": "Oprogramowanie z otwartym kodem, który każdy może zobaczyć. To nie znaczy, że wolno z nim zrobić wszystko.",
   "dluzej": "Autorzy publikują kod, a inni mogą z niego korzystać na warunkach licencji. Licencje bywają bardzo różne: jedne pozwalają prawie na wszystko, inne wymagają, żeby zmieniony kod, gdy go dalej udostępniasz, też był otwarty. Z open source korzysta większość nowoczesnych aplikacji. Ryzyko to porzucone projekty i niezałatane luki.",
   "poCo": "Wiesz, że „darmowe” nie oznacza „bez zasad” i warto zapytać dostawcę, z jakich otwartych elementów korzysta.",
+  "przyAi": "AI chętnie dokłada do projektu gotowe, cudze biblioteki i rzadko mówi, na jakiej licencji są. Poproś o listę użytych elementów i sprawdź, czy ich warunki pasują do Twojego zastosowania.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

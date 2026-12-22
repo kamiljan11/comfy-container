@@ -1,0 +1,44 @@
+{
+  "slug": "test-a-b",
+  "haslo": "test A/B",
+  "en": "A/B test",
+  "inaczej": ["test dwóch wersji", "split test"],
+  "czescMowy": "rzecz.",
+  "krotko": "Pokazanie dwóm losowym grupom odwiedzających dwie wersje tej samej strony i sprawdzenie, która działa lepiej.",
+  "dluzej": "Zwykle połowa odwiedzających dostaje wersję A, połowa B, a o przydziale decyduje los. Dzięki temu obie grupy są podobne i różnicę w wybranej liczbie, na przykład w odsetku zapisów, da się przypisać zmianie. Obie wersje muszą działać w tym samym czasie, a zmieniać warto jedną rzecz naraz. Przy małej liczbie odwiedzin różnica bywa przypadkiem, więc test potrzebuje czasu i ruchu.",
+  "poCo": "Zamiast sporu o gust sprawdzasz na odwiedzających, który tytuł lub przycisk zachęca bardziej.",
+  "przyAi": "AI wymyśli kilka wariantów tytułu lub przycisku, ale nie powie, który zadziała lepiej. To rozstrzyga test na odwiedzających, więc poproś o warianty, a potem porównaj je w teście przy sensownej liczbie wizyt.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Który przycisk jest lepszy?",
+      "lepiej": "Prowadzę stronę kursu i zastanawiam się nad tekstem przycisku: Zapisz się czy Sprawdź program. Mamy około 300 wejść tygodniowo. Zaplanuj test A/B: co dokładnie porównać, jaką liczbę mierzyć, jak długo go prowadzić i kiedy uznać, że wynik jest wiarygodny. Napisz też, co zrobić, jeśli ruchu będzie za mało.",
+      "dlaczego": "Podajesz ruch, więc plan uwzględnia, że przy małej liczbie wejść trzeba czekać dłużej."
+    },
+    {
+      "slabo": "Czy ten wynik coś znaczy?",
+      "lepiej": "Wersja A miała 8 zapisów na 200 odwiedzających (4 procent), wersja B 9 zapisów na 200 odwiedzających (4,5 procent). Wyjaśnij prostym językiem, czy mogę uznać B za lepszą, i co by się musiało zmienić, żebym był pewny. Zaproponuj, jak nie dać się nabrać na przypadkowe różnice.",
+      "dlaczego": "Podajesz liczby i prosisz o warunki pewności, więc dostajesz uczciwą ocenę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Do podziału ruchu służą specjalne narzędzia albo flagi funkcji, które włączają daną wersję wybranej grupie."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Wielkość próby ustala się przed testem. Zaglądanie w wyniki i kończenie testu, gdy jedna wersja chwilowo prowadzi, zawyża liczbę fałszywych zwycięstw."
+    }
+  ],
+  "powiazane": ["landing-page", "kpi", "analityka-internetowa", "feature-flag", "mvp"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: A/B testing",
+      "url": "https://en.wikipedia.org/wiki/A/B_testing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

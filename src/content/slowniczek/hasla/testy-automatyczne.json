@@ -2,10 +2,12 @@
   "slug": "testy-automatyczne",
   "haslo": "testy automatyczne",
   "en": "automated tests",
+  "inaczej": ["testy"],
   "czescMowy": "rzecz.",
   "krotko": "Małe programy, które same sprawdzają, czy Twój program nadal robi to, co ma.",
   "dluzej": "Zamiast klikać po całej aplikacji, uruchamiasz jedną komendę. Testy przechodzą po ważnych miejscach i mówią: działa albo nie działa i gdzie. AI potrafi je napisać razem z kodem.",
   "poCo": "Prosisz AI o testy do każdej nowej funkcji. Po każdej zmianie wiesz od razu, czy nie rozsypało się to, co testy sprawdzają.",
+  "przyAi": "Gdy AI zmienia kod w kilku miejscach, łatwo o cichą szkodę gdzie indziej. Poproś o testy do każdej nowej funkcji i uruchamiaj je po każdej większej zmianie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Ktoś inny, albo AI, czyta zmiany w kodzie, zanim trafią do projektu.",
   "dluzej": "Jak korekta tekstu przed drukiem: osoba inna niż autor czyta, co się zmieniło, i szuka błędów, luk w bezpieczeństwie i bałaganu. Zwykle dzieje się to w pull requeście. Code review może zrobić też AI, ale jego uwagi także trzeba ocenić.",
   "poCo": "Wiesz, że przed wdrożeniem ktoś poza autorem powinien przeczytać zmiany, i możesz zapytać wykonawcę, kto to robi.",
+  "przyAi": "Kod od AI warto czytać jak kod od nowego pracownika. Poproś drugą rozmowę lub drugi model o przegląd zmian i nie ufaj, że AI sprawdziło własną pracę. Ważne rzeczy, jak płatności i hasła, przegląda człowiek.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

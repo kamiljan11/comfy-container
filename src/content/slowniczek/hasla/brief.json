@@ -1,0 +1,35 @@
+{
+  "slug": "brief",
+  "haslo": "brief",
+  "en": "brief",
+  "wymowa": "brif",
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki opis zlecenia dla wykonawcy: co jest do zrobienia, po co, dla kogo i na jakich warunkach.",
+  "dluzej": "Dobry brief zawiera cel, odbiorców, zakres, termin, budżet, przykłady, które się podobają lub nie, oraz sposób, w jaki sprawdzicie wynik. Dzięki niemu wykonawca nie zgaduje, a Wy macie punkt odniesienia przy odbiorze. Brief jest krótszy od specyfikacji, która opisuje szczegóły działania, i zwykle od niego się zaczyna. Słowo pochodzi z angielskiego „brief”, czyli krótkie streszczenie.",
+  "poCo": "Wiesz, co przygotować przed rozmową z wykonawcą, żeby oferta trafiła w to, czego potrzebujesz.",
+  "przyAi": "Im dokładniejszy opis zlecenia, tym lepszy efekt, także gdy wykonawcą jest AI. Te same pytania, czyli cel, odbiorca, zakres, przykłady i kryterium sukcesu, są dobrą podstawą polecenia do czatu.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz brief.",
+      "lepiej": "Prowadzę gabinet fizjoterapii i potrzebuję strony z cennikiem i rezerwacją terminów. Napisz brief dla software housu na jednej stronie: cel, odbiorcy, zakres, termin w sześć tygodni, budżet do 15 tysięcy zł, strony, które mi się podobają. Najpierw zadaj mi pytania o rzeczy, których nie podałem, a dopiero potem napisz brief.",
+      "dlaczego": "Podajesz sytuację i prosisz o pytania, więc brief jest kompletny i nie zawiera zmyślonych założeń."
+    },
+    {
+      "slabo": "Czy to dobry brief?",
+      "lepiej": "Wklejam niżej brief, który przygotowałem dla wykonawcy aplikacji. Oceń go oczami programisty, który widzi go pierwszy raz: co jest niejasne, czego brakuje, które zdania można zrozumieć na dwa sposoby. Podaj listę poprawek od najważniejszej i przepisz dwa najsłabsze fragmenty.",
+      "dlaczego": "Prosisz o ocenę z punktu widzenia odbiorcy, więc dostajesz realne luki do uzupełnienia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["specyfikacja", "zakres", "kryteria-akceptacji", "discovery", "outsourcing"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Creative brief",
+      "url": "https://en.wikipedia.org/wiki/Creative_brief"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

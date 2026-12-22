@@ -2,10 +2,12 @@
   "slug": "pull-request",
   "haslo": "pull request",
   "wymowa": "pul rekłest",
+  "inaczej": ["PR", "merge request", "MR"],
   "czescMowy": "rzecz.",
   "krotko": "Propozycja zmian w kodzie, którą ktoś sprawdza, zanim trafi do głównej wersji.",
   "dluzej": "Programista pracuje na osobnej gałęzi (równoległej wersji kodu), a potem zgłasza pull request: prośbę o dołączenie zmian do głównego kodu. Inna osoba, a czasem automaty, oglądają zmiany, komentują i dopiero wtedy je zatwierdzają. Często skraca się to do PR.",
   "poCo": "Gdy software house mówi o PR, wiesz, że to etap sprawdzania zmian, a nie wdrożenia. Możesz zapytać, kto go zatwierdza.",
+  "przyAi": "Agent AI może zgłosić zmiany jako pull request zamiast wprowadzać je do głównego kodu. To bezpieczny sposób pracy, bo przed włączeniem zmian możesz je obejrzeć, zlecić ich sprawdzenie i odrzucić.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

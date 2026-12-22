@@ -6,6 +6,7 @@
   "krotko": "Jedno zdanie opisujące, czego chce użytkownik i po co, zamiast technicznego opisu.",
   "dluzej": "Wzór: „Jako [kto] chcę [co], żeby [po co]”. Na przykład: jako klient chcę zobaczyć status zamówienia, żeby nie dzwonić do sklepu. Dzięki temu cały zespół widzi cel, a nie tylko zadanie do odhaczenia.",
   "poCo": "Piszesz wymagania tak, że programista rozumie powód. Łatwiej wtedy zaproponować coś lepszego niż to, o co prosiłeś.",
+  "przyAi": "Jednozdaniowy opis potrzeby użytkownika to dobra baza do prośby do AI. Opisując, kto czego chce i po co, dajesz modelowi kontekst, dzięki któremu proponuje trafniejsze rozwiązanie.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

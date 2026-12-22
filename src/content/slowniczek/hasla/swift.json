@@ -1,0 +1,50 @@
+{
+  "slug": "swift",
+  "haslo": "Swift",
+  "en": "Swift",
+  "wymowa": "słyft",
+  "czescMowy": "rzecz.",
+  "krotko": "Język programowania firmy Apple, w którym pisze się aplikacje na iPhone'a, iPada, Maca i inne urządzenia tej firmy.",
+  "dluzej": "Kod w Swifcie jest zamieniany na program wykonywany bezpośrednio przez urządzenie, a gotowe biblioteki Apple dają aplikacji dostęp do funkcji telefonu, takich jak aparat czy powiadomienia. Aplikacje buduje się w programie Xcode, który działa tylko na Macu. Swift jest następcą języka Objective-C, a starsze aplikacje często nadal go zawierają. Żeby wysłać aplikację do App Store, potrzebne jest płatne konto deweloperskie Apple.",
+  "poCo": "Gdy ktoś mówi „aplikacja w Swifcie”, wiesz, że to aplikacja na sprzęt Apple, a wersja na Androida to osobny projekt, chyba że wybrano narzędzie wieloplatformowe.",
+  "przyAi": "AI napisze w Swifcie ekrany i logikę aplikacji na iPhone'a, ale ich uruchomienie i wysłanie do sklepu wymaga Maca i narzędzi Apple. Zaznacz w poleceniu docelową wersję systemu, bo API Apple się zmieniają.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób aplikację na iPhone'a.",
+      "lepiej": "Mam pomysł na aplikację do zapisywania treningów, tylko na iPhone'a. Nie programuję i nie mam Maca. Wyjaśnij prostym językiem, czy mogę zbudować to w Swifcie z pomocą AI, czego potrzebuję (sprzęt, konta, koszty), jak wygląda droga do App Store i czy na początek nie prostsze byłoby coś innego. Odpowiedz w punktach.",
+      "dlaczego": "Wymieniasz swoje ograniczenia, więc AI uwzględnia sprzęt i koszty."
+    },
+    {
+      "slabo": "Przepisz to na Swift.",
+      "lepiej": "Mamy aplikację na Androida i chcemy wersję na iPhone'a. Wyjaśnij, co da się przenieść, a co trzeba napisać od nowa w Swifcie, i opisz dwie drogi: osobna aplikacja natywna albo wspólny kod dla obu systemów. Przy każdej podaj plusy, minusy i wpływ na koszt i utrzymanie. Piszę jako osoba zamawiająca.",
+      "dlaczego": "Prosisz o dwie drogi z kosztami, więc dostajesz materiał do rozmowy z wykonawcą."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Swift jest językiem otwartym i działa też na Linuksie, ale najczęściej używa się go na platformach Apple. Interfejs nowych aplikacji pisze się zwykle w SwiftUI."
+    }
+  ],
+  "powiazane": [
+    "aplikacja-natywna",
+    "kotlin",
+    "mobile-developer",
+    "sklepy-mobilne",
+    "jezyk-programowania"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Swift.org, oficjalna strona",
+      "url": "https://www.swift.org/"
+    },
+    {
+      "nazwa": "Wikipedia, Swift (programming language)",
+      "url": "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -6,6 +6,7 @@
   "krotko": "Warunki, które konkretna funkcja musi spełnić, żeby ją odebrać.",
   "dluzej": "Zamiast „zrób logowanie” piszesz: da się zalogować mailem i hasłem, błędne hasło pokazuje komunikat, po trzech błędnych próbach trzeba odczekać kilka minut. Każdy punkt da się sprawdzić: tak albo nie. Bez nich każda strona inaczej rozumie słowo „gotowe”.",
   "poCo": "Wiesz, kiedy możesz odebrać pracę i na co się umówiłeś z wykonawcą albo z AI.",
+  "przyAi": "Napisz AI, po czym poznasz, że funkcja jest gotowa, na przykład „po kliknięciu pojawia się potwierdzenie”. Z takiej listy AI może samo sprawdzić pracę, a Ty wiesz, kiedy odebrać wynik.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

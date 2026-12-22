@@ -6,6 +6,7 @@
   "krotko": "Spotkanie na początku projektu, na którym ustalacie, co dokładnie budować.",
   "dluzej": "Zespół software house'u i Ty omawiacie cele, użytkowników, najważniejsze funkcje i ryzyka. Efektem jest wspólne rozumienie projektu i często wstępny zakres. Zwykle odbywa się przed wyceną.",
   "poCo": "Dzięki niemu nie płacisz za zgadywanie. Im lepiej się przygotujesz, tym dokładniejsza wycena.",
+  "przyAi": "Przed zleceniem projektu z AI zbierz przykłady danych, opis procesu i oczekiwany wynik. Na warsztacie ustalicie, gdzie AI rzeczywiście pomoże, a gdzie lepiej zostawić człowieka, i to zmniejsza ryzyko wyceny.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

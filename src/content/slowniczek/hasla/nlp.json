@@ -6,6 +6,7 @@
   "krotko": "Dział informatyki, w którym komputery uczą się rozumieć i tworzyć ludzki język.",
   "dluzej": "NLP obejmuje zadania takie jak tłumaczenie, streszczanie, rozpoznawanie, czy opinia jest pochwalna, wyciąganie nazwisk i dat z tekstu oraz rozmowa z użytkownikiem. Czaty AI to dziś najbardziej znane narzędzie z tego obszaru. W ofertach hasło NLP znaczy zwykle: program, który pracuje na tekście.",
   "poCo": "Gdy dostawca pisze „moduł NLP”, wiesz, że chodzi o zadania na tekście, i możesz zapytać, jakie dokładnie i na jakim modelu.",
+  "przyAi": "To zadania na tekście, jak rozpoznawanie sensu, streszczanie czy tłumaczenie. Gdy dostawca oferuje „moduł NLP”, zapytaj, co dokładnie robi i na jakim modelu, bo to dziś zwykle model językowy.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

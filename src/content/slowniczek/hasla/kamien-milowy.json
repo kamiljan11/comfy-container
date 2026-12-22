@@ -1,0 +1,34 @@
+{
+  "slug": "kamien-milowy",
+  "haslo": "kamień milowy",
+  "en": "milestone",
+  "czescMowy": "rzecz.",
+  "krotko": "Ważny punkt w projekcie, który oznacza zakończenie konkretnego etapu i można go sprawdzić.",
+  "dluzej": "Nazwa pochodzi od kamieni stawianych przy drogach. Kamień milowy to umówiony moment, na przykład „gotowy projekt graficzny” albo „strona działa na serwerze testowym”. Najlepiej, gdy da się jednoznacznie powiedzieć, czy został osiągnięty. W umowach często łączy się z nim płatność i odbiór. Sam punkt nie zajmuje czasu, w odróżnieniu od zadania, które trwa.",
+  "poCo": "Wiesz, że dobry kamień milowy ma sprawdzalne kryterium, i możesz o nie poprosić przed podpisaniem harmonogramu.",
+  "przyAi": "Poproś AI o rozpisanie projektu na etapy i do każdego dopisanie sprawdzalnego warunku zakończenia. Wtedy wiesz, czy etap naprawdę jest skończony, a nie tylko tak wygląda.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ustal kamienie milowe.",
+      "lepiej": "Zlecam stronę z rezerwacjami i mam wykonawcę na cztery miesiące. Zaproponuj pięć kamieni milowych, każdy z jednym zdaniem, po czym poznam, że jest osiągnięty. Powód: chcę powiązać z nimi płatności w częściach i mieć pewność, że płacę za coś, co widzę.",
+      "dlaczego": "Prosisz o kryterium dla każdego kamienia, więc zapis w umowie jest sprawdzalny."
+    },
+    {
+      "slabo": "Wykonawca się spóźnia.",
+      "lepiej": "Wykonawca zgłosił opóźnienie przy drugim kamieniu milowym naszego projektu. Pomóż mi napisać krótką wiadomość do niego: zapytaj o przyczynę, o wpływ na kolejne etapy i o nowy termin z uzasadnieniem. Ton uprzejmy i rzeczowy. Chcę uniknąć oskarżeń, bo ta współpraca ma trwać dalej.",
+      "dlaczego": "Podajesz ton i cel, więc wiadomość jest rzeczowa i nie psuje współpracy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["roadmapa", "protokol-odbioru", "kryteria-akceptacji", "sprint", "go-live"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Milestone (project management)",
+      "url": "https://en.wikipedia.org/wiki/Milestone_(project_management)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

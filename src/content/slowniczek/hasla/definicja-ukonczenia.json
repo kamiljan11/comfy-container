@@ -2,10 +2,12 @@
   "slug": "definicja-ukonczenia",
   "haslo": "definicja ukończenia",
   "en": "definition of done (DoD)",
+  "inaczej": ["Definition of Done", "DoD"],
   "czescMowy": "rzecz.",
   "krotko": "Lista warunków, które muszą być spełnione, żeby zadanie uznać za skończone.",
   "dluzej": "Bez niej „skończone” znaczy co innego dla każdego: dla jednego działa na jego komputerze, dla drugiego jest już u klienta. Zespół spisuje więc wspólne warunki dla każdego zadania, na przykład: kod sprawdzony przez drugą osobę, testy przechodzą, jest opis zmian. Kryteria akceptacji mówią, co ma robić konkretna funkcja, a definicja ukończenia jest jedna dla wszystkich. Skrót DoD pochodzi od angielskiego definition of done.",
   "poCo": "Wiesz, kiedy możesz napisać „zrobione” albo odebrać pracę, i nikt nie kłóci się o to, co znaczy skończone.",
+  "przyAi": "Zapisz AI, po czym poznasz koniec: co ma działać, jak to sprawdzisz, jakie testy mają przejść. Bez tego AI łatwo uzna za gotową wersję, która tylko wygląda dobrze.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

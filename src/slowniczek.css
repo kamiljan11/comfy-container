@@ -670,7 +670,7 @@ abbr[title] {
   color: var(--s-paper, #f3ead3);
 }
 
-/* category tiles: the index starts with 6 tiles instead of 300 words on one scroll (Kamil 2026-12-21) */
+/* category tiles: the index starts with a tile per category instead of 300 words on one scroll (Kamil 2026-12-21) */
 .slw-tiles {
   list-style: none;
   margin: 1.25rem 0 0;
@@ -733,4 +733,19 @@ abbr[title] {
   border: 1px solid currentColor;
   border-radius: 4px;
   cursor: none;
+}
+
+/* which categories the random word is drawn from */
+.slw-draw {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.slw-draw legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-size: 16px;
 }

@@ -5,6 +5,7 @@
   "krotko": "Lista zmian: co dokładnie zostało dodane, usunięte albo zmienione w pliku.",
   "dluzej": "Zamiast pokazywać cały plik, diff pokazuje tylko różnice. Linie dodane zwykle są zielone, usunięte czerwone. Dzięki temu widzisz od razu, co AI ruszyło, i nie musisz czytać całego kodu.",
   "poCo": "Przed zatwierdzeniem pracy AI lub programisty prosisz o diff. Widzisz, czy zmiana dotyczy tego, o co prosiłeś, i czy nie ruszono rzeczy spoza zakresu.",
+  "przyAi": "Po pracy AI poproś o listę zmian i przeczytaj, co dokładnie ruszyło. Częsty problem to poprawki poza zakresem prośby, na przykład usunięte fragmenty albo przepisane pliki, o które nie prosiłeś.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

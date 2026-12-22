@@ -6,6 +6,7 @@
   "krotko": "Krótka notatka: jaką decyzję techniczną podjęto, dlaczego i co odrzucono.",
   "dluzej": "ADR to skrót od Architecture Decision Record, czyli zapis decyzji architektonicznej. Zwykle ma kilka akapitów: kontekst, wybór, powody i skutki. Dzięki niemu za pół roku nikt nie pyta, czemu wybrano akurat tę bazę danych albo tego dostawcę.",
   "poCo": "Gdy zmienia się zespół lub dostawca, ADR-y są pamięcią projektu. Możesz o nie poprosić przy odbiorze.",
+  "przyAi": "AI chętnie zmienia wybory techniczne w trakcie pracy. Poproś, żeby każdą ważną decyzję zapisało w krótkiej notatce z powodem. Za miesiąc, w nowej rozmowie, AI i Ty będziecie wiedzieć, czemu coś zbudowano właśnie tak.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

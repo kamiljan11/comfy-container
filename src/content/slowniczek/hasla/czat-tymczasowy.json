@@ -1,0 +1,34 @@
+{
+  "slug": "czat-tymczasowy",
+  "haslo": "czat tymczasowy",
+  "en": "temporary chat, incognito chat",
+  "czescMowy": "rzecz.",
+  "krotko": "Rozmowa, która nie zostaje na liście Twoich czatów i nie zasila pamięci AI o Tobie.",
+  "dluzej": "W zwykłym czacie rozmowa zostaje w historii, a część czatów zapamiętuje też fakty o Tobie na przyszłość. Czat tymczasowy tego nie zapisuje na Twoim koncie: nie wraca na listę i nie zasila pamięci. Producent może jednak przechowywać taką rozmowę przez krótki czas, na przykład ze względów bezpieczeństwa, a zasady różnią się między firmami. Tryb porządkuje Twoje konto, ale nie sprawia, że wpisane dane są tajne.",
+  "poCo": "Wiesz, kiedy użyć go do jednorazowego pytania, żeby nie zaśmiecać historii, i czego nie obiecywać sobie o poufności.",
+  "przyAi": "Użyj go do jednorazowych pytań, które nie powinny wpływać na późniejsze odpowiedzi AI ani zostać na liście rozmów. Poufne dane i tak lepiej pomijać, bo dostawca może przechowywać rozmowy przez pewien czas.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Pomóż mi z prezentem.",
+      "lepiej": "Otworzyłem czat tymczasowy, bo planuję niespodziankę dla żony i chcę, żeby ten pomysł został poza historią mojego konta. Budżet 300 zł, żona lubi ceramikę i góry. Podaj pięć pomysłów z jednym zdaniem uzasadnienia każdy, a na koniec zadaj jedno pytanie, które pomoże mi wybrać.",
+      "dlaczego": "Podajesz powód trybu i ograniczenia, więc odpowiedź jest dopasowana i nic nie zostaje w historii."
+    },
+    {
+      "slabo": "Sprawdź tę umowę.",
+      "lepiej": "Nie mam prawnika pod ręką. Poniżej fragment umowy najmu, w którym nazwiska i adresy zastąpiłem oznaczeniami A i B, bo nawet w czacie tymczasowym nie wpisuję prawdziwych danych. Wyjaśnij prostym językiem, co znaczy zapis o kaucji, i wypisz pytania, które powinienem zadać prawnikowi.",
+      "dlaczego": "Anonimizujesz dane mimo trybu tymczasowego, a pytania do prawnika ustawiają AI jako pomoc, nie wyrocznię."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["historia-czatu", "pamiec-czatu", "prywatnosc-w-czacie", "prompt-systemowy"],
+  "zrodla": [
+    {
+      "nazwa": "OpenAI Help Center, Temporary Chat FAQ",
+      "url": "https://help.openai.com/en/articles/8914046-temporary-chat-faq"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

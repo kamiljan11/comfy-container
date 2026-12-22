@@ -5,6 +5,7 @@
   "krotko": "Rola, którą dajesz AI na początku polecenia.",
   "dluzej": "„Jesteś doświadczonym księgowym” sprawia, że AI mówi jak ktoś z tej branży i zwraca uwagę na inne rzeczy. Wie dalej to samo, zmienia się sposób mówienia i to, na co zwraca uwagę. Persona lekarza nie robi z AI lekarza.",
   "poCo": "Ta sama prośba daje odpowiedź na Twoim poziomie: dla dziecka, dla klienta albo dla fachowca.",
+  "przyAi": "Rola w poleceniu zmienia styl i to, na co AI zwraca uwagę, ale nie dodaje mu wiedzy ani gwarancji. Przy ważnych sprawach, jak prawo czy zdrowie, nadal sprawdzaj odpowiedź u prawdziwego fachowca.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

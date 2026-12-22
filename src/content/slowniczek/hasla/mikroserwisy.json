@@ -1,0 +1,38 @@
+{
+  "slug": "mikroserwisy",
+  "haslo": "mikroserwisy",
+  "en": "microservices",
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób budowy systemu z wielu małych, niezależnych programów, z których każdy robi jedną rzecz.",
+  "dluzej": "Zamiast jednego dużego programu jest kilka małych: osobny od logowania, od zamówień i od płatności. Każdy ma swoje dane, można go zmieniać i wdrażać osobno, a różne zespoły mogą pracować równolegle. W zamian programy muszą ze sobą rozmawiać przez sieć, a to oznacza więcej miejsc, które mogą zawieść, trudniejsze testowanie i większy koszt utrzymania.",
+  "poCo": "Gdy ktoś proponuje mikroserwisy, pytasz, jaki problem mają rozwiązać i czy zespół jest na tyle duży, żeby je utrzymać.",
+  "przyAi": "AI chętnie proponuje modną architekturę, także tam, gdzie nie jest potrzebna. Gdy usłyszysz o mikroserwisach, zapytaj, jaki problem mają rozwiązać, bo dla małego projektu to często zbędna praca.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebujemy mikroserwisów?",
+      "lepiej": "Jestem właścicielem firmy z aplikacją do zamówień, nad którą pracuje pięć osób. Wykonawca proponuje przejście na mikroserwisy. Zadaj mi pytania o skalę, zespół i częstotliwość wdrożeń, a potem oceń, czy to ma sens teraz. Wynik daj jako tabelę kosztów i korzyści oraz jedno zdanie rekomendacji, z warunkiem, kiedy wrócić do tematu.",
+      "dlaczego": "Prosisz o pytania przed oceną, więc rekomendacja wynika z Twojej sytuacji."
+    },
+    {
+      "slabo": "Jak je podzielić?",
+      "lepiej": "Mamy monolit z modułami: konta, katalog, zamówienia, płatności. Zaproponuj, który moduł wydzielić jako pierwszy do osobnej usługi, i opisz, jak będą wymieniać dane. Powód: płatności zmieniają się najczęściej i blokują resztę wdrożeń. Podaj trzy ryzyka tego kroku i sposób sprawdzenia, że zadziałał.",
+      "dlaczego": "Podajesz powód wyboru modułu, więc AI wskazuje granicę zgodną z potrzebą."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["monolit", "monolit-modularny", "api", "kolejka", "kontenery"],
+  "zrodla": [
+    {
+      "nazwa": "Martin Fowler, Microservices",
+      "url": "https://martinfowler.com/articles/microservices.html"
+    },
+    {
+      "nazwa": "Wikipedia, Microservices",
+      "url": "https://en.wikipedia.org/wiki/Microservices"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

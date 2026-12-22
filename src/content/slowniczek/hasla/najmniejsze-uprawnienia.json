@@ -6,7 +6,8 @@
   "krotko": "Każdy człowiek i program dostaje tylko tyle dostępu, ile potrzebuje do swojej pracy.",
   "dluzej": "Stażysta nie dostaje klucza do kasy, a program do wysyłania maili nie musi mieć wglądu do bazy klientów. Jeśli coś zostanie przejęte, szkody są ograniczone. Do tego dochodzi izolacja sieciowa: serwery rozmawiają tylko z tymi, z którymi muszą.",
   "poCo": "Prosząc o dostęp do systemu, pytasz o konkretny zakres, a nie „daj mi admina”. Przy AI ograniczasz, do czego agent ma dostęp.",
-  "kategoria": "architektura",
+  "przyAi": "Agent AI z pełnym dostępem może usunąć lub wysłać więcej, niż chciałeś. Dawaj mu dostęp tylko do folderu lub konta potrzebnego do zadania i najlepiej tylko do odczytu.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 3,
   "prompty": [
     {

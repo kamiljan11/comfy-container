@@ -6,7 +6,8 @@
   "krotko": "Podrobiony przez AI film, zdjęcie albo głos, który wygląda jak prawdziwa osoba.",
   "dluzej": "AI potrafi nauczyć się twarzy lub głosu z kilku nagrań i pokazać tę osobę, jak mówi coś, czego nigdy nie powiedziała. Bywa to żart albo film, ale też narzędzie oszustów. Im lepsza jakość, tym trudniej to poznać gołym okiem.",
   "poCo": "Zanim uwierzysz w nagranie, w którym ktoś sławny lub bliski prosi o pieniądze, sprawdzasz je innym kanałem. Dobra jakość nie jest dowodem prawdy.",
-  "kategoria": "rozmowa-z-ai",
+  "przyAi": "Przy filmie albo głosie, który prosi o pieniądze lub dane, zadzwoń na znany numer albo ustal z bliskimi hasło rodzinne. Realistyczne nagranie nie dowodzi, że to ta osoba, bo dziś taki głos da się podrobić.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 1,
   "prompty": [
     {

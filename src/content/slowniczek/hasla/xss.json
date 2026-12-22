@@ -6,7 +6,8 @@
   "krotko": "Atak, w którym ktoś podstawia na Twojej stronie własny kod, a przeglądarka odwiedzającego go uruchamia.",
   "dluzej": "Gdy strona wstawia tekst od użytkownika (komentarz, imię) bez sprawdzenia, atakujący może w nim ukryć skrypt. Przeglądarka innej osoby uruchomi go tak, jakby był częścią strony. Może to przejąć zalogowanie ofiary (sesję) albo ukraść dane. Obrona to zawsze traktowanie wpisanego tekstu jak tekstu, nie jak kodu.",
   "poCo": "Przy audycie lub prośbie do AI o formularz XSS jest jednym z pierwszych punktów do sprawdzenia. Wiesz wtedy, o co zapytać.",
-  "kategoria": "budowanie-z-ai",
+  "przyAi": "Kod od AI potrafi wstawić na stronę tekst użytkownika bez zabezpieczenia. Poproś o sprawdzenie, czy wszystko, co wpisują odwiedzający, jest bezpiecznie wyświetlane, i przetestuj to w formularzach.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 3,
   "prompty": [
     {

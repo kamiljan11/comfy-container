@@ -6,6 +6,7 @@
   "krotko": "Umiejętność zajrzenia do systemu i zobaczenia, co się w nim dzieje i dlaczego.",
   "dluzej": "Obserwowalność to logi, wskaźniki i ślady zapytań, czyli zapis drogi pojedynczego zapytania przez kolejne części systemu. Razem pozwalają ustalić, dlaczego coś nie działa, bez zgadywania. Monitoring mówi, że system padł. Obserwowalność pomaga ustalić, gdzie i z jakiego powodu.",
   "poCo": "Gdy użytkownicy zgłaszają błąd, którego nie da się powtórzyć, bez obserwowalności szukasz po omacku.",
+  "przyAi": "Gdy AI jest częścią aplikacji, odpowiedzi bywają różne i trudne do powtórzenia. Zapisy rozmów i błędów pozwalają zobaczyć, co model dostał i co odpowiedział, gdy użytkownik zgłasza problem.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

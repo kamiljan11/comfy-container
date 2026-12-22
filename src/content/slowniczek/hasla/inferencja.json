@@ -6,6 +6,7 @@
   "krotko": "Moment, w którym gotowy model odpowiada na pytanie. Za to się płaci przy każdym użyciu.",
   "dluzej": "Trenowanie modelu to nauka, a inferencja to jego praca: dostaje pytanie i generuje odpowiedź. Każda taka odpowiedź zużywa moc obliczeniową. Dlatego w ofertach pojawia się „koszt inferencji”, zwykle liczony od ilości przetworzonego tekstu.",
   "poCo": "Gdy liczysz koszt narzędzia AI, liczysz inferencje: ile zapytań dziennie, jak długie. Mały błąd w założeniu potrafi zmienić rachunek wiele razy.",
+  "przyAi": "Płacisz za każde użycie modelu, więc koszt narzędzia z AI zależy od liczby i długości zapytań. Przed wdrożeniem policz, ile ich będzie dziennie, bo mały błąd w założeniu zmienia rachunek wielokrotnie.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -112,6 +112,4 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
 - PRECACHE_MAX = 400 (src/lib/slowniczek/pwa.ts): above it no entry page is stored up front, only visited ones. At ~350 entries decide: raise it or store only the A-Z list.
 - /slowniczek EN (PR C, asked by Kamil via the course session): add en.ts for the UI and English fields for every entry, a test that fails when an EN field is missing, an e2e check that ?lang=en shows no Polish, and hreflang. Until it lands, ?lang=en shows a mixed page.
 - /slowniczek with 300+ entries (PR D): measure first (page length on a 375 px phone, number of scrolls to reach "w", precache over mobile data), then a design doc; Kamil picks the option.
-- /slowniczek aliases: about 30 "near misses" from the glossary comparison (for example kontekst + "okno kontekstowe", losowosc-odpowiedzi + "temperatura") need a schema field for a second name. The list is in the glossary-candidates research of 21.12.
 - /slowniczek, for Kamil to decide: keep or drop "recenzja-wielodzialowa" and "tier-ryzyka" (terms from our own PG process, not industry terms); "dług technologiczny" or "dług techniczny"; a lawyer to read rodo, ai-act, cookies, kary-umowne, prawa-autorskie and nda.
-

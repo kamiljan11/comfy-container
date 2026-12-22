@@ -6,6 +6,7 @@
   "krotko": "Jedno wspólne wejście do wielu usług, które sprawdza, kto pyta, i kieruje dalej.",
   "dluzej": "Zamiast kilku adresów dla kilku usług aplikacja łączy się z jednym. Brama sprawdza, czy pytający ma prawo, pilnuje limitów zapytań i przekazuje pytanie do właściwej usługi. Można tam też zbierać statystyki i zmieniać usługi bez wiedzy aplikacji.",
   "poCo": "Rozumiesz, po co wykonawca dokłada jeszcze jedną warstwę, i wiesz, że przy małym systemie bramy zwykle nie potrzebujesz.",
+  "przyAi": "Gdy w ofercie albo w kodzie od AI pojawia się brama API, oznacza to jedno miejsce wejścia do usług, na przykład do modelu AI. Możesz zapytać, czy przy tak małym systemie ta dodatkowa warstwa jest potrzebna.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

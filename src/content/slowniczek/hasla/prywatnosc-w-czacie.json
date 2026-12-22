@@ -6,7 +6,8 @@
   "krotko": "To, co wpisujesz do czatu, trafia na serwery firmy, więc pomyśl, zanim wkleisz.",
   "dluzej": "Zależnie od czatu i ustawień rozmowy mogą być przechowywane, przeglądane przez ludzi albo użyte do uczenia kolejnych wersji AI. W wielu czatach część z tego da się wyłączyć w ustawieniach. Zasada: nie wpisuj niczego, czego nie powiedziałbyś na głos w tramwaju.",
   "poCo": "Nie wklejasz haseł, numerów kart, PESEL-u ani danych klientów. Gdy musisz pokazać dokument, zamieniasz nazwiska na przykład na „Pan X”.",
-  "kategoria": "rozmowa-z-ai",
+  "przyAi": "Wpisane do czatu dane trafiają do firmy, która go prowadzi, a zależnie od ustawień mogą być przeglądane lub służyć do uczenia. Przed wklejeniem dokumentu usuń nazwiska, numery i hasła i sprawdź ustawienia prywatności.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 1,
   "prompty": [
     {

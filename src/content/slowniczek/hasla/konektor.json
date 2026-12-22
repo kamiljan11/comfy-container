@@ -6,6 +6,7 @@
   "krotko": "Połączenie, dzięki któremu czat może zajrzeć do innej aplikacji, na przykład do poczty lub kalendarza.",
   "dluzej": "Normalnie czat widzi tylko to, co mu napiszesz. Konektor pozwala mu, za Twoją zgodą, odczytać dane z innej usługi: pocztę, dysk lub kalendarz. Dzięki temu pytasz o swoje sprawy, nie przeklejając ich ręcznie.",
   "poCo": "Przed połączeniem sprawdzasz, do czego dokładnie konektor ma dostęp i czy może tylko czytać, czy też zmieniać. Dostęp możesz odebrać w ustawieniach.",
+  "przyAi": "Konektor daje czatowi wgląd w poczty, kalendarz lub pliki. Sprawdź, czy dostęp jest tylko do odczytu, czy też do zmian, bo AI z prawem zapisu może coś usunąć albo wysłać w Twoim imieniu.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -85,6 +85,16 @@ describe("searchEntries", () => {
   it("matches the English name", () => {
     expect(searchEntries(L, { ...all, q: "programming" }).map((x) => x.slug)).toEqual(["api"]);
   });
+  it("finds an entry by its other name, ranked like a headword", () => {
+    const k = e("kontekst", "kontekst", { inaczej: ["okno kontekstowe"] });
+    const other = e("inne", "inne", { krotko: "mieści się w oknie kontekstowym" });
+    const r = searchEntries([other, k], { ...all, q: "okno kontekstowe" });
+    expect(r.map((x) => x.slug)).toEqual(["kontekst"]);
+    expect(searchEntries([other, k], { ...all, q: "okn" }).map((x) => x.slug)).toEqual([
+      "kontekst",
+      "inne",
+    ]);
+  });
   it("filters by category and level", () => {
     expect(searchEntries(L, { ...all, category: "budowanie-z-ai" }).map((x) => x.slug)).toEqual([
       "api",
@@ -169,6 +179,11 @@ describe("pickRandom", () => {
 });
 
 describe("linkMentions", () => {
+  it("links a mention of another name to its entry", () => {
+    const k = e("kontekst", "kontekst", { inaczej: ["okno kontekstowe"] });
+    const out = linkMentions("Zmieści się w okno kontekstowe modelu.", [k], "x");
+    expect(out).toContainEqual({ slug: "kontekst", text: "okno kontekstowe" });
+  });
   const all = [
     e("kolejka", "kolejka", { en: "queue" }),
     e("model-ai", "model AI"),

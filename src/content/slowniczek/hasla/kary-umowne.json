@@ -6,6 +6,7 @@
   "krotko": "Kwota z umowy, którą płaci strona, która nie dotrzymała ustalonego warunku, na przykład terminu.",
   "dluzej": "Umowa może z góry mówić, ile zapłaci wykonawca za każdy dzień spóźnienia albo za nieusunięty błąd. Dzięki temu nie trzeba wyliczać szkody. W Polsce karę umowną zastrzega się za obowiązki inne niż zapłata pieniędzy, na przykład termin czy jakość. Szczegóły zależą od umowy, więc przy większych projektach sprawdza je prawnik.",
   "poCo": "Wiesz, o co pytać przed podpisaniem: za co jest kara, ile, od jakiego dnia i czy jest limit.",
+  "przyAi": "Gdy wykonawca używa AI, termin łatwo opisać słowami \"gotowe\", które każdy rozumie inaczej. Zapisz w umowie warunki odbioru, które da się sprawdzić, i dopiero do nich przypisz karę.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

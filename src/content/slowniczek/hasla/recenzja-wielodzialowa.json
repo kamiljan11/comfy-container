@@ -5,6 +5,7 @@
   "krotko": "Przegląd zmiany przez kilku niezależnych recenzentów, każdy patrzy na inny obszar.",
   "dluzej": "Zamiast jednej osoby sprawdzającej wszystko kilku recenzentów, często agentów AI, patrzy osobno: jeden na bezpieczeństwo, inny na dane, inny na wygląd. Każdy zaczyna z czystą głową i nie widzi opinii pozostałych. Potem uwagi się zbiera i porównuje.",
   "poCo": "Jedna recenzja przeoczy to, co zauważy ktoś patrzący pod innym kątem. Przy płatnościach i danych to tańsze niż błąd na produkcji.",
+  "przyAi": "Kod napisany przez AI sprawdzany przez ten sam model często przechodzi bez uwag. Osobny agent o innym zadaniu, na przykład bezpieczeństwo lub dane, startujący z czystym kontekstem, wyłapie więcej.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

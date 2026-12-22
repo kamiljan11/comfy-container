@@ -6,6 +6,7 @@
   "krotko": "Dokument, zdjęcie albo arkusz wgrany do rozmowy, żeby AI go przeczytało.",
   "dluzej": "Fachowo to załącznik. Do wielu czatów wrzucisz PDF, zdjęcie dokumentu, arkusz albo prezentację, zwykle przez ikonę spinacza albo plusa. AI czyta treść i odpowiada na jej podstawie. Może coś źle odczytać, szczególnie z niewyraźnego zdjęcia.",
   "poCo": "Oszczędzasz przepisywanie i dostajesz streszczenie, ale ważne liczby sprawdzasz na oryginale, a danych osobowych nie wrzucasz bez potrzeby.",
+  "przyAi": "AI czyta załącznik, ale może przeoczyć tabelę, przekręcić liczbę albo odpowiedzieć z ogólnej wiedzy zamiast z dokumentu. Poproś o wskazanie fragmentu, z którego pochodzi odpowiedź, i sprawdź go.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

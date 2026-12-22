@@ -7,6 +7,7 @@
   "krotko": "Sieć serwerów rozstawionych po świecie, które trzymają kopie plików strony, np. zdjęć, blisko odwiedzającego.",
   "dluzej": "Zamiast wysyłać zdjęcia z jednego serwera w Polsce do kogoś w Australii, CDN odsyła je z najbliższego punktu. Strona ładuje się szybciej, a główny serwer ma mniej pracy. Najlepiej działa dla obrazów, filmów i plików, które rzadko się zmieniają. Dane zmienne, np. koszyk, i tak idą z głównego serwera.",
   "poCo": "Gdy strona jest wolna dla odwiedzających z daleka, wiesz, że jedną z odpowiedzi jest CDN.",
+  "przyAi": "AI często wstawia w kod zewnętrzne adresy do bibliotek czy czcionek, które działają przez taką sieć. Sprawdź, skąd strona pobiera pliki. Jeśli ta usługa padnie albo zmieni adres, strona przestanie działać.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

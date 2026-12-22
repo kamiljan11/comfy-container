@@ -6,6 +6,7 @@
   "krotko": "Funkcja czatu, w której AI przed odpowiedzią sprawdza strony w internecie.",
   "dluzej": "Sam model zna tylko to, czego nauczył się do pewnego dnia. Gdy ma włączone wyszukiwanie, wpisuje pytanie do wyszukiwarki, czyta kilka znalezionych stron i odpowiada na ich podstawie, zwykle z linkami. Może trafić na słabe źródło. Nie każdy czat ma tę funkcję, a czasem trzeba ją włączyć w ustawieniach lub poprosić o nią w pytaniu.",
   "poCo": "Przy cenach, przepisach, kursach i nowościach prosisz o wyszukanie, zamiast dostać odpowiedź z pamięci modelu.",
+  "przyAi": "Bez tej funkcji model odpowiada z tego, czego się nauczył, więc może nie znać nowych cen czy zmian w prawie. Włącz wyszukiwanie przy aktualnych sprawach i otwórz pokazane strony.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

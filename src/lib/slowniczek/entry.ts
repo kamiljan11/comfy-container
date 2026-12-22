@@ -22,6 +22,10 @@ export const CATEGORIES = {
     hint: "Gdy program wychodzi do ludzi i ma działać dalej.",
   },
   architektura: { label: "Architektura", hint: "Z czego składa się większy system." },
+  bezpieczenstwo: {
+    label: "Bezpieczeństwo",
+    hint: "Jak nie dać się oszukać i nie stracić danych ani dostępu.",
+  },
   technologie: {
     label: "Technologie",
     hint: "Nazwy narzędzi i protokołów, które słyszysz od fachowców.",
@@ -45,10 +49,15 @@ export const entrySchema = z
     en: text(80).optional(),
     /** How to say it, Polish respelling without slashes: "fju szot". Only for foreign words. */
     wymowa: text(60).optional(),
+    /** Other names people use for the same thing ("okno kontekstowe" for kontekst): found by search. */
+    inaczej: z.array(text(60)).min(1).max(6).optional(),
     czescMowy: z.enum(["rzecz.", "czas.", "przym.", "skrót"]),
     krotko: text(140),
     dluzej: text(600),
     poCo: text(300),
+    /** Why the word matters when working with AI (Kamil 2026-12-22): every entry has one, also the
+     * words further from AI. Optional in the schema, required by entries.test.ts. */
+    przyAi: text(300).optional(),
     kategoria: z.enum(CATEGORY_IDS as [CategoryId, ...CategoryId[]]),
     poziom: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     prompty: z

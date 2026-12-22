@@ -6,6 +6,7 @@
   "krotko": "Gotowy kawałek kodu napisany przez kogoś innego, który wstawiasz do swojego programu.",
   "dluzej": "Zamiast pisać od zera kalendarz czy wysyłanie maili, programista dołącza bibliotekę. Oszczędza to czas. Trzeba tylko pilnować, czy biblioteka jest zaufana i aktualizowana, bo jej błąd staje się Twoim błędem. Programiści mówią też „paczka” albo „zależność”.",
   "poCo": "Gdy AI dodaje do projektu nową bibliotekę, pytasz: po co, kto ją utrzymuje i czy bez niej się nie obejdzie.",
+  "przyAi": "AI chętnie dodaje biblioteki, także takie, które nie istnieją albo są porzucone. Sprawdź, czy dana biblioteka naprawdę istnieje, czy jest utrzymywana, i poproś AI o wersję bez niej, jeśli to prosta rzecz.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

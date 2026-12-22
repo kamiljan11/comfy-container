@@ -6,6 +6,7 @@
   "krotko": "Osoba lub praca, która dba, żeby program dało się bezpiecznie wypuścić i żeby działał na serwerze.",
   "dluzej": "Programiści tworzą kod, a DevOps zajmuje się tym, co dzieje się dalej: serwery, automatyczne wdrożenia, kopie zapasowe, alarmy, koszty infrastruktury. Dobrze ustawione wdrożenie to jedno kliknięcie albo samo po zatwierdzeniu zmiany.",
   "poCo": "Wiesz, kogo pytać o serwery, kopie zapasowe i wdrożenia. W małym projekcie te zadania często mają sami programiści.",
+  "przyAi": "AI napisze skrypty wdrożenia i konfigurację serwera, ale błąd tam może wyłączyć stronę lub otworzyć dane światu. Takie rzeczy powinien przejrzeć ktoś, kto rozumie serwery, zanim trafią do działającego systemu.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Wybór mniejszego albo większego modelu AI zależnie od tego, jak trudne jest zadanie.",
   "dluzej": "Do prostych rzeczy, jak sortowanie czy krótkie streszczenie, wystarcza tańszy i szybszy model. Do trudnych, jak planowanie czy szukanie błędu, bierzesz mocniejszy. System może to robić sam, kierując każde zadanie do odpowiedniego modelu.",
   "poCo": "Płacisz mniej i czekasz krócej, a ciężki model zostaje tam, gdzie naprawdę jest potrzebny.",
+  "przyAi": "Nie każde zadanie wymaga najmocniejszego modelu. Do krótkich, prostych próśb, jak streszczenia i szkice, wystarczy mniejszy, tańszy. Trudniejsze rozumowanie zostaw większemu i porównaj wyniki na swoich przykładach.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

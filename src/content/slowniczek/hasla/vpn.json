@@ -1,0 +1,40 @@
+{
+  "slug": "vpn",
+  "haslo": "VPN",
+  "en": "virtual private network",
+  "wymowa": "wi-pi-en",
+  "czescMowy": "skrót",
+  "krotko": "Zaszyfrowany tunel między Twoim urządzeniem a serwerem, przez który idzie ruch do internetu albo do sieci firmy.",
+  "dluzej": "Po włączeniu VPN Twój ruch trafia najpierw zaszyfrowanym łączem do serwera VPN, a dopiero stamtąd do strony. Strona widzi adres serwera VPN zamiast Twojego, a osoba podsłuchująca Wi-Fi w kawiarni widzi tylko zaszyfrowane dane. Zaufanie przenosisz jednak na dostawcę VPN, który widzi to, co inaczej widziałby Twój operator internetu. VPN nie zatrzyma phishingu ani złośliwego programu i nie czyni Cię anonimowym.",
+  "poCo": "Wiesz, kiedy VPN pomaga (publiczne Wi-Fi, dostęp do sieci firmy), a kiedy to tylko obietnica z reklamy.",
+  "przyAi": "VPN zaszyfruje połączenie, ale nie zmieni tego, co sam wpiszesz do czatu. Dane wrażliwe do narzędzi AI wklejasz według zasad dostawcy, a nie dlatego, że masz VPN.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy potrzebuję VPN?",
+      "lepiej": "Często pracuję z kawiarni i hoteli i loguję się do poczty i banku. Mam laptop i telefon. Wyjaśnij, przed czym VPN realnie mnie chroni, a przed czym nie, skoro większość stron ma już szyfrowanie. Napisz, kiedy jego użycie ma sens, i podaj pytania do dostawcy, żeby nie kupić reklamowych obietnic.",
+      "dlaczego": "Opisujesz sytuację i prosisz o granice ochrony, więc nie kupujesz na ślepo."
+    },
+    {
+      "slabo": "Skonfiguruj VPN.",
+      "lepiej": "Prowadzę firmę z sześcioma osobami, a część pracuje zdalnie i potrzebuje dostępu do plików na serwerze w biurze. Wyjaśnij nietechnicznie, czym jest VPN firmowy i jakie są alternatywy, a potem przygotuj listę pytań do informatyka, który to wdroży: kto ma dostęp, jak go odbieramy odchodzącym, jak wygląda awaria.",
+      "dlaczego": "Prosisz o pytania do wykonawcy, więc rozmowa z nim jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "VPN-y dzielą się na firmowe, dające dostęp do sieci biurowej, i konsumenckie, zmieniające widoczny adres. Działają na protokołach takich jak WireGuard czy OpenVPN."
+    }
+  ],
+  "powiazane": ["szyfrowanie", "firewall", "url-i-https", "phishing", "domena-dns-tls"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Virtual private network",
+      "url": "https://en.wikipedia.org/wiki/Virtual_private_network"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

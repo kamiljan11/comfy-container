@@ -6,6 +6,7 @@
   "krotko": "Link albo nazwa dokumentu, z którego AI wzięło informację, żebyś mógł to sprawdzić.",
   "dluzej": "Czat może podać, skąd coś wie: adres strony, tytuł dokumentu, numer strony. Samo podanie źródła nie jest dowodem. AI potrafi wskazać stronę, która nie istnieje, albo taką, która mówi coś innego. Dopiero klik i przeczytanie potwierdzają odpowiedź.",
   "poCo": "Przy zdrowiu, pieniądzach i urzędach prosisz o źródło i klikasz w nie, zanim cokolwiek zrobisz.",
+  "przyAi": "AI może podać link, który nie istnieje, albo przypisać tekstowi coś, czego tam nie ma. Otwórz źródło i znajdź w nim potwierdzenie tego zdania, zanim oprzesz na nim decyzję.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

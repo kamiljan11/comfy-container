@@ -5,6 +5,7 @@
   "krotko": "Programista od części niewidocznej dla użytkownika: serwera, danych i logiki.",
   "dluzej": "Pracuje nad tym, co dzieje się za ekranem: zapisem zamówień, logowaniem, bazą danych, połączeniami z innymi systemami. Użytkownik nie widzi jego pracy, dopóki coś nie przestanie działać.",
   "poCo": "Wiesz, kogo szukać, gdy potrzebujesz bazy, logowania, płatności albo połączenia z innym systemem.",
+  "przyAi": "Gdy AI pisze logikę po stronie serwera, zwykle dotyka danych, haseł i płatności, więc błędy kosztują więcej niż na ekranie. Ten kod ktoś doświadczony powinien przejrzeć, zanim trafi do prawdziwych użytkowników.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Jeden wspólny opis klienta, zamówienia i innych pojęć, do którego tłumaczą się wszystkie systemy.",
   "dluzej": "Gdy łączysz kilka systemów, każdy nazywa klienta inaczej i trzyma inne pola. Zamiast tłumaczyć każdy z każdym, ustalasz jeden wspólny model. Każdy system tłumaczy się tylko do niego i z niego. Dodanie kolejnego systemu to jedno nowe tłumaczenie, a nie kilka.",
   "poCo": "Przy integracjach pytasz, czy jest jeden wspólny model, żeby nie mnożyć powiązań między systemami.",
+  "przyAi": "Gdy kilka systemów ma ze sobą rozmawiać, łatwo skończyć z osobnym tłumaczeniem dla każdej pary, także przy kodzie od AI. Poproś o jeden wspólny opis pojęć: zmiany robisz wtedy w jednym miejscu.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

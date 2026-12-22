@@ -6,6 +6,7 @@
   "krotko": "Zlecanie programowi powtarzalnych czynności, które ktoś robił ręcznie.",
   "dluzej": "Gdy w firmie kopiujesz dane między mailem, arkuszem i systemem, ten proces da się zautomatyzować. Robią to narzędzia typu n8n, które łączą aplikacje przez ich API, albo programy RPA (roboty programowe), które klikają w ekranach jak człowiek. Często to prostsze i tańsze niż pisanie własnej aplikacji.",
   "poCo": "Przed zleceniem aplikacji zapytaj, czy problem nie rozwiąże prosta automatyzacja. Oszczędza to tygodnie pracy i budżet.",
+  "przyAi": "AI potrafi być jednym z kroków automatyzacji, na przykład czytać maile i sortować je. Zacznij od opisu kroków, które dziś robisz ręcznie. Pewne kroki najlepiej zostawić ze stałymi regułami, a nie z AI.",
   "kategoria": "technologie",
   "poziom": 2,
   "prompty": [

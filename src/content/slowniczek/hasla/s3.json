@@ -7,6 +7,7 @@
   "krotko": "Magazyn plików w internecie: zdjęcia, PDF-y i filmy trzymane poza Twoim serwerem.",
   "dluzej": "S3 to usługa Amazona do przechowywania plików, a R2 to podobna usługa Cloudflare. Obie rozumieją ten sam sposób zapisu i odczytu plików, więc programy często działają z jedną i z drugą. Pliki mają adresy, można je udostępniać publicznie albo prywatnie.",
   "poCo": "Gdy wykonawca mówi, że zdjęcia idą do S3 albo R2, wiesz, że to magazyn plików, a to, czy pliki są prywatne i ile to kosztuje, zależy od ustawień i ruchu.",
+  "przyAi": "AI przy budowie programu z plikami często proponuje taki magazyn. Poproś o prywatne pliki i dostęp tylko przez zalogowanych, bo źle ustawiony magazyn bywa publiczny, a kosztuje także przy dużym ruchu.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

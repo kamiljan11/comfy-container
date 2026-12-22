@@ -1,0 +1,43 @@
+{
+  "slug": "kotlin",
+  "haslo": "Kotlin",
+  "en": "Kotlin",
+  "czescMowy": "rzecz.",
+  "krotko": "Język programowania wspierany przez Google jako jeden z głównych do aplikacji na Androida, używany też na serwerach.",
+  "dluzej": "Kotlin powstał w firmie JetBrains i działa na maszynie wirtualnej Javy, więc może korzystać z kodu napisanego w Javie. Jest zwięźlejszy od niej i ma wbudowane zabezpieczenia przed częstym błędem pustej wartości. Używa się go na serwerze, a w wersji Kotlin Multiplatform część kodu może być wspólna dla Androida, iPhone'a i serwera.",
+  "poCo": "Gdy wykonawca wycenia „aplikację natywną na Androida”, zwykle chodzi o Kotlina, więc wiesz, czego się spodziewać i o co pytać.",
+  "przyAi": "AI napisze w Kotlinie ekrany i logikę aplikacji na Androida, ale zbudowanie i sprawdzenie jej wymaga osobnych narzędzi. Poproś o kod zgodny z bieżącym stylem Androida, bo starsze wzorce w odpowiedziach AI to częsty problem.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz aplikację na Androida.",
+      "lepiej": "Jestem właścicielem małej siłowni i chcę prostą aplikację na Androida do rezerwacji zajęć. Nie programuję. Zaproponuj, jak z AI zbudować wersję próbną w Kotlinie: jaki program zainstalować, jak uruchomić aplikację na telefonie i co po drodze najczęściej sprawia kłopot. Na końcu napisz, kiedy warto przekazać projekt profesjonalistom i dlaczego.",
+      "dlaczego": "Podajesz cel i poziom wiedzy oraz prosisz o granicę samodzielnej pracy, więc plan jest realistyczny."
+    },
+    {
+      "slabo": "Czy Kotlin czy Java?",
+      "lepiej": "Mamy starą aplikację na Androida w Javie, a wykonawca proponuje pisanie nowych funkcji w Kotlinie. Wyjaśnij, czy oba języki mogą działać w jednym projekcie, jakie są plusy i ryzyka takiego miksu i jak to wpływa na koszty utrzymania. Jestem osobą zamawiającą, więc przygotuj trzy pytania do wykonawcy.",
+      "dlaczego": "Opisujesz stan projektu i swoją rolę, więc dostajesz konkretne pytania zamiast ogólnego porównania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Współprogramy (korutyny) pozwalają wygodnie pisać kod, który czeka na sieć lub bazę, bez blokowania reszty programu."
+    }
+  ],
+  "powiazane": ["java", "aplikacja-natywna", "swift", "mobile-developer", "jezyk-programowania"],
+  "zrodla": [
+    {
+      "nazwa": "Kotlin, oficjalna strona",
+      "url": "https://kotlinlang.org/"
+    },
+    {
+      "nazwa": "Android Developers, Kotlin",
+      "url": "https://developer.android.com/kotlin"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

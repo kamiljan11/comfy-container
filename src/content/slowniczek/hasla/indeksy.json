@@ -6,6 +6,7 @@
   "krotko": "Spis ułatwiający bazie szybkie znalezienie danych, jak skorowidz w książce.",
   "dluzej": "Bez indeksu baza przy wyszukiwaniu może przeglądać wszystko po kolei. Z indeksem zagląda do skorowidza i od razu wie, gdzie szukać. Zapytania są szybsze, ale indeks zajmuje miejsce i spowalnia zapisywanie, więc nie zakłada się go na wszystko.",
   "poCo": "Gdy strona zwalnia wraz ze wzrostem danych, pytasz, czy są indeksy tam, gdzie się często szuka.",
+  "przyAi": "AI zbuduje bazę, która działa szybko na pięciu rekordach i wolno na pięciu milionach. Gdy strona zwalnia wraz z danymi, poproś o sprawdzenie, czy tam, gdzie często szukasz, są indeksy.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

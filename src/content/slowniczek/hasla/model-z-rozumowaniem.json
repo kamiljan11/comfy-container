@@ -2,10 +2,12 @@
   "slug": "model-z-rozumowaniem",
   "haslo": "model z rozumowaniem",
   "en": "reasoning model",
+  "inaczej": ["reasoning", "tryb myślenia", "extended thinking"],
   "czescMowy": "rzecz.",
   "krotko": "Tryb albo model AI, który przed odpowiedzią dłużej się zastanawia.",
   "dluzej": "Zwykły czat odpowiada od razu. Model z rozumowaniem najpierw rozpisuje sobie problem po cichu, krok po kroku, i dopiero potem podaje wynik. Odpowiedź przychodzi wolniej, za to przy liczeniu, planowaniu i trudnych pytaniach zwykle jest lepsza.",
   "poCo": "Wiesz, kiedy włączyć ten tryb (trudne zadanie) i kiedy go nie trzeba (proste pytanie, tłumaczenie zdania).",
+  "przyAi": "Do trudnych zadań, jak liczenie, planowanie czy analiza, włącz tryb z dłuższym namysłem. Przy prostych pytaniach i tłumaczeniu zdań tylko wydłuża to czas oczekiwania.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

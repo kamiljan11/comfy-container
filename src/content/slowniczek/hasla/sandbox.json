@@ -1,0 +1,40 @@
+{
+  "slug": "sandbox",
+  "haslo": "sandbox",
+  "en": "sandbox",
+  "wymowa": "sendboks",
+  "czescMowy": "rzecz.",
+  "krotko": "Piaskownica: odizolowane miejsce, w którym program, na przykład AI, uruchamia kod bez dostępu do reszty komputera.",
+  "dluzej": "Gdy AI w czacie liczy w Pythonie albo rysuje wykres, kod zwykle nie leci na Twój komputer. Działa w zamkniętym środowisku z własnymi plikami, limitem czasu i pamięci, a często bez dostępu do internetu. Po sesji środowisko można skasować. Jeśli kod się wywali albo zrobi coś głupiego, szkoda zostaje w piaskownicy. Izolacja zmniejsza ryzyko, ale go nie znosi, a zakres ograniczeń zależy od produktu.",
+  "poCo": "Wiesz, dlaczego AI może bezpiecznie uruchamiać kod i dlaczego pliki z takiej sesji znikają, a Twoich dokumentów w niej nie widać.",
+  "przyAi": "W piaskownicy AI może uruchamiać kod bez dostępu do Twoich plików, więc pomyłka mniej kosztuje. Agent działający bezpośrednio na Twoim komputerze lub serwerze takiej ochrony nie ma, więc ogranicz mu uprawnienia.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przelicz to.",
+      "lepiej": "Wklejam plik z miesięcznymi kosztami mojej firmy. Uruchom analizę w swoim środowisku do kodu, policz sumy i średnią dla każdej kategorii i pokaż wykres. Pokaż też kod, który uruchomiłeś, żebym mógł sprawdzić, że liczby nie są zgadnięte. Wynik chcę jako tabelę i jeden wykres słupkowy.",
+      "dlaczego": "Prosisz o policzenie kodem i pokazanie kodu, więc wynik da się sprawdzić."
+    },
+    {
+      "slabo": "Zapisz to na dysku.",
+      "lepiej": "Wczoraj prosiłem Cię o raport w Excelu, a dziś link do pliku już nie działa. Wyjaśnij, czy pliki z Twojego środowiska do kodu znikają po zakończeniu sesji, i co mam robić, żeby nie tracić wyników: co pobrać od razu i w jakim formacie.",
+      "dlaczego": "Pytasz o zachowanie środowiska, więc dostajesz wskazówkę, kiedy pobrać plik."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Piaskownice budują się z kontenerów, maszyn wirtualnych albo ograniczeń jądra systemu i różnią się siłą izolacji. Agent z dostępem do sieci i sekretów nadal może wyciec dane."
+    }
+  ],
+  "powiazane": ["terminal", "prompt-injection", "agent-ai", "kontenery", "srodowisko-testowe"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Sandbox (computer security)",
+      "url": "https://en.wikipedia.org/wiki/Sandbox_(computer_security)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

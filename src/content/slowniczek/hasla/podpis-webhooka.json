@@ -6,6 +6,7 @@
   "krotko": "Sprawdzenie, czy wiadomość od usługi naprawdę pochodzi od niej, a nie od oszusta.",
   "dluzej": "Webhook to adres, na który usługa, na przykład płatności, wysyła powiadomienia. Każdy mógłby tam przysłać fałszywe „zapłacono”. Dlatego wiadomość ma podpis wyliczony z jej treści i sekretu, który znasz tylko Ty i usługa. Twój program liczy go sam i porównuje: zgodny podpis znaczy, że wiadomość jest prawdziwa i nikt jej po drodze nie zmienił.",
   "poCo": "Wiesz, że bez tego sprawdzenia ktoś może udać płatność i dostać towar za darmo. Pytasz wykonawcę, czy to jest zrobione.",
+  "przyAi": "AI piszące obsługę płatności potrafi przyjąć każde powiadomienie bez sprawdzania nadawcy. Poproś wprost o weryfikację podpisu i sprawdź, czy kod odrzuca wiadomość z błędnym podpisem.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

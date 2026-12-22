@@ -6,6 +6,7 @@
   "krotko": "Program, który nauczył się z ogromu tekstów i na tej podstawie układa odpowiedzi.",
   "dluzej": "Model to „mózg” czatu. Dostał do przeczytania ogromną liczbę tekstów i nauczył się, jakie słowa zwykle idą po sobie. Dlatego pisze gładko, ale nie sprawdza sam, czy to prawda. Czat to okienko do rozmowy, a model to to, co w środku odpowiada.",
   "poCo": "Gdy ktoś mówi „ten model jest lepszy”, wiesz, że chodzi o silnik pod czatem. Różne modele są różnie dobre, szybkie i drogie.",
+  "przyAi": "Nazwa modelu pod czatem decyduje o jakości odpowiedzi, szybkości i cenie. Gdy ktoś mówi, że jakiś model jest lepszy, pytasz, do jakiego zadania, bo do prostych spraw wystarcza tańszy.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

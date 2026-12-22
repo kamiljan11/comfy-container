@@ -6,6 +6,7 @@
   "krotko": "Framework Microsoftu do budowania aplikacji webowych i API w języku C#.",
   "dluzej": "To jedna z popularnych technologii do pisania części serwerowej, szczególnie w firmach. Działa na Windowsie, Linuksie i w kontenerach. Zbudujesz w niej stronę, API albo cały system.",
   "poCo": "Gdy software house proponuje ten stos, wiesz, że to technologia z ekosystemu .NET i że szukasz programistów C#.",
+  "przyAi": "AI zna ten framework i napisze w nim kod, ale wybór technologii wpływa na to, kto go później utrzyma. Jeśli dostajesz taki projekt, zapytaj wykonawcę, kto poprawi kod napisany z pomocą AI, gdy coś się zepsuje.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

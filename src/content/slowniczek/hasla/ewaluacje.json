@@ -2,10 +2,12 @@
   "slug": "ewaluacje",
   "haslo": "ewaluacje",
   "en": "evals",
+  "inaczej": ["ewale"],
   "czescMowy": "rzecz.",
   "krotko": "Zestaw pytań z oczekiwanymi odpowiedziami albo zasadami oceny, którym sprawdza się, czy AI działa dobrze.",
   "dluzej": "Ewaluacje, po angielsku evals, to jak sprawdzian dla modelu. Masz kilkadziesiąt typowych pytań i wiesz, jaka odpowiedź jest dobra. Po każdej zmianie promptu albo modelu puszczasz sprawdzian i widzisz, czy jest lepiej, czy gorzej.",
   "poCo": "Bez ewaluacji ocenisz poprawkę na wyczucie. Z nimi masz liczby, zanim klient zauważy pogorszenie.",
+  "przyAi": "Przed zmianą polecenia lub modelu spisz kilkanaście typowych pytań i dobrych odpowiedzi. Po zmianie sprawdzisz je ponownie. Bez tego łatwo uznać odpowiedź za lepszą po jednym udanym przykładzie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Mała, stała kontrola, czy program żyje i działa.",
   "dluzej": "Specjalny adres w aplikacji odpowiada „ok”, gdy wszystko gra, a błędem, gdy nie. Monitoring albo system wdrożeniowy pyta go regularnie, na przykład co minutę. Przy awarii wysyła alarm albo sam restartuje usługę.",
   "poCo": "Dowiadujesz się o awarii od systemu, a nie od klienta. Możesz też zapytać, co ta kontrola dokładnie sprawdza: sam proces czy też bazę.",
+  "przyAi": "Aplikacje budowane z AI potrafią cicho przestać działać. Poproś o taką kontrolę z alarmem i zapytaj, co dokładnie sprawdza, bo samo to, że program się włączył, nie znaczy, że działa.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

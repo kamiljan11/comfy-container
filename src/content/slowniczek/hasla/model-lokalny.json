@@ -1,0 +1,46 @@
+{
+  "slug": "model-lokalny",
+  "haslo": "model lokalny",
+  "en": "local model",
+  "czescMowy": "rzecz.",
+  "krotko": "Model AI uruchomiony na Twoim własnym komputerze, więc tekst nie trafia na serwer żadnego dostawcy.",
+  "dluzej": "Pobierasz plik modelu i uruchamiasz go programem na własnym komputerze. Odpowiedzi są liczone u Ciebie, więc działa też bez internetu, a Twoje teksty nie trafiają do dostawcy. Cena to sprzęt: model musi zmieścić się w pamięci, a te, które mieszczą się w zwykłym komputerze, są mniejsze i zwykle słabsze od największych modeli w chmurze. Prywatność jest pełna tylko wtedy, gdy sam program niczego nie wysyła w sieć.",
+  "poCo": "Wiesz, kiedy model lokalny ma sens: poufne dokumenty, praca bez sieci, brak opłaty za każde użycie.",
+  "przyAi": "Gdy dokumenty są poufne, możesz uruchomić model u siebie, a dane nie opuszczają komputera. Cena za to to słabszy sprzęt i zwykle mniej zdolny model, więc zastanów się, do czego go użyjesz.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak uruchomić AI u siebie?",
+      "lepiej": "Jestem księgową i chcę streszczać poufne umowy klientów bez wysyłania ich do internetu. Mam laptop z 32 GB pamięci i bez osobnej karty graficznej. Opisz krok po kroku, jak uruchomić model lokalnie, jaki rozmiar ma sens i czego się spodziewać co do szybkości. Pisz prostym językiem i wskaż, jak sprawdzić, że program nie wysyła danych w sieć.",
+      "dlaczego": "Opisujesz sprzęt i powód, więc dostajesz plan na miarę swojego komputera."
+    },
+    {
+      "slabo": "Czy lokalny model jest lepszy?",
+      "lepiej": "Zastanawiam się, czy dla naszej kliniki z pięcioma osobami opłaca się model lokalny, czy płatna usługa w chmurze. Zadania: notatki z wizyt i maile do pacjentów. Porównaj oba rozwiązania pod względem prywatności, jakości, kosztów i pracy po naszej stronie. Wskaż, czego nie wiesz bez moich danych, i zadaj pytania, zanim dasz rekomendację.",
+      "dlaczego": "Prosisz o porównanie i pytania doprecyzowujące, więc rekomendacja nie jest ogólna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Szybkość generowania zależy głównie od przepustowości pamięci, a kwantyzacja pozwala zmieścić większy model w tej samej pamięci kosztem jakości."
+    }
+  ],
+  "powiazane": [
+    "otwarte-wagi",
+    "gpu",
+    "kwantyzacja",
+    "prywatnosc-w-czacie",
+    "inferencja",
+    "chmura"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Ollama",
+      "url": "https://ollama.com"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -3,10 +3,12 @@
   "haslo": "funkcja serverless",
   "en": "serverless function",
   "wymowa": "serwerles",
+  "inaczej": ["serverless", "edge function", "lambda"],
   "czescMowy": "rzecz.",
   "krotko": "Mały fragment kodu uruchamiany na żądanie, bez zarządzania własnym serwerem.",
   "dluzej": "Serwery nadal istnieją, ale zajmuje się nimi dostawca. Ty wgrywasz funkcję, która odpala się, gdy ktoś jej potrzebuje, na przykład po wysłaniu formularza, a płacisz za faktyczne użycie. Minusy: wolniejszy pierwszy start i uzależnienie od dostawcy.",
   "poCo": "Wiesz, że „bez serwera” to nie magia: przy małym ruchu bywa tańsze, ale ma limity i może Cię przywiązać do jednego dostawcy.",
+  "przyAi": "AI często proponuje taki sposób uruchamiania małych funkcji, bo jest prosty na starcie. Przy usługach AI sprawdź limity czasu, bo długie wywołania modelu mogą się nie zmieścić, i zapytaj o koszt przy większym ruchu.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

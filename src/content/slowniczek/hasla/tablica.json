@@ -6,6 +6,7 @@
   "krotko": "Lista rzeczy w programie, z których każda ma numer, zwykle liczony od zera.",
   "dluzej": "Jak lista zakupów, na której pierwsza pozycja ma numer 0, a nie 1. Numer to indeks. Stąd bierze się klasyczny błąd o jeden: program sięga o jeden element za daleko albo za blisko. Trzeci element listy ma indeks 2.",
   "poCo": "Gdy AI pisze program z listami, wiesz, skąd bierze się błąd „pierwszy element pominięty” albo „ostatni zniknął”.",
+  "przyAi": "W większości języków programowania elementy liczy się od zera, więc pierwszy ma numer 0, a AI pisze kod według tej reguły. Gdy brakuje pierwszej lub ostatniej pozycji, podejrzewaj błąd o jeden i napisz o tym w prośbie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

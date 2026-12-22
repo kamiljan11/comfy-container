@@ -6,6 +6,7 @@
   "krotko": "Ograniczenie, ile wiadomości możesz wysłać do czatu w danym czasie.",
   "dluzej": "Czaty mają limity, zwłaszcza w wersji darmowej. Po ich wyczerpaniu musisz poczekać albo wykupić więcej. W niektórych czatach długa rozmowa z plikami zużywa limit szybciej niż krótkie pytania.",
   "poCo": "Planujesz pracę z czatem i nie marnujesz limitu na drobiazgi. Ważne rzeczy robisz, zanim limit się skończy.",
+  "przyAi": "Gdy limit wiadomości jest ograniczony, zbieraj kilka pytań w jedną dobrze opisaną wiadomość zamiast wysyłać po jednym zdaniu. Ważniejsze zadania zrób, zanim limit się skończy.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

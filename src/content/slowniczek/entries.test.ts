@@ -16,6 +16,10 @@ describe("slowniczek entries (hasla/*.json)", () => {
     expect(missing).toEqual([]);
   });
 
+  it("every entry says why it matters when working with AI", () => {
+    expect(ENTRIES.filter((e) => !e.przyAi).map((e) => e.slug)).toEqual([]);
+  });
+
   it("each level of the series is present", () => {
     expect(new Set(ENTRIES.map((e) => e.poziom))).toEqual(new Set([1, 2, 3]));
   });

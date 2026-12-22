@@ -2,10 +2,12 @@
   "slug": "kontenery",
   "haslo": "kontenery",
   "en": "containers",
+  "inaczej": ["Docker", "kontener"],
   "czescMowy": "rzecz.",
   "krotko": "Spakowany program razem ze wszystkim, czego potrzebuje, który działa tak samo na różnych komputerach.",
   "dluzej": "Kontener to paczka z programem, jego bibliotekami i ustawieniami, odizolowana od reszty systemu. Uruchomisz ją na laptopie, serwerze testowym i produkcyjnym i zachowa się prawie tak samo. Znika większość problemów typu „u mnie działa, a u Ciebie nie”. Dane i hasła zwykle trzyma się poza paczką. Najczęściej używanym narzędziem jest Docker.",
   "poCo": "Gdy wykonawca mówi, że aplikacja jest w kontenerach, wiesz, że przeniesienie jej na inny serwer jest prostsze.",
+  "przyAi": "Kod od AI działa na jednym komputerze, a na innym potrafi się wysypać z powodu innych ustawień. Kontener pakuje program razem z potrzebnym otoczeniem, więc uruchomisz go tak samo gdzie indziej.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

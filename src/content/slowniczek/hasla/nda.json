@@ -7,6 +7,7 @@
   "krotko": "Umowa o poufności: zobowiązujesz się nie ujawniać informacji, które ktoś Ci powierzył.",
   "dluzej": "Podpisujesz ją przed rozmową o pomyśle, danych lub kodzie. Określa, co jest poufne, na jak długo i co grozi za złamanie. Ułatwia otwartą rozmowę z wykonawcą, ale nie gwarantuje, że nic nie wycieknie: daje Ci podstawę do roszczeń, gdy do tego dojdzie. Szczegóły, na przykład kary umowne, sprawdź z prawnikiem.",
   "poCo": "Zanim pokażesz wykonawcy dane klientów lub plan produktu, ustalasz NDA. Uważaj też, co wklejasz do czatu z AI, bo NDA może tego zabraniać.",
+  "przyAi": "Wszystko, co wklejasz do czatu z AI, trafia do zewnętrznej usługi, a NDA może to zabraniać. Zanim wkleisz dokumenty klienta, sprawdź zapisy umowy i ustawienia prywatności narzędzia.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

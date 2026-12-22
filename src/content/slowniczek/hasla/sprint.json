@@ -5,6 +5,7 @@
   "krotko": "Krótki, z góry ustalony odcinek pracy zespołu, na koniec którego jest gotowy efekt.",
   "dluzej": "Zespół ustala, co zrobi w tym czasie, pracuje, a na koniec pokazuje efekt i rozmawia o tym, co poprawić. Sprint zwykle trwa od jednego do kilku tygodni, a jego długość zespół ustala raz i trzyma. Zakres w trakcie sprintu zwykle się nie zmienia.",
   "poCo": "Wiesz, kiedy zobaczysz kolejny efekt i że zmiana pomysłów w środku sprintu ma swoją cenę.",
+  "przyAi": "Gdy zespół korzysta z AI, w sprincie może powstać więcej kodu, ale jego sprawdzenie nadal się liczy. Ustal, że efekt na koniec ma być przetestowany, a nie tylko wygenerowany.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

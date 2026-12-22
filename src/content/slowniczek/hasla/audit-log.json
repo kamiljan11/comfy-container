@@ -7,6 +7,7 @@
   "krotko": "Dziennik zapisujący, kto, kiedy i co zmienił w systemie.",
   "dluzej": "Różni się od zwykłych logów technicznych: nie służy do szukania błędów, tylko do rozliczalności. Nie powinno dać się go edytować. Przy sporach, kontrolach i wycieku danych pokazuje, kto miał dostęp i co zrobił.",
   "poCo": "Gdy ktoś usunie fakturę albo zmieni cenę, wiesz, kto to zrobił i kiedy, a nie zgadujesz.",
+  "przyAi": "Gdy AI albo agent zmienia dane w systemie, dziennik zdarzeń pokazuje, co dokładnie zrobił i kiedy. Zamawiając funkcje, w których AI coś usuwa lub edytuje, poproś o taki zapis, żeby dało się to odtworzyć.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

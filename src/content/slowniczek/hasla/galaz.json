@@ -6,6 +6,7 @@
   "krotko": "Osobna kopia kodu, w której pracujesz, nie psując wersji głównej.",
   "dluzej": "Wyobraź sobie kopię dokumentu, w której robisz poprawki, a oryginał leży nietknięty. Gdy poprawki są dobre, dołącza się je do oryginału. Tak samo programiści pracują na gałęziach, a gotowe zmiany scala się z gałęzią główną.",
   "poCo": "Wiesz, że nowa funkcja nie zepsuje działającej strony, dopóki ktoś jej świadomie nie włączy do głównej wersji.",
+  "przyAi": "Poproś AI, żeby swoje zmiany robiło na osobnej gałęzi. Jeśli wyjdzie źle, wyrzucasz gałąź, a działająca wersja główna zostaje nietknięta.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

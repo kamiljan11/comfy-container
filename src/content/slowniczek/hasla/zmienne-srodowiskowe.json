@@ -1,0 +1,47 @@
+{
+  "slug": "zmienne-srodowiskowe",
+  "haslo": "zmienne środowiskowe",
+  "en": "environment variables",
+  "czescMowy": "rzecz.",
+  "krotko": "Ustawienia i sekrety trzymane poza kodem, które program odczytuje przy starcie, na przykład z pliku .env.",
+  "dluzej": "Zamiast wpisywać w kodzie hasło do bazy czy klucz do usługi, zapisujesz je pod nazwą, na przykład DATABASE_URL, w pliku .env albo w panelu hostingu. Program przy starcie odczytuje wartość pod tą nazwą, a plik .env wczytuje zwykle narzędzie uruchamiające projekt. Ten sam kod działa wtedy na Twoim komputerze i w internecie z różnymi wartościami. Plik .env nie może trafić do repozytorium, bo kto zobaczy repozytorium, zobaczy klucze.",
+  "poCo": "Wiesz, gdzie AI ma trzymać klucze i hasła, i potrafisz zauważyć, że wkleiło je prosto do kodu.",
+  "przyAi": "AI potrafi wkleić klucz API wprost do kodu, a ten potem trafia do repozytorium. Poproś, by klucze brało ze zmiennych środowiskowych, i nigdy nie wklejaj prawdziwych kluczy do czatu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj płatności do strony.",
+      "lepiej": "Buduję z AI sklep i chcę dodać płatności. Nie jestem programistą. Klucz do bramki płatniczej ma być w zmiennej środowiskowej, a nie w kodzie, bo projekt trafi na GitHub. Pokaż, jak założyć plik .env, jak dopilnować, żeby nie trafił do repozytorium, i gdzie wpisać ten sam klucz na hostingu, gdy wystawię stronę.",
+      "dlaczego": "Podajesz powód (GitHub), więc AI dobiera właściwe miejsce na klucz i zabezpiecza plik."
+    },
+    {
+      "slabo": "Nie działa po wdrożeniu.",
+      "lepiej": "Moja strona działa u mnie, ale po wystawieniu w internecie nie łączy się z bazą danych. Podejrzewam brakujące zmienne środowiskowe. Pokaż, jak sprawdzić, które nazwy z mojego pliku .env trzeba ustawić na hostingu, i jak to zrobić bez pokazywania wartości w czacie. Wkleję Ci tylko same nazwy.",
+      "dlaczego": "Prosisz o sprawdzenie samych nazw, więc nie wklejasz sekretów do czatu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W wielu frameworkach zmienne z określonym przedrostkiem trafiają do kodu widocznego w przeglądarce. Tam nie wolno trzymać sekretów."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Większe systemy trzymają wartości w menedżerze sekretów z uprawnieniami, historią zmian i rotacją kluczy. Plik .env zostaje na laptopie."
+    }
+  ],
+  "powiazane": ["sekrety", "srodowisko", "repozytorium", "hosting", "deploy"],
+  "zrodla": [
+    {
+      "nazwa": "The Twelve-Factor App, Config",
+      "url": "https://12factor.net/config"
+    },
+    {
+      "nazwa": "Wikipedia, Environment variable",
+      "url": "https://en.wikipedia.org/wiki/Environment_variable"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

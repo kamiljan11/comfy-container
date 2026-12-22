@@ -6,6 +6,7 @@
   "krotko": "Sposób, w jaki Twój program rozmawia z AI bez otwierania czatu.",
   "dluzej": "Zamiast pisać w okienku, program wysyła do modelu pytanie przez API i dostaje odpowiedź. Tak działają czatboty na stronach i funkcje AI w aplikacjach. Płaci się zwykle za ilość przetworzonego tekstu, liczoną w tokenach.",
   "poCo": "Wiesz, że AI w aplikacji to osobna usługa z kosztem i limitami, a nie to samo co Twoja subskrypcja czatu.",
+  "przyAi": "Jeśli program ma korzystać z AI, rozmawia z modelem przez API i płaci za każde użycie. Zapytaj o koszt na jedną odpowiedź, limity i to, kto trzyma klucz dostępu. Subskrypcja czatu to osobna sprawa.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

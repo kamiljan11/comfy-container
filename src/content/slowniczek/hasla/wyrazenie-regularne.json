@@ -1,0 +1,43 @@
+{
+  "slug": "wyrazenie-regularne",
+  "haslo": "wyrażenie regularne",
+  "en": "regular expression, regex",
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis wzoru opisującego kształt tekstu, żeby program mógł go znaleźć, sprawdzić albo podmienić.",
+  "dluzej": "Zamiast szukać konkretnego słowa, opisujesz kształt tekstu: wzór \\d{2}-\\d{3} pasuje do kodu pocztowego, czyli dwóch cyfr, myślnika i trzech cyfr. Program przesuwa się po tekście i zaznacza wszystko, co do wzoru pasuje. Służy do sprawdzania pól formularza, wyciągania numerów z dokumentów i masowej zamiany tekstu. Wzory są zwarte i trudne do czytania, a odmiany różnią się lekko między językami programowania.",
+  "poCo": "Wiesz, o co poprosić AI, gdy masz tysiąc wierszy do uporządkowania, i jak sprawdzić, czy wzór nie łapie za dużo.",
+  "przyAi": "AI chętnie pisze takie wzory do porządkowania danych, ale bywa, że wzór łapie za dużo lub za mało. Przetestuj go na kilku przykładach, także tych, które nie powinny pasować.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wyciągnij numery.",
+      "lepiej": "Mam eksport z systemu zleceń firmy, w którym numery zleceń wyglądają jak ZL/2024/0153, ale są wpisane w środku opisów. Napisz wyrażenie regularne, które je wyłapie, i wyjaśnij każdą jego część prostym językiem. Potem pokaż na pięciu przykładach, co pasuje, a co nie, w tym jeden numer z literówką.",
+      "dlaczego": "Przykłady z dopasowaniem i niedopasowaniem pokazują, czy wzór robi to, o co chodzi."
+    },
+    {
+      "slabo": "Sprawdź, czy to e-mail.",
+      "lepiej": "Mam formularz zapisu do newslettera. Zaproponuj sprawdzanie adresu e-mail wzorem, który odrzuca oczywiste pomyłki, jak brak znaku @, ale przepuszcza poprawne, nietypowe adresy. Napisz, czego taki wzór nie wykryje, i zaproponuj uzupełnienie: wysłanie maila potwierdzającego.",
+      "dlaczego": "Prosisz o ograniczenia wzoru, więc wiesz, że do pewności potrzeba maila potwierdzającego."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Źle napisany wzór może zawiesić program na specjalnie przygotowanym tekście (katastrofalne nawracanie, ReDoS). Bywa to wykorzystywane do atakowania serwisów."
+    }
+  ],
+  "powiazane": ["json", "formularz-html", "funkcja", "testy-automatyczne", "bug"],
+  "zrodla": [
+    {
+      "nazwa": "MDN, Regular expressions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+    },
+    {
+      "nazwa": "Wikipedia, Regular expression",
+      "url": "https://en.wikipedia.org/wiki/Regular_expression"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

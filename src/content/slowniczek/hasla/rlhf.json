@@ -6,6 +6,7 @@
   "krotko": "Uczenie modelu na ocenach ludzi, żeby odpowiadał tak, jak ludzie wolą.",
   "dluzej": "Ludzie porównują odpowiedzi modelu i wskazują lepsze. Z tych ocen powstaje osobny model-oceniacz, a główny model trenuje się potem tak, żeby dostawał od niego wysokie oceny. Dzięki temu chaty są uprzejme i pomocne. Skutek uboczny: model bywa zbyt zgodny z rozmówcą i mówi to, co chcesz usłyszeć.",
   "poCo": "Wiesz, że miły ton AI nie dowodzi, że ma rację. Gdy prosisz o ocenę swojego pomysłu, poproś wprost o krytykę.",
+  "przyAi": "Czat uczony na ocenach ludzi skłania się do odpowiedzi, które się podobają, a nie zawsze do prawdziwych. Gdy pytasz o ocenę swojego pomysłu, poproś wprost o wady i ryzyka.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 3,
   "prompty": [

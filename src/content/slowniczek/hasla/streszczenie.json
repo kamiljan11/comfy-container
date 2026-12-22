@@ -6,6 +6,7 @@
   "krotko": "Krótka wersja dłuższego tekstu, z najważniejszymi punktami.",
   "dluzej": "AI dobrze streszcza pisma, artykuły, maile i dokumenty. Im dokładniej napiszesz, jakiego streszczenia chcesz, tym lepsze będzie. Streszczenie może pominąć ważny szczegół albo coś przekręcić, więc przy liczbach i terminach zajrzyj do oryginału.",
   "poCo": "Oszczędzasz czas na czytaniu, ale wiesz, że ważne rzeczy trzeba sprawdzić w źródle.",
+  "przyAi": "Streszczenie od AI może pominąć albo przekręcić szczegół, na przykład kwotę lub termin. Gdy od niego zależy decyzja, sprawdź te fragmenty w oryginalnym tekście.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

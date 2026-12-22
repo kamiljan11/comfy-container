@@ -7,6 +7,7 @@
   "krotko": "Osoba, która sprawdza, czy program działa tak, jak obiecano, i szuka błędów.",
   "dluzej": "QA to skrót od „quality assurance”, czyli dbanie o jakość. Tester przechodzi przez program jak użytkownik, także w nietypowy sposób: puste pola, zły format, wolny internet. Zgłasza błędy z opisem, jak je odtworzyć.",
   "poCo": "Wiesz, że programista sprawdzający własny kod to za mało, i pytasz, kto testuje i według jakiej listy.",
+  "przyAi": "AI potrafi pisać i poprawiać kod, ale nie zastąpi osoby, która przejdzie aplikację jak klient. Przy dostawie z AI ustal, kto testuje i według jakiej listy scenariuszy.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

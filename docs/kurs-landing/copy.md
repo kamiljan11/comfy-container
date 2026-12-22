@@ -35,17 +35,17 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 
 ## Sekcje
 
-| #   | sekcja                       | H2                                        | dowód / źródło                               |
-| --- | ---------------------------- | ----------------------------------------- | -------------------------------------------- |
-| 1   | hero                         | Kurs Claude w praktyce                    | film: krótkie lekcje ~20 min, klikamy razem  |
+| #   | sekcja                       | H2                                                                                             | dowód / źródło                               |
+| --- | ---------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| 1   | hero                         | Kurs Claude w praktyce                                                                         | film: krótkie lekcje ~20 min, klikamy razem  |
 | 2   | problem                      | Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić (19.12: wg rankingu pytań) | ch2, ch8, ch18                               |
-| 3   | 4 poziomy (schody, rysowane) | Cztery poziomy, jak w darmowym filmie     | ch2 + tematy rozdziałów                      |
-| 4   | co dostajesz                 | Co będzie w kursie                        | w23058-23182                                 |
-| 5   | dla kogo (mit / prawda)      | Ten kurs jest dla Ciebie, jeśli           | ch1, ch2, ch4                                |
-| 6   | autor                        | Kto prowadzi                              | ch1, ch37-40, kamiljan.com/claude            |
-| 7   | darmowy start                | Zacznij od darmowego filmu                | film 2:18, kanał YT                          |
-| 8   | FAQ                          | Pytania                                   | transkrypt; brak ceny i daty = mówimy wprost |
-| 9   | zapis                        | Zapisz się na listę                       | formularz                                    |
+| 3   | 4 poziomy (schody, rysowane) | Cztery poziomy, jak w darmowym filmie                                                          | ch2 + tematy rozdziałów                      |
+| 4   | co dostajesz                 | Co będzie w kursie                                                                             | w23058-23182                                 |
+| 5   | dla kogo (mit / prawda)      | Ten kurs jest dla Ciebie, jeśli                                                                | ch1, ch2, ch4                                |
+| 6   | autor                        | Kto prowadzi                                                                                   | ch1, ch37-40, kamiljan.com/claude            |
+| 7   | darmowy start                | Zacznij od darmowego filmu                                                                     | film 2:18, kanał YT                          |
+| 8   | FAQ                          | Pytania                                                                                        | transkrypt; brak ceny i daty = mówimy wprost |
+| 9   | zapis                        | Zapisz się na listę                                                                            | formularz                                    |
 
 ## Braki danych (pytania do Kamila)
 

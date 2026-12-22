@@ -7,6 +7,7 @@
   "krotko": "Punkty, którymi zespół ocenia wielkość zadań. Velocity to suma punktów zrobionych w sprincie.",
   "dluzej": "Zamiast zgadywać godziny, zespół porównuje zadania ze sobą: to jest mniej więcej dwa razy większe niż tamto. Po kilku sprintach widać średnią liczbę punktów, którą zespół kończy, czyli velocity. Dzięki temu da się z grubsza przewidzieć, ile zostało pracy. Punkty nie są godzinami i nie porównuje się nimi różnych zespołów.",
   "poCo": "Gdy zespół mówi o punktach, wiesz, że to szacunek względny, a nie obietnica czasu czy ceny.",
+  "przyAi": "Prosząc AI o rozbicie projektu na zadania i punkty, dostajesz szacunek względny, a nie obietnicę czasu. Traktuj go jak punkt wyjścia do rozmowy z zespołem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

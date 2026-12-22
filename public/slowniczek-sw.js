@@ -79,7 +79,7 @@ async function precache(urls) {
 self.addEventListener("message", (event) => {
   const data = event.data;
   if (data && data.type === "precache" && Array.isArray(data.urls)) {
-    event.waitUntil(precache(data.urls.filter((u) => typeof u === "string").slice(0, 400)));
+    event.waitUntil(precache(data.urls.filter((u) => typeof u === "string").slice(0, 800)));
   }
 });
 

@@ -1,0 +1,39 @@
+{
+  "slug": "otwarte-wagi",
+  "haslo": "otwarte wagi",
+  "en": "open weights",
+  "czescMowy": "rzecz.",
+  "krotko": "Model AI, którego gotowe parametry można pobrać i uruchomić u siebie, choć niekoniecznie znasz jego dane ani sposób treningu.",
+  "dluzej": "Wagi to liczby, w których model zapisał to, czego się nauczył. Gdy twórca je opublikuje, możesz pobrać model, uruchomić go na własnym sprzęcie i często dostroić. To nie to samo co open source: dane treningowe i kod treningu zwykle nie są ujawnione, a licencja bywa ograniczona, np. co do zastosowań komercyjnych. Definicja open source AI organizacji Open Source Initiative wymaga więcej niż samych wag.",
+  "poCo": "Czytając ogłoszenie o „otwartym” modelu, wiesz, czy wolno Ci go użyć w firmie i co naprawdę dostajesz.",
+  "przyAi": "Model z otwartymi wagami możesz uruchomić na własnym sprzęcie, więc rozmowy nie muszą trafiać do cudzych serwerów. Zanim go wybierzesz do firmy, przeczytaj licencję i sprawdź, czy zezwala na użycie komercyjne.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy mogę użyć tego modelu w firmie?",
+      "lepiej": "Prowadzę agencję marketingową z 12 osobami i chcemy uruchomić model z otwartymi wagami na własnym serwerze do pisania szkiców tekstów dla klientów. Niżej wklejam licencję modelu. Wyjaśnij prostym językiem, co wolno, a czego nie, i czy ograniczenia dotyczą firm naszej wielkości. Wskaż, co powinien sprawdzić prawnik.",
+      "dlaczego": "Wklejasz licencję i opisujesz firmę, więc dostajesz analizę, a nie ogólniki."
+    },
+    {
+      "slabo": "Czym różni się open source od open weights?",
+      "lepiej": "Doradzam małej firmie, która wybiera między modelem w chmurze a modelem do pobrania. Zestaw w tabeli model open source i model z otwartymi wagami: co dostaję, czego nie dostaję, kto odpowiada za bezpieczeństwo i aktualizacje, jakie dochodzą koszty. Pisz dla osoby, która nie jest programistą.",
+      "dlaczego": "Prosisz o tabelę z konkretnymi osiami porównania, więc dostajesz materiał do decyzji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Pełne ujawnienie obejmuje też dane treningowe i kod treningu. Bez nich nie da się odtworzyć modelu ani w pełni zbadać jego uprzedzeń."
+    }
+  ],
+  "powiazane": ["open-source", "licencja", "model-lokalny", "parametry-modelu", "fine-tuning"],
+  "zrodla": [
+    {
+      "nazwa": "Open Source Initiative: Open Source AI Definition",
+      "url": "https://opensource.org/ai/open-source-ai-definition"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

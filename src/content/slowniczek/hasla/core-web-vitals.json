@@ -6,6 +6,7 @@
   "krotko": "Trzy liczby Google, które mówią, jak szybko i płynnie działa Twoja strona.",
   "dluzej": "Mierzą, jak szybko pojawia się główna treść, jak szybko strona reaguje na kliknięcie i czy elementy skaczą w trakcie ładowania. Wynik widać w narzędziach Google. Wpływa na wygodę użytkowników i może wpływać na pozycję w wyszukiwarce.",
   "poCo": "Raporty SEO lub audyty często zawierają te liczby. Gdy je rozumiesz, wiesz, co poprosić o poprawę: obrazy, skrypty, układ.",
+  "przyAi": "Strona wygenerowana przez AI bywa wolna, gdy ma duże zdjęcia i dużo skryptów. Zmierz ją osobnym narzędziem i wklej AI wyniki z prośbą o poprawki; samo zapewnienie, że jest szybka, niczego nie dowodzi.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

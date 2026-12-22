@@ -1,0 +1,43 @@
+{
+  "slug": "roadmapa",
+  "haslo": "roadmapa",
+  "en": "roadmap",
+  "czescMowy": "rzecz.",
+  "krotko": "Plan rozwoju produktu w czasie: co zamierzacie zrobić i mniej więcej w jakiej kolejności.",
+  "dluzej": "Roadmapa pokazuje kierunek, na przykład na najbliższe kwartały, zwykle jako kolejne etapy lub grupy funkcji. Rzadko zawiera dokładne daty i zadania. Kolejność wynika z tego, co jest ważne dla klientów i firmy, i zmienia się, gdy pojawia się nowa wiedza. Dokładne zadania zespołu leżą w backlogu, czyli uporządkowanej liście rzeczy do zrobienia, a roadmapa jest ich ogólnym zarysem.",
+  "poCo": "Wiesz, że roadmapa to kierunek, a nie obietnica terminu, i potrafisz zapytać wykonawcę, co może się w niej zmienić.",
+  "przyAi": "AI skraca pisanie kodu, ale nie czyni terminów pewnymi. Gdy wykonawca używa AI, zapytaj, co to zmienia w kolejności etapów i które pozycje roadmapy zależą od Twoich decyzji lub testów.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób nam roadmapę.",
+      "lepiej": "Prowadzę małą firmę, a w naszej aplikacji chcemy zbudować trzy rzeczy: konta klientów, płatności i raporty. Mam tylko jednego programistę i trzy miesiące. Ułóż roadmapę na ten czas w trzech etapach, każdy z celem dla klienta i z tym, co może się przesunąć. Zaznacz, które rzeczy są niepewne i dlaczego.",
+      "dlaczego": "Podajesz zasoby i czas, więc roadmapa jest realna i pokazuje niepewność."
+    },
+    {
+      "slabo": "Wykonawca pokazał roadmapę.",
+      "lepiej": "Dostałem od software housu roadmapę projektu i nie wiem, jak ją czytać. Wklejam niżej jej treść. Wyjaśnij prostym językiem, co z niej wynika dla mnie: co jest pewne, co jest planem, a co życzeniem. Dodaj pięć pytań, które powinienem zadać na spotkaniu, żeby potwierdzić terminy.",
+      "dlaczego": "Prosisz o rozróżnienie pewne i niepewne oraz o pytania, więc idziesz na spotkanie przygotowany."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Roadmapy bywają oparte na celach (outcome) albo na funkcjach. Pierwsze lepiej znoszą zmiany, bo mówią, po co, a nie co."
+    }
+  ],
+  "powiazane": ["backlog", "mvp", "epic", "kamien-milowy", "product-owner"],
+  "zrodla": [
+    {
+      "nazwa": "Atlassian, Product roadmaps",
+      "url": "https://www.atlassian.com/agile/product-management/product-roadmaps"
+    },
+    {
+      "nazwa": "Wikipedia, Product management",
+      "url": "https://en.wikipedia.org/wiki/Product_management"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

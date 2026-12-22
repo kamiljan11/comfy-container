@@ -6,6 +6,7 @@
   "krotko": "Gotowe zaplecze aplikacji: baza danych, logowanie i pliki w jednym miejscu.",
   "dluzej": "Supabase to usługa, która daje bazę danych, logowanie użytkowników, przechowywanie plików i funkcje po stronie serwera bez budowania wszystkiego od zera. Wiele szybko budowanych aplikacji z AI używa jej jako zaplecza.",
   "poCo": "Wiesz, gdzie leżą dane Twojej aplikacji i kto ma do nich dostęp. To ważne przy RODO i przy zmianie wykonawcy.",
+  "przyAi": "AI chętnie proponuje takie gotowe zaplecze i generuje do niego kod. Sprawdź, kto ma dostęp do danych, bo błędnie ustawione uprawnienia ujawniają je wszystkim.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

@@ -1,0 +1,43 @@
+{
+  "slug": "terminal",
+  "haslo": "terminal",
+  "en": "terminal, command line (CLI)",
+  "czescMowy": "rzecz.",
+  "krotko": "Okno, w którym zamiast klikać, wpisujesz polecenia tekstem, a komputer odpisuje tekstem.",
+  "dluzej": "Wpisujesz linijkę, na przykład nazwę programu i to, co ma zrobić. Specjalny program zwany powłoką czyta ją, uruchamia wskazany program i wypisuje wynik. Jednym poleceniem robisz to, co w oknach wymaga wielu kliknięć, i możesz je zapisać, żeby powtarzać. Programy sterowane w ten sposób to CLI, czyli interfejs wiersza poleceń. Terminal zwykle nie pyta o potwierdzenie: polecenie usuwające pliki działa od razu i omija kosz.",
+  "poCo": "Gdy AI każe Ci coś uruchomić w terminalu, wiesz, gdzie to wkleić, i wiesz, że przed wklejeniem warto zapytać, co to polecenie zrobi.",
+  "przyAi": "Agenci AI i poradniki często każą coś wkleić do terminala. Zanim to zrobisz, poproś o wyjaśnienie, co polecenie zmieni, bo terminal wykonuje je bez pytania o potwierdzenie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak to uruchomić?",
+      "lepiej": "Nie jestem programistą. Pobrałem program do zmiany nazw plików i instrukcja mówi „uruchom w terminalu”. Pracuję na Windowsie. Pokaż krok po kroku, jak otworzyć terminal, w jakim folderze mam się znaleźć i co wpisać. Przy każdym poleceniu napisz jednym zdaniem, co ono zrobi, żebym nie wpisywał niczego w ciemno.",
+      "dlaczego": "Podajesz system i poziom wiedzy, a prosisz o opis każdego polecenia, więc wiesz, co się stanie."
+    },
+    {
+      "slabo": "Co to za błąd?",
+      "lepiej": "Prowadzę mały sklep internetowy i próbuję uruchomić stronę z pomocą AI. W terminalu pojawił się czerwony tekst, wklejam go niżej w całości. Wyjaśnij prostym językiem, co się stało, i podaj najpierw jedną rzecz do sprawdzenia, zanim zaproponujesz zmiany. Jeśli polecenie może coś usunąć, ostrzeż mnie.",
+      "dlaczego": "Cały komunikat i prośba o jeden krok dają trafną diagnozę zamiast serii zgadywanek."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Polecenia często dotyczą katalogu, w którym jesteś. To samo polecenie w innym folderze zadziała na innych plikach, dlatego AI pyta, gdzie jesteś."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Terminal to okno, a powłoka (bash, zsh, PowerShell) to program w środku. Polecenia da się łączyć w skrypty i uruchamiać bez człowieka, np. w automatyzacji wdrożeń."
+    }
+  ],
+  "powiazane": ["serwer", "repozytorium", "srodowisko", "zaleznosc"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Command-line interface",
+      "url": "https://en.wikipedia.org/wiki/Command-line_interface"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

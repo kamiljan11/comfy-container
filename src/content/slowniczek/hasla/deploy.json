@@ -7,6 +7,7 @@
   "krotko": "Wypuszczenie nowej wersji programu albo strony tam, gdzie widzą ją ludzie.",
   "dluzej": "Dopóki program działa tylko na Twoim komputerze, nikt poza Tobą go nie zobaczy. Deploy, po polsku wdrożenie, przenosi go na serwer w internecie. Dobrze ustawiony deploy da się cofnąć, gdy nowa wersja coś zepsuje.",
   "poCo": "Wiesz, o co zapytać AI, zanim strona trafi do ludzi: gdzie będzie stała, ile to kosztuje i jak wrócić do poprzedniej wersji.",
+  "przyAi": "Wdrożenie z pomocą AI jest kuszące, bo skrypt powstaje od ręki. Przed pierwszą publikacją upewnij się, że masz kopię, wiesz, jak wrócić do poprzedniej wersji, i że klucze dostępu nie trafiły do publicznego kodu.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

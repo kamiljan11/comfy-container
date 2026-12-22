@@ -6,6 +6,7 @@
   "krotko": "Rodzaj programu zbudowany z warstw prostych obliczeń, który uczy się wzorców z przykładów.",
   "dluzej": "Nazwa nawiązuje do mózgu, ale to tylko luźne porównanie. Sieć to wiele warstw liczb, które przy nauce są stopniowo poprawiane, aż wyniki zaczną się zgadzać z przykładami. Uczenie głębokie (deep learning) oznacza sieci z wieloma warstwami. Na takich sieciach działają dzisiejsze czaty, rozpoznawanie obrazu i tłumaczenia.",
   "poCo": "Rozumiesz, że AI nie ma wpisanych reguł, tylko nauczone wzorce, więc nie zawsze da się powiedzieć, dlaczego dała taką odpowiedź.",
+  "przyAi": "Model AI to sieć nauczona na przykładach, nie zbiór reguł, więc nie da się dokładnie wskazać, dlaczego odpowiedział tak, a nie inaczej. Dlatego wynik sprawdzaj niezależnie, zamiast ufać wyjaśnieniu modelu.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

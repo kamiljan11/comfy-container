@@ -6,6 +6,7 @@
   "krotko": "Dzień, w którym gotowy program trafia do prawdziwych użytkowników.",
   "dluzej": "Przed go-live system działa u twórców i testerów. W dniu uruchomienia przenosi się go na serwer produkcyjny, przełącza adres i zaczyna używać naprawdę. Dobrze mieć plan, kto pilnuje i jak cofnąć zmianę, jeśli coś pójdzie nie tak.",
   "poCo": "Ustalasz z wykonawcą datę, listę sprawdzeń przed startem i plan awaryjny. Unikasz uruchomienia w piątek wieczorem bez nikogo na dyżurze.",
+  "przyAi": "Kod od AI często działa u autora, a dopiero po uruchomieniu dla ludzi wychodzą błędy. Przed startem poproś o listę sprawdzeń i plan wycofania zmiany, jeśli coś pójdzie źle.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

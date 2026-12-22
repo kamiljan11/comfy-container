@@ -6,6 +6,7 @@
   "krotko": "Sposób pracy zespołu w krótkich cyklach, na koniec których jest działający kawałek produktu.",
   "dluzej": "Zespół pracuje w sprintach, czyli odcinkach trwających najwyżej miesiąc, najczęściej tydzień lub dwa. Na początku bierze z listy zadań (backlogu) tyle, ile zdąży, a na końcu pokazuje efekt i rozmawia o tym, co poprawić. Role są trzy: product owner, który dba o to, co ma powstać, Scrum Master, który pilnuje zasad pracy, i developerzy, którzy budują.",
   "poCo": "Gdy software house mówi „pracujemy w Scrumie”, wiesz, jak często zobaczysz efekty i kiedy możesz zmienić kierunek.",
+  "przyAi": "Z AI sprint wydaje się krótszy, bo kod powstaje szybciej, ale jego sprawdzenie nadal zabiera czas. Zapytaj zespół, jak pokazuje efekty po każdym sprincie i jak kontroluje to, co wygenerowało AI.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

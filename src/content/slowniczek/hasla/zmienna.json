@@ -6,6 +6,7 @@
   "krotko": "Nazwane pudełko w programie, w którym trzymasz wartość, żeby jej później użyć.",
   "dluzej": "Piszesz na przykład cena = 50, a potem program używa słowa „cena” zamiast liczby. Zmieniasz wartość w jednym miejscu i zmienia się wszędzie. Nazwa zmiennej powinna mówić, co w niej jest, bo to ułatwia czytanie kodu.",
   "poCo": "Czytasz kod od AI bez strachu: widzisz nazwę i wiesz, co się za nią kryje. Możesz też poprosić o lepsze nazwy.",
+  "przyAi": "Kod od AI jest pełen zmiennych, a ich nazwy mówią, co program robi. Gdy nazwa jest myląca, poproś o lepszą. Łatwiej wtedy czytać kod i zauważyć wartości wpisane na sztywno zamiast zmiennych.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -5,6 +5,7 @@
   "krotko": "Pomocnik uruchamiany przez głównego agenta do jednego zadania, z własną, czystą pamięcią.",
   "dluzej": "Główny agent może zlecić część pracy innemu agentowi: przeszukać projekt, sprawdzić kod, zebrać dane. Subagent robi swoje i odsyła krótki wynik. Dzięki temu rozmowa głównego agenta nie puchnie od szczegółów.",
   "poCo": "Przy dużym projekcie podział pracy chroni główną rozmowę przed zapchaniem. Drugi agent bywa dobrym recenzentem.",
+  "przyAi": "Przy większym zadaniu agent AI może zlecić część pracy subagentowi z czystą pamięcią. Ty pilnujesz, żeby wynik wrócił jako zwięzły raport, który da się sprawdzić.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

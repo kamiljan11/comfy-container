@@ -6,6 +6,7 @@
   "krotko": "AI robi krótki film z opisu tekstowego albo ze zdjęcia.",
   "dluzej": "Opisujesz scenę, na przykład „kot biegnie po plaży o zachodzie słońca”, albo wrzucasz zdjęcie, które ma się poruszyć. AI zwraca kilkusekundowy klip. Zdarzają się dziwactwa: dłonie, napisy i ruchy bywają nienaturalne. Narzędzia różnią się ceną, długością filmu i jakością.",
   "poCo": "Wiesz, jak opisać scenę, żeby wyszło coś użytecznego. Wiesz też, że taki film często trzeba oznaczyć jako zrobiony przez AI (zasady platform, przepisy) i sprawdzić pod kątem praw. Szczegóły sprawdź z prawnikiem.",
+  "przyAi": "Film powstaje z opisu, więc dobrze go zaplanuj: scena, ruch, nastrój. Sprawdź też zasady platformy, na której go opublikujesz, bo często wymagają oznaczenia, że to AI.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

@@ -2,10 +2,12 @@
   "slug": "transkrypcja",
   "haslo": "transkrypcja",
   "en": "transcription",
+  "inaczej": ["speech-to-text", "zamiana mowy na tekst"],
   "czescMowy": "rzecz.",
   "krotko": "Zapis mowy jako tekst, na przykład z nagrania spotkania albo wiadomości głosowej.",
   "dluzej": "Narzędzie słucha nagrania i zamienia je na tekst. Zwykle robi to dobrze, ale myli się przy nazwiskach, nazwach firm, liczbach i gdy kilka osób mówi naraz. Z tekstu AI może potem zrobić streszczenie, listę zadań albo notatkę.",
   "poCo": "Z godzinnego spotkania dostajesz notatkę w kilka minut, ale nazwiska i kwoty sprawdzasz, bo tam najłatwiej o pomyłkę.",
+  "przyAi": "AI potrafi zamienić nagranie na tekst, a potem streścić go lub wyciągnąć zadania. Błędy zdarzają się przy nazwiskach, nazwach firm i kwotach, więc je sprawdź w nagraniu.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

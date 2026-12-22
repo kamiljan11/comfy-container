@@ -2,10 +2,12 @@
   "slug": "protokol-odbioru",
   "haslo": "protokół odbioru",
   "en": "acceptance protocol",
+  "inaczej": ["odbiór prac"],
   "czescMowy": "rzecz.",
   "krotko": "Dokument, w którym klient potwierdza, że przyjął wykonaną pracę.",
   "dluzej": "Zawiera zwykle, co dostarczono, kiedy, jakie uwagi zgłoszono i czy praca spełnia ustalone kryteria. Podpis często uruchamia kolejny krok umowy, na przykład płatność. Dlatego nie podpisuj, zanim sprawdzisz.",
   "poCo": "Wiesz, że podpis ma skutki, więc najpierw testujesz, a dopiero potem odbierasz.",
+  "przyAi": "Praca wygenerowana przez AI wygląda gotowo, nawet gdy nie działa. Przed podpisem protokołu sprawdź ją na własnych przykładach, bo po odbiorze każda poprawka bywa już osobnym kosztem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -1,0 +1,43 @@
+{
+  "slug": "przekierowanie",
+  "haslo": "przekierowanie",
+  "en": "redirect",
+  "czescMowy": "rzecz.",
+  "krotko": "Automatyczne odesłanie osoby, która wchodzi pod jeden adres strony, pod inny adres.",
+  "dluzej": "Strona odpowiada przeglądarce krótkim numerem, tak zwanym kodem odpowiedzi (z grupy 3xx), i nowym adresem, a przeglądarka sama przechodzi pod ten adres. Kod 301 znaczy „przeniesione na stałe”, kod 302 „chwilowo tam”. Dla wyszukiwarki różnica jest istotna: przy 301 traktuje nowy adres jako właściwy, a przy 302 zwykle zostaje przy starym. Gdy przekierowania zapętlą się, przeglądarka pokazuje błąd o zbyt wielu przekierowaniach.",
+  "poCo": "Przy zmianie adresu albo przeprowadzce strony wiesz, o co poprosić, żeby stare linki i pozycja w Google nie przepadły.",
+  "przyAi": "AI generując nową stronę lub zmieniając adresy, zwykle nie dba o stare linki. Dopisz do polecenia, że każdy stary adres ma kierować na nowy, bo bez tego linki i pozycja w wyszukiwarce przepadną.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zmieniam stronę, pomóż.",
+      "lepiej": "Przenoszę stronę mojego gabinetu na nową domenę i część podstron ma nowe adresy. Wklejam niżej listę starych i nowych adresów. Przygotuj listę przekierowań 301, stary adres na nowy, w prostej tabeli, a potem wyjaśnij, jak zlecić ich wdrożenie osobie, która zajmuje się stroną. Zależy mi, żeby klienci z linków w Google nie trafiali na błąd 404.",
+      "dlaczego": "Podajesz materiał i cel, więc dostajesz gotową tabelę zamiast ogólnych rad."
+    },
+    {
+      "slabo": "Strona się zapętla.",
+      "lepiej": "Po włączeniu certyfikatu na mojej stronie przeglądarka pokazuje „zbyt wiele przekierowań”. Nie jestem programistą. Wyjaśnij prostym językiem, jak powstaje taka pętla, i podaj trzy najczęstsze przyczyny. Napisz, jak sprawdzić, dokąd odsyła każdy krok, zanim cokolwiek zmienię.",
+      "dlaczego": "Prosisz o mechanizm i sposób sprawdzenia, więc diagnozujesz bez zgadywania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy 301 i 302 przeglądarka może zamienić dane wysłane formularzem na zwykłe wejście na stronę, więc dane formularza przepadają. Kody 307 i 308 zachowują sposób wysłania."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Łańcuchy przekierowań spowalniają ładowanie, więc stary adres powinien odsyłać od razu na końcowy, bez przystanków pośrednich."
+    }
+  ],
+  "powiazane": ["kod-statusu-http", "url-i-https", "seo", "domena-dns-tls", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "MDN, Redirections in HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Redirections"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

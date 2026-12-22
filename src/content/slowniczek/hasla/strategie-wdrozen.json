@@ -2,10 +2,12 @@
   "slug": "strategie-wdrozen",
   "haslo": "strategie wdrożeń",
   "en": "deployment strategies",
+  "inaczej": ["blue-green", "canary"],
   "czescMowy": "rzecz.",
   "krotko": "Sposoby wypuszczania nowej wersji tak, żeby ewentualny błąd dotknął jak najmniej osób.",
   "dluzej": "Canary: nowa wersja trafia najpierw do małej części użytkowników, a jeśli jest dobrze, do wszystkich. Blue-green: obok działającej wersji stoi druga, gotowa, i ruch przełączasz jednym ruchem, a w razie kłopotów wracasz.",
   "poCo": "Przy systemie, który nie może stanąć, pytasz, jak wdrażacie nową wersję i jak szybko da się wrócić.",
+  "przyAi": "AI potrafi wypuścić zmianę na wszystkich użytkowników naraz. Poproś o plan, który najpierw dotyka małej grupy i ma szybki powrót do poprzedniej wersji.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

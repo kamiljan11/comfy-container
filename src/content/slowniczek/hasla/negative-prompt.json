@@ -1,0 +1,40 @@
+{
+  "slug": "negative-prompt",
+  "haslo": "negative prompt",
+  "en": "negative prompt",
+  "wymowa": "negatyw prompt",
+  "czescMowy": "rzecz.",
+  "krotko": "Osobne pole w generatorze obrazów, w którym wpisujesz, czego na obrazie ma nie być.",
+  "dluzej": "W zwykłym opisie generator reaguje na każde słowo, więc wpisanie „bez ludzi” bywa odczytane jako prośba o ludzi, zwłaszcza w starszych modelach. Negative prompt to osobne pole: w każdym kroku obraz jest przysuwany do opisu głównego, a odsuwany od tego, co wpisano w tym polu. Działa tylko w generatorach, które je udostępniają, na przykład w wielu programach do Stable Diffusion. Czaty z generowaniem obrazów zwykle go nie mają, więc wtedy wszystko opisujesz w jednym tekście. To nie daje gwarancji, ale zmniejsza szansę niechcianych cech.",
+  "poCo": "Poprawiasz obrazy bez zgadywania: niechciane cechy, jak rozmycie, dodatkowe palce czy napisy, wpisujesz w odpowiednie miejsce.",
+  "przyAi": "Gdy generator ma osobne pole na to, czego nie chcesz, wpisz tam niechciane cechy, jak rozmycie, dodatkowe palce czy napisy. W zwykłym czacie robisz to w opisie i też działa, choć mniej pewnie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Bez ludzi na zdjęciu.",
+      "lepiej": "Generuję zdjęcie pustej plaży do ulotki biura podróży, ale pierwsze próby mają ludzi w tle. Mój generator ma pole negative prompt. Zaproponuj wpis do tego pola oraz poprawiony opis główny: pusta plaża o świcie, spokojne morze, jasny piasek. Podaj oba teksty osobno, gotowe do wklejenia.",
+      "dlaczego": "Opis główny mówi, co ma być, a pole negatywne, czego ma nie być, więc jedno nie psuje drugiego."
+    },
+    {
+      "slabo": "Popraw jakość.",
+      "lepiej": "Portrety z mojego generatora wychodzą z rozmytą twarzą i dziwnymi dłońmi. Wypisz dziesięć typowych haseł do pola negative prompt, które pomagają przy takich wadach, i krótko wyjaśnij, do czego służy każde. Na końcu napisz, jak po kilku próbach sprawdzić, które hasła naprawdę pomagają.",
+      "dlaczego": "Wyjaśnienie przy każdym haśle mówi, co usunąć, gdy coś zaczyna przeszkadzać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Technicznie to podmiana „pustego” warunku w classifier-free guidance: obraz jest odsuwany od przewidywania dla negatywnego opisu i przysuwany do przewidywania dla głównego, a siłę ustawia guidance scale."
+    }
+  ],
+  "powiazane": ["model-dyfuzyjny", "generowanie-obrazu", "prompt", "seed", "inpainting"],
+  "zrodla": [
+    {
+      "nazwa": "Ho, Salimans, Classifier-Free Diffusion Guidance (arXiv)",
+      "url": "https://arxiv.org/abs/2207.12598"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

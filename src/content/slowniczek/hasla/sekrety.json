@@ -6,7 +6,8 @@
   "krotko": "Hasła i klucze, których nie wolno pokazywać, trzymane osobno od kodu, zwykle w pliku .env.",
   "dluzej": "Aplikacja często potrzebuje klucza do płatności, bazy lub poczty. Kto go zna, może robić rzeczy na Twój koszt. Dlatego klucze zapisuje się w osobnym pliku .env na serwerze albo w specjalnym sejfie, a nie w kodzie, który ktoś może zobaczyć lub wrzucić do internetu.",
   "poCo": "Nie wklejasz kluczy do czatu ani do kodu, który idzie do repozytorium. Gdy klucz wycieknie, trzeba go wymienić.",
-  "kategoria": "budowanie-z-ai",
+  "przyAi": "Klucze do usług AI są płatne, więc ktoś, kto je zdobędzie, zużyje Twój limit. Nie wklejaj ich do czatu ani do kodu, a agentowi udostępniaj tylko te, których potrzebuje.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 2,
   "prompty": [
     {

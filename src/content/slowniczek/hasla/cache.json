@@ -7,6 +7,7 @@
   "krotko": "Podręczna kopia danych, żeby nie liczyć ani nie pobierać ich za każdym razem od nowa.",
   "dluzej": "Jak kartka z numerem telefonu na lodówce: szybciej niż szukać w książce. Kłopot zaczyna się, gdy numer się zmieni, a kartka zostaje stara. Dlatego przy cache zawsze ustala się, kiedy kopia traci ważność.",
   "poCo": "Gdy strona pokazuje starą cenę albo stary tekst, wiesz, że winny może być cache, i wiesz, o co zapytać.",
+  "przyAi": "Gdy po zmianie wprowadzonej przez AI strona wciąż wygląda po staremu, winna bywa podręczna kopia. Spróbuj odświeżyć stronę bez pamięci podręcznej, zanim zaczniesz prosić AI o kolejne poprawki, które nic nie zmienią.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

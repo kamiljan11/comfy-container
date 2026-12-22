@@ -6,6 +6,7 @@
   "krotko": "Standard, dzięki któremu AI może korzystać z zewnętrznych narzędzi i danych.",
   "dluzej": "MCP, czyli Model Context Protocol, to wspólny sposób podłączania narzędzi do AI. Serwer MCP to mały program, który udostępnia AI na przykład skrzynkę mailową, kalendarz albo bazę danych jako zestaw narzędzi. Model wybiera narzędzie, aplikacja czatu je uruchamia, a wynik wraca do rozmowy. Dzięki temu czat nie tylko odpowiada tekstem, ale potrafi też coś sprawdzić lub zrobić.",
   "poCo": "Gdy ktoś mówi, że AI można podłączyć do Twoich narzędzi, często chodzi o MCP. Pytasz wtedy, jakie uprawnienia dostaje.",
+  "przyAi": "Dzięki temu standardowi AI może sięgać do Twoich narzędzi i danych, a nie tylko rozmawiać. Przed podłączeniem sprawdź, co dokładnie ma wolno czytać i zmieniać, bo to jego realne uprawnienia.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

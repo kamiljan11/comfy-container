@@ -6,6 +6,7 @@
   "krotko": "Numerowanie kolejnych wersji, żeby wiadomo było, co się zmieniło i do czego można wrócić.",
   "dluzej": "Dotyczy kodu i API. Numer często ma postać 2.1.3: zmiana, która psuje zgodność z poprzednią wersją, nowa funkcja, poprawka. Gdy zmiana mogłaby zepsuć cudzy program, wydaje się nową wersję, na przykład v2, a stara działa dalej przez ustalony czas. Dzięki temu zewnętrzni użytkownicy mają czas na dostosowanie się.",
   "poCo": "Wiesz, że zmiana w API, z którego korzystają inni, nie może po prostu zepsuć ich programów.",
+  "przyAi": "Gdy AI zmienia kod, dobrze mieć wersje, do których można wrócić. Zapisuj stan projektu przed każdą większą zmianą, a przy korzystaniu z cudzego interfejsu zwracaj uwagę na numer wersji.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 3,
   "prompty": [

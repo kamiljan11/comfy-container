@@ -1,0 +1,44 @@
+{
+  "slug": "analityka-internetowa",
+  "haslo": "analityka internetowa",
+  "en": "web analytics",
+  "inaczej": ["statystyki strony", "analityka www"],
+  "czescMowy": "rzecz.",
+  "krotko": "Mierzenie tego, co robią odwiedzający na stronie: ilu ich jest, skąd przychodzą i co klikają.",
+  "dluzej": "Na stronie działa krótki kod, który zapisuje wizyty i kliknięcia, a narzędzie zlicza je w raporty. Do rozpoznania wracającej przeglądarki służą często cookies, czyli małe pliki zapamiętane w przeglądarce. Raport liczy przeglądarki, nie ludzi: ta sama osoba na telefonie i laptopie to dla niego dwóch różnych odwiedzających, a odmowa zgody lub bloker reklam zaniża liczby. Raport to więc oszacowanie, nie dokładny spis.",
+  "poCo": "Czytasz raport z rozsądną ostrożnością i wiesz, o jakie pomiary poprosić przy budowie strony.",
+  "przyAi": "AI zbudowało Ci stronę, ale nie wie, czy ktoś z niej korzysta. Dopiero pomiary pokażą, co działa. Poproś o dodanie liczenia wizyt i kliknięć już na starcie, bo dane z przeszłości wstecz nie powstaną.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co znaczą te liczby?",
+      "lepiej": "Prowadzę stronę kancelarii i w raporcie z analityki widzę 1200 wejść miesięcznie, 70 procent wyjść po jednej stronie i średni czas 40 sekund. Wyjaśnij, co każda z tych liczb oznacza, czego nie oznacza, i jakie inne wyjaśnienia mogą za nimi stać. Dodaj trzy pytania, które mam sobie zadać, zanim cokolwiek zmienię w stronie.",
+      "dlaczego": "Prosisz o to, czego liczby nie oznaczają, więc nie wyciągniesz pochopnych wniosków."
+    },
+    {
+      "slabo": "Co mierzyć na nowej stronie?",
+      "lepiej": "Zamawiam stronę usług dla wynajmu busów. Celem są telefony i wypełnienia formularza. Wypisz zdarzenia, które powinna mierzyć analityka, i do każdego dopisz, po co mi ta liczba. Zaproponuj, jak powiadomić odwiedzających o pomiarze, żeby było zgodnie z przepisami, i które pytania zadać software house'owi.",
+      "dlaczego": "Podajesz cel, więc lista pomiarów wynika z decyzji, które chcesz podejmować, a nie z mody."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Pomiary ustawia się jako zdarzenia, na przykład kliknięcie numeru telefonu, a konwersją nazywa się wykonanie celu, jak wysłanie formularza."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Pomiar po stronie serwera mniej zależy od blokerów, ale nadal wymaga podstawy prawnej i często zgody odwiedzającego."
+    }
+  ],
+  "powiazane": ["dashboard", "kpi", "cookies", "seo", "landing-page"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Web analytics",
+      "url": "https://en.wikipedia.org/wiki/Web_analytics"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

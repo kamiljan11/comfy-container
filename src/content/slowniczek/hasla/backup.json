@@ -7,7 +7,8 @@
   "krotko": "Kopia zapasowa danych, z której da się je odtworzyć po awarii.",
   "dluzej": "Sama kopia nie wystarcza. Liczy się to, czy da się z niej coś odzyskać, dlatego fachowcy raz na jakiś czas próbują przywrócić dane z kopii. Dobra kopia leży też w innym miejscu niż oryginał.",
   "poCo": "Pytasz AI nie tylko o to, czy kopia jest, ale też o to, czy ktoś z niej kiedyś coś odtworzył.",
-  "kategoria": "wdrozenie-i-utrzymanie",
+  "przyAi": "AI potrafi w sekundę nadpisać albo usunąć pliki. Zanim dasz mu dostęp do folderu lub bazy, zrób kopię, z której umiesz wrócić. Tej kopii nie zastąpi samo cofnięcie zmian w czacie.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 2,
   "prompty": [
     {

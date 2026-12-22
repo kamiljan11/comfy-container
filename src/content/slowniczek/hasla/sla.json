@@ -6,6 +6,7 @@
   "krotko": "Umowa o tym, jak szybko wykonawca reaguje na awarię i jak długo system może nie działać.",
   "dluzej": "Skrót od angielskiego Service Level Agreement. Spisujesz w niej, w jakim czasie ktoś odpowie na zgłoszenie, w jakim czasie naprawi usterkę i w jakich godzinach jest dostępny. Opisuje też, co się dzieje, gdy tych terminów nie dotrzyma.",
   "poCo": "Zanim system trafi do ludzi, wiesz, kto i w jakim czasie ruszy, gdy w sobotę wieczorem strona przestanie działać.",
+  "przyAi": "Jeśli system używa zewnętrznego modelu AI, jego awaria zatrzyma też Twój program. Sprawdź, co gwarantuje dostawca modelu, jaki jest czas reakcji wykonawcy i co robi program, gdy AI nie odpowiada.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

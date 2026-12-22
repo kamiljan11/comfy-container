@@ -6,6 +6,7 @@
   "krotko": "Osoba, która decyduje, z jakich części składa się system i jak się ze sobą łączą.",
   "dluzej": "Architekt zadaje pytania o ruch, koszty, bezpieczeństwo i plany rozwoju, a potem wybiera podejście: jeden program czy kilka, jaka baza, gdzie hostować. Zapisuje te decyzje i powody. Nie musi pisać najwięcej kodu.",
   "poCo": "Wiesz, kto odpowiada za wybór kierunku i kogo zapytać „dlaczego tak”, zanim zaczniesz dopłacać do rozwiązań, których nie potrzebujesz.",
+  "przyAi": "AI podejmie decyzje o strukturze systemu, ale zwykle pod to, o czym powiedziałeś w rozmowie. Przy większym projekcie architekt albo Ty z jasnymi wymaganiami nadajecie kierunek, który AI potem wykonuje.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

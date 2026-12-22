@@ -9,7 +9,7 @@ test("the dictionary opens with category tiles, not 300 words; a tile opens its 
   await page.goto("/slowniczek");
   await expect(page.getByRole("heading", { level: 1, name: "Słowniczek EJ AJ" })).toBeVisible();
   await expect(page.getByText("Słowo dnia")).toBeVisible();
-  await expect(page.locator(".slw-tile")).toHaveCount(6);
+  await expect(page.locator(".slw-tile")).toHaveCount(7);
   await expect(page.locator(".slw-item")).toHaveCount(0);
   const tile = page.locator(".slw-tile", { hasText: "Architektura" });
   const shown = Number((await tile.locator(".slw-tile-count").innerText()).match(/\d+/)![0]);
@@ -21,10 +21,10 @@ test("the dictionary opens with category tiles, not 300 words; a tile opens its 
   await expect(page.locator(".slw-item")).toHaveCount(shown);
   // the phone's back button returns to the tiles
   await page.goBack();
-  await expect(page.locator(".slw-tile")).toHaveCount(6);
+  await expect(page.locator(".slw-tile")).toHaveCount(7);
   await page.locator(".slw-tile", { hasText: "Technologie" }).click();
   await page.getByRole("button", { name: "← Wszystkie działy" }).click();
-  await expect(page.locator(".slw-tile")).toHaveCount(6);
+  await expect(page.locator(".slw-tile")).toHaveCount(7);
   await expect(page.getByRole("heading", { level: 2, name: "Wszystkie słowa" })).toBeFocused();
 });
 
@@ -34,6 +34,22 @@ test("random word replaces the word of the day", async ({ page }) => {
   await page.getByRole("button", { name: "Losuj słowo" }).click();
   await expect(page.locator(".slw-day .slw-head")).not.toHaveText(before);
   await expect(page.getByText("Wylosowane słowo")).toBeVisible();
+});
+
+test("random word is drawn only from the ticked categories", async ({ page }) => {
+  await page.goto("/slowniczek");
+  const draw = page.locator(".slw-draw");
+  // leave only "Bezpieczeństwo" ticked
+  for (const label of await draw.locator("label").allInnerTexts()) {
+    if (label !== "Bezpieczeństwo") await draw.getByText(label, { exact: true }).click();
+  }
+  for (let i = 0; i < 4; i++) {
+    await page.getByRole("button", { name: "Losuj słowo" }).click();
+    await expect(page.locator(".slw-day .slw-meta")).toContainText("Bezpieczeństwo");
+  }
+  await page.locator(".slw-draw").getByText("Bezpieczeństwo", { exact: true }).click();
+  await expect(page.getByRole("button", { name: "Losuj słowo" })).toBeDisabled();
+  await expect(page.getByText("Zaznacz przynajmniej jeden dział.")).toBeVisible();
 });
 
 test("search ignores Polish marks and filters narrow the list", async ({ page }) => {

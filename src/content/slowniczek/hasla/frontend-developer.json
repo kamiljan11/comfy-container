@@ -5,6 +5,7 @@
   "krotko": "Programista od tego, co widzisz i klikasz: wygląd i zachowanie strony.",
   "dluzej": "Frontend to ta część aplikacji, która działa w przeglądarce albo telefonie: przyciski, formularze, układ, animacje. Frontend developer dba, żeby było to czytelne na różnych ekranach i szybko się ładowało. Dane i logikę po stronie serwera robi ktoś inny albo ta sama osoba.",
   "poCo": "Wiesz, do kogo kierować uwagi o wyglądzie i działaniu strony, a do kogo o zapisywaniu danych.",
+  "przyAi": "AI szybko wygeneruje wygląd strony, ale często ją psuje na telefonie albo pomija dostępność. Przy ważnym projekcie dobrze, gdy ktoś, kto zna frontend, przejrzy wynik i sprawdzi go na kilku urządzeniach.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Umowa na z góry ustaloną cenę za z góry opisany zakres.",
   "dluzej": "Wiesz, ile zapłacisz, ale tylko za to, co jest zapisane. Zmiana zakresu zwykle oznacza dopłatę. Dlatego opis zakresu musi być dokładny: wykonawca ryzykuje czas, a Ty ryzykujesz niedopowiedzenia.",
   "poCo": "Fixed price daje pewność kosztu tylko wtedy, gdy zakres jest naprawdę jasny. Przy niejasnym zakresie częściej kończy się sporami.",
+  "przyAi": "Przy projekcie z AI zakres często zmienia się po pierwszej wersji, bo widzisz efekt i masz nowe pomysły. Stała cena działa dobrze tylko dla jasno opisanego zakresu. Dla niejasnego lepiej sprawdzają się krótkie etapy.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Osobna kolejka na zadania, których mimo ponowień nie udało się wykonać.",
   "dluzej": "System kolejki ponawia nieudane zadanie kilka razy. Gdy dalej się nie udaje, zadanie nie ginie ani nie blokuje reszty, tylko trafia do osobnej kolejki, w skrócie DLQ. Człowiek może je tam obejrzeć, naprawić przyczynę i puścić jeszcze raz.",
   "poCo": "Jedno uszkodzone zamówienie nie blokuje setek innych i nic nie ginie po cichu.",
+  "przyAi": "Gdy w systemie z AI pojedyncze zadanie ciągle się nie udaje, na przykład przez błąd modelu, trafia do osobnej kolejki. Zapytaj wykonawcę, kto ją przegląda, bo inaczej problemy leżą tam bez wiedzy człowieka.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

@@ -7,6 +7,7 @@
   "krotko": "Okienka i przyciski na stronie, w których wpisujesz dane i wysyłasz je do serwera.",
   "dluzej": "Formularz to pola, na przykład imię i e-mail, oraz przycisk „Wyślij”. Po kliknięciu przeglądarka wysyła dane na adres, który je odbierze. Sam formularz nie zapisuje niczego: po drugiej stronie musi być program, który dane przyjmie.",
   "poCo": "Gdy formularz „nie działa”, wiesz, że może chodzić o ekran albo o to, co stoi po stronie serwera. Pytasz o oba.",
+  "przyAi": "Gdy AI buduje formularz, widać go na ekranie, ale dane muszą jeszcze gdzieś trafić. Sprawdź, czy wysłane dane naprawdę dochodzą do Ciebie, i przetestuj puste, błędne i bardzo długie wpisy.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

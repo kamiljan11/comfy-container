@@ -6,6 +6,7 @@
   "krotko": "Gdy AI rozumie nie tylko tekst, ale też zdjęcia, głos i pliki.",
   "dluzej": "Możesz napisać pytanie, nagrać je głosem albo zrobić zdjęcie i zapytać, co na nim jest. To to samo AI, tylko dostaje różne rodzaje danych. Nie każdy model i nie każda wersja umie wszystko, więc sprawdź, co potrafi Twój czat.",
   "poCo": "Zamiast opisywać słowami zepsuty zawór albo pismo z urzędu, robisz zdjęcie i pytasz.",
+  "przyAi": "Zdjęcie bywa szybsze niż opis: pismo z urzędu, zepsuty zawór, tabela z ekranu. AI może jednak źle odczytać obraz, więc kwoty, daty i nazwy z odpowiedzi sprawdź na oryginale.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

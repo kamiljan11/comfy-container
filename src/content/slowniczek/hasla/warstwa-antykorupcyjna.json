@@ -6,6 +6,7 @@
   "krotko": "Tłumacz między Twoim systemem a obcym, żeby cudzy bałagan nie wchodził do środka.",
   "dluzej": "Gdy łączysz się ze starym albo dziwnie zaprojektowanym systemem, jego nazwy i struktury mogą zacząć rządzić Twoim kodem. Warstwa antykorupcyjna zamienia jego dane na Twój własny, czysty model i tylko ona zna cudze dziwactwa. Gdy cudzy system się zmieni, poprawiasz jedno miejsce.",
   "poCo": "Wiesz, jak chronić nowy system przed długiem technologicznym starego, z którym musi współpracować.",
+  "przyAi": "Gdy AI ma pracować ze starym systemem, poproś o osobny moduł tłumaczący jego dane na Twój model. Wtedy obce nazwy i dziwactwa nie rozlewają się po nowym kodzie.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

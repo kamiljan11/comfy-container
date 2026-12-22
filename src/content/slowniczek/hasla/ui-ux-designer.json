@@ -6,6 +6,7 @@
   "krotko": "Projektant, który planuje, jak aplikacja wygląda i jak się z niej korzysta.",
   "dluzej": "UX to doświadczenie użytkownika: poznanie jego potrzeb i to, czy wie, gdzie kliknąć i szybko dojdzie do celu. UI to wygląd: kolory, przyciski, litery. Jedna osoba często robi oba, zanim programista zacznie pisać kod.",
   "poCo": "Wiesz, że dobry projekt kosztuje mniej niż przerabianie gotowej aplikacji, bo ekran poprawia się szybciej niż kod.",
+  "przyAi": "AI szybko wygeneruje ekran, ale nie wie, kto i po co będzie z niego korzystał. Projektant lub Ty musicie opisać użytkownika i jego cel, a wygenerowany projekt ocenić jak każdy inny.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

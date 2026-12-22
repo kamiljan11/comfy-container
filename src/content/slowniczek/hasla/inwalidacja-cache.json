@@ -7,6 +7,7 @@
   "krotko": "Unieważnienie zapamiętanej kopii, żeby użytkownik nie widział starych danych.",
   "dluzej": "Cache to podręczna kopia, która przyspiesza stronę. Gdy zmienisz cenę, kopia nadal pokazuje starą, dopóki ktoś jej nie unieważni albo ona sama nie wygaśnie. Rozstrzygasz, kiedy i które kopie kasować, i bywa to trudniejsze, niż się wydaje.",
   "poCo": "Gdy zmieniasz treść, a strona pokazuje starą, wiesz, że prawdopodobnie winny jest cache, i wiesz, o co zapytać.",
+  "przyAi": "Gdy poprawiłeś treść, a strona dalej pokazuje starą, często winna jest zapamiętana kopia. Opisz AI ten objaw dokładnie, a szybciej wskaże, że trzeba ją unieważnić.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

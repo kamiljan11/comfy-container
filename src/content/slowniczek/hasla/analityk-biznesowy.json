@@ -6,6 +6,7 @@
   "krotko": "Osoba, która zamienia potrzeby firmy na jasny opis tego, co program ma robić.",
   "dluzej": "Analityk rozmawia z ludźmi, którzy będą używać systemu, pyta „po co” i spisuje wymagania tak, żeby programiści nie zgadywali. Często skraca się go BA. Jego praca zapobiega budowaniu czegoś, czego nikt nie potrzebował.",
   "poCo": "Wiesz, kogo szukać, gdy nie umiesz opisać, co chcesz zamówić. Dobry opis na początku oszczędza poprawek później.",
+  "przyAi": "AI zbuduje dokładnie to, co opiszesz, także jeśli opis jest niejasny. Dobre wymagania spisane na początku, przez Ciebie albo analityka, to najlepszy materiał do wklejenia AI i do porównania z wynikiem.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

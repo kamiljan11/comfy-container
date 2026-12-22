@@ -7,6 +7,7 @@
   "krotko": "Umówiony sposób, w jaki jeden program prosi drugi o dane albo o zrobienie czegoś.",
   "dluzej": "Jak okienko w urzędzie: nie wchodzisz na zaplecze, podajesz wniosek w ustalonej formie i dostajesz odpowiedź. Strona z pogodą pyta serwis pogodowy przez API, sklep pyta operatora płatności.",
   "poCo": "Wiesz, o co prosić, gdy chcesz połączyć swoją stronę albo arkusz z innym serwisem.",
+  "przyAi": "Gdy prosisz AI o połączenie arkusza, sklepu albo maila z innym serwisem, zwykle pisze kod, który korzysta z API tego serwisu. Warto wiedzieć, że to potrzebuje klucza dostępu i że usługa może mieć limity.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

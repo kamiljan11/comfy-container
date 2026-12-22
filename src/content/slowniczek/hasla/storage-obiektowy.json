@@ -3,10 +3,12 @@
   "haslo": "storage obiektowy",
   "en": "object storage",
   "wymowa": "storydż obiektowy",
+  "inaczej": ["bucket"],
   "czescMowy": "rzecz.",
   "krotko": "Magazyn na pliki, jak zdjęcia i dokumenty, dostępny przez adres i rosnący razem z potrzebami.",
   "dluzej": "Zdjęć zwykle nie trzyma się w bazie danych, tylko w magazynie, a w bazie zapisuje się adres pliku. Magazyn obiektowy, na przykład S3, jest zwykle tańszy niż dysk serwera i sam rośnie razem z plikami. Nie jest bazą: nie odpytasz go o treść plików.",
   "poCo": "Gdy pliki użytkowników rosną, wiesz, gdzie je trzymać, żeby aplikacja nie zwolniła i nie zapchała serwera.",
+  "przyAi": "Gdy aplikacja ma przyjmować zdjęcia lub dokumenty, poproś AI o osobny magazyn plików. Wygenerowany kod chętnie zapisuje je na serwerze obok programu, co szybko się wyczerpuje.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

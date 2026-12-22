@@ -6,6 +6,7 @@
   "krotko": "Jeden program kieruje kilkoma agentami AI i dzieli między nich pracę.",
   "dluzej": "Zamiast jednego agenta, który robi wszystko, jest kilku wyspecjalizowanych: jeden szuka, drugi pisze, trzeci sprawdza. Orkiestrator rozdaje zadania, zbiera wyniki i decyduje, co dalej. Więcej agentów to też więcej kosztów i więcej miejsc, w których coś może się pomylić.",
   "poCo": "Dostawca może sprzedawać „zespół agentów”. Zapytaj, po co ich tylu i czy jeden prostszy agent nie wystarczy, bo każdy dokłada koszt i złożoność.",
+  "przyAi": "Gdy jedno zadanie rozdziela się między kilku agentów AI, łatwiej o pomyłkę na styku ich pracy. Zapytaj, kto sprawdza wynik końcowy i co się dzieje, gdy jeden z agentów zawiedzie.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

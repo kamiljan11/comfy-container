@@ -7,6 +7,7 @@
   "krotko": "Nie pisz kodu na zapas: dodawaj tylko to, czego potrzebujesz teraz.",
   "dluzej": "Skrót od angielskiego „You Aren't Gonna Need It”, czyli „nie będzie Ci to potrzebne”. AI chętnie dokłada funkcje, ustawienia i warstwy na wypadek, gdyby kiedyś się przydały. Każdą taką rzecz trzeba potem utrzymywać, testować i rozumieć.",
   "poCo": "Pilnujesz, żeby AI robiło to, o co prosiłeś. Mniej kodu to mniej miejsc, w których coś się psuje, i tańsze zmiany.",
+  "przyAi": "AI chętnie dopisuje funkcje i rozwiązania, o które nie prosiłeś. Wyraźnie określ zakres i każ dodawać tylko to, co potrzebne teraz, bo każdy zbędny fragment trzeba potem sprawdzić i utrzymać.",
   "kategoria": "budowanie-z-ai",
   "poziom": 3,
   "prompty": [

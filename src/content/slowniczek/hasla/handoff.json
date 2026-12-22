@@ -6,6 +6,7 @@
   "krotko": "Przekazanie gotowego systemu tak, żebyś mógł sam go prowadzić albo oddać komu innemu.",
   "dluzej": "Po zakończeniu projektu dostajesz nie tylko działającą aplikację, ale też dostępy, kod, instrukcje i opis tego, jak wszystko jest zbudowane. Dobry handoff sprawia, że możesz zmienić wykonawcę bez zaczynania od zera.",
   "poCo": "Chronisz się przed sytuacją, w której wiedza o Twoim systemie jest tylko w głowie jednej osoby.",
+  "przyAi": "Gdy system powstał z pomocą AI, wiedza o nim łatwo zostaje w historii czatów. Przy odbiorze żądaj opisu, jak to działa, gdzie leżą dane i hasła oraz jak to uruchomić bez autora.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

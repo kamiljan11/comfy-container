@@ -6,7 +6,8 @@
   "krotko": "Wiadomość albo telefon, w którym AI pomogło oszustowi brzmieć wiarygodnie.",
   "dluzej": "AI pisze bezbłędne maile i SMS-y w każdym języku, a z krótkiego nagrania potrafi podrobić głos znajomej osoby. Dobra polszczyzna niczego więc nie dowodzi. Takie wyłudzanie danych fachowo nazywa się phishingiem.",
   "poCo": "Stare zasady dalej działają: nie klikasz linków z prośbą o logowanie lub płatność i oddzwaniasz na numer, który znasz.",
-  "kategoria": "rozmowa-z-ai",
+  "przyAi": "Oszust może dziś napisać wiadomość bez błędów albo podrobić znajomy głos. Przy prośbie o pieniądze, kod lub hasło potwierdź ją drugim kanałem, na przykład oddzwaniając na numer, który sam znasz.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 1,
   "prompty": [
     {

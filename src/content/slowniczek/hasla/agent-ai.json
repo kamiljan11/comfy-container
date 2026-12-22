@@ -6,6 +6,7 @@
   "krotko": "AI, które samo wykonuje kolejne kroki zadania, a nie tylko odpowiada na pytanie.",
   "dluzej": "Zwykły czat odpowiada i czeka na Twoje następne zdanie. Agent dostaje cel, sam planuje kroki, korzysta z narzędzi, na przykład z wyszukiwarki albo poczty, i wraca z wynikiem. Im więcej robi sam, tym ważniejsze jest to, na co mu pozwalasz.",
   "poCo": "Wiesz, że agentowi trzeba wyznaczyć cel i granice, a przed ważnym krokiem, jak wysłanie maila albo płatność, kazać mu zapytać o zgodę.",
+  "przyAi": "Agent może sam klikać, zapisywać pliki i wysyłać wiadomości, więc błąd kosztuje więcej niż zła odpowiedź w czacie. Dawaj mu wąski cel, ograniczone uprawnienia i każ pytać przed krokami, których nie da się cofnąć.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

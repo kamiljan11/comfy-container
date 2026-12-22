@@ -6,6 +6,7 @@
   "krotko": "Specjalista od przepływu danych: zbiera je, czyści i przygotowuje do raportów i AI.",
   "dluzej": "Dane w firmie leżą w wielu miejscach: sklep, księgowość, mailing. Data engineer buduje automatyczne przepływy danych, tak zwane pipeline'y, które je zbierają, porządkują i składują tak, żeby dało się je wiarygodnie policzyć. Analityk i AI korzystają potem z jego pracy.",
   "poCo": "Gdy raporty się nie zgadzają albo AI ma odpowiadać z Twoich danych, zwykle potrzebna jest ta rola, a nie kolejny dashboard.",
+  "przyAi": "Jeśli chcesz, by AI odpowiadało na podstawie danych firmy, te dane muszą być uporządkowane i aktualne. Nawet dobry model poda błędny wynik, gdy dostanie bałagan, więc najpierw zadbaj o źródła.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

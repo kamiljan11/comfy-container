@@ -1,0 +1,38 @@
+{
+  "slug": "transformer",
+  "haslo": "transformer",
+  "en": "transformer",
+  "czescMowy": "rzecz.",
+  "krotko": "Architektura sieci neuronowej, na której zbudowana jest większość dzisiejszych modeli językowych; jej sercem jest mechanizm uwagi.",
+  "dluzej": "Tekst jest dzielony na tokeny. W każdej warstwie każdy token porównuje się z innymi tokenami (w modelach piszących tekst tylko z tymi przed nim), na tej podstawie wylicza wagi uwagi, czyli ile informacji pobrać z którego z nich, i miesza te informacje. Dzięki temu słowo „ona” może czerpać znaczenie z imienia sprzed kilku zdań. Z wielu takich warstw model wylicza prawdopodobieństwa następnego tokenu. Koszt obliczeń mocno rośnie z długością tekstu, bo każdy token patrzy na poprzednie.",
+  "poCo": "Rozumiesz, skąd bierze się limit kontekstu i czemu długie rozmowy zużywają więcej mocy. To też „T” z nazwy GPT.",
+  "przyAi": "Transformer pozwala modelowi analizować cały wpisany tekst naraz, ale tylko w ograniczonym oknie. W bardzo długiej rozmowie model może gubić wcześniejsze wątki, więc wracaj do ważnych ustaleń i powtarzaj je.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wyjaśnij mi transformer.",
+      "lepiej": "Jestem analitykiem w firmie logistycznej, nie programistą, i za tydzień rozmawiam z dostawcą o wdrożeniu modelu językowego. Wyjaśnij, czym jest transformer i mechanizm uwagi, w pięciu zdaniach i z jednym przykładem na zdaniu z faktury. Na końcu napisz, co z tego wynika dla długości dokumentów, które możemy wklejać.",
+      "dlaczego": "Podajesz sytuację, cel rozmowy i kształt odpowiedzi, więc dostajesz wiedzę do użycia, a nie wykład."
+    },
+    {
+      "slabo": "Czemu długi tekst wolniej się przetwarza?",
+      "lepiej": "Mój zespół wkleja do modelu umowy po 80 stron, a odpowiedzi przychodzą wolno i kosztują dużo. Wyjaśnij technicznie, jak mechanizm uwagi sprawia, że koszt rośnie z długością kontekstu, i zaproponuj trzy sposoby obniżenia kosztu bez utraty sensu, z wadą każdego.",
+      "dlaczego": "Opisujesz realny problem, więc odpowiedź łączy teorię z decyzją."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["siec-neuronowa", "token", "kontekst", "inferencja", "embeddingi"],
+  "zrodla": [
+    {
+      "nazwa": "Vaswani i in., „Attention Is All You Need” (2017)",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "nazwa": "Wikipedia: Transformer (deep learning architecture)",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

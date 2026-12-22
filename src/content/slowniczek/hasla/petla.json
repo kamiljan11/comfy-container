@@ -6,6 +6,7 @@
   "krotko": "Fragment programu, który powtarza tę samą czynność wiele razy.",
   "dluzej": "Jeśli masz sto zdjęć do zmniejszenia, nie piszesz stu poleceń. Piszesz jedno i mówisz, że ma się powtórzyć dla każdego. To jest pętla. Kończy się, gdy skończą się elementy albo spełni się warunek. Błędnie napisana może się nie skończyć nigdy.",
   "poCo": "Rozumiesz opisy kodu i wiesz, że AI robi coś dla każdego elementu listy, zamiast kopiować to ręcznie.",
+  "przyAi": "Prośba o zrobienie czegoś dla każdej pozycji z listy zwykle kończy się pętlą w kodzie od AI. Najpierw wypróbuj ją na dwóch-trzech przykładach, bo błąd w pętli powtórzy się przy wszystkich pozycjach.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

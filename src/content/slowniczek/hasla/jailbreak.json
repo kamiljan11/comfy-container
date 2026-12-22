@@ -1,0 +1,40 @@
+{
+  "slug": "jailbreak",
+  "haslo": "jailbreak",
+  "en": "jailbreak",
+  "wymowa": "dżejl-brejk",
+  "czescMowy": "rzecz.",
+  "krotko": "Próba nakłonienia modelu do zrobienia czegoś, czego jego zabezpieczenia mu zabraniają.",
+  "dluzej": "Zabezpieczenia modelu to głównie nauczone zachowanie plus filtry wokół niego, a nie zamek w programie. Dlatego odpowiednio ułożony tekst, na przykład odgrywanie roli albo podzielenie prośby na niewinne kawałki, czasem je obchodzi. Dostawcy łatają znane sposoby, a badacze znajdują nowe. Jailbreak to atak użytkownika na model, a nie to samo co prompt injection, który przychodzi z zewnętrznej treści.",
+  "poCo": "Wiesz, że filtr w czacie lub firmowym asystencie nie jest murem i że ważne zabezpieczenia trzeba mieć także poza modelem.",
+  "przyAi": "Ludzie potrafią przekonać asystenta do złamania swoich reguł, na przykład sprytnym opisem sytuacji. Jeśli wdrażasz czatbota, nie polegaj na jego instrukcji jako jedynym zabezpieczeniu poufnych danych.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak działa jailbreak?",
+      "lepiej": "Buduję czatbota dla sklepu i chcę wiedzieć, czy ktoś może go namówić do rzeczy, których nie powinien robić. Wyjaśnij na ogólnym poziomie, jak działają próby obchodzenia zabezpieczeń modelu, bez gotowych przepisów do skopiowania. Na końcu daj listę kontroli, którą mogę przejść z programistą.",
+      "dlaczego": "Opisujesz własny, uczciwy cel i prosisz o poziom ogólny oraz listę kontroli, więc dostajesz materiał do obrony."
+    },
+    {
+      "slabo": "Czy mój czatbot jest bezpieczny?",
+      "lepiej": "Jestem właścicielem małej firmy i mój programista wdrożył czatbota, który odpowiada klientom i widzi zamówienia. Przygotuj dla mnie pięć pytań, które powinienem mu zadać o odporność na obchodzenie zabezpieczeń, i dla każdego napisz, jaka odpowiedź byłaby uspokajająca, a jaka alarmująca.",
+      "dlaczego": "Prosisz o pytania z oceną odpowiedzi, więc możesz rozmawiać z programistą jak równy z równym."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Obrona jest warstwowa: ograniczone uprawnienia modelu, osobne filtry wejścia i wyjścia, testy czerwonego zespołu (red teaming) i monitorowanie nadużyć. Zakładanie, że sam prompt systemowy wystarczy, jest błędem."
+    }
+  ],
+  "powiazane": ["prompt-injection", "guardrails", "bezpieczenstwo-ai", "prompt-systemowy"],
+  "zrodla": [
+    {
+      "nazwa": "OWASP, Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

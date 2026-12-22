@@ -5,6 +5,7 @@
   "krotko": "Szybka, mała poprawka błędu na produkcji, wdrażana poza zwykłym planem.",
   "dluzej": "Gdy na działającej stronie wystąpi poważny błąd, nie czeka się na następne wydanie. Robi się hotfix: minimalną zmianę, która naprawia jeden problem. Mimo pośpiechu powinna przejść podstawowe sprawdzenie, bo w pośpiechu łatwo o drugi błąd.",
   "poCo": "Wiesz, że hotfix jest wyjątkiem. Pytasz, co dokładnie zmienia i czy po nim zrobiono pełniejszą naprawę.",
+  "przyAi": "AI szybko podsunie łatkę na błąd, ale pośpiech to ryzyko nowych błędów. Pytaj, co dokładnie zmieniono i czy potem powstanie pełna naprawa, bo hotfix miał być tylko doraźny.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

@@ -7,6 +7,7 @@
   "krotko": "Nazwa serii modeli OpenAI. Skrót oznacza: generujący, wstępnie wytrenowany, typ sieci „transformer”.",
   "dluzej": "GPT to angielskie Generative Pre-trained Transformer. Generative znaczy, że tworzy tekst, pre-trained, że wcześniej nauczył się z ogromu tekstów, a transformer to rodzaj sieci neuronowej. ChatGPT to aplikacja do rozmowy zbudowana na modelach GPT, a „własne GPT” to wersja czatu ustawiona pod konkretne zadanie. Inne modele, jak Claude, nie noszą tej nazwy.",
   "poCo": "Gdy ktoś mówi „zrób własne GPT”, wiesz, że to czat z Twoją instrukcją i plikami, a nie osobny, nowy model.",
+  "przyAi": "Nazwa pojawia się w ofertach i reklamach jako synonim AI. Wiedząc, że to konkretna seria modeli jednej firmy, pytasz dostawcę, jaki model naprawdę stoi pod jego rozwiązaniem.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

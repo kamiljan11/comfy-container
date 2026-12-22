@@ -6,6 +6,7 @@
   "krotko": "Lista zadań czekających na wykonanie. Program w tle (worker) bierze je po kolei, w swoim tempie.",
   "dluzej": "Jak numerki w urzędzie: każdy dostaje numer od razu, a okienko obsługuje po kolei. Wysłanie tysiąca maili albo zrobienie miniaturek zdjęć ląduje w kolejce, a strona w tym czasie działa dalej.",
   "poCo": "Gdy coś trwa długo albo przychodzi naraz, wiesz, że rozwiązaniem może być kolejka, a nie mocniejszy serwer.",
+  "przyAi": "Gdy aplikacja z AI robi coś długiego, na przykład przetwarza wiele plików, kolejka pozwala wykonywać zadania po kolei w tle. Użytkownik nie czeka przy ekranie, a system się nie przeciąża.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

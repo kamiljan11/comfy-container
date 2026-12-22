@@ -7,6 +7,7 @@
   "krotko": "Błąd w programie: robi coś innego, niż miał. Debugowanie to szukanie i naprawa przyczyny.",
   "dluzej": "Bug może być widoczny (przycisk nic nie robi) albo ukryty (źle liczy się rabat). Debugowanie to znajdowanie przyczyny, a nie tylko zaklejanie objawu. Przy pracy z AI najwięcej pomaga opis: co zrobiłeś, czego oczekiwałeś i co się stało zamiast tego, a do tego komunikat błędu i zrzut ekranu.",
   "poCo": "Potrafisz zgłosić błąd tak, żeby dało się go naprawić szybko, a to oszczędza godziny rozmów.",
+  "przyAi": "Gdy AI ma naprawić błąd, podaj mu, co robiłeś, czego oczekiwałeś i co się stało, a najlepiej dołącz treść komunikatu. Z samym „nie działa” zgaduje i potrafi naprawić coś zupełnie innego.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

@@ -5,6 +5,7 @@
   "krotko": "Program, który sprawdza kod i wytyka błędy oraz bałagan, zanim ktoś uruchomi całość.",
   "dluzej": "Działa jak sprawdzanie pisowni w edytorze tekstu. Zaznacza nieużywane zmienne, literówki, niespójny zapis i miejsca, które często kończą się błędem. Nie uruchamia programu, tylko czyta kod.",
   "poCo": "Prosisz AI, żeby po sobie uruchomiło linter, i dostajesz kod z mniejszą liczbą prostych błędów.",
+  "przyAi": "Poproś AI, żeby po napisaniu kodu uruchomiło linter i poprawiło zgłoszone uwagi. Wyłapuje to proste błędy i bałagan, zanim ktoś uruchomi program, i zmniejsza liczbę poprawek.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

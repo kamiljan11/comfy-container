@@ -6,6 +6,7 @@
   "krotko": "Plan, z jakich części składa się system i jak się one ze sobą łączą.",
   "dluzej": "Jak rzut budynku: pokazuje, co jest gdzie, a nie jaki kolor mają ściany. Wskazuje bazę, serwery, zewnętrzne usługi i drogę danych. Zła architektura nie psuje się od razu, ale każda późniejsza zmiana kosztuje więcej.",
   "poCo": "Prosisz o diagram architektury i rozmawiasz z wykonawcą o konkretach, a nie ogólnikach.",
+  "przyAi": "Możesz poprosić AI o opis architektury własnymi słowami albo o prosty diagram, zanim zacznie pisać kod. Dzięki temu zauważysz złe założenia wcześniej, a każda kolejna rozmowa ma ten sam plan do trzymania się.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

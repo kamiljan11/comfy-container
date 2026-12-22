@@ -6,6 +6,7 @@
   "krotko": "Strona czy aplikacja, z której mogą korzystać także osoby niewidome, niesłyszące i z ograniczeniami ruchu.",
   "dluzej": "Chodzi o takie rzeczy jak opisy zdjęć dla czytników ekranu (programów, które czytają stronę na głos), dobry kontrast, napisy do filmów i obsługa bez myszki. Wytyczne WCAG opisują, jak to robić. W UE obowiązują przepisy dotyczące części serwisów i aplikacji, między innymi europejski akt o dostępności. Czy dotyczą Twojej firmy, sprawdź z prawnikiem.",
   "poCo": "Zamawiając stronę albo aplikację, możesz od razu wpisać do wymagań dostępność, bo poprawianie jej później kosztuje więcej.",
+  "przyAi": "AI buduje strony, które wyglądają dobrze, ale często pomija opisy zdjęć, kontrast i obsługę z klawiatury. Wpisz dostępność do polecenia i sprawdź wynik czytnikiem ekranu albo testem kontrastu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

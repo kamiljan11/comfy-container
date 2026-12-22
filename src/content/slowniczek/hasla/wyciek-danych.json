@@ -1,0 +1,48 @@
+{
+  "slug": "wyciek-danych",
+  "haslo": "wyciek danych",
+  "en": "data breach",
+  "inaczej": ["naruszenie ochrony danych", "wyciek"],
+  "czescMowy": "rzecz.",
+  "krotko": "Sytuacja, w której dane osób trafiają do kogoś, kto nie powinien ich mieć.",
+  "dluzej": "Wyciek bywa skutkiem włamania, ale też dysku udostępnionego przez pomyłkę, zgubionego laptopa, maila wysłanego do złej osoby albo zbyt szerokiego dostępu pracownika. Ujawnione hasła i adresy służą potem do oszustw i prób logowania na inne konta. Według RODO firma zgłasza wyciek organowi ochrony danych (w Polsce UODO) w ciągu 72 godzin od jego stwierdzenia, chyba że jest mało prawdopodobne, by zagrażał prawom osób.",
+  "poCo": "Wiesz, co zrobić po wiadomości o wycieku, i o co pytać firmę, której powierzasz dane klientów.",
+  "przyAi": "Wklejając do czatu dane klientów albo hasła i klucze dostępu do usług, powiększasz ryzyko wycieku. Przekazuj AI tylko tyle danych, ile potrzeba, sprawdź ustawienia prywatności usługi i zapytaj wykonawcę, jak dane trafiają do modelu.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dostałem mail o wycieku.",
+      "lepiej": "Dostałem wiadomość, że z serwisu zakupowego wyciekły adresy e-mail i hasła klientów, a ja mam tam konto. Hasło mam podobne na kilku stronach. Ułóż plan na dziś w pięciu krokach, od najważniejszego: co zmienić, co włączyć i na co uważać przez kolejne tygodnie. Pisz prosto, bez żargonu.",
+      "dlaczego": "Podajesz, że hasło powtarza się w kilku miejscach, więc kroki są dopasowane do realnego ryzyka."
+    },
+    {
+      "slabo": "Pracownik wysłał plik do złej osoby.",
+      "lepiej": "Prowadzę biuro rachunkowe. Pracownica wysłała plik z danymi klientów na zły adres. Pomóż mi przygotować plan na pierwsze 72 godziny: kogo powiadomić, co zapisać i co ustalić o zakresie danych. Wyjaśnij, od czego zależy obowiązek zgłoszenia. Zaznacz, w których miejscach muszę skonsultować się z prawnikiem.",
+      "dlaczego": "Prosisz o plan z czasem i granicą kompetencji AI, więc nie zastępujesz porady prawnej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Wycieki z własnych programów często mają prozaiczną przyczynę: hasło wpisane w kod i wrzucone do repozytorium, publicznie otwarty magazyn plików albo baza dostępna z internetu bez logowania."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zasada najmniejszych uprawnień, szyfrowanie danych i logi dostępu ograniczają skutki wycieku i pozwalają ustalić, co dokładnie wyciekło."
+    }
+  ],
+  "powiazane": ["rodo", "phishing", "2fa", "menedzer-hasel", "szyfrowanie"],
+  "zrodla": [
+    {
+      "nazwa": "RODO (rozporządzenie 2016/679) w EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "nazwa": "Wikipedia: Data breach",
+      "url": "https://en.wikipedia.org/wiki/Data_breach"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

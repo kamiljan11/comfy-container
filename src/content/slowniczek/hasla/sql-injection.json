@@ -6,7 +6,8 @@
   "krotko": "Atak, w którym ktoś wpisuje w formularz polecenie dla bazy danych zamiast zwykłego tekstu.",
   "dluzej": "Jeśli program wkleja to, co wpisał użytkownik, prosto do polecenia dla bazy, sprytny wpis może kazać bazie ujawnić lub skasować dane. Obrona to zapytania z parametrami, w których wpisany tekst jest tylko danymi, nigdy poleceniem. Kod z AI też trzeba o to sprawdzić.",
   "poCo": "Prosisz o sprawdzenie, czy formularze i wyszukiwarka są odporne, zanim ktoś sprawdzi to za Ciebie.",
-  "kategoria": "budowanie-z-ai",
+  "przyAi": "Kod od AI często skleja polecenia dla bazy z tego, co wpisał użytkownik. Poproś wprost o zapytania parametryzowane i każ sprawdzić formularze pod kątem tego ataku.",
+  "kategoria": "bezpieczenstwo",
   "poziom": 3,
   "prompty": [
     {

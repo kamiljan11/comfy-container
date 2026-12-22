@@ -2,10 +2,12 @@
   "slug": "model-bazowy",
   "haslo": "model bazowy",
   "en": "foundation model",
+  "inaczej": ["model podstawowy"],
   "czescMowy": "rzecz.",
   "krotko": "Duży model AI wytrenowany na ogromnych danych, na którym buduje się inne rozwiązania.",
   "dluzej": "Model bazowy (foundation model) uczy się ogólnych umiejętności: języka, kodu, wiedzy. Potem firmy budują na nim czatboty, asystentów i narzędzia. Same nie trenują go od zera, bo to bardzo drogie.",
   "poCo": "Gdy oferent mówi „własny model”, często chodzi o cudzy model bazowy z dodatkami. Zapytaj, na którym się opiera, bo od niego zależą jakość, cena i dane.",
+  "przyAi": "Wiele „własnych” rozwiązań z AI opiera się na cudzym modelu bazowym z dodatkami. Zapytaj dostawcę, na którym, bo od niego zależą jakość odpowiedzi, cena i to, gdzie trafiają Twoje dane.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 2,
   "prompty": [

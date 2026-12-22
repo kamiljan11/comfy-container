@@ -6,6 +6,7 @@
   "krotko": "Aplikacja zbudowana i wdrażana jako jeden program.",
   "dluzej": "Wszystkie funkcje, na przykład logowanie, zamówienia i panel, siedzą w jednym programie. Jest prostszy w budowie, testowaniu i wdrożeniu. Wiele dobrych systemów zaczyna jako monolit i dopiero później się dzieli, gdy naprawdę musi.",
   "poCo": "Słysząc, że ktoś proponuje „mikroserwisy”, pytasz, czy to potrzebne teraz. Często monolit wystarczy na lata.",
+  "przyAi": "AI często podsuwa rozbudowaną architekturę, choć dla małego projektu wystarczy jedna aplikacja. Gdy ktoś proponuje podział na wiele usług, zapytaj, czy to potrzebne teraz, bo prostsze łatwiej poprawiać.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

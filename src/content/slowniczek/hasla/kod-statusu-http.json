@@ -1,0 +1,47 @@
+{
+  "slug": "kod-statusu-http",
+  "haslo": "kod statusu HTTP",
+  "en": "HTTP status code",
+  "czescMowy": "rzecz.",
+  "krotko": "Trzycyfrowa liczba, którą strona odsyła przy każdej odpowiedzi i która mówi, czy się udało.",
+  "dluzej": "Gdy przeglądarka prosi o stronę, komputer, na którym ona leży, odpowiada najpierw liczbą, a potem treścią. Pierwsza cyfra mówi o rodzaju: 2 to sukces (200 znaczy, że wszystko w porządku), 3 to odesłanie gdzie indziej, 4 to problem po stronie zapytania (404: pod tym adresem nic nie ma), 5 to awaria po stronie komputera ze stroną (500: coś się w nim wysypało). Zwykle nie widzisz tej liczby, dopóki coś nie pójdzie źle.",
+  "poCo": "Podając AI albo informatykowi kod z komunikatu, od razu zawężasz, czy szukać błędu w adresie, w uprawnieniach, czy w samym programie.",
+  "przyAi": "AI nie widzi Twojego ekranu, więc wklej mu dokładny kod z komunikatu, na przykład 404 lub 500, i adres strony. Bez tego zgaduje przyczynę, a z tym od razu wie, gdzie szukać.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Strona nie działa.",
+      "lepiej": "Moja strona firmowa pokazuje po wejściu na podstronę z ofertą napis 404. Nie jestem programistą. Wyjaśnij, co ten kod oznacza, i podaj trzy najczęstsze przyczyny, od najprostszej. Dla każdej napisz, jak sprawdzić, czy to ona, bez zmieniania czegokolwiek.",
+      "dlaczego": "Podajesz kod i poziom wiedzy, a prosisz o sprawdzenie bez zmian, więc nic nie psujesz."
+    },
+    {
+      "slabo": "Dostaję błąd 500.",
+      "lepiej": "Formularz na stronie mojej firmy po wysłaniu pokazuje błąd 500. Zgłaszam to firmie, która zrobiła stronę. Napisz krótką wiadomość do nich: co dokładnie zrobiłem (które pole, o której godzinie), co zobaczyłem i prośba o sprawdzenie zapisów błędów po ich stronie. Ton uprzejmy, najwyżej sześć zdań.",
+      "dlaczego": "Kod, kroki i godzina pozwalają programiście znaleźć wpis w zapisie błędów."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "401 to brak zalogowania, 403 brak uprawnień, 429 zbyt wiele zapytań, 503 usługa chwilowo niedostępna. Każdy z nich ma inne wyjście."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Programy klienckie zwykle ponawiają 429 i 503 z odczekiwaniem. Pozostałe 4xx zwykle nie, bo to samo zapytanie da ten sam wynik."
+    }
+  ],
+  "powiazane": ["przekierowanie", "serwer", "logi", "endpoint", "url-i-https"],
+  "zrodla": [
+    {
+      "nazwa": "MDN, HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+    },
+    {
+      "nazwa": "RFC 9110, HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

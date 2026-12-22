@@ -2,10 +2,12 @@
   "slug": "baza-dokumentowa",
   "haslo": "baza dokumentowa",
   "en": "document database",
+  "inaczej": ["NoSQL"],
   "czescMowy": "rzecz.",
   "krotko": "Baza, która trzyma dane jako elastyczne dokumenty zamiast sztywnych tabel.",
   "dluzej": "Zamiast tabeli z kolumnami masz dokumenty, mniej więcej jak karty z polami. Każda karta może mieć trochę inne pola. Przydaje się, gdy dane mają zmienną budowę, na przykład produkty o różnych cechach. Trudniej tu o łączenie danych i ścisłe reguły. Najbardziej znana taka baza to MongoDB.",
   "poCo": "Gdy wykonawca proponuje taką bazę, pytasz, dlaczego i jak będziecie robić raporty łączące dane z kilku miejsc.",
+  "przyAi": "Takie bazy są elastyczne i szybko się je zakłada, więc bywają proponowane z rozpędu, także przez AI. Zapytaj, czy dane mają powiązania, jak klienci i zamówienia, bo wtedy tabele bywają lepsze.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

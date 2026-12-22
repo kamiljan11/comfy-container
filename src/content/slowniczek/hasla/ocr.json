@@ -1,0 +1,54 @@
+{
+  "slug": "ocr",
+  "haslo": "OCR",
+  "en": "optical character recognition",
+  "wymowa": "o-ce-er",
+  "czescMowy": "skrót",
+  "krotko": "Odczytywanie tekstu ze zdjęcia albo skanu i zamiana go na tekst, który można kopiować i przeszukiwać.",
+  "dluzej": "Zdjęcie strony jest dla komputera obrazem, a nie tekstem. OCR znajduje na nim litery i zamienia je na znaki, które możesz skopiować, przeszukać i wkleić do czatu. Czaty, które przyjmują obrazy, zwykle czytają tekst samym modelem, bez osobnego programu OCR, a efekt jest podobny. Jakość zależy od ostrości, światła i czcionki. Najłatwiej pomylić podobne cyfry, małe litery i pismo odręczne, więc kwoty i numery zawsze sprawdzaj.",
+  "poCo": "Wiesz, jak zamienić skan faktury albo zdjęcie dokumentu na tekst i dlaczego trzeba sprawdzić liczby.",
+  "przyAi": "Czat z obrazem potrafi odczytać tekst, ale może przekręcić cyfrę albo nazwisko. Przy skanach faktur i umów porównaj kluczowe liczby z oryginałem, zanim cokolwiek z nich policzysz.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Co tu jest napisane?",
+      "lepiej": "Załączam zdjęcie faktury z hurtowni, zrobione telefonem. Przepisz z niej numer faktury, datę, NIP sprzedawcy i kwotę brutto do tabeli z dwiema kolumnami: pole i wartość. Jeśli któreś pole jest nieczytelne albo nie masz pewności co do cyfry, oznacz je znakiem zapytania zamiast zgadywać. Kwoty sprawdzę sam przed wpisaniem do księgowości.",
+      "dlaczego": "Prosisz o oznaczenie niepewności, więc łatwo znaleźć miejsca do sprawdzenia ręcznie."
+    },
+    {
+      "slabo": "Przepisz ten skan.",
+      "lepiej": "Mam skan trzech stron starej umowy, część tekstu jest blada. Przepisz go do zwykłego tekstu z zachowaniem numeracji punktów. Fragmenty, których nie umiesz odczytać, oznacz jako [nieczytelne] i napisz, gdzie są. Potrzebuję tego do wyszukiwania słów w umowie, więc liczy się dokładność, a nie ładne formatowanie.",
+      "dlaczego": "Podajesz, do czego posłuży tekst, więc AI stawia na dokładność i oznacza braki."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Czat z obrazem zwykle używa modelu, który czyta obraz bez osobnego OCR. Osobny program, na przykład Tesseract, można uruchomić na własnym komputerze, bez wysyłania plików do chmury, i nadaje się do dużych partii dokumentów."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Skan do archiwum zwykle zapisuje się jako PDF z warstwą tekstu: obraz strony z niewidocznym tekstem nad nim, co pozwala przeszukiwać plik."
+    }
+  ],
+  "powiazane": [
+    "zdjecie-w-czacie",
+    "plik-w-czacie",
+    "multimodalnosc",
+    "transkrypcja",
+    "halucynacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło Optical character recognition",
+      "url": "https://en.wikipedia.org/wiki/Optical_character_recognition"
+    },
+    {
+      "nazwa": "Tesseract OCR, repozytorium projektu",
+      "url": "https://github.com/tesseract-ocr/tesseract"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

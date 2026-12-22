@@ -5,6 +5,7 @@
   "krotko": "Nawyk potwierdzania ważnych odpowiedzi AI w niezależnym źródle, zanim oprzesz na nich decyzję.",
   "dluzej": "AI brzmi pewnie nawet wtedy, gdy się myli. Sprawdzasz więc to, co ma skutki: liczby, daty, nazwy, przepisy, zdrowie. Prosisz o źródło i je otwierasz, zadajesz to samo pytanie drugi raz albo porównujesz z oficjalną stroną. Jeśli odpowiedzi się różnią, trzeba zajrzeć głębiej. Zgodne odpowiedzi AI to jeszcze nie dowód, dowodem jest źródło.",
   "poCo": "Wiesz, które odpowiedzi możesz przyjąć od ręki, jak pomysł na prezent, a które sprawdzić, jak kwotę podatku, i masz na to prosty sposób.",
+  "przyAi": "AI brzmi pewnie także wtedy, gdy się myli lub zmyśla źródła. Sprawdzaj w niezależnym źródle liczby, daty, przepisy i zdrowie, a przy źródłach otwórz podany link, bo bywa wymyślony.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

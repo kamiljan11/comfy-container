@@ -1,0 +1,35 @@
+{
+  "slug": "captcha",
+  "haslo": "captcha",
+  "en": "CAPTCHA",
+  "wymowa": "kapcza",
+  "czescMowy": "rzecz.",
+  "krotko": "Małe zadanie na stronie, które ma pokazać, że po drugiej stronie jest człowiek, a nie program.",
+  "dluzej": "Nazwa to skrót od angielskiego opisu testu rozróżniającego komputery od ludzi. Strona pokazuje obrazki, zniekształcony tekst albo zagadkę. Nowsze wersje najpierw oceniają sygnały z wizyty, na przykład ruchy myszy, cookies i adres, z którego łączysz się z internetem, i pytają dopiero, gdy coś wygląda podejrzanie. Nie jest to pewna zapora, bo wiele programów, także AI, potrafi dziś rozwiązywać część takich zadań.",
+  "poCo": "Rozumiesz, po co strona o to prosi, i dlaczego czasem pyta częściej, na przykład gdy korzystasz z VPN.",
+  "przyAi": "Programy sterowane przez AI często trafiają na captchę i nie powinny jej omijać, bo strona właśnie broni się przed automatami. Gdy agent utknie na takim zadaniu, rozwiąż je sam albo poszukaj oficjalnego dostępu.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu ciągle muszę klikać obrazki?",
+      "lepiej": "Przy logowaniu do poczty strona co chwilę każe mi wybierać obrazki z przejściami dla pieszych. Używam VPN-a i blokuję cookies w przeglądarce. Wyjaśnij prostym językiem, czy to może być przyczyną i co mogę zmienić, żeby test pojawiał się rzadziej, bez obniżania bezpieczeństwa. Podaj trzy rzeczy do sprawdzenia, od najprostszej.",
+      "dlaczego": "Opisujesz swoją konfigurację, więc dostajesz przyczyny pasujące do Ciebie."
+    },
+    {
+      "slabo": "Mam spam z formularza.",
+      "lepiej": "Prowadzę stronę stowarzyszenia i formularz kontaktowy dostaje dziennie kilkadziesiąt śmieciowych wiadomości. Porównaj captchę z innymi sposobami, takimi jak ukryte pole i ograniczenie liczby wysyłek. Dla każdego napisz, jak wpływa na wygodę odwiedzających, i poleć jedno rozwiązanie dla osoby, która nie programuje.",
+      "dlaczego": "Prosisz o porównanie z wpływem na wygodę, więc wybór jest przemyślany."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["test-turinga", "vpn", "formularz-html"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: CAPTCHA",
+      "url": "https://en.wikipedia.org/wiki/CAPTCHA"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

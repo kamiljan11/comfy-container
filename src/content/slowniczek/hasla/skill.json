@@ -5,6 +5,7 @@
   "krotko": "Gotowa instrukcja, którą agent AI wczytuje, gdy zadanie jej dotyczy.",
   "dluzej": "To plik z opisem, czasem z dołączonymi skryptami, jak wykonać dany rodzaj pracy, na przykład jak pisać oferty w Twoim stylu. Agent nie trzyma wszystkiego w głowie, tylko wczytuje skill wtedy, kiedy jest potrzebny. Możesz napisać własny.",
   "poCo": "Raz opisujesz, jak ma wyglądać dana robota, a nie tłumaczysz tego w każdej rozmowie od nowa.",
+  "przyAi": "Jeśli pracujesz z agentem AI, dobrze opisany skill zastępuje wielokrotne tłumaczenie tego samego, na przykład stylu ofert. Sprawdź jednak jego treść przed użyciem, bo trafia on do kontekstu agenta.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

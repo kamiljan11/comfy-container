@@ -6,6 +6,7 @@
   "krotko": "Sygnał od systemu, który nie nadąża: zwolnij, przyślij mniej.",
   "dluzej": "Gdy zadań przychodzi więcej, niż system zdąży wykonać, każe nadawcy poczekać. Pokrewny sposób to load shedding: celowe odrzucenie części zapytań, żeby reszta działała. Lepiej odmówić kilku osobom niż przewrócić się dla wszystkich.",
   "poCo": "Przed dużą akcją, jak wyprzedaż czy mailing, wiesz, o co zapytać: co system zrobi, gdy ruch przekroczy jego możliwości.",
+  "przyAi": "Zapytania do modeli AI trwają długo i mają limity, więc system z AI łatwo przeciążyć. Przy większym ruchu pytaj wykonawcę, co się stanie, gdy zgłoszeń będzie więcej, niż model zdąży obsłużyć.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

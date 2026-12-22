@@ -1,0 +1,43 @@
+{
+  "slug": "localhost",
+  "haslo": "localhost",
+  "wymowa": "lokalhost",
+  "czescMowy": "rzecz.",
+  "krotko": "Adres, który zawsze oznacza Twój własny komputer, więc strona pod nim jest widoczna tylko dla Ciebie.",
+  "dluzej": "Gdy program na Twoim komputerze pokazuje stronę, otwierasz ją pod adresem localhost, często z numerem po dwukropku, na przykład localhost:3000. Numer odróżnia jeden działający program od drugiego. Adres prowadzi do tego samego komputera, na którym jesteś, a nie do internetu, więc nikt inny go nie otworzy, a po zamknięciu programu strona znika. Link z localhost wysłany znajomemu otworzy się na jego komputerze i nic tam nie znajdzie.",
+  "poCo": "Rozumiesz, czemu strona zbudowana z AI „działa u mnie”, a znajomy widzi błąd, i że do pokazania jej światu trzeba ją wystawić w internecie.",
+  "przyAi": "Strona zbudowana z AI uruchamia się najpierw na Twoim komputerze i widzisz ją tylko Ty. Żeby zobaczył ją ktoś inny, trzeba ją wystawić w internecie, o co możesz poprosić AI osobno.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu link nie działa?",
+      "lepiej": "Zbudowałem z pomocą AI prostą stronę dla mojej firmy. U mnie otwiera się pod adresem localhost:3000, ale znajomy po kliknięciu mojego linku widzi błąd. Wyjaśnij prostym językiem, dlaczego tak jest. Potem podaj najprostszy darmowy sposób, żeby pokazać stronę innym, i opisz kroki dla osoby, która nie programuje.",
+      "dlaczego": "Opisujesz objaw i swój poziom, więc dostajesz wyjaśnienie i plan, a nie tylko nazwę problemu."
+    },
+    {
+      "slabo": "Strona się nie otwiera.",
+      "lepiej": "Poprosiłem AI o stronę i program wypisał, że działa pod localhost:5173, ale przeglądarka pokazuje, że nie może nawiązać połączenia. Pracuję na Macu. Podaj po kolei, co sprawdzić: czy program nadal działa w terminalu, czy adres i numer się zgadzają, czy inny program nie zajął tego numeru. Przy każdym punkcie napisz, po czym poznam, że to właśnie to.",
+      "dlaczego": "Lista kontrolna z sygnałami rozpoznawczymi pozwala sprawdzić wszystko samemu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Numer po dwukropku to port. Gdy domyślny jest zajęty, wiele narzędzi bierze następny wolny, więc adres wypisany w terminalu bywa inny niż zwykle."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Do pokazania lokalnej strony komuś innemu służą tunele, które wystawiają ją tymczasowo pod publicznym adresem. Wtedy każdy, kto zna link, ma do niej dostęp."
+    }
+  ],
+  "powiazane": ["terminal", "serwer", "url-i-https", "srodowisko-testowe", "deploy"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Localhost",
+      "url": "https://en.wikipedia.org/wiki/Localhost"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -6,6 +6,7 @@
   "krotko": "Etap, w którym model uczy się języka z ogromu tekstów, zanim trafi do Ciebie.",
   "dluzej": "Najpierw model czyta ogromne ilości tekstu i uczy się przewidywać, jaki kawałek tekstu pasuje dalej (to wstępny trening, pretraining). Potem dostaje dodatkowe lekcje, jak odpowiadać pomocnie i bezpiecznie (post-training). Po tym model jest gotowy. W trakcie zwykłej rozmowy nie uczy się nowych rzeczy, widzi tylko to, co jest w tej rozmowie.",
   "poCo": "Rozumiesz, czemu model nie zna najnowszych wydarzeń i czemu musisz mu podać potrzebne informacje w rozmowie. Ustawienia prywatności swojego czatu sprawdź osobno.",
+  "przyAi": "Model uczył się na tekstach z określonego czasu, więc nie zna tego, co działo się później, ani Twoich dokumentów. Dlatego do rozmowy wklejasz potrzebne informacje, a zasady uczenia na rozmowach sprawdzasz w ustawieniach.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

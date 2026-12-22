@@ -6,6 +6,7 @@
   "krotko": "Miejsce w systemie, które ogranicza tempo całości, na przykład baza albo jeden wolny krok.",
   "dluzej": "Szerokie rury nic nie dadzą, gdy jedno miejsce jest wąskie. Skalowanie zaczyna się od znalezienia tego miejsca, a nie od kupowania mocniejszych serwerów. Często wystarczy poprawić jedno zapytanie, dodać kolejkę albo zapamiętać wynik.",
   "poCo": "Zamiast płacić za więcej mocy, najpierw pytasz, co faktycznie zwalnia system.",
+  "przyAi": "Gdy aplikacja z AI działa wolno, często zwalnia jeden krok, na przykład zapytanie do modelu lub baza. Poproś o pomiar, który etap zajmuje najwięcej czasu, zanim zmienisz model na droższy.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

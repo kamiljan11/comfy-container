@@ -6,6 +6,7 @@
   "krotko": "Etapy życia systemu: pomysł, budowa, działanie, rozwój i wyłączenie.",
   "dluzej": "System nie kończy się na wdrożeniu. Najpierw jest analiza i projekt, potem budowa i testy, wdrożenie, a po nim utrzymanie i zmiany. Na końcu system bywa wyłączony, a dane przenosi się gdzie indziej. Etap działania trwa zwykle najdłużej.",
   "poCo": "Planujesz budżet nie tylko na budowę, ale też na utrzymanie, rozwój i przyszłe wyłączenie.",
+  "przyAi": "Program zbudowany z AI szybko powstaje, ale potem trzeba go utrzymywać, aktualizować i rozumieć. Zaplanuj, kto będzie to robił za pół roku, i poproś AI o dokumentację, zanim zapomnisz, jak działa.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Przekazywanie danych między systemami przez plik, najczęściej CSV, a nie przez bezpośrednie połączenie.",
   "dluzej": "Jeden system wyrzuca plik z danymi, drugi go wczytuje, ręcznie albo o ustalonej godzinie. CSV to zwykła tabela zapisana tekstem, da się ją otworzyć w Excelu. To proste i działa wszędzie, ale dane są tak świeże, jak ostatni plik, a błędy formatu łatwo przeoczyć.",
   "poCo": "Przy starszych systemach często to jedyna możliwość. Wiesz, o co dopytać: format, częstotliwość i co się stanie przy błędnym pliku.",
+  "przyAi": "AI dobrze radzi sobie z plikami CSV: porządkuje je, łączy i przekształca. Sprawdź jednak kodowanie polskich znaków i separator, bo to tu najczęściej psuje się import do starszego systemu.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

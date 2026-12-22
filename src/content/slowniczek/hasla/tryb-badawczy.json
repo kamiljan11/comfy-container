@@ -1,0 +1,45 @@
+{
+  "slug": "tryb-badawczy",
+  "haslo": "tryb badawczy",
+  "en": "deep research",
+  "czescMowy": "rzecz.",
+  "krotko": "Tryb, w którym AI przez kilka minut samo szuka w wielu źródłach i składa z tego raport z odnośnikami.",
+  "dluzej": "Zwykła odpowiedź powstaje od razu. W trybie badawczym AI najpierw układa plan, potem wiele razy wyszukuje w sieci, czyta znalezione strony i na podstawie tego, co już wie, poprawia kolejne zapytania. Na końcu składa raport z odnośnikami. Trwa to dłużej niż zwykła odpowiedź. Raport nadal może zawierać błędy, bo AI mogło źle zrozumieć stronę albo oprzeć się na słabym źródle. Nazwa i działanie różnią się między producentami.",
+  "poCo": "Wiesz, kiedy warto poczekać na raport zamiast zadać zwykłe pytanie, i że źródła z raportu nadal trzeba otworzyć i sprawdzić.",
+  "przyAi": "Ten tryb poświęca kilka minut na szukanie i składa raport, który brzmi pewnie. Otwórz kluczowe źródła z raportu i sprawdź, czy naprawdę mówią to, co z nich wynika.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz o rynku e-commerce w Polsce.",
+      "lepiej": "Prowadzę małą firmę z naturalnymi kosmetykami i zastanawiam się, czy otworzyć sklep internetowy w Polsce. Zrób research: jak wygląda rynek, kto ma na nim największy udział i jakie są typowe koszty wejścia. Raport na dwie strony, z podziałem na sekcje i linkiem do źródła przy każdej liczbie. Oddziel to, co potwierdzają dane, od swoich wniosków.",
+      "dlaczego": "Podajesz sytuację, cel i formę raportu, więc AI wie, jakich źródeł szukać i jak je pokazać."
+    },
+    {
+      "slabo": "Zrób research o ubezpieczeniach.",
+      "lepiej": "Szukam ubezpieczenia dla jednoosobowej firmy remontowej. Zanim zaczniesz szukać, zadaj mi do pięciu pytań doprecyzowujących. Potem zbierz warunki z oficjalnych stron towarzystw, porównaj je w tabeli i oznacz, czego nie udało się znaleźć. Decyzję podejmuję w tym tygodniu, więc na początku daj krótkie podsumowanie.",
+      "dlaczego": "Pytania przed startem zawężają poszukiwania, a prośba o oznaczenie braków ogranicza zmyślanie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Pod spodem to agent AI z narzędziami do wyszukiwania i czytania stron, który działa w pętli: plan, wyszukanie, lektura, uzupełnienie planu. Zwykle zużywa przez to więcej limitu niż zwykły czat."
+    }
+  ],
+  "powiazane": [
+    "wyszukiwanie-w-sieci",
+    "zrodla-w-odpowiedzi-ai",
+    "halucynacja",
+    "agent-ai",
+    "sprawdzanie-odpowiedzi"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "OpenAI, Introducing deep research (2025)",
+      "url": "https://openai.com/index/introducing-deep-research/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -6,6 +6,7 @@
   "krotko": "Zapis Twoich dotychczasowych rozmów z AI, do którego możesz wrócić.",
   "dluzej": "Większość czatów zapisuje rozmowy na liście, więc możesz do nich wrócić i kontynuować. Historia bywa też wykorzystywana do tzw. pamięci i, zależnie od ustawień, do ulepszania modelu. Możesz ją zwykle usunąć lub wyłączyć w ustawieniach, ale dostawca może jeszcze przez jakiś czas trzymać kopię usuniętych rozmów.",
   "poCo": "Wiesz, że rozmowy zostają. Nie wklejaj tam rzeczy, których nie chcesz zostawiać, i sprawdź ustawienia prywatności.",
+  "przyAi": "Rozmowy z AI zostają zapisane, więc nie wklejaj tam haseł ani danych klientów. Historia bywa też przydatna: wracasz do dawnej rozmowy, zamiast tłumaczyć wszystko od początku.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 1,
   "prompty": [

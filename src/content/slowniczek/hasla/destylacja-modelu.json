@@ -6,6 +6,7 @@
   "krotko": "Uczenie małego modelu na odpowiedziach dużego, żeby był tańszy i szybszy.",
   "dluzej": "Duży model odpowiada na wiele pytań, a mały uczy się powtarzać te odpowiedzi. Efekt: mały model jest szybszy i tańszy w użyciu, ale zwykle słabszy w trudnych zadaniach. Często słychać o tym w wiadomościach o nowych, „lżejszych” modelach.",
   "poCo": "Gdy dostawca proponuje „mały, szybki model”, pytanie o destylację pokaże, na czym go uczono i czego może nie umieć.",
+  "przyAi": "Mały, szybki model bywa wytrenowany na odpowiedziach dużego i może gorzej radzić sobie z rzadkimi albo trudnymi zadaniami. Zanim zamienisz duży model na mały, sprawdź go na własnych trudnych przykładach.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 3,
   "prompty": [

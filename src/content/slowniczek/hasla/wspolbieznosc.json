@@ -6,6 +6,7 @@
   "krotko": "Sytuacja, gdy kilka działań rusza naraz na tych samych danych, i mogą sobie wejść w drogę.",
   "dluzej": "Dwie osoby kupują ostatni bilet w tej samej sekundzie. Obie widzą „dostępny” i obie klikają, a system sprzedaje go dwa razy. Programiści nazywają to wyścigiem (race condition). Zapobiega się temu blokadami, kolejką albo sprawdzeniem warunku w chwili zapisu.",
   "poCo": "Pytasz wykonawcę, co się dzieje, gdy dwóch klientów robi to samo naraz, bo tam często kryją się błędy, których nie widać przy testach.",
+  "przyAi": "Kod od AI często zakłada, że w danej chwili działa jeden użytkownik. Zapytaj, co się stanie, gdy dwie osoby zrobią to samo naraz, na przykład zarezerwują ostatni termin, i poproś o test takiego przypadku.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

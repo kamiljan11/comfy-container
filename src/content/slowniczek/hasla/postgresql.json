@@ -1,0 +1,47 @@
+{
+  "slug": "postgresql",
+  "haslo": "PostgreSQL",
+  "wymowa": "postgres-kju-el",
+  "czescMowy": "rzecz.",
+  "krotko": "Otwarty, bardzo ceniony system do przechowywania danych w tabelach powiązanych ze sobą, czyli baza relacyjna.",
+  "dluzej": "Dane leżą w tabelach, a między nimi są powiązania, na przykład klient i jego zamówienia. Pytania zadaje się w języku SQL. Baza pilnuje, żeby zapis albo się udał w całości, albo wcale (transakcje), i żeby dane spełniały reguły, na przykład że kwota nie jest pusta. Jest darmowa, rozwijana od dziesięcioleci i często wybierana do poważnych aplikacji. Potocznie mówi się „postgres”.",
+  "poCo": "Gdy wykonawca mówi, że dane będą w Postgresie, wiesz, że to sprawdzona baza bez opłat licencyjnych i że wiele firm potrafi ją obsłużyć.",
+  "przyAi": "AI dobrze zna Postgresa i często go proponuje jako bazę. Poproś o schemat tabel przed budową i sprawdź, czy dane klientów mają backup. Ta baza nie chroni sama przed pomyłką agenta, który coś skasuje.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jaką bazę wybrać?",
+      "lepiej": "Budujemy z AI system rezerwacji dla trzech gabinetów: klienci, terminy i płatności, których dane muszą być spójne. Porównaj PostgreSQL z prostym plikiem arkusza i z bazą dokumentową. Zrób tabelę z kosztem, ryzykiem pomyłek i łatwością dalszego rozwoju, a potem daj rekomendację w trzech zdaniach.",
+      "dlaczego": "Opisujesz dane i wymagania, więc porównanie kończy się konkretną rekomendacją."
+    },
+    {
+      "slabo": "Mam błąd w bazie.",
+      "lepiej": "Aplikacja zapisuje to samo zamówienie dwa razy w tabeli w PostgreSQL. Opisz możliwe przyczyny, od braku ograniczenia unikalności po ponowne wysłanie formularza. Dla każdej podaj zapytanie SQL, które sprawdzi, czy to ona. Nie zmieniaj niczego w danych, tylko je odczytuj, bo to baza z prawdziwymi zamówieniami.",
+      "dlaczego": "Zakazujesz zmian i podajesz powód, więc dostajesz bezpieczną diagnozę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy zmianach schematu używa się migracji, czyli zapisanych kroków. Szybkość zapytań na dużych tabelach zależy od indeksów."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Obsługuje też pola JSON, wyszukiwanie pełnotekstowe i zabezpieczenia na poziomie wierszy (RLS), więc często zastępuje kilka osobnych narzędzi."
+    }
+  ],
+  "powiazane": ["baza-danych", "baza-relacyjna", "indeksy", "migracja-bazy", "supabase"],
+  "zrodla": [
+    {
+      "nazwa": "PostgreSQL, About",
+      "url": "https://www.postgresql.org/about/"
+    },
+    {
+      "nazwa": "Wikipedia, PostgreSQL",
+      "url": "https://en.wikipedia.org/wiki/PostgreSQL"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

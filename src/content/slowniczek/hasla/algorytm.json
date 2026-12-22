@@ -1,0 +1,43 @@
+{
+  "slug": "algorytm",
+  "haslo": "algorytm",
+  "en": "algorithm",
+  "czescMowy": "rzecz.",
+  "krotko": "Skończony ciąg dokładnych kroków, który prowadzi od danych do wyniku, na przykład jak posortować listę albo wyliczyć cenę.",
+  "dluzej": "Algorytm opisuje, co po kolei zrobić, żeby rozwiązać zadanie, tak jednoznacznie, że wykona go i człowiek, i komputer. Powinien się kończyć i dla tych samych danych dawać ten sam wynik, o ile nie użyto losowości. Można go zapisać w różnych językach programowania: algorytm jest pomysłem, a program jego zapisem. Przepis kucharski to dobre porównanie, tylko że algorytm nie zna „do smaku”.",
+  "poCo": "Gdy ktoś mówi „to robi algorytm”, wiesz, że chodzi o konkretne reguły, które można opisać i sprawdzić. Prosząc AI o program, możesz najpierw poprosić o same kroki.",
+  "przyAi": "Zanim poprosisz AI o program, opisz kroki: skąd dane, co z nimi zrobić, co ma wyjść. Im dokładniejszy algorytm podasz, tym mniej AI musi zgadywać i tym łatwiej sprawdzisz wynik.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób algorytm do wyceny.",
+      "lepiej": "Prowadzę firmę sprzątającą i wycenę liczę dziś ręcznie: cena zależy od metrażu, liczby okien i tego, czy klient chce dojazdu poza miasto. Opisz algorytm wyceny w numerowanych krokach, zwykłym językiem, z przykładem dla mieszkania 60 m2 i 8 okien. Pytaj mnie, jeśli brakuje reguł. Gdy je zatwierdzę, dopiero wtedy napiszemy z tego program.",
+      "dlaczego": "Prosisz o kroki do zatwierdzenia przed kodem, więc błędy w regułach wychodzą, zanim powstanie program."
+    },
+    {
+      "slabo": "Jak działa algorytm Google?",
+      "lepiej": "Jestem właścicielem małego sklepu i chcę zrozumieć, dlaczego moja strona jest nisko w wynikach wyszukiwania. Wyjaśnij prostym językiem, co to znaczy, że wyniki układa algorytm, co o nim wiadomo ze źródeł publicznych, a czego nie wie nikt poza firmą. Podaj trzy rzeczy, na które realnie mam wpływ.",
+      "dlaczego": "Prosisz o oddzielenie tego, co wiadomo, od tego, co nieznane, więc AI rzadziej zmyśla szczegóły."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Algorytmy porównuje się złożonością, czyli tym, jak rośnie czas pracy, gdy danych jest dziesięć razy więcej. Zły wybór widać dopiero przy dużej liczbie danych."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Przy dużym ruchu wybór algorytmu i sposobu przechowywania danych bywa ważniejszy niż mocniejszy serwer, bo decyduje o opóźnieniach i kosztach."
+    }
+  ],
+  "powiazane": ["funkcja", "petla", "kod-zrodlowy", "uczenie-maszynowe"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Algorithm",
+      "url": "https://en.wikipedia.org/wiki/Algorithm"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

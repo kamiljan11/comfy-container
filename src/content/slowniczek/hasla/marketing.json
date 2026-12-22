@@ -5,6 +5,7 @@
   "krotko": "Osoba lub zespół, który dba, żeby ludzie dowiedzieli się o produkcie i chcieli go użyć.",
   "dluzej": "W projekcie IT marketing nie pisze kodu, ale wie, do kogo produkt trafia, jak go nazwać i jak o nim mówić. Dobrze włączyć go na początku, bo od tego zależą teksty, ekrany i to, co system mierzy, na przykład skąd przyszedł klient.",
   "poCo": "Gdy cel marketingu znasz od początku, unikasz przeróbek, na przykład dokładania mierzenia wejść już po starcie.",
+  "przyAi": "AI napisze posty i reklamy, ale nie zna Twojego odbiorcy. Podaj mu cel, grupę docelową i ton, a jeśli budujesz stronę, powiedz od początku, że ma mierzyć wejścia, żeby nie dokładać tego później.",
   "kategoria": "projekt-i-zespol",
   "poziom": 2,
   "prompty": [

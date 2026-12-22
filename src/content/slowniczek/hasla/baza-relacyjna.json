@@ -2,10 +2,12 @@
   "slug": "baza-relacyjna",
   "haslo": "baza relacyjna",
   "en": "relational database",
+  "inaczej": ["baza SQL"],
   "czescMowy": "rzecz.",
   "krotko": "Baza danych w tabelach, które łączą się ze sobą, jak klienci i ich zamówienia.",
   "dluzej": "Dane leżą w tabelach z kolumnami i wierszami, a powiązania opisują, co do czego należy. Na przykład zamówienie wskazuje klienta. Popularne bazy tego typu to PostgreSQL i MySQL. Dobrze pilnują porządku i spójności danych.",
   "poCo": "Rozumiesz, że przy sklepie, rezerwacjach czy fakturach zwykle chcesz właśnie takiej bazy.",
+  "przyAi": "Jeśli AI projektuje sklep, rezerwacje albo faktury, poproś o schemat tabel i powiązań, zanim zacznie pisać kod. Wtedy sprawdzisz, czy klient, zamówienie i produkt są połączone tak, jak działa Twoja firma.",
   "kategoria": "architektura",
   "poziom": 2,
   "prompty": [

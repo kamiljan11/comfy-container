@@ -1,0 +1,43 @@
+{
+  "slug": "test-jednostkowy",
+  "haslo": "test jednostkowy",
+  "en": "unit test",
+  "czescMowy": "rzecz.",
+  "krotko": "Mały automatyczny test, który sprawdza jeden fragment programu osobno, na przykład jedną funkcję.",
+  "dluzej": "Programista pisze krótki kod, który wywołuje funkcję z przykładowymi danymi i porównuje wynik z oczekiwanym. Testy uruchamia się po każdej zmianie kodu, często automatycznie, i zgłaszają, że coś przestało działać. Test działa szybko, bo nie potrzebuje całej aplikacji ani internetu. W zamian nie sprawdza, czy fragmenty działają dobrze razem. Od tego są inne rodzaje testów.",
+  "poCo": "Wiesz, co znaczy „pokrycie testami” i dlaczego AI warto prosić o testy razem z kodem.",
+  "przyAi": "Prosząc AI o funkcję, proś też o testy jednostkowe do niej. Gdy później każesz coś zmienić, uruchomienie testów szybko pokaże, czy poprzednie działanie się nie zepsuło.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj testy.",
+      "lepiej": "Mam funkcję, która liczy rabat dla klientów: 10 procent powyżej 500 zł i 15 procent dla stałych klientów. Napisz testy jednostkowe, które sprawdzą zwykłe przypadki i brzegowe: dokładnie 500 zł, kwotę zero, brak danych. Powód: nie chcę, żeby zmiana cennika po cichu zepsuła naliczanie. Pod kodem opisz, co testuje każdy test.",
+      "dlaczego": "Podajesz zasady i przypadki brzegowe, więc testy sprawdzają to, co ma znaczenie."
+    },
+    {
+      "slabo": "Test nie przechodzi.",
+      "lepiej": "Jeden z moich testów jednostkowych zgłasza błąd po zmianie kodu przez AI. Wklejam niżej test, funkcję i komunikat. Rozstrzygnij, czy błąd jest w funkcji, czy test jest nieaktualny, i uzasadnij. Nie zmieniaj testu tylko po to, żeby przeszedł.",
+      "dlaczego": "Zakazujesz dopasowania testu do błędnego kodu, więc dostajesz prawdziwą diagnozę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zależności zewnętrzne (baza, sieć) zastępuje się atrapami, żeby test był szybki i powtarzalny. Wartość dają testy zachowania, nie liczba linii pokrytych kodem."
+    }
+  ],
+  "powiazane": ["testy-automatyczne", "tdd", "regresja", "test-e2e", "bug"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Unit testing",
+      "url": "https://en.wikipedia.org/wiki/Unit_testing"
+    },
+    {
+      "nazwa": "Martin Fowler, Unit Test",
+      "url": "https://martinfowler.com/bliki/UnitTest.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

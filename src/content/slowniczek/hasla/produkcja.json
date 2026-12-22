@@ -6,6 +6,7 @@
   "krotko": "Prawdziwa, działająca wersja, z której korzystają klienci.",
   "dluzej": "Produkcja, w żargonie prod, to środowisko, na które wchodzą prawdziwi użytkownicy z prawdziwymi danymi. Odróżnia się ją od środowiska testowego, gdzie można bezpiecznie próbować. Błąd na produkcji widzą klienci, więc zmiany robi się tam ostrożnie.",
   "poCo": "Gdy słyszysz, że coś jest już na prodzie, wiesz, że klienci to widzą. Pytasz, czy było to wcześniej sprawdzone na testowym.",
+  "przyAi": "AI może zmienić kod lub dane tak, że efekt widzą prawdziwi klienci. Nie dawaj agentowi dostępu do produkcji bez potrzeby, a zmiany najpierw sprawdzaj na środowisku testowym.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

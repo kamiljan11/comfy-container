@@ -7,6 +7,7 @@
   "krotko": "Test, w którym przyszli użytkownicy sprawdzają, czy system robi to, co miał.",
   "dluzej": "UAT to skrót od User Acceptance Testing. Po stronie klienta ktoś bierze zwykłe scenariusze, na przykład złożenie zamówienia, i próbuje je przejść w wersji testowej. Ich wynik decyduje, czy system można odebrać.",
   "poCo": "To ostatnia okazja, żeby wychwycić, że coś działa technicznie, ale nie tak, jak potrzebujesz.",
+  "przyAi": "Gdy AI przyspiesza budowę, o zgodności z potrzebami decydują dopiero testy użytkowników. Zaplanuj na koniec UAT na prawdziwych scenariuszach, bo wynik AI może działać, a nie rozwiązywać Twojego problemu.",
   "kategoria": "wdrozenie-i-utrzymanie",
   "poziom": 2,
   "prompty": [

@@ -6,6 +6,7 @@
   "krotko": "Gdy coś zawiedzie, program próbuje jeszcze raz, za każdym razem po dłuższej przerwie.",
   "dluzej": "Zewnętrzna usługa potrafi chwilowo nie odpowiadać. Zamiast poddać się albo walić w nią bez przerwy, program ponawia po sekundzie, potem po dwóch, czterech i tak dalej. Zwykle dodaje się odrobinę losowości, żeby tysiąc klientów nie ponowiło w tej samej chwili.",
   "poCo": "Wiesz, że „jak się nie uda, spróbuj jeszcze raz” wymaga reguł: ile prób, jak długa przerwa i co po ostatniej porażce.",
+  "przyAi": "Kod od AI często ponawia nieudane wywołania bez końca albo w ogóle nie ponawia. Podaj liczbę prób, rosnące przerwy i zachowanie po ostatniej porażce, zwłaszcza gdy wywołanie kosztuje lub zmienia dane.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

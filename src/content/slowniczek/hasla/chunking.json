@@ -6,6 +6,7 @@
   "krotko": "Dzielenie długich dokumentów na kawałki, żeby wyszukiwanie znalazło właściwy fragment i podało go AI.",
   "dluzej": "W podejściu RAG system najpierw wyszukuje kilka fragmentów pasujących do pytania i wkleja je do kontekstu. Model czyta tylko je, nie całą bazę. Dlatego dokumenty tnie się na kawałki, na przykład według sekcji. Za małe fragmenty tracą sens, za duże przynoszą szum. Sposób podziału często decyduje, czy czatbot trafia z odpowiedzią.",
   "poCo": "Gdy czatbot oparty na Twoich dokumentach odpowiada nie na temat, jednym z pierwszych miejsc do sprawdzenia jest to, jak je pocięto.",
+  "przyAi": "Czatbot na Twoich dokumentach czyta wyłącznie wyszukane kawałki, a nie całość. Jeśli odpowiada nie na temat, podziel tekst inaczej: zbyt krótkie kawałki gubią kontekst, zbyt długie zaśmiecają odpowiedź.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

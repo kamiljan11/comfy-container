@@ -6,6 +6,7 @@
   "krotko": "Popularny framework do budowy stron i aplikacji internetowych, oparty na React.",
   "dluzej": "Next.js to framework, czyli gotowy szkielet, od którego programiści zaczynają pracę. Pomaga przy podziale na podstrony, szybkim ładowaniu i przygotowaniu stron na serwerze. Wiele zespołów i narzędzi AI wybiera go domyślnie.",
   "poCo": "Gdy wykonawca pisze, że zrobi to w Next.js, wiesz, że to powszechny wybór i że znajdziesz innych fachowców, którzy go znają.",
+  "przyAi": "Gdy AI pisze aplikację, często wybiera właśnie ten framework, bo jest popularny i dobrze udokumentowany. Dla Ciebie znaczy to, że łatwo znaleźć fachowca, który przejmie kod po AI.",
   "kategoria": "technologie",
   "poziom": 3,
   "prompty": [

@@ -7,6 +7,7 @@
   "krotko": "Język, który mówi stronie, jak ma wyglądać: kolory, odstępy, litery, układ.",
   "dluzej": "HTML mówi, co jest na stronie, a CSS jak to wygląda. Pełna nazwa to kaskadowe arkusze stylów. „Kaskadowe”, bo gdy kilka reguł dotyczy tego samego elementu, wygrywa ta bardziej szczegółowa albo późniejsza. Dlatego jedna zmiana czasem wpływa na pół strony.",
   "poCo": "Rozumiesz, dlaczego drobna poprawka wyglądu bywa kłopotliwa, i wiesz, jak o nią poprosić.",
+  "przyAi": "Poprawki wyglądu u AI często psują inne miejsca. Opisuj zmianę tak, jak widzisz: kolor, odstęp, rozmiar i miejsce na stronie. Dołącz zrzut ekranu, a poproś o zmianę tylko tego jednego elementu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

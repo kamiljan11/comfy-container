@@ -6,6 +6,7 @@
   "krotko": "Kawałek kodu z nazwą, który coś robi i zwykle zwraca wynik.",
   "dluzej": "Jak przepis: dajesz składniki, a dostajesz danie. W kodzie podajesz dane, a funkcja po obróbce oddaje wynik, w wielu językach poleceniem return. Dzięki temu nie piszesz tego samego wiele razy, wystarczy użyć funkcji po nazwie.",
   "poCo": "Czytasz kod od AI bez strachu: widzisz funkcję, wiesz, że to mały kawałek robiący jedną rzecz.",
+  "przyAi": "AI w odpowiedziach dzieli kod na funkcje i do nich się odwołuje. Gdy chcesz zmiany, wskaż nazwę funkcji, a poprawka obejmie jeden kawałek i nie ruszy reszty programu.",
   "kategoria": "budowanie-z-ai",
   "poziom": 2,
   "prompty": [

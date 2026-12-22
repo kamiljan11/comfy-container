@@ -2,10 +2,12 @@
   "slug": "parametry-modelu",
   "haslo": "parametry modelu",
   "en": "parameters, weights",
+  "inaczej": ["wagi modelu", "weights"],
   "czescMowy": "rzecz.",
   "krotko": "Liczby w środku modelu, które powstały w trakcie nauki. „70B” to 70 miliardów takich liczb.",
   "dluzej": "Podczas nauki model dopasowuje ogromną liczbę wewnętrznych liczb, czyli parametrów, zwanych też wagami. Im ich więcej, tym większy i zwykle droższy w użyciu model. Większy nie zawsze znaczy lepszy do Twojego zadania. „Otwarte wagi” oznaczają, że ktoś udostępnił te liczby do pobrania i uruchomienia u siebie.",
   "poCo": "Rozumiesz opisy modeli w wiadomościach i potrafisz zapytać, czy do Twojego zadania naprawdę potrzebny jest największy model.",
+  "przyAi": "Liczba parametrów podawana w nazwie modelu mówi o jego rozmiarze, a nie o jakości dla Twojego zadania. Do prostej pracy często wystarcza mniejszy i tańszy model, więc najpierw sprawdź go na swoich przykładach.",
   "kategoria": "rozmowa-z-ai",
   "poziom": 2,
   "prompty": [

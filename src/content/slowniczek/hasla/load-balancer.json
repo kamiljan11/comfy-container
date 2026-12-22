@@ -6,6 +6,7 @@
   "krotko": "Rozdzielacz ruchu: przekazuje zapytania na kilka serwerów, żeby żaden się nie przeciążył.",
   "dluzej": "Jak kasjer, który kieruje klientów do wolnych kas. Load balancer co chwilę sprawdza, które serwery odpowiadają. Gdy jeden pada, wysyła ruch na pozostałe, więc użytkownicy zwykle tego nie zauważają, choć trwające akurat zapytania mogą się nie udać. Pozwala też dołożyć kolejne serwery, gdy ruch rośnie.",
   "poCo": "Wiesz, że za stabilność przy dużym ruchu często odpowiada jeden element na wejściu, który rozdziela ruch.",
+  "przyAi": "Gdy aplikacja z AI zyskuje wielu użytkowników, jeden serwer może nie wystarczyć. Pytanie o rozdzielacz ruchu pokazuje, czy wykonawca myśli o większym obciążeniu, czy tylko o tym, że działa na próbie.",
   "kategoria": "architektura",
   "poziom": 3,
   "prompty": [

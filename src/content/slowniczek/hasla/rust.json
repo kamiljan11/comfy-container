@@ -1,0 +1,45 @@
+{
+  "slug": "rust",
+  "haslo": "Rust",
+  "en": "Rust",
+  "wymowa": "rast",
+  "czescMowy": "rzecz.",
+  "krotko": "Język do szybkich programów, w którym kompilator wychwytuje większość błędów obsługi pamięci jeszcze przed uruchomieniem.",
+  "dluzej": "W językach takich jak C i C++ błędy w zarządzaniu pamięcią wychodzą dopiero w działającym programie i bywają źródłem luk bezpieczeństwa. Rust narzuca reguły własności i pożyczania danych, a kompilator odrzuca kod, który je łamie (poza fragmentami oznaczonymi unsafe). Pamięć zwalnia się w miejscach ustalonych już przy kompilacji, bez osobnego mechanizmu sprzątającego (garbage collectora), więc program działa szybko i przewidywalnie. Ceną jest dłuższa nauka.",
+  "poCo": "Gdy wykonawca wybiera Rusta do silnika lub narzędzia, wiesz, że chodzi o wydajność i bezpieczeństwo, i że programistów zwykle jest mniej niż w popularniejszych językach.",
+  "przyAi": "AI potrafi napisać Rusta, a kompilator wychwytuje wiele błędów pamięci, co pomaga przy kodzie, którego nie znasz. Gdy kod się nie buduje, wklej komunikat z powrotem do AI i poproś o poprawkę po jednym błędzie.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Przepisz to w Ruście.",
+      "lepiej": "Jestem liderem technicznym w małej firmie. Mamy narzędzie do przetwarzania dużych plików, napisane w Pythonie, za wolne przy plikach rzędu kilku gigabajtów. Oceń, czy przepisanie samego wąskiego fragmentu w Ruście ma sens, i opisz, jak taki fragment podłączyć do Pythona. Najpierw wskaż, jak zmierzyć, który kawałek jest wolny, żebyśmy nie przepisywali na ślepo.",
+      "dlaczego": "Prosisz o pomiar przed przepisywaniem i o zawężenie zakresu, więc unikasz kosztownego przepisania całości."
+    },
+    {
+      "slabo": "Dlaczego Rust jest taki trudny?",
+      "lepiej": "Zamawiam narzędzie w Ruście i słyszę od programisty, że kompilator ciągle odrzuca kod z błędami o pożyczaniu. Sam nie programuję w nim. Wyjaśnij prostym językiem, czym jest własność i pożyczanie danych, jaki rodzaj błędów dzięki temu znika i dlaczego to wydłuża pracę na początku. Daj jedną analogię i zaznacz, gdzie przestaje pasować.",
+      "dlaczego": "Prosisz o analogię z jej granicą, więc rozumiesz mechanizm bez uproszczeń, które wprowadzają w błąd."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "golang",
+    "kompilator-i-interpreter",
+    "waskie-gardlo",
+    "jezyk-programowania",
+    "wspolbieznosc"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Rust, oficjalna strona",
+      "url": "https://www.rust-lang.org/"
+    },
+    {
+      "nazwa": "The Rust Programming Language (podręcznik)",
+      "url": "https://doc.rust-lang.org/book/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

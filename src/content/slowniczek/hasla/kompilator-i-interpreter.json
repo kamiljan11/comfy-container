@@ -1,0 +1,43 @@
+{
+  "slug": "kompilator-i-interpreter",
+  "haslo": "kompilator i interpreter",
+  "en": "compiler and interpreter",
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa sposoby wykonania kodu: kompilator tłumaczy całość z góry, interpreter czyta i wykonuje na bieżąco.",
+  "dluzej": "Kompilator przed uruchomieniem zamienia cały program na postać zrozumiałą dla komputera i przy okazji zgłasza błędy zapisu. Interpreter wykonuje program na bieżąco, polecenie po poleceniu, bez osobnego etapu budowania. Pierwszy sposób zwykle daje szybszy program i wcześniej wykrywa pomyłki, drugi pozwala uruchamiać i zmieniać kod od razu. W praktyce języki mieszają oba: Java i Python najpierw zamieniają kod na postać pośrednią, którą wykonuje inny program.",
+  "poCo": "Rozumiesz komunikat „błąd kompilacji” i wiesz, dlaczego jedne programy trzeba najpierw zbudować, a inne wystarczy uruchomić.",
+  "przyAi": "Komunikaty o błędach z budowania lub uruchamiania wklejaj AI w całości, bo wskażą dokładne miejsce. Wiedza, czy kod trzeba kompilować, pomaga też opisać AI, jak chcesz go uruchomić.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wywala błąd kompilacji.",
+      "lepiej": "Po poleceniu od AI mój program pokazuje „błąd kompilacji” i nie chce się uruchomić. Nie programuję. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, co znaczy, że błąd pojawił się na etapie kompilacji, wskaż linię, której dotyczy, i podaj najpierw jedną poprawkę do sprawdzenia. Na końcu napisz, co powinienem zobaczyć po udanej kompilacji.",
+      "dlaczego": "Cały komunikat i prośba o jedną poprawkę dają trafną diagnozę zamiast serii zgadywanek."
+    },
+    {
+      "slabo": "Czemu mój program jest wolny?",
+      "lepiej": "Mam skrypt w języku interpretowanym, który codziennie przetwarza raport, a czas jego pracy rośnie. Wyjaśnij, kiedy przyczyną może być sposób wykonania kodu, a kiedy sam sposób rozwiązania zadania, i jak to rozróżnić pomiarem, zanim zdecyduję o przepisaniu na język kompilowany. Podaj proste sposoby sprawdzenia, gdzie program spędza czas.",
+      "dlaczego": "Prosisz o rozróżnienie przyczyn i pomiar, więc nie przepisujesz programu bez powodu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "To cecha implementacji, a nie samego języka: dla tego samego języka mogą istnieć oba rodzaje programów. Kompilacja w locie (JIT) tłumaczy często używane fragmenty w trakcie działania programu."
+    }
+  ],
+  "powiazane": ["jezyk-programowania", "build", "kod-zrodlowy", "python", "java"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Compiler",
+      "url": "https://en.wikipedia.org/wiki/Compiler"
+    },
+    {
+      "nazwa": "Wikipedia, Interpreter (computing)",
+      "url": "https://en.wikipedia.org/wiki/Interpreter_(computing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

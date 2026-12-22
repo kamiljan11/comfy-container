@@ -1,0 +1,43 @@
+{
+  "slug": "bezpieczenstwo-ai",
+  "haslo": "bezpieczeństwo AI",
+  "en": "AI safety, alignment",
+  "czescMowy": "rzecz.",
+  "krotko": "Dziedzina badań nad tym, jak sprawić, by systemy AI robiły to, czego ludzie chcą, i nie wyrządzały szkód.",
+  "dluzej": "Obejmuje dwa wątki. Pierwszy to zgodność z celami ludzi (alignment): jak nauczyć model zachowań, które odpowiadają naszym intencjom, a nie tylko dosłownemu poleceniu. Drugi to ochrona przed nadużyciem i awariami: testy, ograniczenia uprawnień i nadzór człowieka. Zakres jest szeroki, od uprzedzeń i oszustw po ryzyka przy bardzo zaawansowanych systemach, i badacze spierają się o priorytety.",
+  "poCo": "Rozumiesz, co się kryje za hasłem „bezpieczne AI” w ofertach i debatach, i wiesz, o co pytać dostawcę.",
+  "przyAi": "To słowo oznacza i badania nad zachowaniem modeli, i zwykłe zabezpieczenia w produkcie. W pracy sprowadza się do pytań: jakie dane widzi AI, co może zrobić samo i kto sprawdza ważne decyzje.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to AI jest bezpieczne?",
+      "lepiej": "Rozważam wdrożenie asystenta AI do obsługi klientów w mojej firmie. Przygotuj listę ośmiu pytań do dostawcy o bezpieczeństwo: dane klientów, zachowanie w sytuacjach spornych, testy i nadzór człowieka. Przy każdym pytaniu dopisz, czego szukać w dobrej odpowiedzi. Pisz dla osoby bez wiedzy technicznej.",
+      "dlaczego": "Podajesz sytuację i prosisz o pytania z kryteriami odpowiedzi, więc rozmowa z dostawcą jest konkretna."
+    },
+    {
+      "slabo": "Co to alignment?",
+      "lepiej": "Słyszę o alignment w rozmowach o AI i nie wiem, co to znaczy. Wyjaśnij to na dwóch przykładach z codziennego życia, w których system robi dokładnie to, co mu kazano, ale nie to, o co chodziło. Zakończ trzema zdaniami, jak ten problem wygląda w zwykłym czacie, z którego korzystam.",
+      "dlaczego": "Prosisz o przykłady z codzienności i o odniesienie do czatu, więc rozumiesz pojęcie na własnym doświadczeniu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Techniki obejmują uczenie z ocen ludzi (RLHF), uczenie według zapisanych zasad, testy czerwonego zespołu, interpretowalność i monitorowanie zachowania wdrożonych systemów."
+    }
+  ],
+  "powiazane": ["guardrails", "rlhf", "jailbreak", "uprzedzenia-ai", "agi"],
+  "zrodla": [
+    {
+      "nazwa": "AI alignment, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AI_alignment"
+    },
+    {
+      "nazwa": "AI safety, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/AI_safety"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}
