@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Fix: a browser that asked for a page file during the deploy window kept the 404 for a year, because the host sends a missing /assets/ file with the same "immutable" header as a real one; the page then stayed without scripts or styles until a hard refresh (found 2026-12-22: five scripts "404, from cache" in the owner's browser). The self-reload now fetches the page's own files again past the browser cache before it reloads. The host header itself is still to be fixed (docs/quality/BACKLOG.md).
 - Fix: the self-reload after a deploy judged the stylesheets too early. In a browser that served them from the dictionary's offline cache they were still arriving, looked empty, and a healthy page reloaded itself up to four times (found in the owner's browser on 2026-12-22). The check now runs after the page has fully loaded.
 - Deploys: a page whose own CSS or JS answered 404 reloads by itself (after 2 s, 6 s, 15 s and 30 s; at most four times in two minutes). Right after a deploy the host serves the page and its files from different builds for a short while (measured 2026-12-22: 3 s on a small deploy, more than 20 s on a large one), which left visitors with an unstyled page and no mouse pointer.
 - Mouse pointer: the system pointer is hidden only once the drawn pointer follows the mouse. A page whose script did not start (a tab left open across a deploy, a failed download, JavaScript off) keeps the system pointer instead of showing none.

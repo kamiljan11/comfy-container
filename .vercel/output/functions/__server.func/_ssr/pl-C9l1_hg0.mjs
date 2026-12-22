@@ -1,0 +1,621 @@
+const START_LESSONS = 5;
+function isStartLesson(n) {
+  return n >= 1 && n <= START_LESSONS;
+}
+const CTA = "Zapisz się na listę";
+const polishOnly = {
+  pl: "Kurs jest nagrany tylko po polsku.",
+  /** Shown only when the site runs in English (header toggle or an English browser). */
+  en: {
+    title: "This course is available in Polish only",
+    text: "Every lesson and video is recorded in Polish. The page below stays in Polish; if your browser translates it, the course itself is still in Polish."
+  }
+};
+const hero = {
+  /** Which edition and version of the course the page describes. */
+  edition: "Edycja 1 · wersja 1.1",
+  title: "Claude od zera",
+  titleMarked: "do pracy za ciebie",
+  // Kamil 2026-12-21: "the one AI course you need". Said as what is true and checkable: one course
+  // from the first chat to Claude working alone, growing lesson by lesson; no "only/best" claim.
+  lead: "Jeden kurs po polsku: od pierwszej rozmowy do pracy, którą Claude robi sam. Bez programowania. Nowe lekcje dochodzą po kolei, więc nie szukasz kolejnego kursu.",
+  facts: ["na start 5 lekcji", "36 lekcji w planie", "zadanie po każdej lekcji"],
+  status: "Kurs jest w przygotowaniu. Nie podaję ceny ani daty, dopóki ich nie znam. Osoby z listy dowiedzą się pierwsze.",
+  secondary: "Zobacz program"
+};
+const problem = {
+  title: "Claude umie dużo. Trudniej wiedzieć, od czego zacząć i za co płacić",
+  items: [
+    {
+      icon: "chat",
+      title: "Claude umie więcej, niż pokazuje czat",
+      text: "Czyta pisma ze zdjęcia, robi arkusze z formułami, przegląda pocztę i pracuje według harmonogramu. Nikt nie pokazuje tego po kolei, więc większość osób zostaje przy pytaniu i odpowiedzi."
+    },
+    {
+      icon: "question",
+      title: "Darmowy plan czy płatny?",
+      text: "O cenę i plany ludzie pytają najczęściej. Przy każdej lekcji mówię, czy wystarczy darmowy plan, a w lekcji drugiej pokazuję, kiedy płatny plan ma sens."
+    },
+    {
+      icon: "gauge",
+      title: "Limit kończy się w połowie pracy",
+      text: "Długie rozmowy, za mocny model do prostej sprawy i wklejanie wszystkiego naraz zjadają limit. Kilka nawyków wystarcza, żeby starczało na dłużej."
+    }
+  ]
+};
+const levels = [
+  {
+    step: 1,
+    name: "Start i codzienna praca",
+    summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
+    lessons: [
+      {
+        n: 1,
+        title: "Co to jest Claude i do czego się przydaje?",
+        outcome: "zadać pierwsze pytanie i wybrać trzy rzeczy, których chcesz się nauczyć",
+        films: ["Kim jestem i czym jest Claude", "Mapa możliwości", "Jak działa ten kurs"],
+        myth: "pisanie z czatem to już umiejętność AI"
+      },
+      {
+        n: 2,
+        title: "Ile kosztuje Claude, jak założyć konto i czy moje dane są bezpieczne?",
+        outcome: "założyć konto, wybrać plan, ustawić prywatność i wpisać opis siebie",
+        films: [
+          "Konto i aplikacje",
+          "Ile to kosztuje i który plan",
+          "Prywatność: co ustawić i czego nie wklejać",
+          "Opis „kim jestem”"
+        ],
+        myth: "rozmowy są prywatne z automatu"
+      },
+      {
+        n: 3,
+        title: "Jak pytać, żeby dostać dobrą odpowiedź?",
+        outcome: "napisać polecenie z trzech części",
+        films: [
+          "Szablon dobrego polecenia",
+          "Cztery zasady lepszych poleceń",
+          "Rozmowa zamiast jednego strzału i nauka"
+        ],
+        myth: "są magiczne słowa"
+      },
+      {
+        n: 4,
+        title: "Czy Claude przeczyta pismo, zdjęcie albo PDF i wytłumaczy, o co chodzi?",
+        outcome: "odczytać pismo i umowę ze zdjęcia razem z terminami",
+        films: ["Pismo ze zdjęcia", "Umowa i długi PDF", "Twoja kolej: pismo albo umowa"],
+        myth: "na tej odpowiedzi oprę decyzję"
+      },
+      {
+        n: 5,
+        title: "Czy Claude zmyśla i jak sprawdzić jego odpowiedź?",
+        outcome: "sprawdzić źródło w dwie minuty",
+        films: [
+          "Skąd się bierze zmyślanie",
+          "Jak sprawdzić źródło",
+          "Research: raport z wielu stron",
+          "Zdrowie, prawo, pieniądze: jak pytać bezpiecznie",
+          "Twoja kolej: sprawdź jedną rzecz"
+        ],
+        myth: "brzmi pewnie, więc to prawda"
+      },
+      {
+        n: 6,
+        title: "Czy Claude zrobi Excela, Worda i prezentację?",
+        outcome: "zrobić prawdziwy plik i go sprawdzić",
+        films: ["Excel z bałaganu", "Word i prezentacja", "Twoja kolej: twój plik"],
+        myth: "AI liczy bezbłędnie"
+      },
+      {
+        n: 7,
+        title: "Jak zrobić małe narzędzie bez programowania i dać je komuś?",
+        outcome: "zbudować proste narzędzie i wiedzieć, kiedy możesz je udostępnić linkiem",
+        films: [
+          "Twoje pierwsze narzędzie",
+          "Quiz i udostępnianie",
+          "Narzędzie z Claude'em w środku"
+        ],
+        myth: "do aplikacji trzeba programisty"
+      },
+      {
+        n: 8,
+        title: "Czy Claude pamięta poprzednie rozmowy i jak to ustawić?",
+        outcome: "założyć projekt z własną instrukcją",
+        films: [
+          "Zakładamy projekt",
+          "Instrukcja projektu",
+          "Pamięć",
+          "Import z ChatGPT i twoja kolej"
+        ],
+        myth: "Claude uczy się z moich rozmów"
+      },
+      {
+        n: 9,
+        title: "Który model wybrać i dlaczego limit kończy się tak szybko?",
+        outcome: "dobrać model, oszczędzać limit i wiedzieć, gdzie szukać pomocy",
+        films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
+        myth: "droższy plan to mądrzejszy Claude"
+      }
+    ]
+  },
+  {
+    step: 2,
+    name: "Twoje aplikacje",
+    summary: "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
+    lessons: [
+      {
+        n: 10,
+        title: "Jak podłączyć Gmaila, kalendarz i dysk?",
+        outcome: "podłączyć Google i bezpiecznie pytać o pocztę",
+        films: [
+          "Podłączamy pocztę, kalendarz i dysk",
+          "Poczta: lista i szkic odpowiedzi",
+          "Kalendarz i dysk",
+          "Bezpieczeństwo i twoje zasady"
+        ],
+        myth: "konektor widzi tylko to, o co pytam"
+      },
+      {
+        n: 11,
+        title: "Co to konektory i jak podłączyć inne aplikacje?",
+        outcome: "podłączyć aplikację z katalogu",
+        films: ["Katalog aplikacji", "Claude działa w aplikacji", "Bezpieczeństwo i twoja kolej"]
+      },
+      {
+        n: 12,
+        title: "Jak sprawić, żeby Claude pisał jak ty?",
+        outcome: "zapisać opis własnego stylu pisania",
+        films: ["Opis twojego stylu", "Test i zapis stylu", "Twoja kolej: twój styl"],
+        myth: "AI zawsze pisze jak AI"
+      }
+    ]
+  },
+  {
+    step: 3,
+    name: "Claude robi pracę sam",
+    summary: "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille) i Claude, który sam przechodzi po stronach w przeglądarce.",
+    lessons: [
+      {
+        n: 13,
+        title: "Co to Cowork i co mu zlecić?",
+        outcome: "zlecić dłuższe zadanie i odebrać wynik",
+        films: [
+          "Czym jest Cowork",
+          "Pierwsze zlecenie i odbiór",
+          "Bezpieczeństwo w Coworku",
+          "Twoja kolej: twoje zlecenie"
+        ],
+        myth: "jak zlecę, to nie muszę sprawdzać"
+      },
+      {
+        n: 14,
+        title: "Czy Claude może sam robić coś o stałej porze i czy komputer musi być włączony?",
+        outcome: "ustawić zadanie, które Claude robi sam o stałej porze",
+        films: ["Polecenie na poranny raport", "Harmonogram i test", "Twoja kolej: twój raport"]
+      },
+      {
+        n: 15,
+        title: "Co to skille i jak zrobić własny?",
+        outcome: "zapisać własny skill",
+        films: [
+          "Czym jest skill",
+          "Twój własny skill",
+          "Pluginy i bezpieczeństwo",
+          "Twoja kolej: twój skill"
+        ]
+      },
+      {
+        n: 16,
+        title: "Co potrafi Claude w przeglądarce Chrome i czy to bezpieczne?",
+        outcome: "zebrać z Claude'em dane z kilku stron, zatwierdzając każdy jego krok",
+        films: [
+          "Claude w przeglądarce: co to jest i jak zainstalować",
+          "Bezpiecznie w przeglądarce i pokaz",
+          "Twoja kolej: tabela z trzech stron"
+        ]
+      }
+    ]
+  },
+  {
+    step: 4,
+    name: "Co dalej: usprawnienie albo usługa",
+    summary: "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usprawnienie u siebie albo usługę dla innych.",
+    lessons: [
+      {
+        n: 17,
+        title: "Co jeszcze potrafi Claude: głos, telefon, cały komputer?",
+        outcome: "wybrać jedną lub dwie rzeczy, w które pójdziesz dalej",
+        films: [
+          "Co jeszcze potrafi Claude na co dzień",
+          "Spotkania, Office i cały komputer",
+          "Dla tych, którzy chcą iść dalej",
+          "Jak to wygląda u mnie i twoja lista"
+        ],
+        myth: "Claude robi obrazki"
+      },
+      {
+        n: 18,
+        title: "Jak zrobić z tego zestawu usprawnienie albo usługę?",
+        outcome: "wybrać jedno usprawnienie u siebie albo usługę dla innych i napisać pierwszą wiadomość",
+        films: [
+          "Twój zestaw i gdzie jest wartość",
+          "Opis jednej rzeczy i pierwsza wiadomość",
+          "Twoja kolej i podsumowanie"
+        ]
+      }
+    ]
+  }
+];
+const later = [
+  {
+    name: "Więcej na co dzień",
+    summary: "Głos, nauka, grafika, spotkania, Claude w Excelu i Wordzie, Claude na całym komputerze. Dalej bez programowania.",
+    lessons: [
+      { n: 19, title: "Czy można rozmawiać z Claude'em głosem i dyktować po polsku?" },
+      { n: 20, title: "Jak uczyć się z Claude'em: szkoła, studia, język?" },
+      { n: 21, title: "Czy Claude zrobi grafikę i projekt w Canvie?" },
+      { n: 22, title: "Jak Claude pomoże przy spotkaniach i notatkach?" },
+      { n: 23, title: "Jak używać Claude'a w zespole i w programach Microsoftu?" },
+      { n: 24, title: "Czy Claude może sam obsługiwać cały komputer?" },
+      { n: 25, title: "Jak załatwiać z Claude'em sprawy z życia: wyjazd, plan postów?" }
+    ]
+  },
+  {
+    name: "Dla zaawansowanych",
+    summary: "Claude Code od zera, własna strona, agenci, API, automatyzacje i lokalne modele.",
+    lessons: [
+      { n: 26, title: "Co to Claude Code i czy trzeba umieć programować?" },
+      { n: 27, title: "Jak zbudować stronę z Claude Code i ją opublikować?" },
+      { n: 28, title: "Co to MCP i jak podłączyć kilka skrzynek naraz?" },
+      { n: 29, title: "Jak pracować w Claude Code: terminal, kontekst, tryb planu?" },
+      { n: 30, title: "Jak działają agenci i zespół modeli?" },
+      { n: 31, title: "Jak pilnować Claude'a, który pracuje sam: uprawnienia, hooki, recenzenci?" },
+      { n: 32, title: "API czy subskrypcja: kiedy potrzebny klucz i ile to kosztuje?" },
+      {
+        n: 33,
+        title: "Git, GitHub, Docker i hosting: gdzie trzymać i uruchamiać to, co budujesz?"
+      },
+      { n: 34, title: "Czy można używać lokalnych modeli na własnym komputerze?" },
+      { n: 35, title: "Jak zrobić automatyzacje, które działają bez ciebie?" },
+      { n: 36, title: "Co zbudowałem z Claude'em i jak?" }
+    ]
+  }
+];
+const programNote = "Na start nagrywam lekcje od 1 do 5, z dopiskiem „na start” na liście. Każdą kolejną lekcję dogrywam osobno, po jednej, w kolejności numerów. Tytuły dalszych lekcji mogą się jeszcze zmienić. Dużą część zrobisz na darmowym planie Claude.";
+const lessonAnatomy = {
+  title: "Jak wygląda jedna lekcja",
+  steps: [
+    {
+      title: "Nagranie krok po kroku",
+      text: "Jeden temat w jednym fragmencie, więc łatwo wrócić do jednej rzeczy bez przewijania całej lekcji."
+    },
+    {
+      title: "Klikamy razem",
+      text: "Widzisz, gdzie co jest i co wpisuję. Menu Claude jest po angielsku, więc każdą nazwę od razu tłumaczę."
+    },
+    {
+      title: "Twoja kolej",
+      text: "Zadanie na twojej sprawie, nie na wymyślonym przykładzie. Na początku dostajesz gotowe polecenie z pustymi miejscami, potem piszesz własne."
+    },
+    {
+      title: "Trzy pytania kontrolne",
+      text: "Krótkie sprawdzenie, czy zostało w głowie. Co kilka lekcji jest większa powtórka."
+    }
+  ]
+};
+const compare = {
+  title: "Zwykły czat a Claude ustawiony pod ciebie",
+  /** Says what the table compares (Kamil 2026-12-19: without it, it was not clear what it is about). */
+  // no "left/right": on a phone the rows stack (kurs.css)
+  lead: "Każdy wiersz to jedna sprawa: jak wygląda w zwykłym czacie, zanim cokolwiek ustawisz, i jak wygląda, gdy w kursie raz ustawisz Claude'a pod siebie. Przy każdej lekcja, w której to robisz.",
+  /** Names the row headers' column for a screen reader (the corner cell shows nothing). */
+  topic: "Sprawa",
+  plain: "Zwykły czat",
+  setUp: "Claude ustawiony pod ciebie",
+  rows: [
+    {
+      topic: "Kim jesteś",
+      plain: "w każdej rozmowie tłumaczysz od nowa, kim jesteś i czym się zajmujesz",
+      setUp: "piszesz to raz w ustawieniach i działa w każdej rozmowie",
+      lessons: [2]
+    },
+    {
+      topic: "Twoje dokumenty",
+      plain: "przy każdym pytaniu wklejasz te same pliki",
+      setUp: "wrzucasz je raz do projektu, razem z instrukcją, jak ich używać",
+      lessons: [8]
+    },
+    {
+      topic: "Twój styl",
+      plain: "teksty brzmią ogólnie, jak od każdego",
+      setUp: "Claude pisze twoim stylem, bo opisujesz go raz w projekcie albo w skillu",
+      lessons: [12, 15]
+    },
+    {
+      topic: "Poranny przegląd",
+      plain: "pytasz Claude'a, kiedy sobie przypomnisz",
+      setUp: "Claude sam przygotowuje raport o stałej porze, na przykład rano",
+      lessons: [14],
+      paid: true
+    }
+  ],
+  note: "Claude nadal się myli, więc sprawdzanie zostaje po twojej stronie."
+};
+function lessonRef(row) {
+  const ns = row.lessons;
+  if (ns.length === 0) return "";
+  const head = ns.length === 1 ? `lekcja ${ns[0]}` : `lekcje ${ns.slice(0, -1).join(", ")} i ${ns[ns.length - 1]}`;
+  return row.paid ? `${head}, plan płatny` : head;
+}
+const myths = {
+  title: "Zanim się zapiszesz",
+  items: [
+    {
+      myth: "trzeba umieć programować",
+      truth: "Nie trzeba. W lekcjach od 1 do 18 nie piszesz kodu. Do budowania własnych programów służy Claude Code, osobne narzędzie, w którym Claude pisze kod za ciebie. Uczę go w lekcjach dla zaawansowanych, najpierw w wersji dla osób, które nie programują."
+    },
+    {
+      myth: "najpierw trzeba kupić plan",
+      truth: "Części 1 i 2, czyli lekcje od 1 do 12, zrobisz prawie w całości na darmowym planie. Wcześniej płatny przyda się tylko przy kilku funkcjach, na przykład przy trybie Research. Od części 3 jest potrzebny, bo Cowork działa tylko w płatnych. Przy każdej lekcji mówię, czy go potrzebujesz."
+    },
+    {
+      myth: "to, co wkleję, gdzieś wycieknie",
+      truth: "Zależy od tego, co wklejasz i co ustawisz. W lekcji drugiej pokazuję przełącznik prywatności i listę rzeczy, których nie wklejasz do żadnego AI."
+    },
+    {
+      myth: "ChatGPT i Claude to jedno i to samo",
+      truth: "Robią podobne rzeczy, a który jest lepszy, zależy od zadania. To, czego uczysz się tutaj o pytaniu i sprawdzaniu odpowiedzi, przyda ci się w obu."
+    }
+  ]
+};
+const author = {
+  title: "Kto prowadzi",
+  name: "Kamil Jan",
+  photo: "/kamil-cv.webp",
+  photoAlt: "",
+  // decorative: the name is right next to it
+  paragraphs: [
+    "Buduję firmom systemy z AI. Nie mam studiów informatycznych, wszystkiego uczyłem się sam, na własnych błędach.",
+    "Sam używam tego, czego uczę: mój Claude o stałych porach zbiera dla mnie nowości o AI."
+  ],
+  voice: {
+    title: "Mój głos, sklonowany",
+    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. Posłuchaj darmowej części i oceń, czy słychać różnicę."
+  }
+};
+const threadBotRewind = "cofam się i zjadam po drodze, mniam";
+const threadBotSurprise = "hej, gdzie idziesz? tutaj jest przycisk!";
+const threadBotChangedMind = "czyli jednak w dół? odbudowuję!";
+const threadBotMyth = "przekreślam:";
+const threadBotLevel = "część";
+const threadBot = {
+  "kurs-problem": "łączę trzy miejsca, w których ludzie utykają",
+  "kurs-program-h": "prowadzę przez cztery części kursu",
+  "kurs-anatomy-h": "rozkładam lekcję na cztery kroki",
+  "kurs-author-h": "podłączam autora kursu",
+  "kurs-free-h": "zaglądam do darmowego filmu",
+  "kurs-compare-h": "stawiam zwykły czat obok ustawionego",
+  "kurs-myths-h": "przekreślam mity",
+  "kurs-sub-h": "dokładam, co przyjdzie w subskrypcji",
+  "kurs-faq-h": "zbieram pytania i odpowiedzi",
+  "kurs-signup-h": "kończę w przycisku zapisu"
+};
+const subscription = {
+  title: "Co planuję w subskrypcji",
+  items: [
+    { title: "Ten kurs", text: "Na start lekcje od 1 do 5, a potem kolejne, dogrywane po jednej." },
+    {
+      title: "Zamknięta społeczność",
+      text: "Miejsce na pytania i wymianę z innymi, którzy przechodzą ten sam kurs."
+    },
+    {
+      title: "Kursy innych praktyków",
+      text: "Prowadzą je osoby, które na co dzień robią to, czego uczą. To na razie plan: zakres i cenę podam przy starcie."
+    }
+  ]
+};
+const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
+const freeStart = {
+  title: "Sprawdź, czy pasuje ci mój sposób uczenia",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: na start pięć lekcji, a potem kolejne, dogrywane po jednej. Po każdej lekcji jest zadanie na twoich własnych sprawach, więc zostajesz z rzeczami, które Claude już robi za ciebie.",
+  links: [
+    // one link only: the coding system (/claude) is hard to follow for a beginner and pulls them
+    // away from the course (Kamil 2026-12-19); the course page does not describe or link it
+    // (pl.test.ts guards this)
+    { label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL }
+  ]
+};
+const faqTitle = "Pytania, które wracają najczęściej";
+const faq = [
+  {
+    q: "Ile to będzie kosztować?",
+    a: "Cenę podam przy starcie. Plan jest taki, że to jedna subskrypcja: ten kurs, społeczność i kursy innych praktyków."
+  },
+  {
+    // Pro price and Cowork on paid plans only: checked 2026-12-19 on claude.com/pricing and
+    // support.claude.com (~/Dane/kurs-claude/pytania-ludzi/weryfikacja-2026-12-19.md). Recheck before launch.
+    q: "Czy potrzebuję płatnego Claude?",
+    a: "Na start nie. Lekcje od 1 do 12 zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, czyli raporcie z wielu stron. Potrzebujesz go przy Coworku, czyli zlecaniu Claude'owi dłuższych zadań. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus VAT. Płacisz za niego firmie Anthropic, która robi Claude'a, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić."
+  },
+  {
+    q: "Pro czy Max?",
+    a: "Do kursu wystarcza Pro. Max ma sens dopiero wtedy, gdy na Pro regularnie brakuje ci limitu. W lekcji dziewiątej pokazuję, jak oszczędzać limit, zanim zapłacisz za wyższy plan."
+  },
+  {
+    q: "Który model Claude wybrać?",
+    a: "To zależy od zadania. W lekcji dziewiątej pokazuję, czym różnią się modele i kiedy mocniejszy model jest wart tego, że szybciej zużywa limit."
+  },
+  {
+    q: "Co to jest Claude?",
+    a: "Claude to asystent AI od firmy Anthropic, podobny do ChatGPT. Piszesz do niego po polsku, a on odpowiada, czyta pliki i pomaga w pracy. W lekcji pierwszej pokazuję całą mapę tego, co potrafi."
+  },
+  {
+    q: "Na jakim urządzeniu działa Claude?",
+    a: "W przeglądarce na stronie claude.ai, w aplikacji na komputer i w aplikacji na telefon. Wszędzie logujesz się na to samo konto. Ćwiczenia w kursie robimy na komputerze."
+  },
+  {
+    q: "Czy wszystko jest po polsku?",
+    a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu."
+  },
+  {
+    q: "Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?",
+    a: "Tak. Claude, ChatGPT i Gemini robią podobne rzeczy, a który jest lepszy, zależy od zadania. Uczę Claude, bo sam z nim pracuję. Sposób pytania i sprawdzania odpowiedzi z kursu przyda ci się w obu, a w lekcji ósmej pokazuję, jak przenieść pamięć z ChatGPT."
+  },
+  {
+    q: "Czy darmowy film nie wystarczy?",
+    a: "Na początek wystarczy. Kurs jest dla osób, które chcą przejść każdą rzecz po kolei, na swoich przykładach, z zadaniami i powtórkami. Jeśli już zlecasz Claude zadania o stałej porze i piszesz własne skille, lekcje od 1 do 18 niewiele ci dodadzą."
+  },
+  {
+    q: "Kiedy kurs ruszy?",
+    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze."
+  },
+  {
+    q: "Co się stanie z moim adresem e-mail?",
+    a: "Najpierw dostajesz mail z podziękowaniem i linkiem. Na moją listę kursu (w usłudze Resend, razem z odpowiedziami z formularza) trafiasz dopiero po kliknięciu. Potem jedna wiadomość, gdy kurs ruszy. Jeśli zmienisz zdanie, odpisz na dowolny mail, a usunę adres."
+  }
+];
+const signup = {
+  title: "Zapisz się na listę",
+  text: "Dostaniesz mail z podziękowaniem i linkiem do potwierdzenia, a potem jedną wiadomość, gdy kurs ruszy. Bez newslettera.",
+  nameLabel: "Imię (opcjonalnie)",
+  emailLabel: "E-mail",
+  goalLabel: "Do czego chcesz używać Claude przede wszystkim?",
+  levelLabel: "Czy używasz już Claude? (opcjonalnie)",
+  doneNext: "Kliknij link w mailu, a będziesz na liście. Nie widzisz maila? Zajrzyj do spamu. Zanim kurs ruszy, możesz zacząć od darmowej części:",
+  sending: "Zapisuję…",
+  done: "Dzięki! Sprawdź skrzynkę.",
+  errors: {
+    "bad-email": "To nie wygląda na adres e-mail. Sprawdź i spróbuj jeszcze raz.",
+    "bad-goal": "Wybierz, do czego chcesz używać Claude.",
+    "rate-limited": "Za dużo prób z tego miejsca. Spróbuj za kilka minut.",
+    other: "Nie udało się zapisać. Spróbuj za chwilę albo napisz na hello@kamiljan.com."
+  },
+  privacy: "Polityka prywatności"
+};
+const confirm = {
+  title: "Potwierdź zapis na listę",
+  text: "Jedno kliknięcie i jesteś na liście kursu. Napiszę, gdy kurs ruszy.",
+  button: "Potwierdzam zapis",
+  sending: "Potwierdzam…",
+  doneTitle: "Jesteś na liście. Dzięki!",
+  doneText: "Napiszę, gdy kurs ruszy, razem z ceną i datą startu. Do tego czasu nic więcej nie wyślę.",
+  errors: {
+    invalid: "Ten link nie działa. Skopiuj go z maila w całości albo zapisz się jeszcze raz.",
+    expired: "Link wygasł po 7 dniach. Zapisz się jeszcze raz, to zajmie chwilę.",
+    "rate-limited": "Za dużo prób z tego miejsca. Spróbuj za kilka minut.",
+    other: "Nie udało się potwierdzić. Spróbuj za chwilę albo napisz na hello@kamiljan.com."
+  },
+  back: "Wróć do strony kursu"
+};
+function topicsLabel(n) {
+  const tens = n % 100;
+  const few = n % 10 >= 2 && n % 10 <= 4 && (tens < 12 || tens > 14);
+  return `${n} ${n === 1 ? "temat" : few ? "tematy" : "tematów"}`;
+}
+function programTotals(ls = levels) {
+  const lessons = ls.flatMap((l) => l.lessons);
+  return { lessons: lessons.length, films: lessons.reduce((s, l) => s + l.films.length, 0) };
+}
+function plannedLessons(ls = levels, lt = later) {
+  return ls.reduce((s, l) => s + l.lessons.length, 0) + lt.reduce((s, e) => s + e.lessons.length, 0);
+}
+function metaDescription(ls = levels) {
+  return `Kurs Claude po polsku, od pierwszej rozmowy do zadań, które Claude robi sam: na start ${START_LESSONS} lekcji, potem kolejne po jednej, ${plannedLessons(ls)} w planie, i zadanie na Twoich sprawach po każdej lekcji. Nie musisz umieć programować. Kurs w przygotowaniu, zapisz się na listę.`;
+}
+const swipeLabel = "przesuń w bok";
+const intro = {
+  bar: "kamiljan.com · sesja",
+  welcome: "Kurs Claude · edycja 1",
+  cwd: "~/kurs-claude",
+  prompt: "zbuduj kurs Claude od zera",
+  plan: "Składam kurs: 4 agenty pracują równolegle.",
+  agents: [
+    { name: "Program", note: "na start 5 lekcji, potem po jednej", tools: 6 },
+    { name: "Nagrania", note: "krok po kroku", tools: 9 },
+    { name: "Zadania", note: "po każdej lekcji", tools: 5 },
+    { name: "Zapisy", note: "lista oczekujących", tools: 3 }
+  ],
+  verbs: ["Układam program", "Nagrywam lekcje", "Piszę zadania", "Sprawdzam całość"],
+  done: "Gotowe. Ten terminal zostaje na stronie.",
+  agentsDone: "agenty skończyły",
+  docking: "Zwijam sesję do strony…",
+  // each command builds its part of the hero when its output prints (kurs.css [data-built])
+  heroLines: [
+    { cmd: "napisz nagłówek", out: "obietnica kursu na górze strony", builds: "title" },
+    {
+      cmd: "dodaj konkrety",
+      out: "na start 5 lekcji · 36 lekcji w planie · zadanie po każdej lekcji",
+      builds: "facts"
+    },
+    { cmd: "dodaj zapis", out: "lista oczekujących: przycisk gotowy", builds: "actions" }
+  ],
+  skip: "pomiń animację",
+  /** a touch screen has no Esc: a swipe skips the intro there (kurs.tsx, touchmove) */
+  skipTouch: "przesuń, żeby pominąć animację",
+  // the lens over the hero headline (HeroXray): what is under the finished page
+  xrayHint: "najedź kursorem na tę część strony: pod spodem są polecenia, które ją zbudowały",
+  /** on a touch screen the badge is a switch: on, a held finger drags the x-ray lens (a tap moves it too) */
+  xrayTouchOn: "włącz rentgen, przytrzymaj palec na górze strony i przesuwaj: pod spodem są polecenia, które ją zbudowały",
+  xrayTouchOff: "wyłącz rentgen",
+  /** the game under the lens (lib/lensGame); {n} and {total} are filled in */
+  lensGame: {
+    start: "znajdź {total} robaków, złap je i zobacz, co się stanie",
+    count: "złapane bugi: {n} z {total}",
+    win: "wszystkie bugi złapane. Testy zielone, można wdrażać"
+  },
+  agentDone: "gotowe",
+  agentWaiting: "czeka",
+  toolsUnit: "narzędzi",
+  tokensUnit: "tokenów",
+  locale: "pl-PL"
+};
+const sectionLabels = {
+  problem: "Problem",
+  author: "Kto prowadzi",
+  free: "Za darmo",
+  anatomy: "Jedna lekcja",
+  program: "Program",
+  compare: "Co się zmienia",
+  myths: "Wątpliwości",
+  subscription: "Subskrypcja",
+  faq: "Pytania",
+  signup: "Zapis"
+};
+function sectionNumber(key) {
+  return String(Object.keys(sectionLabels).indexOf(key) + 1).padStart(2, "0");
+}
+export {
+  faqTitle as A,
+  signup as B,
+  CTA as C,
+  sectionLabels as D,
+  sectionNumber as E,
+  FREE_FILM_URL as F,
+  confirm as G,
+  threadBotRewind as a,
+  threadBotSurprise as b,
+  threadBot as c,
+  polishOnly as d,
+  problem as e,
+  faq as f,
+  author as g,
+  hero as h,
+  intro as i,
+  freeStart as j,
+  programNote as k,
+  lessonAnatomy as l,
+  metaDescription as m,
+  levels as n,
+  threadBotLevel as o,
+  programTotals as p,
+  topicsLabel as q,
+  isStartLesson as r,
+  swipeLabel as s,
+  threadBotChangedMind as t,
+  later as u,
+  compare as v,
+  lessonRef as w,
+  myths as x,
+  threadBotMyth as y,
+  subscription as z
+};

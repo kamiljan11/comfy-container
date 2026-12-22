@@ -1,0 +1,1 @@
+import{j as o}from"./index-BCJYagwO.js";import{H as t}from"./HomePage-D1A1UBiQ.js";import"./createServerFn-Cdmb8-Ga.js";import"./lead.functions-BmGc1to6.js";function i(){return o.jsx(t,{variant:"about"})}export{i as component};

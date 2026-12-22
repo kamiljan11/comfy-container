@@ -1,0 +1,1 @@
+import{as as t,j as a,at as e}from"./index-BCJYagwO.js";import{a as r}from"./slowniczek.functions-DAAn7WWl.js";import{S as s}from"./SignedLinkPage-DFcGyM76.js";import"./createServerFn-Cdmb8-Ga.js";const n=o=>r({data:{t:o}});function u(){const{t:o}=t.useSearch();return a.jsx(s,{t:o,texts:e,action:n})}export{u as component};

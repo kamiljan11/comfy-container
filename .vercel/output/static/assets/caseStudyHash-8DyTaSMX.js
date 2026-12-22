@@ -1,0 +1,1 @@
+function o(t){const e=t.startsWith("#")?t.slice(1):t;try{return decodeURIComponent(e)}catch{return e}}function n(t,e){if(!t)return!1;const r=e.getElementById(t);return!r||r.tagName!=="DETAILS"?!1:(r.open=!0,r.scrollIntoView({behavior:"smooth",block:"start"}),!0)}export{o as h,n as o};

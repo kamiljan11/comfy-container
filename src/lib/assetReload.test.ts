@@ -13,6 +13,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     const listeners = new Map<string, (e: unknown) => void>();
     const timers: Array<{ fn: () => void; ms: number }> = [];
     const warnings: string[] = [];
+    const fetched: string[] = [];
     const store = new Map<string, string>(stored === null ? [] : [["asset-reload", stored]]);
     let reloads = 0;
     const env = {
@@ -28,11 +29,19 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       console: { warn: (m: string) => void warnings.push(m) },
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
       Date: { now: () => now },
-      document: { querySelectorAll: () => links, readyState },
+      document: {
+        // the stylesheet scan asks for stylesheets only; the re-fetch asks for every file of ours
+        querySelectorAll: (sel: string) => (sel.includes("script") ? named : links),
+        readyState,
+      },
+      fetch: (url: string, init: { cache?: string }) => {
+        fetched.push(`${init.cache}:${url}`);
+        return Promise.resolve();
+      },
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
     const fail = (target: unknown) => listeners.get("error")!({ target });
-    return { listeners, timers, warnings, store, fail, reloads: () => reloads };
+    return { listeners, timers, warnings, store, fail, fetched, reloads: () => reloads };
   }
   const css = {
     tagName: "LINK",
@@ -41,6 +50,29 @@ describe("ASSET_RELOAD_SCRIPT", () => {
   };
 
   const full = { cssRules: [{}] };
+  /** What the page names: two files of ours, a font stylesheet of another site, an inline script. */
+  const named: unknown[] = [
+    css,
+    { tagName: "LINK", rel: "modulepreload", href: "https://example.test/assets/index-x.js" },
+    { tagName: "LINK", rel: "stylesheet", href: "https://fonts.test/x.css" },
+    { tagName: "SCRIPT" },
+  ];
+
+  it("before reloading, fetches the page's own files again past the browser cache", () => {
+    const page = run(null);
+    page.fail(css);
+    expect(page.fetched).toEqual([
+      "reload:https://example.test/assets/site-abc.css",
+      "reload:https://example.test/assets/index-x.js",
+    ]);
+  });
+
+  it("does not fetch anything when it has given up or the page is healthy", () => {
+    const gaveUp = run("4:900");
+    gaveUp.fail(css);
+    expect(gaveUp.fetched).toEqual([]);
+    expect(run(null).fetched).toEqual([]);
+  });
 
   it("is plain script text with the decision code inside", () => {
     expect(ASSET_RELOAD_SCRIPT).toContain("vite:preloadError");

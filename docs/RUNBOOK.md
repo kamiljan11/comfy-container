@@ -24,6 +24,9 @@
 - Objaw: zaraz po deployu strona bez stylow albo bez myszki; w konsoli 404 na `/assets/*.css|js`.
   Pomiar 2026-12-22 (curl co 2 s na kamiljan.com): #186 (maly diff) 3 s, #187 (201 hasel + 202 obrazki) ponad 20 s.
   HTML i pliki przychodza wtedy z roznych buildow; przyczyna lezy po stronie hosta, nie w kodzie.
+- Przyczyna trwalego zepsucia u goscia: host wysyla 404 dla `/assets/*` z naglowkiem `immutable` na rok, wiec
+  przegladarka trzyma 404 w swojej pamieci (DevTools > Network: "404 (from disk cache)"). Reczna naprawa u goscia:
+  twarde odswiezenie (Ctrl+Shift+R). Skrypt nizej robi to sam (`fetch(..., { cache: "reload" })` przed przeladowaniem).
 - Co robi strona: `src/lib/assetReload.ts` (skrypt w `<head>`, `__root.tsx`) przeladowuje strone sama: po 2 s, 6 s,
   15 s i 30 s, najwyzej 4 razy na 2 minuty (licznik w `sessionStorage["asset-reload"]`). W konsoli: `[asset-reload] ...`.
 - Czego to NIE usuwa: samego okna. Gosc widzi zla strone przez pierwsze 2 s; po 4 nieudanych probach zostaje
