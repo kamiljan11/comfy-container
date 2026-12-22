@@ -1,16 +1,9 @@
 import { useEffect, useRef } from "react";
+import { attachCursor } from "../lib/cursor";
 
 /**
- * Fields that show the native I-beam. Same list as the `cursor: text` rule in site.css: CSS and TS
- * cannot share a selector, so e2e/cursor.spec.ts checks both sides agree. Selects and checkboxes are
- * not text fields.
- */
-export const TEXT_FIELDS =
-  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
-
-/**
- * Custom SVG pointer. The stylesheet sets `cursor: none` on body, links and
- * buttons globally, so this has to render on every page — while it lived
+ * Custom SVG pointer. Once this component has heard a mouse move (html.cursor-on), the stylesheet
+ * sets `cursor: none` on body, links and buttons, so this has to render on every page — while it lived
  * inside the homepage route, /cv, /claude, /case-studies and /uslugi/* showed
  * no pointer at all on desktop.
  *
@@ -26,7 +19,7 @@ export const TEXT_FIELDS =
  * highlight. A transform stays on the compositor.
  *
  * Hidden by CSS on touch screens ((hover: none), (pointer: coarse)), which have no pointer to replace.
- * Not by width: a narrow desktop window still has a mouse, and body keeps cursor: none.
+ * Not by width: a narrow desktop window still has a mouse, and under html.cursor-on body keeps cursor: none.
  */
 export function Cursor() {
   const ptrRef = useRef<HTMLDivElement>(null);
@@ -35,33 +28,7 @@ export function Cursor() {
     const el = ptrRef.current;
     if (!el) return;
 
-    let x = 0;
-    let y = 0;
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    const onMove = (e: MouseEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const onOver = (e: MouseEvent) => {
-      const t = e.target as Element | null;
-      el.classList.toggle("hovering", !!t?.closest?.("a, button, summary, details"));
-      // over a text field the native I-beam shows where the caret will land;
-      // an arrow drawn on top of it hides exactly that
-      el.classList.toggle("texting", !!t?.closest?.(TEXT_FIELDS));
-    };
-
-    document.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver, { passive: true });
-    return () => {
-      document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      cancelAnimationFrame(frame);
-    };
+    return attachCursor(el, document, window);
   }, []);
 
   return (
