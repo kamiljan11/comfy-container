@@ -1,0 +1,22 @@
+{
+  "slug": "post-mortem",
+  "haslo": "post-mortem",
+  "inaczej": ["incident review", "postmortem"],
+  "krotko": "A calm write-up of an outage after the fact: what happened, why, and what we change so it does not happen again.",
+  "dluzej": "After an incident the team writes down the timeline and the cause, without looking for someone to blame. What matters most are concrete changes to the process or tests that make sure the same bug does not return. The write-up alone, without a change, achieves nothing.",
+  "poCo": "After an outage you ask not only “who is at fault” but “what is now checked automatically.” You know what to demand from a provider after a serious incident.",
+  "przyAi": "When AI breaks something in a project, fixing the bug is not enough. After an outage, write down what happened and add a test or a rule in the agent's instructions so the same bug does not return.",
+  "prompty": [
+    {
+      "slabo": "The site was down yesterday.",
+      "lepiej": "Our shop website was down yesterday for two hours. Help me write a post-mortem from the notes I am pasting below: what happened, why, what the impact on customers was, and what we are changing. Calm tone, no blame. One page at most, in four parts.",
+      "dlaczego": "You name the parts and the tone, so the document is about improvement, not fault."
+    },
+    {
+      "slabo": "You fixed the bug, that is enough.",
+      "lepiej": "After a database outage we fixed the problem, but the team considers the matter closed. I am pasting the notes from the event. Propose five actions that reduce the risk of a repeat, each with a responsible person and a deadline. Mark which ones can be done within a week.",
+      "dlaczego": "You ask for actions with an owner and a date, so the conclusions get carried out."
+    }
+  ],
+  "glebiej": []
+}

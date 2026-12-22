@@ -1,0 +1,27 @@
+{
+  "slug": "stos-technologiczny",
+  "haslo": "tech stack",
+  "inaczej": ["technology stack", "stack"],
+  "krotko": "The set of tools and languages a program is built from: from how a page looks to the database.",
+  "dluzej": "A stack is a list of layers that together make a program: what the look of the page is built with, what runs on the server side, where the data sits and where the program is hosted. Example: Next.js on the page and on the server, Supabase as the database and for login, hosting with an outside company. The name “stack” comes from stacking layers on top of each other, but in practice the layers often overlap.",
+  "poCo": "You can answer the question “what is your stack?” and judge whether the choice fits your project.",
+  "przyAi": "Before building, ask AI to justify the choice of stack for your project. Also ask whether it is easy to find people who know these tools, because the cost of further work and upkeep depends on it.",
+  "prompty": [
+    {
+      "slabo": "What stack for my app?",
+      "lepiej": "I want to build a simple app for booking yoga classes: a calendar, customer login, online payment. I do not program, and a freelancer will take over the work later. Propose a tech stack, justify each choice in one sentence and point out what will be cheapest to maintain. At the end list the risks of this choice.",
+      "dlaczego": "You say who will maintain the project, so the choice has a criterion."
+    },
+    {
+      "slabo": "Are Next.js and Supabase a good stack?",
+      "lepiej": "A software company proposed Next.js and Supabase for an order system for 20 employees. Explain in plain language what each of them does, what upsides and risks you see for a company our size and what I should ask the contractor before I sign the contract.",
+      "dlaczego": "You get an assessment of the contractor's choice and a list of questions for the meeting."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The stack affects how many people are available on the market, the cost of hosting and dependence on a single vendor. Choosing a less popular tool can make finding the next team take longer."
+    }
+  ]
+}

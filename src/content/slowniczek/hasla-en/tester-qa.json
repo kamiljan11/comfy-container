@@ -1,0 +1,22 @@
+{
+  "slug": "tester-qa",
+  "haslo": "QA engineer",
+  "inaczej": ["tester", "QA tester", "quality assurance engineer"],
+  "krotko": "A person who checks that a program works as promised and looks for bugs.",
+  "dluzej": "QA stands for “quality assurance,” meaning looking after quality. A tester goes through the program like a user, including in unusual ways: empty fields, the wrong format, slow internet. They report bugs with a description of how to reproduce them.",
+  "poCo": "You know that a programmer checking their own code is not enough, and you ask who does the testing and against what list.",
+  "przyAi": "AI can write and fix code, but it cannot replace a person who walks through the app like a customer. In a delivery made with AI, agree on who does the testing and against which list of scenarios.",
+  "prompty": [
+    {
+      "slabo": "Test this.",
+      "lepiej": "I own a business and I have been handed an ordering app to sign off on. You play a QA tester. Write a list of scenarios to check: placing an order, invalid data, no internet and canceling. Each scenario on one line with the expected result. Twelve items.",
+      "dlaczego": "The role and the form are given, so you get a list you can tick off."
+    },
+    {
+      "slabo": "Something doesn't work.",
+      "lepiej": "In the app, nothing happens after I click “Save.” Help me write a bug report for the tester and the programmer: what I did, what happened, what I expected, on which device and in which browser. Ask me questions if information is missing, and arrange the report in four sections.",
+      "dlaczego": "The structure of the report makes it easier for the programmer to reproduce the bug."
+    }
+  ],
+  "glebiej": []
+}

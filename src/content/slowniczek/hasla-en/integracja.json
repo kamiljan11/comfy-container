@@ -1,0 +1,27 @@
+{
+  "slug": "integracja",
+  "haslo": "system integration",
+  "inaczej": ["integration", "connecting systems"],
+  "krotko": "Connecting two programs so they exchange data with each other on their own.",
+  "dluzej": "Integration means one program sends data to another or fetches it from it, usually through an API or a file. An example: an order from a shop goes by itself to the warehouse system and to accounting. You have to decide which data flows in which direction, what happens on an error, and which system is right (the so-called source of truth) when the data gets out of sync. That is why integration can cost more than it seems in a meeting.",
+  "poCo": "You can ask the contractor the right questions about integration: what data, in which direction, how often and what happens on an error.",
+  "przyAi": "When you ask AI for an integration, name both systems, the direction of the data and what should happen on an error. Check in the documentation of both services whether they have an API, because AI may assume a feature that does not exist.",
+  "prompty": [
+    {
+      "slabo": "Integrate the shop with accounting.",
+      "lepiej": "I have a shop on one platform and accounting in another program. I want sales to go to accounting without retyping them by hand. Describe what data should flow and in which direction, what questions to ask the vendors of both programs about the API and what should happen when an order is returned. Write for a non-technical person.",
+      "dlaczego": "You name both systems and the return case, so you get questions for the vendors."
+    },
+    {
+      "slabo": "Is a CRM integration a big project?",
+      "lepiej": "A software company proposed integrating our app with a CRM. Before the meeting I want to judge the scope. List the questions I should ask so the estimate is fair: how many kinds of data, how often, what happens on an error, who maintains the connection. Add what usually makes costs grow.",
+      "dlaczego": "You get a list of questions for the meeting and criteria for judging the estimate."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "With integrations you have to settle data consistency, retrying failed sends and avoiding double writes. A middle layer that translates data between the systems often helps."
+    }
+  ]
+}

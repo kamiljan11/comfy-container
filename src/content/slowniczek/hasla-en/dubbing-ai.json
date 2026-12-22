@@ -1,0 +1,22 @@
+{
+  "slug": "dubbing-ai",
+  "haslo": "AI dubbing and video translation",
+  "inaczej": ["AI dubbing", "AI video translation", "lip sync"],
+  "krotko": "A tool translates a video's speech into another language and voices it; some also copy the original voice and lips.",
+  "dluzej": "Tools (among them HeyGen, and automatic dubbing on YouTube) work in several steps: they turn speech into text, translate it, read the translation in a synthetic voice and optionally adjust the mouth movement on screen (lip sync). The voice can resemble the original thanks to cloning. Errors can appear at different stages: a misheard word, a failed translation of a joke or a proper name, an unnatural rhythm.",
+  "poCo": "You know a video can be made available in another language without recording again, and that the result needs checking by someone who knows the language.",
+  "przyAi": "Have someone who knows the language check important material, especially names, numbers and jokes. Ask for a transcript of the translation, so you can fix mistakes before the voice is made.",
+  "prompty": [
+    {
+      "slabo": "Translate the video.",
+      "lepiej": "I have a 5-minute how-to video about using our device, which I want to make available to customers in Germany. I am pasting the transcript in Polish. Translate it into German in a plain, polite tone, keep the product names unchanged and mark passages that may sound unnatural, so I can give them to a native German speaker to check.",
+      "dlaczego": "You ask it to mark uncertain passages, so you know what to hand over for checking."
+    },
+    {
+      "slabo": "Is AI dubbing any good?",
+      "lepiej": "I am making an online course and I am considering AI dubbing in three languages. Prepare a list of criteria: translation quality, how the voice sounds, lip sync, price and rights to the voice. For each, give a short test I can run on a 30-second clip before I buy a plan.",
+      "dlaczego": "You ask for criteria and a short test, so the decision rests on a trial."
+    }
+  ],
+  "glebiej": []
+}

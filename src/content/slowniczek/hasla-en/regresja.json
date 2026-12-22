@@ -1,0 +1,27 @@
+{
+  "slug": "regresja",
+  "haslo": "regression",
+  "inaczej": ["regression bug"],
+  "krotko": "Something that worked before and stopped working after a new change.",
+  "dluzej": "You add a new feature and suddenly an old one breaks, for example, payment stops working after a change to the cart. This happens because parts of a program are connected. The best defense is tests that check the old features too after every change.",
+  "poCo": "When something breaks after a fix, you know it is a normal problem with a name, and you ask for tests that will catch it next time.",
+  "przyAi": "When AI fixes one place, it can break another that worked before. After every major change, run the tests or check the key paths, and if there are no tests, ask AI to write them.",
+  "prompty": [
+    {
+      "slabo": "Login doesn't work now, and I didn't touch it.",
+      "lepiej": "After yesterday's release, login stopped working in my app, though nobody changed it. I paste a list of changes from the last two days below. Point out which one most likely caused the regression, and propose a test that will catch it in the future. First the hypothesis, then the test.",
+      "dlaczego": "You give the list of changes, so AI narrows down the culprit and proposes a test for the future."
+    },
+    {
+      "slabo": "(to the software company) The fix broke something.",
+      "lepiej": "Write a message to the software company: after the last fix, the PDF export stopped working, though it worked a week ago. Ask them to repair it, to name the cause and to add a test that guards against it. Matter-of-fact, four sentences at most.",
+      "dlaczego": "You ask for a guarding test, so the same bug does not come back."
+    },
+    {
+      "slabo": "Add a feature.",
+      "lepiej": "I want to add a date filter to the app. I want to make sure nothing else breaks along the way. Before you start, list the features that may be affected and propose checking them after the change. Then add the filter and run those checks.",
+      "dlaczego": "You ask for the risk before the change and the checks after it, so a regression shows up right away."
+    }
+  ],
+  "glebiej": []
+}

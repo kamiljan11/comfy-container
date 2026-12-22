@@ -1,0 +1,27 @@
+{
+  "slug": "model-lokalny",
+  "haslo": "local model",
+  "inaczej": ["self-hosted model"],
+  "krotko": "An AI model that runs on your own computer, so your text does not go to any provider's server.",
+  "dluzej": "You download the model file and run it with a program on your own computer. The answers are computed on your machine, so it also works without internet, and your texts do not go to a provider. The price is hardware: the model has to fit in memory, and the ones that fit on an ordinary computer are smaller and usually weaker than the largest cloud models. Privacy is complete only if the program itself sends nothing over the network.",
+  "poCo": "You know when a local model makes sense: confidential documents, work without a network, no fee for each use.",
+  "przyAi": "When documents are confidential, you can run a model on your own machine, and the data does not leave the computer. The price is weaker hardware and usually a less capable model, so think about what you will use it for.",
+  "prompty": [
+    {
+      "slabo": "How do I run AI myself?",
+      "lepiej": "I'm an accountant and I want to summarize confidential client contracts without sending them over the internet. I have a laptop with 32 GB of memory and no separate graphics card. Describe step by step how to run a model locally, what size makes sense and what to expect for speed. Write in plain language and show how to check that the program does not send data over the network.",
+      "dlaczego": "You describe the hardware and the reason, so you get a plan that fits your computer."
+    },
+    {
+      "slabo": "Is a local model better?",
+      "lepiej": "I'm wondering whether, for our five-person clinic, a local model or a paid cloud service pays off. Tasks: visit notes and emails to patients. Compare the two options on privacy, quality, cost and the work on our side. Say what you cannot know without my data, and ask questions before you give a recommendation.",
+      "dlaczego": "You ask for a comparison and clarifying questions, so the recommendation is not generic."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Generation speed depends mainly on memory bandwidth, and quantization lets you fit a larger model in the same memory at some cost in quality."
+    }
+  ]
+}

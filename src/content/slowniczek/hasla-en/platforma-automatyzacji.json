@@ -1,0 +1,22 @@
+{
+  "slug": "platforma-automatyzacji",
+  "haslo": "automation platform",
+  "inaczej": ["Zapier", "Make", "n8n", "no-code automation", "iPaaS"],
+  "krotko": "A tool in which you arrange ready-made blocks into a scenario that connects apps, without writing a program.",
+  "dluzej": "In such a platform you pick an event that starts the scenario, for example “new email,” and the following steps: saving to a spreadsheet, a chat message, a query to an AI model. The platform has ready connections to many services and takes care of running the scenarios. They differ in prices, in the number of available connections and in whether they can run on your own server. With a large number of events, the cost grows.",
+  "poCo": "You understand when a ready-made platform is enough and when a custom-written program is needed.",
+  "przyAi": "AI can help lay out the scenario step by step and check the logic. You enter the settings and keys yourself, and run a new scenario first on a few test records, before it gets real customer emails.",
+  "prompty": [
+    {
+      "slabo": "Automate my sign-ups.",
+      "lepiej": "I run a small ceramics studio. I want a customer who fills in the sign-up form to get a confirmation by email, and I want a row in a spreadsheet and a notification. Lay out the scenario for an automation platform (for example Make or n8n): what the trigger is, what steps follow in order, and what happens if the email fails to go out. Write what I should prepare before I start.",
+      "dlaczego": "You describe the trigger, the effects and the error case, so the scenario can be built."
+    },
+    {
+      "slabo": "Zapier or n8n?",
+      "lepiej": "I run a one-person business and I want to automate about 20 events a day: order emails into a spreadsheet and invoices to the accountant. Compare Zapier, Make and n8n for ease of use, cost at that number of events and the security of customer data. Point out which pricing information I must check on the vendors' sites.",
+      "dlaczego": "You give the scale and the criteria, so the comparison makes sense, and you check prices at the source."
+    }
+  ],
+  "glebiej": []
+}

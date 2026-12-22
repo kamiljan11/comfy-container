@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { CATEGORIES, type Entry } from "../../lib/slowniczek/entry";
-import { LEVEL_NAMES, LEVELS, ui } from "../../content/slowniczek/pl";
-import { ENTRIES, getEntry } from "../../content/slowniczek";
+import type { ShownEntry } from "../../lib/slowniczek/entryEn";
 import { linkMentions } from "../../lib/slowniczek/logic";
+import { useDict } from "./useDict";
 
 /** Entry text with the other entries it mentions turned into links. */
 function Linked({ text, self }: { text: string; self: string }) {
+  const d = useDict();
   return (
     <>
-      {linkMentions(text, ENTRIES, self).map((p, i) =>
+      {linkMentions(text, d.entries, self, d.t.lang).map((p, i) =>
         typeof p === "string" ? (
           p
         ) : (
@@ -23,11 +23,19 @@ function Linked({ text, self }: { text: string; self: string }) {
 }
 
 /** "/fju szot/ rzecz. · ang. few-shot prompting": the dictionary line under a headword. */
-export function EntryMeta({ e }: { e: Entry }) {
+export function EntryMeta({ e }: { e: ShownEntry }) {
+  const { t } = useDict();
+  const ui = t.ui;
   return (
     <p className="slw-meta">
       {e.wymowa && <span className="slw-say">/{e.wymowa}/ </span>}
-      <i>{e.czescMowy}</i>
+      <i>{t.partOfSpeech[e.czescMowy]}</i>
+      {e.original && (
+        <>
+          {" "}
+          · {ui.originalShort} <span lang="pl">{e.original}</span>
+        </>
+      )}
       {e.en && e.en.toLowerCase() !== e.haslo.toLowerCase() && (
         <>
           {" "}
@@ -41,35 +49,42 @@ export function EntryMeta({ e }: { e: Entry }) {
         </>
       )}
       {" · "}
-      {CATEGORIES[e.kategoria].label} ·{" "}
-      <abbr title={LEVELS[e.poziom]}>{LEVEL_NAMES[e.poziom]}</abbr>
+      {t.categories[e.kategoria].label} ·{" "}
+      <abbr title={t.levels[e.poziom]}>{t.levelNames[e.poziom]}</abbr>
     </p>
   );
 }
 
 function CopyButton({ text }: { text: string }) {
-  const [label, setLabel] = useState<string>(ui.copy);
+  const { ui } = useDict().t;
+  // the state is which label, not its text, so a language switch changes the button too
+  const [label, setLabel] = useState<"copy" | "copied" | "copyFailed">("copy");
   async function onCopy() {
     try {
       await navigator.clipboard.writeText(text);
-      setLabel(ui.copied);
+      setLabel("copied");
     } catch (err) {
       console.warn("[slowniczek] clipboard refused", err);
-      setLabel(ui.copyFailed);
+      setLabel("copyFailed");
     }
-    window.setTimeout(() => setLabel(ui.copy), 2500);
+    window.setTimeout(() => setLabel("copy"), 2500);
   }
   return (
     <button type="button" className="slw-copy" onClick={onCopy} aria-live="polite">
-      {label}
+      {ui[label]}
     </button>
   );
 }
 
+/** The source name of an own definition, as written in the entry files; shown in the reader's language. */
+const OWN_SOURCE = "Słowniczek EJ AJ, definicja własna";
+
 /** The whole entry, as on its own page. `headingLevel` 1 on the entry page, 2 inside a list page. */
-export function EntryView({ e, headingLevel = 1 }: { e: Entry; headingLevel?: 1 | 2 }) {
+export function EntryView({ e, headingLevel = 1 }: { e: ShownEntry; headingLevel?: 1 | 2 }) {
+  const d = useDict();
+  const { ui, levelNames: LEVEL_NAMES } = d.t;
   const H = headingLevel === 1 ? "h1" : "h2";
-  const related = e.powiazane.map(getEntry).filter((x): x is Entry => !!x);
+  const related = e.powiazane.map(d.get).filter((x): x is ShownEntry => !!x);
   return (
     <article className="slw-entry">
       <H className="slw-head">{e.haslo}</H>
@@ -138,11 +153,13 @@ export function EntryView({ e, headingLevel = 1 }: { e: Entry; headingLevel?: 1 
             <span key={z.nazwa}>
               {i > 0 && "; "}
               {z.url ? (
-                <a href={z.url} rel="noopener noreferrer" target="_blank">
+                <a href={z.url} rel="noopener noreferrer" target="_blank" lang="pl">
                   {z.nazwa}
                 </a>
+              ) : z.nazwa === OWN_SOURCE ? (
+                ui.ownSource
               ) : (
-                z.nazwa
+                <span lang="pl">{z.nazwa}</span>
               )}
             </span>
           ))}

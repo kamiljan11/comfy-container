@@ -1,0 +1,21 @@
+{
+  "slug": "scope-creep",
+  "haslo": "scope creep",
+  "krotko": "A project's scope that quietly grows with every small request of “let's add this too”.",
+  "dluzej": "At the start there is a list of features and a price. Then someone asks “how about this too?”, and it happens again and again. Each small thing seems minor, but together they delay the project and raise the cost. A written scope list and a separate decision on each change help.",
+  "poCo": "A new request is not free. You ask how much it costs and what you put off to keep the deadline.",
+  "przyAi": "With AI it is easy to add one more feature with a single sentence, so scope grows faster than usual. Before each addition, check whether it fits the plan, and write down what you put off in exchange.",
+  "prompty": [
+    {
+      "slabo": "Let's add just one more feature.",
+      "lepiej": "I run a website project with a software company and every week I add a “small” request. I want to stay within the budget. Write them an email asking them to estimate the new feature and show what it changes in the deadline and the price before I decide. Polite, up to five sentences.",
+      "dlaczego": "You ask for the effect on deadline and price, so the decision to add something is an informed one."
+    },
+    {
+      "slabo": "The project keeps getting longer.",
+      "lepiej": "Our project is two months behind and I feel the scope has grown. Below I paste the original scope and a list of added items. Compare them, point out what was added, and suggest what to cut or move to later to meet the deadline. Answer with a table.",
+      "dlaczego": "You give the original and the current scope, so the comparison shows exactly what grew."
+    }
+  ],
+  "glebiej": []
+}

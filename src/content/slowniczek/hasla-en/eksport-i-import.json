@@ -1,0 +1,31 @@
+{
+  "slug": "eksport-i-import",
+  "haslo": "data export and import",
+  "inaczej": ["export", "import"],
+  "krotko": "Export takes data out of a program into a file, and import loads such a file into a program.",
+  "dluzej": "A program stores your data in its own way. Export turns it into a file that can be opened elsewhere, for example a table saved as plain text (CSV) that a spreadsheet can open. Import does the reverse: it loads the file and saves its contents in the program. On the way the data can change, because accented letters, dates and columns are sometimes read differently from how they were written. So after an import you need to look at a few rows.",
+  "poCo": "You know that when you switch software or providers you can take your data with you, and you know what to ask a provider for.",
+  "przyAi": "AI can convert an export file into the layout an import requires, but it knows only what you paste in. Check the result on a few rows, and think about whether customer data should be pasted into a chat at all.",
+  "prompty": [
+    {
+      "slabo": "Move my clients to the new program.",
+      "lepiej": "I run a practice and until now I kept my clients in a spreadsheet. I am switching to a booking program that accepts an import from a CSV file. Below are the first five rows of the spreadsheet (with made-up names) and the list of columns the new program requires. Suggest how to rearrange the columns, and list what to check after the import.",
+      "dlaczego": "You give an example and the required layout, so the AI proposes a concrete transformation."
+    },
+    {
+      "slabo": "I want a copy of my shop data.",
+      "lepiej": "I have an online shop and I do not want to depend on one provider. List which data is worth exporting regularly (orders, customers, products), in what formats it can usually be downloaded and how to check that the file is complete. Answer with a list, because I will print it as a checklist.",
+      "dlaczego": "You give the reason and the form, so you get a list to tick off."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In an import, what matters is the character encoding (most often UTF-8), the character that separates columns and the date format. A mistake in them gives garbled characters instead of accented letters, or swapped dates."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Large imports are done in batches and in a way that can be undone, so that an error in the middle of the file does not leave the database half changed."
+    }
+  ]
+}

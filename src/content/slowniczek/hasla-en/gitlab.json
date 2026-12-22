@@ -1,0 +1,21 @@
+{
+  "slug": "gitlab",
+  "haslo": "GitLab",
+  "krotko": "A service for storing code where teams also manage their work and automated tests.",
+  "dluzej": "It plays a role similar to GitHub. It holds code repositories, lets you review changes and runs automated checks. You can use it in the cloud or on your own server, which many companies value.",
+  "poCo": "You know where your code lives and who has access to it, because that is a question in every project.",
+  "przyAi": "When you order software, settle which service holds the code and who has access. This covers code written with AI's help too, because you must have access to it if the contractor disappears.",
+  "prompty": [
+    {
+      "slabo": "Where is our code?",
+      "lepiej": "I am joining a team whose code lives on GitLab, and nobody explained it to me. Explain in plain language how GitLab is organized: projects, branches, merge requests and pipelines. Assume I have only worked on GitHub. Seven points at most.",
+      "dlaczego": "You give your starting point, so the AI explains the differences and not everything from scratch."
+    },
+    {
+      "slabo": "We want to have everything in-house.",
+      "lepiej": "We are a company with data that cannot leave our own infrastructure. We are considering our own installation of GitLab. List what we get and what we have to maintain ourselves (updates, backups, resources), and judge when it pays off for a team of twenty people. Answer with a table of pros and cons.",
+      "dlaczego": "You give the reason and the team size, so the cost-benefit judgment fits you."
+    }
+  ],
+  "glebiej": []
+}

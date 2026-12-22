@@ -1,0 +1,27 @@
+{
+  "slug": "poc",
+  "haslo": "PoC",
+  "inaczej": ["proof of concept"],
+  "krotko": "A small, quick test meant to show that an idea can technically be done.",
+  "dluzej": "PoC is short for proof of concept. It is not a finished product. On a small sample you check one risky question, for example whether AI reads your invoices well. The result tells you whether to keep building.",
+  "poCo": "Before you pay for a whole system, you can pay for a small test of the most uncertain part.",
+  "przyAi": "In a project with AI, the biggest risk is usually the quality of its answers on your real data. A small test on a few dozen real examples will show it before you pay for the whole system.",
+  "prompty": [
+    {
+      "slabo": "Build us an invoice system.",
+      "lepiej": "I run an accounting office and I want to order a system for handling invoices, but I'm not sure it can be connected to our accounting software. Help me describe a small two-week PoC: what it should prove, what data it will get and how I will recognize success. At most one page.",
+      "dlaczego": "The PoC has a goal and a success criterion, so it does not grow into a whole system."
+    },
+    {
+      "slabo": "Will this even work?",
+      "lepiej": "I have an idea that AI could read data from invoices in PDF and enter it into a spreadsheet. Plan a two-day PoC: what small test to run, how many invoices to take and how to measure accuracy. I want to find out quickly whether this makes sense. Answer in five steps.",
+      "dlaczego": "You name the question the PoC should answer, so the plan is short."
+    },
+    {
+      "slabo": "The PoC went well, so it's done.",
+      "lepiej": "Our PoC showed that reading invoices works on twenty samples. The team says that is almost a product. List what the PoC did not check and what has to be finished before rollout: security, errors, load. Make a table: area, what is missing, rough effort.",
+      "dlaczego": "You separate proof of possibility from a finished product, so the remaining work is visible."
+    }
+  ],
+  "glebiej": []
+}

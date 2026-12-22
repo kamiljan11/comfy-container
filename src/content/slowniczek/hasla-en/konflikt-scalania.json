@@ -1,0 +1,27 @@
+{
+  "slug": "konflikt-scalania",
+  "haslo": "merge conflict",
+  "inaczej": ["Git merge conflict"],
+  "krotko": "A situation where Git can't combine two changes by itself, because they touch the same part of a file.",
+  "dluzej": "When two people (or you and AI on two branches) change the same lines of a file, Git does not know which version to pick while merging. It stops and marks both variants in the file with the markers <<<<<<<, ======= and >>>>>>>. Someone must decide what stays: one version, the other or a combination of both. Only then can the result be saved. A conflict is not a failure, it is a request for a human decision.",
+  "poCo": "You don't panic when strange markers appear in a file, and you know you must decide which version to keep.",
+  "przyAi": "AI solves simple conflicts well, but it does not know your intentions. Say which change matters more, and after it resolves the conflict, check that both needed things were kept and that the program still works.",
+  "prompty": [
+    {
+      "slabo": "Fix the conflict.",
+      "lepiej": "When merging branches I got a conflict in the file pricing.html. One change corrects the prices of services, the other adds a new package, and both are needed. I am pasting the file with the conflict markers below. Combine both changes into one version and list what you chose at each conflict spot, so I can check it.",
+      "dlaczego": "You say that both changes are needed, so the AI combines them instead of picking one."
+    },
+    {
+      "slabo": "What do these markers in the file mean?",
+      "lepiej": "Lines with <<<<<<< HEAD and >>>>>>> appeared in my file. I am not a programmer. Explain in plain language what each part means, where they came from and how to remove them safely in an editor. At the end, tell me how to make sure the site still works.",
+      "dlaczego": "You describe your role and ask for a final check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Long-lived branches and automatically generated files, such as dependency lock files, often cause conflicts. Shorter branches and frequent merging of the main branch into yours keep the number down."
+    }
+  ]
+}

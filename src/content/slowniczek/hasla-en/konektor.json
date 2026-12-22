@@ -1,0 +1,21 @@
+{
+  "slug": "konektor",
+  "haslo": "connector",
+  "krotko": "A link that lets a chat look into another app, for example your email or calendar.",
+  "dluzej": "Normally a chat sees only what you write to it. A connector lets it, with your permission, read data from another service: email, a drive or a calendar. This way you ask about your own things without pasting them in by hand.",
+  "poCo": "Before connecting, you check exactly what the connector can access and whether it can only read or also change things. You can take access back in settings.",
+  "przyAi": "A connector gives a chat a view into email, a calendar or files. Check whether the access is read-only or also allows changes, because AI with write access may delete something or send something on your behalf.",
+  "prompty": [
+    {
+      "slabo": "What is in my calendar tomorrow?",
+      "lepiej": "I connected my calendar to the chat. Check what I have tomorrow and put the meetings in order by time in a short list. Mark where two meetings overlap. Then suggest when I could find an hour for shopping.",
+      "dlaczego": "You know the connector is on, so you ask for a concrete result from the calendar."
+    },
+    {
+      "slabo": "Go through my email.",
+      "lepiej": "I have the email connector on. Go through the emails from the last three days and list the ones I need to answer, with one sentence on what each is about. Don't send, delete or archive anything. I want to decide myself what to touch.",
+      "dlaczego": "You give read access and ban changes, so the AI does nothing beyond the request."
+    }
+  ],
+  "glebiej": []
+}

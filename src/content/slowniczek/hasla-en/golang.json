@@ -1,0 +1,22 @@
+{
+  "slug": "golang",
+  "haslo": "Go",
+  "inaczej": ["Golang"],
+  "krotko": "A programming language made at Google for server software: simple to write, fast, and it builds into a single ready-to-run file.",
+  "dluzej": "Go has few keywords, so code reads similarly across different authors. The compiler turns a program into a single standalone file that you can usually just copy to a server. Built-in goroutines, which are lightweight tasks, let you handle many requests at once, and channels are used to pass data between them. Docker and Kubernetes, among others, were written in Go. It is also called “Golang”, because “go” alone is hard to search for.",
+  "poCo": "When an architect proposes “a service in Go”, you know it means a fast server program that is easy to deploy, and you search for information under Golang.",
+  "przyAi": "AI writes short server services in Go well, and the result is one file to deploy. When you get such code from AI, ask how to build and run it, because nothing will happen without the compiler on your computer.",
+  "prompty": [
+    {
+      "slabo": "Write a server in Go.",
+      "lepiej": "I am a technical product owner and I want a small service that receives webhooks from a payment provider and saves them in a database. Write it in Go, with signature verification and handling of repeated messages. Describe the file structure, how to build a single executable file and how to run it on a server. The reason for choosing Go: the contractor has experience in it, and we want simple deployment.",
+      "dlaczego": "You give the reasons for the language choice and the security requirements, so the AI fits the design to real use."
+    },
+    {
+      "slabo": "Is Go good for our system?",
+      "lepiej": "We plan a service that has to handle thousands of simultaneous connections, and the team mostly knows Python. Compare Go and Python for such a service: performance, ease of maintenance, availability of developers, risks. Separate facts from judgments, and say how to check this with a small prototype before we decide.",
+      "dlaczego": "You ask for a test on a prototype, so the decision rests on measurement and not on opinion."
+    }
+  ],
+  "glebiej": []
+}

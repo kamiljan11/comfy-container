@@ -1,0 +1,27 @@
+{
+  "slug": "maly-model-jezykowy",
+  "haslo": "small language model",
+  "inaczej": ["SLM", "small model"],
+  "krotko": "A language model much smaller than the largest ones: it runs faster, costs less and sometimes fits on a phone.",
+  "dluzej": "A language model has an enormous number of numbers (parameters) set during training: from millions in the smallest to hundreds of billions in the largest. A small model has fewer, so it takes less memory and answers faster, at the cost of broad knowledge and weaker reasoning on complex problems. There is no sharp size boundary. It is often made through distillation, that is, training a small model on the answers of a large one. It handles narrow tasks well, such as sorting or short summaries. A version on a phone can work without sending text to the internet, if the app is built that way.",
+  "poCo": "You understand why menus have “mini” or “flash” versions and when a small model is enough.",
+  "przyAi": "For simple, repetitive tasks, choose a small model: it answers faster and costs less. Leave hard reasoning and long, complex documents to a larger one, and check the result on a few examples.",
+  "prompty": [
+    {
+      "slabo": "Is a small model enough?",
+      "lepiej": "I run a customer service team and I want to sort emails automatically into complaints, price questions and other. Explain whether a small language model is enough for this or whether a large one is needed. Suggest how I can test it in one day on 50 real emails and what share of correct results I would accept.",
+      "dlaczego": "You ask about a specific task and a test, so instead of an opinion you get a way to check."
+    },
+    {
+      "slabo": "What is a mini model?",
+      "lepiej": "In my chat's menu I see “mini” and “pro” versions. I'm a copywriter. Explain how these versions differ and which one fits tasks from my work: slogans, long articles, fixing typos. Answer with a table and note that version names mean different things at different companies.",
+      "dlaczego": "The warning about differing names protects you from assuming “mini” always means the same thing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A small model is sometimes the first, cheap stage of a system that passes harder requests on to a larger model."
+    }
+  ]
+}

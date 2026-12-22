@@ -1,0 +1,27 @@
+{
+  "slug": "panel-hostingowy",
+  "haslo": "hosting control panel",
+  "inaczej": ["cPanel", "DirectAdmin"],
+  "krotko": "A page where you log in at the company that hosts your website, to manage email, files and settings.",
+  "dluzej": "A company that rents you space for a website (hosting) usually also gives you a panel: a page with icons for the important tasks. cPanel and DirectAdmin are popular, and many companies have their own panels. In the panel you create an email inbox at your company's address, upload the site's files, make a backup copy just in case and look at the settings for the site's address. Access to the panel gives a lot of power over the site, so protect its password like the password to your bank.",
+  "poCo": "You know where to look when you need to create an email address, check the free space or give access to a contractor.",
+  "przyAi": "An AI chat does not see your panel and does not know what it looks like. Describe what it is called and what icons you see, and it will guide you step by step. Do not paste the panel's password into the chat.",
+  "prompty": [
+    {
+      "slabo": "How do I set up an email on my site?",
+      "lepiej": "I have a small company and a website rented from a hosting company, with cPanel access. I want to create the inbox office@mycompany.com. Guide me step by step: what icon to look for, what to type in which field and how to check afterward that the mail works. I'm not an IT person, so write each step separately.",
+      "dlaczego": "You give the panel, the goal and your level of knowledge, so the steps match what you see."
+    },
+    {
+      "slabo": "Give the programmer access to the hosting.",
+      "lepiej": "I'm hiring a freelancer to make fixes on my site and I need to give him access to the hosting panel. Write how to do it safely: whether to create a separate account for him instead of handing over my password, what to give access to and what to leave out, and how to take it back later. Add a short message that I can send him.",
+      "dlaczego": "You ask for a safe way and a ready message, so you can act right away."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A typical panel also has a file manager, databases, an HTTPS certificate and scheduled tasks (cron)."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "generowanie-wideo",
+  "haslo": "video generation",
+  "inaczej": ["AI video generation", "text-to-video", "AI video"],
+  "krotko": "AI makes a short video clip from a text description or from a photo.",
+  "dluzej": "You describe a scene, for example “a cat runs along a beach at sunset”, or upload a photo that should start moving. The AI returns a clip of a few seconds. Oddities happen: hands, lettering and movements can look unnatural. Tools differ in price, clip length and quality.",
+  "poCo": "You know how to describe a scene so that something useful comes out. You also know that such a video often has to be labeled as made by AI (platform rules, regulations) and checked for rights. Check the details with a lawyer.",
+  "przyAi": "A video is made from the description, so plan it well: scene, movement, mood. Also check the rules of the platform where you will publish it, because they often require a label saying it is AI.",
+  "prompty": [
+    {
+      "slabo": "Make a video about coffee.",
+      "lepiej": "I run a small cafe and I need a short clip for Instagram. Make a six-second shot from above of a cup of coffee on a wooden table: steam rises slowly, morning light from the left, the camera still. Vertical format, a calm mood, because I want to show the quiet before opening.",
+      "dlaczego": "You describe the shot, the light and the mood, so the video fits the goal."
+    },
+    {
+      "slabo": "Bring this photo to life.",
+      "lepiej": "I have a landscape photo from vacation that I want to show my family as a short video. Animate it: a gentle movement of clouds and grass, the camera stays in place, about five seconds. The movement should be soft so it looks natural and not like a special effect.",
+      "dlaczego": "You say what should move and how much, so the effect looks natural."
+    }
+  ],
+  "glebiej": []
+}

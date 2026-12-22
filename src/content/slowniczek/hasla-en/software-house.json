@@ -1,0 +1,27 @@
+{
+  "slug": "software-house",
+  "haslo": "software development company",
+  "inaczej": ["software house", "software development agency", "custom software company"],
+  "krotko": "A company that designs and writes software to order for other companies.",
+  "dluzej": "A software development company sells the work of a team: an analyst, programmers, a tester and a project lead. The client gets a program, and the company earns from the team's time or from a fixed price per project. This is a different model from a company that develops its own product, and from the IT department in your own firm. The team usually works on several projects for different clients at once.",
+  "poCo": "You know what to expect from a conversation with such a contractor: a quote, stages, billing and who is responsible for which part.",
+  "przyAi": "When you describe a job for a software company to AI, state the billing model and the scope. AI can also help prepare a brief and questions, and you can compare offers from several firms by the same criteria.",
+  "prompty": [
+    {
+      "slabo": "How do I choose a software company?",
+      "lepiej": "I want to commission an order management app for my trading company and I know nothing about IT. Prepare a list of questions for three software companies and a table to compare their offers: scope, price, billing method, team, time, support after launch. Use plain language and mark which answers should worry me.",
+      "dlaczego": "A table with identical criteria lets you compare offers without guessing."
+    },
+    {
+      "slabo": "Write a request for quote.",
+      "lepiej": "I own a company with 12 employees. I want to ask a software company for a quote on a simple app for reporting machine breakdowns. Write a one-page request for quote: the goal, who will use it, the key features, what I do not want in the first version, the deadline and questions about the billing method. Keep the tone businesslike, with no jargon.",
+      "dlaczego": "The goal, the users and the limits of scope make the offers comparable."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A software company can work in different models: a fixed price for the whole project, billing by the hour, or a dedicated team, meaning people assigned full time to your project. The contract decides who owns the code, who maintains the system after launch and what changing contractors looks like."
+    }
+  ]
+}

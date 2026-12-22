@@ -1,0 +1,31 @@
+{
+  "slug": "kontekst",
+  "haslo": "context",
+  "inaczej": ["context window"],
+  "krotko": "Everything the AI can see in one conversation.",
+  "dluzej": "Your messages, the AI's replies and the texts you pasted. This conversation memory has a length limit. In a long conversation, the oldest parts can be cut off or summarized, and the AI keeps less closely to what was said at the start. A new chat starts with an empty context.",
+  "poCo": "You know when to open a new chat and what to paste at the start so the AI doesn't lose the thread.",
+  "przyAi": "AI works with what it has in this conversation. Some tools have a separate memory, but don't count on it: at the start of a new chat, paste the background and documents you need.",
+  "prompty": [
+    {
+      "slabo": "Finish what we were talking about.",
+      "lepiej": "I am returning to work on an offer for a client, but this is a new conversation, so you have no history. Below are my notes from the previous one: the goal of the offer, the price, the deadline and the client's comments. Based on them, finish the offer in three paragraphs, in a polite, factual tone. If anything is missing, ask before you start.",
+      "dlaczego": "You paste the context that is needed, so the AI doesn't guess what you agreed."
+    },
+    {
+      "slabo": "The answers are getting strange.",
+      "lepiej": "I have been talking with the chat for two hours about a wedding plan and it has started mixing up dates and names. Explain why this happens in a long conversation. Write a summary of the key decisions in five points, which I will paste into a new conversation to start with a clean slate.",
+      "dlaczego": "You ask for a summary for a new conversation, so you get order back."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "What to give AI when building: project files, an instructions file, a new chat for each new task."
+    },
+    {
+      "poziom": 3,
+      "tekst": "The context window, compaction and helper agents with a clean context."
+    }
+  ]
+}

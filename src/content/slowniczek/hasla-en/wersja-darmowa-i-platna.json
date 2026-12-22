@@ -1,0 +1,21 @@
+{
+  "slug": "wersja-darmowa-i-platna",
+  "haslo": "free and paid version",
+  "krotko": "A free chat has lower limits, while a paid one gives more messages, extras and sometimes a stronger model.",
+  "dluzej": "In the free version you can usually ask fewer questions per day, and sometimes you get a smaller model and fewer features. In the paid version the limits are higher and extras are added. The exact differences change, so check the provider's website.",
+  "poCo": "You know that “the chat locked up” is often a plan limit and not a failure, and you can judge whether the paid version is worth it for you.",
+  "przyAi": "On free plans the chat hits its limit sooner, while paid ones give more messages or a stronger model. Before you decide the AI cannot handle something, check which plan and model you are using.",
+  "prompty": [
+    {
+      "slabo": "Why is the chat not answering?",
+      "lepiej": "The chat stopped answering me and shows a message about a limit. I use the free version. Explain in plain language what that means, what I can do now, and what the paid version would give me. Answer in four short bullet points.",
+      "dlaczego": "You give the version and the symptom, so you get the right explanation."
+    },
+    {
+      "slabo": "Is it worth paying?",
+      "lepiej": "I use the free chat once a week for emails and shopping lists, and lately I hit the limit more often. Help me decide whether the paid version is worth it. Ask me three questions about how I use it, then write the pros and cons for me, in a table.",
+      "dlaczego": "You ask for questions about your own use, so the decision fits you."
+    }
+  ],
+  "glebiej": []
+}

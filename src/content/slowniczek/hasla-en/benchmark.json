@@ -1,0 +1,26 @@
+{
+  "slug": "benchmark",
+  "haslo": "benchmark",
+  "krotko": "A set of tasks with ready answers that is used to compare AI models.",
+  "dluzej": "Each model solves the same tasks and gets a score, usually as a percentage. The score tells you only as much as the set does: whether the tasks match your work and whether the model saw them while learning. If the questions leaked into the training data, the score is inflated. That is why a leaderboard does not replace a trial on your own examples.",
+  "poCo": "When someone praises a new model with a test score, you know what to ask about, and you know the best test is your own tasks.",
+  "przyAi": "Test scores are a starting point for choosing a model, but the tasks in them are not your tasks. Take a few of your own typical requests and compare the answers of two models side by side.",
+  "prompty": [
+    {
+      "slabo": "Which model is the best?",
+      "lepiej": "I run a small agency and I am choosing a model for writing sales proposals in Polish. Rankings do not convince me. Suggest how to run my own test in an hour on five of my real tasks: which ones to pick, how to score them on a scale of 1 to 5 and how to compare the results of two models without being swayed by advertising.",
+      "dlaczego": "You explain why a ranking is not enough, so you get a simple test of your own instead of another ranking."
+    },
+    {
+      "slabo": "What does a benchmark score mean?",
+      "lepiej": "A provider writes that its model scored 90 percent on a well-known test. Explain to me what that usually means, and give four questions I should ask before accepting it as proof of quality, for example whether the tasks are similar to my work. Write for someone outside IT.",
+      "dlaczego": "You ask for checking questions, so you learn to read numbers and not just accept them."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Known problems are test saturation, contamination of the training data and training to the test. That is why people build their own evaluations on examples from their specific use."
+    }
+  ]
+}

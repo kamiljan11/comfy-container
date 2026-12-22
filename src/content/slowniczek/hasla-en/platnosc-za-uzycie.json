@@ -1,0 +1,27 @@
+{
+  "slug": "platnosc-za-uzycie",
+  "haslo": "usage-based API billing (pay as you go)",
+  "inaczej": ["pay as you go", "usage-based billing", "API credits", "cost per token"],
+  "krotko": "You pay for what you actually used, not a fixed monthly fee.",
+  "dluzej": "When you reach an AI model through an API, you usually pay for the number of tokens processed, which are pieces of text. The price list gives a price per million tokens, often one for the text sent to the model and another for the answer. You pay either up front (credits) or afterward. Such a bill is usually separate from a chat subscription.",
+  "poCo": "You know why a program powered by AI can cost more when it has more users, and how to set a spending limit in advance.",
+  "przyAi": "Before you connect AI to your tool, estimate the cost: how many requests a day, how long the texts are. Set a spending limit in the dashboard and ask the AI for a simple calculator, so the bill does not surprise you.",
+  "prompty": [
+    {
+      "slabo": "How much will it cost?",
+      "lepiej": "I'm planning a chatbot on my bookstore's website. I expect 200 conversations a day, each of about 10 messages. Help me build a spreadsheet to estimate the monthly cost under token billing: what data I enter, what formulas to use and where I will find the current price list. I want the result in three scenarios: low, medium and high traffic.",
+      "dlaczego": "You ask for a spreadsheet with scenarios, so you get a range, not one number."
+    },
+    {
+      "slabo": "How do I set a limit?",
+      "lepiej": "I have an account in an AI model vendor's dashboard and I connected it to my tool. I'm afraid a bug in the program will use up all the credits. Explain what cost safeguards such dashboards usually offer and what to check in mine: a monthly limit, email alerts, separate keys for testing and production.",
+      "dlaczego": "You describe a worry, so you get a list of safeguards to check in the dashboard."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Costs go down with shorter inputs, caching of repeated parts of the request and choosing a smaller model for simpler tasks. The rules depend on the vendor."
+    }
+  ]
+}

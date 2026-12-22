@@ -1,0 +1,27 @@
+{
+  "slug": "role-i-uprawnienia",
+  "haslo": "user roles and permissions (RBAC)",
+  "inaczej": ["RBAC", "role-based access control", "permissions"],
+  "krotko": "Dividing users into roles, each with set limits on what it may see and change.",
+  "dluzej": "Instead of setting rights for each person separately, you create roles, for example “customer,” “employee,” “administrator,” and assign permissions to them. A new person gets a role and the system immediately knows what they may do. This model is called RBAC (role-based access control). It does not replace checking whether a person has access to a specific entry in the database, for example someone else's order.",
+  "poCo": "When you order an app, you can describe who should see what, and you know it is worth writing down before the build.",
+  "przyAi": "When you ask AI for a panel or an app with login, describe the roles and their permissions in a table. Without that AI guesses, and a wrong split gives ordinary users access to administrator screens.",
+  "prompty": [
+    {
+      "slabo": "Add an admin panel.",
+      "lepiej": "I'm building an app for managing appointments at a clinic. I have three roles: a patient sees only their own appointments, a receptionist sees and changes all appointments but does not see the doctor's notes, a doctor sees the notes of their own patients. Design the roles and permissions in a table, then point out where in the app they must be checked. Ask me if anything is missing.",
+      "dlaczego": "You give the roles and the limits, so AI does not have to guess who sees what."
+    },
+    {
+      "slabo": "Who can edit this?",
+      "lepiej": "I'm preparing a brief for a software company for an order system. Write me a list of user roles that typically occur in such a system, with one sentence on what each can do. I want to correct it and attach it to the brief, so the contractor does not guess.",
+      "dlaczego": "You get a draft to correct, which becomes a concrete attachment to the brief."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In larger systems, roles are combined with attribute-based access control (ABAC) and with tenant isolation; checking roles on the server side is mandatory."
+    }
+  ]
+}

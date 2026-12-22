@@ -1,0 +1,27 @@
+{
+  "slug": "repozytorium",
+  "haslo": "repository",
+  "inaczej": ["repo", "code repository"],
+  "krotko": "A project folder with the full history of changes, where code is kept.",
+  "dluzej": "A repository, or repo for short, is a place for a program's files along with a record of who changed what and when. You can go back to the version from a week ago or check where a bug came from. It most often lives on GitHub or GitLab.",
+  "poCo": "You know what to ask the contractor for at the end: access to the repo, because that is where your code and its history are.",
+  "przyAi": "An AI agent works on files from the repository and saves changes in it with a history. With that history you can look at what it changed and undo it, so do not let AI edit code without a repository.",
+  "prompty": [
+    {
+      "slabo": "Save my project.",
+      "lepiej": "I'm building a website for my company with AI, and I want to keep its change history and be able to undo mistakes. Explain in plain language how to create a repository on GitHub and save the first version. Assume I don't know the commands. Give me the steps, seven at most.",
+      "dlaczego": "You give your level and the goal, so you get steps for a beginner."
+    },
+    {
+      "slabo": "Where is our code?",
+      "lepiej": "I'm ordering an app from a software company and I want access to the code. Write a request that the repository be created under my company's account, not theirs, with my access as the owner. Justify it in one sentence. Politely, four sentences at most.",
+      "dlaczego": "Adding the reason and the owner keeps the code yours."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Repo layout: one for everything or separate ones for frontend and backend, who can write and which branches are protected."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "copywriting",
+  "haslo": "copywriting",
+  "inaczej": ["writing ad copy"],
+  "krotko": "Writing text meant to sell, persuade or prompt action, such as ad copy and product descriptions.",
+  "dluzej": "A copywriter writes text with a specific purpose, from an ad slogan to a whole sales page: so that someone clicks, signs up or buys. Good copy starts from what the reader wants, speaks about benefits to them, uses their words and ends with a clear call to action. It differs from informational text in that it has a goal and a measure, such as how many people clicked.",
+  "poCo": "You know what to ask a writer or an AI for, and you can judge a text by whether it does what it was written to do.",
+  "przyAi": "AI writes smoothly but generically. For the text to sound like your company, give it the customer, their words, the price and your real advantages, and rework the finished draft yourself.",
+  "prompty": [
+    {
+      "slabo": "Write a sales text.",
+      "lepiej": "I sell handmade soy candles in a small online shop. My customers are mostly women aged 30 to 45 who buy gifts. Write a product description for the candle “Forest After Rain” in 80 to 100 words: what you smell when it burns, what it is made of, how many hours it burns (I'll fill that in) and why it makes a good gift. Warm tone, no exaggeration.",
+      "dlaczego": "You give the customer, the product and the length, so the text has an audience and a goal."
+    },
+    {
+      "slabo": "Improve this text.",
+      "lepiej": "Below is text from my dance school's website. Read it as an adult who has never danced and fears being the worst in the group. Point to three places where the text puts people off or is vague, and rewrite them so they reassure and invite people to a trial class. Leave what is good.",
+      "dlaczego": "You give the AI the role of the reader and ask for specific places, so the fixes have a purpose."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Familiar structures such as AIDA (attention, interest, desire, action) or PAS (problem, agitate, solution) are helper frameworks, not rules."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Headline versions are compared with an A/B test on real traffic. An opinion about the text settles nothing by itself."
+    }
+  ]
+}

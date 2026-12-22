@@ -1,0 +1,31 @@
+{
+  "slug": "stan-magazynowy",
+  "haslo": "inventory",
+  "inaczej": ["stock level", "stock on hand"],
+  "krotko": "Information on how many units of a product you have on the shelf right now.",
+  "dluzej": "In an online shop, the stock level decides whether a customer can buy a product and whether it shows as “available.” The number goes down after a purchase and up after a delivery or a return. Trouble starts when a product is sold in several places at once (shop, wholesaler, online marketplace) and the numbers are not synced in real time: you can sell something that is gone. That is why a shop is often connected to warehouse software that is the single source of truth about the number of units.",
+  "poCo": "You understand why you sometimes sell something you do not have, and what to ask for when you connect a shop to a warehouse.",
+  "przyAi": "AI will write software connecting a shop to a warehouse, but you must describe to it the behavior when an item runs out and when two buyers order at the same time. Give it the rules: what to show the customer and when to subtract a unit.",
+  "prompty": [
+    {
+      "slabo": "Connect the warehouse to the shop.",
+      "lepiej": "I have a natural cosmetics shop, and I keep stock in a spreadsheet that I update by hand once a day. Sometimes I sell a product that is already gone. Suggest a simple way to update stock after every order without buying an expensive system: describe the steps and the risks, and at the end say when this approach will stop being enough.",
+      "dlaczego": "You describe how you work now and the cost limit, so the advice is proportionate."
+    },
+    {
+      "slabo": "What if the item runs out?",
+      "lepiej": "Describe the rules I should set for inventory in a bicycle shop: what the customer sees when one unit is left, what happens when two people buy it at the same moment and after how long a cart loses its reservation. For each situation give two options with pros and cons so I can choose sensibly.",
+      "dlaczego": "You ask for options with pros and cons, so you are the one who decides."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Reserving units during payment and changing the stock in one database transaction prevents selling the same unit twice."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Stock levels across systems (shop, ERP, marketplace) are kept in sync with events or periodic reconciliation, because no connection guarantees agreement every second."
+    }
+  ]
+}

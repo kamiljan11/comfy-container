@@ -1,0 +1,22 @@
+{
+  "slug": "stawka-godzinowa",
+  "haslo": "hourly rate",
+  "inaczej": ["rate per hour", "billing rate"],
+  "krotko": "The price for one hour of one person's work, usually different for each role on a team.",
+  "dluzej": "When billing by time worked (time and materials), the cost is the number of hours worked times the rate. Rates differ by role and experience: programmer, tester, analyst, project manager. A fixed-price quote can also be built from hours and rates, but the contractor takes the risk of going over. The rate alone does not tell you what a project costs, because a cheaper rate with more hours can end up costing more. Check whether the rate excludes VAT and what it includes, for example meetings.",
+  "poCo": "You compare offers by total cost and number of hours, not only by the price per hour.",
+  "przyAi": "AI can speed up a team's work, but it is up to the contractor whether that turns into fewer hours in the quote. Ask directly how the AI tools they use affect the number of hours.",
+  "prompty": [
+    {
+      "slabo": "Which offer is cheaper?",
+      "lepiej": "I have two offers for an app. The first: 180 PLN per hour and 300 hours. The second: 220 PLN per hour and 220 hours. Work out the total cost of both before VAT and list what I cannot know from the numbers alone: what the hours include, whether the prices exclude VAT, who bears the risk if there are more hours. Give me questions for the contractors.",
+      "dlaczego": "You give numbers and ask for the unknowns, so you do not judge by the rate alone."
+    },
+    {
+      "slabo": "Why different rates?",
+      "lepiej": "In the offer I see different rates for a programmer, a tester and a project manager. I run a small company and I am ordering this for the first time. Explain in plain language where the differences come from, how many people in each role are usually needed in a small project and what to ask so I do not pay for work I do not need.",
+      "dlaczego": "You describe your situation, so the explanation fits a small project."
+    }
+  ],
+  "glebiej": []
+}

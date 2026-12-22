@@ -1,0 +1,31 @@
+{
+  "slug": "cold-e-mail",
+  "haslo": "cold email",
+  "inaczej": ["cold emailing", "cold mailing"],
+  "krotko": "A first message to someone who does not know you yet and did not ask to be contacted.",
+  "dluzej": "You write to someone you have not talked to, for example the owner of a company you want to pitch a partnership to. What decides success is whether the email looks like a message from a person and talks about the recipient. Similar messages sent in bulk easily land in spam. In Poland, sending commercial information by email usually requires the recipient's prior consent, companies included, and personal data rules apply on top of that. Before sending, check what the law allows in the recipient's country.",
+  "poCo": "You know why such an email often goes unanswered, and where the line between an offer and spam lies.",
+  "przyAi": "AI will write hundreds of variants in a minute, which tempts you to send in bulk. Instead, ask it for one email about a specific person, built on your facts, and check the consent rules, because you are responsible for sending.",
+  "prompty": [
+    {
+      "slabo": "Write an email to a company with an offer.",
+      "lepiej": "I run a one-person business that takes product photos for small shops. I want to write a first email to the owner of a ceramics shop whose photos on her site are dark (I'll add the link). Write a short email of up to 90 words: one sentence on what I like about her shop, one on a specific idea for her photos, and one question that is easy to answer yes or no. Write naturally, as to an acquaintance in the same field.",
+      "dlaczego": "You describe the recipient and give a structure, so the email is personal and easy to answer."
+    },
+    {
+      "slabo": "Check if I can send it.",
+      "lepiej": "I want to send a first email with an offer to owners of small companies in Poland whose addresses I found on their websites. Explain in plain language what rules apply to such messages (consent, the duty to inform, the option to opt out) and which points I must verify with a lawyer. Mark which information is general and which depends on the type of recipient.",
+      "dlaczego": "You ask to separate general rules from what needs a lawyer, so you don't take advice as binding."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Delivery depends on a correct domain setup (SPF, DKIM, DMARC) and on gradually increasing the number of emails sent."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Sending is often run from a separate domain, so that reputation problems do not hit the company's main email."
+    }
+  ]
+}

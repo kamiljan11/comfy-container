@@ -1,0 +1,26 @@
+{
+  "slug": "wordpress",
+  "haslo": "WordPress",
+  "krotko": "The most popular program for building websites, where you edit content in a dashboard without writing code.",
+  "dluzej": "WordPress is an open-source content management system (CMS). The look of a site depends on the theme, a ready-made template, and extra features such as a shop or forms are added with plugins, which are small add-ons. You type content into the dashboard, and the program builds the site from it. It runs on hosting, so someone has to update it: an outdated WordPress, theme or plugin is a common way for attackers to break in.",
+  "poCo": "You know what is meant when you hear “let's do it on WordPress”, and that a site needs regular updates, not just a one-time build.",
+  "przyAi": "AI explains WordPress settings well and writes short pieces of code, but it cannot see your site. Give it the version, the theme and the plugins, and make a backup before changing a live site.",
+  "prompty": [
+    {
+      "slabo": "Make me a site on WordPress.",
+      "lepiej": "I run a physiotherapy practice and I need a simple site with a description of services, a price list and a contact form. I'm not a programmer and I will change the texts myself. Write a plan: what I need (hosting, domain, theme, plugins), what I will do myself, and what is better to outsource. At the end, say what has to be done after launch to keep the site secure.",
+      "dlaczego": "You say who you are and what you will do yourself, so the plan fits what you can do."
+    },
+    {
+      "slabo": "My site broke after an update.",
+      "lepiej": "I have a company website on WordPress. After a plugin update I get a white screen. I'm a beginner. List possible causes from most to least likely, and for each give a safe step to check it. Start with making a backup, because I don't want to lose anything.",
+      "dlaczego": "You give the symptom and ask for a safe order, so you do not make things worse."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "WordPress keeps content and settings in a database (usually MySQL or MariaDB), and the theme and plugin files on the server. A backup should cover both."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "aplikacja-natywna",
+  "haslo": "native app",
+  "krotko": "An app written for one specific phone system and installed from the store.",
+  "dluzej": "A native app runs smoothly and has access to all phone features, like the camera or notifications. In return, a separate version is built for iPhone and for Android. The alternatives are a website that behaves like an app (a PWA) or one app for both systems.",
+  "poCo": "You choose between an expensive but fully capable native app and a cheaper mobile website, depending on what you really need.",
+  "przyAi": "AI can quickly generate an app prototype, but app stores have their own rules, and some phone features need a native version. Ask whether a mobile website is enough before you order an app.",
+  "prompty": [
+    {
+      "slabo": "I want a phone app.",
+      "lepiej": "I have a small gym and I am ordering an app for customers from a software company: class bookings, notifications before a workout and a QR code scan at the entrance. Compare a native app with a PWA on these three features, cost and delivery time. I want a decision, so give a recommendation in three sentences and the comparison in a table.",
+      "dlaczego": "You list the features and criteria, so the comparison is about your case."
+    },
+    {
+      "slabo": "Make it for iPhone and Android.",
+      "lepiej": "I am ordering an app for the customers of a small shop and I am not technical. Explain in plain language how one app for both systems differs from two separate native apps. I want to know how this will affect the cost of updates in the coming years, and which questions to ask the contractor. Answer in five points.",
+      "dlaczego": "It is clear who you are and why you ask, so the AI picks the level of language."
+    }
+  ],
+  "glebiej": []
+}

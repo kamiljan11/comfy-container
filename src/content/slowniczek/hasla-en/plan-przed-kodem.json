@@ -1,0 +1,26 @@
+{
+  "slug": "plan-przed-kodem",
+  "haslo": "plan before code",
+  "krotko": "First the AI shows a plan, you approve it, and only then is the code written.",
+  "dluzej": "Instead of writing right away, the AI lays out what it will build, in what order and what could go wrong. You correct the plan, and that is cheaper than correcting finished code. For anything bigger than a small fix, it is a good habit.",
+  "poCo": "You catch a misunderstanding in a minute, not after an hour of the AI working in the wrong direction.",
+  "przyAi": "Before the AI starts writing code, ask for a plan and add what it must not touch. Correcting a plan takes a minute, while correcting an hour of generated code in the wrong direction costs far more.",
+  "prompty": [
+    {
+      "slabo": "Build me a shop.",
+      "lepiej": "I'm building a small jewelry shop with AI and I do not want to get too many changes at once. Before you write any code, show a plan: a list of features, the order of work and the places where you might make a mistake. Wait for my approval. Keep the plan to at most twelve points, in plain language.",
+      "dlaczego": "You ask for a plan and an approval, so you stop the code before it goes the wrong way."
+    },
+    {
+      "slabo": "Change how the site looks.",
+      "lepiej": "I have a company website and I want to use AI to change the layout of the home page to a more readable one. First list which files you intend to change and what exactly in them, and after my approval make the changes. It matters to me that the contact form stays untouched.",
+      "dlaczego": "You ask for a list of files before the change, so you control the scope."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The plan is divided into steps that can be undone separately, and before an irreversible step there is an approval gate."
+    }
+  ]
+}

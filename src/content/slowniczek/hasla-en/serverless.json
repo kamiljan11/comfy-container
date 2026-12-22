@@ -1,0 +1,22 @@
+{
+  "slug": "serverless",
+  "haslo": "serverless function",
+  "inaczej": ["serverless", "lambda"],
+  "krotko": "A small piece of code that runs on demand, without you managing your own server.",
+  "dluzej": "Servers still exist, but the provider looks after them. You upload a function that fires when someone needs it, for example after a form is sent, and you pay for actual use. Downsides: a slower first start and dependence on the provider.",
+  "poCo": "You know that “no server” is not magic: with low traffic it can be cheaper, but it has limits and can tie you to one provider.",
+  "przyAi": "AI often suggests this way of running small functions, because it is simple to start with. With AI services, check the time limits, because long model calls may not fit, and ask about the cost at higher traffic.",
+  "prompty": [
+    {
+      "slabo": "Should I take serverless?",
+      "lepiej": "I lead a team that has a simple service sending confirmations, used a few hundred times a day, with spikes during promotions. Judge whether a serverless function or a regular server pays off. Compare cost, first start time and maintenance in a table, and end with a two-sentence recommendation.",
+      "dlaczego": "You give the usage pattern, so the comparison is about your case."
+    },
+    {
+      "slabo": "My serverless function is slow.",
+      "lepiej": "Our serverless function takes a few seconds to answer after a long break, and then it is fast. Explain that this is a cold start, and suggest three ways to shorten the time. For each one give the cost, because our budget is limited.",
+      "dlaczego": "You ask for the cost of each solution, so you choose within your budget."
+    }
+  ],
+  "glebiej": []
+}

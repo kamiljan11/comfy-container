@@ -1,0 +1,26 @@
+{
+  "slug": "tier-ryzyka",
+  "haslo": "risk tier",
+  "krotko": "The level of risk of a change, which decides how thoroughly it has to be checked.",
+  "dluzej": "Not every change is equally dangerous. Changing a button color is a low tier, while a change to login, payments or the database is a high one. The higher the tier, the more checking: review, tests, a plan for rolling back. Tiers are set in advance according to a simple table.",
+  "poCo": "This way small things move fast, and risky changes get the attention they need.",
+  "przyAi": "When AI writes code, not every change needs the same attention. Set tiers: a text fix goes through quickly, while changes to payments or permissions get a thorough review by a person.",
+  "prompty": [
+    {
+      "slabo": "How thoroughly should I check this?",
+      "lepiej": "I am a team lead and we have a change in the payment module. Assess the risk tier of this change: point out what raises it, for example customer data and money, and what scope of checking follows. I paste the diff below. Give the result as a tier with a reason in three points.",
+      "dlaczego": "You ask for the reason for the tier, so the scope of checking is thought through."
+    },
+    {
+      "slabo": "Set risk rules for the team.",
+      "lepiej": "I want to introduce three risk tiers for code changes in my team. Propose a definition of each, examples of changes and the required steps: tests, review, the lead's approval. I want small fixes not to wait as long as changes to payments. Give the result in a table.",
+      "dlaczego": "You tie the steps to the risk level, so small things do not block the work."
+    },
+    {
+      "slabo": "Is this a low-risk change?",
+      "lepiej": "A programmer changed the text of a message and, while at it, fixed the email address validation. Assess whether this is still a low tier. Point out whether the validation part needs different handling, and propose splitting it into two changes if needed. Answer in four sentences.",
+      "dlaczego": "You ask about mixed risks in one change, so you learn to separate them."
+    }
+  ],
+  "glebiej": []
+}

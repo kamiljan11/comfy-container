@@ -1,0 +1,31 @@
+{
+  "slug": "tabela-w-bazie",
+  "haslo": "table, row and column",
+  "inaczej": ["table", "row", "column", "record"],
+  "krotko": "A way of laying out data in a grid: a column is a kind of information and a row is one item, as in a spreadsheet.",
+  "dluzej": "A table is a grid like in Excel. A column is one kind of information, for example “first name,” “email” or “amount.” A row is one item: one customer, one order. In programs that store data (databases), the data is spread across several tables and linked together. An order contains a customer number that points to that customer's row in the customers table, so you do not have to retype their details.",
+  "poCo": "You can describe your data so that AI designs a sound structure, and you understand the schemas a contractor gives you.",
+  "przyAi": "When AI proposes tables, ask for a few sample rows and check with them whether you can read from the data what you need, for example who has not paid this month.",
+  "prompty": [
+    {
+      "slabo": "Make a database for my business.",
+      "lepiej": "I run a small dance school: participants sign up for classes, and I want to know who has paid for the month. Propose which tables and columns are needed for sign-ups and payments, and explain in plain language how the tables link together. Show it as three short tables with sample rows so I can see how it looks.",
+      "dlaczego": "You describe what you want to know from the data, so the AI picks columns for that purpose."
+    },
+    {
+      "slabo": "What is in this database?",
+      "lepiej": "I received the database schema for my store from a contractor: a list of tables with columns, which I paste below. Explain what each table stores and how they are connected. Point out anything you think is missing, for example order dates or payment status. Use plain language and examples.",
+      "dlaczego": "You ask for gaps in the schema, so you also check the contractor's work."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Each row usually has a unique identifier (a primary key), and the link between tables is a foreign key. Tables and columns are created with SQL commands or in the database panel."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Designing a schema includes normalization (avoiding repetition) and indexes that speed up searching. Changes to the schema of a live database are made with migrations."
+    }
+  ]
+}

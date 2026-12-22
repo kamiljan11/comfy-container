@@ -1,20 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import slwCss from "../slowniczek.css?url";
-import { ENTRIES } from "../content/slowniczek";
-import {
-  form,
-  hero,
-  LEVEL_NAMES,
-  LEVELS,
-  mapa,
-  meta,
-  SITE_URL,
-  TITLE,
-  ui,
-} from "../content/slowniczek/pl";
+import { meta, SITE_URL, TITLE } from "../content/slowniczek/pl";
 import { SOCIAL } from "../lib/social";
-import { CATEGORIES, CATEGORY_IDS, type CategoryId, type Level } from "../lib/slowniczek/entry";
+import { CATEGORY_IDS, type CategoryId, type Level } from "../lib/slowniczek/entry";
 import {
   countByCategory,
   dayKey,
@@ -28,7 +17,9 @@ import {
 import { pageMeta } from "../lib/seo";
 import { EntryMeta } from "../components/slowniczek/EntryView";
 import { SuggestForm } from "../components/slowniczek/SuggestForm";
-import { InstallButton, NoEnglishYet, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { EnglishNote } from "../components/slowniczek/EnglishNote";
+import { useDict } from "../components/slowniczek/useDict";
 import { pwaHead } from "../lib/slowniczek/pwa";
 import type { SuggestKind } from "../server/slowniczekSuggest.server";
 
@@ -76,7 +67,21 @@ function SlowniczekPage() {
   const { day } = Route.useLoaderData();
   const { zglos, haslo, dzial } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [current, setCurrent] = useState(() => wordOfDay(ENTRIES, day));
+  const d = useDict();
+  const ENTRIES = d.entries;
+  const {
+    ui,
+    hero,
+    form,
+    mapa,
+    levels: LEVELS,
+    levelNames: LEVEL_NAMES,
+    categories: CATEGORIES,
+    title: TITLE_SHOWN,
+  } = d.t;
+  // the shown word is kept as a slug, so a language switch shows the same word in the other language
+  const [currentSlug, setCurrentSlug] = useState(() => wordOfDay(ENTRIES, day)?.slug);
+  const current = currentSlug ? d.get(currentSlug) : undefined;
   const [isToday, setIsToday] = useState(true);
   const [n, setN] = useState<Narrow>(NONE);
   const f: Filter = { ...n, category: dzial ?? "all" };
@@ -85,16 +90,16 @@ function SlowniczekPage() {
   // a page kept open past midnight, or opened offline from an old copy, moves to today's word
   useEffect(() => {
     const today = dayKey(new Date());
-    if (today !== day) setCurrent(wordOfDay(ENTRIES, today));
-  }, [day]);
+    if (today !== day) setCurrentSlug(wordOfDay(ENTRIES, today)?.slug);
+  }, [day, ENTRIES]);
 
   // tiles first, a list only for a typed query or an open category (listFilter)
   const shown = listFilter(f);
   const results = useMemo(() => {
     const s = listFilter({ q: n.q, level: n.level, category: dzial ?? "all" });
     return s ? searchEntries(ENTRIES, s) : [];
-  }, [n.q, n.level, dzial]);
-  const counts = useMemo(() => countByCategory(ENTRIES, n.level), [n.level]);
+  }, [n.q, n.level, dzial, ENTRIES]);
+  const counts = useMemo(() => countByCategory(ENTRIES, n.level), [n.level, ENTRIES]);
   // with a typed query the list is one block in order of relevance (best match first); otherwise A-Z
   const searching = n.q.trim() !== "";
   const groups = useMemo(
@@ -129,20 +134,20 @@ function SlowniczekPage() {
     const pool = ENTRIES.filter((e) => drawFrom.has(e.kategoria));
     const next = pickRandom(pool, current?.slug, Math.random());
     if (!next) return;
-    setCurrent(next);
+    setCurrentSlug(next.slug);
     setIsToday(false);
   }
 
   return (
-    <main className="slw-page" lang="pl">
-      <NoEnglishYet />
+    <main className="slw-page" lang={d.t.lang}>
+      <EnglishNote />
       <SlowniczekPwa />
       <header className="slw-mast">
         <div className="slw-wrap">
           <p className="slw-vol">
             {ui.volume} · {ui.count(ENTRIES.length)}
           </p>
-          <h1 className="slw-title">{TITLE}</h1>
+          <h1 className="slw-title">{TITLE_SHOWN}</h1>
           <p className="slw-sub">{hero.sub}</p>
           <p className="slw-plain">{hero.plain}</p>
         </div>
@@ -258,7 +263,9 @@ function SlowniczekPage() {
           <p>{LEVELS.order}</p>
         </details>
         <p className="slw-map-link">
-          <Link to="/slowniczek/mapa">{mapa.linkFromIndex} →</Link>
+          <Link className="slw-btn slw-btn-2" to="/slowniczek/mapa">
+            {mapa.linkFromIndex} →
+          </Link>
         </p>
         {!shown ? (
           <ul className="slw-tiles" aria-label={ui.categoriesNav}>
@@ -319,7 +326,7 @@ function SlowniczekPage() {
                           >
                             <span className="slw-item-head">{e.haslo}</span>
                             <span className="slw-item-meta">
-                              {e.czescMowy} · {CATEGORIES[e.kategoria].label} ·{" "}
+                              {d.t.partOfSpeech[e.czescMowy]} · {CATEGORIES[e.kategoria].label} ·{" "}
                               <abbr title={LEVELS[e.poziom]}>{ui.levelShort(e.poziom)}</abbr>
                             </span>
                             <span className="slw-item-short">{e.krotko}</span>

@@ -1,0 +1,26 @@
+{
+  "slug": "inpainting",
+  "haslo": "inpainting",
+  "krotko": "You select part of an image and AI generates it anew, leaving the rest alone.",
+  "dluzej": "A mask, which is a selected area, is added to the image. The model creates new content only there, following a description, and matches it to the surroundings: light, colors, perspective. The rest of the image stays the same or changes only slightly, depending on the tool. This is how you remove an unwanted object, change clothing or fix a hand. The edge of the fix is sometimes visible, so you may need to select a slightly larger area. Extending an image beyond its borders is outpainting.",
+  "poCo": "You fix one element instead of generating the whole image again and losing what worked.",
+  "przyAi": "When you like everything in an AI image except one element, select it and have only that spot regenerated. The rest stays, and you do not start from zero.",
+  "prompty": [
+    {
+      "slabo": "Change the shirt.",
+      "lepiej": "I have a product photo in which the fashion model wears a blue shirt, and the client wants a green one. I selected only the shirt with a mask. Write an inpainting prompt: a green linen shirt with the same collar, with the light the same as in the rest of the photo. Add how to set the strength of the change (denoising strength) so the folds of the fabric stay similar.",
+      "dlaczego": "You describe only the selected part and the light, so the new element fits the rest."
+    },
+    {
+      "slabo": "Remove that from the background.",
+      "lepiej": "I have a family vacation photo with a stranger with a red backpack standing in the background. Explain step by step how to remove them with inpainting in a typical AI photo editor: how to select the mask, what to write in the background description (an empty stone wall) and what to do if the edge of the fix is visible. I am writing as an ordinary user with no knowledge of graphics.",
+      "dlaczego": "You give your level of knowledge and the situation, so the instructions are simple and suited to you."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Some tools use a model fine-tuned for inpainting, which receives the image, the mask and a description. Others take an ordinary model and blend its result with the original in the masked area."
+    }
+  ]
+}

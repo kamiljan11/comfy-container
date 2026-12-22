@@ -1,0 +1,27 @@
+{
+  "slug": "obsluga-komputera-przez-ai",
+  "haslo": "computer use",
+  "inaczej": ["computer-use agent", "AI controlling a computer"],
+  "krotko": "AI looks at screenshots and clicks, types and scrolls by itself, like a person at a computer.",
+  "dluzej": "A program takes a screenshot and sends it to the model. The model answers what to do: click in a given place, type text, press a key. The same program carries out the move, takes a new screenshot, and the loop repeats until the task is done. The model does not look inside the application, it sees as much as you do on the screen. That is why it works on programs that have no connection built for AI at all, but it is slower than direct connections and can make mistakes in clicking.",
+  "poCo": "You know that such AI works on the screen like an employee, so you give it only what it can see and change, and you keep a close eye on it.",
+  "przyAi": "Such an assistant clicks and types on the screen like an employee, so it can also delete or send something. Give it access only to what is needed, and watch it at important steps.",
+  "prompty": [
+    {
+      "slabo": "Fill in this form.",
+      "lepiej": "I work at an accounting firm and every week I copy data from PDF invoices into a form in a browser. Open two sample invoices from the Test folder and fill in the form, but do not submit it. Stop before the Approve button and show me what you typed. I want to check that you are doing it correctly before I hand over the rest.",
+      "dlaczego": "Stopping before submitting means a clicking mistake costs nothing."
+    },
+    {
+      "slabo": "Do the shopping.",
+      "lepiej": "I need to compare the prices of three coffee machine models in three online stores. Open the stores' sites, type the model names into each one's search, and record the price and the delivery cost in a table. Leave the cart empty and do not log in to my accounts. If a site asks for a password or a payment, stop and tell me.",
+      "dlaczego": "The limits on actions and the condition to stop reduce the effect of a mistake."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A page or a document on the screen can contain hidden commands for the model (prompt injection), so such an agent should work in an isolated environment, with minimal permissions, and ask for confirmation before irreversible steps."
+    }
+  ]
+}

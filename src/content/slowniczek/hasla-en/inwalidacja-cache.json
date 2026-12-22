@@ -1,0 +1,26 @@
+{
+  "slug": "inwalidacja-cache",
+  "haslo": "cache invalidation",
+  "krotko": "Marking a stored copy as out of date, so the user does not see old data.",
+  "dluzej": "A cache is a handy stored copy that makes a site faster. When you change a price, the copy keeps showing the old one until someone invalidates it or it expires on its own. You decide when and which copies to delete, and that can be harder than it seems.",
+  "poCo": "When you change the content and the page shows the old one, you know the cache is probably to blame, and you know what to ask.",
+  "przyAi": "When you have fixed the content and the page still shows the old one, a stored copy is often to blame. Describe this symptom to the AI exactly, and it will see sooner that the copy needs to be invalidated.",
+  "prompty": [
+    {
+      "slabo": "I changed the price and the page shows the old one.",
+      "lepiej": "In our shop, after a price change in the panel, customers see the old price for several minutes. We want a price change to invalidate the stored copy right away. Propose how to do it: when to trigger the invalidation and what to do when it fails. Describe two options with the risks, three sentences each at most.",
+      "dlaczego": "The goal and the response to failure are named, so the proposal is realistic."
+    },
+    {
+      "slabo": "(question for a software company) How fast do changes show up?",
+      "lepiej": "I am a shop owner and I want to know how much time passes between a price change in the panel and the new price appearing on the site. Prepare a list of questions for the team about the cache and invalidation: what data is stored, for how long and who can force it by hand. Six questions at most, in plain language.",
+      "dlaczego": "You write the questions for a specific conversation, so you get a useful list."
+    },
+    {
+      "slabo": "Add a cache.",
+      "lepiej": "We have a product list that rarely changes but is read often. Add a cache with invalidation: the copy should live five minutes at most and be removed on every product change. Write the code and a test that checks that after a price change the result is fresh. Note the risks in two sentences.",
+      "dlaczego": "You give the lifetime and the freshness condition, so the code fits the requirements."
+    }
+  ],
+  "glebiej": []
+}

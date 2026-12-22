@@ -1,0 +1,31 @@
+{
+  "slug": "sklep-internetowy",
+  "haslo": "online store",
+  "inaczej": ["e-commerce", "e-shop", "web shop"],
+  "krotko": "A website where the customer picks goods, pays and orders delivery, and you receive the order.",
+  "dluzej": "An online store is a program with a list of products, a cart, payment and orders, which the customer uses on their own, without a salesperson. You can rent a ready-made platform (for example Shopify) or add a store to a WordPress site (for example WooCommerce). A third way is a store written to order. A ready platform is faster, your own code gives more freedom, but it costs money and has to be maintained.",
+  "poCo": "You know what to ask about in an offer: who provides the store, what is in the price, how payments and delivery are handled, and who handles the updates.",
+  "przyAi": "An AI will write product descriptions and suggest a solution, but its answer depends on what you describe: how many products you have, what payments and deliveries. Without that you will get something generic or a store that is too elaborate.",
+  "prompty": [
+    {
+      "slabo": "I want an online store, how do I make one?",
+      "lepiej": "I sell handmade candles, I have about 40 products and no technical knowledge. I want a store where the customer pays by card or BLIK, a Polish mobile payment method, and where I set delivery to a parcel locker. Compare a ready platform with a WordPress plugin for monthly costs and work on my side. Write it in plain language in a table and say which option you would pick for me.",
+      "dlaczego": "You give the scale and the needs, so you get a comparison fitted to you."
+    },
+    {
+      "slabo": "Write product descriptions for the store.",
+      "lepiej": "I run an online coffee store. Below I paste the names and features of three products. Write a description of each in 3-4 sentences, for a person buying coffee as a gift who knows nothing about roasting. Warm tone, no exaggeration. Before you start, ask what is missing.",
+      "dlaczego": "You know who you are writing for, so the descriptions have the right tone and length."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A store consists of a catalog, a cart, a checkout, a payment gateway, order handling and stock levels. SaaS platforms give you this for a subscription, while CMS plugins need your own hosting and updates."
+    },
+    {
+      "poziom": 3,
+      "tekst": "With higher sales a store connects to an ERP, a warehouse, couriers and accounting through APIs or webhooks. The cost then depends on the number of integrations, not on the look of the store."
+    }
+  ]
+}

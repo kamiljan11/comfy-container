@@ -1,0 +1,26 @@
+{
+  "slug": "migracja-bazy",
+  "haslo": "database migration",
+  "krotko": "A change to the layout of data in a database, saved as a script that can be repeated.",
+  "dluzej": "When a new feature is added to an app, the database often needs a new table or column. A migration is a file describing such a change, run in order on every environment. Thanks to that, testing and production have the same table layout (the data is different), and the change shows in the history.",
+  "poCo": "You know that changes to a database should be in files in the repository, not clicked in by hand, and that a backup is made before them.",
+  "przyAi": "When you ask AI to change the database structure, ask for it as a migration file in the repository, not as manual clicking. Make a backup before running it, because a wrong change can delete data.",
+  "prompty": [
+    {
+      "slabo": "Add a phone field to customers.",
+      "lepiej": "Our app has customers in a database and I want to add a phone field. Write a database migration that adds a “phone” column to the customers table while the existing data stays untouched. Include a way to undo the change and a short check that everything works after the migration.",
+      "dlaczego": "You protect the data and the undo, so the change is reversible."
+    },
+    {
+      "slabo": "Change the database.",
+      "lepiej": "I have to make a change in the production database of a store. Suggest a plan: a backup, running the migration in a test environment and showing me the result. Run it on production only after my approval, because I want to check that nothing was lost. Describe the steps in bullet points.",
+      "dlaczego": "Approval before production protects the data and gives you control."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Migrations without downtime: first you add the new structure, then you switch the code, and finally you remove the old structure, each step separately."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "uprawnienia-aplikacji",
+  "haslo": "app permissions",
+  "inaczej": ["runtime permissions", "phone permissions"],
+  "krotko": "The permissions an app asks for on your phone so it can use the camera, location, contacts or files.",
+  "dluzej": "The phone's system asks for your consent before access to sensitive things such as the camera, microphone, location or contacts, separately for each kind. The app gets minor permissions, such as internet access, without asking. You can refuse, or allow only while you are using the app, and change your decision later in settings. An app with an unneeded permission, for example a flashlight asking for contacts, is a warning sign.",
+  "poCo": "You know what an app may ask for, when to refuse, and where to withdraw consent later.",
+  "przyAi": "Apps with an AI assistant often ask for the microphone, the camera or access to files. Allow only what you need for the task, and check it in settings.",
+  "prompty": [
+    {
+      "slabo": "Should I give the app access?",
+      "lepiej": "I installed an app with an AI assistant and it asks for access to contacts, the microphone and location. I use it only to write texts. Explain what each of these permissions could be used for, which are needed to write texts, and which raise doubts. Add how to check and withdraw permissions on my phone.",
+      "dlaczego": "You say what you use the app for, so you get an assessment of the permissions against the purpose."
+    },
+    {
+      "slabo": "We are commissioning a mobile app.",
+      "lepiej": "I am commissioning a mobile app for our gym's customers from a software house and I want it to ask only for the necessary permissions. List which permissions such an app usually asks for and which can be limited if scanning codes or location is not needed. Make a list of questions I will send to the contractor.",
+      "dlaczego": "You tie the question to a specific commission, so the contractor gets clear expectations."
+    }
+  ],
+  "glebiej": []
+}

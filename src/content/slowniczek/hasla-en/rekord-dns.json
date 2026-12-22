@@ -1,0 +1,27 @@
+{
+  "slug": "rekord-dns",
+  "haslo": "DNS record",
+  "inaczej": ["DNS entry", "resource record"],
+  "krotko": "One entry in a domain's settings that tells the internet where to send the website, mail or another service at that address.",
+  "dluzej": "A domain (a website address) has a table of entries, and each one is a record with a type and a value. An A record points a name to the server's numeric address (an IP address), a CNAME makes one name an alias of another, an MX points to the server that receives mail, and a TXT holds text, used among other things to confirm domain ownership and to protect mail. A record change does not take effect everywhere at once, because servers keep the old answer for the time written in the record (TTL).",
+  "poCo": "When a hosting guide says “add a CNAME record,” you know where to enter it and what to expect.",
+  "przyAi": "AI will give record values based on what you describe to it. Paste your current records (they are public), name your mail and site providers, and ask for a check before the change, because a wrong entry can shut off your mail.",
+  "prompty": [
+    {
+      "slabo": "Connect the domain to the site.",
+      "lepiej": "I have the domain mycompany.com, and my site is built on a platform that tells me to “add a CNAME record pointing to its address.” I paste the list of the domain's current records. Tell me exactly what to add or change so I don't break the company mail, and how to check after an hour that the change worked.",
+      "dlaczego": "You paste the current state and say what must not break, so the change is safe."
+    },
+    {
+      "slabo": "Mail stopped working after the change.",
+      "lepiej": "After moving the site to a new provider, my company mail stopped arriving. I paste the domain's DNS records from before the change and after it. Compare them, point out whether an MX or TXT record disappeared or changed, and say what to restore. Add how long I can wait before deciding the change has not spread yet.",
+      "dlaczego": "You give a before and after comparison, so AI can point to a specific difference."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "TXT records protect mail: SPF says which servers may send mail from the domain, the DKIM record publishes the key the recipient uses to check a message's signature, and DMARC tells the recipient what to do with messages that fail those rules."
+    }
+  ]
+}

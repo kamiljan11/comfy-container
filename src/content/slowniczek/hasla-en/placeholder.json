@@ -1,0 +1,22 @@
+{
+  "slug": "placeholder",
+  "haslo": "placeholder",
+  "inaczej": ["filler text", "lorem ipsum"],
+  "krotko": "Temporary text or a marker that has to be replaced with real content.",
+  "dluzej": "A placeholder holds a spot until you enter the real content. In an AI answer, it is usually a word in brackets, for example [YOUR_KEY] or [SITE_ADDRESS], that you have to swap yourself. On websites it is also “lorem ipsum,” which is chopped-up Latin text with no meaning that fills a layout, and the gray hint in a form field that disappears when you start typing.",
+  "poCo": "You know that such a marker is a request to fill something in. Left on a finished page, it looks like unfinished work.",
+  "przyAi": "Replace placeholders on your side, in your own file or settings, and do not paste real passwords and keys back into the chat. Before publishing, search the page for “lorem” and square brackets.",
+  "prompty": [
+    {
+      "slabo": "Write text for the site.",
+      "lepiej": "I'm building a site for a bike repair shop. Write the texts for the “About us” and “Prices” sections. Where you do not know the facts, such as prices and opening hours, put markers in square brackets so I do not miss filling them in. At the end, list all such places in one list.",
+      "dlaczego": "You ask for visible placeholders and a list, so the AI does not invent prices."
+    },
+    {
+      "slabo": "Is the site ready?",
+      "lepiej": "Before publishing my tailoring studio's site, I'm pasting the whole text below. Find all the placeholders in it: pieces of “lorem ipsum,” square brackets and sentences like “insert here.” List them with where they occur, so I can fill them in and miss nothing.",
+      "dlaczego": "You give a clear search criterion, so you get a complete list to check."
+    }
+  ],
+  "glebiej": []
+}

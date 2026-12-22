@@ -1,0 +1,22 @@
+{
+  "slug": "tech-lead",
+  "haslo": "tech lead",
+  "inaczej": ["technical lead"],
+  "krotko": "The lead programmer on a project: decides on technical solutions and watches over the quality of the team's code.",
+  "dluzej": "This is an experienced person on the team who chooses how tasks are solved, reviews other people's code and explains technical decisions to the rest of the team. They usually program as well. They are not the same as a project manager, who watches deadlines and budget, or a CTO, who is responsible for technology across the whole company. In small teams these roles are sometimes combined.",
+  "poCo": "You know whom to ask why something was done a certain way, and who is responsible for the quality of the code.",
+  "przyAi": "When AI writes code, someone has to judge whether it fits the project. The tech lead plays that role, so in a project with AI, ask who checks the code before it reaches the main version.",
+  "prompty": [
+    {
+      "slabo": "Who is responsible for what?",
+      "lepiej": "I am ordering an app from a software company. I received a list of roles on the team: tech lead, project manager, programmers and a tester. Explain in plain language what each of them is responsible for and whom I go to with a question about a delay and whom about the cause of a bug. A good result is a short table.",
+      "dlaczego": "You ask for a table with questions for each role, so you know whom to write to."
+    },
+    {
+      "slabo": "How do I evaluate a tech lead?",
+      "lepiej": "I am talking to a candidate for tech lead on my project. I own the company and I do not program. Write 6 questions that will tell me whether they understand business requirements and can explain technical decisions without jargon. For each, say what kind of answer I am looking for.",
+      "dlaczego": "You ask for criteria for the answers, so you can assess the candidate without technical knowledge."
+    }
+  ],
+  "glebiej": []
+}

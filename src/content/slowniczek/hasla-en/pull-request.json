@@ -1,0 +1,27 @@
+{
+  "slug": "pull-request",
+  "haslo": "pull request",
+  "inaczej": ["PR", "merge request", "MR"],
+  "krotko": "A proposal for code changes that someone reviews before they go into the main version.",
+  "dluzej": "A developer works on a separate branch (a parallel version of the code) and then opens a pull request: a request to add the changes to the main code. Another person, and sometimes automated checks, look at the changes, comment on them and only then approve them. It is often shortened to PR.",
+  "poCo": "When a software company talks about a PR, you know it is the stage where changes are reviewed, not yet released. You can ask who approves it.",
+  "przyAi": "An AI agent can submit its changes as a pull request instead of putting them straight into the main code. That is a safe way to work, because before the changes are merged you can look at them, have them checked and reject them.",
+  "prompty": [
+    {
+      "slabo": "Put it on the main version.",
+      "lepiej": "I fixed how prices are displayed in the site code, and I want someone to look at it before it goes live. Prepare a pull request description: what changed, why, how to check it and what may need the reviewer's attention. Four short sections, in English.",
+      "dlaczego": "You ask for a description with room for checking, so the reviewer quickly knows what to do."
+    },
+    {
+      "slabo": "Is this change on the site yet?",
+      "lepiej": "The team says the fix is in a pull request. Explain in plain language what the stages are: open, in review, approved, merged and deployed, and how I can tell that the fix is already visible to customers. Five sentences at most.",
+      "dlaczego": "You ask about the stages and the signs of each, so you know what every status means."
+    },
+    {
+      "slabo": "Check the code.",
+      "lepiej": "Below are the changes from a pull request that adds login with Google. Do a review: bugs, security risks, missing tests. List the comments from most serious to least, each with a line number and a one-sentence fix.",
+      "dlaczego": "You name the areas and the format, so the review is organized."
+    }
+  ],
+  "glebiej": []
+}

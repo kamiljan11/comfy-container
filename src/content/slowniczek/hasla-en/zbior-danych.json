@@ -1,0 +1,27 @@
+{
+  "slug": "zbior-danych",
+  "haslo": "dataset",
+  "inaczej": ["training data", "corpus"],
+  "krotko": "An organized set of examples used to train or test an AI model.",
+  "dluzej": "A dataset is a collection of gathered and labeled examples: photos with captions, questions with answers, customer reviews with a rating. One part is used to train the model, and a separate part the model has never seen is used to check whether it learned. A dataset is worth only as much as the quality and fair selection of its examples, because the model also learns the errors and biases that are in it.",
+  "poCo": "You know why data decides the quality of AI, and what to check before you use a dataset: where it comes from, its license, and whether it contains personal data.",
+  "przyAi": "Your own set of examples is useful for testing whether the AI handles your tasks. Prepare a few dozen real questions with correct answers and check every change against them.",
+  "prompty": [
+    {
+      "slabo": "Where can I find data for my project?",
+      "lepiej": "I want to test a simple model that tells whether a customer review for my shop is praise or a complaint. Point me to where to look for public datasets of reviews in Polish, for example on Hugging Face or Kaggle, and what to check before using one: license, size, how it was labeled. Do not name anything you are not sure exists.",
+      "dlaczego": "You ask for criteria and an honest “I don't know,” so you do not get made-up names."
+    },
+    {
+      "slabo": "Make a dataset.",
+      "lepiej": "I run the help line of a small company and I want to check whether an AI assistant answers customer questions well. Help me prepare a spreadsheet with 40 real questions from emails: columns “question,” “expected answer,” “category.” First tell me how to anonymize customer data before I type anything in.",
+      "dlaczego": "You ask for a structure and for personal data protection from the start."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A dataset is usually split into training, validation and test parts. Test data must not get into training, because then the test result will be inflated."
+    }
+  ]
+}

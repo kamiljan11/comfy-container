@@ -1,0 +1,22 @@
+{
+  "slug": "szyfrowanie-end-to-end",
+  "haslo": "end-to-end encryption",
+  "inaczej": ["E2EE", "E2E"],
+  "krotko": "Encryption in which only the sender and the recipient can read a message, and not the service in between.",
+  "dluzej": "The message is encrypted on the sender's device, and only the recipient's device holds the key to read it. The messenger service passes along data it cannot read. The protection ends at the devices themselves: anyone with an unlocked phone sees the conversation, and information about who writes to whom and when is often not hidden. Ordinary encryption in transit protects against network eavesdropping, but the service can read the content.",
+  "poCo": "You know what “end-to-end encrypted” really means in a messenger ad and what it does not promise.",
+  "przyAi": "A chat with an AI is usually not end-to-end encrypted, because the service must read your text for the model to answer. Treat pasted content as visible to the provider.",
+  "prompty": [
+    {
+      "slabo": "Are my conversations private?",
+      "lepiej": "I use a messenger to talk with clients and an AI chat to write quotes. Explain in plain language how end-to-end encryption differs from ordinary encryption of the connection, and whether an AI chat is protected that way. Tell me what this means for confidential information I might paste into conversations, and give three rules to follow.",
+      "dlaczego": "You ask about two tools and the consequences, so you get a comparison and rules."
+    },
+    {
+      "slabo": "Pick a secure messenger.",
+      "lepiej": "My team has six people and we exchange client data and screenshots. Help me choose a messenger: describe which features to check (whether end-to-end encryption is the default in group chats, who manages backups, what happens to history on a new phone). Make a list of questions and do not name specific apps, because I will check their documentation myself.",
+      "dlaczego": "You ask for criteria and questions, so the choice rests on documentation and not on an opinion from a chat."
+    }
+  ],
+  "glebiej": []
+}

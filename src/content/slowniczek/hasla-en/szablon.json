@@ -1,0 +1,27 @@
+{
+  "slug": "szablon",
+  "haslo": "template",
+  "inaczej": ["boilerplate", "starter", "starter template"],
+  "krotko": "A ready-made layout or set of files you start from instead of building everything from scratch.",
+  "dluzej": "A template is a pre-made project structure: a page layout, folders, settings and basic code that repeats in almost every project of this kind. This repeated code is sometimes called boilerplate. It saves time and brings shared rules, but it also carries other people's decisions, for example about style or libraries, which you have to accept or change.",
+  "poCo": "You know why a project “from a template” already has files you did not write, and that you can change some of them.",
+  "przyAi": "App generators and coding assistants start from a template and then change it. Ask what is left from the template, and remove what you do not use, so you do not have to maintain unneeded things.",
+  "prompty": [
+    {
+      "slabo": "Make me a website.",
+      "lepiej": "I am a photographer and I need a simple site with a gallery, an about page and contact details. Start from a ready-made template in a suitable technology, point out which parts of it I will use and which can be removed. Also tell me how to change the colors and texts without touching the rest.",
+      "dlaczego": "You ask for a description of what in the template is needed, so you do not carry unneeded code."
+    },
+    {
+      "slabo": "Should I use a template?",
+      "lepiej": "We are hiring a software company to build an online store for a company with 30 products. Explain in plain language how building from scratch differs from building on a ready-made template, and prepare five questions I will ask the contractor about cost, license and the ability to make changes later.",
+      "dlaczego": "You ask for questions for the contractor, so the conversation about the quote is concrete."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A project template has to be updated like any other dependency. After years, the library versions it contains can be outdated and have known vulnerabilities."
+    }
+  ]
+}

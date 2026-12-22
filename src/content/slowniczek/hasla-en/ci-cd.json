@@ -1,0 +1,27 @@
+{
+  "slug": "ci-cd",
+  "haslo": "CI/CD",
+  "inaczej": ["continuous integration and continuous delivery", "pipeline", "CI pipeline"],
+  "krotko": "An automated process that checks the code after every change and then releases it to a server.",
+  "dluzej": "CI is continuous integration: tests run on their own after every change. CD is continuous delivery or deployment: once the tests pass, the new version is ready to release, or goes to users automatically, with no copying of files by hand. Instead of “it worked for me,” you have a steady, repeatable process.",
+  "poCo": "Ask the contractor whether they have CI/CD. If not, every version is released by hand, and mistakes happen easily.",
+  "przyAi": "With code from AI, automated tests after every change are a safety net. AI can fix one thing and break another, and such a check catches it before the change reaches people.",
+  "prompty": [
+    {
+      "slabo": "How do we release a new version?",
+      "lepiej": "I own a small project with a contract programmer, and so far we upload changes by hand, which can be stressful. Describe in plain language what a process with CI/CD would look like, from a code change to the live site. Make a list of steps and for each one say what happens when it fails.",
+      "dlaczego": "You show your current problem and ask for a process step by step."
+    },
+    {
+      "slabo": "Someone pushed a bug to the site again.",
+      "lepiej": "In our team, bugs reach the site because nobody runs the tests before uploading. Write a GitHub Actions configuration that runs the tests on every proposed change and blocks the merge when any test fails. I want it simple, because nobody on the team is a specialist at this. At the end, add how to check that it works.",
+      "dlaczego": "The goal, the tool and the team's level are clear, so the configuration fits the situation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "More advanced setups add staging environments, automatic rollback and a quality check before each stage."
+    }
+  ]
+}

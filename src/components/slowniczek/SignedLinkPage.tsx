@@ -22,10 +22,12 @@ type Status = "idle" | "sending" | "done" | "error";
 export function SignedLinkPage({
   t,
   texts,
+  lang = "pl",
   action,
 }: {
   t: string;
   texts: SignedLinkTexts;
+  lang?: "pl" | "en";
   action: (t: string) => Promise<ConfirmResult>;
 }) {
   const [status, setStatus] = useState<Status>(t ? "idle" : "error");
@@ -48,7 +50,7 @@ export function SignedLinkPage({
   }
 
   return (
-    <main className="slw-page" lang="pl">
+    <main className="slw-page" lang={lang}>
       <div className="slw-wrap slw-narrow">
         {status === "done" ? (
           <div className="slw-form slw-done" role="status">

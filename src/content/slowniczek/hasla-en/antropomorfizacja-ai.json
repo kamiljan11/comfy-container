@@ -1,0 +1,22 @@
+{
+  "slug": "antropomorfizacja-ai",
+  "haslo": "AI anthropomorphism",
+  "inaczej": ["anthropomorphism", "anthropomorphizing AI"],
+  "krotko": "Treating AI like a person because it writes like one.",
+  "dluzej": "AI answers naturally, says “I” and shows empathy, so it is easy to attribute feelings and intentions to it. That is only how it was trained: it predicts sensible next words, and it does not feel or understand the way a person does. Keep this in mind, especially when you ask it for advice.",
+  "poCo": "When you know it is an illusion, you are less likely to believe the AI's “assurances” and it is easier to check its answers. It also helps with children and older people, who may treat a chat as a friend.",
+  "przyAi": "When AI writes “I understand” or “I'm sorry”, that is a ready-made form of a sentence, not proof that it feels anything. A confident tone proves nothing either, so check dates, amounts and regulations in a source.",
+  "prompty": [
+    {
+      "slabo": "Is the AI mad at me?",
+      "lepiej": "I talk to AI every day and sometimes I feel it has moods. Explain in 5 sentences why it seems that way and what AI really does not feel. Use plain language, with no jargon.",
+      "dlaczego": "You describe the problem and ask for plain language, so you get an explanation for a non-expert."
+    },
+    {
+      "slabo": "How do I talk to my child about AI?",
+      "lepiej": "My 9-year-old says AI is their friend. Suggest how to explain in 4 sentences that AI writes like a person but does not feel. Keep the tone warm and do not scare the child.",
+      "dlaczego": "You give the age and the tone, so the answer fits the audience."
+    }
+  ],
+  "glebiej": []
+}

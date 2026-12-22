@@ -1,0 +1,27 @@
+{
+  "slug": "zakres",
+  "haslo": "scope",
+  "inaczej": ["project scope"],
+  "krotko": "The list of what is part of a project and what is not.",
+  "dluzej": "Scope is the agreed set of features and tasks to be done for a given price and by a given date. It helps when what is outside the scope is written down too. Every extra request beyond the list is a scope change, and usually a change in price or deadline.",
+  "poCo": "You know that a quick “let's also add” costs something. Writing the scope down protects you and the contractor from a dispute.",
+  "przyAi": "AI will do what you ask and will not ask about the rest, so it fills gaps in your description its own way. Write down what is in the task and what is not, especially when you order an app built with AI.",
+  "prompty": [
+    {
+      "slabo": "I want a website with cool features.",
+      "lepiej": "I'm ordering a small business website and I want to agree on the scope with the contractor. Write up the scope: a list of features for the first version, a list of things outside the scope (for example a shop and an English version), and acceptance criteria. If anything is missing, ask me questions first.",
+      "dlaczego": "A scope with an “out of scope” list limits future disputes."
+    },
+    {
+      "slabo": "Is this included in the price?",
+      "lepiej": "The contractor claims a mobile version is an extra cost. I'm pasting the specification below. Check whether the mobile version is in scope and quote the clause. If it is not, write how to submit it as a change and roughly what it could cost.",
+      "dlaczego": "A quote from the specification settles whether it is an extra cost."
+    },
+    {
+      "slabo": "Let's add login too.",
+      "lepiej": "I want to add login to a project that is already under way. Treat it as a scope change: describe what gets added, how it affects the deadline and the price, and what might have to drop if the budget stays the same. Put it in a table I can show the contractor.",
+      "dlaczego": "A scope change with its effect on time and price shows the cost of the decision."
+    }
+  ],
+  "glebiej": []
+}

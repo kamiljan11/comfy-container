@@ -1,0 +1,27 @@
+{
+  "slug": "google-analytics",
+  "haslo": "Google Analytics",
+  "inaczej": ["GA4", "Google Analytics 4"],
+  "krotko": "A Google tool that shows how many people visit your site and what they do on it.",
+  "dluzej": "A small piece of code is added to the site that sends Google information about what visitors do: visits, clicks, purchases. The tool gathers it into reports. The current version is called GA4 and is based on events. In the European Union, some of these measurements usually need the visitor's consent to cookies, so the data can be incomplete.",
+  "poCo": "You know where some of the numbers in site reports come from and why a consent box has to be added.",
+  "przyAi": "Ask the AI to explain a report or to help you set up events, but do not paste visitors' personal data into the chat. Paste aggregated numbers.",
+  "prompty": [
+    {
+      "slabo": "Explain my Google Analytics report.",
+      "lepiej": "I run a small company's site and I do not know analytics. Below I am pasting numbers from last month's Google Analytics report (users, sessions, traffic sources, most visited pages). Explain in plain language what each number means, and point out three things worth checking next. If a number is unclear without context, ask me for it.",
+      "dlaczego": "The material, the level of knowledge and the request to ask about missing context give an explanation fitted to you."
+    },
+    {
+      "slabo": "What should I measure on the site?",
+      "lepiej": "I have a site offering renovation services, with a quote request form. Help me decide what to measure in Google Analytics: list three to five events (for example submitting the form, clicking the phone number) and say what each is for. Add a reminder that I need a cookie consent box, and say what to ask the person who sets up the site.",
+      "dlaczego": "The purpose of the site and the request for reasons give a short list of events instead of general knowledge."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "GA4 records everything as events with parameters. To count something as a conversion, you mark the relevant event, for example a form submission, as a key event."
+    }
+  ]
+}

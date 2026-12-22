@@ -1,0 +1,21 @@
+{
+  "slug": "inferencja",
+  "haslo": "inference",
+  "krotko": "The moment a finished model answers a question. You pay for it with every use.",
+  "dluzej": "Training a model is learning, and inference is its work: it gets a question and generates an answer. Every such answer uses computing power. That is why offers include an “inference cost,” usually counted by the amount of text processed.",
+  "poCo": "When you work out the cost of an AI tool, you count inferences: how many requests a day, how long. A small error in the assumption can change the bill many times over.",
+  "przyAi": "You pay for every use of the model, so the cost of an AI tool depends on the number and length of requests. Before deployment, count how many there will be per day, because a small error in the assumption changes the bill many times over.",
+  "prompty": [
+    {
+      "slabo": "Calculate the cost of use.",
+      "lepiej": "I am planning a chatbot for a shop: about 200 conversations a day, each with 10 messages. I run a small company. Show how to calculate the monthly inference cost and which numbers I need to ask the vendor about. Put the result in a table with the assumptions.",
+      "dlaczego": "You give the scale and ask for a table with assumptions, so you can change them."
+    },
+    {
+      "slabo": "What should I ask in the offer?",
+      "lepiej": "The offer has an item called “inference cost.” Write 5 questions that will let me understand how it is calculated, what happens if traffic grows and whether there is a monthly limit.",
+      "dlaczego": "You ask about the rules of the bill, so the contract is clear."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "logi",
+  "haslo": "logs",
+  "inaczej": ["log files"],
+  "krotko": "A program's journal: a record of what happened and when, including when something went wrong.",
+  "dluzej": "A program records events: someone signed in, a payment failed, the server reported an error. After a failure, logs let you reconstruct what happened. Passwords and data you don't need to keep should not be written to them.",
+  "poCo": "When something doesn't work, you ask the contractor for the logs from that moment. Without them you are left guessing.",
+  "przyAi": "When an app built by AI doesn't work, paste the message from the logs to the assistant instead of describing it as “something broke.” From a specific error record it will find the cause faster than from guesses.",
+  "prompty": [
+    {
+      "slabo": "The site didn't work yesterday.",
+      "lepiej": "My company website stopped working yesterday around 2 PM for half an hour. I'm pasting a piece of the logs from that time below. Point out what happened right before the failure, what the most likely cause is and what is still missing from the logs to be sure. Plain language, eight sentences at most.",
+      "dlaczego": "You give the time and the logs, so the analysis is based on facts."
+    },
+    {
+      "slabo": "Are we logging too much?",
+      "lepiej": "Our app writes so many logs that nobody reads them, and the bill for storage keeps growing. Suggest what to keep (errors, important events), what to cut back and what level of detail to set. Make sure customers' personal data doesn't end up in the logs. Answer with a table.",
+      "dlaczego": "The goal and the constraint about personal data are given, so the logging rules are practical."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "hosting",
+  "haslo": "hosting",
+  "inaczej": ["web hosting"],
+  "krotko": "Rented space on the internet where your website or app lives and is available to people.",
+  "dluzej": "A website has to sit on a computer that runs around the clock and is connected to the network. A hosting company rents it out. Offers differ in price, speed and how much work is left on your side.",
+  "poCo": "You know that hosting is a separate, ongoing cost, that it has an account owner and that this account should be in your company's name.",
+  "przyAi": "A site built with AI has to run somewhere for anyone to see it. Ask the AI or the contractor where to put it and how much it costs each month, and open the hosting account in your company's name.",
+  "prompty": [
+    {
+      "slabo": "Where should I put this?",
+      "lepiej": "I run a small service business and I need a simple website with a contact form. Recommend two or three ways to host it, and in a table compare the monthly price, how easy it is to maintain and who makes the backups. I want simplicity because I have no IT person, so add a recommendation in two sentences.",
+      "dlaczego": "The table and the recommendation are fitted to your level."
+    },
+    {
+      "slabo": "How much does a site cost per year?",
+      "lepiej": "I am ordering a website from a contractor and I want control over the hosting. Write the questions I should ask: whose account the hosting will be on, how much it costs monthly, who pays for it and whether I will get administrator access. Questions in bullet points, in plain language.",
+      "dlaczego": "The questions are about who owns the account, so you know who has control."
+    }
+  ],
+  "glebiej": []
+}

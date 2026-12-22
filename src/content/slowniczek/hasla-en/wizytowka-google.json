@@ -1,0 +1,27 @@
+{
+  "slug": "wizytowka-google",
+  "haslo": "Google Business Profile",
+  "inaczej": ["Google My Business", "Google business listing", "Google Maps listing"],
+  "krotko": "A free profile for your business on Google Maps and Search, with an address, hours, photos and reviews.",
+  "dluzej": "When someone types “hairdresser near me”, Google shows a map with businesses and their profiles. That is the profile. The owner sets it up, confirms the business is theirs, and fills in the details: category, hours, phone, photos, replies to reviews. According to Google, ranking is affected by relevance (how well the profile matches the search), distance from the searcher, and how well known the business is, including from reviews. Google does not reveal the exact formula. The service used to be called Google My Business.",
+  "poCo": "You know that for a local business it is often the first thing a customer sees, and that it is worth managing yourself.",
+  "przyAi": "AI can help reply to reviews and write a business description, but you have to give it the address, hours and offer yourself, because it does not know them. The details on the profile and on your website should match.",
+  "prompty": [
+    {
+      "slabo": "Reply to a review.",
+      "lepiej": "I run a physiotherapy practice in Lublin. A client left 2 stars because she waited 25 minutes for her appointment. I'm pasting her review below. Write a reply for the Google profile: 3 to 4 sentences, polite, with an apology for the wait and one concrete sentence about what we are changing. Write it so it contains no information about the client's treatment, because everyone can see reviews.",
+      "dlaczego": "You give the situation and the privacy limit with its reason, so the reply is polite and safe."
+    },
+    {
+      "slabo": "Write a business description.",
+      "lepiej": "I have a flower shop in the Kazimierz district of Krakow. We have been open for years and we make custom bouquets and wedding decorations. Write a description for the Google profile of up to 600 characters: what we do, in what area, and how to order. Write plainly, without advertising slogans, because customers read it on a phone.",
+      "dlaczego": "You describe the business, the length and the reason for the tone, so the text fits the place."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "It is worth keeping the name, address and phone identical on the profile, the website and in directories. Such consistency helps a search engine recognize the business in local SEO."
+    }
+  ]
+}

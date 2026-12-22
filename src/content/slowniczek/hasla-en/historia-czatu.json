@@ -1,0 +1,26 @@
+{
+  "slug": "historia-czatu",
+  "haslo": "chat history",
+  "krotko": "A record of your past conversations with AI that you can go back to.",
+  "dluzej": "Most chat apps save conversations in a list, so you can return to them and continue. The history is also sometimes used for so-called memory and, depending on the settings, to improve the model. You can usually delete it or turn it off in the settings, but the provider may keep a copy of deleted conversations for some time.",
+  "poCo": "You know the conversations stay. Do not paste things there that you do not want to leave behind, and check the privacy settings.",
+  "przyAi": "Conversations with AI are saved, so do not paste passwords or customer data there. The history can also be useful: you go back to an old conversation instead of explaining everything from the start.",
+  "prompty": [
+    {
+      "slabo": "Where is what we talked about last week?",
+      "lepiej": "Last week I talked with an AI chatbot about a plan to renovate my apartment, and now I cannot find that conversation. Explain how to look for it in the chat history on a phone and on a computer. Give the simplest steps, five at most, without jargon.",
+      "dlaczego": "You give the devices and your level of knowledge, so the steps fit you."
+    },
+    {
+      "slabo": "Can anyone see my conversations?",
+      "lepiej": "I type personal things into the chat and I worry about who can see them. Explain in plain language what happens to my chat history: who has access to it, how to delete it and what turning off saving changes. Seven sentences at most, no legal language.",
+      "dlaczego": "You name your worry, so the answer addresses what concerns you."
+    },
+    {
+      "slabo": "Start over, forget that.",
+      "lepiej": "My chat about a vacation plan got messy and I want to start over. Explain whether I should open a new conversation or whether it is enough to tell you to forget it, and how to carry over only the most important decisions. Write me a short summary ready to paste.",
+      "dlaczego": "The goal is clear, so the AI suggests a concrete method and ready-to-use text."
+    }
+  ],
+  "glebiej": []
+}

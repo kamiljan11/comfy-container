@@ -1,0 +1,21 @@
+{
+  "slug": "inzynieria-promptow",
+  "haslo": "prompt engineering",
+  "krotko": "The skill of writing instructions so AI gives a useful result the first time.",
+  "dluzej": "It usually comes down to a few habits: write who you are and in what situation, what should be produced and why, and what the result should look like. Add material or an example and correct the answer in the conversation. You do not need magic formulas, only a clear description of the task.",
+  "poCo": "When you see a course or an offer with this phrase, you know it is well-worded instructions, not secret knowledge.",
+  "przyAi": "These are ordinary, well-worded instructions: who you are, what you need and what a good result looks like. Knowing this, you do not pay for a course with supposed secret knowledge, and you improve your own instructions yourself.",
+  "prompty": [
+    {
+      "slabo": "Write a post.",
+      "lepiej": "I run a flower shop and I want to tell my regular customers on Facebook about a promotion on potted plants from Monday to Wednesday. Write a post that sounds like one neighbor talking to another, five sentences at most, with the dates at the end. Below I paste my previous post so you can pick up my style.",
+      "dlaczego": "Three parts of the instruction plus an example of style, so the AI has little to guess."
+    },
+    {
+      "slabo": "I don't like it, fix it.",
+      "lepiej": "This text is too long and sounds too formal, and I am writing it for the customers of a small car repair shop. Shorten it to 6 sentences and rewrite it in everyday language, as if a mechanic were talking to a friend. Keep the opening hours and the address unchanged. I paste the previous version below.",
+      "dlaczego": "You say what to change and why, instead of just “fix it.”"
+    }
+  ],
+  "glebiej": []
+}

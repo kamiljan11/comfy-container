@@ -1,0 +1,31 @@
+{
+  "slug": "llm",
+  "haslo": "LLM",
+  "inaczej": ["large language model"],
+  "krotko": "A large language model: a program trained on huge amounts of text that adds the next pieces of text to a conversation.",
+  "dluzej": "A language model takes text and works out which piece of text fits best next, then the next, and the next. The word “large” refers to the number of parameters, the numbers set during training, and to the amount of text used in training. This is how most AI chats work. A chat is an app built around such a model.",
+  "poCo": "You understand that behind a chat is a model that adds text, not a database of facts. That is why it can write smoothly and why it sometimes gets things wrong.",
+  "przyAi": "Behind a chat is a model that adds fitting next pieces of text, not one that checks facts. That explains the fluent sentences and also the confident mistakes, so verify important things separately.",
+  "prompty": [
+    {
+      "slabo": "What is an LLM?",
+      "lepiej": "I work at an accounting firm and I hear about LLMs at every training session, but nobody explains what it is. Explain it to me in five sentences, without jargon, using the chat I use as the example. At the end say which two things an LLM does well and where it often fails, so I know when to trust it.",
+      "dlaczego": "You say who you are and what you need it for, so you get an explanation at your level with an honest balance."
+    },
+    {
+      "slabo": "Is ChatGPT an LLM?",
+      "lepiej": "I want to understand the difference between a model and an app. Describe with an example what an LLM is and what the chat that uses it is, and what the app adds on its own, for example conversation memory or web search. Answer as a short table, because I'll show it to my team.",
+      "dlaczego": "You ask for the difference between two concepts and a specific form, so the answer is ready to use."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Models differ in the number of parameters, the length of the context and the way they are fine-tuned, and one family of models is released in several sizes."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Modern LLMs are built on the transformer architecture and learn first from raw text, then are fine-tuned for conversation."
+    }
+  ]
+}

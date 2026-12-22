@@ -1,0 +1,27 @@
+{
+  "slug": "tryb-offline",
+  "haslo": "offline mode",
+  "inaczej": ["offline", "offline-first", "working without internet"],
+  "krotko": "An app's ability to work without internet: it shows saved data and remembers changes so it can send them later.",
+  "dluzej": "The app keeps a copy of the data it needs in the device's memory, and changes made without a connection are saved in a queue. When the internet comes back, it sends them to the server and downloads what is new. The difficulty appears when two people change the same thing without a connection: you have to decide in advance what wins, whether the changes are merged, or whether someone decides. So offline mode is an extra feature to design and test, not an option to switch on.",
+  "poCo": "You know that “it has to work without internet” is a separate requirement, with consequences for cost and for the choice of technology.",
+  "przyAi": "When you write to AI about an app for people working in the field, state clearly what has to work without a network and what should happen when changes conflict. Otherwise the AI will assume a constant connection and the app will fail in a basement or on a train.",
+  "prompty": [
+    {
+      "slabo": "An app without internet.",
+      "lepiej": "I am ordering an app for technicians who inspect equipment in basements with no signal. They have to fill in forms without internet, and when they get back into coverage the data has to reach the system. Describe what decisions have to be made (what we save locally, what happens if there is a conflict, how to show the user that data has not been sent yet) and what to ask the contractor.",
+      "dlaczego": "You describe the work situation and ask for decisions to be made, so the conflict problem will not slip through."
+    },
+    {
+      "slabo": "What about the conflict?",
+      "lepiej": "The app has an offline mode, and two employees can change the same record before the app syncs. Present three simple rules for resolving it (the last change wins, merging fields, asking the user), with an example from a warehouse and the risk of each. Write in plain language, for a business owner.",
+      "dlaczego": "You ask for options with an example and a risk, so you can make a business decision."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The hard part is syncing and conflicts. Common approaches are the “last write wins” rule, merging fields, or data structures designed to merge changes (CRDTs). The choice depends on how much loss of changes the business can tolerate."
+    }
+  ]
+}

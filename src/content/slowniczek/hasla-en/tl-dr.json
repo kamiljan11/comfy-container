@@ -1,0 +1,22 @@
+{
+  "slug": "tl-dr",
+  "haslo": "TL;DR",
+  "inaczej": ["TLDR", "too long; didn't read", "summary at the top"],
+  "krotko": "A short summary at the start or end of a long text, for someone who does not want to read the whole thing.",
+  "dluzej": "The abbreviation comes from “too long; didn't read.” AI often adds such a paragraph at the start or end of an answer. It is a summary, meaning a shortened text: the model chooses what is most important, so some details, caveats and numbers are left out.",
+  "poCo": "You know a TL;DR lets you get your bearings on a topic quickly, but it does not replace reading when a decision depends on the details.",
+  "przyAi": "You can ask AI for a TL;DR of a long text, or for such a paragraph at the start of its answer. With contracts, research results and offers, read the rest too, because the summary may have left out an important condition.",
+  "prompty": [
+    {
+      "slabo": "Summarize this for me.",
+      "lepiej": "I own a small business and I received a 12-page offer from a supplier. I paste it below. Start with a TL;DR in five sentences, then list separately all the deadlines, amounts and penalties, because I will decide on that basis whether to sign. Use plain language.",
+      "dlaczego": "You ask for a summary and a separate list of the things that are easy to lose in a summary."
+    },
+    {
+      "slabo": "Give me a TL;DR of this article.",
+      "lepiej": "I have 10 minutes today before a board meeting and I need to understand the report that I will paste below. Write a TL;DR in three bullet points, and under it add two questions worth asking the authors of the report. A good result fits on half a page.",
+      "dlaczego": "You give the reason and the length, so the summary fits the situation."
+    }
+  ],
+  "glebiej": []
+}

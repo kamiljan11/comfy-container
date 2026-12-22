@@ -1,0 +1,27 @@
+{
+  "slug": "panel-administracyjny",
+  "haslo": "admin panel",
+  "inaczej": ["admin dashboard", "back office"],
+  "krotko": "A restricted part of a website or an app where the owner changes content, orders and settings without writing code.",
+  "dluzej": "An admin panel is a separate view of a program, available after logging in, usually only to selected people. The forms and tables in it save changes to a database, and the page for visitors reads them from there. That is how you change a price list or a photo without a programmer. A panel has to be designed and built, it does not appear by itself, so check in the proposal what exactly will be in it.",
+  "poCo": "You know what to ask about in a proposal: what you will be able to change yourself and what still needs a programmer.",
+  "przyAi": "When you ask AI for an application, write what the owner should edit and who should have access. Without that, you get a page with the content hard-coded, or a panel with no login protection.",
+  "prompty": [
+    {
+      "slabo": "Make a website for my gym.",
+      "lepiej": "I run a small gym, and every week I change the class schedule and the membership prices. Build a website where, after logging in, I can change this in a simple admin panel without touching the code. Only my account and the front desk's account should have access. At the end, describe what can be edited in the panel.",
+      "dlaczego": "You say who changes what, so the AI builds a panel, not a fixed page."
+    },
+    {
+      "slabo": "Is the admin panel included in the price?",
+      "lepiej": "I'm ordering an online shop from a software company. Prepare a list of questions to ask about the admin panel in their proposal: can I add a product and change a price myself, will I see orders, how many accounts can I create and do the accounts have different permissions. Give the result as a checklist for the conversation.",
+      "dlaczego": "You know what you want to do yourself, so the questions are about specific features."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In bigger systems a panel has roles (for example editor and administrator) and a change log, and permissions are checked by the server, not by just hiding a button in the view."
+    }
+  ]
+}

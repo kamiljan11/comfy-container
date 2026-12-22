@@ -1,0 +1,31 @@
+{
+  "slug": "wersja-beta",
+  "haslo": "beta version",
+  "inaczej": ["beta", "test version", "early access"],
+  "krotko": "A version of a program or feature you can already use, but it is still being tested and may have bugs.",
+  "dluzej": "The maker releases it so real users can try the new thing and report problems before it reaches everyone. A beta can be closed, for invited people, or open. The feature may change, disappear or work worse than the rest, and the rules for using it can differ from the finished version. The earlier stage, alpha, is usually still tested inside the company.",
+  "poCo": "You know that a “beta” label means expecting bugs and changes, so you do not build important work on such a feature without a backup plan.",
+  "przyAi": "New features in AI tools often appear as beta and may work differently from the description or disappear. Before you build work on them, save the result outside the tool and check the maker's help pages to see what is in beta.",
+  "prompty": [
+    {
+      "slabo": "Can I use this beta feature?",
+      "lepiej": "I run a small translation agency, and the AI tool I use has introduced a feature labeled beta. I want to use it on client documents. Explain what beta usually means, what risks come with other people's documents, and how to test the feature safely on sample text. Make a short checklist I can decide from.",
+      "dlaczego": "You name the kind of documents and ask for a checklist, so you get a tool for the decision."
+    },
+    {
+      "slabo": "Let's release it fast.",
+      "lepiej": "A contractor and I are building a booking app for my gym, and I want to give it to twenty regular customers to try as a beta version. Suggest how to choose them, how to collect feedback (one place, a simple form), and what to tell them at the start so they know they may hit bugs. Write a short invitation in a warm tone, up to 100 words.",
+      "dlaczego": "Describing the goal and the length gives you text that is ready to send."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In a project, beta usually means a closed set of features and tests with real people, with no guarantee of completeness. It is worth agreeing on what “done” means after the beta."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Advanced teams release new things gradually: first to a small group, behind a feature flag, with a way to roll back quickly."
+    }
+  ]
+}

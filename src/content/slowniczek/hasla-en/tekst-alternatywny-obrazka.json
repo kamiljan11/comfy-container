@@ -1,0 +1,27 @@
+{
+  "slug": "tekst-alternatywny-obrazka",
+  "haslo": "alt text",
+  "inaczej": ["alt attribute", "image description for screen readers"],
+  "krotko": "A short description of an image stored in the page code, read by software for blind users and shown when the image does not load.",
+  "dluzej": "You can add a sentence to every image on a page about what is in it. Blind people hear it in a screen reader, a program that reads the page aloud. The text also appears when the photo fails to load, and a search engine uses it to understand what the image shows. A good description is short and says what the image adds to the content. Purely decorative images are left without a description so the screen reader skips them.",
+  "poCo": "You make sure your page can be understood by people who cannot see it, and you help the search engine along the way.",
+  "przyAi": "AI can describe a photo you show it and prepare descriptions for a whole gallery. Read them yourself, though, because the model can get details wrong or skip what matters for your site.",
+  "prompty": [
+    {
+      "slabo": "Describe this photo.",
+      "lepiej": "I run a guesthouse in the Bieszczady mountains in Poland and I am putting room photos on my site. The photo I attach shows a room with a wooden bed and a window facing the forest. Write alt text of up to 120 characters for a blind person: what is visible and what the mood is. Leave out the words “photo” and “image,” because the screen reader already announces that it is an image.",
+      "dlaczego": "You give the purpose, the limit and the reason for the rule, so the description is useful for a screen reader."
+    },
+    {
+      "slabo": "Add descriptions to the photos.",
+      "lepiej": "I have a ceramics shop and 40 product photos. I paste a list of file names together with the name and color of each product. Prepare a short alt text for each in a table: file name, description. Describe the shape, color and use, relying only on the data provided. Mark those where you need to see the photo.",
+      "dlaczego": "You provide the data and a table format, so each description is easy to check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In code it is the alt attribute of the img tag. An empty alt marks a decorative image. When the attribute is missing, a screen reader may read out the file name."
+    }
+  ]
+}

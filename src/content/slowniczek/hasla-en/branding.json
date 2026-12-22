@@ -1,0 +1,22 @@
+{
+  "slug": "branding",
+  "haslo": "branding",
+  "inaczej": ["brand building"],
+  "krotko": "Everything that makes people recognize your company and know what to expect from it: name, logo, colors, writing style.",
+  "dluzej": "Branding is deciding on purpose how a company looks and sounds, and sticking to it everywhere: on the website, in offers, on packaging, in emails. The logo is only one part. Branding also includes colors, fonts, tone of voice and the promise made to the customer. A good agency starts with questions about the customer and the company, and leaves drawing for later.",
+  "poCo": "You know exactly what you are buying in a “branding” package and what to ask for to get a consistent set, not just a logo.",
+  "przyAi": "AI will quickly generate a logo, colors and texts, but the results will vary if you do not give it your brand rules. Write them down once (colors, tone, who you write for) and paste them into your conversations.",
+  "prompty": [
+    {
+      "slabo": "Make me a logo for my company.",
+      "lepiej": "I run a one-person company that cleans offices in Rzeszow and I have no visual identity at all. I want you to propose three visual directions: colors, typeface style and one sentence about what kind of company we are. Our clients are small offices, and they value reliability and calm. A good result is a short description of each direction that I can show to a graphic designer.",
+      "dlaczego": "The description of the company and clients gives the AI something to hold on to, and asking for directions instead of a finished logo leaves the choice to you."
+    },
+    {
+      "slabo": "Write a company description for the website.",
+      "lepiej": "I am writing a website for a ceramics studio. Below I am pasting our brand rules: a warm, simple tone, no jargon, and we speak to people who buy gifts. Write three paragraphs about us in that tone, 3 to 4 sentences each. Before you start, ask me what is missing.",
+      "dlaczego": "Brand rules make all the texts sound like one company."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "mobile-developer",
+  "haslo": "mobile developer",
+  "inaczej": ["mobile app developer"],
+  "krotko": "A programmer who builds apps for phones.",
+  "dluzej": "They write apps for the iPhone, for Android, or one that runs on both. They know the rules of the app stores and a phone's limits, such as battery and weak internet. It is a different job from web development.",
+  "poCo": "You know whom to look for when you need an app in a store, not just a website.",
+  "przyAi": "AI can write a website that works on a phone, but an app for a store is different work. When you plan an app, you know you need someone with this specialty, and AI can help them, not replace them.",
+  "prompty": [
+    {
+      "slabo": "I need a programmer for an app.",
+      "lepiej": "I run a gym and I want a phone app for booking classes, on iPhone and Android. Write a job posting for a mobile developer: what I am looking for, what experience is needed, what has to be done at the start and what the collaboration looks like. In plain language, up to two hundred words.",
+      "dlaczego": "You give the project and the platforms, so the posting reaches the right person."
+    },
+    {
+      "slabo": "Will the app be in the store?",
+      "lepiej": "I'm ordering a mobile app and I don't know what is needed for it to get into the App Store and Google Play. Write a list of questions for the mobile developer: accounts, fees, review time, who sets them up and who is responsible for updates. Six questions, short.",
+      "dlaczego": "You ask about the process and responsibility, so there are no surprises before launch."
+    }
+  ],
+  "glebiej": []
+}

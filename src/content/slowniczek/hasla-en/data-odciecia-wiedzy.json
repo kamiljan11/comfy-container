@@ -1,0 +1,22 @@
+{
+  "slug": "data-odciecia-wiedzy",
+  "haslo": "knowledge cutoff",
+  "inaczej": ["training cutoff"],
+  "krotko": "The date up to which an AI knows the world.",
+  "dluzej": "A model learns from texts collected up to a certain date. It does not know on its own what happened later, and sometimes it answers as if it did.",
+  "poCo": "For prices, laws, exchange rates and news, you know the AI has to search the web.",
+  "przyAi": "For prices, exchange rates, laws, new software versions and current events, ask the AI to search the web and give a source. Without that, it may give an outdated answer with full confidence.",
+  "prompty": [
+    {
+      "slabo": "How much is a monthly bus pass in Rzeszow?",
+      "lepiej": "I am planning next month's budget and need the current price of a monthly city transit pass in Rzeszow. If you cannot search and are not sure the data is current, say so plainly and tell me where to check the official price. Answer in two sentences.",
+      "dlaczego": "You ask it to admit uncertainty, so the AI does not give an outdated price as fact."
+    },
+    {
+      "slabo": "What are the rules on sick leave?",
+      "lepiej": "I run a small business and I am looking into the rules on sick leave for employees. The rules change, so tell me how far your knowledge goes, and separate what stays the same from what I must check in a current source. Use bullet points, six at most.",
+      "dlaczego": "You ask for the date of its knowledge and a split into stable and changing, so you know what to check."
+    }
+  ],
+  "glebiej": []
+}

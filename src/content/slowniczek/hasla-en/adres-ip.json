@@ -1,0 +1,31 @@
+{
+  "slug": "adres-ip",
+  "haslo": "IP address",
+  "inaczej": ["IP"],
+  "krotko": "A number that devices on a network use to find each other, like a home address for a computer.",
+  "dluzej": "Every device connected to a network gets an IP address, for example 192.168.1.10 on home Wi-Fi. An address like that is internal and visible only inside your network. You usually reach the internet under one public address, which your internet provider assigns and which can change. Websites can roughly read a country or region from it, but your provider knows who had it and when.",
+  "poCo": "You can make sense of messages like “access only from allowed IP addresses” and you know it is a number for a device on a network, not your account or your name.",
+  "przyAi": "When a service or server asks for a list of allowed IP addresses, the AI does not know your address and cannot guess it. Check it yourself, and remember that a home address can change. Do not paste your company servers' addresses into a chat without a reason.",
+  "prompty": [
+    {
+      "slabo": "How do I block an IP?",
+      "lepiej": "I run a small online shop, and in my hosting panel I see that someone keeps trying to log in from one IP address. Explain in everyday language what this means and whether blocking that address would help. Tell me where in a typical hosting panel to find that option and what other protections exist, such as a stronger password. I do not know networks, so use simple words.",
+      "dlaczego": "You describe the situation and your level of knowledge, so the answer fits you."
+    },
+    {
+      "slabo": "Add me to the whitelist.",
+      "lepiej": "A developer asked me for my IP address to add me to the allowed list in a company panel. I work from home and my internet comes from an ordinary provider. Explain how to check my public IP address, why it may change and what I should write to him so I am not locked out after every change. Give me a short ready message.",
+      "dlaczego": "You mention working from home, so the AI accounts for an address that changes."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "IPv4 has four numbers separated by dots. IPv6 is a longer hexadecimal format with colons. Private addresses, like 192.168.x.x, are not visible on the internet, and servers usually have a fixed address."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Many devices can sit behind one public address (NAT), so blocks and limits by IP alone are sometimes too broad. Behind a proxy server, the real address is passed in a request header (for example X-Forwarded-For), which you trust only when your own server sets it."
+    }
+  ]
+}

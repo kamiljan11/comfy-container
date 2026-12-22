@@ -1,0 +1,27 @@
+{
+  "slug": "router",
+  "haslo": "router",
+  "inaczej": ["home router", "modem-router"],
+  "krotko": "A device that connects your devices at home or at work to the internet and directs traffic between them.",
+  "dluzej": "A router passes data between the local network (computers, phones, printers) and the internet. It usually also hands out addresses to the devices at home and acts as a simple firewall, a barrier that blocks unwanted connections from outside. At home it is often combined with Wi-Fi in one box, and the modem that connects to the provider can be a separate device. Its settings and software need to be updated, because old versions have known security flaws.",
+  "poCo": "You know where to look for the cause when the whole network is down, and why it is worth changing the factory password for the router's admin panel.",
+  "przyAi": "With network problems, AI will give instructions, but it does not know your model. Give the brand and model of the router and what you see on the screen, and do not make changes whose effect you do not understand.",
+  "prompty": [
+    {
+      "slabo": "How do I set up the router?",
+      "lepiej": "I got a new router from my internet provider and I don't know what to set. I'm a beginner and I want a safe home network. Write a short list of first settings (panel password, Wi-Fi name and password, update), and explain the reason for each. Also tell me how to go back to factory settings if I break something.",
+      "dlaczego": "You ask for reasons and a way back, so you're not afraid to change settings."
+    },
+    {
+      "slabo": "How do I check who is on my network?",
+      "lepiej": "I have a feeling someone is using my Wi-Fi. Explain how to see the list of connected devices in the router panel, how to tell mine from strangers' and what to do if I find an unknown one. Write in plain language and tell me what information from the panel to paste to you so you can help me.",
+      "dlaczego": "You ask for instructions and for what to paste, so the conversation has a concrete next step."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A router turns local addresses into one public one (network address translation, NAT), which is why devices at home are not visible from the internet without extra settings such as port forwarding."
+    }
+  ]
+}

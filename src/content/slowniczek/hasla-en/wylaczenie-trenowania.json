@@ -1,0 +1,22 @@
+{
+  "slug": "wylaczenie-trenowania",
+  "haslo": "turning off training on my data",
+  "inaczej": ["training opt-out", "opting out of model training", "improve the model setting"],
+  "krotko": "A setting that tells the chat provider not to use your conversations to improve its models.",
+  "dluzej": "Many chats, by default or with your consent, may use the content of conversations as material for training later versions of the model. In the privacy settings there is usually a switch that turns this off. The rules depend on the provider and the plan: business plans often have different default rules than personal accounts. Turning it off does not mean the conversation disappears from the provider's systems, because the provider may keep it for some time.",
+  "poCo": "You know where to check whether your conversations teach someone else's model, and when it matters.",
+  "przyAi": "Before you paste a company document into a chat, check this setting and the rules of your plan. The safest thing is not to paste anything you do not want to leave the company.",
+  "prompty": [
+    {
+      "slabo": "Does the chat learn from my conversations?",
+      "lepiej": "I use an AI chat to work on proposals for clients and I don't know whether the content of my conversations goes into training the model. Explain in plain language what a setting like “Improve the model for everyone” usually means, where to find it, and how it differs from deleting history. Note that details depend on the provider, and say which provider document to check.",
+      "dlaczego": "You ask for the difference between turning off training and deleting history, which are easy to mix up."
+    },
+    {
+      "slabo": "What can I paste into the chat?",
+      "lepiej": "I work at an accounting firm and I want AI to help me write emails to clients. List the kinds of information I should not paste into a chat even when training is turned off, and what to do instead, for example replace names with labels. Make a one-page cheat sheet for the team.",
+      "dlaczego": "You ask for a cheat sheet for the team, so the rule reaches everyone and not only you."
+    }
+  ],
+  "glebiej": []
+}

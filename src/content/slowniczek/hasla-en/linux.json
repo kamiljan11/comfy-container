@@ -1,0 +1,21 @@
+{
+  "slug": "linux",
+  "haslo": "Linux",
+  "krotko": "A free, open-source operating system that runs most servers and comes in many varieties called distributions.",
+  "dluzej": "Strictly speaking, Linux is the kernel, the core of the system. Distributions such as Ubuntu or Debian add programs and an installer to it, and only the whole package is a system you can use. The code is open, so using it usually costs nothing. Many servers run on Linux, and many tutorials assume you work in a terminal, a window where you type commands.",
+  "poCo": "You know what “set it up on Linux” means, and you understand that commands from a tutorial may not work on Windows.",
+  "przyAi": "AI writes commands for a specific system. If you don't say that you work on Linux or on a server with Ubuntu, you may get Windows commands that won't run there, or the other way around.",
+  "prompty": [
+    {
+      "slabo": "How do I install this on the server?",
+      "lepiej": "I rented a small server with Ubuntu 24.04 and I want to install a Next.js website on it. I'm a beginner. Give me the commands in order and next to each one say in a sentence what it does. Mark the ones that change system settings so I know what to be careful with.",
+      "dlaczego": "You give the system name and version, so the commands fit, and the descriptions let you understand them."
+    },
+    {
+      "slabo": "The command doesn't work.",
+      "lepiej": "I copied a command from the AI into the terminal on a Linux server and got the error “command not found.” I'm pasting the command and the error below. Explain what this error means and give two possible causes, with a command that tells them apart.",
+      "dlaczego": "You paste the command and the error, so you get a diagnosis instead of general advice."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "cloudflare",
+  "haslo": "Cloudflare",
+  "krotko": "A service that sits between a visitor and your site: it routes traffic, speeds the site up and filters out some attacks.",
+  "dluzej": "After you move a domain to Cloudflare, that company runs its DNS, the address book that says where the site's address leads. For records with proxying turned on, a visitor first reaches Cloudflare's servers, which can show a stored copy of the page, block suspicious traffic or pass it on to your server. Basic features are in the free plan, advanced ones in paid plans.",
+  "poCo": "You understand why changing settings in the Cloudflare panel changes where your domain leads, and why a mistake there can take the whole site down.",
+  "przyAi": "AI often gives you DNS records to enter in the Cloudflare panel, because it is a popular DNS provider. Before changing anything, ask for a description of what each record will change, and take a screenshot of the old settings so you can restore them.",
+  "prompty": [
+    {
+      "slabo": "Connect my domain to Cloudflare.",
+      "lepiej": "I have a site on Vercel and a domain bought from a registrar. I want to manage it through Cloudflare. Describe step by step what to change at the registrar and what to add in the Cloudflare panel. At the end, say how to check that the site and email still work, because I have company email on this domain.",
+      "dlaczego": "You mention email, so the plan includes the records that are easy to miss."
+    },
+    {
+      "slabo": "Will Cloudflare protect me?",
+      "lepiej": "I run a small online shop and I'm afraid of attacks. Explain in plain language what Cloudflare's free plan protects against and what it does not. Give three things I should set up myself, for example protecting the login to the admin panel. Answer in bullet points.",
+      "dlaczego": "You ask about the limits of protection too, so you don't get an empty promise."
+    }
+  ],
+  "glebiej": []
+}

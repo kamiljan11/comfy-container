@@ -1,0 +1,27 @@
+{
+  "slug": "wyzwalacz-i-akcja",
+  "haslo": "trigger and action",
+  "inaczej": ["trigger", "action", "starting event"],
+  "krotko": "A trigger is the event that starts an automation, and an action is what the automation then does.",
+  "dluzej": "An automation in tools such as n8n, Make or Zapier starts with a trigger: a new email, a filled-in form, a time on the clock, a message from another service. Then comes one action or a chain of them: save a row in a spreadsheet, send a message, ask AI for a summary. The trigger only waits for the event, and the actions do the work. If a trigger fires twice for the same event, the actions may run twice.",
+  "poCo": "You can describe an automation in one sentence like “when X, do Y”, and you see right away what is still missing.",
+  "przyAi": "The best description of an automation for AI starts with the trigger and a list of actions. Add what should happen on an error and when the same event arrives twice.",
+  "prompty": [
+    {
+      "slabo": "Automate my emails.",
+      "lepiej": "I run a small accounting firm. When a client fills in the contact form on the site (trigger), I want their details to go to a spreadsheet and me to get a notification by email (actions). I will use n8n. Lay it out step by step: which trigger, which actions, and what to set in each. Assume this is my first automation.",
+      "dlaczego": "You name the trigger and the actions, so you get a plan you can build."
+    },
+    {
+      "slabo": "The automation sends the same thing twice.",
+      "lepiej": "My automation in Make sends a client two confirmation emails for one order. The trigger is a new row in a spreadsheet. Describe the possible causes (the trigger firing twice, an edited row, two scenarios turned on) and show how to check them in the run history before I change anything.",
+      "dlaczego": "You give the trigger and the symptom, so the causes fit the case."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A trigger can work through a webhook (the service notifies you itself) or through polling (the tool checks for changes every so often). The first reacts faster, the second can be simpler to set up."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "dostarczalnosc-e-mail",
+  "haslo": "email deliverability",
+  "inaczej": ["deliverability"],
+  "krotko": "Whether a sent email actually reaches the recipient's inbox, rather than spam or nowhere.",
+  "dluzej": "Recipients' mailboxes judge whether the sender is trustworthy. They check, among other things, the records in the domain settings (SPF, DKIM, DMARC), the reputation of the server's address and how people reacted to earlier emails. A message from a form on a website, sent from an ordinary server without such records, often lands in spam. It helps to set up the records and send through a service built for email.",
+  "poCo": "You know that “the email went out” does not mean “the email arrived,” and you know what to ask for with forms and transactional email.",
+  "przyAi": "AI will write you a contact form that “sends emails,” but it will not check whether they reach the inbox. Ask for a test on several mailboxes and for a list of domain records to set.",
+  "prompty": [
+    {
+      "slabo": "Emails from the form do not arrive.",
+      "lepiej": "I have a company site made with AI help. The contact form sends emails to me, but they are often missing from my inbox. My mail is with an ordinary provider. List the most likely causes (for example SPF, DKIM, DMARC, sending from the site's server) in the order to check, and say how to verify each without technical knowledge.",
+      "dlaczego": "A description of what already works and where the problem is narrows the list of causes."
+    },
+    {
+      "slabo": "Set up email sending for me.",
+      "lepiej": "I have an online shop and I want order confirmations to reach customers, not spam. Explain in plain language why you need a service for sending transactional email and which domain records to add. At the end, give a list of how to test delivery on several mailboxes.",
+      "dlaczego": "The goal (order confirmations) and the request for a test give a plan, not just a setup."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "At higher volume, what counts is the reputation of the IP address and the domain, gradually warming up a new IP address or domain, handling bounces and complaints, and separate channels for transactional and marketing email."
+    }
+  ]
+}

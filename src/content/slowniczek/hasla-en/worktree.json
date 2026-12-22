@@ -1,0 +1,22 @@
+{
+  "slug": "worktree",
+  "haslo": "worktree",
+  "inaczej": ["git worktree"],
+  "krotko": "A separate folder with the same project on another branch, so you can work in parallel without collisions.",
+  "dluzej": "Normally one project folder is one branch. A worktree is a second working copy of the folder attached to the same repository. Two agents can work in two folders and do not overwrite each other's files.",
+  "poCo": "When several AI sessions work on one project, a worktree prevents two of them from changing the same file at once.",
+  "przyAi": "When several AI agents work on one project, two can change the same file and overwrite each other's work. A separate worktree for each gives them their own folder, and you combine the changes after review.",
+  "prompty": [
+    {
+      "slabo": "Work on two features at once.",
+      "lepiej": "I'm working on two features in one project: login and reports. Create two worktrees, each on its own branch, so I can change one without touching the other. Describe which folder holds what, and how to remove the worktrees afterward, once they are merged.",
+      "dlaczego": "You give the goal and ask for a map of folders, so you do not mix up directories."
+    },
+    {
+      "slabo": "Is anyone else working in this repo?",
+      "lepiej": "Several AI sessions work here and I'm afraid they change the same files. Check which worktrees exist and on which branches, and which have uncommitted changes. List them in a table. Do not delete or merge anything until I decide.",
+      "dlaczego": "Forbidding changes during the check protects other people's work."
+    }
+  ],
+  "glebiej": []
+}

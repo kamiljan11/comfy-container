@@ -1,0 +1,21 @@
+{
+  "slug": "interesariusz",
+  "haslo": "stakeholder",
+  "krotko": "A person or group that the project affects or that can affect the project.",
+  "dluzej": "They include the client who pays, the employees who will use the new system, the legal department, contractors, and often the end users too. Each has different expectations and different influence on decisions. Before the start, it is worth listing them and deciding whom to ask, whom to inform, and who has a say at acceptance. A stakeholder who was overlooked usually speaks up near the end, when changes are expensive.",
+  "poCo": "You know to ask, before a project, who else it concerns, because a missing voice costs the most later.",
+  "przyAi": "AI can propose a list of the people a project concerns, but it does not know your company. Check that list with your team and put it in the prompt before you ask for a plan or a specification.",
+  "prompty": [
+    {
+      "slabo": "Who else has a say?",
+      "lepiej": "My company is deploying a new order system. I am the owner and I run the project, and the contractor is asking about stakeholders. Ask me questions that will help me work out who is affected: departments, people, customers, accounting. At the end, make a table with the columns: who, what they expect, when to ask them. Before you start, ask me about anything you do not know.",
+      "dlaczego": "You ask for questions before the table, so you will not miss a person you forgot."
+    },
+    {
+      "slabo": "Two departments want different things.",
+      "lepiej": "Sales wants fast order entry in the new system, and accounting wants exact company data on each one. I am the project manager and I have to reconcile this. Propose how to prepare a meeting with both departments: questions for each, possible compromises and a way to write down the decision. Result in three steps.",
+      "dlaczego": "You describe the conflict and your role, so you get a meeting plan, not general advice."
+    }
+  ],
+  "glebiej": []
+}

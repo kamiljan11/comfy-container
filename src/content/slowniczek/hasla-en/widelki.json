@@ -1,0 +1,26 @@
+{
+  "slug": "widelki",
+  "haslo": "estimate range",
+  "krotko": "A quote given as a range from X to Y, not a single amount.",
+  "dluzej": "At the start of a project many things are still unclear, so an honest estimate is a range, for example 40 to 60 thousand. The more details you provide, the narrower the range. A range is not the same as a fixed price.",
+  "poCo": "You know a range is an estimate, not a promise. You ask what would narrow it and what could go beyond the upper limit.",
+  "przyAi": "A quote for a project built with AI is rarely exact, because the result depends on trying and revising. With a range, ask what the upper limit depends on and which assumptions could be tested in a small pilot.",
+  "prompty": [
+    {
+      "slabo": "How much will it cost?",
+      "lepiej": "I'm ordering an app from a software company and I want a quote as a range. Write questions for the contractor: what they assume at the lower limit, what at the upper, and what information from me would narrow the range. Questions in bullet points, businesslike, without jargon.",
+      "dlaczego": "Questions about assumptions turn a range into useful information."
+    },
+    {
+      "slabo": "The quote is too high.",
+      "lepiej": "The quote for the app is over my budget. Point out the three features that raise the upper end of the range the most, and write what changes if I put them off to a second stage. Answer in a table with the approximate effect of each feature on cost.",
+      "dlaczego": "Splitting into stages shows what weighs on the budget."
+    },
+    {
+      "slabo": "Is the upper limit the maximum?",
+      "lepiej": "I got a quote as a range and I want to know whether the upper limit is guaranteed. Write a polite question to the contractor: is this an estimate or a fixed amount, and what would exceed this limit. The message should be four sentences at most.",
+      "dlaczego": "A direct question leaves no room for guessing."
+    }
+  ],
+  "glebiej": []
+}

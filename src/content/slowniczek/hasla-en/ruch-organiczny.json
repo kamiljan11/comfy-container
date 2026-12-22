@@ -1,0 +1,22 @@
+{
+  "slug": "ruch-organiczny",
+  "haslo": "organic traffic",
+  "inaczej": ["Google traffic", "unpaid traffic", "organic search traffic"],
+  "krotko": "Visits to a website from regular search results, with no payment for each click.",
+  "dluzej": "When someone types a phrase into a search engine and clicks a regular result, not an ad, that is organic traffic. It appears when the search engine decides your page is a good answer to the question, so it depends on the content, its quality and how the site is built. Building it takes longer than paid ads, but the visits do not stop when you stop paying. You can see it in Google Search Console and in an analytics tool.",
+  "poCo": "You know how to tell visits from ads from “free” visits, and why the first results of work on content come after weeks.",
+  "przyAi": "When you ask an AI for blog articles, say which customer questions they should answer and who reads them. Check the results in Search Console data, because the AI cannot know on its own whether a text will attract traffic.",
+  "prompty": [
+    {
+      "slabo": "I want more visits from Google.",
+      "lepiej": "I run a physiotherapy clinic in Rzeszow, Poland, and my website has only a list of services. I want to increase organic traffic. Suggest five blog post topics that answer patients' questions, and describe how to check after three months whether it works. Use plain language.",
+      "dlaczego": "You give the industry and the town, so the topics fit your customers instead of being generic."
+    },
+    {
+      "slabo": "Traffic on my site dropped.",
+      "lepiej": "I run an online shop and search visits to my site fell by a third this month. Below I paste data from my analytics tool for two months. List possible causes, starting with the most likely, and say how to check each one in Google Search Console. If something cannot be judged from this data, tell me what you need.",
+      "dlaczego": "You paste data and ask what is missing, so the diagnosis rests on facts."
+    }
+  ],
+  "glebiej": []
+}

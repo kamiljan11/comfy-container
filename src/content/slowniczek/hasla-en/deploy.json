@@ -1,0 +1,22 @@
+{
+  "slug": "deploy",
+  "haslo": "deploy",
+  "inaczej": ["deployment"],
+  "krotko": "Releasing a new version of a program or site to where people can see it.",
+  "dluzej": "As long as a program runs only on your computer, nobody but you will see it. A deploy moves it to a server on the internet. A well-set-up deploy can be rolled back when the new version breaks something.",
+  "poCo": "You know what to ask the AI before a site goes public: where it will live, what it costs and how to return to the previous version.",
+  "przyAi": "Deploying with AI is tempting because a script appears instantly. Before the first release, make sure you have a backup, know how to go back to the previous version and that access keys did not end up in public code.",
+  "prompty": [
+    {
+      "slabo": "Put my site on the internet.",
+      "lepiej": "I made a simple one-page website for my company with AI, and it exists only on my computer. I want it available at my own address and I want to be able to update it myself later. Describe the deployment step by step for someone who is not a programmer, with a free or cheap hosting option.",
+      "dlaczego": "You give your level and what you expect, so the instructions fit your level."
+    },
+    {
+      "slabo": "Update the site.",
+      "lepiej": "I changed the opening hours in my company's site code, but customers still see the old ones. Explain how to deploy this change and why I might still see the old version after deploying. Give three things to check, starting with the simplest. Plain language.",
+      "dlaczego": "You describe the symptom and ask for the order of checks, so the fix is quick."
+    }
+  ],
+  "glebiej": []
+}

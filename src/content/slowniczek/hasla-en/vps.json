@@ -1,0 +1,27 @@
+{
+  "slug": "vps",
+  "haslo": "VPS",
+  "inaczej": ["virtual private server"],
+  "krotko": "A rented part of a large computer in a data center that behaves like your own separate server.",
+  "dluzej": "Many virtual servers run on one physical machine, isolated from each other thanks to virtualization. Each VPS has an assigned amount of memory, processing power and disk space, and its own system on which you have broad permissions: you install whatever you want. Unlike shared hosting, you are responsible for configuration and security, but you have more freedom.",
+  "poCo": "You know what “put it on a VPS” means and that, besides the rental price, you take on the duty of maintaining the server.",
+  "przyAi": "Many guides to running AI tools yourself assume a VPS. Tell the AI that you are a beginner and ask it to secure the server from the start, because default settings are sometimes open.",
+  "prompty": [
+    {
+      "slabo": "Put my app on a VPS.",
+      "lepiej": "I have a small class sign-up app, made with the help of AI, and I rented the cheapest Linux VPS. I am not an administrator. Describe step by step how to run it there, and include basic server security (SSH key login, a firewall). A good result is a numbered list with commands and an explanation of why each one is needed.",
+      "dlaczego": "Stating your level and asking for security gives instructions you can follow that do not leave the server open."
+    },
+    {
+      "slabo": "VPS or ordinary hosting?",
+      "lepiej": "I run a WordPress store site with about 200 visits a day and I am thinking about moving to a VPS. For my case, compare shared hosting, managed WordPress hosting and a VPS in terms of price, work on my side and risk. End with a recommendation.",
+      "dlaczego": "Concrete traffic and the need for a decision lead to a comparison fitted to your situation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A VPS shares the physical machine with others, so when neighbors put heavy load on it, performance may fluctuate. A dedicated server, or a cloud with automatic scaling, are the next steps up."
+    }
+  ]
+}

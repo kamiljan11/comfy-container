@@ -1,0 +1,22 @@
+{
+  "slug": "polityka-uzycia-ai-w-firmie",
+  "haslo": "AI usage policy",
+  "inaczej": ["AI policy", "company AI policy", "AI acceptable use policy"],
+  "krotko": "A short document that tells employees which AI tools they may use, for what, and what data not to paste into them.",
+  "dluzej": "It usually describes: approved tools and plans, categories of data that are banned or need approval, the duty of a human to check results, rules for labeling AI content, and a person to whom doubts or incidents are reported. Without such rules each employee decides alone, and company data ends up in various services without management knowing.",
+  "poCo": "You know what to put in writing before the team starts using AI, and how to answer a customer who asks about your rules.",
+  "przyAi": "AI can help write a draft of such a policy, but the company decides which data is sensitive. Adapt a template from the web to the tools you really use.",
+  "prompty": [
+    {
+      "slabo": "Write an AI policy for the company.",
+      "lepiej": "In our company twelve people use AI chats for emails, proposals and analyses, and nobody has set any rules. Write a one-page AI usage policy in plain language: allowed tools, what we do not paste, who checks the results, whom to ask when in doubt. Leave brackets for the parts to fill in, because we will choose the specific tools at a meeting.",
+      "dlaczego": "You give the scale and needs of the company and ask for blanks to fill in, so you get a usable draft."
+    },
+    {
+      "slabo": "A customer asks about our AI rules.",
+      "lepiej": "A customer sent a question asking whether we use AI with their data and what our rules are. We use AI only for text drafts, without customers' personal data, and a human checks the results. Write a draft reply in three paragraphs, with no promises we cannot document. Mark which sentences must be confirmed in the policy.",
+      "dlaczego": "You state the facts and forbid undocumented promises, so the reply can be defended."
+    }
+  ],
+  "glebiej": []
+}

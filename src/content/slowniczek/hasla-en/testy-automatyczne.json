@@ -1,0 +1,27 @@
+{
+  "slug": "testy-automatyczne",
+  "haslo": "automated tests",
+  "inaczej": ["tests"],
+  "krotko": "Small programs that check on their own whether your program still does what it should.",
+  "dluzej": "Instead of clicking through the whole app, you run one command. The tests go through the important places and say: it works or it does not, and where. AI can write them together with the code.",
+  "poCo": "You ask AI for tests for every new feature. After each change you know at once whether what the tests check has broken.",
+  "przyAi": "When AI changes code in several places, it is easy to cause quiet damage elsewhere. Ask for tests for every new feature and run them after every larger change.",
+  "prompty": [
+    {
+      "slabo": "Write a function that calculates a discount.",
+      "lepiej": "I am writing a function that calculates a discount in a store: ten percent above 100 PLN and fifteen percent above 200 PLN. Write it together with automated tests: an ordinary case, the boundary values 100 and 200, zero and a negative number. Run the tests and show the result.",
+      "dlaczego": "You list the cases to check, so the tests catch errors at the boundaries."
+    },
+    {
+      "slabo": "Does this work?",
+      "lepiej": "I am pasting a function that checks whether a phone number is valid. Write automated tests for it: five valid numbers and five invalid ones, including an empty one and one with letters. Run them and describe which did not pass and why.",
+      "dlaczego": "You ask for specific cases and a result, so you learn what really works."
+    },
+    {
+      "slabo": "Fix this bug.",
+      "lepiej": "A customer reported that the discount is not applied to an order of exactly 100 PLN. First write a test that reproduces this bug and fails, then fix the code until the test passes. At the end, run all the tests to check that nothing else broke.",
+      "dlaczego": "A test before the fix proves that the bug is gone and will not come back."
+    }
+  ],
+  "glebiej": []
+}

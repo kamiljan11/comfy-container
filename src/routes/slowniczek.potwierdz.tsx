@@ -3,6 +3,7 @@ import slwCss from "../slowniczek.css?url";
 import { confirm } from "../content/slowniczek/pl";
 import { confirmSlowniczekContact } from "../lib/slowniczek.functions";
 import { SignedLinkPage } from "../components/slowniczek/SignedLinkPage";
+import { useDict } from "../components/slowniczek/useDict";
 
 /**
  * /slowniczek/potwierdz?t=<token>: the page behind the link in the thank-you mail. The person's
@@ -25,5 +26,6 @@ const send = (t: string) => confirmSlowniczekContact({ data: { t } });
 
 function ConfirmPage() {
   const { t } = Route.useSearch();
-  return <SignedLinkPage t={t} texts={confirm} action={send} />;
+  const d = useDict().t;
+  return <SignedLinkPage t={t} texts={d.confirm} lang={d.lang} action={send} />;
 }

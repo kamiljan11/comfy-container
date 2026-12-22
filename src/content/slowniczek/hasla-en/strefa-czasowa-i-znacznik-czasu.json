@@ -1,0 +1,27 @@
+{
+  "slug": "strefa-czasowa-i-znacznik-czasu",
+  "haslo": "timezone and timestamp",
+  "inaczej": ["timestamp", "time zone"],
+  "krotko": "A timezone tells you local time relative to universal time, and a timestamp records the exact moment of an event.",
+  "dluzej": "Computers often record the moment of an event in universal time (UTC) and convert it to the user's timezone only when displaying it. In Poland the difference is one hour in winter and two hours in summer because of the clock change. When a program saves a time without timezone information, or mixes up UTC with local time, hours drift by one or two and schedules fire at the wrong time. A timestamp can also be the number of seconds since January 1, 1970 (UTC).",
+  "poCo": "You recognize where a shift in hours comes from and can describe the problem so it can be fixed.",
+  "przyAi": "AI can write code that uses the server's local time, and the server may be set to UTC. Give your timezone, say at what hour the user should see the event, and ask for it to be stored in UTC.",
+  "prompty": [
+    {
+      "slabo": "The time doesn't match.",
+      "lepiej": "I have a booking form in which the customer picks 10:00, and in the admin panel I see 9:00. I live in Poland and the server is in another country. Explain in plain language where this difference can come from and tell me what to check in the database and in the code. Then propose a lasting fix.",
+      "dlaczego": "You describe the symptom, the place and the expected result, so the AI looks for the cause in the timezone."
+    },
+    {
+      "slabo": "Set reminders for 9:00.",
+      "lepiej": "I am building an automation that sends customers appointment reminders every day at 9:00 Polish time. The server runs on UTC. Describe how to set the schedule so the sending happens at 9:00 our time even after the clock change from winter to summer time, and what to check in tests a week before the change.",
+      "dlaczego": "You give the timezone, the server and the clock change, so the AI accounts for the seasonal problem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A common pattern is storing in UTC plus a separate field for the user's timezone. Future meetings are sometimes stored as local time with a zone name, such as Europe/Warsaw, because the rules for clock changes can change."
+    }
+  ]
+}

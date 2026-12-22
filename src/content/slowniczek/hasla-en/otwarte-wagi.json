@@ -1,0 +1,27 @@
+{
+  "slug": "otwarte-wagi",
+  "haslo": "open weights",
+  "inaczej": ["open-weight model"],
+  "krotko": "An AI model whose finished parameters you can download and run yourself, though you may not know its data or how it was trained.",
+  "dluzej": "Weights are the numbers in which a model stored what it learned. When the creator publishes them, you can download the model, run it on your own hardware and often fine-tune it. This is not the same as open source: the training data and the training code are usually not revealed, and the license may be limited, for example for commercial use. The Open Source Initiative's definition of open source AI requires more than the weights alone.",
+  "poCo": "When you read an announcement about an “open” model, you know whether you may use it in a company and what you actually get.",
+  "przyAi": "A model with open weights can run on your own hardware, so conversations do not have to go to someone else's servers. Before you choose one for a company, read the license and check whether it allows commercial use.",
+  "prompty": [
+    {
+      "slabo": "Can I use this model in my company?",
+      "lepiej": "I run a marketing agency with 12 people, and we want to run a model with open weights on our own server to write draft texts for clients. I'm pasting the model's license below. Explain in plain language what is allowed and what is not, and whether the limits apply to companies of our size. Point out what a lawyer should check.",
+      "dlaczego": "You paste the license and describe the company, so you get an analysis, not generalities."
+    },
+    {
+      "slabo": "What is the difference between open source and open weights?",
+      "lepiej": "I advise a small company that is choosing between a cloud model and a model to download. Compare an open source model and an open weights model in a table: what I get, what I do not get, who is responsible for security and updates, what extra costs arise. Write for someone who is not a programmer.",
+      "dlaczego": "You ask for a table with specific points of comparison, so you get material for a decision."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Full disclosure also covers the training data and the training code. Without them, you cannot recreate the model or fully study its biases."
+    }
+  ]
+}

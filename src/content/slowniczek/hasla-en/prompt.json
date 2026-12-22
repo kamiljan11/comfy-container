@@ -1,0 +1,30 @@
+{
+  "slug": "prompt",
+  "haslo": "prompt",
+  "krotko": "The instruction you type into a chat.",
+  "dluzej": "Everything you write to an AI to get it to do something for you. The more specifics you give (for whom, what for, what tone, how long), the less the AI has to guess.",
+  "poCo": "You get a usable text the first time, instead of correcting it five times.",
+  "przyAi": "A chat answers what you wrote, so a general instruction gets a general answer. Say who you are, what you need the result for and what it should look like, and you will need fewer corrections.",
+  "prompty": [
+    {
+      "slabo": "Write an email.",
+      "lepiej": "I run a small cleaning company and a customer is two weeks late with a payment. Write him a reminder email. I want to get the money and not spoil the relationship. Five sentences at most, polite but firm, with a deadline of Friday.",
+      "dlaczego": "You give the situation, the goal and the form, so the AI does not guess the tone."
+    },
+    {
+      "slabo": "Help me with food.",
+      "lepiej": "I live alone, work late and want to cook healthy all week without wasting food. Suggest five dinners from one shopping list, each ready in half an hour. Give a table: dish, ingredients, time. I have only a stove and one frying pan.",
+      "dlaczego": "You describe the limits and the goal, so you get a plan you can carry out."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A prompt for building something: the goal, the constraints, and the criteria by which you will know it is done."
+    },
+    {
+      "poziom": 3,
+      "tekst": "An agent's system prompt, and testing prompts on a set of examples."
+    }
+  ]
+}

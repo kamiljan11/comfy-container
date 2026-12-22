@@ -1,0 +1,22 @@
+{
+  "slug": "funkcja",
+  "haslo": "function",
+  "inaczej": ["subroutine"],
+  "krotko": "A named piece of code that does something and usually returns a result.",
+  "dluzej": "Like a recipe: you give ingredients and get a dish. In code you give data, and the function processes it and hands back a result, in many languages with a return statement. Thanks to this you do not write the same thing many times, you just use the function by its name.",
+  "poCo": "You read code from AI without fear: you see a function and know it is a small piece that does one thing.",
+  "przyAi": "AI splits code into functions in its answers and refers to them. When you want a change, point to the name of the function, and the fix will cover one piece and leave the rest of the program alone.",
+  "prompty": [
+    {
+      "slabo": "What does this piece do?",
+      "lepiej": "I am learning to program and I am pasting a function below that I do not understand. Explain in plain language what it takes in, what it does step by step and what it returns. Add one example with specific numbers. Ten sentences at most, no hard words.",
+      "dlaczego": "You ask for a breakdown into input, action and result, so it is easier to understand."
+    },
+    {
+      "slabo": "This code repeats.",
+      "lepiej": "In my app's code, the same piece that calculates a discount appears in four places. I want a change to the discount rule to be made in one place. Pull it out into one function with a clear name and replace the repeats. First show the plan of changes, then the code.",
+      "dlaczego": "You give the goal and ask for a plan, so the change is controlled."
+    }
+  ],
+  "glebiej": []
+}

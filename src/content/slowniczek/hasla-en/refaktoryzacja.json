@@ -1,0 +1,22 @@
+{
+  "slug": "refaktoryzacja",
+  "haslo": "refactoring",
+  "inaczej": ["code cleanup"],
+  "krotko": "Tidying up code so the program does the same thing but is easier to change.",
+  "dluzej": "It is like cleaning out a drawer: everything is still there, but you find it faster. The user sees nothing, so it is easy to put off. It is safe only when there are tests that will show nothing broke.",
+  "poCo": "You know that a request for cleanup is not a waste of time but paying off technical debt, which lowers the cost of later changes.",
+  "przyAi": "Asked for cleanup, AI may change how the program behaves along the way. Make sure the tests exist before the change and pass after it, and request refactoring separately from new features.",
+  "prompty": [
+    {
+      "slabo": "This code is ugly, fix it.",
+      "lepiej": "I own a small app and it is hard for me to change because the code is tangled. Refactor this file so the functions do the same thing but the structure is clearer. Run the tests first, run them again after the change and show me the results, so I have proof that nothing broke.",
+      "dlaczego": "Tests before and after give proof that the behavior has not changed."
+    },
+    {
+      "slabo": "Add a feature.",
+      "lepiej": "I want to add an invoice reminder feature. Before you start, tell me whether the code in this place needs refactoring. If so, do it as a separate step and a separate change, so I can judge the two things separately.",
+      "dlaczego": "Separating the steps makes checking, and undoing if needed, easier."
+    }
+  ],
+  "glebiej": []
+}

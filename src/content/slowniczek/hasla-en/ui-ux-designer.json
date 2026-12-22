@@ -1,0 +1,21 @@
+{
+  "slug": "ui-ux-designer",
+  "haslo": "UI/UX designer",
+  "krotko": "A designer who plans how an app looks and how it feels to use.",
+  "dluzej": "UX is the user experience: learning what users need, and whether they know where to click and reach their goal quickly. UI is the look: colors, buttons, fonts. One person often does both before a programmer starts writing code.",
+  "poCo": "You know that good design costs less than reworking a finished app, because a screen is fixed faster than code.",
+  "przyAi": "AI will quickly generate a screen, but it does not know who will use it or why. The designer, or you, must describe the user and the goal, and judge the generated design like any other.",
+  "prompty": [
+    {
+      "slabo": "Make a nice app.",
+      "lepiej": "I am ordering an appointment booking app and I am talking to a UI/UX designer. Write me a brief: ask for mockups of the five main screens, starting with the most common user path, and ask to see them before programming begins. The reason: changing a mockup is cheaper than changing finished code.",
+      "dlaczego": "A mockup before code saves money."
+    },
+    {
+      "slabo": "Users do not know where to click.",
+      "lepiej": "Users of our app get lost on the order screen. I am pasting its description below. Review it like a UX designer: where a user may get lost, what to fix first, and how to test it on five people. Answer in three bullet points.",
+      "dlaczego": "Asking for a test on users turns an opinion into evidence."
+    }
+  ],
+  "glebiej": []
+}

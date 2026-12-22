@@ -1,0 +1,27 @@
+{
+  "slug": "odmowa-odpowiedzi",
+  "haslo": "refusal and content filters",
+  "inaczej": ["AI refusal", "content moderation", "content filter", "I can't help with that"],
+  "krotko": "A situation where AI says it cannot help with something, or a tool blocks a text or an image.",
+  "dluzej": "A refusal has several sources. The model itself is trained not to help with harmful things, like instructions for causing harm. On top of that come separate filters that check what you type or what is produced, especially with images, and the provider's rules. Over-refusal also happens: an innocent request is turned down because it resembles a dangerous one. Giving the real context and goal helps. It is something different from a jailbreak, that is, an attempt to trick the safeguards.",
+  "poCo": "You understand that a refusal does not always mean something is forbidden, and you know what to do when AI refuses something ordinary.",
+  "przyAi": "When AI refuses, clarify the goal and the context (who you are, what you need it for) instead of repeating the same thing. If the request really concerns something dangerous, the refusal is intended.",
+  "prompty": [
+    {
+      "slabo": "Why won't you answer?",
+      "lepiej": "I'm a caregiver for an elderly person and I want to understand whether two medicines my grandmother takes can weaken each other or do harm. I'm pasting the names from the leaflets. Explain in general terms what such interactions are about, and prepare a list of questions for a doctor or a pharmacist. I know you do not replace a doctor. I want to come to the visit prepared.",
+      "dlaczego": "You give the goal and the limits, so the AI helps with what is safe instead of refusing."
+    },
+    {
+      "slabo": "Draw a fight.",
+      "lepiej": "I'm writing a fantasy novel for teens and I need an illustration of a scene where two knights fight a sword duel on a bridge. Style: book illustration, shot from a distance, with no blood or cruelty. The tool blocked my previous try, so I'm giving the goal and the limits right away.",
+      "dlaczego": "You give the goal and soften the details, so the filter less often rejects an innocent request."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Refusals come from, among other things, tuning the model on examples and human ratings (for example RLHF), from the provider's rules, and from filters that work separately from the model."
+    }
+  ]
+}

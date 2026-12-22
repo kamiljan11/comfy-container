@@ -1,0 +1,21 @@
+{
+  "slug": "dead-letter-queue",
+  "haslo": "dead letter queue",
+  "krotko": "A separate queue for tasks that could not be completed even after retries.",
+  "dluzej": "A queue system retries a failed task several times. If it still fails, the task is neither lost nor allowed to block the rest. It goes to a separate queue, called a DLQ for short. A person can look at it there, fix the cause and run it again.",
+  "poCo": "One broken order does not block hundreds of others, and nothing disappears silently.",
+  "przyAi": "When a single task in an AI system keeps failing, for example because of a model error, it lands in a separate queue. Ask your contractor who reviews it, because otherwise problems sit there with nobody noticing.",
+  "prompty": [
+    {
+      "slabo": "Sometimes emails do not get sent.",
+      "lepiej": "Our system sends order confirmations through a task queue, and some emails vanish without a trace because after a few failed attempts the task disappears. Suggest how to add a dead letter queue: what goes into it, what to save along with the task and how someone should be notified. Describe it in four points.",
+      "dlaczego": "You describe what is lost and how, so the proposal closes a specific gap."
+    },
+    {
+      "slabo": "What happens to bad orders?",
+      "lepiej": "As a tech lead I want to understand what we do with orders that cannot be processed despite retries. Below is our queue configuration. Say whether we have a separate queue for such tasks, how long we keep them and who reviews them. If something is missing, suggest a minimal fix and describe the risk.",
+      "dlaczego": "You give the material and the expected result, so the AI assesses a specific configuration."
+    }
+  ],
+  "glebiej": []
+}

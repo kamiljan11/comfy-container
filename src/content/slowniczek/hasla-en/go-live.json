@@ -1,0 +1,22 @@
+{
+  "slug": "go-live",
+  "haslo": "go-live",
+  "inaczej": ["launch", "production launch"],
+  "krotko": "The day a finished program reaches real users.",
+  "dluzej": "Before go-live, the system runs for the makers and testers. On launch day it is moved to the production server, the address is switched over and real use begins. It is good to have a plan for who watches and how to undo the change if something goes wrong.",
+  "poCo": "You agree with the contractor on a date, a list of checks before launch and a fallback plan. You avoid launching on Friday evening with nobody on call.",
+  "przyAi": "AI code often works for its author, and the bugs only show up once people use it. Before launch, ask for a checklist and a plan for rolling the change back if something goes wrong.",
+  "prompty": [
+    {
+      "slabo": "When can we start?",
+      "lepiej": "I own a shop, and the software company says the app is almost ready. Prepare a checklist before go-live: tests, backups, the domain, who answers the phones on launch day and how to undo changes. Make it a list with a box to tick and a short question for the contractor at each point.",
+      "dlaczego": "The goal and the form of the list give you a tool for the meeting."
+    },
+    {
+      "slabo": "Can we launch on Friday?",
+      "lepiej": "The team proposes launching the app on Friday afternoon. Explain why that may be a bad day for go-live and what should be ready earlier. Suggest a better date and justify it in three sentences. I want someone to have time to fix things if there is a problem.",
+      "dlaczego": "You name the risk you care about, so the answer is about what matters."
+    }
+  ],
+  "glebiej": []
+}

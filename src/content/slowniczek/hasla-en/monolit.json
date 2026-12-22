@@ -1,0 +1,21 @@
+{
+  "slug": "monolit",
+  "haslo": "monolith",
+  "krotko": "An application built and deployed as a single program.",
+  "dluzej": "All the functions, for example login, orders and the dashboard, live in one program. It is simpler to build, test and deploy. Many good systems start as a monolith and are split up later, only when they really have to be.",
+  "poCo": "When someone proposes “microservices,” you ask whether it is needed now. A monolith is often enough for years.",
+  "przyAi": "AI often suggests an elaborate architecture, even though one application is enough for a small project. When someone proposes splitting into many services, ask whether it is needed now, because the simpler thing is easier to fix.",
+  "prompty": [
+    {
+      "slabo": "Let's do it with microservices.",
+      "lepiej": "I'm a startup founder, we are three people with a booking app, and a consultant advises microservices. Compare a monolith and microservices in a table for our scale: cost, speed of work, risks. Add a recommendation for the first year in three sentences and say when it is worth coming back to the topic.",
+      "dlaczego": "You give the size of the team, so the recommendation fits."
+    },
+    {
+      "slabo": "The app is growing and teams are getting in each other's way.",
+      "lepiej": "We have a monolith where three teams change the same code and often block each other's releases. Suggest how to split it into modules with clear boundaries without moving straight to microservices. Describe three steps and one risk for each.",
+      "dlaczego": "You describe the symptom and do not force a solution, so you get a gradual plan."
+    }
+  ],
+  "glebiej": []
+}

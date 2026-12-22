@@ -1,0 +1,27 @@
+{
+  "slug": "flexbox-i-grid",
+  "haslo": "flexbox and grid",
+  "inaczej": ["Flexbox", "CSS Grid"],
+  "krotko": "Two ways to lay out page elements: in a row or column, and in a grid.",
+  "dluzej": "Flexbox arranges elements in one direction, for example a menu in a row, and adjusts the spacing between them. Grid arranges them in a grid of rows and columns, like a table. Both are parts of CSS. They make it easier to lay out a page so that it looks good on different screens.",
+  "poCo": "You can describe a layout more precisely, and when AI writes about columns and rows, you understand what it means when you ask for fixes.",
+  "przyAi": "When AI lays out a page, it talks about rows, columns and a grid. With these words you can describe a fix precisely: “put these three cards in a row, and on a phone one under another”.",
+  "prompty": [
+    {
+      "slabo": "Put the elements in a row.",
+      "lepiej": "I am working on a page with product cards, and I want them in one column on a phone and in three columns on a large screen. Choose between flexbox and grid and justify the choice in one sentence. Show CSS code that switches the layout, because I want the cards to have equal height.",
+      "dlaczego": "You give the target layout, so the AI justifies its choice of tool."
+    },
+    {
+      "slabo": "The layout falls apart.",
+      "lepiej": "On a phone my header wraps and the logo slips under the menu. I am pasting the HTML and CSS below. Explain what flexbox does in this code, and fix it so that the logo is on the left and the menu on the right, also on a narrow screen. Add a comment next to every changed line.",
+      "dlaczego": "You describe the layout you want and ask for comments, so you learn along the way."
+    },
+    {
+      "slabo": "When grid, and when flexbox?",
+      "lepiej": "I lead a front-end team, and a junior asks what to use for a page layout and what for a toolbar. Write a short cheat sheet with a rule for choosing and two examples for each. It should fit on one page and be clear to someone who knows the basics of CSS.",
+      "dlaczego": "You give the audience and the length, so the cheat sheet suits a junior."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "localhost",
+  "haslo": "localhost",
+  "krotko": "An address that always means your own computer, so a page at that address is visible only to you.",
+  "dluzej": "When a program on your computer shows a page, you open it at the address localhost, often with a number after a colon, for example localhost:3000. The number tells one running program from another. The address leads to the same computer you are on, not to the internet, so nobody else can open it, and when you close the program, the page disappears. A localhost link sent to a friend will open on their computer and find nothing there.",
+  "poCo": "You understand why a page built with AI “works for me” while a friend sees an error, and that to show it to the world you have to put it on the internet.",
+  "przyAi": "A page built with AI first runs on your computer and only you can see it. For someone else to see it, it has to be put on the internet, which you can ask the AI to help with separately.",
+  "prompty": [
+    {
+      "slabo": "Why doesn't the link work?",
+      "lepiej": "I built a simple website for my business with AI help. For me it opens at localhost:3000, but a friend who clicks my link sees an error. Explain in plain language why that happens. Then give the simplest free way to show the page to others, with steps for someone who doesn't code.",
+      "dlaczego": "You describe the symptom and your level, so you get an explanation and a plan, not just the name of the problem."
+    },
+    {
+      "slabo": "The page won't open.",
+      "lepiej": "I asked the AI for a page and the program printed that it runs at localhost:5173, but the browser says it can't connect. I'm on a Mac. Give me in order what to check: whether the program is still running in the terminal, whether the address and number match, whether another program took that number. For each point say how I'll know it's the cause.",
+      "dlaczego": "A checklist with telltale signs lets you check everything yourself."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "The number after the colon is a port. When the default one is taken, many tools pick the next free one, so the address printed in the terminal may differ from the usual one."
+    },
+    {
+      "poziom": 3,
+      "tekst": "To show a local page to someone else, you can use tunnels, which put it temporarily at a public address. Then anyone who knows the link can reach it."
+    }
+  ]
+}

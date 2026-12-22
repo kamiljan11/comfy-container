@@ -1,0 +1,31 @@
+{
+  "slug": "zgoda-cookies",
+  "haslo": "cookie consent",
+  "inaczej": ["cookie banner", "cookie consent banner"],
+  "krotko": "A pop-up on a site where the visitor decides whether the site may save files in their browser for statistics and ads.",
+  "dluzej": "A site can save small files (cookies) in a visitor's browser. Some remember a shopping cart, others are for statistics and ads. In the EU, consent is needed for those that are not essential for the site to work. So the banner must really hold those tools back until consent is given, and refusing should be as easy as accepting. A line of text at the bottom of the page is not enough.",
+  "poCo": "You know the banner has to actually work, not just hang there, and you can ask the contractor about it.",
+  "przyAi": "AI will insert a ready banner, but sometimes the statistics script still loads before consent. Ask it to hold the tools back until consent, and check it in the browser instead of taking its word.",
+  "prompty": [
+    {
+      "slabo": "Add a cookie banner.",
+      "lepiej": "I have a website for a beauty salon in Poland, with Google Analytics and the Facebook pixel. Add a consent banner so both tools switch on only after a click on “Accept,” and the “Decline” button is just as visible. At the end, describe how I can check in the browser that nothing loads after I decline.",
+      "dlaczego": "You name the tools and the condition, so the AI blocks them until consent."
+    },
+    {
+      "slabo": "Is my banner okay?",
+      "lepiej": "I run a blog and my cookie banner has only an “OK” button. Explain in plain language what is wrong with that, and name the three things to fix. Also write what to ask the person who built the site, so I can be sure the statistics tools do not start before consent.",
+      "dlaczego": "You ask for specific fixes and questions, so you know what to hand off next."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A common mistake is tools loading before consent (statistics scripts, ad scripts, embedded videos). You can see it in the browser's developer tools, on the Network tab."
+    },
+    {
+      "poziom": 3,
+      "tekst": "A consent management platform (CMP) records who agreed to what. Under EU rules, consent must be as easy to withdraw as it was to give."
+    }
+  ]
+}

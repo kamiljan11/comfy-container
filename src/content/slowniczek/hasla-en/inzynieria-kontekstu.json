@@ -1,0 +1,21 @@
+{
+  "slug": "inzynieria-kontekstu",
+  "haslo": "context engineering",
+  "krotko": "Choosing exactly what the model has in front of it, so it answers well.",
+  "dluzej": "Instead of only polishing a single instruction, you decide which documents, instructions and history go to the model. Too little is guessing, too much is chaos and cost. This skill matters more and more with agents that work for a long time.",
+  "poCo": "When an agent starts to make mistakes, a better instruction often does not help. What helps is tidying up what it sees: removing old threads and adding the right sources.",
+  "przyAi": "When an agent makes mistakes, first check what it sees: old threads can clutter the context, and missing files and decisions leave gaps. Tidying this up often helps more than rewording the instruction.",
+  "prompty": [
+    {
+      "slabo": "Why does the agent get lost?",
+      "lepiej": "After a long conversation, my customer service agent starts to answer off topic. I own a small company and I do not code. Point out what I can change in what the agent sees: instructions, documents, history. Write a plan as 5 bullet points.",
+      "dlaczego": "You ask about what the model sees, so you get practical changes."
+    },
+    {
+      "slabo": "What should I give the model?",
+      "lepiej": "I want AI to answer questions about my services. Help me plan the context: which documents to attach, what instruction and how much conversation history to keep. Make a list with a reason for each element, 6 items at most.",
+      "dlaczego": "You ask for a context plan with reasons."
+    }
+  ],
+  "glebiej": []
+}

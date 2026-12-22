@@ -1,0 +1,21 @@
+{
+  "slug": "licencja",
+  "haslo": "license",
+  "krotko": "The terms that say what you may do with someone else's program, code, photo or text.",
+  "dluzej": "Code, a library or a graphic has an author, and the license says on what terms you can use it: commercially or not, with credit to the author or not, whether you can change it and sell it on. In a project from a software company, the contract also says whether the code is yours or you only have the right to use it. Transferring rights requires wording in the contract, so check the details with a lawyer.",
+  "poCo": "Before you use someone else's photo or library in your business, you check the license, because breaking it can end in a legal claim.",
+  "przyAi": "AI can drop someone else's code snippet into your code or suggest a library without mentioning its terms. If you use it in a business, check the license, and for images and text from AI, check the tool's rules.",
+  "prompty": [
+    {
+      "slabo": "Can I use this photo from a website?",
+      "lepiej": "I have a small business website and I want to use a photo I found online. Explain in plain language how to check what license the photo is under, whether I can use it commercially and whether I have to credit the author. I want to avoid legal claims, so also add a list of three sources of safe photos.",
+      "dlaczego": "The goal and the risk are named, so the answer is practical."
+    },
+    {
+      "slabo": "Who will own the code?",
+      "lepiej": "I'm ordering an app from a software company and I want to know who will own it after the project. Prepare questions for the contractor and wording for the contract: after payment, is the code ours or do we only have a license, on what terms, and what licenses do the libraries used have. Write it as a short list that I will show to a lawyer.",
+      "dlaczego": "The questions and the contract wording reach the lawyer in a ready form."
+    }
+  ],
+  "glebiej": []
+}

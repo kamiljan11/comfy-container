@@ -1,0 +1,27 @@
+{
+  "slug": "discovery",
+  "haslo": "discovery",
+  "inaczej": ["discovery phase"],
+  "krotko": "The phase before building: you settle what exactly should be made before anyone starts writing code.",
+  "dluzej": "The team talks with you and with future users, writes down the needs, sketches screens and checks what is hard. The result is a document and a scope from which the project can be priced reliably. It means fewer surprises during the build.",
+  "poCo": "You know that paid scoping before a quote is normal, and you get something concrete: a description, a scope and a list of questions.",
+  "przyAi": "The well-described scope from this phase can be pasted into the AI as a prompt and also used to check the result. Without it, the AI fills gaps with its own assumptions, which are easy to miss until delivery.",
+  "prompty": [
+    {
+      "slabo": "(to a software house) How much does an app cost?",
+      "lepiej": "I am talking with a software house about an app for handling orders in my company. Prepare a short message in which I ask for a discovery phase before the quote and ask what its result will be: a document, screens, a feature list, a quote. I want a concrete result, so add a question about the time and cost of this phase.",
+      "dlaczego": "You ask for a concrete result of the phase, not just “let's talk.”"
+    },
+    {
+      "slabo": "I have an idea for an app.",
+      "lepiej": "I have an idea for a booking app for hairdressers, but it is still a loose thought. Act like a team in the discovery phase and ask me questions about the users, their problems and what they do today. Ask three at a time, and at the end sum up what we know.",
+      "dlaczego": "The AI interviews you in stages, so the idea turns into a description."
+    },
+    {
+      "slabo": "What next?",
+      "lepiej": "Based on our conversation, describe the scope of the first version of the app in points, and separately a list of things we still need to settle with the client. I want the document to be sendable to a contractor, so use short sentences without jargon.",
+      "dlaczego": "Two lists, settled and open, put the next steps in order."
+    }
+  ],
+  "glebiej": []
+}

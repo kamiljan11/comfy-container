@@ -1,0 +1,30 @@
+{
+  "slug": "agent-ai",
+  "haslo": "AI agent",
+  "krotko": "AI that carries out the steps of a task by itself, instead of only answering a question.",
+  "dluzej": "An ordinary chat answers and waits for your next sentence. An agent gets a goal, plans the steps itself, uses tools such as a search engine or email, and comes back with a result. The more it does on its own, the more it matters what you allow it to do.",
+  "poCo": "You know an agent needs a goal and limits, and that before an important step, like sending an email or making a payment, you should tell it to ask for your approval.",
+  "przyAi": "An agent can click, save files and send messages on its own, so a mistake costs more than a bad answer in a chat. Give it a narrow goal and limited permissions, and tell it to ask before any step that cannot be undone.",
+  "prompty": [
+    {
+      "slabo": "Organize a trip to Krakow for me.",
+      "lepiej": "I run a small company and I am planning a weekend team trip to Krakow for four people. Act as an agent: find three lodging options under 400 PLN a night and compare them in a table (price, getting there, rating). Do not book or pay for anything, and before any step that costs money, ask for my approval.",
+      "dlaczego": "An agent does more on its own, so you give the goal and the limits it must not cross."
+    },
+    {
+      "slabo": "Reply to my emails.",
+      "lepiej": "I run a one-person business and every morning I get a dozen or more emails from customers. Go through the ones I paste below and prepare a draft reply to each: short, polite, at most four sentences. I want nothing to go out without my knowledge, so do not send anything, just show me the drafts for approval.",
+      "dlaczego": "A draft instead of sending leaves the last word to you."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In programming, an agent reads the project's files, runs tests and fixes code in a loop until everything passes."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Many agents at once (subagents), clear permissions, logs of their actions and a human in the loop at steps that cannot be undone."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "zmienne-srodowiskowe",
+  "haslo": "environment variables",
+  "inaczej": ["env vars"],
+  "krotko": "Settings and secrets kept outside the code that a program reads at startup, for example from a .env file.",
+  "dluzej": "Instead of typing a database password or a service key into the code, you save it under a name, for example DATABASE_URL, in a .env file or in your hosting panel. At startup the program reads the value under that name, and the .env file is usually loaded by the tool that runs the project. The same code then works on your computer and online with different values. The .env file must not end up in the repository, because whoever sees the repository sees the keys.",
+  "poCo": "You know where the AI should keep keys and passwords, and you can notice when it pasted them straight into the code.",
+  "przyAi": "AI can paste an API key straight into the code, and then it ends up in the repository. Ask it to take keys from environment variables, and never paste real keys into the chat.",
+  "prompty": [
+    {
+      "slabo": "Add payments to the site.",
+      "lepiej": "I'm building a shop with AI and I want to add payments. I'm not a developer. The payment gateway key should be in an environment variable, not in the code, because the project will go on GitHub. Show how to create a .env file, how to make sure it does not end up in the repository, and where to enter the same key on the hosting when I publish the site.",
+      "dlaczego": "You give the reason (GitHub), so the AI picks the right place for the key and protects the file."
+    },
+    {
+      "slabo": "It doesn't work after deployment.",
+      "lepiej": "My site works on my machine, but after I put it online it does not connect to the database. I suspect missing environment variables. Show how to check which names from my .env file need to be set on the hosting, and how to do it without showing the values in the chat. I will paste only the names.",
+      "dlaczego": "You ask to check only the names, so you do not paste secrets into the chat."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In many frameworks, variables with a certain prefix end up in code visible in the browser. Secrets must not be kept there."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Larger systems keep values in a secrets manager with permissions, change history and key rotation. The .env file stays on the laptop."
+    }
+  ]
+}

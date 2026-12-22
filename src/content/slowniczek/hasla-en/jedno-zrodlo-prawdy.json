@@ -1,0 +1,27 @@
+{
+  "slug": "jedno-zrodlo-prawdy",
+  "haslo": "single source of truth",
+  "inaczej": ["SSOT", "single version of the truth"],
+  "krotko": "The rule that each important piece of information has one main home, and everything else reads from it.",
+  "dluzej": "When a product price is typed separately into your shop, a spreadsheet and your invoicing program, sooner or later one of them drifts. With a single source of truth, you decide where a piece of information is stored and edited, and every other place pulls it from there or gets a copy. Copies can lag for a while, so you need to know which version is the one that counts.",
+  "poCo": "When you connect tools, your first question becomes “where is this really stored?”, and you avoid ending up with three different versions of the same data.",
+  "przyAi": "When AI builds an automation or code, it may save the same data in several places. Say in your request which place is the source, and ask it to check that no separate copy exists that someone could edit by hand.",
+  "prompty": [
+    {
+      "slabo": "Connect my shop to my spreadsheet.",
+      "lepiej": "I run a small shop. I keep prices and stock levels in a spreadsheet, and the shop has its own prices that I fix by hand, so they often get out of sync. Suggest how to set up a single source of truth: which place to choose, how to update the rest from it, and what to do when someone changes a price in the wrong place. Plain language, step-by-step plan.",
+      "dlaczego": "Describing the actual mismatch lets the AI name the source and a way to sync."
+    },
+    {
+      "slabo": "Where should I keep customer data?",
+      "lepiej": "I have a CRM, an invoicing program and a newsletter tool. Customer data (address, phone, consents) is stored separately in each one. Suggest which of these should be the source of truth for which kind of data, and describe how to avoid typing the same thing twice by hand. Point out the risks of your proposal.",
+      "dlaczego": "Naming the systems and the kinds of data gives a split of responsibilities, and asking for risks shows the cost of each choice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In distributed systems there is often one source of truth for writing, while reads come from copies, so data can be briefly out of date (eventual consistency)."
+    }
+  ]
+}

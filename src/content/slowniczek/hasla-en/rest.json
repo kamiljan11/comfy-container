@@ -1,0 +1,22 @@
+{
+  "slug": "rest",
+  "haslo": "REST",
+  "inaczej": ["Representational State Transfer", "RESTful API"],
+  "krotko": "A popular way for programs to exchange data through ordinary web addresses.",
+  "dluzej": "A program asks for data at an address, for example /customers/15, and gets an answer, usually in JSON format. Separate methods mean fetching (GET), adding (POST), changing (PUT or PATCH) and deleting (DELETE). This is how many of the services you connect to work.",
+  "poCo": "When someone says they have a REST API, you know the system can be connected in a standard way and that the documentation should describe the addresses.",
+  "przyAi": "AI often describes and builds connections between programs in the REST style. Knowing that, you can ask for a list of addresses and methods, check what the system lets you do, and ask how deleting is protected.",
+  "prompty": [
+    {
+      "slabo": "Make an API for orders.",
+      "lepiej": "With a team, I'm building an API for an order system and I want it to follow REST principles. Propose addresses and methods for orders: list, details, create, change status and cancel. Give the response code for each. I want consistent names, so an outside developer can guess an address without documentation.",
+      "dlaczego": "You ask for consistency, so the API is predictable for others."
+    },
+    {
+      "slabo": "Is this REST?",
+      "lepiej": "We have an API where everything goes through POST to the address /action with the action name in the body. Explain why this is not REST and show how to convert three such calls into more standard ones. I want the change to be backward compatible, so add a migration plan.",
+      "dlaczego": "You ask for conversion examples and a compatibility plan, so the change will not break clients."
+    }
+  ],
+  "glebiej": []
+}

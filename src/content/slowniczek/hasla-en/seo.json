@@ -1,0 +1,22 @@
+{
+  "slug": "seo",
+  "haslo": "SEO",
+  "inaczej": ["search engine optimization"],
+  "krotko": "Working so that a website appears high in search results without paying for ads.",
+  "dluzej": "SEO is matching content to what people search for, fast loading, working well on phones, clear titles and URLs, and links from other places. Results come after weeks or months. No honest provider promises “first place in Google”, because the search engine itself decides the order.",
+  "poCo": "When a provider promises a position in Google, you know it is a reason for more questions. When you order a website, you agree what part of SEO is in the price.",
+  "przyAi": "An AI will quickly generate a lot of text for a site, but the amount of text does not improve your search position. What counts is content useful to people, not a mass of text, so check and fix each piece.",
+  "prompty": [
+    {
+      "slabo": "How do I get higher in Google?",
+      "lepiej": "I run a car repair shop in a small town and I want local customers to find me in Google. Write me a simple plan for the first three months: five things to do on the website and in the Google business profile, each with a one-sentence reason. In plain language, with no promises that I will be first.",
+      "dlaczego": "You ask for a plan with short reasons and no promises."
+    },
+    {
+      "slabo": "What is this SEO in the offer?",
+      "lepiej": "An offer for a website includes “basic SEO optimization”. Write a list of questions for the contractor to find out what exactly it covers: titles, descriptions, speed, sitemap, data for search engines, reports. For each item, add how I will check that it was done.",
+      "dlaczego": "You ask for a checklist to verify the offer."
+    }
+  ],
+  "glebiej": []
+}

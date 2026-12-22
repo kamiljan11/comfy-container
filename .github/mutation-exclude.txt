@@ -39,3 +39,7 @@ src/components/slowniczek/SuggestForm.tsx # formularz zgloszen: uklad pol i wywo
 src/components/slowniczek/SlowniczekPwa.tsx # rejestracja service workera i baner offline (API przegladarki, vitest w node bez DOM); stale w src/lib/slowniczek/pwa.ts (testy); offline sprawdza e2e/slowniczek.mobile.spec.ts
 src/routes/slowniczek.dodaj.tsx # strona Kamila z przyciskiem "Dodaj do listy"; logika w src/server/slowniczekSuggest.server.ts (testy runApprove, approveSuggestion)
 src/components/slowniczek/SignedLinkPage.tsx # wspolny uklad stron /slowniczek/potwierdz i /dodaj (przycisk -> server fn); logika w slowniczekSuggest.server.ts (testy); sprawdza e2e/slowniczek.spec.ts
+src/content/slowniczek/en.ts # teksty UI /slowniczek po angielsku jako dane (ksztalt pilnuje typ Texts, brak polskich liter i liczenie en.test.ts), bez logiki, jak pl.ts
+src/content/slowniczek/enEntries.ts # loader angielskich hasel (import.meta.glob na plikach JSON), jak index.ts; parowanie z polskimi w src/lib/slowniczek/entryEn.ts (testy), komplet pilnuje en.test.ts
+src/components/slowniczek/useDict.ts # podpiecie hookow React (useSyncExternalStore, useEffect) do magazynu jezyka; logika w src/lib/slowniczek/dictStore.ts (testy); przelaczanie sprawdza e2e/slowniczek-en.spec.ts (vitest w node, bez DOM)
+src/components/slowniczek/EnglishNote.tsx # jedna linia nad slowniczkiem: propozycja wersji angielskiej albo komunikat o niepobraniu, z przyciskiem; oba przypadki sprawdza e2e/slowniczek-en.spec.ts

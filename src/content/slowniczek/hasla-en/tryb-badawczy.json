@@ -1,0 +1,27 @@
+{
+  "slug": "tryb-badawczy",
+  "haslo": "deep research",
+  "inaczej": ["research mode"],
+  "krotko": "A mode where the AI searches many sources on its own for several minutes and puts together a report with links.",
+  "dluzej": "An ordinary answer appears right away. In deep research mode the AI first makes a plan, then searches the web many times, reads the pages it finds and, based on what it has already learned, improves its next queries. At the end it puts together a report with links. This takes longer than an ordinary answer. The report can still contain mistakes, because the AI may have misread a page or relied on a weak source. The name and the way it works differ between providers.",
+  "poCo": "You know when it is worth waiting for a report instead of asking an ordinary question, and that the sources in the report still have to be opened and checked.",
+  "przyAi": "This mode spends a few minutes searching and builds a report that sounds confident. Open the key sources from the report and check whether they really say what the report claims.",
+  "prompty": [
+    {
+      "slabo": "Write about the e-commerce market in Poland.",
+      "lepiej": "I run a small natural cosmetics company and I am wondering whether to open an online store in Poland. Research this: what the market looks like, who has the biggest share, and what the typical entry costs are. A two-page report, divided into sections, with a link to the source next to every number. Separate what the data confirms from your own conclusions.",
+      "dlaczego": "You give the situation, the goal and the form of the report, so the AI knows what sources to look for and how to show them."
+    },
+    {
+      "slabo": "Do research about insurance.",
+      "lepiej": "I am looking for insurance for a one-person renovation business. Before you start searching, ask me up to five clarifying questions. Then collect the terms from the insurers' official websites, compare them in a table and mark what you could not find. I am deciding this week, so put a short summary at the top.",
+      "dlaczego": "Questions before the start narrow the search, and the request to mark gaps limits made-up details."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Under the hood it is an AI agent with tools for searching and reading web pages, working in a loop: plan, search, read, update the plan. It usually uses up more of your usage limit than an ordinary chat."
+    }
+  ]
+}

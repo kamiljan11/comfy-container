@@ -1,0 +1,21 @@
+{
+  "slug": "domena-dns-tls",
+  "haslo": "domain, DNS and TLS",
+  "krotko": "A site's address, the address book that translates it, and encryption with a padlock.",
+  "dluzej": "A domain is the name, for example company.com. DNS turns it into the address of a server, like a phone book. TLS encrypts the connection and confirms that the server really belongs to that domain; thanks to it, the browser shows a padlock (https). The proof is a certificate, a digital document with an expiry date, so it must be renewed. DNS changes do not spread across the internet at once.",
+  "poCo": "When a site suddenly stops working or a warning appears, you know whether to look for the cause in the domain, the DNS or the certificate.",
+  "przyAi": "When AI helps you launch a site, some changes happen outside the code: the domain address, DNS records and the certificate. A chat cannot do that by itself, so ask for step-by-step instructions and check them in your own account.",
+  "prompty": [
+    {
+      "slabo": "The site does not work after changing the domain.",
+      "lepiej": "I moved my company site to a new domain, and some people see the old one, and the browser shows a warning about the certificate. Explain how DNS records and the TLS certificate could cause this. Give the order of checks in five steps, starting with the most common cause, with a command for each step.",
+      "dlaczego": "You ask for the order of diagnosis, so you do not guess at the cause blindly."
+    },
+    {
+      "slabo": "What is a certificate?",
+      "lepiej": "My shop's site shows 'Not secure' and I do not know if that is dangerous. Explain in plain language what a TLS certificate is and what the padlock in the address does. Say what to do to turn it on at a typical hosting provider. I want an answer in eight sentences at most, without jargon.",
+      "dlaczego": "The level and the length are given, so the answer is understandable for an owner."
+    }
+  ],
+  "glebiej": []
+}

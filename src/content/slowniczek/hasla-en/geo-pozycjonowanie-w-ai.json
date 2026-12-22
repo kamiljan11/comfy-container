@@ -1,0 +1,27 @@
+{
+  "slug": "geo-pozycjonowanie-w-ai",
+  "haslo": "generative engine optimization",
+  "inaczej": ["GEO", "AEO", "answer engine optimization", "SEO for AI"],
+  "krotko": "Efforts to get AI assistants to name your company or site in their answers.",
+  "dluzej": "Ordinary search optimization (SEO) is about the order of results in a search engine. Here the question is whether an AI answer mentions you or gives your site as a source. Assistants often use web search and summarize the pages they find, so clear, reliable content and mentions of your company in credible places help. Nobody can guarantee a result.",
+  "poCo": "You know that a position in Google alone is not enough, and you can judge offers of “guaranteed presence in ChatGPT” soberly.",
+  "przyAi": "You can check what different assistants answer about your industry and company, and ask the AI for fixes to the content on your site. Check each answer separately, because results change over time and between tools.",
+  "prompty": [
+    {
+      "slabo": "How do I get into ChatGPT?",
+      "lepiej": "I run an accounting office in Rzeszow and I want AI assistants to name us when someone asks about bookkeeping for small businesses. I am pasting the text of our home page. Point out what it lacks to be clear for AI and for people: specific services, the city, prices, client questions. Do not guarantee any effect, just list changes to test.",
+      "dlaczego": "You provide material and ask for changes to test, not for a guarantee."
+    },
+    {
+      "slabo": "Do we show up in AI answers?",
+      "lepiej": "I own a small hotel in the mountains. Prepare ten questions that a tourist might ask an AI assistant when looking for lodging in our area. I will test them in several assistants and write down who they name. The questions should sound natural, the way an ordinary person types.",
+      "dlaczego": "You build a repeatable test, so results can be compared after changes."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Researchers test which content changes raise the chance of being cited by models. Results depend on the model and the query, and the tools themselves keep changing."
+    }
+  ]
+}

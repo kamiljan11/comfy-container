@@ -1,0 +1,31 @@
+{
+  "slug": "zadanie-i-odpowiedz-http",
+  "haslo": "request and response",
+  "inaczej": ["HTTP request", "HTTP response", "request", "response"],
+  "krotko": "The question a program sends to a server, and the answer it gets back.",
+  "dluzej": "When you open a web page or an app fetches data, the browser or program sends a request: to which address, with which method (for example get, send, delete) and with what data. The server sends back a response: a status code saying how it went, and content, such as a page or data in JSON format. This is the basis of the HTTP protocol. Each pair stands alone, and the protocol itself does not remember earlier ones.",
+  "poCo": "When something breaks, you can say whether the sending (the request) failed or what came back (the response), and so you find the cause faster.",
+  "przyAi": "When an AI-built app does not load data, the browser's developer tools (the Network tab) show the requests and responses. Paste the address, method, status code and response content to the AI instead of describing it as “it won't load.”",
+  "prompty": [
+    {
+      "slabo": "The page doesn't load the data.",
+      "lepiej": "I built a page with AI that should show current prices from my spreadsheet through an API. Instead of prices I see an empty table. Explain how to open the Network tab in my browser and find the request for prices, and what to look at: the address, the status code and the response content. Then help me interpret it when I paste those three things.",
+      "dlaczego": "You ask to be walked through the diagnosis and the interpretation, so you get a process, not guessing."
+    },
+    {
+      "slabo": "What is a request?",
+      "lepiej": "I run a travel agency and I'm talking to a contractor about connecting our site to a booking system. They keep mentioning requests and responses with codes 200 and 500. Explain it using the example of booking a hotel room: what is the request, what is the response and what do those two codes mean. Then give me three questions worth asking the contractor.",
+      "dlaczego": "You ask for an example from your own field and for questions, so the talk with the contractor gets easier."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A request has a method (GET, POST, PUT, DELETE), an address, headers and sometimes a body. A response has a status code, headers and a body. Codes 2xx mean success, 4xx an error on the client side, 5xx on the server side."
+    },
+    {
+      "poziom": 3,
+      "tekst": "At large scale, response time, retries and idempotency matter: a repeated request must not, for example, charge a card twice. Request IDs help in logs."
+    }
+  ]
+}

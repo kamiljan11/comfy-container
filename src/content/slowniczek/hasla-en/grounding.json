@@ -1,0 +1,21 @@
+{
+  "slug": "grounding",
+  "haslo": "grounding",
+  "krotko": "Basing an AI answer on sources you provide, so it does not make things up.",
+  "dluzej": "Instead of answering from memory, the model gets specific documents and is meant to use them. It often also says where it got the information. This lowers the risk of hallucinations, but does not rule them out.",
+  "poCo": "When a vendor promises “no hallucinations,” ask about grounding: which sources the model uses and what it does when it cannot find an answer.",
+  "przyAi": "Asked about something it does not know, AI will gladly make something up. If reliability matters to you, give it the sources and ask it to answer only from them and to say when something is not in them.",
+  "prompty": [
+    {
+      "slabo": "How do I force the AI not to make things up?",
+      "lepiej": "Below I paste my shop's terms and conditions. Answer customers' questions only from them and include a supporting quote with every answer. If the terms do not answer the question, write “I don't know.” It matters to me that a customer does not get wrong information.",
+      "dlaczego": "You give a source, a rule to cite and a way out, so this is practical grounding."
+    },
+    {
+      "slabo": "What should I ask the vendor?",
+      "lepiej": "Our chatbot vendor promises that its answers are based on our documents. I run a small company. Write 5 questions about grounding: where it gets its sources, how it updates them, whether it shows quotes and what it does when there is no answer.",
+      "dlaczego": "You ask about the mechanism, so you test the promise, not the buzzword."
+    }
+  ],
+  "glebiej": []
+}

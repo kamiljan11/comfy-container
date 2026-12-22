@@ -1,0 +1,21 @@
+{
+  "slug": "backup",
+  "haslo": "backup",
+  "krotko": "A spare copy of your data that you can restore from after a failure.",
+  "dluzej": "The copy alone is not enough. What counts is whether you can recover anything from it, which is why professionals try now and then to restore data from a backup. A good copy is also stored in a different place than the original.",
+  "poCo": "You ask the AI not only whether a backup exists, but also whether anyone has ever restored anything from it.",
+  "przyAi": "AI can overwrite or delete files in a second. Before you give it access to a folder or a database, make a copy you know how to go back to. Undoing changes in the chat does not replace that copy.",
+  "prompty": [
+    {
+      "slabo": "Make a backup.",
+      "lepiej": "I run a small shop on my own website and I am afraid of losing orders after a failure. Explain in plain language what should be in a backup, how often to make it and where to keep it. Add one sentence on how to check that the copy can be restored. No more than ten sentences.",
+      "dlaczego": "You give the situation and a length limit, so you get a practical answer."
+    },
+    {
+      "slabo": "Do I have a backup?",
+      "lepiej": "I have a company website built by an agency. I want to be sure I can recover my data after a failure. Write them an email with questions: what is copied, how often, where the copy is kept and when they last tested restoring it. Polite tone, short, no more than six sentences.",
+      "dlaczego": "The questions are specific, so the agency will not reply with just “yes, we have one”."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "wyjasnialnosc-ai",
+  "haslo": "AI explainability",
+  "inaczej": ["explainable AI", "XAI"],
+  "krotko": "The ability to show why an AI made a given decision or gave a given answer.",
+  "dluzej": "Usually a model gives a result, but you cannot see how it got there. Explainability is techniques and descriptions that show what it based the decision on: which data, which rules, which quotes. The more important the decision, for example about a loan or hiring, the more this transparency matters.",
+  "poCo": "When AI influences decisions about people, a customer or a regulator may ask “why”. It is worth having an answer before the system goes into use.",
+  "przyAi": "A model usually cannot reliably show why it gave an answer, and its explanation may only be a plausible justification. For decisions about people, demand criteria and data that can be checked.",
+  "prompty": [
+    {
+      "slabo": "How do I justify an AI decision?",
+      "lepiej": "We use AI for a first assessment of customer requests. I lead the service team in a small company. Write what information the system should record with each assessment, so we can explain to a customer why it judged as it did. Give a list of 5 fields.",
+      "dlaczego": "The goal is transparency toward the customer, so the list of fields is practical."
+    },
+    {
+      "slabo": "What should I ask the vendor about explainability?",
+      "lepiej": "The vendor of an AI system for assessing candidates says the system is explainable. Write 4 questions that will let me check what this means in practice, and that I can ask in a meeting. Also suggest what they should be able to show in a demo.",
+      "dlaczego": "You ask for questions and for a test in the demo, so you check the claim."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "There are methods that show which inputs influenced the result most, but they do not always describe well how the model itself works."
+    }
+  ]
+}

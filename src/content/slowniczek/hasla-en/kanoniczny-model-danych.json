@@ -1,0 +1,26 @@
+{
+  "slug": "kanoniczny-model-danych",
+  "haslo": "canonical data model",
+  "krotko": "One shared description of a customer, an order and other concepts, which all systems translate to and from.",
+  "dluzej": "When you connect several systems, each one names a customer differently and keeps different fields. Instead of translating every system to every other, you set one shared model. Each system translates only to it and from it. Adding another system means one new translation, not several.",
+  "poCo": "When systems are integrated, you ask whether there is one shared model, so links between systems do not multiply.",
+  "przyAi": "When several systems must talk to each other, it is easy to end up with a separate translation for every pair, including in code from AI. Ask for one shared description of the concepts: then you make changes in one place.",
+  "prompty": [
+    {
+      "slabo": "Connect the shop to the accounting.",
+      "lepiej": "I am a software architect at a company that connects a shop to accounting software and plans to add a CRM later. Before you build the integration, describe a shared model of the customer and the order that all systems translate to. Map the fields from the shop and the accounting software to this model in a table and mark the fields with no counterpart.",
+      "dlaczego": "The shared model is made before the integration, so adding later systems is easier."
+    },
+    {
+      "slabo": "We are adding a third system.",
+      "lepiej": "We have a shop and accounting connected through a shared data model, and now a CRM is coming. Count how many changes adding a third system takes with a canonical model, and how many it would take if we connected every system to every other. Answer in a table so I can show the board the difference in work.",
+      "dlaczego": "Comparing two approaches in numbers convinces decision makers."
+    },
+    {
+      "slabo": "The field has a different name in every system.",
+      "lepiej": "In the shop the field is called “phone”, in the CRM “contact number”, and in accounting “tel.”. Make a table: the shop field, the CRM field, the field in the shared model and the conversion rule (number format). Mark the fields with no counterpart, because I have to decide about them.",
+      "dlaczego": "You ask for a conversion rule, so format ambiguities disappear."
+    }
+  ],
+  "glebiej": []
+}

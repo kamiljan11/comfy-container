@@ -1,0 +1,22 @@
+{
+  "slug": "destylacja-modelu",
+  "haslo": "model distillation",
+  "inaczej": ["knowledge distillation"],
+  "krotko": "Training a small model on the answers of a large one, so it is cheaper and faster.",
+  "dluzej": "A large model answers many questions, and a small one learns to repeat those answers. The result: the small model is faster and cheaper to use, but usually weaker on hard tasks. You often hear about this in news about new, “lighter” models.",
+  "poCo": "When a provider offers a “small, fast model,” asking about distillation shows what it was trained on and what it may not be able to do.",
+  "przyAi": "A small, fast model is sometimes trained on the answers of a large one and may handle rare or hard tasks worse. Before you swap a large model for a small one, test it on your own hard examples.",
+  "prompty": [
+    {
+      "slabo": "Is a smaller model enough?",
+      "lepiej": "I have a chatbot that answers simple questions about hours and prices. I run a small business and want to cut costs. Write a test plan that will show whether a smaller, distilled model can handle it: 30 real questions, scoring criteria and a threshold at which we stay with the large one.",
+      "dlaczego": "A test on real questions gives a decision based on data."
+    },
+    {
+      "slabo": "What should I ask the provider?",
+      "lepiej": "A provider offers a distilled model as a cheaper option. Write 4 questions I will ask about which model it comes from, which tasks it is weaker on and how we can check that on our own data.",
+      "dlaczego": "The questions cover origin and weak spots, so you see the trade-off."
+    }
+  ],
+  "glebiej": []
+}

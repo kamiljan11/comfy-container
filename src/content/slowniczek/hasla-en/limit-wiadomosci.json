@@ -1,0 +1,21 @@
+{
+  "slug": "limit-wiadomosci",
+  "haslo": "message limit",
+  "krotko": "A cap on how many messages you can send to a chat in a given time.",
+  "dluzej": "Chats have limits, especially in the free version. When they run out, you have to wait or buy more. In some chats a long conversation with files uses up the limit faster than short questions.",
+  "poCo": "You plan your work with the chat and don't waste the limit on small things. You do the important things before the limit runs out.",
+  "przyAi": "When your message limit is tight, gather several questions into one well-described message instead of sending one sentence at a time. Do the more important tasks before the limit runs out.",
+  "prompty": [
+    {
+      "slabo": "Write it again. And again.",
+      "lepiej": "I'm writing a cover letter and I keep asking the chat for a new version, so I use up my message limit quickly. Tell me how to word one good request to get a version close to the final one. First ask me the three questions you need, and then write the letter in one go.",
+      "dlaczego": "You ask for the questions up front, so one answer replaces several rounds of corrections."
+    },
+    {
+      "slabo": "I ran out of messages.",
+      "lepiej": "The chat said I reached the message limit, and I'm finishing an important document. Explain in plain language when the limit resets, what I can do until then and how to save the state of the conversation so I can continue tomorrow. Give four steps at most.",
+      "dlaczego": "You describe the situation and the goal, so you get a plan for a few hours of downtime."
+    }
+  ],
+  "glebiej": []
+}

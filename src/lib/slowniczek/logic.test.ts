@@ -242,3 +242,47 @@ describe("plural (Polish)", () => {
     ]);
   });
 });
+
+describe("linkMentions, English rule", () => {
+  const token = e("token", "token");
+  const model = e("model-ai", "AI model");
+  const batch = e("batch", "batch");
+  const rag = e("rag", "RAG");
+  const all = [token, model, batch, rag];
+  const link = (text: string, self = "x") => linkMentions(text, all, self, "en");
+
+  it("links a plural in -s and in -es", () => {
+    expect(link("Count the tokens first.")).toEqual([
+      "Count the ",
+      { slug: "token", text: "tokens" },
+      " first.",
+    ]);
+    expect(link("Two batches a day.")).toEqual([
+      "Two ",
+      { slug: "batch", text: "batches" },
+      " a day.",
+    ]);
+  });
+  it("does not link a longer word that only starts the same", () => {
+    expect(link("A tokenizer is a batcher.")).toEqual(["A tokenizer is a batcher."]);
+  });
+  it("does not cut the last letter off, as the Polish rule does", () => {
+    // Polish "token" would match "toke" + up to 3 letters; English needs the whole word
+    expect(link("He toked.")).toEqual(["He toked."]);
+    expect(linkMentions("He toked.", [e("token", "token")], "x", "pl")).toEqual([
+      "He ",
+      { slug: "token", text: "toked" },
+      ".",
+    ]);
+  });
+  it("matches abbreviations and short words only as written", () => {
+    expect(link("RAGs are not RAG.")).toEqual(["RAGs are not ", { slug: "rag", text: "RAG" }, "."]);
+  });
+  it("links a two-word term with a plural last word", () => {
+    expect(link("Most AI models guess.")).toEqual([
+      "Most ",
+      { slug: "model-ai", text: "AI models" },
+      " guess.",
+    ]);
+  });
+});

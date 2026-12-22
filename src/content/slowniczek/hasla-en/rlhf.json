@@ -1,0 +1,22 @@
+{
+  "slug": "rlhf",
+  "haslo": "RLHF",
+  "inaczej": ["reinforcement learning from human feedback"],
+  "krotko": "Training a model on human ratings so it answers the way people prefer.",
+  "dluzej": "People compare the model's answers and point out the better one. From these ratings a separate reward model is built, and the main model is then trained to get high scores from it. That is why chats are polite and helpful. A side effect: the model can agree too much with the person it talks to and say what you want to hear.",
+  "poCo": "You know that a pleasant tone from AI does not prove it is right. When you ask for an assessment of your idea, ask outright for criticism.",
+  "przyAi": "A chat trained on human ratings leans toward answers people like, not always true ones. When you ask for an assessment of your idea, ask outright for its flaws and risks.",
+  "prompty": [
+    {
+      "slabo": "Why does AI keep agreeing with me?",
+      "lepiej": "I paste a business plan. I own a small company and I want to find its weak points, not compliments. Point out the 5 biggest risks, and for each write what supports it and what refutes it. The assessment should be critical.",
+      "dlaczego": "You ask outright for criticism, so you break the model's tendency to agree."
+    },
+    {
+      "slabo": "Explain RLHF simply.",
+      "lepiej": "I'm writing an article for the clients of an IT company. Explain in 4 sentences what RLHF is and why chats can be too polite. Add one example from everyday life. In plain language, no abbreviations.",
+      "dlaczego": "The goal and the form are clear, so you get text you can use."
+    }
+  ],
+  "glebiej": []
+}

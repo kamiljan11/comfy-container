@@ -1,0 +1,27 @@
+{
+  "slug": "dane-syntetyczne",
+  "haslo": "synthetic data",
+  "inaczej": ["artificial data"],
+  "krotko": "Data produced artificially, by a program or an AI, to train and test systems without using real data.",
+  "dluzej": "Instead of real customers, a program or an AI model generates made-up records: names, orders, conversations. They are used to test applications, for demos and to train models when there is too little real data or it cannot be used. But they have only the features they were given, and the rare, unusual cases from real life are often missing. If they were created from real data, they may still reveal pieces of it.",
+  "poCo": "You can ask an AI for data for a trial version of a shop without putting real customers there, and you know what such data will not test.",
+  "przyAi": "When testing an app with AI, do not paste real customers' data. Ask for made-up data in the same format. Remember that rare cases from real life may not appear in it and need separate checking.",
+  "prompty": [
+    {
+      "slabo": "Give me test data.",
+      "lepiej": "I'm building an online clothing shop and want to test the cart and the orders panel. Generate 30 made-up orders in CSV format: realistic local names, addresses with invented street names, different payment statuses and a few orders with errors, for example an empty address. The reason: I don't want to use real customers' data.",
+      "dlaczego": "You give the format, the number and the reason, so the data is useful and safe."
+    },
+    {
+      "slabo": "Make data for training a model.",
+      "lepiej": "I'm building a chatbot for an accounting office and have only 20 real customer questions. Based on them, write 50 new questions on similar topics and in different tones, from polite to upset. Mark them as made up, because I will evaluate the chatbot on real questions, and the made-up ones will serve only as extra trials.",
+      "dlaczego": "You separate made-up data from real data, so the evaluation is not distorted."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Training a model only on its own output, generation after generation, lowers quality (model collapse), so it is mixed with real data and filtered."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "generator-aplikacji",
+  "haslo": "app builder (Lovable, Bolt, v0)",
+  "inaczej": ["prompt-to-app", "AI app builder", "Lovable", "Bolt", "v0"],
+  "krotko": "A tool that creates a working site or app, with its code, from your description.",
+  "dluzej": "You write what should be built, and the tool asks a language model to write the code, runs it and shows a preview in the browser. Then you describe further changes and the code is corrected. You can usually add login, a database and publishing. The result is real code that someone has to check and maintain, so a fast start does not mean a finished product.",
+  "poCo": "You know what to expect from such a tool and where the work begins that the tool will not do for you.",
+  "przyAi": "The more exact the description, the better the result, so state the goal, the users and the most important features. Ask for changes in small steps, and for login and customer data ask for a security review.",
+  "prompty": [
+    {
+      "slabo": "Make me a booking app.",
+      "lepiej": "I run a yoga studio and I want a simple page where clients sign up for classes. I need: a list of classes with the date and the number of free places, a sign-up form and a confirmation email. First describe the plan in five points, and build only after I agree. A good result works on a phone and is simple for someone with no experience.",
+      "dlaczego": "A plan before the build lets you correct the direction before any code exists."
+    },
+    {
+      "slabo": "Add payments.",
+      "lepiej": "In an app builder I have a finished page for a ceramics shop, and I want to add card payment. Explain how to do it safely through a payment provider, so that I do not store card numbers myself. Give the steps I will take in the tool and what to test before I start selling.",
+      "dlaczego": "You ask for a safe way and for tests, so you do not get a shortcut with risk."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "It is worth moving a generated project to your own repository. That gives you a history of changes, a backup and the option to hand it over to another contractor."
+    }
+  ]
+}

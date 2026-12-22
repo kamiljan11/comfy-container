@@ -1,0 +1,22 @@
+{
+  "slug": "wymagania",
+  "haslo": "functional and non-functional requirements",
+  "inaczej": ["quality requirements", "NFR"],
+  "krotko": "A list of what the system should do (functional) and how well it should do it: fast, secure, without downtime (non-functional).",
+  "dluzej": "A functional requirement describes behavior, for example “a customer can pay by card”. A non-functional requirement describes the quality of that behavior: response time, availability, security, the number of people using it at once. A good non-functional requirement has a number that can be measured, and such requirements often decide the architecture, so changing them midway can be expensive.",
+  "poCo": "You know that a list of features is only half a specification, and you can ask the contractor about speed, availability and security before you sign the contract.",
+  "przyAi": "Ask AI for a list of requirements in both groups and for measurable thresholds. When AI writes code without such thresholds, it makes its own assumptions about speed and security, which you may not know about.",
+  "prompty": [
+    {
+      "slabo": "Write requirements for a booking system.",
+      "lepiej": "I run a gym and I'm ordering a class booking system from a software company. Write the requirements in two groups: what the system should do, and how well, meaning speed, availability, data security and the number of people using it at once. For each non-functional requirement, propose a number that can be measured, and if you don't know the value, ask me. This way the contractor can price the work without guessing.",
+      "dlaczego": "Asking for two groups and measurable numbers gives you a list you can accept by testing."
+    },
+    {
+      "slabo": "Check this proposal.",
+      "lepiej": "I'm a business owner and I don't know IT. Below I'm pasting a software company's proposal for an online shop. Check which non-functional requirements it describes and which are missing (speed, availability, backups, security), and write one question to the contractor about each gap. Give the answer as a short list.",
+      "dlaczego": "The AI gets the material, the criterion and the form of the result, so it points out gaps instead of praising the proposal."
+    }
+  ],
+  "glebiej": []
+}

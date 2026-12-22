@@ -1,0 +1,21 @@
+{
+  "slug": "asystent-glosowy",
+  "haslo": "voice assistant",
+  "krotko": "An assistant on your phone that you tell what to do by speaking instead of typing.",
+  "dluzej": "You speak to the phone: set an alarm, call Mom, what will the weather be. Older assistants reacted to ready-made commands. Newer ones increasingly use AI and understand loose sentences. The voice mode in a chat is a different thing, but the idea is similar: you speak instead of typing.",
+  "poCo": "When your hands are busy, you get things done by voice. Keep in mind that recordings of your commands may go to the company that makes the assistant.",
+  "przyAi": "Newer voice assistants use AI models, so they understand free-form sentences. Remember that what you say may reach the company that makes them. Do not say confidential information or passwords out loud.",
+  "prompty": [
+    {
+      "slabo": "Set something for tomorrow.",
+      "lepiej": "I get up for work at 6:30 on weekdays, and tomorrow at 10:00 I have a doctor's appointment. Set an alarm for workdays and a reminder about the appointment one hour earlier, so I get there in time. At the end tell me in one sentence what you set.",
+      "dlaczego": "You give exact times and the reason, so the assistant does not have to ask."
+    },
+    {
+      "slabo": "What does this assistant know about me?",
+      "lepiej": "I use a voice assistant on my phone and I want to know what it saves from my commands. Explain step by step how to see and delete the recording history in the phone's settings, because I share the phone with my family. Describe it in plain language, in six steps at most.",
+      "dlaczego": "The goal and the form of the answer are clear, so you get instructions instead of a generality."
+    }
+  ],
+  "glebiej": []
+}

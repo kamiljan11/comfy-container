@@ -1,0 +1,22 @@
+{
+  "slug": "utrzymanie",
+  "haslo": "maintenance",
+  "inaczej": ["software maintenance", "support and maintenance"],
+  "krotko": "The work after launch: fixes, updates and watching over the program so it keeps working.",
+  "dluzej": "Handing over a program is not the end. Libraries age, servers have to be updated, failures happen and small requests for changes come in. Maintenance is the agreement and the budget for this work, usually monthly.",
+  "poCo": "You know that an offer should have a separate maintenance line, because without it nobody is responsible for a failure on a Friday evening.",
+  "przyAi": "Code from AI works today, but it may stop after libraries or services change. Plan who updates and fixes the app after launch, because the assistant itself does not watch over your system.",
+  "prompty": [
+    {
+      "slabo": "What happens after launch?",
+      "lepiej": "A software company handed over an app for my company and I do not know what comes next. List what work maintenance covers: updates, backups, monitoring and fixes. For each one, say how often it is done. I want a list of questions to ask the contractor before signing a service agreement.",
+      "dlaczego": "You ask for a list of tasks and questions, so the service agreement is well thought out."
+    },
+    {
+      "slabo": "How much does maintenance cost?",
+      "lepiej": "The contractor proposed a monthly fee for maintaining the app and I want to judge whether it is reasonable. Explain what such a cost usually consists of and point out what is worth asking about, for example the response time to a failure. Answer in at most eight sentences.",
+      "dlaczego": "You ask for the components of the cost, so you can compare the offer."
+    }
+  ],
+  "glebiej": []
+}

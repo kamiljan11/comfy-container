@@ -1,0 +1,27 @@
+{
+  "slug": "ram",
+  "haslo": "RAM",
+  "inaczej": ["random-access memory", "working memory", "main memory"],
+  "krotko": "A computer's fast memory for what a program is doing right now, lost when the power goes off.",
+  "dluzej": "RAM is fast working memory: this is where a program keeps the data it is working with at the moment. It is much faster than a disk, but it empties when you turn the computer off, so anything you want to keep must be saved to disk. When RAM runs out, the system starts using the slower disk or closes programs, and the computer slows down. So the amount of RAM and the disk capacity are two different numbers in a computer's description.",
+  "poCo": "You know that “not enough memory” usually means RAM, not disk space, and you can read a program's requirements.",
+  "przyAi": "When you run an AI model locally, you check how much memory it needs. The answer depends on the model's size, and the graphics card's memory is often a separate limit, sometimes more important than RAM.",
+  "prompty": [
+    {
+      "slabo": "How much RAM do I need?",
+      "lepiej": "I have a Windows laptop with 8 GB of RAM, and I use it for work in a browser, spreadsheets and video calls. The computer often slows down. Explain in plain language whether RAM is to blame and how to check its use on my system. Then tell me whether adding memory would help, and when it is better to look for the cause elsewhere.",
+      "dlaczego": "You describe the hardware and the symptom, so the answer is a diagnosis, not generalities."
+    },
+    {
+      "slabo": "Can my computer handle a local model?",
+      "lepiej": "I want to run an AI model on my own computer. I have 16 GB of RAM and a graphics card whose memory I haven't checked yet. Tell me which two numbers I need to check and how, then explain what decides how much memory the model will take. Say what cannot be judged without a specific model.",
+      "dlaczego": "You ask what to check and for honest limits on the answer."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A model run locally has to fit in memory. Its numbers (weights) are often quantized, meaning stored less precisely so they take less space, at the cost of answer quality. On a graphics card, its own memory is what counts."
+    }
+  ]
+}

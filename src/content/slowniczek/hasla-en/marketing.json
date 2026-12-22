@@ -1,0 +1,21 @@
+{
+  "slug": "marketing",
+  "haslo": "marketing",
+  "krotko": "The person or team that makes sure people learn about a product and want to use it.",
+  "dluzej": "In an IT project, marketing doesn't write code, but it knows who the product is for, what to call it and how to talk about it. It is good to involve it at the start, because the texts, the screens and what the system measures depend on it, for example where a customer came from.",
+  "poCo": "When you know the marketing goal from the start, you avoid rework, for example adding visit tracking after launch.",
+  "przyAi": "AI will write posts and ads, but it doesn't know your audience. Give it the goal, the target group and the tone, and if you are building a site, say from the start that it should measure visits, so you don't have to add that later.",
+  "prompty": [
+    {
+      "slabo": "Build the site and we'll add the texts.",
+      "lepiej": "I'm ordering a company website from a web agency, and our marketing department is responsible for the content. I want to avoid getting blocked. Write a collaboration schedule as a table: who delivers what (texts, photos, logo), by when and who approves. No more than seven rows.",
+      "dlaczego": "You show the split of roles and deadlines, so nobody waits for anybody."
+    },
+    {
+      "slabo": "It should sell well.",
+      "lepiej": "I run a store with natural cosmetics and I'm ordering a new website. Goal: more orders from women aged 30 to 45. Write a brief for marketing and the web agency: who we are speaking to, what we promise, what the tone should be and which three elements of the page will affect sales the most.",
+      "dlaczego": "You give the audience and the goal, so the brief is specific, not vague."
+    }
+  ],
+  "glebiej": []
+}

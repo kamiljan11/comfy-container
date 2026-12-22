@@ -1,0 +1,27 @@
+{
+  "slug": "spam",
+  "haslo": "spam",
+  "inaczej": ["junk mail", "unsolicited messages", "email spam"],
+  "krotko": "Unwanted messages sent in bulk, usually advertising or fraud.",
+  "dluzej": "Spam is content sent out in bulk that nobody asked for: emails, texts, comments under posts, entries in contact forms. It is often used for advertising, and often to trick you into giving up data or to infect a computer. Filters judge the sender and the content, but they are imperfect: sometimes they let spam through, and sometimes they throw out an ordinary message.",
+  "poCo": "You know that spam is not only email and that a business message can also land in the spam folder.",
+  "przyAi": "AI makes it easier for spammers to write believable messages, so old tips like “full of typos” are no longer enough. Check the sender and what the message asks for. Write your own mailings so they do not look like spam.",
+  "prompty": [
+    {
+      "slabo": "Is this message spam?",
+      "lepiej": "I got an email from an unknown company offering “cooperation,” with a link to a file. I am pasting the text below without the addresses. Point out the signs that it is spam or a fraud attempt, and say what is safe to do: delete, report or reply. Write briefly.",
+      "dlaczego": "You supply the material and ask for a decision at the end, so you get a concrete step."
+    },
+    {
+      "slabo": "Write a mailing to customers.",
+      "lepiej": "I run a hair salon and want to send customers who signed up for my list a message about a promotion. Write the email so it does not look like spam: a specific subject, short, an unsubscribe link, no words in all caps and no exclamation marks. The tone should be warm and the email no longer than 120 words.",
+      "dlaczego": "You describe the readers and the requirements, so the text is for people, not for the filter."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Forms on a website are protected from spam with a honeypot field, a limit on submissions and a CAPTCHA test."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "rodo",
+  "haslo": "GDPR",
+  "inaczej": ["General Data Protection Regulation", "RODO (Polish name)"],
+  "krotko": "EU rules on protecting personal data: who may collect it and what they may do with it.",
+  "dluzej": "The GDPR (known in Poland as RODO) says that personal data is collected for a clear purpose and protected. It gives people the right to see, correct and delete their data. It applies to every company that processes the data of people in the EU, even a small one.",
+  "poCo": "In every project with customer data or AI, the GDPR question will come up. You then know that you have to settle what data, what for, how long and where. Check the details with a lawyer.",
+  "przyAi": "Data typed into a chat or processed by AI is also subject to the GDPR. Find out what data goes to the AI service, on what basis, where it is stored and whether the provider uses it to train its model.",
+  "prompty": [
+    {
+      "slabo": "What about the GDPR in my shop?",
+      "lepiej": "I run a small online shop and I collect customers' names, addresses and emails. Make a bulleted list of what to take care of under the GDPR: why I collect the data, how long I keep it and what to do when someone asks for deletion. Mark what to check with a lawyer.",
+      "dlaczego": "You ask for a list and for points for a lawyer, so you do not get false certainty."
+    },
+    {
+      "slabo": "Can I paste data into a chat?",
+      "lepiej": "I want to paste a list of customers with emails into an AI chat to prepare a mailing. I own a small company. Explain in 5 sentences what GDPR risks are involved and how to do it more safely, for example with anonymized data.",
+      "dlaczego": "You give a specific situation, so the answer is about your case."
+    }
+  ],
+  "glebiej": []
+}

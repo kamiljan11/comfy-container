@@ -1,0 +1,26 @@
+{
+  "slug": "deepfake",
+  "haslo": "deepfake",
+  "krotko": "A video, photo or voice faked by AI that looks like a real person.",
+  "dluzej": "AI can learn a face or a voice from a few recordings and show that person saying something they never said. Sometimes it is a joke or a film, but it is also a tool for scammers. The better the quality, the harder it is to tell with the naked eye.",
+  "poCo": "Before you believe a recording in which someone famous or close to you asks for money, you check it through another channel. Good quality is not proof of truth.",
+  "przyAi": "If a video or a voice asks for money or personal data, call a number you know or agree on a family password with your relatives. A realistic recording does not prove it is that person, because today such a voice can be faked.",
+  "prompty": [
+    {
+      "slabo": "Is this recording real?",
+      "lepiej": "I got a video on my phone in which a well-known doctor recommends a supplement, and I feel something is off. List what to look at to spot a deepfake: the face, the voice, the lip movement and the source. I want a short list of five things I can check in a minute, in plain language.",
+      "dlaczego": "You ask for a checklist, so you can use it right away."
+    },
+    {
+      "slabo": "How do I defend against scammers?",
+      "lepiej": "My mother gets calls from people who pretend to be family members using an artificial voice. I want her to be able to protect herself. Write a one-page guide for her: how to spot a scammer, what question to ask to test the caller and whom to call. Use plain language and short sentences.",
+      "dlaczego": "The reader and the format are clear, so the guide is ready to hand to your mother."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "The mechanism is the same as in voice cloning: a model learns a pattern from samples and generates new material."
+    }
+  ]
+}

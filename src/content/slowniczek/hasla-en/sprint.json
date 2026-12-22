@@ -1,0 +1,21 @@
+{
+  "slug": "sprint",
+  "haslo": "sprint",
+  "inaczej": ["iteration", "scrum sprint"],
+  "krotko": "A short, fixed period of team work that ends with a finished result.",
+  "dluzej": "The team agrees on what it will do in that time, works, and at the end shows the result and talks about what to improve. A sprint usually lasts from one to a few weeks, and the team sets its length once and keeps it. The scope usually does not change during a sprint.",
+  "poCo": "You know when you will see the next result and that changing your mind in the middle of a sprint has a price.",
+  "przyAi": "When a team uses AI, more code may be produced in a sprint, but checking it still matters. Agree that the result at the end must be tested, not only generated.",
+  "prompty": [
+    {
+      "slabo": "When will it be done?",
+      "lepiej": "I am ordering an app from a software company that works in sprints. I want to know when I will see the first results. Write a list of questions to ask: how long is a sprint, what will I see at the end of the first one, who decides what goes in, and what happens when I want to change the scope midway. One sentence each."
+    },
+    {
+      "slabo": "Summarize the sprint.",
+      "lepiej": "Below I am pasting notes from our last sprint. Turn them into a summary for a client who is not technical: what was done, what moves to the next sprint and what needs their decision. At most 8 sentences, in plain language.",
+      "dlaczego": "You name the reader and the format, so the summary is not a list of technical tasks."
+    }
+  ],
+  "glebiej": []
+}

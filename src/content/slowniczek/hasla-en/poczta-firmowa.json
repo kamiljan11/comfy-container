@@ -1,0 +1,27 @@
+{
+  "slug": "poczta-firmowa",
+  "haslo": "business email",
+  "inaczej": ["company email", "business email address", "business mailbox"],
+  "krotko": "An email address with your company's name after the @ sign, for example office@yourcompany.com, instead of an address from a free service.",
+  "dluzej": "After the @ sign comes your domain, usually the same as in your website's address, so a customer sees right away who a message is from. You get such email from the company that hosts your site, or from a big email provider, usually for a monthly fee. You can have several mailboxes and shared addresses, for example contact@, that the whole team receives. Business email also needs entries in the domain's settings, which make messages less likely to land in spam.",
+  "poCo": "You know how a business address differs from a personal one, and what to order when the company should look trustworthy.",
+  "przyAi": "AI will write a message to a customer, but it goes out from your address. Ask for a version to read, and send it yourself. Before you connect your email to an AI tool, check which messages it will see.",
+  "prompty": [
+    {
+      "slabo": "I want a business email.",
+      "lepiej": "I run a one-person carpentry business and I write to customers from a personal address on a free service. I want an address with my company name, for example office@mycarpentry.com. Compare simple ways to get one (email from the company that hosts my site, or a big email provider), with the pros and cons of each. Write where to check the current price list. Write without jargon.",
+      "dlaczego": "You give your situation and ask for a comparison, so it is easy to pick a solution."
+    },
+    {
+      "slabo": "My emails go to spam.",
+      "lepiej": "I send quotes from a business address, and recipients say they land in spam. My email is with the company that hosts my site. List in order what to check: the settings on my site's domain that confirm messages come from me, the content of the messages and the number of recipients at once. For each point, write where to see it in the panel and what to do when something is wrong.",
+      "dlaczego": "You ask for a checklist with the place to check, so you get steps to carry out."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Email needs DNS records: MX sends incoming messages to the mail server, and TXT entries (SPF, DKIM, DMARC) help recipients treat your messages as trustworthy."
+    }
+  ]
+}

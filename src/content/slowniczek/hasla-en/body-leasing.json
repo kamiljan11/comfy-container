@@ -1,0 +1,22 @@
+{
+  "slug": "body-leasing",
+  "haslo": "body leasing",
+  "inaczej": ["team augmentation", "staff augmentation", "outstaffing"],
+  "krotko": "Renting programmers for your team: a company supplies them and you direct their work.",
+  "dluzej": "The provider assigns specific people, and the client gives them tasks and manages them day to day. You pay for working time, not for a finished product, so responsibility for the result and the plan lies mostly with the client. In a company that carries out a project from order to handover it is the other way around, because that company answers for the result. The scope of the service depends on the contract.",
+  "poCo": "You know when renting people makes sense and when it is better to order a finished result, and who is responsible for the outcome.",
+  "przyAi": "AI will not replace managing a rented team, but it can help prepare descriptions of roles and tasks. In this kind of arrangement you set the order of work, so clear task descriptions save hours of paid time.",
+  "prompty": [
+    {
+      "slabo": "Should I hire programmers?",
+      "lepiej": "I have a small company with one programmer and I need two more people for half a year to finish an app. Explain what body leasing is and how it differs from giving a whole project to a software house. A good result is a table comparing who is responsible for the result, who directs the work and how billing works.",
+      "dlaczego": "You ask for a table of responsibility and billing, so you see the differences in cost and risk."
+    },
+    {
+      "slabo": "What questions should I ask?",
+      "lepiej": "I am talking to a company that hires out programmers. I am a business owner, not an IT manager. Put together a list of questions about the people's experience, replacement when someone is sick, the notice period and rights to the code. I need a list I can print for the meeting.",
+      "dlaczego": "You give your role and the purpose of the list, so the questions fit the meeting."
+    }
+  ],
+  "glebiej": []
+}

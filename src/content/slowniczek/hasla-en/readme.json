@@ -1,0 +1,21 @@
+{
+  "slug": "readme",
+  "haslo": "README",
+  "krotko": "The file at the top level of a project that says what it is and how to run it.",
+  "dluzej": "It is the first file a new person opens. It should say what the project is for, how to run it and where to find the rest of the information. It is usually named README.md.",
+  "poCo": "When you change contractors, the README often decides whether the new person gets going in a day or in a week.",
+  "przyAi": "AI reads the README file to understand the project, so its content affects the agent's work. Ask AI to update the file after major changes, so the next person or agent does not have to guess.",
+  "prompty": [
+    {
+      "slabo": "Describe the project.",
+      "lepiej": "With AI I finished a simple app for calculating company costs, and I want to leave it so that a stranger can find their way around. Write a README: what the project is for, how to run it step by step, how to run the tests and whom to contact with questions. In plain language, up to one page.",
+      "dlaczego": "You list the sections and the reader, so the README works for a new person."
+    },
+    {
+      "slabo": "We're handing the project to another company.",
+      "lepiej": "We are handing the maintenance of the app to a new software company. I want a smooth takeover. Ask the current team for a README that contains: a description of the system, required access and secrets, running it locally, deployment and known problems. Write this request as a polite email of up to five sentences.",
+      "dlaczego": "You list the contents and give a reason, so you get a complete document."
+    }
+  ],
+  "glebiej": []
+}

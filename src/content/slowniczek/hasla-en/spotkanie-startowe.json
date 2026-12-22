@@ -1,0 +1,22 @@
+{
+  "slug": "spotkanie-startowe",
+  "haslo": "kickoff meeting",
+  "inaczej": ["kickoff", "kick-off", "project kickoff"],
+  "krotko": "The first meeting between a client and the contractor's team, where you agree on goals, roles, working rules and next steps.",
+  "dluzej": "At a kickoff everyone hears the same thing at the same time: why the project exists and what success will be, what the scope is and what is not in it, who does what and who decides, how often you communicate and what happens in the first weeks. You also settle what access and materials the client provides. The meeting does not replace a contract or a specification, but it builds a shared understanding, so it is worth writing down what was agreed and sending it out afterward.",
+  "poCo": "You arrive with a ready list of topics and avoid the misunderstandings that otherwise surface halfway through the project.",
+  "przyAi": "Before the meeting, ask AI for a list of questions and materials to prepare, and afterward paste in your notes and ask it to write down the agreements, open questions and who is responsible. Check dates with the participants.",
+  "prompty": [
+    {
+      "slabo": "How do I prepare?",
+      "lepiej": "Next week I have a kickoff meeting with a company that will build an ordering app for me. I own a small catering business. Prepare a list: what I should bring (materials, access, decisions), what questions to ask about working rules and what I want to settle before I leave the meeting. Use plain language.",
+      "dlaczego": "You describe your business and the goal, so the list fits your situation."
+    },
+    {
+      "slabo": "Write down what we agreed.",
+      "lepiej": "I am pasting my loose notes from the kickoff meeting with the contractor. Organize them into three parts: agreements, questions that have no answer yet, and who does what by when. Mark missing dates or people as unclear instead of guessing. The result should be ready to send to the participants for confirmation.",
+      "dlaczego": "You say to mark gaps instead of guessing, so the agreements can be trusted."
+    }
+  ],
+  "glebiej": []
+}

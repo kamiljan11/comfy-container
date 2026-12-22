@@ -1,0 +1,27 @@
+{
+  "slug": "chip-ai",
+  "haslo": "AI chip",
+  "inaczej": ["AI accelerator", "Nvidia GPU"],
+  "krotko": "An electronic chip built to do a huge number of simple calculations at the same time, which is what AI runs on.",
+  "dluzej": "An ordinary processor has a few or a few dozen cores, good at many different tasks. An AI model mostly needs to multiply giant tables of numbers, which can be split into thousands of parallel operations. Graphics cards (GPUs), including those made by Nvidia, do this, and so do other accelerators built for AI. News about chip exports is about governments limiting their sale, and shortages also come from limited production of the chips and of the fast memory they need.",
+  "poCo": "You understand the news about Nvidia, export limits and shortages of components.",
+  "przyAi": "The price and availability of chips affect what using AI costs and how fast it runs. For your own model on a computer, the graphics card is what matters most.",
+  "prompty": [
+    {
+      "slabo": "Why are chips so important?",
+      "lepiej": "I read in the news that Nvidia chips are hard to get and that governments restrict their export. Explain in plain language how an AI chip differs from an ordinary processor and why ordinary computers are not enough. Write without jargon, for someone outside IT, and add one analogy together with its limits.",
+      "dlaczego": "You ask for an analogy and its limits, so you don't get an oversimplification that misleads."
+    },
+    {
+      "slabo": "Should I buy a new laptop?",
+      "lepiej": "I'm thinking of buying a laptop and I see ads with AI in the name. I plan to use chatbots in the browser and sometimes run a smaller model locally for private notes. Explain what such a label may mean, whether a special chip is needed for browser chats, and which specs to check for a local model.",
+      "dlaczego": "You describe your plan for using it, so the answer fits your needs and not the marketing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A GPU has the edge at multiplying large tables of numbers (matrices). When running models, the limit is often the amount and speed of the card's memory, not the number of calculations."
+    }
+  ]
+}

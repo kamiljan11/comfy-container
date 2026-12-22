@@ -1,0 +1,26 @@
+{
+  "slug": "python",
+  "haslo": "Python",
+  "krotko": "A popular programming language known for readable code, often used for data and AI.",
+  "dluzej": "A programmer writes commands in it in a form close to ordinary text, and a special program (the interpreter) runs them right away, with no separate step of building an application. That makes it quick to write, and a script, meaning a short program for tidying files or spreadsheets, can be a dozen lines. It has a huge collection of libraries, ready-made add-ons with code you can download, which is why it is so widely used in data analysis and AI work.",
+  "poCo": "When AI suggests a “Python script,” you know it is a short program to run on your computer, not a separate application.",
+  "przyAi": "AI often writes scripts in Python. It is a short program that runs on your computer, so before you run it, ask for a description of exactly what it will do with your files.",
+  "prompty": [
+    {
+      "slabo": "Write a Python script.",
+      "lepiej": "I run an online store and every week I manually combine two Excel tables: orders and a customer list. Write a Python script that does it for me, and explain step by step how to run it on a Windows computer. I don't code, so after each step tell me what I should see on the screen.",
+      "dlaczego": "You describe a specific task, the system and your level, so you get a script along with instructions for running it."
+    },
+    {
+      "slabo": "Why doesn't this work in Python?",
+      "lepiej": "AI gave me a Python script that shows an error message when I run it. Below I paste the whole script and the whole message. Explain in plain language what went wrong and give me a corrected version. At the end, tell me how to check that it works on my files.",
+      "dlaczego": "You paste the code and the message, so AI diagnoses the real error instead of guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Libraries installed separately for each project (a virtual environment) do not break each other's versions. For data and AI work, the staples are libraries such as pandas and NumPy."
+    }
+  ]
+}

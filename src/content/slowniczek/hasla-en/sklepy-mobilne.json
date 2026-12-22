@@ -1,0 +1,26 @@
+{
+  "slug": "sklepy-mobilne",
+  "haslo": "app store accounts",
+  "krotko": "Accounts in the App Store and Google Play, without which you cannot publish an app for phones.",
+  "dluzej": "An app available for download in the Apple and Google stores is released from a publisher account. There are usually fees, and a company account needs verification. Every version goes through the store's review, which takes time and can end in a rejection. This is extra cost and time beyond the programming itself.",
+  "poCo": "You open the accounts in your own company's name, not the contractor's, and you plan time for verification and review. Check the current fees with Apple and Google.",
+  "przyAi": "An AI will write the code of the app, but you have to deal with the store accounts, verification and review yourself. Open them in your company's name in advance and plan time for Apple and Google to check the app.",
+  "prompty": [
+    {
+      "slabo": "How do I put the app in the store?",
+      "lepiej": "I have a finished app for my gym and I want to publish it in the App Store and Google Play. List which accounts and fees are needed, what to prepare before submitting and how long approval usually takes. Give it in a table, separately for each store. Use plain language.",
+      "dlaczego": "You ask for a split between two stores, so you get a complete list."
+    },
+    {
+      "slabo": "The store rejected my app.",
+      "lepiej": "Apple rejected my company's app and the message says 'Guideline 5.1.1'. I am pasting the whole message below. Explain in plain language what it is about and what to fix before submitting again. End with a short reply to the reviewer in English.",
+      "dlaczego": "You ask for an explanation and a ready reply, so you can resubmit faster."
+    },
+    {
+      "slabo": "Who should open the account?",
+      "lepiej": "I am commissioning an app from a software company and I do not know whether the store account should be mine or theirs. Explain why it is worth having it in my company's name and what happens when the account belongs to the contractor. Give me three sentences to put in the contract.",
+      "dlaczego": "You ask for ready sentences for the contract, so you have something to bring to the meeting."
+    }
+  ],
+  "glebiej": []
+}

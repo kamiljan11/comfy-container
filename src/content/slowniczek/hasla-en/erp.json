@@ -1,0 +1,27 @@
+{
+  "slug": "erp",
+  "haslo": "ERP",
+  "inaczej": ["Enterprise Resource Planning", "ERP system"],
+  "krotko": "A large business system in which orders, warehouse, finance and production come together.",
+  "dluzej": "ERP is a system that keeps in one place the data from different departments of a company: sales, warehouse, accounting, purchasing, often HR and production. That way an order from the shop can immediately change the stock level and flow into the invoice. It usually consists of modules that a company switches on one by one. Implementation is expensive and takes a long time, because the company's processes have to be fitted to the system or the other way around.",
+  "poCo": "You know what “integration with the ERP” means in an offer: the shop or app is to exchange data with the company's main system.",
+  "przyAi": "AI can help describe what data should flow between your tool and the ERP. The connection to a specific ERP itself requires its documentation and permissions, so do not count on AI guessing the data format.",
+  "prompty": [
+    {
+      "slabo": "Connect the shop to our ERP.",
+      "lepiej": "I own a trading company, and we are ordering an integration of the shop with our ERP system. Describe in plain language what data usually flows between a shop and an ERP (orders, stock, invoices, prices) and in which direction. Then prepare a list of questions for the contractor: who is the source of truth for stock levels and what happens when the connection goes down.",
+      "dlaczego": "You ask for the direction of data flow and for questions, so you prepare for the conversation instead of guessing."
+    },
+    {
+      "slabo": "What is an ERP and do I need one?",
+      "lepiej": "We are a company of ten people with an online shop and a wholesale arm. We keep records in spreadsheets and an invoicing program. Explain what an ERP would give us in practice, when it makes sense and when a smaller program is enough. Present arguments for and against, without persuading me to buy.",
+      "dlaczego": "You ask for arguments for and against, so you get an assessment, not encouragement."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "An ERP integration is usually done through an API, exchange files (for example CSV) or a message queue. You need to set the source of truth for each piece of data and a way of handling conflicts and retries."
+    }
+  ]
+}

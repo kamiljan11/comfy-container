@@ -1,0 +1,22 @@
+{
+  "slug": "strategie-wdrozen",
+  "haslo": "deployment strategies",
+  "inaczej": ["rollout strategies", "release strategies"],
+  "krotko": "Ways of releasing a new version so that any bug touches as few people as possible.",
+  "dluzej": "Canary: the new version goes first to a small share of users, and if all is well, to everyone. Blue-green: a second, ready version stands next to the running one, you switch traffic over in one move, and if there is trouble you switch back.",
+  "poCo": "For a system that cannot go down, you ask how the team releases a new version and how fast it can roll back.",
+  "przyAi": "AI can release a change to all users at once. Ask for a plan that first touches a small group and allows a quick rollback to the previous version.",
+  "prompty": [
+    {
+      "slabo": "Release the new version.",
+      "lepiej": "I am a tech lead. We are rolling out a big change in an app with a few thousand users. Propose a deployment strategy that limits the effect of a possible bug: compare a gradual rollout (canary) with blue-green. Answer with a table: strategy, cost, speed of rollback, when to choose it.",
+      "dlaczego": "You give the scale and the goal, so the comparison leads to a decision."
+    },
+    {
+      "slabo": "Will the site be down during the release?",
+      "lepiej": "I am ordering an app for my company and I want customers to see no interruption during releases. Write questions for the software company: how do they deploy without downtime, how fast can they undo a change and do they deploy outside peak hours. Four questions, businesslike.",
+      "dlaczego": "You ask about downtime and rollback, so you get concrete commitments."
+    }
+  ],
+  "glebiej": []
+}

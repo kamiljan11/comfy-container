@@ -1,0 +1,22 @@
+{
+  "slug": "system-operacyjny",
+  "haslo": "operating system",
+  "inaczej": ["OS"],
+  "krotko": "The program that starts a computer, manages its parts and lets you run other programs.",
+  "dluzej": "The operating system sits between the hardware and the programs. It looks after memory and the disk, shows windows, and passes your clicks and typing to programs. The most common are Windows, macOS and Linux on computers, and Android and iOS on phones. A program made for one system usually will not run on another without a separate version, which is why download pages ask which one you have.",
+  "poCo": "You know which system you have, and you can pick the right version of a program to download or describe your situation to someone who is helping you.",
+  "przyAi": "Instructions from AI differ by system: different commands, different paths, different shortcuts. Start your request with a sentence saying which system and which version you have, because then the answer is usable right away.",
+  "prompty": [
+    {
+      "slabo": "How do I install this program?",
+      "lepiej": "I have a laptop with Windows 11 and I am not a technical user. I want to install a photo editing program, and on the download page I see several versions of the installer. Tell me how to check what processor my computer has (regular or ARM) and which version to download. Describe the steps using the names of the buttons.",
+      "dlaczego": "You give your system and your level, so you get steps that match your screen."
+    },
+    {
+      "slabo": "I can't open a file.",
+      "lepiej": "I received a file with a .dmg extension from a client and I have a Windows computer. Explain which system this file is for and what I can do to use it or replace it. Then ask me what I need it for.",
+      "dlaczego": "You describe the file and your system, so the AI explains the cause instead of guessing."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "story-points",
+  "haslo": "story points",
+  "krotko": "Points the team uses to rate the size of tasks. Velocity is the total of points finished in a sprint.",
+  "dluzej": "Instead of guessing hours, the team compares tasks with each other: this one is roughly twice as big as that one. After a few sprints you can see the average number of points the team finishes, which is the velocity. This makes it possible to roughly predict how much work is left. Points are not hours, and you do not compare different teams with them.",
+  "poCo": "When a team talks about points, you know it is a relative estimate, not a promise of time or price.",
+  "przyAi": "When you ask AI to break a project into tasks and points, you get a relative estimate, not a promise of time. Treat it as a starting point for a conversation with the team.",
+  "prompty": [
+    {
+      "slabo": "How long will it take?",
+      "lepiej": "A software company prices my tasks in story points and I do not know what that means for me. Explain in plain language how a deadline follows from points and velocity. Add what must not be inferred from them (hours, price, judging people) and five questions I can ask to judge whether their estimates are reliable.",
+      "dlaczego": "You get both an explanation and the limits of what you must not conclude from it."
+    },
+    {
+      "slabo": "Estimate these tasks.",
+      "lepiej": "Below I am pasting a list of 8 tasks for our app. Give each one points (1, 2, 3, 5, 8) according to how big it is compared with the others, and add one sentence of reasoning to each. Mark the tasks where information is missing, because I will estimate them with the team.",
+      "dlaczego": "You ask for a first proposal that the team can correct."
+    }
+  ],
+  "glebiej": []
+}

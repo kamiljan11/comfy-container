@@ -1,0 +1,26 @@
+{
+  "slug": "test-jednostkowy",
+  "haslo": "unit test",
+  "krotko": "A small automated test that checks one piece of a program on its own, for example one function.",
+  "dluzej": "A programmer writes a short piece of code that calls a function with sample data and compares the result with what was expected. Tests are run after every code change, often automatically, and report that something has stopped working. A unit test runs fast because it needs neither the whole app nor the internet. On the other hand, it does not check whether the pieces work well together. Other kinds of tests do that.",
+  "poCo": "You know what “test coverage” means and why it is worth asking AI for tests along with the code.",
+  "przyAi": "When you ask AI for a function, ask for unit tests for it too. When you later have it change something, running the tests quickly shows whether the earlier behavior still works.",
+  "prompty": [
+    {
+      "slabo": "Add tests.",
+      "lepiej": "I have a function that calculates a discount for customers: 10 percent above 500 PLN and 15 percent for regular customers. Write unit tests that check the ordinary cases and the edge cases: exactly 500 PLN, an amount of zero, missing data. The reason: I do not want a price list change to quietly break the calculation. Below the code, describe what each test checks.",
+      "dlaczego": "You give the rules and the edge cases, so the tests check what matters."
+    },
+    {
+      "slabo": "The test fails.",
+      "lepiej": "One of my unit tests reports an error after AI changed the code. I paste the test, the function and the message below. Decide whether the error is in the function or the test is outdated, and give your reasons. Do not change the test just to make it pass.",
+      "dlaczego": "You forbid fitting the test to wrong code, so you get a real diagnosis."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "External dependencies (a database, the network) are replaced with mocks so the test is fast and repeatable. The value comes from tests of behavior, not from the number of lines covered."
+    }
+  ]
+}

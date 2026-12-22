@@ -1,0 +1,27 @@
+{
+  "slug": "react",
+  "haslo": "React",
+  "inaczej": ["React.js", "ReactJS"],
+  "krotko": "A library for building websites and web apps from ready-made, reusable interface blocks.",
+  "dluzej": "A developer describes how a page looks as a set of components, for example a button, a product card, a cart. A component can remember its state, and when the data changes, React refreshes it on the screen by itself. The same block can be used in many places. It was created at Meta (formerly Facebook) and is one of the most popular tools for interfaces. React itself handles only the view, and the rest of the app is put together from other tools.",
+  "poCo": "When AI suggests an “app in React,” you know the screen will be made of components and that you will find many developers who know it.",
+  "przyAi": "AI very often suggests React for sites and apps. Knowing that, you can ask for a simpler solution if you only need a few pages, and ask why this particular technology.",
+  "prompty": [
+    {
+      "slabo": "Make me a website in React.",
+      "lepiej": "I run a hair salon and I want a website with a price list, a gallery and a booking form. Build it in React with a separate component for each section, so later changes to the price list are easy. Also tell me which files I will change when I edit prices. The site must work on a phone.",
+      "dlaczego": "You say what you will change later, so AI splits the page into components with that in mind."
+    },
+    {
+      "slabo": "The component doesn't refresh.",
+      "lepiej": "In my React app, when I click a button, the counter in the cart does not change. I paste the component below. Explain how React manages state in this place, point out the bug and fix the code. Add one sentence on how to avoid this kind of bug in other components.",
+      "dlaczego": "You ask for an explanation of how state works, so you understand the cause and don't just get a patch."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "React compares the new description of the screen with the old one (the virtual DOM) and changes only the differences in the browser. For a full app you add routing, data fetching and server rendering, for example in Next.js."
+    }
+  ]
+}

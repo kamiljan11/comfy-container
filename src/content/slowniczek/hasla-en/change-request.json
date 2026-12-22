@@ -1,0 +1,21 @@
+{
+  "slug": "change-request",
+  "haslo": "change request",
+  "krotko": "A formal request to change a scope that is already agreed in the contract.",
+  "dluzej": "After a scope is signed, a new idea comes up. You record it as a change request, or CR for short: what changes, what it costs and how it affects the deadline. The contractor starts work only after you agree.",
+  "poCo": "It protects both sides: you know what you will pay, and the contractor does not work for free on things outside the contract.",
+  "przyAi": "A new idea thrown in during work with AI quickly grows the scope. With a contractor who uses AI, every change outside the agreement is a separate item with a price and a deadline, written down before they do it.",
+  "prompty": [
+    {
+      "slabo": "Add an Excel export too.",
+      "lepiej": "We have a contract with a software house for a customer portal, and during the work I want to add exporting reports to Excel. Write a message to the contractor in which you call this a change request and ask for an estimate in hours, the effect on the deadline, and what, if anything, would drop out of the scope. Polite tone, six sentences at most.",
+      "dlaczego": "The message covers three specific things, so the reply will too."
+    },
+    {
+      "slabo": "Why is this extra?",
+      "lepiej": "The contractor wants to charge extra for a feature I consider part of the project. Below I paste an excerpt of the contract and the specification. Check whether the text shows the feature is outside the scope, and quote the clause you rely on. If the clauses are missing, say so plainly, because whether I file this as a change request depends on it.",
+      "dlaczego": "You ask for a quote from the source, so the answer is easy to check."
+    }
+  ],
+  "glebiej": []
+}

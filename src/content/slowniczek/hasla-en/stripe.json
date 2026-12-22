@@ -1,0 +1,27 @@
+{
+  "slug": "stripe",
+  "haslo": "Stripe",
+  "inaczej": ["Stripe Checkout", "Stripe payments"],
+  "krotko": "A service for accepting card and other payments that shops and apps connect to their sites.",
+  "dluzej": "Stripe is an online payment processor. With the standard Stripe forms, card numbers go straight to Stripe, and your program is told whether the payment succeeded. A programmer connects this through an interface (API) and webhook notifications. The account has a test mode with separate keys and test cards, so purchases can be tried without real money. Stripe charges a fee per transaction, and the available payment methods depend on the country.",
+  "poCo": "You understand what you are ordering when someone says “we will plug in Stripe,” and you know how to test it safely.",
+  "przyAi": "AI will gladly write payment code, but the Stripe secret key must not go into the chat or into the code of the page. Ask for test mode and live mode to be kept apart, and try a payment with a test card before release.",
+  "prompty": [
+    {
+      "slabo": "Add Stripe payments.",
+      "lepiej": "I am building a small online shop that sells workshops with AI and I want to take payments through Stripe. First describe in plain language which steps I take in the Stripe dashboard and which the code takes. We work in test mode only. Keep the secret key in an environment variable and tell me where to set it, because I do not want to paste it in the chat.",
+      "dlaczego": "You set test mode and a place for the key, with a reason, so the code is safer."
+    },
+    {
+      "slabo": "Why doesn't the payment work?",
+      "lepiej": "After a payment with a Stripe test card, the customer returns to my site, but the order does not change status to paid. I use webhooks. I am pasting a piece of the handler code and a message from the logs below. Name the three most likely causes, starting with checking the notification signature, and say how to confirm each. If something is not visible in the code, say what piece you need.",
+      "dlaczego": "You give code, a message and an order of checks, so the diagnosis rests on facts."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A payment moves through set states (for example created, paid, refunded). Each notification is handled so that repeating it changes nothing, because it may arrive more than once."
+    }
+  ]
+}

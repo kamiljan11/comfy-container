@@ -1,0 +1,31 @@
+{
+  "slug": "format-obrazu",
+  "haslo": "image format (JPG, PNG, WebP)",
+  "inaczej": ["image file format", "JPEG", "image file type"],
+  "krotko": "The way a photo or graphic is saved in a file. It decides the file size and whether the background can be transparent.",
+  "dluzej": "JPG fits photos into a small file, but saving it loses some detail and it has no transparency. PNG keeps sharp edges, text and logos and allows a transparent background, but photos in it are large. WebP is a newer format that usually gives a smaller file at similar quality and supports transparency. Saving in a lossy format like JPG with strong compression visibly worsens the image.",
+  "poCo": "You match the format to the job: JPG for photos, PNG for logos, WebP for a site that should load fast.",
+  "przyAi": "Image generators return files in different formats, and sites and services have size limits. Say where the image will go and ask for a suitable format and size. A file that is too large may be rejected when you upload it to a chat.",
+  "prompty": [
+    {
+      "slabo": "Make the photo smaller.",
+      "lepiej": "I run an online ceramics shop with 40 product photos in PNG, each a few megabytes, so the site loads slowly. Explain which format they are worth converting to and why, how to set the quality so no difference shows, and give a simple way to do it in bulk on a Windows computer. Keep it short, step by step.",
+      "dlaczego": "You give numbers and the system, so you get instructions that fit you."
+    },
+    {
+      "slabo": "Make a logo.",
+      "lepiej": "I need a logo for my yoga studio for two uses: on a website with a white background and on a dark T-shirt. Before you generate an image, tell me which format I should get so the background is transparent, and how to check that the file has it. Then prepare a description: a simple lotus mark, two colors, no fine details.",
+      "dlaczego": "You ask about the format before generating, so you will not get a logo with a white background that has to be cut out."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "SVG is a vector format: it describes shapes, not pixels, so a logo scales without losing sharpness. AVIF is also used on sites, and images should be loaded at a size matched to the screen."
+    },
+    {
+      "poziom": 3,
+      "tekst": "At large scale, images are served by a CDN, and many of them change format and size on the fly. Image size affects Core Web Vitals, especially the time it takes to show the largest element."
+    }
+  ]
+}

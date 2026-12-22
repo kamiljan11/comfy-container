@@ -9,8 +9,8 @@ import {
   type RefObject,
 } from "react";
 import { ENTRIES, getEntry } from "../../content/slowniczek";
-import { mapa } from "../../content/slowniczek/pl";
-import { CATEGORIES, CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
+import { CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
+import { useDict } from "./useDict";
 import {
   buildGraph,
   countBySteps,
@@ -111,6 +111,8 @@ export function MapView({
   entryLink: (slug: string, label: string) => ReactNode;
   backLink: ReactNode;
 }) {
+  const d = useDict();
+  const { mapa } = d.t;
   const { picked, setPicked, pickByTyping, clear, cardTitle, findInput } = usePick(initial);
   const [shown, setShown] = useState<Shown>(new Set(CATEGORY_IDS));
   const [zoom, setZoom] = useState(0);
@@ -127,7 +129,7 @@ export function MapView({
   };
   const onFind = (value: string) => {
     setQuery(value);
-    const hit = ENTRIES.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
+    const hit = d.entries.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
     if (!hit || hit.slug === picked) return;
     // a word asked for by name is shown even if its category was hidden
     if (!shown.has(hit.kategoria)) setShown(new Set([...shown, hit.kategoria]));
@@ -169,6 +171,7 @@ export function MapView({
 
 /** How far the dictionary reaches, and the rule for when to stop adding words. */
 function Reach({ backLink }: { backLink: ReactNode }) {
+  const { mapa } = useDict().t;
   return (
     <section className="slw-map-reach">
       <h2>{mapa.reachTitle}</h2>
@@ -187,9 +190,12 @@ function MapTools(props: {
   shown: Shown;
   toggle: (c: CategoryId) => void;
 }) {
+  const d = useDict();
+  const { mapa } = d.t;
   const listId = useId();
   const wanted = props.query.trim().toLowerCase();
-  const noSuchWord = wanted !== "" && !ENTRIES.some((e) => e.haslo.toLowerCase().includes(wanted));
+  const noSuchWord =
+    wanted !== "" && !d.entries.some((e) => e.haslo.toLowerCase().includes(wanted));
   return (
     <div className="slw-map-tools">
       <div className="slw-map-find">
@@ -207,7 +213,7 @@ function MapTools(props: {
           {noSuchWord ? mapa.noSuchWord : mapa.findHint}
         </small>
         <datalist id={listId}>
-          {ENTRIES.map((e) => (
+          {d.entries.map((e) => (
             <option key={e.slug} value={e.haslo} />
           ))}
         </datalist>
@@ -217,7 +223,7 @@ function MapTools(props: {
         {CATEGORY_IDS.map((c) => (
           <label key={c} className="slw-chip">
             <input type="checkbox" checked={props.shown.has(c)} onChange={() => props.toggle(c)} />
-            <span>{CATEGORIES[c].label}</span>
+            <span>{d.t.categories[c].label}</span>
           </label>
         ))}
       </fieldset>
@@ -226,6 +232,7 @@ function MapTools(props: {
 }
 
 function ZoomButtons({ zoom, setZoom }: { zoom: number; setZoom: (z: number) => void }) {
+  const { mapa } = useDict().t;
   return (
     <div className="slw-map-zoom" role="group" aria-label={mapa.zoom}>
       {/* aria-disabled, not disabled: a disabled button drops the keyboard focus to the page */}
@@ -264,6 +271,7 @@ type DrawingProps = {
 
 /** The picture: all links, the links of the picked entry, the points and their names. */
 function Drawing({ picked, near, shown, zoom, setPicked }: DrawingProps) {
+  const { mapa } = useDict().t;
   /** A click or tap anywhere on the drawing picks the nearest visible point, if one is close. */
   const onClick = (ev: MouseEvent<SVGSVGElement>) => {
     const box = ev.currentTarget.getBoundingClientRect();
@@ -296,9 +304,10 @@ function Drawing({ picked, near, shown, zoom, setPicked }: DrawingProps) {
 }
 
 function Dots({ picked, near, shown }: Pick<DrawingProps, "picked" | "near" | "shown">) {
+  const d = useDict();
   return POINTS.map((p) => {
     const on = p.slug === picked;
-    const e = getEntry(p.slug)!;
+    const e = d.get(p.slug)!;
     const dim = !shown.has(e.kategoria) || (picked !== null && !on && !near.has(p.slug));
     return (
       <circle
@@ -317,9 +326,10 @@ function Dots({ picked, near, shown }: Pick<DrawingProps, "picked" | "near" | "s
 }
 
 function Names(props: Pick<DrawingProps, "picked" | "near" | "shown"> & { zoomed: boolean }) {
+  const d = useDict();
   const { picked, near, shown, zoomed } = props;
   return POINTS.map((p) => {
-    const e = getEntry(p.slug)!;
+    const e = d.get(p.slug)!;
     const named = isNamed({
       isPicked: p.slug === picked,
       isNeighbour: near.has(p.slug),
@@ -344,6 +354,7 @@ function Names(props: Pick<DrawingProps, "picked" | "near" | "shown"> & { zoomed
 }
 
 function Legend() {
+  const { mapa } = useDict().t;
   return (
     <ul className="slw-map-legend" aria-label={mapa.legend}>
       {COUNTS.map((n, d) => (
@@ -365,7 +376,9 @@ function Card(props: {
   cardTitle: RefObject<HTMLHeadingElement | null>;
   entryLink: (slug: string, label: string) => ReactNode;
 }) {
-  const entry = props.picked ? getEntry(props.picked) : undefined;
+  const d = useDict();
+  const { mapa } = d.t;
+  const entry = props.picked ? d.get(props.picked) : undefined;
   if (!entry) {
     return (
       <section className="slw-map-card">
@@ -379,7 +392,7 @@ function Card(props: {
         {entry.haslo}
       </h2>
       <p className="slw-map-meta">
-        {CATEGORIES[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug))}{" "}
+        {d.t.categories[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug))}{" "}
         {mapa.links(props.near.size)}.
       </p>
       <p className="slw-short">{entry.krotko}</p>
@@ -394,7 +407,7 @@ function Card(props: {
         {[...props.near].map((slug) => (
           <li key={slug}>
             <button type="button" className="slw-map-jump" onClick={() => props.setPicked(slug)}>
-              {getEntry(slug)!.haslo}
+              {d.get(slug)!.haslo}
             </button>
           </li>
         ))}

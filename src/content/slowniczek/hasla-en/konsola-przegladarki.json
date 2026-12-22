@@ -1,0 +1,27 @@
+{
+  "slug": "konsola-przegladarki",
+  "haslo": "browser console (DevTools)",
+  "inaczej": ["DevTools", "developer tools", "JavaScript console"],
+  "krotko": "A panel in the browser that shows a page's messages and errors and lets you look inside it.",
+  "dluzej": "You open it with the F12 key on Windows, with Cmd+Option+I on a Mac, or from the browser menu. The Console tab shows messages the page sends, including errors from the program running in the browser. Other tabs show the page's code and its connections to the server. When something on a page doesn't work, it is often the first place with a hint about what happened.",
+  "poCo": "You know where to get the error message AI needs in order to help, and that all you have to do is copy it.",
+  "przyAi": "AI can't see your screen, so it will ask for the text of the error from the console. Copy the whole red message, with the file name and line number it gives. The network tab can also show login details and passwords, so don't paste those into a chat.",
+  "prompty": [
+    {
+      "slabo": "The site is not working.",
+      "lepiej": "I built a workshop sign-up page with AI, and nothing happens when I click “Submit”. I opened the browser console (F12) and I am pasting the whole red message below. Explain in plain language what it means, which file holds the cause and how to fix it. After the change, tell me what to check.",
+      "dlaczego": "The whole message and a request for a check give a concrete diagnosis."
+    },
+    {
+      "slabo": "How do I open the console?",
+      "lepiej": "I work on a Windows computer with the Chrome browser. AI asked me for an error from the console, and I have never opened it. Describe step by step how to open it, which tab to look in for errors and how to copy the message. Also add what not to paste into the chat if I see passwords there.",
+      "dlaczego": "You give your system and browser, so the steps match your screen."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The Network tab shows every request the page makes to the server, with the response code and the time. It is the basic tool for finding errors on the API side."
+    }
+  ]
+}

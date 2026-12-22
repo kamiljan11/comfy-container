@@ -1,0 +1,26 @@
+{
+  "slug": "monitoring",
+  "haslo": "monitoring",
+  "krotko": "Constantly checking that a system works, and sounding an alarm when it stops.",
+  "dluzej": "A program regularly checks the website, the server and the most important functions, for example whether an order can be placed. When something departs from normal, it sends a notification. That way you hear about an outage from the system, not from a customer.",
+  "poCo": "Before the system reaches customers, you ask who will get the alarm and at what hours.",
+  "przyAi": "An application built with AI can stop working at night and nobody will know. Before launch, ask who will get the alarm, how fast, and what exactly is being checked.",
+  "prompty": [
+    {
+      "slabo": "Is the site working?",
+      "lepiej": "I run an online store and I'm afraid the site will go down at night and I'll find out in the morning. Explain how to set up monitoring: what to check (the site, the cart, payment), how often, and how to get notifications on my phone. Point to a free or cheap tool. Five steps at most.",
+      "dlaczego": "You describe the worry and the result you want, so you get a setup fitted to a store."
+    },
+    {
+      "slabo": "(to a software agency) What happens after launch?",
+      "lepiej": "I'm ordering an application for my company from a software company. I want us to know about an outage before customers do. Write an inquiry about monitoring after launch: what is monitored, who gets the alarms, how quickly they respond and what I will get in a report. Polite, six sentences at most.",
+      "dlaczego": "You ask about response time and the report, so you know what you can count on."
+    },
+    {
+      "slabo": "Too many alarms.",
+      "lepiej": "Our monitoring system sends dozens of alarms a day and most of them mean nothing, so the team ignores them. Suggest how to sort them out: which alarms need an immediate response, which can be collected in a daily report, and which to remove. Answer with a table with thresholds.",
+      "dlaczego": "You ask for a split by urgency, so an important alarm does not get lost in the noise."
+    }
+  ],
+  "glebiej": []
+}

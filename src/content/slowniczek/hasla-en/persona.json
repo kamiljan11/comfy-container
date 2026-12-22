@@ -1,0 +1,26 @@
+{
+  "slug": "persona",
+  "haslo": "persona",
+  "krotko": "A role you give the AI at the start of a prompt.",
+  "dluzej": "“You are an experienced accountant” makes the AI speak like someone from that field and pay attention to different things. It still knows the same things: what changes is the way it speaks and what it notices. A doctor persona does not turn AI into a doctor.",
+  "poCo": "The same request gets an answer at your level: for a child, for a customer or for a specialist.",
+  "przyAi": "A role in the prompt changes the style and what the AI pays attention to, but it adds no knowledge and no guarantee. For important matters, such as law or health, still check the answer with a real professional.",
+  "prompty": [
+    {
+      "slabo": "Explain to me what inflation is.",
+      "lepiej": "You are a first-grade teacher. Explain to my daughter what inflation is, using candy as the example. It should be five short sentences, because she is seven and gets bored fast.",
+      "dlaczego": "The role and the audience set the language of the answer."
+    },
+    {
+      "slabo": "Check my lease.",
+      "lepiej": "You are a meticulous lawyer who specializes in rentals. I'm renting my first apartment and I'm pasting the lease below. List the points worth asking about before signing, and next to each one briefly say why. Write the questions and comments in plain language, because they are questions to a person, not a verdict.",
+      "dlaczego": "AI helps prepare the questions, and a human makes the decision."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Separate reviewer agents: one looks at security, another at data, a third at appearance."
+    }
+  ]
+}

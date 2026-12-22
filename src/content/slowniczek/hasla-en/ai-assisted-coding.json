@@ -1,0 +1,26 @@
+{
+  "slug": "ai-assisted-coding",
+  "haslo": "AI-assisted coding",
+  "krotko": "Programming where AI writes the code and a person directs it and checks the result.",
+  "dluzej": "You describe in words what should be built, the AI proposes code, and you read it, run it and correct it. This is not the same as handing everything to the AI and not looking. The person stays responsible for what reaches people.",
+  "poCo": "You know that code from AI must be checked like code from a person. Talking with a software company about who is responsible for what then gets simpler.",
+  "przyAi": "When you tell the AI what to build, you are responsible for whether it works. Ask for small steps, run the result after each one and have the AI explain what it changed. Code that nobody understood is hard to fix later.",
+  "prompty": [
+    {
+      "slabo": "Write me an invoice program.",
+      "lepiej": "I own a small renovation company and I do not program myself, but I want to build a simple invoicing program with AI. I want you to work step by step: first show a plan, then write code one piece at a time, and after each piece tell me in plain language how to check it. Before you start, ask me questions if anything is missing.",
+      "dlaczego": "You ask for work in stages, so you can check each piece of code."
+    },
+    {
+      "slabo": "Fix this code.",
+      "lepiej": "A friend and I run an online shop, and AI wrote our code. Below I paste a function that calculates shipping cost, and it sometimes gives the wrong amount. Find the cause, fix only that function and add two tests that check the boundary amounts. At the end list in three points what you changed, so I can review it before we deploy.",
+      "dlaczego": "You limit the scope and ask for tests, so nothing changes silently."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "On a larger team this is a process: code review, tests in CI and a clear split between what the AI may change and what only a person may change."
+    }
+  ]
+}

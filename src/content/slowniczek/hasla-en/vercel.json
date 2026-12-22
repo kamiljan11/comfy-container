@@ -1,0 +1,21 @@
+{
+  "slug": "vercel",
+  "haslo": "Vercel",
+  "krotko": "A service that puts your website on the internet and publishes a new version of it by itself after every change in the code.",
+  "dluzej": "You connect Vercel to a code repository, for example on GitHub. After every change, the service builds the site from the new code and publishes it. Changes from a working branch get their own preview address, so you can look at them before they reach the version your customers see. The company Vercel also develops the Next.js framework and its service works best with it, but it hosts other kinds of sites too.",
+  "poCo": "You understand where the preview address in a message from a programmer or AI comes from and what “it deployed” means. You also know that the domain and keys are set in the service's dashboard.",
+  "przyAi": "When AI builds your site in Next.js, it often suggests publishing on Vercel. Ask for the steps to connect the repository and a list of variables to enter in the dashboard, because without them the build may fail or the site may work without some features.",
+  "prompty": [
+    {
+      "slabo": "Put my site on Vercel.",
+      "lepiej": "I built a simple company website in Next.js with AI and I keep it on GitHub. I want to publish it on Vercel under my own domain. Describe step by step what to click in the dashboard and what to enter in the environment variables. Also tell me how to look at a change at a preview address before it goes to my domain. I am a beginner.",
+      "dlaczego": "You say what you have and what you want, so you get steps for your situation."
+    },
+    {
+      "slabo": "The site does not work after deployment.",
+      "lepiej": "My Next.js site built on Vercel without errors, but when I open it I see a blank page or an error. I am pasting the build log and the error text from the browser below. Point out the three most likely causes, starting with the most common, and how to check each in the Vercel dashboard.",
+      "dlaczego": "The log and the error narrow the diagnosis, and asking for an order gives a checking plan."
+    }
+  ],
+  "glebiej": []
+}

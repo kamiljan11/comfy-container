@@ -1,0 +1,27 @@
+{
+  "slug": "dane-testowe",
+  "haslo": "test data",
+  "inaczej": ["mock data", "sample data", "demo data"],
+  "krotko": "Made-up data on which you check a program, so you do not touch real customers and orders.",
+  "dluzej": "For a demo or a test, a program needs something to display: customers, orders, products. Instead of copying real people, test data is created, sometimes by hand and often by a script or an AI. Good test data also includes extreme cases: a very long surname, an empty value, Polish letters, an order worth zero PLN. Copies of real data can still be personal data and are covered by the same protection rules.",
+  "poCo": "You can ask an AI for realistic data for a demo, and you know that real customer data should not be pasted into tests without thought.",
+  "przyAi": "AI will quickly generate hundreds of made-up records, but of the kind you describe. List the cases to check, edge cases too, or you will get only pretty rows that detect nothing.",
+  "prompty": [
+    {
+      "slabo": "Add some sample data.",
+      "lepiej": "I'm showing a customer a demo of an online shop and I need test data in CSV format: 30 products with prices, 10 customers and 15 orders. Names and addresses should be local and made up, so they don't match real people. Add a few edge cases: a very long product name, a price of zero and an order without an address.",
+      "dlaczego": "You give numbers, the format and the extreme cases, so the data really tests the program."
+    },
+    {
+      "slabo": "Use my company's data for tests.",
+      "lepiej": "I want to test a new orders panel on realistic data, but I have only an export of real customers. Explain how to prepare test data from it by changing names, emails and phone numbers, and how to check that nothing from the original is left. Write it as a short list of steps.",
+      "dlaczego": "You ask for a safe way to prepare the data and a final check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Reproducible test data (seed data) is created by a script that gives the same set every time, so automated tests give comparable results. When the data is random, the generator should be run with a fixed random seed so that the set is repeatable."
+    }
+  ]
+}

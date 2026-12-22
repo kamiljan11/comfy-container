@@ -1,0 +1,27 @@
+{
+  "slug": "plik-w-czacie",
+  "haslo": "chat attachment",
+  "inaczej": ["file upload", "uploaded file"],
+  "krotko": "A document, photo or spreadsheet uploaded into a conversation so the AI can read it.",
+  "dluzej": "The technical term is attachment. In many chats you can drop in a PDF, a photo of a document, a spreadsheet or a presentation, usually through a paperclip or plus icon. The AI reads the content and answers on that basis. It may misread something, especially from a blurry photo.",
+  "poCo": "You save retyping and get a summary, but you check important numbers against the original, and you do not upload personal data without need.",
+  "przyAi": "AI reads the attachment, but it may miss a table, garble a number or answer from general knowledge instead of from the document. Ask it to point to the passage the answer comes from, and check it.",
+  "prompty": [
+    {
+      "slabo": "What is in this file?",
+      "lepiej": "I'm uploading the lease for my business premises below. I want to understand what is important in it. Summarize it in five points in plain language: amounts, deadlines, notice and penalties. If something is not in the document, say so directly and do not guess.",
+      "dlaczego": "You say what to pull out and forbid guessing, so the summary can be checked."
+    },
+    {
+      "slabo": "Read the invoice.",
+      "lepiej": "I'm uploading a photo of an invoice from a supplier. List from it in a table: the seller's name, the invoice number, the date, the gross amount and the payment deadline. If a field is illegible, leave it empty and mark it. I need this for my company's cost spreadsheet.",
+      "dlaczego": "You ask for specific fields and for illegible ones to be handled, so the data fits a spreadsheet."
+    },
+    {
+      "slabo": "I'm uploading a document with personal data.",
+      "lepiej": "I want to upload an employment contract into the chat to check its terms. Before I do, tell me how best to cover the personal data (name, PESEL, which is the Polish national ID number, address) so the content can still be assessed. Give a simple method in four steps.",
+      "dlaczego": "You ask about protecting the data before uploading, so the file is safe and the analysis is possible."
+    }
+  ],
+  "glebiej": []
+}

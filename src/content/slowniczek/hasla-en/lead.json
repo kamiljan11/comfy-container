@@ -1,0 +1,27 @@
+{
+  "slug": "lead",
+  "haslo": "lead",
+  "inaczej": ["sales lead"],
+  "krotko": "A person or company that left contact details or showed interest in your offer, so you can get in touch.",
+  "dluzej": "A lead is contact details plus a sign of interest, such as a filled-in form, a sign-up for a trial class or a request for a quote. A lead is not yet a customer: it is someone worth talking to. Companies define a “hot” lead differently, so when you talk to an agency, ask what the word means to them. You may use the contact for the purpose the person expects, for example to answer a request for a quote. In the EU, sending them ads usually requires separate consent.",
+  "poCo": "You understand campaign reports and agency offers where what counts is the cost per lead, not just the click.",
+  "przyAi": "When you ask AI for ad copy, a form or a message to a contact, say who you want to reach. Don't paste other people's contact details into a chat without need or a legal basis.",
+  "prompty": [
+    {
+      "slabo": "Write a message to my contacts.",
+      "lepiej": "I run a dance school. Ten people signed up for a trial class last week, but only three came back. Write a short, warm message to those who didn't come back, asking about their impressions and offering another date. It should be up to four sentences, with no pressure and no promises I can't keep. I will send it only to people who agreed to be contacted.",
+      "dlaczego": "The situation, length and tone, plus the note about consent, give you a message you can send."
+    },
+    {
+      "slabo": "How do I get leads?",
+      "lepiej": "I run a small accounting firm in Rzeszow. Suggest five ways customers can leave me their contact details on my website (a form, booking a call, downloading a guide), and for each one say what consent question has to be added and what to ask so I can later tell serious inquiries from random ones. Answer as a short list.",
+      "dlaczego": "The AI gets a goal and a constraint (consent), so it gives ideas that can be put in place within the rules."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Leads are usually stored in a CRM-type system together with their source (campaign, website, referral). That lets you count which activities bring contacts, which end in a sale and how much one lead costs."
+    }
+  ]
+}

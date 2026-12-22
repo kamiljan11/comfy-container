@@ -1,0 +1,27 @@
+{
+  "slug": "waf",
+  "haslo": "WAF",
+  "inaczej": ["Web Application Firewall"],
+  "krotko": "A firewall at the entrance to a website that filters out malicious traffic.",
+  "dluzej": "WAF stands for Web Application Firewall. It stands in front of the site and checks who is sending what: it blocks known attacks and bots that flood the site with requests. Usually you can also set limits on requests from a single address. It will sometimes block a real user too, so the rules have to be tuned.",
+  "poCo": "When someone attacks a form or a bot is clogging the site, you ask about a WAF and rate limits. You also ask what will happen to real users.",
+  "przyAi": "When bot traffic reaches an app made with AI, especially in forms and search, the app itself does not always filter it out. Ask whether a firewall and request limits stand in front of it.",
+  "prompty": [
+    {
+      "slabo": "The site is under attack.",
+      "lepiej": "We run an online store and the logs show thousands of strange requests to the login page. Propose WAF rules that will limit this traffic: a limit on attempts, blocks by address and filters for known attacks. I want real customers not to be blocked, so add a way to check for false alarms.",
+      "dlaczego": "You mention the risk of blocking customers, so the rules are careful."
+    },
+    {
+      "slabo": "The WAF is blocking my customers.",
+      "lepiej": "After turning on the WAF, some customers get a 403 error when placing an order. I am pasting a fragment of the log with the blocked requests below. Point out the rule that blocks them and propose an exception that does not open the door to attackers. Tell me how to test it before deployment.",
+      "dlaczego": "You ask for an exception without weakening protection, so you combine security with usability."
+    },
+    {
+      "slabo": "Is a WAF enough?",
+      "lepiej": "My boss asks whether deploying a WAF takes care of our app's security. Explain what a WAF does not protect against, for example mistakes in the app's logic, and list three other safeguards worth having. Write it so that I can repeat it at a board meeting.",
+      "dlaczego": "You give the audience, so the answer suits a board."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "dysk",
+  "haslo": "SSD and HDD drives",
+  "inaczej": ["hard drive", "storage", "solid-state drive", "hard disk drive"],
+  "krotko": "The place in a computer where files and programs stay even after it is turned off.",
+  "dluzej": "A drive stores files, the system and programs permanently. An HDD has platters spinning inside a case, with a read head: cheaper per gigabyte, slower and sensitive to shocks. An SSD has no moving parts, so it works many times faster and is quieter. Neither one is a backup: a drive can fail, and a deleted or overwritten file is gone too.",
+  "poCo": "You tell a drive apart from RAM, and you know that swapping an HDD for an SSD speeds up starting the computer, while only a backup keeps your files safe.",
+  "przyAi": "AI programs, local models and recordings can take up many gigabytes. Before you download something big, check the free space, and keep important files in a copy outside the computer too.",
+  "prompty": [
+    {
+      "slabo": "My computer is slow.",
+      "lepiej": "I have a five-year-old laptop with an HDD, and the system takes a few minutes to start. I work in an office suite and a browser. Explain in plain language whether replacing the drive with an SSD makes sense, how to check the drive model and what to do with the data before the swap. Also say what I cannot be sure of without looking at my laptop.",
+      "dlaczego": "You give the age, the type of drive and how you work, so the advice fits."
+    },
+    {
+      "slabo": "How do I protect my files?",
+      "lepiej": "I run a one-person business, and all my documents are on one drive in my laptop. Make a simple backup plan that I will carry out myself: what to copy, where (an external drive and a cloud service), how often and how to check that the copy restores. Keep it short, as a bulleted list.",
+      "dlaczego": "You describe the situation and ask to check restoring, because a backup without a test gives no certainty."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Drives also differ in performance depending on the interface (for example SATA and NVMe). For servers, the endurance of the medium matters, and a RAID array, which is several drives holding the same data, protects against the failure of one drive, but it does not replace a backup either."
+    }
+  ]
+}

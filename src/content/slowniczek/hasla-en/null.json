@@ -1,0 +1,31 @@
+{
+  "slug": "null",
+  "haslo": "null",
+  "inaczej": ["undefined", "no value", "None", "NULL"],
+  "krotko": "A value meaning that there is nothing here: the field is empty or not yet set.",
+  "dluzej": "In a program, “nothing” is also a value. Zero is a number, empty text is still text, and null says: there is nothing in this place. JavaScript also has undefined, meaning “nobody has set this yet.” The error “cannot read properties of undefined” appears when a program tries to take something from a place where there is nothing, for example the first name of a customer that was not loaded.",
+  "poCo": "When you see “null” or “undefined” on a screen, you know that some data did not arrive. It is a hint about where to look, not a mysterious failure.",
+  "przyAi": "This is one of the most common words in errors pasted into an AI chat. Add what should be in that place and where the data was supposed to come from, and the AI will find faster why it is empty.",
+  "prompty": [
+    {
+      "slabo": "The page shows undefined.",
+      "lepiej": "I have a store made with AI's help and on the product card, instead of the price, I see the word “undefined.” It happens only with products added yesterday. Explain in plain language what it means and where data might be missing, then suggest a fix that shows “price coming soon” when there is no price. I'm pasting the card code below.",
+      "dlaczego": "You say when the error occurs and what should show instead, so the AI aims at the cause."
+    },
+    {
+      "slabo": "What is null?",
+      "lepiej": "I run a small rental business and a programmer gave me a spreadsheet where some cells say NULL. Explain how NULL differs from zero and from an empty cell, and tell me how to calculate the average price so that such rows do not spoil the result. Give a short example with five rows.",
+      "dlaczego": "A concrete goal for the calculation and an example make the explanation fit your situation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In JavaScript, null and undefined are two different values, and Python has None. In SQL databases NULL means “unknown,” so comparisons with it work differently than with zero."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Code protects itself against a missing value: the ?. operator (optional chaining), default values, and in TypeScript the strictNullChecks mode catches such errors before the code runs."
+    }
+  ]
+}

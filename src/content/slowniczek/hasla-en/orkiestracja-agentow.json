@@ -1,0 +1,22 @@
+{
+  "slug": "orkiestracja-agentow",
+  "haslo": "multi-agent orchestration",
+  "inaczej": ["agent orchestration"],
+  "krotko": "One program directs several AI agents and divides the work among them.",
+  "dluzej": "Instead of one agent that does everything, there are several specialized ones: one searches, another writes, a third checks. The orchestrator hands out tasks, collects the results and decides what comes next. More agents also means more costs and more places where something can go wrong.",
+  "poCo": "A vendor may sell a “team of agents.” Ask why so many are needed and whether one simpler agent would be enough, because each one adds cost and complexity.",
+  "przyAi": "When one task is split among several AI agents, mistakes are more likely where their work meets. Ask who checks the final result and what happens when one of the agents fails.",
+  "prompty": [
+    {
+      "slabo": "Do we need multiple agents?",
+      "lepiej": "I run the customer service department in a mid-sized company. A vendor proposes a system of multiple AI agents. Write 5 questions that will let me judge whether this orchestration is needed: who does what, what is controlled by a human, how costs are counted and what happens when one agent makes a mistake.",
+      "dlaczego": "The questions are about cost and error, so you judge the need, not a trend."
+    },
+    {
+      "slabo": "Sketch out the division of work.",
+      "lepiej": "I want to build a system that receives customer inquiries, searches documents and writes a reply for a human to approve. Propose a split into agents and an orchestrator in a table: role, task, input data, output. At most 4 roles.",
+      "dlaczego": "You ask for a table with a limit, so you get a design you can review."
+    }
+  ],
+  "glebiej": []
+}

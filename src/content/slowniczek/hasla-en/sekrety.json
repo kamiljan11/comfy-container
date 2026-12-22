@@ -1,0 +1,26 @@
+{
+  "slug": "sekrety",
+  "haslo": "secrets",
+  "krotko": "Passwords and keys that must not be shown, kept apart from the code, usually in a .env file.",
+  "dluzej": "An app often needs a key for payments, a database or email. Whoever knows it can do things at your expense. That is why keys are saved in a separate .env file on the server or in a special vault, and not in code that someone may see or put on the internet.",
+  "poCo": "You do not paste keys into a chat or into code that goes to a repository. When a key leaks, it has to be replaced.",
+  "przyAi": "AI service keys cost money, so someone who gets them will use up your limit. Do not paste them into a chat or into code, and give an agent only the ones it needs.",
+  "prompty": [
+    {
+      "slabo": "Here is my database key, connect it.",
+      "lepiej": "I want to connect a database to my app and I have an access key. Explain how to store it in a .env file and read it in the code instead of typing it into the code. Add the right entry to .gitignore and show an example .env.example file with empty values. The key itself stays with me and I am not pasting it into the chat.",
+      "dlaczego": "You name a safe way to store it, so the key stays out of the code."
+    },
+    {
+      "slabo": "Is my code safe?",
+      "lepiej": "Below I paste a piece of my app. Review it for secrets: passwords, keys and tokens written in the code or in the repository history. List the places in a table with a short description and a fix. If you find a key, say it has to be revoked, because deleting it is not enough.",
+      "dlaczego": "You say what to look for and how to report it, so the review is specific."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In a company, keys are kept in a secrets manager with an access log and regular rotation."
+    }
+  ]
+}

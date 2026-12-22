@@ -1,0 +1,31 @@
+{
+  "slug": "google-ads",
+  "haslo": "Google Ads",
+  "inaczej": ["AdWords", "Google AdWords"],
+  "krotko": "Google's paid advertising system: your ad appears next to search results and in other places on Google's network.",
+  "dluzej": "You describe who should see the ad (for example people typing “hairdresser Rzeszow”), write its text and set a budget. Such a set of settings is called a campaign. When someone searches, Google settles an auction between advertisers in a fraction of a second, and the bid and the quality of the ad decide the position. Ads in the results are marked as ads. Beyond search, the system also covers YouTube and display ads on partner sites, among others.",
+  "poCo": "You know what you are ordering from an agency or setting up yourself, and where the costs come from.",
+  "przyAi": "AI will help write ad texts and review results that you paste in. Do not leave account settings and spending to it without supervision: you set the budget and you check what was launched.",
+  "prompty": [
+    {
+      "slabo": "Make me an ad in Google.",
+      "lepiej": "I have a small cleaning company in Krakow and I want to buy a Google ad for the first time, with a budget of 800 PLN a month. Describe in plain language how to set up a campaign step by step: which phrases to choose, which city to target, how to set a daily spending limit. At the end give a list of things I will check after a week, so I do not burn money.",
+      "dlaczego": "You give the industry, the city and the budget, so the plan is specific, and the checklist protects the budget."
+    },
+    {
+      "slabo": "Why does the ad not work?",
+      "lepiej": "My Google ad gets 40 clicks a week, but zero phone calls. Below I am pasting the ad text and the address of the page it leads to. Suggest three possible causes, starting with the most likely, and for each say what to check in the dashboard or on the page. If you lack numbers to judge, ask me for them.",
+      "dlaczego": "You give material and ask for an order of checking, so you get a diagnosis plan instead of general advice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Keywords have match types (exact, phrase, broad) and negative keywords, which cut off unwanted queries."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Automated bidding strategies learn from recorded conversions, so wrongly measured conversions spoil the optimization."
+    }
+  ]
+}

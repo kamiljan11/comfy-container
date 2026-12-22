@@ -1,0 +1,26 @@
+{
+  "slug": "kompilator-i-interpreter",
+  "haslo": "compiler and interpreter",
+  "krotko": "Two ways of running code: a compiler translates the whole thing up front, an interpreter reads and runs it as it goes.",
+  "dluzej": "Before the program runs, a compiler turns all of it into a form the computer understands and reports syntax errors along the way. An interpreter runs the program as it goes, instruction by instruction, with no separate build step. The first way usually gives a faster program and catches mistakes earlier, the second lets you run and change code at once. In practice languages mix both: Java and Python first turn code into an intermediate form that another program runs.",
+  "poCo": "You understand a “compilation error” message and know why some programs must be built first while others only need to be run.",
+  "przyAi": "Paste error messages from building or running into AI in full, because they point to the exact place. Knowing whether code has to be compiled also helps you tell AI how you want to run it.",
+  "prompty": [
+    {
+      "slabo": "I get a compilation error.",
+      "lepiej": "After I followed instructions from AI, my program shows a “compilation error” and won't run. I don't program. I am pasting the whole message below. Explain in plain language what it means that the error appeared at the compilation stage, point to the line it concerns, and give one fix to try first. At the end, tell me what I should see after a successful compilation.",
+      "dlaczego": "The whole message and a request for one fix give an accurate diagnosis instead of a series of guesses."
+    },
+    {
+      "slabo": "Why is my program slow?",
+      "lepiej": "I have a script in an interpreted language that processes a report every day, and its run time keeps growing. Explain when the cause can be the way the code is run, and when it is the way the task is solved, and how to tell them apart by measuring before I decide to rewrite it in a compiled language. Give simple ways to check where the program spends its time.",
+      "dlaczego": "You ask to tell the causes apart and to measure, so you don't rewrite the program for no reason."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "This is a feature of the implementation, not of the language itself: both kinds of programs can exist for the same language. Just-in-time (JIT) compilation translates frequently used parts while the program is running."
+    }
+  ]
+}

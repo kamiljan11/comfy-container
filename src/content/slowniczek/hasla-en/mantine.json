@@ -1,0 +1,26 @@
+{
+  "slug": "mantine",
+  "haslo": "Mantine",
+  "krotko": "A ready-made library of interface elements such as buttons, forms and tables.",
+  "dluzej": "Mantine is a set of ready-made components for apps written in React (a popular JavaScript library for building interfaces). A developer doesn't draw every button from scratch but takes a ready, consistent look and adjusts it. This speeds up building admin panels and forms.",
+  "poCo": "When a contractor mentions Mantine, you know the panel is built on ready-made elements, so the look is easy to unify and the work goes faster.",
+  "przyAi": "When you ask AI for a panel with forms and tables, you can name a ready-made library of elements, such as this one. The look is then consistent, and the AI doesn't invent every button from scratch.",
+  "prompty": [
+    {
+      "slabo": "Build an admin panel.",
+      "lepiej": "I'm building an admin panel for a small store in React. Use Mantine for an orders table with filters, an edit form and notifications after saving. I want a consistent look without writing my own components, so use the library's ready-made elements.",
+      "dlaczego": "You name the library and the elements, so the code has a consistent look."
+    },
+    {
+      "slabo": "The buttons look different.",
+      "lepiej": "In our app the buttons and forms look different on different pages. Unify them with a Mantine theme: set colors and corner rounding in one place, so a brand change requires editing one file. Tell me which files you change.",
+      "dlaczego": "One place for settings makes later changes easier."
+    },
+    {
+      "slabo": "Why did you choose this library?",
+      "lepiej": "The contractor used Mantine in our panel and I want to judge that choice. Compare Mantine with writing custom components in terms of cost, time and maintenance over three years. Give the result in a table and a recommendation in two sentences, because I have to present it to the board.",
+      "dlaczego": "You give criteria and an audience, so the comparison is useful."
+    }
+  ],
+  "glebiej": []
+}

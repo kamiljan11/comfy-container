@@ -1,0 +1,21 @@
+{
+  "slug": "cache",
+  "haslo": "cache",
+  "krotko": "A handy copy of data, so it does not have to be calculated or downloaded again each time.",
+  "dluzej": "Like a note with a phone number on the fridge: faster than looking it up in a book. The trouble starts when the number changes and the note is out of date. That is why with a cache you always decide when the copy expires.",
+  "poCo": "When a page shows an old price or old text, you know a cache may be to blame, and you know what to ask.",
+  "przyAi": "When a page still looks the same after a change made by AI, the cached copy can be the culprit. Try a refresh that bypasses the cache before you ask AI for more fixes that will change nothing.",
+  "prompty": [
+    {
+      "slabo": "The site is slow, speed it up.",
+      "lepiej": "I have a shop site where the product list is calculated from the database on every visit and it takes three seconds. Suggest what is worth keeping in a cache, for how long and how to show customers fresh prices. Customers must never see prices older than an hour. Answer in a table: data, lifetime, risk.",
+      "dlaczego": "You give the limit of data freshness, so the AI picks a sensible lifetime for the copy."
+    },
+    {
+      "slabo": "I changed the price and the site shows the old one.",
+      "lepiej": "I changed a product's price in the admin panel, but the site still shows the old one for several minutes. I suspect the cache. Explain in plain language why this happens and give three ways to make changes visible right away. For each, say how much extra work it takes. Two sentences each at most.",
+      "dlaczego": "You describe the symptom and ask for options with their cost, so you can choose wisely."
+    }
+  ],
+  "glebiej": []
+}

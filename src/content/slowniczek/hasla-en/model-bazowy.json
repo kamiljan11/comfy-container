@@ -1,0 +1,21 @@
+{
+  "slug": "model-bazowy",
+  "haslo": "foundation model",
+  "krotko": "A large AI model trained on huge amounts of data, which other products are built on.",
+  "dluzej": "A foundation model learns general skills: language, code, knowledge. Companies then build chatbots, assistants and tools on top of it. They do not train it from scratch themselves, because that is very expensive.",
+  "poCo": "When a vendor says “our own model,” it is often someone else's foundation model with add-ons. Ask which one it is built on, because quality, price and data depend on it.",
+  "przyAi": "Many “in-house” AI products are built on someone else's foundation model with add-ons. Ask the vendor which one, because it decides the quality of answers, the price and where your data goes.",
+  "prompty": [
+    {
+      "slabo": "What model is this built on?",
+      "lepiej": "I'm considering buying an AI assistant for my company. Write 5 questions about the foundation model to ask the vendor: which model it is, who maintains it, where our data goes, what happens if the model provider changes its pricing, and whether the model can be swapped.",
+      "dlaczego": "The questions cover the risks of depending on someone else's model."
+    },
+    {
+      "slabo": "Compare foundation models.",
+      "lepiej": "I'm choosing a foundation model for a customer service chatbot in a small company. I care about good language quality and a reasonable price. Make a table: criterion, what to look at, how to test it on a sample of 20 real questions. Six rows at most.",
+      "dlaczego": "You give the goal and the format, so you get a test plan instead of a generic list."
+    }
+  ],
+  "glebiej": []
+}

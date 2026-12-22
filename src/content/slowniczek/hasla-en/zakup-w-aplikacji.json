@@ -1,0 +1,27 @@
+{
+  "slug": "zakup-w-aplikacji",
+  "haslo": "in-app purchase",
+  "inaczej": ["IAP"],
+  "krotko": "A payment made inside a mobile app through the app store's system (App Store or Google Play), on which the store takes a commission.",
+  "dluzej": "The app asks the store for a purchase, the store takes the money from the user and sends the app a confirmation, and the program then unlocks a feature or content. This is how subscriptions, coins in games and access to digital content are sold. Stores charge a commission for it, and the rules, rates and exceptions depend on the store and the country and change over time, so check them before you set a price. Purchases of physical goods usually go another way, through an ordinary payment gateway.",
+  "poCo": "You know that an in-app payment has its own rules and cost, and you will include that in your price and your offer.",
+  "przyAi": "When you ask AI to build an app with payments, say what you sell: digital content or physical items. That decides whether payment should go through the store, a payment gateway, or both.",
+  "prompty": [
+    {
+      "slabo": "Add payments to the app.",
+      "lepiej": "I'm building a language course app where the user buys a monthly subscription. Explain whether payment must go through in-app purchase in the App Store and Google Play, what that means for the price because of the commission, and what to check in the stores' current terms. Instead of rates from memory, tell me where to find them.",
+      "dlaczego": "You ask for sources and the effect on price instead of numbers from memory."
+    },
+    {
+      "slabo": "Why does the user see a paid feature?",
+      "lepiej": "The app has in-app purchase, and reports say some people keep access after getting a refund. Describe how the stores tell the server about refunds and cancellations and how the server should react. Give the result as a checklist for the developer, where each item has a short reason.",
+      "dlaczego": "You describe the problem and ask for a list with reasons, so the developer gets concrete tasks."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The server should check the purchase receipt with the store itself and react to the store's notifications about renewals, refunds and cancellations. Access status should not depend on what the app on the phone claims."
+    }
+  ]
+}

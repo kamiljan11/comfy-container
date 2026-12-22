@@ -1,0 +1,27 @@
+{
+  "slug": "wartosc-logiczna",
+  "haslo": "boolean",
+  "inaczej": ["true/false value", "logical value"],
+  "krotko": "A value with only two possibilities: true or false.",
+  "dluzej": "A program uses it for yes-or-no questions: is the user logged in, is dark mode on, did the payment arrive. An if condition checks such a value and picks which piece of code to run. In settings it shows up as true and false. In many languages the text “false” in quotation marks is a non-empty string and counts as true, so the quotation marks in a setting matter.",
+  "poCo": "You know that true and false in settings are switches, and that how you write them matters.",
+  "przyAi": "AI suggests settings as true or false. Before you paste them, ask what each value changes, and remember that true without quotation marks and “true” in quotation marks are different things to a program.",
+  "prompty": [
+    {
+      "slabo": "Set up test mode.",
+      "lepiej": "My app has a debug setting that can be true or false. I'm a beginner and I want it on only on my own computer, and off on the site my customers use, because it shows error details. Explain what this value changes, where to set it, and how to check that it is off on the customer site.",
+      "dlaczego": "You give your goal and your worry, so the AI shows where to set the value and how to check it."
+    },
+    {
+      "slabo": "Why doesn't the condition work?",
+      "lepiej": "In code from AI I have a condition that should show a button only to logged-in users. It shows it to everyone. I'm pasting the code below. Explain in plain language whether the problem is a boolean value, for example the text “false” instead of false, and show the fix. Add one test that would catch it.",
+      "dlaczego": "You hint at a likely cause and ask for a test, so you get a fix you can check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In conditions, some languages also treat empty values and zero as false. This causes subtle bugs, because “no data” and “false” start to look the same."
+    }
+  ]
+}

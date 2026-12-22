@@ -1,0 +1,21 @@
+{
+  "slug": "mikroserwisy",
+  "haslo": "microservices",
+  "krotko": "A way of building a system from many small, independent programs, each of which does one thing.",
+  "dluzej": "Instead of one big program there are several small ones: a separate one for sign-in, for orders and for payments. Each has its own data and can be changed and deployed separately, and different teams can work in parallel. In return, the programs have to talk to each other over a network, which means more places that can fail, harder testing and higher maintenance cost.",
+  "poCo": "When someone proposes microservices, you ask what problem they are meant to solve and whether the team is big enough to maintain them.",
+  "przyAi": "AI readily suggests a fashionable architecture, even where it isn't needed. When you hear about microservices, ask what problem they are meant to solve, because for a small project it is often unnecessary work.",
+  "prompty": [
+    {
+      "slabo": "Do we need microservices?",
+      "lepiej": "I own a company with an ordering app that five people work on. The contractor proposes moving to microservices. Ask me questions about scale, the team and how often we deploy, and then judge whether it makes sense now. Give the result as a table of costs and benefits and one sentence of recommendation, with a condition for when to come back to the subject.",
+      "dlaczego": "You ask for questions before the assessment, so the recommendation comes from your situation."
+    },
+    {
+      "slabo": "How do we split it?",
+      "lepiej": "We have a monolith with modules: accounts, catalog, orders, payments. Suggest which module to split out first into a separate service and describe how they will exchange data. The reason: payments change most often and hold up the rest of the deployments. Give three risks of this step and a way to check that it worked.",
+      "dlaczego": "You give the reason for choosing the module, so the AI points to a boundary that matches the need."
+    }
+  ],
+  "glebiej": []
+}

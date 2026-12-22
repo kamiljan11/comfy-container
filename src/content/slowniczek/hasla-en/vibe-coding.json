@@ -1,0 +1,31 @@
+{
+  "slug": "vibe-coding",
+  "haslo": "vibe coding",
+  "krotko": "Building a program by describing it to an AI, without writing the code yourself.",
+  "dluzej": "You say what should be built, the AI writes the code, you run the result and say what to fix. You do not read the code line by line, you look at whether the program does what you want. For small things it works great, and for big ones the mess grows fast.",
+  "poCo": "You know what to expect: a prototype in one evening, yes, a system for a company without a code review, no.",
+  "przyAi": "AI will build a working prototype from a description, but the code often has holes in permissions and error handling. Before real users or data come in, have it reviewed by a person who reads code.",
+  "prompty": [
+    {
+      "slabo": "Make me an order app.",
+      "lepiej": "I run a small bakery, I do not know how to program, and I want a simple app for taking cake orders. First ask me five questions about what the customer should see and what I should get. Then build the smallest version with one form and a list of orders, and at the end tell me how to run it.",
+      "dlaczego": "The questions and a small first step make the app fit the need."
+    },
+    {
+      "slabo": "It does not work, fix it.",
+      "lepiej": "After your last change, the “Order” button does nothing. I am pasting the error message from the browser console. Find the cause, fix only what belongs to it and tell me how to check that it works. Do not change anything else.",
+      "dlaczego": "You give the message and the scope of the fix, so the AI does not break the rest."
+    },
+    {
+      "slabo": "Add payments and login too.",
+      "lepiej": "I have a working version of the order app and I want to add login, and then payments. Start with login only, on a separate branch, then stop and describe what you did. We will plan payments separately, because they require care and tests. Add one thing at a time.",
+      "dlaczego": "Splitting into steps with a stop lets you check each change separately."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "With code that nobody has read, the risk of security holes and technical debt grows. Tests, code review and quality gates help."
+    }
+  ]
+}

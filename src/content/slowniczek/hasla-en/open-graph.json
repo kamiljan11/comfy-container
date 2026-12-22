@@ -1,0 +1,27 @@
+{
+  "slug": "open-graph",
+  "haslo": "Open Graph",
+  "inaczej": ["Open Graph protocol"],
+  "krotko": "Tags on a web page that social media use to get the title, description and preview image of a link.",
+  "dluzej": "When you paste a link on Facebook, LinkedIn or in a messaging app, the service's program visits the page and reads the og:title, og:description and og:image tags from the invisible part of its code. It builds a card with an image from them. Without them, the service guesses or shows only the address. The image address should be complete and public. Services remember the preview, so after you change the tags the old one may stay until you refresh it in the service's tool.",
+  "poCo": "You know why a link to your site looks like a gray box on social media, and what to ask AI or a contractor for so it looks like an invitation.",
+  "przyAi": "A request to AI for a web page usually does not include the link preview. Add it explicitly: a title, a short description and an image for social media. Then paste the link into a messaging app and look at the result.",
+  "prompty": [
+    {
+      "slabo": "Fix how the link looks.",
+      "lepiej": "I run a cafe's website, and when I paste its link on Facebook, only the address shows up, with no photo. Add Open Graph tags to the page: a title up to 60 characters, a one-sentence description and an image of 1200 by 630 pixels showing the cafe's interior. Tell me where to paste the code and how to refresh the preview in the service's tool.",
+      "dlaczego": "You give specific parameters and ask for refresh instructions, so you see the result right away."
+    },
+    {
+      "slabo": "Why is the picture old?",
+      "lepiej": "I replaced the graphic on my event page, but when I paste the link on LinkedIn, the old one still shows. Explain why services remember the preview and give the steps to force a refresh. Add what to check in the page code: whether the og:image address is complete and whether the file opens without logging in.",
+      "dlaczego": "The mechanism plus a checklist let you find the cause instead of guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Some services also read their own tags, for example twitter:card. A preview reader usually does not run scripts, so for pages built in the browser the tags must be in the code the server sends."
+    }
+  ]
+}

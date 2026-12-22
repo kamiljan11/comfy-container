@@ -1,0 +1,21 @@
+{
+  "slug": "kreator-stron",
+  "haslo": "website builder",
+  "krotko": "A program in the browser where you build a website from ready-made blocks, without writing code.",
+  "dluzej": "In a builder you pick a layout and insert texts and photos, and the program turns it into a website and usually publishes it right away. Wix, Squarespace and Webflow work with blocks that you drag. Tools such as Lovable build a site from a description, and ordinary code is created underneath. Convenience has a price: in many builders a finished site can't be moved in full to another provider, so it is worth checking this before you choose.",
+  "poCo": "You know that a “site with no coding” has its limits, and you can decide when a builder is enough and when it is better to hire professionals.",
+  "przyAi": "When you ask AI for a website, ask whether it should be made in a builder or as code for your own hosting. This changes the costs, the ability to make changes later and who can keep developing the site.",
+  "prompty": [
+    {
+      "slabo": "Make me a website.",
+      "lepiej": "I run a physiotherapy practice and need a simple site with a description of services, a price list and a contact form. I don't want to learn programming. Compare two website builders and say which suits my situation better. Include the yearly cost, my own domain and whether I could move the site if I want to change provider.",
+      "dlaczego": "You give your needs and criteria, so the comparison is about your own case."
+    },
+    {
+      "slabo": "Is a builder enough?",
+      "lepiej": "My company needs a site with a blog, appointment booking and two languages. Before I choose a website builder, list which of these features can usually be set up by clicking and which may need add-ons or code. For each, write what to check in the chosen builder's offer, so I don't pay for something that doesn't work.",
+      "dlaczego": "You ask for a list of things to check, so you can verify the offer yourself later."
+    }
+  ],
+  "glebiej": []
+}

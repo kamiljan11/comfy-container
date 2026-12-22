@@ -1,0 +1,21 @@
+{
+  "slug": "wireframe",
+  "haslo": "wireframe",
+  "krotko": "A simple sketch of a screen: where things go, without colors and real photos.",
+  "dluzej": "It is a drawing of the layout of a page or app with rectangles and labels: menu here, button here, form here. You approve it before the build, because changing a sketch costs little and changing a finished program costs a lot. A mockup is a more polished version with colors and photographs.",
+  "poCo": "Before anyone starts building, you can see the layout and say “something important is missing here”, and pay pennies for the fix.",
+  "przyAi": "A screen sketch described in words or drawn by hand is good material for AI to generate an interface. With a wireframe the model fits the layout to your sketch, but it can still add elements, so check the result.",
+  "prompty": [
+    {
+      "slabo": "Make a page layout.",
+      "lepiej": "I run a small accounting firm and I need a site with my services, a price list and a contact form. Propose a wireframe of the main page: a list of sections from top to bottom, with one sentence in each saying what is there and why. I want a customer to understand in three seconds what we do and how to get in touch.",
+      "dlaczego": "You give the purpose of the page and how it will be used, so the layout is justified."
+    },
+    {
+      "slabo": "Check the sketches.",
+      "lepiej": "Below I describe sketches of three screens of the app I'm ordering. Ask me questions about what is missing from them: error states, an empty screen, going back to the previous step. Then write briefly what to fix before approval.",
+      "dlaczego": "You ask for a review of the sketches before the developers start work."
+    }
+  ],
+  "glebiej": []
+}

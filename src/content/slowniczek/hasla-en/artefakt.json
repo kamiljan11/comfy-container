@@ -1,0 +1,27 @@
+{
+  "slug": "artefakt",
+  "haslo": "artifact",
+  "inaczej": ["canvas"],
+  "krotko": "A separate window next to the chat where AI shows a finished document, page or small app, and you ask for changes.",
+  "dluzej": "Instead of pasting a long text or code into the middle of the conversation, the chat opens it in a panel on the side. The conversation runs on one side and the finished material on the other: you can view it, try it, copy it or ask for a change, and the chat revises the same material instead of writing from scratch. The name comes from the Claude chat. Other chats have a similar window under other names, for example canvas, and what it can do depends on the maker.",
+  "poCo": "You know what to ask for to get a document you can refine, not a wall of text in the conversation.",
+  "przyAi": "When AI shows the result in a separate window, ask for changes there, pointing to the part and the change. The whole document does not have to be written again. You can also save an artifact and return to it in a later conversation.",
+  "prompty": [
+    {
+      "slabo": "Write a job ad.",
+      "lepiej": "I run a café with twelve seats and I am looking for a part-time barista. Prepare the ad as a separate document in the window next to the chat, so I can revise it together with you. It should have a heading, a list of duties, requirements and a place for the pay range, which I will give you after the first version. Keep the tone warm, with no corporate phrases, and the whole thing on one page.",
+      "dlaczego": "You ask for a separate document and describe how it should look, so later changes apply to one text."
+    },
+    {
+      "slabo": "Make a page.",
+      "lepiej": "I am a physical therapist and I want to see what a simple page with the prices of my treatments could look like. Make it as an artifact that I can look at right away in the window next to the chat: a heading with my name, three treatments with prices and a Book a visit button. Calm colors. This is a sketch for a talk with a contractor, not a finished page.",
+      "dlaczego": "You say what the result is for, so the AI does not build more than needed."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "An artifact can also be a working page or a small app that runs in the browser in the same window. It is a preview inside the chat: for others to use it, the program has to be published separately."
+    }
+  ]
+}

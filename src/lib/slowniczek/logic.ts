@@ -135,20 +135,27 @@ function tokens(text: string): Tok[] {
 }
 
 /** One word of a term. Lowercase Polish words of 5+ letters also take a case ending of up to 3
- *  letters ("kolejka" -> "kolejki", "kolejkę"); short words, abbreviations and names match as written. */
-type TermWord = { stem: string; maxExtra: number };
+ *  letters ("kolejka" -> "kolejki", "kolejkę"); lowercase English ones of 4+ letters take a plural
+ *  ("token" -> "tokens", "batch" -> "batches"); short words, abbreviations and names match as written. */
+type TermWord = { stem: string; maxExtra: number; endings?: readonly string[] };
+export type MentionRule = "pl" | "en";
+const EN_PLURAL = ["s", "es"] as const;
 type TermTok = { word: true; w: TermWord } | { word: false; sep: string };
 
-function termTokens(term: string): TermTok[] {
+function termWord(word: string, rule: MentionRule): TermWord {
+  const stem = word.toLowerCase();
+  if (rule === "en")
+    return /^\p{Ll}{4,}$/u.test(word)
+      ? { stem, maxExtra: 2, endings: EN_PLURAL }
+      : { stem, maxExtra: 0 };
+  return /^\p{Ll}{5,}$/u.test(word)
+    ? { stem: stem.slice(0, -1), maxExtra: 3 }
+    : { stem, maxExtra: 0 };
+}
+
+function termTokens(term: string, rule: MentionRule): TermTok[] {
   return tokens(term.trim()).map((t) =>
-    t.word
-      ? {
-          word: true as const,
-          w: /^\p{Ll}{5,}$/u.test(t.s)
-            ? { stem: t.s.slice(0, -1).toLowerCase(), maxExtra: 3 }
-            : { stem: t.s.toLowerCase(), maxExtra: 0 },
-        }
-      : { word: false as const, sep: t.s },
+    t.word ? { word: true as const, w: termWord(t.s, rule) } : { word: false as const, sep: t.s },
   );
 }
 
@@ -157,8 +164,10 @@ const isSpace = (s: string) => /^\s+$/u.test(s);
 function wordMatches(text: string, w: TermWord): boolean {
   const t = text.toLowerCase();
   if (!t.startsWith(w.stem)) return false;
-  const extra = t.length - w.stem.length;
-  return extra <= w.maxExtra && (extra === 0 || /^\p{L}+$/u.test(t.slice(w.stem.length)));
+  const rest = t.slice(w.stem.length);
+  if (rest === "") return true;
+  if (w.endings) return w.endings.includes(rest);
+  return rest.length <= w.maxExtra && /^\p{L}+$/u.test(rest);
 }
 
 /** Where `term` first occurs in `toks` as whole words: [start, end) in the text, or null. Pure. */
@@ -192,7 +201,7 @@ const NO_AUTO_LINK = new Set(["funkcja"]);
 
 const linkIndex = new WeakMap<readonly Entry[], { slug: string; term: TermTok[] }[]>();
 
-function indexFor(entries: readonly Entry[]) {
+function indexFor(entries: readonly Entry[], rule: MentionRule) {
   let idx = linkIndex.get(entries);
   if (!idx) {
     const terms = entries
@@ -205,7 +214,7 @@ function indexFor(entries: readonly Entry[]) {
           .map((t) => ({ slug: e.slug, t })),
       );
     terms.sort((a, b) => b.t.length - a.t.length); // "model AI" before "AI"
-    idx = terms.map(({ slug, t }) => ({ slug, term: termTokens(t) }));
+    idx = terms.map(({ slug, t }) => ({ slug, term: termTokens(t, rule) }));
     linkIndex.set(entries, idx);
   }
   return idx;
@@ -213,13 +222,19 @@ function indexFor(entries: readonly Entry[]) {
 
 /**
  * Splits `text` so that the first mention of every other entry becomes a link. The entry itself
- * (`selfSlug`) and overlapping mentions are skipped; longer terms win. Pure.
+ * (`selfSlug`) and overlapping mentions are skipped; longer terms win. `rule` is the language of
+ * `entries` (one list is always one language, so the index is kept per list). Pure.
  */
-export function linkMentions(text: string, entries: readonly Entry[], selfSlug: string): Piece[] {
+export function linkMentions(
+  text: string,
+  entries: readonly Entry[],
+  selfSlug: string,
+  rule: MentionRule = "pl",
+): Piece[] {
   const hits: { start: number; end: number; slug: string }[] = [];
   const seen = new Set<string>([selfSlug]);
   const toks = tokens(text);
-  for (const { slug, term } of indexFor(entries)) {
+  for (const { slug, term } of indexFor(entries, rule)) {
     if (seen.has(slug)) continue;
     const m = findTerm(toks, term);
     if (!m) continue;

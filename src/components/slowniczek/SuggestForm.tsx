@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { CONSENT_TEXT, form } from "../../content/slowniczek/pl";
+import { useDict } from "./useDict";
 import { suggestSlowniczekWord } from "../../lib/slowniczek.functions";
 import type { SuggestError, SuggestKind } from "../../server/slowniczekSuggest.server";
 
@@ -26,6 +26,7 @@ export function SuggestForm({
   kind: SuggestKind;
   word: string;
 }) {
+  const { form, consentText: CONSENT_TEXT } = useDict().t;
   const [kind, setKind] = useState<SuggestKind>(initialKind);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");

@@ -1,0 +1,26 @@
+{
+  "slug": "zmienna",
+  "haslo": "variable",
+  "krotko": "A named box in a program where you keep a value so you can use it later.",
+  "dluzej": "You write, for example, price = 50, and then the program uses the word “price” instead of the number. You change the value in one place and it changes everywhere. A variable's name should say what is in it, because that makes the code easier to read.",
+  "poCo": "You read code from AI without fear: you see a name and know what is behind it. You can also ask for better names.",
+  "przyAi": "Code from AI is full of variables, and their names tell what the program does. When a name is misleading, ask for a better one. The code is then easier to read, and you can spot values typed in directly instead of kept in variables.",
+  "prompty": [
+    {
+      "slabo": "What is a variable?",
+      "lepiej": "I'm learning to program and starting with variables. Explain in plain language what a variable is, using the example of a shop: the price of a product, the number of items and the order value. Show three lines of Python code and describe each in one sentence. End with one exercise I can do on my own.",
+      "dlaczego": "You ask for a shop example and an exercise, so the idea becomes practical."
+    },
+    {
+      "slabo": "The program calculates wrong.",
+      "lepiej": "My program calculates a discount and the result is always zero, though the price and the percentage are correct. I'm pasting the code below. Check whether a variable is overwritten or calculated in the wrong order, and fix it. Explain in two sentences what went wrong.",
+      "dlaczego": "You ask to point out the error and give a short explanation, so you understand the fix."
+    },
+    {
+      "slabo": "How do I name variables?",
+      "lepiej": "I'm working with AI on an app and the variables have names like x, tmp and data2. Suggest naming rules that will make the code readable for another person. Give five rules with a “bad” and a “good” example, and use them to rework three of my names.",
+      "dlaczego": "You ask for before and after examples, so the rules are visible right away."
+    }
+  ],
+  "glebiej": []
+}

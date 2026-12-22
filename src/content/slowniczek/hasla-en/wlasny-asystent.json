@@ -1,0 +1,22 @@
+{
+  "slug": "wlasny-asystent",
+  "haslo": "custom assistant (custom GPTs, Gems, Projects)",
+  "inaczej": ["custom GPT", "GPTs", "Gems", "Projects", "custom AI assistant"],
+  "krotko": "An assistant you set up in a chat, with a role, rules and your own materials described in advance.",
+  "dluzej": "Instead of explaining to the chat every time who you are and how it should answer, you save that once: instructions, tone and possibly files. Every conversation with such an assistant starts from these settings, placed in the model's context. Files do not change the model itself: with large files the assistant searches them for matching pieces and only then reads those, so it can miss something. Names and features differ between providers and depend on the plan.",
+  "poCo": "You know that repetitive tasks can be set up once, so you do not retype the same introduction each time.",
+  "przyAi": "In the instructions, put the role, the audience, the tone, the form of the answer, and the situations in which the assistant should ask a question. Do not upload files with personal data if the settings and sharing are not clear.",
+  "prompty": [
+    {
+      "slabo": "Make me an email assistant.",
+      "lepiej": "I run a physiotherapy practice and I answer patients' emails about appointments and prices. I want to create a custom assistant that writes such replies in my style: polite, short, with no medical promises. Write the text of its instructions, including when it should ask instead of guessing, and add two sample replies so I can check the tone.",
+      "dlaczego": "You get instructions with a role, a tone and limits, and the examples let you test them right away."
+    },
+    {
+      "slabo": "What should I upload to a custom assistant?",
+      "lepiej": "I want a custom assistant that answers my shop's customers according to the terms and the price list. Suggest which files to upload, how to prepare them (short, current, without customer data) and how to check that the assistant does not make up prices. Propose five test questions, including one whose answer is not in the files.",
+      "dlaczego": "You ask for a test plan with a question that has no answer, which quickly shows making things up."
+    }
+  ],
+  "glebiej": []
+}

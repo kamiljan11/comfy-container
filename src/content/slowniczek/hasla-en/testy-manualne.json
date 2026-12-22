@@ -1,0 +1,27 @@
+{
+  "slug": "testy-manualne",
+  "haslo": "manual testing",
+  "inaczej": ["manual tests", "clicking through the app"],
+  "krotko": "A person checks a program by clicking through it and seeing whether everything works as described.",
+  "dluzej": "A tester goes through the screens from a list of scenarios, for example “order a product with a discount code,” and records what matches and what does not. A person notices things that are hard to describe with a rule, such as an awkward layout or a strange message. In return, a person is slower than automated tests and will not repeat the same thing a thousand times.",
+  "poCo": "You know what you can do yourself before accepting a delivery: go through the site with your own list of scenarios.",
+  "przyAi": "AI will help you put together scenarios to click through and give examples of odd data to type in. The clicking itself, in a real browser, on a phone and on a slow connection, is still done by you.",
+  "prompty": [
+    {
+      "slabo": "How do I check the site before accepting it?",
+      "lepiej": "A software company is delivering my online store and I have to sign it off in a week. I am the shop owner, not a programmer. Put together a list of 15 scenarios to click through by hand: purchase, return, login, contact form. Describe each in one sentence and add what I should see at the end.",
+      "dlaczego": "You give the context of the acceptance and the form you expect, so you get a list to tick off."
+    },
+    {
+      "slabo": "What else should I test?",
+      "lepiej": "Below are my manual test scenarios for a class sign-up form. Point out which cases are missing, for example empty fields, very long surnames and a double click. I want a list to complete before tomorrow's acceptance.",
+      "dlaczego": "You ask for gaps in a finished list, so you get concrete additions."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Manual testing is worth keeping for one-off checks, screens that change often and human judgment, while stable, repeatable paths should move to automated tests."
+    }
+  ]
+}

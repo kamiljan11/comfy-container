@@ -1,0 +1,31 @@
+{
+  "slug": "kod-zrodlowy",
+  "haslo": "source code",
+  "inaczej": ["code", "source"],
+  "krotko": "The text of a program, written by a person or by AI, from which a working application is made.",
+  "dluzej": "These are files with instructions in a programming language that you can open and read like plain text. The computer does not run them directly: another program turns them into a form the machine understands, or reads and runs them on the fly. A finished application can be run, but it is very hard to change or fix without its code. The code is like a recipe and the application like the dish, except that code is exact, while a recipe allows “a pinch” and “to taste”.",
+  "poCo": "When you sign a contract with a contractor, you know you are asking for the handover of the source code. When AI writes it, you know it is text to read, check and keep.",
+  "przyAi": "Code written with AI is still your asset, so save it in one place and keep the change history. Without the source code you can neither fix a bug nor move the application, and a chat with AI is not its archive.",
+  "prompty": [
+    {
+      "slabo": "What does this code do?",
+      "lepiej": "A contractor sent me a piece of the source code of my website and I want to understand what it does, because I don't program. I am pasting it below. Explain in plain language what this piece does step by step, and mark the places that involve money or customer data. Start with a one-sentence summary.",
+      "dlaczego": "You give the reason and your level, so you get an explanation with a warning about sensitive places."
+    },
+    {
+      "slabo": "Will I get the code?",
+      "lepiej": "I am commissioning an app from a software company and want to be sure that after it is finished I can work with another contractor. Write a list of questions about the source code for the contract: who owns it, where it is stored, when and in what form I will get it, what about the documentation. At the end, point out what is worth checking with a lawyer.",
+      "dlaczego": "You describe the goal (changing contractors), so the questions cover what really matters."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Code is kept in a repository (for example Git), where every change has an author and a date, so you can go back to an earlier version."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Source code also includes configuration and instructions for running it. Passwords and keys are kept outside it, because anyone who sees the code sees what was typed into it."
+    }
+  ]
+}

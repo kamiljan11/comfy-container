@@ -1,0 +1,22 @@
+{
+  "slug": "dysk-w-chmurze",
+  "haslo": "cloud drive",
+  "inaczej": ["cloud storage", "Google Drive", "OneDrive", "Dropbox"],
+  "krotko": "Space for files on a company's servers that you reach by logging in from any device.",
+  "dluzej": "Files sit on the provider's servers, for example Google Drive, OneDrive or Dropbox, and you browse them in a browser or an app. You can share a folder with a specific person or with anyone who has the link, and choose whether someone can only view or also change. Access depends on the account, so whoever takes over the account sees the files. A cloud drive does not fully replace a backup, because a file deleted on one device usually disappears from the others too.",
+  "poCo": "You know how to share a file so that only the right people see it, and that the cloud is not the same as a backup.",
+  "przyAi": "Before you paste a link to a drive file into a chat, check whether the AI will open it: it usually needs the text or a connection to the account. Do not set sharing to “anyone with the link” for files with customer data.",
+  "prompty": [
+    {
+      "slabo": "How do I send a big file?",
+      "lepiej": "I need to send a client a folder of photos several gigabytes in size, and email will not take it. Describe how to share a folder from a cloud drive so the client can only download it, not change it. Give the steps for Google Drive and describe how to take the access away later.",
+      "dlaczego": "You name the goal and the restriction, so you get the right settings, not just “send a link.”"
+    },
+    {
+      "slabo": "My files disappeared from the drive.",
+      "lepiej": "I deleted a cloud drive folder that was also synced to my computer, and now it is missing in both places. Describe where to look for deleted files in Google Drive and OneDrive, how long they are usually kept and how to set up a backup so this does not happen again.",
+      "dlaczego": "You describe a specific situation, so the answer leads from recovery to prevention."
+    }
+  ],
+  "glebiej": []
+}

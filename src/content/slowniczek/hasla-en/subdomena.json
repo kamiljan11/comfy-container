@@ -1,0 +1,22 @@
+{
+  "slug": "subdomena",
+  "haslo": "subdomain",
+  "inaczej": ["sub-domain"],
+  "krotko": "A prefix before the site name, for example blog in blog.company.com, that can lead to a separate place.",
+  "dluzej": "A site address is made of pieces separated by dots. The piece to the left of the company name is the subdomain. In the domain settings, at the company that manages it, you create a separate entry and point it to where it should lead. This way the main site can be in one place, the shop in another and the blog in a third, though everything looks like one brand.",
+  "poCo": "You know that “put it on a subdomain” means a new address in the same domain, and you can ask for one without buying a new domain.",
+  "przyAi": "When you ask AI for a new app, plan its address. Say whether it should run under a subdomain, because then AI will give you an entry for the domain settings and not only code.",
+  "prompty": [
+    {
+      "slabo": "I want a separate address for the shop.",
+      "lepiej": "I have a company site at company.com and I want to add a shop at shop.company.com. I know nothing about IT. Describe what a subdomain is, and step by step what to change in the domain settings so this address leads to the shop system. First ask me where I keep my domain.",
+      "dlaczego": "You give the addresses, and asking about the registrar gives you instructions that fit you."
+    },
+    {
+      "slabo": "The subdomain doesn't work.",
+      "lepiej": "I added the subdomain blog.company.com, but after an hour the site still does not open. I run a small business and I am not an IT person. List in order what may have gone wrong and how to check each thing in the domain settings. Also tell me how long changes usually take.",
+      "dlaczego": "You ask for a list of causes in order and the waiting time, so you know when it is normal."
+    }
+  ],
+  "glebiej": []
+}

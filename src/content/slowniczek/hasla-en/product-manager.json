@@ -1,0 +1,22 @@
+{
+  "slug": "product-manager",
+  "haslo": "product manager",
+  "inaczej": ["PM"],
+  "krotko": "The person responsible for what a product should do, for whom, and what the team does first.",
+  "dluzej": "A product manager gathers the needs of users, the company and the team, turns them into priorities, and makes sure what gets built makes business sense. They decide what to do and why, while the technical team decides how to do it. The scope of the role differs between companies, and in some teams a product owner has similar tasks.",
+  "poCo": "You know someone has to decide what is important, and that on the client side that person is often you.",
+  "przyAi": "AI can help you in this role: it sorts ideas, writes feature descriptions and weighs priorities. You decide what to build first, because the model does not know your customers or your budget.",
+  "prompty": [
+    {
+      "slabo": "Set the priorities.",
+      "lepiej": "I run a small shop and I have a list of 12 ideas for new site features, from a search box to a customer account. I am in the role of product manager because I have nobody else. Help me order them by value to customers and effort. A good result contains the three things to do first, and the reason.",
+      "dlaczego": "You give the role and the criteria, so you get priorities with reasoning."
+    },
+    {
+      "slabo": "Describe the feature.",
+      "lepiej": "I want to order from a software company a feature that reminds customers about their appointment. I am writing as a product manager on the client side. Prepare a short description: the problem, for whom, what should change, and how I will know it works. One page, plain language, so the team can start estimating right away.",
+      "dlaczego": "You ask for a problem description and measures of success, so the team gets a clear brief."
+    }
+  ],
+  "glebiej": []
+}

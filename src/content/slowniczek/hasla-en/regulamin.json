@@ -1,0 +1,22 @@
+{
+  "slug": "regulamin",
+  "haslo": "terms of service",
+  "inaczej": ["terms and conditions", "terms of use", "ToS"],
+  "krotko": "A document with the rules for using a shop or an app, which the customer accepts before buying or creating an account.",
+  "dluzej": "It describes what the company offers, how to place an order, pay, make a complaint about goods and withdraw from the contract, and who is responsible for what. Polish rules on services provided electronically require the terms to be made available, and an online shop must also show consumers information about their rights. A template from the internet rarely fits a specific company without changes.",
+  "poCo": "You know that a shop or an app needs terms of service, and what should be in them.",
+  "przyAi": "AI will write a draft of the terms in a minute, but it does not know your delivery method or the current regulations. Give it the facts about your company and hand the finished text to a lawyer to check.",
+  "prompty": [
+    {
+      "slabo": "Write the terms for my shop.",
+      "lepiej": "I'm starting a small online shop with handmade candles, I ship parcels within Poland by courier, payments go through a payment provider, returns within 14 days. Write a draft of the terms in plain language, with sections for: orders, payment, delivery, complaints, returns. Where I lack data, leave a blank to fill in, and at the end list the questions for a lawyer.",
+      "dlaczego": "You give facts about the company and ask for gaps to fill in, so the text has no invented clauses."
+    },
+    {
+      "slabo": "Are these terms any good?",
+      "lepiej": "Below are the terms I downloaded from the internet for my yoga class booking app. Compare them with what my app actually does: the customer buys a pass online and can extend it. Point out the clauses that do not fit my situation and the ones that are missing. A lawyer will check the final version.",
+      "dlaczego": "You describe what the app really does, so AI compares the text with the facts and does not just rate it in general."
+    }
+  ],
+  "glebiej": []
+}

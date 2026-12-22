@@ -1,0 +1,21 @@
+{
+  "slug": "graf-wiedzy",
+  "haslo": "knowledge graph",
+  "krotko": "A database where things and the links between them are stored like a map.",
+  "dluzej": "Instead of ordinary rows in a table, you store people, companies, products and relationships such as “bought,” “belongs to” and “works at.” This makes it easy to answer questions about connections. It is sometimes a complement to RAG, and sometimes an alternative.",
+  "poCo": "A vendor may offer a knowledge graph instead of ordinary search. Ask which questions it is meant to solve, because building a graph takes a lot of work.",
+  "przyAi": "A knowledge graph helps AI answer questions about connections, for example who bought what and from whom. Its quality depends on what was entered into it, so ask who fills it in and how errors are checked.",
+  "prompty": [
+    {
+      "slabo": "Do we need a graph?",
+      "lepiej": "I have a company with many products, suppliers and customers, and our questions are often about connections, for example who bought a product from a given supplier. Describe in 6 bullet points when a knowledge graph makes sense and when an ordinary database is enough.",
+      "dlaczego": "The example questions show what the graph is supposed to do."
+    },
+    {
+      "slabo": "What should I ask the vendor?",
+      "lepiej": "A vendor is offering a knowledge graph for our chatbot. Write 5 questions about where the data comes from, who updates it, how much it costs and how it compares to ordinary RAG.",
+      "dlaczego": "The questions compare it with the simpler option."
+    }
+  ],
+  "glebiej": []
+}

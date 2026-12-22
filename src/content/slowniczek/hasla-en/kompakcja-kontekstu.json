@@ -1,0 +1,22 @@
+{
+  "slug": "kompakcja-kontekstu",
+  "haslo": "context compaction",
+  "inaczej": ["context summarization"],
+  "krotko": "A summary of a long conversation, so the AI can keep working without filling up its working memory.",
+  "dluzej": "AI has a limited window in which a conversation fits. When it fills up, the tool replaces older parts with a short summary. You gain room, but details may disappear, so important things are worth having written down in a file.",
+  "poCo": "You understand why AI “forgets” what was agreed after a long session, and you know to keep decisions in a file and not in the conversation.",
+  "przyAi": "In a long session AI summarizes the earlier conversation, so some details disappear. Write important decisions in a file that AI can read again, and don't trust the conversation itself after a summary.",
+  "prompty": [
+    {
+      "slabo": "Do you remember what we agreed?",
+      "lepiej": "We have been working on my app for several hours and the conversation is very long. I want to make sure nothing important is lost. Prepare a summary to paste into a new conversation: decisions made, steps done, open questions and the next step. Four sections, up to thirty lines in all.",
+      "dlaczego": "You ask for a summary with specific sections, so the new conversation starts without loss."
+    },
+    {
+      "slabo": "Continue.",
+      "lepiej": "I am returning to the project after a week. I am pasting a summary of the previous conversation below. Read it, tell me in your own words what you consider settled and what you consider open, and ask whether we agree. Only then propose the next step.",
+      "dlaczego": "The AI confirms its understanding before working, so it won't go in the wrong direction."
+    }
+  ],
+  "glebiej": []
+}

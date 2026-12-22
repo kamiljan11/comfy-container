@@ -1,0 +1,26 @@
+{
+  "slug": "wi-fi",
+  "haslo": "Wi-Fi",
+  "krotko": "A wireless connection of devices to a home or office network and the internet.",
+  "dluzej": "Wi-Fi sends data by radio between a device and a router, which connects it to the internet. Range and speed depend on distance, walls, the number of devices, and neighboring networks that interfere with each other. A router usually broadcasts on two bands, which are ranges of radio waves, marked 2.4 and 5: the first reaches farther, the second is faster up close. A cable to the router can be more stable than Wi-Fi, for example for video calls.",
+  "poCo": "You know that weak Wi-Fi and slow internet are two different things, and you can check where the problem is.",
+  "przyAi": "AI chat and tools that run in the browser drop the connection on an unstable network, sometimes in the middle of an answer. If the AI keeps stalling, check the network first before you start changing your questions.",
+  "prompty": [
+    {
+      "slabo": "My internet doesn't work.",
+      "lepiej": "I work from home and during video calls the picture stutters, even though the Wi-Fi indicator shows full signal. The router is in another room. Explain in plain language how to check whether the problem is the Wi-Fi or the line from the provider (for example a speed test over cable and over Wi-Fi). Then suggest the three cheapest changes to try, in order.",
+      "dlaczego": "You describe the symptom and the layout of the home, so you get a plan for checking."
+    },
+    {
+      "slabo": "How do I secure the network in my company?",
+      "lepiej": "I have a small office with five people and one Wi-Fi network that guests also log into. Write a simple list of settings that will reduce risk: password, encryption, a separate guest network, router updates. For each point, say where it is usually set, and note that different makers name these options differently.",
+      "dlaczego": "You ask for settings and an honest note about differences, so you do not hunt for an option that does not exist."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Wi-Fi is defined by the IEEE 802.11 family of standards. Newer versions raise throughput and handle many devices better, but range is still limited by the physics of radio waves."
+    }
+  ]
+}

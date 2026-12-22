@@ -1,0 +1,21 @@
+{
+  "slug": "tablica",
+  "haslo": "array and index",
+  "krotko": "A list of things in a program, each with a number, usually counted from zero.",
+  "dluzej": "Like a shopping list where the first item is number 0, not 1. The number is the index. This is where the classic off-by-one error comes from: the program reaches one item too far or stops one item short. The third item of a list has index 2.",
+  "poCo": "When AI writes a program with lists, you know where the “first item skipped” or “last one vanished” error comes from.",
+  "przyAi": "In most programming languages items are counted from zero, so the first has number 0, and AI writes code by that rule. When the first or last item is missing, suspect an off-by-one error and say so in your request.",
+  "prompty": [
+    {
+      "slabo": "List the items.",
+      "lepiej": "I am learning to program and my program has a list of three names. Write code that prints them one by one, and explain in plain language what an index is and why the first item has number zero. Also show what happens when I ask for item number three.",
+      "dlaczego": "You ask for an example of the error, so you understand the limits of indexes."
+    },
+    {
+      "slabo": "The program says 'index out of range'.",
+      "lepiej": "My program ends with an 'index out of range' error in a loop over a list of orders. I paste the code and the message below. Find where the loop goes beyond the list and fix it. Explain in two sentences how to avoid this error in the future.",
+      "dlaczego": "You ask for the place of the error and a rule for the future, so you learn and not just fix."
+    }
+  ],
+  "glebiej": []
+}

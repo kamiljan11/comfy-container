@@ -1,0 +1,22 @@
+{
+  "slug": "dobor-modelu",
+  "haslo": "model selection",
+  "inaczej": ["model routing"],
+  "krotko": "Choosing a smaller or a larger AI model depending on how hard the task is.",
+  "dluzej": "For simple things, such as sorting or a short summary, a cheaper and faster model is enough. For hard ones, such as planning or finding a bug, you take a stronger one. A system can do this on its own, sending each task to the right model.",
+  "poCo": "You pay less and wait less, and the heavy model stays where it is really needed.",
+  "przyAi": "Not every task needs the strongest model. For short, simple requests, such as summaries and drafts, a smaller, cheaper one is enough. Leave harder reasoning to a larger one, and compare the results on your own examples.",
+  "prompty": [
+    {
+      "slabo": "Use the best model for everything.",
+      "lepiej": "In my team I am building an automation that processes a few hundred customer requests every day: it classifies and summarizes them. Help me choose models for this task. Suggest what to give to a small, cheap model and what to give a larger one, and how to check quality on twenty examples. Answer in a table: step, model, reason.",
+      "dlaczego": "You break the task into steps, so each gets a model matched to its difficulty."
+    },
+    {
+      "slabo": "Why does this cost so much?",
+      "lepiej": "The AI bill in our app has tripled, and we use one large model for every request. Analyze the example requests pasted below and point out which could move to a smaller model without losing quality. I want savings, but the answers for customers must stay just as good. Give a list with reasons.",
+      "dlaczego": "You give a quality limit and the material, so the savings do not come at the customer's expense."
+    }
+  ],
+  "glebiej": []
+}

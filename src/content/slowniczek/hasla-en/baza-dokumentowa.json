@@ -1,0 +1,27 @@
+{
+  "slug": "baza-dokumentowa",
+  "haslo": "document database",
+  "inaczej": ["document store", "NoSQL document database"],
+  "krotko": "A database that stores data as flexible documents instead of rigid tables.",
+  "dluzej": "Instead of a table with columns, you have documents, roughly like cards with fields. Each card can have slightly different fields. It is useful when data has a changing shape, for example products with different features. Joining data and enforcing strict rules are harder here. The best-known such database is MongoDB.",
+  "poCo": "When a contractor proposes such a database, you ask why, and how you will build reports that combine data from several places.",
+  "przyAi": "These databases are flexible and quick to set up, so they are sometimes proposed out of habit, AI included. Ask whether the data has relationships, like customers and orders, because then tables are often better.",
+  "prompty": [
+    {
+      "slabo": "Which database should I choose?",
+      "lepiej": "I am an architect on a team building a product catalog where each product has a different set of features. We are considering a document database instead of a relational one. Compare the two in a table on schema flexibility, queries that join data and consistency. End with a two-sentence recommendation, saying when you would change your mind.",
+      "dlaczego": "You give a specific case and criteria, so the recommendation makes sense."
+    },
+    {
+      "slabo": "How do I store an order in a document?",
+      "lepiej": "I am designing a document database for a shop where an order has line items, an address and a status history. Show a sample document in JSON and say what to nest inside and what to keep in a separate collection. I want reading an order to be a single query, so justify each choice in one sentence.",
+      "dlaczego": "The goal for reading justifies the choices, so the document design is not random."
+    },
+    {
+      "slabo": "Move the data to documents.",
+      "lepiej": "I have a relational customer database in my shop and I want to move it to a document database. I am pasting the table schema below. Propose a migration plan in steps and list the places where I will lose consistency, because the data will no longer be linked by keys. Give the result as a list of risks with a short way to guard against each one.",
+      "dlaczego": "You ask for risks with a defense for each, so the plan does not hide the cost of migration."
+    }
+  ],
+  "glebiej": []
+}

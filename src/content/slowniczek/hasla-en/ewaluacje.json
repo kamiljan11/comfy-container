@@ -1,0 +1,27 @@
+{
+  "slug": "ewaluacje",
+  "haslo": "evals",
+  "inaczej": ["evaluations", "AI evaluations"],
+  "krotko": "A set of questions with expected answers or scoring rules, used to check whether an AI works well.",
+  "dluzej": "Evals, short for evaluations, are like a test for a model. You have a few dozen typical questions and you know what a good answer is. After each change of prompt or model, you run the test and see whether it is better or worse.",
+  "poCo": "Without evals, you judge a fix by feel. With them, you have numbers before a customer notices a drop in quality.",
+  "przyAi": "Before you change an instruction or a model, write down a dozen or so typical questions and good answers. After the change, check them again. Without this, it is easy to call an answer better after one good example.",
+  "prompty": [
+    {
+      "slabo": "Is this prompt better?",
+      "lepiej": "I have two versions of the instruction for our customer service chatbot and I do not know which is better. Suggest a set of twenty test questions with expected answers, including five hard cases. Answer with a table: question, expected answer, what we watch for.",
+      "dlaczego": "You ask for a set with expected results, so the comparison rests on numbers."
+    },
+    {
+      "slabo": "We are switching to a cheaper model.",
+      "lepiej": "We want to replace the AI model in our chatbot with a cheaper one and we fear a drop in quality. Suggest how to check this before the change: what set of questions to prepare, how to compare the answers of both models and what result to accept. A plan in five steps, with numbers.",
+      "dlaczego": "You ask for an acceptance threshold, so the decision to switch models rests on data."
+    },
+    {
+      "slabo": "The chatbot sometimes gets prices wrong.",
+      "lepiej": "Our shop chatbot sometimes gives the wrong price. I want to catch this automatically after every change. Suggest evals: twenty questions about prices with correct answers from the price list, and a way to judge whether an answer matches. Answer with a list of questions and a description of the scoring.",
+      "dlaczego": "You turn a single error into a permanent test that catches it at every change."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "szyfrowanie",
+  "haslo": "encryption",
+  "krotko": "Turning data into an unreadable string so that only someone with the right key can read it.",
+  "dluzej": "Data is transformed using a key, a secret number, and without it looks like random noise. Data is encrypted in transit (the padlock next to a web address), on a disk, and messages end to end (end-to-end encryption): only the sender and the recipient hold the keys, so even the service that carries the message cannot read it. Encryption usually does not hide who contacted whom and when, and the content is exposed if someone gets hold of your unlocked phone.",
+  "poCo": "You understand what “end-to-end encrypted” means in a messaging app and what it does not guarantee.",
+  "przyAi": "When you paste company or client data into a chat, remember that encryption protects the transfer, not what the provider does with the text. Check its rules on storage and on training on conversations.",
+  "prompty": [
+    {
+      "slabo": "Is this messenger safe?",
+      "lepiej": "I am choosing a messenger for conversations with clients of my law firm, including confidential matters. Explain what end-to-end encryption means and what encryption only on the way to the server means. Give me the questions I should ask the provider or check in the settings, and note what encryption does not protect, for example cloud copies and screenshots.",
+      "dlaczego": "You ask for checking questions, so you can judge the offer yourself."
+    },
+    {
+      "slabo": "Encrypt a file.",
+      "lepiej": "I need to email a scan of a contract with personal data to my accountant. I have Windows and I am not technical. Describe the simplest way to encrypt the file and pass the password through another channel, for example by phone. List the pitfalls that could undo this protection.",
+      "dlaczego": "You describe the situation and ask for pitfalls, so you are not left with a false sense of security."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "There are two kinds: one shared key for locking and unlocking (symmetric) and a pair of keys, public and private (asymmetric). In practice both are combined."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Encryption alone does not protect against changes to the data. That is why authenticated modes such as AES-GCM are used, which detect modification of the encrypted data."
+    }
+  ]
+}

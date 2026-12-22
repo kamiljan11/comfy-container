@@ -1,0 +1,27 @@
+{
+  "slug": "obsluga-bledow-try-catch",
+  "haslo": "exception handling (try/catch)",
+  "inaczej": ["try/catch", "error handling"],
+  "krotko": "A piece of code that tries to do something and reacts to a failure instead of letting the program crash.",
+  "dluzej": "In a try/catch construct, the code in the try part is run, and when an error occurs along the way, the program moves to the catch part (called except in Python). There you can show the user a message, try again, or write the error to the logs. Handling alone does not remove the cause. Badly written handling, for example one that catches every error and records nothing, hides the problem.",
+  "poCo": "You know what an application does when something fails, and you can ask a contractor about it.",
+  "przyAi": "AI likes to wrap code in try/catch. Check whether the error is written to the logs and whether the user gets an understandable message, because an empty catch lets a failure go unnoticed.",
+  "prompty": [
+    {
+      "slabo": "Add error handling.",
+      "lepiej": "I'm writing a small app with AI that sends invoices by email. Below I'm pasting the piece of code that sends the email. If the mail server does not respond, I want the program not to freeze, to write the error to the logs and to show the user a simple message. Add error handling to this piece and briefly explain what happens in a failure, so that a beginner can understand it.",
+      "dlaczego": "You describe a specific failure and the reaction you expect, so the AI does not stop at an empty catch."
+    },
+    {
+      "slabo": "What happens when a payment fails?",
+      "lepiej": "I'm ordering an application with payments from a software company. Prepare for me a list of questions for the contractor about what the application does when a payment does not go through, the bank does not respond or the user closes the page in the middle. For each question, add a sentence on what a good answer would be.",
+      "dlaczego": "You ask for questions and model answers, so you can judge the contractor's replies."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "An error can be caught close to where it occurs or higher up, in one common place. What matters is that the caught error reaches the logs and monitoring and does not disappear silently."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "slowa-kluczowe",
+  "haslo": "keywords",
+  "inaczej": ["keyword phrases", "key phrase", "keyword"],
+  "krotko": "Phrases people type into a search engine, which you use to describe your offer so they find it.",
+  "dluzej": "A search engine compares what someone typed with the content of pages and shows the best matches. Keywords help you understand how your customers talk: someone searches for “plumber Rzeszow”, not “installation services”. They are used in optimizing a site for search (SEO) and in paid ads, where you pick the phrases that make the ad show. Stuffing phrases into a text hurts: search engines treat it as spam and lower the page's position, and the text reads badly.",
+  "poCo": "You know that writing pages and ads starts from how people really search, and you can judge an agency that sells “ranking for keywords”.",
+  "przyAi": "An AI is useful for thinking up how people might search, but it does not know the real number of searches. Check data on how popular phrases are in a tool made for that, and treat the AI's answers as a hint.",
+  "prompty": [
+    {
+      "slabo": "Give me keywords for my company.",
+      "lepiej": "I run a physiotherapy clinic for athletes in Rzeszow, Poland, and I am planning content for the website. List 15 phrases potential patients may type, group them by what they are looking for (information, booking a visit, comparison), and mark which fit a service page and which a blog post. I will check how popular the phrases are separately in a keyword tool, so do not give search numbers.",
+      "dlaczego": "Grouping by intent and assigning to pages gives a content plan, not just a list."
+    },
+    {
+      "slabo": "Check my text.",
+      "lepiej": "Below I paste the description of a service from my website: office cleaning. Write what phrases a person who needs it may search for, and check whether my text answers those queries. Suggest fixes so that the text still sounds natural and is written for people, not for a search engine.",
+      "dlaczego": "Asking for natural text protects you from keyword stuffing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Phrases differ in intent: informational (“how to choose paving stones”), transactional (“paving stones price”) and navigational (a company name). Long, very specific phrases have fewer searches, but they usually reach people who are ready to act."
+    }
+  ]
+}

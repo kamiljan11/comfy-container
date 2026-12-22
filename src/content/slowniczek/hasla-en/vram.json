@@ -1,0 +1,27 @@
+{
+  "slug": "vram",
+  "haslo": "VRAM",
+  "inaczej": ["video RAM", "GPU memory"],
+  "krotko": "The memory of a graphics card, in which an AI model has to fit to run fast on your computer.",
+  "dluzej": "A graphics card has its own fast memory. An AI model run locally has to sit in it entirely or for the most part, because the card computes only on what it has at hand. Roughly, the size is the number of parameters times the number of bytes per parameter, plus room for the conversation. When the model does not fit, part of it goes to ordinary RAM and the answers become noticeably slower. Smaller “slimmed down” versions of models (quantization) take up less space.",
+  "poCo": "You know why one computer will run a big model smoothly and another barely, and why the description of a graphics card starts with a number of gigabytes.",
+  "przyAi": "When you ask AI which model to run on your machine, give it the name of the card and the amount of VRAM. An answer about model size without these details is a guess.",
+  "prompty": [
+    {
+      "slabo": "Which model can I run locally?",
+      "lepiej": "I have a computer with a graphics card with 8 GB of VRAM and 32 GB of ordinary RAM. I want to run a model locally to summarize my own documents, because I do not want to send them to the cloud. Tell me what sizes and versions of models to look for, how to recognize them from the description and what happens when a model does not fit in the card's memory.",
+      "dlaczego": "You give your hardware and the reason, so the advice is about real limits."
+    },
+    {
+      "slabo": "Will this card be enough?",
+      "lepiej": "I am considering buying a computer for working with local AI models and images. Before I buy, list what to look at in the card's specification (amount of VRAM, manufacturer, memory bandwidth) and how to connect it with the size of the models I want to run. Give a simple estimation formula and say that it is an approximation.",
+      "dlaczego": "You ask for a formula and a caveat, so you do not get false certainty."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Besides the model weights, VRAM also holds the attention cache (KV cache), whose size grows with the length of the context. A model that fits with a short context may not fit, or may slow down noticeably, once you set a long one."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "analityk-biznesowy",
+  "haslo": "business analyst",
+  "inaczej": ["BA"],
+  "krotko": "A person who turns a company's needs into a clear description of what a program should do.",
+  "dluzej": "The analyst talks with the people who will use the system, asks “why” and writes down requirements so that programmers do not have to guess. The role is often shortened to BA. The work prevents building something nobody needed.",
+  "poCo": "You know whom to look for when you cannot describe what you want to order. A good description at the start saves corrections later.",
+  "przyAi": "AI will build exactly what you describe, even when the description is unclear. Good requirements written at the start, by you or an analyst, are the best material to paste into AI and to compare with the result.",
+  "prompty": [
+    {
+      "slabo": "I want an app for my business.",
+      "lepiej": "I run a small renovation company and I want a job-tracking app, but I do not yet know exactly what it should do. Act as a business analyst: ask me about who will use it, what we do by hand today and what takes the most time. Ask three questions at a time, and at the end turn my answers into a list of requirements that I will show the contractor.",
+      "dlaczego": "You ask for an interview and a list at the end, so the AI does not guess the needs."
+    },
+    {
+      "slabo": "Write up what we agreed at the meeting.",
+      "lepiej": "Below I paste notes from a meeting with a software company where we settled the scope of an online shop. Turn them into a list of requirements as user stories (“as a customer I want…, so that…”), because that is how the contractor works. List the questions nobody answered separately at the end, so I can follow up on them.",
+      "dlaczego": "You give the format and the reason, and the unclear points go on a separate list."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In large projects the analyst also keeps the requirements consistent with the whole system and its integrations."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "analityka-internetowa",
+  "haslo": "web analytics",
+  "inaczej": ["website statistics"],
+  "krotko": "Measuring what visitors do on a website: how many there are, where they come from and what they click.",
+  "dluzej": "A short piece of code on the site records visits and clicks, and a tool counts them into reports. To recognize a returning browser, it often uses cookies, small files remembered in the browser. The report counts browsers, not people: the same person on a phone and a laptop is two different visitors to it, and a refusal of consent or an ad blocker lowers the numbers. So the report is an estimate, not an exact count.",
+  "poCo": "You read the report with sensible caution and you know which measurements to ask for when a site is built.",
+  "przyAi": "AI built your website, but it does not know whether anyone uses it. Only measurements show what works. Ask for visit and click counting from the start, because past data cannot be created after the fact.",
+  "prompty": [
+    {
+      "slabo": "What do these numbers mean?",
+      "lepiej": "I run a law firm's website, and in the analytics report I see 1,200 visits a month, 70 percent leaving after one page and an average time of 40 seconds. Explain what each of these numbers means, what it does not mean and what other explanations could be behind it. Add three questions I should ask myself before I change anything on the site.",
+      "dlaczego": "You ask for what the numbers do not mean, so you do not jump to conclusions."
+    },
+    {
+      "slabo": "What should I measure on a new site?",
+      "lepiej": "I am ordering a services website for a van rental business. The goals are phone calls and form submissions. List the events the analytics should measure and, for each one, add why I need that number. Suggest how to tell visitors about the measurement so it complies with the law, and which questions to ask the software company.",
+      "dlaczego": "You give the goal, so the list of measurements follows from the decisions you want to make, not from fashion."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Measurements are set up as events, for example a click on a phone number, and a conversion is the completion of a goal, such as sending a form."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Server-side measurement depends less on blockers, but in the EU it still needs a legal basis and often the visitor's consent."
+    }
+  ]
+}

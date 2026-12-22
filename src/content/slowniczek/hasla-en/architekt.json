@@ -1,0 +1,27 @@
+{
+  "slug": "architekt",
+  "haslo": "software architect",
+  "inaczej": ["architect"],
+  "krotko": "The person who decides what parts a system is made of and how they connect.",
+  "dluzej": "An architect asks about traffic, costs, security and growth plans, and then picks an approach: one program or several, which database, where to host. The architect records those decisions and the reasons. They do not have to write the most code.",
+  "poCo": "You know who is responsible for choosing the direction and whom to ask “why this way” before you start paying extra for solutions you do not need.",
+  "przyAi": "AI will make decisions about a system's structure, but usually to fit what you said in the conversation. In a larger project, an architect, or you with clear requirements, set the direction that the AI then carries out.",
+  "prompty": [
+    {
+      "slabo": "(to the software company) How will you build it?",
+      "lepiej": "We are ordering a job management app from a software company for a business with twenty employees. I want to understand the main decisions before we sign the contract. Ask the architect for a one-page description: what parts the system will have, how they connect and which decisions will be expensive to change.",
+      "dlaczego": "You ask for decisions and their cost, not a general description, so the conversation is concrete."
+    },
+    {
+      "slabo": "Design a system for me.",
+      "lepiej": "I own a wholesale business and I want a system for taking orders from shops. You will play the role of an architect. Before you propose anything, ask me about the number of customers, integrations and budget. Then describe the layout of the system in five points, so I can show it to a programmer.",
+      "dlaczego": "The role and the request for questions give a design based on facts, not guesses."
+    },
+    {
+      "slabo": "Isn't this overkill?",
+      "lepiej": "My team and I have a plan for a system for a thousand users, and the architect proposes a layout for a million. I want to avoid overpaying. Judge which parts of the plan are more than we need today and which are worth keeping as an empty slot for later. Answer with a table: element, needed now yes/no, why.",
+      "dlaczego": "You ask for an element-by-element judgment, so you get arguments for the talk with the architect."
+    }
+  ],
+  "glebiej": []
+}

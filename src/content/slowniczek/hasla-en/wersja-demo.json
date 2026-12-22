@@ -1,0 +1,31 @@
+{
+  "slug": "wersja-demo",
+  "haslo": "demo version",
+  "inaczej": ["demo", "clickable mockup", "clickable prototype"],
+  "krotko": "A version for showing or trying: a mockup where some things are faked, or a trimmed-down program with limits.",
+  "dluzej": "In it you can click buttons and move through screens, but what happens inside is often pretend: the customer list is typed in by hand and the payment does not really happen. It lets you see the idea and say what to change before anyone pays for the whole build. It is not suitable for real work. A demo can also be a trimmed-down version of a finished program, for example with a time limit or without saving, so you can test it before buying.",
+  "poCo": "You know what to expect from a demo: a picture of the idea, not a finished product.",
+  "przyAi": "With AI it is easy to make a demo in one day, and just as easy to mistake it for a finished product. Ask the AI which parts are real and which are faked, and write that list down before the presentation.",
+  "prompty": [
+    {
+      "slabo": "Make me a demo.",
+      "lepiej": "I run a small cleaning company and I want to show my business partner an idea for a booking page. Build a demo version where you can click to pick a date and get a confirmation, but nothing needs to be really saved. At the end, list what in this version is faked. I'll show it at a meeting tomorrow.",
+      "dlaczego": "You ask for a list of faked things, so nobody takes the presentation for a finished product."
+    },
+    {
+      "slabo": "What is real?",
+      "lepiej": "A contractor sent me a demo version of my website. It looks good and everything clicks. I'm a shop owner. Write me 8 questions that will tell me what really works in it and what is only for show. Reason: I want to know how much work is left before I pay the next installment.",
+      "dlaczego": "You ask for questions that separate show from function, so you see how much is left to do."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A demo often has hard-coded data and does not connect to a real database or to payments, so you cannot simply release it to customers."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Going from a demo to a product is separate work: a real database, login, error handling and tests, often more than building the demo itself."
+    }
+  ]
+}

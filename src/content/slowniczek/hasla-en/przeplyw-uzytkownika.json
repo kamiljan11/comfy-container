@@ -1,0 +1,27 @@
+{
+  "slug": "przeplyw-uzytkownika",
+  "haslo": "user flow",
+  "inaczej": ["user path", "customer path"],
+  "krotko": "A description of the steps a customer takes through a site from arrival to the goal, for example a purchase.",
+  "dluzej": "It is a diagram or a list: the customer arrives from an ad, looks at a product, adds it to the cart, enters an address, pays, gets a confirmation. For each step you write down what they see and where they can go next, including when something fails. It is best made before drawing screens, because it decides how many screens are needed.",
+  "poCo": "You see the places where a customer gets lost and can fix them before anyone pays for them.",
+  "przyAi": "AI designs screens better when it gets a described customer path, not just a list of pages. When you describe the flow, also add what happens on an error, for example a declined payment.",
+  "prompty": [
+    {
+      "slabo": "Make a shop site.",
+      "lepiej": "I run a small pottery shop and I want to plan how a customer buys on my site. Describe the user flow from arrival from Instagram to order confirmation, in numbered steps. For each step, say what the customer sees and what can go wrong. A good result fits on one page, because I will show it to a designer.",
+      "dlaczego": "You ask for steps and places for errors, so you get material for a talk with a designer."
+    },
+    {
+      "slabo": "Check this purchase process.",
+      "lepiej": "Below is my purchase flow in six steps. I am a shop owner and I see that many people leave before paying. Point out three places where a customer may be put off and suggest one change for each. Write in plain language, because I am not a designer.",
+      "dlaczego": "You give the material and the symptom, so the answer is about your path, not general advice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A flow is also drawn separately for different types of users, because an administrator and a customer go through the same screens differently."
+    }
+  ]
+}

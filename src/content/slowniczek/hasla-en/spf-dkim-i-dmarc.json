@@ -1,0 +1,34 @@
+{
+  "slug": "spf-dkim-i-dmarc",
+  "haslo": "SPF, DKIM and DMARC",
+  "inaczej": [
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "email authentication",
+    "Sender Policy Framework",
+    "DomainKeys Identified Mail"
+  ],
+  "krotko": "Three domain settings that let the receiver of an email check that the message really comes from you.",
+  "dluzej": "SPF is a list of servers allowed to send mail from your domain. DKIM adds a signature to the email with which the sender confirms that the content did not change on the way. DMARC tells the receiver what to do when the SPF and DKIM checks fail (nothing, quarantine, reject) and lets you get reports. You enter them in the domain settings (in DNS, the address book of your domain) at the company where the domain is registered. Without them your emails more often land in spam, and it is easier for someone to pose as your company.",
+  "poCo": "You know that three domain settings are behind this, and you can ask someone to check them.",
+  "przyAi": "AI can help read the entries and write instructions for your mail provider, but the values are specific to your services. Ask for a ready entry for a particular tool and check it in a mail tester.",
+  "prompty": [
+    {
+      "slabo": "My emails go to spam.",
+      "lepiej": "Emails from my business domain have been landing in customers' spam folders. I use business mail and a newsletter tool. Explain what to check in the domain settings (SPF, DKIM, DMARC) and in what order. Tell me where to find the entries at each provider and how to verify the result. I am not technical, so explain simply.",
+      "dlaczego": "You describe the symptom and the tools you use, so the steps apply to your setup."
+    },
+    {
+      "slabo": "Set up DMARC.",
+      "lepiej": "I want to turn on DMARC for my company's domain so that nobody can pose as us. Propose a safe rollout plan: from a mode where I only watch the reports to a stricter policy. Explain the risk that I reject my own emails by mistake, and tell me what to check along the way.",
+      "dlaczego": "You ask for a staged plan with the risks described, so you do not cut off your own mail."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "DMARC requires the sender's domain to match the domain checked by SPF or DKIM (alignment); forwarding and mailing lists can break this, so the reports need to be read."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "scraping",
+  "haslo": "scraping",
+  "inaczej": ["web scraping"],
+  "krotko": "A program that fetches web pages by itself and pulls data out of them, such as prices or addresses.",
+  "dluzej": "A scraper downloads a page the way a browser does, picks the chosen pieces out of its code (a price, a title, an address) and saves them in a table. It works as long as the page keeps the same layout, and stops working when the layout changes. If a service offers an API, that is the better way to get the data. The legal limits generally come from the site's terms, copyright, database protection and GDPR when you collect data about people, even if it is publicly visible. This is not legal advice.",
+  "poCo": "You know what to ask an AI for when you want to collect data from websites, and what to ask a lawyer before you build a service or a contact list from it.",
+  "przyAi": "An AI will quickly write a program that collects data from websites, but it will not judge whether you are allowed to. Before collecting, check the site's terms, copyright and GDPR, especially with personal data.",
+  "prompty": [
+    {
+      "slabo": "Download data from shop websites.",
+      "lepiej": "I want to compare prices at three tool shops for my own market analysis. Write a simple program that once a day fetches the name and price of products from one category and saves them to a CSV file. Keep pauses between requests so the sites are not overloaded, and first check whether the shops offer an API. Explain in plain language how the program works.",
+      "dlaczego": "You give the purpose, the scale and the reason for the pauses, so the code is polite to the sites and you know what it does."
+    },
+    {
+      "slabo": "Can I legally collect this?",
+      "lepiej": "I am considering a program that collects public email addresses and phone numbers from company websites to build a sales list. I am not a lawyer. List in general terms which issues need checking: the sites' terms, copyright, GDPR, consent to marketing contact. For each, say what to ask a lawyer. Note that this is not legal advice.",
+      "dlaczego": "You ask for a list of questions for a lawyer, so the AI prepares you for the talk instead of pretending to settle the matter."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Pages built with scripts in the browser need tools that run a browser without a window. Sites defend themselves with request limits and blocks, and a robots.txt file is only a courtesy request to robots."
+    }
+  ]
+}

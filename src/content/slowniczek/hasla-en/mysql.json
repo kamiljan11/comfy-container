@@ -1,0 +1,26 @@
+{
+  "slug": "mysql",
+  "haslo": "MySQL",
+  "krotko": "A popular program for storing data in tables, often available in the control panel of a standard hosting plan.",
+  "dluzej": "MySQL is a relational database management system, developed by Oracle and available in an open Community edition. It keeps data in tables, and you query it in SQL. WordPress stores posts, settings and users in it (it also works with MariaDB, a fork of MySQL). Many shared hosting plans let you create a MySQL or MariaDB database in a few clicks in the control panel. PostgreSQL plays a similar role.",
+  "poCo": "You know what the database in a hosting control panel is, and you understand what someone is asking for when they want the MySQL access details.",
+  "przyAi": "When writing queries or exports, AI needs to know what database you have, because MySQL and PostgreSQL differ in details of syntax. Give the database name and its version from the control panel.",
+  "prompty": [
+    {
+      "slabo": "Move my database.",
+      "lepiej": "I have a WordPress site on ordinary hosting and I want to move it to another provider. In the control panel I see a MySQL database. Explain in plain language what to do with it during the move, and give a list of steps: export, import, changing the access details in the configuration file and checking that the site works. Point out what I could break.",
+      "dlaczego": "You describe the situation and ask for the risks, so you get a plan with warnings."
+    },
+    {
+      "slabo": "Which database should I choose?",
+      "lepiej": "I'm planning a simple order app that I will build with AI's help. My hosting offers only MySQL, but the AI suggests PostgreSQL. Compare the two for my case: a few hundred orders a month, one person in the company. Tell me whether MySQL is enough for me and name one thing that could limit me.",
+      "dlaczego": "The scale and the hosting limit make the comparison about your situation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The differences concern, among other things, syntax, types and JSON support. In MySQL, the default table engine InnoDB supports transactions and foreign keys. Moving to PostgreSQL requires testing these differences."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "meta-tytul-i-opis",
+  "haslo": "meta title and meta description",
+  "inaczej": ["title and description", "page title", "page description", "title tag"],
+  "krotko": "The title and short description of a page that show in a Google result and that are entered in the page's code.",
+  "dluzej": "These are two texts stored in a hidden part of the page, read by the search engine and visible to the person searching. The title (the title tag) usually appears as the heading of the result, and the description (meta description) as the snippet under it. Texts that are too long may be cut off, and Google may replace them with its own if it decides they fit the query better. The description doesn't raise the ranking directly, but it encourages clicks. The title feeds into the assessment of what the page is about.",
+  "poCo": "You fix something that affects whether someone clicks your result, and it takes a few minutes.",
+  "przyAi": "AI writes such short texts well and can prepare variants for each subpage. Tell it what the page is about and which phrase customers search for, because it doesn't know what is on your site.",
+  "prompty": [
+    {
+      "slabo": "Write a meta description.",
+      "lepiej": "I have a website for an accounting firm serving small businesses in Rzeszow, and the subpage is about bookkeeping for sole proprietors. Write a page title (up to about 60 characters) and a description (up to about 155 characters) so the Google result shows the city and a specific benefit. Write warmly and without exaggeration, and at the end give two alternative title variants to compare.",
+      "dlaczego": "You give the page, the city and the lengths, so you get a ready text with variants."
+    },
+    {
+      "slabo": "Fix my site's SEO.",
+      "lepiej": "Below I'm pasting a list of my tea store's page URLs with their current titles and descriptions. Point out which titles repeat, which are too long or too short and which don't say what is on the page. For the five worst, suggest new versions, and only mark the rest so I can decide myself.",
+      "dlaczego": "You ask for a diagnosis with criteria and limit the scope of fixes, so the result is checkable."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "With many subpages, titles and descriptions are generated from a template using data (product name, category, city), and exceptions are added by hand."
+    }
+  ]
+}

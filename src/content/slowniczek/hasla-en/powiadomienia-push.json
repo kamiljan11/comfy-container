@@ -1,0 +1,27 @@
+{
+  "slug": "powiadomienia-push",
+  "haslo": "push notifications",
+  "inaczej": ["push", "app notifications"],
+  "krotko": "Short messages an app sends to a phone screen, even when the app is not open.",
+  "dluzej": "A push notification is a message sent from an app's server to a phone through a service run by Apple or Google. Because of this, the app does not have to run in the background all the time to notify you. The user must give consent, and the system lets them turn it off in settings. The owner of the app decides the content and timing, so notifications that are too frequent quickly get switched off.",
+  "poCo": "You know that notifications need consent and separate setup on the app's side, and that a “notifications” line item in a quote is real work.",
+  "przyAi": "When you ask AI for an app with notifications, describe when and to whom they should go, and what happens with users who do not consent. AI may skip consent and the differences between systems, so ask about them.",
+  "prompty": [
+    {
+      "slabo": "Add notifications to the app.",
+      "lepiej": "I am building an app for booking hair appointments. I want the client to get a notification the day before the visit and when the time changes. Describe what has to happen for this to work on iOS and Android, from user consent to sending. At the end, list what has to be agreed with the contractor, and which elements are paid or require developer accounts.",
+      "dlaczego": "You describe concrete events and ask for the whole path of a notification, so you see the scope of work."
+    },
+    {
+      "slabo": "Why am I not getting notifications?",
+      "lepiej": "I use an app that is supposed to send notifications, but there are none on my phone. I am not very experienced with phones. List in order what to check on the phone, from permission for the app to focus modes and battery saving. Keep in mind that the settings have different names in iOS and Android, and give both versions.",
+      "dlaczego": "You ask for an order of checks and both system versions, so you do not wander through settings."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The app's server sends a push through Apple and Google services, and the phone identifies itself with a device token. Tokens expire and change, so they have to be refreshed and inactive ones removed."
+    }
+  ]
+}

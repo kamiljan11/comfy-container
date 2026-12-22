@@ -1,0 +1,21 @@
+{
+  "slug": "merge",
+  "haslo": "merge",
+  "krotko": "Bringing changes from one branch of code into the main version of a program.",
+  "dluzej": "You work on a copy (a branch) so you don't break the working version. When a change is ready and checked, you merge: it goes into the main version. If two people changed the same spot, a conflict arises and someone has to decide what stays.",
+  "poCo": "A merge is the moment a change becomes part of the program, so it has to be checked before that point.",
+  "przyAi": "AI can prepare changes on a separate branch, but you decide when they go into the main version. Before that step, review exactly what was changed, because afterward it goes into the working program.",
+  "prompty": [
+    {
+      "slabo": "Combine my changes.",
+      "lepiej": "A coworker and I are working on the company website, each on our own branch, and now I have to merge his changes into the main version. Walk me through the merge step by step in plain language. List the commands to type and tell me what to do when a conflict appears. I don't want to lose anyone's work.",
+      "dlaczego": "You ask for the steps and for handling conflicts, so the merge goes safely."
+    },
+    {
+      "slabo": "I have a conflict in a file.",
+      "lepiej": "During a merge I got a conflict in the price list file. I'm pasting a fragment with the markers below. Explain what they mean and show a corrected version that keeps my new price from the branch and the descriptions my coworker added. At the end list what to check after the merge.",
+      "dlaczego": "You say what to keep from each side, so the conflict is resolved knowingly."
+    }
+  ],
+  "glebiej": []
+}

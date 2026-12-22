@@ -1,0 +1,27 @@
+{
+  "slug": "koszyk-i-kasa",
+  "haslo": "cart and checkout",
+  "inaczej": ["checkout", "shopping cart"],
+  "krotko": "Two steps in an online shop: you put chosen items in the cart, and at checkout you enter your details and pay.",
+  "dluzej": "The cart remembers what the customer picked and adds up the total. The checkout is the series of screens that follow, where the customer enters an address, chooses delivery and payment, and then confirms the order. Every extra field and every forced account creation is a place where some people give up. Shops measure separately what share of carts is abandoned before payment.",
+  "poCo": "You understand where in a shop customers back out, and why a shorter checkout often sells better than a prettier one.",
+  "przyAi": "When you ask AI to improve a shop, you can point to a specific checkout step that worries you. AI can then propose fewer fields or a different order, but you will only see whether it works in your own order data.",
+  "prompty": [
+    {
+      "slabo": "Why don't customers buy in my shop?",
+      "lepiej": "I have a children's clothing shop. Many people put items in the cart, but few buy. Below are the steps of my checkout: account, address, delivery, payment. Point out which steps may put people off, and propose three changes to test one after another. Write simply, and for each change say what to measure to know whether it helped.",
+      "dlaczego": "You give the checkout steps and ask for things to measure, so you get a test plan."
+    },
+    {
+      "slabo": "Write an email to people who left a cart.",
+      "lepiej": "I run a small tea shop. Write a short, warm email to a person who added products to the cart and did not pay. It should remind them without pressure and fit in five sentences. Add a spot for the link to the cart.",
+      "dlaczego": "You describe the situation, the tone and the length, so the email doesn't sound pushy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A cart may be kept in a session, in cookies or in a database, and for logged-in customers in their account. This decides whether the cart survives closing the browser or changing devices."
+    }
+  ]
+}

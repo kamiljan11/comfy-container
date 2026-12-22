@@ -1,0 +1,21 @@
+{
+  "slug": "user-story",
+  "haslo": "user story",
+  "krotko": "One sentence describing what a user wants and why, instead of a technical description.",
+  "dluzej": "The pattern: “As a [who], I want [what], so that [why]”. For example: as a customer, I want to see my order status, so that I do not have to call the store. This way the whole team sees the goal, not just a task to check off.",
+  "poCo": "You write requirements so that the programmer understands the reason. Then it is easier for them to propose something better than what you asked for.",
+  "przyAi": "A one-sentence description of a user's need is a good base for a request to AI. By describing who wants what and why, you give the model context, so it proposes a more fitting solution.",
+  "prompty": [
+    {
+      "slabo": "Make a customer panel.",
+      "lepiej": "I am ordering a panel for the customers of my cleaning company and I want to describe it with user stories. Write five user stories in the form: as a customer, I want ... so that ..., each with one acceptance criterion. Start by asking me what customers do today by email and phone.",
+      "dlaczego": "You ask for questions and a fixed format, so the stories are real and consistent."
+    },
+    {
+      "slabo": "Are these good requirements?",
+      "lepiej": "I am pasting below a list of requirements from a contractor, written in technical terms. Rewrite each as a user story: who, what they want and why. Mark the ones that cannot be converted because the goal is missing, and ask me for the missing information. At most one sentence per item.",
+      "dlaczego": "A missing goal becomes visible, so you know right away what to ask about."
+    }
+  ],
+  "glebiej": []
+}

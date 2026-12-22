@@ -1,0 +1,27 @@
+{
+  "slug": "synteza-mowy",
+  "haslo": "text-to-speech",
+  "inaczej": ["TTS", "speech synthesis"],
+  "krotko": "A program that turns written text into speech.",
+  "dluzej": "Text is turned into sound that resembles a person reading. In the past a voice was often assembled from pieces of recordings and sounded mechanical. Today a neural network does it. It learned from speech recordings how read text sounds, and it produces audio with intonation and pauses. That is why the voice can sound natural but may mangle a name, an abbreviation or a number: it reads what is written and does not know what the author meant.",
+  "poCo": "You know how to order a voice-over, an audiobook or having a text read aloud, and what to watch for: names, numbers, abbreviations.",
+  "przyAi": "An AI-generated voice reads names, abbreviations and numbers badly. Listen to the whole thing before publishing, and fix hard words in the text, for example by spelling them the way they sound.",
+  "prompty": [
+    {
+      "slabo": "Read this out loud.",
+      "lepiej": "I am preparing a welcome recording for the waiting room of my physiotherapy practice. The text is below. Before you read it, rewrite the numbers and abbreviations the way they should sound, for example the phone number digit by digit. The voice should be calm and warm, the pace slow, and the whole thing about half a minute.",
+      "dlaczego": "Preparing the text for voice reduces reading mistakes."
+    },
+    {
+      "slabo": "Make an audiobook.",
+      "lepiej": "I have my own fifteen-page guide and I want a version to listen to in the car. Split the text into parts of two to three minutes of reading, turn references like “see the table below” into sentences that work by ear, and put places for a longer pause in square brackets.",
+      "dlaczego": "Text for reading and text for listening are two different things, so you ask for a rework."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Many services accept text with markup that controls pace, pauses and pronunciation. One standard is SSML, but the set of tags depends on the provider."
+    }
+  ]
+}

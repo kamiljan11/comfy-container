@@ -1,0 +1,27 @@
+{
+  "slug": "traceback",
+  "haslo": "traceback",
+  "inaczej": ["stack trace"],
+  "krotko": "An error message that shows what went wrong and where in the code.",
+  "dluzej": "When a program stops with an error, it prints a long message. In Python the last line says what kind of error it is, and the lines above say in which file and on which line it happened. It looks scary, but it is a precise clue. It is best to paste it to AI in full.",
+  "poCo": "You are not afraid of red text. You copy it in full and get a diagnosis instead of guessing what broke.",
+  "przyAi": "When code from AI crashes, copy the whole error message into the chat along with a piece of the code. With the full text AI can usually point to the cause, and with one sentence it guesses.",
+  "prompty": [
+    {
+      "slabo": "Some error popped up.",
+      "lepiej": "I ran a script I made with AI to add up invoices, and I got a long error message. I paste the whole traceback below. Explain in plain language what went wrong and on which line. Give a corrected version of that line and a command I can use to check that it works.",
+      "dlaczego": "You paste the whole message, so the answer points to a specific line."
+    },
+    {
+      "slabo": "The code throws a KeyError.",
+      "lepiej": "My program ends with a KeyError when reading customer data from a JSON file. I paste the traceback and a piece of the file. Point out which key is missing and why, and fix the code so that when a key is missing it prints a readable message instead of stopping.",
+      "dlaczego": "You ask for the cause and for handling the missing key, so the program does not fall over."
+    },
+    {
+      "slabo": "How do I read a traceback?",
+      "lepiej": "I am learning to program and long error messages overwhelm me. Using this example, show me which line to start reading from, where the name of the error is and where the place in my code is. End with a short rule that I will remember, in two sentences.",
+      "dlaczego": "You ask for a rule to remember, so next time you can manage on your own."
+    }
+  ],
+  "glebiej": []
+}

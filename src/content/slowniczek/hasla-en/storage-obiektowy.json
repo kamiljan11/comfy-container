@@ -1,0 +1,22 @@
+{
+  "slug": "storage-obiektowy",
+  "haslo": "object storage",
+  "inaczej": ["blob storage"],
+  "krotko": "A store for files such as photos and documents, reached by an address and growing with your needs.",
+  "dluzej": "Photos are usually not kept in a database. They are kept in a store, and the database saves the address of the file. Object storage, such as S3, is usually cheaper than a server disk and grows by itself as files are added. It is not a database: you cannot query it about the contents of the files.",
+  "poCo": "When the volume of user files grows, you know where to keep them so the app does not slow down and does not clog the server.",
+  "przyAi": "When an app needs to accept photos or documents, ask AI for a separate file store. Generated code likes to save them on the server next to the program, where space soon runs out.",
+  "prompty": [
+    {
+      "slabo": "Users upload photos.",
+      "lepiej": "We are building an app where users upload photos. Propose keeping the files in object storage and only their addresses in the database. Set who has access to the files, and a file size limit, because I do not want one person to fill up the space. Describe the choices in a short table.",
+      "dlaczego": "The reason for the limit and the split between files and database make for a sensible design."
+    },
+    {
+      "slabo": "Are the files safe?",
+      "lepiej": "I am ordering an app where customers upload documents. Write questions for the contractor: does the storage have backups, are the file addresses private and do they expire, and who can download files without logging in. Give the questions as a bulleted list a non-technical person can follow.",
+      "dlaczego": "Questions about access and backups show whether the files are protected."
+    }
+  ],
+  "glebiej": []
+}

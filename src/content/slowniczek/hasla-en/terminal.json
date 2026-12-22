@@ -1,0 +1,31 @@
+{
+  "slug": "terminal",
+  "haslo": "terminal",
+  "inaczej": ["command line", "CLI", "console"],
+  "krotko": "A window where instead of clicking you type commands as text, and the computer answers in text.",
+  "dluzej": "You type a line, for example the name of a program and what it should do. A special program called a shell reads it, runs the named program and prints the result. With one command you do what takes many clicks in windows, and you can save it to repeat later. Programs controlled this way are CLIs, command line interfaces. A terminal usually does not ask for confirmation: a command that deletes files acts at once and skips the trash.",
+  "poCo": "When AI tells you to run something in a terminal, you know where to paste it, and that it is worth asking what the command will do before you paste it.",
+  "przyAi": "AI agents and tutorials often tell you to paste something into a terminal. Before you do, ask for an explanation of what the command will change, because the terminal runs it without asking for confirmation.",
+  "prompty": [
+    {
+      "slabo": "How do I run this?",
+      "lepiej": "I am not a programmer. I downloaded a program for renaming files and the instructions say “run it in the terminal.” I use Windows. Show me step by step how to open a terminal, which folder I should be in and what to type. For each command, say in one sentence what it will do, so I do not type anything blindly.",
+      "dlaczego": "You give your system and your level and ask for a description of each command, so you know what will happen."
+    },
+    {
+      "slabo": "What is this error?",
+      "lepiej": "I run a small online shop and I am trying to start the site with AI's help. Red text appeared in the terminal, and I paste all of it below. Explain in plain language what happened, and give me one thing to check first before you suggest any changes. If a command could delete something, warn me.",
+      "dlaczego": "The whole message and the request for one step give an accurate diagnosis instead of a series of guesses."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Commands often act on the folder you are in. The same command in a different folder acts on different files, which is why AI asks where you are."
+    },
+    {
+      "poziom": 3,
+      "tekst": "The terminal is the window, and the shell (bash, zsh, PowerShell) is the program inside. Commands can be chained into scripts and run without a person, for example in deployment automation."
+    }
+  ]
+}

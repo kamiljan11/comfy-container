@@ -1,0 +1,22 @@
+{
+  "slug": "tool-calling",
+  "haslo": "tool calling",
+  "inaczej": ["function calling", "tool use"],
+  "krotko": "An AI model asks a program to carry out a specific action, for example checking a calendar.",
+  "dluzej": "The model itself does not send emails or read your mail. It gets a list of tools and can ask to use one of them, saying which one and with what data. The program carries out the action and hands back the result. This is how an agent “does things” in the world.",
+  "poCo": "Before you give an agent access to tools, decide which ones may only read and which may change data. The fewer permissions, the smaller the risk of a mistake.",
+  "przyAi": "When an AI agent has tools, it can really change something: send an email, edit an entry, delete a file. Give it read-only access at first, and write access only where you confirm every action.",
+  "prompty": [
+    {
+      "slabo": "What can the agent do?",
+      "lepiej": "I am building an assistant that checks the availability of appointment slots in a calendar and books clients. I run a small service business. List which tools (tool calling) are needed, which only read and which change data, and where a person should confirm. Format: a table.",
+      "dlaczego": "You separate reading from writing, so you limit the risk."
+    },
+    {
+      "slabo": "What should I ask the team?",
+      "lepiej": "A software company is building an agent that uses tools. Write 5 questions about tool calling: which tools the agent has, what permissions, what is logged and what happens when an error occurs.",
+      "dlaczego": "The questions cover permissions and logs."
+    }
+  ],
+  "glebiej": []
+}

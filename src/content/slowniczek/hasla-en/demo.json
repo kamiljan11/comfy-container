@@ -1,0 +1,22 @@
+{
+  "slug": "demo",
+  "haslo": "demo",
+  "inaczej": ["demonstration", "showcase"],
+  "krotko": "A short demonstration of a working version that a team gives a client, usually at the end of a stage of work.",
+  "dluzej": "The team runs the program and clicks through the new features live while the client watches and asks questions. You show what really works, without slides. In teams that use Scrum, such a demo often takes place at the sprint review, but it is also done outside it. After the demo, the client usually says what to change.",
+  "poCo": "You know what to expect at a demo: a working program instead of a description, and time to click something yourself.",
+  "przyAi": "Work with AI is also worth ending with a small demo for yourself or a client. Ask the AI for a list of things to show, then click through those paths yourself to see what really works.",
+  "prompty": [
+    {
+      "slabo": "Prepare a demo.",
+      "lepiej": "I manage a project building an appointment booking app for a physiotherapy clinic, and tomorrow I have a demo for the owner. We have built registration, a calendar and email confirmations. Plan a 15-minute demo: the order of steps, what I click and what I say. A good result lets the owner try a booking herself.",
+      "dlaczego": "You say what is ready and who the demo is for, so the plan fits the situation."
+    },
+    {
+      "slabo": "How do I do a demo without slip-ups?",
+      "lepiej": "In two days I am showing a client a version of an online shop. Some features are still unfinished. Suggest how to structure the demo so I honestly say what works and what is planned, and how to prepare for the question “when will it be ready.” Answer as a short list.",
+      "dlaczego": "You ask for an honest structure and preparation for a hard question, so you get practical tips."
+    }
+  ],
+  "glebiej": []
+}

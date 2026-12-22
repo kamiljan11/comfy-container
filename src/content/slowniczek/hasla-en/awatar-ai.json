@@ -1,0 +1,22 @@
+{
+  "slug": "awatar-ai",
+  "haslo": "AI avatar (digital presenter)",
+  "inaczej": ["virtual presenter", "digital human"],
+  "krotko": "A video with a virtual character who reads your text in a human voice, with a face and mouth that look real.",
+  "dluzej": "In tools like HeyGen or Synthesia you pick a ready-made presenter or create an avatar from a recording of a real person. You type the text, and the program generates a video in which the character says it and moves its lips in time with the words. You can change the text without recording again, and you can translate the video. The same technique produces deepfakes, so you may make an avatar of a real person only with their consent. Viewers often spot the artificiality in the expressions and the rhythm of speech, so it is worth saying it is AI. Some laws or platforms require it.",
+  "poCo": "You know how training videos and ads get made without a film set, and what to watch for before you show such a video to customers.",
+  "przyAi": "Write the text for an avatar for the ear, in short sentences, because it will be read word for word. Get consent from the person whose face or voice you clone, and label the video as made with AI.",
+  "prompty": [
+    {
+      "slabo": "Write a text for a video.",
+      "lepiej": "I am making a 90-second training video for new warehouse employees, which an AI avatar will read. Write the script in plain language, in short sentences, split into scenes of 10 to 15 seconds, with pauses marked in brackets. Topic: rules for lifting heavy loads safely. End with one quiz question.",
+      "dlaczego": "You give the length, tone and form, so the script works when read aloud."
+    },
+    {
+      "slabo": "Make an avatar of me.",
+      "lepiej": "I want an AI avatar with my own likeness for videos on social media. Prepare an eight-point checklist: what to record as a sample, what to check in the tool's terms (who has access to my likeness, how to delete it) and how to label the video for viewers.",
+      "dlaczego": "You ask for a list with a set number of points that covers privacy and labeling, so you will not miss important things."
+    }
+  ],
+  "glebiej": []
+}

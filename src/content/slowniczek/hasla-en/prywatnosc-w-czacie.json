@@ -1,0 +1,26 @@
+{
+  "slug": "prywatnosc-w-czacie",
+  "haslo": "privacy in chat",
+  "krotko": "What you type into a chat goes to the company's servers, so think before you paste.",
+  "dluzej": "Depending on the chat and its settings, conversations may be stored, reviewed by people or used to train later versions of the AI. In many chats you can switch off part of this in settings. The rule: do not type anything you would not say out loud on a bus.",
+  "poCo": "You do not paste passwords, card numbers, a national ID number such as the Polish PESEL, or customer data. When you must show a document, you swap names for something like “Mr. X.”",
+  "przyAi": "Data typed into a chat goes to the company that runs it and, depending on settings, may be reviewed or used for training. Before you paste a document, remove names, numbers and passwords, and check the privacy settings.",
+  "prompty": [
+    {
+      "slabo": "(you paste a contract with customer data)",
+      "lepiej": "I want to ask for a summary of a contract with a customer, but first I will hide their data. In the text I will replace names, national ID numbers and addresses with labels, for example “Client A,” and only then paste the contract. Tell me what else is not worth pasting, and then summarize the contract in five points.",
+      "dlaczego": "You hide the data first, and only then ask."
+    },
+    {
+      "slabo": "Is anyone reading this?",
+      "lepiej": "I use an AI chat and I do not want my conversations used to train models. Explain step by step how to switch that off in settings and how to delete the chat history. Write it as instructions in four steps and mark what you cannot check without looking at my settings.",
+      "dlaczego": "Step-by-step instructions lead you to settings that you check yourself."
+    },
+    {
+      "slabo": "Help me with my test results.",
+      "lepiej": "I have blood test results and want to understand them. I will type only the name of the test and the result, with no first name, last name or date of birth. Explain in simple words what they mean and add what to ask the doctor. I want a calm tone.",
+      "dlaczego": "You give only what is needed, so you protect your data."
+    }
+  ],
+  "glebiej": []
+}

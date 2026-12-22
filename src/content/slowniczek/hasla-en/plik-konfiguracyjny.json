@@ -1,0 +1,27 @@
+{
+  "slug": "plik-konfiguracyjny",
+  "haslo": "config file",
+  "inaczej": ["config", "settings file", ".env", "YAML", "TOML"],
+  "krotko": "A file with settings, usually text, that a program reads, most often at startup.",
+  "dluzej": "A program does not need everything hard-coded. Settings such as the database address, the language or the features turned on sit in a separate file, for example .json, .yaml or .toml, and can be changed without rewriting the program. These files have a strict format: a missing comma or a wrong indent can stop the program from starting. Changes usually take effect only after a restart.",
+  "poCo": "You know that “change the config” means changing text in one file, and where to look for the cause when a program stopped starting after such a change.",
+  "przyAi": "When AI tells you to change a config, ask for the file name, its folder and the exact line before and after the change. Keep passwords and keys in a separate file that you do not send with the code or paste into a chat.",
+  "prompty": [
+    {
+      "slabo": "Change the config.",
+      "lepiej": "I have a site made with AI and I want to change its name and contact email, which the AI wrote in the configuration file. I'm not a programmer. Write how to find this file in the project folder, show the line before and after the change and tell me whether anything has to be restarted.",
+      "dlaczego": "You ask for the line before and after, so you know exactly what you are changing."
+    },
+    {
+      "slabo": "Nothing works after the change.",
+      "lepiej": "I changed my application's settings file in YAML format, and after a restart an error appears. I'm pasting the file below (without passwords, I replaced them with the word PASSWORD) and the message. Check whether the syntax is correct, meaning indents, colons and quotation marks, and point to the line that breaks startup.",
+      "dlaczego": "You hide the passwords and name the type of error, so the AI checks the syntax."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Settings that depend on the environment are usually kept separately for testing and production, and secrets are passed through environment variables, not through a file in the repository."
+    }
+  ]
+}

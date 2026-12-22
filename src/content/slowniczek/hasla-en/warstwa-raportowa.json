@@ -1,0 +1,22 @@
+{
+  "slug": "warstwa-raportowa",
+  "haslo": "reporting layer",
+  "inaczej": ["reporting database"],
+  "krotko": "A separate place for report data, so that heavy reports do not slow the system down.",
+  "dluzej": "A report for a whole year can put a heavy load on the database that users are also using. That is why the data is copied to a separate part organized for reporting. Users keep working fast, and the reports are calculated alongside.",
+  "poCo": "When reports slow the app down, you know the solution may be a separate layer, not buying a more powerful server.",
+  "przyAi": "Questions you ask AI about company data can load the database the app runs on. Give the assistant access to a separate copy meant for reports, not to the production database.",
+  "prompty": [
+    {
+      "slabo": "Reports have to be calculated fast.",
+      "lepiej": "I am a tech lead. Sales reports load the main database and slow down orders. Propose a reporting layer: a separate copy of the data, a way to refresh it and which summaries are worth computing in advance. Answer with a description of the architecture and a list of trade-offs, including data delay.",
+      "dlaczego": "You state the problem and ask for trade-offs, so the design is realistic."
+    },
+    {
+      "slabo": "The app slows down on reports.",
+      "lepiej": "When the accountant generates the monthly report, our app slows down for everyone. Explain in plain language why this happens and how a separate place for report data would help. Add how up to date the data would be then. Up to six sentences.",
+      "dlaczego": "You ask for the cause and a side effect, so you understand what you gain and what you lose."
+    }
+  ],
+  "glebiej": []
+}

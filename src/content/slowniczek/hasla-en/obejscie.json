@@ -1,0 +1,27 @@
+{
+  "slug": "obejscie",
+  "haslo": "workaround",
+  "inaczej": ["temporary fix", "stopgap", "band-aid fix"],
+  "krotko": "A way of getting around a problem that does not remove its cause.",
+  "dluzej": "When something does not work, you can fix the cause or build a detour around it. A workaround gives a quick result, because the program does what you want again. The cause stays in the code, so the problem can return somewhere else, and the workaround itself has to be remembered and maintained. In the short run it can be sensible.",
+  "poCo": "You know what to ask when you are told “it works” after a change: is this a fix or a workaround, and what happens later.",
+  "przyAi": "When AI chases a bug, it often proposes a workaround, because that is the fastest way to make the program or the tests pass again. Ask what the cause is and what remains unfixed, and mark the workaround in the code as temporary.",
+  "prompty": [
+    {
+      "slabo": "Fix this bug.",
+      "lepiej": "On my order page, a customer sometimes clicks “Pay” twice and gets a duplicate order. I'm pasting the form code below. Point out the cause and propose a fix at the source. If you see only a workaround, say so plainly and describe what it leaves unfixed, because I will decide whether that is enough for me.",
+      "dlaczego": "You ask for the difference between a fix and a workaround, so you know what you are buying."
+    },
+    {
+      "slabo": "Is this a good solution?",
+      "lepiej": "Our software vendor proposed that instead of fixing the data import from the CRM, we add a daily manual export to a file. I'm on the business side and I have a few days before launch. Explain whether this is a fix or a workaround, what risks come from it and what questions to ask the team to set a date for the proper fix.",
+      "dlaczego": "You give your role and the deadline, so you get questions for the team."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Accumulated workarounds add up to technical debt. It is good to record them in the backlog together with a date for the proper fix."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "ai-na-urzadzeniu",
+  "haslo": "on-device AI",
+  "inaczej": ["edge AI", "local AI"],
+  "krotko": "AI that runs on your own phone or laptop, not at the service provider.",
+  "dluzej": "A smaller model runs inside the device, often on a special chip in the processor (an NPU) built for AI calculations. That way text and photos do not have to be sent to the cloud, it works without internet and it responds fast. The trade-off is that it can do less than the large models that providers run. Features with names like Apple Intelligence, Galaxy AI or Copilot+ PC combine work on the device with work in the cloud, and the split depends on the task.",
+  "poCo": "You know when an AI feature on your phone or laptop keeps your data with you, and when it does not.",
+  "przyAi": "Before you type something private into an AI feature on your phone, check in its description whether the task runs on the device or is sent to the provider. It differs from feature to feature.",
+  "prompty": [
+    {
+      "slabo": "Does this run on my phone?",
+      "lepiej": "My new phone has an AI feature that summarizes messages and translates conversations. I want to know whether my messages leave the phone. Explain how work on the device differs from work in the cloud and what to look for in the feature's description to find out. Point to the manufacturer's documents where I can check this.",
+      "dlaczego": "You ask about a specific feature and for sources, so the answer can be checked with the manufacturer."
+    },
+    {
+      "slabo": "A local model at work.",
+      "lepiej": "I run a law office where clients do not want their documents going to AI providers' servers. We are considering a model that runs on our employees' laptops. Describe the advantages and limits of such a solution, what to check in the hardware and how to judge whether the quality is enough for summarizing documents. Suggest a small test on five documents.",
+      "dlaczego": "You give the reason and ask for a test, so the decision rests on a trial, not on an ad."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Models on a device are often quantized, meaning stored with less precision so they fit in memory and run fast. The cost is slightly lower quality."
+    }
+  ]
+}

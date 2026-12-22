@@ -1,0 +1,30 @@
+{
+  "slug": "phishing",
+  "haslo": "phishing",
+  "krotko": "A message or a phone call in which someone poses as a trusted company or person to get a password, card details or money.",
+  "dluzej": "A fraudster sends an email, a text or a message in which they pose as a bank, a courier, a government office or a boss. It usually comes with urgency (“your account will be blocked”) and a link to a fake page that looks like the real one and collects whatever you type. AI makes it possible to write such messages with no mistakes, tailor them to the recipient and send them easily to thousands of people, and voices and recordings can be faked. The old advice “look for language mistakes” is no longer enough.",
+  "poCo": "You recognize the pattern of urgency and impersonation, and you know that instead of clicking, you go to the site yourself.",
+  "przyAi": "AI writes believable fake emails and text messages, so the absence of mistakes is no longer a warning sign. Still watch for the pattern: urgency, a request for a password or a payment, and a link: instead of opening it, go to the site yourself.",
+  "prompty": [
+    {
+      "slabo": "Is this email real?",
+      "lepiej": "I got an email supposedly from my bank asking me to confirm my details within 24 hours. I did not click anything in it. I'm pasting its text below, without the links. Judge which elements look like phishing and which could be real, and describe how to check the matter with the bank without using the link from the email. Answer in five points.",
+      "dlaczego": "You ask for a judgment and a safe way to check, so you get steps, not just a verdict."
+    },
+    {
+      "slabo": "Make a training about phishing.",
+      "lepiej": "I run an accounting firm with eight employees who are not IT people. Prepare a 15-minute training session on phishing: three realistic examples of messages from our industry, labeled as practice, with an explanation of what gives the fraud away, and then five rules to print on one sheet. A calm tone, no scare tactics.",
+      "dlaczego": "You give the audience, the time and the tone, so the material is ready to use."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Besides email: smishing (text messages) and vishing (phone calls), and in companies CEO fraud, which is posing as a superior with a request for an urgent transfer."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Technical defenses include SPF, DKIM and DMARC, which help check that an email comes from the sender's domain, and passkeys, which cannot be tricked out of you on a fake page."
+    }
+  ]
+}

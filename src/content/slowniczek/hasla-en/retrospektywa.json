@@ -1,0 +1,22 @@
+{
+  "slug": "retrospektywa",
+  "haslo": "retrospective",
+  "inaczej": ["retro", "sprint retrospective"],
+  "krotko": "A team meeting after a sprint: what went well, what to improve and how.",
+  "dluzej": "The team sits down together and goes over the last stretch of work. It asks what worked, what got in the way and what to change next time. The findings end in specific, short agreements. The talk is about how the team works, not about finding someone to blame. Sometimes the client is invited too.",
+  "poCo": "You know it is the place where you can say what bothers you about working together, and the team has a chance to fix it.",
+  "przyAi": "After a sprint, it is worth discussing how the team used AI: what sped up the work, where generated code had to be corrected and which rules to add for the agent. Write these findings down so they get used.",
+  "prompty": [
+    {
+      "slabo": "How do I run a retro?",
+      "lepiej": "I lead a team of four and next week I'm running a retrospective for the first time. Propose a plan for a 45-minute meeting: how to start, three questions for the team, how to collect ideas and how to finish with agreements that have an owner and a deadline. As a bulleted list, with the time for each step.",
+      "dlaczego": "You give the time and the team size, so the plan is realistic."
+    },
+    {
+      "slabo": "Summarize the retro.",
+      "lepiej": "Below I paste my notes from the retrospective. Group them into three columns: what went well, what did not, what we change. From the last one, pick at most three agreements with the biggest impact and add to each who will do it.",
+      "dlaczego": "You ask for the notes to be organized and for a short list of agreements."
+    }
+  ],
+  "glebiej": []
+}

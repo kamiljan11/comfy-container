@@ -1,0 +1,27 @@
+{
+  "slug": "push-i-pull",
+  "haslo": "git push and git pull",
+  "inaczej": ["git push", "git pull"],
+  "krotko": "Push sends your saved changes to the shared repository, and pull brings other people's changes into your copy.",
+  "dluzej": "In Git you work on a local copy. The changes saved there (commits) stay with you until you send them to a server such as GitHub with the git push command. The git pull command works the other way: it fetches new commits from the shared repository and merges them into your current branch. If someone has sent changes to the same branch in the meantime, your push is rejected until you pull them. A pull request is something else: a request to merge a branch into the main one.",
+  "poCo": "You know when your changes are safe on the server, and you understand it when AI asks you to run push or pull.",
+  "przyAi": "A coding agent can run git push by itself, so before you allow it, check which branch and which repository it will send the changes to. Ask for a summary of the commits before sending.",
+  "prompty": [
+    {
+      "slabo": "Send this to GitHub.",
+      "lepiej": "With AI's help I changed a few files on my website and I want to send them to GitHub. I'm working on the branch 'contact-fixes' and want to send it without touching the main branch. First show me which files changed and what the commit contains, then give me the push commands. At the end, tell me how to check on GitHub that the change arrived.",
+      "dlaczego": "You name the branch and ask for a check before sending, so the change does not land in the wrong place."
+    },
+    {
+      "slabo": "Git won't let me send it.",
+      "lepiej": "When I run git push I get a message that the push was rejected because the remote branch has changes I don't have locally. I paste it below. Explain in plain language why this happens, and show me the safe steps: first fetch the other changes, then push again, without overwriting anyone's work.",
+      "dlaczego": "The pasted message and the request for safe steps reduce the risk of overwriting other people's work."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A forced push (git push --force) overwrites the history on the server and can delete other people's commits. A safer variant, --force-with-lease, refuses when the remote branch has changed since you last fetched."
+    }
+  ]
+}

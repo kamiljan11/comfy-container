@@ -1,0 +1,22 @@
+{
+  "slug": "generowanie-muzyki",
+  "haslo": "AI music generation",
+  "inaczej": ["AI music", "music generator", "text-to-music"],
+  "krotko": "AI creates a song from a description, and in some tools also with lyrics and sung vocals.",
+  "dluzej": "In services such as Suno or Udio you type a description (genre, mood, topic) or your own lyrics, and the model creates a finished track with instruments and singing. The model learns from large collections of recordings, so the result imitates patterns from the music it has seen. Record labels have sued the makers of such services, arguing they trained on recordings without the owners' consent, so the rules of use may change. A separate matter is the terms for publishing and selling a track: they depend on the plan's terms and on the law.",
+  "poCo": "You know what this technology can do, and you ask about rights to the track before you use it in a film, an ad or on a music platform.",
+  "przyAi": "A good description of the track (genre, tempo, mood, language, structure) gives a better result than one word. Before publishing, check in the terms whether your plan allows commercial use.",
+  "prompty": [
+    {
+      "slabo": "Make a song.",
+      "lepiej": "I am making a promo film for a family bakery and I need 60 seconds of warm background music. Write a description for a music generator: genre (acoustic, cheerful), tempo, instruments (guitar, violin), a morning mood, an instrumental track. Add three versions of the description to try, from the most specific to the loosest.",
+      "dlaczego": "You describe the goal, the length and the mood, so you get a description you can type into the tool right away."
+    },
+    {
+      "slabo": "Can I use this song in an ad?",
+      "lepiej": "I generated a track in an AI music tool and I want to use it in a paid Facebook ad. Prepare a list of things to check in the tool's terms and subscription plan: commercial license, rights to the track, platform limits. Mark which answers I must confirm with the provider, because law and terms change.",
+      "dlaczego": "You ask for a checklist and for the uncertainties to be marked, so you do not base an ad on an assumption."
+    }
+  ],
+  "glebiej": []
+}

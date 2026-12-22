@@ -1,0 +1,22 @@
+{
+  "slug": "subagent",
+  "haslo": "subagent",
+  "inaczej": ["sub-agent", "helper agent"],
+  "krotko": "A helper started by the main agent for one task, with its own clean memory.",
+  "dluzej": "The main agent can hand part of the work to another agent: search the project, check code, gather data. The subagent does its part and sends back a short result. This keeps the main agent's conversation from filling up with details.",
+  "poCo": "In a big project, dividing the work keeps the main conversation from getting clogged. A second agent can make a good reviewer.",
+  "przyAi": "For a bigger task, an AI agent can hand part of the work to a subagent with clean memory. You make sure the result comes back as a concise report you can check.",
+  "prompty": [
+    {
+      "slabo": "Check the whole project and fix whatever you find.",
+      "lepiej": "I am working with an AI agent on my shop. Have a subagent search the “src” folder for places where passwords are written directly into the code. I want only a list of files and lines from it, with no fixes, because I will decide after I read it.",
+      "dlaczego": "A small target and a short result keep the main context window free of noise."
+    },
+    {
+      "slabo": "Review your own code.",
+      "lepiej": "Start a separate subagent as a reviewer of this change and give it only the code and the task description. Let it look for bugs and missing tests on its own, without your conclusions. Reason: a fresh reviewer is not attached to the author's idea. Result: a list of comments, most important first.",
+      "dlaczego": "A fresh reviewer without your conclusions finds more errors."
+    }
+  ],
+  "glebiej": []
+}

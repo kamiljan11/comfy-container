@@ -1,0 +1,22 @@
+{
+  "slug": "firewall",
+  "haslo": "firewall",
+  "inaczej": ["network firewall"],
+  "krotko": "A barrier that checks network traffic and blocks what is not allowed in.",
+  "dluzej": "A firewall lets connections through or stops them according to rules. It can protect a single computer, or a whole server or company network. It will not stop everything, for example someone who logs in with a stolen password, because that traffic looks ordinary.",
+  "poCo": "A question about a firewall is a simple item on a security checklist. When a hosting company says it has one, you can ask what exactly it protects.",
+  "przyAi": "When AI configures a server, it may open ports to make something work and leave them open. After such a change, ask for a list of open connections and check that each one is needed.",
+  "prompty": [
+    {
+      "slabo": "Is my server protected?",
+      "lepiej": "I have a shop on a hosting server and I care about security. I am not a developer. Write me 5 questions for the hosting provider about the firewall: what it blocks, who configures it, and how fast it reacts to threats.",
+      "dlaczego": "The goal and the audience are clear, so the questions are ready to use."
+    },
+    {
+      "slabo": "What does this mean in the offer?",
+      "lepiej": "The offer says “hosting with a firewall”. I run a small business and want to know what I get for that. Explain in 5 sentences how a firewall differs from a WAF and from antivirus, and what else I should have besides it.",
+      "dlaczego": "You ask for a comparison with neighboring terms, so you understand the scope."
+    }
+  ],
+  "glebiej": []
+}

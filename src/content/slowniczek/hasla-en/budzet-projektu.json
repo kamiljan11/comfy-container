@@ -1,0 +1,22 @@
+{
+  "slug": "budzet-projektu",
+  "haslo": "project budget",
+  "inaczej": ["project cost"],
+  "krotko": "The amount you are ready to spend on the whole project, including a reserve for things you do not know yet.",
+  "dluzej": "A budget is your decision about the upper limit of spending, and a quote is the contractor's opinion of what the scope costs. The scope links them: for a given amount you get as many features as fit. By giving the contractor a budget or a range, you make it easier for them to fit the scope. In the budget, leave a reserve for changes and unknowns and a separate line for upkeep after launch (hosting, fixes, licenses), because costs do not end on launch day.",
+  "poCo": "You talk about money with specifics: what is in, what is out and what is left for later.",
+  "przyAi": "From a description of an idea, AI will list the features and put them in order of importance, but it does not know contractors' market prices. Use it to prepare the scope and the questions, and compare prices with real offers.",
+  "prompty": [
+    {
+      "slabo": "How much will it cost?",
+      "lepiej": "I want to order an appointment booking app for my practice. I have about 40,000 PLN for it and I want to start with the most important features. Split my ideas into three groups: must have at the start, important, and later. Add what to ask the contractors so that I stay within budget and get no surprises.",
+      "dlaczego": "You give the amount and the goal, so you get a split of the scope and not generalities."
+    },
+    {
+      "slabo": "What else besides the price of the site?",
+      "lepiej": "I got a quote of 30,000 PLN for an online shop. List the costs that will appear beyond that amount after launch: hosting, licenses, fixes, payment fees and others. For each one, say whether it is usually one-time or recurring, and what to ask the contractor to work it out.",
+      "dlaczego": "You ask to separate one-time and recurring costs, so you plan the whole budget."
+    }
+  ],
+  "glebiej": []
+}

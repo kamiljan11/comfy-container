@@ -1,0 +1,22 @@
+{
+  "slug": "sso",
+  "haslo": "SSO",
+  "inaczej": ["single sign-on"],
+  "krotko": "One login that works across many of a company's applications.",
+  "dluzej": "Instead of a separate password for each program, you log in once, through your company account. All the connected apps know it is you. This makes access easier to manage: you switch off an employee's account in one place.",
+  "poCo": "Larger clients often make SSO a requirement when they buy software. For you it also means convenience and security, because there are fewer passwords to remember and to lose.",
+  "przyAi": "When you order a company app built with AI, add SSO login to the requirements so employees have one account. Settle separately what data an AI assistant can reach: it should not see more than the logged-in user does.",
+  "prompty": [
+    {
+      "slabo": "Do we need SSO?",
+      "lepiej": "We have 40 people in the company and 6 different apps, each with a different password. I run the office administration. Describe in 6 points the benefits and costs of introducing SSO and when it pays off. Use plain language.",
+      "dlaczego": "You give the scale, so the payoff can be worked out."
+    },
+    {
+      "slabo": "What should I ask the software company?",
+      "lepiej": "A client requires our app to support SSO. I own a small IT firm. Write 5 questions for me to ask the team: which standard, who maintains it, what about users from outside the company and how long it will take.",
+      "dlaczego": "The questions cover cost and support."
+    }
+  ],
+  "glebiej": []
+}

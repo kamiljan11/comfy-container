@@ -1,0 +1,22 @@
+{
+  "slug": "dostepnosc-cyfrowa",
+  "haslo": "digital accessibility",
+  "inaczej": ["a11y", "web accessibility"],
+  "krotko": "A site or app that people can also use if they are blind, deaf or have limited movement.",
+  "dluzej": "It covers things like descriptions of photos for screen readers (programs that read a page aloud), good contrast, captions on videos and use without a mouse. The WCAG guidelines describe how to do it. In the EU there are rules covering some websites and apps, including the European Accessibility Act. Check with a lawyer whether they apply to your company.",
+  "poCo": "When you order a site or an app, you can put accessibility into the requirements from the start, because fixing it later costs more.",
+  "przyAi": "AI builds sites that look good but often skip photo descriptions, contrast and keyboard use. Put accessibility into the instruction and check the result with a screen reader or a contrast test.",
+  "prompty": [
+    {
+      "slabo": "Is my site accessible?",
+      "lepiej": "I run an online clothing shop. Write a list of ten things I can check myself on my site for accessibility: photo descriptions, contrast, keyboard use, forms. For each, say how to check it in a minute, in plain language.",
+      "dlaczego": "You ask for a short list you can carry out yourself."
+    },
+    {
+      "slabo": "Accessibility in the order.",
+      "lepiej": "I am hiring a software company for a new app for customers. Write a clause for the requirements saying it must meet the WCAG guidelines at an agreed level (…), and a list of questions about how they will check it. Note that I will discuss the legal matters with a lawyer.",
+      "dlaczego": "You ask for a ready clause and questions, and leave the legal questions to lawyers."
+    }
+  ],
+  "glebiej": []
+}

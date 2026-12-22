@@ -1,0 +1,21 @@
+{
+  "slug": "kamien-milowy",
+  "haslo": "milestone",
+  "krotko": "An important point in a project that marks the end of a specific stage and can be checked.",
+  "dluzej": "The name comes from the stones set up along roads. A milestone is an agreed moment, for example “graphic design ready” or “the site works on the test server”. It is best when you can say clearly whether it has been reached. Contracts often tie a payment and a formal sign-off to it. The point itself takes no time, unlike a task, which takes time to do.",
+  "poCo": "You know that a good milestone has a checkable criterion, and you can ask for one before you sign a schedule.",
+  "przyAi": "Ask AI to break a project into stages and to add a checkable completion condition to each. Then you know whether a stage is truly finished and not just looking that way.",
+  "prompty": [
+    {
+      "slabo": "Set the milestones.",
+      "lepiej": "I am commissioning a booking website and have a contractor for four months. Propose five milestones, each with one sentence on how I will know it has been reached. Reason: I want to tie installment payments to them and be sure I pay for something I can see.",
+      "dlaczego": "You ask for a criterion for each milestone, so the contract wording can be checked."
+    },
+    {
+      "slabo": "The contractor is late.",
+      "lepiej": "The contractor has reported a delay at the second milestone of our project. Help me write a short message to them: ask about the cause, the effect on later stages, and a new date with a reason. Tone polite and factual. I want to avoid accusations, because this working relationship is meant to continue.",
+      "dlaczego": "You give the tone and the goal, so the message is factual and does not harm the relationship."
+    }
+  ],
+  "glebiej": []
+}

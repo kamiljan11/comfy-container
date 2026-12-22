@@ -1,0 +1,22 @@
+{
+  "slug": "iot",
+  "haslo": "IoT",
+  "inaczej": ["Internet of Things", "smart devices"],
+  "krotko": "Everyday devices with internet access that send data or carry out commands: sensors, meters, thermostats.",
+  "dluzej": "In IoT, a small chip in a device reads a sensor, for example temperature, and sends the result over Wi-Fi, a cellular network or a specialized link to a program in the cloud. There the data is collected, shown on a chart or triggers a reaction, for example turning on the heating. Such devices often have weak security, default passwords and infrequent updates, so it is worth keeping them on a separate network and changing the passwords right away.",
+  "poCo": "You know what a “smart” sensor, thermostat or meter in an offer means, and what risks come with it.",
+  "przyAi": "When you ask AI for a program that collects data from sensors, describe how often the device sends data and what should happen when the signal is lost. The AI will then design the receiving of data, not just a chart.",
+  "prompty": [
+    {
+      "slabo": "Make sensor monitoring.",
+      "lepiej": "I have a small greenhouse with four temperature sensors that send data over Wi-Fi. I want to see a chart on my phone and get a text message when the temperature drops below 5 degrees Celsius. Describe the simplest architecture and what to buy or order. Write for a person who is not a programmer and point out what can fail.",
+      "dlaczego": "You give a specific case and an alarm threshold, so you get a simple plan with a list of risks."
+    },
+    {
+      "slabo": "Is this safe?",
+      "lepiej": "A company is offering me smart energy meters for my office. Prepare a list of security questions: who has access to the data, how the devices are updated, what about the passwords and on what network they should work. For each question, write which answer should reassure me and which should worry me.",
+      "dlaczego": "You ask for questions together with a judgment of the answers, so you will not be brushed off with generalities."
+    }
+  ],
+  "glebiej": []
+}

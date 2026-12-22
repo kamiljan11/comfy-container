@@ -1,0 +1,27 @@
+{
+  "slug": "podglad-na-zywo",
+  "haslo": "live preview",
+  "inaczej": ["hot reload", "HMR", "hot module replacement", "auto refresh"],
+  "krotko": "The page in your browser refreshes by itself right after you save a change.",
+  "dluzej": "While you work on a site on your own computer, a small development server watches the files. When you save a change, it refreshes the page or swaps in only the changed piece, sometimes keeping what you already typed. The preview shows a working draft. It does not change the published site on the internet until you deploy it.",
+  "poCo": "You know why changes show up right away, and that what you see in the preview is not yet the version your customers see.",
+  "przyAi": "In app builders you view every change from the AI in the preview and check it before asking for the next one. If the preview does not refresh, reload the page by hand or restart the server before you look for a bug.",
+  "prompty": [
+    {
+      "slabo": "I changed it and nothing shows.",
+      "lepiej": "I am editing my practice's website in VS Code, and the browser open on localhost shows no changes after I save the file. I am a beginner. List the possible causes in order, starting with the simplest: file saved, refresh without cache, server running. For each one, say how to check it.",
+      "dlaczego": "You ask for causes from the simplest up, so you check them one by one without guessing."
+    },
+    {
+      "slabo": "Publish the changes.",
+      "lepiej": "In an app builder I changed the contact phone number and I see it in the preview. Explain how a preview differs from the published site and how to check that customers already see the new number. Suggest three checks to run after publishing.",
+      "dlaczego": "You ask for the difference and a check, so you do not assume the change is already public."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Development servers such as Vite use HMR: they swap the changed module into the running page without a full reload."
+    }
+  ]
+}

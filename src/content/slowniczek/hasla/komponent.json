@@ -18,7 +18,7 @@
     },
     {
       "slabo": "Zmień kolor przycisku.",
-      "lepiej": "Na mojej stronie jest wiele przycisków i chcę zmienić kolor tylko tego w stopce. Najpierw powiedz, czy wszystkie przyciski używają tego samego komponentu i jak to sprawdziłeś. Potem zaproponuj zmianę dotyczącą wyłącznie stopki i wyjaśnij, co stanie się z resztą. Poczekaj ze zmianą kodu na moją zgodę. FIX (prompt 1): zamień „w Reakcie” na „w Reakcie”.",
+      "lepiej": "Na mojej stronie jest wiele przycisków i chcę zmienić kolor tylko tego w stopce. Najpierw powiedz, czy wszystkie przyciski używają tego samego komponentu i jak to sprawdziłeś. Potem zaproponuj zmianę dotyczącą wyłącznie stopki i wyjaśnij, co stanie się z resztą. Poczekaj ze zmianą kodu na moją zgodę.",
       "dlaczego": "Pytanie, czy komponent jest wspólny, chroni przed zmianą wszystkich przycisków naraz."
     }
   ],

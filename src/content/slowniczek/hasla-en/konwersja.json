@@ -1,0 +1,27 @@
+{
+  "slug": "konwersja",
+  "haslo": "conversion",
+  "inaczej": ["conversion rate"],
+  "krotko": "The moment a visitor does what you want: buys, contacts you or signs up.",
+  "dluzej": "The conversion rate is the number of people who did that thing, divided by the number of visitors, as a percentage. If 2,000 people visited the site and 24 placed orders, the conversion rate is 1.2 percent. First you must name the goal (a purchase, an inquiry, a sign-up), because what counts as a conversion depends on it. The result also depends on where visitors come from: the same shop has different numbers for ads and for referrals.",
+  "poCo": "You can judge whether a page works and understand an agency report that says “conversion went up”.",
+  "przyAi": "When you ask AI to improve a page, give the conversion goal and the current numbers. Then AI can propose concrete changes to test, and not general advice about a nicer look.",
+  "prompty": [
+    {
+      "slabo": "How do I raise the conversion rate on my site?",
+      "lepiej": "I run a cleaning company website. Last month I had 1,500 visits and 12 inquiries from the form, so a conversion rate of about 0.8 percent. The goal is the quote form. Propose five changes to the page that might improve it, for each say how to check that it worked, and order them from the easiest. Use plain language.",
+      "dlaczego": "The data, the goal and the way to check let you measure the result of a change."
+    },
+    {
+      "slabo": "Explain the report.",
+      "lepiej": "The agency wrote in its report that the conversion rate rose from 1.1 to 1.6 percent. I am a shop owner and don't know whether that is a lot. Ask me the questions that will let me judge this result (what exactly counts as a conversion, what was the period, which traffic sources), and then explain what it means for sales. Write simply.",
+      "dlaczego": "The AI helps you understand the report instead of accepting a number without context."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Conversion is measured in an analytics tool by recording the event you treat as one. People distinguish main conversions (a purchase) from secondary ones (a newsletter sign-up, a file download)."
+    }
+  ]
+}

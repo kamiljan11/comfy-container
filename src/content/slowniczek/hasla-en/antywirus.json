@@ -1,0 +1,27 @@
+{
+  "slug": "antywirus",
+  "haslo": "antivirus",
+  "inaczej": ["antivirus software", "malware scanner", "virus protection"],
+  "krotko": "A program that scans files and your computer for harmful software and tries to block it.",
+  "dluzej": "Antivirus compares files with patterns of known malicious software and watches for suspicious behavior, such as the mass encryption of files. That lets it stop many threats. It will not catch everything, especially new threats or scams where you type your own password into a fake website. That is why updates, backups and caution go alongside it.",
+  "poCo": "You know that antivirus helps but does not replace caution and backups.",
+  "przyAi": "Scan files and programs you download on AI's advice before you run them, and download them only from the maker's own site if you can. Do not turn off protection because a how-to says so. Switching it off is sometimes part of the scam.",
+  "prompty": [
+    {
+      "slabo": "Is this file safe?",
+      "lepiej": "I downloaded a program from the internet after following instructions on a forum, and my antivirus blocked it. I am not running it. Explain in plain language what such an alert may mean (a real threat or a false alarm) and how to check the file safely, for example with an online scanning service. Do not advise me to turn off protection.",
+      "dlaczego": "You ask for a check without disabling protection, so you do not get risky advice."
+    },
+    {
+      "slabo": "What should I install on the office computers?",
+      "lepiej": "I run a small office with six Windows computers. Explain whether the system's built-in protection is enough or whether an extra program is needed, and what else besides antivirus is worth setting up: updates, backups, permissions. Give criteria for choosing a product, without promoting a particular brand.",
+      "dlaczego": "You ask for criteria and the wider picture, so you do not believe antivirus alone solves everything."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Newer solutions (EDR) watch how programs behave across many computers and let you respond to an incident remotely."
+    }
+  ]
+}

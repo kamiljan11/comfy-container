@@ -1,0 +1,22 @@
+{
+  "slug": "lancuch-mysli",
+  "haslo": "chain of thought",
+  "inaczej": ["CoT", "step-by-step reasoning"],
+  "krotko": "The AI writes out its reasoning step by step before it gives the result.",
+  "dluzej": "With calculations and hard questions, AI usually makes fewer mistakes when it shows its steps first. You can see each step and check it, although the written steps don't always match exactly how the model reached the result. Often it is enough to write: work this out step by step, and give the result at the end.",
+  "poCo": "For calculating costs, deadlines or splits, you ask for the steps. Then you can see where the AI might have gone wrong before anyone sends a payment.",
+  "przyAi": "Ask the AI to write out its reasoning step by step for costs, deadlines and splits. Then you can see where it may have slipped before you base a decision on the result.",
+  "prompty": [
+    {
+      "slabo": "Work out if it's worth it.",
+      "lepiej": "I run a small transport company and I'm wondering whether to hire a second driver or buy a used vehicle. Work it out step by step: monthly costs, revenue and payback time. First show your reasoning, then the result in one sentence. I'm entering the data below, and if something is missing, ask.",
+      "dlaczego": "You ask for the reasoning before the result, so you can catch a mistake in the calculation."
+    },
+    {
+      "slabo": "Which supplier is better?",
+      "lepiej": "I'm choosing an internet provider for my shop and I got two offers. I'm pasting them below. Lay out what speaks for each one in terms of price, reliability and support, and at the end pick one and justify it in two sentences. I want every step to be checkable.",
+      "dlaczego": "Steps before the verdict let you see what the choice rests on."
+    }
+  ],
+  "glebiej": []
+}

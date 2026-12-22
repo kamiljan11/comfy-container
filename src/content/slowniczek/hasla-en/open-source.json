@@ -1,0 +1,21 @@
+{
+  "slug": "open-source",
+  "haslo": "open source",
+  "krotko": "Software with open code that anyone can see. It does not mean you may do anything you like with it.",
+  "dluzej": "The authors publish the code, and others can use it under the terms of a license. Licenses vary a lot: some allow almost everything, others require that changed code, when you share it further, also be open. Most modern applications use open source. The risks are abandoned projects and unpatched security holes.",
+  "poCo": "You know that “free” does not mean “without rules,” and that it is worth asking a vendor which open components they use.",
+  "przyAi": "AI readily adds ready-made third-party libraries to a project and rarely says what license they are under. Ask for a list of the components used and check whether their terms fit your use.",
+  "prompty": [
+    {
+      "slabo": "Can I use this?",
+      "lepiej": "I found a library on GitHub that I would like to use in my company's paid application. Explain in plain language how popular open source licenses (for example MIT and GPL) differ when it comes to commercial use. Add what I should check, and note that a lawyer will make the final legal assessment.",
+      "dlaczego": "You ask for a general explanation and note that the decision belongs to a lawyer."
+    },
+    {
+      "slabo": "Open source in the proposal.",
+      "lepiej": "A software company's proposal says the application is built on open source solutions. Write five questions for me to ask: which components they use, under what licenses, who updates them, what happens if a project stops being developed, and whether I will get a list of the components used. In bullet points.",
+      "dlaczego": "You get ready-made questions for a conversation with the technical side."
+    }
+  ],
+  "glebiej": []
+}

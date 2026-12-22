@@ -1,0 +1,22 @@
+{
+  "slug": "rejestrator-domen",
+  "haslo": "domain registrar",
+  "inaczej": ["registrar", "domain name registrar"],
+  "krotko": "The company where you buy your website's address and which records you as its holder.",
+  "dluzej": "A website address, for example yourcompany.com, is not bought forever. You rent it for a year or a few years through a registrar. The registrar takes the fee, keeps the account where you change the address settings and reminds you about renewal. The domain registrar and the company that hosts the site can be different, which often surprises owners.",
+  "poCo": "You know where to look for the panel for your site's address and why it is worth having that account under your own email address.",
+  "przyAi": "When a developer “connects the domain,” you usually have to change settings at the registrar or wherever the DNS records are. Ask AI for a list of those changes in plain language, and do not paste your password into the chat.",
+  "prompty": [
+    {
+      "slabo": "Where do I buy a domain?",
+      "lepiej": "I'm starting a small service company and I need a website address. Explain in plain language what a domain registrar is, what to look at when choosing one (price after the first year, ownership, ease of transfer) and how to check whether an address is free. A good result is a short checklist.",
+      "dlaczego": "Asking for selection criteria gives you a list of questions, not just company names."
+    },
+    {
+      "slabo": "I don't know who holds my domain.",
+      "lepiej": "My company's website was built a few years ago and I don't remember where the address was bought. I have the domain name and the email that was once used to log in. Explain how to check which registrar holds the domain and how to regain access to the account if the details are out of date.",
+      "dlaczego": "Saying what you already know allows concrete steps for regaining access."
+    }
+  ],
+  "glebiej": []
+}

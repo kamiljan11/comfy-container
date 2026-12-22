@@ -1,0 +1,31 @@
+{
+  "slug": "porzucony-koszyk",
+  "haslo": "abandoned cart",
+  "inaczej": ["abandoned checkout", "cart recovery"],
+  "krotko": "A customer put items in the cart of an online shop and left without buying.",
+  "dluzej": "This is common: someone adds products but does not pay, because they saw a high delivery cost, had to create an account, or got distracted. The shop can win back some of these people if it knows their email address: it sends a reminder automatically, sometimes with a small incentive. Whether you may send such an email depends on the customer's consent and the law that applies.",
+  "poCo": "You know where part of the lost sales comes from and what a shop can do about it.",
+  "przyAi": "AI will write a series of reminders and help you think about why customers leave. The causes in your own shop come from the data you give it, because without data it guesses.",
+  "prompty": [
+    {
+      "slabo": "How do I win customers back?",
+      "lepiej": "I have an online shop selling handmade jewelry, about 40 orders a month. In the data I see that many people reach the cart and leave at the delivery step. Suggest three possible causes and a simple way to check each, then write one reminder email to people who agreed to receive messages: up to 80 words, warm, no pressure.",
+      "dlaczego": "You give data from observation, so the AI looks for causes in your shop, not general ones."
+    },
+    {
+      "slabo": "Write an email about the cart.",
+      "lepiej": "Write a series of two abandoned cart reminder emails for my houseplant shop. The first after one hour, the second after two days. In the second I want to offer free delivery, but only after I check whether the margin allows it, so leave a field to fill in there. Put an unsubscribe link at the end of each email, and make the subject lines sound friendly.",
+      "dlaczego": "You give a schedule and a business condition, so the series fits the shop."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Recovery requires that the shop knows the customer's address (after they enter it at checkout or log in) and has consent to contact them."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Timing and wording are checked with an A/B test, and cart data is linked to an analytics system to measure how many sales were actually recovered."
+    }
+  ]
+}

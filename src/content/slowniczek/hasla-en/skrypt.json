@@ -1,0 +1,27 @@
+{
+  "slug": "skrypt",
+  "haslo": "script",
+  "inaczej": ["scripts", "shell script"],
+  "krotko": "A short program with a list of commands that does repetitive work for you, for example renaming hundreds of files.",
+  "dluzej": "A script is usually a small program saved in a text file and started with one command. It does the steps you would otherwise click by hand: goes through files, reads a table, sends a request to a service. It is written in languages such as Python or Bash. Test it on a copy first, because it does exactly what is written in it, even when that is a mistake, for example deleting the wrong files.",
+  "poCo": "You know that for one-off, repetitive tasks a script is enough, not a whole application, and that you can ask an AI for it.",
+  "przyAi": "A request to “write a script” often gives the fastest result, but you are the one who runs it on your files. Ask for a description of what it will do and for a dry-run mode that only prints the planned changes.",
+  "prompty": [
+    {
+      "slabo": "Write a script that renames files.",
+      "lepiej": "I have 300 photos from a trip in a folder, named IMG_0001.jpg and so on. I want names with the date the photo was taken, for example 2026-07-14_001.jpg, so they are easier to sort. I work on Linux and I do not know programming. Write a Python script, first in a dry-run mode that prints the planned changes, and explain step by step how to run it.",
+      "dlaczego": "You describe the situation and the name pattern and ask for a dry run, so you will not break anything on the first run."
+    },
+    {
+      "slabo": "Automate the report.",
+      "lepiej": "Every week I merge two sales CSV files by hand and calculate the totals for each product, which takes me an hour. Below I paste the headers of both files and two sample rows of each. Write a script that does it with one command and saves the result in a new file, without touching the originals. Tell me how to check that the totals match.",
+      "dlaczego": "You give the input data and the expected result, and ask for a way to check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A script used regularly is worth keeping in a repository, with a description of how to run it and error handling, and to schedule repeated runs, for example with cron."
+    }
+  ]
+}

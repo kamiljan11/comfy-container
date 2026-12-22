@@ -1,0 +1,21 @@
+{
+  "slug": "linter",
+  "haslo": "linter",
+  "krotko": "A program that checks code and points out errors and mess before anyone runs the whole thing.",
+  "dluzej": "It works like a spell checker in a text editor. It flags unused variables, typos, inconsistent style and places that often end in an error. It doesn't run the program, it only reads the code.",
+  "poCo": "You ask the AI to run the linter on its own work, and you get code with fewer simple mistakes.",
+  "przyAi": "Ask the AI to run the linter after it writes code and fix what it reports. This catches simple errors and mess before anyone runs the program, and it cuts down on corrections.",
+  "prompty": [
+    {
+      "slabo": "Check if the code looks nice.",
+      "lepiej": "I'm working with AI on a small app and I want the code to be consistent. Set up a linter for this project with basic rules, explain in three sentences what it catches, and add the command I run before saving changes. If possible, I'd like the errors to be written in my own language.",
+      "dlaczego": "You ask for the setup and the command, so the linter can be run right away."
+    },
+    {
+      "slabo": "The linter shows a ton of warnings.",
+      "lepiej": "After running the linter on our project I have three hundred warnings and I don't know where to start. I'm pasting part of the output below. Group them by type, point out which are really dangerous and which are cosmetic, and suggest an order for fixing them.",
+      "dlaczego": "You ask for grouping and priorities, so the warnings don't overwhelm you."
+    }
+  ],
+  "glebiej": []
+}

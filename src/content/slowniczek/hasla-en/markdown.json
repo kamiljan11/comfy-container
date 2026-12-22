@@ -1,0 +1,26 @@
+{
+  "slug": "markdown",
+  "haslo": "Markdown",
+  "krotko": "A simple way to write formatting in plain text: asterisks, hash marks and hyphens that make bold, headings and lists.",
+  "dluzej": "Markdown is a convention for marking formatting with keyboard characters: two asterisks around a word make it bold, a hash mark at the start of a line makes a heading, a hyphen makes a list item. AI chats write their answers in this notation, and the chat window turns the characters into formatted text. When an app doesn't do that, you see bare asterisks and hash marks in the text. You can then ask the AI for plain text without Markdown or paste the answer into a program that understands this notation.",
+  "poCo": "You know where the asterisks in AI answers come from, how to get rid of them and how to ask for a table, a list or headings.",
+  "przyAi": "The asterisks and hash marks in AI answers are Markdown. You can ask for an answer with no formatting, or for a table, a list and headings, depending on where you will paste the text.",
+  "prompty": [
+    {
+      "slabo": "Remove these asterisks.",
+      "lepiej": "I'm pasting an answer from a chat into an email to a client and the text still has asterisks and hash marks. Rewrite the text below as plain text without Markdown: turn headings into lines in all caps and leave list items as hyphens. Keep the content unchanged and remove only the formatting marks.",
+      "dlaczego": "You say where the text will go and what look you want, so the AI changes only the formatting."
+    },
+    {
+      "slabo": "Make a table.",
+      "lepiej": "I'm comparing three hosting offers for my company website. Put the data in a Markdown table: rows are the offers, columns are monthly price, disk space and support in Polish. Under the table add a conclusion in two sentences. I will paste the table into a notes app that understands Markdown, so make sure the notation with | characters and dashes is correct.",
+      "dlaczego": "You give the layout and the destination, so the table displays correctly."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "README files and notes in repositories are usually in Markdown (the .md extension). Syntax extensions, for example tables and code blocks in triple backticks, differ between programs."
+    }
+  ]
+}

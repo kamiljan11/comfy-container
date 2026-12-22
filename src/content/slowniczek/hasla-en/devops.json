@@ -1,0 +1,26 @@
+{
+  "slug": "devops",
+  "haslo": "DevOps",
+  "krotko": "A person or a line of work that makes sure a program can be released safely and keeps running on a server.",
+  "dluzej": "Programmers create the code, and DevOps takes care of what happens next: servers, automated deployments, backups, alerts, infrastructure costs. A well-set-up deployment takes one click, or happens by itself once a change is approved.",
+  "poCo": "You know whom to ask about servers, backups and releases. In a small project, the programmers often do these tasks themselves.",
+  "przyAi": "AI will write deployment scripts and server configuration, but a mistake there can take a site down or open data to the world. Someone who understands servers should review such things before they reach a live system.",
+  "prompty": [
+    {
+      "slabo": "(to a software house) How is this deployed?",
+      "lepiej": "I am ordering an app from a software house and I do not know who will handle running it on a server. Prepare a list of questions for the team about deployment: who does it, how often, how to undo a change and who responds to an outage. Eight questions at most, in plain language, so I can ask them at the meeting.",
+      "dlaczego": "You know where you will use the result, so the questions fit the meeting."
+    },
+    {
+      "slabo": "Put it on a server.",
+      "lepiej": "I have a small app built with AI and I want to make it available to customers. Explain the steps between a program running on my computer and a page on the internet: server, domain, environment variables, backups. Make a checklist, with one sentence per step on why it is needed.",
+      "dlaczego": "You give the starting point and the goal, so you get a route, not generalities."
+    },
+    {
+      "slabo": "What does this mean?",
+      "lepiej": "The contractor wrote that the project needs a DevOps person and adds a separate line for it in the quote. Explain in plain language what such a person does, using my ordering app as the example, and when this cost is justified. End with three questions I can ask the contractor.",
+      "dlaczego": "You give the context of the quote, so the answer helps in the conversation about money."
+    }
+  ],
+  "glebiej": []
+}

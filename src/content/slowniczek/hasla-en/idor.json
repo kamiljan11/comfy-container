@@ -1,0 +1,22 @@
+{
+  "slug": "idor",
+  "haslo": "IDOR",
+  "inaczej": ["Insecure Direct Object Reference"],
+  "krotko": "A bug where changing a number in the address shows someone else's data, because the system does not check permissions.",
+  "dluzej": "You see an invoice at the address /invoice/123. You change it to 124 and see someone else's. That is how IDOR works: the system trusts the number in the address and does not check whether that invoice is yours. It is one of the more common security bugs in apps.",
+  "poCo": "When you accept an app, you ask for a test: can a logged-in customer see another customer's data by changing the number in the address?",
+  "przyAi": "Code from AI may check only that someone is logged in and skip whether the data belongs to them. At acceptance, ask for a test: you change the number in the address and cannot see anyone else's data.",
+  "prompty": [
+    {
+      "slabo": "Is my app secure?",
+      "lepiej": "I am the developer of a small app with customer accounts. Check every endpoint that accepts an identifier in the URL and confirm that the server verifies the resource belongs to the logged-in user (protection against IDOR). List in a table the endpoint, the result of the check and the proposed fix. I mean one specific bug, because general “security” is too broad.",
+      "dlaczego": "You ask about a specific bug, so you get a specific list."
+    },
+    {
+      "slabo": "Do security tests.",
+      "lepiej": "We are adding security tests to our API. Write a test that logs in as user A, tries to fetch user B's order by changing the ID in the URL, and expects a refusal (403 or 404). Add a second test that checks that A can see their own order, so the first test does not pass only because everything is blocked.",
+      "dlaczego": "Two tests together prove that the block works only where it should."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "kwantyzacja",
+  "haslo": "quantization",
+  "krotko": "Storing a model's numbers with fewer bits so it takes less memory, at the cost of a small loss in accuracy.",
+  "dluzej": "A model is billions of numbers called parameters, often stored in 16 bits. Quantization rounds them to shorter forms, such as 8 or 4 bits, so the file is several times smaller and fits in the memory of a weaker graphics card. As with compressing a photo, the cost is small losses: answers can get a bit worse, usually more so the shorter the form. A model is most often quantized after training, and how much is lost depends on the method and the task, so test it on your own examples.",
+  "poCo": "You understand the labels in file names (for example Q4, 8-bit) and pick the model version that fits your computer.",
+  "przyAi": "Models you run yourself come in versions with labels like Q4 or 8-bit. A smaller number means a smaller file and faster running, at the cost of slightly worse answers, so you choose the version to fit your computer.",
+  "prompty": [
+    {
+      "slabo": "Which version of the model should I download?",
+      "lepiej": "I have a graphics card with 16 GB of memory and I want to run a language model to summarize Polish contracts. Explain the difference between the 4-bit, 8-bit and full versions and tell me which to choose for a model with 14 billion parameters. Also tell me how I can tell whether quantization made the results worse on my contracts.",
+      "dlaczego": "You give your hardware and task and ask for a way to check, so the choice isn't blind."
+    },
+    {
+      "slabo": "What does Q4_K_M mean?",
+      "lepiej": "In a model's file name I see Q4_K_M and Q8_0 and I don't know which to choose. I'm a beginner and I run the model on my own computer to write emails. Explain these labels in plain language, point out a sensible trade-off and describe how to compare the two versions on two of my own sample tasks.",
+      "dlaczego": "You ask for the labels to be explained and for a test on your own tasks, so the decision rests on results."
+    }
+  ],
+  "glebiej": []
+}

@@ -3,6 +3,8 @@
  * is versioned: change the text -> bump CONSENT_VERSION (stored with every confirmed contact).
  */
 
+import { CATEGORIES } from "../../lib/slowniczek/entry";
+
 export const SITE_URL = "https://kamiljan.com";
 export const TITLE = "Słowniczek EJ AJ";
 
@@ -68,7 +70,9 @@ export const ui = {
   filmLabel: "Obejrzyj odcinek",
   back: "Wszystkie słowa",
   reportError: "Zgłoś błąd w tym haśle",
-  noEnglishYet: "This dictionary is in Polish for now; the English version is coming.",
+  /** The Polish headword next to an English one; not shown in the Polish version. */
+  originalShort: "pol.",
+  ownSource: "Słowniczek EJ AJ, definicja własna",
   offline: "Jesteś offline. Słowniczek działa dalej z zapisanej kopii.",
   install: "Zainstaluj słowniczek",
   installHint: "Działa jak aplikacja, także bez internetu.",
@@ -222,4 +226,28 @@ export const mapa = {
     (beyond === 0 ? "" : ` Haseł dalszych niż ostatni pierścień: ${beyond}.`),
   reachRule: (last: number) =>
     `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} ${plural(last, "krok", "kroki", "kroków")} od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
+};
+
+/** Part of speech as written in the entry files -> as shown. */
+export const partOfSpeech = {
+  "rzecz.": "rzecz.",
+  "czas.": "czas.",
+  "przym.": "przym.",
+  skrót: "skrót",
+};
+
+/** Everything a reader of the Polish version sees; en.ts has the same shape (texts.ts). */
+export const PL = {
+  lang: "pl" as "pl" | "en",
+  title: TITLE,
+  hero,
+  ui,
+  levels: LEVELS,
+  levelNames: LEVEL_NAMES,
+  form,
+  consentText: CONSENT_TEXT,
+  confirm,
+  mapa,
+  categories: CATEGORIES,
+  partOfSpeech,
 };

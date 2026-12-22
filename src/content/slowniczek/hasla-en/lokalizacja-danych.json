@@ -1,0 +1,22 @@
+{
+  "slug": "lokalizacja-danych",
+  "haslo": "data residency",
+  "inaczej": ["data location", "server location"],
+  "krotko": "Information about the country or region where your data is physically stored and processed.",
+  "dluzej": "Data lands on servers in a specific place, and that affects which laws cover it. Transferring personal data outside the European Economic Area is allowed only on the terms of Chapter V of the GDPR, for example to a country the European Commission has recognized as safe, or on the basis of standard contractual clauses. It is worth checking separately the place of storage, the place of processing, backups and technical support access, because they can be in different countries.",
+  "poCo": "You know what to ask a cloud or AI provider when a client requires the data to stay in the EU.",
+  "przyAi": "Many AI providers let you choose the region where data is stored or processed. Check this in the offer, because it often applies only to business plans.",
+  "prompty": [
+    {
+      "slabo": "Where is my data?",
+      "lepiej": "I'm choosing an AI tool to handle customers of my company in Poland, and the customer data must stay in the European Union. Prepare a list of questions for the provider about data location: where it is stored, where it is processed when a reply is generated, where the backups are and who has access from outside the EU. Add what the typical answers mean.",
+      "dlaczego": "You separate storage, processing and access, so the questions to the provider are precise."
+    },
+    {
+      "slabo": "The client wants data in the EU.",
+      "lepiej": "I own a software company and a client from the financial sector put a requirement in the contract that the data must stay in the EU. Our services are: hosting, a database, an email-sending tool and an AI model through an API. Make a table: service, question about location, what to check in the documentation. Mark where I'm not sure of the answer.",
+      "dlaczego": "You give a list of services and the form you expect, so you get a ready sheet for checking providers."
+    }
+  ],
+  "glebiej": []
+}

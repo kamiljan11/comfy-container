@@ -1,0 +1,27 @@
+{
+  "slug": "definicja-ukonczenia",
+  "haslo": "definition of done",
+  "inaczej": ["DoD", "Definition of Done"],
+  "krotko": "A list of conditions that must be met before a task counts as finished.",
+  "dluzej": "Without it, “done” means something different to everyone: for one person it works on their computer, for another it is already with the customer. So the team writes down shared conditions for every task, for example: the code is reviewed by a second person, the tests pass, there is a description of the changes. Acceptance criteria say what one specific feature should do, while the definition of done is one list for everything. The abbreviation DoD stands for definition of done.",
+  "poCo": "You know when you can say “done” or accept the work, and nobody argues about what finished means.",
+  "przyAi": "Write down for the AI how you will know it is finished: what should work, how you will check it and which tests should pass. Without that, AI can easily call a version done that only looks good.",
+  "prompty": [
+    {
+      "slabo": "Make a contact page.",
+      "lepiej": "I own a small business and I am asking AI to build a contact page. The task is done when the form sends an email to my address, the page looks good on a phone and the tests pass. Tell me what you checked, and only then say it is finished, because in the past “done” sometimes meant “eyeballed.”",
+      "dlaczego": "You give the conditions up front, so “done” can be verified."
+    },
+    {
+      "slabo": "Tell me how you will finish.",
+      "lepiej": "Before you start writing the invoice reminder feature, propose a definition of done in four or five points and wait for my approval. I want us to agree on the criteria before the work, not after. Each point should be checkable, for example “the test passes.”",
+      "dlaczego": "You approve the criteria before the work, so there is no dispute afterward."
+    },
+    {
+      "slabo": "Is it done yet?",
+      "lepiej": "Go through the points of the definition of done we agreed on, one by one, and for each write: met or not met, with proof (a test result, a file name, a screenshot). I want an honest report, because I will decide on the release based on it.",
+      "dlaczego": "You ask for proof at each point, so the AI does not just declare it."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "upscaling",
+  "haslo": "upscaling",
+  "inaczej": ["super-resolution", "AI upscaling"],
+  "krotko": "Enlarging an image so it stays sharp, because the AI draws in the missing details.",
+  "dluzej": "An ordinary enlargement stretches the existing pixels of the image, so everything gets blurry. An AI upscaling model has been trained beforehand on many pairs of small and large photos, to learn how details usually look (hair, edges, texture), and it draws them onto the enlarged image. These are plausible details, not recovered ones: a face may change, and a small inscription may be drawn in wrongly. Such an image is not suitable for evidence, documents and photos where truth matters.",
+  "poCo": "You know that an image enlarged by AI looks nicer but is not necessarily more faithful, so it is good for a poster and not for evidence.",
+  "przyAi": "AI draws details that were not in the original, so a face, text or number may come out different from the real photo. For documents and evidence, use the original.",
+  "prompty": [
+    {
+      "slabo": "Enlarge this photo.",
+      "lepiej": "I have a photo of my grandfather from the 1980s, small, 600 by 800 pixels, and I want to print it at A4 size for a frame. Explain how to enlarge it with a program that has an AI upscaling feature and which settings to choose so his face does not turn into someone else's. I want him to look like himself, not like a smooth doll. Steps for a person opening such a program for the first time.",
+      "dlaczego": "You give the goal and the risk, a changed face, so you get careful settings."
+    },
+    {
+      "slabo": "Make the text on the photo readable.",
+      "lepiej": "I have a photo of a device's rating plate where the serial number is unreadable. Can AI upscaling recover it? Explain what can help and what will only draw convincing-looking characters, and give me a way to be sure the number is real. I need the number for a warranty claim.",
+      "dlaczego": "You say that truth is needed, not a nice look, so the AI describes the risk honestly."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Tools let you choose the magnification, for example two or four times, and often have separate modes for photos, drawings and faces."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Under the hood are networks trained on pairs of images (the ESRGAN family) or diffusion models. The latter draw in more and change details more strongly."
+    }
+  ]
+}

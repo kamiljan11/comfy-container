@@ -1,0 +1,28 @@
+{
+  "slug": "asystent-w-pakiecie-biurowym",
+  "haslo": "AI assistant in an office suite (Copilot, Gemini)",
+  "inaczej": [
+    "Microsoft 365 Copilot",
+    "Gemini in Google Workspace",
+    "Copilot in Word",
+    "Gemini in Gmail",
+    "AI in Excel"
+  ],
+  "krotko": "Buttons and a chat window with AI built into Word, Excel, Gmail or Docs, working on your files and emails.",
+  "dluzej": "The makers of office suites add an AI assistant to familiar programs. It helps write a draft email, summarize a long thread, shape the text in a document, sum up a meeting or explain the data in a spreadsheet. It sees the documents and messages you have access to, which makes it useful, but also means that permissions and how well your files are organized matter. The range of features, the price and the data rules differ by maker and plan, so check them for yourself.",
+  "poCo": "You know what you can hand to the assistant in programs you already use, and what not to expect from it without checking.",
+  "przyAi": "The assistant draws on your documents, so the quality of its answers depends on how well your files are organized and on what you point to. Point to a specific file or thread, and check numbers and quotes before you send the result on.",
+  "prompty": [
+    {
+      "slabo": "Summarize this email.",
+      "lepiej": "I am a department manager and I came back from vacation to an email thread of 40 messages about a delayed rollout. Summarize it for me in five points: what was agreed, who is responsible for what, what the deadlines are and what is waiting for my decision. Keep it brief, because I have a meeting in 10 minutes.",
+      "dlaczego": "You give the situation and what the summary should contain, so you get a useful shortcut."
+    },
+    {
+      "slabo": "Do something with this spreadsheet.",
+      "lepiej": "I run a small shop, and in a spreadsheet I have its monthly sales for the last two years. Point out in which months sales grew fastest and which products are selling worse and worse. Give the result in three sentences and show which cells I should look at to check it, because I want to verify the numbers before I show them to my partner.",
+      "dlaczego": "You ask for the cells, so you can verify the numbers."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "newsletter",
+  "haslo": "newsletter",
+  "inaczej": ["email newsletter", "e-newsletter"],
+  "krotko": "An email sent regularly to people who signed up for it themselves.",
+  "dluzej": "A newsletter is a recurring message to subscribers, for example once a week with company news or a tip. Addresses go on the list when someone signs up and gives consent, and every email should offer a simple way to unsubscribe. It is usually sent through a special tool that keeps track of consents, shows statistics (for example how many people clicked a link) and helps keep the messages out of spam.",
+  "poCo": "You have your own channel to customers that a social network does not control, and you know how to build it in line with the rules.",
+  "przyAi": "AI will write a draft of an issue and the email subject, but you keep the address list and the consents. Do not paste other people's addresses into a chat if you do not know whether you are allowed to pass them on.",
+  "prompty": [
+    {
+      "slabo": "Write a newsletter.",
+      "lepiej": "I run a neighborhood bookstore and once a month I send an email to about 300 regular customers. Write a draft of the December issue: a short greeting, three recommended books for gifts (I'll fill in the titles), one sentence about holiday hours and an invitation to an author event. A warm, personal tone, all of it under 250 words so it can be read on a phone in a minute.",
+      "dlaczego": "You give the audience, the content and the length, so the draft is useful right away."
+    },
+    {
+      "slabo": "How do I build a mailing list?",
+      "lepiej": "I have a yoga studio and I want to start collecting addresses for a newsletter. Suggest three ways to encourage people to sign up (for example a free trial class, a short guide) and a short text for the sign-up form with consent, in plain language. Say what information about signing up and unsubscribing should be in it, and which parts I will still check with a lawyer.",
+      "dlaczego": "You ask for ready text and a list of things to verify, so you know what is general and what needs a lawyer."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Double opt-in: after signing up, an email arrives with a link that has to be clicked, which confirms the address and the consent."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "zmiana-lamiaca-zgodnosc",
+  "haslo": "breaking change",
+  "inaczej": ["backward-incompatible change"],
+  "krotko": "A change in a new version of a library or service after which code written for the old version stops working without fixes.",
+  "dluzej": "The authors rename a function, change the layout of data or the way it is called, and your existing code no longer works with the new release. Under the semantic versioning convention (semver), where a project follows it, such a change raises the first version number, for example from 4.x to 5.0. A jump in the major number is a signal to read the release notes before updating. Updating without reading them can break a working site overnight.",
+  "poCo": "Before an update you check the release notes, you know what to test, and you are not surprised when a “small update” breaks the site.",
+  "przyAi": "The model knows older versions of libraries better than the newest ones, so it can give code for the old interface. When you update, paste the release notes to the AI and ask for a list of changes that need fixes in your code.",
+  "prompty": [
+    {
+      "slabo": "Update the library.",
+      "lepiej": "I own an online shop that was built with help from AI. I want to move a library from version 4 to 5. Below I paste the release notes for version 5. List the breaking changes, point out which ones affect my code, and give an update plan in small steps with a test after each. Use plain language.",
+      "dlaczego": "The release notes and the request for small steps mean the AI does not guess what changed."
+    },
+    {
+      "slabo": "The site doesn't work after the update.",
+      "lepiej": "After a library update my site shows a white screen and an error in the console, which I paste below. The version before the update was 4.2, after it 5.0. Check whether the cause is a breaking change, and write how to fix it or how to go back to the previous version so the site works again today.",
+      "dlaczego": "You give both versions and the error, so the AI can point to a specific change instead of guessing."
+    }
+  ],
+  "glebiej": []
+}
