@@ -21,12 +21,14 @@ export const RELOAD_KEY = "asset-reload";
  * What it does:
  * - A failed <script>, stylesheet or module preload of ours (`/assets/` on this origin) starts the
  *   healing. "error" does not bubble, hence the capturing listener.
- * - React moves the stylesheets above this script, and a browser runs an inline script only after
- *   the stylesheets before it have settled, so their error events are already gone by then. The
- *   script therefore also looks at the stylesheets of ours that stand BEFORE it (2 = the
- *   DOCUMENT_POSITION_PRECEDING bit): one without a single rule has failed, because for a 404 the
- *   browser still creates the sheet object, only empty. A stylesheet after the script may simply
- *   not have loaded yet, and one the script may not read is left alone.
+ * - React moves the stylesheets above this script, so their error events can be gone before it
+ *   listens. Once the whole page has loaded (the window "load" event, when every stylesheet has
+ *   either arrived or failed) it looks at the stylesheets of ours: one without a single rule has
+ *   failed, because for a 404 the browser still creates the sheet object, only empty. One the
+ *   script may not read is left alone.
+ *   NOT earlier: a stylesheet that is still arriving is empty too. The first version looked at
+ *   once, and in a browser that served the styles from the service worker's cache it reloaded a
+ *   healthy page four times (2026-12-22, found in the owner's Brave).
  * - `vite:preloadError` covers a lazy chunk that is gone: a tab left open across a deploy, then a
  *   click to another page.
  * - Healing = one reload after the next delay. sessionStorage keeps "count:timeOfFirstFailure";
@@ -58,7 +60,10 @@ console.warn("[asset-reload] "+url+" failed; reloading in "+DELAYS[count]+" ms")
 setTimeout(function(){location.reload();},DELAYS[count]);
 }
 addEventListener("error",function(e){var u=assetUrl(e.target);if(u)heal(u);},true);
-var self=document.currentScript,links=document.querySelectorAll('link[rel="stylesheet"]');
-for(var i=0;i<links.length;i++){var u=assetUrl(links[i]);if(u&&self&&(self.compareDocumentPosition(links[i])&2)&&empty(links[i].sheet)){heal(u);break;}}
+function scan(){
+var links=document.querySelectorAll('link[rel="stylesheet"]');
+for(var i=0;i<links.length;i++){var u=assetUrl(links[i]);if(u&&empty(links[i].sheet)){heal(u);break;}}
+}
+if(document.readyState==="complete")scan();else addEventListener("load",scan);
 addEventListener("vite:preloadError",function(e){heal((e&&e.payload&&e.payload.message)||"a lazy chunk");});
 })();`;
