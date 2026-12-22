@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { ENTRIES, getEntry } from "../../content/slowniczek";
 import { mapa } from "../../content/slowniczek/pl";
@@ -48,6 +49,54 @@ const ALL_LINES = GRAPH.edges.map(([a, b]) => line(a, b)).join("");
 const radius = (slug: string) => 3 + Math.min(4, GRAPH.neighbours.get(slug)!.length / 6);
 
 /**
+ * Which entry is picked, and where the keyboard goes when that changes. A newly picked entry is
+ * shown in the card under the map: the card comes into view and takes the focus, so a tap on a
+ * phone is answered and a press on a neighbour does not lose the keyboard. A pick made by typing
+ * leaves the keyboard in the search field; after a clear from the card or with Esc it returns there.
+ */
+function usePick(initial: string | undefined) {
+  const [picked, setPicked] = useState<string | null>(initial && AT.has(initial) ? initial : null);
+  const cardTitle = useRef<HTMLHeadingElement>(null);
+  const findInput = useRef<HTMLInputElement>(null);
+  const firstRender = useRef(true);
+  const typing = useRef(false);
+  const backToSearch = useRef(false);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!picked) {
+      // cleared from the card (its button, Esc): the card is gone with its buttons, so the
+      // keyboard goes back to the search field. Cleared by hiding a category: it stays on the box.
+      if (backToSearch.current) findInput.current?.focus({ preventScroll: true });
+      backToSearch.current = false;
+      return;
+    }
+    if (typing.current) {
+      typing.current = false;
+      return;
+    }
+    cardTitle.current?.focus({ preventScroll: true });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardTitle.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }, [picked]);
+
+  const pickByTyping = (slug: string) => {
+    typing.current = true;
+    setPicked(slug);
+  };
+  const clear = () => {
+    backToSearch.current = true;
+    setPicked(null);
+  };
+  return { picked, setPicked, pickByTyping, clear, cardTitle, findInput };
+}
+
+type Shown = ReadonlySet<CategoryId>;
+
+/**
  * The map itself. The drawing is for the eye and the pointer; the same choice is reachable from
  * the keyboard through the search field and the list of linked entries, so the 666 points are not
  * 666 tab stops.
@@ -62,41 +111,11 @@ export function MapView({
   entryLink: (slug: string, label: string) => ReactNode;
   backLink: ReactNode;
 }) {
-  const [picked, setPicked] = useState<string | null>(initial && AT.has(initial) ? initial : null);
-  const [shown, setShown] = useState<ReadonlySet<CategoryId>>(new Set(CATEGORY_IDS));
+  const { picked, setPicked, pickByTyping, clear, cardTitle, findInput } = usePick(initial);
+  const [shown, setShown] = useState<Shown>(new Set(CATEGORY_IDS));
   const [zoom, setZoom] = useState(0);
   const [query, setQuery] = useState("");
-  const listId = useId();
-  const cardTitle = useRef<HTMLHeadingElement>(null);
-  const findInput = useRef<HTMLInputElement>(null);
-  const firstRender = useRef(true);
-  /** Set while a pick comes from typing in the search field: the keyboard has to stay there. */
-  const typing = useRef(false);
-
-  // A newly picked entry is shown in the card under the map: bring it into view and put the
-  // keyboard there, so a tap on a phone is answered and a press on a neighbour does not lose focus.
-  useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    if (!picked) {
-      // the card is gone with its buttons: the keyboard goes back to the search field
-      findInput.current?.focus({ preventScroll: true });
-      return;
-    }
-    if (typing.current) {
-      typing.current = false;
-      return;
-    }
-    cardTitle.current?.focus({ preventScroll: true });
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    cardTitle.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
-  }, [picked]);
-
-  const entry = picked ? getEntry(picked) : undefined;
   const near = useMemo(() => new Set(picked ? GRAPH.neighbours.get(picked) : []), [picked]);
-  const pickedLines = picked ? [...near].map((n) => line(picked, n)).join("") : "";
 
   const toggle = (c: CategoryId) => {
     const next = new Set(shown);
@@ -104,22 +123,149 @@ export function MapView({
     else next.add(c);
     setShown(next);
     // a picked entry of a category that is now hidden would be a card about an invisible point
-    if (entry && !next.has(entry.kategoria)) setPicked(null);
+    if (picked && !next.has(getEntry(picked)!.kategoria)) setPicked(null);
   };
-  const wanted = query.trim().toLowerCase();
-  const noSuchWord = wanted !== "" && !ENTRIES.some((e) => e.haslo.toLowerCase().includes(wanted));
   const onFind = (value: string) => {
     setQuery(value);
     const hit = ENTRIES.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
-    if (hit && hit.slug !== picked) {
-      typing.current = true;
-      // a word asked for by name is shown even if its category was hidden
-      if (!shown.has(hit.kategoria)) setShown(new Set([...shown, hit.kategoria]));
-      setPicked(hit.slug);
-    }
+    if (!hit || hit.slug === picked) return;
+    // a word asked for by name is shown even if its category was hidden
+    if (!shown.has(hit.kategoria)) setShown(new Set([...shown, hit.kategoria]));
+    pickByTyping(hit.slug);
   };
+
+  return (
+    <div
+      className="slw-map"
+      onKeyDown={(ev) => {
+        if (ev.key === "Escape" && picked) clear();
+      }}
+    >
+      <MapTools query={query} onFind={onFind} findInput={findInput} shown={shown} toggle={toggle} />
+      <div className="slw-map-frame">
+        <ZoomButtons zoom={zoom} setZoom={setZoom} />
+        <div className="slw-map-scroll">
+          <Drawing picked={picked} near={near} shown={shown} zoom={zoom} setPicked={setPicked} />
+        </div>
+      </div>
+      {shown.size === 0 && (
+        <p className="slw-hint" role="status">
+          {mapa.noCategories}
+        </p>
+      )}
+      <Legend />
+      <Card
+        picked={picked}
+        near={near}
+        setPicked={setPicked}
+        clear={clear}
+        cardTitle={cardTitle}
+        entryLink={entryLink}
+      />
+      <Reach backLink={backLink} />
+    </div>
+  );
+}
+
+/** How far the dictionary reaches, and the rule for when to stop adding words. */
+function Reach({ backLink }: { backLink: ReactNode }) {
+  return (
+    <section className="slw-map-reach">
+      <h2>{mapa.reachTitle}</h2>
+      <p>{mapa.reach(ENTRIES.length, GRAPH.edges.length, REACH.unreached, REACH.beyond)}</p>
+      <p>{mapa.reachRule(MAX_STEPS)}</p>
+      <p>{backLink}</p>
+    </section>
+  );
+}
+
+/** The search field and the category boxes above the map. */
+function MapTools(props: {
+  query: string;
+  onFind: (value: string) => void;
+  findInput: RefObject<HTMLInputElement | null>;
+  shown: Shown;
+  toggle: (c: CategoryId) => void;
+}) {
+  const listId = useId();
+  const wanted = props.query.trim().toLowerCase();
+  const noSuchWord = wanted !== "" && !ENTRIES.some((e) => e.haslo.toLowerCase().includes(wanted));
+  return (
+    <div className="slw-map-tools">
+      <div className="slw-map-find">
+        <label htmlFor={`${listId}-find`}>{mapa.find}</label>
+        <input
+          id={`${listId}-find`}
+          ref={props.findInput}
+          type="search"
+          list={listId}
+          value={props.query}
+          onChange={(e) => props.onFind(e.target.value)}
+          aria-describedby={`${listId}-hint`}
+        />
+        <small id={`${listId}-hint`} className="slw-hint" role="status">
+          {noSuchWord ? mapa.noSuchWord : mapa.findHint}
+        </small>
+        <datalist id={listId}>
+          {ENTRIES.map((e) => (
+            <option key={e.slug} value={e.haslo} />
+          ))}
+        </datalist>
+      </div>
+      <fieldset className="slw-draw">
+        <legend>{mapa.categories}</legend>
+        {CATEGORY_IDS.map((c) => (
+          <label key={c} className="slw-chip">
+            <input type="checkbox" checked={props.shown.has(c)} onChange={() => props.toggle(c)} />
+            <span>{CATEGORIES[c].label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  );
+}
+
+function ZoomButtons({ zoom, setZoom }: { zoom: number; setZoom: (z: number) => void }) {
+  return (
+    <div className="slw-map-zoom" role="group" aria-label={mapa.zoom}>
+      {/* aria-disabled, not disabled: a disabled button drops the keyboard focus to the page */}
+      <button
+        type="button"
+        className="slw-btn slw-btn-2"
+        onClick={() => setZoom(Math.max(0, zoom - 1))}
+        aria-disabled={zoom === 0}
+        aria-label={mapa.zoomOut}
+      >
+        −
+      </button>
+      <button
+        type="button"
+        className="slw-btn slw-btn-2"
+        onClick={() => setZoom(Math.min(ZOOMS.length - 1, zoom + 1))}
+        aria-disabled={zoom === ZOOMS.length - 1}
+        aria-label={mapa.zoomIn}
+      >
+        +
+      </button>
+      <span className="slw-map-zoom-n" role="status">
+        {mapa.zoomStep(zoom + 1, ZOOMS.length)}
+      </span>
+    </div>
+  );
+}
+
+type DrawingProps = {
+  picked: string | null;
+  near: ReadonlySet<string>;
+  shown: Shown;
+  zoom: number;
+  setPicked: (slug: string | null) => void;
+};
+
+/** The picture: all links, the links of the picked entry, the points and their names. */
+function Drawing({ picked, near, shown, zoom, setPicked }: DrawingProps) {
   /** A click or tap anywhere on the drawing picks the nearest visible point, if one is close. */
-  const onMapClick = (ev: MouseEvent<SVGSVGElement>) => {
+  const onClick = (ev: MouseEvent<SVGSVGElement>) => {
     const box = ev.currentTarget.getBoundingClientRect();
     if (box.width === 0) return;
     const scale = MAP_SIZE / box.width;
@@ -130,180 +276,129 @@ export function MapView({
     );
     if (best) setPicked(best === picked ? null : best);
   };
-
   return (
-    <div
-      className="slw-map"
-      onKeyDown={(ev) => {
-        if (ev.key === "Escape" && picked) setPicked(null);
-      }}
+    <svg
+      className={`slw-map-svg zoom-${zoom}${picked ? " has-pick" : ""}`}
+      viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
+      style={{ width: `${ZOOMS[zoom] * 100}%` }}
+      role="img"
+      aria-label={mapa.svgLabel}
+      onClick={onClick}
     >
-      <div className="slw-map-tools">
-        <div className="slw-map-find">
-          <label htmlFor={`${listId}-find`}>{mapa.find}</label>
-          <input
-            id={`${listId}-find`}
-            ref={findInput}
-            type="search"
-            list={listId}
-            value={query}
-            onChange={(e) => onFind(e.target.value)}
-            aria-describedby={`${listId}-hint`}
-          />
-          <small id={`${listId}-hint`} className="slw-hint" role="status">
-            {noSuchWord ? mapa.noSuchWord : mapa.findHint}
-          </small>
-          <datalist id={listId}>
-            {ENTRIES.map((e) => (
-              <option key={e.slug} value={e.haslo} />
-            ))}
-          </datalist>
-        </div>
-        <fieldset className="slw-draw">
-          <legend>{mapa.categories}</legend>
-          {CATEGORY_IDS.map((c) => (
-            <label key={c} className="slw-chip">
-              <input type="checkbox" checked={shown.has(c)} onChange={() => toggle(c)} />
-              <span>{CATEGORIES[c].label}</span>
-            </label>
-          ))}
-        </fieldset>
-      </div>
-
-      <div className="slw-map-frame">
-        <div className="slw-map-zoom" role="group" aria-label={mapa.zoom}>
-          {/* aria-disabled, not disabled: a disabled button drops the keyboard focus to the page */}
-          <button
-            type="button"
-            className="slw-btn slw-btn-2"
-            onClick={() => setZoom(Math.max(0, zoom - 1))}
-            aria-disabled={zoom === 0}
-            aria-label={mapa.zoomOut}
-          >
-            −
-          </button>
-          <button
-            type="button"
-            className="slw-btn slw-btn-2"
-            onClick={() => setZoom(Math.min(ZOOMS.length - 1, zoom + 1))}
-            aria-disabled={zoom === ZOOMS.length - 1}
-            aria-label={mapa.zoomIn}
-          >
-            +
-          </button>
-          <span className="slw-map-zoom-n" role="status">
-            {mapa.zoomStep(zoom + 1, ZOOMS.length)}
-          </span>
-        </div>
-        <div className="slw-map-scroll">
-          <svg
-            className={`slw-map-svg zoom-${zoom}${picked ? " has-pick" : ""}`}
-            viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
-            style={{ width: `${ZOOMS[zoom] * 100}%` }}
-            role="img"
-            aria-label={mapa.svgLabel}
-            onClick={onMapClick}
-          >
-            <path className="slw-map-lines" d={ALL_LINES} />
-            {picked && <path className="slw-map-lines-on" d={pickedLines} />}
-            {POINTS.map((p) => {
-              const e = getEntry(p.slug)!;
-              const on = p.slug === picked;
-              const dim = !shown.has(e.kategoria) || (picked !== null && !on && !near.has(p.slug));
-              return (
-                <circle
-                  key={p.slug}
-                  className={on ? "slw-map-dot is-on" : dim ? "slw-map-dot is-dim" : "slw-map-dot"}
-                  cx={p.x}
-                  cy={p.y}
-                  r={on ? radius(p.slug) + 3 : radius(p.slug)}
-                  fill={STEP_COLORS[ringOf(GRAPH, p.slug)]}
-                  data-slug={p.slug}
-                >
-                  <title>{e.haslo}</title>
-                </circle>
-              );
-            })}
-            {POINTS.map((p) => {
-              const e = getEntry(p.slug)!;
-              const named = isNamed({
-                isPicked: p.slug === picked,
-                isNeighbour: near.has(p.slug),
-                isHub: GRAPH.neighbours.get(p.slug)!.length >= HUB_LINKS,
-                anyPicked: picked !== null,
-                neighbourCount: near.size,
-                maxNames: MAX_NAMES,
-                zoomed: zoom > 0,
-              });
-              if (!named || !shown.has(e.kategoria)) return null;
-              return (
-                <text
-                  key={p.slug}
-                  className={p.slug === picked ? "slw-map-name is-on" : "slw-map-name"}
-                  x={p.x}
-                  y={p.y - radius(p.slug) - 5}
-                >
-                  {e.haslo}
-                </text>
-              );
-            })}
-          </svg>
-        </div>
-      </div>
-
-      {shown.size === 0 && (
-        <p className="slw-hint" role="status">
-          {mapa.noCategories}
-        </p>
+      <path className="slw-map-lines" d={ALL_LINES} />
+      {picked && (
+        <path className="slw-map-lines-on" d={[...near].map((n) => line(picked, n)).join("")} />
       )}
-      <ul className="slw-map-legend" aria-label={mapa.legend}>
-        {COUNTS.map((n, d) => (
-          <li key={d}>
-            <i style={{ background: STEP_COLORS[d] }} />
-            {mapa.steps(d)} ({n})
+      <Dots picked={picked} near={near} shown={shown} />
+      <Names picked={picked} near={near} shown={shown} zoomed={zoom > 0} />
+    </svg>
+  );
+}
+
+function Dots({ picked, near, shown }: Pick<DrawingProps, "picked" | "near" | "shown">) {
+  return POINTS.map((p) => {
+    const on = p.slug === picked;
+    const e = getEntry(p.slug)!;
+    const dim = !shown.has(e.kategoria) || (picked !== null && !on && !near.has(p.slug));
+    return (
+      <circle
+        key={p.slug}
+        className={on ? "slw-map-dot is-on" : dim ? "slw-map-dot is-dim" : "slw-map-dot"}
+        cx={p.x}
+        cy={p.y}
+        r={on ? radius(p.slug) + 3 : radius(p.slug)}
+        fill={STEP_COLORS[ringOf(GRAPH, p.slug)]}
+        data-slug={p.slug}
+      >
+        <title>{e.haslo}</title>
+      </circle>
+    );
+  });
+}
+
+function Names(props: Pick<DrawingProps, "picked" | "near" | "shown"> & { zoomed: boolean }) {
+  const { picked, near, shown, zoomed } = props;
+  return POINTS.map((p) => {
+    const e = getEntry(p.slug)!;
+    const named = isNamed({
+      isPicked: p.slug === picked,
+      isNeighbour: near.has(p.slug),
+      isHub: GRAPH.neighbours.get(p.slug)!.length >= HUB_LINKS,
+      anyPicked: picked !== null,
+      neighbourCount: near.size,
+      maxNames: MAX_NAMES,
+      zoomed,
+    });
+    if (!named || !shown.has(e.kategoria)) return null;
+    return (
+      <text
+        key={p.slug}
+        className={p.slug === picked ? "slw-map-name is-on" : "slw-map-name"}
+        x={p.x}
+        y={p.y - radius(p.slug) - 5}
+      >
+        {e.haslo}
+      </text>
+    );
+  });
+}
+
+function Legend() {
+  return (
+    <ul className="slw-map-legend" aria-label={mapa.legend}>
+      {COUNTS.map((n, d) => (
+        <li key={d}>
+          <i style={{ background: STEP_COLORS[d] }} />
+          {mapa.steps(d)} ({n})
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The picked entry under the map: what it is, where it stands, and the entries it links with. */
+function Card(props: {
+  picked: string | null;
+  near: ReadonlySet<string>;
+  setPicked: (slug: string | null) => void;
+  clear: () => void;
+  cardTitle: RefObject<HTMLHeadingElement | null>;
+  entryLink: (slug: string, label: string) => ReactNode;
+}) {
+  const entry = props.picked ? getEntry(props.picked) : undefined;
+  if (!entry) {
+    return (
+      <section className="slw-map-card">
+        <p>{mapa.pick}</p>
+      </section>
+    );
+  }
+  return (
+    <section className="slw-map-card">
+      <h2 className="slw-head" ref={props.cardTitle} tabIndex={-1}>
+        {entry.haslo}
+      </h2>
+      <p className="slw-map-meta">
+        {CATEGORIES[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug))}{" "}
+        {mapa.links(props.near.size)}.
+      </p>
+      <p className="slw-short">{entry.krotko}</p>
+      <div className="slw-actions">
+        {props.entryLink(entry.slug, mapa.open)}
+        <button type="button" className="slw-btn slw-btn-2" onClick={props.clear}>
+          {mapa.clear}
+        </button>
+      </div>
+      <h3 className="slw-map-sub">{mapa.linkedWith}</h3>
+      <ul className="slw-map-near">
+        {[...props.near].map((slug) => (
+          <li key={slug}>
+            <button type="button" className="slw-map-jump" onClick={() => props.setPicked(slug)}>
+              {getEntry(slug)!.haslo}
+            </button>
           </li>
         ))}
       </ul>
-
-      <section className="slw-map-card">
-        {entry ? (
-          <>
-            <h2 className="slw-head" ref={cardTitle} tabIndex={-1}>
-              {entry.haslo}
-            </h2>
-            <p className="slw-map-meta">
-              {CATEGORIES[entry.kategoria].label} · {mapa.stepsOf(GRAPH.steps.get(entry.slug))}{" "}
-              {mapa.links(near.size)}.
-            </p>
-            <p className="slw-short">{entry.krotko}</p>
-            <div className="slw-actions">
-              {entryLink(entry.slug, mapa.open)}
-              <button type="button" className="slw-btn slw-btn-2" onClick={() => setPicked(null)}>
-                {mapa.clear}
-              </button>
-            </div>
-            <h3 className="slw-map-sub">{mapa.linkedWith}</h3>
-            <ul className="slw-map-near">
-              {[...near].map((slug) => (
-                <li key={slug}>
-                  <button type="button" className="slw-map-jump" onClick={() => setPicked(slug)}>
-                    {getEntry(slug)!.haslo}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p>{mapa.pick}</p>
-        )}
-      </section>
-
-      <section className="slw-map-reach">
-        <h2>{mapa.reachTitle}</h2>
-        <p>{mapa.reach(ENTRIES.length, GRAPH.edges.length, REACH.unreached, REACH.beyond)}</p>
-        <p>{mapa.reachRule(MAX_STEPS)}</p>
-        <p>{backLink}</p>
-      </section>
-    </div>
+    </section>
   );
 }

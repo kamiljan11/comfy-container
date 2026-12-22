@@ -79,8 +79,11 @@ test("the search field picks an entry, and a category can be hidden", async ({ p
   await find.fill("API");
   await expect(page.locator(".slw-map-card h2")).toHaveText("API");
   const apiCategory = (await page.locator(".slw-map-meta").innerText()).split(" · ")[0];
-  await page.locator(".slw-map .slw-chip", { hasText: apiCategory }).click();
+  const box = page.locator(".slw-map .slw-chip", { hasText: apiCategory }).locator("input");
+  await box.focus();
+  await page.keyboard.press("Space");
   await expect(page.locator(".slw-map-card h2")).toHaveCount(0);
+  await expect(box).toBeFocused(); // the keyboard stays on the box that was just changed
 
   // asked for by name, the word comes back together with its category, and after Esc the
   // keyboard is in the search field again
