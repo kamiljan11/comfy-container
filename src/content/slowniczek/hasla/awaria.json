@@ -1,0 +1,44 @@
+{
+  "slug": "awaria",
+  "haslo": "awaria",
+  "en": "downtime, outage",
+  "inaczej": ["przestój", "strona leży", "outage"],
+  "czescMowy": "rzecz.",
+  "krotko": "Moment, w którym strona, aplikacja albo usługa przestaje działać lub działa tak źle, że nie da się z niej korzystać.",
+  "dluzej": "Przyczyny bywają różne: błąd w programie, przeciążenie, kłopot u firmy, która wynajmuje komputery do hostowania strony, przerwa w sieci albo pomyłka przy zmianie ustawień. Czasem problem leży po stronie usługi, z której korzystasz, i wtedy nic nie naprawisz u siebie, a czasem po Twojej. Zanim zaczniesz szukać błędu u siebie, sprawdź stronę statusu usługi albo spróbuj z innego urządzenia i innej sieci.",
+  "poCo": "Rozróżniasz, czy problem jest u Ciebie, czy u dostawcy, i wiesz, co zgłosić.",
+  "przyAi": "Gdy czat AI nie odpowiada, najpierw sprawdź stronę statusu producenta, zamiast zmieniać prompt. Przy zgłaszaniu awarii wykonawcy AI pomoże opisać objawy, godzinę i kroki.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Strona nie działa, co robić?",
+      "lepiej": "Mam mały sklep internetowy. Od dziesięciu minut strona pokazuje komunikat o błędzie. Ułóż listę kontrolną: co sprawdzę sam w pięć minut, żeby ustalić, czy to u mnie, czy u firmy od hostingu, i co potem zgłoszę wykonawcy. Pisz prostym językiem, nie jestem informatykiem.",
+      "dlaczego": "Prosisz o podział na własne kroki i zgłoszenie, więc działasz po kolei."
+    },
+    {
+      "slabo": "Czat AI nie odpowiada.",
+      "lepiej": "Piszę z innego narzędzia, bo mój główny czat AI od rana zwraca błąd. Pracuję nad ofertą na jutro. Powiedz, jak sprawdzić, czy to awaria po stronie producenta, i co zrobić w międzyczasie, żeby nie stracić rozpoczętej pracy. Na koniec daj trzy kroki.",
+      "dlaczego": "Podajesz pilność, więc dostajesz plan obejścia, a nie samo wyjaśnienie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Awarię opisuje się czasem trwania, zakresem (wszyscy czy część użytkowników) i przyczyną. Po poważnej zwykle powstaje analiza, co poszło nie tak (post-mortem)."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Awaria częściowa (spowolnienie, błędy tylko u części osób) bywa trudniejsza do wykrycia niż całkowita, bo prosty monitoring, który sprawdza tylko, czy strona odpowiada, może jej nie zauważyć."
+    }
+  ],
+  "powiazane": ["uptime", "monitoring", "hotfix", "post-mortem", "sla"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Downtime",
+      "url": "https://en.wikipedia.org/wiki/Downtime"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

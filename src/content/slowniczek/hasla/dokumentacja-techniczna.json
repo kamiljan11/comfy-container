@@ -1,0 +1,39 @@
+{
+  "slug": "dokumentacja-techniczna",
+  "haslo": "dokumentacja techniczna",
+  "en": "technical documentation",
+  "inaczej": ["dokumentacja", "dokumentacja projektu", "docs"],
+  "czescMowy": "rzecz.",
+  "krotko": "Opis tego, jak system jest zbudowany, jak go uruchomić i jak z niego korzystać, napisany dla osób, które będą go rozwijać.",
+  "dluzej": "Zwykle obejmuje kilka rodzajów tekstu: opis architektury (z czego system się składa), instrukcję uruchomienia i wdrożenia (często w pliku README), opis interfejsu API (jakie żądania przyjmuje i co zwraca) oraz uzasadnienia ważnych decyzji. Jest potrzebna, gdy projekt przechodzi do innego zespołu, bo wiedza w głowach autorów przestaje być dostępna. Dokumentacja, której nie aktualizuje się razem z kodem, szybko zaczyna mówić nieprawdę.",
+  "poCo": "Wiesz, czego zażądać przy odbiorze projektu, żeby kolejny zespół mógł go przejąć bez zgadywania.",
+  "przyAi": "AI sprawnie pisze szkic dokumentacji na podstawie kodu, ale opisze to, co widzi, a nie to, dlaczego tak zbudowano. Uzasadnienia dopisz sam i poproś o sprawdzenie, czy instrukcja uruchomienia naprawdę działa.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób dokumentację projektu.",
+      "lepiej": "Zamawiam aplikację w software housie i przy odbiorze chcę dostać dokumentację, z której przejmie ją inny zespół. Przygotuj listę elementów, których mam wymagać (architektura, uruchomienie, dostępy, opis API, decyzje), z jednym zdaniem o tym, po co każdy z nich. Pisz bez żargonu, wkleję to do umowy.",
+      "dlaczego": "Podajesz, kto i po co przejmie projekt, więc lista jest dopasowana do odbioru."
+    },
+    {
+      "slabo": "Napisz README.",
+      "lepiej": "Wklejam strukturę folderów i plik z poleceniami uruchamiania mojego projektu. Napisz README dla programisty, który widzi projekt pierwszy raz: do czego służy, jak go uruchomić lokalnie krok po kroku, jakie zmienne środowiskowe są potrzebne (same nazwy, bez wartości) i jak odpalić testy. Na końcu dopisz listę rzeczy, których nie byłeś pewien.",
+      "dlaczego": "Dajesz materiał, czytelnika i prosisz o wskazanie niepewności."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["readme", "adr", "protokol-odbioru", "kontrakt-api", "handoff"],
+  "zrodla": [
+    {
+      "nazwa": "Write the Docs: Documentation guide",
+      "url": "https://www.writethedocs.org/guide/"
+    },
+    {
+      "nazwa": "Wikipedia: Software documentation",
+      "url": "https://en.wikipedia.org/wiki/Software_documentation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

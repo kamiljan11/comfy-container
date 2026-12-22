@@ -1,0 +1,35 @@
+{
+  "slug": "harmonogram",
+  "haslo": "harmonogram",
+  "en": "schedule, Gantt chart",
+  "inaczej": ["plan prac", "wykres Gantta", "Gantt"],
+  "czescMowy": "rzecz.",
+  "krotko": "Plan, który pokazuje, co w projekcie ma być zrobione, w jakiej kolejności i do kiedy.",
+  "dluzej": "Harmonogram dzieli projekt na etapy i zadania, przypisuje im terminy i pokazuje zależności: czego nie da się zacząć przed skończeniem czegoś innego. Często rysuje się go jako wykres Gantta, czyli poziome paski na osi czasu. To plan, a nie obietnica, bo opiera się na estymacjach, które mają niepewność. Sprawdź, czy zawiera czas na Twoje decyzje i akceptacje, bo opóźnienie po stronie klienta przesuwa cały plan.",
+  "poCo": "Czytasz terminy z oferty, wiedząc, od czego zależą i co przesuwa datę końca.",
+  "przyAi": "AI ułoży wstępny harmonogram z listy zadań, ale nie zna Twojej dostępności ani tempa zespołu. Podaj daty swoich akceptacji i urlopów, a wynik traktuj jako szkic do rozmowy z wykonawcą.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób harmonogram.",
+      "lepiej": "Zamawiam stronę firmową z formularzem i panelem do edycji treści. Etapy z oferty: projekt graficzny, wykonanie, testy, wdrożenie. Mam urlop w drugim tygodniu i potrzebuję dwóch dni na każdą akceptację. Ułóż harmonogram tygodniowy, pokaż, co od czego zależy, i zaznacz miejsca, gdzie moje opóźnienie przesunie koniec.",
+      "dlaczego": "Podajesz swoje ograniczenia, więc plan pokazuje ryzyka po Twojej stronie."
+    },
+    {
+      "slabo": "Czy te terminy są realne?",
+      "lepiej": "Dostałem harmonogram: 3 tygodnie na projekt graficzny, 4 na wykonanie, 1 na testy. Jestem osobą nietechniczną. Wypisz pytania, które sprawdzą, czy terminy są realne: na jakiej estymacji się opierają, co jest zależnością, ile jest zapasu i co się dzieje przy opóźnieniu akceptacji. Pisz prostym językiem.",
+      "dlaczego": "Prosisz o pytania weryfikujące, więc nie przyjmujesz terminów na wiarę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["kamien-milowy", "roadmapa", "estymacja", "widelki", "spotkanie-startowe"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Gantt chart",
+      "url": "https://en.wikipedia.org/wiki/Gantt_chart"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

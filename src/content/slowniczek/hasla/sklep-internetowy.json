@@ -1,0 +1,48 @@
+{
+  "slug": "sklep-internetowy",
+  "haslo": "sklep internetowy",
+  "en": "online store",
+  "inaczej": ["e-commerce", "e-sklep", "sklep online"],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona, na której klient wybiera towary, płaci i zamawia dostawę, a Ty dostajesz zamówienie.",
+  "dluzej": "Sklep internetowy to program z listą produktów, koszykiem, płatnością i zamówieniami, który klient obsługuje sam, bez sprzedawcy. Możesz wynająć gotową platformę (np. Shopify) albo dołożyć sklep do strony na WordPressie (np. WooCommerce). Trzecia droga to sklep napisany na zamówienie. Gotowa platforma jest szybsza, własny kod daje większą swobodę, ale kosztuje i trzeba go utrzymywać.",
+  "poCo": "Wiesz, o co pytać przy ofercie: kto dostarcza sklep, co jest w cenie, czym są płatności i dostawa i kto zajmuje się aktualizacjami.",
+  "przyAi": "AI napisze opis produktów i dobierze rozwiązanie, ale jej odpowiedź zależy od tego, co opiszesz: ile masz produktów, jakie płatności i dostawy. Bez tego dostaniesz ogólnik albo zbyt rozbudowany sklep.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Chcę sklep internetowy, jak go zrobić?",
+      "lepiej": "Sprzedaję ręcznie robione świece, mam około 40 produktów i zero wiedzy technicznej. Chcę sklep, w którym klient zapłaci kartą lub BLIK-iem, a ja ustawię dostawę paczkomatem. Porównaj gotową platformę z wtyczką do WordPressa pod kątem kosztów miesięcznych i pracy po mojej stronie. Napisz to prostym językiem w tabeli i wskaż, którą opcję wybrałabyś dla mnie.",
+      "dlaczego": "Podajesz skalę i potrzeby, więc dostajesz porównanie dopasowane do siebie."
+    },
+    {
+      "slabo": "Napisz opisy produktów do sklepu.",
+      "lepiej": "Prowadzę sklep z kawą. Wklejam niżej nazwy i cechy trzech produktów. Napisz opis każdego w 3-4 zdaniach, dla osoby, która kupuje kawę w prezencie i nie zna się na paleniu. Ton ciepły, bez przesady. Zanim zaczniesz, zapytaj, czego brakuje.",
+      "dlaczego": "Wiesz, dla kogo piszesz, więc opisy mają właściwy ton i długość."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Sklep składa się z katalogu, koszyka, kasy, bramki płatności, obsługi zamówień i stanów magazynowych. Platformy typu SaaS dają to w abonamencie, a wtyczki do CMS-a wymagają własnego hostingu i aktualizacji."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Przy większej sprzedaży sklep łączy się z ERP, magazynem, kurierami i księgowością przez API albo webhooki. Wtedy o koszcie decyduje liczba integracji, nie sam wygląd sklepu."
+    }
+  ],
+  "powiazane": ["koszyk-i-kasa", "bramka-platnosci", "wordpress", "saas", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Online shopping",
+      "url": "https://en.wikipedia.org/wiki/Online_shopping"
+    },
+    {
+      "nazwa": "WooCommerce, strona produktu",
+      "url": "https://woocommerce.com/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

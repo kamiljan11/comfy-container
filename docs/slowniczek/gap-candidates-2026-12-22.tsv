@@ -1,0 +1,517 @@
+workflow	workflow (przepływ pracy)	workflow	1	budowanie-z-ai	5	AI proponuje "workflow"; Zapier, Make, n8n, każdy tutorial o automatyzacji	ai	1
+use-case	use case (przypadek użycia)	use case	1	projekt-i-zespol	5	Odpowiedzi AI, oferty, spotkania: "jaki jest Wasz use case?"	ai	1
+stos-technologiczny	stos technologiczny	tech stack	2	architektura	5	AI i software house pytają "jaki stack?"; Lovable, Next.js, Supabase	ai	1
+klucz-api	klucz API	API key	2	budowanie-z-ai	5	Każdy tutorial: wklej klucz API z panelu OpenAI/Anthropic	ai	2
+dane-osobowe	dane osobowe i wrażliwe	personal data, PII	1	bezpieczenstwo	5	Ostrzeżenia w czacie: nie wklejaj danych osobowych; RODO	ai	2
+podatnosc	podatność (luka bezpieczeństwa)	vulnerability, CVE	2	bezpieczenstwo	5	Raporty z audytu, alerty GitHuba, newsy o lukach	ai	1
+ransomware	ransomware	ransomware	1	bezpieczenstwo	5	Wiadomości o atakach szyfrujących dane i żądających okupu	ai	2
+ai-overviews	podsumowania AI w wyszukiwarce	AI Overviews, AI Mode	1	rozmowa-z-ai	5	Odpowiedź AI nad wynikami Google; "tryb AI" w Google	ai	2
+centrum-danych	centrum danych (data center)	data center	1	technologie	5	Newsy: AI buduje gigantyczne centra danych, prąd, woda	ai	1
+platforma-automatyzacji	platforma automatyzacji (Zapier, Make, n8n)	automation platform	2	budowanie-z-ai	5	Tutoriale: łączenie aplikacji bez kodu scenariuszami	ai	1
+integracja	integracja systemów	integration	2	projekt-i-zespol	5	Oferty i spotkania: integracja z CRM, ERP, płatnościami	ai	2
+asystent-kodowania	asystent kodowania (Cursor, Copilot, Claude Code)	coding assistant	2	budowanie-z-ai	5	Tutoriale i newsy: edytor z AI piszący kod	ai	1
+wlasny-gpt	własny asystent (GPTs, Gems, Projekty)	custom GPT, Gems, Projects	1	rozmowa-z-ai	5	Menu ChatGPT, Gemini, Claude: tworzenie własnego asystenta	ai	1
+typ-danych	typ danych	data type	2	technologie	5	AI tłumaczy: tekst, liczba, wartość logiczna; błąd typu	it	1
+brak-wartosci-null	brak wartości (null)	null, undefined	2	technologie	5	błąd "cannot read properties of undefined" na ekranie	it	1
+warunek-if-else	warunek if/else	conditional, if/else	2	technologie	5	AI objaśnia logikę; reguły w automatyzacjach	it	1
+blad-skladni	błąd składni	syntax error	2	technologie	5	pierwszy błąd po wklejeniu kodu z czatu	it	1
+komunikat-o-bledzie	komunikat o błędzie	error message	1	budowanie-z-ai	5	wklejanie błędu do czatu AI, żeby go naprawił	it	1
+komponent	komponent	component	2	technologie	5	React, Lovable, AI: "stwórz komponent przycisku"	it	1
+format-obrazu-jpg-png-webp	format obrazu (JPG, PNG, WebP)	JPG, PNG, WebP	1	technologie	5	wgrywanie zdjęć na stronę, generowanie obrazów AI	it	1
+npm	npm	npm, package manager	2	technologie	5	AI: "uruchom npm install", błędy instalacji	it	1
+wersja-beta	wersja beta	alpha, beta version	1	wdrozenie-i-utrzymanie	5	nowe funkcje AI i apek oznaczone jako beta	it	2
+adres-ip	adres IP	IP address	1	technologie	5	ustawienia sieci, bezpieczeństwo, białe listy dostępu	it	1
+zadanie-i-odpowiedz	żądanie i odpowiedź	request, response	2	technologie	5	HTTP, API, narzędzia deweloperskie, logi	it	1
+timeout	timeout	timeout	2	technologie	5	błąd "request timed out", wolne API, funkcje serverless	it	2
+tabela-wiersz-i-kolumna	tabela, wiersz i kolumna	table, row, column	1	technologie	5	Excel i baza danych; AI projektuje strukturę	it	1
+zapytanie-do-bazy	zapytanie do bazy	database query	2	technologie	5	AI generuje zapytanie SQL, wolne zapytania	it	2
+eksport-i-import-danych	eksport i import danych	data export, import	1	wdrozenie-i-utrzymanie	5	zmiana systemu, CSV, kopia danych klienta	it	1
+migracja-danych	migracja danych	data migration	3	wdrozenie-i-utrzymanie	5	przeniesienie danych ze starego systemu do nowego	it	2
+skrypt	skrypt	script	2	technologie	5	AI: "napisz skrypt, który zmieni nazwy plików"	it	2
+wyzwalacz-i-akcja	wyzwalacz i akcja	trigger, action	2	budowanie-z-ai	5	n8n, Make, Zapier: co uruchamia i co robi	it	2
+scenariusz-automatyzacji	scenariusz automatyzacji	workflow, scenario	2	budowanie-z-ai	5	n8n workflow, scenariusz Make, kroki automatyzacji	it	1
+kod-legacy	kod legacy	legacy code	3	architektura	5	software house: stary system, wycena przepisania	it	1
+dokumentacja-techniczna	dokumentacja techniczna	technical documentation	3	projekt-i-zespol	5	przekazanie projektu, README, opis API, odbiór	it	2
+edytor-kodu	edytor kodu	code editor	2	budowanie-z-ai	5	VS Code, Cursor; tutoriale budowania z AI	it	2
+vs-code	VS Code	Visual Studio Code	2	budowanie-z-ai	5	instalacja przy każdym tutorialu programowania z AI	it	1
+on-premise	on-premise	on-premise	3	architektura	5	oferty i wymagania: u klienta, nie w chmurze	it	2
+panel-hostingowy-cpanel	panel hostingowy (cPanel)	cPanel, hosting panel	1	wdrozenie-i-utrzymanie	5	logowanie do panelu hostingu, poczta, bazy, pliki	it	1
+rekord-dns-a-cname-mx	rekord DNS (A, CNAME, MX)	DNS record	2	wdrozenie-i-utrzymanie	5	konfiguracja domeny i poczty, instrukcje hostingu	it	1
+certyfikat-ssl	certyfikat SSL	SSL certificate	1	bezpieczenstwo	5	kłódka w przeglądarce, "strona niezabezpieczona", Let's Encrypt	it	1
+poczta-firmowa	poczta firmowa	business email	1	wdrozenie-i-utrzymanie	5	adres@firma.pl, Google Workspace, hosting poczty	it	1
+panel-administracyjny	panel administracyjny	admin panel	2	technologie	5	klient zarządza treścią, oferta aplikacji	it	1
+polityka-prywatnosci	polityka prywatności	privacy policy	1	bezpieczenstwo	5	wymóg strony, generowana przez AI, link w stopce	it	1
+zgoda-cookies	zgoda cookies	cookie consent banner	1	bezpieczenstwo	5	baner na stronie, Google Analytics, RODO	it	1
+dostepnosc-uptime	dostępność (uptime)	uptime	2	wdrozenie-i-utrzymanie	5	SLA "99,9%", hosting, status usługi	it	1
+awaria	awaria	downtime, outage	1	wdrozenie-i-utrzymanie	5	ChatGPT nie działa, strona leży, serwer padł	it	1
+wsparcie-powdrozeniowe	wsparcie powdrożeniowe	post-launch support	3	wdrozenie-i-utrzymanie	5	oferta: ile miesięcy opieki po oddaniu	it	1
+gwarancja-i-rekojmia	gwarancja i rękojmia	warranty	3	projekt-i-zespol	5	umowa: bezpłatne poprawki błędów po odbiorze	it	2
+zgloszenie-bledu	zgłoszenie błędu	bug report	2	wdrozenie-i-utrzymanie	5	jak opisać błąd software house, kroki, zrzut ekranu	it	1
+stawka-godzinowa	stawka godzinowa	hourly rate	3	projekt-i-zespol	5	wycena, T&M, różne stawki dla ról	it	1
+budzet-projektu	budżet projektu	project budget	3	projekt-i-zespol	5	wycena, rozmowa o pieniądzach ze software house	it	1
+harmonogram	harmonogram	schedule, Gantt chart	3	projekt-i-zespol	5	oferta: etapy i terminy, wykres Gantta	it	1
+spotkanie-startowe	spotkanie startowe	kickoff meeting	3	projekt-i-zespol	5	pierwsze spotkanie zespołu z klientem	it	1
+figma	Figma	Figma	2	projekt-i-zespol	5	projekty graficzne od designera, makiety, akceptacja	it	2
+wymagania-funkcjonalne-i-niefunkcjonalne	wymagania funkcjonalne i niefunkcjonalne	functional vs non-functional requirements	3	projekt-i-zespol	5	specyfikacja: co system robi i jak szybko, bezpiecznie	it	2
+freelancer	freelancer	freelancer	2	projekt-i-zespol	5	zamiast software house, ryzyka: urlop, znikanie	it	1
+software-house	software house	software house	2	projekt-i-zespol	5	firma robiąca oprogramowanie na zamówienie	it	1
+senior-mid-i-junior	senior, mid i junior	seniority	2	projekt-i-zespol	5	poziomy programistów w ofercie i stawkach	it	1
+roi	ROI	return on investment, ROI	2	projekt-i-zespol	5	czy wdrożenie AI lub strona się opłaci	it	1
+abonament	abonament	subscription	1	wdrozenie-i-utrzymanie	5	ChatGPT Plus, narzędzia, model SaaS	it	1
+lead	lead	lead	1	technologie	5	formularz zbiera leady, kampanie, sprzedaż	it	1
+lejek-sprzedazowy	lejek sprzedażowy	sales funnel	1	technologie	5	marketing, strona, kampania, etapy klienta	it	1
+konwersja	konwersja	conversion	1	technologie	5	ilu odwiedzających kupuje lub pisze	it	1
+wezwanie-do-dzialania-cta	wezwanie do działania (CTA)	call to action, CTA	1	technologie	5	przycisk "Kup teraz", landing, copywriting	it	1
+ux	UX	user experience, UX	1	projekt-i-zespol	5	wygoda użytkowania, oferty designu	it	1
+ui	UI	user interface, UI	1	projekt-i-zespol	5	wygląd interfejsu, ekrany	it	1
+google-analytics	Google Analytics	Google Analytics	1	technologie	5	statystyki strony, zgoda cookies, GA4	it	1
+slowa-kluczowe	słowa kluczowe	keywords	1	technologie	5	SEO, reklamy, treści pod frazy	it	1
+sklep-internetowy	sklep internetowy	online store, e-commerce	1	technologie	5	WooCommerce, Shopify, oferta sklepu	it	1
+koszyk-i-kasa	koszyk i kasa	cart, checkout	1	technologie	5	proces zakupowy, porzucone koszyki	it	1
+bramka-platnosci	bramka płatności	payment gateway	1	technologie	5	Stripe, PayPal, Przelewy24, integracja w sklepie	it	2
+erp	ERP	ERP	3	technologie	5	integracja sklepu z systemem firmy, oferty	it	2
+wordpress	WordPress	WordPress	1	technologie	5	strony firmowe, wtyczki, hosting, aktualizacje	it	1
+ram	RAM	RAM	1	technologie	5	wymagania komputera, modele lokalne, "za mało pamięci"	it	1
+dysk-ssd-i-hdd	dysk SSD i HDD	SSD, HDD	1	technologie	5	wymagania sprzętu, szybkość, backup	it	1
+procesor	procesor	CPU	1	technologie	5	wymagania, uruchamianie modeli, wydajność	it	1
+wi-fi	Wi-Fi	Wi-Fi	1	technologie	5	sieć domowa, połączenie, problemy ze streamingiem	it	1
+router	router	router	1	technologie	5	domowa sieć, ustawienia, firewall, IP	it	1
+powiadomienia-push	powiadomienia push	push notifications	2	technologie	5	aplikacje mobilne, ustawienia, wymagania oferty	it	1
+ios-i-android	iOS i Android	iOS, Android	1	technologie	5	dwa systemy telefonów, wersje aplikacji	it	1
+projekty-w-czacie	projekty w czacie	Projects	1	rozmowa-z-ai	4	Menu Claude i ChatGPT: foldery z plikami i instrukcjami	ai	1
+moc-obliczeniowa	moc obliczeniowa (compute)	compute	1	technologie	4	Newsy: wyścig o moc obliczeniową, kontrakty na chipy	ai	1
+chip-ai	chip AI (akcelerator, Nvidia)	AI accelerator, AI chip	1	technologie	4	Newsy o Nvidii, eksporcie chipów, niedoborze pamięci	ai	1
+zuzycie-energii-ai	zużycie energii i wody przez AI	energy and water use of AI	1	technologie	4	Newsy: ślad węglowy czatów, elektrownie dla centrów danych	ai	1
+babka-ai	bańka AI	AI bubble	1	rozmowa-z-ai	4	Newsy: wyceny firm AI, inwestycje, obawy o krach	ai	1
+big-tech	Big Tech	Big Tech	1	rozmowa-z-ai	4	Newsy: Google, Microsoft, Meta, Amazon, Apple i ich AI	ai	1
+model-graniczny	model graniczny (frontier model)	frontier model	1	rozmowa-z-ai	4	Newsy i regulacje: najsilniejsze modele laboratoriów AI	ai	1
+maly-model-jezykowy	mały model językowy (SLM)	small language model, SLM	2	rozmowa-z-ai	4	Newsy i menu: mini, flash, haiku; model na telefonie	ai	1
+wersje-modeli	wersje modeli (mini, flash, pro, opus)	model tiers, model variants	1	rozmowa-z-ai	4	Wybór modelu w menu czatu: szybki, myślący, mocny	ai	1
+superinteligencja	superinteligencja (ASI)	artificial superintelligence, ASI	1	rozmowa-z-ai	4	Newsy i wywiady szefów firm AI obok AGI	ai	1
+prawa-autorskie-dane-treningowe	prawa autorskie a dane treningowe (pozwy)	copyright lawsuits, fair use	1	rozmowa-z-ai	4	Newsy: pozwy autorów i mediów przeciw firmom AI	ai	1
+prawa-autorskie-do-tresci-ai	prawa autorskie do treści z AI	copyright of AI output	1	rozmowa-z-ai	4	Pytanie o własność obrazu, tekstu, kodu z AI	ai	1
+rynek-pracy-ai	AI a rynek pracy (automatyzacja stanowisk)	AI and jobs	1	rozmowa-z-ai	4	Newsy: które zawody zastąpi AI, zwolnienia, nowe role	ai	1
+dezinformacja	dezinformacja i fake news	disinformation, fake news	1	bezpieczenstwo	4	Newsy o wyborach, deepfake'ach, zmyślonych treściach z AI	ai	1
+shadow-ai	shadow AI (AI poza kontrolą firmy)	shadow AI	1	bezpieczenstwo	4	Polityki firm: pracownicy wklejają dane do prywatnych czatów	ai	2
+towarzysz-ai	towarzysz AI (czatbot jako przyjaciel)	AI companion	1	rozmowa-z-ai	4	Newsy: Replika, Character.AI, uzależnienie, nastolatki	ai	1
+geo-pozycjonowanie-w-ai	pozycjonowanie w odpowiedziach AI (GEO, AEO)	generative engine optimization	2	budowanie-z-ai	4	Marketing: jak firma trafia do odpowiedzi ChatGPT i Google AI	ai	1
+przegladarka-ai	przeglądarka z AI	AI browser	1	rozmowa-z-ai	4	Newsy i menu: Atlas, Comet, Gemini w Chrome, agent w przeglądarce	ai	1
+ai-na-urzadzeniu	AI na urządzeniu (on-device, NPU)	on-device AI, edge AI	1	technologie	4	Telefony i laptopy: Apple Intelligence, Galaxy AI, Copilot+ PC	ai	1
+asystent-w-pakiecie-biurowym	asystent AI w pakiecie biurowym (Copilot, Gemini w Workspace)	Copilot for Microsoft 365, Gemini for Workspace	1	rozmowa-z-ai	4	Przyciski AI w Wordzie, Excelu, Gmailu, Dokumentach	ai	1
+notatki-ze-spotkan-ai	notatki ze spotkań z AI	AI notetaker, AI scribe	1	rozmowa-z-ai	4	Fireflies, Otter, Teams: bot nagrywa i streszcza spotkanie	ai	1
+generowanie-muzyki	generowanie muzyki AI	AI music generation	1	rozmowa-z-ai	4	Suno, Udio: piosenka z opisu; spory o prawa	ai	1
+awatar-ai	awatar AI (cyfrowy prezenter)	AI avatar, digital human	1	rozmowa-z-ai	4	HeyGen, Synthesia: wideo z wirtualnym prezenterem	ai	1
+dubbing-ai	dubbing i tłumaczenie wideo przez AI	AI dubbing, lip sync	1	rozmowa-z-ai	4	YouTube, HeyGen: film w innym języku tym samym głosem	ai	1
+interpreter-kodu	analiza danych w czacie (interpreter kodu)	code interpreter, advanced data analysis	1	rozmowa-z-ai	4	ChatGPT i Claude liczą, robią wykresy z wgranego pliku Excel	ai	1
+tryb-nauki	tryb nauki (korepetytor AI)	study mode, guided learning	1	rozmowa-z-ai	4	Menu ChatGPT/Claude/Gemini: AI uczy krok po kroku zamiast dawać wynik	ai	1
+odmowa-odpowiedzi	odmowa odpowiedzi i filtry treści	refusal, content moderation	1	rozmowa-z-ai	4	AI pisze "nie mogę w tym pomóc"; blokady obrazów	ai	1
+tl-dr	TL;DR (w skrócie)	TL;DR	1	rozmowa-z-ai	4	AI zaczyna lub kończy odpowiedź krótkim podsumowaniem	ai	1
+dobre-praktyki	dobre praktyki (best practices)	best practices	1	rozmowa-z-ai	4	AI i tutoriale: "stosuj best practices"	ai	1
+przypadek-brzegowy	przypadek brzegowy (edge case)	edge case	2	budowanie-z-ai	4	AI i testerzy: "a co w edge case'ach?"	ai	2
+kompromis	kompromis (trade-off)	trade-off	2	architektura	4	AI i architekci porównują opcje: wady i zalety	ai	1
+obejscie	obejście (workaround)	workaround	2	budowanie-z-ai	4	AI proponuje obejście zamiast naprawy błędu	ai	1
+fragment-kodu	fragment kodu (snippet)	code snippet	2	budowanie-z-ai	4	AI daje gotowy snippet do wklejenia	ai	2
+szablon	szablon (template, boilerplate)	template, boilerplate	2	budowanie-z-ai	4	Generatory aplikacji startują od szablonu; AI daje szablony	ai	1
+placeholder	placeholder (tekst zastępczy)	placeholder	2	budowanie-z-ai	4	AI wstawia [TWÓJ_KLUCZ] lub lorem ipsum do podmiany	ai	1
+jedno-zrodlo-prawdy	jedno źródło prawdy	single source of truth	2	architektura	4	Spotkania i AI: dane trzymamy w jednym miejscu	ai	1
+generator-aplikacji	generator aplikacji z opisu (Lovable, Bolt, v0)	app builder, prompt-to-app	2	budowanie-z-ai	4	Narzędzia budujące stronę lub aplikację z promptu	ai	1
+zadanie-http	żądanie i odpowiedź HTTP (request, response)	HTTP request, response	2	technologie	4	Dokumentacje API, błędy, narzędzia automatyzacji	ai	1
+konsola-przegladarki	konsola przeglądarki (DevTools)	browser console, DevTools	2	budowanie-z-ai	4	AI prosi: otwórz F12 i wklej błąd z konsoli	ai	2
+npm-node	Node.js i npm	Node.js, npm	2	technologie	4	Tutoriale: npm install, uruchom npm run dev	ai	1
+platnosc-za-uzycie	rozliczenie za użycie API (pay as you go)	usage-based billing, API credits	2	budowanie-z-ai	4	Panel API: kredyty, koszt za milion tokenów, limity wydatków	ai	1
+stan-aplikacji	stan aplikacji (state)	state	2	technologie	4	AI i programiści: "problem ze stanem", odświeżanie widoku	ai	2
+schemat-bazy	schemat bazy danych	database schema	2	architektura	4	Oferty i AI: tabele, relacje, kolumny w projekcie	ai	2
+rls	zabezpieczenia na poziomie wierszy (RLS)	row level security	2	bezpieczenstwo	4	Supabase i generatory aplikacji ostrzegają o braku RLS	ai	2
+role-i-uprawnienia	role i uprawnienia użytkowników (RBAC)	roles and permissions, RBAC	2	bezpieczenstwo	4	Panel admina, oferty: kto co widzi i może zmienić	ai	1
+cors	CORS	CORS	2	bezpieczenstwo	4	Częsty błąd w konsoli przeglądarki przy łączeniu z API	ai	2
+atak-na-lancuch-dostaw	atak na łańcuch dostaw (złośliwy pakiet)	supply chain attack	2	bezpieczenstwo	4	Newsy o zatrutych pakietach npm i bibliotekach	ai	2
+pentest	test penetracyjny (pentest)	penetration test	3	bezpieczenstwo	4	Oferty, audyty: zlecenie testu włamaniowego przed startem	ai	2
+zero-day	exploit i zero-day	exploit, zero-day	2	bezpieczenstwo	4	Newsy o lukach wykorzystywanych, zanim pojawi się łatka	ai	2
+smishing-vishing	smishing i vishing	smishing, vishing	1	bezpieczenstwo	4	SMS i telefony od "banku"; głos z klonu AI	ai	2
+rozpoznawanie-twarzy	rozpoznawanie twarzy i biometria	facial recognition, biometrics	1	bezpieczenstwo	4	Newsy i AI Act: zakazy, kamery, odblokowanie telefonu	ai	1
+zbior-danych	zbiór danych (dataset)	dataset	2	budowanie-z-ai	4	Hugging Face, Kaggle, trenowanie i testowanie modeli	ai	1
+bi	BI (business intelligence)	business intelligence, BI	3	technologie	4	Oferty: Power BI, raporty, wskaźniki dla zarządu	ai	2
+self-hosting	samodzielny hosting (self-hosted)	self-hosting	2	wdrozenie-i-utrzymanie	4	n8n, modele lokalne: uruchamiasz na własnym serwerze	ai	1
+uptime	dostępność systemu (uptime)	uptime, availability	3	wdrozenie-i-utrzymanie	4	SLA i monitoring: 99,9 procent czasu działania	ai	1
+incydent	incydent i awaria	incident, outage	3	wdrozenie-i-utrzymanie	4	SLA, newsy o awariach chmury, post-mortem	ai	1
+wydajnosc	wydajność i optymalizacja	performance, optimization	2	wdrozenie-i-utrzymanie	4	Strona wolna; AI i software house "optymalizują"	ai	1
+przeplyw-uzytkownika	przepływ użytkownika (user flow)	user flow	2	projekt-i-zespol	4	Projektowanie: ścieżka klienta od wejścia do zakupu	ai	1
+moduly-i-komponenty	moduł i komponent	module, component	2	architektura	4	Oferty i AI: podział systemu na części	ai	1
+system-legacy	system legacy (stary system)	legacy system	3	architektura	4	Spotkania: integracja ze starym systemem klienta	ai	1
+kickoff	kickoff i onboarding	kickoff, onboarding	3	projekt-i-zespol	4	Start współpracy z software house: spotkanie, wprowadzenie	ai	1
+demo	demo (prezentacja postępów)	demo	3	projekt-i-zespol	4	Koniec sprintu: pokaz działającej wersji	ai	1
+powierzenie-danych	umowa powierzenia przetwarzania danych (DPA)	data processing agreement, DPA	3	bezpieczenstwo	4	RODO: gdy dostawca lub AI przetwarza dane Twoich klientów	ai	2
+adres-ip-port	adres IP i port	IP address, port	2	technologie	4	Instrukcje: localhost:3000, blokady IP, serwery	ai	1
+formaty-grafiki	formaty grafiki (PNG, WebP, SVG)	image formats	2	technologie	4	Obrazy z AI, optymalizacja strony, logo	ai	1
+agent-glosowy	agent głosowy (telefoniczny)	voice agent	2	budowanie-z-ai	4	Newsy i oferty: AI odbiera telefony w firmie	ai	1
+tekst-string	tekst (string)	string	2	technologie	4	komunikaty błędów i kod: "expected string"	it	1
+wartosc-logiczna	wartość logiczna	boolean	2	technologie	4	true/false w ustawieniach, kodzie i warunkach	it	1
+obsluga-bledow-try-catch	obsługa błędów (try/catch)	exception handling, try/catch	2	technologie	4	AI dodaje do kodu; co robi aplikacja przy awarii	it	1
+wyjatek	wyjątek	exception	2	technologie	4	komunikaty błędów, stack trace, raporty z logów	it	1
+asynchronicznosc	asynchroniczność	async/await, asynchronous	2	technologie	4	AI wspomina async; czekanie na odpowiedź serwera	it	1
+zdarzenie	zdarzenie	event	2	technologie	4	kliknięcie jako zdarzenie; webhooki i automatyzacje	it	1
+modul	moduł	module	2	technologie	4	AI dzieli kod na moduły, "importuj moduł"	it	1
+plik-konfiguracyjny	plik konfiguracyjny	config file	2	budowanie-z-ai	4	AI każe zmienić config, .json, .yaml, .toml	it	1
+sciezka-do-pliku	ścieżka do pliku	file path	1	budowanie-z-ai	4	AI prosi o ścieżkę; ścieżka względna i bezwzględna	it	1
+katalog-glowny	katalog główny	root directory	2	budowanie-z-ai	4	AI: "w katalogu głównym projektu utwórz plik"	it	1
+rozszerzenie-pliku	rozszerzenie pliku	file extension	1	technologie	4	.docx, .png, .env; "zapisz jako .md"	it	1
+svg	SVG	SVG	2	technologie	4	logo i ikony na stronie, generowanie grafik przez AI	it	1
+grafika-wektorowa-i-rastrowa	grafika wektorowa i rastrowa	vector vs raster	1	technologie	4	logo od grafika, druk, skalowanie obrazu	it	1
+rozdzielczosc-i-dpi	rozdzielczość i DPI	resolution, DPI	1	technologie	4	obrazy z AI, druk, zdjęcia na stronę	it	1
+proporcje-obrazu	proporcje obrazu	aspect ratio	1	rozmowa-z-ai	4	generatory obrazów i wideo: 16:9, 1:1, 9:16	it	1
+kompresja	kompresja	compression	1	technologie	4	zdjęcia za ciężkie, ZIP, wideo, wolna strona	it	1
+archiwum-zip	archiwum ZIP	ZIP archive	1	technologie	4	pobieranie projektu od AI, wysyłka plików	it	1
+pdf	PDF	PDF	1	technologie	4	wgrywanie dokumentów do czatu, eksport z AI	it	1
+kodowanie-znakow-utf-8	kodowanie znaków (UTF-8)	character encoding, UTF-8	2	technologie	4	krzaczki zamiast polskich liter w pliku CSV	it	2
+kolor-hex-i-rgb	kolor HEX i RGB	HEX, RGB	2	technologie	4	AI podaje #1A2B3C; branding strony	it	1
+pagespeed	PageSpeed	PageSpeed Insights	2	wdrozenie-i-utrzymanie	4	test szybkości strony, oferty software house	it	1
+przegladarka	przeglądarka	web browser	1	technologie	4	Chrome, Safari; "wyczyść cache", zgodność przeglądarek	it	1
+narzedzia-deweloperskie-przegladarki	narzędzia deweloperskie przeglądarki	browser DevTools	2	budowanie-z-ai	4	AI: "otwórz konsolę F12 i wklej błąd"	it	1
+node-js	node.js	Node.js	2	technologie	4	instalacja przy narzędziach AI, npm, projekty webowe	it	1
+menedzer-pakietow	menedżer pakietów	package manager	2	technologie	4	npm, pip, brew; instalacja zależności	it	1
+przestarzaly-deprecated	przestarzały (deprecated)	deprecated	2	technologie	4	ostrzeżenia w kodzie, dokumentacji API i modeli AI	it	1
+zmiana-lamiaca-zgodnosc	zmiana łamiąca zgodność	breaking change	3	technologie	4	aktualizacja biblioteki psuje stronę, notatki wydania	it	2
+srodowisko-uruchomieniowe	środowisko uruchomieniowe	runtime	2	technologie	4	Node, Python, błąd "wrong runtime version"	it	1
+port	port	port	2	technologie	4	localhost:3000, "port zajęty", serwer lokalny	it	1
+metody-http-get-post	metody HTTP (GET, POST)	HTTP methods	2	technologie	4	dokumentacja API, webhooki, formularze	it	1
+blad-404	błąd 404	404 not found	1	technologie	4	strona nie istnieje; kod statusu HTTP (404, 500, 502)	it	1
+strefa-czasowa-i-znacznik-czasu	strefa czasowa i znacznik czasu	timezone, timestamp, UTC	2	technologie	4	godziny w bazie przesunięte o 1-2 h, harmonogramy	it	1
+uuid-i-identyfikator	UUID i identyfikator	ID, UUID	2	technologie	4	każdy rekord ma ID; AI generuje id w bazie	it	1
+klucz-glowny-i-obcy	klucz główny i obcy	primary key, foreign key	2	technologie	4	AI projektuje relacje między tabelami	it	1
+mysql	MySQL	MySQL	2	technologie	4	hosting WordPress, bazy w panelu hostingu	it	1
+firebase	Firebase	Firebase	2	technologie	4	baza i logowanie w apkach mobilnych, alternatywa Supabase	it	1
+dane-strukturalne-i-niestrukturalne	dane strukturalne i niestrukturalne	structured vs unstructured data	1	technologie	4	AI czyta PDF-y i maile; tabela vs tekst	it	1
+metadane	metadane	metadata	2	technologie	4	opis pliku, zdjęcia, SEO, EXIF z lokalizacją	it	1
+dane-testowe	dane testowe	test data, mock data	2	technologie	4	AI generuje dane przykładowe do demo	it	1
+n8n	n8n	n8n	2	technologie	4	automatyzacje z AI, tutoriale, self-hosting	it	1
+make-i-zapier	Make i Zapier	Make, Zapier	2	technologie	4	no-code automatyzacje, łączenie aplikacji	it	1
+github-actions	GitHub Actions	GitHub Actions	3	technologie	4	CI/CD w repo, koszt minut, automatyczne testy	it	1
+push-i-pull	push i pull	git push, git pull	2	technologie	4	AI: "zrób git push", wysyłanie zmian do repo	it	1
+konflikt-scalania	konflikt scalania	merge conflict	2	technologie	4	dwie osoby zmieniły ten sam plik, AI rozwiązuje	it	2
+klonowanie-repozytorium	klonowanie repozytorium	git clone	2	technologie	4	AI: "sklonuj repo", pobranie projektu	it	1
+przepisanie-od-zera	przepisanie od zera	rewrite	3	projekt-i-zespol	4	wycena: poprawiać stary system czy pisać od nowa	it	1
+modernizacja-systemu	modernizacja systemu	system modernization	3	projekt-i-zespol	4	oferty: uaktualnienie starej aplikacji	it	1
+ide	IDE	IDE	2	budowanie-z-ai	4	środowisko programisty, VS Code, Cursor, JetBrains	it	1
+cursor	Cursor	Cursor	2	budowanie-z-ai	4	edytor z AI, tutoriale vibe codingu	it	1
+claude-code	Claude Code	Claude Code	2	budowanie-z-ai	4	agent w terminalu, tutoriale i oferty	it	1
+lovable	Lovable	Lovable	2	budowanie-z-ai	4	budowanie stron i apek promptem, no-code z AI	it	1
+testy-manualne	testy manualne	manual testing	2	projekt-i-zespol	4	klikanie po stronie przed odbiorem	it	1
+podglad-na-zywo	podgląd na żywo	hot reload, live preview	2	budowanie-z-ai	4	zmiana widoczna od razu w Lovable, edytorze	it	1
+serwer-deweloperski	serwer deweloperski	dev server	2	budowanie-z-ai	4	AI: "uruchom npm run dev", localhost	it	1
+aws	AWS	Amazon Web Services	3	technologie	4	hosting, S3, wymagania IT klienta	it	1
+vercel	Vercel	Vercel	2	technologie	4	hosting stron Next.js, deploy przy projektach AI	it	1
+cloudflare	Cloudflare	Cloudflare	2	technologie	4	DNS, CDN, ochrona przed atakami, tutoriale domen	it	1
+vps	VPS	virtual private server, VPS	2	wdrozenie-i-utrzymanie	4	hosting: własny wirtualny serwer, tutoriale self-hosting	it	2
+hosting-wspoldzielony	hosting współdzielony	shared hosting	1	wdrozenie-i-utrzymanie	4	tani hosting WordPressa, ograniczenia, zmiana hostingu	it	1
+ftp-i-sftp	FTP i SFTP	FTP, SFTP	2	wdrozenie-i-utrzymanie	4	wgrywanie plików strony na serwer	it	1
+ssh	SSH	SSH	2	bezpieczenstwo	4	logowanie do serwera, klucze SSH, instrukcje AI	it	1
+system-operacyjny	system operacyjny	operating system	1	technologie	4	Windows, macOS, Linux; "którą wersję pobrać"	it	1
+linux	Linux	Linux	2	technologie	4	serwery, tutoriale, terminal	it	1
+uprawnienia-pliku-i-sudo	uprawnienia pliku i sudo	file permissions, sudo	2	technologie	4	błąd "permission denied", AI każe użyć sudo	it	1
+maszyna-wirtualna	maszyna wirtualna	virtual machine	2	technologie	4	serwer w chmurze, wymagania IT, testy w izolacji	it	1
+rejestrator-domen	rejestrator domen	domain registrar	1	wdrozenie-i-utrzymanie	4	gdzie kupić domenę, kto nią zarządza	it	1
+subdomena	subdomena	subdomain	1	technologie	4	app.firma.pl, blog.firma.pl, ustawienia DNS	it	1
+odnowienie-domeny	odnowienie domeny	domain renewal	1	wdrozenie-i-utrzymanie	4	wygasła domena, własność domeny w umowie	it	1
+google-workspace-i-microsoft-365	Google Workspace i Microsoft 365	Google Workspace, Microsoft 365	1	technologie	4	poczta firmowa, dysk, dokumenty, konta zespołu	it	1
+smtp-i-imap	SMTP i IMAP	SMTP, IMAP	2	technologie	4	ustawienia poczty, wysyłka maili ze strony	it	1
+e-mail-transakcyjny	e-mail transakcyjny	transactional email	2	technologie	4	potwierdzenia zamówień, reset hasła, Resend, SendGrid	it	1
+dostarczalnosc-e-mail	dostarczalność e-mail	email deliverability	2	wdrozenie-i-utrzymanie	4	maile z formularza lądują w spamie	it	1
+spf-dkim-i-dmarc	SPF, DKIM i DMARC	SPF, DKIM, DMARC	2	bezpieczenstwo	4	konfiguracja domeny dla maili, antyspoof	it	2
+spam	spam	spam	1	bezpieczenstwo	4	maile, formularze, filtry, komentarze	it	1
+dysk-w-chmurze	dysk w chmurze	cloud drive	1	technologie	4	Google Drive, OneDrive, Dropbox, udostępnianie plików	it	1
+uprawnienia-do-udostepniania	uprawnienia do udostępniania	sharing permissions	1	bezpieczenstwo	4	link dla każdego vs wybranych osób, edytor, czytelnik	it	1
+synchronizacja	synchronizacja	sync	1	technologie	4	pliki, apka mobilna, offline, konflikty wersji	it	1
+formularz-kontaktowy	formularz kontaktowy	contact form	1	technologie	4	strona firmowa, gdzie trafia wiadomość, spam	it	1
+walidacja-danych	walidacja danych	validation	2	technologie	4	formularz odrzuca zły e-mail; AI dodaje walidację	it	1
+rola-uzytkownika	rola użytkownika	user role	2	technologie	4	admin, edytor, klient; uprawnienia w systemie	it	1
+token-dostepu	token dostępu	access token	2	bezpieczenstwo	4	OAuth, integracje, wygasa i trzeba odnowić	it	1
+silne-haslo	silne hasło	strong password	1	bezpieczenstwo	4	polityka haseł, długość vs złożoność	it	1
+wirus-i-trojan	wirus i trojan	virus, trojan	1	bezpieczenstwo	4	antywirus, pobrany plik, podejrzany załącznik	it	1
+antywirus	antywirus	antivirus	1	bezpieczenstwo	4	ochrona komputera, skanowanie pobranych plików	it	1
+brute-force	brute force	brute force	2	bezpieczenstwo	4	zgadywanie haseł, blokada po błędnych logowaniach	it	2
+publiczne-wi-fi	publiczne Wi-Fi	public Wi-Fi	1	bezpieczenstwo	4	logowanie na lotnisku, kawiarni, VPN	it	1
+podatnosc-i-cve	podatność i CVE	vulnerability, CVE	2	bezpieczenstwo	4	alerty o lukach, aktualizacje, skaner zależności	it	1
+audyt-bezpieczenstwa	audyt bezpieczeństwa	security audit	3	bezpieczenstwo	4	oferta, due diligence klienta, certyfikat	it	1
+zgodnosc-compliance	zgodność (compliance)	compliance	3	bezpieczenstwo	4	wymagania prawne i klienta korporacyjnego	it	1
+dane-wrazliwe	dane wrażliwe	sensitive data	1	bezpieczenstwo	4	zdrowie, finanse, hasła; czego nie wklejać do AI	it	1
+administrator-danych-i-podmiot-przetwarzajacy	administrator danych i podmiot przetwarzający	data controller, processor	3	bezpieczenstwo	4	umowa powierzenia, RODO w projekcie ze software house	it	1
+regulamin	regulamin	terms of service	1	bezpieczenstwo	4	sklep internetowy, aplikacja, wymóg prawny	it	1
+lokalizacja-danych	lokalizacja danych	data residency	3	bezpieczenstwo	4	dane w UE, region serwera, dostawca AI	it	1
+wylaczenie-trenowania-na-moich-danych	wyłączenie trenowania na moich danych	opt-out from training	1	bezpieczenstwo	4	ustawienie "ulepszaj model dla wszystkich", prywatność	it	1
+polityka-uzycia-ai-w-firmie	polityka użycia AI w firmie	AI usage policy	3	bezpieczenstwo	4	co wolno wklejać do czatu, wdrożenia AI w firmie	it	1
+podpis-elektroniczny	podpis elektroniczny	electronic signature	1	bezpieczenstwo	4	umowa ze software house, kwalifikowany, Profil Zaufany	it	1
+szyfrowanie-end-to-end	szyfrowanie end-to-end	end-to-end encryption	1	bezpieczenstwo	4	komunikatory, czaty, chmura	it	1
+plan-awaryjny	plan awaryjny	disaster recovery	3	wdrozenie-i-utrzymanie	4	co gdy padnie serwer; wymagania, oferta utrzymania	it	1
+hypercare	hypercare	hypercare	3	wdrozenie-i-utrzymanie	4	wzmocnione wsparcie po starcie systemu	it	1
+czas-reakcji-i-czas-naprawy	czas reakcji i czas naprawy	response time, resolution time	3	wdrozenie-i-utrzymanie	4	zapisy SLA w umowie utrzymaniowej	it	1
+umowa-o-dzielo-i-zlecenie	umowa o dzieło i zlecenie	work contract, mandate contract	3	projekt-i-zespol	4	formy współpracy z freelancerem, prawa autorskie	it	1
+zakres-prac	zakres prac	statement of work, SOW	3	projekt-i-zespol	4	załącznik do umowy, wycena, zlecenie	it	1
+czlowiekodzien	człowiekodzień	man-day	3	projekt-i-zespol	4	jednostka wyceny: 1 MD = 8 godzin pracy	it	1
+model-kaskadowy	model kaskadowy	waterfall	3	projekt-i-zespol	4	projekt zwinny vs kaskadowy, umowa na etapy	it	1
+planowanie-sprintu	planowanie sprintu	sprint planning	3	projekt-i-zespol	4	co zespół zrobi w najbliższych dwóch tygodniach	it	1
+jira	Jira	Jira	3	projekt-i-zespol	4	system zadań, klient dostaje dostęp	it	1
+ksiega-znaku	księga znaku	brand book, style guide	2	projekt-i-zespol	4	kolory, fonty, logo dla strony i materiałów	it	1
+sciezka-uzytkownika	ścieżka użytkownika	user journey, user flow	2	projekt-i-zespol	4	projekt UX, mapa kroków klienta w sklepie	it	1
+body-leasing	body leasing	body leasing, team augmentation	3	projekt-i-zespol	4	wynajem programistów do zespołu klienta	it	1
+cto	CTO	CTO	3	projekt-i-zespol	4	dyrektor techniczny, rozmowy o architekturze	it	1
+tech-lead	tech lead	tech lead	3	projekt-i-zespol	4	główny programista projektu w zespole	it	1
+product-manager	product manager	product manager	3	projekt-i-zespol	4	odpowiada za produkt i priorytety	it	1
+wersja-pilotazowa	wersja pilotażowa	pilot	3	projekt-i-zespol	4	testowe wdrożenie w jednym dziale lub sklepie	it	1
+instrukcja-uzytkownika	instrukcja użytkownika	user manual	2	wdrozenie-i-utrzymanie	4	część odbioru; AI generuje instrukcje	it	1
+baza-wiedzy	baza wiedzy	knowledge base	2	technologie	4	FAQ, chatbot AI na firmowych dokumentach	it	1
+wlasnosc-intelektualna	własność intelektualna	intellectual property, IP	3	projekt-i-zespol	4	kto jest właścicielem kodu i dzieła AI	it	1
+rozliczenie-za-uzycie	rozliczenie za użycie	pay-as-you-go	2	wdrozenie-i-utrzymanie	4	API AI, chmura, płatność za tokeny/zapytania	it	1
+darmowy-okres-probny	darmowy okres próbny	free trial	1	wdrozenie-i-utrzymanie	4	testowanie narzędzi, karta wymagana	it	1
+wersja-demo	wersja demo	demo version	1	projekt-i-zespol	4	pokaz klientowi, makieta z dziurami	it	1
+google-tag-manager	Google Tag Manager	Google Tag Manager	2	technologie	4	wstawianie kodów śledzących, piksele	it	1
+google-search-console	Google Search Console	Google Search Console	1	technologie	4	indeksowanie strony, błędy SEO	it	1
+piksel-sledzacy	piksel śledzący	tracking pixel, Meta Pixel	1	technologie	4	reklamy Facebooka, zgoda cookies, remarketing	it	1
+ruch-organiczny	ruch organiczny	organic traffic	1	technologie	4	wejścia z Google bez reklam	it	1
+ctr	CTR	click-through rate, CTR	1	technologie	4	raport reklam i wyników Google	it	1
+cpc-i-cpm	CPC i CPM	CPC, CPM	1	technologie	4	koszt kliknięcia i tysiąca wyświetleń w reklamach	it	1
+google-ads	Google Ads	Google Ads	1	technologie	4	reklamy w wyszukiwarce, kampanie	it	1
+meta-ads	Meta Ads	Facebook Ads, Meta Ads	1	technologie	4	reklamy FB i Instagram, kampanie, piksel	it	1
+wizytowka-google	Wizytówka Google	Google Business Profile	1	technologie	4	firma w mapach, opinie, SEO lokalne	it	1
+backlink	backlink	backlink	2	technologie	4	linki do strony z innych stron, SEO	it	1
+indeksowanie	indeksowanie	indexing	2	technologie	4	czy Google widzi stronę, Search Console	it	1
+meta-tytul-i-opis	meta tytuł i opis	meta title, meta description	2	technologie	4	SEO, wygląd wyniku w Google	it	1
+tekst-alternatywny-obrazka	tekst alternatywny obrazka	alt text	1	technologie	4	SEO i dostępność, AI generuje opisy	it	1
+optymalizacja-pod-ai-geo	optymalizacja pod AI (GEO)	generative engine optimization, GEO	1	technologie	4	jak być cytowanym w ChatGPT, AI Overviews	it	1
+content-marketing	content marketing	content marketing	1	technologie	4	blog, treści, strategia marketingowa	it	1
+copywriting	copywriting	copywriting	1	technologie	4	teksty sprzedażowe pisane z AI	it	1
+branding	branding	branding	1	projekt-i-zespol	4	logo, kolory, identyfikacja, oferty agencji	it	1
+grupa-docelowa	grupa docelowa	target audience, ICP	1	projekt-i-zespol	4	brief, marketing, persona	it	1
+cold-e-mail	cold e-mail	cold email	1	technologie	4	wiadomości do nieznajomych, AI pisze, spam	it	1
+newsletter	newsletter	newsletter	1	technologie	4	baza maili, zgoda, narzędzia mailingowe	it	1
+e-mail-marketing	e-mail marketing	email marketing	1	technologie	4	kampanie mailowe, segmentacja, zgody	it	1
+automatyzacja-marketingu	automatyzacja marketingu	marketing automation	2	technologie	4	sekwencje maili, kwalifikacja leadów, CRM	it	1
+onboarding	onboarding	onboarding	1	projekt-i-zespol	4	wdrażanie klienta lub pracownika, pierwsze kroki	it	1
+porzucony-koszyk	porzucony koszyk	abandoned cart	1	technologie	4	automatyczne maile do klientów bez zakupu	it	1
+stripe	Stripe	Stripe	2	technologie	4	płatności w aplikacjach budowanych z AI	it	1
+stan-magazynowy	stan magazynowy	inventory	1	technologie	4	sklep, ERP, synchronizacja z hurtownią	it	1
+marketplace	marketplace	marketplace	1	technologie	4	Allegro, Amazon, integracja ze sklepem	it	1
+integracja-z-kurierem	integracja z kurierem	courier integration	2	technologie	4	InPost, DPD; etykiety i śledzenie paczek	it	1
+woocommerce	WooCommerce	WooCommerce	1	technologie	4	sklep na WordPressie	it	1
+shopify	Shopify	Shopify	1	technologie	4	platforma sklepów, alternatywa dla WordPressa	it	1
+kreator-stron	kreator stron	website builder	1	technologie	4	Wix, Lovable, Webflow, strona bez kodowania	it	1
+motyw-i-szablon-strony	motyw i szablon strony	theme, template	1	technologie	4	WordPress, gotowy wygląd strony	it	1
+wielojezycznosc	wielojęzyczność	multilingual, i18n	2	technologie	4	strona w kilku językach, tłumaczenia, domeny	it	1
+vram	VRAM	VRAM	2	technologie	4	pamięć karty graficznej, uruchamianie modeli lokalnie	it	1
+przepustowosc-lacza	przepustowość łącza	bandwidth, Mbps	1	technologie	4	prędkość internetu, upload, wideo	it	1
+siec-lokalna	sieć lokalna	LAN	1	technologie	4	biuro, serwer lokalny, drukarka, NAS	it	1
+bity-i-bajty	bity i bajty	bit, byte, GB	1	technologie	4	rozmiary plików i pamięci, megabity vs megabajty	it	1
+iot	IoT	Internet of Things, IoT	1	technologie	4	urządzenia inteligentne, czujniki, wiadomości	it	1
+kod-qr	kod QR	QR code	1	technologie	4	link do strony, menu, płatności, logowanie	it	1
+react-native-i-flutter	React Native i Flutter	React Native, Flutter	2	technologie	4	jedna aplikacja na iOS i Androida, oferta	it	1
+aplikacja-hybrydowa	aplikacja hybrydowa	hybrid app, cross-platform	2	technologie	4	jeden kod na dwa systemy, oferty aplikacji	it	1
+publikacja-w-sklepie-z-aplikacjami	publikacja w sklepie z aplikacjami	app store submission	2	wdrozenie-i-utrzymanie	4	recenzja Apple, czas, odrzucenia, wymagania	it	1
+emulator-i-symulator	emulator i symulator	emulator, simulator	2	technologie	4	testowanie aplikacji bez telefonu	it	1
+tryb-offline	tryb offline	offline mode	2	technologie	4	aplikacja działa bez internetu, wymagania	it	1
+zakup-w-aplikacji	zakup w aplikacji	in-app purchase	2	technologie	4	płatności w aplikacjach, prowizja sklepu	it	1
+uprawnienia-aplikacji	uprawnienia aplikacji	app permissions	1	bezpieczenstwo	4	kamera, lokalizacja, kontakty, zgody w telefonie	it	1
+falszywa-strona	fałszywa strona	fake website, typosquatting	1	bezpieczenstwo	4	oszustwa, podobne domeny, phishing	it	1
+zadania-zaplanowane-ai	zadania cykliczne w czacie	scheduled tasks	1	rozmowa-z-ai	3	Menu ChatGPT/Claude: AI wykonuje polecenie codziennie o stałej porze	ai	1
+eksport-danych-czatu	eksport i usunięcie danych z czatu	data export, data controls	1	rozmowa-z-ai	3	Ustawienia: pobierz moje dane, usuń konto, wyłącz trenowanie	ai	1
+plan-zespolowy	plan zespołowy i firmowy (Team, Enterprise)	Team, Enterprise plan	1	rozmowa-z-ai	3	Cennik czatów: osobne plany, dane nietrenowane	ai	1
+styl-odpowiedzi	styl i osobowość odpowiedzi	response style, personality	1	rozmowa-z-ai	3	Ustawienia: ton, długość, "styl pisania" odpowiedzi AI	ai	1
+regeneracja-odpowiedzi	regeneracja i edycja odpowiedzi	regenerate, edit message, branching	1	rozmowa-z-ai	3	Przyciski pod odpowiedzią: spróbuj ponownie, edytuj, rozgałęź	ai	1
+crud	CRUD	CRUD	2	technologie	3	Specyfikacje: dodaj, pokaż, edytuj, usuń rekord	ai	1
+jwt-token-sesji	token sesji (JWT)	session token, JWT	2	bezpieczenstwo	3	Logowanie w dokumentacjach i błędach: wygasł token	ai	1
+oszustwo-na-prezesa	oszustwo na prezesa (BEC)	CEO fraud, BEC	1	bezpieczenstwo	3	Fałszywy mail lub głos szefa każe zrobić przelew	ai	1
+spoofing	spoofing (podszywanie się)	spoofing	1	bezpieczenstwo	3	Maile i numery udające bank lub firmę	ai	2
+rotacja-kluczy	rotacja kluczy i sekretów	secret rotation	2	bezpieczenstwo	3	Po wycieku klucza API: wygeneruj nowy, unieważnij stary	ai	1
+red-teaming	red teaming	red teaming	2	bezpieczenstwo	3	Firmy AI testują modele atakami przed wydaniem	ai	1
+zatruwanie-danych	zatruwanie danych (data poisoning)	data poisoning	2	bezpieczenstwo	3	Newsy: złośliwe dane psują model lub wyniki RAG	ai	1
+wyciek-promptu	wyciek promptu systemowego	prompt leaking	2	bezpieczenstwo	3	Ktoś wyciąga ukryte instrukcje bota firmowego	ai	1
+zero-trust	zero trust	zero trust	3	bezpieczenstwo	3	Oferty i polityki bezpieczeństwa firm: nie ufaj domyślnie	ai	1
+system-wysokiego-ryzyka	system AI wysokiego ryzyka	high-risk AI system	3	bezpieczenstwo	3	AI Act: rekrutacja, kredyty, szkoły; wymagania dla firm	ai	1
+algorytm-rekomendacji	algorytm rekomendacji i bańka filtrująca	recommendation algorithm, filter bubble	1	rozmowa-z-ai	3	Newsy o TikToku, YouTube, Facebooku i dezinformacji	ai	1
+odpowiedzialnosc-za-ai	odpowiedzialność za błędy AI	AI liability	1	rozmowa-z-ai	3	Newsy i umowy: kto odpowiada, gdy AI się pomyli	ai	1
+reklamy-w-czatbotach	reklamy i zakupy w czatbotach	ads in chatbots, agentic commerce	1	rozmowa-z-ai	3	Newsy: reklamy w odpowiedziach, zakupy przez agenta AI	ai	1
+model-collapse	zapadanie się modeli (model collapse)	model collapse	1	rozmowa-z-ai	3	Newsy: AI uczone na treściach AI głupieje	ai	1
+mixture-of-experts	mieszanka ekspertów (MoE)	mixture of experts	2	rozmowa-z-ai	3	Opisy modeli: DeepSeek, Mixtral; dlaczego działają taniej	ai	1
+prawa-skalowania	prawa skalowania (scaling laws)	scaling laws	1	rozmowa-z-ai	3	Newsy: czy większe modele wciąż robią się lepsze	ai	1
+etykietowanie-danych	etykietowanie danych (data labeling)	data labeling, annotation	2	rozmowa-z-ai	3	Newsy o pracownikach opisujących dane dla AI	ai	1
+hugging-face	Hugging Face (repozytorium modeli)	Hugging Face	2	technologie	3	Newsy i tutoriale: pobierz model lub zbiór danych	ai	1
+crawler-ai	crawlery AI i robots.txt	AI crawler, robots.txt, llms.txt	2	technologie	3	Wydawcy blokują boty AI; właściciele stron decydują	ai	1
+big-data	big data i analityka danych	big data, data science	1	technologie	3	Newsy i oferty: duże zbiory danych, analizy	ai	2
+kubernetes	Kubernetes	Kubernetes	3	technologie	3	Oferty i architektura: orkiestracja kontenerów	ai	1
+infrastruktura-jako-kod	infrastruktura jako kod (Terraform)	infrastructure as code	3	wdrozenie-i-utrzymanie	3	Oferty devops: środowiska opisane plikami	ai	1
+disaster-recovery	odtwarzanie po awarii (RTO, RPO)	disaster recovery	3	wdrozenie-i-utrzymanie	3	Umowy i RODO: ile danych i czasu możemy stracić	ai	1
+wsparcie-l1-l2-l3	wsparcie L1, L2, L3	support tiers	3	wdrozenie-i-utrzymanie	3	Umowy utrzymaniowe: kto przyjmuje zgłoszenie, kto naprawia	ai	1
+test-obciazeniowy	test obciążeniowy	load test	3	wdrozenie-i-utrzymanie	3	Przed startem: czy system wytrzyma tysiące użytkowników	ai	2
+design-system	design system i komponenty UI	design system, UI components	3	projekt-i-zespol	3	Figma, shadcn, oferty: spójne klocki interfejsu	ai	2
+changelog	changelog (notatki o wydaniu)	changelog, release notes	2	wdrozenie-i-utrzymanie	3	Co się zmieniło w nowej wersji aplikacji lub modelu	ai	2
+wycofanie-modelu	wycofanie modelu lub funkcji (deprecation)	deprecation	2	wdrozenie-i-utrzymanie	3	Dostawca wyłącza stary model; trzeba przejść na nowy	ai	1
+umowa-ramowa	umowa ramowa i zlecenie (MSA, SOW)	MSA, SOW	3	projekt-i-zespol	3	Umowy z software house: ogólne zasady plus zakres prac	ai	2
+escrow	escrow kodu źródłowego	source code escrow	3	projekt-i-zespol	3	Umowa: kod u neutralnej strony na wypadek upadku wykonawcy	ai	1
+dedykowany-zespol	zespół dedykowany (body leasing)	dedicated team, staff augmentation	3	projekt-i-zespol	3	Oferty software house: wynajem programistów na etat klienta	ai	1
+i18n	wielojęzyczność i tłumaczenie interfejsu (i18n)	i18n, localization	3	technologie	3	Oferty i generatory: strona w kilku językach	ai	1
+tag-manager-piksel	piksel i tag manager	tracking pixel, tag manager	2	technologie	3	Marketing: piksel Facebooka, Google Tag Manager	ai	1
+dostarczalnosc-maili	dostarczalność maili	email deliverability	2	technologie	3	Maile z automatyzacji trafiają do spamu	ai	1
+jira-trello	Jira i Trello (tablica zadań)	Jira, Trello	3	projekt-i-zespol	3	Software house pokazuje postęp w tablicy zadań	ai	1
+fork	fork (kopia repozytorium)	fork	2	technologie	3	GitHub: skopiuj cudzy projekt do siebie	ai	2
+gitignore	.gitignore	.gitignore	2	bezpieczenstwo	3	AI prosi: dodaj .env do .gitignore, żeby nie ujawnić kluczy	ai	2
+rola-w-prompcie	rola w prompcie (role prompting)	role prompting	1	rozmowa-z-ai	3	"Jesteś ekspertem od..." na początku polecenia	ai	1
+format-odpowiedzi	ustrukturyzowana odpowiedź (JSON, tabela)	structured output	2	budowanie-z-ai	3	Prosisz AI o odpowiedź w formacie do wklejenia dalej	ai	1
+lancuch-promptow	łańcuch promptów (prompt chaining)	prompt chaining	2	budowanie-z-ai	3	Automatyzacje: wynik jednego kroku AI zasila drugi	ai	1
+agent-w-przegladarce	agent w przeglądarce	browser agent	1	rozmowa-z-ai	3	AI klika i wypełnia formularze za Ciebie	ai	1
+wirtualny-influencer	wirtualny influencer	virtual influencer	1	rozmowa-z-ai	3	Newsy i social media: postacie wygenerowane przez AI	ai	1
+roboty-humanoidalne	roboty humanoidalne i AI w robotyce	humanoid robots	1	technologie	3	Newsy: Tesla Optimus, Figure, roboty w domu i magazynach	ai	1
+pojazd-autonomiczny	pojazd autonomiczny (autopilot)	autonomous vehicle	1	technologie	3	Newsy: robotaxi, autopilot Tesli	ai	1
+kompetencje-ai	kompetencje AI (AI literacy)	AI literacy	1	rozmowa-z-ai	3	Szkoły, rekrutacja, AI Act: wymóg umiejętności z AI	ai	1
+ai-w-szkole	AI w szkole i ściąganie	AI in education, cheating	1	rozmowa-z-ai	3	Nauczyciele, zasady uczelni, zadania domowe z czatem	ai	1
+ai-w-rekrutacji	AI w rekrutacji (ATS)	AI hiring, ATS	1	rozmowa-z-ai	3	CV filtrowane algorytmem; listy motywacyjne z AI	ai	1
+recall-pamiec-ekranu	pamięć ekranu (Windows Recall)	Recall	1	bezpieczenstwo	3	Copilot+ PC zapisuje zrzuty ekranu; obawy o prywatność	ai	1
+liczba-calkowita-i-zmiennoprzecinkowa	liczba całkowita i zmiennoprzecinkowa	integer, float	2	technologie	3	błędy zaokrągleń cen w sklepie, kod	it	1
+ostrzezenie	ostrzeżenie	warning	2	budowanie-z-ai	3	żółte komunikaty w terminalu i konsoli, czy ważne	it	1
+callback	callback	callback	3	technologie	3	AI objaśnia kod, dokumentacja API	it	1
+dom	DOM	DOM, Document Object Model	3	technologie	3	AI i narzędzia deweloperskie, scraping, testy	it	1
+import-i-eksport	import i eksport	import, export	2	technologie	3	kod AI; importowanie plików danych do systemu	it	1
+yaml	YAML	YAML	2	technologie	3	pliki konfiguracji CI, Docker, n8n	it	1
+xml	XML	XML	3	technologie	3	eksport danych, sitemap, integracje z ERP	it	1
+czcionka-internetowa	czcionka internetowa	web font	2	technologie	3	Google Fonts, wygląd strony, licencje fontów	it	1
+tryb-ciemny	tryb ciemny	dark mode	1	technologie	3	ustawienia aplikacji, projekt strony	it	1
+responsywny-breakpoint	responsywny breakpoint	breakpoint, viewport	2	technologie	3	AI: "dla ekranów poniżej 768 px"	it	1
+lazy-loading	lazy loading	lazy loading	2	technologie	3	AI optymalizuje obrazy, wynik PageSpeed	it	1
+zgodnosc-przegladarek	zgodność przeglądarek	cross-browser compatibility	2	projekt-i-zespol	3	odbiór strony: działa w Safari, nie działa w Edge	it	1
+package-json-i-lockfile	package.json i lockfile	package.json, lockfile	2	technologie	3	pliki w repo, konflikt wersji pakietów	it	1
+node-modules	node_modules	node_modules	2	budowanie-z-ai	3	ogromny katalog, którego nie wgrywa się do repo	it	1
+wersja-semantyczna	wersja semantyczna	semantic versioning, semver	3	technologie	3	1.2.3, w dokumentacji i changelogu bibliotek	it	1
+kompatybilnosc-wsteczna	kompatybilność wsteczna	backward compatibility	3	architektura	3	aktualizacje, wersje API, umowa ze software house	it	1
+wersja-lts	wersja LTS	long-term support	3	wdrozenie-i-utrzymanie	3	wybór Node, Ubuntu, frameworka na lata	it	1
+naglowek-http	nagłówek HTTP	HTTP header	3	technologie	3	klucz API w nagłówku Authorization, CORS	it	1
+bad-gateway-502-503	bad gateway (502, 503)	502, 503	2	wdrozenie-i-utrzymanie	3	strona pada po wdrożeniu, awaria hostingu	it	1
+join	JOIN	JOIN	3	technologie	3	AI łączy tabele w zapytaniu SQL	it	1
+transakcja	transakcja	database transaction	3	technologie	3	płatności, spójność danych, rollback	it	1
+orm	ORM	ORM	3	technologie	3	Prisma, Drizzle; software house opisuje stack	it	1
+sqlite	SQLite	SQLite	2	technologie	3	lekka baza w pliku, aplikacje lokalne i prototypy	it	1
+mongodb	MongoDB	MongoDB	2	technologie	3	baza dokumentowa, tutoriale z AI	it	1
+redis	Redis	Redis	3	technologie	3	cache i kolejki, opis stacku	it	1
+airtable	Airtable	Airtable	2	technologie	3	baza jak arkusz, automatyzacje no-code	it	1
+czyszczenie-danych	czyszczenie danych	data cleaning	2	technologie	3	AI porządkuje arkusz, duplikaty, literówki	it	1
+mock	mock	mock	2	technologie	3	AI: "zmockuj API", dane udawane w testach	it	1
+hurtownia-danych	hurtownia danych	data warehouse	3	architektura	3	raportowanie, BI, oferta systemu analitycznego	it	1
+etl	ETL	ETL	3	architektura	3	przepompowanie danych między systemami	it	1
+openapi-i-swagger	OpenAPI i Swagger	OpenAPI, Swagger	3	technologie	3	dokumentacja API od software house	it	1
+middleware	middleware	middleware	3	architektura	3	warstwa pośrednia między systemami, opis architektury	it	1
+makro	makro	macro	2	technologie	3	Excel, Arkusze Google, automatyzacja pracy	it	1
+komentarz-w-kodzie	komentarz w kodzie	code comment	2	technologie	3	AI opisuje kod; dokumentacja dla następnego programisty	it	1
+github-copilot	GitHub Copilot	GitHub Copilot	2	budowanie-z-ai	3	podpowiedzi kodu w edytorze, firmy zakazujące	it	1
+autouzupelnianie-kodu	autouzupełnianie kodu	code completion	2	budowanie-z-ai	3	edytor podpowiada kod; AI w edytorze	it	1
+debugger	debugger	debugger	3	technologie	3	szukanie błędu krok po kroku, AI debugguje	it	1
+nieskonczona-petla	nieskończona pętla	infinite loop	2	technologie	3	aplikacja się zawiesza, AI znajduje błąd	it	1
+wyciek-pamieci	wyciek pamięci	memory leak	3	technologie	3	aplikacja zwalnia z czasem, raport z testów	it	1
+szczesliwa-sciezka	szczęśliwa ścieżka	happy path	2	technologie	3	test działa tylko gdy wszystko idzie dobrze	it	1
+test-dymny	test dymny	smoke test	3	technologie	3	szybki test po wdrożeniu, czy strona w ogóle działa	it	1
+pokrycie-testami	pokrycie testami	test coverage	3	technologie	3	raport w ofercie, wymagania jakości	it	1
+cold-start	cold start	cold start	3	architektura	3	funkcje serverless wolne przy pierwszym wywołaniu	it	1
+websocket	WebSocket	WebSocket	3	technologie	3	czat na żywo, powiadomienia, streaming	it	1
+streaming-odpowiedzi	streaming odpowiedzi	streaming, SSE	2	technologie	3	odpowiedź AI pojawia się słowo po słowie	it	1
+wysoka-dostepnosc	wysoka dostępność	high availability	3	architektura	3	wymaganie w ofercie i SLA	it	1
+boilerplate	boilerplate	boilerplate, starter template	2	budowanie-z-ai	3	szablon startowy projektu, AI zaczyna od niego	it	1
+baas	BaaS	backend as a service	2	architektura	3	Supabase, Firebase; backend bez pisania serwera	it	1
+chmura-publiczna-i-prywatna	chmura publiczna i prywatna	public vs private cloud	3	architektura	3	oferta, wymagania IT klienta, hybrydowa	it	1
+azure	Azure	Microsoft Azure	3	technologie	3	chmura Microsoftu, firmy korporacyjne	it	1
+google-cloud	Google Cloud	Google Cloud Platform	3	technologie	3	chmura Google, Vertex, Firebase	it	1
+netlify	Netlify	Netlify	2	technologie	3	hosting statycznych stron i apek	it	1
+klucz-ssh	klucz SSH	SSH key	2	bezpieczenstwo	3	logowanie bez hasła, GitHub, serwer	it	1
+propagacja-dns	propagacja DNS	DNS propagation	2	wdrozenie-i-utrzymanie	3	"zmiana działa do 48 h", domena nie działa od razu	it	1
+kontrola-dostepu-oparta-na-rolach	kontrola dostępu oparta na rolach	RBAC	3	bezpieczenstwo	3	wymagania systemu, kto co widzi	it	1
+sesja-logowania	sesja logowania	session	2	bezpieczenstwo	3	wylogowanie po czasie, ciasteczka sesji	it	1
+jwt	JWT	JSON Web Token, JWT	3	bezpieczenstwo	3	logowanie w API, tutoriale auth	it	1
+magic-link	magic link	magic link	2	bezpieczenstwo	3	logowanie linkiem z maila	it	1
+reset-hasla	reset hasła	password reset	1	bezpieczenstwo	3	funkcja do wymagań, wiadomość e-mail	it	1
+kody-zapasowe	kody zapasowe	recovery codes	1	bezpieczenstwo	3	przy włączaniu 2FA, zapisz je	it	1
+klucz-sprzetowy	klucz sprzętowy	hardware security key	1	bezpieczenstwo	3	YubiKey, najmocniejsze 2FA	it	1
+atak-man-in-the-middle	atak man-in-the-middle	man-in-the-middle	2	bezpieczenstwo	3	publiczne Wi-Fi, HTTPS, VPN	it	1
+iso-27001	ISO 27001	ISO 27001	3	bezpieczenstwo	3	certyfikat bezpieczeństwa dostawcy, przetargi	it	1
+soc-2	SOC 2	SOC 2	3	bezpieczenstwo	3	certyfikat dostawców AI i SaaS	it	1
+inspektor-ochrony-danych	inspektor ochrony danych	DPO	3	bezpieczenstwo	3	RODO w firmie, projekty z danymi	it	1
+zero-data-retention	zero data retention	zero data retention	3	bezpieczenstwo	3	opcja API: dostawca nie przechowuje danych	it	1
+shadow-it	shadow IT	shadow IT	3	bezpieczenstwo	3	narzędzia, które zespół założył bez wiedzy IT	it	1
+hash-i-hashowanie-hasel	hash i hashowanie haseł	hash	3	bezpieczenstwo	3	jak aplikacja przechowuje hasła, audyt	it	1
+biometria	biometria	biometrics	1	bezpieczenstwo	3	odcisk palca, Face ID, passkey	it	1
+lista-dozwolonych-adresow-ip	lista dozwolonych adresów IP	IP allowlist	3	bezpieczenstwo	3	dostęp do bazy lub panelu tylko z biura	it	1
+rpo-i-rto	RPO i RTO	RPO, RTO	3	wdrozenie-i-utrzymanie	3	ile danych i czasu możemy stracić w awarii	it	1
+strona-statusu	strona statusu	status page	2	wdrozenie-i-utrzymanie	3	sprawdzanie czy awaria u dostawcy AI/hostingu	it	1
+redundancja-i-failover	redundancja i failover	redundancy, failover	3	architektura	3	oferta: serwer zapasowy, automatyczne przełączenie	it	1
+migawka	migawka	snapshot	3	wdrozenie-i-utrzymanie	3	kopia serwera/bazy przed zmianą	it	1
+tryb-konserwacji	tryb konserwacji	maintenance mode	2	wdrozenie-i-utrzymanie	3	strona czasowo niedostępna podczas aktualizacji	it	1
+okno-serwisowe	okno serwisowe	maintenance window	3	wdrozenie-i-utrzymanie	3	umowa: kiedy wolno przerwać działanie systemu	it	1
+poziomy-wsparcia-l1-l2-l3	poziomy wsparcia L1 L2 L3	support tiers	3	wdrozenie-i-utrzymanie	3	umowa utrzymania, kto przyjmuje zgłoszenia	it	1
+priorytet-bledu	priorytet błędu	bug severity	3	wdrozenie-i-utrzymanie	3	krytyczny, wysoki, niski; umowa SLA	it	1
+retainer	retainer	retainer	3	projekt-i-zespol	3	stały miesięczny abonament na godziny pracy	it	1
+rfp	RFP	request for proposal, RFP	3	projekt-i-zespol	3	zapytanie ofertowe do software house	it	1
+rezerwa-w-wycenie	rezerwa w wycenie	contingency buffer	3	projekt-i-zespol	3	oferta: 15 procent na ryzyko, nieprzewidziane	it	1
+spotkanie-statusowe	spotkanie statusowe	status meeting	3	projekt-i-zespol	3	cotygodniowy raport ze software house	it	1
+refinement	refinement	backlog refinement	3	projekt-i-zespol	3	doprecyzowanie zadań przed sprintem	it	1
+trello	Trello	Trello	1	projekt-i-zespol	3	tablica zadań, zarządzanie małym projektem	it	1
+slack-i-komunikator-zespolu	Slack i komunikator zespołu	Slack	2	projekt-i-zespol	3	kanał projektu ze software house	it	1
+confluence-i-wiki-projektu	Confluence i wiki projektu	Confluence	3	projekt-i-zespol	3	dokumentacja projektu, dostęp klienta	it	1
+przypadek-uzycia	przypadek użycia	use case	3	projekt-i-zespol	3	opis scenariusza użytkownika w specyfikacji	it	1
+bpmn-i-uml	BPMN i UML	BPMN, UML	3	projekt-i-zespol	3	diagramy procesów w analizie przedwdrożeniowej	it	1
+nearshore-i-offshore	nearshore i offshore	nearshore, offshore	3	projekt-i-zespol	3	zespół w innym kraju, outsourcing	it	1
+bus-factor	bus factor	bus factor	3	projekt-i-zespol	3	ryzyko: wiedza w głowie jednej osoby	it	1
+rejestr-ryzyk	rejestr ryzyk	risk register	3	projekt-i-zespol	3	lista zagrożeń projektu z planem reakcji	it	1
+zamrozenie-zmian	zamrożenie zmian	code freeze	3	projekt-i-zespol	3	przed premierą nie dodajemy nowych funkcji	it	1
+zarzadzanie-zmiana	zarządzanie zmianą	change management	3	projekt-i-zespol	3	wdrożenie systemu w firmie, opór zespołu	it	1
+adopcja	adopcja	adoption	3	wdrozenie-i-utrzymanie	3	czy ludzie naprawdę używają nowego narzędzia	it	1
+szkolenie-uzytkownikow	szkolenie użytkowników	user training	3	wdrozenie-i-utrzymanie	3	część wdrożenia systemu w firmie	it	1
+runbook	runbook	runbook	3	wdrozenie-i-utrzymanie	3	instrukcja obsługi awarii dla utrzymania	it	1
+podwykonawca	podwykonawca	subcontractor	3	projekt-i-zespol	3	software house zleca część prac dalej, zgoda w umowie	it	1
+tco	TCO	total cost of ownership, TCO	3	projekt-i-zespol	3	całkowity koszt systemu z utrzymaniem	it	1
+capex-i-opex	CAPEX i OPEX	CAPEX, OPEX	3	projekt-i-zespol	3	koszt jednorazowy vs miesięczny, chmura	it	1
+licencja-na-uzytkownika	licencja na użytkownika	per-seat license	2	wdrozenie-i-utrzymanie	3	cennik narzędzi zespołowych	it	1
+white-label	white label	white label	3	projekt-i-zespol	3	aplikacja pod marką klienta	it	1
+znaczniki-utm	znaczniki UTM	UTM parameters	2	technologie	3	linki w kampaniach, skąd przyszedł ruch	it	1
+wspolczynnik-odrzucen	współczynnik odrzuceń	bounce rate	1	technologie	3	statystyki: wejście i wyjście bez kliknięć	it	1
+roas	ROAS	ROAS	1	technologie	3	zwrot z wydatków na reklamę	it	1
+remarketing	remarketing	retargeting	1	technologie	3	reklamy dla osób, które były na stronie	it	1
+robots-txt-i-sitemap	robots.txt i sitemap	robots.txt, sitemap.xml	2	technologie	3	pliki SEO, AI crawlery, blokowanie botów	it	1
+dane-strukturalne	dane strukturalne	structured data, schema.org	3	technologie	3	SEO, wyniki z gwiazdkami, AI	it	1
+seo-lokalne	SEO lokalne	local SEO	1	technologie	3	firma w okolicy, mapy, opinie	it	1
+tone-of-voice	tone of voice	tone of voice	1	rozmowa-z-ai	3	styl marki w promptach, instrukcje własne	it	1
+double-opt-in	double opt-in	double opt-in	2	bezpieczenstwo	3	potwierdzenie zapisu na newsletter linkiem	it	1
+nps	NPS	net promoter score	2	projekt-i-zespol	3	ankieta "poleciłbyś nas", jakość obsługi	it	1
+ltv-i-cac	LTV i CAC	LTV, CAC	2	projekt-i-zespol	3	wartość klienta i koszt jego zdobycia	it	1
+churn	churn	churn	2	projekt-i-zespol	3	odejścia klientów od subskrypcji	it	1
+blik	BLIK	BLIK	1	technologie	3	metoda płatności w polskim sklepie	it	1
+platnosc-cykliczna	płatność cykliczna	recurring payment	2	technologie	3	subskrypcje, abonament, automatyczne obciążanie	it	1
+zwrot-platnosci	zwrot płatności	refund	1	technologie	3	obsługa zamówień, panel Stripe	it	1
+chargeback	chargeback	chargeback	3	bezpieczenstwo	3	klient zgłasza do banku, spory płatności	it	1
+pci-dss	PCI DSS	PCI DSS	3	bezpieczenstwo	3	wymóg przy kartach, dlaczego nie przechowujemy numerów	it	1
+sku	SKU	SKU	2	technologie	3	kod produktu w sklepie i magazynie	it	1
+feed-produktowy	feed produktowy	product feed	2	technologie	3	plik produktów dla Google Shopping, porównywarek	it	1
+dropshipping	dropshipping	dropshipping	1	technologie	3	sklep bez magazynu, poradniki	it	1
+ksef	KSeF	KSeF	2	technologie	3	faktury w Polsce, integracja sklepu z księgowością	it	1
+wix-i-squarespace	Wix i Squarespace	Wix, Squarespace	1	technologie	3	kreatory stron, porównania z AI	it	1
+webflow	Webflow	Webflow	2	technologie	3	wizualne budowanie stron	it	1
+page-builder	page builder	page builder	2	technologie	3	Elementor, układanie strony blokami	it	1
+edytor-wizualny	edytor wizualny	WYSIWYG	1	technologie	3	edycja treści jak w Wordzie	it	1
+headless-cms	headless CMS	headless CMS	3	architektura	3	oferty nowoczesnych stron, oddzielenie treści od wyglądu	it	1
+bialy-ekran	biały ekran	white screen of death	1	wdrozenie-i-utrzymanie	3	strona po aktualizacji pokazuje pustą białą stronę	it	1
+wersja-robocza-i-opublikowana	wersja robocza i opublikowana	draft vs published	1	technologie	3	CMS, dokumenty, wersja widoczna publicznie	it	1
+npu	NPU	neural processing unit, NPU	1	technologie	3	komputery "AI PC", telefony z układem AI	it	1
+ping	ping	ping	1	technologie	3	opóźnienie sieci, test połączenia	it	1
+nas	NAS	NAS	2	technologie	3	domowy serwer plików i kopii zapasowych	it	1
+firmware	firmware	firmware	2	technologie	3	aktualizacja routera, urządzenia	it	1
+sterownik	sterownik	driver	1	technologie	3	karty graficznej, drukarki, instalacja	it	1
+raspberry-pi	Raspberry Pi	Raspberry Pi	2	technologie	3	mały komputer, tutoriale automatyzacji domowej	it	1
+5g	5G	5G	1	technologie	3	sieć komórkowa, internet w telefonie	it	1
+blockchain	blockchain	blockchain	1	technologie	3	wiadomości, kryptowaluty, rejestry	it	1
+kryptowaluta	kryptowaluta	cryptocurrency	1	technologie	3	wiadomości, oszustwa, płatności	it	1
+komputer-kwantowy	komputer kwantowy	quantum computer	1	technologie	3	wiadomości technologiczne	it	1
+rzeczywistosc-rozszerzona-i-wirtualna	rzeczywistość rozszerzona i wirtualna	AR, VR	1	technologie	3	okulary, filtry, aplikacje, wiadomości	it	1
+recenzja-aplikacji-w-sklepie	recenzja aplikacji w sklepie	app review	2	wdrozenie-i-utrzymanie	3	Apple odrzuca aplikację, wymagania polityki	it	1
+testflight	TestFlight	TestFlight	2	wdrozenie-i-utrzymanie	3	testowa wersja aplikacji na iPhone dla klienta	it	1
+apk-i-aab	APK i AAB	APK, AAB	2	technologie	3	plik aplikacji Android do instalacji, testy	it	1
+prowizja-sklepu-z-aplikacjami	prowizja sklepu z aplikacjami	app store commission	2	projekt-i-zespol	3	Apple/Google 15-30 procent, subskrypcje	it	1
+link-gleboki	link głęboki	deep link	3	technologie	3	link otwierający konkretną stronę w aplikacji	it	1
+aso	ASO	app store optimization, ASO	2	technologie	3	pozycjonowanie aplikacji w sklepie	it	1
+raportowanie-awarii-aplikacji	raportowanie awarii aplikacji	crash reporting	3	wdrozenie-i-utrzymanie	3	Sentry, Crashlytics, błędy u użytkowników	it	1
+aktualizacja-aplikacji	aktualizacja aplikacji	app update	1	wdrozenie-i-utrzymanie	3	wymuszona aktualizacja, wersje w sklepach	it	1
+sentry	Sentry	Sentry	3	wdrozenie-i-utrzymanie	3	zbieranie błędów w aplikacji	it	1
+oszustwo-na-blik-i-sms	oszustwo na BLIK i SMS	payment scam	1	bezpieczenstwo	3	wiadomości o oszustwach, prośby o kod	it	1
+dark-pattern	dark pattern	dark pattern	1	projekt-i-zespol	3	UX manipulujący, zakazy w prawie	it	1
+europejski-akt-o-dostepnosci	Europejski Akt o Dostępności	European Accessibility Act	2	bezpieczenstwo	3	strony i sklepy od 2025, WCAG, wymagania prawne	it	1

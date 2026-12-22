@@ -1,0 +1,44 @@
+{
+  "slug": "blad-skladni",
+  "haslo": "błąd składni",
+  "en": "syntax error",
+  "inaczej": ["SyntaxError", "błąd składniowy"],
+  "czescMowy": "rzecz.",
+  "krotko": "Błąd w zapisie kodu: czegoś brakuje albo coś stoi w złym miejscu, więc program nie może go przeczytać.",
+  "dluzej": "Język programowania ma ścisłe reguły zapisu, jak ortografia, ale bez pobłażania: jeden brakujący nawias, przecinek czy cudzysłów i program w ogóle się nie uruchomi. Zgłosi błąd składni, zwykle z numerem linii. To inny błąd niż logiczny. Przy logicznym kod jest zapisany poprawnie, ale robi co innego, niż chciałeś.",
+  "poCo": "Wiesz, że taki komunikat zwykle dotyczy drobiazgu w zapisie i wskazuje miejsce, a nie przekreśla całego programu.",
+  "przyAi": "Po wklejeniu kodu z czatu błąd składni często bierze się z ucięcia odpowiedzi albo z pomieszania kodu z opisem. Wklej do AI cały komunikat i okolice wskazanej linii, a nie samo „nie działa”.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie działa, wyskakuje błąd.",
+      "lepiej": "Wkleiłem do pliku kod, który dostałem od Ciebie wcześniej, i program zatrzymuje się z komunikatem „SyntaxError: Unexpected token” w linii 14. Nie umiem programować, prowadzę mały blog. Wskaż, co jest nie tak w tej linii, napisz poprawioną wersję całego fragmentu i powiedz, jak sprawdzić, czy kod ma wszystkie nawiasy. Komunikat i kod wklejam niżej.",
+      "dlaczego": "Podajesz treść komunikatu i numer linii, więc AI nie musi zgadywać."
+    },
+    {
+      "slabo": "Popraw kod.",
+      "lepiej": "Skopiowałem kod z czatu na swoją stronę i przy uruchomieniu mam błąd składni. Podejrzewam, że wkleiłem tylko część odpowiedzi, bo była długa. Sprawdź, czy kod wklejony niżej jest kompletny: czy każdy otwarty nawias i cudzysłów ma zamknięcie. Jeśli czegoś brakuje, dopisz brakujące części i wskaż, co dodałeś.",
+      "dlaczego": "Podajesz hipotezę o przyczynie, więc AI sprawdza kompletność zamiast zgadywać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Edytor z podświetlaniem składni i linter pokazują takie błędy, zanim uruchomisz program. Komunikat podaje plik i linię, a prawdziwa przyczyna bywa linijkę wcześniej."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W językach kompilowanych błąd składni zatrzymuje budowanie programu. W CI wyłapuje go etap lintowania lub budowania, zanim kod trafi na produkcję."
+    }
+  ],
+  "powiazane": ["bug", "linter", "traceback", "kod-zrodlowy", "komunikat-o-bledzie"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: SyntaxError",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

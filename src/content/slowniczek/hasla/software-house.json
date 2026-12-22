@@ -1,0 +1,41 @@
+{
+  "slug": "software-house",
+  "haslo": "software house",
+  "en": "software house",
+  "wymowa": "softłer haus",
+  "inaczej": ["firma programistyczna", "wykonawca oprogramowania"],
+  "czescMowy": "rzecz.",
+  "krotko": "Firma, która na zamówienie projektuje i pisze oprogramowanie dla innych firm.",
+  "dluzej": "Software house sprzedaje pracę zespołu: analityka, programistów, testera i osoby prowadzącej projekt. Klient dostaje program, a firma zarabia na czasie zespołu lub na ustalonej cenie za projekt. To inny model niż firma, która rozwija własny produkt, i niż dział IT w Twojej firmie. Zespół zwykle pracuje jednocześnie nad kilkoma projektami różnych klientów.",
+  "poCo": "Wiesz, czego się spodziewać po rozmowie z takim wykonawcą: wycena, etapy, rozliczenie i kto odpowiada za jaką część.",
+  "przyAi": "Gdy opisujesz AI zlecenie dla software housu, wskaż model rozliczenia i zakres. AI pomoże też przygotować brief i pytania, a oferty od kilku firm porównasz według tych samych kryteriów.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak wybrać software house?",
+      "lepiej": "Chcę zlecić aplikację do zarządzania zamówieniami w mojej firmie handlowej i nie znam się na IT. Przygotuj listę pytań do trzech software housów oraz tabelę do porównania ich ofert: zakres, cena, sposób rozliczenia, zespół, czas, wsparcie po wdrożeniu. Pisz prostym językiem i zaznacz, które odpowiedzi powinny mnie zaniepokoić.",
+      "dlaczego": "Tabela z jednakowymi kryteriami pozwala porównać oferty bez zgadywania."
+    },
+    {
+      "slabo": "Napisz zapytanie ofertowe.",
+      "lepiej": "Jestem właścicielem firmy z 12 pracownikami. Chcę poprosić software house o wycenę prostej aplikacji do zgłaszania awarii maszyn. Napisz zapytanie ofertowe na jedną stronę: cel, kto będzie z niej korzystał, najważniejsze funkcje, czego nie chcę w pierwszej wersji, termin i pytania o sposób rozliczenia. Ton rzeczowy, bez żargonu.",
+      "dlaczego": "Cel, użytkownicy i granice zakresu sprawiają, że oferty będą porównywalne."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Software house może pracować w różnych modelach: wycena za cały projekt, rozliczenie godzin albo zespół dedykowany, czyli ludzie oddani na stałe do Twojego projektu. Od umowy zależy, kto ma prawa do kodu, kto utrzymuje system po wdrożeniu i jak wygląda zmiana wykonawcy."
+    }
+  ],
+  "powiazane": ["freelancer", "outsourcing", "fixed-price", "time-and-material", "project-manager"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Outsourcing",
+      "url": "https://en.wikipedia.org/wiki/Outsourcing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

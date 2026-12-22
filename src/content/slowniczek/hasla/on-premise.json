@@ -1,0 +1,36 @@
+{
+  "slug": "on-premise",
+  "haslo": "on-premise",
+  "en": "on-premises",
+  "wymowa": "on-premis",
+  "inaczej": ["on-prem", "u klienta", "własna serwerownia"],
+  "czescMowy": "rzecz.",
+  "krotko": "Oprogramowanie uruchamiane na serwerach klienta, w jego siedzibie lub serwerowni, którą sam prowadzi, a nie w chmurze dostawcy.",
+  "dluzej": "Przy modelu on-premise firma instaluje system na własnych maszynach i sama odpowiada za jego działanie: aktualizacje, kopie zapasowe, zasilanie, zabezpieczenia i awarie. Daje to kontrolę nad danymi i niezależność od dostawcy chmury, a bywa wymagane przez przepisy lub zasady klienta. Kosztem są sprzęt, ludzie i wolniejsze skalowanie: więcej mocy oznacza zakup i instalację. Wybór wpływa na budowę systemu i na to, co musi zawierać oferta.",
+  "poCo": "Rozumiesz zapis „on-premise” w ofercie lub wymaganiach i wiesz, jakie pytania o wdrożenie i utrzymanie zadać.",
+  "przyAi": "Gdy prosisz AI o architekturę, napisz, że system ma działać on-premise. Inaczej AI często zaproponuje usługi chmurowe, a klient nie będzie mógł ich użyć.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zaprojektuj system dla klienta.",
+      "lepiej": "Klient, szpital powiatowy, wymaga, żeby dane pacjentów nie opuszczały jego budynku, więc system musi działać on-premise. Jestem właścicielem software house'u i przygotowuję ofertę. Wypisz, czym taka dostawa różni się od chmurowej: instalacja, aktualizacje, kopie zapasowe, kto za co odpowiada. Dodaj pytania, które muszę zadać ich działowi IT przed wyceną.",
+      "dlaczego": "Podajesz wymaganie klienta i cel, więc dostajesz pytania potrzebne do oferty."
+    },
+    {
+      "slabo": "Czy możemy użyć AI on-premise?",
+      "lepiej": "Nasza firma nie może wysyłać dokumentów do zewnętrznych usług, a chcemy asystenta AI działającego na naszych serwerach. Opisz prostym językiem, co by to oznaczało: jaki sprzęt, jaki model (otwarte wagi), kto go utrzymuje i czym takie rozwiązanie może ustępować usługom w chmurze. Zakończ rekomendacją, czy zacząć od próby na jednym komputerze.",
+      "dlaczego": "Podajesz ograniczenie i prosisz o rekomendację z uzasadnieniem."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["chmura", "serwer", "hosting", "model-lokalny", "vendor-lock-in"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: On-premises software",
+      "url": "https://en.wikipedia.org/wiki/On-premises_software"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

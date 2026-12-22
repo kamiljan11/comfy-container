@@ -64,7 +64,7 @@ async function precache(urls) {
     const url = new URL(raw, self.location.origin);
     if (!inScope(url)) continue;
     // already stored: skip it. A visited page is refreshed by page() (network-first), so a later visit
-    // does not download the whole dictionary again (244 pages, ~5 MB).
+    // does not download the whole dictionary again (hundreds of pages, about 20 KB each).
     if (await pages.match(pageKey(url))) continue;
     try {
       const r = await fetch(url, { credentials: "same-origin" });
@@ -82,7 +82,8 @@ self.addEventListener("message", (event) => {
   const data = event.data;
   if (data && data.type === "precache" && Array.isArray(data.urls)) {
     event.waitUntil(
-      precache(data.urls.filter((u) => typeof u === "string").slice(0, PRECACHE_MAX)),
+      // + 1: the list is the start page plus up to PRECACHE_MAX entry pages
+      precache(data.urls.filter((u) => typeof u === "string").slice(0, PRECACHE_MAX + 1)),
     );
   }
 });

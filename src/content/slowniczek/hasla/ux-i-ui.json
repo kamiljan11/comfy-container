@@ -1,0 +1,44 @@
+{
+  "slug": "ux-i-ui",
+  "haslo": "UX i UI",
+  "en": "user experience and user interface",
+  "inaczej": ["doświadczenie użytkownika", "interfejs użytkownika"],
+  "czescMowy": "skrót",
+  "krotko": "UX to wygoda korzystania z produktu, a UI to jego wygląd i elementy na ekranie, które klikasz.",
+  "dluzej": "UX (doświadczenie użytkownika) obejmuje całą drogę człowieka: czy łatwo znajduje to, czego szuka, w ilu krokach załatwia sprawę i czy się nie gubi. UI (interfejs) to warstwa, którą widzisz: układ, kolory, przyciski, pola formularza. UI jest częścią UX, ale ładny wygląd nie gwarantuje wygody. Dobry UX sprawdza się, pokazując produkt prawdziwym ludziom.",
+  "poCo": "Odróżniasz „ładnie” od „wygodnie” i wiesz, co zamawiasz u projektanta i co sprawdzić, zanim programiści zaczną pisać kod.",
+  "przyAi": "Opisując AI stronę lub aplikację, napisz, kto z niej korzysta i co ma załatwić. Samo „zrób ładnie” daje wygląd, a nie wygodę, bo AI nie widzi Twoich użytkowników.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób ładny formularz zamówienia.",
+      "lepiej": "Prowadzę małą piekarnię i potrzebuję formularza zamówienia tortu. Korzystają z niego głównie osoby starsze na telefonach. Zaproponuj układ pól w kolejności od najważniejszego, z krótkimi podpowiedziami, i opisz, co ułatwi wypełnienie na małym ekranie. Zacznij od opisu kroków, a potem podaj kod.",
+      "dlaczego": "Opis użytkowników i urządzenia kieruje AI na wygodę, nie tylko wygląd."
+    },
+    {
+      "slabo": "Oceń moją aplikację.",
+      "lepiej": "Opisuję poniżej kroki, które musi wykonać klient, żeby zapisać się na wizytę w moim gabinecie. Jestem właścicielką i nie jestem projektantką. Wskaż miejsca, gdzie klient może się zgubić lub zrezygnować, i zaproponuj po jednej poprawie dla każdego. Zaznacz osobno, co dotyczy UX (kolejność, liczba kroków), a co UI (wygląd, napisy).",
+      "dlaczego": "Podział na UX i UI pozwala odróżnić poprawki konstrukcji od poprawek wyglądu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przed pisaniem kodu UX sprawdza się na makietach (wireframe) i testach z prawdziwymi osobami. Zmiana układu w makiecie kosztuje mniej niż zmiana gotowego programu."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W większych projektach UI buduje się z design systemu: wspólnego zestawu komponentów, kolorów i zasad. Dzięki temu ekrany wyglądają spójnie, a zmiana w jednym miejscu obejmuje całą aplikację."
+    }
+  ],
+  "powiazane": ["ui-ux-designer", "wireframe", "responsywnosc", "dostepnosc-cyfrowa", "cta"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: User experience",
+      "url": "https://en.wikipedia.org/wiki/User_experience"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

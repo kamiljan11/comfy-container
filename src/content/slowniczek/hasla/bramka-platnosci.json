@@ -1,0 +1,48 @@
+{
+  "slug": "bramka-platnosci",
+  "haslo": "bramka płatności",
+  "en": "payment gateway",
+  "inaczej": ["operator płatności", "płatności online", "payment gateway"],
+  "czescMowy": "rzecz.",
+  "krotko": "Usługa, która bezpiecznie przyjmuje płatność kartą lub przelewem w sklepie i przekazuje sklepowi informację, że zapłacono.",
+  "dluzej": "Gdy klient płaci, sklep nie przetwarza danych karty u siebie. Klient trafia na stronę lub formularz operatora (np. Stripe, PayPal, Przelewy24), a ten rozlicza się z bankiem i odsyła do sklepu wynik: zapłacono albo nie. Pieniądze trafiają do sprzedawcy na ustalonych zasadach, zwykle z prowizją operatora. Operator odpowiada za obsługę danych karty, więc sklep ma mniej obowiązków.",
+  "poCo": "Wiesz, że płatności w sklepie nie robi się samemu, i potrafisz porównać operatorów po prowizji, metodach płatności i sposobie wypłat.",
+  "przyAi": "Płatności to miejsce, gdzie nie wolno ufać gotowemu kodowi od AI bez sprawdzenia. Poproś o integrację z konkretnym operatorem, ustaw klucze w trybie testowym i nigdy nie wklejaj kluczy produkcyjnych do czatu.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak przyjmować płatności w sklepie?",
+      "lepiej": "Prowadzę mały sklep i sprzedaję głównie w Polsce. Klienci chcą płacić BLIK-iem, kartą i szybkim przelewem. Porównaj dwóch operatorów płatności pod kątem metod płatności, prowizji i terminów wypłat, a tam, gdzie nie masz pewności co do aktualnych stawek, napisz to wprost. Odpowiedz tabelą i krótkim wnioskiem.",
+      "dlaczego": "Prosisz o jawne zaznaczenie niepewnych danych, bo stawki operatorów się zmieniają."
+    },
+    {
+      "slabo": "Zrób płatności w mojej aplikacji.",
+      "lepiej": "Zlecam zrobienie sklepu i chcę zrozumieć ofertę. Wyjaśnij mi prostym językiem, czym różni się płatność przez operatora od własnej obsługi kart, i podaj pięć pytań, które powinienem zadać wykonawcy o płatności. Dla każdego pytania napisz, jaka odpowiedź jest dobra, a jaka niepokojąca.",
+      "dlaczego": "Zamiast kodu prosisz o pytania do wykonawcy, więc wiesz, co sprawdzić w ofercie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Operator wysyła do sklepu potwierdzenie płatności zwykle przez webhook. Sklep powinien sprawdzić jego podpis i potrafić przyjąć tę samą wiadomość dwa razy bez podwójnego zamówienia."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zakres wymogów normy PCI DSS jest najmniejszy, gdy dane karty nigdy nie trafiają na serwery sklepu, np. przy formularzu hostowanym przez operatora. Sklep przechowuje wtedy tylko identyfikator transakcji."
+    }
+  ],
+  "powiazane": ["sklep-internetowy", "koszyk-i-kasa", "webhook", "podpis-webhooka", "idempotencja"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Payment gateway",
+      "url": "https://en.wikipedia.org/wiki/Payment_gateway"
+    },
+    {
+      "nazwa": "Stripe: dokumentacja płatności",
+      "url": "https://docs.stripe.com/payments"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

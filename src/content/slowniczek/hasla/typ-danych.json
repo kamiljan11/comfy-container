@@ -1,0 +1,44 @@
+{
+  "slug": "typ-danych",
+  "haslo": "typ danych",
+  "en": "data type",
+  "inaczej": ["typ wartości", "data type"],
+  "czescMowy": "rzecz.",
+  "krotko": "Rodzaj wartości w programie, na przykład tekst, liczba, prawda lub fałsz albo data. Od typu zależy, co można z wartością zrobić.",
+  "dluzej": "Program traktuje wartość inaczej zależnie od jej typu. Liczby da się dodawać, teksty łączyć, a wartość logiczna ma tylko dwie możliwości: prawda albo fałsz. Dlatego „5” w cudzysłowie to tekst, a 5 bez cudzysłowu to liczba, i w wielu językach ich dodanie daje zaskakujący wynik albo błąd. Niektóre języki pilnują typów z góry, inne dopiero w trakcie działania programu.",
+  "poCo": "Rozumiesz komunikaty w rodzaju „oczekiwano liczby, otrzymano tekst” i wiesz, czemu dane z formularza trzeba zamienić na liczbę, zanim się je zsumuje.",
+  "przyAi": "Opisując AI dane, podaj, czym są: kwota to liczba, kod pocztowy i telefon to tekst. Wtedy kod od AI rzadziej myli się w rachunkach i porównaniach, a błędy typu łatwiej Ci zrozumieć.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Suma mi się nie zgadza.",
+      "lepiej": "Prowadzę małą firmę cateringową i mam formularz zamówień na stronie, zrobiony z pomocą AI. Pole „liczba osób” zamiast dodawać, skleja liczby: 3 i 4 dają 34. Wyjaśnij prostym językiem, jakiego typu dane przychodzą z formularza i jak zamienić je na liczby przed sumowaniem. Kod wklejam niżej.",
+      "dlaczego": "Opis objawu z przykładem liczb pozwala AI od razu rozpoznać problem z typem."
+    },
+    {
+      "slabo": "Zrób tabelę klientów.",
+      "lepiej": "Jestem właścicielką salonu fryzjerskiego i chcę trzymać klientów w arkuszu, a później w bazie. Dla każdej kolumny (imię, telefon, data wizyty, kwota, czy to pierwsza wizyta) wskaż typ danych i uzasadnij, na przykład czemu telefon to tekst. Wynik daj w tabeli: kolumna, typ, uzasadnienie.",
+      "dlaczego": "Prosisz o uzasadnienie, więc uczysz się reguły i łatwiej wychwycisz pomyłkę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Typy dzielą się na proste (tekst, liczba, wartość logiczna) i złożone (lista, obiekt). W TypeScript typy sprawdza się przed uruchomieniem programu."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Języki różnią się typowaniem statycznym i dynamicznym oraz niejawnymi konwersjami. Kwoty lepiej trzymać w groszach lub typie dziesiętnym, bo liczby zmiennoprzecinkowe zaokrąglają."
+    }
+  ],
+  "powiazane": ["zmienna", "typescript", "json", "baza-danych", "null"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Struktury danych w JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

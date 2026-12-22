@@ -1,0 +1,44 @@
+{
+  "slug": "tabela-w-bazie",
+  "haslo": "tabela, wiersz i kolumna",
+  "en": "table, row, column",
+  "inaczej": ["tabela", "wiersz", "kolumna", "rekord"],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób układania danych w siatce: kolumna to rodzaj informacji, a wiersz to jedna pozycja, jak w arkuszu.",
+  "dluzej": "Tabela to siatka jak w Excelu. Kolumna to jeden rodzaj informacji, na przykład „imię”, „e-mail” albo „kwota”. Wiersz to jedna pozycja: jeden klient, jedno zamówienie. W programach do przechowywania danych (bazach danych) dane rozkłada się na kilka tabel i łączy je ze sobą. Zamówienie zawiera numer klienta, który odsyła do jego wiersza w tabeli klientów, więc nie trzeba przepisywać jego danych.",
+  "poCo": "Potrafisz opisać swoje dane tak, żeby AI zaprojektowało porządną strukturę, i rozumiesz schematy od wykonawcy.",
+  "przyAi": "Gdy AI zaproponuje tabele, poproś o kilka przykładowych wierszy i sprawdź na nich, czy odczytasz z danych to, czego potrzebujesz, na przykład kto nie zapłacił w tym miesiącu.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób bazę do mojej firmy.",
+      "lepiej": "Prowadzę małą szkołę tańca: uczestnicy zapisują się na zajęcia, a ja chcę wiedzieć, kto zapłacił za miesiąc. Zaproponuj, jakie tabele i kolumny będą potrzebne do zapisów i płatności, i wyjaśnij prostym językiem, jak tabele się ze sobą łączą. Pokaż to jako trzy krótkie tabele z przykładowymi wierszami, żebym zobaczył, jak to wygląda.",
+      "dlaczego": "Opisujesz, co chcesz wiedzieć z danych, więc AI dobiera kolumny do tego celu."
+    },
+    {
+      "slabo": "Co jest w tej bazie?",
+      "lepiej": "Dostałem od wykonawcy schemat bazy danych mojego sklepu: listę tabel z kolumnami, którą wklejam niżej. Wyjaśnij, co przechowuje każda tabela i jak są ze sobą powiązane. Zwróć uwagę na wszystko, czego moim zdaniem brakuje, na przykład daty zamówień albo statusu płatności. Pisz prostym językiem i na przykładach.",
+      "dlaczego": "Prosisz o braki w schemacie, więc przy okazji sprawdzasz pracę wykonawcy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Każdy wiersz ma zwykle unikalny identyfikator (klucz główny), a powiązanie między tabelami to klucz obcy. Tabele i kolumny tworzy się poleceniami SQL albo w panelu bazy."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Projektowanie schematu to między innymi normalizacja (unikanie powtórzeń) i indeksy przyspieszające wyszukiwanie. Zmiany schematu na działającej bazie wprowadza się migracjami."
+    }
+  ],
+  "powiazane": ["baza-danych", "baza-relacyjna", "sql", "indeksy", "migracja-bazy"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Table (database)",
+      "url": "https://en.wikipedia.org/wiki/Table_(database)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

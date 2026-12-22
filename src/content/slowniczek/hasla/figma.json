@@ -1,0 +1,43 @@
+{
+  "slug": "figma",
+  "haslo": "Figma",
+  "inaczej": ["makieta w Figmie"],
+  "czescMowy": "rzecz.",
+  "krotko": "Narzędzie online, w którym projektanci rysują wygląd stron i aplikacji, a zespół i klient komentują projekt wspólnie.",
+  "dluzej": "W Figmie projektant układa ekrany strony lub aplikacji z elementów, takich jak przyciski, teksty i obrazy, i może połączyć je w klikalny prototyp. Klient dodaje komentarze bezpośrednio na ekranach. Programista odczytuje z projektu wymiary, kolory i czcionki. Projekt w Figmie to rysunek, a nie działająca strona, więc przed akceptacją sprawdź też stany, jak komunikat błędu, pusta lista czy wersja na telefon.",
+  "poCo": "Wiesz, co dostajesz do akceptacji, i zostawiasz uwagi tam, gdzie się nie zgubią.",
+  "przyAi": "Zrzut projektu z Figmy możesz pokazać AI i poprosić o kod strony. Wynik jest przybliżeniem: sprawdź odstępy, czcionki i wersję na telefon względem projektu. Część narzędzi AI łączy się też z Figmą bezpośrednio.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy ten projekt jest dobry?",
+      "lepiej": "Dostałem od grafika projekt strony w Figmie i mam go zaakceptować. Prowadzę małą firmę i nie jestem projektantem. Przygotuj listę kontrolną przed akceptacją: jakie ekrany i stany powinienem zobaczyć (telefon, błędy, puste listy), co sprawdzić w tekstach i jak zostawić uwagi, żeby wykonawca je zrozumiał.",
+      "dlaczego": "Prosisz o listę dla osoby nietechnicznej, więc akceptujesz świadomie."
+    },
+    {
+      "slabo": "Zamień projekt na stronę.",
+      "lepiej": "Wklejam zrzut ekranu projektu strony z Figmy. Zbuduj na jego podstawie stronę w HTML i CSS, zachowując układ, kolory i czcionki. Ma dobrze wyglądać na telefonie. Na końcu wypisz miejsca, w których nie byłeś pewien wymiarów, żebym porównał je z projektem.",
+      "dlaczego": "Prosisz o listę niepewności, więc wiesz, co sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Komponenty i style w Figmie odpowiadają komponentom i zmiennym w kodzie. Wspólny system projektowy (design system) pilnuje spójności i skraca pracę nad kolejnymi ekranami."
+    }
+  ],
+  "powiazane": ["ui-ux-designer", "wireframe", "prototyp", "frontend-developer", "responsywnosc"],
+  "zrodla": [
+    {
+      "nazwa": "Figma",
+      "url": "https://www.figma.com"
+    },
+    {
+      "nazwa": "Figma Help Center",
+      "url": "https://help.figma.com"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

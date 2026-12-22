@@ -1,0 +1,44 @@
+{
+  "slug": "npm",
+  "haslo": "npm",
+  "wymowa": "en-pi-em",
+  "inaczej": ["menedżer pakietów", "Node Package Manager", "package manager"],
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który pobiera i instaluje gotowe kawałki kodu dla JavaScriptu, żeby nie pisać wszystkiego od zera.",
+  "dluzej": "Projekty w JavaScripcie korzystają z cudzych bibliotek: do dat, wykresów, płatności. npm to menedżer pakietów dostarczany razem z Node.js. Lista potrzebnych pakietów jest zapisana w pliku package.json. Polecenie npm install pobiera je z publicznego rejestru do folderu node_modules, a npm install z nazwą pakietu dodaje nowy pakiet i dopisuje go do listy. Pakiet sam może korzystać z innych pakietów, więc jedno polecenie potrafi ściągnąć ich bardzo wiele.",
+  "poCo": "Rozumiesz polecenia, które AI każe wpisać w terminalu, i wiesz, skąd bierze się folder node_modules oraz że stoi za nim cudzy kod.",
+  "przyAi": "AI często każe uruchomić npm install albo npm run dev. Przy błędzie instalacji wklej cały komunikat i podaj wersję Node.js. Pakiety to cudzy kod, więc instaluj tylko te, o które prosisz i które rozpoznajesz.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "npm nie działa.",
+      "lepiej": "Uczę się budować stronę z AI na laptopie z Windowsem. Po wpisaniu npm install w folderze projektu dostaję czerwony komunikat, który wklejam niżej w całości. Wyjaśnij, co oznacza, i podaj po kolei, co sprawdzić: wersję Node.js, obecność pliku package.json i to, czy jestem w dobrym folderze. Po każdym kroku napisz, jak rozpoznam, że zadziałał.",
+      "dlaczego": "Podajesz system, polecenie i całą treść błędu, więc AI ma dane do diagnozy."
+    },
+    {
+      "slabo": "Dodaj wykres.",
+      "lepiej": "Mam stronę zrobioną z AI i chcę dodać prosty wykres sprzedaży miesięcznej. Zaproponuj pakiet z npm, który jest szeroko używany i dobrze utrzymywany, i powiedz, po czym to poznać, na przykład po dacie ostatniej aktualizacji. Nie instaluj niczego, dopóki nie potwierdzę. Podaj też jedną alternatywę bez dodatkowego pakietu.",
+      "dlaczego": "Prosisz o kryteria wyboru i zgodę przed instalacją, więc nie wpuszczasz przypadkowego kodu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "package.json to lista zależności i skryptów projektu, a package-lock.json zapisuje dokładne wersje, żeby każdy dostał to samo. Skrypty uruchamia się poleceniem npm run."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Łańcuch dostaw: złośliwy lub przejęty pakiet trafia do wielu projektów naraz. Pomagają blokada wersji, audyt (npm audit) i przegląd zależności przed aktualizacją."
+    }
+  ],
+  "powiazane": ["biblioteka", "terminal", "zaleznosc", "next-js", "react"],
+  "zrodla": [
+    {
+      "nazwa": "npm Docs: About npm",
+      "url": "https://docs.npmjs.com/about-npm"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

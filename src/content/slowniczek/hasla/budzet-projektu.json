@@ -1,0 +1,35 @@
+{
+  "slug": "budzet-projektu",
+  "haslo": "budżet projektu",
+  "en": "project budget",
+  "inaczej": ["koszt projektu", "kwota na projekt"],
+  "czescMowy": "rzecz.",
+  "krotko": "Kwota, którą jesteś gotów wydać na cały projekt, razem z zapasem na rzeczy, których jeszcze nie znasz.",
+  "dluzej": "Budżet to Twoja decyzja o górnej granicy wydatków, a wycena to opinia wykonawcy o koszcie zakresu. Łączy je zakres: za daną kwotę dostaniesz tyle funkcji, ile się zmieści. Podając wykonawcy budżet lub widełki, ułatwiasz mu dobranie zakresu. W budżecie zostaw zapas na zmiany i niewiadome oraz osobną pozycję na utrzymanie po wdrożeniu (hosting, poprawki, licencje), bo koszt nie kończy się w dniu startu.",
+  "poCo": "Rozmawiasz o pieniądzach z konkretem: co wchodzi, co odpada i co zostaje na później.",
+  "przyAi": "AI z opisu pomysłu rozpisze funkcje i ułoży je w kolejności ważności, ale nie zna cen rynkowych wykonawców. Użyj go do przygotowania zakresu i pytań, a ceny porównuj z prawdziwymi ofertami.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to będzie kosztować?",
+      "lepiej": "Chcę zamówić aplikację do rezerwacji wizyt dla mojego gabinetu. Mam na to około 40 tys. zł i chcę zacząć od najważniejszych funkcji. Podziel moje pomysły na trzy grupy: konieczne na start, ważne, odłożymy na później. Dopisz, o co zapytać wykonawców, żeby zmieścić się w kwocie i nie dostać niespodzianek.",
+      "dlaczego": "Podajesz kwotę i cel, więc dostajesz podział zakresu, a nie ogólnik."
+    },
+    {
+      "slabo": "Co poza ceną strony?",
+      "lepiej": "Dostałem wycenę 30 tys. zł za sklep internetowy. Wypisz koszty, które pojawią się poza tą kwotą po wdrożeniu: hosting, licencje, poprawki, opłaty za płatności i inne. Dla każdego powiedz, czy zwykle jest jednorazowy, czy powtarzalny, i o co zapytać wykonawcę, żeby to policzyć.",
+      "dlaczego": "Prosisz o rozdzielenie kosztów jednorazowych i stałych, więc planujesz cały budżet."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["estymacja", "widelki", "zakres", "mvp", "stawka-godzinowa"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Project management triangle",
+      "url": "https://en.wikipedia.org/wiki/Project_management_triangle"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

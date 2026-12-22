@@ -146,3 +146,105 @@ Fresh-context reviewers (read-only) per recipe.md "Plain, but true". Every line 
 - `zmienna` · przyAi · [STYLE] Ostatnie zdanie o "wartości na sztywno" nie wynika z poprzedniego i miesza wątki.
 - `seed` · przyAi · [STYLE] Pierwsze zdanie niemal powtarza poCo ("powtórzyć udany wynik lub zmieniać jedną rzecz naraz").
 - `weekly` · przyAi · [STYLE] "dryf" to nieobjaśniony żargon na poziomie Lv2.
+
+## Round 2: 77 new entries (three reviewers)
+
+- `abonament` · dluzej · [STYLE] Zły czas: „to, co stało się z twoimi plikami” opisuje przyszłość po rezygnacji.
+- `adres-ip` · inaczej · [WRONG] „adres internetowy” potocznie oznacza adres strony (URL), nie adres IP, więc synonim wprowadza w błąd.
+- `adres-ip` · dluzej · [WRONG] „nie do konkretnego mieszkania” jest mylące: geolokalizacja nie wskaże mieszkania, ale dostawca internetu wie, któremu abonentowi przydzielił adres w danym czasie.
+- `adres-ip` · glebiej · [STYLE] Poziom 3: „nagłówka” bez wyjaśnienia i bez zastrzeżenia, że taki nagłówek można podrobić.
+- `awaria` · dluzej · [STYLE] „firma, która użycza komputerów” sugeruje darmowe pożyczanie; hosting to płatny wynajem serwerów.
+- `awaria` · glebiej · [STYLE] Poziom 3: „prosty monitoring jej nie zauważa” stwierdza pewnik; to zależy od tego, co monitoring sprawdza.
+- `bramka-platnosci` · glebiej · [STYLE] Poziom 3: zdanie „Zgodność z normą PCI DSS ogranicza się najmniej wtedy…” jest niegramatyczne i odwraca sens.
+- `bramka-platnosci` · prompty · [STYLE] Pisownia: „BLIKIEM” zamiast „BLIK-iem” (odmiana skrótowca).
+- `budzet-projektu` · poziom · [STYLE] Budżet to pojęcie codzienne dla zamawiającego, a tekst używa tylko słów z poziomu 1-2 (wycena, zakres, hosting z własnymi hasłami); poziom 3 jest zawyżony.
+- `centrum-danych` · prompty · [STYLE] „AI buduje wielkie centra danych” personifikuje AI; budują firmy.
+- `centrum-danych` · inaczej · [STYLE] „serwerownia” to zwykle jedno pomieszczenie w firmie, nie synonim centrum danych.
+- `cta` · czescMowy · [STYLE] Hasło to „wezwanie do działania (CTA)”, czyli rzeczownik, nie skrót.
+- `dane-osobowe` · dluzej · [WRONG] Lista szczególnych kategorii z RODO (art. 9) jest podana jak zamknięta, a brakuje m.in. danych genetycznych, przynależności do związków zawodowych i życia seksualnego; biometria liczy się tylko do identyfikacji osoby.
+- `dane-osobowe` · prompty · [STYLE] „usunąć lub zakodować” jest niejasne dla laika (kodowanie to nie anonimizacja).
+- `dysk` · glebiej · [STYLE] Poziom 2: „macierzą” bez wyjaśnienia.
+- `format-obrazu` · dluzej · [WRONG] „Format nie zmienia tego, co widać na obrazie” przeczy zdaniu o JPG: zapis stratny gubi szczegóły, więc zmiana formatu może zmienić obraz.
+- `freelancer` · dluzej · [STYLE] „a nikt nie może go zastąpić” to przesada; zastąpienie jest możliwe, tylko wolne i kosztowne.
+- `freelancer` · inaczej · [STYLE] „zleceniobiorca” to strona umowy zlecenia (także etatowo zatrudniany na zlecenie), nie synonim freelancera.
+- `freelancer` · przyAi · [STYLE] „Praca z AI zmniejsza część zadań freelancera” jest niejasne i nie mówi czytelnikowi, co robić inaczej.
+- `gwarancja-i-rekojmia` · en · [WRONG] Samo „warranty” nie oddaje rozróżnienia; rękojmia to „statutory warranty”, gwarancja to „commercial warranty / guarantee”.
+- `gwarancja-i-rekojmia` · prompty · [STYLE] Konstrukcja „Nie oceniaj prawnie, tylko przygotuj” (nie X, tylko Y) i polecenie negatywne.
+- `harmonogram` · poziom · [STYLE] Harmonogram to słowo codzienne; poziom 3 jest zawyżony, tekst mieści się w poziomie 2 (estymacja ma własne hasło).
+- `integracja` · dluzej · [STYLE] Poziom 2: „źródłem prawdy” bez wyjaśnienia.
+- `ios-i-android` · przyAi · [STYLE] Przesadna pewność: „dostaniesz kod na jeden z nich albo stronę” to tylko możliwość.
+- `klucz-api` · przyAi · [STYLE] „Tutorial każe wkleić klucz do kodu” brzmi jak pewnik o każdym tutorialu.
+- `klucz-api` · dluzej · [WRONG] „Klucz ma zwykle ustawione uprawnienia” sugeruje ograniczenia domyślne; wiele usług wydaje klucze z pełnym dostępem, a ograniczenie trzeba ustawić.
+- `klucz-api` · zrodla · [STYLE] Ogólna strona o API nie opisuje kluczy API; jest osobne hasło.
+- `komponent` · prompty · [STYLE] Błędy językowe: „Poczekaj z zmianą” (ma być „ze zmianą”) i „w Reactcie” (ma być „w Reakcie”).
+- `komunikat-o-bledzie` · dluzej · [STYLE] Niezgodność rodzaju: podmiotem jest „wiadomość” (ż.), a dalej „skopiować go”.
+- `koszyk-i-kasa` · dluzej · [STYLE] Ostatnie zdanie jest nienaturalne („Takie porzucone koszyki mierzy się… jako osobny wynik”).
+- `lead` · dluzej · [WRONG] „Kontakt wolno wykorzystać tylko w zakresie zgody” jest nieprecyzyjne: zgoda to nie jedyna podstawa prawna (odpowiedź na prośbę o wycenę jej nie wymaga), a wysyłka reklam zwykle wymaga osobnej zgody.
+- `migracja-danych` · prompty[1].lepiej · [STYLE] Brak części „kim jestem i po co”: prompt zaczyna się od liczb bez sytuacji i celu.
+- `npm` · dluzej · [WRONG] Samo `npm install` nie zapisuje listy pakietów do package.json, tylko ją z niego czyta; do pliku dopisuje je dopiero `npm install <nazwa>`.
+- `on-premise` · wymowa · [STYLE] „premise” wymawia się /ˈprɛmɪs/, nie „premajz”.
+- `panel-administracyjny` · zrodla · [STYLE] Jedyne źródło to definicja własna bez URL.
+- `panel-administracyjny` · prompty[1].lepiej · [STYLE] Błędna odmiana „u software housu”; poprawnie „software house'u” (tak jak w innych hasłach).
+- `panel-hostingowy` · dluzej · [WRONG] „Najczęściej spotkasz cPanel” to wątpliwy fakt dla polskiego czytelnika: duzi polscy hostingodawcy często mają własne panele albo DirectAdmin.
+- `panel-hostingowy` · przyAi · [WRONG] „AI nie zaloguje się za Ciebie” jest bezwzględne i nieprawdziwe dla agentów AI sterujących przeglądarką.
+- `poczta-firmowa` · dluzej · [WRONG] Po @ stoi domena, nie „nazwa strony internetowej”; pocztę firmową można mieć bez strony, a ustawienia (rekordy) są przy domenie.
+- `podatnosc` · dluzej · [WRONG] „Poważne mają ocenę CVSS” sugeruje, że ocenę dostają tylko poważne luki; ocenę CVSS dostaje większość opisanych CVE, niezależnie od wagi.
+- `podatnosc` · en · [STYLE] CVE to identyfikator, nie angielski odpowiednik słowa „podatność”.
+- `podsumowania-ai-w-wyszukiwarce` · dluzej · [STYLE] Lv1 używa niewyjaśnionego „modelowi językowemu”.
+- `podsumowania-ai-w-wyszukiwarce` · prompty[0].dlaczego · [STYLE] Zbędny przecinek przed „i”.
+- `podsumowania-ai-w-wyszukiwarce` · przyAi · [STYLE] Uogólnienie podane jako pewnik („ludzie czytają streszczenie zamiast wchodzić”).
+- `polityka-prywatnosci` · prompty[1].lepiej · [STYLE] Konstrukcja „Nie oceniaj prawnie, tylko wskaż” (zakazana „nie X, tylko Y”, a także polecenie negatywne).
+- `procesor` · dluzej · [WRONG] „Kilka lub kilkanaście rdzeni” pomija serwery (dziesiątki rdzeni), a „osobna karta graficzna” pomija powszechne układy graficzne wbudowane w procesor.
+- `procesor` · glebiej[0] · [WRONG] „Rdzenie można podzielić na wątki” jest mylące: to jeden rdzeń może obsługiwać dwa wątki naraz (SMT), a wątki to też podział pracy w programie.
+- `ram` · dluzej · [STYLE] Ostatnie zdanie ma fałszywą zależność przyczynową („Z tego powodu RAM to co innego niż pojemność dysku”).
+- `ram` · glebiej[0] · [STYLE] Niewyjaśnione „wagi” w tekście Lv2.
+- `ram` · prompty[0].lepiej · [STYLE] Niezręczny wtręt „(podam, jakim: Windows)”.
+- `ransomware` · dluzej · [STYLE] Lv1 używa żargonu „udziałach”.
+- `ransomware` · inaczej · [STYLE] „ransom” znaczy „okup”, nie jest synonimem ransomware.
+- `rekord-dns` · glebiej[0] · [WRONG] Rekord DKIM nie dodaje podpisu; podpis dodaje serwer wysyłający, a rekord publikuje klucz do jego sprawdzenia.
+- `roi` · glebiej[0] · [WRONG] Zwykły okres zwrotu też pomija wartość pieniądza w czasie; uwzględnia ją dopiero zdyskontowany okres zwrotu.
+- `roi` · prompty[1].lepiej · [STYLE] Niezgrabne „zleceniem o wartości około 2 000 zł zysku”.
+- `router` · przyAi · [STYLE] Błąd składni „…co widzisz na ekranie, a nie wprowadzaj zmian”.
+- `scenariusz-automatyzacji` · prompty[0].lepiej · [STYLE] Niespójna sytuacja: „wystawiam faktury”, a scenariusz dotyczy PDF-ów przysyłanych przez księgową.
+- `senior-mid-junior` · poCo · [STYLE] Błąd językowy „z zrozumieniem” (poprawnie „ze zrozumieniem”).
+- `senior-mid-junior` · przyAi · [WRONG] Przesadzone tezy: „AI często zastępuje pracę juniora” i „ocenę trzeba umieć zrobić na poziomie seniora” podane jako pewnik.
+- `senior-mid-junior` · zrodla · [STYLE] Wikipedia „Seniority” opisuje starszeństwo ogólnie (wojsko, polityka) i nie wspiera podziału junior/mid/senior w IT; nie znam pewnego, autorytatywnego źródła na ten podział.
+- `senior-mid-junior` · prompty[1].lepiej · [STYLE] Błędna odmiana „od software housu”.
+- `sklep-internetowy` · prompty[0].lepiej · [STYLE] Zapis „BLIKIEM”; poprawnie „BLIK-iem”.
+- `slowa-kluczowe` · dluzej · [WRONG] Upychanie fraz szkodzi głównie dlatego, że wyszukiwarki traktują je jako spam (np. zasady Google dotyczące spamu) i tekst źle się czyta; „bo rozumieją znaczenie” to nie jest właściwy powód.
+- `slowa-kluczowe` · prompty[0].lepiej · [STYLE] „Zaznacz, że popularność fraz sprawdzę osobno” to polecenie dla AI, by coś zaznaczyło, a nie informacja od użytkownika; nienaturalne.
+- `software-house` · inaczej · [STYLE] „dom software'owy” to kalka, której nikt po polsku nie używa.
+- `software-house` · dluzej · [STYLE] Małe „twojej” niespójne z resztą słownika („Twojej”).
+- `software-house` · glebiej[0].tekst · [WRONG] Zespół dedykowany to jeden z modeli współpracy, które oferują software house'y, a nie coś przeciwstawnego; obecne zdanie myli te pojęcia.
+- `spotkanie-startowe` · poziom · [STYLE] Pojęcie proste i bez żargonu, poziom 3 zawyżony.
+- `spotkanie-startowe` · zrodla · [STYLE] Jedynym źródłem jest definicja własna bez URL.
+- `stawka-godzinowa` · poziom · [STYLE] Stawka za godzinę to pojęcie codzienne, poziom 3 zawyżony.
+- `stawka-godzinowa` · dluzej · [STYLE] Ostatnie zdanie ma zbędny przecinek i skrót „np.”.
+- `stos-technologiczny` · przyAi · [STYLE] „czy wybrane narzędzia znajdzie ktoś inny” jest niegramatyczne/niejasne.
+- `stos-technologiczny` · prompty[0].lepiej · [STYLE] „Wymień, czego się obawiasz” to nienaturalne polecenie dla AI.
+- `tabela-w-bazie` · przyAi · [STYLE] Powtarza poCo (opisz dane, żeby AI zaprojektowało strukturę).
+- `timeout` · en · [STYLE] Brak pola `en`.
+- `timeout` · glebiej[1].tekst · [WRONG] Zdanie odwraca sens: chodzi o to, że wywołanie wewnętrzne (głębiej w łańcuchu) może trwać dłużej, niż czeka na nie całe żądanie.
+- `timeout` · przyAi · [STYLE] „poproś o krótsze zadania” nie mówi kogo; niejasne.
+- `timeout` · prompty[0].lepiej · [STYLE] Brak „to” w „co znaczy”.
+- `typ-danych` · krotko · [STYLE] „w danej chwili” sugeruje, że typ to stan chwilowy; zbędne i mylące.
+- `typ-danych` · przyAi · [STYLE] „AI często tłumaczy błędy przez typy” to przesadne, niesprawdzalne uogólnienie.
+- `typ-danych` · glebiej · [STYLE] Oba teksty zaczynają się od równoważników zdań bez orzeczenia, brzmią jak notatki.
+- `uptime` · przyAi · [STYLE] „podaj procent dostępności sam” i „a tego AI za Ciebie nie dobierze” są niezgrabne i niejasne.
+- `use-case` · przyAi · [STYLE] „AI ... pyta o use case” to przesada; AI zwykle nie pyta, jeśli o to nie poprosisz.
+- `ux-i-ui` · poCo · [STYLE] „zanim zaczną pisać kod” nie ma podmiotu.
+- `ux-i-ui` · przyAi · [STYLE] Małe „twoich” niespójne ze słownikiem.
+- `wersja-beta` · en · [STYLE] Hasło dotyczy wersji beta, a `en` dodaje alfę.
+- `wi-fi` · dluzej · [STYLE] Lv1: „GHz” bez wyjaśnienia i niezgrabne „od tego, że sąsiednie sieci zakłócają się nawzajem”.
+- `wi-fi` · prompty[1].lepiej · [STYLE] „wskaż, gdzie to ustawić, i że różni producenci...” jest niegramatyczne.
+- `wlasny-asystent` · zrodla · [STYLE] Jedyne źródło to ogólnik bez URL.
+- `wlasny-asystent` · dluzej · [WRONG] „Wgrane pliki są materiałem do czytania” pomija mechanizm: przy większych plikach asystent nie czyta całości, tylko wyszukuje i wstawia pasujące fragmenty, więc może coś pominąć.
+- `wlasny-asystent` · przyAi · [STYLE] Konstrukcja „nie X, tylko Y” („ma nie zgadywać, tylko dopytać”).
+- `wordpress` · dluzej · [STYLE] Lv1: „PHP”, „rdzeń”, „motyw”, „wtyczka” bez wyjaśnienia.
+- `wordpress` · prompty[0].lepiej · [STYLE] Niezgodność rodzaju: „Nie jestem programistą i sama będę”.
+- `workflow` · dluzej · [STYLE] „Słowo działa jak przepis” jest nielogiczne (to workflow, nie słowo, przypomina przepis).
+- `wsparcie-powdrozeniowe` · zrodla · [STYLE] Jedynym źródłem jest definicja własna bez URL.
+- `wsparcie-powdrozeniowe` · dluzej · [STYLE] „po końcu okresu” to niezręczne sformułowanie.
+- `wymagania` · inaczej · [WRONG] „wymagania biznesowe” to osobna kategoria (cele firmy), a nie synonim wymagań funkcjonalnych i niefunkcjonalnych.
+- `zapytanie-do-bazy` · prompty[0].lepiej · [STYLE] Lista kolumn jest wspólna dla dwóch tabel i brak powiązania zamówienia z klientem, więc AI musi zgadywać, jak je połączyć.
+- `zgoda-cookies` · glebiej[1].tekst · [STYLE] Błąd gramatyczny „zgodę trzeba dać się wycofać”.

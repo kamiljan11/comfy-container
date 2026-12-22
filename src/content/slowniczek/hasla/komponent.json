@@ -1,0 +1,44 @@
+{
+  "slug": "komponent",
+  "haslo": "komponent",
+  "en": "component",
+  "inaczej": ["component", "element interfejsu"],
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowy klocek wyglądu i działania na stronie, na przykład przycisk albo karta produktu, który można użyć wiele razy.",
+  "dluzej": "W bibliotekach do budowy stron, takich jak React, ekran składa się z komponentów. Komponent to osobny kawałek kodu z własnym wyglądem i zachowaniem, do którego przekazuje się dane: ten sam komponent „karta produktu” pokaże tysiąc różnych produktów. Zmiana w komponencie zmienia wszystkie jego użycia naraz, a klocki mogą zawierać inne klocki.",
+  "poCo": "Możesz poprosić AI o zmianę w jednym miejscu, która obejmie całą stronę, i rozumiesz polecenia w rodzaju „wydziel z tego komponent”.",
+  "przyAi": "Narzędzia do budowy aplikacji z AI często dzielą stronę na komponenty. Nazwij ten, o który chodzi („karta produktu”, „nagłówek”) i napisz, czy zmiana ma dotyczyć wszystkich jego użyć, czy jednego.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób ładny przycisk.",
+      "lepiej": "Buduję stronę salonu kosmetycznego w Reakcie z pomocą AI. Stwórz komponent przycisku „Umów wizytę”, który przyjmuje tekst i kolor jako dane, ma wersję normalną i wyłączoną, a jego styl pasuje do reszty strony (róż i biel). Użyję go w pięciu miejscach i chcę zmieniać wygląd w jednym pliku. Pokaż kod i jeden przykład użycia.",
+      "dlaczego": "Podajesz, ile razy przycisk będzie użyty, więc AI robi z niego wspólny klocek."
+    },
+    {
+      "slabo": "Zmień kolor przycisku.",
+      "lepiej": "Na mojej stronie jest wiele przycisków i chcę zmienić kolor tylko tego w stopce. Najpierw powiedz, czy wszystkie przyciski używają tego samego komponentu i jak to sprawdziłeś. Potem zaproponuj zmianę dotyczącą wyłącznie stopki i wyjaśnij, co stanie się z resztą. Poczekaj ze zmianą kodu na moją zgodę. FIX (prompt 1): zamień „w Reakcie” na „w Reakcie”.",
+      "dlaczego": "Pytanie, czy komponent jest wspólny, chroni przed zmianą wszystkich przycisków naraz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Komponent przyjmuje dane wejściowe (props) i może mieć własny stan, na przykład czy menu jest otwarte. Zmiana stanu odświeża jego wygląd."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W większej aplikacji komponenty zbiera się we wspólną bibliotekę (system projektowy) z testami i dokumentacją, żeby wiele zespołów używało tych samych klocków."
+    }
+  ],
+  "powiazane": ["react", "frontend-i-backend", "biblioteka", "framework", "tailwind"],
+  "zrodla": [
+    {
+      "nazwa": "React: Your First Component",
+      "url": "https://react.dev/learn/your-first-component"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

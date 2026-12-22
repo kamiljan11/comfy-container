@@ -1,0 +1,43 @@
+{
+  "slug": "wlasny-asystent",
+  "haslo": "własny asystent (GPTs, Gems, Projekty)",
+  "en": "custom GPT, Gems, Projects",
+  "inaczej": ["GPTs", "Gems", "Projekty", "własny GPT", "custom assistant"],
+  "czescMowy": "rzecz.",
+  "krotko": "Ustawiony przez Ciebie asystent w czacie, który ma z góry opisaną rolę, zasady i własne materiały.",
+  "dluzej": "Zamiast za każdym razem tłumaczyć czatowi, kim jest i jak ma odpowiadać, zapisujesz to raz: instrukcję, ton i ewentualnie pliki. Każda rozmowa z takim asystentem zaczyna się od tych ustawień, wstawionych do kontekstu modelu. Pliki nie zmieniają samego modelu: przy dużych plikach asystent wyszukuje w nich pasujące fragmenty i dopiero je czyta, więc może coś pominąć. Nazwy i możliwości różnią się między dostawcami i zależą od planu.",
+  "poCo": "Wiesz, że powtarzalne zadania można ustawić raz i nie przepisywać za każdym razem tego samego wstępu.",
+  "przyAi": "Do instrukcji wpisz rolę, odbiorców, ton, formę odpowiedzi i sytuacje, w których asystent ma dopytać. Nie wgrywaj plików z danymi osobowymi, jeśli ustawienia i udostępnianie nie są jasne.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi asystenta do maili.",
+      "lepiej": "Prowadzę gabinet fizjoterapii i odpowiadam na maile pacjentów o terminy i cennik. Chcę stworzyć własnego asystenta, który pisze takie odpowiedzi w moim stylu: uprzejmie, krótko, bez obietnic medycznych. Napisz treść jego instrukcji, w tym kiedy ma dopytać, zamiast zgadywać, i dodaj dwa przykłady odpowiedzi do sprawdzenia tonu.",
+      "dlaczego": "Dostajesz instrukcję z rolą, tonem i granicami, a przykłady pozwalają od razu ją przetestować."
+    },
+    {
+      "slabo": "Co wgrać do własnego asystenta?",
+      "lepiej": "Chcę własnego asystenta, który odpowiada klientom mojego sklepu według regulaminu i cennika. Podpowiedz, jakie pliki wgrać, jak je przygotować (krótkie, aktualne, bez danych klientów) i jak sprawdzić, czy asystent nie zmyśla ceny. Zaproponuj pięć pytań testowych, w tym jedno, na które w plikach nie ma odpowiedzi.",
+      "dlaczego": "Prosisz o plan testów z pytaniem bez odpowiedzi, a to szybko pokazuje zmyślanie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["prompt-systemowy", "kontekst", "plik-w-czacie", "halucynacja", "konektor"],
+  "zrodla": [
+    {
+      "nazwa": "OpenAI Help: Creating a GPT",
+      "url": "https://help.openai.com/en/articles/8554397-creating-a-gpt"
+    },
+    {
+      "nazwa": "Gemini Apps Help: Use Gems",
+      "url": "https://support.google.com/gemini/answer/15146780"
+    },
+    {
+      "nazwa": "Claude Help: What are projects?",
+      "url": "https://support.claude.com/en/articles/9517075-what-are-projects"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

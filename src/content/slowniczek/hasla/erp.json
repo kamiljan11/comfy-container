@@ -1,0 +1,40 @@
+{
+  "slug": "erp",
+  "haslo": "ERP",
+  "en": "enterprise resource planning",
+  "inaczej": ["system ERP", "system klasy ERP", "planowanie zasobów przedsiębiorstwa"],
+  "czescMowy": "skrót",
+  "krotko": "Duży program firmowy, w którym zbiegają się zamówienia, magazyn, finanse i produkcja.",
+  "dluzej": "ERP to system, który trzyma w jednym miejscu dane z różnych działów firmy: sprzedaży, magazynu, księgowości, zakupów, często kadr i produkcji. Dzięki temu zamówienie ze sklepu może od razu zmienić stan magazynu i trafić do faktury. Zwykle składa się z modułów, które firma włącza po kolei. Wdrożenie jest drogie i długie, bo trzeba dopasować procesy firmy do systemu albo odwrotnie.",
+  "poCo": "Wiesz, co oznacza w ofercie hasło „integracja z ERP”: sklep lub aplikacja ma wymieniać dane z głównym systemem firmy.",
+  "przyAi": "AI może pomóc opisać, jakie dane mają płynąć między Twoim narzędziem a ERP. Same połączenie z konkretnym ERP wymaga jego dokumentacji i uprawnień, więc nie licz, że AI zgadnie format danych.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Połącz sklep z naszym ERP.",
+      "lepiej": "Jestem właścicielem firmy handlowej i zlecamy integrację sklepu z naszym systemem ERP. Opisz prostym językiem, jakie dane zwykle przepływają między sklepem a ERP (zamówienia, stany, faktury, ceny) i w którą stronę. Potem przygotuj listę pytań do wykonawcy: kto jest źródłem prawdy dla stanów magazynowych i co się dzieje, gdy połączenie padnie.",
+      "dlaczego": "Prosisz o kierunek przepływu danych i pytania, więc przygotowujesz się do rozmowy, zamiast zgadywać."
+    },
+    {
+      "slabo": "Co to jest ERP i czy go potrzebuję?",
+      "lepiej": "Mamy firmę z dziesięcioma osobami, sklep internetowy i hurtownię. Ewidencję prowadzimy w arkuszach i programie do faktur. Wyjaśnij, co ERP dałby nam w praktyce, kiedy ma to sens, a kiedy wystarczy mniejszy program. Przedstaw argumenty za i przeciw, bez przekonywania mnie do zakupu.",
+      "dlaczego": "Prosisz o argumenty za i przeciw, więc dostajesz ocenę, nie zachętę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Integrację z ERP zwykle robi się przez API, pliki wymiany (np. CSV) lub kolejkę komunikatów. Trzeba ustalić źródło prawdy dla każdej danej i sposób obsługi konfliktów oraz ponowień."
+    }
+  ],
+  "powiazane": ["api", "sklep-internetowy", "crm", "wymiana-plikowa-csv", "saas"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Enterprise resource planning",
+      "url": "https://en.wikipedia.org/wiki/Enterprise_resource_planning"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

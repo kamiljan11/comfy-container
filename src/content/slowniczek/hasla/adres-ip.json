@@ -1,0 +1,44 @@
+{
+  "slug": "adres-ip",
+  "haslo": "adres IP",
+  "en": "IP address",
+  "inaczej": ["IP", "numer IP"],
+  "czescMowy": "rzecz.",
+  "krotko": "Numer, po którym urządzenia w sieci znajdują się nawzajem, jak adres domu dla komputera.",
+  "dluzej": "Każde urządzenie połączone z siecią dostaje adres IP, na przykład 192.168.1.10 w domowym Wi-Fi. Taki adres jest wewnętrzny i widoczny tylko w Twojej sieci. Do internetu wychodzisz zwykle pod jednym adresem zewnętrznym, który przydziela dostawca internetu i który może się zmieniać. Strony z grubsza odczytają z niego kraj lub region, ale dostawca internetu wie, komu i kiedy go przydzielił.",
+  "poCo": "Rozumiesz komunikaty w rodzaju „dostęp tylko z dozwolonych adresów IP” i wiesz, że to numer urządzenia w sieci, a nie Twoje konto ani imię.",
+  "przyAi": "Gdy usługa lub serwer prosi o listę dozwolonych adresów IP, AI nie zna Twojego adresu i niczego nie zgadnie. Sprawdź go sam i pamiętaj, że domowy może się zmieniać. Nie wklejaj do czatu adresów firmowych serwerów bez potrzeby.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zablokować IP?",
+      "lepiej": "Prowadzę mały sklep internetowy i w panelu hostingu widzę, że ktoś wielokrotnie próbuje zalogować się z jednego adresu IP. Wyjaśnij zwykłym językiem, co to znaczy i czy zablokowanie tego adresu coś da. Podaj, gdzie w typowym panelu hostingu szuka się takiej opcji i jakie są inne zabezpieczenia, na przykład silniejsze hasło. Nie znam się na sieciach, więc używaj prostych słów.",
+      "dlaczego": "Opisujesz sytuację i swój poziom wiedzy, więc dostajesz odpowiedź na miarę."
+    },
+    {
+      "slabo": "Dodaj mnie do białej listy.",
+      "lepiej": "Programista poprosił mnie o adres IP, żeby dodać mnie do listy dozwolonych w panelu firmowym. Pracuję z domu, a internet mam od zwykłego operatora. Wyjaśnij, jak sprawdzić swój adres zewnętrzny, dlaczego może się zmieniać i co powinnam mu napisać, żeby nie blokowało mnie po każdej zmianie. Podaj gotowy krótki tekst wiadomości.",
+      "dlaczego": "Wspominasz o pracy z domu, więc AI uwzględnia zmienność adresu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "IPv4 ma cztery liczby oddzielone kropkami, IPv6 to dłuższy zapis szesnastkowy z dwukropkami. Adresy prywatne, jak 192.168.x.x, nie są widoczne w internecie, a serwery zwykle mają adres stały."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Za jednym adresem zewnętrznym może stać wiele urządzeń (NAT), więc blokady i limity po samym IP bywają zbyt szerokie. Za serwerem pośredniczącym prawdziwy adres podaje on w nagłówku żądania (np. X-Forwarded-For), któremu ufa się tylko, gdy ustawia go własny serwer."
+    }
+  ],
+  "powiazane": ["domena-dns-tls", "vpn", "firewall", "localhost", "rate-limiting"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Adres IP",
+      "url": "https://pl.wikipedia.org/wiki/Adres_IP"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

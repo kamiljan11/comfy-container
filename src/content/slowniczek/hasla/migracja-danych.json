@@ -1,0 +1,41 @@
+{
+  "slug": "migracja-danych",
+  "haslo": "migracja danych",
+  "en": "data migration",
+  "inaczej": ["przeniesienie danych", "konwersja danych"],
+  "czescMowy": "rzecz.",
+  "krotko": "Przeniesienie danych ze starego systemu do nowego razem z przerobieniem ich na układ, jakiego wymaga nowy.",
+  "dluzej": "Stary i nowy system zapisują dane inaczej: mają inne pola, inne reguły i bywa, że inne rozumienie tego samego słowa, na przykład „klient”. Migracja to kilka kroków: wyciągnięcie danych, przekształcenie do nowego układu, wczytanie oraz sprawdzenie, czy nic nie zginęło ani się nie podwoiło. Robi się próbną migrację na kopii, żeby poznać błędy przed właściwym przeniesieniem. Najwięcej czasu często zajmuje czyszczenie danych, a samo kopiowanie jest szybkie.",
+  "poCo": "Rozumiesz, czemu wycena nowego systemu osobno wymienia przeniesienie danych i czemu ten etap bywa pracochłonny.",
+  "przyAi": "AI dobrze pomaga napisać skrypt przekształcający dane, ale nie wie, co znaczą pola w Twoim starym systemie. Opisz mu je i poproś o policzenie rekordów przed i po, bo brak komunikatu o błędzie nie dowodzi, że niczego nie zgubiono.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Przenieś dane ze starego systemu.",
+      "lepiej": "Prowadzę firmę usługową i przechodzimy ze starego systemu na nowy. Mam eksport klientów i zleceń w CSV. Zrób plan migracji: co sprawdzić w starych danych (duplikaty, brakujące pola), jak je przekształcić, jak zrobić próbę na kopii i po czym poznam, że wszystko przeszło. Odpowiedz punktami, bo przekażę to software house'owi.",
+      "dlaczego": "Prosisz o plan z próbą i kryterium sukcesu, a nie o samo „przeniesienie”."
+    },
+    {
+      "slabo": "Sprawdź, czy dane się przeniosły.",
+      "lepiej": "Prowadzę biuro rachunkowe i właśnie przenieśliśmy klientów do nowego CRM. W starym systemie mam 12 400 klientów, a w nowym 12 187, a muszę mieć pewność, że nikogo nie zgubiliśmy. Wklejam dziesięć rekordów, które nie przeszły, i opis pól. Zaproponuj możliwe przyczyny (duplikaty, błędny format e-maila, puste pola obowiązkowe) i sposób, jak znaleźć wszystkie brakujące rekordy. Odpowiedz listą kroków.",
+      "dlaczego": "Dajesz liczby i przykłady błędów, więc AI może wskazać przyczyny zamiast ogólników."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "migracja-bazy",
+    "eksport-i-import",
+    "kod-legacy",
+    "kanoniczny-model-danych",
+    "rollback"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Data migration",
+      "url": "https://en.wikipedia.org/wiki/Data_migration"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

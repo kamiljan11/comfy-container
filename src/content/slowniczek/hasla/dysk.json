@@ -1,0 +1,44 @@
+{
+  "slug": "dysk",
+  "haslo": "dysk SSD i HDD",
+  "en": "SSD, HDD",
+  "inaczej": ["dysk twardy", "pamięć masowa", "dysk SSD", "dysk HDD"],
+  "czescMowy": "rzecz.",
+  "krotko": "Miejsce w komputerze, gdzie pliki i programy zostają także po wyłączeniu.",
+  "dluzej": "Dysk trwale przechowuje pliki, system i programy. HDD to talerze obracające się w obudowie, z głowicą odczytu: tańsze na gigabajt, wolniejsze i wrażliwe na wstrząsy. SSD nie ma ruchomych części, więc działa wielokrotnie szybciej i jest cichsze. Żaden z nich nie jest kopią zapasową: dysk może się zepsuć, a skasowany lub nadpisany plik też znika.",
+  "poCo": "Odróżniasz dysk od pamięci RAM i wiesz, że wymiana HDD na SSD przyspiesza uruchamianie komputera, a bezpieczeństwo plików zapewnia dopiero kopia.",
+  "przyAi": "Programy z AI, modele lokalne i nagrania potrafią zająć wiele gigabajtów. Zanim pobierzesz coś dużego, sprawdź wolne miejsce, a ważne pliki trzymaj także w kopii poza komputerem.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Komputer mi wolno działa.",
+      "lepiej": "Mam pięcioletni laptop z dyskiem HDD, system uruchamia się kilka minut. Pracuję w pakiecie biurowym i przeglądarce. Wyjaśnij prostym językiem, czy wymiana dysku na SSD ma sens, jak sprawdzić model dysku i co zrobić z danymi przed wymianą. Napisz też, czego nie mogę być pewien bez zajrzenia do mojego laptopa.",
+      "dlaczego": "Podajesz wiek, typ dysku i sposób pracy, więc rada jest dopasowana."
+    },
+    {
+      "slabo": "Jak zabezpieczyć moje pliki?",
+      "lepiej": "Prowadzę jednoosobową firmę, wszystkie dokumenty mam na jednym dysku w laptopie. Ułóż prosty plan kopii zapasowych, który zrobię sama: co kopiować, gdzie (dysk zewnętrzny i usługa w chmurze), jak często i jak sprawdzić, że kopia się odtwarza. Pisz krótko, w punktach.",
+      "dlaczego": "Opisujesz sytuację i prosisz o sprawdzenie odtwarzania, bo kopia bez testu nie daje pewności."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Dyski różnią się też wydajnością w zależności od interfejsu (np. SATA i NVMe). Dla serwerów ważna jest trwałość nośnika, a odporność na awarię jednego dysku daje macierz (RAID), czyli kilka dysków z tymi samymi danymi, ale ona też nie zastępuje kopii."
+    }
+  ],
+  "powiazane": ["ram", "backup", "procesor", "storage-obiektowy", "chmura"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Solid-state drive",
+      "url": "https://en.wikipedia.org/wiki/Solid-state_drive"
+    },
+    {
+      "nazwa": "Wikipedia: Hard disk drive",
+      "url": "https://en.wikipedia.org/wiki/Hard_disk_drive"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

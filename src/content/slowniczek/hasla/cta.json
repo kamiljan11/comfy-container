@@ -1,0 +1,40 @@
+{
+  "slug": "cta",
+  "haslo": "wezwanie do działania (CTA)",
+  "en": "call to action, CTA",
+  "inaczej": ["przycisk akcji", "wezwanie do akcji"],
+  "czescMowy": "rzecz.",
+  "krotko": "Zachęta, zwykle przycisk lub zdanie, która mówi odwiedzającemu, co ma zrobić dalej, na przykład „Zamów teraz”.",
+  "dluzej": "CTA to jeden jasny krok widoczny na stronie lub w wiadomości: kliknij, zadzwoń, zapisz się, kup. Działa lepiej, gdy zaczyna się od czasownika i mówi, co człowiek dostanie, na przykład „Pobierz cennik”. Strona może mieć jedno główne CTA i kilka pomocniczych. Sama głośna zachęta nie zastąpi dobrej oferty, a co działa u ciebie, pokaże dopiero test.",
+  "poCo": "Wiesz, że przycisk i jego tekst to osobna decyzja, i potrafisz poprosić o poprawę zachęt na stronie.",
+  "przyAi": "Poproś AI o kilka wersji tekstu przycisku i o to, żeby każda różniła się czymś konkretnym, a potem sprawdź je na swojej stronie. AI nie wie, co zadziała u twoich klientów.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz tekst przycisku.",
+      "lepiej": "Prowadzę salon fryzjerski i na stronie mam przycisk „Wyślij”. Napisz pięć lepszych tekstów dla przycisku, który prowadzi do rezerwacji wizyty. Każdy powinien mieć do czterech słów, zaczynać się od czasownika i mówić, co klient dostanie. Przy każdym dodaj jedno zdanie, kiedy pasuje najlepiej.",
+      "dlaczego": "Ograniczenia długości i formy dają teksty do wstawienia od razu."
+    },
+    {
+      "slabo": "Sprawdź moją stronę.",
+      "lepiej": "Wklejam niżej tekst mojej strony głównej. Jestem właścicielem warsztatu samochodowego, a chcę, żeby ludzie dzwonili po wycenę. Wskaż, gdzie na stronie brakuje jasnej zachęty do działania, i zaproponuj po jednym tekście w każdym z tych miejsc. Zaznacz, który powinien być głównym.",
+      "dlaczego": "AI ma materiał, cel i prośbę o jedną główną zachętę, więc strona nie dostaje dziesięciu przycisków."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Zachęty testuje się przez test A/B: dwie wersje przycisku pokazuje się różnym odwiedzającym i porównuje, w której więcej osób wykonało akcję. Wynik jest wiarygodny przy odpowiedniej liczbie odwiedzin."
+    }
+  ],
+  "powiazane": ["konwersja", "landing-page", "test-a-b", "ux-i-ui", "lejek-sprzedazowy"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Call to action (marketing)",
+      "url": "https://en.wikipedia.org/wiki/Call_to_action_(marketing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

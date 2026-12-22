@@ -1,0 +1,43 @@
+{
+  "slug": "google-analytics",
+  "haslo": "Google Analytics",
+  "inaczej": ["GA4", "analityka Google"],
+  "czescMowy": "rzecz.",
+  "krotko": "Narzędzie Google, które pokazuje, ilu ludzi odwiedza twoją stronę i co na niej robią.",
+  "dluzej": "Do strony dodaje się mały fragment kodu, który wysyła do Google informacje o tym, co robią odwiedzający: wejścia, kliknięcia, zakupy. Narzędzie zbiera je w raporty. Obecna wersja nazywa się GA4 i opiera się na zdarzeniach. W Unii Europejskiej do części takich pomiarów zwykle potrzebna jest zgoda odwiedzającego na pliki cookies, więc dane bywają niepełne.",
+  "poCo": "Wiesz, skąd bierze się część liczb w raportach o stronie i dlaczego trzeba dodać okienko zgody.",
+  "przyAi": "Poproś AI o wyjaśnienie raportu albo o pomoc w ustawieniu zdarzeń, ale nie wklejaj do czatu danych osobowych odwiedzających. Wklejaj zagregowane liczby.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz mi raport z Google Analytics.",
+      "lepiej": "Prowadzę stronę małej firmy i nie znam się na analityce. Wklejam niżej liczby z raportu Google Analytics z ostatniego miesiąca (użytkownicy, sesje, źródła wejść, najczęściej odwiedzane strony). Wytłumacz prostym językiem, co znaczy każda liczba, i wskaż trzy rzeczy, które warto sprawdzić dalej. Jeśli któraś liczba jest niejasna bez kontekstu, zapytaj mnie o niego.",
+      "dlaczego": "Materiał, poziom wiedzy i prośba o pytania o brak kontekstu dają wyjaśnienie dopasowane do ciebie."
+    },
+    {
+      "slabo": "Co mierzyć na stronie?",
+      "lepiej": "Mam stronę z ofertą remontów i formularzem wyceny. Pomóż mi ustalić, co warto mierzyć w Google Analytics: wypisz trzy do pięciu zdarzeń (na przykład wysłanie formularza, kliknięcie numeru telefonu) i napisz, po co każde z nich. Dodaj przypomnienie, że potrzebuję okienka zgody na cookies, i napisz, o co zapytać osobę, która ustawia stronę.",
+      "dlaczego": "Cel strony i prośba o uzasadnienie dają krótką listę zdarzeń zamiast ogólnej wiedzy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "GA4 zapisuje wszystko jako zdarzenia (events) z parametrami. Aby coś uznać za konwersję, oznacza się odpowiednie zdarzenie, na przykład wysłanie formularza, jako kluczowe."
+    }
+  ],
+  "powiazane": ["analityka-internetowa", "cookies", "konwersja", "rodo", "kpi"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Google Analytics",
+      "url": "https://en.wikipedia.org/wiki/Google_Analytics"
+    },
+    {
+      "nazwa": "Pomoc Google Analytics",
+      "url": "https://support.google.com/analytics/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

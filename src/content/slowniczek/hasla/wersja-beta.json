@@ -1,0 +1,50 @@
+{
+  "slug": "wersja-beta",
+  "haslo": "wersja beta",
+  "en": "beta version",
+  "inaczej": ["beta", "wersja testowa", "early access"],
+  "czescMowy": "rzecz.",
+  "krotko": "Wersja programu lub funkcji, którą już można używać, ale wciąż jest testowana i może mieć błędy.",
+  "dluzej": "Producent wypuszcza ją, żeby prawdziwi użytkownicy wypróbowali nowość i zgłosili problemy, zanim trafi do wszystkich. Beta bywa zamknięta, dla zaproszonych, albo otwarta. Funkcja może się zmienić, zniknąć lub działać gorzej niż reszta, a zasady jej używania bywają inne niż przy wersji gotowej. Wcześniejszy etap, alfa, jest zwykle testowany jeszcze wewnątrz firmy.",
+  "poCo": "Wiesz, że przy oznaczeniu „beta” trzeba się liczyć z błędami i zmianami, więc nie opierasz ważnej pracy na takiej funkcji bez planu awaryjnego.",
+  "przyAi": "Nowe funkcje narzędzi AI często pojawiają się jako beta i mogą działać inaczej niż w opisie albo zniknąć. Zanim oprzesz na nich pracę, zapisz wynik poza narzędziem i sprawdź w pomocy producenta, co jest w fazie beta.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mogę używać tej funkcji beta?",
+      "lepiej": "Prowadzę małe biuro tłumaczeń, a narzędzie AI, z którego korzystam, wprowadziło funkcję oznaczoną jako beta. Chcę jej użyć do dokumentów klientów. Wyjaśnij, co zwykle znaczy beta, jakie ryzyka wiążą się z cudzymi dokumentami i jak bezpiecznie sprawdzić funkcję na przykładowym tekście. Ułóż krótką listę kontrolną, po której zdecyduję.",
+      "dlaczego": "Podajesz rodzaj dokumentów i prosisz o listę kontrolną, więc dostajesz narzędzie do decyzji."
+    },
+    {
+      "slabo": "Wypuśćmy to szybko.",
+      "lepiej": "Razem z wykonawcą budujemy aplikację do rezerwacji dla mojej siłowni i chcę dać ją do wypróbowania dwudziestu stałym klientom jako wersję beta. Zaproponuj, jak ich wybrać, jak zebrać uwagi (jedno miejsce, prosty formularz) i co im powiedzieć na starcie, żeby wiedzieli, że mogą trafić na błędy. Napisz krótkie zaproszenie w ciepłym tonie, do 100 słów.",
+      "dlaczego": "Opis celu i długości daje gotowy tekst do wysłania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W projekcie beta oznacza zwykle zamknięty zakres funkcji i testy z prawdziwymi ludźmi, bez gwarancji kompletności. Warto uzgodnić, co po becie znaczy „gotowe”."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Zaawansowane zespoły wypuszczają nowość stopniowo: najpierw do małej grupy, za przełącznikiem funkcji (feature flag), z możliwością szybkiego wycofania."
+    }
+  ],
+  "powiazane": [
+    "feature-flag",
+    "release",
+    "mvp",
+    "aktualizacja-oprogramowania",
+    "wersja-darmowa-i-platna"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Software release life cycle",
+      "url": "https://en.wikipedia.org/wiki/Software_release_life_cycle"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

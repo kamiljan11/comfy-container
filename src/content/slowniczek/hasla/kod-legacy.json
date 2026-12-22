@@ -1,0 +1,45 @@
+{
+  "slug": "kod-legacy",
+  "haslo": "kod legacy",
+  "en": "legacy code",
+  "inaczej": ["legacy", "stary system", "kod odziedziczony"],
+  "czescMowy": "rzecz.",
+  "krotko": "Stary kod, który nadal działa i jest potrzebny, ale mało kto go rozumie i mało kto chce go zmieniać.",
+  "dluzej": "O legacy mówi się wtedy, gdy kodu nie da się bezpiecznie zmieniać, bo brakuje ludzi, testów i opisów. Wiek bywa jedną z przyczyn. Taki kod często działa od lat i obsługuje ważny proces, więc każda zmiana grozi niezauważoną awarią. Zespół najpierw ustala, co kod robi (z lektury, logów i zachowania programu), obkłada go testami i dopiero zmienia. Dlatego wycena przepisania lub rozbudowy takiego systemu zawiera czas na rozpoznanie i ma szerokie widełki.",
+  "poCo": "Rozumiesz, czemu software house wycenia rozpoznanie starego systemu osobno i dlaczego „przepiszmy od zera” bywa ryzykowne.",
+  "przyAi": "AI potrafi wyjaśnić fragment starego kodu i napisać do niego testy, ale może źle odgadnąć, po co coś zrobiono. Proś o wyjaśnienie ze wskazaniem linii i sprawdzaj je na danych z prawdziwego działania.",
+  "kategoria": "architektura",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co robi ten stary kod?",
+      "lepiej": "Odziedziczyłem system zamówień napisany około dziesięciu lat temu w PHP, bez dokumentacji. Wklejam jeden plik (około 200 linii). Wyjaśnij prostym językiem, co robi, jakie dane odczytuje i zmienia, i wypisz miejsca, w których nie jesteś pewien, po co coś zrobiono. Niczego nie zmieniaj, chcę tylko zrozumieć.",
+      "dlaczego": "Prosisz o zrozumienie i o wskazanie wątpliwości, więc nie dostaniesz pewnych siebie domysłów."
+    },
+    {
+      "slabo": "Przepiszmy to od nowa.",
+      "lepiej": "Software house wycenił przepisanie naszego starego systemu rezerwacji od zera na sześć miesięcy. Jestem właścicielem firmy, nie programistą. Przygotuj pytania o ryzyko, które powinienem im zadać: co z danymi, jak sprawdzą, że nowy system robi to samo, czy da się przechodzić etapami. Do każdego dopisz, po czym poznam dobrą odpowiedź.",
+      "dlaczego": "Prosisz o pytania razem z kryterium dobrej odpowiedzi, więc rozmowa z wykonawcą będzie konkretna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "dlug-technologiczny",
+    "refaktoryzacja",
+    "testy-automatyczne",
+    "migracja-danych",
+    "vendor-lock-in"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Legacy system",
+      "url": "https://en.wikipedia.org/wiki/Legacy_system"
+    },
+    {
+      "nazwa": "Michael Feathers, Working Effectively with Legacy Code (książka)",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

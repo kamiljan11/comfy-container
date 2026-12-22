@@ -1,0 +1,44 @@
+{
+  "slug": "powiadomienia-push",
+  "haslo": "powiadomienia push",
+  "en": "push notifications",
+  "inaczej": ["push", "powiadomienia z aplikacji", "notyfikacje push"],
+  "czescMowy": "rzecz.",
+  "krotko": "Krótkie komunikaty, które aplikacja wysyła na ekran telefonu, nawet gdy nie jest otwarta.",
+  "dluzej": "Powiadomienie push to wiadomość wysłana z serwera aplikacji do telefonu przez usługę systemu, czyli Apple lub Google. Dzięki temu aplikacja nie musi stale działać w tle, żeby Cię zawiadomić. Użytkownik musi wyrazić zgodę, a system pozwala ją wyłączyć w ustawieniach. Treść i czas wysłania ustala właściciel aplikacji, więc zbyt częste powiadomienia szybko prowadzą do ich wyłączenia.",
+  "poCo": "Wiesz, że powiadomienia wymagają zgody i osobnej konfiguracji po stronie aplikacji, a pozycja „powiadomienia” w ofercie to realna praca.",
+  "przyAi": "Prosząc AI o aplikację z powiadomieniami, opisz, kiedy i do kogo mają trafiać oraz co z użytkownikami, którzy zgody nie dadzą. AI może pominąć zgodę i różnice między systemami, więc dopytaj o nie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj powiadomienia do aplikacji.",
+      "lepiej": "Buduję aplikację do rezerwacji wizyt u fryzjera. Chcę, żeby klient dostał powiadomienie dzień przed wizytą i gdy termin się zmieni. Opisz, co musi się wydarzyć, żeby to działało na iOS i Androidzie, od zgody użytkownika po wysłanie. Na końcu wymień, co trzeba ustalić z wykonawcą, i które elementy są płatne lub wymagają kont deweloperskich.",
+      "dlaczego": "Opisujesz konkretne zdarzenia i prosisz o całą drogę powiadomienia, więc widzisz zakres pracy."
+    },
+    {
+      "slabo": "Czemu nie dostaję powiadomień?",
+      "lepiej": "Używam aplikacji, która ma wysyłać powiadomienia, ale na moim telefonie ich nie ma. Jestem początkującym użytkownikiem. Wypisz po kolei, co sprawdzić w telefonie, od zgody dla aplikacji po tryby skupienia i oszczędzanie baterii. Powiedz, że ustawienia w iOS i Androidzie nazywają się inaczej, i podaj obie wersje.",
+      "dlaczego": "Prosisz o kolejność sprawdzania i obie wersje systemów, więc nie błądzisz po ustawieniach."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Serwer aplikacji wysyła push przez usługi Apple i Google, a telefon identyfikuje się tokenem urządzenia. Tokeny wygasają i zmieniają się, więc trzeba je odświeżać i usuwać nieaktywne."
+    }
+  ],
+  "powiazane": ["ios-i-android", "aplikacja-natywna", "pwa", "webhook", "sklepy-mobilne"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Push notification",
+      "url": "https://en.wikipedia.org/wiki/Push_notification"
+    },
+    {
+      "nazwa": "MDN: Push API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Push_API"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

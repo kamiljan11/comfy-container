@@ -1,0 +1,40 @@
+{
+  "slug": "konwersja",
+  "haslo": "konwersja",
+  "en": "conversion",
+  "inaczej": ["współczynnik konwersji", "conversion rate"],
+  "czescMowy": "rzecz.",
+  "krotko": "Moment, w którym odwiedzający robi to, na czym ci zależy: kupuje, pisze albo zapisuje się.",
+  "dluzej": "Współczynnik konwersji to liczba osób, które zrobiły tę rzecz, podzielona przez liczbę odwiedzających, w procentach. Jeśli na stronę weszło 2 000 osób, a zamówienia złożyły 24, konwersja wynosi 1,2 procent. Najpierw musisz nazwać cel (zakup, zapytanie, zapis), bo to od niego zależy, co jest konwersją. Wynik zależy też od źródła wejść: ten sam sklep ma inne liczby dla reklamy i dla poleceń.",
+  "poCo": "Umiesz ocenić, czy strona działa, i zrozumieć raport agencji, w którym stoi „konwersja wzrosła”.",
+  "przyAi": "Prosząc AI o poprawę strony, podaj cel konwersji i obecne liczby. Wtedy AI może zaproponować konkretne zmiany do sprawdzenia, a nie ogólne rady o ładniejszym wyglądzie.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zwiększyć konwersję na mojej stronie?",
+      "lepiej": "Prowadzę stronę firmy sprzątającej. Ostatniego miesiąca miałem 1 500 wejść i 12 zapytań z formularza, czyli konwersja około 0,8 procent. Cel to formularz wyceny. Zaproponuj pięć zmian na stronie, które mogą go poprawić, przy każdej napisz, jak sprawdzić, czy zadziałała, i uporządkuj je od najłatwiejszej. Pisz prostym językiem.",
+      "dlaczego": "Dane, cel i sposób sprawdzenia pozwalają zmierzyć wynik zmiany."
+    },
+    {
+      "slabo": "Wyjaśnij raport.",
+      "lepiej": "Agencja napisała w raporcie, że konwersja wzrosła z 1,1 do 1,6 procent. Jestem właścicielem sklepu i nie wiem, czy to dużo. Zadaj mi pytania, które pozwolą ocenić ten wynik (co dokładnie jest konwersją, jaki był okres, z jakich źródeł wejść), a potem wytłumacz, co z tego wynika dla sprzedaży. Pisz prosto.",
+      "dlaczego": "AI pomaga zrozumieć raport, zamiast przyjmować liczbę bez kontekstu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Konwersję mierzy się w narzędziu analitycznym, zapisując zdarzenie, które za nią uznajesz. Rozróżnia się konwersje główne (zakup) i pomocnicze (zapis na newsletter, pobranie pliku)."
+    }
+  ],
+  "powiazane": ["lejek-sprzedazowy", "cta", "test-a-b", "analityka-internetowa", "landing-page"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Conversion marketing",
+      "url": "https://en.wikipedia.org/wiki/Conversion_marketing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

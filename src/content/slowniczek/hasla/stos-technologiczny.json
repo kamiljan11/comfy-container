@@ -1,0 +1,40 @@
+{
+  "slug": "stos-technologiczny",
+  "haslo": "stos technologiczny",
+  "en": "tech stack",
+  "inaczej": ["tech stack", "stack", "technology stack"],
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw narzędzi i języków, z których zbudowany jest dany program: od wyglądu strony po bazę danych.",
+  "dluzej": "Stos to lista warstw, które razem tworzą program: czym zrobiony jest wygląd strony, co działa po stronie serwera, gdzie leżą dane i gdzie program jest uruchomiony. Przykład: Next.js na stronie i na serwerze, Supabase jako baza danych i logowanie, hosting u zewnętrznej firmy. Nazwa „stos” bierze się z układania warstw jedna na drugiej, ale w praktyce warstwy często się przenikają.",
+  "poCo": "Umiesz odpowiedzieć na pytanie „jaki macie stack?” i ocenić, czy wybór pasuje do Twojego projektu.",
+  "przyAi": "Przed budową poproś AI o uzasadnienie wyboru stosu dla Twojego projektu. Zapytaj też, czy łatwo znajdziesz ludzi, którzy znają te narzędzia, bo od tego zależą koszty dalszej pracy i utrzymania.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jaki stack do mojej aplikacji?",
+      "lepiej": "Chcę zbudować prostą aplikację do rezerwacji zajęć jogi: kalendarz, logowanie klientek, płatność online. Nie programuję, a pracę dalej przejmie freelancer. Zaproponuj stos technologiczny, uzasadnij każdy wybór jednym zdaniem i wskaż, co będzie najtańsze w utrzymaniu. Na końcu wymień ryzyka tego wyboru.",
+      "dlaczego": "Podajesz, kto będzie utrzymywał projekt, więc wybór ma kryterium."
+    },
+    {
+      "slabo": "Czy Next.js i Supabase to dobry stack?",
+      "lepiej": "Software house zaproponował nam Next.js i Supabase do systemu zamówień dla 20 pracowników. Wyjaśnij mi prostym językiem, za co odpowiada każde z nich, jakie widzisz plusy i ryzyka dla firmy naszej wielkości oraz o co powinienem zapytać wykonawcę, zanim podpiszę umowę.",
+      "dlaczego": "Dostajesz ocenę wyboru wykonawcy i listę pytań na spotkanie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Stos wpływa na dostępność ludzi na rynku, koszt hostingu i zależność od jednego dostawcy. Wybór mniej popularnego narzędzia może wydłużyć szukanie następnego zespołu."
+    }
+  ],
+  "powiazane": ["framework", "baza-danych", "next-js", "supabase", "hosting"],
+  "zrodla": [
+    {
+      "nazwa": "Solution stack, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Solution_stack"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

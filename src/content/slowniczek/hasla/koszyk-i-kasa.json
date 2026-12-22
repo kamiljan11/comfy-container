@@ -1,0 +1,40 @@
+{
+  "slug": "koszyk-i-kasa",
+  "haslo": "koszyk i kasa",
+  "en": "cart and checkout",
+  "inaczej": ["checkout", "proces zakupowy", "koszyk zakupowy"],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa kroki w sklepie internetowym: wkładasz wybrane rzeczy do koszyka, a w kasie podajesz dane i płacisz.",
+  "dluzej": "Koszyk zapamiętuje, co klient wybrał, i liczy sumę. Kasa to kolejne ekrany, na których klient wpisuje adres, wybiera dostawę i płatność, po czym potwierdza zamówienie. Każde dodatkowe pole i wymuszone założenie konta to miejsce, w którym część osób rezygnuje. Sklepy mierzą osobno, jaki odsetek koszyków zostaje porzucony przed zapłatą.",
+  "poCo": "Rozumiesz, gdzie w sklepie klienci się wycofują i dlaczego krótsza kasa często sprzedaje lepiej niż ładniejsza.",
+  "przyAi": "Prosząc AI o poprawę sklepu, możesz wskazać konkretny krok kasy, który Cię niepokoi. AI może wtedy zaproponować mniej pól albo inną kolejność, ale skuteczność sprawdzisz dopiero na własnych danych o zamówieniach.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dlaczego klienci nie kupują w moim sklepie?",
+      "lepiej": "Mam sklep z ubraniami dla dzieci. Dużo osób wkłada rzeczy do koszyka, ale kupuje niewiele. Wklejam niżej kroki mojej kasy: konto, adres, dostawa, płatność. Wskaż, które kroki mogą odstraszać, i zaproponuj trzy zmiany do sprawdzenia po kolei. Pisz prosto i dla każdej zmiany powiedz, co zmierzyć, żeby wiedzieć, czy pomogła.",
+      "dlaczego": "Podajesz kroki kasy i prosisz o rzeczy do zmierzenia, więc dostajesz plan testu."
+    },
+    {
+      "slabo": "Napisz mail do osób, które zostawiły koszyk.",
+      "lepiej": "Prowadzę mały sklep z herbatą. Napisz krótki, ciepły mail do osoby, która dodała produkty do koszyka i nie zapłaciła. Ma przypominać, bez nacisku, i mieścić się w pięciu zdaniach. Dodaj miejsce na link do koszyka.",
+      "dlaczego": "Opisujesz sytuację, ton i długość, więc mail nie brzmi nachalnie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Koszyk bywa trzymany w sesji, w ciasteczkach albo w bazie danych, a dla zalogowanych klientów w ich koncie. Od tego zależy, czy koszyk przetrwa zamknięcie przeglądarki lub zmianę urządzenia."
+    }
+  ],
+  "powiazane": ["sklep-internetowy", "bramka-platnosci", "cookies", "formularz-html"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Shopping cart software",
+      "url": "https://en.wikipedia.org/wiki/Shopping_cart_software"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

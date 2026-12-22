@@ -1,0 +1,48 @@
+{
+  "slug": "klucz-api",
+  "haslo": "klucz API",
+  "en": "API key",
+  "inaczej": ["API key", "token API", "klucz dostępu do API"],
+  "czescMowy": "rzecz.",
+  "krotko": "Długi ciąg znaków, którym Twój program przedstawia się usłudze, żeby mogła z niej korzystać na Twoje konto.",
+  "dluzej": "Gdy program wysyła zapytanie do usługi, na przykład do modelu AI, usługa musi wiedzieć, kto pyta i na czyj rachunek liczyć zużycie. Klucz API pełni tę rolę: dołączasz go do każdego zapytania. Kto zna klucz, może korzystać z usługi tak jak Ty, więc traktuje się go jak hasło. W wielu usługach można ograniczyć jego uprawnienia, a w panelu da się go unieważnić i wygenerować nowy.",
+  "poCo": "Wiesz, że klucza nie wkleja się do czatu, na stronę ani do publicznego repozytorium, a w razie wycieku trzeba go od razu unieważnić.",
+  "przyAi": "Tutoriale często każą wkleić klucz wprost do kodu, ale lepiej trzymać go w zmiennej środowiskowej. Nie wysyłaj klucza w czacie z AI. Poproś o miejsce na klucz w pliku konfiguracji, a wartość wpisz sam.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wklej klucz API do kodu, oto on: sk-...",
+      "lepiej": "Buduję prostą stronę z czatem AI i nie jestem programistą. Pokaż, jak użyć klucza API tak, żeby nie wpisywać go w kod ani do tego czatu: gdzie go przechowywać na moim komputerze i na hostingu. Zostaw w przykładzie puste miejsce, wpiszę klucz sam. Wyjaśnij też, co zrobić, gdyby klucz kiedyś się wydostał.",
+      "dlaczego": "Klucz zostaje u Ciebie, a AI dostaje opis zadania i dowiaduje się, jak go bezpiecznie podać."
+    },
+    {
+      "slabo": "Dlaczego mi naliczyło rachunek?",
+      "lepiej": "Mam własną aplikację z kluczem API do modelu AI. W panelu zobaczyłam duże zużycie z nocy, choć nikt z nas nie korzystał. Wymień możliwe przyczyny, w tym wyciek klucza, i podaj kroki w kolejności: co sprawdzić w panelu usługi, jak unieważnić klucz, jak ustawić limit wydatków.",
+      "dlaczego": "Opis objawu i prośba o kolejność działań dają listę kontrolną na już."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Klucze warto ograniczać do potrzebnych uprawnień, rotować i trzymać w menedżerze sekretów. Osobne klucze dla środowiska testowego i produkcyjnego zmniejszają skutki wycieku."
+    }
+  ],
+  "powiazane": ["api", "sekrety", "zmienne-srodowiskowe", "api-modelu", "wyciek-danych"],
+  "zrodla": [
+    {
+      "nazwa": "API, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Application_programming_interface"
+    },
+    {
+      "nazwa": "OWASP Cheat Sheet: Secrets Management",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+    },
+    {
+      "nazwa": "Wikipedia: API key",
+      "url": "https://en.wikipedia.org/wiki/API_key"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

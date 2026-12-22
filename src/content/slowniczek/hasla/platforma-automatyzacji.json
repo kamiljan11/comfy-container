@@ -1,0 +1,35 @@
+{
+  "slug": "platforma-automatyzacji",
+  "haslo": "platforma automatyzacji",
+  "en": "automation platform",
+  "inaczej": ["Zapier", "Make", "n8n", "automatyzacja bez kodu", "iPaaS"],
+  "czescMowy": "rzecz.",
+  "krotko": "Narzędzie, w którym z gotowych klocków układasz scenariusz łączący aplikacje, bez pisania programu.",
+  "dluzej": "W takiej platformie wybierasz zdarzenie, które uruchamia scenariusz, na przykład „nowy mail”, i kolejne kroki: zapis do arkusza, wiadomość na komunikatorze, zapytanie do modelu AI. Platforma ma gotowe połączenia z wieloma usługami i pilnuje uruchamiania scenariuszy. Różnią się cenami, liczbą dostępnych połączeń i tym, czy można je uruchomić na własnym serwerze. Przy dużej liczbie zdarzeń koszt rośnie.",
+  "poCo": "Rozumiesz, kiedy wystarczy gotowa platforma, a kiedy potrzebny jest program napisany na zamówienie.",
+  "przyAi": "AI pomoże rozpisać scenariusz krok po kroku i sprawdzić logikę. Ustawienia i klucze wpisujesz sam, a nowy scenariusz uruchom najpierw na kilku danych testowych, zanim dostanie prawdziwe maile klientów.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zautomatyzuj mi zapisy.",
+      "lepiej": "Prowadzę małe studio ceramiki. Chcę, żeby po wypełnieniu formularza zapisu klient dostał potwierdzenie mailem, a ja wiersz w arkuszu i powiadomienie. Rozpisz scenariusz dla platformy automatyzacji (np. Make albo n8n): co jest wyzwalaczem, jakie kroki po kolei, co dzieje się, gdy mail nie wyjdzie. Napisz, co mam przygotować, zanim zacznę.",
+      "dlaczego": "Opisujesz wyzwalacz, efekty i przypadek błędu, więc scenariusz da się zbudować."
+    },
+    {
+      "slabo": "Zapier czy n8n?",
+      "lepiej": "Jestem sama w firmie i chcę automatyzować około 20 zdarzeń dziennie: maile z zamówieniami do arkusza i faktury do księgowej. Porównaj Zapiera, Make i n8n pod kątem trudności obsługi, kosztów przy takiej liczbie zdarzeń i bezpieczeństwa danych klientów. Zaznacz, które informacje o cenach muszę sprawdzić na stronach dostawców.",
+      "dlaczego": "Podajesz skalę i kryteria, więc porównanie ma sens, a ceny sprawdzisz u źródła."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["automatyzacja-procesow", "workflow", "webhook", "no-code", "integracja"],
+  "zrodla": [
+    {
+      "nazwa": "n8n, dokumentacja",
+      "url": "https://docs.n8n.io/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}
