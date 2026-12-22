@@ -34,9 +34,11 @@ describe("ASSET_RELOAD_SCRIPT", () => {
         querySelectorAll: (sel: string) => (sel.includes("script") ? named : links),
         readyState,
       },
+      // settles at once and in order, like a promise that is already done: no waiting in tests
       fetch: (url: string, init: { cache?: string }) => {
         fetched.push(`${init.cache}:${url}`);
-        return Promise.resolve();
+        const ok = !url.includes("gone");
+        return { then: (good: () => void, bad: () => void) => void (ok ? good() : bad()) };
       },
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
@@ -58,13 +60,30 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     { tagName: "SCRIPT" },
   ];
 
-  it("before reloading, fetches the page's own files again past the browser cache", () => {
+  it("when the delay is over, fetches the page's own files past the browser cache, then reloads", () => {
     const page = run(null);
     page.fail(css);
+    expect(page.fetched).toEqual([]); // not at the moment of the failure
+    page.timers[0].fn();
     expect(page.fetched).toEqual([
       "reload:https://example.test/assets/site-abc.css",
       "reload:https://example.test/assets/index-x.js",
     ]);
+    expect(page.reloads()).toBe(1);
+  });
+
+  it("reloads all the same when a file cannot be fetched", () => {
+    const gone = { tagName: "SCRIPT", src: "https://example.test/assets/gone.js" };
+    named.push(gone);
+    try {
+      const page = run(null);
+      page.fail(css);
+      page.timers[0].fn();
+      expect(page.fetched).toHaveLength(3);
+      expect(page.reloads()).toBe(1);
+    } finally {
+      named.pop();
+    }
   });
 
   it("does not fetch anything when it has given up or the page is healthy", () => {

@@ -31,8 +31,9 @@ export const RELOAD_KEY = "asset-reload";
  *   healthy page four times (2026-12-22, found in the owner's Brave).
  * - `vite:preloadError` covers a lazy chunk that is gone: a tab left open across a deploy, then a
  *   click to another page.
- * - Before the reload every file of ours the page names is fetched again past the browser's own
- *   cache (`cache: "reload"`). The host answers a missing /assets/ file with the same one-year
+ * - When the delay is over, every file of ours the page names is first fetched again past the
+ *   browser's own cache (`cache: "reload"`), and the reload follows when those fetches have all
+ *   ended, well or badly (not at the moment of the failure: the deploy window may still be open). The host answers a missing /assets/ file with the same one-year
  *   "immutable" header as a real one, so a browser that asked during the deploy window keeps the
  *   404 and a plain reload gets it again, from its cache (measured 2026-12-22 in the owner's
  *   browser: five scripts "404, from cache" hours after the deploy). The fresh fetch replaces it.
@@ -50,9 +51,11 @@ if(tag==="LINK"&&(t.rel==="stylesheet"||t.rel==="modulepreload"))url=t.href||"";
 return url.indexOf(location.origin+"/assets/")===0?url:"";
 }
 function empty(sheet){try{return !sheet||sheet.cssRules.length===0;}catch(e){return false;}}
-function refetch(){
-var els=document.querySelectorAll('link[rel="stylesheet"],link[rel="modulepreload"],script[src]');
-for(var i=0;i<els.length;i++){var u=assetUrl(els[i]);if(u&&typeof fetch==="function")fetch(u,{cache:"reload"}).catch(function(){});}
+function refetch(done){
+var els=document.querySelectorAll('link[rel="stylesheet"],link[rel="modulepreload"],script[src]'),left=1;
+function one(){left-=1;if(left===0)done();}
+for(var i=0;i<els.length;i++){var u=assetUrl(els[i]);if(u&&typeof fetch==="function"){left+=1;fetch(u,{cache:"reload"}).then(one,one);}}
+one();
 }
 function heal(url){
 if(pending)return;
@@ -65,9 +68,8 @@ if(count<DELAYS.length)sessionStorage.setItem(KEY,(count+1)+":"+since);
 }catch(e){console.warn("[asset-reload] "+url+" failed; no automatic reload (storage unavailable)");return;}
 if(count>=DELAYS.length){console.warn("[asset-reload] "+url+" failed; giving up after "+count+" reloads");return;}
 pending=true;
-refetch();
 console.warn("[asset-reload] "+url+" failed; reloading in "+DELAYS[count]+" ms");
-setTimeout(function(){location.reload();},DELAYS[count]);
+setTimeout(function(){refetch(function(){location.reload();});},DELAYS[count]);
 }
 addEventListener("error",function(e){var u=assetUrl(e.target);if(u)heal(u);},true);
 function scan(){
