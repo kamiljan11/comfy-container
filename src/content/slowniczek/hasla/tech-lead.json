@@ -1,0 +1,46 @@
+{
+  "slug": "tech-lead",
+  "haslo": "tech lead",
+  "en": "tech lead",
+  "wymowa": "tek lid",
+  "inaczej": [
+    "technical lead",
+    "team lead",
+    "lider techniczny"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Główny programista projektu: decyduje o technicznych rozwiązaniach i pilnuje jakości kodu w zespole.",
+  "dluzej": "To doświadczona osoba w zespole, która wybiera sposób rozwiązania zadań, sprawdza kod innych i tłumaczy decyzje techniczne reszcie zespołu. Zwykle sama też programuje. Nie jest tym samym co kierownik projektu, bo ten pilnuje terminów i budżetu, ani co CTO, który odpowiada za technologię w całej firmie. W małych zespołach role te bywają połączone.",
+  "poCo": "Wiesz, do kogo kierować pytania o to, dlaczego coś jest zrobione w dany sposób, i kto odpowiada za jakość kodu.",
+  "przyAi": "Gdy AI napisze kod, ktoś musi ocenić, czy pasuje do projektu. Tę rolę pełni tech lead, więc w projekcie z AI zapytaj, kto sprawdza kod, zanim trafi do głównej wersji.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Kto za co odpowiada?",
+      "lepiej": "Zamawiam aplikację w software housie. Dostałem listę ról w zespole: tech lead, kierownik projektu, programiści i tester. Wyjaśnij prostym językiem, za co odpowiada każda z nich i do kogo pójdę z pytaniem o opóźnienie, a do kogo o przyczynę błędu. Dobry wynik to krótka tabela.",
+      "dlaczego": "Prosisz o tabelę z pytaniami do ról, więc wiesz, do kogo pisać."
+    },
+    {
+      "slabo": "Jak ocenić tech leada?",
+      "lepiej": "Rozmawiam z kandydatem na tech leada do mojego projektu. Jestem właścicielem firmy i nie programuję. Ułóż 6 pytań, po których poznam, czy rozumie wymagania biznesu i potrafi tłumaczyć decyzje techniczne bez żargonu. Przy każdym napisz, jakiej odpowiedzi szukam.",
+      "dlaczego": "Prosisz o kryteria odpowiedzi, więc możesz ocenić kandydata bez wiedzy technicznej."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "cto",
+    "product-manager",
+    "architekt",
+    "backend-developer",
+    "frontend-developer"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Lead programmer",
+      "url": "https://en.wikipedia.org/wiki/Lead_programmer"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

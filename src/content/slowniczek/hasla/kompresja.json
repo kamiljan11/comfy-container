@@ -1,0 +1,53 @@
+{
+  "slug": "kompresja",
+  "haslo": "kompresja",
+  "en": "compression",
+  "inaczej": [
+    "kompresja plików",
+    "pakowanie plików"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zmniejszanie rozmiaru pliku, żeby zajmował mniej miejsca i szybciej się wysyłał.",
+  "dluzej": "Kompresja wykorzystuje powtarzalność w danych. Bezstratna (np. ZIP, PNG) zapisuje to samo krócej, a po rozpakowaniu dostajesz identyczny plik. Stratna (np. JPG, MP3, wideo) usuwa szczegóły, których oko lub ucho prawie nie zauważa, więc plik jest znacznie mniejszy, ale usuniętego nie odzyskasz. Zbyt mocna kompresja stratna daje zdjęcie z widocznymi kwadracikami.",
+  "poCo": "Wiesz, czemu jedno zdjęcie waży 200 KB, a drugie 8 MB, i jak zmniejszyć plik bez psucia go.",
+  "przyAi": "Czaty mają limity rozmiaru plików, więc skompresowany plik łatwiej się mieści. Przy zdjęciach z tekstem do odczytu zbyt mocna kompresja może pogorszyć wynik, więc sprawdź, czy tekst dalej jest czytelny.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Plik jest za duży.",
+      "lepiej": "Chcę wgrać do czatu zdjęcie faktury, ale plik jest za duży. Nie znam się na obróbce zdjęć. Podaj proste sposoby zmniejszenia rozmiaru na telefonie lub komputerze i napisz, jak sprawdzić, że tekst na fakturze jest dalej czytelny. Wynik daj w trzech krokach.",
+      "dlaczego": "Dodajesz wymóg czytelności tekstu, więc kompresja nie zepsuje zdjęcia."
+    },
+    {
+      "slabo": "Strona wolno się wczytuje.",
+      "lepiej": "Moja strona z galerią wczytuje się wolno, bo zdjęcia mają po kilka megabajtów. Prowadzę pracownię fotograficzną i zależy mi na jakości. Wyjaśnij różnicę między kompresją stratną i bezstratną i zaproponuj ustawienia, które zmniejszą pliki przy niewidocznej dla oka stracie jakości.",
+      "dlaczego": "Podajesz priorytet jakości, więc AI dobiera kompromis zamiast największej kompresji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Na stronie pomaga format WebP i zmniejszenie zdjęć do rozmiaru, w jakim są wyświetlane. Od wagi zdjęć zależy szybkość wczytywania strony."
+    }
+  ],
+  "powiazane": [
+    "archiwum-zip",
+    "format-obrazu",
+    "rozdzielczosc-i-dpi",
+    "grafika-wektorowa-i-rastrowa",
+    "plik-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Data compression",
+      "url": "https://en.wikipedia.org/wiki/Data_compression"
+    },
+    {
+      "nazwa": "Wikipedia: Lossy compression",
+      "url": "https://en.wikipedia.org/wiki/Lossy_compression"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

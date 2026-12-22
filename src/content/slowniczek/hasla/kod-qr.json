@@ -1,0 +1,45 @@
+{
+  "slug": "kod-qr",
+  "haslo": "kod QR",
+  "en": "QR code",
+  "inaczej": [
+    "QR",
+    "kod kreskowy 2D",
+    "QR code"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Kwadratowy wzór, który telefon odczytuje aparatem i zamienia na tekst, najczęściej adres strony.",
+  "dluzej": "Wzór zapisuje ciąg znaków (adres strony, numer telefonu, dane do płatności) jako układ czarnych i białych kwadratów. Zawiera też dane do korekcji błędów, więc często da się go odczytać mimo zabrudzenia lub zasłonięcia fragmentu. Sam kod niczego nie robi: aparat zamienia go na tekst, a telefon proponuje, co z nim zrobić. Dlatego trzeba sprawdzić adres, zanim wejdziesz, bo oszuści potrafią nakleić własny kod na prawdziwy.",
+  "poCo": "Wiesz, że kod QR to tylko zapisany adres lub tekst, i umiesz go bezpiecznie sprawdzić przed otwarciem.",
+  "przyAi": "AI potrafi wygenerować kod do wizytówki lub menu, ale to Ty decydujesz, dokąd prowadzi. Poproś, żeby adres był stały i krótki, i sprawdź kod telefonem, zanim trafi do druku.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób kod QR do menu.",
+      "lepiej": "Prowadzę kawiarnię i chcę kod QR do menu na stolikach. Napisz, jak zrobić taki kod, który nie przestanie działać, gdy zmienię menu w przyszłości, i jak go przetestować przed drukiem. Wyjaśnij prostym językiem różnicę między kodem prowadzącym do pliku a kodem prowadzącym do strony, i co wybrać dla mnie.",
+      "dlaczego": "Podajesz zastosowanie i problem zmian, więc dostajesz rozwiązanie na lata."
+    },
+    {
+      "slabo": "Czy ten kod jest bezpieczny?",
+      "lepiej": "Dostałem w liście kod QR z prośbą o zeskanowanie, żeby potwierdzić dane w banku. Wypisz, na co patrzeć, zanim zeskanuję, i jak sprawdzić adres, do którego prowadzi, zanim go otworzę. Podaj też, co zrobić, jeśli już wszedłem na stronę i wpisałem dane.",
+      "dlaczego": "Pytasz o działanie przed i po incydencie, więc masz plan awaryjny."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "phishing",
+    "url-i-https",
+    "bramka-platnosci",
+    "oszustwo-z-ai",
+    "przekierowanie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: QR code",
+      "url": "https://en.wikipedia.org/wiki/QR_code"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

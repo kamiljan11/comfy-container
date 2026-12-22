@@ -1,0 +1,54 @@
+{
+  "slug": "wersja-demo",
+  "haslo": "wersja demo",
+  "en": "demo version",
+  "inaczej": [
+    "demo",
+    "makieta klikalna",
+    "wersja pokazowa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wersja do pokazania lub wypróbowania: makieta, w której część rzeczy jest udawana, albo okrojony program z ograniczeniami.",
+  "dluzej": "Można w niej kliknąć przyciski i przejść przez ekrany, ale to, co dzieje się w środku, bywa na niby: lista klientów jest wpisana na sztywno, a płatność nie dzieje się naprawdę. Służy do tego, żeby zobaczyć pomysł i powiedzieć, co zmienić, zanim ktoś zapłaci za całą budowę. Do prawdziwej pracy się nie nadaje. Demo bywa też okrojoną wersją gotowego programu, na przykład z limitem czasu albo bez zapisu, żebyś sprawdził go przed zakupem.",
+  "poCo": "Wiesz, czego możesz oczekiwać od pokazu: obrazu pomysłu, a nie gotowego produktu.",
+  "przyAi": "Z AI łatwo zrobić wersję demo w jeden dzień, ale łatwo też wziąć ją za gotowy produkt. Zapytaj AI, które części są prawdziwe, a które udawane, i zapisz tę listę przed pokazem.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi demo.",
+      "lepiej": "Prowadzę małą firmę sprzątającą i chcę pokazać wspólnikowi pomysł na stronę z rezerwacją. Zbuduj wersję demo, w której można kliknąć wybór terminu i dostać potwierdzenie, ale nic nie musi się naprawdę zapisywać. Na końcu wypisz, co w tej wersji jest udawane. Pokażę ją jutro na spotkaniu.",
+      "dlaczego": "Prosisz o listę rzeczy udawanych, więc nikt nie weźmie pokazu za gotowy produkt."
+    },
+    {
+      "slabo": "Co jest prawdziwe?",
+      "lepiej": "Dostałem od wykonawcy wersję demo mojej strony. Wygląda dobrze i wszystko się klika. Jestem właścicielem sklepu. Ułóż mi 8 pytań, po których dowiem się, co w niej działa naprawdę, a co jest tylko na pokaz. Powód: chcę wiedzieć, ile pracy zostało, zanim zapłacę kolejną część.",
+      "dlaczego": "Prosisz o pytania, które rozróżniają pokaz od działania, więc widzisz, ile zostało do zrobienia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Wersja demo często ma dane wpisane na sztywno i nie łączy się z prawdziwą bazą ani płatnościami, więc nie można jej po prostu wypuścić do klientów."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Przejście od demo do produktu to osobna praca: prawdziwa baza, logowanie, obsługa błędów i testy, często większa niż samo zbudowanie pokazu."
+    }
+  ],
+  "powiazane": [
+    "prototyp",
+    "mvp",
+    "poc",
+    "demo",
+    "wireframe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Software prototyping",
+      "url": "https://en.wikipedia.org/wiki/Software_prototyping"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

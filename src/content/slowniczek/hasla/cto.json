@@ -1,0 +1,46 @@
+{
+  "slug": "cto",
+  "haslo": "CTO",
+  "en": "CTO",
+  "wymowa": "si-ti-ou",
+  "inaczej": [
+    "dyrektor techniczny",
+    "chief technology officer",
+    "dyrektor ds. technologii"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Dyrektor techniczny: osoba w firmie odpowiedzialna za wybory technologiczne i kierunek rozwoju produktu.",
+  "dluzej": "Skrót od chief technology officer. CTO decyduje, na jakich technologiach firma buduje produkt, jak ma wyglądać jego architektura i jak duży zespół techniczny jest potrzebny. W małej firmie bywa też głównym programistą, w dużej zarządza innymi liderami. Zakres obowiązków różni się między firmami, bo nie ma jednej definicji.",
+  "poCo": "Wiesz, z kim rozmawiać o architekturze i ryzyku technicznym, i że oferta od software house’u powinna mieć takiego rozmówcę.",
+  "przyAi": "AI może pomóc przygotować się do rozmowy z CTO: ułoży pytania o ryzyka i koszty. Jeśli nie masz własnego, poproś dostawcę o osobę techniczną, która odpowie na takie pytania wprost.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Przygotuj mnie do rozmowy.",
+      "lepiej": "Jutro spotykam się z CTO software house’u, który ma zbudować naszą aplikację. Jestem właścicielem firmy handlowej i nie znam technologii. Ułóż 8 pytań o ryzyka, wybór technologii i koszty utrzymania oraz krótko wyjaśnij, po co każde. Dobry wynik pozwoli mi zrozumieć odpowiedzi.",
+      "dlaczego": "Podajesz rolę i cel, więc pytania są zrozumiałe i do rozmowy."
+    },
+    {
+      "slabo": "Czy potrzebuję CTO?",
+      "lepiej": "Prowadzę start-up z pomysłem na aplikację dla firm kurierskich i zamawiam budowę u zewnętrznej firmy. Nie mam w zespole nikogo technicznego. Wyjaśnij, co robi CTO, kiedy opłaca się go zatrudnić, a kiedy wystarczy konsultant na kilka godzin. Dobry wynik zawiera jedno zalecenie dla mojego przypadku.",
+      "dlaczego": "Podajesz sytuację, więc dostajesz zalecenie, a nie definicję."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "architekt",
+    "tech-lead",
+    "product-manager",
+    "software-house",
+    "architektura-systemu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Chief technology officer",
+      "url": "https://en.wikipedia.org/wiki/Chief_technology_officer"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

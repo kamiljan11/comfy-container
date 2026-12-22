@@ -1,0 +1,49 @@
+{
+  "slug": "automatyzacja-marketingu",
+  "haslo": "automatyzacja marketingu",
+  "en": "marketing automation",
+  "inaczej": [
+    "automatyzacja kampanii",
+    "drip campaign"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Oprogramowanie, które samo wysyła wiadomości i reaguje na zachowanie klienta według reguł, które wcześniej ustawisz.",
+  "dluzej": "Reguła ma postać: gdy zdarzy się X, zrób Y. Ktoś pobrał darmowy poradnik, więc dostaje serię trzech maili. Ktoś odwiedził stronę z cennikiem, więc dostaje oznaczenie w bazie klientów, a handlowiec powiadomienie. Program zapisuje, co dana osoba zrobiła, i na tej podstawie przypisuje jej punkty albo przenosi ją do innej grupy. Działa tak dobrze, jak dane i reguły. Źle ustawiona wysyła niedopasowane wiadomości do wielu osób naraz.",
+  "poCo": "Wiesz, co da się zautomatyzować w kontaktach z klientami i gdzie nadal potrzebny jest człowiek.",
+  "przyAi": "AI pomoże zaprojektować sekwencję, napisać treści i opisać reguły, ale ich działanie testujesz sam na kilku próbnych kontaktach. Błąd w regule trafia do wszystkich odbiorców naraz.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zautomatyzuj mi marketing.",
+      "lepiej": "Prowadzę szkołę językową i dostaję około 20 zapytań miesięcznie z formularza na stronie. Dziś odpisuję ręcznie po 2-3 dniach. Zaproponuj prostą automatyzację: co ma się stać po wysłaniu formularza, co po trzech dniach bez odpowiedzi i kiedy sprawa ma trafić do mnie. Opisz każdą regułę zdaniem „gdy…, to…” i wskaż miejsca, gdzie lepiej odezwać się osobiście.",
+      "dlaczego": "Podajesz skalę i obecny sposób pracy, więc automatyzacja jest proporcjonalna."
+    },
+    {
+      "slabo": "Napisz sekwencję maili.",
+      "lepiej": "Sprzedaję kurs fotografii dla początkujących. Osoba, która pobrała darmowy poradnik, ma dostać trzy maile w ciągu tygodnia. Napisz je: pierwszy z podziękowaniem i jedną praktyczną wskazówką, drugi z krótką historią, trzeci z zaproszeniem na kurs. Każdy do 120 słów, w tonie życzliwego nauczyciela, z linkiem do rezygnacji.",
+      "dlaczego": "Podajesz rolę każdego maila, długość i ton, więc seria jest spójna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Lead scoring: punkty za działania (otwarty mail, wizyta na cenniku) i próg, po którym lead trafia do sprzedaży. Progi trzeba okresowo sprawdzać na faktycznych wynikach."
+    }
+  ],
+  "powiazane": [
+    "e-mail-marketing",
+    "crm",
+    "lead",
+    "platforma-automatyzacji",
+    "wyzwalacz-i-akcja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Marketing automation”",
+      "url": "https://en.wikipedia.org/wiki/Marketing_automation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

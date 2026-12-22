@@ -1,0 +1,52 @@
+{
+  "slug": "srodowisko-uruchomieniowe",
+  "haslo": "środowisko uruchomieniowe",
+  "en": "runtime",
+  "inaczej": [
+    "środowisko wykonawcze"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który uruchamia Twój kod i dostarcza mu to, czego potrzebuje do pracy, na przykład Node.js albo Python.",
+  "dluzej": "Kod napisany w języku takim jak JavaScript czy Python sam się nie uruchomi. Potrzebuje programu, który go wykona: dla JavaScriptu poza przeglądarką jest to Node.js, dla Pythona interpreter Pythona. Każde takie środowisko ma wersje, a projekt bywa napisany pod konkretną. Gdy na serwerze stoi inna wersja niż u autora, pojawia się błąd o nieobsługiwanej wersji albo brakującej funkcji. To coś innego niż środowisko testowe czy produkcyjne, czyli miejsce, w którym program działa.",
+  "poCo": "Gdy pojawia się błąd o wersji, wiesz, że chodzi o program uruchamiający kod, i umiesz sprawdzić jego wersję.",
+  "przyAi": "AI pisze kod pod jakąś wersję środowiska i nie zawsze o niej wspomni. Podaj w prośbie wersję, którą masz albo którą oferuje Twój hosting, i poproś o kod, który na niej działa.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie działa mi ten program.",
+      "lepiej": "Uruchamiam na swoim komputerze projekt zbudowany z pomocą AI i dostaję błąd o niewłaściwej wersji Node. Wklejam komunikat niżej. Wyjaśnij prostym językiem, czym jest wersja Node i skąd ten błąd, a potem podaj krok po kroku, jak sprawdzić moją wersję i jak zainstalować wymaganą, żeby nie zepsuć innych programów na komputerze.",
+      "dlaczego": "Wklejony komunikat i prośba o sprawdzenie wersji dają konkretne polecenia."
+    },
+    {
+      "slabo": "Jaki hosting wybrać?",
+      "lepiej": "Mam małą aplikację napisaną w Pythonie z pomocą AI i szukam taniego hostingu. Wypisz, co mam sprawdzić u dostawcy w sprawie środowiska uruchomieniowego: czy obsługuje Pythona, w jakich wersjach i czy mogę zainstalować własne biblioteki. Daj to jako krótką listę pytań do wysłania na czacie wsparcia.",
+      "dlaczego": "Dostajesz gotową listę pytań do dostawcy, która zawęża wybór."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W produkcji wersję środowiska przypina się w pliku projektu albo w obrazie kontenera, żeby komputer autora, testy i serwer działały na tej samej wersji."
+    }
+  ],
+  "powiazane": [
+    "kompilator-i-interpreter",
+    "srodowisko",
+    "python",
+    "kontenery",
+    "npm"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Runtime system",
+      "url": "https://en.wikipedia.org/wiki/Runtime_system"
+    },
+    {
+      "nazwa": "Node.js, strona projektu",
+      "url": "https://nodejs.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

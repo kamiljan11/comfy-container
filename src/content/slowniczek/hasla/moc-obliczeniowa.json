@@ -1,0 +1,53 @@
+{
+  "slug": "moc-obliczeniowa",
+  "haslo": "moc obliczeniowa (compute)",
+  "en": "compute",
+  "inaczej": [
+    "compute",
+    "zasoby obliczeniowe"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ilość obliczeń, jaką komputery mogą wykonać w danym czasie. AI potrzebuje jej ogromnie dużo do uczenia i do każdej odpowiedzi.",
+  "dluzej": "Model AI to ogromna liczba działań na liczbach. Trzeba je wykonać zarówno podczas uczenia modelu, jak i przy każdej odpowiedzi. Moc do tych obliczeń dają wyspecjalizowane chipy zebrane w centrach danych, które kosztują i zużywają prąd. W wiadomościach „wyścig o moc obliczeniową” oznacza walkę firm o te chipy i o miejsca, gdzie można je zasilić i chłodzić.",
+  "poCo": "Rozumiesz, dlaczego firmy podpisują wielomiliardowe umowy na chipy i dlaczego AI ma limity i cennik.",
+  "przyAi": "Limity wiadomości, czas oczekiwania i wyższe ceny większych modeli wynikają z kosztu mocy obliczeniowej. Przy prostych zadaniach wybierz mniejszy model, a duży zachowaj na trudne.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu limit wiadomości?",
+      "lepiej": "Używam płatnego czatu AI i co kilka godzin dostaję komunikat o limicie. Wyjaśnij prostym językiem, jak moc obliczeniowa wiąże się z limitami i z tym, że większe modele zużywają ich więcej. Podaj trzy sposoby, żeby w pracy zawodowej wykorzystać limit rozsądniej, na przykład wybierając mniejszy model do prostych zadań.",
+      "dlaczego": "Pytasz o realny problem, więc dostajesz powód i wskazówki, a nie definicję."
+    },
+    {
+      "slabo": "Wyjaśnij wiadomość z gazety.",
+      "lepiej": "Czytam artykuł, w którym firma podpisała umowę na dostęp do dużej mocy obliczeniowej na kilka lat. Wklejam fragment niżej. Wyjaśnij prostym językiem, co dokładnie kupiła, czym to różni się od zakupu zwykłych komputerów i dlaczego takie umowy są tak duże. Na końcu zaznacz, czego z tekstu nie da się wywnioskować.",
+      "dlaczego": "Prosisz o rozróżnienia i o zaznaczenie granic wiedzy, więc nie dostajesz zgadywania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W praktyce zespoły rozróżniają moc potrzebną do uczenia (jednorazowo duża) i do odpowiadania użytkownikom (mała na zapytanie, ale stała i rosnąca z liczbą użytkowników)."
+    }
+  ],
+  "powiazane": [
+    "chip-ai",
+    "centrum-danych",
+    "gpu",
+    "zuzycie-energii-ai",
+    "trenowanie-modelu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Computational resource",
+      "url": "https://en.wikipedia.org/wiki/Computational_resource"
+    },
+    {
+      "nazwa": "IEA: Energy and AI",
+      "url": "https://www.iea.org/reports/energy-and-ai"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

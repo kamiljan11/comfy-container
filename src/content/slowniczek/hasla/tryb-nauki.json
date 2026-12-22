@@ -1,0 +1,48 @@
+{
+  "slug": "tryb-nauki",
+  "haslo": "tryb nauki (korepetytor AI)",
+  "en": "study mode, guided learning",
+  "inaczej": [
+    "study mode",
+    "guided learning",
+    "tryb korepetytora"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ustawienie czatu, w którym AI prowadzi Cię pytaniami krok po kroku, zamiast od razu podawać gotowy wynik.",
+  "dluzej": "Zwykły czat po zadaniu pytania podaje odpowiedź. W trybie nauki asystent zachowuje się jak korepetytor: pyta, co już wiesz, rozbija zadanie na etapy, podpowiada, sprawdza Twoje odpowiedzi i prosi o własne rozwiązanie. Podobne funkcje mają różne czaty, pod różnymi nazwami, a w niektórych da się to ustawić własną instrukcją. Sens jest taki, że samodzielne przypominanie i rozwiązywanie zadań lepiej utrwala wiedzę niż czytanie gotowej odpowiedzi.",
+  "poCo": "Uczysz się z AI tak, żeby naprawdę rozumieć, a nie tylko przepisać gotowe rozwiązanie.",
+  "przyAi": "Jeśli chcesz coś zrozumieć, powiedz to wprost i poproś o pytania zamiast odpowiedzi. Jeśli zależy Ci na szybkim wyniku, wyłącz ten tryb albo napisz, że chcesz gotową odpowiedź.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wytłumacz mi ułamki.",
+      "lepiej": "Jestem rodzicem ucznia klasy 6 i chcę pomóc córce w ułamkach, ale nie umiem tego wytłumaczyć. Działaj jak cierpliwy korepetytor: zacznij od pytania, co córka już wie, potem dawaj jedno zadanie naraz i podpowiedzi zamiast wyników. Gdy zrobi błąd, zapytaj, jak do niego doszła. Tłumacz prostymi słowami.",
+      "dlaczego": "Prosisz o podpowiedzi i pytania zamiast wyników, więc uczeń sam dochodzi do rozwiązania."
+    },
+    {
+      "slabo": "Rozwiąż to zadanie.",
+      "lepiej": "Przygotowuję się do egzaminu zawodowego z rachunkowości i utknąłem na zadaniu, które wklejam niżej. Prowadź mnie pytaniami i dawaj po jednej wskazówce, gdy utknę. Wynik podaj dopiero na końcu, żebym mógł się sprawdzić.",
+      "dlaczego": "Prosisz o wskazówki i wynik na końcu, więc ćwiczysz, a potem weryfikujesz siebie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "prompt-systemowy",
+    "czatbot",
+    "inzynieria-promptow",
+    "iteracja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Intelligent tutoring system",
+      "url": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system"
+    },
+    {
+      "nazwa": "Wikipedia: Testing effect",
+      "url": "https://en.wikipedia.org/wiki/Testing_effect"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

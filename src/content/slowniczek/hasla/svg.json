@@ -1,0 +1,54 @@
+{
+  "slug": "svg",
+  "haslo": "SVG",
+  "en": "Scalable Vector Graphics",
+  "wymowa": "es-fau-gie",
+  "inaczej": [
+    "Scalable Vector Graphics",
+    "grafika SVG"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Format obrazu zapisanego jako opis kształtów, linii i kolorów, dzięki któremu logo i ikony są ostre przy każdym powiększeniu.",
+  "dluzej": "Plik SVG to tekst z opisem kształtów, linii i kolorów. Przeglądarka rysuje go na ekranie, więc obraz zostaje ostry po powiększeniu, a plik bywa bardzo mały. Format pasuje do logo, ikon i prostych ilustracji. Zdjęcia lepiej zapisać w innym formacie. Skoro SVG jest tekstem, AI potrafi go napisać, a Ty możesz zmienić kolor czy napis w edytorze.",
+  "poCo": "Wiesz, w jakim formacie prosić o logo i ikony na stronę i dlaczego AI umie je „narysować”.",
+  "przyAi": "AI tworzy SVG, pisząc jego kod, więc dobrze radzi sobie z prostymi kształtami i gorzej ze złożonymi ilustracjami. Zamawiając ikonę, opisz kształt, kolory i rozmiar.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób mi logo.",
+      "lepiej": "Prowadzę małą pracownię ceramiki o nazwie „Glina”. Potrzebuję prostego znaku w formacie SVG na stronę: kontur dzbanka, jeden kolor (#8E2A1E) i przezroczyste tło. Podaj kod SVG i napisz, jak go zapisać jako plik. To wstępny pomysł, więc daj dwa warianty kształtu dzbanka.",
+      "dlaczego": "Podajesz format, kolor i tło, więc dostajesz plik gotowy do wstawienia na stronę."
+    },
+    {
+      "slabo": "Logo się rozmywa.",
+      "lepiej": "Logo na mojej stronie jest rozmyte na dużych ekranach. Mam je jako plik .png. Wyjaśnij, czy w takiej sytuacji pomoże SVG, jak poprosić grafika o wersję wektorową i na co zwrócić uwagę przy odbiorze plików. Pisz prostym językiem.",
+      "dlaczego": "Prosisz o wyjaśnienie i listę rzeczy do sprawdzenia, więc wiesz, co zamówić u grafika."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "SVG można wstawić wprost do strony i stylować CSS-em albo animować. Plik z obcego źródła może zawierać skrypty, więc przed wgraniem na stronę trzeba go oczyścić."
+    }
+  ],
+  "powiazane": [
+    "grafika-wektorowa-i-rastrowa",
+    "format-obrazu",
+    "rozdzielczosc-i-dpi",
+    "css",
+    "html-i-javascript"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: SVG",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG"
+    },
+    {
+      "nazwa": "W3C: Scalable Vector Graphics",
+      "url": "https://www.w3.org/Graphics/SVG/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

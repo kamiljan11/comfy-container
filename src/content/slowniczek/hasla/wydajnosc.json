@@ -1,0 +1,50 @@
+{
+  "slug": "wydajnosc",
+  "haslo": "wydajność i optymalizacja",
+  "en": "performance, optimization",
+  "inaczej": [
+    "optymalizacja",
+    "performance",
+    "szybkość strony"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wydajność mówi, jak szybko i sprawnie coś działa, a optymalizacja to poprawianie tego po znalezieniu, co spowalnia.",
+  "dluzej": "Strona lub program bywa wolny z konkretnych powodów: zbyt duże obrazy, zbyt wiele zapytań do bazy danych, ciężki kod, za słaby serwer. Optymalizacja zaczyna się od pomiaru, czyli ustalenia, co dokładnie zajmuje czas. Dopiero potem poprawia się to miejsce. Poprawianie na ślepo często zmienia kod, a szybkości nie zmienia.",
+  "poCo": "Wiesz, że „przyspieszcie stronę” jest za mało konkretne, i potrafisz zapytać o pomiar przed i po zmianie.",
+  "przyAi": "AI chętnie „optymalizuje” kod bez pomiaru i potrafi go skomplikować. Poproś, żeby najpierw wskazała podejrzane miejsce i sposób sprawdzenia, a po zmianie porównaj czasy.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przyspiesz moją stronę.",
+      "lepiej": "Mam stronę firmową na WordPressie, która otwiera się około pięciu sekund na telefonie. Zdjęcia robię aparatem i wgrywam bez zmniejszania. Wymień trzy najbardziej prawdopodobne przyczyny w kolejności od najtańszej do naprawienia i napisz, jak sprawdzić każdą z nich narzędziem pomiarowym. Dobry wynik to lista kroków dla osoby nietechnicznej.",
+      "dlaczego": "Opis objawu i prośba o sposób sprawdzenia dają diagnozę zamiast ogólnych rad."
+    },
+    {
+      "slabo": "Zoptymalizuj ten kod.",
+      "lepiej": "Wklejam funkcję, która liczy raport sprzedaży i działa około minuty przy dziesięciu tysiącach zamówień. Najpierw wskaż, które miejsce prawdopodobnie zajmuje najwięcej czasu i jak to zmierzyć. Potem zaproponuj najmniejszą zmianę, która pomoże, i wyjaśnij, jak sprawdzić, że wynik raportu się nie zmienił.",
+      "dlaczego": "Pomiar i sprawdzenie poprawności chronią przed „szybszym”, ale błędnym kodem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy dużym ruchu liczy się też skalowanie (więcej serwerów), pamięć podręczna i ograniczanie opóźnień w całym łańcuchu, a nie w jednej funkcji."
+    }
+  ],
+  "powiazane": [
+    "core-web-vitals",
+    "cache",
+    "waskie-gardlo",
+    "skalowalnosc",
+    "opoznienie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Program optimization",
+      "url": "https://en.wikipedia.org/wiki/Program_optimization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

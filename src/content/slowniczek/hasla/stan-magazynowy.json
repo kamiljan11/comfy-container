@@ -1,0 +1,54 @@
+{
+  "slug": "stan-magazynowy",
+  "haslo": "stan magazynowy",
+  "en": "inventory",
+  "inaczej": [
+    "stan zapasów",
+    "stany magazynowe",
+    "dostępność produktu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Informacja, ile sztuk danego towaru masz w tej chwili na półce.",
+  "dluzej": "W sklepie internetowym stan magazynowy decyduje, czy klient może kupić produkt i czy widzi „dostępny”. Liczba maleje po zakupie, a rośnie po dostawie albo zwrocie. Kłopot zaczyna się, gdy towar sprzedaje się w kilku miejscach naraz (sklep, hurtownia, portal aukcyjny) i liczby nie są wyrównywane na bieżąco: można sprzedać coś, czego już nie ma. Dlatego sklep często łączy się z programem magazynowym, który jest jednym źródłem prawdy o liczbie sztuk.",
+  "poCo": "Rozumiesz, czemu zdarza się sprzedać coś, czego nie ma, i o co poprosić przy łączeniu sklepu z magazynem.",
+  "przyAi": "AI napisze program łączący sklep z magazynem, ale zachowanie przy braku towaru i przy dwóch kupujących naraz musisz jej opisać. Podaj reguły: co pokazać klientowi i kiedy odjąć sztukę.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Podłącz magazyn do sklepu.",
+      "lepiej": "Mam sklep z kosmetykami naturalnymi, a towar trzymam w arkuszu, który aktualizuję ręcznie raz dziennie. Czasem sprzedaję produkt, którego już nie ma. Zaproponuj prosty sposób na aktualizację stanów po każdym zamówieniu bez kupowania drogiego systemu: opisz kroki i ryzyka, a na koniec napisz, kiedy ten sposób przestanie wystarczać.",
+      "dlaczego": "Opisujesz obecny sposób pracy i ograniczenie kosztu, więc rada jest proporcjonalna."
+    },
+    {
+      "slabo": "Co jeśli towar się skończy?",
+      "lepiej": "Opisz mi zasady, które powinienem ustalić dla stanu magazynowego w sklepie z rowerami: co widzi klient, gdy zostaje jedna sztuka, co gdy dwie osoby kupują ją w tej samej chwili i po jakim czasie koszyk traci rezerwację. Dla każdej sytuacji podaj dwie opcje z plusami i minusami, żebym wybrał rozsądnie.",
+      "dlaczego": "Prosisz o opcje z plusami i minusami, więc to Ty podejmujesz decyzję."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Rezerwacja sztuk na czas płatności i zmiana stanu w jednej transakcji w bazie zapobiegają sprzedaży tej samej sztuki dwa razy."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Stany między systemami (sklep, ERP, portal aukcyjny) wyrównuje się zdarzeniami lub okresowym uzgadnianiem, bo żadne połączenie nie gwarantuje zgodności w każdej sekundzie."
+    }
+  ],
+  "powiazane": [
+    "erp",
+    "sklep-internetowy",
+    "koszyk-i-kasa",
+    "integracja",
+    "baza-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Inventory”",
+      "url": "https://en.wikipedia.org/wiki/Inventory"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

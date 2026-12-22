@@ -1,0 +1,49 @@
+{
+  "slug": "lokalizacja-danych",
+  "haslo": "lokalizacja danych",
+  "en": "data residency",
+  "inaczej": [
+    "rezydencja danych",
+    "data residency",
+    "lokalizacja serwerów"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Informacja, w jakim kraju lub regionie fizycznie leżą i są przetwarzane Twoje dane.",
+  "dluzej": "Dane trafiają na serwery w konkretnym miejscu, a to wpływa na to, jakie prawo je obejmuje. Przekazanie danych osobowych poza Europejski Obszar Gospodarczy jest dozwolone tylko na warunkach z rozdziału V RODO, na przykład do kraju uznanego przez Komisję Europejską za bezpieczny albo na podstawie standardowych klauzul umownych. Warto sprawdzić osobno miejsce przechowywania, miejsce przetwarzania, kopie zapasowe i dostęp pomocy technicznej, bo bywają w różnych krajach.",
+  "poCo": "Wiesz, o co zapytać dostawcę chmury lub AI, gdy klient wymaga, żeby dane zostały w Unii.",
+  "przyAi": "Wielu dostawców AI pozwala wybrać region, w którym dane są przechowywane lub przetwarzane. Sprawdź to w ofercie, bo często dotyczy to tylko planów firmowych.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Gdzie są moje dane?",
+      "lepiej": "Wybieram narzędzie AI do obsługi klientów mojej firmy w Polsce i dane klientów mają zostać w Unii Europejskiej. Przygotuj listę pytań do dostawcy o lokalizację danych: gdzie są przechowywane, gdzie przetwarzane przy odpowiedzi, gdzie kopie zapasowe i kto ma dostęp z zewnątrz Unii. Dopisz, co oznaczają typowe odpowiedzi.",
+      "dlaczego": "Rozdzielasz przechowywanie, przetwarzanie i dostęp, więc pytania do dostawcy są precyzyjne."
+    },
+    {
+      "slabo": "Klient chce danych w UE.",
+      "lepiej": "Jestem właścicielem software house'u i klient z sektora finansowego wpisał do umowy wymóg, że dane mają pozostać w UE. Wymieniam nasze usługi: hosting, baza, narzędzie do wysyłki maili i model AI przez API. Zrób tabelę: usługa, pytanie o lokalizację, co sprawdzić w dokumentacji. Zaznacz, gdzie nie jestem pewien odpowiedzi.",
+      "dlaczego": "Dajesz listę usług i oczekiwaną formę, więc dostajesz gotowy arkusz do sprawdzenia dostawców."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "rodo",
+    "chmura",
+    "centrum-danych",
+    "zgodnosc-compliance",
+    "administrator-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "EUR-Lex: RODO, rozdział V (przekazywanie danych)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "nazwa": "Wikipedia: Data localization",
+      "url": "https://en.wikipedia.org/wiki/Data_localization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

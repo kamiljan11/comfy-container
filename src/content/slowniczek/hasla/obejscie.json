@@ -1,0 +1,50 @@
+{
+  "slug": "obejscie",
+  "haslo": "obejście",
+  "en": "workaround",
+  "inaczej": [
+    "workaround",
+    "łatka tymczasowa",
+    "półśrodek"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób, który omija problem, ale nie usuwa jego przyczyny.",
+  "dluzej": "Gdy coś nie działa, można naprawić przyczynę albo zbudować drogę dookoła niej. Obejście daje szybki efekt, bo program znów robi to, czego od niego chcesz. Przyczyna zostaje w kodzie, więc problem może wrócić w innym miejscu, a samo obejście trzeba pamiętać i utrzymywać. Na krótką metę bywa rozsądne.",
+  "poCo": "Wiesz, o co zapytać, gdy dostajesz „działa” po zmianie: czy to naprawa, czy obejście, i co stanie się później.",
+  "przyAi": "AI, ścigając błąd, często proponuje obejście, bo tak najszybciej sprawi, że program lub testy znów przechodzą. Zapytaj, jaka jest przyczyna i co zostaje nienaprawione, a obejście oznacz w kodzie jako tymczasowe.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw ten błąd.",
+      "lepiej": "Na mojej stronie zamówień zdarza się, że klient klika „Zapłać” dwa razy i dostaje podwójne zamówienie. Wklejam kod formularza niżej. Wskaż przyczynę i zaproponuj naprawę u źródła. Jeśli widzisz tylko obejście, powiedz to wprost i opisz, co ono zostawia nienaprawione, bo zdecyduję, czy mi to wystarczy.",
+      "dlaczego": "Prosisz o rozróżnienie naprawy i obejścia, więc wiesz, co kupujesz."
+    },
+    {
+      "slabo": "Czy to jest dobre rozwiązanie?",
+      "lepiej": "Nasz software house zaproponował, żeby zamiast naprawiać import danych z CRM dodać codzienny ręczny eksport do pliku. Jestem po stronie biznesu i mam kilka dni do premiery. Wytłumacz, czy to naprawa, czy obejście, jakie ryzyka z tego wynikają i jakie pytania zadać zespołowi, żeby ustalić termin właściwej naprawy.",
+      "dlaczego": "Podajesz swoją rolę i termin, więc dostajesz pytania do zespołu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Nagromadzone obejścia składają się na dług technologiczny. Dobrze jest zapisywać je w backlogu razem z terminem właściwej naprawy."
+    }
+  ],
+  "powiazane": [
+    "dlug-technologiczny",
+    "bug",
+    "hotfix",
+    "refaktoryzacja",
+    "backlog"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Workaround",
+      "url": "https://en.wikipedia.org/wiki/Workaround"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

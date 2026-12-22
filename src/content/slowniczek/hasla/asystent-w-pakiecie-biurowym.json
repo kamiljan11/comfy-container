@@ -1,0 +1,45 @@
+{
+  "slug": "asystent-w-pakiecie-biurowym",
+  "haslo": "asystent AI w pakiecie biurowym (Copilot, Gemini)",
+  "en": "Microsoft 365 Copilot, Gemini in Google Workspace",
+  "inaczej": [
+    "Copilot w Wordzie",
+    "Gemini w Gmailu",
+    "AI w Excelu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Przyciski i okno czatu z AI wbudowane w Worda, Excela, Gmaila czy Dokumenty, które pracują na Twoich plikach i mailach.",
+  "dluzej": "Producenci pakietów biurowych dodają asystenta AI do znanych programów. Pomaga napisać szkic maila, streścić długi wątek, ułożyć tekst w dokumencie, podsumować spotkanie albo wyjaśnić dane w arkuszu. Widzi dokumenty i wiadomości, do których masz dostęp, co czyni go przydatnym, ale sprawia też, że uprawnienia i porządek w plikach mają znaczenie. Zakres funkcji, cena i zasady dotyczące danych różnią się u producentów i planów, więc sprawdź je u siebie.",
+  "poCo": "Wiesz, co możesz zlecić asystentowi w programach, których i tak używasz, i czego nie oczekiwać od niego bez sprawdzenia.",
+  "przyAi": "Asystent korzysta z Twoich dokumentów, więc jakość odpowiedzi zależy od porządku w plikach i od tego, co wskażesz. Wskaż konkretny plik lub wątek i sprawdź liczby oraz cytaty, zanim wyślesz wynik dalej.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Streść ten mail.",
+      "lepiej": "Jestem kierowniczką działu i wróciłam z urlopu do wątku mailowego z 40 wiadomościami o opóźnionym wdrożeniu. Streść go dla mnie w pięciu punktach: co ustalono, kto za co odpowiada, jakie są terminy i co czeka na moją decyzję. Pisz zwięźle, bo za 10 minut mam spotkanie.",
+      "dlaczego": "Podajesz sytuację i to, co ma zawierać streszczenie, więc dostajesz użyteczny skrót."
+    },
+    {
+      "slabo": "Zrób coś z tym arkuszem.",
+      "lepiej": "Prowadzę mały sklep, a w arkuszu mam jego sprzedaż miesięczną z ostatnich dwóch lat. Wskaż, w których miesiącach sprzedaż rosła najszybciej i które produkty sprzedają się coraz słabiej. Podaj wynik w trzech zdaniach i pokaż, w których komórkach to sprawdzę, bo chcę zweryfikować liczby, zanim pokażę je wspólnikowi.",
+      "dlaczego": "Prosisz o wskazanie komórek, więc możesz zweryfikować liczby."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "generatywna-ai",
+    "konektor",
+    "prywatnosc-w-czacie",
+    "streszczenie",
+    "notatki-ze-spotkan-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Microsoft Learn: Microsoft 365 Copilot overview",
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

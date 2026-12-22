@@ -1,0 +1,48 @@
+{
+  "slug": "dobre-praktyki",
+  "haslo": "dobre praktyki",
+  "en": "best practices",
+  "inaczej": [
+    "best practices",
+    "sprawdzone zasady"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposoby postępowania, które w danej dziedzinie zwykle się sprawdzają, ale nie są przepisem prawa.",
+  "dluzej": "To zasady, które wiele osób wypracowało na własnych błędach i uznało za rozsądne domyślne wybory. Zwykle są opisane w dokumentacji, książkach lub poradnikach. Nie ma jednej, wspólnej listy, a to, co jest dobrą praktyką w dużej firmie, w małym projekcie bywa niepotrzebnym kosztem.",
+  "poCo": "Wiesz, że „stosuj best practices” to dopiero początek: warto zapytać, dla kogo, w jakiej sytuacji i kosztem czego.",
+  "przyAi": "AI chętnie wypisuje dobre praktyki i brzmi przy tym pewnie. Dopytaj, skąd je bierze, kiedy ich nie stosować i co zmienią w Twoim konkretnym projekcie.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jakie są best practices dla strony firmowej?",
+      "lepiej": "Robię pierwszą stronę dla swojej pracowni ceramiki, bez zespołu i z budżetem na kilka godzin pracy. Wskaż pięć dobrych praktyk, które dadzą największy skutek przy tak małym nakładzie, i przy każdej napisz, po czym poznam, że ją wdrożyłem. Pominąć możesz te, które mają sens dopiero przy dużych serwisach.",
+      "dlaczego": "Opisujesz skalę projektu, więc AI wybiera praktyki na Twoją miarę."
+    },
+    {
+      "slabo": "Zastosuj dobre praktyki w tym tekście.",
+      "lepiej": "Prowadzę kawiarnię i wklejam niżej instrukcję dla nowych pracowników. Mają ją czytać w pierwszym tygodniu pracy, często na telefonie. Popraw ją według zasad pisania czytelnych instrukcji, a potem wypisz każdą zmianę z krótkim uzasadnieniem, żebym mogła ocenić, czy ją zostawić.",
+      "dlaczego": "Prosisz o listę zmian z uzasadnieniem, więc sama oceniasz, czy praktyka pasuje."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W programowaniu dobre praktyki dotyczą m.in. nazewnictwa, testów i przeglądu kodu. Część z nich sprawdza automatycznie linter, resztę człowiek podczas recenzji kodu."
+    }
+  ],
+  "powiazane": [
+    "prompt",
+    "inzynieria-promptow",
+    "linter",
+    "code-review"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Best practice",
+      "url": "https://en.wikipedia.org/wiki/Best_practice"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "dostarczalnosc-e-mail",
+  "haslo": "dostarczalność e-mail",
+  "en": "email deliverability",
+  "inaczej": [
+    "deliverability",
+    "maile trafiają do spamu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "To, czy wysłany mail faktycznie trafia do skrzynki odbiorcy, a nie do spamu albo w próżnię.",
+  "dluzej": "Skrzynki odbiorców oceniają, czy nadawca jest wiarygodny. Sprawdzają m.in. zapisy w ustawieniach domeny (SPF, DKIM, DMARC), reputację adresu serwera i to, jak ludzie reagują na wcześniejsze maile. Wiadomość z formularza na stronie, wysłana ze zwykłego serwera bez takich zapisów, często ląduje w spamie. Pomaga skonfigurowanie zapisów i wysyłka przez usługę przeznaczoną do maili.",
+  "poCo": "Wiesz, że „mail poszedł” nie znaczy „mail dotarł”, i wiesz, co zlecić przy formularzach i mailach transakcyjnych.",
+  "przyAi": "AI napisze Ci formularz kontaktowy, który „wysyła maile”, ale nie sprawdzi, czy trafiają do skrzynki. Poproś o test na kilku skrzynkach i o listę zapisów domeny do ustawienia.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Maile z formularza nie docierają.",
+      "lepiej": "Mam stronę firmową zrobioną z pomocą AI. Formularz kontaktowy wysyła maile do mnie, ale często nie ma ich w skrzynce. Poczta jest u zwykłego dostawcy. Wypisz najbardziej prawdopodobne przyczyny (np. SPF, DKIM, DMARC, wysyłka z serwera strony) w kolejności sprawdzania i napisz, jak zweryfikować każdą bez wiedzy technicznej.",
+      "dlaczego": "Opis, co już działa i gdzie jest problem, zawęża listę przyczyn."
+    },
+    {
+      "slabo": "Skonfiguruj mi wysyłkę maili.",
+      "lepiej": "Mam sklep internetowy i chcę, żeby potwierdzenia zamówień trafiały do klientów, a nie do spamu. Wyjaśnij prostym językiem, po co usługa do wysyłania maili transakcyjnych i jakie rekordy domeny trzeba dodać. Na końcu daj listę, jak przetestować dostarczenie na kilku skrzynkach.",
+      "dlaczego": "Cel (potwierdzenia zamówień) i prośba o test dają plan, a nie samą konfigurację."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy większym wolumenie liczy się reputacja adresu IP i domeny, stopniowe rozgrzewanie nowego adresu IP lub domeny, obsługa odbić (bounce) i skarg oraz osobne kanały dla maili transakcyjnych i marketingowych."
+    }
+  ],
+  "powiazane": [
+    "domena-dns-tls",
+    "rekord-dns",
+    "poczta-firmowa",
+    "formularz-html",
+    "phishing"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Email deliverability",
+      "url": "https://en.wikipedia.org/wiki/Email_deliverability"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

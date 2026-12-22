@@ -1,0 +1,44 @@
+{
+  "slug": "vram",
+  "haslo": "VRAM",
+  "czescMowy": "rzecz.",
+  "krotko": "Pamięć karty graficznej, w której musi się zmieścić model AI, żeby działał szybko na Twoim komputerze.",
+  "dluzej": "Karta graficzna ma własną szybką pamięć. Model AI uruchamiany lokalnie musi w niej leżeć w całości lub w dużej części, bo karta liczy tylko na tym, co ma pod ręką. Orientacyjnie rozmiar to liczba parametrów razy liczba bajtów na parametr, plus zapas na rozmowę. Gdy model się nie mieści, część trafia do zwykłego RAM-u i odpowiedzi stają się wyraźnie wolniejsze. Mniejsze „odchudzone” wersje modeli (kwantyzacja) zajmują mniej miejsca.",
+  "poCo": "Wiesz, dlaczego jeden komputer uruchomi duży model płynnie, a drugi ledwo, i czemu opis karty graficznej zaczyna się od liczby gigabajtów.",
+  "przyAi": "Pytając AI, jaki model uruchomić u siebie, podaj nazwę karty i ilość VRAM. Odpowiedź o rozmiarze modelu bez tych danych jest zgadywaniem.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jaki model uruchomię lokalnie?",
+      "lepiej": "Mam komputer z kartą graficzną o 8 GB VRAM i 32 GB zwykłego RAM-u. Chcę uruchamiać lokalnie model do streszczania własnych dokumentów, bo nie chcę wysyłać ich do chmury. Podaj, jakich rozmiarów i wersji modeli szukać, jak je rozpoznać po opisie i co się stanie, gdy model nie zmieści się w pamięci karty.",
+      "dlaczego": "Podajesz sprzęt i powód, więc rada dotyczy realnych granic."
+    },
+    {
+      "slabo": "Czy ta karta wystarczy?",
+      "lepiej": "Rozważam zakup komputera do pracy z lokalnymi modelami AI i obrazami. Zanim kupię, wypisz, na co patrzeć w specyfikacji karty (ilość VRAM, producent, przepustowość pamięci) i jak powiązać to z rozmiarem modeli, które chcę uruchamiać. Podaj prosty wzór szacowania i zaznacz, że to przybliżenie.",
+      "dlaczego": "Prosisz o wzór i zastrzeżenie, więc nie dostaniesz fałszywej pewności."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Poza wagami modelu VRAM zajmuje pamięć podręczna uwagi (KV cache), której rozmiar rośnie z długością kontekstu. Model, który mieści się przy krótkim kontekście, po ustawieniu długiego może się nie zmieścić albo wyraźnie zwolnić."
+    }
+  ],
+  "powiazane": [
+    "gpu",
+    "ram",
+    "model-lokalny",
+    "kwantyzacja",
+    "parametry-modelu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Video random-access memory",
+      "url": "https://en.wikipedia.org/wiki/Video_random-access_memory"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

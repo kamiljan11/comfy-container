@@ -1,0 +1,57 @@
+{
+  "slug": "ctr",
+  "haslo": "CTR",
+  "en": "click-through rate",
+  "inaczej": [
+    "współczynnik klikalności",
+    "klikalność"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Jaki procent pokazań reklamy lub wyniku w Google kończy się kliknięciem.",
+  "dluzej": "CTR to liczba kliknięć podzielona przez liczbę pokazań i pomnożona przez sto. Jeśli reklamę pokazano tysiąc razy i kliknięto ją dwadzieścia razy, CTR wynosi dwa procent. Mówi tylko o tym, czy ktoś kliknął. Nie mówi, czy po kliknięciu coś kupił, więc sam wysoki CTR jeszcze nie znaczy, że reklama się opłaca.",
+  "poCo": "Czytasz raport z reklam albo z Google i wiesz, czy tytuł i opis zachęcają do kliknięcia.",
+  "przyAi": "AI chętnie napisze kilka wersji tytułu reklamy, ale nie wie, która zadziała. Rozstrzyga to CTR z prawdziwego testu, więc dajesz AI swoje liczby i prosisz o wnioski z nich.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mój CTR jest dobry?",
+      "lepiej": "Prowadzę mały sklep z herbatą i od tygodnia płacę za reklamę w wyszukiwarce. Mam dwie wersje reklamy: pierwsza pokazała się 4200 razy i dostała 63 kliknięcia, druga 3900 razy i 82 kliknięcia. Policz CTR każdej, napisz prostym językiem, która wypada lepiej, i powiedz, czy próbka jest na tyle duża, żeby ufać wynikowi. Potem zaproponuj, co sprawdzić jako następne.",
+      "dlaczego": "Podajesz liczby i pytasz o wiarygodność próbki, więc AI liczy i ostrzega przed pochopnym wnioskiem."
+    },
+    {
+      "slabo": "Napisz reklamę mojego salonu.",
+      "lepiej": "Mam salon fryzjerski w Rzeszowie, a moja reklama ma niski CTR: klika jedna osoba na pięćdziesiąt. Napisz pięć wersji nagłówka do 30 znaków i opisu do 90 znaków, w tonie życzliwym, z konkretną korzyścią w każdej. Wskaż, którą wybrałbyś i dlaczego, żebym ustawił je jako test.",
+      "dlaczego": "Podajesz dotychczasowy wynik i cel, więc AI pisze warianty do porównania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W Google Search Console CTR mierzy się osobno dla zapytań i stron, a mocno zależy od pozycji w wynikach, więc porównuj wyniki o podobnej pozycji."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Przy małej liczbie pokazań różnice CTR bywają dziełem przypadku. Rozstrzyga test A/B z policzoną wielkością próby."
+    }
+  ],
+  "powiazane": [
+    "konwersja",
+    "test-a-b",
+    "cpc-i-cpm",
+    "google-ads",
+    "seo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Click-through rate”",
+      "url": "https://en.wikipedia.org/wiki/Click-through_rate"
+    },
+    {
+      "nazwa": "Google Ads, centrum pomocy",
+      "url": "https://support.google.com/google-ads"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

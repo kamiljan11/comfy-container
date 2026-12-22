@@ -1,0 +1,45 @@
+{
+  "slug": "generowanie-muzyki",
+  "haslo": "generowanie muzyki AI",
+  "en": "AI music generation",
+  "inaczej": [
+    "muzyka z AI",
+    "AI music",
+    "generator muzyki"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "AI tworzy piosenkę z opisu, a w niektórych narzędziach także ze słowami i śpiewanym wokalem.",
+  "dluzej": "W serwisach takich jak Suno czy Udio wpisujesz opis (gatunek, nastrój, temat) lub własny tekst, a model tworzy gotowy utwór z instrumentami i śpiewem. Model uczy się na dużych zbiorach nagrań, więc wynik naśladuje wzorce z muzyki, którą poznał. Wytwórnie muzyczne pozwały twórców takich serwisów, zarzucając uczenie na nagraniach bez zgody właścicieli, więc zasady korzystania mogą się zmieniać. Osobna sprawa to warunki publikowania i sprzedaży utworu: zależą od regulaminu planu i prawa.",
+  "poCo": "Wiesz, co ta technologia potrafi, i pytasz o prawa do utworu, zanim użyjesz go w filmie, reklamie albo na platformie z muzyką.",
+  "przyAi": "Dobry opis utworu (gatunek, tempo, nastrój, język, budowa) daje lepszy wynik niż jedno słowo. Przed publikacją sprawdź w regulaminie, czy Twój plan pozwala na użycie komercyjne.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób piosenkę.",
+      "lepiej": "Robię film promocyjny dla rodzinnej piekarni i potrzebuję 60 sekund ciepłej muzyki w tle. Napisz opis dla generatora muzyki: gatunek (akustyczna, pogodna), tempo, instrumenty (gitara, skrzypce), nastrój poranka, utwór instrumentalny. Dodaj trzy warianty opisu do wypróbowania, od najbardziej konkretnego do najluźniejszego.",
+      "dlaczego": "Opisujesz cel, długość i nastrój, więc dostajesz opis, który da się od razu wpisać w narzędzie."
+    },
+    {
+      "slabo": "Czy mogę użyć tej piosenki w reklamie?",
+      "lepiej": "Wygenerowałem utwór w narzędziu do muzyki AI i chcę użyć go w płatnej reklamie na Facebooku. Przygotuj listę rzeczy do sprawdzenia w regulaminie narzędzia i planie subskrypcji: licencja komercyjna, prawa do utworu, ograniczenia platform. Zaznacz, które odpowiedzi muszę potwierdzić u producenta, bo prawo i regulaminy się zmieniają.",
+      "dlaczego": "Prosisz o listę do sprawdzenia i o zaznaczenie niepewności, więc nie opierasz reklamy na domyśle."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "generatywna-ai",
+    "autorskie-dane-treningowe",
+    "prawa-autorskie-do-tresci-ai",
+    "synteza-mowy",
+    "generowanie-wideo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Generative artificial intelligence",
+      "url": "https://en.wikipedia.org/wiki/Generative_artificial_intelligence"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

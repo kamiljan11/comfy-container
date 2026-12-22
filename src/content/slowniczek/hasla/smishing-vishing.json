@@ -1,0 +1,55 @@
+{
+  "slug": "smishing-vishing",
+  "haslo": "smishing i vishing",
+  "en": "smishing, vishing",
+  "inaczej": [
+    "phishing SMS",
+    "phishing głosowy",
+    "oszustwo na SMS",
+    "oszustwo telefoniczne"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Oszustwo przez SMS (smishing) lub przez rozmowę telefoniczną (vishing), w którym ktoś podszywa się pod bank, urząd albo bliską osobę.",
+  "dluzej": "To odmiany phishingu, czyli wyłudzania danych przez podszywanie się. Smishing to SMS z linkiem „do dopłaty” lub „blokady konta”. Vishing to telefon od rzekomego konsultanta, który każe podać kod albo zainstalować program. Oszust gra pośpiechem i strachem. Dziś zdarza się, że głos w słuchawce jest sklonowany przez AI i brzmi jak ktoś znajomy.",
+  "poCo": "Wiesz, że bank nie prosi w SMS-ie o klik w link ani w rozmowie o kody, i że warto się rozłączyć i oddzwonić.",
+  "przyAi": "AI może pomóc ocenić podejrzany SMS lub nagranie rozmowy, ale nie potwierdza tożsamości dzwoniącego. Wklej treść wiadomości bez swoich danych. Rodzinie ustal hasło na wypadek telefonu „z prośbą o pieniądze”.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten SMS to oszustwo?",
+      "lepiej": "Dostałem SMS od rzekomego kuriera z linkiem do dopłaty 1,50 zł do paczki. Nie czekam teraz na żadną przesyłkę. Wklejam treść niżej bez numeru. Oceń, po czym poznać oszustwo, i napisz, co zrobić, jeśli już kliknąłem w link. Pisz krótko i spokojnie.",
+      "dlaczego": "Opisujesz sytuację i pytasz o krok na wypadek kliknięcia, więc od razu wiesz, co robić."
+    },
+    {
+      "slabo": "Jak uczulić rodziców?",
+      "lepiej": "Moi rodzice mają ponad siedemdziesiąt lat i często dzwonią do nich osoby podające się za bank lub policję. Napisz jednostronicową ściągę, którą mogę wydrukować: cztery zasady pisane dużą czcionką i prostym językiem, bez słów z IT. Dodaj zdanie o tym, że głos w telefonie może być sklonowany przez AI, i co wtedy zrobić.",
+      "dlaczego": "Podajesz odbiorcę i formę, więc ściąga nadaje się do wydrukowania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Podszywanie się pod numer (spoofing) sprawia, że na ekranie widać numer prawdziwego banku; sam numer nie dowodzi tożsamości."
+    }
+  ],
+  "powiazane": [
+    "phishing",
+    "socjotechnika",
+    "klon-glosu",
+    "oszustwo-z-ai",
+    "deepfake"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, SMS phishing",
+      "url": "https://en.wikipedia.org/wiki/SMS_phishing"
+    },
+    {
+      "nazwa": "Wikipedia, Voice phishing",
+      "url": "https://en.wikipedia.org/wiki/Voice_phishing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

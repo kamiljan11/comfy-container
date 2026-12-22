@@ -1,0 +1,48 @@
+{
+  "slug": "superinteligencja",
+  "haslo": "superinteligencja",
+  "en": "artificial superintelligence (ASI)",
+  "inaczej": [
+    "ASI",
+    "sztuczna superinteligencja"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Hipotetyczna AI, która w niemal wszystkich ważnych dziedzinach myślałaby lepiej niż najzdolniejsi ludzie.",
+  "dluzej": "Superinteligencja (ASI) to pojęcie z rozważań o przyszłości AI: system przewyższający ludzi nie w jednym zadaniu, jak szachy, lecz w niemal całym zakresie poznawczym. Dziś nie istnieje i nikt nie wie, czy ani kiedy powstanie. Mówi się o niej jako o kolejnym kroku po AGI, czyli AI dorównującej człowiekowi w szerokim zakresie zadań. Szefowie firm AI chętnie o niej mówią, a krytycy zwracają uwagę, że to deklaracje o przyszłości, a nie ustalone fakty.",
+  "poCo": "Gdy w wywiadzie pada „superinteligencja”, odróżniasz zapowiedź od czegoś, co już działa.",
+  "przyAi": "Czat, z którym dziś rozmawiasz, nie jest superinteligencją. Zadawaj mu konkretne zadania i sprawdzaj wyniki, zamiast przypisywać mu wszechwiedzę, bo wciąż się myli i zmyśla.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy AI nas zniszczy?",
+      "lepiej": "Przygotowuję krótką pogadankę dla seniorów w bibliotece o tym, co się mówi o przyszłości AI. Wyjaśnij spokojnym tonem, czym jest superinteligencja, czym różni się od AI, której używamy dziś, i co jest faktem, a co przewidywaniem. Maksymalnie 200 słów i jeden przykład z życia.",
+      "dlaczego": "Prosisz o rozdzielenie faktów od przewidywań, więc tekst nie straszy ani nie obiecuje za dużo."
+    },
+    {
+      "slabo": "Kiedy będzie superinteligencja?",
+      "lepiej": "Czytam wypowiedzi szefów firm AI o superinteligencji i nie wiem, jak je oceniać. Zrób zestawienie: jakie przewidywania padają, kto je wygłasza, co jest ich podstawą i jakie są argumenty sceptyków. Zaznacz, gdzie nie masz pewnych danych, bo chcę przygotować rzetelną notatkę.",
+      "dlaczego": "Prosisz o podstawy przewidywań i głos sceptyków, więc dostajesz obraz sporu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Debata o bezpieczeństwie dotyczy m.in. tzw. problemu dopasowania: jak zadbać, żeby bardzo zdolny system działał zgodnie z ludzkimi celami."
+    }
+  ],
+  "powiazane": [
+    "agi",
+    "sztuczna-inteligencja",
+    "bezpieczenstwo-ai",
+    "model-graniczny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Superintelligence",
+      "url": "https://en.wikipedia.org/wiki/Superintelligence"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "serwer-deweloperski",
+  "haslo": "serwer deweloperski",
+  "en": "dev server",
+  "inaczej": [
+    "dev server",
+    "lokalny serwer",
+    "npm run dev"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Mały program na Twoim komputerze, który pokazuje budowaną stronę tylko Tobie, zanim trafi do internetu.",
+  "dluzej": "Komenda, na przykład „npm run dev”, uruchamia na Twoim komputerze program, który udostępnia stronę pod adresem localhost. Gdy zapiszesz zmianę w pliku, widok zwykle odświeża się sam. Strona działa, dopóki okno terminala jest otwarte, i widzisz ją tylko Ty. Nazwa komendy zależy od projektu.",
+  "poCo": "Wiesz, co zrobić, gdy AI każe „uruchomić projekt”, i dlaczego po zamknięciu terminala strona znika.",
+  "przyAi": "Gdy AI buduje Ci stronę, prosi o uruchomienie takiej komendy, a potem o opis tego, co widzisz w przeglądarce. Błędy z terminala wklejasz z powrotem do czatu, bo to z nich AI wie, co poprawić.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Nie wiem, jak to uruchomić.",
+      "lepiej": "Buduję z Tobą prostą stronę wizytówkę dla mojej pracowni ceramiki i nigdy nie programowałem. Wyjaśnij krok po kroku, jak uruchomić serwer deweloperski na moim komputerze z Windowsem, co wpisać w terminalu i pod jakim adresem zobaczę stronę. Na końcu napisz, po czym poznam, że wszystko działa.",
+      "dlaczego": "Opisujesz swoją sytuację i prosisz o znak, że się udało, więc dostajesz instrukcję możliwą do sprawdzenia."
+    },
+    {
+      "slabo": "Strona nie działa.",
+      "lepiej": "Uruchomiłem komendę npm run dev i w terminalu pojawił się czerwony komunikat, a pod adresem localhost widzę pustą stronę. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, co poszło nie tak, i podaj jedną rzecz do sprawdzenia na początek. Zależy mi, żeby nie psuć reszty projektu.",
+      "dlaczego": "Wklejasz dokładny komunikat i prosisz o jeden krok, więc diagnoza jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Serwer deweloperski jest zwykle częścią narzędzia budującego, które podmienia zmienione fragmenty bez odświeżania całej strony. Działa inaczej niż wersja produkcyjna, więc błąd może wyjść dopiero po wdrożeniu."
+    }
+  ],
+  "powiazane": [
+    "localhost",
+    "terminal",
+    "npm",
+    "produkcja",
+    "build"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN Web Docs: How do you set up a local testing server?",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

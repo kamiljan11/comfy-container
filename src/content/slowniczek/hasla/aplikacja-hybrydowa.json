@@ -1,0 +1,49 @@
+{
+  "slug": "aplikacja-hybrydowa",
+  "haslo": "aplikacja hybrydowa",
+  "en": "hybrid app, cross-platform",
+  "inaczej": [
+    "cross-platform",
+    "aplikacja wieloplatformowa",
+    "hybrid"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Aplikacja zbudowana jak strona internetowa i zapakowana tak, żeby dało się ją zainstalować ze sklepu na iPhonie i Androidzie.",
+  "dluzej": "W ścisłym znaczeniu aplikacja hybrydowa to strona internetowa zapakowana w powłokę aplikacji, którą można pobrać ze sklepu. W potocznym znaczeniu słowo obejmuje też narzędzia takie jak React Native i Flutter, w których powstaje jedna baza kodu na oba systemy. Oszczędza to czas i koszt, ale w niektórych przypadkach wydajność lub dostęp do funkcji telefonu bywają gorsze niż w aplikacji natywnej. Dlatego przy ofercie warto zapytać, o jaką technologię chodzi.",
+  "poCo": "Wiesz, że „hybrydowa” bywa używane w różnych znaczeniach, i potrafisz zapytać wykonawcę o konkretną technologię oraz jej ograniczenia.",
+  "przyAi": "Gdy AI proponuje „jedną aplikację na oba systemy”, dopytaj, jakiej technologii użyje i co nie będzie działać tak jak w natywnej. Bez tego możesz zamówić coś, co zawiedzie przy aparacie lub powiadomieniach.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Aplikacja na iOS i Androida.",
+      "lepiej": "Chcę aplikację do rezerwacji wizyt w salonie kosmetycznym, która działa na iPhonie i Androidzie. Wyjaśnij, czy lepsza będzie aplikacja hybrydowa czy natywna dla takiego zastosowania. Uwzględnij koszt, szybkość działania, powiadomienia i aparat. Zakończ krótką rekomendacją dla małej firmy bez własnego zespołu.",
+      "dlaczego": "Podajesz zastosowanie i wymagane funkcje, więc dostajesz wniosek dla swojego przypadku."
+    },
+    {
+      "slabo": "Pytania do wykonawcy.",
+      "lepiej": "Firma proponuje mi aplikację hybrydową. Przygotuj listę pytań o technologię, o to, które funkcje telefonu mogą sprawiać trudności, i o koszt utrzymania po premierze. Dla każdego pytania napisz, jakiej odpowiedzi się spodziewać i co powinno mnie zaniepokoić.",
+      "dlaczego": "Prosisz o pytania z oceną odpowiedzi, więc rozmowa z wykonawcą jest bardziej merytoryczna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "aplikacja-natywna",
+    "react-native-i-flutter",
+    "pwa",
+    "ios-i-android",
+    "sklepy-mobilne"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Cross-platform software",
+      "url": "https://en.wikipedia.org/wiki/Cross-platform_software"
+    },
+    {
+      "nazwa": "Capacitor, strona oficjalna",
+      "url": "https://capacitorjs.com/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

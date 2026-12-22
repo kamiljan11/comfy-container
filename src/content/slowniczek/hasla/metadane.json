@@ -1,0 +1,52 @@
+{
+  "slug": "metadane",
+  "haslo": "metadane",
+  "en": "metadata",
+  "inaczej": [
+    "dane o danych"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dane o danych: informacje opisujące plik, zdjęcie czy stronę, takie jak autor, data, rozmiar albo opis.",
+  "dluzej": "Plik niesie oprócz treści także dodatkowe informacje. Zdjęcie z telefonu zawiera zwykle w polach EXIF datę i model aparatu, a jeśli włączono zapis lokalizacji, także współrzędne GPS. Dokument ma autora i datę zmiany. Strona internetowa ma metadane w kodzie, np. tytuł i opis, które widzą wyszukiwarki i podglądy linków w mediach społecznościowych. Metadane łatwo przeoczyć, bo nie widać ich w samej treści.",
+  "poCo": "Wiesz, że wysyłając plik, możesz ujawnić więcej, niż widać na obrazie, i że opis strony wpływa na jej wygląd w wyszukiwarce.",
+  "przyAi": "Prosząc AI o opisy stron, zdjęć czy plików, możesz poprosić też o metadane. Zanim wyślesz zdjęcia lub dokumenty do czatu, sprawdź, czy ich ukryte pola nie zawierają lokalizacji lub nazwiska autora.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz opis do strony.",
+      "lepiej": "Mam stronę firmy sprzątającej z Rzeszowa, której podstrona dotyczy sprzątania po remoncie. Napisz tytuł (mniej więcej do 60 znaków) i opis (do około 155 znaków), które zachęcą osobę z Rzeszowa do kliknięcia w wynikach wyszukiwania. Pisz prostym, konkretnym językiem bez przesady i daj dwa warianty do wyboru.",
+      "dlaczego": "Podajesz limity, odbiorcę i wynik do wyboru, więc tytuł i opis nadają się od razu do wklejenia."
+    },
+    {
+      "slabo": "Czy mogę wysłać to zdjęcie?",
+      "lepiej": "Chcę opublikować na stronie zdjęcia zrobione telefonem w domu klienta. Wyjaśnij, jakie metadane mogą się w nich kryć, w tym lokalizacja, i jak je usunąć na telefonie z Androidem oraz w prostym programie na komputerze. Daj krótką listę kroków, którą wykonam przed publikacją.",
+      "dlaczego": "Opisujesz sytuację i urządzenie, więc kroki są dopasowane."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych systemach metadane (schemat, właściciel, data odświeżenia) opisują zbiory danych w katalogu danych. Dobre metadane pozwalają narzędziom i AI znaleźć właściwy zbiór."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "open-graph",
+    "dane-osobowe",
+    "anonimizacja",
+    "format-obrazu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Metadata",
+      "url": "https://en.wikipedia.org/wiki/Metadata"
+    },
+    {
+      "nazwa": "Wikipedia: Exif",
+      "url": "https://en.wikipedia.org/wiki/Exif"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

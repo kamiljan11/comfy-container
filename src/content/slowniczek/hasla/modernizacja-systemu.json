@@ -1,0 +1,45 @@
+{
+  "slug": "modernizacja-systemu",
+  "haslo": "modernizacja systemu",
+  "en": "system modernization",
+  "inaczej": [
+    "modernizacja aplikacji",
+    "legacy modernization",
+    "unowocześnienie systemu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Unowocześnienie starej aplikacji tak, żeby dalej działała, bez budowania jej całkowicie od nowa.",
+  "dluzej": "Zespół zmienia stare elementy etapami: aktualizuje biblioteki, przenosi bazę danych na nowszą, wymienia wygląd albo wydziela jedną część do osobnego modułu. Aplikacja przez cały czas działa. Ryzyko jest mniejsze niż przy przepisaniu od zera, ale praca bywa dłuższa i wymaga dobrego rozpoznania, co w starym kodzie w ogóle jest.",
+  "poCo": "Rozpoznajesz tę propozycję w ofertach i wiesz, że w odpowiedzi na nią pytasz o kolejność etapów i koszt każdego.",
+  "przyAi": "AI dobrze streszcza stary kod i pomaga zaplanować kolejność zmian. Poproś o plan etapów z testem po każdym, żeby w razie pomyłki było wiadomo, który krok zepsuł działanie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Odśwież naszą aplikację.",
+      "lepiej": "Mamy aplikację do obsługi klientów sprzed dziesięciu lat. Jestem dyrektorem operacyjnym i nie znam kodu. Wyjaśnij, co mogłaby objąć modernizacja systemu i jakie pytania zadać dostawcy, żeby porównać dwie oferty. Napisz to w formie listy na jedną stronę, którą wezmę na spotkanie.",
+      "dlaczego": "Podajesz rolę i cel dokumentu, więc dostajesz listę gotową na spotkanie."
+    },
+    {
+      "slabo": "Plan modernizacji.",
+      "lepiej": "Jestem programistą w małej firmie. Mamy monolit w starej wersji frameworka i chcemy go unowocześniać etapami bez przestoju dla użytkowników. Zaproponuj kolejność 5 etapów, a przy każdym napisz, jak sprawdzić, że nic się nie zepsuło. Powód: nie mamy testerów i każdy błąd widzi klient.",
+      "dlaczego": "Podajesz ograniczenie i powód, więc plan uwzględnia sprawdzanie na każdym etapie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "przepisanie-od-zera",
+    "kod-legacy",
+    "refaktoryzacja",
+    "migracja-danych",
+    "dlug-technologiczny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Software modernization",
+      "url": "https://en.wikipedia.org/wiki/Software_modernization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

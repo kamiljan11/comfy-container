@@ -1,0 +1,47 @@
+{
+  "slug": "google-search-console",
+  "haslo": "Google Search Console",
+  "en": "Google Search Console",
+  "inaczej": [
+    "GSC",
+    "narzędzia dla webmasterów"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Bezpłatne narzędzie Google, które pokazuje, jak wyszukiwarka widzi Twoją stronę i z jakich haseł ludzie na nią wchodzą.",
+  "dluzej": "Po potwierdzeniu, że strona jest Twoja, widzisz tam, które jej adresy Google dodał do swojego spisu (to nazywa się indeksowaniem), jakie hasła wpisywali ludzie, zanim kliknęli w wynik, i jakie błędy napotkał program Google, który przegląda strony. Możesz też przesłać listę wszystkich adresów strony (mapę strony). Narzędzie pokazuje wejścia z wyszukiwarki Google, a nie z innych źródeł, i nie obiecuje wysokiej pozycji.",
+  "poCo": "Wiesz, gdzie sprawdzić, czy nowa strona jest w Google i dlaczego jakaś podstrona się nie pojawia.",
+  "przyAi": "Gdy AI ocenia Twoje SEO, daje ogólne rady. Wklej do czatu dane z Search Console, na przykład listę haseł i kliknięć, i poproś o analizę na tym, a nie na domysłach.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu nie ma mnie w Google?",
+      "lepiej": "Opublikowałem nową stronę firmy dwa tygodnie temu i nie widzę jej w Google. Napisz prostym językiem, co to jest Google Search Console, jak potwierdzić w nim własność strony i jak sprawdzić, czy konkretny adres został zaindeksowany. Podaj też, co zrobić, jeśli pokazuje, że nie jest.",
+      "dlaczego": "Opisujesz sytuację i prosisz o kroki z narzędzia, więc dostajesz diagnozę zamiast ogólnych rad."
+    },
+    {
+      "slabo": "Przeanalizuj moje hasła.",
+      "lepiej": "Jestem właścicielem małego sklepu z ceramiką. Wklejam niżej eksport haseł z Google Search Console z liczbą wyświetleń i kliknięć. Wskaż pięć haseł, na które mam wyświetlenia, ale mało kliknięć, i zaproponuj, jak poprawić tytuły i opisy tych stron. Najpierw zapytaj, jeśli czegoś brakuje.",
+      "dlaczego": "Wklejasz dane i określasz, czego szukasz, więc analiza opiera się na faktach."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "seo",
+    "slowa-kluczowe",
+    "ruch-organiczny",
+    "analityka-internetowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Pomoc Google Search Console",
+      "url": "https://support.google.com/webmasters"
+    },
+    {
+      "nazwa": "Google Search Console, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Google_Search_Console"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

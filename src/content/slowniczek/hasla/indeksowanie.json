@@ -1,0 +1,53 @@
+{
+  "slug": "indeksowanie",
+  "haslo": "indeksowanie",
+  "en": "indexing",
+  "inaczej": [
+    "indeksacja",
+    "zaindeksowanie strony"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zapisanie strony w bazie Google, dzięki czemu może się pokazać w wynikach wyszukiwania.",
+  "dluzej": "Program Google przegląda internet, wchodzi na strony i czyta ich treść. Gdy uzna stronę za wartą zapamiętania, dodaje ją do swojego ogromnego spisu, czyli indeksu. Tylko strona z indeksu może się pojawić w wynikach. Bycie w indeksie nie gwarantuje ani wysokiej pozycji, ani wyświetlania. Stan sprawdzisz w darmowym narzędziu Google Search Console, a stronę można celowo wyłączyć z indeksu znacznikiem noindex w jej kodzie.",
+  "poCo": "Gdy nowa strona nie pokazuje się w Google, wiesz, od czego zacząć: od sprawdzenia, czy w ogóle trafiła do indeksu.",
+  "przyAi": "AI pomoże w diagnozie, ale wklej jej komunikat z Search Console, bo do Twojego konta nie zajrzy. Strony testowe często mają blokadę indeksowania, więc poproś o sprawdzenie, czy po publikacji ją zdjęto.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czemu mnie nie ma w Google?",
+      "lepiej": "Miesiąc temu uruchomiłem stronę mojego warsztatu rowerowego, a w Google nie widzę jej w żadnych wynikach, nawet po wpisaniu pełnej nazwy firmy. Zbudowałem ją z AI. Podaj listę kontroli od najprostszej: co sprawdzić w Search Console, co w kodzie strony i w pliku robots.txt. Wyjaśnij każdy punkt tak, żebym rozumiał, co oznacza wynik.",
+      "dlaczego": "Opisujesz objaw i sposób budowy strony, więc dostajesz uporządkowaną listę kontroli."
+    },
+    {
+      "slabo": "Zaindeksuj stronę.",
+      "lepiej": "W Search Console przy jednym z moich adresów widzę status „Discovered – currently not indexed”. To opis usługi w moim biurze rachunkowym, ma około 250 słów. Wyjaśnij, co ten status zwykle znaczy, i podaj kolejność działań: co poprawić na stronie, a dopiero potem poprosić o ponowne sprawdzenie.",
+      "dlaczego": "Cytujesz dokładny status i opisujesz stronę, więc odpowiedź dotyczy Twojego przypadku."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Budżet indeksowania (crawl budget): przy dużych serwisach wyszukiwarka przegląda tylko część adresów, więc liczy się szybki serwer, brak duplikatów i porządna mapa strony."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "backlink",
+    "meta-tytul-i-opis",
+    "slowa-kluczowe",
+    "analityka-internetowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Search Central, jak działa wyszukiwarka",
+      "url": "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Search engine indexing”",
+      "url": "https://en.wikipedia.org/wiki/Search_engine_indexing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

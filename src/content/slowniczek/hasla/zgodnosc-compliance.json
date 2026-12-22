@@ -1,0 +1,48 @@
+{
+  "slug": "zgodnosc-compliance",
+  "haslo": "zgodność (compliance)",
+  "inaczej": [
+    "zgodność z przepisami",
+    "zgodność regulacyjna"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wykazanie dowodami, że firma i jej system spełniają przepisy, normy i wymagania umów.",
+  "dluzej": "Źródłem wymagań bywa prawo (na przykład RODO), norma branżowa albo umowa z dużym klientem. Zgodność polega na opisaniu, co dokładnie trzeba spełnić, wprowadzeniu odpowiednich zabezpieczeń i procedur oraz zachowaniu dowodów: dokumentów, logów, protokołów. Bez dowodów w razie kontroli nie da się wykazać, że wymagania spełniono.",
+  "poCo": "Rozumiesz, dlaczego korporacyjny klient pyta o ankiety, certyfikaty i umowy, zanim zacznie współpracę.",
+  "przyAi": "Prosząc AI o rozwiązanie, które przetwarza dane klientów, zapytaj, jakie wymagania prawne się z tym wiążą. Wynik traktuj jako punkt wyjścia dla prawnika.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy nasza aplikacja jest zgodna z przepisami?",
+      "lepiej": "Budujemy aplikację do rezerwacji wizyt, która zapisuje imiona, telefony i notatki o pacjentach. Jestem właścicielem firmy, nie prawnikiem. Wypisz, jakie obszary przepisów i wymagań klienta trzeba sprawdzić, i do każdego dopisz pytanie, które zadam prawnikowi. Zaznacz, które punkty to ogólna wiedza, a które wymagają sprawdzenia w aktualnym tekście przepisu.",
+      "dlaczego": "Prosisz o rozróżnienie wiedzy ogólnej od tego, co trzeba zweryfikować, więc nie bierzesz domysłu za pewnik."
+    },
+    {
+      "slabo": "Wypełnij ankietę klienta.",
+      "lepiej": "Klient dużej firmy przysłał ankietę z pytaniami o bezpieczeństwo i zgodność z przepisami, a my mamy trzyosobowy zespół. Wklejam pytania niżej. Do każdego zaproponuj szkic odpowiedzi tylko na podstawie moich faktów, które podam po kolei, a tam, gdzie ich brakuje, zadaj mi pytanie zamiast zgadywać. Wszystko sprawdzi nasz prawnik przed wysłaniem.",
+      "dlaczego": "Zakaz zgadywania i prośba o pytania zmniejszają ryzyko nieprawdziwej odpowiedzi w dokumencie dla klienta."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "rodo",
+    "ai-act",
+    "audyt-bezpieczenstwa",
+    "administrator-danych",
+    "polityka-uzycia-ai-w-firmie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Regulatory compliance",
+      "url": "https://en.wikipedia.org/wiki/Regulatory_compliance"
+    },
+    {
+      "nazwa": "EUR-Lex: Rozporządzenie RODO",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22",
+  "en": "compliance, regulatory compliance"
+}

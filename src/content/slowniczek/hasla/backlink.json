@@ -1,0 +1,54 @@
+{
+  "slug": "backlink",
+  "haslo": "backlink",
+  "en": "backlink",
+  "inaczej": [
+    "link zwrotny",
+    "link przychodzący",
+    "odnośnik zwrotny"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Link na cudzej stronie, który prowadzi do Twojej.",
+  "dluzej": "Gdy inna strona (portal, blog, katalog firm) umieszcza odnośnik do Twojej, powstaje backlink. Wyszukiwarka traktuje go jako sygnał, że ktoś uznał Twoją stronę za wartą polecenia, a jej program przeglądający internet odkrywa dzięki linkom nowe strony. Większe znaczenie ma jakość i tematyczne dopasowanie linkującej strony niż liczba linków. Kupowanie linków w celu podbicia pozycji narusza wytyczne Google.",
+  "poCo": "Rozumiesz, o co chodzi, gdy ktoś oferuje „pozycjonowanie” albo „zdobywanie linków”, i odróżnisz uczciwą pracę od ryzykownego kupowania linków.",
+  "przyAi": "AI może przygotować listę miejsc, w których warto się przedstawić, i napisać mail z prośbą o link. Nie sprawdzi jednak, czy strona jest wiarygodna ani czy link jest płatny. To weryfikujesz sam.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zdobądź mi linki do strony.",
+      "lepiej": "Prowadzę lokalną księgarnię z kawiarnią w Toruniu i mam stronę internetową. Zaproponuj 8 uczciwych sposobów na zdobycie linków do niej od lokalnych stron: portale miejskie, blogi o książkach, stowarzyszenia. Przy każdym napisz, jak się za to zabrać i ile pracy to wymaga. Wskaż pomysły, których unikać, bo wyszukiwarka może uznać je za manipulację.",
+      "dlaczego": "Podajesz firmę i miejsce, więc propozycje są lokalne, a prośba o pomysły do uniknięcia chroni przed ryzykiem."
+    },
+    {
+      "slabo": "Napisz mail o linku.",
+      "lepiej": "Jestem właścicielem pracowni ceramiki i napisałem poradnik o pielęgnacji naczyń z gliny. Znalazłem blog lokalnej blogerki o domu, która pisała o podobnym temacie. Napisz do niej krótki, ciepły mail do 100 słów: pochwal konkretny jej wpis (tytuł wstawię sam), zaproponuj, by rzuciła okiem na mój poradnik, i zostaw decyzję jej.",
+      "dlaczego": "Dajesz kontekst i ton, więc mail jest osobisty i bez nacisku."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Atrybut rel sponsored oznacza link płatny, ugc link dodany przez użytkowników, a nofollow link, którego strona nie poleca. Google traktuje je jako wskazówki i zwykle nie liczy takich linków do oceny strony."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "indeksowanie",
+    "slowa-kluczowe",
+    "content-marketing",
+    "meta-tytul-i-opis"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Search Central, zasady dotyczące spamu",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Backlink”",
+      "url": "https://en.wikipedia.org/wiki/Backlink"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

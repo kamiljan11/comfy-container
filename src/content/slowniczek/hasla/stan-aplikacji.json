@@ -1,0 +1,58 @@
+{
+  "slug": "stan-aplikacji",
+  "haslo": "stan aplikacji",
+  "en": "state",
+  "inaczej": [
+    "state",
+    "stan widoku",
+    "problem ze stanem"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "To, co aplikacja pamięta w danej chwili: kto jest zalogowany, co leży w koszyku, które okno jest otwarte.",
+  "dluzej": "Stan może być przechowywany w różnych miejscach: w pamięci strony w przeglądarce (znika po odświeżeniu), w ciasteczku lub adresie, albo w bazie danych na serwerze (zostaje na stałe). Typowy błąd pojawia się, gdy to, co widać na ekranie, rozjeżdża się z danymi, bo zmieniło się jedno, a drugie nie. Dlatego programiści ustalają, gdzie leży prawdziwa wersja każdej informacji.",
+  "poCo": "Rozumiesz, o co chodzi programiście, gdy mówi o problemie ze stanem lub o tym, że widok się nie odświeża.",
+  "przyAi": "Gdy AI zbuduje aplikację i po kliknięciu nic się nie zmienia albo po odświeżeniu dane znikają, opisz objaw dokładnie. Zapytaj, gdzie przechowywany jest dany stan.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Koszyk znika po odświeżeniu.",
+      "lepiej": "Zbudowałem z AI prosty sklep i po odświeżeniu strony koszyk jest pusty. Jestem właścicielem sklepu, kod rozumiem słabo. Wyjaśnij prostym językiem, gdzie w takiej aplikacji może być przechowywany koszyk i dlaczego odświeżenie go kasuje. Zaproponuj dwa lub trzy sposoby zapisu i opisz zalety każdego w jednym zdaniu.",
+      "dlaczego": "Opisujesz objaw i prosisz o wyjaśnienie miejsc zapisu, więc dostajesz przyczynę i wybór rozwiązań."
+    },
+    {
+      "slabo": "Lista się nie odświeża.",
+      "lepiej": "W aplikacji zbudowanej z AI po dodaniu nowego klienta lista na ekranie się nie zmienia, ale po ręcznym odświeżeniu strony nowa osoba jest widoczna. Wklejam niżej fragment kodu odpowiedzialny za listę. Wskaż, gdzie może być rozbieżność między stanem na ekranie a danymi w bazie, i podaj jeden test, który potwierdzi przyczynę.",
+      "dlaczego": "Wklejasz kod i prosisz o test sprawdzający, więc diagnoza jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Jedno źródło prawdy dla każdej informacji upraszcza utrzymanie. Serwer bez własnego stanu między zapytaniami (bezstanowość) łatwiej skalować na wiele maszyn."
+    }
+  ],
+  "powiazane": [
+    "bezstanowosc",
+    "baza-danych",
+    "cookies",
+    "frontend-i-backend",
+    "react"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: State (computer science)",
+      "url": "https://en.wikipedia.org/wiki/State_(computer_science)"
+    },
+    {
+      "nazwa": "MDN: Kontrola stanu w React (React docs)",
+      "url": "https://react.dev/learn/managing-state"
+    },
+    {
+      "nazwa": "React: Managing State",
+      "url": "https://react.dev/learn/managing-state"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "audyt-bezpieczenstwa",
+  "haslo": "audyt bezpieczeństwa",
+  "en": "security audit",
+  "inaczej": [
+    "audyt IT",
+    "audyt cyberbezpieczeństwa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Niezależny przegląd systemu i sposobu pracy pod kątem zabezpieczeń, zakończony raportem z uwagami.",
+  "dluzej": "Audytor porównuje stan faktyczny z wymaganiami: normą, przepisem albo listą z umowy. Czyta dokumenty, przegląda ustawienia, rozmawia z zespołem, a czasem testuje system atakiem na próbę. Wynikiem jest raport z błędami ułożonymi według ważności i zaleceniami. Audyt to ocena, naprawianie jest osobnym zadaniem.",
+  "poCo": "Wiesz, o co prosić, gdy klient albo ubezpieczyciel żąda audytu, i co sprawdza się w raporcie.",
+  "przyAi": "Rozmowa z AI nie zastąpi audytu, ale pomoże przygotować listę pytań i dokumentów przed nim. Raport audytora wklejony do czatu zamień na zadania dla zespołu.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co to jest audyt bezpieczeństwa?",
+      "lepiej": "Nasz klient korporacyjny napisał, że przed podpisaniem umowy wymaga audytu bezpieczeństwa naszej aplikacji. Jestem właścicielem małej firmy i nie znam tematu. Wyjaśnij, co zwykle obejmuje audyt, kto go robi, ile trwa i jakie dokumenty warto mieć gotowe. Na końcu daj listę pytań, które powinienem zadać audytorowi przed zleceniem.",
+      "dlaczego": "Opisujesz powód i prosisz o listę pytań, więc przygotujesz się do rozmowy z wykonawcą."
+    },
+    {
+      "slabo": "Przetłumacz raport z audytu.",
+      "lepiej": "Wklejam niżej fragment raportu z audytu bezpieczeństwa naszej aplikacji, który dostałem od zewnętrznej firmy. Jestem osobą nietechniczną i muszę zdecydować, co naprawić najpierw. Zamień każdą uwagę na zdanie prostym językiem, dopisz, co się stanie, jeśli ją zignorujemy, i ułóż zadania od najpilniejszego dla programistów.",
+      "dlaczego": "Prosisz o skutki i kolejność, więc raport zamienia się w plan pracy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "zgodnosc-compliance",
+    "podatnosc",
+    "audit-log",
+    "tier-ryzyka"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Information security audit",
+      "url": "https://en.wikipedia.org/wiki/Information_security_audit"
+    },
+    {
+      "nazwa": "NIST: Cybersecurity Framework",
+      "url": "https://www.nist.gov/cyberframework"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

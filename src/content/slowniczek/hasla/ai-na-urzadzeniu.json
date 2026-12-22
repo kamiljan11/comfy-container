@@ -1,0 +1,55 @@
+{
+  "slug": "ai-na-urzadzeniu",
+  "haslo": "AI na urządzeniu (on-device, NPU)",
+  "en": "on-device AI, edge AI",
+  "inaczej": [
+    "on-device AI",
+    "NPU",
+    "edge AI",
+    "AI lokalne"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "AI, które liczy się na samym telefonie albo laptopie, a nie u dostawcy usługi.",
+  "dluzej": "Mniejszy model działa w urządzeniu, często na specjalnym układzie w procesorze (NPU) do obliczeń AI. Dzięki temu nie trzeba wysyłać tekstu ani zdjęć do chmury, działa bez internetu i szybko reaguje. Ograniczeniem są mniejsze możliwości niż u dużych modeli u dostawców. Funkcje o nazwach takich jak Apple Intelligence, Galaxy AI czy Copilot+ PC łączą pracę na urządzeniu z pracą w chmurze, a podział zależy od zadania.",
+  "poCo": "Wiesz, kiedy funkcja AI w telefonie lub laptopie zostawia dane u Ciebie, a kiedy nie.",
+  "przyAi": "Zanim wpiszesz coś prywatnego do funkcji AI w telefonie, sprawdź w opisie, czy zadanie liczy się na urządzeniu, czy jest wysyłane do dostawcy. Różni się to zależnie od funkcji.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to się liczy w telefonie?",
+      "lepiej": "Mój nowy telefon ma funkcję podsumowywania wiadomości i tłumaczenia rozmów z AI. Chcę wiedzieć, czy moje wiadomości opuszczają telefon. Wyjaśnij, czym różni się praca na urządzeniu od pracy w chmurze i czego szukać w opisie funkcji, żeby to ustalić. Wskaż, w których dokumentach producenta to sprawdzić.",
+      "dlaczego": "Pytasz o konkretną funkcję i prosisz o źródła, więc odpowiedź da się sprawdzić u producenta."
+    },
+    {
+      "slabo": "Lokalny model w firmie.",
+      "lepiej": "Prowadzę kancelarię, gdzie klienci nie chcą, aby ich dokumenty trafiały na serwery dostawców AI. Rozważamy użycie modelu uruchamianego na laptopach pracowników. Opisz zalety i ograniczenia takiego rozwiązania, co trzeba sprawdzić w sprzęcie i jak ocenić, czy jakość wystarczy do streszczania dokumentów. Zaproponuj mały test na pięciu dokumentach.",
+      "dlaczego": "Podajesz powód i prosisz o test, więc decyzja opiera się na próbie, a nie na reklamie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Modele na urządzeniu bywają kwantyzowane, czyli zapisane mniej dokładnie, żeby zmieściły się w pamięci i działały szybko. Kosztem jest nieco niższa jakość."
+    }
+  ],
+  "powiazane": [
+    "model-lokalny",
+    "chip-ai",
+    "kwantyzacja",
+    "prywatnosc-w-czacie",
+    "procesor"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: AI accelerator",
+      "url": "https://en.wikipedia.org/wiki/AI_accelerator"
+    },
+    {
+      "nazwa": "Wikipedia: Edge computing",
+      "url": "https://en.wikipedia.org/wiki/Edge_computing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

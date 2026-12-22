@@ -1,0 +1,45 @@
+{
+  "slug": "demo",
+  "haslo": "demo",
+  "inaczej": [
+    "pokaz",
+    "prezentacja postępów",
+    "showcase"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki pokaz działającej wersji, który zespół robi klientowi, zwykle na końcu etapu pracy.",
+  "dluzej": "Zespół uruchamia program i na żywo klika przez nowe funkcje, a klient patrzy i zadaje pytania. Pokazuje się to, co naprawdę działa, bez slajdów. W zespołach pracujących w Scrumie taki pokaz często odbywa się na przeglądzie sprintu, ale robi się go też poza nim. Po demo klient zwykle mówi, co zmienić.",
+  "poCo": "Wiesz, czego oczekiwać na demo: działającego programu zamiast opisu i czasu, żeby samemu coś kliknąć.",
+  "przyAi": "Prace z AI też warto kończyć małym demo dla siebie lub klienta. Poproś AI o listę rzeczy do pokazania, a potem sam kliknij te ścieżki, żeby zobaczyć, co faktycznie działa.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Przygotuj demo.",
+      "lepiej": "Prowadzę projekt aplikacji do rezerwacji wizyt dla gabinetu fizjoterapii i jutro mam demo dla właścicielki. Zrobiliśmy rejestrację, kalendarz i potwierdzenia mailowe. Ułóż plan 15-minutowego pokazu: kolejność kroków, co klikam i co mówię. Dobry wynik pozwoli właścicielce samej wypróbować rezerwację.",
+      "dlaczego": "Podajesz, co jest gotowe i dla kogo pokaz, więc plan pasuje do sytuacji."
+    },
+    {
+      "slabo": "Jak zrobić demo bez wpadek?",
+      "lepiej": "Za dwa dni pokazuję klientowi wersję sklepu internetowego. Część funkcji jest jeszcze niedokończona. Zaproponuj, jak ułożyć demo, żeby uczciwie powiedzieć, co działa, a co jest w planie, i jak przygotować się na pytanie „kiedy to będzie gotowe”. Odpowiedź w formie krótkiej listy.",
+      "dlaczego": "Prosisz o uczciwy układ i przygotowanie na trudne pytanie, więc dostajesz praktyczne wskazówki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "sprint-review",
+    "sprint",
+    "wersja-demo",
+    "kamien-milowy",
+    "scrum"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Scrum Guide",
+      "url": "https://scrumguides.org/scrum-guide.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22",
+  "en": "demo"
+}

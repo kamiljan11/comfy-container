@@ -1,0 +1,47 @@
+{
+  "slug": "uprawnienia-aplikacji",
+  "haslo": "uprawnienia aplikacji",
+  "en": "app permissions",
+  "inaczej": [
+    "zgody aplikacji",
+    "uprawnienia w telefonie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zgody, o które aplikacja prosi w telefonie, żeby móc korzystać z kamery, lokalizacji, kontaktów albo plików.",
+  "dluzej": "System telefonu pyta Cię o zgodę przy dostępie do wrażliwych rzeczy, takich jak kamera, mikrofon, lokalizacja czy kontakty, osobno dla każdego rodzaju. Drobniejsze uprawnienia, np. dostęp do internetu, aplikacja dostaje bez pytania. Możesz odmówić albo zezwolić tylko na czas używania aplikacji, a potem zmienić decyzję w ustawieniach. Aplikacja z niepotrzebnym uprawnieniem, na przykład latarka prosząca o kontakty, to znak ostrzegawczy.",
+  "poCo": "Wiesz, o co aplikacja może prosić, kiedy odmówić i gdzie później cofnąć zgodę.",
+  "przyAi": "Aplikacje z asystentem AI często proszą o mikrofon, aparat albo dostęp do plików. Zezwalaj tylko na to, czego potrzebujesz do zadania, i sprawdzaj to w ustawieniach.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy dać aplikacji dostęp?",
+      "lepiej": "Zainstalowałem aplikację z asystentem AI i prosi o dostęp do kontaktów, mikrofonu i lokalizacji. Używam jej tylko do pisania tekstów. Wyjaśnij, do czego każde z tych uprawnień mogłoby służyć, które są potrzebne do pisania tekstów, a które budzą wątpliwości. Dopisz, jak sprawdzić i cofnąć uprawnienia w telefonie.",
+      "dlaczego": "Podajesz, do czego używasz aplikacji, więc dostajesz ocenę uprawnień względem celu."
+    },
+    {
+      "slabo": "Zlecamy aplikację mobilną.",
+      "lepiej": "Zlecam software house'owi aplikację mobilną dla klientów naszej siłowni i chcę, żeby prosiła tylko o niezbędne uprawnienia. Wypisz, o jakie uprawnienia zwykle prosi taka aplikacja i które można ograniczyć, jeśli nie jest potrzebny skan kodów albo lokalizacja. Zrób listę pytań, którą wyślę wykonawcy.",
+      "dlaczego": "Wiążesz pytanie z konkretnym zleceniem, więc wykonawca dostaje jasne oczekiwania."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "najmniejsze-uprawnienia",
+    "polityka-prywatnosci",
+    "aplikacja-natywna",
+    "prywatnosc-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Android: Permissions overview",
+      "url": "https://developer.android.com/guide/topics/permissions/overview"
+    },
+    {
+      "nazwa": "Wikipedia: Principle of least privilege",
+      "url": "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

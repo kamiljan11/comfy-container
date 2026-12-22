@@ -1,0 +1,49 @@
+{
+  "slug": "klonowanie-repozytorium",
+  "haslo": "klonowanie repozytorium",
+  "en": "git clone",
+  "inaczej": [
+    "git clone",
+    "sklonuj repo"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pobranie na swój komputer pełnej kopii projektu z serwera, np. z GitHuba, razem z jego historią zmian.",
+  "dluzej": "Polecenie git clone z adresem tworzy na dysku folder z plikami projektu i całą historią commitów. Zapamiętuje też, skąd pochodzi kopia (zdalne repozytorium o nazwie origin), więc później można wysyłać i pobierać zmiany. To coś innego niż pobranie ZIP-a ze strony GitHuba: ZIP daje same pliki, bez historii i bez połączenia z repozytorium. Żeby sklonować prywatny projekt, trzeba mieć do niego dostęp.",
+  "poCo": "Wiesz, jak zacząć pracę nad istniejącym projektem i dlaczego prośba AI „sklonuj repo” oznacza coś więcej niż pobranie plików.",
+  "przyAi": "Agenci kodujący zwykle pracują na lokalnej kopii, więc zaczynają od klonu. Sprawdź, w którym folderze go utworzy i czy to właściwe repozytorium, zanim pozwolisz mu zmieniać pliki.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Pobierz mi ten projekt.",
+      "lepiej": "Mam adres repozytorium na GitHubie z projektem strony i chcę dostać go na komputer, żeby poprosić AI o poprawki. Mam Windows i nigdy nie używałem terminala. Poprowadź mnie krok po kroku: jak sprawdzić, czy mam Git, jak sklonować repozytorium do folderu Dokumenty i jak upewnić się, że wszystko się pobrało.",
+      "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz kroki dostosowane do początkującego."
+    },
+    {
+      "slabo": "Czym się różni clone od pobrania ZIP?",
+      "lepiej": "Dostałem od programisty link do repozytorium i zastanawiam się, czy je sklonować, czy pobrać ZIP. Chcę na razie tylko przejrzeć kod, ale możliwe, że później poproszę AI o zmiany i wyślę je z powrotem. Powiedz, co wybrać, i wyjaśnij różnicę w trzech punktach.",
+      "dlaczego": "Podajesz plan na przyszłość, więc rekomendacja uwzględnia późniejsze wysyłanie zmian."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Klon płytki (git clone --depth 1) pobiera tylko ostatni commit bez starszej historii, co przyspiesza pracę w CI. W dużych repozytoriach pomaga też klon częściowy (--filter), który odkłada pobranie części obiektów na później."
+    }
+  ],
+  "powiazane": [
+    "repozytorium",
+    "git",
+    "github",
+    "push-i-pull",
+    "galaz"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Git: dokumentacja git-clone",
+      "url": "https://git-scm.com/docs/git-clone"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

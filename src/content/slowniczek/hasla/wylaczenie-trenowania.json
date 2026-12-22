@@ -1,0 +1,49 @@
+{
+  "slug": "wylaczenie-trenowania",
+  "haslo": "wyłączenie trenowania na moich danych",
+  "en": "opt-out from training",
+  "inaczej": [
+    "wyłączenie uczenia na rozmowach",
+    "opt-out z trenowania",
+    "ulepszanie modelu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ustawienie, które mówi dostawcy czatu, żeby nie używał Twoich rozmów do ulepszania swoich modeli.",
+  "dluzej": "Wiele czatów domyślnie lub za zgodą może wykorzystywać treść rozmów jako materiał do nauki kolejnych wersji modelu. W ustawieniach prywatności zwykle jest przełącznik, który to wyłącza. Zasady zależą od dostawcy i planu: plany firmowe często mają inne domyślne reguły niż konta prywatne. Wyłączenie nie oznacza, że rozmowa znika z systemów dostawcy, bo dostawca może ją przez pewien czas przechowywać.",
+  "poCo": "Wiesz, gdzie sprawdzić, czy Twoje rozmowy uczą cudzy model, i kiedy to ma znaczenie.",
+  "przyAi": "Zanim wkleisz do czatu dokument firmowy, sprawdź to ustawienie i zasady swojego planu. Najbezpieczniej wcale nie wklejać tego, czego nie chcesz, żeby opuściło firmę.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy czat uczy się na moich rozmowach?",
+      "lepiej": "Używam czatu AI do pracy nad ofertami dla klientów i nie wiem, czy treść moich rozmów trafia do nauki modelu. Wyjaśnij prostym językiem, co zwykle oznacza ustawienie w rodzaju „Ulepszaj model dla wszystkich”, gdzie go szukać i czym różni się od usuwania historii. Zaznacz, że szczegóły zależą od dostawcy, i napisz, w którym dokumencie dostawcy to sprawdzić.",
+      "dlaczego": "Prosisz o rozróżnienie wyłączenia trenowania i usunięcia historii, które łatwo pomylić."
+    },
+    {
+      "slabo": "Co mogę wkleić do czatu?",
+      "lepiej": "Pracuję w biurze rachunkowym i chcę, żeby AI pomagało mi pisać maile do klientów. Wypisz rodzaje informacji, których nie powinienem wklejać do czatu, nawet gdy trenowanie jest wyłączone, i co zamiast tego zrobić, na przykład zastąpić nazwiska oznaczeniami. Zrób z tego jednostronicową ściągawkę dla zespołu.",
+      "dlaczego": "Prosisz o ściągawkę dla zespołu, więc zasada trafia do wszystkich, a nie tylko do Ciebie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "prywatnosc-w-czacie",
+    "dane-treningowe",
+    "trenowanie-modelu",
+    "czat-tymczasowy",
+    "polityka-uzycia-ai-w-firmie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Training, validation, and test data sets",
+      "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+    },
+    {
+      "nazwa": "OpenAI Help Center, Data controls in ChatGPT",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-faq"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "spam",
+  "haslo": "spam",
+  "en": "spam",
+  "inaczej": [
+    "niechciane wiadomości",
+    "spam mailowy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Niechciane wiadomości wysyłane masowo, zwykle reklamowe albo oszukańcze.",
+  "dluzej": "Spam to masowo rozsyłane treści, których nikt nie zamawiał: maile, SMS-y, komentarze pod postami, wpisy w formularzach kontaktowych. Często służy do reklamy, a często do wyłudzenia danych albo zainfekowania komputera. Filtry oceniają nadawcę i treść, ale są niedoskonałe: czasem przepuszczą spam, a czasem wyrzucą zwykłą wiadomość.",
+  "poCo": "Wiesz, że spam to nie tylko mail i że firmowa wiadomość może też trafić do spamu.",
+  "przyAi": "AI ułatwia spamerom pisanie wiarygodnych wiadomości, więc stare wskazówki typu „pełno literówek” przestają wystarczać. Sprawdzaj nadawcę i prośbę w wiadomości. Własne wysyłki piszesz tak, by nie wyglądały jak spam.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ta wiadomość to spam?",
+      "lepiej": "Dostałem mail od nieznanej firmy z ofertą „współpracy”, w którym jest link do pliku. Wklejam treść niżej bez adresów. Wskaż sygnały, że to spam lub próba wyłudzenia, i powiedz, co bezpiecznie zrobić: usunąć, zgłosić czy odpisać. Pisz krótko.",
+      "dlaczego": "Podajesz materiał i prosisz o decyzję na końcu, więc dostajesz konkretny krok."
+    },
+    {
+      "slabo": "Napisz mailing do klientów.",
+      "lepiej": "Prowadzę salon fryzjerski i chcę wysłać klientom, którzy zapisali się na listę, informację o promocji. Napisz mail tak, żeby nie wyglądał jak spam: konkretny temat, krótko, link do wypisania się, bez wielkich liter i wykrzykników. Ton ma być ciepły, a mail nie dłuższy niż 120 słów.",
+      "dlaczego": "Opisujesz odbiorców i wymagania, więc tekst jest dla ludzi, a nie dla filtra."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Formularze na stronie chroni się przed spamem polem-pułapką, ograniczeniem liczby wysyłek i testem CAPTCHA."
+    }
+  ],
+  "powiazane": [
+    "phishing",
+    "spf-dkim-i-dmarc",
+    "captcha",
+    "poczta-firmowa",
+    "formularz-html"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Spamming",
+      "url": "https://en.wikipedia.org/wiki/Spamming"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

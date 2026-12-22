@@ -1,0 +1,49 @@
+{
+  "slug": "cors",
+  "haslo": "CORS",
+  "en": "CORS",
+  "inaczej": [
+    "cross-origin resource sharing",
+    "błąd CORS"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zasada przeglądarki, która pozwala jednej stronie pobierać dane z innego adresu tylko wtedy, gdy ten adres się na to zgodzi.",
+  "dluzej": "Przeglądarka domyślnie nie pozwala skryptowi ze strony A odczytać odpowiedzi z serwera B, bo mogłoby to ujawnić dane zalogowanego użytkownika. CORS (cross-origin resource sharing) to mechanizm, w którym serwer B w nagłówkach odpowiedzi wskazuje, które strony mogą z niego korzystać. Błąd CORS w konsoli zwykle oznacza, że serwer takiej zgody nie wysłał. Sama przeglądarka go nie ominie, a naprawa jest po stronie serwera.",
+  "poCo": "Rozpoznajesz częsty błąd i wiesz, że trzeba go naprawić w ustawieniach serwera, a nie przepisywać całej strony.",
+  "przyAi": "AI często proponuje „wyłącz CORS” albo zezwolenie dla wszystkich. Poproś ją o wąską regułę: konkretne adresy i metody. Wklej dokładny tekst błędu z konsoli, bo od niego zależy diagnoza.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "CORS error, napraw.",
+      "lepiej": "Moja strona w mojej domenie nie może pobrać danych z mojego API, a w konsoli przeglądarki widzę błąd o CORS (wklejam go niżej). Wyjaśnij prostym językiem, co się dzieje, i pokaż poprawkę po stronie serwera, która zezwala tylko na moją stronę. Dopisz, czego CORS nie chroni, bo chcę wiedzieć, czy moje API potrzebuje też innych zabezpieczeń.",
+      "dlaczego": "Prosisz o wąską regułę i podajesz powód, więc AI nie sięga po zezwolenie dla wszystkich."
+    },
+    {
+      "slabo": "Czy mam wyłączyć CORS?",
+      "lepiej": "Dostałem radę, żeby ustawić CORS na „wszystkim wolno”, bo wtedy błąd znika. Jestem właścicielem małego sklepu i moje API zwraca dane zamówień po zalogowaniu. Powiedz, jakie ryzyko to niesie i jaka jest bezpieczniejsza konfiguracja. Odpowiedz tak, żebym mógł przekazać ją wykonawcy.",
+      "dlaczego": "Opisujesz, jakie dane są w API, więc ocena ryzyka jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy żądaniach z ciasteczkami nie wolno użyć wartości „dla wszystkich”; część żądań poprzedza wstępne zapytanie OPTIONS (preflight)."
+    }
+  ],
+  "powiazane": [
+    "api",
+    "endpoint",
+    "kod-statusu-http",
+    "frontend-i-backend",
+    "localhost"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN, Cross-Origin Resource Sharing (CORS)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

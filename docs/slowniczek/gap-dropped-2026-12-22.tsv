@@ -1,0 +1,48 @@
+ai-overviews	podsumowania-ai-w-wyszukiwarce
+wlasny-gpt	wlasny-asystent
+brak-wartosci-null	null
+format-obrazu-jpg-png-webp	format-obrazu
+zadanie-i-odpowiedz	zadanie-i-odpowiedz-http
+tabela-wiersz-i-kolumna	tabela-w-bazie
+eksport-i-import-danych	eksport-i-import
+panel-hostingowy-cpanel	panel-hostingowy
+rekord-dns-a-cname-mx	rekord-dns
+certyfikat-ssl	domena-dns-tls
+dostepnosc-uptime	uptime
+wymagania-funkcjonalne-i-niefunkcjonalne	wymagania
+senior-mid-i-junior	senior-mid-junior
+wezwanie-do-dzialania-cta	cta
+ux	ux-i-ui
+ui	ux-i-ui
+dysk-ssd-i-hdd	dysk
+projekty-w-czacie	wlasny-asystent
+zadanie-http	zadanie-i-odpowiedz-http
+npm-node	npm
+incydent	awaria
+moduly-i-komponenty	komponent
+system-legacy	kod-legacy
+kickoff	spotkanie-startowe
+adres-ip-port	adres-ip
+formaty-grafiki	format-obrazu
+wyjatek	obsluga-bledow-try-catch (kept candidate)
+pagespeed	core-web-vitals
+narzedzia-deweloperskie-przegladarki	konsola-przegladarki (kept candidate)
+menedzer-pakietow	npm
+blad-404	kod-statusu-http
+n8n	platforma-automatyzacji
+make-i-zapier	platforma-automatyzacji
+ide	edytor-kodu
+cursor	asystent-kodowania
+claude-code	asystent-kodowania
+lovable	generator-aplikacji (kept candidate)
+formularz-kontaktowy	formularz-html
+rola-uzytkownika	role-i-uprawnienia (kept candidate)
+wirus-i-trojan	malware
+podatnosc-i-cve	podatnosc
+dane-wrazliwe	dane-osobowe
+hypercare	wsparcie-powdrozeniowe
+zakres-prac	zakres
+sciezka-uzytkownika	przeplyw-uzytkownika (kept candidate)
+rozliczenie-za-uzycie	platnosc-za-uzycie (kept candidate)
+optymalizacja-pod-ai-geo	geo-pozycjonowanie-w-ai (kept candidate)
+grupa-docelowa	persona

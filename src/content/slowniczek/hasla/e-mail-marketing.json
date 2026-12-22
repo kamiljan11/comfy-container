@@ -1,0 +1,58 @@
+{
+  "slug": "e-mail-marketing",
+  "haslo": "e-mail marketing",
+  "en": "email marketing",
+  "inaczej": [
+    "marketing mailowy",
+    "kampania mailowa",
+    "mailing"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sprzedaż i kontakt z klientami przez wiadomości mailowe: od jednorazowej oferty po automatyczne serie listów.",
+  "dluzej": "Firma zbiera adresy osób, które wyraziły zgodę, i wysyła im wiadomości w kilku celach: informuje o ofercie, przypomina o niedokończonym zamówieniu, wita nowego klienta. Dzieli odbiorców na grupy (np. kupujący i niekupujący), żeby każda dostawała coś pasującego. W Europie obowiązują tu przepisy o ochronie danych osobowych i o wiadomościach handlowych, więc zwykle potrzebna jest zgoda i prosta możliwość rezygnacji.",
+  "poCo": "Rozumiesz, co firma robi z Twoim adresem, albo wiesz, jak ustawić to u siebie legalnie i z sensem.",
+  "przyAi": "AI pisze treść i proponuje podział odbiorców, ale nie zna Twoich klientów z bazy. Opisz grupy własnymi słowami i poproś o plan kilku maili. Wysyłkę i zgody ustawiasz w narzędziu sam.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób kampanię mailową.",
+      "lepiej": "Mam sklep z kawą i około 800 adresów osób, które zapisały się do newslettera. Chcę zaplanować kampanię mailową przed świętami: trzy maile w dwa tygodnie. Dla każdego podaj cel, temat maila, szkic treści do 120 słów i dzień wysyłki. Pierwszy ma przypomnieć o terminie zamówień, więc pisz konkretnie i spokojnym tonem.",
+      "dlaczego": "Podajesz bazę, termin i liczbę maili, więc dostajesz plan, który można wdrożyć."
+    },
+    {
+      "slabo": "Podziel klientów na grupy.",
+      "lepiej": "Wklejam niżej opis moich klientów (bez nazwisk i adresów): 40% kupuje raz na kwartał, 35% kupiło raz i nie wróciło, 25% to stali subskrybenci kawy. Zaproponuj podział na trzy grupy i krótko opisz, co każdej wysłać i jak często. Uzasadnij wybór, żebym potrafił go obronić przed wspólnikiem.",
+      "dlaczego": "Dane są zanonimizowane, a prośba o uzasadnienie daje argumenty do dyskusji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Segmentacja i personalizacja korzystają z danych w CRM. Im więcej danych o osobie, tym więcej obowiązków wynika z RODO."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Skuteczność mierzy się kliknięciami, rezygnacjami i konwersją. Liczba otwarć jest mniej wiarygodna, bo programy pocztowe mogą automatycznie ładować obrazki."
+    }
+  ],
+  "powiazane": [
+    "newsletter",
+    "cold-e-mail",
+    "automatyzacja-marketingu",
+    "crm",
+    "rodo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Email marketing”",
+      "url": "https://en.wikipedia.org/wiki/Email_marketing"
+    },
+    {
+      "nazwa": "UODO, Urząd Ochrony Danych Osobowych",
+      "url": "https://uodo.gov.pl/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

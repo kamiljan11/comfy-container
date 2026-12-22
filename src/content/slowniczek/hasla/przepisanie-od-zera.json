@@ -1,0 +1,45 @@
+{
+  "slug": "przepisanie-od-zera",
+  "haslo": "przepisanie od zera",
+  "en": "rewrite",
+  "inaczej": [
+    "rewrite",
+    "przepisanie systemu",
+    "budowa od nowa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Napisanie programu od nowa zamiast poprawiania starego, bo stary jest zbyt kosztowny w rozwijaniu.",
+  "dluzej": "Zespół odrzuca istniejący kod i buduje to samo od początku, często na nowszych narzędziach. Daje czystszą podstawę, ale kosztuje czas i pieniądze, a stary program przez cały ten czas trzeba utrzymywać. W starym kodzie siedzą też lata poprawek na przypadki, o których dziś nikt już nie pamięta. Przepisanie warto porównać z poprawianiem po kawałku.",
+  "poCo": "Rozumiesz, dlaczego firma proponuje „zbudujmy to od nowa” i o co zapytać, zanim się zgodzisz.",
+  "przyAi": "AI potrafi szybko wygenerować nową wersję, ale nie pozna reguł ukrytych w starym kodzie. Przy przepisaniu poproś o spis zachowań starego programu i sprawdź, czy nowy robi to samo.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy przepisać aplikację?",
+      "lepiej": "Mam w firmie aplikację do zamówień, którą 8 lat temu napisał freelancer. Działa, ale każda zmiana trwa tygodnie i kosztuje dużo. Software house proponuje przepisanie od zera. Wypisz argumenty za i przeciw oraz pytania, które powinienem im zadać. Dobry wynik pozwoli mi podjąć decyzję na spotkaniu w piątek.",
+      "dlaczego": "Podajesz wiek, objaw i termin, więc dostajesz pytania do konkretnej rozmowy."
+    },
+    {
+      "slabo": "Jak uniknąć zgubienia funkcji?",
+      "lepiej": "Zespół przepisuje naszą aplikację magazynową od zera. Wklejam niżej opis starej wersji i listę funkcji. Wypisz zachowania, które łatwo pominąć, na przykład wyjątki przy rabatach i specjalnych klientach, i zaproponuj, jak sprawdzić, czy nowa wersja je ma. Zależy mi na liście do odhaczania przed odbiorem.",
+      "dlaczego": "Prosisz o ukryte zachowania i sposób sprawdzenia, więc dostajesz listę kontrolną."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "kod-legacy",
+    "refaktoryzacja",
+    "modernizacja-systemu",
+    "dlug-technologiczny",
+    "fixed-price"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Joel on Software: Things You Should Never Do, Part I",
+      "url": "https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

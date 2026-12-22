@@ -1,0 +1,51 @@
+{
+  "slug": "katalog-glowny",
+  "haslo": "katalog główny",
+  "en": "root directory",
+  "inaczej": [
+    "root",
+    "folder główny",
+    "katalog główny projektu",
+    "project root"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Folder na samej górze, od którego zaczyna się cała reszta: całego dysku albo jednego projektu.",
+  "dluzej": "To słowo ma dwa znaczenia. Katalog główny systemu to najwyższy poziom dysku, zapisywany jako C:\\ lub /. Katalog główny projektu to folder, w którym leżą jego najważniejsze pliki, takie jak README czy plik z ustawieniami, a pod nim reszta podfolderów. Gdy AI mówi „w katalogu głównym”, zwykle ma na myśli ten drugi.",
+  "poCo": "Wiesz, gdzie położyć plik, o który prosi AI, i że chodzi o folder projektu, a sam początek dysku to co innego.",
+  "przyAi": "Zapytaj AI, czy katalog główny oznacza folder projektu, i poproś o przykład drzewa folderów. Pliki z ustawieniami umieszczone w złym folderze często zostają po cichu zignorowane.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Gdzie to utworzyć?",
+      "lepiej": "AI poprosiło mnie, żebym w katalogu głównym projektu utworzyła plik o nazwie .env. Mój projekt strony leży w folderze Dokumenty/sklep. Pokaż, jak ma wyglądać drzewo folderów po utworzeniu pliku, jak go dodać w VS Code i jak sprawdzić, że leży w dobrym miejscu.",
+      "dlaczego": "Podajesz folder projektu, więc dostajesz konkretne miejsce i test."
+    },
+    {
+      "slabo": "Co to jest root?",
+      "lepiej": "Czytam instrukcję budowy strony z AI i ciągle widzę słowo root. Jestem właścicielką firmy i nie programuję. Wyjaśnij prostym przykładem, czym jest katalog główny systemu, a czym katalog główny projektu. Powiedz, czego nie należy w nim zmieniać bez pewności, żebym przypadkiem czegoś nie zepsuła.",
+      "dlaczego": "Prosisz o rozróżnienie dwóch znaczeń i o ostrzeżenia, więc nie pomylisz folderów."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W systemach uniksowych użytkownik root to konto administratora, co jest innym znaczeniem tego słowa. Praca na nim zwiększa skutki pomyłki."
+    }
+  ],
+  "powiazane": [
+    "sciezka-do-pliku",
+    "plik-konfiguracyjny",
+    "readme",
+    "repozytorium",
+    "terminal"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Root directory",
+      "url": "https://en.wikipedia.org/wiki/Root_directory"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

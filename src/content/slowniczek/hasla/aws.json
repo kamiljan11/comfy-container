@@ -1,0 +1,45 @@
+{
+  "slug": "aws",
+  "haslo": "AWS",
+  "en": "Amazon Web Services",
+  "wymowa": "ej-dabliu-es",
+  "czescMowy": "skrót",
+  "krotko": "Chmura Amazona: wynajmowane przez internet serwery, bazy danych, miejsce na pliki i wiele innych usług.",
+  "dluzej": "AWS (Amazon Web Services) to jeden z największych dostawców chmury publicznej. Zamiast kupować serwery, wynajmujesz zasoby i płacisz głównie za faktyczne użycie. Do najczęściej spotykanych usług należą EC2 (wirtualne serwery), S3 (przechowywanie plików), RDS (bazy danych) i Lambda (funkcje uruchamiane na żądanie). AWS zwykle nie wyłącza usług po przekroczeniu kwoty, więc bez alertów budżetu łatwo o niespodziewany rachunek. Klienci często określają region i konto AWS dla systemu.",
+  "poCo": "Rozumiesz skróty z wymagań IT klienta i wiesz, jakie pytania zadać o region, koszty i dostęp do konta.",
+  "przyAi": "AI podaje przykładowe konfiguracje AWS, a błąd w nich może wystawić dane publicznie lub wygenerować rachunek. Proś o wersję z minimalnymi uprawnieniami i alertem kosztów, a klucze trzymaj poza czatem.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Wdróż to na AWS.",
+      "lepiej": "Jestem właścicielem małej firmy i mój software house zaproponował hosting aplikacji na AWS. Aplikacja ma około stu użytkowników dziennie. Wyjaśnij prostym językiem, co zwykle wchodzi w skład takiego wdrożenia (serwer, baza, pliki), z czego będą się składać miesięczne koszty i o co zapytać wykonawcę, żeby nie było niespodzianek na fakturze.",
+      "dlaczego": "Skala i prośba o pytania do wykonawcy dają listę do rozmowy, a nie tylko definicję."
+    },
+    {
+      "slabo": "Co to jest S3?",
+      "lepiej": "W wymaganiach IT klienta czytam, że pliki mają trafiać do S3 w regionie Frankfurt. Jestem project managerem i nie jestem technikiem. Wyjaśnij, czym jest S3, dlaczego region ma znaczenie dla danych klientów z UE i jakie trzy pytania zadać zespołowi, żeby upewnić się, że pliki nie są publicznie dostępne.",
+      "dlaczego": "Podajesz rolę i konkretny zapis z wymagań, więc dostajesz pytania do własnego projektu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "chmura",
+    "s3",
+    "hosting",
+    "serverless",
+    "storage-obiektowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "AWS: What is AWS",
+      "url": "https://aws.amazon.com/what-is-aws/"
+    },
+    {
+      "nazwa": "Wikipedia: Amazon Web Services",
+      "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

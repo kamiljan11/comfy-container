@@ -1,0 +1,54 @@
+{
+  "slug": "tekst-alternatywny-obrazka",
+  "haslo": "tekst alternatywny obrazka",
+  "en": "alt text",
+  "inaczej": [
+    "alt",
+    "atrybut alt",
+    "opis zdjęcia dla czytników"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki opis obrazka zapisany w kodzie strony, który czyta program dla osób niewidomych i który widać, gdy obrazek się nie wczyta.",
+  "dluzej": "Do każdego obrazka na stronie można dopisać zdanie o tym, co na nim jest. Osoby niewidome słuchają go w czytniku ekranu, czyli programie, który czyta stronę na głos. Tekst pokazuje się też wtedy, gdy zdjęcie się nie załaduje, a wyszukiwarka dzięki niemu rozumie, co przedstawia obraz. Dobry opis jest krótki i mówi, co obrazek wnosi do treści. Obrazki czysto dekoracyjne zostawia się bez opisu, żeby czytnik ich nie wymieniał.",
+  "poCo": "Dbasz o to, by Twoją stronę mogły zrozumieć osoby niewidzące, i przy okazji pomagasz wyszukiwarce.",
+  "przyAi": "AI potrafi opisać zdjęcie, które jej pokażesz, i przygotować opisy dla całej galerii. Przeczytaj je jednak sam, bo model może pomylić szczegóły albo pominąć to, co dla Twojej strony ważne.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Opisz to zdjęcie.",
+      "lepiej": "Prowadzę pensjonat w Bieszczadach i wstawiam na stronę zdjęcia pokoi. Zdjęcie, które załączam, pokazuje pokój z drewnianym łóżkiem i oknem na las. Napisz tekst alternatywny do 120 znaków dla osoby niewidomej: co widać i jaki jest nastrój. Pomiń słowa „zdjęcie” i „obraz”, bo czytnik sam informuje, że to obrazek.",
+      "dlaczego": "Podajesz cel, limit i powód reguły, więc opis jest użyteczny dla czytnika."
+    },
+    {
+      "slabo": "Dodaj opisy do zdjęć.",
+      "lepiej": "Mam sklep z ceramiką i 40 zdjęć produktów. Wklejam listę nazw plików wraz z nazwą i kolorem każdego produktu. Przygotuj do każdego krótki tekst alternatywny w formie tabeli: nazwa pliku, opis. Opisz kształt, kolor i zastosowanie, opierając się tylko na podanych danych. Zaznacz te, przy których potrzebujesz zobaczyć zdjęcie.",
+      "dlaczego": "Dajesz dane i format tabeli, więc łatwo sprawdzić każdy opis."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W kodzie to atrybut alt znacznika img. Pusty alt oznacza obrazek dekoracyjny. Przy braku atrybutu czytnik może odczytać nazwę pliku."
+    }
+  ],
+  "powiazane": [
+    "dostepnosc-cyfrowa",
+    "seo",
+    "generowanie-obrazu",
+    "ocr",
+    "html-semantyczny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "W3C WAI, poradnik o obrazach",
+      "url": "https://www.w3.org/WAI/tutorials/images/"
+    },
+    {
+      "nazwa": "Google Search Central, obrazy w wyszukiwarce",
+      "url": "https://developers.google.com/search/docs/appearance/google-images"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

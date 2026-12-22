@@ -1,0 +1,40 @@
+{
+  "slug": "kreator-stron",
+  "haslo": "kreator stron",
+  "en": "website builder",
+  "czescMowy": "rzecz.",
+  "krotko": "Program w przeglądarce, w którym budujesz stronę z gotowych klocków, bez pisania kodu.",
+  "dluzej": "W kreatorze wybierasz układ, wstawiasz teksty i zdjęcia, a program sam zamienia to na stronę i zwykle od razu ją udostępnia. Wix, Squarespace czy Webflow działają na klockach, które przeciągasz. Narzędzia takie jak Lovable budują stronę na podstawie opisu, a pod spodem powstaje zwykły kod. Wygoda ma cenę: w wielu kreatorach gotowej strony nie da się w całości przenieść do innego dostawcy, więc przed wyborem warto to sprawdzić.",
+  "poCo": "Wiesz, że „strona bez kodowania” ma swoje granice, i możesz zdecydować, kiedy kreator wystarczy, a kiedy lepiej zlecić stronę fachowcom.",
+  "przyAi": "Gdy prosisz AI o stronę, zapytaj, czy ma powstać w kreatorze, czy jako kod do własnego hostingu. To zmienia koszty, możliwość późniejszych zmian i to, kto może stronę dalej rozwijać.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi stronę.",
+      "lepiej": "Prowadzę gabinet fizjoterapii i potrzebuję prostej strony z opisem usług, cennikiem i formularzem kontaktowym. Nie chcę uczyć się programowania. Porównaj dwa kreatory stron i wskaż, który lepiej pasuje do mojej sytuacji. Uwzględnij koszt rocznie, własną domenę i to, czy będę mógł przenieść stronę, gdy zechcę zmienić dostawcę.",
+      "dlaczego": "Podajesz potrzeby i kryteria, więc porównanie dotyczy Twoich spraw."
+    },
+    {
+      "slabo": "Czy kreator wystarczy?",
+      "lepiej": "Moja firma potrzebuje strony z blogiem, rezerwacją wizyt i dwoma językami. Zanim wybiorę kreator stron, wypisz, które z tych funkcji zwykle da się ustawić klikaniem, a które mogą wymagać dodatków lub kodu. Dla każdej napisz, co sprawdzić w ofercie wybranego kreatora, żebym nie zapłacił za coś, co nie działa.",
+      "dlaczego": "Prosisz o listę rzeczy do sprawdzenia, więc potem możesz zweryfikować ofertę sam."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "no-code",
+    "landing-page",
+    "hosting",
+    "vendor-lock-in",
+    "motyw-i-szablon-strony"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Website builder",
+      "url": "https://en.wikipedia.org/wiki/Website_builder"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

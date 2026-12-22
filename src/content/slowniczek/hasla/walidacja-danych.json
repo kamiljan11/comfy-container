@@ -1,0 +1,47 @@
+{
+  "slug": "walidacja-danych",
+  "haslo": "walidacja danych",
+  "en": "data validation",
+  "inaczej": [
+    "walidacja",
+    "sprawdzanie formularza"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sprawdzanie, czy dane wpisane do programu pasują do reguł, zanim zostaną przyjęte.",
+  "dluzej": "Program porównuje wpisane dane z regułami: czy w adresie mailowym jest znak @, czy pole obowiązkowe nie jest puste, czy liczba mieści się w zakresie. Sprawdzanie w przeglądarce daje użytkownikowi szybką podpowiedź, ale można je obejść, więc ostateczna kontrola musi odbyć się też na serwerze. Dobra walidacja chroni bazę przed bałaganem i przed częścią ataków, ale sama nie gwarantuje, że dane są prawdziwe.",
+  "poCo": "Wiesz, że komunikat „niepoprawny adres” pochodzi z reguły, którą ktoś ustawił, i że możesz poprosić o zmianę tej reguły.",
+  "przyAi": "Gdy AI buduje formularz, opisz zasady dla każdego pola: długość, format, wartości dozwolone. Poproś też o kontrolę po stronie serwera, bo walidację w przeglądarce da się ominąć.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj walidację do formularza.",
+      "lepiej": "Mam formularz zamówienia z polami imię, e-mail, telefon i ilość sztuk. Dodaj walidację: e-mail w poprawnym formacie, telefon z samych cyfr i znaków dozwolonych w numerach, ilość od 1 do 50. Komunikaty o błędach pisz po polsku i po ludzku. Sprawdzanie ma działać także po stronie serwera.",
+      "dlaczego": "Podajesz reguły, język komunikatów i miejsce sprawdzania, więc dostajesz kompletne rozwiązanie."
+    },
+    {
+      "slabo": "Formularz odrzuca dobre dane.",
+      "lepiej": "Mój formularz odrzuca prawidłowe nazwiska z polskimi znakami i myślnikami, na przykład Żurek-Wąsik. Wyjaśnij, jaka reguła walidacji mogła to spowodować, i zaproponuj regułę, która przyjmie takie nazwiska, a nadal odrzuci puste pole i ciągi samych cyfr.",
+      "dlaczego": "Podajesz przykład błędu i oczekiwany wynik, więc poprawka jest precyzyjna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "formularz-html",
+    "wyrazenie-regularne",
+    "komunikat-o-bledzie",
+    "typ-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Input Validation Cheat Sheet, OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    },
+    {
+      "nazwa": "Data validation, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Data_validation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

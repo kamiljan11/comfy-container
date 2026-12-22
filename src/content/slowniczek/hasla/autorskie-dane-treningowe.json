@@ -1,0 +1,48 @@
+{
+  "slug": "autorskie-dane-treningowe",
+  "haslo": "prawa autorskie a dane treningowe (pozwy)",
+  "en": "copyright lawsuits over AI training (fair use)",
+  "inaczej": [
+    "fair use",
+    "pozwy przeciw firmom AI",
+    "legalność trenowania AI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Spór o to, czy firmy AI mogą uczyć modele na cudzych tekstach, obrazach i nagraniach bez zgody i zapłaty autorom.",
+  "dluzej": "Modele uczą się na ogromnych zbiorach tekstów, obrazów i nagrań, które często pochodzą z internetu i zawierają cudze dzieła. Autorzy, wydawcy, media i wytwórnie pozywają firmy AI, twierdząc, że to naruszenie praw autorskich. Firmy odpowiadają, że to dozwolone: w USA powołują się na doktrynę fair use, w UE na wyjątek dla eksploracji tekstu i danych. Sądy w różnych krajach rozstrzygają to różnie, a część spraw trwa, więc dziś nie ma jednej odpowiedzi.",
+  "poCo": "Rozumiesz nagłówki o pozwach i wiesz, że prawo nie rozstrzygnęło jeszcze wszystkiego, więc ostrożnie traktujesz zapewnienia obu stron.",
+  "przyAi": "Jeśli używasz AI do tekstów, obrazów czy muzyki w firmie, sprawdź regulamin narzędzia i zachowaj ostrożność przy pracy „w stylu” konkretnego autora. Wynik może przypominać cudzy utwór, więc przed publikacją sprawdź, czy nie kopiuje znanych fragmentów.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to legalne, że AI uczyło się na książkach?",
+      "lepiej": "Jestem autorką poradników i chcę zrozumieć, o co chodzi w pozwach autorów przeciw firmom AI. Opisz prostymi słowami argumenty obu stron i wyjaśnij, czym jest fair use. Zaznacz, które rozstrzygnięcia sądów już zapadły, a które są otwarte, i że mogły się zmienić po dacie odcięcia Twojej wiedzy. Piszę o tym wpis na bloga, więc podaj, co mam sprawdzić w źródłach.",
+      "dlaczego": "Prosisz o rozdzielenie rozstrzygniętego od otwartego i o listę do sprawdzenia."
+    },
+    {
+      "slabo": "Czy mogę używać AI do obrazów w firmie?",
+      "lepiej": "Prowadzę agencję reklamową i klienci pytają, czy grafiki z AI są bezpieczne prawnie. Przygotuj listę pytań do prawnika i listę rzeczy do sprawdzenia w regulaminie narzędzia AI (kto ma prawa do wyniku, czy dostawca daje ochronę prawną). Zamiast porady prawnej zbierz pytania, z którymi pójdę na konsultację.",
+      "dlaczego": "Prosisz o listę pytań do specjalisty, więc AI pomaga się przygotować i nie udaje prawnika."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "dane-treningowe",
+    "prawa-autorskie-do-tresci-ai",
+    "prawa-autorskie",
+    "generatywna-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "U.S. Copyright Office: Copyright and Artificial Intelligence",
+      "url": "https://www.copyright.gov/ai/"
+    },
+    {
+      "nazwa": "Wikipedia: Fair use",
+      "url": "https://en.wikipedia.org/wiki/Fair_use"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

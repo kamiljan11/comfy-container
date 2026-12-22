@@ -1,0 +1,55 @@
+{
+  "slug": "konsola-przegladarki",
+  "haslo": "konsola przeglądarki (DevTools)",
+  "en": "browser console, DevTools",
+  "inaczej": [
+    "DevTools",
+    "narzędzia deweloperskie",
+    "konsola JavaScript",
+    "F12"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Panel w przeglądarce, który pokazuje komunikaty i błędy strony oraz pozwala zajrzeć w jej środek.",
+  "dluzej": "Otwierasz go klawiszem F12 w Windowsie, skrótem Cmd+Option+I na Macu albo z menu przeglądarki. Zakładka Console wyświetla komunikaty, które wysyła strona, w tym błędy programu działającego w przeglądarce. Inne zakładki pokazują kod strony i połączenia z serwerem. Gdy coś na stronie nie działa, to często pierwsze miejsce z podpowiedzią, co się stało.",
+  "poCo": "Wiesz, skąd wziąć komunikat o błędzie, którego AI potrzebuje, żeby pomóc, i że wystarczy go skopiować.",
+  "przyAi": "AI nie widzi Twojego ekranu, więc poprosi o treść błędu z konsoli. Skopiuj cały czerwony komunikat razem z podaną nazwą pliku i numerem linii. W zakładce sieci widać też dane logowania i hasła, ich nie wklejaj do czatu.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Strona nie działa.",
+      "lepiej": "Zbudowałam z AI stronę zapisów na warsztaty i po kliknięciu „Wyślij” nic się nie dzieje. Otworzyłam konsolę przeglądarki (F12) i wklejam niżej cały czerwony komunikat. Wyjaśnij prostym językiem, co on oznacza, w którym pliku jest przyczyna i jak to poprawić. Po zmianie powiedz, co mam sprawdzić.",
+      "dlaczego": "Cały komunikat i prośba o sprawdzenie dają konkretną diagnozę."
+    },
+    {
+      "slabo": "Jak otworzyć konsolę?",
+      "lepiej": "Pracuję na komputerze z Windowsem i przeglądarce Chrome. AI poprosiło mnie o błąd z konsoli, a nigdy jej nie otwierałam. Opisz krok po kroku, jak ją otworzyć, w której zakładce szukać błędów i jak skopiować komunikat. Dopisz, czego nie wklejać do czatu, jeśli zobaczę tam hasła.",
+      "dlaczego": "Podajesz system i przeglądarkę, więc kroki pasują do Twojego ekranu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zakładka Network pokazuje każde żądanie strony do serwera wraz z kodem odpowiedzi i czasem. To podstawowe narzędzie do szukania błędów po stronie API."
+    }
+  ],
+  "powiazane": [
+    "komunikat-o-bledzie",
+    "traceback",
+    "logi",
+    "terminal",
+    "html-i-javascript"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Chrome DevTools: dokumentacja",
+      "url": "https://developer.chrome.com/docs/devtools"
+    },
+    {
+      "nazwa": "MDN: Czym są narzędzia deweloperskie przeglądarki",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "fragment-kodu",
+  "haslo": "fragment kodu",
+  "en": "code snippet",
+  "inaczej": [
+    "snippet",
+    "kawałek kodu",
+    "przykład kodu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki kawałek kodu do wklejenia w większy program, a nie cały program.",
+  "dluzej": "AI często odpowiada samym fragmentem, na przykład jedną funkcją lub kilkoma liniami. Taki kawałek działa tylko w odpowiednim miejscu: potrzebuje właściwego języka, wersji i innych elementów programu, do których się odwołuje. Wklejony w złe miejsce albo bez tych elementów da błąd lub, co gorsza, zadziała inaczej niż zamierzałeś.",
+  "poCo": "Wiesz, że wklejenie fragmentu to początek pracy: trzeba wiedzieć, gdzie go umieścić i co wokół niego musi istnieć.",
+  "przyAi": "Poproś AI, by podało, w którym pliku i w którym miejscu ma być fragment, czego jeszcze potrzebuje do działania i co się zmieni po jego dodaniu. Przed wklejeniem zrób kopię pliku, żebyś mógł wrócić do poprzedniej wersji.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Daj kod do tego przycisku.",
+      "lepiej": "Mam prostą stronę w HTML i chcę, żeby przycisk „Zadzwoń” otwierał w telefonie wybieranie numeru. Nie jestem programistką. Daj fragment kodu i napisz, w którym pliku i w którym miejscu go wkleić, a na końcu podaj jedno sprawdzenie, po którym poznam, że działa.",
+      "dlaczego": "Prosisz o miejsce wklejenia i test, więc fragment nie wisi w próżni."
+    },
+    {
+      "slabo": "Ten kod wywala błąd.",
+      "lepiej": "Wkleiłem fragment kodu, który dostałem od AI, do pliku mojej strony i pojawił się błąd. Wklejam niżej cały plik, fragment i treść błędu. Wskaż, czy fragment pasuje do reszty kodu, i pokaż poprawioną wersję całego pliku, żebym nie musiał zgadywać, gdzie co leży.",
+      "dlaczego": "Dajesz cały kontekst, więc AI widzi, co poza fragmentem jest nie tak."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "kod-zrodlowy",
+    "funkcja",
+    "komunikat-o-bledzie",
+    "szablon",
+    "edytor-kodu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Snippet (programming)",
+      "url": "https://en.wikipedia.org/wiki/Snippet_(programming)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

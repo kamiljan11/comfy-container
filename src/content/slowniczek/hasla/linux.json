@@ -1,0 +1,43 @@
+{
+  "slug": "linux",
+  "haslo": "Linux",
+  "czescMowy": "rzecz.",
+  "krotko": "Darmowy system operacyjny o otwartym kodzie, na którym działa większość serwerów i który ma wiele odmian zwanych dystrybucjami.",
+  "dluzej": "Ściśle mówiąc, Linux to jądro systemu, czyli jego rdzeń. Dystrybucje takie jak Ubuntu czy Debian dokładają do niego programy i instalator, i dopiero całość jest systemem do użycia. Kod jest otwarty, więc korzystanie z niego zwykle nic nie kosztuje. Na Linuksie działa wiele serwerów, a wiele poradników zakłada pracę w terminalu, czyli oknie, do którego wpisuje się polecenia.",
+  "poCo": "Wiesz, co znaczy „postaw to na Linuksie”, i rozumiesz, że polecenia z poradnika mogą nie zadziałać w Windowsie.",
+  "przyAi": "AI pisze polecenia pod konkretny system. Jeśli nie napiszesz, że pracujesz na Linuksie albo na serwerze z Ubuntu, możesz dostać polecenia z Windowsa, które tam nie ruszą, albo odwrotnie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak zainstalować to na serwerze?",
+      "lepiej": "Wynająłem mały serwer z Ubuntu 24.04 i chcę zainstalować na nim stronę w Next.js. Jestem początkujący. Podaj polecenia po kolei i przy każdym napisz jednym zdaniem, co robi. Zaznacz te, które zmieniają ustawienia systemu, żebym wiedział, na co uważać.",
+      "dlaczego": "Podajesz nazwę i wersję systemu, więc polecenia są dobrane, a opisy pozwalają je zrozumieć."
+    },
+    {
+      "slabo": "Polecenie nie działa.",
+      "lepiej": "Skopiowałem polecenie od AI do terminala na serwerze z Linuksem i dostałem błąd „command not found”. Wklejam niżej polecenie i błąd. Wyjaśnij, co ten błąd oznacza, i podaj dwie możliwe przyczyny z poleceniem, które je rozróżni.",
+      "dlaczego": "Wklejasz polecenie i błąd, więc dostajesz diagnozę zamiast ogólnych rad."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "system-operacyjny",
+    "terminal",
+    "bash",
+    "serwer",
+    "uprawnienia-pliku-i-sudo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Linux, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Linux"
+    },
+    {
+      "nazwa": "The Linux Kernel Archives",
+      "url": "https://www.kernel.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

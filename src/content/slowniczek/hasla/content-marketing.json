@@ -1,0 +1,53 @@
+{
+  "slug": "content-marketing",
+  "haslo": "content marketing",
+  "en": "content marketing",
+  "inaczej": [
+    "marketing treści",
+    "marketing contentowy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Przyciąganie klientów treściami, które im się przydają, jak poradniki, wpisy na blogu i filmy, zamiast samą reklamą.",
+  "dluzej": "Zamiast kupować każde pokazanie reklamy, firma publikuje materiały odpowiadające na pytania klientów: poradnik, porównanie, film, cykliczny mail do czytelników. Gdy ktoś szuka odpowiedzi w Google i trafia na Twój tekst, poznaje firmę, zanim cokolwiek kupi. Efekty przychodzą wolniej niż przy płatnej reklamie, ale treść zostaje na stronie i może działać miesiącami. Wymaga regularności, wiedzy o tym, o co pytają klienci, i pomysłu na to, co dalej zrobić z czytelnikiem.",
+  "poCo": "Rozumiesz, czemu agencje proponują blog i czemu warto pisać o tym, co wiesz, a nie wyłącznie reklamować usługę.",
+  "przyAi": "AI skraca drogę od pomysłu do szkicu, więc łatwo wyprodukować dużo słabych tekstów. Dostarcz jej własne doświadczenie i fakty o klientach, żeby tekst nie brzmiał jak każdy inny.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz wpis na blog.",
+      "lepiej": "Prowadzę zakład stolarski w Nowym Sączu i robię meble na wymiar. Klienci najczęściej pytają, ile trwa realizacja szafy wnękowej i od czego zależy cena. Zaproponuj plan miesiąca: cztery tematy wpisów na bloga, każdy odpowiadający na jedno prawdziwe pytanie klienta, z jednym zdaniem o tym, co czytelnik wyniesie i do jakiego działania go zaprosić.",
+      "dlaczego": "Opierasz plan na prawdziwych pytaniach klientów, więc tematy są użyteczne."
+    },
+    {
+      "slabo": "Daj pomysły na treści.",
+      "lepiej": "Jestem doradcą finansowym dla rodzin. Chcę zbudować zaufanie przed pierwszym spotkaniem, a na pisanie mam pół godziny w tygodniu. Wskaż trzy formy treści, które przy takim czasie mają sens (np. krótki wpis, mail, film), i uzasadnij wybór. Dla każdej daj przykładowy tytuł i prostą miarę, po której sprawdzę, czy działa, bez specjalnych narzędzi.",
+      "dlaczego": "Podajesz cel i czas, więc rekomendacja jest dopasowana i sprawdzalna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Treści grupuje się wokół tematów i łączy linkami wewnętrznymi, żeby wyszukiwarka i czytelnik widzieli, co jest ważne."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "copywriting",
+    "newsletter",
+    "lejek-sprzedazowy",
+    "slowa-kluczowe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Content marketing”",
+      "url": "https://en.wikipedia.org/wiki/Content_marketing"
+    },
+    {
+      "nazwa": "Google Search Central, pomocne treści",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

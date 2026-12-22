@@ -1,0 +1,49 @@
+{
+  "slug": "vs-code",
+  "haslo": "VS Code",
+  "en": "Visual Studio Code",
+  "wymowa": "wi-es kod",
+  "inaczej": [
+    "Visual Studio Code",
+    "VSCode"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Bezpłatny edytor kodu firmy Microsoft, w którym pisze się i otwiera pliki programów.",
+  "dluzej": "VS Code to edytor kodu: program do otwierania folderów z plikami projektu i ich edycji, z podświetlaniem składni i wyszukiwaniem. Ma wbudowany terminal i sklep z rozszerzeniami, które dodają funkcje. Nie myl go z Visual Studio: to osobny, dużo większy program tej samej firmy.",
+  "poCo": "Wiesz, co instalujesz, gdy tutorial mówi „otwórz projekt w VS Code”, i że to zwykłe narzędzie do plików, a nie magiczna aplikacja.",
+  "przyAi": "Wiele poradników programowania z AI zaczyna się od VS Code, bo asystenci kodowania działają w nim jako rozszerzenia, a niektóre edytory z AI są na nim oparte. Edytor pokaże Ci, co AI zmieniło w plikach.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak zainstalować VS Code?",
+      "lepiej": "Nie jestem programistką, a chcę przejrzeć kod strony, którą wygenerowało mi AI. Mam laptop z Windowsem. Opisz krok po kroku, jak pobrać VS Code z oficjalnej strony, otworzyć w nim folder z projektem i znaleźć plik index.html. Po każdym kroku napisz, co powinnam zobaczyć na ekranie.",
+      "dlaczego": "Podajesz system i cel, więc dostajesz kroki z kontrolą po każdym."
+    },
+    {
+      "slabo": "Co to jest VS Code i po co mi to?",
+      "lepiej": "Mój znajomy programista radzi, żebym pracowała z AI w VS Code zamiast w samym czacie. Jestem grafikiem i buduję stronę dla klienta. Wyjaśnij prostym językiem, co zyskam, a co będzie trudniejsze, i wskaż, czy na początek wystarczy mi sam czat.",
+      "dlaczego": "Prosisz o zalety i trudności, więc AI pomaga zdecydować, a nie tylko reklamuje."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Rozszerzenia mogą czytać i zmieniać pliki projektu, więc instaluj je od zaufanych wydawców i sprawdzaj uprawnienia."
+    }
+  ],
+  "powiazane": [
+    "edytor-kodu",
+    "terminal",
+    "asystent-kodowania",
+    "kod-zrodlowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Dokumentacja Visual Studio Code",
+      "url": "https://code.visualstudio.com/docs"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "product-manager",
+  "haslo": "product manager",
+  "en": "product manager",
+  "wymowa": "prodakt menedżer",
+  "inaczej": [
+    "PM",
+    "menedżer produktu",
+    "kierownik produktu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba odpowiedzialna za to, co produkt ma robić, dla kogo i co zespół zrobi najpierw.",
+  "dluzej": "Product manager zbiera potrzeby użytkowników, firmy i zespołu, układa z nich priorytety i pilnuje, żeby to, co powstaje, miało sens biznesowy. Decyduje, co robić i dlaczego, a zespół techniczny, jak to zrobić. Zakres roli różni się między firmami, a w niektórych zespołach podobne zadania ma właściciel produktu.",
+  "poCo": "Wiesz, że ktoś musi zdecydować, co jest ważne, i że po stronie klienta często jesteś nim Ty.",
+  "przyAi": "AI pomoże Ci w tej roli: porządkuje pomysły, pisze opisy funkcji i ocenia priorytety. Decyzję o tym, co zbudować najpierw, podejmujesz Ty, bo model nie zna Twoich klientów ani budżetu.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Ułóż priorytety.",
+      "lepiej": "Prowadzę mały sklep i mam listę 12 pomysłów na nowe funkcje strony, od wyszukiwarki po konto klienta. Jestem w roli product managera, bo nie mam nikogo innego. Pomóż ułożyć je w kolejności według wartości dla klientów i wysiłku. Dobry wynik zawiera trzy rzeczy do zrobienia w pierwszej kolejności i powód.",
+      "dlaczego": "Podajesz rolę i kryteria, więc dostajesz priorytety z uzasadnieniem."
+    },
+    {
+      "slabo": "Opisz funkcję.",
+      "lepiej": "Chcę zamówić w software housie funkcję przypominania klientom o wizycie. Piszę jako product manager po stronie klienta. Przygotuj krótki opis: problem, dla kogo, co ma się zmienić i po czym poznam, że działa. Jedna strona, prostym językiem, żeby zespół mógł od razu zacząć szacować.",
+      "dlaczego": "Prosisz o opis problemu i miary sukcesu, więc zespół dostaje jasne zlecenie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "backlog",
+    "roadmapa",
+    "user-story",
+    "mvp",
+    "scope-creep"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Product management",
+      "url": "https://en.wikipedia.org/wiki/Product_management"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

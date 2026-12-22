@@ -1,0 +1,50 @@
+{
+  "slug": "vps",
+  "haslo": "VPS",
+  "en": "virtual private server",
+  "wymowa": "wu-pe-es",
+  "inaczej": [
+    "wirtualny serwer prywatny",
+    "serwer wirtualny"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Wynajęta część dużego komputera w centrum danych, która zachowuje się jak Twój osobny serwer.",
+  "dluzej": "Na jednej fizycznej maszynie działa wiele wirtualnych serwerów, odizolowanych od siebie dzięki wirtualizacji. Każdy VPS ma przydzieloną ilość pamięci, mocy i dysku oraz własny system, na którym masz szerokie uprawnienia: instalujesz, co chcesz. W odróżnieniu od hostingu współdzielonego, odpowiadasz za konfigurację i bezpieczeństwo, ale masz więcej swobody.",
+  "poCo": "Wiesz, co to znaczy „postaw to na VPS” i że oprócz ceny wynajmu dostajesz obowiązek utrzymania serwera.",
+  "przyAi": "Wiele poradników do samodzielnego uruchamiania narzędzi AI zakłada VPS. Napisz AI, że jesteś początkujący, i poproś o zabezpieczenie serwera na starcie, bo domyślne ustawienia bywają otwarte.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Postaw mi aplikację na VPS.",
+      "lepiej": "Mam małą aplikację do zapisów na zajęcia, zrobioną z pomocą AI, i wynająłem najtańszy VPS z Linuksem. Nie jestem administratorem. Opisz krok po kroku, jak ją tam uruchomić, i dołącz podstawowe zabezpieczenie serwera (logowanie kluczem, zapora). Dobry wynik to numerowana lista z poleceniami i wyjaśnieniem, po co każde.",
+      "dlaczego": "Podanie poziomu i prośba o zabezpieczenia dają instrukcję, którą da się wykonać i która nie zostawia serwera otwartego."
+    },
+    {
+      "slabo": "VPS czy zwykły hosting?",
+      "lepiej": "Prowadzę stronę sklepu na WordPressie z około 200 odwiedzinami dziennie i myślę o przejściu na VPS. Porównaj dla mojego przypadku hosting współdzielony, zarządzany hosting WordPressa i VPS pod kątem ceny, pracy po mojej stronie i ryzyka. Zakończ rekomendacją.",
+      "dlaczego": "Konkretny ruch i potrzeba decyzji prowadzą do porównania dopasowanego do sytuacji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "VPS dzieli fizyczną maszynę z innymi, więc przy dużym obciążeniu sąsiadów wydajność może się wahać. Serwer dedykowany lub chmura z automatycznym skalowaniem to kolejne stopnie."
+    }
+  ],
+  "powiazane": [
+    "serwer",
+    "hosting",
+    "self-hosting",
+    "hosting-wspoldzielony",
+    "chmura"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Virtual private server",
+      "url": "https://en.wikipedia.org/wiki/Virtual_private_server"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

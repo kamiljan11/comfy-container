@@ -1,0 +1,45 @@
+{
+  "slug": "plan-awaryjny",
+  "haslo": "plan awaryjny",
+  "en": "disaster recovery plan",
+  "inaczej": [
+    "disaster recovery",
+    "DR",
+    "plan odtwarzania po awarii"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Spisany z góry sposób na to, jak po poważnej awarii przywrócić system do działania i w jakim czasie.",
+  "dluzej": "Plan awaryjny mówi, co się dzieje, gdy padnie serwer, zniknie baza danych albo dostawca przestanie działać. Opisuje kopie zapasowe, kolejność odtwarzania, osoby odpowiedzialne i dwie liczby: ile danych możemy stracić (RPO) i jak długo system może nie działać (RTO). Plan jest wart tyle, co ostatnia udana próba odtworzenia z kopii.",
+  "poCo": "Wiesz, o co zapytać w ofercie utrzymania: czy jest plan, jakie ma czasy i kiedy ostatnio sprawdzono kopie.",
+  "przyAi": "AI napisze ładny plan, ale nie sprawdzi, że kopie da się odtworzyć. Poproś o listę rzeczy do przetestowania i terminarz prób, a wynik prób zapisuj sam.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Napisz plan awaryjny.",
+      "lepiej": "Prowadzę sklep internetowy zbudowany przez software house, utrzymanie jest u nich. Chcę zrozumieć, co się stanie, gdy padnie serwer lub baza. Napisz listę pytań do wykonawcy: gdzie są kopie, jak często, kto i w jakim czasie przywraca działanie oraz kiedy to ostatnio testowano. Do tego jednostronicowy plan dla mnie: co robię w pierwszej godzinie awarii.",
+      "dlaczego": "Rola zamawiającego i prośba o pytania do wykonawcy dają coś, czym od razu można się posłużyć."
+    },
+    {
+      "slabo": "Ile możemy stracić danych?",
+      "lepiej": "Zamawiam system do zapisów na zajęcia. Wyjaśnij prostym językiem pojęcia RPO i RTO i zaproponuj dla mojego przypadku (około 300 zapisów miesięcznie, płatności zewnętrzne) rozsądne wartości do wpisania w umowie. Zaznacz, że to punkt wyjścia do rozmowy z wykonawcą.",
+      "dlaczego": "Opis skali pozwala dobrać wartości, a zaznaczenie, że to punkt wyjścia, chroni przed braniem ich za gotowe ustalenia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "backup",
+    "awaria",
+    "sla",
+    "replikacja-danych",
+    "uptime"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Disaster recovery",
+      "url": "https://en.wikipedia.org/wiki/Disaster_recovery"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

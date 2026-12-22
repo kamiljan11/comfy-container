@@ -1,0 +1,54 @@
+{
+  "slug": "uuid-i-identyfikator",
+  "haslo": "UUID i identyfikator",
+  "en": "UUID and ID",
+  "inaczej": [
+    "ID",
+    "GUID",
+    "unikalny identyfikator"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Identyfikator to numer lub kod odróżniający jeden rekord od innych, a UUID to długi kod, zwykle losowy, używany w tej roli.",
+  "dluzej": "Każdy rekord w bazie, na przykład klient czy zamówienie, dostaje identyfikator, po którym program go znajduje. Może to być kolejny numer (1, 2, 3) albo UUID, czyli 128-bitowa liczba zapisywana jako 36 znaków, np. 3f2b8c1e-5a4d-4e9b-8c2a-1d7f6e0a9b34. UUID można wygenerować bez pytania bazy o następny numer, a szansa, że dwa się powtórzą, jest pomijalnie mała. Sam kod nie chroni jednak danych: trudny do zgadnięcia adres nie zastępuje sprawdzenia, czy użytkownik ma prawo do rekordu.",
+  "poCo": "Rozumiesz, po co w tabelach pole „id”, i możesz z AI zdecydować, czy wystarczą kolejne numery, czy lepszy jest UUID.",
+  "przyAi": "Projektując bazę, AI samo dobiera rodzaj ID. Napisz, czy rekordy będą widoczne w adresach albo synchronizowane między systemami, bo wtedy lepszy bywa UUID, a kolejne numery ułatwiają zgadywanie sąsiednich adresów.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zaprojektuj tabelę klientów.",
+      "lepiej": "Projektuję prosty system rezerwacji dla salonu fryzjerskiego. Zaproponuj tabelę klientów i wyjaśnij, jakiego identyfikatora użyć: kolejnych numerów czy UUID. Klientów będzie kilkuset, ale ich identyfikatory mają być widoczne w adresach panelu. Uzasadnij wybór w trzech zdaniach i pokaż przykładową tabelę.",
+      "dlaczego": "Podajesz skalę i miejsce użycia ID, więc AI uzasadnia wybór zamiast go narzucać."
+    },
+    {
+      "slabo": "Co to jest id w bazie?",
+      "lepiej": "Dostałem od AI strukturę bazy, w której każda tabela ma pole id typu uuid. Jestem właścicielem małej firmy i nie programuję. Wyjaśnij prostym językiem, po co to pole, czym UUID różni się od zwykłych numerów i czy muszę cokolwiek z tym robić przy ręcznym wprowadzaniu danych. Użyj porównania z numerami paragonów.",
+      "dlaczego": "Opisujesz swoją rolę i prosisz o porównanie z codziennym przykładem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "UUID w wersji losowej rozprasza wpisy w indeksie bazy, co przy dużych tabelach może spowalniać zapisy. Wersje uporządkowane czasowo, np. UUIDv7 z RFC 9562, łagodzą ten problem."
+    }
+  ],
+  "powiazane": [
+    "klucz-glowny-i-obcy",
+    "tabela-w-bazie",
+    "baza-danych",
+    "idor",
+    "indeksy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "RFC 9562: UUID",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562"
+    },
+    {
+      "nazwa": "Wikipedia: Universally unique identifier",
+      "url": "https://en.wikipedia.org/wiki/Universally_unique_identifier"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

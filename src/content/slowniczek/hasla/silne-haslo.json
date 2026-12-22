@@ -1,0 +1,54 @@
+{
+  "slug": "silne-haslo",
+  "haslo": "silne hasło",
+  "en": "strong password",
+  "inaczej": [
+    "mocne hasło",
+    "dobre hasło",
+    "hasło-fraza"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Hasło, które trudno odgadnąć lub złamać programem, najczęściej dlatego, że jest długie i nigdzie indziej nieużywane.",
+  "dluzej": "Siłę hasła daje przede wszystkim długość i niepowtarzalność. Długie hasło, na przykład kilka losowych słów, jest trudne do złamania programem, a jednocześnie możliwe do zapamiętania. Hasło użyte w wielu serwisach jest niebezpieczne, bo wyciek z jednego daje dostęp do pozostałych. Zalecenia, na przykład NIST, odradzają wymuszanie częstych zmian bez powodu, a zalecają sprawdzanie haseł z listami wycieków.",
+  "poCo": "Wiesz, że liczy się długość i osobne hasło na każdą usługę, a nie wymyślne znaki, i że pomaga menedżer haseł.",
+  "przyAi": "Nie wklejaj swoich haseł do czatu, nawet by „sprawdzić siłę”. Poproś AI o zasady i o wzór na zapamiętywalną frazę, ale gotowe hasło wygeneruj w menedżerze haseł.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wymyśl mi hasło.",
+      "lepiej": "Chcę ustawić nowe hasło do poczty i nie wiem, jak je wymyślić. Wyjaśnij, jakie cechy czynią hasło silnym, i opisz sposób tworzenia zapamiętywalnej frazy z kilku losowych słów. Nie podawaj gotowego hasła do użycia, bo nie chcę używać czegoś wygenerowanego w czacie. Dodaj, jak włączyć drugi składnik logowania.",
+      "dlaczego": "Prosisz o metodę, a nie gotowe hasło, więc nic wrażliwego nie pada w czacie."
+    },
+    {
+      "slabo": "Jakie zasady haseł dla firmy?",
+      "lepiej": "Prowadzę firmę z ośmioma pracownikami i chcę spisać prostą politykę haseł. Zaproponuj pięć zasad opartych na aktualnych zaleceniach (długość, unikalność, menedżer haseł, drugi składnik, zmiana po wycieku) i do każdej dodaj jedno zdanie uzasadnienia. Pisz tak, żeby zrozumiał je każdy, kto nie zna IT.",
+      "dlaczego": "Prosisz o uzasadnienie przy każdej zasadzie, więc ludzie wiedzą, po co je stosować."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Serwisy nie powinny przechowywać haseł w zwykłej postaci. Zapisują ich skrót, czyli wynik jednokierunkowego przeliczenia, z dodatkiem losowych znaków (sól), liczony celowo wolno, żeby zgadywanie trwało długo."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Wiele zaleceń woli passkeys albo drugi składnik od coraz bardziej skomplikowanych haseł."
+    }
+  ],
+  "powiazane": [
+    "menedzer-hasel",
+    "2fa",
+    "passkey",
+    "uwierzytelnianie-i-autoryzacja",
+    "phishing"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "NIST SP 800-63B, Digital Identity Guidelines",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

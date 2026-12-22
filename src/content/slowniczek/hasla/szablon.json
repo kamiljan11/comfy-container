@@ -1,0 +1,51 @@
+{
+  "slug": "szablon",
+  "haslo": "szablon",
+  "en": "template, boilerplate",
+  "inaczej": [
+    "template",
+    "boilerplate",
+    "kod szablonowy",
+    "starter"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowy układ lub zestaw plików, od którego zaczynasz pracę, zamiast budować wszystko od zera.",
+  "dluzej": "Szablon to z góry przygotowana struktura projektu: układ strony, foldery, ustawienia i podstawowy kod, który powtarza się w prawie każdym projekcie tego rodzaju. Ten powtarzalny kod bywa nazywany boilerplate. Oszczędza czas i wprowadza wspólne reguły, ale niesie też cudze decyzje, na przykład o stylu lub bibliotekach, które musisz przyjąć albo zmienić.",
+  "poCo": "Wiesz, czemu projekt „z szablonu” od razu ma pliki, których nie pisałeś, i że część z nich możesz zmienić.",
+  "przyAi": "Generatory aplikacji i asystenci kodowania startują od szablonu, a potem go zmieniają. Zapytaj, co z szablonu zostało, i usuń to, czego nie używasz, żeby nie utrzymywać zbędnych rzeczy.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób mi stronę.",
+      "lepiej": "Jestem fotografką i potrzebuję prostej strony z galerią, o mnie i kontaktem. Zacznij od gotowego szablonu w odpowiedniej technologii, wskaż, których jego części będę używać, a które można usunąć. Napisz też, jak zmienić kolory i teksty bez ruszania reszty.",
+      "dlaczego": "Prosisz o opis, co w szablonie jest potrzebne, więc nie dźwigasz zbędnego kodu."
+    },
+    {
+      "slabo": "Czy użyć szablonu?",
+      "lepiej": "Zlecamy software house’owi sklep internetowy dla firmy z 30 produktami. Wytłumacz mi prostym językiem, czym różni się budowa od zera od budowy na gotowym szablonie, i przygotuj pięć pytań, które zadam wykonawcy o koszty, licencję i możliwość późniejszych zmian.",
+      "dlaczego": "Prosisz o pytania do wykonawcy, więc rozmowa o wycenie jest konkretna."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Szablon projektu trzeba aktualizować jak każdą zależność. Po latach bywa, że wersje bibliotek w nim zawartych są przestarzałe i mają znane podatności."
+    }
+  ],
+  "powiazane": [
+    "framework",
+    "biblioteka",
+    "generator-aplikacji",
+    "fragment-kodu",
+    "placeholder"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Boilerplate code",
+      "url": "https://en.wikipedia.org/wiki/Boilerplate_code"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

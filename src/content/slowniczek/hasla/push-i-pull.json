@@ -1,0 +1,54 @@
+{
+  "slug": "push-i-pull",
+  "haslo": "push i pull",
+  "en": "git push and git pull",
+  "wymowa": "pusz i pul",
+  "inaczej": [
+    "git push",
+    "git pull"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Push wysyła Twoje zapisane zmiany do wspólnego repozytorium, a pull pobiera cudze zmiany do Twojej kopii.",
+  "dluzej": "W Gicie praca odbywa się na lokalnej kopii. Zapisane tam zmiany (commity) są tylko u Ciebie, dopóki nie wyślesz ich poleceniem git push na serwer, np. GitHub. Polecenie git pull działa w drugą stronę: pobiera nowe commity ze wspólnego repozytorium i włącza je do bieżącej gałęzi. Jeśli w międzyczasie ktoś wysłał zmiany do tej samej gałęzi, push zostanie odrzucony, dopóki ich nie pobierzesz. Pull request to co innego: prośba o włączenie gałęzi do głównej.",
+  "poCo": "Wiesz, kiedy zmiany są już bezpieczne na serwerze, i rozumiesz prośbę AI o wykonanie push lub pull.",
+  "przyAi": "Agent kodujący potrafi wykonać git push sam, więc zanim pozwolisz, sprawdź, na jaką gałąź i do jakiego repozytorium wyśle zmiany. Poproś o podsumowanie commitów przed wysłaniem.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wyślij to na GitHub.",
+      "lepiej": "Zmieniłem z pomocą AI kilka plików strony i chcę je wysłać na GitHub. Pracuję na gałęzi „poprawki-kontakt” i chcę ją wysłać bez dotykania gałęzi głównej. Pokaż najpierw, które pliki się zmieniły i co zawiera commit, a potem podaj polecenia push. Na końcu napisz, jak sprawdzić na GitHubie, że zmiana tam dotarła.",
+      "dlaczego": "Wskazujesz gałąź i prosisz o kontrolę przed wysłaniem, więc zmiana nie trafi w złe miejsce."
+    },
+    {
+      "slabo": "Git nie pozwala mi wysłać.",
+      "lepiej": "Przy git push dostaję komunikat, że wysyłka została odrzucona, bo zdalna gałąź zawiera zmiany, których nie mam lokalnie. Wklejam go niżej. Wyjaśnij prostym językiem, dlaczego tak się dzieje, i pokaż bezpieczne kroki: najpierw pobranie cudzych zmian, potem ponowna wysyłka, bez nadpisywania cudzej pracy.",
+      "dlaczego": "Wklejony komunikat i prośba o bezpieczne kroki ograniczają ryzyko nadpisania pracy innych."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wymuszona wysyłka (git push --force) nadpisuje historię na serwerze i może usunąć cudze commity. Bezpieczniejsza odmiana, --force-with-lease, odmawia, gdy zdalna gałąź zmieniła się od ostatniego pobrania."
+    }
+  ],
+  "powiazane": [
+    "git",
+    "github",
+    "commit",
+    "klonowanie-repozytorium",
+    "pull-request"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Git: dokumentacja git-push",
+      "url": "https://git-scm.com/docs/git-push"
+    },
+    {
+      "nazwa": "Git: dokumentacja git-pull",
+      "url": "https://git-scm.com/docs/git-pull"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

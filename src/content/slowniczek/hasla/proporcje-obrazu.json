@@ -1,0 +1,53 @@
+{
+  "slug": "proporcje-obrazu",
+  "haslo": "proporcje obrazu",
+  "en": "aspect ratio",
+  "inaczej": [
+    "aspect ratio",
+    "format kadru",
+    "stosunek boków"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Stosunek szerokości obrazu do jego wysokości, zapisywany jako 16:9, 1:1 albo 9:16.",
+  "dluzej": "Zapis 16:9 oznacza, że na 16 jednostek szerokości przypada 9 jednostek wysokości. To jest kształt kadru, a nie liczba pikseli: obraz w tych proporcjach może być mały albo duży. 16:9 pasuje do ekranów i filmów na komputerze, 1:1 to kwadrat, a 9:16 to pionowy kadr znany z telefonów.",
+  "poCo": "Wiesz, jaki kształt zamówić, żeby grafika lub film pasowały do miejsca, gdzie je pokażesz, i nie były przycinane.",
+  "przyAi": "Generatory obrazów i wideo często mają osobne pole na proporcje albo przyjmują je w opisie. Ustaw je przed generowaniem, bo dopasowanie kadru po fakcie może uciąć ważną część obrazu.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób obraz produktu.",
+      "lepiej": "Prowadzę sklep z ręcznie robioną biżuterią i potrzebuję zdjęcia reklamowego pierścionka na pionową relację w mediach społecznościowych. Proporcje 9:16. Pierścionek ma być na środku, a u góry zostaw wolne miejsce na napis. Tło jasne, ciepłe światło.",
+      "dlaczego": "Podane proporcje i miejsce na napis dają kadr gotowy do publikacji."
+    },
+    {
+      "slabo": "Zrób baner.",
+      "lepiej": "Potrzebuję grafiki w proporcjach 16:9 na górę strony mojego gabinetu fizjoterapii. Po lewej ma być spokojne tło w kolorach zieleni, a po prawej zostaw puste miejsce na tekst. Napisz też, w jakich proporcjach przygotować tę samą grafikę na telefon.",
+      "dlaczego": "Opisujesz miejsce użycia, więc AI układa kadr pod tekst."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W kodzie strony proporcje ustawia się właściwością CSS aspect-ratio, żeby miejsce na obraz miało właściwy kształt, zanim się wczyta."
+    }
+  ],
+  "powiazane": [
+    "generowanie-obrazu",
+    "generowanie-wideo",
+    "format-obrazu",
+    "upscaling"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Aspect ratio (image)",
+      "url": "https://en.wikipedia.org/wiki/Aspect_ratio_(image)"
+    },
+    {
+      "nazwa": "MDN: aspect-ratio",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

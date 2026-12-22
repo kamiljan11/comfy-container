@@ -1,0 +1,49 @@
+{
+  "slug": "firebase",
+  "haslo": "Firebase",
+  "wymowa": "fajer-bejs",
+  "czescMowy": "rzecz.",
+  "krotko": "Zestaw usług Google dla aplikacji: baza danych, logowanie, hosting i inne gotowe elementy w jednym miejscu.",
+  "dluzej": "Firebase daje twórcy aplikacji gotowe klocki działające na serwerach Google, więc nie trzeba pisać własnego zaplecza. Najczęściej używa się jego baz (Firestore trzyma dane w dokumentach, Realtime Database w jednym dużym drzewie danych), logowania użytkowników, przechowywania plików i hostingu. Dane mogą się odświeżać na ekranie na żywo. Podobną rolę pełni Supabase, ale oparty na PostgreSQL, czyli na tabelach i SQL.",
+  "poCo": "Rozumiesz, co dostajesz w Firebase, i możesz go porównać z alternatywami, gdy AI proponuje zaplecze do aplikacji.",
+  "przyAi": "AI potrafi zaproponować Firebase do prostych aplikacji. Zapytaj o koszty przy większym ruchu i o to, jak wyeksportować dane, gdybyś chciał zmienić dostawcę.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób backend do aplikacji.",
+      "lepiej": "Chcę zbudować z pomocą AI prostą aplikację mobilną do zapisów na zajęcia jogi. Mam kilkadziesiąt osób i nie mam programisty. Porównaj Firebase i Supabase w moim przypadku: logowanie, baza, koszt na starcie i ryzyko przywiązania do dostawcy. Zakończ rekomendacją z jednym zdaniem uzasadnienia.",
+      "dlaczego": "Podajesz skalę i brak programisty, więc AI waży to, co ważne dla Ciebie."
+    },
+    {
+      "slabo": "Jak działa Firebase?",
+      "lepiej": "Dostałem od AI kod aplikacji, który korzysta z Firestore. Jestem właścicielem małej firmy i nie programuję. Wyjaśnij prostym językiem, gdzie ta aplikacja trzyma dane, kto może je zobaczyć i co powinienem sprawdzić w regułach dostępu, żeby dane klientów nie były publiczne.",
+      "dlaczego": "Pytasz o dostęp do danych, więc dostajesz listę kontroli."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Baza dokumentowa wymaga projektowania pod zapytania, bo nie ma złączeń jak w SQL. W Firestore rozliczenie zależy m.in. od liczby odczytów i zapisów, więc źle zaprojektowana lista może generować niespodziewane koszty."
+    }
+  ],
+  "powiazane": [
+    "supabase",
+    "baza-dokumentowa",
+    "uwierzytelnianie-i-autoryzacja",
+    "vendor-lock-in",
+    "ios-i-android"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Firebase: dokumentacja",
+      "url": "https://firebase.google.com/docs"
+    },
+    {
+      "nazwa": "Wikipedia: Firebase",
+      "url": "https://en.wikipedia.org/wiki/Firebase"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

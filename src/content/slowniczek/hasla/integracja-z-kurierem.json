@@ -1,0 +1,45 @@
+{
+  "slug": "integracja-z-kurierem",
+  "haslo": "integracja z kurierem",
+  "en": "courier integration",
+  "czescMowy": "rzecz.",
+  "krotko": "Połączenie sklepu z firmą kurierską, dzięki któremu etykiety i numery przesyłek powstają bez przepisywania adresów ręcznie.",
+  "dluzej": "Sklep wysyła do kuriera przez jego API dane przesyłki: adres, wagę, rozmiar, czasem punkt odbioru. W odpowiedzi dostaje etykietę do wydruku (zwykle plik PDF) i numer przesyłki, który wraca do zamówienia. Status paczki sklep pobiera sam w odstępach czasu albo dostaje go od kuriera jako webhook. Zamiast łączyć się z każdym kurierem osobno, można użyć pośrednika, który obsługuje kilku.",
+  "poCo": "Wiesz, co dokładnie ma robić połączenie z kurierem, i potrafisz zapytać o jego zakres, zamiast zamawiać „wysyłkę”.",
+  "przyAi": "Opisując AI lub programiście zadanie, podaj kuriera, rodzaje przesyłek i to, kto ma dostać numer paczki. AI łatwiej dobierze kroki, a Ty wyłapiesz brakujące przypadki, na przykład zwroty.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj InPost do sklepu.",
+      "lepiej": "Prowadzę mały sklep internetowy i wysyłam około 20 paczek dziennie, głównie do paczkomatów. Chcę, żeby klient wybierał paczkomat w koszyku, a etykieta pojawiała się w moim panelu po opłaceniu zamówienia. Wypisz kroki integracji, to, co muszę założyć u kuriera, i które z tych rzeczy może zrobić gotowa wtyczka, a które wymagają programisty.",
+      "dlaczego": "Podajesz skalę i oczekiwany przepływ, więc plan obejmuje wybór punktu i etykietę."
+    },
+    {
+      "slabo": "Zrób śledzenie paczek.",
+      "lepiej": "Mamy sklep i integrację z kurierem, która tworzy etykiety. Chcę, żeby klient dostawał maila przy każdej zmianie statusu paczki. Opisz, skąd sklep pobierze statusy (odpytywanie czy webhook od kuriera), co zrobić, gdy status nie przyjdzie, i jak przetestować to na kilku paczkach próbnych. Wynik w punktach dla zespołu.",
+      "dlaczego": "Prosisz o wybór źródła statusów i test, więc nie dostaniesz rozwiązania, które ucichnie przy pierwszym błędzie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy tworzeniu przesyłek warto zapisać identyfikator zlecenia po stronie sklepu, żeby ponowienie żądania po błędzie sieci nie wygenerowało drugiej etykiety i drugiej opłaty (idempotencja)."
+    }
+  ],
+  "powiazane": [
+    "api",
+    "webhook",
+    "polling",
+    "integracja",
+    "sklep-internetowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "InPost: dokumentacja API ShipX",
+      "url": "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "metody-http-get-post",
+  "haslo": "metody HTTP",
+  "en": "HTTP methods",
+  "inaczej": [
+    "GET i POST",
+    "czasowniki HTTP"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Rodzaje żądań, którymi przeglądarka lub program mówi serwerowi, czy chce coś pobrać, wysłać, zmienić czy usunąć.",
+  "dluzej": "Każde żądanie HTTP zaczyna się od metody. GET służy do pobierania, na przykład strony, i według założeń nie powinien zmieniać danych. POST wysyła dane do przetworzenia, np. wypełniony formularz albo nowe zamówienie. PUT i PATCH aktualizują istniejący zasób (w całości albo częściowo), a DELETE go usuwa. W formularzu GET umieszcza dane w adresie strony, więc widać je w pasku przeglądarki, a POST niesie je w treści żądania.",
+  "poCo": "Czytasz dokumentację API i wiesz, którą metodę wybrać, a polecenie „wyślij POST na ten adres” przestaje brzmieć tajemniczo.",
+  "przyAi": "Prosząc AI o integrację, napisz, czy dane mają być pobierane, czy wysyłane, a kod użyje właściwej metody. Łatwiej też zauważysz błąd, gdy dokumentacja każe użyć innej metody niż ta, którą dał model.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Połącz mnie z tym API.",
+      "lepiej": "Chcę z arkusza wysłać nową rezerwację do systemu, który ma dokumentację API. Wklejam niżej fragment dokumentacji o dodawaniu rezerwacji. Powiedz prostym językiem, jakiej metody HTTP użyć, co trzeba w niej przesłać i jak rozpoznać po odpowiedzi, że się udało. Na końcu daj przykład zapytania, który mogę wkleić do narzędzia testowego.",
+      "dlaczego": "Materiał z dokumentacji i opis celu pozwalają AI wskazać metodę zamiast ją zgadywać."
+    },
+    {
+      "slabo": "Czym się różni GET od POST?",
+      "lepiej": "Robię formularz kontaktowy na stronie firmowej i zastanawiam się, czy ustawić w nim metodę GET czy POST. Wyjaśnij różnicę na przykładzie formularza z imieniem, e-mailem i wiadomością, a potem powiedz, którą wybrać i dlaczego. Odpowiedz w kilku zdaniach dla osoby bez doświadczenia.",
+      "dlaczego": "Konkretny przykład i prośba o rekomendację dają decyzję wraz z uzasadnieniem."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "GET, PUT i DELETE mają być idempotentne, czyli powtórzenie żądania nie zmienia wyniku, a POST zwykle nie jest. Przy ponawianiu POST, np. płatności, często stosuje się więc klucz idempotencji, żeby nie obciążyć klienta dwa razy."
+    }
+  ],
+  "powiazane": [
+    "zadanie-i-odpowiedz-http",
+    "api",
+    "webhook",
+    "endpoint",
+    "idempotencja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Metody żądań HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "meta-tytul-i-opis",
+  "haslo": "meta tytuł i opis",
+  "en": "meta title and meta description",
+  "inaczej": [
+    "title i description",
+    "tytuł strony",
+    "opis strony",
+    "znacznik title"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Tytuł i krótki opis strony, które widać w wyniku Google i które wpisuje się w kodzie strony.",
+  "dluzej": "To dwa teksty zapisane w ukrytej części strony, czytane przez wyszukiwarkę i widoczne dla osoby, która szuka. Tytuł (znacznik title) zwykle pojawia się jako nagłówek wyniku, opis (meta description) jako fragment pod nim. Zbyt długie teksty bywają obcinane, a Google może je zastąpić własnymi, jeśli uzna, że lepiej pasują do zapytania. Opis nie podnosi pozycji wprost, ale zachęca do kliknięcia. Tytuł wchodzi do oceny, o czym jest strona.",
+  "poCo": "Poprawiasz coś, co wpływa na to, czy ktoś kliknie Twój wynik, a robi się to w kilka minut.",
+  "przyAi": "AI dobrze pisze takie krótkie teksty i może przygotować ich warianty dla każdej podstrony. Podaj, czym strona się zajmuje i jakiej frazy szukają klienci, bo sama nie wie, co jest na Twojej stronie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz meta opis.",
+      "lepiej": "Mam stronę biura rachunkowego dla małych firm w Rzeszowie, podstrona o prowadzeniu księgowości dla jednoosobowej działalności. Napisz tytuł strony (do ok. 60 znaków) i opis (do ok. 155 znaków), tak by w wyniku Google było widać miasto i konkretną korzyść. Pisz ciepło i bez przesady, a na końcu daj dwa alternatywne warianty tytułu do porównania.",
+      "dlaczego": "Podajesz stronę, miasto i długości, więc dostajesz gotowy tekst z wariantami."
+    },
+    {
+      "slabo": "Popraw SEO strony.",
+      "lepiej": "Wklejam niżej listę adresów mojego sklepu z herbatą wraz z ich obecnymi tytułami i opisami. Wskaż, które tytuły się powtarzają, które są za długie albo za krótkie i które nie mówią, co jest na stronie. Dla pięciu najgorszych zaproponuj nowe wersje, a pozostałe tylko oznacz, żebym sam zdecydował.",
+      "dlaczego": "Prosisz o diagnozę z kryteriami i ograniczasz zakres poprawek, więc wynik jest sprawdzalny."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy wielu podstronach tytuły i opisy generuje się szablonem z danych (nazwa produktu, kategoria, miasto), a wyjątki dopisuje ręcznie."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "indeksowanie",
+    "open-graph",
+    "slowa-kluczowe",
+    "ctr"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Search Central, tytuły w wynikach",
+      "url": "https://developers.google.com/search/docs/appearance/title-link"
+    },
+    {
+      "nazwa": "Google Search Central, fragmenty w wynikach",
+      "url": "https://developers.google.com/search/docs/appearance/snippet"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "jedno-zrodlo-prawdy",
+  "haslo": "jedno źródło prawdy",
+  "en": "single source of truth",
+  "inaczej": [
+    "single source of truth",
+    "SSOT",
+    "jedno miejsce na dane"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zasada, że każda ważna informacja ma jedno główne miejsce, a reszta tylko z niego korzysta.",
+  "dluzej": "Gdy cena produktu jest wpisana osobno w sklepie, w arkuszu i w programie do faktur, prędzej czy później któraś wartość się rozjedzie. W podejściu z jednym źródłem prawdy ustalasz, gdzie dana informacja jest zapisana i edytowana, a pozostałe miejsca pobierają ją stamtąd lub dostają kopię. Kopie bywają chwilowo opóźnione, więc trzeba wiedzieć, która wersja jest wiążąca.",
+  "poCo": "Wiesz, że przy łączeniu narzędzi pierwszym pytaniem jest „gdzie to jest naprawdę zapisane?”, i unikasz trzech różnych wersji tych samych danych.",
+  "przyAi": "Gdy AI buduje automatyzację lub kod, może zapisać te same dane w kilku miejscach. Wskaż w prośbie, które miejsce jest źródłem, i poproś o sprawdzenie, czy gdzieś nie ma osobnej kopii do ręcznej edycji.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Połącz sklep z arkuszem.",
+      "lepiej": "Prowadzę mały sklep. Ceny i stany magazynowe trzymam w arkuszu, a sklep ma własne ceny, które poprawiam ręcznie, i dlatego często się rozjeżdżają. Zaproponuj, jak ustalić jedno źródło prawdy: które miejsce wybrać, jak resztę z niego aktualizować i co zrobić, gdy ktoś zmieni cenę w złym miejscu. Prosty język, plan w krokach.",
+      "dlaczego": "Opis konkretnego rozjazdu pozwala wskazać źródło i sposób synchronizacji."
+    },
+    {
+      "slabo": "Gdzie trzymać dane klientów?",
+      "lepiej": "Mam CRM, program do faktur i newsletter. Dane klientów (adres, telefon, zgody) są w każdym z nich osobno. Zaproponuj, które z tych miejsc uczynić źródłem prawdy dla którego rodzaju danych, i opisz, jak unikać ręcznego wpisywania tego samego dwa razy. Zaznacz, jakie ryzyka ma Twoja propozycja.",
+      "dlaczego": "Wymienienie systemów i rodzajów danych daje podział odpowiedzialności, a prośba o ryzyka pokazuje koszty wyboru."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W systemach rozproszonych źródło prawdy bywa jedno dla zapisu, a odczyt idzie z kopii, więc dane mogą być chwilowo nieaktualne (spójność ostateczna)."
+    }
+  ],
+  "powiazane": [
+    "spojnosc-danych",
+    "baza-danych",
+    "integracja",
+    "replikacja-danych",
+    "kanoniczny-model-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Single source of truth",
+      "url": "https://en.wikipedia.org/wiki/Single_source_of_truth"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

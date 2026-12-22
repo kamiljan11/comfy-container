@@ -1,0 +1,53 @@
+{
+  "slug": "wizytowka-google",
+  "haslo": "wizytówka Google",
+  "en": "Google Business Profile",
+  "inaczej": [
+    "Google Moja Firma",
+    "profil firmy w Google",
+    "firma w Mapach Google"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Bezpłatna karta Twojej firmy w Mapach i wyszukiwarce Google z adresem, godzinami, zdjęciami i opiniami.",
+  "dluzej": "Gdy ktoś wpisuje „fryzjer w pobliżu”, Google pokazuje mapę z firmami i ich kartami. To właśnie wizytówka. Właściciel zakłada ją, potwierdza, że firma jest jego, i uzupełnia dane: kategorię, godziny, telefon, zdjęcia, odpowiedzi na opinie. Według Google na kolejność wpływają trafność (jak profil pasuje do zapytania), odległość od szukającego i rozpoznawalność firmy, także z opinii. Dokładnego wzoru Google nie ujawnia. Dawniej usługa nazywała się Google Moja Firma.",
+  "poCo": "Wiesz, że dla lokalnej firmy to często pierwsze, co widzi klient, i że warto ją prowadzić samemu.",
+  "przyAi": "AI pomoże odpisywać na opinie i napisać opis firmy, ale adres, godziny i ofertę musisz podać sam, bo ich nie zna. Dane na wizytówce i na stronie powinny się zgadzać.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Odpisz na opinię.",
+      "lepiej": "Prowadzę gabinet fizjoterapii w Lublinie. Klientka wystawiła 2 gwiazdki, bo czekała 25 minut na wizytę. Wklejam niżej jej opinię. Napisz odpowiedź na wizytówkę Google: 3-4 zdania, uprzejmie, z przeprosinami za czekanie i jednym konkretnym zdaniem o tym, co zmieniamy. Pisz tak, by nie było w niej żadnych informacji o leczeniu klientki, bo opinie widzą wszyscy.",
+      "dlaczego": "Podajesz sytuację i granicę ochrony danych z powodem, więc odpowiedź jest uprzejma i bezpieczna."
+    },
+    {
+      "slabo": "Napisz opis firmy.",
+      "lepiej": "Mam kwiaciarnię na krakowskim Kazimierzu, działamy od lat i robimy bukiety na zamówienie oraz dekoracje ślubne. Napisz opis do wizytówki Google do 600 znaków: czym się zajmujemy, w jakiej okolicy i jak zamówić. Pisz zwyczajnie, bez haseł reklamowych, bo klienci czytają to na telefonie.",
+      "dlaczego": "Opisujesz firmę, długość i powód tonu, więc tekst pasuje do miejsca."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Nazwę, adres i telefon warto mieć identyczne na wizytówce, stronie i w katalogach. Taka spójność pomaga wyszukiwarce rozpoznać firmę w lokalnym SEO."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "google-ads",
+    "dane-osobowe",
+    "analityka-internetowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Business Profile, pomoc",
+      "url": "https://support.google.com/business"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Google Business Profile”",
+      "url": "https://en.wikipedia.org/wiki/Google_Business_Profile"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

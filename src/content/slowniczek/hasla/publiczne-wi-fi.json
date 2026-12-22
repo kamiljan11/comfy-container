@@ -1,0 +1,48 @@
+{
+  "slug": "publiczne-wi-fi",
+  "haslo": "publiczne Wi-Fi",
+  "en": "public Wi-Fi",
+  "inaczej": [
+    "hotspot publiczny",
+    "otwarta sieć Wi-Fi"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sieć bezprzewodowa dla wszystkich, na przykład na lotnisku czy w kawiarni, której nie kontrolujesz.",
+  "dluzej": "W takiej sieci Twój telefon rozmawia z internetem przez urządzenie obcej osoby. Strony z kłódką w adresie szyfrują dane, więc przechwycenie ich jest trudne. Ryzyko to podstawiona sieć o nazwie łudząco podobnej do prawdziwej oraz strony bez szyfrowania. Pomaga VPN, czyli szyfrowanie całego ruchu do zaufanego pośrednika, albo internet z własnego telefonu.",
+  "poCo": "Wiesz, kiedy lepiej nie logować się do banku i poczty przez cudzą sieć i co włączyć, gdy musisz.",
+  "przyAi": "Czat z AI łączy się przez szyfrowane połączenie, więc w publicznej sieci nikt łatwo nie odczyta, co wklejasz. Ryzykiem jest podstawiona sieć z fałszywą stroną logowania, więc przed podaniem hasła do konta AI sprawdź adres strony.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mogę korzystać z Wi-Fi na lotnisku?",
+      "lepiej": "Jadę służbowo na lotnisko i mam godzinę do odlotu. Chcę odpisać na maile firmowe i zalogować się do banku z telefonu. Powiedz, co w publicznej sieci jest bezpieczne, a czego unikać, i podaj trzy kroki, które wykonam przed połączeniem. Wyjaśnij prostym językiem, bo nie znam się na sieciach.",
+      "dlaczego": "Podajesz sytuację i prosisz o kroki, więc dostajesz plan do wykonania na miejscu."
+    },
+    {
+      "slabo": "Co to VPN i czy go potrzebuję?",
+      "lepiej": "Często pracuję z kawiarni i hoteli na laptopie z firmowymi dokumentami. Wyjaśnij, co robi VPN w publicznej sieci, czego nie chroni (na przykład gdy sam kliknę w fałszywy link) i kiedy wystarczy hotspot z telefonu. Na końcu daj krótką listę zasad do wydrukowania dla zespołu.",
+      "dlaczego": "Pytanie o ograniczenia VPN chroni przed fałszywym poczuciem bezpieczeństwa."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "vpn",
+    "wi-fi",
+    "szyfrowanie",
+    "phishing",
+    "falszywa-strona"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "CISA: Securing Wireless Networks",
+      "url": "https://www.cisa.gov/news-events/news/securing-wireless-networks"
+    },
+    {
+      "nazwa": "Wikipedia: Wi-Fi",
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

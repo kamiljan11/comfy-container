@@ -1,0 +1,53 @@
+{
+  "slug": "asynchronicznosc",
+  "haslo": "asynchroniczność",
+  "en": "asynchronous, async/await",
+  "inaczej": [
+    "async/await",
+    "kod asynchroniczny"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób działania, w którym program zleca coś, co trwa, i zajmuje się innymi sprawami, a wynik odbiera, gdy nadejdzie.",
+  "dluzej": "Pobranie danych z serwera trwa, a program nie musi stać i czekać. Zleca zadanie i wraca do niego, gdy odpowiedź przyjdzie. To jak zamówienie w kawiarni z numerkiem: nie stoisz przy ladzie, ale ktoś musi odebrać kawę, gdy ją zawołają. W programie też trzeba zdecydować, co zrobić z wynikiem i błędem. W JavaScripcie służą do tego słowa async i await.",
+  "poCo": "Rozumiesz, dlaczego aplikacja potrafi „myśleć”, a ekran dalej reaguje, i skąd bierze się słowo async w kodzie od AI.",
+  "przyAi": "AI pisze async i await w kodzie łączącym się z serwerami i API. Opisując błąd, podaj, czy dane pojawiają się z opóźnieniem lub wcale, bo to częsty ślad, że program nie poczekał na wynik.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dane się nie pokazują.",
+      "lepiej": "Na mojej stronie lista produktów pobierana z serwera czasem pojawia się pusta, a po odświeżeniu jest dobrze. Jestem właścicielem sklepu i nie programuję. Wklejam niżej kod, który pobiera listę. Wyjaśnij prostym językiem, czy może chodzić o to, że strona nie czeka na odpowiedź serwera, i zaproponuj poprawkę z komentarzem przy każdej zmianie.",
+      "dlaczego": "Podajesz objaw i prosisz o proste wyjaśnienie, więc dostajesz diagnozę i zrozumiałą poprawkę."
+    },
+    {
+      "slabo": "Co to jest async?",
+      "lepiej": "W kodzie od AI widzę słowa async i await. Jestem początkującym i chcę rozumieć, co robią. Wytłumacz to na przykładzie pobierania listy zamówień z serwera, w pięciu krótkich punktach. Na końcu napisz, co się stanie, jeśli serwer nie odpowie.",
+      "dlaczego": "Prosisz o jeden przykład i o scenariusz awarii, więc zrozumiesz zarówno mechanizm, jak i ryzyko."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Asynchroniczność i wielowątkowość to dwie różne rzeczy: w przeglądarce kod JavaScript działa zwykle w jednym wątku, a pętla zdarzeń bierze kolejne zadania, gdy poprzednie czekają na wynik."
+    }
+  ],
+  "powiazane": [
+    "zdarzenie",
+    "timeout",
+    "wspolbieznosc",
+    "html-i-javascript",
+    "zadanie-i-odpowiedz-http"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: async function",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+    },
+    {
+      "nazwa": "Wikipedia: Async/await",
+      "url": "https://en.wikipedia.org/wiki/Async/await"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

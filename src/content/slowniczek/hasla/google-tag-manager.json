@@ -1,0 +1,47 @@
+{
+  "slug": "google-tag-manager",
+  "haslo": "Google Tag Manager",
+  "en": "Google Tag Manager",
+  "inaczej": [
+    "GTM",
+    "menedżer tagów"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Panel, w którym wstawiasz na stronę kody śledzące i reklamowe bez każdorazowej zmiany kodu strony.",
+  "dluzej": "Do strony dodajesz raz jeden fragment kodu, tak zwany kontener. Potem w panelu tworzysz tagi, czyli małe kody śledzące, i reguły, kiedy mają się uruchomić: na każdej stronie, po kliknięciu przycisku albo po wysłaniu formularza. Dzięki temu marketer dodaje piksel reklamowy lub pomiar bez programisty. Trzeba jednak ustawić, by tagi czekały na zgodę użytkownika na cookies, a zbyt wiele kodów spowalnia stronę.",
+  "poCo": "Rozumiesz, gdzie wpisuje się identyfikatory pikseli i dlaczego zmiana w panelu może zmienić działanie strony bez wdrożenia kodu.",
+  "przyAi": "Prosząc AI o dodanie pomiaru, zapytaj, czy dodać go w kodzie, czy przez Tag Managera. Gdy AI poda fragment do wklejenia, sprawdź, gdzie ma trafić, i czy respektuje zgodę na cookies.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj piksel Facebooka.",
+      "lepiej": "Mam stronę firmową i chcę dodać piksel Facebooka tak, żeby uruchamiał się tylko po zgodzie na cookies. Używam Google Tag Managera. Opisz krok po kroku, co dodać w panelu, jaką regułę wyzwalania ustawić i jak sprawdzić w trybie podglądu, że działa. Jestem marketerką, nie programistką.",
+      "dlaczego": "Podajesz narzędzie, warunek zgody i swój poziom, więc dostajesz kroki, które uwzględniają zgodę i które wykonasz sama."
+    },
+    {
+      "slabo": "Mierz kliknięcia przycisku.",
+      "lepiej": "Chcę mierzyć, ile osób klika przycisk „Umów wizytę” na mojej stronie. Mam Google Tag Manager i Google Analytics. Opisz, jak ustawić wyzwalacz kliknięcia i tag zdarzenia, i jak sprawdzić w podglądzie, że zdarzenie się zapisuje. Dodaj, jak nazwać zdarzenie, żeby raporty były czytelne.",
+      "dlaczego": "Wskazujesz cel i narzędzia, więc kroki dotyczą konkretnego wyzwalacza."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "google-analytics",
+    "piksel-sledzacy",
+    "zgoda-cookies",
+    "analityka-internetowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Pomoc Google Tag Manager",
+      "url": "https://support.google.com/tagmanager"
+    },
+    {
+      "nazwa": "Google Tag Manager, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Google_Tag_Manager"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

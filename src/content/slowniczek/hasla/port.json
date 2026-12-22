@@ -1,0 +1,53 @@
+{
+  "slug": "port",
+  "haslo": "port",
+  "inaczej": [
+    "numer portu",
+    "port sieciowy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Numer, który wskazuje, z którym programem na danym komputerze ma rozmawiać połączenie sieciowe.",
+  "dluzej": "Adres komputera jest jak adres budynku, a port jak numer drzwi: różne programy nasłuchują pod różnymi numerami. Numery mieszczą się w zakresie od 0 do 65535. Przeglądarka łączy się ze stroną przez HTTP zwykle na porcie 80, a przez HTTPS na 443. Lokalny serwer programisty dostaje często numer taki jak 3000, zależnie od narzędzia. Analogia ma granicę: port to numer w oprogramowaniu, nie osobne złącze. Komunikat „port zajęty” znaczy, że inny program już nasłuchuje pod tym numerem.",
+  "poCo": "Rozumiesz adres typu localhost:3000 i wiesz, co zrobić, gdy program nie startuje, bo numer jest zajęty.",
+  "przyAi": "AI podaje adresy z numerem portu i polecenia, które się z nim wiążą. Przy problemie wklej pełny komunikat i napisz, jakie inne programy mogą działać u Ciebie, bo to one zwykle zajmują port.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Serwer się nie włącza.",
+      "lepiej": "Uruchamiam na swoim komputerze stronę zbudowaną z pomocą AI i dostaję komunikat, że port 3000 jest zajęty. Wklejam go niżej. Mam Windows. Wyjaśnij prostym językiem, co to znaczy, i pokaż, jak sprawdzić, który program używa tego portu. Podaj dwa wyjścia: zamknięcie tego programu albo uruchomienie mojej strony na innym porcie.",
+      "dlaczego": "Podajesz system i oczekiwany wynik, więc dostajesz polecenia dopasowane do komputera."
+    },
+    {
+      "slabo": "Otwórz mi stronę.",
+      "lepiej": "W terminalu widzę napis, że moja strona działa pod adresem localhost:5173. Wyjaśnij, co oznaczają części tego adresu, w tym numer po dwukropku, i napisz, czy ktoś z mojej sieci domowej zobaczy tę stronę, czy tylko ja. Odpowiedz w trzech krótkich punktach.",
+      "dlaczego": "Prosisz o rozbicie adresu na części i o jedno konkretne pytanie, więc odpowiedź jest zwięzła."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Port w danej chwili zajmuje jeden proces nasłuchujący na danym adresie. W produkcji przed aplikacją stoi zwykle serwer pośredniczący, który przyjmuje ruch na 80 i 443, a aplikację ukrywa na wysokim porcie wewnątrz sieci."
+    }
+  ],
+  "powiazane": [
+    "localhost",
+    "serwer",
+    "endpoint",
+    "reverse-proxy",
+    "url-i-https"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Port (computer networking)",
+      "url": "https://en.wikipedia.org/wiki/Port_(computer_networking)"
+    },
+    {
+      "nazwa": "IANA: Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22",
+  "en": "port"
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "cold-e-mail",
+  "haslo": "cold e-mail",
+  "en": "cold email",
+  "inaczej": [
+    "zimny mail",
+    "cold mailing",
+    "mail do nieznajomego"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pierwsza wiadomość do osoby, która Cię jeszcze nie zna i nie prosiła o kontakt.",
+  "dluzej": "Piszesz do kogoś, z kim nie rozmawiałeś, np. do właściciela firmy, której chcesz zaproponować współpracę. O skuteczności decyduje to, czy mail wygląda jak wiadomość od człowieka i mówi o odbiorcy. Masowe wysyłanie podobnych listów łatwo trafia do spamu. W Polsce przesłanie mailem informacji handlowej wymaga zwykle wcześniejszej zgody odbiorcy, także firmy, a do tego dochodzą przepisy o danych osobowych. Przed wysyłką sprawdź, co dopuszcza prawo w kraju odbiorcy.",
+  "poCo": "Wiesz, czemu taki mail często zostaje bez odpowiedzi i gdzie leży granica między ofertą a spamem.",
+  "przyAi": "AI napisze setki wariantów w minutę, co kusi do masówki. Poproś ją raczej o jeden mail o konkretnej osobie, z Twoimi faktami, i sprawdź przepisy o zgodzie, bo za wysyłkę odpowiadasz Ty.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz mail do firmy z ofertą.",
+      "lepiej": "Prowadzę jednoosobową firmę, która robi zdjęcia produktowe dla małych sklepów. Chcę napisać pierwszy mail do właścicielki sklepu z ceramiką, której zdjęcia na stronie są ciemne (link wstawię). Napisz krótki mail do 90 słów: jedno zdanie o tym, co mi się u niej podoba, jedno o konkretnym pomyśle na jej zdjęcia i jedno pytanie, na które łatwo odpowiedzieć „tak” lub „nie”. Pisz naturalnie, jak do znajomej z branży.",
+      "dlaczego": "Opisujesz odbiorczynię i dajesz strukturę, więc mail jest osobisty i łatwy do odpowiedzi."
+    },
+    {
+      "slabo": "Sprawdź, czy mogę wysłać.",
+      "lepiej": "Chcę wysłać pierwszy mail z ofertą do właścicieli małych firm z Polski, których adresy znalazłem na ich stronach. Wyjaśnij mi prostym językiem, jakie zasady dotyczą takich wiadomości (zgoda, obowiązek informacyjny, możliwość rezygnacji) i które punkty muszę zweryfikować z prawnikiem. Zaznacz, które informacje są ogólne, a które zależą od rodzaju odbiorcy.",
+      "dlaczego": "Prosisz o rozdzielenie ogólnych zasad od tego, co wymaga prawnika, więc nie bierzesz porad za wiążące."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Na dostarczenie wpływa poprawna konfiguracja domeny (SPF, DKIM, DMARC) i stopniowe zwiększanie liczby wysyłanych listów."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Wysyłkę często prowadzi się z osobnej domeny, aby kłopoty z reputacją nie dotknęły głównej poczty firmy."
+    }
+  ],
+  "powiazane": [
+    "e-mail-marketing",
+    "newsletter",
+    "phishing",
+    "rodo",
+    "copywriting"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Email spam”",
+      "url": "https://en.wikipedia.org/wiki/Email_spam"
+    },
+    {
+      "nazwa": "Google, wytyczne dla nadawców e-maili",
+      "url": "https://support.google.com/a/answer/81126"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

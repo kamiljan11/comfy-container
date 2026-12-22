@@ -1,0 +1,46 @@
+{
+  "slug": "przepustowosc-lacza",
+  "haslo": "przepustowość łącza",
+  "en": "bandwidth, Mbps",
+  "inaczej": [
+    "przepustowość",
+    "bandwidth",
+    "Mbps",
+    "prędkość łącza"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ile danych łącze internetowe potrafi przesłać w ciągu sekundy, podawane w megabitach na sekundę (Mb/s).",
+  "dluzej": "Przepustowość to szerokość rury, a nie jej długość: mówi, ile danych przejdzie naraz, ale nie, jak szybko dotrze pierwsza porcja. Dostawcy podają ją w megabitach, a pliki mierzy się w megabajtach, więc 100 Mb/s to w teorii około 12,5 MB na sekundę, w praktyce mniej. Pobieranie i wysyłanie mają często różne limity, a wysyłanie bywa wolniejsze, co przeszkadza przy przesyłaniu wideo.",
+  "poCo": "Wiesz, czy łącze wystarczy do wideorozmowy, wysyłania filmów albo pracy wielu osób naraz, i rozumiesz oferty dostawców.",
+  "przyAi": "Przy dużych plikach, nagraniach i generowaniu wideo często czeka się na wysyłanie, a nie na AI. Znając swoje łącze, szybciej odróżnisz powolną sieć od powolnego narzędzia.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czemu internet wolno wysyła?",
+      "lepiej": "Wysyłam do chmury nagrania wideo ze szkoleń, każde około 2 GB, i trwa to bardzo długo. Mam łącze reklamowane jako 300 Mb/s. Wytłumacz prostym językiem, czym różni się pobieranie od wysyłania, co oznaczają megabity i megabajty i jak sprawdzić, jaką prędkość wysyłania faktycznie mam. Dodaj, co mogę zmienić w biurze.",
+      "dlaczego": "Podajesz liczby i problem, więc dostajesz wyjaśnienie i krok do sprawdzenia."
+    },
+    {
+      "slabo": "Jakie łącze do biura?",
+      "lepiej": "Mamy biuro z 12 osobami, które korzystają z wideorozmów i chmury. Pomóż mi przygotować pytania do dostawcy internetu o prędkość pobierania i wysyłania, o to, jaką prędkość gwarantuje w umowie, i o stały adres IP. Zakończ krótkim wyliczeniem, ile mniej więcej potrzeba na osobę, z zaznaczeniem, że to szacunek.",
+      "dlaczego": "Prosisz o pytania do dostawcy, więc rozmowa jest konkretna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "bity-i-bajty",
+    "opoznienie",
+    "wi-fi",
+    "siec-lokalna",
+    "adres-ip"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Bandwidth (computing)",
+      "url": "https://en.wikipedia.org/wiki/Bandwidth_(computing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

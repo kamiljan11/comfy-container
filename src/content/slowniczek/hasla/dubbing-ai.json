@@ -1,0 +1,49 @@
+{
+  "slug": "dubbing-ai",
+  "haslo": "dubbing i tłumaczenie wideo przez AI",
+  "en": "AI dubbing, lip sync",
+  "inaczej": [
+    "tłumaczenie wideo",
+    "lip sync",
+    "AI dubbing"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program tłumaczy mowę w filmie na inny język i czyta przekład sztucznym głosem; niektóre narzędzia naśladują też oryginalny głos i ruch ust.",
+  "dluzej": "Narzędzia (m.in. HeyGen, a także automatyczny dubbing na YouTube) wykonują kilka kroków: zamieniają mowę na tekst, tłumaczą go, czytają przekład syntetycznym głosem i opcjonalnie poprawiają ruch ust na ekranie (lip sync). Głos może przypominać oryginał dzięki klonowaniu. Błędy mogą wystąpić na różnych etapach: źle rozpoznane słowo, nieudane tłumaczenie żartu lub nazwy własnej, nienaturalny rytm.",
+  "poCo": "Wiesz, że film można udostępnić w innym języku bez ponownego nagrywania i że wynik wymaga sprawdzenia przez kogoś, kto zna język.",
+  "przyAi": "Ważne materiały daj do sprawdzenia osobie znającej język, zwłaszcza nazwy, liczby i żarty. Poproś o transkrypt przekładu, żeby poprawić błędy, zanim powstanie głos.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Przetłumacz film.",
+      "lepiej": "Mam 5-minutowy film instruktażowy o obsłudze naszego urządzenia, który chcę udostępnić klientom w Niemczech. Wklejam transkrypt po polsku. Przetłumacz go na niemiecki w prostym, uprzejmym tonie, zachowaj nazwy produktów bez zmian i oznacz fragmenty, które mogą brzmieć nienaturalnie, żebym dał je do sprawdzenia osobie, dla której niemiecki jest ojczysty.",
+      "dlaczego": "Prosisz o oznaczenie niepewnych fragmentów, więc wiesz, co oddać do sprawdzenia."
+    },
+    {
+      "slabo": "Czy dubbing AI jest dobry?",
+      "lepiej": "Jestem twórcą kursu online i rozważam dubbing AI w trzech językach. Przygotuj listę kryteriów oceny: jakość tłumaczenia, brzmienie głosu, synchronizacja ust, cena i prawa do głosu. Do każdego daj krótki test, który zrobię na 30-sekundowym fragmencie, zanim kupię plan.",
+      "dlaczego": "Prosisz o kryteria i krótki test, więc decyzję oprzesz na próbie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "klon-glosu",
+    "synteza-mowy",
+    "tlumaczenie-ai",
+    "transkrypcja",
+    "awatar-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Dubbing",
+      "url": "https://en.wikipedia.org/wiki/Dubbing"
+    },
+    {
+      "nazwa": "Wikipedia: Lip sync",
+      "url": "https://en.wikipedia.org/wiki/Lip_sync"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

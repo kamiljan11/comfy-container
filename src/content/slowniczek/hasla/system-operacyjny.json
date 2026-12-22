@@ -1,0 +1,38 @@
+{
+  "slug": "system-operacyjny",
+  "haslo": "system operacyjny",
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który uruchamia komputer, zarządza jego częściami i pozwala odpalać inne programy.",
+  "dluzej": "System operacyjny stoi między sprzętem a programami. Pilnuje pamięci i dysku, pokazuje okna i przekazuje programom to, co klikasz i wpisujesz. Najczęstsze to Windows, macOS i Linux na komputerach oraz Android i iOS w telefonach. Program zrobiony pod jeden system zwykle nie ruszy w innym bez osobnej wersji, dlatego strony z pobraniami pytają, jaki masz.",
+  "poCo": "Wiesz, jaki system masz, i potrafisz wybrać właściwą wersję programu do pobrania albo opisać swoją sytuację komuś, kto Ci pomaga.",
+  "przyAi": "Instrukcje od AI różnią się zależnie od systemu: inne polecenia, inne ścieżki, inne skróty. Zacznij prośbę od zdania, jaki masz system i którą jego wersję, bo odpowiedź będzie wtedy do użycia od razu.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zainstalować ten program?",
+      "lepiej": "Mam laptop z Windowsem 11 i nie jestem technicznym użytkownikiem. Chcę zainstalować program do edycji zdjęć, a na stronie pobierania widzę kilka wersji instalatora. Powiedz, jak sprawdzić, jaki procesor ma mój komputer (zwykły czy ARM), i którą wersję pobrać. Opisz kroki z nazwami przycisków.",
+      "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz kroki, które pasują do Twojego ekranu."
+    },
+    {
+      "slabo": "Nie mogę otworzyć pliku.",
+      "lepiej": "Dostałem od klienta plik z rozszerzeniem .dmg i mam komputer z Windowsem. Wyjaśnij, dla jakiego systemu jest ten plik i co mogę zrobić, żeby go użyć albo go zastąpić. Potem zapytaj mnie o to, do czego go potrzebuję.",
+      "dlaczego": "Opisujesz plik i swój system, więc AI wyjaśnia przyczynę zamiast zgadywać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "linux",
+    "terminal",
+    "maszyna-wirtualna"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Operating system, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Operating_system"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22",
+  "en": "operating system"
+}
