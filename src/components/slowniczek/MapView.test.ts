@@ -117,8 +117,12 @@ describe("MapView with an entry picked", () => {
 describe("MapView drawing details", () => {
   it("sizes a point by its number of links, between 3 and 7, and enlarges the picked one", () => {
     const html = page("rag");
-    const r = (slug: string) =>
-      Number(html.match(new RegExp(`r="([\\d.]+)"[^>]*data-slug="${slug}"`))![1]);
+    // the <circle> of an entry, found by plain text search (no pattern built from a name)
+    const r = (slug: string) => {
+      const end = html.indexOf(`data-slug="${slug}"`);
+      const tag = html.slice(html.lastIndexOf("<circle", end), end);
+      return Number(tag.match(/ r="([\d.]+)"/)![1]);
+    };
     const links = (slug: string) => graph.neighbours.get(slug)!.length;
     const quiet = ENTRIES.find((e) => links(e.slug) === 6 && e.slug !== "rag")!;
     const hub = ENTRIES.find((e) => links(e.slug) >= 24 && e.slug !== "rag")!;
