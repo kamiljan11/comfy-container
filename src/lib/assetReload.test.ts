@@ -19,16 +19,17 @@ describe("decideReload", () => {
     const second = decide("1:1000", 4000);
     expect(second).toEqual({ reload: true, delayMs: 6000, store: "2:1000" });
     expect(decide(second.store, 11000)).toEqual({ reload: true, delayMs: 15000, store: "3:1000" });
+    expect(decide("3:1000", 27000)).toEqual({ reload: true, delayMs: 30000, store: "4:1000" });
   });
 
   it("gives up after the last delay, so a file that is really gone cannot loop the page", () => {
-    expect(decide("3:1000", 30000)).toEqual({ reload: false, delayMs: 0, store: "3:1000" });
+    expect(decide("4:1000", 60000)).toEqual({ reload: false, delayMs: 0, store: "4:1000" });
   });
 
   it("starts a new count once the window has passed", () => {
     const now = 1000 + RELOAD_WINDOW_MS + 1;
-    expect(decide("3:1000", now)).toEqual({ reload: true, delayMs: 2000, store: `1:${now}` });
-    expect(decide("3:1000", 1000 + RELOAD_WINDOW_MS).reload).toBe(false);
+    expect(decide("4:1000", now)).toEqual({ reload: true, delayMs: 2000, store: `1:${now}` });
+    expect(decide("4:1000", 1000 + RELOAD_WINDOW_MS).reload).toBe(false);
   });
 
   it("treats a damaged stored value as no value", () => {
@@ -87,7 +88,13 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       console: { warn: (m: string) => void warnings.push(m) },
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
       Date: { now: () => 1000 },
-      document: { querySelectorAll: () => links },
+      document: {
+        querySelectorAll: () => links,
+        // every fake link stands before the script unless it says `after: true`
+        currentScript: {
+          compareDocumentPosition: (l: { after?: boolean }) => (l.after ? 4 : 2),
+        },
+      },
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
     const fail = (target: unknown) => listeners.get("error")!({ target });
@@ -136,6 +143,10 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     expect(page.timers).toHaveLength(0);
   });
 
+  it("leaves a stylesheet after the script alone: it may still be loading", () => {
+    expect(run(null, false, [{ ...css, sheet: null, after: true }]).timers).toHaveLength(0);
+  });
+
   it("treats a stylesheet with no sheet object as failed, and one it may not read as fine", () => {
     expect(run(null, false, [{ ...css, sheet: null }]).timers).toHaveLength(1);
     const locked = {
@@ -154,10 +165,10 @@ describe("ASSET_RELOAD_SCRIPT", () => {
   });
 
   it("stops after the last attempt and says so", () => {
-    const page = run("3:900");
+    const page = run("4:900");
     page.fail(css);
     expect(page.timers).toHaveLength(0);
-    expect(page.warnings[0]).toContain("giving up after 3 reloads");
+    expect(page.warnings[0]).toContain("giving up after 4 reloads");
   });
 
   it("does not reload when storage is unavailable, because it could not count the attempts", () => {

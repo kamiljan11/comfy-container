@@ -41,7 +41,7 @@ test("a stylesheet that fails once is healed by one automatic reload", async ({ 
 });
 
 test("a file that stays missing does not loop the page", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("asset-reload", `3:${Date.now()}`));
+  await page.addInitScript(() => sessionStorage.setItem("asset-reload", `4:${Date.now()}`));
   await page.route("**/assets/*.css", (route) => route.fulfill({ status: 404, body: "not found" }));
   const warnings: string[] = [];
   page.on("console", (m) => {
@@ -50,9 +50,8 @@ test("a file that stays missing does not loop the page", async ({ page }) => {
   let loads = 0;
   page.on("load", () => (loads += 1));
   await page.goto("/slowniczek");
-  await page.waitForTimeout(3500);
+  await expect.poll(() => warnings.join("\n")).toContain("giving up after 4 reloads");
   expect(loads).toBe(1);
-  expect(warnings.join("\n")).toContain("giving up after 3 reloads");
 });
 
 test("a script that fails also triggers the reload", async ({ page }) => {
@@ -65,4 +64,17 @@ test("a script that fails also triggers the reload", async ({ page }) => {
   await expect
     .poll(() => warnings[0] ?? "")
     .toMatch(/\/assets\/.+\.js failed; reloading in 2000 ms/);
+});
+
+test("a healthy page is left alone", async ({ page }) => {
+  const warnings: string[] = [];
+  page.on("console", (m) => {
+    if (m.text().startsWith("[asset-reload]")) warnings.push(m.text());
+  });
+  for (const route of ["/", "/slowniczek", "/kurs"]) {
+    await page.goto(route);
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => sessionStorage.getItem("asset-reload")), route).toBeNull();
+  }
+  expect(warnings).toEqual([]);
 });

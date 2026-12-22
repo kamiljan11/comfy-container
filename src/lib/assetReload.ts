@@ -3,10 +3,11 @@
 // Right after a deploy the host can answer the page from one build and a request for its CSS or JS
 // from another for a short while (measured 2026-12-22: 3 s on a small deploy, more than 20 s on a
 // large one). The file comes back 404, and the visitor is left with an unstyled or dead page until
-// they reload by hand. The inline script built here reloads for them, a few times at most.
+// they reload by hand. The inline script built here reloads for them, a few times at most: the four
+// delays add up to 53 s, about twice the longest window measured.
 
 /** Delay before each automatic reload; after the last one the visitor is left alone. */
-export const RELOAD_DELAYS_MS = [2000, 6000, 15000];
+export const RELOAD_DELAYS_MS = [2000, 6000, 15000, 30000];
 /** Attempts are counted inside this window; later failures start a new count. */
 export const RELOAD_WINDOW_MS = 120_000;
 export const RELOAD_KEY = "asset-reload";
@@ -53,11 +54,16 @@ export function failedAssetUrl(
 
 /**
  * The inline script for <head>. "error" does not bubble, hence the capturing listener.
- * React moves the stylesheets above this script, and a browser runs an inline script only after the
- * stylesheets before it have settled, so their error events are already gone by then: the script
- * also looks for a stylesheet of ours without a single rule, which is how a failed one looks (for a
- * 404 the browser still creates the sheet object, only empty). A sheet it may not read is left alone. `vite:preloadError` covers a lazy chunk
- * that is gone (a tab left open across a deploy, then a click to another page).
+ *
+ * React moves the stylesheets above this script, and a browser runs an inline script only after
+ * the stylesheets before it have settled, so their error events are already gone by then. The
+ * script therefore also looks at the stylesheets of ours that stand BEFORE it (2 = the
+ * DOCUMENT_POSITION_PRECEDING bit): one without a single rule has failed, because for a 404 the
+ * browser still creates the sheet object, only empty. A stylesheet after the script may simply
+ * not have loaded yet, and one the script may not read is left alone.
+ *
+ * `vite:preloadError` covers a lazy chunk that is gone: a tab left open across a deploy, then a
+ * click to another page.
  */
 export const ASSET_RELOAD_SCRIPT = `(function(){
 var decide=${decideReload.toString()};
@@ -76,6 +82,7 @@ setTimeout(function(){location.reload();},d.delayMs);
 }
 addEventListener("error",function(e){var u=assetUrl(e.target,location.origin);if(u)heal(u);},true);
 var links=document.querySelectorAll('link[rel="stylesheet"]');
-for(var i=0;i<links.length;i++){var u=assetUrl(links[i],location.origin);if(u&&empty(links[i].sheet)){heal(u);break;}}
+var self=document.currentScript;
+for(var i=0;i<links.length;i++){var u=assetUrl(links[i],location.origin);if(u&&self&&(self.compareDocumentPosition(links[i])&2)&&empty(links[i].sheet)){heal(u);break;}}
 addEventListener("vite:preloadError",function(e){heal((e&&e.payload&&e.payload.message)||"a lazy chunk");});
 })();`;
