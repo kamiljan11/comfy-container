@@ -16,7 +16,8 @@ import {
 /**
  * Heat by steps from the core: hot in the middle, cool at the rim. Same order as the legend.
  * Contrast against the panel (#fbf6e8), measured: 7.8, 4.2, 3.6, 5.3, 6.6 (3:1 needed for a mark
- * that is not text). The ring an entry stands on says the same thing as its colour.
+ * that is not text). Colour is not the only carrier: the distance of a point from the middle of
+ * the map (which of the five rings of points it stands on) says the same thing.
  */
 const STEP_COLORS = ["#8e2a1e", "#c2571a", "#a8790a", "#4f7034", "#2f5d73"];
 /** Entries with at least this many links keep their name on the map at all times. */
@@ -49,6 +50,7 @@ export function MapView({ initial }: { initial?: string }) {
   const [query, setQuery] = useState("");
   const listId = useId();
   const cardTitle = useRef<HTMLHeadingElement>(null);
+  const findInput = useRef<HTMLInputElement>(null);
   const firstRender = useRef(true);
   /** Set while a pick comes from typing in the search field: the keyboard has to stay there. */
   const typing = useRef(false);
@@ -60,13 +62,18 @@ export function MapView({ initial }: { initial?: string }) {
       firstRender.current = false;
       return;
     }
-    if (!picked) return;
+    if (!picked) {
+      // the card is gone with its buttons: the keyboard goes back to the search field
+      findInput.current?.focus({ preventScroll: true });
+      return;
+    }
     if (typing.current) {
       typing.current = false;
       return;
     }
     cardTitle.current?.focus({ preventScroll: true });
-    cardTitle.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardTitle.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   }, [picked]);
 
   const entry = picked ? getEntry(picked) : undefined;
@@ -88,6 +95,8 @@ export function MapView({ initial }: { initial?: string }) {
     const hit = ENTRIES.find((e) => e.haslo.toLowerCase() === value.trim().toLowerCase());
     if (hit && hit.slug !== picked) {
       typing.current = true;
+      // a word asked for by name is shown even if its category was hidden
+      if (!shown.has(hit.kategoria)) setShown(new Set([...shown, hit.kategoria]));
       setPicked(hit.slug);
     }
   };
@@ -123,6 +132,7 @@ export function MapView({ initial }: { initial?: string }) {
           <label htmlFor={`${listId}-find`}>{mapa.find}</label>
           <input
             id={`${listId}-find`}
+            ref={findInput}
             type="search"
             list={listId}
             value={query}

@@ -221,5 +221,5 @@ export const mapa = {
       : `Haseł, które nie łączą się jeszcze ze środkiem: ${unreached}. Stoją na ostatnim pierścieniu.`) +
     (beyond === 0 ? "" : ` Haseł dalszych niż ostatni pierścień: ${beyond}.`),
   reachRule: (last: number) =>
-    `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} kroki od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
+    `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} ${plural(last, "krok", "kroki", "kroków")} od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
 };

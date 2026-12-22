@@ -82,6 +82,15 @@ test("the search field picks an entry, and a category can be hidden", async ({ p
   await page.locator(".slw-map .slw-chip", { hasText: apiCategory }).click();
   await expect(page.locator(".slw-map-card h2")).toHaveCount(0);
 
+  // asked for by name, the word comes back together with its category, and after Esc the
+  // keyboard is in the search field again
+  await find.fill("");
+  await find.fill("API");
+  await expect(page.locator(".slw-map-card h2")).toHaveText("API");
+  await expect(page.locator('.slw-map-dot.is-on[data-slug="api"]')).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(find).toBeFocused();
+
   await find.fill("qqqzzz");
   await expect(page.locator(".slw-map-find .slw-hint")).toContainText("Nie ma takiego hasła");
 });
