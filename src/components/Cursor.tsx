@@ -47,9 +47,14 @@ export function Cursor() {
     // deploy, a failed chunk, JS off) the visitor keeps the system pointer instead of none at all.
     const root = document.documentElement;
     const onMove = (e: MouseEvent) => {
-      root.classList.add("cursor-on");
       x = e.clientX;
       y = e.clientY;
+      if (!root.classList.contains("cursor-on")) {
+        // place it before it becomes visible, or it shows for one frame in the top-left corner
+        cancelAnimationFrame(frame);
+        paint();
+        root.classList.add("cursor-on");
+      }
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const onOver = (e: MouseEvent) => {
