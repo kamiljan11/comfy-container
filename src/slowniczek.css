@@ -663,11 +663,23 @@ abbr[title] {
 
 .slw-noen {
   margin: 0;
-  padding: 10px 20px;
+  /* the first thing on the page: its text starts below the fixed site header (120px, 64px on a
+     phone), or the button in it cannot be clicked */
+  padding: 130px 20px 10px;
   text-align: center;
   font: 16px/1.4 var(--font-body);
   background: var(--s-ink);
   color: var(--s-paper, #f3ead3);
+}
+/* with the note above, the page no longer needs its own room for the header */
+.slw-noen ~ .slw-mast,
+.slw-noen ~ .slw-entry-page {
+  padding-top: 28px;
+}
+@media (max-width: 760px) {
+  .slw-noen {
+    padding-top: 74px;
+  }
 }
 .slw-noen-btn {
   min-height: 44px;
