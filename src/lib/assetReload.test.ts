@@ -3,7 +3,13 @@ import { ASSET_RELOAD_SCRIPT, RELOAD_DELAYS_MS, RELOAD_WINDOW_MS } from "./asset
 
 describe("ASSET_RELOAD_SCRIPT", () => {
   /** Runs the inline script against a fake page and returns what it did. */
-  function run(stored: string | null, storageBroken = false, links: unknown[] = [], now = 1000) {
+  function run(
+    stored: string | null,
+    storageBroken = false,
+    links: unknown[] = [],
+    now = 1000,
+    readyState = "complete",
+  ) {
     const listeners = new Map<string, (e: unknown) => void>();
     const timers: Array<{ fn: () => void; ms: number }> = [];
     const warnings: string[] = [];
@@ -22,13 +28,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       console: { warn: (m: string) => void warnings.push(m) },
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
       Date: { now: () => now },
-      document: {
-        querySelectorAll: () => links,
-        // every fake link stands before the script unless it says `after: true`
-        currentScript: {
-          compareDocumentPosition: (l: { after?: boolean }) => (l.after ? 4 : 2),
-        },
-      },
+      document: { querySelectorAll: () => links, readyState },
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
     const fail = (target: unknown) => listeners.get("error")!({ target });
@@ -77,8 +77,22 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     expect(page.timers).toHaveLength(0);
   });
 
-  it("leaves a stylesheet after the script alone: it may still be loading", () => {
-    expect(run(null, false, [{ ...css, sheet: null, after: true }]).timers).toHaveLength(0);
+  it("does not judge stylesheets while the page is still loading: an arriving one is empty too", () => {
+    const loading = run(null, false, [{ ...css, sheet: { cssRules: [] } }], 1000, "loading");
+    expect(loading.timers).toHaveLength(0);
+    expect(loading.store.has("asset-reload")).toBe(false);
+    // once the page has loaded, a stylesheet that is still empty has failed
+    loading.listeners.get("load")!({});
+    expect(loading.timers.map((t) => t.ms)).toEqual([2000]);
+  });
+
+  it("leaves a page alone whose stylesheets have all arrived by the load event", () => {
+    const sheet = { cssRules: [] as unknown[] };
+    const page = run(null, false, [{ ...css, sheet }], 1000, "interactive");
+    sheet.cssRules.push({});
+    page.listeners.get("load")!({});
+    expect(page.timers).toHaveLength(0);
+    expect(page.warnings).toHaveLength(0);
   });
 
   it("treats a stylesheet with no sheet object as failed, and one it may not read as fine", () => {
