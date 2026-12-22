@@ -44,3 +44,6 @@ public/books/_build_report.json
 .stryker-tmp/
 reports/mutation/
 stryker.pr.config.json
+
+# local build of the Vercel preset (NITRO_PRESET=vercel vite build)
+.vercel
