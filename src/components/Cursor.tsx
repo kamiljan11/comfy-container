@@ -9,8 +9,8 @@ export const TEXT_FIELDS =
   'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
 
 /**
- * Custom SVG pointer. The stylesheet sets `cursor: none` on body, links and
- * buttons globally, so this has to render on every page — while it lived
+ * Custom SVG pointer. Once this component has heard a mouse move (html.cursor-on), the stylesheet
+ * sets `cursor: none` on body, links and buttons, so this has to render on every page — while it lived
  * inside the homepage route, /cv, /claude, /case-studies and /uslugi/* showed
  * no pointer at all on desktop.
  *
@@ -26,7 +26,7 @@ export const TEXT_FIELDS =
  * highlight. A transform stays on the compositor.
  *
  * Hidden by CSS on touch screens ((hover: none), (pointer: coarse)), which have no pointer to replace.
- * Not by width: a narrow desktop window still has a mouse, and body keeps cursor: none.
+ * Not by width: a narrow desktop window still has a mouse, and under html.cursor-on body keeps cursor: none.
  */
 export function Cursor() {
   const ptrRef = useRef<HTMLDivElement>(null);
