@@ -1,0 +1,45 @@
+{
+  "slug": "wersja-pilotazowa",
+  "haslo": "wersja pilotażowa",
+  "en": "pilot",
+  "inaczej": [
+    "pilot",
+    "pilotaż",
+    "wdrożenie pilotażowe"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pierwsze prawdziwe użycie nowego programu w małej skali, na przykład w jednym dziale albo jednym sklepie.",
+  "dluzej": "Program działa naprawdę, ale używa go niewielka grupa. Sprawdza się, czy ludzie sobie z nim radzą i czy liczby się zgadzają, zanim dostanie go cała firma. Błędy i niewygody wychodzą wtedy tam, gdzie szkoda jest mała. Z pilota zwykle zbiera się uwagi i poprawia program przed szerszym wdrożeniem.",
+  "poCo": "Wiesz, że można zacząć od małej grupy i dzięki temu mniej ryzykować przy dużym wdrożeniu.",
+  "przyAi": "Pilot to dobry sposób na sprawdzenie rozwiązań zrobionych z AI, bo model może się mylić w nieoczywistych przypadkach. Ustal przed startem, kto go używa i po czym poznasz, że się udał.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zaplanuj pilota.",
+      "lepiej": "Prowadzę sieć trzech salonów fryzjerskich i wdrażamy nowy system rezerwacji. Zaplanuj wersję pilotażową w jednym salonie na cztery tygodnie. Dobry wynik zawiera: kto go używa, co mierzymy, kiedy zbieramy uwagi i po czym zdecydujemy, że wdrażamy w pozostałych. Opis na jedną stronę dla zarządu.",
+      "dlaczego": "Podajesz skalę i czas, więc dostajesz plan z miarami sukcesu."
+    },
+    {
+      "slabo": "Jakie pytania do zespołu?",
+      "lepiej": "Mój zespół testuje w pilocie nową aplikację do zamówień. Jestem kierownikiem działu. Ułóż krótką ankietę na 8 pytań dla pracowników: co ułatwia pracę, co przeszkadza i czy woleliby wrócić do starego sposobu. Powód: po pilocie zdecydujemy, czy rozszerzamy wdrożenie na całą firmę.",
+      "dlaczego": "Podajesz cel, więc ankieta pomaga podjąć decyzję."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "poc",
+    "mvp",
+    "strategie-wdrozen",
+    "uat",
+    "prototyp"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Pilot experiment",
+      "url": "https://en.wikipedia.org/wiki/Pilot_experiment"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

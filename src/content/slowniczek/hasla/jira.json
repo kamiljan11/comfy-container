@@ -1,0 +1,40 @@
+{
+  "slug": "jira",
+  "haslo": "Jira",
+  "wymowa": "dżira",
+  "czescMowy": "rzecz.",
+  "krotko": "Program do zapisywania i śledzenia zadań zespołu, do którego klient często dostaje wgląd.",
+  "dluzej": "Każde zadanie jest kartą ze statusem, na przykład „do zrobienia”, „w trakcie”, „zrobione”, opisem, osobą odpowiedzialną i historią zmian. Jira to produkt firmy Atlassian, jedno z narzędzi tego rodzaju, a zespoły używają też innych. Klient widzi w niej postęp i może komentować, ale nie powinien zmieniać priorytetów bez uzgodnienia z zespołem.",
+  "poCo": "Wiesz, jak czytać tablicę zadań i gdzie sprawdzić status, zanim zapytasz zespół; gdy karta długo stoi w miejscu, dopytaj, czy opis jest aktualny.",
+  "przyAi": "AI streści Ci długą listę zadań z Jiry albo napisze zgłoszenie z opisem, krokami i oczekiwanym wynikiem. Wklejaj do czatu tylko dane, które możesz tam udostępnić, bo zadania bywają poufne.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co się dzieje w projekcie?",
+      "lepiej": "Software house dał mi dostęp do Jiry, ale widzę dużo kolumn i skrótów. Jestem właścicielem firmy i nie jestem techniczny. Wyjaśnij, jak czytać tablicę zadań i co znaczą typowe statusy. Dobry wynik pozwoli mi na spotkaniu zapytać o zadania, które stoją najdłużej.",
+      "dlaczego": "Podajesz swoją sytuację i cel, więc dostajesz wyjaśnienie użyteczne na spotkaniu."
+    },
+    {
+      "slabo": "Napisz zgłoszenie.",
+      "lepiej": "Znalazłem błąd w aplikacji: po kliknięciu „Zapłać” strona odświeża się i koszyk jest pusty. Piszę zgłoszenie do zespołu w Jirze. Ułóż je z tytułem, krokami do powtórzenia, tym, co zobaczyłem, i tym, czego oczekiwałem. Powód: zespół naprawi szybciej, gdy będzie wiedział, jak to powtórzyć.",
+      "dlaczego": "Prosisz o kroki do powtórzenia, więc zgłoszenie jest konkretne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "backlog",
+    "sprint",
+    "scrum",
+    "user-story",
+    "scrum-master"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Atlassian: Jira",
+      "url": "https://www.atlassian.com/software/jira"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

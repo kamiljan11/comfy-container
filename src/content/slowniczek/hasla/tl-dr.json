@@ -1,0 +1,45 @@
+{
+  "slug": "tl-dr",
+  "haslo": "TL;DR",
+  "en": "too long; didn't read",
+  "wymowa": "ti el di ar",
+  "inaczej": [
+    "TLDR",
+    "w skrócie",
+    "podsumowanie na początku"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Krótkie podsumowanie na początku albo na końcu długiego tekstu, dla kogoś, kto nie chce czytać całości.",
+  "dluzej": "Skrót pochodzi z angielskiego „too long; didn't read” i oznacza „za długie, nie przeczytałem”. AI często dopisuje taki akapit na początku lub końcu odpowiedzi. To jest streszczenie, czyli tekst skrócony: model wybiera, co jest najważniejsze, więc część szczegółów, zastrzeżeń i liczb zostaje pominięta.",
+  "poCo": "Wiesz, że TL;DR pozwala szybko zorientować się w temacie, ale nie zastępuje czytania, gdy od szczegółów zależy decyzja.",
+  "przyAi": "Możesz poprosić AI o TL;DR długiego tekstu albo o taki akapit na początku jego odpowiedzi. Przy umowach, wynikach badań i ofertach przeczytaj też resztę, bo skrót mógł pominąć ważny warunek.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Streść mi to.",
+      "lepiej": "Jestem właścicielką małej firmy i dostałam od dostawcy 12-stronicową ofertę. Wklejam ją niżej. Zacznij od TL;DR w pięciu zdaniach, a potem wypisz osobno wszystkie terminy, kwoty i kary, bo na ich podstawie zdecyduję, czy podpisać. Pisz prostym językiem.",
+      "dlaczego": "Prosisz o skrót i osobną listę rzeczy, które w skrócie łatwo zgubić."
+    },
+    {
+      "slabo": "Daj TL;DR tego artykułu.",
+      "lepiej": "Mam dziś 10 minut przed spotkaniem z zarządem i muszę zrozumieć raport, który wkleję niżej. Napisz TL;DR w trzech punktach, a pod spodem dodaj dwa pytania, które warto zadać autorom raportu. Dobry wynik zmieści się na pół strony.",
+      "dlaczego": "Podajesz powód i długość, więc skrót pasuje do sytuacji."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "streszczenie",
+    "prompt",
+    "halucynacja",
+    "sprawdzanie-odpowiedzi"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: TL;DR",
+      "url": "https://en.wikipedia.org/wiki/TL;DR"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

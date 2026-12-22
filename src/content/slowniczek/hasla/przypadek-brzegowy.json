@@ -1,0 +1,49 @@
+{
+  "slug": "przypadek-brzegowy",
+  "haslo": "przypadek brzegowy",
+  "en": "edge case",
+  "inaczej": [
+    "edge case",
+    "sytuacja skrajna"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Rzadka lub skrajna sytuacja, w której program może zachować się inaczej, niż autor zakładał.",
+  "dluzej": "Programy pisze się z myślą o typowym użyciu, a przypadki brzegowe leżą na jego skraju: puste pole formularza, zero sztuk w koszyku, bardzo długie nazwisko, 29 lutego, godzina zmiany czasu. Błędy lubią się chować właśnie tam, bo nikt tego nie wypróbował. Dobre testy zawierają także takie sytuacje.",
+  "poCo": "Wiesz, o co zapytać, gdy AI mówi „działa”: czy sprawdzono też sytuacje nietypowe, a nie tylko jeden przykład.",
+  "przyAi": "AI zwykle pisze kod pod przykład, który mu opisałeś. Poproś wprost o listę przypadków brzegowych i o testy dla nich, zanim uznasz, że funkcja jest gotowa.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to na pewno działa?",
+      "lepiej": "Prowadzę restaurację i AI napisało mi kod formularza rezerwacji stolików. Wypisz dziesięć przypadków brzegowych, które mogą go zepsuć: np. rezerwacja o północy, 0 osób, bardzo duża grupa, ten sam stolik rezerwowany w tej samej sekundzie. Przy każdym napisz, co powinno się wtedy stać, żebym mogła to sprawdzić.",
+      "dlaczego": "Prosisz o oczekiwany wynik przy każdym przypadku, więc możesz go sprawdzić."
+    },
+    {
+      "slabo": "Napisz testy.",
+      "lepiej": "Prowadzę sklep internetowy i mam funkcję liczącą rabat: 10 procent przy zamówieniu za co najmniej 200 zł. Wklejam kod niżej. Napisz testy, które obejmują przypadki brzegowe, na przykład dokładnie 200 zł, 199,99 zł, pusty koszyk i ujemną cenę, i opisz prostym językiem, co sprawdza każdy test. Chcę wiedzieć, czy rabat nie naliczy się błędnie.",
+      "dlaczego": "Podajesz konkretną regułę i prosisz o opis testów, więc rozumiesz, co jest sprawdzane."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Testy wartości granicznych sprawdzają wartości tuż przed progiem, na progu i tuż za nim. W takich miejscach często wychodzi błąd o jeden."
+    }
+  ],
+  "powiazane": [
+    "test-jednostkowy",
+    "bug",
+    "regresja",
+    "off-by-one",
+    "formularz-html"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Edge case",
+      "url": "https://en.wikipedia.org/wiki/Edge_case"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

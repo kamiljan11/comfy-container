@@ -1,0 +1,53 @@
+{
+  "slug": "strefa-czasowa-i-znacznik-czasu",
+  "haslo": "strefa czasowa i znacznik czasu",
+  "en": "timezone and timestamp",
+  "inaczej": [
+    "timestamp",
+    "strefa czasowa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Strefa czasowa mówi, jaki jest czas lokalny względem uniwersalnego, a znacznik czasu zapisuje dokładną chwilę zdarzenia.",
+  "dluzej": "Komputery często zapisują moment zdarzenia w czasie uniwersalnym (UTC), a dopiero przy wyświetlaniu przeliczają go na strefę użytkownika. W Polsce różnica to godzina zimą i dwie godziny latem z powodu zmiany czasu. Gdy program zapisze godzinę bez informacji o strefie albo pomyli UTC z czasem lokalnym, godziny rozjeżdżają się o jedną lub dwie, a harmonogramy odpalają się o złej porze. Znacznik czasu bywa też liczbą sekund od 1 stycznia 1970 roku (UTC).",
+  "poCo": "Rozpoznajesz, skąd bierze się przesunięcie godzin, i umiesz opisać problem tak, żeby dało się go naprawić.",
+  "przyAi": "AI potrafi pisać kod z czasem lokalnym serwera, a serwer bywa ustawiony na UTC. Podaj swoją strefę, napisz, o której godzinie użytkownik ma widzieć zdarzenie, i poproś o zapis w UTC.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Godzina się nie zgadza.",
+      "lepiej": "Mam formularz rezerwacji, w którym klient wybiera godzinę 10:00, a w panelu administratora widzę 9:00. Mieszkam w Polsce, a serwer jest w innym kraju. Wyjaśnij prostym językiem, skąd może być ta różnica, i powiedz, co mam sprawdzić w bazie i w kodzie. Potem zaproponuj trwałą poprawkę.",
+      "dlaczego": "Opisujesz objaw, miejsce i oczekiwany wynik, więc AI szuka przyczyny w strefie czasowej."
+    },
+    {
+      "slabo": "Ustaw przypomnienia na 9:00.",
+      "lepiej": "Buduję automatyzację, która codziennie o 9:00 czasu polskiego wysyła klientom przypomnienia o wizycie. Serwer pracuje w UTC. Opisz, jak ustawić harmonogram, żeby wysyłka szła o 9:00 u nas także po zmianie czasu z zimowego na letni, i co sprawdzić w testach tydzień przed zmianą.",
+      "dlaczego": "Podajesz strefę, serwer i zmianę czasu, więc AI uwzględnia problem sezonowy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Częsty wzorzec to zapis w UTC plus osobne pole strefy użytkownika. Przyszłe spotkania zapisuje się czasem jako czas lokalny z nazwą strefy, np. Europe/Warsaw, bo reguły zmiany czasu mogą się zmienić."
+    }
+  ],
+  "powiazane": [
+    "cron",
+    "harmonogram",
+    "baza-danych",
+    "logi",
+    "typ-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Coordinated Universal Time",
+      "url": "https://en.wikipedia.org/wiki/Coordinated_Universal_Time"
+    },
+    {
+      "nazwa": "Wikipedia: Unix time",
+      "url": "https://en.wikipedia.org/wiki/Unix_time"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "czlowiekodzien",
+  "haslo": "człowiekodzień",
+  "en": "man-day",
+  "inaczej": [
+    "MD",
+    "man-day",
+    "osobodzień",
+    "person-day"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Jednostka wyceny: jedna osoba pracująca jeden dzień, zwykle liczony jako osiem godzin.",
+  "dluzej": "Wycena zapisuje, ile dni pracy jednej osoby zajmie zadanie: 10 człowiekodni to na przykład jedna osoba przez dwa tygodnie robocze albo dwie osoby przez tydzień. Cena to liczba dni razy stawka dzienna. Dzień zwykle liczy się jako osiem godzin, ale oferta lub umowa może to zdefiniować inaczej, a dwie osoby nie zawsze skrócą pracę o połowę.",
+  "poCo": "Przy ofercie wiesz, że ceną rządzi liczba dni i stawka, więc możesz dopytać o jedno i drugie.",
+  "przyAi": "AI potrafi przeliczyć ofertę na dni i stawki oraz porównać dwie wyceny. Poproś o rozpisanie wyceny na człowiekodni dla każdej funkcji, a wynik potraktuj jako szacunek do omówienia.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Ile to kosztuje?",
+      "lepiej": "Dostałem od software house’u wycenę na 120 człowiekodni po 1 800 zł. Jestem właścicielem firmy i nie znam tej miary. Wyjaśnij, co zwykle stoi za człowiekodniem, i ułóż pytania, które zadam, żeby zrozumieć, z czego te dni się składają. Odpowiedź w formie krótkiej listy na spotkanie.",
+      "dlaczego": "Podajesz liczby i rolę, więc dostajesz pytania do własnej oferty."
+    },
+    {
+      "slabo": "Przelicz ofertę.",
+      "lepiej": "Wklejam niżej dwie oferty na tę samą aplikację, jedną w człowiekodniach, drugą w stałej cenie. Porównaj je w tabeli: co obejmują, ile godzin to mniej więcej oznacza przy ośmiu godzinach na dzień i czego w którejś brakuje. Zależy mi na decyzji, którą ofertę dopytać.",
+      "dlaczego": "Prosisz o tabelę porównawczą i luki, więc widzisz różnice między ofertami."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "estymacja",
+    "stawka-godzinowa",
+    "time-and-material",
+    "fixed-price",
+    "senior-mid-junior"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Man-hour",
+      "url": "https://en.wikipedia.org/wiki/Man-hour"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

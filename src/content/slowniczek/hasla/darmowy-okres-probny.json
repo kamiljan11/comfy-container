@@ -1,0 +1,44 @@
+{
+  "slug": "darmowy-okres-probny",
+  "haslo": "darmowy okres próbny",
+  "en": "free trial",
+  "inaczej": [
+    "trial",
+    "wersja próbna",
+    "free trial"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Czas, w którym możesz korzystać z płatnej usługi za darmo, żeby sprawdzić, czy Ci odpowiada.",
+  "dluzej": "Dostawca daje dostęp na kilka dni lub tygodni bez opłaty. Zasady bywają różne: czasem trzeba podać dane karty i po okresie próbnym pobierana jest opłata, jeśli wcześniej nie anulujesz. Czasem okres próbny kończy się po prostu zablokowaniem konta. Warto przeczytać, co dzieje się z Twoimi danymi i plikami, gdy nie przejdziesz na płatną wersję.",
+  "poCo": "Wiesz, żeby przed wpisaniem karty sprawdzić, kiedy i ile zostanie pobrane, oraz ustawić sobie przypomnienie o anulowaniu.",
+  "przyAi": "Narzędzi z AI jest dużo i wiele ma okres próbny. Poproś AI o listę kryteriów do sprawdzenia w trakcie próby, żeby po dwóch tygodniach mieć decyzję, a nie wrażenie.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy warto wziąć ten trial?",
+      "lepiej": "Rozważam darmowy okres próbny narzędzia do tworzenia grafik w moim małym sklepie. Napisz listę rzeczy do sprawdzenia w trakcie próby, żebym po dwóch tygodniach mógł zdecydować: jakie zadania wykonać, co porównać z moim obecnym sposobem i jakie pytania o cenę i dane zadać. Dobry wynik to lista na jedną stronę.",
+      "dlaczego": "Cel próby i czas jej trwania sprawiają, że lista prowadzi do decyzji."
+    },
+    {
+      "slabo": "Jak nie zapłacić za późno?",
+      "lepiej": "Zapisałem się na darmowy okres próbny usługi z podaniem karty. Napisz krótką procedurę: co zapisać dziś (data końca, kwota po okresie próbnym), kiedy ustawić przypomnienie i jak sprawdzić, czy anulowanie się udało. Prostym językiem.",
+      "dlaczego": "Konkretne rzeczy do zapisania i sposób potwierdzenia anulowania zamieniają ogólną radę w nawyk."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "wersja-darmowa-i-platna",
+    "abonament",
+    "saas",
+    "limit-uzycia"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Free trial",
+      "url": "https://en.wikipedia.org/wiki/Free_trial"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

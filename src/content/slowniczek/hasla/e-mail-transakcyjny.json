@@ -1,0 +1,47 @@
+{
+  "slug": "e-mail-transakcyjny",
+  "haslo": "e-mail transakcyjny",
+  "en": "transactional email",
+  "inaczej": [
+    "mail systemowy",
+    "mail automatyczny"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Automatyczna wiadomość po działaniu użytkownika, na przykład potwierdzenie zamówienia albo link do zmiany hasła.",
+  "dluzej": "Taki mail wysyła system, gdy ktoś coś zrobił: złożył zamówienie, założył konto, poprosił o reset hasła. Różni się od newslettera, który wysyła się do wielu osób naraz. Aby listy dochodziły do skrzynek, a nie do spamu, wysyła się je zwykle przez wyspecjalizowaną usługę, na przykład Resend lub SendGrid, a w ustawieniach domeny dodaje wpisy (SPF, DKIM), które potwierdzają, że masz prawo wysyłać w jej imieniu.",
+  "poCo": "Rozumiesz, po co przy sklepie czy rejestracji osobna usługa do maili i dlaczego trzeba skonfigurować domenę nadawcy.",
+  "przyAi": "Poproś AI o dodanie maili transakcyjnych, ale podaj wprost, jakie zdarzenia je wyzwalają i jakie treści mają mieć. Zapytaj też, co się stanie, gdy wysyłka zawiedzie, żeby klient nie został bez linku do hasła.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj maile do sklepu.",
+      "lepiej": "Prowadzę mały sklep na własnym kodzie. Chcę, żeby klient po zakupie dostawał potwierdzenie zamówienia, a po prośbie o reset hasła link do zmiany hasła. Zaproponuj usługę do e-maili transakcyjnych, opisz, co skonfigurować przy domenie, i napisz, co zrobić, gdy wysyłka się nie uda. Odpowiedz krótko, w punktach.",
+      "dlaczego": "Podajesz zdarzenia i prosisz o plan awaryjny, więc rozwiązanie obejmuje też błędy."
+    },
+    {
+      "slabo": "Maile trafiają do spamu.",
+      "lepiej": "Maile z potwierdzeniem zamówienia wysyłane z mojego sklepu trafiają klientom do spamu. Wysyłam przez usługę do maili transakcyjnych z własnej domeny. Wymień po kolei, co sprawdzić w ustawieniach domeny i w panelu usługi, i podaj, jak odczytać wynik testu dostarczalności.",
+      "dlaczego": "Podajesz sposób wysyłki, więc lista dotyczy konfiguracji domeny, a nie ogólnych rad."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "smtp-i-imap",
+    "webhook",
+    "api",
+    "rekord-dns"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Resend, dokumentacja",
+      "url": "https://resend.com/docs"
+    },
+    {
+      "nazwa": "Sender Policy Framework, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sender_Policy_Framework"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

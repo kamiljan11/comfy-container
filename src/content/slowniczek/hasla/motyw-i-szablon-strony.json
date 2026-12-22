@@ -1,0 +1,50 @@
+{
+  "slug": "motyw-i-szablon-strony",
+  "haslo": "motyw i szablon strony",
+  "en": "theme, template",
+  "inaczej": [
+    "motyw WordPress",
+    "theme",
+    "szablon"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowy wygląd strony: kolory, czcionki i układ, który możesz zmienić, a treści zostają te same.",
+  "dluzej": "Motyw (w WordPressie) lub szablon (w kreatorach stron) opisuje, jak wygląda strona: gdzie jest menu, jak duże są nagłówki, jakie kolory mają przyciski. Teksty i zdjęcia są trzymane osobno, więc zmiana motywu zmienia wygląd bez przepisywania treści. To jak ubranie dla tego samego człowieka, z jednym zastrzeżeniem: po zmianie część elementów, na przykład specjalne bloki albo dodatki, może wyglądać inaczej i wymagać poprawek.",
+  "poCo": "Wiesz, że wybór motywu to decyzja o wyglądzie i możliwościach strony, i możesz o nią zapytać zamiast zamawiać „ładną stronę”.",
+  "przyAi": "Prosząc AI o zmianę wyglądu strony, napisz, jaki motyw lub szablon masz. Rada pasuje wtedy do Twoich ustawień, a AI nie opisuje przycisków, których w Twoim panelu nie ma.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zmień wygląd strony.",
+      "lepiej": "Mam stronę firmową na WordPressie i chcę ją odświeżyć. Treści mają zostać. Wypisz, co sprawdzić przed zmianą motywu (kopia zapasowa, dodatki, własne ustawienia) i co przetestować po zmianie. Pisz prostym językiem, bo nie jestem programistą.",
+      "dlaczego": "Prosisz o kroki przed i po zmianie, więc ryzyko jest mniejsze."
+    },
+    {
+      "slabo": "Który szablon wybrać?",
+      "lepiej": "Prowadzę małą piekarnię i potrzebuję strony z menu, zdjęciami i mapą dojazdu. Podaj, jakie cechy motywu lub szablonu mają znaczenie (szybkość, czytelność na telefonie, łatwość edycji) i jak sprawdzić je w podglądzie, zanim wybiorę. Wynik jako krótka lista pytań do zadania sobie przy każdym szablonie.",
+      "dlaczego": "Prosisz o kryteria wyboru, więc każdy motyw ocenisz samodzielnie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Motyw WordPressa to zestaw plików: szablony układu, arkusze stylów (CSS, czyli opis kolorów, czcionek i odstępów) i funkcje. „Motyw potomny” pozwala dodawać własne poprawki tak, żeby aktualizacja motywu głównego ich nie nadpisała."
+    }
+  ],
+  "powiazane": [
+    "wordpress",
+    "cms",
+    "kreator-stron",
+    "wtyczka",
+    "responsywnosc"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Katalog motywów WordPress.org",
+      "url": "https://wordpress.org/themes/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

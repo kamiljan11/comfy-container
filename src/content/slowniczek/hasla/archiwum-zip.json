@@ -1,0 +1,50 @@
+{
+  "slug": "archiwum-zip",
+  "haslo": "archiwum ZIP",
+  "en": "ZIP archive",
+  "wymowa": "zip",
+  "inaczej": [
+    "plik zip",
+    "spakowany folder"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Jeden plik, w którym spakowano wiele plików i folderów, zwykle zajmujący mniej miejsca niż one same.",
+  "dluzej": "ZIP łączy wiele plików i folderów w jeden plik i kompresuje je bezstratnie. Odbiorca musi go rozpakować, zanim zobaczy zawartość, co większość systemów robi jednym kliknięciem. Dzięki temu cały projekt czy folder wysyłasz jako jeden załącznik. Zdjęcia i filmy są już skompresowane, więc ZIP rzadko zrobi z nich wyraźnie mniejszy plik.",
+  "poCo": "Wiesz, co zrobić z plikiem .zip od AI albo od wykonawcy i jak wysłać wiele plików naraz.",
+  "przyAi": "Gdy AI przygotowuje projekt do pobrania, czasem pakuje go do ZIP-a. Rozpakuj go do osobnego folderu. ZIP-a od nieznajomych nie otwieraj, bo w środku może być szkodliwy plik.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wyślij mi wszystko.",
+      "lepiej": "Chcę dostać od AI cały zestaw plików mojej prostej strony do pobrania. Jestem właścicielem sklepu i nie programuję. Spakuj wszystko w jeden plik ZIP, jeśli możesz, a jeśli nie, napisz, jak sam mogę to zrobić. Na końcu opisz, jak rozpakować go na komputerze z Windowsem.",
+      "dlaczego": "Prosisz o plan awaryjny i instrukcję rozpakowania, więc nie utkniesz."
+    },
+    {
+      "slabo": "Jak to wysłać mailem?",
+      "lepiej": "Mam folder z 40 zdjęciami produktów i chcę wysłać go grafikowi mailem, ale załącznik jest za duży. Wyjaśnij, czy ZIP pomoże, bo zdjęcia już są skompresowane, i podaj dwie inne drogi wysłania dużych plików. Napisz, co wybrać przy plikach rzędu 300 MB.",
+      "dlaczego": "Podajesz liczby i prosisz o alternatywy, więc dostajesz realistyczne rozwiązanie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "ZIP przechowuje strukturę folderów i nazwy plików, więc projekt po rozpakowaniu wygląda tak samo jak przed spakowaniem."
+    }
+  ],
+  "powiazane": [
+    "kompresja",
+    "rozszerzenie-pliku",
+    "eksport-i-import",
+    "plik-w-czacie",
+    "kod-zrodlowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: ZIP (file format)",
+      "url": "https://en.wikipedia.org/wiki/ZIP_(file_format)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

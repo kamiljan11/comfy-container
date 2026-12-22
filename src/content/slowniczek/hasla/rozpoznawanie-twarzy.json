@@ -1,0 +1,54 @@
+{
+  "slug": "rozpoznawanie-twarzy",
+  "haslo": "rozpoznawanie twarzy i biometria",
+  "en": "facial recognition, biometrics",
+  "inaczej": [
+    "biometria",
+    "rozpoznawanie osób po twarzy",
+    "dane biometryczne"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Technologia, która rozpoznaje albo potwierdza tożsamość człowieka po jego twarzy lub innej cesze ciała, na przykład odcisku palca.",
+  "dluzej": "Biometria to rozpoznawanie osoby po cechach ciała. Program porównuje obraz twarzy z zapisanym wzorem i ocenia, jak bardzo są do siebie podobne. Odblokowanie telefonu twarzą to sprawdzenie, czy to Ty. Rozpoznawanie osób w tłumie przez kamery to inna sprawa i budzi największe spory. Dane biometryczne są szczególne: hasło zmienisz, twarzy nie. Prawo w UE ogranicza część takich zastosowań.",
+  "poCo": "Rozumiesz różnicę między odblokowaniem telefonu a identyfikacją w tłumie i wiesz, dlaczego temat jest regulowany.",
+  "przyAi": "Gdy wrzucasz do AI zdjęcia ludzi, dajesz jej dane, które mogą ujawnić tożsamość. Przed wysłaniem pomyśl, czyje to twarze i czy mają prawo wiedzieć. Rozpoznawanie osób bywa w narzędziach ograniczane.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Opisz kto jest na zdjęciu.",
+      "lepiej": "Mam zdjęcie z imprezy firmowej i chcę napisać podpisy do galerii na stronie. Nie podawaj, kim są osoby, tylko opisz scenę i atmosferę. Imiona dopiszę sam, po zgodzie uczestników. Powód: nie chcę, żeby narzędzie identyfikowało ludzi po twarzach.",
+      "dlaczego": "Wyraźnie prosisz o opis sceny, a nie o rozpoznawanie osób."
+    },
+    {
+      "slabo": "Czy możemy stosować kamery z rozpoznawaniem twarzy?",
+      "lepiej": "Prowadzę siłownię i rozważam wejście na karnet po twarzy zamiast karty. Wyjaśnij prostym językiem, jakie obowiązki mam wobec klientów: zgoda, informacja, bezpieczeństwo przechowywania. Podaj, co sprawdzić w przepisach o danych osobowych i AI Act. Zaznacz, że to nie jest porada prawna, i wskaż, o co zapytać prawnika.",
+      "dlaczego": "Prosisz o listę pytań do prawnika, a nie o wyrok, więc odpowiedź jest użyteczna i uczciwa."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Rozróżnia się weryfikację (1:1, czy to ta osoba) i identyfikację (1:wielu); AI Act zakazuje części zastosowań i dla wielu innych stawia wysokie wymagania."
+    }
+  ],
+  "powiazane": [
+    "dane-osobowe",
+    "rodo",
+    "ai-act",
+    "deepfake",
+    "zdjecie-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Facial recognition system",
+      "url": "https://en.wikipedia.org/wiki/Facial_recognition_system"
+    },
+    {
+      "nazwa": "EUR-Lex, rozporządzenie (UE) 2024/1689 (AI Act)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

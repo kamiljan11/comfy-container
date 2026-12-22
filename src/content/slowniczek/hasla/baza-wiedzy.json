@@ -1,0 +1,43 @@
+{
+  "slug": "baza-wiedzy",
+  "haslo": "baza wiedzy",
+  "en": "knowledge base",
+  "inaczej": [
+    "FAQ",
+    "centrum pomocy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Uporządkowany zbiór artykułów i odpowiedzi, z którego korzystają ludzie albo czatbot.",
+  "dluzej": "Baza wiedzy to teksty zebrane tak, żeby dało się je przeszukiwać: pytania i odpowiedzi, instrukcje, regulaminy. Dla ludzi to często strona z artykułami pomocy. Czatbot może korzystać z tego samego zbioru: zwykle dzieli się go na fragmenty i przeszukuje w mechanizmie RAG, a znalezione fragmenty trafiają do AI razem z pytaniem. Jakość odpowiedzi zależy od treści: nieaktualny lub sprzeczny dokument da błędną odpowiedź.",
+  "poCo": "Wiesz, że za dobrym czatbotem stoi uporządkowana, aktualna baza wiedzy, i że to Ty odpowiadasz za jej treść.",
+  "przyAi": "Zanim poprosisz o czatbota na dokumentach, uporządkuj je: jeden temat na artykuł, aktualna data, brak sprzecznych wersji. Poproś AI o przegląd dokumentów pod kątem luk i sprzeczności.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób czatbota na FAQ.",
+      "lepiej": "Prowadzę salon fryzjerski i klienci często pytają o ceny, godziny i zasady odwoływania wizyt. Mam to w trzech różnych plikach. Pomóż mi zebrać to w jedną bazę wiedzy dla czatbota: zaproponuj strukturę artykułów, wskaż sprzeczności i luki w tekście, który wkleję niżej, i zadaj pytania, jeśli czegoś brakuje.",
+      "dlaczego": "Podajesz biznes i źródła, a prośba o sprzeczności i pytania daje bazę gotową dla czatbota."
+    },
+    {
+      "slabo": "Czatbot podaje stare ceny.",
+      "lepiej": "Nasz czatbot odpowiada na podstawie bazy wiedzy, ale podaje stare ceny, bo w dokumentach leżą obie wersje cennika. Opisz, jak uporządkować bazę, żeby bot widział tylko aktualne informacje, i jak regularnie ją przeglądać. Wymień trzy zasady, które zespół ma stosować przy dodawaniu artykułów.",
+      "dlaczego": "Prosisz o proces dla zespołu, nie tylko o jednorazową poprawkę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "rag",
+    "czatbot",
+    "chunking",
+    "dokumentacja-techniczna"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Knowledge base, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Knowledge_base"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "polityka-uzycia-ai-w-firmie",
+  "haslo": "polityka użycia AI w firmie",
+  "en": "AI usage policy",
+  "inaczej": [
+    "polityka AI",
+    "zasady użycia AI",
+    "AI policy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Krótki dokument, który mówi pracownikom, jakich narzędzi AI wolno używać, do czego i jakich danych do nich nie wklejać.",
+  "dluzej": "Zwykle opisuje: dopuszczone narzędzia i plany, kategorie danych zakazanych albo wymagających zgody, obowiązek sprawdzania wyników przez człowieka, zasady oznaczania treści z AI i osobę, do której zgłasza się wątpliwości lub incydent. Bez takich zasad każdy pracownik decyduje sam, a dane firmy trafiają do różnych usług bez wiedzy zarządu.",
+  "poCo": "Wiesz, co spisać, zanim zespół zacznie korzystać z AI, i jak odpowiedzieć klientowi pytającemu o zasady.",
+  "przyAi": "AI pomoże napisać szkic takiej polityki, ale decyzje o tym, które dane są wrażliwe, podejmuje firma. Wzór z sieci dopasuj do narzędzi, których naprawdę używacie.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Napisz politykę AI dla firmy.",
+      "lepiej": "W naszej firmie dwanaście osób używa czatów AI do maili, ofert i analiz, a nikt nie ustalił zasad. Napisz jednostronicową politykę użycia AI prostym językiem: dozwolone narzędzia, czego nie wklejamy, kto sprawdza wyniki, kogo pytać o wątpliwość. Zostaw w nawiasach miejsca do uzupełnienia, bo konkretne narzędzia ustalimy na spotkaniu.",
+      "dlaczego": "Podajesz skalę i potrzeby firmy i prosisz o miejsca do uzupełnienia, więc dostajesz użyteczny szkic."
+    },
+    {
+      "slabo": "Klient pyta o nasze zasady AI.",
+      "lepiej": "Klient przysłał pytanie, czy używamy AI przy jego danych i jakie mamy zasady. U nas AI jest używane tylko do szkiców tekstów, bez danych osobowych klientów, a wyniki sprawdza człowiek. Napisz szkic odpowiedzi w trzech akapitach, bez obietnic, których nie potrafimy udokumentować. Zaznacz, które zdania trzeba potwierdzić w polityce.",
+      "dlaczego": "Opisujesz fakty i zakazujesz nieudokumentowanych obietnic, więc odpowiedź da się obronić."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "ai-act",
+    "zgodnosc-compliance",
+    "wylaczenie-trenowania",
+    "bezpieczenstwo-ai",
+    "prywatnosc-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "NIST: AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "nazwa": "EUR-Lex: Akt o sztucznej inteligencji (rozporządzenie 2024/1689)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

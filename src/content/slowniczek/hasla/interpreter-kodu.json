@@ -1,0 +1,54 @@
+{
+  "slug": "interpreter-kodu",
+  "haslo": "analiza danych w czacie (interpreter kodu)",
+  "en": "code interpreter, advanced data analysis",
+  "inaczej": [
+    "code interpreter",
+    "zaawansowana analiza danych",
+    "wykresy w czacie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Funkcja, dzięki której czat sam pisze i uruchamia krótkie programy, żeby policzyć dane z pliku i zrobić wykres.",
+  "dluzej": "Model językowy sam nie liczy pewnie: w arytmetyce bywa zawodny. W trybie z interpreterem kodu pisze jednak krótki program, uruchamia go w odizolowanym środowisku, odczytuje wynik i dopiero go opisuje. Dlatego możesz wgrać plik Excel lub CSV i poprosić o sumy, średnie, wykresy czy czyszczenie danych. Często da się obejrzeć kod i pobrać wynik. Błędy wciąż się zdarzają: zły dobór kolumn, błędne założenia o danych, mylący wykres.",
+  "poCo": "Dostajesz policzone dane zamiast zgadywanych i wiesz, jak sprawdzić, czy czat policzył to, o co prosiłeś.",
+  "przyAi": "Poproś o pokazanie kodu lub kroków i o sprawdzenie wyniku na małej próbce, bo liczby z narzędzia są tak dobre jak opis zadania. Nie wgrywaj plików z danymi, których nie wolno Ci udostępniać.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Przeanalizuj ten plik.",
+      "lepiej": "Wgrywam plik Excel ze sprzedażą mojego sklepu z ostatnich 12 miesięcy (kolumny: data, produkt, ilość, cena). Prowadzę sklep sam i chcę wiedzieć, które trzy produkty dają największy przychód i czy sprzedaż ma wzorzec sezonowy. Policz to kodem, pokaż wykres miesięczny i tabelę top 3, a na końcu wypisz założenia, które przyjąłeś o danych.",
+      "dlaczego": "Prosisz o liczenie kodem i o założenia, więc możesz sprawdzić, jak powstał wynik."
+    },
+    {
+      "slabo": "Wyczyść te dane.",
+      "lepiej": "Prowadzę małą hurtownię i w pliku CSV mam listę klientów z powtarzającymi się wpisami i różnymi zapisami tego samego miasta. Znajdź duplikaty, ujednolić nazwy miast i zapisz wynik jako nowy plik, a oryginał zostaw bez zmian. Przed zmianami pokaż mi 10 przykładowych poprawek, żebym zatwierdził sposób działania.",
+      "dlaczego": "Prosisz o próbkę poprawek przed zmianą, więc zatwierdzasz metodę, zanim dane zostaną zmienione."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Kod działa w odizolowanym środowisku (sandboxie). Dostęp do internetu i dostępne biblioteki zależą od narzędzia i ustawień."
+    }
+  ],
+  "powiazane": [
+    "plik-w-czacie",
+    "csv",
+    "sandbox",
+    "kod-zrodlowy",
+    "halucynacja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Sandbox (computer security)",
+      "url": "https://en.wikipedia.org/wiki/Sandbox_(computer_security)"
+    },
+    {
+      "nazwa": "Opisy funkcji analizy danych w dokumentacji producentów czatów",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

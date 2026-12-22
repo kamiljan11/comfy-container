@@ -1,0 +1,46 @@
+{
+  "slug": "umowa-o-dzielo-i-zlecenie",
+  "haslo": "umowa o dzieło i zlecenie",
+  "en": "contract for specific work, contract of mandate",
+  "inaczej": [
+    "umowa o dzieło",
+    "umowa zlecenie",
+    "dzieło",
+    "zlecenie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwie umowy cywilnoprawne z freelancerem: o dzieło płaci się za rezultat, a o zlecenie za staranne działanie.",
+  "dluzej": "W umowie o dzieło strony ustalają konkretny rezultat, na przykład gotową stronę, i wykonawca odpowiada za jego osiągnięcie. W umowie zlecenia zleceniobiorca zobowiązuje się do starannego działania, ale nie gwarantuje wyniku. Nazwa umowy nie rozstrzyga o prawach autorskich: nie przechodzą same i zwykle wymagają osobnego zapisu. Warto też pamiętać, że o rodzaju umowy decyduje jej treść, a nie nazwa. Szczegóły sprawdź z prawnikiem.",
+  "poCo": "Wiesz, że przy współpracy z freelancerem rodzaj umowy i zapis o prawach autorskich to dwie osobne sprawy.",
+  "przyAi": "AI pomoże zrozumieć różnicę i przygotować pytania do prawnika. Gotowego wzoru umowy nie wklejaj bez sprawdzenia, bo przepisy i zwyczaje zależą od kraju, a AI może pomylić szczegóły.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Jaką umowę z freelancerem?",
+      "lepiej": "Zatrudniam freelancera do zbudowania strony dla mojej firmy. Wyjaśnij prostym językiem różnicę między umową o dzieło a umową zlecenie w Polsce i którą wybrać przy stronie z jasno opisanym zakresem. Dobry wynik zawiera przykład z moją sytuacją i pytania, które zadam prawnikowi. Zaznacz, czego nie jesteś pewien.",
+      "dlaczego": "Prosisz o przykład i o zaznaczenie niepewności, więc wiesz, co sprawdzić u prawnika."
+    },
+    {
+      "slabo": "Prawa do kodu.",
+      "lepiej": "Mam podpisać umowę o dzieło na aplikację dla mojej firmy. Wypisz tematy, które powinny się znaleźć w zapisach o prawach autorskich do kodu: pola eksploatacji, moment przejścia praw, prawa zależne. Jestem właścicielem firmy, nie prawnikiem. Zależy mi na liście pytań, którą zaniosę prawnikowi.",
+      "dlaczego": "Wiadomo, kto pyta i po co, więc dostajesz listę do konsultacji, a nie gotowy wzór."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "prawa-autorskie",
+    "wlasnosc-intelektualna",
+    "fixed-price",
+    "time-and-material",
+    "licencja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Kodeks cywilny (ISAP, tekst ustawy; art. 627 i 734)",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640160093"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "emulator-i-symulator",
+  "haslo": "emulator i symulator",
+  "en": "emulator, simulator",
+  "inaczej": [
+    "emulator Androida",
+    "iOS Simulator",
+    "symulator iOS"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Programy na komputerze, które udają telefon, żeby testować aplikację bez prawdziwego urządzenia.",
+  "dluzej": "Emulator naśladuje urządzenie razem z jego systemem, więc na komputerze uruchamia się Android jak na telefonie. Symulator naśladuje środowisko systemu bez odtwarzania sprzętu: iOS Simulator działa na Macu w programie Xcode. Oba pozwalają sprawdzić ekrany, rozmiary i język. Baterię, aparat, czujniki i szybkość odtwarzają jednak tylko w przybliżeniu, więc przed premierą trzeba aplikację przetestować na prawdziwych telefonach.",
+  "poCo": "Wiesz, co znaczy „przetestowaliśmy w emulatorze” w raporcie wykonawcy, i kiedy tego nie wystarczy.",
+  "przyAi": "AI może prowadzić testy aplikacji w emulatorze i zgłaszać wyniki. Dopytaj, jakie rzeczy sprawdzono tylko w emulatorze, bo kamera, powiadomienia i bateria często zachowują się inaczej.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak przetestować aplikację?",
+      "lepiej": "Zamawiam aplikację mobilną i chcę sprawdzić, co zostało przetestowane. Wypisz, co zwykle sprawdza się w emulatorze lub symulatorze, a co koniecznie na prawdziwych telefonach (aparat, powiadomienia, bateria, słaby internet). Przygotuj krótki zestaw pytań do wykonawcy o urządzenia, na których testował.",
+      "dlaczego": "Prosisz o podział na emulator i prawdziwy telefon, więc możesz sprawdzić raport."
+    },
+    {
+      "slabo": "Mam tylko iPhone'a.",
+      "lepiej": "Chcę zobaczyć, jak moja aplikacja działa na Androidzie, ale mam tylko iPhone'a i komputer z Windowsem. Opisz opcje: emulator Androida, prawdziwy tani telefon, usługi testowe online. Dla każdej podaj plusy, minusy i orientacyjny koszt albo sposób jego sprawdzenia. Wskaż rozwiązanie dla osoby, która nie programuje.",
+      "dlaczego": "Podajesz swoje urządzenia, więc opcje są realne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "ios-i-android",
+    "aplikacja-natywna",
+    "tester-qa",
+    "srodowisko-testowe",
+    "expo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Android Developers: emulator",
+      "url": "https://developer.android.com/studio/run/emulator"
+    },
+    {
+      "nazwa": "Apple Developer: testowanie w Simulatorze",
+      "url": "https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

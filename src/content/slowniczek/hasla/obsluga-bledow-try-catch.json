@@ -1,0 +1,54 @@
+{
+  "slug": "obsluga-bledow-try-catch",
+  "haslo": "obsługa błędów (try/catch)",
+  "en": "exception handling, try/catch",
+  "inaczej": [
+    "try/catch",
+    "obsługa wyjątków",
+    "wyjątek"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Fragment kodu, który próbuje coś zrobić i reaguje na niepowodzenie zamiast pozwolić programowi się wywrócić.",
+  "dluzej": "W konstrukcji try/catch kod w części try jest wykonywany, a gdy w trakcie wystąpi błąd, program przechodzi do części catch (w Pythonie except). Tam można pokazać użytkownikowi komunikat, ponowić próbę albo zapisać błąd w logach. Sama obsługa nie usuwa przyczyny. Źle napisana, np. łapiąca każdy błąd i nic nie zapisująca, ukrywa problem.",
+  "poCo": "Wiesz, co robi aplikacja, gdy coś zawiedzie, i potrafisz zapytać o to wykonawcę.",
+  "przyAi": "AI chętnie owija kod w try/catch. Sprawdź, czy błąd jest zapisywany w logach i czy użytkownik dostaje zrozumiały komunikat, bo pusty catch sprawia, że awaria przechodzi niezauważona.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj obsługę błędów.",
+      "lepiej": "Piszę z AI małą aplikację do wysyłania faktur mailem. Wklejam niżej fragment kodu, który wysyła mail. Jeśli serwer pocztowy nie odpowie, chcę, żeby program się nie zawiesił, zapisał błąd w logach i pokazał użytkownikowi prosty komunikat. Dodaj obsługę błędów w tym fragmencie i krótko wyjaśnij, co dzieje się przy awarii, tak żeby zrozumiał to początkujący.",
+      "dlaczego": "Opisujesz konkretną awarię i oczekiwaną reakcję, więc AI nie ogranicza się do pustego catch."
+    },
+    {
+      "slabo": "Co się stanie, gdy płatność się nie uda?",
+      "lepiej": "Zamawiam aplikację z płatnościami u software house'u. Przygotuj dla mnie listę pytań do wykonawcy o to, co aplikacja robi, gdy płatność się nie powiedzie, bank nie odpowie albo użytkownik zamknie stronę w trakcie. Do każdego pytania dodaj zdanie, jaka odpowiedź byłaby dobra.",
+      "dlaczego": "Prosisz o pytania i wzorcowe odpowiedzi, więc możesz ocenić odpowiedzi wykonawcy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Błąd można przechwycić blisko miejsca wystąpienia albo wyżej, w jednym wspólnym miejscu. Ważne, żeby przechwycony błąd trafił do logów i monitoringu, a nie zniknął po cichu."
+    }
+  ],
+  "powiazane": [
+    "komunikat-o-bledzie",
+    "logi",
+    "timeout",
+    "awaria",
+    "traceback"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: try...catch",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch"
+    },
+    {
+      "nazwa": "Wikipedia: Exception handling",
+      "url": "https://en.wikipedia.org/wiki/Exception_handling"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

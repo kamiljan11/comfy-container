@@ -1,0 +1,55 @@
+{
+  "slug": "sciezka-do-pliku",
+  "haslo": "ścieżka do pliku",
+  "en": "file path",
+  "inaczej": [
+    "file path",
+    "adres pliku",
+    "path",
+    "ścieżka względna",
+    "ścieżka bezwzględna"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zapis, który mówi, w jakich folderach na komputerze leży plik i jak go znaleźć.",
+  "dluzej": "Ścieżka wymienia kolejne foldery aż do pliku, na przykład C:\\Users\\Anna\\Dokumenty\\raport.docx w Windowsie, /Users/anna/Documents/raport.docx w macOS albo /home/anna/Dokumenty/raport.docx w Linuksie. Ścieżka bezwzględna zaczyna się od samego początku dysku i działa z każdego miejsca. Względna liczy się od folderu, w którym akurat pracujesz, więc ta sama ścieżka może wskazywać różne miejsca.",
+  "poCo": "Wiesz, jak podać AI lub programowi, gdzie jest plik, i czemu „nie znaleziono pliku” często znaczy, że ścieżka wskazuje inne miejsce.",
+  "przyAi": "Gdy AI prosi o ścieżkę albo ją podaje, sprawdź, od jakiego miejsca ma być liczona. W Windowsie skopiujesz ją z Eksploratora, a nazwy z odstępami zapisuj w cudzysłowie.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Gdzie jest ten plik?",
+      "lepiej": "Mam laptop z Windowsem i na pulpicie folder „Faktury 2026”, w którym leży plik faktury.pdf. Program, który zbudowało AI, prosi o ścieżkę do tego pliku. Pokaż mi, jak skopiować ścieżkę z Eksploratora i jak ma wyglądać po wklejeniu, także gdy w nazwie folderu są spacje.",
+      "dlaczego": "Podajesz system i dokładne miejsce, więc dostajesz gotowy zapis."
+    },
+    {
+      "slabo": "Błąd: nie znaleziono pliku.",
+      "lepiej": "Uruchamiam skrypt, który dostałam od AI, i widzę błąd „plik nie znaleziony”. Skrypt ma otworzyć plik dane.csv, który leży w tym samym folderze. Wyjaśnij mi prostym językiem różnicę między ścieżką względną a bezwzględną i pokaż, jak sprawdzić, w którym folderze jestem, gdy uruchamiam skrypt.",
+      "dlaczego": "Opisujesz, gdzie leży plik, więc AI sprawdza najczęstszą przyczynę: zły folder roboczy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W kodzie ścieżki względne liczą się od folderu, w którym uruchomiono program, a nie od miejsca pliku z kodem. To częsta przyczyna błędów „nie znaleziono pliku”."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Ścieżki zbuduj funkcjami do składania ścieżek zamiast ręcznego sklejania tekstu, bo separatory różnią się między systemami: ukośnik wsteczny w Windowsie i zwykły w pozostałych."
+    }
+  ],
+  "powiazane": [
+    "katalog-glowny",
+    "terminal",
+    "plik-w-czacie",
+    "plik-konfiguracyjny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Path (computing)",
+      "url": "https://en.wikipedia.org/wiki/Path_(computing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

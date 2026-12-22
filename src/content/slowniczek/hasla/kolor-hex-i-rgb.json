@@ -1,0 +1,54 @@
+{
+  "slug": "kolor-hex-i-rgb",
+  "haslo": "kolor HEX i RGB",
+  "en": "HEX, RGB",
+  "inaczej": [
+    "kod koloru",
+    "HEX",
+    "RGB"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposoby zapisu koloru liczbami: RGB podaje ilość czerwieni, zieleni i niebieskiego, a HEX to ten sam zapis w skrócie, np. #1A2B3C.",
+  "dluzej": "Ekran tworzy kolory, mieszając światło czerwone, zielone i niebieskie (RGB). Każdy składnik ma wartość od 0 do 255. HEX zapisuje te same trzy liczby w systemie szesnastkowym (cyfry 0-9 i litery A-F), po dwa znaki na składnik: #1A2B3C to czerwony 26, zielony 43 i niebieski 60. Druk używa innego modelu (CMYK), więc kolor na ekranie i na papierze może się różnić.",
+  "poCo": "Potrafisz podać stronie kolory marki dokładnie i rozumiesz kod koloru od AI albo grafika.",
+  "przyAi": "AI podaje kolory jako kody HEX. Przekazując markę, dołącz kody swoich kolorów zamiast nazw jak „granatowy”, bo nazwy każdy rozumie inaczej, a z opisu słownego AI dokładnego odcienia nie odgadnie.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób to na niebiesko.",
+      "lepiej": "Buduję stronę dla pracowni jogi. Kolory marki to ciemna zieleń #2F5E33 i krem #F3EAD3. Użyj ich jako głównych na stronie, a do przycisków dobierz jeden kolor uzupełniający i podaj jego kod HEX. Zadbaj, żeby tekst był czytelny na tle. Na końcu wypisz wszystkie użyte kolory z ich rolą.",
+      "dlaczego": "Podajesz konkretne kody i oczekiwanie czytelności, więc kolory marki są zachowane."
+    },
+    {
+      "slabo": "Jaki to kolor?",
+      "lepiej": "Grafik przysłał mi kolory marki jako #1A2B3C i #E8C547. Nie wiem, co to znaczy. Wyjaśnij prostym językiem, jak je czytać, i opisz słowami, jak wyglądają. Napisz też, czy te zapisy pasują do druku wizytówek, czy trzeba poprosić grafika o inną wersję.",
+      "dlaczego": "Pytasz o konkretne kody i druk, więc dowiadujesz się, co poprosić grafika."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Kolor to również dostępność: tekst na tle musi mieć wystarczający kontrast, który można policzyć z kodów kolorów według wytycznych WCAG."
+    }
+  ],
+  "powiazane": [
+    "css",
+    "svg",
+    "format-obrazu",
+    "grafika-wektorowa-i-rastrowa",
+    "dostepnosc-cyfrowa"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Wartości koloru w CSS",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value"
+    },
+    {
+      "nazwa": "Wikipedia: Web colors",
+      "url": "https://en.wikipedia.org/wiki/Web_colors"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

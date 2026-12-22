@@ -1,0 +1,50 @@
+{
+  "slug": "dane-testowe",
+  "haslo": "dane testowe",
+  "en": "test data",
+  "inaczej": [
+    "mock data",
+    "dane przykładowe",
+    "dane demo"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wymyślone dane, na których sprawdzasz program, żeby nie ruszać prawdziwych klientów i zamówień.",
+  "dluzej": "Do pokazu lub testu program potrzebuje czegoś do wyświetlenia: klientów, zamówień, produktów. Zamiast kopiować prawdziwe osoby, tworzy się dane testowe, czasem ręcznie, a często skryptem albo przez AI. Dobre zawierają też przypadki skrajne: bardzo długie nazwisko, pustą wartość, polskie znaki, zamówienie na zero złotych. Kopie prawdziwych danych wciąż mogą być danymi osobowymi i obowiązują je te same zasady ochrony.",
+  "poCo": "Umiesz poprosić AI o realistyczne dane do demo i wiesz, że prawdziwych danych klientów nie należy wklejać do testów bez zastanowienia.",
+  "przyAi": "AI szybko wygeneruje setki wymyślonych rekordów, ale takich, jakie opiszesz. Wymień przypadki do sprawdzenia, także brzegowe, bo inaczej dostaniesz same ładne wiersze, które niczego nie wykryją.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj przykładowe dane.",
+      "lepiej": "Pokazuję klientowi demo sklepu internetowego i potrzebuję danych testowych w formacie CSV: 30 produktów z cenami, 10 klientów i 15 zamówień. Nazwy i adresy mają być polskie i wymyślone, żeby nie pasowały do prawdziwych osób. Dodaj kilka przypadków brzegowych: bardzo długą nazwę produktu, cenę zero i zamówienie bez adresu.",
+      "dlaczego": "Podajesz liczby, format i przypadki skrajne, więc dane naprawdę sprawdzają program."
+    },
+    {
+      "slabo": "Użyj danych mojej firmy do testów.",
+      "lepiej": "Chcę przetestować nowy panel zamówień na realistycznych danych, ale mam tylko eksport prawdziwych klientów. Wyjaśnij, jak przygotować z niego dane testowe, zmieniając imiona, e-maile i telefony, i jak sprawdzić, że nic z oryginału nie zostało. Napisz to jako krótką listę kroków.",
+      "dlaczego": "Prosisz o bezpieczny sposób przygotowania danych i o kontrolę końcową."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Odtwarzalne dane testowe (seed) tworzy skrypt, który za każdym razem daje ten sam zestaw, więc testy automatyczne dają porównywalne wyniki. Gdy dane są losowe, generator warto uruchamiać z ustalonym ziarnem losowości, żeby zestaw był powtarzalny."
+    }
+  ],
+  "powiazane": [
+    "dane-syntetyczne",
+    "seed",
+    "dane-osobowe",
+    "anonimizacja",
+    "srodowisko-testowe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Test data",
+      "url": "https://en.wikipedia.org/wiki/Test_data"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

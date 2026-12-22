@@ -1,0 +1,43 @@
+{
+  "slug": "synchronizacja",
+  "haslo": "synchronizacja",
+  "en": "synchronization (sync)",
+  "inaczej": [
+    "sync",
+    "synchronizacja plików"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dbanie o to, żeby te same pliki lub dane wyglądały tak samo na kilku urządzeniach.",
+  "dluzej": "Gdy zmienisz plik na jednym urządzeniu, program wysyła zmianę na pozostałe, zwykle przez serwer dostawcy. Bez internetu zmiany czekają i idą dalej po powrocie sieci. Gdy ten sam plik zmienisz w dwóch miejscach, zanim dotrze zmiana, powstaje konflikt wersji: program zwykle zostawia obie kopie albo pyta, którą zachować. Synchronizacja przenosi też skasowanie, więc sama w sobie nie jest kopią zapasową.",
+  "poCo": "Rozumiesz, dlaczego pojawiają się dwie kopie pliku z dopiskiem „konflikt” i dlaczego usunięcie na telefonie może zniknąć z komputera.",
+  "przyAi": "Gdy prosisz AI o aplikację używaną na telefonie i w komputerze albo bez internetu, opisz, co ma się dziać przy konflikcie. Tego AI sama nie odgadnie, a od tego zależy, czy ktoś straci swoje zmiany.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Pliki się dublują.",
+      "lepiej": "Pracuję na laptopie i komputerze stacjonarnym i używam jednego dysku w chmurze. Pojawiły się pliki z dopiskiem „kopia konfliktowa”. Wyjaśnij prostym językiem, dlaczego tak się dzieje, jak bezpiecznie połączyć obie wersje i jak pracować, żeby tego unikać. Jestem księgową, nie informatykiem.",
+      "dlaczego": "Opisujesz swoją pracę i objaw, więc dostajesz wyjaśnienie i sposób pracy."
+    },
+    {
+      "slabo": "Aplikacja do notatek offline.",
+      "lepiej": "Planuję z AI prostą aplikację do notatek, która działa na telefonie bez internetu. Chcę, żeby notatki po powrocie sieci trafiały na serwer. Zapytaj mnie, co ma się stać, gdy ta sama notatka zostanie zmieniona na dwóch urządzeniach, a potem zaproponuj zasadę i opisz ją prostymi słowami.",
+      "dlaczego": "Prośba o pytania wymusza decyzję o konflikcie, zanim AI zaprojektuje całość."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "dysk-w-chmurze",
+    "backup",
+    "chmura",
+    "eksport-i-import"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "File synchronization, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/File_synchronization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

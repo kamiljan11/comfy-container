@@ -1,0 +1,50 @@
+{
+  "slug": "wersje-modeli",
+  "haslo": "wersje modeli (mini, flash, pro, opus)",
+  "en": "model tiers",
+  "inaczej": [
+    "warianty modeli",
+    "mini i pro",
+    "poziomy modeli"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Jedna firma oferuje kilka wariantów swojego modelu: szybszy i tańszy albo wolniejszy i mocniejszy.",
+  "dluzej": "Firmy AI wypuszczają rodziny modeli o różnej wielkości. Mniejsze i szybsze (nazwy w rodzaju „mini”, „flash”, „haiku”) odpowiadają prawie od razu i kosztują mniej. Większe (np. „pro” czy „opus”) lepiej radzą sobie z trudnymi zadaniami, ale są wolniejsze i droższe, a w darmowych planach zwykle mają niższe limity. W menu bywa też tryb „myślący”, w którym model przed odpowiedzią dłużej rozważa zadanie. Nazwy nie są ujednolicone: u każdej firmy znaczą coś innego i zmieniają się z nowymi wydaniami.",
+  "poCo": "Wybierasz wariant do zadania zamiast zawsze klikać najmocniejszy albo najtańszy: oszczędzasz czas, limit wiadomości i pieniądze.",
+  "przyAi": "Gdy odpowiedź jest płytka lub błędna, spróbuj większego albo „myślącego” wariantu. Przy setkach prostych zadań zacznij od małego. Sprawdź też, który wariant masz teraz włączony.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Którego modelu użyć?",
+      "lepiej": "Jestem nauczycielką i w czacie mam do wyboru szybki, mocny i myślący wariant modelu. Mam trzy zadania: poprawić literówki w pismach do rodziców, ułożyć plan semestru z wielu wymagań i wymyślić 20 pytań do kartkówki. Do każdego wskaż wariant i uzasadnij w jednym zdaniu. Dodaj, po czym poznam, że trzeba przejść na mocniejszy.",
+      "dlaczego": "Opisujesz trzy konkretne zadania, więc rekomendacja ma uzasadnienie."
+    },
+    {
+      "slabo": "Dlaczego odpowiedź jest taka płytka?",
+      "lepiej": "Dostałem płytką analizę reklamacji klientów od szybkiego wariantu modelu. Wklejam niżej wynik i oryginalne zgłoszenia. Powiedz, czy ten błąd wygląda na ograniczenie małego modelu, czy na niedokładne polecenie, i jak poprawić polecenie, zanim przejdę na droższy wariant.",
+      "dlaczego": "Najpierw sprawdzasz polecenie, a dopiero potem płacisz za mocniejszy wariant."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zespoły często kierują proste zapytania do małego modelu, a trudne do dużego, i mierzą jakość na własnym zestawie przykładów."
+    }
+  ],
+  "powiazane": [
+    "maly-model-jezykowy",
+    "model-z-rozumowaniem",
+    "limit-wiadomosci",
+    "dobor-modelu",
+    "model-graniczny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Anthropic: Models overview",
+      "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

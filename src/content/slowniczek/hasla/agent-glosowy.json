@@ -1,0 +1,51 @@
+{
+  "slug": "agent-glosowy",
+  "haslo": "agent głosowy (telefoniczny)",
+  "en": "voice agent",
+  "inaczej": [
+    "voice agent",
+    "asystent telefoniczny",
+    "wirtualny recepcjonista",
+    "voicebot"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program z AI, który odbiera telefon i prowadzi rozmowę z dzwoniącym głosem.",
+  "dluzej": "Zwykle składa się z kilku kroków: rozpoznawanie mowy zamienia głos na tekst, model językowy układa odpowiedź, a synteza mowy odczytuje ją na głos. Do tego dochodzi połączenie z kalendarzem lub systemem firmy, żeby coś umówić. Każdy krok może się pomylić, na przykład źle zrozumieć nazwisko, a opóźnienia między kolejnymi krokami słychać jako pauzy.",
+  "poCo": "Wiesz, co naprawdę jest „za słuchawką”, i o co zapytać dostawcę: co się dzieje, gdy agent nie rozumie, i jak przekazać rozmowę człowiekowi.",
+  "przyAi": "Opisując zadanie agentowi, wypisz, co wolno mu zrobić, a co ma przekazać człowiekowi. Przetestuj go na prawdziwych, trudnych rozmowach z szumem i akcentem. Sprawdź też wymagane informowanie rozmówcy, że to AI.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób agenta do telefonu.",
+      "lepiej": "Prowadzę gabinet weterynaryjny i część telefonów odbieramy po godzinach. Zaprojektuj, jak miałby działać agent głosowy: umawia wizyty, podaje godziny otwarcia, a przy słowach „krwawi” lub „zatrucie” od razu przekazuje do dyżurnego lekarza. Opisz scenariusz rozmowy w krokach i co robi, gdy nie rozumie.",
+      "dlaczego": "Wskazujesz, kiedy agent ma oddać rozmowę człowiekowi, więc działa bezpieczniej."
+    },
+    {
+      "slabo": "Czy to dobry pomysł dla firmy?",
+      "lepiej": "Jestem właścicielem salonu fryzjerskiego, a recepcja odbiera około 30 telefonów dziennie, głównie rezerwacje. Oceń rzeczowo, czy agent głosowy ma sens w tej skali. Wypisz korzyści, ryzyka (pomyłki, uraza klienta, ochrona danych) i pytania do dostawcy. Przy przepisach napisz, co muszę sprawdzić u prawnika, zamiast odpowiadać na pewno.",
+      "dlaczego": "Prosisz o ryzyka i listę do sprawdzenia, więc nie dostajesz samej reklamy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Kluczowe jest opóźnienie od końca zdania rozmówcy do początku odpowiedzi. Skraca się je m.in. strumieniowaniem i szybkim wykrywaniem końca wypowiedzi, a wykrywanie przerwania pozwala rozmówcy wejść agentowi w słowo."
+    }
+  ],
+  "powiazane": [
+    "asystent-glosowy",
+    "synteza-mowy",
+    "transkrypcja",
+    "czatbot",
+    "tryb-glosowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Voice user interface",
+      "url": "https://en.wikipedia.org/wiki/Voice_user_interface"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

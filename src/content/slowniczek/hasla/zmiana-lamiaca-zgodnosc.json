@@ -1,0 +1,43 @@
+{
+  "slug": "zmiana-lamiaca-zgodnosc",
+  "haslo": "zmiana łamiąca zgodność",
+  "en": "breaking change",
+  "inaczej": [
+    "zmiana niekompatybilna wstecz"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zmiana w nowej wersji biblioteki lub usługi, po której kod napisany pod starą wersję przestaje działać bez poprawek.",
+  "dluzej": "Autorzy zmieniają nazwę funkcji, układ danych albo sposób wywołania i dotychczasowy kod nie dogaduje się już z nowym wydaniem. Według umowy wersjonowania semantycznego (semver), o ile projekt ją stosuje, taka zmiana podnosi pierwszy numer wersji, np. z 4.x na 5.0. Skok głównego numeru to sygnał, żeby przed aktualizacją przeczytać notatki wydania. Aktualizacja bez ich czytania potrafi z dnia na dzień zepsuć działającą stronę.",
+  "poCo": "Przed aktualizacją sprawdzasz notatki wydania, wiesz, co przetestować, i nie dziwisz się, że „drobna aktualizacja” zepsuła stronę.",
+  "przyAi": "Model zna starsze wersje bibliotek lepiej niż najnowsze, więc potrafi podać kod pod stary interfejs. Przy aktualizacji wklej AI notatki wydania i poproś o listę zmian, które wymagają poprawek w Twoim kodzie.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zaktualizuj bibliotekę.",
+      "lepiej": "Jestem właścicielem sklepu internetowego, który zbudowano z pomocą AI. Chcę podnieść bibliotekę z wersji 4 do 5. Wklejam niżej notatki wydania wersji 5. Wypisz zmiany łamiące zgodność, wskaż, które dotyczą mojego kodu, i daj plan aktualizacji w małych krokach z testem po każdym. Pisz prostym językiem.",
+      "dlaczego": "Materiał z notatkami i prośba o małe kroki sprawiają, że AI nie zgaduje, co się zmieniło."
+    },
+    {
+      "slabo": "Po aktualizacji strona nie działa.",
+      "lepiej": "Po aktualizacji biblioteki moja strona pokazuje biały ekran i błąd w konsoli, który wklejam niżej. Wersja przed aktualizacją to 4.2, po niej 5.0. Sprawdź, czy przyczyną jest zmiana łamiąca zgodność, i napisz, jak ją naprawić albo jak wrócić do poprzedniej wersji, żeby strona działała jeszcze dziś.",
+      "dlaczego": "Podajesz obie wersje i błąd, więc AI może wskazać konkretną zmianę zamiast zgadywać."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "przestarzaly-deprecated",
+    "wersjonowanie",
+    "aktualizacja-oprogramowania",
+    "regresja",
+    "rollback"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Semantic Versioning",
+      "url": "https://semver.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

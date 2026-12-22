@@ -1,0 +1,53 @@
+{
+  "slug": "dane-strukturalne-i-niestrukturalne",
+  "haslo": "dane strukturalne i niestrukturalne",
+  "en": "structured vs unstructured data",
+  "inaczej": [
+    "dane ustrukturyzowane",
+    "dane nieustrukturyzowane"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dane strukturalne mają stały układ jak tabela w arkuszu, a niestrukturalne to swobodny tekst, obraz albo nagranie.",
+  "dluzej": "W arkuszu każda faktura ma kolumny: data, kwota, nabywca. Taki układ pozwala dane sortować i sumować. Ta sama faktura jako zdjęcie, PDF albo mail pisany swobodnym tekstem nie ma narzuconych miejsc na poszczególne informacje. AI dobrze radzi sobie z czytaniem takiego tekstu i wyciąganiem z niego pól, ale robi to na podstawie wzorców i czasem się myli. Dlatego warto przenieść wyniki do tabeli i je sprawdzić.",
+  "poCo": "Wiesz, kiedy prosić AI o uporządkowanie tekstu w tabelę i dlaczego dane z maili czy PDF-ów wymagają sprawdzenia.",
+  "przyAi": "AI potrafi zamienić nieuporządkowany tekst w tabelę, jeśli podasz, jakie kolumny chcesz. Poproś o jawny format wyniku i o oznaczenie pól, których nie znalazło w tekście, zamiast uzupełniania ich na oko.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Wyciągnij dane z maili.",
+      "lepiej": "Prowadzę małą firmę usługową i mam w skrzynce kilkadziesiąt maili od klientów z prośbą o wycenę. Wklejam trzy niżej. Zrób z nich tabelę z kolumnami: imię, firma, czego potrzebuje, termin. Przy brakującej informacji wpisz „brak”. Dzięki temu wkleję tabelę do arkusza i przejrzę ją w kilka minut.",
+      "dlaczego": "Podajesz kolumny i zasadę dla braków, więc wynik od razu nadaje się do arkusza."
+    },
+    {
+      "slabo": "Streść ten PDF.",
+      "lepiej": "Dostałem od księgowej PDF z zestawieniem kosztów, którego treść wklejam niżej. Odtwórz z niej tabelę z kolumnami: kategoria, kwota, miesiąc, i sprawdź, czy suma kwot zgadza się z kwotą „razem” w dokumencie. Jeśli nie, pokaż, gdzie widzisz różnicę.",
+      "dlaczego": "Prosisz o sprawdzenie sumy, więc błąd odczytu wychodzi od razu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Programy zwykle zamieniają dane niestrukturalne na uporządkowane pola, np. w formacie JSON, i zapisują je w bazie. Model może zwracać wynik według podanego schematu, co ułatwia dalszą automatyzację."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Przy dużej skali odczyt dokumentów łączy się z kontrolą jakości: losową próbę sprawdza człowiek, a trafność wyodrębnionych pól mierzy się osobno dla każdego pola."
+    }
+  ],
+  "powiazane": [
+    "json",
+    "csv",
+    "baza-danych",
+    "ocr",
+    "tabela-w-bazie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Unstructured data",
+      "url": "https://en.wikipedia.org/wiki/Unstructured_data"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

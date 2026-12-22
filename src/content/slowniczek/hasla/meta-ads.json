@@ -1,0 +1,58 @@
+{
+  "slug": "meta-ads",
+  "haslo": "Meta Ads",
+  "en": "Meta Ads",
+  "inaczej": [
+    "Facebook Ads",
+    "reklamy na Facebooku",
+    "reklamy na Instagramie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Płatne reklamy na Facebooku i Instagramie, w których wybierasz, do jakich ludzi mają trafić.",
+  "dluzej": "Meta to firma, do której należą Facebook i Instagram. Reklamy ustawiasz w jej panelu: wybierasz cel (np. wejścia na stronę albo wiadomości), grupę odbiorców według wieku, miejsca i zainteresowań oraz budżet. Do pomiaru wyników służy piksel, czyli krótki fragment kodu na Twojej stronie, który zgłasza firmie Meta, że ktoś ją odwiedził lub coś kupił. Piksel zbiera dane o odwiedzających, więc w Unii zwykle potrzebna jest ich wcześniejsza zgoda.",
+  "poCo": "Wiesz, z czym masz do czynienia, gdy agencja mówi o kampanii, odbiorcach i pikselu, i rozumiesz, po co na stronie pytanie o zgodę.",
+  "przyAi": "AI napisze teksty i pomysły na grafiki, ale nie widzi Twojego konta reklamowego. Wklej jej wyniki z panelu i opisz grupę odbiorców, a dostaniesz wnioski z Twoich liczb.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób reklamę na Instagram.",
+      "lepiej": "Prowadzę pracownię ceramiki w Gdańsku i chcę zachęcić ludzi do zapisów na warsztaty w sobotę. Napisz trzy teksty reklamy na Facebooka i Instagram, po maksymalnie 3 zdania, ciepłe, każdy z innym pomysłem: cena, atmosfera, prezent. Dodaj propozycję, do jakiej grupy odbiorców je skierować (wiek, miasto, zainteresowania), żebym mógł to ustawić w panelu.",
+      "dlaczego": "Opisujesz firmę i cel, więc dostajesz warianty do porównania razem z propozycją odbiorców."
+    },
+    {
+      "slabo": "Co to piksel?",
+      "lepiej": "Mam sklep internetowy i wykonawca powiedział, że potrzebuję piksela Meta. Wyjaśnij mi prostym językiem, co ten piksel robi na mojej stronie, jakie dane zbiera i co muszę zrobić ze zgodami odwiedzających. Na końcu zrób listę pytań, które zadam wykonawcy, żeby upewnić się, że wdrożył go poprawnie.",
+      "dlaczego": "Prosisz o wyjaśnienie i o pytania do wykonawcy, więc wiesz, co sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Oprócz piksela w przeglądarce istnieje wysyłanie zdarzeń z serwera (Conversions API), które uzupełnia pomiar, gdy przeglądarka blokuje piksel."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Meta uczy się na zapisanych zdarzeniach, więc muszą być dobrze zdefiniowane i nie dublować się. Błędy w zdarzeniach psują optymalizację kampanii."
+    }
+  ],
+  "powiazane": [
+    "google-ads",
+    "cpc-i-cpm",
+    "ctr",
+    "zgoda-cookies",
+    "konwersja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Meta, centrum pomocy dla firm",
+      "url": "https://www.facebook.com/business/help"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Meta Platforms”",
+      "url": "https://en.wikipedia.org/wiki/Meta_Platforms"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

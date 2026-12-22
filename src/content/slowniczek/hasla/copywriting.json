@@ -1,0 +1,53 @@
+{
+  "slug": "copywriting",
+  "haslo": "copywriting",
+  "en": "copywriting",
+  "inaczej": [
+    "teksty sprzedażowe",
+    "pisanie tekstów reklamowych"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pisanie tekstów, które mają sprzedać, przekonać albo skłonić do działania, jak teksty reklam i opisy produktów.",
+  "dluzej": "Copywriter pisze teksty w konkretnym celu, od hasła reklamy po całą stronę sprzedażową: żeby ktoś kliknął, zapisał się albo kupił. Dobry tekst zaczyna od tego, czego chce czytelnik, mówi o korzyściach dla niego, używa jego słów i kończy jasnym wezwaniem do działania. Od tekstu informacyjnego różni się tym, że ma cel i miarę, np. ile osób kliknęło.",
+  "poCo": "Wiesz, o co prosić piszącego albo AI, i potrafisz ocenić tekst po tym, czy robi to, do czego został napisany.",
+  "przyAi": "AI pisze gładko, ale ogólnie. Aby tekst brzmiał jak Twoja firma, podaj klienta, jego słowa, cenę i prawdziwe przewagi, a gotowy szkic przeredaguj sam.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz tekst sprzedażowy.",
+      "lepiej": "Sprzedaję ręcznie robione świece sojowe w małym sklepie internetowym. Klientki to głównie kobiety w wieku 30-45 lat, które kupują na prezent. Napisz opis produktu „Świeca Las po deszczu” w 80-100 słów: co czuć po zapaleniu, z czego jest zrobiona, ile godzin się pali (wstawię sam) i czemu to dobry prezent. Ton ciepły, bez przesady.",
+      "dlaczego": "Podajesz klientkę, produkt i długość, więc tekst ma odbiorcę i cel."
+    },
+    {
+      "slabo": "Popraw ten tekst.",
+      "lepiej": "Poniżej wklejam tekst ze strony mojej szkoły tańca. Przeczytaj go jak dorosła osoba, która nigdy nie tańczyła i boi się, że będzie najgorsza w grupie. Wskaż trzy miejsca, gdzie tekst odstrasza albo jest ogólnikowy, i przepisz je tak, by uspokajały i zapraszały na zajęcia próbne. To, co jest dobre, zostaw.",
+      "dlaczego": "Nadajesz AI rolę czytelnika i prosisz o konkretne miejsca, więc poprawki są celowe."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Znane układy, jak AIDA (uwaga, zainteresowanie, pragnienie, działanie) czy PAS (problem, pogłębienie, rozwiązanie), to szkielety pomocnicze, a nie reguły."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Wersje nagłówka porównuje się testem A/B na prawdziwym ruchu. Opinia o tekście sama niczego nie rozstrzyga."
+    }
+  ],
+  "powiazane": [
+    "cta",
+    "content-marketing",
+    "landing-page",
+    "test-a-b",
+    "ai-slop"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Copywriting”",
+      "url": "https://en.wikipedia.org/wiki/Copywriting"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "wartosc-logiczna",
+  "haslo": "wartość logiczna",
+  "en": "boolean",
+  "inaczej": [
+    "boolean",
+    "prawda/fałsz",
+    "true/false"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Wartość, która ma tylko dwie możliwości: prawda (true) albo fałsz (false).",
+  "dluzej": "Program używa jej do pytań tak lub nie: czy użytkownik jest zalogowany, czy tryb ciemny jest włączony, czy płatność doszła. Warunek if sprawdza taką wartość i wybiera, który fragment kodu uruchomić. W ustawieniach pojawia się jako true i false. W wielu językach niepusty tekst „false” w cudzysłowie liczy się jako prawda, więc cudzysłów w ustawieniu ma znaczenie.",
+  "poCo": "Wiesz, że true i false w ustawieniach to przełączniki, a ich pisownia ma znaczenie.",
+  "przyAi": "AI proponuje ustawienia jako true lub false. Zanim je wkleisz, zapytaj, co dokładnie zmienia każda wartość, i pamiętaj, że true bez cudzysłowu i „true” w cudzysłowie to dla programu różne rzeczy.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ustaw tryb testowy.",
+      "lepiej": "Moja aplikacja ma ustawienie debug, które może być true albo false. Jestem początkującym i chcę włączyć je tylko na swoim komputerze, a na stronie dla klientów wyłączyć, bo pokazuje szczegóły błędów. Wyjaśnij, co zmienia ta wartość, gdzie ją ustawić i jak sprawdzić, że na stronie klientów jest wyłączona.",
+      "dlaczego": "Podajesz cel i obawę, więc AI wskazuje, gdzie ustawić wartość i jak to sprawdzić."
+    },
+    {
+      "slabo": "Dlaczego warunek nie działa?",
+      "lepiej": "W kodzie od AI mam warunek, który ma pokazywać przycisk tylko zalogowanym. Pokazuje go wszystkim. Wklejam kod niżej. Wyjaśnij prostym językiem, czy problem leży w wartości logicznej, np. tekst „false” zamiast false, i pokaż poprawkę. Dodaj jeden test, który to wykryje.",
+      "dlaczego": "Podpowiadasz możliwą przyczynę i prosisz o test, więc dostajesz poprawkę, którą da się sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W warunkach niektóre języki traktują też puste wartości i zero jak fałsz. To źródło subtelnych błędów, bo „brak danych” i „fałsz” zaczynają wyglądać tak samo."
+    }
+  ],
+  "powiazane": [
+    "warunek-if-else",
+    "typ-danych",
+    "tekst-string",
+    "null",
+    "zmienne-srodowiskowe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Boolean (słownik)",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Boolean"
+    },
+    {
+      "nazwa": "Wikipedia: Boolean data type",
+      "url": "https://en.wikipedia.org/wiki/Boolean_data_type"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

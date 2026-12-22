@@ -1,0 +1,51 @@
+{
+  "slug": "schemat-bazy",
+  "haslo": "schemat bazy danych",
+  "en": "database schema",
+  "inaczej": [
+    "schema",
+    "model danych",
+    "struktura bazy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Plan tego, jakie tabele i kolumny ma baza danych i jak powiązane są ze sobą.",
+  "dluzej": "Schemat opisuje, co w bazie można zapisać. Na przykład tabela klientów z kolumnami imię, adres i e-mail, tabela zamówień z datą i kwotą oraz powiązanie: każde zamówienie należy do jednego klienta. Schemat określa też typy danych i ograniczenia (np. e-mail musi być unikalny). Zmiana schematu po latach działania bywa kosztowna, bo trzeba przenieść istniejące dane.",
+  "poCo": "Wiesz, że rozmowa o schemacie to rozmowa o tym, jak będzie można liczyć i raportować, i że warto ją zacząć przed pisaniem kodu.",
+  "przyAi": "AI zaproponuje schemat szybko, ale na podstawie tego, co napiszesz. Opisz, o co będziesz pytać dane w przyszłości (raporty, filtry), i poproś o uzasadnienie każdej tabeli.",
+  "kategoria": "architektura",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób bazę dla mojej aplikacji.",
+      "lepiej": "Buduję aplikację do zapisów na zajęcia: klienci, zajęcia, terminy, rezerwacje i płatności. Zaproponuj schemat bazy: tabele, kolumny i powiązania, z krótkim uzasadnieniem. Chcę móc potem sprawdzić, kto ile razy był i ile zapłacił w miesiącu. Dobry wynik to lista tabel i prosty opis relacji.",
+      "dlaczego": "Podanie przyszłych pytań do danych kieruje projekt tabel w stronę raportów."
+    },
+    {
+      "slabo": "Sprawdź ten schemat.",
+      "lepiej": "Wklejam schemat bazy, który dostałem od wykonawcy dla mojego sklepu. Nie jestem programistą. Wyjaśnij prostym językiem, co zapisuje każda tabela, wskaż dane, które mogą się dublować, i ułóż trzy pytania, które warto zadać wykonawcy przed zatwierdzeniem.",
+      "dlaczego": "Prośba o pytania do wykonawcy zamienia czytanie schematu w przygotowanie do rozmowy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zmiany schematu na działającym systemie robi się migracjami. Żeby stara i nowa wersja programu mogły chwilowo działać obok siebie, dzieli się zmianę na kroki: najpierw dodanie, potem przeniesienie danych, na końcu usunięcie starego."
+    }
+  ],
+  "powiazane": [
+    "baza-danych",
+    "tabela-w-bazie",
+    "baza-relacyjna",
+    "migracja-bazy",
+    "sql",
+    "typ-danych"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Database schema",
+      "url": "https://en.wikipedia.org/wiki/Database_schema"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

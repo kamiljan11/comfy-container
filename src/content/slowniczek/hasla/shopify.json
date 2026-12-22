@@ -1,0 +1,49 @@
+{
+  "slug": "shopify",
+  "haslo": "Shopify",
+  "wymowa": "szopifaj",
+  "czescMowy": "rzecz.",
+  "krotko": "Gotowa platforma, na której za miesięczną opłatą zakładasz sklep internetowy, bez dbania o komputer, na którym działa.",
+  "dluzej": "Shopify to kanadyjska firma, która oferuje sklep w formie usługi. Dostawca dba o to, żeby sklep był dostępny i zabezpieczony, a Ty dodajesz produkty, wybierasz wygląd i podłączasz płatności. Płacisz abonament, a przy płatnościach dochodzą opłaty zależne od wybranego operatora. Dodatkowe funkcje instaluje się jako aplikacje ze sklepu platformy, często płatne. Wygodę kupujesz kosztem zależności od jednego dostawcy.",
+  "poCo": "Wiesz, że gotowa platforma to oszczędność pracy i jednocześnie zobowiązanie wobec dostawcy, i możesz to ważyć przy wyborze sklepu.",
+  "przyAi": "Prosząc AI o sklep na Shopify, zapytaj, co da się ustawić bez programowania, a co wymaga zmiany szablonu. Dzięki temu nie dostaniesz instrukcji, których nie wykonasz sam.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak zacząć na Shopify?",
+      "lepiej": "Chcę sprzedawać własne kosmetyki i zakładam sklep na Shopify. Nie programuję. Rozpisz krok po kroku, co ustawić przed pierwszą sprzedażą: produkty, płatności, dostawę, strony z regulaminem. Zaznacz, które kroki da się zrobić w panelu, a gdzie potrzebna będzie pomoc fachowca. Zależy mi na liście kontrolnej do odhaczania.",
+      "dlaczego": "Prosisz o listę kontrolną z podziałem na to, co zrobisz sam, i to, co zlecisz."
+    },
+    {
+      "slabo": "Ile kosztuje Shopify?",
+      "lepiej": "Rozważam Shopify dla sklepu z około 80 produktami i sprzedażą kilku zamówień dziennie. Wypisz, z jakich opłat składa się koszt (abonament, opłaty od płatności, aplikacje, domena) i jak je sprawdzić na oficjalnej stronie, bo cenniki się zmieniają. Nie podawaj kwot z pamięci, jeśli nie masz pewności.",
+      "dlaczego": "Prosisz o strukturę kosztów i sposób sprawdzenia, więc nie dostaniesz nieaktualnego cennika."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "To model SaaS: platforma odpowiada za serwery, aktualizacje i bezpieczeństwo. Przejście do innego systemu wymaga wyeksportowania produktów, klientów i zamówień oraz odtworzenia wyglądu, bo szablonu nie da się po prostu przenieść."
+    }
+  ],
+  "powiazane": [
+    "woocommerce",
+    "sklep-internetowy",
+    "saas",
+    "vendor-lock-in",
+    "bramka-platnosci"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Shopify, strona oficjalna",
+      "url": "https://www.shopify.com/"
+    },
+    {
+      "nazwa": "Wikipedia: Shopify",
+      "url": "https://en.wikipedia.org/wiki/Shopify"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

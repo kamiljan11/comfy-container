@@ -1,0 +1,54 @@
+{
+  "slug": "dezinformacja",
+  "haslo": "dezinformacja",
+  "en": "disinformation, fake news",
+  "inaczej": [
+    "fake news",
+    "fałszywe wiadomości",
+    "manipulacja informacją"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Celowo fałszywa informacja, rozpowszechniana po to, żeby ludzi wprowadzić w błąd.",
+  "dluzej": "Dezinformacja to zmyślone albo zmanipulowane treści puszczane w obieg z zamiarem oszukania odbiorców. Gdy ktoś podaje fałsz w dobrej wierze, bo sam się pomylił, mówi się o błędnej informacji, a „fake news” to potoczna nazwa fałszywych wiadomości. AI obniżyła koszt: sfałszowane zdjęcie, głos czy wiarygodnie brzmiący tekst da się zrobić w kilka minut.",
+  "poCo": "Wiesz, że ładny, pewny siebie przekaz nie dowodzi prawdy, i sprawdzasz źródło, zanim coś podasz dalej.",
+  "przyAi": "AI może pomóc w sprawdzaniu, ale sama też zmyśla i pisze przekonująco. Gdy prosisz ją o fakty, każ podać źródła i sprawdź je samodzielnie. Uważaj na obrazy i nagrania, które „za dobrze pasują” do tezy.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to prawda?",
+      "lepiej": "Dostałem na grupie w komunikatorze wiadomość o rzekomej zmianie przepisów, którą wklejam niżej. Chcę wiedzieć, czy to może być fałszywka, zanim przekażę ją rodzinie. Wskaż, co w niej budzi podejrzenia (brak źródła, emocjonalny język, ponaglanie), i podaj, w jakich oficjalnych miejscach mogę sprawdzić to sam. Nie rozstrzygaj za mnie, jeśli nie masz pewności.",
+      "dlaczego": "Prosisz o wskazanie sygnałów i miejsc sprawdzenia, a AI nie musi udawać, że zna odpowiedź."
+    },
+    {
+      "slabo": "Napisz post o tym, że to działa.",
+      "lepiej": "Prowadzę stronę lokalnego stowarzyszenia i chcę napisać post o nowej akcji. Użyj tylko faktów, które podam niżej, i oznacz miejsca, gdzie brakuje mi daty lub liczby, zamiast je zgadywać. Post ma mieć około 800 znaków i spokojny ton. Dzięki temu nie opublikujemy niczego, czego nie da się potwierdzić.",
+      "dlaczego": "Ograniczasz AI do podanych faktów, więc nie dopisze przekonującego zmyślenia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy treściach na stronie i w aplikacji ważne stają się oznaczenie treści generowanych przez AI oraz moderacja zgłoszeń."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Systemy z AI warto testować na podsuwanie fałszywych treści w źródłach. Pomagają źródła pokazywane przy odpowiedzi, osobne sprawdzanie faktów i zapis, skąd model wziął dane."
+    }
+  ],
+  "powiazane": [
+    "deepfake",
+    "halucynacja",
+    "oszustwo-z-ai",
+    "wykrywacz-tresci-ai",
+    "oznaczenie-tresci-ai"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Disinformation",
+      "url": "https://en.wikipedia.org/wiki/Disinformation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

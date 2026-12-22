@@ -1,0 +1,53 @@
+{
+  "slug": "pdf",
+  "haslo": "PDF",
+  "en": "Portable Document Format",
+  "wymowa": "pe-de-ef",
+  "inaczej": [
+    "Portable Document Format"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Format dokumentu, który wygląda podobnie na różnych urządzeniach, ale trudniej go edytować niż zwykły tekst.",
+  "dluzej": "PDF zapisuje stronę razem z układem, czcionkami i obrazami, dlatego służy do umów, ofert i faktur. Bywa dwojaki: z tekstem, który da się zaznaczyć i skopiować, albo ze skanem, czyli zdjęciem strony. W skanie program nie widzi liter, dopóki ich nie rozpozna (OCR), i może przy tym popełniać błędy.",
+  "poCo": "Wiesz, czemu z jednego PDF-a da się skopiować tekst, a z innego nie, i kiedy przy odczycie trzeba uważać.",
+  "przyAi": "Czat odczytuje tekst z PDF-a, ale skan może zostać przeczytany z błędami, zwłaszcza w cyfrach i nazwiskach. Wgrywając długi dokument, wskaż strony, o które pytasz, i sprawdź kluczowe liczby w oryginale.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Podsumuj tę umowę.",
+      "lepiej": "Wgrywam umowę najmu lokalu w formacie PDF. Jestem właścicielem małej firmy i nie jestem prawnikiem. Wypisz w punktach: kwoty, terminy, okres wypowiedzenia i kary. Przy każdym punkcie podaj numer strony, na której to znalazłeś, żebym mógł sprawdzić w dokumencie. To tylko pomoc w czytaniu, ostateczne decyzje skonsultuję z prawnikiem.",
+      "dlaczego": "Prosisz o numery stron, więc łatwo sprawdzisz każdy punkt w dokumencie."
+    },
+    {
+      "slabo": "Zrób z tego PDF.",
+      "lepiej": "Przygotowałem w czacie ofertę dla klienta i chcę ją wysłać jako PDF. Jestem freelancerem i zależy mi na schludnym wyglądzie. Jeśli możesz utworzyć PDF, zrób go z nagłówkiem, tabelą cen i stopką. Jeśli nie, poprowadź mnie, jak zapisać tekst jako PDF z edytora, krok po kroku.",
+      "dlaczego": "Podajesz zawartość i plan awaryjny, więc dostajesz plik albo instrukcję."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy dużych PDF-ach narzędzia AI bywają ograniczone limitem rozmiaru albo liczby stron, więc dokument warto podzielić na części."
+    }
+  ],
+  "powiazane": [
+    "ocr",
+    "plik-w-czacie",
+    "rozszerzenie-pliku",
+    "kompresja",
+    "csv"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: PDF",
+      "url": "https://en.wikipedia.org/wiki/PDF"
+    },
+    {
+      "nazwa": "PDF Association",
+      "url": "https://pdfa.org/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

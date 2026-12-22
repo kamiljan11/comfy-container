@@ -1,0 +1,45 @@
+{
+  "slug": "model-kaskadowy",
+  "haslo": "model kaskadowy",
+  "en": "waterfall",
+  "inaczej": [
+    "waterfall",
+    "kaskada",
+    "podejście kaskadowe"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób prowadzenia projektu etapami jeden po drugim: najpierw wymagania, potem projekt, budowa, testy i odbiór.",
+  "dluzej": "Każdy etap zaczyna się po zakończeniu poprzedniego, a zakres i cena są zwykle ustalane na początku. Daje to czytelny plan i umowę na etapy, ale zmiana wymagań w środku jest trudna i kosztowna, a pierwszy działający program widać dopiero późno. Podejście zwinne robi przeciwnie: małe kawałki i częste poprawki.",
+  "poCo": "Rozumiesz, dlaczego umowa na etapy wymaga dopracowanych wymagań, i wiesz, jak to się różni od pracy w sprintach.",
+  "przyAi": "Model kaskadowy wymaga dobrego opisu na starcie, a w tym AI pomaga. Poproś o sprawdzenie wymagań pod kątem luk, zanim podpiszesz umowę, bo późna zmiana jest droga.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zwinnie czy kaskadowo?",
+      "lepiej": "Zamawiam system do obsługi zamówień dla mojej hurtowni. Wymagania znam dobrze i nie powinny się mocno zmieniać, a zarząd chce stałej ceny i terminu. Wyjaśnij, kiedy model kaskadowy ma sens, a kiedy lepsza byłaby praca w sprintach. Dobry wynik zawiera po dwa argumenty za każdym i rekomendację dla mojego przypadku.",
+      "dlaczego": "Podajesz warunki projektu, więc rekomendacja jest dopasowana."
+    },
+    {
+      "slabo": "Sprawdź wymagania.",
+      "lepiej": "Mamy umowę na etapy w modelu kaskadowym. Wklejam niżej opis wymagań na pierwszy etap. Jestem po stronie klienta. Wskaż niejasne zdania i brakujące informacje, które mogłyby później kosztować zmianę, i zaproponuj pytania do dostawcy. Powód: poprawka po zakończeniu etapu jest dla nas płatna.",
+      "dlaczego": "Podajesz powód, więc AI szuka luk, które zwiększą koszt zmian."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "agile",
+    "scrum",
+    "fixed-price",
+    "specyfikacja",
+    "kamien-milowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Waterfall model",
+      "url": "https://en.wikipedia.org/wiki/Waterfall_model"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "rls",
+  "haslo": "zabezpieczenia na poziomie wierszy (RLS)",
+  "en": "row level security",
+  "inaczej": [
+    "RLS",
+    "row level security",
+    "polityki dostępu do wierszy"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Reguły w bazie danych, które decydują, które wiersze tabeli może zobaczyć lub zmienić dany użytkownik.",
+  "dluzej": "Wiersz to jeden rekord w tabeli, na przykład jedno zamówienie. RLS (row level security) to reguły zapisane w samej bazie: każde zapytanie jest filtrowane tak, że użytkownik widzi tylko wiersze, do których reguła daje mu dostęp, na przykład swoje. Działa to nawet wtedy, gdy ktoś ominie stronę i zapyta bazę bezpośrednio. Gdy RLS jest wyłączone, a baza jest dostępna z przeglądarki (jak w Supabase), każdy z publicznym kluczem ze strony może zwykle czytać i zmieniać wszystkie wiersze.",
+  "poCo": "Rozumiesz, skąd ostrzeżenia o braku RLS w generatorach aplikacji, i wiesz, o co dopytać wykonawcę.",
+  "przyAi": "Aplikacje budowane z AI często łączą stronę wprost z bazą. Poproś, żeby AI włączyła RLS dla każdej tabeli z danymi użytkowników i opisała reguły. Potem sprawdź to testem na dwóch kontach.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób aplikację z kontami użytkowników.",
+      "lepiej": "Buduję z AI prostą aplikację do notatek, w której każda osoba ma mieć dostęp tylko do swoich wpisów. Użyj bazy z włączonymi regułami RLS: chcę, żeby użytkownik widział, dodawał i zmieniał tylko własne wiersze. Opisz reguły prostym językiem i podaj, jak sprawdzić na dwóch kontach, że nikt nie widzi cudzych notatek.",
+      "dlaczego": "Podajesz, kto ma widzieć jakie dane, i prosisz o sposób sprawdzenia."
+    },
+    {
+      "slabo": "Czy moja baza jest bezpieczna?",
+      "lepiej": "Mam aplikację zrobioną z AI w Supabase i dostałem ostrzeżenie o braku RLS. Wypisz, które tabele mogą zawierać dane osobowe, i dla każdej zaproponuj regułę dostępu. Zanim cokolwiek zmienisz, wskaż, co może przestać działać po włączeniu RLS, bo nie chcę zepsuć działającej strony.",
+      "dlaczego": "Prosisz o plan i skutki uboczne, więc zmiana nie psuje niczego po cichu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Reguły (policies) trzeba testować osobno dla odczytu, wstawiania, zmiany i usuwania; konta z uprawnieniami serwisowymi mogą RLS omijać."
+    }
+  ],
+  "powiazane": [
+    "supabase",
+    "baza-danych",
+    "multi-tenancy",
+    "idor",
+    "najmniejsze-uprawnienia"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Dokumentacja Supabase, Row Level Security",
+      "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    },
+    {
+      "nazwa": "Dokumentacja PostgreSQL, Row Security Policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

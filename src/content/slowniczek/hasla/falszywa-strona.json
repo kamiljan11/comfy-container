@@ -1,0 +1,53 @@
+{
+  "slug": "falszywa-strona",
+  "haslo": "fałszywa strona",
+  "en": "fake website, typosquatting",
+  "inaczej": [
+    "podrobiona strona",
+    "typosquatting",
+    "strona-wydmuszka"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona udająca prawdziwą firmę lub bank, żeby wyłudzić dane, hasła albo pieniądze.",
+  "dluzej": "Oszust rejestruje adres bardzo podobny do prawdziwego, na przykład z jedną literą zamienioną lub dopisanym słowem, i kopiuje wygląd oryginału. Link do niej przychodzi w mailu, SMS-ie albo reklamie. Kłódka obok adresu oznacza tylko szyfrowane połączenie i może ją mieć także strona oszusta. Pewniejsze jest wejście na stronę z własnej zakładki lub wpisanie adresu ręcznie.",
+  "poCo": "Wiesz, jak sprawdzić adres, zanim wpiszesz hasło albo numer karty, i jak zgłosić oszustwo.",
+  "przyAi": "Narzędzia AI ułatwiają oszustom pisanie przekonujących wiadomości i kopiowanie stron. Gdy prosisz czat o link do banku lub sklepu, zawsze sprawdź adres w oficjalnym źródle.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ta strona jest prawdziwa?",
+      "lepiej": "Dostałem SMS o niedopłacie za przesyłkę z linkiem do płatności. Wklejam niżej sam adres strony, bez żadnych danych. Wyjaśnij prostym językiem, po czym poznać podrobioną stronę po samym adresie i co zrobić, jeśli wszedłem w link, ale niczego nie wpisałem. Dopisz, gdzie w Polsce zgłosić takie oszustwo.",
+      "dlaczego": "Wklejasz sam adres i pytasz o następne kroki, więc nie ujawniasz danych, a dostajesz plan."
+    },
+    {
+      "slabo": "Szkolenie dla pracowników.",
+      "lepiej": "Prowadzę biuro z ośmioma osobami, a ostatnio ktoś prawie wpisał dane do logowania na podobnej do naszego dostawcy stronie. Przygotuj krótkie szkolenie na dziesięć minut: trzy przykłady podobnych adresów, pięć pytań kontrolnych przed wpisaniem hasła i jedną ścieżkę zgłoszenia podejrzanej strony w firmie. Pisz prostym językiem, dla osób nietechnicznych.",
+      "dlaczego": "Podajesz zdarzenie, odbiorców i czas, więc materiał pasuje do sytuacji w firmie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "phishing",
+    "url-i-https",
+    "socjotechnika",
+    "oszustwo-z-ai",
+    "menedzer-hasel"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "CERT Polska: Bezpieczeństwo w sieci",
+      "url": "https://cert.pl"
+    },
+    {
+      "nazwa": "Wikipedia: Typosquatting",
+      "url": "https://en.wikipedia.org/wiki/Typosquatting"
+    },
+    {
+      "nazwa": "CERT Polska: Zgłoś incydent",
+      "url": "https://incydent.cert.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

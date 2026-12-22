@@ -1,0 +1,53 @@
+{
+  "slug": "zdarzenie",
+  "haslo": "zdarzenie",
+  "en": "event",
+  "inaczej": [
+    "event",
+    "wydarzenie"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Sygnał, że coś się stało, np. kliknięcie, wysłanie formularza albo nowe zamówienie, na który program może zareagować.",
+  "dluzej": "Zdarzeniem jest kliknięcie przycisku, wysłanie formularza, nadejście płatności czy nowa wiadomość. Programista przypisuje do zdarzenia funkcję, która uruchamia się, gdy ono nastąpi. Program nie musi bez przerwy sprawdzać, czy coś się zmieniło. Na tej zasadzie działają przyciski na stronach, webhooki i automatyzacje w stylu „gdy przyjdzie zamówienie, zrób to”.",
+  "poCo": "Potrafisz opisać automatyzację w kategoriach „gdy to się wydarzy, zrób tamto” i wiesz, że to właśnie zdarzenie jest początkiem.",
+  "przyAi": "Zlecając AI automatyzację, nazwij zdarzenie, które ma ją uruchomić, i napisz, co zrobić, gdy reakcja się nie uda. Wtedy AI nie musi zgadywać, kiedy i jak automatyzacja ma działać.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób automatyzację zamówień.",
+      "lepiej": "Prowadzę sklep internetowy. Gdy klient złoży zamówienie, chcę, żeby automatycznie dostał mail z potwierdzeniem, a ja SMS. Opisz tę automatyzację jako zdarzenie i dwie reakcje oraz powiedz, co ma się stać, jeśli mail nie wyjdzie. Użyj prostego języka, bo wdrożę to w narzędziu bez kodu.",
+      "dlaczego": "Wskazujesz zdarzenie, reakcje i przypadek awarii, więc plan jest kompletny."
+    },
+    {
+      "slabo": "Dodaj przycisk.",
+      "lepiej": "Mam stronę wizytówkę i chcę przycisk „Zadzwoń”, który po kliknięciu zapisze w arkuszu, że ktoś kliknął. Wyjaśnij, co jest tu zdarzeniem i co się dzieje po nim, w czterech krokach. Napisz też, jak przetestować, że kliknięcie rzeczywiście zostaje zapisane.",
+      "dlaczego": "Prosisz o rozbicie na zdarzenie i reakcję oraz o test, więc możesz sprawdzić wynik."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych systemach zdarzenia trafiają do kolejki, a obsługuje je osobny program. Ta sama wiadomość może przyjść dwa razy, więc obsługa musi znosić powtórzenia (idempotencja)."
+    }
+  ],
+  "powiazane": [
+    "webhook",
+    "wyzwalacz-i-akcja",
+    "kolejka",
+    "asynchronicznosc",
+    "idempotencja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Event",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event"
+    },
+    {
+      "nazwa": "Wikipedia: Event-driven programming",
+      "url": "https://en.wikipedia.org/wiki/Event-driven_programming"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

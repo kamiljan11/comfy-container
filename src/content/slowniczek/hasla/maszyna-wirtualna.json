@@ -1,0 +1,48 @@
+{
+  "slug": "maszyna-wirtualna",
+  "haslo": "maszyna wirtualna",
+  "en": "virtual machine",
+  "inaczej": [
+    "VM",
+    "wirtualka"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Komputer odtworzony programowo wewnątrz innego komputera, z własnym systemem, dyskiem i pamięcią.",
+  "dluzej": "Specjalny program, hiperwizor (ang. hypervisor), dzieli sprzęt jednego komputera na kilka odizolowanych maszyn wirtualnych. Każda ma własny system i własne pliki, a programy w niej domyślnie nie widzą reszty komputera, chyba że włączysz wspólne foldery lub schowek. Dlatego wypożyczony serwer w chmurze to zwykle maszyna wirtualna, a ryzykowne programy testuje się w izolacji. Moc i pamięć nadal pochodzą z prawdziwego komputera.",
+  "poCo": "Rozumiesz, co dostajesz, gdy firma „stawia VM”, i możesz zapytać, ile mocy i dysku ma ona mieć.",
+  "przyAi": "AI często proponuje wypróbowanie czegoś na maszynie wirtualnej, żeby nie ruszać głównego komputera. Poproś o opis, ile pamięci i dysku jej dać, i o sposób kasowania jej po testach.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Potrzebuję VM dla programu.",
+      "lepiej": "Nasz software house instaluje u nas program i prosi o maszynę wirtualną. Jestem osobą z działu operacyjnego, nie informatykiem. Przygotuj listę pytań, które powinienem zadać o system, ilość pamięci, miejsce na dysku, kopie zapasowe i dostęp zdalny. Potrzebuję ich, żeby poprawnie zamówić zasoby u naszego dostawcy.",
+      "dlaczego": "Opisujesz rolę i cel, więc lista pytań jest praktyczna."
+    },
+    {
+      "slabo": "Chcę przetestować nieznany program.",
+      "lepiej": "Dostałem od nieznanej firmy program do instalacji i nie chcę ryzykować komputera z danymi firmy. Opisz prostymi krokami, jak przetestować go w maszynie wirtualnej na Windowsie, i wyjaśnij, czego izolacja nie gwarantuje. Zakończ listą rzeczy do sprawdzenia po teście.",
+      "dlaczego": "Pytasz też o granice izolacji, więc nie dostajesz fałszywego poczucia bezpieczeństwa."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "serwer",
+    "chmura",
+    "kontenery",
+    "sandbox",
+    "system-operacyjny"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Virtual machine, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Virtual_machine"
+    },
+    {
+      "nazwa": "Hypervisor, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hypervisor"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

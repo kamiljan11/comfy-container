@@ -1,0 +1,55 @@
+{
+  "slug": "geo-pozycjonowanie-w-ai",
+  "haslo": "pozycjonowanie w odpowiedziach AI",
+  "en": "generative engine optimization",
+  "inaczej": [
+    "GEO",
+    "AEO",
+    "answer engine optimization",
+    "SEO dla AI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Starania, żeby asystenci AI wymieniali Twoją firmę lub stronę w swoich odpowiedziach.",
+  "dluzej": "Zwykłe pozycjonowanie (SEO) dotyczy kolejności wyników w wyszukiwarce. Tutaj chodzi o to, czy odpowiedź AI wspomni o Tobie albo poda Twoją stronę jako źródło. Asystenci często korzystają z wyszukiwania w sieci i streszczają znalezione strony, więc pomagają jasne, rzetelne treści i wzmianki o firmie w wiarygodnych miejscach. Nikt nie może zagwarantować wyniku.",
+  "poCo": "Wiesz, że sama pozycja w Google nie wystarcza, i trzeźwo oceniasz oferty „gwarantowanej obecności w ChatGPT”.",
+  "przyAi": "Możesz sprawdzić, co różni asystenci odpowiadają o Twojej branży i firmie, i poprosić AI o poprawki treści na stronie. Sprawdzaj każdą odpowiedź osobno, bo wyniki zmieniają się w czasie i między narzędziami.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak być w ChatGPT?",
+      "lepiej": "Prowadzę biuro rachunkowe w Rzeszowie i chcę, żeby asystenci AI wymieniali nas, gdy ktoś pyta o księgowość dla małych firm. Wklejam treść naszej strony głównej. Wskaż, czego w niej brakuje, żeby była jasna dla AI i dla ludzi: konkretne usługi, miasto, ceny, pytania klientów. Efektu nie gwarantuj, wypisz zmiany do sprawdzenia.",
+      "dlaczego": "Dajesz materiał i prosisz o zmiany do sprawdzenia, a nie o gwarancję."
+    },
+    {
+      "slabo": "Czy pojawiamy się w odpowiedziach AI?",
+      "lepiej": "Jestem właścicielem małego hotelu w górach. Przygotuj dziesięć pytań, które turysta mógłby zadać asystentowi AI, szukając noclegu w naszej okolicy. Zrobię z nimi test w kilku asystentach i zapiszę, kogo wymieniają. Pytania mają brzmieć naturalnie, tak jak pisze zwykły człowiek.",
+      "dlaczego": "Tworzysz powtarzalny test, więc wyniki można porównać po zmianach."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Badacze testują, które zmiany treści zwiększają szansę cytowania przez modele. Wyniki zależą od modelu i zapytania, a narzędzia same się zmieniają."
+    }
+  ],
+  "powiazane": [
+    "seo",
+    "wyszukiwanie-w-sieci",
+    "podsumowania-ai-w-wyszukiwarce",
+    "zrodla-w-odpowiedzi-ai",
+    "slowa-kluczowe"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Aggarwal i in., GEO: Generative Engine Optimization (arXiv)",
+      "url": "https://arxiv.org/abs/2311.09735"
+    },
+    {
+      "nazwa": "Wikipedia: Generative engine optimization",
+      "url": "https://en.wikipedia.org/wiki/Generative_engine_optimization"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

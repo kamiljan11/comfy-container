@@ -1,0 +1,54 @@
+{
+  "slug": "tekst-string",
+  "haslo": "tekst (string)",
+  "en": "string",
+  "inaczej": [
+    "string",
+    "ciąg znaków",
+    "łańcuch znaków"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dane w programie zapisane jako ciąg znaków, czyli liter, cyfr i znaków specjalnych, traktowane jako tekst.",
+  "dluzej": "Program rozróżnia rodzaje danych. W cudzysłowie „123” jest tekstem: da się go wyświetlić i skleić z innym tekstem, ale w wielu językach nie da się go dodać do liczby tak jak 123. Komunikat „expected string” oznacza, że program oczekiwał tekstu, a dostał coś innego, np. liczbę albo pustą wartość. Numery telefonu i kody pocztowe często zapisuje się jako tekst, bo nie służą do rachunków.",
+  "poCo": "Rozumiesz komunikaty o błędach typu „expected string” i wiesz, dlaczego numer telefonu bywa przechowywany jako tekst.",
+  "przyAi": "AI używa słowa „string” w kodzie i w wyjaśnieniach błędów. Wklejając błąd do czatu, dołącz cały komunikat i fragment danych, które program dostał, bo od tego zależy trafna diagnoza.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wyskoczył błąd: expected string.",
+      "lepiej": "Buduję prosty formularz zamówień i po wysłaniu pojawia się błąd „expected string”. Wklejam niżej cały komunikat i fragment kodu, który przetwarza pole z numerem telefonu. Wyjaśnij prostym językiem, co znaczy ten błąd, i pokaż poprawkę. Chcę też wiedzieć, jak sprawdzić, że działa.",
+      "dlaczego": "Dajesz komunikat i kod, a prosisz o wyjaśnienie i sprawdzenie, więc dostajesz poprawkę, którą możesz zweryfikować."
+    },
+    {
+      "slabo": "Dlaczego zero z numeru zniknęło?",
+      "lepiej": "W arkuszu z klientami numery telefonu zaczynające się od zera tracą je po zaimportowaniu do aplikacji. Jestem właścicielem małej firmy i nie znam się na programowaniu. Wyjaśnij, czy chodzi o różnicę między liczbą a tekstem, i opisz kroki naprawy tak, żebym wykonał je sam. Na końcu napisz, jak sprawdzić jeden rekord.",
+      "dlaczego": "Podajesz objaw i prosisz o kroki, więc AI wyjaśnia różnicę między liczbą a tekstem na Twoim przykładzie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Tekst w komputerze to bajty zapisane w jakimś kodowaniu, więc długość tekstu w znakach i w bajtach bywa różna, np. dla polskich liter w UTF-8."
+    }
+  ],
+  "powiazane": [
+    "typ-danych",
+    "wartosc-logiczna",
+    "json",
+    "zmienna",
+    "kodowanie-znakow-utf-8"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: String",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String"
+    },
+    {
+      "nazwa": "Wikipedia: String (computer science)",
+      "url": "https://en.wikipedia.org/wiki/String_(computer_science)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

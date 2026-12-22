@@ -1,0 +1,40 @@
+{
+  "slug": "github-actions",
+  "haslo": "GitHub Actions",
+  "wymowa": "git-hab ek-szyns",
+  "czescMowy": "rzecz.",
+  "krotko": "Usługa GitHuba, która automatycznie uruchamia testy i inne zadania, gdy w repozytorium coś się zmieni.",
+  "dluzej": "W repozytorium leży plik (YAML w katalogu .github/workflows) opisujący, co ma się wykonać po określonym zdarzeniu, na przykład po wysłaniu zmian lub otwarciu pull requesta: uruchom testy, zbuduj program, wdróż stronę. GitHub odpala to na osobnej maszynie i pokazuje wynik przy zmianie jako zielony lub czerwony znaczek. Czas pracy maszyn liczy się w minutach, a darmowy limit zależy od planu i rodzaju repozytorium, więc intensywne automatyzacje mogą kosztować.",
+  "poCo": "Rozumiesz, skąd bierze się czerwony znaczek przy zmianie i skąd mogą wziąć się koszty minut, gdy projekt rośnie.",
+  "przyAi": "AI napisze plik automatyzacji, ale nie zna Twojego limitu minut ani sekretów. Poproś o wersję uruchamianą tylko wtedy, gdy trzeba, i sprawdź, czy klucze trafiły do sekretów repozytorium, a nie do pliku.",
+  "kategoria": "technologie",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Zrób CI.",
+      "lepiej": "Mam repozytorium na GitHubie ze stroną, którą zbudowałem z pomocą AI. Napisz plik GitHub Actions, który przy każdej zmianie w gałęzi głównej i w pull requestach uruchomi testy i build strony. Objaśnij prostym językiem każdą sekcję pliku i wskaż, gdzie mogę ograniczyć zużycie minut. Wynik ma być krótki i gotowy do wklejenia.",
+      "dlaczego": "Prosisz o objaśnienie sekcji i o oszczędności, więc rozumiesz, co uruchamiasz."
+    },
+    {
+      "slabo": "Dlaczego CI jest czerwone?",
+      "lepiej": "Przy moim pull requeście na GitHubie czerwony znaczek pokazuje, że krok „test” w Actions się nie udał. Wklejam niżej końcówkę dziennika tego kroku. Wskaż prostym językiem, co poszło nie tak, czy to błąd w kodzie, czy w konfiguracji, i podaj najmniejszą poprawkę. Jeśli czegoś brakuje, zapytaj.",
+      "dlaczego": "Wklejasz dziennik i prosisz o rozróżnienie kodu i konfiguracji, więc diagnoza jest celna."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "ci-cd",
+    "repozytorium",
+    "pull-request",
+    "testy-automatyczne",
+    "deploy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "GitHub Docs: GitHub Actions",
+      "url": "https://docs.github.com/en/actions"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

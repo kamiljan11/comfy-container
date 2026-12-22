@@ -1,0 +1,57 @@
+{
+  "slug": "cpc-i-cpm",
+  "haslo": "CPC i CPM",
+  "en": "cost per click and cost per mille",
+  "inaczej": [
+    "koszt kliknięcia",
+    "koszt tysiąca wyświetleń"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "CPC to cena za jedno kliknięcie w reklamę, a CPM to cena za tysiąc jej pokazań.",
+  "dluzej": "W reklamach internetowych płacisz głównie na dwa sposoby. Przy CPC (od angielskiego cost per click) płacisz, gdy ktoś kliknie. Przy CPM (cost per mille, czyli za tysiąc) płacisz za każdy tysiąc pokazań reklamy, niezależnie od kliknięć. Stawka zależy m.in. od konkurencji o tę samą grupę odbiorców i od jakości reklamy, a dostępny sposób rozliczania od platformy i celu kampanii. Znając wydatki, liczbę kliknięć i zakupów, przeliczysz obie ceny na koszt jednego klienta.",
+  "poCo": "Rozumiesz, za co płacisz, i możesz porównać ofertę agencji albo wynik kampanii z własnym budżetem.",
+  "przyAi": "AI policzy z Twoich liczb, ile kosztuje jeden klient, ale tylko gdy podasz budżet, kliknięcia i zakupy. Poproś o kilka scenariuszy, bo stawki zmieniają się z konkurencją.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile kosztuje reklama?",
+      "lepiej": "Planuję reklamę nowej piekarni na Facebooku i w Google, miesięczny budżet to 1500 zł. Wyjaśnij mi prostym językiem różnicę między płaceniem za kliknięcie a za tysiąc pokazań i powiedz, kiedy wybrać które, gdy chcę, żeby ludzie przyszli do lokalu. Na końcu daj tabelkę z trzema przykładowymi stawkami, oznaczonymi jako przykład, żebym nie wziął ich za prognozę.",
+      "dlaczego": "Podajesz budżet i cel, więc AI dobiera sposób rozliczania i uczciwie oznacza liczby przykładowe."
+    },
+    {
+      "slabo": "Policz mi koszt klienta.",
+      "lepiej": "Mam sklep z ceramiką. W zeszłym miesiącu wydałem na reklamy 2000 zł, ludzie kliknęli 1600 razy, a zamówień z reklam było 32. Na jednym zamówieniu zarabiam średnio 30% jego wartości. Policz średni koszt kliknięcia i koszt jednego zamówienia, a potem powiedz, przy jakiej średniej wartości zamówienia reklama zaczyna się opłacać. Pokaż rachunek krok po kroku, żebym mógł go powtórzyć.",
+      "dlaczego": "Dajesz pełne liczby i prosisz o rachunek krok po kroku, więc możesz go sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W Google Ads miejsce reklamy rozstrzyga aukcja. Realny koszt kliknięcia bywa niższy niż maksymalna stawka, którą ustawiasz."
+    },
+    {
+      "poziom": 3,
+      "tekst": "CPA (cena jednej konwersji) i ROAS (przychód na złotówkę wydaną na reklamy) łączą CPC z wynikiem biznesowym."
+    }
+  ],
+  "powiazane": [
+    "ctr",
+    "google-ads",
+    "meta-ads",
+    "roi",
+    "konwersja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, hasło „Cost per mille”",
+      "url": "https://en.wikipedia.org/wiki/Cost_per_mille"
+    },
+    {
+      "nazwa": "Wikipedia, hasło „Cost per click”",
+      "url": "https://en.wikipedia.org/wiki/Cost_per_click"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

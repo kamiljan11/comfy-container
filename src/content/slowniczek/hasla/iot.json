@@ -1,0 +1,46 @@
+{
+  "slug": "iot",
+  "haslo": "IoT",
+  "en": "Internet of Things, IoT",
+  "wymowa": "aj-o-ti",
+  "inaczej": [
+    "Internet of Things",
+    "internet rzeczy",
+    "inteligentne urządzenia"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Urządzenia codziennego użytku z dostępem do internetu, które wysyłają dane albo wykonują polecenia: czujniki, liczniki, termostaty.",
+  "dluzej": "W IoT mały układ w urządzeniu odczytuje czujnik, na przykład temperaturę, i wysyła wynik przez wi-fi, sieć komórkową albo wyspecjalizowane łącze do programu w chmurze. Tam dane są zbierane, pokazywane na wykresie albo uruchamiają reakcję, na przykład włączenie ogrzewania. Takie urządzenia mają często słabe zabezpieczenia, domyślne hasła i rzadkie aktualizacje, więc warto je trzymać w osobnej sieci i zmieniać hasła od razu.",
+  "poCo": "Wiesz, co oznacza „inteligentny” czujnik, termostat lub licznik w ofercie, i jakie ryzyko za nim stoi.",
+  "przyAi": "Zlecając AI program zbierający dane z czujników, opisz, jak często urządzenie wysyła dane i co ma się stać przy braku sygnału. AI zaprojektuje wtedy odbiór danych, a nie tylko wykres.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób monitoring czujników.",
+      "lepiej": "Mam małą szklarnię z czterema czujnikami temperatury, które wysyłają dane przez wi-fi. Chcę widzieć wykres na telefonie i dostawać SMS, gdy temperatura spadnie poniżej 5 stopni. Opisz najprostszą architekturę i co kupić lub zamówić. Pisz dla osoby, która nie jest programistą, i wskaż, co może zawieść.",
+      "dlaczego": "Podajesz konkretny przypadek i próg alarmu, więc dostajesz prosty plan z wyliczeniem ryzyk."
+    },
+    {
+      "slabo": "Czy to bezpieczne?",
+      "lepiej": "Firma proponuje mi inteligentne liczniki energii w biurze. Przygotuj listę pytań o bezpieczeństwo: kto ma dostęp do danych, jak są aktualizowane urządzenia, co z hasłami i w jakiej sieci mają pracować. Dla każdego pytania napisz, jaka odpowiedź powinna mnie uspokoić, a jaka zaniepokoić.",
+      "dlaczego": "Prosisz o pytania wraz z oceną odpowiedzi, więc nie dasz się zbyć ogólnikami."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "mqtt",
+    "lorawan",
+    "chmura",
+    "wi-fi",
+    "aktualizacja-oprogramowania"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Internet of things",
+      "url": "https://en.wikipedia.org/wiki/Internet_of_things"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

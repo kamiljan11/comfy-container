@@ -1,0 +1,53 @@
+{
+  "slug": "prawa-autorskie-do-tresci-ai",
+  "haslo": "prawa autorskie do treści z AI",
+  "en": "copyright of AI output",
+  "inaczej": [
+    "czyja jest grafika z AI",
+    "własność tekstu z AI",
+    "autorstwo treści AI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Pytanie, do kogo należy tekst, obraz czy kod stworzony przez AI i czy w ogóle chroni go prawo autorskie.",
+  "dluzej": "W polskim prawie utwór to przejaw twórczej działalności o indywidualnym charakterze, a twórcą według przeważającego poglądu może być tylko człowiek. Materiał wygenerowany przez AI bez realnego wkładu twórczego człowieka może więc nie być chroniony. Podobnie podchodzi do tego amerykański Urząd Praw Autorskich: ochrona wymaga ludzkiego autorstwa. Inaczej wygląda praca, w której człowiek podejmuje twórcze decyzje: wybiera, układa, przerabia. Do tego dochodzi regulamin narzędzia, który określa, co wolno Ci zrobić z wynikiem.",
+  "poCo": "Wiesz, że „zrobiłem to poleceniem w AI” nie daje automatycznie pewnych praw, i pytasz o to przed sprzedażą logo, okładki czy tekstu klientowi.",
+  "przyAi": "Zlecając AI logo, tekst czy kod dla klienta, zapisz w umowie, kto co dostaje, i sprawdź regulamin narzędzia. Ochrona wyniku może być słabsza niż przy pracy człowieka, co liczy się przy sprzedaży i sporach.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy logo z AI jest moje?",
+      "lepiej": "Jestem grafikiem i klient chce kupić logo, które częściowo wygenerowałem w narzędziu AI, a potem poprawiłem ręcznie. Przygotuj listę rzeczy do sprawdzenia w regulaminie narzędzia i w umowie z klientem: prawa do wyniku, wyłączność, odpowiedzialność. Daj ją jako listę kontrolną na jedną stronę i zaznacz, że ostatecznie sprawdzi to prawnik.",
+      "dlaczego": "Opisujesz swój udział w pracy i oczekiwaną formę, więc dostajesz listę kontrolną do omówienia z prawnikiem."
+    },
+    {
+      "slabo": "Napisz umowę o prawa do tekstów z AI.",
+      "lepiej": "Prowadzę agencję contentową i część tekstów powstaje z udziałem AI. Wyjaśnij prostym językiem, jakie ryzyka dotyczące praw autorskich wiążą się z takimi tekstami w Polsce i co warto zapisać w umowie z klientem. Zamiast gotowej umowy daj listę punktów do omówienia z prawnikiem.",
+      "dlaczego": "Prosisz o punkty do konsultacji, więc AI nie zastępuje prawnika."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Granica między „narzędziem” a „autorem” zależy od tego, ile twórczych decyzji podjął człowiek. Orzecznictwo w tej sprawie dopiero się kształtuje."
+    }
+  ],
+  "powiazane": [
+    "prawa-autorskie",
+    "autorskie-dane-treningowe",
+    "generatywna-ai",
+    "licencja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "U.S. Copyright Office: Copyright and Artificial Intelligence",
+      "url": "https://www.copyright.gov/ai/"
+    },
+    {
+      "nazwa": "Ustawa o prawie autorskim i prawach pokrewnych (ISAP)",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19940240083"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

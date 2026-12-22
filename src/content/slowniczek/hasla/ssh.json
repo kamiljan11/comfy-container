@@ -1,0 +1,49 @@
+{
+  "slug": "ssh",
+  "haslo": "SSH",
+  "en": "SSH",
+  "inaczej": [
+    "Secure Shell",
+    "klucze SSH"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Bezpieczny sposób zalogowania się do innego komputera lub serwera przez sieć i wydawania mu poleceń.",
+  "dluzej": "SSH (Secure Shell) to sposób łączenia się z serwerem, w którym całe połączenie jest szyfrowane, więc nikt po drodze nie podejrzy haseł ani poleceń. Logować można się hasłem albo parą kluczy: klucz prywatny zostaje u Ciebie, a publiczny leży na serwerze. Klucz prywatny jest jak sekret i nie wolno go nikomu wysyłać. Firmy hostingowe często dają dostęp SSH, żeby fachowiec mógł pracować bezpośrednio na serwerze.",
+  "poCo": "Rozumiesz, co znaczy „daj mi dostęp po SSH” i dlaczego nie wolno wysyłać klucza prywatnego.",
+  "przyAi": "AI często podaje polecenia do wklejenia w terminal po zalogowaniu przez SSH. Zanim je uruchomisz na serwerze z prawdziwymi danymi, poproś o wyjaśnienie, co każde robi. Klucza prywatnego nigdy nie wklejaj do czatu.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak wejść na serwer?",
+      "lepiej": "Mam serwer VPS, na którym stoi moja strona, i chcę się zalogować po SSH z laptopa. Nie jestem administratorem. Opisz krok po kroku, jak wygenerować parę kluczy, co wysłać na serwer, a co mam zachować tylko u siebie. Powiedz też, jak wyłączyć logowanie hasłem. Pisz bez skrótów, których nie wyjaśniasz.",
+      "dlaczego": "Opisujesz poziom i cel, a AI rozdziela klucz publiczny od prywatnego."
+    },
+    {
+      "slabo": "Jak dać wykonawcy dostęp do serwera?",
+      "lepiej": "Wykonawca poprosił mnie o dodanie jego klucza SSH do mojego serwera. Wyjaśnij prostym językiem, co to znaczy, który klucz ma mi przesłać (publiczny czy prywatny), gdzie go wpisać i jak po zakończeniu pracy odebrać mu dostęp. Chcę mieć pewność, że nie oddaję kontroli nad serwerem na zawsze.",
+      "dlaczego": "Pytasz o odebranie dostępu, więc dostajesz pełen cykl, a nie tylko początek."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Dobra praktyka to osobne klucze do osób i zadań, wyłączone logowanie hasłem i roota, a także ograniczenie dostępu do adresów i użytkowników."
+    }
+  ],
+  "powiazane": [
+    "serwer",
+    "terminal",
+    "klucz-api",
+    "sekrety",
+    "najmniejsze-uprawnienia"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Secure Shell",
+      "url": "https://en.wikipedia.org/wiki/Secure_Shell"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

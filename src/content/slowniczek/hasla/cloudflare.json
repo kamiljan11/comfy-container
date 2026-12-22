@@ -1,0 +1,43 @@
+{
+  "slug": "cloudflare",
+  "haslo": "Cloudflare",
+  "czescMowy": "rzecz.",
+  "krotko": "Usługa stojąca między odwiedzającym a Twoją stroną: kieruje ruch, przyspiesza ją i odsiewa część ataków.",
+  "dluzej": "Po przepięciu domeny do Cloudflare ta firma prowadzi jej DNS, czyli książkę adresową, która mówi, dokąd prowadzi adres strony. Przy wpisach z włączonym pośredniczeniem odwiedzający trafia najpierw do serwerów Cloudflare, które mogą pokazać zapamiętaną kopię strony, zablokować podejrzany ruch albo przekazać go do Twojego serwera. Podstawowe funkcje są w planie darmowym, zaawansowane w płatnych.",
+  "poCo": "Rozumiesz, dlaczego zmiana ustawień w panelu Cloudflare zmienia, dokąd prowadzi domena, i dlaczego błąd tam może wyłączyć całą stronę.",
+  "przyAi": "AI często podaje wpisy do panelu Cloudflare, bo to popularny dostawca DNS. Przed zmianą poproś o opis, co zmieni każdy wpis, i zrób zrzut starych ustawień, żebyś mógł je przywrócić.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podłącz domenę do Cloudflare.",
+      "lepiej": "Mam stronę na Vercel i domenę kupioną u rejestratora. Chcę zarządzać nią przez Cloudflare. Opisz krok po kroku, co zmienić u rejestratora i co dodać w panelu Cloudflare. Na końcu podaj, jak sprawdzić, że strona i poczta nadal działają, bo mam firmowe maile na tej domenie.",
+      "dlaczego": "Wspominasz o poczcie, więc plan uwzględnia wpisy, które łatwo pominąć."
+    },
+    {
+      "slabo": "Czy Cloudflare mnie ochroni?",
+      "lepiej": "Prowadzę mały sklep internetowy i boję się ataków. Wyjaśnij prostym językiem, przed czym chroni darmowy plan Cloudflare, a przed czym nie. Podaj trzy rzeczy, które powinienem ustawić sam, na przykład zabezpieczenie logowania do panelu. Odpowiedz w punktach.",
+      "dlaczego": "Pytasz też o granice ochrony, więc nie dostajesz obietnicy bez pokrycia."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "domena-dns-tls",
+    "cdn",
+    "ddos",
+    "waf",
+    "rekord-dns"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Dokumentacja Cloudflare",
+      "url": "https://developers.cloudflare.com/"
+    },
+    {
+      "nazwa": "Cloudflare, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cloudflare"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

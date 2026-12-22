@@ -1,0 +1,55 @@
+{
+  "slug": "spf-dkim-i-dmarc",
+  "haslo": "SPF, DKIM i DMARC",
+  "en": "SPF, DKIM, DMARC",
+  "inaczej": [
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "uwierzytelnianie poczty"
+  ],
+  "czescMowy": "skrót",
+  "krotko": "Trzy ustawienia domeny, dzięki którym odbiorca maila może sprawdzić, że wiadomość naprawdę pochodzi od Ciebie.",
+  "dluzej": "SPF to lista serwerów, które mogą wysyłać maile z Twojej domeny. DKIM dodaje do maila podpis, którym nadawca potwierdza, że treść po drodze się nie zmieniła. DMARC mówi odbiorcy, co zrobić, gdy sprawdzenia SPF i DKIM nie przejdą (nic, kwarantanna, odrzucenie), i pozwala dostawać raporty. Wpisuje się je w ustawieniach domeny (w DNS, czyli spisie adresów domeny) u firmy, w której domena jest zarejestrowana. Bez nich maile częściej trafiają do spamu, a ktoś łatwiej podszyje się pod Twoją firmę.",
+  "poCo": "Wiesz, że za tym stoją trzy ustawienia domeny, i potrafisz zlecić ich sprawdzenie.",
+  "przyAi": "AI pomoże odczytać wpisy i napisać instrukcję dla Twojego dostawcy poczty, ale wartości są specyficzne dla Twoich usług. Poproś o gotowy wpis dla konkretnego narzędzia i sprawdź go w testerze maili.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Maile idą do spamu.",
+      "lepiej": "Moje maile z firmowej domeny wylądowały w spamie u klientów. Używam poczty firmowej i narzędzia do newslettera. Wyjaśnij, co sprawdzić w ustawieniach domeny (SPF, DKIM, DMARC) i w jakiej kolejności. Podaj, gdzie szukać wpisów u dostawców i jak zweryfikować wynik. Nie jestem technikiem, więc tłumacz prosto.",
+      "dlaczego": "Opisujesz objaw i używane narzędzia, więc kroki dotyczą Twojej konfiguracji."
+    },
+    {
+      "slabo": "Ustaw DMARC.",
+      "lepiej": "Chcę włączyć DMARC dla domeny mojej firmy, żeby nikt nie mógł się pod nas podszywać. Zaproponuj bezpieczny plan wdrożenia: od trybu, w którym tylko obserwuję raporty, do surowszej polityki. Wyjaśnij ryzyko, że przez pomyłkę odrzucę własne maile, i powiedz, co sprawdzić po drodze.",
+      "dlaczego": "Prosisz o plan etapami z opisem ryzyka, więc nie odetniesz własnej poczty."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "DMARC wymaga zgodności domeny z SPF lub DKIM (alignment); przekazywanie maili i listy dyskusyjne potrafią to zepsuć, więc raporty trzeba czytać."
+    }
+  ],
+  "powiazane": [
+    "rekord-dns",
+    "domena-dns-tls",
+    "poczta-firmowa",
+    "spam",
+    "phishing"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, DMARC",
+      "url": "https://en.wikipedia.org/wiki/DMARC"
+    },
+    {
+      "nazwa": "Wikipedia, DomainKeys Identified Mail",
+      "url": "https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

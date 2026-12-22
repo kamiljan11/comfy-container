@@ -1,0 +1,50 @@
+{
+  "slug": "uprawnienia-do-udostepniania",
+  "haslo": "uprawnienia do udostępniania",
+  "en": "sharing permissions",
+  "inaczej": [
+    "prawa dostępu do pliku",
+    "udostępnianie linku",
+    "dostęp do dokumentu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Ustawienia mówiące, kto może otworzyć udostępniony plik lub link i co wolno mu z nim zrobić.",
+  "dluzej": "Gdy udostępniasz dokument, wybierasz dwie rzeczy: kto ma dostęp i jaki. Dostęp może mieć każdy, kto zna link, albo tylko wskazane osoby. Poziom to zwykle czytelnik (tylko ogląda), komentujący albo edytor (zmienia treść). Link „dla każdego” jest wygodniejszy, ale jeśli trafi w niepowołane ręce, dokument zobaczą obcy.",
+  "poCo": "Wiesz, że przed wysłaniem linku trzeba wybrać, kto i co może, i potrafisz to sprawdzić później.",
+  "przyAi": "Gdy AI prosi o plik z dysku albo link do dokumentu, sprawdź, co udostępniasz. Przy narzędziach łączących się z Twoim dyskiem zaznacz tylko foldery potrzebne do zadania.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak udostępnić dokument?",
+      "lepiej": "Chcę wysłać księgowej arkusz z fakturami, ale tylko jej, bez możliwości zmian. Wyjaśnij krok po kroku, jak ustawić udostępnianie: wybranej osobie, jako czytelnik, bez linku dla wszystkich. Powiedz też, jak później sprawdzić, kto ma dostęp, i jak go odebrać.",
+      "dlaczego": "Podajesz, kto ma mieć jaki dostęp, i prosisz o odebranie go, więc cały cykl jest opisany."
+    },
+    {
+      "slabo": "Wygląda na to, że ktoś ma dostęp.",
+      "lepiej": "Przypadkiem wysłałem link do folderu z dokumentami firmy z ustawieniem „każdy z linkiem”. Powiedz, jak szybko zamknąć dostęp, jak sprawdzić, czy ktoś obcy otwierał pliki, i co zrobić, gdy w plikach były dane klientów. Pisz po kolei, krótko, bo jestem zdenerwowany.",
+      "dlaczego": "Opisujesz pilną sytuację i oczekiwany format, więc dostajesz listę kroków, a nie esej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W aplikacjach ważne są uprawnienia nadawane integracjom: wybieraj najwęższy zakres i odbieraj dostęp po zadaniu."
+    }
+  ],
+  "powiazane": [
+    "wymiana-plikowa-csv",
+    "dane-osobowe",
+    "wyciek-danych",
+    "najmniejsze-uprawnienia",
+    "plik-w-czacie"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Pomoc Google, udostępnianie plików",
+      "url": "https://support.google.com/drive/answer/2494822"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

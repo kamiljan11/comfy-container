@@ -1,0 +1,48 @@
+{
+  "slug": "regulamin",
+  "haslo": "regulamin",
+  "en": "terms of service",
+  "inaczej": [
+    "warunki korzystania",
+    "terms of service",
+    "ToS"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dokument z zasadami korzystania ze sklepu lub aplikacji, który klient akceptuje przed zakupem lub założeniem konta.",
+  "dluzej": "Opisuje, co firma oferuje, jak złożyć zamówienie, zapłacić, zareklamować towar i odstąpić od umowy oraz kto za co odpowiada. Polskie przepisy o usługach świadczonych drogą elektroniczną wymagają udostępnienia regulaminu, a sklep internetowy dodatkowo musi pokazywać konsumentom informacje o ich prawach. Szablon z internetu rzadko pasuje do konkretnej firmy bez poprawek.",
+  "poCo": "Wiesz, że sklep czy aplikacja potrzebują regulaminu, a także co w nim powinno się znaleźć.",
+  "przyAi": "AI napisze szkic regulaminu w minutę, ale nie zna Twojego sposobu dostawy ani aktualnych przepisów. Podaj fakty o firmie i daj gotowy tekst do sprawdzenia prawnikowi.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz regulamin sklepu.",
+      "lepiej": "Zakładam mały sklep internetowy z ręcznie robionymi świecami, wysyłam paczki po Polsce kurierem, płatności przez operatora płatności, zwroty do 14 dni. Napisz szkic regulaminu prostym językiem z podziałem na punkty: zamówienia, płatność, dostawa, reklamacje, zwrot. Tam, gdzie brakuje mi danych, zostaw pole do uzupełnienia i wypisz na końcu pytania do prawnika.",
+      "dlaczego": "Podajesz fakty o firmie i prosisz o luki do uzupełnienia, więc tekst nie zawiera wymyślonych zapisów."
+    },
+    {
+      "slabo": "Czy ten regulamin jest dobry?",
+      "lepiej": "Wklejam niżej regulamin, który pobrałem z internetu dla mojej aplikacji do rezerwacji zajęć jogi. Porównaj go z tym, co faktycznie robi moja aplikacja: klient wykupuje karnet online i może go przedłużyć. Wskaż zapisy niepasujące do mojej sytuacji i takie, których brakuje. Ostateczną wersję sprawdzi prawnik.",
+      "dlaczego": "Opisujesz, co naprawdę robi aplikacja, więc AI porównuje tekst z faktami, a nie ocenia go ogólnie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "polityka-prywatnosci",
+    "zgoda-cookies",
+    "sklep-internetowy",
+    "rodo"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Terms of service",
+      "url": "https://en.wikipedia.org/wiki/Terms_of_service"
+    },
+    {
+      "nazwa": "Ustawa o świadczeniu usług drogą elektroniczną (Dz.U. 2002 nr 144 poz. 1204), art. 8",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20021441204"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

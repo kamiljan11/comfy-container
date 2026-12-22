@@ -1,0 +1,53 @@
+{
+  "slug": "przegladarka",
+  "haslo": "przeglądarka",
+  "en": "web browser",
+  "inaczej": [
+    "browser",
+    "przeglądarka internetowa"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program do oglądania stron internetowych, np. Chrome, Safari, Firefox albo Edge.",
+  "dluzej": "Przeglądarka pobiera stronę z internetu i pokazuje ją na ekranie. Zapamiętuje część pobranych plików (pamięć podręczna, czyli cache), żeby przy kolejnej wizycie strona wczytała się szybciej. Dlatego po zmianie strony bywa, że widzisz starą wersję i trzeba odświeżyć ją mocniej. Ta sama strona może wyglądać w różnych przeglądarkach z drobnymi różnicami.",
+  "poCo": "Wiesz, czemu poprawka „nie działa” po wgraniu i co sprawdzić, zanim zgłosisz błąd.",
+  "przyAi": "Gdy AI buduje stronę, sprawdź ją w kilku przeglądarkach i w oknie prywatnym, bo zapamiętana stara wersja potrafi udawać, że poprawka nie działa. Opisując błąd, podaj nazwę i wersję przeglądarki.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Strona źle wygląda.",
+      "lepiej": "Strona, którą zbudowałem z AI, wygląda dobrze w Chrome, ale w Safari na iPhonie przycisk jest poza ekranem. Jestem właścicielem salonu i nie programuję. Opisz możliwe przyczyny i kolejność sprawdzania. Napisz, jakie informacje o przeglądarce mam zebrać, zanim wkleję Ci kod, żeby diagnoza była trafna.",
+      "dlaczego": "Podajesz objaw w konkretnych przeglądarkach i prosisz o listę danych, więc diagnoza jest trafna."
+    },
+    {
+      "slabo": "Poprawka nie działa.",
+      "lepiej": "Poprosiłem o zmianę koloru przycisku, wgrałem ją na stronę, ale u mnie nadal widać stary kolor. Wyjaśnij prostym językiem, czy to może być pamięć podręczna przeglądarki, i podaj kroki sprawdzenia: okno prywatne, twarde odświeżenie, inna przeglądarka. Napisz, po czym poznam, że problem jest gdzie indziej.",
+      "dlaczego": "Prosisz o kolejność kroków i kryterium rozstrzygnięcia, więc nie zgadujesz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Narzędzia deweloperskie przeglądarki, często otwierane klawiszem F12, pokazują błędy strony w konsoli. Ich treść warto wkleić AI."
+    }
+  ],
+  "powiazane": [
+    "url-i-https",
+    "cookies",
+    "cache",
+    "responsywnosc",
+    "wtyczka"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Browser (słownik)",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Browser"
+    },
+    {
+      "nazwa": "Wikipedia: Web browser",
+      "url": "https://en.wikipedia.org/wiki/Web_browser"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

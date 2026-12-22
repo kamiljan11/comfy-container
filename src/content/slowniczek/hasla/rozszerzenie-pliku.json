@@ -1,0 +1,49 @@
+{
+  "slug": "rozszerzenie-pliku",
+  "haslo": "rozszerzenie pliku",
+  "en": "file extension",
+  "inaczej": [
+    "końcówka pliku",
+    "typ pliku"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Kilka znaków po kropce na końcu nazwy pliku, które mówią, jakiego rodzaju jest plik.",
+  "dluzej": "W nazwie raport.docx rozszerzeniem jest .docx. Komputer po nim zgaduje, czym otworzyć plik, więc .docx otwiera się w edytorze tekstu, a .png w przeglądarce zdjęć. Zmiana samej końcówki nie zamienia pliku w inny rodzaj: zdjęcie przemianowane na .pdf nie stanie się dokumentem. Trzeba zapisać plik w nowym formacie albo go przekonwertować. Niektóre systemy domyślnie ukrywają rozszerzenia.",
+  "poCo": "Wiesz, o jaki format prosić i dlaczego plik „nie chce się otworzyć”.",
+  "przyAi": "Zamawiając plik od AI, podaj rozszerzenie, którego potrzebujesz (.docx, .xlsx, .csv). Czasem czat poda tekst do wklejenia zamiast prawdziwego pliku, więc sprawdź, co faktycznie dostałeś.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zapisz to w pliku.",
+      "lepiej": "Prowadzę kawiarnię i chcę wydrukować menu. Zapisz poniższą listę dań w formacie, który otworzę w Wordzie, czyli jako plik .docx. Jeśli nie możesz utworzyć pliku, napisz to i daj tekst gotowy do wklejenia. Dania mają być pogrupowane w kategorie, a ceny w osobnej kolumnie.",
+      "dlaczego": "Podajesz rozszerzenie, cel i plan awaryjny, więc wiesz, co dostaniesz."
+    },
+    {
+      "slabo": "Strona nie przyjmuje zdjęcia.",
+      "lepiej": "Zdjęcie z mojego iPhone'a ma rozszerzenie .heic i strona firmowa go nie przyjmuje. Nie jestem informatykiem. Napisz prostym językiem, jakie rozszerzenia zdjęć przyjmuje większość stron i jak zmienić format zdjęcia na telefonie lub komputerze. Opisz kroki po kolei.",
+      "dlaczego": "Podajesz rozszerzenie i urządzenie, więc dostajesz kroki dopasowane do Twojej sytuacji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Kod i pliki ustawień często mają nazwy z samą kropką na początku albo bez rozszerzenia. O rodzaju pliku mówi wtedy jego nazwa, np. .env to plik z ustawieniami programu."
+    }
+  ],
+  "powiazane": [
+    "pdf",
+    "csv",
+    "format-obrazu",
+    "plik-w-czacie",
+    "markdown"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Filename extension",
+      "url": "https://en.wikipedia.org/wiki/Filename_extension"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

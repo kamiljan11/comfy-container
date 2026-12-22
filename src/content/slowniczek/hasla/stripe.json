@@ -1,0 +1,54 @@
+{
+  "slug": "stripe",
+  "haslo": "Stripe",
+  "en": "Stripe",
+  "wymowa": "strajp",
+  "inaczej": [
+    "płatności Stripe",
+    "Stripe Checkout"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Usługa do przyjmowania płatności kartą i innymi metodami, którą sklepy i aplikacje podłączają do swoich stron.",
+  "dluzej": "Stripe to operator płatności internetowych. Przy standardowych formularzach Stripe numery kart trafiają bezpośrednio do niego, a Twój program dostaje informację, czy płatność się udała. Programista łączy to przez interfejs (API) i powiadomienia webhook. Konto ma tryb testowy z osobnymi kluczami i testowymi kartami, więc zakupy można sprawdzić bez prawdziwych pieniędzy. Stripe pobiera prowizję od transakcji, a dostępne metody płatności zależą od kraju.",
+  "poCo": "Rozumiesz, co zamawiasz, gdy ktoś mówi „podepniemy Stripe”, i wiesz, jak bezpiecznie to testować.",
+  "przyAi": "AI chętnie napisze kod płatności, ale tajny klucz Stripe nie może trafić do czatu ani do kodu strony. Poproś o rozdzielenie trybu testowego i produkcyjnego i przetestuj płatność testową kartą przed wdrożeniem.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Dodaj płatności Stripe.",
+      "lepiej": "Buduję z AI mały sklep z warsztatami i chcę przyjmować płatności przez Stripe. Najpierw opisz prostym językiem, które kroki robię w panelu Stripe, a które robi kod. Pracujemy wyłącznie w trybie testowym. Klucz tajny trzymaj w zmiennej środowiskowej i powiedz, gdzie ją ustawić, bo nie chcę wklejać go w czacie.",
+      "dlaczego": "Wyznaczasz tryb testowy i miejsce na klucz z powodem, więc kod jest bezpieczniejszy."
+    },
+    {
+      "slabo": "Czemu płatność nie działa?",
+      "lepiej": "Po płatności testową kartą Stripe klient wraca na moją stronę, ale zamówienie nie zmienia statusu na opłacone. Używam webhooków. Wklejam niżej fragment kodu obsługi i komunikat z logów. Wskaż trzy najbardziej prawdopodobne przyczyny, zaczynając od sprawdzenia podpisu powiadomienia, i podaj, jak potwierdzić każdą. Gdy czegoś nie widać w kodzie, napisz, jakiego fragmentu potrzebujesz.",
+      "dlaczego": "Dajesz kod, komunikat i kolejność sprawdzania, więc diagnoza opiera się na faktach."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Płatność przechodzi przez ustalone stany (np. utworzona, opłacona, zwrócona). Każde powiadomienie obsługuje się tak, by jego powtórzenie niczego nie zmieniło, bo może przyjść więcej niż raz."
+    }
+  ],
+  "powiazane": [
+    "bramka-platnosci",
+    "webhook",
+    "klucz-api",
+    "sekrety",
+    "sandbox"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Stripe, dokumentacja",
+      "url": "https://docs.stripe.com/"
+    },
+    {
+      "nazwa": "Stripe, testowanie",
+      "url": "https://docs.stripe.com/testing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

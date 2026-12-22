@@ -1,0 +1,48 @@
+{
+  "slug": "zuzycie-energii-ai",
+  "haslo": "zużycie energii i wody przez AI",
+  "en": "energy and water use of AI",
+  "inaczej": [
+    "ślad węglowy AI",
+    "energochłonność AI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Prąd i woda, których potrzebują centra danych do liczenia odpowiedzi AI i chłodzenia sprzętu.",
+  "dluzej": "Chipy liczące model zużywają dużo prądu i mocno się nagrzewają. Chłodzenie bywa oparte na wodzie, ale nie zawsze, bo zależy to od budynku i klimatu. Uczenie modelu to duży jednorazowy wydatek energii, a każda odpowiedź to niewielki koszt, który przy miliardach zapytań często przewyższa koszt uczenia. Szacunki różnią się zależnie od modelu, zadania, miejsca i sposobu liczenia, więc pojedyncze liczby z wiadomości warto sprawdzać.",
+  "poCo": "Rozumiesz spór o to, czy AI obciąża sieć energetyczną i środowisko, i potrafisz ocenić liczby z gazet.",
+  "przyAi": "Dłuższe zapytania i większe modele wymagają więcej obliczeń. Do prostych zadań użyj mniejszego modelu i dopracuj jedno pytanie, zamiast wysyłać to samo kilkanaście razy.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile prądu zużywa czat?",
+      "lepiej": "Czytam artykuły, w których jedno zapytanie do czatu zużywa tyle energii, co żarówka przez kilka minut, a inne podają liczby kilkadziesiąt razy większe. Wyjaśnij, od czego zależy zużycie energii przy jednej odpowiedzi i dlaczego szacunki tak się różnią. Zaznacz, które twierdzenia są pewne, a które to szacunki.",
+      "dlaczego": "Prosisz o rozróżnienie faktów i szacunków, więc umiesz ocenić kolejne liczby z gazet."
+    },
+    {
+      "slabo": "Sprawozdanie dla firmy.",
+      "lepiej": "Jestem odpowiedzialny za zrównoważony rozwój w średniej firmie i wprowadzamy czat AI dla stu pracowników. Pomóż napisać akapit do raportu o wpływie na środowisko: wymień, co można zmierzyć u nas (liczba zapytań, wybór modelu), a czego nie da się ustalić bez danych dostawcy. Bez wymyślania liczb, zaznacz miejsca na uzupełnienie.",
+      "dlaczego": "Zakaz wymyślania liczb i miejsca do uzupełnienia chronią raport przed błędami."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "centrum-danych",
+    "moc-obliczeniowa",
+    "chip-ai",
+    "chmura",
+    "trenowanie-modelu"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "IEA: Energy and AI",
+      "url": "https://www.iea.org/reports/energy-and-ai"
+    },
+    {
+      "nazwa": "Wikipedia: Data center",
+      "url": "https://en.wikipedia.org/wiki/Data_center"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

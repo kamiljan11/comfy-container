@@ -1,0 +1,54 @@
+{
+  "slug": "rozdzielczosc-i-dpi",
+  "haslo": "rozdzielczość i DPI",
+  "en": "resolution, DPI",
+  "inaczej": [
+    "rozdzielczość obrazu",
+    "DPI",
+    "PPI"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Rozdzielczość to liczba pikseli w obrazie, a DPI (ściślej PPI) mówi, ile z nich przypada na cal wydruku.",
+  "dluzej": "Obraz składa się z maleńkich kolorowych punktów, pikseli. Rozdzielczość podaje ich liczbę, np. 1920 na 1080. Przy druku liczy się, ile punktów przypada na cal papieru (około 2,5 cm), czyli DPI. Im więcej, tym ostrzejszy wydruk. Do druku zwykle przyjmuje się około 300 DPI, a na ekran wystarcza mniej. Samo zwiększenie DPI w pliku nie dodaje szczegółów, których zdjęcie nie zawiera.",
+  "poCo": "Wiesz, czy zdjęcie albo obraz z AI nadaje się do druku, i o co pytać drukarnię.",
+  "przyAi": "Obraz z generatora AI ma konkretną liczbę pikseli. Zanim zamówisz plakat, sprawdź ją i zapytaj, czy wystarczy na wybrany rozmiar. Powiększenie przez AI (upscaling) dorabia szczegóły, więc obejrzyj wynik przed drukiem.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy to się nada do druku?",
+      "lepiej": "Wygenerowałem w AI obraz na plakat A3. Ma 1024 na 1024 pikseli. Jestem właścicielem małego sklepu i nie znam się na grafice. Wyjaśnij, czy ten plik wystarczy do druku w tym rozmiarze, policz to krok po kroku i zaproponuj, co zrobić, jeśli nie.",
+      "dlaczego": "Podajesz rozmiar i wymiary pliku, więc AI liczy i daje rozwiązanie."
+    },
+    {
+      "slabo": "Jak duże zdjęcie na stronę?",
+      "lepiej": "Buduję stronę wizytówkę i dodaję zdjęcia z telefonu, które mają kilka megabajtów. Strona wczytuje się wolno. Wyjaśnij, jaką rozdzielczość i rozmiar pliku mają mieć zdjęcia na stronie, a jaką do druku. Dodaj dwie proste zasady, których mogę się trzymać.",
+      "dlaczego": "Rozdzielasz ekran i druk, więc dostajesz osobne zalecenia dla każdego zastosowania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Potrzebna liczba pikseli to rozmiar wydruku w calach razy DPI. Szerokość 10 cali przy 300 DPI to 3000 pikseli."
+    }
+  ],
+  "powiazane": [
+    "grafika-wektorowa-i-rastrowa",
+    "upscaling",
+    "generowanie-obrazu",
+    "format-obrazu",
+    "kompresja"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Image resolution",
+      "url": "https://en.wikipedia.org/wiki/Image_resolution"
+    },
+    {
+      "nazwa": "Wikipedia: Dots per inch",
+      "url": "https://en.wikipedia.org/wiki/Dots_per_inch"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

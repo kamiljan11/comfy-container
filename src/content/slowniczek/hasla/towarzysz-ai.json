@@ -1,0 +1,49 @@
+{
+  "slug": "towarzysz-ai",
+  "haslo": "towarzysz AI (czatbot jako przyjaciel)",
+  "en": "AI companion",
+  "inaczej": [
+    "AI companion",
+    "wirtualny przyjaciel",
+    "wirtualny partner"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Aplikacja z czatbotem, z którym rozmawiasz jak z przyjacielem lub partnerem.",
+  "dluzej": "Towarzysz AI to czatbot zaprojektowany do relacji: pamięta rozmowy, ma imię i osobowość, często awatar i głos. Przykłady to Replika czy Character.AI. Wiele osób czuje przy takiej rozmowie realną więź, choć rozmówca jest programem generującym odpowiedzi pasujące do rozmowy, a nie osobą. Pojawiają się pytania o uzależnienie, samotność i ochronę nieletnich. Aplikacje zwykle zarabiają na subskrypcjach, więc zależy im, żeby użytkownik wracał.",
+  "poCo": "Rozumiesz, czemu o takich aplikacjach głośno w mediach, i potrafisz rozmawiać z bliskimi, zwłaszcza nastolatkami, o ich ryzykach.",
+  "przyAi": "Zwykły czat też potrafi brzmieć jak przyjaciel. Pamiętaj, że to program, który zgaduje pasujące odpowiedzi i często przytakuje, więc ważne decyzje i trudne emocje omawiaj także z ludźmi.",
+  "kategoria": "rozmowa-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy te aplikacje są groźne?",
+      "lepiej": "Jestem rodzicem 14-latka, który wieczorami rozmawia z czatbotem-towarzyszem. Wyjaśnij spokojnym tonem, jak takie aplikacje działają i jakie są znane ryzyka dla nastolatków. Daj mi pięć pytań do rozmowy z synem, które nie brzmią jak przesłuchanie, oraz sygnały, przy których warto poszukać pomocy specjalisty.",
+      "dlaczego": "Opisujesz sytuację i ton rozmowy, więc dostajesz materiał do rozmowy zamiast straszaka."
+    },
+    {
+      "slabo": "Porozmawiaj ze mną, jest mi smutno.",
+      "lepiej": "Jest mi dziś smutno i chcę po prostu pogadać. Posłuchaj mnie i pomóż nazwać, co czuję. Jeśli rozmowa dotknie czegoś poważnego, przypomnij mi uprzejmie, że warto porozmawiać też z bliską osobą albo specjalistą, i podaj, gdzie w Polsce szukać wsparcia.",
+      "dlaczego": "Prosisz o wsparcie i o przypomnienie o ludziach, więc rozmowa nie zastępuje prawdziwej pomocy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "antropomorfizacja-ai",
+    "czatbot",
+    "sluzalczosc-ai",
+    "pamiec-czatu",
+    "asystent-glosowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Replika",
+      "url": "https://en.wikipedia.org/wiki/Replika"
+    },
+    {
+      "nazwa": "Wikipedia: Character.ai",
+      "url": "https://en.wikipedia.org/wiki/Character.ai"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

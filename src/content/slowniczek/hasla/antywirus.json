@@ -1,0 +1,50 @@
+{
+  "slug": "antywirus",
+  "haslo": "antywirus",
+  "en": "antivirus",
+  "inaczej": [
+    "program antywirusowy",
+    "ochrona przed wirusami",
+    "skaner złośliwego oprogramowania"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Program, który skanuje pliki i komputer w poszukiwaniu szkodliwego oprogramowania i próbuje je zablokować.",
+  "dluzej": "Antywirus porównuje pliki ze wzorcami znanego złośliwego oprogramowania oraz obserwuje podejrzane zachowania programów, na przykład masowe szyfrowanie plików. Dzięki temu może zatrzymać wiele zagrożeń. Nie wykryje wszystkiego, zwłaszcza nowych zagrożeń ani oszustw, w których sam wpisujesz hasło na fałszywej stronie. Dlatego uzupełniają go aktualizacje, kopie zapasowe i ostrożność.",
+  "poCo": "Wiesz, że antywirus pomaga, ale nie zastępuje ostrożności i kopii zapasowych.",
+  "przyAi": "Pliki i programy pobrane po radzie AI skanuj przed uruchomieniem, najlepiej pobierając je tylko ze stron producenta. Nie wyłączaj ochrony na prośbę poradnika. Wyłączenie jej bywa częścią oszustwa.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy ten plik jest bezpieczny?",
+      "lepiej": "Pobrałem program z internetu po instrukcji z forum i antywirus go zablokował. Nie uruchamiam go. Wyjaśnij prostym językiem, co może oznaczać taki alarm (prawdziwe zagrożenie czy fałszywy alarm) i jak sprawdzić plik bezpiecznie, na przykład w serwisie skanującym. Nie radź mi wyłączać ochrony.",
+      "dlaczego": "Prosisz o sprawdzenie bez wyłączania ochrony, więc nie dostajesz ryzykownej rady."
+    },
+    {
+      "slabo": "Co zainstalować na komputery w firmie?",
+      "lepiej": "Prowadzę małe biuro z sześcioma komputerami z Windows. Wyjaśnij, czy wystarczy wbudowana ochrona systemu, czy potrzebny jest dodatkowy program, i co poza antywirusem warto ustawić: aktualizacje, kopie zapasowe, uprawnienia. Podaj kryteria wyboru produktu, bez reklamowania konkretnej marki.",
+      "dlaczego": "Prosisz o kryteria i szerszy obraz, więc nie wierzysz, że sam antywirus rozwiązuje wszystko."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Nowsze rozwiązania (EDR) obserwują zachowanie programów na wielu komputerach i pozwalają reagować na incydent zdalnie."
+    }
+  ],
+  "powiazane": [
+    "malware",
+    "ransomware",
+    "backup",
+    "aktualizacja-oprogramowania",
+    "firewall"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Antivirus software",
+      "url": "https://en.wikipedia.org/wiki/Antivirus_software"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "react-native-i-flutter",
+  "haslo": "React Native i Flutter",
+  "en": "React Native, Flutter",
+  "inaczej": [
+    "RN",
+    "cross-platform framework"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa popularne narzędzia, w których pisze się jedną aplikację działającą na iPhonie i na Androidzie.",
+  "dluzej": "React Native powstał w Facebooku (dziś Meta), a aplikację pisze się w JavaScripcie lub TypeScripcie; wyświetla ona komponenty systemowe, więc przyciski wyglądają jak w danym systemie. Flutter pochodzi od Google, używa języka Dart i rysuje cały ekran własnym silnikiem, więc wygląd jest taki sam na obu systemach. W obu przypadkach większość kodu jest wspólna. Czasem jednak trzeba dopisać osobny kawałek dla jednego systemu, na przykład do obsługi nietypowego czujnika.",
+  "poCo": "Wiesz, co znaczy „jedna aplikacja na dwa systemy” w ofercie, i możesz dopytać wykonawcę o wybraną technologię.",
+  "przyAi": "Prosząc AI o aplikację mobilną, napisz, czy ma działać na obu systemach. AI może wtedy zaproponować jedno z tych narzędzi, a Ty zapytasz, kto będzie je później rozwijał, bo od tego zależy koszt utrzymania.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób aplikację na telefon.",
+      "lepiej": "Prowadzę siłownię i chcę aplikację, w której klienci zapiszą się na zajęcia. Potrzebuję wersji na iPhone'a i Androida, a budżet jest ograniczony. Porównaj React Native i Flutter pod kątem kosztu, łatwości znalezienia programisty i ograniczeń. Na końcu napisz, o co zapytać firmę, która składa mi ofertę.",
+      "dlaczego": "Podajesz zastosowanie i budżet, więc porównanie ma kryteria."
+    },
+    {
+      "slabo": "Co to znaczy w ofercie?",
+      "lepiej": "Dostałem ofertę na aplikację napisaną we Flutterze. Wytłumacz prostym językiem, co to oznacza dla mnie: czy dostanę jedną aplikację na oba systemy, co będzie kosztować utrzymanie i co się stanie, gdy będę chciał zmienić wykonawcę. Wypisz trzy pytania do firmy, które pokażą, czy dobrze zna tę technologię.",
+      "dlaczego": "Prosisz o wpływ na biznes i pytania do wykonawcy, nie o suchą definicję."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "React Native używa komponentów systemowych, więc nowe elementy iOS i Androida pojawiają się szybciej. Flutter rysuje cały interfejs sam, co daje identyczny wygląd, ale wymaga odtworzenia elementów systemowych we własnym silniku."
+    }
+  ],
+  "powiazane": [
+    "aplikacja-hybrydowa",
+    "aplikacja-natywna",
+    "react",
+    "expo",
+    "ios-i-android"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "React Native, strona oficjalna",
+      "url": "https://reactnative.dev/"
+    },
+    {
+      "nazwa": "Flutter, strona oficjalna",
+      "url": "https://flutter.dev/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

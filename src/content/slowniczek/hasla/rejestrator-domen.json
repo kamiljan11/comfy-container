@@ -1,0 +1,43 @@
+{
+  "slug": "rejestrator-domen",
+  "haslo": "rejestrator domen",
+  "en": "domain registrar",
+  "inaczej": [
+    "registrar domen",
+    "sprzedawca domen"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Firma, w której kupujesz adres swojej strony i która zapisuje Cię jako jego użytkownika.",
+  "dluzej": "Adres strony, na przykład twojafirma.pl, nie jest kupowany na zawsze. Wynajmujesz go na rok lub kilka lat przez rejestratora. To on pobiera opłatę, trzyma konto, na którym zmieniasz ustawienia adresu, i przypomina o odnowieniu. Rejestrator domen i firma, w której leży strona, mogą być różne, co często zaskakuje właścicieli.",
+  "poCo": "Wiesz, gdzie szukać panelu od adresu strony i dlaczego warto mieć to konto na własny adres e-mail.",
+  "przyAi": "Gdy software house „podłącza domenę”, zwykle trzeba zmienić ustawienia u rejestratora albo tam, gdzie są rekordy DNS. Poproś AI o listę tych zmian prostym językiem i nie wklejaj hasła do czatu.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Gdzie kupić domenę?",
+      "lepiej": "Zakładam małą firmę usługową i potrzebuję adresu strony. Wyjaśnij prostym językiem, czym jest rejestrator domen, na co zwrócić uwagę przy wyborze (cena po pierwszym roku, własność, łatwość przeniesienia) i jak sprawdzić, czy adres jest wolny. Dobry wynik to krótka lista kontrolna.",
+      "dlaczego": "Prośba o kryteria wyboru daje listę pytań, a nie tylko nazwy firm."
+    },
+    {
+      "slabo": "Nie wiem, kto ma moją domenę.",
+      "lepiej": "Strona mojej firmy powstała kilka lat temu i nie pamiętam, gdzie kupiono adres. Mam nazwę domeny i mail, którym kiedyś się logowano. Napisz, jak sprawdzić, u którego rejestratora jest domena i jak odzyskać dostęp do konta, jeśli dane są nieaktualne.",
+      "dlaczego": "Podanie, co już wiesz, pozwala na konkretne kroki odzyskiwania dostępu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "domena-dns-tls",
+    "odnowienie-domeny",
+    "hosting",
+    "rekord-dns"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Domain name registrar",
+      "url": "https://en.wikipedia.org/wiki/Domain_name_registrar"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

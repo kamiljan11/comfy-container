@@ -1,0 +1,47 @@
+{
+  "slug": "google-workspace-i-microsoft-365",
+  "haslo": "Google Workspace i Microsoft 365",
+  "en": "Google Workspace, Microsoft 365",
+  "inaczej": [
+    "G Suite",
+    "Office 365"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Płatne pakiety dla firm: poczta na własnej domenie, dysk, dokumenty, kalendarz i zarządzanie kontami zespołu.",
+  "dluzej": "Oba pakiety dają w abonamencie zestaw narzędzi pod jednym kontem: skrzynkę firmową z adresem na Twojej domenie, wspólny dysk, edytory dokumentów i arkuszy, kalendarz oraz spotkania online. Administrator firmy dodaje i usuwa konta pracowników, ustawia, kto widzi które pliki, i odzyskuje dostęp, gdy ktoś odejdzie. W Google ten zestaw nazywa się Workspace, a u Microsoftu Microsoft 365.",
+  "poCo": "Wiesz, o co pytać przy wyborze poczty i dysku dla firmy, i rozumiesz, że dostęp do plików zależy od Twojego konta w takim pakiecie.",
+  "przyAi": "Jeśli AI ma korzystać z Twojej poczty, dysku lub kalendarza, zwykle łączy się przez konto w takim pakiecie. Zapytaj, jakie uprawnienia daje takie połączenie, i czy administrator firmy musi je zatwierdzić.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Który pakiet wybrać?",
+      "lepiej": "Prowadzę firmę z pięcioma osobami. Potrzebujemy poczty na własnej domenie, wspólnych folderów i dokumentów, nad którymi pracujemy razem. Porównaj Google Workspace i Microsoft 365 dla takiej firmy w tabeli: co dostajemy, jak działa zarządzanie kontami i na co zwrócić uwagę przy zmianie dostawcy. Nie podawaj cen, tylko to, co mam sprawdzić na stronach dostawców.",
+      "dlaczego": "Opisujesz firmę i potrzeby, a prośba o kryteria zamiast cen chroni przed nieaktualnymi liczbami."
+    },
+    {
+      "slabo": "Pracownik odchodzi, co z kontem?",
+      "lepiej": "Jeden pracownik odchodzi z firmy. Używamy firmowej poczty i dysku w pakiecie biurowym w chmurze. Przygotuj listę kroków dla administratora: co zrobić z jego skrzynką, plikami i dostępami do narzędzi. Zależy mi, żebyśmy nie stracili dokumentów i żeby stary dostęp został zamknięty.",
+      "dlaczego": "Cel jest nazwany, więc lista obejmuje zarówno przejęcie plików, jak i zamknięcie dostępu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "poczta-firmowa",
+    "dysk-w-chmurze",
+    "chmura",
+    "abonament"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Google Workspace",
+      "url": "https://workspace.google.com/"
+    },
+    {
+      "nazwa": "Microsoft 365",
+      "url": "https://www.microsoft.com/microsoft-365"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

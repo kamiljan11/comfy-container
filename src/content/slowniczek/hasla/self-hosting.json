@@ -1,0 +1,50 @@
+{
+  "slug": "self-hosting",
+  "haslo": "samodzielny hosting",
+  "en": "self-hosting",
+  "inaczej": [
+    "self-hosting",
+    "self-hosted",
+    "własny serwer"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Uruchamianie programu na serwerze, który sam wynajmujesz lub prowadzisz, zamiast korzystać z gotowej usługi producenta.",
+  "dluzej": "Zwykle program działa u producenta i płacisz abonament. Przy samodzielnym hostingu instalujesz go u siebie: na wynajętym serwerze albo własnym komputerze. Zyskujesz kontrolę nad danymi i często brak opłaty za sam program, ale odpowiadasz za aktualizacje, kopie zapasowe, zabezpieczenia i to, żeby wszystko działało także w nocy.",
+  "poCo": "Wiesz, że „darmowy program do postawienia u siebie” ma ukryty koszt: Twój czas i odpowiedzialność za jego działanie.",
+  "przyAi": "Wiele narzędzi do automatyzacji i modeli AI da się uruchomić u siebie. Poproś AI o wskazanie, co trzeba będzie utrzymywać, bo instrukcje instalacji często pomijają kopie zapasowe i aktualizacje.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak zainstalować n8n u siebie?",
+      "lepiej": "Prowadzę mały sklep internetowy i chcę postawić n8n na własnym serwerze, żeby nie płacić abonamentu. Nie jestem programistą. Opisz krok po kroku instalację na wynajętym serwerze, a na końcu wypisz, co będę musiał robić regularnie (aktualizacje, kopie zapasowe, zabezpieczenia) i ile to mniej więcej czasu miesięcznie.",
+      "dlaczego": "Prośba o stałe obowiązki pokazuje prawdziwy koszt, nie tylko instalację."
+    },
+    {
+      "slabo": "Czy warto self-hosting?",
+      "lepiej": "Mam trzyosobową firmę i rozważam postawienie własnego czatu z modelem AI zamiast płatnej usługi, bo dane klientów są poufne. Porównaj oba warianty pod kątem bezpieczeństwa, kosztu i pracy po naszej stronie. Dobra odpowiedź to tabela i rekomendacja z uzasadnieniem.",
+      "dlaczego": "Podany powód (poufność) i forma odpowiedzi prowadzą do porównania, które da się wykorzystać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy większej skali dochodzą: kopie zapasowe sprawdzane odtworzeniem, monitoring, łatki bezpieczeństwa i plan na awarię serwera."
+    }
+  ],
+  "powiazane": [
+    "serwer",
+    "vps",
+    "backup",
+    "model-lokalny",
+    "open-source"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Self-hosting (web services)",
+      "url": "https://en.wikipedia.org/wiki/Self-hosting_(web_services)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

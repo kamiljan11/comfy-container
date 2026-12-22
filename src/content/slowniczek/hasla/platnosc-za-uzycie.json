@@ -1,0 +1,55 @@
+{
+  "slug": "platnosc-za-uzycie",
+  "haslo": "rozliczenie za użycie API (pay as you go)",
+  "en": "usage-based billing, API credits",
+  "inaczej": [
+    "pay as you go",
+    "płatność za zużycie",
+    "kredyty API",
+    "koszt za token"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Płacisz tyle, ile faktycznie użyłeś, a nie stałą opłatę miesięczną.",
+  "dluzej": "Przy dostępie do modelu AI przez API zwykle płaci się za liczbę przetworzonych tokenów, czyli kawałków tekstu. Cennik podaje cenę za milion tokenów, często inną dla tekstu wysłanego do modelu i inną dla odpowiedzi. Płatność bywa z góry (kredyty) lub po fakcie. Taki rachunek jest zwykle osobny od abonamentu na czat.",
+  "poCo": "Wiesz, czemu program zasilany AI potrafi kosztować więcej, gdy ma więcej użytkowników, i jak zawczasu ustawić granicę wydatków.",
+  "przyAi": "Zanim podłączysz AI do swojego narzędzia, oszacuj koszt: ile zapytań dziennie, jak długie teksty. Ustaw limit wydatków w panelu i poproś AI o prosty przelicznik, żeby rachunek Cię nie zaskoczył.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Ile to będzie kosztować?",
+      "lepiej": "Planuję czatbota na stronie mojej księgarni. Spodziewam się 200 rozmów dziennie, każda po około 10 wiadomości. Pomóż mi zbudować arkusz do oszacowania miesięcznego kosztu przy rozliczeniu za tokeny: jakie dane mam wpisać, jakie wzory użyć i gdzie znajdę aktualny cennik. Chcę znać wynik w trzech wariantach: mały, średni, duży ruch.",
+      "dlaczego": "Prosisz o arkusz z wariantami, więc dostajesz widełki, a nie jedną liczbę."
+    },
+    {
+      "slabo": "Jak ustawić limit?",
+      "lepiej": "Mam konto w panelu dostawcy modelu AI i podłączyłem je do mojego narzędzia. Boję się, że błąd w programie zużyje wszystkie kredyty. Wyjaśnij, jakie zabezpieczenia kosztów zwykle oferują takie panele i co sprawdzić w moim: limit miesięczny, alerty mailowe, osobne klucze do testów i produkcji.",
+      "dlaczego": "Opisujesz obawę, więc dostajesz listę zabezpieczeń do sprawdzenia w panelu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Koszty obniżają krótsze wejścia, buforowanie powtarzalnych części zapytania i wybór mniejszego modelu do prostszych zadań. Zasady zależą od dostawcy."
+    }
+  ],
+  "powiazane": [
+    "api-modelu",
+    "token",
+    "klucz-api",
+    "limit-uzycia",
+    "abonament"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Pay-as-you-go",
+      "url": "https://en.wikipedia.org/wiki/Pay-as-you-go"
+    },
+    {
+      "nazwa": "Anthropic: Pricing (cennik API Claude)",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

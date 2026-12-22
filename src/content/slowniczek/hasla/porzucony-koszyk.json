@@ -1,0 +1,53 @@
+{
+  "slug": "porzucony-koszyk",
+  "haslo": "porzucony koszyk",
+  "en": "abandoned cart",
+  "inaczej": [
+    "porzucone zamówienie",
+    "odzyskiwanie koszyków"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Klient włożył towary do koszyka w sklepie internetowym i wyszedł bez zakupu.",
+  "dluzej": "To częsta sytuacja: ktoś dodaje produkty, ale nie płaci, bo zobaczył wysoki koszt dostawy, musiał założyć konto albo coś go rozproszyło. Sklep może odzyskać część takich osób, jeśli zna ich adres mailowy: automatycznie wysyła przypomnienie, czasem z drobną zachętą. Czy wolno wysłać taki mail, zależy od zgody klienta i obowiązujących przepisów.",
+  "poCo": "Wiesz, skąd bierze się część utraconej sprzedaży i co sklep może z tym zrobić.",
+  "przyAi": "AI napisze serię przypomnień i pomoże zastanowić się, czemu klienci odchodzą. Przyczyny w swoim sklepie weźmiesz z danych, które jej podasz, bo bez nich zgaduje.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak odzyskać klientów?",
+      "lepiej": "Mam sklep internetowy z ręcznie robioną biżuterią, około 40 zamówień miesięcznie. Z danych widzę, że wiele osób dochodzi do koszyka i odchodzi przy wyborze dostawy. Zaproponuj trzy możliwe przyczyny i prosty sposób sprawdzenia każdej, a potem napisz jeden mail z przypomnieniem do osób, które wyraziły zgodę na wiadomości: do 80 słów, ciepły, bez nacisku.",
+      "dlaczego": "Dajesz dane z obserwacji, więc AI szuka przyczyn w Twoim sklepie, a nie ogólnych."
+    },
+    {
+      "slabo": "Napisz mail o koszyku.",
+      "lepiej": "Napisz serię dwóch maili przypominających o porzuconym koszyku dla mojego sklepu z roślinami doniczkowymi. Pierwszy po godzinie, drugi po dwóch dniach. W drugim chcę zaproponować darmową dostawę, ale dopiero gdy sprawdzę, czy marża na to pozwala, więc zostaw w tym miejscu pole do uzupełnienia. Na końcu każdego maila daj link do rezygnacji, a tematy niech brzmią życzliwie.",
+      "dlaczego": "Dajesz harmonogram i warunek biznesowy, więc seria pasuje do sklepu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Odzyskiwanie wymaga, by sklep znał adres klienta (po podaniu go w kasie albo po zalogowaniu) i miał zgodę na kontakt."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Czas wysyłki i treść sprawdza się testem A/B, a dane o koszykach łączy z systemem analitycznym, by policzyć, ile sprzedaży faktycznie odzyskano."
+    }
+  ],
+  "powiazane": [
+    "koszyk-i-kasa",
+    "sklep-internetowy",
+    "e-mail-marketing",
+    "konwersja",
+    "lejek-sprzedazowy"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Baymard Institute, Cart Abandonment Rate",
+      "url": "https://baymard.com/lists/cart-abandonment-rate"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "administrator-danych",
+  "haslo": "administrator danych i podmiot przetwarzający",
+  "en": "data controller, data processor",
+  "inaczej": [
+    "administrator",
+    "processor",
+    "controller",
+    "podmiot przetwarzający"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Administrator decyduje, po co i jak przetwarza dane osobowe, a podmiot przetwarzający robi to na jego zlecenie.",
+  "dluzej": "To dwie role z RODO. Sklep decyduje, że zbiera adresy klientów do wysyłki, więc jest administratorem. Software house, który hostuje jego bazę albo utrzymuje aplikację z dostępem do tych danych, zwykle działa jako podmiot przetwarzający. Ich relację reguluje umowa powierzenia przetwarzania danych. Role wynikają z faktycznych decyzji, nie z samych nazw w umowie.",
+  "poCo": "Wiesz, kto odpowiada za dane klientów w projekcie i dlaczego software house prosi o podpisanie umowy powierzenia.",
+  "przyAi": "Dostawca AI, któremu wysyłasz dane klientów, też bywa podmiotem przetwarzającym. Przed wklejeniem takich danych do narzędzia sprawdź, czy jest z nim umowa powierzenia.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Czy muszę podpisać umowę powierzenia?",
+      "lepiej": "Prowadzę sklep internetowy, a software house obsługuje mi serwer z bazą klientów. Wyjaśnij prostym językiem, kto w tej sytuacji jest administratorem, a kto podmiotem przetwarzającym, co powinna zawierać umowa powierzenia i na co zwrócić uwagę przed podpisaniem. Daj krótką listę punktów do omówienia z prawnikiem.",
+      "dlaczego": "Podajesz konkretny układ ról i prosisz o punkty do prawnika, więc odpowiedź da się wykorzystać w rozmowie."
+    },
+    {
+      "slabo": "Czy mogę wkleić dane klientów do czatu?",
+      "lepiej": "Chcę, żeby AI pomogło mi uporządkować listę klientów z imionami, mailami i historią zamówień w naszej firmie. Wyjaśnij, czy dostawca takiego czatu w tym przypadku jest podmiotem przetwarzającym, co musi zawierać umowa z nim i czy wystarczy zanonimizować dane. Dopisz, co powinienem sprawdzić w warunkach usługi.",
+      "dlaczego": "Wiążesz pytanie z konkretnym zadaniem, więc dostajesz praktyczną listę kontrolną."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "rodo",
+    "dane-osobowe",
+    "software-house",
+    "nda",
+    "zgodnosc-compliance"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "EUR-Lex: RODO, art. 4 i 28",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "nazwa": "UODO: Urząd Ochrony Danych Osobowych",
+      "url": "https://uodo.gov.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

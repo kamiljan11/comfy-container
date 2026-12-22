@@ -1,0 +1,50 @@
+{
+  "slug": "tryb-offline",
+  "haslo": "tryb offline",
+  "en": "offline mode",
+  "inaczej": [
+    "offline",
+    "offline-first",
+    "działanie bez internetu"
+  ],
+  "czescMowy": "rzecz.",
+  "krotko": "Zdolność aplikacji do działania bez internetu: pokazuje zapisane dane i zapamiętuje zmiany, żeby wysłać je później.",
+  "dluzej": "Aplikacja trzyma kopię potrzebnych danych w pamięci urządzenia, a zmiany wykonane bez sieci zapisuje w kolejce. Gdy internet wraca, wysyła je na serwer i pobiera nowości. Trudność pojawia się, gdy dwie osoby zmienią to samo bez łączności: trzeba z góry ustalić, co wygrywa, czy zmiany się łączą, czy ktoś zdecyduje. Tryb offline to więc dodatkowa funkcja do zaprojektowania i przetestowania, a nie opcja do włączenia.",
+  "poCo": "Wiesz, że „ma działać bez internetu” to osobne wymaganie z konsekwencjami dla kosztu i wyboru technologii.",
+  "przyAi": "Pisząc AI o aplikacji dla ludzi w terenie, wprost wskaż, co ma działać bez sieci i co ma się dziać przy konflikcie zmian. Inaczej AI założy stałe łącze i aplikacja zawiedzie w piwnicy lub w pociągu.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Aplikacja bez internetu.",
+      "lepiej": "Zamawiam aplikację dla techników, którzy sprawdzają urządzenia w piwnicach bez zasięgu. Muszą wypełniać formularze bez internetu, a po powrocie do zasięgu dane mają trafić do systemu. Opisz, jakie decyzje trzeba podjąć (co zapisujemy lokalnie, co przy konflikcie, jak pokazać użytkownikowi, że dane nie zostały jeszcze wysłane) i o co zapytać wykonawcę.",
+      "dlaczego": "Opisujesz sytuację pracy i prosisz o decyzje do podjęcia, więc nie umknie problem konfliktów."
+    },
+    {
+      "slabo": "Co z konfliktem?",
+      "lepiej": "Aplikacja ma tryb offline i dwóch pracowników może zmienić ten sam rekord, zanim aplikacja się zsynchronizuje. Przedstaw trzy proste reguły rozstrzygania (ostatnia zmiana wygrywa, łączenie pól, pytanie użytkownika), z przykładem z magazynu i ryzykiem każdej. Napisz prostym językiem, dla właściciela firmy.",
+      "dlaczego": "Prosisz o opcje z przykładem i ryzykiem, więc możesz podjąć decyzję biznesową."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Trudność to synchronizacja i konflikty. Stosuje się zasadę „ostatni zapis wygrywa”, scalanie pól albo struktury danych zaprojektowane do łączenia zmian (CRDT). Wybór zależy od tego, jaką utratę zmian biznes toleruje."
+    }
+  ],
+  "powiazane": [
+    "pwa",
+    "kolejka",
+    "baza-danych",
+    "spojnosc-danych",
+    "aplikacja-natywna"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Service Worker API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}
