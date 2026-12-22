@@ -1,12 +1,5 @@
 import { useEffect, useRef } from "react";
-
-/**
- * Fields that show the native I-beam. Same list as the `cursor: text` rule in site.css: CSS and TS
- * cannot share a selector, so e2e/cursor.spec.ts checks both sides agree. Selects and checkboxes are
- * not text fields.
- */
-export const TEXT_FIELDS =
-  'input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable]';
+import { attachCursor } from "../lib/cursor";
 
 /**
  * Custom SVG pointer. Once this component has heard a mouse move (html.cursor-on), the stylesheet
@@ -35,44 +28,7 @@ export function Cursor() {
     const el = ptrRef.current;
     if (!el) return;
 
-    let x = 0;
-    let y = 0;
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    // The stylesheet hides the system pointer only under html.cursor-on (site.css). The class goes on
-    // with the first real mouse move, so when this script never runs (a tab left open across a
-    // deploy, a failed chunk, JS off) the visitor keeps the system pointer instead of none at all.
-    const root = document.documentElement;
-    const onMove = (e: MouseEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!root.classList.contains("cursor-on")) {
-        // place it before it becomes visible, or it shows for one frame in the top-left corner
-        cancelAnimationFrame(frame);
-        paint();
-        root.classList.add("cursor-on");
-      }
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const onOver = (e: MouseEvent) => {
-      const t = e.target as Element | null;
-      el.classList.toggle("hovering", !!t?.closest?.("a, button, summary, details"));
-      // over a text field the native I-beam shows where the caret will land;
-      // an arrow drawn on top of it hides exactly that
-      el.classList.toggle("texting", !!t?.closest?.(TEXT_FIELDS));
-    };
-
-    document.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver, { passive: true });
-    return () => {
-      document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      cancelAnimationFrame(frame);
-      root.classList.remove("cursor-on");
-    };
+    return attachCursor(el, document, window);
   }, []);
 
   return (
