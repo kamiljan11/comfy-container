@@ -64,7 +64,7 @@ async function precache(urls) {
     const url = new URL(raw, self.location.origin);
     if (!inScope(url)) continue;
     // already stored: skip it. A visited page is refreshed by page() (network-first), so a later visit
-    // does not download the whole dictionary again (244 pages, ~5 MB).
+    // does not download the whole dictionary again (hundreds of pages, about 20 KB each).
     if (await pages.match(pageKey(url))) continue;
     try {
       const r = await fetch(url, { credentials: "same-origin" });
