@@ -6,4 +6,30 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig();
+/**
+ * Vercel's Skew Protection pins a browser to one deployment through the `__vdpl` cookie, which the
+ * Nitro Vercel preset sets on every page navigation when the project has the feature on. On this
+ * site the cookie went stale in a long-lived browser: the page came from the newest deployment, its
+ * /assets/ requests were pinned to an older one, and the files answered 404 (measured 2026-12-22 in
+ * the owner's browser: 404 with cookies, 200 without; docs/RUNBOOK.md › Okno po deployu).
+ * So: no new `__vdpl` cookie, and one route that deletes a cookie left over from earlier builds.
+ */
+const DROP_SKEW_COOKIE = {
+  src: "/.*",
+  has: [{ type: "header", key: "Sec-Fetch-Dest", value: "document" }],
+  headers: {
+    "Set-Cookie": "__vdpl=; Path=/; Max-Age=0; SameSite=Strict; Secure; HttpOnly",
+  },
+  continue: true,
+};
+
+// The wrapper's type lists only the Nitro options it sets itself (preset, output, cloudflare), but
+// it hands the whole object on to Nitro, which knows `vercel`. Hence the wider type here.
+const nitro: { preset?: string } & Record<string, unknown> = {
+  vercel: {
+    skewProtection: false,
+    config: { routes: [DROP_SKEW_COOKIE] },
+  },
+};
+
+export default defineConfig({ nitro });

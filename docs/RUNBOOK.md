@@ -24,6 +24,12 @@
 - Objaw: zaraz po deployu strona bez stylow albo bez myszki; w konsoli 404 na `/assets/*.css|js`.
   Pomiar 2026-12-22 (curl co 2 s na kamiljan.com): #186 (maly diff) 3 s, #187 (201 hasel + 202 obrazki) ponad 20 s.
   HTML i pliki przychodza wtedy z roznych buildow; przyczyna lezy po stronie hosta, nie w kodzie.
+- Trwale zepsuta strona u jednej osoby (bez stylow, bez skryptow, 404 na `/assets/*` takze dlugo po deployu):
+  stare ciasteczko `__vdpl` (Skew Protection Vercela) przypina jej przegladarke do starego wdrozenia. Sprawdzenie w
+  konsoli: `fetch(plik)` daje 404, `fetch(plik, { credentials: "omit" })` daje 200. Naprawa u tej osoby: wyczyscic dane
+  witryny (klodka przy adresie) albo okno prywatne. Od 2026-12-22 build nie ustawia tego ciasteczka i kasuje stare
+  (`vite.config.ts`); sprawdzenie buildu: `VERCEL_SKEW_PROTECTION_ENABLED=1 VERCEL_DEPLOYMENT_ID=dpl_x NITRO_PRESET=vercel npx vite build`,
+  potem w `.vercel/output/config.json` pierwsza regula ma `Max-Age=0`, a `dpl_x` nie wystepuje.
 - Co robi strona: `src/lib/assetReload.ts` (skrypt w `<head>`, `__root.tsx`) przeladowuje strone sama: po 2 s, 6 s,
   15 s i 30 s, najwyzej 4 razy na 2 minuty (licznik w `sessionStorage["asset-reload"]`). W konsoli: `[asset-reload] ...`.
 - Czego to NIE usuwa: samego okna. Gosc widzi zla strone przez pierwsze 2 s; po 4 nieudanych probach zostaje
