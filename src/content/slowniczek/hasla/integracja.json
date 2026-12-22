@@ -1,0 +1,40 @@
+{
+  "slug": "integracja",
+  "haslo": "integracja systemów",
+  "en": "integration",
+  "inaczej": ["integracja", "połączenie systemów", "system integration"],
+  "czescMowy": "rzecz.",
+  "krotko": "Połączenie dwóch programów tak, żeby same wymieniały między sobą dane.",
+  "dluzej": "Integracja polega na tym, że jeden program wysyła dane do drugiego albo je od niego pobiera, zwykle przez API albo plik. Przykład: zamówienie ze sklepu trafia samo do systemu magazynowego i do księgowości. Trzeba ustalić, które dane i w którą stronę płyną, co przy błędzie i który system ma rację (tzw. źródło prawdy), gdy dane się rozjadą. Dlatego integracja bywa droższa, niż wygląda na spotkaniu.",
+  "poCo": "Umiesz zadać wykonawcy właściwe pytania o integrację: jakie dane, w którą stronę, jak często i co przy błędzie.",
+  "przyAi": "Prosząc AI o integrację, wskaż oba systemy, kierunek danych i to, co ma się stać przy błędzie. Sprawdź w dokumentacji obu usług, czy mają API, bo AI może założyć funkcję, której nie ma.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zintegruj sklep z księgowością.",
+      "lepiej": "Mam sklep na jednej platformie i księgowość w innym programie. Chcę, żeby sprzedaże trafiały do księgowości bez ręcznego przepisywania. Opisz, jakie dane powinny płynąć i w którą stronę, jakie pytania zadać dostawcom obu programów o API i co się powinno stać, gdy zamówienie zostanie zwrócone. Pisz dla osoby nietechnicznej.",
+      "dlaczego": "Wskazujesz oba systemy i przypadek zwrotu, więc dostajesz pytania do dostawców."
+    },
+    {
+      "slabo": "Czy integracja z CRM to duży projekt?",
+      "lepiej": "Software house zaproponował integrację naszej aplikacji z CRM. Chcę przed rozmową ocenić zakres. Wypisz pytania, które powinienem zadać, żeby wycena była uczciwa: ile rodzajów danych, jak często, co przy błędzie, kto utrzymuje połączenie. Dopisz, co zwykle powoduje wzrost kosztów.",
+      "dlaczego": "Dostajesz listę pytań na spotkanie i kryteria oceny wyceny."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Przy integracjach trzeba ustalić spójność danych, ponawianie nieudanych wysyłek i unikanie podwójnego zapisu. Często pomaga warstwa pośrednia, która tłumaczy dane między systemami."
+    }
+  ],
+  "powiazane": ["api", "webhook", "crm", "kontrakt-api", "platforma-automatyzacji"],
+  "zrodla": [
+    {
+      "nazwa": "System integration, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/System_integration"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

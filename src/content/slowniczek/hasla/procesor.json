@@ -1,0 +1,40 @@
+{
+  "slug": "procesor",
+  "haslo": "procesor",
+  "en": "CPU",
+  "inaczej": ["CPU", "jednostka centralna", "układ obliczeniowy"],
+  "czescMowy": "rzecz.",
+  "krotko": "Główny układ komputera, który wykonuje obliczenia i polecenia programów.",
+  "dluzej": "Procesor wykonuje instrukcje programów: liczy, porównuje i przesyła dane między podzespołami. W komputerach osobistych ma zwykle od kilku do kilkunastu rdzeni (w serwerach więcej), a każdy może pracować nad osobnym zadaniem, więc więcej rdzeni pomaga przy wielu zadaniach naraz. Taktowanie mówi, jak szybko pracuje rdzeń, ale nie przesądza o wydajności, bo liczy się też budowa układu. Do liczenia wielu rzeczy jednocześnie, np. grafiki, służy układ graficzny (GPU): osobna karta albo część wbudowana w procesor.",
+  "poCo": "Wiesz, że procesor to nie to samo co RAM czy dysk, i potrafisz sprawdzić, czy komputer spełnia wymagania programu.",
+  "przyAi": "Modele AI uruchamiane lokalnie często działają na procesorze, ale znacznie szybciej na karcie graficznej. Zanim obiecasz sobie lokalne AI na starym laptopie, sprawdź, czy narzędzie w ogóle działa bez dedykowanej karty.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy mój komputer jest za słaby?",
+      "lepiej": "Chcę zainstalować program do montażu wideo. Na stronie producenta piszą o wymaganiach procesora, ale nie wiem, co to znaczy. Jestem początkujący. Pokaż mi krok po kroku, jak sprawdzić procesor w moim komputerze (Windows) i jak porównać go z wymaganiami. Powiedz też, które inne dane warto sprawdzić, poza procesorem.",
+      "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz instrukcję do wykonania."
+    },
+    {
+      "slabo": "Którego laptopa kupić do pracy z AI?",
+      "lepiej": "Pracuję jako księgowa i chcę korzystać z narzędzi AI w przeglądarce, a może kiedyś uruchomić mały model na komputerze. Budżet to 4000 zł. Wyjaśnij, na co patrzeć przy procesorze, pamięci RAM i dysku, i które parametry mają znaczenie tylko przy lokalnych modelach. Zaznacz, czego nie wiesz o aktualnej ofercie sklepów.",
+      "dlaczego": "Zaznaczasz budżet i cel, a niepewność co do aktualnych ofert nazywasz od razu."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Jeden rdzeń potrafi czasem prowadzić dwa wątki naraz (np. Hyper-Threading), ale program musi sam dzielić pracę na wątki, żeby z tego skorzystać. Wiele zadań AI działa na GPU, bo wykonuje bardzo dużo podobnych obliczeń równolegle."
+    }
+  ],
+  "powiazane": ["ram", "dysk", "gpu", "model-lokalny", "serwer"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Central processing unit",
+      "url": "https://en.wikipedia.org/wiki/Central_processing_unit"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

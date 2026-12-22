@@ -1,0 +1,44 @@
+{
+  "slug": "komunikat-o-bledzie",
+  "haslo": "komunikat o błędzie",
+  "en": "error message",
+  "inaczej": ["error", "wiadomość o błędzie"],
+  "czescMowy": "rzecz.",
+  "krotko": "Tekst, w którym program mówi, co poszło nie tak i gdzie.",
+  "dluzej": "Gdy aplikacja albo strona nie może czegoś wykonać, często wyświetla lub zapisuje komunikat o przyczynie: rodzaj błędu, miejsce, czasem numer. Wygląda groźnie, ale to najlepsza wskazówka, jaką masz, bo zawiera dokładną treść zamiast wrażenia, że „coś się zepsuło”. Najważniejsze, żeby skopiować go w całości, razem z kilkoma wierszami powyżej.",
+  "poCo": "Zamiast panikować, kopiujesz komunikat i wiesz, że to konkretna wskazówka do naprawy.",
+  "przyAi": "Wklejony do czatu komunikat pozwala AI znaleźć przyczynę zamiast zgadywać. Dołącz też, co robiłeś tuż przed błędem i co miało się stać.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Nie działa.",
+      "lepiej": "Robię prostą stronę z pomocą AI i nie znam się na programowaniu. Po kliknięciu „Wyślij” pojawił się komunikat, który wklejam niżej w całości. Tuż przed tym wpisałem imię i adres e-mail. Wyjaśnij zwykłym językiem, co on oznacza, i podaj kroki naprawy po jednym, żebym po każdym mógł sprawdzić, czy pomogło.",
+      "dlaczego": "Dajesz całą treść i swój ostatni krok, więc AI widzi to, co Ty."
+    },
+    {
+      "slabo": "Pojawił się błąd, co robić?",
+      "lepiej": "Dostałem od wykonawcy aplikację do rezerwacji i po zalogowaniu widzę komunikat o błędzie, który przepisuję niżej. Napisz, czy to coś, co mogę naprawić sam, na przykład zmieniając ustawienia, czy powinienem zgłosić to wykonawcy. Jeśli to drugie, ułóż krótkie zgłoszenie: co robiłem, co zobaczyłem i o co proszę.",
+      "dlaczego": "Prosisz o decyzję, czy naprawiać samemu, i o gotowe zgłoszenie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W programach błąd ma zwykle typ, treść i ślad miejsc w kodzie, przez które przeszedł (traceback). Wklejaj go w całości, razem z linią, która go wywołała."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W systemach produkcyjnych komunikaty trafiają do logów i monitoringu. Użytkownik widzi wersję przyjazną, a szczegóły techniczne zostają w logach, żeby nie ujawniać wnętrza systemu."
+    }
+  ],
+  "powiazane": ["blad-skladni", "traceback", "logi", "bug", "kod-statusu-http"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Error message",
+      "url": "https://en.wikipedia.org/wiki/Error_message"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

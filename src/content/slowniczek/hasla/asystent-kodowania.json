@@ -1,0 +1,46 @@
+{
+  "slug": "asystent-kodowania",
+  "haslo": "asystent kodowania (Cursor, Copilot, Claude Code)",
+  "en": "coding assistant",
+  "inaczej": ["AI coding assistant", "Cursor", "GitHub Copilot", "Claude Code"],
+  "czescMowy": "rzecz.",
+  "krotko": "Program z AI, który podpowiada, pisze i poprawia kod razem z Tobą w edytorze albo w terminalu.",
+  "dluzej": "Asystent kodowania łączy model językowy z dostępem do Twojego projektu. Część narzędzi uzupełnia pojedyncze linie podczas pisania, inne czytają wiele plików, zmieniają je i uruchamiają polecenia, a Ty zatwierdzasz zmiany. Model widzi tylko tyle, ile zmieści się w jego kontekście, więc o dużym projekcie wie fragmentarycznie. Narzędzia różnią się zakresem działania, ceną i tym, gdzie trafia Twój kod.",
+  "poCo": "Umiesz wybrać narzędzie do swojego zadania i wiesz, że jego propozycje trzeba sprawdzić, uruchomić i przejrzeć, zanim trafią do prawdziwego programu.",
+  "przyAi": "Asystentowi daj cel, ograniczenia i sposób sprawdzenia wyniku, a zmiany przeglądaj jak pracę nowego pracownika. Sprawdź w ustawieniach, czy Twój kod jest używany do trenowania modeli.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napraw mi ten błąd.",
+      "lepiej": "Pracuję nad stroną rezerwacji w Next.js i po kliknięciu „Zapisz” dostaję błąd 500. Poniżej wklejam komunikat i plik z formularzem. Znajdź przyczynę, zaproponuj najmniejszą poprawkę i wyjaśnij, co zmieniasz i dlaczego. Powiedz, jak mam sprawdzić, że działa. Nie zmieniaj plików poza tym formularzem.",
+      "dlaczego": "Dajesz kontekst, granice zmian i sposób sprawdzenia."
+    },
+    {
+      "slabo": "Który asystent kodowania wybrać?",
+      "lepiej": "Jestem właścicielem małej firmy, nie programistą, ale chcę zbudować z AI proste narzędzie wewnętrzne do rozliczeń. Porównaj rodzaje asystentów kodowania: tych w edytorze i tych w terminalu. Powiedz, który jest łatwiejszy dla początkującego, jakie jest ryzyko, że zepsuje projekt, i jak się przed tym chronić (kopie, git). Nie podawaj cen, tylko wskaż, gdzie je sprawdzić.",
+      "dlaczego": "Wskazujesz poziom wiedzy i obawę, a ceny sprawdzasz u dostawców, bo szybko się zmieniają."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych projektach asystent potrzebuje pliku z zasadami projektu, testów i przeglądu zmian przez drugą osobę. Bez tego błędy w wielu plikach narastają niezauważone."
+    }
+  ],
+  "powiazane": [
+    "ai-assisted-coding",
+    "vibe-coding",
+    "plik-instrukcji-agenta",
+    "code-review",
+    "git"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "GitHub Copilot, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/GitHub_Copilot"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

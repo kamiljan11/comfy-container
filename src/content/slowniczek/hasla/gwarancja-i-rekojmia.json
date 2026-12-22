@@ -1,0 +1,41 @@
+{
+  "slug": "gwarancja-i-rekojmia",
+  "haslo": "gwarancja i rękojmia",
+  "en": "statutory warranty, commercial guarantee",
+  "inaczej": ["rękojmia za wady", "gwarancja jakości"],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa sposoby, w jakie wykonawca odpowiada za wady oddanego programu: rękojmia wynika z przepisów, gwarancja z umowy.",
+  "dluzej": "Rękojmia to odpowiedzialność za wady wynikająca z kodeksu cywilnego, a jej zakres umowa między firmami może ograniczyć. Gwarancja to dodatkowe, dobrowolne zobowiązanie wykonawcy, np. „bezpłatnie poprawiamy błędy przez 12 miesięcy”, a jej warunki wpisuje on do umowy. Obie mogą występować razem, więc trzeba w umowie opisać, jak się do siebie mają. Sprawdź też, co jest wadą (np. niezgodność ze specyfikacją), jak ją zgłosić i co gwarancję wyłącza.",
+  "poCo": "Wiesz, o co pytać przy odbiorze i co zapisać w umowie, zamiast zakładać, że błędy naprawią za darmo.",
+  "przyAi": "AI może streścić zapis o gwarancji i podpowiedzieć pytania, ale nie zastąpi prawnika. Wklej fragment umowy i poproś o listę niejasności, które wyjaśnisz z wykonawcą.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Co znaczy ten zapis?",
+      "lepiej": "Wklejam niżej zapis o gwarancji z umowy na aplikację. Jestem właścicielem małej firmy, nie prawnikiem. Wyjaśnij prostym językiem, co obiecuje wykonawca, czego nie obejmuje i jakie trzy rzeczy są niejasne. Przygotuj z tego pytania, z którymi pójdę do prawnika, bo ocenę prawną zostawiam jemu.",
+      "dlaczego": "Prosisz o niejasności, a nie o wyrok, więc dostajesz pytania do prawnika."
+    },
+    {
+      "slabo": "Porównaj gwarancje.",
+      "lepiej": "Mam dwie oferty na stronę firmową. Jedna daje 6 miesięcy gwarancji, druga 12, ale z wyłączeniem zmian wprowadzonych przez innych. Zestaw je w tabeli: okres, co jest wadą, jak zgłosić, co wyłącza, co po okresie. Dopisz, o co zapytać każdego wykonawcę, żeby porównać je uczciwie.",
+      "dlaczego": "Prosisz o tabelę z tymi samymi kryteriami, więc porównanie jest uczciwe."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": [
+    "wsparcie-powdrozeniowe",
+    "protokol-odbioru",
+    "zgloszenie-bledu",
+    "sla",
+    "prawnik-it"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Kodeks cywilny (ISAP)",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19640160093"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

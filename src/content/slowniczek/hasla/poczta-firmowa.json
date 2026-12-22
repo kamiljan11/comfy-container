@@ -1,0 +1,44 @@
+{
+  "slug": "poczta-firmowa",
+  "haslo": "poczta firmowa",
+  "en": "business email",
+  "inaczej": ["e-mail firmowy", "adres firmowy", "skrzynka firmowa"],
+  "czescMowy": "rzecz.",
+  "krotko": "Adres e-mail z nazwą Twojej firmy po znaku @, na przykład biuro@twojafirma.pl, zamiast adresu z darmowego serwisu.",
+  "dluzej": "Po znaku @ stoi Twoja domena, zwykle ta sama co w adresie strony, więc klient od razu widzi, od kogo jest wiadomość. Taką pocztę dostaniesz od firmy, która trzyma Twoją stronę, albo od dużego dostawcy poczty, zwykle za miesięczną opłatą. Możesz mieć kilka skrzynek oraz wspólne adresy, na przykład kontakt@, które odbiera cała ekipa. Poczta firmowa wymaga też wpisów w ustawieniach domeny, dzięki którym wiadomości rzadziej trafiają do spamu.",
+  "poCo": "Wiesz, czym różni się adres firmowy od prywatnego, i co zamówić, gdy firma ma wyglądać wiarygodnie.",
+  "przyAi": "AI napisze wiadomość do klienta, ale wysyła się ona z Twojego adresu. Poproś o wersję do przeczytania i wyślij ją sam. Zanim połączysz pocztę z narzędziem AI, sprawdź, jakie wiadomości ono zobaczy.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Chcę mieć maila firmowego.",
+      "lepiej": "Prowadzę jednoosobową firmę stolarską i piszę do klientów z prywatnego adresu na darmowym serwisie. Chcę adres z nazwą firmy, na przykład biuro@mojastolarnia.pl. Porównaj proste sposoby, żeby go mieć (poczta u firmy, która trzyma moją stronę, albo duży dostawca poczty), z wadami i zaletami każdego. Napisz, gdzie sprawdzić aktualny cennik. Pisz bez żargonu.",
+      "dlaczego": "Podajesz sytuację i prosisz o porównanie, więc łatwo wybierzesz rozwiązanie."
+    },
+    {
+      "slabo": "Moje maile trafiają do spamu.",
+      "lepiej": "Wysyłam oferty z adresu firmowego i odbiorcy mówią, że trafiają do spamu. Mam pocztę u firmy, która trzyma moją stronę. Wypisz po kolei, co sprawdzić: ustawienia przy nazwie strony, które potwierdzają, że wiadomości pochodzą ode mnie, treść wiadomości i liczbę odbiorców naraz. Do każdego punktu napisz, gdzie to zobaczyć w panelu i co zrobić, gdy coś jest nie tak.",
+      "dlaczego": "Prosisz o listę kontrolną z miejscem sprawdzenia, więc dostajesz kroki do wykonania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Poczta potrzebuje rekordów DNS: MX kieruje przychodzące wiadomości do serwera pocztowego, a wpisy TXT (SPF, DKIM, DMARC) pomagają odbiorcom uznać Twoje wiadomości za wiarygodne."
+    }
+  ],
+  "powiazane": ["rekord-dns", "panel-hostingowy", "phishing", "hosting", "2fa"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Email hosting service",
+      "url": "https://en.wikipedia.org/wiki/Email_hosting_service"
+    },
+    {
+      "nazwa": "Wikipedia: MX record",
+      "url": "https://en.wikipedia.org/wiki/MX_record"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

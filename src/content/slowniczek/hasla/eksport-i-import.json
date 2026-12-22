@@ -1,0 +1,48 @@
+{
+  "slug": "eksport-i-import",
+  "haslo": "eksport i import danych",
+  "en": "data export, import",
+  "inaczej": ["export", "import", "wczytanie pliku", "pobranie danych"],
+  "czescMowy": "rzecz.",
+  "krotko": "Eksport to wyjęcie danych z programu do pliku, a import to wczytanie takiego pliku do programu.",
+  "dluzej": "Program przechowuje Twoje dane po swojemu. Eksport zamienia je w plik, który da się otworzyć gdzie indziej, na przykład w tabelę zapisaną jako zwykły tekst (CSV), którą otworzy arkusz kalkulacyjny. Import robi odwrotnie: wczytuje plik i zapisuje jego zawartość w programie. Po drodze dane mogą się zmienić, bo polskie litery, daty i kolumny bywają odczytane inaczej, niż je zapisano. Dlatego po imporcie trzeba obejrzeć kilka wierszy.",
+  "poCo": "Wiesz, że przy zmianie programu albo firmy możesz zabrać swoje dane, i wiesz, o co poprosić dostawcę.",
+  "przyAi": "AI potrafi przerobić plik z eksportu na układ wymagany przy imporcie, ale zna tylko to, co mu wkleisz. Sprawdź wynik na kilku wierszach i zastanów się, czy dane klientów można w ogóle wkleić do czatu.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Przenieś klientów do nowego programu.",
+      "lepiej": "Prowadzę gabinet i do tej pory trzymałam klientów w arkuszu. Przechodzę na program do rezerwacji, który przyjmuje import z pliku CSV. Wklejam niżej pierwsze pięć wierszy arkusza (z wymyślonymi nazwiskami) i listę kolumn, których wymaga nowy program. Zaproponuj, jak przestawić kolumny, i wypisz, co sprawdzić po imporcie.",
+      "dlaczego": "Dajesz przykład i wymagany układ, więc AI zaproponuje konkretne przekształcenie."
+    },
+    {
+      "slabo": "Chcę mieć kopię moich danych ze sklepu.",
+      "lepiej": "Mam sklep internetowy i nie chcę zależeć od jednego dostawcy. Wypisz, jakie dane warto regularnie eksportować (zamówienia, klienci, produkty), w jakich formatach zwykle da się je pobrać i jak sprawdzić, że plik jest kompletny. Odpowiedz listą, bo wydrukuję ją jako kontrolkę.",
+      "dlaczego": "Podajesz powód i formę, więc dostajesz listę do odhaczania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Przy imporcie ważne są kodowanie znaków (najczęściej UTF-8), znak rozdzielający kolumny i format dat. Ich pomyłka daje „krzaczki” zamiast polskich liter albo przestawione daty."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Duże importy robi się partiami i tak, by dało się je cofnąć, żeby błąd w środku pliku nie zostawił bazy w połowie zmienionej."
+    }
+  ],
+  "powiazane": ["csv", "wymiana-plikowa-csv", "backup", "migracja-danych", "vendor-lock-in"],
+  "zrodla": [
+    {
+      "nazwa": "RFC 4180: format CSV",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180"
+    },
+    {
+      "nazwa": "Wikipedia: Comma-separated values",
+      "url": "https://en.wikipedia.org/wiki/Comma-separated_values"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

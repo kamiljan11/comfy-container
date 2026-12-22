@@ -1,0 +1,35 @@
+{
+  "slug": "workflow",
+  "haslo": "workflow",
+  "en": "workflow",
+  "inaczej": ["przepływ pracy", "proces krok po kroku"],
+  "czescMowy": "rzecz.",
+  "krotko": "Ustalona kolejność kroków, którymi praca przechodzi od początku do końca.",
+  "dluzej": "Workflow opisuje, co dzieje się po kolei: co uruchamia pracę, kto albo co wykonuje każdy krok, od czego zależy następny krok i kiedy sprawa jest skończona. Może wykonywać go człowiek, program albo oba naraz. Przypomina przepis kulinarny, ale przepis zwykle nie mówi, co zrobić, gdy coś pójdzie nie tak, a dobrze opisany workflow mówi.",
+  "poCo": "Umiesz rozpisać swoją powtarzalną pracę na kroki, więc łatwiej ją zlecić człowiekowi albo zautomatyzować.",
+  "przyAi": "Gdy AI proponuje „workflow”, dostajesz listę kroków do oceny. Sprawdź, czy zna Twój start, koniec i miejsca, w których człowiek ma zatwierdzić wynik, zanim pójdzie dalej.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zrób mi workflow do obsługi maili.",
+      "lepiej": "Prowadzę małą firmę szkoleniową i dostaję około 30 maili dziennie: pytania o terminy, zapisy i faktury. Rozpisz workflow obsługi tych maili: co uruchamia pracę, jakie są kroki, które z nich mogę oddać AI, a gdzie sam muszę zatwierdzić odpowiedź. Chcę listę numerowaną, do wklejenia w notatki zespołu.",
+      "dlaczego": "Podajesz sytuację, wynik i miejsca kontroli, więc dostajesz plan, który da się wdrożyć."
+    },
+    {
+      "slabo": "Zautomatyzuj mi fakturowanie.",
+      "lepiej": "Jestem freelancerką i co miesiąc wystawiam faktury ręcznie po zakończonym projekcie. Opisz workflow od momentu „projekt zamknięty” do „faktura wysłana i opłacona”, z podziałem na kroki robione ręcznie i kroki do automatyzacji. Na końcu zapytaj mnie, czego nie wiesz o moich narzędziach.",
+      "dlaczego": "Początek i koniec procesu są nazwane, a pytania uzupełniają luki."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["automatyzacja-procesow", "platforma-automatyzacji", "agent-ai", "no-code"],
+  "zrodla": [
+    {
+      "nazwa": "Workflow, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Workflow"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

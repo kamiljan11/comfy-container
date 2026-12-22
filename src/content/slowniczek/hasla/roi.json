@@ -1,0 +1,40 @@
+{
+  "slug": "roi",
+  "haslo": "ROI",
+  "en": "return on investment",
+  "inaczej": ["zwrot z inwestycji", "stopa zwrotu"],
+  "czescMowy": "skrót",
+  "krotko": "Wskaźnik pokazujący, ile zyskujesz na wydatku w porównaniu z tym, ile go kosztował.",
+  "dluzej": "ROI liczy się tak: korzyść minus koszt, a wynik dzielisz przez koszt. Jeśli wdrożenie kosztuje 20 000 zł i w roku daje oszczędności 30 000 zł, ROI wynosi 50 procent. Wynik zależy od okresu i od tego, co wliczysz: licencje, utrzymanie, czas pracowników. Nie mówi nic o ryzyku ani o korzyściach, których nie da się wycenić w złotówkach.",
+  "poCo": "Wiesz, jak sprawdzić, czy wdrożenie AI albo nowa strona się opłacą, i potrafisz zapytać, z jakich założeń wziął się czyjś wynik.",
+  "przyAi": "Poproś AI o policzenie ROI, ale podaj swoje liczby i okres. Zapytaj też, jakich kosztów brakuje w rachunku. Bez danych AI wymyśli założenia, które będą wyglądały wiarygodnie.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy to się opłaci?",
+      "lepiej": "Prowadzę sklep i rozważam chatbota do obsługi klientów za 400 zł miesięcznie. Dziś dwie osoby spędzają około 40 godzin tygodniowo na odpowiadaniu na te same pytania, a godzina kosztuje mnie 35 zł. Policz ROI w skali roku według wzoru (korzyść minus koszt) podzielone przez koszt, pokaż rachunek krok po kroku i wypisz, jakich kosztów mogłem nie uwzględnić, na przykład wdrożenia czy poprawiania odpowiedzi. Ma być zrozumiałe dla osoby bez finansów.",
+      "dlaczego": "Własne liczby, wzór i prośba o brakujące koszty dają rachunek do sprawdzenia."
+    },
+    {
+      "slabo": "Oceń ofertę na stronę.",
+      "lepiej": "Software house proponuje nową stronę za 18 000 zł. Prowadzę firmę usługową i dziś strona daje mi średnio 10 zapytań miesięcznie, a co czwarte kończy się zleceniem, na którym zarabiam około 2 000 zł. Pokaż trzy scenariusze (ostrożny, realistyczny, optymistyczny) wzrostu liczby zapytań i dla każdego policz ROI po 12 miesiącach. Zaznacz wyraźnie, że to scenariusze, a nie prognoza.",
+      "dlaczego": "Trzy scenariusze pokazują wrażliwość wyniku na założenia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "ROI nie uwzględnia wartości pieniądza w czasie. Do tego służy wartość bieżąca netto (NPV). Prostszy okres zwrotu mówi, po jakim czasie wydatek się odrobi, ale też pomija wartość pieniądza w czasie."
+    }
+  ],
+  "powiazane": ["kpi", "mvp", "estymacja", "saas", "time-and-material"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Return on investment",
+      "url": "https://en.wikipedia.org/wiki/Return_on_investment"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "wyzwalacz-i-akcja",
+  "haslo": "wyzwalacz i akcja",
+  "en": "trigger, action",
+  "inaczej": ["trigger", "action", "zdarzenie startowe"],
+  "czescMowy": "rzecz.",
+  "krotko": "Wyzwalacz to zdarzenie, które uruchamia automatyzację, a akcja to rzecz, którą automatyzacja wtedy robi.",
+  "dluzej": "Automatyzacja w narzędziach takich jak n8n, Make czy Zapier zaczyna się od wyzwalacza: nowy e-mail, wypełniony formularz, godzina na zegarze, wiadomość od innej usługi. Potem następuje jedna akcja albo ich ciąg: zapisz wiersz w arkuszu, wyślij wiadomość, poproś AI o streszczenie. Wyzwalacz tylko czeka na zdarzenie, pracę wykonują akcje. Jeśli wyzwalacz uruchomi się dwa razy dla tego samego zdarzenia, akcje mogą wykonać się dwa razy.",
+  "poCo": "Potrafisz opisać automatyzację jednym zdaniem w rodzaju „gdy X, zrób Y” i od razu widzisz, czego jeszcze brakuje.",
+  "przyAi": "Najlepszy opis automatyzacji dla AI zaczyna się od wyzwalacza i listy akcji. Dopisz, co ma się stać przy błędzie i gdy to samo zdarzenie przyjdzie dwa razy.",
+  "kategoria": "budowanie-z-ai",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zautomatyzuj mi maile.",
+      "lepiej": "Prowadzę małe biuro rachunkowe. Chcę, żeby gdy klient wypełni formularz kontaktowy na stronie (wyzwalacz), jego dane trafiły do arkusza, a ja dostała powiadomienie e-mailem (akcje). Użyję n8n. Rozpisz krok po kroku: jaki wyzwalacz, jakie akcje i co ustawić w każdej. Zakładaj, że to moja pierwsza automatyzacja.",
+      "dlaczego": "Nazywasz wyzwalacz i akcje, więc dostajesz plan do zbudowania."
+    },
+    {
+      "slabo": "Automatyzacja wysyła dwa razy to samo.",
+      "lepiej": "Moja automatyzacja w Make wysyła klientowi dwa e-maile z potwierdzeniem na jedno zamówienie. Wyzwalaczem jest nowy wiersz w arkuszu. Opisz możliwe przyczyny (podwójne uruchomienie wyzwalacza, edycja wiersza, dwa włączone scenariusze) i wskaż, jak je sprawdzić w historii uruchomień, zanim cokolwiek zmienię.",
+      "dlaczego": "Podajesz wyzwalacz i objaw, więc przyczyny są dopasowane do przypadku."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wyzwalacz może działać przez webhook (usługa sama powiadamia) albo przez odpytywanie (narzędzie co jakiś czas sprawdza zmiany). Pierwszy reaguje szybciej, drugi bywa prostszy w ustawieniu."
+    }
+  ],
+  "powiazane": ["webhook", "scenariusz-automatyzacji", "automatyzacja-procesow", "polling", "cron"],
+  "zrodla": [
+    {
+      "nazwa": "n8n, dokumentacja",
+      "url": "https://docs.n8n.io/"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

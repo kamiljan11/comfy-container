@@ -1,0 +1,40 @@
+{
+  "slug": "ram",
+  "haslo": "RAM",
+  "en": "RAM",
+  "inaczej": ["pamięć operacyjna", "pamięć RAM", "pamięć robocza"],
+  "czescMowy": "skrót",
+  "krotko": "Szybka pamięć komputera na to, co program robi w tej chwili, tracona po wyłączeniu.",
+  "dluzej": "RAM to szybka pamięć robocza: tu program trzyma dane, z którymi aktualnie pracuje. Jest dużo szybsza od dysku, ale znika po wyłączeniu komputera, więc to, co chcesz zachować, musi trafić na dysk. Gdy RAM się kończy, system zaczyna korzystać z wolniejszego dysku albo zamyka programy i komputer zwalnia. Ilość RAM-u i pojemność dysku to więc dwie różne liczby w opisie komputera.",
+  "poCo": "Wiesz, że „za mało pamięci” dotyczy zwykle RAM-u, a nie miejsca na dysku, i potrafisz przeczytać wymagania programu.",
+  "przyAi": "Uruchamiając model AI lokalnie, sprawdzasz, ile pamięci potrzebuje. Wynik zależy od rozmiaru modelu, a pamięć karty graficznej to często osobne ograniczenie, czasem ważniejsze niż RAM.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Ile RAM-u potrzebuję?",
+      "lepiej": "Mam laptop z Windowsem i 8 GB RAM-u, używam go do pracy w przeglądarce, arkuszy i wideorozmów. Komputer często zwalnia. Wyjaśnij prostym językiem, czy winien jest RAM, i jak sprawdzić jego użycie w moim systemie. Potem powiedz, czy dołożenie pamięci pomoże, a kiedy lepiej szukać przyczyny gdzie indziej.",
+      "dlaczego": "Opisujesz sprzęt i objaw, więc odpowiedź jest diagnozą, nie ogólnikiem."
+    },
+    {
+      "slabo": "Czy mój komputer uciągnie model lokalny?",
+      "lepiej": "Chcę uruchomić model AI na swoim komputerze. Mam 16 GB RAM-u i kartę graficzną, której pamięci jeszcze nie sprawdziłem. Napisz, jakie dwie liczby muszę sprawdzić i jak, a potem wyjaśnij, od czego zależy, ile pamięci zajmie model. Zaznacz, czego nie da się ocenić bez konkretnego modelu.",
+      "dlaczego": "Prosisz o to, co sprawdzić, i o uczciwe granice odpowiedzi."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Model uruchamiany lokalnie musi się zmieścić w pamięci. Jego liczby (wagi) często się kwantyzuje, czyli zapisuje mniej dokładnie, by zajmowały mniej miejsca kosztem jakości odpowiedzi. Na karcie graficznej liczy się jej własna pamięć."
+    }
+  ],
+  "powiazane": ["dysk", "procesor", "gpu", "model-lokalny", "kwantyzacja"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Random-access memory",
+      "url": "https://en.wikipedia.org/wiki/Random-access_memory"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

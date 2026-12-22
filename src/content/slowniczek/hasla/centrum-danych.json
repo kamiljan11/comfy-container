@@ -1,0 +1,35 @@
+{
+  "slug": "centrum-danych",
+  "haslo": "centrum danych (data center)",
+  "en": "data center",
+  "inaczej": ["data center", "DC"],
+  "czescMowy": "rzecz.",
+  "krotko": "Budynek pełen komputerów, w którym działają usługi internetowe i modele AI.",
+  "dluzej": "Centrum danych to obiekt z rzędami serwerów, zasilaniem awaryjnym, chłodzeniem i szybkimi łączami do internetu. Gdy wysyłasz wiadomość do czatu, twoje zapytanie trafia do takiego obiektu, gdzie model liczy odpowiedź na wyspecjalizowanych procesorach. Sprzęt zużywa dużo prądu i wytwarza ciepło, które trzeba odprowadzić, dlatego o energii i wodzie dla centrów danych mówi się w kontekście rozwoju AI.",
+  "poCo": "Rozumiesz, skąd biorą się wiadomości o zużyciu prądu przez AI i gdzie fizycznie mieszkają Twoje dane, gdy używasz usług w chmurze.",
+  "przyAi": "Gdy zapytanie leci do chmury, trafia do czyjegoś centrum danych, w jakimś kraju. Dla danych firmy sprawdź w regulaminie usługi, gdzie są przetwarzane. Dla porównania kosztów energii pytaj o liczby ze źródła, nie z pamięci AI.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dlaczego AI zużywa tyle prądu?",
+      "lepiej": "Czytam w wiadomościach, że firmy od AI budują wielkie centra danych. Wyjaśnij prostym językiem, po co im tyle energii: co dokładnie robi komputer, gdy odpowiada na moje pytanie, i czemu trenowanie modelu to co innego niż zadawanie pytań. Podaj, które liczby warto sprawdzić w źródłach, bo nie chcę powtarzać nieprawdziwych cyfr.",
+      "dlaczego": "Prosisz o mechanizm i o ostrożność z liczbami, więc odpowiedź nie sypie niezweryfikowanymi cyframi."
+    },
+    {
+      "slabo": "Gdzie są moje dane w chmurze?",
+      "lepiej": "Firma używa narzędzia AI w chmurze do streszczania dokumentów. Napisz mi listę pytań do dostawcy o centra danych: w jakim kraju przetwarzają dane, czy mogę wybrać region, kto ma do nich dostęp i jak długo je przechowują. Dodaj, gdzie w dokumentach dostawcy szukać odpowiedzi.",
+      "dlaczego": "Dostajesz konkretną listę pytań do dostawcy."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["chmura", "gpu", "hosting", "serwer", "trenowanie-modelu"],
+  "zrodla": [
+    {
+      "nazwa": "Data center, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Data_center"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

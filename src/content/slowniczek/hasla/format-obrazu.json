@@ -1,0 +1,44 @@
+{
+  "slug": "format-obrazu",
+  "haslo": "format obrazu (JPG, PNG, WebP)",
+  "en": "JPG, PNG, WebP",
+  "inaczej": ["format pliku graficznego", "JPEG", "rozszerzenie obrazu"],
+  "czescMowy": "rzecz.",
+  "krotko": "Sposób zapisu zdjęcia lub grafiki w pliku. Od niego zależy rozmiar pliku i to, czy tło może być przezroczyste.",
+  "dluzej": "JPG dobrze mieści zdjęcia w małym pliku, ale zapis gubi część szczegółów i nie ma przezroczystości. PNG zachowuje ostre krawędzie, napisy i logotypy oraz pozwala na przezroczyste tło, ale zdjęcia w nim są duże. WebP to nowszy format, który zwykle daje mniejszy plik przy podobnej jakości i obsługuje przezroczystość. Zapis do formatu stratnego, jak JPG, przy mocnej kompresji widocznie pogarsza obraz.",
+  "poCo": "Dobierasz format do zadania: JPG do zdjęć, PNG do logo, WebP do strony, która ma się szybko ładować.",
+  "przyAi": "Generatory obrazów oddają pliki w różnych formatach, a strony i serwisy mają limity rozmiaru. Napisz, gdzie obraz trafi, i poproś o odpowiedni format oraz rozmiar. Zbyt duży plik wgrywany do czatu może zostać odrzucony.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zmień zdjęcie na mniejsze.",
+      "lepiej": "Prowadzę sklep internetowy z ceramiką i mam 40 zdjęć produktów w PNG, każde po kilka megabajtów, przez co strona wolno się ładuje. Wyjaśnij, na jaki format warto je zamienić i dlaczego, jak ustawić jakość, żeby nie było widać różnicy, i podaj prosty sposób na zrobienie tego hurtem na komputerze z Windowsem. Pisz krótko, krok po kroku.",
+      "dlaczego": "Podajesz liczby i system, więc dostajesz instrukcję dopasowaną do siebie."
+    },
+    {
+      "slabo": "Zrób logo.",
+      "lepiej": "Potrzebuję logo mojej pracowni jogi do dwóch zastosowań: na stronie na białym tle i na ciemnej koszulce. Zanim wygenerujesz obraz, powiedz, w jakim formacie powinienem je dostać, żeby tło było przezroczyste, i jak sprawdzić, czy plik je ma. Potem przygotuj opis: prosty znak lotosu, dwa kolory, bez drobnych detali.",
+      "dlaczego": "Pytasz o format przed generowaniem, więc nie dostaniesz logo z białym tłem do wycinania."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "SVG to format wektorowy: opisuje kształty, nie piksele, więc logo skaluje się bez utraty ostrości. Na strony wchodzi też AVIF, a obrazy warto ładować w rozmiarze dopasowanym do ekranu."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W dużej skali obrazy obsługuje CDN, a wiele z nich zmienia format i rozmiar w locie. Rozmiar obrazów wpływa na Core Web Vitals, zwłaszcza na czas pokazania największego elementu."
+    }
+  ],
+  "powiazane": ["generowanie-obrazu", "upscaling", "cdn", "core-web-vitals", "zdjecie-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Typy obrazów w internecie",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

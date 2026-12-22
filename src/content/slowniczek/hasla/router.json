@@ -1,0 +1,40 @@
+{
+  "slug": "router",
+  "haslo": "router",
+  "en": "router",
+  "inaczej": ["ruter", "domowy router", "modem-router"],
+  "czescMowy": "rzecz.",
+  "krotko": "Urządzenie, które łączy Twoje urządzenia w domu lub firmie z internetem i kieruje między nimi ruch.",
+  "dluzej": "Router przekazuje dane między siecią lokalną (komputery, telefony, drukarki) a internetem. Zwykle rozdziela też adresy urządzeniom w domu i działa jako prosty firewall, czyli zapora, która nie wpuszcza niechcianych połączeń z zewnątrz. W domu często jest połączony z Wi-Fi w jednej obudowie, a modem, który łączy z dostawcą, bywa osobnym urządzeniem. Jego ustawienia i oprogramowanie trzeba aktualizować, bo stare wersje mają znane luki.",
+  "poCo": "Wiesz, gdzie szukać przyczyny, gdy cała sieć nie działa, i dlaczego warto zmienić fabryczne hasło do panelu routera.",
+  "przyAi": "Przy problemach z siecią AI poda instrukcję, ale nie zna Twojego modelu. Podaj markę i model routera oraz to, co widzisz na ekranie, i nie wprowadzaj zmian, których skutku nie rozumiesz.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak ustawić router?",
+      "lepiej": "Dostałem od dostawcy internetu nowy router i nie wiem, co ustawić. Jestem początkujący i chcę bezpiecznej sieci w domu. Napisz krótką listę pierwszych ustawień (hasło do panelu, nazwa i hasło Wi-Fi, aktualizacja), a przy każdym wytłumacz, po co ono jest. Powiedz też, jak wrócić do ustawień fabrycznych, gdybym coś popsuł.",
+      "dlaczego": "Prosisz o powody i drogę powrotną, więc nie boisz się zmieniać ustawień."
+    },
+    {
+      "slabo": "Jak sprawdzić, kto jest w mojej sieci?",
+      "lepiej": "Mam wrażenie, że ktoś korzysta z mojego Wi-Fi. Wyjaśnij, jak w panelu routera zobaczyć listę podłączonych urządzeń, jak odróżnić moje od obcych i co zrobić, jeśli znajdę nieznane. Pisz prostym językiem i podaj, jakie informacje z panelu mam Ci wkleić, żebyś mógł mi pomóc.",
+      "dlaczego": "Prosisz o instrukcję i o to, co wkleić, więc rozmowa ma konkretny następny krok."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Router zamienia adresy lokalne na jeden publiczny (translacja adresów, NAT), dlatego urządzenia w domu nie są widoczne z internetu bez dodatkowych ustawień, jak przekierowanie portów."
+    }
+  ],
+  "powiazane": ["wi-fi", "firewall", "vpn", "localhost", "przekierowanie"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Router (computing)",
+      "url": "https://en.wikipedia.org/wiki/Router_(computing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

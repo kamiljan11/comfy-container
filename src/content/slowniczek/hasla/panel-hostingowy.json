@@ -1,0 +1,44 @@
+{
+  "slug": "panel-hostingowy",
+  "haslo": "panel hostingowy",
+  "en": "hosting control panel",
+  "inaczej": ["cPanel", "DirectAdmin", "panel klienta hostingu"],
+  "czescMowy": "rzecz.",
+  "krotko": "Strona, na którą logujesz się u firmy trzymającej Twoją stronę internetową, żeby zarządzać pocztą, plikami i ustawieniami.",
+  "dluzej": "Firma, która wynajmuje Ci miejsce na stronę internetową (hosting), zwykle daje też panel: stronę z ikonami do ważnych czynności. Popularne są cPanel i DirectAdmin, a wiele firm ma własne panele. W panelu założysz skrzynkę e-mail na adres swojej firmy, wgrasz pliki strony, zrobisz kopię na wszelki wypadek i zajrzysz do ustawień adresu strony. Dostęp do panelu daje dużą władzę nad stroną, więc hasło chroń tak jak hasło do banku.",
+  "poCo": "Wiesz, gdzie szukać, gdy trzeba założyć adres e-mail, sprawdzić wolne miejsce albo dać dostęp wykonawcy.",
+  "przyAi": "Czat AI nie widzi Twojego panelu i nie zna jego wyglądu. Opisz, jak się nazywa i jakie ikony widzisz, a poprowadzi Cię krok po kroku. Hasła do panelu nie wklejaj do czatu.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Jak założyć maila na stronie?",
+      "lepiej": "Mam małą firmę i stronę wynajętą u firmy hostingowej, z dostępem do panelu cPanel. Chcę założyć skrzynkę biuro@mojafirma.pl. Poprowadź mnie krok po kroku: jakiej ikony szukać, co wpisać w którym polu i jak potem sprawdzić, że poczta działa. Nie jestem informatykiem, więc napisz każdy krok osobno.",
+      "dlaczego": "Podajesz panel, cel i poziom wiedzy, więc kroki są dopasowane do tego, co widzisz."
+    },
+    {
+      "slabo": "Daj dostęp programiście do hostingu.",
+      "lepiej": "Zlecam freelancerowi poprawki na mojej stronie i muszę dać mu dostęp do panelu hostingowego. Napisz, jak zrobić to bezpiecznie: czy założyć mu osobne konto zamiast przekazywać moje hasło, do czego dać dostęp, a co zostawić, i jak go potem odebrać. Dodaj krótką wiadomość, którą mogę mu wysłać.",
+      "dlaczego": "Prosisz o bezpieczny sposób i gotową wiadomość, więc od razu możesz działać."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W typowym panelu są też menedżer plików, bazy danych, certyfikat HTTPS i zadania cykliczne (cron)."
+    }
+  ],
+  "powiazane": ["hosting", "backup", "poczta-firmowa", "rekord-dns", "domena-dns-tls"],
+  "zrodla": [
+    {
+      "nazwa": "cPanel, dokumentacja",
+      "url": "https://docs.cpanel.net/"
+    },
+    {
+      "nazwa": "Wikipedia: cPanel",
+      "url": "https://en.wikipedia.org/wiki/CPanel"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

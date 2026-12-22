@@ -1,0 +1,40 @@
+{
+  "slug": "zgloszenie-bledu",
+  "haslo": "zgłoszenie błędu",
+  "en": "bug report",
+  "inaczej": ["raport o błędzie", "zgłoszenie problemu"],
+  "czescMowy": "rzecz.",
+  "krotko": "Opis problemu w programie na tyle dokładny, żeby ktoś inny mógł go powtórzyć i naprawić.",
+  "dluzej": "Programista naprawia to, co potrafi odtworzyć. Dobre zgłoszenie podaje: co chciałeś zrobić, co się stało, co powinno się stać, kroki prowadzące do błędu, miejsce i czas, urządzenie z przeglądarką oraz zrzut ekranu lub nagranie. Zgłoszenie „nie działa” wymusza dopytywanie i wydłuża naprawę. Takie zgłoszenia trafiają zwykle do systemu zgłoszeń (ticketów).",
+  "poCo": "Zgłaszasz błędy tak, że wykonawca naprawia je za pierwszym podejściem, a nie po trzech dopytaniach.",
+  "przyAi": "AI ułoży chaotyczne notatki w czytelne zgłoszenie i dopyta o brakujące szczegóły. Treść komunikatu o błędzie wklej dosłownie, bo model nie zgadnie, co dokładnie Ci się wyświetliło.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Formularz nie działa.",
+      "lepiej": "Prowadzę sklep internetowy zrobiony przez zewnętrzną firmę. Klient napisał, że nie mógł wysłać zamówienia. Wklejam jego wiadomość i moje notatki. Zrób z tego zgłoszenie błędu dla wykonawcy: co robił, co się stało, czego oczekiwał, kroki, urządzenie, godzina. Jeśli czegoś brakuje, zadaj mi pytania, zanim napiszesz.",
+      "dlaczego": "Podajesz materiał i pozwalasz dopytać, więc zgłoszenie jest kompletne."
+    },
+    {
+      "slabo": "Jak to zgłosić?",
+      "lepiej": "Moja aplikacja po kliknięciu „Zapisz” pokazuje czerwony komunikat, którego tekst wklejam niżej. Jestem osobą nietechniczną i wykonawca prosił o dokładne zgłoszenie. Poprowadź mnie krok po kroku: jakie informacje zebrać, jak zrobić zrzut ekranu i jak podać, kiedy to się stało. Na koniec złóż z tego gotowy mail.",
+      "dlaczego": "Prosisz o prowadzenie krok po kroku i gotowy mail, więc nic nie pominiesz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Zgłoszenia mają priorytet (np. krytyczny, wysoki, niski), z którym umowa lub SLA wiąże czas reakcji. O wadze błędu decyduje skutek dla biznesu, a nie trudność naprawy."
+    }
+  ],
+  "powiazane": ["ticket", "bug", "traceback", "sla", "logi"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Bug tracking system",
+      "url": "https://en.wikipedia.org/wiki/Bug_tracking_system"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

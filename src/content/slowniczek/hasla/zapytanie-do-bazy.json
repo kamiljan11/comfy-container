@@ -1,0 +1,48 @@
+{
+  "slug": "zapytanie-do-bazy",
+  "haslo": "zapytanie do bazy",
+  "en": "database query",
+  "inaczej": ["query", "kwerenda", "zapytanie SQL"],
+  "czescMowy": "rzecz.",
+  "krotko": "Polecenie, w którym program pyta bazę danych o konkretne dane albo prosi o ich zapisanie lub zmianę.",
+  "dluzej": "Baza danych sama niczego nie podaje, trzeba jej napisać, o co chodzi: z której tabeli, jakie wiersze, w jakiej kolejności. Taki opis to zapytanie, najczęściej w języku SQL. Baza je wykonuje i zwraca wynik. Zapytanie o tę samą informację można ułożyć tak, że baza przejrzy całą tabelę, albo tak, że trafi od razu w potrzebne wiersze, i czas wykonania bywa wtedy bardzo różny.",
+  "poCo": "Rozumiesz, że wolna strona często czeka na bazę, i potrafisz poprosić o sprawdzenie konkretnego zapytania.",
+  "przyAi": "AI chętnie pisze zapytania SQL, ale nie widzi Twoich danych ani rozmiaru tabel. Zanim uruchomisz zapytanie zmieniające dane, poproś o objaśnienie, co zrobi, i wypróbuj je na kopii.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Napisz zapytanie, które pokaże klientów.",
+      "lepiej": "Mam sklep internetowy z tabelami „klienci” (id, email) i „zamowienia” (id, klient_id, data_zamowienia, kwota). Chcę listę klientów, którzy w ostatnich 90 dniach złożyli więcej niż dwa zamówienia, bo wyślę im podziękowanie. Napisz zapytanie SQL do PostgreSQL i wyjaśnij prostym językiem, co robi każda część. Wynik ma zawierać e-mail i liczbę zamówień, od największej.",
+      "dlaczego": "Podajesz tabele, kolumny, cel i kształt wyniku, więc AI nie musi zgadywać."
+    },
+    {
+      "slabo": "Strona z zamówieniami wolno się ładuje.",
+      "lepiej": "Prowadzę mały sklep, a lista zamówień w panelu ładuje się kilkanaście sekund. Wklejam niżej zapytanie, które ją zasila, i opis tabeli. Wskaż możliwe przyczyny (na przykład brak indeksu, pobieranie wszystkich kolumn) i zaproponuj poprawkę razem ze sposobem sprawdzenia, czy pomogła. Pisz tak, żebym mógł to przekazać programiście.",
+      "dlaczego": "Dajesz materiał do analizy i prosisz o sposób sprawdzenia, więc diagnoza da się zweryfikować."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Plan wykonania zapytania (polecenie EXPLAIN) pokazuje, czy baza użyła indeksu, czy czytała całą tabelę. Od niego zaczyna się szukanie przyczyny wolnego zapytania."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Częsty błąd to zapytanie w pętli, osobne dla każdego wiersza wyniku (problem N+1). Jedno zapytanie z łączeniem tabel bywa wielokrotnie szybsze."
+    }
+  ],
+  "powiazane": ["baza-danych", "sql", "indeksy", "baza-relacyjna", "sql-injection"],
+  "zrodla": [
+    {
+      "nazwa": "PostgreSQL, dokumentacja: Queries",
+      "url": "https://www.postgresql.org/docs/current/queries.html"
+    },
+    {
+      "nazwa": "Wikipedia: Query language",
+      "url": "https://en.wikipedia.org/wiki/Query_language"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

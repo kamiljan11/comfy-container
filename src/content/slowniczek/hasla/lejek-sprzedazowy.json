@@ -1,0 +1,40 @@
+{
+  "slug": "lejek-sprzedazowy",
+  "haslo": "lejek sprzedażowy",
+  "en": "sales funnel",
+  "inaczej": ["lejek marketingowy", "lejek zakupowy", "funnel"],
+  "czescMowy": "rzecz.",
+  "krotko": "Model etapów, przez które przechodzi człowiek od pierwszego kontaktu z ofertą do zakupu.",
+  "dluzej": "Lejek pokazuje, że na każdym etapie część osób odpada, więc na dole zostaje mniej osób niż na górze. Etapy mogą wyglądać tak: zobaczył reklamę, wszedł na stronę, zostawił kontakt, kupił. Patrząc na liczby z każdego etapu, widzisz, gdzie tracisz najwięcej ludzi. To uproszczony obraz: prawdziwa droga klienta bywa kręta, ludzie wracają i pomijają etapy.",
+  "poCo": "Wiesz, gdzie szukać problemu, gdy sprzedaż spada: na wejściu, w trakcie czy przy zakupie, i rozumiesz, o co chodzi w ofercie marketingowej z „lejkiem”.",
+  "przyAi": "Opisz AI swój lejek etapami i podaj liczby, jeśli je masz. AI pomoże wskazać, który etap poprawić, ale to ty dostarczasz dane, bo samo nie widzi twojej strony ani sprzedaży.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dlaczego nikt nie kupuje w moim sklepie?",
+      "lepiej": "Prowadzę sklep z ręcznie robioną ceramiką. W zeszłym miesiącu miałam 3 000 wejść na stronę, 300 osób dodało coś do koszyka, a kupiło 24. Rozpisz to jako lejek sprzedażowy, wskaż, na którym etapie tracę najwięcej osób w stosunku do pozostałych, i podaj po trzy możliwe przyczyny oraz sposób sprawdzenia każdej. Pisz prostym językiem.",
+      "dlaczego": "Liczby z etapów pozwalają AI wskazać konkretne miejsce, zamiast radzić ogólnie."
+    },
+    {
+      "slabo": "Zaplanuj lejek dla kursu.",
+      "lepiej": "Jestem trenerką i chcę sprzedawać kurs online. Zaproponuj lejek w pięciu etapach od pierwszego kontaktu do zakupu, z krótkim opisem, co dzieje się na każdym etapie i jaką liczbę warto na nim śledzić. Dodaj uwagę, w czym ten model upraszcza rzeczywistość, bo część osób wraca po tygodniach.",
+      "dlaczego": "Prośba o liczbę do śledzenia i o ograniczenia modelu daje plan, który da się sprawdzić."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W narzędziach analitycznych lejek buduje się ze zdarzeń, na przykład wejście na stronę, kliknięcie przycisku i zakup. Odsetek osób, które przechodzą z jednego kroku do kolejnego, to konwersja między etapami."
+    }
+  ],
+  "powiazane": ["konwersja", "lead", "cta", "landing-page", "google-analytics"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Purchase funnel",
+      "url": "https://en.wikipedia.org/wiki/Purchase_funnel"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "timeout",
+  "haslo": "timeout",
+  "wymowa": "tajm-aut",
+  "inaczej": ["limit czasu", "przekroczenie czasu", "request timed out"],
+  "czescMowy": "rzecz.",
+  "krotko": "Limit czasu oczekiwania: jeśli odpowiedź nie nadejdzie w tym czasie, program przestaje czekać i zgłasza błąd.",
+  "dluzej": "Gdy program prosi o coś inny serwis, nie może czekać w nieskończoność. Ustawia się więc maksymalny czas, po którym program rezygnuje i zgłasza przekroczenie czasu. Taki błąd mówi tylko, że odpowiedź nie przyszła na czas. Serwis mógł być przeciążony, sieć wolna albo zadanie zbyt duże. Możliwe, że po drugiej stronie operacja i tak się wykonała.",
+  "poCo": "Wiesz, że timeout to brak odpowiedzi w czasie, a nie jasne „nie”, więc przed ponowieniem sprawdzasz, czy poprzednia próba się nie wykonała.",
+  "przyAi": "Zapytania do modeli AI trwają od sekund do minut, a funkcje w chmurze mają limity czasu. Gdy automatyzacja ucina długą odpowiedź AI, sprawdź limit czasu, podziel zadanie na mniejsze części albo ustaw ponawianie z kontrolą.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Wywala się po chwili.",
+      "lepiej": "Mam automatyzację w narzędziu no-code, która wysyła do AI długie dokumenty do streszczenia. Przy większych plikach dostaję błąd „request timed out”. Wyjaśnij, co to znaczy, i podaj trzy sposoby, od najprostszego: dłuższy limit czasu, dzielenie dokumentu na części, ustawienie ponowienia. Przy każdym napisz, co może pójść źle.",
+      "dlaczego": "Opisujesz narzędzie i skalę zadania, więc AI proponuje rozwiązania do Twojej automatyzacji."
+    },
+    {
+      "slabo": "Dodaj ponawianie.",
+      "lepiej": "Jestem programistą małego sklepu i integracja z firmą kurierską czasem kończy się przekroczeniem czasu. Nie wiem, czy paczka została wtedy zamówiona. Zaproponuj obsługę takiego błędu bez zamawiania dwóch kurierów: czy sprawdzać status przed ponowieniem, czy użyć klucza idempotencji. Wyjaśnij krótko dlaczego i pokaż przykład w Pythonie.",
+      "dlaczego": "Opisujesz ryzyko podwójnej operacji, więc AI proponuje bezpieczne ponawianie."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Często są osobne limity na nawiązanie połączenia i na czekanie na odpowiedź. Po przekroczeniu czasu zwykle ponawia się próbę z coraz dłuższą przerwą."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W łańcuchu usług limity czasu powinny maleć w głąb, inaczej wywołanie wewnętrzne wciąż trwa, gdy całe żądanie już zakończyło się błędem. Pomagają wyłącznik awaryjny (circuit breaker) i idempotentne ponawianie."
+    }
+  ],
+  "powiazane": [
+    "ponawianie-z-odczekiwaniem",
+    "opoznienie",
+    "idempotencja",
+    "serverless",
+    "circuit-breaker"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Timeout (computing)",
+      "url": "https://en.wikipedia.org/wiki/Timeout_(computing)"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22",
+  "en": "timeout"
+}

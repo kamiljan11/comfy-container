@@ -1,0 +1,41 @@
+{
+  "slug": "freelancer",
+  "haslo": "freelancer",
+  "en": "freelancer",
+  "wymowa": "frilanser",
+  "inaczej": ["wolny strzelec", "niezależny wykonawca"],
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba, która pracuje na własny rachunek i bierze zlecenia, zamiast być pracownikiem jednej firmy.",
+  "dluzej": "Przy oprogramowaniu freelancer to zwykle jedna osoba, często prowadząca jednoosobową firmę, która robi projekt lub jego część. Masz z nią bezpośredni kontakt i zwykle mniejszy narzut kosztów niż w firmie z biurem. Ryzyko leży w tym, że cała wiedza o projekcie bywa w jednej głowie: urlop, choroba albo zniknięcie wykonawcy zatrzymują pracę, a nowa osoba długo wdraża się w cudzy kod.",
+  "poCo": "Wiesz, o co zapytać przed zleceniem: kto ma dostęp do kodu, co się dzieje przy chorobie wykonawcy i komu przypadają prawa do wyniku.",
+  "przyAi": "Freelancer też może pisać kod z AI, więc zapytaj, jak sprawdza wynik (testy, przegląd), zanim go odda. AI pomoże ci ułożyć pytania do wykonawcy i szkic punktów umowy, a prawnik niech je sprawdzi.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak sprawdzić freelancera?",
+      "lepiej": "Chcę zlecić stronę z rezerwacjami freelancerowi i nie znam się na IT. Przygotuj listę 10 pytań do niego przed podpisaniem umowy: o doświadczenie, sposób przekazania kodu, dostęp do konta hostingowego, zastępstwo przy chorobie i prawa do wyniku. Napisz je prostym językiem i przy każdym dodaj zdanie, jaka odpowiedź powinna mnie uspokoić, a jaka zaniepokoić.",
+      "dlaczego": "Podajesz sytuację i kryterium oceny, więc pytania mają ocenę odpowiedzi."
+    },
+    {
+      "slabo": "Napisz umowę z freelancerem.",
+      "lepiej": "Zamawiam u freelancera prosty sklep internetowy i chcę mieć pewność, że po zakończeniu pracy kod i dostępy będą moje. Wypisz punkty, które powinny znaleźć się w umowie: zakres, termin, przekazanie kodu źródłowego, dostępy, prawa autorskie, poprawki po odbiorze. Zaznacz, które z nich warto pokazać prawnikowi. To szkic do rozmowy z prawnikiem, nie gotowa umowa.",
+      "dlaczego": "Wskazanie, że to szkic dla prawnika, nastawia AI na listę punktów zamiast pewnego tekstu prawnego."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Wiedza o projekcie skupiona w jednej osobie to ryzyko zwane „bus factor”: liczba osób, których utrata zatrzymałaby projekt. Przy freelancerze wynosi jeden, więc zapisz dokumentację i dostęp do repozytorium w umowie."
+    }
+  ],
+  "powiazane": ["software-house", "outsourcing", "repozytorium", "prawa-autorskie", "fixed-price"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Freelancer",
+      "url": "https://en.wikipedia.org/wiki/Freelancer"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

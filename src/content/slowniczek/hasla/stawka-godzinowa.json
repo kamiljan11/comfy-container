@@ -1,0 +1,35 @@
+{
+  "slug": "stawka-godzinowa",
+  "haslo": "stawka godzinowa",
+  "en": "hourly rate",
+  "inaczej": ["stawka za godzinę", "cena roboczogodziny"],
+  "czescMowy": "rzecz.",
+  "krotko": "Cena za godzinę pracy jednej osoby, zwykle inna dla każdej roli w zespole.",
+  "dluzej": "Przy rozliczeniu za czas pracy (Time & Material) koszt to liczba przepracowanych godzin razy stawka. Stawki różnią się zależnie od roli i doświadczenia: programista, tester, analityk, kierownik projektu. Wycena za stałą kwotę bywa też zbudowana z godzin i stawek, tylko ryzyko przekroczenia bierze wykonawca. Sama stawka nie mówi, ile kosztuje projekt, bo tańsza godzina z dłuższą pracą może wyjść drożej. Sprawdź, czy stawka jest netto i co obejmuje, na przykład spotkania.",
+  "poCo": "Porównujesz oferty po łącznym koszcie i liczbie godzin, a nie tylko po cenie za godzinę.",
+  "przyAi": "AI może przyspieszyć pracę zespołu, ale to wykonawca decyduje, czy przełoży się to na mniej godzin w wycenie. Zapytaj wprost, jak używane narzędzia AI wpływają na liczbę godzin.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Która oferta tańsza?",
+      "lepiej": "Mam dwie oferty na aplikację. Pierwsza: 180 zł za godzinę i 300 godzin. Druga: 220 zł za godzinę i 220 godzin. Policz łączny koszt netto obu i wypisz, czego z samych liczb nie wiem: co obejmują godziny, czy ceny to netto, kto bierze ryzyko, gdy godzin będzie więcej. Podaj pytania do wykonawców.",
+      "dlaczego": "Podajesz liczby i prosisz o niewiadome, więc nie oceniasz samą stawką."
+    },
+    {
+      "slabo": "Czemu różne stawki?",
+      "lepiej": "W ofercie widzę różne stawki dla programisty, testera i kierownika projektu. Prowadzę małą firmę i zamawiam to po raz pierwszy. Wyjaśnij prostym językiem, skąd biorą się różnice, ile osób każdej roli zwykle jest potrzebnych w małym projekcie i o co zapytać, żeby nie płacić za pracę, której nie potrzebuję.",
+      "dlaczego": "Opisujesz swoją sytuację, więc wyjaśnienie dotyczy małego projektu."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["time-and-material", "fixed-price", "estymacja", "widelki", "budzet-projektu"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia, Time and materials",
+      "url": "https://en.wikipedia.org/wiki/Time_and_materials"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

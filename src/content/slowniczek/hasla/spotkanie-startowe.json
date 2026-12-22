@@ -1,0 +1,35 @@
+{
+  "slug": "spotkanie-startowe",
+  "haslo": "spotkanie startowe",
+  "en": "kickoff meeting",
+  "inaczej": ["kickoff", "kick-off"],
+  "czescMowy": "rzecz.",
+  "krotko": "Pierwsze spotkanie klienta z zespołem wykonawcy, na którym uzgadniacie cele, role, zasady współpracy i najbliższe kroki.",
+  "dluzej": "Na kickoffie wszyscy słyszą to samo w tym samym czasie: po co jest projekt i co będzie sukcesem, jaki jest zakres i czego w nim nie ma, kto co robi i kto decyduje, jak często się komunikujecie i co dzieje się w pierwszych tygodniach. Ustala się też, jakie dostępy i materiały dostarcza klient. Spotkanie nie zastępuje umowy ani specyfikacji, ale porządkuje wspólne rozumienie, więc ustalenia warto zapisać i rozesłać po nim.",
+  "poCo": "Przychodzisz z gotową listą spraw i unikasz nieporozumień, które inaczej wychodzą w połowie projektu.",
+  "przyAi": "Przed spotkaniem poproś AI o listę pytań i materiałów do przygotowania, a po nim wklej notatki i poproś o spisanie ustaleń, otwartych pytań i osób odpowiedzialnych. Terminy sprawdź z uczestnikami.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Jak się przygotować?",
+      "lepiej": "Za tydzień mam spotkanie startowe z firmą, która zbuduje mi aplikację do zamówień. Jestem właścicielem małej firmy cateringowej. Przygotuj listę: co mam przynieść (materiały, dostępy, decyzje), jakie pytania zadać o zasady współpracy i co chcę ustalić, zanim wyjdę ze spotkania. Pisz prostym językiem.",
+      "dlaczego": "Opisujesz firmę i cel, więc lista dotyczy Twojej sytuacji."
+    },
+    {
+      "slabo": "Spisz ustalenia.",
+      "lepiej": "Wklejam moje luźne notatki ze spotkania startowego z wykonawcą. Uporządkuj je w trzy części: ustalenia, pytania, na które nie ma jeszcze odpowiedzi, i kto co robi do kiedy. Brakujące daty lub osoby zaznacz jako niejasne, zamiast zgadywać. Wynik ma być gotowy do wysłania uczestnikom do potwierdzenia.",
+      "dlaczego": "Każesz zaznaczyć braki zamiast zgadywać, więc ustalenia są wiarygodne."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["zakres", "interesariusz", "harmonogram", "spoc", "brief"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Kickoff meeting",
+      "url": "https://en.wikipedia.org/wiki/Kickoff_meeting"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

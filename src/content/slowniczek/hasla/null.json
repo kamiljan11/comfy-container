@@ -1,0 +1,48 @@
+{
+  "slug": "null",
+  "haslo": "null",
+  "en": "null, undefined",
+  "inaczej": ["undefined", "brak wartości", "None"],
+  "czescMowy": "rzecz.",
+  "krotko": "Wartość oznaczająca, że czegoś tu nie ma: pole jest puste albo jeszcze nie ustawione.",
+  "dluzej": "W programie „brak” też jest wartością. Zero to liczba, pusty tekst to tekst, a null mówi: w tym miejscu nic nie ma. JavaScript ma dodatkowo undefined, czyli „nikt tego jeszcze nie ustawił”. Błąd „cannot read properties of undefined” pojawia się, gdy program próbuje wziąć coś z miejsca, w którym nic nie ma, na przykład imię z klienta, którego nie wczytano.",
+  "poCo": "Gdy na ekranie widzisz „null” albo „undefined”, wiesz, że jakieś dane nie dotarły na miejsce. To wskazówka, gdzie szukać, a nie tajemnicza awaria.",
+  "przyAi": "To jedno z najczęstszych słów w błędach wklejanych do czatu AI. Dopisz, co powinno być w tym miejscu i skąd dane miały przyjść, a AI szybciej znajdzie, czemu jest tam pusto.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Strona pokazuje undefined.",
+      "lepiej": "Mam sklep zrobiony z pomocą AI i na karcie produktu zamiast ceny widzę słowo „undefined”. Dzieje się tak tylko przy produktach dodanych wczoraj. Wyjaśnij prostym językiem, co to znaczy i gdzie mogą brakować dane, a potem zaproponuj poprawkę, która pokaże „cena wkrótce”, gdy ceny nie ma. Kod karty wklejam niżej.",
+      "dlaczego": "Podajesz, kiedy błąd występuje i co ma się pokazać zamiast niego, więc AI celuje w przyczynę."
+    },
+    {
+      "slabo": "Co to null?",
+      "lepiej": "Prowadzę małą wypożyczalnię i dostałem od programisty arkusz, w którym część komórek ma napis NULL. Wyjaśnij, czym NULL różni się od zera i od pustego tekstu, i powiedz, jak liczyć średnią cenę, żeby takie wiersze nie psuły wyniku. Daj krótki przykład na pięciu wierszach.",
+      "dlaczego": "Konkretny cel liczenia i przykład sprawiają, że wyjaśnienie dotyczy Twojej sytuacji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "W JavaScripcie null i undefined to dwie różne wartości, w Pythonie jest None. W bazach SQL NULL znaczy „nieznane”, więc porównania z nim działają inaczej niż z zerem."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Kod chroni się przed brakiem wartości: operator ?. (optional chaining), wartości domyślne, a w TypeScript tryb strictNullChecks wychwytuje takie błędy przed uruchomieniem."
+    }
+  ],
+  "powiazane": ["typ-danych", "zmienna", "bug", "traceback", "baza-danych"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: null",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null"
+    },
+    {
+      "nazwa": "MDN: undefined",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

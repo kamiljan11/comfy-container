@@ -1,0 +1,39 @@
+{
+  "slug": "dane-osobowe",
+  "haslo": "dane osobowe i wrażliwe",
+  "en": "personal data, PII",
+  "inaczej": ["PII", "dane wrażliwe", "dane szczególnych kategorii"],
+  "czescMowy": "rzecz.",
+  "krotko": "Wszystko, po czym można rozpoznać konkretną osobę, a wśród nich szczególnie chronione informacje, na przykład o zdrowiu.",
+  "dluzej": "Dane osobowe to każda informacja o rozpoznawalnej osobie: imię i nazwisko, adres, telefon, e-mail, numer PESEL, a czasem też zestaw danych, który pozwala ją zidentyfikować. RODO wyróżnia szczególne kategorie, potocznie „wrażliwe”, między innymi dane o zdrowiu, poglądach politycznych, wyznaniu, pochodzeniu etnicznym, życiu seksualnym, dane genetyczne i biometryczne służące do rozpoznania osoby. Ich przetwarzanie podlega zaostrzonym zasadom.",
+  "poCo": "Wiesz, co przed wklejeniem do czatu trzeba zamienić na bezosobowe oznaczenia, a co w ogóle nie powinno tam trafiać.",
+  "przyAi": "Zanim wkleisz do czatu umowę, maila albo listę klientów, usuń albo zamień imiona, numery i adresy. Pytania zadasz tak samo, a dane osób trzecich zostają u Ciebie.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Podsumuj tę rozmowę z klientem: Jan Kowalski, PESEL...",
+      "lepiej": "Pracuję w biurze obsługi klienta i mam do streszczenia rozmowę z klientem. Zamieniłem imię i nazwisko na „Klient A”, usunąłem numer telefonu i adres. Streść poniższy tekst w pięciu punktach i wypisz otwarte sprawy do załatwienia. Tekst wklejam niżej.",
+      "dlaczego": "Dane osobowe zostały zamienione na oznaczenia przed wysłaniem, a zadanie jest jasne."
+    },
+    {
+      "slabo": "Czy mogę wkleić listę klientów do AI?",
+      "lepiej": "Prowadzę sklep internetowy i mam arkusz z imionami, e-mailami i historią zamówień klientów. Chcę, żeby AI pomogło mi znaleźć najczęstsze powody zwrotów. Powiedz, które kolumny usunąć lub zamienić na oznaczenia typu „Klient 1” przed wklejeniem i jak sprawdzić w ustawieniach narzędzia, czy moje rozmowy są używane do uczenia modeli. Podaj, co jeszcze powinienem sprawdzić w sprawie RODO.",
+      "dlaczego": "Prosisz o plan ochrony danych przed wklejeniem, więc nie naprawiasz szkody po fakcie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["rodo", "anonimizacja", "prywatnosc-w-czacie", "wyciek-danych"],
+  "zrodla": [
+    {
+      "nazwa": "RODO, tekst rozporządzenia (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "nazwa": "UODO, strona urzędu",
+      "url": "https://uodo.gov.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

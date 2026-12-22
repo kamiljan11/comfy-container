@@ -1,0 +1,39 @@
+{
+  "slug": "wi-fi",
+  "haslo": "Wi-Fi",
+  "en": "Wi-Fi",
+  "czescMowy": "rzecz.",
+  "krotko": "Bezprzewodowe połączenie urządzeń z domową lub firmową siecią i internetem.",
+  "dluzej": "Wi-Fi przesyła dane drogą radiową między urządzeniem a routerem, który łączy je z internetem. Zasięg i prędkość zależą od odległości, ścian, liczby urządzeń i od sąsiednich sieci, które się nawzajem zakłócają. Router nadaje zwykle w dwóch pasmach, czyli zakresach fal, oznaczonych 2,4 i 5: pierwsze sięga dalej, drugie jest szybsze z bliska. Kabel do routera bywa stabilniejszy niż Wi-Fi, na przykład przy wideorozmowach.",
+  "poCo": "Wiesz, że słabe Wi-Fi i wolny internet to dwie różne sprawy, i potrafisz sprawdzić, gdzie jest problem.",
+  "przyAi": "Czat z AI i narzędzia działające w przeglądarce zrywają połączenie przy niestabilnej sieci, czasem w połowie odpowiedzi. Jeśli AI się zacina, sprawdź najpierw sieć, zanim zaczniesz zmieniać pytania.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Internet mi nie działa.",
+      "lepiej": "Pracuję z domu i podczas wideorozmów obraz się zacina, choć wskaźnik Wi-Fi pokazuje pełny zasięg. Router stoi w drugim pokoju. Podaj prostym językiem, jak sprawdzić, czy problemem jest Wi-Fi, czy łącze od dostawcy (np. test prędkości po kablu i po Wi-Fi). Potem zaproponuj trzy najtańsze zmiany do wypróbowania, po kolei.",
+      "dlaczego": "Opisujesz objaw i układ mieszkania, więc dostajesz plan sprawdzenia."
+    },
+    {
+      "slabo": "Jak zabezpieczyć sieć w mojej firmie?",
+      "lepiej": "Mam małe biuro z pięcioma osobami i jedną siecią Wi-Fi, do której logują się też goście. Napisz prostą listę ustawień, które zmniejszą ryzyko: hasło, szyfrowanie, osobna sieć dla gości, aktualizacja routera. Przy każdym punkcie wskaż, gdzie zwykle to się ustawia, i zaznacz, że różni producenci nazywają te opcje inaczej.",
+      "dlaczego": "Prosisz o ustawienia i uczciwą uwagę o różnicach, więc nie szukasz opcji, która nie istnieje."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Wi-Fi jest zdefiniowane rodziną standardów IEEE 802.11. Nowsze wersje zwiększają przepustowość i lepiej radzą sobie z wieloma urządzeniami, ale zasięg nadal ogranicza fizyka fal radiowych."
+    }
+  ],
+  "powiazane": ["router", "vpn", "firewall", "opoznienie"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Wi-Fi",
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

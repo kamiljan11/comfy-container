@@ -1,0 +1,44 @@
+{
+  "slug": "warunek-if-else",
+  "haslo": "warunek if/else",
+  "en": "conditional, if/else",
+  "inaczej": ["instrukcja warunkowa", "jeśli-to", "if else"],
+  "czescMowy": "rzecz.",
+  "krotko": "Reguła w programie: jeśli coś jest spełnione, zrób jedno, a w przeciwnym razie drugie.",
+  "dluzej": "Program sprawdza warunek, czyli pytanie z odpowiedzią tak lub nie, i wybiera jedną z dwóch dróg. Na przykład: jeśli koszyk ma więcej niż 200 zł, dostawa jest darmowa, w przeciwnym razie płatna. Warunki można układać jeden po drugim i łączyć słowami „i” oraz „lub”. Narzędzia do automatyzacji mają to samo zwykle w formie okienka z regułami, często pod inną nazwą.",
+  "poCo": "Potrafisz opisać regułę tak, że da się ją zamienić w kod albo automatyzację: jakie warunki, jaki wynik i co robić, gdy nic nie pasuje.",
+  "przyAi": "AI dobrze zamienia reguły na kod, o ile podasz wszystkie przypadki, także „w przeciwnym razie”. Czytając wyjaśnienie logiki od AI, sprawdź, czy wartości graniczne, na przykład równo 200 zł, trafiają tam, gdzie chcesz.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób rabat dla stałych klientów.",
+      "lepiej": "Prowadzę sklep z kawą i chcę automatycznie naliczać rabat w koszyku. Zasady: klient z kontem i co najmniej trzema zamówieniami dostaje 10 procent, pozostali nic. Zapisz to jako warunek jeśli/w przeciwnym razie i wypisz przypadki graniczne, na przykład dokładnie trzy zamówienia albo brak konta. Najpierw pokaż listę przypadków, potem kod.",
+      "dlaczego": "Podajesz reguły i prosisz o przypadki graniczne, więc nic nie zostaje w domyśle."
+    },
+    {
+      "slabo": "Co robi ten kod?",
+      "lepiej": "Nie jestem programistką, prowadzę biuro rachunkowe. Wklejam fragment kodu z naszego formularza zgłoszeń i chcę zrozumieć, jakie są w nim warunki. Opisz każde „jeśli” zwykłym zdaniem po polsku, w formie listy: kiedy zadziała i co się wtedy stanie. Na końcu napisz, czy jest przypadek, którego kod nie obsługuje.",
+      "dlaczego": "Prosisz o zwykłe zdania i o luki, więc dostajesz zrozumienie i kontrolę naraz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Warunki zagnieżdża się i łączy operatorami (i, lub, negacja). Są też zapis skrócony, czyli operator warunkowy, oraz instrukcja wyboru switch."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Rozbudowane drzewa warunków trudno testować i utrzymać. Reguły, które często się zmieniają, wynosi się z kodu do danych albo do osobnego silnika reguł."
+    }
+  ],
+  "powiazane": ["funkcja", "automatyzacja-procesow", "algorytm", "test-jednostkowy", "typ-danych"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: if...else",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

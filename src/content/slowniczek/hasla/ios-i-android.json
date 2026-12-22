@@ -1,0 +1,50 @@
+{
+  "slug": "ios-i-android",
+  "haslo": "iOS i Android",
+  "en": "iOS, Android",
+  "inaczej": ["system mobilny", "system telefonu", "iPhone i Android"],
+  "czescMowy": "rzecz.",
+  "krotko": "Dwa najpopularniejsze systemy w telefonach: iOS w iPhone'ach Apple, Android w telefonach wielu producentów.",
+  "dluzej": "iOS działa tylko na urządzeniach Apple, a Androida, rozwijanego przez Google, używa wielu producentów, więc telefony z nim różnią się ekranami i wersjami. Aplikacja zrobiona na jeden system nie uruchomi się wprost na drugim. Dlatego powstaje osobno albo w technologii, która pozwala zrobić z jednego kodu wersje na oba. Każdy z systemów ma własny sklep z aplikacjami i swoje zasady jego publikacji.",
+  "poCo": "Wiesz, że „aplikacja mobilna” to często dwa zadania, i potrafisz zapytać wykonawcę, na które systemy i wersje ma działać.",
+  "przyAi": "Prosząc AI o aplikację na telefon, napisz, na jakie systemy ma działać. Bez tego możesz dostać kod tylko na jeden z nich albo stronę w przeglądarce, a testy na prawdziwych telefonach i tak musisz zrobić sam.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Chcę aplikację na telefon.",
+      "lepiej": "Prowadzę siłownię i chcę aplikację, w której klienci zapiszą się na zajęcia. Część ma iPhone'y, część telefony z Androidem. Wyjaśnij prostym językiem, jakie są trzy sposoby zrobienia takiej aplikacji (dwie osobne, jedna wspólna, strona w telefonie), z kosztami i wadami każdego. Zaznacz, że to ogólne porównanie, nie wycena.",
+      "dlaczego": "Podajesz, że klienci mają oba systemy, więc dostajesz porównanie dróg, nie jedną odpowiedź."
+    },
+    {
+      "slabo": "Aplikacja nie działa na starym telefonie.",
+      "lepiej": "Moja mama ma starszy telefon i nie może zainstalować aplikacji do rezerwacji wizyt, bo pisze, że wersja systemu jest za stara. Wyjaśnij, co to znaczy, czy można coś zrobić (aktualizacja, inna wersja), a kiedy zostaje użycie strony w przeglądarce. Pisz tak, żebym mógł to opowiedzieć mamie.",
+      "dlaczego": "Opisujesz odbiorcę odpowiedzi, więc wyjaśnienie jest zrozumiałe dla osoby starszej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Można pisać osobno dla każdego systemu (aplikacja natywna) albo użyć technologii, np. React Native lub Flutter, dających wspólny kod. Zwykle dochodzą wtedy osobne testy i ustawienia dla każdego sklepu."
+    }
+  ],
+  "powiazane": [
+    "aplikacja-natywna",
+    "sklepy-mobilne",
+    "powiadomienia-push",
+    "pwa",
+    "responsywnosc"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Android (operating system)",
+      "url": "https://en.wikipedia.org/wiki/Android_(operating_system)"
+    },
+    {
+      "nazwa": "Wikipedia: iOS",
+      "url": "https://en.wikipedia.org/wiki/IOS"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

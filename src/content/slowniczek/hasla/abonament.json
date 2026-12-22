@@ -1,0 +1,46 @@
+{
+  "slug": "abonament",
+  "haslo": "abonament",
+  "en": "subscription",
+  "inaczej": ["subskrypcja", "plan płatny"],
+  "czescMowy": "rzecz.",
+  "krotko": "Opłata, którą wnosisz co miesiąc albo co rok, żeby korzystać z usługi, zamiast kupić ją raz.",
+  "dluzej": "Przy abonamencie dostajesz dostęp do usługi na czas, za który płacisz, a nie rzecz na własność. Gdy przestajesz płacić, dostęp zwykle się kończy, a to, co stanie się z twoimi plikami i ustawieniami, zależy od regulaminu danej firmy. Wiele abonamentów odnawia się samo, więc warto zapisać datę i wiedzieć, jak je anulować.",
+  "poCo": "Wiesz, że płacisz za dostęp, a nie za własność, i potrafisz porównać koszt miesięczny z rocznym oraz sprawdzić, co się dzieje po rezygnacji.",
+  "przyAi": "Czaty z AI zwykle mają darmowy plan z limitami i płatne abonamenty z większymi limitami lub lepszymi modelami. Sprawdź, co dokładnie dostajesz za opłatę, zanim włączysz kolejne narzędzie.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Czy opłaca się wykupić płatny plan czatu z AI?",
+      "lepiej": "Jestem tłumaczką i używam czatu z AI do sprawdzania tekstów, mniej więcej godzinę dziennie. Pomóż mi zdecydować, czy opłaca się płatny abonament. Wypisz pytania, które powinnam zadać sobie o limity wiadomości, jakość odpowiedzi i prywatność danych, a potem poproś mnie o odpowiedzi i podsumuj, co z nich wynika. Nie zakładaj ceny, podam ją sama.",
+      "dlaczego": "Prośba o pytania zamiast gotowego werdyktu pozwala dopasować decyzję do tego, jak naprawdę korzystasz."
+    },
+    {
+      "slabo": "Ogarnij moje abonamenty.",
+      "lepiej": "Prowadzę jednoosobową firmę i płacę za kilka narzędzi miesięcznie. Wkleję niżej listę z cenami. Zrób tabelę: nazwa, koszt miesięczny, koszt roczny, czy jest alternatywa darmowa lub tańsza, i pytanie, które powinnam sobie zadać przed odnowieniem. Przy ocenie alternatyw zaznacz, że warunki sprawdzę na stronach usług.",
+      "dlaczego": "Tabela z kolumną pytań pomaga zdecydować, co anulować, i chroni przed nieaktualnymi danymi AI."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Firmy sprzedające dostęp do programów przez internet w abonamencie nazywa się SaaS. Warto sprawdzić, czy można wyeksportować swoje dane przed rezygnacją, bo część usług daje na to ograniczony czas."
+    }
+  ],
+  "powiazane": [
+    "saas",
+    "wersja-darmowa-i-platna",
+    "limit-uzycia",
+    "limit-wiadomosci",
+    "vendor-lock-in"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Subscription business model",
+      "url": "https://en.wikipedia.org/wiki/Subscription_business_model"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

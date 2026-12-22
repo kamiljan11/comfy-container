@@ -1,0 +1,48 @@
+{
+  "slug": "polityka-prywatnosci",
+  "haslo": "polityka prywatności",
+  "en": "privacy policy",
+  "inaczej": ["polityka ochrony danych", "klauzula informacyjna"],
+  "czescMowy": "rzecz.",
+  "krotko": "Dokument na stronie, który opisuje, jakie dane o odwiedzających zbierasz, po co i komu je przekazujesz.",
+  "dluzej": "RODO wymaga, żeby osoba, której dane zbierasz, dostała o tym jasną informację (art. 13 i 14). W praktyce służy do tego polityka prywatności: kto jest administratorem danych (firma lub osoba, która decyduje, po co i jak dane są używane), jakie dane zbiera, w jakim celu, jak długo je trzyma, komu je powierza i jakie prawa ma osoba. Musi opisywać to, co strona naprawdę robi, więc gotowy wzór trzeba do tego dopasować.",
+  "poCo": "Wiesz, że sam szablon nie wystarczy: dokument ma zgadzać się z tym, co Twoja strona robi z danymi.",
+  "przyAi": "AI napisze ładną politykę w minutę, ale nie widzi Twojej strony. Podaj jej, jakie formularze i usługi zewnętrzne działają, a gotowy tekst pokaż prawnikowi, zanim go opublikujesz.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz politykę prywatności.",
+      "lepiej": "Prowadzę w Polsce mały sklep internetowy z kosmetykami. Zbieram dane z formularza zamówienia, korzystam z płatności online, wysyłam newsletter i mam statystyki odwiedzin. Napisz projekt polityki prywatności prostym językiem, z osobną sekcją na każdy z tych celów. Na końcu wypisz, co muszę uzupełnić sam i o co zapytać prawnika.",
+      "dlaczego": "Opisujesz realne zbieranie danych, więc tekst zgadza się ze stroną."
+    },
+    {
+      "slabo": "Czy moja polityka jest dobra?",
+      "lepiej": "Wklejam niżej politykę prywatności mojej strony oraz listę tego, co strona robi: formularz kontaktowy, mapa Google, film z YouTube, statystyki odwiedzin. Porównaj jedno z drugim i wypisz rzeczy, których polityka nie wspomina albo które opisuje inaczej, niż jest w rzeczywistości. Wskaż same rozbieżności, bo ocenę prawną zostawię prawnikowi.",
+      "dlaczego": "Prosisz o porównanie z faktami, więc łapiesz luki zamiast pochwały."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Nowy formularz, narzędzie statystyk albo osadzony film zwykle oznaczają zmianę polityki. Dopisz to do listy kontrolnej każdego wdrożenia."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W umowie z wykonawcą sprawdź, kto jest administratorem danych, a kto przetwarza je na jego zlecenie, i czy istnieje umowa powierzenia (art. 28 RODO)."
+    }
+  ],
+  "powiazane": ["rodo", "zgoda-cookies", "cookies", "wyciek-danych", "prywatnosc-w-czacie"],
+  "zrodla": [
+    {
+      "nazwa": "Rozporządzenie RODO (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    },
+    {
+      "nazwa": "Urząd Ochrony Danych Osobowych",
+      "url": "https://uodo.gov.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "podatnosc",
+  "haslo": "podatność (luka bezpieczeństwa)",
+  "en": "vulnerability",
+  "inaczej": ["luka bezpieczeństwa", "vulnerability", "CVE", "dziura w zabezpieczeniach"],
+  "czescMowy": "rzecz.",
+  "krotko": "Błąd lub słabość w programie, którą ktoś może wykorzystać do ataku.",
+  "dluzej": "Podatność to konkretna wada, na przykład brak sprawdzenia, kto ma dostęp do danych, albo stara wersja biblioteki ze znanym błędem. Sama w sobie nic nie robi, dopóki ktoś jej nie wykorzysta. Znane podatności dostają publiczne numery CVE i zwykle ocenę w skali CVSS od 0 do 10. Ocena pomaga ustalić kolejność łatania, ale nie mówi, czy podatność dotyczy akurat Twojego programu.",
+  "poCo": "Rozumiesz raport z audytu albo alert narzędzia i wiesz, o co zapytać wykonawcę: czy dotyczy nas, co robimy i do kiedy.",
+  "przyAi": "Kod od AI może zawierać podatności i używać bibliotek ze znanymi lukami. Proś AI o przegląd pod kątem bezpieczeństwa i sprawdzaj alerty o zależnościach, ale decyzję o ważnych poprawkach oprzyj na niezależnym audycie.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Czy mój kod jest bezpieczny?",
+      "lepiej": "Moja aplikacja ma logowanie i listę zamówień klientów, a kod w dużej części napisało AI. Przejrzyj poniższy fragment pod kątem typowych podatności: brak sprawdzenia uprawnień, wstrzyknięcie SQL, wycieki danych w odpowiedziach. Dla każdej znalezionej napisz, w czym problem i jak go poprawić, a czego nie możesz stwierdzić z samego fragmentu, napisz wprost. Kod wklejam niżej.",
+      "dlaczego": "Wskazujesz klasy błędów i prosisz o uczciwe granice oceny."
+    },
+    {
+      "slabo": "Dostałem alert o podatności, co robić?",
+      "lepiej": "Jestem właścicielem małego sklepu z aplikacją zrobioną przez freelancera. GitHub wysłał alert „high severity” z numerem CVE dotyczący jednej z bibliotek. Wyjaśnij prostym językiem, co to znaczy, jak sprawdzić, czy dotyczy mojej aplikacji, i napisz krótką wiadomość do freelancera z pytaniem o plan poprawki i termin.",
+      "dlaczego": "Dostajesz rozumienie alertu i gotowy tekst do wykonawcy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Ocena CVSS opisuje ogólną dotkliwość luki, nie ryzyko w danym systemie. O pilności decyduje to, czy podatny element jest osiągalny z zewnątrz i jakie dane obejmuje."
+    }
+  ],
+  "powiazane": [
+    "zaleznosc",
+    "aktualizacja-oprogramowania",
+    "bezpieczenstwo-ai",
+    "sql-injection",
+    "idor"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Vulnerability, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vulnerability_(computing)"
+    },
+    {
+      "nazwa": "CVE Program",
+      "url": "https://www.cve.org"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

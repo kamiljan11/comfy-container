@@ -1,0 +1,48 @@
+{
+  "slug": "zgoda-cookies",
+  "haslo": "zgoda cookies",
+  "en": "cookie consent banner",
+  "inaczej": ["baner cookies", "okienko z ciasteczkami", "cookie banner"],
+  "czescMowy": "rzecz.",
+  "krotko": "Okienko na stronie, w którym odwiedzający decyduje, czy strona może zapisywać w jego przeglądarce pliki do statystyk i reklam.",
+  "dluzej": "Strona może zapisać w przeglądarce odwiedzającego małe pliki (cookies). Jedne pamiętają koszyk, inne służą do statystyk i reklam. Zgoda jest potrzebna na te, które nie są niezbędne do działania strony. Baner ma więc naprawdę wstrzymywać takie narzędzia do czasu zgody, a odmowa powinna być tak samo łatwa jak przyjęcie. Sam napis na dole strony nie wystarczy.",
+  "poCo": "Wiesz, że baner ma działać naprawdę, a nie tylko wisieć, i umiesz zapytać o to wykonawcę.",
+  "przyAi": "AI wstawi gotowy baner, ale zdarza się, że skrypt statystyk i tak ładuje się przed zgodą. Poproś o wstrzymanie narzędzi do czasu zgody i sprawdź to w przeglądarce, zamiast wierzyć na słowo.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Dodaj baner cookies.",
+      "lepiej": "Mam stronę salonu kosmetycznego w Polsce, z Google Analytics i pikselem Facebooka. Dodaj baner zgody tak, żeby oba narzędzia włączały się dopiero po kliknięciu „Akceptuję”, a przycisk „Odrzucam” był równie widoczny. Opisz na końcu, jak mam sprawdzić w przeglądarce, że po odrzuceniu nic się nie ładuje.",
+      "dlaczego": "Podajesz narzędzia i warunek, więc AI zablokuje je do czasu zgody."
+    },
+    {
+      "slabo": "Czy mój baner jest okej?",
+      "lepiej": "Prowadzę blog i mam baner cookies, który ma tylko przycisk „OK”. Wyjaśnij prostym językiem, co jest z tym nie tak, i podaj, jakie trzy rzeczy poprawić. Napisz też, o co zapytać osobę, która robiła stronę, żeby mieć pewność, że narzędzia statystyk nie startują przed zgodą.",
+      "dlaczego": "Prosisz o konkretne poprawki i pytania, więc wiesz, co zlecić dalej."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Częsty błąd to narzędzia ładowane przed zgodą (skrypty statystyk, reklam, osadzone filmy). Widać to w narzędziach przeglądarki, w zakładce Sieć."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Platforma zarządzania zgodami (CMP) zapisuje, kto i na co się zgodził. Zgodę musi dać się wycofać równie łatwo, jak się ją wyraziło."
+    }
+  ],
+  "powiazane": ["cookies", "rodo", "polityka-prywatnosci", "analityka-internetowa"],
+  "zrodla": [
+    {
+      "nazwa": "Dyrektywa o prywatności i łączności elektronicznej 2002/58/WE (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+    },
+    {
+      "nazwa": "Urząd Ochrony Danych Osobowych",
+      "url": "https://uodo.gov.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

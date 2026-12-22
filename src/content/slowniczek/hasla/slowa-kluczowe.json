@@ -1,0 +1,40 @@
+{
+  "slug": "slowa-kluczowe",
+  "haslo": "słowa kluczowe",
+  "en": "keywords",
+  "inaczej": ["frazy kluczowe", "fraza", "keyword"],
+  "czescMowy": "rzecz.",
+  "krotko": "Frazy, które ludzie wpisują w wyszukiwarkę i którymi opisujesz swoją ofertę, żeby ich do niej doprowadzić.",
+  "dluzej": "Wyszukiwarka porównuje to, co ktoś wpisał, z treścią stron i pokazuje najlepiej pasujące. Słowa kluczowe pomagają zrozumieć, jak mówią Twoi klienci: ktoś szuka „hydraulik Rzeszów”, a nie „usługi instalacyjne”. Używa się ich w pozycjonowaniu strony (SEO) i w płatnych reklamach, gdzie wybierasz frazy, po których reklama się wyświetla. Wpychanie fraz na siłę szkodzi: wyszukiwarki uznają to za spam i obniżają pozycję strony, a tekst źle się czyta.",
+  "poCo": "Wiesz, że pisanie stron i reklam zaczyna się od tego, jak ludzie naprawdę szukają, i potrafisz ocenić ofertę agencji, która sprzedaje „pozycjonowanie pod frazy”.",
+  "przyAi": "AI przyda się do wymyślenia, jak ludzie mogą szukać, ale nie zna realnej liczby wyszukiwań. Dane o popularności fraz sprawdź w narzędziu do tego przeznaczonym i traktuj odpowiedzi AI jak podpowiedź.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Podaj słowa kluczowe dla mojej firmy.",
+      "lepiej": "Prowadzę w Rzeszowie gabinet fizjoterapii dla sportowców i planuję treści na stronę. Wypisz 15 fraz, które mogą wpisywać potencjalni pacjenci, pogrupuj je według tego, czego szukają (informacja, umówienie wizyty, porównanie), i zaznacz, które pasują do podstrony usługi, a które do wpisu na blogu. Popularność fraz sprawdzę osobno w narzędziu do słów kluczowych, więc nie podawaj liczb wyszukiwań.",
+      "dlaczego": "Grupowanie według intencji i przypisanie do podstron daje plan treści, a nie samą listę."
+    },
+    {
+      "slabo": "Sprawdź mój tekst.",
+      "lepiej": "Wklejam niżej opis usługi z mojej strony: sprzątanie biur. Napisz, jakich fraz może szukać osoba, która tego potrzebuje, i sprawdź, czy mój tekst odpowiada na te zapytania. Zaproponuj poprawki tak, żeby tekst nadal brzmiał naturalnie i był pisany dla ludzi, a nie dla wyszukiwarki.",
+      "dlaczego": "Warunek naturalnego tekstu chroni przed upychaniem fraz."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Frazy różnią się intencją: informacyjną („jak wybrać kostkę brukową”), zakupową („kostka brukowa cena”) i nawigacyjną (nazwa firmy). Długie, bardzo konkretne frazy mają mniej wyszukiwań, ale zwykle trafiają w osoby gotowe do działania."
+    }
+  ],
+  "powiazane": ["seo", "analityka-internetowa", "landing-page", "marketing", "cta"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Keyword research",
+      "url": "https://en.wikipedia.org/wiki/Keyword_research"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

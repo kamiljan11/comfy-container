@@ -1,0 +1,39 @@
+{
+  "slug": "ransomware",
+  "haslo": "ransomware",
+  "en": "ransomware",
+  "inaczej": ["oprogramowanie szyfrujące dane", "wirus szyfrujący"],
+  "czescMowy": "rzecz.",
+  "krotko": "Złośliwy program, który szyfruje Twoje pliki i żąda okupu za ich odblokowanie.",
+  "dluzej": "Ransomware trafia do komputera zwykle przez fałszywy załącznik, link albo niezałataną lukę, po czym szyfruje pliki na dysku i często także na podłączonych dyskach sieciowych. Na ekranie pojawia się żądanie zapłaty. Część grup kopiuje też dane przed zaszyfrowaniem i grozi ich publikacją, więc sam backup nie rozwiązuje problemu wycieku. Zapłata nie gwarantuje odzyskania plików.",
+  "poCo": "Wiesz, że najlepszą obroną są działające kopie zapasowe, aktualizacje i ostrożność wobec załączników.",
+  "przyAi": "Atak zaczyna się często od fałszywej wiadomości, a AI pomaga przestępcom pisać je poprawnie i przekonująco. Przed otwarciem załącznika sprawdź nadawcę innym kanałem i pytaj AI o procedurę postępowania, bo ocena pliku z opisu bywa zawodna.",
+  "kategoria": "bezpieczenstwo",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Zaszyfrowało mi pliki, co robić?",
+      "lepiej": "Prowadzę małe biuro, 5 komputerów. Na jednym pojawiło się okno, że pliki są zaszyfrowane i trzeba zapłacić. Podaj kolejność działań na dziś: co odłączyć, czego nie robić, kogo powiadomić (w tym CERT Polska i UODO, jeśli były dane osobowe) i jak sprawdzić, czy mamy kopie zapasowe. Pisz krótko, jestem w stresie.",
+      "dlaczego": "Opis sytuacji i prośba o kolejność działań dają plan na pierwsze godziny."
+    },
+    {
+      "slabo": "Jak się zabezpieczyć przed ransomware?",
+      "lepiej": "Mam 4-osobową firmę, pliki trzymamy na laptopach i w jednym dysku sieciowym. Zrób listę 7 działań zabezpieczających przed ransomware, od najtańszych, z jednym zdaniem uzasadnienia. Zaznacz, które mogę zrobić sam, a które zlecić informatykowi.",
+      "dlaczego": "Priorytet i podział na „sam” i „zlecić” przekładają się na realne działanie."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["malware", "phishing", "backup", "wyciek-danych", "aktualizacja-oprogramowania"],
+  "zrodla": [
+    {
+      "nazwa": "Ransomware, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ransomware"
+    },
+    {
+      "nazwa": "CERT Polska",
+      "url": "https://cert.pl"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "senior-mid-junior",
+  "haslo": "senior, mid i junior",
+  "en": "seniority",
+  "inaczej": ["regular", "junior developer", "senior developer"],
+  "czescMowy": "rzecz.",
+  "krotko": "Trzy potoczne poziomy doświadczenia programisty: początkujący, samodzielny i prowadzący innych.",
+  "dluzej": "Junior zaczyna karierę i potrzebuje, żeby ktoś sprawdzał jego pracę. Mid realizuje typowe zadania samodzielnie. Senior ocenia ryzyko, wybiera rozwiązania, które wytrzymają lata, i uczy innych. W Polsce używa się też nazwy „regular” dla mid. Nie jest to oficjalny standard: każda firma stawia granice inaczej, a lata pracy nie zawsze oznaczają poziom.",
+  "poCo": "Czytasz ofertę i stawki ze zrozumieniem: wiesz, za co płacisz, gdy w wycenie pojawia się senior albo juniorzy, i o co zapytać.",
+  "przyAi": "AI przyspiesza proste zadania, ale ktoś musi sprawdzić, czy wynik jest dobry, a to wymaga doświadczenia. Opisz AI swój poziom wiedzy, a dostaniesz wyjaśnienia we właściwej skali.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Kogo mi potrzeba, juniora czy seniora?",
+      "lepiej": "Chcę zbudować aplikację do rezerwacji wizyt w gabinecie i myślę o zatrudnieniu programisty. Wyjaśnij prostym językiem, czym różni się junior, mid i senior, i napisz, jaki poziom ma sens do tego projektu: zadanie jest niewielkie, ale ma przetwarzać dane pacjentów. Podaj też, o co zapytać na rozmowie, żeby sprawdzić poziom bez znajomości programowania.",
+      "dlaczego": "Opis projektu i wrażliwych danych pozwala AI dobrać poziom do ryzyka."
+    },
+    {
+      "slabo": "Przeanalizuj ten kosztorys.",
+      "lepiej": "Wklejam niżej wycenę od software house'u. Nie jestem programistą. Wypisz, ile godzin przypada na seniorów, midów i juniorów, i oceń, czy takie proporcje zespołu mają sens przy tym zakresie. Zaznacz fragmenty, o które warto dopytać, i napisz po jednym pytaniu do wykonawcy.",
+      "dlaczego": "Prośba o proporcje i pytania zamienia wycenę w listę rzeczy do wyjaśnienia."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W zespole praca juniora wymaga czasu seniora na przegląd kodu i prowadzenie, więc tańsza stawka niekoniecznie oznacza niższy koszt całości. Dobry miks zależy od zadania i ryzyka, a nie od samej ceny godziny."
+    }
+  ],
+  "powiazane": ["software-house", "freelancer", "code-review", "estymacja", "frontend-developer"],
+  "zrodla": [
+    {
+      "nazwa": "Praktyka rynku IT: poziomy w ogłoszeniach o pracę i siatkach stanowisk (definicja własna)",
+      "url": null
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

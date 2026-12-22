@@ -1,0 +1,46 @@
+{
+  "slug": "panel-administracyjny",
+  "haslo": "panel administracyjny",
+  "en": "admin panel",
+  "inaczej": ["panel admina", "back office", "backoffice"],
+  "czescMowy": "rzecz.",
+  "krotko": "Zamknięta część strony lub aplikacji, w której właściciel sam zmienia treści, zamówienia i ustawienia, bez pisania kodu.",
+  "dluzej": "Panel administracyjny to osobny widok programu, dostępny po zalogowaniu, zwykle tylko dla wybranych osób. Formularze i tabele w nim zapisują zmiany w bazie danych, a strona dla odwiedzających czyta je stamtąd. Dzięki temu zmieniasz cennik czy zdjęcie bez programisty. Panel trzeba zaprojektować i zbudować, nie powstaje sam, więc w ofercie sprawdź, co dokładnie w nim będzie.",
+  "poCo": "Wiesz, o co pytać w ofercie: co będziesz mógł zmieniać sam, a co nadal wymaga programisty.",
+  "przyAi": "Prosząc AI o aplikację, napisz, co ma edytować właściciel i kto ma mieć dostęp. Bez tego dostaniesz stronę z treścią zaszytą w kodzie albo panel bez zabezpieczenia logowaniem.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Zrób stronę dla mojej siłowni.",
+      "lepiej": "Prowadzę małą siłownię i co tydzień zmieniam grafik zajęć oraz ceny karnetów. Zbuduj stronę, na której po zalogowaniu mogę to zmienić w prostym panelu administracyjnym, bez ruszania kodu. Dostęp ma mieć tylko moje konto i konto recepcji. Na koniec opisz, co w panelu da się edytować.",
+      "dlaczego": "Podajesz, kto i co zmienia, więc AI buduje panel, a nie sztywną stronę."
+    },
+    {
+      "slabo": "Czy panel admina jest w cenie?",
+      "lepiej": "Zamawiam sklep internetowy u software house'u. Przygotuj listę pytań do oferty o panel administracyjny: czy sam dodam produkt i zmienię cenę, czy zobaczę zamówienia, ile kont mogę założyć i czy konta mają różne uprawnienia. Wynik daj jako listę do odhaczania podczas rozmowy.",
+      "dlaczego": "Wiesz, co chcesz robić sam, więc pytania dotyczą konkretnych funkcji."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "W większych systemach panel ma role (np. redaktor, administrator) i dziennik zmian, a uprawnienia sprawdza serwer, a nie samo ukrycie przycisku w widoku."
+    }
+  ],
+  "powiazane": [
+    "cms",
+    "baza-danych",
+    "uwierzytelnianie-i-autoryzacja",
+    "dashboard",
+    "frontend-i-backend"
+  ],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Content management system",
+      "url": "https://en.wikipedia.org/wiki/Content_management_system"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

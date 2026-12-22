@@ -1,0 +1,35 @@
+{
+  "slug": "wymagania",
+  "haslo": "wymagania funkcjonalne i niefunkcjonalne",
+  "en": "functional and non-functional requirements",
+  "inaczej": ["wymagania jakościowe", "NFR"],
+  "czescMowy": "rzecz.",
+  "krotko": "Spis tego, co system ma robić (funkcjonalne) i jak dobrze ma to robić: szybko, bezpiecznie, bez przerw (niefunkcjonalne).",
+  "dluzej": "Wymaganie funkcjonalne opisuje zachowanie, na przykład „klient może zapłacić kartą”. Wymaganie niefunkcjonalne opisuje jakość tego zachowania: czas odpowiedzi, dostępność, bezpieczeństwo, liczbę osób korzystających naraz. Dobre wymaganie niefunkcjonalne ma liczbę, którą da się zmierzyć, a od takich wymagań często zależy architektura, więc zmiana ich w trakcie pracy bywa droga.",
+  "poCo": "Wiesz, że sama lista funkcji to połowa specyfikacji, i umiesz dopytać wykonawcę o szybkość, dostępność i bezpieczeństwo, zanim podpiszesz umowę.",
+  "przyAi": "Poproś AI o listę wymagań w obu grupach i o mierzalne progi. Gdy AI pisze kod bez takich progów, wybiera własne założenia o szybkości i bezpieczeństwie, o których możesz nie wiedzieć.",
+  "kategoria": "projekt-i-zespol",
+  "poziom": 3,
+  "prompty": [
+    {
+      "slabo": "Napisz wymagania do systemu rezerwacji.",
+      "lepiej": "Prowadzę siłownię i zamawiam w software housie system rezerwacji zajęć. Napisz wymagania w dwóch grupach: co system ma robić oraz jak dobrze, czyli szybkość, dostępność, bezpieczeństwo danych i liczba osób korzystających naraz. Przy każdym wymaganiu niefunkcjonalnym zaproponuj liczbę, którą da się zmierzyć, a jeśli nie znasz wartości, zapytaj mnie. Wykonawca ma dzięki temu wycenić pracę bez zgadywania.",
+      "dlaczego": "Prośba o dwie grupy i mierzalne liczby daje listę, którą da się odebrać w teście."
+    },
+    {
+      "slabo": "Sprawdź tę ofertę.",
+      "lepiej": "Jestem właścicielką firmy, nie znam się na IT. Wklejam niżej ofertę software housu na sklep internetowy. Sprawdź, które wymagania niefunkcjonalne są w niej opisane, a których brakuje (szybkość, dostępność, kopie zapasowe, bezpieczeństwo), i napisz po jednym pytaniu do wykonawcy o każdy brak. Odpowiedź daj w krótkiej liście.",
+      "dlaczego": "AI dostaje materiał, kryterium oceny i formę wyniku, więc wskazuje luki zamiast chwalić ofertę."
+    }
+  ],
+  "glebiej": [],
+  "powiazane": ["specyfikacja", "kryteria-akceptacji", "skalowalnosc", "sla", "protokol-odbioru"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Non-functional requirement",
+      "url": "https://en.wikipedia.org/wiki/Non-functional_requirement"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

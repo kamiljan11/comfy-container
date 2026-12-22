@@ -1,0 +1,44 @@
+{
+  "slug": "rekord-dns",
+  "haslo": "rekord DNS",
+  "en": "DNS record",
+  "inaczej": ["rekord A", "rekord CNAME", "rekord MX", "rekord TXT", "wpis DNS"],
+  "czescMowy": "rzecz.",
+  "krotko": "Jeden wpis w ustawieniach domeny, który mówi internetowi, dokąd kierować stronę, pocztę albo inną usługę pod tym adresem.",
+  "dluzej": "Domena (adres strony) ma tabelę wpisów, a każdy z nich to rekord z typem i wartością. Rekord A kieruje nazwę na numeryczny adres serwera (adres IP), CNAME robi z jednej nazwy alias drugiej, MX wskazuje serwer przyjmujący pocztę, a TXT zawiera tekst, używany między innymi do potwierdzania własności domeny i zabezpieczeń poczty. Zmiana rekordu nie działa wszędzie od razu, bo serwery przechowują starą odpowiedź przez czas zapisany w rekordzie (TTL).",
+  "poCo": "Gdy instrukcja hostingu mówi „dodaj rekord CNAME”, wiesz, gdzie to wpisać i czego się spodziewać.",
+  "przyAi": "AI poda wartości rekordów na podstawie tego, co mu opiszesz. Wklej aktualne rekordy (są publiczne), podaj dostawcę poczty i strony i poproś o sprawdzenie przed zmianą, bo zły wpis może wyłączyć pocztę.",
+  "kategoria": "wdrozenie-i-utrzymanie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Podłącz domenę do strony.",
+      "lepiej": "Mam domenę mojafirma.pl, a stronę zbudowaną na platformie, która każe „dodać rekord CNAME wskazujący na jej adres”. Wklejam listę obecnych rekordów domeny. Powiedz, co dokładnie dodać lub zmienić, żeby nie zepsuć poczty firmowej, i jak sprawdzić po godzinie, że zmiana zadziałała.",
+      "dlaczego": "Wklejasz obecny stan i podajesz, czego nie wolno zepsuć, więc zmiana jest bezpieczna."
+    },
+    {
+      "slabo": "Poczta nie działa po zmianie.",
+      "lepiej": "Po przeniesieniu strony do nowego dostawcy przestała mi przychodzić poczta firmowa. Wklejam rekordy DNS domeny sprzed zmiany i po zmianie. Porównaj je, wskaż, czy zniknął lub zmienił się rekord MX albo TXT, i napisz, co przywrócić. Dodaj, jak długo mogę czekać, zanim uznam, że zmiana jeszcze się nie rozeszła.",
+      "dlaczego": "Dajesz porównanie przed i po, więc AI może wskazać konkretną różnicę."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Do ochrony poczty służą rekordy TXT: SPF określa, które serwery mogą wysyłać pocztę z domeny, rekord DKIM publikuje klucz, którym odbiorca sprawdza podpis wiadomości, a DMARC mówi odbiorcy, co zrobić z wiadomościami niezgodnymi z tymi regułami."
+    }
+  ],
+  "powiazane": ["domena-dns-tls", "poczta-firmowa", "panel-hostingowy", "hosting", "url-i-https"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: List of DNS record types",
+      "url": "https://en.wikipedia.org/wiki/List_of_DNS_record_types"
+    },
+    {
+      "nazwa": "RFC 1035: Domain names, implementation and specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc1035"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

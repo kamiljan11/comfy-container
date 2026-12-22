@@ -1,0 +1,44 @@
+{
+  "slug": "zadanie-i-odpowiedz-http",
+  "haslo": "żądanie i odpowiedź",
+  "en": "request, response",
+  "inaczej": ["request", "response", "HTTP request", "zapytanie HTTP"],
+  "czescMowy": "rzecz.",
+  "krotko": "Pytanie, które program wysyła do serwera, i odpowiedź, którą z niego dostaje.",
+  "dluzej": "Gdy otwierasz stronę albo aplikacja pobiera dane, przeglądarka lub program wysyła żądanie (request): na jaki adres, jaką metodą (na przykład pobierz, wyślij, usuń) i z jakimi danymi. Serwer odsyła odpowiedź (response): kod statusu mówiący, jak poszło, oraz treść, na przykład stronę lub dane w formacie JSON. To podstawa protokołu HTTP. Każda para jest osobna, a sam protokół nie pamięta poprzednich.",
+  "poCo": "Gdy coś nie działa, możesz powiedzieć, czy zawiodło wysłanie (żądanie), czy to, co wróciło (odpowiedź), i tak szybciej wskażesz przyczynę.",
+  "przyAi": "Gdy aplikacja z AI nie pobiera danych, w narzędziach deweloperskich przeglądarki (zakładka Network, czyli Sieć) widać żądania i odpowiedzi. Wklej AI adres, metodę, kod statusu i treść odpowiedzi zamiast opisu „nie ładuje się”.",
+  "kategoria": "technologie",
+  "poziom": 2,
+  "prompty": [
+    {
+      "slabo": "Strona nie pobiera danych.",
+      "lepiej": "Zrobiłem z AI stronę, która ma pokazywać aktualne ceny z mojego arkusza przez API. Zamiast cen widzę pustą tabelę. Wyjaśnij, jak otworzyć w przeglądarce zakładkę Network i znaleźć żądanie o ceny, oraz na co patrzeć: adres, kod statusu i treść odpowiedzi. Potem pomóż mi to zinterpretować, gdy wkleję te trzy rzeczy.",
+      "dlaczego": "Prosisz o przeprowadzenie przez diagnozę i o interpretację, więc dostajesz proces, nie zgadywanie."
+    },
+    {
+      "slabo": "Co to jest request?",
+      "lepiej": "Jestem właścicielką biura podróży i rozmawiam z wykonawcą o połączeniu naszej strony z systemem rezerwacji. Mówi o żądaniach i odpowiedziach z kodami 200 i 500. Wyjaśnij to na przykładzie rezerwacji pokoju w hotelu: co jest żądaniem, co odpowiedzią i co oznaczają te dwa kody. Potem podaj trzy pytania, które warto zadać wykonawcy.",
+      "dlaczego": "Prosisz o przykład z własnej branży i o pytania, więc rozmowa z wykonawcą jest łatwiejsza."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Żądanie ma metodę (GET, POST, PUT, DELETE), adres, nagłówki i czasem treść. Odpowiedź ma kod statusu, nagłówki i treść. Kody 2xx to sukces, 4xx błąd po stronie klienta, 5xx po stronie serwera."
+    },
+    {
+      "poziom": 3,
+      "tekst": "W dużej skali liczą się czas odpowiedzi, ponawianie i idempotencja: powtórzone żądanie nie może na przykład dwa razy obciążyć karty. W logach pomagają identyfikatory żądań."
+    }
+  ],
+  "powiazane": ["api", "endpoint", "kod-statusu-http", "json", "serwer"],
+  "zrodla": [
+    {
+      "nazwa": "MDN: Przegląd HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "lead",
+  "haslo": "lead",
+  "en": "lead",
+  "wymowa": "lid",
+  "inaczej": ["potencjalny klient", "kontakt handlowy"],
+  "czescMowy": "rzecz.",
+  "krotko": "Osoba lub firma, która zostawiła kontakt albo pokazała zainteresowanie ofertą, więc możesz się z nią skontaktować.",
+  "dluzej": "Lead to dane kontaktowe plus sygnał zainteresowania, na przykład wypełniony formularz, zapis na zajęcia próbne albo prośba o wycenę. Lead nie jest jeszcze klientem: to ktoś, z kim warto porozmawiać. Firmy różnie ustalają, który lead jest „gorący”, więc w rozmowie z agencją dopytaj, co dla niej znaczy to słowo. Kontaktu wolno użyć w celu, którego ta osoba się spodziewa, na przykład do odpowiedzi na prośbę o wycenę. Wysyłanie jej reklam zwykle wymaga osobnej zgody.",
+  "poCo": "Rozumiesz raporty z kampanii i oferty agencji, w których liczy się koszt leada, a nie samo kliknięcie.",
+  "przyAi": "Prosząc AI o tekst reklamy, formularza albo wiadomości do kontaktu, powiedz, kogo chcesz zdobyć. Nie wklejaj do czatu cudzych danych kontaktowych bez potrzeby i bez podstawy prawnej.",
+  "kategoria": "technologie",
+  "poziom": 1,
+  "prompty": [
+    {
+      "slabo": "Napisz wiadomość do kontaktów.",
+      "lepiej": "Prowadzę szkołę tańca. Dziesięć osób zapisało się na zajęcia próbne w zeszłym tygodniu, ale tylko trzy wróciły. Napisz krótką, ciepłą wiadomość do tych, które nie wróciły, żeby zapytać o wrażenia i zaproponować kolejny termin. Ma mieć do czterech zdań, bez naciskania i bez obietnic, których nie dotrzymam. Wiadomość wyślę tylko osobom, które zgodziły się na kontakt.",
+      "dlaczego": "Opis sytuacji, długość i ton, a także informacja o zgodzie dają wiadomość, którą można wysłać."
+    },
+    {
+      "slabo": "Jak zdobyć leady?",
+      "lepiej": "Prowadzę małe biuro rachunkowe w Rzeszowie. Zaproponuj pięć sposobów, w jakie klienci mogą zostawić mi kontakt na stronie (formularz, rezerwacja rozmowy, pobranie poradnika), i przy każdym napisz, jakie pytanie o zgodę trzeba dodać oraz co warto zapytać, żeby potem łatwo odróżnić poważne zapytania od przypadkowych. Odpowiedź w formie krótkiej listy.",
+      "dlaczego": "AI dostaje cel i ograniczenie (zgoda), więc podaje pomysły, które da się wdrożyć zgodnie z przepisami."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Leady zapisuje się zwykle w systemie typu CRM z informacją o źródle (kampania, strona, polecenie). Dzięki temu można policzyć, które działania przynoszą kontakty, które kończą się sprzedażą, i ile kosztuje jeden lead."
+    }
+  ],
+  "powiazane": ["lejek-sprzedazowy", "konwersja", "crm", "formularz-html", "rodo"],
+  "zrodla": [
+    {
+      "nazwa": "Wikipedia: Lead generation",
+      "url": "https://en.wikipedia.org/wiki/Lead_generation"
+    }
+  ],
+  "film": null,
+  "dodano": "2026-12-22"
+}
