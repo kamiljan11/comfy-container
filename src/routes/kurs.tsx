@@ -695,7 +695,7 @@ function KursPage() {
                           </summary>
                           <div className="kurs-lesson-body">
                             <p className="kurs-outcome">
-                              <strong>Po lekcji umiesz:</strong> {l.outcome}.
+                              <strong>Po lekcji znasz odpowiedź:</strong> {l.outcome}
                             </p>
                             {l.myth && (
                               <p className="kurs-myth-chip">

@@ -8,9 +8,9 @@
 export type Lesson = {
   n: number;
   title: string;
-  /** "Po lekcji umiesz…" from the edition structure. */
+  /** What the reader can answer after the lesson: a question (Kamil 2026-12-23), facts from the edition structure. */
   outcome: string;
-  /** Short films of the lesson, one thing per film. */
+  /** Short films of the lesson, one thing per film, each named by the question it answers. */
   films: string[];
   /** Myth the lesson takes apart, when it has one. */
   myth?: string;
@@ -20,6 +20,7 @@ export type Level = {
   /** The part's number, as lesson 1 counts them on its board (1..4). */
   step: number;
   name: string;
+  /** What the part covers, as questions. */
   summary: string;
   lessons: Lesson[];
 };
@@ -98,93 +99,111 @@ export const levels: Level[] = [
   {
     step: 1,
     name: "Start i codzienna praca",
-    summary: "Konto, dobre polecenia, pisma, fakty, pliki, małe narzędzia, pamięć i limity.",
+    summary:
+      "Jak założyć konto i dobrze pytać? Czy Claude przeczyta pismo, zrobi plik albo małe narzędzie? Kiedy zmyśla, co pamięta i dlaczego limit się kończy?",
     lessons: [
       {
         n: 1,
         title: "Co to jest Claude i do czego się przydaje?",
-        outcome: "zadać pierwsze pytanie i wybrać trzy rzeczy, których chcesz się nauczyć",
-        films: ["Kim jestem i czym jest Claude", "Mapa możliwości", "Jak działa ten kurs"],
+        outcome: "Jak zadać pierwsze pytanie i których trzech rzeczy chcesz się nauczyć?",
+        films: [
+          "Kto prowadzi ten kurs i czym jest Claude?",
+          "Co potrafi Claude i czego sam nie zrobi?",
+          "Jak działa ten kurs?",
+        ],
         myth: "pisanie z czatem to już umiejętność AI",
       },
       {
         n: 2,
         title: "Ile kosztuje Claude, jak założyć konto i czy moje dane są bezpieczne?",
-        outcome: "założyć konto, wybrać plan, ustawić prywatność i wpisać opis siebie",
+        outcome:
+          "Jak założyć konto, który plan wybrać, jak ustawić prywatność i jak wpisać opis siebie?",
         films: [
-          "Konto i aplikacje",
-          "Ile to kosztuje i który plan",
-          "Prywatność: co ustawić i czego nie wklejać",
-          "Opis „kim jestem”",
+          "Gdzie działa Claude i jak założyć konto?",
+          "Ile kosztuje Claude i który plan wybrać?",
+          "Co ustawić w prywatności i czego nie wklejać?",
+          "Jak raz powiedzieć Claude'owi, kim jesteś?",
         ],
         myth: "rozmowy są prywatne z automatu",
       },
       {
         n: 3,
         title: "Jak pytać, żeby dostać dobrą odpowiedź?",
-        outcome: "napisać polecenie z trzech części",
+        outcome: "Jak napisać polecenie z trzech części?",
         films: [
-          "Szablon dobrego polecenia",
-          "Cztery zasady lepszych poleceń",
-          "Rozmowa zamiast jednego strzału i nauka",
+          "Dlaczego krótkie pytanie nie działa i jak wygląda szablon dobrego polecenia?",
+          "Jakie są cztery zasady lepszych poleceń?",
+          "Co zrobić, gdy odpowiedź jest prawie dobra, i jak uczyć się z Claude'em?",
         ],
         myth: "są magiczne słowa",
       },
       {
         n: 4,
         title: "Czy Claude przeczyta pismo, zdjęcie albo PDF i wytłumaczy, o co chodzi?",
-        outcome: "odczytać pismo i umowę ze zdjęcia razem z terminami",
-        films: ["Pismo ze zdjęcia", "Umowa i długi PDF", "Twoja kolej: pismo albo umowa"],
+        outcome: "Jak odczytać pismo i umowę ze zdjęcia razem z terminami?",
+        films: [
+          "O co chodzi w piśmie ze zdjęcia i do kiedy trzeba coś zrobić?",
+          "Na co uważać w umowie i co jest ważne w długim PDF-ie?",
+          "Twoja kolej: jakie pismo albo umowę chcesz zrozumieć?",
+        ],
         myth: "na tej odpowiedzi oprę decyzję",
       },
       {
         n: 5,
         title: "Czy Claude zmyśla i jak sprawdzić jego odpowiedź?",
-        outcome: "sprawdzić źródło w dwie minuty",
+        outcome: "Jak sprawdzić źródło w dwie minuty?",
         films: [
-          "Skąd się bierze zmyślanie",
-          "Jak sprawdzić źródło",
-          "Research: raport z wielu stron",
-          "Zdrowie, prawo, pieniądze: jak pytać bezpiecznie",
-          "Twoja kolej: sprawdź jedną rzecz",
+          "Dlaczego Claude zmyśla?",
+          "Czy to, co napisał Claude, naprawdę jest w źródle?",
+          "Jak dostać raport z wielu stron (Research)?",
+          "Jak bezpiecznie pytać o zdrowie, prawo i pieniądze?",
+          "Twoja kolej: którą jedną rzecz sprawdzisz?",
         ],
         myth: "brzmi pewnie, więc to prawda",
       },
       {
         n: 6,
         title: "Czy Claude zrobi Excela, Worda i prezentację?",
-        outcome: "zrobić prawdziwy plik i go sprawdzić",
-        films: ["Excel z bałaganu", "Word i prezentacja", "Twoja kolej: twój plik"],
+        outcome: "Jak zrobić prawdziwy plik i jak go sprawdzić?",
+        films: [
+          "Jak z bałaganu w danych zrobić arkusz Excela?",
+          "Jak z notatek zrobić dokument Worda i prezentację?",
+          "Twoja kolej: jaki plik zrobisz?",
+        ],
         myth: "AI liczy bezbłędnie",
       },
       {
         n: 7,
         title: "Jak zrobić małe narzędzie bez programowania i dać je komuś?",
-        outcome: "zbudować proste narzędzie i wiedzieć, kiedy możesz je udostępnić linkiem",
+        outcome: "Jak zbudować proste narzędzie i kiedy można je udostępnić linkiem?",
         films: [
-          "Twoje pierwsze narzędzie",
-          "Quiz i udostępnianie",
-          "Narzędzie z Claude'em w środku",
+          "Jak zrobić swoje pierwsze narzędzie?",
+          "Jak zrobić quiz i udostępnić go innym?",
+          "Czy narzędzie może samo pytać Claude'a?",
         ],
         myth: "do aplikacji trzeba programisty",
       },
       {
         n: 8,
         title: "Czy Claude pamięta poprzednie rozmowy i jak to ustawić?",
-        outcome: "założyć projekt z własną instrukcją",
+        outcome: "Jak założyć projekt z własną instrukcją?",
         films: [
-          "Zakładamy projekt",
-          "Instrukcja projektu",
-          "Pamięć",
-          "Import z ChatGPT i twoja kolej",
+          "Co to jest projekt i jak go założyć?",
+          "Jak napisać instrukcję projektu?",
+          "Co Claude o tobie pamięta i gdzie to widać?",
+          "Twoja kolej: jak przenieść do Claude'a to, co wie o tobie ChatGPT?",
         ],
         myth: "Claude uczy się z moich rozmów",
       },
       {
         n: 9,
         title: "Który model wybrać i dlaczego limit kończy się tak szybko?",
-        outcome: "dobrać model, oszczędzać limit i wiedzieć, gdzie szukać pomocy",
-        films: ["Jak działa limit", "Modele i pięć nawyków", "Twoja kolej: twój limit"],
+        outcome: "Jak dobrać model, jak oszczędzać limit i gdzie szukać pomocy?",
+        films: [
+          "Jak działa limit i co zużywa go najwięcej?",
+          "Który model do czego i jakie pięć nawyków oszczędza limit?",
+          "Twoja kolej: ile limitu zużywasz?",
+        ],
         myth: "droższy plan to mądrzejszy Claude",
       },
     ],
@@ -193,31 +212,39 @@ export const levels: Level[] = [
     step: 2,
     name: "Twoje aplikacje",
     summary:
-      "Poczta, kalendarz, dysk i inne aplikacje podpięte do Claude, plus twój własny styl pisania.",
+      "Jak podłączyć do Claude pocztę, kalendarz, dysk i inne aplikacje? Jak sprawić, żeby pisał twoim stylem?",
     lessons: [
       {
         n: 10,
         title: "Jak podłączyć Gmaila, kalendarz i dysk?",
-        outcome: "podłączyć Google i bezpiecznie pytać o pocztę",
+        outcome: "Jak podłączyć Google i bezpiecznie pytać Claude'a o pocztę?",
         films: [
-          "Podłączamy pocztę, kalendarz i dysk",
-          "Poczta: lista i szkic odpowiedzi",
-          "Kalendarz i dysk",
-          "Bezpieczeństwo i twoje zasady",
+          "Do czego Claude dostaje dostęp, gdy podłączysz pocztę, kalendarz i dysk?",
+          "Na które maile trzeba odpowiedzieć i czy Claude przygotuje szkic?",
+          "Czy Claude ułoży plan tygodnia i znajdzie plik na dysku?",
+          "Czy to bezpieczne i jakie zasady dać Claude'owi?",
         ],
         myth: "konektor widzi tylko to, o co pytam",
       },
       {
         n: 11,
         title: "Co to konektory i jak podłączyć inne aplikacje?",
-        outcome: "podłączyć aplikację z katalogu",
-        films: ["Katalog aplikacji", "Claude działa w aplikacji", "Bezpieczeństwo i twoja kolej"],
+        outcome: "Jak podłączyć aplikację z katalogu?",
+        films: [
+          "Gdzie jest katalog aplikacji i jak znaleźć w nim swoją?",
+          "Co Claude zrobi w podłączonej aplikacji?",
+          "Twoja kolej: którą aplikację podłączysz i jak zrobić to bezpiecznie?",
+        ],
       },
       {
         n: 12,
         title: "Jak sprawić, żeby Claude pisał jak ty?",
-        outcome: "zapisać opis własnego stylu pisania",
-        films: ["Opis twojego stylu", "Test i zapis stylu", "Twoja kolej: twój styl"],
+        outcome: "Jak zapisać opis własnego stylu pisania?",
+        films: [
+          "Dlaczego Claude pisze jak AI i jak opisać mu swój styl?",
+          "Jak sprawdzić opis stylu i gdzie go zapisać?",
+          "Twoja kolej: które swoje teksty dasz na wzór?",
+        ],
         myth: "AI zawsze pisze jak AI",
       },
     ],
@@ -226,45 +253,49 @@ export const levels: Level[] = [
     step: 3,
     name: "Claude robi pracę sam",
     summary:
-      "Zlecenia, zadania o stałej porze, zapisane sposoby pracy (skille) i Claude, który sam przechodzi po stronach w przeglądarce.",
+      "Jak zlecić Claude'owi zadanie, także o stałej porze? Jak zapisać swój sposób pracy (skill)? Czy Claude sam przejdzie po stronach w przeglądarce?",
     lessons: [
       {
         n: 13,
         title: "Co to Cowork i co mu zlecić?",
-        outcome: "zlecić dłuższe zadanie i odebrać wynik",
+        outcome: "Jak zlecić dłuższe zadanie i odebrać wynik?",
         films: [
-          "Czym jest Cowork",
-          "Pierwsze zlecenie i odbiór",
-          "Bezpieczeństwo w Coworku",
-          "Twoja kolej: twoje zlecenie",
+          "Czym Cowork różni się od zwykłego czatu?",
+          "Jak wygląda pierwsze zlecenie i jak sprawdzić wynik?",
+          "Do których plików dać dostęp i czy Claude może coś usunąć?",
+          "Twoja kolej: co zlecisz?",
         ],
         myth: "jak zlecę, to nie muszę sprawdzać",
       },
       {
         n: 14,
         title: "Czy Claude może sam robić coś o stałej porze i czy komputer musi być włączony?",
-        outcome: "ustawić zadanie, które Claude robi sam o stałej porze",
-        films: ["Polecenie na poranny raport", "Harmonogram i test", "Twoja kolej: twój raport"],
+        outcome: "Jak ustawić zadanie, które Claude robi sam o stałej porze?",
+        films: [
+          "Jakie polecenie napisać na poranny raport?",
+          "Jak ustawić porę i sprawdzić, czy zadanie działa?",
+          "Twoja kolej: co ma być w twoim raporcie?",
+        ],
       },
       {
         n: 15,
         title: "Co to skille i jak zrobić własny?",
-        outcome: "zapisać własny skill",
+        outcome: "Jak zapisać własny skill?",
         films: [
-          "Czym jest skill",
-          "Twój własny skill",
-          "Pluginy i bezpieczeństwo",
-          "Twoja kolej: twój skill",
+          "Czym jest skill i czym różni się od projektu?",
+          "Jak zrobić skill z opisu swojego stylu?",
+          "Co to są pluginy i czy cudze skille są bezpieczne?",
+          "Twoja kolej: z czego zrobisz swój skill?",
         ],
       },
       {
         n: 16,
         title: "Co potrafi Claude w przeglądarce Chrome i czy to bezpieczne?",
-        outcome: "zebrać z Claude'em dane z kilku stron, zatwierdzając każdy jego krok",
+        outcome: "Jak zebrać z Claude'em dane z kilku stron i zatwierdzać każdy jego krok?",
         films: [
-          "Claude w przeglądarce: co to jest i jak zainstalować",
-          "Bezpiecznie w przeglądarce i pokaz",
-          "Twoja kolej: tabela z trzech stron",
+          "Co to jest Claude w przeglądarce i jak go zainstalować?",
+          "Czego nie dawać Claude'owi w przeglądarce i co może tam zrobić?",
+          "Twoja kolej: co porównasz w tabeli z trzech stron?",
         ],
       },
     ],
@@ -273,17 +304,17 @@ export const levels: Level[] = [
     step: 4,
     name: "Co dalej: usprawnienie albo usługa",
     summary:
-      "Co jeszcze potrafi Claude poza tym zestawem i jak z tego, co umiesz, zrobić usprawnienie u siebie albo usługę dla innych.",
+      "Co jeszcze potrafi Claude poza tym zestawem? Jak z tego, co umiesz, zrobić usprawnienie u siebie albo usługę dla innych?",
     lessons: [
       {
         n: 17,
         title: "Co jeszcze potrafi Claude: głos, telefon, cały komputer?",
-        outcome: "wybrać jedną lub dwie rzeczy, w które pójdziesz dalej",
+        outcome: "Jak wybrać jedną lub dwie rzeczy, które chcesz poznać jako następne?",
         films: [
-          "Co jeszcze potrafi Claude na co dzień",
-          "Spotkania, Office i cały komputer",
-          "Dla tych, którzy chcą iść dalej",
-          "Jak to wygląda u mnie i twoja lista",
+          "Co jeszcze potrafi Claude na co dzień?",
+          "Czy Claude pomoże przy spotkaniach, w programach Office i na całym komputerze?",
+          "Co poznać, jeśli chcesz iść dalej?",
+          "Jak to wygląda u mnie i co trafi na twoją listę?",
         ],
         myth: "Claude robi obrazki",
       },
@@ -291,11 +322,11 @@ export const levels: Level[] = [
         n: 18,
         title: "Jak zrobić z tego zestawu usprawnienie albo usługę?",
         outcome:
-          "wybrać jedno usprawnienie u siebie albo usługę dla innych i napisać pierwszą wiadomość",
+          "Jak wybrać jedno usprawnienie u siebie albo usługę dla innych i jak napisać pierwszą wiadomość?",
         films: [
-          "Twój zestaw i gdzie jest wartość",
-          "Opis jednej rzeczy i pierwsza wiadomość",
-          "Twoja kolej i podsumowanie",
+          "Co masz w swoim zestawie i komu oszczędzi to czas?",
+          "Jak opisać jedną rzecz i do kogo napisać pierwszą wiadomość?",
+          "Twoja kolej: co wybierasz i co z kursu już u ciebie działa?",
         ],
       },
     ],

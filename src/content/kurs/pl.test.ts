@@ -55,6 +55,17 @@ describe("/kurs program data", () => {
     for (const l of levels.flatMap((x) => x.lessons)) expect(l.title).toMatch(/\?$/);
   });
 
+  // Kamil 2026-12-23: the descriptions follow his notes too, so films, outcomes and part summaries
+  // are questions like the titles
+  it("writes every film, outcome and part summary as questions", () => {
+    for (const lv of levels) {
+      for (const sentence of lv.summary.split(/(?<=[.?!])\s+/)) expect(sentence).toMatch(/\?$/);
+      for (const l of lv.lessons) {
+        for (const text of [l.outcome, ...l.films]) expect(text).toMatch(/^\p{Lu}[^.?!]*\?$/u);
+      }
+    }
+  });
+
   it("teaches the browser in lesson 16 and leaves whole-computer work to edition 2 (decision 2026-12-20)", () => {
     const lessons = levels.flatMap((l) => l.lessons);
     expect(lessons.find((l) => l.n === 16)?.title).toMatch(/w przeglądarce Chrome/);
@@ -65,7 +76,7 @@ describe("/kurs program data", () => {
   // 2026-12-19: price and plan choice are what people ask most (materialy/pytania-ludzi), so
   // lesson 2 has its own film on it and the FAQ answers it before anything else
   it("answers the most asked questions: plan price, Polish, ChatGPT", () => {
-    expect(levels[0]?.lessons[1]?.films).toContain("Ile to kosztuje i który plan");
+    expect(levels[0]?.lessons[1]?.films).toContain("Ile kosztuje Claude i który plan wybrać?");
     expect(faq).toHaveLength(11);
     // the page-building intro prints the same facts as the hero
     expect(intro.heroLines.find((l) => l.builds === "facts")?.out).toBe(hero.facts.join(" · "));
