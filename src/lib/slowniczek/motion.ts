@@ -3,7 +3,7 @@
  * `layout`, and is tied by softer springs to the points it is linked with. A push or a drag moves a
  * point, its links carry the move to the neighbours, and everything swings back to rest. The rest
  * places never change, so the rings (steps from the core) and the wedges (categories) stay readable.
- * Pure numbers, no DOM: `useMapMotion` writes the result to the drawing. See ADR 0015.
+ * Pure numbers, no DOM: `mapPaint` draws the result while it moves. See ADR 0015 and 0016.
  */
 
 /** Pull of a point towards its own place, per second squared. */
@@ -212,54 +212,18 @@ export function nearestIndex(
   return best;
 }
 
-/** A coordinate as written into the drawing: one decimal place is finer than a screen pixel. */
-export const tenth = (v: number) => Math.round(v * 10) / 10;
-
-/** The given links as one SVG path through the points where they are now. */
-export function linesPath(m: Motion, edges: readonly (readonly [number, number])[]): string {
-  let d = "";
-  for (const [a, b] of edges) {
-    d += `M${tenth(xOf(m, a))} ${tenth(yOf(m, a))}L${tenth(xOf(m, b))} ${tenth(yOf(m, b))}`;
-  }
-  return d;
-}
-
 /** Frames measured before deciding whether the device keeps up. */
 export const SAMPLE_FRAMES = 12;
-/** Frames further apart than this come slower than 30 a second: the motion would stutter. */
-const SLOW_FRAME_MS = 34;
 
 /**
- * Whether the device is too slow for the animation: the typical (median) time between frames,
- * taken over the first `SAMPLE_FRAMES`, is above the limit. The time between frames includes the
- * browser's own painting of the points and links, not only our script. One slow frame (the page
- * still loading) does not decide. Fewer samples than needed = not known yet = not too slow.
+ * Whether the typical (median) time between frames over `SAMPLE_FRAMES` frames is above `limitMs`.
+ * The time between frames includes the browser's own painting, not only our script. One slow frame
+ * does not decide. Fewer samples than needed = not known yet = not too slow.
  */
-export function tooSlow(frameGapsMs: readonly number[]): boolean {
+export function tooSlow(frameGapsMs: readonly number[], limitMs: number): boolean {
   if (frameGapsMs.length < SAMPLE_FRAMES) return false;
   const sorted = [...frameGapsMs].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)] > SLOW_FRAME_MS;
-}
-
-/**
- * How a point is drawn. The focus is the point under the pointer, or else the picked one; its
- * links decide who steps back. "on" = the picked entry; "hover" = the point under the pointer;
- * "dim" = stepped back because an entry is picked or its category is hidden; "far" = stepped back
- * only while the pointer rests on another point; "" = drawn fully.
- */
-export function dotState(o: {
-  isPicked: boolean;
-  isFocus: boolean;
-  isNear: boolean;
-  categoryShown: boolean;
-  anyFocus: boolean;
-  anyPicked: boolean;
-}): "on" | "hover" | "dim" | "far" | "" {
-  if (!o.categoryShown) return "dim";
-  if (o.isPicked) return "on";
-  if (o.isFocus) return "hover";
-  if (!o.anyFocus || o.isNear) return "";
-  return o.anyPicked ? "dim" : "far";
+  return sorted[Math.floor(sorted.length / 2)] > limitMs;
 }
 
 /** The entry under the mouse, unless its category has been hidden since the mouse stopped there. */

@@ -648,11 +648,17 @@ abbr[title] {
   gap: 8px 14px;
   margin: 14px 0 0;
 }
+/* opened from its icon: nothing left to install (also before the script starts) */
+@media (display-mode: standalone) {
+  .slw-install {
+    display: none;
+  }
+}
 .slw-install-hint {
   font: 14px/1.45 var(--font-body);
   color: var(--s-ink-2);
 }
-.slw-install-ios {
+.slw-install-steps {
   flex-basis: 100%;
   margin: 0;
   font: 15px/1.5 var(--font-body);
@@ -816,9 +822,46 @@ abbr[title] {
   overflow: auto;
   max-height: 85vh;
 }
-.slw-map-svg {
+.slw-map-stage {
+  position: relative;
+  margin: 0 auto;
+}
+.slw-map-svg,
+.slw-map-focus {
   display: block;
+  width: 100%;
   height: auto;
+}
+/* Behind a point in focus the map steps back. One opacity for the whole layer: the graphics card
+   fades it, without drawing 666 points again (mapPaint.ts STEP_BACK is the same number). */
+.slw-map-svg {
+  transition: opacity 0.25s;
+}
+.slw-map-svg.has-focus {
+  opacity: 0.25;
+}
+.slw-map-focus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: slw-map-in 0.25s ease-out;
+}
+/* while the points move the canvas shows them; the drawing under it still gets the mouse */
+.slw-map-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.is-moving .slw-map-svg,
+.is-moving .slw-map-focus {
+  opacity: 0;
+  transition: none;
+  animation: none;
+}
+.slw-map-scroll:has(.is-moving) + .slw-map-canvas {
+  visibility: visible;
 }
 .slw-map-zoom {
   position: absolute;
@@ -852,11 +895,6 @@ abbr[title] {
   stroke-opacity: 0.06;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
-  transition: stroke-opacity 0.25s;
-}
-.has-pick .slw-map-lines,
-.has-hover .slw-map-lines {
-  stroke-opacity: 0.025;
 }
 .slw-map-lines-on {
   fill: none;
@@ -864,31 +902,28 @@ abbr[title] {
   stroke-opacity: 0.75;
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
-  pointer-events: none;
-  animation: slw-map-in 0.25s ease-out;
 }
 @keyframes slw-map-in {
   from {
     opacity: 0;
   }
 }
-.slw-map-dot {
-  cursor: none; /* the drawn pointer (ink nib) shows instead */
+.slw-map-dot,
+.slw-map-mark {
   stroke: var(--s-panel);
   stroke-width: 1;
-  transition:
-    opacity 0.25s,
-    r 0.2s;
 }
-.slw-map-dot.is-dim,
-.slw-map-dot.is-far {
+.slw-map-dot {
+  cursor: none; /* the drawn pointer (ink nib) shows instead */
+}
+.slw-map-dot.is-dim {
   opacity: 0.2;
 }
-.slw-map-dot.is-on {
+.slw-map-mark.is-on {
   stroke: var(--s-ink);
   stroke-width: 2.5;
 }
-.slw-map-dot.is-hover {
+.slw-map-mark.is-hover {
   stroke: var(--s-ink);
   stroke-width: 1.5;
 }
@@ -896,43 +931,22 @@ abbr[title] {
 .slw-map-svg.is-dragging {
   user-select: none;
 }
+/* size and outline come from MapView: the same size on the screen at every zoom and width */
 .slw-map-name {
-  font: 600 13px var(--font-body);
+  font-family: var(--font-body);
+  font-weight: 600;
   fill: var(--s-ink);
   text-anchor: middle;
   paint-order: stroke;
   stroke: var(--s-panel);
-  stroke-width: 4px;
-  pointer-events: none;
-  animation: slw-map-in 0.25s ease-out;
+  stroke-linejoin: round;
 }
-/* The map at rest is the same picture; with motion switched off nothing fades or swings
-   (useMapMotion does not move the points either). */
 @media (prefers-reduced-motion: reduce) {
-  .slw-map-lines,
-  .slw-map-dot {
+  .slw-map-svg {
     transition: none;
   }
-  .slw-map-lines-on,
-  .slw-map-name {
+  .slw-map-focus {
     animation: none;
-  }
-}
-.slw-map-name.is-on {
-  font-size: 17px;
-}
-/* On a phone the picture is a third of its drawn size: names are drawn larger, and the names of
-   the hubs wait for the first zoom step, where there is room for them. */
-@media (max-width: 640px) {
-  .slw-map-name {
-    font-size: 26px;
-    stroke-width: 7px;
-  }
-  .slw-map-name.is-on {
-    font-size: 34px;
-  }
-  .zoom-0 .slw-map-name:not(.is-on) {
-    display: none;
   }
 }
 .slw-map-legend {

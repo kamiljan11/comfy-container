@@ -3,16 +3,17 @@ import { describe, expect, it } from "vitest";
 import { installMode, isIos, PRECACHE_MAX, precacheUrls } from "./pwa";
 
 describe("precacheUrls", () => {
-  it("keeps the start page and every entry while the dictionary is small", () => {
+  it("keeps the start page, the map and every entry while the dictionary is small", () => {
     expect(precacheUrls(["api", "rag"])).toEqual([
       "/slowniczek",
+      "/slowniczek/mapa",
       "/slowniczek/api",
       "/slowniczek/rag",
     ]);
   });
-  it("keeps only the start page once there are too many entries", () => {
+  it("keeps only the start page and the map once there are too many entries", () => {
     const many = Array.from({ length: PRECACHE_MAX + 1 }, (_, i) => `s${i}`);
-    expect(precacheUrls(many)).toEqual(["/slowniczek"]);
+    expect(precacheUrls(many)).toEqual(["/slowniczek", "/slowniczek/mapa"]);
   });
 });
 
@@ -21,11 +22,11 @@ describe("service worker", () => {
     const sw = readFileSync(new URL("../../../public/slowniczek-sw.js", import.meta.url), "utf8");
     expect(sw).toContain(`const PRECACHE_MAX = ${PRECACHE_MAX};`);
   });
-  it("leaves room for the start page next to a full set of entries", () => {
+  it("leaves room for the start page and the map next to a full set of entries", () => {
     const sw = readFileSync(new URL("../../../public/slowniczek-sw.js", import.meta.url), "utf8");
     const full = Array.from({ length: PRECACHE_MAX }, (_, i) => `s${i}`);
-    expect(precacheUrls(full)).toHaveLength(PRECACHE_MAX + 1);
-    expect(sw).toContain(".slice(0, PRECACHE_MAX + 1)");
+    expect(precacheUrls(full)).toHaveLength(PRECACHE_MAX + 2);
+    expect(sw).toContain(".slice(0, PRECACHE_MAX + 2)");
   });
 });
 
@@ -40,8 +41,8 @@ describe("installMode", () => {
     expect(installMode({ standalone: true, hasPrompt: true, ios: false })).toBe("none");
     expect(installMode({ standalone: true, hasPrompt: false, ios: true })).toBe("none");
   });
-  it("desktop with no install path -> no button", () => {
-    expect(installMode({ standalone: false, hasPrompt: false, ios: false })).toBe("none");
+  it("no install event (Firefox, a refused dialog) -> the steps through the menu", () => {
+    expect(installMode({ standalone: false, hasPrompt: false, ios: false })).toBe("menu");
   });
 });
 

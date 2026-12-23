@@ -21,11 +21,11 @@ export const pwaHead = {
 /** Pages the worker keeps for offline reading. Pure. */
 export function precacheUrls(slugs: readonly string[]): string[] {
   const pages = slugs.length <= PRECACHE_MAX ? slugs.map((s) => `${SW_SCOPE}/${s}`) : [];
-  return [SW_SCOPE, ...pages];
+  return [SW_SCOPE, `${SW_SCOPE}/mapa`, ...pages];
 }
 
-/** What the install button does: the browser's own install dialog, Safari's steps, or nothing. */
-export type InstallMode = "prompt" | "ios" | "none";
+/** What the install button does: the browser's own dialog, Safari's steps, menu steps, or nothing. */
+export type InstallMode = "prompt" | "ios" | "menu" | "none";
 
 /** iPhone or iPad (iPadOS reports a Mac with a touch screen). Pure. */
 export function isIos(userAgent: string, platform: string, maxTouchPoints: number): boolean {
@@ -33,8 +33,10 @@ export function isIos(userAgent: string, platform: string, maxTouchPoints: numbe
 }
 
 /**
- * Already installed -> nothing; the browser offered an install event (Android, Chrome, Edge) ->
- * its dialog; iPhone/iPad Safari has no install API -> the Share steps; anything else -> nothing. Pure.
+ * Opened from its icon -> nothing; the browser offered an install event (Android, Chrome, Edge) ->
+ * its dialog; iPhone/iPad Safari has no install API -> the Share steps; anything else -> the steps
+ * through the browser's menu. The button never just disappears: Firefox has no install event, and
+ * Chrome holds it back after a refusal or when the app is already installed. Pure.
  */
 export function installMode(env: {
   standalone: boolean;
@@ -43,6 +45,5 @@ export function installMode(env: {
 }): InstallMode {
   if (env.standalone) return "none";
   if (env.hasPrompt) return "prompt";
-  if (env.ios) return "ios";
-  return "none";
+  return env.ios ? "ios" : "menu";
 }

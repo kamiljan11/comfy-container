@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMotion, hold, kick, release, SAMPLE_FRAMES, xOf } from "./motion";
-import { createLoop } from "./motionLoop";
+import { createLoop, PAUSED_MS, type Pace } from "./motionLoop";
 
 /** A browser clock driven by hand: frames come only when `tick` is called. */
 function rig(still = false) {
@@ -11,18 +11,16 @@ function rig(still = false) {
     ],
     [[1], [0]],
   );
-  const drawn: { resting: boolean; light: boolean }[] = [];
+  const drawn: { resting: boolean; pace: Pace }[] = [];
   let time = 1000;
   let nextId = 1;
   const waiting = new Map<number, (now: number) => void>();
   const cancelled: number[] = [];
-  const told = { weak: 0 };
+  const told: Pace[] = [];
   const loop = createLoop({
     motion,
-    onWeak: () => {
-      told.weak += 1;
-    },
-    draw: (resting, light) => drawn.push({ resting, light }),
+    onSlower: (pace) => told.push(pace),
+    draw: (resting, pace) => drawn.push({ resting, pace }),
     still,
     now: () => time,
     requestFrame: (frame) => {
@@ -59,15 +57,15 @@ describe("the frame loop on a device that keeps up", () => {
     expect(r.waiting.size).toBe(1);
     expect(r.tick(16)).toBe(true);
     expect(xOf(r.motion, 0)).toBeGreaterThan(100);
-    expect(r.drawn.at(-1)).toEqual({ resting: false, light: false });
+    expect(r.drawn.at(-1)).toEqual({ resting: false, pace: "full" });
     const delivered = r.ticks(600, 16);
     expect(delivered).toBeGreaterThan(20);
     expect(delivered).toBeLessThan(600);
     expect(r.waiting.size).toBe(0);
-    expect(r.drawn.at(-1)).toEqual({ resting: true, light: false });
+    expect(r.drawn.at(-1)).toEqual({ resting: true, pace: "full" });
     expect(r.drawn.filter((d) => d.resting)).toHaveLength(1);
     expect(xOf(r.motion, 0)).toBe(100);
-    expect(r.loop.isWeak()).toBe(false);
+    expect(r.loop.pace()).toBe("full");
   });
 
   it("does not ask twice while frames are coming, and steps by the time that passed", () => {
@@ -115,50 +113,71 @@ describe("the frame loop with nothing allowed to move", () => {
 });
 
 describe("the frame loop on a device that does not keep up", () => {
-  it("ends the map's own motion after the measured frames and puts everything at rest", () => {
+  /** Frames until the first decision: the first frame after a start is not measured. */
+  const FIRST = SAMPLE_FRAMES + 1;
+
+  it("first leaves out the web of links and goes on moving", () => {
     const r = rig();
-    kick(r.motion, 0, 400, 0);
+    kick(r.motion, 0, 900, 0);
     r.loop.run();
-    // the first frame is not measured, the next SAMPLE_FRAMES are
     expect(r.ticks(SAMPLE_FRAMES, 50)).toBe(SAMPLE_FRAMES);
-    expect(r.loop.isWeak()).toBe(false);
-    expect(r.told.weak).toBe(0);
+    expect(r.loop.pace()).toBe("full");
+    expect(r.told).toEqual([]);
+    r.tick(50);
+    expect(r.loop.pace()).toBe("light");
+    expect(r.told).toEqual(["light"]);
+    expect(r.waiting.size).toBe(1);
+    r.tick(50);
+    expect(r.drawn.at(-1)).toEqual({ resting: false, pace: "light" });
+  });
+
+  it("stays at the light pace when that is enough", () => {
+    const r = rig();
+    hold(r.motion, 0, 150, 100);
+    r.loop.run();
+    r.ticks(FIRST, 50);
+    r.ticks(SAMPLE_FRAMES + 5, 16);
+    // rough, but not rough enough to end the motion
+    r.ticks(SAMPLE_FRAMES * 3, 60);
+    expect(r.loop.pace()).toBe("light");
+    expect(r.told).toEqual(["light"]);
+    r.loop.pullTowards(1, 90);
+    expect(r.motion.vel[0]).not.toBe(0);
+  });
+
+  it("ends the map's own motion when the light pace is too much as well", () => {
+    const r = rig();
+    kick(r.motion, 0, 900, 0);
+    r.loop.run();
+    r.ticks(FIRST + SAMPLE_FRAMES - 1, 80);
+    expect(r.loop.pace()).toBe("light");
     expect(xOf(r.motion, 0)).not.toBe(100);
-    expect(r.tick(50)).toBe(true);
-    expect(r.loop.isWeak()).toBe(true);
-    expect(r.told.weak).toBe(1);
+    r.tick(80);
+    expect(r.told).toEqual(["light", "still"]);
     expect(r.waiting.size).toBe(0);
     expect(xOf(r.motion, 0)).toBe(100);
     expect([...r.motion.vel]).toEqual([0, 0, 0, 0]);
-    expect(r.drawn.at(-1)).toEqual({ resting: true, light: true });
-  });
-
-  it("then refuses the pull of a picked entry", () => {
-    const r = rig();
-    kick(r.motion, 0, 400, 0);
-    r.loop.run();
-    r.ticks(SAMPLE_FRAMES + 1, 50);
+    expect(r.drawn.at(-1)).toEqual({ resting: true, pace: "still" });
+    // and then refuses the pull of a picked entry
     r.loop.pullTowards(0, 90);
     expect([...r.motion.vel]).toEqual([0, 0, 0, 0]);
     expect(r.waiting.size).toBe(0);
   });
 
-  it("keeps a held point held, drawn without the web of links, and lets it return after release", () => {
+  it("keeps a held point held and lets it return after release", () => {
     const r = rig();
     hold(r.motion, 0, 150, 100);
     r.loop.run();
-    r.ticks(SAMPLE_FRAMES + 1, 50);
-    expect(r.loop.isWeak()).toBe(true);
+    r.ticks(FIRST + SAMPLE_FRAMES, 80);
+    expect(r.loop.pace()).toBe("still");
     expect(r.motion.held).toBe(0);
     expect(xOf(r.motion, 0)).toBe(150);
     expect(r.waiting.size).toBe(1);
-    r.tick(50);
-    expect(r.drawn.at(-1)).toEqual({ resting: false, light: true });
     release(r.motion);
     r.ticks(400, 50);
     expect(r.waiting.size).toBe(0);
     expect(xOf(r.motion, 0)).toBe(100);
-    expect(r.drawn.at(-1)).toEqual({ resting: true, light: true });
+    expect(r.drawn.at(-1)).toEqual({ resting: true, pace: "still" });
     // a later drag still works: the loop starts again
     hold(r.motion, 1, 230, 100);
     r.loop.run();
@@ -166,33 +185,42 @@ describe("the frame loop on a device that does not keep up", () => {
     expect(xOf(r.motion, 1)).toBe(230);
   });
 
-  it("is not fooled by one long pause, nor by the first frame after each start", () => {
+  it("does not take a window the browser has stopped drawing for a slow device", () => {
+    const r = rig();
+    hold(r.motion, 0, 150, 100);
+    r.loop.run();
+    r.ticks(40, 1000);
+    r.ticks(40, PAUSED_MS);
+    expect(r.loop.pace()).toBe("full");
+    // just below the limit it does count
+    r.ticks(SAMPLE_FRAMES, PAUSED_MS - 1);
+    expect(r.loop.pace()).toBe("light");
+  });
+
+  it("is not fooled by the first frame after each start", () => {
     const r = rig();
     for (let i = 0; i < 6; i++) {
       kick(r.motion, 0, 400, 0);
       r.loop.run();
-      // every start begins with a very late frame; it is not counted
-      r.tick(900);
-      r.ticks(3, 16);
+      r.tick(400);
+      r.ticks(1, 16);
       r.loop.stop();
     }
-    expect(r.loop.isWeak()).toBe(false);
     kick(r.motion, 0, 400, 0);
     r.loop.run();
-    r.tick(16);
-    r.tick(700);
+    r.tick(400);
     r.ticks(30, 16);
-    expect(r.loop.isWeak()).toBe(false);
+    expect(r.loop.pace()).toBe("full");
+    expect(r.told).toEqual([]);
   });
 
-  it("stops measuring once it has decided the device keeps up", () => {
+  it("goes on measuring: a drag can be too much where the first swing was not", () => {
     const r = rig();
     hold(r.motion, 0, 150, 100);
     r.loop.run();
-    r.ticks(SAMPLE_FRAMES + 1, 16);
-    expect(r.loop.isWeak()).toBe(false);
-    r.ticks(40, 60);
-    expect(r.loop.isWeak()).toBe(false);
-    expect(r.told.weak).toBe(0);
+    r.ticks(FIRST, 16);
+    expect(r.loop.pace()).toBe("full");
+    r.ticks(SAMPLE_FRAMES, 60);
+    expect(r.loop.pace()).toBe("light");
   });
 });

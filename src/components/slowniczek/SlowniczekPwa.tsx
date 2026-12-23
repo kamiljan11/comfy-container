@@ -96,23 +96,25 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** "Zainstaluj słowniczek": the browser's install dialog, or Safari's steps on iPhone/iPad. */
+/** "Zainstaluj słowniczek": the browser's install dialog, or the steps to do it by hand. */
 export function InstallButton({ compact = false }: { compact?: boolean }) {
   const { ui } = useDict().t;
-  const mode = useSyncExternalStore(subscribe, currentMode, () => "none" as InstallMode);
-  const [showIos, setShowIos] = useState(false);
+  const mode = useSyncExternalStore(subscribe, currentMode, () => "menu" as InstallMode);
+  const [showSteps, setShowSteps] = useState(false);
   if (mode === "none") return null;
 
   async function onClick() {
-    if (mode === "ios") {
-      setShowIos((v) => !v);
+    if (mode !== "prompt") {
+      setShowSteps((v) => !v);
       return;
     }
     const ev = deferred;
     if (!ev) return;
     try {
       await ev.prompt();
-      await ev.userChoice; // the browser fires the event only once: after any answer the button goes
+      // the browser fires the event only once: accepted -> nothing left to install, refused -> the
+      // button stays and shows the steps
+      if ((await ev.userChoice).outcome === "accepted") installed = true;
     } catch (err) {
       console.warn("[slowniczek] install prompt failed", err);
     }
@@ -126,12 +128,14 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
         type="button"
         className={compact ? "slw-btn slw-btn-2" : "slw-btn"}
         onClick={onClick}
-        aria-expanded={mode === "ios" ? showIos : undefined}
+        aria-expanded={mode === "prompt" ? undefined : showSteps}
       >
         {ui.install}
       </button>
       {!compact && <span className="slw-install-hint">{ui.installHint}</span>}
-      {mode === "ios" && showIos && <p className="slw-install-ios">{ui.installIos}</p>}
+      {mode !== "prompt" && showSteps && (
+        <p className="slw-install-steps">{mode === "ios" ? ui.installIos : ui.installMenu}</p>
+      )}
     </div>
   );
 }

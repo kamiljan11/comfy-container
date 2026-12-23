@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   createMotion,
-  dotState,
   hold,
   hoveredSlug,
   indexGraph,
   kick,
-  linesPath,
   MAX_DT,
   nearestIndex,
   pull,
@@ -14,7 +12,6 @@ import {
   SAMPLE_FRAMES,
   settle,
   step,
-  tenth,
   tooSlow,
   wake,
   xOf,
@@ -293,64 +290,25 @@ describe("nearestIndex", () => {
   });
 });
 
-describe("linesPath", () => {
-  it("draws each link between the points where they are now, to a tenth", () => {
-    const m = chain();
-    expect(tenth(12.34)).toBe(12.3);
-    expect(tenth(12.36)).toBe(12.4);
-    expect(linesPath(m, [])).toBe("");
-    hold(m, 0, 100.26, 99.94);
-    expect(
-      linesPath(m, [
-        [0, 1],
-        [2, 3],
-      ]),
-    ).toBe("M100.3 99.9L200 100M300 100L400 100");
-  });
-});
-
 describe("tooSlow", () => {
   const frames = (ms: number, n = SAMPLE_FRAMES) => Array.from({ length: n }, () => ms);
   it("does not decide before enough frames", () => {
-    expect(tooSlow(frames(50, SAMPLE_FRAMES - 1))).toBe(false);
+    expect(tooSlow(frames(50, SAMPLE_FRAMES - 1), 34)).toBe(false);
+  });
+  it("goes by the limit it is given", () => {
+    expect(tooSlow(frames(60), 59)).toBe(true);
+    expect(tooSlow(frames(60), 60)).toBe(false);
   });
   it("goes by the typical frame, not by one slow frame", () => {
-    expect(tooSlow(frames(16))).toBe(false);
-    expect(tooSlow([...frames(16, SAMPLE_FRAMES - 1), 900])).toBe(false);
-    expect(tooSlow(frames(34))).toBe(false);
-    expect(tooSlow(frames(34.5))).toBe(true);
-    expect(tooSlow([900, ...frames(16, 4), ...frames(50, SAMPLE_FRAMES - 5)])).toBe(true);
+    expect(tooSlow(frames(16), 34)).toBe(false);
+    expect(tooSlow([...frames(16, SAMPLE_FRAMES - 1), 900], 34)).toBe(false);
+    expect(tooSlow(frames(34), 34)).toBe(false);
+    expect(tooSlow(frames(34.5), 34)).toBe(true);
+    expect(tooSlow([900, ...frames(16, 4), ...frames(50, SAMPLE_FRAMES - 5)], 34)).toBe(true);
     // sorted as numbers, not as text: 100 is above 40
-    expect(tooSlow([...frames(40, 5), ...frames(100, 7)])).toBe(true);
-    expect(tooSlow([...frames(30, 7), ...frames(100, 5)])).toBe(false);
-    expect(tooSlow([...frames(9, 7), ...frames(100, 5)])).toBe(false);
-  });
-});
-
-describe("dotState", () => {
-  const base = {
-    isPicked: false,
-    isFocus: false,
-    isNear: false,
-    categoryShown: true,
-    anyFocus: false,
-    anyPicked: false,
-  };
-  it("draws everything fully when nothing is in focus", () => {
-    expect(dotState(base)).toBe("");
-  });
-  it("a hidden category steps back whatever else is true", () => {
-    expect(dotState({ ...base, categoryShown: false, isPicked: true, isFocus: true })).toBe("dim");
-  });
-  it("marks the picked entry and the point under the pointer", () => {
-    expect(dotState({ ...base, isPicked: true, anyFocus: true, anyPicked: true })).toBe("on");
-    expect(dotState({ ...base, isPicked: true, isFocus: true, anyFocus: true })).toBe("on");
-    expect(dotState({ ...base, isFocus: true, anyFocus: true })).toBe("hover");
-  });
-  it("keeps the links of the focus and steps the rest back: dim with a pick, far without", () => {
-    expect(dotState({ ...base, isNear: true, anyFocus: true, anyPicked: true })).toBe("");
-    expect(dotState({ ...base, anyFocus: true, anyPicked: true })).toBe("dim");
-    expect(dotState({ ...base, anyFocus: true })).toBe("far");
+    expect(tooSlow([...frames(40, 5), ...frames(100, 7)], 34)).toBe(true);
+    expect(tooSlow([...frames(30, 7), ...frames(100, 5)], 34)).toBe(false);
+    expect(tooSlow([...frames(9, 7), ...frames(100, 5)], 34)).toBe(false);
   });
 });
 
