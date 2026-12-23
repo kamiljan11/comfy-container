@@ -1,7 +1,8 @@
 // Pure helpers, plus sendLead() against a stubbed fetch (Resend) with no ANTHROPIC_API_KEY, so no AI
 // brief is requested. See docs/ARCHITECTURE.md for the full lead-capture flow.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { br, esc, isValidEmail, leadContact, sendLead } from "./lead.server";
+import { BRIEF_TIME_LIMIT_MS, br, esc, isValidEmail, leadContact, sendLead } from "./lead.server";
+import { MODEL, MODEL_SETTINGS } from "./model";
 
 const header = { value: "" };
 vi.mock("@tanstack/react-start/server", () => ({ getRequestHeader: () => header.value }));
@@ -245,5 +246,118 @@ describe("sendLead (env, request, Resend)", () => {
     expect(console.warn).toHaveBeenCalledWith(
       "[lead] contact budget spent this hour, lead emailed but not filed",
     );
+  });
+});
+
+describe("sendLead: the AI brief", () => {
+  const lead = {
+    name: "Ann",
+    email: "ann@example.com",
+    message: "We need quotes automated",
+    transcript: [{ role: "user" as const, content: "Do you do quoting?" }],
+  };
+  /** Sends one lead; returns what went to the model and the text of the mail to Kamil. */
+  async function send(reply: () => Response) {
+    let asked: Record<string, unknown> = {};
+    let mail = "";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(async (url: string, init: RequestInit) => {
+        if (url.includes("anthropic")) {
+          asked = JSON.parse(String(init.body));
+          return reply();
+        }
+        if (url.endsWith("/emails")) mail = JSON.parse(String(init.body)).text;
+        return new Response("{}", { status: 200 });
+      }),
+    );
+    expect(await sendLead(lead)).toEqual({ ok: true });
+    return { asked, mail };
+  }
+  const answer = (stop_reason: string) => () =>
+    Response.json({
+      type: "message",
+      id: "msg_1",
+      model: MODEL,
+      role: "assistant",
+      content: [{ type: "text", text: "A small firm that wants quoting." }],
+      stop_reason,
+      usage: { input_tokens: 1, output_tokens: 1 },
+    });
+
+  let ip = 0;
+  beforeEach(() => {
+    ip += 1;
+    header.value = `198.51.100.${ip}`;
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+    vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("asks the model about the message and the chat, and puts the brief into the mail", async () => {
+    const { asked, mail } = await send(answer("end_turn"));
+    expect(asked).toMatchObject({
+      model: MODEL,
+      max_tokens: MODEL_SETTINGS.maxOutputTokens,
+      output_config: { effort: "low" },
+    });
+    expect(asked).not.toHaveProperty("temperature");
+    expect(JSON.stringify(asked.messages)).toContain("We need quotes automated");
+    expect(JSON.stringify(asked.messages)).toContain("user: Do you do quoting?");
+    expect(mail).toContain("AI brief:\nA small firm that wants quoting.\n\n");
+  });
+
+  it.each(["max_tokens", "refusal"])("leaves out a brief that stopped with %s", async (why) => {
+    const { mail } = await send(answer(why));
+    expect(mail).not.toContain("AI brief");
+    expect(mail).toContain("We need quotes automated");
+    expect(console.warn).toHaveBeenCalledWith(
+      "[lead] AI brief cut, sending without it",
+      expect.anything(),
+    );
+  });
+
+  it("sends the lead without a brief when the model does not answer in time", async () => {
+    vi.useFakeTimers();
+    // the SDK limits a call with AbortSignal.timeout, a clock that fake timers do not move
+    vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      const limit = new AbortController();
+      setTimeout(() => limit.abort(new DOMException("too slow", "TimeoutError")), ms);
+      return limit.signal;
+    });
+    try {
+      let mail = "";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockImplementation((url: string, init: RequestInit) => {
+          if (url.includes("anthropic"))
+            return new Promise<Response>((_, reject) => {
+              init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+            });
+          if (url.endsWith("/emails")) mail = JSON.parse(String(init.body)).text;
+          return Promise.resolve(new Response("{}", { status: 200 }));
+        }),
+      );
+      const result = sendLead(lead);
+      await vi.advanceTimersByTimeAsync(BRIEF_TIME_LIMIT_MS - 1);
+      expect(mail).toBe("");
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await result).toEqual({ ok: true });
+      expect(mail).toContain("We need quotes automated");
+      expect(mail).not.toContain("AI brief");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("sends the lead without a brief when the model call fails", async () => {
+    const { mail } = await send(() => new Response("gone", { status: 404 }));
+    expect(mail).not.toContain("AI brief");
+    expect(mail).toContain("We need quotes automated");
   });
 });

@@ -130,9 +130,15 @@ restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem 
 na koncie Anthropic. To jedyny limit czatu i nic nie zapisuje o odwiedzajacym, wiec jedna osoba albo skrypt moze go wyczerpac
 wszystkim do konca godziny. Limit na odwiedzajacego wymagalby pamietania adresu IP, czyli zmiany polityki prywatnosci.
 
+**Model:** nazwa i ustawienia czatu i skrotu leada stoja tylko w `src/server/model.ts` (+ opis stacku i diagram w `docs/ARCHITECTURE.md`).
+Zmiana: popraw ten plik i oczekiwane wartosci w `model.test.ts`, sprawdz na podgladzie 3 pytania. Powrot: `git revert` commita,
+ktory zmienil model (sama nazwa nie wystarczy, jesli nowy model mial inne ustawienia). Przed powrotem sprawdz, czy stary
+model jeszcze dziala: https://platform.claude.com/docs/en/about-claude/model-deprecations
+
 **Awarie:** w Vercel Function Logs szukaj `[bot]`. `no answer` = wywolanie modelu (rodzaj bledu i status HTTP, bez tresci
 rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, komunikat mowi ktore. `rate-limited` =
-limit pytan.
+limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
+gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
 
 ## Rollback (cel: <5 min)
 
