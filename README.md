@@ -23,7 +23,7 @@ See `docs/ARCHITECTURE.md` for the module map and `docs/adr/` for the decisions 
 
 React 19 + TypeScript · Vite 7 · TanStack Start/Router (file-based routing + server functions) ·
 Tailwind CSS 4 + shadcn/ui (Radix) · Anthropic Claude (`@ai-sdk/anthropic`) for the chat bot and
-AI-written lead briefs · Resend for outbound mail · hosted on Vercel, deployed on every push to
+AI-written lead briefs (the model is named in `src/server/model.ts`) · Resend for outbound mail · hosted on Vercel, deployed on every push to
 `main`.
 
 No database — there is nothing to migrate or back up. The chat bot, lead capture, contact form
