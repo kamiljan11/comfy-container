@@ -90,6 +90,55 @@
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slw-")).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));`
   i wdroż. Zmiana reguł cache: podbij `VERSION` w tym pliku (stare cache znikają przy aktywacji).
 
+## Fakty czatu (ADR 0016)
+
+Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:
+
+- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, tagi, rok i link `writeUp`; `status`, `note`
+  i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
+  Po sprawdzeniu wpisu ustaw `checked` na dzis, skrypt nizej liczy tez wiek projektow.
+  `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
+  bez niego.
+- **Nowy projekt na stronie glownej:** wpis w `projects.json` z `onHome`, `logo` i `tags`, jego `id` w `HomeProjectId`
+  (`src/data/projects.ts`), opis EN i PL w `src/i18n.ts` pod tym `id` (inaczej nie przejdzie `tsc`) i wzorzec w `MARK`
+  (`bot.prompt.test.ts`). Projekt tylko dla czatu: sam wpis z `onHome: false`.
+- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez pierwsza gotowa odpowiedz
+  w `src/lib/chatTexts.ts` (PL i EN); czerwony `chatTexts.test.ts` poda, czego brakuje.
+- **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`
+  i ustaw `checked` na dzis. Nie da sie potwierdzic = usun wpis; czat powie wtedy, ze nie wie.
+  Dwa wpisy sa kopia tekstu strony: `consultation` powtarza /kontakt (`src/routes/kontakt.tsx`, `ConsultForm.tsx`, porownuje
+  je test), `bigger-team` odpowiedzi na stronach /obszary (`src/data/areas.ts`, bez testu). Zmieniasz strone = zmien wpis.
+- **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
+
+**Recznie w `bot.prompt.ts` zostaja** slowa dookola danych: zasady, wzorcowe pytania i odpowiedzi dla modelu (CANONICAL ANSWERS), opisy jak
+HONEST GAPS czy STORY. Kazda sekcja promptu ma wpis na liscie `sections` w `chatFacts.json` z dniem, w ktorym ktos ja
+przeczytal; test pilnuje, ze lista jest pelna i w tej samej kolejnosci. Po przeczytaniu sekcji ustaw `checked` na dzis.
+Wpis z polem `file` dotyczy tekstow poza promptem: gotowych odpowiedzi okna czatu (`src/lib/chatTexts.ts`, EN i PL).
+Adresy projektow ida tam z danych, a stan projektow i liczby (np. 13 etapow, 10 krajow) porownuje z danymi
+`bot.prompt.test.ts`. Czerwony test po zmianie statusu = przeczytaj odpowiedzi o tym projekcie, popraw je, potem liste w tescie.
+Reszty zdan zaden test nie sprawdza: czytaj je, gdy sekcja sie zestarzeje.
+
+`node scripts/check-chat-facts.mjs [RRRR-MM-DD]` jest dla czlowieka: wypisuje to, czego nikt nie potwierdzil od 90 dni (kod
+0 = wszystko swieze, 1 = cos jest za stare, 2 = sprawdzenie sie nie odbylo). Zadne zadanie go nie uruchamia, takze CI, bo
+wiek faktu blokowalby niezwiazane PR-y. Wlasciciel ma osobne cotygodniowe sprawdzenie poza tym repozytorium: czyta
+opublikowane dane i sprawdza ich wiek, linki i domeny. Kto przejmuje repo, nie dostaje go w spadku i planuje wlasne.
+
+**Limit pytan:** 200 na godzine od wszystkich razem (`BOT_MAX_PER_HOUR` w
+`src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach kazda liczy osobno, a po
+restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki ustawia sie jako limit wydatkow
+na koncie Anthropic. To jedyny limit czatu i nic nie zapisuje o odwiedzajacym, wiec jedna osoba albo skrypt moze go wyczerpac
+wszystkim do konca godziny. Limit na odwiedzajacego wymagalby pamietania adresu IP, czyli zmiany polityki prywatnosci.
+
+**Model:** nazwa i ustawienia czatu i skrotu leada stoja tylko w `src/server/model.ts` (+ opis stacku i diagram w `docs/ARCHITECTURE.md`).
+Zmiana: popraw ten plik i oczekiwane wartosci w `model.test.ts`, sprawdz na podgladzie 3 pytania. Powrot: `git revert` commita,
+ktory zmienil model (sama nazwa nie wystarczy, jesli nowy model mial inne ustawienia). Przed powrotem sprawdz, czy stary
+model jeszcze dziala: https://platform.claude.com/docs/en/about-claude/model-deprecations
+
+**Awarie:** w Vercel Function Logs szukaj `[bot]`. `no answer` = wywolanie modelu (rodzaj bledu i status HTTP, bez tresci
+rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, komunikat mowi ktore. `rate-limited` =
+limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
+gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
+
 ## Rollback (cel: <5 min)
 
 ```bash

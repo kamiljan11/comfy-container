@@ -1,3 +1,5 @@
+import { type HomeProjectId } from "./data/projects";
+
 export type Lang = "en" | "pl";
 
 interface SiteTranslation {
@@ -41,7 +43,8 @@ interface SiteTranslation {
     sub: string;
     findMe: string;
   };
-  projects: Array<{ outcome: string }>;
+  /** By project id (src/data/projects.json), so a text cannot end up under another project. */
+  projects: Record<HomeProjectId, { outcome: string }>;
   caps: Array<{ title: string; desc: string; tags: string[] }>;
   engageModes: Array<{ mode: string; title: string; desc: string; detail: string; cta: string }>;
 }
@@ -122,36 +125,36 @@ export const T: Record<Lang, SiteTranslation> = {
       sub: "Have a project in mind, want to talk about working together, or looking for someone to hire? I reply personally.",
       findMe: "or find me on",
     },
-    projects: [
-      {
+    projects: {
+      "mas-group": {
         outcome:
           "Built a custom B2B operations platform: pricing calculators per product line, quote-to-order pipeline with 13-stage tracking, commission management, and role-based access for clients, sales reps, and admins. Deployed across MAS Group's auto parts, print, and logistics verticals.",
       },
-      {
+      flyt: {
         outcome:
           "Built a group-order and import platform for Iceland: pooled container campaigns with deposit-and-refund logic, on-demand import quotes from any EU retailer, and an admin dashboard with bulk notifications, campaign tracking, and real-time revenue metrics.",
       },
-      {
+      quickfix: {
         outcome:
           "Built a multi-language marketing site (EN / PL / IS) for a Reykjavík handyman brand: service pages, before/after gallery, floating WhatsApp contact, and a deposit-saver landing page. Full brand and sales flow deployed in 72h.",
       },
-      {
+      sleipnir: {
         outcome:
           "Built the full operation from scratch: website, pricing structure, influencer marketing, trade fair presence, and on-glacier guiding. Ran the project end-to-end including custom tour design. By the time I left it was a well-reviewed glacier-tour operator with more than 1,000 five-star guests.",
       },
-      {
+      reykjawwwik: {
         outcome:
           "Built a full SaaS platform for a web agency: multi-market pricing engine across 10 countries with geo-detection, lead-to-contract pipeline, admin CRM, PDF contract generation with per-country VAT logic, and push notifications. React + Supabase.",
       },
-      {
+      ekomoc: {
         outcome:
           "Built a field-sales CRM for energy audit teams: 9-stage order pipeline, role-based access (salesperson / auditor / admin), automated DOCX/PDF generation for government funding contracts, map view, push notifications, and performance leaderboard.",
       },
-      {
+      workshop: {
         outcome:
           "Built an AI-native workshop management system: quoting computed from the shop's own labor-time history, calendar, customer SMS and approval flow, plus an assistant grounded in the shop's real data with a zero-token fast path for diagnostic codes. Live in production at a working repair shop in Iceland; a product I co-own.",
       },
-    ],
+    },
     caps: [
       {
         title: "Websites & Products",
@@ -290,36 +293,36 @@ export const T: Record<Lang, SiteTranslation> = {
       sub: "Masz konkretny projekt, chcesz porozmawiać o współpracy albo szukasz kogoś do zatrudnienia? Odpowiadam osobiście.",
       findMe: "lub znajdź mnie na",
     },
-    projects: [
-      {
+    projects: {
+      "mas-group": {
         outcome:
           "Zbudowałem własną platformę operacyjną B2B: kalkulatory cen per linia produktów, pipeline ofert z 13-etapowym śledzeniem, zarządzanie prowizjami i dostęp oparty na rolach dla klientów, handlowców i adminów. Wdrożone w pionach części, druku i logistyki MAS Group.",
       },
-      {
+      flyt: {
         outcome:
           "Zbudowałem platformę zbiorowych zamówień i importu na Islandię: grupowe kampanie kontenerowe z logiką depozytu i zwrotu, zapytania o import z dowolnego sklepu w UE, panel admina z masowymi powiadomieniami i śledzeniem przychodów w czasie rzeczywistym.",
       },
-      {
+      quickfix: {
         outcome:
           "Zbudowałem wielojęzyczną stronę marketingową (EN / PL / IS) dla reykjavíkskiej marki handymana: strony usług, galeria przed/po, pływający widget WhatsApp i dedykowana strona kaucyjna. Pełna marka i flow sprzedaży w 72h.",
       },
-      {
+      sleipnir: {
         outcome:
           "Zbudowałem cały biznes od zera: stronę, strukturę cenową, influencer marketing, obecność na targach i prowadzenie wycieczek na lodowcu. Projekt od A do Z, łącznie z designem wycieczek na zamówienie. Kiedy odchodziłem, był dobrze ocenianym operatorem wycieczek lodowcowych: ponad 1000 gości wystawiło mu pięć gwiazdek.",
       },
-      {
+      reykjawwwik: {
         outcome:
           "Zbudowałem pełną platformę SaaS dla agencji webowej: silnik cenowy na 10 rynkach z geolokalizacją, pipeline od leada do umowy, CRM dla admina, generowanie PDF umów z logiką VAT per kraj i push notyfikacje. React + Supabase.",
       },
-      {
+      ekomoc: {
         outcome:
           "Zbudowałem CRM dla zespołów sprzedaży audytów energetycznych: 9-etapowy pipeline zamówień, dostęp oparty na rolach (handlowiec / audytor / admin), automatyczne generowanie DOCX/PDF dla wniosków Czyste Powietrze, widok mapy, push notyfikacje i tabela wyników.",
       },
-      {
+      workshop: {
         outcome:
           "Zbudowałem AI-natywny system zarządzania warsztatem: wyceny liczone z historii rzeczywistych czasów pracy warsztatu, kalendarz, SMS-y do klientów i flow akceptacji, plus asystent osadzony w danych warsztatu z zero-tokenową szybką ścieżką dla kodów diagnostycznych. Działa produkcyjnie w warsztacie na Islandii; produkt, którego jestem współwłaścicielem.",
       },
-    ],
+    },
     caps: [
       {
         title: "Strony i Produkty",

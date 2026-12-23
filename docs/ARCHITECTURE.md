@@ -14,8 +14,8 @@ a contact form, emailed straight to Kamil and filed as a Resend contact (ADR 001
 - **Framework:** TanStack Start 1.167 + TanStack Router 1.168 (file-based routing under `src/routes/`,
   server functions under `src/lib/*.functions.ts` + `src/server/*.server.ts`) on React 19 + Vite 7.
 - **Styling:** Tailwind CSS 4 + shadcn/ui components on Radix primitives (`src/components/ui/`).
-- **AI:** Vercel AI SDK (`ai` 6.x) + `@ai-sdk/anthropic` 3.x, model `claude-haiku-4-5` pinned in
-  code. Why Anthropic and not Google Gemini or the Lovable AI Gateway: `docs/adr/0002-anthropic-for-bot-and-lead-brief.md`.
+- **AI:** Vercel AI SDK (`ai` 6.x) + `@ai-sdk/anthropic` 3.x, model `claude-haiku-5-5` and its settings
+  in one place, `src/server/model.ts`. Why Anthropic and not Google Gemini or the Lovable AI Gateway: `docs/adr/0002-anthropic-for-bot-and-lead-brief.md`.
 - **Mail:** Resend, called directly over `fetch` (no SDK dependency).
 - **Hosting:** Vercel — every push to `main` deploys (verified live: `Server: Vercel` response
   header on kamiljan.com). Why not Lovable: `docs/adr/0001-lovable-to-vercel-hosting.md`.
@@ -48,8 +48,11 @@ _result_, not which adapter produced it.
 | `src/lib/caseStudyHash.ts`                                                                         | Opens the collapsed case study a link points at. The route calls it with the router's hash, which is ahead of `window.location` during a router navigation. Tested                                                                                                                                                                                                                                                                                                                                 | `hashToId()`, `openStudy()`                                           | T1        |
 | `src/hooks/useLang.ts`                                                                             | Resolves language from `?lang=`, then `localStorage`, then browser locale; keeps `?lang=` in the URL                                                                                                                                                                                                                                                                                                                                                                                               | `useLang()`                                                           | T1        |
 | `src/components/ChatBot.tsx`                                                                       | Chat UI: typing effect, quick replies, the "message Kamil" lead form, session-storage history                                                                                                                                                                                                                                                                                                                                                                                                      | React component                                                       | T2        |
+| `src/lib/chat.ts`, `chatTexts.ts`, `chatStore.ts`                                                  | What the chat window decides (reading an answer, retry, wizard, what stands under the conversation), its texts in both languages, the conversation saved in sessionStorage. Pure or nearly so, tested; `ChatBot.tsx` only draws                                                                                                                                                                                                                                                                    | `answerMsg()`, `below()`, `CHAT_TEXTS`, `loadChat()`                  | T1        |
 | `src/lib/*.functions.ts`                                                                           | Client-callable server functions (`createServerFn`) — thin input validation, delegate to `src/server/*.server.ts`                                                                                                                                                                                                                                                                                                                                                                                  | `askBot`, `submitLead`, `submitContactForm`, `subscribeToNewsletter`  | T2        |
-| `src/server/bot.prompt.ts`                                                                         | The chat bot's entire knowledge base as one adversarially-reviewed system prompt (privacy rules, positioning, Q&A). Text only; `bot.prompt.test.ts` checks it names every service, area, case study and blog post                                                                                                                                                                                                                                                                                  | `SYSTEM`                                                              | T2        |
+| `src/server/bot.prompt.ts`                                                                         | The chat bot's system prompt: rules, tone and Q&A by hand, facts from `bot.facts.ts`. `bot.prompt.test.ts` holds it against the site's data, an allowed list of addresses and a list of retracted claims                                                                                                                                                                                                                                                                                           | `systemPrompt(today)`                                                 | T2        |
+| `src/server/bot.facts.ts`                                                                          | Builds the chat's facts from the data the pages render (`projects.json`, CV, services, areas, case studies, course, blog, contact) and from `src/data/chatFacts.json` (facts that exist nowhere else, each with a `checked` date; ADR 0016)                                                                                                                                                                                                                                                        | `projectLines()`, `siteLines()`, `factLines()`                        | T2        |
+| `src/server/model.ts`                                                                              | The Claude model of the chat and the lead brief, its effort and output limit, and when an answer counts as cut off. The only place in the code that names the model                                                                                                                                                                                                                                                                                                                                | `MODEL`, `MODEL_SETTINGS`, `isCut()`                                  | T2        |
 | `src/server/bot.server.ts`                                                                         | The Anthropic call with the prompt from `bot.prompt.ts`, and markdown stripping of the reply                                                                                                                                                                                                                                                                                                                                                                                                       | `runBot()`                                                            | T2        |
 | `src/server/lead.server.ts`                                                                        | Validates a lead (honeypot, email regex, length caps), asks Anthropic for a 2-3 sentence brief, emails it via Resend and files it as an unsubscribed Resend contact                                                                                                                                                                                                                                                                                                                                | `sendLead()`                                                          | T2        |
 | `src/server/resendContacts.server.ts`                                                              | The one writer of Resend Contacts (waitlist and leads): create or update, create missing properties, never resubscribe unless asked                                                                                                                                                                                                                                                                                                                                                                | `upsertContact()`, `createResend()`                                   | T2        |
@@ -115,7 +118,7 @@ flowchart LR
   V[Visitor] -->|types a message| UI[ChatBot.tsx]
   UI -->|createServerFn| ASK[askBot / bot.functions.ts]
   ASK --> BOTSRV[bot.server.ts: runBot]
-  BOTSRV -->|generateText, claude-haiku-4-5| ANTH[(Anthropic API)]
+  BOTSRV -->|generateText, claude-haiku-5-5| ANTH[(Anthropic API)]
   ANTH --> BOTSRV --> UI
 
   UI -->|"message Kamil" form| SUB[submitLead / lead.functions.ts]
@@ -131,13 +134,24 @@ route -> `*.functions.ts` (validate) -> `email.server.ts` (`sendEmail`) -> Resen
 
 ## Where is…
 
-- **The AI system prompt / what the bot can and can't say:** `src/server/bot.prompt.ts`, the
-  `SYSTEM` constant (a new blog post adds a line there). It's the bot's entire knowledge base — no RAG, no external lookup.
+- **The AI system prompt / what the bot can and can't say:** `systemPrompt(today)` in
+  `src/server/bot.prompt.ts`: rules, tone and canonical answers by hand, facts put in by `src/server/bot.facts.ts` from the data of
+  the pages (a new blog post arrives by itself). It's the bot's entire knowledge base — no RAG, no external lookup. How to
+  correct a fact: `docs/RUNBOOK.md`, "Fakty czatu".
 - **Lead delivery / spam handling:** `src/server/lead.server.ts` — honeypot field, email regex,
   hardcoded recipient (`hello@kamiljan.com` by default), so the worst an abuser can do is spam
   Kamil's own inbox, not run an open relay.
 - **i18n:** `src/i18n.ts` (site chrome) + `src/hooks/useLang.ts` (resolution/persistence). Content
-  files (`caseStudies.ts`, `services.ts`, `bot.prompt.ts`) carry their own EN/PL copy inline.
+  files (`caseStudies.ts`, `services.ts`) carry their own EN/PL copy inline; the texts of the chat
+  window are in `src/lib/chatTexts.ts` (EN/PL), its prompt (`bot.prompt.ts`) is English only.
+- **Prices:** nowhere in code. The site sells nothing online: no checkout, no price logic. What it says about cost is
+  text (`src/data/services.ts`, `src/data/areas.ts`, `src/content/kurs/pl.ts`).
+- **Accounts and permissions:** none. No login, no database. The only protected actions are the signed links in the
+  dictionary mails (`signedToken` in `docs/GLOSSARY.md`).
+- **A new field in the contact form:** `src/components/ConsultForm.tsx` (field) -> `src/lib/leadInput.ts` (validation, with
+  tests) -> `src/server/lead.server.ts` (mail to Kamil) -> `src/data/privacy.ts`, because the policy lists what is collected.
+- **Risk level of a change:** at least T2 for everything (`pg.tier_floor` in `CLAUDE.md`). T3 means accounts, payments or a
+  database; nothing in this repository is T3 today.
 - **Secrets:** Vercel project environment variables only. Nothing in the repo; see `.env.example`
   for names.
 - **Feature flags:** none — the codebase doesn't have a flag system. The email transport's

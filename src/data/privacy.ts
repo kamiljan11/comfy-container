@@ -10,7 +10,7 @@ import { type Lang } from "../i18n";
  *   emails both to Kamil through Resend (src/server/lead.server.ts); nothing
  *   is written to a database;
  * - the chat sends messages to Anthropic to get answers and keeps the history
- *   in the browser's sessionStorage (src/components/ChatBot.tsx);
+ *   in the browser's sessionStorage (src/lib/chatStore.ts);
  * - the rate limiter keeps the IP address in server memory for 10 minutes
  *   (src/server/lead.server.ts, createLimiter);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);

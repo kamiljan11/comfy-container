@@ -23,7 +23,7 @@ See `docs/ARCHITECTURE.md` for the module map and `docs/adr/` for the decisions 
 
 React 19 + TypeScript · Vite 7 · TanStack Start/Router (file-based routing + server functions) ·
 Tailwind CSS 4 + shadcn/ui (Radix) · Anthropic Claude (`@ai-sdk/anthropic`) for the chat bot and
-AI-written lead briefs · Resend for outbound mail · hosted on Vercel, deployed on every push to
+AI-written lead briefs (the model is named in `src/server/model.ts`) · Resend for outbound mail · hosted on Vercel, deployed on every push to
 `main`.
 
 No database — there is nothing to migrate or back up. The chat bot, lead capture, contact form
@@ -43,7 +43,11 @@ npm run lint
 npx tsc -b        # this repo has no project references, but -b still typechecks it fully
 npm test          # vitest — pure helpers only, see src/server/*.test.ts
 npm run build
+node scripts/check-chat-facts.mjs   # which facts of the chat nobody has confirmed for 90 days
 ```
+
+What the chat knows comes from the data of the pages (`src/server/bot.facts.ts`, ADR 0016). How to
+correct a fact: `docs/RUNBOOK.md`, section "Fakty czatu".
 
 End-to-end tests (Playwright). The required CI check "E2E smoke (Playwright)" runs the same thing:
 
