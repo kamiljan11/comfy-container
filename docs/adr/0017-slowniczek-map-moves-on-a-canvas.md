@@ -1,4 +1,4 @@
-# 0016. The word map moves on a canvas; the SVG stays the picture at rest
+# 0017. The word map moves on a canvas; the SVG stays the picture at rest
 
 Date: 2026-12-23
 Status: accepted (changes points 3 and 4 of ADR 0015)

@@ -3,7 +3,7 @@
  * `layout`, and is tied by softer springs to the points it is linked with. A push or a drag moves a
  * point, its links carry the move to the neighbours, and everything swings back to rest. The rest
  * places never change, so the rings (steps from the core) and the wedges (categories) stay readable.
- * Pure numbers, no DOM: `mapPaint` draws the result while it moves. See ADR 0015 and 0016.
+ * Pure numbers, no DOM: `mapPaint` draws the result while it moves. See ADR 0015 and 0017.
  */
 
 /** Pull of a point towards its own place, per second squared. */

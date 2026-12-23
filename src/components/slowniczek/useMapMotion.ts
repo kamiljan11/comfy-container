@@ -191,7 +191,7 @@ function whenInView(el: Element, start: () => void): () => void {
  * the first breath when the reader reaches the map, the pull of a picked entry, dragging a point
  * with the mouse, and which point the mouse rests on. With "reduce motion" switched on nothing
  * moves. On a slow device the web of links goes first, then the map's own motion (`createLoop`).
- * The point under the mouse is reported either way. See ADR 0015 and 0016.
+ * The point under the mouse is reported either way. See ADR 0015 and 0017.
  */
 export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Options) {
   const [hovered, setHovered] = useState(-1);

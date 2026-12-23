@@ -3,7 +3,7 @@ import { xOf, yOf, type Motion } from "./motion";
 
 /**
  * The word map drawn on a canvas, used only while it moves. Moving 666 SVG circles costs the
- * browser about ten times more than drawing them here (measured, ADR 0016), and at rest the SVG is
+ * browser about ten times more than drawing them here (measured, ADR 0017), and at rest the SVG is
  * back. The picture has to look the same in both, so the numbers below match src/slowniczek.css.
  */
 

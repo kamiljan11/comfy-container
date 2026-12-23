@@ -6,6 +6,7 @@ import ChatBot from "./ChatBot";
 import { useLang } from "../hooks/useLang";
 import { PainGrid, SolutionTabs } from "./OfferSections";
 import { T, type Lang } from "../i18n";
+import { HOME_PROJECTS } from "../data/projects";
 import { localizeYears } from "../lib/years";
 import { NetworkPortrait } from "./NetworkPortrait";
 
@@ -140,65 +141,17 @@ function Marquee() {
 }
 
 /* ── Static structural data ── */
-const PROJECT_META = [
-  {
-    num: "01",
-    logo: "/logos/masgroup.webp",
-    name: "MAS Group",
-    tags: ["Operations", "B2B"],
-    year: "2021–2026",
-    href: "https://github.com/kamiljan11/mas-group" as string | null,
-  },
-  {
-    num: "02",
-    logo: "/logos/flyt.webp",
-    name: "Flyt",
-    tags: ["Marketplace", "SaaS"],
-    year: "2023–2026",
-    href: "https://github.com/kamiljan11/flyt-marketplace" as string | null,
-  },
-  {
-    num: "03",
-    logo: "/logos/quickfix.webp",
-    name: "QuickFix",
-    tags: ["Brand", "Growth"],
-    year: "2022–2026",
-    href: "https://github.com/kamiljan11/quickfix-iceland" as string | null,
-  },
-  {
-    num: "04",
-    logo: "/logos/sleipnir.webp",
-    name: "Sleipnir Glacier Tours",
-    tags: ["Tourism", "Operations"],
-    year: "2022–2024",
-    // no public repo for Sleipnir, so no link (the project list points at GitHub, not live sites)
-    href: null as string | null,
-  },
-  {
-    num: "05",
-    logo: "/logos/reykjawwwik.svg",
-    name: "Reykjawwwik",
-    tags: ["Agency", "Product"],
-    year: "2023–now",
-    href: "https://github.com/kamiljan11/reykjawwwik-platform" as string | null,
-  },
-  {
-    num: "06",
-    logo: "/logos/ekomoc.webp",
-    name: "Ekomoc CRM",
-    tags: ["SaaS", "CRM"],
-    year: "2025–2026",
-    href: "https://github.com/kamiljan11/ekomoc" as string | null,
-  },
-  {
-    num: "07",
-    logo: "/logos/mountaincar-garage.webp",
-    name: "Workshop 3.0",
-    tags: ["SaaS", "AI"],
-    year: "2026–now",
-    href: "https://github.com/kamiljan11/mas-warsztat" as string | null,
-  },
-];
+/** Shared with the chat, so a status or a link changes on the page and in its answers together. */
+const PROJECT_META = HOME_PROJECTS.map((p, i) => ({
+  id: p.id,
+  num: String(i + 1).padStart(2, "0"),
+  logo: p.logo,
+  name: p.name,
+  tags: p.tags,
+  year: p.year,
+  // the project list points at the public write-up, not at live sites; without one the row is no link
+  href: p.writeUp,
+}));
 
 const CAP_NUMS = ["01", "02", "03", "04"];
 
@@ -430,7 +383,7 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               <span className="section-label">{t.work.label}</span>
               <div className="work-table">
                 {PROJECT_META.map((p, i) => {
-                  const outcome = t.projects[i]?.outcome ?? "";
+                  const { outcome } = t.projects[p.id];
                   const inner = (
                     <>
                       <div className="work-logo">
