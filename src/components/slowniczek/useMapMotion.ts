@@ -250,7 +250,11 @@ export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Opti
       mounted.current = true;
       return;
     }
-    if (picked >= 0) live.current?.loop.pullTowards(picked, PULL_SPEED);
+    if (picked < 0) return;
+    // a pick made without the mouse (the search field, a neighbour in the card) must show its own
+    // links even while the mouse still rests on another point; the next mouse move hovers again
+    setHovered(-1);
+    live.current?.loop.pullTowards(picked, PULL_SPEED);
   }, [picked]);
 
   return {
