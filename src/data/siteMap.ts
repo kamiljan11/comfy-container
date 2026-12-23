@@ -49,7 +49,7 @@ export type KnowledgeItem = {
 export const KNOWLEDGE_ITEMS: Record<Lang, KnowledgeItem[]> = {
   en: [
     { to: "/kurs", label: "Claude course", hint: "Waitlist, course in Polish" },
-    { to: "/slowniczek", label: "AI dictionary", hint: "Hard AI words explained, in Polish" },
+    { to: "/slowniczek", label: "AI dictionary", hint: "Hard AI words explained simply" },
     {
       to: "/ksiazki",
       label: "Practical spirituality book",

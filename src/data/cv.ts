@@ -135,7 +135,6 @@ export const CV_CONTENT: Record<Lang, CV> = {
       {
         role: "Systems Architect",
         org: "MAS Parts",
-        url: "https://masparts.is",
         loc: "Iceland · hybrid",
         dates: "2026",
         bullets: [
@@ -161,7 +160,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2023",
         bullets: [
           "Built a SaaS platform: a pricing engine for 10 markets with geo-detection, a lead-to-contract CRM and PDF contracts with per-country VAT.",
-          "Design the systems, direct developers and run sales; client builds in car rental, tours and beauty.",
+          "Design the systems, direct developers and run sales; one client site live (tours), demo sites for car rental, tours and beauty.",
         ],
       },
       {
@@ -340,7 +339,6 @@ export const CV_CONTENT: Record<Lang, CV> = {
       {
         role: "Systems Architect",
         org: "MAS Parts",
-        url: "https://masparts.is",
         loc: "Islandia · hybrydowo",
         dates: "2026",
         bullets: [
@@ -366,7 +364,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2023",
         bullets: [
           "Budowa platformy SaaS: silnik cenowy na 10 rynków z geolokalizacją, CRM od leada do umowy, umowy PDF z VAT właściwym dla kraju.",
-          "Projektowanie systemów, koordynacja deweloperów i sprzedaż; wdrożenia dla klientów z branż wynajmu aut, turystyki i beauty.",
+          "Projektowanie systemów, koordynacja deweloperów i sprzedaż; jedna strona klienta na żywo (turystyka), strony demo dla wynajmu aut, turystyki i beauty.",
         ],
       },
       {

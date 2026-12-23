@@ -43,7 +43,11 @@ npm run lint
 npx tsc -b        # this repo has no project references, but -b still typechecks it fully
 npm test          # vitest — pure helpers only, see src/server/*.test.ts
 npm run build
+node scripts/check-chat-facts.mjs   # which facts of the chat nobody has confirmed for 90 days
 ```
+
+What the chat knows comes from the data of the pages (`src/server/bot.facts.ts`, ADR 0016). How to
+correct a fact: `docs/RUNBOOK.md`, section "Fakty czatu".
 
 End-to-end tests (Playwright). The required CI check "E2E smoke (Playwright)" runs the same thing:
 

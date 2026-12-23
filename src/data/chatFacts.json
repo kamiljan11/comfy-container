@@ -1,0 +1,166 @@
+{
+  "maxAgeDays": 90,
+  "facts": [
+    {
+      "id": "where",
+      "text": "Based in Reykjavík, Iceland. Remote-first by default; open to relocation for the right role.",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "icelandic",
+      "text": "His Icelandic is basic (levels 1-2): a real limitation for Icelandic-required or Icelandic-content-facing roles. He has shipped multilingual products (English, Polish, Icelandic).",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "ai-work",
+      "text": "AI and automation: n8n workflow automation, LLM integrations, MCP integrations and multi-agent workflows; works hands-on with RAG, MCP and agent patterns at an integrator level; has experimented with voice agents (Twilio + realtime LLMs, RetellAI) and WhatsApp automation in his own projects, not in client production. fal.ai for generative media.",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "growth-work",
+      "text": "Growth: builds the whole lead-to-revenue machine: Meta and Google Ads across multiple brands, funnel architecture, email sequences, and automated lead-generation and cold-outreach systems (verified contact databases, sending queues).",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "glue-work",
+      "text": "Integration glue: Twilio (SMS/voice), Google Apps Script, Playwright: wiring systems together so the automation actually runs.",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "garage-days",
+      "text": "For Workshop 3.0 he worked on the shop floor next to a mechanic, and covered the garage's day-to-day operations himself when it needed cover.",
+      "source": "case study ai-native-workshop-management",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "consultation",
+      "text": "The free consultation takes thirty minutes and is booked through the form at kamiljan.com/kontakt. It is a form, not a calendar link: Kamil reads it and replies within one working day with a proposed time.",
+      "source": "/kontakt and its form",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "bigger-team",
+      "text": "In bigger builds Kamil stays the one who owns the spec, the architecture and the delivery.",
+      "source": "answers on the /obszary pages",
+      "checked": "2026-12-23"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "SECURITY & CONFIDENTIALITY",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "POSITIONING",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "ABOUT",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "WHAT HE BUILDS",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "SELECTED WORK",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
+      "heading": "WHAT IS ON THE SITE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
+      "heading": "THE FREE CONSULTATION",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "WHEN A PROJECT NEEDS MORE PEOPLE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
+      "heading": "HOW TO WORK WITH HIM",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "HOW TO ANSWER",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "RECRUITER / HIRING-MANAGER MODE",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "INTERVIEW MODE",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "CANONICAL ANSWERS",
+      "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "EXPERIENCE & TIMELINE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
+      "heading": "DOMAINS & WHAT HE SOLVES",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "LANGUAGES & MARKETS",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "HOW HE BUILDS",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "HONEST GAPS",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "STACK & FIT BOUNDARIES",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "ROLE-SPECIFIC DEPTH",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "STORY",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "CHAT WINDOW, READY ANSWERS",
+      "file": "src/lib/chatTexts.ts",
+      "source": "compared with the CV, services, areas and case studies",
+      "checked": "2026-12-23"
+    }
+  ]
+}
