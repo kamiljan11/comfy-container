@@ -86,6 +86,7 @@
 - **Kontakty:** Resend → Contacts, filtr `slownik_zrodlo = slowniczek`; opcjonalnie segment `SLOWNIK_SEGMENT_ID`.
 - **Formularz nie działa / brak maili:** Vercel → Functions → logi z prefiksem `[slowniczek]` (`rate-limited`, `RESEND_API_KEY missing`, `email rejected`, `contact request failed`). Logi nie zawierają e-maila ani słowa. Rotacja `RESEND_API_KEY` unieważnia wysłane linki potwierdzające (klucz podpisuje linki); osoba po prostu zgłasza słowo jeszcze raz.
 - **Offline (przeglądarka):** DevTools → Application → Service workers (scope `/slowniczek`) i Cache storage `slw-*`; ostrzeżenia z prefiksem `[slowniczek-sw]` w konsoli.
+- **Mapa słów stoi w miejscu:** w DevTools zobacz `data-motion` na `.slw-map-svg`: `light` = urządzenie nie nadąża, w ruchu nie widać siatki linii; `still` = urządzenie nie nadąża także wtedy, mapa się nie rusza; brak atrybutu = pełny ruch. Mapa stoi też przy włączonym „ogranicz ruch” w systemie. Ostrzeżenia w konsoli mają prefiks `[slowniczek]`. Mapa działa wtedy normalnie, tylko bez ruchu (ADR 0017).
 - **PWA nie odświeża się / trzeba ją wyłączyć (kill switch):** zamień treść `public/slowniczek-sw.js` na
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slw-")).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));`
   i wdroż. Zmiana reguł cache: podbij `VERSION` w tym pliku (stare cache znikają przy aktywacji).

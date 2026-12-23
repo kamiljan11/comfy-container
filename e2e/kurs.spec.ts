@@ -1109,10 +1109,15 @@ test.describe("phone", () => {
     const bot = page.locator(".kurs-bot");
     await expect(bot).toHaveAttribute("data-shown", "");
     await expect(page.locator(".kurs-bot-say")).toContainText("napisz", { timeout: 4000 });
-    // it jumps in (kurs-bot-jump) and on a slow machine already speaks on the way: measure where it lands
-    await bot.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
-    const box = await bot.boundingBox();
     const view = page.viewportSize()!;
+    // it types while it still glides out of the terminal (0.8 s, kurs.css), so where it stands is
+    // read once it has stopped; read at the first word it was 8-33 px below the edge
+    await expect
+      .poll(() =>
+        bot.evaluate((el) => el.getAnimations().filter((a) => a.playState === "running").length),
+      )
+      .toBe(0);
+    const box = await bot.boundingBox();
     expect(box!.y + box!.height).toBeLessThanOrEqual(view.height);
     // the terminal is not whole on screen meanwhile: the line it types is under the edge
     // (its layout box: folded away for the robot, it carries a transform)

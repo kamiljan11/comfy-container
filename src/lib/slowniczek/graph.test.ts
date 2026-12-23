@@ -5,7 +5,6 @@ import {
   candidateSteps,
   CORE,
   countBySteps,
-  isNamed,
   layout,
   MAP_SIZE,
   MAX_STEPS,
@@ -168,43 +167,5 @@ describe("nearestPoint", () => {
   it("measures the distance in both directions", () => {
     expect(nearestPoint(points, 100, 125, 30, all)).toBe("a");
     expect(nearestPoint(points, 100, 135, 30, all)).toBeNull();
-  });
-});
-
-describe("isNamed", () => {
-  const base = {
-    isPicked: false,
-    isNeighbour: false,
-    isHub: false,
-    anyPicked: false,
-    neighbourCount: 0,
-    maxNames: 12,
-    zoomed: false,
-  };
-
-  it("with nothing picked, only hubs carry a name", () => {
-    expect(isNamed({ ...base, isHub: true })).toBe(true);
-    expect(isNamed(base)).toBe(false);
-  });
-
-  it("the picked entry always does", () => {
-    expect(isNamed({ ...base, isPicked: true, anyPicked: true })).toBe(true);
-  });
-
-  it("neighbours do when they are few, or when the map is zoomed in", () => {
-    const n = { ...base, isNeighbour: true, anyPicked: true };
-    expect(isNamed({ ...n, neighbourCount: 12 })).toBe(true);
-    expect(isNamed({ ...n, neighbourCount: 13 })).toBe(false);
-    expect(isNamed({ ...n, neighbourCount: 13, zoomed: true })).toBe(true);
-  });
-
-  it("among too many neighbours, the hubs are still named", () => {
-    const n = { ...base, isNeighbour: true, anyPicked: true, neighbourCount: 33 };
-    expect(isNamed({ ...n, isHub: true })).toBe(true);
-    expect(isNamed(n)).toBe(false);
-  });
-
-  it("with a pick, a hub that is not a neighbour steps back", () => {
-    expect(isNamed({ ...base, isHub: true, anyPicked: true })).toBe(false);
   });
 });
