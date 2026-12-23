@@ -24,6 +24,8 @@ export type LoopParts = {
   draw: (resting: boolean, light: boolean) => void;
   /** Nothing ever moves (the reader asked for reduced motion, or the picture is not as expected). */
   still: boolean;
+  /** Called once, when the device turns out not to keep up. */
+  onWeak?: () => void;
   now: () => number;
   requestFrame: (frame: (now: number) => void) => number;
   cancelFrame: (id: number) => void;
@@ -44,6 +46,7 @@ export function createLoop(parts: LoopParts): Loop {
     gaps.push(gap);
     if (!tooSlow(gaps)) return false;
     weak = true;
+    parts.onWeak?.();
     // While the reader holds a point nothing is cut short: the points keep following the drag and
     // return when it ends (drawn without the web of links from now on).
     if (motion.held !== -1) return false;

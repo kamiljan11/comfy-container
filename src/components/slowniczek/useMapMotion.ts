@@ -200,6 +200,10 @@ export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Opti
       motion,
       draw: draw ?? (() => undefined),
       still: calm || draw === null,
+      // visible in the page for support and for the browser tests: this device gets the light motion
+      onWeak: () => {
+        el.dataset.motion = "light";
+      },
       now: () => performance.now(),
       requestFrame: (frame) => requestAnimationFrame(frame),
       cancelFrame: (id) => cancelAnimationFrame(id),

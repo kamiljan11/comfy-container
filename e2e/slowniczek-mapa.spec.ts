@@ -279,10 +279,16 @@ test("the mouse shows the links of a point and can drag it; a drag is not a pick
   }, neighbour);
   await page.mouse.click(x, y);
   await expect(page.locator(".slw-map-card h2")).toHaveText("RAG");
-  await expect
-    .poll(() =>
-      page.evaluate(() => (window as unknown as { __mapPull: { far: number } }).__mapPull.far),
-    )
-    .toBeGreaterThan(1);
+  // A machine that does not keep up (a loaded CI runner) gets no pull, by design: the map marks
+  // that itself, and the loop's own tests cover that branch (motionLoop.test.ts).
+  const light = (await page.locator(".slw-map-svg").getAttribute("data-motion")) === "light";
+  test.info().annotations.push({ type: "map motion", description: light ? "light" : "full" });
+  if (!light) {
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as unknown as { __mapPull: { far: number } }).__mapPull.far),
+      )
+      .toBeGreaterThan(1);
+  }
   await expect.poll(() => placeOf(page, neighbour), { timeout: 10_000 }).toEqual(neighbourRest);
 });

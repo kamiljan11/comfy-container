@@ -16,8 +16,12 @@ function rig(still = false) {
   let nextId = 1;
   const waiting = new Map<number, (now: number) => void>();
   const cancelled: number[] = [];
+  const told = { weak: 0 };
   const loop = createLoop({
     motion,
+    onWeak: () => {
+      told.weak += 1;
+    },
     draw: (resting, light) => drawn.push({ resting, light }),
     still,
     now: () => time,
@@ -44,7 +48,7 @@ function rig(still = false) {
     for (let i = 0; i < n; i++) if (tick(ms)) delivered += 1;
     return delivered;
   };
-  return { motion, loop, drawn, tick, ticks, waiting, cancelled };
+  return { motion, loop, drawn, tick, ticks, waiting, cancelled, told };
 }
 
 describe("the frame loop on a device that keeps up", () => {
@@ -118,9 +122,11 @@ describe("the frame loop on a device that does not keep up", () => {
     // the first frame is not measured, the next SAMPLE_FRAMES are
     expect(r.ticks(SAMPLE_FRAMES, 50)).toBe(SAMPLE_FRAMES);
     expect(r.loop.isWeak()).toBe(false);
+    expect(r.told.weak).toBe(0);
     expect(xOf(r.motion, 0)).not.toBe(100);
     expect(r.tick(50)).toBe(true);
     expect(r.loop.isWeak()).toBe(true);
+    expect(r.told.weak).toBe(1);
     expect(r.waiting.size).toBe(0);
     expect(xOf(r.motion, 0)).toBe(100);
     expect([...r.motion.vel]).toEqual([0, 0, 0, 0]);
@@ -187,5 +193,6 @@ describe("the frame loop on a device that does not keep up", () => {
     expect(r.loop.isWeak()).toBe(false);
     r.ticks(40, 60);
     expect(r.loop.isWeak()).toBe(false);
+    expect(r.told.weak).toBe(0);
   });
 });
