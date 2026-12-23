@@ -112,14 +112,19 @@ export function paintMap(
     else dot(focus.i, GROWS.hover, ink.ink, 1.5);
   }
 
+  paintNames(pen, m, scene.names, view, ink);
+}
+
+function paintNames(pen: Pen, m: Motion, names: Scene["names"], view: View, ink: Ink): void {
+  const { scale, width, height } = view;
   pen.globalAlpha = 1;
   pen.textAlign = "center";
   pen.lineJoin = "round";
   pen.strokeStyle = ink.panel;
   pen.fillStyle = ink.ink;
-  for (const n of scene.names) {
-    const x = sx(n.i) + n.dx * scale;
-    const y = sy(n.i) + n.dy * scale;
+  for (const n of names) {
+    const x = (xOf(m, n.i) + n.dx) * scale - view.left;
+    const y = (yOf(m, n.i) + n.dy) * scale - view.top;
     const size = n.size * scale;
     const half = n.text.length * size;
     if (x < -half || x > width + half || y < -size || y > height + size) continue;

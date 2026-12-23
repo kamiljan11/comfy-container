@@ -103,7 +103,7 @@ function attachMouse(o: {
   loop: Loop;
   pointAt: PointAt;
   toMap: (clientX: number, clientY: number) => { x: number; y: number };
-  mayDrag: boolean;
+  mayDrag: () => boolean;
   setHovered: (i: number) => void;
   onDragEnd: () => void;
 }) {
@@ -150,7 +150,7 @@ function attachMouse(o: {
     if (wasPressed && ev && !el.contains(ev.target as Node)) o.setHovered(-1);
   };
   const onDown = (ev: PointerEvent) => {
-    if (!o.mayDrag || ev.pointerType !== "mouse" || ev.button !== 0) return;
+    if (!o.mayDrag() || ev.pointerType !== "mouse" || ev.button !== 0) return;
     const i = o.pointAt(ev.clientX, ev.clientY);
     if (i < 0) return;
     press = { i, x: ev.clientX, y: ev.clientY, dragging: false };
@@ -221,12 +221,15 @@ export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Opti
     const loop = createLoop({
       motion,
       draw: (resting, pace) => {
-        if (!paint || broken) return;
+        if (!paint) return;
+        // nothing shows the motion any more, so the points stay where the reader sees them
+        if (broken) return settle(motion);
         try {
           paint(resting, pace === "full");
         } catch (err) {
           // never an empty map: the drawing under the canvas comes back and stays
           broken = true;
+          settle(motion);
           paint(true, false);
           console.warn("[slowniczek] the word map could not be drawn in motion", err);
         }
@@ -257,7 +260,7 @@ export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Opti
       loop,
       pointAt,
       toMap,
-      mayDrag: paint !== null,
+      mayDrag: () => paint !== null && !broken,
       setHovered,
       onDragEnd: () => {
         // the click that ends a drag must not pick the point; the flag outlives that click only

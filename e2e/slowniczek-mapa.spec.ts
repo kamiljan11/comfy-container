@@ -267,23 +267,26 @@ test("the mouse shows the links of a point and can drag it; a drag is not a pick
   await expect(moving).toHaveCount(0, { timeout: 10_000 });
 });
 
+/** Names on the map that cover another one, by the real size of the text on the screen. */
+const nameClashes = (page: Page) =>
+  page.$$eval(".slw-map-name", (els) => {
+    const boxes = els.map((el) => el.getBoundingClientRect());
+    const bad: string[] = [];
+    boxes.forEach((a, i) =>
+      boxes.forEach((b, j) => {
+        if (j <= i) return;
+        const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const high = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        // the box of a text is taller than its letters
+        if (wide > 1 && high > 4) bad.push(`${els[i].textContent} / ${els[j].textContent}`);
+      }),
+    );
+    return { count: boxes.length, bad };
+  });
+
 test("names on the map do not cover each other", async ({ page }) => {
   await page.goto("/slowniczek/mapa?haslo=rag");
-  const clashes = () =>
-    page.$$eval(".slw-map-name", (els) => {
-      const boxes = els.map((el) => el.getBoundingClientRect());
-      const bad: string[] = [];
-      boxes.forEach((a, i) =>
-        boxes.forEach((b, j) => {
-          if (j <= i) return;
-          const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-          const high = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          // the box of a text is taller than its letters
-          if (wide > 1 && high > 4) bad.push(`${els[i].textContent} / ${els[j].textContent}`);
-        }),
-      );
-      return { count: boxes.length, bad };
-    });
+  const clashes = () => nameClashes(page);
   expect((await clashes()).count).toBeGreaterThan(8);
   expect((await clashes()).bad).toEqual([]);
   await page.locator(".slw-map-card").getByRole("button", { name: "Odznacz" }).click();
@@ -293,4 +296,37 @@ test("names on the map do not cover each other", async ({ page }) => {
     if (step < 4) await page.getByRole("button", { name: "Powiększ" }).click();
   }
   expect((await clashes()).count).toBeGreaterThan(300);
+});
+
+test("on a phone, in English, the names do not cover each other either", async ({ browser }) => {
+  const context = await newBoundedContext(browser, { viewport: { width: 375, height: 740 } });
+  const page = await context.newPage();
+  await page.goto("/slowniczek/mapa?lang=en");
+  await expect(page.locator(".slw-map-stage.is-measured")).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("Mapa słów");
+  const plus = page.locator(".slw-map-zoom button").last();
+  for (let step = 1; step <= 4; step++) {
+    await expect(page.locator(".slw-map-zoom-n")).toContainText(String(step));
+    expect((await nameClashes(page)).bad).toEqual([]);
+    if (step < 4) await plus.click();
+  }
+  expect((await nameClashes(page)).count).toBeGreaterThan(100);
+  await context.close();
+});
+
+test("a canvas that fails gives the drawing back", async ({ page }) => {
+  await page.addInitScript(() => {
+    CanvasRenderingContext2D.prototype.arc = () => {
+      throw new Error("test: canvas lost");
+    };
+  });
+  const warned = page.waitForEvent("console", (m) => m.text().includes("could not be drawn"));
+  await page.goto("/slowniczek/mapa");
+  await page.locator(".slw-map-svg").scrollIntoViewIfNeeded();
+  await tapNear(page, "rag", 0);
+  await warned;
+  await expect(page.locator(".is-moving")).toHaveCount(0);
+  await expect(page.locator(".slw-map-stage")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".slw-map-canvas")).toBeHidden();
+  await expect(page.locator(".slw-map-card h2")).toHaveText("RAG");
 });

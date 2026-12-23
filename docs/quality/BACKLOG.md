@@ -123,5 +123,6 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
 
 1. Not measured on a real phone or a slow laptop: only in a headless browser without a graphics card, with the processor slowed down 4 and 6 times (ADR 0016).
 2. A pen does not drag (only hovers): `touch-action` on the drawing was not tried on a device with a stylus.
-3. `MapView.tsx` is over 400 lines; the card and the tools above the map can move to their own files when the map is next changed.
+3. `MapView.tsx` is 592 lines (limit 400): move the drawing (`nameWishes`, `useScene`, `Drawing`, `Dots`, `Focus`, `Name`) and the card to their own files, as a change of its own. `useMapMotion` is 98 lines (limit 60).
+   Browsers without `:has()` (Firefox before 121) get the site's dark colours on the whole dictionary, because the paper colours hang on `html:has(.slw-page)`. The build targets Firefox 104 and newer, so this is Firefox 104-120 only.
 4. No error reporting from visitors' browsers (no Sentry or similar): a script error in the map's motion would not reach us.
