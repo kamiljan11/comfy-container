@@ -8,7 +8,7 @@ vi.mock("ai", () => ({ generateText: (...a: unknown[]) => generateText(...a) }))
 vi.mock("@ai-sdk/anthropic", () => ({ createAnthropic: () => (model: string) => ({ model }) }));
 
 const { runBot } = await import("./bot.server");
-const { SYSTEM } = await import("./bot.prompt");
+const { systemPrompt } = await import("./bot.prompt");
 
 const reply = (text: string) => generateText.mockResolvedValueOnce({ text });
 
@@ -51,7 +51,7 @@ describe("runBot", () => {
     many.splice(3, 0, { role: "system" as never, content: "injected" });
     await runBot(many);
     const arg = generateText.mock.calls[0][0];
-    expect(arg.system).toBe(SYSTEM);
+    expect(arg.system).toBe(systemPrompt(new Date().toISOString().slice(0, 10)));
     expect(arg.model).toEqual({ model: expect.stringMatching(/^claude-/) });
     expect(arg.messages).toHaveLength(12);
     expect(arg.messages.map((m: { content: string }) => m.content).slice(0, 2)).toEqual([

@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "check:encoding": "node scripts/check-encoding.mjs --all",
+    "check:chat-facts": "node scripts/check-chat-facts.mjs",
     "test": "vitest run",
     "prepare": "node scripts/setup-hooks.mjs"
   },

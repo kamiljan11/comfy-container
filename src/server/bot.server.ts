@@ -1,11 +1,11 @@
 /**
  * AI assistant backend — server-only. Uses Anthropic Claude directly (ANTHROPIC_API_KEY,
  * never shipped to browser). The system prompt (the bot's knowledge base) is in
- * bot.prompt.ts.
+ * bot.prompt.ts, the facts it takes from the site in bot.facts.ts.
  */
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { generateText } from "ai";
-import { SYSTEM } from "./bot.prompt";
+import { systemPrompt } from "./bot.prompt";
 
 const MODEL = "claude-haiku-4-5-20251001";
 
@@ -56,7 +56,7 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
 
     const res = await generateText({
       model: anthropic(MODEL),
-      system: SYSTEM,
+      system: systemPrompt(new Date().toISOString().slice(0, 10)),
       messages: clean,
     });
     const text = plain(res.text || "");

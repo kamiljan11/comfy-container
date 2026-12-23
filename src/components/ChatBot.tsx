@@ -80,7 +80,7 @@ const COPY: Record<Lang, Copy> = {
       {
         label: "Hire Kamil for a role",
         reply:
-          "Kamil is open to AI Automation & Implementation Engineer, AI solutions engineer, AI implementation and enablement, and Head of AI / Ops / Growth roles, remote-first. He ships AI into production and gets the team to actually run it. The fastest move is a one-line brief of the role: send it below and he replies personally.",
+          "Kamil is looking for a full-time role in a team: AI engineer, full-stack developer, AI automation and implementation engineer or AI solutions engineer, remote-first. He ships AI into production and gets the team to actually run it. The fastest move is a one-line brief of the role: send it below and he replies personally.",
       },
       {
         label: "Get a product or site built",
@@ -141,7 +141,7 @@ const COPY: Record<Lang, Copy> = {
       {
         label: "Zatrudnić Kamila (etat/rola)",
         reply:
-          "Kamil jest otwarty na role: Inżynier Automatyzacji i Wdrożeń AI, AI solutions engineer, wdrażanie i enablement AI oraz Head of AI / Ops / Growth, remote-first. Wdraża AI na produkcję i sprawia, że zespół realnie z niej korzysta. Najszybciej: wyślij jednolinijkowy opis roli poniżej, odpisuje osobiście.",
+          "Kamil szuka etatu w zespole: inżynier AI, full-stack developer, inżynier automatyzacji i wdrożeń AI albo inżynier rozwiązań AI, zdalnie w pierwszej kolejności. Wdraża AI na produkcję i sprawia, że zespół realnie z niej korzysta. Najszybciej: wyślij jednolinijkowy opis roli poniżej, odpisuje osobiście.",
       },
       {
         label: "Zbudować produkt lub stronę",
