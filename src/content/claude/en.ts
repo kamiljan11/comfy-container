@@ -604,10 +604,6 @@ export const en: Content = {
           label: "The retrospective that mattered:",
           body: "twelve repair loops in one session were traced to their causes, and three had the same defect: the system claimed a check it did not physically have. The answer was structural: every gate got a test proving it blocks, and checking that every rule has a gate became a script.",
         },
-        {
-          label: "The same method, applied to me:",
-          body: "my code-reading practice is built like the rest of the system, daily, verified and public: github.com/kamiljan11/code-reading-quest.",
-        },
       ],
     },
     {

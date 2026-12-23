@@ -601,10 +601,6 @@ export const pl: Content = {
           label: "Retrospektywa, która miała znaczenie:",
           body: "dwanaście pętli naprawczych w jednej sesji prześledzono do przyczyn i trzy miały tę samą wadę: system deklarował kontrolę, której fizycznie nie miał. Odpowiedź była strukturalna: każda bramka dostała test dowodzący, że blokuje, a sprawdzanie, czy każda reguła ma bramkę, stało się skryptem.",
         },
-        {
-          label: "Ta sama metoda zastosowana do mnie:",
-          body: "moja praktyka czytania kodu jest zbudowana jak reszta systemu, codziennie, weryfikowalnie i publicznie: github.com/kamiljan11/code-reading-quest.",
-        },
       ],
     },
     {
