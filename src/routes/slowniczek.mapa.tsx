@@ -3,7 +3,7 @@ import slwCss from "../slowniczek.css?url";
 import { mapa as mapaPl, SITE_URL, TITLE } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { MapView } from "../components/slowniczek/MapView";
-import { SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { EnglishNote } from "../components/slowniczek/EnglishNote";
 import { useDict } from "../components/slowniczek/useDict";
 import { pwaHead } from "../lib/slowniczek/pwa";
@@ -59,6 +59,7 @@ function MapPage() {
           )}
           backLink={<Link to="/slowniczek">← {ui.back}</Link>}
         />
+        <InstallButton compact />
       </div>
     </main>
   );

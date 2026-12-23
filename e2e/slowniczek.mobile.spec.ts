@@ -58,6 +58,11 @@ test("after one visit the dictionary and its entries open offline", async ({ pag
     .toBeGreaterThanOrEqual(17);
 
   await context.setOffline(true);
+  // the map was never opened online: the worker stored it with the entries
+  await page.goto("/slowniczek/mapa");
+  await expect(page.getByRole("heading", { level: 1, name: "Mapa słów" })).toBeVisible();
+  await page.getByLabel("Znajdź hasło na mapie").fill("RAG");
+  await expect(page.locator(".slw-map-card h2")).toHaveText("RAG");
   await page.goto("/slowniczek/rag");
   await expect(page.getByRole("heading", { level: 1, name: "RAG" })).toBeVisible();
   await expect(page.getByText("Jesteś offline")).toBeVisible();

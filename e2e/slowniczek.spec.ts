@@ -165,7 +165,7 @@ test("the install button appears on the browser's install event and opens its di
   page,
 }) => {
   await page.goto("/slowniczek");
-  await expect(page.getByRole("button", { name: "Zainstaluj słowniczek" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Zainstaluj słowniczek" })).toBeVisible();
   await page.evaluate(() => {
     const ev = new Event("beforeinstallprompt", { cancelable: true }) as Event & {
       prompt: () => Promise<void>;
@@ -185,6 +185,45 @@ test("the install button appears on the browser's install event and opens its di
     .poll(() => page.evaluate(() => (window as unknown as { prompted: number }).prompted))
     .toBe(1);
   await expect(btn).toHaveCount(0);
+});
+
+test("a refused install dialog leaves the button, with the steps", async ({ page }) => {
+  await page.goto("/slowniczek");
+  const btn = page.getByRole("button", { name: "Zainstaluj słowniczek" });
+  const steps = page.getByText("Dodaj do ekranu głównego");
+  await expect(async () => {
+    await btn.click();
+    await expect(steps).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await page.evaluate(() => {
+    const ev = new Event("beforeinstallprompt", { cancelable: true });
+    Object.assign(ev, {
+      prompt: async () => undefined,
+      userChoice: Promise.resolve({ outcome: "dismissed" }),
+    });
+    window.dispatchEvent(ev);
+  });
+  // the browser's dialog is back, so the steps are not needed
+  await expect(steps).toHaveCount(0);
+  await btn.click();
+  await expect(steps).toBeVisible();
+  await expect(btn).toBeVisible();
+});
+
+test("without the browser's install event the button stays and shows the steps", async ({
+  page,
+}) => {
+  for (const path of ["/slowniczek", "/slowniczek/mapa", "/slowniczek/rag"]) {
+    await page.goto(path);
+    const btn = page.getByRole("button", { name: "Zainstaluj słowniczek" });
+    const steps = page.getByText("Dodaj do ekranu głównego");
+    await expect(steps).toHaveCount(0);
+    await expect(async () => {
+      await btn.click();
+      await expect(steps).toBeVisible({ timeout: 500 });
+    }).toPass();
+    await expect(btn).toHaveAttribute("aria-expanded", "true");
+  }
 });
 
 test("the series note links to the YouTube channel and the levels are explained", async ({

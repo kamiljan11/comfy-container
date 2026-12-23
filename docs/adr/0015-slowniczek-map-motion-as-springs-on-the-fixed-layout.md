@@ -1,7 +1,7 @@
 # 0015. Word map motion: springs on the fixed layout, written to the SVG outside React
 
 Date: 2026-12-23
-Status: accepted
+Status: accepted; how the motion is drawn and the slow-device rule are changed by ADR 0017
 
 ## Context
 

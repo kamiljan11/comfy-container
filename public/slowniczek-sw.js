@@ -82,8 +82,8 @@ self.addEventListener("message", (event) => {
   const data = event.data;
   if (data && data.type === "precache" && Array.isArray(data.urls)) {
     event.waitUntil(
-      // + 1: the list is the start page plus up to PRECACHE_MAX entry pages
-      precache(data.urls.filter((u) => typeof u === "string").slice(0, PRECACHE_MAX + 1)),
+      // + 2: the list is the start page and the map plus up to PRECACHE_MAX entry pages
+      precache(data.urls.filter((u) => typeof u === "string").slice(0, PRECACHE_MAX + 2)),
     );
   }
 });

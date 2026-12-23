@@ -2,17 +2,14 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   createMotion,
   hold,
-  linesPath,
   nearestIndex,
   release,
   settle,
-  tenth,
   wake,
-  xOf,
-  yOf,
   type Motion,
 } from "../../lib/slowniczek/motion";
 import { createLoop, type Loop } from "../../lib/slowniczek/motionLoop";
+import { paintMap, type Scene } from "../../lib/slowniczek/mapPaint";
 
 /** Speed of the first breath of the map and of the pull of a picked entry, map units per second. */
 const WAKE_SPEED = 70;
@@ -20,10 +17,17 @@ const PULL_SPEED = 110;
 /** The pointer has to travel this far with the button down before a press becomes a drag. */
 const DRAG_START_PX = 4;
 
+type Refs = {
+  /** the part of the page that holds both drawings; gets `is-moving` while the canvas shows */
+  stage: RefObject<HTMLDivElement | null>;
+  svg: RefObject<SVGSVGElement | null>;
+  /** the scrolled frame around the stage, and the canvas laid over it */
+  scroll: RefObject<HTMLDivElement | null>;
+  canvas: RefObject<HTMLCanvasElement | null>;
+};
 type Options = {
   points: readonly { x: number; y: number }[];
   links: readonly (readonly number[])[];
-  edges: readonly (readonly [number, number])[];
   /** side of the drawing in map units */
   size: number;
   /** index of the picked point, or -1 */
@@ -31,62 +35,60 @@ type Options = {
   allowed: (i: number) => boolean;
   /** how near (screen pixels) the pointer has to be to a point to mean it */
   reachPx: number;
+  /** what the map shows, for the point under the mouse (-1 = none): the canvas draws the same */
+  scene: (hovered: number) => Scene;
 };
-type Graph = Pick<Options, "links" | "edges">;
 /** The index of the point meant by a place on the screen, as the points are drawn now; -1 = none. */
 type PointAt = (clientX: number, clientY: number) => number;
 
-/**
- * Writes the places of the motion into the SVG, outside React: 666 points at 60 frames a second
- * are too many renders. A frame writes only the points that moved since the last one. At rest the
- * picture is again exactly what React rendered. Returns `null` when the picture does not have one
- * point per entry (then nothing may be moved).
- */
-function createPainter(el: SVGSVGElement, motion: Motion, graph: Graph) {
-  const dots = [...el.querySelectorAll<SVGCircleElement>("circle[data-i]")];
-  if (dots.length !== motion.n) return null;
-  const allLines = el.querySelector(".slw-map-lines");
-  const restLines = allLines?.getAttribute("d") ?? "";
-  const shown = Float64Array.from(motion.rest);
-  let linesAtRest = true;
+/** More pixels than this per CSS pixel are not worth their cost while the map moves. */
+const MAX_DENSITY = 2;
 
-  const drawDots = () => {
-    for (let i = 0; i < motion.n; i++) {
-      const x = tenth(xOf(motion, i));
-      const y = tenth(yOf(motion, i));
-      if (x !== shown[i * 2]) {
-        dots[i].setAttribute("cx", String(x));
-        shown[i * 2] = x;
-      }
-      if (y !== shown[i * 2 + 1]) {
-        dots[i].setAttribute("cy", String(y));
-        shown[i * 2 + 1] = y;
-      }
-    }
+/**
+ * Shows the motion on a canvas laid over the visible part of the map. The SVG under it turns
+ * invisible (it still gets the mouse) and comes back, untouched, when everything is at rest.
+ */
+function createPainter(
+  parts: { stage: HTMLElement; scroll: HTMLElement; canvas: HTMLCanvasElement; size: number },
+  motion: Motion,
+  scene: () => Scene,
+) {
+  const { stage, scroll, canvas } = parts;
+  const pen = canvas.getContext("2d");
+  if (!pen) {
+    console.warn("[slowniczek] no 2D canvas: the word map stays still");
+    return null;
+  }
+  const css = getComputedStyle(stage);
+  const ink = {
+    ink: css.getPropertyValue("--s-ink").trim(),
+    red: css.getPropertyValue("--s-red").trim(),
+    panel: css.getPropertyValue("--s-panel").trim(),
+    font: css.getPropertyValue("--font-body").trim() || "sans-serif",
   };
-  /** The names and the links of the point in focus: React may have just added them, so they are looked up. */
-  const drawFocus = () => {
-    for (const name of el.querySelectorAll<SVGTextElement>("text[data-i]")) {
-      const i = Number(name.dataset.i);
-      name.setAttribute("x", String(tenth(xOf(motion, i))));
-      name.setAttribute("y", String(tenth(yOf(motion, i) - Number(name.dataset.lift))));
+  return (resting: boolean, withWeb: boolean) => {
+    for (const el of [stage, canvas]) el.classList.toggle("is-moving", !resting);
+    if (resting) return;
+    const width = scroll.clientWidth;
+    const height = scroll.clientHeight;
+    const density = Math.min(window.devicePixelRatio || 1, MAX_DENSITY);
+    const w = Math.round(width * density);
+    const h = Math.round(height * density);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
     }
-    const on = el.querySelector<SVGPathElement>(".slw-map-lines-on");
-    if (!on) return;
-    const i = Number(on.dataset.i);
-    const own = graph.links[i].map((j) => [i, j] as const);
-    on.setAttribute("d", linesPath(motion, own));
-  };
-  return (resting: boolean, light: boolean) => {
-    drawDots();
-    drawFocus();
-    if (resting) {
-      if (!linesAtRest) allLines?.setAttribute("d", restLines);
-      linesAtRest = true;
-    } else if (!light) {
-      allLines?.setAttribute("d", linesPath(motion, graph.edges));
-      linesAtRest = false;
-    }
+    pen.setTransform(density, 0, 0, density, 0, 0);
+    const view = {
+      width,
+      height,
+      scale: stage.offsetWidth / parts.size,
+      left: scroll.scrollLeft - stage.offsetLeft,
+      top: scroll.scrollTop - stage.offsetTop,
+    };
+    paintMap(pen, motion, scene(), view, ink, withWeb);
   };
 }
 
@@ -101,7 +103,7 @@ function attachMouse(o: {
   loop: Loop;
   pointAt: PointAt;
   toMap: (clientX: number, clientY: number) => { x: number; y: number };
-  mayDrag: boolean;
+  mayDrag: () => boolean;
   setHovered: (i: number) => void;
   onDragEnd: () => void;
 }) {
@@ -148,7 +150,7 @@ function attachMouse(o: {
     if (wasPressed && ev && !el.contains(ev.target as Node)) o.setHovered(-1);
   };
   const onDown = (ev: PointerEvent) => {
-    if (!o.mayDrag || ev.pointerType !== "mouse" || ev.button !== 0) return;
+    if (!o.mayDrag() || ev.pointerType !== "mouse" || ev.button !== 0) return;
     const i = o.pointAt(ev.clientX, ev.clientY);
     if (i < 0) return;
     press = { i, x: ev.clientX, y: ev.clientY, dragging: false };
@@ -170,39 +172,72 @@ function attachMouse(o: {
   };
 }
 
+/** Calls `start` once, when the element first reaches the middle half of the window. */
+function whenInView(el: Element, start: () => void): () => void {
+  const seen = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      start();
+    },
+    { rootMargin: "-25% 0px -25% 0px" },
+  );
+  seen.observe(el);
+  return () => seen.disconnect();
+}
+
 /**
- * Wires the motion of the word map (`lib/slowniczek/motion`, `motionLoop`) to the drawing: the
- * first breath when the page takes over, the pull of a picked entry, dragging a point with the
- * mouse, and which point the mouse rests on. With "reduce motion" switched on nothing moves. On a
- * device that does not keep up the map stops moving by itself and a dragged point moves without
- * the web of all links being redrawn (`createLoop`). The point under the mouse is reported either
- * way. See ADR 0015.
+ * Wires the motion of the word map (`lib/slowniczek/motion`, `motionLoop`, `mapPaint`) to the page:
+ * the first breath when the reader reaches the map, the pull of a picked entry, dragging a point
+ * with the mouse, and which point the mouse rests on. With "reduce motion" switched on nothing
+ * moves. On a slow device the web of links goes first, then the map's own motion (`createLoop`).
+ * The point under the mouse is reported either way. See ADR 0015 and 0017.
  */
-export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Options) {
+export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Options) {
   const [hovered, setHovered] = useState(-1);
-  const latest = useRef(options);
+  const latest = useRef({ options, hovered });
   const live = useRef<{ loop: Loop; pointAt: PointAt } | null>(null);
   const dragged = useRef(false);
   const mounted = useRef(false);
 
   useEffect(() => {
-    latest.current = options;
+    latest.current = { options, hovered };
   });
 
   useEffect(() => {
     const el = svg.current;
-    if (!el) return;
-    const { points, links, edges, size } = latest.current;
+    if (!el || !stage.current || !scroll.current || !canvas.current) return;
+    const { points, links, size } = latest.current.options;
     const motion = createMotion(points, links);
-    const draw = createPainter(el, motion, { links, edges });
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paint = calm
+      ? null
+      : createPainter(
+          { stage: stage.current, scroll: scroll.current, canvas: canvas.current, size },
+          motion,
+          () => latest.current.options.scene(latest.current.hovered),
+        );
+    let broken = false;
     const loop = createLoop({
       motion,
-      draw: draw ?? (() => undefined),
-      still: calm || draw === null,
-      // visible in the page for support and for the browser tests: this device gets the light motion
-      onWeak: () => {
-        el.dataset.motion = "light";
+      draw: (resting, pace) => {
+        if (!paint) return;
+        // nothing shows the motion any more, so the points stay where the reader sees them
+        if (broken) return settle(motion);
+        try {
+          paint(resting, pace === "full");
+        } catch (err) {
+          // never an empty map: the drawing under the canvas comes back and stays
+          broken = true;
+          settle(motion);
+          paint(true, false);
+          console.warn("[slowniczek] the word map could not be drawn in motion", err);
+        }
+      },
+      still: paint === null,
+      // visible in the page for support and for the browser tests: what this device was given
+      onSlower: (pace) => {
+        el.dataset.motion = pace;
       },
       now: () => performance.now(),
       requestFrame: (frame) => requestAnimationFrame(frame),
@@ -215,7 +250,7 @@ export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Opti
     };
     const pointAt: PointAt = (clientX, clientY) => {
       const at = toMap(clientX, clientY);
-      const { allowed, reachPx } = latest.current;
+      const { allowed, reachPx } = latest.current.options;
       return nearestIndex(motion, at.x, at.y, reachPx * at.scale, allowed);
     };
     live.current = { loop, pointAt };
@@ -225,7 +260,7 @@ export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Opti
       loop,
       pointAt,
       toMap,
-      mayDrag: !calm && draw !== null,
+      mayDrag: () => paint !== null && !broken,
       setHovered,
       onDragEnd: () => {
         // the click that ends a drag must not pick the point; the flag outlives that click only
@@ -235,17 +270,20 @@ export function useMapMotion(svg: RefObject<SVGSVGElement | null>, options: Opti
         }, 0);
       },
     });
-    wake(motion, WAKE_SPEED, size / 2, size / 2);
-    loop.run();
+    const forget = whenInView(el, () => {
+      wake(motion, WAKE_SPEED, size / 2, size / 2);
+      loop.run();
+    });
 
     return () => {
+      forget();
       detach();
       loop.stop();
       live.current = null;
       settle(motion);
-      draw?.(true, true);
+      paint?.(true, false);
     };
-  }, [svg]);
+  }, [stage, svg, scroll, canvas]);
 
   const { picked } = options;
   useEffect(() => {

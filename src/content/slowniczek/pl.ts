@@ -75,7 +75,9 @@ export const ui = {
   ownSource: "Słowniczek EJ AJ, definicja własna",
   offline: "Jesteś offline. Słowniczek działa dalej z zapisanej kopii.",
   install: "Zainstaluj słowniczek",
-  installHint: "Działa jak aplikacja, także bez internetu.",
+  installHint: "Na telefonie i komputerze, bez sklepu z aplikacjami. Działa też bez internetu.",
+  installMenu:
+    "Na telefonie z Androidem: otwórz menu przeglądarki (trzy kropki) i wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”. Na komputerze: w Chrome, Edge lub Brave kliknij ikonę instalacji na końcu paska adresu, a w Safari na Macu wybierz Plik, potem „Dodaj do Docka”. Masz Firefoksa? Otwórz tę stronę w jednej z tych przeglądarek. Jeśli ikona słowniczka już jest na ekranie, otwórz go z niej.",
   installIos:
     "Na iPhonie i iPadzie: otwórz tę stronę w Safari, stuknij Udostępnij (kwadrat ze strzałką w górę), a potem „Do ekranu początkowego”.",
 };

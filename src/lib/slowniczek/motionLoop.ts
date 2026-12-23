@@ -1,6 +1,28 @@
 import { pull, SAMPLE_FRAMES, settle, step, tooSlow, type Motion } from "./motion";
 
 /**
+ * How much the device can take. "full" = everything moves; "light" = the web of all links is left
+ * out while the map moves; "still" = the map does not move by itself, only a dragged point does.
+ */
+export type Pace = "full" | "light" | "still";
+/**
+ * The typical time between frames above which a pace is too much, and the pace that follows.
+ * Under 30 frames a second the web of links goes; the motion itself only under about 14, because a
+ * map that moves a little roughly is still better than one that does not.
+ */
+const LIMITS = {
+  full: { ms: 34, next: "light" },
+  light: { ms: 70, next: "still" },
+} as const;
+
+/**
+ * A gap this long is not a slow device: the browser had stopped drawing (another window covers the
+ * page, the tab is in the background; such a window gets about one frame a second). Measured on
+ * 2026-12-23 in a healthy browser that the first version took for a slow one.
+ */
+export const PAUSED_MS = 500;
+
+/**
  * The frame loop of the word map: asks for a frame while anything moves, steps the motion, has it
  * drawn, and watches whether the device keeps up. The browser's clock and frame callback are
  * passed in, so the loop runs the same in a test.
@@ -10,22 +32,18 @@ export type Loop = {
   run: () => void;
   /** A picked entry draws its links towards itself; not on a device that does not keep up. */
   pullTowards: (i: number, speed: number) => void;
-  /** The device did not keep up: the map no longer moves by itself. */
-  isWeak: () => boolean;
+  pace: () => Pace;
   stop: () => void;
 };
 
 export type LoopParts = {
   motion: Motion;
-  /**
-   * Writes the places to the picture. `resting` = everything is back in place; `light` = skip the
-   * web of all links (the device does not keep up).
-   */
-  draw: (resting: boolean, light: boolean) => void;
+  /** Draws the places as they are now. `resting` = everything is back in place, the last drawing. */
+  draw: (resting: boolean, pace: Pace) => void;
   /** Nothing ever moves (the reader asked for reduced motion, or the picture is not as expected). */
   still: boolean;
-  /** Called once, when the device turns out not to keep up. */
-  onWeak?: () => void;
+  /** Called when the device turns out not to keep up at the pace it had. */
+  onSlower?: (pace: Pace) => void;
   now: () => number;
   requestFrame: (frame: (now: number) => void) => number;
   cancelFrame: (id: number) => void;
@@ -33,33 +51,37 @@ export type LoopParts = {
 
 export function createLoop(parts: LoopParts): Loop {
   const { motion, draw } = parts;
-  let weak = false;
+  let pace: Pace = "full";
   let frameId = 0;
   let last = 0;
   /** The first frame after a pause says nothing about the pace of the device. */
   let fresh = true;
-  const gaps: number[] = [];
+  let gaps: number[] = [];
 
-  /** Whether this frame showed the device is too slow and the map's own motion was ended. */
+  /** Whether this frame showed that the map's own motion has to end. */
   const gaveUp = (gap: number): boolean => {
-    if (fresh || weak || gaps.length >= SAMPLE_FRAMES) return false;
+    if (fresh || pace === "still" || gap >= PAUSED_MS) return false;
     gaps.push(gap);
-    if (!tooSlow(gaps)) return false;
-    weak = true;
-    parts.onWeak?.();
+    if (gaps.length < SAMPLE_FRAMES) return false;
+    // measured all the time, a dozen frames at a go: a drag costs more than the first swing
+    const { ms, next } = LIMITS[pace];
+    const slow = tooSlow(gaps, ms);
+    gaps = [];
+    if (!slow) return false;
+    pace = next;
+    parts.onSlower?.(pace);
     // While the reader holds a point nothing is cut short: the points keep following the drag and
-    // return when it ends (drawn without the web of links from now on).
-    if (motion.held !== -1) return false;
-    // Otherwise whatever the map started by itself ends here.
+    // return when it ends.
+    if (pace !== "still" || motion.held !== -1) return false;
     settle(motion);
-    draw(true, true);
+    draw(true, pace);
     return true;
   };
   const frame = (now: number) => {
     const gap = now - last;
     last = now;
     const moving = step(motion, gap / 1000);
-    draw(!moving, weak);
+    draw(!moving, pace);
     const ended = gaveUp(gap);
     fresh = false;
     frameId = moving && !ended ? parts.requestFrame(frame) : 0;
@@ -73,11 +95,11 @@ export function createLoop(parts: LoopParts): Loop {
   return {
     run,
     pullTowards: (i, speed) => {
-      if (parts.still || weak) return;
+      if (parts.still || pace === "still") return;
       pull(motion, i, speed);
       run();
     },
-    isWeak: () => weak,
+    pace: () => pace,
     stop: () => {
       if (frameId !== 0) parts.cancelFrame(frameId);
       frameId = 0;
