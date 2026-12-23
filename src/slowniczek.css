@@ -852,8 +852,10 @@ abbr[title] {
   stroke-opacity: 0.06;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+  transition: stroke-opacity 0.25s;
 }
-.has-pick .slw-map-lines {
+.has-pick .slw-map-lines,
+.has-hover .slw-map-lines {
   stroke-opacity: 0.025;
 }
 .slw-map-lines-on {
@@ -863,19 +865,36 @@ abbr[title] {
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+  animation: slw-map-in 0.25s ease-out;
+}
+@keyframes slw-map-in {
+  from {
+    opacity: 0;
+  }
 }
 .slw-map-dot {
   cursor: none; /* the drawn pointer (ink nib) shows instead */
   stroke: var(--s-panel);
   stroke-width: 1;
-  transition: opacity 0.15s;
+  transition:
+    opacity 0.25s,
+    r 0.2s;
 }
-.slw-map-dot.is-dim {
+.slw-map-dot.is-dim,
+.slw-map-dot.is-far {
   opacity: 0.2;
 }
 .slw-map-dot.is-on {
   stroke: var(--s-ink);
   stroke-width: 2.5;
+}
+.slw-map-dot.is-hover {
+  stroke: var(--s-ink);
+  stroke-width: 1.5;
+}
+/* a point held by the mouse: nothing on the way gets selected as text */
+.slw-map-svg.is-dragging {
+  user-select: none;
 }
 .slw-map-name {
   font: 600 13px var(--font-body);
@@ -885,6 +904,19 @@ abbr[title] {
   stroke: var(--s-panel);
   stroke-width: 4px;
   pointer-events: none;
+  animation: slw-map-in 0.25s ease-out;
+}
+/* The map at rest is the same picture; with motion switched off nothing fades or swings
+   (useMapMotion does not move the points either). */
+@media (prefers-reduced-motion: reduce) {
+  .slw-map-lines,
+  .slw-map-dot {
+    transition: none;
+  }
+  .slw-map-lines-on,
+  .slw-map-name {
+    animation: none;
+  }
 }
 .slw-map-name.is-on {
   font-size: 17px;

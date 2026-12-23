@@ -11,6 +11,8 @@ import {
 import { ENTRIES, getEntry } from "../../content/slowniczek";
 import { CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
 import { useDict } from "./useDict";
+import { useMapMotion } from "./useMapMotion";
+import { dotState, hoveredSlug, indexGraph } from "../../lib/slowniczek/motion";
 import {
   buildGraph,
   countBySteps,
@@ -41,6 +43,10 @@ const MAX_NAMES = 12;
 const GRAPH = buildGraph(ENTRIES);
 const POINTS = layout(ENTRIES, GRAPH);
 const AT = new Map(POINTS.map((p) => [p.slug, p]));
+/** The same graph by position in POINTS, for the motion of the map. */
+const INDEX_OF = new Map(POINTS.map((p, i) => [p.slug, i]));
+const SLUGS = POINTS.map((p) => p.slug);
+const BY_INDEX = indexGraph(SLUGS, GRAPH.neighbours);
 const COUNTS = countBySteps(GRAPH);
 const REACH = reach(GRAPH);
 const line = (a: string, b: string) =>
@@ -269,24 +275,43 @@ type DrawingProps = {
   setPicked: (slug: string | null) => void;
 };
 
-/** The picture: all links, the links of the picked entry, the points and their names. */
+/**
+ * The picture: all links, the links of the entry in focus, the points and their names. The focus is
+ * the point the mouse rests on, or else the picked entry; the card under the map always shows the
+ * picked one. The points move on springs (`useMapMotion`); their places here are the places at rest.
+ */
 function Drawing({ picked, near, shown, zoom, setPicked }: DrawingProps) {
   const { mapa } = useDict().t;
+  const svg = useRef<SVGSVGElement>(null);
+  const isShown = (slug: string) => shown.has(getEntry(slug)!.kategoria);
+  const motion = useMapMotion(svg, {
+    points: POINTS,
+    links: BY_INDEX.links,
+    edges: BY_INDEX.edges,
+    size: MAP_SIZE,
+    picked: picked ? INDEX_OF.get(picked)! : -1,
+    allowed: (i) => isShown(POINTS[i].slug),
+    reachPx: TAP_REACH_PX,
+  });
+  const hovered = hoveredSlug(SLUGS, motion.hovered, isShown);
+  const focus = hovered ?? picked;
+  const focusNear = useMemo(
+    () => (focus === picked ? near : new Set(GRAPH.neighbours.get(focus!))),
+    [focus, picked, near],
+  );
   /** A click or tap anywhere on the drawing picks the nearest visible point, if one is close. */
   const onClick = (ev: MouseEvent<SVGSVGElement>) => {
-    const box = ev.currentTarget.getBoundingClientRect();
-    if (box.width === 0) return;
-    const scale = MAP_SIZE / box.width;
-    const x = (ev.clientX - box.left) * scale;
-    const y = (ev.clientY - box.top) * scale;
-    const best = nearestPoint(POINTS, x, y, TAP_REACH_PX * scale, (slug) =>
-      shown.has(getEntry(slug)!.kategoria),
-    );
+    // the click that ends a drag is the end of the drag, not a choice
+    if (motion.wasDrag()) return;
+    // the point as it is drawn now (the map may still be swinging); the same answer as the hover
+    const i = motion.pointAt(ev.clientX, ev.clientY);
+    const best = i === null ? restPointAt(ev, isShown) : (SLUGS[i] ?? null);
     if (best) setPicked(best === picked ? null : best);
   };
   return (
     <svg
-      className={`slw-map-svg zoom-${zoom}${picked ? " has-pick" : ""}`}
+      ref={svg}
+      className={`slw-map-svg zoom-${zoom}${picked ? " has-pick" : ""}${hovered ? " has-hover" : ""}`}
       viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
       style={{ width: `${ZOOMS[zoom] * 100}%` }}
       role="img"
@@ -294,30 +319,64 @@ function Drawing({ picked, near, shown, zoom, setPicked }: DrawingProps) {
       onClick={onClick}
     >
       <path className="slw-map-lines" d={ALL_LINES} />
-      {picked && (
-        <path className="slw-map-lines-on" d={[...near].map((n) => line(picked, n)).join("")} />
+      {focus && (
+        // keyed: a new focus is a new element, so its links fade in each time
+        <path
+          key={focus}
+          className="slw-map-lines-on"
+          d={[...focusNear].map((n) => line(focus, n)).join("")}
+          data-i={INDEX_OF.get(focus)}
+        />
       )}
-      <Dots picked={picked} near={near} shown={shown} />
-      <Names picked={picked} near={near} shown={shown} zoomed={zoom > 0} />
+      <Dots picked={picked} focus={focus} near={focusNear} shown={shown} />
+      <Names picked={picked} focus={focus} near={focusNear} shown={shown} zoomed={zoom > 0} />
     </svg>
   );
 }
 
-function Dots({ picked, near, shown }: Pick<DrawingProps, "picked" | "near" | "shown">) {
+/** The point meant by a click, by the places at rest: used until the motion has taken over. */
+function restPointAt(ev: MouseEvent<SVGSVGElement>, isShown: (slug: string) => boolean) {
+  const box = ev.currentTarget.getBoundingClientRect();
+  if (box.width === 0) return null;
+  const scale = MAP_SIZE / box.width;
+  const x = (ev.clientX - box.left) * scale;
+  const y = (ev.clientY - box.top) * scale;
+  return nearestPoint(POINTS, x, y, TAP_REACH_PX * scale, isShown);
+}
+
+type Focused = Pick<DrawingProps, "picked" | "near" | "shown"> & { focus: string | null };
+const DOT_CLASS = {
+  on: "slw-map-dot is-on",
+  hover: "slw-map-dot is-hover",
+  dim: "slw-map-dot is-dim",
+  far: "slw-map-dot is-far",
+  "": "slw-map-dot",
+};
+const DOT_GROWS = { on: 3, hover: 2, dim: 0, far: 0, "": 0 };
+
+function Dots({ picked, focus, near, shown }: Focused) {
   const d = useDict();
-  return POINTS.map((p) => {
-    const on = p.slug === picked;
+  return POINTS.map((p, i) => {
     const e = d.get(p.slug)!;
-    const dim = !shown.has(e.kategoria) || (picked !== null && !on && !near.has(p.slug));
+    const state = dotState({
+      isPicked: p.slug === picked,
+      isFocus: p.slug === focus,
+      isNear: near.has(p.slug),
+      categoryShown: shown.has(e.kategoria),
+      anyFocus: focus !== null,
+      anyPicked: picked !== null,
+    });
     return (
       <circle
         key={p.slug}
-        className={on ? "slw-map-dot is-on" : dim ? "slw-map-dot is-dim" : "slw-map-dot"}
+        className={DOT_CLASS[state]}
         cx={p.x}
         cy={p.y}
-        r={on ? radius(p.slug) + 3 : radius(p.slug)}
+        r={radius(p.slug) + DOT_GROWS[state]}
         fill={STEP_COLORS[ringOf(GRAPH, p.slug)]}
         data-slug={p.slug}
+        data-i={i}
+        data-rest={`${p.x} ${p.y}`}
       >
         <title>{e.haslo}</title>
       </circle>
@@ -325,27 +384,32 @@ function Dots({ picked, near, shown }: Pick<DrawingProps, "picked" | "near" | "s
   });
 }
 
-function Names(props: Pick<DrawingProps, "picked" | "near" | "shown"> & { zoomed: boolean }) {
+function Names(props: Focused & { zoomed: boolean }) {
   const d = useDict();
-  const { picked, near, shown, zoomed } = props;
-  return POINTS.map((p) => {
+  const { picked, focus, near, shown, zoomed } = props;
+  return POINTS.map((p, i) => {
     const e = d.get(p.slug)!;
+    const marked = p.slug === picked || p.slug === focus;
     const named = isNamed({
-      isPicked: p.slug === picked,
+      isPicked: marked,
       isNeighbour: near.has(p.slug),
       isHub: GRAPH.neighbours.get(p.slug)!.length >= HUB_LINKS,
-      anyPicked: picked !== null,
+      // a point under the mouse counts like a pick: hubs it is not linked with step back with their points
+      anyPicked: focus !== null,
       neighbourCount: near.size,
       maxNames: MAX_NAMES,
       zoomed,
     });
     if (!named || !shown.has(e.kategoria)) return null;
+    const lift = radius(p.slug) + 5;
     return (
       <text
         key={p.slug}
-        className={p.slug === picked ? "slw-map-name is-on" : "slw-map-name"}
+        className={marked ? "slw-map-name is-on" : "slw-map-name"}
         x={p.x}
-        y={p.y - radius(p.slug) - 5}
+        y={p.y - lift}
+        data-i={i}
+        data-lift={lift}
       >
         {e.haslo}
       </text>

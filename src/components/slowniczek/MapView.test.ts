@@ -171,17 +171,54 @@ describe("MapView drawing details", () => {
 });
 
 describe("MapView with a hub picked", () => {
-  it("leaves the neighbours unnamed until the map is zoomed in: they are too many to read", () => {
+  it("names only the hubs among its neighbours until the map is zoomed in: all are too many to read", () => {
     const hub = ENTRIES.find((e) => graph.neighbours.get(e.slug)!.length > 12)!;
+    const near = graph.neighbours.get(hub.slug)!;
+    const nearHubs = near.filter((slug) => graph.neighbours.get(slug)!.length >= 20);
     const html = page(hub.slug);
     expect(count(html, 'class="slw-map-name is-on"')).toBe(1);
-    expect(count(html, 'class="slw-map-name"')).toBe(0);
-    expect(count(html, 'class="slw-map-jump"')).toBe(graph.neighbours.get(hub.slug)!.length);
+    expect(count(html, 'class="slw-map-name"')).toBe(nearHubs.length);
+    expect(nearHubs.length).toBeLessThan(near.length);
+    expect(count(html, 'class="slw-map-jump"')).toBe(near.length);
   });
 });
 
 describe("MapView with an unknown entry asked for", () => {
   it("opens with nothing picked", () => {
     expect(page("nie-ma-takiego")).toContain("Kliknij punkt na mapie");
+  });
+});
+
+describe("MapView: what the motion of the map reads from the drawing", () => {
+  it("gives every point its position in the list and its place at rest", () => {
+    const html = page();
+    expect(count(html, " data-rest=")).toBe(ENTRIES.length);
+    const tags = [...html.matchAll(/<circle[^>]*>/g)].map((m) => m[0]);
+    tags.forEach((tag, i) => {
+      expect(tag).toContain(`data-i="${i}"`);
+      const [, cx, cy] = tag.match(/cx="([\d.]+)" cy="([\d.]+)"/)!;
+      expect(tag).toContain(`data-rest="${cx} ${cy}"`);
+    });
+  });
+
+  it("ties a name and the links of the picked entry to the point they belong to", () => {
+    const html = page("rag");
+    const i = html.match(/<circle[^>]*data-slug="rag" data-i="(\d+)"/)![1];
+    expect(html).toMatch(new RegExp(`class="slw-map-lines-on" d="[^"]+" data-i="${i}"`));
+    const dot = html.match(/cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"[^>]*data-slug="rag"/)!;
+    const name = html.match(
+      /class="slw-map-name is-on" x="([\d.]+)" y="([\d.]+)" data-i="(\d+)" data-lift="([\d.]+)"/,
+    )!;
+    expect(name[3]).toBe(i);
+    // the name stands this far above its point; the picked point is drawn 3 larger than it counts
+    expect(Number(name[4])).toBeCloseTo(Number(dot[3]) - 3 + 5, 5);
+    expect(Number(name[2])).toBeCloseTo(Number(dot[2]) - Number(name[4]), 5);
+  });
+
+  it("marks no point as hovered or far without a mouse", () => {
+    const html = page("rag");
+    expect(html).not.toContain("is-hover");
+    expect(html).not.toContain("is-far");
+    expect(html).not.toContain("has-hover");
   });
 });

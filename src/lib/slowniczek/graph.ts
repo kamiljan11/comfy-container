@@ -203,8 +203,9 @@ export function nearestPoint(
 }
 
 /**
- * Whether a point carries its name on the map. With nothing picked: the hubs. With a pick: the
- * picked entry, and its neighbours when they are few enough to read or the map is zoomed in.
+ * Whether a point carries its name on the map. With nothing picked: the hubs. With a pick (or a
+ * point under the mouse, which the map treats the same here): that entry, its neighbours when they
+ * are few enough to read or the map is zoomed in, and otherwise only the hubs among them.
  */
 export function isNamed(o: {
   isPicked: boolean;
@@ -216,6 +217,7 @@ export function isNamed(o: {
   zoomed: boolean;
 }): boolean {
   if (o.isPicked) return true;
-  if (o.isNeighbour) return o.neighbourCount <= o.maxNames || o.zoomed;
+  // too many neighbours to name them all: the hubs among them still are, as landmarks
+  if (o.isNeighbour) return o.neighbourCount <= o.maxNames || o.zoomed || o.isHub;
   return !o.anyPicked && o.isHub;
 }

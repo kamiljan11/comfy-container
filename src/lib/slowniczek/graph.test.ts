@@ -198,6 +198,12 @@ describe("isNamed", () => {
     expect(isNamed({ ...n, neighbourCount: 13, zoomed: true })).toBe(true);
   });
 
+  it("among too many neighbours, the hubs are still named", () => {
+    const n = { ...base, isNeighbour: true, anyPicked: true, neighbourCount: 33 };
+    expect(isNamed({ ...n, isHub: true })).toBe(true);
+    expect(isNamed(n)).toBe(false);
+  });
+
   it("with a pick, a hub that is not a neighbour steps back", () => {
     expect(isNamed({ ...base, isHub: true, anyPicked: true })).toBe(false);
   });
