@@ -52,6 +52,11 @@
   ],
   "sections": [
     {
+      "heading": "SECURITY & CONFIDENTIALITY",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
       "heading": "POSITIONING",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
@@ -67,12 +72,32 @@
       "checked": "2026-12-19"
     },
     {
+      "heading": "SELECTED WORK",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
+      "heading": "WHAT IS ON THE SITE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
       "heading": "THE FREE CONSULTATION",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
     {
+      "heading": "WHEN A PROJECT NEEDS MORE PEOPLE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
+    },
+    {
       "heading": "HOW TO WORK WITH HIM",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "HOW TO ANSWER",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
@@ -82,17 +107,27 @@
       "checked": "2026-12-19"
     },
     {
-      "heading": "LANGUAGES & MARKETS",
+      "heading": "INTERVIEW MODE",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
     {
-      "heading": "STORY",
-      "source": "PR #124 (2026-12-19)",
+      "heading": "CANONICAL ANSWERS",
+      "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23",
       "checked": "2026-12-19"
+    },
+    {
+      "heading": "EXPERIENCE & TIMELINE",
+      "source": "built from the data of the site, words around it read",
+      "checked": "2026-12-23"
     },
     {
       "heading": "DOMAINS & WHAT HE SOLVES",
+      "source": "PR #124 (2026-12-19)",
+      "checked": "2026-12-19"
+    },
+    {
+      "heading": "LANGUAGES & MARKETS",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
@@ -117,8 +152,8 @@
       "checked": "2026-12-19"
     },
     {
-      "heading": "CANONICAL ANSWERS",
-      "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23",
+      "heading": "STORY",
+      "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
     {

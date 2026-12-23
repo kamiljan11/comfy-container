@@ -7,6 +7,8 @@ import raw from "./projects.json";
  * JSON, not TypeScript, so that a tool can prepare a correction here too (a dead link becomes
  * null). What the project does is not repeated: the homepage texts are in src/i18n.ts under the same
  * id, the long versions in caseStudies.ts.
+ *
+ * Everything in the file is public, `note` too: the homepage ships the whole list to the browser.
  */
 export const PROJECT_STATUSES = ["active", "delivered", "handed-over", "paused", "past"] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];

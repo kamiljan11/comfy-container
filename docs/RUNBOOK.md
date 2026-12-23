@@ -110,8 +110,9 @@ Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych 
   je test), `bigger-team` odpowiedzi na stronach /obszary (`src/data/areas.ts`, bez testu). Zmieniasz strone = zmien wpis.
 - **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
 
-**Recznie w `bot.prompt.ts` zostaja** sekcje z listy `sections` w `chatFacts.json`, z data sprawdzenia: miedzy innymi gotowe
-pytania i odpowiedzi (CANONICAL ANSWERS), POSITIONING, HONEST GAPS i STORY. Nowa sekcja bez wpisu = czerwony test.
+**Recznie w `bot.prompt.ts` zostaja** slowa dookola danych: zasady, gotowe pytania i odpowiedzi (CANONICAL ANSWERS), opisy jak
+HONEST GAPS czy STORY. Kazda sekcja promptu ma wpis na liscie `sections` w `chatFacts.json` z dniem, w ktorym ktos ja
+przeczytal; test pilnuje, ze lista jest pelna i w tej samej kolejnosci. Po przeczytaniu sekcji ustaw `checked` na dzis.
 Wpis z polem `file` dotyczy tekstow poza promptem: gotowych odpowiedzi okna czatu (`src/lib/chatTexts.ts`, EN i PL).
 Adresy projektow ida tam z danych, a stan projektow i liczby (np. 13 etapow, 10 krajow) porownuje z danymi
 `bot.prompt.test.ts`. Czerwony test po zmianie statusu = przeczytaj odpowiedzi o tym projekcie, popraw je, potem liste w tescie.

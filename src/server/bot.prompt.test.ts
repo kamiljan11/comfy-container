@@ -302,18 +302,12 @@ describe("hand-written facts", () => {
       expect(text).not.toMatch(/\b(never|do not|must not)\b/i);
   });
 
-  it("every section is registered with a date, unless it is a rule or comes from the data", () => {
-    const rules = ["SECURITY & CONFIDENTIALITY", "HOW TO ANSWER", "INTERVIEW MODE"];
-    const data = [
-      "SELECTED WORK",
-      "WHAT IS ON THE SITE",
-      "WHEN A PROJECT NEEDS MORE PEOPLE",
-      "EXPERIENCE & TIMELINE",
-    ];
+  // Without exceptions: rules and sections made of data also have hand-written words around them.
+  it("every section of the prompt is registered with the day somebody read it", () => {
     const headings = [...PROMPT.matchAll(/^==== (.+?)(?: \(.*\))? ====$/gm)].map((m) => m[1]);
     // an entry with a `file` is about hand-written texts outside the prompt
     const dated = chatFacts.sections.filter((s) => !s.file).map((s) => s.heading);
-    expect(headings.sort()).toEqual([...rules, ...data, ...dated].sort());
+    expect(headings).toEqual(dated);
   });
 
   it("the ready answers of the chat window are registered with a date too", () => {

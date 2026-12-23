@@ -36,7 +36,8 @@ export default defineConfig({
   webServer: {
     command: "npx vite build && node .output/server/index.mjs",
     url: baseURL,
-    env: { NITRO_PRESET: "node-server", PORT: String(PORT) },
+    // no key, even when the shell has one: a browser test must never ask the paid model
+    env: { NITRO_PRESET: "node-server", PORT: String(PORT), ANTHROPIC_API_KEY: "" },
     // the build takes ~40 s locally and longer on a cold CI runner
     timeout: 240_000,
     reuseExistingServer: !process.env.CI,
