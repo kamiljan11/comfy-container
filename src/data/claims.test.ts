@@ -28,14 +28,9 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
     why: "CetusPro headcount not confirmed for publication (2026-09-21)",
   },
   {
-    phrase: /(live at|działa na) masgroup\.is/i,
-    why: "masgroup.is is the company site, not the platform",
-  },
-  {
-    // any "(www.masgroup.is)" after a description reads as "the platform is
-    // here"; claude-review on PR #60 found one the narrower pattern missed
-    phrase: /\(www\.masgroup\.is\)|MAS Group at www\.masgroup\.is/i,
-    why: "masgroup.is is the company site, not the platform",
+    // Every spelling: neither a page nor the chat may send visitors there.
+    phrase: /masgroup\.is/i,
+    why: "the owner no longer uses this domain (2026-12-23)",
   },
   { phrase: /top-rated/i, why: "Sleipnir: the case study says well-reviewed" },
   { phrase: /najwyżej ocenian/i, why: "Sleipnir: the case study says well-reviewed" },
