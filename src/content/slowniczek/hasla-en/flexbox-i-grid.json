@@ -8,17 +8,17 @@
   "przyAi": "When AI lays out a page, it talks about rows, columns and a grid. With these words you can describe a fix precisely: “put these three cards in a row, and on a phone one under another”.",
   "prompty": [
     {
-      "slabo": "Put the elements in a row.",
+      "slabo": "how do I show product cards in three columns, one on phones?",
       "lepiej": "I am working on a page with product cards, and I want them in one column on a phone and in three columns on a large screen. Choose between flexbox and grid and justify the choice in one sentence. Show CSS code that switches the layout, because I want the cards to have equal height.",
       "dlaczego": "You give the target layout, so the AI justifies its choice of tool."
     },
     {
-      "slabo": "The layout falls apart.",
+      "slabo": "on phones my logo drops below the menu, how do I fix it?",
       "lepiej": "On a phone my header wraps and the logo slips under the menu. I am pasting the HTML and CSS below. Explain what flexbox does in this code, and fix it so that the logo is on the left and the menu on the right, also on a narrow screen. Add a comment next to every changed line.",
       "dlaczego": "You describe the layout you want and ask for comments, so you learn along the way."
     },
     {
-      "slabo": "When grid, and when flexbox?",
+      "slabo": "explain when to use grid and when to use flexbox",
       "lepiej": "I lead a front-end team, and a junior asks what to use for a page layout and what for a toolbar. Write a short cheat sheet with a rule for choosing and two examples for each. It should fit on one page and be clear to someone who knows the basics of CSS.",
       "dlaczego": "You give the audience and the length, so the cheat sheet suits a junior."
     }

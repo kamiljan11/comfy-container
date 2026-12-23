@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI which model to run on your machine, give it the name of the card and the amount of VRAM. An answer about model size without these details is a guess.",
   "prompty": [
     {
-      "slabo": "Which model can I run locally?",
+      "slabo": "which AI model will run on an 8 GB card?",
       "lepiej": "I have a computer with a graphics card with 8 GB of VRAM and 32 GB of ordinary RAM. I want to run a model locally to summarize my own documents, because I do not want to send them to the cloud. Tell me what sizes and versions of models to look for, how to recognize them from the description and what happens when a model does not fit in the card's memory.",
       "dlaczego": "You give your hardware and the reason, so the advice is about real limits."
     },
     {
-      "slabo": "Will this card be enough?",
+      "slabo": "What graphics card should I buy for local AI?",
       "lepiej": "I am considering buying a computer for working with local AI models and images. Before I buy, list what to look at in the card's specification (amount of VRAM, manufacturer, memory bandwidth) and how to connect it with the size of the models I want to run. Give a simple estimation formula and say that it is an approximation.",
       "dlaczego": "You ask for a formula and a caveat, so you do not get false certainty."
     }

@@ -18,12 +18,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zmień config.",
+      "slabo": "jak zmienić nazwę i maila na stronie zrobionej z AI?",
       "lepiej": "Mam stronę zrobioną z AI i chcę zmienić jej nazwę i adres e-mail kontaktowy, które AI wpisało w pliku konfiguracyjnym. Nie jestem programistką. Napisz, jak znaleźć ten plik w folderze projektu, pokaż linijkę przed i po zmianie i powiedz, czy trzeba coś uruchomić ponownie.",
       "dlaczego": "Prosisz o linijkę przed i po, więc wiesz dokładnie, co zmieniasz."
     },
     {
-      "slabo": "Po zmianie nic nie działa.",
+      "slabo": "po zmianie ustawień aplikacja wywala błąd, co tu jest źle?",
       "lepiej": "Zmieniłem plik ustawień mojej aplikacji w formacie YAML, a po ponownym uruchomieniu pojawia się błąd. Wklejam niżej plik (bez haseł, zastąpiłem je słowem HASŁO) i komunikat. Sprawdź, czy zapis jest poprawny, czyli wcięcia, dwukropki i cudzysłowy, i wskaż linijkę, która psuje start.",
       "dlaczego": "Ukrywasz hasła i wskazujesz typ błędu, więc AI sprawdza składnię."
     }

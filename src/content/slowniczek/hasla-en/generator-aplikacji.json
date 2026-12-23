@@ -8,12 +8,12 @@
   "przyAi": "The more exact the description, the better the result, so state the goal, the users and the most important features. Ask for changes in small steps, and for login and customer data ask for a security review.",
   "prompty": [
     {
-      "slabo": "Make me a booking app.",
+      "slabo": "Make me a sign-up page for yoga classes",
       "lepiej": "I run a yoga studio and I want a simple page where clients sign up for classes. I need: a list of classes with the date and the number of free places, a sign-up form and a confirmation email. First describe the plan in five points, and build only after I agree. A good result works on a phone and is simple for someone with no experience.",
       "dlaczego": "A plan before the build lets you correct the direction before any code exists."
     },
     {
-      "slabo": "Add payments.",
+      "slabo": "how do I add card payment to my ceramics shop?",
       "lepiej": "In an app builder I have a finished page for a ceramics shop, and I want to add card payment. Explain how to do it safely through a payment provider, so that I do not store card numbers myself. Give the steps I will take in the tool and what to test before I start selling.",
       "dlaczego": "You ask for a safe way and for tests, so you do not get a shortcut with risk."
     }

@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Co robi ten stary kod?",
+      "slabo": "wytłumacz mi, co robi ten stary kod w PHP",
       "lepiej": "Odziedziczyłem system zamówień napisany około dziesięciu lat temu w PHP, bez dokumentacji. Wklejam jeden plik (około 200 linii). Wyjaśnij prostym językiem, co robi, jakie dane odczytuje i zmienia, i wypisz miejsca, w których nie jesteś pewien, po co coś zrobiono. Niczego nie zmieniaj, chcę tylko zrozumieć.",
       "dlaczego": "Prosisz o zrozumienie i o wskazanie wątpliwości, więc nie dostaniesz pewnych siebie domysłów."
     },
     {
-      "slabo": "Przepiszmy to od nowa.",
+      "slabo": "czy naprawdę trzeba przepisać nasz stary system od nowa?",
       "lepiej": "Software house wycenił przepisanie naszego starego systemu rezerwacji od zera na sześć miesięcy. Jestem właścicielem firmy, nie programistą. Przygotuj pytania o ryzyko, które powinienem im zadać: co z danymi, jak sprawdzą, że nowy system robi to samo, czy da się przechodzić etapami. Do każdego dopisz, po czym poznam dobrą odpowiedź.",
       "dlaczego": "Prosisz o pytania razem z kryterium dobrej odpowiedzi, więc rozmowa z wykonawcą będzie konkretna."
     }

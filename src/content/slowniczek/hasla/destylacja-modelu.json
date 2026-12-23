@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy mniejszy model wystarczy?",
+      "slabo": "jak sprawdzić, czy mniejszy model wystarczy mojemu czatbotowi?",
       "lepiej": "Mam czatbota, który odpowiada na proste pytania o godziny i ceny. Prowadzę małą firmę i chcę obniżyć koszty. Napisz plan testu, który pokaże, czy mniejszy, destylowany model da radę: 30 prawdziwych pytań, kryteria oceny i próg, od którego zostajemy przy dużym.",
       "dlaczego": "Test na prawdziwych pytaniach daje decyzję opartą na danych."
     },
     {
-      "slabo": "O co zapytać dostawcę?",
+      "slabo": "O co zapytać dostawcę, który proponuje destylowany model?",
       "lepiej": "Dostawca oferuje destylowany model jako tańszą opcję. Napisz 4 pytania, które zadam o to, z jakiego modelu pochodzi, na jakich zadaniach jest słabszy i jak można to sprawdzić na naszych danych.",
       "dlaczego": "Pytania dotyczą pochodzenia i słabych stron, więc widzisz kompromis."
     }

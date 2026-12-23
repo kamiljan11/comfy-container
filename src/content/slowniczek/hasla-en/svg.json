@@ -8,12 +8,12 @@
   "przyAi": "AI makes SVG by writing its code, so it handles simple shapes well and complex illustrations less well. When you order an icon, describe the shape, the colors and the size.",
   "prompty": [
     {
-      "slabo": "Make me a logo.",
+      "slabo": "make me a simple jug logo for my pottery studio",
       "lepiej": "I run a small ceramics studio called “Glina.” I need a simple mark in SVG format for my website: the outline of a jug, one color (#8E2A1E) and a transparent background. Give me the SVG code and tell me how to save it as a file. This is a first idea, so give me two variants of the jug shape.",
       "dlaczego": "You give the format, the color and the background, so you get a file ready to put on a page."
     },
     {
-      "slabo": "The logo looks blurry.",
+      "slabo": "why is the logo on my site blurry on a big screen?",
       "lepiej": "The logo on my website looks blurry on large screens. I have it as a .png file. Explain whether SVG would help in this situation, how to ask a designer for a vector version, and what to check when I receive the files. Use plain language.",
       "dlaczego": "You ask for an explanation and a checklist, so you know what to order from a designer."
     }

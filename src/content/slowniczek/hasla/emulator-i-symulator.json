@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak przetestować aplikację?",
+      "slabo": "skąd mam wiedzieć, że wykonawca dobrze przetestował aplikację na telefony?",
       "lepiej": "Zamawiam aplikację mobilną i chcę sprawdzić, co zostało przetestowane. Wypisz, co zwykle sprawdza się w emulatorze lub symulatorze, a co koniecznie na prawdziwych telefonach (aparat, powiadomienia, bateria, słaby internet). Przygotuj krótki zestaw pytań do wykonawcy o urządzenia, na których testował.",
       "dlaczego": "Prosisz o podział na emulator i prawdziwy telefon, więc możesz sprawdzić raport."
     },
     {
-      "slabo": "Mam tylko iPhone'a.",
+      "slabo": "jak sprawdzić, czy moja aplikacja działa na Androidzie?",
       "lepiej": "Chcę zobaczyć, jak moja aplikacja działa na Androidzie, ale mam tylko iPhone'a i komputer z Windowsem. Opisz opcje: emulator Androida, prawdziwy tani telefon, usługi testowe online. Dla każdej podaj plusy, minusy i orientacyjny koszt albo sposób jego sprawdzenia. Wskaż rozwiązanie dla osoby, która nie programuje.",
       "dlaczego": "Podajesz swoje urządzenia, więc opcje są realne."
     }

@@ -8,12 +8,12 @@
   "przyAi": "An app built with AI often has no protection against a flood of requests. When you order one, ask what protects it, and remember that a site or service that pays for every AI request can also be hit by a flood that runs up the bill.",
   "prompty": [
     {
-      "slabo": "My site is down, what do I do?",
+      "slabo": "my site has been really slow or down for an hour, what do I do?",
       "lepiej": "I run a small online shop, and for an hour the site has been very slow or not working, right when a promotion started. Describe how to tell ordinary heavy traffic from a DDoS attack, what data to collect from the hosting panel and what to ask technical support. Answer with a list of steps for today, in plain language, because I am not a programmer.",
       "dlaczego": "You give the situation and ask how to tell the cases apart and what to ask, so you get a plan, not generalities."
     },
     {
-      "slabo": "Do we have protection against attacks?",
+      "slabo": "What should I ask the company building my shop about DDoS attacks?",
       "lepiej": "I am hiring a software house to build a shop that should handle a few thousand visits a day. Write me a list of seven questions about DDoS protection that I can ask at the meeting, and for each briefly explain what a good answer sounds like and what a worrying one sounds like. I want the contract to say clearly who responds at night.",
       "dlaczego": "You ask for questions together with how to judge the answers, so you know what to put in the contract."
     }

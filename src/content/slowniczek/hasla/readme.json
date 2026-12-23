@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Opisz projekt.",
+      "slabo": "Napisz README do mojej aplikacji liczącej koszty firmy",
       "lepiej": "Skończyłem z AI prostą aplikację do liczenia kosztów firmy i chcę ją zostawić tak, żeby ktoś obcy się odnalazł. Napisz README: do czego służy projekt, jak go uruchomić krok po kroku, jak zrobić testy i do kogo pisać z pytaniami. Prostym językiem, do jednej strony.",
       "dlaczego": "Wymieniasz sekcje i odbiorcę, więc README nadaje się dla nowej osoby."
     },
     {
-      "slabo": "Oddajemy projekt innej firmie.",
+      "slabo": "Jak poprosić obecny zespół o opis projektu przed zmianą firmy?",
       "lepiej": "Przekazujemy utrzymanie aplikacji nowemu software housowi. Zależy mi na płynnym przejęciu. Poproś obecny zespół o README, który zawiera: opis systemu, wymagane dostępy i sekrety, uruchomienie lokalne, wdrożenie i znane problemy. Napisz tę prośbę mailem, uprzejmie, do pięciu zdań.",
       "dlaczego": "Wymieniasz zawartość i podajesz powód, więc dostajesz kompletny dokument."
     }

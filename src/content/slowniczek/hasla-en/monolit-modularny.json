@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a bigger project, ask for a split into clear modules inside one application. A change in one does not break another, and you do not pay for the complexity of separate services that you do not need yet.",
   "prompty": [
     {
-      "slabo": "Should we split into microservices?",
+      "slabo": "Microservices or a modular monolith for our team?",
       "lepiej": "I'm an architect at a company with a team of six developers and an order management application. We are considering breaking it into microservices. Compare that with a modular monolith in a table: cost of deployments, complexity, independence of teams. End with a two-sentence recommendation and say at what scale you would change your mind.",
       "dlaczego": "You give the team size and the criteria, so the recommendation is grounded."
     },
     {
-      "slabo": "How do I split the app into modules?",
+      "slabo": "Our shop code is all tangled, how do we split it into modules?",
       "lepiej": "We have one store application and the code is mixed between orders, payments and the warehouse. Propose a split into modules with clear boundaries: what each one does and what it has access to. Draw it as a list of dependencies and point out which connections to cut first.",
       "dlaczego": "You ask for boundaries and the first cuts, so the refactoring has a plan."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A VPN will encrypt the connection, but it will not change what you type into the chat yourself. You paste sensitive data into AI tools according to the provider's rules, not because you have a VPN.",
   "prompty": [
     {
-      "slabo": "Do I need a VPN?",
+      "slabo": "do I need a VPN when working from cafes?",
       "lepiej": "I often work from cafes and hotels and I log in to email and my bank. I have a laptop and a phone. Explain what a VPN really protects me from and what it does not, since most sites already have encryption. Tell me when using one makes sense, and give me questions for the provider so I do not fall for advertising promises.",
       "dlaczego": "You describe your situation and ask for the limits of protection, so you do not buy blindly."
     },
     {
-      "slabo": "Set up a VPN.",
+      "slabo": "how can staff at home reach files on the office server?",
       "lepiej": "I run a company with six people, and some of them work remotely and need access to files on a server in the office. Explain in non-technical terms what a company VPN is and what the alternatives are, then prepare a list of questions for the IT person who will set it up: who has access, how we take it away from people who leave, what a failure looks like.",
       "dlaczego": "You ask for questions for the contractor, so the conversation with them is concrete."
     }

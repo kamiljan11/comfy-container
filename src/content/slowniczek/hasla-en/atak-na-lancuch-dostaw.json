@@ -8,12 +8,12 @@
   "przyAi": "AI can suggest a package that does not exist, or one with a name close to a real one. Before installing, check the name, the author and the popularity, and ask the AI to keep dependencies to a minimum.",
   "prompty": [
     {
-      "slabo": "Add a library for this.",
+      "slabo": "Which library for PDF files should I add to my app?",
       "lepiej": "I am building a small app with AI and I want to add PDF file support. Suggest two well-known libraries and give their exact names in the registry, so I can check the author, the date of the last update and the download count there myself. If you are not sure that a package exists, say so. I want few dependencies, because each one is an added risk.",
       "dlaczego": "You ask for exact names and an admission of uncertainty, so it is easier to catch an invented or impersonating package."
     },
     {
-      "slabo": "Is our project safe?",
+      "slabo": "how do I check that my app developer uses safe libraries?",
       "lepiej": "I run a company that ordered an app from a software company, and I want to ask the contractor sensible questions about the security of libraries. Prepare five short questions for me about where you get dependencies, how you update them and how you check that they are not poisoned. Use everyday language.",
       "dlaczego": "You get ready questions for the contractor, so the talk is substantive even without technical knowledge."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób stronę dla mojej siłowni.",
+      "slabo": "zrób stronę siłowni, gdzie sam zmienię grafik i ceny",
       "lepiej": "Prowadzę małą siłownię i co tydzień zmieniam grafik zajęć oraz ceny karnetów. Zbuduj stronę, na której po zalogowaniu mogę to zmienić w prostym panelu administracyjnym, bez ruszania kodu. Dostęp ma mieć tylko moje konto i konto recepcji. Na koniec opisz, co w panelu da się edytować.",
       "dlaczego": "Podajesz, kto i co zmienia, więc AI buduje panel, a nie sztywną stronę."
     },
     {
-      "slabo": "Czy panel admina jest w cenie?",
+      "slabo": "Zamawiam sklep, o co zapytać w sprawie panelu admina?",
       "lepiej": "Zamawiam sklep internetowy u software house'u. Przygotuj listę pytań do oferty o panel administracyjny: czy sam dodam produkt i zmienię cenę, czy zobaczę zamówienia, ile kont mogę założyć i czy konta mają różne uprawnienia. Wynik daj jako listę do odhaczania podczas rozmowy.",
       "dlaczego": "Wiesz, co chcesz robić sam, więc pytania dotyczą konkretnych funkcji."
     }

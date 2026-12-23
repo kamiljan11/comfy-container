@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy dzielić na mikrousługi?",
+      "slabo": "Mikrousługi czy monolit modularny dla naszego zespołu?",
       "lepiej": "Jestem architektem w firmie z zespołem sześciu programistów i aplikacją do zarządzania zamówieniami. Rozważamy rozbicie na mikrousługi. Porównaj to z monolitem modularnym w tabeli: koszt wdrożeń, złożoność, niezależność zespołów. Zakończ rekomendacją na dwa zdania i wskaż, przy jakiej skali zmienisz zdanie.",
       "dlaczego": "Podajesz wielkość zespołu i kryteria, więc rekomendacja jest osadzona."
     },
     {
-      "slabo": "Jak podzielić aplikację na moduły?",
+      "slabo": "Kod sklepu jest wymieszany, jak go podzielić na moduły?",
       "lepiej": "Mamy jedną aplikację sklepu i kod miesza się między zamówieniami, płatnościami i magazynem. Zaproponuj podział na moduły z jasnymi granicami: co każdy z nich robi i do czego ma dostęp. Narysuj to jako listę zależności i wskaż, które łączenia trzeba zerwać w pierwszej kolejności.",
       "dlaczego": "Prosisz o granice i pierwsze cięcia, więc refaktor ma plan."
     }

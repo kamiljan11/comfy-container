@@ -8,12 +8,12 @@
   "przyAi": "AI often ends its advice with “use sudo”. Ask it to describe what the command will change and whether it can be undone, and do not copy sudo commands you do not understand, especially ones that delete things or change permissions for everyone.",
   "prompty": [
     {
-      "slabo": "It says permission denied, what do I do?",
+      "slabo": "I get permission denied saving a file on my server, why?",
       "lepiej": "On an Ubuntu server I get “permission denied” when I try to save a file in my website's folder. I am not an administrator by trade. First explain what this message means and how to check who owns the folder. Then give the safest way to fix it and tell me what not to do.",
       "dlaczego": "You ask for a diagnosis before the command and for the safest route, so you avoid setting permissions that are too broad."
     },
     {
-      "slabo": "Give me a command with sudo.",
+      "slabo": "is this sudo command safe to run?",
       "lepiej": "AI told me to run a command with sudo. I am pasting it below. Explain in plain language what each part does, what could go wrong and whether I can get back to the earlier state afterward. If there is a safer version, give it.",
       "dlaczego": "You ask for a breakdown of the command and for reversibility, so you decide knowingly before running it."
     }

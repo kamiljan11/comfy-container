@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przyspiesz moją stronę.",
+      "slabo": "czemu moja strona tak długo się ładuje na telefonie?",
       "lepiej": "Mam stronę firmową na WordPressie, która otwiera się około pięciu sekund na telefonie. Zdjęcia robię aparatem i wgrywam bez zmniejszania. Wymień trzy najbardziej prawdopodobne przyczyny w kolejności od najtańszej do naprawienia i napisz, jak sprawdzić każdą z nich narzędziem pomiarowym. Dobry wynik to lista kroków dla osoby nietechnicznej.",
       "dlaczego": "Opis objawu i prośba o sposób sprawdzenia dają diagnozę zamiast ogólnych rad."
     },
     {
-      "slabo": "Zoptymalizuj ten kod.",
+      "slabo": "przyspiesz mi funkcję, która liczy raport sprzedaży",
       "lepiej": "Wklejam funkcję, która liczy raport sprzedaży i działa około minuty przy dziesięciu tysiącach zamówień. Najpierw wskaż, które miejsce prawdopodobnie zajmuje najwięcej czasu i jak to zmierzyć. Potem zaproponuj najmniejszą zmianę, która pomoże, i wyjaśnij, jak sprawdzić, że wynik raportu się nie zmienił.",
       "dlaczego": "Pomiar i sprawdzenie poprawności chronią przed „szybszym”, ale błędnym kodem."
     }

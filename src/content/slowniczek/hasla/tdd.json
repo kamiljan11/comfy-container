@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jak poprosić AI o TDD?",
+      "slabo": "napisz funkcję liczącą rabat metodą TDD",
       "lepiej": "Chcę funkcję, która liczy cenę z rabatem w moim sklepie. Najpierw napisz testy (zwykła kwota, zero, rabat 100%, błędne dane), a potem kod, który je spełnia. Pokaż, że testy przechodzą. Prostym językiem wyjaśnij, co sprawdzają.",
       "dlaczego": "Prosisz o kolejność test, potem kod, więc dostajesz weryfikowalny wynik."
     },
     {
-      "slabo": "Co pytać zespół?",
+      "slabo": "jak sprawdzić, czy software house naprawdę pracuje w TDD?",
       "lepiej": "Software house mówi, że pracuje w TDD. Napisz 4 pytania, które zadam, żeby sprawdzić, czy to prawda: jak wygląda przykładowy test, jaki procent kodu pokrywają i co się dzieje, gdy test padnie.",
       "dlaczego": "Pytania weryfikują deklarację, a nie hasło."
     }

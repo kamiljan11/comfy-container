@@ -8,12 +8,12 @@
   "przyAi": "With a service for many customers, AI can easily write code in which someone sees another customer's data. Ask outright for each customer's data to be isolated, and demand a test that confirms it.",
   "prompty": [
     {
-      "slabo": "We want to sell this to many companies.",
+      "slabo": "how do I turn a one-company tool into one for many companies?",
       "lepiej": "I'm a tech lead. Our scheduling tool works for one company and we want to sell it to many. Describe the possible approaches to multi-tenancy (a shared database with a customer column, separate schemas, separate databases) with pros, cons and the cost for a hundred customers. Answer with a table and a recommendation.",
       "dlaczego": "You give the context and the scale, so you get a comparison with a recommendation."
     },
     {
-      "slabo": "Is customer data kept separate?",
+      "slabo": "How do I know other companies won't see our data?",
       "lepiej": "I'm buying a system from a software company that many companies use. I need certainty that client A will never see the data of client B. Write five questions about how they isolate data, how they test it and what happens when there is an error. Write the questions in plain language.",
       "dlaczego": "You ask for questions that verify the mechanism, not for an assurance that everything is fine."
     }

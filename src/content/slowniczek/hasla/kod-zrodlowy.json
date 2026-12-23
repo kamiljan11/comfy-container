@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co robi ten kod?",
+      "slabo": "wytłumacz mi, co robi ten kawałek kodu z mojej strony",
       "lepiej": "Dostałem od wykonawcy fragment kodu źródłowego mojej strony i chcę zrozumieć, co robi, bo nie programuję. Wklejam go niżej. Wyjaśnij prostym językiem, co ten fragment robi krok po kroku, i zaznacz miejsca, które dotyczą pieniędzy albo danych klientów. Zacznij od jednego zdania podsumowania.",
       "dlaczego": "Podajesz powód i swój poziom wiedzy, więc dostajesz wyjaśnienie z ostrzeżeniem o wrażliwych miejscach."
     },
     {
-      "slabo": "Czy dostanę kod?",
+      "slabo": "czy po projekcie dostanę kod aplikacji od software house'u?",
       "lepiej": "Zamawiam aplikację w software housie i chcę mieć pewność, że po zakończeniu będę mógł pracować z innym wykonawcą. Napisz listę pytań o kod źródłowy do umowy: kto go posiada, gdzie jest przechowywany, kiedy i w jakiej formie go dostanę, co z dokumentacją. Na końcu wskaż, co warto skonsultować z prawnikiem.",
       "dlaczego": "Opisujesz cel (zmiana wykonawcy), więc pytania dotyczą tego, co naprawdę ma znaczenie."
     }

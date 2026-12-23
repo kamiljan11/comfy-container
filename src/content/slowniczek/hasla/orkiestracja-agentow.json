@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy potrzebujemy wielu agentów?",
+      "slabo": "Czy w obsłudze klienta potrzebujemy kilku agentów AI?",
       "lepiej": "Prowadzę dział obsługi klienta w średniej firmie. Dostawca proponuje system wielu agentów AI. Napisz 5 pytań, które pozwolą ocenić, czy ta orkiestracja jest potrzebna: kto co robi, co jest kontrolowane przez człowieka, jak liczone są koszty i co się dzieje, gdy jeden agent się pomyli.",
       "dlaczego": "Pytania dotyczą kosztu i błędu, więc oceniasz potrzebę, a nie modę."
     },
     {
-      "slabo": "Rozrysuj podział pracy.",
+      "slabo": "jak podzielić pracę między agentów AI przy odpowiadaniu klientom?",
       "lepiej": "Chcę zbudować system, który przyjmuje zapytania klientów, szuka w dokumentach i pisze odpowiedź do akceptacji człowieka. Zaproponuj podział na agentów i orkiestratora w tabeli: rola, zadanie, dane wejściowe, wynik. Najwyżej 4 role.",
       "dlaczego": "Prosisz o tabelę z ograniczeniem, więc dostajesz projekt do przeglądu."
     }

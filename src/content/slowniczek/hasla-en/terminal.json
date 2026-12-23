@@ -8,12 +8,12 @@
   "przyAi": "AI agents and tutorials often tell you to paste something into a terminal. Before you do, ask for an explanation of what the command will change, because the terminal runs it without asking for confirmation.",
   "prompty": [
     {
-      "slabo": "How do I run this?",
+      "slabo": "what does “run it in the terminal” mean and how do I?",
       "lepiej": "I am not a programmer. I downloaded a program for renaming files and the instructions say “run it in the terminal.” I use Windows. Show me step by step how to open a terminal, which folder I should be in and what to type. For each command, say in one sentence what it will do, so I do not type anything blindly.",
       "dlaczego": "You give your system and your level and ask for a description of each command, so you know what will happen."
     },
     {
-      "slabo": "What is this error?",
+      "slabo": "something red popped up in my terminal, what do I do?",
       "lepiej": "I run a small online shop and I am trying to start the site with AI's help. Red text appeared in the terminal, and I paste all of it below. Explain in plain language what happened, and give me one thing to check first before you suggest any changes. If a command could delete something, warn me.",
       "dlaczego": "The whole message and the request for one step give an accurate diagnosis instead of a series of guesses."
     }

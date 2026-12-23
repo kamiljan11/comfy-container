@@ -8,12 +8,12 @@
   "przyAi": "App generators and coding assistants start from a template and then change it. Ask what is left from the template, and remove what you do not use, so you do not have to maintain unneeded things.",
   "prompty": [
     {
-      "slabo": "Make me a website.",
+      "slabo": "make me a gallery website for a photographer",
       "lepiej": "I am a photographer and I need a simple site with a gallery, an about page and contact details. Start from a ready-made template in a suitable technology, point out which parts of it I will use and which can be removed. Also tell me how to change the colors and texts without touching the rest.",
       "dlaczego": "You ask for a description of what in the template is needed, so you do not carry unneeded code."
     },
     {
-      "slabo": "Should I use a template?",
+      "slabo": "is it better to build a shop from scratch or a template?",
       "lepiej": "We are hiring a software company to build an online store for a company with 30 products. Explain in plain language how building from scratch differs from building on a ready-made template, and prepare five questions I will ask the contractor about cost, license and the ability to make changes later.",
       "dlaczego": "You ask for questions for the contractor, so the conversation about the quote is concrete."
     }

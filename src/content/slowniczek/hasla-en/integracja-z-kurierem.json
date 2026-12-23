@@ -7,12 +7,12 @@
   "przyAi": "When you describe the task to AI or a programmer, give the courier, the kinds of shipments and who should get the tracking number. The AI will pick the steps more easily, and you will catch missing cases, for example returns.",
   "prompty": [
     {
-      "slabo": "Add InPost to the shop.",
+      "slabo": "how do I add parcel lockers to my online shop?",
       "lepiej": "I run a small online shop and I ship about 20 parcels a day, mostly to parcel lockers. I want the customer to choose a locker in the cart and the label to appear in my panel after the order is paid. List the integration steps, what I need to set up with the courier, and which of these things a ready-made plugin can do and which need a programmer.",
       "dlaczego": "You give the scale and the expected flow, so the plan covers choosing the pickup point and the label."
     },
     {
-      "slabo": "Do parcel tracking.",
+      "slabo": "I want customers to get emails about where their parcel is",
       "lepiej": "We have a shop and a courier integration that creates labels. I want the customer to get an email at every change of the parcel status. Describe where the shop will get the statuses from (polling or a webhook from the courier), what to do when a status does not arrive and how to test this on several trial parcels. Result in bullet points for the team.",
       "dlaczego": "You ask for a choice of status source and a test, so you will not get a solution that goes quiet at the first error."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób stronę sklepu.",
+      "slabo": "Rozpisz, jak klient ma kupować w moim sklepie z ceramiką",
       "lepiej": "Prowadzę mały sklep z ceramiką i chcę zaplanować, jak klient kupuje na mojej stronie. Opisz przepływ użytkownika od wejścia z Instagrama do potwierdzenia zamówienia, w numerowanych krokach. Przy każdym kroku napisz, co widzi klient i co może pójść nie tak. Dobry wynik zmieści się na jednej stronie, bo pokażę go grafikowi.",
       "dlaczego": "Prosisz o kroki i miejsca błędów, więc dostajesz materiał do rozmowy z projektantem."
     },
     {
-      "slabo": "Sprawdź ten proces zakupu.",
+      "slabo": "czemu ludzie nie kończą zakupów w moim sklepie?",
       "lepiej": "Wklejam niżej mój przepływ zakupu w sześciu krokach. Jestem właścicielem sklepu i widzę, że dużo osób odchodzi przed płatnością. Wskaż trzy miejsca, w których klient może się zniechęcić, i zaproponuj po jednej zmianie dla każdego. Pisz prostym językiem, bo nie jestem projektantem.",
       "dlaczego": "Podajesz materiał i objaw, więc odpowiedź dotyczy Twojej ścieżki, a nie ogólnych rad."
     }

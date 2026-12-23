@@ -13,12 +13,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak sprawdzić freelancera?",
+      "slabo": "o co zapytać freelancera, zanim zlecę mu stronę z rezerwacjami?",
       "lepiej": "Chcę zlecić stronę z rezerwacjami freelancerowi i nie znam się na IT. Przygotuj listę 10 pytań do niego przed podpisaniem umowy: o doświadczenie, sposób przekazania kodu, dostęp do konta hostingowego, zastępstwo przy chorobie i prawa do wyniku. Napisz je prostym językiem i przy każdym dodaj zdanie, jaka odpowiedź powinna mnie uspokoić, a jaka zaniepokoić.",
       "dlaczego": "Podajesz sytuację i kryterium oceny, więc pytania mają ocenę odpowiedzi."
     },
     {
-      "slabo": "Napisz umowę z freelancerem.",
+      "slabo": "co wpisać do umowy z freelancerem na sklep internetowy?",
       "lepiej": "Zamawiam u freelancera prosty sklep internetowy i chcę mieć pewność, że po zakończeniu pracy kod i dostępy będą moje. Wypisz punkty, które powinny znaleźć się w umowie: zakres, termin, przekazanie kodu źródłowego, dostępy, prawa autorskie, poprawki po odbiorze. Zaznacz, które z nich warto pokazać prawnikowi. To szkic do rozmowy z prawnikiem, nie gotowa umowa.",
       "dlaczego": "Wskazanie, że to szkic dla prawnika, nastawia AI na listę punktów zamiast pewnego tekstu prawnego."
     }

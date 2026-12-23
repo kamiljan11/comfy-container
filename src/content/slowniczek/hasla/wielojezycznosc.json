@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj angielski do strony.",
+      "slabo": "Jak dodać wersję angielską do strony internetowej?",
       "lepiej": "Mam stronę firmową po polsku i chcę dodać angielską wersję dla klientów z zagranicy. Wypisz, co poza tłumaczeniem tekstów muszę uwzględnić (menu, formularze, maile do klientów, adresy stron, ceny, wyszukiwarka). Dla każdego punktu daj krótkie pytanie, które zadam wykonawcy, żeby nic nie umknęło.",
       "dlaczego": "Dostajesz listę pytań do wykonawcy, więc wycena obejmie całość."
     },
     {
-      "slabo": "Przetłumacz stronę.",
+      "slabo": "przetłumacz mi na angielski teksty ze strony firmy",
       "lepiej": "Wklejam niżej teksty ze strony polskiej firmy, która szkoli pracowników. Przetłumacz je na angielski dla klientów z Wielkiej Brytanii. Zachowaj formalny, ale ciepły ton, nie tłumacz nazw własnych i zaznacz miejsca, w których sens zależy od kontekstu, żebym mógł je sprawdzić z kimś, kto zna język.",
       "dlaczego": "Podajesz odbiorców, ton i prosisz o oznaczenie wątpliwych miejsc."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI can plan a report and describe the indicators, but the numbers in it come from your data. Before you order a report, settle where each number comes from and who is responsible for its accuracy.",
   "prompty": [
     {
-      "slabo": "Make us some reports.",
+      "slabo": "How can I make simple reports on revenue and visits for my salons?",
       "lepiej": "I run a chain of three hair salons. We keep bookings in one program and costs in a spreadsheet. Once a week I want to see on one page the revenue per salon, the number of visits and the most common services. Before you propose a BI tool, ask me questions about where the data comes from and who will look at it.",
       "dlaczego": "You describe the data, the audience and the goal, so the AI proposes a solution for your situation."
     },
     {
-      "slabo": "What is Power BI in this proposal?",
+      "slabo": "explain to me what I will actually get in this Power BI proposal",
       "lepiej": "A software company sent me a proposal to implement Power BI, and I am pasting it below. I own a trading company and I am not an IT person. Explain in plain language what I will get, which data has to be connected, and which items are organizing the data and which are the charts themselves. Add five questions for the contractor.",
       "dlaczego": "You ask to separate the data work from the charts and for questions to the contractor, so you see what you are paying for."
     }

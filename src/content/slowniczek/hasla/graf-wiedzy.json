@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy potrzebujemy grafu?",
+      "slabo": "Czy do mojej firmy przyda się graf wiedzy?",
       "lepiej": "Mam firmę z wieloma produktami, dostawcami i klientami, a pytania często dotyczą powiązań, na przykład kto kupił produkt od danego dostawcy. Opisz w 6 punktach, kiedy graf wiedzy ma sens, a kiedy wystarczy zwykła baza.",
       "dlaczego": "Przykład pytań pokazuje, do czego graf ma służyć."
     },
     {
-      "slabo": "O co zapytać dostawcę?",
+      "slabo": "Dostawca chce graf wiedzy do czatbota, o co go zapytać?",
       "lepiej": "Dostawca proponuje graf wiedzy do naszego czatbota. Napisz 5 pytań o to, skąd dane, kto je aktualizuje, ile to kosztuje i jak się to ma do zwykłego RAG.",
       "dlaczego": "Pytania porównują z prostszą opcją."
     }

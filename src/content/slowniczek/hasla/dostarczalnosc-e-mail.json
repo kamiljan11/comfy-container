@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Maile z formularza nie docierają.",
+      "slabo": "czemu maile z formularza na stronie do mnie nie dochodzą?",
       "lepiej": "Mam stronę firmową zrobioną z pomocą AI. Formularz kontaktowy wysyła maile do mnie, ale często nie ma ich w skrzynce. Poczta jest u zwykłego dostawcy. Wypisz najbardziej prawdopodobne przyczyny (np. SPF, DKIM, DMARC, wysyłka z serwera strony) w kolejności sprawdzania i napisz, jak zweryfikować każdą bez wiedzy technicznej.",
       "dlaczego": "Opis, co już działa i gdzie jest problem, zawęża listę przyczyn."
     },
     {
-      "slabo": "Skonfiguruj mi wysyłkę maili.",
+      "slabo": "co zrobić, żeby potwierdzenia zamówień nie trafiały klientom do spamu?",
       "lepiej": "Mam sklep internetowy i chcę, żeby potwierdzenia zamówień trafiały do klientów, a nie do spamu. Wyjaśnij prostym językiem, po co usługa do wysyłania maili transakcyjnych i jakie rekordy domeny trzeba dodać. Na końcu daj listę, jak przetestować dostarczenie na kilku skrzynkach.",
       "dlaczego": "Cel (potwierdzenia zamówień) i prośba o test dają plan, a nie samą konfigurację."
     }

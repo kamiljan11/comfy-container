@@ -8,12 +8,12 @@
   "przyAi": "AI can prepare a list of places where it is worth introducing yourself and write an email asking for a link. It will not check whether a site is trustworthy or whether a link is paid. You verify that yourself.",
   "prompty": [
     {
-      "slabo": "Get me links to my site.",
+      "slabo": "how do I get links to my bookstore's website?",
       "lepiej": "I run a local bookstore with a cafe in Torun and I have a website. Suggest 8 honest ways to get links to it from local sites: city portals, book blogs, associations. For each one, say how to go about it and how much work it takes. Point out ideas to avoid, because a search engine may treat them as manipulation.",
       "dlaczego": "You give the business and the place, so the suggestions are local, and the request for ideas to avoid protects you from risk."
     },
     {
-      "slabo": "Write an email about a link.",
+      "slabo": "Write an email asking a blogger to link to my ceramics guide",
       "lepiej": "I own a ceramics studio and I wrote a guide to caring for clay dishes. I found a local home blogger who wrote about a similar topic. Write her a short, warm email of up to 100 words: praise one specific post of hers (I will insert the title myself), suggest she take a look at my guide, and leave the decision to her.",
       "dlaczego": "You give context and tone, so the email is personal and not pushy."
     }

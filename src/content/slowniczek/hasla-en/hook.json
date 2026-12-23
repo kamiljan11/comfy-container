@@ -7,12 +7,12 @@
   "przyAi": "A request in a chat for the AI to always do something is sometimes ignored. A hook forces the behavior automatically at a given moment, so it is used for things that cannot fail, like checking code before saving.",
   "prompty": [
     {
-      "slabo": "Can this be automated?",
+      "slabo": "Make the tests run by themselves before every commit",
       "lepiej": "I work with AI on my company app's repository and every time I forget to run the tests before saving changes. Propose a hook that runs the tests automatically before a commit and blocks the commit when something fails. I want the error message to be readable, so show the configuration and a sample message.",
       "dlaczego": "You describe the moment it runs and the message you expect, so the hook is concrete."
     },
     {
-      "slabo": "I don't want the AI to delete files.",
+      "slabo": "how do I stop an AI agent from deleting important files?",
       "lepiej": "I am a team lead whose team works with an AI agent on code, and I am afraid it will one day delete something important. Propose a hook that checks the path before every command that deletes files and blocks it outside the project folder. I want a rule everyone on the team will understand, so add a description in three sentences.",
       "dlaczego": "You specify the blocking condition and ask for a description, so the team understands the rule."
     }

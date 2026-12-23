@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak być w ChatGPT?",
+      "slabo": "Co zrobić, żeby czaty AI polecały moje biuro rachunkowe?",
       "lepiej": "Prowadzę biuro rachunkowe w Rzeszowie i chcę, żeby asystenci AI wymieniali nas, gdy ktoś pyta o księgowość dla małych firm. Wklejam treść naszej strony głównej. Wskaż, czego w niej brakuje, żeby była jasna dla AI i dla ludzi: konkretne usługi, miasto, ceny, pytania klientów. Efektu nie gwarantuj, wypisz zmiany do sprawdzenia.",
       "dlaczego": "Dajesz materiał i prosisz o zmiany do sprawdzenia, a nie o gwarancję."
     },
     {
-      "slabo": "Czy pojawiamy się w odpowiedziach AI?",
+      "slabo": "jak sprawdzić, czy AI poleca turystom mój hotel?",
       "lepiej": "Jestem właścicielem małego hotelu w górach. Przygotuj dziesięć pytań, które turysta mógłby zadać asystentowi AI, szukając noclegu w naszej okolicy. Zrobię z nimi test w kilku asystentach i zapiszę, kogo wymieniają. Pytania mają brzmieć naturalnie, tak jak pisze zwykły człowiek.",
       "dlaczego": "Tworzysz powtarzalny test, więc wyniki można porównać po zmianach."
     }

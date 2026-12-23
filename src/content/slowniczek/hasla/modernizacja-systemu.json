@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Odśwież naszą aplikację.",
+      "slabo": "co można zrobić ze starą aplikacją do obsługi klientów?",
       "lepiej": "Mamy aplikację do obsługi klientów sprzed dziesięciu lat. Jestem dyrektorem operacyjnym i nie znam kodu. Wyjaśnij, co mogłaby objąć modernizacja systemu i jakie pytania zadać dostawcy, żeby porównać dwie oferty. Napisz to w formie listy na jedną stronę, którą wezmę na spotkanie.",
       "dlaczego": "Podajesz rolę i cel dokumentu, więc dostajesz listę gotową na spotkanie."
     },
     {
-      "slabo": "Plan modernizacji.",
+      "slabo": "Jak unowocześnić starą aplikację bez wyłączania jej?",
       "lepiej": "Jestem programistą w małej firmie. Mamy monolit w starej wersji frameworka i chcemy go unowocześniać etapami bez przestoju dla użytkowników. Zaproponuj kolejność 5 etapów, a przy każdym napisz, jak sprawdzić, że nic się nie zepsuło. Powód: nie mamy testerów i każdy błąd widzi klient.",
       "dlaczego": "Podajesz ograniczenie i powód, więc plan uwzględnia sprawdzanie na każdym etapie."
     }

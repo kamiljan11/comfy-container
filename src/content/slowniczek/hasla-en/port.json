@@ -8,12 +8,12 @@
   "przyAi": "AI gives you addresses with a port number and commands that go with it. When something goes wrong, paste the full message and say what other programs may be running on your machine, because they are what usually takes the port.",
   "prompty": [
     {
-      "slabo": "The server will not start.",
+      "slabo": "it says port 3000 is in use, what do I do?",
       "lepiej": "I am running a site built with AI help on my computer and I get a message that port 3000 is in use. I am pasting it below. I have Windows. Explain in plain language what it means and show how to check which program is using this port. Give two ways out: close that program, or run my site on a different port.",
       "dlaczego": "You give the system and the result you want, so you get commands that fit your computer."
     },
     {
-      "slabo": "Open the page for me.",
+      "slabo": "what does localhost:5173 actually mean?",
       "lepiej": "In the terminal I see a message that my site is running at localhost:5173. Explain what the parts of this address mean, including the number after the colon, and say whether anyone on my home network can see this site or only I can. Answer in three short points.",
       "dlaczego": "You ask for the address to be taken apart and for one concrete answer, so the reply is brief."
     }

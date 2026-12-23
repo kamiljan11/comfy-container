@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Daj agentowi dostęp do wszystkiego.",
+      "slabo": "jak wpuścić agenta AI do projektu, żeby nic nie popsuł?",
       "lepiej": "Chcę, żeby agent AI pomagał w moim projekcie, ale boję się o dane. Nadaj mu dostęp tylko do folderu projektu i do odczytu bazy testowej, bez zapisu na produkcji. Wypisz w tabeli, jakie uprawnienia dostał i dlaczego, żebym mógł to sprawdzić.",
       "dlaczego": "Lista uprawnień z uzasadnieniami da się łatwo zweryfikować."
     },
     {
-      "slabo": "Czy firma ma za dużo kont admina?",
+      "slabo": "Chyba za dużo osób w firmie ma admina, co z tym?",
       "lepiej": "Jestem właścicielem firmy z dziesięcioma pracownikami i podejrzewam, że za wielu ma uprawnienia administratora. Zaproponuj sposób przeglądu: jak zebrać listę kont, o co pytać w sprawie każdego i komu można odebrać dostęp lub ograniczyć go do jednego systemu. Odpowiedz w pięciu krokach.",
       "dlaczego": "Dostajesz proces przeglądu, a nie ogólne hasło o bezpieczeństwie."
     }

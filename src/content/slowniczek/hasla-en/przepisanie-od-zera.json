@@ -8,12 +8,12 @@
   "przyAi": "AI can quickly generate a new version, but it will not know the rules hidden in the old code. For a rewrite, ask for a list of the old program's behaviors and check that the new one does the same.",
   "prompty": [
     {
-      "slabo": "Should we rewrite the app?",
+      "slabo": "Is it worth rewriting an old app from scratch or should we keep fixing it?",
       "lepiej": "My company has an order app that a freelancer wrote 8 years ago. It works, but every change takes weeks and costs a lot. A software company proposes a rewrite from scratch. List the arguments for and against, and the questions I should ask them. A good result will let me decide at the meeting on Friday.",
       "dlaczego": "You give the age, the symptom and the deadline, so you get questions for a concrete talk."
     },
     {
-      "slabo": "How do we avoid losing features?",
+      "slabo": "What can get lost when rewriting a warehouse app?",
       "lepiej": "The team is rewriting our warehouse app from scratch. I am pasting a description of the old version and a list of features below. List behaviors that are easy to miss, for example exceptions for discounts and special customers, and suggest how to check that the new version has them. I want a checklist to tick off before acceptance.",
       "dlaczego": "You ask for hidden behaviors and a way to check, so you get a checklist."
     }

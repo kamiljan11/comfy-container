@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wklej klucz API do kodu, oto on: sk-...",
+      "slabo": "gdzie wpisać klucz API na mojej stronie z czatem?",
       "lepiej": "Buduję prostą stronę z czatem AI i nie jestem programistą. Pokaż, jak użyć klucza API tak, żeby nie wpisywać go w kod ani do tego czatu: gdzie go przechowywać na moim komputerze i na hostingu. Zostaw w przykładzie puste miejsce, wpiszę klucz sam. Wyjaśnij też, co zrobić, gdyby klucz kiedyś się wydostał.",
       "dlaczego": "Klucz zostaje u Ciebie, a AI dostaje opis zadania i dowiaduje się, jak go bezpiecznie podać."
     },
     {
-      "slabo": "Dlaczego mi naliczyło rachunek?",
+      "slabo": "czemu mam duże zużycie na kluczu API, skoro nikt nie korzystał?",
       "lepiej": "Mam własną aplikację z kluczem API do modelu AI. W panelu zobaczyłam duże zużycie z nocy, choć nikt z nas nie korzystał. Wymień możliwe przyczyny, w tym wyciek klucza, i podaj kroki w kolejności: co sprawdzić w panelu usługi, jak unieważnić klucz, jak ustawić limit wydatków.",
       "dlaczego": "Opis objawu i prośba o kolejność działań dają listę kontrolną na już."
     }

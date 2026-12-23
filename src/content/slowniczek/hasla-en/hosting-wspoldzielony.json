@@ -8,12 +8,12 @@
   "przyAi": "When AI builds you something that needs its own program on the server, this kind of hosting may make that impossible. Ask the AI about the requirements and check whether your plan meets them.",
   "prompty": [
     {
-      "slabo": "Is this hosting enough?",
+      "slabo": "Can cheap hosting handle appointment booking on my site?",
       "lepiej": "I have a simple brochure site for my repair shop on shared hosting for around 15 PLN a month. I want to add online appointment booking that AI built for me in a modern framework. Write in plain language whether such hosting can usually handle it and which questions to ask the provider before I upload anything.",
       "dlaczego": "Naming the type of hosting and the planned feature gives you a list of questions that will save you a failed launch."
     },
     {
-      "slabo": "Change my hosting.",
+      "slabo": "how do I move my company website to another host?",
       "lepiej": "I want to move my company site from shared hosting to another provider without any downtime. I am not a programmer. Prepare a checklist: what to copy, what to do with the domain and the company email, what to check after the move. A good result is a list I can tick off.",
       "dlaczego": "Mentioning the domain and the email draws attention to the things that are most often forgotten."
     }

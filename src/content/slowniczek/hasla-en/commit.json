@@ -7,17 +7,17 @@
   "przyAi": "Ask the AI to save the changes after every working step. When the next change breaks everything, you go back to the last good state instead of asking the chat for a fix that may make things worse.",
   "prompty": [
     {
-      "slabo": "Add a contact form.",
+      "slabo": "add a contact form and record what was changed",
       "lepiej": "I'm building a company site with AI, and we added a contact form. I want the history of changes to be readable. After you finish this feature, save a commit with a short one-line title and two sentences of description: what was added and why. Write in English, in the past tense.",
       "dlaczego": "You get a readable entry in the history, because you give the form and the language."
     },
     {
-      "slabo": "Something broke, fix it.",
+      "slabo": "the order button stopped working after the last change, fix it",
       "lepiej": "After the last change, the order button on my site stopped working. Before you fix it, check the commit history and point to the change that may have caused it. Then fix it in a separate commit whose description says what was wrong.",
       "dlaczego": "The commit history helps find the cause, and a separate commit leaves a trace of the fix."
     },
     {
-      "slabo": "What changed?",
+      "slabo": "what has the team changed in our app lately?",
       "lepiej": "I'm back from vacation and the team worked on our app. I want to quickly understand what changed. Go through the commits from the last two weeks and summarize them in five points in plain language, grouped by topic. Mark the changes that need my decision.",
       "dlaczego": "You ask for a summary with grouping and the decisions flagged, not a raw list."
     }

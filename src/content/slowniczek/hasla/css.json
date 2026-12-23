@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób, żeby ładnie wyglądało.",
+      "slabo": "strona mojego salonu fryzjerskiego brzydko wygląda na telefonie, popraw ją",
       "lepiej": "Mam stronę małego studia fryzjerskiego i tekst jest ciasny, a przyciski ledwo widoczne. Zależy mi, żeby strona wyglądała spokojnie i czytelnie na telefonie. Zaproponuj zmiany w CSS: większe odstępy, wyraźny przycisk rezerwacji i czytelną czcionkę. Pokaż poprawiony kod i opisz każdą zmianę jednym zdaniem.",
       "dlaczego": "Podajesz cel i urządzenie, więc zmiany w CSS mają kierunek."
     },
     {
-      "slabo": "Przycisk nie jest na środku.",
+      "slabo": "jak wyśrodkować przycisk „Zamów” na stronie?",
       "lepiej": "Na mojej stronie przycisk 'Zamów' trzyma się lewej krawędzi, a ma być na środku sekcji, także na telefonie. Wklejam niżej fragment HTML i CSS. Wyjaśnij prostym językiem, dlaczego tak jest, i popraw kod tak, żeby zmiana dotyczyła tylko tego przycisku.",
       "dlaczego": "Prosisz o przyczynę i o ograniczony zakres, więc reszta strony zostaje bez zmian."
     }

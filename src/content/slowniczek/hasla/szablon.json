@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi stronę.",
+      "slabo": "zrób mi stronę z galerią zdjęć dla fotografki",
       "lepiej": "Jestem fotografką i potrzebuję prostej strony z galerią, o mnie i kontaktem. Zacznij od gotowego szablonu w odpowiedniej technologii, wskaż, których jego części będę używać, a które można usunąć. Napisz też, jak zmienić kolory i teksty bez ruszania reszty.",
       "dlaczego": "Prosisz o opis, co w szablonie jest potrzebne, więc nie dźwigasz zbędnego kodu."
     },
     {
-      "slabo": "Czy użyć szablonu?",
+      "slabo": "sklep internetowy lepiej zrobić od zera czy z szablonu?",
       "lepiej": "Zlecamy software house’owi sklep internetowy dla firmy z 30 produktami. Wytłumacz mi prostym językiem, czym różni się budowa od zera od budowy na gotowym szablonie, i przygotuj pięć pytań, które zadam wykonawcy o koszty, licencję i możliwość późniejszych zmian.",
       "dlaczego": "Prosisz o pytania do wykonawcy, więc rozmowa o wycenie jest konkretna."
     }

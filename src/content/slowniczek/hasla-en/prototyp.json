@@ -7,12 +7,12 @@
   "przyAi": "AI builds a clickable prototype in a few minutes, so it is easy to take it for a finished product. It usually lacks security and real data, and starting a full system from it is costly.",
   "prompty": [
     {
-      "slabo": "Show me how it should look.",
+      "slabo": "Mock up some screens for a gym class booking app",
       "lepiej": "I am planning an app for my gym's customers where they can book classes, and I want to see a prototype first, before I pay developers. Build a clickable prototype of three screens: the class list, details and confirmation. I want it to work in a browser on a phone and without a real database.",
       "dlaczego": "You say the prototype should have no database, so you get a fast, cheap sketch."
     },
     {
-      "slabo": "How do we test this with customers?",
+      "slabo": "How do I show customers an app prototype and get their feedback?",
       "lepiej": "We have a prototype of an app and want to show it to five customers. Prepare a short conversation script: three tasks to do in the prototype and the questions I will ask after each. I want to observe where people get lost, so add what to write down.",
       "dlaczego": "You ask for tasks and questions, so the test yields useful observations."
     }

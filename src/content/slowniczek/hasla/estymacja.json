@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile to potrwa?",
+      "slabo": "jak powinna wyglądać porządna wycena godzinowa aplikacji do zamówień?",
       "lepiej": "Zlecam wykonawcy aplikację do obsługi zamówień i chcę zrozumieć wycenę. Przygotuj szablon estymacji w godzinach: widełki min-max dla każdej funkcji osobno i lista założeń, od których zależy wynik. Zależy mi, żeby widzieć, skąd wzięły się liczby, więc zapisz to w tabeli.",
       "dlaczego": "Prosisz o widełki i założenia, więc widać, skąd wynik."
     },
     {
-      "slabo": "Czemu wycena się zmieniła?",
+      "slabo": "czemu wykonawca podniósł wycenę o trzydzieści procent?",
       "lepiej": "Wykonawca podniósł wycenę o trzydzieści procent w stosunku do pierwszej estymacji. Wklejam niżej obie. Pokaż, które założenia z pierwszej wersji się nie sprawdziły i co dodało godzin, a na końcu napisz trzy pytania, które mam zadać na spotkaniu.",
       "dlaczego": "Porównanie dwóch wersji i pytania na koniec dają plan rozmowy."
     }

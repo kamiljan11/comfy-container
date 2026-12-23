@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zepsułem projekt.",
+      "slabo": "Strona przestała działać po zmianie, jak wrócić do poprzedniej wersji?",
       "lepiej": "Zbudowałem prostą stronę z pomocą AI i po ostatniej zmianie przestała działać. Nie znam Gita. Wytłumacz krok po kroku, jak sprawdzić, co się zmieniło od ostatniej działającej wersji i jak do niej wrócić. Każdy krok jako jedno polecenie z opisem po polsku, co ono zrobi, żebym nie stracił plików.",
       "dlaczego": "Wiadomo, że jesteś początkujący i czego się boisz, więc kroki są bezpieczne."
     },
     {
-      "slabo": "Dodaj to do projektu.",
+      "slabo": "Zapisuj zmiany w Gicie, żebym mógł je potem cofnąć",
       "lepiej": "Przed każdą większą zmianą w moim projekcie zapisuj stan w Gicie osobnym zapisem (commit) z krótkim opisem po angielsku. Zależy mi, żebym mógł cofnąć pojedynczą zmianę, jeśli się nie sprawdzi. Po wszystkim wypisz mi listę zapisów z opisami.",
       "dlaczego": "Prosisz AI o pracę w Gicie i o listę na końcu, którą możesz sprawdzić."
     }

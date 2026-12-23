@@ -8,12 +8,12 @@
   "przyAi": "Such an assistant clicks and types on the screen like an employee, so it can also delete or send something. Give it access only to what is needed, and watch it at important steps.",
   "prompty": [
     {
-      "slabo": "Fill in this form.",
+      "slabo": "copy the data from invoices into the form in my browser",
       "lepiej": "I work at an accounting firm and every week I copy data from PDF invoices into a form in a browser. Open two sample invoices from the Test folder and fill in the form, but do not submit it. Stop before the Approve button and show me what you typed. I want to check that you are doing it correctly before I hand over the rest.",
       "dlaczego": "Stopping before submitting means a clicking mistake costs nothing."
     },
     {
-      "slabo": "Do the shopping.",
+      "slabo": "Check the online shops for the cheapest coffee machine",
       "lepiej": "I need to compare the prices of three coffee machine models in three online stores. Open the stores' sites, type the model names into each one's search, and record the price and the delivery cost in a table. Leave the cart empty and do not log in to my accounts. If a site asks for a password or a payment, stop and tell me.",
       "dlaczego": "The limits on actions and the condition to stop reduce the effect of a mistake."
     }

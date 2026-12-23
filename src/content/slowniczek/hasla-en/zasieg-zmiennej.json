@@ -8,17 +8,17 @@
   "przyAi": "An unknown-variable error often means a scope problem (the variable exists, but not in this place), though it can also be a typo. Paste the whole piece of code and the error message to the AI so it can point to the cause.",
   "prompty": [
     {
-      "slabo": "I get an error that the variable doesn't exist.",
+      "slabo": "why does it say the variable doesn't exist when I set it?",
       "lepiej": "I run a script and get an error saying the variable “total” does not exist, though I set it earlier. I'm pasting the code and the message below. Explain in plain language why this is a variable scope error, and fix the code. In one sentence, tell me how to avoid it in the future.",
       "dlaczego": "You give the code and the message, so the AI points to the exact cause."
     },
     {
-      "slabo": "The value changes by itself.",
+      "slabo": "something overwrites a variable in my program, how do I find it?",
       "lepiej": "In my program the value of a variable changes in a different place than I expected. I suspect a global variable. I'm pasting the code below. Show where the variable is overwritten and suggest how to limit its scope to one function. Show the changed part.",
       "dlaczego": "You name your suspicion, so the AI checks exactly that lead."
     },
     {
-      "slabo": "Clean up the code.",
+      "slabo": "clean up the global variables in my script",
       "lepiej": "I have a script with a dozen or so global variables that is hard to understand. I want each variable to be visible only where it is needed. Analyze the code, list the variables that can be narrowed, and do it step by step, making sure the program's output does not change.",
       "dlaczego": "You ask to keep the output the same, so the cleanup is safe."
     }

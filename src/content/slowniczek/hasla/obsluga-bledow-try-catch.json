@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj obsługę błędów.",
+      "slabo": "program wiesza się przy wysyłaniu maila, jak temu zapobiec?",
       "lepiej": "Piszę z AI małą aplikację do wysyłania faktur mailem. Wklejam niżej fragment kodu, który wysyła mail. Jeśli serwer pocztowy nie odpowie, chcę, żeby program się nie zawiesił, zapisał błąd w logach i pokazał użytkownikowi prosty komunikat. Dodaj obsługę błędów w tym fragmencie i krótko wyjaśnij, co dzieje się przy awarii, tak żeby zrozumiał to początkujący.",
       "dlaczego": "Opisujesz konkretną awarię i oczekiwaną reakcję, więc AI nie ogranicza się do pustego catch."
     },
     {
-      "slabo": "Co się stanie, gdy płatność się nie uda?",
+      "slabo": "Co powinna zrobić aplikacja, gdy płatność się nie uda?",
       "lepiej": "Zamawiam aplikację z płatnościami u software house'u. Przygotuj dla mnie listę pytań do wykonawcy o to, co aplikacja robi, gdy płatność się nie powiedzie, bank nie odpowie albo użytkownik zamknie stronę w trakcie. Do każdego pytania dodaj zdanie, jaka odpowiedź byłaby dobra.",
       "dlaczego": "Prosisz o pytania i wzorcowe odpowiedzi, więc możesz ocenić odpowiedzi wykonawcy."
     }

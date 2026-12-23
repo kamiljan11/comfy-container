@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zmień koszulę.",
+      "slabo": "Zmień kolor koszuli na zdjęciu z niebieskiego na zielony",
       "lepiej": "Mam zdjęcie produktowe, na którym modelka ma niebieską koszulę, a klient chce zieloną. Zaznaczyłem maską tylko koszulę. Napisz opis do inpaintingu: zielona lniana koszula z tym samym kołnierzem, światło takie jak na reszcie zdjęcia. Dodaj, jak ustawić siłę zmiany (denoising strength), żeby fałdy materiału zostały podobne.",
       "dlaczego": "Opisujesz tylko zaznaczony fragment i światło, więc nowy element pasuje do reszty."
     },
     {
-      "slabo": "Usuń to z tła.",
+      "slabo": "jak usunąć obcą osobę z tła zdjęcia?",
       "lepiej": "Mam zdjęcie rodzinne z wakacji, na którym w tle stoi nieznajomy z czerwonym plecakiem. Wyjaśnij krok po kroku, jak go usunąć inpaintingiem w typowym edytorze zdjęć z AI: jak zaznaczyć maskę, co wpisać w opis tła (pusta kamienna ściana) i co zrobić, gdy brzeg poprawki będzie widoczny. Piszę jako zwykły użytkownik, bez wiedzy o grafice.",
       "dlaczego": "Podajesz poziom wiedzy i sytuację, więc instrukcja jest prosta i dopasowana."
     }

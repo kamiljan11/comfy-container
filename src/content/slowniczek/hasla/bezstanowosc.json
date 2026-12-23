@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona musi obsłużyć dużo ludzi.",
+      "slabo": "jak przygotować stronę sklepu na dużo większy ruch?",
       "lepiej": "Jestem tech leadem i przed kampanią spodziewamy się dziesięciokrotnie większego ruchu na stronie sklepu. Wyjaśnij, jak bezstanowość serwera pomaga skalować w poziomie i co w naszej aplikacji może ją łamać, na przykład sesje trzymane w pamięci. Wypisz w tabeli: miejsce w kodzie, ryzyko, jak je naprawić.",
       "dlaczego": "Łączysz cel z konkretnym pojęciem i formą, więc dostajesz plan, nie definicję."
     },
     {
-      "slabo": "Po restarcie ludzie tracą koszyk.",
+      "slabo": "Czemu klienci tracą koszyk po każdej aktualizacji sklepu i jak to naprawić?",
       "lepiej": "Po każdym wdrożeniu klienci sklepu tracą zawartość koszyka, bo trzymamy ją w pamięci serwera. Zaproponuj, jak to przerobić, żeby serwer niczego nie pamiętał między zapytaniami: gdzie przenieść koszyk i co zmienić w logowaniu. Opisz dwie opcje z zaletami i wadami, najwyżej po trzy zdania.",
       "dlaczego": "Opisujesz objaw i chcesz opcji do wyboru, więc możesz porównać koszty."
     },
     {
-      "slabo": "Dodajmy drugi serwer.",
+      "slabo": "chcę dodać drugi serwer do aplikacji, co muszę zmienić w logowaniu?",
       "lepiej": "Chcemy uruchomić drugą kopię aplikacji za load balancerem, a obecnie logowanie opiera się na sesji zapisanej na pierwszym serwerze. Sprawdź, co się stanie, gdy żądanie trafi na drugi serwer, i wypisz, co trzeba zmienić, żeby każde zapytanie niosło wszystko, czego potrzeba. Odpowiedz listą kroków w kolejności wykonania.",
       "dlaczego": "Podajesz układ systemu i oczekiwaną formę, więc wynik to gotowa kolejność prac."
     }

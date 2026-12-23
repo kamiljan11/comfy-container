@@ -10,17 +10,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw to szybko, klienci narzekają.",
+      "slabo": "Przycisk zamówienia przestał działać, pomóż szybko naprawić",
       "lepiej": "Na produkcji przestał działać przycisk zamówienia i klienci piszą. Zależy mi na najmniejszej możliwej poprawce, bez dokładania nowych funkcji. Wskaż przyczynę, zaproponuj hotfix w jak najmniejszej liczbie linii i napisz, jak sprawdzić, że działa. Najpierw plan, potem kod.",
       "dlaczego": "Prosisz o minimalną zmianę i sposób weryfikacji, więc poprawka jest bezpieczna."
     },
     {
-      "slabo": "Czy to była pełna naprawa?",
+      "slabo": "O co dopytać zespół po szybkiej poprawce w systemie?",
       "lepiej": "Po ostatnim hotfixie system znów działa, ale podejrzewam, że to tylko doraźne obejście. Napisz mi listę pytań do zespołu: co dokładnie zmieniono, czego nie rozwiązano i kiedy planujemy pełną naprawę z testami. Pięć pytań, każde jednym zdaniem.",
       "dlaczego": "Pytania oddzielają szybką łatkę od prawdziwej naprawy."
     },
     {
-      "slabo": "Płatności nie przechodzą.",
+      "slabo": "Napisz do software house'u, że nie działają płatności kartą",
       "lepiej": "Jestem właścicielem sklepu i od godziny płatności kartą się nie udają. Napisz krótką wiadomość do software housu: opisz objaw, godzinę początku i poproś o hotfix oraz o informację, co się stało, gdy będzie po wszystkim. Ton rzeczowy, najwyżej pięć zdań.",
       "dlaczego": "Objaw, czas i oczekiwanie są w jednej wiadomości, więc zespół może działać od razu."
     }

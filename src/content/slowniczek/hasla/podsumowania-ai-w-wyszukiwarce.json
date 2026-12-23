@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to prawda, co napisało Google?",
+      "slabo": "czy to prawda, co AI w Google pisze o zwrotach?",
       "lepiej": "Wyszukiwarka pokazała mi streszczenie AI o terminie zwrotu towaru kupionego w internecie. Pomóż mi to sprawdzić: wymień, w jakich źródłach powinienem znaleźć odpowiedź (ustawa, strona urzędu), i podaj, na co patrzeć, żeby odróżnić fakt od uproszczenia. Jestem konsumentem, nie prawnikiem.",
       "dlaczego": "Prosisz o źródła do sprawdzenia, więc nie musisz wierzyć na słowo."
     },
     {
-      "slabo": "Jak sprawić, żeby AI cytowało moją stronę?",
+      "slabo": "jak sprawić, żeby AI w wyszukiwarce pokazywało moje studio jogi?",
       "lepiej": "Prowadzę stronę małego studia jogi. Wyszukiwarki pokazują streszczenia AI, które czasem cytują strony konkurencji. Napisz, co mogę zrobić na stronie, żeby treść była jasna dla ludzi i dla wyszukiwarki: struktura nagłówków, konkretne odpowiedzi na typowe pytania klientów. Nie obiecuj, że to zagwarantuje cytowanie.",
       "dlaczego": "Cel i prośba o uczciwe granice wiedzy dają realistyczną listę."
     }

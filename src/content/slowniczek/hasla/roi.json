@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to się opłaci?",
+      "slabo": "Czy chatbot do obsługi klientów mi się zwróci?",
       "lepiej": "Prowadzę sklep i rozważam chatbota do obsługi klientów za 400 zł miesięcznie. Dziś dwie osoby spędzają około 40 godzin tygodniowo na odpowiadaniu na te same pytania, a godzina kosztuje mnie 35 zł. Policz ROI w skali roku według wzoru (korzyść minus koszt) podzielone przez koszt, pokaż rachunek krok po kroku i wypisz, jakich kosztów mogłem nie uwzględnić, na przykład wdrożenia czy poprawiania odpowiedzi. Ma być zrozumiałe dla osoby bez finansów.",
       "dlaczego": "Własne liczby, wzór i prośba o brakujące koszty dają rachunek do sprawdzenia."
     },
     {
-      "slabo": "Oceń ofertę na stronę.",
+      "slabo": "Czy droga nowa strona dla mojej firmy się zwróci?",
       "lepiej": "Software house proponuje nową stronę za 18 000 zł. Prowadzę firmę usługową i dziś strona daje mi średnio 10 zapytań miesięcznie, a co czwarte kończy się zleceniem, na którym zarabiam około 2 000 zł. Pokaż trzy scenariusze (ostrożny, realistyczny, optymistyczny) wzrostu liczby zapytań i dla każdego policz ROI po 12 miesiącach. Zaznacz wyraźnie, że to scenariusze, a nie prognoza.",
       "dlaczego": "Trzy scenariusze pokazują wrażliwość wyniku na założenia."
     }

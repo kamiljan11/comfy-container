@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz to jeszcze raz, jeszcze raz.",
+      "slabo": "napisz list motywacyjny tak, żebym nie musiał ciągle poprawiać",
       "lepiej": "Piszę list motywacyjny i za każdym razem proszę czat o nową wersję, przez co szybko zużywam limit wiadomości. Powiedz mi, jak sformułować jedną dobrą prośbę, żeby dostać wersję bliską ostatecznej. Zadaj mi najpierw trzy pytania, których potrzebujesz, a potem napisz list w jednym podejściu.",
       "dlaczego": "Prosisz o pytania na początku, więc jedna odpowiedź zastępuje kilka poprawek."
     },
     {
-      "slabo": "Skończył mi się limit.",
+      "slabo": "skończył mi się limit wiadomości, co teraz?",
       "lepiej": "Czat napisał, że osiągnąłem limit wiadomości, a kończę ważny dokument. Wyjaśnij mi prostym językiem, kiedy limit się odnawia, co mogę zrobić do tego czasu i jak zapisać stan rozmowy, żeby kontynuować jutro. Podaj najwyżej cztery kroki.",
       "dlaczego": "Opisujesz sytuację i cel, więc dostajesz plan na kilka godzin przerwy."
     }

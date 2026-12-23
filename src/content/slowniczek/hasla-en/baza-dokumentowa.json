@@ -8,17 +8,17 @@
   "przyAi": "These databases are flexible and quick to set up, so they are sometimes proposed out of habit, AI included. Ask whether the data has relationships, like customers and orders, because then tables are often better.",
   "prompty": [
     {
-      "slabo": "Which database should I choose?",
+      "slabo": "Which database is better when every product has different features?",
       "lepiej": "I am an architect on a team building a product catalog where each product has a different set of features. We are considering a document database instead of a relational one. Compare the two in a table on schema flexibility, queries that join data and consistency. End with a two-sentence recommendation, saying when you would change your mind.",
       "dlaczego": "You give a specific case and criteria, so the recommendation makes sense."
     },
     {
-      "slabo": "How do I store an order in a document?",
+      "slabo": "how do I store an order with its items in a document database?",
       "lepiej": "I am designing a document database for a shop where an order has line items, an address and a status history. Show a sample document in JSON and say what to nest inside and what to keep in a separate collection. I want reading an order to be a single query, so justify each choice in one sentence.",
       "dlaczego": "The goal for reading justifies the choices, so the document design is not random."
     },
     {
-      "slabo": "Move the data to documents.",
+      "slabo": "I want to move my customer database to a document one, how?",
       "lepiej": "I have a relational customer database in my shop and I want to move it to a document database. I am pasting the table schema below. Propose a migration plan in steps and list the places where I will lose consistency, because the data will no longer be linked by keys. Give the result as a list of risks with a short way to guard against each one.",
       "dlaczego": "You ask for risks with a defense for each, so the plan does not hide the cost of migration."
     }

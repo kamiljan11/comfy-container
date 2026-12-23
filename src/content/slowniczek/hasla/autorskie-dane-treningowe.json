@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to legalne, że AI uczyło się na książkach?",
+      "slabo": "Czy to legalne, że AI uczy się na cudzych książkach?",
       "lepiej": "Jestem autorką poradników i chcę zrozumieć, o co chodzi w pozwach autorów przeciw firmom AI. Opisz prostymi słowami argumenty obu stron i wyjaśnij, czym jest fair use. Zaznacz, które rozstrzygnięcia sądów już zapadły, a które są otwarte, i że mogły się zmienić po dacie odcięcia Twojej wiedzy. Piszę o tym wpis na bloga, więc podaj, co mam sprawdzić w źródłach.",
       "dlaczego": "Prosisz o rozdzielenie rozstrzygniętego od otwartego i o listę do sprawdzenia."
     },
     {
-      "slabo": "Czy mogę używać AI do obrazów w firmie?",
+      "slabo": "Czy grafiki z AI można bezpiecznie dać klientowi do reklamy?",
       "lepiej": "Prowadzę agencję reklamową i klienci pytają, czy grafiki z AI są bezpieczne prawnie. Przygotuj listę pytań do prawnika i listę rzeczy do sprawdzenia w regulaminie narzędzia AI (kto ma prawa do wyniku, czy dostawca daje ochronę prawną). Zamiast porady prawnej zbierz pytania, z którymi pójdę na konsultację.",
       "dlaczego": "Prosisz o listę pytań do specjalisty, więc AI pomaga się przygotować i nie udaje prawnika."
     }

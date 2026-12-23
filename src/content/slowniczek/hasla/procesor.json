@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy mój komputer jest za słaby?",
+      "slabo": "Jak sprawdzić, czy mój procesor wystarczy do programu do montażu?",
       "lepiej": "Chcę zainstalować program do montażu wideo. Na stronie producenta piszą o wymaganiach procesora, ale nie wiem, co to znaczy. Jestem początkujący. Pokaż mi krok po kroku, jak sprawdzić procesor w moim komputerze (Windows) i jak porównać go z wymaganiami. Powiedz też, które inne dane warto sprawdzić, poza procesorem.",
       "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz instrukcję do wykonania."
     },
     {
-      "slabo": "Którego laptopa kupić do pracy z AI?",
+      "slabo": "Jaki komputer kupić, żeby korzystać z AI?",
       "lepiej": "Pracuję jako księgowa i chcę korzystać z narzędzi AI w przeglądarce, a może kiedyś uruchomić mały model na komputerze. Budżet to 4000 zł. Wyjaśnij, na co patrzeć przy procesorze, pamięci RAM i dysku, i które parametry mają znaczenie tylko przy lokalnych modelach. Zaznacz, czego nie wiesz o aktualnej ofercie sklepów.",
       "dlaczego": "Zaznaczasz budżet i cel, a niepewność co do aktualnych ofert nazywasz od razu."
     }

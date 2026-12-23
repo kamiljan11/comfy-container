@@ -7,12 +7,12 @@
   "przyAi": "AI can write the screens and logic of an iPhone app in Swift, but running it and sending it to the store requires a Mac and Apple tools. State the target system version in your request, because Apple's APIs change.",
   "prompty": [
     {
-      "slabo": "Make an iPhone app.",
+      "slabo": "How do I make an iPhone app for logging workouts?",
       "lepiej": "I have an idea for an app that logs workouts, for iPhone only. I do not program and I do not have a Mac. Explain in plain language whether I can build it in Swift with AI help, what I need (hardware, accounts, costs), what the path to the App Store looks like, and whether something else would be easier to start with. Answer in bullet points.",
       "dlaczego": "You list your limits, so the AI takes hardware and costs into account."
     },
     {
-      "slabo": "Rewrite this in Swift.",
+      "slabo": "we have an Android app, how do we make an iPhone version?",
       "lepiej": "We have an Android app and want an iPhone version. Explain what can be carried over and what has to be written again in Swift, and describe two paths: a separate native app, or shared code for both systems. For each, give pros, cons and the effect on cost and maintenance. I am writing as the person commissioning the work.",
       "dlaczego": "You ask for two paths with costs, so you get material for a talk with the contractor."
     }

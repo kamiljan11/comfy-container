@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wrzuć moją stronę do internetu.",
+      "slabo": "jak wrzucić moją stronę firmową do internetu?",
       "lepiej": "Zrobiłem z AI prostą stronę wizytówkę dla mojej firmy i mam ją tylko na komputerze. Zależy mi, żeby była dostępna pod własnym adresem i żebym mógł ją sam później aktualizować. Opisz wdrożenie krok po kroku dla osoby, która nie jest programistą, z darmową lub tanią opcją hostingu.",
       "dlaczego": "Podajesz poziom i oczekiwanie, więc dostajesz instrukcję na swój poziom."
     },
     {
-      "slabo": "Zaktualizuj stronę.",
+      "slabo": "Zmieniłem godziny na stronie, a nadal widać stare, czemu?",
       "lepiej": "Zmieniłem godziny otwarcia w kodzie strony mojej firmy, ale klienci nadal widzą stare. Wyjaśnij, jak wdrożyć tę zmianę i dlaczego mogę widzieć stary wariant mimo wdrożenia. Podaj trzy rzeczy do sprawdzenia, od najprostszej. Prosty język.",
       "dlaczego": "Opisujesz objaw i prosisz o kolejność sprawdzania, więc rozwiązanie jest szybkie."
     }

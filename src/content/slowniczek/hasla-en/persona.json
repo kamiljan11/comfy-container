@@ -7,12 +7,12 @@
   "przyAi": "A role in the prompt changes the style and what the AI pays attention to, but it adds no knowledge and no guarantee. For important matters, such as law or health, still check the answer with a real professional.",
   "prompty": [
     {
-      "slabo": "Explain to me what inflation is.",
+      "slabo": "how do I explain inflation to a child?",
       "lepiej": "You are a first-grade teacher. Explain to my daughter what inflation is, using candy as the example. It should be five short sentences, because she is seven and gets bored fast.",
       "dlaczego": "The role and the audience set the language of the answer."
     },
     {
-      "slabo": "Check my lease.",
+      "slabo": "check this apartment lease before I sign it",
       "lepiej": "You are a meticulous lawyer who specializes in rentals. I'm renting my first apartment and I'm pasting the lease below. List the points worth asking about before signing, and next to each one briefly say why. Write the questions and comments in plain language, because they are questions to a person, not a verdict.",
       "dlaczego": "AI helps prepare the questions, and a human makes the decision."
     }

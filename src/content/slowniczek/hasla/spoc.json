@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Kto jest od tego projektu?",
+      "slabo": "napisz wiadomość do wykonawcy, że chcemy jedną osobę do kontaktu",
       "lepiej": "Zaczynamy projekt z software housem i chcę uniknąć chaosu w komunikacji. Napisz do wykonawcy wiadomość z prośbą o wskazanie jednej osoby kontaktowej, jej zastępcy na czas urlopu i kanału do pilnych spraw. Wiadomość ma mieć trzy zdania i uprzejmy ton.",
       "dlaczego": "Trzy konkretne prośby szybciej dają odpowiedź."
     },
     {
-      "slabo": "Napisz do zespołu.",
+      "slabo": "Napisz maila do wykonawcy z pytaniem, jak idą prace",
       "lepiej": "Napisz mail do naszej osoby kontaktowej u wykonawcy z trzema pytaniami o status prac: co zrobiono w tym tygodniu, co jest zagrożone i czego potrzebują ode mnie. Pytania sformułuj tak, żeby odpowiedziała jednym zdaniem na każde.",
       "dlaczego": "Krótkie pytania dają krótkie odpowiedzi."
     }

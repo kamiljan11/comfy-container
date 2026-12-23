@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz tekst na stronę.",
+      "slabo": "Napisz tekst na stronę internetową warsztatu rowerowego, o nas i cennik",
       "lepiej": "Buduję stronę dla warsztatu rowerowego. Napisz teksty sekcji „O nas” i „Cennik”. Tam, gdzie nie znasz faktów, jak ceny i godziny otwarcia, wstaw oznaczenia w nawiasach kwadratowych, żebym nie przeoczyła uzupełnienia. Na końcu wypisz wszystkie takie miejsca w jednej liście.",
       "dlaczego": "Prosisz o jawne placeholdery i listę, więc AI nie wymyśla cen."
     },
     {
-      "slabo": "Czy strona jest gotowa?",
+      "slabo": "sprawdź, czy na stronie nie zostały jakieś teksty do uzupełnienia",
       "lepiej": "Przed publikacją strony mojej pracowni krawieckiej wklejam niżej cały tekst. Znajdź w nim wszystkie placeholdery: fragmenty „lorem ipsum”, nawiasy kwadratowe i zdania typu „tu wstaw”. Wypisz je z miejscem występowania, żebym mogła je uzupełnić i nic nie przeoczyć.",
       "dlaczego": "Dajesz jasne kryterium wyszukiwania, więc lista jest kompletna do sprawdzenia."
     }

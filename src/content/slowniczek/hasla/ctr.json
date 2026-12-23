@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy mój CTR jest dobry?",
+      "slabo": "która z moich dwóch reklam herbaty działa lepiej?",
       "lepiej": "Prowadzę mały sklep z herbatą i od tygodnia płacę za reklamę w wyszukiwarce. Mam dwie wersje reklamy: pierwsza pokazała się 4200 razy i dostała 63 kliknięcia, druga 3900 razy i 82 kliknięcia. Policz CTR każdej, napisz prostym językiem, która wypada lepiej, i powiedz, czy próbka jest na tyle duża, żeby ufać wynikowi. Potem zaproponuj, co sprawdzić jako następne.",
       "dlaczego": "Podajesz liczby i pytasz o wiarygodność próbki, więc AI liczy i ostrzega przed pochopnym wnioskiem."
     },
     {
-      "slabo": "Napisz reklamę mojego salonu.",
+      "slabo": "mało osób klika w reklamę mojego salonu, napisz lepszą",
       "lepiej": "Mam salon fryzjerski w Rzeszowie, a moja reklama ma niski CTR: klika jedna osoba na pięćdziesiąt. Napisz pięć wersji nagłówka do 30 znaków i opisu do 90 znaków, w tonie życzliwym, z konkretną korzyścią w każdej. Wskaż, którą wybrałbyś i dlaczego, żebym ustawił je jako test.",
       "dlaczego": "Podajesz dotychczasowy wynik i cel, więc AI pisze warianty do porównania."
     }

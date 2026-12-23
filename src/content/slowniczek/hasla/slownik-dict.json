@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zapisz dane klienta.",
+      "slabo": "jak zapisać dane klienta w Pythonie?",
       "lepiej": "Uczę się programowania i chcę zapisać dane klienta w kodzie: imię, nazwisko, miasto i wiek. Pokaż mi to jako słownik w Pythonie i wyjaśnij prostym językiem, czym są klucze i wartości. Dodaj, jak odczytać miasto i jak zmienić wiek. Najwyżej dziesięć zdań.",
       "dlaczego": "Prosisz o przykład i wyjaśnienie na swoich danych, więc łatwiej zapamiętać."
     },
     {
-      "slabo": "Nie rozumiem tego pliku.",
+      "slabo": "co jest w tym pliku z ustawieniami i co mogę zmienić?",
       "lepiej": "Dostałem od programisty plik z ustawieniami w formacie JSON i nie wiem, co w nim jest. Wklejam go niżej. Wyjaśnij prostym językiem, co oznaczają poszczególne klucze i wartości, i wskaż, które z nich mogę bezpiecznie zmienić sam. Odpowiedz tabelą.",
       "dlaczego": "Prosisz o rozróżnienie, co wolno zmienić, więc nie zepsujesz ustawień."
     }

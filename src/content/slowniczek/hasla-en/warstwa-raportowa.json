@@ -8,12 +8,12 @@
   "przyAi": "Questions you ask AI about company data can load the database the app runs on. Give the assistant access to a separate copy meant for reports, not to the production database.",
   "prompty": [
     {
-      "slabo": "Reports have to be calculated fast.",
+      "slabo": "how do I stop sales reports slowing down orders?",
       "lepiej": "I am a tech lead. Sales reports load the main database and slow down orders. Propose a reporting layer: a separate copy of the data, a way to refresh it and which summaries are worth computing in advance. Answer with a description of the architecture and a list of trade-offs, including data delay.",
       "dlaczego": "You state the problem and ask for trade-offs, so the design is realistic."
     },
     {
-      "slabo": "The app slows down on reports.",
+      "slabo": "Why does the app slow down during the monthly report?",
       "lepiej": "When the accountant generates the monthly report, our app slows down for everyone. Explain in plain language why this happens and how a separate place for report data would help. Add how up to date the data would be then. Up to six sentences.",
       "dlaczego": "You ask for the cause and a side effect, so you understand what you gain and what you lose."
     }

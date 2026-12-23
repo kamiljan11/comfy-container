@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Raporty pokazują różne liczby.",
+      "slabo": "czemu sprzedaż w sklepie i w księgowości się nie zgadza?",
       "lepiej": "Prowadzę sklep, a sprzedaż w panelu sklepu różni się od sprzedaży w programie księgowym o kilka procent. Opisz, jakie są najczęstsze powody takich różnic i jakie pytania zadać data engineerowi: gdzie dane są kopiowane, kiedy zmieniane i które źródło jest wiarygodne. Odpowiedz w punktach, prostym językiem.",
       "dlaczego": "Opisujesz sytuację i prosisz o pytania do specjalisty, więc masz plan rozmowy."
     },
     {
-      "slabo": "Chcemy czatbota z naszych danych.",
+      "slabo": "Jak zebrać dane z firmowych dokumentów dla czatbota?",
       "lepiej": "Mamy w firmie dokumenty w trzech miejscach i chcemy czatbota, który odpowiada klientom na ich podstawie. Przygotuj plan zbierania danych: źródła, jak często je odświeżać, jak usuwać duplikaty i kto za co odpowiada. Zapisz go w tabeli, żebym mógł przekazać go data engineerowi.",
       "dlaczego": "Forma tabeli i odbiorca są jasne, więc plan da się wykorzystać."
     },
     {
-      "slabo": "Zrób nam hurtownię.",
+      "slabo": "czy potrzebujemy hurtowni danych, którą proponuje nam wykonawca?",
       "lepiej": "Dostałem od wykonawcy propozycję hurtowni danych, ale nie wiem, czy jej potrzebujemy. Zanim cokolwiek zaproponujesz, zadaj mi pytania o to, na jakie pytania biznesowe mają odpowiadać raporty, z jakich systemów pochodzą dane i co dziś poprawiamy ręcznie. Dopiero potem oceń, czy hurtownia ma sens.",
       "dlaczego": "AI najpierw dopytuje, więc rekomendacja opiera się na faktach."
     }

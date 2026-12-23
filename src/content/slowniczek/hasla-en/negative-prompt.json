@@ -7,12 +7,12 @@
   "przyAi": "When a generator has a separate field for what you do not want, put unwanted features there, such as blur, extra fingers or lettering. In an ordinary chat you do it in the description and it also works, though less reliably.",
   "prompty": [
     {
-      "slabo": "No people in the photo.",
+      "slabo": "How do I generate an empty beach with no people on it?",
       "lepiej": "I'm generating a photo of an empty beach for a travel agency flyer, but the first tries have people in the background. My generator has a negative prompt field. Suggest an entry for that field and a corrected main description: empty beach at dawn, calm sea, light sand. Give both texts separately, ready to paste.",
       "dlaczego": "The main description says what should be there, and the negative field what should not, so one does not spoil the other."
     },
     {
-      "slabo": "Improve the quality.",
+      "slabo": "Faces and hands from my generator look awful, what should I type?",
       "lepiej": "Portraits from my generator come out with a blurry face and odd hands. List ten typical terms for the negative prompt field that help with such flaws, and briefly explain what each one is for. At the end, write how to check after a few tries which terms really help.",
       "dlaczego": "The explanation next to each term tells you what to remove when one starts to get in the way."
     }

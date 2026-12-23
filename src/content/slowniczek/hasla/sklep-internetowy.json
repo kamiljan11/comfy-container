@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę sklep internetowy, jak go zrobić?",
-      "lepiej": "Sprzedaję ręcznie robione świece, mam około 40 produktów i zero wiedzy technicznej. Chcę sklep, w którym klient zapłaci kartą lub BLIK-iem, a ja ustawię dostawę paczkomatem. Porównaj gotową platformę z wtyczką do WordPressa pod kątem kosztów miesięcznych i pracy po mojej stronie. Napisz to prostym językiem w tabeli i wskaż, którą opcję wybrałabyś dla mnie.",
+      "slabo": "Jak założyć sklep internetowy ze świecami, jeśli nie znam się na tym?",
+      "lepiej": "Sprzedaję ręcznie robione świece, mam około 40 produktów i zero wiedzy technicznej. Chcę sklep, w którym klient zapłaci kartą lub BLIK-iem, a ja ustawię dostawę paczkomatem. Porównaj gotową platformę z wtyczką do WordPressa pod kątem kosztów miesięcznych i pracy po mojej stronie. Napisz to prostym językiem w tabeli i wskaż, która opcja lepiej pasuje do mnie.",
       "dlaczego": "Podajesz skalę i potrzeby, więc dostajesz porównanie dopasowane do siebie."
     },
     {
-      "slabo": "Napisz opisy produktów do sklepu.",
+      "slabo": "napisz opisy tych trzech kaw do sklepu",
       "lepiej": "Prowadzę sklep z kawą. Wklejam niżej nazwy i cechy trzech produktów. Napisz opis każdego w 3-4 zdaniach, dla osoby, która kupuje kawę w prezencie i nie zna się na paleniu. Ton ciepły, bez przesady. Zanim zaczniesz, zapytaj, czego brakuje.",
       "dlaczego": "Wiesz, dla kogo piszesz, więc opisy mają właściwy ton i długość."
     }

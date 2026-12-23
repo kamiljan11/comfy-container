@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zmieniłem cenę, a strona pokazuje starą.",
+      "slabo": "zmieniam cenę, a klienci dalej widzą starą, jak to naprawić?",
       "lepiej": "W naszym sklepie po zmianie ceny w panelu klienci przez kilka minut widzą starą. Chcemy, żeby zmiana ceny od razu unieważniała zapamiętaną kopię. Zaproponuj, jak to zrobić: kiedy wywołać unieważnienie i co zrobić, gdy się nie uda. Opisz dwie opcje z ryzykiem, najwyżej po trzy zdania.",
       "dlaczego": "Cel i odpowiedź na porażkę są nazwane, więc propozycja jest realna."
     },
     {
-      "slabo": "(pytanie do software house’u) Jak szybko widać zmiany?",
+      "slabo": "O co zapytać zespół, żeby wiedzieć, kiedy pojawi się nowa cena?",
       "lepiej": "Jestem właścicielem sklepu i chcę wiedzieć, ile czasu mija od zmiany ceny w panelu do jej pojawienia się na stronie. Przygotuj listę pytań do zespołu o cache i unieważnianie: jakie dane są zapamiętane, na jak długo i kto może to wymusić ręcznie. Najwyżej sześć pytań, prostym językiem.",
       "dlaczego": "Piszesz pytania pod konkretną rozmowę, więc dostajesz użyteczną listę."
     },
     {
-      "slabo": "Dodaj cache.",
+      "slabo": "Dodaj cache do listy produktów, żeby ładowała się szybciej",
       "lepiej": "Mamy listę produktów, która rzadko się zmienia, ale często ją odczytujemy. Dodaj cache z unieważnianiem: kopia ma żyć najwyżej pięć minut i być usuwana przy każdej zmianie produktu. Napisz kod i test, który sprawdza, że po zmianie ceny wynik jest świeży. Zaznacz ryzyka w dwóch zdaniach.",
       "dlaczego": "Podajesz czas życia i warunek świeżości, więc kod pasuje do wymagań."
     }

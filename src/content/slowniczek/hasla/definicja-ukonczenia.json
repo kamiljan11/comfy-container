@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób stronę kontaktową.",
+      "slabo": "zrób mi stronę kontaktową i sprawdź, czy na pewno działa",
       "lepiej": "Jestem właścicielem małej firmy i zlecam AI stronę kontaktową. Zadanie jest skończone, gdy formularz wysyła maila na mój adres, strona dobrze wygląda na telefonie, a testy przechodzą. Powiedz, co sprawdziłeś, i dopiero wtedy napisz, że to gotowe, bo wcześniej zdarzało się, że „gotowe” oznaczało „zrobione na oko”.",
       "dlaczego": "Warunki podajesz z góry, więc „gotowe” da się zweryfikować."
     },
     {
-      "slabo": "Powiedz, jak skończysz.",
+      "slabo": "Ustalmy najpierw, kiedy funkcja przypominania o fakturach będzie gotowa",
       "lepiej": "Zanim zaczniesz pisać funkcję przypominania o fakturach, zaproponuj definicję ukończenia w czterech lub pięciu punktach i poczekaj na moją akceptację. Zależy mi, żebyśmy się zgodzili co do kryteriów przed pracą, a nie po niej. Każdy punkt ma być sprawdzalny, na przykład „test przechodzi”.",
       "dlaczego": "Kryteria zatwierdzasz przed pracą, więc nie ma sporu po fakcie."
     },
     {
-      "slabo": "Czy to już gotowe?",
+      "slabo": "czy na pewno wszystko z naszej listy jest już zrobione?",
       "lepiej": "Przejdź po kolei przez punkty definicji ukończenia, które ustaliliśmy, i przy każdym napisz: spełnione albo niespełnione, razem z dowodem (wynik testu, nazwa pliku, zrzut). Zależy mi na rzetelnym raporcie, bo na jego podstawie zdecyduję o wdrożeniu.",
       "dlaczego": "Prosisz o dowód przy każdym punkcie, więc AI nie deklaruje na słowo."
     }

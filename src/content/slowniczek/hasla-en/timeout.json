@@ -8,12 +8,12 @@
   "przyAi": "Requests to AI models take from seconds to minutes, and cloud functions have time limits. When an automation cuts off a long AI answer, check the time limit, split the task into smaller parts or set up retries with safeguards.",
   "prompty": [
     {
-      "slabo": "It crashes after a moment.",
+      "slabo": "why do I get request timed out with big files?",
       "lepiej": "I have an automation in a no-code tool that sends long documents to AI for summarizing. With larger files I get a “request timed out” error. Explain what it means and give three ways to fix it, starting with the simplest: a longer time limit, splitting the document into parts, setting up a retry. For each, say what could go wrong.",
       "dlaczego": "You describe the tool and the scale of the task, so the AI proposes solutions for your automation."
     },
     {
-      "slabo": "Add retries.",
+      "slabo": "how do I avoid booking a courier twice when their system times out?",
       "lepiej": "I am the developer for a small online store, and the integration with a courier company sometimes ends in a timeout. I do not know whether the parcel was ordered in that case. Propose a way to handle this error without ordering two couriers: should I check the status before retrying, or use an idempotency key? Explain briefly why and show an example in Python.",
       "dlaczego": "You describe the risk of a double operation, so the AI proposes safe retrying."
     }

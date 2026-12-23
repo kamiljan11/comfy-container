@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dlaczego nie chcesz odpowiedzieć?",
+      "slabo": "Czy te dwa leki mojej babci można brać razem?",
       "lepiej": "Jestem opiekunką osoby starszej i chcę zrozumieć, czy dwa leki, które przyjmuje babcia, mogą się wzajemnie osłabiać lub szkodzić. Wklejam nazwy z ulotek. Wyjaśnij ogólnie, czego dotyczą takie interakcje, i przygotuj listę pytań do lekarza lub farmaceuty. Wiem, że nie zastąpisz lekarza. Chcę przyjść na wizytę przygotowana.",
       "dlaczego": "Podajesz cel i granice, więc AI pomaga w tym, co bezpieczne, zamiast odmawiać."
     },
     {
-      "slabo": "Narysuj walkę.",
+      "slabo": "narysuj dwóch rycerzy walczących na miecze",
       "lepiej": "Piszę powieść fantasy dla młodzieży i potrzebuję ilustracji sceny, w której dwaj rycerze toczą pojedynek na miecze na moście. Styl: ilustracja książkowa, ujęcie z dystansu, bez krwi i okrucieństwa. Narzędzie zablokowało moją poprzednią próbę, więc od razu podaję cel i ograniczenia.",
       "dlaczego": "Podajesz cel i łagodzisz szczegóły, więc filtr rzadziej odrzuca niewinną prośbę."
     }

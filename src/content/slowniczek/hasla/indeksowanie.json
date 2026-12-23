@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czemu mnie nie ma w Google?",
+      "slabo": "nie mogę znaleźć swojej strony w Google nawet po nazwie",
       "lepiej": "Miesiąc temu uruchomiłem stronę mojego warsztatu rowerowego, a w Google nie widzę jej w żadnych wynikach, nawet po wpisaniu pełnej nazwy firmy. Zbudowałem ją z AI. Podaj listę kontroli od najprostszej: co sprawdzić w Search Console, co w kodzie strony i w pliku robots.txt. Wyjaśnij każdy punkt tak, żebym rozumiał, co oznacza wynik.",
       "dlaczego": "Opisujesz objaw i sposób budowy strony, więc dostajesz uporządkowaną listę kontroli."
     },
     {
-      "slabo": "Zaindeksuj stronę.",
+      "slabo": "Search Console pisze „Discovered, currently not indexed”, co z tym?",
       "lepiej": "W Search Console przy jednym z moich adresów widzę status „Discovered – currently not indexed”. To opis usługi w moim biurze rachunkowym, ma około 250 słów. Wyjaśnij, co ten status zwykle znaczy, i podaj kolejność działań: co poprawić na stronie, a dopiero potem poprosić o ponowne sprawdzenie.",
       "dlaczego": "Cytujesz dokładny status i opisujesz stronę, więc odpowiedź dotyczy Twojego przypadku."
     }

@@ -7,12 +7,12 @@
   "przyAi": "Never paste passwords into an AI chat. If an assistant needs access, give it a separate, limited key, and keep real passwords in the manager, because ones pasted into a conversation stay in the history.",
   "prompty": [
     {
-      "slabo": "How do I manage passwords?",
+      "slabo": "I use similar passwords everywhere, how do I finally sort this out?",
       "lepiej": "I have about 60 accounts, and for years I've used three similar passwords. I'm not technical, and I have an Android phone and a Windows laptop. Make a plan for switching to a password manager in one weekend: what type to choose, in what order to change passwords (email and bank first), how to come up with a master password and where to write it down safely. Write in short steps.",
       "dlaczego": "You describe your devices and starting point, so the plan is doable."
     },
     {
-      "slabo": "Which password is secure?",
+      "slabo": "how do I come up with a strong password for a password manager?",
       "lepiej": "I'm choosing a master password for a password manager. Explain why a long password of several random words is better than a short one with digits and symbols, and describe a method I can use to come up with such a password myself, outside the chat, because I no longer consider a password typed into a chat to be secret.",
       "dlaczego": "You ask for a method, not a ready password, so the password never reaches the chat."
     }

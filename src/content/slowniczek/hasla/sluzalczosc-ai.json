@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy mój pomysł jest dobry?",
+      "slabo": "Chcę sprzedawać ręcznie robione świece przez internet, czy to wypali?",
       "lepiej": "Chcę otworzyć mały sklep internetowy z ręcznie robionymi świecami i planuję włożyć w to oszczędności. Potrzebuję krytycznej oceny, a nie zachęty. Wypisz trzy najpoważniejsze powody, dla których ten pomysł może się nie udać, i dla każdego powiedz, jak tanio go sprawdzić. Dopiero na końcu napisz, co w nim jest mocne.",
       "dlaczego": "Prosisz wprost o argumenty przeciw i piszesz, że zależy Ci na szczerości, więc AI nie musi Cię uspokajać."
     },
     {
-      "slabo": "Sprawdź mój tekst.",
+      "slabo": "Oceń tę ofertę, zanim wyślę ją klientowi",
       "lepiej": "Wklejam niżej ofertę dla klienta. Jestem właścicielką małej firmy i oferta wyjdzie jutro. Oceń ją jak wymagający klient, który szuka powodów, żeby odmówić: wskaż trzy najsłabsze miejsca i zaproponuj poprawki. Jeśli coś jest naprawdę dobre, napisz to jednym zdaniem, bez ogólnych komplementów.",
       "dlaczego": "Nadajesz AI rolę krytyka i prosisz o konkretne słabe miejsca, więc nie dostajesz samych pochwał."
     }

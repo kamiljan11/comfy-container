@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób mi stronę firmową.",
+      "slabo": "Zrób stronę firmy remontowej w Next.js",
       "lepiej": "Prowadzę małą firmę remontową i chcę stronę z ofertą, galerią i formularzem kontaktowym. Zbuduj ją w Next.js: trzy podstrony, szybkie ładowanie obrazów, dobre pozycjonowanie w wyszukiwarce. Wyjaśnij na końcu w czterech zdaniach, jak to uruchomić na moim komputerze.",
       "dlaczego": "Wiadomo, co ma powstać i dla kogo, więc AI wybiera właściwe funkcje frameworka."
     },
     {
-      "slabo": "(do software house) W czym to piszecie?",
+      "slabo": "moja strona ma być w Next.js, co to dla mnie znaczy?",
       "lepiej": "Zamawiam stronę internetową i usłyszałem, że będzie w Next.js. Wyjaśnij mi prostym językiem, co to znaczy dla mnie jako właściciela: wydajność, koszty utrzymania, możliwość zmiany wykonawcy. Zakończ trzema pytaniami do zespołu. Najwyżej dziesięć zdań.",
       "dlaczego": "Pytasz o skutki dla właściciela, więc nie dostajesz suchej definicji."
     },
     {
-      "slabo": "Czemu to jest wolne?",
+      "slabo": "Czemu nasza aplikacja w Next.js tak długo się ładuje?",
       "lepiej": "Nasza aplikacja w Next.js ładuje się wolno przy pierwszym wejściu. Wklejam niżej fragment konfiguracji i wynik z Lighthouse. Wskaż trzy najbardziej prawdopodobne przyczyny, na przykład sposób renderowania albo rozmiar obrazów. Przy każdej napisz, jak to sprawdzić, i podaj poprawkę.",
       "dlaczego": "Podajesz materiał pomiarowy, więc diagnoza opiera się na danych."
     }

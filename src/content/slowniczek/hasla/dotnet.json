@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "W czym to napisać?",
+      "slabo": ".NET czy Node.js na wewnętrzny system zamówień w firmie?",
       "lepiej": "Jestem architektem w firmie, której dział IT od lat pracuje w środowisku Microsoftu, i planujemy wewnętrzny system do obsługi zamówień. Porównaj .NET i Node.js pod kątem utrzymania, dostępności programistów na rynku i integracji z naszymi systemami Microsoftu. Odpowiedz w tabeli i dodaj rekomendację w dwóch zdaniach.",
       "dlaczego": "Podajesz kontekst firmy i kryteria, więc rekomendacja ma oparcie."
     },
     {
-      "slabo": "Dlaczego .NET?",
+      "slabo": "Czy .NET to dobry wybór na nasz projekt?",
       "lepiej": "Wykonawca zaproponował .NET do naszego projektu i chcę zrozumieć, dlaczego nie inną technologię. Przygotuj pytania, które pozwolą mi ocenić ten wybór: kto na rynku utrzymuje takie systemy, ile to kosztuje i co się stanie, gdy zmienimy wykonawcę. Pytania mają być zrozumiałe dla osoby nietechnicznej.",
       "dlaczego": "Prosisz o pytania zamiast opinii, więc sam możesz ocenić odpowiedź."
     }

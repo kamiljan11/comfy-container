@@ -8,12 +8,12 @@
   "przyAi": "AI sounds sure even when it is wrong or invents sources. Check numbers, dates, regulations and health matters in an independent source, and open the link you are given, because it may be made up.",
   "prompty": [
     {
-      "slabo": "Is that true?",
+      "slabo": "Where can I check if the chatbot was right about my benefit?",
       "lepiej": "A chatbot told me that the benefit I am applying for is due after three months, and I want to check this before I file the application. Name three official sources where I can verify it and tell me exactly which provision to look for there. Admit it if you are not sure.",
       "dlaczego": "You ask for official sources and for an admission of doubt, so it is easy to verify."
     },
     {
-      "slabo": "Why shouldn't I trust you?",
+      "slabo": "how can I check that your health answers are right?",
       "lepiej": "I use a chatbot for health matters and I want to build good habits. List five rules for checking its answers before I act, for example comparing with another site and asking a doctor. Use plain language, up to two sentences per rule.",
       "dlaczego": "You ask for short rules, so you can remember and use them."
     }

@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Gdzie to utworzyć?",
+      "slabo": "jak utworzyć plik .env w katalogu głównym projektu?",
       "lepiej": "AI poprosiło mnie, żebym w katalogu głównym projektu utworzyła plik o nazwie .env. Mój projekt strony leży w folderze Dokumenty/sklep. Pokaż, jak ma wyglądać drzewo folderów po utworzeniu pliku, jak go dodać w VS Code i jak sprawdzić, że leży w dobrym miejscu.",
       "dlaczego": "Podajesz folder projektu, więc dostajesz konkretne miejsce i test."
     },
     {
-      "slabo": "Co to jest root?",
+      "slabo": "co to znaczy katalog główny, czyli root?",
       "lepiej": "Czytam instrukcję budowy strony z AI i ciągle widzę słowo root. Jestem właścicielką firmy i nie programuję. Wyjaśnij prostym przykładem, czym jest katalog główny systemu, a czym katalog główny projektu. Powiedz, czego nie należy w nim zmieniać bez pewności, żebym przypadkiem czegoś nie zepsuła.",
       "dlaczego": "Prosisz o rozróżnienie dwóch znaczeń i o ostrzeżenia, więc nie pomylisz folderów."
     }

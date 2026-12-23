@@ -8,12 +8,12 @@
   "przyAi": "AI models that run locally often work on the CPU, but much faster on a graphics card. Before you count on running AI locally on an old laptop, check whether the tool works at all without a dedicated card.",
   "prompty": [
     {
-      "slabo": "Is my computer too weak?",
+      "slabo": "How do I check if my processor can handle a video editing program?",
       "lepiej": "I want to install a video editing program. The manufacturer's site talks about processor requirements, but I do not know what that means. I am a beginner. Show me step by step how to check the processor in my computer (Windows) and how to compare it with the requirements. Also tell me which other specs are worth checking besides the processor.",
       "dlaczego": "You give the system and your level, so you get instructions you can follow."
     },
     {
-      "slabo": "Which laptop should I buy for AI work?",
+      "slabo": "What computer should I buy to use AI?",
       "lepiej": "I work as an accountant and want to use AI tools in a browser, and maybe one day run a small model on my computer. My budget is 4,000 PLN. Explain what to look at in the processor, RAM and disk, and which specs matter only for local models. Say what you do not know about the current offers in shops.",
       "dlaczego": "You state the budget and the goal, and you name the uncertainty about current offers right away."
     }

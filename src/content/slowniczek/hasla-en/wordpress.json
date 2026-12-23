@@ -7,12 +7,12 @@
   "przyAi": "AI explains WordPress settings well and writes short pieces of code, but it cannot see your site. Give it the version, the theme and the plugins, and make a backup before changing a live site.",
   "prompty": [
     {
-      "slabo": "Make me a site on WordPress.",
+      "slabo": "I want a WordPress site for my physio practice, where do I start?",
       "lepiej": "I run a physiotherapy practice and I need a simple site with a description of services, a price list and a contact form. I'm not a programmer and I will change the texts myself. Write a plan: what I need (hosting, domain, theme, plugins), what I will do myself, and what is better to outsource. At the end, say what has to be done after launch to keep the site secure.",
       "dlaczego": "You say who you are and what you will do yourself, so the plan fits what you can do."
     },
     {
-      "slabo": "My site broke after an update.",
+      "slabo": "my site shows a white screen after a plugin update, what now?",
       "lepiej": "I have a company website on WordPress. After a plugin update I get a white screen. I'm a beginner. List possible causes from most to least likely, and for each give a safe step to check it. Start with making a backup, because I don't want to lose anything.",
       "dlaczego": "You give the symptom and ask for a safe order, so you do not make things worse."
     }

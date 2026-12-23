@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Pomóż mi z prezentem.",
+      "slabo": "wymyśl prezent niespodziankę dla żony",
       "lepiej": "Otworzyłem czat tymczasowy, bo planuję niespodziankę dla żony i chcę, żeby ten pomysł został poza historią mojego konta. Budżet 300 zł, żona lubi ceramikę i góry. Podaj pięć pomysłów z jednym zdaniem uzasadnienia każdy, a na koniec zadaj jedno pytanie, które pomoże mi wybrać.",
       "dlaczego": "Podajesz powód trybu i ograniczenia, więc odpowiedź jest dopasowana i nic nie zostaje w historii."
     },
     {
-      "slabo": "Sprawdź tę umowę.",
+      "slabo": "co znaczy ten zapis o kaucji w umowie najmu?",
       "lepiej": "Nie mam prawnika pod ręką. Poniżej fragment umowy najmu, w którym nazwiska i adresy zastąpiłem oznaczeniami A i B, bo nawet w czacie tymczasowym nie wpisuję prawdziwych danych. Wyjaśnij prostym językiem, co znaczy zapis o kaucji, i wypisz pytania, które powinienem zadać prawnikowi.",
       "dlaczego": "Anonimizujesz dane mimo trybu tymczasowego, a pytania do prawnika ustawiają AI jako pomoc, nie wyrocznię."
     }

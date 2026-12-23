@@ -8,12 +8,12 @@
   "przyAi": "AI translates text quickly, but it does not see the whole site: menus, error messages and system emails need to be covered too. Say which parts should be in each language and who approves the translations.",
   "prompty": [
     {
-      "slabo": "Add English to the site.",
+      "slabo": "How do I add an English version to a website?",
       "lepiej": "I have a company website in Polish and I want to add an English version for customers abroad. List what, besides translating the texts, I need to account for (menus, forms, emails to customers, page addresses, prices, search). For each point, give a short question I will ask the contractor, so nothing slips through.",
       "dlaczego": "You get a list of questions for the contractor, so the quote covers everything."
     },
     {
-      "slabo": "Translate the site.",
+      "slabo": "translate the texts from a company website into English for me",
       "lepiej": "Below are texts from the website of a Polish company that trains employees. Translate them into English for customers in the United Kingdom. Keep a formal but warm tone, do not translate proper names, and mark places where the meaning depends on context, so I can check them with someone who knows the language.",
       "dlaczego": "You name the audience and the tone and ask for doubtful places to be marked."
     }

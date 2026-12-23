@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj walidację do formularza.",
+      "slabo": "dodaj sprawdzanie pól w formularzu zamówienia",
       "lepiej": "Mam formularz zamówienia z polami imię, e-mail, telefon i ilość sztuk. Dodaj walidację: e-mail w poprawnym formacie, telefon z samych cyfr i znaków dozwolonych w numerach, ilość od 1 do 50. Komunikaty o błędach pisz po polsku i po ludzku. Sprawdzanie ma działać także po stronie serwera.",
       "dlaczego": "Podajesz reguły, język komunikatów i miejsce sprawdzania, więc dostajesz kompletne rozwiązanie."
     },
     {
-      "slabo": "Formularz odrzuca dobre dane.",
+      "slabo": "czemu formularz nie przyjmuje nazwisk z polskimi znakami?",
       "lepiej": "Mój formularz odrzuca prawidłowe nazwiska z polskimi znakami i myślnikami, na przykład Żurek-Wąsik. Wyjaśnij, jaka reguła walidacji mogła to spowodować, i zaproponuj regułę, która przyjmie takie nazwiska, a nadal odrzuci puste pole i ciągi samych cyfr.",
       "dlaczego": "Podajesz przykład błędu i oczekiwany wynik, więc poprawka jest precyzyjna."
     }

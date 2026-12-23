@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ustaw coś na jutro.",
+      "slabo": "Ustaw mi budzik i przypomnienie o jutrzejszym lekarzu",
       "lepiej": "Wstaję do pracy o 6:30 od poniedziałku do piątku, a jutro o 10:00 mam wizytę u lekarza. Ustaw budzik na dni robocze i przypomnienie o wizycie na godzinę wcześniej, żebym zdążył dojechać. Na koniec powiedz mi, co ustawiłeś, jednym zdaniem.",
       "dlaczego": "Podajesz dokładne godziny i powód, więc asystent nie dopytuje."
     },
     {
-      "slabo": "Co ten asystent o mnie wie?",
+      "slabo": "jak skasować to, co asystent głosowy nagrał w telefonie?",
       "lepiej": "Używam asystenta głosowego w telefonie i chcę wiedzieć, co zapisuje z moich poleceń. Wyjaśnij krok po kroku, jak w ustawieniach telefonu zobaczyć i usunąć historię nagrań, bo dzielę telefon z rodziną. Opisz to prostym językiem, najwyżej w sześciu krokach.",
       "dlaczego": "Cel i forma odpowiedzi są jasne, więc dostajesz instrukcję zamiast ogólnika."
     }

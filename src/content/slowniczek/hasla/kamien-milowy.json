@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ustal kamienie milowe.",
+      "slabo": "jak podzielić projekt strony na etapy, za które płacę?",
       "lepiej": "Zlecam stronę z rezerwacjami i mam wykonawcę na cztery miesiące. Zaproponuj pięć kamieni milowych, każdy z jednym zdaniem, po czym poznam, że jest osiągnięty. Powód: chcę powiązać z nimi płatności w częściach i mieć pewność, że płacę za coś, co widzę.",
       "dlaczego": "Prosisz o kryterium dla każdego kamienia, więc zapis w umowie jest sprawdzalny."
     },
     {
-      "slabo": "Wykonawca się spóźnia.",
+      "slabo": "napisz wiadomość do wykonawcy, który się spóźnia z projektem",
       "lepiej": "Wykonawca zgłosił opóźnienie przy drugim kamieniu milowym naszego projektu. Pomóż mi napisać krótką wiadomość do niego: zapytaj o przyczynę, o wpływ na kolejne etapy i o nowy termin z uzasadnieniem. Ton uprzejmy i rzeczowy. Chcę uniknąć oskarżeń, bo ta współpraca ma trwać dalej.",
       "dlaczego": "Podajesz ton i cel, więc wiadomość jest rzeczowa i nie psuje współpracy."
     }

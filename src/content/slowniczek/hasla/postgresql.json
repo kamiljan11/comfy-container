@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaką bazę wybrać?",
+      "slabo": "jaką bazę danych wybrać do systemu rezerwacji dla gabinetów?",
       "lepiej": "Budujemy z AI system rezerwacji dla trzech gabinetów: klienci, terminy i płatności, których dane muszą być spójne. Porównaj PostgreSQL z prostym plikiem arkusza i z bazą dokumentową. Zrób tabelę z kosztem, ryzykiem pomyłek i łatwością dalszego rozwoju, a potem daj rekomendację w trzech zdaniach.",
       "dlaczego": "Opisujesz dane i wymagania, więc porównanie kończy się konkretną rekomendacją."
     },
     {
-      "slabo": "Mam błąd w bazie.",
+      "slabo": "czemu aplikacja zapisuje to samo zamówienie dwa razy w bazie?",
       "lepiej": "Aplikacja zapisuje to samo zamówienie dwa razy w tabeli w PostgreSQL. Opisz możliwe przyczyny, od braku ograniczenia unikalności po ponowne wysłanie formularza. Dla każdej podaj zapytanie SQL, które sprawdzi, czy to ona. Nie zmieniaj niczego w danych, tylko je odczytuj, bo to baza z prawdziwymi zamówieniami.",
       "dlaczego": "Zakazujesz zmian i podajesz powód, więc dostajesz bezpieczną diagnozę."
     }

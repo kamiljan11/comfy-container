@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaki komputer kupić do AI?",
+      "slabo": "Jaką kartę graficzną kupić, żeby odpalić AI u siebie?",
       "lepiej": "Prowadzę jednoosobowe biuro tłumaczeń i chcę uruchamiać modele AI na własnym komputerze, żeby dane klientów nie wychodziły na zewnątrz. Budżet to około 8000 zł. Wyjaśnij, na co patrzeć w karcie graficznej (pamięć, producent, sterowniki), i daj trzy konfiguracje z uzasadnieniem. Napisz też, jak sprawdzić, czy model zmieści się w pamięci karty.",
       "dlaczego": "Podajesz cel, budżet i kształt odpowiedzi, więc dostajesz konkretne warianty."
     },
     {
-      "slabo": "Czemu moje AI działa wolno?",
+      "slabo": "model AI na laptopie strasznie wolno odpisuje, co zrobić?",
       "lepiej": "Uruchomiłem model na laptopie z kartą graficzną i słowa pojawiają się z dużym opóźnieniem. Niżej wklejam dane komputera i nazwę modelu. Sprawdź, czy model mieści się w pamięci karty czy działa na procesorze, powiedz, jak to u siebie zmierzyć, i daj trzy poprawki od najtańszej.",
       "dlaczego": "Podajesz dane sprzętu, więc diagnoza jest konkretna."
     }

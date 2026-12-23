@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Chcę, żeby wszystko było na żywo.",
+      "slabo": "Czy w aplikacji restauracji wszystko musi odświeżać się na żywo?",
       "lepiej": "Mam aplikację do zarządzania zamówieniami w restauracji i zastanawiam się, które widoki naprawdę muszą odświeżać się na żywo. Zrób tabelę: widok, czy potrzebuje real-time, dlaczego. Zależy mi, żeby nie przepłacać za rozwiązanie, którego nie potrzebuję.",
       "dlaczego": "Podajesz cel oszczędności, więc AI rozdziela potrzebne od zbędnego."
     },
     {
-      "slabo": "Powiadomienia mają się pojawiać od razu.",
+      "slabo": "jak zrobić, żeby powiadomienia pojawiały się bez odświeżania strony?",
       "lepiej": "W aplikacji w React chcę, żeby nowe powiadomienie pojawiało się u użytkownika bez odświeżania strony. Zaproponuj rozwiązanie z WebSocketami albo subskrypcją zdarzeń z bazy, wybierz jedno i uzasadnij w dwóch zdaniach. Dopisz, co się stanie, gdy połączenie zniknie.",
       "dlaczego": "Prosisz o wybór z uzasadnieniem i o scenariusz awarii."
     }

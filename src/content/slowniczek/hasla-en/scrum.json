@@ -7,12 +7,12 @@
   "przyAi": "With AI a sprint seems shorter, because code appears faster, but checking it still takes time. Ask the team how it shows results after each sprint and how it checks what the AI generated.",
   "prompty": [
     {
-      "slabo": "How do we work in Scrum?",
+      "slabo": "A company builds our app in Scrum, what does that mean for me?",
       "lepiej": "I am ordering an app from a software company that uses Scrum, and I do not know these words. Describe in plain language what a typical sprint looks like, which meetings will include me and how much time I should give them. At the end, say what I, as the client, should prepare before the first sprint. At most 10 sentences.",
       "dlaczego": "You describe your role, so you get information about your own duties."
     },
     {
-      "slabo": "Is Scrum for us?",
+      "slabo": "Scrum or a fixed price when the client keeps changing their mind?",
       "lepiej": "I have a company of five people and we are making an app for a client who often changes their mind. Compare working in Scrum with a contract for a fixed scope and a fixed price in a table: who bears the risk of changes, how payment works and what I see along the way. At the end say when you would choose which.",
       "dlaczego": "You ask for a comparison on the criteria that matter to you."
     }

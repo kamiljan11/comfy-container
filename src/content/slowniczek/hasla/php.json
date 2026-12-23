@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Sprawdź wersję PHP.",
+      "slabo": "hosting pisze, że moja wersja PHP wygasa, co robić?",
       "lepiej": "Mam sklep na WordPressie z WooCommerce. Hosting wysłał mi komunikat, że moja wersja PHP wygasa. Nie jestem programistą. Wyjaśnij prostym językiem, co to oznacza dla bezpieczeństwa sklepu i co zrobić po kolei, zanim zmienię wersję w panelu hostingu (kopia zapasowa, test). Napisz też, co może przestać działać i jak to rozpoznam.",
       "dlaczego": "Opisujesz konkretną sytuację i prosisz o kolejność kroków, więc dostajesz plan z zabezpieczeniem na wypadek awarii."
     },
     {
-      "slabo": "Napisz skrypt PHP do formularza.",
+      "slabo": "napisz formularz kontaktowy w PHP, który wysyła maila",
       "lepiej": "Mam stronę na zwykłym hostingu z PHP i chcę formularz kontaktowy, który wysyła mi wiadomość mailem. Napisz go w PHP i wytłumacz, gdzie wgrać plik. Zadbaj o ochronę przed spamem i sprawdzanie danych z formularza, bo strona jest publiczna. Po kodzie napisz, jak go przetestować.",
       "dlaczego": "Podajesz, że strona jest publiczna, więc AI doda zabezpieczenia zamiast gołego formularza."
     }

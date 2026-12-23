@@ -8,12 +8,12 @@
   "przyAi": "AI leans toward confident, clear-cut answers. Ask for a comparison of the options with the downsides of each and for what the choice depends on, and make the decision after matching it with your own priorities.",
   "prompty": [
     {
-      "slabo": "What should I pick?",
+      "slabo": "a ready-made booking subscription or a custom app?",
       "lepiej": "I am ordering a booking system for a small clinic. The contractor gave me two options: a ready-made tool with a subscription or an app built to order. Compare them in a table: cost at the start and after two years, time to launch, flexibility and risks. At the end, say what the choice depends on instead of giving one answer.",
       "dlaczego": "Asking for the decision factors instead of a verdict leads to a comparison that depends on your priorities."
     },
     {
-      "slabo": "Is this idea any good?",
+      "slabo": "is running my whole shop on one server a good idea?",
       "lepiej": "I run a small online shop with about 50 orders a day. I want the whole shop to run on one server, because it is the cheapest. Say what I gain, what I lose and at what scale this choice stops paying off. Start with the strongest argument against.",
       "dlaczego": "Asking for the argument against limits the AI's tendency to agree with you."
     }

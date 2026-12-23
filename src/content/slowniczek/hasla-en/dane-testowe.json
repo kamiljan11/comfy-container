@@ -8,12 +8,12 @@
   "przyAi": "AI will quickly generate hundreds of made-up records, but of the kind you describe. List the cases to check, edge cases too, or you will get only pretty rows that detect nothing.",
   "prompty": [
     {
-      "slabo": "Add some sample data.",
+      "slabo": "I need sample products and orders for a shop demo",
       "lepiej": "I'm showing a customer a demo of an online shop and I need test data in CSV format: 30 products with prices, 10 customers and 15 orders. Names and addresses should be local and made up, so they don't match real people. Add a few edge cases: a very long product name, a price of zero and an order without an address.",
       "dlaczego": "You give numbers, the format and the extreme cases, so the data really tests the program."
     },
     {
-      "slabo": "Use my company's data for tests.",
+      "slabo": "how can I test an orders panel without real customer data?",
       "lepiej": "I want to test a new orders panel on realistic data, but I have only an export of real customers. Explain how to prepare test data from it by changing names, emails and phone numbers, and how to check that nothing from the original is left. Write it as a short list of steps.",
       "dlaczego": "You ask for a safe way to prepare the data and a final check."
     }

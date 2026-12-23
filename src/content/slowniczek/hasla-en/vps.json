@@ -8,12 +8,12 @@
   "przyAi": "Many guides to running AI tools yourself assume a VPS. Tell the AI that you are a beginner and ask it to secure the server from the start, because default settings are sometimes open.",
   "prompty": [
     {
-      "slabo": "Put my app on a VPS.",
+      "slabo": "How do I run my app on a VPS?",
       "lepiej": "I have a small class sign-up app, made with the help of AI, and I rented the cheapest Linux VPS. I am not an administrator. Describe step by step how to run it there, and include basic server security (SSH key login, a firewall). A good result is a numbered list with commands and an explanation of why each one is needed.",
       "dlaczego": "Stating your level and asking for security gives instructions you can follow that do not leave the server open."
     },
     {
-      "slabo": "VPS or ordinary hosting?",
+      "slabo": "is a VPS better than normal hosting for WordPress?",
       "lepiej": "I run a WordPress store site with about 200 visits a day and I am thinking about moving to a VPS. For my case, compare shared hosting, managed WordPress hosting and a VPS in terms of price, work on my side and risk. End with a recommendation.",
       "dlaczego": "Concrete traffic and the need for a decision lead to a comparison fitted to your situation."
     }

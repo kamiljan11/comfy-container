@@ -8,12 +8,12 @@
   "przyAi": "Data typed into a chat or processed by AI is also subject to the GDPR. Find out what data goes to the AI service, on what basis, where it is stored and whether the provider uses it to train its model.",
   "prompty": [
     {
-      "slabo": "What about the GDPR in my shop?",
+      "slabo": "What do I need to do to make my online shop GDPR compliant?",
       "lepiej": "I run a small online shop and I collect customers' names, addresses and emails. Make a bulleted list of what to take care of under the GDPR: why I collect the data, how long I keep it and what to do when someone asks for deletion. Mark what to check with a lawyer.",
       "dlaczego": "You ask for a list and for points for a lawyer, so you do not get false certainty."
     },
     {
-      "slabo": "Can I paste data into a chat?",
+      "slabo": "can I paste my customer list with emails into the chat?",
       "lepiej": "I want to paste a list of customers with emails into an AI chat to prepare a mailing. I own a small company. Explain in 5 sentences what GDPR risks are involved and how to do it more safely, for example with anonymized data.",
       "dlaczego": "You give a specific situation, so the answer is about your case."
     }

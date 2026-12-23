@@ -12,17 +12,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Odpowiedz krótko.",
+      "slabo": "Jak ustawić, żebyś zawsze pisał mi maile krótko i uprzejmie?",
       "lepiej": "Jestem właścicielem małej firmy i używam czatu głównie do maili do klientów. Zapisz mi instrukcje własne: odpowiadaj po polsku, uprzejmie, najwyżej pięcioma zdaniami, bez nagłówków i wypunktowań, chyba że poproszę. Zapytaj mnie, jeśli czegoś ważnego brakuje.",
       "dlaczego": "Zapisujesz stałą preferencję raz, więc nie powtarzasz jej przy każdej rozmowie."
     },
     {
-      "slabo": "Znowu napisałeś długo, miało być krótko.",
+      "slabo": "co ustawić w czacie, żeby nie odpisywał tak długo?",
       "lepiej": "Czat ciągle odpowiada za długo, a ja mam mało czasu. Zaproponuj trzy gotowe wersje instrukcji własnych, które ustawią krótkie odpowiedzi do trzech zdań, a przy trudnych pytaniach pozwolą na dłuższe. Każda wersja w dwóch zdaniach, żebym mógł wybrać.",
       "dlaczego": "Prosisz o kilka wersji do wyboru, więc łatwo dobrać tę, która pasuje."
     },
     {
-      "slabo": "Pisz prościej.",
+      "slabo": "Zrób tak, żebyś zawsze tłumaczył mi wszystko prostym językiem.",
       "lepiej": "Chcę, żeby czat zawsze tłumaczył rzeczy tak, jakby mówił do osoby bez wiedzy technicznej. Napisz instrukcje własne: proste słowa, krótkie zdania, żargon zawsze z wyjaśnieniem w nawiasie, a na końcu jedno zdanie podsumowania. Do pięćdziesięciu słów.",
       "dlaczego": "Opisujesz, jak ma wyglądać dobra odpowiedź, więc czat trzyma ją za każdym razem."
     }

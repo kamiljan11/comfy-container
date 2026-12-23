@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak uruchomić AI u siebie?",
+      "slabo": "Jak streszczać umowy przez AI, żeby nie wysyłać ich do internetu?",
       "lepiej": "Jestem księgową i chcę streszczać poufne umowy klientów bez wysyłania ich do internetu. Mam laptop z 32 GB pamięci i bez osobnej karty graficznej. Opisz krok po kroku, jak uruchomić model lokalnie, jaki rozmiar ma sens i czego się spodziewać co do szybkości. Pisz prostym językiem i wskaż, jak sprawdzić, że program nie wysyła danych w sieć.",
       "dlaczego": "Opisujesz sprzęt i powód, więc dostajesz plan na miarę swojego komputera."
     },
     {
-      "slabo": "Czy lokalny model jest lepszy?",
+      "slabo": "model lokalny czy chmura dla małej kliniki?",
       "lepiej": "Zastanawiam się, czy dla naszej kliniki z pięcioma osobami opłaca się model lokalny, czy płatna usługa w chmurze. Zadania: notatki z wizyt i maile do pacjentów. Porównaj oba rozwiązania pod względem prywatności, jakości, kosztów i pracy po naszej stronie. Wskaż, czego nie wiesz bez moich danych, i zadaj pytania, zanim dasz rekomendację.",
       "dlaczego": "Prosisz o porównanie i pytania doprecyzowujące, więc rekomendacja nie jest ogólna."
     }

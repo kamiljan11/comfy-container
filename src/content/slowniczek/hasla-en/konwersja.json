@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI to improve a page, give the conversion goal and the current numbers. Then AI can propose concrete changes to test, and not general advice about a nicer look.",
   "prompty": [
     {
-      "slabo": "How do I raise the conversion rate on my site?",
-      "lepiej": "I run a cleaning company website. Last month I had 1,500 visits and 12 inquiries from the form, so a conversion rate of about 0.8 percent. The goal is the quote form. Propose five changes to the page that might improve it, for each say how to check that it worked, and order them from the easiest. Use plain language.",
+      "slabo": "how do I get more enquiries from my cleaning company website?",
+      "lepiej": "I run a cleaning company website. Last month I had 1,500 visits and 12 inquiries from the form, so a conversion rate of about 0.8 percent. What I want is completed quote forms. Propose five changes to the page that might improve this result, for each say how to check that it worked, and order them from the easiest. Use plain language.",
       "dlaczego": "The data, the goal and the way to check let you measure the result of a change."
     },
     {
-      "slabo": "Explain the report.",
+      "slabo": "is a conversion rise from 1.1 to 1.6 percent a lot?",
       "lepiej": "The agency wrote in its report that the conversion rate rose from 1.1 to 1.6 percent. I am a shop owner and don't know whether that is a lot. Ask me the questions that will let me judge this result (what exactly counts as a conversion, what was the period, which traffic sources), and then explain what it means for sales. Write simply.",
       "dlaczego": "The AI helps you understand the report instead of accepting a number without context."
     }

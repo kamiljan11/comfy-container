@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co po wdrożeniu?",
+      "slabo": "Dostałem gotową aplikację, co trzeba przy niej potem robić?",
       "lepiej": "Software house oddał mi aplikację dla mojej firmy i nie wiem, co dalej. Wypisz, jakie prace obejmuje utrzymanie: aktualizacje, kopie zapasowe, monitoring i poprawki. Przy każdej podaj, jak często się ją robi. Zależy mi na liście pytań, które zadam wykonawcy przed podpisaniem umowy serwisowej.",
       "dlaczego": "Prosisz o listę prac i pytań, więc umowa serwisowa jest przemyślana."
     },
     {
-      "slabo": "Ile kosztuje utrzymanie?",
+      "slabo": "jak ocenić, czy opłata za utrzymanie aplikacji nie jest za wysoka?",
       "lepiej": "Wykonawca zaproponował miesięczną opłatę za utrzymanie aplikacji i chcę ocenić, czy to rozsądne. Wyjaśnij, z czego zwykle składa się taki koszt, i wskaż rzeczy, o które warto dopytać, na przykład czas reakcji na awarię. Odpowiedź w najwyżej ośmiu zdaniach.",
       "dlaczego": "Prosisz o składniki kosztu, więc możesz porównać ofertę."
     }

@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy potrzebuję umowy z dostawcą?",
+      "slabo": "Czy do AI odpisującego na maile klientów potrzebuję umowy powierzenia?",
       "lepiej": "Prowadzę małą firmę usługową i chcę używać narzędzia AI do odpowiadania na maile klientów. W mailach są imiona, adresy i opisy zleceń. Wyjaśnij prostym językiem, czy będę potrzebował umowy powierzenia i co powinno się w niej znaleźć. Dodaj listę pytań do dostawcy. Zaznacz, że to nie jest porada prawna.",
       "dlaczego": "Podajesz, jakie dane i w jakim celu, więc odpowiedź dotyczy Twojej sytuacji."
     },
     {
-      "slabo": "Sprawdź tę umowę.",
+      "slabo": "Wytłumacz mi, co jest w tej umowie powierzenia danych.",
       "lepiej": "Dostałem od dostawcy systemu rezerwacji umowę powierzenia danych (wklejam ją niżej). Nie jestem prawnikiem. Wypisz w punktach, co w niej dostawca bierze na siebie, jakie ma prawa do podwykonawców, w ciągu ilu godzin zgłasza incydent i co dzieje się z danymi po zakończeniu współpracy. Zaznacz fragmenty, które warto pokazać prawnikowi.",
       "dlaczego": "Prosisz o wyciągnięcie kluczowych punktów i wskazanie spraw dla prawnika."
     }

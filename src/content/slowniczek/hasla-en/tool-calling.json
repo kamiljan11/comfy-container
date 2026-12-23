@@ -8,12 +8,12 @@
   "przyAi": "When an AI agent has tools, it can really change something: send an email, edit an entry, delete a file. Give it read-only access at first, and write access only where you confirm every action.",
   "prompty": [
     {
-      "slabo": "What can the agent do?",
+      "slabo": "what tools does an assistant need to book clients into a calendar?",
       "lepiej": "I am building an assistant that checks the availability of appointment slots in a calendar and books clients. I run a small service business. List which tools (tool calling) are needed, which only read and which change data, and where a person should confirm. Format: a table.",
       "dlaczego": "You separate reading from writing, so you limit the risk."
     },
     {
-      "slabo": "What should I ask the team?",
+      "slabo": "What should I ask a software company about their agent's tools?",
       "lepiej": "A software company is building an agent that uses tools. Write 5 questions about tool calling: which tools the agent has, what permissions, what is logged and what happens when an error occurs.",
       "dlaczego": "The questions cover permissions and logs."
     }

@@ -8,12 +8,12 @@
   "przyAi": "When documents are confidential, you can run a model on your own machine, and the data does not leave the computer. The price is weaker hardware and usually a less capable model, so think about what you will use it for.",
   "prompty": [
     {
-      "slabo": "How do I run AI myself?",
+      "slabo": "How can I summarize contracts with AI without sending them online?",
       "lepiej": "I'm an accountant and I want to summarize confidential client contracts without sending them over the internet. I have a laptop with 32 GB of memory and no separate graphics card. Describe step by step how to run a model locally, what size makes sense and what to expect for speed. Write in plain language and show how to check that the program does not send data over the network.",
       "dlaczego": "You describe the hardware and the reason, so you get a plan that fits your computer."
     },
     {
-      "slabo": "Is a local model better?",
+      "slabo": "local model or cloud for a small clinic?",
       "lepiej": "I'm wondering whether, for our five-person clinic, a local model or a paid cloud service pays off. Tasks: visit notes and emails to patients. Compare the two options on privacy, quality, cost and the work on our side. Say what you cannot know without my data, and ask questions before you give a recommendation.",
       "dlaczego": "You ask for a comparison and clarifying questions, so the recommendation is not generic."
     }

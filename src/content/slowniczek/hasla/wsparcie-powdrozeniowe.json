@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy to wsparcie jest okej?",
+      "slabo": "o co zapytać przy ofercie z darmowym wsparciem po wdrożeniu?",
       "lepiej": "Dostałem ofertę z trzema miesiącami wsparcia powdrożeniowego w cenie. Prowadzę małą firmę usługową i nie znam IT. Przygotuj listę pytań do wykonawcy o zakres, czas reakcji, kanał zgłoszeń, co się dzieje po trzech miesiącach i czym to się różni od gwarancji. Dla każdego pytania napisz jednym zdaniem, czemu jest ważne.",
       "dlaczego": "Opisujesz swoją sytuację i prosisz o powód każdego pytania, więc rozumiesz odpowiedzi."
     },
     {
-      "slabo": "Napisz zapis o wsparciu.",
+      "slabo": "Napisz punkt do umowy o pomocy po wdrożeniu aplikacji",
       "lepiej": "Zamawiam aplikację dla zespołu kilkunastu osób. Pomóż mi sformułować projekt zapisu o wsparciu po wdrożeniu: okres, zakres, czas reakcji na błędy krytyczne i zwykłe, kto może zgłaszać, i cena po zakończeniu okresu. Użyj prostego języka. Wskaż miejsca, które musi sprawdzić prawnik.",
       "dlaczego": "Prosisz o gotowe elementy i oznaczenie miejsc do sprawdzenia, więc masz podstawę do rozmowy."
     }

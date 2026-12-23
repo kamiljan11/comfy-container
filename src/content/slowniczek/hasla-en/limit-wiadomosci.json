@@ -7,12 +7,12 @@
   "przyAi": "When your message limit is tight, gather several questions into one well-described message instead of sending one sentence at a time. Do the more important tasks before the limit runs out.",
   "prompty": [
     {
-      "slabo": "Write it again. And again.",
+      "slabo": "write a cover letter so I don't have to keep fixing it",
       "lepiej": "I'm writing a cover letter and I keep asking the chat for a new version, so I use up my message limit quickly. Tell me how to word one good request to get a version close to the final one. First ask me the three questions you need, and then write the letter in one go.",
       "dlaczego": "You ask for the questions up front, so one answer replaces several rounds of corrections."
     },
     {
-      "slabo": "I ran out of messages.",
+      "slabo": "I've run out of messages, what now?",
       "lepiej": "The chat said I reached the message limit, and I'm finishing an important document. Explain in plain language when the limit resets, what I can do until then and how to save the state of the conversation so I can continue tomorrow. Give four steps at most.",
       "dlaczego": "You describe the situation and the goal, so you get a plan for a few hours of downtime."
     }

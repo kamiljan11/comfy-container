@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy mój serwer jest chroniony?",
+      "slabo": "skąd wiedzieć, czy mój sklep na hostingu ma dobry firewall?",
       "lepiej": "Mam sklep na serwerze od hostingu i zależy mi na bezpieczeństwie. Nie jestem programistą. Napisz mi 5 pytań do dostawcy hostingu o firewall: co blokuje, kto go konfiguruje i jak szybko reaguje na zagrożenia.",
       "dlaczego": "Cel i odbiorca są jasne, więc pytania są do użycia od razu."
     },
     {
-      "slabo": "Co to znaczy w ofercie?",
+      "slabo": "co właściwie daje hosting z firewallem?",
       "lepiej": "W ofercie stoi „hosting z firewallem”. Prowadzę małą firmę i chcę wiedzieć, co za to dostanę. Wyjaśnij w 5 zdaniach, czym firewall różni się od WAF i od antywirusa, i co jeszcze powinienem mieć poza nim.",
       "dlaczego": "Prosisz o porównanie z sąsiednimi pojęciami, więc rozumiesz zakres."
     }

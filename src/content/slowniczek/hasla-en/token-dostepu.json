@@ -8,12 +8,12 @@
   "przyAi": "Do not paste tokens into a chat or into code that goes to a shared repository (for example on GitHub). Ask AI to make the program read them from separate, secret server settings, and to describe how to renew them. If a token has leaked, revoke it.",
   "prompty": [
     {
-      "slabo": "The integration stopped working.",
+      "slabo": "How do I fix an expired token error with my calendar?",
       "lepiej": "My automation connects to a calendar and for two days it has been returning an expired token error. Explain in plain language what happened, how to renew access and how to build this so that it does not break every few days. I am not pasting the token into the chat, so describe only the steps.",
       "dlaczego": "You describe the symptom and require that the token not go into the chat."
     },
     {
-      "slabo": "I pasted a token into the code.",
+      "slabo": "I pushed a token to GitHub, what do I do now?",
       "lepiej": "I put an access token into a file that I pushed to GitHub. Tell me what to do first, how to revoke this token, and then how to change the code so that secrets are not in files. Give the steps in order, because I am under pressure.",
       "dlaczego": "You ask for the order of actions, so you revoke the token first and only then clean up."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Usuń stare dane.",
+      "slabo": "jak bezpiecznie usunąć stare dane klientów z bazy?",
       "lepiej": "Jestem tech leadem i planujemy usunąć stare rekordy klientów z produkcyjnej bazy, żeby zmniejszyć jej rozmiar. Zanim to wykonamy, oceń, czy to decyzja jednokierunkowa. Zaproponuj, co zrobić przed usunięciem (kopia, okres karencji, test na kopii) i jak zweryfikować wynik. Lista kroków z krótkim uzasadnieniem.",
       "dlaczego": "Prosisz najpierw o ocenę odwracalności, więc bezpieczne kroki pojawiają się przed działaniem."
     },
     {
-      "slabo": "Zmień bazę na inną.",
+      "slabo": "chcemy zmienić bazę danych, jak to zrobić, żeby dało się wrócić?",
       "lepiej": "Rozważamy przeniesienie systemu z jednej bazy danych na inną. Zależy mi, żeby nie wpaść w sytuację bez odwrotu. Wskaż, które elementy tej zmiany są trudne do cofnięcia, i zaproponuj sposób, żeby przez pewien czas działać na obu bazach. Odpowiedz tabelą: element, odwracalność, zabezpieczenie.",
       "dlaczego": "Pytasz o odwracalność każdego elementu, więc widzisz, gdzie ryzyko jest największe."
     }

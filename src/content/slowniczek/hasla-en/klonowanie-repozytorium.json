@@ -8,12 +8,12 @@
   "przyAi": "Coding agents usually work on a local copy, so they start with a clone. Check which folder it will create the clone in and whether it is the right repository before you let it change files.",
   "prompty": [
     {
-      "slabo": "Download this project for me.",
+      "slabo": "how do I get a project from GitHub onto my computer?",
       "lepiej": "I have the address of a GitHub repository with a website project and want to get it onto my computer so I can ask AI for fixes. I use Windows and have never used a terminal. Walk me through it step by step: how to check whether I have Git, how to clone the repository into my Documents folder and how to make sure everything downloaded.",
       "dlaczego": "You give your system and your level, so you get steps suited to a beginner."
     },
     {
-      "slabo": "What is the difference between clone and a ZIP download?",
+      "slabo": "should I clone the repository or just download the ZIP?",
       "lepiej": "A developer sent me a link to a repository and I wonder whether to clone it or download a ZIP. For now I only want to browse the code, but later I may ask AI for changes and send them back. Tell me which to choose and explain the difference in three bullet points.",
       "dlaczego": "You state your plan for later, so the recommendation covers sending changes back."
     }

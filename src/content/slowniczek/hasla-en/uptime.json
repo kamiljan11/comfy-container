@@ -8,12 +8,12 @@
   "przyAi": "When you draft requirements or a contract with AI, ask it to convert the availability percentage into minutes of outage. A higher percentage usually means more expensive maintenance, so you choose the level with the contractor, and AI only helps you calculate it.",
   "prompty": [
     {
-      "slabo": "What is 99.5%?",
-      "lepiej": "I run an online store and my hosting provider promises 99.5% availability per month. Convert it to minutes of possible outage per month and per day. Then tell me whether an outage on Black Friday counts the same as one at night, and what to ask the provider to find out.",
+      "slabo": "how much downtime a month does 99.5% availability mean?",
+      "lepiej": "I run an online store and my hosting provider promises 99.5% availability per month. Convert it to minutes of possible outage per month and per day on average. Then tell me whether an outage on Black Friday counts the same as one at night, and what to ask the provider to find out.",
       "dlaczego": "You get numbers and questions, not just an explanation of percentages."
     },
     {
-      "slabo": "Draft a clause on availability.",
+      "slabo": "Help me write a software availability clause for a contract.",
       "lepiej": "I am ordering an appointment booking program that dozens of people will use every day. Help me write a simple availability clause for a conversation with the contractor: what percentage, how it is measured, what does not count (for example planned outages) and what happens if it is not met. Explain each item in one sentence.",
       "dlaczego": "You ask for all the elements of the clause, so nothing slips by at signing."
     }

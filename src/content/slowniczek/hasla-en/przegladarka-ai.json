@@ -8,12 +8,12 @@
   "przyAi": "Before you let the assistant act on its own, start with tasks where it only reads pages. Do not give it access to your bank and email, and check yourself every step that ends in a payment or in sending something.",
   "prompty": [
     {
-      "slabo": "Compare these pages.",
+      "slabo": "Compare these car insurance offers in my open tabs for me.",
       "lepiej": "I have five car insurance offers open in tabs. I am a driver with 10 years of experience and I am looking for a policy up to 1,500 PLN a year with roadside assistance. Work in read-only mode: read the pages, compare the offers in a table (price, coverage, exclusions) and point out two worth a look, with no clicking and no purchases.",
       "dlaczego": "You limit the assistant to reading, which lowers the risk of unwanted clicks. The instruction does not block it technically, so watch any step with a payment yourself."
     },
     {
-      "slabo": "Do it for me.",
+      "slabo": "book me a dentist appointment on the clinic's website",
       "lepiej": "I want to book a dentist appointment through the clinic's website. I am available on Tuesday or Thursday after 4 p.m. Go through the form and stop before the last “Confirm” button, so I can check the details and click it myself. I will give my name and phone when you ask.",
       "dlaczego": "You set a stopping point before the final step, so you make the last decision."
     }

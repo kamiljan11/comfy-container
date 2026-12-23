@@ -8,12 +8,12 @@
   "przyAi": "Many guides to programming with AI start with VS Code, because coding assistants work in it as extensions, and some AI editors are built on it. The editor will show you what the AI changed in the files.",
   "prompty": [
     {
-      "slabo": "How do I install VS Code?",
+      "slabo": "how do I open my website code in VS Code?",
       "lepiej": "I am not a programmer, but I want to look through the code of a website that AI generated for me. I have a Windows laptop. Describe step by step how to download VS Code from the official site, open the project folder in it and find the index.html file. After each step, tell me what I should see on the screen.",
       "dlaczego": "You give the system and the goal, so you get steps with a check after each one."
     },
     {
-      "slabo": "What is VS Code and why do I need it?",
+      "slabo": "Do I need VS Code or is chat enough?",
       "lepiej": "A programmer friend advises me to work with AI in VS Code instead of in the chat alone. I am a graphic designer and I am building a website for a client. Explain in plain language what I will gain and what will be harder, and say whether the chat alone is enough for me to start.",
       "dlaczego": "You ask for the benefits and the difficulties, so the AI helps you decide and does not just advertise."
     }

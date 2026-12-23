@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób ładny formularz zamówienia.",
+      "slabo": "zrób prosty formularz zamówienia tortu na telefon",
       "lepiej": "Prowadzę małą piekarnię i potrzebuję formularza zamówienia tortu. Korzystają z niego głównie osoby starsze na telefonach. Zaproponuj układ pól w kolejności od najważniejszego, z krótkimi podpowiedziami, i opisz, co ułatwi wypełnienie na małym ekranie. Zacznij od opisu kroków, a potem podaj kod.",
       "dlaczego": "Opis użytkowników i urządzenia kieruje AI na wygodę, nie tylko wygląd."
     },
     {
-      "slabo": "Oceń moją aplikację.",
+      "slabo": "Co poprawić w zapisach na wizytę w moim gabinecie?",
       "lepiej": "Opisuję poniżej kroki, które musi wykonać klient, żeby zapisać się na wizytę w moim gabinecie. Jestem właścicielką i nie jestem projektantką. Wskaż miejsca, gdzie klient może się zgubić lub zrezygnować, i zaproponuj po jednej poprawie dla każdego. Zaznacz osobno, co dotyczy UX (kolejność, liczba kroków), a co UI (wygląd, napisy).",
       "dlaczego": "Podział na UX i UI pozwala odróżnić poprawki konstrukcji od poprawek wyglądu."
     }

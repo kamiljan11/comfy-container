@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wyszukiwarka klientów jest wolna.",
+      "slabo": "Jak przyspieszyć wyszukiwanie klientów po nazwisku w bazie?",
       "lepiej": "Nasza wyszukiwarka klientów po nazwisku trwa kilka sekund przy dwustu tysiącach rekordów. Wklejam niżej zapytanie i strukturę tabeli. Zaproponuj indeks, który to przyspieszy, wyjaśnij, dlaczego ten, i pokaż, jak sprawdzić efekt poleceniem pokazującym plan zapytania.",
       "dlaczego": "Podajesz zapytanie i strukturę, więc propozycja indeksu jest trafna i sprawdzalna."
     },
     {
-      "slabo": "Dodaj indeksy wszędzie.",
+      "slabo": "czy dać indeks na każdą kolumnę, żeby było szybciej?",
       "lepiej": "Mam w aplikacji dziesięć tabel i rozważam indeksy na każdej kolumnie, żeby było szybciej. Wyjaśnij, jakie są koszty nadmiaru indeksów, i pomóż wybrać, które kolumny mają sens. Podaj zasadę wyboru i przykład, w pięciu zdaniach.",
       "dlaczego": "Pytasz o koszty i zasadę, więc nie dostajesz mechanicznego „dodaj wszędzie”."
     },
     {
-      "slabo": "Raport trwa minutę.",
+      "slabo": "raport sprzedaży liczy się za długo, jak to przyspieszyć?",
       "lepiej": "Miesięczny raport sprzedaży w naszej aplikacji liczy się minutę. Wklejam niżej zapytanie. Wskaż, które kolumny w filtrach i łączeniach powinny mieć indeks, i oszacuj, co się zmieni przy zapisie nowych danych. Odpowiedz listą indeksów z krótkim uzasadnieniem.",
       "dlaczego": "Prosisz o wskazanie konkretnych kolumn razem z kosztem, więc możesz zdecydować."
     }

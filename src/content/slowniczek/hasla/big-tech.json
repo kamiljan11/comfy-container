@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Kto robi AI?",
+      "slabo": "kto stoi za popularnymi narzędziami AI, wielkie firmy czy małe?",
       "lepiej": "Jestem właścicielką biura rachunkowego i chcę zrozumieć, kto stoi za narzędziami AI, które mi polecano. Zrób tabelę: nazwa narzędzia, firma, która je tworzy, oraz czy jest to jedna z firm zwanych Big Tech, czy mniejsza firma. Dodaj jedno zdanie o tym, co to może znaczyć dla prywatności moich danych. Zaznacz, czego nie jesteś pewien, bo sprawdzę to na stronach producentów.",
       "dlaczego": "Prosisz o tabelę i o zaznaczenie niepewności, więc łatwo sprawdzić każdy wiersz."
     },
     {
-      "slabo": "Czy Microsoft i Google to konkurenci w AI?",
+      "slabo": "Czy Google, Microsoft i reszta gigantów konkurują ze sobą w AI?",
       "lepiej": "Piszę newsletter dla właścicieli małych firm i chcę w 150 słowach wyjaśnić, jak rywalizują w AI Google, Microsoft, Amazon, Meta i Apple. Interesuje mnie, kto ma własne modele, a kto głównie wbudowuje cudze. Pisz prostym językiem i zaznacz, które informacje mogły się zmienić po dacie odcięcia Twojej wiedzy.",
       "dlaczego": "Prosisz o zaznaczenie, co mogło się zmienić, bo ten rynek zmienia się szybko."
     }

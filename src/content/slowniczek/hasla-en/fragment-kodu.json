@@ -8,12 +8,12 @@
   "przyAi": "Ask the AI to say which file and which place the snippet belongs in, what else it needs to work and what will change once it is added. Before pasting, make a copy of the file so you can go back to the previous version.",
   "prompty": [
     {
-      "slabo": "Give me code for this button.",
+      "slabo": "give me code for a Call button that dials straight away",
       "lepiej": "I have a simple HTML page and I want the “Call” button to open the dialer on a phone. I am not a programmer. Give me a snippet of code and say which file and which place to paste it in, and at the end give one check that will tell me it works.",
       "dlaczego": "You ask for the place to paste it and a test, so the snippet comes with its context."
     },
     {
-      "slabo": "This code throws an error.",
+      "slabo": "I pasted AI code into my site and got an error",
       "lepiej": "I pasted a code snippet I got from AI into my site's file and an error appeared. Below I am pasting the whole file, the snippet and the text of the error. Say whether the snippet fits the rest of the code, and show the corrected version of the whole file, so I do not have to guess what goes where.",
       "dlaczego": "You give the whole context, so the AI sees what is wrong outside the snippet."
     }

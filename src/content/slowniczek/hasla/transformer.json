@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wyjaśnij mi transformer.",
+      "slabo": "Co to jest ten transformer w modelach językowych?",
       "lepiej": "Jestem analitykiem w firmie logistycznej, nie programistą, i za tydzień rozmawiam z dostawcą o wdrożeniu modelu językowego. Wyjaśnij, czym jest transformer i mechanizm uwagi, w pięciu zdaniach i z jednym przykładem na zdaniu z faktury. Na końcu napisz, co z tego wynika dla długości dokumentów, które możemy wklejać.",
       "dlaczego": "Podajesz sytuację, cel rozmowy i kształt odpowiedzi, więc dostajesz wiedzę do użycia, a nie wykład."
     },
     {
-      "slabo": "Czemu długi tekst wolniej się przetwarza?",
+      "slabo": "czemu AI tak wolno i drogo czyta długie umowy?",
       "lepiej": "Mój zespół wkleja do modelu umowy po 80 stron, a odpowiedzi przychodzą wolno i kosztują dużo. Wyjaśnij technicznie, jak mechanizm uwagi sprawia, że koszt rośnie z długością kontekstu, i zaproponuj trzy sposoby obniżenia kosztu bez utraty sensu, z wadą każdego.",
       "dlaczego": "Opisujesz realny problem, więc odpowiedź łączy teorię z decyzją."
     }

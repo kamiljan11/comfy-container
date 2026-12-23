@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Gdzie stoi moja strona?",
+      "slabo": "Jak się dowiedzieć, gdzie właściwie stoi moja firmowa strona?",
       "lepiej": "Mam stronę firmy zrobioną przez wykonawcę i nie wiem, gdzie jest. Napisz pytania, które mam zadać: na jakim serwerze działa, kto jest dostawcą, w jakim kraju stoi i kto ma do niego dostęp. Zależy mi też na wiedzy, kto robi kopie zapasowe.",
       "dlaczego": "Pytania o własność i dostęp wyjaśniają, kto za co odpowiada."
     },
     {
-      "slabo": "Strona nie działa.",
+      "slabo": "moja strona się nie otwiera, co mogę sam sprawdzić?",
       "lepiej": "Moja strona przestała się otwierać, a ja nie jestem informatykiem. Wypisz kroki diagnozy, od najprostszych: czy serwer odpowiada, czy działa program i czy nie skończyło się miejsce na dysku. Przy każdym kroku napisz, jak go sprawdzić, i kiedy dzwonić do wykonawcy.",
       "dlaczego": "Kroki od najprostszych oszczędzają czas i pieniądze."
     },
     {
-      "slabo": "Strona jest wolna przy dużym ruchu.",
+      "slabo": "Sklep zwalnia w godzinach szczytu, jak znaleźć przyczynę?",
       "lepiej": "W godzinach szczytu nasz sklep zwalnia. Jestem tech leadem i chcę ustalić, czy problemem jest serwer, czy baza. Wskaż, co sprawdzić: obciążenie procesora, pamięci i czas zapytań do bazy w godzinach szczytu. Zapisz to jako krótki plan diagnozy.",
       "dlaczego": "Plan z konkretnymi miarami zawęża przyczynę."
     }

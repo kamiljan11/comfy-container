@@ -8,12 +8,12 @@
   "przyAi": "AI knows Postgres well and often suggests it as the database. Ask for the table schema before building, and check that customer data has a backup. The database does not protect itself from a mistake by an agent that deletes something.",
   "prompty": [
     {
-      "slabo": "Which database should I choose?",
+      "slabo": "which database should a clinic booking system use?",
       "lepiej": "With AI we are building a booking system for three practices: clients, appointments and payments, whose data must stay consistent. Compare PostgreSQL with a plain spreadsheet file and with a document database. Make a table with cost, risk of mistakes and ease of further growth, then give a recommendation in three sentences.",
       "dlaczego": "You describe the data and the requirements, so the comparison ends in a concrete recommendation."
     },
     {
-      "slabo": "I have an error in the database.",
+      "slabo": "why does my app save the same order twice in the database?",
       "lepiej": "The app saves the same order twice in a table in PostgreSQL. Describe the possible causes, from a missing uniqueness constraint to a form being submitted again. For each, give an SQL query that checks whether it is the cause. Change nothing in the data, only read it, because this is a database with real orders.",
       "dlaczego": "You forbid changes and give the reason, so you get a safe diagnosis."
     }

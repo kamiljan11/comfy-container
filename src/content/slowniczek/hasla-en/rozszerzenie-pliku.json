@@ -8,12 +8,12 @@
   "przyAi": "When you order a file from an AI, name the extension you need (.docx, .xlsx, .csv). Sometimes a chat gives you text to paste instead of a real file, so check what you actually received.",
   "prompty": [
     {
-      "slabo": "Save this in a file.",
+      "slabo": "turn this list of dishes into a menu for Word",
       "lepiej": "I run a café and want to print the menu. Save the list of dishes below in a format I can open in Word, that is, as a .docx file. If you cannot create a file, say so and give me text ready to paste. Group the dishes into categories and put prices in a separate column.",
       "dlaczego": "You give the extension, the purpose and a fallback, so you know what you will get."
     },
     {
-      "slabo": "The website won't take my photo.",
+      "slabo": "The website won't accept a photo from my iPhone, what now?",
       "lepiej": "The photo from my iPhone has the .heic extension and my company website will not accept it. I am not an IT person. Tell me in plain language which photo extensions most websites accept and how to change the format of a photo on a phone or a computer. Describe the steps one by one.",
       "dlaczego": "You name the extension and the device, so you get steps that fit your situation."
     }

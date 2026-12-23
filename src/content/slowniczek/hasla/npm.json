@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "npm nie działa.",
+      "slabo": "Po wpisaniu npm install wyskakuje czerwony błąd, pomóż",
       "lepiej": "Uczę się budować stronę z AI na laptopie z Windowsem. Po wpisaniu npm install w folderze projektu dostaję czerwony komunikat, który wklejam niżej w całości. Wyjaśnij, co oznacza, i podaj po kolei, co sprawdzić: wersję Node.js, obecność pliku package.json i to, czy jestem w dobrym folderze. Po każdym kroku napisz, jak rozpoznam, że zadziałał.",
       "dlaczego": "Podajesz system, polecenie i całą treść błędu, więc AI ma dane do diagnozy."
     },
     {
-      "slabo": "Dodaj wykres.",
+      "slabo": "Jak dodać na stronie wykres sprzedaży?",
       "lepiej": "Mam stronę zrobioną z AI i chcę dodać prosty wykres sprzedaży miesięcznej. Zaproponuj pakiet z npm, który jest szeroko używany i dobrze utrzymywany, i powiedz, po czym to poznać, na przykład po dacie ostatniej aktualizacji. Nie instaluj niczego, dopóki nie potwierdzę. Podaj też jedną alternatywę bez dodatkowego pakietu.",
       "dlaczego": "Prosisz o kryteria wyboru i zgodę przed instalacją, więc nie wpuszczasz przypadkowego kodu."
     }

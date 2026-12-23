@@ -8,12 +8,12 @@
   "przyAi": "When you have AI make a logo, text or code for a client, write in the contract who gets what, and check the tool's terms. Protection of the output can be weaker than for human work, which matters when you sell the work or end up in a dispute.",
   "prompty": [
     {
-      "slabo": "Is the AI logo mine?",
+      "slabo": "I want to sell a client a logo made with AI, what should I check?",
       "lepiej": "I am a graphic designer and a client wants to buy a logo that I partly generated in an AI tool and then fixed by hand. Prepare a list of things to check in the tool's terms and in the contract with the client: rights to the result, exclusivity, liability. Give it as a one-page checklist and note that a lawyer will have the final say.",
       "dlaczego": "You describe your part in the work and the form you want, so you get a checklist to discuss with a lawyer."
     },
     {
-      "slabo": "Write a contract on rights to AI texts.",
+      "slabo": "what are the copyright risks with texts written with AI?",
       "lepiej": "I run a content agency and some texts are made with the help of AI. Explain in plain language what copyright risks come with such texts in Poland and what is worth putting in the contract with a client. Instead of a ready contract, give a list of points to discuss with a lawyer.",
       "dlaczego": "You ask for points to consult on, so the AI does not replace the lawyer."
     }

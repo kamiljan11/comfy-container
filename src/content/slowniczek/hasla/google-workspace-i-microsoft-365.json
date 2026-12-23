@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Który pakiet wybrać?",
+      "slabo": "Google czy Microsoft na pocztę i dokumenty w małej firmie?",
       "lepiej": "Prowadzę firmę z pięcioma osobami. Potrzebujemy poczty na własnej domenie, wspólnych folderów i dokumentów, nad którymi pracujemy razem. Porównaj Google Workspace i Microsoft 365 dla takiej firmy w tabeli: co dostajemy, jak działa zarządzanie kontami i na co zwrócić uwagę przy zmianie dostawcy. Nie podawaj cen, tylko to, co mam sprawdzić na stronach dostawców.",
       "dlaczego": "Opisujesz firmę i potrzeby, a prośba o kryteria zamiast cen chroni przed nieaktualnymi liczbami."
     },
     {
-      "slabo": "Pracownik odchodzi, co z kontem?",
+      "slabo": "pracownik odchodzi, co zrobić z jego pocztą i plikami?",
       "lepiej": "Jeden pracownik odchodzi z firmy. Używamy firmowej poczty i dysku w pakiecie biurowym w chmurze. Przygotuj listę kroków dla administratora: co zrobić z jego skrzynką, plikami i dostępami do narzędzi. Zależy mi, żebyśmy nie stracili dokumentów i żeby stary dostęp został zamknięty.",
       "dlaczego": "Cel jest nazwany, więc lista obejmuje zarówno przejęcie plików, jak i zamknięcie dostępu."
     }

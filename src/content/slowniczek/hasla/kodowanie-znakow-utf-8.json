@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "W pliku są krzaczki.",
+      "slabo": "czemu w Excelu zamiast polskich liter mam krzaczki?",
       "lepiej": "Wyeksportowałem listę klientów do pliku CSV, a po otwarciu w Excelu zamiast „Łódź” widzę dziwne znaki. Jestem właścicielem sklepu i nie jestem programistą. Wyjaśnij prostym językiem, skąd to się bierze, i opisz krok po kroku, jak otworzyć ten plik tak, żeby polskie litery były poprawne.",
       "dlaczego": "Podajesz konkretny objaw i narzędzie, więc AI daje kroki, które możesz wykonać."
     },
     {
-      "slabo": "Dostaję plik do importu.",
+      "slabo": "napisz pytanie do wykonawcy, jak zapisać plik z polskimi znakami",
       "lepiej": "Mój software house chce od nas plik CSV z listą produktów do wgrania do sklepu. W opisach mamy polskie znaki. Napisz prosty komunikat do wykonawcy z pytaniem, w jakim kodowaniu mamy zapisać plik i w jakim programie go przygotować. Dodaj dwa zdania, dlaczego o to pytam.",
       "dlaczego": "Prosisz o gotowe pytanie z uzasadnieniem, więc wykonawca odpowie konkretnie."
     }

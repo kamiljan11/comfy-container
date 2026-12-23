@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Niech mój arkusz wie o nowych zamówieniach.",
+      "slabo": "jak zrobić, żeby nowe zamówienia same wpadały do arkusza?",
       "lepiej": "Prowadzę mały sklep i chcę, żeby każde nowe zamówienie trafiało do mojego arkusza. Sprawdź, czy mój sklep wysyła webhook o nowym zamówieniu, a jeśli tak, opisz krok po kroku, jak ustawić zapis do arkusza jako nowy wiersz. Pisz prostym językiem, bo nie jestem programistą.",
       "dlaczego": "Prosisz o sprawdzenie i kroki, więc dostajesz działający plan."
     },
     {
-      "slabo": "Podłącz płatności.",
+      "slabo": "Podłącz mi powiadomienia o płatnościach do sklepu.",
       "lepiej": "Jestem programistą małego sklepu. Obsłuż webhook o płatności tak, żeby ta sama wiadomość przysłana dwa razy nie zapisała zamówienia podwójnie, i sprawdzaj podpis, żeby nikt nie podszył się pod operatora. Powód: serwisy płatnicze czasem ponawiają wysyłkę.",
       "dlaczego": "Powody zabezpieczeń pomagają AI wybrać właściwe rozwiązanie."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to mnie dotyczy?",
+      "slabo": "czy ta luka z wiadomości zagraża mojej firmie?",
       "lepiej": "Przeczytałem wiadomość o poważnej luce w popularnym programie (nazwa i link niżej). Prowadzę biuro z kilkoma komputerami i serwerem plików. Wyjaśnij prostym językiem, co ta luka umożliwia, kogo dotyczy i jak sprawdzić, czy mam zagrożoną wersję. Zaznacz, które informacje muszę potwierdzić u producenta, bo możesz nie znać najnowszych.",
       "dlaczego": "Podajesz sytuację i prosisz o rozdzielenie pewnych faktów od tych do sprawdzenia."
     },
     {
-      "slabo": "Jak się chronić przed atakami?",
+      "slabo": "jak chronić małą firmę przed świeżo odkrytymi lukami w programach?",
       "lepiej": "Odpowiadam za IT w małej firmie, bez dedykowanego specjalisty. Napisz krótką listę codziennych nawyków, które ograniczają skutki luk zero-day: aktualizacje, kopie zapasowe, ograniczenie uprawnień. Dla każdego punktu napisz w jednym zdaniu, dlaczego pomaga, żebym mógł przekonać zespół.",
       "dlaczego": "Prosisz o powód przy każdym punkcie, więc lista nadaje się do przekonywania ludzi."
     }

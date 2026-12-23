@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co mogę zautomatyzować?",
+      "slabo": "Jak przestać ręcznie przepisywać zamówienia z maila do arkusza?",
       "lepiej": "Prowadzę małą firmę i co tydzień przepisuję zamówienia z maila do arkusza. Rozpisz proces krok po kroku i wskaż, które kroki da się zautomatyzować narzędziem typu n8n, a które nadal wymagają człowieka. Format: tabela.",
       "dlaczego": "Opisujesz konkretny proces, więc dostajesz plan, a nie ogólnik."
     },
     {
-      "slabo": "Aplikacja czy automatyzacja?",
+      "slabo": "do zamówień lepiej pisać aplikację czy wystarczy prosta automatyzacja?",
       "lepiej": "Software house proponuje napisanie aplikacji do obsługi zamówień. Wypisz argumenty za i przeciw zamiast tego prostej automatyzacji. Chodzi mi o koszt, czas wdrożenia i późniejsze utrzymanie. Najwyżej 8 punktów.",
       "dlaczego": "Dajesz kryteria porównania, więc dostajesz użyteczny wynik."
     }

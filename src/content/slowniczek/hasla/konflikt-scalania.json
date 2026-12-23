@@ -14,12 +14,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw konflikt.",
+      "slabo": "pomóż mi rozwiązać konflikt w pliku z cennikiem",
       "lepiej": "Przy łączeniu gałęzi dostałem konflikt w pliku cennik.html. Jedna zmiana poprawia ceny usług, druga dodaje nowy pakiet i obie są potrzebne. Wklejam plik ze znacznikami konfliktu niżej. Połącz obie zmiany w jedną wersję i wypisz, co wybrałeś w każdym miejscu konfliktu, żebym mógł to sprawdzić.",
       "dlaczego": "Mówisz, że obie zmiany są potrzebne, więc AI łączy je zamiast wybierać jedną."
     },
     {
-      "slabo": "Co znaczą te znaczniki w pliku?",
+      "slabo": "co to za strzałki i HEAD w moim pliku?",
       "lepiej": "W moim pliku pojawiły się linie z <<<<<<< HEAD i >>>>>>>. Nie jestem programistą. Wyjaśnij prostym językiem, co znaczy każda część, skąd się wzięły i jak je bezpiecznie usunąć w edytorze. Na końcu napisz, jak upewnić się, że strona wciąż działa.",
       "dlaczego": "Opisujesz swoją rolę i prosisz o kontrolę końcową."
     }

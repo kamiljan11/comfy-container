@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile to będzie kosztować?",
+      "slabo": "ile będzie kosztował miesięcznie czatbot na stronie księgarni?",
       "lepiej": "Planuję czatbota na stronie mojej księgarni. Spodziewam się 200 rozmów dziennie, każda po około 10 wiadomości. Pomóż mi zbudować arkusz do oszacowania miesięcznego kosztu przy rozliczeniu za tokeny: jakie dane mam wpisać, jakie wzory użyć i gdzie znajdę aktualny cennik. Chcę znać wynik w trzech wariantach: mały, średni, duży ruch.",
       "dlaczego": "Prosisz o arkusz z wariantami, więc dostajesz widełki, a nie jedną liczbę."
     },
     {
-      "slabo": "Jak ustawić limit?",
+      "slabo": "jak się zabezpieczyć, żeby API nie zjadło mi wszystkich kredytów?",
       "lepiej": "Mam konto w panelu dostawcy modelu AI i podłączyłem je do mojego narzędzia. Boję się, że błąd w programie zużyje wszystkie kredyty. Wyjaśnij, jakie zabezpieczenia kosztów zwykle oferują takie panele i co sprawdzić w moim: limit miesięczny, alerty mailowe, osobne klucze do testów i produkcji.",
       "dlaczego": "Opisujesz obawę, więc dostajesz listę zabezpieczeń do sprawdzenia w panelu."
     }

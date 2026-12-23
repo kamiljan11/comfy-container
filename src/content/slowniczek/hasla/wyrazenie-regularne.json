@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyciągnij numery.",
+      "slabo": "jak wyciągnąć z opisów numery zleceń typu ZL/2024/0153?",
       "lepiej": "Mam eksport z systemu zleceń firmy, w którym numery zleceń wyglądają jak ZL/2024/0153, ale są wpisane w środku opisów. Napisz wyrażenie regularne, które je wyłapie, i wyjaśnij każdą jego część prostym językiem. Potem pokaż na pięciu przykładach, co pasuje, a co nie, w tym jeden numer z literówką.",
       "dlaczego": "Przykłady z dopasowaniem i niedopasowaniem pokazują, czy wzór robi to, o co chodzi."
     },
     {
-      "slabo": "Sprawdź, czy to e-mail.",
+      "slabo": "jak sprawdzić w formularzu, czy ktoś wpisał poprawny e-mail?",
       "lepiej": "Mam formularz zapisu do newslettera. Zaproponuj sprawdzanie adresu e-mail wzorem, który odrzuca oczywiste pomyłki, jak brak znaku @, ale przepuszcza poprawne, nietypowe adresy. Napisz, czego taki wzór nie wykryje, i zaproponuj uzupełnienie: wysłanie maila potwierdzającego.",
       "dlaczego": "Prosisz o ograniczenia wzoru, więc wiesz, że do pewności potrzeba maila potwierdzającego."
     }

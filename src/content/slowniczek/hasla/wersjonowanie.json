@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jak numerować wersje?",
+      "slabo": "Jak sensownie numerować kolejne wersje aplikacji?",
       "lepiej": "Prowadzę zespół, który wydaje aplikację dla klientów i nasze wersje nazywają się 'nowa', 'poprawiona' i 'final2'. Zaproponuj schemat numeracji wersji i wyjaśnij, kiedy podnosić każdy numer: poprawka, nowa funkcja, zmiana łamiąca zgodność. Dodaj trzy przykłady z naszej aplikacji do rezerwacji.",
       "dlaczego": "Prosisz o przykłady z naszej aplikacji, więc zasady są zrozumiałe."
     },
     {
-      "slabo": "Chcę wrócić do starej wersji.",
+      "slabo": "jak wrócić do poprzedniej wersji aplikacji po nieudanym wdrożeniu?",
       "lepiej": "Po ostatnim wdrożeniu aplikacja ma błąd i chcę wrócić do poprzedniej wersji, a baza danych została już zmieniona. Opisz, jak bezpiecznie przywrócić poprzednią wersję i co zrobić z bazą. Podaj plan w krokach i wskaż moment, w którym nie ma już odwrotu.",
       "dlaczego": "Prosisz o punkt bez odwrotu, więc nie robisz ryzykownych ruchów."
     }

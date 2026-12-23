@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób piosenkę.",
+      "slabo": "Napisz prompt na muzykę do filmu o piekarni",
       "lepiej": "Robię film promocyjny dla rodzinnej piekarni i potrzebuję 60 sekund ciepłej muzyki w tle. Napisz opis dla generatora muzyki: gatunek (akustyczna, pogodna), tempo, instrumenty (gitara, skrzypce), nastrój poranka, utwór instrumentalny. Dodaj trzy warianty opisu do wypróbowania, od najbardziej konkretnego do najluźniejszego.",
       "dlaczego": "Opisujesz cel, długość i nastrój, więc dostajesz opis, który da się od razu wpisać w narzędzie."
     },
     {
-      "slabo": "Czy mogę użyć tej piosenki w reklamie?",
+      "slabo": "czy muzykę zrobioną przez AI mogę dać do reklamy?",
       "lepiej": "Wygenerowałem utwór w narzędziu do muzyki AI i chcę użyć go w płatnej reklamie na Facebooku. Przygotuj listę rzeczy do sprawdzenia w regulaminie narzędzia i planie subskrypcji: licencja komercyjna, prawa do utworu, ograniczenia platform. Zaznacz, które odpowiedzi muszę potwierdzić u producenta, bo prawo i regulaminy się zmieniają.",
       "dlaczego": "Prosisz o listę do sprawdzenia i o zaznaczenie niepewności, więc nie opierasz reklamy na domyśle."
     }

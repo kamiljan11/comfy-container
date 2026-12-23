@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile kosztuje bilet miesięczny w Rzeszowie?",
+      "slabo": "Ile teraz kosztuje bilet miesięczny w Rzeszowie?",
       "lepiej": "Planuję budżet na przyszły miesiąc i potrzebuję aktualnej ceny biletu miesięcznego komunikacji miejskiej w Rzeszowie. Jeśli nie masz dostępu do wyszukiwania i nie masz pewności, że dane są aktualne, powiedz to wprost i wskaż, gdzie sprawdzić oficjalną cenę. Odpowiedz w dwóch zdaniach.",
       "dlaczego": "Prosisz o przyznanie się do niepewności, więc AI nie poda nieaktualnej ceny jak faktu."
     },
     {
-      "slabo": "Jakie są przepisy o zwolnieniu lekarskim?",
+      "slabo": "jakie są teraz zasady zwolnień lekarskich dla pracowników?",
       "lepiej": "Prowadzę małą firmę i zastanawiam się nad zasadami zwolnień lekarskich pracowników. Przepisy się zmieniają, więc podaj, do kiedy sięga Twoja wiedza, i oddziel to, co jest stałe, od tego, co trzeba sprawdzić w aktualnym źródle. Wypunktuj, najwyżej sześć punktów.",
       "dlaczego": "Prosisz o datę wiedzy i podział na stałe i zmienne, więc wiesz, co sprawdzić."
     }

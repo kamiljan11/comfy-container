@@ -8,12 +8,12 @@
   "przyAi": "AI is good with CSV files: it tidies, merges and reshapes them. But check the encoding of accented characters and the separator, because that is where an import into an older system most often breaks.",
   "prompty": [
     {
-      "slabo": "We'll move the data from our old program.",
+      "slabo": "how do I move data from an old program to a new system",
       "lepiej": "My company's old program exports data to CSV and I want to move it to a new system. Write questions for the contractor: how will you load the file, what will you do with faulty rows, and how will you check that the number of records matches. Questions in bullet points, understandable for a non-technical person.",
       "dlaczego": "Questions about faulty rows and a count check protect the data."
     },
     {
-      "slabo": "Why is the data on the site from yesterday?",
+      "slabo": "why is the data on our site always from yesterday?",
       "lepiej": "The data on our site is always from the previous day. I'm a tech lead and I suspect the file exchange happens once a day. Describe how to check the frequency of the exchange and whether it can be replaced with a direct connection (an API). Present the advantages and risks of both solutions.",
       "dlaczego": "You describe the symptom and ask for a comparison."
     }

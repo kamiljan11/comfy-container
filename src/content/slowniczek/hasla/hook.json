@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy da się to zautomatyzować?",
+      "slabo": "Zrób, żeby testy same się odpalały przed każdym commitem",
       "lepiej": "Pracuję z AI nad repozytorium firmowej aplikacji i za każdym razem zapominam uruchomić testy przed zapisem zmian. Zaproponuj hooka, który uruchomi testy automatycznie przed commitem i zatrzyma zapis, gdy coś padnie. Zależy mi, żeby komunikat błędu był czytelny, więc pokaż konfigurację i przykładowy komunikat.",
       "dlaczego": "Opisujesz moment uruchomienia i oczekiwany komunikat, więc hook jest konkretny."
     },
     {
-      "slabo": "Nie chcę, żeby AI kasowało pliki.",
+      "slabo": "co zrobić, żeby agent AI nie skasował mi ważnych plików?",
       "lepiej": "Jestem liderem zespołu, który pracuje z agentem AI na kodzie, i boję się, że kiedyś skasuje coś ważnego. Zaproponuj hooka, który przed każdym poleceniem usuwającym pliki sprawdza ścieżkę i blokuje ją poza folderem projektu. Zależy mi na regule, którą każdy w zespole zrozumie, więc dołącz opis w trzech zdaniach.",
       "dlaczego": "Wskazujesz warunek blokady i prosisz o opis, więc zespół rozumie regułę."
     }

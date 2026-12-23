@@ -8,17 +8,17 @@
   "przyAi": "An AI summary can leave out or get a detail wrong, such as an amount or a deadline. When a decision depends on it, check those parts in the original text.",
   "prompty": [
     {
-      "slabo": "Summarize this.",
+      "slabo": "sum up this email from my accountant",
       "lepiej": "Below I am pasting a two-page email from my accountant. Summarize it in five points: what I have to do, by when and how much it costs. I want nothing to slip through, so mark the places you are not sure about. Use plain language and do not quote whole sentences.",
       "dlaczego": "You say what matters and in what form, so the summary is useful."
     },
     {
-      "slabo": "Sum up the email.",
+      "slabo": "what does this customer want in their complaint?",
       "lepiej": "I am pasting an email from a customer with a complaint. In three sentences, write what the customer wants, what upset them and what tone to choose in the reply. Below that, suggest two sentences I can start the reply with.",
       "dlaczego": "You ask for specific elements, so the summary leads to action."
     },
     {
-      "slabo": "Read the contract for me.",
+      "slabo": "sum up this shop lease and show me the catches",
       "lepiej": "I am pasting a lease for the premises of my small shop. Summarize it in a table: rent, term, notice, penalties and extra charges, with clause numbers. Mark provisions that may be unfavorable to the tenant. Remember this is a reading aid, not legal advice.",
       "dlaczego": "You give categories and ask for clause numbers, so it is easy to check in the original."
     }

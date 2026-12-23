@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zapisz dane o klientach.",
+      "slabo": "zapisz mi kontakty do klientów w formacie JSON",
       "lepiej": "Prowadzę małą firmę i mam trzy kontakty do klientów: imię, telefon, miasto. Zapisz je w formacie JSON jako listę, w której każda osoba ma te same nazwy pól. Zależy mi, żeby plik dał się wczytać w aplikacji bez poprawek, więc sprawdź cudzysłowy i przecinki.",
       "dlaczego": "Prosisz o spójne nazwy pól i sprawdzenie składni, więc plik się wczyta."
     },
     {
-      "slabo": "Plik JSON się nie wczytuje.",
+      "slabo": "mój plik konfiguracji wywala błąd „Unexpected token”, co jest źle?",
       "lepiej": "Moja aplikacja nie wczytuje pliku konfiguracji i wyświetla błąd 'Unexpected token'. Wklejam niżej plik. Znajdź błąd składni i podaj poprawioną wersję całego pliku, a pod spodem wyjaśnij prostym językiem, co było nie tak.",
       "dlaczego": "Prosisz o cały poprawiony plik i wyjaśnienie, więc rozumiesz przyczynę."
     },
     {
-      "slabo": "Przerób tekst na JSON.",
+      "slabo": "zrób z tych maili JSON z danymi klientów",
       "lepiej": "Wklejam niżej cztery maile z zapytaniami o ofertę. Wyciągnij z każdego dane i zapisz je jako JSON z polami: nazwa firmy, osoba, temat, termin. Jeśli czegoś brakuje, wpisz null. Zależy mi, żeby wynik był gotowy do wczytania do arkusza.",
       "dlaczego": "Podajesz pola i zasadę dla braków, więc wynik jest przewidywalny."
     }

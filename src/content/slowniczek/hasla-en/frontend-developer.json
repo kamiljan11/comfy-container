@@ -8,17 +8,17 @@
   "przyAi": "AI quickly generates the look of a page, but it often breaks it on a phone or ignores accessibility. For an important project, it is good to have someone who knows frontend review the result and check it on a few devices.",
   "prompty": [
     {
-      "slabo": "The site is ugly.",
+      "slabo": "how do I refresh my old clinic website so it looks good on phones?",
       "lepiej": "I run a physiotherapy clinic and my site looks old, while clients mostly visit from phones. Describe what a frontend developer can do to refresh it, and write a half-page brief: what to change, what to keep, how it should read on a phone. Plain language, no technology names.",
       "dlaczego": "You give the context and the audience of the site, so the brief is specific."
     },
     {
-      "slabo": "Who will do it?",
+      "slabo": "what's the difference between frontend and backend in my quote?",
       "lepiej": "I got a quote with frontend and backend items and I do not know which work belongs to what. Explain, using a booking form as the example, what a frontend developer does and what a backend developer does. Make a table with two columns and five rows that I can show to the contractor.",
       "dlaczego": "The table format and the example make the result useful right away."
     },
     {
-      "slabo": "The form does not work.",
+      "slabo": "my contact form won't send and shows nothing, please help",
       "lepiej": "My contact form does not send messages, and the page shows no message at all. Describe how to check whether the problem is on the page or on the server, and which screenshots to send to the developer. Steps for a non-technical person, six at most.",
       "dlaczego": "You state the level of knowledge and the goal, so you get steps you can do yourself."
     }

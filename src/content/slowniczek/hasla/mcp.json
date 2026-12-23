@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Podłącz AI do naszego CRM.",
+      "slabo": "Jak dać AI dostęp do naszego CRM przez MCP?",
       "lepiej": "Prowadzę zespół sprzedaży i chcę, żeby asystent AI mógł odczytywać karty klientów z naszego CRM. Wyjaśnij, jak do tego użyć MCP i jakie uprawnienia dać, żeby tylko czytał, a niczego nie zmieniał. Opisz kroki w punktach i ostrzeż o dwóch największych ryzykach.",
       "dlaczego": "Cel i ograniczenie uprawnień są jasne, więc plan jest bezpieczny."
     },
     {
-      "slabo": "Niech AI wszystko robi samo.",
+      "slabo": "które firmowe narzędzia warto podłączyć do AI?",
       "lepiej": "Mam wiele narzędzi w firmie: kalendarz, pocztę i arkusze. Pomóż mi zdecydować, do których warto podłączyć AI przez MCP. Zrób tabelę: narzędzie, co AI mogłoby robić, co powinno zostać do mojej zgody. Zależy mi, żeby decyzje o wysyłaniu i usuwaniu zatwierdzał człowiek.",
       "dlaczego": "Z góry wskazujesz, co wymaga Twojej zgody, więc propozycja jest ostrożna."
     },
     {
-      "slabo": "Jakie narzędzia ma agent?",
+      "slabo": "Do jakich narzędzi masz teraz dostęp?",
       "lepiej": "Pracuję z agentem AI podłączonym do kilku serwerów MCP i nie wiem, co mu wolno. Wypisz w tabeli narzędzia, do których masz dostęp: nazwa, co robi, czy tylko czyta, czy może też zmieniać. Zaznacz te, które uważasz za ryzykowne, z jednym zdaniem powodu.",
       "dlaczego": "Prosisz o zestawienie z oceną ryzyka, więc widzisz, co kontrolować."
     }

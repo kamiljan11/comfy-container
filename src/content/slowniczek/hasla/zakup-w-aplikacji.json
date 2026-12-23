@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj płatności do aplikacji.",
+      "slabo": "jak pobierać miesięczną opłatę w aplikacji do nauki języka?",
       "lepiej": "Tworzę aplikację z kursem językowym, w której użytkownik ma kupić miesięczną subskrypcję. Wyjaśnij, czy płatność musi iść przez zakup w aplikacji w App Store i Google Play, co to oznacza dla ceny przez prowizję i co sprawdzić w aktualnych regulaminach sklepów. Zamiast stawek z pamięci wskaż, gdzie je znaleźć.",
       "dlaczego": "Prosisz o źródła i wpływ na cenę zamiast liczb z pamięci."
     },
     {
-      "slabo": "Czemu użytkownik widzi płatną funkcję?",
+      "slabo": "ktoś dostał zwrot pieniędzy, a dalej ma płatne funkcje, czemu?",
       "lepiej": "Aplikacja ma zakup w aplikacji, a zgłoszenia mówią, że niektórzy zachowują dostęp po zwrocie pieniędzy. Opisz, jak sklepy informują serwer o zwrotach i anulowaniach i jak serwer powinien na to reagować. Wynik jako lista kontrolna dla programisty, w której każdy punkt ma krótkie uzasadnienie.",
       "dlaczego": "Opisujesz problem i prosisz o listę z uzasadnieniami, więc programista dostaje konkretne zadania."
     }

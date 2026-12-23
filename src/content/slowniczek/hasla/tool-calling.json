@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co agent może zrobić?",
+      "slabo": "jakich narzędzi potrzebuje asystent do zapisywania klientów w kalendarzu?",
       "lepiej": "Buduję asystenta, który ma sprawdzać dostępność terminów w kalendarzu i zapisywać klientów. Prowadzę małą firmę usługową. Rozpisz, jakie narzędzia (tool calling) są potrzebne, które tylko czytają, a które zmieniają dane, i gdzie powinno być potwierdzenie przez człowieka. Format: tabela.",
       "dlaczego": "Rozróżniasz odczyt i zapis, więc ograniczasz ryzyko."
     },
     {
-      "slabo": "O co zapytać zespół?",
+      "slabo": "O co zapytać software house w sprawie narzędzi ich agenta?",
       "lepiej": "Software house buduje agenta, który korzysta z narzędzi. Napisz 5 pytań o tool calling: jakie narzędzia ma agent, jakie uprawnienia, co jest logowane i co się dzieje przy błędzie.",
       "dlaczego": "Pytania obejmują uprawnienia i logi."
     }

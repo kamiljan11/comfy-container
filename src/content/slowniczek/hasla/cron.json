@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcę co tydzień dostawać raport.",
+      "slabo": "jak ustawić, żeby co poniedziałek przychodził mi mail ze sprzedażą?",
       "lepiej": "Prowadzę sklep internetowy i co poniedziałek rano chcę dostawać mailem podsumowanie sprzedaży z ostatniego tygodnia. Pomóż mi to zaplanować: wyjaśnij, jak ustawić zadanie uruchamiane cyklicznie o ósmej w poniedziałki, i pokaż zapis harmonogramu z objaśnieniem. Najpierw zapytaj, na jakim serwerze to ma działać.",
       "dlaczego": "Opisujesz cel i rytm, a prośba o pytanie zamiast zgadywania serwera oszczędza poprawek."
     },
     {
-      "slabo": "Kopia zapasowa jest robiona?",
+      "slabo": "jak sprawdzić, czy kopia bazy naprawdę robi się co noc?",
       "lepiej": "W moim projekcie podobno jest zadanie robiące kopię bazy co noc, ale nikt nie wie, czy działa. Napisz mi krótką listę kroków, jak sprawdzić, czy to zadanie cron jest ustawione, kiedy ostatnio się uruchomiło i czy kopia da się odtworzyć. Zależy mi na prostym języku, bo nie jestem administratorem.",
       "dlaczego": "Prosisz o sprawdzenie i podajesz poziom wiedzy, więc kroki są wykonalne."
     }

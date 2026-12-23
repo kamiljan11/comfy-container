@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób własne GPT.",
+      "slabo": "Pomóż mi zrobić czat dla klientów mojej szkoły tańca",
       "lepiej": "Prowadzę małą szkołę tańca i chcę czat, który odpowiada na pytania klientów o grafik i ceny. Napisz mi instrukcję dla takiego własnego GPT: kim jest, o czym odpowiada, w jakim tonie (życzliwie, krótko), co robi, gdy nie zna odpowiedzi. Na końcu dopisz listę plików, które mam mu dać.",
       "dlaczego": "Prosisz o instrukcję z zakresem, tonem i zachowaniem na wypadek braku odpowiedzi."
     },
     {
-      "slabo": "Czym się różni ChatGPT od GPT?",
+      "slabo": "czym się różni GPT od ChatGPT?",
       "lepiej": "Słyszę „GPT” i „ChatGPT” zamiennie i nie rozumiem różnicy. Wytłumacz prostym językiem, co to jest GPT, a co ChatGPT. Dodaj, czy Claude albo Gemini to też GPT. Najwyżej 6 zdań, w punktach, bo przekażę to zespołowi.",
       "dlaczego": "Pytasz o konkretne pary pojęć i dajesz limit długości."
     }

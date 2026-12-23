@@ -7,17 +7,17 @@
   "przyAi": "When AI has access to a project, agree on which environment it works in. Try changes on the test one, because a command run in production touches real data and customers.",
   "prompty": [
     {
-      "slabo": "Change the price in the shop.",
+      "slabo": "how do I change a price in my shop without breaking anything?",
       "lepiej": "I want to change a product price in my shop but I am afraid I will break something. Explain in plain language whether I should do it first in a test environment, how to recognize it and how to check that the change works before customers see it. Up to five steps.",
       "dlaczego": "You ask how to do it safely, so you act on a copy first."
     },
     {
-      "slabo": "(to a software company) Where can I see it?",
+      "slabo": "write to the software company asking for a test version of my app",
       "lepiej": "Write a request to the software company for a link to the test environment with the latest version of my app and login details for a test account. Also ask how this environment differs from production. Polite, at most four sentences.",
       "dlaczego": "You ask for access and the differences, so you know whether what you are viewing is real."
     },
     {
-      "slabo": "What is what?",
+      "slabo": "what's the difference between the local, test and production address?",
       "lepiej": "My project has three addresses: local, test and production. Explain in plain language what each environment is for and who should use it. Answer with a table: name, purpose, who goes there, whether changes are dangerous.",
       "dlaczego": "A table with a risk column shows right away where it is fine to experiment."
     }

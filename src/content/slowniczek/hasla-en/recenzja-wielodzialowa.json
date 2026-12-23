@@ -8,12 +8,12 @@
   "przyAi": "Code written by AI and checked by the same model often passes without comments. A separate agent with a different task, for example security or data, starting with a clean context, will catch more.",
   "prompty": [
     {
-      "slabo": "Is this change safe?",
+      "slabo": "Check this login fix from several angles before we ship it",
       "lepiej": "I'm a team lead and we have a fix that touches login. Run a multi-department review: one reviewer looks at security, the second at data, the third at tests. Each should list its comments separately with line numbers. At the end, combine them into one list and mark what blocks the release. I paste the diff below.",
       "dlaczego": "You separate the perspectives and ask for a combined list of blockers, so the review is complete."
     },
     {
-      "slabo": "The reviewers keep repeating themselves.",
+      "slabo": "how do we stop reviewers writing the same comments over and over?",
       "lepiej": "On our team the reviewers write the same comments and miss other areas. Propose a split of the review into departments, with a short list of questions for each: security, data, performance, user. For each department, give three questions and a way to report findings.",
       "dlaczego": "You ask for a split and lists of questions, so the reviews complement each other."
     }

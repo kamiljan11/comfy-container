@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zacząć kodować z AI?",
+      "slabo": "od czego zacząć, żeby zrobić stronę z AI, jak nie programuję?",
       "lepiej": "Nie jestem programistą i chcę zbudować prostą stronę dla mojej pracowni ceramiki z pomocą AI. Mam Windows 11. Opisz krok po kroku, co zainstalować (edytor kodu), jak otworzyć w nim folder projektu i jak uruchomić podgląd strony. Przy każdym kroku napisz, co powinienem zobaczyć na ekranie, żebym wiedział, że poszło dobrze.",
       "dlaczego": "Podajesz poziom, system i cel, więc instrukcja jest dopasowana i da się ją sprawdzić."
     },
     {
-      "slabo": "AI zmieniło mi jakieś pliki.",
+      "slabo": "AI zmieniło mi aż sześć plików, jak to sprawdzić i cofnąć?",
       "lepiej": "Poprosiłem edytor z AI o dodanie formularza kontaktowego i okazało się, że zmienił sześć plików. Nie wiem, czy to normalne. Wyjaśnij, jak w edytorze obejrzeć, co dokładnie zmieniono (porównanie różnic), jak cofnąć wszystko albo jeden plik i jak sprawdzić, czy strona nadal się uruchamia.",
       "dlaczego": "Pytasz o oglądanie i cofanie zmian, więc zyskujesz kontrolę nad tym, co robi AI."
     }

@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak się przygotować na demo?",
+      "slabo": "O co zapytać po pokazie aplikacji od software house'u?",
       "lepiej": "Zlecam aplikację software house'owi i jutro mam sprint review. Jestem właścicielem firmy i nie znam szczegółów technicznych. Przygotuj mi listę 6 pytań do zadania po obejrzeniu demo, tak żeby od razu wiedzieć, czy to, co zobaczyłem, spełnia moje wymagania.",
       "dlaczego": "Dajesz kontekst i pytasz o listę, więc wchodzisz na spotkanie z gotowym planem."
     },
     {
-      "slabo": "Jak zareagować na demo?",
+      "slabo": "Napisz wiadomość do zespołu z uwagami do ekranu zamówienia",
       "lepiej": "Po sprint review zostały mi uwagi do ekranu zamówienia. Napisz mi wiadomość do zespołu z 3 punktami uwag w formie zadań: co jest, co ma być i dlaczego. Ton uprzejmy i konkretny, najwyżej 8 zdań.",
       "dlaczego": "Dajesz formę i limit, więc wiadomość trafia do zespołu bez poprawek."
     }

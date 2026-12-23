@@ -8,12 +8,12 @@
   "przyAi": "AI builds sites that look good but often skip photo descriptions, contrast and keyboard use. Put accessibility into the instruction and check the result with a screen reader or a contrast test.",
   "prompty": [
     {
-      "slabo": "Is my site accessible?",
+      "slabo": "how do I check whether my clothing shop is accessible to disabled people?",
       "lepiej": "I run an online clothing shop. Write a list of ten things I can check myself on my site for accessibility: photo descriptions, contrast, keyboard use, forms. For each, say how to check it in a minute, in plain language.",
       "dlaczego": "You ask for a short list you can carry out yourself."
     },
     {
-      "slabo": "Accessibility in the order.",
+      "slabo": "how do I require in the contract that our app be accessible?",
       "lepiej": "I am hiring a software company for a new app for customers. Write a clause for the requirements saying it must meet the WCAG guidelines at an agreed level (…), and a list of questions about how they will check it. Note that I will discuss the legal matters with a lawyer.",
       "dlaczego": "You ask for a ready clause and questions, and leave the legal questions to lawyers."
     }

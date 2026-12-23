@@ -8,12 +8,12 @@
   "przyAi": "AI can describe a photo you show it and prepare descriptions for a whole gallery. Read them yourself, though, because the model can get details wrong or skip what matters for your site.",
   "prompty": [
     {
-      "slabo": "Describe this photo.",
+      "slabo": "write alt text for a photo of a guesthouse room",
       "lepiej": "I run a guesthouse in the Bieszczady mountains in Poland and I am putting room photos on my site. The photo I attach shows a room with a wooden bed and a window facing the forest. Write alt text of up to 120 characters for a blind person: what is visible and what the mood is. Leave out the words “photo” and “image,” because the screen reader already announces that it is an image.",
       "dlaczego": "You give the purpose, the limit and the reason for the rule, so the description is useful for a screen reader."
     },
     {
-      "slabo": "Add descriptions to the photos.",
+      "slabo": "write alt text for the pottery photos in my shop",
       "lepiej": "I have a ceramics shop and 40 product photos. I paste a list of file names together with the name and color of each product. Prepare a short alt text for each in a table: file name, description. Describe the shape, color and use, relying only on the data provided. Mark those where you need to see the photo.",
       "dlaczego": "You provide the data and a table format, so each description is easy to check."
     }

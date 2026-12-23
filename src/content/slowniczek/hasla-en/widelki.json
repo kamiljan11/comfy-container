@@ -7,17 +7,17 @@
   "przyAi": "A quote for a project built with AI is rarely exact, because the result depends on trying and revising. With a range, ask what the upper limit depends on and which assumptions could be tested in a small pilot.",
   "prompty": [
     {
-      "slabo": "How much will it cost?",
+      "slabo": "what should I ask a contractor who quoted a price range?",
       "lepiej": "I'm ordering an app from a software company and I want a quote as a range. Write questions for the contractor: what they assume at the lower limit, what at the upper, and what information from me would narrow the range. Questions in bullet points, businesslike, without jargon.",
       "dlaczego": "Questions about assumptions turn a range into useful information."
     },
     {
-      "slabo": "The quote is too high.",
+      "slabo": "the app quote is too high for me, what can I cut?",
       "lepiej": "The quote for the app is over my budget. Point out the three features that raise the upper end of the range the most, and write what changes if I put them off to a second stage. Answer in a table with the approximate effect of each feature on cost.",
       "dlaczego": "Splitting into stages shows what weighs on the budget."
     },
     {
-      "slabo": "Is the upper limit the maximum?",
+      "slabo": "Write a question asking the contractor if the upper quote is the maximum",
       "lepiej": "I got a quote as a range and I want to know whether the upper limit is guaranteed. Write a polite question to the contractor: is this an estimate or a fixed amount, and what would exceed this limit. The message should be four sentences at most.",
       "dlaczego": "A direct question leaves no room for guessing."
     }

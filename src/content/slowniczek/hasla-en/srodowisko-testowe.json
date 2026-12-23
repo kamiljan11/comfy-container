@@ -8,12 +8,12 @@
   "przyAi": "Put changes made with AI on the staging environment first and click through them yourself. Generated code can seem to work well and break something only in use.",
   "prompty": [
     {
-      "slabo": "When will it be on the site?",
+      "slabo": "the contractor says the new feature is on staging, now what?",
       "lepiej": "I ordered a new feature in my shop and the contractor says it is on the staging environment. Explain in plain language what that means, how I should view it there and what to check before I agree to the release. Make a list of five things to click, including a test order.",
       "dlaczego": "You give the situation and ask for a checklist, so you can act right away."
     },
     {
-      "slabo": "Does it work yet?",
+      "slabo": "how do I test the new booking form the programmer sent?",
       "lepiej": "The programmer sent a link to the staging environment with a new booking form. Prepare a test scenario for me: what to click, what data to enter and what response to expect. Add three unusual cases, such as an empty form. Put the result in a table with a column for my notes.",
       "dlaczego": "You ask for a scenario with unusual cases, so the test is thorough."
     }

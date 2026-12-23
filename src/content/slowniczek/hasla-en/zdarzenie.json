@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI for an automation, name the event that should start it and say what to do when the reaction fails. Then the AI does not have to guess when and how the automation should run.",
   "prompty": [
     {
-      "slabo": "Make an order automation.",
+      "slabo": "make the customer get an email and me a text after an order",
       "lepiej": "I run an online shop. When a customer places an order, I want them to get a confirmation email automatically and me to get a text message. Describe this automation as one event and two reactions, and say what should happen if the email does not go out. Use plain language, because I'll set this up in a no-code tool.",
       "dlaczego": "You name the event, the reactions and the failure case, so the plan is complete."
     },
     {
-      "slabo": "Add a button.",
+      "slabo": "how do I log clicks on a “Call” button in a spreadsheet?",
       "lepiej": "I have a simple business card site and I want a “Call” button that, when clicked, records in a spreadsheet that someone clicked. Explain what the event is here and what happens after it, in four steps. Also write how to test that the click really gets recorded.",
       "dlaczego": "You ask for a split into event and reaction, plus a test, so you can check the result."
     }

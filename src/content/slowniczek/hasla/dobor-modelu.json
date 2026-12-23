@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Użyj najlepszego modelu do wszystkiego.",
+      "slabo": "Jaki model AI wybrać do sortowania i streszczania zgłoszeń klientów?",
       "lepiej": "Buduję w zespole automat, który co dzień przetwarza kilkaset zgłoszeń od klientów: klasyfikuje je i streszcza. Pomóż mi dobrać model do tego zadania. Zaproponuj, co oddać małemu, tanim modelowi, a co większemu, i jak sprawdzić jakość na dwudziestu przykładach. Odpowiedz w tabeli: krok, model, powód.",
       "dlaczego": "Rozbijasz zadanie na kroki, więc każdy dostaje model dopasowany do trudności."
     },
     {
-      "slabo": "Dlaczego to tyle kosztuje?",
+      "slabo": "jak obniżyć rachunek za AI w naszej aplikacji?",
       "lepiej": "Rachunek za AI w naszej aplikacji wzrósł trzykrotnie, a używamy jednego dużego modelu do każdego zapytania. Przeanalizuj wklejone niżej przykłady zapytań i wskaż, które można przenieść na mniejszy model bez utraty jakości. Zależy mi na oszczędności, ale odpowiedzi dla klientów mają zostać równie dobre. Podaj listę z uzasadnieniem.",
       "dlaczego": "Podajesz granicę jakości i materiał, więc oszczędność nie odbywa się kosztem klienta."
     }

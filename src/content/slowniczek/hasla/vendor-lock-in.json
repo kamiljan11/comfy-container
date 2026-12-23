@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Użyjmy tej platformy.",
+      "slabo": "czy po wyborze platformy low-code da się z niej odejść?",
       "lepiej": "Jestem tech leadem. Rozważamy platformę low-code do aplikacji firmowej. Oceń ryzyko vendor lock-in: co byłoby trudne do przeniesienia (dane, logika, użytkownicy), jaki jest koszt wyjścia i co zrobić już teraz, żeby go ograniczyć. Odpowiedz tabelą z oceną niskie, średnie, wysokie.",
       "dlaczego": "Prosisz o ocenę i środki zaradcze, więc decydujesz z otwartymi oczami."
     },
     {
-      "slabo": "Czy da się to zmienić później?",
+      "slabo": "Czy dostanę kod, jeśli zrezygnuję z platformy wykonawcy?",
       "lepiej": "Zamawiamy aplikację w software housie i wybrali swoją własną platformę. Napisz pytania o możliwość odejścia: czy dostanę kod i dane, w jakim formacie, czy kod działa poza ich platformą i ile kosztuje przekazanie. Pięć pytań, rzeczowo.",
       "dlaczego": "Pytasz o wyjście przed podpisaniem, więc znasz koszt zmiany dostawcy z góry."
     }

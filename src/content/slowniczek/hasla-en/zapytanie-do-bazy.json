@@ -8,12 +8,12 @@
   "przyAi": "AI readily writes SQL queries, but it cannot see your data or the size of your tables. Before you run a query that changes data, ask for an explanation of what it will do, and try it on a copy.",
   "prompty": [
     {
-      "slabo": "Write a query that shows the customers.",
+      "slabo": "write SQL that shows customers with more than two orders",
       "lepiej": "I have an online shop with the tables “customers” (id, email) and “orders” (id, customer_id, order_date, amount). I want a list of customers who placed more than two orders in the last 90 days, because I'll send them a thank-you. Write the SQL query for PostgreSQL and explain in plain language what each part does. The result should contain the email and the number of orders, largest first.",
       "dlaczego": "You give the tables, columns, goal and shape of the result, so the AI does not have to guess."
     },
     {
-      "slabo": "The orders page loads slowly.",
+      "slabo": "why does the order list in my shop load so slowly?",
       "lepiej": "I run a small shop and the order list in the admin panel takes over ten seconds to load. I'm pasting below the query that feeds it and the table description. Point out possible causes (for example a missing index, fetching all columns) and suggest a fix together with a way to check whether it helped. Write it so I can pass it to a developer.",
       "dlaczego": "You supply material to analyze and ask for a way to check, so the diagnosis can be verified."
     }

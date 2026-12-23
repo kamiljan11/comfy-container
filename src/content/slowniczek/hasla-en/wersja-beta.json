@@ -8,12 +8,12 @@
   "przyAi": "New features in AI tools often appear as beta and may work differently from the description or disappear. Before you build work on them, save the result outside the tool and check the maker's help pages to see what is in beta.",
   "prompty": [
     {
-      "slabo": "Can I use this beta feature?",
+      "slabo": "can I use a beta feature on client documents?",
       "lepiej": "I run a small translation agency, and the AI tool I use has introduced a feature labeled beta. I want to use it on client documents. Explain what beta usually means, what risks come with other people's documents, and how to test the feature safely on sample text. Make a short checklist I can decide from.",
       "dlaczego": "You name the kind of documents and ask for a checklist, so you get a tool for the decision."
     },
     {
-      "slabo": "Let's release it fast.",
+      "slabo": "How do I let gym customers try out our app?",
       "lepiej": "A contractor and I are building a booking app for my gym, and I want to give it to twenty regular customers to try as a beta version. Suggest how to choose them, how to collect feedback (one place, a simple form), and what to tell them at the start so they know they may hit bugs. Write a short invitation in a warm tone, up to 100 words.",
       "dlaczego": "Describing the goal and the length gives you text that is ready to send."
     }

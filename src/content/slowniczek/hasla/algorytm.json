@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób algorytm do wyceny.",
+      "slabo": "Pomóż mi ułożyć sposób wyceny sprzątania mieszkań.",
       "lepiej": "Prowadzę firmę sprzątającą i wycenę liczę dziś ręcznie: cena zależy od metrażu, liczby okien i tego, czy klient chce dojazdu poza miasto. Opisz algorytm wyceny w numerowanych krokach, zwykłym językiem, z przykładem dla mieszkania 60 m2 i 8 okien. Pytaj mnie, jeśli brakuje reguł. Gdy je zatwierdzę, dopiero wtedy napiszemy z tego program.",
       "dlaczego": "Prosisz o kroki do zatwierdzenia przed kodem, więc błędy w regułach wychodzą, zanim powstanie program."
     },
     {
-      "slabo": "Jak działa algorytm Google?",
+      "slabo": "Jak działa algorytm Google i czemu moja strona jest tak nisko?",
       "lepiej": "Jestem właścicielem małego sklepu i chcę zrozumieć, dlaczego moja strona jest nisko w wynikach wyszukiwania. Wyjaśnij prostym językiem, co to znaczy, że wyniki układa algorytm, co o nim wiadomo ze źródeł publicznych, a czego nie wie nikt poza firmą. Podaj trzy rzeczy, na które realnie mam wpływ.",
       "dlaczego": "Prosisz o oddzielenie tego, co wiadomo, od tego, co nieznane, więc AI rzadziej zmyśla szczegóły."
     }

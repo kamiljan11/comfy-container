@@ -7,12 +7,12 @@
   "przyAi": "When an AI app gains many users, one server may not be enough. Asking about a load balancer shows whether the contractor is thinking about heavier load or only about the fact that it works in a test.",
   "prompty": [
     {
-      "slabo": "The site crashes when traffic is higher.",
+      "slabo": "my shop crashes when lots of people visit, what can we do?",
       "lepiej": "I run a store whose website freezes when traffic is higher than usual. Explain whether we need a load balancer. Also write questions for the contractor: how many servers, how they check that the servers are working, and what happens when one goes down. Answer in bullet points and plain language.",
       "dlaczego": "The questions check whether the system has spare capacity, not just a name."
     },
     {
-      "slabo": "We want to avoid downtime.",
+      "slabo": "how do we update the app without the site going down?",
       "lepiej": "I'm an architect and I want to update the application without taking the site down. Suggest a setup with a load balancer and at least two servers, where we update one at a time. Describe the deployment steps and what to check after each one, in a table.",
       "dlaczego": "The goal (no downtime) determines the setup and the steps."
     }

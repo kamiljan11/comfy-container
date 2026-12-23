@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to bezpieczne w chmurze?",
+      "slabo": "czy mogę bezpiecznie trzymać dokumenty pacjentów w chmurze?",
       "lepiej": "Prowadzę gabinet i chcę trzymać dokumenty pacjentów w usłudze w chmurze. Wymień pytania, które mam zadać dostawcy: gdzie fizycznie są dane, kto ma do nich dostęp, jak szyfrowane, co się dzieje przy rezygnacji. Dopisz, że szczegóły zgodności z RODO sprawdzę z prawnikiem. Prostym językiem, w punktach.",
       "dlaczego": "Zaznaczasz, że prawną ocenę zostawisz prawnikowi, więc AI nie udaje, że ją zastępuje."
     },
     {
-      "slabo": "Co to jest chmura?",
+      "slabo": "wytłumacz mojej mamie, gdzie są jej zdjęcia z chmury",
       "lepiej": "Moja mama pyta, gdzie są jej zdjęcia, skoro telefon jest nowy, a wszystko się odnalazło. Wytłumacz to tak, jakbyś mówił do osoby starszej, w pięciu krótkich zdaniach, z przykładem z biblioteki lub banku. Na końcu napisz jedną rzecz, na którą powinna uważać.",
       "dlaczego": "Opisujesz odbiorcę i długość, więc wyjaśnienie nadaje się do przekazania dalej."
     }

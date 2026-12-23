@@ -7,17 +7,17 @@
   "przyAi": "AI will quickly suggest a patch for a bug, but haste risks new bugs. Ask what exactly was changed and whether a full fix will follow, because a hotfix is meant to be only temporary.",
   "prompty": [
     {
-      "slabo": "Fix it fast, customers are complaining.",
+      "slabo": "The order button stopped working, help me fix it quickly",
       "lepiej": "In production the order button stopped working and customers are writing in. I want the smallest possible fix, with no new features added. Point out the cause, propose a hotfix in as few lines as possible and write how to check that it works. Plan first, then code.",
       "dlaczego": "You ask for a minimal change and a way to verify it, so the fix is safe."
     },
     {
-      "slabo": "Was that a full fix?",
+      "slabo": "What should I ask the team after a quick fix to the system?",
       "lepiej": "After the last hotfix the system works again, but I suspect it is only a temporary workaround. Write me a list of questions for the team: what exactly was changed, what was not solved and when we plan a full fix with tests. Five questions, each in one sentence.",
       "dlaczego": "The questions separate a quick patch from a real fix."
     },
     {
-      "slabo": "Payments aren't going through.",
+      "slabo": "Write to the software company that card payments are not working",
       "lepiej": "I am a shop owner and for the last hour card payments have been failing. Write a short message to the software company: describe the symptom and when it started, and ask for a hotfix and for a report on what happened once it is over. Businesslike tone, five sentences at most.",
       "dlaczego": "The symptom, the time and the expectation are in one message, so the team can act right away."
     }

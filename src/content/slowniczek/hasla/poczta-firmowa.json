@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę mieć maila firmowego.",
+      "slabo": "jak założyć maila z nazwą firmy?",
       "lepiej": "Prowadzę jednoosobową firmę stolarską i piszę do klientów z prywatnego adresu na darmowym serwisie. Chcę adres z nazwą firmy, na przykład biuro@mojastolarnia.pl. Porównaj proste sposoby, żeby go mieć (poczta u firmy, która trzyma moją stronę, albo duży dostawca poczty), z wadami i zaletami każdego. Napisz, gdzie sprawdzić aktualny cennik. Pisz bez żargonu.",
       "dlaczego": "Podajesz sytuację i prosisz o porównanie, więc łatwo wybierzesz rozwiązanie."
     },
     {
-      "slabo": "Moje maile trafiają do spamu.",
+      "slabo": "Czemu moje oferty z firmowego maila wpadają do spamu?",
       "lepiej": "Wysyłam oferty z adresu firmowego i odbiorcy mówią, że trafiają do spamu. Mam pocztę u firmy, która trzyma moją stronę. Wypisz po kolei, co sprawdzić: ustawienia przy nazwie strony, które potwierdzają, że wiadomości pochodzą ode mnie, treść wiadomości i liczbę odbiorców naraz. Do każdego punktu napisz, gdzie to zobaczyć w panelu i co zrobić, gdy coś jest nie tak.",
       "dlaczego": "Prosisz o listę kontrolną z miejscem sprawdzenia, więc dostajesz kroki do wykonania."
     }

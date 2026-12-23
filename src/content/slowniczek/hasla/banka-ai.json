@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy AI to bańka?",
+      "slabo": "Czy AI to bańka i czy to niedługo pęknie?",
       "lepiej": "Mam małą firmę szkoleniową i zastanawiam się, czy kupić roczny abonament narzędzia AI, bo czytam o bańce AI. Wyjaśnij prostym językiem, co znaczy bańka na rynku, jakie są argumenty za tym, że to bańka, a jakie przeciw. Na końcu daj mi trzy pytania, które powinienem sobie zadać przed zakupem. Odpowiedź w maksymalnie 200 słowach.",
       "dlaczego": "Podajesz swoją sytuację i prosisz o argumenty obu stron, więc dostajesz rozeznanie zamiast jednej opinii."
     },
     {
-      "slabo": "Co jak ta firma upadnie?",
+      "slabo": "Co zrobić, jeśli firma od naszego narzędzia AI upadnie?",
       "lepiej": "Cały mój zespół korzysta z jednego narzędzia AI i obawiam się, że jego dostawca może upaść albo mocno podnieść ceny. Przygotuj listę kontrolną na jedną stronę: co mam zapisywać i eksportować, jak sprawdzić zamienniki i po czym poznam, że czas zmienić narzędzie.",
       "dlaczego": "Opisujesz ryzyko i oczekiwany format, więc odpowiedź jest planem działania, a nie ogólnikiem."
     }

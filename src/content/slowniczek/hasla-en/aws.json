@@ -8,12 +8,12 @@
   "przyAi": "AI gives sample AWS setups, and a mistake in them can expose data publicly or run up a bill. Ask for a version with minimal permissions and a cost alert, and keep keys out of the chat.",
   "prompty": [
     {
-      "slabo": "Deploy this on AWS.",
+      "slabo": "What does hosting a small app on AWS cost, and what for?",
       "lepiej": "I own a small company and my software company suggested hosting the app on AWS. The app has about a hundred users a day. Explain in plain language what such a deployment usually includes (server, database, files), what the monthly costs will be made of, and what to ask the contractor so there are no surprises on the invoice.",
       "dlaczego": "The scale and the request for questions to the contractor give you a list for the conversation, not just a definition."
     },
     {
-      "slabo": "What is S3?",
+      "slabo": "what is this S3 thing and are files safe there?",
       "lepiej": "In the client's IT requirements I read that files must go to S3 in the Frankfurt region. I am a project manager and not a technical person. Explain what S3 is, why the region matters for the data of EU customers, and which three questions to ask the team to make sure the files are not publicly accessible.",
       "dlaczego": "You give your role and the exact line from the requirements, so you get questions for your own project."
     }

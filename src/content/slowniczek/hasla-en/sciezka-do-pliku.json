@@ -8,12 +8,12 @@
   "przyAi": "When an AI asks for a path or gives you one, check where it is counted from. On Windows you can copy it from File Explorer, and names with spaces should be put in quotation marks.",
   "prompty": [
     {
-      "slabo": "Where is this file?",
+      "slabo": "the program asks for a file path, where do I get it?",
       "lepiej": "I have a Windows laptop and on the desktop there is a folder called “Invoices 2026” with a file invoice.pdf in it. A program an AI built for me asks for the path to this file. Show me how to copy the path from File Explorer and what it should look like after pasting, also when the folder name has spaces.",
       "dlaczego": "You give the system and the exact place, so you get a ready-to-use path."
     },
     {
-      "slabo": "Error: file not found.",
+      "slabo": "The script says file not found, but the file is there",
       "lepiej": "I am running a script I got from an AI and I see the error “file not found”. The script should open the file data.csv, which sits in the same folder. Explain in plain language the difference between a relative and an absolute path, and show how to check which folder I am in when I run the script.",
       "dlaczego": "You describe where the file is, so the AI checks the most common cause: the wrong working folder."
     }

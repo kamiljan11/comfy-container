@@ -8,12 +8,12 @@
   "przyAi": "Payments are a place where you must not trust ready-made code from AI without checking it. Ask for an integration with a specific provider, set the keys in test mode and never paste production keys into the chat.",
   "prompty": [
     {
-      "slabo": "How do I take payments in my shop?",
+      "slabo": "which payment provider is best for a small online shop?",
       "lepiej": "I run a small shop and I sell mostly in Poland. Customers want to pay with BLIK, a card and a fast bank transfer. Compare two payment providers on payment methods, fees and payout times, and where you are not sure about current rates, say so plainly. Answer with a table and a short conclusion.",
       "dlaczego": "You ask for uncertain data to be marked openly, because providers' rates change."
     },
     {
-      "slabo": "Add payments to my app.",
+      "slabo": "I am ordering a shop, what should I ask the contractor about payments?",
       "lepiej": "I am commissioning a shop and I want to understand the offer. Explain in plain language how paying through a provider differs from handling cards yourself, and give five questions I should ask the contractor about payments. For each question, say what a good answer looks like and what a worrying one looks like.",
       "dlaczego": "Instead of code you ask for questions to the contractor, so you know what to check in the offer."
     }

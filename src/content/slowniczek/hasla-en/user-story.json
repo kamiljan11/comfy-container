@@ -7,12 +7,12 @@
   "przyAi": "A one-sentence description of a user's need is a good base for a request to AI. By describing who wants what and why, you give the model context, so it proposes a more fitting solution.",
   "prompty": [
     {
-      "slabo": "Make a customer panel.",
+      "slabo": "write user stories for a cleaning company customer panel",
       "lepiej": "I am ordering a panel for the customers of my cleaning company and I want to describe it with user stories. Write five user stories in the form: as a customer, I want ... so that ..., each with one acceptance criterion. Start by asking me what customers do today by email and phone.",
       "dlaczego": "You ask for questions and a fixed format, so the stories are real and consistent."
     },
     {
-      "slabo": "Are these good requirements?",
+      "slabo": "Rewrite these technical requirements as clear user stories.",
       "lepiej": "I am pasting below a list of requirements from a contractor, written in technical terms. Rewrite each as a user story: who, what they want and why. Mark the ones that cannot be converted because the goal is missing, and ask me for the missing information. At most one sentence per item.",
       "dlaczego": "A missing goal becomes visible, so you know right away what to ask about."
     }

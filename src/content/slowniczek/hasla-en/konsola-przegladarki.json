@@ -8,12 +8,12 @@
   "przyAi": "AI can't see your screen, so it will ask for the text of the error from the console. Copy the whole red message, with the file name and line number it gives. The network tab can also show login details and passwords, so don't paste those into a chat.",
   "prompty": [
     {
-      "slabo": "The site is not working.",
+      "slabo": "there's a red error in the console and my “Send” button does nothing, what do I do?",
       "lepiej": "I built a workshop sign-up page with AI, and nothing happens when I click “Submit”. I opened the browser console (F12) and I am pasting the whole red message below. Explain in plain language what it means, which file holds the cause and how to fix it. After the change, tell me what to check.",
       "dlaczego": "The whole message and a request for a check give a concrete diagnosis."
     },
     {
-      "slabo": "How do I open the console?",
+      "slabo": "how do I open the console in Chrome and find the error?",
       "lepiej": "I work on a Windows computer with the Chrome browser. AI asked me for an error from the console, and I have never opened it. Describe step by step how to open it, which tab to look in for errors and how to copy the message. Also add what not to paste into the chat if I see passwords there.",
       "dlaczego": "You give your system and browser, so the steps match your screen."
     }

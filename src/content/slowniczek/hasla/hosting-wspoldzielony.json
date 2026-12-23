@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten hosting wystarczy?",
+      "slabo": "Czy tani hosting udźwignie rezerwację wizyt na mojej stronie?",
       "lepiej": "Mam stronę wizytówkę mojego warsztatu na hostingu współdzielonym za kilkanaście złotych miesięcznie. Chcę dodać rezerwację wizyt online, którą zbudowała mi AI w nowoczesnym frameworku. Napisz prostym językiem, czy taki hosting zwykle to udźwignie i jakie pytania zadać dostawcy, zanim cokolwiek wgram.",
       "dlaczego": "Wskazanie typu hostingu i planowanej funkcji daje listę pytań, które oszczędzą nieudanego wdrożenia."
     },
     {
-      "slabo": "Zmień hosting.",
+      "slabo": "jak przenieść moją stronę firmową na inny hosting?",
       "lepiej": "Chcę przenieść stronę firmową z hostingu współdzielonego do innego dostawcy bez przerwy w działaniu. Nie jestem programistą. Przygotuj listę kontrolną: co skopiować, co zrobić z domeną i pocztą firmową, co sprawdzić po przeniesieniu. Dobry wynik to lista do odhaczania.",
       "dlaczego": "Wymienienie domeny i poczty zwraca uwagę na elementy, które najczęściej się zapomina."
     }

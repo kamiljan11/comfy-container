@@ -8,12 +8,12 @@
   "przyAi": "When AI tells you to change a config, ask for the file name, its folder and the exact line before and after the change. Keep passwords and keys in a separate file that you do not send with the code or paste into a chat.",
   "prompty": [
     {
-      "slabo": "Change the config.",
+      "slabo": "how do I change the name and email on my AI-made site?",
       "lepiej": "I have a site made with AI and I want to change its name and contact email, which the AI wrote in the configuration file. I'm not a programmer. Write how to find this file in the project folder, show the line before and after the change and tell me whether anything has to be restarted.",
       "dlaczego": "You ask for the line before and after, so you know exactly what you are changing."
     },
     {
-      "slabo": "Nothing works after the change.",
+      "slabo": "my app errors after changing settings, what's wrong here?",
       "lepiej": "I changed my application's settings file in YAML format, and after a restart an error appears. I'm pasting the file below (without passwords, I replaced them with the word PASSWORD) and the message. Check whether the syntax is correct, meaning indents, colons and quotation marks, and point to the line that breaks startup.",
       "dlaczego": "You hide the passwords and name the type of error, so the AI checks the syntax."
     }

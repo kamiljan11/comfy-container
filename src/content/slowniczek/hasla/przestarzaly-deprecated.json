@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw ostrzeżenie w konsoli.",
+      "slabo": "w konsoli mam ostrzeżenie „deprecated”, co z nim zrobić?",
       "lepiej": "Mam stronę zbudowaną z pomocą AI i w konsoli widzę ostrzeżenie, że pewna funkcja jest „deprecated”. Wklejam je niżej razem z fragmentem kodu. Wyjaśnij prostym językiem, co to ostrzeżenie znaczy, do kiedy stary sposób będzie działał i czym go zastąpić. Zaproponuj poprawkę zgodną z aktualną dokumentacją tej biblioteki.",
       "dlaczego": "Wklejasz ostrzeżenie i prosisz o aktualną dokumentację, więc nie dostajesz kolejnego starego rozwiązania."
     },
     {
-      "slabo": "Czy mogę dalej używać tego modelu?",
+      "slabo": "Model AI, którego używamy, ma być wyłączony. Co teraz?",
       "lepiej": "Moja firma ma automatyzację, która wysyła zapytania do jednego z modeli AI przez API. Dostałem mail, że ten model zostanie wycofany. Powiedz, jak sprawdzić termin wycofania w dokumentacji dostawcy i co przetestować po zmianie modelu, żeby odpowiedzi nadal były dobre. Podaj listę kroków.",
       "dlaczego": "Podajesz sytuację i prosisz o kroki, więc dostajesz plan zamiast ogólnej rady."
     }

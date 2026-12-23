@@ -7,12 +7,12 @@
   "przyAi": "When you tell the AI what to build, you are responsible for whether it works. Ask for small steps, run the result after each one and have the AI explain what it changed. Code that nobody understood is hard to fix later.",
   "prompty": [
     {
-      "slabo": "Write me an invoice program.",
+      "slabo": "Write me a simple program for making invoices",
       "lepiej": "I own a small renovation company and I do not program myself, but I want to build a simple invoicing program with AI. I want you to work step by step: first show a plan, then write code one piece at a time, and after each piece tell me in plain language how to check it. Before you start, ask me questions if anything is missing.",
       "dlaczego": "You ask for work in stages, so you can check each piece of code."
     },
     {
-      "slabo": "Fix this code.",
+      "slabo": "fix my function that sometimes gets the shipping cost wrong",
       "lepiej": "A friend and I run an online shop, and AI wrote our code. Below I paste a function that calculates shipping cost, and it sometimes gives the wrong amount. Find the cause, fix only that function and add two tests that check the boundary amounts. At the end list in three points what you changed, so I can review it before we deploy.",
       "dlaczego": "You limit the scope and ask for tests, so nothing changes silently."
     }

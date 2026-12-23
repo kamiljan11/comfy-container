@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czemu nie ma mnie w Google?",
+      "slabo": "Czemu mojej nowej strony nie widać w Google?",
       "lepiej": "Opublikowałem nową stronę firmy dwa tygodnie temu i nie widzę jej w Google. Napisz prostym językiem, co to jest Google Search Console, jak potwierdzić w nim własność strony i jak sprawdzić, czy konkretny adres został zaindeksowany. Podaj też, co zrobić, jeśli pokazuje, że nie jest.",
       "dlaczego": "Opisujesz sytuację i prosisz o kroki z narzędzia, więc dostajesz diagnozę zamiast ogólnych rad."
     },
     {
-      "slabo": "Przeanalizuj moje hasła.",
+      "slabo": "mam hasła z Search Console, co poprawić, żeby więcej klikali?",
       "lepiej": "Jestem właścicielem małego sklepu z ceramiką. Wklejam niżej eksport haseł z Google Search Console z liczbą wyświetleń i kliknięć. Wskaż pięć haseł, na które mam wyświetlenia, ale mało kliknięć, i zaproponuj, jak poprawić tytuły i opisy tych stron. Najpierw zapytaj, jeśli czegoś brakuje.",
       "dlaczego": "Wklejasz dane i określasz, czego szukasz, więc analiza opiera się na faktach."
     }

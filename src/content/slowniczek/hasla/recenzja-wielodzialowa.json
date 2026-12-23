@@ -10,12 +10,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy ta zmiana jest bezpieczna?",
+      "slabo": "Sprawdź pod różnymi kątami poprawkę w logowaniu, zanim ją wdrożymy",
       "lepiej": "Jestem liderem zespołu i mamy poprawkę dotykającą logowania. Przeprowadź recenzję wielodziałową: jeden recenzent patrzy na bezpieczeństwo, drugi na dane, trzeci na testy. Każdy ma osobno wypisać uwagi z numerem linii. Na końcu zbierz wspólną listę i oznacz, co blokuje wdrożenie. Diff wklejam niżej.",
       "dlaczego": "Rozdzielasz perspektywy i prosisz o zbiorczą listę blokad, więc recenzja jest kompletna."
     },
     {
-      "slabo": "Recenzenci się powtarzają.",
+      "slabo": "co zrobić, żeby recenzenci nie pisali w kółko tych samych uwag?",
       "lepiej": "W naszym zespole recenzenci piszą te same uwagi i przeoczają inne obszary. Zaproponuj podział recenzji na działy z krótkimi listami pytań dla każdego: bezpieczeństwo, dane, wydajność, użytkownik. Dla każdego działu podaj trzy pytania i sposób raportowania znalezisk.",
       "dlaczego": "Prosisz o podział i listy pytań, więc recenzje się uzupełniają."
     }

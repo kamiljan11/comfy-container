@@ -8,12 +8,12 @@
   "przyAi": "Before you paste a company document into a chat, check this setting and the rules of your plan. The safest thing is not to paste anything you do not want to leave the company.",
   "prompty": [
     {
-      "slabo": "Does the chat learn from my conversations?",
+      "slabo": "are my chats used for training and how do I turn that off?",
       "lepiej": "I use an AI chat to work on proposals for clients and I don't know whether the content of my conversations goes into training the model. Explain in plain language what a setting like “Improve the model for everyone” usually means, where to find it, and how it differs from deleting history. Note that details depend on the provider, and say which provider document to check.",
       "dlaczego": "You ask for the difference between turning off training and deleting history, which are easy to mix up."
     },
     {
-      "slabo": "What can I paste into the chat?",
+      "slabo": "What shouldn't I paste into a chat when writing client emails?",
       "lepiej": "I work at an accounting firm and I want AI to help me write emails to clients. List the kinds of information I should not paste into a chat even when training is turned off, and what to do instead, for example replace names with labels. Make a one-page cheat sheet for the team.",
       "dlaczego": "You ask for a cheat sheet for the team, so the rule reaches everyone and not only you."
     }

@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wypełnij ten formularz.",
+      "slabo": "przepisz dane z faktur do formularza w przeglądarce",
       "lepiej": "Pracuję w biurze rachunkowym i co tydzień przepisuję dane z faktur w PDF do formularza w przeglądarce. Otwórz dwie przykładowe faktury z folderu Testowe i wypełnij formularz, ale go nie wysyłaj. Zatrzymaj się przed przyciskiem Zatwierdź i pokaż mi, co wpisałeś. Chcę sprawdzić, czy robisz to poprawnie, zanim oddam Ci resztę.",
       "dlaczego": "Zatrzymanie przed wysłaniem sprawia, że pomyłka w klikaniu nic nie kosztuje."
     },
     {
-      "slabo": "Zrób zakupy.",
+      "slabo": "Sprawdź w sklepach, gdzie ekspres do kawy jest najtańszy",
       "lepiej": "Potrzebuję porównać ceny trzech modeli ekspresu do kawy w trzech sklepach internetowych. Otwórz strony tych sklepów, wpisz nazwy modeli w wyszukiwarkę każdego z nich i zapisz cenę oraz koszt dostawy w tabeli. Koszyk zostaw pusty i do moich kont się nie loguj. Jeśli strona poprosi o hasło albo płatność, przerwij i napisz mi o tym.",
       "dlaczego": "Granice działań i warunek przerwania ograniczają skutki pomyłki."
     }

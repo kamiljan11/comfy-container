@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Suma mi się nie zgadza.",
+      "slabo": "czemu formularz dodaje 3 i 4 osoby i wychodzi 34?",
       "lepiej": "Prowadzę małą firmę cateringową i mam formularz zamówień na stronie, zrobiony z pomocą AI. Pole „liczba osób” zamiast dodawać, skleja liczby: 3 i 4 dają 34. Wyjaśnij prostym językiem, jakiego typu dane przychodzą z formularza i jak zamienić je na liczby przed sumowaniem. Kod wklejam niżej.",
       "dlaczego": "Opis objawu z przykładem liczb pozwala AI od razu rozpoznać problem z typem."
     },
     {
-      "slabo": "Zrób tabelę klientów.",
+      "slabo": "Zrób tabelę klientów dla salonu fryzjerskiego z typami kolumn.",
       "lepiej": "Jestem właścicielką salonu fryzjerskiego i chcę trzymać klientów w arkuszu, a później w bazie. Dla każdej kolumny (imię, telefon, data wizyty, kwota, czy to pierwsza wizyta) wskaż typ danych i uzasadnij, na przykład czemu telefon to tekst. Wynik daj w tabeli: kolumna, typ, uzasadnienie.",
       "dlaczego": "Prosisz o uzasadnienie, więc uczysz się reguły i łatwiej wychwycisz pomyłkę."
     }

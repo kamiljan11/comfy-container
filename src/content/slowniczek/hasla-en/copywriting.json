@@ -8,12 +8,12 @@
   "przyAi": "AI writes smoothly but generically. For the text to sound like your company, give it the customer, their words, the price and your real advantages, and rework the finished draft yourself.",
   "prompty": [
     {
-      "slabo": "Write a sales text.",
+      "slabo": "write an enticing soy candle description for an online shop",
       "lepiej": "I sell handmade soy candles in a small online shop. My customers are mostly women aged 30 to 45 who buy gifts. Write a product description for the candle “Forest After Rain” in 80 to 100 words: what you smell when it burns, what it is made of, how many hours it burns (I'll fill that in) and why it makes a good gift. Warm tone, no exaggeration.",
       "dlaczego": "You give the customer, the product and the length, so the text has an audience and a goal."
     },
     {
-      "slabo": "Improve this text.",
+      "slabo": "improve my dance school website text so it is more inviting",
       "lepiej": "Below is text from my dance school's website. Read it as an adult who has never danced and fears being the worst in the group. Point to three places where the text puts people off or is vague, and rewrite them so they reassure and invite people to a trial class. Leave what is good.",
       "dlaczego": "You give the AI the role of the reader and ask for specific places, so the fixes have a purpose."
     }

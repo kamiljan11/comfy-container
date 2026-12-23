@@ -8,12 +8,12 @@
   "przyAi": "AI writes the content and suggests how to split recipients, but it does not know your customers from your database. Describe the groups in your own words and ask for a plan of several emails. You set up the sending and the consents in the tool yourself.",
   "prompty": [
     {
-      "slabo": "Make an email campaign.",
+      "slabo": "write me some holiday emails for my coffee shop customers",
       "lepiej": "I run a shop that sells coffee and I have about 800 addresses of people who signed up for the newsletter. I want to plan an email campaign before the holidays: three emails in two weeks. For each, give the goal, the subject line, a draft of up to 120 words and the sending day. The first should remind people of the order deadline, so be specific and keep a calm tone.",
       "dlaczego": "You give the list, the date and the number of emails, so you get a plan you can carry out."
     },
     {
-      "slabo": "Split my customers into groups.",
+      "slabo": "how should I group my coffee customers and what should I send them?",
       "lepiej": "Below is a description of my customers (no names or addresses): 40% buy once a quarter, 35% bought once and did not return, 25% are regular coffee subscribers. Suggest a split into three groups and briefly describe what to send each and how often. Justify the choice, so I can defend it to my business partner.",
       "dlaczego": "The data is anonymized, and the request for a justification gives arguments for the discussion."
     }

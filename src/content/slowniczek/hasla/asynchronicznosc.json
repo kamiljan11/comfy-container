@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dane się nie pokazują.",
+      "slabo": "Czemu lista produktów czasem jest pusta, a po odświeżeniu działa?",
       "lepiej": "Na mojej stronie lista produktów pobierana z serwera czasem pojawia się pusta, a po odświeżeniu jest dobrze. Jestem właścicielem sklepu i nie programuję. Wklejam niżej kod, który pobiera listę. Wyjaśnij prostym językiem, czy może chodzić o to, że strona nie czeka na odpowiedź serwera, i zaproponuj poprawkę z komentarzem przy każdej zmianie.",
       "dlaczego": "Podajesz objaw i prosisz o proste wyjaśnienie, więc dostajesz diagnozę i zrozumiałą poprawkę."
     },
     {
-      "slabo": "Co to jest async?",
+      "slabo": "Wytłumacz mi, co robią w kodzie async i await",
       "lepiej": "W kodzie od AI widzę słowa async i await. Jestem początkującym i chcę rozumieć, co robią. Wytłumacz to na przykładzie pobierania listy zamówień z serwera, w pięciu krótkich punktach. Na końcu napisz, co się stanie, jeśli serwer nie odpowie.",
       "dlaczego": "Prosisz o jeden przykład i o scenariusz awarii, więc zrozumiesz zarówno mechanizm, jak i ryzyko."
     }

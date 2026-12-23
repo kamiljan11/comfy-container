@@ -8,12 +8,12 @@
   "przyAi": "When AI proposes tables, ask for a few sample rows and check with them whether you can read from the data what you need, for example who has not paid this month.",
   "prompty": [
     {
-      "slabo": "Make a database for my business.",
+      "slabo": "how do I set up a sign-up and payment database for a dance school?",
       "lepiej": "I run a small dance school: participants sign up for classes, and I want to know who has paid for the month. Propose which tables and columns are needed for sign-ups and payments, and explain in plain language how the tables link together. Show it as three short tables with sample rows so I can see how it looks.",
       "dlaczego": "You describe what you want to know from the data, so the AI picks columns for that purpose."
     },
     {
-      "slabo": "What is in this database?",
+      "slabo": "explain to me what's in my shop's database",
       "lepiej": "I received the database schema for my store from a contractor: a list of tables with columns, which I paste below. Explain what each table stores and how they are connected. Point out anything you think is missing, for example order dates or payment status. Use plain language and examples.",
       "dlaczego": "You ask for gaps in the schema, so you also check the contractor's work."
     }

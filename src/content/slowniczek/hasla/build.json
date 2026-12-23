@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Build się wywalił.",
+      "slabo": "nie mogę opublikować strony, wyskakuje czerwony błąd, co robić?",
       "lepiej": "Zbudowałem z pomocą AI prostą stronę i przy próbie publikacji dostaję czerwony błąd. Nie jestem programistą. Poniżej wklejam cały komunikat. Wytłumacz prostym językiem, co się stało, co poprawić i jak sprawdzić, że poprawka zadziałała. Podaj kroki po kolei, po jednym zdaniu.",
       "dlaczego": "Wklejasz pełny komunikat i prosisz o kroki, więc dostajesz użyteczną naprawę."
     },
     {
-      "slabo": "Sprawdź, czy się buduje.",
+      "slabo": "sprawdzaj po każdej zmianie, czy projekt nadal się buduje",
       "lepiej": "Przed każdą zmianą w moim projekcie uruchom build i napisz, czy przeszedł. Jeśli nie, podaj w trzech zdaniach przyczynę i napraw ją. Zależy mi, żebym nie publikował zepsutej wersji. Na końcu daj krótkie podsumowanie, co zmieniłeś.",
       "dlaczego": "Prosisz o sprawdzanie przed publikacją i o podsumowanie."
     }

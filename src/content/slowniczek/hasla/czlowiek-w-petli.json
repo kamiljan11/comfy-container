@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Odpowiadaj klientom za mnie.",
+      "slabo": "odpisz moim klientom na te maile",
       "lepiej": "Prowadzę małą firmę i dostaję dziesiątki pytań od klientów. Przygotuj szkice odpowiedzi na maile wklejone niżej, ale niczego nie wysyłaj. Przy każdym szkicu zaznacz, czy jest coś, w czym nie jesteś pewien, żebym mógł to zatwierdzić albo poprawić. Ton uprzejmy, najwyżej cztery zdania.",
       "dlaczego": "Mówisz, kto zatwierdza, więc AI przygotowuje, a decyzja zostaje u Ciebie."
     },
     {
-      "slabo": "Posprzątaj ten folder.",
+      "slabo": "posprzątaj mi folder z plikami projektu",
       "lepiej": "Mam folder z setką plików projektu i chcę go uporządkować. Najpierw zaproponuj plan: które pliki przenieść, a które według Ciebie można usunąć, w tabeli z powodem. Niczego nie usuwaj ani nie przenoś, dopóki nie napiszę, które punkty akceptuję. Zależy mi, żeby nic ważnego nie zginęło.",
       "dlaczego": "Rozdzielasz plan od wykonania, więc nieodwracalne kroki czekają na Twoją zgodę."
     },
     {
-      "slabo": "Zrób to automatycznie.",
+      "slabo": "jak zautomatyzować tworzenie ofert dla klientów z pomocą AI?",
       "lepiej": "Mam w zespole proces, w którym AI generuje oferty dla klientów, a ja chcę go zautomatyzować. Zaproponuj, na których krokach powinien zostać człowiek: które decyzje są ryzykowne, a które rutynowe. Odpowiedz tabelą: krok, kto robi, dlaczego. Zakładam, że płatności i wysyłka do klienta zawsze potrzebują zatwierdzenia.",
       "dlaczego": "Z góry wskazujesz, co wymaga zatwierdzenia, więc AI planuje wokół tego."
     }

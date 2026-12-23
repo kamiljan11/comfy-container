@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj przykładowe dane.",
+      "slabo": "potrzebuję przykładowych produktów i zamówień do pokazu sklepu",
       "lepiej": "Pokazuję klientowi demo sklepu internetowego i potrzebuję danych testowych w formacie CSV: 30 produktów z cenami, 10 klientów i 15 zamówień. Nazwy i adresy mają być polskie i wymyślone, żeby nie pasowały do prawdziwych osób. Dodaj kilka przypadków brzegowych: bardzo długą nazwę produktu, cenę zero i zamówienie bez adresu.",
       "dlaczego": "Podajesz liczby, format i przypadki skrajne, więc dane naprawdę sprawdzają program."
     },
     {
-      "slabo": "Użyj danych mojej firmy do testów.",
+      "slabo": "jak przetestować panel zamówień bez używania prawdziwych danych klientów?",
       "lepiej": "Chcę przetestować nowy panel zamówień na realistycznych danych, ale mam tylko eksport prawdziwych klientów. Wyjaśnij, jak przygotować z niego dane testowe, zmieniając imiona, e-maile i telefony, i jak sprawdzić, że nic z oryginału nie zostało. Napisz to jako krótką listę kroków.",
       "dlaczego": "Prosisz o bezpieczny sposób przygotowania danych i o kontrolę końcową."
     }

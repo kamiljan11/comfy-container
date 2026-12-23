@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz tekst przycisku.",
+      "slabo": "jaki napis dać na przycisku rezerwacji zamiast „Wyślij”?",
       "lepiej": "Prowadzę salon fryzjerski i na stronie mam przycisk „Wyślij”. Napisz pięć lepszych tekstów dla przycisku, który prowadzi do rezerwacji wizyty. Każdy powinien mieć do czterech słów, zaczynać się od czasownika i mówić, co klient dostanie. Przy każdym dodaj jedno zdanie, kiedy pasuje najlepiej.",
       "dlaczego": "Ograniczenia długości i formy dają teksty do wstawienia od razu."
     },
     {
-      "slabo": "Sprawdź moją stronę.",
+      "slabo": "co zmienić na stronie warsztatu, żeby klienci częściej dzwonili?",
       "lepiej": "Wklejam niżej tekst mojej strony głównej. Jestem właścicielem warsztatu samochodowego, a chcę, żeby ludzie dzwonili po wycenę. Wskaż, gdzie na stronie brakuje jasnej zachęty do działania, i zaproponuj po jednym tekście w każdym z tych miejsc. Zaznacz, który powinien być głównym.",
       "dlaczego": "AI ma materiał, cel i prośbę o jedną główną zachętę, więc strona nie dostaje dziesięciu przycisków."
     }

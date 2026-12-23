@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wrzuć moją stronę na Vercel.",
+      "slabo": "jak wrzucić moją stronę w Next.js na Vercel?",
       "lepiej": "Zbudowałem z AI prostą stronę firmową w Next.js i trzymam ją na GitHubie. Chcę ją opublikować na Vercel pod własną domeną. Opisz krok po kroku, co kliknąć w panelu i co wpisać w zmiennych środowiskowych. Napisz też, jak obejrzeć zmianę pod adresem podglądu, zanim trafi na moją domenę. Jestem początkujący.",
       "dlaczego": "Podajesz, co masz i czego chcesz, więc dostajesz kroki dla swojej sytuacji."
     },
     {
-      "slabo": "Strona nie działa po wdrożeniu.",
+      "slabo": "Strona na Vercel zbudowała się, ale jest pusta. Czemu?",
       "lepiej": "Moja strona w Next.js zbudowała się na Vercel bez błędów, ale po wejściu widzę pustą stronę albo błąd. Wklejam niżej log budowania i treść błędu z przeglądarki. Wskaż trzy najbardziej prawdopodobne przyczyny, od najczęstszej, i jak sprawdzić każdą w panelu Vercel.",
       "dlaczego": "Log i błąd zawężają diagnozę, a prośba o kolejność daje plan sprawdzania."
     }

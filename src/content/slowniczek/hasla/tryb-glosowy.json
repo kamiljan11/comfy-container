@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Pogadajmy po angielsku.",
+      "slabo": "poćwicz ze mną angielski na głos, taki hotelowy",
       "lepiej": "Chcę ćwiczyć angielski w rozmowie na głos przed wyjazdem służbowym. Zagraj rolę recepcjonisty w hotelu w Londynie, mów powoli i prostymi zdaniami. Gdy popełnię błąd, popraw go krótko po mojej wypowiedzi, nie w jej trakcie. Zacznij od powitania.",
       "dlaczego": "Rola i zasada poprawiania sprawiają, że rozmowa jest ćwiczeniem, a nie testem."
     },
     {
-      "slabo": "Podaj mi przepis.",
+      "slabo": "podaj mi przepis na naleśniki, gotuję właśnie",
       "lepiej": "Gotuję i mam ręce w mące, więc rozmawiam z Tobą na głos. Poprowadź mnie przez przepis na naleśniki dla czterech osób. Podawaj jeden krok na raz, krótkimi zdaniami, i czekaj, aż powiem „dalej”. Na początku wymień składniki.",
       "dlaczego": "Prosisz o jeden krok na raz, więc nie zgubisz się w długim opisie."
     },
     {
-      "slabo": "Wyjaśnij mi umowę.",
+      "slabo": "Powiedz mi, co ważnego jest w mojej umowie najmu.",
       "lepiej": "Jadę samochodem i chcę usłyszeć, co ważnego jest w umowie najmu, którą wcześniej wgrałem. Powiedz to krótko, w pięciu zdaniach, bez numerów paragrafów, prostym językiem. Potem zapytaj, czy chcę szczegóły o którymś punkcie.",
       "dlaczego": "Dopasowujesz formę do słuchania, więc dostajesz krótkie zdania i pytanie na końcu."
     }

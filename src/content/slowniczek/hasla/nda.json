@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Mam podpisać NDA.",
+      "slabo": "Wytłumacz mi to NDA, zanim je podpiszę",
       "lepiej": "Software house przysłał mi NDA przed rozmową o moim projekcie. Wklejam jego treść niżej. Wyjaśnij prostym językiem, do czego mnie zobowiązuje, na jak długo i co jest wyłączone z poufności. Wskaż zapisy, o które warto dopytać prawnika. Przypomnij, że nie zastępujesz porady prawnej.",
       "dlaczego": "Prosisz o wyjaśnienie i pytania do prawnika, więc nie podpisujesz w ciemno."
     },
     {
-      "slabo": "Czy mogę wkleić dokumenty klienta do czatu?",
+      "slabo": "czy mogę wkleić ci umowę klienta, jeśli mamy NDA?",
       "lepiej": "Mam podpisane NDA z klientem i chcę, żeby AI pomogło mi streścić jego umowę. Wyjaśnij, na co zwrócić uwagę przed wklejeniem: co mówi mój zapis o poufności, jak wygląda przetwarzanie danych przez czat i jak zanonimizować nazwy. Listą, do sześciu punktów.",
       "dlaczego": "Pytasz o ryzyko przed wklejeniem, więc chronisz klienta i siebie."
     }

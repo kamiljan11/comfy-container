@@ -8,12 +8,12 @@
   "przyAi": "AI will write you a contact form that “sends emails,” but it will not check whether they reach the inbox. Ask for a test on several mailboxes and for a list of domain records to set.",
   "prompty": [
     {
-      "slabo": "Emails from the form do not arrive.",
+      "slabo": "why don't the emails from my website form reach me?",
       "lepiej": "I have a company site made with AI help. The contact form sends emails to me, but they are often missing from my inbox. My mail is with an ordinary provider. List the most likely causes (for example SPF, DKIM, DMARC, sending from the site's server) in the order to check, and say how to verify each without technical knowledge.",
       "dlaczego": "A description of what already works and where the problem is narrows the list of causes."
     },
     {
-      "slabo": "Set up email sending for me.",
+      "slabo": "how do I keep order confirmations out of customers' spam folders?",
       "lepiej": "I have an online shop and I want order confirmations to reach customers, not spam. Explain in plain language why you need a service for sending transactional email and which domain records to add. At the end, give a list of how to test delivery on several mailboxes.",
       "dlaczego": "The goal (order confirmations) and the request for a test give a plan, not just a setup."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czemu to tak wolno działa?",
+      "slabo": "czemu nasz czatbot tak długo odpisuje?",
       "lepiej": "Nasz czatbot na stronie odpowiada po kilku sekundach i klienci wychodzą. Napisz listę możliwych przyczyn opóźnienia w takim czatbocie, od najczęstszych: rozmiar modelu, długość odpowiedzi, wolne wyszukiwanie w dokumentach, sieć. Przy każdej dopisz, o co zapytać zespół. Prostym językiem, w tabeli.",
       "dlaczego": "Rozbijasz problem na przyczyny i pytania, więc wiesz, od czego zacząć."
     },
     {
-      "slabo": "Ustalmy szybkość w umowie.",
+      "slabo": "Jak zapisać w umowie, że aplikacja ma szybko odpowiadać?",
       "lepiej": "Ustalam z software housem warunki działania aplikacji z AI. Zależy mi, żeby użytkownik nie czekał zbyt długo. Zaproponuj, jak opisać oczekiwany czas odpowiedzi w umowie albo SLA: jaki czas mierzyć, w jakich warunkach i jak sprawdzić. Użyj miejsc na liczby (……), bo wartości ustalę sam.",
       "dlaczego": "Prosisz o szkielet zapisu z lukami na własne wartości."
     }

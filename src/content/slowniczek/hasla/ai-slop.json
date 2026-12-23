@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz post o mojej firmie.",
+      "slabo": "Napisz post o moim warsztacie rowerowym na stronę",
       "lepiej": "Prowadzę warsztat rowerowy w małym mieście i piszę post na stronę. Mam trzy prawdziwe fakty: naprawiam hulajnogi, robię przeglądy w dzień i mamy psa na zapleczu. Napisz post w trzech akapitach, ciepło i konkretnie, tylko na tych faktach, bez ogólników o pasji i jakości. Wypisz na końcu, czego nie wiesz i co muszę dopisać sam.",
       "dlaczego": "Dajesz prawdziwe fakty i zakaz ogólników przez wskazanie, co ma być w tekście, więc tekst nie jest slopem."
     },
     {
-      "slabo": "Czy ten tekst brzmi jak AI?",
+      "slabo": "co zrobić, żeby ten tekst o ogrodzie nie brzmiał jak z AI?",
       "lepiej": "Wklejam niżej tekst, który przygotowało AI dla mojego bloga o ogrodnictwie. Wskaż fragmenty brzmiące ogólnikowo i powtarzalnie, a dla każdego zaproponuj, jakiego konkretu z mojego ogrodu brakuje. Zadam ci potem pytania o szczegóły i dopiszę własne doświadczenia.",
       "dlaczego": "Prosisz o wskazanie miejsc bez konkretu, więc poprawiasz treść własnym doświadczeniem, a nie samym stylem."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaki model jest najlepszy?",
+      "slabo": "co to znaczy model 8B i 70B?",
       "lepiej": "Prowadzę biuro rachunkowe i chcę dla pracowników czatbota, który odpowiada na pytania o nasze procedury. Wyjaśnij w kilku zdaniach, co znaczy „model 8B” i „model 70B”, i jak rozmiar wpływa na jakość, szybkość i koszt. Na końcu podaj trzy pytania, które mam zadać dostawcy, zanim wybierze model.",
       "dlaczego": "Zadanie i cel są konkretne, więc dostajesz pytania, a nie suchą definicję."
     },
     {
-      "slabo": "Co to są otwarte wagi?",
+      "slabo": "wytłumacz mi, co to są otwarte wagi modelu",
       "lepiej": "Czytam, że nowy model ma „otwarte wagi”. Wytłumacz prostym językiem, co to znaczy i czym różni się od zwykłego modelu w chmurze. Napisz, co mogę dzięki temu zyskać jako mała firma, a co mnie może kosztować, na przykład sprzęt albo czas informatyka. Najwyżej 8 zdań.",
       "dlaczego": "Prosisz o plusy i minusy dla swojej sytuacji."
     }

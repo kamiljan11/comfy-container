@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy czat uczy się na moich rozmowach?",
+      "slabo": "czy moje rozmowy z czatem służą do trenowania i jak to wyłączyć?",
       "lepiej": "Używam czatu AI do pracy nad ofertami dla klientów i nie wiem, czy treść moich rozmów trafia do nauki modelu. Wyjaśnij prostym językiem, co zwykle oznacza ustawienie w rodzaju „Ulepszaj model dla wszystkich”, gdzie go szukać i czym różni się od usuwania historii. Zaznacz, że szczegóły zależą od dostawcy, i napisz, w którym dokumencie dostawcy to sprawdzić.",
       "dlaczego": "Prosisz o rozróżnienie wyłączenia trenowania i usunięcia historii, które łatwo pomylić."
     },
     {
-      "slabo": "Co mogę wkleić do czatu?",
+      "slabo": "Czego nie wklejać do czatu, pisząc maile do klientów?",
       "lepiej": "Pracuję w biurze rachunkowym i chcę, żeby AI pomagało mi pisać maile do klientów. Wypisz rodzaje informacji, których nie powinienem wklejać do czatu, nawet gdy trenowanie jest wyłączone, i co zamiast tego zrobić, na przykład zastąpić nazwiska oznaczeniami. Zrób z tego jednostronicową ściągawkę dla zespołu.",
       "dlaczego": "Prosisz o ściągawkę dla zespołu, więc zasada trafia do wszystkich, a nie tylko do Ciebie."
     }

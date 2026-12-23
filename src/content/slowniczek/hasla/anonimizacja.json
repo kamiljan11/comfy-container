@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wklejam umowę z klientem.",
+      "slabo": "jak usunąć dane osobowe z umowy, zanim ją tu wkleję?",
       "lepiej": "Chcę, żebyś pomógł mi streścić umowę z klientem, a wcześniej muszę zastąpić w niej dane osobowe. Zaproponuj sposób oznaczania: jakie symbole zamiast imion, firm, adresów, numerów PESEL i kont, tak żebym po odpowiedzi mógł je z powrotem podstawić. Dodaj listę elementów, które mimo to zdradzają osobę, na przykład rzadkie stanowisko.",
       "dlaczego": "Prosisz o schemat podmian z możliwością odwrócenia i o ostrzeżenie o pośrednich śladach."
     },
     {
-      "slabo": "Czy te dane da się jeszcze rozpoznać?",
+      "slabo": "Czy po usunięciu nazwisk da się jeszcze rozpoznać pacjentów?",
       "lepiej": "Prowadzę poradnię i chcę pokazać AI tabelę, w której zostawiłem tylko wiek, miejscowość i diagnozę, bez nazwisk. Oceń, czy ktoś mógłby na tej podstawie rozpoznać pacjenta, wskaż kolumny, które ryzykownie się łączą, i zaproponuj uogólnienia, na przykład przedziały wieku zamiast dokładnej liczby. Odpowiedz tabelą.",
       "dlaczego": "Prosisz o konkretne uogólnienia, a nie tylko o zgodę lub odmowę, więc wiesz, co zmienić."
     }

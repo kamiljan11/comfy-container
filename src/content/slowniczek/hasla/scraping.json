@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ściągnij dane ze stron sklepów.",
+      "slabo": "napisz program, który sprawdza ceny w innych sklepach",
       "lepiej": "Chcę porównać ceny trzech sklepów z narzędziami na użytek własnej analizy rynku. Napisz prosty program, który raz dziennie pobierze nazwę i cenę produktów z jednej kategorii i zapisze je do pliku CSV. Zachowaj odstępy między zapytaniami, żeby nie obciążać stron, i najpierw sprawdź, czy sklepy udostępniają API. Wyjaśnij prostym językiem, jak program działa.",
       "dlaczego": "Podajesz cel, skalę i powód odstępów, więc kod jest grzeczny dla stron, a Ty wiesz, co robi."
     },
     {
-      "slabo": "Czy mogę to legalnie zbierać?",
+      "slabo": "Czy można zbierać maile firm z ich stron do własnej listy?",
       "lepiej": "Rozważam program, który zbiera ze stron firm publiczne adresy e-mail i telefony, żeby budować listę handlową. Nie jestem prawnikiem. Wypisz ogólnie, jakie kwestie trzeba sprawdzić: regulamin stron, prawa autorskie, RODO, zgody na kontakt marketingowy. Dla każdej napisz, o co zapytać prawnika. Zaznacz, że to nie porada prawna.",
       "dlaczego": "Prosisz o listę pytań do prawnika, więc AI przygotowuje Cię do rozmowy i nie udaje, że rozstrzyga sprawę."
     }

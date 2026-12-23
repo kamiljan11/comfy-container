@@ -8,12 +8,12 @@
   "przyAi": "AI can summarize a guarantee clause and suggest questions, but it does not replace a lawyer. Paste in a fragment of the contract and ask for a list of unclear points that you can settle with the contractor.",
   "prompty": [
     {
-      "slabo": "What does this clause mean?",
+      "slabo": "explain the guarantee clause in my app contract",
       "lepiej": "Below I paste the guarantee clause from a contract for an app. I am a small business owner, not a lawyer. Explain in plain language what the contractor promises, what it does not cover and which three things are unclear. Turn that into questions I will take to a lawyer, because I leave the legal assessment to them.",
       "dlaczego": "You ask for unclear points, not a verdict, so you get questions for a lawyer."
     },
     {
-      "slabo": "Compare the guarantees.",
+      "slabo": "Compare two website guarantees for me, 6 and 12 months",
       "lepiej": "I have two offers for a company website. One gives a 6-month guarantee, the other 12 months, but excludes changes made by others. Put them in a table: period, what counts as a defect, how to report, what is excluded, what happens after the period. Add what to ask each contractor so I can compare them fairly.",
       "dlaczego": "You ask for a table with the same criteria, so the comparison is fair."
     }

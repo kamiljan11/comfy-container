@@ -7,12 +7,12 @@
   "przyAi": "AI splits code into modules and adds imports. Ask for a list of modules with one sentence on each one's role, and when you request changes, say which module should change, so the AI does not rewrite the whole program.",
   "prompty": [
     {
-      "slabo": "Clean up this code.",
+      "slabo": "My whole program is in one file, how do I tidy it up?",
       "lepiej": "I have a program for making quotes, written with AI. Everything is in one long file and it is hard for me to find my way around. Propose a split into modules, for example customer data, price calculation and sending emails. List the modules with one sentence on each one's role and only then move the code. Keep the changes small so they can be reviewed.",
       "dlaczego": "You ask for a split plan before the code changes, so you can judge it."
     },
     {
-      "slabo": "Add card payment.",
+      "slabo": "I want to add card payment, where does it go in the app?",
       "lepiej": "I have an application built from modules: customers, orders and emails. I want to add card payment. Tell me which module should handle it, whether a new one is needed, and which existing modules will change. We are working in stages, so at the start give just the plan, without code.",
       "dlaczego": "You ask where the change should go, so the AI does not scatter code across the whole project."
     }

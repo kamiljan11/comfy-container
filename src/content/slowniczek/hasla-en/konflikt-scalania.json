@@ -8,12 +8,12 @@
   "przyAi": "AI solves simple conflicts well, but it does not know your intentions. Say which change matters more, and after it resolves the conflict, check that both needed things were kept and that the program still works.",
   "prompty": [
     {
-      "slabo": "Fix the conflict.",
+      "slabo": "help me resolve a conflict in my price list file",
       "lepiej": "When merging branches I got a conflict in the file pricing.html. One change corrects the prices of services, the other adds a new package, and both are needed. I am pasting the file with the conflict markers below. Combine both changes into one version and list what you chose at each conflict spot, so I can check it.",
       "dlaczego": "You say that both changes are needed, so the AI combines them instead of picking one."
     },
     {
-      "slabo": "What do these markers in the file mean?",
+      "slabo": "what are these arrows and HEAD in my file?",
       "lepiej": "Lines with <<<<<<< HEAD and >>>>>>> appeared in my file. I am not a programmer. Explain in plain language what each part means, where they came from and how to remove them safely in an editor. At the end, tell me how to make sure the site still works.",
       "dlaczego": "You describe your role and ask for a final check."
     }

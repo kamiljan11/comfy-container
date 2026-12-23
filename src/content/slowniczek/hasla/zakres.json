@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcę stronę z fajnymi funkcjami.",
+      "slabo": "Pomóż mi ustalić z wykonawcą, co ma być na stronie firmy",
       "lepiej": "Zamawiam stronę małej firmy i chcę z wykonawcą ustalić zakres. Spisz zakres: lista funkcji w pierwszej wersji, lista rzeczy poza zakresem (na przykład sklep i wersja angielska) oraz kryteria odbioru. Zadaj mi najpierw pytania, jeśli czegoś brakuje.",
       "dlaczego": "Zakres z listą „poza zakresem” ogranicza przyszłe spory."
     },
     {
-      "slabo": "Czy to jest w cenie?",
+      "slabo": "czy wersja na telefon jest w tej specyfikacji, czy płatna dodatkowo?",
       "lepiej": "Wykonawca twierdzi, że wersja mobilna to dodatkowy koszt. Wklejam niżej specyfikację. Sprawdź, czy wersja mobilna jest w zakresie, i zacytuj zapis. Jeśli nie jest, napisz, jak zgłosić ją jako zmianę i ile może kosztować.",
       "dlaczego": "Cytat ze specyfikacji rozstrzyga, czy to dodatkowy koszt."
     },
     {
-      "slabo": "Dorzućmy jeszcze logowanie.",
+      "slabo": "chcę dorzucić logowanie w trakcie projektu, co to zmieni?",
       "lepiej": "Chcę dodać logowanie do projektu, który już trwa. Potraktuj to jako zmianę zakresu: opisz, co dochodzi, jak wpłynie na termin i cenę oraz co może wypaść, jeśli budżet zostanie bez zmian. Zapisz to w tabeli, którą pokażę wykonawcy.",
       "dlaczego": "Zmiana zakresu z wpływem na czas i cenę pokazuje koszt decyzji."
     }

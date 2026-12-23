@@ -10,12 +10,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wytłumacz mi, co to inflacja.",
+      "slabo": "jak wytłumaczyć dziecku, co to inflacja?",
       "lepiej": "Jesteś nauczycielką w pierwszej klasie. Wytłumacz mojej córce, co to inflacja, na przykładzie cukierków. Ma to być pięć krótkich zdań, bo ma siedem lat i szybko się nudzi.",
       "dlaczego": "Rola i odbiorca ustawiają język odpowiedzi."
     },
     {
-      "slabo": "Sprawdź moją umowę najmu.",
+      "slabo": "sprawdź mi tę umowę najmu mieszkania przed podpisaniem",
       "lepiej": "Jesteś skrupulatnym prawnikiem od najmu. Wynajmuję pierwsze mieszkanie i wklejam niżej umowę. Wypisz punkty, o które warto dopytać przed podpisaniem, i przy każdym krótko napisz dlaczego. Pytania i uwagi w prostym języku, bo to pytania do człowieka, nie wyrok.",
       "dlaczego": "AI pomaga przygotować pytania, a decyzję podejmuje człowiek."
     }

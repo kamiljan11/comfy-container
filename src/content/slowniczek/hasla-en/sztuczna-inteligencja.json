@@ -8,12 +8,12 @@
   "przyAi": "When a tool advertises itself as AI, ask what exactly it is supposed to do: understand text, recognize an image or something else. That decides what you can expect from it.",
   "prompty": [
     {
-      "slabo": "What is AI?",
+      "slabo": "what is this whole artificial intelligence thing about?",
       "lepiej": "I am not an IT person and I want to understand what artificial intelligence is, because I hear about it more and more at work. Explain it in plain language, without jargon, in five sentences, and give two examples from everyday life that I know from my phone. At the end, name one thing AI cannot do, so I do not expect too much.",
       "dlaczego": "You give your level and the length, so the answer fits you."
     },
     {
-      "slabo": "Will AI take my job?",
+      "slabo": "is AI going to replace me in accounting?",
       "lepiej": "I work in accounting at a small company and I am afraid AI will replace some of my tasks. Lay out in a table which of my typical activities (entering invoices, payment reminders, talking to clients) AI can take over and which still need a person. Add a short reason to each.",
       "dlaczego": "A concrete situation and a table give a useful answer instead of general reassurance."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj bibliotekę do tego.",
+      "slabo": "Jaką bibliotekę do plików PDF dodać do aplikacji?",
       "lepiej": "Buduję z AI małą aplikację i chcę dodać obsługę plików PDF. Zaproponuj dwie dobrze znane biblioteki i podaj ich dokładne nazwy w rejestrze, żebym mógł sam sprawdzić tam autora, datę ostatniej aktualizacji i liczbę pobrań. Jeśli nie jesteś pewien, że pakiet istnieje, napisz to. Zależy mi na małej liczbie zależności, bo każda to dodatkowe ryzyko.",
       "dlaczego": "Prosisz o dokładne nazwy i przyznanie się do niepewności, więc łatwiej wyłapać pakiet zmyślony lub podszywający się."
     },
     {
-      "slabo": "Czy nasz projekt jest bezpieczny?",
+      "slabo": "jak sprawdzić, czy wykonawca aplikacji używa bezpiecznych bibliotek?",
       "lepiej": "Prowadzę firmę, która zamówiła aplikację w software housie, i chcę zadać wykonawcy sensowne pytania o bezpieczeństwo bibliotek. Przygotuj mi pięć krótkich pytań o to, skąd bierzecie zależności, jak je aktualizujecie i jak sprawdzacie, że nie są zatrute. Pisz zwykłym językiem.",
       "dlaczego": "Dostajesz gotowe pytania do wykonawcy, więc rozmowa jest rzeczowa mimo braku wiedzy technicznej."
     }

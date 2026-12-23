@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(do software house) Czy zajmiecie się utrzymaniem?",
+      "slabo": "O co zapytać wykonawcę w sprawie napraw, gdy aplikacja padnie?",
       "lepiej": "Zamawiam aplikację i chcę wiedzieć, na czym polega utrzymanie. Napisz pytania do wykonawcy o SLA: w jakich godzinach przyjmują zgłoszenia, w jakim czasie reagują na awarię krytyczną i na zwykłą, i jaka jest kara za przekroczenie. Pytania mają dotyczyć konkretnych czasów, a nie ogólnej „szybkiej pomocy”.",
       "dlaczego": "Pytasz o czasy i kary, więc odpowiedź da się porównać."
     },
     {
-      "slabo": "Napisz umowę utrzymaniową.",
+      "slabo": "napisz warunki serwisu i napraw dla mojego sklepu internetowego",
       "lepiej": "Prowadzę mały sklep internetowy i potrzebuję szkicu zapisów SLA: definicje awarii krytycznej i zwykłej, czasy reakcji, godziny wsparcia i kary. Szkic ma być w punktach, bo pokażę go prawnikowi, a nie podpiszę od razu.",
       "dlaczego": "Szkic do prawnika, a nie gotowa umowa."
     },
     {
-      "slabo": "Co jak się zepsuje?",
+      "slabo": "co się stanie według tej umowy, jak system długo nie działa?",
       "lepiej": "Wklejam niżej fragment umowy. Wyjaśnij prostym językiem, co się dzieje, jeśli system nie działa dłużej niż ustalono, i czy wykonawca ponosi jakąś odpowiedzialność. Jeśli zapis jest niejasny, napisz, o co dopytać.",
       "dlaczego": "Prosisz o wyjaśnienie z umowy, więc odpowiedź opiera się na tekście."
     }

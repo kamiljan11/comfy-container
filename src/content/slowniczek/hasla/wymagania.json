@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Napisz wymagania do systemu rezerwacji.",
+      "slabo": "pomóż mi spisać wymagania do systemu zapisów na zajęcia w siłowni",
       "lepiej": "Prowadzę siłownię i zamawiam w software housie system rezerwacji zajęć. Napisz wymagania w dwóch grupach: co system ma robić oraz jak dobrze, czyli szybkość, dostępność, bezpieczeństwo danych i liczba osób korzystających naraz. Przy każdym wymaganiu niefunkcjonalnym zaproponuj liczbę, którą da się zmierzyć, a jeśli nie znasz wartości, zapytaj mnie. Wykonawca ma dzięki temu wycenić pracę bez zgadywania.",
       "dlaczego": "Prośba o dwie grupy i mierzalne liczby daje listę, którą da się odebrać w teście."
     },
     {
-      "slabo": "Sprawdź tę ofertę.",
+      "slabo": "czego brakuje w tej ofercie na sklep internetowy?",
       "lepiej": "Jestem właścicielką firmy, nie znam się na IT. Wklejam niżej ofertę software housu na sklep internetowy. Sprawdź, które wymagania niefunkcjonalne są w niej opisane, a których brakuje (szybkość, dostępność, kopie zapasowe, bezpieczeństwo), i napisz po jednym pytaniu do wykonawcy o każdy brak. Odpowiedź daj w krótkiej liście.",
       "dlaczego": "AI dostaje materiał, kryterium oceny i formę wyniku, więc wskazuje luki zamiast chwalić ofertę."
     }

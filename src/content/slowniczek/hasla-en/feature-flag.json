@@ -7,12 +7,12 @@
   "przyAi": "With AI features, a switch lets you turn them on first for a few people and quickly turn them off when the answers disappoint. Ask your contractor whether the AI in the program can be turned off without a new release.",
   "prompty": [
     {
-      "slabo": "Add a new order wizard.",
+      "slabo": "how do I add a new order wizard only for test accounts?",
       "lepiej": "I am a developer at a small online shop, and I am adding a new order wizard that I do not want to show to everyone right away. Put it behind a feature flag: off by default and switched on in settings for a few test accounts. That way we can check the wizard in production before customers see it. Add a test for both states of the flag.",
       "dlaczego": "You give the reason and both states of the flag, so the code is safe either way."
     },
     {
-      "slabo": "Roll it back if there are problems.",
+      "slabo": "how do we quickly switch off new payments if something goes wrong?",
       "lepiej": "Next week we release a new payment feature, and I want a fallback plan. Describe how to turn it off within a minute if customers start reporting errors, who has permission to do it, and how to check that turning it off worked. Write it as a short five-step instruction for the person on call.",
       "dlaczego": "You ask for instructions for a specific person, so they can be used in a crisis."
     }

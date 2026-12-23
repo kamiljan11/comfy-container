@@ -7,12 +7,12 @@
   "przyAi": "When you paste company or client data into a chat, remember that encryption protects the transfer, not what the provider does with the text. Check its rules on storage and on training on conversations.",
   "prompty": [
     {
-      "slabo": "Is this messenger safe?",
+      "slabo": "is a regular messenger safe enough for confidential law firm chats?",
       "lepiej": "I am choosing a messenger for conversations with clients of my law firm, including confidential matters. Explain what end-to-end encryption means and what encryption only on the way to the server means. Give me the questions I should ask the provider or check in the settings, and note what encryption does not protect, for example cloud copies and screenshots.",
       "dlaczego": "You ask for checking questions, so you can judge the offer yourself."
     },
     {
-      "slabo": "Encrypt a file.",
+      "slabo": "how do I password-protect a contract scan before emailing it?",
       "lepiej": "I need to email a scan of a contract with personal data to my accountant. I have Windows and I am not technical. Describe the simplest way to encrypt the file and pass the password through another channel, for example by phone. List the pitfalls that could undo this protection.",
       "dlaczego": "You describe the situation and ask for pitfalls, so you are not left with a false sense of security."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jeśli płatność się nie uda, spróbuj znowu.",
+      "slabo": "płatność czasem zwraca błąd, jak ponawiać próbę?",
       "lepiej": "Jestem tech leadem. Nasza integracja z bramką płatności czasem zwraca błąd tymczasowy. Zaproponuj ponawianie z odczekiwaniem: ile prób, jaki wzrost przerw (np. 1, 2, 4, 8 sekund), losowe opóźnienie i kiedy się poddać. Dodaj uwagę o powtórzonych płatnościach. Odpowiedz opisem i krótkim kodem.",
       "dlaczego": "Prosisz o parametry i ostrzeżenie o duplikatach, więc rozwiązanie jest bezpieczne."
     },
     {
-      "slabo": "Czasem wysyłka maili się wysypuje.",
+      "slabo": "Co zrobić, żeby maile nie ginęły, gdy wysyłka się wysypie?",
       "lepiej": "Nasz system wysyła maile przez zewnętrzną usługę, która czasem odpowiada błędem. Zależy mi, żeby żaden mail nie zginął. Zaproponuj ponawianie z coraz dłuższą przerwą i kolejkę na maile, które nie przejdą po wszystkich próbach. Odpowiedz planem w pięciu krokach.",
       "dlaczego": "Wskazujesz cel i miejsce na niepowodzenia, więc nic nie ginie po cichu."
     }

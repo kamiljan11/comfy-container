@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Ułóż priorytety.",
+      "slabo": "Pomóż mi wybrać, które funkcje w sklepie internetowym zrobić najpierw",
       "lepiej": "Prowadzę mały sklep i mam listę 12 pomysłów na nowe funkcje strony, od wyszukiwarki po konto klienta. Jestem w roli product managera, bo nie mam nikogo innego. Pomóż ułożyć je w kolejności według wartości dla klientów i wysiłku. Dobry wynik zawiera trzy rzeczy do zrobienia w pierwszej kolejności i powód.",
       "dlaczego": "Podajesz rolę i kryteria, więc dostajesz priorytety z uzasadnieniem."
     },
     {
-      "slabo": "Opisz funkcję.",
+      "slabo": "Napisz opis funkcji przypominania o wizycie dla software house'u.",
       "lepiej": "Chcę zamówić w software housie funkcję przypominania klientom o wizycie. Piszę jako product manager po stronie klienta. Przygotuj krótki opis: problem, dla kogo, co ma się zmienić i po czym poznam, że działa. Jedna strona, prostym językiem, żeby zespół mógł od razu zacząć szacować.",
       "dlaczego": "Prosisz o opis problemu i miary sukcesu, więc zespół dostaje jasne zlecenie."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI building a system with several copies of the data rarely asks what must always be current. Say it up front: account or stock levels need to be exact, and counters can lag a little.",
   "prompty": [
     {
-      "slabo": "Users see different numbers.",
+      "slabo": "why do two people see different stock levels at once?",
       "lepiej": "I am a tech lead. In our app two users see different warehouse stock levels at the same moment. List the possible causes (cache, database replication, no transactions) and propose how to rule them out one by one. Answer with a list, starting with the cheapest to check.",
       "dlaczego": "You describe the symptom, so you get hypotheses in the order to check them."
     },
     {
-      "slabo": "Make it always fast.",
+      "slabo": "Can a panel show order status both quickly and accurately?",
       "lepiej": "We are designing a panel where order status must always be accurate but also fast. Explain the trade-off between consistency and speed, and propose which data must always be current and which can lag by a few seconds. Answer with a table and reasons.",
       "dlaczego": "You ask for data to be split by importance, so decisions about the trade-off are deliberate."
     }

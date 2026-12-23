@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Odpisz na opinię.",
+      "slabo": "napisz odpowiedź na słabą opinię w Google o czekaniu na wizytę",
       "lepiej": "Prowadzę gabinet fizjoterapii w Lublinie. Klientka wystawiła 2 gwiazdki, bo czekała 25 minut na wizytę. Wklejam niżej jej opinię. Napisz odpowiedź na wizytówkę Google: 3-4 zdania, uprzejmie, z przeprosinami za czekanie i jednym konkretnym zdaniem o tym, co zmieniamy. Pisz tak, by nie było w niej żadnych informacji o leczeniu klientki, bo opinie widzą wszyscy.",
       "dlaczego": "Podajesz sytuację i granicę ochrony danych z powodem, więc odpowiedź jest uprzejma i bezpieczna."
     },
     {
-      "slabo": "Napisz opis firmy.",
+      "slabo": "Napisz opis mojej kwiaciarni na wizytówkę Google",
       "lepiej": "Mam kwiaciarnię na krakowskim Kazimierzu, działamy od lat i robimy bukiety na zamówienie oraz dekoracje ślubne. Napisz opis do wizytówki Google do 600 znaków: czym się zajmujemy, w jakiej okolicy i jak zamówić. Pisz zwyczajnie, bez haseł reklamowych, bo klienci czytają to na telefonie.",
       "dlaczego": "Opisujesz firmę, długość i powód tonu, więc tekst pasuje do miejsca."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj jeszcze jedną funkcję.",
+      "slabo": "czemu dodawanie nowych funkcji w aplikacji trwa coraz dłużej?",
       "lepiej": "Nasza aplikacja ma trzy lata, a każda nowa funkcja zajmuje coraz więcej czasu. Zanim dodasz kolejną, wskaż w kodzie trzy miejsca, które najbardziej spowalniają pracę, i oszacuj, co da ich uporządkowanie. Zależy mi na decyzji, czy spłacać dług teraz, czy po tej funkcji. Odpowiedz tabelą.",
       "dlaczego": "Prosisz o ocenę kosztu zwlekania, więc masz podstawę do decyzji."
     },
     {
-      "slabo": "Napraw ten błąd.",
+      "slabo": "ten sam błąd ciągle wraca w różnych miejscach, napraw go",
       "lepiej": "Buduję z AI aplikację i ten sam błąd wraca w różnych miejscach, bo logika jest skopiowana w kilku plikach. Napraw go u źródła, a nie tylko w jednym miejscu: znajdź powtórzenia i zaproponuj, jak je połączyć. Zacznij od planu w trzech punktach, zanim cokolwiek zmienisz.",
       "dlaczego": "Prosisz o naprawę przyczyny i plan wcześniej, więc dług nie rośnie."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A model usually cannot reliably show why it gave an answer, and its explanation may only be a plausible justification. For decisions about people, demand criteria and data that can be checked.",
   "prompty": [
     {
-      "slabo": "How do I justify an AI decision?",
+      "slabo": "what should we record to explain an AI assessment to a customer?",
       "lepiej": "We use AI for a first assessment of customer requests. I lead the service team in a small company. Write what information the system should record with each assessment, so we can explain to a customer why it judged as it did. Give a list of 5 fields.",
       "dlaczego": "The goal is transparency toward the customer, so the list of fields is practical."
     },
     {
-      "slabo": "What should I ask the vendor about explainability?",
+      "slabo": "how do I check that candidate scoring AI really explains its decisions?",
       "lepiej": "The vendor of an AI system for assessing candidates says the system is explainable. Write 4 questions that will let me check what this means in practice, and that I can ask in a meeting. Also suggest what they should be able to show in a demo.",
       "dlaczego": "You ask for questions and for a test in the demo, so you check the claim."
     }

@@ -8,17 +8,17 @@
   "przyAi": "A photo can be faster than a description: a government letter, a broken valve, a table on a screen. But AI can misread an image, so check amounts, dates and names from the answer against the original.",
   "prompty": [
     {
-      "slabo": "What is this?",
+      "slabo": "What plant is in this photo?",
       "lepiej": "I took a photo of a plant in my garden that showed up on its own, and I'm uploading it to the chat. Tell me what it might be, and name three features in the photo by which you can tell. Also say what is not visible in the photo that would help with identifying it. In plain language, five sentences at most.",
       "dlaczego": "You ask for the reasons and the gaps, so you know how far to trust the answer."
     },
     {
-      "slabo": "Help me with this bill.",
+      "slabo": "explain the electricity bill in this photo to me",
       "lepiej": "I'm uploading a photo of an electricity bill. Explain to me in plain language how much I have to pay, by when and where the amount comes from. Mark the items that look unusual. If something is unreadable in the photo, ask me instead of guessing.",
       "dlaczego": "You let the AI ask about blurry spots, so it does not make up numbers."
     },
     {
-      "slabo": "I'll tell you what happened.",
+      "slabo": "I had a fight with a coworker, how do I talk to them?",
       "lepiej": "I'm talking into my phone because it's faster than typing: yesterday at work I had an argument with a coworker about the schedule. First summarize in three sentences what you understood. Then suggest how to talk to her. In a calm tone, without judging.",
       "dlaczego": "You ask for a summary before the advice, so you can see right away whether the AI understood."
     }

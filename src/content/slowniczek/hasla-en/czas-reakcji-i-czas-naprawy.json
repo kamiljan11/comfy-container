@@ -8,12 +8,12 @@
   "przyAi": "An AI can help you compare the clauses of several offers in a table and catch unclear points. Paste the excerpts of the contracts and ask for questions for the contractor. Leave the legal assessment to a lawyer.",
   "prompty": [
     {
-      "slabo": "Check the SLA in the contract.",
+      "slabo": "how fast do they have to fix an outage under this contract?",
       "lepiej": "I'm pasting an excerpt of a maintenance contract from a software house. I run an online shop and fast fixing of payment outages matters to me. List the response time and the resolution time separately for each severity level, point out unclear spots (working hours, when the clock starts) and write questions for the contractor. Skip the legal assessment and describe only what the clauses say.",
       "dlaczego": "Splitting the two times and asking for unclear spots gives a useful list, and the note about the legal assessment keeps the scope right."
     },
     {
-      "slabo": "What should I write about outages?",
+      "slabo": "what should the contract say about fixing booking app outages?",
       "lepiej": "I'm ordering upkeep for a booking app where a weekend outage means losing customers. Propose three severity levels for support requests (for example critical, important, minor) with examples from my line of business, and suggest what response and resolution times to ask the contractor for. This is a starting point for negotiation.",
       "dlaczego": "An example from your own business makes classifying easier, and “starting point for negotiation” sets the role of the answer."
     }

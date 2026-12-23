@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jaką wtyczkę zainstalować?",
+      "slabo": "jaką wtyczkę do rezerwacji wybrać na WordPressa?",
       "lepiej": "Mam małą stronę na WordPressie i chcę dodać formularz rezerwacji. Zależy mi na rozwiązaniu, które dobrze działa na telefonie i regularnie jest aktualizowane. Podaj, na co zwrócić uwagę przy wyborze wtyczki, w 5 punktach, prostym językiem.",
       "dlaczego": "Cel i oczekiwania pozwalają dostać kryteria, a nie przypadkową listę."
     },
     {
-      "slabo": "Czy ta wtyczka jest bezpieczna?",
+      "slabo": "jak sprawdzić, czy wtyczka do WordPressa jest bezpieczna?",
       "lepiej": "Chcę zainstalować wtyczkę do WordPressa, której autor ma mało opinii. Prowadzę sklep i boję się o dane klientów. Napisz krótką listę kontrolną, co sprawdzić przed instalacją: data ostatniej aktualizacji, liczba instalacji, opinie, uprawnienia.",
       "dlaczego": "Prosisz o konkretną listę kontrolną zamiast ogólnej opinii."
     }

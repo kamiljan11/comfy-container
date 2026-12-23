@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI for a function, ask for unit tests for it too. When you later have it change something, running the tests quickly shows whether the earlier behavior still works.",
   "prompty": [
     {
-      "slabo": "Add tests.",
+      "slabo": "write tests for my customer discount function",
       "lepiej": "I have a function that calculates a discount for customers: 10 percent above 500 PLN and 15 percent for regular customers. Write unit tests that check the ordinary cases and the edge cases: exactly 500 PLN, an amount of zero, missing data. The reason: I do not want a price list change to quietly break the calculation. Below the code, describe what each test checks.",
       "dlaczego": "You give the rules and the edge cases, so the tests check what matters."
     },
     {
-      "slabo": "The test fails.",
+      "slabo": "a test fails after AI changed the code, what's wrong?",
       "lepiej": "One of my unit tests reports an error after AI changed the code. I paste the test, the function and the message below. Decide whether the error is in the function or the test is outdated, and give your reasons. Do not change the test just to make it pass.",
       "dlaczego": "You forbid fitting the test to wrong code, so you get a real diagnosis."
     }

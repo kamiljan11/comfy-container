@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten komunikator jest bezpieczny?",
+      "slabo": "czy zwykły komunikator nadaje się do poufnych rozmów z klientami kancelarii?",
       "lepiej": "Wybieram komunikator do rozmów z klientami mojej kancelarii, także o sprawach poufnych. Wyjaśnij, co znaczy szyfrowanie end-to-end, a co szyfrowanie tylko w drodze do serwera. Podaj pytania, które powinienem zadać dostawcy albo sprawdzić w ustawieniach, i zaznacz, czego szyfrowanie nie chroni, np. kopii w chmurze i zrzutów ekranu.",
       "dlaczego": "Prosisz o pytania kontrolne, więc możesz sam ocenić ofertę."
     },
     {
-      "slabo": "Zaszyfruj plik.",
+      "slabo": "jak zabezpieczyć hasłem skan umowy przed wysłaniem mailem?",
       "lepiej": "Muszę wysłać mailem skan umowy z danymi osobowymi do księgowej. Mam Windowsa i nie jestem techniczny. Opisz najprostszy sposób zaszyfrowania pliku i przekazania hasła do niego innym kanałem, np. telefonem. Wymień pułapki, które mogą zniweczyć to zabezpieczenie.",
       "dlaczego": "Opisujesz sytuację i prosisz o pułapki, więc nie zostajesz z fałszywym poczuciem bezpieczeństwa."
     }

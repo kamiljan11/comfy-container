@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czemu ciągle muszę klikać obrazki?",
+      "slabo": "czemu przy logowaniu ciągle muszę wybierać obrazki z przejściami?",
       "lepiej": "Przy logowaniu do poczty strona co chwilę każe mi wybierać obrazki z przejściami dla pieszych. Używam VPN-a i blokuję cookies w przeglądarce. Wyjaśnij prostym językiem, czy to może być przyczyną i co mogę zmienić, żeby test pojawiał się rzadziej, bez obniżania bezpieczeństwa. Podaj trzy rzeczy do sprawdzenia, od najprostszej.",
       "dlaczego": "Opisujesz swoją konfigurację, więc dostajesz przyczyny pasujące do Ciebie."
     },
     {
-      "slabo": "Mam spam z formularza.",
+      "slabo": "jak pozbyć się spamu z formularza kontaktowego na stronie?",
       "lepiej": "Prowadzę stronę stowarzyszenia i formularz kontaktowy dostaje dziennie kilkadziesiąt śmieciowych wiadomości. Porównaj captchę z innymi sposobami, takimi jak ukryte pole i ograniczenie liczby wysyłek. Dla każdego napisz, jak wpływa na wygodę odwiedzających, i poleć jedno rozwiązanie dla osoby, która nie programuje.",
       "dlaczego": "Prosisz o porównanie z wpływem na wygodę, więc wybór jest przemyślany."
     }

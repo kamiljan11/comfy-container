@@ -7,17 +7,17 @@
   "przyAi": "When an API gateway appears in a proposal or in code from AI, it means a single entry point to services, for example to an AI model. You can ask whether such a small system needs that extra layer.",
   "prompty": [
     {
-      "slabo": "(to the software company) Why do we need this gateway?",
+      "slabo": "Why would an online shop need a shared gateway in front of services?",
       "lepiej": "I own an online shop, and the team proposes a shared gateway in front of our services: the cart, payments and accounts. Explain to me in plain language what this gateway does and what it will not do on its own. I want to be able to decide whether it is worth the cost. Answer in five points, with one example from the life of a shop.",
       "dlaczego": "You give the situation and the goal of the decision, so you get an answer you can decide on, not a lecture."
     },
     {
-      "slabo": "Secure my API.",
+      "slabo": "how do I move login checks from three services into one gateway?",
       "lepiej": "I am the tech lead of a small team. We have three services, each checking logins on its own, and I want to move that into one gateway. Spell out what should happen in the gateway and what should stay in the services: login, request limits, logging requests. Make a table with columns: task, in the gateway or in the service, why.",
       "dlaczego": "You ask for a specific split in a table with reasons, so you do not get generalities."
     },
     {
-      "slabo": "Too many requests.",
+      "slabo": "One app is flooding our API with requests, what can we do?",
       "lepiej": "Every evening our API gets waves of requests from one partner's app, and it slows down for our other customers. Help me plan a request limit at the gateway level: which values to check, how to respond to a client who goes over the limit and what to record in the logs. Start with questions if you lack data.",
       "dlaczego": "You describe the symptom and the goal, and by asking for questions you avoid guessing."
     }

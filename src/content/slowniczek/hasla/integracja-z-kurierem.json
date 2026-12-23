@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj InPost do sklepu.",
+      "slabo": "jak dodać paczkomaty do mojego sklepu internetowego?",
       "lepiej": "Prowadzę mały sklep internetowy i wysyłam około 20 paczek dziennie, głównie do paczkomatów. Chcę, żeby klient wybierał paczkomat w koszyku, a etykieta pojawiała się w moim panelu po opłaceniu zamówienia. Wypisz kroki integracji, to, co muszę założyć u kuriera, i które z tych rzeczy może zrobić gotowa wtyczka, a które wymagają programisty.",
       "dlaczego": "Podajesz skalę i oczekiwany przepływ, więc plan obejmuje wybór punktu i etykietę."
     },
     {
-      "slabo": "Zrób śledzenie paczek.",
+      "slabo": "Chcę, żeby klient dostawał maila, gdzie jest jego paczka",
       "lepiej": "Mamy sklep i integrację z kurierem, która tworzy etykiety. Chcę, żeby klient dostawał maila przy każdej zmianie statusu paczki. Opisz, skąd sklep pobierze statusy (odpytywanie czy webhook od kuriera), co zrobić, gdy status nie przyjdzie, i jak przetestować to na kilku paczkach próbnych. Wynik w punktach dla zespołu.",
       "dlaczego": "Prosisz o wybór źródła statusów i test, więc nie dostaniesz rozwiązania, które ucichnie przy pierwszym błędzie."
     }

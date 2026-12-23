@@ -8,12 +8,12 @@
   "przyAi": "Code written with AI is still your asset, so save it in one place and keep the change history. Without the source code you can neither fix a bug nor move the application, and a chat with AI is not its archive.",
   "prompty": [
     {
-      "slabo": "What does this code do?",
+      "slabo": "explain what this bit of code from my website does",
       "lepiej": "A contractor sent me a piece of the source code of my website and I want to understand what it does, because I don't program. I am pasting it below. Explain in plain language what this piece does step by step, and mark the places that involve money or customer data. Start with a one-sentence summary.",
       "dlaczego": "You give the reason and your level, so you get an explanation with a warning about sensitive places."
     },
     {
-      "slabo": "Will I get the code?",
+      "slabo": "will I get the app's code from the software house afterwards?",
       "lepiej": "I am commissioning an app from a software company and want to be sure that after it is finished I can work with another contractor. Write a list of questions about the source code for the contract: who owns it, where it is stored, when and in what form I will get it, what about the documentation. At the end, point out what is worth checking with a lawyer.",
       "dlaczego": "You describe the goal (changing contractors), so the questions cover what really matters."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI built your website, but it does not know whether anyone uses it. Only measurements show what works. Ask for visit and click counting from the start, because past data cannot be created after the fact.",
   "prompty": [
     {
-      "slabo": "What do these numbers mean?",
+      "slabo": "What do these stats for my website mean, and are they bad?",
       "lepiej": "I run a law firm's website, and in the analytics report I see 1,200 visits a month, 70 percent leaving after one page and an average time of 40 seconds. Explain what each of these numbers means, what it does not mean and what other explanations could be behind it. Add three questions I should ask myself before I change anything on the site.",
       "dlaczego": "You ask for what the numbers do not mean, so you do not jump to conclusions."
     },
     {
-      "slabo": "What should I measure on a new site?",
+      "slabo": "What is worth measuring on a van rental website?",
       "lepiej": "I am ordering a services website for a van rental business. The goals are phone calls and form submissions. List the events the analytics should measure and, for each one, add why I need that number. Suggest how to tell visitors about the measurement so it complies with the law, and which questions to ask the software company.",
       "dlaczego": "You give the goal, so the list of measurements follows from the decisions you want to make, not from fashion."
     }

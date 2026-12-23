@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wytłumacz mi raport z Google Analytics.",
+      "slabo": "pomóż mi zrozumieć te liczby z Google Analytics",
       "lepiej": "Prowadzę stronę małej firmy i nie znam się na analityce. Wklejam niżej liczby z raportu Google Analytics z ostatniego miesiąca (użytkownicy, sesje, źródła wejść, najczęściej odwiedzane strony). Wytłumacz prostym językiem, co znaczy każda liczba, i wskaż trzy rzeczy, które warto sprawdzić dalej. Jeśli któraś liczba jest niejasna bez kontekstu, zapytaj mnie o niego.",
       "dlaczego": "Materiał, poziom wiedzy i prośba o pytania o brak kontekstu dają wyjaśnienie dopasowane do ciebie."
     },
     {
-      "slabo": "Co mierzyć na stronie?",
+      "slabo": "Co warto mierzyć na stronie firmy remontowej?",
       "lepiej": "Mam stronę z ofertą remontów i formularzem wyceny. Pomóż mi ustalić, co warto mierzyć w Google Analytics: wypisz trzy do pięciu zdarzeń (na przykład wysłanie formularza, kliknięcie numeru telefonu) i napisz, po co każde z nich. Dodaj przypomnienie, że potrzebuję okienka zgody na cookies, i napisz, o co zapytać osobę, która ustawia stronę.",
       "dlaczego": "Cel strony i prośba o uzasadnienie dają krótką listę zdarzeń zamiast ogólnej wiedzy."
     }

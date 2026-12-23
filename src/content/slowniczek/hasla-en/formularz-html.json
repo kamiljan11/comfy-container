@@ -7,12 +7,12 @@
   "przyAi": "When AI builds a form, you can see it on screen, but the data still has to go somewhere. Check that sent data really reaches you, and test empty, wrong and very long entries.",
   "prompty": [
     {
-      "slabo": "Add a contact form.",
+      "slabo": "add a form to my company site so customers can write",
       "lepiej": "I have a small company website and I want customers to be able to write to me through a form. Add a form with these fields: name, email, message. Check that the address is valid, show a confirmation after sending, and route the messages to my company email. At the end, write exactly where the data goes, because I have to describe it in my privacy policy.",
       "dlaczego": "You describe the fields and the goal, so it is clear where the data goes."
     },
     {
-      "slabo": "The form sends but nothing arrives.",
+      "slabo": "the form says sent but no emails arrive, what do I do?",
       "lepiej": "The form on my site says “sent”, but the emails do not arrive. I own the site and I do not write code. List diagnostic steps from the browser to the inbox: does the data leave, does the server receive it, is the email sent. For each step, say how to check it and what the result means.",
       "dlaczego": "You ask for steps in order, so you find where the path breaks."
     }

@@ -7,12 +7,12 @@
   "przyAi": "In most programming languages items are counted from zero, so the first has number 0, and AI writes code by that rule. When the first or last item is missing, suspect an off-by-one error and say so in your request.",
   "prompty": [
     {
-      "slabo": "List the items.",
+      "slabo": "how do I print three names from a list in my program?",
       "lepiej": "I am learning to program and my program has a list of three names. Write code that prints them one by one, and explain in plain language what an index is and why the first item has number zero. Also show what happens when I ask for item number three.",
       "dlaczego": "You ask for an example of the error, so you understand the limits of indexes."
     },
     {
-      "slabo": "The program says 'index out of range'.",
+      "slabo": "I keep getting “index out of range”, where's the mistake?",
       "lepiej": "My program ends with an 'index out of range' error in a loop over a list of orders. I paste the code and the message below. Find where the loop goes beyond the list and fix it. Explain in two sentences how to avoid this error in the future.",
       "dlaczego": "You ask for the place of the error and a rule for the future, so you learn and not just fix."
     }

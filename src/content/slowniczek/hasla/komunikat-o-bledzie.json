@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Nie działa.",
+      "slabo": "wyskoczył błąd po kliknięciu „Wyślij”, co to znaczy?",
       "lepiej": "Robię prostą stronę z pomocą AI i nie znam się na programowaniu. Po kliknięciu „Wyślij” pojawił się komunikat, który wklejam niżej w całości. Tuż przed tym wpisałem imię i adres e-mail. Wyjaśnij zwykłym językiem, co on oznacza, i podaj kroki naprawy po jednym, żebym po każdym mógł sprawdzić, czy pomogło.",
       "dlaczego": "Dajesz całą treść i swój ostatni krok, więc AI widzi to, co Ty."
     },
     {
-      "slabo": "Pojawił się błąd, co robić?",
+      "slabo": "mam błąd po zalogowaniu do aplikacji, co z nim zrobić?",
       "lepiej": "Dostałem od wykonawcy aplikację do rezerwacji i po zalogowaniu widzę komunikat o błędzie, który przepisuję niżej. Napisz, czy to coś, co mogę naprawić sam, na przykład zmieniając ustawienia, czy powinienem zgłosić to wykonawcy. Jeśli to drugie, ułóż krótkie zgłoszenie: co robiłem, co zobaczyłem i o co proszę.",
       "dlaczego": "Prosisz o decyzję, czy naprawiać samemu, i o gotowe zgłoszenie."
     }

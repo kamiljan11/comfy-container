@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób CI.",
+      "slabo": "Napisz mi GitHub Actions do testowania mojej strony",
       "lepiej": "Mam repozytorium na GitHubie ze stroną, którą zbudowałem z pomocą AI. Napisz plik GitHub Actions, który przy każdej zmianie w gałęzi głównej i w pull requestach uruchomi testy i build strony. Objaśnij prostym językiem każdą sekcję pliku i wskaż, gdzie mogę ograniczyć zużycie minut. Wynik ma być krótki i gotowy do wklejenia.",
       "dlaczego": "Prosisz o objaśnienie sekcji i o oszczędności, więc rozumiesz, co uruchamiasz."
     },
     {
-      "slabo": "Dlaczego CI jest czerwone?",
+      "slabo": "test w GitHub Actions świeci na czerwono, co jest nie tak?",
       "lepiej": "Przy moim pull requeście na GitHubie czerwony znaczek pokazuje, że krok „test” w Actions się nie udał. Wklejam niżej końcówkę dziennika tego kroku. Wskaż prostym językiem, co poszło nie tak, czy to błąd w kodzie, czy w konfiguracji, i podaj najmniejszą poprawkę. Jeśli czegoś brakuje, zapytaj.",
       "dlaczego": "Wklejasz dziennik i prosisz o rozróżnienie kodu i konfiguracji, więc diagnoza jest celna."
     }

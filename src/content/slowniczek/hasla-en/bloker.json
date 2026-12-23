@@ -7,12 +7,12 @@
   "przyAi": "When AI gets stuck, ask it to say plainly what it lacks: access, a decision or information. Otherwise it may guess or invent a workaround that only hides the problem.",
   "prompty": [
     {
-      "slabo": "We are behind.",
+      "slabo": "how do I organise the things holding up my shop launch?",
       "lepiej": "I am managing an online shop project with an outside contractor and the launch is in three weeks. List the current blockers in a table: what is stopping work, who has to resolve it and by when. I want to know which of them will push back the launch date, so mark those at the top of the list.",
       "dlaczego": "The goal and the form are clear, so you get a table you can act on."
     },
     {
-      "slabo": "I am waiting for an answer.",
+      "slabo": "write an email to the bank so they finally give us payment access",
       "lepiej": "The contractor cannot finish the shop until they get access to our payment account, and I have been waiting on the bank for a week. Write a short email to the person at the bank in which you call this a blocker and ask for a specific date. The email should be five sentences at most, polite, with one question at the end.",
       "dlaczego": "You give the reason and the length, so the email is specific and short."
     }

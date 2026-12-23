@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Agile czy sztywny plan?",
+      "slabo": "Co lepsze przy zamawianiu systemu, praca zwinna czy stała cena?",
       "lepiej": "Zamawiam system dla mojej firmy i nie wiem jeszcze dokładnie, czego potrzebuję. Wyjaśnij prostym językiem różnicę między pracą zwinną (Agile) a sztywnym planem z ustaloną ceną. Dopisz po trzy plusy i minusy dla zamawiającego w tabeli i wskaż, w jakich sytuacjach każde podejście jest lepsze.",
       "dlaczego": "Prosisz o porównanie z perspektywy zamawiającego."
     },
     {
-      "slabo": "Czy to jest zwinne?",
+      "slabo": "jak sprawdzić, czy software house naprawdę pracuje zwinnie?",
       "lepiej": "Software house twierdzi, że pracuje zwinnie. Napisz mi pięć konkretnych rzeczy, które powinienem zobaczyć, jeśli to prawda, na przykład częste pokazy efektów i możliwość zmiany priorytetów. Do każdej dopisz pytanie, które mogę zadać na spotkaniu.",
       "dlaczego": "Dostajesz sprawdzalne oznaki zamiast ogólnych haseł."
     }

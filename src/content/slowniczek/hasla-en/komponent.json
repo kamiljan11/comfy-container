@@ -8,12 +8,12 @@
   "przyAi": "Tools for building apps with AI often split a page into components. Name the one you mean (“product card”, “header”) and say whether the change should apply to all its uses or to one.",
   "prompty": [
     {
-      "slabo": "Make a nice button.",
+      "slabo": "make a “Book a visit” button for my salon website",
       "lepiej": "I am building a website for a beauty salon in React with the help of AI. Create a “Book an appointment” button component that takes the text and color as data, has a normal and a disabled version, and a style that matches the rest of the site (pink and white). I will use it in five places and want to change its look in one file. Show the code and one example of use.",
       "dlaczego": "You say how many times the button will be used, so the AI makes it a shared block."
     },
     {
-      "slabo": "Change the button color.",
+      "slabo": "how do I change the colour of just the footer button?",
       "lepiej": "My site has many buttons and I want to change the color of only the one in the footer. First tell me whether all the buttons use the same component and how you checked. Then propose a change that affects only the footer, and explain what will happen to the rest. Wait for my approval before changing the code.",
       "dlaczego": "Asking whether the component is shared protects you from changing every button at once."
     }

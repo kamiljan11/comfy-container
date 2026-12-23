@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Aplikacja bez internetu.",
+      "slabo": "chcę aplikację dla techników, która działa bez internetu, jak to ogarnąć?",
       "lepiej": "Zamawiam aplikację dla techników, którzy sprawdzają urządzenia w piwnicach bez zasięgu. Muszą wypełniać formularze bez internetu, a po powrocie do zasięgu dane mają trafić do systemu. Opisz, jakie decyzje trzeba podjąć (co zapisujemy lokalnie, co przy konflikcie, jak pokazać użytkownikowi, że dane nie zostały jeszcze wysłane) i o co zapytać wykonawcę.",
       "dlaczego": "Opisujesz sytuację pracy i prosisz o decyzje do podjęcia, więc nie umknie problem konfliktów."
     },
     {
-      "slabo": "Co z konfliktem?",
+      "slabo": "Co zrobić, gdy dwie osoby offline zmienią ten sam rekord?",
       "lepiej": "Aplikacja ma tryb offline i dwóch pracowników może zmienić ten sam rekord, zanim aplikacja się zsynchronizuje. Przedstaw trzy proste reguły rozstrzygania (ostatnia zmiana wygrywa, łączenie pól, pytanie użytkownika), z przykładem z magazynu i ryzykiem każdej. Napisz prostym językiem, dla właściciela firmy.",
       "dlaczego": "Prosisz o opcje z przykładem i ryzykiem, więc możesz podjąć decyzję biznesową."
     }

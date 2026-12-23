@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Porównaj te strony.",
+      "slabo": "Porównaj mi te oferty ubezpieczenia auta z otwartych kart.",
       "lepiej": "Mam otwarte w kartach pięć ofert ubezpieczenia samochodu. Jestem kierowcą z 10-letnim doświadczeniem i szukam polisy do 1500 zł rocznie z assistance. Pracuj wyłącznie w trybie odczytu: czytaj strony, porównaj oferty w tabeli (cena, zakres, wyłączenia) i wskaż dwie warte uwagi, bez klikania i zakupów.",
       "dlaczego": "Ograniczasz asystenta do czytania, więc zmniejszasz ryzyko niechcianych kliknięć. Polecenie go technicznie nie blokuje, dlatego kroki z płatnością pilnuj sam."
     },
     {
-      "slabo": "Zrób to za mnie.",
+      "slabo": "umów mnie do dentysty przez stronę przychodni",
       "lepiej": "Chcę umówić wizytę u dentysty przez stronę przychodni. Jestem dostępna we wtorek lub czwartek po 16. Przejdź przez formularz i zatrzymaj się przed ostatnim przyciskiem „Potwierdź”, żebym sama sprawdziła dane i kliknęła. Imię i telefon podam, gdy o nie zapytasz.",
       "dlaczego": "Wyznaczasz punkt zatrzymania przed krokiem końcowym, więc ostatnią decyzję podejmujesz Ty."
     }

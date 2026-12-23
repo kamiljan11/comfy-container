@@ -8,12 +8,12 @@
   "przyAi": "An AI chat does not see your panel and does not know what it looks like. Describe what it is called and what icons you see, and it will guide you step by step. Do not paste the panel's password into the chat.",
   "prompty": [
     {
-      "slabo": "How do I set up an email on my site?",
+      "slabo": "how do I create a company email in cPanel?",
       "lepiej": "I have a small company and a website rented from a hosting company, with cPanel access. I want to create the inbox office@mycompany.com. Guide me step by step: what icon to look for, what to type in which field and how to check afterward that the mail works. I'm not an IT person, so write each step separately.",
       "dlaczego": "You give the panel, the goal and your level of knowledge, so the steps match what you see."
     },
     {
-      "slabo": "Give the programmer access to the hosting.",
+      "slabo": "How do I safely give a freelancer access to my hosting?",
       "lepiej": "I'm hiring a freelancer to make fixes on my site and I need to give him access to the hosting panel. Write how to do it safely: whether to create a separate account for him instead of handing over my password, what to give access to and what to leave out, and how to take it back later. Add a short message that I can send him.",
       "dlaczego": "You ask for a safe way and a ready message, so you can act right away."
     }

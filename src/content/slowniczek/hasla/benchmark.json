@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Który model jest najlepszy?",
+      "slabo": "Który model AI najlepiej pisze oferty po polsku?",
       "lepiej": "Prowadzę małą agencję i wybieram model do pisania ofert po polsku. Wyniki w rankingach mnie nie przekonują. Zaproponuj, jak w godzinę zrobić własny test na pięciu moich prawdziwych zadaniach: jakie wybrać, jak je ocenić w skali 1-5 i jak porównać wyniki dwóch modeli bez sugerowania się reklamą.",
       "dlaczego": "Tłumaczysz, czemu ranking nie wystarcza, więc dostajesz własny prosty test zamiast kolejnego rankingu."
     },
     {
-      "slabo": "Co znaczy wynik w benchmarku?",
+      "slabo": "co właściwie znaczy, że model ma 90 procent w teście?",
       "lepiej": "Dostawca pisze, że jego model osiągnął 90 procent w znanym teście. Wyjaśnij mi, co to zazwyczaj oznacza, i podaj cztery pytania, które powinienem zadać, zanim uznam to za dowód jakości, na przykład czy zadania są podobne do mojej pracy. Pisz dla osoby spoza IT.",
       "dlaczego": "Prosisz o pytania kontrolne, więc uczysz się czytać liczby, a nie tylko je przyjmować."
     }

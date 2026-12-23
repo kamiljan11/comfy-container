@@ -8,12 +8,12 @@
   "przyAi": "Longer queries and bigger models need more computing. For simple tasks use a smaller model and refine one question instead of sending the same one a dozen times.",
   "prompty": [
     {
-      "slabo": "How much electricity does a chat use?",
+      "slabo": "how much electricity does one chat question really use?",
       "lepiej": "I read articles saying one chat query uses as much energy as a light bulb for a few minutes, and others giving numbers dozens of times larger. Explain what the energy use of one answer depends on and why the estimates differ so much. Mark which claims are certain and which are estimates.",
       "dlaczego": "You ask to separate facts from estimates, so you can judge the next numbers from the papers."
     },
     {
-      "slabo": "A report for the company.",
+      "slabo": "write a paragraph on AI's environmental impact for our company report",
       "lepiej": "I'm responsible for sustainability at a mid-sized company and we're rolling out an AI chat for a hundred employees. Help me write a paragraph for the environmental impact report: list what we can measure ourselves (number of queries, choice of model) and what cannot be established without data from the provider. Do not invent numbers, and mark places to fill in.",
       "dlaczego": "The ban on invented numbers and the places to fill in protect the report from errors."
     }

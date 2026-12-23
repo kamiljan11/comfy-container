@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy dać aplikacji dostęp?",
+      "slabo": "po co apce do pisania moje kontakty i mikrofon?",
       "lepiej": "Zainstalowałem aplikację z asystentem AI i prosi o dostęp do kontaktów, mikrofonu i lokalizacji. Używam jej tylko do pisania tekstów. Wyjaśnij, do czego każde z tych uprawnień mogłoby służyć, które są potrzebne do pisania tekstów, a które budzą wątpliwości. Dopisz, jak sprawdzić i cofnąć uprawnienia w telefonie.",
       "dlaczego": "Podajesz, do czego używasz aplikacji, więc dostajesz ocenę uprawnień względem celu."
     },
     {
-      "slabo": "Zlecamy aplikację mobilną.",
+      "slabo": "Jakich uprawnień potrzebuje aplikacja mobilna dla klientów siłowni?",
       "lepiej": "Zlecam software house'owi aplikację mobilną dla klientów naszej siłowni i chcę, żeby prosiła tylko o niezbędne uprawnienia. Wypisz, o jakie uprawnienia zwykle prosi taka aplikacja i które można ograniczyć, jeśli nie jest potrzebny skan kodów albo lokalizacja. Zrób listę pytań, którą wyślę wykonawcy.",
       "dlaczego": "Wiążesz pytanie z konkretnym zleceniem, więc wykonawca dostaje jasne oczekiwania."
     }

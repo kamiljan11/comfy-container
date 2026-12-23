@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podaj słowa kluczowe dla mojej firmy.",
+      "slabo": "Po jakich hasłach ludzie mogą szukać fizjoterapeuty dla sportowców?",
       "lepiej": "Prowadzę w Rzeszowie gabinet fizjoterapii dla sportowców i planuję treści na stronę. Wypisz 15 fraz, które mogą wpisywać potencjalni pacjenci, pogrupuj je według tego, czego szukają (informacja, umówienie wizyty, porównanie), i zaznacz, które pasują do podstrony usługi, a które do wpisu na blogu. Popularność fraz sprawdzę osobno w narzędziu do słów kluczowych, więc nie podawaj liczb wyszukiwań.",
       "dlaczego": "Grupowanie według intencji i przypisanie do podstron daje plan treści, a nie samą listę."
     },
     {
-      "slabo": "Sprawdź mój tekst.",
+      "slabo": "czy mój tekst o sprzątaniu biur da się znaleźć w Google?",
       "lepiej": "Wklejam niżej opis usługi z mojej strony: sprzątanie biur. Napisz, jakich fraz może szukać osoba, która tego potrzebuje, i sprawdź, czy mój tekst odpowiada na te zapytania. Zaproponuj poprawki tak, żeby tekst nadal brzmiał naturalnie i był pisany dla ludzi, a nie dla wyszukiwarki.",
       "dlaczego": "Warunek naturalnego tekstu chroni przed upychaniem fraz."
     }

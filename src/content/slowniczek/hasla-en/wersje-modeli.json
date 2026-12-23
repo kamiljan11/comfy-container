@@ -8,12 +8,12 @@
   "przyAi": "When an answer is shallow or wrong, try a larger or “thinking” variant. For hundreds of simple tasks, start with a small one. Also check which variant you have switched on right now.",
   "prompty": [
     {
-      "slabo": "Which model should I use?",
+      "slabo": "which model version should I pick for my tasks at work?",
       "lepiej": "I'm a teacher, and in my chat I can choose a fast, a strong and a thinking variant of the model. I have three tasks: fix typos in letters to parents, build a semester plan from many requirements, and come up with 20 quiz questions. For each, name a variant and justify it in one sentence. Add how I can tell when I need to move up to a stronger one.",
       "dlaczego": "You describe three concrete tasks, so the recommendation comes with a reason."
     },
     {
-      "slabo": "Why is the answer so shallow?",
+      "slabo": "why did I get such a shallow analysis and how to fix it",
       "lepiej": "I got a shallow analysis of customer complaints from a fast variant of the model. I'm pasting the result and the original complaints below. Tell me whether this mistake looks like a limit of a small model or an imprecise instruction, and how to fix the instruction before I move to a more expensive variant.",
       "dlaczego": "You check the instruction first, and only then pay for a stronger variant."
     }

@@ -8,12 +8,12 @@
   "przyAi": "When you order a company app built with AI, add SSO login to the requirements so employees have one account. Settle separately what data an AI assistant can reach: it should not see more than the logged-in user does.",
   "prompty": [
     {
-      "slabo": "Do we need SSO?",
+      "slabo": "is it worth having one login for all our company apps?",
       "lepiej": "We have 40 people in the company and 6 different apps, each with a different password. I run the office administration. Describe in 6 points the benefits and costs of introducing SSO and when it pays off. Use plain language.",
       "dlaczego": "You give the scale, so the payoff can be worked out."
     },
     {
-      "slabo": "What should I ask the software company?",
+      "slabo": "a client wants SSO in our app, what do I ask the developers?",
       "lepiej": "A client requires our app to support SSO. I own a small IT firm. Write 5 questions for me to ask the team: which standard, who maintains it, what about users from outside the company and how long it will take.",
       "dlaczego": "The questions cover cost and support."
     }

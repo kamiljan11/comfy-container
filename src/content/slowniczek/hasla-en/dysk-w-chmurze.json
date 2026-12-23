@@ -8,12 +8,12 @@
   "przyAi": "Before you paste a link to a drive file into a chat, check whether the AI will open it: it usually needs the text or a connection to the account. Do not set sharing to “anyone with the link” for files with customer data.",
   "prompty": [
     {
-      "slabo": "How do I send a big file?",
+      "slabo": "how do I send a client a photo folder that's several gigabytes?",
       "lepiej": "I need to send a client a folder of photos several gigabytes in size, and email will not take it. Describe how to share a folder from a cloud drive so the client can only download it, not change it. Give the steps for Google Drive and describe how to take the access away later.",
       "dlaczego": "You name the goal and the restriction, so you get the right settings, not just “send a link.”"
     },
     {
-      "slabo": "My files disappeared from the drive.",
+      "slabo": "I deleted a cloud folder and it vanished from my computer too, help",
       "lepiej": "I deleted a cloud drive folder that was also synced to my computer, and now it is missing in both places. Describe where to look for deleted files in Google Drive and OneDrive, how long they are usually kept and how to set up a backup so this does not happen again.",
       "dlaczego": "You describe a specific situation, so the answer leads from recovery to prevention."
     }

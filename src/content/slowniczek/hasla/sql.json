@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyciągnij dane z bazy.",
+      "slabo": "napisz zapytanie SQL o klientów, którzy najwięcej u mnie kupują",
       "lepiej": "Mam sklep, dane trzymam w bazie PostgreSQL w tabelach klienci i zamowienia (zamowienia mają kolumny klient_id, kwota, data). Napisz zapytanie SQL, które pokaże dziesięciu klientów z największą sumą zamówień w tym roku. Po zapytaniu wytłumacz każdą linię prostym językiem i napisz, czy zapytanie tylko czyta dane, czy je zmienia. Uruchomię je na kopii.",
       "dlaczego": "Podajesz nazwy tabel i kolumn, więc zapytanie pasuje do Twojej bazy, a opis linii pozwala je zrozumieć."
     },
     {
-      "slabo": "Usuń stare dane z bazy.",
+      "slabo": "Jak usunąć z bazy sklepu klientów, którzy dawno się nie logowali?",
       "lepiej": "Chcę usunąć z bazy sklepu konta klientów, którzy nie logowali się od trzech lat. Zanim napiszesz polecenie SQL, wyjaśnij, jak najpierw policzyć i obejrzeć wiersze do usunięcia oraz jak zrobić kopię zapasową. Dopiero potem podaj polecenie usuwania z warunkiem i przypomnij, co się stanie z powiązanymi zamówieniami.",
       "dlaczego": "Prosisz o podgląd i kopię przed usunięciem, więc pomyłka w warunku nie kosztuje danych."
     }

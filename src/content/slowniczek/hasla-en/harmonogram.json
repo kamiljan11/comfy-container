@@ -8,12 +8,12 @@
   "przyAi": "AI will lay out a first schedule from a list of tasks, but it does not know your availability or the pace of the team. Give it the dates of your approvals and vacations, and treat the result as a draft for a talk with the contractor.",
   "prompty": [
     {
-      "slabo": "Make a schedule.",
+      "slabo": "Lay out a schedule for building a company website",
       "lepiej": "I am ordering a company website with a form and a panel for editing content. The stages from the offer are: graphic design, build, testing, launch. I have a vacation in the second week and I need two days for each approval. Lay out a weekly schedule, show what depends on what, and mark the places where a delay on my side moves the end date.",
       "dlaczego": "You give your own constraints, so the plan shows the risks on your side."
     },
     {
-      "slabo": "Are these deadlines realistic?",
+      "slabo": "is 8 weeks a realistic deadline for this project?",
       "lepiej": "I received a schedule: 3 weeks for graphic design, 4 for the build, 1 for testing. I am not a technical person. List questions that will check whether the deadlines are realistic: what estimate they rest on, what the dependencies are, how much buffer there is and what happens if an approval is delayed. Use plain language.",
       "dlaczego": "You ask for verifying questions, so you do not take the deadlines on faith."
     }

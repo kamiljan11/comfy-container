@@ -8,12 +8,12 @@
   "przyAi": "When a developer “connects the domain,” you usually have to change settings at the registrar or wherever the DNS records are. Ask AI for a list of those changes in plain language, and do not paste your password into the chat.",
   "prompty": [
     {
-      "slabo": "Where do I buy a domain?",
+      "slabo": "Where and how do I buy a web address for a small business?",
       "lepiej": "I'm starting a small service company and I need a website address. Explain in plain language what a domain registrar is, what to look at when choosing one (price after the first year, ownership, ease of transfer) and how to check whether an address is free. A good result is a short checklist.",
       "dlaczego": "Asking for selection criteria gives you a list of questions, not just company names."
     },
     {
-      "slabo": "I don't know who holds my domain.",
+      "slabo": "I don't remember where I bought my domain, how do I check?",
       "lepiej": "My company's website was built a few years ago and I don't remember where the address was bought. I have the domain name and the email that was once used to log in. Explain how to check which registrar holds the domain and how to regain access to the account if the details are out of date.",
       "dlaczego": "Saying what you already know allows concrete steps for regaining access."
     }

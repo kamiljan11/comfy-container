@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to wdrożenie jest bezpieczne?",
+      "slabo": "Jak się przygotować, gdyby trzeba było cofnąć dzisiejsze wdrożenie?",
       "lepiej": "Za godzinę wdrażamy nową wersję aplikacji i chcę mieć plan wycofania. Zaproponuj plan rollbacku: po czym poznamy, że coś jest nie tak, kto decyduje o cofnięciu, jak wrócić do poprzedniej wersji i jak sprawdzić, że działa. Odpowiedz w siedmiu krokach.",
       "dlaczego": "Ustalasz scenariusz przed zmianą, więc w stresie wystarczy iść za listą."
     },
     {
-      "slabo": "Po aktualizacji strona nie działa.",
+      "slabo": "po aktualizacji sklep pokazuje błąd, jak wrócić do starej wersji?",
       "lepiej": "Po ostatniej aktualizacji strona mojego sklepu pokazuje błąd i klienci nie mogą składać zamówień. Pomóż mi wrócić do poprzedniej wersji. Wyjaśnij prostym językiem kroki w panelu hostingu albo w repozytorium i napisz, o co zapytać wykonawcę, jeśli nie dam rady. Najpierw najszybsze rozwiązanie.",
       "dlaczego": "Podajesz pilność, więc AI stawia najszybszą drogę na początku."
     },
     {
-      "slabo": "Zmień strukturę bazy.",
+      "slabo": "Pomóż mi zmienić nazwę kolumny w bazie tak, żeby dało się cofnąć",
       "lepiej": "Chcę zmienić nazwę kolumny w tabeli klientów na produkcji. Przygotuj migrację tak, żeby można ją było cofnąć: kroki w przód, kroki wstecz i sprawdzenie, że dane nie zniknęły. Napisz też, co zrobić, jeśli migracja zatrzyma się w połowie. Kod i krótki opis.",
       "dlaczego": "Zmiana na produkcji jest ryzykowna, więc od razu prosisz o drogę powrotu."
     }

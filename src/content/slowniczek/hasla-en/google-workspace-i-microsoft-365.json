@@ -8,12 +8,12 @@
   "przyAi": "If AI is going to use your email, drive or calendar, it usually connects through an account in such a suite. Ask what permissions that connection gives, and whether the company administrator has to approve it.",
   "prompty": [
     {
-      "slabo": "Which suite should I choose?",
+      "slabo": "Google or Microsoft for email and documents in a small company?",
       "lepiej": "I run a company with five people. We need email on our own domain, shared folders and documents we work on together. Compare Google Workspace and Microsoft 365 for a company like ours in a table: what we get, how account management works and what to watch for when switching providers. Do not give prices, only what I should check on the providers' websites.",
       "dlaczego": "You describe the company and its needs, and asking for criteria instead of prices protects you from outdated numbers."
     },
     {
-      "slabo": "An employee is leaving, what about the account?",
+      "slabo": "an employee is leaving, what do we do with their email and files?",
       "lepiej": "One employee is leaving the company. We use business email and a drive in a cloud office suite. Prepare a list of steps for the administrator: what to do with their mailbox, files and access to tools. I want us to keep every document and make sure the old access gets closed.",
       "dlaczego": "The goal is named, so the list covers both taking over the files and closing the access."
     }

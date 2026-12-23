@@ -10,12 +10,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zróbcie aplikację na telefon.",
+      "slabo": "co to jest Expo i czy to dobre dla mojej aplikacji?",
       "lepiej": "Zamawiam w software housie aplikację mobilną dla mojej firmy i słyszałem o Expo. Wyjaśnij prostym językiem, co to jest i co zmienia dla mnie jako klienta: koszt, czas, publikacja w sklepach. Zakończ pięcioma pytaniami do zespołu. Pisz bez żargonu, najwyżej dwanaście zdań.",
       "dlaczego": "Pytasz z perspektywy klienta, więc dostajesz skutki dla budżetu, nie szczegóły techniczne."
     },
     {
-      "slabo": "Chcę zobaczyć to na telefonie.",
+      "slabo": "jak odpalić aplikację z Expo na swoim telefonie?",
       "lepiej": "Buduję aplikację w Expo i chcę sprawdzać ją na własnym telefonie, zanim trafi do sklepu. Opisz po kolei, jak uruchomić projekt na telefonie z iPhonem lub Androidem, i wypisz najczęstsze powody, dla których się to nie udaje. Krótka lista kroków, przy każdym jedno zdanie.",
       "dlaczego": "Cel i sprzęt są jasne, więc instrukcja jest wykonalna."
     }

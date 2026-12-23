@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Pisze permission denied, co robić?",
+      "slabo": "mam permission denied przy zapisie pliku na serwerze, co robić?",
       "lepiej": "Na serwerze z Ubuntu dostaję „permission denied”, gdy próbuję zapisać plik w folderze mojej strony. Nie jestem administratorem z zawodu. Najpierw wyjaśnij, co ten komunikat oznacza i jak sprawdzić, kto jest właścicielem folderu. Potem podaj najbezpieczniejszy sposób naprawy i powiedz, czego nie robić.",
       "dlaczego": "Prosisz o diagnozę przed poleceniem i o najbezpieczniejszą drogę, więc unikasz ustawiania zbyt szerokich praw."
     },
     {
-      "slabo": "Daj komendę z sudo.",
+      "slabo": "czy ta komenda z sudo jest bezpieczna?",
       "lepiej": "AI poleciło mi wykonać komendę z sudo. Wklejam ją niżej. Wytłumacz prostym językiem, co każda jej część robi, co może pójść nie tak i czy po jej wykonaniu da się wrócić do stanu sprzed. Jeśli jest bezpieczniejsza wersja, podaj ją.",
       "dlaczego": "Prosisz o rozbiór komendy i odwracalność, więc decydujesz świadomie przed uruchomieniem."
     }

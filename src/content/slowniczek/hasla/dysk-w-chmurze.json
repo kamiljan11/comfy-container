@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak wysłać duży plik?",
+      "slabo": "jak wysłać klientowi folder ze zdjęciami, który waży kilka giga?",
       "lepiej": "Muszę wysłać klientowi folder ze zdjęciami o wielkości kilku gigabajtów i poczta go nie przyjmuje. Opisz, jak udostępnić folder z dysku w chmurze tak, żeby klient mógł go tylko pobrać, a nie zmieniać. Podaj kroki dla Google Drive i opisz, jak później odebrać dostęp.",
       "dlaczego": "Wskazujesz cel i ograniczenie, więc dostajesz właściwe ustawienia, a nie samo „wyślij link”."
     },
     {
-      "slabo": "Pliki zniknęły z dysku.",
+      "slabo": "skasowałem folder z chmury i z komputera też zniknął, pomocy",
       "lepiej": "Usunąłem folder z dysku w chmurze, który był też zsynchronizowany na komputerze, i teraz brakuje go w obu miejscach. Opisz, gdzie szukać skasowanych plików w Google Drive i OneDrive, jak długo zwykle się je trzyma i jak ułożyć kopię zapasową, żeby to się nie powtórzyło.",
       "dlaczego": "Opisujesz konkretną sytuację, więc odpowiedź prowadzi od odzyskania do prewencji."
     }

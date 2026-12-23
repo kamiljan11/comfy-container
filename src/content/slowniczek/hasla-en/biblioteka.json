@@ -7,12 +7,12 @@
   "przyAi": "AI likes to add libraries, including ones that do not exist or have been abandoned. Check that the library really exists and is maintained, and ask AI for a version without it if the job is simple.",
   "prompty": [
     {
-      "slabo": "How do I show a calendar?",
+      "slabo": "how do I add a calendar for picking appointment times to my site?",
       "lepiej": "I am building a booking page for a physical therapy practice with AI. I want a calendar where the client picks a time, and I do not want to write it from scratch. Suggest two popular libraries and compare them in a table: size, maintenance, ease of use. Pick one and show its installation and a minimal example.",
       "dlaczego": "You ask for a comparison before the choice, so you do not commit to the first one that comes along."
     },
     {
-      "slabo": "Add a library to the project.",
+      "slabo": "Add some library to my shop for making PDF invoices",
       "lepiej": "I want to add a library for generating PDF invoices to a shop project. Before you add it, check whether it is actively developed, how many users it has and what its license is, because I want a safe choice for the company. Give the result in five points and say at the end whether you recommend it.",
       "dlaczego": "You state the safety criteria up front, so the assessment is concrete."
     }

@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten SMS to oszustwo?",
+      "slabo": "dostałem SMS o dopłacie do paczki, czy to oszustwo?",
       "lepiej": "Dostałem SMS od rzekomego kuriera z linkiem do dopłaty 1,50 zł do paczki. Nie czekam teraz na żadną przesyłkę. Wklejam treść niżej bez numeru. Oceń, po czym poznać oszustwo, i napisz, co zrobić, jeśli już kliknąłem w link. Pisz krótko i spokojnie.",
       "dlaczego": "Opisujesz sytuację i pytasz o krok na wypadek kliknięcia, więc od razu wiesz, co robić."
     },
     {
-      "slabo": "Jak uczulić rodziców?",
+      "slabo": "Jak ostrzec starszych rodziców przed telefonami od fałszywego banku?",
       "lepiej": "Moi rodzice mają ponad siedemdziesiąt lat i często dzwonią do nich osoby podające się za bank lub policję. Napisz jednostronicową ściągę, którą mogę wydrukować: cztery zasady pisane dużą czcionką i prostym językiem, bez słów z IT. Dodaj zdanie o tym, że głos w telefonie może być sklonowany przez AI, i co wtedy zrobić.",
       "dlaczego": "Podajesz odbiorcę i formę, więc ściąga nadaje się do wydrukowania."
     }

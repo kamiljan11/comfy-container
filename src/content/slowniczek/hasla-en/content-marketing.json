@@ -7,12 +7,12 @@
   "przyAi": "AI shortens the path from idea to draft, so it is easy to produce a lot of weak text. Give it your own experience and facts about customers, so the text does not sound like everyone else's.",
   "prompty": [
     {
-      "slabo": "Write a blog post.",
+      "slabo": "Give me blog post ideas for a carpentry shop making custom furniture",
       "lepiej": "I run a carpentry shop in a small city in southern Poland and make custom furniture. Customers most often ask how long a built-in wardrobe takes and what the price depends on. Propose a plan for the month: four blog post topics, each answering one real customer question, with one sentence on what the reader will take away and what action to invite them to.",
       "dlaczego": "You base the plan on real customer questions, so the topics are useful."
     },
     {
-      "slabo": "Give me content ideas.",
+      "slabo": "what should I publish as a financial advisor so people trust me?",
       "lepiej": "I'm a financial advisor for families. I want to build trust before the first meeting, and I have half an hour a week to write. Point to three forms of content that make sense with that much time (for example a short post, an email, a video) and justify the choice. For each, give a sample title and a simple measure to check whether it works, without special tools.",
       "dlaczego": "You state the goal and the time, so the recommendation is tailored and checkable."
     }

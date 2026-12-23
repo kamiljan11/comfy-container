@@ -7,12 +7,12 @@
   "przyAi": "You pay for every use of the model, so the cost of an AI tool depends on the number and length of requests. Before deployment, count how many there will be per day, because a small error in the assumption changes the bill many times over.",
   "prompty": [
     {
-      "slabo": "Calculate the cost of use.",
+      "slabo": "How much will a shop chatbot cost per month?",
       "lepiej": "I am planning a chatbot for a shop: about 200 conversations a day, each with 10 messages. I run a small company. Show how to calculate the monthly inference cost and which numbers I need to ask the vendor about. Put the result in a table with the assumptions.",
       "dlaczego": "You give the scale and ask for a table with assumptions, so you can change them."
     },
     {
-      "slabo": "What should I ask in the offer?",
+      "slabo": "what is “inference cost” in an offer and what should I ask?",
       "lepiej": "The offer has an item called “inference cost.” Write 5 questions that will let me understand how it is calculated, what happens if traffic grows and whether there is a monthly limit.",
       "dlaczego": "You ask about the rules of the bill, so the contract is clear."
     }

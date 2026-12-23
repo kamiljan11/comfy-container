@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi stronę na WordPressie.",
+      "slabo": "chcę stronę dla gabinetu fizjoterapii na WordPressie, od czego zacząć?",
       "lepiej": "Prowadzę gabinet fizjoterapii i potrzebuję prostej strony z opisem usług, cennikiem i formularzem kontaktowym. Nie jestem programistką i sama będę zmieniać teksty. Napisz plan: czego potrzebuję (hosting, domena, motyw, wtyczki), co zrobię sama, a co lepiej zlecić. Na końcu wskaż, co trzeba robić po uruchomieniu strony, żeby była bezpieczna.",
       "dlaczego": "Wiesz, kim jesteś i co będziesz robić sam, więc plan mieści się w Twoich możliwościach."
     },
     {
-      "slabo": "Strona mi się wysypała po aktualizacji.",
+      "slabo": "po aktualizacji wtyczki mam biały ekran na stronie, co robić?",
       "lepiej": "Mam stronę firmową na WordPressie. Po aktualizacji wtyczki wyświetla mi się biały ekran. Jestem początkującym użytkownikiem. Wypisz możliwe przyczyny od najbardziej do najmniej prawdopodobnej i dla każdej podaj bezpieczny krok sprawdzenia. Zacznij od zrobienia kopii zapasowej, bo nie chcę nic stracić.",
       "dlaczego": "Podajesz objaw i prosisz o bezpieczną kolejność, więc nie pogarszasz sytuacji."
     }

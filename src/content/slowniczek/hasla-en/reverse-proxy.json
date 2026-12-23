@@ -8,12 +8,12 @@
   "przyAi": "In an app with AI, the intermediary can protect the keys to AI services, limit the number of requests and hide the server. Without it, a key is sometimes written into code visible to anyone who opens the page.",
   "prompty": [
     {
-      "slabo": "Secure the server.",
+      "slabo": "We have three services on one server, how should we expose them better?",
       "lepiej": "I'm a tech lead. We have three services on one server, each exposed to the internet separately. Propose a layout with a reverse proxy: how to route traffic by address, where to handle HTTPS and what to protect with limits. Answer with a text diagram and a short configuration example.",
       "dlaczego": "You give the current layout, so the proposal shows a specific change."
     },
     {
-      "slabo": "Why is the site slow?",
+      "slabo": "Will a reverse proxy speed up a site that lags under heavy traffic?",
       "lepiej": "Our company site slows down under heavier traffic. I'm wondering whether a reverse proxy with a cache would help. Explain what can be stored there and what cannot, and how to check whether the effect is real. Give three steps for the test. In plain language.",
       "dlaczego": "You ask for limits and a way to check, so you don't deploy blindly."
     }

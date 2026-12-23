@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Użytkownicy widzą różne liczby.",
+      "slabo": "czemu dwie osoby widzą naraz inny stan magazynu?",
       "lepiej": "Jestem tech leadem. W naszej aplikacji dwóch użytkowników widzi w tym samym czasie różne stany magazynu. Wskaż możliwe przyczyny (pamięć podręczna, replikacja bazy, brak transakcji) i zaproponuj, jak je po kolei wykluczyć. Odpowiedz listą od najtańszej do sprawdzenia.",
       "dlaczego": "Opisujesz objaw, więc dostajesz hipotezy w kolejności sprawdzania."
     },
     {
-      "slabo": "Zrób, żeby zawsze było szybko.",
+      "slabo": "Czy panel może pokazywać stan zamówień szybko i zawsze dokładnie?",
       "lepiej": "Projektujemy panel, w którym stan zamówień ma być zawsze dokładny, ale też szybki. Wyjaśnij kompromis między spójnością a szybkością i zaproponuj, które dane muszą być zawsze aktualne, a które mogą się spóźniać o kilka sekund. Odpowiedz tabelą z uzasadnieniem.",
       "dlaczego": "Prosisz o podział danych według wagi, więc decyzje o kompromisie są świadome."
     }

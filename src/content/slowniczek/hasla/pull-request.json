@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wrzuć to na główną wersję.",
+      "slabo": "napisz opis do pull requesta z poprawką wyświetlania cen",
       "lepiej": "Poprawiłem w kodzie strony wyświetlanie cen i chcę, żeby ktoś to obejrzał przed wdrożeniem. Przygotuj opis pull requesta: co zmieniono, dlaczego, jak to sprawdzić i co może wymagać uwagi recenzenta. Cztery krótkie sekcje, po angielsku.",
       "dlaczego": "Prosisz o opis z miejscem na sprawdzenie, więc recenzent szybko wie, co robić."
     },
     {
-      "slabo": "Czy ta zmiana jest już na stronie?",
+      "slabo": "Skąd mam wiedzieć, czy poprawka z pull requesta już działa na stronie?",
       "lepiej": "Zespół mówi, że poprawka jest w pull requeście. Wyjaśnij mi prostym językiem, jakie są etapy: otwarty, w recenzji, zatwierdzony, scalony i wdrożony, i po czym poznam, że poprawka jest już widoczna dla klientów. Najwyżej pięć zdań.",
       "dlaczego": "Pytasz o etapy i znaki rozpoznawcze, więc wiesz, co oznacza każdy status."
     },
     {
-      "slabo": "Sprawdź kod.",
+      "slabo": "Zrób recenzję kodu logowania przez Google, który wklejam",
       "lepiej": "Wklejam niżej zmiany z pull requesta dodającego logowanie przez Google. Przeprowadź recenzję: błędy, ryzyka bezpieczeństwa, brakujące testy. Wypisz uwagi od najpoważniejszej, każda z numerem linii i jednym zdaniem poprawki.",
       "dlaczego": "Wymieniasz obszary i formę, więc recenzja jest uporządkowana."
     }

@@ -7,17 +7,17 @@
   "przyAi": "Conversations with AI are saved, so do not paste passwords or customer data there. The history can also be useful: you go back to an old conversation instead of explaining everything from the start.",
   "prompty": [
     {
-      "slabo": "Where is what we talked about last week?",
+      "slabo": "how do I find an old chat about renovating my apartment?",
       "lepiej": "Last week I talked with an AI chatbot about a plan to renovate my apartment, and now I cannot find that conversation. Explain how to look for it in the chat history on a phone and on a computer. Give the simplest steps, five at most, without jargon.",
       "dlaczego": "You give the devices and your level of knowledge, so the steps fit you."
     },
     {
-      "slabo": "Can anyone see my conversations?",
+      "slabo": "Can someone read what I write here?",
       "lepiej": "I type personal things into the chat and I worry about who can see them. Explain in plain language what happens to my chat history: who has access to it, how to delete it and what turning off saving changes. Seven sentences at most, no legal language.",
       "dlaczego": "You name your worry, so the answer addresses what concerns you."
     },
     {
-      "slabo": "Start over, forget that.",
+      "slabo": "our vacation plan got muddled, how do we start fresh?",
       "lepiej": "My chat about a vacation plan got messy and I want to start over. Explain whether I should open a new conversation or whether it is enough to tell you to forget it, and how to carry over only the most important decisions. Write me a short summary ready to paste.",
       "dlaczego": "The goal is clear, so the AI suggests a concrete method and ready-to-use text."
     }

@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Opisz kto jest na zdjęciu.",
+      "slabo": "Napisz podpisy do zdjęć z imprezy firmowej",
       "lepiej": "Mam zdjęcie z imprezy firmowej i chcę napisać podpisy do galerii na stronie. Nie podawaj, kim są osoby, tylko opisz scenę i atmosferę. Imiona dopiszę sam, po zgodzie uczestników. Powód: nie chcę, żeby narzędzie identyfikowało ludzi po twarzach.",
       "dlaczego": "Wyraźnie prosisz o opis sceny, a nie o rozpoznawanie osób."
     },
     {
-      "slabo": "Czy możemy stosować kamery z rozpoznawaniem twarzy?",
+      "slabo": "Czy mogę wpuszczać klientów na siłownię po twarzy zamiast na kartę?",
       "lepiej": "Prowadzę siłownię i rozważam wejście na karnet po twarzy zamiast karty. Wyjaśnij prostym językiem, jakie obowiązki mam wobec klientów: zgoda, informacja, bezpieczeństwo przechowywania. Podaj, co sprawdzić w przepisach o danych osobowych i AI Act. Zaznacz, że to nie jest porada prawna, i wskaż, o co zapytać prawnika.",
       "dlaczego": "Prosisz o listę pytań do prawnika, a nie o wyrok, więc odpowiedź jest użyteczna i uczciwa."
     }

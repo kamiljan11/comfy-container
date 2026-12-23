@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Klient mówi, że coś się zawiesza.",
+      "slabo": "jak sprawdzić, czemu zamówienie klienta się zawiesiło?",
       "lepiej": "Klient zgłasza, że zamówienie numer 1234 się zawiesiło, a my nie wiemy, co się stało. Jestem tech leadem i chcę zrozumieć, jak to sprawdzić. Opisz, jakie logi i ślady zapytań (od przeglądarki do bazy) powinniśmy mieć, żeby odtworzyć ten przypadek w kilka minut, i czego dziś brakuje, jeśli ich nie mamy.",
       "dlaczego": "Konkretny przypadek pokazuje luki w obserwowalności."
     },
     {
-      "slabo": "Dodaj logi.",
+      "slabo": "Dodaj logi, żeby było widać, co w API działa wolno",
       "lepiej": "Dodaj do naszego API logi z numerem zapytania i czasem trwania każdego kroku, żebyśmy mogli szybko znaleźć wolne miejsca. Hasła i dane osobowe zastąp oznaczeniem „ukryte”, bo logi trafiają do zewnętrznego narzędzia. Pokaż przykład jednej linii logu.",
       "dlaczego": "Powód i przykład linii sprawiają, że logi są użyteczne i bezpieczne."
     },
     {
-      "slabo": "Jak będziemy wiedzieć o awarii?",
+      "slabo": "Co zrobić, żebyśmy wiedzieli o awarii przed klientami?",
       "lepiej": "Chcę, żebyśmy dowiadywali się o awarii przed klientami. Ustaw alerty dla błędów i czasu odpowiedzi, a w tabeli opisz: kto dostaje alert, kiedy i co ma zrobić. Dodaj progi, od których alert się włącza, i uzasadnij je.",
       "dlaczego": "Alert z opisem działań prowadzi do reakcji, nie tylko do hałasu."
     }

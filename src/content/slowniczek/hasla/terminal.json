@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak to uruchomić?",
+      "slabo": "co to znaczy „uruchom w terminalu” i jak to zrobić?",
       "lepiej": "Nie jestem programistą. Pobrałem program do zmiany nazw plików i instrukcja mówi „uruchom w terminalu”. Pracuję na Windowsie. Pokaż krok po kroku, jak otworzyć terminal, w jakim folderze mam się znaleźć i co wpisać. Przy każdym poleceniu napisz jednym zdaniem, co ono zrobi, żebym nie wpisywał niczego w ciemno.",
       "dlaczego": "Podajesz system i poziom wiedzy, a prosisz o opis każdego polecenia, więc wiesz, co się stanie."
     },
     {
-      "slabo": "Co to za błąd?",
+      "slabo": "w terminalu wyskoczyło mi coś na czerwono, co robić?",
       "lepiej": "Prowadzę mały sklep internetowy i próbuję uruchomić stronę z pomocą AI. W terminalu pojawił się czerwony tekst, wklejam go niżej w całości. Wyjaśnij prostym językiem, co się stało, i podaj najpierw jedną rzecz do sprawdzenia, zanim zaproponujesz zmiany. Jeśli polecenie może coś usunąć, ostrzeż mnie.",
       "dlaczego": "Cały komunikat i prośba o jeden krok dają trafną diagnozę zamiast serii zgadywanek."
     }

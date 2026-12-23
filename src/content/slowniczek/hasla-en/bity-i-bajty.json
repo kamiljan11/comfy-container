@@ -8,12 +8,12 @@
   "przyAi": "With file limits in a chat, recording sizes and plans quoted in gigabytes, you know exactly what you get. You can also check whether AI mixed up megabits and megabytes.",
   "prompty": [
     {
-      "slabo": "How many GB is that?",
+      "slabo": "my PDF is too big for the AI, what can I do?",
       "lepiej": "I am sending a PDF file to AI and I get a message that I exceeded the limit. I do not understand the units. Explain in plain language the difference between KB, MB and GB, show how to check a file's size on my computer, and give two ways to shrink a PDF without losing readability. Do not assume I know computer terms.",
       "dlaczego": "You say you do not know the terms, so the answer is simple."
     },
     {
-      "slabo": "Megabits or megabytes?",
+      "slabo": "how long will a 3 GB file take to download on 500 Mb/s?",
       "lepiej": "My internet provider offers a 500 Mb/s connection, and the files from work are 3 GB each. Work out roughly how long downloading one file will take, and show the calculation step by step, including the conversion of bits to bytes. Note that in practice it will be slower and say what may cause that.",
       "dlaczego": "You ask for a step-by-step calculation, so you can check it."
     }

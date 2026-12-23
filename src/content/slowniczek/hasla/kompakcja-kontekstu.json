@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Pamiętasz, co ustaliliśmy?",
+      "slabo": "streść mi to co do tej pory ustaliliśmy",
       "lepiej": "Pracujemy od kilku godzin nad moją aplikacją i rozmowa jest bardzo długa. Zależy mi, żeby nic ważnego nie zginęło. Przygotuj streszczenie do wklejenia w nową rozmowę: ustalone decyzje, wykonane kroki, otwarte pytania i następny krok. Cztery sekcje, razem do trzydziestu linii.",
       "dlaczego": "Prosisz o streszczenie z konkretnymi sekcjami, więc nowa rozmowa zaczyna się bez straty."
     },
     {
-      "slabo": "Kontynuuj.",
+      "slabo": "przeczytaj to streszczenie i pomóż mi dalej z projektem",
       "lepiej": "Wracam do projektu po tygodniu. Wklejam niżej streszczenie poprzedniej rozmowy. Przeczytaj je, powiedz własnymi słowami, co uważasz za ustalone i co za otwarte, i zapytaj, czy się zgadzamy. Dopiero potem zaproponuj następny krok.",
       "dlaczego": "AI potwierdza zrozumienie przed pracą, więc nie ruszy w złą stronę."
     }

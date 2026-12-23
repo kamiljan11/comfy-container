@@ -8,12 +8,12 @@
   "przyAi": "When AI refuses, clarify the goal and the context (who you are, what you need it for) instead of repeating the same thing. If the request really concerns something dangerous, the refusal is intended.",
   "prompty": [
     {
-      "slabo": "Why won't you answer?",
+      "slabo": "Can my grandma take these two medicines together?",
       "lepiej": "I'm a caregiver for an elderly person and I want to understand whether two medicines my grandmother takes can weaken each other or do harm. I'm pasting the names from the leaflets. Explain in general terms what such interactions are about, and prepare a list of questions for a doctor or a pharmacist. I know you do not replace a doctor. I want to come to the visit prepared.",
       "dlaczego": "You give the goal and the limits, so the AI helps with what is safe instead of refusing."
     },
     {
-      "slabo": "Draw a fight.",
+      "slabo": "draw two knights fighting with swords",
       "lepiej": "I'm writing a fantasy novel for teens and I need an illustration of a scene where two knights fight a sword duel on a bridge. Style: book illustration, shot from a distance, with no blood or cruelty. The tool blocked my previous try, so I'm giving the goal and the limits right away.",
       "dlaczego": "You give the goal and soften the details, so the filter less often rejects an innocent request."
     }

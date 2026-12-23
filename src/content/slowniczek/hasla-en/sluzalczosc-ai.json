@@ -8,12 +8,12 @@
   "przyAi": "Chatbots tend to agree, so a question that suggests an answer often gets it. Ask neutral questions and ask outright for mistakes and risks. When an AI suddenly changes its mind, ask what changed.",
   "prompty": [
     {
-      "slabo": "Is my idea good?",
+      "slabo": "I want to sell handmade candles online, will it work?",
       "lepiej": "I want to open a small online store with handmade candles and I plan to put my savings into it. I need a critical assessment, not encouragement. List the three most serious reasons why this idea may fail, and for each say how to check it cheaply. Only at the end say what is strong about it.",
       "dlaczego": "You ask outright for arguments against and say you want honesty, so the AI does not have to reassure you."
     },
     {
-      "slabo": "Check my text.",
+      "slabo": "Assess this offer before I send it to the client",
       "lepiej": "Below I paste a proposal for a client. I own a small business and the proposal goes out tomorrow. Judge it like a demanding client who is looking for reasons to refuse: point out the three weakest spots and suggest fixes. If something is really good, say so in one sentence, with no general compliments.",
       "dlaczego": "You give the AI the role of a critic and ask for specific weak spots, so you do not get only praise."
     }

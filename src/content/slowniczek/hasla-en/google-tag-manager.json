@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI to add measurement, ask whether to add it in the code or through Tag Manager. When the AI gives a snippet to paste, check where it should go and whether it respects cookie consent.",
   "prompty": [
     {
-      "slabo": "Add the Facebook pixel.",
+      "slabo": "how do I add the Facebook pixel so it waits for consent?",
       "lepiej": "I have a company site and I want to add the Facebook pixel so that it runs only after consent to cookies. I use Google Tag Manager. Describe step by step what to add in the dashboard, which trigger rule to set and how to check in preview mode that it works. I am a marketer, not a programmer.",
       "dlaczego": "You name the tool, the consent condition and your level, so you get steps that account for consent and that you can do yourself."
     },
     {
-      "slabo": "Measure button clicks.",
+      "slabo": "How do I count how many people click “Book a visit”?",
       "lepiej": "I want to measure how many people click the “Book a visit” button on my site. I have Google Tag Manager and Google Analytics. Describe how to set up a click trigger and an event tag, and how to check in preview that the event is recorded. Add how to name the event so the reports are readable.",
       "dlaczego": "You state the goal and the tools, so the steps are about a specific trigger."
     }

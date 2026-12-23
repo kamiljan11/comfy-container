@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Połącz mnie z usługą płatności.",
+      "slabo": "Dodaj mi płatności do sklepu w Pythonie",
       "lepiej": "Buduję sklep w Pythonie i chcę przyjmować płatności. Sprawdź w dokumentacji operatora płatności, czy ma oficjalny SDK dla Pythona, i użyj go zamiast ręcznego wysyłania zapytań. Pokaż przykład utworzenia płatności na 49 zł, a w komentarzach wyjaśnij, co robi każda linia. Podaj, którą wersję SDK wybrałeś.",
       "dlaczego": "Prosisz o oficjalny SDK i wersję, więc dostajesz rozwiązanie wspierane przez producenta."
     },
     {
-      "slabo": "Kod przestał działać po aktualizacji.",
+      "slabo": "po aktualizacji biblioteki program wywala błąd, jak to naprawić?",
       "lepiej": "Po aktualizacji SDK do usługi, z której korzystam, mój program wyrzuca błąd, którego wcześniej nie było. Wklejam niżej błąd i fragment kodu. Sprawdź w opisie zmian tego SDK, czy coś zostało usunięte lub przemianowane, i zaproponuj najmniejszą poprawkę. Jeśli nie masz pewności co do opisu zmian, napisz o tym.",
       "dlaczego": "Wskazujesz opis zmian jako źródło i pozwalasz na „nie wiem”, więc jest mniej zgadywania."
     }

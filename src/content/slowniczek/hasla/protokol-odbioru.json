@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przesłali dokument do podpisu.",
+      "slabo": "Mam podpisać protokół odbioru aplikacji, na co uważać?",
       "lepiej": "Wykonawca przysłał mi protokół odbioru aplikacji i prosi o podpis. Wklejam jego treść niżej. Wyjaśnij prostym językiem, co mój podpis oznacza, od kiedy liczą się terminy gwarancji i co się stanie z usterkami, które znajdę później. Wskaż fragmenty, o które warto dopytać.",
       "dlaczego": "Podajesz dokument i obawę, więc odpowiedź dotyczy konsekwencji podpisu."
     },
     {
-      "slabo": "Znalazłem usterki przy odbiorze.",
+      "slabo": "Napisz do wykonawcy, że przy odbiorze strony są usterki.",
       "lepiej": "Przy odbiorze strony znalazłem trzy usterki: formularz nie wysyła maili, logo jest rozmazane, a menu znika na telefonie. Napisz uprzejmy i stanowczy mail do wykonawcy z prośbą o wpisanie ich do protokołu jako zastrzeżeń z terminem naprawy. Najwyżej sześć zdań.",
       "dlaczego": "Lista usterek i cel maila sprawiają, że tekst jest konkretny."
     }

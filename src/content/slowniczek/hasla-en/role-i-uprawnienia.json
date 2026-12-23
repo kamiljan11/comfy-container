@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for a panel or an app with login, describe the roles and their permissions in a table. Without that AI guesses, and a wrong split gives ordinary users access to administrator screens.",
   "prompty": [
     {
-      "slabo": "Add an admin panel.",
+      "slabo": "How do I set what a patient and a doctor see in a clinic app?",
       "lepiej": "I'm building an app for managing appointments at a clinic. I have three roles: a patient sees only their own appointments, a receptionist sees and changes all appointments but does not see the doctor's notes, a doctor sees the notes of their own patients. Design the roles and permissions in a table, then point out where in the app they must be checked. Ask me if anything is missing.",
       "dlaczego": "You give the roles and the limits, so AI does not have to guess who sees what."
     },
     {
-      "slabo": "Who can edit this?",
+      "slabo": "What kinds of users should an ordering system have?",
       "lepiej": "I'm preparing a brief for a software company for an order system. Write me a list of user roles that typically occur in such a system, with one sentence on what each can do. I want to correct it and attach it to the brief, so the contractor does not guess.",
       "dlaczego": "You get a draft to correct, which becomes a concrete attachment to the brief."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Before you ask AI to write a new feature, check whether a ready plugin exists. AI plugins for chats and editors give the assistant extra permissions, so install only ones you have checked.",
   "prompty": [
     {
-      "slabo": "Which plugin should I install?",
+      "slabo": "which booking plugin should I choose for WordPress?",
       "lepiej": "I have a small WordPress site and I want to add a booking form. I want a solution that works well on a phone and is updated regularly. Tell me what to look for when choosing a plugin, in 5 points, in plain language.",
       "dlaczego": "The goal and expectations get you criteria, not a random list."
     },
     {
-      "slabo": "Is this plugin safe?",
+      "slabo": "how do I check if a WordPress plugin is safe?",
       "lepiej": "I want to install a WordPress plugin whose author has few reviews. I run a shop and I'm worried about customer data. Write a short checklist of what to check before installing: date of the last update, number of installs, reviews, permissions.",
       "dlaczego": "You ask for a concrete checklist instead of a general opinion."
     }

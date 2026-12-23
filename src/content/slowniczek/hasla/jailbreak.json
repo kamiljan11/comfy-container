@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak działa jailbreak?",
+      "slabo": "jak ludzie oszukują czatboty, żeby robiły zakazane rzeczy?",
       "lepiej": "Buduję czatbota dla sklepu i chcę wiedzieć, czy ktoś może go namówić do rzeczy, których nie powinien robić. Wyjaśnij na ogólnym poziomie, jak działają próby obchodzenia zabezpieczeń modelu, bez gotowych przepisów do skopiowania. Na końcu daj listę kontroli, którą mogę przejść z programistą.",
       "dlaczego": "Opisujesz własny, uczciwy cel i prosisz o poziom ogólny oraz listę kontroli, więc dostajesz materiał do obrony."
     },
     {
-      "slabo": "Czy mój czatbot jest bezpieczny?",
+      "slabo": "czy mojego czatbota w sklepie da się oszukać?",
       "lepiej": "Jestem właścicielem małej firmy i mój programista wdrożył czatbota, który odpowiada klientom i widzi zamówienia. Przygotuj dla mnie pięć pytań, które powinienem mu zadać o odporność na obchodzenie zabezpieczeń, i dla każdego napisz, jaka odpowiedź byłaby uspokajająca, a jaka alarmująca.",
       "dlaczego": "Prosisz o pytania z oceną odpowiedzi, więc możesz rozmawiać z programistą jak równy z równym."
     }

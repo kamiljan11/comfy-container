@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zaplanuj pilota.",
+      "slabo": "Zaplanuj próbne wdrożenie nowego systemu rezerwacji w salonie fryzjerskim",
       "lepiej": "Prowadzę sieć trzech salonów fryzjerskich i wdrażamy nowy system rezerwacji. Zaplanuj wersję pilotażową w jednym salonie na cztery tygodnie. Dobry wynik zawiera: kto go używa, co mierzymy, kiedy zbieramy uwagi i po czym zdecydujemy, że wdrażamy w pozostałych. Opis na jedną stronę dla zarządu.",
       "dlaczego": "Podajesz skalę i czas, więc dostajesz plan z miarami sukcesu."
     },
     {
-      "slabo": "Jakie pytania do zespołu?",
+      "slabo": "Ułóż ankietę dla pracowników testujących nową aplikację",
       "lepiej": "Mój zespół testuje w pilocie nową aplikację do zamówień. Jestem kierownikiem działu. Ułóż krótką ankietę na 8 pytań dla pracowników: co ułatwia pracę, co przeszkadza i czy woleliby wrócić do starego sposobu. Powód: po pilocie zdecydujemy, czy rozszerzamy wdrożenie na całą firmę.",
       "dlaczego": "Podajesz cel, więc ankieta pomaga podjąć decyzję."
     }

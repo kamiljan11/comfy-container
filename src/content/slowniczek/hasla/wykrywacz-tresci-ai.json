@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to napisało AI?",
+      "slabo": "detektor mówi, że uczeń pisał z AI, czy mu wierzyć?",
       "lepiej": "Jestem nauczycielką i uczeń oddał wypracowanie, które według detektora jest w 80 procentach z AI. Wyjaśnij, jak działają takie detektory i jak często się mylą, a potem podaj pięć pytań, które mogę zadać uczniowi w rozmowie, żeby sprawdzić, czy rozumie własny tekst. Chcę być sprawiedliwa wobec niego.",
       "dlaczego": "Prosisz o rzetelne wyjaśnienie i sposób sprawdzenia przez rozmowę, więc nie opierasz decyzji na jednej liczbie."
     },
     {
-      "slabo": "Sprawdź czy to AI.",
+      "slabo": "mój własny tekst wyszedł jako napisany przez AI, co robić?",
       "lepiej": "Napisałem artykuł sam, a program do wykrywania AI oznaczył go jako wygenerowany. Piszę dla redakcji, która ceni autentyczność. Wyjaśnij, czemu detektor mógł się pomylić, i podaj trzy sposoby, jak mogę udowodnić autorstwo, na przykład historia wersji dokumentu i notatki.",
       "dlaczego": "Pytasz o przyczyny pomyłki i dowody autorstwa, więc masz argumenty zamiast samych tłumaczeń."
     }

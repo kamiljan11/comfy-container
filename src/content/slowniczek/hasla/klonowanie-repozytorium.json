@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Pobierz mi ten projekt.",
+      "slabo": "jak pobrać projekt z GitHuba na swój komputer?",
       "lepiej": "Mam adres repozytorium na GitHubie z projektem strony i chcę dostać go na komputer, żeby poprosić AI o poprawki. Mam Windows i nigdy nie używałem terminala. Poprowadź mnie krok po kroku: jak sprawdzić, czy mam Git, jak sklonować repozytorium do folderu Dokumenty i jak upewnić się, że wszystko się pobrało.",
       "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz kroki dostosowane do początkującego."
     },
     {
-      "slabo": "Czym się różni clone od pobrania ZIP?",
+      "slabo": "klonować repozytorium czy po prostu pobrać ZIP?",
       "lepiej": "Dostałem od programisty link do repozytorium i zastanawiam się, czy je sklonować, czy pobrać ZIP. Chcę na razie tylko przejrzeć kod, ale możliwe, że później poproszę AI o zmiany i wyślę je z powrotem. Powiedz, co wybrać, i wyjaśnij różnicę w trzech punktach.",
       "dlaczego": "Podajesz plan na przyszłość, więc rekomendacja uwzględnia późniejsze wysyłanie zmian."
     }

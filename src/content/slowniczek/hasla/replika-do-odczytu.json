@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Baza nie wyrabia.",
+      "slabo": "Raporty zamulają bazę sklepu, czy pomoże druga kopia do czytania?",
       "lepiej": "Jestem architektem sklepu, w którym raporty obciążają bazę i spowalniają zamówienia. Rozważmy replikę do odczytu. Opisz, które zapytania przenieść, a które muszą zostać na bazie głównej, i jakie opóźnienie danych będzie widoczne. Zależy mi na liście ryzyk z jednym zdaniem obrony przy każdym.",
       "dlaczego": "Podajesz problem i prosisz o ryzyka z obroną, więc decyzja jest świadoma."
     },
     {
-      "slabo": "Dane na replice są stare.",
+      "slabo": "klient po zmianie widzi stare dane na koncie, jak to naprawić?",
       "lepiej": "Klienci widzą na koncie nieaktualne dane zaraz po zmianie, bo odczyty idą do repliki. Zaproponuj trzy sposoby obsługi opóźnienia replikacji, na przykład czytanie z bazy głównej po zapisie. Dla każdego opisz koszt i wskaż, który pasuje do widoku konta.",
       "dlaczego": "Prosisz o koszty i dopasowanie do widoku, więc wybór ma uzasadnienie."
     },
     {
-      "slabo": "Jak sprawdzić opóźnienie repliki?",
+      "slabo": "Jak monitorować opóźnienie repliki w PostgreSQL?",
       "lepiej": "Mamy replikę do odczytu w PostgreSQL i chcę monitorować opóźnienie. Podaj zapytanie, które pokazuje opóźnienie w sekundach, i propozycję alarmu: próg i czas trwania. Dopisz, co zrobić, gdy alarm się włączy, w trzech krokach.",
       "dlaczego": "Prosisz o próg alarmu i kroki reakcji, więc monitoring ma sens."
     }

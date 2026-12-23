@@ -8,12 +8,12 @@
   "przyAi": "AI often generates only the login and skips checking permissions. Ask outright for a separate check of what a logged-in user is allowed to do, and test one customer's account against another's data.",
   "prompty": [
     {
-      "slabo": "Add a login.",
+      "slabo": "add a login so everyone sees only their own orders",
       "lepiej": "I am building an ordering app for several companies. Add login with email and password, and then describe separately who can see what: an ordinary user only their own orders, an administrator all of them. Split the answer into authentication and authorization, because they are two separate tasks.",
       "dlaczego": "Two separate tasks get two separate answers."
     },
     {
-      "slabo": "Is our app secure?",
+      "slabo": "Check who can access what in our app.",
       "lepiej": "Review our app for authorization. For every page and every endpoint, write in a table who has access to it and whether the server really checks it, rather than just hiding the button. Mark the places where the check is missing.",
       "dlaczego": "A table shows the gaps instead of general assurances."
     }

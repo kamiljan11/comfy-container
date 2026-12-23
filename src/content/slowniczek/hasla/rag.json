@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Niech AI zna nasze dokumenty.",
+      "slabo": "Jak zrobić bota, który odpowiada klientom na podstawie naszych instrukcji?",
       "lepiej": "Prowadzę firmę instalacyjną i mamy sto stron instrukcji, o które klienci wciąż pytają. Zaplanuj asystenta typu RAG, który odpowiada na pytania tylko na podstawie tych dokumentów i podaje, z którego fragmentu to wziął. Zależy mi, żeby przy braku odpowiedzi napisał 'nie wiem'. Opisz kroki budowy w sześciu punktach.",
       "dlaczego": "Prosisz o odpowiedź z cytowaniem i 'nie wiem', więc asystent nie zmyśla."
     },
     {
-      "slabo": "Asystent odpowiada nie na temat.",
+      "slabo": "czemu nasz asystent bierze zły fragment dokumentu i źle odpowiada?",
       "lepiej": "Nasz asystent z RAG często przytacza zły fragment dokumentu i odpowiada mylnie. Wklejam niżej trzy przykładowe pytania z odpowiedziami. Wskaż możliwe przyczyny: podział dokumentów, sposób szukania i zbyt długi kontekst. Dla każdej podaj sposób sprawdzenia, który mogę wykonać w godzinę.",
       "dlaczego": "Prosisz o przyczyny i sposoby sprawdzenia, więc diagnoza jest konkretna."
     }

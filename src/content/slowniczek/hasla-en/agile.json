@@ -7,12 +7,12 @@
   "przyAi": "When code is made with AI, the first version appears fast but may be wrong. Ask for short stages you can look at, so you correct direction along the way and not only at handover.",
   "prompty": [
     {
-      "slabo": "Agile or a rigid plan?",
+      "slabo": "What is better when ordering a system, agile work or a fixed price?",
       "lepiej": "I am ordering a system for my company and I do not yet know exactly what I need. Explain in plain language the difference between agile work and a rigid plan with a fixed price. Add three pros and three cons for the buyer in a table, and say in which situations each approach is better.",
       "dlaczego": "You ask for a comparison from the buyer's point of view."
     },
     {
-      "slabo": "Is this agile?",
+      "slabo": "how can I check whether a software company is really agile?",
       "lepiej": "A software company says it works in an agile way. List five concrete things I should see if that is true, for example frequent demos of results and the ability to change priorities. For each, add a question I can ask at the meeting.",
       "dlaczego": "You get signs you can check instead of general slogans."
     }

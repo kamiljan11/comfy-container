@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czemu limit wiadomości?",
+      "slabo": "Czemu ciągle wyskakuje mi limit wiadomości w czacie?",
       "lepiej": "Używam płatnego czatu AI i co kilka godzin dostaję komunikat o limicie. Wyjaśnij prostym językiem, jak moc obliczeniowa wiąże się z limitami i z tym, że większe modele zużywają ich więcej. Podaj trzy sposoby, żeby w pracy zawodowej wykorzystać limit rozsądniej, na przykład wybierając mniejszy model do prostych zadań.",
       "dlaczego": "Pytasz o realny problem, więc dostajesz powód i wskazówki, a nie definicję."
     },
     {
-      "slabo": "Wyjaśnij wiadomość z gazety.",
+      "slabo": "O co chodzi z firmami kupującymi moc obliczeniową na lata?",
       "lepiej": "Czytam artykuł, w którym firma podpisała umowę na dostęp do dużej mocy obliczeniowej na kilka lat. Wklejam fragment niżej. Wyjaśnij prostym językiem, co dokładnie kupiła, czym to różni się od zakupu zwykłych komputerów i dlaczego takie umowy są tak duże. Na końcu zaznacz, czego z tekstu nie da się wywnioskować.",
       "dlaczego": "Prosisz o rozróżnienia i o zaznaczenie granic wiedzy, więc nie dostajesz zgadywania."
     }

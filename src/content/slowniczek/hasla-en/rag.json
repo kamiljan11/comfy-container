@@ -8,12 +8,12 @@
   "przyAi": "A RAG chatbot is only as good as the passages it finds. When an answer is wrong, first check whether the system found the right piece of the document, and also ask it to name its source.",
   "prompty": [
     {
-      "slabo": "Make the AI know our documents.",
+      "slabo": "How do I make a bot that answers customers from our manuals?",
       "lepiej": "I run an installation company and we have a hundred pages of manuals that customers keep asking about. Plan a RAG assistant that answers questions only from these documents and says which passage it used. It must say 'I don't know' when it has no answer. Describe the build steps in six points.",
       "dlaczego": "You ask for an answer with a citation and an 'I don't know', so the assistant does not make things up."
     },
     {
-      "slabo": "The assistant answers off topic.",
+      "slabo": "why does our assistant pull the wrong part of documents and answer wrong?",
       "lepiej": "Our RAG assistant often quotes the wrong passage of a document and gives a wrong answer. Below are three sample questions with its answers. Point out likely causes: how the documents are split, how the search works and too long a context. For each, give a check I can do in an hour.",
       "dlaczego": "You ask for causes and checks, so the diagnosis is specific."
     }

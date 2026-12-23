@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for an online sales plan, say whether you want your own store, a marketplace or both. The plan, the costs and the required connections between programs look completely different then.",
   "prompty": [
     {
-      "slabo": "Where should I sell my candles?",
+      "slabo": "Should I sell my candles on Allegro or in my own shop?",
       "lepiej": "I make candles by hand and sell them at fairs. I want to start selling online and I can't decide between my own store and listings on Allegro, a Polish marketplace. Compare the two options in terms of startup costs, commissions, where customers will come from and how much time it will take me to run. Use plain language, preferably a table and a short conclusion for someone who lists about 30 products.",
       "dlaczego": "You give your situation, scale and comparison criteria, so you get a conclusion that fits you."
     },
     {
-      "slabo": "Connect my store to Allegro.",
+      "slabo": "How to connect my online store to Allegro",
       "lepiej": "I run an online store and I want to list the same products on Allegro. Describe what data has to match between the store and the platform (prices, stock levels, orders) and what the possible ways of connecting are: a plugin, a ready-made intermediary or a connection ordered through an API. For each, give the pros and cons for a business with no developer of its own.",
       "dlaczego": "You ask about the options and trade-offs, so you can choose a variant before anyone starts work."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dodaj baner cookies.",
+      "slabo": "dodaj na stronę salonu baner z pytaniem o ciasteczka",
       "lepiej": "Mam stronę salonu kosmetycznego w Polsce, z Google Analytics i pikselem Facebooka. Dodaj baner zgody tak, żeby oba narzędzia włączały się dopiero po kliknięciu „Akceptuję”, a przycisk „Odrzucam” był równie widoczny. Opisz na końcu, jak mam sprawdzić w przeglądarce, że po odrzuceniu nic się nie ładuje.",
       "dlaczego": "Podajesz narzędzia i warunek, więc AI zablokuje je do czasu zgody."
     },
     {
-      "slabo": "Czy mój baner jest okej?",
+      "slabo": "czy baner cookies z samym przyciskiem „OK” wystarczy?",
       "lepiej": "Prowadzę blog i mam baner cookies, który ma tylko przycisk „OK”. Wyjaśnij prostym językiem, co jest z tym nie tak, i podaj, jakie trzy rzeczy poprawić. Napisz też, o co zapytać osobę, która robiła stronę, żeby mieć pewność, że narzędzia statystyk nie startują przed zgodą.",
       "dlaczego": "Prosisz o konkretne poprawki i pytania, więc wiesz, co zlecić dalej."
     }

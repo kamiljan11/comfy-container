@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak zwiększyć konwersję na mojej stronie?",
-      "lepiej": "Prowadzę stronę firmy sprzątającej. Ostatniego miesiąca miałem 1 500 wejść i 12 zapytań z formularza, czyli konwersja około 0,8 procent. Cel to formularz wyceny. Zaproponuj pięć zmian na stronie, które mogą go poprawić, przy każdej napisz, jak sprawdzić, czy zadziałała, i uporządkuj je od najłatwiejszej. Pisz prostym językiem.",
+      "slabo": "jak zwiększyć liczbę zapytań ze strony firmy sprzątającej?",
+      "lepiej": "Prowadzę stronę firmy sprzątającej. Ostatniego miesiąca miałem 1 500 wejść i 12 zapytań z formularza, czyli konwersja około 0,8 procent. Zależy mi na wypełnionych formularzach wyceny. Zaproponuj pięć zmian na stronie, które mogą poprawić ten wynik, przy każdej napisz, jak sprawdzić, czy zadziałała, i uporządkuj je od najłatwiejszej. Pisz prostym językiem.",
       "dlaczego": "Dane, cel i sposób sprawdzenia pozwalają zmierzyć wynik zmiany."
     },
     {
-      "slabo": "Wyjaśnij raport.",
+      "slabo": "czy wzrost konwersji z 1,1 do 1,6 procent to dużo?",
       "lepiej": "Agencja napisała w raporcie, że konwersja wzrosła z 1,1 do 1,6 procent. Jestem właścicielem sklepu i nie wiem, czy to dużo. Zadaj mi pytania, które pozwolą ocenić ten wynik (co dokładnie jest konwersją, jaki był okres, z jakich źródeł wejść), a potem wytłumacz, co z tego wynika dla sprzedaży. Pisz prosto.",
       "dlaczego": "AI pomaga zrozumieć raport, zamiast przyjmować liczbę bez kontekstu."
     }

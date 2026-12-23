@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj maile do sklepu.",
+      "slabo": "jak dodać w sklepie maile z potwierdzeniem zamówienia i resetem hasła?",
       "lepiej": "Prowadzę mały sklep na własnym kodzie. Chcę, żeby klient po zakupie dostawał potwierdzenie zamówienia, a po prośbie o reset hasła link do zmiany hasła. Zaproponuj usługę do e-maili transakcyjnych, opisz, co skonfigurować przy domenie, i napisz, co zrobić, gdy wysyłka się nie uda. Odpowiedz krótko, w punktach.",
       "dlaczego": "Podajesz zdarzenia i prosisz o plan awaryjny, więc rozwiązanie obejmuje też błędy."
     },
     {
-      "slabo": "Maile trafiają do spamu.",
+      "slabo": "potwierdzenia zamówień z mojego sklepu lądują w spamie, czemu?",
       "lepiej": "Maile z potwierdzeniem zamówienia wysyłane z mojego sklepu trafiają klientom do spamu. Wysyłam przez usługę do maili transakcyjnych z własnej domeny. Wymień po kolei, co sprawdzić w ustawieniach domeny i w panelu usługi, i podaj, jak odczytać wynik testu dostarczalności.",
       "dlaczego": "Podajesz sposób wysyłki, więc lista dotyczy konfiguracji domeny, a nie ogólnych rad."
     }

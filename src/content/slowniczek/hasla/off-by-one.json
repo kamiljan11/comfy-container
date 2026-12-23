@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Brakuje ostatniego wiersza.",
+      "slabo": "w raporcie ginie mi ostatni wiersz, popraw tę pętlę",
       "lepiej": "W moim raporcie brakuje zawsze ostatniego wiersza z danych. Wklejam niżej pętlę, która go tworzy. Sprawdź, czy to błąd o jeden w warunku zakończenia, wskaż linię, napraw i wyjaśnij jednym zdaniem, dlaczego tak się działo. Dodaj test z trzema wierszami danych.",
       "dlaczego": "Podajesz objaw i kod, więc AI szuka właśnie błędu granicy, a test to potwierdza."
     },
     {
-      "slabo": "Ostatnia strona wyników jest pusta.",
+      "slabo": "Czemu ostatnia strona wyników czasem jest pusta?",
       "lepiej": "Mój podział wyników na strony po dziesięć pozycji pokazuje pustą ostatnią stronę, gdy mam dokładnie dwadzieścia wyników. Wklejam niżej kod liczący strony. Znajdź błąd o jeden i sprawdź go na wartościach 0, 10, 11 i 20 pozycji.",
       "dlaczego": "Konkretne wartości graniczne pozwalają sprawdzić poprawkę."
     }

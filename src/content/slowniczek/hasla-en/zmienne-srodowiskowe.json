@@ -8,12 +8,12 @@
   "przyAi": "AI can paste an API key straight into the code, and then it ends up in the repository. Ask it to take keys from environment variables, and never paste real keys into the chat.",
   "prompty": [
     {
-      "slabo": "Add payments to the site.",
+      "slabo": "where do I keep a payment key so it doesn't end up on GitHub?",
       "lepiej": "I'm building a shop with AI and I want to add payments. I'm not a developer. The payment gateway key should be in an environment variable, not in the code, because the project will go on GitHub. Show how to create a .env file, how to make sure it does not end up in the repository, and where to enter the same key on the hosting when I publish the site.",
       "dlaczego": "You give the reason (GitHub), so the AI picks the right place for the key and protects the file."
     },
     {
-      "slabo": "It doesn't work after deployment.",
+      "slabo": "my site works locally but online it can't reach the database, why?",
       "lepiej": "My site works on my machine, but after I put it online it does not connect to the database. I suspect missing environment variables. Show how to check which names from my .env file need to be set on the hosting, and how to do it without showing the values in the chat. I will paste only the names.",
       "dlaczego": "You ask to check only the names, so you do not paste secrets into the chat."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Posprzątaj mi tę tabelę.",
+      "slabo": "co jest nie tak w tym pliku z zamówieniami i jak to poprawić?",
       "lepiej": "Wklejam niżej fragment pliku CSV z eksportu zamówień ze sklepu, mam w nim polskie znaki, kod pocztowy zaczynający się od zera i różne formaty dat. Wskaż, co w nim wygląda na błędy, i napisz, jak je poprawić w arkuszu bez programowania. Wynik daj jako listę: problem, przykład z pliku, sposób naprawy.",
       "dlaczego": "Wklejasz próbkę i prosisz o przykład z pliku, więc poprawki są konkretne."
     },
     {
-      "slabo": "Plik do importu.",
+      "slabo": "przerób te dane klientów na plik CSV do nowego programu",
       "lepiej": "Przenoszę klientów ze starego programu do nowego i nowy chce pliku CSV z kolumnami: imię, nazwisko, e-mail, telefon, data dodania. Wklejam kilka przykładowych rekordów. Przerób je na ten układ, w UTF-8, ze średnikami jako separatorem, i opisz, jak sprawdzić po zapisie, czy polskie litery się zgadzają.",
       "dlaczego": "Podajesz układ kolumn, kodowanie i separator, więc plik przejdzie import."
     }

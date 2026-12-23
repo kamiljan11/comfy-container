@@ -8,12 +8,12 @@
   "przyAi": "An AI chat connects over an encrypted connection, so on a public network nobody can easily read what you paste. The risk is a fake network with a fake login page, so check the page address before you enter your AI account password.",
   "prompty": [
     {
-      "slabo": "Can I use the airport Wi-Fi?",
+      "slabo": "is it safe to log in to my bank on airport Wi-Fi?",
       "lepiej": "I'm traveling for work and have an hour before my flight. I want to answer company email and log in to my bank from my phone. Tell me what is safe on a public network and what to avoid, and give me three steps to take before I connect. Explain it in plain language, because I don't know much about networks.",
       "dlaczego": "You describe the situation and ask for steps, so you get a plan you can follow on the spot."
     },
     {
-      "slabo": "What is a VPN and do I need one?",
+      "slabo": "Is a VPN enough when I work from a cafe?",
       "lepiej": "I often work from cafes and hotels on a laptop with company documents. Explain what a VPN does on a public network, what it does not protect against (for example when I click a fake link myself), and when a hotspot from my phone is enough. At the end, give a short list of rules I can print for the team.",
       "dlaczego": "Asking about the limits of a VPN protects you from a false sense of security."
     }

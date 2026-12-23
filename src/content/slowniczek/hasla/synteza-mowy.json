@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Przeczytaj to na głos.",
+      "slabo": "przeczytaj ten tekst jako powitanie do poczekalni w gabinecie",
       "lepiej": "Przygotowuję nagranie powitalne do poczekalni mojego gabinetu fizjoterapii. Poniżej tekst. Zanim go przeczytasz, przepisz liczby i skróty tak, jak mają zabrzmieć, na przykład numer telefonu cyfra po cyfrze. Głos ma być spokojny i ciepły, tempo wolne, całość około pół minuty.",
       "dlaczego": "Przygotowanie tekstu pod głos zmniejsza liczbę pomyłek w czytaniu."
     },
     {
-      "slabo": "Zrób audiobook.",
+      "slabo": "jak zrobić z mojego poradnika wersję do słuchania w aucie?",
       "lepiej": "Mam własny poradnik na piętnaście stron i chcę z niego zrobić wersję do słuchania w samochodzie. Podziel tekst na części po dwie, trzy minuty czytania, zamień odwołania typu „patrz tabela niżej” na zdania do słuchania i wstaw w nawiasach kwadratowych miejsca na dłuższą pauzę.",
       "dlaczego": "Tekst do czytania i tekst do słuchania to dwie różne rzeczy, więc prosisz o przeróbkę."
     }

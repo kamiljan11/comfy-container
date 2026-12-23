@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy opłaca się wykupić płatny plan czatu z AI?",
+      "slabo": "Czy warto płacić za czat AI, jak używam go codziennie?",
       "lepiej": "Jestem tłumaczką i używam czatu z AI do sprawdzania tekstów, mniej więcej godzinę dziennie. Pomóż mi zdecydować, czy opłaca się płatny abonament. Wypisz pytania, które powinnam zadać sobie o limity wiadomości, jakość odpowiedzi i prywatność danych, a potem poproś mnie o odpowiedzi i podsumuj, co z nich wynika. Nie zakładaj ceny, podam ją sama.",
       "dlaczego": "Prośba o pytania zamiast gotowego werdyktu pozwala dopasować decyzję do tego, jak naprawdę korzystasz."
     },
     {
-      "slabo": "Ogarnij moje abonamenty.",
+      "slabo": "pomóż mi ogarnąć, które abonamenty w firmie mogę anulować",
       "lepiej": "Prowadzę jednoosobową firmę i płacę za kilka narzędzi miesięcznie. Wkleję niżej listę z cenami. Zrób tabelę: nazwa, koszt miesięczny, koszt roczny, czy jest alternatywa darmowa lub tańsza, i pytanie, które powinnam sobie zadać przed odnowieniem. Przy ocenie alternatyw zaznacz, że warunki sprawdzę na stronach usług.",
       "dlaczego": "Tabela z kolumną pytań pomaga zdecydować, co anulować, i chroni przed nieaktualnymi danymi AI."
     }

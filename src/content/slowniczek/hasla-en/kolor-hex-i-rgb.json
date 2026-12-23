@@ -8,12 +8,12 @@
   "przyAi": "AI gives colors as HEX codes. When you describe your brand to AI, include the codes of your colors instead of names like “navy”, because everyone understands names differently and AI cannot guess the exact shade from a verbal description.",
   "prompty": [
     {
-      "slabo": "Make it blue.",
+      "slabo": "make a yoga studio website in green and cream",
       "lepiej": "I am building a website for a yoga studio. The brand colors are dark green #2F5E33 and cream #F3EAD3. Use them as the main colors on the site, and for the buttons pick one complementary color and give its HEX code. Make sure the text is readable on the background. At the end, list all the colors used with their roles.",
       "dlaczego": "You give exact codes and a readability requirement, so the brand colors are kept."
     },
     {
-      "slabo": "What color is that?",
+      "slabo": "what colours are #1A2B3C and #E8C547?",
       "lepiej": "A designer sent me the brand colors as #1A2B3C and #E8C547. I don't know what that means. Explain in plain language how to read them, and describe in words what they look like. Also say whether these codes suit printing business cards, or whether I should ask the designer for a different version.",
       "dlaczego": "You ask about specific codes and printing, so you learn what to ask the designer."
     }

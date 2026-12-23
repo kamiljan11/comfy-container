@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(do software house) Jak to zbudujecie?",
-      "lepiej": "Zamawiamy w software housie aplikację do obsługi zleceń dla firmy z dwudziestoma pracownikami. Zależy mi, żebym rozumiał główne decyzje, zanim podpiszemy umowę. Poproś architekta o jednostronicowy opis: z jakich części będzie system, jak się łączą i które decyzje będą kosztowne do zmiany.",
+      "slabo": "o co zapytać software house, zanim zaczną budować nasz system?",
+      "lepiej": "Zamawiamy w software housie aplikację do obsługi zleceń dla firmy z dwudziestoma pracownikami. Zależy mi, żebym rozumiał główne decyzje, zanim podpiszemy umowę. Napisz do architekta prośbę o jednostronicowy opis: z jakich części będzie system, jak się łączą i które decyzje będą kosztowne do zmiany.",
       "dlaczego": "Prosisz o decyzje i ich koszt, nie o ogólny opis, więc rozmowa jest konkretna."
     },
     {
-      "slabo": "Zaprojektuj mi system.",
+      "slabo": "Zaprojektuj mi system do zamówień dla hurtowni",
       "lepiej": "Jestem właścicielem hurtowni i chcę system do przyjmowania zamówień od sklepów. Wystąpisz w roli architekta. Zanim cokolwiek zaproponujesz, zadaj mi pytania o liczbę klientów, integracje i budżet. Potem opisz układ systemu w pięciu punktach, tak żebym mógł go pokazać programiście.",
       "dlaczego": "Rola i prośba o pytania dają projekt oparty na faktach, a nie na zgadywaniu."
     },
     {
-      "slabo": "Czy to nie przesada?",
+      "slabo": "Czy system na milion użytkowników to przesada, jak mamy tysiąc?",
       "lepiej": "Mamy z zespołem plan systemu na tysiąc użytkowników, a architekt proponuje układ pod milion. Zależy mi, żeby nie przepłacić. Oceń, które elementy planu są na wyrost dziś, a które warto zostawić jako puste miejsce na później. Odpowiedz tabelą: element, potrzebny teraz tak/nie, dlaczego.",
       "dlaczego": "Prosisz o ocenę element po elemencie, więc dostajesz argumenty do rozmowy z architektem."
     }

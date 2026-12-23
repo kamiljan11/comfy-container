@@ -8,12 +8,12 @@
   "przyAi": "When AI speeds up the building, only user tests decide whether the result matches your needs. Plan UAT with real scenarios at the end, because what AI produces can work without solving your problem.",
   "prompty": [
     {
-      "slabo": "Check if the app is ready.",
+      "slabo": "How do I test our new materials ordering app with employees?",
       "lepiej": "A software company has finished an app for ordering materials for my construction company, and I want to run UAT with three employees. Prepare test scenarios: five tasks for them to carry out, each with an expected result. I want each scenario to have a one-sentence description and space for a comment.",
       "dlaczego": "You ask for scenarios with an expected result, so the testers know what they are checking."
     },
     {
-      "slabo": "How do I collect feedback from testers?",
+      "slabo": "sort the staff comments from our app testing",
       "lepiej": "After UAT I have twenty comments from employees, and some are bugs and some are wishes. I am pasting them below. Sort them into: blocking bug, minor bug, new feature. For blocking bugs, add a suggested urgency. Put the result in a table I will hand to the team.",
       "dlaczego": "You ask for a split between bug and wish, so the team knows what is covered by the contract."
     }

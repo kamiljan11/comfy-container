@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Co znaczy ten raport?",
+      "slabo": "co oznacza ten raport o szybkości strony i co poprawić?",
       "lepiej": "Wklejam raport Core Web Vitals mojej strony. Prowadzę mały sklep. Wyjaśnij mi, co znaczy każda z trzech liczb, która wypada źle i co zlecić software house'owi w pierwszej kolejności. Odpowiedź w tabeli: wskaźnik, wynik, co poprawić.",
       "dlaczego": "Wklejasz dane i prosisz o tabelę, więc dostajesz plan działań."
     },
     {
-      "slabo": "Jak ocenić wykonawcę?",
+      "slabo": "jak sprawdzić, czy wykonawca naprawdę przyspieszy moją stronę?",
       "lepiej": "Wykonawca obiecuje poprawić szybkość strony. Napisz 4 pytania, które zadam, aby wiedzieć, które wskaźniki poprawi, jak to zmierzy przed i po oraz kiedy zobaczę wynik.",
       "dlaczego": "Pytasz o pomiar przed i po, więc masz kryterium odbioru."
     }

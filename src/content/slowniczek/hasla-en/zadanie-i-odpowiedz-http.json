@@ -8,12 +8,12 @@
   "przyAi": "When an AI-built app does not load data, the browser's developer tools (the Network tab) show the requests and responses. Paste the address, method, status code and response content to the AI instead of describing it as “it won't load.”",
   "prompty": [
     {
-      "slabo": "The page doesn't load the data.",
+      "slabo": "my page shows an empty table instead of prices, how to check?",
       "lepiej": "I built a page with AI that should show current prices from my spreadsheet through an API. Instead of prices I see an empty table. Explain how to open the Network tab in my browser and find the request for prices, and what to look at: the address, the status code and the response content. Then help me interpret it when I paste those three things.",
       "dlaczego": "You ask to be walked through the diagnosis and the interpretation, so you get a process, not guessing."
     },
     {
-      "slabo": "What is a request?",
+      "slabo": "explain what codes 200 and 500 are about",
       "lepiej": "I run a travel agency and I'm talking to a contractor about connecting our site to a booking system. They keep mentioning requests and responses with codes 200 and 500. Explain it using the example of booking a hotel room: what is the request, what is the response and what do those two codes mean. Then give me three questions worth asking the contractor.",
       "dlaczego": "You ask for an example from your own field and for questions, so the talk with the contractor gets easier."
     }

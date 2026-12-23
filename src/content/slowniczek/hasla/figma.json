@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy ten projekt jest dobry?",
+      "slabo": "co sprawdzić w projekcie strony w Figmie, zanim go zaakceptuję?",
       "lepiej": "Dostałem od grafika projekt strony w Figmie i mam go zaakceptować. Prowadzę małą firmę i nie jestem projektantem. Przygotuj listę kontrolną przed akceptacją: jakie ekrany i stany powinienem zobaczyć (telefon, błędy, puste listy), co sprawdzić w tekstach i jak zostawić uwagi, żeby wykonawca je zrozumiał.",
       "dlaczego": "Prosisz o listę dla osoby nietechnicznej, więc akceptujesz świadomie."
     },
     {
-      "slabo": "Zamień projekt na stronę.",
+      "slabo": "zrób z tego projektu z Figmy stronę w HTML",
       "lepiej": "Wklejam zrzut ekranu projektu strony z Figmy. Zbuduj na jego podstawie stronę w HTML i CSS, zachowując układ, kolory i czcionki. Ma dobrze wyglądać na telefonie. Na końcu wypisz miejsca, w których nie byłeś pewien wymiarów, żebym porównał je z projektem.",
       "dlaczego": "Prosisz o listę niepewności, więc wiesz, co sprawdzić."
     }

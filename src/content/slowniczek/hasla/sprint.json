@@ -10,11 +10,11 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Kiedy to będzie gotowe?",
+      "slabo": "o co zapytać firmę, która robi aplikację w sprintach?",
       "lepiej": "Zamawiam aplikację u software house'u, który pracuje w sprintach. Zależy mi, żebym wiedział, kiedy zobaczę pierwsze efekty. Napisz listę pytań, które mam zadać: ile trwa sprint, co zobaczę na końcu pierwszego, kto decyduje, co wejdzie do środka i co się dzieje, gdy chcę zmienić zakres w trakcie. Po jednym zdaniu."
     },
     {
-      "slabo": "Podsumuj sprint.",
+      "slabo": "Zrób z tych notatek ze sprintu podsumowanie dla klienta",
       "lepiej": "Poniżej wklejam notatki z naszego ostatniego sprintu. Zrób z nich podsumowanie dla klienta, który nie jest techniczny: co zostało zrobione, co przechodzi do następnego sprintu i co wymaga jego decyzji. Najwyżej 8 zdań, prostym językiem.",
       "dlaczego": "Podajesz odbiorcę i formę, więc podsumowanie nie jest listą zadań technicznych."
     }

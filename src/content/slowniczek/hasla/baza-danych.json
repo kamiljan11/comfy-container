@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Gdzie to jest zapisywane?",
+      "slabo": "Gdzie moja aplikacja zapisuje dane ludzi zapisanych na zajęcia?",
       "lepiej": "Mam aplikację do zapisów na zajęcia, zrobioną z pomocą AI, i nie wiem, gdzie trafiają dane uczestników. Wyjaśnij mi prostym językiem, jak sprawdzić, gdzie jest moja baza danych i kto ma do niej dostęp. Dopisz, jakie pytania zadać osobie, która ją dla mnie stawiała. Najwyżej pięć punktów, bez żargonu.",
       "dlaczego": "Opisujesz sytuację i prosisz o kroki, więc dostajesz listę do wykonania."
     },
     {
-      "slabo": "Dodaj pole na telefon klienta.",
+      "slabo": "Dodaj w zamówieniach pole na numer telefonu klienta",
       "lepiej": "Pracuję nad aplikacją do zamówień i chcę, żeby klient mógł podać numer telefonu. Dodaj w bazie nowe pole na telefon, ale zależy mi, żeby stare zamówienia zostały nietknięte i żeby pole nie było obowiązkowe. Przed zmianą powiedz mi, co dokładnie zmienisz, a na końcu opisz, jak sprawdzić, że dane nie zniknęły.",
       "dlaczego": "Podajesz cel i zasady bezpieczeństwa danych, więc zmiana nie psuje istniejących zamówień."
     },
     {
-      "slabo": "Strona wolno się ładuje.",
+      "slabo": "lista zamówień ładuje się strasznie długo, co z tym zrobić?",
       "lepiej": "Moja lista zamówień ładuje się kilkanaście sekund i podejrzewam, że problem jest w bazie. Pomóż mi to sprawdzić: wyjaśnij, co to jest indeks, i napisz, na które kolumny warto go założyć przy wyszukiwaniu po dacie i kliencie. Wklejam niżej opis tabeli. Zanim cokolwiek zmienisz, zapytaj mnie o rozmiar danych.",
       "dlaczego": "Zadanie ma przyczynę i cel, a prośba o pytania chroni przed zgadywaniem."
     }

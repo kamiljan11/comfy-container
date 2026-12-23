@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak przyjmować płatności w sklepie?",
+      "slabo": "jaki operator płatności będzie najlepszy do małego sklepu internetowego?",
       "lepiej": "Prowadzę mały sklep i sprzedaję głównie w Polsce. Klienci chcą płacić BLIK-iem, kartą i szybkim przelewem. Porównaj dwóch operatorów płatności pod kątem metod płatności, prowizji i terminów wypłat, a tam, gdzie nie masz pewności co do aktualnych stawek, napisz to wprost. Odpowiedz tabelą i krótkim wnioskiem.",
       "dlaczego": "Prosisz o jawne zaznaczenie niepewnych danych, bo stawki operatorów się zmieniają."
     },
     {
-      "slabo": "Zrób płatności w mojej aplikacji.",
+      "slabo": "chcę zlecić sklep, o co zapytać wykonawcę w sprawie płatności?",
       "lepiej": "Zlecam zrobienie sklepu i chcę zrozumieć ofertę. Wyjaśnij mi prostym językiem, czym różni się płatność przez operatora od własnej obsługi kart, i podaj pięć pytań, które powinienem zadać wykonawcy o płatności. Dla każdego pytania napisz, jaka odpowiedź jest dobra, a jaka niepokojąca.",
       "dlaczego": "Zamiast kodu prosisz o pytania do wykonawcy, więc wiesz, co sprawdzić w ofercie."
     }

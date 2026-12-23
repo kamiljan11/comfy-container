@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile prądu zużywa czat?",
+      "slabo": "ile prądu naprawdę zużywa jedno pytanie do czatu?",
       "lepiej": "Czytam artykuły, w których jedno zapytanie do czatu zużywa tyle energii, co żarówka przez kilka minut, a inne podają liczby kilkadziesiąt razy większe. Wyjaśnij, od czego zależy zużycie energii przy jednej odpowiedzi i dlaczego szacunki tak się różnią. Zaznacz, które twierdzenia są pewne, a które to szacunki.",
       "dlaczego": "Prosisz o rozróżnienie faktów i szacunków, więc umiesz ocenić kolejne liczby z gazet."
     },
     {
-      "slabo": "Sprawozdanie dla firmy.",
+      "slabo": "napisz do raportu firmy akapit o wpływie AI na środowisko",
       "lepiej": "Jestem odpowiedzialny za zrównoważony rozwój w średniej firmie i wprowadzamy czat AI dla stu pracowników. Pomóż napisać akapit do raportu o wpływie na środowisko: wymień, co można zmierzyć u nas (liczba zapytań, wybór modelu), a czego nie da się ustalić bez danych dostawcy. Bez wymyślania liczb, zaznacz miejsca na uzupełnienie.",
       "dlaczego": "Zakaz wymyślania liczb i miejsca do uzupełnienia chronią raport przed błędami."
     }

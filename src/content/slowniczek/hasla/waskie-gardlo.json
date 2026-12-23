@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Aplikacja jest wolna.",
+      "slabo": "system zamówień muli przy dużym ruchu, jak znaleźć przyczynę?",
       "lepiej": "Jestem liderem zespołu i nasz system zamówień zwalnia przy obciążeniu, choć serwer ma wolne zasoby. Wskaż, jak znaleźć wąskie gardło: co zmierzyć, w jakiej kolejności i jak odróżnić problem bazy od problemu aplikacji. Podaj plan w pięciu krokach z narzędziem do każdego.",
       "dlaczego": "Prosisz o plan pomiarów, więc szukasz przyczyny, a nie zgadujesz."
     },
     {
-      "slabo": "Dodaliśmy serwery i nic.",
+      "slabo": "dodaliśmy serwery, a dalej jest wolno, dlaczego?",
       "lepiej": "Podwoiliśmy liczbę serwerów aplikacji, a czas odpowiedzi prawie się nie zmienił. Wyjaśnij, dlaczego dodanie mocy nie pomogło i co może być wąskim gardłem. Zakończ listą trzech miejsc do sprawdzenia, zaczynając od bazy danych.",
       "dlaczego": "Opisujesz objaw, więc dostajesz hipotezy do sprawdzenia."
     }

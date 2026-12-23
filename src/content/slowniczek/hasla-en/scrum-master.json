@@ -8,12 +8,12 @@
   "przyAi": "When a team starts using AI, someone has to look after the agreements on how to use it and how to check its work. Ask whether the scrum master introduces such rules, and not only organizes meetings.",
   "prompty": [
     {
-      "slabo": "Why do we need a scrum master?",
+      "slabo": "what is a scrum master and do I have to pay one?",
       "lepiej": "I got an offer from a software company that includes a scrum master line. I own a small company and do not know this role. Explain in 5 sentences what they do and how they differ from a project manager, so I can decide whether to keep it in the budget.",
       "dlaczego": "The goal (a budget decision) and the length show what the answer should contain."
     },
     {
-      "slabo": "What do I put in the questions about the offer?",
+      "slabo": "What should I ask companies about the scrum master they quote?",
       "lepiej": "I am comparing two offers for an app, and one has a scrum master and the other does not. Prepare 4 questions I will ask both companies about this role: who plays it, how many hours it is and what exactly I get from it. Format: numbered list.",
       "dlaczego": "You ask for a specific list of questions that you can use right away."
     }

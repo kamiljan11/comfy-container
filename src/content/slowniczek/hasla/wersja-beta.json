@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy mogę używać tej funkcji beta?",
+      "slabo": "czy mogę używać funkcji beta do dokumentów klientów?",
       "lepiej": "Prowadzę małe biuro tłumaczeń, a narzędzie AI, z którego korzystam, wprowadziło funkcję oznaczoną jako beta. Chcę jej użyć do dokumentów klientów. Wyjaśnij, co zwykle znaczy beta, jakie ryzyka wiążą się z cudzymi dokumentami i jak bezpiecznie sprawdzić funkcję na przykładowym tekście. Ułóż krótką listę kontrolną, po której zdecyduję.",
       "dlaczego": "Podajesz rodzaj dokumentów i prosisz o listę kontrolną, więc dostajesz narzędzie do decyzji."
     },
     {
-      "slabo": "Wypuśćmy to szybko.",
+      "slabo": "Jak dać klientom siłowni aplikację do przetestowania?",
       "lepiej": "Razem z wykonawcą budujemy aplikację do rezerwacji dla mojej siłowni i chcę dać ją do wypróbowania dwudziestu stałym klientom jako wersję beta. Zaproponuj, jak ich wybrać, jak zebrać uwagi (jedno miejsce, prosty formularz) i co im powiedzieć na starcie, żeby wiedzieli, że mogą trafić na błędy. Napisz krótkie zaproszenie w ciepłym tonie, do 100 słów.",
       "dlaczego": "Opis celu i długości daje gotowy tekst do wysłania."
     }

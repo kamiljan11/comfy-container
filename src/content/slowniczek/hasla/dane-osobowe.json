@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podsumuj tę rozmowę z klientem: Jan Kowalski, PESEL...",
+      "slabo": "streść mi tę rozmowę z klientem i wypisz, co załatwić",
       "lepiej": "Pracuję w biurze obsługi klienta i mam do streszczenia rozmowę z klientem. Zamieniłem imię i nazwisko na „Klient A”, usunąłem numer telefonu i adres. Streść poniższy tekst w pięciu punktach i wypisz otwarte sprawy do załatwienia. Tekst wklejam niżej.",
       "dlaczego": "Dane osobowe zostały zamienione na oznaczenia przed wysłaniem, a zadanie jest jasne."
     },
     {
-      "slabo": "Czy mogę wkleić listę klientów do AI?",
+      "slabo": "czy mogę wkleić listę klientów do AI, żeby zbadać zwroty?",
       "lepiej": "Prowadzę sklep internetowy i mam arkusz z imionami, e-mailami i historią zamówień klientów. Chcę, żeby AI pomogło mi znaleźć najczęstsze powody zwrotów. Powiedz, które kolumny usunąć lub zamienić na oznaczenia typu „Klient 1” przed wklejeniem i jak sprawdzić w ustawieniach narzędzia, czy moje rozmowy są używane do uczenia modeli. Podaj, co jeszcze powinienem sprawdzić w sprawie RODO.",
       "dlaczego": "Prosisz o plan ochrony danych przed wklejeniem, więc nie naprawiasz szkody po fakcie."
     }

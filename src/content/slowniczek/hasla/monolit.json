@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zróbmy to na mikroserwisach.",
+      "slabo": "czy mały startup powinien od razu robić mikroserwisy?",
       "lepiej": "Jestem założycielem startupu, mamy trzy osoby i aplikację do rezerwacji, a konsultant radzi mikroserwisy. Porównaj monolit i mikroserwisy w tabeli dla naszej skali: koszt, tempo pracy, ryzyka. Dodaj rekomendację na pierwszy rok w trzech zdaniach i napisz, kiedy warto wrócić do tematu.",
       "dlaczego": "Podajesz skalę zespołu, więc rekomendacja jest dopasowana."
     },
     {
-      "slabo": "Aplikacja rośnie i zespoły wchodzą sobie w drogę.",
+      "slabo": "Zespoły blokują sobie nawzajem wdrożenia, co z tym zrobić?",
       "lepiej": "Mamy monolit, w którym trzy zespoły zmieniają ten sam kod i często blokują sobie wdrożenia. Zaproponuj, jak podzielić go na moduły z wyraźnymi granicami bez przechodzenia od razu na mikroserwisy. Opisz trzy kroki i przy każdym jedno ryzyko.",
       "dlaczego": "Opisujesz objaw i nie narzucasz rozwiązania, więc dostajesz stopniowy plan."
     }

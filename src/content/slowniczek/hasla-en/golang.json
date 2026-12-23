@@ -8,12 +8,12 @@
   "przyAi": "AI writes short server services in Go well, and the result is one file to deploy. When you get such code from AI, ask how to build and run it, because nothing will happen without the compiler on your computer.",
   "prompty": [
     {
-      "slabo": "Write a server in Go.",
+      "slabo": "Write a service in Go that receives payment webhooks",
       "lepiej": "I am a technical product owner and I want a small service that receives webhooks from a payment provider and saves them in a database. Write it in Go, with signature verification and handling of repeated messages. Describe the file structure, how to build a single executable file and how to run it on a server. The reason for choosing Go: the contractor has experience in it, and we want simple deployment.",
       "dlaczego": "You give the reasons for the language choice and the security requirements, so the AI fits the design to real use."
     },
     {
-      "slabo": "Is Go good for our system?",
+      "slabo": "Go or Python for a service with thousands of connections?",
       "lepiej": "We plan a service that has to handle thousands of simultaneous connections, and the team mostly knows Python. Compare Go and Python for such a service: performance, ease of maintenance, availability of developers, risks. Separate facts from judgments, and say how to check this with a small prototype before we decide.",
       "dlaczego": "You ask for a test on a prototype, so the decision rests on measurement and not on opinion."
     }

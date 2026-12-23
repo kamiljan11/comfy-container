@@ -8,12 +8,12 @@
   "przyAi": "AI splits code into functions in its answers and refers to them. When you want a change, point to the name of the function, and the fix will cover one piece and leave the rest of the program alone.",
   "prompty": [
     {
-      "slabo": "What does this piece do?",
+      "slabo": "explain to me what this function does",
       "lepiej": "I am learning to program and I am pasting a function below that I do not understand. Explain in plain language what it takes in, what it does step by step and what it returns. Add one example with specific numbers. Ten sentences at most, no hard words.",
       "dlaczego": "You ask for a breakdown into input, action and result, so it is easier to understand."
     },
     {
-      "slabo": "This code repeats.",
+      "slabo": "My discount calculation is copied in several places, fix that",
       "lepiej": "In my app's code, the same piece that calculates a discount appears in four places. I want a change to the discount rule to be made in one place. Pull it out into one function with a clear name and replace the repeats. First show the plan of changes, then the code.",
       "dlaczego": "You give the goal and ask for a plan, so the change is controlled."
     }

@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy te aplikacje są groźne?",
+      "slabo": "czy to źle, że syn wieczorami gada z czatbotem?",
       "lepiej": "Jestem rodzicem 14-latka, który wieczorami rozmawia z czatbotem-towarzyszem. Wyjaśnij spokojnym tonem, jak takie aplikacje działają i jakie są znane ryzyka dla nastolatków. Daj mi pięć pytań do rozmowy z synem, które nie brzmią jak przesłuchanie, oraz sygnały, przy których warto poszukać pomocy specjalisty.",
       "dlaczego": "Opisujesz sytuację i ton rozmowy, więc dostajesz materiał do rozmowy zamiast straszaka."
     },
     {
-      "slabo": "Porozmawiaj ze mną, jest mi smutno.",
+      "slabo": "Jest mi smutno, możemy chwilę pogadać?",
       "lepiej": "Jest mi dziś smutno i chcę po prostu pogadać. Posłuchaj mnie i pomóż nazwać, co czuję. Jeśli rozmowa dotknie czegoś poważnego, przypomnij mi uprzejmie, że warto porozmawiać też z bliską osobą albo specjalistą, i podaj, gdzie w Polsce szukać wsparcia.",
       "dlaczego": "Prosisz o wsparcie i o przypomnienie o ludziach, więc rozmowa nie zastępuje prawdziwej pomocy."
     }

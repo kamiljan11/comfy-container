@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "(wklejasz umowę z danymi klienta)",
+      "slabo": "Czy mogę tu wkleić umowę z klientem do streszczenia?",
       "lepiej": "Chcę poprosić o streszczenie umowy z klientem, ale najpierw ukryję jego dane. Zamienię w tekście imiona, PESEL-e i adresy na oznaczenia, na przykład „Klient A”, i dopiero wtedy wkleję umowę. Powiedz, czego jeszcze nie warto wklejać, a potem streść umowę w pięciu punktach.",
       "dlaczego": "Najpierw ukrywasz dane, potem pytasz."
     },
     {
-      "slabo": "Czy ktoś to czyta?",
+      "slabo": "jak wyłączyć, żeby moje rozmowy nie uczyły AI?",
       "lepiej": "Korzystam z czatu AI i nie chcę, żeby moje rozmowy służyły do uczenia modeli. Wyjaśnij krok po kroku, jak to wyłączyć w ustawieniach i jak usunąć historię rozmów. Zapisz to jako instrukcję w czterech krokach i zaznacz, czego nie mogę sprawdzić bez zajrzenia do ustawień.",
       "dlaczego": "Instrukcja krok po kroku prowadzi do ustawień, które sprawdzasz sam."
     },
     {
-      "slabo": "Pomóż mi z wynikami badań.",
+      "slabo": "Pomóż mi zrozumieć moje wyniki badań krwi",
       "lepiej": "Mam wyniki badań krwi i chcę je zrozumieć. Wpiszę tylko nazwę badania i wynik, bez imienia, nazwiska i daty urodzenia. Wyjaśnij prostymi słowami, co oznaczają, i dopisz, o co zapytać lekarza. Zależy mi na spokojnym tonie.",
       "dlaczego": "Podajesz tylko to, co potrzebne, więc chronisz swoje dane."
     }

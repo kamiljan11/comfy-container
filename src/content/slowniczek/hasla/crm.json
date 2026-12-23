@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy potrzebuję CRM?",
+      "slabo": "czy potrzebuję CRM, czy wystarczy mi zwykły arkusz?",
       "lepiej": "Prowadzę małą firmę z kilkudziesięcioma stałymi klientami i notuję wszystko w arkuszu. Zależy mi, żeby nie gubić kontaktów. Porównaj w tabeli arkusz i CRM: kiedy arkusz wystarczy, a kiedy warto przejść na CRM. Prostym językiem.",
       "dlaczego": "Opisujesz skalę, więc porównanie pasuje do Twojej firmy."
     },
     {
-      "slabo": "Co znaczy integracja z CRM?",
+      "slabo": "o co zapytać przed połączeniem formularza na stronie z moim CRM?",
       "lepiej": "Software house obiecuje integrację formularza ze stroną z moim CRM. Jestem właścicielem sklepu. Napisz 5 pytań, które zadam, by wiedzieć, jakie dane będą przekazywane, co się stanie, gdy CRM nie odpowie, i kto będzie to utrzymywał.",
       "dlaczego": "Pytania dotyczą granicy integracji, więc umowa nie zostawia luk."
     }

@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak zarządzać hasłami?",
+      "slabo": "Mam wszędzie podobne hasła, jak to w końcu ogarnąć?",
       "lepiej": "Mam około 60 kont, a od lat używam trzech podobnych haseł. Nie jestem techniczny, mam telefon z Androidem i laptop z Windows. Ułóż plan przejścia na menedżer haseł w jeden weekend: jaki typ wybrać, w jakiej kolejności zmieniać hasła (najpierw poczta i bank), jak wymyślić hasło główne i gdzie je bezpiecznie zapisać. Pisz krótkimi krokami.",
       "dlaczego": "Opisujesz sprzęt i punkt wyjścia, więc plan jest wykonalny."
     },
     {
-      "slabo": "Które hasło jest bezpieczne?",
+      "slabo": "jak wymyślić mocne hasło do menedżera haseł?",
       "lepiej": "Wybieram hasło główne do menedżera haseł. Wyjaśnij, czemu długie hasło z kilku losowych słów jest lepsze od krótkiego z cyframi i symbolami, i opisz metodę, którą wymyślę takie hasło sam poza czatem, bo hasła wpisanego w czacie nie uznaję już za tajne.",
       "dlaczego": "Prosisz o metodę, a nie o gotowe hasło, więc hasło nigdy nie trafia do czatu."
     }

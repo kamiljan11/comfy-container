@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Podłącz domenę do Cloudflare.",
+      "slabo": "jak podpiąć moją domenę pod Cloudflare?",
       "lepiej": "Mam stronę na Vercel i domenę kupioną u rejestratora. Chcę zarządzać nią przez Cloudflare. Opisz krok po kroku, co zmienić u rejestratora i co dodać w panelu Cloudflare. Na końcu podaj, jak sprawdzić, że strona i poczta nadal działają, bo mam firmowe maile na tej domenie.",
       "dlaczego": "Wspominasz o poczcie, więc plan uwzględnia wpisy, które łatwo pominąć."
     },
     {
-      "slabo": "Czy Cloudflare mnie ochroni?",
+      "slabo": "Czy darmowy Cloudflare wystarczy, żeby mój sklep był bezpieczny?",
       "lepiej": "Prowadzę mały sklep internetowy i boję się ataków. Wyjaśnij prostym językiem, przed czym chroni darmowy plan Cloudflare, a przed czym nie. Podaj trzy rzeczy, które powinienem ustawić sam, na przykład zabezpieczenie logowania do panelu. Odpowiedz w punktach.",
       "dlaczego": "Pytasz też o granice ochrony, więc nie dostajesz obietnicy bez pokrycia."
     }

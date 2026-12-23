@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co oni tam robią tydzień po tygodniu?",
+      "slabo": "jak się dowiedzieć, co robi software house między spotkaniami?",
       "lepiej": "Jestem właścicielem małej firmy i zlecam sklep internetowy software house'owi. Chcę wiedzieć, co dzieje się między cotygodniowymi spotkaniami. Napisz mi 3 pytania, które mogę zadać na daily albo dopisać na czacie zespołu, żeby szybko wyłapać blokady. Prostym językiem, bez żargonu.",
       "dlaczego": "Podajesz sytuację i cel, więc dostajesz pytania do użycia od razu."
     },
     {
-      "slabo": "Czy mam chodzić na daily?",
+      "slabo": "zaprosili mnie na daily, co mam tam robić?",
       "lepiej": "Zlecam aplikację software house'owi i dostałem zaproszenie na daily. Zależy mi, żeby nie przeszkadzać, a nie przegapić swoich zadań. Wyjaśnij w 5 zdaniach, jak się zachować na takim spotkaniu i co zgłosić, jeśli blokuje ich brak mojej decyzji.",
       "dlaczego": "Cel i limit zdań ustawiają formę odpowiedzi."
     }

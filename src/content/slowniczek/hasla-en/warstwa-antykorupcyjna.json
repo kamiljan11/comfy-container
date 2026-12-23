@@ -8,12 +8,12 @@
   "przyAi": "When AI has to work with an old system, ask for a separate module that translates its data into your model. Then the old system's names and quirks do not spread across the new code.",
   "prompty": [
     {
-      "slabo": "Connect to our old system.",
+      "slabo": "explain how to connect a new app to an old warehouse system",
       "lepiej": "I am an architect and we are integrating a new app with an old warehouse system whose data format is chaotic. Connect to it through an anti-corruption layer: the rest of the app uses our names and structures, and the external format stays in one module. Describe what functions this layer has.",
       "dlaczego": "The external format stays in one place, so the rest of the system is clean."
     },
     {
-      "slabo": "The old system changed its format.",
+      "slabo": "An external system changed its data format, what needs fixing?",
       "lepiej": "An external system changed its data format and I want to know how much code has to be fixed. Show in how many places in the code the old format is used. If it is more than one, propose a translation layer and describe how to introduce it gradually.",
       "dlaczego": "The number of places decides whether the layer is needed."
     }

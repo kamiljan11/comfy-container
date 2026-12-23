@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co ty o mnie wiesz?",
+      "slabo": "co o mnie zapamiętałeś?",
       "lepiej": "Używam czatu od kilku miesięcy do spraw domowych i firmowych i chcę wiedzieć, co zapamiętał. Wypisz wszystko, co o mnie zapisałeś, w krótkiej liście. Zaznacz, które informacje wyglądają na prywatne, żebym mógł zdecydować, co usunąć.",
       "dlaczego": "Prosisz o listę i oznaczenie prywatnych rzeczy, więc możesz zadecydować."
     },
     {
-      "slabo": "Zapamiętaj to na przyszłość.",
+      "slabo": "zapamiętaj, że mam cukiernię i piekę bez glutenu",
       "lepiej": "Prowadzę małą cukiernię i w każdej rozmowie muszę tłumaczyć to samo. Zapamiętaj: moje wypieki są bez glutenu, klienci to głównie rodziny, a maile piszę ciepło i krótko, najwyżej pięć zdań. Potwierdź jednym zdaniem, co zapisałeś, żebym wiedział, że to zadziałało.",
       "dlaczego": "Podajesz trzy konkretne fakty i prosisz o potwierdzenie, więc masz kontrolę."
     },
     {
-      "slabo": "Czy to jest bezpieczne?",
+      "slabo": "Jak usunąć to, co czat zapamiętał o mamie?",
       "lepiej": "Mam w czacie rozmowy o zdrowiu mamy i martwię się, że zostaną zapisane. Wyjaśnij prostym językiem, jak działa pamięć czatu i gdzie na telefonie ją wyłączyć lub wyczyścić. Podaj trzy kroki z nazwami opcji w ustawieniach.",
       "dlaczego": "Prosisz o kroki z nazwami opcji, więc od razu to zrobisz."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Nie wiem, jak to uruchomić.",
+      "slabo": "jak uruchomić moją stronę na własnym komputerze?",
       "lepiej": "Buduję z Tobą prostą stronę wizytówkę dla mojej pracowni ceramiki i nigdy nie programowałem. Wyjaśnij krok po kroku, jak uruchomić serwer deweloperski na moim komputerze z Windowsem, co wpisać w terminalu i pod jakim adresem zobaczę stronę. Na końcu napisz, po czym poznam, że wszystko działa.",
       "dlaczego": "Opisujesz swoją sytuację i prosisz o znak, że się udało, więc dostajesz instrukcję możliwą do sprawdzenia."
     },
     {
-      "slabo": "Strona nie działa.",
+      "slabo": "po npm run dev mam czerwony błąd i pustą stronę",
       "lepiej": "Uruchomiłem komendę npm run dev i w terminalu pojawił się czerwony komunikat, a pod adresem localhost widzę pustą stronę. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, co poszło nie tak, i podaj jedną rzecz do sprawdzenia na początek. Zależy mi, żeby nie psuć reszty projektu.",
       "dlaczego": "Wklejasz dokładny komunikat i prosisz o jeden krok, więc diagnoza jest konkretna."
     }

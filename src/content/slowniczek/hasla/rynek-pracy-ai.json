@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy AI zabierze mi pracę?",
+      "slabo": "jestem księgową, czy AI zabierze mi pracę?",
       "lepiej": "Jestem księgową w małej firmie i boję się, że AI przejmie moją pracę. Wypisz moje typowe zadania (przepisywanie faktur, uzgadnianie wyciągów, rozmowy z klientami, doradztwo podatkowe) i przy każdym oceń, jak bardzo AI może pomóc, a gdzie potrzebny jest człowiek. Na końcu zaproponuj trzy umiejętności, w które warto zainwestować. Zaznacz, że to ocena orientacyjna.",
       "dlaczego": "Rozbijasz zawód na zadania, więc dostajesz użyteczną odpowiedź zamiast ogólnego „tak” lub „nie”."
     },
     {
-      "slabo": "Jakie zawody znikną?",
+      "slabo": "Które zawody AI zastąpi najszybciej, a których raczej nie?",
       "lepiej": "Przygotowuję prezentację dla uczniów szkoły zawodowej o AI i pracy. Zrób zestawienie: które zadania w zawodach elektryk, fryzjer, kierowca i księgowy są dziś najłatwiejsze do zautomatyzowania, a które najtrudniejsze. Zaznacz, które informacje to prognozy, i podaj źródła, które mogę sprawdzić.",
       "dlaczego": "Prosisz o oddzielenie prognoz od faktów i o źródła, więc możesz zweryfikować prezentację."
     }

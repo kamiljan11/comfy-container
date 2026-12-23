@@ -8,17 +8,17 @@
   "przyAi": "A chatbot on your documents reads only the passages it found, not all of it. If it answers off topic, split the text differently: pieces that are too short lose context, and pieces that are too long clutter the answer.",
   "prompty": [
     {
-      "slabo": "The chatbot is wrong.",
+      "slabo": "my shop terms chatbot gives off topic answers, how do I improve it?",
       "lepiej": "My chatbot answers questions from a shop's terms and conditions, but it often returns passages that don't match the question. I suspect the problem is how the document is split. Explain how to choose the size of the pieces and the overlap between them, and suggest three settings to test. Answer in a table.",
       "dlaczego": "You give the symptom and a hypothesis, so you get settings to test."
     },
     {
-      "slabo": "(to a software house) How do you split documents?",
+      "slabo": "What should I ask the chatbot company about how it processes our documents?",
       "lepiej": "We are ordering a chatbot based on our contracts and instructions. I want us to understand how their system splits documents into pieces. Write questions for them: what chunk size, whether they split by headings, whether the pieces overlap, and how they check accuracy. Six questions at most.",
       "dlaczego": "The questions cover decisions that affect quality, so the answers will tell you something."
     },
     {
-      "slabo": "Build a knowledge base from the terms.",
+      "slabo": "prepare these shop terms so a chatbot can answer from them",
       "lepiej": "Below I paste a shop's forty-page terms and conditions. I want a chatbot to answer customers based on it. Propose a split into pieces that keeps the meaning: by chapters and points, each with a title. Show the first three pieces and the rule for the rest.",
       "dlaczego": "The material and the splitting rule are clear, so the AI shows an example to judge."
     }

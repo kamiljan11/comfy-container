@@ -7,12 +7,12 @@
   "przyAi": "AI knows this framework and will write code in it, but the choice of technology affects who will maintain it later. If you receive such a project, ask the contractor who will fix code written with AI's help when something breaks.",
   "prompty": [
     {
-      "slabo": "Make a backend in ASP.NET.",
+      "slabo": "How should I organize a booking system project in ASP.NET Core?",
       "lepiej": "I am a technical lead at a company that builds a booking system and wants to base it on ASP.NET Core. Propose a project structure split into controllers, services and data access, and justify each layer in one sentence. I want a new person on the team to understand the layout in an hour. Give the result as a directory tree with short descriptions.",
       "dlaczego": "You describe the goal through a new team member, so the structure comes out readable."
     },
     {
-      "slabo": "Why won't this compile?",
+      "slabo": "why won't this compile",
       "lepiej": "My team writes an API in ASP.NET Core, and after updating the framework the build fails. Below I paste the error message and the Program.cs file. Explain in plain language what changed between versions and give a corrected version of the file. Add what I should check in the other projects to avoid the same error.",
       "dlaczego": "You paste the error and the code, so the answer is about your project, not in general."
     }

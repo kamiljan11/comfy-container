@@ -8,12 +8,12 @@
   "przyAi": "For health, law and money, open the sources the answer links to. For your own site, this means some people will read only the summary and not visit, so your content has to be clear and specific.",
   "prompty": [
     {
-      "slabo": "Is what Google wrote true?",
+      "slabo": "is what Google's AI says about returns true?",
       "lepiej": "The search engine showed me an AI summary about the deadline for returning goods bought online. Help me check it: list the sources where I should find the answer (the law, a government office page) and say what to look for to tell fact from simplification. I am a consumer, not a lawyer.",
       "dlaczego": "You ask for sources to check, so you do not have to take it on faith."
     },
     {
-      "slabo": "How do I get AI to cite my site?",
+      "slabo": "how do I get AI search to show my yoga studio?",
       "lepiej": "I run the website of a small yoga studio. Search engines show AI summaries that sometimes cite competitors' pages. Tell me what I can do on my site to make the content clear to people and to search engines: heading structure, concrete answers to typical customer questions. Do not promise that this will guarantee a citation.",
       "dlaczego": "A clear goal and a request for honest limits give a realistic list."
     }

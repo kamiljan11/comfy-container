@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Sprawdź, czy sklep działa.",
+      "slabo": "napisz test, który sprawdzi, czy w sklepie da się coś kupić",
       "lepiej": "Prowadzę sklep internetowy zbudowany z pomocą AI. Napisz test end-to-end, który wejdzie na stronę, doda produkt do koszyka, wypełni dane i dojdzie do ekranu potwierdzenia zamówienia bez realnej płatności. Powód: chcę mieć pewność, że po każdej zmianie klient dalej może kupić. Wyjaśnij, jak go uruchomić.",
       "dlaczego": "Wskazujesz jedną najważniejszą ścieżkę i powód, więc test chroni to, co przynosi pieniądze."
     },
     {
-      "slabo": "Test e2e raz przechodzi, raz nie.",
+      "slabo": "czemu mój test raz przechodzi, a raz nie?",
       "lepiej": "Mój test end-to-end czasem przechodzi, a czasem nie, bez zmian w kodzie. Wklejam niżej test i dwa komunikaty błędów. Wymień możliwe przyczyny, na przykład za krótkie czekanie na załadowanie strony lub zależność od danych, i dla każdej podaj poprawkę. Zależy mi na stabilności, a nie na szybkości.",
       "dlaczego": "Podajesz, co jest ważniejsze, więc poprawki idą w stronę stabilności."
     }

@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile kosztuje reklama?",
+      "slabo": "płacić za kliknięcia czy za wyświetlenia przy reklamie piekarni?",
       "lepiej": "Planuję reklamę nowej piekarni na Facebooku i w Google, miesięczny budżet to 1500 zł. Wyjaśnij mi prostym językiem różnicę między płaceniem za kliknięcie a za tysiąc pokazań i powiedz, kiedy wybrać które, gdy chcę, żeby ludzie przyszli do lokalu. Na końcu daj tabelkę z trzema przykładowymi stawkami, oznaczonymi jako przykład, żebym nie wziął ich za prognozę.",
       "dlaczego": "Podajesz budżet i cel, więc AI dobiera sposób rozliczania i uczciwie oznacza liczby przykładowe."
     },
     {
-      "slabo": "Policz mi koszt klienta.",
+      "slabo": "czy opłacają mi się reklamy sklepu z ceramiką? policz",
       "lepiej": "Mam sklep z ceramiką. W zeszłym miesiącu wydałem na reklamy 2000 zł, ludzie kliknęli 1600 razy, a zamówień z reklam było 32. Na jednym zamówieniu zarabiam średnio 30% jego wartości. Policz średni koszt kliknięcia i koszt jednego zamówienia, a potem powiedz, przy jakiej średniej wartości zamówienia reklama zaczyna się opłacać. Pokaż rachunek krok po kroku, żebym mógł go powtórzyć.",
       "dlaczego": "Dajesz pełne liczby i prosisz o rachunek krok po kroku, więc możesz go sprawdzić."
     }

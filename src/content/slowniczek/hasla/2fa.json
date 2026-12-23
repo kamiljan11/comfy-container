@@ -13,12 +13,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak włączyć 2FA?",
+      "slabo": "jak włączyć weryfikację dwuetapową na koncie Google?",
       "lepiej": "Jestem osobą po sześćdziesiątce i korzystam z telefonu, ale boję się technologii. Wytłumacz krok po kroku, jak włączyć dwuskładnikowe uwierzytelnianie w moim koncie Google. Każdy krok jako jedno krótkie zdanie, bez żargonu, a na końcu napisz, co zrobić, gdy zgubię telefon.",
       "dlaczego": "Podajesz poziom i prosisz o kroki oraz plan awaryjny."
     },
     {
-      "slabo": "Dostałem kod w SMS-ie.",
+      "slabo": "Ktoś z banku chce ode mnie kod z SMS-a, podać mu?",
       "lepiej": "Dostałem SMS z kodem i telefon od osoby, która twierdzi, że jest z banku i prosi o ten kod. Wytłumacz prostym językiem, czy mam go podać, co może się stać i jak sprawdzić, czy rozmówca jest prawdziwy. Potem napisz trzy zasady, które mam sobie powtarzać przy takich telefonach.",
       "dlaczego": "Opisujesz sytuację i prosisz o zasady, które zapamiętasz."
     }

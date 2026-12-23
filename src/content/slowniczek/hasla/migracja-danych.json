@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Przenieś dane ze starego systemu.",
+      "slabo": "Pomóż mi przenieść klientów i zlecenia do nowego systemu",
       "lepiej": "Prowadzę firmę usługową i przechodzimy ze starego systemu na nowy. Mam eksport klientów i zleceń w CSV. Zrób plan migracji: co sprawdzić w starych danych (duplikaty, brakujące pola), jak je przekształcić, jak zrobić próbę na kopii i po czym poznam, że wszystko przeszło. Odpowiedz punktami, bo przekażę to software house'owi.",
       "dlaczego": "Prosisz o plan z próbą i kryterium sukcesu, a nie o samo „przeniesienie”."
     },
     {
-      "slabo": "Sprawdź, czy dane się przeniosły.",
+      "slabo": "Po przenosinach do nowego CRM brakuje klientów, jak ich znaleźć?",
       "lepiej": "Prowadzę biuro rachunkowe i właśnie przenieśliśmy klientów do nowego CRM. W starym systemie mam 12 400 klientów, a w nowym 12 187, a muszę mieć pewność, że nikogo nie zgubiliśmy. Wklejam dziesięć rekordów, które nie przeszły, i opis pól. Zaproponuj możliwe przyczyny (duplikaty, błędny format e-maila, puste pola obowiązkowe) i sposób, jak znaleźć wszystkie brakujące rekordy. Odpowiedz listą kroków.",
       "dlaczego": "Dajesz liczby i przykłady błędów, więc AI może wskazać przyczyny zamiast ogólników."
     }

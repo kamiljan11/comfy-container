@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ta strona jest prawdziwa?",
+      "slabo": "dostałem SMS z linkiem do dopłaty, czy to oszustwo?",
       "lepiej": "Dostałem SMS o niedopłacie za przesyłkę z linkiem do płatności. Wklejam niżej sam adres strony, bez żadnych danych. Wyjaśnij prostym językiem, po czym poznać podrobioną stronę po samym adresie i co zrobić, jeśli wszedłem w link, ale niczego nie wpisałem. Dopisz, gdzie w Polsce zgłosić takie oszustwo.",
       "dlaczego": "Wklejasz sam adres i pytasz o następne kroki, więc nie ujawniasz danych, a dostajesz plan."
     },
     {
-      "slabo": "Szkolenie dla pracowników.",
+      "slabo": "Zrób szkolenie dla pracowników z cyberbezpieczeństwa i phishingu",
       "lepiej": "Prowadzę biuro z ośmioma osobami, a ostatnio ktoś prawie wpisał dane do logowania na podobnej do naszego dostawcy stronie. Przygotuj krótkie szkolenie na dziesięć minut: trzy przykłady podobnych adresów, pięć pytań kontrolnych przed wpisaniem hasła i jedną ścieżkę zgłoszenia podejrzanej strony w firmie. Pisz prostym językiem, dla osób nietechnicznych.",
       "dlaczego": "Podajesz zdarzenie, odbiorców i czas, więc materiał pasuje do sytuacji w firmie."
     }

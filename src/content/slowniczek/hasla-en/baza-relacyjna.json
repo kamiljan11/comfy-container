@@ -8,12 +8,12 @@
   "przyAi": "If AI is designing a shop, bookings or invoices, ask for a schema of tables and relationships before it starts writing code. Then you can check whether the customer, the order and the product are connected the way your business works.",
   "prompty": [
     {
-      "slabo": "Where do we save orders?",
+      "slabo": "design a simple database for a shop with orders",
       "lepiej": "I am planning a shop with a few hundred products with a software company and I want to understand how the data will be stored. Design a simple relational database for customers, orders and products and show the relationships as a text schema (table: columns, keys). Describe it so that I can check with the contractor that nothing is missing.",
       "dlaczego": "You ask for a schema to review, so you can show it to the contractor."
     },
     {
-      "slabo": "Why did the data get out of sync?",
+      "slabo": "Why do I have orders from customers who no longer exist?",
       "lepiej": "In our order database there are orders assigned to customers who no longer exist. I am a shop owner and I want to know whether the database has any safeguards. Explain in plain language what a foreign key and a constraint are in a relational database and what questions to ask the programmer so these errors do not come back.",
       "dlaczego": "You describe the symptom and your level of knowledge, so you get questions for the contractor."
     }

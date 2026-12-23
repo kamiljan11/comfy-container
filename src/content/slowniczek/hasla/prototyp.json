@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Pokaż, jak to ma wyglądać.",
+      "slabo": "Zrób na próbę ekrany aplikacji do zapisów na siłownię",
       "lepiej": "Planuję aplikację dla klientów mojej siłowni, w której można rezerwować zajęcia, i chcę najpierw zobaczyć prototyp, zanim zapłacę programistom. Zbuduj klikalny prototyp trzech ekranów: lista zajęć, szczegóły i potwierdzenie. Zależy mi, żeby działał w przeglądarce na telefonie i bez prawdziwej bazy danych.",
       "dlaczego": "Mówisz, że prototyp ma być bez bazy, więc dostajesz szybki, tani szkic."
     },
     {
-      "slabo": "Jak to sprawdzić z klientami?",
+      "slabo": "Jak pokazać klientom prototyp aplikacji i zebrać ich opinie?",
       "lepiej": "Mamy prototyp aplikacji i chcemy go pokazać pięciu klientom. Przygotuj krótki scenariusz rozmowy: trzy zadania do wykonania w prototypie i pytania, które zadam po każdym. Zależy mi na obserwacji, gdzie ludzie się gubią, więc dopisz, co zapisywać.",
       "dlaczego": "Prosisz o zadania i pytania, więc test daje użyteczne obserwacje."
     }

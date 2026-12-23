@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dlaczego nikt nie kupuje w moim sklepie?",
+      "slabo": "czemu dużo osób wchodzi do sklepu, a mało kupuje?",
       "lepiej": "Prowadzę sklep z ręcznie robioną ceramiką. W zeszłym miesiącu miałam 3 000 wejść na stronę, 300 osób dodało coś do koszyka, a kupiło 24. Rozpisz to jako lejek sprzedażowy, wskaż, na którym etapie tracę najwięcej osób w stosunku do pozostałych, i podaj po trzy możliwe przyczyny oraz sposób sprawdzenia każdej. Pisz prostym językiem.",
       "dlaczego": "Liczby z etapów pozwalają AI wskazać konkretne miejsce, zamiast radzić ogólnie."
     },
     {
-      "slabo": "Zaplanuj lejek dla kursu.",
+      "slabo": "pomóż mi zaplanować sprzedaż kursu online krok po kroku",
       "lepiej": "Jestem trenerką i chcę sprzedawać kurs online. Zaproponuj lejek w pięciu etapach od pierwszego kontaktu do zakupu, z krótkim opisem, co dzieje się na każdym etapie i jaką liczbę warto na nim śledzić. Dodaj uwagę, w czym ten model upraszcza rzeczywistość, bo część osób wraca po tygodniach.",
       "dlaczego": "Prośba o liczbę do śledzenia i o ograniczenia modelu daje plan, który da się sprawdzić."
     }

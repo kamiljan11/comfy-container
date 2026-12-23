@@ -8,12 +8,12 @@
   "przyAi": "Give the assistant a goal, limits and a way to check the result, and review its changes as you would a new employee's work. Check in the settings whether your code is used to train models.",
   "prompty": [
     {
-      "slabo": "Fix this bug for me.",
+      "slabo": "I get a 500 error when I click “Save”, help me fix it",
       "lepiej": "I am working on a booking page in Next.js, and after I click “Save” I get a 500 error. Below I paste the message and the file with the form. Find the cause, suggest the smallest fix and explain what you change and why. Tell me how to check that it works. Do not change files other than this form.",
       "dlaczego": "You give context, limits on the changes and a way to verify."
     },
     {
-      "slabo": "Which coding assistant should I choose?",
+      "slabo": "Which coding assistant is good for someone who is not a programmer?",
       "lepiej": "I own a small business, I am not a programmer, but I want to build a simple internal billing tool with AI. Compare the kinds of coding assistants: those in an editor and those in a terminal. Tell me which is easier for a beginner, what the risk is that it breaks the project and how to protect against that (backups, git). Do not give prices, just say where to check them.",
       "dlaczego": "You state your level and your worry, and you check prices with the providers because they change quickly."
     }

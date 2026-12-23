@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Dodaj regułę, która blokuje takie zmiany.",
+      "slabo": "jak dodać regułę na duże zmiany, żeby na razie nie blokowała?",
       "lepiej": "Chcę dodać do repozytorium regułę, która zgłasza zbyt duże zmiany w jednym pliku. Wprowadź ją w trybie obserwacji: najpierw tylko zapisuje naruszenia i nic nie blokuje. Opisz, co zbierać, jak długo i po czym zdecydujemy o włączeniu blokowania.",
       "dlaczego": "Prosisz o kryterium przejścia, więc reguła nie zaskoczy zespołu."
     },
     {
-      "slabo": "Reguła ciągle nas blokuje bez powodu.",
+      "slabo": "mam regułę w CI, która blokuje dobre zmiany, co robić?",
       "lepiej": "Nasza reguła w CI zatrzymuje wiele poprawnych zmian. Wklejam kilka ostatnich komunikatów. Zaproponuj, jak przełączyć ją na tydzień w tryb obserwacji, jakie dane zebrać i jak odróżnić prawdziwe naruszenia od fałszywych alarmów. Odpowiedz planem w czterech krokach.",
       "dlaczego": "Podajesz dane i cel, więc plan opiera się na pomiarach, nie odczuciach."
     }

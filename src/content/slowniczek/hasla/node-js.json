@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Nie działa npm.",
+      "slabo": "terminal pisze, że nie zna polecenia npm, co robić?",
       "lepiej": "Próbuję uruchomić projekt strony od AI i w terminalu pojawia się komunikat, że polecenie npm nie istnieje. Używam Windowsa i jestem początkujący. Wyjaśnij, czy to znaczy, że nie mam Node.js, jak to sprawdzić i jak zainstalować właściwą wersję ze strony producenta. Opisz kroki po kolei i napisz, po czym poznam sukces.",
       "dlaczego": "Podajesz system i poziom, więc kroki są dopasowane i weryfikowalne."
     },
     {
-      "slabo": "Czy potrzebuję serwera?",
+      "slabo": "Mam mieć backend w Node.js, czy to dobry pomysł?",
       "lepiej": "Mój software house proponuje backend w Node.js. Jestem właścicielem sklepu internetowego. Wyjaśnij prostym językiem, co to znaczy, jakie są zalety i ryzyka tej technologii oraz jakie pytania zadać wykonawcy o utrzymanie i aktualizacje. Odpowiedź ma być krótka, do jednej strony.",
       "dlaczego": "Prosisz o zalety, ryzyka i pytania, więc możesz rozmawiać z wykonawcą jak partner."
     }

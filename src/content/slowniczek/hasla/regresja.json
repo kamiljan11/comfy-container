@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Teraz nie działa logowanie, a nic nie ruszałem.",
+      "slabo": "po wczorajszym wdrożeniu nie działa logowanie, co to mogło zepsuć?",
       "lepiej": "Po wczorajszym wdrożeniu przestało działać logowanie w mojej aplikacji, choć nikt go nie zmieniał. Wklejam niżej listę zmian z ostatnich dwóch dni. Wskaż, która najpewniej spowodowała regresję, i zaproponuj test, który wyłapie ją w przyszłości. Najpierw hipoteza, potem test.",
       "dlaczego": "Podajesz listę zmian, więc AI zawęża winowajcę i proponuje test na przyszłość."
     },
     {
-      "slabo": "(do software house) Poprawka coś zepsuła.",
+      "slabo": "Napisz do software housu, że po poprawce nie działa eksport PDF",
       "lepiej": "Napisz do software housu wiadomość: po ostatniej poprawce przestał działać eksport do PDF, który działał tydzień temu. Poproś o naprawę, o wskazanie przyczyny i o dodanie testu, który tego pilnuje. Rzeczowo, najwyżej cztery zdania.",
       "dlaczego": "Prosisz o test pilnujący, więc ten sam błąd nie wróci."
     },
     {
-      "slabo": "Dodaj funkcję.",
+      "slabo": "Dodaj do aplikacji filtr po dacie, tylko niczego nie popsuj",
       "lepiej": "Chcę dodać do aplikacji filtr po dacie. Zależy mi, żeby przy okazji nic nie zepsuć. Zanim zaczniesz, wypisz funkcje, które mogą być dotknięte, i zaproponuj sprawdzenie ich po zmianie. Potem dodaj filtr i uruchom te sprawdzenia.",
       "dlaczego": "Prosisz o ryzyko przed zmianą i sprawdzenie po niej, więc regresja wyjdzie od razu."
     }

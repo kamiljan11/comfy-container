@@ -8,12 +8,12 @@
   "przyAi": "AI will turn messy notes into a clear report and ask about missing details. Paste the text of the error message word for word, because the model cannot guess what exactly appeared on your screen.",
   "prompty": [
     {
-      "slabo": "The form doesn't work.",
+      "slabo": "a customer couldn't send an order, how do I describe it to the contractor?",
       "lepiej": "I run an online shop built by an outside company. A customer wrote that they could not submit an order. I'm pasting their message and my notes. Turn this into a bug report for the contractor: what they did, what happened, what they expected, steps, device, time. If anything is missing, ask me questions before you write.",
       "dlaczego": "You give the material and allow follow-up questions, so the report is complete."
     },
     {
-      "slabo": "How do I report this?",
+      "slabo": "help me report a red error after clicking “Save” to the contractor",
       "lepiej": "When I click “Save,” my app shows a red message, and I paste its text below. I'm not technical and the contractor asked for a precise report. Walk me through step by step: what information to collect, how to take a screenshot and how to say when it happened. At the end, put it together as a ready email.",
       "dlaczego": "You ask for step-by-step guidance and a ready email, so you will not miss anything."
     }

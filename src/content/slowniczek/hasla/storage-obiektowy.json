@@ -13,12 +13,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Użytkownicy wgrywają zdjęcia.",
+      "slabo": "gdzie trzymać zdjęcia, które użytkownicy wgrywają do aplikacji?",
       "lepiej": "Budujemy aplikację, w której użytkownicy wgrywają zdjęcia. Zaproponuj trzymanie plików w storage obiektowym, a w bazie tylko adresy do nich. Ustaw, kto ma dostęp do plików, i limit rozmiaru pliku, bo nie chcę, żeby jedna osoba zapełniła miejsce. Opisz wybory w krótkiej tabeli.",
       "dlaczego": "Powód limitu i podział plików od bazy dają rozsądny projekt."
     },
     {
-      "slabo": "Czy pliki są bezpieczne?",
+      "slabo": "o co zapytać wykonawcę, żeby dokumenty klientów były bezpieczne?",
       "lepiej": "Zamawiam aplikację, w której klienci wgrywają dokumenty. Napisz pytania do wykonawcy: czy storage ma kopie zapasowe, czy adresy plików są prywatne i wygasają, i kto może pobrać pliki bez logowania. Pytania w punktach, zrozumiałe dla osoby nietechnicznej.",
       "dlaczego": "Pytania o dostęp i kopie ujawniają, czy pliki są chronione."
     }

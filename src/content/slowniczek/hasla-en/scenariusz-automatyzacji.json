@@ -8,12 +8,12 @@
   "przyAi": "AI can design a scenario and describe the steps to set up. Ask for them to be written out before you build, and test the whole thing on sample data, because a scenario can look correct even when one step works badly.",
   "prompty": [
     {
-      "slabo": "Make me a scenario for invoices.",
+      "slabo": "How can I make invoices from email save to the cloud automatically?",
       "lepiej": "I run a one-person business and every month my accountant emails me a dozen or so PDF documents. I want an n8n workflow: when an email with a PDF attachment from my accountant arrives in my inbox, the attachment goes to a folder in the cloud and I get a short notification. Lay out the steps in a table (step, what it does, what to set) and add what happens if a file is damaged.",
       "dlaczego": "You ask for a table of steps and error handling, so you get a complete plan."
     },
     {
-      "slabo": "The scenario stopped working.",
+      "slabo": "My Make scenario suddenly stopped working, help",
       "lepiej": "Since yesterday my Make scenario stops at the step that saves a row in a spreadsheet, with a message about missing permissions. It worked for months before. I am pasting the text of the error. Give the three most likely causes, starting with the simplest, and how to check each one in the run history. Use plain language.",
       "dlaczego": "You give the symptom and the history, so the AI will list the simplest causes first."
     }

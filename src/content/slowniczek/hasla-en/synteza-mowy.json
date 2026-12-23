@@ -8,12 +8,12 @@
   "przyAi": "An AI-generated voice reads names, abbreviations and numbers badly. Listen to the whole thing before publishing, and fix hard words in the text, for example by spelling them the way they sound.",
   "prompty": [
     {
-      "slabo": "Read this out loud.",
+      "slabo": "read this text as a welcome message for my waiting room",
       "lepiej": "I am preparing a welcome recording for the waiting room of my physiotherapy practice. The text is below. Before you read it, rewrite the numbers and abbreviations the way they should sound, for example the phone number digit by digit. The voice should be calm and warm, the pace slow, and the whole thing about half a minute.",
       "dlaczego": "Preparing the text for voice reduces reading mistakes."
     },
     {
-      "slabo": "Make an audiobook.",
+      "slabo": "how do I turn my guide into something to hear while driving?",
       "lepiej": "I have my own fifteen-page guide and I want a version to listen to in the car. Split the text into parts of two to three minutes of reading, turn references like “see the table below” into sentences that work by ear, and put places for a longer pause in square brackets.",
       "dlaczego": "Text for reading and text for listening are two different things, so you ask for a rework."
     }

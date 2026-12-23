@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz zapytanie, które pokaże klientów.",
+      "slabo": "napisz SQL, który pokaże klientów z więcej niż dwoma zamówieniami",
       "lepiej": "Mam sklep internetowy z tabelami „klienci” (id, email) i „zamowienia” (id, klient_id, data_zamowienia, kwota). Chcę listę klientów, którzy w ostatnich 90 dniach złożyli więcej niż dwa zamówienia, bo wyślę im podziękowanie. Napisz zapytanie SQL do PostgreSQL i wyjaśnij prostym językiem, co robi każda część. Wynik ma zawierać e-mail i liczbę zamówień, od największej.",
       "dlaczego": "Podajesz tabele, kolumny, cel i kształt wyniku, więc AI nie musi zgadywać."
     },
     {
-      "slabo": "Strona z zamówieniami wolno się ładuje.",
+      "slabo": "czemu lista zamówień w sklepie ładuje się tak wolno?",
       "lepiej": "Prowadzę mały sklep, a lista zamówień w panelu ładuje się kilkanaście sekund. Wklejam niżej zapytanie, które ją zasila, i opis tabeli. Wskaż możliwe przyczyny (na przykład brak indeksu, pobieranie wszystkich kolumn) i zaproponuj poprawkę razem ze sposobem sprawdzenia, czy pomogła. Pisz tak, żebym mógł to przekazać programiście.",
       "dlaczego": "Dajesz materiał do analizy i prosisz o sposób sprawdzenia, więc diagnoza da się zweryfikować."
     }

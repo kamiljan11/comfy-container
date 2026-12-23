@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dokończ to, o czym rozmawialiśmy.",
+      "slabo": "dokończ ofertę dla klienta na podstawie moich notatek",
       "lepiej": "Wracam do pracy nad ofertą dla klienta, ale to nowa rozmowa, więc nie masz historii. Wklejam niżej swoje notatki z poprzedniej: cel oferty, cenę, termin i uwagi klienta. Na tej podstawie dokończ ofertę w trzech akapitach, w uprzejmym, rzeczowym tonie. Jeśli czegoś brakuje, zapytaj, zanim zaczniesz.",
       "dlaczego": "Wklejasz potrzebny kontekst, więc AI nie zgaduje, co ustaliliście."
     },
     {
-      "slabo": "Odpowiedzi robią się dziwne.",
+      "slabo": "czemu czat po długiej rozmowie myli daty i imiona?",
       "lepiej": "Rozmawiam z czatem od dwóch godzin o planie wesela i zaczął mylić daty i imiona. Wyjaśnij, dlaczego tak się dzieje przy długiej rozmowie. Napisz podsumowanie najważniejszych ustaleń w pięciu punktach, które wkleję do nowej rozmowy, żeby zacząć od czystego stołu.",
       "dlaczego": "Prosisz o podsumowanie do nowej rozmowy, więc odzyskujesz porządek."
     }

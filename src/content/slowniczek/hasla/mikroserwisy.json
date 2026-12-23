@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy potrzebujemy mikroserwisów?",
+      "slabo": "czy w naszej aplikacji opłaca się przejść na mikroserwisy?",
       "lepiej": "Jestem właścicielem firmy z aplikacją do zamówień, nad którą pracuje pięć osób. Wykonawca proponuje przejście na mikroserwisy. Zadaj mi pytania o skalę, zespół i częstotliwość wdrożeń, a potem oceń, czy to ma sens teraz. Wynik daj jako tabelę kosztów i korzyści oraz jedno zdanie rekomendacji, z warunkiem, kiedy wrócić do tematu.",
       "dlaczego": "Prosisz o pytania przed oceną, więc rekomendacja wynika z Twojej sytuacji."
     },
     {
-      "slabo": "Jak je podzielić?",
+      "slabo": "Który moduł najpierw wydzielić z naszej aplikacji?",
       "lepiej": "Mamy monolit z modułami: konta, katalog, zamówienia, płatności. Zaproponuj, który moduł wydzielić jako pierwszy do osobnej usługi, i opisz, jak będą wymieniać dane. Powód: płatności zmieniają się najczęściej i blokują resztę wdrożeń. Podaj trzy ryzyka tego kroku i sposób sprawdzenia, że zadziałał.",
       "dlaczego": "Podajesz powód wyboru modułu, więc AI wskazuje granicę zgodną z potrzebą."
     }

@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę osobny adres dla sklepu.",
+      "slabo": "Jak zrobić, żeby sklep był pod adresem sklep.firma.pl?",
       "lepiej": "Mam stronę firmy pod adresem firma.pl i chcę dodać sklep pod adresem sklep.firma.pl. Nie znam się na informatyce. Opisz, co to jest subdomena, i krok po kroku, co zmienić w ustawieniach domeny, żeby ten adres prowadził do systemu sklepu. Zapytaj mnie najpierw, gdzie trzymam domenę.",
       "dlaczego": "Podajesz adresy, a prośba o pytanie o rejestratora daje instrukcję dopasowaną do Ciebie."
     },
     {
-      "slabo": "Subdomena nie działa.",
+      "slabo": "dodałem subdomenę na bloga i nie działa, co robić?",
       "lepiej": "Dodałem subdomenę blog.firma.pl, ale po godzinie nadal nie otwiera się strona. Prowadzę małą firmę i nie jestem informatykiem. Wymień po kolei, co mogło pójść nie tak i jak sprawdzić każdą rzecz w ustawieniach domeny. Podaj też, ile zwykle czeka się na zmiany.",
       "dlaczego": "Prosisz o listę przyczyn w kolejności i o czas oczekiwania, więc wiesz, kiedy to normalne."
     }

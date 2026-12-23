@@ -8,12 +8,12 @@
   "przyAi": "AI draws details that were not in the original, so a face, text or number may come out different from the real photo. For documents and evidence, use the original.",
   "prompty": [
     {
-      "slabo": "Enlarge this photo.",
+      "slabo": "how do I enlarge an old photo of grandpa for printing?",
       "lepiej": "I have a photo of my grandfather from the 1980s, small, 600 by 800 pixels, and I want to print it at A4 size for a frame. Explain how to enlarge it with a program that has an AI upscaling feature and which settings to choose so his face does not turn into someone else's. I want him to look like himself, not like a smooth doll. Steps for a person opening such a program for the first time.",
       "dlaczego": "You give the goal and the risk, a changed face, so you get careful settings."
     },
     {
-      "slabo": "Make the text on the photo readable.",
+      "slabo": "Can AI read a blurry serial number from a photo?",
       "lepiej": "I have a photo of a device's rating plate where the serial number is unreadable. Can AI upscaling recover it? Explain what can help and what will only draw convincing-looking characters, and give me a way to be sure the number is real. I need the number for a warranty claim.",
       "dlaczego": "You say that truth is needed, not a nice look, so the AI describes the risk honestly."
     }

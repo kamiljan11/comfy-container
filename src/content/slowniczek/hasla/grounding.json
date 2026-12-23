@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zmusić AI, żeby nie zmyślała?",
+      "slabo": "Odpowiadaj klientom tylko na podstawie mojego regulaminu i nie zmyślaj",
       "lepiej": "Wklejam niżej regulamin mojego sklepu. Odpowiadaj na pytania klientów wyłącznie na jego podstawie i przy każdej odpowiedzi wskaż cytat. Jeśli regulamin nie odpowiada na pytanie, napisz „nie wiem”. Zależy mi na tym, żeby klient nie dostał błędnej informacji.",
       "dlaczego": "Dajesz źródło, zasadę wskazywania cytatu i wyjście awaryjne, więc to praktyczny grounding."
     },
     {
-      "slabo": "Co pytać dostawcę?",
+      "slabo": "jak sprawdzić, czy czatbot naprawdę korzysta z naszych dokumentów?",
       "lepiej": "Dostawca czatbota obiecuje, że odpowiedzi są oparte na naszych dokumentach. Prowadzę małą firmę. Napisz 5 pytań o grounding: skąd bierze źródła, jak je aktualizuje, czy pokazuje cytaty i co robi, gdy brak odpowiedzi.",
       "dlaczego": "Pytasz o mechanizm, więc sprawdzasz obietnicę, a nie hasło."
     }

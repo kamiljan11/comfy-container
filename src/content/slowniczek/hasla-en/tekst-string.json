@@ -8,12 +8,12 @@
   "przyAi": "AI uses the word “string” in code and in explanations of errors. When you paste an error into a chat, include the whole message and a piece of the data the program received, because an accurate diagnosis depends on it.",
   "prompty": [
     {
-      "slabo": "I got an error: expected string.",
+      "slabo": "my form throws “expected string”, what does that mean?",
       "lepiej": "I am building a simple order form, and after submitting it I get the error “expected string.” Below I paste the whole message and the piece of code that handles the phone number field. Explain in plain language what this error means and show the fix. I also want to know how to check that it works.",
       "dlaczego": "You give the message and the code and ask for an explanation and a check, so you get a fix you can verify."
     },
     {
-      "slabo": "Why did the zero disappear from the number?",
+      "slabo": "why do phone numbers lose the leading zero after import?",
       "lepiej": "In a spreadsheet of clients, phone numbers that start with zero lose it after being imported into the app. I own a small business and I know nothing about programming. Explain whether this is about the difference between a number and text, and describe the steps to fix it so that I can do them myself. At the end, tell me how to check one record.",
       "dlaczego": "You give the symptom and ask for steps, so the AI explains the difference between a number and text on your example."
     }

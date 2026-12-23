@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób notatki ze spotkania.",
+      "slabo": "Zrób notatki i listę zadań z tej transkrypcji spotkania",
       "lepiej": "Wklejam niżej transkrypcję godzinnego spotkania z klientem w sprawie nowej strony. Jestem project managerem i piszę podsumowanie dla zespołu. Wypisz ustalenia, decyzje, zadania z osobą i terminem oraz pytania bez odpowiedzi. Jeśli czegoś nie da się ustalić z tekstu, zapisz „do potwierdzenia” zamiast zgadywać.",
       "dlaczego": "Prosisz o „do potwierdzenia”, więc brak informacji nie zamienia się w zmyślone zadanie."
     },
     {
-      "slabo": "Czy mogę nagrywać spotkania?",
+      "slabo": "czy mogę nagrywać spotkania z klientami narzędziem do notatek?",
       "lepiej": "Chcę używać narzędzia do notatek na spotkaniach z klientami z Polski. Przygotuj listę kontrolną: o czym uprzedzić uczestników, co zapisać w polityce prywatności, gdzie sprawdzić, gdzie są przechowywane nagrania i jak je usuwać. Potraktuj to jako listę pytań do konsultacji z prawnikiem lub inspektorem ochrony danych.",
       "dlaczego": "Prosisz o listę pytań do konsultacji, więc AI pomaga się przygotować i nie udziela porady prawnej."
     }

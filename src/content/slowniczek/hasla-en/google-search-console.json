@@ -8,12 +8,12 @@
   "przyAi": "When AI judges your SEO, it gives general advice. Paste data from Search Console into the chat, for example a list of terms and clicks, and ask for an analysis based on it and not on guesses.",
   "prompty": [
     {
-      "slabo": "Why am I not in Google?",
+      "slabo": "Why can't my new site be found on Google?",
       "lepiej": "I published my company's new site two weeks ago and I do not see it in Google. Write in plain language what Google Search Console is, how to confirm ownership of a site in it and how to check whether a specific address has been indexed. Also say what to do if it shows that it is not.",
       "dlaczego": "You describe the situation and ask for steps in the tool, so you get a diagnosis instead of general advice."
     },
     {
-      "slabo": "Analyze my search terms.",
+      "slabo": "I have Search Console terms, how do I get more clicks?",
       "lepiej": "I own a small ceramics shop. Below I am pasting an export of terms from Google Search Console with impressions and clicks. Point out five terms with many impressions but few clicks, and suggest how to improve the titles and descriptions of those pages. Ask first if something is missing.",
       "dlaczego": "You paste data and say what you are looking for, so the analysis rests on facts."
     }

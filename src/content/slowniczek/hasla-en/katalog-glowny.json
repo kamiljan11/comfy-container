@@ -8,12 +8,12 @@
   "przyAi": "Ask AI whether the root directory means the project folder, and ask for an example of the folder tree. Settings files placed in the wrong folder are often silently ignored.",
   "prompty": [
     {
-      "slabo": "Where do I create it?",
+      "slabo": "how do I create a .env file in the project's root folder?",
       "lepiej": "AI asked me to create a file named .env in the project's root directory. My website project is in the folder Documents/shop. Show what the folder tree should look like after I create the file, how to add it in VS Code and how to check that it is in the right place.",
       "dlaczego": "You give the project folder, so you get a specific location and a test."
     },
     {
-      "slabo": "What is root?",
+      "slabo": "what does the root directory actually mean?",
       "lepiej": "I am reading AI's instructions for building a website and keep seeing the word root. I own a business and don't code. Explain with a simple example what the system root is and what the project root is. Tell me what should not be changed in these folders without being sure, so I don't break anything by accident.",
       "dlaczego": "You ask for a distinction between the two meanings and for warnings, so you won't mix up the folders."
     }

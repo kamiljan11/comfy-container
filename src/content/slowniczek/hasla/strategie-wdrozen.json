@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wypuśćcie nową wersję.",
+      "slabo": "Jak wdrożyć dużą zmianę w aplikacji, żeby nie narobić szkód?",
       "lepiej": "Jestem tech leadem. Wdrażamy dużą zmianę w aplikacji z kilkoma tysiącami użytkowników. Zaproponuj strategię wdrożenia, która ograniczy skutki ewentualnego błędu: porównaj wdrożenie stopniowe (canary) i niebiesko-zielone. Odpowiedz tabelą: strategia, koszt, szybkość wycofania, kiedy wybrać.",
       "dlaczego": "Podajesz skalę i cel, więc porównanie prowadzi do decyzji."
     },
     {
-      "slabo": "Czy podczas wdrożenia strona będzie niedostępna?",
+      "slabo": "o co zapytać firmę, żeby aktualizacje nie przerywały działania aplikacji?",
       "lepiej": "Zamawiam aplikację dla firmy i zależy mi, żeby klienci nie widzieli przerwy podczas wdrożeń. Napisz do software housu pytania: jak wdrażają bez przestoju, jak szybko cofną zmianę i czy wdrażają poza godzinami szczytu. Cztery pytania, rzeczowo.",
       "dlaczego": "Pytasz o przestój i wycofanie, więc dostajesz konkretne zobowiązania."
     }

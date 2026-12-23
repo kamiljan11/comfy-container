@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Przepisz to w Ruście.",
+      "slabo": "Czy warto przepisać wolną część programu z Pythona na Rusta?",
       "lepiej": "Jestem liderem technicznym w małej firmie. Mamy narzędzie do przetwarzania dużych plików, napisane w Pythonie, za wolne przy plikach rzędu kilku gigabajtów. Oceń, czy przepisanie samego wąskiego fragmentu w Ruście ma sens, i opisz, jak taki fragment podłączyć do Pythona. Najpierw wskaż, jak zmierzyć, który kawałek jest wolny, żebyśmy nie przepisywali na ślepo.",
       "dlaczego": "Prosisz o pomiar przed przepisywaniem i o zawężenie zakresu, więc unikasz kosztownego przepisania całości."
     },
     {
-      "slabo": "Dlaczego Rust jest taki trudny?",
+      "slabo": "czemu programowanie w Ruście tak długo trwa?",
       "lepiej": "Zamawiam narzędzie w Ruście i słyszę od programisty, że kompilator ciągle odrzuca kod z błędami o pożyczaniu. Sam nie programuję w nim. Wyjaśnij prostym językiem, czym jest własność i pożyczanie danych, jaki rodzaj błędów dzięki temu znika i dlaczego to wydłuża pracę na początku. Daj jedną analogię i zaznacz, gdzie przestaje pasować.",
       "dlaczego": "Prosisz o analogię z jej granicą, więc rozumiesz mechanizm bez uproszczeń, które wprowadzają w błąd."
     }

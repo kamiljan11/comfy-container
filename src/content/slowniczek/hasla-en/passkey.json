@@ -7,12 +7,12 @@
   "przyAi": "When AI helps you create accounts or build a login, ask for passkeys instead of passwords. Do not paste real passwords into a chat, because they go to the provider, and a passkey has no password that could be pasted.",
   "prompty": [
     {
-      "slabo": "Should I turn on a passkey?",
+      "slabo": "should I use a passkey instead of a password, and how?",
       "lepiej": "I have a Google account and an Apple account, an iPhone and a Windows laptop, and I'm not technical. Explain in simple words what will change if I set up a passkey, what happens if I lose my phone, and how to set it up step by step on my devices. Also write what fallback way to log in to keep.",
       "dlaczego": "You describe your devices and ask about the failure scenario, so you get a safe plan."
     },
     {
-      "slabo": "Passkey or password?",
+      "slabo": "What's better for a company, password with SMS or passkey?",
       "lepiej": "I'm responsible for the email and accounting accounts in a company of 15 people. Compare in a table a password with an SMS code, a password with an authenticator app and a passkey: resistance to phishing, convenience, and what happens when an employee loses a phone. Give a recommendation to start with and the conditions for changing it.",
       "dlaczego": "You give the comparison criteria, so the recommendation has reasons."
     }
