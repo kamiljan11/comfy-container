@@ -143,6 +143,7 @@ function Marquee() {
 /* ── Static structural data ── */
 /** Shared with the chat, so a status or a link changes on the page and in its answers together. */
 const PROJECT_META = HOME_PROJECTS.map((p, i) => ({
+  id: p.id,
   num: String(i + 1).padStart(2, "0"),
   logo: p.logo,
   name: p.name,
@@ -382,7 +383,7 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               <span className="section-label">{t.work.label}</span>
               <div className="work-table">
                 {PROJECT_META.map((p, i) => {
-                  const outcome = t.projects[i]?.outcome ?? "";
+                  const { outcome } = t.projects[p.id];
                   const inner = (
                     <>
                       <div className="work-logo">

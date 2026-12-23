@@ -110,11 +110,45 @@ describe("runBot", () => {
     });
   });
 
-  it("maps a failing model call to api-error", async () => {
-    generateText.mockRejectedValueOnce(new Error("429"));
-    expect(await runBot([{ role: "user", content: "q" }])).toEqual({
-      ok: false,
-      error: "api-error",
+  describe("a failing model call", () => {
+    const fail = async (error: unknown) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      generateText.mockRejectedValueOnce(error);
+      const res = await runBot([{ role: "user", content: "my secret plan" }]);
+      const calls = log.mock.calls;
+      log.mockRestore();
+      expect(res).toEqual({ ok: false, error: "api-error" });
+      return calls;
+    };
+    const named = (name: string, more: object = {}) =>
+      Object.assign(new Error("body: my secret plan"), { name, ...more });
+
+    it("logs one line with the kind and the status, never the visitor's words", async () => {
+      const calls = await fail(
+        named("AI_APICallError", { statusCode: 529, requestBodyValues: "my secret plan" }),
+      );
+      expect(calls).toEqual([["[bot] no answer", { kind: "AI_APICallError", status: 529 }]]);
+      expect(JSON.stringify(calls)).not.toContain("secret");
     });
+
+    it("names the failure behind the retries, not the wrapper", async () => {
+      const last = named("AI_APICallError", { statusCode: 429 });
+      expect(await fail(named("AI_RetryError", { lastError: last }))).toEqual([
+        ["[bot] no answer", { kind: "AI_APICallError", status: 429 }],
+      ]);
+    });
+
+    it("logs a timeout and a thrown non-error too", async () => {
+      expect(await fail(named("TimeoutError"))).toEqual([
+        ["[bot] no answer", { kind: "TimeoutError" }],
+      ]);
+      expect(await fail("boom")).toEqual([["[bot] no answer", { kind: "string" }]]);
+    });
+  });
+
+  it("gives the model call a time limit", async () => {
+    reply("ok");
+    await runBot([{ role: "user", content: "q" }]);
+    expect(generateText.mock.calls[0][0].timeout).toBe(25_000);
   });
 });

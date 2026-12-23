@@ -9,7 +9,7 @@
     },
     {
       "id": "icelandic",
-      "text": "His Icelandic is basic (levels 1-2): a real limitation for Icelandic-required or Icelandic-content-facing roles, so say so plainly for those, and never claim Icelandic fluency he does not have. He has shipped multilingual products (English, Polish, Icelandic).",
+      "text": "His Icelandic is basic (levels 1-2): a real limitation for Icelandic-required or Icelandic-content-facing roles. He has shipped multilingual products (English, Polish, Icelandic).",
       "source": "PR #124 (2026-12-19)",
       "checked": "2026-12-19"
     },
@@ -32,12 +32,6 @@
       "checked": "2026-12-19"
     },
     {
-      "id": "client-systems",
-      "text": "Clients of his self-employed AI engineering work are described without names: never name them.",
-      "source": "PR #124 (2026-12-19)",
-      "checked": "2026-12-19"
-    },
-    {
       "id": "garage-days",
       "text": "For Workshop 3.0 he worked on the shop floor next to a mechanic, and covered the garage's day-to-day operations himself when it needed cover.",
       "source": "case study ai-native-workshop-management",
@@ -51,7 +45,7 @@
     },
     {
       "id": "bigger-team",
-      "text": "Bigger builds run with CetusPro, a Rzeszów software house whose developers join when a project needs more people. Never state a headcount for CetusPro. Kamil stays the one who owns the spec, the architecture and the delivery.",
+      "text": "Bigger builds run with CetusPro, a Rzeszów software house whose developers join when a project needs more people. Kamil stays the one who owns the spec, the architecture and the delivery.",
       "source": "/kontakt, homepage",
       "checked": "2026-12-23"
     }

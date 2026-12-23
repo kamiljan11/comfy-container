@@ -90,6 +90,25 @@
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slw-")).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));`
   i wdroż. Zmiana reguł cache: podbij `VERSION` w tym pliku (stare cache znikają przy aktywacji).
 
+## Fakty czatu (ADR 0016)
+
+Czat odpowiada tylko z promptu, a prompt sklada sie z danych strony. Poprawia sie dane, nie prompt:
+
+- **Status, link albo opis stanu projektu:** `src/data/projects.json` (zmienia tez strone glowna). `year` konczy sie na
+  `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj bez niego.
+- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez zdanie w `src/components/ChatBot.tsx`
+  (test poda, czego brakuje).
+- **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`
+  i ustaw `checked` na dzis. Nie da sie potwierdzic = usun wpis; czat powie wtedy, ze nie wie.
+- **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
+
+`node scripts/check-chat-facts.mjs [RRRR-MM-DD]` wypisuje to, czego nikt nie potwierdzil od 90 dni (kod 0 = wszystko
+swieze, 1 = cos jest za stare, 2 = sprawdzenie sie nie odbylo). CI tego nie uruchamia, bo wiek faktu blokowalby niezwiazane
+PR-y. Wlasciciel uruchamia cotygodniowe sprawdzenie poza tym repozytorium; kto przejmuje repo, musi zaplanowac wlasne.
+
+Czat odpowiada "I can't reach my brain": w Vercel Function Logs szukaj `[bot] no answer` (rodzaj bledu i status HTTP,
+bez tresci rozmowy). Limit czasu odpowiedzi: 25 s (`TIME_LIMIT_MS` w `src/server/bot.server.ts`).
+
 ## Rollback (cel: <5 min)
 
 ```bash

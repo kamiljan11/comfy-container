@@ -5,7 +5,8 @@ export const SOCIAL = {
   youtube: "https://www.youtube.com/@kamiljan11",
 } as const;
 
-/** How to reach him; the chat quotes these, and a test holds them against /cv and /kontakt. */
+/** How to reach him; the chat quotes these; bot.prompt.test.ts holds them against /cv, the
+ * form on /kontakt and the footer. */
 export const CONTACT = {
   email: "hello@kamiljan.com",
   phone: "+354 8888901",

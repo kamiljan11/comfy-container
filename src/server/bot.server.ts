@@ -8,6 +8,8 @@ import { generateText } from "ai";
 import { systemPrompt } from "./bot.prompt";
 
 const MODEL = "claude-haiku-4-5-20251001";
+/** For the whole call, retries included; after that the visitor gets the polite fallback. */
+const TIME_LIMIT_MS = 25_000;
 
 export type BotMessage = { role: "user" | "assistant"; content: string };
 export type BotResult = { ok: true; text: string } | { ok: false; error: string };
@@ -31,6 +33,20 @@ function plain(s: string): string {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 ($2)") // links
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+/**
+ * What went wrong, for the log: kind and HTTP status only. Never the message or the request, which
+ * can carry what the visitor wrote. The SDK wraps the last failure after its retries (lastError).
+ */
+function failure(error: unknown): { kind: string; status?: number } {
+  if (typeof error !== "object" || error === null) return { kind: typeof error };
+  const last = "lastError" in error ? error.lastError : undefined;
+  if (typeof last === "object" && last !== null) return failure(last);
+  const kind = "name" in error && typeof error.name === "string" ? error.name : "unknown";
+  return "statusCode" in error && typeof error.statusCode === "number"
+    ? { kind, status: error.statusCode }
+    : { kind };
 }
 
 export async function runBot(messages: BotMessage[]): Promise<BotResult> {
@@ -58,10 +74,12 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
       model: anthropic(MODEL),
       system: systemPrompt(new Date().toISOString().slice(0, 10)),
       messages: clean,
+      timeout: TIME_LIMIT_MS,
     });
     const text = plain(res.text || "");
     return { ok: true, text: text || "I am not certain — reach Kamil at hello@kamiljan.com." };
-  } catch {
+  } catch (error) {
+    console.error("[bot] no answer", failure(error));
     return { ok: false, error: "api-error" };
   }
 }

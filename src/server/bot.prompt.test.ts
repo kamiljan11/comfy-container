@@ -13,7 +13,7 @@ import { HOME_PROJECTS, PROJECT_STATUSES, PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
-import { factLines, projectLines } from "./bot.facts";
+import { factLines, languageLine, MAX_POSTS, postLines, projectLines } from "./bot.facts";
 import { systemPrompt } from "./bot.prompt";
 
 const TODAY = "2026-12-23";
@@ -40,12 +40,36 @@ describe("the bot's prompt knows the site", () => {
     expect(PROMPT).toContain("kamiljan.com/kontakt");
   });
 
-  it("names every blog post and counts them the way the data does", () => {
+  it("names the newest blog posts and counts all of them the way the data does", () => {
     // it used to say the blog was empty; claude-review caught that on the PR
     // that published the first post
     const count = `${String(POSTS.length)} post${POSTS.length === 1 ? "" : "s"} so far`;
     expect(PROMPT).toContain(count);
-    for (const p of POSTS) expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+    const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
+    for (const p of newest) expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+  });
+
+  it("does not grow with every post: older ones become one line with the address of the blog", () => {
+    const at = (n: number) =>
+      postLines(
+        TODAY,
+        Array.from({ length: n }, (_, i) => ({
+          ...POSTS[0],
+          slug: `post-${String(i)}`,
+          date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10),
+        })),
+      ).split("\n");
+    expect(at(MAX_POSTS)).toHaveLength(MAX_POSTS);
+    expect(at(MAX_POSTS).join()).not.toContain("older posts");
+    const many = at(MAX_POSTS + 30);
+    expect(many).toHaveLength(MAX_POSTS + 1);
+    expect(many[0]).toContain(`/blog/post-${String(MAX_POSTS + 29)}:`);
+    expect(many.at(-1)).toBe("- 30 older posts are listed at kamiljan.com/blog.");
+  });
+
+  it("knows his languages, and fails loudly when the CV loses that line", () => {
+    expect(PROMPT).toContain("Languages: Polish (native); English (C1).");
+    expect(() => languageLine([{ label: "Citizenship:", body: "Polish" }])).toThrow(/Languages/);
   });
 
   it("knows the course, the dictionary and the books", () => {
@@ -73,12 +97,20 @@ describe("projects", () => {
     for (const url of [p.site, p.writeUp]) if (url) expect(said).toContain(bare(url));
   });
 
-  it("the homepage has one text per project, in the same order", () => {
+  it("every homepage project has its own text, in both languages", () => {
+    // a word only that project's text can contain, for all seven
+    const MARK: Record<(typeof HOME_PROJECTS)[number]["id"], RegExp> = {
+      "mas-group": /MAS Group/,
+      flyt: /import/i,
+      quickfix: /EN \/ PL \/ IS/,
+      sleipnir: /lodow|glacier/i,
+      reykjawwwik: /agency|agencj/i,
+      ekomoc: /DOCX/,
+      workshop: /workshop|warsztat/i,
+    };
     for (const lang of ["en", "pl"] as const) {
-      expect(T[lang].projects).toHaveLength(HOME_PROJECTS.length);
-      const at = (id: string) => T[lang].projects[HOME_PROJECTS.findIndex((p) => p.id === id)];
-      expect(at("mas-group").outcome).toContain("MAS Group");
-      expect(at("ekomoc").outcome).toContain("9");
+      expect(Object.keys(T[lang].projects)).toEqual(HOME_PROJECTS.map((p) => p.id));
+      for (const { id } of HOME_PROJECTS) expect(T[lang].projects[id].outcome).toMatch(MARK[id]);
     }
   });
 
@@ -135,6 +167,12 @@ describe("addresses", () => {
     expect(PROMPT.match(/wa\.me\/\d+/g)?.every((m) => m === CONTACT.whatsapp)).toBe(true);
     const cv = readFileSync(new URL("../routes/cv.tsx", import.meta.url), "utf8");
     for (const c of Object.values(CONTACT)) expect(cv).toContain(c);
+    // /kontakt: the form gives the address, the footer under it the address and the number
+    const component = (name: string) =>
+      readFileSync(new URL(`../components/${name}.tsx`, import.meta.url), "utf8");
+    expect(component("ConsultForm")).toContain(`mailto:${CONTACT.email}`);
+    expect(component("SiteFooter")).toContain(`mailto:${CONTACT.email}`);
+    expect(component("SiteFooter")).toContain(`https://${CONTACT.whatsapp}`);
   });
 });
 
@@ -149,7 +187,14 @@ describe("sentences agreed with the owner", () => {
     expect(PROMPT).toContain(`Open to, as on his CV: ${roles.join(", ")}.`);
     const ready = readFileSync(new URL("../components/ChatBot.tsx", import.meta.url), "utf8");
     for (const text of [PROMPT, ready])
-      expect(text).not.toMatch(/Head of AI \/ Ops \/ Growth|co-founding, advisory/);
+      expect(text).not.toMatch(/Head of AI|Founding operator|co-founding|full-time or contract/i);
+    // the ready answers repeat the list as a sentence; it has to be the whole list and nothing more
+    const sentence = (lang: "en" | "pl", or: string) => {
+      const list = CV_CONTENT[lang].openTo.replace(/\.$/, "").replace(/&/g, "and").split(" · ");
+      return `${list.slice(0, -1).join(", ")} ${or} ${list.at(-1) ?? ""},`.toLowerCase();
+    };
+    expect(ready.toLowerCase()).toContain(`in a team: ${sentence("en", "or")}`);
+    expect(ready.toLowerCase()).toContain(`w zespole: ${sentence("pl", "albo")}`);
   });
 });
 
@@ -181,6 +226,8 @@ describe("what the chat must not say", () => {
       "deal, contract, salary, rate, or revenue figures",
       "Never state a headcount for CetusPro",
       "Never name the client company",
+      "self-employed AI engineering work: describe the work, never name them",
+      "Never claim Icelandic fluency",
       "LENGTH IS A HARD LIMIT",
       "NEVER BLUFF A STACK OR LANGUAGE",
     ])
@@ -199,6 +246,10 @@ describe("hand-written facts", () => {
       expect(f.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(PROMPT).toContain(f.text);
     }
+  });
+
+  it("carry no rule: a fact can be withdrawn, a rule must stay (it belongs in bot.prompt.ts)", () => {
+    for (const f of chatFacts.facts) expect(f.text).not.toMatch(/\b(never|do not|must not)\b/i);
   });
 
   it("every section of claims written by hand is registered with a date", () => {

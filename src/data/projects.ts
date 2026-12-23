@@ -4,9 +4,9 @@ import raw from "./projects.json";
  * Kamil's projects: what each one is called, whether it runs, and where to read about it. One list
  * for the homepage ("Selected Work") and for the chat, so a changed status or link reaches both.
  *
- * JSON, not TypeScript, because the weekly check on Kamil's laptop also prepares corrections here
- * (a dead link becomes null). What the project does is not repeated: the homepage texts are in
- * src/i18n.ts, in the same order as the `onHome` entries, the long versions in caseStudies.ts.
+ * JSON, not TypeScript, so that a tool can prepare a correction here too (a dead link becomes
+ * null). What the project does is not repeated: the homepage texts are in src/i18n.ts under the same
+ * id, the long versions in caseStudies.ts.
  */
 export const PROJECT_STATUSES = ["active", "delivered", "handed-over", "paused", "past"] as const;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
@@ -39,7 +39,10 @@ export type Project = {
 
 export const PROJECTS = raw as Project[];
 
-export type HomeProject = Project & { logo: string; tags: string[] };
+/** The projects on the homepage; each needs a text in src/i18n.ts, which the compiler checks. */
+export type HomeProjectId =
+  "mas-group" | "flyt" | "quickfix" | "sleipnir" | "reykjawwwik" | "ekomoc" | "workshop";
+export type HomeProject = Project & { id: HomeProjectId; logo: string; tags: string[] };
 export const HOME_PROJECTS = PROJECTS.filter(
   (p): p is HomeProject => p.onHome && p.logo !== undefined && p.tags !== undefined,
 );
