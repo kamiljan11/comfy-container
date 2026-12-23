@@ -301,8 +301,17 @@ describe("hand-written facts", () => {
       expect(text).not.toMatch(/\b(never|do not|must not)\b/i);
   });
 
-  it("every section of claims written by hand is registered with a date", () => {
-    for (const s of chatFacts.sections) expect(PROMPT).toContain(`==== ${s.heading}`);
+  it("every section is registered with a date, unless it is a rule or comes from the data", () => {
+    const rules = ["SECURITY & CONFIDENTIALITY", "HOW TO ANSWER", "INTERVIEW MODE"];
+    const data = [
+      "SELECTED WORK",
+      "WHAT IS ON THE SITE",
+      "WHEN A PROJECT NEEDS MORE PEOPLE",
+      "EXPERIENCE & TIMELINE",
+    ];
+    const headings = [...PROMPT.matchAll(/^==== (.+?)(?: \(.*\))? ====$/gm)].map((m) => m[1]);
+    const known = [...rules, ...data, ...chatFacts.sections.map((s) => s.heading)];
+    expect(headings.sort()).toEqual(known.sort());
   });
 
   it("a withdrawn fact disappears without breaking the prompt", () => {

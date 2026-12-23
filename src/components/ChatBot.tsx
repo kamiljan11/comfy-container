@@ -156,7 +156,10 @@ export default function ChatBot({ lang }: { lang: Lang }) {
 
   const ask = async (history: Msg[]) => {
     setBusy(true);
-    const res = await askBot({ data: { messages: transcript(history) } }).catch(() => null);
+    const res = await askBot({ data: { messages: transcript(history) } }).catch((e: unknown) => {
+      console.warn("[chat] no answer", e instanceof Error ? e.name : typeof e); // never the conversation
+      return null;
+    });
     setMsgs([...history, answerMsg(res, t)]);
     setBusy(false);
   };

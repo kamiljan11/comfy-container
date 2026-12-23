@@ -96,6 +96,7 @@ Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych 
 
 - **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, tagi, rok i link `writeUp`; `status`, `note`
   i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
+  Po sprawdzeniu wpisu ustaw `checked` na dzis, skrypt nizej liczy tez wiek projektow.
   `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
   bez niego.
 - **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez pierwsza gotowa odpowiedz
@@ -106,8 +107,8 @@ Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych 
   je test), `bigger-team` odpowiedzi na stronach /obszary (`src/data/areas.ts`, bez testu). Zmieniasz strone = zmien wpis.
 - **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
 
-**Recznie w `bot.prompt.ts` zostaja** gotowe pytania i odpowiedzi (CANONICAL ANSWERS) oraz sekcje DOMAINS, HOW HE BUILDS,
-HONEST GAPS, STACK & FIT BOUNDARIES i ROLE-SPECIFIC DEPTH; ich date sprawdzenia trzyma lista `sections` w `chatFacts.json`.
+**Recznie w `bot.prompt.ts` zostaja** sekcje z listy `sections` w `chatFacts.json`, z data sprawdzenia: miedzy innymi gotowe
+pytania i odpowiedzi (CANONICAL ANSWERS), POSITIONING, HONEST GAPS i STORY. To jedyny spis; nowa sekcja bez wpisu = czerwony test.
 Adresy projektow ida tam z danych, a stan projektow i liczby (np. 13 etapow, 10 krajow) porownuje z danymi
 `bot.prompt.test.ts`. Czerwony test po zmianie statusu = przeczytaj odpowiedzi o tym projekcie, popraw je, potem liste w tescie.
 Reszty zdan zaden test nie sprawdza: czytaj je, gdy sekcja sie zestarzeje.

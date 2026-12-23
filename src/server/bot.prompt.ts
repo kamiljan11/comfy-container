@@ -8,8 +8,9 @@
  * What the site keeps as data (projects, CV, services, course, blog, contact) comes in through
  * bot.facts.ts, facts that exist nowhere else from src/data/chatFacts.json with the day they were
  * checked. Write here rules (a fact can be withdrawn, a rule must not be), tone, and the sections
- * registered in chatFacts.json; never
- * type a status, a count or a link by hand (ADR 0016). The call to the model is in bot.server.ts.
+ * registered in chatFacts.json; never type a status, a count or a link by hand (ADR 0016). The
+ * exception are the CANONICAL ANSWERS: their projects and counts are compared with the data by
+ * bot.prompt.test.ts, so read them when it turns red. The call to the model is in bot.server.ts.
  */
 import {
   CONTACT_LINE,
