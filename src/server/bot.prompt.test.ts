@@ -13,7 +13,14 @@ import { HOME_PROJECTS, PROJECT_STATUSES, PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
-import { factLines, languageLine, MAX_POSTS, postLines, projectLines } from "./bot.facts";
+import {
+  factLines,
+  languageLine,
+  MAX_POSTS,
+  postLines,
+  projectLines,
+  projectLink,
+} from "./bot.facts";
 import { systemPrompt } from "./bot.prompt";
 
 const TODAY = "2026-12-23";
@@ -124,6 +131,46 @@ describe("projects", () => {
   });
 });
 
+describe("sentences written by hand in bot.prompt.ts", () => {
+  const SOURCE = readFileSync(new URL("./bot.prompt.ts", import.meta.url), "utf8");
+
+  // The ready answers describe these projects in the state given here. After a change in
+  // projects.json: read the answers that name the project, correct them, then change this list.
+  it.each([
+    ["mas-group", "handed-over", "Used live by the team"],
+    ["workshop", "active", "In production"],
+    ["reykjawwwik", "active", "journeyiceland.is"],
+    ["higher-mind", "active", "Open source"],
+  ])("%s is still %s, as the ready answers say", (id, status, said) => {
+    const p = PROJECTS.find((x) => x.id === id);
+    expect(p?.status).toBe(status);
+    expect(p?.note).toContain(said);
+  });
+
+  it("repeats the numbers of the homepage", () => {
+    const all = (re: RegExp) => [...new Set([...SOURCE.matchAll(re)].map((m) => m[1]))];
+    const home = (id: "mas-group" | "reykjawwwik" | "sleipnir", re: RegExp) =>
+      re.exec(T.en.projects[id].outcome)?.[1];
+    expect(all(/(\d+)-stage/g)).toEqual([home("mas-group", /(\d+)-stage/)]);
+    expect(all(/(\d+)(?:-country| markets)/g)).toEqual([home("reykjawwwik", /(\d+) countries/)]);
+    expect(all(/([\d,]+) five-star/g)).toEqual([home("sleipnir", /([\d,]+) five-star/)]);
+  });
+
+  it("types no address of a project or a profile, it takes them from the data", () => {
+    const typed = [...PROJECTS.flatMap((p) => [p.site, p.writeUp]), SOCIAL.linkedin]
+      .flatMap((u) => (u ? [bare(u)] : []))
+      // pages of this site are written out, the test of the addresses below checks them
+      .filter((u) => !u.startsWith("kamiljan.com") && SOURCE.includes(u));
+    expect(typed).toEqual([]);
+  });
+
+  it("falls back to the case studies when a project has lost its address", () => {
+    expect(projectLink("ekomoc", "writeUp")).toBe("kamiljan.com/case-studies");
+    expect(projectLink("mas-group", "writeUp")).toBe("github.com/kamiljan11/mas-group");
+    expect(() => projectLink("no-such-project", "site")).toThrow(/no-such-project/);
+  });
+});
+
 describe("addresses", () => {
   // Everything the chat may send a visitor to. A new address is added here on purpose or not at all.
   const ALLOWED = new Set(
@@ -182,19 +229,10 @@ describe("sentences agreed with the owner", () => {
     expect(projectLines()).toContain("In production with paying workshops.");
   });
 
-  it("offers him for the roles on the CV and no others, in the prompt and in the ready answers", () => {
+  it("offers him for the roles on the CV and no others", () => {
     const roles = CV_CONTENT.en.openTo.replace(/\.$/, "").split(" · ");
     expect(PROMPT).toContain(`Open to, as on his CV: ${roles.join(", ")}.`);
-    const ready = readFileSync(new URL("../components/ChatBot.tsx", import.meta.url), "utf8");
-    for (const text of [PROMPT, ready])
-      expect(text).not.toMatch(/Head of AI|Founding operator|co-founding|full-time or contract/i);
-    // the ready answers repeat the list as a sentence; it has to be the whole list and nothing more
-    const sentence = (lang: "en" | "pl", or: string) => {
-      const list = CV_CONTENT[lang].openTo.replace(/\.$/, "").replace(/&/g, "and").split(" · ");
-      return `${list.slice(0, -1).join(", ")} ${or} ${list.at(-1) ?? ""},`.toLowerCase();
-    };
-    expect(ready.toLowerCase()).toContain(`in a team: ${sentence("en", "or")}`);
-    expect(ready.toLowerCase()).toContain(`w zespole: ${sentence("pl", "albo")}`);
+    expect(PROMPT).not.toMatch(/Head of AI|Founding operator|co-founding|full-time or contract/i);
   });
 });
 

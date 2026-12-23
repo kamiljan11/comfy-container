@@ -132,8 +132,10 @@ route -> `*.functions.ts` (validate) -> `email.server.ts` (`sendEmail`) -> Resen
 
 ## Where is…
 
-- **The AI system prompt / what the bot can and can't say:** `src/server/bot.prompt.ts`, the
-  `SYSTEM` constant (a new blog post adds a line there). It's the bot's entire knowledge base — no RAG, no external lookup.
+- **The AI system prompt / what the bot can and can't say:** `systemPrompt(today)` in
+  `src/server/bot.prompt.ts`: rules, tone and ready answers by hand, facts put in by `src/server/bot.facts.ts` from the data of
+  the pages (a new blog post arrives by itself). It's the bot's entire knowledge base — no RAG, no external lookup. How to
+  correct a fact: `docs/RUNBOOK.md`, "Fakty czatu".
 - **Lead delivery / spam handling:** `src/server/lead.server.ts` — honeypot field, email regex,
   hardcoded recipient (`hello@kamiljan.com` by default), so the worst an abuser can do is spam
   Kamil's own inbox, not run an open relay.

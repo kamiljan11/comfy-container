@@ -7,8 +7,22 @@ const generateText = vi.fn();
 vi.mock("ai", () => ({ generateText: (...a: unknown[]) => generateText(...a) }));
 vi.mock("@ai-sdk/anthropic", () => ({ createAnthropic: () => (model: string) => ({ model }) }));
 
-const { runBot } = await import("./bot.server");
+vi.mock("./bot.prompt", async (original) => {
+  const real = await original<typeof import("./bot.prompt")>();
+  return { ...real, systemPrompt: vi.fn(real.systemPrompt) };
+});
+const header = vi.hoisted(() => ({ referer: "", asked: [] as string[] }));
+vi.mock("@tanstack/react-start/server", () => ({
+  getRequestHeader: (name: string) => {
+    header.asked.push(name);
+    return name === "referer" ? header.referer : "203.0.113.7";
+  },
+}));
+
+const { pageLang, runBot, BOT_MAX_PER_HOUR } = await import("./bot.server");
 const { systemPrompt } = await import("./bot.prompt");
+
+const { CONTACT } = await import("../lib/social");
 
 const reply = (text: string) => generateText.mockResolvedValueOnce({ text });
 
@@ -106,7 +120,7 @@ describe("runBot", () => {
     reply("   ");
     expect(await runBot([{ role: "user", content: "q" }])).toEqual({
       ok: true,
-      text: "I am not certain — reach Kamil at hello@kamiljan.com.",
+      text: `I am not certain — reach Kamil at ${CONTACT.email}.`,
     });
   });
 
@@ -146,9 +160,92 @@ describe("runBot", () => {
     });
   });
 
+  it("names broken data of our own in the log and still answers the visitor politely", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(systemPrompt).mockImplementationOnce(() => {
+      throw new Error('The English CV has no "Languages" line');
+    });
+    // `ok: false` is what makes the chat show its polite fallback
+    expect(await runBot([{ role: "user", content: "my secret plan" }])).toEqual({
+      ok: false,
+      error: "prompt-error",
+    });
+    expect(generateText).not.toHaveBeenCalled();
+    expect(log.mock.calls).toEqual([
+      ["[bot] the prompt cannot be built", 'Error: The English CV has no "Languages" line'],
+    ]);
+    log.mockRestore();
+  });
+
+  describe("limits", () => {
+    let hour = 0;
+    beforeEach(() => {
+      // each test in its own hour, so none sees what another one used up
+      hour += 2;
+      vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2027, 0, 1, hour) });
+      generateText.mockResolvedValue({ text: "ok" });
+    });
+    afterEach(() => vi.useRealTimers());
+    const ask = () => runBot([{ role: "user", content: "my secret plan" }]);
+    /** A normal answer with the address: as an error, the chat would say that something is broken. */
+    const LIMITED = {
+      ok: true,
+      text: `I am getting a lot of questions right now, so I need a short break. Kamil will gladly answer himself: ${CONTACT.email}.`,
+    };
+    const answered = async () => {
+      expect(await ask()).toEqual({ ok: true, text: "ok" });
+    };
+
+    it("never meets a conversation of twelve questions, even asked at once", async () => {
+      for (let i = 0; i < 12; i++) await answered();
+    });
+
+    it("asks for a break in the language of the page", async () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      for (let i = 0; i < BOT_MAX_PER_HOUR; i++) await answered();
+      header.referer = "https://kamiljan.com/?lang=pl";
+      expect(await ask()).toEqual({
+        ok: true,
+        text: `Dostaję teraz dużo pytań, więc robię krótką przerwę. Kamil chętnie odpowie sam: ${CONTACT.email}.`,
+      });
+      header.referer = "";
+      warn.mockRestore();
+    });
+
+    it("stops at the hourly cap and answers again an hour later", async () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      for (let i = 0; i < BOT_MAX_PER_HOUR; i++) await answered();
+      expect(await ask()).toEqual(LIMITED);
+      expect(generateText).toHaveBeenCalledTimes(BOT_MAX_PER_HOUR);
+      // one line, without the question
+      expect(warn.mock.calls).toEqual([["[bot] rate-limited: hourly cap"]]);
+      vi.setSystemTime(Date.now() + 60 * 60_000);
+      await answered();
+      warn.mockRestore();
+    });
+
+    it("never asks who the visitor is", async () => {
+      await answered();
+      expect(header.asked).not.toContain("x-forwarded-for");
+    });
+  });
+
   it("gives the model call a time limit", async () => {
     reply("ok");
     await runBot([{ role: "user", content: "q" }]);
     expect(generateText.mock.calls[0][0].timeout).toBe(25_000);
+  });
+});
+
+describe("pageLang", () => {
+  it.each([
+    ["https://kamiljan.com/?lang=pl", "pl"],
+    ["https://kamiljan.com/?a=1&lang=pl#work", "pl"],
+    ["https://kamiljan.com/?lang=en", "en"],
+    ["https://kamiljan.com/?lang=plx", "en"],
+    ["https://kamiljan.com/", "en"],
+    [undefined, "en"],
+  ])("%s is %s", (referer, lang) => {
+    expect(pageLang(referer)).toBe(lang);
   });
 });

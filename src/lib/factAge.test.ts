@@ -24,7 +24,9 @@ describe("staleMessages", () => {
 
   it("reports a date from the future and a missing one instead of passing them", () => {
     expect(at("2027-04-01")[0]).toContain("in the future");
-    expect(at("")[0]).toContain('no valid "checked" date');
+    // Date.parse would read the second one as 2 March
+    for (const wrong of ["", "2027-02-30", "01.04.2027"])
+      expect(at(wrong)[0]).toContain('no valid "checked" date');
   });
 
   // The age itself is not tested against the clock here: it would turn every unrelated pull request

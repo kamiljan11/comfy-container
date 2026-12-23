@@ -92,22 +92,38 @@
 
 ## Fakty czatu (ADR 0016)
 
-Czat odpowiada tylko z promptu, a prompt sklada sie z danych strony. Poprawia sie dane, nie prompt:
+Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:
 
-- **Status, link albo opis stanu projektu:** `src/data/projects.json` (zmienia tez strone glowna). `year` konczy sie na
-  `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj bez niego.
-- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez zdanie w `src/components/ChatBot.tsx`
-  (test poda, czego brakuje).
+- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, tagi, rok i link `writeUp`; `status`, `note`
+  i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
+  `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
+  bez niego.
+- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez gotowa odpowiedz o pracy w
+  `src/components/ChatBot.tsx`; jest pisana recznie i zaden test jej nie porownuje.
 - **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`
   i ustaw `checked` na dzis. Nie da sie potwierdzic = usun wpis; czat powie wtedy, ze nie wie.
 - **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
 
-`node scripts/check-chat-facts.mjs [RRRR-MM-DD]` wypisuje to, czego nikt nie potwierdzil od 90 dni (kod 0 = wszystko
-swieze, 1 = cos jest za stare, 2 = sprawdzenie sie nie odbylo). CI tego nie uruchamia, bo wiek faktu blokowalby niezwiazane
-PR-y. Wlasciciel uruchamia cotygodniowe sprawdzenie poza tym repozytorium; kto przejmuje repo, musi zaplanowac wlasne.
+**Recznie w `bot.prompt.ts` zostaja** gotowe pytania i odpowiedzi (CANONICAL ANSWERS) oraz sekcje DOMAINS, HOW HE BUILDS,
+HONEST GAPS, STACK & FIT BOUNDARIES i ROLE-SPECIFIC DEPTH; ich date sprawdzenia trzyma lista `sections` w `chatFacts.json`.
+Adresy projektow ida tam z danych, a stan projektow i liczby (np. 13 etapow, 10 krajow) porownuje z danymi
+`bot.prompt.test.ts`. Czerwony test po zmianie statusu = przeczytaj odpowiedzi o tym projekcie, popraw je, potem liste w tescie.
+Reszty zdan zaden test nie sprawdza: czytaj je, gdy sekcja sie zestarzeje.
 
-Czat odpowiada "I can't reach my brain": w Vercel Function Logs szukaj `[bot] no answer` (rodzaj bledu i status HTTP,
-bez tresci rozmowy). Limit czasu odpowiedzi: 25 s (`TIME_LIMIT_MS` w `src/server/bot.server.ts`).
+`node scripts/check-chat-facts.mjs [RRRR-MM-DD]` jest dla czlowieka: wypisuje to, czego nikt nie potwierdzil od 90 dni (kod
+0 = wszystko swieze, 1 = cos jest za stare, 2 = sprawdzenie sie nie odbylo). Zadne zadanie go nie uruchamia, takze CI, bo
+wiek faktu blokowalby niezwiazane PR-y. Wlasciciel ma osobne cotygodniowe sprawdzenie poza tym repozytorium: czyta
+opublikowane dane i sprawdza ich wiek, linki i domeny. Kto przejmuje repo, nie dostaje go w spadku i planuje wlasne.
+
+**Limit pytan:** 200 na godzine od wszystkich razem (`BOT_MAX_PER_HOUR` w
+`src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach kazda liczy osobno, a po
+restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki ustawia sie jako limit wydatkow
+na koncie Anthropic. To jedyny limit czatu i nic nie zapisuje o odwiedzajacym, wiec jedna osoba albo skrypt moze go wyczerpac
+wszystkim do konca godziny. Limit na odwiedzajacego wymagalby pamietania adresu IP, czyli zmiany polityki prywatnosci.
+
+**Awarie:** w Vercel Function Logs szukaj `[bot]`. `no answer` = wywolanie modelu (rodzaj bledu i status HTTP, bez tresci
+rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, komunikat mowi ktore. `rate-limited` =
+limit pytan.
 
 ## Rollback (cel: <5 min)
 

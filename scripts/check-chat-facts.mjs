@@ -15,18 +15,11 @@ function read(path) {
   }
 }
 
-function dateFrom(text) {
-  const date = new Date(`${text}T00:00:00Z`);
-  // the round trip also refuses 2027-02-30, which JavaScript would move to March
-  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== text)
-    throw new Error(`"${text}" is not a date, write it as 2027-04-01`);
-  return text;
-}
-
 try {
   // loaded here, so that an old Node, which cannot read TypeScript, also ends with 2
-  const { staleMessages } = await import("../src/lib/factAge.ts");
-  const today = dateFrom(process.argv[2] ?? new Date().toISOString().slice(0, 10));
+  const { isDay, staleMessages } = await import("../src/lib/factAge.ts");
+  const today = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+  if (!isDay(today)) throw new Error(`"${today}" is not a date, write it as 2027-04-01`);
   const { maxAgeDays, facts, sections } = read("src/data/chatFacts.json");
   const items = [
     ...facts.map((f) => ({ name: f.id, checked: f.checked })),

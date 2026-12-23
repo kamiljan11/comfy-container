@@ -39,7 +39,8 @@ export type Project = {
 
 export const PROJECTS = raw as Project[];
 
-/** The projects on the homepage; each needs a text in src/i18n.ts, which the compiler checks. */
+/** The projects on the homepage; each needs a text in src/i18n.ts. The compiler
+ * holds the texts to this list, bot.prompt.test.ts holds projects.json to it (JSON has no types). */
 export type HomeProjectId =
   "mas-group" | "flyt" | "quickfix" | "sleipnir" | "reykjawwwik" | "ekomoc" | "workshop";
 export type HomeProject = Project & { id: HomeProjectId; logo: string; tags: string[] };

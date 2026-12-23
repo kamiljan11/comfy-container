@@ -4,15 +4,29 @@
  * bot.prompt.ts, the facts it takes from the site in bot.facts.ts.
  */
 import { createAnthropic } from "@ai-sdk/anthropic";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { generateText } from "ai";
+import { type Lang } from "../i18n";
+import { CONTACT } from "../lib/social";
 import { systemPrompt } from "./bot.prompt";
+import { createLimiter } from "./rateLimit";
 
 const MODEL = "claude-haiku-4-5-20251001";
 /** For the whole call, retries included; after that the visitor gets the polite fallback. */
 const TIME_LIMIT_MS = 25_000;
 
+// Every question costs money on the paid key, and anybody can call the server function in a loop.
+// In memory, per server instance: a brake, not a hard ceiling (rateLimit.ts, docs/RUNBOOK.md).
+/**
+ * For everybody together in an hour: far above what real visitors ask, and it bounds the bill of a
+ * loop. It counts questions only and remembers nothing about who asked.
+ */
+export const BOT_MAX_PER_HOUR = 200;
+const everybody = createLimiter({ windowMs: 60 * 60_000, max: BOT_MAX_PER_HOUR, maxKeys: 1 });
+
 export type BotMessage = { role: "user" | "assistant"; content: string };
-export type BotResult = { ok: true; text: string } | { ok: false; error: string };
+export type BotError = "unconfigured" | "empty" | "prompt-error" | "api-error";
+export type BotResult = { ok: true; text: string } | { ok: false; error: BotError };
 
 /**
  * The chat bubble renders raw text, so any markdown the model emits shows up as
@@ -49,6 +63,16 @@ function failure(error: unknown): { kind: string; status?: number } {
     : { kind };
 }
 
+const PAUSE: Record<Lang, string> = {
+  en: `I am getting a lot of questions right now, so I need a short break. Kamil will gladly answer himself: ${CONTACT.email}.`,
+  pl: `Dostaję teraz dużo pytań, więc robię krótką przerwę. Kamil chętnie odpowie sam: ${CONTACT.email}.`,
+};
+
+/** The page keeps its language in the address (?lang=, src/hooks/useLang.ts). Pure. */
+export function pageLang(referer: string | null | undefined): Lang {
+  return /[?&]lang=pl(?:[&#]|$)/.test(referer ?? "") ? "pl" : "en";
+}
+
 export async function runBot(messages: BotMessage[]): Promise<BotResult> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
@@ -67,17 +91,33 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
     .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
   if (!clean.length) return { ok: false, error: "empty" };
 
+  const now = Date.now();
+  if (!everybody.hit("all", now)) {
+    console.warn("[bot] rate-limited: hourly cap");
+    // a normal answer, not an error: for an error the chat says that something is broken
+    return { ok: true, text: PAUSE[pageLang(getRequestHeader("referer"))] };
+  }
+
+  let system: string;
+  try {
+    system = systemPrompt(new Date(now).toISOString().slice(0, 10));
+  } catch (error) {
+    // our own data is broken (e.g. a renamed line on the CV): its message names the place
+    console.error("[bot] the prompt cannot be built", String(error));
+    return { ok: false, error: "prompt-error" };
+  }
+
   try {
     const anthropic = createAnthropic({ apiKey });
 
     const res = await generateText({
       model: anthropic(MODEL),
-      system: systemPrompt(new Date().toISOString().slice(0, 10)),
+      system,
       messages: clean,
       timeout: TIME_LIMIT_MS,
     });
     const text = plain(res.text || "");
-    return { ok: true, text: text || "I am not certain — reach Kamil at hello@kamiljan.com." };
+    return { ok: true, text: text || `I am not certain — reach Kamil at ${CONTACT.email}.` };
   } catch (error) {
     console.error("[bot] no answer", failure(error));
     return { ok: false, error: "api-error" };

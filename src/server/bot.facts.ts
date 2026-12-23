@@ -75,6 +75,16 @@ export function projectLines(): string {
   ).join("\n");
 }
 
+/**
+ * An address for a sentence written by hand (the ready answers). When the project has lost it, the
+ * case studies page: the sentence stays true and the visitor still lands somewhere.
+ */
+export function projectLink(id: string, field: "site" | "writeUp"): string {
+  const project = PROJECTS.find((p) => p.id === id);
+  if (!project) throw new Error(`projects.json has no project "${id}"`);
+  return bare(project[field] ?? `${SITE}/case-studies`);
+}
+
 function jobLine(j: Job): string {
   return line(
     `${j.role}, ${j.org} (${j.dates}${j.loc ? `; ${j.loc}` : ""}):`,
@@ -157,4 +167,5 @@ export function siteLines(today: string): string {
 
 /** The one way to hand a visitor over; canonical answers end with it. */
 export const REACH = `${CONTACT.email} or WhatsApp ${CONTACT.whatsapp}`;
+export const LINKEDIN = bare(SOCIAL.linkedin);
 export const CONTACT_LINE = `email ${CONTACT.email} or WhatsApp ${CONTACT.phone} (${CONTACT.whatsapp})`;
