@@ -8,12 +8,12 @@
   "przyAi": "When a request goes to the cloud, it lands in someone's data center, in some country. For company data, check the service's terms to see where it is processed. To compare energy costs, ask for figures from a source, not from the AI's memory.",
   "prompty": [
     {
-      "slabo": "Why does AI use so much electricity?",
+      "slabo": "why do AI companies need so much power?",
       "lepiej": "I keep reading that AI companies are building huge data centers. Explain in plain language why they need so much energy: what exactly does a computer do when it answers my question, and why is training a model different from asking one a question? Tell me which numbers are worth checking in sources, because I don't want to repeat wrong figures.",
       "dlaczego": "You ask for the mechanism and for caution with numbers, so the answer does not throw around unverified figures."
     },
     {
-      "slabo": "Where is my data in the cloud?",
+      "slabo": "where do the company documents our AI summarizes end up?",
       "lepiej": "My company uses a cloud AI tool to summarize documents. Write me a list of questions for the provider about their data centers: which country they process data in, whether I can choose a region, who has access to it and how long they keep it. Add where in the provider's documents to look for the answers.",
       "dlaczego": "You get a concrete list of questions for the provider."
     }

@@ -8,12 +8,12 @@
   "przyAi": "An AI agent gets a goal and often guesses the rest. A well-written specification, meaning who, what and how errors are handled, reduces the guessing and gives you a reference to compare the finished result against.",
   "prompty": [
     {
-      "slabo": "Describe what the app should do.",
+      "slabo": "Help me describe the lunch ordering app I want",
       "lepiej": "I am commissioning an app for ordering lunches at work and I want a short specification to avoid misunderstandings. First ask me questions, then write down the requirements: who uses it, what they can do and what is out of scope. Keep the result to two pages at most, with numbered requirements.",
       "dlaczego": "You ask for questions and numbering, so the specification is complete and easy to tick off."
     },
     {
-      "slabo": "The contractor built something else.",
+      "slabo": "The delivered app is missing a feature, can I complain?",
       "lepiej": "The software company delivered an app that lacks a feature I asked for verbally. Below I paste our specification and the list of features in the delivered version. Compare them and show the differences in a table: requirement, status, whether it is in the specification. I want to know what I can report as a bug.",
       "dlaczego": "You ask for a comparison against the specification, so you can tell a bug from a new wish."
     }

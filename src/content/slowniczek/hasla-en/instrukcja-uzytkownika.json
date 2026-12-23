@@ -8,12 +8,12 @@
   "przyAi": "AI will quickly write a manual from a description, but it may describe buttons that do not exist. Paste in real screenshots or a list of features and check every step in the program.",
   "prompty": [
     {
-      "slabo": "Write a manual for the app.",
+      "slabo": "Write a simple guide to the order panel for my employee",
       "lepiej": "I received a panel from a software company for managing orders in my shop. Below I paste the description of features I was given. Write a manual for my employee, who is not technical: steps for the three most common tasks (a new order, a return, a price change), a few sentences per step. Mark the places where you are not sure what the screen looks like.",
       "dlaczego": "Your own feature description and the request to mark uncertainty make invented buttons less likely."
     },
     {
-      "slabo": "Is this manual good?",
+      "slabo": "check whether this manual from the contractor is okay",
       "lepiej": "I am pasting the manual from the contractor and I will check it before acceptance. Turn it into a checklist: every step as an item to tick off, with room for notes. Also point out the steps where there is no description of what to do when an error occurs.",
       "dlaczego": "Turning it into a checklist makes checking practical, not just reading."
     }

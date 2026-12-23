@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jaką umowę z freelancerem?",
+      "slabo": "Umowa o dzieło czy zlecenie dla freelancera od strony?",
       "lepiej": "Zatrudniam freelancera do zbudowania strony dla mojej firmy. Wyjaśnij prostym językiem różnicę między umową o dzieło a umową zlecenie w Polsce i którą wybrać przy stronie z jasno opisanym zakresem. Dobry wynik zawiera przykład z moją sytuacją i pytania, które zadam prawnikowi. Zaznacz, czego nie jesteś pewien.",
       "dlaczego": "Prosisz o przykład i o zaznaczenie niepewności, więc wiesz, co sprawdzić u prawnika."
     },
     {
-      "slabo": "Prawa do kodu.",
+      "slabo": "co zapisać w umowie o prawach autorskich do kodu aplikacji?",
       "lepiej": "Mam podpisać umowę o dzieło na aplikację dla mojej firmy. Wypisz tematy, które powinny się znaleźć w zapisach o prawach autorskich do kodu: pola eksploatacji, moment przejścia praw, prawa zależne. Jestem właścicielem firmy, nie prawnikiem. Zależy mi na liście pytań, którą zaniosę prawnikowi.",
       "dlaczego": "Wiadomo, kto pyta i po co, więc dostajesz listę do konsultacji, a nie gotowy wzór."
     }

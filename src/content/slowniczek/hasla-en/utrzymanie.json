@@ -8,12 +8,12 @@
   "przyAi": "Code from AI works today, but it may stop after libraries or services change. Plan who updates and fixes the app after launch, because the assistant itself does not watch over your system.",
   "prompty": [
     {
-      "slabo": "What happens after launch?",
+      "slabo": "My app is finished, what needs doing to it afterwards?",
       "lepiej": "A software company handed over an app for my company and I do not know what comes next. List what work maintenance covers: updates, backups, monitoring and fixes. For each one, say how often it is done. I want a list of questions to ask the contractor before signing a service agreement.",
       "dlaczego": "You ask for a list of tasks and questions, so the service agreement is well thought out."
     },
     {
-      "slabo": "How much does maintenance cost?",
+      "slabo": "how do I tell if an app maintenance fee is too high?",
       "lepiej": "The contractor proposed a monthly fee for maintaining the app and I want to judge whether it is reasonable. Explain what such a cost usually consists of and point out what is worth asking about, for example the response time to a failure. Answer in at most eight sentences.",
       "dlaczego": "You ask for the components of the cost, so you can compare the offer."
     }

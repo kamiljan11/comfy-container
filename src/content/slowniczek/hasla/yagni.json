@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Dodaj wszystko, co się przyda.",
+      "slabo": "czy od razu dodawać do aplikacji role, raporty i integracje?",
       "lepiej": "Buduję z AI aplikację do zarządzania zamówieniami i skłaniam się, żeby od razu dodać role, raporty i integracje. Oceń to zasadą YAGNI: które z tych rzeczy są potrzebne dziś, a które na zapas. Podaj w tabeli i dla każdej napisz, co się stanie, gdy dodam ją później.",
       "dlaczego": "Prosisz o skutek odłożenia, więc decyzja jest rzeczowa."
     },
     {
-      "slabo": "Ten kod jest za skomplikowany.",
+      "slabo": "uprość mi ten kod do zapisu zamówienia",
       "lepiej": "AI napisało mi funkcję zapisu zamówienia z trzema poziomami abstrakcji, choć mamy jeden sposób płatności. Wklejam ją niżej. Uprość ją zgodnie z YAGNI, zostawiając tylko to, co potrzebne teraz. Wypisz, co usunąłeś i jak łatwo to dodać, gdy się przyda.",
       "dlaczego": "Prosisz o listę usunięć i drogę powrotu, więc upraszczasz bez ryzyka."
     },
     {
-      "slabo": "Czy ta funkcja jest potrzebna?",
+      "slabo": "zespół chce eksport do pięciu formatów, czy to ma sens?",
       "lepiej": "Zespół proponuje dodać eksport do pięciu formatów, choć klienci poprosili o jeden. Oceń to zasadą YAGNI i napisz dwa pytania, które zadam zespołowi, zanim uznamy, że reszta jest potrzebna. Odpowiedź w czterech zdaniach, bez ironii.",
       "dlaczego": "Prosisz o pytania do zespołu, więc rozmowa jest rzeczowa i spokojna."
     }

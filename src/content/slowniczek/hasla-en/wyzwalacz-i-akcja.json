@@ -8,12 +8,12 @@
   "przyAi": "The best description of an automation for AI starts with the trigger and a list of actions. Add what should happen on an error and when the same event arrives twice.",
   "prompty": [
     {
-      "slabo": "Automate my emails.",
+      "slabo": "how do I get form entries to land in a spreadsheet automatically?",
       "lepiej": "I run a small accounting firm. When a client fills in the contact form on the site (trigger), I want their details to go to a spreadsheet and me to get a notification by email (actions). I will use n8n. Lay it out step by step: which trigger, which actions, and what to set in each. Assume this is my first automation.",
       "dlaczego": "You name the trigger and the actions, so you get a plan you can build."
     },
     {
-      "slabo": "The automation sends the same thing twice.",
+      "slabo": "why does a client get the same automated email twice?",
       "lepiej": "My automation in Make sends a client two confirmation emails for one order. The trigger is a new row in a spreadsheet. Describe the possible causes (the trigger firing twice, an edited row, two scenarios turned on) and show how to check them in the run history before I change anything.",
       "dlaczego": "You give the trigger and the symptom, so the causes fit the case."
     }

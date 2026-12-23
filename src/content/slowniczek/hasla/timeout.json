@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wywala się po chwili.",
+      "slabo": "czemu przy dużych plikach wyskakuje mi request timed out?",
       "lepiej": "Mam automatyzację w narzędziu no-code, która wysyła do AI długie dokumenty do streszczenia. Przy większych plikach dostaję błąd „request timed out”. Wyjaśnij, co to znaczy, i podaj trzy sposoby, od najprostszego: dłuższy limit czasu, dzielenie dokumentu na części, ustawienie ponowienia. Przy każdym napisz, co może pójść źle.",
       "dlaczego": "Opisujesz narzędzie i skalę zadania, więc AI proponuje rozwiązania do Twojej automatyzacji."
     },
     {
-      "slabo": "Dodaj ponawianie.",
+      "slabo": "jak nie zamówić kuriera dwa razy, gdy jego system nie odpowiada?",
       "lepiej": "Jestem programistą małego sklepu i integracja z firmą kurierską czasem kończy się przekroczeniem czasu. Nie wiem, czy paczka została wtedy zamówiona. Zaproponuj obsługę takiego błędu bez zamawiania dwóch kurierów: czy sprawdzać status przed ponowieniem, czy użyć klucza idempotencji. Wyjaśnij krótko dlaczego i pokaż przykład w Pythonie.",
       "dlaczego": "Opisujesz ryzyko podwójnej operacji, więc AI proponuje bezpieczne ponawianie."
     }

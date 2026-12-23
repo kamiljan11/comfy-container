@@ -8,12 +8,12 @@
   "przyAi": "A first try without an example can come out vague. When the answer misses what you want, add one sample of the result you want to your request and see whether the model changes style and layout.",
   "prompty": [
     {
-      "slabo": "Write a product description.",
+      "slabo": "write a mug description for my ceramics shop",
       "lepiej": "I run a ceramics shop and today I'm writing product descriptions. Below I paste the name, dimensions and material of a mug. Write a description in four sentences, in a warm tone, for someone buying a gift. If it comes out too generic, in my next message I'll paste my own sample description.",
       "dlaczego": "You say who you are, who you write for and what the result should be, so even without an example the result is close."
     },
     {
-      "slabo": "What is few-shot?",
+      "slabo": "How do I get AI to always write client messages in the same format?",
       "lepiej": "I have a problem with AI: it formats my messages to customers differently every time. Write instructions in three steps on how to include two of my examples in a request so the AI keeps the format. Give me a template I can paste into the chat, with space for my examples.",
       "dlaczego": "You ask for a template with space for examples, so you move from zero-shot to few-shot without guessing."
     }

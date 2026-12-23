@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi logo.",
+      "slabo": "Wymyśl mi logo dla piekarni",
       "lepiej": "Prowadzę małą piekarnię rodzinną i zakładam stronę na Facebooku. Zależy mi na logo, które dobrze wygląda w małym kółku profilowym. Zaproponuj trzy pomysły słowami: co jest na obrazku, jakie kolory, jaki napis. Po dwa zdania na pomysł, prostym językiem, żebym wybrał, zanim zlecę rysunek.",
       "dlaczego": "Podajesz cel i formę wyniku, więc AI nie zgaduje."
     },
     {
-      "slabo": "Napisz coś o mojej firmie.",
+      "slabo": "Napisz opis mojego salonu fryzjerskiego na stronę",
       "lepiej": "Jestem fryzjerką i prowadzę salon w małym mieście. Potrzebuję krótkiego opisu salonu na stronę, bo klientki najpierw sprawdzają nas w sieci. Napisz trzy różne wersje, każda najwyżej 3 zdania, ciepłym tonem, a ja wybiorę najlepszą. Zanim zaczniesz, zapytaj mnie o to, czego Ci brakuje.",
       "dlaczego": "Prosisz o kilka wersji, bo generatywna AI za każdym razem tworzy coś trochę innego."
     }

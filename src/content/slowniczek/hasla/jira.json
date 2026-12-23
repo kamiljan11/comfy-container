@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Co się dzieje w projekcie?",
+      "slabo": "wytłumacz mi, jak czytać tablicę zadań w Jirze",
       "lepiej": "Software house dał mi dostęp do Jiry, ale widzę dużo kolumn i skrótów. Jestem właścicielem firmy i nie jestem techniczny. Wyjaśnij, jak czytać tablicę zadań i co znaczą typowe statusy. Dobry wynik pozwoli mi na spotkaniu zapytać o zadania, które stoją najdłużej.",
       "dlaczego": "Podajesz swoją sytuację i cel, więc dostajesz wyjaśnienie użyteczne na spotkaniu."
     },
     {
-      "slabo": "Napisz zgłoszenie.",
+      "slabo": "pomóż mi napisać zgłoszenie błędu w koszyku do Jiry",
       "lepiej": "Znalazłem błąd w aplikacji: po kliknięciu „Zapłać” strona odświeża się i koszyk jest pusty. Piszę zgłoszenie do zespołu w Jirze. Ułóż je z tytułem, krokami do powtórzenia, tym, co zobaczyłem, i tym, czego oczekiwałem. Powód: zespół naprawi szybciej, gdy będzie wiedział, jak to powtórzyć.",
       "dlaczego": "Prosisz o kroki do powtórzenia, więc zgłoszenie jest konkretne."
     }

@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Co znaczy ten zapis?",
+      "slabo": "wyjaśnij mi zapis o gwarancji z umowy na aplikację",
       "lepiej": "Wklejam niżej zapis o gwarancji z umowy na aplikację. Jestem właścicielem małej firmy, nie prawnikiem. Wyjaśnij prostym językiem, co obiecuje wykonawca, czego nie obejmuje i jakie trzy rzeczy są niejasne. Przygotuj z tego pytania, z którymi pójdę do prawnika, bo ocenę prawną zostawiam jemu.",
       "dlaczego": "Prosisz o niejasności, a nie o wyrok, więc dostajesz pytania do prawnika."
     },
     {
-      "slabo": "Porównaj gwarancje.",
+      "slabo": "Porównaj mi dwie gwarancje na stronę, 6 i 12 miesięcy",
       "lepiej": "Mam dwie oferty na stronę firmową. Jedna daje 6 miesięcy gwarancji, druga 12, ale z wyłączeniem zmian wprowadzonych przez innych. Zestaw je w tabeli: okres, co jest wadą, jak zgłosić, co wyłącza, co po okresie. Dopisz, o co zapytać każdego wykonawcę, żeby porównać je uczciwie.",
       "dlaczego": "Prosisz o tabelę z tymi samymi kryteriami, więc porównanie jest uczciwe."
     }

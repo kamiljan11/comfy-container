@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(do software house) Jak to się wdraża?",
+      "slabo": "O co zapytać software house w sprawie wdrażania aplikacji?",
       "lepiej": "Zamawiam aplikację w software housie i nie wiem, kto zajmie się jej uruchomieniem na serwerze. Przygotuj dla mnie listę pytań do zespołu o wdrażanie: kto to robi, jak często, jak cofnąć zmianę i kto reaguje na awarię. Najwyżej osiem pytań, prostym językiem, żebym mógł je zadać na spotkaniu.",
       "dlaczego": "Wiadomo, gdzie użyjesz wyniku, więc pytania pasują do spotkania."
     },
     {
-      "slabo": "Wrzuć to na serwer.",
+      "slabo": "mam apkę na komputerze, jak ją udostępnić klientom w internecie?",
       "lepiej": "Mam małą aplikację zbudowaną z AI i chcę ją udostępnić klientom. Wyjaśnij mi, jakie kroki dzielą działający na moim komputerze program od strony w internecie: serwer, domena, zmienne środowiskowe, kopie zapasowe. Zrób listę kontrolną, przy każdym kroku jedno zdanie, po co jest.",
       "dlaczego": "Podajesz punkt wyjścia i cel, więc dostajesz drogę, nie ogólnik."
     },
     {
-      "slabo": "Co to znaczy?",
+      "slabo": "po co mi DevOps w projekcie i czemu to tyle kosztuje?",
       "lepiej": "Wykonawca napisał mi, że potrzebny jest DevOps do projektu i dolicza za to osobną pozycję w wycenie. Wyjaśnij mi prostym językiem, co taka osoba robi na przykładzie mojej aplikacji do zamówień i kiedy ten koszt jest uzasadniony. Zakończ trzema pytaniami, które mogę zadać wykonawcy.",
       "dlaczego": "Podajesz kontekst wyceny, więc odpowiedź pomaga w rozmowie o pieniądzach."
     }

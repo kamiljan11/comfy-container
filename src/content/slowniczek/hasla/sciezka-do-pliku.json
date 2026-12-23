@@ -18,12 +18,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Gdzie jest ten plik?",
+      "slabo": "program chce ścieżkę do pliku, skąd ją wziąć?",
       "lepiej": "Mam laptop z Windowsem i na pulpicie folder „Faktury 2026”, w którym leży plik faktury.pdf. Program, który zbudowało AI, prosi o ścieżkę do tego pliku. Pokaż mi, jak skopiować ścieżkę z Eksploratora i jak ma wyglądać po wklejeniu, także gdy w nazwie folderu są spacje.",
       "dlaczego": "Podajesz system i dokładne miejsce, więc dostajesz gotowy zapis."
     },
     {
-      "slabo": "Błąd: nie znaleziono pliku.",
+      "slabo": "Skrypt pisze, że nie znaleziono pliku, a on tam jest",
       "lepiej": "Uruchamiam skrypt, który dostałam od AI, i widzę błąd „plik nie znaleziony”. Skrypt ma otworzyć plik dane.csv, który leży w tym samym folderze. Wyjaśnij mi prostym językiem różnicę między ścieżką względną a bezwzględną i pokaż, jak sprawdzić, w którym folderze jestem, gdy uruchamiam skrypt.",
       "dlaczego": "Opisujesz, gdzie leży plik, więc AI sprawdza najczęstszą przyczynę: zły folder roboczy."
     }

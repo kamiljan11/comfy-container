@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy możemy dać karę za spóźnienie?",
+      "slabo": "pomóż mi wpisać do umowy karę, jeśli wykonawca spóźni się ze stroną",
       "lepiej": "Podpisuję umowę ze software housem na stronę, która ma być gotowa przed kampanią w marcu. Zależy mi, żeby spóźnienie miało konsekwencje. Zaproponuj zapis o karze umownej za opóźnienie, z kwotą za każdy dzień, limitem i wyjątkiem na opóźnienia z mojej winy. Prostym językiem i zaznacz, że to wzór do sprawdzenia przez prawnika.",
       "dlaczego": "Cel, termin i wyjątek są podane, więc zapis jest realny i uczciwy dla obu stron."
     },
     {
-      "slabo": "Sprawdź umowę.",
+      "slabo": "sprawdź, za co w tej umowie mogę zapłacić karę",
       "lepiej": "Wklejam niżej umowę z wykonawcą mojej aplikacji. Zależy mi, żeby zrozumieć, za co mogę zapłacić karę. Wypisz wszystkie zapisy o karach umownych w tabeli: za co, ile, kiedy naliczana i czy jest limit. Dopisz, które wydają się niejasne.",
       "dlaczego": "Prosisz o tabelę z konkretnymi kolumnami, więc zapisy łatwo porównać."
     }

@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podłącz magazyn do sklepu.",
+      "slabo": "co zrobić, żeby nie sprzedawać towaru, którego już nie mam?",
       "lepiej": "Mam sklep z kosmetykami naturalnymi, a towar trzymam w arkuszu, który aktualizuję ręcznie raz dziennie. Czasem sprzedaję produkt, którego już nie ma. Zaproponuj prosty sposób na aktualizację stanów po każdym zamówieniu bez kupowania drogiego systemu: opisz kroki i ryzyka, a na koniec napisz, kiedy ten sposób przestanie wystarczać.",
       "dlaczego": "Opisujesz obecny sposób pracy i ograniczenie kosztu, więc rada jest proporcjonalna."
     },
     {
-      "slabo": "Co jeśli towar się skończy?",
+      "slabo": "co ma się dziać w sklepie, gdy zostanie ostatnia sztuka?",
       "lepiej": "Opisz mi zasady, które powinienem ustalić dla stanu magazynowego w sklepie z rowerami: co widzi klient, gdy zostaje jedna sztuka, co gdy dwie osoby kupują ją w tej samej chwili i po jakim czasie koszyk traci rezerwację. Dla każdej sytuacji podaj dwie opcje z plusami i minusami, żebym wybrał rozsądnie.",
       "dlaczego": "Prosisz o opcje z plusami i minusami, więc to Ty podejmujesz decyzję."
     }

@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Maile idą do spamu.",
+      "slabo": "czemu maile z mojej firmy lądują klientom w spamie?",
       "lepiej": "Moje maile z firmowej domeny wylądowały w spamie u klientów. Używam poczty firmowej i narzędzia do newslettera. Wyjaśnij, co sprawdzić w ustawieniach domeny (SPF, DKIM, DMARC) i w jakiej kolejności. Podaj, gdzie szukać wpisów u dostawców i jak zweryfikować wynik. Nie jestem technikiem, więc tłumacz prosto.",
       "dlaczego": "Opisujesz objaw i używane narzędzia, więc kroki dotyczą Twojej konfiguracji."
     },
     {
-      "slabo": "Ustaw DMARC.",
+      "slabo": "Jak zrobić, żeby nikt nie wysyłał maili jako moja firma?",
       "lepiej": "Chcę włączyć DMARC dla domeny mojej firmy, żeby nikt nie mógł się pod nas podszywać. Zaproponuj bezpieczny plan wdrożenia: od trybu, w którym tylko obserwuję raporty, do surowszej polityki. Wyjaśnij ryzyko, że przez pomyłkę odrzucę własne maile, i powiedz, co sprawdzić po drodze.",
       "dlaczego": "Prosisz o plan etapami z opisem ryzyka, więc nie odetniesz własnej poczty."
     }

@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wytłumacz sieci neuronowe.",
+      "slabo": "wytłumacz uczniom w prosty sposób, jak działa AI",
       "lepiej": "Jestem nauczycielką geografii i chcę w piątek powiedzieć klasie, jak działa AI. Wytłumacz sieć neuronową uczniom 14-letnim, używając porównania z codziennego życia, na przykład z uczeniem się rozpoznawania psów. Maksymalnie 8 zdań, bez wzorów, a na końcu jedno pytanie do klasy.",
       "dlaczego": "Wiadomo, dla kogo jest tekst i jak ma wyglądać, więc od razu nadaje się do użycia."
     },
     {
-      "slabo": "Czym się różni AI od deep learningu?",
+      "slabo": "Czym się różni AI od uczenia maszynowego i sieci neuronowych?",
       "lepiej": "Czytam artykuł o AI i gubię się w słowach: sztuczna inteligencja, uczenie maszynowe, sieć neuronowa, uczenie głębokie. Ułóż je w jednej tabeli od najogólniejszego do najbardziej szczegółowego, z jednym zdaniem i jednym przykładem przy każdym. Prostym językiem.",
       "dlaczego": "Prosisz o uporządkowanie pojęć w tabeli, więc widzisz, jak się do siebie mają."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Before you connect AI to your tool, estimate the cost: how many requests a day, how long the texts are. Set a spending limit in the dashboard and ask the AI for a simple calculator, so the bill does not surprise you.",
   "prompty": [
     {
-      "slabo": "How much will it cost?",
+      "slabo": "what will a bookshop website chatbot cost per month?",
       "lepiej": "I'm planning a chatbot on my bookstore's website. I expect 200 conversations a day, each of about 10 messages. Help me build a spreadsheet to estimate the monthly cost under token billing: what data I enter, what formulas to use and where I will find the current price list. I want the result in three scenarios: low, medium and high traffic.",
       "dlaczego": "You ask for a spreadsheet with scenarios, so you get a range, not one number."
     },
     {
-      "slabo": "How do I set a limit?",
+      "slabo": "how do I stop the API from eating all my credits?",
       "lepiej": "I have an account in an AI model vendor's dashboard and I connected it to my tool. I'm afraid a bug in the program will use up all the credits. Explain what cost safeguards such dashboards usually offer and what to check in mine: a monthly limit, email alerts, separate keys for testing and production.",
       "dlaczego": "You describe a worry, so you get a list of safeguards to check in the dashboard."
     }

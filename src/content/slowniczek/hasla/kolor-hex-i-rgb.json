@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób to na niebiesko.",
+      "slabo": "zrób stronę dla jogi w zieleni i kremie",
       "lepiej": "Buduję stronę dla pracowni jogi. Kolory marki to ciemna zieleń #2F5E33 i krem #F3EAD3. Użyj ich jako głównych na stronie, a do przycisków dobierz jeden kolor uzupełniający i podaj jego kod HEX. Zadbaj, żeby tekst był czytelny na tle. Na końcu wypisz wszystkie użyte kolory z ich rolą.",
       "dlaczego": "Podajesz konkretne kody i oczekiwanie czytelności, więc kolory marki są zachowane."
     },
     {
-      "slabo": "Jaki to kolor?",
+      "slabo": "co to za kolory #1A2B3C i #E8C547?",
       "lepiej": "Grafik przysłał mi kolory marki jako #1A2B3C i #E8C547. Nie wiem, co to znaczy. Wyjaśnij prostym językiem, jak je czytać, i opisz słowami, jak wyglądają. Napisz też, czy te zapisy pasują do druku wizytówek, czy trzeba poprosić grafika o inną wersję.",
       "dlaczego": "Pytasz o konkretne kody i druk, więc dowiadujesz się, co poprosić grafika."
     }

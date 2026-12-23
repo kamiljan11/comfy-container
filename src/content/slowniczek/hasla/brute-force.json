@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zabezpieczyć logowanie?",
+      "slabo": "ktoś ciągle próbuje się zalogować na konto w moim sklepie, co robić?",
       "lepiej": "Prowadzę mały sklep na własnym programie i widzę w logach setki nieudanych logowań na to samo konto w ciągu minuty. Nie jestem programistą. Wyjaśnij prostym językiem, czy to zgadywanie haseł, i podaj pięć zabezpieczeń od najważniejszego, żebym mógł je zlecić programiście jako osobne zadania.",
       "dlaczego": "Opisujesz, co widzisz, i prosisz o zadania do zlecenia, więc dostajesz listę, a nie ogólny wykład."
     },
     {
-      "slabo": "Czy moje hasło jest bezpieczne?",
+      "slabo": "czemu niektóre hasła łatwiej złamać niż inne?",
       "lepiej": "Wymyślam hasła do kont firmowych i chcę zrozumieć, dlaczego jedne łatwiej zgadnąć niż inne. Wyjaśnij na przykładzie, jak pracuje program zgadujący hasła i czemu kilka losowych słów bywa trudniejsze do odgadnięcia niż krótkie hasło z cyfrą. Opisz same zasady, prawdziwych haseł nie wpisuję do czatu.",
       "dlaczego": "Prosisz o zasady i jasno mówisz, że nie podasz hasła, więc rozmowa nie narusza Twojego bezpieczeństwa."
     }

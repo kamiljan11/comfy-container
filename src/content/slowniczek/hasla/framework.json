@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "W czym to napiszecie?",
-      "lepiej": "Zamawiam w software housie aplikację do rezerwacji i chcę rozumieć ich wybór narzędzi. Poproś o odpowiedź: jakiego frameworka użyją, dlaczego ten, jak łatwo będzie znaleźć programistów do dalszej pracy i co się stanie, jeśli framework wyjdzie z użycia. Najwyżej pół strony.",
+      "slabo": "napisz do software house'u pytanie, w czym zrobią aplikację do rezerwacji",
+      "lepiej": "Zamawiam w software housie aplikację do rezerwacji i chcę rozumieć ich wybór narzędzi. Napisz do nich wiadomość z pytaniami: jakiego frameworka użyją, dlaczego ten, jak łatwo będzie znaleźć programistów do dalszej pracy i co się stanie, jeśli framework wyjdzie z użycia. Najwyżej pół strony.",
       "dlaczego": "Pytasz o powody i przyszłość wyboru, więc dostajesz informacje do decyzji."
     },
     {
-      "slabo": "Zrób stronę w czymś nowoczesnym.",
+      "slabo": "w czym zbudować stronę firmową, żeby łatwo ją potem rozwijać?",
       "lepiej": "Buduję z AI stronę dla mojej firmy i chcę, żeby po roku dało się ją łatwo rozwijać. Wybierz popularny framework i uzasadnij wybór w trzech zdaniach. Potem zbuduj prostą stronę główną z nagłówkiem, opisem usług i formularzem kontaktowym.",
       "dlaczego": "Prosisz o uzasadnienie wyboru, więc nie dostajesz losowej modnej technologii."
     }

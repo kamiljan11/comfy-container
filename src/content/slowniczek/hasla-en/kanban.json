@@ -7,12 +7,12 @@
   "przyAi": "Ask AI to break the work into tasks and put them on a board. Then you can see what is done, what is waiting and what is stuck, without asking the contractor.",
   "prompty": [
     {
-      "slabo": "Make me a task board.",
+      "slabo": "how should I set up a task board for a small team?",
       "lepiej": "I run a small design office and our tasks are a mess. Propose a Kanban board layout for three people: column names, a work-in-progress (WIP) limit for each, and a short rule for when a task moves on. Give the result as a table so I can copy it into Trello.",
       "dlaczego": "You ask for a concrete layout and a format you can paste right away."
     },
     {
-      "slabo": "Why is everything stuck?",
+      "slabo": "why are our tasks stuck, here's the list from our board",
       "lepiej": "Below is the list of tasks from our Kanban board with their columns. Show where the bottleneck is, meaning which column has the most tasks, and suggest three steps that will unblock the work. In plain language, as bullet points.",
       "dlaczego": "You show the data and ask for a diagnosis and steps."
     }

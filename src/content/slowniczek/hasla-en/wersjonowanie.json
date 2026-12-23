@@ -7,12 +7,12 @@
   "przyAi": "When AI changes code, it helps to have versions you can return to. Save the state of the project before every larger change, and when you use someone else's interface, watch the version number.",
   "prompty": [
     {
-      "slabo": "How do I number versions?",
+      "slabo": "What is a sensible way to number new app versions?",
       "lepiej": "I lead a team that releases an app for customers, and our versions are called 'new', 'fixed' and 'final2'. Suggest a version numbering scheme and explain when to raise each number: a fix, a new feature, a change that breaks compatibility. Add three examples from our booking app.",
       "dlaczego": "You ask for examples from your own app, so the rules are easy to understand."
     },
     {
-      "slabo": "I want to go back to the old version.",
+      "slabo": "how do I go back to the previous app version after a bad release?",
       "lepiej": "After the last release the app has a bug and I want to go back to the previous version, but the database has already been changed. Describe how to safely restore the previous version and what to do with the database. Give a plan in steps and point out the moment after which there is no way back.",
       "dlaczego": "You ask for the point of no return, so you avoid risky moves."
     }

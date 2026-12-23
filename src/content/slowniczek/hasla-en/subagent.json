@@ -8,12 +8,12 @@
   "przyAi": "For a bigger task, an AI agent can hand part of the work to a subagent with clean memory. You make sure the result comes back as a concise report you can check.",
   "prompty": [
     {
-      "slabo": "Check the whole project and fix whatever you find.",
+      "slabo": "have a subagent look for passwords written in the code",
       "lepiej": "I am working with an AI agent on my shop. Have a subagent search the “src” folder for places where passwords are written directly into the code. I want only a list of files and lines from it, with no fixes, because I will decide after I read it.",
       "dlaczego": "A small target and a short result keep the main context window free of noise."
     },
     {
-      "slabo": "Review your own code.",
+      "slabo": "review this change using a separate subagent",
       "lepiej": "Start a separate subagent as a reviewer of this change and give it only the code and the task description. Let it look for bugs and missing tests on its own, without your conclusions. Reason: a fresh reviewer is not attached to the author's idea. Result: a list of comments, most important first.",
       "dlaczego": "A fresh reviewer without your conclusions finds more errors."
     }

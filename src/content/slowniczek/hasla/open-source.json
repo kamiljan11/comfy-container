@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy mogę tego użyć?",
+      "slabo": "Czy mogę użyć biblioteki z GitHuba w płatnej aplikacji?",
       "lepiej": "Znalazłem na GitHubie bibliotekę, którą chciałbym użyć w płatnej aplikacji mojej firmy. Wytłumacz prostym językiem, czym różnią się popularne licencje open source (na przykład MIT i GPL) pod kątem użycia komercyjnego. Dopisz, co mam sprawdzić, i że ostateczną ocenę prawną zrobi prawnik.",
       "dlaczego": "Prosisz o ogólne wyjaśnienie i zaznaczasz, że decyzja należy do prawnika."
     },
     {
-      "slabo": "Open source w ofercie.",
+      "slabo": "o co zapytać firmę, która pisze, że używa open source?",
       "lepiej": "W ofercie software house'u piszą, że aplikacja jest zbudowana na rozwiązaniach open source. Napisz pięć pytań, które mam zadać: z jakich elementów korzystają, na jakich licencjach, kto je aktualizuje, co jeśli projekt przestanie być rozwijany i czy dostanę listę użytych elementów. W punktach.",
       "dlaczego": "Dostajesz gotowe pytania na rozmowę ze stroną techniczną."
     }

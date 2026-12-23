@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zautomatyzuj mi maile.",
+      "slabo": "jak ustawić, żeby dane z formularza same wpadały do arkusza?",
       "lepiej": "Prowadzę małe biuro rachunkowe. Chcę, żeby gdy klient wypełni formularz kontaktowy na stronie (wyzwalacz), jego dane trafiły do arkusza, a ja dostała powiadomienie e-mailem (akcje). Użyję n8n. Rozpisz krok po kroku: jaki wyzwalacz, jakie akcje i co ustawić w każdej. Zakładaj, że to moja pierwsza automatyzacja.",
       "dlaczego": "Nazywasz wyzwalacz i akcje, więc dostajesz plan do zbudowania."
     },
     {
-      "slabo": "Automatyzacja wysyła dwa razy to samo.",
+      "slabo": "czemu klient dostaje dwa razy ten sam mail z automatu?",
       "lepiej": "Moja automatyzacja w Make wysyła klientowi dwa e-maile z potwierdzeniem na jedno zamówienie. Wyzwalaczem jest nowy wiersz w arkuszu. Opisz możliwe przyczyny (podwójne uruchomienie wyzwalacza, edycja wiersza, dwa włączone scenariusze) i wskaż, jak je sprawdzić w historii uruchomień, zanim cokolwiek zmienię.",
       "dlaczego": "Podajesz wyzwalacz i objaw, więc przyczyny są dopasowane do przypadku."
     }

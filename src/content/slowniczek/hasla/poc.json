@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zróbcie nam system do faktur.",
+      "slabo": "da się połączyć system do faktur z naszym programem księgowym?",
       "lepiej": "Prowadzę biuro rachunkowe i chcę zamówić system do obsługi faktur, ale nie jestem pewien, czy da się go połączyć z naszym programem księgowym. Pomóż mi opisać mały PoC na dwa tygodnie: co ma udowodnić, jakie dane dostanie i po czym poznam sukces. Najwyżej jedna strona.",
       "dlaczego": "PoC ma cel i kryterium sukcesu, więc nie rozrasta się w cały system."
     },
     {
-      "slabo": "Czy to w ogóle zadziała?",
+      "slabo": "Czy AI da radę przepisywać faktury do arkusza? Jak sprawdzić?",
       "lepiej": "Mam pomysł, żeby AI odczytywało dane z faktur w PDF i wpisywało je do arkusza. Zaplanuj PoC na dwa dni: jaki mały test zrobić, ile faktur wziąć, jak policzyć trafność. Zależy mi, żeby szybko dowiedzieć się, czy to ma sens. Odpowiedz w pięciu krokach.",
       "dlaczego": "Nazywasz pytanie, na które PoC ma odpowiedzieć, więc plan jest krótki."
     },
     {
-      "slabo": "POC wyszedł dobrze, więc jest gotowe.",
+      "slabo": "test odczytu faktur się udał, czy można już wdrażać?",
       "lepiej": "Nasz PoC pokazał, że odczyt faktur działa na dwudziestu próbkach. Zespół mówi, że to prawie produkt. Wypisz, czego PoC nie sprawdził i co trzeba dopracować przed wdrożeniem: bezpieczeństwo, błędy, obciążenie. Zrób tabelę: obszar, czego brakuje, orientacyjny wysiłek.",
       "dlaczego": "Rozróżniasz dowód możliwości od gotowego produktu, więc widać dalszą pracę."
     }

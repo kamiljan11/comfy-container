@@ -8,12 +8,12 @@
   "przyAi": "AI programs, local models and recordings can take up many gigabytes. Before you download something big, check the free space, and keep important files in a copy outside the computer too.",
   "prompty": [
     {
-      "slabo": "My computer is slow.",
+      "slabo": "my laptop takes forever to start, should I swap to an SSD?",
       "lepiej": "I have a five-year-old laptop with an HDD, and the system takes a few minutes to start. I work in an office suite and a browser. Explain in plain language whether replacing the drive with an SSD makes sense, how to check the drive model and what to do with the data before the swap. Also say what I cannot be sure of without looking at my laptop.",
       "dlaczego": "You give the age, the type of drive and how you work, so the advice fits."
     },
     {
-      "slabo": "How do I protect my files?",
+      "slabo": "how do I back up the business documents on my laptop?",
       "lepiej": "I run a one-person business, and all my documents are on one drive in my laptop. Make a simple backup plan that I will carry out myself: what to copy, where (an external drive and a cloud service), how often and how to check that the copy restores. Keep it short, as a bulleted list.",
       "dlaczego": "You describe the situation and ask to check restoring, because a backup without a test gives no certainty."
     }

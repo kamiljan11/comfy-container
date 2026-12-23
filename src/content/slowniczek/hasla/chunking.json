@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czatbot się myli.",
+      "slabo": "mój czatbot z regulaminem sklepu odpowiada nie na temat, jak to poprawić?",
       "lepiej": "Mój czatbot odpowiada na pytania z regulaminu sklepu, ale często zwraca fragmenty niepasujące do pytania. Podejrzewam, że problem jest w sposobie dzielenia dokumentu. Wyjaśnij, jak dobrać rozmiar fragmentów i zakładki między nimi, i zaproponuj trzy ustawienia do przetestowania. Odpowiedz tabelą.",
       "dlaczego": "Podajesz objaw i hipotezę, więc dostajesz ustawienia do przetestowania."
     },
     {
-      "slabo": "(do software house) Jak dzielicie dokumenty?",
+      "slabo": "O co zapytać firmę robiącą czatbota, jak przetwarza nasze dokumenty?",
       "lepiej": "Zamawiamy czatbota opartego na naszych umowach i instrukcjach. Zależy mi, żebyśmy rozumieli, jak ich system dzieli dokumenty na fragmenty. Napisz do nich pytania: jaki rozmiar fragmentu, czy dzielą po nagłówkach, czy fragmenty się zachodzą i jak sprawdzają trafność. Najwyżej sześć pytań.",
       "dlaczego": "Pytania dotyczą decyzji, które wpływają na jakość, więc odpowiedź coś Ci powie."
     },
     {
-      "slabo": "Zbuduj bazę z regulaminu.",
+      "slabo": "przygotuj ten regulamin sklepu, żeby czatbot mógł z niego odpowiadać",
       "lepiej": "Wklejam niżej regulamin sklepu na czterdzieści stron. Chcę, żeby czatbot odpowiadał klientom na jego podstawie. Zaproponuj podział na fragmenty z zachowaniem sensu: po rozdziałach i punktach, każdy z tytułem. Pokaż pierwsze trzy fragmenty i zasadę dla reszty.",
       "dlaczego": "Materiał i zasada podziału są jasne, więc AI pokazuje przykład do oceny."
     }

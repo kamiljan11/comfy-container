@@ -8,12 +8,12 @@
   "przyAi": "AI generates a lot of PHP code for WordPress, but a plugin or a theme has to match the PHP version on your hosting. Give it in the prompt, and before uploading to a live site, test the code on a copy.",
   "prompty": [
     {
-      "slabo": "Check the PHP version.",
+      "slabo": "my host says my PHP version is expiring, what now?",
       "lepiej": "I have a shop on WordPress with WooCommerce. My hosting company sent me a notice that my PHP version is reaching end of life. I'm not a programmer. Explain in plain language what this means for the shop's security and what to do in order before I change the version in the hosting panel (backup, test). Also write what may stop working and how I will recognize it.",
       "dlaczego": "You describe a specific situation and ask for the order of steps, so you get a plan with a safeguard in case of failure."
     },
     {
-      "slabo": "Write a PHP script for a form.",
+      "slabo": "write a PHP contact form that sends an email",
       "lepiej": "I have a site on ordinary hosting with PHP and I want a contact form that sends me a message by email. Write it in PHP and explain where to upload the file. Include protection against spam and validation of the form data, because the site is public. After the code, write how to test it.",
       "dlaczego": "You say the site is public, so the AI adds safeguards instead of a bare form."
     }

@@ -8,17 +8,17 @@
   "przyAi": "AI will build a database that runs fast with five records and slowly with five million. When a site slows down as data grows, ask it to check whether there are indexes where you search often.",
   "prompty": [
     {
-      "slabo": "The customer search is slow.",
+      "slabo": "How do I speed up searching customers by last name?",
       "lepiej": "Our customer search by last name takes several seconds with two hundred thousand records. Below I paste the query and the table structure. Propose an index that will speed it up, explain why that one, and show how to check the effect with a command that shows the query plan.",
       "dlaczego": "You give the query and the structure, so the index proposal is accurate and checkable."
     },
     {
-      "slabo": "Add indexes everywhere.",
+      "slabo": "should I index every column to make it faster?",
       "lepiej": "I have ten tables in my app and I am considering indexes on every column to make it faster. Explain the costs of too many indexes and help me choose which columns make sense. Give the selection rule and an example, in five sentences.",
       "dlaczego": "You ask about costs and the rule, so you do not get a mechanical “add everywhere.”"
     },
     {
-      "slabo": "The report takes a minute.",
+      "slabo": "the sales report takes too long, how do I speed it up?",
       "lepiej": "The monthly sales report in our app takes a minute to compute. Below I paste the query. Point out which columns in the filters and joins should have an index, and estimate what will change when new data is saved. Answer with a list of indexes with a short reason.",
       "dlaczego": "You ask for specific columns together with the cost, so you can decide."
     }

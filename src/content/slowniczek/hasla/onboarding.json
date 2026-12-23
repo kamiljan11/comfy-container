@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób plan onboardingu.",
+      "slabo": "Jak wdrożyć nową pracownicę w sklepie internetowym?",
       "lepiej": "Za tydzień zaczyna u mnie pierwsza pracownica, będzie obsługiwać zamówienia w małym sklepie internetowym i nie zna naszych narzędzi. Przygotuj plan pierwszych pięciu dni: co pokazać, jakie dostępy założyć i jakie małe zadanie dać na koniec. Dobry plan mieści się na jednej stronie.",
       "dlaczego": "Rola, sytuacja i oczekiwany efekt pozwalają dostać plan, a nie ogólną listę."
     },
     {
-      "slabo": "Jak wdrożyć klienta?",
+      "slabo": "napisz maila powitalnego do nowego klienta od strony",
       "lepiej": "Prowadzę małą agencję i podpisałem umowę z nowym klientem na stronę. Napisz mail powitalny i listę rzeczy, które klient ma nam dostarczyć w pierwszym tygodniu (teksty, zdjęcia, dostępy do domeny). Ton: ciepły i rzeczowy, do 150 słów.",
       "dlaczego": "Wiadomo, kto pisze, do kogo i po co, więc mail od razu nadaje się do wysłania."
     }

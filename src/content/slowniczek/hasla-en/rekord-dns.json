@@ -8,12 +8,12 @@
   "przyAi": "AI will give record values based on what you describe to it. Paste your current records (they are public), name your mail and site providers, and ask for a check before the change, because a wrong entry can shut off your mail.",
   "prompty": [
     {
-      "slabo": "Connect the domain to the site.",
+      "slabo": "How do I add a CNAME record so my domain works with the site?",
       "lepiej": "I have the domain mycompany.com, and my site is built on a platform that tells me to “add a CNAME record pointing to its address.” I paste the list of the domain's current records. Tell me exactly what to add or change so I don't break the company mail, and how to check after an hour that the change worked.",
       "dlaczego": "You paste the current state and say what must not break, so the change is safe."
     },
     {
-      "slabo": "Mail stopped working after the change.",
+      "slabo": "my email stopped arriving after I moved the website, why?",
       "lepiej": "After moving the site to a new provider, my company mail stopped arriving. I paste the domain's DNS records from before the change and after it. Compare them, point out whether an MX or TXT record disappeared or changed, and say what to restore. Add how long I can wait before deciding the change has not spread yet.",
       "dlaczego": "You give a before and after comparison, so AI can point to a specific difference."
     }

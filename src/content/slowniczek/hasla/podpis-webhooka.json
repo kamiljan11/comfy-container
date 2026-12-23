@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Odbierz webhook od płatności.",
+      "slabo": "Napisz kod, który odbiera webhooka o opłaconym zamówieniu",
       "lepiej": "Jestem programistą w sklepie i dostawca płatności wysyła do nas webhooka o opłaconym zamówieniu. Napisz endpoint, który sprawdza podpis HMAC z nagłówka i odrzuca żądania z błędnym podpisem. Zależy mi, żeby podrobiony webhook nigdy nie oznaczył zamówienia jako opłaconego, więc dodaj test z błędnym podpisem.",
       "dlaczego": "Podajesz zagrożenie i prosisz o test, więc podpis jest naprawdę sprawdzany."
     },
     {
-      "slabo": "Podpis się nie zgadza.",
+      "slabo": "podpis webhooka się nie zgadza, znajdź błąd w kodzie",
       "lepiej": "Moja weryfikacja podpisu webhooka zwraca błąd, choć żądania są prawdziwe. Wklejam niżej kod i przykładowe żądanie. Znajdź przyczynę, na przykład zmieniony format treści albo zły sekret, i pokaż poprawkę. Wyjaśnij też, dlaczego trzeba liczyć podpis z surowej treści.",
       "dlaczego": "Prosisz o przyczynę i wyjaśnienie, więc unikasz kolejnego takiego błędu."
     }

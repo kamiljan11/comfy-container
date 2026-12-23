@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wyślij maila do wszystkich klientów.",
+      "slabo": "chcę wysłać newsletter do 20 tysięcy osób, jak to zrobić?",
       "lepiej": "Mam sklep z dwudziestoma tysiącami klientów i chcę wysłać newsletter. Zaprojektuj wysyłkę przez kolejkę: po kilkadziesiąt maili naraz, z ponowieniem po nieudanej próbie i raportem na końcu. Zależy mi, żeby dostawca poczty nie zablokował konta, więc dopisz, jak dobrać tempo.",
       "dlaczego": "Cel (nieblokowanie konta) uzasadnia kolejkę i tempo wysyłki."
     },
     {
-      "slabo": "Strona się zawiesza, gdy ktoś wgrywa zdjęcia.",
+      "slabo": "co zrobić, żeby strona nie zawieszała się przy wgrywaniu zdjęć?",
       "lepiej": "W naszej aplikacji strona zawiesza się na kilka sekund, gdy użytkownik wgrywa zdjęcie, bo miniatury robią się od razu. Przenieś obróbkę zdjęć do kolejki, żeby strona odpowiadała natychmiast, a miniatury powstawały w tle. Opisz, co zobaczy użytkownik, gdy miniatura jeszcze się nie zrobiła.",
       "dlaczego": "Opisujesz objaw i oczekiwany efekt, więc rozwiązanie pasuje do problemu."
     }

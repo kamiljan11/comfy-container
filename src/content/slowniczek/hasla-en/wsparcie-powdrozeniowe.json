@@ -8,12 +8,12 @@
   "przyAi": "If the contractor writes code with AI, ask whether support covers fixes in such code and who knows it well enough to make them. Documentation helps both the maintainer and the model you will ask to make a change.",
   "prompty": [
     {
-      "slabo": "Is this support okay?",
+      "slabo": "what should I ask about an offer with free support after launch?",
       "lepiej": "I got an offer with three months of post-launch support included in the price. I run a small service business and I don't know IT. Prepare a list of questions for the contractor about scope, response time, reporting channel, what happens after three months and how this differs from a warranty. For each question, write in one sentence why it matters.",
       "dlaczego": "You describe your situation and ask for the reason behind each question, so you understand the answers."
     },
     {
-      "slabo": "Write a support clause.",
+      "slabo": "Write a contract clause about help after the app goes live",
       "lepiej": "I'm ordering an app for a team of a dozen people. Help me word a draft support clause for after launch: period, scope, response time for critical and ordinary bugs, who may report, and the price after the period ends. Use plain language. Point out the places a lawyer must check.",
       "dlaczego": "You ask for ready-made wording with the places to check marked, so you have a basis for the conversation."
     }

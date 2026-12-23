@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy mój formularz jest bezpieczny?",
+      "slabo": "sprawdź, czy przez formularz komentarzy ktoś może wstrzyknąć kod",
       "lepiej": "Poprosiłem AI o stronę z formularzem komentarzy. Prowadzę mały blog. Przejrzyj kod pod kątem XSS: wskaż miejsca, gdzie tekst od użytkownika trafia na stronę bez zabezpieczenia, i zaproponuj poprawki. Wklejam kod niżej.",
       "dlaczego": "Prosisz o konkretny przegląd z poprawkami, więc dostajesz zmiany do użycia."
     },
     {
-      "slabo": "Dopisz bezpieczeństwo do polecenia.",
+      "slabo": "co dopisać do polecenia, żeby strona z komentarzami była bezpieczna?",
       "lepiej": "Piszę polecenie dla AI do budowy strony z komentarzami. Dopisz do niego wymagania bezpieczeństwa związane z XSS w 4 punktach, prostym językiem, tak abym mógł je wkleić na koniec.",
       "dlaczego": "Prosisz o gotowy fragment do wklejenia."
     }

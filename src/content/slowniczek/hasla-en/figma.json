@@ -8,12 +8,12 @@
   "przyAi": "You can show AI a screenshot of a Figma design and ask for the page code. The result is an approximation: check spacing, fonts and the phone version against the design. Some AI tools also connect to Figma directly.",
   "prompty": [
     {
-      "slabo": "Is this design good?",
+      "slabo": "what should I check in a Figma website design before approving it?",
       "lepiej": "A designer sent me a website design in Figma and I have to approve it. I run a small company and I am not a designer. Prepare a checklist for approval: which screens and states I should see (phone, errors, empty lists), what to check in the texts, and how to leave comments so the contractor understands them.",
       "dlaczego": "You ask for a checklist for a non-technical person, so you approve with your eyes open."
     },
     {
-      "slabo": "Turn the design into a page.",
+      "slabo": "turn this Figma design into an HTML page",
       "lepiej": "I am pasting a screenshot of a website design from Figma. Build a page from it in HTML and CSS, keeping the layout, colors and fonts. It should look good on a phone. At the end, list the places where you were unsure about sizes, so I can compare them with the design.",
       "dlaczego": "You ask for a list of doubts, so you know what to check."
     }

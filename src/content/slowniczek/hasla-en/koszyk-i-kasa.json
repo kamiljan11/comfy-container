@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI to improve a shop, you can point to a specific checkout step that worries you. AI can then propose fewer fields or a different order, but you will only see whether it works in your own order data.",
   "prompty": [
     {
-      "slabo": "Why don't customers buy in my shop?",
+      "slabo": "why do people add to the cart and then not buy?",
       "lepiej": "I have a children's clothing shop. Many people put items in the cart, but few buy. Below are the steps of my checkout: account, address, delivery, payment. Point out which steps may put people off, and propose three changes to test one after another. Write simply, and for each change say what to measure to know whether it helped.",
       "dlaczego": "You give the checkout steps and ask for things to measure, so you get a test plan."
     },
     {
-      "slabo": "Write an email to people who left a cart.",
+      "slabo": "write an email to a customer who left items in their cart",
       "lepiej": "I run a small tea shop. Write a short, warm email to a person who added products to the cart and did not pay. It should remind them without pressure and fit in five sentences. Add a spot for the link to the cart.",
       "dlaczego": "You describe the situation, the tone and the length, so the email doesn't sound pushy."
     }

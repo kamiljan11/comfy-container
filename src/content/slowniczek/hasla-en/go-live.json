@@ -8,12 +8,12 @@
   "przyAi": "AI code often works for its author, and the bugs only show up once people use it. Before launch, ask for a checklist and a plan for rolling the change back if something goes wrong.",
   "prompty": [
     {
-      "slabo": "When can we start?",
+      "slabo": "What should I check before launching the new shop app?",
       "lepiej": "I own a shop, and the software company says the app is almost ready. Prepare a checklist before go-live: tests, backups, the domain, who answers the phones on launch day and how to undo changes. Make it a list with a box to tick and a short question for the contractor at each point.",
       "dlaczego": "The goal and the form of the list give you a tool for the meeting."
     },
     {
-      "slabo": "Can we launch on Friday?",
+      "slabo": "Is Friday afternoon a good time to launch an app?",
       "lepiej": "The team proposes launching the app on Friday afternoon. Explain why that may be a bad day for go-live and what should be ready earlier. Suggest a better date and justify it in three sentences. I want someone to have time to fix things if there is a problem.",
       "dlaczego": "You name the risk you care about, so the answer is about what matters."
     }

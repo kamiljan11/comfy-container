@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Streść to.",
+      "slabo": "streść mi maila od księgowej",
       "lepiej": "Wklejam niżej mail od księgowej na dwie strony. Streść go w pięciu punktach: co mam zrobić, do kiedy i ile to kosztuje. Zależy mi, żeby nic nie umknęło, więc zaznacz miejsca, których nie jesteś pewien. Prostym językiem, bez cytowania całych zdań.",
       "dlaczego": "Mówisz, co jest ważne i w jakiej formie, więc streszczenie jest użyteczne."
     },
     {
-      "slabo": "Podsumuj mail.",
+      "slabo": "o co chodzi klientowi w tej reklamacji?",
       "lepiej": "Wklejam mail od klienta z reklamacją. Napisz w trzech zdaniach, czego klient chce, co go zdenerwowało i jaki ton wybrać w odpowiedzi. Pod spodem zaproponuj dwa zdania, od których mogę zacząć odpowiedź.",
       "dlaczego": "Prosisz o konkretne elementy, więc streszczenie prowadzi do działania."
     },
     {
-      "slabo": "Przeczytaj za mnie umowę.",
+      "slabo": "streść mi umowę najmu lokalu i pokaż haczyki",
       "lepiej": "Wklejam umowę najmu lokalu na mój mały sklep. Streść ją w tabeli: czynsz, okres, wypowiedzenie, kary i opłaty dodatkowe, z numerami punktów. Zaznacz zapisy, które mogą być niekorzystne dla najemcy. Pamiętaj, że to ma być pomoc w czytaniu, a nie porada prawna.",
       "dlaczego": "Podajesz kategorie i prosisz o numery punktów, więc łatwo sprawdzisz w oryginale."
     }

@@ -8,17 +8,17 @@
   "przyAi": "Remembered information affects the answers even when you do not remember it. Look in the settings, delete outdated entries and do not leave sensitive data there if you do not want it to come back.",
   "prompty": [
     {
-      "slabo": "What do you know about me?",
+      "slabo": "what have you remembered about me?",
       "lepiej": "I have used this chat for several months for home and work matters and I want to know what it remembered. Give me a short list of everything you have saved about me. Mark which items look private, so I can decide what to delete.",
       "dlaczego": "You ask for a list and for private items to be marked, so you can decide."
     },
     {
-      "slabo": "Remember this for the future.",
+      "slabo": "remember that I have a bakery and bake gluten-free",
       "lepiej": "I run a small bakery and in every conversation I have to explain the same thing. Remember: my baked goods are gluten-free, my customers are mostly families, and I write warm, short emails of at most five sentences. Confirm in one sentence what you saved, so I know it worked.",
       "dlaczego": "You give three specific facts and ask for confirmation, so you stay in control."
     },
     {
-      "slabo": "Is this safe?",
+      "slabo": "How do I delete what the chat remembered about my mum?",
       "lepiej": "I have conversations about my mother's health in the chat, and I worry they will be saved. Explain in plain language how chat memory works and where on a phone to turn it off or clear it. Give three steps with the names of the options in the settings.",
       "dlaczego": "You ask for steps with the names of the options, so you can do it right away."
     }

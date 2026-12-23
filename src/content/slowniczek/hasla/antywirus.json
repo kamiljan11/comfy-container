@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten plik jest bezpieczny?",
+      "slabo": "antywirus zablokował pobrany program, czy to na pewno wirus?",
       "lepiej": "Pobrałem program z internetu po instrukcji z forum i antywirus go zablokował. Nie uruchamiam go. Wyjaśnij prostym językiem, co może oznaczać taki alarm (prawdziwe zagrożenie czy fałszywy alarm) i jak sprawdzić plik bezpiecznie, na przykład w serwisie skanującym. Nie radź mi wyłączać ochrony.",
       "dlaczego": "Prosisz o sprawdzenie bez wyłączania ochrony, więc nie dostajesz ryzykownej rady."
     },
     {
-      "slabo": "Co zainstalować na komputery w firmie?",
+      "slabo": "Jaki antywirus kupić do biura, czy wystarczy ten z Windowsa?",
       "lepiej": "Prowadzę małe biuro z sześcioma komputerami z Windows. Wyjaśnij, czy wystarczy wbudowana ochrona systemu, czy potrzebny jest dodatkowy program, i co poza antywirusem warto ustawić: aktualizacje, kopie zapasowe, uprawnienia. Podaj kryteria wyboru produktu, bez reklamowania konkretnej marki.",
       "dlaczego": "Prosisz o kryteria i szerszy obraz, więc nie wierzysz, że sam antywirus rozwiązuje wszystko."
     }

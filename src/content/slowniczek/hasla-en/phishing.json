@@ -7,12 +7,12 @@
   "przyAi": "AI writes believable fake emails and text messages, so the absence of mistakes is no longer a warning sign. Still watch for the pattern: urgency, a request for a password or a payment, and a link: instead of opening it, go to the site yourself.",
   "prompty": [
     {
-      "slabo": "Is this email real?",
+      "slabo": "an email from my bank wants me to confirm details, real?",
       "lepiej": "I got an email supposedly from my bank asking me to confirm my details within 24 hours. I did not click anything in it. I'm pasting its text below, without the links. Judge which elements look like phishing and which could be real, and describe how to check the matter with the bank without using the link from the email. Answer in five points.",
       "dlaczego": "You ask for a judgment and a safe way to check, so you get steps, not just a verdict."
     },
     {
-      "slabo": "Make a training about phishing.",
+      "slabo": "make a short phishing training for an accounting office",
       "lepiej": "I run an accounting firm with eight employees who are not IT people. Prepare a 15-minute training session on phishing: three realistic examples of messages from our industry, labeled as practice, with an explanation of what gives the fraud away, and then five rules to print on one sheet. A calm tone, no scare tactics.",
       "dlaczego": "You give the audience, the time and the tone, so the material is ready to use."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób bazę dla mojej aplikacji.",
+      "slabo": "Zaprojektuj bazę danych do aplikacji z zapisami na zajęcia",
       "lepiej": "Buduję aplikację do zapisów na zajęcia: klienci, zajęcia, terminy, rezerwacje i płatności. Zaproponuj schemat bazy: tabele, kolumny i powiązania, z krótkim uzasadnieniem. Chcę móc potem sprawdzić, kto ile razy był i ile zapłacił w miesiącu. Dobry wynik to lista tabel i prosty opis relacji.",
       "dlaczego": "Podanie przyszłych pytań do danych kieruje projekt tabel w stronę raportów."
     },
     {
-      "slabo": "Sprawdź ten schemat.",
+      "slabo": "wytłumacz mi, co jest w tej bazie od wykonawcy",
       "lepiej": "Wklejam schemat bazy, który dostałem od wykonawcy dla mojego sklepu. Nie jestem programistą. Wyjaśnij prostym językiem, co zapisuje każda tabela, wskaż dane, które mogą się dublować, i ułóż trzy pytania, które warto zadać wykonawcy przed zatwierdzeniem.",
       "dlaczego": "Prośba o pytania do wykonawcy zamienia czytanie schematu w przygotowanie do rozmowy."
     }

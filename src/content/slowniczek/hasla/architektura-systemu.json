@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jak to będzie zbudowane?",
+      "slabo": "Wytłumacz, jak będzie zbudowana aplikacja do rezerwacji wizyt z tego opisu",
       "lepiej": "Rozmawiam z software housem o aplikacji do rezerwacji wizyt i nie znam się na technice. Mam opis funkcji w trzech zdaniach, wklejam go niżej. Opisz proponowaną architekturę prostym językiem: z jakich części się składa i jak się łączą. Zrób do tego krótki schemat tekstowy i zaznacz, co klient może później zmieniać bez przebudowy.",
       "dlaczego": "Podajesz poziom wiedzy i formę, więc dostajesz opis, który da się zrozumieć i sprawdzić."
     },
     {
-      "slabo": "Dlaczego tak, a nie inaczej?",
+      "slabo": "pomóż mi opisać, czemu wybraliśmy jedną aplikację zamiast kilku usług",
       "lepiej": "Jestem architektem w zespole i wybraliśmy jedną bazę oraz jedną aplikację zamiast kilku usług. Pomóż mi przygotować krótki zapis decyzji dla zespołu: kontekst, rozważone opcje, wybór i konsekwencje. Zależy mi, żeby za pół roku nowa osoba zrozumiała, dlaczego tak zrobiliśmy. Najwyżej jedna strona, w punktach.",
       "dlaczego": "Wiadomo, po co jest zapis i dla kogo, więc AI układa go pod przyszłego czytelnika."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj płatności Stripe.",
+      "slabo": "jak dodać płatności Stripe do mojego sklepu z warsztatami?",
       "lepiej": "Buduję z AI mały sklep z warsztatami i chcę przyjmować płatności przez Stripe. Najpierw opisz prostym językiem, które kroki robię w panelu Stripe, a które robi kod. Pracujemy wyłącznie w trybie testowym. Klucz tajny trzymaj w zmiennej środowiskowej i powiedz, gdzie ją ustawić, bo nie chcę wklejać go w czacie.",
       "dlaczego": "Wyznaczasz tryb testowy i miejsce na klucz z powodem, więc kod jest bezpieczniejszy."
     },
     {
-      "slabo": "Czemu płatność nie działa?",
+      "slabo": "klient płaci przez Stripe, a zamówienie dalej jest nieopłacone",
       "lepiej": "Po płatności testową kartą Stripe klient wraca na moją stronę, ale zamówienie nie zmienia statusu na opłacone. Używam webhooków. Wklejam niżej fragment kodu obsługi i komunikat z logów. Wskaż trzy najbardziej prawdopodobne przyczyny, zaczynając od sprawdzenia podpisu powiadomienia, i podaj, jak potwierdzić każdą. Gdy czegoś nie widać w kodzie, napisz, jakiego fragmentu potrzebujesz.",
       "dlaczego": "Dajesz kod, komunikat i kolejność sprawdzania, więc diagnoza opiera się na faktach."
     }

@@ -8,12 +8,12 @@
   "przyAi": "In a project with AI, the scope often changes after the first version, because you see the result and have new ideas. A fixed price works well only for a clearly described scope. For an unclear one, short stages work better.",
   "prompty": [
     {
-      "slabo": "Give me a price for the whole thing.",
+      "slabo": "how do I ask a software company for a fixed app price?",
       "lepiej": "I want to order an order management app from a software company and I need a fixed price so I do not exceed my budget. Help me write a request that describes the scope, what I want and what I do not, and asks for a fixed price with a list of assumptions. I want later changes not to come as a surprise. One page at most.",
       "dlaczego": "The goal and the risk are named, so the request forces a clear scope."
     },
     {
-      "slabo": "Why is this extra if we have a fixed price?",
+      "slabo": "we agreed a fixed price but they charge for an extra screen, allowed?",
       "lepiej": "We have a fixed-price contract, and the contractor added a charge for an extra screen that I asked for along the way. Below I am pasting the scope section of the contract. Check whether this request falls within the scope, and write a polite email asking for the basis of the charge. Calm tone, six sentences at most.",
       "dlaczego": "The contract text and the tone of the email are given, so the AI does not guess the scope."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI writes async and await in code that talks to servers and APIs. When you describe a bug, say whether data shows up late or not at all, because that is a common sign the program did not wait for the result.",
   "prompty": [
     {
-      "slabo": "The data is not showing.",
+      "slabo": "Why is the product list sometimes empty but fine after a refresh?",
       "lepiej": "On my website the product list fetched from the server sometimes appears empty, and after a refresh it is fine. I own a shop and I do not program. Below I paste the code that fetches the list. Explain in plain language whether the page may not be waiting for the server's answer, and suggest a fix with a comment on each change.",
       "dlaczego": "You give the symptom and ask for a simple explanation, so you get a diagnosis and a fix you can follow."
     },
     {
-      "slabo": "What is async?",
+      "slabo": "Explain to me what async and await do in code",
       "lepiej": "In code from AI I see the words async and await. I am a beginner and I want to understand what they do. Explain it using the example of fetching a list of orders from a server, in five short points. At the end write what happens if the server does not respond.",
       "dlaczego": "You ask for one example and a failure scenario, so you understand both the mechanism and the risk."
     }

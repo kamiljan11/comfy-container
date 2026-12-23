@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ten kod jest brzydki, popraw.",
+      "slabo": "Uporządkuj ten kod tak, żeby nic się nie zepsuło",
       "lepiej": "Jestem właścicielem małej aplikacji i trudno mi ją zmieniać, bo kod jest poplątany. Zrefaktoryzuj ten plik tak, żeby funkcje robiły to samo, ale struktura była czytelniejsza. Najpierw uruchom testy, po zmianie uruchom je ponownie i pokaż wyniki, żebym miał dowód, że nic się nie zepsuło.",
       "dlaczego": "Testy przed i po dają dowód, że zachowanie nie uległo zmianie."
     },
     {
-      "slabo": "Dodaj funkcję.",
+      "slabo": "Chcę dodać przypomnienia o fakturach, czy najpierw trzeba poprawić kod?",
       "lepiej": "Chcę dodać funkcję przypominania o fakturach. Zanim zaczniesz, powiedz, czy kod w tym miejscu wymaga refaktoryzacji. Jeśli tak, zrób ją osobnym krokiem i osobną zmianą, żebym mógł ocenić obie rzeczy oddzielnie.",
       "dlaczego": "Rozdzielenie kroków ułatwia sprawdzenie i ewentualne cofnięcie."
     }

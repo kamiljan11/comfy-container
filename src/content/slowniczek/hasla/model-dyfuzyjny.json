@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dlaczego obraz wyszedł dziwny?",
+      "slabo": "Czemu AI dorysowało dłoni za dużo palców?",
       "lepiej": "Robię plakaty dla mojej kawiarni w generatorze obrazów opartym na modelu dyfuzyjnym. Dostałem obraz, w którym dłoń ma za dużo palców. Wyjaśnij prostym językiem, dlaczego takie modele mylą się akurat w drobnych szczegółach, i podaj trzy zmiany w opisie albo ustawieniach, które mogę wypróbować. Odpowiedź w pięciu zdaniach.",
       "dlaczego": "Prosisz o wyjaśnienie i konkretne próby, więc dostajesz plan poprawy zamiast ogólników."
     },
     {
-      "slabo": "Wygeneruj logo.",
+      "slabo": "pomóż mi opisać logo piekarni dla generatora obrazów",
       "lepiej": "Jestem właścicielem małej piekarni i potrzebuję kilku szkiców logo. Napisz mi opis do generatora obrazów w trzech wariantach: styl prosty, retro i ręcznie rysowany. W każdym ujmij kolory, kompozycję i to, co ma być w centrum. Dopisz, które ustawienie generatora, na przykład seed, warto zmienić, żeby dostać kilka odmian.",
       "dlaczego": "Podajesz cel, trzy style i formę wyniku, więc opisy da się od razu wkleić i porównać."
     }

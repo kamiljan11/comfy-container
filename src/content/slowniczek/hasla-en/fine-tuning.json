@@ -7,12 +7,12 @@
   "przyAi": "Before you order extra training of a model, try a better prompt with examples, or giving it documents in the conversation. This is often enough, it is cheaper, and you can change it in a single day.",
   "prompty": [
     {
-      "slabo": "We want the AI to write like us.",
+      "slabo": "how do we teach AI to reply to customers in our style?",
       "lepiej": "We run a small online shop and have 300 customer emails that we consider exemplary. We want the AI to answer in the same tone. Compare three routes in a table: an instruction in the prompt with a few examples, RAG and fine-tuning. For each, say what has to be prepared and when it makes sense.",
       "dlaczego": "You ask for a comparison of options with criteria, so you do not get a single answer blindly."
     },
     {
-      "slabo": "How much does fine-tuning cost?",
+      "slabo": "what should I ask a company that proposes fine-tuning for our chatbot?",
       "lepiej": "I am talking to a software company that proposes fine-tuning a model for our chatbot. Write me a list of questions to ask so that I understand the cost: where they will get the training data, who checks it, what happens when a new model comes out, and how this differs from RAG. Plain language, in bullet points.",
       "dlaczego": "You get ready questions for the meeting instead of a general lecture."
     }

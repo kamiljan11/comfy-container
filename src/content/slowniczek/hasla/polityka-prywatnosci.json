@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz politykę prywatności.",
+      "slabo": "napisz politykę prywatności dla sklepu z kosmetykami",
       "lepiej": "Prowadzę w Polsce mały sklep internetowy z kosmetykami. Zbieram dane z formularza zamówienia, korzystam z płatności online, wysyłam newsletter i mam statystyki odwiedzin. Napisz projekt polityki prywatności prostym językiem, z osobną sekcją na każdy z tych celów. Na końcu wypisz, co muszę uzupełnić sam i o co zapytać prawnika.",
       "dlaczego": "Opisujesz realne zbieranie danych, więc tekst zgadza się ze stroną."
     },
     {
-      "slabo": "Czy moja polityka jest dobra?",
+      "slabo": "sprawdź, czy moja polityka prywatności jest w porządku",
       "lepiej": "Wklejam niżej politykę prywatności mojej strony oraz listę tego, co strona robi: formularz kontaktowy, mapa Google, film z YouTube, statystyki odwiedzin. Porównaj jedno z drugim i wypisz rzeczy, których polityka nie wspomina albo które opisuje inaczej, niż jest w rzeczywistości. Wskaż same rozbieżności, bo ocenę prawną zostawię prawnikowi.",
       "dlaczego": "Prosisz o porównanie z faktami, więc łapiesz luki zamiast pochwały."
     }

@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz funkcję liczącą rabat.",
+      "slabo": "napisz funkcję rabatową i od razu testy do niej",
       "lepiej": "Piszę funkcję, która liczy rabat w sklepie: dziesięć procent powyżej stu złotych i piętnaście powyżej dwustu. Napisz ją razem z testami automatycznymi: zwykły przypadek, wartości graniczne sto i dwieście, zero i liczba ujemna. Uruchom testy i pokaż wynik.",
       "dlaczego": "Wymieniasz przypadki do sprawdzenia, więc testy łapią błędy w granicach."
     },
     {
-      "slabo": "Czy to działa?",
+      "slabo": "napisz testy do funkcji, która sprawdza numery telefonów",
       "lepiej": "Wklejam funkcję, która sprawdza, czy numer telefonu jest poprawny. Napisz do niej testy automatyczne: pięć numerów poprawnych i pięć niepoprawnych, w tym pusty i z literami. Uruchom je i opisz, które nie przeszły oraz dlaczego.",
       "dlaczego": "Prosisz o konkretne przypadki i wynik, więc dowiadujesz się, co naprawdę działa."
     },
     {
-      "slabo": "Popraw ten błąd.",
+      "slabo": "rabat nie działa przy zamówieniu za równe sto złotych, popraw",
       "lepiej": "Klient zgłosił, że rabat nie liczy się przy zamówieniu dokładnie za sto złotych. Najpierw napisz test, który ten błąd odtwarza i pada, potem popraw kod, aż test przejdzie. Na końcu uruchom wszystkie testy, żeby sprawdzić, że nic się nie zepsuło.",
       "dlaczego": "Test przed poprawką dowodzi, że błąd zniknął i nie wróci."
     }

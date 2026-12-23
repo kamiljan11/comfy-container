@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Potrzebuję programisty do aplikacji.",
+      "slabo": "Napisz ogłoszenie, że szukam programisty do aplikacji dla piekarni",
       "lepiej": "Planuję aplikację do zamówień dla mojej piekarni: klienci składają zamówienia, a ja widzę listę na rano. Napisz ogłoszenie albo zapytanie do software housu o programistę backendowego. Wyjaśnij na początku jego zadania w trzech punktach, bo nie znam się na technice. Ton rzeczowy, najwyżej dwanaście linijek.",
       "dlaczego": "Tłumaczysz sytuację i cel, więc AI może dobrać właściwe zadania, zamiast zgadywać."
     },
     {
-      "slabo": "Kto zajmie się tą częścią?",
+      "slabo": "Czym się różni frontend od backendu w wycenie aplikacji?",
       "lepiej": "Dostałem od software housu wycenę, w której są osobno pozycje frontend i backend, a ja mam tylko budżet na jedno. Wyjaśnij mi prostym językiem różnicę między tymi rolami na przykładzie aplikacji do zamówień. Potem powiedz, jakie pytania zadać zespołowi, żeby wiedzieć, kto za co odpowiada. Najwyżej siedem punktów.",
       "dlaczego": "Pytasz o rzecz, którą naprawdę musisz zdecydować, więc odpowiedź jest użyteczna od razu."
     }

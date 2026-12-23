@@ -8,12 +8,12 @@
   "przyAi": "A message pasted into a chat lets AI find the cause instead of guessing. Also include what you did just before the error and what was supposed to happen.",
   "prompty": [
     {
-      "slabo": "It doesn't work.",
+      "slabo": "an error popped up after I clicked “Send”, what does it mean?",
       "lepiej": "I am making a simple website with the help of AI and I don't know programming. After I clicked “Send”, a message appeared, which I am pasting below in full. Just before that I typed a name and an email address. Explain in plain language what it means, and give the fix steps one at a time, so I can check after each whether it helped.",
       "dlaczego": "You give the whole text and your last step, so the AI sees what you see."
     },
     {
-      "slabo": "An error appeared, what do I do?",
+      "slabo": "I get an error after logging into the app, what should I do?",
       "lepiej": "A contractor gave me a booking app, and after I log in I see an error message, which I am copying below. Tell me whether this is something I can fix myself, for example by changing settings, or whether I should report it to the contractor. If the latter, write a short report: what I was doing, what I saw and what I am asking for.",
       "dlaczego": "You ask for a decision on whether to fix it yourself and for a ready report."
     }

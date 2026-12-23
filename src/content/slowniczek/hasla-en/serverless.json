@@ -8,12 +8,12 @@
   "przyAi": "AI often suggests this way of running small functions, because it is simple to start with. With AI services, check the time limits, because long model calls may not fit, and ask about the cost at higher traffic.",
   "prompty": [
     {
-      "slabo": "Should I take serverless?",
+      "slabo": "Is serverless or a regular server better for sending confirmations?",
       "lepiej": "I lead a team that has a simple service sending confirmations, used a few hundred times a day, with spikes during promotions. Judge whether a serverless function or a regular server pays off. Compare cost, first start time and maintenance in a table, and end with a two-sentence recommendation.",
       "dlaczego": "You give the usage pattern, so the comparison is about your case."
     },
     {
-      "slabo": "My serverless function is slow.",
+      "slabo": "why is our function so slow to respond after a break?",
       "lepiej": "Our serverless function takes a few seconds to answer after a long break, and then it is fast. Explain that this is a cold start, and suggest three ways to shorten the time. For each one give the cost, because our budget is limited.",
       "dlaczego": "You ask for the cost of each solution, so you choose within your budget."
     }

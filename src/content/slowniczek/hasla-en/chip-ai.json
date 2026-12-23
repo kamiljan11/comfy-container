@@ -8,12 +8,12 @@
   "przyAi": "The price and availability of chips affect what using AI costs and how fast it runs. For your own model on a computer, the graphics card is what matters most.",
   "prompty": [
     {
-      "slabo": "Why are chips so important?",
+      "slabo": "how is an AI chip different from a normal processor?",
       "lepiej": "I read in the news that Nvidia chips are hard to get and that governments restrict their export. Explain in plain language how an AI chip differs from an ordinary processor and why ordinary computers are not enough. Write without jargon, for someone outside IT, and add one analogy together with its limits.",
       "dlaczego": "You ask for an analogy and its limits, so you don't get an oversimplification that misleads."
     },
     {
-      "slabo": "Should I buy a new laptop?",
+      "slabo": "do I need a new laptop to use AI?",
       "lepiej": "I'm thinking of buying a laptop and I see ads with AI in the name. I plan to use chatbots in the browser and sometimes run a smaller model locally for private notes. Explain what such a label may mean, whether a special chip is needed for browser chats, and which specs to check for a local model.",
       "dlaczego": "You describe your plan for using it, so the answer fits your needs and not the marketing."
     }

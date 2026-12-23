@@ -7,17 +7,17 @@
   "przyAi": "AI translates fluently, but it can twist a number, a name or a legal nuance without any sign that it made a mistake. Have contracts and official letters checked by someone who knows the language.",
   "prompty": [
     {
-      "slabo": "Translate this.",
+      "slabo": "Translate this email from our German supplier into English.",
       "lepiej": "I have an email from my company's German supplier and I want to understand it well. I paste the text below. Translate it into English in natural business language and mark the passages that could have two meanings. At the end, summarize in two sentences what it expects from me.",
       "dlaczego": "You ask for the tone and for unclear points to be marked, so you understand the meaning and not just the words."
     },
     {
-      "slabo": "What does this leaflet say?",
+      "slabo": "what does this Italian medicine leaflet say?",
       "lepiej": "I am uploading a photo of the leaflet from a medicine I bought abroad. It is in Italian. Translate it into English, with special attention to dosage and contraindications. If something is illegible, say so plainly. Remind me to confirm any question about the dose with a pharmacist.",
       "dlaczego": "You name the important parts and ask for honesty about what is illegible, so nothing is guessed."
     },
     {
-      "slabo": "Write in German.",
+      "slabo": "write an email in German asking a hotel for a crib",
       "lepiej": "I want to write to a German hotel asking for a room with a crib for a baby for July 12-15. Write a polite, short email in German, in the form used when writing to a hotel. Add an English translation below it so I know what I am sending.",
       "dlaczego": "The extra translation lets you check the content in a language you do not know."
     }

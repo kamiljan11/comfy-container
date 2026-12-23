@@ -7,17 +7,17 @@
   "przyAi": "When you hire an outside company to build software with AI, ask whether it uses AI for the code and how it checks the quality. Also agree that access to the code and knowledge of the project stay with you.",
   "prompty": [
     {
-      "slabo": "Find us a company that will do this.",
+      "slabo": "write a brief for a route planning app",
       "lepiej": "We run a small logistics company and want to outsource an app for route planning. Write a brief for software companies: goal, scope, deadline, budget, what is on our side and who makes decisions. I want the proposals to be comparable, so the brief should be one page with numbered points.",
       "dlaczego": "A uniform brief lets you compare proposals."
     },
     {
-      "slabo": "What do we keep after the project?",
+      "slabo": "We're hiring out an app, what should we get at the end?",
       "lepiej": "We are outsourcing an application to an outside contractor, and I want to know what we will get at the end. List the things to settle in the contract: code, documentation, access to servers and accounts, transfer of copyright. Next to each item, add briefly why it matters.",
       "dlaczego": "A list with reasons makes negotiation easier."
     },
     {
-      "slabo": "What if the contractor disappears?",
+      "slabo": "what if the developer disappears halfway through the project?",
       "lepiej": "I'm afraid the contractor will stop responding in the middle of the project. Suggest contract clauses for that case: access to the repository, documentation and handing over knowledge to a new team. Write them as a bulleted list to show a lawyer.",
       "dlaczego": "A specific scenario gives you specific clauses."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz opis produktu.",
+      "slabo": "napisz opis kubka do mojego sklepu z ceramiką",
       "lepiej": "Prowadzę sklep z ceramiką i dziś robię opisy produktów. Poniżej wklejam nazwę, wymiary i materiał kubka. Napisz opis w czterech zdaniach, ciepłym tonem, dla osoby, która kupuje prezent. Jeśli wyjdzie za ogólnie, w następnej wiadomości wkleję swój wzór opisu.",
       "dlaczego": "Opisujesz, kim jesteś, dla kogo piszesz i jaki ma być efekt, więc nawet bez przykładu wynik jest blisko celu."
     },
     {
-      "slabo": "Co to few-shot?",
+      "slabo": "Co zrobić żeby AI zawsze pisało wiadomości do klientów w tym samym formacie?",
       "lepiej": "Mam z AI problem: za każdym razem formatuje mi wiadomości do klientów inaczej. Napisz instrukcję w trzech krokach, jak dołączyć do prośby dwa moje przykłady, żeby AI trzymało format. Podaj szablon, który wkleję do czatu, z miejscem na moje przykłady.",
       "dlaczego": "Prosisz o szablon z miejscem na przykłady, więc przechodzisz od zero-shot do few-shot bez zgadywania."
     }

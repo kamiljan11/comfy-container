@@ -12,13 +12,13 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób backup.",
+      "slabo": "jak robić kopie zapasowe sklepu, żeby nie stracić zamówień?",
       "lepiej": "Prowadzę mały sklep na własnej stronie i boję się, że stracę zamówienia po awarii. Wyjaśnij mi prostym językiem, co powinno być w kopii zapasowej, jak często ją robić i gdzie trzymać. Dodaj jedno zdanie o tym, jak sprawdzić, że kopię da się odtworzyć. Najwyżej dziesięć zdań.",
       "dlaczego": "Podajesz sytuację i limit długości, więc dostajesz praktyczną odpowiedź."
     },
     {
-      "slabo": "Czy mam kopię zapasową?",
-      "lepiej": "Zlecam stronę firmowej agencji. Zależy mi na pewności, że po awarii odzyskam dane. Napisz do nich mail z pytaniami: co jest kopiowane, jak często, gdzie leży kopia i kiedy ostatnio sprawdzali jej odtworzenie. Uprzejmy ton, krótko, najwyżej sześć zdań.",
+      "slabo": "Napisz do agencji pytanie, czy robią kopie mojej strony",
+      "lepiej": "Mam stronę firmową zrobioną przez agencję. Zależy mi na pewności, że po awarii odzyskam dane. Napisz do nich mail z pytaniami: co jest kopiowane, jak często, gdzie leży kopia i kiedy ostatnio sprawdzali jej odtworzenie. Uprzejmy ton, krótko, najwyżej sześć zdań.",
       "dlaczego": "Pytania są konkretne, więc agencja nie odpisze samym „tak, mamy”."
     }
   ],

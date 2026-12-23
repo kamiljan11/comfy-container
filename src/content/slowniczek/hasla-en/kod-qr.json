@@ -8,12 +8,12 @@
   "przyAi": "AI can generate a code for a business card or a menu, but you decide where it leads. Ask for the address to be permanent and short, and test the code with a phone before it goes to print.",
   "prompty": [
     {
-      "slabo": "Make a QR code for the menu.",
+      "slabo": "I want a QR code for my café menu, how do I make it?",
       "lepiej": "I run a cafe and want a QR code for the menu on the tables. Tell me how to make a code that will not stop working when I change the menu in the future, and how to test it before printing. Explain in plain language the difference between a code that leads to a file and one that leads to a web page, and which one I should choose.",
       "dlaczego": "You give the use and the problem of changes, so you get a solution that lasts for years."
     },
     {
-      "slabo": "Is this code safe?",
+      "slabo": "I got a letter with a bank QR code, should I scan it?",
       "lepiej": "I got a QR code in the mail with a request to scan it to confirm my details at the bank. List what to look at before I scan, and how to check the address it leads to before I open it. Also tell me what to do if I already went to the page and typed in my details.",
       "dlaczego": "You ask about actions before and after an incident, so you have an emergency plan."
     }

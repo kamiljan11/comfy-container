@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Pliki się dublują.",
+      "slabo": "skąd w chmurze biorą się pliki z dopiskiem „kopia konfliktowa”?",
       "lepiej": "Pracuję na laptopie i komputerze stacjonarnym i używam jednego dysku w chmurze. Pojawiły się pliki z dopiskiem „kopia konfliktowa”. Wyjaśnij prostym językiem, dlaczego tak się dzieje, jak bezpiecznie połączyć obie wersje i jak pracować, żeby tego unikać. Jestem księgową, nie informatykiem.",
       "dlaczego": "Opisujesz swoją pracę i objaw, więc dostajesz wyjaśnienie i sposób pracy."
     },
     {
-      "slabo": "Aplikacja do notatek offline.",
+      "slabo": "pomóż zrobić aplikację z notatkami, która działa bez internetu",
       "lepiej": "Planuję z AI prostą aplikację do notatek, która działa na telefonie bez internetu. Chcę, żeby notatki po powrocie sieci trafiały na serwer. Zapytaj mnie, co ma się stać, gdy ta sama notatka zostanie zmieniona na dwóch urządzeniach, a potem zaproponuj zasadę i opisz ją prostymi słowami.",
       "dlaczego": "Prośba o pytania wymusza decyzję o konflikcie, zanim AI zaprojektuje całość."
     }

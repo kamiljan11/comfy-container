@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyślij to na GitHub.",
+      "slabo": "Jak wysłać zmiany w mojej stronie na GitHub?",
       "lepiej": "Zmieniłem z pomocą AI kilka plików strony i chcę je wysłać na GitHub. Pracuję na gałęzi „poprawki-kontakt” i chcę ją wysłać bez dotykania gałęzi głównej. Pokaż najpierw, które pliki się zmieniły i co zawiera commit, a potem podaj polecenia push. Na końcu napisz, jak sprawdzić na GitHubie, że zmiana tam dotarła.",
       "dlaczego": "Wskazujesz gałąź i prosisz o kontrolę przed wysłaniem, więc zmiana nie trafi w złe miejsce."
     },
     {
-      "slabo": "Git nie pozwala mi wysłać.",
+      "slabo": "git push odrzuca mi wysyłkę, co robić?",
       "lepiej": "Przy git push dostaję komunikat, że wysyłka została odrzucona, bo zdalna gałąź zawiera zmiany, których nie mam lokalnie. Wklejam go niżej. Wyjaśnij prostym językiem, dlaczego tak się dzieje, i pokaż bezpieczne kroki: najpierw pobranie cudzych zmian, potem ponowna wysyłka, bez nadpisywania cudzej pracy.",
       "dlaczego": "Wklejony komunikat i prośba o bezpieczne kroki ograniczają ryzyko nadpisania pracy innych."
     }

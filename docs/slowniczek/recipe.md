@@ -34,4 +34,15 @@ Every entry has it: 1-2 sentences on what the reader does, asks or checks differ
 
 Optionally add a role, the material ("wklejam niżej…"), or "zanim odpowiesz, zadaj mi pytania". Say what to do, not what not to do, and give the reason for a constraint.
 
-"Słabo" is the short line most people type. "Dlaczego" names what made the better version better.
+"Słabo" is what an ordinary person would type into an AI chat when they want the same thing as "Lepiej" (rule of 2026-12-23):
+
+- typed to an AI: a question, a request or a problem with a question, never a sentence said to a contractor ("Zróbcie ładną aplikację");
+- the same goal and the same kind of task as "Lepiej" (a plan against a plan, not a plan against a blog post);
+- 4 to 20 words, median 8 to 10 over all entries; a test checks this;
+- without the parts that make "Lepiej" good: who I am, why, limits, form of the answer.
+
+Where the numbers come from: 1026 different first messages in Polish from the public WildChat-1M data (a sample of 1100 out of 3439 conversations): median 10 words, 26 % have at most 5 words, about 6 % state the situation and 10 % the form of the answer (counted by keywords). These are users of one free chat, not a cross-section of Poland, so the site must not claim "most people write like this".
+
+Does "Lepiej" give a better answer? Test of 2026-12-23 on 20 randomly drawn entries: each version answered twice by Claude Sonnet, each pair of answers judged blind by two Claude Opus judges with the order swapped. "Lepiej" won 76 of 80 verdicts, "Słabo" 3, one draw. Limits: the judge knew the person's need, written mostly from "Lepiej", which favours it; one model; 20 of 666 entries.
+
+"Dlaczego" names what made the better version better.

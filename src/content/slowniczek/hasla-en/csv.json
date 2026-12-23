@@ -8,12 +8,12 @@
   "przyAi": "CSV is the simplest way to give an AI a table from a spreadsheet or a shop: you paste it as text or upload the file. Save the file as UTF-8, or Polish letters will come out garbled and the AI's conclusions will rest on wrong data.",
   "prompty": [
     {
-      "slabo": "Clean up this table for me.",
+      "slabo": "what is wrong with this orders file and how do I fix it?",
       "lepiej": "Below I paste part of a CSV file from a shop's order export. It has Polish characters, postal codes starting with zero and different date formats. Point out what looks like errors and tell me how to fix them in a spreadsheet without programming. Give the result as a list: problem, example from the file, way to fix it.",
       "dlaczego": "You paste a sample and ask for an example from the file, so the fixes are concrete."
     },
     {
-      "slabo": "A file for import.",
+      "slabo": "turn this customer data into a CSV file for the new program",
       "lepiej": "I'm moving customers from an old program to a new one, and the new one wants a CSV file with the columns: first name, last name, email, phone, date added. I'm pasting a few sample records. Convert them to that layout, in UTF-8, with semicolons as the separator, and describe how to check after saving that the Polish letters are correct.",
       "dlaczego": "You give the column layout, the encoding and the separator, so the file will pass the import."
     }

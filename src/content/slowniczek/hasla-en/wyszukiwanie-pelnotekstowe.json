@@ -7,12 +7,12 @@
   "przyAi": "When you want to ask AI about your own documents, their search decides which pieces the model will see. A weak search gives answers based on random fragments, so check what was found.",
   "prompty": [
     {
-      "slabo": "Our search finds nothing.",
+      "slabo": "our search misses articles when the word form differs, what can we do?",
       "lepiej": "I'm a tech lead. The article search in our app finds no results when someone types a different form of a word, for example “invoices” instead of “invoice”. Propose full-text search in our database: the dictionary configuration for Polish, a way of ranking relevance, and a test with ten queries.",
       "dlaczego": "You give an example of the error, so the solution addresses Polish word forms."
     },
     {
-      "slabo": "Is a plain database enough?",
+      "slabo": "with thousands of articles, do we need a separate search engine?",
       "lepiej": "We have about twenty thousand articles and we're thinking about a separate search engine. Assess whether full-text search in the existing database is enough, or whether a separate tool pays off. Compare cost of upkeep, quality of results and speed of rollout in a table, and give a recommendation.",
       "dlaczego": "You give the scale and the criteria, so the recommendation is justified."
     }

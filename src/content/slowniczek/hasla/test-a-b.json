@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Który przycisk jest lepszy?",
+      "slabo": "jak sprawdzić, który napis na przycisku działa lepiej?",
       "lepiej": "Prowadzę stronę kursu i zastanawiam się nad tekstem przycisku: Zapisz się czy Sprawdź program. Mamy około 300 wejść tygodniowo. Zaplanuj test A/B: co dokładnie porównać, jaką liczbę mierzyć, jak długo go prowadzić i kiedy uznać, że wynik jest wiarygodny. Napisz też, co zrobić, jeśli ruchu będzie za mało.",
       "dlaczego": "Podajesz ruch, więc plan uwzględnia, że przy małej liczbie wejść trzeba czekać dłużej."
     },
     {
-      "slabo": "Czy ten wynik coś znaczy?",
+      "slabo": "wersja B ma jeden zapis więcej niż A, czy jest lepsza?",
       "lepiej": "Wersja A miała 8 zapisów na 200 odwiedzających (4 procent), wersja B 9 zapisów na 200 odwiedzających (4,5 procent). Wyjaśnij prostym językiem, czy mogę uznać B za lepszą, i co by się musiało zmienić, żebym był pewny. Zaproponuj, jak nie dać się nabrać na przypadkowe różnice.",
       "dlaczego": "Podajesz liczby i prosisz o warunki pewności, więc dostajesz uczciwą ocenę."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI can help you in this role: it sorts ideas, writes feature descriptions and weighs priorities. You decide what to build first, because the model does not know your customers or your budget.",
   "prompty": [
     {
-      "slabo": "Set the priorities.",
+      "slabo": "Help me choose which online shop features to build first",
       "lepiej": "I run a small shop and I have a list of 12 ideas for new site features, from a search box to a customer account. I am in the role of product manager because I have nobody else. Help me order them by value to customers and effort. A good result contains the three things to do first, and the reason.",
       "dlaczego": "You give the role and the criteria, so you get priorities with reasoning."
     },
     {
-      "slabo": "Describe the feature.",
+      "slabo": "Write a description of an appointment reminder feature for a software company.",
       "lepiej": "I want to order from a software company a feature that reminds customers about their appointment. I am writing as a product manager on the client side. Prepare a short description: the problem, for whom, what should change, and how I will know it works. One page, plain language, so the team can start estimating right away.",
       "dlaczego": "You ask for a problem description and measures of success, so the team gets a clear brief."
     }

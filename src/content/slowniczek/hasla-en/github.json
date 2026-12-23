@@ -7,12 +7,12 @@
   "przyAi": "When AI helps with code, the result usually lands in a repository on such a service. There you see exactly what it changed, and you can review it before the change reaches the running program.",
   "prompty": [
     {
-      "slabo": "What is this GitHub?",
+      "slabo": "What does it mean that my app's code will be on GitHub?",
       "lepiej": "I run a small company, and a software company wrote in its offer that my app's code will be on GitHub. Explain in plain language what that means and what I can expect as the owner: access to the code, a history of changes, a copy in case of trouble. Answer in five points and add three questions worth asking the contractor.",
       "dlaczego": "You give your role and ask for questions for the contractor, so you get something to use at the meeting."
     },
     {
-      "slabo": "I have a GitHub account, what now?",
+      "slabo": "how do I put my site on GitHub so nobody sees it?",
       "lepiej": "I built a simple site for my company with AI and I want to store it safely. I am not a programmer. Describe step by step how to create a private project on GitHub and upload files to it, and how to check that no outsider can see it. Keep each step short, no jargon.",
       "dlaczego": "You describe your level and goal, so the steps fit and include a privacy check."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak założyć maila na stronie?",
+      "slabo": "jak założyć maila firmowego w cPanelu?",
       "lepiej": "Mam małą firmę i stronę wynajętą u firmy hostingowej, z dostępem do panelu cPanel. Chcę założyć skrzynkę biuro@mojafirma.pl. Poprowadź mnie krok po kroku: jakiej ikony szukać, co wpisać w którym polu i jak potem sprawdzić, że poczta działa. Nie jestem informatykiem, więc napisz każdy krok osobno.",
       "dlaczego": "Podajesz panel, cel i poziom wiedzy, więc kroki są dopasowane do tego, co widzisz."
     },
     {
-      "slabo": "Daj dostęp programiście do hostingu.",
+      "slabo": "Jak bezpiecznie dać freelancerowi dostęp do mojego hostingu?",
       "lepiej": "Zlecam freelancerowi poprawki na mojej stronie i muszę dać mu dostęp do panelu hostingowego. Napisz, jak zrobić to bezpiecznie: czy założyć mu osobne konto zamiast przekazywać moje hasło, do czego dać dostęp, a co zostawić, i jak go potem odebrać. Dodaj krótką wiadomość, którą mogę mu wysłać.",
       "dlaczego": "Prosisz o bezpieczny sposób i gotową wiadomość, więc od razu możesz działać."
     }

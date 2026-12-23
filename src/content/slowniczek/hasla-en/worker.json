@@ -8,17 +8,17 @@
   "przyAi": "When a task for AI takes a long time, for example analyzing documents or generating images, it should not block the site. Ask for it to be done by a worker in the background, with the result appearing when it is finished.",
   "prompty": [
     {
-      "slabo": "The report takes a long time to generate.",
+      "slabo": "a PDF report takes a minute and blocks the site, how to fix it?",
       "lepiej": "I'm a tech lead. Generating a PDF report takes a minute and blocks the site. Propose moving it to a worker with a queue: how the user requests the report, how they see progress, and how they get the finished file. Answer with an outline of the steps and notes on errors.",
       "dlaczego": "You describe the symptom and the flow you expect, so the design covers the user experience."
     },
     {
-      "slabo": "(to a software company) What if the task fails?",
+      "slabo": "what should I ask a software company about background tasks?",
       "lepiej": "We're ordering a system with background tasks, for example sending invoices. Write questions for the software company: what happens when a task fails, how many times it is retried, how I will learn about a problem, and whether a task can run twice. Four questions.",
       "dlaczego": "The questions are about failure and duplicates, which usually show up only in production."
     },
     {
-      "slabo": "A lot of sends at once.",
+      "slabo": "how do I send thousands of emails without clogging the server?",
       "lepiej": "Our system sends five thousand emails after a campaign and clogs the server. Suggest how workers can send them in batches of a hundred, with pauses, so the provider's limits are not exceeded. Show how it works and the parameters to set, in ten lines at most.",
       "dlaczego": "You give a number and a limit, so you get concrete parameters."
     }

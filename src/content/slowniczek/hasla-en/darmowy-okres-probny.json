@@ -8,12 +8,12 @@
   "przyAi": "There are many AI tools and many have a trial. Ask an AI for a list of criteria to check during the trial, so that after two weeks you have a decision, not an impression.",
   "prompty": [
     {
-      "slabo": "Is it worth taking this trial?",
+      "slabo": "What should I check during a free trial of a graphics tool?",
       "lepiej": "I'm considering a free trial of a tool for making graphics for my small shop. Write a list of things to check during the trial so that after two weeks I can decide: which tasks to do, what to compare with how I do it now, and what questions to ask about price and data. A good result is a one-page list.",
       "dlaczego": "The goal of the trial and its length make the list lead to a decision."
     },
     {
-      "slabo": "How do I avoid paying too late?",
+      "slabo": "how do I not forget to cancel a free trial",
       "lepiej": "I signed up for a free trial of a service and gave my card details. Write a short procedure: what to note down today (end date, the amount after the trial), when to set a reminder and how to check that the cancellation went through. In plain language.",
       "dlaczego": "Specific things to write down and a way to confirm cancellation turn general advice into a habit."
     }

@@ -7,17 +7,17 @@
   "przyAi": "When an AI builds an app, part of the code runs on the server and part in the browser. Keys and sensitive data must stay on the server side, so ask for a clear split and check what is visible in the browser.",
   "prompty": [
     {
-      "slabo": "Where does my website sit?",
+      "slabo": "How can I find out where my company website actually lives?",
       "lepiej": "I have a company website made by a contractor and I do not know where it is. Write the questions I should ask: what server it runs on, who the provider is, in which country it is located and who has access to it. I also want to know who makes the backups.",
       "dlaczego": "Questions about ownership and access make clear who is responsible for what."
     },
     {
-      "slabo": "The website is down.",
+      "slabo": "my website won't open, what can I check myself?",
       "lepiej": "My website stopped opening and I am not an IT person. List the diagnosis steps, starting with the simplest: whether the server responds, whether the program is running and whether the disk is full. For each step, say how to check it and when to call the contractor.",
       "dlaczego": "Steps from the simplest save time and money."
     },
     {
-      "slabo": "The site is slow under heavy traffic.",
+      "slabo": "Our shop slows down at peak hours, how do we find why?",
       "lepiej": "At peak hours our shop slows down. I am a tech lead and I want to find out whether the problem is the server or the database. Say what to check: CPU load, memory and database query time at peak hours. Write it as a short diagnosis plan.",
       "dlaczego": "A plan with specific measures narrows down the cause."
     }

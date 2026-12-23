@@ -8,12 +8,12 @@
   "przyAi": "AI often styles pages with this tool and puts long strings of classes on elements. Ask for appearance changes with a simple description, for example a different button color or larger spacing.",
   "prompty": [
     {
-      "slabo": "Make it prettier.",
+      "slabo": "make a nice product card in Tailwind",
       "lepiej": "I am building a small shop's site and using Tailwind. Make a product card with rounded corners, a soft shadow, a photo at the top and a full-width button. I want a simple, clean look, because customers buy mostly from their phones, so make sure it is readable on a small screen.",
       "dlaczego": "You describe the look and where it is used, so the result is predictable."
     },
     {
-      "slabo": "Change the button color.",
+      "slabo": "how do I change all the buttons to green?",
       "lepiej": "I want to change the color of all the main buttons to the green from our palette (#2E7D32), in one place, so I do not have to fix each one. Show which files you change and add a color variable in the Tailwind configuration.",
       "dlaczego": "One place for settings makes later brand changes easier."
     }

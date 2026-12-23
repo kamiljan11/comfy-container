@@ -13,12 +13,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Moja strona leży, co robić?",
+      "slabo": "strona mi strasznie wolno działa od godziny albo wcale, co robić?",
       "lepiej": "Prowadzę mały sklep internetowy i od godziny strona działa bardzo wolno albo wcale, a właśnie ruszyła promocja. Opisz, jak odróżnić zwykły duży ruch od ataku DDoS, jakie dane z panelu hostingu mam zebrać i o co zapytać pomoc techniczną. Odpowiedz listą kroków na dziś, prostym językiem, bo nie jestem programistą.",
       "dlaczego": "Podajesz sytuację i prosisz o rozróżnienie i konkretne pytania, więc dostajesz plan, a nie ogólnik."
     },
     {
-      "slabo": "Czy mamy ochronę przed atakami?",
+      "slabo": "O co zapytać firmę robiącą sklep w sprawie ataków DDoS?",
       "lepiej": "Zlecam software house'owi sklep, który ma obsługiwać kilka tysięcy odwiedzin dziennie. Napisz mi listę siedmiu pytań o ochronę przed DDoS, które mogę zadać na spotkaniu, i przy każdym krótko wyjaśnij, jak brzmi dobra odpowiedź, a jak niepokojąca. Zależy mi, żeby umowa jasno mówiła, kto reaguje w nocy.",
       "dlaczego": "Prosisz o pytania razem z oceną odpowiedzi, więc wiesz, co zapisać w umowie."
     }

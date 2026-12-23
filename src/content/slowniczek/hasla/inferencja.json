@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Policz koszt użycia.",
+      "slabo": "Ile będzie kosztował miesięcznie czatbot w sklepie?",
       "lepiej": "Planuję czatbota dla sklepu: około 200 rozmów dziennie, każda po 10 wiadomości. Prowadzę małą firmę. Pokaż, jak policzyć miesięczny koszt inferencji, i o jakie liczby muszę zapytać dostawcę. Wynik w tabeli z założeniami.",
       "dlaczego": "Podajesz skalę i prosisz o tabelę z założeniami, więc możesz je zmienić."
     },
     {
-      "slabo": "O co zapytać w ofercie?",
+      "slabo": "co to jest „koszt inferencji” w ofercie i o co dopytać?",
       "lepiej": "W ofercie jest pozycja „koszt inferencji”. Napisz 5 pytań, które pozwolą zrozumieć, jak jest liczona, co się stanie przy wzroście ruchu i czy jest limit miesięczny.",
       "dlaczego": "Pytasz o zasady rachunku, więc umowa jest jasna."
     }

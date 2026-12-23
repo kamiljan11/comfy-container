@@ -8,12 +8,12 @@
   "przyAi": "If you want to understand something, say so directly and ask for questions instead of answers. If you need a quick result, turn this mode off or write that you want the ready answer.",
   "prompty": [
     {
-      "slabo": "Explain fractions to me.",
+      "slabo": "How can I explain sixth grade fractions to my daughter?",
       "lepiej": "I am the parent of a 6th grader and I want to help my daughter with fractions, but I cannot explain them. Act like a patient tutor: start by asking what my daughter already knows, then give one task at a time and hints instead of results. When she makes a mistake, ask how she got there. Explain in simple words.",
       "dlaczego": "You ask for hints and questions instead of results, so the student works out the solution herself."
     },
     {
-      "slabo": "Solve this task.",
+      "slabo": "help me with this accounting problem, I am stuck",
       "lepiej": "I am preparing for a professional accounting exam and I am stuck on the problem I am pasting below. Guide me with questions and give one hint at a time when I get stuck. Give the result only at the end, so I can check myself.",
       "dlaczego": "You ask for hints and the result at the end, so you practice and then check yourself."
     }

@@ -8,12 +8,12 @@
   "przyAi": "An ordinary chat can also sound like a friend. Remember that it is a program that guesses fitting answers and often agrees with you, so discuss important decisions and difficult emotions with people too.",
   "prompty": [
     {
-      "slabo": "Are these apps dangerous?",
+      "slabo": "is it bad that my son chats with a bot every evening?",
       "lepiej": "I am the parent of a 14-year-old who talks with a companion chatbot in the evenings. In a calm tone, explain how such apps work and what the known risks are for teenagers. Give me five questions for talking with my son that do not sound like an interrogation, and warning signs that mean it is worth seeking help from a specialist.",
       "dlaczego": "You describe the situation and the tone of the talk, so you get material for a conversation and not a scare."
     },
     {
-      "slabo": "Talk to me, I am sad.",
+      "slabo": "I feel sad, can we talk for a bit?",
       "lepiej": "I am sad today and I want to talk. Listen to me and help me name what I feel. If the conversation touches something serious, politely remind me that it is worth talking to someone close to me or a specialist too, and tell me where to find support in Poland.",
       "dlaczego": "You ask for support and a reminder about people, so the conversation does not replace real help."
     }

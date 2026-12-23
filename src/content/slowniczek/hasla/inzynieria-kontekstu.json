@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dlaczego agent się gubi?",
+      "slabo": "czemu mój agent po dłuższej rozmowie gada nie na temat?",
       "lepiej": "Mój agent do obsługi klienta po długiej rozmowie zaczyna odpowiadać nie na temat. Jestem właścicielem małej firmy i nie programuję. Wskaż, co mogę zmienić w tym, co agent widzi: instrukcje, dokumenty, historię. Napisz plan w 5 punktach.",
       "dlaczego": "Pytasz o to, co model widzi, więc dostajesz zmiany praktyczne."
     },
     {
-      "slabo": "Co dać modelowi?",
+      "slabo": "Co dać AI, żeby dobrze odpowiadała o moich usługach?",
       "lepiej": "Chcę, żeby AI odpowiadała na pytania o moje usługi. Pomóż zaplanować kontekst: jakie dokumenty dołączyć, jaką instrukcję i ile historii rozmowy zostawić. Zrób listę z uzasadnieniem każdego elementu, najwyżej 6 pozycji.",
       "dlaczego": "Prosisz o plan kontekstu z uzasadnieniem."
     }

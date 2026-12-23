@@ -13,12 +13,12 @@
   "przyAi": "Before you paste a contract, an email or a customer list into a chat, remove or replace names, numbers and addresses. You ask the questions the same way, and other people's data stays with you.",
   "prompty": [
     {
-      "slabo": "Summarize this conversation with a customer: John Smith, ID number...",
+      "slabo": "summarize this customer conversation and list what needs doing",
       "lepiej": "I work in a customer service office and need to summarize a conversation with a customer. I replaced the name with “Customer A” and removed the phone number and address. Summarize the text below in five points and list the open matters to deal with. I paste the text below.",
       "dlaczego": "The personal data was replaced with labels before sending, and the task is clear."
     },
     {
-      "slabo": "Can I paste a customer list into AI?",
+      "slabo": "can I paste my customer list into AI to study returns?",
       "lepiej": "I run an online shop and have a spreadsheet with customers' names, emails and order history. I want the AI to help me find the most common reasons for returns. Tell me which columns to remove or replace with labels like “Customer 1” before pasting, and how to check in the tool's settings whether my conversations are used to train models. Also say what else I should check regarding GDPR.",
       "dlaczego": "You ask for a plan to protect the data before pasting, so you don't repair the damage afterward."
     }

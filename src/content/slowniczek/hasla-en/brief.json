@@ -7,12 +7,12 @@
   "przyAi": "The more precisely you describe the job, the better the result, even when the contractor is an AI. The same questions (goal, audience, scope, examples and the measure of success) are a good basis for a chat prompt.",
   "prompty": [
     {
-      "slabo": "Write a brief.",
+      "slabo": "Help me describe to a contractor what website my practice needs",
       "lepiej": "I run a physiotherapy practice and I need a website with a price list and appointment booking. Write a one-page brief for a software house: goal, audience, scope, a six-week deadline, a budget of up to 15,000 PLN, and sites I like. First ask me questions about the things I did not give, and only then write the brief.",
       "dlaczego": "You give the situation and ask for questions, so the brief is complete and contains no invented assumptions."
     },
     {
-      "slabo": "Is this a good brief?",
+      "slabo": "review this app brief for the contractor, is anything missing?",
       "lepiej": "Below I am pasting a brief I prepared for an app contractor. Assess it through the eyes of a programmer seeing it for the first time: what is unclear, what is missing, which sentences can be read two ways. Give a list of fixes starting with the most important, and rewrite the two weakest passages.",
       "dlaczego": "You ask for an assessment from the recipient's point of view, so you get the real gaps to fill."
     }

@@ -7,12 +7,12 @@
   "przyAi": "When building with AI, it is easy to become dependent on one platform or one model. Ask whether you can export the data and the code, and keep the logic in a place that can be moved.",
   "prompty": [
     {
-      "slabo": "Let's use this platform.",
+      "slabo": "can we leave a low-code platform once we pick it?",
       "lepiej": "I am a tech lead. We are considering a low-code platform for a company app. Assess the vendor lock-in risk: what would be hard to move (data, logic, users), what the cost of leaving is and what to do right now to limit it. Answer with a table with a rating of low, medium, high.",
       "dlaczego": "You ask for an assessment and remedies, so you decide with your eyes open."
     },
     {
-      "slabo": "Can we change this later?",
+      "slabo": "Will I get the code if I leave their platform?",
       "lepiej": "We are ordering an app from a software company and they chose their own platform. Write questions about the possibility of leaving: will I get the code and the data, in what format, does the code work outside their platform and how much does the handover cost. Five questions, to the point.",
       "dlaczego": "You ask about the exit before signing, so you know the cost of changing providers up front."
     }

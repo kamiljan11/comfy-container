@@ -8,12 +8,12 @@
   "przyAi": "Ask it to show the code or the steps and to check the result on a small sample, because the numbers from the tool are only as good as the description of the task. Do not upload data files that you are not allowed to share.",
   "prompty": [
     {
-      "slabo": "Analyze this file.",
+      "slabo": "Analyze my shop's sales from this Excel file",
       "lepiej": "I am uploading an Excel file with my shop's sales from the last 12 months (columns: date, product, quantity, price). I run the shop alone and I want to know which three products bring the most revenue and whether sales follow a seasonal pattern. Calculate it with code, show a monthly chart and a top 3 table, and at the end list the assumptions you made about the data.",
       "dlaczego": "You ask for calculation with code and for assumptions, so you can check how the result came about."
     },
     {
-      "slabo": "Clean this data.",
+      "slabo": "remove duplicates from the customer list in my CSV file",
       "lepiej": "I run a small wholesale business and in a CSV file I have a customer list with repeated entries and different spellings of the same city. Find the duplicates, standardize the city names and save the result as a new file, leaving the original unchanged. Before making the changes, show me 10 sample fixes so I can approve the method.",
       "dlaczego": "You ask for a sample of fixes before the change, so you approve the method before the data is altered."
     }

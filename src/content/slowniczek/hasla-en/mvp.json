@@ -8,12 +8,12 @@
   "przyAi": "Ask AI to build one feature first, the one that solves a real problem. Three working features are easier to check than a hundred at once, and fixes are cheaper.",
   "prompty": [
     {
-      "slabo": "Plan my app.",
+      "slabo": "I want to build a hairdresser booking app, where do I start?",
       "lepiej": "I have an idea for an app where customers book appointments at my hair salon, and I want an MVP to check whether anyone uses it. Propose the smallest set of features that solves that one problem, and list what I am deliberately putting off for later. Answer in two lists, five items each at most.",
       "dlaczego": "You ask for a “now” list and a “later” list, so the scope is limited."
     },
     {
-      "slabo": "Is this an MVP yet?",
+      "slabo": "can we start selling with what the shop already has?",
       "lepiej": "A software company handed over the first version of our online store and I don't know whether it is an MVP or only the beginning. Below I'm pasting the list of features. Judge which are essential to sell the first product and which are extras. Give it in a table and at the end say in one sentence whether I can start selling.",
       "dlaczego": "You ask for essential versus extras, so the decision to launch is clear."
     }

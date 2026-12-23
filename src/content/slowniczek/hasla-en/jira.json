@@ -7,12 +7,12 @@
   "przyAi": "AI can summarize a long list of Jira tasks or write a ticket with a description, steps and the expected result. Paste into a chat only data you are allowed to share there, because tasks are sometimes confidential.",
   "prompty": [
     {
-      "slabo": "What is happening in the project?",
+      "slabo": "explain how to read a task board in Jira",
       "lepiej": "A software company gave me access to Jira, but I see lots of columns and abbreviations. I am a business owner and not technical. Explain how to read the task board and what the typical statuses mean. A good result will let me ask in the meeting about the tasks that have been stuck the longest.",
       "dlaczego": "You give your situation and goal, so you get an explanation you can use in the meeting."
     },
     {
-      "slabo": "Write a ticket.",
+      "slabo": "help me write a Jira bug report about the cart",
       "lepiej": "I found a bug in the app: after I click “Pay”, the page refreshes and the cart is empty. I am writing a ticket for the team in Jira. Put it together with a title, steps to reproduce, what I saw and what I expected. Reason: the team will fix it faster if they know how to reproduce it.",
       "dlaczego": "You ask for steps to reproduce, so the ticket is concrete."
     }

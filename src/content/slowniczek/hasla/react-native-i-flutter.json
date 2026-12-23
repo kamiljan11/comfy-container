@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób aplikację na telefon.",
+      "slabo": "React Native czy Flutter do aplikacji na siłownię?",
       "lepiej": "Prowadzę siłownię i chcę aplikację, w której klienci zapiszą się na zajęcia. Potrzebuję wersji na iPhone'a i Androida, a budżet jest ograniczony. Porównaj React Native i Flutter pod kątem kosztu, łatwości znalezienia programisty i ograniczeń. Na końcu napisz, o co zapytać firmę, która składa mi ofertę.",
       "dlaczego": "Podajesz zastosowanie i budżet, więc porównanie ma kryteria."
     },
     {
-      "slabo": "Co to znaczy w ofercie?",
+      "slabo": "Dostałem ofertę na aplikację we Flutterze, co to dla mnie znaczy?",
       "lepiej": "Dostałem ofertę na aplikację napisaną we Flutterze. Wytłumacz prostym językiem, co to oznacza dla mnie: czy dostanę jedną aplikację na oba systemy, co będzie kosztować utrzymanie i co się stanie, gdy będę chciał zmienić wykonawcę. Wypisz trzy pytania do firmy, które pokażą, czy dobrze zna tę technologię.",
       "dlaczego": "Prosisz o wpływ na biznes i pytania do wykonawcy, nie o suchą definicję."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI works fast and can take an irreversible step without stopping. Deleting data, sending emails and payments are one-way doors: require your own approval here and keep a backup.",
   "prompty": [
     {
-      "slabo": "Delete the old data.",
+      "slabo": "how do I safely delete old customer data from the database?",
       "lepiej": "I am a tech lead, and we plan to delete old customer records from the production database to shrink it. Before we do it, judge whether this is a one-way decision. Suggest what to do before deleting (a backup, a grace period, a test on a copy) and how to verify the result. Give a list of steps with a short reason for each.",
       "dlaczego": "You first ask for an assessment of reversibility, so the safe steps come before the action."
     },
     {
-      "slabo": "Switch to a different database.",
+      "slabo": "we want to switch databases, how do we keep a way back?",
       "lepiej": "We are considering moving the system from one database to another. I do not want to end up with no way back. Point out which parts of this change are hard to undo, and suggest a way to run on both databases for a while. Answer with a table: part, reversibility, safeguard.",
       "dlaczego": "You ask about the reversibility of each part, so you see where the risk is greatest."
     }

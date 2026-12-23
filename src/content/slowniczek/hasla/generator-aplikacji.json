@@ -18,12 +18,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi aplikację do rezerwacji.",
+      "slabo": "Zrób mi stronę do zapisów na zajęcia jogi",
       "lepiej": "Prowadzę studio jogi i chcę prostą stronę, na której klienci zapisują się na zajęcia. Potrzebuję: listy zajęć z datą i liczbą wolnych miejsc, formularza zapisu i maila z potwierdzeniem. Najpierw opisz plan w pięciu punktach, a dopiero po mojej zgodzie buduj. Dobry wynik działa na telefonie i jest prosty dla osoby bez doświadczenia.",
       "dlaczego": "Plan przed budową pozwala poprawić kierunek, zanim powstanie kod."
     },
     {
-      "slabo": "Dodaj płatności.",
+      "slabo": "jak dodać płatność kartą w moim sklepie z ceramiką?",
       "lepiej": "Mam w generatorze aplikacji gotową stronę sklepu z ceramiką i chcę dodać płatność kartą. Wyjaśnij, jak to się robi bezpiecznie przez operatora płatności, tak żebym nie przechowywała numerów kart sama. Podaj kroki, które wykonam w narzędziu, i co przetestować przed uruchomieniem sprzedaży.",
       "dlaczego": "Prosisz o bezpieczną drogę i testy, więc nie dostajesz skrótu z ryzykiem."
     }

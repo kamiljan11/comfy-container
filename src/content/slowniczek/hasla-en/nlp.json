@@ -8,12 +8,12 @@
   "przyAi": "These are tasks on text, such as recognizing meaning, summarizing or translating. When a vendor offers an “NLP module,” ask what exactly it does and on what model, because today that is usually a language model.",
   "prompty": [
     {
-      "slabo": "What is NLP in this offer?",
+      "slabo": "What is an NLP module for reviews and is it worth it?",
       "lepiej": "A software company's proposal has an item “NLP module for analyzing customer reviews.” I run an online store and I want to know what customers complain about. Explain in plain language what such a module can do, and write five questions I should ask the vendor to judge whether it is worth its price.",
       "dlaczego": "You paste the context and ask for questions you can put to the vendor right away."
     },
     {
-      "slabo": "Analyze the reviews.",
+      "slabo": "what do customers complain about most in these reviews?",
       "lepiej": "Below I'm pasting 40 reviews of my store. Group them by topic (delivery, quality, service) and for each topic say whether the reviews are mostly positive or negative, and give two sample quotes. Put the result in a table, because I will pass it on to the team.",
       "dlaczego": "This is exactly an NLP task, described with a goal and a form for the result."
     }

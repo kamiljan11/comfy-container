@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Nie działa, wyskakuje błąd.",
+      "slabo": "Wkleiłem twój kod i wyskakuje SyntaxError, co jest nie tak?",
       "lepiej": "Wkleiłem do pliku kod, który dostałem od Ciebie wcześniej, i program zatrzymuje się z komunikatem „SyntaxError: Unexpected token” w linii 14. Nie umiem programować, prowadzę mały blog. Wskaż, co jest nie tak w tej linii, napisz poprawioną wersję całego fragmentu i powiedz, jak sprawdzić, czy kod ma wszystkie nawiasy. Komunikat i kod wklejam niżej.",
       "dlaczego": "Podajesz treść komunikatu i numer linii, więc AI nie musi zgadywać."
     },
     {
-      "slabo": "Popraw kod.",
+      "slabo": "mam błąd składni w kodzie skopiowanym z czatu, popraw go",
       "lepiej": "Skopiowałem kod z czatu na swoją stronę i przy uruchomieniu mam błąd składni. Podejrzewam, że wkleiłem tylko część odpowiedzi, bo była długa. Sprawdź, czy kod wklejony niżej jest kompletny: czy każdy otwarty nawias i cudzysłów ma zamknięcie. Jeśli czegoś brakuje, dopisz brakujące części i wskaż, co dodałeś.",
       "dlaczego": "Podajesz hipotezę o przyczynie, więc AI sprawdza kompletność zamiast zgadywać."
     }

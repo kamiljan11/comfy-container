@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co z RODO w moim sklepie?",
+      "slabo": "Co muszę zrobić w sklepie internetowym, żeby było zgodnie z RODO?",
       "lepiej": "Prowadzę mały sklep internetowy i zbieram imię, adres i e-mail klientów. Wypisz w punktach, o co trzeba zadbać zgodnie z RODO: po co zbieram dane, jak długo je trzymam i co zrobić na prośbę o usunięcie. Zaznacz, co sprawdzić z prawnikiem.",
       "dlaczego": "Prosisz o listę i o zaznaczenie punktów dla prawnika, więc nie dostajesz fałszywej pewności."
     },
     {
-      "slabo": "Czy mogę wkleić dane do czatu?",
+      "slabo": "czy mogę wkleić listę klientów z mailami do czatu?",
       "lepiej": "Chcę wkleić do czatu AI listę klientów z mailami, żeby przygotować wysyłkę. Jestem właścicielem małej firmy. Wyjaśnij w 5 zdaniach, jakie ryzyka są związane z RODO i jak zrobić to bezpieczniej, na przykład na danych zanonimizowanych.",
       "dlaczego": "Podajesz konkretną sytuację, więc odpowiedź dotyczy Twojego przypadku."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Code written by AI uses other people's libraries, which also have flaws and patches. Ask it to list the versions in use, and plan to update them, because a finished app does not patch itself.",
   "prompty": [
     {
-      "slabo": "Do I have to update?",
+      "slabo": "Should I update my old phone, or will it get sluggish?",
       "lepiej": "I have a six-year-old phone that keeps showing an update reminder, and I am afraid it will slow down afterward. I use it for banking. Explain in plain language what I gain and what I risk, and how to check whether the phone still gets patches from the manufacturer. Tell me what to do before updating, such as a backup.",
       "dlaczego": "You give the phone's age and use, so the risk assessment fits you."
     },
     {
-      "slabo": "A plan for a small business.",
+      "slabo": "How do I keep computers updated at a small company without IT staff?",
       "lepiej": "I run a company with five computers, a router and a network printer, and nobody looks after IT. Draft a one-page update plan: what to set to automatic, what to check once a month and what to do with equipment that no longer gets patches. Use a table with a column for who and when.",
       "dlaczego": "You ask for a plan split by person and date, so it can be put in place right away."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI can turn untidy text into a table if you say which columns you want. Ask for an explicit output format and for fields it did not find in the text to be marked, instead of filling them in by guessing.",
   "prompty": [
     {
-      "slabo": "Pull the data out of the emails.",
+      "slabo": "turn these quote request emails into one table",
       "lepiej": "I run a small service company and have dozens of emails from customers asking for a quote in my inbox. Below I paste three. Make a table from them with the columns: first name, company, what they need, deadline. Where information is missing, write “none.” That way I can paste the table into a spreadsheet and review it in a few minutes.",
       "dlaczego": "You give the columns and a rule for gaps, so the result fits a spreadsheet at once."
     },
     {
-      "slabo": "Summarize this PDF.",
+      "slabo": "copy the costs from this PDF into a table",
       "lepiej": "I got a PDF with a cost summary from my accountant, and I paste its content below. Rebuild a table from it with the columns: category, amount, month, and check whether the sum of the amounts matches the “total” in the document. If it does not, show where you see the difference.",
       "dlaczego": "You ask for a check of the sum, so a reading error shows up at once."
     }

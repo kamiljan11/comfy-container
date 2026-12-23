@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zmień wygląd strony.",
+      "slabo": "Jak zmienić motyw w WordPressie i nic nie stracić?",
       "lepiej": "Mam stronę firmową na WordPressie i chcę ją odświeżyć. Treści mają zostać. Wypisz, co sprawdzić przed zmianą motywu (kopia zapasowa, dodatki, własne ustawienia) i co przetestować po zmianie. Pisz prostym językiem, bo nie jestem programistą.",
       "dlaczego": "Prosisz o kroki przed i po zmianie, więc ryzyko jest mniejsze."
     },
     {
-      "slabo": "Który szablon wybrać?",
+      "slabo": "jaki szablon strony wybrać dla piekarni?",
       "lepiej": "Prowadzę małą piekarnię i potrzebuję strony z menu, zdjęciami i mapą dojazdu. Podaj, jakie cechy motywu lub szablonu mają znaczenie (szybkość, czytelność na telefonie, łatwość edycji) i jak sprawdzić je w podglądzie, zanim wybiorę. Wynik jako krótka lista pytań do zadania sobie przy każdym szablonie.",
       "dlaczego": "Prosisz o kryteria wyboru, więc każdy motyw ocenisz samodzielnie."
     }

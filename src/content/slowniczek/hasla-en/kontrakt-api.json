@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI to connect to another system, describe what you send and what you get back. Without that, AI guesses the data format, and the code easily ends up not matching the other side.",
   "prompty": [
     {
-      "slabo": "Connect us to the warehouse system.",
+      "slabo": "how do I write up the API before connecting our shop to the supplier's warehouse?",
       "lepiej": "I am a tech lead and we are integrating our shop with a supplier's warehouse system. Before we start coding, I want to write down the API contract. I am pasting the supplier's documentation below. Describe in a table: endpoints, fields sent, possible responses and error codes. Mark the places where the documentation is unclear.",
       "dlaczego": "You ask for a contract that covers error codes and flags gaps, so the integration starts from firm agreements."
     },
     {
-      "slabo": "The update broke the mobile app.",
+      "slabo": "how do we stop server changes from breaking our mobile app?",
       "lepiej": "Our mobile app stopped working after a change to the server API. I want to make sure this doesn't happen again. Propose how to write down the API contract and how to test it at every change, so a mismatch shows up before deployment. Answer with a plan in four steps.",
       "dlaczego": "You turn a failure into a process, so the next change shows up in tests and not with users."
     }

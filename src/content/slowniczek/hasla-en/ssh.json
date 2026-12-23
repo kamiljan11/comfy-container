@@ -8,12 +8,12 @@
   "przyAi": "AI often gives commands to paste into a terminal after you log in over SSH. Before you run them on a server with real data, ask it to explain what each one does. Never paste a private key into a chat.",
   "prompty": [
     {
-      "slabo": "How do I get onto the server?",
+      "slabo": "How do I log into my server over SSH from my laptop?",
       "lepiej": "I have a VPS where my website runs, and I want to log in over SSH from my laptop. I am not an administrator. Describe step by step how to generate a key pair, what to send to the server and what to keep only on my side. Also tell me how to turn off password login. Do not use abbreviations without explaining them.",
       "dlaczego": "You describe your level and goal, and the AI separates the public key from the private one."
     },
     {
-      "slabo": "How do I give a contractor access to the server?",
+      "slabo": "the contractor wants me to add his SSH key to my server, how?",
       "lepiej": "A contractor asked me to add his SSH key to my server. Explain in plain language what this means, which key he should send me (public or private), where to put it and how to take his access away when the work is done. I want to be sure I am not giving up control of the server for good.",
       "dlaczego": "You ask about taking access away, so you get the full cycle, not just the beginning."
     }

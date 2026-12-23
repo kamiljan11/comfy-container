@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co mam robić jako klient w projekcie?",
+      "slabo": "co robi product owner i ile to zajmuje czasu?",
       "lepiej": "Zamawiam aplikację w software housie i zespół poprosił, żebym był product ownerem. Pracuję na etacie i mam około godziny dziennie. Rozpisz w punktach, co ta rola ode mnie wymaga w tygodniu i co mogę zdelegować, żebym nie został wąskim gardłem.",
       "dlaczego": "Podajesz swój czas, więc plan jest realny."
     },
     {
-      "slabo": "Napisz mi opis stanowiska product ownera.",
+      "slabo": "Napisz mi, za co odpowiada product owner po stronie klienta.",
       "lepiej": "Prowadzę małą firmę usługową i chcę wskazać po swojej stronie product ownera do projektu z software housem. Napisz krótki opis roli w 6 punktach, który mogę pokazać pracownikowi: za co odpowiada i jakie decyzje podejmuje sam.",
       "dlaczego": "Wiadomo, dla kogo i w jakiej formie, więc tekst jest gotowy do użycia."
     }

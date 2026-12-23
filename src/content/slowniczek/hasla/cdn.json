@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona wolno się ładuje.",
+      "slabo": "zdjęcia produktów wolno się ładują klientom z zagranicy, co z tym zrobić?",
       "lepiej": "Jestem tech leadem sklepu, którego klienci mieszkają w kilku krajach i skarżą się na wolne zdjęcia produktów. Wyjaśnij, jak CDN skraca czas ładowania, i wypisz, które zasoby warto tam przenieść, a które lepiej zostawić na serwerze. Zakończ krótką listą rzeczy do sprawdzenia po wdrożeniu, na przykład zasady odświeżania kopii.",
       "dlaczego": "Podajesz problem i prosisz o kontrolę po wdrożeniu, więc nie kończy się na teorii."
     },
     {
-      "slabo": "Zmieniłem obrazek, a strona pokazuje stary.",
+      "slabo": "podmieniłem baner, a na stronie nadal widać stary, dlaczego?",
       "lepiej": "Mamy stronę za CDN i po podmianie baneru wciąż widać starą wersję. Wyjaśnij prostym językiem, dlaczego tak się dzieje, i podaj trzy sposoby wymuszenia nowej wersji, od najprostszego. Przy każdym dopisz, kiedy jest odpowiedni, bo odświeżanie całej sieci kosztuje.",
       "dlaczego": "Prosisz o kolejność i koszt, więc wybierasz właściwy sposób."
     }

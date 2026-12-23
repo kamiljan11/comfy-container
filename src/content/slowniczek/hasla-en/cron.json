@@ -8,12 +8,12 @@
   "przyAi": "An agent or a script from AI can run at fixed times, for example making a summary every night. That also means it can quietly break or cost money. Decide who checks that the task still works.",
   "prompty": [
     {
-      "slabo": "I want a report every week.",
+      "slabo": "how do I get a sales email sent to me every Monday?",
       "lepiej": "I run an online shop and every Monday morning I want to get an email with a summary of the last week's sales. Help me plan it: explain how to set up a task that runs on a schedule at eight on Mondays, and show the schedule entry with an explanation. First ask me which server it should run on.",
       "dlaczego": "You describe the goal and the rhythm, and having the AI ask about the server instead of guessing saves corrections."
     },
     {
-      "slabo": "Is the backup being made?",
+      "slabo": "how can I check the database really gets backed up every night?",
       "lepiej": "In my project there is supposedly a task that backs up the database every night, but nobody knows whether it works. Write me a short list of steps to check that this cron job is set up, when it last ran and whether the backup can be restored. I need plain language, because I'm not an administrator.",
       "dlaczego": "You ask for a check and state your level of knowledge, so the steps are doable."
     }

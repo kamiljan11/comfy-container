@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób logo na baner.",
+      "slabo": "czy małe logo PNG nada się na duży baner?",
       "lepiej": "Prowadzę warsztat samochodowy i zamawiam baner 3 na 1 metr. Mam logo tylko jako mały plik PNG. Wyjaśnij prostym językiem, czy da się je użyć na baner i co poprosić grafika, żeby mi przekazał. Dodaj krótką listę formatów plików, które powinienem dostać do druku.",
       "dlaczego": "Podajesz zastosowanie i rozmiar, więc AI wskazuje konkretne formaty."
     },
     {
-      "slabo": "Obraz z AI jest rozmyty.",
+      "slabo": "Obrazek z AI po wydrukowaniu wyszedł niewyraźny, jak to naprawić?",
       "lepiej": "Wygenerowałem w AI ilustrację na ulotkę A5, ale po wydrukowaniu jest niewyraźna. Nie znam się na grafice. Wyjaśnij, czy to kwestia rastra i rozmiaru, i podaj trzy sposoby poprawy: wygenerowanie w większej rozdzielczości, powiększenie programem do skalowania obrazów i przerysowanie jako grafikę wektorową. Przy każdym napisz, co daje i ile kosztuje.",
       "dlaczego": "Prosisz o porównanie sposobów z kosztem, więc możesz wybrać rozsądnie."
     }

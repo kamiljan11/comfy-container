@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Strona nie pobiera danych.",
+      "slabo": "zamiast cen na stronie mam pustą tabelę, jak to sprawdzić?",
       "lepiej": "Zrobiłem z AI stronę, która ma pokazywać aktualne ceny z mojego arkusza przez API. Zamiast cen widzę pustą tabelę. Wyjaśnij, jak otworzyć w przeglądarce zakładkę Network i znaleźć żądanie o ceny, oraz na co patrzeć: adres, kod statusu i treść odpowiedzi. Potem pomóż mi to zinterpretować, gdy wkleję te trzy rzeczy.",
       "dlaczego": "Prosisz o przeprowadzenie przez diagnozę i o interpretację, więc dostajesz proces, nie zgadywanie."
     },
     {
-      "slabo": "Co to jest request?",
+      "slabo": "wytłumacz, o co chodzi z kodami 200 i 500",
       "lepiej": "Jestem właścicielką biura podróży i rozmawiam z wykonawcą o połączeniu naszej strony z systemem rezerwacji. Mówi o żądaniach i odpowiedziach z kodami 200 i 500. Wyjaśnij to na przykładzie rezerwacji pokoju w hotelu: co jest żądaniem, co odpowiedzią i co oznaczają te dwa kody. Potem podaj trzy pytania, które warto zadać wykonawcy.",
       "dlaczego": "Prosisz o przykład z własnej branży i o pytania, więc rozmowa z wykonawcą jest łatwiejsza."
     }

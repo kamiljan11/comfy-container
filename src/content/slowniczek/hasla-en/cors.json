@@ -8,12 +8,12 @@
   "przyAi": "AI often suggests “turn off CORS” or allowing everyone. Ask it for a narrow rule: specific addresses and methods. Paste the exact error text from the console, because the diagnosis depends on it.",
   "prompty": [
     {
-      "slabo": "CORS error, fix it.",
+      "slabo": "my site can't get data from my API, CORS error, how to fix?",
       "lepiej": "My site on my own domain can't fetch data from my own API, and the browser console shows a CORS error (pasted below). Explain in plain language what is happening and show a fix on the server side that allows only my site. Add what CORS does not protect, because I want to know whether my API needs other safeguards too.",
       "dlaczego": "You ask for a narrow rule and give a reason, so the AI does not reach for allowing everyone."
     },
     {
-      "slabo": "Should I turn off CORS?",
+      "slabo": "can I just allow everyone in CORS so the error goes away?",
       "lepiej": "I was advised to set CORS to “everything allowed,” because then the error goes away. I own a small shop, and my API returns order data after login. Tell me what risk that carries and what a safer configuration is. Answer so that I can pass it on to the contractor.",
       "dlaczego": "You describe what data is in the API, so the risk assessment is concrete."
     }

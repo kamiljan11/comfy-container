@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Połącz moją stronę z kalendarzem.",
+      "slabo": "Jak sprawić, żeby rezerwacje ze strony same wpadały do kalendarza?",
       "lepiej": "Prowadzę salon fryzjerski i mam prostą stronę z formularzem rezerwacji. Zależy mi, żeby nowe rezerwacje same wpadały do mojego Kalendarza Google, bo teraz przepisuję je ręcznie. Wyjaśnij, jak to zrobić przez API, krok po kroku, prostym językiem, bez zakładania, że znam programowanie.",
       "dlaczego": "Cel i poziom wiedzy są jasne, więc instrukcja jest dopasowana do Ciebie."
     },
     {
-      "slabo": "Weź dane z tej strony.",
+      "slabo": "jak pobierać kursy walut na stronę, żeby nie przepisywać ręcznie?",
       "lepiej": "Pracuję nad stroną z kursami walut dla małej firmy. Zamiast przepisywać kursy ręcznie, chcę pobierać je automatycznie z publicznego API. Wskaż, jakie API z oficjalnym źródłem się do tego nadaje, i pokaż w kilku linijkach, jak pobrać dzisiejszy kurs euro. Dopisz, co zrobić, gdy API nie odpowie.",
       "dlaczego": "Konkretne zadanie i warunek błędu sprawiają, że przykład nadaje się do użycia."
     }

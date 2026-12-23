@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób kod QR do menu.",
+      "slabo": "chcę kod QR do menu w kawiarni, jak go zrobić?",
       "lepiej": "Prowadzę kawiarnię i chcę kod QR do menu na stolikach. Napisz, jak zrobić taki kod, który nie przestanie działać, gdy zmienię menu w przyszłości, i jak go przetestować przed drukiem. Wyjaśnij prostym językiem różnicę między kodem prowadzącym do pliku a kodem prowadzącym do strony, i co wybrać dla mnie.",
       "dlaczego": "Podajesz zastosowanie i problem zmian, więc dostajesz rozwiązanie na lata."
     },
     {
-      "slabo": "Czy ten kod jest bezpieczny?",
+      "slabo": "dostałem list z kodem QR do banku, czy skanować?",
       "lepiej": "Dostałem w liście kod QR z prośbą o zeskanowanie, żeby potwierdzić dane w banku. Wypisz, na co patrzeć, zanim zeskanuję, i jak sprawdzić adres, do którego prowadzi, zanim go otworzę. Podaj też, co zrobić, jeśli już wszedłem na stronę i wpisałem dane.",
       "dlaczego": "Pytasz o działanie przed i po incydencie, więc masz plan awaryjny."
     }

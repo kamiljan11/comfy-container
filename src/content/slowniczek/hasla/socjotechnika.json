@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten SMS to oszustwo?",
+      "slabo": "czy mogę kliknąć link z SMS-a o wstrzymanej paczce?",
       "lepiej": "Dostałem SMS, że paczka jest wstrzymana i mam dopłacić 1,50 zł pod podanym linkiem. Nie czekam na żadną paczkę. Wklejam treść niżej. Oceń, które elementy wiadomości wskazują na socjotechnikę, i napisz, co zrobić, jeśli już kliknąłem, a co, jeśli nie. Odpowiedz krótką listą dla osoby bez wiedzy technicznej.",
       "dlaczego": "Wklejasz treść i prosisz o wskazanie sygnałów, więc uczysz się je rozpoznawać."
     },
     {
-      "slabo": "Jak chronić rodziców przed oszustami?",
+      "slabo": "co zrobić, żeby rodzice nie dali się oszukać przez telefon?",
       "lepiej": "Moi rodzice mają ponad 70 lat i dostają telefony od osób podających się za bank i policję. Napisz mi jednostronicową ściągę, którą mogę wydrukować: pięć zasad, dwa zdania do powiedzenia, gdy ktoś naciska, i pomysł na hasło rodzinne na wypadek telefonu „od wnuka”. Pisz prostym językiem, krótkimi zdaniami, do druku dużą czcionką.",
       "dlaczego": "Opisujesz odbiorców i formę, więc dostajesz gotowy materiał do użycia."
     }

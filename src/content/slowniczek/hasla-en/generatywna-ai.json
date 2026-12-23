@@ -8,12 +8,12 @@
   "przyAi": "The tool produces content that sounds credible but that nobody has checked. That is why you always read and verify facts, numbers and code yourself before you use them.",
   "prompty": [
     {
-      "slabo": "Make me a logo.",
+      "slabo": "Come up with a logo for my bakery",
       "lepiej": "I run a small family bakery and I am starting a Facebook page. I want a logo that looks good in a small profile circle. Suggest three ideas in words: what is in the picture, what colors, what lettering. Two sentences per idea, in plain language, so I can choose before I order the drawing.",
       "dlaczego": "You give the goal and the form of the result, so the AI does not guess."
     },
     {
-      "slabo": "Write something about my company.",
+      "slabo": "Write a description of my hair salon for the website",
       "lepiej": "I am a hairdresser and I run a salon in a small town. I need a short description of the salon for the website, because clients check us online first. Write three different versions, each at most 3 sentences, in a warm tone, and I will pick the best one. Before you start, ask me for whatever you are missing.",
       "dlaczego": "You ask for several versions, because generative AI makes something a little different each time."
     }

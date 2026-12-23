@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wyślij mi wszystko.",
+      "slabo": "Daj mi wszystkie pliki strony w jednej paczce do pobrania",
       "lepiej": "Chcę dostać od AI cały zestaw plików mojej prostej strony do pobrania. Jestem właścicielem sklepu i nie programuję. Spakuj wszystko w jeden plik ZIP, jeśli możesz, a jeśli nie, napisz, jak sam mogę to zrobić. Na końcu opisz, jak rozpakować go na komputerze z Windowsem.",
       "dlaczego": "Prosisz o plan awaryjny i instrukcję rozpakowania, więc nie utkniesz."
     },
     {
-      "slabo": "Jak to wysłać mailem?",
+      "slabo": "zdjęcia nie mieszczą się w mailu, czy spakowanie ich pomoże?",
       "lepiej": "Mam folder z 40 zdjęciami produktów i chcę wysłać go grafikowi mailem, ale załącznik jest za duży. Wyjaśnij, czy ZIP pomoże, bo zdjęcia już są skompresowane, i podaj dwie inne drogi wysłania dużych plików. Napisz, co wybrać przy plikach rzędu 300 MB.",
       "dlaczego": "Podajesz liczby i prosisz o alternatywy, więc dostajesz realistyczne rozwiązanie."
     }

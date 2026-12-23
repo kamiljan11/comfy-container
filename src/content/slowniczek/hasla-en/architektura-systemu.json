@@ -7,12 +7,12 @@
   "przyAi": "You can ask AI to describe the architecture in its own words, or to draw a simple diagram, before it starts writing code. That way you notice wrong assumptions earlier, and every later conversation has the same plan to stick to.",
   "prompty": [
     {
-      "slabo": "How will it be built?",
+      "slabo": "Explain how the booking app in this description would be built",
       "lepiej": "I am talking with a software company about an appointment booking app and I am not technical. I have a description of the features in three sentences, which I paste below. Describe the proposed architecture in plain language: what parts it has and how they connect. Add a short text diagram and mark what the client can change later without a rebuild.",
       "dlaczego": "You give your level of knowledge and the form, so you get a description you can understand and check."
     },
     {
-      "slabo": "Why this way and not another?",
+      "slabo": "help me write up why we chose one application over several services",
       "lepiej": "I am an architect on a team, and we chose one database and one application instead of several services. Help me prepare a short record of the decision for the team: context, options considered, the choice and the consequences. I want a new person to understand in six months why we did it this way. One page at most, in points.",
       "dlaczego": "It is clear why the record exists and who it is for, so the AI shapes it for a future reader."
     }

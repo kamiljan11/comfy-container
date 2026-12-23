@@ -7,12 +7,12 @@
   "przyAi": "When AI proposes something you do not understand, ask for an analogy from your own field. With your own picture of how it works, it is easier to notice that something in the proposal is off.",
   "prompty": [
     {
-      "slabo": "Explain how it works.",
+      "slabo": "Explain message queues to me in plain words",
       "lepiej": "I'm the CEO of a small company, and the software agency we hired talks about message queues, and I can't picture them. Explain it through a comparison with something from daily life, for example a post office or a restaurant, and show what happens when one stage slows down. I want to be able to retell it to others after reading.",
       "dlaczego": "You ask for a comparison from daily life, so you build a picture in your head."
     },
     {
-      "slabo": "Why did something break?",
+      "slabo": "Why could the site have slowed down after the release?",
       "lepiej": "The team reported that the site slowed down after the release, and I do not understand why. Build me a simplified model of how a customer's request passes through the system: browser, server, database. Draw it in five steps and for each one write what could slow down.",
       "dlaczego": "You ask for a step-by-step model, so you can predict the source of the problem yourself."
     }

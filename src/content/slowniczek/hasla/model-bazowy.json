@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Na jakim modelu to stoi?",
+      "slabo": "o co spytać dostawcę asystenta AI o jego model?",
       "lepiej": "Rozważam zakup asystenta AI dla mojej firmy. Napisz 5 pytań o model bazowy do zadania dostawcy: który to model, kto go utrzymuje, gdzie trafiają nasze dane, co jeśli dostawca modelu zmieni cennik i czy da się zmienić model.",
       "dlaczego": "Pytania obejmują ryzyka zależności od cudzego modelu."
     },
     {
-      "slabo": "Porównaj modele bazowe.",
+      "slabo": "Jaki model bazowy wybrać do czatbota dla klientów?",
       "lepiej": "Wybieram model bazowy do czatbota obsługi klienta w małej firmie. Zależy mi na dobrej polszczyźnie i rozsądnej cenie. Zrób tabelę: kryterium, na co patrzeć, jak to sprawdzić na próbce 20 prawdziwych pytań. Najwyżej 6 wierszy.",
       "dlaczego": "Dajesz cel i format, więc dostajesz plan testu zamiast ogólnej listy."
     }

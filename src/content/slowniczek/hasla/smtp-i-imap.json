@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ustaw wysyłkę maili.",
+      "slabo": "jak zrobić, żeby wiadomości z formularza przychodziły na mojego maila?",
       "lepiej": "Moja strona w Next.js ma formularz kontaktowy i chcę, żeby wiadomości przychodziły na moją firmową skrzynkę. Opisz, co to jest SMTP i jakie dane muszę mieć od dostawcy poczty. Pokaż, jak je bezpiecznie przekazać w kodzie, bez wpisywania hasła na stałe. Nie wpisuję żadnych prawdziwych haseł w tym czacie.",
       "dlaczego": "Prosisz o wyjaśnienie, dane i bezpieczne przekazanie, więc dostajesz wzór bez ryzykownego hasła w kodzie."
     },
     {
-      "slabo": "Poczta nie loguje się w telefonie.",
+      "slabo": "Poczta firmowa w telefonie nie chce się zalogować",
       "lepiej": "Skonfigurowałem firmową pocztę w telefonie i dostaję błąd logowania do serwera przychodzącego. Używam IMAP. Wymień, co w ustawieniach IMAP i SMTP najczęściej bywa błędne: nazwa serwera, port, szyfrowanie, login. Przy każdym powiedz, jak to sprawdzić u dostawcy poczty.",
       "dlaczego": "Wiedząc, że używasz IMAP, AI zawęża sprawdzanie do właściwych ustawień."
     }

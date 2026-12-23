@@ -7,12 +7,12 @@
   "przyAi": "If a video or a voice asks for money or personal data, call a number you know or agree on a family password with your relatives. A realistic recording does not prove it is that person, because today such a voice can be faked.",
   "prompty": [
     {
-      "slabo": "Is this recording real?",
+      "slabo": "is this video with a doctor a deepfake, how can I tell?",
       "lepiej": "I got a video on my phone in which a well-known doctor recommends a supplement, and I feel something is off. List what to look at to spot a deepfake: the face, the voice, the lip movement and the source. I want a short list of five things I can check in a minute, in plain language.",
       "dlaczego": "You ask for a checklist, so you can use it right away."
     },
     {
-      "slabo": "How do I defend against scammers?",
+      "slabo": "How do I protect my mum from scammers who fake voices?",
       "lepiej": "My mother gets calls from people who pretend to be family members using an artificial voice. I want her to be able to protect herself. Write a one-page guide for her: how to spot a scammer, what question to ask to test the caller and whom to call. Use plain language and short sentences.",
       "dlaczego": "The reader and the format are clear, so the guide is ready to hand to your mother."
     }

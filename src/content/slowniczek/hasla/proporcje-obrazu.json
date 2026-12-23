@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób obraz produktu.",
+      "slabo": "zrób zdjęcie reklamowe pierścionka na relację",
       "lepiej": "Prowadzę sklep z ręcznie robioną biżuterią i potrzebuję zdjęcia reklamowego pierścionka na pionową relację w mediach społecznościowych. Proporcje 9:16. Pierścionek ma być na środku, a u góry zostaw wolne miejsce na napis. Tło jasne, ciepłe światło.",
       "dlaczego": "Podane proporcje i miejsce na napis dają kadr gotowy do publikacji."
     },
     {
-      "slabo": "Zrób baner.",
+      "slabo": "Zrób grafikę na górę strony gabinetu fizjoterapii",
       "lepiej": "Potrzebuję grafiki w proporcjach 16:9 na górę strony mojego gabinetu fizjoterapii. Po lewej ma być spokojne tło w kolorach zieleni, a po prawej zostaw puste miejsce na tekst. Napisz też, w jakich proporcjach przygotować tę samą grafikę na telefon.",
       "dlaczego": "Opisujesz miejsce użycia, więc AI układa kadr pod tekst."
     }

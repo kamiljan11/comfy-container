@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Na telefonie strona wygląda źle.",
+      "slabo": "popraw moją stronę, bo na telefonie wszystko się rozjeżdża",
       "lepiej": "Moja strona restauracji na telefonie ma za małe przyciski i tekst wychodzi poza ekran. Wklejam kod. Popraw ją tak, żeby układ dopasowywał się do szerokości ekranu: menu zwijane, przyciski co najmniej czterdzieści osiem pikseli i czytelny tekst. Na końcu wymień, co zmieniłeś.",
       "dlaczego": "Opisujesz objaw i wymagania, więc poprawki są mierzalne."
     },
     {
-      "slabo": "Zrób nowoczesną stronę.",
+      "slabo": "Zrób stronę studia jogi, która będzie dobrze wyglądać na telefonie",
       "lepiej": "Zbuduj stronę mojego studia jogi, która ma wyglądać dobrze na telefonie, tablecie i komputerze. Zacznij od widoku na telefon, potem rozszerzaj dla większych ekranów. Sprawdź układ dla trzech szerokości i opisz, co się zmienia. Prosty, spokojny wygląd, duże zdjęcia.",
       "dlaczego": "Wskazujesz urządzenia i kolejność prac, więc strona nie jest tylko wersją na komputer."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zbieramy dane klientów.",
+      "slabo": "O co zapytać prawnika w sprawie przechowywania danych klientów?",
       "lepiej": "Prowadzimy sklep i zbieramy dane klientów, ale nikt nie ustalił, jak długo je trzymamy. Przygotuj pytania do wykonawcy i prawnika o okres przechowywania oraz automatyczne usuwanie po jego upływie. Wypisz, jakie kategorie danych mamy ustalić, i oznacz, które wymagają decyzji prawnej.",
       "dlaczego": "Podział na kategorie i decyzje prawne porządkuje pracę."
     },
     {
-      "slabo": "Klient prosi o usunięcie danych.",
+      "slabo": "Klient chce usunięcia swoich danych, jak to zrobić?",
       "lepiej": "Klient poprosił o usunięcie swoich danych, a ja nie wiem, gdzie wszędzie one leżą. Opisz, jak usunąć dane jednego klienta z bazy, plików i kopii zapasowych oraz jak to potwierdzić. Przygotuj listę kroków, którą wykonawca może zastosować, i krótki wzór potwierdzenia dla klienta.",
       "dlaczego": "Lista kroków i potwierdzenie domykają sprawę po obu stronach."
     }

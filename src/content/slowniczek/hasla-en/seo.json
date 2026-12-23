@@ -8,12 +8,12 @@
   "przyAi": "An AI will quickly generate a lot of text for a site, but the amount of text does not improve your search position. What counts is content useful to people, not a mass of text, so check and fix each piece.",
   "prompty": [
     {
-      "slabo": "How do I get higher in Google?",
+      "slabo": "What can I do to get my website higher on Google?",
       "lepiej": "I run a car repair shop in a small town and I want local customers to find me in Google. Write me a simple plan for the first three months: five things to do on the website and in the Google business profile, each with a one-sentence reason. In plain language, with no promises that I will be first.",
       "dlaczego": "You ask for a plan with short reasons and no promises."
     },
     {
-      "slabo": "What is this SEO in the offer?",
+      "slabo": "What does “basic SEO optimisation” in a website offer actually mean?",
       "lepiej": "An offer for a website includes “basic SEO optimization”. Write a list of questions for the contractor to find out what exactly it covers: titles, descriptions, speed, sitemap, data for search engines, reports. For each item, add how I will check that it was done.",
       "dlaczego": "You ask for a checklist to verify the offer."
     }

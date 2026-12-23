@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Napisz plan awaryjny.",
+      "slabo": "co zrobić, jak padnie mi serwer sklepu internetowego?",
       "lepiej": "Prowadzę sklep internetowy zbudowany przez software house, utrzymanie jest u nich. Chcę zrozumieć, co się stanie, gdy padnie serwer lub baza. Napisz listę pytań do wykonawcy: gdzie są kopie, jak często, kto i w jakim czasie przywraca działanie oraz kiedy to ostatnio testowano. Do tego jednostronicowy plan dla mnie: co robię w pierwszej godzinie awarii.",
       "dlaczego": "Rola zamawiającego i prośba o pytania do wykonawcy dają coś, czym od razu można się posłużyć."
     },
     {
-      "slabo": "Ile możemy stracić danych?",
+      "slabo": "Ile danych możemy stracić przy awarii i co zapisać w umowie?",
       "lepiej": "Zamawiam system do zapisów na zajęcia. Wyjaśnij prostym językiem pojęcia RPO i RTO i zaproponuj dla mojego przypadku (około 300 zapisów miesięcznie, płatności zewnętrzne) rozsądne wartości do wpisania w umowie. Zaznacz, że to punkt wyjścia do rozmowy z wykonawcą.",
       "dlaczego": "Opis skali pozwala dobrać wartości, a zaznaczenie, że to punkt wyjścia, chroni przed braniem ich za gotowe ustalenia."
     }

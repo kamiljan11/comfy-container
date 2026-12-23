@@ -8,12 +8,12 @@
   "przyAi": "Before you commission a project that uses AI, collect examples of data, a description of the process and the expected result. At the workshop you will settle where AI will really help and where it is better to leave a human, and this reduces the pricing risk.",
   "prompty": [
     {
-      "slabo": "I want an order app.",
+      "slabo": "how do I prepare for a first workshop with developers?",
       "lepiej": "I want to prepare for a discovery workshop with a software company. I run a small catering company and I dream of an order app. Prepare a list of ten questions for me that will help me sort out who uses it, what they do today on paper, what is most important and what can wait.",
       "dlaczego": "You describe the company and the stage of the conversation, so the questions help with decisions."
     },
     {
-      "slabo": "What does the first stage look like?",
+      "slabo": "What should go into the first stage of the app?",
       "lepiej": "After the discovery workshop, the contractor proposes a first stage for a stated price. I am pasting the notes from the workshop. List what should go into the first stage and what to postpone, in two columns with a reason. I want the first stage to give a useful program, not half of everything.",
       "dlaczego": "The material from the workshop and the usefulness criterion make the split sensible."
     }

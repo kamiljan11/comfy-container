@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz skrypt w Pythonie.",
+      "slabo": "Napisz skrypt, który połączy mi dwie tabele z Excela",
       "lepiej": "Prowadzę sklep internetowy i co tydzień ręcznie łączę dwie tabele z Excela: zamówienia i listę klientów. Napisz skrypt w Pythonie, który zrobi to za mnie, i wytłumacz krok po kroku, jak go uruchomić na komputerze z Windowsem. Nie programuję, więc po każdym kroku napisz, co powinienem zobaczyć na ekranie.",
       "dlaczego": "Opisujesz konkretną czynność, system i swój poziom, więc dostajesz skrypt wraz z instrukcją uruchomienia."
     },
     {
-      "slabo": "Czemu to nie działa w Pythonie?",
+      "slabo": "mój skrypt w Pythonie wyrzuca błąd, pomóż go naprawić",
       "lepiej": "Dostałem od AI skrypt w Pythonie, który po uruchomieniu pokazuje komunikat o błędzie. Wklejam niżej cały skrypt i cały komunikat. Wyjaśnij prostym językiem, co poszło nie tak, i podaj poprawioną wersję. Na końcu napisz, jak mam sprawdzić, że działa na moich plikach.",
       "dlaczego": "Wklejasz kod i komunikat, więc AI diagnozuje prawdziwy błąd zamiast zgadywać."
     }

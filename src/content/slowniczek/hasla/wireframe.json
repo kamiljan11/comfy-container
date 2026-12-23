@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób układ strony.",
+      "slabo": "Zaproponuj układ strony głównej dla biura rachunkowego",
       "lepiej": "Prowadzę małe biuro rachunkowe i potrzebuję strony z ofertą, cennikiem i formularzem kontaktowym. Zaproponuj wireframe głównej strony: lista sekcji od góry do dołu, a w każdej jedno zdanie, co tam jest i po co. Zależy mi, żeby klient w trzy sekundy zrozumiał, co robimy i jak się skontaktować.",
       "dlaczego": "Podajesz cel strony i sposób użycia, więc układ jest uzasadniony."
     },
     {
-      "slabo": "Sprawdź szkice.",
+      "slabo": "czego brakuje w tych szkicach ekranów aplikacji?",
       "lepiej": "Poniżej opisuję szkice trzech ekranów aplikacji, którą zamawiam. Zadaj mi pytania o rzeczy, których w nich brakuje: stany błędów, ekran pusty, powrót do poprzedniego kroku. Potem napisz krótko, co poprawić przed zatwierdzeniem.",
       "dlaczego": "Prosisz o recenzję szkiców przed pracą programistów."
     }

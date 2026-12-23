@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czemu internet wolno wysyła?",
+      "slabo": "Mam szybki internet, a filmy wysyłają się godzinami, czemu?",
       "lepiej": "Wysyłam do chmury nagrania wideo ze szkoleń, każde około 2 GB, i trwa to bardzo długo. Mam łącze reklamowane jako 300 Mb/s. Wytłumacz prostym językiem, czym różni się pobieranie od wysyłania, co oznaczają megabity i megabajty i jak sprawdzić, jaką prędkość wysyłania faktycznie mam. Dodaj, co mogę zmienić w biurze.",
       "dlaczego": "Podajesz liczby i problem, więc dostajesz wyjaśnienie i krok do sprawdzenia."
     },
     {
-      "slabo": "Jakie łącze do biura?",
+      "slabo": "O co zapytać dostawcę internetu do biura na 12 osób?",
       "lepiej": "Mamy biuro z 12 osobami, które korzystają z wideorozmów i chmury. Pomóż mi przygotować pytania do dostawcy internetu o prędkość pobierania i wysyłania, o to, jaką prędkość gwarantuje w umowie, i o stały adres IP. Zakończ krótkim wyliczeniem, ile mniej więcej potrzeba na osobę, z zaznaczeniem, że to szacunek.",
       "dlaczego": "Prosisz o pytania do dostawcy, więc rozmowa jest konkretna."
     }

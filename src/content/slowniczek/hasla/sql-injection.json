@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy ten formularz jest bezpieczny?",
+      "slabo": "sprawdź, czy mój formularz jest odporny na SQL injection",
       "lepiej": "Jestem programistą i chcę sprawdzić, czy mój formularz jest odporny na SQL injection. Przejrzyj cały kod: gdzie tekst od użytkownika trafia do zapytań bazy? Popraw te miejsca na zapytania parametryzowane i wypisz, co zmieniłeś, plik po pliku.",
       "dlaczego": "Lista zmian plik po pliku ułatwia sprawdzenie poprawek."
     },
     {
-      "slabo": "Zrób wyszukiwarkę w bazie.",
+      "slabo": "zrób wyszukiwarkę produktów do sklepu odporną na SQL injection",
       "lepiej": "Zrób wyszukiwarkę produktów w naszym sklepie, która używa zapytań parametrycznych zamiast sklejania tekstu użytkownika w SQL. Dodaj test z wpisem zawierającym apostrof i słowa „DROP TABLE”, który potwierdzi, że wyszukiwarka je traktuje jako zwykły tekst.",
       "dlaczego": "Test z groźnym wpisem dowodzi, że zabezpieczenie działa."
     }

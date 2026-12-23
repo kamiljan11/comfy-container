@@ -8,12 +8,12 @@
   "przyAi": "Before building, ask AI to justify the choice of stack for your project. Also ask whether it is easy to find people who know these tools, because the cost of further work and upkeep depends on it.",
   "prompty": [
     {
-      "slabo": "What stack for my app?",
+      "slabo": "what should I use to build a yoga class booking app?",
       "lepiej": "I want to build a simple app for booking yoga classes: a calendar, customer login, online payment. I do not program, and a freelancer will take over the work later. Propose a tech stack, justify each choice in one sentence and point out what will be cheapest to maintain. At the end list the risks of this choice.",
       "dlaczego": "You say who will maintain the project, so the choice has a criterion."
     },
     {
-      "slabo": "Are Next.js and Supabase a good stack?",
+      "slabo": "are Next.js and Supabase any good for an order system?",
       "lepiej": "A software company proposed Next.js and Supabase for an order system for 20 employees. Explain in plain language what each of them does, what upsides and risks you see for a company our size and what I should ask the contractor before I sign the contract.",
       "dlaczego": "You get an assessment of the contractor's choice and a list of questions for the meeting."
     }

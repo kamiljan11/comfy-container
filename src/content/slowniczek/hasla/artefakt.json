@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz ogłoszenie o pracę.",
+      "slabo": "Napisz ogłoszenie, że szukam baristy do kawiarni",
       "lepiej": "Prowadzę kawiarnię na dwanaście miejsc i szukam baristy na część etatu. Przygotuj ogłoszenie jako osobny dokument w oknie obok, żebym mógł je poprawiać razem z Tobą. Ma mieć nagłówek, listę obowiązków, wymagania i miejsce na widełki wynagrodzenia, które podam po pierwszej wersji. Ton ciepły, bez korporacyjnych zwrotów, całość na jedną stronę.",
       "dlaczego": "Prosisz o osobny dokument i opisujesz jego wygląd, więc kolejne poprawki dotyczą jednego tekstu."
     },
     {
-      "slabo": "Zrób stronę.",
+      "slabo": "zrób mi stronę z cennikiem zabiegów fizjoterapii",
       "lepiej": "Jestem fizjoterapeutką i chcę zobaczyć, jak mogłaby wyglądać prosta strona z cennikiem moich zabiegów. Zrób ją jako artefakt, który od razu obejrzę w oknie obok: nagłówek z moim imieniem, trzy zabiegi z cenami i przycisk Umów wizytę. Kolory spokojne. To szkic do rozmowy z wykonawcą, a nie gotowa strona.",
       "dlaczego": "Mówisz, do czego służy wynik, więc AI nie buduje więcej, niż trzeba."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI can be one step in an automation, for example reading emails and sorting them. Start by describing the steps you do by hand today. Some steps are best left to fixed rules, not AI.",
   "prompty": [
     {
-      "slabo": "What can I automate?",
+      "slabo": "How can I stop retyping email orders into a spreadsheet?",
       "lepiej": "I run a small business and every week I retype orders from email into a spreadsheet. Lay out the process step by step and point out which steps a tool like n8n can automate and which still need a person. Format: table.",
       "dlaczego": "You describe a specific process, so you get a plan, not generalities."
     },
     {
-      "slabo": "App or automation?",
+      "slabo": "for orders, should we build an app or is simple automation enough?",
       "lepiej": "A software company proposes building an app to handle orders. List the arguments for and against it compared with a simple automation. I care about cost, time to launch and later maintenance. No more than 8 points.",
       "dlaczego": "You give criteria for the comparison, so you get a useful result."
     }

@@ -14,12 +14,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Serwer się nie włącza.",
+      "slabo": "mam komunikat, że port 3000 jest zajęty, co robić?",
       "lepiej": "Uruchamiam na swoim komputerze stronę zbudowaną z pomocą AI i dostaję komunikat, że port 3000 jest zajęty. Wklejam go niżej. Mam Windows. Wyjaśnij prostym językiem, co to znaczy, i pokaż, jak sprawdzić, który program używa tego portu. Podaj dwa wyjścia: zamknięcie tego programu albo uruchomienie mojej strony na innym porcie.",
       "dlaczego": "Podajesz system i oczekiwany wynik, więc dostajesz polecenia dopasowane do komputera."
     },
     {
-      "slabo": "Otwórz mi stronę.",
+      "slabo": "co to znaczy localhost:5173?",
       "lepiej": "W terminalu widzę napis, że moja strona działa pod adresem localhost:5173. Wyjaśnij, co oznaczają części tego adresu, w tym numer po dwukropku, i napisz, czy ktoś z mojej sieci domowej zobaczy tę stronę, czy tylko ja. Odpowiedz w trzech krótkich punktach.",
       "dlaczego": "Prosisz o rozbicie adresu na części i o jedno konkretne pytanie, więc odpowiedź jest zwięzła."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zintegruj sklep z księgowością.",
+      "slabo": "jak połączyć sklep z programem do księgowości?",
       "lepiej": "Mam sklep na jednej platformie i księgowość w innym programie. Chcę, żeby sprzedaże trafiały do księgowości bez ręcznego przepisywania. Opisz, jakie dane powinny płynąć i w którą stronę, jakie pytania zadać dostawcom obu programów o API i co się powinno stać, gdy zamówienie zostanie zwrócone. Pisz dla osoby nietechnicznej.",
       "dlaczego": "Wskazujesz oba systemy i przypadek zwrotu, więc dostajesz pytania do dostawców."
     },
     {
-      "slabo": "Czy integracja z CRM to duży projekt?",
+      "slabo": "O co pytać, zanim zamówię połączenie aplikacji z CRM?",
       "lepiej": "Software house zaproponował integrację naszej aplikacji z CRM. Chcę przed rozmową ocenić zakres. Wypisz pytania, które powinienem zadać, żeby wycena była uczciwa: ile rodzajów danych, jak często, co przy błędzie, kto utrzymuje połączenie. Dopisz, co zwykle powoduje wzrost kosztów.",
       "dlaczego": "Dostajesz listę pytań na spotkanie i kryteria oceny wyceny."
     }

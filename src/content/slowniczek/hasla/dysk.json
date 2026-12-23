@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Komputer mi wolno działa.",
+      "slabo": "laptop strasznie długo się włącza, czy wymienić dysk na SSD?",
       "lepiej": "Mam pięcioletni laptop z dyskiem HDD, system uruchamia się kilka minut. Pracuję w pakiecie biurowym i przeglądarce. Wyjaśnij prostym językiem, czy wymiana dysku na SSD ma sens, jak sprawdzić model dysku i co zrobić z danymi przed wymianą. Napisz też, czego nie mogę być pewien bez zajrzenia do mojego laptopa.",
       "dlaczego": "Podajesz wiek, typ dysku i sposób pracy, więc rada jest dopasowana."
     },
     {
-      "slabo": "Jak zabezpieczyć moje pliki?",
+      "slabo": "pomóż mi zrobić kopię zapasową firmowych dokumentów z laptopa",
       "lepiej": "Prowadzę jednoosobową firmę, wszystkie dokumenty mam na jednym dysku w laptopie. Ułóż prosty plan kopii zapasowych, który zrobię sama: co kopiować, gdzie (dysk zewnętrzny i usługa w chmurze), jak często i jak sprawdzić, że kopia się odtwarza. Pisz krótko, w punktach.",
       "dlaczego": "Opisujesz sytuację i prosisz o sprawdzenie odtwarzania, bo kopia bez testu nie daje pewności."
     }

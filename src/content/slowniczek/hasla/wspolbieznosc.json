@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Dwa zamówienia na ostatnią sztukę.",
+      "slabo": "dwie osoby kupiły ostatnią sztukę naraz, jak temu zapobiec?",
       "lepiej": "W naszym sklepie dwóch klientów kupiło ostatnią sztukę produktu w tej samej sekundzie, a stan magazynu pokazał minus jeden. Wyjaśnij, dlaczego tak się stało, i zaproponuj trzy sposoby zabezpieczenia: blokada, warunkowa aktualizacja i kolejka. Dla każdego opisz kompromis.",
       "dlaczego": "Podajesz realny przypadek i prosisz o kompromisy, więc wybór jest świadomy."
     },
     {
-      "slabo": "Błąd pojawia się tylko czasem.",
+      "slabo": "jak złapać błąd, który pojawia się tylko raz na jakiś czas?",
       "lepiej": "Mamy błąd, który występuje raz na kilkaset uruchomień i nie da się go odtworzyć. Podejrzewam problem ze współbieżnością. Wskaż, jak go wywołać w teście, na przykład uruchamiając operację równolegle wiele razy, i jak potwierdzić przyczynę. Podaj przykład w kodzie.",
       "dlaczego": "Prosisz o sposób wywołania błędu w teście, więc możesz go odtworzyć."
     },
     {
-      "slabo": "Czy wystarczy transakcja?",
+      "slabo": "czy transakcja wystarczy, żeby saldo się nie rozjechało?",
       "lepiej": "Mamy operację: odczyt salda, sprawdzenie i zapis nowego salda w transakcji. Wyjaśnij, czy to wystarczy przy równoległych żądaniach, i pokaż, jaki poziom izolacji lub blokadę dodać. Zakończ opisem scenariusza, w którym nadal mogłoby dojść do błędu.",
       "dlaczego": "Prosisz o scenariusz porażki, więc sprawdzasz granice rozwiązania."
     }

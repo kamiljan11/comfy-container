@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Strona nie działa.",
+      "slabo": "co znaczy błąd 404 na mojej stronie?",
       "lepiej": "Moja strona firmowa pokazuje po wejściu na podstronę z ofertą napis 404. Nie jestem programistą. Wyjaśnij, co ten kod oznacza, i podaj trzy najczęstsze przyczyny, od najprostszej. Dla każdej napisz, jak sprawdzić, czy to ona, bez zmieniania czegokolwiek.",
       "dlaczego": "Podajesz kod i poziom wiedzy, a prosisz o sprawdzenie bez zmian, więc nic nie psujesz."
     },
     {
-      "slabo": "Dostaję błąd 500.",
+      "slabo": "napisz do firmy od strony, że formularz pokazuje błąd 500",
       "lepiej": "Formularz na stronie mojej firmy po wysłaniu pokazuje błąd 500. Zgłaszam to firmie, która zrobiła stronę. Napisz krótką wiadomość do nich: co dokładnie zrobiłem (które pole, o której godzinie), co zobaczyłem i prośba o sprawdzenie zapisów błędów po ich stronie. Ton uprzejmy, najwyżej sześć zdań.",
       "dlaczego": "Kod, kroki i godzina pozwalają programiście znaleźć wpis w zapisie błędów."
     }

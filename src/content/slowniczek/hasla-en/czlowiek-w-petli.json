@@ -8,17 +8,17 @@
   "przyAi": "With AI this split is practical: let it prepare, and you approve sending, payment and deletion. Set this in your prompt and in the tool's permissions, because a plain “please ask first” is sometimes skipped.",
   "prompty": [
     {
-      "slabo": "Reply to customers for me.",
+      "slabo": "reply to my customers on these emails",
       "lepiej": "I run a small business and get dozens of questions from customers. Prepare draft replies to the emails pasted below, but do not send anything. With each draft, mark anything you are unsure about, so I can approve or fix it. Polite tone, four sentences at most.",
       "dlaczego": "You say who approves, so the AI prepares and the decision stays with you."
     },
     {
-      "slabo": "Clean up this folder.",
+      "slabo": "tidy up my project files folder for me",
       "lepiej": "I have a folder with a hundred project files and I want to tidy it. First propose a plan: which files to move and which you think can be deleted, in a table with the reason. Do not delete or move anything until I write which items I accept. I don't want anything important to be lost.",
       "dlaczego": "You separate the plan from the execution, so irreversible steps wait for your consent."
     },
     {
-      "slabo": "Do it automatically.",
+      "slabo": "how do I automate making customer offers with AI?",
       "lepiej": "On my team there is a process in which an AI generates offers for customers, and I want to automate it. Propose at which steps a person should stay: which decisions are risky and which are routine. Answer in a table: step, who does it, why. I assume payments and sending to the customer always need approval.",
       "dlaczego": "You name in advance what needs approval, so the AI plans around it."
     }

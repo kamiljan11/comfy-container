@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy potrzebujemy SSO?",
+      "slabo": "czy warto wprowadzić w firmie jedno logowanie do wszystkich aplikacji?",
       "lepiej": "Mamy w firmie 40 osób i 6 różnych aplikacji, w każdej inne hasło. Prowadzę administrację. Opisz w 6 punktach korzyści i koszty wdrożenia SSO oraz kiedy jest to opłacalne. Prostym językiem.",
       "dlaczego": "Podajesz skalę, więc opłacalność jest policzalna."
     },
     {
-      "slabo": "O co zapytać software house?",
+      "slabo": "klient chce SSO w aplikacji, o co zapytać programistów?",
       "lepiej": "Klient wymaga, aby nasza aplikacja obsługiwała SSO. Jestem właścicielem małej firmy IT. Napisz 5 pytań, które zadam zespołowi: jaki standard, kto utrzymuje, co z użytkownikami spoza firmy i ile to zajmie.",
       "dlaczego": "Pytania obejmują koszt i wsparcie."
     }

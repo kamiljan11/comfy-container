@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodajmy jeszcze tylko jedną funkcję.",
+      "slabo": "Napisz maila do wykonawcy z pytaniem o koszt nowej funkcji",
       "lepiej": "Prowadzę projekt strony ze software housem i co tydzień dokładam „małą” prośbę. Zależy mi, żeby nie przekroczyć budżetu. Napisz do nich maila z prośbą o oszacowanie nowej funkcji i pokazanie, co to zmienia w terminie i cenie, zanim zdecyduję. Uprzejmie, do pięciu zdań.",
       "dlaczego": "Prosisz o wpływ na termin i cenę, więc decyzja o dodatku jest świadoma."
     },
     {
-      "slabo": "Projekt się wydłuża.",
+      "slabo": "Projekt nam się wydłużył o dwa miesiące, co z tym zrobić?",
       "lepiej": "Nasz projekt jest o dwa miesiące do tyłu i mam wrażenie, że zakres rósł. Wklejam niżej pierwotny zakres i listę dodanych rzeczy. Porównaj je, wskaż, co zostało dołożone, i zaproponuj, co wyciąć lub przenieść na później, żeby zmieścić się w terminie. Odpowiedz tabelą.",
       "dlaczego": "Podajesz zakres pierwotny i obecny, więc porównanie pokazuje dokładnie, co urosło."
     }

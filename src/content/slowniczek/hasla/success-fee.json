@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zapłacimy procent od sprzedaży.",
+      "slabo": "co wpisać w umowie, gdy agencja bierze procent od sprzedaży?",
       "lepiej": "Rozważam umowę z agencją na stronę sklepu, w której część wynagrodzenia to procent od sprzedaży. Zależy mi, żeby obie strony były chronione. Wypisz, co trzeba ustalić: co liczy się jako sprzedaż, od jakiej kwoty, na jak długo, jak jest mierzona i co przy braku wyników. Odpowiedz listą.",
       "dlaczego": "Prosisz o elementy do ustalenia, więc nie zostawiasz luk w umowie."
     },
     {
-      "slabo": "Czy to się opłaca?",
+      "slabo": "lepiej płacić agencji stałą kwotę czy procent od sprzedaży?",
       "lepiej": "Agencja proponuje 5 tysięcy złotych miesięcznie albo 10 procent od sprzedaży z ich kampanii. Moja sprzedaż z reklam to średnio 40 tysięcy miesięcznie. Porównaj oba warianty w trzech scenariuszach: słabym, średnim i dobrym. Pokaż w tabeli, który wychodzi taniej, i na co uważać.",
       "dlaczego": "Podajesz liczby i prosisz o scenariusze, więc możesz porównać koszty."
     }

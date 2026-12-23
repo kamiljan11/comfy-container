@@ -16,13 +16,13 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Przeanalizuj ten plik.",
+      "slabo": "Przeanalizuj sprzedaż mojego sklepu z tego Excela",
       "lepiej": "Wgrywam plik Excel ze sprzedażą mojego sklepu z ostatnich 12 miesięcy (kolumny: data, produkt, ilość, cena). Prowadzę sklep sam i chcę wiedzieć, które trzy produkty dają największy przychód i czy sprzedaż ma wzorzec sezonowy. Policz to kodem, pokaż wykres miesięczny i tabelę top 3, a na końcu wypisz założenia, które przyjąłeś o danych.",
       "dlaczego": "Prosisz o liczenie kodem i o założenia, więc możesz sprawdzić, jak powstał wynik."
     },
     {
-      "slabo": "Wyczyść te dane.",
-      "lepiej": "Prowadzę małą hurtownię i w pliku CSV mam listę klientów z powtarzającymi się wpisami i różnymi zapisami tego samego miasta. Znajdź duplikaty, ujednolić nazwy miast i zapisz wynik jako nowy plik, a oryginał zostaw bez zmian. Przed zmianami pokaż mi 10 przykładowych poprawek, żebym zatwierdził sposób działania.",
+      "slabo": "usuń powtórki z listy klientów w pliku CSV",
+      "lepiej": "Prowadzę małą hurtownię i w pliku CSV mam listę klientów z powtarzającymi się wpisami i różnymi zapisami tego samego miasta. Znajdź duplikaty, ujednolij nazwy miast i zapisz wynik jako nowy plik, a oryginał zostaw bez zmian. Przed zmianami pokaż mi 10 przykładowych poprawek, żebym zatwierdził sposób działania.",
       "dlaczego": "Prosisz o próbkę poprawek przed zmianą, więc zatwierdzasz metodę, zanim dane zostaną zmienione."
     }
   ],

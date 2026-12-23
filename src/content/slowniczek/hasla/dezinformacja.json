@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to prawda?",
+      "slabo": "czy to fałszywka? wklejam wiadomość o zmianie przepisów",
       "lepiej": "Dostałem na grupie w komunikatorze wiadomość o rzekomej zmianie przepisów, którą wklejam niżej. Chcę wiedzieć, czy to może być fałszywka, zanim przekażę ją rodzinie. Wskaż, co w niej budzi podejrzenia (brak źródła, emocjonalny język, ponaglanie), i podaj, w jakich oficjalnych miejscach mogę sprawdzić to sam. Nie rozstrzygaj za mnie, jeśli nie masz pewności.",
       "dlaczego": "Prosisz o wskazanie sygnałów i miejsc sprawdzenia, a AI nie musi udawać, że zna odpowiedź."
     },
     {
-      "slabo": "Napisz post o tym, że to działa.",
+      "slabo": "napisz post o nowej akcji naszego stowarzyszenia",
       "lepiej": "Prowadzę stronę lokalnego stowarzyszenia i chcę napisać post o nowej akcji. Użyj tylko faktów, które podam niżej, i oznacz miejsca, gdzie brakuje mi daty lub liczby, zamiast je zgadywać. Post ma mieć około 800 znaków i spokojny ton. Dzięki temu nie opublikujemy niczego, czego nie da się potwierdzić.",
       "dlaczego": "Ograniczasz AI do podanych faktów, więc nie dopisze przekonującego zmyślenia."
     }

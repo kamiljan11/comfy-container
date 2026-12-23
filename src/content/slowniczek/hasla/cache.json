@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona jest wolna, przyspiesz ją.",
+      "slabo": "strona sklepu długo ładuje listę produktów, jak to przyspieszyć?",
       "lepiej": "Mam stronę sklepu, na której lista produktów liczy się z bazy przy każdym wejściu i trwa to trzy sekundy. Zaproponuj, co warto zapamiętać w pamięci podręcznej, na jak długo i jak pokazywać klientom świeże ceny. Zależy mi, żeby klienci nigdy nie widzieli cen starszych niż godzina. Odpowiedz w tabeli: dane, czas życia, ryzyko.",
       "dlaczego": "Podajesz granicę świeżości danych, więc AI dobiera czas życia kopii z sensem."
     },
     {
-      "slabo": "Zmieniłem cenę, a strona pokazuje starą.",
+      "slabo": "Zmieniłem cenę w panelu, czemu na stronie dalej jest stara?",
       "lepiej": "Zmieniłem cenę produktu w panelu, ale strona nadal pokazuje starą przez kilka minut. Podejrzewam cache. Wyjaśnij mi prostym językiem, dlaczego tak się dzieje, i podaj trzy sposoby, żeby zmiany były widoczne od razu. Przy każdym napisz, ile dodatkowej pracy wymaga. Najwyżej po dwa zdania.",
       "dlaczego": "Opisujesz objaw i prosisz o opcje z kosztem, więc możesz wybrać z głową."
     }

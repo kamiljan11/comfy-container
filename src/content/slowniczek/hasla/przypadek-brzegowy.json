@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to na pewno działa?",
+      "slabo": "Jak przetestować formularz rezerwacji stolików, żeby nic go nie wysypało?",
       "lepiej": "Prowadzę restaurację i AI napisało mi kod formularza rezerwacji stolików. Wypisz dziesięć przypadków brzegowych, które mogą go zepsuć: np. rezerwacja o północy, 0 osób, bardzo duża grupa, ten sam stolik rezerwowany w tej samej sekundzie. Przy każdym napisz, co powinno się wtedy stać, żebym mogła to sprawdzić.",
       "dlaczego": "Prosisz o oczekiwany wynik przy każdym przypadku, więc możesz go sprawdzić."
     },
     {
-      "slabo": "Napisz testy.",
+      "slabo": "napisz testy do funkcji liczącej rabat w sklepie",
       "lepiej": "Prowadzę sklep internetowy i mam funkcję liczącą rabat: 10 procent przy zamówieniu za co najmniej 200 zł. Wklejam kod niżej. Napisz testy, które obejmują przypadki brzegowe, na przykład dokładnie 200 zł, 199,99 zł, pusty koszyk i ujemną cenę, i opisz prostym językiem, co sprawdza każdy test. Chcę wiedzieć, czy rabat nie naliczy się błędnie.",
       "dlaczego": "Podajesz konkretną regułę i prosisz o opis testów, więc rozumiesz, co jest sprawdzane."
     }

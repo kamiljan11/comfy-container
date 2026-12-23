@@ -14,12 +14,12 @@
   "przyAi": "The assistant draws on your documents, so the quality of its answers depends on how well your files are organized and on what you point to. Point to a specific file or thread, and check numbers and quotes before you send the result on.",
   "prompty": [
     {
-      "slabo": "Summarize this email.",
+      "slabo": "Sum up this long email thread about the delayed rollout",
       "lepiej": "I am a department manager and I came back from vacation to an email thread of 40 messages about a delayed rollout. Summarize it for me in five points: what was agreed, who is responsible for what, what the deadlines are and what is waiting for my decision. Keep it brief, because I have a meeting in 10 minutes.",
       "dlaczego": "You give the situation and what the summary should contain, so you get a useful shortcut."
     },
     {
-      "slabo": "Do something with this spreadsheet.",
+      "slabo": "what does this sales spreadsheet for my shop show?",
       "lepiej": "I run a small shop, and in a spreadsheet I have its monthly sales for the last two years. Point out in which months sales grew fastest and which products are selling worse and worse. Give the result in three sentences and show which cells I should look at to check it, because I want to verify the numbers before I show them to my partner.",
       "dlaczego": "You ask for the cells, so you can verify the numbers."
     }

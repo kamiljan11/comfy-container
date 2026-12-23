@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób rabat dla stałych klientów.",
+      "slabo": "zrób rabat w koszyku dla stałych klientów",
       "lepiej": "Prowadzę sklep z kawą i chcę automatycznie naliczać rabat w koszyku. Zasady: klient z kontem i co najmniej trzema zamówieniami dostaje 10 procent, pozostali nic. Zapisz to jako warunek jeśli/w przeciwnym razie i wypisz przypadki graniczne, na przykład dokładnie trzy zamówienia albo brak konta. Najpierw pokaż listę przypadków, potem kod.",
       "dlaczego": "Podajesz reguły i prosisz o przypadki graniczne, więc nic nie zostaje w domyśle."
     },
     {
-      "slabo": "Co robi ten kod?",
+      "slabo": "Wytłumacz mi po ludzku, co robi ten kod.",
       "lepiej": "Nie jestem programistką, prowadzę biuro rachunkowe. Wklejam fragment kodu z naszego formularza zgłoszeń i chcę zrozumieć, jakie są w nim warunki. Opisz każde „jeśli” zwykłym zdaniem po polsku, w formie listy: kiedy zadziała i co się wtedy stanie. Na końcu napisz, czy jest przypadek, którego kod nie obsługuje.",
       "dlaczego": "Prosisz o zwykłe zdania i o luki, więc dostajesz zrozumienie i kontrolę naraz."
     }

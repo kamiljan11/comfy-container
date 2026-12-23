@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcemy, żeby AI pisało jak my.",
+      "slabo": "chcemy, żeby AI odpisywało klientom w naszym stylu, od czego zacząć?",
       "lepiej": "Prowadzimy mały sklep internetowy i mamy 300 maili do klientów, które uważamy za wzorowe. Zależy nam, żeby AI odpowiadało w tym samym tonie. Porównaj w tabeli trzy drogi: instrukcja w prompcie z kilkoma przykładami, RAG i fine-tuning. Przy każdej podaj, co trzeba przygotować i kiedy ma sens.",
       "dlaczego": "Prosisz o porównanie opcji z kryteriami, więc nie dostajesz jednej odpowiedzi na ślepo."
     },
     {
-      "slabo": "Ile kosztuje fine-tuning?",
+      "slabo": "o co zapytać firmę, która proponuje fine-tuning dla czatbota?",
       "lepiej": "Rozmawiam z software housem, który proponuje fine-tuning modelu dla naszego czatbota. Napisz mi listę pytań, które mam zadać, żebym zrozumiał koszt: skąd wezmą dane do nauki, kto je sprawdza, co się dzieje, gdy wyjdzie nowy model, i czym to się różni od RAG. Prostym językiem, w punktach.",
       "dlaczego": "Dostajesz gotowe pytania na spotkanie, a nie ogólny wykład."
     }

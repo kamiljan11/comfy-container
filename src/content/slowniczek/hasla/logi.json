@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Strona wczoraj nie działała.",
+      "slabo": "czemu moja strona wczoraj nie działała? wklejam logi",
       "lepiej": "Moja strona firmowa przestała działać wczoraj około 14:00 na pół godziny. Wklejam niżej fragment logów z tego czasu. Wskaż, co wydarzyło się tuż przed awarią, jaka jest najbardziej prawdopodobna przyczyna i czego jeszcze brakuje w logach, żeby mieć pewność. Prosty język, najwyżej osiem zdań.",
       "dlaczego": "Podajesz godzinę i logi, więc analiza jest oparta na faktach."
     },
     {
-      "slabo": "Czy logujemy zbyt dużo?",
+      "slabo": "logi zajmują za dużo miejsca, co z nimi zrobić?",
       "lepiej": "Nasza aplikacja zapisuje tyle logów, że nikt ich nie czyta, a rachunek za miejsce rośnie. Zaproponuj, co zostawić (błędy, ważne zdarzenia), co ograniczyć i na jakim poziomie ustawić szczegółowość. Uwzględnij, żeby w logach nie lądowały dane osobowe klientów. Odpowiedz tabelą.",
       "dlaczego": "Cel i ograniczenie dotyczące danych osobowych są podane, więc zasady logowania są praktyczne."
     }

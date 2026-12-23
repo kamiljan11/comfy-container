@@ -7,17 +7,17 @@
   "przyAi": "AI readily proposes such a ready-made backend and generates code for it. Check who has access to the data, because wrongly set permissions expose it to everyone.",
   "prompty": [
     {
-      "slabo": "Add login to the app.",
+      "slabo": "add email and password login with Supabase",
       "lepiej": "I am building a class signup app and I want to add email and password login in Supabase. Write the code and explain the setup step by step. Make sure each user sees only their own signups, and describe how to test this with two accounts.",
       "dlaczego": "The goal and the privacy condition are stated, so the AI handles data access."
     },
     {
-      "slabo": "Where is our data?",
+      "slabo": "Where is my customer data in a Supabase app?",
       "lepiej": "A contractor gave me an app built on Supabase and I want to know where the customer data sits. Explain in plain language what a project in Supabase is, how to check the region and who has access. Add five questions for the contractor about backups and moving the project to my account.",
       "dlaczego": "You take the owner's view, so the questions are about control of the data."
     },
     {
-      "slabo": "Users see other people's data.",
+      "slabo": "users can see other people's orders in Supabase, how to fix?",
       "lepiej": "In our Supabase app, a user sees other people's orders. Explain what Row Level Security is and how to turn it on for the orders table so everyone sees only their own. Write the rule in SQL and a test that checks it. Say what not to touch in production without a database backup.",
       "dlaczego": "You describe a serious symptom and ask for a test, so the fix comes with proof."
     }

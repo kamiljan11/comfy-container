@@ -8,12 +8,12 @@
   "przyAi": "AI will come up with several variants of a title or a button, but it cannot tell you which will work better. A test on visitors settles that, so ask for variants and then compare them in a test with a reasonable number of visits.",
   "prompty": [
     {
-      "slabo": "Which button is better?",
+      "slabo": "how do I find out which button text works better?",
       "lepiej": "I run a course website and I am deciding on the button text: Sign up or See the syllabus. We get about 300 visits a week. Plan an A/B test: exactly what to compare, which number to measure, how long to run it and when to consider the result reliable. Also say what to do if there is too little traffic.",
       "dlaczego": "You give the traffic, so the plan accounts for the fact that with few visits you have to wait longer."
     },
     {
-      "slabo": "Does this result mean anything?",
+      "slabo": "version B got one more sign-up than A, is it better?",
       "lepiej": "Version A had 8 sign-ups out of 200 visitors (4 percent), version B had 9 sign-ups out of 200 visitors (4.5 percent). Explain in plain language whether I can call B better, and what would have to change for me to be sure. Suggest how not to be fooled by chance differences.",
       "dlaczego": "You give the numbers and ask for the conditions for certainty, so you get an honest assessment."
     }

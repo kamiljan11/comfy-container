@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dlaczego AI zużywa tyle prądu?",
+      "slabo": "po co firmom od AI tyle prądu?",
       "lepiej": "Czytam w wiadomościach, że firmy od AI budują wielkie centra danych. Wyjaśnij prostym językiem, po co im tyle energii: co dokładnie robi komputer, gdy odpowiada na moje pytanie, i czemu trenowanie modelu to co innego niż zadawanie pytań. Podaj, które liczby warto sprawdzić w źródłach, bo nie chcę powtarzać nieprawdziwych cyfr.",
       "dlaczego": "Prosisz o mechanizm i o ostrożność z liczbami, więc odpowiedź nie sypie niezweryfikowanymi cyframi."
     },
     {
-      "slabo": "Gdzie są moje dane w chmurze?",
+      "slabo": "gdzie trafiają firmowe dokumenty, które streszcza nam AI?",
       "lepiej": "Firma używa narzędzia AI w chmurze do streszczania dokumentów. Napisz mi listę pytań do dostawcy o centra danych: w jakim kraju przetwarzają dane, czy mogę wybrać region, kto ma do nich dostęp i jak długo je przechowują. Dodaj, gdzie w dokumentach dostawcy szukać odpowiedzi.",
       "dlaczego": "Dostajesz konkretną listę pytań do dostawcy."
     }

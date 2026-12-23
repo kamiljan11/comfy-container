@@ -7,12 +7,12 @@
   "przyAi": "AI will write posts and ads, but it doesn't know your audience. Give it the goal, the target group and the tone, and if you are building a site, say from the start that it should measure visits, so you don't have to add that later.",
   "prompty": [
     {
-      "slabo": "Build the site and we'll add the texts.",
+      "slabo": "How do I sort out website texts and photos with the marketing team?",
       "lepiej": "I'm ordering a company website from a web agency, and our marketing department is responsible for the content. I want to avoid getting blocked. Write a collaboration schedule as a table: who delivers what (texts, photos, logo), by when and who approves. No more than seven rows.",
       "dlaczego": "You show the split of roles and deadlines, so nobody waits for anybody."
     },
     {
-      "slabo": "It should sell well.",
+      "slabo": "what should a cosmetics shop website look like so it sells?",
       "lepiej": "I run a store with natural cosmetics and I'm ordering a new website. Goal: more orders from women aged 30 to 45. Write a brief for marketing and the web agency: who we are speaking to, what we promise, what the tone should be and which three elements of the page will affect sales the most.",
       "dlaczego": "You give the audience and the goal, so the brief is specific, not vague."
     }

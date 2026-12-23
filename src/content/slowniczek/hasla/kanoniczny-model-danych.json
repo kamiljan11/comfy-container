@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Połączcie sklep z księgowością.",
+      "slabo": "jak połączyć sklep z programem księgowym, żeby potem dodać CRM?",
       "lepiej": "Jestem architektem w firmie, która łączy sklep z programem księgowym i w planach ma jeszcze CRM. Zanim zbudujesz integrację, opisz wspólny model klienta i zamówienia, do którego tłumaczą się wszystkie systemy. Zmapuj pola ze sklepu i księgowości na ten model w tabeli i zaznacz pola bez odpowiednika.",
       "dlaczego": "Wspólny model powstaje przed integracją, więc kolejne systemy dopinasz łatwiej."
     },
     {
-      "slabo": "Dodajemy trzeci system.",
+      "slabo": "czy dodanie CRM do naszej integracji to dużo pracy?",
       "lepiej": "Mamy sklep i księgowość połączone przez wspólny model danych, a teraz dochodzi CRM. Policz, ile zmian wymaga dodanie trzeciego systemu przy modelu kanonicznym, a ile byłoby przy łączeniu każdego z każdym. Odpowiedz w tabeli, żebym mógł pokazać zarządowi różnicę w pracy.",
       "dlaczego": "Porównanie dwóch podejść w liczbach przekonuje decydentów."
     },
     {
-      "slabo": "Pole nazywa się inaczej w każdym systemie.",
+      "slabo": "jak ujednolicić pola, które każdy system nazywa inaczej?",
       "lepiej": "W sklepie pole nazywa się „telefon”, w CRM „numer kontaktowy”, a w księgowości „tel.”. Zrób tabelę: pole w sklepie, pole w CRM, pole w modelu wspólnym i reguła konwersji (format numeru). Oznacz pola bez odpowiednika, bo o nich muszę zdecydować.",
       "dlaczego": "Prosisz o regułę konwersji, więc znikają niejasności w formatach."
     }

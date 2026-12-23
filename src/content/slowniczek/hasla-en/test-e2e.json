@@ -8,12 +8,12 @@
   "przyAi": "AI can write code that passes its own small tests and still does not let anyone place an order. Ask for a test of the main user flow and run it before you accept the app.",
   "prompty": [
     {
-      "slabo": "Check that the shop works.",
+      "slabo": "write a test that checks people can buy something in my shop",
       "lepiej": "I run an online shop built with AI help. Write an end-to-end test that goes to the site, adds a product to the cart, fills in the details and reaches the order confirmation screen without a real payment. The reason: I want to be sure that after every change a customer can still buy. Explain how to run it.",
       "dlaczego": "You name the single most important flow and the reason, so the test protects what brings in money."
     },
     {
-      "slabo": "My e2e test passes sometimes and fails sometimes.",
+      "slabo": "why does my test pass one time and fail the next?",
       "lepiej": "My end-to-end test sometimes passes and sometimes fails, with no changes to the code. I paste the test and two error messages below. List the possible causes, for example waiting too briefly for the page to load or a dependence on data, and give a fix for each. Stability matters to me more than speed.",
       "dlaczego": "You say what matters more, so the fixes go toward stability."
     }

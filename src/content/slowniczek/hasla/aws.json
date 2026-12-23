@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wdróż to na AWS.",
+      "slabo": "Ile kosztuje trzymanie małej aplikacji na AWS i za co się płaci?",
       "lepiej": "Jestem właścicielem małej firmy i mój software house zaproponował hosting aplikacji na AWS. Aplikacja ma około stu użytkowników dziennie. Wyjaśnij prostym językiem, co zwykle wchodzi w skład takiego wdrożenia (serwer, baza, pliki), z czego będą się składać miesięczne koszty i o co zapytać wykonawcę, żeby nie było niespodzianek na fakturze.",
       "dlaczego": "Skala i prośba o pytania do wykonawcy dają listę do rozmowy, a nie tylko definicję."
     },
     {
-      "slabo": "Co to jest S3?",
+      "slabo": "co to jest to S3 i czy pliki są tam bezpieczne?",
       "lepiej": "W wymaganiach IT klienta czytam, że pliki mają trafiać do S3 w regionie Frankfurt. Jestem project managerem i nie jestem technikiem. Wyjaśnij, czym jest S3, dlaczego region ma znaczenie dla danych klientów z UE i jakie trzy pytania zadać zespołowi, żeby upewnić się, że pliki nie są publicznie dostępne.",
       "dlaczego": "Podajesz rolę i konkretny zapis z wymagań, więc dostajesz pytania do własnego projektu."
     }

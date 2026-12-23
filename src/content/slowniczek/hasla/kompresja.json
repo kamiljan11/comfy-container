@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Plik jest za duży.",
+      "slabo": "jak zmniejszyć zdjęcie faktury, bo plik jest za duży?",
       "lepiej": "Chcę wgrać do czatu zdjęcie faktury, ale plik jest za duży. Nie znam się na obróbce zdjęć. Podaj proste sposoby zmniejszenia rozmiaru na telefonie lub komputerze i napisz, jak sprawdzić, że tekst na fakturze jest dalej czytelny. Wynik daj w trzech krokach.",
       "dlaczego": "Dodajesz wymóg czytelności tekstu, więc kompresja nie zepsuje zdjęcia."
     },
     {
-      "slabo": "Strona wolno się wczytuje.",
+      "slabo": "jak przyspieszyć stronę ze zdjęciami bez utraty jakości?",
       "lepiej": "Moja strona z galerią wczytuje się wolno, bo zdjęcia mają po kilka megabajtów. Prowadzę pracownię fotograficzną i zależy mi na jakości. Wyjaśnij różnicę między kompresją stratną i bezstratną i zaproponuj ustawienia, które zmniejszą pliki przy niewidocznej dla oka stracie jakości.",
       "dlaczego": "Podajesz priorytet jakości, więc AI dobiera kompromis zamiast największej kompresji."
     }

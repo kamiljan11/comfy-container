@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI to build an app with payments, say what you sell: digital content or physical items. That decides whether payment should go through the store, a payment gateway, or both.",
   "prompty": [
     {
-      "slabo": "Add payments to the app.",
+      "slabo": "how do I charge a monthly fee in a language learning app?",
       "lepiej": "I'm building a language course app where the user buys a monthly subscription. Explain whether payment must go through in-app purchase in the App Store and Google Play, what that means for the price because of the commission, and what to check in the stores' current terms. Instead of rates from memory, tell me where to find them.",
       "dlaczego": "You ask for sources and the effect on price instead of numbers from memory."
     },
     {
-      "slabo": "Why does the user see a paid feature?",
+      "slabo": "someone got a refund but still has paid features, why?",
       "lepiej": "The app has in-app purchase, and reports say some people keep access after getting a refund. Describe how the stores tell the server about refunds and cancellations and how the server should react. Give the result as a checklist for the developer, where each item has a short reason.",
       "dlaczego": "You describe the problem and ask for a list with reasons, so the developer gets concrete tasks."
     }

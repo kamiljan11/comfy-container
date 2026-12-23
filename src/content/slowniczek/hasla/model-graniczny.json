@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jaki model jest najlepszy?",
+      "slabo": "Czy do mojego sklepu potrzebuję najmocniejszego modelu AI?",
       "lepiej": "Prowadzę sklep internetowy i używam AI do opisów produktów oraz odpowiedzi dla klientów. Wyjaśnij, czym różni się model graniczny od mniejszych modeli i do których zadań z mojej listy warto użyć mocniejszego, a do których wystarczy tańszy. Zadania: opisy produktów, tłumaczenia, analiza reklamacji. Podaj krótką tabelę z rekomendacją i uzasadnieniem.",
       "dlaczego": "Podajesz zadania, więc dostajesz dopasowanie zamiast ogólnego „bierz najmocniejszy”."
     },
     {
-      "slabo": "Co to frontier model?",
+      "slabo": "Co to znaczy frontier model?",
       "lepiej": "Czytam o regulacjach dotyczących AI i widzę pojęcie „frontier model”. Wyjaśnij je w pięciu zdaniach osobie bez wiedzy technicznej: co oznacza, kto go używa i dlaczego dla takich modeli bywają osobne zasady. Zaznacz, co jest umowne lub sporne, bo chcę dobrze powtórzyć to na spotkaniu zespołu.",
       "dlaczego": "Prosisz o zaznaczenie tego, co sporne, więc nie powtórzysz uproszczenia jako faktu."
     }

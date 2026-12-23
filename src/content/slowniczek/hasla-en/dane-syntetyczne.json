@@ -8,12 +8,12 @@
   "przyAi": "When testing an app with AI, do not paste real customers' data. Ask for made-up data in the same format. Remember that rare cases from real life may not appear in it and need separate checking.",
   "prompty": [
     {
-      "slabo": "Give me test data.",
+      "slabo": "generate fake orders so I can test my clothing shop",
       "lepiej": "I'm building an online clothing shop and want to test the cart and the orders panel. Generate 30 made-up orders in CSV format: realistic local names, addresses with invented street names, different payment statuses and a few orders with errors, for example an empty address. The reason: I don't want to use real customers' data.",
       "dlaczego": "You give the format, the number and the reason, so the data is useful and safe."
     },
     {
-      "slabo": "Make data for training a model.",
+      "slabo": "make up more accounting office customer questions based on these",
       "lepiej": "I'm building a chatbot for an accounting office and have only 20 real customer questions. Based on them, write 50 new questions on similar topics and in different tones, from polite to upset. Mark them as made up, because I will evaluate the chatbot on real questions, and the made-up ones will serve only as extra trials.",
       "dlaczego": "You separate made-up data from real data, so the evaluation is not distorted."
     }

@@ -7,12 +7,12 @@
   "przyAi": "When a request is repeated, a system without this property can charge a payment twice. When AI writes order or payment handling, ask it to make sure a repeat does no harm.",
   "prompty": [
     {
-      "slabo": "The customer got two emails.",
+      "slabo": "A customer gets the order confirmation twice, how do I fix it?",
       "lepiej": "My system sends an order confirmation, and when it retried after an error, the customer got two emails. Design this operation to be idempotent: introduce an order identifier that blocks the repeat. Show the solution in pseudocode and describe what happens when the request arrives three times.",
       "dlaczego": "You ask for a scenario with a repeat, so you check whether the solution works."
     },
     {
-      "slabo": "The payment was charged twice.",
+      "slabo": "how do I stop a payment being charged twice?",
       "lepiej": "I am an architect and a customer reported being charged twice for the same order while on a weak signal. Propose an idempotency key for the payment request and point out where to generate it and how long to store it. I want a list of three edge cases that need to be tested.",
       "dlaczego": "You give a real incident and ask for edge cases, so you get a test plan."
     }

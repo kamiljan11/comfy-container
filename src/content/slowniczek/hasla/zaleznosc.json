@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zainstaluj, co trzeba.",
+      "slabo": "czy potrzebuję nowych pakietów do formularza zapisu na newsletter?",
       "lepiej": "Buduję z AI prostą stronę z formularzem zapisu na newsletter. Zanim dodasz nowy pakiet, napisz, jaki problem rozwiązuje, czy da się to zrobić bez niego i czy jest popularny oraz aktualnie rozwijany. Chcę mieć jak najmniej cudzych pakietów, bo będę musiał pilnować ich aktualizacji.",
       "dlaczego": "Prosisz o uzasadnienie każdego pakietu, więc lista zależności zostaje krótka."
     },
     {
-      "slabo": "Czy to bezpieczne?",
+      "slabo": "jak sprawdzić, czy pakiety w projekcie nie mają dziur?",
       "lepiej": "Dostałem od zespołu projekt i w pliku z listą pakietów jest ich kilkadziesiąt. Nie jestem programistą. Wyjaśnij, jak sprawdzić, czy któryś ma znaną lukę bezpieczeństwa albo jest porzucony, i jakie polecenie to robi. Wynik chcę dostać jako krótką listę: pakiet, problem, co zrobić.",
       "dlaczego": "Opisujesz skąd masz projekt i jaki kształt ma mieć wynik, więc dostajesz listę do działania."
     }

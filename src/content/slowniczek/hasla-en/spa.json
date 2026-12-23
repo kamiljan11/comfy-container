@@ -8,12 +8,12 @@
   "przyAi": "AI often builds sites as single-page apps because it is a popular pattern. If you care about search visibility or a fast first load, ask directly how it was solved.",
   "prompty": [
     {
-      "slabo": "I want a smooth website.",
+      "slabo": "should the customer panel work without the page reloading?",
       "lepiej": "I am building a panel for my company's customers and I want moving between screens to be smooth, with no reloading. Explain whether a single-page app is a good choice, and compare it in a table with an ordinary website: speed, search ranking, complexity. Add a recommendation for a panel that requires login.",
       "dlaczego": "You give the use and the criteria, so the recommendation fits a panel."
     },
     {
-      "slabo": "The page loads slowly.",
+      "slabo": "How can we make our app open faster the first time?",
       "lepiej": "Our single-page app takes a few seconds to load on the first visit because the code bundle is many megabytes. Suggest three ways to shorten the time, for example splitting the code into parts. For each one, say in one sentence what I gain and how much work it takes.",
       "dlaczego": "You describe the cause and ask for the cost of each option, so you can choose."
     }

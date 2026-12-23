@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten mail jest prawdziwy?",
+      "slabo": "mail z banku każe potwierdzić dane, czy to prawdziwe?",
       "lepiej": "Dostałem maila rzekomo od mojego banku z prośbą o potwierdzenie danych w ciągu 24 godzin. Niczego w nim nie kliknąłem. Niżej wklejam jego treść bez odnośników. Oceń, które elementy wyglądają na phishing, a które mogłyby być prawdziwe, i opisz, jak sprawdzić sprawę w banku bez używania odnośnika z maila. Odpowiedz w pięciu punktach.",
       "dlaczego": "Prosisz o ocenę i bezpieczny sposób sprawdzenia, więc dostajesz kroki, a nie sam werdykt."
     },
     {
-      "slabo": "Zrób szkolenie o phishingu.",
+      "slabo": "zrób krótkie szkolenie o phishingu dla biura rachunkowego",
       "lepiej": "Prowadzę biuro rachunkowe z ośmioma pracownikami, którzy nie są informatykami. Przygotuj 15-minutowe szkolenie o phishingu: trzy realistyczne przykłady wiadomości z naszej branży, opisane jako ćwiczeniowe, z wyjaśnieniem, co zdradza oszustwo, a potem pięć zasad do wydrukowania na jednej kartce. Ton spokojny, bez straszenia.",
       "dlaczego": "Podajesz odbiorców, czas i ton, więc materiał nadaje się do użycia od razu."
     }

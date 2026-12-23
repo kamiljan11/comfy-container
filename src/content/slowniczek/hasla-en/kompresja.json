@@ -8,12 +8,12 @@
   "przyAi": "Chat apps have file size limits, so a compressed file fits more easily. With photos containing text to read, too much compression can make the result worse, so check that the text is still legible.",
   "prompty": [
     {
-      "slabo": "The file is too big.",
+      "slabo": "how do I shrink an invoice photo because the file is too big?",
       "lepiej": "I want to upload a photo of an invoice to a chat, but the file is too big. I don't know much about editing photos. Give simple ways to reduce the size on a phone or computer, and tell me how to check that the text on the invoice is still readable. Give the result in three steps.",
       "dlaczego": "You add a requirement that the text stays readable, so compression won't ruin the photo."
     },
     {
-      "slabo": "The page loads slowly.",
+      "slabo": "how do I speed up a photo website without losing quality?",
       "lepiej": "My gallery page loads slowly because the photos are several megabytes each. I run a photo studio and care about quality. Explain the difference between lossy and lossless compression and propose settings that will shrink the files with a loss of quality the eye can't see.",
       "dlaczego": "You state that quality is the priority, so the AI picks a compromise and not the strongest compression."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile to będzie kosztować?",
+      "slabo": "jak się zabezpieczyć w umowie, gdy płacę za godziny?",
       "lepiej": "Wykonawca proponuje rozliczenie Time & Material, a ja boję się o budżet. Napisz zapisy do umowy: miesięczny limit godzin, raport z przepracowanych godzin i moje prawo do zatrzymania prac po przekroczeniu limitu. Zapisy mają być krótkie, w punktach, do pokazania prawnikowi.",
       "dlaczego": "Limit i raport ograniczają ryzyko budżetu."
     },
     {
-      "slabo": "Wolimy stałą cenę.",
+      "slabo": "co trzeba ustalić, żeby wykonawca zrobił projekt za stałą cenę?",
       "lepiej": "Wykonawca proponuje Time & Material, a ja wolę stałą cenę. Wypisz, co musi być ustalone z góry (zakres, kryteria odbioru, założenia), żeby ten projekt dało się rozliczyć jako Fixed Price. Zaznacz, które punkty mogę przygotować sam, a które wymagają fazy Discovery.",
       "dlaczego": "Wskazujesz, co przygotować, więc widzisz drogę do stałej ceny."
     }

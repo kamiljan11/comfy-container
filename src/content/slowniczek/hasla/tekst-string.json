@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyskoczył błąd: expected string.",
+      "slabo": "formularz wyrzuca błąd „expected string”, o co chodzi?",
       "lepiej": "Buduję prosty formularz zamówień i po wysłaniu pojawia się błąd „expected string”. Wklejam niżej cały komunikat i fragment kodu, który przetwarza pole z numerem telefonu. Wyjaśnij prostym językiem, co znaczy ten błąd, i pokaż poprawkę. Chcę też wiedzieć, jak sprawdzić, że działa.",
       "dlaczego": "Dajesz komunikat i kod, a prosisz o wyjaśnienie i sprawdzenie, więc dostajesz poprawkę, którą możesz zweryfikować."
     },
     {
-      "slabo": "Dlaczego zero z numeru zniknęło?",
+      "slabo": "czemu po imporcie numery telefonów tracą zero na początku?",
       "lepiej": "W arkuszu z klientami numery telefonu zaczynające się od zera tracą je po zaimportowaniu do aplikacji. Jestem właścicielem małej firmy i nie znam się na programowaniu. Wyjaśnij, czy chodzi o różnicę między liczbą a tekstem, i opisz kroki naprawy tak, żebym wykonał je sam. Na końcu napisz, jak sprawdzić jeden rekord.",
       "dlaczego": "Podajesz objaw i prosisz o kroki, więc AI wyjaśnia różnicę między liczbą a tekstem na Twoim przykładzie."
     }

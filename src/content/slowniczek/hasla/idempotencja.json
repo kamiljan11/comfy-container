@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Klient dostał dwa maile.",
+      "slabo": "Klient dostaje potwierdzenie zamówienia dwa razy, jak to naprawić?",
       "lepiej": "Mój system wysyła potwierdzenie zamówienia, a przy ponownej próbie po błędzie klient dostał dwa maile. Zaprojektuj tę operację tak, by była idempotentna: wprowadź identyfikator zamówienia, który blokuje powtórkę. Pokaż rozwiązanie w pseudokodzie i opisz, co się stanie, gdy żądanie dojdzie trzykrotnie.",
       "dlaczego": "Prosisz o scenariusz z powtórką, więc sprawdzasz, czy rozwiązanie działa."
     },
     {
-      "slabo": "Płatność została pobrana dwa razy.",
+      "slabo": "co zrobić, żeby płatność nie pobrała się dwa razy?",
       "lepiej": "Jestem architektem i klient zgłosił, że przy słabym zasięgu został obciążony dwa razy za to samo zamówienie. Zaproponuj klucz idempotencji dla żądania płatności i wskaż, gdzie go generować i jak długo przechowywać. Zależy mi na liście trzech przypadków brzegowych, które trzeba przetestować.",
       "dlaczego": "Podajesz realny incydent i prosisz o przypadki brzegowe, więc dostajesz plan testów."
     }

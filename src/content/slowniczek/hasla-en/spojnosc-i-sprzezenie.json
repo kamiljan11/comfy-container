@@ -7,12 +7,12 @@
   "przyAi": "AI code can be tangled: one small change touches many places. Ask for the parts to be separate and each to do one thing, because then later requests to AI break less and cost less.",
   "prompty": [
     {
-      "slabo": "Add this to the system.",
+      "slabo": "add discounts to the order system",
       "lepiej": "I am a programmer adding a discount feature to an order system. Before you write code, say which module it should go in so that cohesion stays high and coupling with other parts stays low. Describe the proposed place, the dependencies and one risk in four sentences.",
       "dlaczego": "You name the criterion, so the AI plans the structure before it writes code."
     },
     {
-      "slabo": "This file does everything.",
+      "slabo": "how do I split this file into smaller modules?",
       "lepiej": "In our project one file calculates prices, sends emails and saves data. I am pasting it below. Propose a split into smaller modules by cohesion: what should be together and what apart. Make a table: fragment, new module, what it depends on. Make code changes only after I approve.",
       "dlaczego": "The splitting criterion and the approval step keep the refactoring under control."
     }

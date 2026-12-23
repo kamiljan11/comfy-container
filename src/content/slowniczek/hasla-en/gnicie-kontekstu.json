@@ -8,12 +8,12 @@
   "przyAi": "In a long conversation the AI starts to lose earlier decisions even though the limit has not been exceeded. When you notice the answers losing sharpness, ask for a summary and start a new chat.",
   "prompty": [
     {
-      "slabo": "Why did the AI get confused?",
+      "slabo": "summarize what we agreed, I want to move to a new chat",
       "lepiej": "I have been working with AI on a training plan for three hours, and the latest answers ignore what we agreed at the start. Write me a short summary of our decisions in bullet points: the goal, the group, the time and the topics I ruled out. I will paste it into a new chat, so it must stand alone and be clear without the rest of the conversation.",
       "dlaczego": "You ask for a stand-alone summary for a new chat, so the context is fresh and short."
     },
     {
-      "slabo": "How long should I talk to AI?",
+      "slabo": "why do your answers get worse in a long chat?",
       "lepiej": "I often hold one very long conversation with AI about several matters at once. Explain what happens to answer quality in long conversations, and give three rules for when to start a new chat and when to continue. Add one example from working on a document.",
       "dlaczego": "You ask for rules with an example, so you get a practical habit and not a generality."
     }

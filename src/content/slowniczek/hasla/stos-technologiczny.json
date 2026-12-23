@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaki stack do mojej aplikacji?",
+      "slabo": "w czym zrobić aplikację do rezerwacji zajęć jogi?",
       "lepiej": "Chcę zbudować prostą aplikację do rezerwacji zajęć jogi: kalendarz, logowanie klientek, płatność online. Nie programuję, a pracę dalej przejmie freelancer. Zaproponuj stos technologiczny, uzasadnij każdy wybór jednym zdaniem i wskaż, co będzie najtańsze w utrzymaniu. Na końcu wymień ryzyka tego wyboru.",
       "dlaczego": "Podajesz, kto będzie utrzymywał projekt, więc wybór ma kryterium."
     },
     {
-      "slabo": "Czy Next.js i Supabase to dobry stack?",
+      "slabo": "czy Next.js i Supabase nadają się na system zamówień?",
       "lepiej": "Software house zaproponował nam Next.js i Supabase do systemu zamówień dla 20 pracowników. Wyjaśnij mi prostym językiem, za co odpowiada każde z nich, jakie widzisz plusy i ryzyka dla firmy naszej wielkości oraz o co powinienem zapytać wykonawcę, zanim podpiszę umowę.",
       "dlaczego": "Dostajesz ocenę wyboru wykonawcy i listę pytań na spotkanie."
     }

@@ -7,12 +7,12 @@
   "przyAi": "Ask AI to break a project into stages and to add a checkable completion condition to each. Then you know whether a stage is truly finished and not just looking that way.",
   "prompty": [
     {
-      "slabo": "Set the milestones.",
+      "slabo": "how do I split a website project into stages I pay for?",
       "lepiej": "I am commissioning a booking website and have a contractor for four months. Propose five milestones, each with one sentence on how I will know it has been reached. Reason: I want to tie installment payments to them and be sure I pay for something I can see.",
       "dlaczego": "You ask for a criterion for each milestone, so the contract wording can be checked."
     },
     {
-      "slabo": "The contractor is late.",
+      "slabo": "write a message to a contractor who is running late on our project",
       "lepiej": "The contractor has reported a delay at the second milestone of our project. Help me write a short message to them: ask about the cause, the effect on later stages, and a new date with a reason. Tone polite and factual. I want to avoid accusations, because this working relationship is meant to continue.",
       "dlaczego": "You give the tone and the goal, so the message is factual and does not harm the relationship."
     }

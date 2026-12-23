@@ -7,12 +7,12 @@
   "przyAi": "When an AI returns data as name-value pairs, for example in JSON, you can check right away whether the field names and values are what you expected. Give the AI the exact names of the fields it should return.",
   "prompty": [
     {
-      "slabo": "Save the customer's data.",
+      "slabo": "how do I store customer data in Python?",
       "lepiej": "I am learning to program and I want to store a customer's data in code: first name, last name, city and age. Show it to me as a Python dictionary and explain in plain language what keys and values are. Add how to read the city and how to change the age. At most ten sentences.",
       "dlaczego": "You ask for an example and an explanation on your own data, so it is easier to remember."
     },
     {
-      "slabo": "I don't understand this file.",
+      "slabo": "what's in this settings file and what can I change?",
       "lepiej": "I got a settings file in JSON format from a programmer and I do not know what is in it. I am pasting it below. Explain in plain language what the individual keys and values mean, and point out which of them I can safely change myself. Answer with a table.",
       "dlaczego": "You ask to tell apart what you may change, so you will not break the settings."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Asking for live updates complicates the system, and AI will usually do it without asking about the cost. First decide whether a delay of 10 to 20 seconds is a problem, because checking at intervals is often simpler and cheaper.",
   "prompty": [
     {
-      "slabo": "I want everything to be live.",
+      "slabo": "Does everything in a restaurant app need to refresh live?",
       "lepiej": "I have an app for managing restaurant orders, and I'm wondering which views really need to refresh live. Make a table: view, whether it needs real-time, why. I want to avoid overpaying for a solution I don't need.",
       "dlaczego": "You state the goal of saving money, so AI separates what is needed from what is not."
     },
     {
-      "slabo": "Notifications should appear right away.",
+      "slabo": "how do I make notifications show up without refreshing the page?",
       "lepiej": "In a React app I want a new notification to appear for the user without a page refresh. Suggest a solution with WebSockets or a subscription to database events, pick one and justify it in two sentences. Add what happens when the connection drops.",
       "dlaczego": "You ask for a choice with a reason and for a failure scenario."
     }

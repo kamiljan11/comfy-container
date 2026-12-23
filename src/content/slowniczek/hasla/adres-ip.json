@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak zablokować IP?",
+      "slabo": "ktoś ciągle próbuje się logować do mojego sklepu, jak zablokować IP?",
       "lepiej": "Prowadzę mały sklep internetowy i w panelu hostingu widzę, że ktoś wielokrotnie próbuje zalogować się z jednego adresu IP. Wyjaśnij zwykłym językiem, co to znaczy i czy zablokowanie tego adresu coś da. Podaj, gdzie w typowym panelu hostingu szuka się takiej opcji i jakie są inne zabezpieczenia, na przykład silniejsze hasło. Nie znam się na sieciach, więc używaj prostych słów.",
       "dlaczego": "Opisujesz sytuację i swój poziom wiedzy, więc dostajesz odpowiedź na miarę."
     },
     {
-      "slabo": "Dodaj mnie do białej listy.",
+      "slabo": "Programista chce mój adres IP, jak go sprawdzić?",
       "lepiej": "Programista poprosił mnie o adres IP, żeby dodać mnie do listy dozwolonych w panelu firmowym. Pracuję z domu, a internet mam od zwykłego operatora. Wyjaśnij, jak sprawdzić swój adres zewnętrzny, dlaczego może się zmieniać i co powinnam mu napisać, żeby nie blokowało mnie po każdej zmianie. Podaj gotowy krótki tekst wiadomości.",
       "dlaczego": "Wspominasz o pracy z domu, więc AI uwzględnia zmienność adresu."
     }

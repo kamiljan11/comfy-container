@@ -8,12 +8,12 @@
   "przyAi": "AI can build an app, but it cannot pass the store review for you. Ask for a list of store requirements for your type of app and check it against the official rules.",
   "prompty": [
     {
-      "slabo": "How do I put my app in the store?",
+      "slabo": "How do I get my app into the App Store and Google Play?",
       "lepiej": "I built a simple mobile app for class sign-ups with the help of AI, and I want to publish it in the Apple and Google stores. I'm not a developer. List what I need to prepare (accounts, descriptions, screenshots, privacy policy), in what order, and what most often causes a rejection. Mark which points I must verify in the official rules.",
       "dlaczego": "Asking for the order and for the points to verify in the official rules protects you from outdated advice."
     },
     {
-      "slabo": "The app was rejected.",
+      "slabo": "Apple rejected my app, what do I need to fix?",
       "lepiej": "Apple rejected my app with the message I paste below. Explain in plain language what the message means, what I can fix myself and what needs a developer, and how to write a short reply to the reviewer. A good result is a list of fixes and a draft reply.",
       "dlaczego": "The pasted message and the split between what you do and what a developer does make it easier to act."
     }

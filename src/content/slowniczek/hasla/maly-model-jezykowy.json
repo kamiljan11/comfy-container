@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy mały model wystarczy?",
+      "slabo": "Czy mały model AI wystarczy do sortowania maili?",
       "lepiej": "Prowadzę biuro obsługi klienta i chcę automatycznie sortować maile na: reklamacje, pytania o cenę i inne. Wyjaśnij, czy do tego wystarczy mały model językowy, czy potrzebny jest duży. Zaproponuj, jak sprawdzę to w jeden dzień na 50 prawdziwych mailach i jaki odsetek poprawnych wyników uznam za wystarczający.",
       "dlaczego": "Pytasz o konkretne zadanie i o test, więc zamiast opinii masz sposób sprawdzenia."
     },
     {
-      "slabo": "Co to jest model mini?",
+      "slabo": "Czym różni się wersja mini od pro w czacie?",
       "lepiej": "W menu mojego czatu widzę wersje „mini” i „pro”. Jestem copywriterką. Wyjaśnij, czym te wersje się różnią i do której pasują zadania z mojej pracy: hasła reklamowe, długie artykuły, poprawa literówek. Odpowiedz tabelą i zaznacz, że nazwy wersji u różnych firm znaczą różne rzeczy.",
       "dlaczego": "Ostrzeżenie o różnych nazwach chroni przed założeniem, że „mini” zawsze znaczy to samo."
     }

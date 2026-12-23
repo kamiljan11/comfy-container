@@ -8,12 +8,12 @@
   "przyAi": "AI often starts instructions with “install Node.js.” Ask which version is needed, and check yours with the command node -v, because a mismatched version is a common cause of errors when starting a project.",
   "prompty": [
     {
-      "slabo": "npm doesn't work.",
+      "slabo": "the terminal says it doesn't know the npm command, what do I do?",
       "lepiej": "I'm trying to run a site project from AI and the terminal says the command npm does not exist. I use Windows and I'm a beginner. Explain whether that means I don't have Node.js, how to check, and how to install the right version from the official site. Describe the steps one by one and tell me how I will know it worked.",
       "dlaczego": "You give the system and your level, so the steps fit and can be verified."
     },
     {
-      "slabo": "Do I need a server?",
+      "slabo": "My backend is supposed to be in Node.js, is that a good idea?",
       "lepiej": "The software company building my store proposes a backend in Node.js. I'm the owner of an online store. Explain in plain language what that means, what the advantages and risks of this technology are, and what questions to ask the contractor about upkeep and updates. The answer should be short, up to one page.",
       "dlaczego": "You ask for advantages, risks and questions, so you can talk to the contractor as a partner."
     }

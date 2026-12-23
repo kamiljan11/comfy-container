@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile to będzie kosztować?",
+      "slabo": "jak zaplanować wydatki na aplikację do rezerwacji?",
       "lepiej": "Chcę zamówić aplikację do rezerwacji wizyt dla mojego gabinetu. Mam na to około 40 tys. zł i chcę zacząć od najważniejszych funkcji. Podziel moje pomysły na trzy grupy: konieczne na start, ważne, odłożymy na później. Dopisz, o co zapytać wykonawców, żeby zmieścić się w kwocie i nie dostać niespodzianek.",
       "dlaczego": "Podajesz kwotę i cel, więc dostajesz podział zakresu, a nie ogólnik."
     },
     {
-      "slabo": "Co poza ceną strony?",
+      "slabo": "Jakie koszty dojdą po zrobieniu sklepu internetowego?",
       "lepiej": "Dostałem wycenę 30 tys. zł za sklep internetowy. Wypisz koszty, które pojawią się poza tą kwotą po wdrożeniu: hosting, licencje, poprawki, opłaty za płatności i inne. Dla każdego powiedz, czy zwykle jest jednorazowy, czy powtarzalny, i o co zapytać wykonawcę, żeby to policzyć.",
       "dlaczego": "Prosisz o rozdzielenie kosztów jednorazowych i stałych, więc planujesz cały budżet."
     }

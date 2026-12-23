@@ -7,12 +7,12 @@
   "przyAi": "AI can drop someone else's code snippet into your code or suggest a library without mentioning its terms. If you use it in a business, check the license, and for images and text from AI, check the tool's rules.",
   "prompty": [
     {
-      "slabo": "Can I use this photo from a website?",
+      "slabo": "can I use a picture from the internet on my website?",
       "lepiej": "I have a small business website and I want to use a photo I found online. Explain in plain language how to check what license the photo is under, whether I can use it commercially and whether I have to credit the author. I want to avoid legal claims, so also add a list of three sources of safe photos.",
       "dlaczego": "The goal and the risk are named, so the answer is practical."
     },
     {
-      "slabo": "Who will own the code?",
+      "slabo": "who will own the app I'm ordering from a software house?",
       "lepiej": "I'm ordering an app from a software company and I want to know who will own it after the project. Prepare questions for the contractor and wording for the contract: after payment, is the code ours or do we only have a license, on what terms, and what licenses do the libraries used have. Write it as a short list that I will show to a lawyer.",
       "dlaczego": "The questions and the contract wording reach the lawyer in a ready form."
     }

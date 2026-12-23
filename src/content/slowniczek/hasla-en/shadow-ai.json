@@ -8,12 +8,12 @@
   "przyAi": "Before you paste anything from work into a chat, check the company rules and your account settings. Ask which tool is approved. If there is none, instead of hiding your use of AI, ask for clear rules.",
   "prompty": [
     {
-      "slabo": "Summarize this contract.",
+      "slabo": "summarise my contract with a client",
       "lepiej": "I work at a small company and I want to summarize a customer contract with AI. Before I paste the text, tell me which data I should remove or replace with placeholders (names, amounts, addresses) so that I do not reveal anything confidential in a chat on my personal account. Then show me how to prepare the version to paste.",
       "dlaczego": "You first ask for rules to protect the data, and only then for the summary."
     },
     {
-      "slabo": "Write an AI policy for the company.",
+      "slabo": "Write rules on using AI for my company's employees",
       "lepiej": "I own a company with ten employees and I see people using AI chats on personal accounts. Write a one-page set of rules: what may be pasted, what may not, which tool is approved and whom to ask when in doubt. The tone should be calm, without scaring anyone, because I want people to follow it.",
       "dlaczego": "You describe the company, the goal and the tone, so the document is useful and not only a list of bans."
     }

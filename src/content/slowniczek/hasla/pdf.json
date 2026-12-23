@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podsumuj tę umowę.",
+      "slabo": "streść mi umowę najmu lokalu z tego PDF",
       "lepiej": "Wgrywam umowę najmu lokalu w formacie PDF. Jestem właścicielem małej firmy i nie jestem prawnikiem. Wypisz w punktach: kwoty, terminy, okres wypowiedzenia i kary. Przy każdym punkcie podaj numer strony, na której to znalazłeś, żebym mógł sprawdzić w dokumencie. To tylko pomoc w czytaniu, ostateczne decyzje skonsultuję z prawnikiem.",
       "dlaczego": "Prosisz o numery stron, więc łatwo sprawdzisz każdy punkt w dokumencie."
     },
     {
-      "slabo": "Zrób z tego PDF.",
+      "slabo": "jak zapisać ofertę dla klienta jako PDF?",
       "lepiej": "Przygotowałem w czacie ofertę dla klienta i chcę ją wysłać jako PDF. Jestem freelancerem i zależy mi na schludnym wyglądzie. Jeśli możesz utworzyć PDF, zrób go z nagłówkiem, tabelą cen i stopką. Jeśli nie, poprowadź mnie, jak zapisać tekst jako PDF z edytora, krok po kroku.",
       "dlaczego": "Podajesz zawartość i plan awaryjny, więc dostajesz plik albo instrukcję."
     }

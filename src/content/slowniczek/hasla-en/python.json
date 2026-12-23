@@ -7,12 +7,12 @@
   "przyAi": "AI often writes scripts in Python. It is a short program that runs on your computer, so before you run it, ask for a description of exactly what it will do with your files.",
   "prompty": [
     {
-      "slabo": "Write a Python script.",
+      "slabo": "Write a script that merges two Excel tables for me",
       "lepiej": "I run an online store and every week I manually combine two Excel tables: orders and a customer list. Write a Python script that does it for me, and explain step by step how to run it on a Windows computer. I don't code, so after each step tell me what I should see on the screen.",
       "dlaczego": "You describe a specific task, the system and your level, so you get a script along with instructions for running it."
     },
     {
-      "slabo": "Why doesn't this work in Python?",
+      "slabo": "my Python script throws an error, help me fix it",
       "lepiej": "AI gave me a Python script that shows an error message when I run it. Below I paste the whole script and the whole message. Explain in plain language what went wrong and give me a corrected version. At the end, tell me how to check that it works on my files.",
       "dlaczego": "You paste the code and the message, so AI diagnoses the real error instead of guessing."
     }

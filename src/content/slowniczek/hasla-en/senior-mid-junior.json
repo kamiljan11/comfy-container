@@ -8,12 +8,12 @@
   "przyAi": "AI speeds up simple tasks, but someone has to check that the result is good, and that takes experience. Tell the AI your own level of knowledge and you will get explanations at the right level.",
   "prompty": [
     {
-      "slabo": "Do I need a junior or a senior?",
+      "slabo": "What kind of programmer do I need for a clinic app?",
       "lepiej": "I want to build an app for booking appointments at a clinic and I am thinking of hiring a programmer. Explain in plain language how a junior, a mid and a senior differ, and say what level makes sense for this project: the task is small, but it will process patient data. Also tell me what to ask in the interview to check the level without knowing programming.",
       "dlaczego": "The project description and the sensitive data let the AI match the level to the risk."
     },
     {
-      "slabo": "Analyze this cost estimate.",
+      "slabo": "does this quote have too many expensive developers in it?",
       "lepiej": "Below I paste a quote from a software company. I am not a programmer. List how many hours go to seniors, mids and juniors, and judge whether such team proportions make sense for this scope. Mark the parts worth asking about and write one question to the contractor for each.",
       "dlaczego": "Asking for the proportions and the questions turns the quote into a list of things to clarify."
     }

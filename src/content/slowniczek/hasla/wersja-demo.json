@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi demo.",
+      "slabo": "zrób demo strony z rezerwacją dla firmy sprzątającej",
       "lepiej": "Prowadzę małą firmę sprzątającą i chcę pokazać wspólnikowi pomysł na stronę z rezerwacją. Zbuduj wersję demo, w której można kliknąć wybór terminu i dostać potwierdzenie, ale nic nie musi się naprawdę zapisywać. Na końcu wypisz, co w tej wersji jest udawane. Pokażę ją jutro na spotkaniu.",
       "dlaczego": "Prosisz o listę rzeczy udawanych, więc nikt nie weźmie pokazu za gotowy produkt."
     },
     {
-      "slabo": "Co jest prawdziwe?",
+      "slabo": "jak sprawdzić, czy wersja demo strony naprawdę działa?",
       "lepiej": "Dostałem od wykonawcy wersję demo mojej strony. Wygląda dobrze i wszystko się klika. Jestem właścicielem sklepu. Ułóż mi 8 pytań, po których dowiem się, co w niej działa naprawdę, a co jest tylko na pokaz. Powód: chcę wiedzieć, ile pracy zostało, zanim zapłacę kolejną część.",
       "dlaczego": "Prosisz o pytania, które rozróżniają pokaz od działania, więc widzisz, ile zostało do zrobienia."
     }

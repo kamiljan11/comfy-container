@@ -18,12 +18,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy wynająć programistów?",
+      "slabo": "czy lepiej wynająć programistów na pół roku, czy zlecić cały projekt?",
       "lepiej": "Mam małą firmę z jednym programistą i potrzebuję dwóch dodatkowych osób na pół roku do dokończenia aplikacji. Wyjaśnij, na czym polega body leasing i czym różni się od zlecenia całego projektu software house’owi. Dobry wynik to tabela porównująca, kto odpowiada za wynik, kto kieruje pracą i jak się rozlicza.",
       "dlaczego": "Prosisz o tabelę z odpowiedzialnością i rozliczeniem, więc widzisz różnice w kosztach i ryzyku."
     },
     {
-      "slabo": "Jakie pytania zadać?",
+      "slabo": "O co pytać firmę, która wynajmuje programistów?",
       "lepiej": "Rozmawiam z firmą, która wynajmuje programistów. Jestem właścicielem firmy, a nie kierownikiem IT. Ułóż listę pytań o doświadczenie osób, zastępstwo przy chorobie, okres wypowiedzenia i prawa do kodu. Zależy mi na liście do wydrukowania na rozmowę.",
       "dlaczego": "Podajesz swoją rolę i cel listy, więc pytania pasują do spotkania."
     }

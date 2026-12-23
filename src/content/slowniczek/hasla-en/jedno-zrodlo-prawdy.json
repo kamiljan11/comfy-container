@@ -8,12 +8,12 @@
   "przyAi": "When AI builds an automation or code, it may save the same data in several places. Say in your request which place is the source, and ask it to check that no separate copy exists that someone could edit by hand.",
   "prompty": [
     {
-      "slabo": "Connect my shop to my spreadsheet.",
+      "slabo": "how do I keep prices in my shop and spreadsheet matching?",
       "lepiej": "I run a small shop. I keep prices and stock levels in a spreadsheet, and the shop has its own prices that I fix by hand, so they often get out of sync. Suggest how to set up a single source of truth: which place to choose, how to update the rest from it, and what to do when someone changes a price in the wrong place. Plain language, step-by-step plan.",
       "dlaczego": "Describing the actual mismatch lets the AI name the source and a way to sync."
     },
     {
-      "slabo": "Where should I keep customer data?",
+      "slabo": "where should I keep customer data so I don't type it twice?",
       "lepiej": "I have a CRM, an invoicing program and a newsletter tool. Customer data (address, phone, consents) is stored separately in each one. Suggest which of these should be the source of truth for which kind of data, and describe how to avoid typing the same thing twice by hand. Point out the risks of your proposal.",
       "dlaczego": "Naming the systems and the kinds of data gives a split of responsibilities, and asking for risks shows the cost of each choice."
     }

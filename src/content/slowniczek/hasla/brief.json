@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz brief.",
+      "slabo": "Pomóż mi opisać wykonawcy, jakiej strony dla gabinetu potrzebuję",
       "lepiej": "Prowadzę gabinet fizjoterapii i potrzebuję strony z cennikiem i rezerwacją terminów. Napisz brief dla software housu na jednej stronie: cel, odbiorcy, zakres, termin w sześć tygodni, budżet do 15 tysięcy zł, strony, które mi się podobają. Najpierw zadaj mi pytania o rzeczy, których nie podałem, a dopiero potem napisz brief.",
       "dlaczego": "Podajesz sytuację i prosisz o pytania, więc brief jest kompletny i nie zawiera zmyślonych założeń."
     },
     {
-      "slabo": "Czy to dobry brief?",
+      "slabo": "oceń ten brief dla wykonawcy aplikacji, czy czegoś brakuje?",
       "lepiej": "Wklejam niżej brief, który przygotowałem dla wykonawcy aplikacji. Oceń go oczami programisty, który widzi go pierwszy raz: co jest niejasne, czego brakuje, które zdania można zrozumieć na dwa sposoby. Podaj listę poprawek od najważniejszej i przepisz dwa najsłabsze fragmenty.",
       "dlaczego": "Prosisz o ocenę z punktu widzenia odbiorcy, więc dostajesz realne luki do uzupełnienia."
     }

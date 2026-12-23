@@ -8,12 +8,12 @@
   "przyAi": "Code from AI often retries failed calls forever, or does not retry at all. Give the number of tries, the growing pauses and the behavior after the last failure, especially when the call costs money or changes data.",
   "prompty": [
     {
-      "slabo": "If the payment fails, try again.",
+      "slabo": "the payment sometimes errors, how should we retry it?",
       "lepiej": "I am a tech lead. Our integration with the payment gateway sometimes returns a temporary error. Propose retrying with backoff: how many tries, how fast the pauses grow (e.g. 1, 2, 4, 8 seconds), a random delay, and when to give up. Add a note about duplicate payments. Answer with a description and a short piece of code.",
       "dlaczego": "You ask for parameters and a warning about duplicates, so the solution is safe."
     },
     {
-      "slabo": "Sometimes sending emails falls over.",
+      "slabo": "How do we avoid losing emails when sending fails?",
       "lepiej": "Our system sends emails through an outside service that sometimes responds with an error. I want to be sure no email gets lost. Propose retrying with ever longer pauses and a queue for emails that fail after all the tries. Answer with a plan in five steps.",
       "dlaczego": "You state the goal and a place for failures, so nothing is lost silently."
     }

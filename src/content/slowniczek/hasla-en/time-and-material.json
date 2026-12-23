@@ -8,12 +8,12 @@
   "przyAi": "Work with AI often changes the scope along the way, because the result suggests new ideas. Billing for time then fits better than a fixed amount, as long as you agree on a limit and reporting.",
   "prompty": [
     {
-      "slabo": "How much will this cost?",
+      "slabo": "how do I protect myself in a contract billed by the hour?",
       "lepiej": "The contractor proposes Time & Material billing, and I am worried about the budget. Write clauses for the contract: a monthly cap on hours, a report of the hours worked and my right to stop the work once the limit is exceeded. The clauses should be short, as bullet points, so I can show them to a lawyer.",
       "dlaczego": "A limit and a report reduce the budget risk."
     },
     {
-      "slabo": "We prefer a fixed price.",
+      "slabo": "what must we agree so the contractor works for a fixed price?",
       "lepiej": "The contractor proposes Time & Material, and I prefer a fixed price. List what has to be settled in advance (scope, acceptance criteria, assumptions) so that this project can be billed as Fixed Price. Mark which points I can prepare myself and which need a Discovery phase.",
       "dlaczego": "You point out what to prepare, so you see the way to a fixed price."
     }

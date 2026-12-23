@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak uzasadnić decyzję AI?",
+      "slabo": "co zapisywać, żeby umieć wytłumaczyć klientowi ocenę AI?",
       "lepiej": "Używamy AI do wstępnej oceny zgłoszeń klientów. Prowadzę zespół obsługi w małej firmie. Napisz, jakie informacje system powinien zapisywać przy każdej ocenie, żeby można było wyjaśnić klientowi, dlaczego tak ocenił. Podaj listę 5 pól.",
       "dlaczego": "Cel to przejrzystość wobec klienta, więc lista pól jest praktyczna."
     },
     {
-      "slabo": "Co zapytać dostawcę o wyjaśnialność?",
+      "slabo": "jak sprawdzić, czy AI do oceny kandydatów naprawdę tłumaczy swoje decyzje?",
       "lepiej": "Dostawca systemu AI do oceny kandydatów mówi, że system jest wyjaśnialny. Napisz 4 pytania, które pozwolą sprawdzić, co to znaczy w praktyce, i które mogę zadać na spotkaniu. Przy tym podpowiedz, co powinien umieć pokazać na demo.",
       "dlaczego": "Prosisz o pytania i o test na demo, więc sprawdzasz deklarację."
     }

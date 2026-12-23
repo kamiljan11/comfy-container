@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Którego modelu użyć?",
+      "slabo": "którą wersję modelu wybrać do swoich zadań w pracy?",
       "lepiej": "Jestem nauczycielką i w czacie mam do wyboru szybki, mocny i myślący wariant modelu. Mam trzy zadania: poprawić literówki w pismach do rodziców, ułożyć plan semestru z wielu wymagań i wymyślić 20 pytań do kartkówki. Do każdego wskaż wariant i uzasadnij w jednym zdaniu. Dodaj, po czym poznam, że trzeba przejść na mocniejszy.",
       "dlaczego": "Opisujesz trzy konkretne zadania, więc rekomendacja ma uzasadnienie."
     },
     {
-      "slabo": "Dlaczego odpowiedź jest taka płytka?",
+      "slabo": "czemu dostałem taką płytką analizę i jak to poprawić",
       "lepiej": "Dostałem płytką analizę reklamacji klientów od szybkiego wariantu modelu. Wklejam niżej wynik i oryginalne zgłoszenia. Powiedz, czy ten błąd wygląda na ograniczenie małego modelu, czy na niedokładne polecenie, i jak poprawić polecenie, zanim przejdę na droższy wariant.",
       "dlaczego": "Najpierw sprawdzasz polecenie, a dopiero potem płacisz za mocniejszy wariant."
     }

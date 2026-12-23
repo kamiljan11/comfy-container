@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi logo dla mojej firmy.",
+      "slabo": "Wymyśl wygląd marki dla mojej firmy sprzątającej biura",
       "lepiej": "Prowadzę jednoosobową firmę sprzątającą biura w Rzeszowie i nie mam żadnej identyfikacji. Chcę, żebyś zaproponował trzy kierunki wizualne: kolory, styl liter i jedno zdanie o tym, jaką firmą jesteśmy. Klienci to małe biura, cenią rzetelność i spokój. Dobry wynik to krótki opis każdego kierunku, który mogę pokazać grafikowi.",
       "dlaczego": "Opis firmy i klientów daje AI punkt zaczepienia, a prośba o kierunki zamiast gotowego logo zostawia Ci wybór."
     },
     {
-      "slabo": "Napisz opis firmy na stronę.",
+      "slabo": "napisz tekst o nas na stronę pracowni ceramiki",
       "lepiej": "Piszę stronę dla pracowni ceramiki. Wklejam niżej nasze zasady marki: ciepły, prosty ton, bez żargonu, mówimy do osób, które kupują prezenty. Napisz trzy akapity o nas w tym tonie, po 3-4 zdania. Zanim zaczniesz, zapytaj mnie, czego brakuje.",
       "dlaczego": "Zasady marki sprawiają, że wszystkie teksty brzmią jak jedna firma."
     }

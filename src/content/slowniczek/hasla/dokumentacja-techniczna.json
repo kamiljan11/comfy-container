@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób dokumentację projektu.",
+      "slabo": "Jaką dokumentację powinienem dostać przy odbiorze aplikacji?",
       "lepiej": "Zamawiam aplikację w software housie i przy odbiorze chcę dostać dokumentację, z której przejmie ją inny zespół. Przygotuj listę elementów, których mam wymagać (architektura, uruchomienie, dostępy, opis API, decyzje), z jednym zdaniem o tym, po co każdy z nich. Pisz bez żargonu, wkleję to do umowy.",
       "dlaczego": "Podajesz, kto i po co przejmie projekt, więc lista jest dopasowana do odbioru."
     },
     {
-      "slabo": "Napisz README.",
+      "slabo": "napisz README do mojego projektu, wklejam pliki",
       "lepiej": "Wklejam strukturę folderów i plik z poleceniami uruchamiania mojego projektu. Napisz README dla programisty, który widzi projekt pierwszy raz: do czego służy, jak go uruchomić lokalnie krok po kroku, jakie zmienne środowiskowe są potrzebne (same nazwy, bez wartości) i jak odpalić testy. Na końcu dopisz listę rzeczy, których nie byłeś pewien.",
       "dlaczego": "Dajesz materiał, czytelnika i prosisz o wskazanie niepewności."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Ask the AI for several versions of the button text, each differing in something specific, then test them on your own site. The AI does not know what will work for your customers.",
   "prompty": [
     {
-      "slabo": "Write the button text.",
+      "slabo": "what should my booking button say instead of “Submit”?",
       "lepiej": "I run a hair salon and my site has a button that says “Submit.” Write five better texts for the button that leads to booking an appointment. Each should be up to four words, start with a verb and say what the customer gets. Add one sentence to each on when it fits best.",
       "dlaczego": "The limits on length and form give you texts you can use at once."
     },
     {
-      "slabo": "Check my site.",
+      "slabo": "what should I change on my garage site so more customers call?",
       "lepiej": "Below I paste the text of my home page. I own a car repair shop and I want people to call for a quote. Point out where the page lacks a clear call to action and propose one text for each of those places. Mark which one should be the main one.",
       "dlaczego": "The AI has the material, the goal and a request for one main call to action, so the page does not get ten buttons."
     }

@@ -8,12 +8,12 @@
   "przyAi": "An AI chat account holds your conversations and uploaded files, and often a paid subscription. A hijacked account gives a stranger a view of all of it, so turn on the second factor.",
   "prompty": [
     {
-      "slabo": "How do I turn on 2FA?",
+      "slabo": "how do I turn on two-step verification on my Google account?",
       "lepiej": "I am in my sixties and I use a phone, but technology makes me nervous. Explain step by step how to turn on two-factor authentication on my Google account. Write each step as one short sentence, with no jargon, and at the end tell me what to do if I lose my phone.",
       "dlaczego": "You give your level and ask for steps and a backup plan."
     },
     {
-      "slabo": "I got a code in a text message.",
+      "slabo": "Someone from the bank wants the code from my text, should I give it?",
       "lepiej": "I got a text message with a code, and a phone call from someone who says they are from my bank and asks for that code. Explain in plain language whether I should give it out, what could happen and how to check that the caller is real. Then write three rules I can repeat to myself during calls like this.",
       "dlaczego": "You describe the situation and ask for rules you will remember."
     }

@@ -8,17 +8,17 @@
   "przyAi": "When AI writes an application, it often picks this framework, because it is popular and well documented. For you it means it is easy to find a specialist who will take over the code after the AI.",
   "prompty": [
     {
-      "slabo": "Make me a company site.",
+      "slabo": "Build a website for a renovation company in Next.js",
       "lepiej": "I run a small renovation company and I want a site with my services, a gallery and a contact form. Build it in Next.js: three subpages, fast image loading, good search engine ranking. At the end, explain in four sentences how to run it on my computer.",
       "dlaczego": "It is clear what should be built and for whom, so the AI uses the right features of the framework."
     },
     {
-      "slabo": "(to a software agency) What do you build it with?",
+      "slabo": "my website will be in Next.js, what does that mean for me?",
       "lepiej": "I'm ordering a website and I heard it will be in Next.js. Explain to me in plain language what that means for me as the owner: performance, upkeep costs, the ability to change contractors. End with three questions for the team. Ten sentences at most.",
       "dlaczego": "You ask about the consequences for the owner, so you do not get a dry definition."
     },
     {
-      "slabo": "Why is this slow?",
+      "slabo": "Why does our Next.js app take so long to load?",
       "lepiej": "Our Next.js application loads slowly on the first visit. Below I'm pasting a piece of the configuration and a Lighthouse result. Point out the three most likely causes, for example how pages are rendered or the size of images. For each one, write how to check it and give a fix.",
       "dlaczego": "You provide measurement material, so the diagnosis rests on data."
     }

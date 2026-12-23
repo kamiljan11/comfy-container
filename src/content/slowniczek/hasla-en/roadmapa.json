@@ -8,12 +8,12 @@
   "przyAi": "AI speeds up writing code, but it does not make deadlines certain. When a contractor uses AI, ask what that changes in the order of the stages and which roadmap items depend on your decisions or tests.",
   "prompty": [
     {
-      "slabo": "Make us a roadmap.",
+      "slabo": "Make a plan of work on our app for the coming months",
       "lepiej": "I run a small company, and in our app we want to build three things: customer accounts, payments and reports. I have only one developer and three months. Lay out a roadmap for that time in three stages, each with a goal for the customer and what may slip. Mark which things are uncertain and why.",
       "dlaczego": "You give resources and time, so the roadmap is realistic and shows uncertainty."
     },
     {
-      "slabo": "The contractor showed a roadmap.",
+      "slabo": "explain the roadmap I got from the software company",
       "lepiej": "I got a project roadmap from a software company and I don't know how to read it. I paste its content below. Explain in plain language what follows from it for me: what is certain, what is a plan and what is a wish. Add five questions I should ask at the meeting to confirm the dates.",
       "dlaczego": "You ask to tell certain from uncertain and for questions, so you go to the meeting prepared."
     }

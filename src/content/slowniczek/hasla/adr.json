@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dlaczego użyliście tej bazy?",
-      "lepiej": "Mój sklep internetowy buduje software house i wybrał bazę danych, której nie znam. Zależy mi, żebyśmy za rok nie wracali do tego tematu. Poproś ich o ADR: rozważane opcje, powód wyboru i co musiałoby się zmienić, żeby ją zmienić. Najwyżej strona.",
+      "slabo": "jak zapytać firmę od sklepu, czemu wybrali taką bazę danych?",
+      "lepiej": "Mój sklep internetowy buduje software house i wybrał bazę danych, której nie znam. Zależy mi, żebyśmy za rok nie wracali do tego tematu. Napisz do nich prośbę o ADR: rozważane opcje, powód wyboru i co musiałoby się zmienić, żeby ją zmienić. Najwyżej strona.",
       "dlaczego": "Prosisz o konkretny dokument i wyjaśniasz po co, więc dostajesz powody, nie ogólniki."
     },
     {
-      "slabo": "Zapisz, co ustaliliśmy.",
+      "slabo": "Napisz notatkę, że ustaliliśmy logowanie przez Google zamiast haseł.",
       "lepiej": "Jestem właścicielem małej firmy i właśnie ustaliliśmy z zespołem, że logujemy się przez Google zamiast własnych haseł. Napisz z tego ADR, żeby nowa osoba w zespole od razu rozumiała wybór. Pięć punktów: kontekst, decyzja, odrzucone opcje, skutki, data.",
       "dlaczego": "Struktura i odbiorca są podane, więc notatka wychodzi gotowa do zapisania."
     },
     {
-      "slabo": "Mamy sporo pomysłów na architekturę.",
+      "slabo": "Mam trzy pomysły na układ aplikacji do rezerwacji, który wybrać?",
       "lepiej": "Buduję z AI aplikację do rezerwacji i mam trzy pomysły na jej układ, ale nie wiem, który wybrać. Zanim napiszesz kod, opisz po dwa plusy i minusy każdego i zapisz wybraną opcję jako ADR. Zależy mi, żeby za miesiąc pamiętać, dlaczego tak zdecydowaliśmy. Prostym językiem.",
       "dlaczego": "AI najpierw porównuje opcje, a dopiero potem pisze kod, a powód zostaje zapisany."
     }

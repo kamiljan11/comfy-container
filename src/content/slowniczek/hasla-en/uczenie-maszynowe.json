@@ -8,12 +8,12 @@
   "przyAi": "AI systems learn patterns from examples, so their answers reflect that data, including its gaps and errors. When you order a solution, ask what data the model was trained on.",
   "prompty": [
     {
-      "slabo": "How does it learn?",
+      "slabo": "How does machine learning work for sorting urgent emails?",
       "lepiej": "I want to sort emails in my company automatically into urgent and ordinary. Using this example, explain how machine learning works: what I would have to prepare, roughly how many examples are needed and why mistakes will happen. In plain language, in at most 8 sentences.",
       "dlaczego": "An example from your own company makes the explanation concrete."
     },
     {
-      "slabo": "How is it different from an ordinary program?",
+      "slabo": "does my problem really need machine learning?",
       "lepiej": "I am talking to a programmer who says my problem needs machine learning. Tell me how to recognize when ordinary rules are enough and when you have to learn from data. Add three questions I should ask him about the data and about how we will check the quality. In bullet points.",
       "dlaczego": "You ask for criteria and for questions you can use in the meeting."
     }

@@ -8,12 +8,12 @@
   "przyAi": "When you describe a job for a software company to AI, state the billing model and the scope. AI can also help prepare a brief and questions, and you can compare offers from several firms by the same criteria.",
   "prompty": [
     {
-      "slabo": "How do I choose a software company?",
+      "slabo": "How do I choose a company to build an ordering app?",
       "lepiej": "I want to commission an order management app for my trading company and I know nothing about IT. Prepare a list of questions for three software companies and a table to compare their offers: scope, price, billing method, team, time, support after launch. Use plain language and mark which answers should worry me.",
       "dlaczego": "A table with identical criteria lets you compare offers without guessing."
     },
     {
-      "slabo": "Write a request for quote.",
+      "slabo": "Write a quote request for a machine fault reporting app",
       "lepiej": "I own a company with 12 employees. I want to ask a software company for a quote on a simple app for reporting machine breakdowns. Write a one-page request for quote: the goal, who will use it, the key features, what I do not want in the first version, the deadline and questions about the billing method. Keep the tone businesslike, with no jargon.",
       "dlaczego": "The goal, the users and the limits of scope make the offers comparable."
     }

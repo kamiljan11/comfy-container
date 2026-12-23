@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dlaczego przycisk nic nie robi?",
+      "slabo": "przycisk „Wyślij” na mojej stronie nie reaguje, pomóż",
       "lepiej": "Poprosiłem AI o stronę i przycisk „Wyślij” nie reaguje. Nie programuję. Wyjaśnij mi, które części kodu to HTML, a które JavaScript, i zadaj mi 3 pytania, które pomogą ustalić, gdzie jest błąd. Zanim odpowiesz, zapytaj o to, czego Ci brakuje.",
       "dlaczego": "Prosisz o rozróżnienie warstw i diagnozę, więc odpowiedź prowadzi do poprawki."
     },
     {
-      "slabo": "Co poprosić o zmianę?",
+      "slabo": "Jak zmienić nagłówek na stronie i dodać animację po kliknięciu?",
       "lepiej": "Chcę zmienić tekst nagłówka i dodać animację po kliknięciu na mojej stronie wygenerowanej przez AI. Powiedz, który plik lub fragment kodu zmieni tekst (HTML), a który animację (JavaScript lub CSS), i napisz polecenie dla AI na każdą z tych zmian.",
       "dlaczego": "Dzielisz zmiany według warstw, więc polecenia są precyzyjne."
     }

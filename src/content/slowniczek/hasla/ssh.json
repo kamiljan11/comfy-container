@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wejść na serwer?",
+      "slabo": "Jak zalogować się przez SSH na swój serwer z laptopa?",
       "lepiej": "Mam serwer VPS, na którym stoi moja strona, i chcę się zalogować po SSH z laptopa. Nie jestem administratorem. Opisz krok po kroku, jak wygenerować parę kluczy, co wysłać na serwer, a co mam zachować tylko u siebie. Powiedz też, jak wyłączyć logowanie hasłem. Pisz bez skrótów, których nie wyjaśniasz.",
       "dlaczego": "Opisujesz poziom i cel, a AI rozdziela klucz publiczny od prywatnego."
     },
     {
-      "slabo": "Jak dać wykonawcy dostęp do serwera?",
+      "slabo": "wykonawca chce, żebym dodał jego klucz SSH do serwera, jak?",
       "lepiej": "Wykonawca poprosił mnie o dodanie jego klucza SSH do mojego serwera. Wyjaśnij prostym językiem, co to znaczy, który klucz ma mi przesłać (publiczny czy prywatny), gdzie go wpisać i jak po zakończeniu pracy odebrać mu dostęp. Chcę mieć pewność, że nie oddaję kontroli nad serwerem na zawsze.",
       "dlaczego": "Pytasz o odebranie dostępu, więc dostajesz pełen cykl, a nie tylko początek."
     }

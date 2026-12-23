@@ -10,17 +10,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Strona jest brzydka.",
+      "slabo": "jak odświeżyć starą stronę gabinetu, żeby dobrze wyglądała na telefonie?",
       "lepiej": "Prowadzę gabinet fizjoterapii i moja strona wygląda staro, a klienci wchodzą głównie z telefonów. Opisz, co może zrobić frontend developer, żeby ją odświeżyć, i napisz brief na pół strony: co zmienić, co zostawić, jak ma się czytać na telefonie. Prostym językiem, bez nazw technologii.",
       "dlaczego": "Podajesz kontekst i odbiorców strony, więc brief jest konkretny."
     },
     {
-      "slabo": "Kto to zrobi?",
+      "slabo": "czym się różni frontend od backendu w mojej wycenie?",
       "lepiej": "Dostałem wycenę z pozycjami frontend i backend i nie wiem, które prace do czego należą. Wyjaśnij na przykładzie formularza rezerwacji, co robi frontend developer, a co backend. Zrób tabelę z dwiema kolumnami i pięcioma wierszami, żebym mógł ją pokazać wykonawcy.",
       "dlaczego": "Forma tabeli i przykład sprawiają, że wynik od razu się przydaje."
     },
     {
-      "slabo": "Formularz nie działa.",
+      "slabo": "formularz kontaktowy nie wysyła i nic nie pokazuje, pomóż",
       "lepiej": "Mój formularz kontaktowy nie wysyła wiadomości, a na stronie nie widać żadnego komunikatu. Opisz, jak sprawdzić, czy problem jest na stronie, czy na serwerze, i jakie zrzuty ekranu przesłać programiście. Kroki dla osoby nietechnicznej, najwyżej sześć.",
       "dlaczego": "Określasz poziom wiedzy i cel, więc dostajesz kroki, które możesz wykonać sam."
     }

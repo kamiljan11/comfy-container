@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz meta opis.",
+      "slabo": "Napisz tytuł i opis do Google dla biura rachunkowego",
       "lepiej": "Mam stronę biura rachunkowego dla małych firm w Rzeszowie, podstrona o prowadzeniu księgowości dla jednoosobowej działalności. Napisz tytuł strony (do ok. 60 znaków) i opis (do ok. 155 znaków), tak by w wyniku Google było widać miasto i konkretną korzyść. Pisz ciepło i bez przesady, a na końcu daj dwa alternatywne warianty tytułu do porównania.",
       "dlaczego": "Podajesz stronę, miasto i długości, więc dostajesz gotowy tekst z wariantami."
     },
     {
-      "slabo": "Popraw SEO strony.",
+      "slabo": "sprawdź tytuły i opisy podstron mojego sklepu z herbatą",
       "lepiej": "Wklejam niżej listę adresów mojego sklepu z herbatą wraz z ich obecnymi tytułami i opisami. Wskaż, które tytuły się powtarzają, które są za długie albo za krótkie i które nie mówią, co jest na stronie. Dla pięciu najgorszych zaproponuj nowe wersje, a pozostałe tylko oznacz, żebym sam zdecydował.",
       "dlaczego": "Prosisz o diagnozę z kryteriami i ograniczasz zakres poprawek, więc wynik jest sprawdzalny."
     }

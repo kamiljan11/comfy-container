@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to się nada do druku?",
+      "slabo": "Czy obrazek z AI wystarczy, żeby wydrukować plakat A3?",
       "lepiej": "Wygenerowałem w AI obraz na plakat A3. Ma 1024 na 1024 pikseli. Jestem właścicielem małego sklepu i nie znam się na grafice. Wyjaśnij, czy ten plik wystarczy do druku w tym rozmiarze, policz to krok po kroku i zaproponuj, co zrobić, jeśli nie.",
       "dlaczego": "Podajesz rozmiar i wymiary pliku, więc AI liczy i daje rozwiązanie."
     },
     {
-      "slabo": "Jak duże zdjęcie na stronę?",
+      "slabo": "strona ze zdjęciami wolno się ładuje, jak duże powinny być?",
       "lepiej": "Buduję stronę wizytówkę i dodaję zdjęcia z telefonu, które mają kilka megabajtów. Strona wczytuje się wolno. Wyjaśnij, jaką rozdzielczość i rozmiar pliku mają mieć zdjęcia na stronie, a jaką do druku. Dodaj dwie proste zasady, których mogę się trzymać.",
       "dlaczego": "Rozdzielasz ekran i druk, więc dostajesz osobne zalecenia dla każdego zastosowania."
     }

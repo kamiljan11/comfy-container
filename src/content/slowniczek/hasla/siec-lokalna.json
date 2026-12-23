@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak podłączyć drukarkę?",
+      "slabo": "Jeden komputer w biurze nie widzi drukarki, co robić?",
       "lepiej": "W biurze mamy 8 komputerów, router i drukarkę sieciową. Jeden komputer jej nie widzi. Poprowadź mnie krok po kroku przez sprawdzenie, czy ten komputer jest w tej samej sieci lokalnej co drukarka i jak to potwierdzić. Pisz prostym językiem i zaznacz, co pominąć, gdy nie jestem pewien, co robię.",
       "dlaczego": "Opisujesz sytuację i prosisz o kroki rozstrzygające, więc wiesz, gdzie szukać."
     },
     {
-      "slabo": "Dostęp do plików z domu.",
+      "slabo": "jak z domu dostać się do plików z biura?",
       "lepiej": "W biurze mamy dysk sieciowy z dokumentami i chcę z niego korzystać z domu. Wypisz bezpieczne sposoby (na przykład VPN) i niebezpieczne (otwieranie dysku do internetu). Dla każdego napisz, co trzeba ustawić i co może pójść nie tak, żebym mógł zlecić to informatykowi.",
       "dlaczego": "Prosisz o rozróżnienie bezpiecznych i ryzykownych opcji, więc nie otworzysz biura dla obcych."
     }

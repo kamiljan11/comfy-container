@@ -7,12 +7,12 @@
   "przyAi": "AI often proposes this tool for phone apps, because it lets you write one version for both systems. Ask whether this version will cover the phone features you need, and who will update it afterward.",
   "prompty": [
     {
-      "slabo": "Make an app for the phone.",
+      "slabo": "what is Expo and is it any good for my app?",
       "lepiej": "I am ordering a mobile app for my company from a software company, and I have heard about Expo. Explain in plain language what it is and what it changes for me as a client: cost, time, publishing in the stores. End with five questions for the team. Write without jargon, twelve sentences at most.",
       "dlaczego": "You ask from the client's perspective, so you get the effects on the budget, not technical detail."
     },
     {
-      "slabo": "I want to see it on my phone.",
+      "slabo": "how do I run an Expo app on my own phone?",
       "lepiej": "I am building an app in Expo and I want to check it on my own phone before it goes to the store. Describe step by step how to run the project on an iPhone or an Android phone, and list the most common reasons it fails. A short list of steps, one sentence for each.",
       "dlaczego": "The goal and the device are clear, so the instructions can be carried out."
     }

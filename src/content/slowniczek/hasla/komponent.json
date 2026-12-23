@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób ładny przycisk.",
+      "slabo": "zrób przycisk „Umów wizytę” na moją stronę salonu",
       "lepiej": "Buduję stronę salonu kosmetycznego w Reakcie z pomocą AI. Stwórz komponent przycisku „Umów wizytę”, który przyjmuje tekst i kolor jako dane, ma wersję normalną i wyłączoną, a jego styl pasuje do reszty strony (róż i biel). Użyję go w pięciu miejscach i chcę zmieniać wygląd w jednym pliku. Pokaż kod i jeden przykład użycia.",
       "dlaczego": "Podajesz, ile razy przycisk będzie użyty, więc AI robi z niego wspólny klocek."
     },
     {
-      "slabo": "Zmień kolor przycisku.",
+      "slabo": "jak zmienić kolor tylko przycisku w stopce?",
       "lepiej": "Na mojej stronie jest wiele przycisków i chcę zmienić kolor tylko tego w stopce. Najpierw powiedz, czy wszystkie przyciski używają tego samego komponentu i jak to sprawdziłeś. Potem zaproponuj zmianę dotyczącą wyłącznie stopki i wyjaśnij, co stanie się z resztą. Poczekaj ze zmianą kodu na moją zgodę.",
       "dlaczego": "Pytanie, czy komponent jest wspólny, chroni przed zmianą wszystkich przycisków naraz."
     }

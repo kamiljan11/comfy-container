@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Przenieś klientów do nowego programu.",
+      "slabo": "jak przenieść klientów z arkusza do programu do rezerwacji?",
       "lepiej": "Prowadzę gabinet i do tej pory trzymałam klientów w arkuszu. Przechodzę na program do rezerwacji, który przyjmuje import z pliku CSV. Wklejam niżej pierwsze pięć wierszy arkusza (z wymyślonymi nazwiskami) i listę kolumn, których wymaga nowy program. Zaproponuj, jak przestawić kolumny, i wypisz, co sprawdzić po imporcie.",
       "dlaczego": "Dajesz przykład i wymagany układ, więc AI zaproponuje konkretne przekształcenie."
     },
     {
-      "slabo": "Chcę mieć kopię moich danych ze sklepu.",
+      "slabo": "jak zrobić kopię danych z mojego sklepu internetowego?",
       "lepiej": "Mam sklep internetowy i nie chcę zależeć od jednego dostawcy. Wypisz, jakie dane warto regularnie eksportować (zamówienia, klienci, produkty), w jakich formatach zwykle da się je pobrać i jak sprawdzić, że plik jest kompletny. Odpowiedz listą, bo wydrukuję ją jako kontrolkę.",
       "dlaczego": "Podajesz powód i formę, więc dostajesz listę do odhaczania."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Image generators return files in different formats, and sites and services have size limits. Say where the image will go and ask for a suitable format and size. A file that is too large may be rejected when you upload it to a chat.",
   "prompty": [
     {
-      "slabo": "Make the photo smaller.",
+      "slabo": "my product photos are too heavy and the shop loads slowly, help",
       "lepiej": "I run an online ceramics shop with 40 product photos in PNG, each a few megabytes, so the site loads slowly. Explain which format they are worth converting to and why, how to set the quality so no difference shows, and give a simple way to do it in bulk on a Windows computer. Keep it short, step by step.",
       "dlaczego": "You give numbers and the system, so you get instructions that fit you."
     },
     {
-      "slabo": "Make a logo.",
+      "slabo": "make a logo for my yoga studio, for the website and T-shirts",
       "lepiej": "I need a logo for my yoga studio for two uses: on a website with a white background and on a dark T-shirt. Before you generate an image, tell me which format I should get so the background is transparent, and how to check that the file has it. Then prepare a description: a simple lotus mark, two colors, no fine details.",
       "dlaczego": "You ask about the format before generating, so you will not get a logo with a white background that has to be cut out."
     }

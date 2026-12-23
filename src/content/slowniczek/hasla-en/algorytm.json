@@ -7,12 +7,12 @@
   "przyAi": "Before you ask AI for a program, describe the steps: where the data comes from, what to do with it, what should come out. The more exact the algorithm you give, the less the AI has to guess and the easier it is to check the result.",
   "prompty": [
     {
-      "slabo": "Make a pricing algorithm.",
+      "slabo": "Help me work out how to price apartment cleaning jobs.",
       "lepiej": "I run a cleaning company and today I work out quotes by hand: the price depends on floor area, number of windows and whether the job is outside the city. Describe the pricing algorithm in numbered steps, in plain language, with an example for a 60 m2 apartment and 8 windows. Ask me if any rules are missing. Once I approve them, we will write a program from it.",
       "dlaczego": "You ask for steps to approve before code, so mistakes in the rules show up before a program exists."
     },
     {
-      "slabo": "How does the Google algorithm work?",
+      "slabo": "How does the Google algorithm work and why is my site so low?",
       "lepiej": "I own a small shop and I want to understand why my website ranks low in search results. Explain in plain language what it means that an algorithm orders the results, what is known about it from public sources and what nobody outside the company knows. Give three things I can really influence.",
       "dlaczego": "You ask to separate what is known from what is unknown, so the AI invents fewer details."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wyjaśnij, jak to działa.",
+      "slabo": "Wytłumacz mi po ludzku, o co chodzi z kolejkami wiadomości",
       "lepiej": "Jestem prezesem niewielkiej firmy i mój software house mówi o kolejkach wiadomości, a ja nie umiem tego sobie wyobrazić. Wyjaśnij to przez porównanie z czymś z życia, na przykład z pocztą lub restauracją, i pokaż, co się dzieje, gdy jeden etap zwalnia. Zależy mi, żebym po lekturze umiał to opowiedzieć dalej.",
       "dlaczego": "Prosisz o porównanie z życia, więc budujesz obraz w głowie."
     },
     {
-      "slabo": "Dlaczego coś się zepsuło?",
+      "slabo": "Czemu strona mogła zwolnić po wdrożeniu?",
       "lepiej": "Zespół zgłosił, że po wdrożeniu strona zwolniła, i ja nie rozumiem, dlaczego. Zbuduj dla mnie uproszczony model, jak przechodzi prośba klienta przez system: przeglądarka, serwer, baza. Narysuj to w pięciu krokach i dla każdego napisz, co może zwolnić.",
       "dlaczego": "Prosisz o model krok po kroku, więc potem sam przewidzisz źródło problemu."
     }

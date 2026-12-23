@@ -13,12 +13,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wypuszczamy nową wersję?",
+      "slabo": "jak wgrywać zmiany na stronę bez stresu i ręcznej roboty?",
       "lepiej": "Jestem właścicielem małego projektu z programistą na zleceniu i do tej pory wgrywamy zmiany ręcznie, co bywa stresujące. Opisz prostym językiem, jak wyglądałby proces z CI/CD od zmiany w kodzie do strony na produkcji. Zrób listę kroków i przy każdym napisz, co się dzieje, gdy się nie powiedzie.",
       "dlaczego": "Pokazujesz swój obecny problem i prosisz o proces krok po kroku."
     },
     {
-      "slabo": "Ktoś znowu wgrał błąd na stronę.",
+      "slabo": "Zrób tak, żeby testy same się uruchamiały przed wgraniem zmian",
       "lepiej": "W naszym zespole błędy trafiają na stronę, bo nikt nie uruchamia testów przed wgraniem. Napisz konfigurację dla GitHub Actions, która przy każdej propozycji zmiany uruchamia testy i blokuje scalenie, gdy któryś nie przejdzie. Zależy mi, żeby było proste, bo nikt w zespole nie jest od tego specjalistą. Na końcu dopisz, jak to sprawdzić.",
       "dlaczego": "Cel, narzędzie i poziom zespołu są jasne, więc konfiguracja pasuje do sytuacji."
     }

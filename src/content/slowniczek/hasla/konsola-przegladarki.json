@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Strona nie działa.",
+      "slabo": "w konsoli mam czerwony błąd i przycisk „Wyślij” nie działa, co robić?",
       "lepiej": "Zbudowałam z AI stronę zapisów na warsztaty i po kliknięciu „Wyślij” nic się nie dzieje. Otworzyłam konsolę przeglądarki (F12) i wklejam niżej cały czerwony komunikat. Wyjaśnij prostym językiem, co on oznacza, w którym pliku jest przyczyna i jak to poprawić. Po zmianie powiedz, co mam sprawdzić.",
       "dlaczego": "Cały komunikat i prośba o sprawdzenie dają konkretną diagnozę."
     },
     {
-      "slabo": "Jak otworzyć konsolę?",
+      "slabo": "jak otworzyć konsolę w Chrome i znaleźć błąd?",
       "lepiej": "Pracuję na komputerze z Windowsem i przeglądarce Chrome. AI poprosiło mnie o błąd z konsoli, a nigdy jej nie otwierałam. Opisz krok po kroku, jak ją otworzyć, w której zakładce szukać błędów i jak skopiować komunikat. Dopisz, czego nie wklejać do czatu, jeśli zobaczę tam hasła.",
       "dlaczego": "Podajesz system i przeglądarkę, więc kroki pasują do Twojego ekranu."
     }

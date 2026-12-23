@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Opisz, co ma robić aplikacja.",
+      "slabo": "Pomóż mi opisać, jaką aplikację do zamawiania obiadów chcę",
       "lepiej": "Zlecam wykonawcy aplikację do zamawiania obiadów w firmie i zależy mi na krótkiej specyfikacji, żeby uniknąć nieporozumień. Zadaj mi najpierw pytania, a potem spisz wymagania: kto korzysta, co może zrobić i co jest poza zakresem. Wynik na najwyżej dwie strony, z numerowanymi wymaganiami.",
       "dlaczego": "Prosisz o pytania i numerację, więc specyfikacja jest kompletna i do odhaczenia."
     },
     {
-      "slabo": "Wykonawca zrobił coś innego.",
+      "slabo": "W oddanej aplikacji brakuje funkcji, czy mogę to reklamować?",
       "lepiej": "Software house oddał aplikację, w której brakuje funkcji, o którą prosiłem ustnie. Wklejam niżej naszą specyfikację i listę funkcji w oddanej wersji. Porównaj je i wskaż rozbieżności w tabeli: wymaganie, stan, czy jest w specyfikacji. Zależy mi, żebym wiedział, co mogę zgłosić jako błąd.",
       "dlaczego": "Prosisz o porównanie ze specyfikacją, więc odróżniasz błąd od nowego życzenia."
     }

@@ -7,17 +7,17 @@
   "przyAi": "AI often makes a page that looks good but has a mess of tags inside. Ask outright for correct headings, menus and buttons, so the page works with screen readers and in search.",
   "prompty": [
     {
-      "slabo": "Make a company website.",
+      "slabo": "Make me an HTML website for a carpentry shop",
       "lepiej": "I run a carpentry shop and I need a simple company website. Build it in HTML with correct tags: header, nav, main, section, footer, a single h1 heading and alt text for images. I want search engines and screen readers to understand the structure. Add the sections: services, gallery, contact.",
       "dlaczego": "You list the elements and the reason, so the AI builds the structure, not just the looks."
     },
     {
-      "slabo": "The site is not accessible.",
+      "slabo": "a screen reader can't find the menu on my site, what's wrong?",
       "lepiej": "A person who uses a screen reader checked my site and wrote that they cannot tell where the menu is. I paste the code below. Point out the places where I used plain div elements instead of semantic tags, and propose fixes in order of importance. Answer in a table: place, problem, fix.",
       "dlaczego": "You give the material and the form, so the fixes are concrete."
     },
     {
-      "slabo": "The button doesn't work from the keyboard.",
+      "slabo": "Why won't my “Send” button work from the keyboard?",
       "lepiej": "On my site the “Send” button is an ordinary div element with a click handler, and it cannot be activated with the Tab or Enter key. Replace it with a proper button element, keep the look and add one sentence on why this change improves accessibility. I paste the code below.",
       "dlaczego": "You describe the symptom and the expectation, so the change is targeted."
     }

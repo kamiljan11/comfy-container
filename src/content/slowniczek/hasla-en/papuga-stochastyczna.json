@@ -7,12 +7,12 @@
   "przyAi": "The term reminds you that a fluent answer proves neither understanding nor truth. That is why you check facts, numbers and quotes from a chat in the source, however confident they sound.",
   "prompty": [
     {
-      "slabo": "Does AI understand?",
+      "slabo": "does AI really understand what it writes?",
       "lepiej": "I'm preparing a short presentation for my team and I want to show honestly the dispute over whether a language model understands what it writes. Present the arguments of both sides in five points, including the idea of the stochastic parrot, and two examples that each side considers its proof. Point out where researchers disagree.",
       "dlaczego": "You ask for both sides with examples and for the lack of agreement to be marked, so you do not get one convenient thesis."
     },
     {
-      "slabo": "Why does AI make silly mistakes?",
+      "slabo": "Why are you smart one moment and then make silly mistakes?",
       "lepiej": "Sometimes AI writes something smart and a moment later makes an absurd mistake. With that in mind, explain the dispute over the stochastic parrot: what one side considers proof of a lack of understanding, and what the other considers proof of reasoning. Write simply and tell me how I should use this in practice when checking answers.",
       "dlaczego": "You connect the question about mistakes with the dispute and ask for a practical conclusion, so the result helps in your work."
     }

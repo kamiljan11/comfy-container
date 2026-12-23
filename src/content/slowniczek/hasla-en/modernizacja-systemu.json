@@ -8,12 +8,12 @@
   "przyAi": "AI is good at summarizing old code and helps plan the order of changes. Ask for a plan of stages with a test after each one, so that if something goes wrong you know which step broke things.",
   "prompty": [
     {
-      "slabo": "Refresh our app.",
+      "slabo": "what can we do with an old customer service app?",
       "lepiej": "We have a customer service application from ten years ago. I'm the operations director and I do not know the code. Explain what system modernization could cover and what questions to ask a vendor to compare two offers. Write it as a one-page list that I will take to the meeting.",
       "dlaczego": "You give your role and the purpose of the document, so you get a list ready for the meeting."
     },
     {
-      "slabo": "Modernization plan.",
+      "slabo": "How to modernize an old app without taking it offline?",
       "lepiej": "I'm a developer at a small company. We have a monolith on an old version of a framework and we want to modernize it in stages without downtime for users. Propose an order of 5 stages, and for each one write how to check that nothing broke. Reason: we have no testers and every bug is seen by the customer.",
       "dlaczego": "You give the constraint and the reason, so the plan includes checking at every stage."
     }

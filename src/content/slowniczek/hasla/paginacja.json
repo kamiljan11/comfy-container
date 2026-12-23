@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Lista zamówień się wiesza.",
+      "slabo": "strona się wiesza, jak ładuje wszystkie zamówienia, pomóż",
       "lepiej": "Moja aplikacja ładuje wszystkie zamówienia naraz i przy kilkunastu tysiącach strona się zawiesza. Dodaj paginację: pięćdziesiąt pozycji na stronę, przyciski następna i poprzednia, a w zapytaniu do bazy limit i przesunięcie. Pokaż kod i zaznacz jedną rzecz, która może się nie udać przy bardzo dużej liczbie rekordów.",
       "dlaczego": "Objaw i parametry są podane, więc kod rozwiązuje ten problem."
     },
     {
-      "slabo": "Czym się różni numer strony od kursora?",
+      "slabo": "lepiej numerować strony w API czy użyć kursora?",
       "lepiej": "Projektuję API z listą zdarzeń, które często się dopisują. Porównaj paginację numerami stron i kursorem w tabeli: wydajność, zachowanie przy dopisywaniu rekordów, złożoność. Na końcu wybierz jedną dla mojego przypadku i uzasadnij w trzech zdaniach.",
       "dlaczego": "Podajesz cechę danych, więc wybór metody ma uzasadnienie."
     }

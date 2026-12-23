@@ -8,12 +8,12 @@
   "przyAi": "If an AI instruction gives plain FTP, ask for a version with SFTP or an SSH key. Do not paste your real server password into a chat, put a placeholder in its place.",
   "prompty": [
     {
-      "slabo": "How do I upload a site over FTP?",
+      "slabo": "how do I upload my site to hosting with FileZilla?",
       "lepiej": "I have a finished site of HTML files that I made with AI's help, and a rented hosting plan. I am not a programmer. Describe step by step how to upload the files with FileZilla, and whether to use FTP, FTPS or SFTP. I will type the password myself and will not give it here. A good result is a list of steps and what to check after uploading.",
       "dlaczego": "Saying the password stays with you, and asking about the protocol type, gives a safer set of instructions."
     },
     {
-      "slabo": "Connect to my server.",
+      "slabo": "I got SFTP details, how do I connect with them?",
       "lepiej": "The IT person gave me SFTP details: an address, a port and a key. Explain in plain language how this differs from ordinary FTP and how to set up the connection in a file upload program. Include what to do when a message about an unknown server key appears.",
       "dlaczego": "Stating which details you have aims the answer at your situation, and the key message is a common moment of hesitation."
     }

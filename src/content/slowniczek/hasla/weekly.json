@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "(do software house) Jak będziemy w kontakcie?",
+      "slabo": "napisz propozycję cotygodniowych spotkań z software house’em",
       "lepiej": "Zaczynamy projekt z software housem i zależy mi na stałej, krótkiej komunikacji. Napisz propozycję cotygodniowego spotkania: dzień, dwadzieścia minut, stały porządek (co zrobione, co dalej, co blokuje) i notatka mailem po spotkaniu. Uprzejmie, najwyżej pięć zdań.",
       "dlaczego": "Podajesz format i czas, więc spotkanie ma strukturę od pierwszego razu."
     },
     {
-      "slabo": "Przygotuj mnie na spotkanie.",
+      "slabo": "Przygotuj mnie na jutrzejsze spotkanie z zespołem od aplikacji.",
       "lepiej": "Mam jutro weekly z zespołem, który buduje moją aplikację. Wklejam niżej notatki z poprzedniego spotkania. Przygotuj mnie: co było ustalone, co powinno być zrobione, trzy pytania, które warto zadać. Odpowiedz krótką listą, do dwunastu linii.",
       "dlaczego": "Materiał i forma są podane, więc idziesz na spotkanie przygotowany."
     },
     {
-      "slabo": "Podsumuj to spotkanie.",
+      "slabo": "zrób z tych notatek podsumowanie dla zespołu",
       "lepiej": "Wklejam niżej luźne notatki z weekly. Ułóż z nich podsumowanie w trzech sekcjach: co zrobione, co dalej (z osobą i terminem) i co blokuje. Jeśli czegoś brakuje, zaznacz to pytaniem. Całość do piętnastu linii, do wysłania zespołowi.",
       "dlaczego": "Sekcje odpowiadają formie weekly, więc podsumowanie od razu nadaje się do wysyłki."
     }

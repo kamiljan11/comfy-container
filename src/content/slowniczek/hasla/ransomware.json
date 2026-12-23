@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zaszyfrowało mi pliki, co robić?",
+      "slabo": "Komputer w biurze pokazuje, że pliki są zaszyfrowane i mam płacić. Co robić?",
       "lepiej": "Prowadzę małe biuro, 5 komputerów. Na jednym pojawiło się okno, że pliki są zaszyfrowane i trzeba zapłacić. Podaj kolejność działań na dziś: co odłączyć, czego nie robić, kogo powiadomić (w tym CERT Polska i UODO, jeśli były dane osobowe) i jak sprawdzić, czy mamy kopie zapasowe. Pisz krótko, jestem w stresie.",
       "dlaczego": "Opis sytuacji i prośba o kolejność działań dają plan na pierwsze godziny."
     },
     {
-      "slabo": "Jak się zabezpieczyć przed ransomware?",
+      "slabo": "Jak chronić małą firmę przed zaszyfrowaniem plików przez hakerów?",
       "lepiej": "Mam 4-osobową firmę, pliki trzymamy na laptopach i w jednym dysku sieciowym. Zrób listę 7 działań zabezpieczających przed ransomware, od najtańszych, z jednym zdaniem uzasadnienia. Zaznacz, które mogę zrobić sam, a które zlecić informatykowi.",
       "dlaczego": "Priorytet i podział na „sam” i „zlecić” przekładają się na realne działanie."
     }

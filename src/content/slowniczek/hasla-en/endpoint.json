@@ -8,12 +8,12 @@
   "przyAi": "When AI writes code that connects to some service, every address it sends a request to is an endpoint. Ask for a list of them and check in the service's documentation that they exist, because AI sometimes invents addresses.",
   "prompty": [
     {
-      "slabo": "Add an address for getting orders.",
+      "slabo": "add a way to fetch today's orders in my bakery app",
       "lepiej": "I am building an order handling app for a small bakery with AI. Add an endpoint that returns today's orders as JSON. I want it to return only the needed fields: number, product, pickup time. Before you start, show what the address will look like and a sample response, so I can approve it.",
       "dlaczego": "You ask for the address and the response before the code, so it is easy to correct."
     },
     {
-      "slabo": "The endpoint returns an error.",
+      "slabo": "adding a customer without a phone number throws a 500 error, fix it",
       "lepiej": "My endpoint for adding customers returns a 500 error when the 'phone' field is empty. Below are the code and the message from the logs. Find the cause and fix it so that an empty field gives the user a clear 400 message. Add a test that covers it.",
       "dlaczego": "You give the expected behavior and ask for a test, so the fix can be checked."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI lets scammers cheaply write convincing messages with no mistakes and clone the voice of someone you know. A believable tone does not prove it is real, so confirm requests for money or codes through a second channel.",
   "prompty": [
     {
-      "slabo": "Is this text a scam?",
+      "slabo": "can I click the link in a held parcel text?",
       "lepiej": "I got a text saying my parcel is on hold and I must pay 1.50 PLN at the link given. I am not expecting any parcel. I am pasting the text below. Tell me which parts of the message point to social engineering, and what to do if I already clicked and what to do if I did not. Answer with a short list for someone with no technical knowledge.",
       "dlaczego": "You paste the text and ask for the warning signs, so you learn to spot them."
     },
     {
-      "slabo": "How do I protect my parents from scammers?",
+      "slabo": "how can I stop my parents getting scammed over the phone?",
       "lepiej": "My parents are over 70 and get calls from people posing as a bank and the police. Write me a one-page cheat sheet I can print: five rules, two sentences to say when someone pushes, and an idea for a family password in case of a call “from a grandchild.” Use plain language and short sentences, for printing in large type.",
       "dlaczego": "You describe the readers and the format, so you get material ready to use."
     }

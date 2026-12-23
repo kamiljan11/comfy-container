@@ -8,12 +8,12 @@
   "przyAi": "With code from AI, start with tests that describe the expected behavior and require the AI to satisfy them. Only then does “it works” mean something concrete, because AI readily writes code that merely looks correct.",
   "prompty": [
     {
-      "slabo": "How do I ask AI for TDD?",
+      "slabo": "write a discount function using TDD",
       "lepiej": "I want a function that calculates the discounted price in my store. First write the tests (a regular amount, zero, a 100% discount, invalid data), and then the code that satisfies them. Show that the tests pass. Explain in plain language what they check.",
       "dlaczego": "You ask for tests first and code second, so you get a result you can verify."
     },
     {
-      "slabo": "What should I ask the team?",
+      "slabo": "how can I tell if a software company really does TDD?",
       "lepiej": "A software company says it works in TDD. Write 4 questions I will ask to check whether that is true: what a sample test looks like, what percentage of the code they cover, and what happens when a test fails.",
       "dlaczego": "The questions test the claim and not the slogan."
     }

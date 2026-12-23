@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zmieniam stronę, pomóż.",
+      "slabo": "zmieniam domenę strony, jak przekierować stare adresy na nowe?",
       "lepiej": "Przenoszę stronę mojego gabinetu na nową domenę i część podstron ma nowe adresy. Wklejam niżej listę starych i nowych adresów. Przygotuj listę przekierowań 301, stary adres na nowy, w prostej tabeli, a potem wyjaśnij, jak zlecić ich wdrożenie osobie, która zajmuje się stroną. Zależy mi, żeby klienci z linków w Google nie trafiali na błąd 404.",
       "dlaczego": "Podajesz materiał i cel, więc dostajesz gotową tabelę zamiast ogólnych rad."
     },
     {
-      "slabo": "Strona się zapętla.",
+      "slabo": "Strona pokazuje „zbyt wiele przekierowań”, co z tym zrobić?",
       "lepiej": "Po włączeniu certyfikatu na mojej stronie przeglądarka pokazuje „zbyt wiele przekierowań”. Nie jestem programistą. Wyjaśnij prostym językiem, jak powstaje taka pętla, i podaj trzy najczęstsze przyczyny. Napisz, jak sprawdzić, dokąd odsyła każdy krok, zanim cokolwiek zmienię.",
       "dlaczego": "Prosisz o mechanizm i sposób sprawdzenia, więc diagnozujesz bez zgadywania."
     }

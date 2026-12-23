@@ -10,17 +10,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób panel admina.",
+      "slabo": "zrób mi w React panel admina dla sklepu",
       "lepiej": "Buduję panel admina dla małego sklepu w React. Użyj Mantine do tabeli zamówień z filtrami, formularza edycji i powiadomień po zapisaniu. Zależy mi na spójnym wyglądzie bez pisania własnych komponentów, więc korzystaj z gotowych elementów biblioteki.",
       "dlaczego": "Podajesz bibliotekę i elementy, więc kod ma spójny wygląd."
     },
     {
-      "slabo": "Przyciski wyglądają różnie.",
+      "slabo": "Przyciski i formularze w aplikacji wyglądają różnie, jak to ujednolicić?",
       "lepiej": "W naszej aplikacji przyciski i formularze wyglądają różnie na różnych stronach. Ujednolić je za pomocą motywu Mantine: kolory i zaokrąglenia ustaw w jednym miejscu, żeby zmiana marki wymagała edycji jednego pliku. Podaj, które pliki zmieniasz.",
       "dlaczego": "Jedno miejsce ustawień ułatwia późniejsze zmiany."
     },
     {
-      "slabo": "Dlaczego wybraliście tę bibliotekę?",
+      "slabo": "Czy Mantine to dobry wybór do panelu firmowego?",
       "lepiej": "Wykonawca użył Mantine w naszym panelu i chcę ocenić ten wybór. Porównaj Mantine z pisaniem własnych komponentów pod kątem kosztu, czasu i utrzymania w trzech latach. Wynik w tabeli i rekomendacja w dwóch zdaniach, bo mam ją przedstawić zarządowi.",
       "dlaczego": "Podajesz kryteria i odbiorcę, więc porównanie jest użyteczne."
     }

@@ -8,12 +8,12 @@
   "przyAi": "When you describe data to AI, say what it is: an amount is a number, a postal code and a phone number are text. Then the AI's code makes fewer mistakes in calculations and comparisons, and type errors are easier for you to understand.",
   "prompty": [
     {
-      "slabo": "The total is wrong.",
+      "slabo": "why does my form turn 3 and 4 guests into 34?",
       "lepiej": "I run a small catering company and I have an order form on my website, made with the help of AI. The “number of guests” field joins numbers instead of adding them: 3 and 4 give 34. Explain in plain language what type of data comes from the form and how to turn it into numbers before summing. I am pasting the code below.",
       "dlaczego": "Describing the symptom with an example of numbers lets the AI recognize the type problem right away."
     },
     {
-      "slabo": "Make a customer table.",
+      "slabo": "Make a hair salon customer table with column types.",
       "lepiej": "I own a hair salon and I want to keep my customers in a spreadsheet, and later in a database. For each column (first name, phone, visit date, amount, whether it is the first visit) give the data type and explain why, for example why a phone number is text. Put the result in a table: column, type, reason.",
       "dlaczego": "You ask for a reason, so you learn the rule and can spot a mistake more easily."
     }

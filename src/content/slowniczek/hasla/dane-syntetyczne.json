@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Daj dane do testu.",
+      "slabo": "wygeneruj zmyślone zamówienia, żeby przetestować mój sklep z ubraniami",
       "lepiej": "Buduję sklep internetowy z odzieżą i chcę przetestować koszyk i panel zamówień. Wygeneruj 30 wymyślonych zamówień w formacie CSV: polskie imiona, adresy z wymyślonymi nazwami ulic, różne statusy płatności i kilka zamówień z błędami, np. z pustym adresem. Powód: nie chcę używać danych prawdziwych klientów.",
       "dlaczego": "Podajesz format, liczbę i powód, więc dane są użyteczne i bezpieczne."
     },
     {
-      "slabo": "Zrób dane do nauki modelu.",
+      "slabo": "wymyśl więcej pytań klientów biura rachunkowego na podstawie tych",
       "lepiej": "Robię czatbota dla biura rachunkowego i mam tylko 20 prawdziwych pytań klientów. Na ich podstawie napisz 50 nowych pytań o podobnej tematyce i różnym tonie, od uprzejmych po zdenerwowane. Oznacz je jako wymyślone, bo czatbota ocenię na prawdziwych pytaniach, a wymyślone posłużą tylko do dodatkowych prób.",
       "dlaczego": "Rozdzielasz dane wymyślone od prawdziwych, więc ocena nie jest zafałszowana."
     }

@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Potrzebuję VM dla programu.",
+      "slabo": "o co zapytać, gdy firma chce od nas maszynę wirtualną?",
       "lepiej": "Nasz software house instaluje u nas program i prosi o maszynę wirtualną. Jestem osobą z działu operacyjnego, nie informatykiem. Przygotuj listę pytań, które powinienem zadać o system, ilość pamięci, miejsce na dysku, kopie zapasowe i dostęp zdalny. Potrzebuję ich, żeby poprawnie zamówić zasoby u naszego dostawcy.",
       "dlaczego": "Opisujesz rolę i cel, więc lista pytań jest praktyczna."
     },
     {
-      "slabo": "Chcę przetestować nieznany program.",
+      "slabo": "Jak bezpiecznie przetestować podejrzany program na swoim komputerze?",
       "lepiej": "Dostałem od nieznanej firmy program do instalacji i nie chcę ryzykować komputera z danymi firmy. Opisz prostymi krokami, jak przetestować go w maszynie wirtualnej na Windowsie, i wyjaśnij, czego izolacja nie gwarantuje. Zakończ listą rzeczy do sprawdzenia po teście.",
       "dlaczego": "Pytasz też o granice izolacji, więc nie dostajesz fałszywego poczucia bezpieczeństwa."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Message limits, waiting times and higher prices for larger models come from the cost of compute. For simple tasks choose a smaller model, and save the big one for hard ones.",
   "prompty": [
     {
-      "slabo": "Why is there a message limit?",
+      "slabo": "Why do I keep hitting the message limit in the chat?",
       "lepiej": "I use a paid AI chat and every few hours I get a limit message. Explain in plain language how compute connects to limits and to the fact that larger models use up more of the limit. Give three ways to use the limit more sensibly in my work, for example by picking a smaller model for simple tasks.",
       "dlaczego": "You ask about a real problem, so you get the reason and tips, not a definition."
     },
     {
-      "slabo": "Explain a news story.",
+      "slabo": "What's the deal with companies buying compute for years ahead?",
       "lepiej": "I'm reading an article in which a company signed a deal for access to a large amount of compute for several years. I'm pasting an excerpt below. Explain in plain language what exactly it bought, how that differs from buying ordinary computers and why such deals are so large. At the end note what cannot be concluded from the text.",
       "dlaczego": "You ask for distinctions and for the limits of knowledge to be marked, so you don't get guessing."
     }

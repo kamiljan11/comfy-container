@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czujnik ma wysyłać temperaturę.",
+      "slabo": "Jak wysyłać temperaturę z czujników przez MQTT?",
       "lepiej": "Jestem programistą i mam czujniki temperatury w chłodniach, które muszą wysyłać pomiar co minutę. Zaprojektuj komunikację przez MQTT: nazwy tematów, format wiadomości w JSON i zachowanie przy utracie sieci (wiadomości zapisane i wysłane po powrocie). Opisz też, jak wybrać poziom jakości usługi (QoS), i uzasadnij wybór.",
       "dlaczego": "Prosisz o ustalenia, więc dostajesz projekt zamiast samego kodu."
     },
     {
-      "slabo": "Czym to się różni od zwykłego API?",
+      "slabo": "Czy dla czujników lepsze jest MQTT, czy zwykłe API?",
       "lepiej": "Mamy dwieście czujników wysyłających dane co minutę i zastanawiamy się, czy użyć MQTT, czy zwykłych zapytań API. Porównaj oba podejścia pod kątem obciążenia serwera, zużycia baterii czujników i niezawodności. Wynik w tabeli i rekomendacja w trzech zdaniach.",
       "dlaczego": "Podajesz skalę i kryteria, więc porównanie jest konkretne."
     }

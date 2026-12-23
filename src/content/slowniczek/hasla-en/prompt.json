@@ -7,12 +7,12 @@
   "przyAi": "A chat answers what you wrote, so a general instruction gets a general answer. Say who you are, what you need the result for and what it should look like, and you will need fewer corrections.",
   "prompty": [
     {
-      "slabo": "Write an email.",
+      "slabo": "Write an email to a customer who hasn't paid.",
       "lepiej": "I run a small cleaning company and a customer is two weeks late with a payment. Write him a reminder email. I want to get the money and not spoil the relationship. Five sentences at most, polite but firm, with a deadline of Friday.",
       "dlaczego": "You give the situation, the goal and the form, so the AI does not guess the tone."
     },
     {
-      "slabo": "Help me with food.",
+      "slabo": "what should I cook during the week that's healthy and quick?",
       "lepiej": "I live alone, work late and want to cook healthy all week without wasting food. Suggest five dinners from one shopping list, each ready in half an hour. Give a table: dish, ingredients, time. I have only a stove and one frying pan.",
       "dlaczego": "You describe the limits and the goal, so you get a plan you can carry out."
     }

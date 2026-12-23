@@ -8,12 +8,12 @@
   "przyAi": "When AI chases a bug, it often proposes a workaround, because that is the fastest way to make the program or the tests pass again. Ask what the cause is and what remains unfixed, and mark the workaround in the code as temporary.",
   "prompty": [
     {
-      "slabo": "Fix this bug.",
+      "slabo": "Customers sometimes get double orders, how do I fix that?",
       "lepiej": "On my order page, a customer sometimes clicks “Pay” twice and gets a duplicate order. I'm pasting the form code below. Point out the cause and propose a fix at the source. If you see only a workaround, say so plainly and describe what it leaves unfixed, because I will decide whether that is enough for me.",
       "dlaczego": "You ask for the difference between a fix and a workaround, so you know what you are buying."
     },
     {
-      "slabo": "Is this a good solution?",
+      "slabo": "Is a manual export instead of fixing the import a good idea?",
       "lepiej": "Our software vendor proposed that instead of fixing the data import from the CRM, we add a daily manual export to a file. I'm on the business side and I have a few days before launch. Explain whether this is a fix or a workaround, what risks come from it and what questions to ask the team to set a date for the proper fix.",
       "dlaczego": "You give your role and the deadline, so you get questions for the team."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Conversations with an AI chat usually pass through the provider's servers. Before you paste customer data, contracts or passwords, check where they go, who can access them and whether the provider uses them to train the model further.",
   "prompty": [
     {
-      "slabo": "Is it safe in the cloud?",
+      "slabo": "can I safely keep patient documents in the cloud?",
       "lepiej": "I run a clinic and want to keep patient documents in a cloud service. List the questions I should ask the provider: where the data is physically stored, who has access, how it is encrypted, and what happens if I cancel. Add that I will check GDPR compliance details with a lawyer. Plain language, in bullet points.",
       "dlaczego": "You say the legal assessment is left to a lawyer, so the AI does not pretend to replace one."
     },
     {
-      "slabo": "What is the cloud?",
+      "slabo": "explain to my mum where her cloud photos actually are",
       "lepiej": "My mother asks where her photos are, since her phone is new and everything turned up again. Explain it as if speaking to an elderly person, in five short sentences, with an example from a library or a bank. At the end, name one thing she should be careful about.",
       "dlaczego": "You describe the audience and the length, so the explanation is ready to pass on."
     }

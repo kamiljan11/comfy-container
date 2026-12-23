@@ -8,17 +8,17 @@
   "przyAi": "If the system uses an outside AI model, its outage will stop your program too. Check what the model provider guarantees, what the contractor's response time is and what the program does when the AI does not answer.",
   "prompty": [
     {
-      "slabo": "(to a software company) Will you handle maintenance?",
+      "slabo": "What should I ask the developer about fixes if the app crashes?",
       "lepiej": "I am ordering an app and I want to know what maintenance covers. Write questions for the contractor about the SLA: in which hours they take reports, how fast they react to a critical failure and to an ordinary one, and what the penalty is for missing those times. The questions should be about specific times, not vague “fast support”.",
       "dlaczego": "You ask for times and penalties, so the answers can be compared."
     },
     {
-      "slabo": "Write a maintenance contract.",
+      "slabo": "write support and repair terms for my online shop",
       "lepiej": "I run a small online store and I need a draft of SLA terms: definitions of a critical and an ordinary failure, response times, support hours and penalties. The draft should be in bullet points, because I will show it to a lawyer not sign it right away.",
       "dlaczego": "A draft for a lawyer, not a finished contract."
     },
     {
-      "slabo": "What if it breaks?",
+      "slabo": "under this contract, what if the system stays down for long?",
       "lepiej": "Below I paste an excerpt from the contract. Explain in plain language what happens if the system is down longer than agreed, and whether the contractor bears any responsibility. If a clause is unclear, say what to ask about.",
       "dlaczego": "You ask for an explanation of the contract, so the answer rests on the text."
     }

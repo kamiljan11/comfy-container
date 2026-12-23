@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jakie KPI mam ustalić?",
+      "slabo": "jakie wskaźniki ustalić dla nowego sklepu ze świecami?",
       "lepiej": "Otwieram sklep z ręcznie robionymi świecami i chcę, żeby nowa strona sprzedawała więcej. Zaproponuj cztery KPI, każde z definicją, sposobem liczenia, przykładowym progiem na pierwsze trzy miesiące i informacją, skąd wziąć dane. Zaznacz, które z nich mogą wprowadzać w błąd, i jak temu zapobiec.",
       "dlaczego": "Prosisz o definicję i źródło danych, więc KPI da się naprawdę mierzyć."
     },
     {
-      "slabo": "Oceń moją listę KPI.",
+      "slabo": "sprawdź tę listę KPI do umowy",
       "lepiej": "Wklejam niżej listę wskaźników, które chcę zapisać w umowie z software housem. Sprawdź, które są mierzalne, które zależą od czynników poza ich wpływem i które to tak zwane wskaźniki próżności, czyli ładne liczby bez wpływu na decyzje. Zaproponuj poprawioną wersję i zadaj mi pytania, jeśli czegoś brakuje.",
       "dlaczego": "Prosisz o ocenę i pytania uzupełniające, więc lista staje się rozsądniejsza."
     }

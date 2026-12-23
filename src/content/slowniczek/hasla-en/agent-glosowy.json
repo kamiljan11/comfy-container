@@ -8,12 +8,12 @@
   "przyAi": "When you describe the job to the agent, list what it may do and what it must hand to a person. Test it on real, hard calls with noise and accents. Also check the rules on telling the caller that it is an AI.",
   "prompty": [
     {
-      "slabo": "Make a phone agent.",
+      "slabo": "How can I set up something that answers calls at a vet clinic?",
       "lepiej": "I run a veterinary clinic and we take some calls after hours. Design how a voice agent would work: it books appointments, gives opening hours, and at the words “bleeding” or “poisoning” it immediately passes the call to the doctor on duty. Describe the call script in steps and what it does when it does not understand.",
       "dlaczego": "You say when the agent must hand the call to a person, so it works more safely."
     },
     {
-      "slabo": "Is it a good idea for a company?",
+      "slabo": "Does a bot answering the phone make sense for a hair salon?",
       "lepiej": "I own a hair salon, and the front desk takes about 30 calls a day, mostly bookings. Assess objectively whether a voice agent makes sense at this scale. List the benefits, the risks (mistakes, annoyed customers, data protection) and questions for the vendor. Where laws are involved, tell me what to check with a lawyer instead of answering with certainty.",
       "dlaczego": "You ask for risks and a checklist, so you do not get only a sales pitch."
     }

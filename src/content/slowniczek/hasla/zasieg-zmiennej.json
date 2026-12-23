@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Pojawia się błąd, że zmienna nie istnieje.",
+      "slabo": "czemu pisze, że zmienna nie istnieje, skoro ją ustawiłem?",
       "lepiej": "Uruchamiam skrypt i dostaję błąd, że zmienna „suma” nie istnieje, choć ją wcześniej ustawiłem. Wklejam niżej kod i komunikat. Wyjaśnij prostym językiem, dlaczego to błąd zasięgu zmiennej, i popraw kod. Jednym zdaniem napisz, jak tego unikać w przyszłości.",
       "dlaczego": "Podajesz kod i komunikat, więc AI wskazuje dokładną przyczynę."
     },
     {
-      "slabo": "Wartość zmienia się sama.",
+      "slabo": "coś mi nadpisuje zmienną w programie, jak to znaleźć?",
       "lepiej": "W moim programie wartość zmiennej zmienia się w innym miejscu, niż się spodziewałem. Podejrzewam zmienną globalną. Wklejam kod niżej. Wskaż, gdzie zmienna jest nadpisywana, i zaproponuj, jak ograniczyć jej zasięg do jednej funkcji. Pokaż zmieniony fragment.",
       "dlaczego": "Wskazujesz podejrzenie, więc AI sprawdza dokładnie ten trop."
     },
     {
-      "slabo": "Uporządkuj kod.",
+      "slabo": "posprzątaj zmienne globalne w moim skrypcie",
       "lepiej": "Mam skrypt z kilkunastoma zmiennymi globalnymi, który trudno zrozumieć. Zależy mi, żeby każda zmienna była widoczna tylko tam, gdzie jest potrzebna. Przeanalizuj kod, wypisz zmienne, które można ograniczyć, i zrób to krok po kroku, upewniając się, że wynik programu się nie zmienia.",
       "dlaczego": "Prosisz o zachowanie wyniku, więc porządkowanie jest bezpieczne."
     }

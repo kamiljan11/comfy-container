@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób monitoring czujników.",
+      "slabo": "jak zrobić alarm na telefon, gdy w szklarni jest za zimno?",
       "lepiej": "Mam małą szklarnię z czterema czujnikami temperatury, które wysyłają dane przez wi-fi. Chcę widzieć wykres na telefonie i dostawać SMS, gdy temperatura spadnie poniżej 5 stopni. Opisz najprostszą architekturę i co kupić lub zamówić. Pisz dla osoby, która nie jest programistą, i wskaż, co może zawieść.",
       "dlaczego": "Podajesz konkretny przypadek i próg alarmu, więc dostajesz prosty plan z wyliczeniem ryzyk."
     },
     {
-      "slabo": "Czy to bezpieczne?",
+      "slabo": "o co zapytać przed zakupem inteligentnych liczników prądu do biura?",
       "lepiej": "Firma proponuje mi inteligentne liczniki energii w biurze. Przygotuj listę pytań o bezpieczeństwo: kto ma dostęp do danych, jak są aktualizowane urządzenia, co z hasłami i w jakiej sieci mają pracować. Dla każdego pytania napisz, jaka odpowiedź powinna mnie uspokoić, a jaka zaniepokoić.",
       "dlaczego": "Prosisz o pytania wraz z oceną odpowiedzi, więc nie dasz się zbyć ogólnikami."
     }

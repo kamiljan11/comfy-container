@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj pole telefon do klientów.",
+      "slabo": "Dodaj w bazie klientów pole na numer telefonu",
       "lepiej": "W naszej aplikacji są klienci w bazie i chcę dodać pole telefonu. Napisz migrację bazy, która dodaje kolumnę „telefon” do tabeli klientów, a istniejące dane zostają nietknięte. Dołącz sposób cofnięcia zmiany i krótkie sprawdzenie, że po migracji wszystko działa.",
       "dlaczego": "Zabezpieczasz dane i cofnięcie, więc zmiana jest odwracalna."
     },
     {
-      "slabo": "Zmień bazę.",
+      "slabo": "jak bezpiecznie zmienić coś w bazie działającego sklepu?",
       "lepiej": "Mam wprowadzić zmianę w bazie produkcyjnej sklepu. Zaproponuj plan: kopia zapasowa, uruchomienie migracji na środowisku testowym i pokazanie mi wyniku. Na produkcji wykonaj ją dopiero po mojej zgodzie, bo chcę sprawdzić, czy nic nie zginęło. Opisz kroki w punktach.",
       "dlaczego": "Zgoda przed produkcją chroni dane i daje Ci kontrolę."
     }

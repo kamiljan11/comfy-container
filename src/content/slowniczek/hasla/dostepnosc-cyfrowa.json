@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy moja strona jest dostępna?",
+      "slabo": "jak sprawdzić, czy mój sklep z ubraniami jest dostępny dla niepełnosprawnych?",
       "lepiej": "Prowadzę sklep internetowy z odzieżą. Napisz listę dziesięciu rzeczy, które mogę sam sprawdzić na swojej stronie pod kątem dostępności: opisy zdjęć, kontrast, obsługa klawiaturą, formularze. Przy każdej napisz, jak to sprawdzić w minutę, prostym językiem.",
       "dlaczego": "Prosisz o krótką listę, którą możesz sam wykonać."
     },
     {
-      "slabo": "Dostępność w zleceniu.",
+      "slabo": "jak zapisać w zleceniu, że aplikacja ma być dostępna dla niepełnosprawnych?",
       "lepiej": "Zlecam software house'owi nową aplikację dla klientów. Napisz zapis do wymagań, że ma spełniać wytyczne WCAG na uzgodnionym poziomie (……), i listę pytań o to, jak to sprawdzą. Zaznacz, że kwestie prawne omówię z prawnikiem.",
       "dlaczego": "Prosisz o gotowy zapis i pytania, a prawników zostawiasz prawnikom."
     }

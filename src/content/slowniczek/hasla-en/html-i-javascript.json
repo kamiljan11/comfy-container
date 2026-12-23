@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI for a page, you get HTML, JavaScript and styling (CSS) files. Knowing which does what, you describe a fix precisely, for example “the button does not react,” and point to the right file.",
   "prompty": [
     {
-      "slabo": "Why does the button do nothing?",
+      "slabo": "the “Send” button on my page does nothing, help",
       "lepiej": "I asked AI for a page and the “Send” button does not react. I do not code. Explain which parts of the code are HTML and which are JavaScript, and ask me 3 questions that will help find where the bug is. Before you answer, ask for whatever you are missing.",
       "dlaczego": "You ask for a distinction between the layers and a diagnosis, so the answer leads to a fix."
     },
     {
-      "slabo": "What should I ask to change?",
+      "slabo": "How do I change the page heading and add a click animation?",
       "lepiej": "I want to change the heading text and add an animation on click on my AI-generated page. Tell me which file or piece of code changes the text (HTML) and which the animation (JavaScript or CSS), and write a prompt for the AI for each of these changes.",
       "dlaczego": "You split the changes by layer, so the instructions are precise."
     }

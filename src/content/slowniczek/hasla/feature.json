@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj wyszukiwarkę.",
+      "slabo": "opisz, jak ma działać wyszukiwarka części w sklepie rowerowym",
       "lepiej": "Zlecam z kolegą sklep z częściami rowerowymi i chcemy dodać wyszukiwarkę produktów. Zależy mi, żeby klient znajdował część po nazwie i numerze katalogowym. Opisz tę funkcję jako feature: kto z niej korzysta, co robi, co się dzieje, gdy nic nie znajdzie. Zakończ trzema kryteriami, po których poznam, że działa.",
       "dlaczego": "Prosisz o kryteria odbioru, więc wiesz, kiedy funkcja jest gotowa."
     },
     {
-      "slabo": "Mamy za dużo pomysłów.",
+      "slabo": "mamy dużo pomysłów na funkcje w aplikacji jogi, od czego zacząć?",
       "lepiej": "Mamy aplikację dla klientów studia jogi i dziesięć pomysłów na nowe funkcje. Wklejam je niżej. Dla każdej napisz w jednym zdaniu, jaką korzyść daje klientowi, i oceń pracę w skali: mała, średnia, duża. Wskaż dwie, od których zacząć, bo mamy budżet na jedną na miesiąc.",
       "dlaczego": "Podajesz ograniczenie budżetu, więc wybór jest uzasadniony."
     },
     {
-      "slabo": "Funkcja działa inaczej, niż myślałem.",
+      "slabo": "napisz do software house'u, że przypomnienia SMS przychodzą w nocy",
       "lepiej": "Software house oddał mi funkcję przypomnień o wizytach, ale wysyła ona SMS-y także w nocy. Zależy mi, żeby przypomnienia szły tylko między ósmą a dwudziestą. Napisz zgłoszenie dla ekipy: opis problemu, oczekiwane zachowanie i kryterium odbioru. Najwyżej osiem zdań, uprzejmie.",
       "dlaczego": "Opisujesz oczekiwanie i kryterium, więc zgłoszenie nie wymaga domysłów."
     }

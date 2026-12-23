@@ -8,12 +8,12 @@
   "przyAi": "Tutorials often tell you to paste the key straight into code, but it is better to keep it in an environment variable. Do not send a key in a chat with AI. Ask for a place for the key in the configuration file, and type the value in yourself.",
   "prompty": [
     {
-      "slabo": "Put the API key in the code, here it is: sk-...",
+      "slabo": "where do I put the API key on my chat website?",
       "lepiej": "I am building a simple website with an AI chat and I am not a programmer. Show how to use an API key without typing it into the code or into this chat: where to store it on my computer and on the hosting. Leave a blank in the example, I will enter the key myself. Also explain what to do if the key ever gets out.",
       "dlaczego": "The key stays with you, and the AI gets the task and learns how to handle the key safely."
     },
     {
-      "slabo": "Why was I billed?",
+      "slabo": "why is my API key usage so high when nobody used it?",
       "lepiej": "I have my own app with an API key for an AI model. In the dashboard I saw heavy usage overnight, although none of us used it. List the possible causes, including a leaked key, and give steps in order: what to check in the service dashboard, how to revoke the key, how to set a spending limit.",
       "dlaczego": "Describing the symptom and asking for an order of actions gives you a checklist to use now."
     }

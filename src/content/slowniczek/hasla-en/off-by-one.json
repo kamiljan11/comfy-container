@@ -8,12 +8,12 @@
   "przyAi": "AI often writes loops and ranges, and being off by one is one of its typical mistakes. When the last row is missing from a result, or there is one extra, say so directly and ask it to check the boundaries.",
   "prompty": [
     {
-      "slabo": "The last row is missing.",
+      "slabo": "my report drops the last row, fix this loop",
       "lepiej": "My report always misses the last row of the data. I'm pasting the loop that builds it below. Check whether it is an off-by-one error in the end condition, point to the line, fix it and explain in one sentence why it happened. Add a test with three rows of data.",
       "dlaczego": "You give the symptom and the code, so the AI looks for a boundary error, and the test confirms it."
     },
     {
-      "slabo": "The last page of results is empty.",
+      "slabo": "Why is the last page of results sometimes empty?",
       "lepiej": "My pagination with ten items per page shows an empty last page when I have exactly twenty results. I'm pasting the code that counts pages below. Find the off-by-one error and check it with 0, 10, 11 and 20 items.",
       "dlaczego": "Specific boundary values let you check the fix."
     }

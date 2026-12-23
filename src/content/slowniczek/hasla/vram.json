@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaki model uruchomię lokalnie?",
+      "slabo": "jaki model AI pójdzie na karcie z 8 GB?",
       "lepiej": "Mam komputer z kartą graficzną o 8 GB VRAM i 32 GB zwykłego RAM-u. Chcę uruchamiać lokalnie model do streszczania własnych dokumentów, bo nie chcę wysyłać ich do chmury. Podaj, jakich rozmiarów i wersji modeli szukać, jak je rozpoznać po opisie i co się stanie, gdy model nie zmieści się w pamięci karty.",
       "dlaczego": "Podajesz sprzęt i powód, więc rada dotyczy realnych granic."
     },
     {
-      "slabo": "Czy ta karta wystarczy?",
+      "slabo": "Jaką kartę graficzną kupić do lokalnych modeli AI?",
       "lepiej": "Rozważam zakup komputera do pracy z lokalnymi modelami AI i obrazami. Zanim kupię, wypisz, na co patrzeć w specyfikacji karty (ilość VRAM, producent, przepustowość pamięci) i jak powiązać to z rozmiarem modeli, które chcę uruchamiać. Podaj prosty wzór szacowania i zaznacz, że to przybliżenie.",
       "dlaczego": "Prosisz o wzór i zastrzeżenie, więc nie dostaniesz fałszywej pewności."
     }

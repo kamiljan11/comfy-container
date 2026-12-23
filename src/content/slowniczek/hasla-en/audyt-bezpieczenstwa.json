@@ -8,12 +8,12 @@
   "przyAi": "A conversation with AI will not replace an audit, but it can help prepare a list of questions and documents beforehand. Turn the auditor's report, pasted into a chat, into tasks for the team.",
   "prompty": [
     {
-      "slabo": "What is a security audit?",
+      "slabo": "A client wants a security audit of our app, what does that involve?",
       "lepiej": "Our corporate client wrote that before signing the contract it requires a security audit of our application. I own a small company and I do not know the subject. Explain what an audit usually covers, who does it, how long it takes and which documents are worth having ready. At the end give a list of questions I should ask the auditor before hiring them.",
       "dlaczego": "You describe the reason and ask for a list of questions, so you prepare for the talk with the contractor."
     },
     {
-      "slabo": "Translate the audit report.",
+      "slabo": "explain this audit report to me and what to fix first",
       "lepiej": "Below I paste an excerpt from a security audit report on our application that I got from an outside firm. I am not technical and I have to decide what to fix first. Turn each finding into one plain-language sentence, add what will happen if we ignore it, and order the tasks for the programmers from most urgent.",
       "dlaczego": "You ask for consequences and an order, so the report turns into a work plan."
     }

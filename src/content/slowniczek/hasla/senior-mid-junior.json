@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Kogo mi potrzeba, juniora czy seniora?",
+      "slabo": "Jakiego programisty potrzebuję do aplikacji dla gabinetu?",
       "lepiej": "Chcę zbudować aplikację do rezerwacji wizyt w gabinecie i myślę o zatrudnieniu programisty. Wyjaśnij prostym językiem, czym różni się junior, mid i senior, i napisz, jaki poziom ma sens do tego projektu: zadanie jest niewielkie, ale ma przetwarzać dane pacjentów. Podaj też, o co zapytać na rozmowie, żeby sprawdzić poziom bez znajomości programowania.",
       "dlaczego": "Opis projektu i wrażliwych danych pozwala AI dobrać poziom do ryzyka."
     },
     {
-      "slabo": "Przeanalizuj ten kosztorys.",
+      "slabo": "czy w tej wycenie nie ma za dużo drogich programistów?",
       "lepiej": "Wklejam niżej wycenę od software house'u. Nie jestem programistą. Wypisz, ile godzin przypada na seniorów, midów i juniorów, i oceń, czy takie proporcje zespołu mają sens przy tym zakresie. Zaznacz fragmenty, o które warto dopytać, i napisz po jednym pytaniu do wykonawcy.",
       "dlaczego": "Prośba o proporcje i pytania zamienia wycenę w listę rzeczy do wyjaśnienia."
     }

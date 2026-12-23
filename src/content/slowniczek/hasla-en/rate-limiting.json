@@ -8,12 +8,12 @@
   "przyAi": "AI services and programs connected to them have request limits, and an agent in a loop can exceed them or run up a high bill. Set limits on your own system's side and on the provider's side.",
   "prompty": [
     {
-      "slabo": "Someone keeps sending us fake submissions.",
+      "slabo": "I'm getting tons of fake form submissions, block them",
       "lepiej": "I have a contact form on the company website and I get dozens of fake submissions from one sender. Add a limit on submissions, for example three per hour from one IP address, and a message for blocked senders. I want ordinary customers not to notice the change, so choose gentle values.",
       "dlaczego": "The goal and the gentle values protect ordinary users."
     },
     {
-      "slabo": "Secure the login.",
+      "slabo": "Protect my app's login against password guessing.",
       "lepiej": "I'm the developer of a small app and I want to protect the login against password guessing. Add rate limiting: after five failed attempts, a pause of fifteen minutes, and write every event to the log. Also write a test that checks the block after the sixth attempt.",
       "dlaczego": "The test shows that the limit works the way you assume."
     }

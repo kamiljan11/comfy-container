@@ -7,12 +7,12 @@
   "przyAi": "The term means both research on how models behave and ordinary safeguards in a product. At work it comes down to questions: what data the AI sees, what it can do on its own and who checks important decisions.",
   "prompty": [
     {
-      "slabo": "Is this AI safe?",
+      "slabo": "Is an AI customer service assistant safe for a company?",
       "lepiej": "I am considering rolling out an AI assistant for customer service at my company. Prepare a list of eight questions for the provider about safety: customer data, behavior in disputed situations, testing and human oversight. For each question, add what to look for in a good answer. Write for someone without technical knowledge.",
       "dlaczego": "You give the situation and ask for questions with criteria for the answers, so the talk with the provider is concrete."
     },
     {
-      "slabo": "What is alignment?",
+      "slabo": "what is this alignment thing in AI about?",
       "lepiej": "I hear about alignment in conversations about AI and I do not know what it means. Explain it with two everyday examples in which a system does exactly what it was told but not what was meant. End with three sentences on what this problem looks like in the ordinary chat I use.",
       "dlaczego": "You ask for everyday examples and a link to the chat, so you understand the idea through your own experience."
     }

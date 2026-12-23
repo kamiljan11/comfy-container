@@ -7,12 +7,12 @@
   "przyAi": "When an AI app runs slowly, often one step is the slow one, such as the request to the model or the database. Ask for a measurement of which stage takes the most time before you switch to a more expensive model.",
   "prompty": [
     {
-      "slabo": "The app is slow.",
+      "slabo": "our order system drags under load, how do I find why?",
       "lepiej": "I'm a team lead and our order system slows down under load, even though the server has free resources. Show me how to find the bottleneck: what to measure, in what order, and how to tell a database problem from an application problem. Give a plan in five steps, with a tool for each.",
       "dlaczego": "You ask for a measurement plan, so you look for the cause instead of guessing."
     },
     {
-      "slabo": "We added servers and nothing changed.",
+      "slabo": "we added servers and it is still slow, why?",
       "lepiej": "We doubled the number of application servers, and response time barely changed. Explain why adding power did not help and what the bottleneck might be. End with a list of three places to check, starting with the database.",
       "dlaczego": "You describe the symptom, so you get hypotheses to check."
     }

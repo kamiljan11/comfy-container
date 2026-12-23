@@ -14,12 +14,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Nie działa mi ten program.",
+      "slabo": "mam błąd, że zła wersja Node, co z tym zrobić?",
       "lepiej": "Uruchamiam na swoim komputerze projekt zbudowany z pomocą AI i dostaję błąd o niewłaściwej wersji Node. Wklejam komunikat niżej. Wyjaśnij prostym językiem, czym jest wersja Node i skąd ten błąd, a potem podaj krok po kroku, jak sprawdzić moją wersję i jak zainstalować wymaganą, żeby nie zepsuć innych programów na komputerze.",
       "dlaczego": "Wklejony komunikat i prośba o sprawdzenie wersji dają konkretne polecenia."
     },
     {
-      "slabo": "Jaki hosting wybrać?",
+      "slabo": "Jaki tani hosting nada się na moją aplikację w Pythonie?",
       "lepiej": "Mam małą aplikację napisaną w Pythonie z pomocą AI i szukam taniego hostingu. Wypisz, co mam sprawdzić u dostawcy w sprawie środowiska uruchomieniowego: czy obsługuje Pythona, w jakich wersjach i czy mogę zainstalować własne biblioteki. Daj to jako krótką listę pytań do wysłania na czacie wsparcia.",
       "dlaczego": "Dostajesz gotową listę pytań do dostawcy, która zawęża wybór."
     }

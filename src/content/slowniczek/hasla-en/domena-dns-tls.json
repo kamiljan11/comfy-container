@@ -7,12 +7,12 @@
   "przyAi": "When AI helps you launch a site, some changes happen outside the code: the domain address, DNS records and the certificate. A chat cannot do that by itself, so ask for step-by-step instructions and check them in your own account.",
   "prompty": [
     {
-      "slabo": "The site does not work after changing the domain.",
+      "slabo": "I changed domains and now there's a certificate warning, what do I do?",
       "lepiej": "I moved my company site to a new domain, and some people see the old one, and the browser shows a warning about the certificate. Explain how DNS records and the TLS certificate could cause this. Give the order of checks in five steps, starting with the most common cause, with a command for each step.",
       "dlaczego": "You ask for the order of diagnosis, so you do not guess at the cause blindly."
     },
     {
-      "slabo": "What is a certificate?",
+      "slabo": "why does my shop say Not secure and is it dangerous?",
       "lepiej": "My shop's site shows 'Not secure' and I do not know if that is dangerous. Explain in plain language what a TLS certificate is and what the padlock in the address does. Say what to do to turn it on at a typical hosting provider. I want an answer in eight sentences at most, without jargon.",
       "dlaczego": "The level and the length are given, so the answer is understandable for an owner."
     }

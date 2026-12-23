@@ -13,12 +13,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy wziąć serverless?",
+      "slabo": "Czy do wysyłania potwierdzeń lepszy będzie serverless czy zwykły serwer?",
       "lepiej": "Prowadzę zespół, który ma prostą usługę wysyłającą potwierdzenia, używaną kilkaset razy dziennie, ze skokami przy promocjach. Oceń, czy opłaca się funkcja serverless, czy zwykły serwer. Porównaj koszt, czas pierwszego uruchomienia i utrzymanie w tabeli, i zakończ rekomendacją na dwa zdania.",
       "dlaczego": "Podajesz wzorzec użycia, więc porównanie dotyczy Twojego przypadku."
     },
     {
-      "slabo": "Funkcja serverless jest wolna.",
+      "slabo": "czemu nasza funkcja po przerwie odpowiada tak wolno?",
       "lepiej": "Nasza funkcja serverless po dłuższej przerwie odpowiada kilka sekund, a potem jest szybka. Wyjaśnij, że to zimny start, i zaproponuj trzy sposoby skrócenia czasu. Przy każdym podaj koszt, bo budżet mamy ograniczony.",
       "dlaczego": "Prosisz o koszt przy każdym rozwiązaniu, więc wybierzesz w ramach budżetu."
     }

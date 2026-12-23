@@ -8,12 +8,12 @@
   "przyAi": "AI will write a draft of an issue and the email subject, but you keep the address list and the consents. Do not paste other people's addresses into a chat if you do not know whether you are allowed to pass them on.",
   "prompty": [
     {
-      "slabo": "Write a newsletter.",
+      "slabo": "write a Christmas newsletter for bookshop customers",
       "lepiej": "I run a neighborhood bookstore and once a month I send an email to about 300 regular customers. Write a draft of the December issue: a short greeting, three recommended books for gifts (I'll fill in the titles), one sentence about holiday hours and an invitation to an author event. A warm, personal tone, all of it under 250 words so it can be read on a phone in a minute.",
       "dlaczego": "You give the audience, the content and the length, so the draft is useful right away."
     },
     {
-      "slabo": "How do I build a mailing list?",
+      "slabo": "How do I get people to sign up for my yoga studio's newsletter?",
       "lepiej": "I have a yoga studio and I want to start collecting addresses for a newsletter. Suggest three ways to encourage people to sign up (for example a free trial class, a short guide) and a short text for the sign-up form with consent, in plain language. Say what information about signing up and unsubscribing should be in it, and which parts I will still check with a lawyer.",
       "dlaczego": "You ask for ready text and a list of things to verify, so you know what is general and what needs a lawyer."
     }

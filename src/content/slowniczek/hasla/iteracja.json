@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz post o nowej kolekcji.",
+      "slabo": "napisz posta na instagram o nowej kolekcji ceramiki",
       "lepiej": "Prowadzę mały sklep z ceramiką i potrzebuję posta na Instagram o nowej kolekcji. Napisz pierwszą wersję w 3 zdaniach, a potem zapytaj mnie, co poprawić, bo będziemy iterować. Zależy mi na ciepłym, prostym tonie.",
       "dlaczego": "Mówisz AI, że to początek pracy, więc dostajesz wersję do poprawiania."
     },
     {
-      "slabo": "Popraw ten post.",
+      "slabo": "skróć ten post i popraw go jeszcze raz",
       "lepiej": "Wklejam niżej wersję posta, którą dostałem. Zrób kolejną iterację: skróć do 2 zdań, zostaw cenę i dodaj jedno pytanie do klientów. Powiedz, co zmieniłeś, żebym mógł ocenić zmianę.",
       "dlaczego": "Konkretne zmiany i prośba o ich opis ułatwiają kolejne poprawki."
     }

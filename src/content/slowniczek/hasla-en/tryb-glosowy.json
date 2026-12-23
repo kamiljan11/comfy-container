@@ -7,17 +7,17 @@
   "przyAi": "In a spoken conversation the answers tend to be shorter, and numbers and steps are harder to remember by ear. For a quick question, talk. For anything with numbers or a list of steps, type and read the text.",
   "prompty": [
     {
-      "slabo": "Let's talk in English.",
+      "slabo": "practise spoken English with me, the hotel kind",
       "lepiej": "I want to practice English in a spoken conversation before a business trip. Play the role of a hotel receptionist in London, speak slowly and in simple sentences. When I make a mistake, correct it briefly after I finish speaking, not while I am speaking. Start with a greeting.",
       "dlaczego": "The role and the correction rule make the conversation practice, not a test."
     },
     {
-      "slabo": "Give me a recipe.",
+      "slabo": "give me a pancake recipe, I am cooking right now",
       "lepiej": "I am cooking and my hands are covered in flour, so I am talking to you out loud. Walk me through a pancake recipe for four people. Give one step at a time, in short sentences, and wait until I say 'next'. List the ingredients first.",
       "dlaczego": "You ask for one step at a time, so you do not get lost in a long description."
     },
     {
-      "slabo": "Explain the contract to me.",
+      "slabo": "Tell me what is important in my rental agreement.",
       "lepiej": "I am driving and I want to hear what is important in the rental agreement I uploaded earlier. Tell me briefly, in five sentences, without section numbers, in plain language. Then ask whether I want details on any point.",
       "dlaczego": "You fit the form to listening, so you get short sentences and a question at the end."
     }

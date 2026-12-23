@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zainstalować to na serwerze?",
+      "slabo": "jak postawić stronę w Next.js na serwerze z Ubuntu?",
       "lepiej": "Wynająłem mały serwer z Ubuntu 24.04 i chcę zainstalować na nim stronę w Next.js. Jestem początkujący. Podaj polecenia po kolei i przy każdym napisz jednym zdaniem, co robi. Zaznacz te, które zmieniają ustawienia systemu, żebym wiedział, na co uważać.",
       "dlaczego": "Podajesz nazwę i wersję systemu, więc polecenia są dobrane, a opisy pozwalają je zrozumieć."
     },
     {
-      "slabo": "Polecenie nie działa.",
+      "slabo": "czemu na serwerze wyskakuje mi „command not found”?",
       "lepiej": "Skopiowałem polecenie od AI do terminala na serwerze z Linuksem i dostałem błąd „command not found”. Wklejam niżej polecenie i błąd. Wyjaśnij, co ten błąd oznacza, i podaj dwie możliwe przyczyny z poleceniem, które je rozróżni.",
       "dlaczego": "Wklejasz polecenie i błąd, więc dostajesz diagnozę zamiast ogólnych rad."
     }

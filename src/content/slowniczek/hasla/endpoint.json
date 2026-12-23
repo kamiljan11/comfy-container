@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj adres do pobierania zamówień.",
+      "slabo": "dodaj w aplikacji piekarni pobieranie listy dzisiejszych zamówień",
       "lepiej": "Buduję z AI aplikację do obsługi zamówień w małej piekarni. Dodaj endpoint, który zwraca listę dzisiejszych zamówień jako JSON. Zależy mi, żeby zwracał tylko potrzebne pola: numer, produkt, godzinę odbioru. Zanim zaczniesz, pokaż, jak będzie wyglądać adres i przykładowa odpowiedź, żebym to zatwierdził.",
       "dlaczego": "Prosisz o adres i odpowiedź przed kodem, więc łatwo go poprawić."
     },
     {
-      "slabo": "Endpoint zwraca błąd.",
+      "slabo": "dodawanie klienta bez telefonu wywala błąd 500, napraw",
       "lepiej": "Mój endpoint do dodawania klientów zwraca błąd 500, kiedy pole 'telefon' jest puste. Wklejam niżej kod i komunikat z logów. Znajdź przyczynę i popraw tak, żeby puste pole dawało czytelny komunikat 400 dla użytkownika. Dopisz test, który to pokrywa.",
       "dlaczego": "Podajesz oczekiwane zachowanie i prosisz o test, więc poprawka jest sprawdzalna."
     }

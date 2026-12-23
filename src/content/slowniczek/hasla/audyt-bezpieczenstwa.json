@@ -15,12 +15,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Co to jest audyt bezpieczeństwa?",
+      "slabo": "Klient chce audytu bezpieczeństwa naszej aplikacji, co to oznacza?",
       "lepiej": "Nasz klient korporacyjny napisał, że przed podpisaniem umowy wymaga audytu bezpieczeństwa naszej aplikacji. Jestem właścicielem małej firmy i nie znam tematu. Wyjaśnij, co zwykle obejmuje audyt, kto go robi, ile trwa i jakie dokumenty warto mieć gotowe. Na końcu daj listę pytań, które powinienem zadać audytorowi przed zleceniem.",
       "dlaczego": "Opisujesz powód i prosisz o listę pytań, więc przygotujesz się do rozmowy z wykonawcą."
     },
     {
-      "slabo": "Przetłumacz raport z audytu.",
+      "slabo": "wytłumacz mi ten raport z audytu i co naprawić najpierw",
       "lepiej": "Wklejam niżej fragment raportu z audytu bezpieczeństwa naszej aplikacji, który dostałem od zewnętrznej firmy. Jestem osobą nietechniczną i muszę zdecydować, co naprawić najpierw. Zamień każdą uwagę na zdanie prostym językiem, dopisz, co się stanie, jeśli ją zignorujemy, i ułóż zadania od najpilniejszego dla programistów.",
       "dlaczego": "Prosisz o skutki i kolejność, więc raport zamienia się w plan pracy."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wgrać stronę przez FTP?",
+      "slabo": "jak wgrać moją stronę na hosting programem FileZilla?",
       "lepiej": "Mam gotową stronę z plików HTML, którą zrobiłem z pomocą AI, i wynajęty hosting. Nie jestem programistą. Opisz krok po kroku, jak wgrać pliki programem FileZilla i czy użyć FTP, FTPS czy SFTP. Hasło wpiszę sam, nie podam go tutaj. Dobry wynik to lista kroków i informacja, co sprawdzić po wgraniu.",
       "dlaczego": "Informacja, że hasło zostaje po Twojej stronie, i pytanie o rodzaj protokołu dają bezpieczniejszą instrukcję."
     },
     {
-      "slabo": "Połącz się z moim serwerem.",
+      "slabo": "Dostałem dane do SFTP, jak się z tym połączyć?",
       "lepiej": "Dostałem od informatyka dane do SFTP: adres, port i klucz. Wyjaśnij prostym językiem, czym różni się to od zwykłego FTP i jak skonfigurować połączenie w programie do wgrywania plików. Dołącz, co zrobić, gdy pojawi się komunikat o nieznanym kluczu serwera.",
       "dlaczego": "Wskazanie, jakie dane masz, kieruje odpowiedź na Twoją sytuację, a komunikat o kluczu to częsty moment zawahania."
     }

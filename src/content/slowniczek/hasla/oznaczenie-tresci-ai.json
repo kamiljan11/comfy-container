@@ -12,17 +12,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób zdjęcie jak prawdziwe.",
-      "lepiej": "Prowadzę małą pensjonatową stronę i chcę wygenerować ilustracyjne zdjęcie pokoju, którego nie mam. Zależy mi na uczciwości wobec gości. Zaproponuj, jak oznaczyć grafikę jako wygenerowaną przez AI i gdzie umieścić informację, żeby nikt nie pomyślał, że to realny pokój. Dwa zdania.",
+      "slabo": "jak dać na stronę pensjonatu zdjęcie pokoju zrobione przez AI?",
+      "lepiej": "Prowadzę stronę małego pensjonatu i chcę wygenerować ilustracyjne zdjęcie pokoju, którego nie mam. Zależy mi na uczciwości wobec gości. Zaproponuj, jak oznaczyć grafikę jako wygenerowaną przez AI i gdzie umieścić informację, żeby nikt nie pomyślał, że to realny pokój. Dwa zdania.",
       "dlaczego": "Prosisz o oznaczenie od początku, więc ryzyko wprowadzenia w błąd znika."
     },
     {
-      "slabo": "Napisz post.",
+      "slabo": "Czy post pisany z AI trzeba jakoś oznaczyć?",
       "lepiej": "Prowadzę profil firmy w mediach społecznościowych i post o nowej usłudze napisałem z pomocą AI. Zależy mi, żeby być w zgodzie z zasadami platformy i uczciwie wobec klientów. Podpowiedz, czy i jak to oznaczyć, i zaproponuj krótką formułkę pod postem w naturalnym tonie.",
       "dlaczego": "Pytasz o konkretną sytuację i formę, więc dostajesz gotową formułkę."
     },
     {
-      "slabo": "Czy muszę to oznaczać?",
+      "slabo": "kiedy muszę pisać, że grafika do reklamy jest z AI?",
       "lepiej": "Używam AI do przygotowania grafik reklamowych dla klientów mojej agencji. Wyjaśnij prostym językiem, w jakich sytuacjach oznaczenie treści AI jest wymagane lub zalecane (reklama, zdjęcia osób, treści informacyjne) i co robić, gdy nie jestem pewien. Zaznacz, żeby sprawdzić aktualne przepisy. Do sześciu punktów.",
       "dlaczego": "Prosisz o rozróżnienie sytuacji i przypomnienie o sprawdzeniu przepisów."
     }

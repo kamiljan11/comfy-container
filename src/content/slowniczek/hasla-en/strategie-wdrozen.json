@@ -8,12 +8,12 @@
   "przyAi": "AI can release a change to all users at once. Ask for a plan that first touches a small group and allows a quick rollback to the previous version.",
   "prompty": [
     {
-      "slabo": "Release the new version.",
+      "slabo": "How do I roll out a big app change without causing damage?",
       "lepiej": "I am a tech lead. We are rolling out a big change in an app with a few thousand users. Propose a deployment strategy that limits the effect of a possible bug: compare a gradual rollout (canary) with blue-green. Answer with a table: strategy, cost, speed of rollback, when to choose it.",
       "dlaczego": "You give the scale and the goal, so the comparison leads to a decision."
     },
     {
-      "slabo": "Will the site be down during the release?",
+      "slabo": "what do I ask so app updates happen without any downtime?",
       "lepiej": "I am ordering an app for my company and I want customers to see no interruption during releases. Write questions for the software company: how do they deploy without downtime, how fast can they undo a change and do they deploy outside peak hours. Four questions, businesslike.",
       "dlaczego": "You ask about downtime and rollback, so you get concrete commitments."
     }

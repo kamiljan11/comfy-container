@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co to jest AI?",
+      "slabo": "o co chodzi z tą całą sztuczną inteligencją?",
       "lepiej": "Nie jestem informatykiem i chcę zrozumieć, czym jest sztuczna inteligencja, bo coraz częściej słyszę o niej w pracy. Wytłumacz to prostym językiem, bez żargonu, w pięciu zdaniach, i podaj dwa przykłady z życia, które znam z telefonu. Na końcu wymień jedną rzecz, której AI nie potrafi, żebym nie oczekiwał za dużo.",
       "dlaczego": "Podajesz poziom wiedzy i długość, więc odpowiedź pasuje do Ciebie."
     },
     {
-      "slabo": "Czy AI zabierze mi pracę?",
+      "slabo": "czy AI zastąpi mnie w księgowości?",
       "lepiej": "Pracuję w księgowości w małej firmie i boję się, że AI zastąpi część moich zadań. Rozpisz w tabeli, które moje typowe czynności (wprowadzanie faktur, przypomnienia o płatnościach, rozmowy z klientami) AI może przejąć, a które nadal wymagają człowieka. Do każdej dopisz krótkie uzasadnienie.",
       "dlaczego": "Konkretna sytuacja i tabela dają użyteczną odpowiedź zamiast ogólnego pocieszenia."
     }

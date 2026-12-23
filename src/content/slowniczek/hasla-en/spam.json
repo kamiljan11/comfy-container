@@ -8,12 +8,12 @@
   "przyAi": "AI makes it easier for spammers to write believable messages, so old tips like “full of typos” are no longer enough. Check the sender and what the message asks for. Write your own mailings so they do not look like spam.",
   "prompty": [
     {
-      "slabo": "Is this message spam?",
+      "slabo": "is this partnership offer email safe?",
       "lepiej": "I got an email from an unknown company offering “cooperation,” with a link to a file. I am pasting the text below without the addresses. Point out the signs that it is spam or a fraud attempt, and say what is safe to do: delete, report or reply. Write briefly.",
       "dlaczego": "You supply the material and ask for a decision at the end, so you get a concrete step."
     },
     {
-      "slabo": "Write a mailing to customers.",
+      "slabo": "Write an email about a deal to my hair salon customers",
       "lepiej": "I run a hair salon and want to send customers who signed up for my list a message about a promotion. Write the email so it does not look like spam: a specific subject, short, an unsubscribe link, no words in all caps and no exclamation marks. The tone should be warm and the email no longer than 120 words.",
       "dlaczego": "You describe the readers and the requirements, so the text is for people, not for the filter."
     }

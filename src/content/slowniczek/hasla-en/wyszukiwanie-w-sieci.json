@@ -7,18 +7,18 @@
   "przyAi": "Without this feature the model answers from what it learned, so it may not know new prices or changes in the law. Turn on search for current matters and open the pages it shows.",
   "prompty": [
     {
-      "slabo": "How much is a monthly ticket in my city?",
+      "slabo": "check the price of a monthly bus ticket in Rzeszow",
       "lepiej": "I live in Rzeszow and I want to know the current price of a monthly public transport ticket. Use web search, and give the price with a date and a link to the official operator's source. If prices differ, list them separately, in three sentences at most.",
       "dlaczego": "You ask for a date and a source, so you can check yourself whether the price is current."
     },
     {
-      "slabo": "What are the new rules on leave?",
+      "slabo": "What are the new leave rules this year?",
       "lepiej": "I'm an employee and I want to know whether the rules on leave changed this year in Poland. Check it on the web, on official government sites, and give the changes with the dates they take effect and links. Separate what is certain from what is only announced. In plain language.",
       "dlaczego": "You separate facts from announcements and demand sources, so it is easy to judge how certain it is."
     },
     {
-      "slabo": "Is this company trustworthy?",
-      "lepiej": "I want to order a service from a company I found online and had never heard of. Check on the web its reviews, the business register, and sites where there might be warnings. Write what you found and what you could not confirm, and include links. Do not judge whether I should trust it, just give the facts.",
+      "slabo": "look up online a company I want to hire for a service",
+      "lepiej": "I want to order a service from a company I found online and had never heard of: (……). Check on the web its reviews, the business register, and sites where there might be warnings. Write what you found and what you could not confirm, and include links. Do not judge whether I should trust it, just give the facts.",
       "dlaczego": "You ask for facts with links and keep the decision for yourself."
     }
   ],

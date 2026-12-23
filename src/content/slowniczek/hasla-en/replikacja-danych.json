@@ -8,12 +8,12 @@
   "przyAi": "A replica copies mistakes too, so data deleted by an AI agent disappears from the copy as well. Before an agent gets access to the database, make a backup you can restore to the state before the change.",
   "prompty": [
     {
-      "slabo": "Is our data safe?",
+      "slabo": "What should I ask the contractor so we don't lose shop data?",
       "lepiej": "I run an online shop and I want to know how our data is protected. Write questions for the contractor: is the database replicated and separately backed up, what happens if someone deletes a table by mistake, and how fast can we recover the data. I want the answers in hours and minutes.",
       "dlaczego": "Asking about recovery time forces a concrete answer."
     },
     {
-      "slabo": "The system is slow with reports.",
+      "slabo": "Would a database copy just for reports speed up our system?",
       "lepiej": "Our system slows down when the accountant generates reports. I'm a tech lead and I'm thinking about a database replica. Assess whether the reports can be calculated on the replica so they don't load the main database, and describe the risks, for example data delay. Answer in five bullet points.",
       "dlaczego": "Risks next to benefits let you make a decision."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wyszukiwarka u nas nic nie znajduje.",
+      "slabo": "wyszukiwarka nie znajduje artykułów przy innej formie słowa, co zrobić?",
       "lepiej": "Jestem tech leadem. Wyszukiwarka artykułów w naszej aplikacji nie znajduje wyników, gdy ktoś wpisze inną odmianę słowa, na przykład „faktury” zamiast „faktura”. Zaproponuj wyszukiwanie pełnotekstowe w naszej bazie: konfigurację słownika dla polskiego, sposób oceniania trafności i test z dziesięcioma zapytaniami.",
       "dlaczego": "Podajesz przykład błędu, więc rozwiązanie odpowiada na polskie odmiany."
     },
     {
-      "slabo": "Czy wystarczy zwykła baza?",
+      "slabo": "czy przy tysiącach artykułów potrzebujemy osobnej wyszukiwarki?",
       "lepiej": "Mamy około dwudziestu tysięcy artykułów i myślimy o osobnym silniku wyszukiwania. Oceń, czy wystarczy wyszukiwanie pełnotekstowe w istniejącej bazie, czy opłaca się osobne narzędzie. Porównaj w tabeli koszt utrzymania, jakość trafień i szybkość wdrożenia, i daj rekomendację.",
       "dlaczego": "Podajesz skalę i kryteria, więc rekomendacja jest uzasadniona."
     }

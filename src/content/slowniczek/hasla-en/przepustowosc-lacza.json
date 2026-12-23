@@ -8,12 +8,12 @@
   "przyAi": "With big files, recordings and video generation, you often wait for the upload, not for the AI. If you know your connection, you can tell a slow network from a slow tool faster.",
   "prompty": [
     {
-      "slabo": "Why is my internet slow at uploading?",
+      "slabo": "I have fast internet but videos take hours to upload, why?",
       "lepiej": "I upload training videos to the cloud, each about 2 GB, and it takes very long. My connection is advertised as 300 Mbps. Explain in plain language how download differs from upload, what megabits and megabytes mean, and how to check what upload speed I actually have. Add what I can change in the office.",
       "dlaczego": "You give numbers and the problem, so you get an explanation and a step to check."
     },
     {
-      "slabo": "What connection do we need for the office?",
+      "slabo": "What should I ask an internet provider for a 12-person office?",
       "lepiej": "We have an office with 12 people who use video calls and the cloud. Help me prepare questions for the internet provider about download and upload speed, about what speed it guarantees in the contract, and about a static IP address. End with a short estimate of roughly how much is needed per person, noting that it is an estimate.",
       "dlaczego": "You ask for questions for the provider, so the talk is concrete."
     }

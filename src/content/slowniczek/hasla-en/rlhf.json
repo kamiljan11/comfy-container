@@ -8,12 +8,12 @@
   "przyAi": "A chat trained on human ratings leans toward answers people like, not always true ones. When you ask for an assessment of your idea, ask outright for its flaws and risks.",
   "prompty": [
     {
-      "slabo": "Why does AI keep agreeing with me?",
+      "slabo": "Look at my business plan and honestly tell me what's weak",
       "lepiej": "I paste a business plan. I own a small company and I want to find its weak points, not compliments. Point out the 5 biggest risks, and for each write what supports it and what refutes it. The assessment should be critical.",
       "dlaczego": "You ask outright for criticism, so you break the model's tendency to agree."
     },
     {
-      "slabo": "Explain RLHF simply.",
+      "slabo": "why are AI chatbots so overly nice?",
       "lepiej": "I'm writing an article for the clients of an IT company. Explain in 4 sentences what RLHF is and why chats can be too polite. Add one example from everyday life. In plain language, no abbreviations.",
       "dlaczego": "The goal and the form are clear, so you get text you can use."
     }

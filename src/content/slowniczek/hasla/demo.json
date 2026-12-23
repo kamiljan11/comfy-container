@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przygotuj demo.",
+      "slabo": "jak pokazać klientce aplikację do rezerwacji wizyt na demo?",
       "lepiej": "Prowadzę projekt aplikacji do rezerwacji wizyt dla gabinetu fizjoterapii i jutro mam demo dla właścicielki. Zrobiliśmy rejestrację, kalendarz i potwierdzenia mailowe. Ułóż plan 15-minutowego pokazu: kolejność kroków, co klikam i co mówię. Dobry wynik pozwoli właścicielce samej wypróbować rezerwację.",
       "dlaczego": "Podajesz, co jest gotowe i dla kogo pokaz, więc plan pasuje do sytuacji."
     },
     {
-      "slabo": "Jak zrobić demo bez wpadek?",
+      "slabo": "Jak pokazać klientowi niedokończony sklep internetowy?",
       "lepiej": "Za dwa dni pokazuję klientowi wersję sklepu internetowego. Część funkcji jest jeszcze niedokończona. Zaproponuj, jak ułożyć demo, żeby uczciwie powiedzieć, co działa, a co jest w planie, i jak przygotować się na pytanie „kiedy to będzie gotowe”. Odpowiedź w formie krótkiej listy.",
       "dlaczego": "Prosisz o uczciwy układ i przygotowanie na trudne pytanie, więc dostajesz praktyczne wskazówki."
     }

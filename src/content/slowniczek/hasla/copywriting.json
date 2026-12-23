@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz tekst sprzedażowy.",
+      "slabo": "napisz opis świecy sojowej do sklepu internetowego, żeby zachęcał",
       "lepiej": "Sprzedaję ręcznie robione świece sojowe w małym sklepie internetowym. Klientki to głównie kobiety w wieku 30-45 lat, które kupują na prezent. Napisz opis produktu „Świeca Las po deszczu” w 80-100 słów: co czuć po zapaleniu, z czego jest zrobiona, ile godzin się pali (wstawię sam) i czemu to dobry prezent. Ton ciepły, bez przesady.",
       "dlaczego": "Podajesz klientkę, produkt i długość, więc tekst ma odbiorcę i cel."
     },
     {
-      "slabo": "Popraw ten tekst.",
+      "slabo": "popraw tekst ze strony mojej szkoły tańca, żeby bardziej zachęcał",
       "lepiej": "Poniżej wklejam tekst ze strony mojej szkoły tańca. Przeczytaj go jak dorosła osoba, która nigdy nie tańczyła i boi się, że będzie najgorsza w grupie. Wskaż trzy miejsca, gdzie tekst odstrasza albo jest ogólnikowy, i przepisz je tak, by uspokajały i zapraszały na zajęcia próbne. To, co jest dobre, zostaw.",
       "dlaczego": "Nadajesz AI rolę czytelnika i prosisz o konkretne miejsca, więc poprawki są celowe."
     }

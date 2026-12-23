@@ -8,17 +8,17 @@
   "przyAi": "Standing rules entered in settings apply in every conversation, so it is worth checking them when answers sound odd. If someone gave you a ready-made chatbot, its behavior also comes from a hidden instruction that you cannot see.",
   "prompty": [
     {
-      "slabo": "Answer briefly.",
+      "slabo": "How do I set you up to always write my emails short and polite?",
       "lepiej": "I own a small business and use the chat mostly for emails to customers. Write my custom instructions: answer in English, politely, in five sentences at most, with no headings or bullet points unless I ask. Ask me if something important is missing.",
       "dlaczego": "You record a standing preference once, so you do not repeat it in every conversation."
     },
     {
-      "slabo": "You wrote a lot again, I wanted it short.",
+      "slabo": "what do I set in the chat so it stops writing such long answers?",
       "lepiej": "The chat keeps giving answers that are too long, and I have little time. Suggest three ready versions of custom instructions that set short answers of up to three sentences, but allow longer ones for hard questions. Each version in two sentences, so I can choose.",
       "dlaczego": "You ask for several versions to choose from, so it is easy to pick the one that fits."
     },
     {
-      "slabo": "Write simpler.",
+      "slabo": "Make it so you always explain everything to me in plain language.",
       "lepiej": "I want the chat to always explain things as if speaking to a person with no technical knowledge. Write custom instructions: simple words, short sentences, jargon always explained in parentheses, and one sentence of summary at the end. Up to fifty words.",
       "dlaczego": "You describe what a good answer looks like, so the chat holds to it every time."
     }

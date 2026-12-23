@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi tablicę zadań.",
+      "slabo": "jak ustawić tablicę zadań dla małego zespołu?",
       "lepiej": "Prowadzę małe biuro projektowe i mamy bałagan w zadaniach. Zaproponuj układ tablicy Kanban dla trzech osób: nazwy kolumn, limit zadań w toku w każdej i krótką zasadę, kiedy zadanie przechodzi dalej. Wynik jako tabela, żebym mógł ją skopiować do Trello.",
       "dlaczego": "Prosisz o konkretny układ i formę, którą możesz od razu wkleić."
     },
     {
-      "slabo": "Dlaczego wszystko utknęło?",
+      "slabo": "czemu nasze zadania utknęły, tu jest lista z tablicy",
       "lepiej": "Poniżej wklejam listę zadań z naszej tablicy Kanban wraz z kolumnami. Wskaż, gdzie powstaje zator, czyli w której kolumnie jest najwięcej zadań, i zaproponuj trzy kroki, które odblokują pracę. Prostym językiem, w punktach.",
       "dlaczego": "Pokazujesz dane i prosisz o diagnozę oraz kroki."
     }

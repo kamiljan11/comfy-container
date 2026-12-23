@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy AI nas zniszczy?",
+      "slabo": "wytłumacz seniorom, czym jest superinteligencja",
       "lepiej": "Przygotowuję krótką pogadankę dla seniorów w bibliotece o tym, co się mówi o przyszłości AI. Wyjaśnij spokojnym tonem, czym jest superinteligencja, czym różni się od AI, której używamy dziś, i co jest faktem, a co przewidywaniem. Maksymalnie 200 słów i jeden przykład z życia.",
       "dlaczego": "Prosisz o rozdzielenie faktów od przewidywań, więc tekst nie straszy ani nie obiecuje za dużo."
     },
     {
-      "slabo": "Kiedy będzie superinteligencja?",
+      "slabo": "czy to prawda, co szefowie firm AI mówią o superinteligencji?",
       "lepiej": "Czytam wypowiedzi szefów firm AI o superinteligencji i nie wiem, jak je oceniać. Zrób zestawienie: jakie przewidywania padają, kto je wygłasza, co jest ich podstawą i jakie są argumenty sceptyków. Zaznacz, gdzie nie masz pewnych danych, bo chcę przygotować rzetelną notatkę.",
       "dlaczego": "Prosisz o podstawy przewidywań i głos sceptyków, więc dostajesz obraz sporu."
     }

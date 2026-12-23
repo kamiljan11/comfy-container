@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zamówienie nie zawsze trafia do magazynu.",
+      "slabo": "czemu zamówienie zapisuje się w bazie, a magazyn go nie dostaje?",
       "lepiej": "Jestem architektem sklepu i czasem zamówienie zapisuje się w bazie, ale wiadomość do systemu magazynowego nie wychodzi. Zaproponuj wzorzec outbox: tabela z wiadomościami zapisywana w tej samej transakcji i proces, który je wysyła. Pokaż schemat tabeli i pseudokod procesu. Zależy mi, żeby żadna wiadomość nie zginęła ani nie poszła dwa razy.",
       "dlaczego": "Opisujesz realny problem i dwa cele, więc rozwiązanie ma konkretne wymagania."
     },
     {
-      "slabo": "Jak wysyłać wiadomości bez duplikatów?",
+      "slabo": "Czemu wiadomości z kolejki czasem wysyłają się dwa razy?",
       "lepiej": "Mamy tabelę outbox i proces, który wysyła z niej wiadomości do kolejki. Przy awarii procesu niektóre wiadomości idą dwa razy. Wskaż, jak oznaczać wiadomości jako wysłane i jak zabezpieczyć odbiorcę przed duplikatem. Wynik podaj w trzech punktach z przykładem dla każdego.",
       "dlaczego": "Opisujesz objaw i prosisz o dwa zabezpieczenia, więc obejmujesz obie strony."
     },
     {
-      "slabo": "Kiedy outbox ma sens?",
+      "slabo": "Czy outbox w systemie rezerwacji to dobry pomysł?",
       "lepiej": "Prowadzę zespół, który rozważa outbox w systemie rezerwacji. Napisz krótkie zestawienie: kiedy wzorzec się opłaca, kiedy to przesada i jaką alternatywę mamy. Zależy mi na odpowiedzi do pół strony, którą pokażę zespołowi przed decyzją.",
       "dlaczego": "Prosisz o granice stosowania, więc nie wdrażasz wzorca z przyzwyczajenia."
     }

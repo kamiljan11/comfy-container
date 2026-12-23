@@ -8,12 +8,12 @@
   "przyAi": "Instructions from AI differ by system: different commands, different paths, different shortcuts. Start your request with a sentence saying which system and which version you have, because then the answer is usable right away.",
   "prompty": [
     {
-      "slabo": "How do I install this program?",
+      "slabo": "which version of this photo program should I download for my laptop?",
       "lepiej": "I have a laptop with Windows 11 and I am not a technical user. I want to install a photo editing program, and on the download page I see several versions of the installer. Tell me how to check what processor my computer has (regular or ARM) and which version to download. Describe the steps using the names of the buttons.",
       "dlaczego": "You give your system and your level, so you get steps that match your screen."
     },
     {
-      "slabo": "I can't open a file.",
+      "slabo": "how do I open a .dmg file on Windows?",
       "lepiej": "I received a file with a .dmg extension from a client and I have a Windows computer. Explain which system this file is for and what I can do to use it or replace it. Then ask me what I need it for.",
       "dlaczego": "You describe the file and your system, so the AI explains the cause instead of guessing."
     }

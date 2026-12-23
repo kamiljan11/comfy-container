@@ -8,17 +8,17 @@
   "przyAi": "When you attach a photo of an error or a document, cover personal data, because you are sending it to the AI provider. After the AI reads numbers and text, compare them with the original, because the model can make mistakes.",
   "prompty": [
     {
-      "slabo": "What is this?",
+      "slabo": "what is this part that fell out of my washing machine?",
       "lepiej": "I'm uploading a photo of a strange part that fell out of my washing machine. Tell me what it might be and what it is for. Also say what is not visible but would help identify it, for example a marking on the casing. Plain language, five sentences at most.",
       "dlaczego": "You ask what is missing from the photo, so you know what to send next."
     },
     {
-      "slabo": "Read this.",
+      "slabo": "type out the shopping list from this photo for me",
       "lepiej": "I'm uploading a photo of a handwritten shopping list. Read it and rewrite it as a bulleted list, one item per line. Mark the places you are not sure about with a question mark instead of guessing. At the end, count the items.",
       "dlaczego": "Marking uncertain spots protects you from an invented reading."
     },
     {
-      "slabo": "(you upload a screenshot of an error without a word)",
+      "slabo": "what does the error in this screenshot mean?",
       "lepiej": "I'm attaching a screenshot of an error message on a page I'm building with AI. Read the message, explain in plain language what it means, and give the two most likely causes. Tell me what to check first. If something is not visible, ask me.",
       "dlaczego": "You add a goal and ask for an order of actions, so the screenshot is not a riddle."
     }

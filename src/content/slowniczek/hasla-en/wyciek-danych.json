@@ -8,12 +8,12 @@
   "przyAi": "When you paste customer data, passwords or service access keys into a chat, you raise the risk of a leak. Give AI only as much data as it needs, check the service's privacy settings, and ask the contractor how data reaches the model.",
   "prompty": [
     {
-      "slabo": "I got an email about a breach.",
+      "slabo": "my password leaked from an online shop, what now?",
       "lepiej": "I got a message that email addresses and passwords of customers leaked from a shopping site, and I have an account there. I use a similar password on several sites. Make me a plan for today in five steps, most important first: what to change, what to turn on, and what to watch out for in the coming weeks. Write plainly, without jargon.",
       "dlaczego": "You say the password repeats in several places, so the steps fit the real risk."
     },
     {
-      "slabo": "An employee sent a file to the wrong person.",
+      "slabo": "an employee sent client data to the wrong address, what do I do?",
       "lepiej": "I run an accounting office. An employee sent a file with client data to the wrong address. Help me prepare a plan for the first 72 hours: who to notify, what to record, and what to find out about the scope of the data. Explain what the duty to report depends on. Mark the places where I must consult a lawyer.",
       "dlaczego": "You ask for a plan with a time frame and for AI's limits, so you do not replace legal advice."
     }

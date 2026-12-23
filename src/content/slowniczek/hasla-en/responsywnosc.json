@@ -8,12 +8,12 @@
   "przyAi": "AI often shows a page that looks good on a computer and falls apart on a phone. Ask outright for a layout for a narrow screen and check the result on a real phone or in a mobile preview.",
   "prompty": [
     {
-      "slabo": "The site looks bad on a phone.",
+      "slabo": "fix my website, everything falls apart on a phone",
       "lepiej": "My restaurant's site has buttons that are too small on a phone, and text runs off the screen. I paste the code. Fix it so the layout adjusts to the screen width: a collapsible menu, buttons at least forty-eight pixels and readable text. At the end, list what you changed.",
       "dlaczego": "You describe the symptom and the requirements, so the fixes are measurable."
     },
     {
-      "slabo": "Make a modern site.",
+      "slabo": "Make a yoga studio website that looks good on a phone",
       "lepiej": "Build a site for my yoga studio that looks good on a phone, a tablet and a computer. Start with the phone view, then expand for larger screens. Check the layout at three widths and describe what changes. A simple, calm look, large photos.",
       "dlaczego": "You name the devices and the order of work, so the site is not just a computer version."
     }

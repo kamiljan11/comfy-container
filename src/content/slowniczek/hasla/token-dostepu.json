@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Integracja przestała działać.",
+      "slabo": "Jak naprawić błąd o wygasłym tokenie przy kalendarzu?",
       "lepiej": "Moja automatyzacja łączy się z kalendarzem i od dwóch dni zwraca błąd o wygasłym tokenie. Wyjaśnij prostym językiem, co się stało, jak odnowić dostęp i jak zbudować to tak, żeby nie psuło się co kilka dni. Tokenu nie wklejam do czatu, więc opisz same kroki.",
       "dlaczego": "Opisujesz objaw i wymagasz, by token nie trafiał do czatu."
     },
     {
-      "slabo": "Wkleiłem token w kod.",
+      "slabo": "wrzuciłem token na GitHub, co teraz zrobić?",
       "lepiej": "Wkleiłem token dostępu do pliku, który wrzuciłem na GitHub. Powiedz, co mam zrobić w pierwszej kolejności, jak unieważnić ten token, a potem jak zmienić kod, żeby sekrety nie były w plikach. Podaj kroki w kolejności, bo działam pod presją.",
       "dlaczego": "Prosisz o kolejność działań, więc najpierw unieważniasz token, a dopiero potem sprzątasz."
     }

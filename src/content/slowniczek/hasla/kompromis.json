@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co wybrać?",
+      "slabo": "gotowy system rezerwacji w abonamencie czy aplikacja na zamówienie?",
       "lepiej": "Zamawiam system do rezerwacji w małej klinice. Mam dwie opcje od wykonawcy: gotowe narzędzie z abonamentem albo aplikacja pisana na zamówienie. Porównaj je w tabeli: koszt na początku i po dwóch latach, czas wdrożenia, elastyczność i ryzyka. Na końcu napisz, od czego zależy wybór, zamiast dawać jedną odpowiedź.",
       "dlaczego": "Prośba o czynniki decyzji zamiast wyniku prowadzi do porównania, które zależy od Twoich priorytetów."
     },
     {
-      "slabo": "Czy ten pomysł jest dobry?",
+      "slabo": "czy trzymanie całego sklepu na jednym serwerze to dobry pomysł?",
       "lepiej": "Prowadzę mały sklep internetowy, około 50 zamówień dziennie. Chcę, żeby cały sklep działał na jednym serwerze, bo to najtańsze. Wskaż, co zyskuję, co tracę i przy jakiej skali ten wybór przestanie się opłacać. Zacznij od najsilniejszego argumentu przeciw.",
       "dlaczego": "Prośba o argument przeciw ogranicza skłonność AI do przytakiwania."
     }

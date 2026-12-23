@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zróbcie ładną aplikację.",
+      "slabo": "Co powiedzieć projektantowi aplikacji do rezerwacji wizyt?",
       "lepiej": "Zamawiam aplikację do rezerwacji wizyt i rozmawiam z projektantem UI/UX. Napisz mi brief: poproś o makiety pięciu głównych ekranów, zaczynając od najczęstszej ścieżki użytkownika, i o pokazanie ich przed rozpoczęciem programowania. Powód: zmiana makiety jest tańsza niż zmiana gotowego kodu.",
       "dlaczego": "Makieta przed kodem oszczędza pieniądze."
     },
     {
-      "slabo": "Użytkownicy nie wiedzą, gdzie kliknąć.",
+      "slabo": "czemu użytkownicy gubią się na ekranie zamówienia?",
       "lepiej": "Użytkownicy naszej aplikacji gubią się na ekranie zamówienia. Wklejam jego opis niżej. Przejrzyj go jak UX designer: gdzie użytkownik może się zgubić, co poprawić najpierw i jak to sprawdzić na pięciu osobach. Odpowiedz w trzech punktach.",
       "dlaczego": "Prośba o sprawdzenie na użytkownikach zamienia opinię w dowód."
     }

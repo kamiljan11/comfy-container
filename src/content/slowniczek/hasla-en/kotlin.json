@@ -7,12 +7,12 @@
   "przyAi": "AI will write the screens and logic of an Android app in Kotlin, but building and testing it needs separate tools. Ask for code that follows current Android style, because older patterns in AI answers are a common problem.",
   "prompty": [
     {
-      "slabo": "Write an Android app.",
+      "slabo": "how can I use AI to make a simple Android app for a gym?",
       "lepiej": "I own a small gym and want a simple Android app for booking classes. I don't program. Suggest how to build a trial version in Kotlin with AI: which program to install, how to run the app on a phone and what most often causes trouble along the way. At the end, say when it is worth handing the project to professionals and why.",
       "dlaczego": "You give the goal and your level and ask where solo work ends, so the plan is realistic."
     },
     {
-      "slabo": "Kotlin or Java?",
+      "slabo": "can we write Kotlin in our Java app?",
       "lepiej": "We have an old Android app in Java, and the contractor proposes writing new features in Kotlin. Explain whether both languages can work in one project, what the pros and risks of such a mix are and how it affects maintenance costs. I am the person ordering the work, so prepare three questions for the contractor.",
       "dlaczego": "You describe the state of the project and your role, so you get concrete questions and not a general comparison."
     }

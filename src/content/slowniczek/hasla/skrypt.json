@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz skrypt, który zmieni nazwy plików.",
+      "slabo": "jak zmienić nazwy 300 zdjęć naraz na daty?",
       "lepiej": "Mam w folderze 300 zdjęć z wyjazdu, nazwanych IMG_0001.jpg i dalej. Chcę nazwy z datą zrobienia zdjęcia, na przykład 2026-07-14_001.jpg, żeby łatwiej je sortować. Pracuję na Linuksie i nie znam programowania. Napisz skrypt w Pythonie, najpierw w trybie próbnym wypisującym planowane zmiany, i wyjaśnij krok po kroku, jak go uruchomić.",
       "dlaczego": "Opisujesz sytuację, wzór nazwy i prosisz o tryb próbny, więc nic nie zepsujesz przy pierwszym uruchomieniu."
     },
     {
-      "slabo": "Zautomatyzuj raport.",
+      "slabo": "Zrób, żeby dwa pliki ze sprzedaży same się łączyły i sumowały",
       "lepiej": "Co tydzień ręcznie łączę dwa pliki CSV ze sprzedaży i liczę sumy dla każdego produktu, co zajmuje mi godzinę. Wklejam nagłówki obu plików i po dwa przykładowe wiersze. Napisz skrypt, który zrobi to jednym poleceniem i zapisze wynik w nowym pliku, bez ruszania oryginałów. Powiedz, jak sprawdzić, że sumy się zgadzają.",
       "dlaczego": "Podajesz dane wejściowe i oczekiwany wynik oraz prosisz o sposób sprawdzenia."
     }

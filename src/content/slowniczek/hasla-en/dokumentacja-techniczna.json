@@ -8,12 +8,12 @@
   "przyAi": "AI writes a draft of documentation from the code with ease, but it describes what it sees, not why it was built that way. Add the reasons yourself, and ask it to check that the run instructions really work.",
   "prompty": [
     {
-      "slabo": "Make documentation for the project.",
+      "slabo": "What documentation should I get when the app is handed over?",
       "lepiej": "I am ordering an app from a software company, and at handover I want documentation from which another team can take it over. Prepare a list of items I should require (architecture, running it, access, API description, decisions), with one sentence on why each matters. Write without jargon, because I will paste it into the contract.",
       "dlaczego": "You say who takes over the project and why, so the list fits the handover."
     },
     {
-      "slabo": "Write a README.",
+      "slabo": "write a README for my project, pasting the files",
       "lepiej": "I am pasting the folder structure and the file with the run commands of my project. Write a README for a programmer who sees the project for the first time: what it is for, how to run it locally step by step, which environment variables are needed (names only, no values) and how to run the tests. At the end add a list of things you were not sure about.",
       "dlaczego": "You give material and a reader, and you ask it to point out uncertainty."
     }

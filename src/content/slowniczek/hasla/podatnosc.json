@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy mój kod jest bezpieczny?",
+      "slabo": "sprawdź, czy ten kod od AI jest bezpieczny",
       "lepiej": "Moja aplikacja ma logowanie i listę zamówień klientów, a kod w dużej części napisało AI. Przejrzyj poniższy fragment pod kątem typowych podatności: brak sprawdzenia uprawnień, wstrzyknięcie SQL, wycieki danych w odpowiedziach. Dla każdej znalezionej napisz, w czym problem i jak go poprawić, a czego nie możesz stwierdzić z samego fragmentu, napisz wprost. Kod wklejam niżej.",
       "dlaczego": "Wskazujesz klasy błędów i prosisz o uczciwe granice oceny."
     },
     {
-      "slabo": "Dostałem alert o podatności, co robić?",
+      "slabo": "GitHub przysłał alert o luce w bibliotece, co z tym zrobić?",
       "lepiej": "Jestem właścicielem małego sklepu z aplikacją zrobioną przez freelancera. GitHub wysłał alert „high severity” z numerem CVE dotyczący jednej z bibliotek. Wyjaśnij prostym językiem, co to znaczy, jak sprawdzić, czy dotyczy mojej aplikacji, i napisz krótką wiadomość do freelancera z pytaniem o plan poprawki i termin.",
       "dlaczego": "Dostajesz rozumienie alertu i gotowy tekst do wykonawcy."
     }

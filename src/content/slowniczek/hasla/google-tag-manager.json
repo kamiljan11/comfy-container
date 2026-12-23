@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj piksel Facebooka.",
+      "slabo": "jak dodać piksel Facebooka, żeby działał dopiero po zgodzie?",
       "lepiej": "Mam stronę firmową i chcę dodać piksel Facebooka tak, żeby uruchamiał się tylko po zgodzie na cookies. Używam Google Tag Managera. Opisz krok po kroku, co dodać w panelu, jaką regułę wyzwalania ustawić i jak sprawdzić w trybie podglądu, że działa. Jestem marketerką, nie programistką.",
       "dlaczego": "Podajesz narzędzie, warunek zgody i swój poziom, więc dostajesz kroki, które uwzględniają zgodę i które wykonasz sama."
     },
     {
-      "slabo": "Mierz kliknięcia przycisku.",
+      "slabo": "Jak policzyć, ile osób klika „Umów wizytę”?",
       "lepiej": "Chcę mierzyć, ile osób klika przycisk „Umów wizytę” na mojej stronie. Mam Google Tag Manager i Google Analytics. Opisz, jak ustawić wyzwalacz kliknięcia i tag zdarzenia, i jak sprawdzić w podglądzie, że zdarzenie się zapisuje. Dodaj, jak nazwać zdarzenie, żeby raporty były czytelne.",
       "dlaczego": "Wskazujesz cel i narzędzia, więc kroki dotyczą konkretnego wyzwalacza."
     }

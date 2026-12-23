@@ -8,12 +8,12 @@
   "przyAi": "AI will insert a ready banner, but sometimes the statistics script still loads before consent. Ask it to hold the tools back until consent, and check it in the browser instead of taking its word.",
   "prompty": [
     {
-      "slabo": "Add a cookie banner.",
+      "slabo": "add a cookie consent banner to my salon website",
       "lepiej": "I have a website for a beauty salon in Poland, with Google Analytics and the Facebook pixel. Add a consent banner so both tools switch on only after a click on “Accept,” and the “Decline” button is just as visible. At the end, describe how I can check in the browser that nothing loads after I decline.",
       "dlaczego": "You name the tools and the condition, so the AI blocks them until consent."
     },
     {
-      "slabo": "Is my banner okay?",
+      "slabo": "is a cookie banner with just an “OK” button enough?",
       "lepiej": "I run a blog and my cookie banner has only an “OK” button. Explain in plain language what is wrong with that, and name the three things to fix. Also write what to ask the person who built the site, so I can be sure the statistics tools do not start before consent.",
       "dlaczego": "You ask for specific fixes and questions, so you know what to hand off next."
     }

@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób automatyzację zamówień.",
+      "slabo": "zrób, żeby po zamówieniu klient dostawał mail, a ja SMS",
       "lepiej": "Prowadzę sklep internetowy. Gdy klient złoży zamówienie, chcę, żeby automatycznie dostał mail z potwierdzeniem, a ja SMS. Opisz tę automatyzację jako zdarzenie i dwie reakcje oraz powiedz, co ma się stać, jeśli mail nie wyjdzie. Użyj prostego języka, bo wdrożę to w narzędziu bez kodu.",
       "dlaczego": "Wskazujesz zdarzenie, reakcje i przypadek awarii, więc plan jest kompletny."
     },
     {
-      "slabo": "Dodaj przycisk.",
+      "slabo": "jak zapisywać w arkuszu kliknięcia w przycisk „Zadzwoń”?",
       "lepiej": "Mam stronę wizytówkę i chcę przycisk „Zadzwoń”, który po kliknięciu zapisze w arkuszu, że ktoś kliknął. Wyjaśnij, co jest tu zdarzeniem i co się dzieje po nim, w czterech krokach. Napisz też, jak przetestować, że kliknięcie rzeczywiście zostaje zapisane.",
       "dlaczego": "Prosisz o rozbicie na zdarzenie i reakcję oraz o test, więc możesz sprawdzić wynik."
     }

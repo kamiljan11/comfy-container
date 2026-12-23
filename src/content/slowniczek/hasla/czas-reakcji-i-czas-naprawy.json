@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Sprawdź SLA w umowie.",
+      "slabo": "jak szybko muszą naprawić awarię według tej umowy?",
       "lepiej": "Wklejam fragment umowy utrzymaniowej od software house'u. Prowadzę sklep internetowy i liczy się dla mnie szybkie usuwanie awarii płatności. Wypisz osobno czas reakcji i czas naprawy dla każdej wagi problemu, wskaż niejasności (godziny pracy, od kiedy liczony czas) i ułóż pytania do wykonawcy. Ocenę prawną pomiń, opisz samo brzmienie zapisów.",
       "dlaczego": "Rozdzielenie obu czasów i prośba o niejasności dają użyteczną listę, a zastrzeżenie o ocenie prawnej utrzymuje właściwy zakres."
     },
     {
-      "slabo": "Co zapisać o awariach?",
+      "slabo": "co wpisać do umowy o naprawianiu awarii aplikacji do rezerwacji?",
       "lepiej": "Zamawiam utrzymanie aplikacji do rezerwacji, dla której przerwa w weekend oznacza utratę klientów. Zaproponuj trzy poziomy wagi zgłoszeń (np. krytyczna, ważna, drobna) z przykładami z mojej branży i sugestię, jakie czasy reakcji i naprawy zapytać wykonawcę. To punkt wyjścia do negocjacji.",
       "dlaczego": "Przykład z własnej branży ułatwia klasyfikację, a punkt wyjścia do negocjacji ustawia rolę odpowiedzi."
     }

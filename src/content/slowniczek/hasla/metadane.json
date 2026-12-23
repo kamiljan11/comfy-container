@@ -14,12 +14,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz opis do strony.",
+      "slabo": "Jaki tytuł i opis dać stronie o sprzątaniu po remoncie?",
       "lepiej": "Mam stronę firmy sprzątającej z Rzeszowa, której podstrona dotyczy sprzątania po remoncie. Napisz tytuł (mniej więcej do 60 znaków) i opis (do około 155 znaków), które zachęcą osobę z Rzeszowa do kliknięcia w wynikach wyszukiwania. Pisz prostym, konkretnym językiem bez przesady i daj dwa warianty do wyboru.",
       "dlaczego": "Podajesz limity, odbiorcę i wynik do wyboru, więc tytuł i opis nadają się od razu do wklejenia."
     },
     {
-      "slabo": "Czy mogę wysłać to zdjęcie?",
+      "slabo": "Jak usunąć lokalizację ze zdjęć przed wrzuceniem na stronę?",
       "lepiej": "Chcę opublikować na stronie zdjęcia zrobione telefonem w domu klienta. Wyjaśnij, jakie metadane mogą się w nich kryć, w tym lokalizacja, i jak je usunąć na telefonie z Androidem oraz w prostym programie na komputerze. Daj krótką listę kroków, którą wykonam przed publikacją.",
       "dlaczego": "Opisujesz sytuację i urządzenie, więc kroki są dopasowane."
     }

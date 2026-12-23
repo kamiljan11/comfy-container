@@ -8,12 +8,12 @@
   "przyAi": "AI can help lay out the scenario step by step and check the logic. You enter the settings and keys yourself, and run a new scenario first on a few test records, before it gets real customer emails.",
   "prompty": [
     {
-      "slabo": "Automate my sign-ups.",
+      "slabo": "how do I auto-email customers after they sign up?",
       "lepiej": "I run a small ceramics studio. I want a customer who fills in the sign-up form to get a confirmation by email, and I want a row in a spreadsheet and a notification. Lay out the scenario for an automation platform (for example Make or n8n): what the trigger is, what steps follow in order, and what happens if the email fails to go out. Write what I should prepare before I start.",
       "dlaczego": "You describe the trigger, the effects and the error case, so the scenario can be built."
     },
     {
-      "slabo": "Zapier or n8n?",
+      "slabo": "Zapier, Make or n8n for a one-person business?",
       "lepiej": "I run a one-person business and I want to automate about 20 events a day: order emails into a spreadsheet and invoices to the accountant. Compare Zapier, Make and n8n for ease of use, cost at that number of events and the security of customer data. Point out which pricing information I must check on the vendors' sites.",
       "dlaczego": "You give the scale and the criteria, so the comparison makes sense, and you check prices at the source."
     }

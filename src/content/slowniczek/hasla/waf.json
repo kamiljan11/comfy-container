@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona jest atakowana.",
+      "slabo": "jak zablokować dziwny ruch na stronie logowania sklepu?",
       "lepiej": "Prowadzimy sklep internetowy i w logach widać tysiące dziwnych żądań na stronę logowania. Zaproponuj reguły WAF, które ograniczą ten ruch: limit prób, blokady po adresach i filtry znanych ataków. Zależy mi, żeby prawdziwi klienci nie byli blokowani, więc dodaj sposób sprawdzenia fałszywych alarmów.",
       "dlaczego": "Mówisz o ryzyku blokady klientów, więc reguły są ostrożne."
     },
     {
-      "slabo": "WAF blokuje moich klientów.",
+      "slabo": "Po włączeniu WAF klienci dostają błąd 403, co robić?",
       "lepiej": "Po włączeniu WAF część klientów dostaje błąd 403 przy składaniu zamówienia. Wklejam niżej fragment logu z zablokowanymi żądaniami. Wskaż regułę, która je blokuje, i zaproponuj wyjątek, który nie otwiera drzwi atakującym. Podaj, jak to przetestować przed wdrożeniem.",
       "dlaczego": "Prosisz o wyjątek bez osłabienia ochrony, więc łączysz bezpieczeństwo z użytecznością."
     },
     {
-      "slabo": "Czy WAF wystarczy?",
+      "slabo": "czy sam WAF wystarczy, żeby aplikacja była bezpieczna?",
       "lepiej": "Szef pyta, czy wdrożenie WAF załatwia bezpieczeństwo naszej aplikacji. Wyjaśnij, czego WAF nie chroni, na przykład błędów w logice aplikacji, i wypisz trzy inne zabezpieczenia, które warto mieć. Pisz tak, żebym mógł powtórzyć to na spotkaniu zarządu.",
       "dlaczego": "Podajesz odbiorcę, więc odpowiedź nadaje się na zarząd."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A chat with an AI is usually not end-to-end encrypted, because the service must read your text for the model to answer. Treat pasted content as visible to the provider.",
   "prompty": [
     {
-      "slabo": "Are my conversations private?",
+      "slabo": "is what I type into an AI chat end-to-end encrypted?",
       "lepiej": "I use a messenger to talk with clients and an AI chat to write quotes. Explain in plain language how end-to-end encryption differs from ordinary encryption of the connection, and whether an AI chat is protected that way. Tell me what this means for confidential information I might paste into conversations, and give three rules to follow.",
       "dlaczego": "You ask about two tools and the consequences, so you get a comparison and rules."
     },
     {
-      "slabo": "Pick a secure messenger.",
+      "slabo": "which messenger should my team use to keep data safe?",
       "lepiej": "My team has six people and we exchange client data and screenshots. Help me choose a messenger: describe which features to check (whether end-to-end encryption is the default in group chats, who manages backups, what happens to history on a new phone). Make a list of questions and do not name specific apps, because I will check their documentation myself.",
       "dlaczego": "You ask for criteria and questions, so the choice rests on documentation and not on an opinion from a chat."
     }

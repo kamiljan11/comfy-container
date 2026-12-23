@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj powiadomienia do aplikacji.",
+      "slabo": "Jak zrobić powiadomienia o wizycie w aplikacji dla fryzjera?",
       "lepiej": "Buduję aplikację do rezerwacji wizyt u fryzjera. Chcę, żeby klient dostał powiadomienie dzień przed wizytą i gdy termin się zmieni. Opisz, co musi się wydarzyć, żeby to działało na iOS i Androidzie, od zgody użytkownika po wysłanie. Na końcu wymień, co trzeba ustalić z wykonawcą, i które elementy są płatne lub wymagają kont deweloperskich.",
       "dlaczego": "Opisujesz konkretne zdarzenia i prosisz o całą drogę powiadomienia, więc widzisz zakres pracy."
     },
     {
-      "slabo": "Czemu nie dostaję powiadomień?",
+      "slabo": "nie przychodzą mi powiadomienia z aplikacji, co sprawdzić w telefonie",
       "lepiej": "Używam aplikacji, która ma wysyłać powiadomienia, ale na moim telefonie ich nie ma. Jestem początkującym użytkownikiem. Wypisz po kolei, co sprawdzić w telefonie, od zgody dla aplikacji po tryby skupienia i oszczędzanie baterii. Powiedz, że ustawienia w iOS i Androidzie nazywają się inaczej, i podaj obie wersje.",
       "dlaczego": "Prosisz o kolejność sprawdzania i obie wersje systemów, więc nie błądzisz po ustawieniach."
     }

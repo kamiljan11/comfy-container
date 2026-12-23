@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi stronę w Reakcie.",
+      "slabo": "Zrób mi w Reakcie stronę salonu fryzjerskiego z rezerwacją",
       "lepiej": "Prowadzę salon fryzjerski i chcę stronę z cennikiem, galerią i formularzem rezerwacji. Zbuduj ją w Reakcie z osobnymi komponentami dla każdej sekcji, żeby późniejsze zmiany cennika były proste. Napisz też, które pliki będę zmieniać przy edycji cen. Strona ma działać na telefonie.",
       "dlaczego": "Opisujesz, co będziesz zmieniać później, więc AI dzieli stronę na komponenty z myślą o tym."
     },
     {
-      "slabo": "Komponent się nie odświeża.",
+      "slabo": "licznik w koszyku się nie zmienia po kliknięciu, popraw komponent",
       "lepiej": "W mojej aplikacji w Reakcie po kliknięciu przycisku licznik w koszyku się nie zmienia. Wklejam niżej komponent. Wyjaśnij, jak React zarządza stanem w tym miejscu, wskaż błąd i popraw kod. Dodaj jedno zdanie, jak uniknąć takiego błędu w innych komponentach.",
       "dlaczego": "Prosisz o wyjaśnienie mechanizmu stanu, więc rozumiesz przyczynę, a nie tylko dostajesz łatkę."
     }

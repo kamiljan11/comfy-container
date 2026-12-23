@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jakie są best practices dla strony firmowej?",
+      "slabo": "o czym pamiętać przy pierwszej stronie dla pracowni ceramiki?",
       "lepiej": "Robię pierwszą stronę dla swojej pracowni ceramiki, bez zespołu i z budżetem na kilka godzin pracy. Wskaż pięć dobrych praktyk, które dadzą największy skutek przy tak małym nakładzie, i przy każdej napisz, po czym poznam, że ją wdrożyłem. Pominąć możesz te, które mają sens dopiero przy dużych serwisach.",
       "dlaczego": "Opisujesz skalę projektu, więc AI wybiera praktyki na Twoją miarę."
     },
     {
-      "slabo": "Zastosuj dobre praktyki w tym tekście.",
+      "slabo": "popraw instrukcję dla nowych pracowników kawiarni, żeby była czytelniejsza",
       "lepiej": "Prowadzę kawiarnię i wklejam niżej instrukcję dla nowych pracowników. Mają ją czytać w pierwszym tygodniu pracy, często na telefonie. Popraw ją według zasad pisania czytelnych instrukcji, a potem wypisz każdą zmianę z krótkim uzasadnieniem, żebym mogła ocenić, czy ją zostawić.",
       "dlaczego": "Prosisz o listę zmian z uzasadnieniem, więc sama oceniasz, czy praktyka pasuje."
     }

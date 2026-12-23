@@ -8,12 +8,12 @@
   "przyAi": "AI often tells you to run npm install or npm run dev. When an install fails, paste the whole message and give your Node.js version. Packages are someone else's code, so install only the ones you ask for and recognize.",
   "prompty": [
     {
-      "slabo": "npm doesn't work.",
+      "slabo": "I get a red error after typing npm install, help",
       "lepiej": "I'm learning to build a site with AI on a Windows laptop. When I type npm install in the project folder, I get a red message, which I'm pasting below in full. Explain what it means and tell me in order what to check: the Node.js version, whether the package.json file is there, and whether I'm in the right folder. After each step, tell me how I will recognize that it worked.",
       "dlaczego": "You give the system, the command and the whole error text, so the AI has data to diagnose."
     },
     {
-      "slabo": "Add a chart.",
+      "slabo": "How do I add a sales chart to my website?",
       "lepiej": "I have a site made with AI and I want to add a simple chart of monthly sales. Suggest an npm package that is widely used and well maintained, and tell me how to recognize that, for example by the date of the last update. Do not install anything until I confirm. Also give one alternative that needs no extra package.",
       "dlaczego": "You ask for selection criteria and approval before installing, so you do not let in random code."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zapisz mój projekt.",
+      "slabo": "Jak założyć repozytorium na GitHubie dla mojej strony?",
       "lepiej": "Buduję z AI stronę dla mojej firmy i chcę mieć jej historię zmian oraz możliwość cofnięcia błędów. Wyjaśnij prostym językiem, jak założyć repozytorium na GitHubie i zapisać pierwszą wersję. Zakładam, że nie znam poleceń. Podaj kroki, najwyżej siedem.",
       "dlaczego": "Podajesz poziom i cel, więc dostajesz kroki dla początkującego."
     },
     {
-      "slabo": "Gdzie jest nasz kod?",
+      "slabo": "Napisz do software housu, że chcę mieć dostęp do kodu",
       "lepiej": "Zamawiam aplikację w software housie i chcę mieć dostęp do kodu. Napisz prośbę, żeby repozytorium było założone na koncie mojej firmy, a nie ich, z moim dostępem jako właściciela. Uzasadnij to jednym zdaniem. Uprzejmie, najwyżej cztery zdania.",
       "dlaczego": "Dopisujesz powód i właściciela, więc kod pozostaje Twój."
     }

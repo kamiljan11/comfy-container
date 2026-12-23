@@ -8,12 +8,12 @@
   "przyAi": "Code from AI often glues database commands together from what the user typed. Ask directly for parameterized queries and tell it to check forms for this attack.",
   "prompty": [
     {
-      "slabo": "Is this form safe?",
+      "slabo": "check whether my form is safe from SQL injection",
       "lepiej": "I am a programmer and I want to check whether my form is resistant to SQL injection. Go through all the code: where does text from the user end up in database queries? Change those places to parameterized queries and list what you changed, file by file.",
       "dlaczego": "A file-by-file list of changes makes the fixes easy to check."
     },
     {
-      "slabo": "Build a database search.",
+      "slabo": "build a shop product search that is safe from SQL injection",
       "lepiej": "Build a product search for our shop that uses parameterized queries instead of gluing user text into SQL. Add a test with an entry containing an apostrophe and the words 'DROP TABLE' that confirms the search treats them as ordinary text.",
       "dlaczego": "A test with a dangerous entry proves the protection works."
     }

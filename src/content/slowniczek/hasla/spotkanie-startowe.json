@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak się przygotować?",
+      "slabo": "Jak się przygotować na pierwsze spotkanie z firmą od aplikacji?",
       "lepiej": "Za tydzień mam spotkanie startowe z firmą, która zbuduje mi aplikację do zamówień. Jestem właścicielem małej firmy cateringowej. Przygotuj listę: co mam przynieść (materiały, dostępy, decyzje), jakie pytania zadać o zasady współpracy i co chcę ustalić, zanim wyjdę ze spotkania. Pisz prostym językiem.",
       "dlaczego": "Opisujesz firmę i cel, więc lista dotyczy Twojej sytuacji."
     },
     {
-      "slabo": "Spisz ustalenia.",
+      "slabo": "uporządkuj moje notatki ze spotkania z wykonawcą",
       "lepiej": "Wklejam moje luźne notatki ze spotkania startowego z wykonawcą. Uporządkuj je w trzy części: ustalenia, pytania, na które nie ma jeszcze odpowiedzi, i kto co robi do kiedy. Brakujące daty lub osoby zaznacz jako niejasne, zamiast zgadywać. Wynik ma być gotowy do wysłania uczestnikom do potwierdzenia.",
       "dlaczego": "Każesz zaznaczyć braki zamiast zgadywać, więc ustalenia są wiarygodne."
     }

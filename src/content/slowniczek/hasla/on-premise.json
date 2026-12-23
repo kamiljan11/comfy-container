@@ -13,12 +13,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zaprojektuj system dla klienta.",
+      "slabo": "klient chce system u siebie na serwerze, o co go zapytać?",
       "lepiej": "Klient, szpital powiatowy, wymaga, żeby dane pacjentów nie opuszczały jego budynku, więc system musi działać on-premise. Jestem właścicielem software house'u i przygotowuję ofertę. Wypisz, czym taka dostawa różni się od chmurowej: instalacja, aktualizacje, kopie zapasowe, kto za co odpowiada. Dodaj pytania, które muszę zadać ich działowi IT przed wyceną.",
       "dlaczego": "Podajesz wymaganie klienta i cel, więc dostajesz pytania potrzebne do oferty."
     },
     {
-      "slabo": "Czy możemy użyć AI on-premise?",
+      "slabo": "Czy da się postawić AI na naszym firmowym serwerze?",
       "lepiej": "Nasza firma nie może wysyłać dokumentów do zewnętrznych usług, a chcemy asystenta AI działającego na naszych serwerach. Opisz prostym językiem, co by to oznaczało: jaki sprzęt, jaki model (otwarte wagi), kto go utrzymuje i czym takie rozwiązanie może ustępować usługom w chmurze. Zakończ rekomendacją, czy zacząć od próby na jednym komputerze.",
       "dlaczego": "Podajesz ograniczenie i prosisz o rekomendację z uzasadnieniem."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A chatbot on a company site works from the instructions and documents it was given. Before you launch it, test customers' tough questions and decide when it should hand the conversation to a person, because it can answer confidently and wrongly.",
   "prompty": [
     {
-      "slabo": "Help me.",
+      "slabo": "help me make a work schedule for my bakery staff",
       "lepiej": "I run a small bakery and this is my first time talking to a chatbot. I want to make a weekly schedule for three employees who work shifts. First ask me questions about when each person can work. Then show the schedule in a table, with days in rows.",
       "dlaczego": "You describe the task and ask for questions, so the chatbot does not guess."
     },
     {
-      "slabo": "I want shoes.",
+      "slabo": "which shoes should I get for daily walks in town?",
       "lepiej": "I'm looking for shoes for everyday walks around the city, with a budget of up to 300 PLN. I have a wide foot and a sensitive knee. Give me three kinds of shoes worth considering and what to look for in the store. In plain language, seven sentences at most.",
       "dlaczego": "You give the need, the budget and the limits, so the answer is useful."
     }

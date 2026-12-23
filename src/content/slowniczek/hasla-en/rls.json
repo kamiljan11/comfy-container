@@ -8,12 +8,12 @@
   "przyAi": "Apps built with AI often connect the page straight to the database. Ask AI to turn on RLS for every table with user data and to describe the rules. Then check it with a test on two accounts.",
   "prompty": [
     {
-      "slabo": "Make an app with user accounts.",
+      "slabo": "How do I make a notes app where everyone sees only their own?",
       "lepiej": "With AI I'm building a simple notes app where each person should have access only to their own entries. Use a database with RLS rules turned on: I want a user to see, add and change only their own rows. Describe the rules in plain language and tell me how to check on two accounts that nobody sees other people's notes.",
       "dlaczego": "You say who should see which data and ask for a way to check."
     },
     {
-      "slabo": "Is my database safe?",
+      "slabo": "Supabase warns me that I have no RLS, what do I do?",
       "lepiej": "I have an app made with AI on Supabase and I got a warning about missing RLS. List which tables may contain personal data, and for each propose an access rule. Before you change anything, point out what may stop working once RLS is on, because I don't want to break a working site.",
       "dlaczego": "You ask for a plan and side effects, so the change does not break anything quietly."
     }

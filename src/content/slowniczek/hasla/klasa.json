@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Wytłumacz klasy.",
+      "slabo": "wytłumacz mi prosto, czym się różni klasa od obiektu",
       "lepiej": "Uczę się programować i nie rozumiem, czym różni się klasa od obiektu. Wytłumacz to na przykładzie klasy Pies i dwóch psów, które z niej powstają. Użyj prostego języka i porównań z codziennego życia. Dodaj krótki fragment kodu w Pythonie i opisz każdą linijkę jednym zdaniem.",
       "dlaczego": "Podajesz poziom i przykład, więc wyjaśnienie jest dopasowane."
     },
     {
-      "slabo": "Co to jest self?",
+      "slabo": "do czego służy self w tym kodzie?",
       "lepiej": "W kodzie klasy w Pythonie widzę słowo self i nie wiem, do czego służy. Wklejam niżej kilka linii. Wyjaśnij, do czego odnosi się self w każdym miejscu, i pokaż, co by się stało, gdybym go pominął. Pisz jak do osoby po pierwszym kursie, najwyżej sześć zdań.",
       "dlaczego": "Materiał i poziom są podane, więc AI odnosi się do Twojego kodu."
     }

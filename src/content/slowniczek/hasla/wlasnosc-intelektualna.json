@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czyje to jest?",
+      "slabo": "czyj jest kod aplikacji, jeśli część napisało AI?",
       "lepiej": "Zamówiłem aplikację w software housie i część kodu pisało AI. Jestem właścicielem firmy i chcę wiedzieć, co powinno być w umowie o prawach do kodu. Wypisz tematy do omówienia z prawnikiem: przeniesienie praw, licencje cudzych bibliotek i kod wygenerowany przez AI. Zaznacz, czego nie jesteś pewien.",
       "dlaczego": "Prosisz o listę tematów i niepewności, więc przygotowujesz się do rozmowy z prawnikiem."
     },
     {
-      "slabo": "Czy mogę używać grafik z AI?",
+      "slabo": "Czy mogę legalnie używać obrazków z AI w swoim sklepie internetowym?",
       "lepiej": "Zamierzam użyć obrazów wygenerowanych przez AI jako grafik na stronie mojego sklepu. Podaj, na co zwrócić uwagę w regulaminie narzędzia i jakie pytania zadać prawnikowi o prawa do takich obrazów. Jestem właścicielem małej firmy w Polsce. Dobry wynik to krótka lista kontrolna.",
       "dlaczego": "Podajesz kraj i zastosowanie, więc lista dotyczy Twojej sytuacji."
     }

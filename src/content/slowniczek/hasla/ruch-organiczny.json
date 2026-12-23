@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę więcej wejść z Google.",
+      "slabo": "co pisać na blogu gabinetu fizjoterapii, żeby więcej osób wchodziło?",
       "lepiej": "Prowadzę gabinet fizjoterapii w Rzeszowie i mam stronę z samą ofertą. Chcę zwiększyć ruch organiczny. Zaproponuj pięć tematów wpisów na bloga, które odpowiadają na pytania pacjentów, i opisz, jak sprawdzić po trzech miesiącach, czy to działa. Pisz prostym językiem.",
       "dlaczego": "Podajesz branżę i miasto, więc tematy są dla Twoich klientów, a nie ogólne."
     },
     {
-      "slabo": "Spadł ruch na stronie.",
+      "slabo": "Czemu na mój sklep wchodzi teraz dużo mniej ludzi z Google?",
       "lepiej": "Prowadzę sklep internetowy i wejścia na moją stronę z wyszukiwarki spadły w tym miesiącu o jedną trzecią. Wklejam niżej dane z narzędzia analitycznego z dwóch miesięcy. Wskaż możliwe przyczyny, od najbardziej prawdopodobnej, i podaj, jak sprawdzić każdą w Google Search Console. Jeśli czegoś nie da się ocenić z tych danych, napisz, czego potrzebujesz.",
       "dlaczego": "Wklejasz dane i prosisz o wskazanie braków, więc diagnoza ma oparcie w faktach."
     }

@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zintegruj płatności.",
+      "slabo": "Jak dodać płatności, żeby łatwo było zmienić dostawcę?",
       "lepiej": "Jestem tech leadem. Dodajemy płatności do aplikacji i dostawca może się zmienić. Zaprojektuj jeden moduł, który ukrywa dostawcę płatności za prostym interfejsem (zapłać, zwróć, sprawdź status), tak żeby reszta kodu o nim nic nie wiedziała. Pokaż interfejs i szkielet modułu.",
       "dlaczego": "Wskazujesz decyzję do ukrycia, więc zmiana dostawcy dotyka jednego miejsca."
     },
     {
-      "slabo": "Zmieniamy reguły rabatów co miesiąc.",
+      "slabo": "co zrobić, żeby marketing sam zmieniał rabaty w sklepie?",
       "lepiej": "W naszym sklepie reguły rabatów zmieniają się co miesiąc, a każda zmiana wymaga programisty. Zależy mi, żeby marketing mógł je sam edytować. Zaproponuj, jak przenieść reguły z kodu do danych (tabela lub plik ustawień) i jak je walidować. Odpowiedz planem w czterech krokach.",
       "dlaczego": "Wskazujesz, co się zmienia często, więc dostajesz rozwiązanie w danych, nie w kodzie."
     },
     {
-      "slabo": "Co się zmieni najczęściej?",
+      "slabo": "Pomóż mi przewidzieć, co w nowej aplikacji będzie się zmieniać.",
       "lepiej": "Planujemy nową aplikację i zanim zaczniemy, chcę zrobić ćwiczenie projektowe. Pomóż mi wypisać dziesięć rzeczy, które prawdopodobnie zmienią się w ciągu roku (dostawca, cennik, reguły, teksty), i do każdej zaproponuj, w którym jednym miejscu ją schować. Odpowiedz tabelą.",
       "dlaczego": "Prosisz o przewidywanie zmian i miejsce ich ukrycia, więc projekt jest odporny."
     }

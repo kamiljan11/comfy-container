@@ -8,12 +8,12 @@
   "przyAi": "AI will write hundreds of variants in a minute, which tempts you to send in bulk. Instead, ask it for one email about a specific person, built on your facts, and check the consent rules, because you are responsible for sending.",
   "prompty": [
     {
-      "slabo": "Write an email to a company with an offer.",
+      "slabo": "write an email to a ceramics shop offering better photos",
       "lepiej": "I run a one-person business that takes product photos for small shops. I want to write a first email to the owner of a ceramics shop whose photos on her site are dark (I'll add the link). Write a short email of up to 90 words: one sentence on what I like about her shop, one on a specific idea for her photos, and one question that is easy to answer yes or no. Write naturally, as to an acquaintance in the same field.",
       "dlaczego": "You describe the recipient and give a structure, so the email is personal and easy to answer."
     },
     {
-      "slabo": "Check if I can send it.",
+      "slabo": "can I email an offer to companies that don't know me?",
       "lepiej": "I want to send a first email with an offer to owners of small companies in Poland whose addresses I found on their websites. Explain in plain language what rules apply to such messages (consent, the duty to inform, the option to opt out) and which points I must verify with a lawyer. Mark which information is general and which depends on the type of recipient.",
       "dlaczego": "You ask to separate general rules from what needs a lawyer, so you don't take advice as binding."
     }

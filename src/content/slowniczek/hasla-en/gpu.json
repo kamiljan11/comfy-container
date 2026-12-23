@@ -8,12 +8,12 @@
   "przyAi": "When someone wants to run an AI model on their own hardware, the first question is about the graphics card and its memory. It decides how big a model will fit at all and how fast it will answer.",
   "prompty": [
     {
-      "slabo": "What computer should I buy for AI?",
+      "slabo": "Which graphics card should I buy to run AI at home?",
       "lepiej": "I run a one-person translation business and I want to run AI models on my own computer so my clients' data never leaves it. The budget is about 8,000 PLN. Explain what to look at in a graphics card (memory, manufacturer, drivers) and give three configurations with reasons. Also say how to check whether a model will fit in the card's memory.",
       "dlaczego": "You give the goal, the budget and the shape of the answer, so you get concrete options."
     },
     {
-      "slabo": "Why is my AI slow?",
+      "slabo": "the AI model on my laptop replies really slowly, what can I do?",
       "lepiej": "I ran a model on a laptop with a graphics card and the words appear with a long delay. Below I paste the computer specs and the model name. Check whether the model fits in the card's memory or runs on the processor, tell me how to measure that myself, and give three fixes, starting with the cheapest.",
       "dlaczego": "You give the hardware details, so the diagnosis is specific."
     }

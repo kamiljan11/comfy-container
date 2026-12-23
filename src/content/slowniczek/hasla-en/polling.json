@@ -7,17 +7,17 @@
   "przyAi": "AI often picks periodic polling as the simplest solution. Ask how often the program asks and what that costs, because with paid services, including AI models, each request may be billed.",
   "prompty": [
     {
-      "slabo": "I want to see new orders as they come in.",
+      "slabo": "how do we get orders from an external platform as they come?",
       "lepiej": "I am a tech lead and we are integrating our order system with an external platform. Check whether the order data can be received by webhook or has to be fetched by polling. Give the maximum delay, the number of requests per day and the cost of each option, in a table.",
       "dlaczego": "A comparison with numbers helps you choose the mechanism."
     },
     {
-      "slabo": "Integration with the warehouse system.",
+      "slabo": "the warehouse has no webhooks, how do we get stock levels?",
       "lepiej": "The warehouse system has no webhooks, and we want to know stock levels within five minutes. Propose polling every five minutes that remembers the last change, so each time it fetches only new data. Describe what to do when a request fails.",
       "dlaczego": "Remembering the last change cuts traffic and cost."
     },
     {
-      "slabo": "The external API is blocking us.",
+      "slabo": "an external API blocks us for too many requests, help",
       "lepiej": "The external API rejects some of our requests because of rate limits. Reduce the polling frequency to a reasonable rate and add backoff after an error (exponentially longer pauses) so we stay within the limits. Give the proposed values and the reasoning.",
       "dlaczego": "You ask for values with reasoning, so you can judge them."
     }

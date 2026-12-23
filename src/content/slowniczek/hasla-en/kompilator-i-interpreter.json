@@ -7,12 +7,12 @@
   "przyAi": "Paste error messages from building or running into AI in full, because they point to the exact place. Knowing whether code has to be compiled also helps you tell AI how you want to run it.",
   "prompty": [
     {
-      "slabo": "I get a compilation error.",
+      "slabo": "I've got a compilation error, what does it mean and how to fix it?",
       "lepiej": "After I followed instructions from AI, my program shows a “compilation error” and won't run. I don't program. I am pasting the whole message below. Explain in plain language what it means that the error appeared at the compilation stage, point to the line it concerns, and give one fix to try first. At the end, tell me what I should see after a successful compilation.",
       "dlaczego": "The whole message and a request for one fix give an accurate diagnosis instead of a series of guesses."
     },
     {
-      "slabo": "Why is my program slow?",
+      "slabo": "why is my report script getting slower and slower?",
       "lepiej": "I have a script in an interpreted language that processes a report every day, and its run time keeps growing. Explain when the cause can be the way the code is run, and when it is the way the task is solved, and how to tell them apart by measuring before I decide to rewrite it in a compiled language. Give simple ways to check where the program spends its time.",
       "dlaczego": "You ask to tell the causes apart and to measure, so you don't rewrite the program for no reason."
     }

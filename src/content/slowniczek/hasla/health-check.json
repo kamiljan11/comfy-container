@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Daj znać, jak coś padnie.",
+      "slabo": "Jak zrobić, żeby aplikacja sama zgłaszała, że nie działa?",
       "lepiej": "Jestem tech leadem i chcę, żeby system sam zgłaszał, że przestał działać. Zaproponuj health check dla aplikacji z bazą danych i zewnętrznym API płatności: jaki adres sprawdzać, co sprawdzać wewnątrz i co zwracać. Odpowiedz opisem punktu końcowego i przykładem odpowiedzi.",
       "dlaczego": "Podajesz składniki systemu, więc kontrola obejmuje to, co może się zepsuć."
     },
     {
-      "slabo": "Czy strona działa?",
+      "slabo": "chcę dostać SMS, jak sklep przestanie działać",
       "lepiej": "Mam sklep internetowy i chcę dostawać SMS, gdy przestanie działać. Wyjaśnij prostym językiem, jak ustawić stałą kontrolę dostępności strony co minutę, jakie darmowe narzędzie się do tego nadaje i jak uniknąć fałszywych alarmów. Najwyżej pięć kroków.",
       "dlaczego": "Opisujesz oczekiwany efekt i obawę, więc rada uwzględnia fałszywe alarmy."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zautomatyzuj mi zapisy.",
+      "slabo": "jak zrobić, żeby po zapisie klient sam dostawał maila?",
       "lepiej": "Prowadzę małe studio ceramiki. Chcę, żeby po wypełnieniu formularza zapisu klient dostał potwierdzenie mailem, a ja wiersz w arkuszu i powiadomienie. Rozpisz scenariusz dla platformy automatyzacji (np. Make albo n8n): co jest wyzwalaczem, jakie kroki po kolei, co dzieje się, gdy mail nie wyjdzie. Napisz, co mam przygotować, zanim zacznę.",
       "dlaczego": "Opisujesz wyzwalacz, efekty i przypadek błędu, więc scenariusz da się zbudować."
     },
     {
-      "slabo": "Zapier czy n8n?",
+      "slabo": "Zapier, Make czy n8n dla jednoosobowej firmy?",
       "lepiej": "Jestem sama w firmie i chcę automatyzować około 20 zdarzeń dziennie: maile z zamówieniami do arkusza i faktury do księgowej. Porównaj Zapiera, Make i n8n pod kątem trudności obsługi, kosztów przy takiej liczbie zdarzeń i bezpieczeństwa danych klientów. Zaznacz, które informacje o cenach muszę sprawdzić na stronach dostawców.",
       "dlaczego": "Podajesz skalę i kryteria, więc porównanie ma sens, a ceny sprawdzisz u źródła."
     }

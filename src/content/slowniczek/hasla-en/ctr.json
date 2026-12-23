@@ -8,12 +8,12 @@
   "przyAi": "AI will happily write several versions of an ad title, but it does not know which will work. The CTR from a real test decides that, so you give the AI your numbers and ask for conclusions from them.",
   "prompty": [
     {
-      "slabo": "Is my CTR good?",
+      "slabo": "which of my two tea ads is working better?",
       "lepiej": "I run a small tea shop and for a week I have been paying for a search ad. I have two versions: the first was shown 4,200 times and got 63 clicks, the second 3,900 times and 82 clicks. Work out the CTR of each, say in plain language which does better, and tell me whether the sample is large enough to trust the result. Then suggest what to check next.",
       "dlaczego": "You give numbers and ask about the reliability of the sample, so the AI calculates and warns against a hasty conclusion."
     },
     {
-      "slabo": "Write an ad for my salon.",
+      "slabo": "few people click my salon ad, write a better one",
       "lepiej": "I have a hair salon in a mid-sized city, and my ad has a low CTR: one person in fifty clicks. Write five versions of a headline of up to 30 characters and a description of up to 90 characters, in a friendly tone, with a concrete benefit in each. Say which one you would pick and why, so I can set them up as a test.",
       "dlaczego": "You give the result so far and the goal, so the AI writes variants to compare."
     }

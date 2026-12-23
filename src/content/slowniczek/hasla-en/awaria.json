@@ -8,12 +8,12 @@
   "przyAi": "When an AI chat does not respond, first check the maker's status page instead of changing your prompt. When you report an outage to a contractor, AI can help you describe the symptoms, the time and the steps.",
   "prompty": [
     {
-      "slabo": "My site is down, what do I do?",
+      "slabo": "my online shop is showing an error, what should I do?",
       "lepiej": "I have a small online shop. For ten minutes the site has shown an error message. Make a checklist: what I can check myself in five minutes to find out whether the problem is on my end or with the hosting company, and what I should then report to my contractor. Use plain language, I am not an IT person.",
       "dlaczego": "You ask for a split between your own steps and the report, so you act in order."
     },
     {
-      "slabo": "The AI chat is not responding.",
+      "slabo": "My AI chat has been down all morning and I have an urgent proposal, what now?",
       "lepiej": "I am writing from another tool because my main AI chat has been returning an error since this morning. I am working on a proposal due tomorrow. Tell me how to check whether this is an outage on the maker's side and what to do in the meantime so I do not lose work already started. Finish with three steps.",
       "dlaczego": "You state the urgency, so you get a workaround plan, not just an explanation."
     }

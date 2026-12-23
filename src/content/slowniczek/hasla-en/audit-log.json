@@ -7,12 +7,12 @@
   "przyAi": "When an AI or an agent changes data in a system, the log shows exactly what it did and when. When you order features in which AI deletes or edits something, ask for such a record, so it can be reconstructed.",
   "prompty": [
     {
-      "slabo": "Someone changed data in the system.",
+      "slabo": "Someone changed a partner's details, how do we track who does that?",
       "lepiej": "I am a tech lead at a company with an invoicing system. Yesterday someone changed a business partner's details and nobody knows who. I want to add an audit log. Suggest what to record for every change (who, when, what it was before and after) and how to protect it so nobody can edit it. Answer with a list of fields and a short comment.",
       "dlaczego": "You describe a real incident and the goal, so you get the log fields, not general advice."
     },
     {
-      "slabo": "Take care of security.",
+      "slabo": "how do I put in the contract that data changes must be traceable?",
       "lepiej": "I am ordering a system from a software company in which several people edit customer data. I want it to be possible to find out who changed what in a dispute. Put an audit log into the scope of work: who, when, what, from which account, kept for at least a year and impossible to edit. Phrase it as a contract clause, two sentences.",
       "dlaczego": "You turn a vague word into a measurable requirement that can be checked at acceptance."
     }

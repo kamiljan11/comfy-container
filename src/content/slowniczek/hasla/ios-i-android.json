@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę aplikację na telefon.",
+      "slabo": "Jak zrobić aplikację do zapisów na siłownię na telefony?",
       "lepiej": "Prowadzę siłownię i chcę aplikację, w której klienci zapiszą się na zajęcia. Część ma iPhone'y, część telefony z Androidem. Wyjaśnij prostym językiem, jakie są trzy sposoby zrobienia takiej aplikacji (dwie osobne, jedna wspólna, strona w telefonie), z kosztami i wadami każdego. Zaznacz, że to ogólne porównanie, nie wycena.",
       "dlaczego": "Podajesz, że klienci mają oba systemy, więc dostajesz porównanie dróg, nie jedną odpowiedź."
     },
     {
-      "slabo": "Aplikacja nie działa na starym telefonie.",
+      "slabo": "mama nie może zainstalować aplikacji, bo ma stary system, co robić?",
       "lepiej": "Moja mama ma starszy telefon i nie może zainstalować aplikacji do rezerwacji wizyt, bo pisze, że wersja systemu jest za stara. Wyjaśnij, co to znaczy, czy można coś zrobić (aktualizacja, inna wersja), a kiedy zostaje użycie strony w przeglądarce. Pisz tak, żebym mógł to opowiedzieć mamie.",
       "dlaczego": "Opisujesz odbiorcę odpowiedzi, więc wyjaśnienie jest zrozumiałe dla osoby starszej."
     }

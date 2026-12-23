@@ -7,18 +7,18 @@
   "przyAi": "AI sometimes writes code that looks fine and quietly breaks something else. Automated checks after every change catch this without your involvement, so it is worth setting them up before AI starts writing a lot of code.",
   "prompty": [
     {
-      "slabo": "Watch the code quality.",
+      "slabo": "how do I stop broken code from getting into the main version?",
       "lepiej": "I am a tech lead on a team of five and changes reach the main version with no checks at all. I want to keep broken code out of it. Propose a quality gate in CI: which checks to run (tests, linter, build) and what should block a change. A list, each point with one sentence of reasoning.",
       "dlaczego": "The goal and the team are given, so the gate has specific checks and reasons."
     },
     {
-      "slabo": "We are fixing this without tests because we are in a hurry.",
+      "slabo": "We have an urgent fix, can we release it without all the tests?",
       "lepiej": "We have an urgent fix, and the team wants to skip the tests to make it before noon. I want to avoid introducing a new bug. Propose a minimal set of checks that fits in ten minutes and still protects the most important paths. Answer with a short list with reasons.",
       "dlaczego": "You take the time pressure into account, so you get a compromise instead of a lecture."
     },
     {
-      "slabo": "How do you check that nothing breaks?",
-      "lepiej": "We are ordering an app from a software house and I want to know what blocks a faulty change. Ask them for a description of their quality gates: which tests and checks must pass before a change reaches the main version, and what happens when one fails. Half a page at most, no jargon.",
+      "slabo": "how do I ask a software house whether they check changes before release?",
+      "lepiej": "We are ordering an app from a software house and I want to know what blocks a faulty change. Write them a request for a description of their quality gates: which tests and checks must pass before a change reaches the main version, and what happens when one fails. Half a page at most, no jargon.",
       "dlaczego": "You ask about the mechanism and what happens on failure, so the answer can be verified."
     }
   ],

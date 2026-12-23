@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zainstalować n8n u siebie?",
+      "slabo": "Jak zainstalować n8n na własnym serwerze?",
       "lepiej": "Prowadzę mały sklep internetowy i chcę postawić n8n na własnym serwerze, żeby nie płacić abonamentu. Nie jestem programistą. Opisz krok po kroku instalację na wynajętym serwerze, a na końcu wypisz, co będę musiał robić regularnie (aktualizacje, kopie zapasowe, zabezpieczenia) i ile to mniej więcej czasu miesięcznie.",
       "dlaczego": "Prośba o stałe obowiązki pokazuje prawdziwy koszt, nie tylko instalację."
     },
     {
-      "slabo": "Czy warto self-hosting?",
+      "slabo": "Lepiej postawić własny czat AI w firmie czy płacić za gotowy?",
       "lepiej": "Mam trzyosobową firmę i rozważam postawienie własnego czatu z modelem AI zamiast płatnej usługi, bo dane klientów są poufne. Porównaj oba warianty pod kątem bezpieczeństwa, kosztu i pracy po naszej stronie. Dobra odpowiedź to tabela i rekomendacja z uzasadnieniem.",
       "dlaczego": "Podany powód (poufność) i forma odpowiedzi prowadzą do porównania, które da się wykorzystać."
     }

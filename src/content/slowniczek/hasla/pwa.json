@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Chcę aplikację na telefon.",
+      "slabo": "Czy salon fryzjerski potrzebuje aplikacji ze sklepu, czy wystarczy strona?",
       "lepiej": "Prowadzę salon fryzjerski i klienci rezerwują wizyty przez stronę. Zastanawiam się, czy wystarczy PWA, czy potrzebuję aplikacji ze sklepu. Porównaj obie opcje w tabeli: koszt, czas, powiadomienia, dostęp offline. Napisz, którą polecasz przy mojej skali, w trzech zdaniach.",
       "dlaczego": "Podajesz skalę i kryteria, więc rekomendacja jest uzasadniona."
     },
     {
-      "slabo": "Zrób to jak aplikację.",
+      "slabo": "Zrób, żeby naszą stronę dało się zainstalować w telefonie jak aplikację",
       "lepiej": "Mamy stronę w React i chcemy, żeby klienci mogli ją dodać do ekranu głównego i korzystać z niej bez internetu. Dodaj manifest i service worker, zadbaj o ikonę i start offline dla strony głównej. Wypisz, co sprawdzić na iPhonie i na Androidzie.",
       "dlaczego": "Cel i platformy są jasne, więc zmiany mają właściwy zakres."
     },
     {
-      "slabo": "Czy to trzeba dawać do sklepu?",
+      "slabo": "czy PWA trzeba wrzucać do App Store i Google Play?",
       "lepiej": "Klient pyta, czy PWA trzeba publikować w App Store i Google Play. Wyjaśnij prostym językiem, jak ludzie ją instalują i czego brakuje w porównaniu z aplikacją ze sklepu. Zrób listę trzech wad i trzech zalet, żebym mógł przedstawić ją klientowi.",
       "dlaczego": "Podajesz odbiorcę odpowiedzi, więc lista jest gotowa do rozmowy."
     }

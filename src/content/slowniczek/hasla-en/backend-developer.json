@@ -7,12 +7,12 @@
   "przyAi": "When AI writes server-side logic, it usually touches data, passwords and payments, so mistakes cost more than on screen. Someone experienced should review this code before it reaches real users.",
   "prompty": [
     {
-      "slabo": "I need a programmer for an app.",
+      "slabo": "Write an ad for a programmer to build an app for my bakery",
       "lepiej": "I am planning an ordering app for my bakery: customers place orders and I see the list in the morning. Write a job ad or a request to a software company for a backend developer. At the start, explain their tasks in three points, because I am not technical. Businesslike tone, no more than twelve lines.",
       "dlaczego": "You explain the situation and the goal, so the AI can pick the right tasks instead of guessing."
     },
     {
-      "slabo": "Who will handle this part?",
+      "slabo": "What is the difference between frontend and backend in an app quote?",
       "lepiej": "I got a quote from a software company that lists frontend and backend separately, and I only have budget for one. Explain the difference between these roles in plain language, using an ordering app as the example. Then tell me which questions to ask the team so I know who is responsible for what. No more than seven points.",
       "dlaczego": "You ask about something you really have to decide, so the answer is useful right away."
     }

@@ -8,12 +8,12 @@
   "przyAi": "Many automation tools and AI models can be run on your own hardware. Ask the AI to list what you will have to maintain, because installation guides often skip backups and updates.",
   "prompty": [
     {
-      "slabo": "How do I install n8n myself?",
+      "slabo": "How do I install n8n on my own server?",
       "lepiej": "I run a small online shop and want to set up n8n on my own server so I do not pay a subscription. I am not a programmer. Describe step by step the installation on a rented server, and at the end list what I will have to do regularly (updates, backups, security) and roughly how much time that takes per month.",
       "dlaczego": "Asking for the regular duties shows the real cost, not only the installation."
     },
     {
-      "slabo": "Is self-hosting worth it?",
+      "slabo": "Should my company run its own AI chat or pay for one?",
       "lepiej": "I have a company of three people and I am considering setting up our own chat with an AI model instead of a paid service, because our customers' data is confidential. Compare both options for security, cost and work on our side. A good answer is a table and a recommendation with a reason.",
       "dlaczego": "The stated reason (confidentiality) and the answer format lead to a comparison you can use."
     }

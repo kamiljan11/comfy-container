@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Koszyk znika po odświeżeniu.",
+      "slabo": "czemu po odświeżeniu strony koszyk w moim sklepie jest pusty?",
       "lepiej": "Zbudowałem z AI prosty sklep i po odświeżeniu strony koszyk jest pusty. Jestem właścicielem sklepu, kod rozumiem słabo. Wyjaśnij prostym językiem, gdzie w takiej aplikacji może być przechowywany koszyk i dlaczego odświeżenie go kasuje. Zaproponuj dwa lub trzy sposoby zapisu i opisz zalety każdego w jednym zdaniu.",
       "dlaczego": "Opisujesz objaw i prosisz o wyjaśnienie miejsc zapisu, więc dostajesz przyczynę i wybór rozwiązań."
     },
     {
-      "slabo": "Lista się nie odświeża.",
+      "slabo": "Nowy klient pojawia się na liście dopiero po odświeżeniu, czemu?",
       "lepiej": "W aplikacji zbudowanej z AI po dodaniu nowego klienta lista na ekranie się nie zmienia, ale po ręcznym odświeżeniu strony nowa osoba jest widoczna. Wklejam niżej fragment kodu odpowiedzialny za listę. Wskaż, gdzie może być rozbieżność między stanem na ekranie a danymi w bazie, i podaj jeden test, który potwierdzi przyczynę.",
       "dlaczego": "Wklejasz kod i prosisz o test sprawdzający, więc diagnoza jest konkretna."
     }

@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz ofertę dla klienta.",
+      "slabo": "Zrób skill, żeby oferty wychodziły zawsze po mojemu",
       "lepiej": "Często piszę oferty dla klientów mojej firmy i chcę zapisać swój sposób jako skill. Pomóż mi stworzyć instrukcję: struktura oferty, ton, długość, czego unikam i jedno przykładowe zdanie otwierające. Zadaj mi najpierw pytania o mój styl, a potem zapisz instrukcję w formie gotowego pliku.",
       "dlaczego": "Prosisz o pytania o styl, więc skill odzwierciedla Ciebie, nie szablon."
     },
     {
-      "slabo": "Znowu muszę Ci tłumaczyć, jak robię raporty.",
+      "slabo": "jak zrobić, żebym nie tłumaczył co tydzień układu raportu?",
       "lepiej": "Co tydzień tłumaczę AI, jak ma wyglądać mój raport sprzedaży: trzy sekcje, tabela i jedno zdanie wniosku. Zamień to w skill, który będzie się uruchamiał, gdy poproszę o raport tygodniowy. Opisz, kiedy ma się włączać, i dołącz jeden przykład gotowego raportu, żeby mieć wzór.",
       "dlaczego": "Wskazujesz moment uruchomienia i wzór, więc skill działa przewidywalnie."
     }

@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak przeprowadzić retro?",
+      "slabo": "Jak przeprowadzić retrospektywę w zespole?",
       "lepiej": "Prowadzę czteroosobowy zespół i za tydzień pierwszy raz robię retrospektywę. Zaproponuj plan spotkania na 45 minut: jak zacząć, trzy pytania do zespołu, jak zebrać pomysły i jak zakończyć ustaleniami z właścicielem i terminem. W punktach, z czasem przy każdym kroku.",
       "dlaczego": "Podajesz czas i skład zespołu, więc plan jest realny."
     },
     {
-      "slabo": "Podsumuj retro.",
+      "slabo": "podsumuj moje notatki z retrospektywy",
       "lepiej": "Poniżej wklejam moje notatki z retrospektywy. Pogrupuj je na trzy kolumny: co poszło dobrze, co nie poszło, co zmieniamy. Z ostatniej wybierz najwyżej trzy ustalenia, które mają największy wpływ, i dopisz do każdego, kto je zrobi.",
       "dlaczego": "Prosisz o uporządkowanie notatek i o krótką listę ustaleń."
     }

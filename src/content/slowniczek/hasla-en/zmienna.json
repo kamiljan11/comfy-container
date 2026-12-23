@@ -7,17 +7,17 @@
   "przyAi": "Code from AI is full of variables, and their names tell what the program does. When a name is misleading, ask for a better one. The code is then easier to read, and you can spot values typed in directly instead of kept in variables.",
   "prompty": [
     {
-      "slabo": "What is a variable?",
+      "slabo": "Explain to me what a variable is in programming",
       "lepiej": "I'm learning to program and starting with variables. Explain in plain language what a variable is, using the example of a shop: the price of a product, the number of items and the order value. Show three lines of Python code and describe each in one sentence. End with one exercise I can do on my own.",
       "dlaczego": "You ask for a shop example and an exercise, so the idea becomes practical."
     },
     {
-      "slabo": "The program calculates wrong.",
+      "slabo": "the discount in my program always comes out zero, where's the bug?",
       "lepiej": "My program calculates a discount and the result is always zero, though the price and the percentage are correct. I'm pasting the code below. Check whether a variable is overwritten or calculated in the wrong order, and fix it. Explain in two sentences what went wrong.",
       "dlaczego": "You ask to point out the error and give a short explanation, so you understand the fix."
     },
     {
-      "slabo": "How do I name variables?",
+      "slabo": "how should I name variables so others understand my code?",
       "lepiej": "I'm working with AI on an app and the variables have names like x, tmp and data2. Suggest naming rules that will make the code readable for another person. Give five rules with a “bad” and a “good” example, and use them to rework three of my names.",
       "dlaczego": "You ask for before and after examples, so the rules are visible right away."
     }

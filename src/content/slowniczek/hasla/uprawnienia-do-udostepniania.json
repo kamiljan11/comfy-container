@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak udostępnić dokument?",
+      "slabo": "jak udostępnić księgowej arkusz tylko do odczytu",
       "lepiej": "Chcę wysłać księgowej arkusz z fakturami, ale tylko jej, bez możliwości zmian. Wyjaśnij krok po kroku, jak ustawić udostępnianie: wybranej osobie, jako czytelnik, bez linku dla wszystkich. Powiedz też, jak później sprawdzić, kto ma dostęp, i jak go odebrać.",
       "dlaczego": "Podajesz, kto ma mieć jaki dostęp, i prosisz o odebranie go, więc cały cykl jest opisany."
     },
     {
-      "slabo": "Wygląda na to, że ktoś ma dostęp.",
+      "slabo": "udostępniłem firmowy folder każdemu, kto ma link, co robić?",
       "lepiej": "Przypadkiem wysłałem link do folderu z dokumentami firmy z ustawieniem „każdy z linkiem”. Powiedz, jak szybko zamknąć dostęp, jak sprawdzić, czy ktoś obcy otwierał pliki, i co zrobić, gdy w plikach były dane klientów. Pisz po kolei, krótko, bo jestem zdenerwowany.",
       "dlaczego": "Opisujesz pilną sytuację i oczekiwany format, więc dostajesz listę kroków, a nie esej."
     }

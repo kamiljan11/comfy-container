@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Formularz nie działa.",
+      "slabo": "klient nie mógł wysłać zamówienia, jak to opisać wykonawcy?",
       "lepiej": "Prowadzę sklep internetowy zrobiony przez zewnętrzną firmę. Klient napisał, że nie mógł wysłać zamówienia. Wklejam jego wiadomość i moje notatki. Zrób z tego zgłoszenie błędu dla wykonawcy: co robił, co się stało, czego oczekiwał, kroki, urządzenie, godzina. Jeśli czegoś brakuje, zadaj mi pytania, zanim napiszesz.",
       "dlaczego": "Podajesz materiał i pozwalasz dopytać, więc zgłoszenie jest kompletne."
     },
     {
-      "slabo": "Jak to zgłosić?",
+      "slabo": "pomóż mi zgłosić wykonawcy czerwony błąd po kliknięciu „Zapisz”",
       "lepiej": "Moja aplikacja po kliknięciu „Zapisz” pokazuje czerwony komunikat, którego tekst wklejam niżej. Jestem osobą nietechniczną i wykonawca prosił o dokładne zgłoszenie. Poprowadź mnie krok po kroku: jakie informacje zebrać, jak zrobić zrzut ekranu i jak podać, kiedy to się stało. Na koniec złóż z tego gotowy mail.",
       "dlaczego": "Prosisz o prowadzenie krok po kroku i gotowy mail, więc nic nie pominiesz."
     }

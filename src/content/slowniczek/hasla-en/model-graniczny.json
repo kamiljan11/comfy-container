@@ -8,12 +8,12 @@
   "przyAi": "The newest frontier model is not always the best choice for your task. For simple jobs a cheaper, faster model is often enough, and the more powerful one is worth using where the quality of reasoning matters.",
   "prompty": [
     {
-      "slabo": "What model is the best?",
+      "slabo": "Does my shop need the most powerful AI model?",
       "lepiej": "I run an online store and use AI for product descriptions and customer replies. Explain how a frontier model differs from smaller models and which tasks on my list call for a more powerful one and which are fine with a cheaper one. Tasks: product descriptions, translations, complaint analysis. Give a short table with a recommendation and reasons.",
       "dlaczego": "You list the tasks, so you get a match instead of a generic “take the most powerful.”"
     },
     {
-      "slabo": "What is a frontier model?",
+      "slabo": "What does frontier model mean?",
       "lepiej": "I'm reading about AI regulation and I keep seeing the term “frontier model.” Explain it in five sentences to a person with no technical background: what it means, who uses it and why such models sometimes get separate rules. Mark what is conventional or disputed, because I want to repeat it correctly at a team meeting.",
       "dlaczego": "You ask to mark what is disputed, so you will not repeat a simplification as fact."
     }

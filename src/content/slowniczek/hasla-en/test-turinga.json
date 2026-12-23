@@ -7,12 +7,12 @@
   "przyAi": "When an AI writes in a way that is hard to tell from a human, that says nothing yet about understanding or whether its answers are true. Check the content, not how natural it sounds.",
   "prompty": [
     {
-      "slabo": "Did AI pass the Turing test?",
+      "slabo": "apparently AI passed the Turing test, what does that actually mean?",
       "lepiej": "I am reading a headline that an AI passed the Turing test. Explain what this test is, which versions have been run and what really follows from such a result. Write for a non-IT person, in at most six sentences, and add one sentence on what this test does not prove.",
       "dlaczego": "You ask for what the test is and its limits, so you get what lets you judge the headline."
     },
     {
-      "slabo": "Why does it matter?",
+      "slabo": "tell me about the Turing test for a seniors class",
       "lepiej": "I run a class on artificial intelligence for seniors at a library. Prepare a short eight-minute story about the Turing test for me: who the author was, how the game works and why today we do not treat it as a measure of understanding. Add two questions for discussion with the participants.",
       "dlaczego": "You give the audience and the time, so the story is tailored and ready to use."
     }

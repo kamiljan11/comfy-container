@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for an integration, say whether data is to be fetched or sent, and the code will use the right method. You will also more easily spot a mistake when the documentation says to use a different method than the one the model gave.",
   "prompty": [
     {
-      "slabo": "Connect me to this API.",
+      "slabo": "how do I send a booking from a spreadsheet to a system via API?",
       "lepiej": "I want to send a new booking from a spreadsheet to a system that has API documentation. Below I'm pasting the part of the documentation about adding a booking. Tell me in plain language which HTTP method to use, what has to be sent with it and how to tell from the response that it worked. At the end give an example request that I can paste into a testing tool.",
       "dlaczego": "The material from the documentation and a description of the goal let the AI name the method instead of guessing it."
     },
     {
-      "slabo": "What's the difference between GET and POST?",
+      "slabo": "Should a contact form use GET or POST?",
       "lepiej": "I'm making a contact form on a company website and I'm wondering whether to set its method to GET or POST. Explain the difference using a form with a name, an email and a message, and then say which to choose and why. Answer in a few sentences for someone with no experience.",
       "dlaczego": "A specific example and a request for a recommendation give you a decision with its reasoning."
     }

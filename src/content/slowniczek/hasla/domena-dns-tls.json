@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona nie działa po zmianie domeny.",
+      "slabo": "po zmianie domeny wyskakuje ostrzeżenie o certyfikacie, co robić?",
       "lepiej": "Przeniosłem stronę firmy na nową domenę i część osób widzi starą, a w przeglądarce pojawia się ostrzeżenie o certyfikacie. Wyjaśnij, jak do tego mogły doprowadzić rekordy DNS i certyfikat TLS. Podaj kolejność sprawdzania w pięciu krokach, od najczęstszej przyczyny, i polecenie do każdego kroku.",
       "dlaczego": "Prosisz o kolejność diagnozy, więc nie zgadujesz przyczyny po omacku."
     },
     {
-      "slabo": "Co to jest certyfikat?",
+      "slabo": "czemu przy moim sklepie pisze Niezabezpieczona i czy to groźne?",
       "lepiej": "Moja strona sklepu pokazuje 'Niezabezpieczona' i nie wiem, czy to groźne. Wyjaśnij prostym językiem, czym jest certyfikat TLS i co robi kłódka w adresie. Napisz, co zrobić, żeby go włączyć u typowego dostawcy hostingu. Zależy mi na odpowiedzi w najwyżej ośmiu zdaniach, bez żargonu.",
       "dlaczego": "Poziom i długość są podane, więc odpowiedź jest zrozumiała dla właściciela."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj panel admina.",
+      "slabo": "Jak ustawić, co w aplikacji gabinetu widzi pacjent, a co lekarz?",
       "lepiej": "Buduję aplikację do zarządzania wizytami w gabinecie. Mam trzy role: pacjent widzi tylko swoje wizyty, recepcjonistka widzi i zmienia wszystkie wizyty, ale nie widzi notatek lekarza, lekarz widzi notatki swoich pacjentów. Zaprojektuj role i uprawnienia w tabeli, a potem wskaż, gdzie w aplikacji trzeba je sprawdzać. Zapytaj mnie, jeśli czegoś brakuje.",
       "dlaczego": "Podajesz role i granice, więc AI nie musi zgadywać, kto co widzi."
     },
     {
-      "slabo": "Kto może to edytować?",
+      "slabo": "Jakie rodzaje użytkowników powinny być w systemie zamówień?",
       "lepiej": "Przygotowuję zlecenie dla software house'u na system zamówień. Napisz mi listę ról użytkowników, jakie typowo występują w takim systemie, z jednym zdaniem, co każda może robić. Chcę ją poprawić i dołączyć do zlecenia, żeby wykonawca nie zgadywał.",
       "dlaczego": "Dostajesz szkic do poprawy, z którego powstaje konkretny załącznik do zlecenia."
     }

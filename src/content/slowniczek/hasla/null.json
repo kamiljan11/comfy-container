@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Strona pokazuje undefined.",
+      "slabo": "czemu w sklepie zamiast ceny pokazuje się undefined?",
       "lepiej": "Mam sklep zrobiony z pomocą AI i na karcie produktu zamiast ceny widzę słowo „undefined”. Dzieje się tak tylko przy produktach dodanych wczoraj. Wyjaśnij prostym językiem, co to znaczy i gdzie mogą brakować dane, a potem zaproponuj poprawkę, która pokaże „cena wkrótce”, gdy ceny nie ma. Kod karty wklejam niżej.",
       "dlaczego": "Podajesz, kiedy błąd występuje i co ma się pokazać zamiast niego, więc AI celuje w przyczynę."
     },
     {
-      "slabo": "Co to null?",
+      "slabo": "Co znaczy NULL w arkuszu i czy to to samo co zero?",
       "lepiej": "Prowadzę małą wypożyczalnię i dostałem od programisty arkusz, w którym część komórek ma napis NULL. Wyjaśnij, czym NULL różni się od zera i od pustego tekstu, i powiedz, jak liczyć średnią cenę, żeby takie wiersze nie psuły wyniku. Daj krótki przykład na pięciu wierszach.",
       "dlaczego": "Konkretny cel liczenia i przykład sprawiają, że wyjaśnienie dotyczy Twojej sytuacji."
     }

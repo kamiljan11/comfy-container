@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jaki język wybrać?",
+      "slabo": "w jakim języku najlepiej napisać program do wycen dla firmy?",
       "lepiej": "Jestem właścicielem małej firmy remontowej i chcę zamówić program do wycen, z którego będą korzystać cztery osoby w przeglądarce i na telefonie. Porównaj prostymi słowami trzy języki programowania, w których taki program zwykle powstaje. Przy każdym napisz, jak łatwo znaleźć kogoś do utrzymania programu i co może utrudnić rozwój. Na końcu poleć jeden i uzasadnij.",
       "dlaczego": "Opisujesz sytuację i prosisz o porównanie z uzasadnieniem, więc dostajesz decyzję, a nie listę nazw."
     },
     {
-      "slabo": "Czy ten język jest dobry?",
+      "slabo": "o co zapytać wykonawcę, który chce pisać sklep w nieznanym języku?",
       "lepiej": "Software house zaproponował napisanie mojego sklepu w języku, którego nie znam. Przygotuj listę pytań do wykonawcy, które pozwolą ocenić ten wybór: jak łatwo znaleźć innych programistów, co się stanie, gdy wykonawca się wycofa, jakie są ograniczenia. Jeśli nie masz pewnych danych o rynku, napisz to wprost. Wydrukuję listę na spotkanie.",
       "dlaczego": "Prosisz o pytania i o przyznanie się do braku danych, więc dostajesz materiał na spotkanie bez zmyślonych statystyk."
     }

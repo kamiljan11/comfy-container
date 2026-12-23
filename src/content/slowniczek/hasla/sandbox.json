@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przelicz to.",
+      "slabo": "policz mi koszty firmy z tego pliku",
       "lepiej": "Wklejam plik z miesięcznymi kosztami mojej firmy. Uruchom analizę w swoim środowisku do kodu, policz sumy i średnią dla każdej kategorii i pokaż wykres. Pokaż też kod, który uruchomiłeś, żebym mógł sprawdzić, że liczby nie są zgadnięte. Wynik chcę jako tabelę i jeden wykres słupkowy.",
       "dlaczego": "Prosisz o policzenie kodem i pokazanie kodu, więc wynik da się sprawdzić."
     },
     {
-      "slabo": "Zapisz to na dysku.",
+      "slabo": "Czemu link do raportu, który wczoraj zrobiłeś, już nie działa?",
       "lepiej": "Wczoraj prosiłem Cię o raport w Excelu, a dziś link do pliku już nie działa. Wyjaśnij, czy pliki z Twojego środowiska do kodu znikają po zakończeniu sesji, i co mam robić, żeby nie tracić wyników: co pobrać od razu i w jakim formacie.",
       "dlaczego": "Pytasz o zachowanie środowiska, więc dostajesz wskazówkę, kiedy pobrać plik."
     }

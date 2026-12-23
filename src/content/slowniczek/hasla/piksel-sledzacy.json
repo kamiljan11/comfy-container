@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dodaj piksel na stronę.",
+      "slabo": "Jak dodać piksel Meta do sklepu internetowego?",
       "lepiej": "Chcę dodać piksel Meta do strony mojego sklepu. Jestem właścicielką firmy i nie znam się na kodzie. Opisz, co ten piksel robi, jakie dane wysyła, jak wstawić go tak, żeby uruchamiał się po zgodzie na cookies, i co dopisać w polityce prywatności. Zadaj mi pytania, jeśli czegoś trzeba.",
       "dlaczego": "Prosisz o opis działania i zgodność, więc nie dostajesz tylko fragmentu kodu."
     },
     {
-      "slabo": "Reklamy bez wyników.",
+      "slabo": "czemu Facebook nie widzi zakupów w moim sklepie?",
       "lepiej": "Prowadzę reklamy na Facebooku, ale Meta pokazuje mi, że nie mierzy zakupów w moim sklepie. Mam piksel na stronie. Wymień po kolei, co sprawdzić: czy piksel się ładuje, czy zdarzenie zakupu jest wysyłane i czy zgoda na cookies go nie blokuje. Podaj, jakie narzędzia diagnostyczne ma platforma.",
       "dlaczego": "Podajesz objaw i dotychczasowy stan, więc lista sprawdzeń jest uporządkowana."
     }

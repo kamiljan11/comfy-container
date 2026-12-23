@@ -13,12 +13,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wybrać software house?",
+      "slabo": "Jak wybrać firmę, która zrobi aplikację do zamówień?",
       "lepiej": "Chcę zlecić aplikację do zarządzania zamówieniami w mojej firmie handlowej i nie znam się na IT. Przygotuj listę pytań do trzech software housów oraz tabelę do porównania ich ofert: zakres, cena, sposób rozliczenia, zespół, czas, wsparcie po wdrożeniu. Pisz prostym językiem i zaznacz, które odpowiedzi powinny mnie zaniepokoić.",
       "dlaczego": "Tabela z jednakowymi kryteriami pozwala porównać oferty bez zgadywania."
     },
     {
-      "slabo": "Napisz zapytanie ofertowe.",
+      "slabo": "Napisz prośbę o wycenę aplikacji do zgłaszania awarii maszyn",
       "lepiej": "Jestem właścicielem firmy z 12 pracownikami. Chcę poprosić software house o wycenę prostej aplikacji do zgłaszania awarii maszyn. Napisz zapytanie ofertowe na jedną stronę: cel, kto będzie z niej korzystał, najważniejsze funkcje, czego nie chcę w pierwszej wersji, termin i pytania o sposób rozliczenia. Ton rzeczowy, bez żargonu.",
       "dlaczego": "Cel, użytkownicy i granice zakresu sprawiają, że oferty będą porównywalne."
     }

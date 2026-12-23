@@ -13,12 +13,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz wiadomość do kontaktów.",
+      "slabo": "napisz wiadomość do osób, które nie wróciły po zajęciach próbnych",
       "lepiej": "Prowadzę szkołę tańca. Dziesięć osób zapisało się na zajęcia próbne w zeszłym tygodniu, ale tylko trzy wróciły. Napisz krótką, ciepłą wiadomość do tych, które nie wróciły, żeby zapytać o wrażenia i zaproponować kolejny termin. Ma mieć do czterech zdań, bez naciskania i bez obietnic, których nie dotrzymam. Wiadomość wyślę tylko osobom, które zgodziły się na kontakt.",
       "dlaczego": "Opis sytuacji, długość i ton, a także informacja o zgodzie dają wiadomość, którą można wysłać."
     },
     {
-      "slabo": "Jak zdobyć leady?",
+      "slabo": "jak zdobyć więcej klientów do biura rachunkowego przez stronę?",
       "lepiej": "Prowadzę małe biuro rachunkowe w Rzeszowie. Zaproponuj pięć sposobów, w jakie klienci mogą zostawić mi kontakt na stronie (formularz, rezerwacja rozmowy, pobranie poradnika), i przy każdym napisz, jakie pytanie o zgodę trzeba dodać oraz co warto zapytać, żeby potem łatwo odróżnić poważne zapytania od przypadkowych. Odpowiedź w formie krótkiej listy.",
       "dlaczego": "AI dostaje cel i ograniczenie (zgoda), więc podaje pomysły, które da się wdrożyć zgodnie z przepisami."
     }

@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czemu AI się pogubiło?",
+      "slabo": "podsumuj nasze ustalenia, chcę przejść do nowego czatu",
       "lepiej": "Od trzech godzin pracuję z AI nad planem szkolenia i ostatnie odpowiedzi ignorują to, co ustaliliśmy na początku. Napisz mi krótkie podsumowanie ustaleń w punktach: cel, grupa, czas i tematy, które wykluczyłem. Wkleję je do nowego czatu, więc ma być samodzielne i zrozumiałe bez reszty rozmowy.",
       "dlaczego": "Prosisz o samodzielne podsumowanie do nowego czatu, więc kontekst jest świeży i krótki."
     },
     {
-      "slabo": "Jak długo rozmawiać z AI?",
+      "slabo": "czemu w długiej rozmowie odpowiadasz coraz gorzej?",
       "lepiej": "Często prowadzę jedną bardzo długą rozmowę z AI nad kilkoma sprawami naraz. Wyjaśnij, co się dzieje z jakością odpowiedzi w długich rozmowach, i podaj trzy zasady, kiedy zacząć nowy czat, a kiedy kontynuować. Dodaj jeden przykład z pracy nad dokumentem.",
       "dlaczego": "Prosisz o zasady z przykładem, więc dostajesz praktyczny nawyk, a nie ogólnik."
     }

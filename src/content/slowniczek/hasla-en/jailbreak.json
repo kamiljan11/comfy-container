@@ -7,12 +7,12 @@
   "przyAi": "People can talk an assistant into breaking its rules, for example with a clever description of a situation. If you deploy a chatbot, do not rely on its instructions as the only protection for confidential data.",
   "prompty": [
     {
-      "slabo": "How does a jailbreak work?",
+      "slabo": "how do people trick chatbots into doing things they shouldn't?",
       "lepiej": "I am building a chatbot for a shop and I want to know whether someone can talk it into things it should not do. Explain at a general level how attempts to get around a model's safeguards work, with no ready-made recipes to copy. At the end, give a checklist I can go through with the programmer.",
       "dlaczego": "You state your own legitimate goal and ask for a general level and a checklist, so you get material for defense."
     },
     {
-      "slabo": "Is my chatbot safe?",
+      "slabo": "can the chatbot in my shop be tricked?",
       "lepiej": "I am a small business owner and my programmer deployed a chatbot that answers customers and can see orders. Prepare five questions for me to ask him about resistance to attempts to get around the safeguards, and for each, write which answer would be reassuring and which alarming.",
       "dlaczego": "You ask for questions with a judgment of the answers, so you can talk to the programmer as an equal."
     }

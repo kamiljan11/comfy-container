@@ -10,12 +10,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona wczoraj nie działała.",
+      "slabo": "sklep leżał wczoraj dwie godziny, pomóż to opisać",
       "lepiej": "Nasza strona sklepu nie działała wczoraj przez dwie godziny. Pomóż mi napisać post-mortem na podstawie notatek, które wklejam niżej: co się stało, dlaczego, jaki był wpływ na klientów i co zmieniamy. Ton spokojny, bez szukania winnych. Najwyżej jedna strona, w czterech częściach.",
       "dlaczego": "Nazywasz części i ton, więc dokument jest o poprawie, a nie o winie."
     },
     {
-      "slabo": "Naprawiłeś błąd, to wystarczy.",
+      "slabo": "co zrobić, żeby baza danych znowu nie padła?",
       "lepiej": "Po awarii bazy danych naprawiliśmy problem, ale zespół uważa temat za zamknięty. Wklejam notatki z wydarzenia. Zaproponuj pięć działań, które zmniejszą ryzyko powtórki, każde z osobą odpowiedzialną i terminem. Zaznacz, które da się zrobić w tydzień.",
       "dlaczego": "Prosisz o działania z właścicielem i terminem, więc wnioski się wykonują."
     }

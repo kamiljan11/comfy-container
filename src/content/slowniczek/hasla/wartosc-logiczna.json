@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ustaw tryb testowy.",
+      "slabo": "jak wyłączyć debug na stronie dla klientów?",
       "lepiej": "Moja aplikacja ma ustawienie debug, które może być true albo false. Jestem początkującym i chcę włączyć je tylko na swoim komputerze, a na stronie dla klientów wyłączyć, bo pokazuje szczegóły błędów. Wyjaśnij, co zmienia ta wartość, gdzie ją ustawić i jak sprawdzić, że na stronie klientów jest wyłączona.",
       "dlaczego": "Podajesz cel i obawę, więc AI wskazuje, gdzie ustawić wartość i jak to sprawdzić."
     },
     {
-      "slabo": "Dlaczego warunek nie działa?",
+      "slabo": "przycisk dla zalogowanych widzą wszyscy, czemu?",
       "lepiej": "W kodzie od AI mam warunek, który ma pokazywać przycisk tylko zalogowanym. Pokazuje go wszystkim. Wklejam kod niżej. Wyjaśnij prostym językiem, czy problem leży w wartości logicznej, np. tekst „false” zamiast false, i pokaż poprawkę. Dodaj jeden test, który to wykryje.",
       "dlaczego": "Podpowiadasz możliwą przyczynę i prosisz o test, więc dostajesz poprawkę, którą da się sprawdzić."
     }

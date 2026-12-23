@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to się liczy w telefonie?",
+      "slabo": "Czy AI w telefonie wysyła gdzieś moje wiadomości?",
       "lepiej": "Mój nowy telefon ma funkcję podsumowywania wiadomości i tłumaczenia rozmów z AI. Chcę wiedzieć, czy moje wiadomości opuszczają telefon. Wyjaśnij, czym różni się praca na urządzeniu od pracy w chmurze i czego szukać w opisie funkcji, żeby to ustalić. Wskaż, w których dokumentach producenta to sprawdzić.",
       "dlaczego": "Pytasz o konkretną funkcję i prosisz o źródła, więc odpowiedź da się sprawdzić u producenta."
     },
     {
-      "slabo": "Lokalny model w firmie.",
+      "slabo": "czy da się uruchomić AI na laptopie, żeby dokumenty nie wychodziły z komputera?",
       "lepiej": "Prowadzę kancelarię, gdzie klienci nie chcą, aby ich dokumenty trafiały na serwery dostawców AI. Rozważamy użycie modelu uruchamianego na laptopach pracowników. Opisz zalety i ograniczenia takiego rozwiązania, co trzeba sprawdzić w sprzęcie i jak ocenić, czy jakość wystarczy do streszczania dokumentów. Zaproponuj mały test na pięciu dokumentach.",
       "dlaczego": "Podajesz powód i prosisz o test, więc decyzja opiera się na próbie, a nie na reklamie."
     }

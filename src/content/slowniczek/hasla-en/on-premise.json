@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for an architecture, say that the system must run on-premise. Otherwise AI often proposes cloud services, and the customer will not be able to use them.",
   "prompty": [
     {
-      "slabo": "Design a system for a client.",
+      "slabo": "the client wants the system on their own server, what do I ask?",
       "lepiej": "My client, a county hospital, requires that patient data never leaves its building, so the system must run on-premise. I own a software company and I'm preparing a proposal. List how such a delivery differs from a cloud one: installation, updates, backups, who is responsible for what. Add the questions I need to ask their IT department before pricing.",
       "dlaczego": "You give the client's requirement and your goal, so you get the questions you need for the proposal."
     },
     {
-      "slabo": "Can we use AI on-premise?",
+      "slabo": "Can we run AI on our own company server?",
       "lepiej": "Our company cannot send documents to outside services, but we want an AI assistant running on our own servers. Describe in plain language what that would mean: what hardware, what model (open weights), who maintains it, and where it may fall short of cloud services. End with a recommendation on whether to start with a trial on one computer.",
       "dlaczego": "You give the constraint and ask for a recommendation with reasons."
     }

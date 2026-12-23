@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zapisz to w pliku.",
+      "slabo": "zrób mi z tej listy dań menu do Worda",
       "lepiej": "Prowadzę kawiarnię i chcę wydrukować menu. Zapisz poniższą listę dań w formacie, który otworzę w Wordzie, czyli jako plik .docx. Jeśli nie możesz utworzyć pliku, napisz to i daj tekst gotowy do wklejenia. Dania mają być pogrupowane w kategorie, a ceny w osobnej kolumnie.",
       "dlaczego": "Podajesz rozszerzenie, cel i plan awaryjny, więc wiesz, co dostaniesz."
     },
     {
-      "slabo": "Strona nie przyjmuje zdjęcia.",
+      "slabo": "Strona nie chce przyjąć zdjęcia z iPhone'a, co robić?",
       "lepiej": "Zdjęcie z mojego iPhone'a ma rozszerzenie .heic i strona firmowa go nie przyjmuje. Nie jestem informatykiem. Napisz prostym językiem, jakie rozszerzenia zdjęć przyjmuje większość stron i jak zmienić format zdjęcia na telefonie lub komputerze. Opisz kroki po kolei.",
       "dlaczego": "Podajesz rozszerzenie i urządzenie, więc dostajesz kroki dopasowane do Twojej sytuacji."
     }

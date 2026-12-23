@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zaprojektuj tabelę klientów.",
+      "slabo": "Jakie id dać klientom w bazie salonu fryzjerskiego?",
       "lepiej": "Projektuję prosty system rezerwacji dla salonu fryzjerskiego. Zaproponuj tabelę klientów i wyjaśnij, jakiego identyfikatora użyć: kolejnych numerów czy UUID. Klientów będzie kilkuset, ale ich identyfikatory mają być widoczne w adresach panelu. Uzasadnij wybór w trzech zdaniach i pokaż przykładową tabelę.",
       "dlaczego": "Podajesz skalę i miejsce użycia ID, więc AI uzasadnia wybór zamiast go narzucać."
     },
     {
-      "slabo": "Co to jest id w bazie?",
+      "slabo": "po co w każdej tabeli jest to dziwne id uuid?",
       "lepiej": "Dostałem od AI strukturę bazy, w której każda tabela ma pole id typu uuid. Jestem właścicielem małej firmy i nie programuję. Wyjaśnij prostym językiem, po co to pole, czym UUID różni się od zwykłych numerów i czy muszę cokolwiek z tym robić przy ręcznym wprowadzaniu danych. Użyj porównania z numerami paragonów.",
       "dlaczego": "Opisujesz swoją rolę i prosisz o porównanie z codziennym przykładem."
     }

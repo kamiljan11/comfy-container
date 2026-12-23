@@ -8,12 +8,12 @@
   "przyAi": "You can check what different assistants answer about your industry and company, and ask the AI for fixes to the content on your site. Check each answer separately, because results change over time and between tools.",
   "prompty": [
     {
-      "slabo": "How do I get into ChatGPT?",
+      "slabo": "What can I do so AI chats recommend my accounting office?",
       "lepiej": "I run an accounting office in Rzeszow and I want AI assistants to name us when someone asks about bookkeeping for small businesses. I am pasting the text of our home page. Point out what it lacks to be clear for AI and for people: specific services, the city, prices, client questions. Do not guarantee any effect, just list changes to test.",
       "dlaczego": "You provide material and ask for changes to test, not for a guarantee."
     },
     {
-      "slabo": "Do we show up in AI answers?",
+      "slabo": "how do I check if AI recommends my hotel to tourists?",
       "lepiej": "I own a small hotel in the mountains. Prepare ten questions that a tourist might ask an AI assistant when looking for lodging in our area. I will test them in several assistants and write down who they name. The questions should sound natural, the way an ordinary person types.",
       "dlaczego": "You build a repeatable test, so results can be compared after changes."
     }
