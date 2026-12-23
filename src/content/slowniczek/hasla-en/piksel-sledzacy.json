@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a site with ads, it may add the pixel right away. Add to the prompt that it should turn on only after consent to cookies, and ask it to point out exactly what it sends to the platform.",
   "prompty": [
     {
-      "slabo": "Add the pixel to the site.",
+      "slabo": "How do I add the Meta pixel to my online shop?",
       "lepiej": "I want to add the Meta pixel to my shop's website. I'm the business owner and I do not know code. Describe what this pixel does, what data it sends, how to add it so that it runs after consent to cookies, and what to add to the privacy policy. Ask me questions if anything is needed.",
       "dlaczego": "You ask for a description of how it works and for compliance, so you do not get just a piece of code."
     },
     {
-      "slabo": "The ads have no results.",
+      "slabo": "why doesn't Facebook see the purchases in my shop?",
       "lepiej": "I run ads on Facebook, but Meta shows me that it does not measure purchases in my shop. I have the pixel on the site. List in order what to check: whether the pixel loads, whether the purchase event is sent and whether the cookie consent blocks it. Name the diagnostic tools the platform has.",
       "dlaczego": "You give the symptom and the current state, so the list of checks is orderly."
     }

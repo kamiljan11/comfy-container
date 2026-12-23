@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Ile to kosztuje?",
+      "slabo": "co znaczy 120 człowiekodni w wycenie i o co dopytać?",
       "lepiej": "Dostałem od software house’u wycenę na 120 człowiekodni po 1 800 zł. Jestem właścicielem firmy i nie znam tej miary. Wyjaśnij, co zwykle stoi za człowiekodniem, i ułóż pytania, które zadam, żeby zrozumieć, z czego te dni się składają. Odpowiedź w formie krótkiej listy na spotkanie.",
       "dlaczego": "Podajesz liczby i rolę, więc dostajesz pytania do własnej oferty."
     },
     {
-      "slabo": "Przelicz ofertę.",
+      "slabo": "która z tych dwóch ofert na aplikację jest lepsza?",
       "lepiej": "Wklejam niżej dwie oferty na tę samą aplikację, jedną w człowiekodniach, drugą w stałej cenie. Porównaj je w tabeli: co obejmują, ile godzin to mniej więcej oznacza przy ośmiu godzinach na dzień i czego w którejś brakuje. Zależy mi na decyzji, którą ofertę dopytać.",
       "dlaczego": "Prosisz o tabelę porównawczą i luki, więc widzisz różnice między ofertami."
     }

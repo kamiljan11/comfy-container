@@ -7,17 +7,17 @@
   "przyAi": "When AI is part of an application, answers vary and are hard to repeat. Records of conversations and errors let you see what the model received and what it answered when a user reports a problem.",
   "prompty": [
     {
-      "slabo": "A customer says something is freezing.",
+      "slabo": "how can I find out why a customer's order got stuck?",
       "lepiej": "A customer reports that order number 1234 froze, and we do not know what happened. I'm a tech lead and I want to understand how to check this. Describe what logs and request traces (from the browser to the database) we should have to reproduce this case in a few minutes, and what is missing today if we do not have them.",
       "dlaczego": "A concrete case shows the gaps in observability."
     },
     {
-      "slabo": "Add logs.",
+      "slabo": "Add logs so we can see what is slow in the API",
       "lepiej": "Add logs to our API with the request ID and the duration of each step, so we can quickly find slow spots. Replace passwords and personal data with the marker “hidden,” because the logs go to an outside tool. Show an example of one log line.",
       "dlaczego": "The reason and the example line make the logs useful and safe."
     },
     {
-      "slabo": "How will we know about an outage?",
+      "slabo": "How can we learn about an outage before our customers do?",
       "lepiej": "I want us to learn about an outage before customers do. Set up alerts for errors and response time, and describe in a table: who gets the alert, when, and what they should do. Add the thresholds at which an alert fires and justify them.",
       "dlaczego": "An alert with described actions leads to a response, not just to noise."
     }

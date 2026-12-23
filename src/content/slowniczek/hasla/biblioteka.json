@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wyświetlić kalendarz?",
+      "slabo": "jak dodać na stronę kalendarz do wybierania terminu wizyty?",
       "lepiej": "Buduję z AI stronę rezerwacji dla gabinetu fizjoterapii. Zależy mi na kalendarzu, w którym klient wybiera termin, a nie chcę pisać go od zera. Zaproponuj dwie popularne biblioteki, porównaj je w tabeli: rozmiar, utrzymanie, łatwość użycia. Wskaż jedną i pokaż jej instalację oraz minimalny przykład.",
       "dlaczego": "Prosisz o porównanie przed wyborem, więc nie wiążesz się z pierwszą z brzegu."
     },
     {
-      "slabo": "Dodaj bibliotekę do projektu.",
+      "slabo": "Dodaj do sklepu jakąś bibliotekę do robienia faktur w PDF",
       "lepiej": "Do projektu sklepu chcę dodać bibliotekę do generowania plików PDF z fakturami. Zanim ją dodasz, sprawdź, czy jest aktywnie rozwijana, ile ma użytkowników i jaką ma licencję, bo zależy mi na bezpiecznym wyborze dla firmy. Wynik podaj w pięciu punktach, na końcu napisz, czy ją polecasz.",
       "dlaczego": "Kryteria bezpieczeństwa podajesz z góry, więc ocena jest konkretna."
     }

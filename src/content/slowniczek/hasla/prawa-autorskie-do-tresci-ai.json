@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy logo z AI jest moje?",
+      "slabo": "Chcę sprzedać klientowi logo zrobione z AI, co muszę sprawdzić?",
       "lepiej": "Jestem grafikiem i klient chce kupić logo, które częściowo wygenerowałem w narzędziu AI, a potem poprawiłem ręcznie. Przygotuj listę rzeczy do sprawdzenia w regulaminie narzędzia i w umowie z klientem: prawa do wyniku, wyłączność, odpowiedzialność. Daj ją jako listę kontrolną na jedną stronę i zaznacz, że ostatecznie sprawdzi to prawnik.",
       "dlaczego": "Opisujesz swój udział w pracy i oczekiwaną formę, więc dostajesz listę kontrolną do omówienia z prawnikiem."
     },
     {
-      "slabo": "Napisz umowę o prawa do tekstów z AI.",
+      "slabo": "jakie są ryzyka z prawami autorskimi przy tekstach pisanych z AI?",
       "lepiej": "Prowadzę agencję contentową i część tekstów powstaje z udziałem AI. Wyjaśnij prostym językiem, jakie ryzyka dotyczące praw autorskich wiążą się z takimi tekstami w Polsce i co warto zapisać w umowie z klientem. Zamiast gotowej umowy daj listę punktów do omówienia z prawnikiem.",
       "dlaczego": "Prosisz o punkty do konsultacji, więc AI nie zastępuje prawnika."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak wrzucić aplikację do sklepu?",
+      "slabo": "Jak dodać moją aplikację do App Store i Google Play?",
       "lepiej": "Zrobiłem z pomocą AI prostą aplikację mobilną do zapisów na zajęcia i chcę ją opublikować w sklepach Apple i Google. Nie jestem programistą. Wypisz, co trzeba przygotować (konta, opisy, zrzuty ekranu, polityka prywatności), w jakiej kolejności i co najczęściej powoduje odrzucenie. Zaznacz, które punkty muszę zweryfikować w oficjalnych zasadach.",
       "dlaczego": "Prośba o kolejność i miejsca do weryfikacji w oficjalnych zasadach chroni przed przestarzałymi wskazówkami."
     },
     {
-      "slabo": "Aplikację odrzucono.",
+      "slabo": "Apple odrzuciło mi aplikację, co mam poprawić?",
       "lepiej": "Apple odrzuciło moją aplikację z komunikatem, który wklejam niżej. Wyjaśnij prostym językiem, co ten komunikat oznacza, co mogę poprawić sam, a co wymaga programisty, oraz jak napisać krótką odpowiedź do recenzenta. Dobry wynik to lista poprawek i szkic odpowiedzi.",
       "dlaczego": "Wklejony komunikat i podział na to, co zrobisz sam, a co zlecisz programiście, ułatwiają działanie."
     }

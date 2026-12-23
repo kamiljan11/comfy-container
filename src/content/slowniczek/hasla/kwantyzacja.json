@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Którą wersję modelu pobrać?",
+      "slabo": "którą wersję modelu wybrać na kartę 16 GB?",
       "lepiej": "Mam kartę graficzną z 16 GB pamięci i chcę uruchomić model językowy do streszczania polskich umów. Wyjaśnij różnicę między wersjami 4-bitową, 8-bitową i pełną i powiedz, którą wybrać dla modelu o 14 miliardach parametrów. Napisz też, po czym poznam, że kwantyzacja pogorszyła wyniki na moich umowach.",
       "dlaczego": "Podajesz sprzęt, zadanie i prosisz o sposób sprawdzenia, więc wybór nie jest ślepy."
     },
     {
-      "slabo": "Co znaczy Q4_K_M?",
+      "slabo": "co znaczy Q4_K_M i Q8_0 przy modelu?",
       "lepiej": "W nazwie pliku modelu widzę Q4_K_M i Q8_0 i nie wiem, co wybrać. Jestem początkujący i uruchamiam model na własnym komputerze do pisania maili. Rozwiń te oznaczenia prostym językiem, wskaż rozsądny kompromis i opisz, jak porównać dwie wersje na dwóch moich przykładowych zadaniach.",
       "dlaczego": "Prosisz o rozwinięcie oznaczeń i test na własnych zadaniach, więc decyzja opiera się na wynikach."
     }

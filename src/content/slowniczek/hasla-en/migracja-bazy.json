@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI to change the database structure, ask for it as a migration file in the repository, not as manual clicking. Make a backup before running it, because a wrong change can delete data.",
   "prompty": [
     {
-      "slabo": "Add a phone field to customers.",
+      "slabo": "Add a phone number field to the customers table in the database",
       "lepiej": "Our app has customers in a database and I want to add a phone field. Write a database migration that adds a “phone” column to the customers table while the existing data stays untouched. Include a way to undo the change and a short check that everything works after the migration.",
       "dlaczego": "You protect the data and the undo, so the change is reversible."
     },
     {
-      "slabo": "Change the database.",
+      "slabo": "how do I safely change something in a live shop's database?",
       "lepiej": "I have to make a change in the production database of a store. Suggest a plan: a backup, running the migration in a test environment and showing me the result. Run it on production only after my approval, because I want to check that nothing was lost. Describe the steps in bullet points.",
       "dlaczego": "Approval before production protects the data and gives you control."
     }

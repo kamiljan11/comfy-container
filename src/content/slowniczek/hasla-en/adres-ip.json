@@ -8,12 +8,12 @@
   "przyAi": "When a service or server asks for a list of allowed IP addresses, the AI does not know your address and cannot guess it. Check it yourself, and remember that a home address can change. Do not paste your company servers' addresses into a chat without a reason.",
   "prompty": [
     {
-      "slabo": "How do I block an IP?",
+      "slabo": "someone keeps trying to log into my shop, how do I block their IP?",
       "lepiej": "I run a small online shop, and in my hosting panel I see that someone keeps trying to log in from one IP address. Explain in everyday language what this means and whether blocking that address would help. Tell me where in a typical hosting panel to find that option and what other protections exist, such as a stronger password. I do not know networks, so use simple words.",
       "dlaczego": "You describe the situation and your level of knowledge, so the answer fits you."
     },
     {
-      "slabo": "Add me to the whitelist.",
+      "slabo": "The developer wants my IP address, how do I find it?",
       "lepiej": "A developer asked me for my IP address to add me to the allowed list in a company panel. I work from home and my internet comes from an ordinary provider. Explain how to check my public IP address, why it may change and what I should write to him so I am not locked out after every change. Give me a short ready message.",
       "dlaczego": "You mention working from home, so the AI accounts for an address that changes."
     }

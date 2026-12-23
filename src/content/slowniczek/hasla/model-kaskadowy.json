@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zwinnie czy kaskadowo?",
+      "slabo": "system dla hurtowni robić kaskadowo czy w sprintach?",
       "lepiej": "Zamawiam system do obsługi zamówień dla mojej hurtowni. Wymagania znam dobrze i nie powinny się mocno zmieniać, a zarząd chce stałej ceny i terminu. Wyjaśnij, kiedy model kaskadowy ma sens, a kiedy lepsza byłaby praca w sprintach. Dobry wynik zawiera po dwa argumenty za każdym i rekomendację dla mojego przypadku.",
       "dlaczego": "Podajesz warunki projektu, więc rekomendacja jest dopasowana."
     },
     {
-      "slabo": "Sprawdź wymagania.",
+      "slabo": "Sprawdź, czy w tych wymaganiach czegoś nie brakuje",
       "lepiej": "Mamy umowę na etapy w modelu kaskadowym. Wklejam niżej opis wymagań na pierwszy etap. Jestem po stronie klienta. Wskaż niejasne zdania i brakujące informacje, które mogłyby później kosztować zmianę, i zaproponuj pytania do dostawcy. Powód: poprawka po zakończeniu etapu jest dla nas płatna.",
       "dlaczego": "Podajesz powód, więc AI szuka luk, które zwiększą koszt zmian."
     }

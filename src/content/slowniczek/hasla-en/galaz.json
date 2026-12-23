@@ -7,12 +7,12 @@
   "przyAi": "Ask the AI to make its changes on a separate branch. If it goes badly, you throw the branch away and the working main version stays untouched.",
   "prompty": [
     {
-      "slabo": "Add login to the project.",
+      "slabo": "I want to add login to my app without breaking what works",
       "lepiej": "I am working on an app that is already used by customers, and I want to add login without breaking the main version. Create a separate branch for this feature, give it a clear name and describe how to get back to the main version if something goes wrong. Make changes only there, and at the end show what changed.",
       "dlaczego": "It is clear what you are protecting, so the AI works on a separate copy."
     },
     {
-      "slabo": "Something broke after your change.",
+      "slabo": "after the changes the form stopped sending, check why",
       "lepiej": "After the latest change in the project, sending the form stopped working. We were working on the branch with the new code. Check the differences between that branch and the main one and point out the changes that could have caused this. Do not merge anything into the main version until I confirm. Give the result in bullet points.",
       "dlaczego": "A ban on merging, with the reason, protects the working version."
     }

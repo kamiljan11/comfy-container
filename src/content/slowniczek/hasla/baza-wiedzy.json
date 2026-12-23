@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób czatbota na FAQ.",
+      "slabo": "pomóż mi zrobić czatbota odpowiadającego na pytania klientów salonu",
       "lepiej": "Prowadzę salon fryzjerski i klienci często pytają o ceny, godziny i zasady odwoływania wizyt. Mam to w trzech różnych plikach. Pomóż mi zebrać to w jedną bazę wiedzy dla czatbota: zaproponuj strukturę artykułów, wskaż sprzeczności i luki w tekście, który wkleję niżej, i zadaj pytania, jeśli czegoś brakuje.",
       "dlaczego": "Podajesz biznes i źródła, a prośba o sprzeczności i pytania daje bazę gotową dla czatbota."
     },
     {
-      "slabo": "Czatbot podaje stare ceny.",
+      "slabo": "Czatbot podaje klientom stare ceny, jak to naprawić?",
       "lepiej": "Nasz czatbot odpowiada na podstawie bazy wiedzy, ale podaje stare ceny, bo w dokumentach leżą obie wersje cennika. Opisz, jak uporządkować bazę, żeby bot widział tylko aktualne informacje, i jak regularnie ją przeglądać. Wymień trzy zasady, które zespół ma stosować przy dodawaniu artykułów.",
       "dlaczego": "Prosisz o proces dla zespołu, nie tylko o jednorazową poprawkę."
     }

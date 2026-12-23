@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Usuń te gwiazdki.",
+      "slabo": "usuń gwiazdki i krzyżyki z tego tekstu do maila",
       "lepiej": "Wklejam odpowiedź z czatu do maila do klienta i w tekście zostały gwiazdki oraz krzyżyki. Przepisz poniższy tekst jako zwykły tekst bez Markdown: nagłówki zamień na linie pisane wielkimi literami, punkty listy zostaw jako myślniki. Treść zachowaj bez zmian, a usuń same znaczniki formatowania.",
       "dlaczego": "Mówisz, gdzie tekst trafi i jakiego wyglądu chcesz, więc AI zmienia samo formatowanie."
     },
     {
-      "slabo": "Zrób tabelę.",
+      "slabo": "Zrób tabelę z porównaniem trzech ofert hostingu",
       "lepiej": "Porównuję trzy oferty hostingu dla strony mojej firmy. Zapisz dane w tabeli w Markdown: wiersze to oferty, kolumny to cena miesięczna, miejsce na dysku i wsparcie po polsku. Pod tabelą dodaj wniosek w dwóch zdaniach. Tabelę wkleję do notatnika, który rozumie Markdown, więc zadbaj o poprawny zapis ze znakami | i kreskami.",
       "dlaczego": "Podajesz układ i miejsce docelowe, więc tabela wyświetli się poprawnie."
     }

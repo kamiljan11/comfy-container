@@ -8,12 +8,12 @@
   "przyAi": "Long conversations and large files use up the limit faster than short questions. Plan important tasks so you don't get stuck halfway, and choose a stronger model only where it is really needed.",
   "prompty": [
     {
-      "slabo": "Do it all at once.",
+      "slabo": "how can I work on an offer without using up my limit?",
       "lepiej": "I'm working with AI on an offer for a client and I'm hitting the usage limit. Instead of one huge request, I want to split the task into stages. Suggest a plan in four short steps, so that at each step I send little text and get a short answer.",
       "dlaczego": "You ask for a plan that saves the limit, so the work goes step by step."
     },
     {
-      "slabo": "Have I hit the limit yet?",
+      "slabo": "why do I hit my limit so fast?",
       "lepiej": "I use AI every day to write emails and I reach the limit before noon. Explain what uses up the limit the most (long conversations, large files, a stronger model) and give five ways to save it without worse results. Use plain language.",
       "dlaczego": "You ask about the causes and the ways to save, so you get fixes for your own habit."
     }

@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Gdzie jest to, o czym rozmawialiśmy tydzień temu?",
+      "slabo": "jak znaleźć starą rozmowę o remoncie mieszkania?",
       "lepiej": "Tydzień temu rozmawiałem z czatem o planie remontu mieszkania i teraz nie mogę znaleźć tej rozmowy. Wyjaśnij mi, jak jej szukać w historii czatu na telefonie i na komputerze. Podaj najprostsze kroki, najwyżej pięć, bez żargonu.",
       "dlaczego": "Podajesz urządzenia i poziom wiedzy, więc kroki pasują do Ciebie."
     },
     {
-      "slabo": "Czy ktoś widzi moje rozmowy?",
+      "slabo": "Czy ktoś może przeczytać to, co tu piszę?",
       "lepiej": "Wpisuję do czatu rzeczy osobiste i martwię się, kto może je zobaczyć. Wyjaśnij prostym językiem, co dzieje się z moją historią czatu: kto ma do niej dostęp, jak ją usunąć i co zmienia wyłączenie zapisu. Najwyżej siedem zdań, bez prawniczego języka.",
       "dlaczego": "Nazywasz obawę, więc odpowiedź dotyczy tego, co Cię martwi."
     },
     {
-      "slabo": "Zacznij od nowa, zapomnij o tamtym.",
+      "slabo": "pogubiliśmy się w planie wakacji, jak zacząć od nowa?",
       "lepiej": "Rozmowa z czatem o planie wakacji zrobiła się chaotyczna i chcę zacząć od nowa. Wyjaśnij, czy mam otworzyć nową rozmowę, czy wystarczy napisać, żebyś zapomniał, i jak przenieść do niej tylko najważniejsze ustalenia. Napisz mi gotowe krótkie podsumowanie do wklejenia.",
       "dlaczego": "Cel jest jasny, więc AI proponuje konkretny sposób i gotowy tekst."
     }

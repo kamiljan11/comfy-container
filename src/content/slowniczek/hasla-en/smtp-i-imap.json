@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a contact form, it often needs SMTP details. Pass them through environment variables, do not paste the password in the chat, and ask whether a transactional email service is a better way to send.",
   "prompty": [
     {
-      "slabo": "Set up sending emails.",
+      "slabo": "how do I get website form messages sent to my email?",
       "lepiej": "My website is built with Next.js and has a contact form, and I want the messages to arrive in my business mailbox. Explain what SMTP is and what details I need from my mail provider. Show how to pass them safely in the code, without hardcoding the password. I am not typing any real passwords in this chat.",
       "dlaczego": "You ask for an explanation, the needed details and a safe way to pass them, so you get a pattern without a risky password in the code."
     },
     {
-      "slabo": "Mail won't log in on my phone.",
+      "slabo": "Work email on my phone won't let me log in",
       "lepiej": "I set up my business mail on my phone and get a login error for the incoming server. I use IMAP. List what is most often wrong in IMAP and SMTP settings: server name, port, encryption, login. For each one, tell me how to check it with my mail provider.",
       "dlaczego": "Knowing you use IMAP, the AI narrows the check to the right settings."
     }

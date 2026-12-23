@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy AI rozumie?",
+      "slabo": "czy AI naprawdę rozumie, co pisze?",
       "lepiej": "Przygotowuję krótką prezentację dla zespołu i chcę uczciwie pokazać spór o to, czy model językowy rozumie to, co pisze. Przedstaw w pięciu punktach argumenty obu stron, w tym pojęcie papugi stochastycznej, oraz dwa przykłady, które każda strona uznaje za swój dowód. Zaznacz, gdzie nauka nie jest zgodna.",
       "dlaczego": "Prosisz o obie strony z przykładami i zaznaczenie braku zgody, więc nie dostajesz jednej wygodnej tezy."
     },
     {
-      "slabo": "Czemu AI popełnia głupie błędy?",
+      "slabo": "Czemu raz piszesz mądrze, a zaraz robisz głupi błąd?",
       "lepiej": "Zdarza mi się, że AI pisze coś mądrego, a chwilę później robi absurdalny błąd. Wyjaśnij na tym tle spór o papugę stochastyczną: co jedna strona uważa za dowód na brak rozumienia, co druga za dowód rozumowania. Pisz prosto i podaj, jak ja mam to praktycznie wykorzystać przy sprawdzaniu odpowiedzi.",
       "dlaczego": "Łączysz pytanie o błędy ze sporem i prosisz o praktyczny wniosek, więc wynik pomaga w pracy."
     }

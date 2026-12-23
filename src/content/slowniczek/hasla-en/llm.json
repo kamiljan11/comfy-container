@@ -8,12 +8,12 @@
   "przyAi": "Behind a chat is a model that adds fitting next pieces of text, not one that checks facts. That explains the fluent sentences and also the confident mistakes, so verify important things separately.",
   "prompty": [
     {
-      "slabo": "What is an LLM?",
+      "slabo": "what is this LLM everyone keeps talking about?",
       "lepiej": "I work at an accounting firm and I hear about LLMs at every training session, but nobody explains what it is. Explain it to me in five sentences, without jargon, using the chat I use as the example. At the end say which two things an LLM does well and where it often fails, so I know when to trust it.",
       "dlaczego": "You say who you are and what you need it for, so you get an explanation at your level with an honest balance."
     },
     {
-      "slabo": "Is ChatGPT an LLM?",
+      "slabo": "what's the difference between ChatGPT and an LLM?",
       "lepiej": "I want to understand the difference between a model and an app. Describe with an example what an LLM is and what the chat that uses it is, and what the app adds on its own, for example conversation memory or web search. Answer as a short table, because I'll show it to my team.",
       "dlaczego": "You ask for the difference between two concepts and a specific form, so the answer is ready to use."
     }

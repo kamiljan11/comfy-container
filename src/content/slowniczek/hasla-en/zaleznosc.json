@@ -8,12 +8,12 @@
   "przyAi": "AI often adds ready-made packages, even outdated or suspicious ones. Ask why each one is needed and check that it comes from a trustworthy source.",
   "prompty": [
     {
-      "slabo": "Install whatever is needed.",
+      "slabo": "do I need new packages for a newsletter signup form?",
       "lepiej": "I'm using AI to build a simple page with a newsletter signup form. Before you add a new package, tell me what problem it solves, whether it can be done without it, and whether it is popular and actively maintained. I want as few third-party packages as possible, because I'll have to keep them updated.",
       "dlaczego": "You ask for a reason for every package, so the list of dependencies stays short."
     },
     {
-      "slabo": "Is this safe?",
+      "slabo": "how do I check my project packages for security holes?",
       "lepiej": "I got a project from a team and the file listing its packages has several dozen. I'm not a developer. Explain how to check whether any of them has a known security hole or has been abandoned, and which command does that. I want the result as a short list: package, problem, what to do.",
       "dlaczego": "You say where the project came from and what shape the result should have, so you get a list you can act on."
     }

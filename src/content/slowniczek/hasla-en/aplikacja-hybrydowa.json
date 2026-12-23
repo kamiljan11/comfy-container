@@ -8,12 +8,12 @@
   "przyAi": "When AI suggests “one app for both systems”, ask which technology it will use and what will not work the way it does in a native app. Otherwise you may order something that fails with the camera or notifications.",
   "prompty": [
     {
-      "slabo": "An app for iOS and Android.",
+      "slabo": "What kind of salon booking app should I get for iPhone and Android?",
       "lepiej": "I want an app for booking appointments at a beauty salon that works on iPhone and Android. Explain whether a hybrid or a native app is better for this use. Take into account cost, speed, notifications and the camera. End with a short recommendation for a small business with no team of its own.",
       "dlaczego": "You give the use and the needed features, so you get a conclusion for your case."
     },
     {
-      "slabo": "Questions for the contractor.",
+      "slabo": "what should I ask a company that is pitching me a hybrid app?",
       "lepiej": "A company is proposing a hybrid app to me. Prepare a list of questions about the technology, about which phone features may cause trouble and about the maintenance cost after launch. For each question write what answer to expect and what should worry me.",
       "dlaczego": "You ask for questions with a way to judge the answers, so the talk with the contractor is more substantive."
     }

@@ -12,17 +12,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj formularz kontaktowy.",
+      "slabo": "dodaj formularz kontaktowy i zapisz, co zostało zmienione",
       "lepiej": "Buduję z AI stronę firmy i dodaliśmy formularz kontaktowy. Zależy mi, żeby historia zmian była czytelna. Po wprowadzeniu tej funkcji zapisz commit z krótkim tytułem w jednej linii i dwoma zdaniami opisu: co dodano i dlaczego. Pisz po polsku, w czasie przeszłym.",
       "dlaczego": "Dostajesz czytelny zapis w historii, bo podajesz formę i język."
     },
     {
-      "slabo": "Coś się zepsuło, napraw.",
+      "slabo": "przycisk zamówienia przestał działać po ostatniej zmianie, napraw",
       "lepiej": "Po ostatniej zmianie na mojej stronie przestał działać przycisk zamówienia. Zanim naprawisz, sprawdź historię commitów i wskaż, która zmiana mogła to spowodować. Potem napraw to w osobnym commicie, którego opis mówi, co było nie tak.",
       "dlaczego": "Historia commitów pomaga znaleźć przyczynę, a osobny commit zostawia ślad naprawy."
     },
     {
-      "slabo": "Co się zmieniło?",
+      "slabo": "co zespół ostatnio zmienił w naszej aplikacji?",
       "lepiej": "Wróciłem z urlopu, a zespół pracował nad naszą aplikacją. Zależy mi, żeby szybko zrozumieć, co się zmieniło. Przejrzyj commity z ostatnich dwóch tygodni i streść je w pięciu punktach prostym językiem, pogrupowane według tematu. Zaznacz zmiany, które wymagają mojej decyzji.",
       "dlaczego": "Prosisz o streszczenie z grupowaniem i wskazaniem decyzji, nie o surową listę."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi workflow do obsługi maili.",
+      "slabo": "Jak usprawnić obsługę maili w małej firmie z pomocą AI?",
       "lepiej": "Prowadzę małą firmę szkoleniową i dostaję około 30 maili dziennie: pytania o terminy, zapisy i faktury. Rozpisz workflow obsługi tych maili: co uruchamia pracę, jakie są kroki, które z nich mogę oddać AI, a gdzie sam muszę zatwierdzić odpowiedź. Chcę listę numerowaną, do wklejenia w notatki zespołu.",
       "dlaczego": "Podajesz sytuację, wynik i miejsca kontroli, więc dostajesz plan, który da się wdrożyć."
     },
     {
-      "slabo": "Zautomatyzuj mi fakturowanie.",
+      "slabo": "jak zautomatyzować wystawianie faktur po skończonym projekcie?",
       "lepiej": "Jestem freelancerką i co miesiąc wystawiam faktury ręcznie po zakończonym projekcie. Opisz workflow od momentu „projekt zamknięty” do „faktura wysłana i opłacona”, z podziałem na kroki robione ręcznie i kroki do automatyzacji. Na końcu zapytaj mnie, czego nie wiesz o moich narzędziach.",
       "dlaczego": "Początek i koniec procesu są nazwane, a pytania uzupełniają luki."
     }

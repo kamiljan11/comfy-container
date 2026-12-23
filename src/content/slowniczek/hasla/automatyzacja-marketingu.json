@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zautomatyzuj mi marketing.",
+      "slabo": "Jak nie odpisywać ręcznie na każde zapytanie ze strony szkoły?",
       "lepiej": "Prowadzę szkołę językową i dostaję około 20 zapytań miesięcznie z formularza na stronie. Dziś odpisuję ręcznie po 2-3 dniach. Zaproponuj prostą automatyzację: co ma się stać po wysłaniu formularza, co po trzech dniach bez odpowiedzi i kiedy sprawa ma trafić do mnie. Opisz każdą regułę zdaniem „gdy…, to…” i wskaż miejsca, gdzie lepiej odezwać się osobiście.",
       "dlaczego": "Podajesz skalę i obecny sposób pracy, więc automatyzacja jest proporcjonalna."
     },
     {
-      "slabo": "Napisz sekwencję maili.",
+      "slabo": "Napisz trzy maile do osób, które pobrały mój poradnik o fotografii",
       "lepiej": "Sprzedaję kurs fotografii dla początkujących. Osoba, która pobrała darmowy poradnik, ma dostać trzy maile w ciągu tygodnia. Napisz je: pierwszy z podziękowaniem i jedną praktyczną wskazówką, drugi z krótką historią, trzeci z zaproszeniem na kurs. Każdy do 120 słów, w tonie życzliwego nauczyciela, z linkiem do rezygnacji.",
       "dlaczego": "Podajesz rolę każdego maila, długość i ton, więc seria jest spójna."
     }

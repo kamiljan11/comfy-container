@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy ta umowa jest ok?",
+      "slabo": "przejrzyj umowę na aplikację i powiedz, na co uważać",
       "lepiej": "Wklejam niżej umowę z software housem na aplikację dla mojej firmy. Przeczytaj ją jak prawnik IT i wypisz zapisy o prawach autorskich, odpowiedzialności za błędy i karach umownych. Przy każdym napisz prostym językiem, co to znaczy dla mnie i o co zapytać. Przypomnienie: to materiał do rozmowy z prawnikiem.",
       "dlaczego": "AI porządkuje pytania, a decyzję prawną podejmuje człowiek."
     },
     {
-      "slabo": "Kto jest właścicielem kodu?",
+      "slabo": "W umowie na aplikację jest licencja, czy to znaczy, że kod nie jest mój?",
       "lepiej": "Zamawiam aplikację i wykonawca w umowie pisze o licencji, a ja myślałem, że kupuję kod. Wytłumacz prostymi słowami, czym różni się przeniesienie praw autorskich od licencji i o co zapytać wykonawcę przed podpisaniem. Odpowiedz w pięciu punktach.",
       "dlaczego": "Opisujesz nieporozumienie, więc wyjaśnienie trafia w sedno."
     }

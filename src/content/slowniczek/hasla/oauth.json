@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Dodaj logowanie przez Google.",
+      "slabo": "Jak zrobić w aplikacji logowanie kontem Google?",
       "lepiej": "Jestem technicznym liderem i budujemy aplikację dla biur księgowych, w której użytkownicy mają się logować kontem Google. Zaproponuj przepływ OAuth krok po kroku: przekierowanie, kod, wymiana na token, odświeżanie. Zależy mi, żeby aplikacja nigdy nie widziała hasła, więc wskaż, gdzie przechowywać tokeny, i dodaj listę typowych błędów konfiguracji.",
       "dlaczego": "Podajesz zasadę bezpieczeństwa i prosisz o błędy, więc przepływ jest bezpieczny."
     },
     {
-      "slabo": "Logowanie przez Google nie działa.",
+      "slabo": "przy logowaniu przez Google wyskakuje redirect_uri_mismatch, co zrobić?",
       "lepiej": "Po kliknięciu 'Zaloguj przez Google' dostaję błąd redirect_uri_mismatch. Wklejam niżej konfigurację klienta OAuth i adres aplikacji. Wyjaśnij, co oznacza ten błąd, i pokaż, co dokładnie zmienić w konsoli Google. Dopisz, jak sprawdzić, że poprawka działa na adresie testowym i produkcyjnym.",
       "dlaczego": "Wklejasz błąd i konfigurację, więc dostajesz konkretną poprawkę."
     }

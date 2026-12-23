@@ -18,12 +18,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób stronę w moich kolorach.",
+      "slabo": "zrób stronę główną w moich kolorach i czcionkach",
       "lepiej": "Mam małą firmę sprzątającą i buduję z Tobą stronę. Wklejam niżej kolory z mojej księgi znaku (kody) oraz nazwy dwóch czcionek. Zbuduj układ strony głównej, który używa tylko tych kolorów i czcionek, a w krótkim opisie napisz, gdzie którego użyłeś. Chcę, żeby wyglądała tak samo jak moje ulotki.",
       "dlaczego": "Podajesz konkretne kody i cel spójności, więc AI nie wymyśla własnej palety."
     },
     {
-      "slabo": "Ułóż mi księgę znaku.",
+      "slabo": "mam tylko logo, jak ustalić resztę wyglądu firmy?",
       "lepiej": "Zakładam pracownię ceramiki i mam logo, ale nie mam żadnych zasad wyglądu. Zaproponuj zawartość prostej księgi znaku na dwie strony: kolory z kodami, dwie czcionki, minimalny rozmiar logo i przykład użycia. Jestem grafikiem-amatorem. Dobry wynik zawiera krótkie uzasadnienie każdego wyboru, żebym go ocenił.",
       "dlaczego": "Prosisz o uzasadnienie wyborów, więc możesz je świadomie przyjąć lub poprawić."
     }

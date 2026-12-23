@@ -7,17 +7,17 @@
   "przyAi": "Apps with AI call a model over the network, and the service can be overloaded or unavailable. Ask the contractor what the user will see when the model does not answer. A good system shows a message instead of freezing.",
   "prompty": [
     {
-      "slabo": "What to do when an outside service goes down?",
+      "slabo": "the whole app freezes when payments go down, how to prevent that?",
       "lepiej": "I'm the architect of an order system that calls an outside payment service, and when it fails the whole application freezes. Propose using a circuit breaker: describe the states, the thresholds for opening it and the behavior during the pause, for example a message for the customer. I don't want a partner's outage to take down our service, so add a way to test it.",
       "dlaczego": "The goal and an example of the behavior are given, so the description is not generic."
     },
     {
-      "slabo": "Set a breaker in the code.",
+      "slabo": "add protection in C# for when the currency rates API returns errors",
       "lepiej": "My team writes a service in C# that fetches currency rates from an outside API and sometimes gets errors. Add a circuit breaker to the code: after five errors in a row, a pause of thirty seconds, then one trial call. Show the code and a test that checks the call starts again after the pause.",
       "dlaczego": "You give numbers and a test, so you get code you can verify."
     },
     {
-      "slabo": "Why won't the breaker close?",
+      "slabo": "why is our circuit breaker still open when the service works?",
       "lepiej": "Our circuit breaker opened after an outage and has not returned to normal for an hour, although the service works again. Below I paste the configuration and the logs. Find the cause and point to the parameter that needs changing. I want the answer to say how to confirm the fix in the logs.",
       "dlaczego": "You ask for the cause and a way to confirm, so you know the repair worked."
     }

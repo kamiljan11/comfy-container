@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy to AI jest bezpieczne?",
+      "slabo": "Czy asystent AI do obsługi klientów jest bezpieczny dla firmy?",
       "lepiej": "Rozważam wdrożenie asystenta AI do obsługi klientów w mojej firmie. Przygotuj listę ośmiu pytań do dostawcy o bezpieczeństwo: dane klientów, zachowanie w sytuacjach spornych, testy i nadzór człowieka. Przy każdym pytaniu dopisz, czego szukać w dobrej odpowiedzi. Pisz dla osoby bez wiedzy technicznej.",
       "dlaczego": "Podajesz sytuację i prosisz o pytania z kryteriami odpowiedzi, więc rozmowa z dostawcą jest konkretna."
     },
     {
-      "slabo": "Co to alignment?",
+      "slabo": "o co chodzi z tym alignment w AI?",
       "lepiej": "Słyszę o alignment w rozmowach o AI i nie wiem, co to znaczy. Wyjaśnij to na dwóch przykładach z codziennego życia, w których system robi dokładnie to, co mu kazano, ale nie to, o co chodziło. Zakończ trzema zdaniami, jak ten problem wygląda w zwykłym czacie, z którego korzystam.",
       "dlaczego": "Prosisz o przykłady z codzienności i o odniesienie do czatu, więc rozumiesz pojęcie na własnym doświadczeniu."
     }

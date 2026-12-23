@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for a phone app, say which systems it should run on. Without that, you may get code for only one of them or a web page in the browser, and you still have to do the tests on real phones yourself.",
   "prompty": [
     {
-      "slabo": "I want a phone app.",
+      "slabo": "How do I make a phone app for gym class sign-ups?",
       "lepiej": "I run a gym and I want an app where customers sign up for classes. Some have iPhones, some have Android phones. Explain in plain language the three ways of making such an app (two separate ones, one shared, a web page on the phone), with the costs and drawbacks of each. Note that this is a general comparison, not an estimate.",
       "dlaczego": "You say that customers use both systems, so you get a comparison of options, not one answer."
     },
     {
-      "slabo": "The app doesn't work on an old phone.",
+      "slabo": "my mom can't install an app on her old system, what now?",
       "lepiej": "My mom has an older phone and cannot install the appointment booking app, because it says the system version is too old. Explain what that means, whether anything can be done (an update, a different version) and when the only option left is the website in a browser. Write so I can retell it to my mom.",
       "dlaczego": "You describe the audience of the answer, so the explanation is understandable for an older person."
     }

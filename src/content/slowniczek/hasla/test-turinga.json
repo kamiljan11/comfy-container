@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy AI zdała test Turinga?",
+      "slabo": "podobno AI zdała test Turinga, co to właściwie znaczy?",
       "lepiej": "Czytam nagłówek, że AI zdała test Turinga. Wyjaśnij mi, czym jest ten test, jakie wersje były przeprowadzane i co naprawdę wynika z takiego wyniku. Pisz dla osoby spoza IT, w maksymalnie sześciu zdaniach, i dodaj jedno zdanie, czego ten test nie dowodzi.",
       "dlaczego": "Prosisz o treść testu i jego granice, więc dostajesz to, co pozwala ocenić nagłówek."
     },
     {
-      "slabo": "Czemu to ważne?",
+      "slabo": "opowiedz o teście Turinga na zajęcia dla seniorów",
       "lepiej": "Prowadzę zajęcia w bibliotece dla seniorów o sztucznej inteligencji. Przygotuj mi krótką opowieść o teście Turinga na ośmiu minut: kim był autor, na czym polega gra i dlaczego dziś nie uznajemy jej za miarę rozumienia. Dodaj dwa pytania do rozmowy z uczestnikami.",
       "dlaczego": "Podajesz odbiorców i czas, więc opowieść jest dopasowana i gotowa do użycia."
     }

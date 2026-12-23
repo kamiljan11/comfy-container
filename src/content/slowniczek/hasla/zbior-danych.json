@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Gdzie znaleźć dane do projektu?",
+      "slabo": "skąd wziąć opinie klientów po polsku do testów modelu?",
       "lepiej": "Chcę przetestować prosty model rozpoznający, czy opinia klienta jest pochwałą, czy skargą, dla mojego sklepu. Wskaż, gdzie szukać publicznych zbiorów danych z opiniami po polsku, na przykład na Hugging Face lub Kaggle, i jakie cechy sprawdzić przed użyciem: licencję, rozmiar, sposób opisania. Nie wskazuj nic, czego istnienia nie jesteś pewien.",
       "dlaczego": "Prosisz o kryteria i uczciwe „nie wiem”, więc nie dostajesz zmyślonych nazw."
     },
     {
-      "slabo": "Zrób zbiór danych.",
+      "slabo": "jak przygotować pytania do sprawdzenia, czy asystent AI dobrze odpowiada?",
       "lepiej": "Prowadzę infolinię w małej firmie i chcę sprawdzać, czy asystent AI dobrze odpowiada na pytania klientów. Pomóż mi przygotować arkusz z 40 prawdziwymi pytaniami z maili: kolumny „pytanie”, „oczekiwana odpowiedź”, „kategoria”. Najpierw powiedz, jak zanonimizować dane klientów, zanim cokolwiek wpiszę.",
       "dlaczego": "Prosisz o strukturę i ochronę danych osobowych na początku."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A freelancer can also write code with AI, so ask how they check the result (tests, review) before they hand it over. AI can help you draft questions for the contractor and an outline of contract points, but have a lawyer check them.",
   "prompty": [
     {
-      "slabo": "How do I vet a freelancer?",
+      "slabo": "what should I ask a freelancer before hiring them for a booking site?",
       "lepiej": "I want to hire a freelancer to build a site with bookings and I do not know IT. Prepare a list of 10 questions to ask before signing a contract: about experience, how the code will be handed over, access to the hosting account, a stand-in during illness and rights to the result. Write them in plain language, and after each add a sentence on which answer should reassure me and which should worry me.",
       "dlaczego": "You give the situation and the way to judge, so each question comes with a way to rate the answer."
     },
     {
-      "slabo": "Write a contract with a freelancer.",
+      "slabo": "what goes into a contract with a freelancer for an online shop?",
       "lepiej": "I am ordering a simple online shop from a freelancer and I want to be sure that after the work is done the code and access are mine. List the points that should be in the contract: scope, deadline, handover of source code, access, copyright, fixes after acceptance. Mark which ones are worth showing to a lawyer. This is a draft for a talk with a lawyer, not a finished contract.",
       "dlaczego": "Saying it is a draft for a lawyer sets the AI to produce a list of points rather than confident legal text."
     }

@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Skąd ty to wiesz?",
+      "slabo": "skąd ty to wiesz i czy można ci ufać?",
       "lepiej": "Pytam o to, bo chcę ocenić, ile mogę Ci ufać przy pisaniu pisma do urzędu. Wyjaśnij mi prostym językiem, jak się uczyłeś: z czego i do kiedy. Powiedz też, jakie rodzaje informacji mogą być u Ciebie nieaktualne albo błędne, żebym wiedział, co sprawdzać sam. Najwyżej 6 zdań.",
       "dlaczego": "Dajesz powód pytania, więc odpowiedź dotyczy tego, co Cię naprawdę interesuje."
     },
     {
-      "slabo": "Czy AI uczy się z mojej rozmowy?",
+      "slabo": "Czy AI uczy się na danych, które tu wklejam?",
       "lepiej": "Wklejam do czatu dane swojej małej firmy i chcę wiedzieć, co się z nimi dzieje. Wyjaśnij, czym różni się trenowanie modelu od zwykłej rozmowy z nim. Potem napisz, co mam sprawdzić w ustawieniach prywatności swojego narzędzia, i w punktach, jakich danych lepiej nie wklejać.",
       "dlaczego": "Prosisz o rozróżnienie dwóch pojęć i o konkretną listę kroków."
     }

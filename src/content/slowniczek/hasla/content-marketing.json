@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz wpis na blog.",
+      "slabo": "Napisz mi wpis na bloga dla zakładu stolarskiego, meble na wymiar",
       "lepiej": "Prowadzę zakład stolarski w Nowym Sączu i robię meble na wymiar. Klienci najczęściej pytają, ile trwa realizacja szafy wnękowej i od czego zależy cena. Zaproponuj plan miesiąca: cztery tematy wpisów na bloga, każdy odpowiadający na jedno prawdziwe pytanie klienta, z jednym zdaniem o tym, co czytelnik wyniesie i do jakiego działania go zaprosić.",
       "dlaczego": "Opierasz plan na prawdziwych pytaniach klientów, więc tematy są użyteczne."
     },
     {
-      "slabo": "Daj pomysły na treści.",
+      "slabo": "co publikować jako doradca finansowy, żeby ludzie mi zaufali?",
       "lepiej": "Jestem doradcą finansowym dla rodzin. Chcę zbudować zaufanie przed pierwszym spotkaniem, a na pisanie mam pół godziny w tygodniu. Wskaż trzy formy treści, które przy takim czasie mają sens (np. krótki wpis, mail, film), i uzasadnij wybór. Dla każdej daj przykładowy tytuł i prostą miarę, po której sprawdzę, czy działa, bez specjalnych narzędzi.",
       "dlaczego": "Podajesz cel i czas, więc rekomendacja jest dopasowana i sprawdzalna."
     }

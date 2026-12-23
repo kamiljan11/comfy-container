@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zgłoś błąd.",
+      "slabo": "pomóż mi zgłosić programiście błąd w koszyku",
       "lepiej": "Mam aplikację zamówioną w software housie i znalazłem błąd w koszyku. Pomóż mi napisać zgłoszenie (ticket), które programista zrozumie bez dzwonienia do mnie. Zadaj mi pytania o kroki, co zobaczyłem i czego się spodziewałem, a potem ułóż tytuł i opis w krótkich punktach.",
       "dlaczego": "Prosisz, by AI zadało pytania, więc zgłoszenie będzie kompletne."
     },
     {
-      "slabo": "Uporządkuj zgłoszenia.",
+      "slabo": "uporządkuj zgłoszenia od klientów, bo mam straszny bałagan",
       "lepiej": "Poniżej wklejam 15 zgłoszeń od klientów w jednym bałaganie. Pogrupuj je na błędy, prośby o nowe funkcje i pytania, a w każdej grupie wskaż trzy najpilniejsze z krótkim uzasadnieniem. Wynik w tabeli, bo przekażę ją zespołowi.",
       "dlaczego": "Podajesz materiał i formę, więc dostajesz ułożoną listę."
     }

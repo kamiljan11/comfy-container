@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ten link jest prawdziwy?",
+      "slabo": "czy ten link z SMS o paczce to oszustwo?",
       "lepiej": "Dostałem SMS z linkiem do dopłaty za paczkę. Nie klikam. Wklejam adres niżej. Wyjaśnij mi krok po kroku, jak go przeczytać, gdzie jest domena i czy coś wygląda podejrzanie. Napisz prostym językiem, najwyżej 6 zdań.",
       "dlaczego": "Prosisz o przeczytanie adresu krok po kroku, więc uczysz się, a nie tylko dostajesz werdykt."
     },
     {
-      "slabo": "Co znaczy kłódka?",
+      "slabo": "Czy kłódka przy adresie znaczy, że strona jest bezpieczna?",
       "lepiej": "Mój klient pyta, czy kłódka przy adresie strony znaczy, że można jej ufać. Jestem właścicielem małego sklepu. Wyjaśnij w 4 zdaniach, co dokładnie oznacza HTTPS, a czego nie gwarantuje, tak żebym mógł to powtórzyć klientowi.",
       "dlaczego": "Podajesz odbiorcę i długość, więc dostajesz tekst do powtórzenia."
     }

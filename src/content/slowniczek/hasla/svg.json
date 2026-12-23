@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi logo.",
+      "slabo": "zrób mi proste logo z dzbankiem do pracowni ceramiki",
       "lepiej": "Prowadzę małą pracownię ceramiki o nazwie „Glina”. Potrzebuję prostego znaku w formacie SVG na stronę: kontur dzbanka, jeden kolor (#8E2A1E) i przezroczyste tło. Podaj kod SVG i napisz, jak go zapisać jako plik. To wstępny pomysł, więc daj dwa warianty kształtu dzbanka.",
       "dlaczego": "Podajesz format, kolor i tło, więc dostajesz plik gotowy do wstawienia na stronę."
     },
     {
-      "slabo": "Logo się rozmywa.",
+      "slabo": "czemu logo na mojej stronie jest rozmazane na dużym ekranie?",
       "lepiej": "Logo na mojej stronie jest rozmyte na dużych ekranach. Mam je jako plik .png. Wyjaśnij, czy w takiej sytuacji pomoże SVG, jak poprosić grafika o wersję wektorową i na co zwrócić uwagę przy odbiorze plików. Pisz prostym językiem.",
       "dlaczego": "Prosisz o wyjaśnienie i listę rzeczy do sprawdzenia, więc wiesz, co zamówić u grafika."
     }

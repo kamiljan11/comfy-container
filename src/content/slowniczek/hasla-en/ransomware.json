@@ -8,12 +8,12 @@
   "przyAi": "An attack often starts with a fake message, and AI helps criminals write them correctly and convincingly. Before you open an attachment, check the sender through another channel, and ask AI about the procedure to follow, because judging a file from a description is unreliable.",
   "prompty": [
     {
-      "slabo": "My files got encrypted, what do I do?",
+      "slabo": "An office computer says files are encrypted and I must pay. What now?",
       "lepiej": "I run a small office with 5 computers. On one of them a window appeared saying the files are encrypted and I have to pay. Give me the order of actions for today: what to disconnect, what not to do, whom to notify (including CERT Polska and the Polish data protection authority (UODO) if personal data was involved) and how to check whether we have backups. Keep it short, I'm stressed.",
       "dlaczego": "The description of the situation and the request for an order of actions give you a plan for the first hours."
     },
     {
-      "slabo": "How do I protect myself from ransomware?",
+      "slabo": "How do I protect a small company from hackers encrypting our files?",
       "lepiej": "I have a company of 4 people, and we keep files on laptops and on one network drive. Make a list of 7 protective actions against ransomware, starting with the cheapest, each with a one-sentence reason. Mark which ones I can do myself and which to hand to an IT person.",
       "dlaczego": "The priority order and the split between 'myself' and 'hand off' turn into real action."
     }

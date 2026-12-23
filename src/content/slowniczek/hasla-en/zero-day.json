@@ -8,12 +8,12 @@
   "przyAi": "AI can help judge whether a warning about a flaw concerns your tools. Give it the exact name and version of the program. The model's knowledge can be out of date, so check the version number with the maker.",
   "prompty": [
     {
-      "slabo": "Does this affect me?",
+      "slabo": "is the flaw from the news a threat to my company?",
       "lepiej": "I read a report about a serious flaw in a popular program (name and link below). I run an office with a few computers and a file server. Explain in plain language what the flaw allows, who it affects and how to check whether my version is at risk. Mark which information I must confirm with the maker, because you may not know the latest.",
       "dlaczego": "You give your situation and ask to separate sure facts from those to verify."
     },
     {
-      "slabo": "How do I protect myself from attacks?",
+      "slabo": "how do I protect a small company from newly found software flaws?",
       "lepiej": "I'm in charge of IT at a small company with no dedicated specialist. Write a short list of everyday habits that limit the damage from zero-day flaws: updates, backups, limited permissions. For each point write one sentence on why it helps, so I can convince the team.",
       "dlaczego": "You ask for a reason with each point, so the list works for convincing people."
     }

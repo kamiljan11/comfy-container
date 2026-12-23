@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przenieś mi bazę.",
+      "slabo": "Jak przenieść stronę z bazą danych na inny hosting?",
       "lepiej": "Mam stronę na WordPressie na zwykłym hostingu i chcę przenieść ją do innego dostawcy. W panelu widzę bazę MySQL. Wyjaśnij prostym językiem, co z nią zrobić przy przenosinach, i daj listę kroków: eksport, import, zmiana danych dostępowych w pliku konfiguracyjnym i sprawdzenie, czy strona działa. Zaznacz, co mogę zepsuć.",
       "dlaczego": "Opisujesz sytuację i prosisz o ryzyka, więc dostajesz plan z ostrzeżeniami."
     },
     {
-      "slabo": "Jaką bazę wybrać?",
+      "slabo": "Czy MySQL wystarczy do małej aplikacji z zamówieniami?",
       "lepiej": "Planuję prostą aplikację do zamówień, którą zbuduję z pomocą AI. Mój hosting oferuje tylko MySQL, ale AI proponuje PostgreSQL. Porównaj oba w moim przypadku: kilkaset zamówień miesięcznie, jedna osoba w firmie. Powiedz, czy MySQL mi wystarczy, i wskaż jedną rzecz, która mogłaby mnie ograniczyć.",
       "dlaczego": "Skala i ograniczenie hostingu sprawiają, że porównanie dotyczy Twojej sytuacji."
     }

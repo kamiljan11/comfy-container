@@ -8,12 +8,12 @@
   "przyAi": "A video is made from the description, so plan it well: scene, movement, mood. Also check the rules of the platform where you will publish it, because they often require a label saying it is AI.",
   "prompty": [
     {
-      "slabo": "Make a video about coffee.",
+      "slabo": "make a short coffee clip for Instagram",
       "lepiej": "I run a small cafe and I need a short clip for Instagram. Make a six-second shot from above of a cup of coffee on a wooden table: steam rises slowly, morning light from the left, the camera still. Vertical format, a calm mood, because I want to show the quiet before opening.",
       "dlaczego": "You describe the shot, the light and the mood, so the video fits the goal."
     },
     {
-      "slabo": "Bring this photo to life.",
+      "slabo": "Can you bring my vacation photo to life?",
       "lepiej": "I have a landscape photo from vacation that I want to show my family as a short video. Animate it: a gentle movement of clouds and grass, the camera stays in place, about five seconds. The movement should be soft so it looks natural and not like a special effect.",
       "dlaczego": "You say what should move and how much, so the effect looks natural."
     }

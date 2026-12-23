@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy mogę użyć tego modelu w firmie?",
+      "slabo": "Czy ta licencja pozwala używać modelu AI w agencji?",
       "lepiej": "Prowadzę agencję marketingową z 12 osobami i chcemy uruchomić model z otwartymi wagami na własnym serwerze do pisania szkiców tekstów dla klientów. Niżej wklejam licencję modelu. Wyjaśnij prostym językiem, co wolno, a czego nie, i czy ograniczenia dotyczą firm naszej wielkości. Wskaż, co powinien sprawdzić prawnik.",
       "dlaczego": "Wklejasz licencję i opisujesz firmę, więc dostajesz analizę, a nie ogólniki."
     },
     {
-      "slabo": "Czym różni się open source od open weights?",
+      "slabo": "wytłumacz różnicę między open source a otwartymi wagami",
       "lepiej": "Doradzam małej firmie, która wybiera między modelem w chmurze a modelem do pobrania. Zestaw w tabeli model open source i model z otwartymi wagami: co dostaję, czego nie dostaję, kto odpowiada za bezpieczeństwo i aktualizacje, jakie dochodzą koszty. Pisz dla osoby, która nie jest programistą.",
       "dlaczego": "Prosisz o tabelę z konkretnymi osiami porównania, więc dostajesz materiał do decyzji."
     }

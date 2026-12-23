@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Mamy opóźnienie.",
+      "slabo": "jak uporządkować rzeczy, które blokują premierę mojego sklepu?",
       "lepiej": "Prowadzę projekt sklepu z zewnętrznym wykonawcą i premiera ma być za trzy tygodnie. Wypisz w tabeli aktualne blokery: co zatrzymuje pracę, kto ma to rozwiązać i do kiedy. Zależy mi, żeby wiedzieć, które z nich przesuną termin premiery, więc oznacz je na górze listy.",
       "dlaczego": "Cel i forma są jasne, więc dostajesz tabelę do działania."
     },
     {
-      "slabo": "Czekam na odpowiedź.",
+      "slabo": "napisz maila do banku, żeby w końcu dali nam dostęp do płatności",
       "lepiej": "Wykonawca nie dokończy sklepu, dopóki nie dostanie dostępu do naszego konta płatności, a ja czekam na bank od tygodnia. Napisz krótkiego maila do osoby w banku, w którym nazywasz to blokerem i prosisz o konkretną datę. Mail ma mieć najwyżej pięć zdań, uprzejmy ton i jedno pytanie na końcu.",
       "dlaczego": "Podajesz powód i długość, więc mail jest konkretny i krótki."
     }

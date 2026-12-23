@@ -18,12 +18,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile to GB?",
+      "slabo": "mój PDF jest za duży dla AI, co zrobić?",
       "lepiej": "Wysyłam do AI plik PDF i dostaję komunikat o przekroczeniu limitu. Nie rozumiem jednostek. Wytłumacz prostym językiem różnicę między KB, MB i GB, pokaż, jak sprawdzić rozmiar pliku na komputerze, i podaj dwa sposoby na zmniejszenie PDF-a bez utraty czytelności. Nie zakładaj, że znam terminy informatyczne.",
       "dlaczego": "Mówisz, że nie znasz terminów, więc odpowiedź jest prosta."
     },
     {
-      "slabo": "Megabity czy megabajty?",
+      "slabo": "ile będzie się ściągał plik 3 GB na łączu 500 Mb/s?",
       "lepiej": "Dostawca internetu oferuje mi łącze 500 Mb/s, a pliki z pracy mają po 3 GB. Policz, ile mniej więcej potrwa pobranie jednego pliku, i pokaż rachunek krok po kroku, w tym zamianę bitów na bajty. Zaznacz, że w praktyce będzie wolniej, i podaj, czym to może być spowodowane.",
       "dlaczego": "Prosisz o rachunek krok po kroku, więc możesz go sprawdzić."
     }

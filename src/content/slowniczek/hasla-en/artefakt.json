@@ -8,12 +8,12 @@
   "przyAi": "When AI shows the result in a separate window, ask for changes there, pointing to the part and the change. The whole document does not have to be written again. You can also save an artifact and return to it in a later conversation.",
   "prompty": [
     {
-      "slabo": "Write a job ad.",
+      "slabo": "Write an ad saying my café is looking for a barista",
       "lepiej": "I run a café with twelve seats and I am looking for a part-time barista. Prepare the ad as a separate document in the window next to the chat, so I can revise it together with you. It should have a heading, a list of duties, requirements and a place for the pay range, which I will give you after the first version. Keep the tone warm, with no corporate phrases, and the whole thing on one page.",
       "dlaczego": "You ask for a separate document and describe how it should look, so later changes apply to one text."
     },
     {
-      "slabo": "Make a page.",
+      "slabo": "make me a page with prices for physiotherapy treatments",
       "lepiej": "I am a physical therapist and I want to see what a simple page with the prices of my treatments could look like. Make it as an artifact that I can look at right away in the window next to the chat: a heading with my name, three treatments with prices and a Book a visit button. Calm colors. This is a sketch for a talk with a contractor, not a finished page.",
       "dlaczego": "You say what the result is for, so the AI does not build more than needed."
     }

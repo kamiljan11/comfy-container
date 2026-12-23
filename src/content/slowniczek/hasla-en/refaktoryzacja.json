@@ -8,12 +8,12 @@
   "przyAi": "Asked for cleanup, AI may change how the program behaves along the way. Make sure the tests exist before the change and pass after it, and request refactoring separately from new features.",
   "prompty": [
     {
-      "slabo": "This code is ugly, fix it.",
+      "slabo": "Clean up this code without breaking anything",
       "lepiej": "I own a small app and it is hard for me to change because the code is tangled. Refactor this file so the functions do the same thing but the structure is clearer. Run the tests first, run them again after the change and show me the results, so I have proof that nothing broke.",
       "dlaczego": "Tests before and after give proof that the behavior has not changed."
     },
     {
-      "slabo": "Add a feature.",
+      "slabo": "I want to add invoice reminders, does the code need cleanup first?",
       "lepiej": "I want to add an invoice reminder feature. Before you start, tell me whether the code in this place needs refactoring. If so, do it as a separate step and a separate change, so I can judge the two things separately.",
       "dlaczego": "Separating the steps makes checking, and undoing if needed, easier."
     }

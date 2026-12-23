@@ -8,12 +8,12 @@
   "przyAi": "AI can speed up a team's work, but it is up to the contractor whether that turns into fewer hours in the quote. Ask directly how the AI tools they use affect the number of hours.",
   "prompty": [
     {
-      "slabo": "Which offer is cheaper?",
+      "slabo": "I got two offers with different hourly rates, which is better?",
       "lepiej": "I have two offers for an app. The first: 180 PLN per hour and 300 hours. The second: 220 PLN per hour and 220 hours. Work out the total cost of both before VAT and list what I cannot know from the numbers alone: what the hours include, whether the prices exclude VAT, who bears the risk if there are more hours. Give me questions for the contractors.",
       "dlaczego": "You give numbers and ask for the unknowns, so you do not judge by the rate alone."
     },
     {
-      "slabo": "Why different rates?",
+      "slabo": "why do the programmer, tester and project manager have different rates?",
       "lepiej": "In the offer I see different rates for a programmer, a tester and a project manager. I run a small company and I am ordering this for the first time. Explain in plain language where the differences come from, how many people in each role are usually needed in a small project and what to ask so I do not pay for work I do not need.",
       "dlaczego": "You describe your situation, so the explanation fits a small project."
     }

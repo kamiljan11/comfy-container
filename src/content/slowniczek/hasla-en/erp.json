@@ -8,12 +8,12 @@
   "przyAi": "AI can help describe what data should flow between your tool and the ERP. The connection to a specific ERP itself requires its documentation and permissions, so do not count on AI guessing the data format.",
   "prompty": [
     {
-      "slabo": "Connect the shop to our ERP.",
+      "slabo": "what should I ask about connecting the shop to our ERP?",
       "lepiej": "I own a trading company, and we are ordering an integration of the shop with our ERP system. Describe in plain language what data usually flows between a shop and an ERP (orders, stock, invoices, prices) and in which direction. Then prepare a list of questions for the contractor: who is the source of truth for stock levels and what happens when the connection goes down.",
       "dlaczego": "You ask for the direction of data flow and for questions, so you prepare for the conversation instead of guessing."
     },
     {
-      "slabo": "What is an ERP and do I need one?",
+      "slabo": "Does a small company with a shop and wholesale need an ERP?",
       "lepiej": "We are a company of ten people with an online shop and a wholesale arm. We keep records in spreadsheets and an invoicing program. Explain what an ERP would give us in practice, when it makes sense and when a smaller program is enough. Present arguments for and against, without persuading me to buy.",
       "dlaczego": "You ask for arguments for and against, so you get an assessment, not encouragement."
     }

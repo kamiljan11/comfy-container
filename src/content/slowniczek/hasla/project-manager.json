@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak idzie projekt?",
+      "slabo": "Zrób wzór tygodniowego raportu z postępu projektu.",
       "lepiej": "Jestem klientem i raz w tygodniu pytam wykonawcę o postęp, ale odpowiedzi są ogólne. Przygotuj szablon krótkiego raportu tygodniowego od project managera: co zrobione, co w toku, co zagraża terminowi i budżetowi, czego potrzeba ode mnie. Pięć sekcji, po jednym zdaniu na sekcję.",
       "dlaczego": "Podajesz, co chcesz wiedzieć, więc raport jest konkretny."
     },
     {
-      "slabo": "Pomóż mi prowadzić projekt.",
+      "slabo": "Pomóż mi zaplanować przebudowę strony firmowej, robię to pierwszy raz",
       "lepiej": "Pierwszy raz prowadzę projekt: zmiana strony firmowej z udziałem grafika i dwóch programistów, termin za osiem tygodni. Rozpisz plan w tabeli: etap, kto, do kiedy, od czego zależy. Dodaj trzy ryzyka dla terminu i jak je ograniczyć. Zadaj mi pytania, jeśli czegoś brakuje.",
       "dlaczego": "Podajesz zespół i termin, więc plan jest realistyczny."
     }

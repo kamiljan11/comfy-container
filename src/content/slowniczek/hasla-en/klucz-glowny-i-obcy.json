@@ -8,12 +8,12 @@
   "przyAi": "When designing tables, AI fills in keys based on its own assumptions. Ask what should happen to related records on deletion, and check that the relationships in your description match what it generated.",
   "prompty": [
     {
-      "slabo": "Connect the tables.",
+      "slabo": "how do I make a database for a bike rental?",
       "lepiej": "I have a small bike rental shop and need a database with customers, bikes and rentals. Propose tables with primary and foreign keys and describe the links in words: which table points to which. Also explain what will happen to the rental history when I delete a customer, and suggest a safe setting.",
       "dlaczego": "You ask for a description of the links and the effect of deletion, so you see the risk right away."
     },
     {
-      "slabo": "Foreign key constraint error.",
+      "slabo": "why does my database throw a foreign key error when adding an order?",
       "lepiej": "When I add an order to the database I get an error about a foreign key violation. I am pasting it below with the definitions of the customers and orders tables. Explain in plain language what the database considered invalid, and show how to fix the data or the order of adding so the order gets saved.",
       "dlaczego": "You paste the error and the structure, so the AI points to a specific column."
     }

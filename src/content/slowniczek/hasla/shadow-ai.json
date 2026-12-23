@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Streść tę umowę.",
+      "slabo": "streść mi umowę z klientem",
       "lepiej": "Pracuję w małej firmie i chcę streścić umowę z klientem za pomocą AI. Zanim wkleję tekst, powiedz mi, jakie dane z niej powinienem usunąć lub zastąpić oznaczeniami (nazwy, kwoty, adresy), żeby nie ujawnić nic poufnego w prywatnym czacie. Potem pokaż, jak przygotować wersję do wklejenia.",
       "dlaczego": "Najpierw prosisz o zasady zabezpieczenia danych, a dopiero potem o streszczenie."
     },
     {
-      "slabo": "Napisz politykę AI dla firmy.",
+      "slabo": "Napisz zasady korzystania z AI dla pracowników mojej firmy",
       "lepiej": "Jestem właścicielem firmy z dziesięcioma pracownikami i widzę, że ludzie używają czatów AI na prywatnych kontach. Napisz jednostronicowe zasady po polsku: co wolno wklejać, czego nie, które narzędzie jest zatwierdzone i do kogo się zgłosić z wątpliwością. Ton ma być spokojny, bez straszenia, bo chcę, żeby ludzie się do niej stosowali.",
       "dlaczego": "Opisujesz firmę, cel i ton, więc dokument jest użyteczny, a nie tylko zakazuje."
     }

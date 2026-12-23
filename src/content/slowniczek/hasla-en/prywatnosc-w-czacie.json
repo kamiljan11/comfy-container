@@ -7,17 +7,17 @@
   "przyAi": "Data typed into a chat goes to the company that runs it and, depending on settings, may be reviewed or used for training. Before you paste a document, remove names, numbers and passwords, and check the privacy settings.",
   "prompty": [
     {
-      "slabo": "(you paste a contract with customer data)",
+      "slabo": "Can I paste a customer contract here to get a summary?",
       "lepiej": "I want to ask for a summary of a contract with a customer, but first I will hide their data. In the text I will replace names, national ID numbers and addresses with labels, for example “Client A,” and only then paste the contract. Tell me what else is not worth pasting, and then summarize the contract in five points.",
       "dlaczego": "You hide the data first, and only then ask."
     },
     {
-      "slabo": "Is anyone reading this?",
+      "slabo": "how do I stop my chats from being used to train AI?",
       "lepiej": "I use an AI chat and I do not want my conversations used to train models. Explain step by step how to switch that off in settings and how to delete the chat history. Write it as instructions in four steps and mark what you cannot check without looking at my settings.",
       "dlaczego": "Step-by-step instructions lead you to settings that you check yourself."
     },
     {
-      "slabo": "Help me with my test results.",
+      "slabo": "Help me understand my blood test results",
       "lepiej": "I have blood test results and want to understand them. I will type only the name of the test and the result, with no first name, last name or date of birth. Explain in simple words what they mean and add what to ask the doctor. I want a calm tone.",
       "dlaczego": "You give only what is needed, so you protect your data."
     }

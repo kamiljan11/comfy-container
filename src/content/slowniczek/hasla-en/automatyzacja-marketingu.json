@@ -8,12 +8,12 @@
   "przyAi": "AI will help design the sequence, write the content and describe the rules, but you test how they work yourself on a few trial contacts. A mistake in a rule reaches all recipients at once.",
   "prompty": [
     {
-      "slabo": "Automate my marketing.",
+      "slabo": "How can I stop answering every school website inquiry by hand?",
       "lepiej": "I run a language school and I get about 20 inquiries a month from the form on my website. Today I reply by hand after 2-3 days. Suggest a simple automation: what should happen after the form is sent, what after three days without a reply and when the case should come to me. Describe each rule as a “when…, then…” sentence and point out where it is better to reach out personally.",
       "dlaczego": "You give the scale and the current way of working, so the automation is proportionate."
     },
     {
-      "slabo": "Write an email sequence.",
+      "slabo": "Write three emails to people who downloaded my photography guide",
       "lepiej": "I sell a photography course for beginners. A person who downloaded the free guide should get three emails over a week. Write them: the first with a thank you and one practical tip, the second with a short story, the third with an invitation to the course. Each up to 120 words, in the tone of a friendly teacher, with an unsubscribe link.",
       "dlaczego": "You give the role of each email, the length and the tone, so the series is consistent."
     }

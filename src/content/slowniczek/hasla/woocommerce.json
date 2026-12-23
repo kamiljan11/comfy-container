@@ -10,12 +10,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi sklep na WordPressie.",
+      "slabo": "jak założyć sklep z biżuterią na WordPressie?",
       "lepiej": "Chcę uruchomić sklep z biżuterią (około 50 produktów) na WordPressie z WooCommerce. Nie jestem programistą. Napisz, co kupić i skonfigurować po kolei, ile to orientacyjnie kosztuje miesięcznie i co będę musiał robić regularnie po starcie. Na końcu wypisz trzy rzeczy, które najczęściej sprawiają kłopot początkującym.",
       "dlaczego": "Pytasz o koszty i obowiązki po starcie, nie tylko o instalację."
     },
     {
-      "slabo": "WooCommerce czy Shopify?",
+      "slabo": "Co lepsze na mały sklep internetowy, WooCommerce czy Shopify?",
       "lepiej": "Prowadzę małą firmę i chcę sklep internetowy z około 100 produktami. Mam podstawową wiedzę o WordPressie, ale nie mam czasu na aktualizacje. Porównaj WooCommerce i Shopify pod kątem kosztów w pierwszym roku, czasu obsługi i możliwości przeniesienia sklepu w przyszłości. Zakończ rekomendacją dla mojej sytuacji.",
       "dlaczego": "Podajesz ograniczenie (brak czasu na aktualizacje), więc rekomendacja ma kryterium."
     }

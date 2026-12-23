@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wyskoczył jakiś błąd.",
+      "slabo": "wyskoczył długi błąd w skrypcie do faktur, co jest nie tak",
       "lepiej": "Uruchomiłem z AI skrypt do liczenia faktur i dostałem długi komunikat błędu. Wklejam niżej cały traceback. Wyjaśnij prostym językiem, co poszło nie tak i w której linii. Podaj poprawioną wersję tej linii i polecenie, którym sprawdzę, że działa.",
       "dlaczego": "Wklejasz cały komunikat, więc odpowiedź wskazuje konkretną linię."
     },
     {
-      "slabo": "Kod wyrzuca KeyError.",
+      "slabo": "Jak naprawić KeyError przy czytaniu pliku JSON?",
       "lepiej": "Mój program kończy się KeyError przy czytaniu danych klienta z pliku JSON. Wklejam traceback i fragment pliku. Wskaż, którego klucza brakuje i dlaczego, i popraw kod tak, żeby przy braku klucza wypisywał czytelny komunikat zamiast się przerywać.",
       "dlaczego": "Prosisz o przyczynę i obsługę braku, więc program się nie wywróci."
     },
     {
-      "slabo": "Jak czytać traceback?",
+      "slabo": "wytłumacz mi, jak czytać te długie komunikaty błędów",
       "lepiej": "Uczę się programować i długie komunikaty błędów mnie przytłaczają. Pokaż na tym przykładzie, od której linii zacząć czytanie, gdzie jest nazwa błędu, a gdzie miejsce w moim kodzie. Zakończ krótką zasadą, którą zapamiętam, w dwóch zdaniach.",
       "dlaczego": "Prosisz o zasadę do zapamiętania, więc następnym razem poradzisz sobie sam."
     }

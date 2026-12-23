@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co to jest?",
+      "slabo": "co to za część wypadła mi z pralki?",
       "lepiej": "Wrzucam zdjęcie dziwnego elementu, który wypadł z mojej pralki. Powiedz, co to może być i do czego służy. Napisz też, czego nie widać, a co by pomogło w rozpoznaniu, na przykład napis na obudowie. Prostym językiem, najwyżej pięć zdań.",
       "dlaczego": "Prosisz o braki na zdjęciu, więc wiesz, co dosłać."
     },
     {
-      "slabo": "Odczytaj to.",
+      "slabo": "przepisz mi listę zakupów z tego zdjęcia",
       "lepiej": "Wrzucam zdjęcie ręcznie pisanej listy zakupów. Odczytaj ją i przepisz do listy z punktami, po jednej pozycji w wierszu. Miejsca, których nie jesteś pewien, oznacz znakiem zapytania, zamiast zgadywać. Na końcu policz pozycje.",
       "dlaczego": "Oznaczanie niepewnych miejsc chroni przed zmyślonym odczytem."
     },
     {
-      "slabo": "(wrzucasz zrzut ekranu z błędem bez słowa)",
+      "slabo": "co oznacza ten błąd ze zrzutu ekranu?",
       "lepiej": "Dołączam zrzut ekranu z komunikatem błędu na stronie, którą buduję z AI. Przeczytaj komunikat, wyjaśnij prostym językiem, co oznacza, i podaj dwie najbardziej prawdopodobne przyczyny. Napisz, co sprawdzić najpierw. Jeśli czegoś nie widać, zapytaj mnie.",
       "dlaczego": "Dopisujesz cel i prosisz o kolejność działań, więc zrzut nie jest zagadką."
     }

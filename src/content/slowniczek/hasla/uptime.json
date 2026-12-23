@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Co to 99,5%?",
-      "lepiej": "Prowadzę sklep internetowy i dostawca hostingu obiecuje dostępność 99,5% w miesiącu. Przelicz to na minuty możliwej przerwy w miesiącu i w ciągu doby. Potem powiedz, czy przerwa w Black Friday liczy się tak samo jak w nocy, i o co zapytać dostawcę, żeby to wiedzieć.",
+      "slabo": "ile przerwy w miesiącu oznacza dostępność 99,5%?",
+      "lepiej": "Prowadzę sklep internetowy i dostawca hostingu obiecuje dostępność 99,5% w miesiącu. Przelicz to na minuty możliwej przerwy w miesiącu i średnio na dobę. Potem powiedz, czy przerwa w Black Friday liczy się tak samo jak w nocy, i o co zapytać dostawcę, żeby to wiedzieć.",
       "dlaczego": "Dostajesz liczby i pytania, a nie samo wyjaśnienie procentów."
     },
     {
-      "slabo": "Ułóż zapis o dostępności.",
+      "slabo": "Pomóż mi napisać zapis o dostępności programu do umowy.",
       "lepiej": "Zamawiam program do rezerwacji wizyt, z którego codziennie korzysta kilkadziesiąt osób. Pomóż mi napisać prosty zapis o dostępności do rozmowy z wykonawcą: jaki procent, jak jest mierzony, co się nie liczy (np. zaplanowane przerwy) i co się dzieje, gdy go nie osiągnie. Wyjaśnij każdą pozycję jednym zdaniem.",
       "dlaczego": "Prosisz o wszystkie elementy zapisu, więc nic nie umknie przy podpisywaniu."
     }

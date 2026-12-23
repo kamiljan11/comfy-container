@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zaplanuj moją aplikację.",
+      "slabo": "Chcę zrobić aplikację do rezerwacji u fryzjera, od czego zacząć?",
       "lepiej": "Mam pomysł na aplikację, w której klienci rezerwują wizyty u mojego fryzjera, i zależy mi na MVP, żeby sprawdzić, czy ktokolwiek z niej korzysta. Zaproponuj najmniejszy zestaw funkcji, który rozwiązuje ten jeden problem, i wypisz, co świadomie odkładam na później. Odpowiedź w dwóch listach, po maksymalnie pięć pozycji.",
       "dlaczego": "Prosisz o listę 'teraz' i 'później', więc zakres jest ograniczony."
     },
     {
-      "slabo": "Czy to już MVP?",
+      "slabo": "czy z tym, co sklep już ma, można zacząć sprzedawać?",
       "lepiej": "Software house oddał nam pierwszą wersję sklepu i nie wiem, czy to jest MVP, czy dopiero początek. Wklejam niżej listę funkcji. Oceń, które są niezbędne, by sprzedać pierwszy produkt, a które to dodatki. Podaj w tabeli i na końcu napisz jednym zdaniem, czy mogę ruszać ze sprzedażą.",
       "dlaczego": "Prosisz o rozróżnienie niezbędne kontra dodatki, więc decyzja o starcie jest jasna."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Nie działa.",
+      "slabo": "przycisk „Zarezerwuj” w mojej aplikacji nic nie robi, napraw to",
       "lepiej": "W mojej aplikacji do rezerwacji przycisk „Zarezerwuj” nic nie robi po kliknięciu. Spodziewam się potwierdzenia i maila do klienta. Poniżej wklejam kod formularza i komunikat z konsoli. Znajdź przyczynę, napraw ją i opisz w dwóch zdaniach, co było nie tak, żebym rozumiał, czemu to zadziałało.",
       "dlaczego": "Opis oczekiwanego i rzeczywistego działania plus dane pomagają znaleźć przyczynę."
     },
     {
-      "slabo": "Jak zgłosić błąd?",
+      "slabo": "jak opisać błąd w aplikacji, żeby firma go zrozumiała?",
       "lepiej": "Znalazłem błąd w aplikacji i chcę zgłosić go software house'owi. Zadaj mi pytania potrzebne do dobrego zgłoszenia, a potem ułóż je w krótki opis: kroki do powtórzenia, co zobaczyłem, czego oczekiwałem, na jakim urządzeniu. Najwyżej 8 zdań.",
       "dlaczego": "Prosisz o pytania i gotowe zgłoszenie w ustalonej formie."
     }

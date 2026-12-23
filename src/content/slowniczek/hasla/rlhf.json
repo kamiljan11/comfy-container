@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Dlaczego AI mi przytakuje?",
+      "slabo": "Oceń mój plan biznesowy i szczerze powiedz, co w nim słabe",
       "lepiej": "Wklejam plan biznesowy. Jestem właścicielem małej firmy i chcę znaleźć jego słabe strony, a nie komplementy. Wskaż 5 największych ryzyk i do każdego napisz, co je potwierdza, a co obala. Ocena ma być krytyczna.",
       "dlaczego": "Prosisz wprost o krytykę, więc przełamujesz skłonność modelu do zgadzania się."
     },
     {
-      "slabo": "Wyjaśnij RLHF prosto.",
+      "slabo": "czemu czaty AI są takie przesadnie miłe?",
       "lepiej": "Piszę artykuł dla klientów firmy IT. Wyjaśnij w 4 zdaniach, czym jest RLHF i dlaczego chaty bywają zbyt uprzejme. Dodaj jeden przykład z życia. Prostym językiem, bez skrótów.",
       "dlaczego": "Cel i forma są jasne, więc dostajesz tekst do użycia."
     }

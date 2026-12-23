@@ -8,12 +8,12 @@
   "przyAi": "Image and video generators often have a separate field for aspect ratio or take it in the description. Set it before generating, because fitting the frame afterward can cut off an important part of the image.",
   "prompty": [
     {
-      "slabo": "Make a product image.",
+      "slabo": "make an advertising photo of a ring for a story",
       "lepiej": "I run a shop selling handmade jewelry and I need an advertising photo of a ring for a vertical story on social media. Aspect ratio 9:16. The ring should be in the center, with free space at the top for a caption. Light background, warm light.",
       "dlaczego": "The stated ratio and space for a caption give a frame ready to publish."
     },
     {
-      "slabo": "Make a banner.",
+      "slabo": "Make a header graphic for a physiotherapy practice website",
       "lepiej": "I need a graphic in 16:9 for the top of my physiotherapy practice's website. On the left a calm background in shades of green, and on the right leave empty space for text. Also tell me in what proportions to prepare the same graphic for a phone.",
       "dlaczego": "You describe where it will be used, so the AI arranges the frame around the text."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI does not know when your domain expires and will not pay for it for you. Ask for a list of things to write down (date, account, email) and put it in your calendar.",
   "prompty": [
     {
-      "slabo": "My domain expired.",
+      "slabo": "my company domain expired and nothing works, what do I do?",
       "lepiej": "My company site's address expired a week ago, and the site and email do not work. The domain was registered by an agency we no longer work with. Write which steps to take in order, what to ask the agency and the registrar, and how to find out whether the address can still be recovered. Plain language.",
       "dlaczego": "The description with the agency shows the biggest problem, which is who the owner is."
     },
     {
-      "slabo": "Write the rules into the contract.",
+      "slabo": "What should the contract say so the site's domain is mine?",
       "lepiej": "I'm ordering a site from a software company. Write a short clause for the contract saying that the domain is to be registered to my company and that I have access to the registrar's control panel. Add two notes on what else to ask about when taking over the site. In plain English, not legalese.",
       "dlaczego": "Naming the purpose of the clause gives you text that you can show the contractor."
     }

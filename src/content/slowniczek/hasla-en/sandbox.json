@@ -8,12 +8,12 @@
   "przyAi": "In a sandbox an AI can run code without access to your files, so a mistake costs less. An agent working directly on your computer or server has no such protection, so limit its permissions.",
   "prompty": [
     {
-      "slabo": "Calculate this.",
+      "slabo": "add up my company costs from this file",
       "lepiej": "I am pasting a file with my company's monthly costs. Run an analysis in your code environment, calculate the totals and the average for each category, and show a chart. Also show the code you ran, so I can check that the numbers are not guessed. I want the result as a table and one bar chart.",
       "dlaczego": "You ask for the calculation by code and for the code itself, so the result can be checked."
     },
     {
-      "slabo": "Save it on the disk.",
+      "slabo": "Why doesn't the link to yesterday's report work anymore?",
       "lepiej": "Yesterday I asked you for an Excel report and today the link to the file no longer works. Explain whether files from your code environment disappear when the session ends, and what I should do so I do not lose results: what to download right away and in what format.",
       "dlaczego": "You ask how the environment behaves, so you learn when to download the file."
     }

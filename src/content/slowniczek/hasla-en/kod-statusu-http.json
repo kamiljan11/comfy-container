@@ -7,12 +7,12 @@
   "przyAi": "AI can't see your screen, so paste the exact code from the message, for example 404 or 500, and the page address. Without it, AI guesses the cause, and with it AI knows where to look.",
   "prompty": [
     {
-      "slabo": "The site is not working.",
+      "slabo": "what does error 404 on my website mean?",
       "lepiej": "When I open the services page of my company website, it shows 404. I am not a programmer. Explain what this code means and give the three most common causes, starting with the simplest. For each, write how to check whether it is the cause, without changing anything.",
       "dlaczego": "You give the code and your level and ask for checks without changes, so you break nothing."
     },
     {
-      "slabo": "I get a 500 error.",
+      "slabo": "write to my web company that the form shows error 500",
       "lepiej": "The form on my company website shows a 500 error after I submit it. I am reporting it to the company that built the site. Write a short message to them: what exactly I did (which field, at what time), what I saw, and a request to check the error logs on their side. Polite tone, six sentences at most.",
       "dlaczego": "The code, the steps and the time let the developer find the entry in the error log."
     }

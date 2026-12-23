@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak to się uczy?",
+      "slabo": "Jak działa uczenie maszynowe przy sortowaniu pilnych maili?",
       "lepiej": "Chcę w mojej firmie automatycznie sortować maile na pilne i zwykłe. Wytłumacz na tym przykładzie, jak działa uczenie maszynowe: co musiałbym przygotować, ile przykładów mniej więcej trzeba i dlaczego pomyłki będą się zdarzać. Prostym językiem, w maksymalnie 8 zdaniach.",
       "dlaczego": "Przykład z Twojej firmy sprawia, że wyjaśnienie jest konkretne."
     },
     {
-      "slabo": "Czym to różni się od zwykłego programu?",
+      "slabo": "czy do mojego problemu naprawdę trzeba uczenia maszynowego?",
       "lepiej": "Rozmawiam z programistą, który mówi, że do mojego problemu potrzebne jest uczenie maszynowe. Napisz mi, po czym poznać, kiedy zwykłe reguły wystarczą, a kiedy trzeba się uczyć z danych. Dodaj trzy pytania, które mam mu zadać o dane i o to, jak sprawdzimy jakość. W punktach.",
       "dlaczego": "Prosisz o kryteria i pytania, które możesz użyć na spotkaniu."
     }

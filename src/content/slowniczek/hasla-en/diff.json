@@ -7,12 +7,12 @@
   "przyAi": "After the AI works, ask for the list of changes and read what exactly was touched. A common problem is fixes outside what you asked for, such as deleted parts or rewritten files you never mentioned.",
   "prompty": [
     {
-      "slabo": "What changed in the file?",
+      "slabo": "explain in simple terms what this fix from the developers changes",
       "lepiej": "I own a shop, and the team sent me a fix that I do not understand. The diff is pasted below. Explain in plain language what was added, removed and changed, and whether any change touches payments or customer data. End with questions worth asking the team before I approve it.",
       "dlaczego": "You ask for a risk assessment and questions, so the diff serves a decision."
     },
     {
-      "slabo": "Check my changes.",
+      "slabo": "check my diff for the form fix, does it break anything",
       "lepiej": "I wrote a fix for the contact form with AI, and before I send it to a colleague I want to check it. The diff is pasted below. Find errors in it, changes unrelated to the task and places that could break something. Give the result as a list, most important first, each item with a line number.",
       "dlaczego": "You ask for changes outside the scope, so you catch unwanted effects."
     }

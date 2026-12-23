@@ -7,12 +7,12 @@
   "przyAi": "AI can write in many languages and usually picks one on its own. Name the language in your request if the program has to fit an existing project or someone will maintain it, because changing later costs money.",
   "prompty": [
     {
-      "slabo": "Which language should I pick?",
+      "slabo": "what's the best language for a quoting program for my company?",
       "lepiej": "I own a small renovation company and want to commission a quoting program that four people will use in a browser and on a phone. Compare, in simple words, three programming languages that programs like this are usually built in. For each, say how easy it is to find someone to maintain the program and what might make it harder to grow. At the end, recommend one and explain why.",
       "dlaczego": "You describe your situation and ask for a comparison with a reason, so you get a decision, not a list of names."
     },
     {
-      "slabo": "Is this language any good?",
+      "slabo": "what should I ask a developer who wants an unfamiliar language for my shop?",
       "lepiej": "A software company proposed building my shop in a language I don't know. Prepare a list of questions for the contractor that will help me judge this choice: how easy it is to find other developers, what happens if the contractor drops out, what the limitations are. If you don't have solid data about the market, say so plainly. I will print the list for the meeting.",
       "dlaczego": "You ask for questions and for an admission of missing data, so you get meeting material without invented statistics."
     }

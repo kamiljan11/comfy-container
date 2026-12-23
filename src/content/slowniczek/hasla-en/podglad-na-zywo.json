@@ -8,12 +8,12 @@
   "przyAi": "In app builders you view every change from the AI in the preview and check it before asking for the next one. If the preview does not refresh, reload the page by hand or restart the server before you look for a bug.",
   "prompty": [
     {
-      "slabo": "I changed it and nothing shows.",
+      "slabo": "why does nothing change in the browser after I save the file?",
       "lepiej": "I am editing my practice's website in VS Code, and the browser open on localhost shows no changes after I save the file. I am a beginner. List the possible causes in order, starting with the simplest: file saved, refresh without cache, server running. For each one, say how to check it.",
       "dlaczego": "You ask for causes from the simplest up, so you check them one by one without guessing."
     },
     {
-      "slabo": "Publish the changes.",
+      "slabo": "How do I check that customers see the new number on my site?",
       "lepiej": "In an app builder I changed the contact phone number and I see it in the preview. Explain how a preview differs from the published site and how to check that customers already see the new number. Suggest three checks to run after publishing.",
       "dlaczego": "You ask for the difference and a check, so you do not assume the change is already public."
     }

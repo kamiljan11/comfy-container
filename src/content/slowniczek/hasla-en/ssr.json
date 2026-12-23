@@ -8,17 +8,17 @@
   "przyAi": "AI builds sites in different ways and often does not say which. If a page must be visible in Google, ask whether the content is assembled on the server, and ask for it directly.",
   "prompty": [
     {
-      "slabo": "The page shows content slowly.",
+      "slabo": "why does Google barely see the products in our shop?",
       "lepiej": "I lead a frontend team and our shop shows products only after scripts load, so Google has a harder time seeing them. Compare client-side rendering with SSR for speed of the first view and search ranking. End with a recommendation and state the cost of adopting it for our team.",
       "dlaczego": "You give the problem and the criteria, so the recommendation has reasons behind it."
     },
     {
-      "slabo": "The page flickers after loading.",
+      "slabo": "after turning on SSR the page flickers and throws an error, help",
       "lepiej": "After turning on SSR, users see a brief flicker of content and a 'hydration mismatch' error in the console. I am pasting the message and the component below. Explain the cause and show a fix so the server and the browser return the same thing. Add how to catch this in tests.",
       "dlaczego": "You ask for the cause and for detection in tests, so the bug does not come back."
     },
     {
-      "slabo": "What should be rendered on the server?",
+      "slabo": "Which app pages should render on the server and which in the browser?",
       "lepiej": "We have an app with a product catalog, a customer panel and a cart. Propose which pages to render on the server and which in the browser, and justify each in one sentence. I want the server load to stay reasonable.",
       "dlaczego": "You ask for a decision per page, so you do not put everything on the server."
     }

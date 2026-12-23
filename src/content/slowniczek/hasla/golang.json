@@ -13,12 +13,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Napisz serwer w Go.",
+      "slabo": "Napisz w Go serwis do odbierania webhooków z płatności",
       "lepiej": "Jestem technicznym właścicielem produktu i chcę mały serwis, który odbiera webhooki od operatora płatności i zapisuje je w bazie. Napisz go w Go, z weryfikacją podpisu i obsługą powtórzonych wiadomości. Opisz strukturę plików, jak zbudować jeden plik wykonywalny i jak go uruchomić na serwerze. Powód wyboru Go: wykonawca ma w nim doświadczenie, a my chcemy prosty deployment.",
       "dlaczego": "Podajesz powody wyboru języka i wymagania bezpieczeństwa, więc AI dopasowuje projekt do realnego użycia."
     },
     {
-      "slabo": "Czy Go jest dobre do naszego systemu?",
+      "slabo": "Go czy Python do usługi z tysiącami połączeń?",
       "lepiej": "Planujemy usługę, która ma obsługiwać tysiące jednoczesnych połączeń, a zespół zna głównie Pythona. Porównaj Go i Pythona dla takiej usługi: wydajność, łatwość utrzymania, dostępność programistów, ryzyka. Oddziel fakty od ocen i napisz, jak sprawdzić to na małym prototypie, zanim zdecydujemy.",
       "dlaczego": "Prosisz o test na prototypie, więc decyzja opiera się na pomiarze, a nie na opinii."
     }

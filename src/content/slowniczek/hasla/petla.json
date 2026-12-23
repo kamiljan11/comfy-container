@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób to dla wszystkich plików.",
+      "slabo": "jak zmniejszyć naraz trzysta zdjęć produktów?",
       "lepiej": "Mam folder z trzystoma zdjęciami produktów i chcę zmienić rozmiar każdego na 800 pikseli szerokości. Napisz krótki skrypt z pętlą, który przejdzie po wszystkich plikach, zapisze nowe w osobnym folderze i wypisze, ile zrobił. Wyjaśnij mi jednym zdaniem, jak działa pętla.",
       "dlaczego": "Opisujesz materiał i efekt, a prosząc o wyjaśnienie, uczysz się przy okazji."
     },
     {
-      "slabo": "Program się zawiesił.",
+      "slabo": "Mój skrypt się zawiesza i nigdy nie kończy, czemu?",
       "lepiej": "Mój skrypt zawiesza się i nie kończy pracy, chyba w pętli. Wklejam niżej kod. Wskaż, dlaczego pętla może nigdy się nie skończyć, i popraw to, dodając wyraźny warunek zakończenia. Wyjaśnij zmianę w dwóch zdaniach.",
       "dlaczego": "Podajesz objaw i kod, więc AI szuka warunku zakończenia pętli."
     },
     {
-      "slabo": "Co robi ten fragment?",
+      "slabo": "wytłumacz mi tę pętlę, bo jej nie rozumiem",
       "lepiej": "Uczę się programowania i wklejam niżej pętlę, której nie rozumiem. Prześledź jej działanie krok po kroku dla pierwszych trzech powtórzeń i pokaż, jak zmienia się wartość zmiennej. Prostym językiem, w tabeli: powtórzenie, wartość, co się dzieje.",
       "dlaczego": "Prosisz o prześledzenie na liczbach, więc widzisz, jak pętla działa."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób bazę do mojej firmy.",
+      "slabo": "jak zrobić bazę zapisów i płatności dla szkoły tańca?",
       "lepiej": "Prowadzę małą szkołę tańca: uczestnicy zapisują się na zajęcia, a ja chcę wiedzieć, kto zapłacił za miesiąc. Zaproponuj, jakie tabele i kolumny będą potrzebne do zapisów i płatności, i wyjaśnij prostym językiem, jak tabele się ze sobą łączą. Pokaż to jako trzy krótkie tabele z przykładowymi wierszami, żebym zobaczył, jak to wygląda.",
       "dlaczego": "Opisujesz, co chcesz wiedzieć z danych, więc AI dobiera kolumny do tego celu."
     },
     {
-      "slabo": "Co jest w tej bazie?",
+      "slabo": "wytłumacz mi, co jest w tej bazie mojego sklepu",
       "lepiej": "Dostałem od wykonawcy schemat bazy danych mojego sklepu: listę tabel z kolumnami, którą wklejam niżej. Wyjaśnij, co przechowuje każda tabela i jak są ze sobą powiązane. Zwróć uwagę na wszystko, czego moim zdaniem brakuje, na przykład daty zamówień albo statusu płatności. Pisz prostym językiem i na przykładach.",
       "dlaczego": "Prosisz o braki w schemacie, więc przy okazji sprawdzasz pracę wykonawcy."
     }

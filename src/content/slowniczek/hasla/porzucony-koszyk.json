@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak odzyskać klientów?",
+      "slabo": "czemu ludzie dodają biżuterię do koszyka i nie kupują?",
       "lepiej": "Mam sklep internetowy z ręcznie robioną biżuterią, około 40 zamówień miesięcznie. Z danych widzę, że wiele osób dochodzi do koszyka i odchodzi przy wyborze dostawy. Zaproponuj trzy możliwe przyczyny i prosty sposób sprawdzenia każdej, a potem napisz jeden mail z przypomnieniem do osób, które wyraziły zgodę na wiadomości: do 80 słów, ciepły, bez nacisku.",
       "dlaczego": "Dajesz dane z obserwacji, więc AI szuka przyczyn w Twoim sklepie, a nie ogólnych."
     },
     {
-      "slabo": "Napisz mail o koszyku.",
+      "slabo": "napisz maile do klientów, którzy zostawili rośliny w koszyku",
       "lepiej": "Napisz serię dwóch maili przypominających o porzuconym koszyku dla mojego sklepu z roślinami doniczkowymi. Pierwszy po godzinie, drugi po dwóch dniach. W drugim chcę zaproponować darmową dostawę, ale dopiero gdy sprawdzę, czy marża na to pozwala, więc zostaw w tym miejscu pole do uzupełnienia. Na końcu każdego maila daj link do rezygnacji, a tematy niech brzmią życzliwie.",
       "dlaczego": "Dajesz harmonogram i warunek biznesowy, więc seria pasuje do sklepu."
     }

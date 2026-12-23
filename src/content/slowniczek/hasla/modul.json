@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Uporządkuj ten kod.",
+      "slabo": "Mam cały program w jednym pliku, jak to uporządkować?",
       "lepiej": "Mam program do wystawiania ofert napisany z AI. Wszystko jest w jednym długim pliku i trudno mi się w nim połapać. Zaproponuj podział na moduły, np. dane klienta, wyliczanie cen i wysyłkę maili. Wypisz moduły z jednym zdaniem o roli każdego i dopiero potem przenieś kod. Zmiany mają być małe, żeby dało się je przejrzeć.",
       "dlaczego": "Prosisz o plan podziału przed zmianą kodu, więc możesz go ocenić."
     },
     {
-      "slabo": "Dodaj płatność kartą.",
+      "slabo": "chcę dodać płatność kartą, gdzie to wpiąć w aplikacji?",
       "lepiej": "Mam aplikację zbudowaną z modułów: klienci, zamówienia i maile. Chcę dodać płatność kartą. Powiedz, który moduł powinien to obsługiwać, czy trzeba utworzyć nowy, i które istniejące moduły się zmienią. Pracujemy etapami, więc na początku daj sam plan, bez kodu.",
       "dlaczego": "Pytasz, gdzie ma trafić zmiana, więc AI nie rozrzuca kodu po całym projekcie."
     }

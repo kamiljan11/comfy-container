@@ -8,12 +8,12 @@
   "przyAi": "A model with open weights can run on your own hardware, so conversations do not have to go to someone else's servers. Before you choose one for a company, read the license and check whether it allows commercial use.",
   "prompty": [
     {
-      "slabo": "Can I use this model in my company?",
+      "slabo": "Does this license let an agency use the AI model?",
       "lepiej": "I run a marketing agency with 12 people, and we want to run a model with open weights on our own server to write draft texts for clients. I'm pasting the model's license below. Explain in plain language what is allowed and what is not, and whether the limits apply to companies of our size. Point out what a lawyer should check.",
       "dlaczego": "You paste the license and describe the company, so you get an analysis, not generalities."
     },
     {
-      "slabo": "What is the difference between open source and open weights?",
+      "slabo": "explain how open source differs from open weights",
       "lepiej": "I advise a small company that is choosing between a cloud model and a model to download. Compare an open source model and an open weights model in a table: what I get, what I do not get, who is responsible for security and updates, what extra costs arise. Write for someone who is not a programmer.",
       "dlaczego": "You ask for a table with specific points of comparison, so you get material for a decision."
     }

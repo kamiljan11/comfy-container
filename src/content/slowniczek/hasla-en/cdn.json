@@ -8,12 +8,12 @@
   "przyAi": "AI often puts external addresses of libraries or fonts into code, and these work through such a network. Check where the site downloads files from. If that service goes down or changes its address, the site will stop working.",
   "prompty": [
     {
-      "slabo": "The site loads slowly.",
+      "slabo": "product photos load slowly for customers abroad, what can we do?",
       "lepiej": "I am the tech lead of a shop whose customers live in several countries and complain about slow product photos. Explain how a CDN shortens loading time, and list which resources are worth moving there and which are better left on the server. End with a short list of things to check after the rollout, for example the rules for refreshing copies.",
       "dlaczego": "You give the problem and ask for a check after the rollout, so it does not stop at theory."
     },
     {
-      "slabo": "I changed the image and the site shows the old one.",
+      "slabo": "I replaced the banner but the old one still shows, why?",
       "lepiej": "We have a site behind a CDN and after replacing a banner the old version still shows. Explain in plain language why this happens and give three ways to force the new version, simplest first. For each, add when it is appropriate, because refreshing the whole network costs money.",
       "dlaczego": "You ask for an order and a cost, so you pick the right way."
     }

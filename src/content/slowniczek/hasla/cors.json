@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "CORS error, napraw.",
+      "slabo": "strona nie pobiera danych z mojego API, błąd CORS, jak naprawić?",
       "lepiej": "Moja strona w mojej domenie nie może pobrać danych z mojego API, a w konsoli przeglądarki widzę błąd o CORS (wklejam go niżej). Wyjaśnij prostym językiem, co się dzieje, i pokaż poprawkę po stronie serwera, która zezwala tylko na moją stronę. Dopisz, czego CORS nie chroni, bo chcę wiedzieć, czy moje API potrzebuje też innych zabezpieczeń.",
       "dlaczego": "Prosisz o wąską regułę i podajesz powód, więc AI nie sięga po zezwolenie dla wszystkich."
     },
     {
-      "slabo": "Czy mam wyłączyć CORS?",
+      "slabo": "czy mogę po prostu pozwolić wszystkim w CORS, żeby błąd zniknął?",
       "lepiej": "Dostałem radę, żeby ustawić CORS na „wszystkim wolno”, bo wtedy błąd znika. Jestem właścicielem małego sklepu i moje API zwraca dane zamówień po zalogowaniu. Powiedz, jakie ryzyko to niesie i jaka jest bezpieczniejsza konfiguracja. Odpowiedz tak, żebym mógł przekazać ją wykonawcy.",
       "dlaczego": "Opisujesz, jakie dane są w API, więc ocena ryzyka jest konkretna."
     }

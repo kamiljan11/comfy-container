@@ -8,12 +8,12 @@
   "przyAi": "AI can convert an export file into the layout an import requires, but it knows only what you paste in. Check the result on a few rows, and think about whether customer data should be pasted into a chat at all.",
   "prompty": [
     {
-      "slabo": "Move my clients to the new program.",
+      "slabo": "how do I move my clients from a spreadsheet into a booking program?",
       "lepiej": "I run a practice and until now I kept my clients in a spreadsheet. I am switching to a booking program that accepts an import from a CSV file. Below are the first five rows of the spreadsheet (with made-up names) and the list of columns the new program requires. Suggest how to rearrange the columns, and list what to check after the import.",
       "dlaczego": "You give an example and the required layout, so the AI proposes a concrete transformation."
     },
     {
-      "slabo": "I want a copy of my shop data.",
+      "slabo": "how do I make a copy of my online shop's data?",
       "lepiej": "I have an online shop and I do not want to depend on one provider. List which data is worth exporting regularly (orders, customers, products), in what formats it can usually be downloaded and how to check that the file is complete. Answer with a list, because I will print it as a checklist.",
       "dlaczego": "You give the reason and the form, so you get a list to tick off."
     }

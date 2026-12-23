@@ -8,12 +8,12 @@
   "przyAi": "A landing page is a good task for AI, but it needs one goal and one audience from you. Describe who lands on the page, what the ad promises and what single action should happen. Then the text and layout will fit together.",
   "prompty": [
     {
-      "slabo": "Make me a page.",
+      "slabo": "how should I lay out a page for trial yoga class sign-ups?",
       "lepiej": "I run a yoga studio and I want a page that my ad for trial classes links to. The audience is people in their thirties who have never tried yoga. Plan the page layout from top to bottom: a headline, a short description, three concerns visitors have with answers, testimonials and one sign-up button. For each section write one sentence explaining why it is there.",
       "dlaczego": "You name the audience and one goal, so the layout works toward one action."
     },
     {
-      "slabo": "Why is nobody signing up?",
+      "slabo": "why is nobody signing up for my photography course?",
       "lepiej": "I'm pasting the text of my landing page, which my ad for a photography course links to. I get visits, but almost nobody signs up. Check whether the content matches the promise in the ad, how many different buttons there are and which parts needlessly pull attention away. Give three changes in order of importance.",
       "dlaczego": "You ask for a check against the ad and for changes in priority order, so you know where to start."
     }

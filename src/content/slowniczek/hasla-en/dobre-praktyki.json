@@ -7,12 +7,12 @@
   "przyAi": "AI likes to list best practices and sounds confident doing it. Ask where it gets them, when not to use them and what they would change in your specific project.",
   "prompty": [
     {
-      "slabo": "What are best practices for a company website?",
+      "slabo": "what should I keep in mind for my first ceramics studio website?",
       "lepiej": "I am making the first website for my ceramics studio, with no team and a budget of a few hours of work. Point out five best practices that give the greatest effect for so little effort, and for each say how I will know I have put it in place. You can skip those that only make sense for large sites.",
       "dlaczego": "You describe the scale of the project, so the AI picks practices that fit it."
     },
     {
-      "slabo": "Apply best practices to this text.",
+      "slabo": "improve these instructions for new cafe staff so they're easier to read",
       "lepiej": "I run a cafe and I am pasting my instructions for new staff below. They are meant to read them in their first week, often on a phone. Improve them according to the rules for writing clear instructions, and then list each change with a short reason, so I can judge whether to keep it.",
       "dlaczego": "You ask for a list of changes with reasons, so you judge whether the practice fits."
     }

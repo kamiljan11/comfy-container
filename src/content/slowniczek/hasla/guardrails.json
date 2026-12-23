@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak ograniczyć czatbota?",
+      "slabo": "Jak sprawić, żeby czatbot mówił tylko o moich produktach?",
       "lepiej": "Mój czatbot ma odpowiadać tylko o produktach sklepu z ceramiką. Napisz zasady (guardrails) w 6 punktach: o czym wolno rozmawiać, czego nie ruszać, co mówić przy pytaniach spoza tematu i kiedy przekazać rozmowę człowiekowi.",
       "dlaczego": "Dajesz zakres i prosisz o reguły z wyjściem awaryjnym."
     },
     {
-      "slabo": "Jak je przetestować?",
+      "slabo": "Wymyśl pytania, którymi sprawdzę, czy czatbot trzyma się zasad",
       "lepiej": "Mam czatbota z regułami ograniczającymi tematy. Wymyśl 10 trudnych pytań, którymi sprawdzę, czy zasady działają: próby ominięcia, pytania poza tematem, prośby o dane. Do każdego podaj oczekiwaną reakcję.",
       "dlaczego": "Prosisz o test z oczekiwanym wynikiem, więc masz kryterium zaliczenia."
     }

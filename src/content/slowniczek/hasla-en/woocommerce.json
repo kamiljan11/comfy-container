@@ -7,12 +7,12 @@
   "przyAi": "When AI suggests WooCommerce, ask who will do the updates and backups. AI likes to describe the installation, but you have to ask separately about duties after launch.",
   "prompty": [
     {
-      "slabo": "Make me a shop on WordPress.",
+      "slabo": "how do I set up a jewelry shop on WordPress?",
       "lepiej": "I want to launch a jewelry shop (about 50 products) on WordPress with WooCommerce. I'm not a programmer. Write what to buy and set up, in order, roughly what it costs per month, and what I will have to do regularly after launch. At the end, list the three things that most often cause trouble for beginners.",
       "dlaczego": "You ask about costs and duties after launch, not only about installation."
     },
     {
-      "slabo": "WooCommerce or Shopify?",
+      "slabo": "Which is better for a small online shop, WooCommerce or Shopify?",
       "lepiej": "I run a small business and I want an online shop with about 100 products. I have basic knowledge of WordPress, but no time for updates. Compare WooCommerce and Shopify on cost in the first year, time to run it, and the ability to move the shop in the future. Finish with a recommendation for my situation.",
       "dlaczego": "You state a constraint (no time for updates), so the recommendation has a criterion."
     }

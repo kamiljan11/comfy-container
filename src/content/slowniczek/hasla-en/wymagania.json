@@ -8,12 +8,12 @@
   "przyAi": "Ask AI for a list of requirements in both groups and for measurable thresholds. When AI writes code without such thresholds, it makes its own assumptions about speed and security, which you may not know about.",
   "prompty": [
     {
-      "slabo": "Write requirements for a booking system.",
+      "slabo": "help me write down requirements for a gym class booking system",
       "lepiej": "I run a gym and I'm ordering a class booking system from a software company. Write the requirements in two groups: what the system should do, and how well, meaning speed, availability, data security and the number of people using it at once. For each non-functional requirement, propose a number that can be measured, and if you don't know the value, ask me. This way the contractor can price the work without guessing.",
       "dlaczego": "Asking for two groups and measurable numbers gives you a list you can accept by testing."
     },
     {
-      "slabo": "Check this proposal.",
+      "slabo": "what is missing from this online shop proposal?",
       "lepiej": "I'm a business owner and I don't know IT. Below I'm pasting a software company's proposal for an online shop. Check which non-functional requirements it describes and which are missing (speed, availability, backups, security), and write one question to the contractor about each gap. Give the answer as a short list.",
       "dlaczego": "The AI gets the material, the criterion and the form of the result, so it points out gaps instead of praising the proposal."
     }

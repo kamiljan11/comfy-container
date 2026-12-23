@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for an integration, name both systems, the direction of the data and what should happen on an error. Check in the documentation of both services whether they have an API, because AI may assume a feature that does not exist.",
   "prompty": [
     {
-      "slabo": "Integrate the shop with accounting.",
+      "slabo": "how do I connect my shop to the accounting program?",
       "lepiej": "I have a shop on one platform and accounting in another program. I want sales to go to accounting without retyping them by hand. Describe what data should flow and in which direction, what questions to ask the vendors of both programs about the API and what should happen when an order is returned. Write for a non-technical person.",
       "dlaczego": "You name both systems and the return case, so you get questions for the vendors."
     },
     {
-      "slabo": "Is a CRM integration a big project?",
+      "slabo": "What should I ask before ordering a CRM connection for our app?",
       "lepiej": "A software company proposed integrating our app with a CRM. Before the meeting I want to judge the scope. List the questions I should ask so the estimate is fair: how many kinds of data, how often, what happens on an error, who maintains the connection. Add what usually makes costs grow.",
       "dlaczego": "You get a list of questions for the meeting and criteria for judging the estimate."
     }

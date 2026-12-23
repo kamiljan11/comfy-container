@@ -8,12 +8,12 @@
   "przyAi": "Asked to assess a project, AI will answer in generalities until you say how you will recognize success. Pick one number and a threshold, and the assistant can help plan how to measure it and check that you really are measuring it.",
   "prompty": [
     {
-      "slabo": "Which KPIs should I set?",
+      "slabo": "which numbers should I track for a new candle shop?",
       "lepiej": "I am opening a shop with handmade candles and want the new site to sell more. Propose four KPIs, each with a definition, a way to calculate it, an example threshold for the first three months and where to get the data. Mark which of them can be misleading, and how to prevent that.",
       "dlaczego": "You ask for a definition and a data source, so the KPIs can really be measured."
     },
     {
-      "slabo": "Review my list of KPIs.",
+      "slabo": "check this KPI list for a contract",
       "lepiej": "Below is a list of indicators I want to write into the contract with a software company. Check which are measurable, which depend on factors outside their control and which are so-called vanity metrics, meaning nice numbers with no effect on decisions. Propose a corrected version and ask me questions if anything is missing.",
       "dlaczego": "You ask for a review and follow-up questions, so the list becomes more sensible."
     }

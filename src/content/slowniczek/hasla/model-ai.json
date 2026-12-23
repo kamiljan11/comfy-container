@@ -11,17 +11,17 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Który czat jest najlepszy?",
+      "slabo": "który czat AI wybrać do pisania po polsku?",
       "lepiej": "Piszę dużo maili po polsku i czasem tłumaczę teksty na angielski. Wyjaśnij prostym językiem, czym różnią się modele AI w czatach i na co patrzeć przy wyborze: język polski, długość tekstu, cena. Zrób krótką listę pytań, na które mam sobie odpowiedzieć, zanim wybiorę. Najwyżej sześć punktów.",
       "dlaczego": "Opisujesz, do czego używasz AI, więc kryteria wyboru są trafne."
     },
     {
-      "slabo": "Jak działasz?",
+      "slabo": "Wytłumacz mi prosto, skąd bierzesz swoje odpowiedzi",
       "lepiej": "Nie znam się na technice i chcę zrozumieć, jak model AI układa odpowiedzi. Wytłumacz to na przykładzie, tak jak opowiadałbyś ósmoklasiście, w pięciu zdaniach. Dodaj jedno zdanie o tym, dlaczego model czasem mówi coś nieprawdziwego z pewnością w głosie.",
       "dlaczego": "Podajesz poziom odbiorcy i długość, więc wyjaśnienie jest przystępne."
     },
     {
-      "slabo": "Sprawdź to.",
+      "slabo": "Czy można wierzyć w to, co tu piszą o zdrowiu?",
       "lepiej": "Wklejam niżej fragment z internetu o zdrowiu i chcę wiedzieć, na ile można mu ufać. Powiedz, co wiesz na pewno, a czego możesz nie wiedzieć, bo model uczył się do pewnego momentu. Zaproponuj dwa sposoby sprawdzenia tego u innych źródeł. Najwyżej siedem zdań.",
       "dlaczego": "Rozdzielasz to, co model wie, od tego, co trzeba sprawdzić gdzie indziej."
     }

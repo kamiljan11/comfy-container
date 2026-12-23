@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy mogę korzystać z Wi-Fi na lotnisku?",
+      "slabo": "czy na lotniskowym Wi-Fi można bezpiecznie wejść do banku?",
       "lepiej": "Jadę służbowo na lotnisko i mam godzinę do odlotu. Chcę odpisać na maile firmowe i zalogować się do banku z telefonu. Powiedz, co w publicznej sieci jest bezpieczne, a czego unikać, i podaj trzy kroki, które wykonam przed połączeniem. Wyjaśnij prostym językiem, bo nie znam się na sieciach.",
       "dlaczego": "Podajesz sytuację i prosisz o kroki, więc dostajesz plan do wykonania na miejscu."
     },
     {
-      "slabo": "Co to VPN i czy go potrzebuję?",
+      "slabo": "Czy VPN wystarczy, jak pracuję w kawiarni?",
       "lepiej": "Często pracuję z kawiarni i hoteli na laptopie z firmowymi dokumentami. Wyjaśnij, co robi VPN w publicznej sieci, czego nie chroni (na przykład gdy sam kliknę w fałszywy link) i kiedy wystarczy hotspot z telefonu. Na końcu daj krótką listę zasad do wydrukowania dla zespołu.",
       "dlaczego": "Pytanie o ograniczenia VPN chroni przed fałszywym poczuciem bezpieczeństwa."
     }

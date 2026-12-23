@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw ten błąd.",
+      "slabo": "Klienci czasem mają podwójne zamówienia, jak to naprawić?",
       "lepiej": "Na mojej stronie zamówień zdarza się, że klient klika „Zapłać” dwa razy i dostaje podwójne zamówienie. Wklejam kod formularza niżej. Wskaż przyczynę i zaproponuj naprawę u źródła. Jeśli widzisz tylko obejście, powiedz to wprost i opisz, co ono zostawia nienaprawione, bo zdecyduję, czy mi to wystarczy.",
       "dlaczego": "Prosisz o rozróżnienie naprawy i obejścia, więc wiesz, co kupujesz."
     },
     {
-      "slabo": "Czy to jest dobre rozwiązanie?",
+      "slabo": "Czy ręczny eksport zamiast naprawy importu to dobry pomysł?",
       "lepiej": "Nasz software house zaproponował, żeby zamiast naprawiać import danych z CRM dodać codzienny ręczny eksport do pliku. Jestem po stronie biznesu i mam kilka dni do premiery. Wytłumacz, czy to naprawa, czy obejście, jakie ryzyka z tego wynikają i jakie pytania zadać zespołowi, żeby ustalić termin właściwej naprawy.",
       "dlaczego": "Podajesz swoją rolę i termin, więc dostajesz pytania do zespołu."
     }

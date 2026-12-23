@@ -8,12 +8,12 @@
   "przyAi": "An AI agent does not remember earlier sessions, so you have to give it the working rules every time. Write them once into a file in the project, and it will read them at the start instead of making the same mistakes again.",
   "prompty": [
     {
-      "slabo": "Remember that we write in English and don't touch the database.",
+      "slabo": "How do I make the AI agent remember my project rules?",
       "lepiej": "I work with an AI agent on a small shop project and I repeat the same rules every time. Create an instructions file for the agent with these rules: messages for users in English, files in the “database” folder stay unchanged, you run the tests before finishing work. Next to each rule, briefly add the reason.",
       "dlaczego": "Rules written once with reasons work in every session."
     },
     {
-      "slabo": "Why did the AI change this file again?",
+      "slabo": "you changed the config file again, how do I stop this?",
       "lepiej": "The agent changed a configuration file that I did not want touched. Add a rule to the instructions file: before editing a configuration file, say what you want to change and wait for my approval. Reason: a mistake in the configuration takes down the whole shop.",
       "dlaczego": "A rule with a reason helps the agent apply it sensibly."
     }

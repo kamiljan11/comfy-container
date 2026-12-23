@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz aplikację na Androida.",
+      "slabo": "jak zrobić z AI prostą aplikację na Androida dla siłowni?",
       "lepiej": "Jestem właścicielem małej siłowni i chcę prostą aplikację na Androida do rezerwacji zajęć. Nie programuję. Zaproponuj, jak z AI zbudować wersję próbną w Kotlinie: jaki program zainstalować, jak uruchomić aplikację na telefonie i co po drodze najczęściej sprawia kłopot. Na końcu napisz, kiedy warto przekazać projekt profesjonalistom i dlaczego.",
       "dlaczego": "Podajesz cel i poziom wiedzy oraz prosisz o granicę samodzielnej pracy, więc plan jest realistyczny."
     },
     {
-      "slabo": "Czy Kotlin czy Java?",
+      "slabo": "czy w naszej aplikacji w Javie można pisać w Kotlinie?",
       "lepiej": "Mamy starą aplikację na Androida w Javie, a wykonawca proponuje pisanie nowych funkcji w Kotlinie. Wyjaśnij, czy oba języki mogą działać w jednym projekcie, jakie są plusy i ryzyka takiego miksu i jak to wpływa na koszty utrzymania. Jestem osobą zamawiającą, więc przygotuj trzy pytania do wykonawcy.",
       "dlaczego": "Opisujesz stan projektu i swoją rolę, więc dostajesz konkretne pytania zamiast ogólnego porównania."
     }

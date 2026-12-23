@@ -8,17 +8,17 @@
   "przyAi": "This standard lets AI reach your tools and data, not just talk. Before you connect it, check exactly what it is allowed to read and change, because those are its real permissions.",
   "prompty": [
     {
-      "slabo": "Connect the AI to our CRM.",
+      "slabo": "How do I give AI access to our CRM through MCP?",
       "lepiej": "I lead a sales team and I want an AI assistant to be able to read customer records from our CRM. Explain how to use MCP for that and what permissions to give so it only reads and changes nothing. Describe the steps in bullet points and warn me about the two biggest risks.",
       "dlaczego": "The goal and the permission limit are clear, so the plan is safe."
     },
     {
-      "slabo": "Let the AI do everything by itself.",
+      "slabo": "which of our company tools are worth connecting to AI?",
       "lepiej": "I have many tools in my company: a calendar, email and spreadsheets. Help me decide which ones are worth connecting to AI through MCP. Make a table: tool, what the AI could do, what should stay subject to my approval. I want a person to approve decisions about sending and deleting.",
       "dlaczego": "You say up front what needs your approval, so the proposal is cautious."
     },
     {
-      "slabo": "What tools does the agent have?",
+      "slabo": "Which tools do you have access to right now?",
       "lepiej": "I'm working with an AI agent connected to several MCP servers and I don't know what it is allowed to do. List in a table the tools you have access to: name, what it does, whether it only reads or can also change things. Mark the ones you consider risky, with one sentence of reasoning each.",
       "dlaczego": "You ask for a summary with a risk assessment, so you see what to control."
     }

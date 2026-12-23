@@ -8,12 +8,12 @@
   "przyAi": "If you use AI in your company or order software with AI, this law may put duties on you, for example telling people they are talking to a machine. Ask the vendor which risk category they place the solution in.",
   "prompty": [
     {
-      "slabo": "Does the AI Act apply to me?",
+      "slabo": "Does the AI Act apply to my small business?",
       "lepiej": "We use AI to write emails and to do a first assessment of customer requests. I run a small company. Write a list of questions that will help me work out which risk category may apply to us, and mark what I must confirm with a lawyer.",
       "dlaczego": "You describe the use, so the questions fit."
     },
     {
-      "slabo": "What should I ask the vendor?",
+      "slabo": "What should I ask an AI tool vendor about the AI Act?",
       "lepiej": "I am buying an AI tool from a vendor and I want to know how they view the AI Act. Write five questions I will ask: which risk category they put the product in, what documentation I will get and who is responsible for compliance.",
       "dlaczego": "The questions are about responsibility, so the contract is clear."
     }

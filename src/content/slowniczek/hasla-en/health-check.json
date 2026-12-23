@@ -7,12 +7,12 @@
   "przyAi": "Apps built with AI can quietly stop working. Ask for such a check with an alert, and ask what exactly it tests, because the program merely being switched on does not mean it works.",
   "prompty": [
     {
-      "slabo": "Let me know if something goes down.",
+      "slabo": "How can my app report by itself that it is down?",
       "lepiej": "I am a tech lead and I want the system to report by itself when it stops working. Propose a health check for an app with a database and an external payment API: which address to check, what to check inside and what to return. Answer with a description of the endpoint and an example response.",
       "dlaczego": "You name the parts of the system, so the check covers what can break."
     },
     {
-      "slabo": "Is the website working?",
+      "slabo": "I want a text message when my shop goes down",
       "lepiej": "I have an online shop and I want to get a text message when it stops working. Explain in plain language how to set up an uptime check that tests the site every minute, which free tool is suitable and how to avoid false alarms. Five steps at most.",
       "dlaczego": "You describe the result you want and your worry, so the advice takes false alarms into account."
     }

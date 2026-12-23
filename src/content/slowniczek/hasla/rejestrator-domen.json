@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Gdzie kupić domenę?",
+      "slabo": "Gdzie i jak kupić adres strony dla małej firmy?",
       "lepiej": "Zakładam małą firmę usługową i potrzebuję adresu strony. Wyjaśnij prostym językiem, czym jest rejestrator domen, na co zwrócić uwagę przy wyborze (cena po pierwszym roku, własność, łatwość przeniesienia) i jak sprawdzić, czy adres jest wolny. Dobry wynik to krótka lista kontrolna.",
       "dlaczego": "Prośba o kryteria wyboru daje listę pytań, a nie tylko nazwy firm."
     },
     {
-      "slabo": "Nie wiem, kto ma moją domenę.",
+      "slabo": "nie pamiętam, gdzie kupiłem domenę, jak to sprawdzić?",
       "lepiej": "Strona mojej firmy powstała kilka lat temu i nie pamiętam, gdzie kupiono adres. Mam nazwę domeny i mail, którym kiedyś się logowano. Napisz, jak sprawdzić, u którego rejestratora jest domena i jak odzyskać dostęp do konta, jeśli dane są nieaktualne.",
       "dlaczego": "Podanie, co już wiesz, pozwala na konkretne kroki odzyskiwania dostępu."
     }

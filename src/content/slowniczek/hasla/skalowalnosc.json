@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób, żeby działało dla wielu osób.",
+      "slabo": "Czy nasza aplikacja wytrzyma nagły napływ tysięcy użytkowników po kampanii?",
       "lepiej": "Jestem tech leadem. Nasza aplikacja obsługuje dziś pięćset osób i szykujemy kampanię, po której może ich być dziesięć tysięcy. Wskaż trzy najbardziej prawdopodobne wąskie gardła i sposób sprawdzenia każdego testem obciążeniowym. Odpowiedz tabelą: element, ryzyko, jak sprawdzić.",
       "dlaczego": "Podajesz liczby, więc dostajesz konkretne ryzyka i testy."
     },
     {
-      "slabo": "Czy to jest skalowalne?",
+      "slabo": "jak sprawdzić, czy aplikacja naprawdę poradzi sobie z wieloma użytkownikami?",
       "lepiej": "Software house przedstawił nam plan aplikacji i twierdzi, że jest skalowalna. Zależy mi, żeby to zweryfikować bez wiedzy technicznej. Napisz pięć pytań, które pokażą, czy to prawda: przy jakiej liczbie użytkowników, co się wtedy zmienia, ile kosztuje i czy było to testowane.",
       "dlaczego": "Pytania wymagają liczb i dowodów, więc odpowiedź „tak, jest” nie wystarczy."
     }

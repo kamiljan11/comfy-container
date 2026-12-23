@@ -8,12 +8,12 @@
   "przyAi": "When AI generates a new site or changes addresses, it usually does not care about old links. Add to your instruction that every old address must point to the new one, because without it links and search ranking are lost.",
   "prompty": [
     {
-      "slabo": "I am changing my site, help.",
+      "slabo": "I'm changing my site's domain, how do I redirect old addresses to new ones?",
       "lepiej": "I am moving my practice's site to a new domain and some pages have new addresses. I am pasting a list of old and new addresses below. Prepare a list of 301 redirects, old address to new, in a simple table, and then explain how to ask the person who looks after the site to set them up. I want customers coming from Google links not to land on a 404 error.",
       "dlaczego": "You give the material and the goal, so you get a ready table instead of general advice."
     },
     {
-      "slabo": "The page keeps looping.",
+      "slabo": "My site says “too many redirects”, what do I do about it?",
       "lepiej": "After I turned on a certificate on my site, the browser shows “too many redirects.” I am not a programmer. Explain in plain language how such a loop arises and give the three most common causes. Tell me how to check where each step sends me before I change anything.",
       "dlaczego": "You ask for the mechanism and a way to check, so you diagnose without guessing."
     }

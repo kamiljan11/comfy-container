@@ -8,12 +8,12 @@
   "przyAi": "AI likes to “optimize” code without measuring and can make it more complicated. Ask it first to point out the suspect spot and a way to check it, and compare times after the change.",
   "prompty": [
     {
-      "slabo": "Speed up my site.",
+      "slabo": "why does my website load so slowly on a phone?",
       "lepiej": "I have a company website on WordPress that takes about five seconds to open on a phone. I take photos with a camera and upload them without shrinking them. List the three most likely causes, from cheapest to fix to most expensive, and write how to check each one with a measuring tool. A good result is a list of steps for a non-technical person.",
       "dlaczego": "Describing the symptom and asking for a way to check gives you a diagnosis instead of general advice."
     },
     {
-      "slabo": "Optimize this code.",
+      "slabo": "speed up my function that calculates the sales report",
       "lepiej": "I'm pasting a function that computes a sales report and takes about a minute with ten thousand orders. First point out which spot probably takes the most time and how to measure it. Then suggest the smallest change that will help, and explain how to check that the report's result has not changed.",
       "dlaczego": "Measuring and checking correctness protect you from “faster” but wrong code."
     }

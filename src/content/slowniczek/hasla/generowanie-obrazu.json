@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób logo.",
+      "slabo": "Wygeneruj logo dla kawiarni z domowym ciastem",
       "lepiej": "Zakładam małą kawiarnię z domowym ciastem i potrzebuję pomysłu na logo. Wygeneruj obraz: filiżanka z parą w kształcie serca, ciepłe kolory brązu i kremu, prosty płaski styl, tło białe. Zależy mi, żeby logo było czytelne na małej wizytówce, więc bez drobnych szczegółów.",
       "dlaczego": "Podajesz motyw, styl i miejsce użycia, więc obraz ma kierunek."
     },
     {
-      "slabo": "Zdjęcie do ogłoszenia.",
+      "slabo": "Potrzebuję zdjęcia świec do ogłoszenia, wygeneruj mi",
       "lepiej": "Sprzedaję ręcznie robione świece i potrzebuję zdjęcia do ogłoszenia. Wygeneruj obraz trzech świec na drewnianym stole, w świetle okna, ciepła atmosfera, kadr poziomy. Zależy mi, żeby wyglądał jak prawdziwe zdjęcie, więc naturalne cienie i bez napisów.",
       "dlaczego": "Opisujesz scenę, światło i format, więc dostajesz użyteczne zdjęcie."
     }

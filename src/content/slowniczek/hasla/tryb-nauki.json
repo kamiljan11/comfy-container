@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wytłumacz mi ułamki.",
+      "slabo": "Jak wytłumaczyć córce ułamki z szóstej klasy?",
       "lepiej": "Jestem rodzicem ucznia klasy 6 i chcę pomóc córce w ułamkach, ale nie umiem tego wytłumaczyć. Działaj jak cierpliwy korepetytor: zacznij od pytania, co córka już wie, potem dawaj jedno zadanie naraz i podpowiedzi zamiast wyników. Gdy zrobi błąd, zapytaj, jak do niego doszła. Tłumacz prostymi słowami.",
       "dlaczego": "Prosisz o podpowiedzi i pytania zamiast wyników, więc uczeń sam dochodzi do rozwiązania."
     },
     {
-      "slabo": "Rozwiąż to zadanie.",
+      "slabo": "pomóż mi z zadaniem z rachunkowości, utknąłem",
       "lepiej": "Przygotowuję się do egzaminu zawodowego z rachunkowości i utknąłem na zadaniu, które wklejam niżej. Prowadź mnie pytaniami i dawaj po jednej wskazówce, gdy utknę. Wynik podaj dopiero na końcu, żebym mógł się sprawdzić.",
       "dlaczego": "Prosisz o wskazówki i wynik na końcu, więc ćwiczysz, a potem weryfikujesz siebie."
     }

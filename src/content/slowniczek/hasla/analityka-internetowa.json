@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co znaczą te liczby?",
+      "slabo": "Co znaczą te statystyki mojej strony i czy jest źle?",
       "lepiej": "Prowadzę stronę kancelarii i w raporcie z analityki widzę 1200 wejść miesięcznie, 70 procent wyjść po jednej stronie i średni czas 40 sekund. Wyjaśnij, co każda z tych liczb oznacza, czego nie oznacza, i jakie inne wyjaśnienia mogą za nimi stać. Dodaj trzy pytania, które mam sobie zadać, zanim cokolwiek zmienię w stronie.",
       "dlaczego": "Prosisz o to, czego liczby nie oznaczają, więc nie wyciągniesz pochopnych wniosków."
     },
     {
-      "slabo": "Co mierzyć na nowej stronie?",
+      "slabo": "Co warto mierzyć na stronie z wynajmem busów?",
       "lepiej": "Zamawiam stronę usług dla wynajmu busów. Celem są telefony i wypełnienia formularza. Wypisz zdarzenia, które powinna mierzyć analityka, i do każdego dopisz, po co mi ta liczba. Zaproponuj, jak powiadomić odwiedzających o pomiarze, żeby było zgodnie z przepisami, i które pytania zadać software house'owi.",
       "dlaczego": "Podajesz cel, więc lista pomiarów wynika z decyzji, które chcesz podejmować, a nie z mody."
     }

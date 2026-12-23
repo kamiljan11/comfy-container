@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Gdzie są moje dane?",
+      "slabo": "o co zapytać dostawcę AI, żeby dane zostały w Unii?",
       "lepiej": "Wybieram narzędzie AI do obsługi klientów mojej firmy w Polsce i dane klientów mają zostać w Unii Europejskiej. Przygotuj listę pytań do dostawcy o lokalizację danych: gdzie są przechowywane, gdzie przetwarzane przy odpowiedzi, gdzie kopie zapasowe i kto ma dostęp z zewnątrz Unii. Dopisz, co oznaczają typowe odpowiedzi.",
       "dlaczego": "Rozdzielasz przechowywanie, przetwarzanie i dostęp, więc pytania do dostawcy są precyzyjne."
     },
     {
-      "slabo": "Klient chce danych w UE.",
+      "slabo": "jak sprawdzić, czy dane z naszych usług zostają w UE?",
       "lepiej": "Jestem właścicielem software house'u i klient z sektora finansowego wpisał do umowy wymóg, że dane mają pozostać w UE. Wymieniam nasze usługi: hosting, baza, narzędzie do wysyłki maili i model AI przez API. Zrób tabelę: usługa, pytanie o lokalizację, co sprawdzić w dokumentacji. Zaznacz, gdzie nie jestem pewien odpowiedzi.",
       "dlaczego": "Dajesz listę usług i oczekiwaną formę, więc dostajesz gotowy arkusz do sprawdzenia dostawców."
     }

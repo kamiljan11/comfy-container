@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Policz, czy mi się opłaca.",
+      "slabo": "policz, czy lepiej zatrudnić kierowcę, czy kupić używane auto",
       "lepiej": "Mam małą firmę transportową i zastanawiam się, czy wynająć drugiego kierowcę, czy kupić używany samochód. Policz to krok po kroku: koszty miesięczne, przychód i czas zwrotu. Najpierw pokaż swoje rozumowanie, potem wynik w jednym zdaniu. Dane wpisuję niżej, a gdy czegoś brakuje, zapytaj.",
       "dlaczego": "Prosisz o rozumowanie przed wynikiem, więc możesz wychwycić błąd w obliczeniach."
     },
     {
-      "slabo": "Który dostawca jest lepszy?",
+      "slabo": "która z tych dwóch ofert na internet jest lepsza?",
       "lepiej": "Wybieram dostawcę internetu do mojego sklepu i dostałem dwie oferty. Wklejam je niżej. Rozpisz, co przemawia za każdą z nich, pod kątem ceny, stabilności i obsługi, a na końcu wskaż jedną i uzasadnij w dwóch zdaniach. Zależy mi, żeby każdy krok dało się sprawdzić.",
       "dlaczego": "Kroki przed werdyktem pozwalają zobaczyć, na czym opiera się wybór."
     }

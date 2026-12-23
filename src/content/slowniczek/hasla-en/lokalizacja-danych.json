@@ -8,12 +8,12 @@
   "przyAi": "Many AI providers let you choose the region where data is stored or processed. Check this in the offer, because it often applies only to business plans.",
   "prompty": [
     {
-      "slabo": "Where is my data?",
+      "slabo": "what should I ask an AI vendor so data stays in the EU?",
       "lepiej": "I'm choosing an AI tool to handle customers of my company in Poland, and the customer data must stay in the European Union. Prepare a list of questions for the provider about data location: where it is stored, where it is processed when a reply is generated, where the backups are and who has access from outside the EU. Add what the typical answers mean.",
       "dlaczego": "You separate storage, processing and access, so the questions to the provider are precise."
     },
     {
-      "slabo": "The client wants data in the EU.",
+      "slabo": "how do I check whether our services keep data in the EU?",
       "lepiej": "I own a software company and a client from the financial sector put a requirement in the contract that the data must stay in the EU. Our services are: hosting, a database, an email-sending tool and an AI model through an API. Make a table: service, question about location, what to check in the documentation. Mark where I'm not sure of the answer.",
       "dlaczego": "You give a list of services and the form you expect, so you get a ready sheet for checking providers."
     }

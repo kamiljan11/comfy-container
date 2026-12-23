@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona pada przy większym ruchu.",
+      "slabo": "sklep pada, gdy wchodzi dużo ludzi, co z tym zrobić?",
       "lepiej": "Prowadzę sklep, którego strona zawiesza się, gdy ruch jest większy niż zwykle. Wyjaśnij, czy potrzebujemy load balancera. Napisz też pytania do wykonawcy: ile serwerów, jak sprawdzane jest, że działają, i co się dzieje, gdy jeden padnie. Odpowiedź w punktach i prostym językiem.",
       "dlaczego": "Pytania sprawdzają, czy system ma zapas, a nie tylko nazwę."
     },
     {
-      "slabo": "Chcemy uniknąć przerw.",
+      "slabo": "jak aktualizować aplikację, żeby strona się nie wyłączała?",
       "lepiej": "Jestem architektem i chcę, żeby aktualizacja aplikacji nie wyłączała strony. Zaproponuj układ z load balancerem i co najmniej dwoma serwerami, w którym aktualizujemy jeden po drugim. Opisz kroki wdrożenia i co sprawdzać po każdym, w tabeli.",
       "dlaczego": "Cel (brak przerw) wyznacza układ i kroki."
     }

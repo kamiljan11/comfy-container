@@ -8,12 +8,12 @@
   "przyAi": "AI can help with diagnosis, but paste in the message from Search Console, because it cannot look into your account. Test pages often have indexing blocked, so ask it to check whether the block was removed after publishing.",
   "prompty": [
     {
-      "slabo": "Why am I not in Google?",
+      "slabo": "I can't find my site on Google even by name",
       "lepiej": "A month ago I launched the website of my bike repair shop, and I do not see it in any Google results, even when I type the full company name. I built it with AI. Give me a checklist, starting with the simplest: what to check in Search Console, what in the page code and in the robots.txt file. Explain each point so I understand what the result means.",
       "dlaczego": "You describe the symptom and how the site was built, so you get an orderly checklist."
     },
     {
-      "slabo": "Index my page.",
+      "slabo": "Search Console says “Discovered, currently not indexed”, what now?",
       "lepiej": "In Search Console, for one of my URLs I see the status “Discovered, currently not indexed.” It is a page describing one service of my accounting firm, about 250 words long. Explain what this status usually means and give the order of actions: what to improve on the page, and only then ask for a recheck.",
       "dlaczego": "You quote the exact status and describe the page, so the answer is about your case."
     }

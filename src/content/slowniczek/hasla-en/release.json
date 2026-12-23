@@ -8,17 +8,17 @@
   "przyAi": "When AI speeds up writing changes, there are more releases and they are harder to check. Before each one, settle the rollback plan and who checks the changes, instead of shipping everything the agent generated.",
   "prompty": [
     {
-      "slabo": "Put it into production.",
+      "slabo": "The team wants to ship a new app version, what should I check first?",
       "lepiej": "I own an app and the team wants to ship a new version. Before I agree, prepare a release checklist: tests, database backups, rollback plan, message for users. Make the list in the order of execution, with one question for the team at each point.",
       "dlaczego": "You ask for a list with questions, so you have something to check before you agree."
     },
     {
-      "slabo": "(to the software company) When does it go out?",
+      "slabo": "What should I ask the company about releasing new versions?",
       "lepiej": "I want to know the release plan in the project. Prepare questions for the software company: how often versions go out, who approves them, how I will know what changed, and how fast an urgent fix can ship. Seven questions at most, in plain language.",
       "dlaczego": "The questions are aimed at a specific conversation, so they are not generic."
     },
     {
-      "slabo": "What changed?",
+      "slabo": "write a what's new note for customers from this change list",
       "lepiej": "After releasing a new version of the app, I want to tell customers what changed. Below I paste the list of changes from the repository. Turn it into short, clear release notes for ordinary users: new features first, then fixes, no jargon. Ten lines at most.",
       "dlaczego": "You name the audience and the material, so the text is clear to customers."
     }

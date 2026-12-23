@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zdobądź mi linki do strony.",
+      "slabo": "jak zdobyć linki do strony mojej księgarni?",
       "lepiej": "Prowadzę lokalną księgarnię z kawiarnią w Toruniu i mam stronę internetową. Zaproponuj 8 uczciwych sposobów na zdobycie linków do niej od lokalnych stron: portale miejskie, blogi o książkach, stowarzyszenia. Przy każdym napisz, jak się za to zabrać i ile pracy to wymaga. Wskaż pomysły, których unikać, bo wyszukiwarka może uznać je za manipulację.",
       "dlaczego": "Podajesz firmę i miejsce, więc propozycje są lokalne, a prośba o pomysły do uniknięcia chroni przed ryzykiem."
     },
     {
-      "slabo": "Napisz mail o linku.",
+      "slabo": "Napisz maila do blogerki, żeby zalinkowała mój poradnik o ceramice",
       "lepiej": "Jestem właścicielem pracowni ceramiki i napisałem poradnik o pielęgnacji naczyń z gliny. Znalazłem blog lokalnej blogerki o domu, która pisała o podobnym temacie. Napisz do niej krótki, ciepły mail do 100 słów: pochwal konkretny jej wpis (tytuł wstawię sam), zaproponuj, by rzuciła okiem na mój poradnik, i zostaw decyzję jej.",
       "dlaczego": "Dajesz kontekst i ton, więc mail jest osobisty i bez nacisku."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób to samo, ale z kapeluszem.",
+      "slabo": "dodaj kotu na tym obrazku czerwony kapelusz, reszta bez zmian",
       "lepiej": "Wygenerowałem w generatorze obraz kota w fotelu, którego układ mi się podoba, seed to 48213. Przygotuj opis do tego samego obrazu z jedną zmianą: kot ma mieć czerwony kapelusz. Resztę opisu zostaw bez zmian, żebym przy tym samym seedzie zobaczył różnicę wywołaną samym kapeluszem. Podaj gotowy tekst do wklejenia.",
       "dlaczego": "Jedna zmiana przy stałym seedzie pokazuje, co dokładnie zmieniło wynik."
     },
     {
-      "slabo": "Za każdym razem wychodzi inaczej.",
+      "slabo": "jak sprawić, żeby lis na każdym obrazku wyglądał tak samo?",
       "lepiej": "Robię serię ilustracji do bajki dla córki i chcę rysować tego samego lisa w różnych scenach. Wyjaśnij, jak seed pomaga zachować podobieństwo i czego nie gwarantuje. Napisz plan pracy: co zapisywać po każdym udanym obrazie i kiedy zmieniać seed. Jeśli mój generator nie pokazuje seeda, podaj inne sposoby na spójną postać.",
       "dlaczego": "Pytasz o ograniczenia i plan zapisywania, więc dostajesz praktykę, a nie obietnice."
     }

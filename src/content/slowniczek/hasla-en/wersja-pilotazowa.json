@@ -8,12 +8,12 @@
   "przyAi": "A pilot is a good way to test solutions built with AI, because a model can be wrong in cases nobody expected. Before it starts, decide who uses it and how you will know it succeeded.",
   "prompty": [
     {
-      "slabo": "Plan the pilot.",
+      "slabo": "Plan a trial rollout of a new booking system in a hair salon",
       "lepiej": "I run a chain of three hair salons and we're rolling out a new booking system. Plan a pilot in one salon for four weeks. A good result includes: who uses it, what we measure, when we collect feedback, and what will tell us to roll it out to the others. A one-page description for the board.",
       "dlaczego": "You give the scale and the time, so you get a plan with measures of success."
     },
     {
-      "slabo": "What questions for the team?",
+      "slabo": "Write a survey for employees testing a new app",
       "lepiej": "My team is testing a new ordering app in a pilot. I'm a department manager. Write a short survey of 8 questions for employees: what makes work easier, what gets in the way, and whether they would rather go back to the old way. Reason: after the pilot we'll decide whether to extend the rollout to the whole company.",
       "dlaczego": "You give the goal, so the survey helps you make the decision."
     }

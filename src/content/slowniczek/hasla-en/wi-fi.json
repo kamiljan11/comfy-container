@@ -7,12 +7,12 @@
   "przyAi": "AI chat and tools that run in the browser drop the connection on an unstable network, sometimes in the middle of an answer. If the AI keeps stalling, check the network first before you start changing your questions.",
   "prompty": [
     {
-      "slabo": "My internet doesn't work.",
+      "slabo": "why does my picture stutter on video calls and what can I do?",
       "lepiej": "I work from home and during video calls the picture stutters, even though the Wi-Fi indicator shows full signal. The router is in another room. Explain in plain language how to check whether the problem is the Wi-Fi or the line from the provider (for example a speed test over cable and over Wi-Fi). Then suggest the three cheapest changes to try, in order.",
       "dlaczego": "You describe the symptom and the layout of the home, so you get a plan for checking."
     },
     {
-      "slabo": "How do I secure the network in my company?",
+      "slabo": "How do I secure the office Wi-Fi that guests use too?",
       "lepiej": "I have a small office with five people and one Wi-Fi network that guests also log into. Write a simple list of settings that will reduce risk: password, encryption, a separate guest network, router updates. For each point, say where it is usually set, and note that different makers name these options differently.",
       "dlaczego": "You ask for settings and an honest note about differences, so you do not hunt for an option that does not exist."
     }

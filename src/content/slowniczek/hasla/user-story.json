@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób panel dla klienta.",
+      "slabo": "napisz historyjki do panelu klienta firmy sprzątającej",
       "lepiej": "Zamawiam panel dla klientów mojej firmy sprzątającej i chcę go opisać historyjkami użytkownika. Napisz pięć user stories w formie: jako klient chcę … żeby …, każdą z jednym warunkiem ukończenia. Zacznij od zadania pytań o to, co klienci robią dziś mailem i telefonem.",
       "dlaczego": "Prosisz o pytania i stały format, więc historyjki są prawdziwe i spójne."
     },
     {
-      "slabo": "Czy to są dobre wymagania?",
+      "slabo": "Przepisz te techniczne wymagania na zrozumiałe user stories.",
       "lepiej": "Wklejam niżej listę wymagań od wykonawcy, pisaną technicznie. Przepisz każde jako user story: kto, czego chce i po co. Zaznacz te, których nie da się zamienić, bo brakuje celu, i zapytaj mnie o brakujące informacje. Najwyżej jedno zdanie na punkt.",
       "dlaczego": "Brak celu staje się widoczny, więc od razu wiadomo, co dopytać."
     }

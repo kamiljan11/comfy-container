@@ -8,12 +8,12 @@
   "przyAi": "When you introduce a rule the AI is supposed to follow, for example a code check, start with reporting only. After a few days the false alarms show up, and only then do you turn on blocking.",
   "prompty": [
     {
-      "slabo": "Add a rule that blocks changes like this.",
+      "slabo": "how do I add a rule for large changes without blocking yet?",
       "lepiej": "I want to add a rule to the repository that reports changes that are too large in a single file. Introduce it in observe mode: at first it only records violations and blocks nothing. Describe what to collect, for how long, and what we will use to decide on turning blocking on.",
       "dlaczego": "You ask for a criterion for moving on, so the rule will not surprise the team."
     },
     {
-      "slabo": "The rule keeps blocking us for no reason.",
+      "slabo": "my CI rule keeps blocking good changes, what should I do?",
       "lepiej": "Our rule in CI stops many correct changes. I am pasting a few of the latest messages. Suggest how to switch it to observe mode for a week, what data to collect and how to tell real violations from false alarms. Answer with a plan in four steps.",
       "dlaczego": "You give data and a goal, so the plan rests on measurements, not feelings."
     }

@@ -11,18 +11,18 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile kosztuje bilet miesięczny w moim mieście?",
+      "slabo": "sprawdź cenę biletu miesięcznego na autobus w Rzeszowie",
       "lepiej": "Mieszkam w Rzeszowie i chcę znać aktualną cenę biletu miesięcznego komunikacji miejskiej. Skorzystaj z wyszukiwania w sieci, podaj cenę z datą i linkiem do źródła oficjalnego przewoźnika. Jeśli ceny się różnią, wypisz je osobno, najwyżej w trzech zdaniach.",
       "dlaczego": "Prosisz o datę i źródło, więc sam sprawdzisz, czy cena jest aktualna."
     },
     {
-      "slabo": "Jakie są nowe przepisy o urlopach?",
+      "slabo": "Jakie są nowe przepisy o urlopach w tym roku?",
       "lepiej": "Jestem pracownikiem i chcę wiedzieć, czy w tym roku zmieniły się przepisy o urlopach. Sprawdź to w sieci na stronach urzędowych i podaj zmiany z datami wejścia w życie oraz linkami. Rozdziel to, co jest pewne, od tego, co jest tylko zapowiedzią. Prostym językiem.",
       "dlaczego": "Dzielisz fakty od zapowiedzi i żądasz źródeł, więc łatwo ocenić pewność."
     },
     {
-      "slabo": "Czy ta firma jest wiarygodna?",
-      "lepiej": "Chcę zamówić usługę u firmy znalezionej w internecie, której nazwy nie znam. Sprawdź w sieci jej opinie, rejestr firm i strony, na których mogły być ostrzeżenia. Napisz, co znalazłeś, a czego nie udało się potwierdzić, i dołącz linki. Nie oceniaj, czy mam jej zaufać, tylko podaj fakty.",
+      "slabo": "sprawdź mi w internecie firmę, u której chcę zamówić usługę",
+      "lepiej": "Chcę zamówić usługę u firmy znalezionej w internecie, o której wcześniej nie słyszałem: (……). Sprawdź w sieci jej opinie, rejestr firm i strony, na których mogły być ostrzeżenia. Napisz, co znalazłeś, a czego nie udało się potwierdzić, i dołącz linki. Nie oceniaj, czy mam jej zaufać, tylko podaj fakty.",
       "dlaczego": "Prosisz o fakty z linkami, a decyzję zostawiasz sobie."
     }
   ],

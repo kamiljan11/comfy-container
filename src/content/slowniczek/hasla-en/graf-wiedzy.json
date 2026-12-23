@@ -7,12 +7,12 @@
   "przyAi": "A knowledge graph helps AI answer questions about connections, for example who bought what and from whom. Its quality depends on what was entered into it, so ask who fills it in and how errors are checked.",
   "prompty": [
     {
-      "slabo": "Do we need a graph?",
+      "slabo": "Would a knowledge graph be useful for my company?",
       "lepiej": "I have a company with many products, suppliers and customers, and our questions are often about connections, for example who bought a product from a given supplier. Describe in 6 bullet points when a knowledge graph makes sense and when an ordinary database is enough.",
       "dlaczego": "The example questions show what the graph is supposed to do."
     },
     {
-      "slabo": "What should I ask the vendor?",
+      "slabo": "The vendor wants a knowledge graph for our chatbot, what should I ask?",
       "lepiej": "A vendor is offering a knowledge graph for our chatbot. Write 5 questions about where the data comes from, who updates it, how much it costs and how it compares to ordinary RAG.",
       "dlaczego": "The questions compare it with the simpler option."
     }

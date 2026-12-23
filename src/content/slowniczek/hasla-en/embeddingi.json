@@ -8,12 +8,12 @@
   "przyAi": "This is the meaning of a text stored as numbers, which lets AI find matching passages in your documents. Changing the embedding model requires recalculating all the documents, which costs money and time.",
   "prompty": [
     {
-      "slabo": "I want to search for similar documents.",
+      "slabo": "how can we search for similar contracts by meaning rather than words?",
       "lepiej": "We have a few thousand contracts, and people want to find similar ones by meaning, not by words. Explain how to use embeddings for this: what we save, where and how we compare. Describe the steps from file to search result and mark the places where mistakes are easy to make. Do it in seven points, for a programmer with no AI experience.",
       "dlaczego": "You give the goal and the reader's level, so you get a plan that can be carried out."
     },
     {
-      "slabo": "Switch to a newer model.",
+      "slabo": "how do we move to a newer embedding model without breaking search?",
       "lepiej": "Our semantic search runs on embeddings from one model, and we want to move to a newer one. Explain what happens to the numbers already saved and how to make the change without downtime. I want the results not to get worse along the way. Write a migration plan in five steps.",
       "dlaczego": "You ask for a plan with a condition of continuous operation, so the AI accounts for the risk."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI can turn your notes into a plan for the first days and a list of accounts and access to set up. Say who is arriving, for what role and what they should be able to do after a month.",
   "prompty": [
     {
-      "slabo": "Make an onboarding plan.",
+      "slabo": "How do I train a new employee in my online shop?",
       "lepiej": "Next week my first employee starts. She will handle orders in a small online shop and does not know our tools. Prepare a plan for the first five days: what to show her, what access to set up and what small task to give her at the end. A good plan fits on one page.",
       "dlaczego": "The role, the situation and the expected result get you a plan, not a generic list."
     },
     {
-      "slabo": "How do I onboard a client?",
+      "slabo": "write a welcome email to a new website client",
       "lepiej": "I run a small agency and I just signed a contract with a new client for a website. Write a welcome email and a list of things the client needs to give us in the first week (texts, photos, access to the domain). Tone: warm and businesslike, up to 150 words.",
       "dlaczego": "It is clear who writes, to whom and why, so the email is ready to send right away."
     }

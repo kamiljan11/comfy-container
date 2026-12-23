@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz skrypt bash do kopii.",
+      "slabo": "Napisz skrypt, który codziennie kopiuje pliki klientów na drugi dysk",
       "lepiej": "Mam komputer z Linuksem, na którym stoi moja strona, i chcę codziennie o 3:00 kopiować folder z plikami klientów na osobny dysk. Napisz skrypt w Bashu, który to robi, dopisuje datę do nazwy kopii i usuwa kopie starsze niż 14 dni. Wyjaśnij każdą linię prostym językiem i pokaż, jak go najpierw uruchomić na próbnym folderze. Nie programuję.",
       "dlaczego": "Podajesz harmonogram i zasady kasowania oraz prosisz o próbny przebieg, więc skrypt nie usunie niczego przypadkiem."
     },
     {
-      "slabo": "Co robi to polecenie?",
+      "slabo": "czy to polecenie z terminala może mi coś usunąć?",
       "lepiej": "Dostałem od AI polecenie do wklejenia w terminalu i boję się, że coś usunie. Wklejam je niżej. Rozbij je na części, napisz po jednym zdaniu, co robi każda, i powiedz wprost, czy któraś może usunąć lub nadpisać pliki. Jeśli tak, zaproponuj bezpieczniejszą wersję do sprawdzenia na próbnym folderze.",
       "dlaczego": "Prosisz o rozbicie i ostrzeżenie o skutkach przed uruchomieniem."
     }

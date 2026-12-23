@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Przeniesiemy dane z naszego starego programu.",
+      "slabo": "jak przenieść dane ze starego programu do nowego systemu",
       "lepiej": "Stary program mojej firmy eksportuje dane do CSV i chcę przenieść je do nowego systemu. Napisz pytania do wykonawcy: jak wczytacie plik, co zrobicie z błędnymi wierszami i jak sprawdzicie, że liczba rekordów się zgadza. Pytania w punktach, zrozumiałe dla osoby nietechnicznej.",
       "dlaczego": "Pytania o błędne wiersze i kontrolę liczby chronią dane."
     },
     {
-      "slabo": "Czemu dane na stronie są z wczoraj?",
+      "slabo": "czemu na naszej stronie dane są zawsze z wczoraj?",
       "lepiej": "Dane na naszej stronie są zawsze z poprzedniego dnia. Jestem tech leadem i podejrzewam, że wymiana plikowa dzieje się raz na dobę. Opisz, jak sprawdzić częstotliwość wymiany i czy da się ją zastąpić bezpośrednim połączeniem (API). Przedstaw zalety i ryzyka obu rozwiązań.",
       "dlaczego": "Opisujesz objaw i prosisz o porównanie."
     }

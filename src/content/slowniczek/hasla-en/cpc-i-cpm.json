@@ -8,12 +8,12 @@
   "przyAi": "AI will work out from your numbers what one customer costs, but only if you give the budget, clicks and purchases. Ask for several scenarios, because rates change with competition.",
   "prompty": [
     {
-      "slabo": "How much does advertising cost?",
+      "slabo": "should I pay per click or per view to advertise my bakery?",
       "lepiej": "I'm planning to advertise a new bakery on Facebook and Google, with a monthly budget of 1,500 PLN. Explain in plain language the difference between paying per click and per thousand impressions, and tell me when to pick which, given that I want people to come to the shop. At the end, give a small table with three sample rates, marked as examples, so I don't take them for a forecast.",
       "dlaczego": "You give the budget and the goal, so the AI picks a billing method and honestly marks the sample numbers."
     },
     {
-      "slabo": "Work out my cost per customer.",
+      "slabo": "are the ads for my ceramics shop paying off? work it out",
       "lepiej": "I have a ceramics shop. Last month I spent 2,000 PLN on ads, people clicked 1,600 times, and there were 32 orders from the ads. On each order I earn on average 30% of its value. Work out the average cost per click and the cost of one order, then tell me at what average order value the advertising starts to pay off. Show the calculation step by step, so I can repeat it.",
       "dlaczego": "You give the full numbers and ask for the calculation step by step, so you can check it."
     }

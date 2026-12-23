@@ -8,12 +8,12 @@
   "przyAi": "An AI will write product descriptions and suggest a solution, but its answer depends on what you describe: how many products you have, what payments and deliveries. Without that you will get something generic or a store that is too elaborate.",
   "prompty": [
     {
-      "slabo": "I want an online store, how do I make one?",
+      "slabo": "How do I start an online candle shop if I'm not technical?",
       "lepiej": "I sell handmade candles, I have about 40 products and no technical knowledge. I want a store where the customer pays by card or BLIK, a Polish mobile payment method, and where I set delivery to a parcel locker. Compare a ready platform with a WordPress plugin for monthly costs and work on my side. Write it in plain language in a table and say which option you would pick for me.",
       "dlaczego": "You give the scale and the needs, so you get a comparison fitted to you."
     },
     {
-      "slabo": "Write product descriptions for the store.",
+      "slabo": "write shop descriptions for these three coffees",
       "lepiej": "I run an online coffee store. Below I paste the names and features of three products. Write a description of each in 3-4 sentences, for a person buying coffee as a gift who knows nothing about roasting. Warm tone, no exaggeration. Before you start, ask what is missing.",
       "dlaczego": "You know who you are writing for, so the descriptions have the right tone and length."
     }

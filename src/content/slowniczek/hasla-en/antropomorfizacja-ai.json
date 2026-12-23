@@ -8,12 +8,12 @@
   "przyAi": "When AI writes “I understand” or “I'm sorry”, that is a ready-made form of a sentence, not proof that it feels anything. A confident tone proves nothing either, so check dates, amounts and regulations in a source.",
   "prompty": [
     {
-      "slabo": "Is the AI mad at me?",
+      "slabo": "why does it feel like AI has moods?",
       "lepiej": "I talk to AI every day and sometimes I feel it has moods. Explain in 5 sentences why it seems that way and what AI really does not feel. Use plain language, with no jargon.",
       "dlaczego": "You describe the problem and ask for plain language, so you get an explanation for a non-expert."
     },
     {
-      "slabo": "How do I talk to my child about AI?",
+      "slabo": "My child says AI is their friend, how do I explain it?",
       "lepiej": "My 9-year-old says AI is their friend. Suggest how to explain in 4 sentences that AI writes like a person but does not feel. Keep the tone warm and do not scare the child.",
       "dlaczego": "You give the age and the tone, so the answer fits the audience."
     }

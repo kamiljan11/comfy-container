@@ -8,17 +8,17 @@
   "przyAi": "A fraudster can now write a message with no mistakes or fake a familiar voice. When someone asks for money, a code or a password, confirm it through a second channel, for example by calling a number you know yourself.",
   "prompty": [
     {
-      "slabo": "I got a text from the bank.",
+      "slabo": "got a text saying my account will be blocked, is it a scam?",
       "lepiej": "I got a text saying my account will be blocked if I do not click a link. I'm pasting its text below. Judge whether it looks like a scam, point out three warning signs and tell me what to do now. In plain language, at most six sentences. I'm not clicking anything.",
       "dlaczego": "You paste the text and ask for warning signs, so you learn to recognize scams."
     },
     {
-      "slabo": "Someone is calling who sounds like my son.",
+      "slabo": "Someone called with my son's voice asking for money, what now?",
       "lepiej": "Someone called with a voice similar to my son's and asked for a quick transfer. Before I do anything, explain how to check whether it is really him, for example with a family password or by calling back a known number. Prepare short instructions that I will print and give to my grandmother. Large print, five points.",
       "dlaczego": "It is clear who the instructions are for, so it has the right form."
     },
     {
-      "slabo": "Is this link safe?",
+      "slabo": "got an email about a parcel with a link, should I click?",
       "lepiej": "I got an email with a link to a supposed package. I'm pasting the whole email with the sender's address below. Point out what looks suspicious and tell me how to safely check whether the package exists, without clicking. Answer with a list of steps, at most five.",
       "dlaczego": "You give the material and the ban on clicking, so the steps are safe."
     }

@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Podajcie cenę za całość.",
+      "slabo": "jak poprosić software house o stałą cenę za aplikację?",
       "lepiej": "Chcę zamówić w software housie aplikację do zamówień i potrzebuję ceny stałej, żeby nie przekroczyć budżetu. Pomóż mi napisać zapytanie, które opisuje zakres, czego chcę i czego nie, oraz prosi o cenę fixed price z listą założeń. Zależy mi, żeby późniejsze zmiany nie były zaskoczeniem. Najwyżej jedna strona.",
       "dlaczego": "Cel i ryzyko są nazwane, więc zapytanie wymusza jasny zakres."
     },
     {
-      "slabo": "Czemu to dodatkowo płatne, skoro mamy stałą cenę?",
+      "slabo": "mamy stałą cenę, a doliczają za dodatkowy ekran, mogą tak?",
       "lepiej": "Mamy umowę fixed price, a wykonawca doliczył opłatę za dodatkowy ekran, o który poprosiłem w trakcie. Wklejam niżej zapis zakresu z umowy. Sprawdź, czy ta prośba mieści się w zakresie, i napisz uprzejmego maila z pytaniem o podstawę. Ton spokojny, najwyżej sześć zdań.",
       "dlaczego": "Materiał z umowy i ton maila są podane, więc AI nie zgaduje zakresu."
     }

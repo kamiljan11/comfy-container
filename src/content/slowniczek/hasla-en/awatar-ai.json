@@ -8,12 +8,12 @@
   "przyAi": "Write the text for an avatar for the ear, in short sentences, because it will be read word for word. Get consent from the person whose face or voice you clone, and label the video as made with AI.",
   "prompty": [
     {
-      "slabo": "Write a text for a video.",
+      "slabo": "Write a script for a training video about lifting heavy things safely",
       "lepiej": "I am making a 90-second training video for new warehouse employees, which an AI avatar will read. Write the script in plain language, in short sentences, split into scenes of 10 to 15 seconds, with pauses marked in brackets. Topic: rules for lifting heavy loads safely. End with one quiz question.",
       "dlaczego": "You give the length, tone and form, so the script works when read aloud."
     },
     {
-      "slabo": "Make an avatar of me.",
+      "slabo": "how do I make an avatar with my face for videos?",
       "lepiej": "I want an AI avatar with my own likeness for videos on social media. Prepare an eight-point checklist: what to record as a sample, what to check in the tool's terms (who has access to my likeness, how to delete it) and how to label the video for viewers.",
       "dlaczego": "You ask for a list with a set number of points that covers privacy and labeling, so you will not miss important things."
     }

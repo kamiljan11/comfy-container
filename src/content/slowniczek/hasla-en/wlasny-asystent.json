@@ -8,12 +8,12 @@
   "przyAi": "In the instructions, put the role, the audience, the tone, the form of the answer, and the situations in which the assistant should ask a question. Do not upload files with personal data if the settings and sharing are not clear.",
   "prompty": [
     {
-      "slabo": "Make me an email assistant.",
+      "slabo": "help me make an assistant that answers patients' emails",
       "lepiej": "I run a physiotherapy practice and I answer patients' emails about appointments and prices. I want to create a custom assistant that writes such replies in my style: polite, short, with no medical promises. Write the text of its instructions, including when it should ask instead of guessing, and add two sample replies so I can check the tone.",
       "dlaczego": "You get instructions with a role, a tone and limits, and the examples let you test them right away."
     },
     {
-      "slabo": "What should I upload to a custom assistant?",
+      "slabo": "Which files should I upload so an assistant answers shop customers well?",
       "lepiej": "I want a custom assistant that answers my shop's customers according to the terms and the price list. Suggest which files to upload, how to prepare them (short, current, without customer data) and how to check that the assistant does not make up prices. Propose five test questions, including one whose answer is not in the files.",
       "dlaczego": "You ask for a test plan with a question that has no answer, which quickly shows making things up."
     }

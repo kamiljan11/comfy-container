@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak podpisać umowę online?",
+      "slabo": "jak podpisać umowę na stronę bez drukowania?",
       "lepiej": "Podpisuję umowę na stronę internetową z software house'em z innego miasta i chcę zrobić to bez drukowania. Wyjaśnij prostym językiem różnicę między podpisem zwykłym, zaawansowanym, kwalifikowanym i zaufanym oraz kiedy który wystarcza w umowie między dwiema firmami. Dopisz pytania, które powinienem zadać prawnikowi przed wyborem.",
       "dlaczego": "Prosisz o różnice i pytania do prawnika, więc dostajesz mapę, a nie gotowy werdykt."
     },
     {
-      "slabo": "Czy podpis ze skanu jest ważny?",
+      "slabo": "czy wystarczy, że podpiszę umowę i odeślę skan?",
       "lepiej": "Wykonawca przysłał umowę w PDF i prosi o podpisanie i odesłanie skanu. Opisz, co w takiej sytuacji realnie oznacza ważność umowy, czym skan podpisu różni się od podpisu elektronicznego i jakie ryzyko wynika z braku kwalifikowanego podpisu. Pisz dla osoby nietechnicznej i zaznacz, co zależy od rodzaju umowy.",
       "dlaczego": "Prosisz o ryzyko i zastrzeżenie od rodzaju umowy, więc odpowiedź nie jest uproszczona do tak lub nie."
     }

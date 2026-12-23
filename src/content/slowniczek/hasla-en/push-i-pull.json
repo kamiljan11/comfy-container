@@ -8,12 +8,12 @@
   "przyAi": "A coding agent can run git push by itself, so before you allow it, check which branch and which repository it will send the changes to. Ask for a summary of the commits before sending.",
   "prompty": [
     {
-      "slabo": "Send this to GitHub.",
+      "slabo": "How do I send my website changes to GitHub?",
       "lepiej": "With AI's help I changed a few files on my website and I want to send them to GitHub. I'm working on the branch 'contact-fixes' and want to send it without touching the main branch. First show me which files changed and what the commit contains, then give me the push commands. At the end, tell me how to check on GitHub that the change arrived.",
       "dlaczego": "You name the branch and ask for a check before sending, so the change does not land in the wrong place."
     },
     {
-      "slabo": "Git won't let me send it.",
+      "slabo": "git push keeps getting rejected, what do I do?",
       "lepiej": "When I run git push I get a message that the push was rejected because the remote branch has changes I don't have locally. I paste it below. Explain in plain language why this happens, and show me the safe steps: first fetch the other changes, then push again, without overwriting anyone's work.",
       "dlaczego": "The pasted message and the request for safe steps reduce the risk of overwriting other people's work."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Która oferta tańsza?",
+      "slabo": "Mam dwie oferty z różnymi stawkami za godzinę, która lepsza?",
       "lepiej": "Mam dwie oferty na aplikację. Pierwsza: 180 zł za godzinę i 300 godzin. Druga: 220 zł za godzinę i 220 godzin. Policz łączny koszt netto obu i wypisz, czego z samych liczb nie wiem: co obejmują godziny, czy ceny to netto, kto bierze ryzyko, gdy godzin będzie więcej. Podaj pytania do wykonawców.",
       "dlaczego": "Podajesz liczby i prosisz o niewiadome, więc nie oceniasz samą stawką."
     },
     {
-      "slabo": "Czemu różne stawki?",
+      "slabo": "czemu programista, tester i kierownik projektu mają różne stawki?",
       "lepiej": "W ofercie widzę różne stawki dla programisty, testera i kierownika projektu. Prowadzę małą firmę i zamawiam to po raz pierwszy. Wyjaśnij prostym językiem, skąd biorą się różnice, ile osób każdej roli zwykle jest potrzebnych w małym projekcie i o co zapytać, żeby nie płacić za pracę, której nie potrzebuję.",
       "dlaczego": "Opisujesz swoją sytuację, więc wyjaśnienie dotyczy małego projektu."
     }

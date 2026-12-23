@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Sprawdź, czy aplikacja jest gotowa.",
+      "slabo": "Jak przetestować z pracownikami nową aplikację do zamawiania materiałów?",
       "lepiej": "Software house skończył aplikację do zamawiania materiałów dla mojej firmy budowlanej i chcę zrobić UAT z trzema pracownikami. Przygotuj scenariusze testów: pięć zadań, które mają wykonać, z oczekiwanym wynikiem. Zależy mi, żeby każdy scenariusz miał jedno zdanie opisu i miejsce na uwagę.",
       "dlaczego": "Prosisz o scenariusze z oczekiwanym wynikiem, więc testerzy wiedzą, co sprawdzają."
     },
     {
-      "slabo": "Jak zebrać uwagi od testerów?",
+      "slabo": "posortuj uwagi pracowników po testach aplikacji",
       "lepiej": "Po UAT mam dwadzieścia uwag od pracowników i część to błędy, a część życzenia. Wklejam je niżej. Posortuj je na: błąd blokujący, błąd drobny, nowa funkcja. Dla błędów blokujących dodaj proponowaną pilność. Wynik w tabeli, którą przekażę ekipie.",
       "dlaczego": "Prosisz o podział błąd kontra życzenie, więc ekipa wie, co jest w umowie."
     }

@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Gdzie trzymać zdjęcia?",
+      "slabo": "Jak trzymać zdjęcia od klientów na S3, żeby nikt obcy nie widział?",
       "lepiej": "Buduję aplikację, w której klienci wgrywają zdjęcia, i nie chcę trzymać ich na serwerze. Zaproponuj użycie S3: opisz, jak zorganizować folder, nadać uprawnienia i generować czasowe linki do pobrania. Zależy mi, żeby cudze zdjęcia nie były publiczne, więc dodaj listę ustawień bezpieczeństwa.",
       "dlaczego": "Podajesz wymóg prywatności, więc ustawienia są dopasowane."
     },
     {
-      "slabo": "Rachunek za S3 rośnie.",
+      "slabo": "czemu rachunek za S3 tak urósł i jak go obniżyć?",
       "lepiej": "Rachunek za S3 wzrósł dwa razy i nie wiem dlaczego. Wskaż, gdzie w panelu sprawdzić, co generuje koszty: miejsce, żądania czy transfer. Podaj trzy sposoby na obniżenie rachunku, od najprostszego, i przy każdym napisz, co ryzykujemy.",
       "dlaczego": "Prosisz o ryzyko przy każdej oszczędności, więc nie psujesz niczego przy okazji."
     },
     {
-      "slabo": "Plik jest publiczny, a nie powinien.",
+      "slabo": "faktury klientów na S3 są widoczne publicznie, co robić?",
       "lepiej": "W naszym koszyku S3 odkryłem, że część faktur klientów jest dostępna publicznie. Podaj kroki naprawy: zablokować dostęp, sprawdzić logi dostępu i zmienić politykę. Zależy mi na kolejności, w jakiej to zrobić, bo sprawa jest pilna, i na liście rzeczy do zgłoszenia zespołowi.",
       "dlaczego": "Prosisz o kolejność działań, więc w pilnej sytuacji nie improwizujesz."
     }

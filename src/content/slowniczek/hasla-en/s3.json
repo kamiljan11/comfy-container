@@ -8,17 +8,17 @@
   "przyAi": "When you build a program with files, AI often suggests such storage. Ask for private files and access only for logged-in users, because badly configured storage can be public, and heavy traffic also costs money.",
   "prompty": [
     {
-      "slabo": "Where do I keep photos?",
+      "slabo": "How do I keep customer photos on S3 so strangers can't see them?",
       "lepiej": "I am building an app where customers upload photos, and I do not want to keep them on the server. Suggest using S3: describe how to organize folders, set permissions and generate time-limited download links. I care that other people's photos are not public, so add a list of security settings.",
       "dlaczego": "You state the privacy requirement, so the settings fit it."
     },
     {
-      "slabo": "My S3 bill is growing.",
+      "slabo": "why did my S3 bill go up so much and how to lower it?",
       "lepiej": "My S3 bill doubled and I do not know why. Tell me where in the dashboard to check what generates the costs: storage, requests or data transfer. Give three ways to lower the bill, starting with the simplest, and for each one say what we risk.",
       "dlaczego": "You ask for the risk of each saving, so you do not break anything along the way."
     },
     {
-      "slabo": "A file is public and should not be.",
+      "slabo": "customer invoices on S3 are publicly visible, what do I do?",
       "lepiej": "In our S3 bucket I found that some customer invoices are publicly available. Give the steps to fix it: block access, check access logs and change the policy. I care about the order to do it in, because this is urgent, and about a list of things to report to the team.",
       "dlaczego": "You ask for the order of actions, so you do not improvise in an urgent situation."
     }

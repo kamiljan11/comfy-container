@@ -33,6 +33,16 @@ describe("slowniczek entries (hasla/*.json)", () => {
   it("a better prompt is never the same as the weak one", () => {
     for (const e of ENTRIES) for (const p of e.prompty) expect(p.lepiej).not.toBe(p.slabo);
   });
+
+  it("a weak prompt is about as long as what people really type (docs/slowniczek/recipe.md)", () => {
+    const words = (text: string) => text.split(/\s+/).length;
+    const all = ENTRIES.flatMap((e) => e.prompty.map((p) => ({ slug: e.slug, text: p.slabo })));
+    expect(all.filter((p) => words(p.text) < 4 || words(p.text) > 20)).toEqual([]);
+    const lengths = all.map((p) => words(p.text)).sort((a, b) => a - b);
+    const median = lengths[Math.floor(lengths.length / 2)];
+    expect(median).toBeGreaterThanOrEqual(8);
+    expect(median).toBeLessThanOrEqual(10);
+  });
 });
 
 describe("parseEntries", () => {

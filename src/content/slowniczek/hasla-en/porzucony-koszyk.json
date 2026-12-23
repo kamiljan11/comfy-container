@@ -8,12 +8,12 @@
   "przyAi": "AI will write a series of reminders and help you think about why customers leave. The causes in your own shop come from the data you give it, because without data it guesses.",
   "prompty": [
     {
-      "slabo": "How do I win customers back?",
+      "slabo": "why do people add jewellery to the cart and not buy?",
       "lepiej": "I have an online shop selling handmade jewelry, about 40 orders a month. In the data I see that many people reach the cart and leave at the delivery step. Suggest three possible causes and a simple way to check each, then write one reminder email to people who agreed to receive messages: up to 80 words, warm, no pressure.",
       "dlaczego": "You give data from observation, so the AI looks for causes in your shop, not general ones."
     },
     {
-      "slabo": "Write an email about the cart.",
+      "slabo": "write emails to customers who left plants in the cart",
       "lepiej": "Write a series of two abandoned cart reminder emails for my houseplant shop. The first after one hour, the second after two days. In the second I want to offer free delivery, but only after I check whether the margin allows it, so leave a field to fill in there. Put an unsubscribe link at the end of each email, and make the subject lines sound friendly.",
       "dlaczego": "You give a schedule and a business condition, so the series fits the shop."
     }

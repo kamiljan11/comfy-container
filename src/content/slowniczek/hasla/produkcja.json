@@ -11,17 +11,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wrzućcie to od razu na stronę.",
+      "slabo": "Napisz do firmy, żeby pokazali mi zmianę przed wrzuceniem na stronę",
       "lepiej": "Zamawiamy zmianę w formularzu zamówień na stronie sklepu. Zależy mi, żeby klienci nie zobaczyli niedokończonej wersji. Napisz do software housu prośbę, żeby najpierw pokazali zmianę na wersji testowej, dali mi dzień na sprawdzenie, a dopiero potem wdrożyli na produkcję. Uprzejmie, do pięciu zdań.",
       "dlaczego": "Określasz kolejność kroków, więc wersja klientów jest chroniona."
     },
     {
-      "slabo": "Coś się zepsuło u klientów.",
+      "slabo": "Klientom nie otwiera się koszyk w sklepie, co mam teraz robić?",
       "lepiej": "Klienci zgłaszają, że na produkcji nie otwiera się koszyk. Zależy mi, żeby szybko ustalić przyczynę, nie psując niczego więcej. Zaproponuj plan: co sprawdzić w pierwszej kolejności, kiedy cofnąć ostatnią zmianę i co przekazać klientom. Pięć punktów, krótko.",
       "dlaczego": "Prosisz o plan z kolejnością i komunikacją, więc działasz spokojnie, nie chaotycznie."
     },
     {
-      "slabo": "Przetestuj na prawdziwych danych.",
+      "slabo": "Jak przetestować import zamówień, żeby nie popsuć danych klientów?",
       "lepiej": "Chcę przetestować nowy import zamówień. Zależy mi, żeby nie ruszyć danych klientów na produkcji. Zaproponuj, jak przygotować kopię lub dane testowe podobne do prawdziwych i jak bezpiecznie uruchomić import. Podaj kroki i na co uważać. Do sześciu punktów.",
       "dlaczego": "Cel ochrony danych jest nazwany, więc test nie zaszkodzi produkcji."
     }

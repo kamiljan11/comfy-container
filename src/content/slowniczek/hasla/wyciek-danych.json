@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Dostałem mail o wycieku.",
+      "slabo": "wyciekło moje hasło ze sklepu internetowego, co teraz?",
       "lepiej": "Dostałem wiadomość, że z serwisu zakupowego wyciekły adresy e-mail i hasła klientów, a ja mam tam konto. Hasło mam podobne na kilku stronach. Ułóż plan na dziś w pięciu krokach, od najważniejszego: co zmienić, co włączyć i na co uważać przez kolejne tygodnie. Pisz prosto, bez żargonu.",
       "dlaczego": "Podajesz, że hasło powtarza się w kilku miejscach, więc kroki są dopasowane do realnego ryzyka."
     },
     {
-      "slabo": "Pracownik wysłał plik do złej osoby.",
+      "slabo": "pracownica wysłała dane klientów na zły adres, co mam zrobić?",
       "lepiej": "Prowadzę biuro rachunkowe. Pracownica wysłała plik z danymi klientów na zły adres. Pomóż mi przygotować plan na pierwsze 72 godziny: kogo powiadomić, co zapisać i co ustalić o zakresie danych. Wyjaśnij, od czego zależy obowiązek zgłoszenia. Zaznacz, w których miejscach muszę skonsultować się z prawnikiem.",
       "dlaczego": "Prosisz o plan z czasem i granicą kompetencji AI, więc nie zastępujesz porady prawnej."
     }

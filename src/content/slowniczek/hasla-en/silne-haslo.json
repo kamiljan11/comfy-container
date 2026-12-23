@@ -8,12 +8,12 @@
   "przyAi": "Do not paste your passwords into a chat, even to “check the strength”. Ask the AI for the rules and for a pattern for a memorable phrase, but generate the actual password in a password manager.",
   "prompty": [
     {
-      "slabo": "Think of a password for me.",
+      "slabo": "Help me come up with a good email password",
       "lepiej": "I want to set a new password for my email and I do not know how to come up with one. Explain what makes a password strong and describe how to build a memorable phrase from a few random words. Do not give me a ready password to use, because I do not want to use something generated in a chat. Add how to turn on two-factor authentication.",
       "dlaczego": "You ask for a method, not a ready password, so nothing sensitive appears in the chat."
     },
     {
-      "slabo": "What password rules for a company?",
+      "slabo": "what password rules should a small company bring in?",
       "lepiej": "I run a company with eight employees and I want to write a simple password policy. Propose five rules based on current guidelines (length, uniqueness, password manager, second factor, change after a leak) and add one sentence of reasoning to each. Write so that anyone who does not know IT can understand.",
       "dlaczego": "You ask for a reason with every rule, so people know why to follow them."
     }

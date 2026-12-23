@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Za każdym razem inna odpowiedź.",
+      "slabo": "napisz mi kilka haseł reklamowych dla piekarni",
       "lepiej": "Piszę z czatem hasła reklamowe dla mojej piekarni i za każdym razem dostaję coś innego, a ja chcę wybrać z szerszej puli. Zaproponuj dziesięć haseł, każde w innym tonie: ciepłe, zabawne, eleganckie. Najwyżej osiem słów na hasło. Zależy mi na różnorodności, a nie na jednym wariancie.",
       "dlaczego": "Wykorzystujesz losowość, prosząc o wiele różnych wariantów naraz."
     },
     {
-      "slabo": "Chcę zawsze to samo.",
+      "slabo": "Czemu na to samo pytanie dajesz różne odpowiedzi i jak to ograniczyć?",
       "lepiej": "Używam czatu, żeby streszczać zgłoszenia klientów w stałym układzie. Wyjaśnij, dlaczego odpowiedzi różnią się przy tym samym poleceniu, i napisz polecenie, które da maksymalnie powtarzalny wynik: stały szablon z trzema nagłówkami i najwyżej dwoma zdaniami pod każdym.",
       "dlaczego": "Sztywny szablon ogranicza wpływ losowości, więc wyniki są podobne."
     }

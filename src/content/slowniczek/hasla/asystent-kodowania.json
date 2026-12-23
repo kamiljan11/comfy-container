@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw mi ten błąd.",
+      "slabo": "po kliknięciu „Zapisz” wyskakuje błąd 500, pomóż naprawić",
       "lepiej": "Pracuję nad stroną rezerwacji w Next.js i po kliknięciu „Zapisz” dostaję błąd 500. Poniżej wklejam komunikat i plik z formularzem. Znajdź przyczynę, zaproponuj najmniejszą poprawkę i wyjaśnij, co zmieniasz i dlaczego. Powiedz, jak mam sprawdzić, że działa. Nie zmieniaj plików poza tym formularzem.",
       "dlaczego": "Dajesz kontekst, granice zmian i sposób sprawdzenia."
     },
     {
-      "slabo": "Który asystent kodowania wybrać?",
+      "slabo": "Który asystent do kodowania będzie dobry dla kogoś, kto nie programuje?",
       "lepiej": "Jestem właścicielem małej firmy, nie programistą, ale chcę zbudować z AI proste narzędzie wewnętrzne do rozliczeń. Porównaj rodzaje asystentów kodowania: tych w edytorze i tych w terminalu. Powiedz, który jest łatwiejszy dla początkującego, jakie jest ryzyko, że zepsuje projekt, i jak się przed tym chronić (kopie, git). Nie podawaj cen, tylko wskaż, gdzie je sprawdzić.",
       "dlaczego": "Wskazujesz poziom wiedzy i obawę, a ceny sprawdzasz u dostawców, bo szybko się zmieniają."
     }

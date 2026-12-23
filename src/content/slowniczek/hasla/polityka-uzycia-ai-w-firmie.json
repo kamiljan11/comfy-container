@@ -16,12 +16,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Napisz politykę AI dla firmy.",
+      "slabo": "jakie zasady korzystania z AI wprowadzić w firmie?",
       "lepiej": "W naszej firmie dwanaście osób używa czatów AI do maili, ofert i analiz, a nikt nie ustalił zasad. Napisz jednostronicową politykę użycia AI prostym językiem: dozwolone narzędzia, czego nie wklejamy, kto sprawdza wyniki, kogo pytać o wątpliwość. Zostaw w nawiasach miejsca do uzupełnienia, bo konkretne narzędzia ustalimy na spotkaniu.",
       "dlaczego": "Podajesz skalę i potrzeby firmy i prosisz o miejsca do uzupełnienia, więc dostajesz użyteczny szkic."
     },
     {
-      "slabo": "Klient pyta o nasze zasady AI.",
+      "slabo": "Klient pyta, czy używamy AI na jego danych, co odpisać?",
       "lepiej": "Klient przysłał pytanie, czy używamy AI przy jego danych i jakie mamy zasady. U nas AI jest używane tylko do szkiców tekstów, bez danych osobowych klientów, a wyniki sprawdza człowiek. Napisz szkic odpowiedzi w trzech akapitach, bez obietnic, których nie potrafimy udokumentować. Zaznacz, które zdania trzeba potwierdzić w polityce.",
       "dlaczego": "Opisujesz fakty i zakazujesz nieudokumentowanych obietnic, więc odpowiedź da się obronić."
     }

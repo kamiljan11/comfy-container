@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Opisz to zdjęcie.",
+      "slabo": "napisz tekst alternatywny do zdjęcia pokoju w pensjonacie",
       "lepiej": "Prowadzę pensjonat w Bieszczadach i wstawiam na stronę zdjęcia pokoi. Zdjęcie, które załączam, pokazuje pokój z drewnianym łóżkiem i oknem na las. Napisz tekst alternatywny do 120 znaków dla osoby niewidomej: co widać i jaki jest nastrój. Pomiń słowa „zdjęcie” i „obraz”, bo czytnik sam informuje, że to obrazek.",
       "dlaczego": "Podajesz cel, limit i powód reguły, więc opis jest użyteczny dla czytnika."
     },
     {
-      "slabo": "Dodaj opisy do zdjęć.",
+      "slabo": "zrób opisy alternatywne do zdjęć ceramiki w sklepie",
       "lepiej": "Mam sklep z ceramiką i 40 zdjęć produktów. Wklejam listę nazw plików wraz z nazwą i kolorem każdego produktu. Przygotuj do każdego krótki tekst alternatywny w formie tabeli: nazwa pliku, opis. Opisz kształt, kolor i zastosowanie, opierając się tylko na podanych danych. Zaznacz te, przy których potrzebujesz zobaczyć zdjęcie.",
       "dlaczego": "Dajesz dane i format tabeli, więc łatwo sprawdzić każdy opis."
     }

@@ -7,17 +7,17 @@
   "przyAi": "If you want AI to answer from your company's data, that data must be organized and up to date. Even a good model gives a wrong result when it gets a mess, so fix the sources first.",
   "prompty": [
     {
-      "slabo": "Reports show different numbers.",
+      "slabo": "why don't the shop sales and the accounting figures match?",
       "lepiej": "I run a shop, and the sales in the shop panel differ from the sales in the accounting program by a few percent. Describe the most common reasons for such differences and the questions to ask a data engineer: where the data is copied, when it is changed and which source is reliable. Answer in bullet points, in plain language.",
       "dlaczego": "You describe the situation and ask for questions for a specialist, so you get a plan for the conversation."
     },
     {
-      "slabo": "We want a chatbot built on our data.",
+      "slabo": "How do we collect data from company documents for a chatbot?",
       "lepiej": "We have documents in three places and want a chatbot that answers customers based on them. Prepare a plan for collecting the data: the sources, how often to refresh them, how to remove duplicates and who is responsible for what. Put it in a table so I can pass it to a data engineer.",
       "dlaczego": "The format and the recipient are clear, so the plan can be used."
     },
     {
-      "slabo": "Build us a data warehouse.",
+      "slabo": "do we need the data warehouse our contractor is proposing?",
       "lepiej": "A contractor proposed a data warehouse, but I do not know if we need one. Before you suggest anything, ask me what business questions the reports should answer, which systems the data comes from and what we fix by hand today. Only then judge whether a warehouse makes sense.",
       "dlaczego": "The AI asks questions first, so the recommendation rests on facts."
     }

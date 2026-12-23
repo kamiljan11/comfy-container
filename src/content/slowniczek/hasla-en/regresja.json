@@ -8,17 +8,17 @@
   "przyAi": "When AI fixes one place, it can break another that worked before. After every major change, run the tests or check the key paths, and if there are no tests, ask AI to write them.",
   "prompty": [
     {
-      "slabo": "Login doesn't work now, and I didn't touch it.",
+      "slabo": "login stopped working after yesterday's release, what could have broken it?",
       "lepiej": "After yesterday's release, login stopped working in my app, though nobody changed it. I paste a list of changes from the last two days below. Point out which one most likely caused the regression, and propose a test that will catch it in the future. First the hypothesis, then the test.",
       "dlaczego": "You give the list of changes, so AI narrows down the culprit and proposes a test for the future."
     },
     {
-      "slabo": "(to the software company) The fix broke something.",
+      "slabo": "Write to the software company that PDF export broke after their fix",
       "lepiej": "Write a message to the software company: after the last fix, the PDF export stopped working, though it worked a week ago. Ask them to repair it, to name the cause and to add a test that guards against it. Matter-of-fact, four sentences at most.",
       "dlaczego": "You ask for a guarding test, so the same bug does not come back."
     },
     {
-      "slabo": "Add a feature.",
+      "slabo": "Add a date filter to the app, just don't break anything",
       "lepiej": "I want to add a date filter to the app. I want to make sure nothing else breaks along the way. Before you start, list the features that may be affected and propose checking them after the change. Then add the filter and run those checks.",
       "dlaczego": "You ask for the risk before the change and the checks after it, so a regression shows up right away."
     }

@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Postaw mi aplikację na VPS.",
+      "slabo": "Jak uruchomić moją aplikację na VPS?",
       "lepiej": "Mam małą aplikację do zapisów na zajęcia, zrobioną z pomocą AI, i wynająłem najtańszy VPS z Linuksem. Nie jestem administratorem. Opisz krok po kroku, jak ją tam uruchomić, i dołącz podstawowe zabezpieczenie serwera (logowanie kluczem, zapora). Dobry wynik to numerowana lista z poleceniami i wyjaśnieniem, po co każde.",
       "dlaczego": "Podanie poziomu i prośba o zabezpieczenia dają instrukcję, którą da się wykonać i która nie zostawia serwera otwartego."
     },
     {
-      "slabo": "VPS czy zwykły hosting?",
+      "slabo": "czy dla sklepu na WordPressie lepszy VPS czy zwykły hosting?",
       "lepiej": "Prowadzę stronę sklepu na WordPressie z około 200 odwiedzinami dziennie i myślę o przejściu na VPS. Porównaj dla mojego przypadku hosting współdzielony, zarządzany hosting WordPressa i VPS pod kątem ceny, pracy po mojej stronie i ryzyka. Zakończ rekomendacją.",
       "dlaczego": "Konkretny ruch i potrzeba decyzji prowadzą do porównania dopasowanego do sytuacji."
     }

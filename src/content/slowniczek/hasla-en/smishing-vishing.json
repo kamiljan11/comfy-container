@@ -8,12 +8,12 @@
   "przyAi": "AI can help you judge a suspicious text or a recording of a call, but it cannot confirm who is calling. Paste the message without your personal data. Agree on a family password in case of a call asking for money.",
   "prompty": [
     {
-      "slabo": "Is this text a scam?",
+      "slabo": "I got a text asking for a parcel fee, is it a scam?",
       "lepiej": "I got a text from a supposed courier with a link to pay a 1.50 PLN fee for a parcel. I am not expecting any package right now. I am pasting the text below without the number. Tell me how to recognize the scam and what to do if I already clicked the link. Write briefly and calmly.",
       "dlaczego": "You describe the situation and ask for a next step in case you clicked, so you know right away what to do."
     },
     {
-      "slabo": "How do I warn my parents?",
+      "slabo": "How do I warn my elderly parents about fake bank calls?",
       "lepiej": "My parents are over seventy and are often called by people claiming to be from a bank or the police. Write a one-page cheat sheet I can print: four rules in large type and plain language, with no IT words. Add a sentence saying that a voice on the phone can be cloned by AI, and what to do then.",
       "dlaczego": "You name the reader and the format, so the cheat sheet is ready to print."
     }

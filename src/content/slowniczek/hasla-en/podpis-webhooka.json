@@ -8,12 +8,12 @@
   "przyAi": "AI that writes payment handling can accept every notification without checking the sender. Ask for signature verification explicitly and check that the code rejects a message with a wrong signature.",
   "prompty": [
     {
-      "slabo": "Receive a webhook from payments.",
+      "slabo": "Write code that receives a paid order webhook",
       "lepiej": "I am a developer at a shop and our payment provider sends a webhook about a paid order. Write an endpoint that checks the HMAC signature from the header and rejects requests with a wrong signature. I need to be sure a forged webhook never marks an order as paid, so add a test with a wrong signature.",
       "dlaczego": "You state the threat and ask for a test, so the signature is truly checked."
     },
     {
-      "slabo": "The signature does not match.",
+      "slabo": "the webhook signature doesn't match, find the bug in my code",
       "lepiej": "My webhook signature check returns an error even though the requests are genuine. I am pasting the code and a sample request below. Find the cause, for example a changed body format or a wrong secret, and show the fix. Also explain why the signature must be calculated from the raw body.",
       "dlaczego": "You ask for the cause and an explanation, so you avoid the same mistake next time."
     }

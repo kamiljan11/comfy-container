@@ -8,12 +8,12 @@
   "przyAi": "After pasting code from a chat, a syntax error often comes from a cut-off answer or from code mixed with explanation. Paste the whole message and the area around the indicated line into the AI, not only “it does not work”.",
   "prompty": [
     {
-      "slabo": "It does not work, there is an error.",
+      "slabo": "I pasted your code and I get a SyntaxError, what is wrong?",
       "lepiej": "I pasted into a file the code you gave me earlier, and the program stops with the message “SyntaxError: Unexpected token” on line 14. I am not a programmer; I run a small blog. Point out what is wrong in that line, write a corrected version of the whole snippet, and tell me how to check that the code has all its brackets. I am pasting the message and the code below.",
       "dlaczego": "You give the text of the message and the line number, so the AI does not have to guess."
     },
     {
-      "slabo": "Fix the code.",
+      "slabo": "I have a syntax error in code copied from the chat, fix it",
       "lepiej": "I copied code from the chat to my site and I get a syntax error when I run it. I suspect I pasted only part of the answer, because it was long. Check whether the code pasted below is complete: whether every open bracket and quotation mark has a closing one. If something is missing, add the missing parts and point out what you added.",
       "dlaczego": "You give a hypothesis about the cause, so the AI checks completeness instead of guessing."
     }

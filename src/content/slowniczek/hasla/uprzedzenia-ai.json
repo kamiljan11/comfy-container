@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Opisz idealnego kandydata.",
+      "slabo": "napisz mi ogłoszenie o pracę dla kierowcy",
       "lepiej": "Prowadzę małą firmę transportową i piszę ogłoszenie na stanowisko kierowcy. Zależy mi, żeby tekst zachęcał każdego, kto spełnia wymagania, a nie wybrane grupy. Napisz ogłoszenie na 8 linijek i dopisz listę słów lub zwrotów, które mogłyby kogoś zniechęcić, z krótkim uzasadnieniem.",
       "dlaczego": "Prosisz o sprawdzenie własnego tekstu pod kątem uprzedzeń, co zwykle AI robi dobrze."
     },
     {
-      "slabo": "Co sądzisz o tej sprawie?",
+      "slabo": "Przedstaw mi różne strony tej kontrowersyjnej sprawy.",
       "lepiej": "Przygotowuję krótkie wystąpienie o kontrowersyjnej sprawie i chcę zobaczyć ją z różnych stron. Przedstaw trzy najmocniejsze stanowiska, każde tak, jak powiedziałaby je osoba, która w nie wierzy, po 3 zdania. Zaznacz, gdzie fakty są sporne, żebym sam to sprawdził.",
       "dlaczego": "Prosisz o kilka perspektyw, więc ograniczasz jednostronność odpowiedzi."
     }

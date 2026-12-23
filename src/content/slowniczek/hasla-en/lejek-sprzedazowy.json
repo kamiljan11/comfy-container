@@ -8,12 +8,12 @@
   "przyAi": "Describe your funnel to the AI stage by stage and give the numbers if you have them. The AI can help point to which stage to improve, but you supply the data, because it can't see your website or your sales on its own.",
   "prompty": [
     {
-      "slabo": "Why is nobody buying in my store?",
+      "slabo": "why do lots of people visit my shop but few buy?",
       "lepiej": "I run a store selling handmade ceramics. Last month I had 3,000 visits to the site, 300 people added something to the cart and 24 bought. Lay this out as a sales funnel, show at which stage I lose the most people compared with the others, and give three possible causes for each, with a way to check each one. Use plain language.",
       "dlaczego": "The numbers from each stage let the AI point to a specific place instead of giving general advice."
     },
     {
-      "slabo": "Plan a funnel for a course.",
+      "slabo": "help me plan how to sell an online course step by step",
       "lepiej": "I'm a coach and I want to sell an online course. Suggest a funnel in five stages from first contact to purchase, with a short description of what happens at each stage and which number is worth tracking there. Add a note on where this model oversimplifies reality, because some people come back after weeks.",
       "dlaczego": "Asking for a number to track and for the limits of the model gives you a plan you can check."
     }

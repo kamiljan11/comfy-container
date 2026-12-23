@@ -8,17 +8,17 @@
   "przyAi": "When you ask AI for a simple company site, ask for a static one. You get a simple, fast result that is easy to check, with no server and database to look after.",
   "prompty": [
     {
-      "slabo": "Make a site for my company.",
+      "slabo": "make a simple website for my gardening business",
       "lepiej": "I run a small gardening company and I want a simple site with my services and phone number, with no login and no database. Build a static site: home page, services and contact. I want it to be fast, cheap to maintain and to look good on a phone. Tell me where to publish it for free.",
       "dlaczego": "You give the scope and the requirement of cheap upkeep, so a static site fits."
     },
     {
-      "slabo": "How do I add a form?",
+      "slabo": "how do I add a contact form to a site with no server?",
       "lepiej": "I have a static site and I need a contact form, but I have no server. Propose three ways to handle a form on such a site and compare them for cost and spam. I want messages to reach my email, so point out the simplest option.",
       "dlaczego": "You ask for a comparison and the simplest option, so you can choose without building a server."
     },
     {
-      "slabo": "When is static not enough?",
+      "slabo": "can an online shop run as a static site?",
       "lepiej": "I am wondering whether a shop's site can be static. List three situations in which a static site stops being enough and what to add then. Answer in a table: situation, why it is not enough, solution.",
       "dlaczego": "You ask for the limits of the solution, so you know when to change approach."
     }

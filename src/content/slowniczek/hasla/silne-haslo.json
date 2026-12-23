@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wymyśl mi hasło.",
+      "slabo": "Pomóż mi wymyślić dobre hasło do poczty",
       "lepiej": "Chcę ustawić nowe hasło do poczty i nie wiem, jak je wymyślić. Wyjaśnij, jakie cechy czynią hasło silnym, i opisz sposób tworzenia zapamiętywalnej frazy z kilku losowych słów. Nie podawaj gotowego hasła do użycia, bo nie chcę używać czegoś wygenerowanego w czacie. Dodaj, jak włączyć drugi składnik logowania.",
       "dlaczego": "Prosisz o metodę, a nie gotowe hasło, więc nic wrażliwego nie pada w czacie."
     },
     {
-      "slabo": "Jakie zasady haseł dla firmy?",
+      "slabo": "jakie zasady dotyczące haseł wprowadzić w małej firmie?",
       "lepiej": "Prowadzę firmę z ośmioma pracownikami i chcę spisać prostą politykę haseł. Zaproponuj pięć zasad opartych na aktualnych zaleceniach (długość, unikalność, menedżer haseł, drugi składnik, zmiana po wycieku) i do każdej dodaj jedno zdanie uzasadnienia. Pisz tak, żeby zrozumiał je każdy, kto nie zna IT.",
       "dlaczego": "Prosisz o uzasadnienie przy każdej zasadzie, więc ludzie wiedzą, po co je stosować."
     }

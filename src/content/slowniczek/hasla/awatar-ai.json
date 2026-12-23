@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz tekst do filmu.",
+      "slabo": "Napisz tekst do filmu szkoleniowego o bezpiecznym podnoszeniu ciężarów",
       "lepiej": "Robię 90-sekundowy film szkoleniowy dla nowych pracowników magazynu, który przeczyta awatar AI. Napisz skrypt prostym językiem, krótkimi zdaniami, z podziałem na sceny po 10 do 15 sekund i z pauzami zaznaczonymi w nawiasie. Temat: zasady bezpiecznego podnoszenia ciężarów. Zakończ jednym pytaniem kontrolnym.",
       "dlaczego": "Podajesz długość, ton i formę, więc skrypt nadaje się do czytania na głos."
     },
     {
-      "slabo": "Zrób awatara mnie.",
+      "slabo": "jak zrobić awatara z moją twarzą do filmików?",
       "lepiej": "Chcę mieć awatara AI z własnym wizerunkiem do wideo w mediach społecznościowych. Przygotuj listę kontrolną na osiem punktów: co nagrać na próbkę, co sprawdzić w regulaminie narzędzia (kto ma dostęp do mojego wizerunku, jak go usunąć) i jak oznaczyć film dla widzów.",
       "dlaczego": "Prosisz o listę z konkretną liczbą punktów obejmującą prywatność i oznaczenie, więc nie pominiesz ważnych spraw."
     }

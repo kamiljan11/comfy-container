@@ -8,12 +8,12 @@
   "przyAi": "An AI can help you prepare for a meeting with a CTO: it will draft questions about risks and costs. If you do not have your own, ask the provider for a technical person who will answer such questions directly.",
   "prompty": [
     {
-      "slabo": "Prepare me for the meeting.",
+      "slabo": "I am meeting the developer's CTO tomorrow, what should I ask?",
       "lepiej": "Tomorrow I meet the CTO of a software house that is to build our application. I own a trading company and I'm not a technical person. Write 8 questions about risks, the choice of technology and upkeep costs, and briefly explain why each is asked. A good result will let me understand the answers.",
       "dlaczego": "You give your role and goal, so the questions are easy to understand and ready for the meeting."
     },
     {
-      "slabo": "Do I need a CTO?",
+      "slabo": "does my start-up need a permanent tech person?",
       "lepiej": "I run a start-up with an idea for an app for courier companies, and I'm ordering the build from an outside firm. I have no technical person on the team. Explain what a CTO does, when it pays to hire one and when a consultant for a few hours is enough. A good result gives one recommendation for my case.",
       "dlaczego": "You give your situation, so you get a recommendation and not a definition."
     }

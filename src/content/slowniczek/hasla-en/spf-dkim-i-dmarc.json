@@ -15,12 +15,12 @@
   "przyAi": "AI can help read the entries and write instructions for your mail provider, but the values are specific to your services. Ask for a ready entry for a particular tool and check it in a mail tester.",
   "prompty": [
     {
-      "slabo": "My emails go to spam.",
+      "slabo": "why do my company emails land in customers' spam?",
       "lepiej": "Emails from my business domain have been landing in customers' spam folders. I use business mail and a newsletter tool. Explain what to check in the domain settings (SPF, DKIM, DMARC) and in what order. Tell me where to find the entries at each provider and how to verify the result. I am not technical, so explain simply.",
       "dlaczego": "You describe the symptom and the tools you use, so the steps apply to your setup."
     },
     {
-      "slabo": "Set up DMARC.",
+      "slabo": "How do I stop anyone sending emails as my company?",
       "lepiej": "I want to turn on DMARC for my company's domain so that nobody can pose as us. Propose a safe rollout plan: from a mode where I only watch the reports to a stricter policy. Explain the risk that I reject my own emails by mistake, and tell me what to check along the way.",
       "dlaczego": "You ask for a staged plan with the risks described, so you do not cut off your own mail."
     }

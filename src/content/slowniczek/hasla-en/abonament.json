@@ -8,12 +8,12 @@
   "przyAi": "AI chats usually have a free plan with limits and paid subscriptions with higher limits or better models. Check exactly what you get for the fee before you add another tool.",
   "prompty": [
     {
-      "slabo": "Is it worth paying for an AI chat plan?",
+      "slabo": "Is it worth paying for an AI chat if I use it daily?",
       "lepiej": "I am a translator and I use an AI chat to check texts, about an hour a day. Help me decide whether a paid subscription is worth it. List the questions I should ask myself about message limits, answer quality and data privacy, then ask me for my answers and sum up what they mean. Do not assume a price, I will give it to you myself.",
       "dlaczego": "Asking for questions instead of a ready verdict fits the decision to how you really use the tool."
     },
     {
-      "slabo": "Sort out my subscriptions.",
+      "slabo": "help me work out which subscriptions at my business I can cancel",
       "lepiej": "I run a one-person business and pay monthly for several tools. I will paste a list with prices below. Make a table: name, monthly cost, yearly cost, whether there is a free or cheaper alternative, and a question I should ask myself before renewing. When you judge alternatives, note that I will check the terms on the services' own websites.",
       "dlaczego": "A table with a questions column helps you decide what to cancel, and it guards against the AI's outdated data."
     }

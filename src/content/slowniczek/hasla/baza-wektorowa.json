@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób wyszukiwarkę po dokumentach.",
+      "slabo": "Jak zrobić wyszukiwarkę dokumentów, która rozumie, o co komuś chodzi?",
       "lepiej": "Jestem tech leadem w firmie z tysiącem dokumentów wewnętrznych. Ludzie nie pamiętają dokładnych słów i nic nie znajdują. Zaproponuj wyszukiwarkę opartą na bazie wektorowej: jak podzielić dokumenty, jaki model osadzeń wybrać i jak sprawdzić jakość trafień. Odpowiedz planem w pięciu krokach.",
       "dlaczego": "Opisujesz skalę i problem, więc plan jest dopasowany, a nie podręcznikowy."
     },
     {
-      "slabo": "Dlaczego nic nie znajduje?",
+      "slabo": "czemu nasza wyszukiwarka w bazie wiedzy zwraca przypadkowe rzeczy?",
       "lepiej": "Nasza wyszukiwarka po bazie wiedzy zwraca przypadkowe fragmenty, mimo że odpowiedź jest w dokumentach. Wklejam trzy zapytania i to, co zwróciła. Wskaż najbardziej prawdopodobne przyczyny po stronie bazy wektorowej (fragmenty, model osadzeń, liczba wyników) i kolejność sprawdzania, od najtańszej.",
       "dlaczego": "Podajesz dane do analizy i prosisz o kolejność sprawdzania, więc masz plan diagnozy."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zmień zdjęcie na mniejsze.",
+      "slabo": "zdjęcia produktów są za ciężkie i sklep wolno się ładuje",
       "lepiej": "Prowadzę sklep internetowy z ceramiką i mam 40 zdjęć produktów w PNG, każde po kilka megabajtów, przez co strona wolno się ładuje. Wyjaśnij, na jaki format warto je zamienić i dlaczego, jak ustawić jakość, żeby nie było widać różnicy, i podaj prosty sposób na zrobienie tego hurtem na komputerze z Windowsem. Pisz krótko, krok po kroku.",
       "dlaczego": "Podajesz liczby i system, więc dostajesz instrukcję dopasowaną do siebie."
     },
     {
-      "slabo": "Zrób logo.",
+      "slabo": "zrób logo dla mojej pracowni jogi, na stronę i koszulki",
       "lepiej": "Potrzebuję logo mojej pracowni jogi do dwóch zastosowań: na stronie na białym tle i na ciemnej koszulce. Zanim wygenerujesz obraz, powiedz, w jakim formacie powinienem je dostać, żeby tło było przezroczyste, i jak sprawdzić, czy plik je ma. Potem przygotuj opis: prosty znak lotosu, dwa kolory, bez drobnych detali.",
       "dlaczego": "Pytasz o format przed generowaniem, więc nie dostaniesz logo z białym tłem do wycinania."
     }

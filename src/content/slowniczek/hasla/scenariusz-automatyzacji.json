@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób mi scenariusz do faktur.",
+      "slabo": "Jak zrobić, żeby faktury z maila same zapisywały się w chmurze?",
       "lepiej": "Prowadzę jednoosobową firmę i co miesiąc księgowa przysyła mi mailem kilkanaście dokumentów PDF. Chcę scenariusz w n8n: gdy w mojej skrzynce pojawi się mail z załącznikiem PDF od księgowej, załącznik ma trafić do folderu w chmurze, a ja dostanę krótkie powiadomienie. Rozpisz kroki w tabeli (krok, co robi, co ustawić) i dodaj, co się stanie, gdy plik będzie uszkodzony.",
       "dlaczego": "Prosisz o tabelę kroków i obsługę błędu, więc dostajesz kompletny plan."
     },
     {
-      "slabo": "Scenariusz przestał działać.",
+      "slabo": "Mój scenariusz w Make nagle przestał działać, pomóż",
       "lepiej": "Mój scenariusz w Make od wczoraj zatrzymuje się na kroku zapisu wiersza w arkuszu, z komunikatem o braku uprawnień. Wcześniej działał miesiącami. Wklejam treść błędu. Podaj trzy najbardziej prawdopodobne przyczyny, od najprostszej, i jak sprawdzić każdą w historii uruchomień. Pisz prostym językiem.",
       "dlaczego": "Podajesz objaw i historię, więc AI wskaże najprostsze przyczyny jako pierwsze."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A request to AI for a web page usually does not include the link preview. Add it explicitly: a title, a short description and an image for social media. Then paste the link into a messaging app and look at the result.",
   "prompty": [
     {
-      "slabo": "Fix how the link looks.",
+      "slabo": "why does my link on Facebook have no picture?",
       "lepiej": "I run a cafe's website, and when I paste its link on Facebook, only the address shows up, with no photo. Add Open Graph tags to the page: a title up to 60 characters, a one-sentence description and an image of 1200 by 630 pixels showing the cafe's interior. Tell me where to paste the code and how to refresh the preview in the service's tool.",
       "dlaczego": "You give specific parameters and ask for refresh instructions, so you see the result right away."
     },
     {
-      "slabo": "Why is the picture old?",
+      "slabo": "I changed the image but LinkedIn still shows the old one, help?",
       "lepiej": "I replaced the graphic on my event page, but when I paste the link on LinkedIn, the old one still shows. Explain why services remember the preview and give the steps to force a refresh. Add what to check in the page code: whether the og:image address is complete and whether the file opens without logging in.",
       "dlaczego": "The mechanism plus a checklist let you find the cause instead of guessing."
     }

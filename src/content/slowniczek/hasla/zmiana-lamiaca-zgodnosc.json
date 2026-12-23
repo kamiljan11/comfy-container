@@ -14,12 +14,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zaktualizuj bibliotekę.",
+      "slabo": "jak przejść z biblioteki w wersji 4 na 5 bez psucia sklepu?",
       "lepiej": "Jestem właścicielem sklepu internetowego, który zbudowano z pomocą AI. Chcę podnieść bibliotekę z wersji 4 do 5. Wklejam niżej notatki wydania wersji 5. Wypisz zmiany łamiące zgodność, wskaż, które dotyczą mojego kodu, i daj plan aktualizacji w małych krokach z testem po każdym. Pisz prostym językiem.",
       "dlaczego": "Materiał z notatkami i prośba o małe kroki sprawiają, że AI nie zgaduje, co się zmieniło."
     },
     {
-      "slabo": "Po aktualizacji strona nie działa.",
+      "slabo": "po aktualizacji biblioteki mam biały ekran, jak to naprawić?",
       "lepiej": "Po aktualizacji biblioteki moja strona pokazuje biały ekran i błąd w konsoli, który wklejam niżej. Wersja przed aktualizacją to 4.2, po niej 5.0. Sprawdź, czy przyczyną jest zmiana łamiąca zgodność, i napisz, jak ją naprawić albo jak wrócić do poprzedniej wersji, żeby strona działała jeszcze dziś.",
       "dlaczego": "Podajesz obie wersje i błąd, więc AI może wskazać konkretną zmianę zamiast zgadywać."
     }

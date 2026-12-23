@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Bez ludzi na zdjęciu.",
+      "slabo": "Jak wygenerować pustą plażę, żeby nie było na niej ludzi?",
       "lepiej": "Generuję zdjęcie pustej plaży do ulotki biura podróży, ale pierwsze próby mają ludzi w tle. Mój generator ma pole negative prompt. Zaproponuj wpis do tego pola oraz poprawiony opis główny: pusta plaża o świcie, spokojne morze, jasny piasek. Podaj oba teksty osobno, gotowe do wklejenia.",
       "dlaczego": "Opis główny mówi, co ma być, a pole negatywne, czego ma nie być, więc jedno nie psuje drugiego."
     },
     {
-      "slabo": "Popraw jakość.",
+      "slabo": "Twarze i dłonie z generatora wychodzą okropnie, co wpisać?",
       "lepiej": "Portrety z mojego generatora wychodzą z rozmytą twarzą i dziwnymi dłońmi. Wypisz dziesięć typowych haseł do pola negative prompt, które pomagają przy takich wadach, i krótko wyjaśnij, do czego służy każde. Na końcu napisz, jak po kilku próbach sprawdzić, które hasła naprawdę pomagają.",
       "dlaczego": "Wyjaśnienie przy każdym haśle mówi, co usunąć, gdy coś zaczyna przeszkadzać."
     }

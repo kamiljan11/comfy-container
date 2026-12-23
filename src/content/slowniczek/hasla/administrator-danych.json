@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy muszę podpisać umowę powierzenia?",
+      "slabo": "Czy z firmą od serwera muszę mieć umowę o dane klientów?",
       "lepiej": "Prowadzę sklep internetowy, a software house obsługuje mi serwer z bazą klientów. Wyjaśnij prostym językiem, kto w tej sytuacji jest administratorem, a kto podmiotem przetwarzającym, co powinna zawierać umowa powierzenia i na co zwrócić uwagę przed podpisaniem. Daj krótką listę punktów do omówienia z prawnikiem.",
       "dlaczego": "Podajesz konkretny układ ról i prosisz o punkty do prawnika, więc odpowiedź da się wykorzystać w rozmowie."
     },
     {
-      "slabo": "Czy mogę wkleić dane klientów do czatu?",
+      "slabo": "Czy mogę wkleić listę klientów do czatu, żeby ją uporządkował?",
       "lepiej": "Chcę, żeby AI pomogło mi uporządkować listę klientów z imionami, mailami i historią zamówień w naszej firmie. Wyjaśnij, czy dostawca takiego czatu w tym przypadku jest podmiotem przetwarzającym, co musi zawierać umowa z nim i czy wystarczy zanonimizować dane. Dopisz, co powinienem sprawdzić w warunkach usługi.",
       "dlaczego": "Wiążesz pytanie z konkretnym zadaniem, więc dostajesz praktyczną listę kontrolną."
     }

@@ -7,12 +7,12 @@
   "przyAi": "Before the AI starts writing code, ask for a plan and add what it must not touch. Correcting a plan takes a minute, while correcting an hour of generated code in the wrong direction costs far more.",
   "prompty": [
     {
-      "slabo": "Build me a shop.",
+      "slabo": "build me a small online jewellery shop",
       "lepiej": "I'm building a small jewelry shop with AI and I do not want to get too many changes at once. Before you write any code, show a plan: a list of features, the order of work and the places where you might make a mistake. Wait for my approval. Keep the plan to at most twelve points, in plain language.",
       "dlaczego": "You ask for a plan and an approval, so you stop the code before it goes the wrong way."
     },
     {
-      "slabo": "Change how the site looks.",
+      "slabo": "change the home page layout so it's easier to read",
       "lepiej": "I have a company website and I want to use AI to change the layout of the home page to a more readable one. First list which files you intend to change and what exactly in them, and after my approval make the changes. It matters to me that the contact form stays untouched.",
       "dlaczego": "You ask for a list of files before the change, so you control the scope."
     }

@@ -7,17 +7,17 @@
   "przyAi": "Tell the AI how you will know a feature is done, for example “after the click, a confirmation appears.” With a list like that, the AI can check its own work, and you know when to accept the result.",
   "prompty": [
     {
-      "slabo": "Build a shopping cart for my store.",
+      "slabo": "write down how to tell the shop cart is finished",
       "lepiej": "I'm talking to a developer about the cart in my store, and I want to agree in advance on when I will consider it done. Write five acceptance criteria in the form: if I do X, I will see Y. Cover adding, removing, changing the quantity and an empty cart. Use plain language so I can paste them into the contract.",
       "dlaczego": "You say what the criteria are for and what form they take, so you get sentences you can use."
     },
     {
-      "slabo": "Is it done yet?",
+      "slabo": "how do I check that the contractor's form really works?",
       "lepiej": "The contractor says the order form is finished. Below I'm pasting our acceptance criteria. Prepare a checklist I can go through step by step, on a phone and on a computer. For each item leave room to mark: works, doesn't work, notes.",
       "dlaczego": "The criteria are the raw material, so the test list follows from them."
     },
     {
-      "slabo": "(at a meeting) Will you have it done by Friday?",
+      "slabo": "what should I ask a contractor who promises to finish by Friday?",
       "lepiej": "I have a meeting with a contractor and I expect to hear a deadline with no conditions attached. Prepare three questions that will help me settle exactly what must work on Friday for it to count as done. Keep the questions short and in everyday language so I can ask them out loud.",
       "dlaczego": "You give the situation and the form, so the questions are ready to use."
     }

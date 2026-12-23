@@ -7,12 +7,12 @@
   "przyAi": "When you ask an AI for a store on Shopify, ask what can be set up without programming and what needs a change of the template. That way you will not get instructions you cannot carry out yourself.",
   "prompty": [
     {
-      "slabo": "How do I start on Shopify?",
+      "slabo": "I want to sell cosmetics on Shopify, where do I start?",
       "lepiej": "I want to sell my own cosmetics and I am setting up a store on Shopify. I do not program. List step by step what to set up before the first sale: products, payments, delivery, terms and conditions pages. Mark which steps can be done in the dashboard and where I will need an expert's help. I want a checklist to tick off.",
       "dlaczego": "You ask for a checklist divided into what you do yourself and what you hand over."
     },
     {
-      "slabo": "How much does Shopify cost?",
+      "slabo": "how much does a Shopify store really cost?",
       "lepiej": "I am considering Shopify for a store with about 80 products and a few orders a day. List the fees that make up the cost (subscription, payment fees, apps, domain) and how to check them on the official site, because price lists change. Do not give amounts from memory if you are not sure.",
       "dlaczego": "You ask for the structure of costs and a way to check it, so you will not get an outdated price list."
     }

@@ -13,12 +13,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi dashboard.",
+      "slabo": "Jakie liczby ze sprzedaży w piekarni warto mieć na jednym ekranie?",
       "lepiej": "Prowadzę piekarnię z dwoma punktami sprzedaży i co tydzień wpisuję sprzedaż do arkusza. Zaproponuj sześć liczb na jednym ekranie dla właścicielki, która patrzy na niego rano przez minutę. Przy każdej podaj, jaką decyzję pomoże podjąć, i jak często ma się odświeżać. Pomiń to, co wygląda dobrze, ale do niczego nie służy.",
       "dlaczego": "Prosisz o liczby powiązane z decyzją, więc pulpit nie jest ozdobą."
     },
     {
-      "slabo": "Pulpit z mojego pliku.",
+      "slabo": "zrób mi stronę z wykresami z mojego pliku ze sprzedażą",
       "lepiej": "Wklejam niżej eksport sprzedaży z ostatnich trzech miesięcy w formacie CSV. Zbuduj prostą stronę z podsumowaniem: sprzedaż miesiąc do miesiąca, pięć najlepszych produktów i wykres tygodniowy. Dane mają zostać na moim komputerze. Na końcu wskaż trzy rzeczy w danych, które mogą mylić, na przykład brakujące dni.",
       "dlaczego": "Określasz zawartość, miejsce danych i prosisz o ostrzeżenia, więc wynik da się sprawdzić."
     }

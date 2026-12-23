@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czemu chipy są tak ważne?",
+      "slabo": "czym różni się chip do AI od zwykłego procesora?",
       "lepiej": "Czytam wiadomości o tym, że chipy Nvidii są trudne do zdobycia i że państwa ograniczają ich eksport. Wyjaśnij prostym językiem, czym chip AI różni się od zwykłego procesora i dlaczego nie można po prostu użyć zwykłych komputerów. Pisz bez żargonu, dla osoby spoza IT, i dodaj jedną analogię wraz z jej ograniczeniem.",
       "dlaczego": "Prosisz o analogię i jej granice, więc nie dostajesz uproszczenia wprowadzającego w błąd."
     },
     {
-      "slabo": "Czy kupić nowy laptop?",
+      "slabo": "czy do korzystania z AI potrzebuję nowego laptopa?",
       "lepiej": "Zastanawiam się nad zakupem laptopa i widzę reklamy z napisem AI w nazwie. Planuję używać czatów w przeglądarce oraz czasem uruchamiać mniejszy model lokalnie do prywatnych notatek. Wyjaśnij, co taka etykieta może znaczyć, czy do czatów w przeglądarce potrzebny jest specjalny chip i które parametry sprawdzić w specyfikacji przy lokalnym modelu.",
       "dlaczego": "Opisujesz plan użycia, więc odpowiedź dotyczy Twoich potrzeb, a nie marketingu."
     }

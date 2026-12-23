@@ -7,12 +7,12 @@
   "przyAi": "When writing queries or exports, AI needs to know what database you have, because MySQL and PostgreSQL differ in details of syntax. Give the database name and its version from the control panel.",
   "prompty": [
     {
-      "slabo": "Move my database.",
+      "slabo": "How to move a website with its database to another host?",
       "lepiej": "I have a WordPress site on ordinary hosting and I want to move it to another provider. In the control panel I see a MySQL database. Explain in plain language what to do with it during the move, and give a list of steps: export, import, changing the access details in the configuration file and checking that the site works. Point out what I could break.",
       "dlaczego": "You describe the situation and ask for the risks, so you get a plan with warnings."
     },
     {
-      "slabo": "Which database should I choose?",
+      "slabo": "Is MySQL enough for a small ordering app?",
       "lepiej": "I'm planning a simple order app that I will build with AI's help. My hosting offers only MySQL, but the AI suggests PostgreSQL. Compare the two for my case: a few hundred orders a month, one person in the company. Tell me whether MySQL is enough for me and name one thing that could limit me.",
       "dlaczego": "The scale and the hosting limit make the comparison about your situation."
     }

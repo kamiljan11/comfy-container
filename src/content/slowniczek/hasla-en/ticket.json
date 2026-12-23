@@ -8,12 +8,12 @@
   "przyAi": "You can write a ticket description with AI, but make sure it has steps to reproduce and the expected result. A good ticket lets the contractor, and sometimes an AI assistant, understand the problem without asking more questions.",
   "prompty": [
     {
-      "slabo": "Report a bug.",
+      "slabo": "help me report a cart bug to the developer",
       "lepiej": "I have an app built for me by a software company and I found a bug in the cart. Help me write a ticket that a programmer will understand without calling me. Ask me questions about the steps, what I saw and what I expected, then write the title and a description as short bullet points.",
       "dlaczego": "You ask the AI to put questions to you, so the ticket will be complete."
     },
     {
-      "slabo": "Sort out the tickets.",
+      "slabo": "sort out these customer tickets, they're a total mess",
       "lepiej": "Below I paste 15 customer tickets, all jumbled together. Group them into bugs, feature requests and questions, and in each group point out the three most urgent with a short reason. Give the result in a table, because I will pass it to the team.",
       "dlaczego": "You provide the material and the form, so you get an organized list."
     }

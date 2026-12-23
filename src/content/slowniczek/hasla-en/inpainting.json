@@ -7,12 +7,12 @@
   "przyAi": "When you like everything in an AI image except one element, select it and have only that spot regenerated. The rest stays, and you do not start from zero.",
   "prompty": [
     {
-      "slabo": "Change the shirt.",
+      "slabo": "Change the shirt in the photo from blue to green",
       "lepiej": "I have a product photo in which the fashion model wears a blue shirt, and the client wants a green one. I selected only the shirt with a mask. Write an inpainting prompt: a green linen shirt with the same collar, with the light the same as in the rest of the photo. Add how to set the strength of the change (denoising strength) so the folds of the fabric stay similar.",
       "dlaczego": "You describe only the selected part and the light, so the new element fits the rest."
     },
     {
-      "slabo": "Remove that from the background.",
+      "slabo": "how do I remove a stranger from a photo background?",
       "lepiej": "I have a family vacation photo with a stranger with a red backpack standing in the background. Explain step by step how to remove them with inpainting in a typical AI photo editor: how to select the mask, what to write in the background description (an empty stone wall) and what to do if the edge of the fix is visible. I am writing as an ordinary user with no knowledge of graphics.",
       "dlaczego": "You give your level of knowledge and the situation, so the instructions are simple and suited to you."
     }

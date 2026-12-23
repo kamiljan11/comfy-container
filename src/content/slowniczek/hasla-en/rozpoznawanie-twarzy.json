@@ -8,12 +8,12 @@
   "przyAi": "When you upload photos of people to an AI, you give it data that can reveal who they are. Before sending, think about whose faces they are and whether those people have a right to know. Tools sometimes limit identifying people.",
   "prompty": [
     {
-      "slabo": "Describe who is in the photo.",
+      "slabo": "Write captions for photos from our company party",
       "lepiej": "I have a photo from a company party and I want to write captions for a gallery on our website. Do not say who the people are. Describe only the scene and the mood. I will add names myself, after the attendees agree. Reason: I do not want the tool to identify people by their faces.",
       "dlaczego": "You clearly ask for a description of the scene, not for recognizing people."
     },
     {
-      "slabo": "Can we use cameras with face recognition?",
+      "slabo": "Can I let gym members in by face instead of a card?",
       "lepiej": "I run a gym and I am thinking about letting members enter with their face instead of a card. Explain in plain language what duties I have toward customers: consent, information, secure storage. Tell me what to check in data protection rules and the AI Act. Say that this is not legal advice, and point out what to ask a lawyer.",
       "dlaczego": "You ask for a list of questions for a lawyer, not a verdict, so the answer is useful and honest."
     }

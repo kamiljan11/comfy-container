@@ -8,12 +8,12 @@
   "przyAi": "Ask the AI to write out its reasoning step by step for costs, deadlines and splits. Then you can see where it may have slipped before you base a decision on the result.",
   "prompty": [
     {
-      "slabo": "Work out if it's worth it.",
+      "slabo": "work out whether I should hire a driver or buy a used car",
       "lepiej": "I run a small transport company and I'm wondering whether to hire a second driver or buy a used vehicle. Work it out step by step: monthly costs, revenue and payback time. First show your reasoning, then the result in one sentence. I'm entering the data below, and if something is missing, ask.",
       "dlaczego": "You ask for the reasoning before the result, so you can catch a mistake in the calculation."
     },
     {
-      "slabo": "Which supplier is better?",
+      "slabo": "which of these two internet offers is better?",
       "lepiej": "I'm choosing an internet provider for my shop and I got two offers. I'm pasting them below. Lay out what speaks for each one in terms of price, reliability and support, and at the end pick one and justify it in two sentences. I want every step to be checkable.",
       "dlaczego": "Steps before the verdict let you see what the choice rests on."
     }

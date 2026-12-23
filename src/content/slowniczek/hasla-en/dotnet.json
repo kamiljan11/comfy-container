@@ -8,12 +8,12 @@
   "przyAi": "AI knows .NET and will write working code in it, but it is a platform in which someone must later keep developing that code. Before choosing a technology, ask who in your company or at the contractor knows it.",
   "prompty": [
     {
-      "slabo": "What should I write this in?",
+      "slabo": ".NET or Node.js for an internal order system at our company?",
       "lepiej": "I am an architect at a company whose IT department has worked in the Microsoft environment for years, and we are planning an internal system for handling orders. Compare .NET and Node.js for maintenance, availability of programmers on the market and integration with our Microsoft systems. Answer in a table and add a recommendation in two sentences.",
       "dlaczego": "You give the company context and the criteria, so the recommendation has a basis."
     },
     {
-      "slabo": "Why .NET?",
+      "slabo": "Is .NET a good choice for our project?",
       "lepiej": "A contractor proposed .NET for our project and I want to understand why not another technology. Prepare questions that will let me judge this choice: who on the market maintains such systems, how much it costs and what happens if we change contractors. The questions should be understandable to a non-technical person.",
       "dlaczego": "You ask for questions instead of opinions, so you can judge the answer yourself."
     }

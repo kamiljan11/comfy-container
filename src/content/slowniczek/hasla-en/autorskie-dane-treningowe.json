@@ -8,12 +8,12 @@
   "przyAi": "If you use AI for text, images or music in your business, check the tool's terms and be careful with work “in the style of” a specific author. The result may resemble someone else's work, so before publishing, check that it does not copy known passages.",
   "prompty": [
     {
-      "slabo": "Is it legal that AI learned from books?",
+      "slabo": "Is it legal for AI to learn from other people's books?",
       "lepiej": "I write how-to guides and I want to understand what the lawsuits by authors against AI companies are about. Explain in plain words the arguments of both sides and what fair use is. Mark which court decisions have already been made and which are still open, and note that things may have changed after your knowledge cutoff. I am writing a blog post about it, so tell me what to check in the sources.",
       "dlaczego": "You ask to separate what is settled from what is open, and for a list to check."
     },
     {
-      "slabo": "Can I use AI for images in my business?",
+      "slabo": "Is it safe to use AI graphics in a client's advertising?",
       "lepiej": "I run an advertising agency and clients ask whether AI graphics are legally safe. Prepare a list of questions for a lawyer and a list of things to check in the AI tool's terms (who owns the output, whether the provider offers legal protection). Instead of legal advice, collect the questions I will take to a consultation.",
       "dlaczego": "You ask for questions to bring to a specialist, so the AI helps you prepare and does not pretend to be a lawyer."
     }

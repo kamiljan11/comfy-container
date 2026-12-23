@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi reklamę w Google.",
+      "slabo": "jak ustawić reklamę w Google dla firmy sprzątającej?",
       "lepiej": "Mam małą firmę sprzątającą w Krakowie i chcę pierwszy raz kupić reklamę w Google, budżet 800 zł na miesiąc. Opisz prostym językiem, jak ustawić kampanię krok po kroku: jakie frazy wybrać, jakie miasto zaznaczyć, jak ustawić dzienny limit wydatków. Na końcu daj listę rzeczy, które sprawdzę po tygodniu, żeby nie przepalać pieniędzy.",
       "dlaczego": "Podajesz branżę, miasto i budżet, więc plan jest konkretny, a lista kontrolna chroni budżet."
     },
     {
-      "slabo": "Czemu reklama nie działa?",
+      "slabo": "Mam kliknięcia w reklamę, ale nikt nie dzwoni, dlaczego?",
       "lepiej": "Moja reklama w Google ma 40 kliknięć w tygodniu, ale zero telefonów. Wklejam niżej tekst reklamy i adres strony, na którą prowadzi. Zaproponuj trzy możliwe przyczyny, od najbardziej prawdopodobnej, i przy każdej napisz, co sprawdzić w panelu albo na stronie. Jeśli do oceny brakuje Ci liczb, zapytaj mnie o nie.",
       "dlaczego": "Dajesz materiał i prosisz o kolejność sprawdzania, więc dostajesz plan diagnozy zamiast ogólnych rad."
     }

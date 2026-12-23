@@ -8,12 +8,12 @@
   "przyAi": "AI very often suggests React for sites and apps. Knowing that, you can ask for a simpler solution if you only need a few pages, and ask why this particular technology.",
   "prompty": [
     {
-      "slabo": "Make me a website in React.",
+      "slabo": "Build me a hair salon website with booking in React",
       "lepiej": "I run a hair salon and I want a website with a price list, a gallery and a booking form. Build it in React with a separate component for each section, so later changes to the price list are easy. Also tell me which files I will change when I edit prices. The site must work on a phone.",
       "dlaczego": "You say what you will change later, so AI splits the page into components with that in mind."
     },
     {
-      "slabo": "The component doesn't refresh.",
+      "slabo": "the cart counter doesn't change on click, fix the component",
       "lepiej": "In my React app, when I click a button, the counter in the cart does not change. I paste the component below. Explain how React manages state in this place, point out the bug and fix the code. Add one sentence on how to avoid this kind of bug in other components.",
       "dlaczego": "You ask for an explanation of how state works, so you understand the cause and don't just get a patch."
     }

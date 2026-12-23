@@ -8,12 +8,12 @@
   "przyAi": "When you commission a campaign or a tool based on AI, part of the fee may depend on the result. Settle in advance how and by whom the result is measured, and whether the credit goes to the AI or to your work, because this is where disputes easily start.",
   "prompty": [
     {
-      "slabo": "We will pay a percentage of sales.",
+      "slabo": "what goes in a contract when an agency takes a sales percentage?",
       "lepiej": "I am considering a contract with an agency for my shop's site in which part of the pay is a percentage of sales. I want both sides to be protected. List what has to be settled: what counts as a sale, above what amount, for how long, how it is measured and what happens if there are no results. Answer with a list.",
       "dlaczego": "You ask for the items to settle, so you leave no gaps in the contract."
     },
     {
-      "slabo": "Is this worth it?",
+      "slabo": "is it better to pay an agency a flat fee or commission?",
       "lepiej": "An agency proposes 5,000 PLN a month or 10 percent of sales from their campaigns. My sales from ads average 40,000 PLN a month. Compare both options in three scenarios: weak, average and good. Show in a table which comes out cheaper and what to watch for.",
       "dlaczego": "You give numbers and ask for scenarios, so you can compare costs."
     }

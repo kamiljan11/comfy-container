@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Wywala błąd kompilacji.",
-      "lepiej": "Po poleceniu od AI mój program pokazuje „błąd kompilacji” i nie chce się uruchomić. Nie programuję. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, co znaczy, że błąd pojawił się na etapie kompilacji, wskaż linię, której dotyczy, i podaj najpierw jedną poprawkę do sprawdzenia. Na końcu napisz, co powinienem zobaczyć po udanej kompilacji.",
+      "slabo": "mam błąd kompilacji, co on znaczy i jak naprawić?",
+      "lepiej": "Po wykonaniu poleceń od AI mój program pokazuje „błąd kompilacji” i nie chce się uruchomić. Nie programuję. Wklejam niżej cały komunikat. Wyjaśnij prostym językiem, co znaczy, że błąd pojawił się na etapie kompilacji, wskaż linię, której dotyczy, i podaj najpierw jedną poprawkę do sprawdzenia. Na końcu napisz, co powinienem zobaczyć po udanej kompilacji.",
       "dlaczego": "Cały komunikat i prośba o jedną poprawkę dają trafną diagnozę zamiast serii zgadywanek."
     },
     {
-      "slabo": "Czemu mój program jest wolny?",
+      "slabo": "czemu mój skrypt do raportu działa coraz wolniej?",
       "lepiej": "Mam skrypt w języku interpretowanym, który codziennie przetwarza raport, a czas jego pracy rośnie. Wyjaśnij, kiedy przyczyną może być sposób wykonania kodu, a kiedy sam sposób rozwiązania zadania, i jak to rozróżnić pomiarem, zanim zdecyduję o przepisaniu na język kompilowany. Podaj proste sposoby sprawdzenia, gdzie program spędza czas.",
       "dlaczego": "Prosisz o rozróżnienie przyczyn i pomiar, więc nie przepisujesz programu bez powodu."
     }

@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Ktoś ciągle wysyła nam fałszywe zgłoszenia.",
+      "slabo": "dostaję masę fałszywych zgłoszeń z formularza, zablokuj to",
       "lepiej": "Mam formularz kontaktowy na stronie firmy i dostaję dziesiątki fałszywych zgłoszeń od jednego nadawcy. Dodaj limit zgłoszeń, na przykład trzy na godzinę z jednego adresu IP, i komunikat dla zablokowanych. Zależy mi, żeby zwykli klienci nie odczuli zmiany, więc wybierz łagodne wartości.",
       "dlaczego": "Cel i łagodne wartości chronią zwykłych użytkowników."
     },
     {
-      "slabo": "Zabezpieczcie logowanie.",
+      "slabo": "Zabezpiecz logowanie w aplikacji przed zgadywaniem haseł.",
       "lepiej": "Jestem programistą małej aplikacji i chcę chronić logowanie przed zgadywaniem haseł. Dodaj rate limiting: po pięciu błędnych próbach przerwa piętnastu minut, a każde zdarzenie zapisuj w logu. Napisz też test, który sprawdza blokadę po szóstej próbie.",
       "dlaczego": "Test pokazuje, że limit działa tak, jak zakładasz."
     }

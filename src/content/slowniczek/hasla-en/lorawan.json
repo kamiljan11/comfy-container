@@ -8,12 +8,12 @@
   "przyAi": "When AI is meant to analyze data from sensors in the field, someone has to deliver it first. This network is for sending small amounts of data over long distances, so you ask about range, gateway and hardware cost.",
   "prompty": [
     {
-      "slabo": "How do I connect the sensors?",
+      "slabo": "Is LoRaWAN suitable for sensors in a greenhouse?",
       "lepiej": "I have thirty moisture sensors spread across greenhouses on several hectares, with no Wi-Fi. Explain whether LoRaWAN fits this case and what the data's path from sensor to dashboard looks like: device, gateway, server. Make a text diagram and list three limitations I need to know about.",
       "dlaczego": "Describing the scale and conditions lets the AI judge whether the technology fits."
     },
     {
-      "slabo": "Is LoRaWAN good?",
+      "slabo": "LoRaWAN or Wi-Fi for reading water meters, which is better",
       "lepiej": "I'm considering a LoRaWAN network to monitor water use in a large housing development, and I want to compare it with Wi-Fi and a cellular network. Make a table: range, power use, data size, device cost. At the end say in two sentences when LoRaWAN would not be a good choice.",
       "dlaczego": "You give the use and the comparison criteria, so the result helps you choose."
     }

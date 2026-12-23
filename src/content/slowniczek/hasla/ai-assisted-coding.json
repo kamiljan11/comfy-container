@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napisz mi program do faktur.",
+      "slabo": "Napisz mi prosty program do wystawiania faktur",
       "lepiej": "Jestem właścicielem małej firmy remontowej i sam nie programuję, ale chcę z AI zbudować prosty program do wystawiania faktur. Zależy mi, żebyś pracował krok po kroku: najpierw pokaż plan, potem pisz kod po jednym kawałku, a po każdym powiedz mi prostym językiem, jak go sprawdzić. Zanim zaczniesz, zadaj mi pytania, jeśli czegoś brakuje.",
       "dlaczego": "Prosisz o pracę etapami, więc możesz sprawdzać każdy kawałek kodu."
     },
     {
-      "slabo": "Popraw ten kod.",
+      "slabo": "popraw funkcję, która czasem źle liczy koszt dostawy",
       "lepiej": "Prowadzę z kolegą sklep internetowy, a kod napisało nam AI. Wklejam niżej funkcję liczącą koszt dostawy, która czasem daje złą kwotę. Znajdź przyczynę, popraw tylko tę funkcję i dopisz dwa testy sprawdzające kwoty graniczne. Na końcu wypisz w trzech punktach, co zmieniłeś, żebym mógł to przejrzeć przed wdrożeniem.",
       "dlaczego": "Ograniczasz zakres i prosisz o testy, więc nic nie zmienia się po cichu."
     }

@@ -11,18 +11,18 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Pilnuj jakości kodu.",
+      "slabo": "jak sprawić, żeby zepsuty kod nie trafiał do głównej wersji?",
       "lepiej": "Jestem tech leadem w zespole pięciu osób i do głównej wersji trafiają zmiany bez żadnej kontroli. Zależy mi, żeby zepsuty kod się tam nie dostawał. Zaproponuj bramkę jakości w CI: jakie sprawdzenia uruchamiać (testy, linter, build) i co ma blokować zmianę. Lista, każdy punkt z jednym zdaniem uzasadnienia.",
       "dlaczego": "Cel i zespół są podane, więc bramka ma konkretne sprawdzenia i powody."
     },
     {
-      "slabo": "Poprawiamy to bez testów, bo się spieszymy.",
+      "slabo": "Mamy pilną poprawkę, czy możemy wypuścić ją bez wszystkich testów?",
       "lepiej": "Mamy pilną poprawkę, a zespół chce pominąć testy, żeby zdążyć przed południem. Zależy mi, żeby nie wprowadzić nowego błędu. Zaproponuj minimalny zestaw sprawdzeń, który zmieści się w dziesięciu minutach i nadal ochroni najważniejsze ścieżki. Odpowiedz krótką listą z uzasadnieniem.",
       "dlaczego": "Uwzględniasz presję czasu, więc dostajesz kompromis zamiast kazania."
     },
     {
-      "slabo": "Jak sprawdzacie, że nic się nie psuje?",
-      "lepiej": "Zamawiamy aplikację w software housie i chcę wiedzieć, co blokuje wadliwą zmianę. Poproś ich o opis bramek jakości: jakie testy i kontrole muszą przejść, zanim zmiana trafi do głównej wersji, i co się dzieje, gdy któraś nie przejdzie. Najwyżej pół strony, bez żargonu.",
+      "slabo": "jak zapytać software house, czy sprawdzają zmiany przed wdrożeniem?",
+      "lepiej": "Zamawiamy aplikację w software housie i chcę wiedzieć, co blokuje wadliwą zmianę. Napisz do nich prośbę o opis bramek jakości: jakie testy i kontrole muszą przejść, zanim zmiana trafi do głównej wersji, i co się dzieje, gdy któraś nie przejdzie. Najwyżej pół strony, bez żargonu.",
       "dlaczego": "Pytasz o mechanizm i skutek błędu, więc odpowiedź da się zweryfikować."
     }
   ],

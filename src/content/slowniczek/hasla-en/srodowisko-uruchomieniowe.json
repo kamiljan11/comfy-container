@@ -8,12 +8,12 @@
   "przyAi": "AI writes code for some version of the runtime and does not always mention it. State in your request the version you have or the one your hosting offers, and ask for code that works on it.",
   "prompty": [
     {
-      "slabo": "This program doesn't work for me.",
+      "slabo": "I get a wrong Node version error, what do I do?",
       "lepiej": "I am running a project built with AI help on my own computer and I get an error about the wrong Node version. I am pasting the message below. Explain in plain language what a Node version is and where this error comes from, then give step-by-step instructions to check my version and install the required one without breaking other programs on the computer.",
       "dlaczego": "The pasted message and the request to check the version give you concrete commands."
     },
     {
-      "slabo": "Which hosting should I choose?",
+      "slabo": "Which cheap hosting will work for my Python app?",
       "lepiej": "I have a small app written in Python with AI help and I am looking for cheap hosting. List what I should check with the provider about the runtime: whether it supports Python, in which versions and whether I can install my own libraries. Give it as a short list of questions to send to the support chat.",
       "dlaczego": "You get a ready list of questions for the provider that narrows the choice."
     }

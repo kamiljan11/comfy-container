@@ -8,12 +8,12 @@
   "przyAi": "AI usually writes code for the example you described. Ask outright for a list of edge cases and for tests for them before you decide the feature is done.",
   "prompty": [
     {
-      "slabo": "Does this really work?",
+      "slabo": "How do I test a table booking form so nothing breaks it?",
       "lepiej": "I run a restaurant and AI wrote me the code for a table booking form. List ten edge cases that could break it: for example a booking at midnight, 0 people, a very large group, the same table booked in the same second. For each, say what should happen then, so I can check it.",
       "dlaczego": "You ask for the expected result in each case, so you can check it."
     },
     {
-      "slabo": "Write tests.",
+      "slabo": "write tests for the shop's discount function",
       "lepiej": "I run an online shop and I have a function that calculates a discount: 10 percent on an order of at least 200 PLN. The code is pasted below. Write tests that cover edge cases, for example exactly 200 PLN, 199.99 PLN, an empty cart and a negative price, and describe in plain language what each test checks. I want to know that the discount will not be calculated wrongly.",
       "dlaczego": "You give a concrete rule and ask for a description of the tests, so you understand what is checked."
     }

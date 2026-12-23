@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy moje rozmowy są prywatne?",
+      "slabo": "czy to, co piszę na czacie z AI, jest szyfrowane end-to-end?",
       "lepiej": "Używam komunikatora do rozmów z klientami i czatu AI do pisania ofert. Wyjaśnij prostym językiem, czym szyfrowanie end-to-end różni się od zwykłego szyfrowania połączenia i czy czat z AI jest tak chroniony. Napisz, co oznacza to dla informacji poufnych, które chciałbym wklejać do rozmów, i podaj trzy zasady do stosowania.",
       "dlaczego": "Pytasz o dwa narzędzia naraz i o konsekwencje, więc dostajesz porównanie i zasady."
     },
     {
-      "slabo": "Wybierz bezpieczny komunikator.",
+      "slabo": "jaki komunikator wybrać dla zespołu, żeby dane były bezpieczne?",
       "lepiej": "Mój zespół ma sześć osób i wymieniamy między sobą dane klientów oraz zrzuty ekranu. Pomóż wybrać komunikator: opisz, jakie cechy sprawdzić (czy szyfrowanie end-to-end jest domyślne w rozmowach grupowych, kto zarządza kopiami zapasowymi, co z historią na nowym telefonie). Zrób listę pytań, nie wskazuj konkretnych aplikacji, bo sam sprawdzę ich dokumentację.",
       "dlaczego": "Prosisz o kryteria i pytania, więc wybór opierasz na dokumentacji, a nie na opinii z czatu."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi asystenta do maili.",
+      "slabo": "pomóż mi zrobić asystenta, który odpisuje pacjentom na maile",
       "lepiej": "Prowadzę gabinet fizjoterapii i odpowiadam na maile pacjentów o terminy i cennik. Chcę stworzyć własnego asystenta, który pisze takie odpowiedzi w moim stylu: uprzejmie, krótko, bez obietnic medycznych. Napisz treść jego instrukcji, w tym kiedy ma dopytać, zamiast zgadywać, i dodaj dwa przykłady odpowiedzi do sprawdzenia tonu.",
       "dlaczego": "Dostajesz instrukcję z rolą, tonem i granicami, a przykłady pozwalają od razu ją przetestować."
     },
     {
-      "slabo": "Co wgrać do własnego asystenta?",
+      "slabo": "Jakie pliki wgrać, żeby asystent dobrze odpowiadał klientom sklepu?",
       "lepiej": "Chcę własnego asystenta, który odpowiada klientom mojego sklepu według regulaminu i cennika. Podpowiedz, jakie pliki wgrać, jak je przygotować (krótkie, aktualne, bez danych klientów) i jak sprawdzić, czy asystent nie zmyśla ceny. Zaproponuj pięć pytań testowych, w tym jedno, na które w plikach nie ma odpowiedzi.",
       "dlaczego": "Prosisz o plan testów z pytaniem bez odpowiedzi, a to szybko pokazuje zmyślanie."
     }

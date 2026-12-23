@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Podłącz domenę do strony.",
+      "slabo": "Jak dodać rekord CNAME, żeby moja domena działała ze stroną?",
       "lepiej": "Mam domenę mojafirma.pl, a stronę zbudowaną na platformie, która każe „dodać rekord CNAME wskazujący na jej adres”. Wklejam listę obecnych rekordów domeny. Powiedz, co dokładnie dodać lub zmienić, żeby nie zepsuć poczty firmowej, i jak sprawdzić po godzinie, że zmiana zadziałała.",
       "dlaczego": "Wklejasz obecny stan i podajesz, czego nie wolno zepsuć, więc zmiana jest bezpieczna."
     },
     {
-      "slabo": "Poczta nie działa po zmianie.",
+      "slabo": "po przeniesieniu strony przestała przychodzić mi poczta, dlaczego?",
       "lepiej": "Po przeniesieniu strony do nowego dostawcy przestała mi przychodzić poczta firmowa. Wklejam rekordy DNS domeny sprzed zmiany i po zmianie. Porównaj je, wskaż, czy zniknął lub zmienił się rekord MX albo TXT, i napisz, co przywrócić. Dodaj, jak długo mogę czekać, zanim uznam, że zmiana jeszcze się nie rozeszła.",
       "dlaczego": "Dajesz porównanie przed i po, więc AI może wskazać konkretną różnicę."
     }

@@ -11,13 +11,13 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz post.",
+      "slabo": "napisz post o promocji na kwiaty doniczkowe",
       "lepiej": "Prowadzę kwiaciarnię i chcę zachęcić stałych klientów na Facebooku do promocji na rośliny doniczkowe od poniedziałku do środy. Napisz post, który brzmi jak sąsiad do sąsiada, najwyżej 5 zdań, z datami na końcu. Poniżej wklejam mój poprzedni post, żebyś złapał mój styl.",
       "dlaczego": "Trzy części polecenia plus przykład stylu, więc AI niewiele musi zgadywać."
     },
     {
-      "slabo": "Nie podoba mi się, popraw.",
-      "lepiej": "Ten tekst jest za długi i brzmi zbyt oficjalnie, a pisze go dla klientów małego warsztatu. Skróć go do 6 zdań i przepisz zwykłym językiem, jakby mówił mechanik do znajomego. Zachowaj godziny otwarcia i adres bez zmian. Poprzednią wersję wklejam niżej.",
+      "slabo": "Skróć ten tekst o warsztacie i napisz go prościej",
+      "lepiej": "Ten tekst jest za długi i brzmi zbyt oficjalnie, a piszę go dla klientów małego warsztatu. Skróć go do 6 zdań i przepisz zwykłym językiem, jakby mówił mechanik do znajomego. Zachowaj godziny otwarcia i adres bez zmian. Poprzednią wersję wklejam niżej.",
       "dlaczego": "Mówisz, co zmienić i po co, zamiast samego „popraw”."
     }
   ],

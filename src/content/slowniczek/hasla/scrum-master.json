@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Po co nam scrum master?",
+      "slabo": "kto to scrum master i czy muszę za niego płacić?",
       "lepiej": "Dostałem ofertę od software house'u, w której jest pozycja scrum master. Jestem właścicielem małej firmy i nie znam tej roli. Wyjaśnij w 5 zdaniach, czym się zajmuje i czym różni się od kierownika projektu, żebym mógł zdecydować, czy ją zostawić w budżecie.",
       "dlaczego": "Cel (decyzja o budżecie) i długość wskazują, co ma być w odpowiedzi."
     },
     {
-      "slabo": "Co wpisać w pytaniach do oferty?",
+      "slabo": "O co zapytać firmy w sprawie scrum mastera w ofercie?",
       "lepiej": "Porównuję dwie oferty na aplikację i jedna ma scrum mastera, druga nie. Przygotuj 4 pytania, które zadam obu firmom o tę rolę: kto ją pełni, ile godzin to jest i co dokładnie dla mnie z tego wynika. Format: lista numerowana.",
       "dlaczego": "Prosisz o konkretną listę pytań, którą od razu użyjesz."
     }

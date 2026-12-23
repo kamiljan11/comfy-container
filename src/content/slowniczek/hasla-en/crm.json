@@ -8,12 +8,12 @@
   "przyAi": "When you want AI to write emails to customers or answer them, the best data comes from the CRM. Before you give the AI access to it, decide what may be sent to an outside model, because it is your customers' personal data.",
   "prompty": [
     {
-      "slabo": "Do I need a CRM?",
+      "slabo": "do I need a CRM or is a plain spreadsheet enough?",
       "lepiej": "I run a small company with a few dozen regular customers and I note everything in a spreadsheet. I want to stop losing contacts. Compare a spreadsheet and a CRM in a table: when a spreadsheet is enough and when it is worth moving to a CRM. In plain language.",
       "dlaczego": "You describe the scale, so the comparison fits your company."
     },
     {
-      "slabo": "What does CRM integration mean?",
+      "slabo": "what should I ask before linking my website form to my CRM?",
       "lepiej": "A software house promises to integrate the form on my site with my CRM. I'm a shop owner. Write 5 questions I can ask to know what data will be passed on, what happens when the CRM does not respond, and who will maintain it.",
       "dlaczego": "The questions cover the boundaries of the integration, so the contract leaves no gaps."
     }

@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób harmonogram.",
+      "slabo": "Ułóż harmonogram robienia strony firmowej",
       "lepiej": "Zamawiam stronę firmową z formularzem i panelem do edycji treści. Etapy z oferty: projekt graficzny, wykonanie, testy, wdrożenie. Mam urlop w drugim tygodniu i potrzebuję dwóch dni na każdą akceptację. Ułóż harmonogram tygodniowy, pokaż, co od czego zależy, i zaznacz miejsca, gdzie moje opóźnienie przesunie koniec.",
       "dlaczego": "Podajesz swoje ograniczenia, więc plan pokazuje ryzyka po Twojej stronie."
     },
     {
-      "slabo": "Czy te terminy są realne?",
+      "slabo": "czy 8 tygodni na ten projekt to realny termin?",
       "lepiej": "Dostałem harmonogram: 3 tygodnie na projekt graficzny, 4 na wykonanie, 1 na testy. Jestem osobą nietechniczną. Wypisz pytania, które sprawdzą, czy terminy są realne: na jakiej estymacji się opierają, co jest zależnością, ile jest zapasu i co się dzieje przy opóźnieniu akceptacji. Pisz prostym językiem.",
       "dlaczego": "Prosisz o pytania weryfikujące, więc nie przyjmujesz terminów na wiarę."
     }

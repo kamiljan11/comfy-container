@@ -11,18 +11,18 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Ile wynosi ulga na dziecko?",
+      "slabo": "ile wynosi ulga na dziecko, podaj skąd to wiesz",
       "lepiej": "Chcę dowiedzieć się, ile wynosi ulga podatkowa na dziecko w tym roku. Wyszukaj informację w internecie, podaj link do strony urzędu i zacytuj fragment, z którego to wynika. Zależy mi, żeby sprawdzić to sam, więc zapisz wynik w trzech zdaniach.",
       "dlaczego": "Cytat i link pozwalają szybko sprawdzić odpowiedź."
     },
     {
-      "slabo": "Czy ten lek można łączyć z alkoholem?",
+      "slabo": "czy ten lek można łączyć z alkoholem, sprawdź w ulotce",
       "lepiej": "Wklejam niżej ulotkę leku. Odpowiedz na pytanie, czy można go łączyć z alkoholem, wyłącznie na podstawie tej ulotki i wskaż zdanie, z którego to wynika. Jeśli ulotka tego nie wyjaśnia, napisz to wprost, bo i tak zapytam farmaceutę.",
       "dlaczego": "Ograniczenie do ulotki i cytat ograniczają zgadywanie."
     },
     {
-      "slabo": "Podaj źródła.",
-      "lepiej": "Napisałem krótki tekst o historii mojego miasta i chcę go sprawdzić. Przy każdej liczbie i dacie w odpowiedzi dopisz, skąd ją wziąłeś. Jeśli to Twoje przypuszczenie, oznacz je słowem „zgaduję”, żebym wiedział, co sprawdzić.",
+      "slabo": "sprawdź daty w moim tekście o mieście i podaj źródła",
+      "lepiej": "Wklejam niżej mój krótki tekst o historii miasta i chcę go sprawdzić. Przy każdej liczbie i dacie w odpowiedzi dopisz, skąd ją wziąłeś. Jeśli to Twoje przypuszczenie, oznacz je słowem „zgaduję”, żebym wiedział, co sprawdzić.",
       "dlaczego": "Oznaczenie przypuszczeń pokazuje, co sprawdzić w pierwszej kolejności."
     }
   ],

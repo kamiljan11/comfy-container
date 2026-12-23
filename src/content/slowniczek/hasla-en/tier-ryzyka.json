@@ -7,17 +7,17 @@
   "przyAi": "When AI writes code, not every change needs the same attention. Set tiers: a text fix goes through quickly, while changes to payments or permissions get a thorough review by a person.",
   "prompty": [
     {
-      "slabo": "How thoroughly should I check this?",
+      "slabo": "how risky is this change to payments?",
       "lepiej": "I am a team lead and we have a change in the payment module. Assess the risk tier of this change: point out what raises it, for example customer data and money, and what scope of checking follows. I paste the diff below. Give the result as a tier with a reason in three points.",
       "dlaczego": "You ask for the reason for the tier, so the scope of checking is thought through."
     },
     {
-      "slabo": "Set risk rules for the team.",
+      "slabo": "how do I sort code changes into less and more risky?",
       "lepiej": "I want to introduce three risk tiers for code changes in my team. Propose a definition of each, examples of changes and the required steps: tests, review, the lead's approval. I want small fixes not to wait as long as changes to payments. Give the result in a table.",
       "dlaczego": "You tie the steps to the risk level, so small things do not block the work."
     },
     {
-      "slabo": "Is this a low-risk change?",
+      "slabo": "is fixing a message and email validation low risk?",
       "lepiej": "A programmer changed the text of a message and, while at it, fixed the email address validation. Assess whether this is still a low tier. Point out whether the validation part needs different handling, and propose splitting it into two changes if needed. Answer in four sentences.",
       "dlaczego": "You ask about mixed risks in one change, so you learn to separate them."
     }

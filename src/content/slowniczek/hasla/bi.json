@@ -15,12 +15,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób nam raporty.",
+      "slabo": "Jak zrobić proste raporty o przychodach i wizytach dla moich salonów?",
       "lepiej": "Prowadzę sieć trzech salonów fryzjerskich. Rezerwacje mamy w jednym programie, koszty w arkuszu. Chcę raz w tygodniu widzieć na jednej stronie przychód na salon, liczbę wizyt i najczęstsze usługi. Zanim zaproponujesz narzędzie BI, zadaj mi pytania o to, skąd biorą się dane i kto będzie to oglądał.",
       "dlaczego": "Opisujesz dane, odbiorców i cel, więc AI proponuje rozwiązanie do Twojej sytuacji."
     },
     {
-      "slabo": "Co to jest Power BI w tej ofercie?",
+      "slabo": "wytłumacz mi, co właściwie dostanę w tej ofercie na Power BI",
       "lepiej": "Dostałem od software house'u ofertę na wdrożenie Power BI i wklejam ją niżej. Jestem właścicielem firmy handlowej i nie znam IT. Wyjaśnij prostym językiem, co dostanę, jakie dane trzeba podłączyć i które pozycje to porządkowanie danych, a które same wykresy. Dodaj pięć pytań do wykonawcy.",
       "dlaczego": "Prosisz o rozdzielenie danych od wykresów i o pytania do wykonawcy, więc widzisz, za co płacisz."
     }

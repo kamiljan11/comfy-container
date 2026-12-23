@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak sprawdzić stronę przed odbiorem?",
+      "slabo": "co mam przeklikać w sklepie przed odbiorem od firmy?",
       "lepiej": "Software house oddaje mi sklep internetowy i za tydzień mam go odebrać. Jestem właścicielką sklepu, nie programistką. Ułóż listę 15 scenariuszy do ręcznego przeklikania: zakup, zwrot, logowanie, formularz kontaktowy. Każdy opisz jednym zdaniem i dodaj, co powinnam zobaczyć na końcu.",
       "dlaczego": "Podajesz kontekst odbioru i oczekiwaną formę, więc dostajesz listę do odhaczania."
     },
     {
-      "slabo": "Co jeszcze przetestować?",
+      "slabo": "czego brakuje w moich testach formularza zapisu?",
       "lepiej": "Wklejam niżej moje scenariusze testów ręcznych formularza zapisu na zajęcia. Wskaż, jakich przypadków brakuje, na przykład pustych pól, bardzo długich nazwisk i podwójnego kliknięcia. Zależy mi na liście do uzupełnienia przed jutrzejszym odbiorem.",
       "dlaczego": "Prosisz o luki w gotowej liście, więc dostajesz konkretne dopiski."
     }

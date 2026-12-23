@@ -8,12 +8,12 @@
   "przyAi": "Use it for one-off questions that should not affect the AI's later answers or stay in the conversation list. It is still better to leave out confidential data, because the provider may keep conversations for some time.",
   "prompty": [
     {
-      "slabo": "Help me with a gift.",
+      "slabo": "suggest a surprise gift for my wife",
       "lepiej": "I opened a temporary chat because I'm planning a surprise for my wife and want this idea to stay out of my account's history. Budget is 300 PLN, and she likes ceramics and mountains. Give me five ideas with one sentence of reasoning each, and at the end ask me one question that will help me choose.",
       "dlaczego": "You give the reason for the mode and the constraints, so the answer is tailored and nothing stays in the history."
     },
     {
-      "slabo": "Check this contract.",
+      "slabo": "what does this deposit clause in my rental contract mean?",
       "lepiej": "I don't have a lawyer at hand. Below is an excerpt of a rental contract in which I replaced names and addresses with labels A and B, because even in a temporary chat I don't type real data. Explain in plain language what the clause about the deposit means, and list the questions I should ask a lawyer.",
       "dlaczego": "You anonymize the data despite the temporary mode, and the questions for a lawyer make the AI a help, not an oracle."
     }

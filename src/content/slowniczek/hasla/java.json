@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czym się różni Java od JavaScript?",
+      "slabo": "czym się różni Java od JavaScript, bo ciągle je mylę",
       "lepiej": "Na spotkaniu z software housem raz słyszę Java, raz JavaScript i się gubię. Jestem właścicielem firmy i nie programuję. Wyjaśnij różnicę prostym językiem, podaj po jednym przykładzie, gdzie każdy z nich się stosuje, i napisz, o co zapytać wykonawcę, żeby ustalić, który z nich jest w mojej ofercie.",
       "dlaczego": "Opisujesz źródło zamieszania i cel, więc dostajesz też pytania na spotkanie."
     },
     {
-      "slabo": "Czy Java jest przestarzała?",
+      "slabo": "czy Java to dobry wybór na system rezerwacji?",
       "lepiej": "Wykonawca chce napisać mój system rezerwacji w Javie, a znajomy mówi, że to stara technologia. Oceń rzetelnie, kiedy Java jest rozsądnym wyborem dla systemu z logowaniem i płatnościami, a kiedy lepiej wybrać coś innego. Rozdziel to, co wiesz pewnie, od opinii. Chcę podjąć świadomą decyzję.",
       "dlaczego": "Prosisz o rozdzielenie faktów i opinii oraz podajesz cel, więc odpowiedź nadaje się do decyzji."
     }

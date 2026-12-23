@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Kiedy będzie AGI?",
+      "slabo": "Kiedy powstanie ta sztuczna inteligencja mądra jak człowiek?",
       "lepiej": "Czytam w gazecie, że AGI pojawi się lada moment, i nie wiem, czy to poważna prognoza. Wyjaśnij, co różne środowiska rozumieją przez AGI, i pokaż, czemu ich prognozy tak się różnią. Pisz dla osoby bez wiedzy technicznej, bez przesądzania, kto ma rację, i zaznacz, co jest faktem, a co opinią.",
       "dlaczego": "Prosisz o rozdzielenie faktu od opinii, więc nie dostajesz jednej pewnej prognozy."
     },
     {
-      "slabo": "Czy AI zabierze mi pracę?",
+      "slabo": "Czy AI zabierze pracę księgowym i czego mam się uczyć?",
       "lepiej": "Jestem księgową z dziesięcioletnim stażem i słyszę o AGI przy każdej rozmowie o przyszłości zawodu. Powiedz, które z moich codziennych zadań dzisiejsze AI już wspiera, a co wciąż wymaga człowieka, nie powołując się na AGI. Chcę zaplanować, czego się uczyć w tym roku, więc podaj trzy konkretne kroki.",
       "dlaczego": "Zawężasz pytanie do dzisiejszych narzędzi, więc dostajesz plan, a nie dyskusję o przyszłości."
     }

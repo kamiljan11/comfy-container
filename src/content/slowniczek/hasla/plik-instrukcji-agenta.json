@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Pamiętaj, że piszemy po polsku i nie ruszamy bazy.",
+      "slabo": "Co zrobić, żeby agent AI pamiętał moje zasady w projekcie?",
       "lepiej": "Pracuję z agentem AI w projekcie małego sklepu i za każdym razem powtarzam te same zasady. Utwórz plik instrukcji dla agenta z zasadami: komunikaty dla użytkownika po polsku, pliki w folderze „baza” zostają bez zmian, testy uruchamiasz przed zakończeniem pracy. Przy każdej zasadzie dopisz krótko powód.",
       "dlaczego": "Zasady zapisane raz z powodami działają w każdej sesji."
     },
     {
-      "slabo": "Dlaczego AI znowu zmieniło ten plik?",
+      "slabo": "znowu zmieniłeś plik konfiguracji, jak temu zapobiec?",
       "lepiej": "Agent zmienił plik konfiguracji, którego nie chciałem ruszać. Dopisz do pliku instrukcji regułę: przed edycją pliku konfiguracji napisz, co chcesz zmienić, i poczekaj na moją zgodę. Powód: błąd w konfiguracji wyłącza cały sklep.",
       "dlaczego": "Reguła z powodem pomaga agentowi stosować ją rozsądnie."
     }

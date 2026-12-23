@@ -13,12 +13,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy potrzebuję banera?",
+      "slabo": "czy moja strona salonu kosmetycznego musi mieć baner o cookies?",
       "lepiej": "Mam małą stronę z ofertą salonu kosmetycznego i licznik odwiedzin. Napisz prostym językiem, jakie rodzaje cookies mogą być na takiej stronie, które zwykle wymagają zgody, a które nie, i co mam sprawdzić. Zaznacz, że ostateczną ocenę zrobi prawnik. Najwyżej 8 zdań.",
       "dlaczego": "Opisujesz stronę i zaznaczasz, kto podejmie ostateczną decyzję."
     },
     {
-      "slabo": "Co zbiera moja strona?",
+      "slabo": "o co zapytać wykonawcę sklepu w sprawie ciasteczek?",
       "lepiej": "Rozmawiam z wykonawcą mojej strony sklepu. Napisz listę pytań o cookies: jakie ustawia, w jakim celu, na jak długo, czy są zewnętrzne (analityka, reklama) i jak wygląda baner ze zgodą. Wynik w tabeli, bo wezmę ją na spotkanie.",
       "dlaczego": "Dostajesz tabelę pytań, którą można od razu użyć."
     }

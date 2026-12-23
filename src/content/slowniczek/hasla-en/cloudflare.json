@@ -7,12 +7,12 @@
   "przyAi": "AI often gives you DNS records to enter in the Cloudflare panel, because it is a popular DNS provider. Before changing anything, ask for a description of what each record will change, and take a screenshot of the old settings so you can restore them.",
   "prompty": [
     {
-      "slabo": "Connect my domain to Cloudflare.",
+      "slabo": "how do I connect my domain to Cloudflare?",
       "lepiej": "I have a site on Vercel and a domain bought from a registrar. I want to manage it through Cloudflare. Describe step by step what to change at the registrar and what to add in the Cloudflare panel. At the end, say how to check that the site and email still work, because I have company email on this domain.",
       "dlaczego": "You mention email, so the plan includes the records that are easy to miss."
     },
     {
-      "slabo": "Will Cloudflare protect me?",
+      "slabo": "Is free Cloudflare enough to keep my shop safe?",
       "lepiej": "I run a small online shop and I'm afraid of attacks. Explain in plain language what Cloudflare's free plan protects against and what it does not. Give three things I should set up myself, for example protecting the login to the admin panel. Answer in bullet points.",
       "dlaczego": "You ask about the limits of protection too, so you don't get an empty promise."
     }

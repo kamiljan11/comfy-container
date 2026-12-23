@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Jak dokładnie to sprawdzić?",
+      "slabo": "jak ryzykowna jest ta zmiana w płatnościach?",
       "lepiej": "Jestem liderem zespołu i mamy zmianę w module płatności. Oceń tier ryzyka tej zmiany: wskaż, co ją podnosi, na przykład dane klientów i pieniądze, i jaki zakres sprawdzania z tego wynika. Wklejam niżej diff. Wynik podaj jako tier z uzasadnieniem w trzech punktach.",
       "dlaczego": "Prosisz o uzasadnienie tieru, więc zakres kontroli jest przemyślany."
     },
     {
-      "slabo": "Ustal zasady ryzyka dla zespołu.",
+      "slabo": "jak podzielić zmiany w kodzie na mniej i bardziej ryzykowne?",
       "lepiej": "Chcę wprowadzić w zespole trzy tiery ryzyka dla zmian w kodzie. Zaproponuj definicje każdego, przykłady zmian oraz wymagane kroki: testy, recenzja, zgoda lidera. Zależy mi, żeby drobne poprawki nie czekały tak długo jak zmiany w płatnościach. Wynik w tabeli.",
       "dlaczego": "Wiążesz kroki z poziomem ryzyka, więc drobiazgi nie blokują pracy."
     },
     {
-      "slabo": "Czy to zmiana niskiego ryzyka?",
+      "slabo": "czy poprawka tekstu i walidacji maila to małe ryzyko?",
       "lepiej": "Programista zmienił tekst komunikatu i przy okazji poprawił walidację adresu e-mail. Oceń, czy to nadal niski tier. Wskaż, czy część dotycząca walidacji wymaga innego traktowania, i zaproponuj podział na dwie zmiany, jeśli trzeba. Odpowiedź w czterech zdaniach.",
       "dlaczego": "Pytasz o mieszanie ryzyk w jednej zmianie, więc uczysz się je rozdzielać."
     }

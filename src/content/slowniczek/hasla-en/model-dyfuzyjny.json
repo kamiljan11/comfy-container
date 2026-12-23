@@ -7,12 +7,12 @@
   "przyAi": "These models build an image from noise, so the same description gives a different result every time. When a generator has sliders like seed and number of steps, those are what steer this process.",
   "prompty": [
     {
-      "slabo": "Why did the image come out weird?",
+      "slabo": "Why did the AI draw a hand with too many fingers?",
       "lepiej": "I make posters for my cafe in an image generator based on a diffusion model. I got an image where a hand has too many fingers. Explain in plain language why such models go wrong on small details, and give three changes to the description or settings that I can try. Answer in five sentences.",
       "dlaczego": "You ask for an explanation and concrete things to try, so you get an improvement plan instead of generalities."
     },
     {
-      "slabo": "Generate a logo.",
+      "slabo": "help me describe a bakery logo for an image generator",
       "lepiej": "I own a small bakery and I need a few logo sketches. Write me a description for an image generator in three variants: simple, retro and hand-drawn. In each, include the colors, the composition and what should be in the center. Add which generator setting, for example the seed, is worth changing to get several variations.",
       "dlaczego": "You give the goal, three styles and the form of the result, so the descriptions can be pasted in and compared right away."
     }

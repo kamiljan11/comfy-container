@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Strona nie działa, co robić?",
+      "slabo": "mój sklep internetowy pokazuje błąd, co mam robić?",
       "lepiej": "Mam mały sklep internetowy. Od dziesięciu minut strona pokazuje komunikat o błędzie. Ułóż listę kontrolną: co sprawdzę sam w pięć minut, żeby ustalić, czy to u mnie, czy u firmy od hostingu, i co potem zgłoszę wykonawcy. Pisz prostym językiem, nie jestem informatykiem.",
       "dlaczego": "Prosisz o podział na własne kroki i zgłoszenie, więc działasz po kolei."
     },
     {
-      "slabo": "Czat AI nie odpowiada.",
+      "slabo": "Czat AI od rana nie działa, a mam pilną ofertę, co robić?",
       "lepiej": "Piszę z innego narzędzia, bo mój główny czat AI od rana zwraca błąd. Pracuję nad ofertą na jutro. Powiedz, jak sprawdzić, czy to awaria po stronie producenta, i co zrobić w międzyczasie, żeby nie stracić rozpoczętej pracy. Na koniec daj trzy kroki.",
       "dlaczego": "Podajesz pilność, więc dostajesz plan obejścia, a nie samo wyjaśnienie."
     }

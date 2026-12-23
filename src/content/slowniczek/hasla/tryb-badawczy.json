@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Napisz o rynku e-commerce w Polsce.",
+      "slabo": "czy opłaca się otworzyć sklep internetowy z naturalnymi kosmetykami?",
       "lepiej": "Prowadzę małą firmę z naturalnymi kosmetykami i zastanawiam się, czy otworzyć sklep internetowy w Polsce. Zrób research: jak wygląda rynek, kto ma na nim największy udział i jakie są typowe koszty wejścia. Raport na dwie strony, z podziałem na sekcje i linkiem do źródła przy każdej liczbie. Oddziel to, co potwierdzają dane, od swoich wniosków.",
       "dlaczego": "Podajesz sytuację, cel i formę raportu, więc AI wie, jakich źródeł szukać i jak je pokazać."
     },
     {
-      "slabo": "Zrób research o ubezpieczeniach.",
+      "slabo": "Znajdź mi ubezpieczenie dla jednoosobowej firmy remontowej.",
       "lepiej": "Szukam ubezpieczenia dla jednoosobowej firmy remontowej. Zanim zaczniesz szukać, zadaj mi do pięciu pytań doprecyzowujących. Potem zbierz warunki z oficjalnych stron towarzystw, porównaj je w tabeli i oznacz, czego nie udało się znaleźć. Decyzję podejmuję w tym tygodniu, więc na początku daj krótkie podsumowanie.",
       "dlaczego": "Pytania przed startem zawężają poszukiwania, a prośba o oznaczenie braków ogranicza zmyślanie."
     }

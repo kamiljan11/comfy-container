@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jaką stronę wybrać?",
+      "slabo": "czy na stronę gabinetu lepszy WordPress, czy coś na zamówienie?",
       "lepiej": "Prowadzę gabinet fizjoterapii i potrzebuję strony z cennikiem i grafikiem, które sam będę zmieniał co miesiąc. Wytłumacz prostym językiem, czy lepszy będzie CMS (na przykład WordPress), czy strona wykonana na zamówienie, i porównaj w tabeli koszt, wygodę zmian, bezpieczeństwo i utrzymanie.",
       "dlaczego": "Opisujesz, co będziesz zmieniać, więc porównanie jest dopasowane."
     },
     {
-      "slabo": "Co mogę zmieniać sam?",
+      "slabo": "co w mojej stronie na WordPressie mogę zmieniać bez agencji?",
       "lepiej": "Mam stronę w WordPressie zrobioną przez agencję. Napisz mi listę pytań, które mam zadać, żeby wiedzieć, co mogę zmienić samodzielnie (teksty, ceny, zdjęcia, menu), a co wymaga programisty, kto robi aktualizacje i kopie zapasowe oraz co się dzieje, gdy coś się zepsuje. Po jednym zdaniu.",
       "dlaczego": "Prosisz o pytania do agencji, które możesz zadać od razu."
     }

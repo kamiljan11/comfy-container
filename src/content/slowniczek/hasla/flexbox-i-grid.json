@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Ułóż elementy w rzędzie.",
+      "slabo": "jak ułożyć karty produktów w trzy kolumny, a na telefonie w jedną?",
       "lepiej": "Pracuję nad stroną z kartami produktów i chcę, żeby na telefonie układały się w kolumnę, a na dużym ekranie w trzy kolumny. Wybierz między flexboxem a gridem i uzasadnij wybór jednym zdaniem. Pokaż kod CSS z przełączaniem układu, bo zależy mi, żeby karty miały równą wysokość.",
       "dlaczego": "Podajesz układ docelowy, więc AI uzasadnia wybór narzędzia."
     },
     {
-      "slabo": "Układ mi się rozjeżdża.",
+      "slabo": "na telefonie logo ucieka mi pod menu, jak to poprawić?",
       "lepiej": "Mój nagłówek na telefonie zawija się i logo ucieka pod menu. Wklejam niżej HTML i CSS. Wyjaśnij, co robi flexbox w tym kodzie, i popraw tak, żeby logo było z lewej, a menu z prawej, także na wąskim ekranie. Dodaj komentarz przy każdej zmienionej linijce.",
       "dlaczego": "Opisujesz cel układu i prosisz o komentarze, więc uczysz się przy okazji."
     },
     {
-      "slabo": "Kiedy grid, a kiedy flexbox?",
+      "slabo": "wytłumacz, kiedy używać grida, a kiedy flexboxa",
       "lepiej": "Prowadzę zespół frontendowy i junior pyta, czego użyć do układu strony, a czego do paska narzędzi. Napisz krótką ściągawkę z zasadą wyboru i dwoma przykładami do każdego. Zależy mi, żeby zmieściła się na jednej stronie i była zrozumiała dla osoby, która zna podstawy CSS.",
       "dlaczego": "Podajesz odbiorcę i długość, więc ściągawka nadaje się dla juniora."
     }

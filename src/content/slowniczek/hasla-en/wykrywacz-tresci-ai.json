@@ -8,12 +8,12 @@
   "przyAi": "Such programs give a probability, not proof, and they are wrong both ways, including on texts by people. Treat the result as a hint for a conversation, not as grounds for an accusation.",
   "prompty": [
     {
-      "slabo": "Did AI write this?",
+      "slabo": "a detector says my student used AI, should I believe it?",
       "lepiej": "I'm a teacher and a student handed in an essay that a detector says is 80 percent AI. Explain how such detectors work and how often they are wrong, then give me five questions I can ask the student in a conversation to check whether they understand their own text. I want to be fair to them.",
       "dlaczego": "You ask for a sound explanation and a way to check through conversation, so you do not base the decision on a single number."
     },
     {
-      "slabo": "Check if this is AI.",
+      "slabo": "my own writing got flagged as AI, what can I do?",
       "lepiej": "I wrote an article myself, and an AI detection program flagged it as generated. I write for a publication that values authenticity. Explain why the detector may have been wrong, and give three ways I can prove authorship, for example the document's version history and notes.",
       "dlaczego": "You ask about the causes of the mistake and proof of authorship, so you have arguments and not just explanations."
     }

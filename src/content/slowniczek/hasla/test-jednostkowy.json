@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj testy.",
+      "slabo": "napisz testy do funkcji liczącej rabat dla klientów",
       "lepiej": "Mam funkcję, która liczy rabat dla klientów: 10 procent powyżej 500 zł i 15 procent dla stałych klientów. Napisz testy jednostkowe, które sprawdzą zwykłe przypadki i brzegowe: dokładnie 500 zł, kwotę zero, brak danych. Powód: nie chcę, żeby zmiana cennika po cichu zepsuła naliczanie. Pod kodem opisz, co testuje każdy test.",
       "dlaczego": "Podajesz zasady i przypadki brzegowe, więc testy sprawdzają to, co ma znaczenie."
     },
     {
-      "slabo": "Test nie przechodzi.",
+      "slabo": "po zmianach od AI test nie przechodzi, co jest źle?",
       "lepiej": "Jeden z moich testów jednostkowych zgłasza błąd po zmianie kodu przez AI. Wklejam niżej test, funkcję i komunikat. Rozstrzygnij, czy błąd jest w funkcji, czy test jest nieaktualny, i uzasadnij. Nie zmieniaj testu tylko po to, żeby przeszedł.",
       "dlaczego": "Zakazujesz dopasowania testu do błędnego kodu, więc dostajesz prawdziwą diagnozę."
     }

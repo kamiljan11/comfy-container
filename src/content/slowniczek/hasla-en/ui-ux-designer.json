@@ -7,12 +7,12 @@
   "przyAi": "AI will quickly generate a screen, but it does not know who will use it or why. The designer, or you, must describe the user and the goal, and judge the generated design like any other.",
   "prompty": [
     {
-      "slabo": "Make a nice app.",
+      "slabo": "What should I tell the designer of my booking app?",
       "lepiej": "I am ordering an appointment booking app and I am talking to a UI/UX designer. Write me a brief: ask for mockups of the five main screens, starting with the most common user path, and ask to see them before programming begins. The reason: changing a mockup is cheaper than changing finished code.",
       "dlaczego": "A mockup before code saves money."
     },
     {
-      "slabo": "Users do not know where to click.",
+      "slabo": "why do users get lost on our order screen?",
       "lepiej": "Users of our app get lost on the order screen. I am pasting its description below. Review it like a UX designer: where a user may get lost, what to fix first, and how to test it on five people. Answer in three bullet points.",
       "dlaczego": "Asking for a test on users turns an opinion into evidence."
     }

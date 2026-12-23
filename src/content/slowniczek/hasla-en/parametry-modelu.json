@@ -8,12 +8,12 @@
   "przyAi": "The number of parameters in a model's name tells you its size, not its quality for your task. For simple work a smaller and cheaper model is often enough, so test it first on your own examples.",
   "prompty": [
     {
-      "slabo": "Which model is best?",
+      "slabo": "what do 8B and 70B model mean?",
       "lepiej": "I run an accounting firm and I want a chatbot for employees that answers questions about our procedures. Explain in a few sentences what “8B model” and “70B model” mean, and how size affects quality, speed and cost. At the end, give three questions I should ask the vendor before it chooses a model.",
       "dlaczego": "The task and the goal are specific, so you get questions, not a dry definition."
     },
     {
-      "slabo": "What are open weights?",
+      "slabo": "explain to me what open model weights are",
       "lepiej": "I read that a new model has “open weights.” Explain in plain language what that means and how it differs from an ordinary model in the cloud. Write what I could gain as a small company and what it could cost me, for example hardware or an IT person's time. At most 8 sentences.",
       "dlaczego": "You ask for pros and cons for your own situation."
     }

@@ -8,12 +8,12 @@
   "przyAi": "An image from an AI generator has a specific number of pixels. Before you order a poster, check it and ask whether it is enough for the chosen size. AI upscaling invents added detail, so look at the result before printing.",
   "prompty": [
     {
-      "slabo": "Will this do for print?",
+      "slabo": "Is an AI picture good enough to print an A3 poster?",
       "lepiej": "I generated an image in AI for an A3 poster. It is 1024 by 1024 pixels. I own a small shop and I don't know graphics. Explain whether this file is enough for printing at that size, work it out step by step and suggest what to do if not.",
       "dlaczego": "You give the size and the file dimensions, so AI calculates and offers a solution."
     },
     {
-      "slabo": "How big should the photo on the site be?",
+      "slabo": "my photo page loads slowly, how big should the pictures be?",
       "lepiej": "I'm building a simple one-page business site and adding photos from my phone that are several megabytes. The site loads slowly. Explain what resolution and file size photos on a site should have, and what for print. Add two simple rules I can stick to.",
       "dlaczego": "You separate screen from print, so you get separate recommendations for each use."
     }

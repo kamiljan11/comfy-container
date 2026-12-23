@@ -7,12 +7,12 @@
   "przyAi": "AI writes best in popular frameworks, because it has seen many of them. With a lesser known one, the risk of mistakes and invented functions grows. Ask whether the AI knows exactly the version you use.",
   "prompty": [
     {
-      "slabo": "What will you write it in?",
+      "slabo": "write to the software company asking what they will build our app with",
       "lepiej": "I am ordering a booking app from a software company and I want to understand their choice of tools. Write a message asking them: which framework they will use, why that one, how easy it will be to find developers for further work, and what happens if the framework falls out of use. Half a page at most.",
       "dlaczego": "You ask about the reasons and the future of the choice, so you get information for a decision."
     },
     {
-      "slabo": "Build a site in something modern.",
+      "slabo": "what should I build my company site with so it's easy to extend?",
       "lepiej": "I am building a site for my company with AI and I want it to be easy to develop a year from now. Choose a popular framework and justify the choice in three sentences. Then build a simple home page with a heading, a description of services and a contact form.",
       "dlaczego": "You ask for a justification of the choice, so you do not get a random trendy technology."
     }

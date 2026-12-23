@@ -8,12 +8,12 @@
   "przyAi": "AI can help you understand the difference and prepare questions for a lawyer. Do not paste a ready-made contract template without checking it, because the rules and customs depend on the country, and AI may get details wrong.",
   "prompty": [
     {
-      "slabo": "What contract with a freelancer?",
+      "slabo": "Which contract for a freelancer building my website?",
       "lepiej": "I am hiring a freelancer to build a website for my company. Explain in plain language the difference between a contract for specific work and a contract of mandate in Poland, and which to choose for a website with a clearly described scope. A good result includes an example with my situation and questions I will ask a lawyer. Mark what you are not sure about.",
       "dlaczego": "You ask for an example and for marked uncertainty, so you know what to check with a lawyer."
     },
     {
-      "slabo": "Rights to the code.",
+      "slabo": "what should the contract say about rights to app code?",
       "lepiej": "I am about to sign a contract for specific work for an app for my company. List the topics that should appear in the copyright clauses for the code: fields of exploitation (the specific ways the code may be used), the moment rights pass, derivative rights. I am a business owner, not a lawyer. I want a list of questions to take to a lawyer.",
       "dlaczego": "It is clear who is asking and why, so you get a list for a consultation, not a ready template."
     }

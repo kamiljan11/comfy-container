@@ -8,12 +8,12 @@
   "przyAi": "When you describe a problem to AI, say whether it concerns what you see on screen or what happens on the server. Then the AI looks for the error in the right place instead of changing both parts at once.",
   "prompty": [
     {
-      "slabo": "What do frontend and backend do?",
+      "slabo": "Explain the difference between frontend and backend in an online shop",
       "lepiej": "I am ordering an online shop, and in meetings with the software company I get lost when they talk about frontend and backend. Explain in plain language what each part is responsible for, using a shopping cart as the example. I want a table: what the customer sees, what happens on the server, who is responsible for it. End with three questions I can ask the team.",
       "dlaczego": "You ask for the cart example, so the split becomes tangible."
     },
     {
-      "slabo": "The button does nothing.",
+      "slabo": "I click “Save” on my form and nothing happens, what now?",
       "lepiej": "I built a class sign-up form with AI, and after I click 'Save' nothing happens. Tell me how to check whether the problem is on the frontend or the backend, in three steps I can do in the browser. I want plain language, because I am not a programmer.",
       "dlaczego": "You ask for diagnostic steps, so you can tell where to look for the error."
     }

@@ -11,17 +11,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Strona wolno pokazuje treść.",
+      "slabo": "czemu Google słabo widzi produkty w naszym sklepie?",
       "lepiej": "Prowadzę zespół frontendowy i nasz sklep wyświetla produkty dopiero po załadowaniu skryptów, przez co Google gorzej je widzi. Porównaj renderowanie po stronie klienta z SSR pod kątem szybkości pierwszego widoku i pozycjonowania. Zakończ rekomendacją i wskaż koszt wdrożenia dla naszego zespołu.",
       "dlaczego": "Podajesz problem i kryteria, więc rekomendacja ma uzasadnienie."
     },
     {
-      "slabo": "Strona miga po załadowaniu.",
+      "slabo": "po włączeniu SSR strona miga i sypie błędem, pomóż",
       "lepiej": "Po włączeniu SSR użytkownicy widzą krótkie migotanie treści i błąd 'hydration mismatch' w konsoli. Wklejam niżej komunikat i komponent. Wyjaśnij przyczynę i pokaż poprawkę, żeby serwer i przeglądarka zwracały to samo. Dopisz, jak to wykryć w testach.",
       "dlaczego": "Prosisz o przyczynę i wykrywanie w testach, więc błąd nie wróci."
     },
     {
-      "slabo": "Co renderować na serwerze?",
+      "slabo": "Które strony aplikacji renderować na serwerze, a które w przeglądarce?",
       "lepiej": "Mamy aplikację z katalogiem produktów, panelem klienta i koszykiem. Zaproponuj, które strony renderować na serwerze, a które po stronie przeglądarki, i uzasadnij każdą w jednym zdaniu. Zależy mi, żeby obciążenie serwera było rozsądne.",
       "dlaczego": "Prosisz o decyzję per strona, więc nie wrzucasz wszystkiego na serwer."
     }

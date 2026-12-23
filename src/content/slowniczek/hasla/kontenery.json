@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "U mnie działa, na serwerze nie.",
+      "slabo": "u mnie aplikacja działa, a na serwerze nie, co robić?",
       "lepiej": "Jestem programistą w małym zespole i nasza aplikacja działa u mnie, a na serwerze testowym nie. Spakuj ją w kontener, żeby środowiska testowe i produkcyjne były takie same. Opisz w krótkiej instrukcji, jak ją uruchomić jednym poleceniem i co jest w środku.",
       "dlaczego": "Cel (identyczne środowiska) i forma instrukcji są jasne."
     },
     {
-      "slabo": "Czy możemy zmienić hosting?",
+      "slabo": "czy da się łatwo przenieść naszą aplikację do innej firmy?",
       "lepiej": "Chcę wiedzieć, czy mogę łatwo przenieść naszą aplikację do innego dostawcy. Napisz pytania do wykonawcy: czy aplikacja jest w kontenerach, co trzeba zrobić, żeby ją przenieść, i ile to potrwa. Pytania mają być zrozumiałe dla osoby nietechnicznej.",
       "dlaczego": "Prosisz o pytania, więc rozmowa z wykonawcą jest konkretna."
     },
     {
-      "slabo": "Chcemy uruchomić to u siebie.",
+      "slabo": "jak uruchomić naszą aplikację na firmowym komputerze do testów?",
       "lepiej": "Chcemy uruchomić aplikację na komputerze testowym w naszej firmie. Przygotuj plik, który jednym poleceniem uruchomi aplikację, bazę i usługi pomocnicze lokalnie, razem z krótką instrukcją dla osoby bez doświadczenia. Instrukcja ma mieć najwyżej osiem kroków.",
       "dlaczego": "Odbiorca i limit kroków sprawiają, że instrukcja da się wykonać."
     }

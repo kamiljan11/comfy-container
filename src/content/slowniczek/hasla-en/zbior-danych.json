@@ -8,12 +8,12 @@
   "przyAi": "Your own set of examples is useful for testing whether the AI handles your tasks. Prepare a few dozen real questions with correct answers and check every change against them.",
   "prompty": [
     {
-      "slabo": "Where can I find data for my project?",
+      "slabo": "where can I get Polish customer reviews to test a model?",
       "lepiej": "I want to test a simple model that tells whether a customer review for my shop is praise or a complaint. Point me to where to look for public datasets of reviews in Polish, for example on Hugging Face or Kaggle, and what to check before using one: license, size, how it was labeled. Do not name anything you are not sure exists.",
       "dlaczego": "You ask for criteria and an honest “I don't know,” so you do not get made-up names."
     },
     {
-      "slabo": "Make a dataset.",
+      "slabo": "how do I prepare questions to check whether an AI assistant answers well?",
       "lepiej": "I run the help line of a small company and I want to check whether an AI assistant answers customer questions well. Help me prepare a spreadsheet with 40 real questions from emails: columns “question,” “expected answer,” “category.” First tell me how to anonymize customer data before I type anything in.",
       "dlaczego": "You ask for a structure and for personal data protection from the start."
     }

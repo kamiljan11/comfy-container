@@ -8,12 +8,12 @@
   "przyAi": "Code from AI can contain vulnerabilities and use libraries with known flaws. Ask the AI for a security review and check dependency alerts, but for decisions on important fixes, rely on an independent audit.",
   "prompty": [
     {
-      "slabo": "Is my code secure?",
+      "slabo": "check whether this AI-written code is secure",
       "lepiej": "My app has a login and a list of customer orders, and much of the code was written by AI. Review the fragment below for common vulnerabilities: missing permission checks, SQL injection, data leaks in responses. For each one you find, explain the problem and how to fix it, and say plainly what you cannot judge from this fragment alone. The code is pasted below.",
       "dlaczego": "You name the classes of bugs and ask for honest limits on the assessment."
     },
     {
-      "slabo": "I got a vulnerability alert, what do I do?",
+      "slabo": "GitHub sent an alert about a library flaw, what now?",
       "lepiej": "I own a small shop with an app built by a freelancer. GitHub sent a “high severity” alert with a CVE number about one of the libraries. Explain in plain language what it means, how to check whether it affects my app, and write a short message to the freelancer asking for a fix plan and a date.",
       "dlaczego": "You get an explanation of the alert and a ready message for the contractor."
     }

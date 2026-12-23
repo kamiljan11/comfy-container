@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Internet mi nie działa.",
+      "slabo": "czemu na wideorozmowach tnie mi obraz i co z tym zrobić?",
       "lepiej": "Pracuję z domu i podczas wideorozmów obraz się zacina, choć wskaźnik Wi-Fi pokazuje pełny zasięg. Router stoi w drugim pokoju. Podaj prostym językiem, jak sprawdzić, czy problemem jest Wi-Fi, czy łącze od dostawcy (np. test prędkości po kablu i po Wi-Fi). Potem zaproponuj trzy najtańsze zmiany do wypróbowania, po kolei.",
       "dlaczego": "Opisujesz objaw i układ mieszkania, więc dostajesz plan sprawdzenia."
     },
     {
-      "slabo": "Jak zabezpieczyć sieć w mojej firmie?",
+      "slabo": "Jak zabezpieczyć firmowe Wi-Fi, z którego korzystają też goście?",
       "lepiej": "Mam małe biuro z pięcioma osobami i jedną siecią Wi-Fi, do której logują się też goście. Napisz prostą listę ustawień, które zmniejszą ryzyko: hasło, szyfrowanie, osobna sieć dla gości, aktualizacja routera. Przy każdym punkcie wskaż, gdzie zwykle to się ustawia, i zaznacz, że różni producenci nazywają te opcje inaczej.",
       "dlaczego": "Prosisz o ustawienia i uczciwą uwagę o różnicach, więc nie szukasz opcji, która nie istnieje."
     }

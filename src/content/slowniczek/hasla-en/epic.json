@@ -7,12 +7,12 @@
   "przyAi": "Ask the AI to break a large feature into smaller tasks and carry them out one by one, each with its own check. A request for the whole “cart and payments” at once usually gives a result that cannot be verified well.",
   "prompty": [
     {
-      "slabo": "Split my project into parts.",
+      "slabo": "Break my online shop project down into epics",
       "lepiej": "I am ordering an online shop from a software company. I want to see the project as a list of epics, because that is how their task board will look. Write out 6 epics for a simple shop, with a one-line description of each, in plain language, in order from the most important.",
       "dlaczego": "You ask for epics with a purpose and an order, so you get a list ready to compare with the offer."
     },
     {
-      "slabo": "What does this epic in Jira mean?",
+      "slabo": "how do I read the progress of an epic on a project board?",
       "lepiej": "On the project board I see an epic “Customer panel,” and under it 14 tasks, of which 3 are done. I am a client and I do not program. Explain to me in 4 sentences how to read such progress and what to ask the team if an epic has been stuck for weeks.",
       "dlaczego": "You describe a specific situation, so the answer is about your board."
     }

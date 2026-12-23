@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak zainstalować VS Code?",
+      "slabo": "jak otworzyć kod mojej strony w VS Code?",
       "lepiej": "Nie jestem programistką, a chcę przejrzeć kod strony, którą wygenerowało mi AI. Mam laptop z Windowsem. Opisz krok po kroku, jak pobrać VS Code z oficjalnej strony, otworzyć w nim folder z projektem i znaleźć plik index.html. Po każdym kroku napisz, co powinnam zobaczyć na ekranie.",
       "dlaczego": "Podajesz system i cel, więc dostajesz kroki z kontrolą po każdym."
     },
     {
-      "slabo": "Co to jest VS Code i po co mi to?",
+      "slabo": "Czy potrzebuję VS Code, czy wystarczy mi sam czat?",
       "lepiej": "Mój znajomy programista radzi, żebym pracowała z AI w VS Code zamiast w samym czacie. Jestem grafikiem i buduję stronę dla klienta. Wyjaśnij prostym językiem, co zyskam, a co będzie trudniejsze, i wskaż, czy na początek wystarczy mi sam czat.",
       "dlaczego": "Prosisz o zalety i trudności, więc AI pomaga zdecydować, a nie tylko reklamuje."
     }

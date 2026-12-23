@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Chcę aplikację na telefon.",
+      "slabo": "Czy dla siłowni lepsza zwykła apka czy strona jak aplikacja?",
       "lepiej": "Mam małą siłownię i zlecam software housowi aplikację dla klientów: rezerwacje zajęć, powiadomienia przed treningiem i skan kodu QR przy wejściu. Porównaj aplikację natywną z PWA pod kątem tych trzech funkcji, kosztu i czasu wykonania. Zależy mi na decyzji, więc podaj rekomendację w trzech zdaniach, a porównanie w tabeli.",
       "dlaczego": "Wymieniasz funkcje i kryteria, więc porównanie dotyczy Twojego przypadku."
     },
     {
-      "slabo": "Zróbcie na iPhone'a i Androida.",
+      "slabo": "Czy lepiej zrobić jedną aplikację na oba telefony, czy dwie osobne?",
       "lepiej": "Zamawiam aplikację dla klientów małego sklepu i nie znam się na technice. Wyjaśnij prostym językiem, czym różni się jedna aplikacja na oba systemy od dwóch osobnych aplikacji natywnych. Zależy mi, żeby wiedzieć, jak to wpłynie na koszt aktualizacji w kolejnych latach, i jakie pytania zadać wykonawcy. Odpowiedz w pięciu punktach.",
       "dlaczego": "Wiadomo, kim jesteś i po co pytasz, więc AI dobiera poziom języka."
     }

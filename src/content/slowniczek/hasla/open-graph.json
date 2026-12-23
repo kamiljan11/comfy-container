@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Popraw wygląd linku.",
+      "slabo": "czemu mój link na Facebooku nie ma zdjęcia?",
       "lepiej": "Prowadzę stronę kawiarni i gdy wklejam jej link na Facebooku, pokazuje się sam adres, bez zdjęcia. Dodaj do strony znaczniki Open Graph: tytuł do 60 znaków, opis jednym zdaniem i obrazek 1200 na 630 pikseli z wnętrzem kawiarni. Napisz, gdzie wkleić kod i jak odświeżyć podgląd w narzędziu serwisu.",
       "dlaczego": "Podajesz konkretne parametry i prosisz o instrukcję odświeżenia, więc efekt widać od razu."
     },
     {
-      "slabo": "Czemu zdjęcie jest stare?",
+      "slabo": "Zmieniłem obrazek, a LinkedIn dalej pokazuje stary, co zrobić?",
       "lepiej": "Podmieniłem grafikę na stronie wydarzenia, ale po wklejeniu linku na LinkedIn wciąż widać starą. Wyjaśnij, czemu serwisy zapamiętują podgląd, i podaj kroki wymuszenia odświeżenia. Dodaj, co sprawdzić w kodzie strony: czy adres obrazka w og:image jest pełny i czy plik otwiera się bez logowania.",
       "dlaczego": "Mechanizm plus lista kontrolna pozwalają znaleźć przyczynę zamiast zgadywać."
     }

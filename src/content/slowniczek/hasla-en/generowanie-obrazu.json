@@ -8,12 +8,12 @@
   "przyAi": "The more specific the description (what, in what style, in what format), the closer you get to the goal. When the image goes into an offer or an ad, check in the tool's terms whether commercial use is allowed.",
   "prompty": [
     {
-      "slabo": "Make a logo.",
+      "slabo": "Generate a logo for a cafe with homemade cake",
       "lepiej": "I am opening a small cafe with homemade cake and I need a logo idea. Generate an image: a cup with steam in the shape of a heart, warm brown and cream colors, a simple flat style, a white background. I want the logo to be readable on a small business card, so no fine details.",
       "dlaczego": "You give the motif, the style and where it will be used, so the image has a direction."
     },
     {
-      "slabo": "A photo for the listing.",
+      "slabo": "I need a picture of candles for a listing, generate one",
       "lepiej": "I sell handmade candles and I need a photo for a listing. Generate an image of three candles on a wooden table, in window light, a warm atmosphere, a horizontal frame. I want it to look like a real photo, so natural shadows and no lettering.",
       "dlaczego": "You describe the scene, the light and the format, so you get a usable photo."
     }

@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Godzina się nie zgadza.",
+      "slabo": "czemu rezerwacja na 10:00 pokazuje się u mnie jako 9:00?",
       "lepiej": "Mam formularz rezerwacji, w którym klient wybiera godzinę 10:00, a w panelu administratora widzę 9:00. Mieszkam w Polsce, a serwer jest w innym kraju. Wyjaśnij prostym językiem, skąd może być ta różnica, i powiedz, co mam sprawdzić w bazie i w kodzie. Potem zaproponuj trwałą poprawkę.",
       "dlaczego": "Opisujesz objaw, miejsce i oczekiwany wynik, więc AI szuka przyczyny w strefie czasowej."
     },
     {
-      "slabo": "Ustaw przypomnienia na 9:00.",
+      "slabo": "jak ustawić codzienne przypomnienia dla klientów na 9:00?",
       "lepiej": "Buduję automatyzację, która codziennie o 9:00 czasu polskiego wysyła klientom przypomnienia o wizycie. Serwer pracuje w UTC. Opisz, jak ustawić harmonogram, żeby wysyłka szła o 9:00 u nas także po zmianie czasu z zimowego na letni, i co sprawdzić w testach tydzień przed zmianą.",
       "dlaczego": "Podajesz strefę, serwer i zmianę czasu, więc AI uwzględnia problem sezonowy."
     }

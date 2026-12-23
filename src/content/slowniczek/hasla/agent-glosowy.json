@@ -17,12 +17,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób agenta do telefonu.",
+      "slabo": "Jak zrobić automat, który odbiera telefony w gabinecie weterynaryjnym?",
       "lepiej": "Prowadzę gabinet weterynaryjny i część telefonów odbieramy po godzinach. Zaprojektuj, jak miałby działać agent głosowy: umawia wizyty, podaje godziny otwarcia, a przy słowach „krwawi” lub „zatrucie” od razu przekazuje do dyżurnego lekarza. Opisz scenariusz rozmowy w krokach i co robi, gdy nie rozumie.",
       "dlaczego": "Wskazujesz, kiedy agent ma oddać rozmowę człowiekowi, więc działa bezpieczniej."
     },
     {
-      "slabo": "Czy to dobry pomysł dla firmy?",
+      "slabo": "Czy bot odbierający telefony ma sens w salonie fryzjerskim?",
       "lepiej": "Jestem właścicielem salonu fryzjerskiego, a recepcja odbiera około 30 telefonów dziennie, głównie rezerwacje. Oceń rzeczowo, czy agent głosowy ma sens w tej skali. Wypisz korzyści, ryzyka (pomyłki, uraza klienta, ochrona danych) i pytania do dostawcy. Przy przepisach napisz, co muszę sprawdzić u prawnika, zamiast odpowiadać na pewno.",
       "dlaczego": "Prosisz o ryzyka i listę do sprawdzenia, więc nie dostajesz samej reklamy."
     }

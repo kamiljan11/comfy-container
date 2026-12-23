@@ -10,12 +10,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zbuduj mi sklep.",
+      "slabo": "zbuduj mi mały sklep internetowy z biżuterią",
       "lepiej": "Zlecam z AI mały sklep z biżuterią i zależy mi, żeby nie dostać zbyt wielu zmian naraz. Zanim napiszesz jakikolwiek kod, pokaż plan: lista funkcji, kolejność prac i miejsca, w których możesz się pomylić. Poczekaj na moje zatwierdzenie. Plan w najwyżej dwunastu punktach, prostym językiem.",
       "dlaczego": "Prosisz o plan i zatwierdzenie, więc zatrzymujesz kod, zanim pójdzie w złą stronę."
     },
     {
-      "slabo": "Zmień wygląd strony.",
+      "slabo": "zmień układ strony głównej, żeby był czytelniejszy",
       "lepiej": "Mam stronę firmy i chcę z AI zmienić układ strony głównej na bardziej czytelny. Najpierw wypisz, które pliki zamierzasz zmienić i co dokładnie w nich, a po mojej zgodzie wprowadź zmiany. Zależy mi, żeby formularz kontaktowy został nietknięty.",
       "dlaczego": "Prosisz o listę plików przed zmianą, więc kontrolujesz zakres."
     }

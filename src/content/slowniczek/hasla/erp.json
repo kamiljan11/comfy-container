@@ -12,12 +12,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Połącz sklep z naszym ERP.",
+      "slabo": "o co zapytać przy łączeniu sklepu z naszym ERP?",
       "lepiej": "Jestem właścicielem firmy handlowej i zlecamy integrację sklepu z naszym systemem ERP. Opisz prostym językiem, jakie dane zwykle przepływają między sklepem a ERP (zamówienia, stany, faktury, ceny) i w którą stronę. Potem przygotuj listę pytań do wykonawcy: kto jest źródłem prawdy dla stanów magazynowych i co się dzieje, gdy połączenie padnie.",
       "dlaczego": "Prosisz o kierunek przepływu danych i pytania, więc przygotowujesz się do rozmowy, zamiast zgadywać."
     },
     {
-      "slabo": "Co to jest ERP i czy go potrzebuję?",
+      "slabo": "Czy mała firma ze sklepem i hurtownią potrzebuje ERP?",
       "lepiej": "Mamy firmę z dziesięcioma osobami, sklep internetowy i hurtownię. Ewidencję prowadzimy w arkuszach i programie do faktur. Wyjaśnij, co ERP dałby nam w praktyce, kiedy ma to sens, a kiedy wystarczy mniejszy program. Przedstaw argumenty za i przeciw, bez przekonywania mnie do zakupu.",
       "dlaczego": "Prosisz o argumenty za i przeciw, więc dostajesz ocenę, nie zachętę."
     }

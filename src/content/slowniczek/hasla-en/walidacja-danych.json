@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a form, describe the rules for each field: length, format, allowed values. Also ask for a check on the server side, because validation in the browser can be bypassed.",
   "prompty": [
     {
-      "slabo": "Add validation to the form.",
+      "slabo": "add field checks to my order form",
       "lepiej": "I have an order form with the fields name, email, phone and quantity. Add validation: email in a correct format, phone with only digits and characters allowed in phone numbers, quantity from 1 to 50. Write the error messages in plain English, in a human tone. The check must also work on the server side.",
       "dlaczego": "You give the rules, the language of the messages and where the check happens, so you get a complete solution."
     },
     {
-      "slabo": "The form rejects good data.",
+      "slabo": "why does my form reject surnames with accented letters?",
       "lepiej": "My form rejects valid surnames with accented letters and hyphens, for example a double-barreled Polish surname written with its accents. Explain which validation rule could have caused this and propose a rule that will accept such surnames and still reject an empty field and strings made only of digits.",
       "dlaczego": "You give an example of the error and the expected result, so the fix is precise."
     }

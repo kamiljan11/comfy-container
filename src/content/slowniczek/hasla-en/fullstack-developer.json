@@ -8,12 +8,12 @@
   "przyAi": "AI is sometimes used like such a programmer, doing everything at once. For a small project this is convenient. For a bigger one, check the look, the data and the security separately, because mistakes in one place are easy to miss.",
   "prompty": [
     {
-      "slabo": "I am looking for someone to build a site with a shop.",
+      "slabo": "Write a job ad for a developer for an online shop",
       "lepiej": "I run a small company and I am looking for a full-stack developer for an online shop with payments and a simple order panel. Write a job ad that describes what they should know on the front end and the back end, and how I will check their work before hiring. The ad should be about 150 words in simple language.",
       "dlaczego": "You give the project and the length, so the ad attracts the right people."
     },
     {
-      "slabo": "Can one person do it?",
+      "slabo": "Can a single developer build a whole shop alone?",
       "lepiej": "I am planning a shop with payments and an order panel. Judge whether one full-stack developer can do it in six months, or whether it is better to add a front-end or back-end person. I want an honest answer, so list the risks of both options and say what depends on the candidate's experience.",
       "dlaczego": "You ask for risks and conditions, so the decision rests on facts."
     }

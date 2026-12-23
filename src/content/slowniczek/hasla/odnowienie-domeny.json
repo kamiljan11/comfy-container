@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Moja domena wygasła.",
+      "slabo": "wygasła mi domena firmowa i nic nie działa, co robić?",
       "lepiej": "Adres mojej firmowej strony wygasł tydzień temu, strona i poczta nie działają. Domenę rejestrowała agencja, z którą już nie współpracujemy. Napisz, jakie kroki wykonać w kolejności, o co zapytać agencję i rejestratora oraz jak ustalić, czy da się jeszcze odzyskać adres. Prosty język.",
       "dlaczego": "Opis sytuacji z agencją pokazuje największy problem, czyli kto jest właścicielem."
     },
     {
-      "slabo": "Zapisz zasady w umowie.",
+      "slabo": "Co wpisać w umowie, żeby domena strony była moja?",
       "lepiej": "Zamawiam stronę u software house'u. Napisz krótki zapis do umowy, który mówi, że domena ma być zarejestrowana na moją firmę i że mam dostęp do panelu rejestratora. Dodaj dwie uwagi, o co jeszcze zapytać przy odbiorze strony. Po polsku, nieprawniczo.",
       "dlaczego": "Wskazanie celu zapisu daje treść, którą można pokazać wykonawcy."
     }

@@ -8,12 +8,12 @@
   "przyAi": "A customer chatbot without safeguards will answer anything, including what the company does not want. When you commission one, decide what the assistant should refuse, and demand tests that check it.",
   "prompty": [
     {
-      "slabo": "How do I limit a chatbot?",
+      "slabo": "How do I keep a chatbot talking only about my products?",
       "lepiej": "My chatbot should only answer about the products of a ceramics shop. Write the rules (guardrails) as 6 bullet points: what it may talk about, what to leave alone, what to say to off-topic questions and when to hand the conversation to a person.",
       "dlaczego": "You give the scope and ask for rules with a fallback."
     },
     {
-      "slabo": "How do I test them?",
+      "slabo": "Come up with questions to check the chatbot follows its rules",
       "lepiej": "I have a chatbot with rules limiting its topics. Come up with 10 tough questions I can use to check whether the rules work: attempts to get around them, off-topic questions, requests for data. For each, give the expected response.",
       "dlaczego": "You ask for a test with an expected result, so you have a pass criterion."
     }

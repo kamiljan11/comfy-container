@@ -7,12 +7,12 @@
   "przyAi": "AI knows Java from a large amount of code and will write quite a lot in it, but company systems have their own requirements and versions. Name the language outright in the prompt, so the AI does not mix it up with JavaScript.",
   "prompty": [
     {
-      "slabo": "What's the difference between Java and JavaScript?",
+      "slabo": "what's the difference between Java and JavaScript, I keep mixing them up",
       "lepiej": "In a meeting with a software company I hear Java once and JavaScript another time, and I get lost. I am a company owner and I do not code. Explain the difference in plain language, give one example of where each is used and write what to ask the contractor to find out which of them the offer I received uses.",
       "dlaczego": "You describe the source of the confusion and the goal, so you also get questions for the meeting."
     },
     {
-      "slabo": "Is Java outdated?",
+      "slabo": "is Java a good choice for a booking system?",
       "lepiej": "A contractor wants to write my booking system in Java, and a friend says it is an old technology. Assess honestly when Java is a sensible choice for a system with logins and payments, and when something else is better. Separate what you know for sure from opinion. I want to make an informed decision.",
       "dlaczego": "You ask to separate facts from opinions and give the goal, so the answer is good for making a decision."
     }

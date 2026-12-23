@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Chcę czatbota w firmie.",
+      "slabo": "Jak czatbot mógłby umawiać klientów na serwis rowerów?",
       "lepiej": "Prowadzę salon rowerowy i klienci co dzień pytają o terminy serwisu i ceny przeglądów. Mój use case: klient pisze na stronie „kiedy mogę oddać rower” i dostaje wolne terminy bez dzwonienia. Zaproponuj, jak taki czatbot mógłby działać i czego o moim serwisie potrzebujesz, żeby go dobrze zaplanować. Zanim odpowiesz, zadaj mi pytania.",
       "dlaczego": "Jedna sytuacja z osobą, celem i efektem zastępuje mgliste „chcę czatbota”."
     },
     {
-      "slabo": "Jaki use case dla AI w moim biurze?",
+      "slabo": "do czego użyć AI w biurze rachunkowym?",
       "lepiej": "Jestem kierowniczką biura rachunkowego, 8 osób. Najwięcej czasu tracimy na przepisywanie danych z faktur do arkusza. Podaj trzy use case’y AI, które mogą to skrócić, dla każdego: kto go używa, co wchodzi, co wychodzi i po czym poznam, że działa. Pisz prostym językiem.",
       "dlaczego": "Prosisz o kto, co wchodzi, co wychodzi i miarę sukcesu, czyli o kompletny opis."
     }

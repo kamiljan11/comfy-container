@@ -8,12 +8,12 @@
   "przyAi": "AI will write a nice plan, but it will not check that the backups can be restored. Ask for a list of things to test and a schedule of test runs, and record the results of the runs yourself.",
   "prompty": [
     {
-      "slabo": "Write a disaster recovery plan.",
+      "slabo": "what do I do if my online shop's server goes down?",
       "lepiej": "I run an online shop built by a software company, which also maintains it. I want to understand what will happen when a server or the database goes down. Write a list of questions for the contractor: where the backups are, how often, who restores service and in what time, and when this was last tested. Add a one-page plan for me: what I do in the first hour of a failure.",
       "dlaczego": "The client's role and the request for questions to the contractor give you something you can use right away."
     },
     {
-      "slabo": "How much data can we lose?",
+      "slabo": "How much data can we lose, and what goes in the contract?",
       "lepiej": "I'm ordering a system for class registrations. Explain the terms RPO and RTO in plain language and suggest reasonable values to put in the contract for my case (about 300 registrations a month, external payments). Note that this is a starting point for a conversation with the contractor.",
       "dlaczego": "A description of the scale lets you pick the values, and noting that it is a starting point protects you from taking them as settled."
     }

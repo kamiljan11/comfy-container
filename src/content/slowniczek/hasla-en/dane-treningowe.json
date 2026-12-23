@@ -8,17 +8,17 @@
   "przyAi": "An AI repeats patterns from the texts it learned from, so it can be wrong on rare topics and on local rules. For such questions, paste your own source and tell it to answer only from that.",
   "prompty": [
     {
-      "slabo": "How does the AI know this?",
+      "slabo": "how does the chatbot know the answers?",
       "lepiej": "I work in a small bookstore, and a customer asked me how the chatbot knows the answers. Explain in plain language what training data is and where it may come from. I need an answer in six sentences at most, without jargon, so I can repeat it to the customer at the counter.",
       "dlaczego": "You give the audience and the length, so the explanation can be repeated."
     },
     {
-      "slabo": "Does the AI know my company?",
+      "slabo": "could AI have learned from my website?",
       "lepiej": "I run a small metalworking shop and want to know whether a chatbot could have learned from my website. Explain what training data is and how to check whether my text could have been in it. Give a simple way to try it, and say honestly what cannot be determined.",
       "dlaczego": "You ask for the limits of certainty, so the answer does not pretend to know more."
     },
     {
-      "slabo": "Does the AI learn from my conversations?",
+      "slabo": "how do I stop the chat from training on my conversations?",
       "lepiej": "I use a chat on my phone for private matters and I'm afraid my conversations will end up in the training data. Show me where in the settings I can check this, and describe in three steps how to turn off the use of conversations for training. Write in plain language, because I'm not technical.",
       "dlaczego": "You describe the worry and your level of knowledge, so you get steps to carry out."
     }

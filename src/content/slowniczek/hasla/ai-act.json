@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Czy AI Act mnie dotyczy?",
+      "slabo": "Czy AI Act dotyczy mojej małej firmy?",
       "lepiej": "Używamy AI do pisania maili i do wstępnej oceny zgłoszeń klientów. Prowadzę małą firmę. Napisz listę pytań, które pomogą mi ustalić, jaka kategoria ryzyka może nas dotyczyć, i zaznacz, co muszę potwierdzić z prawnikiem.",
       "dlaczego": "Opisujesz użycie, więc pytania są dopasowane."
     },
     {
-      "slabo": "Co zapytać dostawcę?",
+      "slabo": "O co zapytać dostawcę narzędzia AI w sprawie AI Act?",
       "lepiej": "Kupuję narzędzie AI od dostawcy i chcę wiedzieć, jak patrzy na AI Act. Napisz 5 pytań, które zadam: do jakiej kategorii ryzyka zalicza produkt, jaką dokumentację dostanę i kto odpowiada za zgodność.",
       "dlaczego": "Pytania dotyczą odpowiedzialności, więc umowa jest jasna."
     }

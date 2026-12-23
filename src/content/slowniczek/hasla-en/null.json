@@ -8,12 +8,12 @@
   "przyAi": "This is one of the most common words in errors pasted into an AI chat. Add what should be in that place and where the data was supposed to come from, and the AI will find faster why it is empty.",
   "prompty": [
     {
-      "slabo": "The page shows undefined.",
+      "slabo": "why does my shop show undefined instead of the price?",
       "lepiej": "I have a store made with AI's help and on the product card, instead of the price, I see the word “undefined.” It happens only with products added yesterday. Explain in plain language what it means and where data might be missing, then suggest a fix that shows “price coming soon” when there is no price. I'm pasting the card code below.",
       "dlaczego": "You say when the error occurs and what should show instead, so the AI aims at the cause."
     },
     {
-      "slabo": "What is null?",
+      "slabo": "What does NULL in a spreadsheet mean, is it the same as zero?",
       "lepiej": "I run a small rental business and a programmer gave me a spreadsheet where some cells say NULL. Explain how NULL differs from zero and from an empty cell, and tell me how to calculate the average price so that such rows do not spoil the result. Give a short example with five rows.",
       "dlaczego": "A concrete goal for the calculation and an example make the explanation fit your situation."
     }

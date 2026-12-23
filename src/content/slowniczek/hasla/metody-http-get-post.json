@@ -15,12 +15,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Połącz mnie z tym API.",
+      "slabo": "jak wysłać rezerwację z arkusza do systemu przez API?",
       "lepiej": "Chcę z arkusza wysłać nową rezerwację do systemu, który ma dokumentację API. Wklejam niżej fragment dokumentacji o dodawaniu rezerwacji. Powiedz prostym językiem, jakiej metody HTTP użyć, co trzeba w niej przesłać i jak rozpoznać po odpowiedzi, że się udało. Na końcu daj przykład zapytania, który mogę wkleić do narzędzia testowego.",
       "dlaczego": "Materiał z dokumentacji i opis celu pozwalają AI wskazać metodę zamiast ją zgadywać."
     },
     {
-      "slabo": "Czym się różni GET od POST?",
+      "slabo": "Formularz kontaktowy ma być na GET czy POST?",
       "lepiej": "Robię formularz kontaktowy na stronie firmowej i zastanawiam się, czy ustawić w nim metodę GET czy POST. Wyjaśnij różnicę na przykładzie formularza z imieniem, e-mailem i wiadomością, a potem powiedz, którą wybrać i dlaczego. Odpowiedz w kilku zdaniach dla osoby bez doświadczenia.",
       "dlaczego": "Konkretny przykład i prośba o rekomendację dają decyzję wraz z uzasadnieniem."
     }

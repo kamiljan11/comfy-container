@@ -8,13 +8,13 @@
   "przyAi": "The model does not know when it is making things up, and it states them in the same confident tone as facts. So you check names, numbers, regulations and addresses from an AI answer against a source before you base a decision on them.",
   "prompty": [
     {
-      "slabo": "Give me sources.",
+      "slabo": "Give me studies for a health article",
       "lepiej": "I am writing a health article for a local news site and I want to base it on reliable studies. Give me three sources with the full title and a link, and if you are not sure about any of them, say so plainly instead of guessing. That way I can check each one before I publish anything.",
       "dlaczego": "You allow the AI to say 'I don't know,' so you get made-up sources less often."
     },
     {
-      "slabo": "When was this company founded?",
-      "lepiej": "I am preparing an offer for a client and I need a few facts about their company: year founded, industry, number of employees. Give only what you know for sure, and write 'I don't know' for the rest. Put the result in a table with a third column: how do you know this. I will check everything on their website anyway.",
+      "slabo": "what do you know about my client's company?",
+      "lepiej": "I am preparing an offer for a client and I need a few facts about their company: year founded, industry, number of employees. Give only what you know for sure, and write “I don't know” for the rest. Put the result in a table with a third column: how do you know this. I will check everything on their website anyway.",
       "dlaczego": "You ask for a source with every fact, so an invention is easy to spot."
     }
   ],

@@ -8,12 +8,12 @@
   "przyAi": "When designing a database, AI picks the kind of ID itself. Say whether records will be visible in addresses or synced between systems, because then a UUID is often better, while sequential numbers make it easier to guess neighboring addresses.",
   "prompty": [
     {
-      "slabo": "Design a customer table.",
+      "slabo": "What kind of id should salon customers have?",
       "lepiej": "I am designing a simple booking system for a hair salon. Propose a customer table and explain what kind of identifier to use: sequential numbers or UUIDs. There will be a few hundred customers, but their identifiers will be visible in the addresses of the panel. Justify the choice in three sentences and show a sample table.",
       "dlaczego": "You give the scale and where the ID is used, so the AI justifies the choice instead of imposing it."
     },
     {
-      "slabo": "What is an id in a database?",
+      "slabo": "why does every table have this odd uuid id?",
       "lepiej": "I got a database structure from AI in which every table has an id field of type uuid. I am the owner of a small company and I do not program. Explain in plain language what this field is for, how a UUID differs from ordinary numbers and whether I have to do anything about it when entering data by hand. Use a comparison with receipt numbers.",
       "dlaczego": "You describe your role and ask for a comparison with an everyday example."
     }

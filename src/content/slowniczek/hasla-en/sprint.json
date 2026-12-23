@@ -8,11 +8,11 @@
   "przyAi": "When a team uses AI, more code may be produced in a sprint, but checking it still matters. Agree that the result at the end must be tested, not only generated.",
   "prompty": [
     {
-      "slabo": "When will it be done?",
+      "slabo": "what should I ask a company that builds apps in sprints?",
       "lepiej": "I am ordering an app from a software company that works in sprints. I want to know when I will see the first results. Write a list of questions to ask: how long is a sprint, what will I see at the end of the first one, who decides what goes in, and what happens when I want to change the scope midway. One sentence each."
     },
     {
-      "slabo": "Summarize the sprint.",
+      "slabo": "Turn these sprint notes into a summary for the client",
       "lepiej": "Below I am pasting notes from our last sprint. Turn them into a summary for a client who is not technical: what was done, what moves to the next sprint and what needs their decision. At most 8 sentences, in plain language.",
       "dlaczego": "You name the reader and the format, so the summary is not a list of technical tasks."
     }

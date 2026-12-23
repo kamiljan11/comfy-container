@@ -7,12 +7,12 @@
   "przyAi": "If you work with an AI agent, a well-described skill replaces explaining the same thing many times, for example the style of your offers. Check its content before use, though, because it goes into the agent's context.",
   "prompty": [
     {
-      "slabo": "Write an offer for a client.",
+      "slabo": "Make a skill so offers always come out my way",
       "lepiej": "I often write offers for my company's clients and I want to save my way of doing it as a skill. Help me create the instructions: the structure of an offer, tone, length, what I avoid and one sample opening sentence. First ask me questions about my style, then save the instructions as a ready file.",
       "dlaczego": "You ask for questions about your style, so the skill reflects you and not a template."
     },
     {
-      "slabo": "I have to explain again how I do reports.",
+      "slabo": "how do I stop explaining my report layout every week?",
       "lepiej": "Every week I explain to an AI what my sales report should look like: three sections, a table and a one-sentence conclusion. Turn this into a skill that runs when I ask for the weekly report. Describe when it should switch on, and include one example of a finished report as a model.",
       "dlaczego": "You name the moment it runs and give a model, so the skill works predictably."
     }

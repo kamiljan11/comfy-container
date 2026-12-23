@@ -7,12 +7,12 @@
   "przyAi": "AI may suggest Firebase for simple apps. Ask about costs at higher traffic, and about how to export your data if you ever want to change provider.",
   "prompty": [
     {
-      "slabo": "Make a backend for the app.",
+      "slabo": "Firebase or Supabase for a yoga class sign-up app?",
       "lepiej": "With AI's help I want to build a simple mobile app for signing up to yoga classes. I have a few dozen people and no developer. Compare Firebase and Supabase for my case: login, database, cost at the start and the risk of being tied to one provider. End with a recommendation and one sentence of reasoning.",
       "dlaczego": "You give the scale and the lack of a developer, so the AI weighs what matters to you."
     },
     {
-      "slabo": "How does Firebase work?",
+      "slabo": "where does my Firestore app keep customer data and who sees it?",
       "lepiej": "AI gave me app code that uses Firestore. I own a small business and I do not program. Explain in plain language where this app keeps its data, who can see it, and what I should check in the access rules so that customer data is not public.",
       "dlaczego": "You ask about access to data, so you get a checklist."
     }

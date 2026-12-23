@@ -7,12 +7,12 @@
   "przyAi": "Data pasted into a chat can leave your company, and the provider usually processes it. Before pasting, swap names, numbers and addresses for codes, and keep the key with the assignments to yourself.",
   "prompty": [
     {
-      "slabo": "I am pasting a customer contract.",
+      "slabo": "how do I strip personal data from a contract before pasting it here?",
       "lepiej": "I want you to help me summarize a contract with a customer, and first I have to replace the personal data in it. Suggest a way to mark things: which symbols to use instead of names, companies, addresses, national ID numbers and account numbers, so that after your answer I can put them back. Add a list of elements that still give a person away, such as a rare job title.",
       "dlaczego": "You ask for a reversible replacement scheme and a warning about indirect traces."
     },
     {
-      "slabo": "Can this data still be recognized?",
+      "slabo": "Can patients still be identified after I remove their names?",
       "lepiej": "I run an outpatient clinic and I want to show AI a table where I kept only age, town and diagnosis, with no names. Judge whether someone could identify a patient from it, point out the columns that are risky in combination and suggest generalizations, for example age ranges instead of an exact number. Answer in a table.",
       "dlaczego": "You ask for specific generalizations, not just a yes or no, so you know what to change."
     }

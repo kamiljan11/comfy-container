@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Pomóż mi.",
+      "slabo": "pomóż mi ułożyć grafik dla pracowników piekarni",
       "lepiej": "Prowadzę małą piekarnię i pierwszy raz rozmawiam z czatbotem. Chcę ułożyć tygodniowy grafik dla trzech pracowników, którzy pracują na zmiany. Zadaj mi najpierw pytania o to, kiedy kto może pracować. Potem pokaż grafik w tabeli, dni w wierszach.",
       "dlaczego": "Opisujesz zadanie i prosisz o pytania, więc czatbot nie zgaduje."
     },
     {
-      "slabo": "Chcę buty.",
+      "slabo": "jakie buty wybrać na codzienne spacery po mieście?",
       "lepiej": "Szukam butów do codziennych spacerów po mieście, w budżecie do 300 zł. Mam szeroką stopę i wrażliwe kolano. Podaj trzy rodzaje butów, które warto rozważyć, i na co zwracać uwagę w sklepie. Prostym językiem, najwyżej siedem zdań.",
       "dlaczego": "Podajesz potrzebę, budżet i ograniczenia, więc odpowiedź jest użyteczna."
     }

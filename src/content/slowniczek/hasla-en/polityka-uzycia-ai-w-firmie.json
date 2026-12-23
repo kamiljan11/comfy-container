@@ -8,12 +8,12 @@
   "przyAi": "AI can help write a draft of such a policy, but the company decides which data is sensitive. Adapt a template from the web to the tools you really use.",
   "prompty": [
     {
-      "slabo": "Write an AI policy for the company.",
+      "slabo": "what rules for using AI should we set at work?",
       "lepiej": "In our company twelve people use AI chats for emails, proposals and analyses, and nobody has set any rules. Write a one-page AI usage policy in plain language: allowed tools, what we do not paste, who checks the results, whom to ask when in doubt. Leave brackets for the parts to fill in, because we will choose the specific tools at a meeting.",
       "dlaczego": "You give the scale and needs of the company and ask for blanks to fill in, so you get a usable draft."
     },
     {
-      "slabo": "A customer asks about our AI rules.",
+      "slabo": "A client asks if we use AI on their data, what do I reply?",
       "lepiej": "A customer sent a question asking whether we use AI with their data and what our rules are. We use AI only for text drafts, without customers' personal data, and a human checks the results. Write a draft reply in three paragraphs, with no promises we cannot document. Mark which sentences must be confirmed in the policy.",
       "dlaczego": "You state the facts and forbid undocumented promises, so the reply can be defended."
     }

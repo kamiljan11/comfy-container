@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a site, it may add scripts that collect data without mentioning them. Ask for a list of everything the site stores on visitors' devices, because the consent banner and legal duties depend on it.",
   "prompty": [
     {
-      "slabo": "Do I need a banner?",
+      "slabo": "does my beauty salon website need a cookie banner?",
       "lepiej": "I have a small site presenting my beauty salon's services, with a visit counter. Explain in plain language which kinds of cookies can be on such a site, which usually need consent and which do not, and what I should check. Note that the final assessment will be made by a lawyer. Eight sentences at most.",
       "dlaczego": "You describe the site and say who will make the final decision."
     },
     {
-      "slabo": "What does my site collect?",
+      "slabo": "what should I ask my shop developer about cookies?",
       "lepiej": "I'm talking to the contractor who built my shop site. Write a list of questions about cookies: which ones it sets, for what purpose, for how long, whether any are third-party (analytics, ads) and what the consent banner looks like. Put the result in a table, because I will take it to the meeting.",
       "dlaczego": "You get a table of questions you can use right away."
     }

@@ -7,12 +7,12 @@
   "przyAi": "AI can prepare changes on a separate branch, but you decide when they go into the main version. Before that step, review exactly what was changed, because afterward it goes into the working program.",
   "prompty": [
     {
-      "slabo": "Combine my changes.",
+      "slabo": "How do I combine my colleague's changes with the main version of the site?",
       "lepiej": "A coworker and I are working on the company website, each on our own branch, and now I have to merge his changes into the main version. Walk me through the merge step by step in plain language. List the commands to type and tell me what to do when a conflict appears. I don't want to lose anyone's work.",
       "dlaczego": "You ask for the steps and for handling conflicts, so the merge goes safely."
     },
     {
-      "slabo": "I have a conflict in a file.",
+      "slabo": "I got a merge conflict in the price list, what now?",
       "lepiej": "During a merge I got a conflict in the price list file. I'm pasting a fragment with the markers below. Explain what they mean and show a corrected version that keeps my new price from the branch and the descriptions my coworker added. At the end list what to check after the merge.",
       "dlaczego": "You say what to keep from each side, so the conflict is resolved knowingly."
     }

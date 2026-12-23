@@ -8,12 +8,12 @@
   "przyAi": "Not every image generator shows the seed, but when it does, save it together with the description and the model. Without one of these three, the same number gives a different image and you cannot get back to the result you liked.",
   "prompty": [
     {
-      "slabo": "Do the same but with a hat.",
+      "slabo": "give the cat in this picture a red hat, keep everything else",
       "lepiej": "In an image generator I made a picture of a cat in an armchair. I like its layout, and the seed is 48213. Prepare a description for the same picture with one change: the cat should wear a red hat. Leave the rest of the description unchanged, so that with the same seed I see the difference caused by the hat alone. Give me the text ready to paste.",
       "dlaczego": "One change with a fixed seed shows what exactly changed the result."
     },
     {
-      "slabo": "It comes out different every time.",
+      "slabo": "how do I make the fox look the same in every picture?",
       "lepiej": "I am making a series of illustrations for a fairy tale for my daughter and I want to draw the same fox in different scenes. Explain how a seed helps keep the look similar and what it does not guarantee. Write a work plan: what to save after each successful image and when to change the seed. If my generator does not show the seed, give other ways to keep a consistent character.",
       "dlaczego": "You ask about limits and a saving plan, so you get practice instead of promises."
     }

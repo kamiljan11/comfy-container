@@ -8,12 +8,12 @@
   "przyAi": "AI sticks to a style more easily when you paste in the colors and fonts from your brand book, although image generators don't always hit an exact shade. Include these rules in every design request and compare the result with the book.",
   "prompty": [
     {
-      "slabo": "Make a website in my colors.",
+      "slabo": "make a homepage using my colours and fonts",
       "lepiej": "I run a small cleaning company and I'm building a website with you. Below I'm pasting the colors from my brand book (codes) and the names of two fonts. Build a home page layout that uses only these colors and fonts, and in a short note say where you used each one. I want it to look the same as my flyers.",
       "dlaczego": "You give exact codes and the goal of consistency, so the AI doesn't invent its own palette."
     },
     {
-      "slabo": "Make me a brand book.",
+      "slabo": "I only have a logo, how do I work out the rest of my brand's look?",
       "lepiej": "I'm opening a ceramics studio. I have a logo but no rules for how things should look. Suggest the contents of a simple two-page brand book: colors with codes, two fonts, minimum logo size and an example of use. I'm an amateur designer. A good result includes a short reason for each choice so I can judge it.",
       "dlaczego": "You ask for the reasons behind the choices, so you can accept or change them knowingly."
     }

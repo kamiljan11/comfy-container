@@ -8,12 +8,12 @@
   "przyAi": "Everything you paste into an AI chat goes to an outside service, and an NDA may forbid that. Before you paste a client's documents, check the terms of the agreement and the privacy settings of the tool.",
   "prompty": [
     {
-      "slabo": "I have to sign an NDA.",
+      "slabo": "Explain this NDA to me before I sign it",
       "lepiej": "A software house sent me an NDA before a conversation about my project. I'm pasting its text below. Explain in plain language what it commits me to, for how long, and what is excluded from confidentiality. Point out the clauses worth asking a lawyer about. Remind me that you do not replace legal advice.",
       "dlaczego": "You ask for an explanation and questions for a lawyer, so you do not sign blind."
     },
     {
-      "slabo": "Can I paste client documents into a chat?",
+      "slabo": "can I paste a client's contract here if we have an NDA?",
       "lepiej": "I have a signed NDA with a client and I want AI to help me summarize their contract. Explain what to watch for before pasting: what my confidentiality clause says, how a chat processes data and how to anonymize names. As a list, six points at most.",
       "dlaczego": "You ask about the risk before pasting, so you protect the client and yourself."
     }

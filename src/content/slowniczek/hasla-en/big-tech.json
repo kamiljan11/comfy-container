@@ -8,12 +8,12 @@
   "przyAi": "When choosing an AI tool, check who owns it and provides it, and what that company does with your data. Price, privacy rules and the risk that the service will change or disappear depend on it.",
   "prompty": [
     {
-      "slabo": "Who makes AI?",
+      "slabo": "who is behind the popular AI tools, big companies or small ones?",
       "lepiej": "I own an accounting office and I want to understand who is behind the AI tools people recommended to me. Make a table: name of the tool, the company that makes it, and whether it is one of the companies called Big Tech or a smaller firm. Add one sentence on what this may mean for the privacy of my data. Mark what you are not sure about, because I will check it on the makers' websites.",
       "dlaczego": "You ask for a table and for uncertainty to be marked, so each row is easy to check."
     },
     {
-      "slabo": "Are Microsoft and Google competitors in AI?",
+      "slabo": "Are Google, Microsoft and the other giants competing with each other in AI?",
       "lepiej": "I write a newsletter for small business owners and I want to explain in 150 words how Google, Microsoft, Amazon, Meta and Apple compete in AI. I am interested in who has their own models and who mainly builds other companies' models into their products. Use plain language and mark which information may have changed after your knowledge cutoff.",
       "dlaczego": "You ask to mark what may have changed, because this market changes fast."
     }

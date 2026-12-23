@@ -7,12 +7,12 @@
   "przyAi": "When you ask AI for a website, ask whether it should be made in a builder or as code for your own hosting. This changes the costs, the ability to make changes later and who can keep developing the site.",
   "prompty": [
     {
-      "slabo": "Make me a website.",
+      "slabo": "how do I make a simple clinic website without coding?",
       "lepiej": "I run a physiotherapy practice and need a simple site with a description of services, a price list and a contact form. I don't want to learn programming. Compare two website builders and say which suits my situation better. Include the yearly cost, my own domain and whether I could move the site if I want to change provider.",
       "dlaczego": "You give your needs and criteria, so the comparison is about your own case."
     },
     {
-      "slabo": "Is a builder enough?",
+      "slabo": "Is a website builder enough for a company site, or should I hire someone?",
       "lepiej": "My company needs a site with a blog, appointment booking and two languages. Before I choose a website builder, list which of these features can usually be set up by clicking and which may need add-ons or code. For each, write what to check in the chosen builder's offer, so I don't pay for something that doesn't work.",
       "dlaczego": "You ask for a list of things to check, so you can verify the offer yourself later."
     }

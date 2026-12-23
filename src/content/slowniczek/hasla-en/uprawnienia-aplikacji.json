@@ -8,12 +8,12 @@
   "przyAi": "Apps with an AI assistant often ask for the microphone, the camera or access to files. Allow only what you need for the task, and check it in settings.",
   "prompty": [
     {
-      "slabo": "Should I give the app access?",
+      "slabo": "why does a writing app want my contacts and microphone?",
       "lepiej": "I installed an app with an AI assistant and it asks for access to contacts, the microphone and location. I use it only to write texts. Explain what each of these permissions could be used for, which are needed to write texts, and which raise doubts. Add how to check and withdraw permissions on my phone.",
       "dlaczego": "You say what you use the app for, so you get an assessment of the permissions against the purpose."
     },
     {
-      "slabo": "We are commissioning a mobile app.",
+      "slabo": "What permissions does a gym's customer app need?",
       "lepiej": "I am commissioning a mobile app for our gym's customers from a software house and I want it to ask only for the necessary permissions. List which permissions such an app usually asks for and which can be limited if scanning codes or location is not needed. Make a list of questions I will send to the contractor.",
       "dlaczego": "You tie the question to a specific commission, so the contractor gets clear expectations."
     }

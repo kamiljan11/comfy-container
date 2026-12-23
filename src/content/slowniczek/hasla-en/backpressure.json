@@ -7,12 +7,12 @@
   "przyAi": "Requests to AI models take a long time and have limits, so a system with AI is easy to overload. With more traffic, ask the contractor what happens when there are more requests than the model can handle.",
   "prompty": [
     {
-      "slabo": "We will have a big sale.",
+      "slabo": "How do I get my shop ready so a sale does not crash it?",
       "lepiej": "I run an online shop and in two weeks we are holding a sale that I expect to bring ten times the usual traffic. Prepare a list of questions for the software company about backpressure: what the system will do when more orders arrive than it can accept. I want the shop to slow down, not fall over, so write the questions as points, with a short reason for each.",
       "dlaczego": "You give the situation and the goal, so the questions are about this particular sale."
     },
     {
-      "slabo": "Why does everything freeze?",
+      "slabo": "our API freezes for everyone under heavy traffic, how do we fix it?",
       "lepiej": "I am a tech lead and under heavier load our API freezes for all users at once. Suggest how to add backpressure: a limit on the number of requests in the queue and a clear “try again in a moment” response (code 429 or 503) for the excess. Compare this with dropping part of the traffic and say which to choose if accepting orders matters more than serving search results.",
       "dlaczego": "You describe the symptom and the goal, and the AI compares solutions instead of just listing them."
     }

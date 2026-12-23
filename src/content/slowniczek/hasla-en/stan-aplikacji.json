@@ -8,12 +8,12 @@
   "przyAi": "When AI builds an app and nothing changes after a click, or data disappears after a refresh, describe the symptom exactly. Ask where that piece of state is stored.",
   "prompty": [
     {
-      "slabo": "The cart disappears after refresh.",
+      "slabo": "why is the cart in my shop empty after a page refresh?",
       "lepiej": "I built a simple shop with AI and after I refresh the page the cart is empty. I own the shop and I barely understand code. Explain in plain language where the cart can be stored in an app like this and why a refresh clears it. Suggest two or three ways to save it and describe the pros of each in one sentence.",
       "dlaczego": "You describe the symptom and ask about places to save it, so you get the cause and a choice of fixes."
     },
     {
-      "slabo": "The list does not refresh.",
+      "slabo": "A new customer only shows on the list after refreshing, why?",
       "lepiej": "In an app built with AI, after I add a new customer the list on screen does not change, but after I refresh the page by hand the new person is visible. I am pasting the code for the list below. Point out where the screen state and the data in the database may disagree, and give one test that will confirm the cause.",
       "dlaczego": "You paste the code and ask for a test, so the diagnosis is specific."
     }

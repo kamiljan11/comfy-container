@@ -8,12 +8,12 @@
   "przyAi": "Instead of asking whether AI will replace your occupation, break your work into tasks and check in a chat which ones AI does well and which need you. Treat the result as the start of a conversation, not a verdict.",
   "prompty": [
     {
-      "slabo": "Will AI take my job?",
+      "slabo": "I'm an accountant, will AI take my job?",
       "lepiej": "I am an accountant at a small company and I am afraid AI will take over my work. List my typical tasks (retyping invoices, reconciling statements, talking with clients, tax advice) and for each one rate how much AI can help and where a human is needed. At the end suggest three skills worth investing in. Say that this is a rough estimate.",
       "dlaczego": "You break the occupation into tasks, so you get a useful answer instead of a general “yes” or “no”."
     },
     {
-      "slabo": "Which jobs will disappear?",
+      "slabo": "Which jobs will AI replace first and which ones probably not?",
       "lepiej": "I am preparing a presentation about AI and work for students at a vocational school. Make a comparison: which tasks in the jobs of electrician, hairdresser, driver and accountant are easiest to automate today, and which are hardest. Mark which statements are forecasts, and give sources I can check.",
       "dlaczego": "You ask to separate forecasts from facts and to give sources, so you can verify the presentation."
     }

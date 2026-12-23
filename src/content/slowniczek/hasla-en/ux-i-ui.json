@@ -8,12 +8,12 @@
   "przyAi": "When you describe a website or an app to AI, say who uses it and what they need to get done. “Make it pretty” alone gives you a look, not ease of use, because AI does not see your users.",
   "prompty": [
     {
-      "slabo": "Make a nice order form.",
+      "slabo": "make a simple cake order form for phones",
       "lepiej": "I run a small bakery and I need a cake order form. It is used mostly by older people on phones. Propose a layout of the fields in order from the most important, with short hints, and describe what will make it easier to fill in on a small screen. Start with a description of the steps, then give the code.",
       "dlaczego": "Describing the users and the device points the AI to ease of use, not only looks."
     },
     {
-      "slabo": "Rate my app.",
+      "slabo": "What should I improve in booking visits at my practice?",
       "lepiej": "Below I describe the steps a customer has to take to book an appointment at my practice. I am the owner and not a designer. Point out where the customer may get lost or give up, and propose one improvement for each. Mark separately what concerns UX (order, number of steps) and what concerns UI (look, labels).",
       "dlaczego": "The split into UX and UI lets you tell structure fixes from look fixes."
     }

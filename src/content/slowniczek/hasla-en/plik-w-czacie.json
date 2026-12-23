@@ -8,17 +8,17 @@
   "przyAi": "AI reads the attachment, but it may miss a table, garble a number or answer from general knowledge instead of from the document. Ask it to point to the passage the answer comes from, and check it.",
   "prompty": [
     {
-      "slabo": "What is in this file?",
+      "slabo": "what's important in this lease?",
       "lepiej": "I'm uploading the lease for my business premises below. I want to understand what is important in it. Summarize it in five points in plain language: amounts, deadlines, notice and penalties. If something is not in the document, say so directly and do not guess.",
       "dlaczego": "You say what to pull out and forbid guessing, so the summary can be checked."
     },
     {
-      "slabo": "Read the invoice.",
+      "slabo": "put the details from this invoice into a table",
       "lepiej": "I'm uploading a photo of an invoice from a supplier. List from it in a table: the seller's name, the invoice number, the date, the gross amount and the payment deadline. If a field is illegible, leave it empty and mark it. I need this for my company's cost spreadsheet.",
       "dlaczego": "You ask for specific fields and for illegible ones to be handled, so the data fits a spreadsheet."
     },
     {
-      "slabo": "I'm uploading a document with personal data.",
+      "slabo": "How do I hide personal data before uploading a contract?",
       "lepiej": "I want to upload an employment contract into the chat to check its terms. Before I do, tell me how best to cover the personal data (name, PESEL, which is the Polish national ID number, address) so the content can still be assessed. Give a simple method in four steps.",
       "dlaczego": "You ask about protecting the data before uploading, so the file is safe and the analysis is possible."
     }

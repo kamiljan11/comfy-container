@@ -18,12 +18,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zmieniłem, a nic nie widać.",
+      "slabo": "czemu po zapisaniu pliku nic się nie zmienia w przeglądarce?",
       "lepiej": "Edytuję stronę mojego gabinetu w VS Code, a w przeglądarce otwartej na localhost nie widzę zmian po zapisaniu pliku. Jestem początkująca. Wymień po kolei możliwe przyczyny, od najprostszej: zapisany plik, odświeżenie bez pamięci podręcznej, działający serwer. Przy każdej napisz, jak to sprawdzić.",
       "dlaczego": "Prosisz o przyczyny od najprostszej, więc sprawdzasz po kolei bez zgadywania."
     },
     {
-      "slabo": "Opublikuj zmiany.",
+      "slabo": "Jak sprawdzić, czy klienci widzą już nowy numer na stronie?",
       "lepiej": "W generatorze aplikacji zmieniłam telefon kontaktowy i widzę go w podglądzie. Wyjaśnij mi, czym różni się podgląd od opublikowanej strony i jak sprawdzić, że klienci już widzą nowy numer. Zaproponuj trzy kroki kontroli po publikacji.",
       "dlaczego": "Prosisz o rozróżnienie i kontrolę, więc nie zakładasz, że zmiana jest już publiczna."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI is good at helping write a script that transforms data, but it doesn't know what the fields in your old system mean. Describe them to it and ask it to count records before and after, because the absence of an error message does not prove that nothing was lost.",
   "prompty": [
     {
-      "slabo": "Move the data from the old system.",
+      "slabo": "Help me move clients and jobs to a new system",
       "lepiej": "I run a service business and we are moving from an old system to a new one. I have an export of customers and orders in CSV. Make a migration plan: what to check in the old data (duplicates, missing fields), how to transform it, how to do a trial on a copy and how I will know everything came through. Answer as a bulleted list, because I will pass it to the software company.",
       "dlaczego": "You ask for a plan with a trial and a success criterion, not just “moving.”"
     },
     {
-      "slabo": "Check whether the data moved.",
+      "slabo": "Clients are missing after moving to a new CRM, how do I find them?",
       "lepiej": "I run an accounting firm and we have just moved customers to a new CRM. The old system has 12,400 customers and the new one has 12,187, and I need to be sure we haven't lost anyone. I'm pasting ten records that didn't come through and a description of the fields. Suggest possible causes (duplicates, a wrong email format, empty required fields) and a way to find all the missing records. Answer with a list of steps.",
       "dlaczego": "You give numbers and examples of errors, so the AI can name causes instead of generalities."
     }

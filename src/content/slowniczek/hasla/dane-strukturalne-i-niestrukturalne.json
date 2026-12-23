@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Wyciągnij dane z maili.",
+      "slabo": "zrób z tych maili o wycenę jedną tabelkę",
       "lepiej": "Prowadzę małą firmę usługową i mam w skrzynce kilkadziesiąt maili od klientów z prośbą o wycenę. Wklejam trzy niżej. Zrób z nich tabelę z kolumnami: imię, firma, czego potrzebuje, termin. Przy brakującej informacji wpisz „brak”. Dzięki temu wkleję tabelę do arkusza i przejrzę ją w kilka minut.",
       "dlaczego": "Podajesz kolumny i zasadę dla braków, więc wynik od razu nadaje się do arkusza."
     },
     {
-      "slabo": "Streść ten PDF.",
+      "slabo": "przepisz koszty z tego PDF do tabeli",
       "lepiej": "Dostałem od księgowej PDF z zestawieniem kosztów, którego treść wklejam niżej. Odtwórz z niej tabelę z kolumnami: kategoria, kwota, miesiąc, i sprawdź, czy suma kwot zgadza się z kwotą „razem” w dokumencie. Jeśli nie, pokaż, gdzie widzisz różnicę.",
       "dlaczego": "Prosisz o sprawdzenie sumy, więc błąd odczytu wychodzi od razu."
     }

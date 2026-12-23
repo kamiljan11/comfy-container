@@ -8,12 +8,12 @@
   "przyAi": "Asked to connect to a service, an AI may write the requests by hand or use an outdated method. Point to the official SDK and ask for current documentation, because makers change how the service is used.",
   "prompty": [
     {
-      "slabo": "Connect me to a payment service.",
+      "slabo": "Add payments to my Python shop",
       "lepiej": "I am building a shop in Python and want to accept payments. Check in the payment provider's documentation whether it has an official SDK for Python, and use it instead of sending requests by hand. Show an example of creating a payment for 49 PLN, and explain in comments what each line does. Say which SDK version you chose.",
       "dlaczego": "You ask for the official SDK and the version, so you get a solution the maker supports."
     },
     {
-      "slabo": "The code stopped working after an update.",
+      "slabo": "my program throws an error after a library update, how to fix it?",
       "lepiej": "After updating the SDK of a service I use, my program throws an error that was not there before. Below I paste the error and a piece of code. Check in this SDK's changelog whether something was removed or renamed, and suggest the smallest fix. If you are not sure about the changelog, say so.",
       "dlaczego": "You name the changelog as the source and allow “I don't know”, so there is less guessing."
     }

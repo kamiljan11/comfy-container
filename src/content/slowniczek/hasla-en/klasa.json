@@ -7,12 +7,12 @@
   "przyAi": "AI often writes code with classes and objects and uses these words in its comments. If you don't understand them, ask for an explanation with an example from your own field, so you can judge whether the code does what you asked.",
   "prompty": [
     {
-      "slabo": "Explain classes.",
+      "slabo": "explain simply how a class differs from an object",
       "lepiej": "I am learning to program and don't understand the difference between a class and an object. Explain it with the example of a Dog class and two dogs made from it. Use simple language and everyday comparisons. Add a short piece of code in Python and describe each line in one sentence.",
       "dlaczego": "You give your level and an example, so the explanation fits you."
     },
     {
-      "slabo": "What is self?",
+      "slabo": "what is self for in this code?",
       "lepiej": "In Python class code I see the word self and don't know what it is for. I am pasting a few lines below. Explain what self refers to in each place, and show what would happen if I left it out. Write as if to someone who has just finished a first course, six sentences at most.",
       "dlaczego": "The material and the level are given, so the AI refers to your own code."
     }

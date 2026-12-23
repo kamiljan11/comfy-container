@@ -8,12 +8,12 @@
   "przyAi": "Scan files and programs you download on AI's advice before you run them, and download them only from the maker's own site if you can. Do not turn off protection because a how-to says so. Switching it off is sometimes part of the scam.",
   "prompty": [
     {
-      "slabo": "Is this file safe?",
+      "slabo": "my antivirus blocked a downloaded program, is it really a virus?",
       "lepiej": "I downloaded a program from the internet after following instructions on a forum, and my antivirus blocked it. I am not running it. Explain in plain language what such an alert may mean (a real threat or a false alarm) and how to check the file safely, for example with an online scanning service. Do not advise me to turn off protection.",
       "dlaczego": "You ask for a check without disabling protection, so you do not get risky advice."
     },
     {
-      "slabo": "What should I install on the office computers?",
+      "slabo": "Which antivirus should I get for the office, or is Windows enough?",
       "lepiej": "I run a small office with six Windows computers. Explain whether the system's built-in protection is enough or whether an extra program is needed, and what else besides antivirus is worth setting up: updates, backups, permissions. Give criteria for choosing a product, without promoting a particular brand.",
       "dlaczego": "You ask for criteria and the wider picture, so you do not believe antivirus alone solves everything."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI writes such short texts well and can prepare variants for each subpage. Tell it what the page is about and which phrase customers search for, because it doesn't know what is on your site.",
   "prompty": [
     {
-      "slabo": "Write a meta description.",
+      "slabo": "Write a Google title and description for an accounting office",
       "lepiej": "I have a website for an accounting firm serving small businesses in Rzeszow, and the subpage is about bookkeeping for sole proprietors. Write a page title (up to about 60 characters) and a description (up to about 155 characters) so the Google result shows the city and a specific benefit. Write warmly and without exaggeration, and at the end give two alternative title variants to compare.",
       "dlaczego": "You give the page, the city and the lengths, so you get a ready text with variants."
     },
     {
-      "slabo": "Fix my site's SEO.",
+      "slabo": "check the page titles and descriptions of my tea shop",
       "lepiej": "Below I'm pasting a list of my tea store's page URLs with their current titles and descriptions. Point out which titles repeat, which are too long or too short and which don't say what is on the page. For the five worst, suggest new versions, and only mark the rest so I can decide myself.",
       "dlaczego": "You ask for a diagnosis with criteria and limit the scope of fixes, so the result is checkable."
     }

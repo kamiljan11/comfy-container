@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób aplikację na iPhone'a.",
+      "slabo": "Jak zrobić aplikację na iPhone'a do zapisywania treningów?",
       "lepiej": "Mam pomysł na aplikację do zapisywania treningów, tylko na iPhone'a. Nie programuję i nie mam Maca. Wyjaśnij prostym językiem, czy mogę zbudować to w Swifcie z pomocą AI, czego potrzebuję (sprzęt, konta, koszty), jak wygląda droga do App Store i czy na początek nie prostsze byłoby coś innego. Odpowiedz w punktach.",
       "dlaczego": "Wymieniasz swoje ograniczenia, więc AI uwzględnia sprzęt i koszty."
     },
     {
-      "slabo": "Przepisz to na Swift.",
+      "slabo": "mamy aplikację na Androida, jak zrobić wersję na iPhone'a?",
       "lepiej": "Mamy aplikację na Androida i chcemy wersję na iPhone'a. Wyjaśnij, co da się przenieść, a co trzeba napisać od nowa w Swifcie, i opisz dwie drogi: osobna aplikacja natywna albo wspólny kod dla obu systemów. Przy każdej podaj plusy, minusy i wpływ na koszt i utrzymanie. Piszę jako osoba zamawiająca.",
       "dlaczego": "Prosisz o dwie drogi z kosztami, więc dostajesz materiał do rozmowy z wykonawcą."
     }

@@ -8,12 +8,12 @@
   "przyAi": "AI will write software connecting a shop to a warehouse, but you must describe to it the behavior when an item runs out and when two buyers order at the same time. Give it the rules: what to show the customer and when to subtract a unit.",
   "prompty": [
     {
-      "slabo": "Connect the warehouse to the shop.",
+      "slabo": "how do I stop selling stuff I no longer have?",
       "lepiej": "I have a natural cosmetics shop, and I keep stock in a spreadsheet that I update by hand once a day. Sometimes I sell a product that is already gone. Suggest a simple way to update stock after every order without buying an expensive system: describe the steps and the risks, and at the end say when this approach will stop being enough.",
       "dlaczego": "You describe how you work now and the cost limit, so the advice is proportionate."
     },
     {
-      "slabo": "What if the item runs out?",
+      "slabo": "what should the shop do when only one item is left?",
       "lepiej": "Describe the rules I should set for inventory in a bicycle shop: what the customer sees when one unit is left, what happens when two people buy it at the same moment and after how long a cart loses its reservation. For each situation give two options with pros and cons so I can choose sensibly.",
       "dlaczego": "You ask for options with pros and cons, so you are the one who decides."
     }

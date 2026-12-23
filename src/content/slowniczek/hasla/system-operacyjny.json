@@ -10,12 +10,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak zainstalować ten program?",
+      "slabo": "którą wersję programu do zdjęć mam pobrać na swój laptop?",
       "lepiej": "Mam laptop z Windowsem 11 i nie jestem technicznym użytkownikiem. Chcę zainstalować program do edycji zdjęć, a na stronie pobierania widzę kilka wersji instalatora. Powiedz, jak sprawdzić, jaki procesor ma mój komputer (zwykły czy ARM), i którą wersję pobrać. Opisz kroki z nazwami przycisków.",
       "dlaczego": "Podajesz system i poziom wiedzy, więc dostajesz kroki, które pasują do Twojego ekranu."
     },
     {
-      "slabo": "Nie mogę otworzyć pliku.",
+      "slabo": "jak otworzyć plik .dmg na Windowsie?",
       "lepiej": "Dostałem od klienta plik z rozszerzeniem .dmg i mam komputer z Windowsem. Wyjaśnij, dla jakiego systemu jest ten plik i co mogę zrobić, żeby go użyć albo go zastąpić. Potem zapytaj mnie o to, do czego go potrzebuję.",
       "dlaczego": "Opisujesz plik i swój system, więc AI wyjaśnia przyczynę zamiast zgadywać."
     }

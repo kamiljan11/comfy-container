@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for a new app, plan its address. Say whether it should run under a subdomain, because then AI will give you an entry for the domain settings and not only code.",
   "prompty": [
     {
-      "slabo": "I want a separate address for the shop.",
+      "slabo": "How do I put my shop at shop.company.com?",
       "lepiej": "I have a company site at company.com and I want to add a shop at shop.company.com. I know nothing about IT. Describe what a subdomain is, and step by step what to change in the domain settings so this address leads to the shop system. First ask me where I keep my domain.",
       "dlaczego": "You give the addresses, and asking about the registrar gives you instructions that fit you."
     },
     {
-      "slabo": "The subdomain doesn't work.",
+      "slabo": "I added a subdomain for the blog and it's not working",
       "lepiej": "I added the subdomain blog.company.com, but after an hour the site still does not open. I run a small business and I am not an IT person. List in order what may have gone wrong and how to check each thing in the domain settings. Also tell me how long changes usually take.",
       "dlaczego": "You ask for a list of causes in order and the waiting time, so you know when it is normal."
     }

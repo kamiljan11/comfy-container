@@ -8,12 +8,12 @@
   "przyAi": "Code from AI can put user text on a page without protection. Ask for a check that everything visitors type is displayed safely, and test it in the forms.",
   "prompty": [
     {
-      "slabo": "Is my form safe?",
+      "slabo": "check whether someone can inject code through my comment form",
       "lepiej": "I asked AI for a page with a comment form. I run a small blog. Review the code for XSS: point out the places where text from a user reaches the page without protection, and suggest fixes. I'm pasting the code below.",
       "dlaczego": "You ask for a concrete review with fixes, so you get changes you can use."
     },
     {
-      "slabo": "Add security to the instruction.",
+      "slabo": "what should I add to my prompt so the comment page is safe?",
       "lepiej": "I'm writing an instruction for AI to build a page with comments. Add security requirements about XSS to it as 4 bullet points, in plain language, so I can paste them at the end.",
       "dlaczego": "You ask for a ready piece to paste."
     }

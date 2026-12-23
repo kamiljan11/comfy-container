@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Strona źle wygląda.",
+      "slabo": "czemu na iPhonie przycisk na mojej stronie ucieka poza ekran?",
       "lepiej": "Strona, którą zbudowałem z AI, wygląda dobrze w Chrome, ale w Safari na iPhonie przycisk jest poza ekranem. Jestem właścicielem salonu i nie programuję. Opisz możliwe przyczyny i kolejność sprawdzania. Napisz, jakie informacje o przeglądarce mam zebrać, zanim wkleję Ci kod, żeby diagnoza była trafna.",
       "dlaczego": "Podajesz objaw w konkretnych przeglądarkach i prosisz o listę danych, więc diagnoza jest trafna."
     },
     {
-      "slabo": "Poprawka nie działa.",
+      "slabo": "Zmieniłem kolor przycisku na stronie, a dalej widzę stary. Dlaczego?",
       "lepiej": "Poprosiłem o zmianę koloru przycisku, wgrałem ją na stronę, ale u mnie nadal widać stary kolor. Wyjaśnij prostym językiem, czy to może być pamięć podręczna przeglądarki, i podaj kroki sprawdzenia: okno prywatne, twarde odświeżenie, inna przeglądarka. Napisz, po czym poznam, że problem jest gdzie indziej.",
       "dlaczego": "Prosisz o kolejność kroków i kryterium rozstrzygnięcia, więc nie zgadujesz."
     }

@@ -12,13 +12,13 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Podaj źródła.",
+      "slabo": "Podaj mi badania do artykułu o zdrowiu",
       "lepiej": "Piszę artykuł o zdrowiu dla lokalnego portalu i chcę oprzeć go na rzetelnych badaniach. Podaj trzy źródła z pełnym tytułem i linkiem, a jeśli któregoś nie jesteś pewien, napisz to wprost zamiast zgadywać. Dzięki temu sprawdzę każde z nich, zanim cokolwiek opublikuję.",
       "dlaczego": "Pozwalasz AI powiedzieć 'nie wiem', więc rzadziej dostajesz zmyślone źródła."
     },
     {
-      "slabo": "Kiedy powstała ta firma?",
-      "lepiej": "Przygotowuję ofertę dla klienta i potrzebuję kilku faktów o jego firmie: rok założenia, branża, liczba pracowników. Podaj tylko to, co wiesz na pewno, a przy resztach napisz 'nie wiem'. Wynik daj w tabeli z trzecią kolumną: skąd to wiesz. Wszystko i tak sprawdzę na ich stronie.",
+      "slabo": "co wiesz o firmie mojego klienta?",
+      "lepiej": "Przygotowuję ofertę dla klienta i potrzebuję kilku faktów o jego firmie: rok założenia, branża, liczba pracowników. Podaj tylko to, co wiesz na pewno, a przy reszcie napisz „nie wiem”. Wynik daj w tabeli z trzecią kolumną: skąd to wiesz. Wszystko i tak sprawdzę na ich stronie.",
       "dlaczego": "Prosisz o źródło przy każdym fakcie, więc łatwo wychwycić zmyślenie."
     }
   ],

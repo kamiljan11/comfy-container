@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for a CSV file with accented characters, say which program you will open it in. If garbled characters appear, describe them to AI together with the program name, because the fix depends on how that program reads the encoding.",
   "prompty": [
     {
-      "slabo": "The file has garbled characters.",
+      "slabo": "why does Excel show weird symbols instead of Polish letters?",
       "lepiej": "I exported a customer list to a CSV file, and when I open it in Excel I see strange characters instead of “Zürich”. I am a shop owner and not a programmer. Explain in plain language where this comes from, and describe step by step how to open this file so the letters are correct.",
       "dlaczego": "You give the concrete symptom and the tool, so the AI gives steps you can follow."
     },
     {
-      "slabo": "I am getting a file to import.",
+      "slabo": "write a question to our developer about saving a file with Polish characters",
       "lepiej": "The software company we work with wants a CSV file with a product list from us to load into the shop. Our descriptions have accented characters. Write a simple message to the contractor asking in which encoding we should save the file and in which program to prepare it. Add two sentences on why I am asking.",
       "dlaczego": "You ask for a ready-made question with a reason, so the contractor will answer specifically."
     }

@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób nam roadmapę.",
+      "slabo": "Ułóż plan prac nad naszą aplikacją na najbliższe miesiące",
       "lepiej": "Prowadzę małą firmę, a w naszej aplikacji chcemy zbudować trzy rzeczy: konta klientów, płatności i raporty. Mam tylko jednego programistę i trzy miesiące. Ułóż roadmapę na ten czas w trzech etapach, każdy z celem dla klienta i z tym, co może się przesunąć. Zaznacz, które rzeczy są niepewne i dlaczego.",
       "dlaczego": "Podajesz zasoby i czas, więc roadmapa jest realna i pokazuje niepewność."
     },
     {
-      "slabo": "Wykonawca pokazał roadmapę.",
+      "slabo": "wytłumacz mi roadmapę, którą dostałem od firmy programistycznej",
       "lepiej": "Dostałem od software housu roadmapę projektu i nie wiem, jak ją czytać. Wklejam niżej jej treść. Wyjaśnij prostym językiem, co z niej wynika dla mnie: co jest pewne, co jest planem, a co życzeniem. Dodaj pięć pytań, które powinienem zadać na spotkaniu, żeby potwierdzić terminy.",
       "dlaczego": "Prosisz o rozróżnienie pewne i niepewne oraz o pytania, więc idziesz na spotkanie przygotowany."
     }

@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy ten prompt jest lepszy?",
+      "slabo": "jak sprawdzić, który prompt dla czatbota jest lepszy?",
       "lepiej": "Mam dwie wersje polecenia dla naszego czatbota obsługi klienta i nie wiem, która jest lepsza. Zaproponuj zestaw dwudziestu pytań testowych z oczekiwanymi odpowiedziami, w tym pięć trudnych przypadków. Odpowiedz tabelą: pytanie, oczekiwana odpowiedź, na co zwracamy uwagę.",
       "dlaczego": "Prosisz o zestaw z oczekiwanymi wynikami, więc porównanie opiera się na liczbach."
     },
     {
-      "slabo": "Zmieniamy model na tańszy.",
+      "slabo": "czy tańszy model nie pogorszy odpowiedzi naszego czatbota?",
       "lepiej": "Chcemy zamienić model AI w naszym czatbocie na tańszy i boimy się spadku jakości. Zaproponuj, jak to sprawdzić przed zmianą: jaki zestaw pytań przygotować, jak porównać odpowiedzi obu modeli i jaki wynik uznać za akceptowalny. Plan w pięciu krokach, z liczbami.",
       "dlaczego": "Prosisz o próg akceptacji, więc decyzja o zmianie modelu jest oparta na danych."
     },
     {
-      "slabo": "Czatbot czasem myli się w cenach.",
+      "slabo": "czatbot czasem podaje złą cenę, jak to wyłapywać?",
       "lepiej": "Nasz czatbot sklepu czasem podaje złą cenę. Zależy mi, żeby to wyłapywać automatycznie po każdej zmianie. Zaproponuj ewaluacje: dwadzieścia pytań o ceny z poprawnymi odpowiedziami z cennika i sposób oceny, czy odpowiedź jest zgodna. Odpowiedz listą pytań i opisem oceniania.",
       "dlaczego": "Zamieniasz pojedynczy błąd w stały test, który wyłapie go przy każdej zmianie."
     }

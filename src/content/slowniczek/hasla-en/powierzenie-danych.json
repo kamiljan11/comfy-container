@@ -8,12 +8,12 @@
   "przyAi": "Before you paste customer data into an AI tool, check whether the provider offers a data processing agreement and whether conversations are used to train models. Personal (consumer) accounts usually do not come with such an agreement.",
   "prompty": [
     {
-      "slabo": "Do I need an agreement with the provider?",
+      "slabo": "Do I need a data processing agreement for AI that answers customer emails?",
       "lepiej": "I run a small service company and want to use an AI tool to answer customer emails. The emails contain names, addresses and descriptions of jobs. Explain in plain language whether I will need a data processing agreement and what should be in it. Add a list of questions for the provider. Note that this is not legal advice.",
       "dlaczego": "You say what data and for what purpose, so the answer fits your situation."
     },
     {
-      "slabo": "Check this agreement.",
+      "slabo": "Explain to me what's in this data processing agreement.",
       "lepiej": "The provider of my booking system sent me a data processing agreement (pasted below). I am not a lawyer. Make a bulleted list of what the provider takes on, what rights it has regarding subcontractors, within how many hours it reports an incident, and what happens to the data after we stop working together. Mark the passages worth showing to a lawyer.",
       "dlaczego": "You ask for the key points to be pulled out and for the matters for a lawyer to be flagged."
     }

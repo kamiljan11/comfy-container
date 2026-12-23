@@ -8,12 +8,12 @@
   "przyAi": "AI learned from older texts, so it may suggest a feature that is already deprecated. Ask for a solution that matches the current documentation and give the version of the library you use.",
   "prompty": [
     {
-      "slabo": "Fix the warning in the console.",
+      "slabo": "I've got a “deprecated” warning in the console, what do I do with it?",
       "lepiej": "I have a site built with AI help and in the console I see a warning that a certain feature is “deprecated.” I am pasting it below with a piece of code. Explain in plain language what the warning means, how long the old way will keep working and what to replace it with. Suggest a fix that matches the current documentation of this library.",
       "dlaczego": "You paste the warning and ask for current documentation, so you do not get another old solution."
     },
     {
-      "slabo": "Can I keep using this model?",
+      "slabo": "The AI model we use is being shut down. What now?",
       "lepiej": "My company has an automation that sends requests to one of the AI models through the API. I got an email saying this model will be retired. Tell me how to check the retirement date in the provider's documentation and what to test after switching models so the answers are still good. Give a list of steps.",
       "dlaczego": "You give the situation and ask for steps, so you get a plan instead of general advice."
     }

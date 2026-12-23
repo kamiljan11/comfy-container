@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy potrzebuję VPN?",
+      "slabo": "czy potrzebuję VPN, jak pracuję w kawiarniach i hotelach?",
       "lepiej": "Często pracuję z kawiarni i hoteli i loguję się do poczty i banku. Mam laptop i telefon. Wyjaśnij, przed czym VPN realnie mnie chroni, a przed czym nie, skoro większość stron ma już szyfrowanie. Napisz, kiedy jego użycie ma sens, i podaj pytania do dostawcy, żeby nie kupić reklamowych obietnic.",
       "dlaczego": "Opisujesz sytuację i prosisz o granice ochrony, więc nie kupujesz na ślepo."
     },
     {
-      "slabo": "Skonfiguruj VPN.",
+      "slabo": "jak zrobić, żeby pracownicy z domu mieli dostęp do plików w biurze?",
       "lepiej": "Prowadzę firmę z sześcioma osobami, a część pracuje zdalnie i potrzebuje dostępu do plików na serwerze w biurze. Wyjaśnij nietechnicznie, czym jest VPN firmowy i jakie są alternatywy, a potem przygotuj listę pytań do informatyka, który to wdroży: kto ma dostęp, jak go odbieramy odchodzącym, jak wygląda awaria.",
       "dlaczego": "Prosisz o pytania do wykonawcy, więc rozmowa z nim jest konkretna."
     }

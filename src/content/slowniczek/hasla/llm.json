@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Co to jest LLM?",
+      "slabo": "co to jest LLM, o którym wszyscy mówią?",
       "lepiej": "Pracuję w biurze rachunkowym i słyszę o LLM na każdym szkoleniu, ale nikt nie tłumaczy, co to jest. Wyjaśnij mi to w pięciu zdaniach, bez żargonu, na przykładzie czatu, z którego korzystam. Na końcu napisz, jakie dwie rzeczy LLM robi dobrze, a w czym często zawodzi, żebym wiedziała, kiedy mu ufać.",
       "dlaczego": "Podajesz, kim jesteś i do czego ci to potrzebne, więc dostajesz wyjaśnienie na swoim poziomie z uczciwym bilansem."
     },
     {
-      "slabo": "Czy ChatGPT to LLM?",
+      "slabo": "czym się różni ChatGPT od modelu LLM?",
       "lepiej": "Chcę zrozumieć różnicę między modelem a aplikacją. Opisz na przykładzie, czym jest LLM, a czym czat, który z niego korzysta, i co ta aplikacja dodaje od siebie, na przykład pamięć rozmowy albo wyszukiwanie w sieci. Odpowiedz w formie krótkiej tabeli, bo będę ją pokazywać w zespole.",
       "dlaczego": "Prosisz o rozróżnienie dwóch pojęć i o konkretną formę, więc odpowiedź nadaje się do użycia."
     }

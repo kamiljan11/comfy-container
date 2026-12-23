@@ -8,12 +8,12 @@
   "przyAi": "AI will write the automation file, but it does not know your minutes limit or your secrets. Ask for a version that runs only when needed, and check that keys went into the repository's secrets and not into the file.",
   "prompty": [
     {
-      "slabo": "Set up CI.",
+      "slabo": "Write me a GitHub Actions setup to test my site",
       "lepiej": "I have a repository on GitHub with a site that I built with AI's help. Write a GitHub Actions file that on every change to the main branch and in pull requests runs the tests and builds the site. Explain each section of the file in plain language and point out where I can cut minute usage. The result should be short and ready to paste.",
       "dlaczego": "You ask for an explanation of the sections and for savings, so you understand what you are running."
     },
     {
-      "slabo": "Why is CI red?",
+      "slabo": "the test in GitHub Actions is red, what is wrong?",
       "lepiej": "On my pull request on GitHub a red mark shows that the “test” step in Actions failed. I am pasting the end of that step's log below. Say in plain language what went wrong, whether it is a bug in the code or in the configuration, and give the smallest fix. If something is missing, ask.",
       "dlaczego": "You paste the log and ask to tell code from configuration, so the diagnosis is on target."
     }

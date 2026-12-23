@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Połącz sklep z arkuszem.",
+      "slabo": "co zrobić, żeby ceny w sklepie i arkuszu się zgadzały?",
       "lepiej": "Prowadzę mały sklep. Ceny i stany magazynowe trzymam w arkuszu, a sklep ma własne ceny, które poprawiam ręcznie, i dlatego często się rozjeżdżają. Zaproponuj, jak ustalić jedno źródło prawdy: które miejsce wybrać, jak resztę z niego aktualizować i co zrobić, gdy ktoś zmieni cenę w złym miejscu. Prosty język, plan w krokach.",
       "dlaczego": "Opis konkretnego rozjazdu pozwala wskazać źródło i sposób synchronizacji."
     },
     {
-      "slabo": "Gdzie trzymać dane klientów?",
+      "slabo": "gdzie najlepiej trzymać dane klientów, żeby nie wpisywać dwa razy?",
       "lepiej": "Mam CRM, program do faktur i newsletter. Dane klientów (adres, telefon, zgody) są w każdym z nich osobno. Zaproponuj, które z tych miejsc uczynić źródłem prawdy dla którego rodzaju danych, i opisz, jak unikać ręcznego wpisywania tego samego dwa razy. Zaznacz, jakie ryzyka ma Twoja propozycja.",
       "dlaczego": "Wymienienie systemów i rodzajów danych daje podział odpowiedzialności, a prośba o ryzyka pokazuje koszty wyboru."
     }

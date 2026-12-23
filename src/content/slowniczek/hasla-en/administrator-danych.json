@@ -8,12 +8,12 @@
   "przyAi": "An AI provider you send customer data to can also be a processor. Before you paste such data into a tool, check whether there is a data processing agreement with the provider.",
   "prompty": [
     {
-      "slabo": "Do I have to sign a data processing agreement?",
+      "slabo": "Do I need a customer data agreement with the company running my server?",
       "lepiej": "I run an online shop, and a software company runs my server with the customer database. Explain in plain language who is the controller and who is the processor in this setup, what a data processing agreement should contain and what to watch for before signing. Give me a short list of points to discuss with a lawyer.",
       "dlaczego": "You give a concrete setup of roles and ask for points for a lawyer, so the answer is usable in a conversation."
     },
     {
-      "slabo": "Can I paste customer data into a chat?",
+      "slabo": "Can I paste my customer list into a chat so it gets tidied up?",
       "lepiej": "I want AI to help me tidy a list of our customers with names, emails and order history. Explain whether the provider of such a chat is a processor in this case, what the agreement with them must contain and whether anonymizing the data is enough. Add what I should check in the service's terms.",
       "dlaczego": "You tie the question to a concrete task, so you get a practical checklist."
     }

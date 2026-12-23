@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Jak ustawić router?",
+      "slabo": "Mam nowy router, co w nim ustawić?",
       "lepiej": "Dostałem od dostawcy internetu nowy router i nie wiem, co ustawić. Jestem początkujący i chcę bezpiecznej sieci w domu. Napisz krótką listę pierwszych ustawień (hasło do panelu, nazwa i hasło Wi-Fi, aktualizacja), a przy każdym wytłumacz, po co ono jest. Powiedz też, jak wrócić do ustawień fabrycznych, gdybym coś popsuł.",
       "dlaczego": "Prosisz o powody i drogę powrotną, więc nie boisz się zmieniać ustawień."
     },
     {
-      "slabo": "Jak sprawdzić, kto jest w mojej sieci?",
+      "slabo": "chyba ktoś mi podkrada Wi-Fi, jak to sprawdzić?",
       "lepiej": "Mam wrażenie, że ktoś korzysta z mojego Wi-Fi. Wyjaśnij, jak w panelu routera zobaczyć listę podłączonych urządzeń, jak odróżnić moje od obcych i co zrobić, jeśli znajdę nieznane. Pisz prostym językiem i podaj, jakie informacje z panelu mam Ci wkleić, żebyś mógł mi pomóc.",
       "dlaczego": "Prosisz o instrukcję i o to, co wkleić, więc rozmowa ma konkretny następny krok."
     }

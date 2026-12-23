@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy warto wziąć ten trial?",
+      "slabo": "Co sprawdzić w darmowym okresie próbnym programu do grafik?",
       "lepiej": "Rozważam darmowy okres próbny narzędzia do tworzenia grafik w moim małym sklepie. Napisz listę rzeczy do sprawdzenia w trakcie próby, żebym po dwóch tygodniach mógł zdecydować: jakie zadania wykonać, co porównać z moim obecnym sposobem i jakie pytania o cenę i dane zadać. Dobry wynik to lista na jedną stronę.",
       "dlaczego": "Cel próby i czas jej trwania sprawiają, że lista prowadzi do decyzji."
     },
     {
-      "slabo": "Jak nie zapłacić za późno?",
+      "slabo": "co zrobić, żeby nie zapomnieć anulować darmowego okresu próbnego",
       "lepiej": "Zapisałem się na darmowy okres próbny usługi z podaniem karty. Napisz krótką procedurę: co zapisać dziś (data końca, kwota po okresie próbnym), kiedy ustawić przypomnienie i jak sprawdzić, czy anulowanie się udało. Prostym językiem.",
       "dlaczego": "Konkretne rzeczy do zapisania i sposób potwierdzenia anulowania zamieniają ogólną radę w nawyk."
     }

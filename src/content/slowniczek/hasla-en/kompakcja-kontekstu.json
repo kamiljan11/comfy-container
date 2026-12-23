@@ -8,12 +8,12 @@
   "przyAi": "In a long session AI summarizes the earlier conversation, so some details disappear. Write important decisions in a file that AI can read again, and don't trust the conversation itself after a summary.",
   "prompty": [
     {
-      "slabo": "Do you remember what we agreed?",
+      "slabo": "sum up what we've agreed on so far",
       "lepiej": "We have been working on my app for several hours and the conversation is very long. I want to make sure nothing important is lost. Prepare a summary to paste into a new conversation: decisions made, steps done, open questions and the next step. Four sections, up to thirty lines in all.",
       "dlaczego": "You ask for a summary with specific sections, so the new conversation starts without loss."
     },
     {
-      "slabo": "Continue.",
+      "slabo": "read this summary and help me carry on with the project",
       "lepiej": "I am returning to the project after a week. I am pasting a summary of the previous conversation below. Read it, tell me in your own words what you consider settled and what you consider open, and ask whether we agree. Only then propose the next step.",
       "dlaczego": "The AI confirms its understanding before working, so it won't go in the wrong direction."
     }

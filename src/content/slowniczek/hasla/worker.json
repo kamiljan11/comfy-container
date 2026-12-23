@@ -12,17 +12,17 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Raport się długo generuje.",
+      "slabo": "raport PDF generuje się minutę i blokuje stronę, jak to rozwiązać?",
       "lepiej": "Jestem tech leadem. Generowanie raportu PDF trwa minutę i blokuje stronę. Zaproponuj przeniesienie tego do workera z kolejką: jak użytkownik zleca raport, jak widzi postęp i jak dostaje gotowy plik. Odpowiedz schematem kroków i uwagami o błędach.",
       "dlaczego": "Opisujesz objaw i oczekiwany przepływ, więc projekt obejmuje doświadczenie użytkownika."
     },
     {
-      "slabo": "(do software house) Co jak zadanie się wysypie?",
+      "slabo": "o co zapytać software house w sprawie zadań wykonywanych w tle?",
       "lepiej": "Zamawiamy system z zadaniami w tle, na przykład wysyłką faktur. Napisz do software housu pytania: co się dzieje, gdy zadanie się nie powiedzie, ile razy jest ponawiane, jak dowiem się o problemie i czy zadania mogą się wykonać dwa razy. Cztery pytania.",
       "dlaczego": "Pytania dotyczą porażki i duplikatów, czyli tego, co zwykle wychodzi dopiero na produkcji."
     },
     {
-      "slabo": "Dużo wysyłek naraz.",
+      "slabo": "jak wysłać kilka tysięcy maili, żeby nie zapchać serwera?",
       "lepiej": "Nasz system wysyła pięć tysięcy maili po kampanii i zapycha serwer. Zaproponuj, jak workery mogą wysyłać je partiami po sto, z przerwami, żeby nie przekroczyć limitów dostawcy. Pokaż schemat działania i parametry do ustawienia, najwyżej dziesięć linii.",
       "dlaczego": "Podajesz liczbę i limit, więc dostajesz konkretne parametry."
     }

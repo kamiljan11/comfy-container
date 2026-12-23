@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Chcę płynnie działającą stronę.",
+      "slabo": "czy panel klienta zrobić tak, żeby strona się nie przeładowywała?",
       "lepiej": "Buduję panel dla klientów mojej firmy i zależy mi, żeby przechodzenie między ekranami było płynne, bez przeładowania. Wyjaśnij, czy SPA będzie dobrym wyborem, i porównaj ją w tabeli ze zwykłą stroną: szybkość, pozycjonowanie, złożoność. Dopisz rekomendację dla panelu, który wymaga logowania.",
       "dlaczego": "Podajesz zastosowanie i kryteria, więc rekomendacja pasuje do panelu."
     },
     {
-      "slabo": "Strona długo się ładuje.",
+      "slabo": "Co zrobić, żeby nasza aplikacja szybciej się otwierała za pierwszym razem?",
       "lepiej": "Nasza aplikacja SPA ładuje się kilka sekund przy pierwszym wejściu, bo paczka kodu ma dużo megabajtów. Zaproponuj trzy sposoby na skrócenie czasu, na przykład dzielenie kodu na części. Przy każdym napisz, co zyskam i ile pracy wymaga, w jednym zdaniu.",
       "dlaczego": "Opisujesz przyczynę i prosisz o koszt każdej opcji, więc możesz wybrać."
     }

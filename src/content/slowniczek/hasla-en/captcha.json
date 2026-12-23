@@ -7,12 +7,12 @@
   "przyAi": "Programs driven by AI often run into a CAPTCHA and should not get around it, because that is exactly what the site is defending against. When an agent gets stuck on such a task, solve it yourself or look for official access.",
   "prompty": [
     {
-      "slabo": "Why do I keep having to click pictures?",
+      "slabo": "why do I keep having to pick crosswalk pictures when logging in?",
       "lepiej": "When I log in to my email, the site keeps making me pick pictures with crosswalks. I use a VPN and I block cookies in my browser. Explain in plain language whether that could be the cause and what I can change so the test appears less often without lowering security. Give three things to check, simplest first.",
       "dlaczego": "You describe your setup, so you get causes that fit you."
     },
     {
-      "slabo": "I am getting form spam.",
+      "slabo": "how do I get rid of spam from my website contact form?",
       "lepiej": "I run an association's website and the contact form gets dozens of junk messages a day. Compare CAPTCHA with other methods, such as a hidden field and a limit on submissions. For each, say how it affects visitors' convenience, and recommend one solution for someone who does not program.",
       "dlaczego": "You ask for a comparison with the effect on convenience, so the choice is considered."
     }

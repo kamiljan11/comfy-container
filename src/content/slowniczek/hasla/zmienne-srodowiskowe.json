@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Dodaj płatności do strony.",
+      "slabo": "gdzie schować klucz do płatności, żeby nie trafił na GitHub?",
       "lepiej": "Buduję z AI sklep i chcę dodać płatności. Nie jestem programistą. Klucz do bramki płatniczej ma być w zmiennej środowiskowej, a nie w kodzie, bo projekt trafi na GitHub. Pokaż, jak założyć plik .env, jak dopilnować, żeby nie trafił do repozytorium, i gdzie wpisać ten sam klucz na hostingu, gdy wystawię stronę.",
       "dlaczego": "Podajesz powód (GitHub), więc AI dobiera właściwe miejsce na klucz i zabezpiecza plik."
     },
     {
-      "slabo": "Nie działa po wdrożeniu.",
+      "slabo": "strona działa u mnie, a w internecie nie łączy się z bazą, czemu?",
       "lepiej": "Moja strona działa u mnie, ale po wystawieniu w internecie nie łączy się z bazą danych. Podejrzewam brakujące zmienne środowiskowe. Pokaż, jak sprawdzić, które nazwy z mojego pliku .env trzeba ustawić na hostingu, i jak to zrobić bez pokazywania wartości w czacie. Wkleję Ci tylko same nazwy.",
       "dlaczego": "Prosisz o sprawdzenie samych nazw, więc nie wklejasz sekretów do czatu."
     }

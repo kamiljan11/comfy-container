@@ -10,17 +10,17 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Napraw mi te błędy w programie.",
+      "slabo": "testy w programie nie przechodzą, napraw to",
       "lepiej": "Mój program ma kilka błędów w testach. Napraw je w pętli: uruchom testy, popraw kod, uruchom ponownie i tak dalej, aż wszystkie przejdą, ale najwyżej pięć razy. Jeśli ten sam błąd wróci dwa razy, zatrzymaj się i opisz, co próbowałeś. Na końcu pokaż wynik testów.",
       "dlaczego": "Limit prób i warunek stopu chronią przed kręceniem się w kółko."
     },
     {
-      "slabo": "Popraw ten tekst.",
+      "slabo": "popraw opis oferty, żeby był krótszy i milszy",
       "lepiej": "Wklejam niżej opis oferty dla klienta. Popraw go w kilku przejściach: najpierw sprawdź błędy, potem długość, żeby zmieścił się w sześciu zdaniach, potem ton, żeby był ciepły. Po każdym przejściu napisz jednym zdaniem, co zmieniłeś, a na końcu podaj wersję końcową.",
       "dlaczego": "Każde przejście ma własne kryterium, więc poprawki są uporządkowane."
     },
     {
-      "slabo": "Zrób stronę.",
+      "slabo": "Zrób prostą stronę dla pracowni ceramiki",
       "lepiej": "Zbuduj prostą stronę wizytówkę mojej pracowni ceramiki. Po każdym kroku uruchom stronę i zrób zrzut ekranu, porównaj z moim opisem i popraw, co się nie zgadza. Powtarzaj, aż strona dobrze wygląda na telefonie i komputerze, najwyżej cztery razy. Na końcu wypisz, co sprawdziłeś.",
       "dlaczego": "Wskazujesz, co AI ma sprawdzać, więc samo wykrywa braki."
     }

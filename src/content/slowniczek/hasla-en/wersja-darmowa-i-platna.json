@@ -7,12 +7,12 @@
   "przyAi": "On free plans the chat hits its limit sooner, while paid ones give more messages or a stronger model. Before you decide the AI cannot handle something, check which plan and model you are using.",
   "prompty": [
     {
-      "slabo": "Why is the chat not answering?",
+      "slabo": "the chat says I hit a limit, what does that mean?",
       "lepiej": "The chat stopped answering me and shows a message about a limit. I use the free version. Explain in plain language what that means, what I can do now, and what the paid version would give me. Answer in four short bullet points.",
       "dlaczego": "You give the version and the symptom, so you get the right explanation."
     },
     {
-      "slabo": "Is it worth paying?",
+      "slabo": "Is paying for the chat worth it if I rarely use it?",
       "lepiej": "I use the free chat once a week for emails and shopping lists, and lately I hit the limit more often. Help me decide whether the paid version is worth it. Ask me three questions about how I use it, then write the pros and cons for me, in a table.",
       "dlaczego": "You ask for questions about your own use, so the decision fits you."
     }

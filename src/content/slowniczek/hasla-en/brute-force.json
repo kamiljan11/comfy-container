@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI for a login for your own app, add a requirement for an attempt limit and account lockout. Without it, the default code often lets people try passwords endlessly.",
   "prompty": [
     {
-      "slabo": "How do I secure the login?",
+      "slabo": "someone keeps trying to log into an account in my shop, what now?",
       "lepiej": "I run a small shop on my own software and in the logs I see hundreds of failed logins to the same account within a minute. I am not a programmer. Explain in plain language whether this is password guessing, and give five safeguards, most important first, so that I can hand them to a programmer as separate tasks.",
       "dlaczego": "You describe what you see and ask for tasks to hand over, so you get a list and not a general lecture."
     },
     {
-      "slabo": "Is my password safe?",
+      "slabo": "why are some passwords easier to crack than others?",
       "lepiej": "I make up passwords for company accounts and I want to understand why some are easier to guess than others. Explain with an example how a password-guessing program works and why a few random words can be harder to guess than a short password with a digit. Describe only the principles; I do not type real passwords into a chat.",
       "dlaczego": "You ask for principles and say clearly that you will not give a password, so the conversation does not put your security at risk."
     }

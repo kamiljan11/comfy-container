@@ -8,12 +8,12 @@
   "przyAi": "Replace placeholders on your side, in your own file or settings, and do not paste real passwords and keys back into the chat. Before publishing, search the page for “lorem” and square brackets.",
   "prompty": [
     {
-      "slabo": "Write text for the site.",
+      "slabo": "Write the About us and pricing text for a bike shop website",
       "lepiej": "I'm building a site for a bike repair shop. Write the texts for the “About us” and “Prices” sections. Where you do not know the facts, such as prices and opening hours, put markers in square brackets so I do not miss filling them in. At the end, list all such places in one list.",
       "dlaczego": "You ask for visible placeholders and a list, so the AI does not invent prices."
     },
     {
-      "slabo": "Is the site ready?",
+      "slabo": "check if any unfinished filler text is left on my site",
       "lepiej": "Before publishing my tailoring studio's site, I'm pasting the whole text below. Find all the placeholders in it: pieces of “lorem ipsum,” square brackets and sentences like “insert here.” List them with where they occur, so I can fill them in and miss nothing.",
       "dlaczego": "You give a clear search criterion, so you get a complete list to check."
     }

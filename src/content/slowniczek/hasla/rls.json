@@ -16,12 +16,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Zrób aplikację z kontami użytkowników.",
+      "slabo": "Jak zrobić aplikację z notatkami, gdzie każdy widzi tylko swoje?",
       "lepiej": "Buduję z AI prostą aplikację do notatek, w której każda osoba ma mieć dostęp tylko do swoich wpisów. Użyj bazy z włączonymi regułami RLS: chcę, żeby użytkownik widział, dodawał i zmieniał tylko własne wiersze. Opisz reguły prostym językiem i podaj, jak sprawdzić na dwóch kontach, że nikt nie widzi cudzych notatek.",
       "dlaczego": "Podajesz, kto ma widzieć jakie dane, i prosisz o sposób sprawdzenia."
     },
     {
-      "slabo": "Czy moja baza jest bezpieczna?",
+      "slabo": "Supabase ostrzega mnie, że nie mam RLS, co z tym zrobić?",
       "lepiej": "Mam aplikację zrobioną z AI w Supabase i dostałem ostrzeżenie o braku RLS. Wypisz, które tabele mogą zawierać dane osobowe, i dla każdej zaproponuj regułę dostępu. Zanim cokolwiek zmienisz, wskaż, co może przestać działać po włączeniu RLS, bo nie chcę zepsuć działającej strony.",
       "dlaczego": "Prosisz o plan i skutki uboczne, więc zmiana nie psuje niczego po cichu."
     }

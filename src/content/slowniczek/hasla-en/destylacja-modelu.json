@@ -8,12 +8,12 @@
   "przyAi": "A small, fast model is sometimes trained on the answers of a large one and may handle rare or hard tasks worse. Before you swap a large model for a small one, test it on your own hard examples.",
   "prompty": [
     {
-      "slabo": "Is a smaller model enough?",
+      "slabo": "how can I check whether a smaller model is enough for my chatbot?",
       "lepiej": "I have a chatbot that answers simple questions about hours and prices. I run a small business and want to cut costs. Write a test plan that will show whether a smaller, distilled model can handle it: 30 real questions, scoring criteria and a threshold at which we stay with the large one.",
       "dlaczego": "A test on real questions gives a decision based on data."
     },
     {
-      "slabo": "What should I ask the provider?",
+      "slabo": "What should I ask a provider who offers a distilled model?",
       "lepiej": "A provider offers a distilled model as a cheaper option. Write 4 questions I will ask about which model it comes from, which tasks it is weaker on and how we can check that on our own data.",
       "dlaczego": "The questions cover origin and weak spots, so you see the trade-off."
     }

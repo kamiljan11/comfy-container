@@ -8,12 +8,12 @@
   "przyAi": "Treat AI notes as a draft. Before sending them out, check names, amounts and deadlines against the recording, and tell participants that the meeting is being recorded or summarized.",
   "prompty": [
     {
-      "slabo": "Make notes from the meeting.",
+      "slabo": "Make notes and a task list from this meeting transcript",
       "lepiej": "Below I'm pasting the transcript of a one-hour meeting with a client about a new site. I'm a project manager and I'm writing a summary for the team. List the agreements, decisions, tasks with a person and a deadline, and unanswered questions. If something cannot be determined from the text, write “to be confirmed” instead of guessing.",
       "dlaczego": "You ask for “to be confirmed,” so missing information does not turn into an invented task."
     },
     {
-      "slabo": "Can I record meetings?",
+      "slabo": "can I record client meetings with a note-taking tool?",
       "lepiej": "I want to use a note-taking tool in meetings with clients in Poland. Prepare a checklist: what to tell participants, what to put in the privacy policy, where to check where recordings are stored and how to delete them. Treat it as a list of questions for a consultation with a lawyer or a data protection officer.",
       "dlaczego": "You ask for a list of questions for a consultation, so the AI helps you prepare and does not give legal advice."
     }

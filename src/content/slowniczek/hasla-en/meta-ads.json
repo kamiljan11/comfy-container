@@ -8,12 +8,12 @@
   "przyAi": "AI will write texts and ideas for graphics, but it can't see your ad account. Paste in the results from the dashboard and describe the audience, and you will get conclusions from your own numbers.",
   "prompty": [
     {
-      "slabo": "Make an ad for Instagram.",
+      "slabo": "write a Facebook ad for pottery workshops",
       "lepiej": "I run a ceramics studio in Gdansk and I want to encourage people to sign up for Saturday workshops. Write three ad texts for Facebook and Instagram, up to 3 sentences each, warm in tone, each with a different angle: price, atmosphere, gift. Add a suggestion of which audience to target (age, city, interests) so I can set it up in the dashboard.",
       "dlaczego": "You describe the business and the goal, so you get variants to compare along with an audience suggestion."
     },
     {
-      "slabo": "What is a pixel?",
+      "slabo": "What is this Meta pixel and do I need it?",
       "lepiej": "I have an online store and the contractor said I need a Meta pixel. Explain in plain language what this pixel does on my site, what data it collects and what I have to do about visitors' consent. At the end make a list of questions to ask the contractor to make sure it was set up correctly.",
       "dlaczego": "You ask for an explanation and for questions for the contractor, so you know what to check."
     }

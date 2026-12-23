@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Powiększ to zdjęcie.",
+      "slabo": "jak powiększyć stare zdjęcie dziadka, żeby dało się wydrukować?",
       "lepiej": "Mam zdjęcie dziadka z lat osiemdziesiątych, małe, 600 na 800 punktów, i chcę je wydrukować w formacie A4 do ramki. Wyjaśnij, jak powiększyć je programem z funkcją upscalingu AI i jakie ustawienia wybrać, żeby twarz nie zmieniła się w inną. Zależy mi, żeby wyglądał jak on, a nie jak gładka lalka. Kroki dla osoby, która pierwszy raz otwiera taki program.",
       "dlaczego": "Podajesz cel i ryzyko, czyli zmienioną twarz, więc dostajesz ostrożne ustawienia."
     },
     {
-      "slabo": "Zrób tekst czytelny na zdjęciu.",
+      "slabo": "Czy AI odczyta nieczytelny numer seryjny ze zdjęcia?",
       "lepiej": "Mam zdjęcie tabliczki znamionowej urządzenia, na której numer seryjny jest nieczytelny. Czy upscaling AI może go odtworzyć? Wyjaśnij, co może pomóc, a co jedynie dorysuje wiarygodnie wyglądające znaki, i podaj sposób, żebym miał pewność, że numer jest prawdziwy. Numer potrzebuję do zgłoszenia reklamacji.",
       "dlaczego": "Mówisz, że potrzebna jest prawda, a nie ładny wygląd, więc AI uczciwie opisuje ryzyko."
     }

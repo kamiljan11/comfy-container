@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Zrób backend w ASP.NET.",
+      "slabo": "Jak poukładać projekt systemu rezerwacji w ASP.NET Core?",
       "lepiej": "Jestem technicznym liderem w firmie, która robi system rezerwacji i chce go oprzeć na ASP.NET Core. Zaproponuj strukturę projektu z podziałem na kontrolery, usługi i dostęp do danych oraz uzasadnij każdą warstwę jednym zdaniem. Zależy mi, żeby nowa osoba w zespole zrozumiała układ w godzinę. Wynik podaj jako drzewo katalogów z krótkimi opisami.",
       "dlaczego": "Cel opisujesz przez nowego członka zespołu, więc struktura ma być czytelna."
     },
     {
-      "slabo": "Czemu to się nie kompiluje?",
+      "slabo": "czemu to mi się nie kompiluje",
       "lepiej": "Mój zespół pisze API w ASP.NET Core i po aktualizacji frameworka kompilacja się wywala. Wklejam niżej komunikat błędu i plik Program.cs. Wyjaśnij prostym językiem, co się zmieniło między wersjami, i podaj poprawioną wersję pliku. Dopisz, co mam sprawdzić w pozostałych projektach, żeby uniknąć tego samego błędu.",
       "dlaczego": "Wklejasz błąd i kod, więc odpowiedź dotyczy Twojego projektu, nie ogółu."
     }

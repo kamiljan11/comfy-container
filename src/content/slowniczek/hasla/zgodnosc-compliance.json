@@ -14,12 +14,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Czy nasza aplikacja jest zgodna z przepisami?",
+      "slabo": "jakie przepisy musi spełniać aplikacja do rezerwacji wizyt pacjentów?",
       "lepiej": "Budujemy aplikację do rezerwacji wizyt, która zapisuje imiona, telefony i notatki o pacjentach. Jestem właścicielem firmy, nie prawnikiem. Wypisz, jakie obszary przepisów i wymagań klienta trzeba sprawdzić, i do każdego dopisz pytanie, które zadam prawnikowi. Zaznacz, które punkty to ogólna wiedza, a które wymagają sprawdzenia w aktualnym tekście przepisu.",
       "dlaczego": "Prosisz o rozróżnienie wiedzy ogólnej od tego, co trzeba zweryfikować, więc nie bierzesz domysłu za pewnik."
     },
     {
-      "slabo": "Wypełnij ankietę klienta.",
+      "slabo": "pomóż mi wypełnić ankietę o bezpieczeństwie od dużego klienta",
       "lepiej": "Klient dużej firmy przysłał ankietę z pytaniami o bezpieczeństwo i zgodność z przepisami, a my mamy trzyosobowy zespół. Wklejam pytania niżej. Do każdego zaproponuj szkic odpowiedzi tylko na podstawie moich faktów, które podam po kolei, a tam, gdzie ich brakuje, zadaj mi pytanie zamiast zgadywać. Wszystko sprawdzi nasz prawnik przed wysłaniem.",
       "dlaczego": "Zakaz zgadywania i prośba o pytania zmniejszają ryzyko nieprawdziwej odpowiedzi w dokumencie dla klienta."
     }

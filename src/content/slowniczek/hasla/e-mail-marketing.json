@@ -16,12 +16,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób kampanię mailową.",
+      "slabo": "napisz mi maile przedświąteczne do klientów sklepu z kawą",
       "lepiej": "Mam sklep z kawą i około 800 adresów osób, które zapisały się do newslettera. Chcę zaplanować kampanię mailową przed świętami: trzy maile w dwa tygodnie. Dla każdego podaj cel, temat maila, szkic treści do 120 słów i dzień wysyłki. Pierwszy ma przypomnieć o terminie zamówień, więc pisz konkretnie i spokojnym tonem.",
       "dlaczego": "Podajesz bazę, termin i liczbę maili, więc dostajesz plan, który można wdrożyć."
     },
     {
-      "slabo": "Podziel klientów na grupy.",
+      "slabo": "jak podzielić klientów sklepu z kawą i co im wysyłać?",
       "lepiej": "Wklejam niżej opis moich klientów (bez nazwisk i adresów): 40% kupuje raz na kwartał, 35% kupiło raz i nie wróciło, 25% to stali subskrybenci kawy. Zaproponuj podział na trzy grupy i krótko opisz, co każdej wysłać i jak często. Uzasadnij wybór, żebym potrafił go obronić przed wspólnikiem.",
       "dlaczego": "Dane są zanonimizowane, a prośba o uzasadnienie daje argumenty do dyskusji."
     }

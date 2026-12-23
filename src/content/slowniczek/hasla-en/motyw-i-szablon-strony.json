@@ -8,12 +8,12 @@
   "przyAi": "When you ask AI to change how your site looks, say which theme or template you have. The advice then fits your settings, and the AI does not describe buttons that your dashboard does not have.",
   "prompty": [
     {
-      "slabo": "Change the look of the site.",
+      "slabo": "How do I change a WordPress theme without losing anything?",
       "lepiej": "I have a company site on WordPress and I want to refresh it. The content has to stay. List what to check before changing the theme (backup, add-ons, custom settings) and what to test after the change. Write in plain language, because I'm not a developer.",
       "dlaczego": "You ask for steps before and after the change, so the risk is smaller."
     },
     {
-      "slabo": "Which template should I pick?",
+      "slabo": "which website template should I choose for a bakery?",
       "lepiej": "I run a small bakery and I need a site with a menu, photos and a map showing how to get there. Tell me which features of a theme or template matter (speed, readability on a phone, ease of editing) and how to check them in the preview before I choose. Give the result as a short list of questions to ask about each template.",
       "dlaczego": "You ask for selection criteria, so you can judge each theme yourself."
     }

@@ -8,12 +8,12 @@
   "przyAi": "When AI builds a site, check it in several browsers and in a private window, because a cached old version can make it look as if a fix does not work. When you describe a bug, give the browser's name and version.",
   "prompty": [
     {
-      "slabo": "The page looks wrong.",
+      "slabo": "why is a button on my site off the screen on iPhone?",
       "lepiej": "The site I built with AI looks fine in Chrome, but in Safari on an iPhone a button is off the screen. I own a salon and do not program. Describe the possible causes and the order to check them. Tell me what information about the browser I should collect before I paste you the code, so the diagnosis is accurate.",
       "dlaczego": "You give the symptom in specific browsers and ask for a list of data, so the diagnosis is accurate."
     },
     {
-      "slabo": "The fix does not work.",
+      "slabo": "I changed a button color on my site but still see the old one. Why?",
       "lepiej": "I asked for a button color change and uploaded it to the site, but I still see the old color. Explain in plain language whether this could be the browser's cache, and give the steps to check: a private window, a hard refresh, a different browser. Tell me how I will know the problem is somewhere else.",
       "dlaczego": "You ask for the order of steps and a criterion for deciding, so you do not guess."
     }

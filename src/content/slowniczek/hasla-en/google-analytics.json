@@ -8,12 +8,12 @@
   "przyAi": "Ask the AI to explain a report or to help you set up events, but do not paste visitors' personal data into the chat. Paste aggregated numbers.",
   "prompty": [
     {
-      "slabo": "Explain my Google Analytics report.",
+      "slabo": "help me understand these numbers from Google Analytics",
       "lepiej": "I run a small company's site and I do not know analytics. Below I am pasting numbers from last month's Google Analytics report (users, sessions, traffic sources, most visited pages). Explain in plain language what each number means, and point out three things worth checking next. If a number is unclear without context, ask me for it.",
       "dlaczego": "The material, the level of knowledge and the request to ask about missing context give an explanation fitted to you."
     },
     {
-      "slabo": "What should I measure on the site?",
+      "slabo": "What is worth measuring on a renovation company's site?",
       "lepiej": "I have a site offering renovation services, with a quote request form. Help me decide what to measure in Google Analytics: list three to five events (for example submitting the form, clicking the phone number) and say what each is for. Add a reminder that I need a cookie consent box, and say what to ask the person who sets up the site.",
       "dlaczego": "The purpose of the site and the request for reasons give a short list of events instead of general knowledge."
     }

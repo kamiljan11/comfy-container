@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Jak pracujemy w Scrumie?",
+      "slabo": "Firma robi nam aplikację w Scrumie, co to dla mnie znaczy?",
       "lepiej": "Zamawiam aplikację u software house'u, który pracuje w Scrumie, a ja nie znam tych słów. Opisz prostym językiem, jak wygląda typowy sprint, które spotkania będą ze mną i ile mam na nie czasu poświęcić. Na końcu napisz, co ja jako zamawiający powinienem przygotować przed pierwszym sprintem. Najwyżej 10 zdań.",
       "dlaczego": "Opisujesz swoją rolę, więc dostajesz informację o własnych obowiązkach."
     },
     {
-      "slabo": "Czy Scrum jest dla nas?",
+      "slabo": "Lepszy Scrum czy stała cena, gdy klient ciągle zmienia zdanie?",
       "lepiej": "Mam firmę z pięcioma osobami i robimy aplikację dla klienta, który często zmienia zdanie. Porównaj w tabeli pracę w Scrumie z umową na sztywny zakres i sztywną cenę: kto ponosi ryzyko zmian, jak wygląda płatność i co widzę po drodze. Na końcu napisz, kiedy wybrałbyś którą.",
       "dlaczego": "Prosisz o porównanie z kryteriami, które są dla Ciebie ważne."
     }

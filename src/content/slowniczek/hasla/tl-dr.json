@@ -17,12 +17,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Streść mi to.",
+      "slabo": "zrób mi krótkie streszczenie oferty od dostawcy",
       "lepiej": "Jestem właścicielką małej firmy i dostałam od dostawcy 12-stronicową ofertę. Wklejam ją niżej. Zacznij od TL;DR w pięciu zdaniach, a potem wypisz osobno wszystkie terminy, kwoty i kary, bo na ich podstawie zdecyduję, czy podpisać. Pisz prostym językiem.",
       "dlaczego": "Prosisz o skrót i osobną listę rzeczy, które w skrócie łatwo zgubić."
     },
     {
-      "slabo": "Daj TL;DR tego artykułu.",
+      "slabo": "Streść mi ten raport w paru punktach przed spotkaniem.",
       "lepiej": "Mam dziś 10 minut przed spotkaniem z zarządem i muszę zrozumieć raport, który wkleję niżej. Napisz TL;DR w trzech punktach, a pod spodem dodaj dwa pytania, które warto zadać autorom raportu. Dobry wynik zmieści się na pół strony.",
       "dlaczego": "Podajesz powód i długość, więc skrót pasuje do sytuacji."
     }

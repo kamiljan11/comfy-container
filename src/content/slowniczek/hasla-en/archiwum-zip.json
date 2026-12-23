@@ -8,12 +8,12 @@
   "przyAi": "When AI prepares a project for download, it sometimes packs it into a ZIP. Unpack it into a separate folder. Do not open a ZIP from strangers, because a harmful file may be inside.",
   "prompty": [
     {
-      "slabo": "Send me everything.",
+      "slabo": "Give me all the website files in one package to download",
       "lepiej": "I want to download from you the whole set of files for my simple website. I own a shop and I do not program. Pack everything into one ZIP file if you can, and if you cannot, tell me how I can do it myself. At the end describe how to unpack it on a Windows computer.",
       "dlaczego": "You ask for a fallback plan and unpacking instructions, so you will not get stuck."
     },
     {
-      "slabo": "How do I send this by email?",
+      "slabo": "my photos are too big to email, will zipping them help?",
       "lepiej": "I have a folder with 40 product photos and I want to email it to a graphic designer, but the attachment is too big. Explain whether ZIP will help, given that the photos are already compressed, and give two other ways to send large files. Tell me what to pick for files around 300 MB.",
       "dlaczego": "You give numbers and ask for alternatives, so you get a realistic solution."
     }

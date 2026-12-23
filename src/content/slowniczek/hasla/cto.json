@@ -17,12 +17,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Przygotuj mnie do rozmowy.",
+      "slabo": "jutro rozmawiam z CTO wykonawcy, o co mam pytać?",
       "lepiej": "Jutro spotykam się z CTO software house’u, który ma zbudować naszą aplikację. Jestem właścicielem firmy handlowej i nie znam technologii. Ułóż 8 pytań o ryzyka, wybór technologii i koszty utrzymania oraz krótko wyjaśnij, po co każde. Dobry wynik pozwoli mi zrozumieć odpowiedzi.",
       "dlaczego": "Podajesz rolę i cel, więc pytania są zrozumiałe i do rozmowy."
     },
     {
-      "slabo": "Czy potrzebuję CTO?",
+      "slabo": "czy mój start-up potrzebuje kogoś od technologii na stałe?",
       "lepiej": "Prowadzę start-up z pomysłem na aplikację dla firm kurierskich i zamawiam budowę u zewnętrznej firmy. Nie mam w zespole nikogo technicznego. Wyjaśnij, co robi CTO, kiedy opłaca się go zatrudnić, a kiedy wystarczy konsultant na kilka godzin. Dobry wynik zawiera jedno zalecenie dla mojego przypadku.",
       "dlaczego": "Podajesz sytuację, więc dostajesz zalecenie, a nie definicję."
     }

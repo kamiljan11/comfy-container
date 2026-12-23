@@ -12,12 +12,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile to zajmie?",
+      "slabo": "Co znaczą story points w wycenie i kiedy będzie gotowe?",
       "lepiej": "Software house wycenia moje zadania w story points i nie wiem, co to dla mnie znaczy. Wyjaśnij prostym językiem, jak z punktów i velocity wynika termin. Dopisz, czego nie wolno z nich wyciągać (godziny, cena, ocena ludzi), i pięć pytań, które mogę zadać, żeby ocenić, czy ich szacunki są wiarygodne.",
       "dlaczego": "Dostajesz zarówno wyjaśnienie, jak i granice, czego nie wolno z niego wnioskować."
     },
     {
-      "slabo": "Oszacuj te zadania.",
+      "slabo": "przypisz punkty do tych zadań w naszej aplikacji",
       "lepiej": "Poniżej wklejam listę 8 zadań do naszej aplikacji. Przypisz każdemu punkty (1, 2, 3, 5, 8) według tego, jak duże jest względem innych, i do każdego dopisz jedno zdanie uzasadnienia. Zaznacz zadania, przy których brakuje informacji, bo ocenię je z zespołem.",
       "dlaczego": "Prosisz o wstępną propozycję, którą zespół może poprawić."
     }

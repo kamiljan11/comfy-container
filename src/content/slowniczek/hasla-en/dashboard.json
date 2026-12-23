@@ -7,12 +7,12 @@
   "przyAi": "AI can quickly draw a dashboard with tiles and charts, but you decide which numbers it shows and from what source. Describe the decision the dashboard should help with, and check a few values against the source data.",
   "prompty": [
     {
-      "slabo": "Make me a dashboard.",
+      "slabo": "Which bakery sales numbers are worth having on one screen?",
       "lepiej": "I run a bakery with two points of sale, and every week I type the sales into a spreadsheet. Suggest six numbers for one screen, for the owner, who looks at it for a minute in the morning. For each, say what decision it helps with and how often it should refresh. Leave out anything that looks good but serves no purpose.",
       "dlaczego": "You ask for numbers tied to decisions, so the dashboard is not just decoration."
     },
     {
-      "slabo": "A dashboard from my file.",
+      "slabo": "make me a page with charts from my sales file",
       "lepiej": "Below is a CSV export of the last three months of sales. Build a simple summary page: sales month over month, the five best products and a weekly chart. The data must stay on my computer. At the end, point out three things in the data that could be misleading, such as missing days.",
       "dlaczego": "You set the content and where the data stays, and you ask for warnings, so the result can be checked."
     }

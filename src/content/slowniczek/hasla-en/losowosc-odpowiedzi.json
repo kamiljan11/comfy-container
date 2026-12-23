@@ -8,12 +8,12 @@
   "przyAi": "The same question gives different answers because the model draws at random from fitting words. When a version doesn't suit you, ask for another. For important facts, compare several answers and treat differences as a warning.",
   "prompty": [
     {
-      "slabo": "A different answer every time.",
+      "slabo": "write me a few advertising slogans for a bakery",
       "lepiej": "I'm writing slogans for my bakery with the chat and I get something different each time, but I want to choose from a wider pool. Suggest ten slogans, each in a different tone: warm, funny, elegant. No more than eight words per slogan. I care about variety, not one variant.",
       "dlaczego": "You use the randomness by asking for many different variants at once."
     },
     {
-      "slabo": "I want it always the same.",
+      "slabo": "Why do you answer the same question differently and how can I limit that?",
       "lepiej": "I use a chat to summarize customer tickets in a fixed layout. Explain why answers differ for the same instruction, and write an instruction that gives the most repeatable result: a fixed template with three headings and at most two sentences under each.",
       "dlaczego": "A rigid template limits the effect of randomness, so the results are similar."
     }

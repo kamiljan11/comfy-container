@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy AI się na mnie obraziła?",
+      "slabo": "czemu mam wrażenie, że AI ma humory?",
       "lepiej": "Rozmawiam z AI codziennie i czasem mam wrażenie, że ma humory. Wyjaśnij w 5 zdaniach, dlaczego tak się wydaje i czego AI naprawdę nie odczuwa. Prostym językiem, bez żargonu.",
       "dlaczego": "Opisujesz problem i prosisz o prosty język, więc dostajesz wyjaśnienie dla laika."
     },
     {
-      "slabo": "Jak rozmawiać z dzieckiem o AI?",
+      "slabo": "Dziecko mówi, że AI to jego przyjaciel, jak mu to wytłumaczyć?",
       "lepiej": "Moje 9-letnie dziecko mówi, że AI jest jego przyjacielem. Podpowiedz, jak w 4 zdaniach wytłumaczyć mu, że AI pisze jak człowiek, ale nie czuje. Ton ciepły, bez straszenia.",
       "dlaczego": "Podajesz wiek i ton, więc odpowiedź jest dopasowana do odbiorcy."
     }

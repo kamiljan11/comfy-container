@@ -8,12 +8,12 @@
   "przyAi": "This mode spends a few minutes searching and builds a report that sounds confident. Open the key sources from the report and check whether they really say what the report claims.",
   "prompty": [
     {
-      "slabo": "Write about the e-commerce market in Poland.",
+      "slabo": "is it worth opening an online natural cosmetics store?",
       "lepiej": "I run a small natural cosmetics company and I am wondering whether to open an online store in Poland. Research this: what the market looks like, who has the biggest share, and what the typical entry costs are. A two-page report, divided into sections, with a link to the source next to every number. Separate what the data confirms from your own conclusions.",
       "dlaczego": "You give the situation, the goal and the form of the report, so the AI knows what sources to look for and how to show them."
     },
     {
-      "slabo": "Do research about insurance.",
+      "slabo": "Find me insurance for a one-person renovation business.",
       "lepiej": "I am looking for insurance for a one-person renovation business. Before you start searching, ask me up to five clarifying questions. Then collect the terms from the insurers' official websites, compare them in a table and mark what you could not find. I am deciding this week, so put a short summary at the top.",
       "dlaczego": "Questions before the start narrow the search, and the request to mark gaps limits made-up details."
     }

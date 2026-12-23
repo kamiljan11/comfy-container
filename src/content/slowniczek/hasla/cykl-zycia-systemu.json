@@ -11,12 +11,12 @@
   "poziom": 2,
   "prompty": [
     {
-      "slabo": "Ile kosztuje taka aplikacja?",
+      "slabo": "jakie koszty aplikacji dojdą po jej zbudowaniu? o co pytać wykonawcę?",
       "lepiej": "Planuję zamówić aplikację do obsługi zleceń w małej firmie i dostałem wycenę tylko na budowę. Przygotuj pytania do wykonawcy o cały cykl życia systemu: osobny roczny koszt hostingu, aktualizacji i poprawek oraz to, co stanie się z danymi, gdy kiedyś zrezygnuję. Zależy mi, żeby porównać ofertę z innymi, więc zapisz pytania w punktach.",
       "dlaczego": "Chcesz porównać oferty, więc pytania obejmują koszty po budowie."
     },
     {
-      "slabo": "Kiedy to będzie skończone?",
+      "slabo": "jakie są etapy robienia sklepu internetowego?",
       "lepiej": "Zlecam sklep internetowy i słyszę tylko „będzie gotowe niedługo”. Opisz etapy od analizy do utrzymania, w tabeli: etap, co powstaje, kto odpowiada i co ja muszę dostarczyć. Zależy mi, żeby zaplanować swój czas, więc użyj prostego języka.",
       "dlaczego": "Prosisz o tabelę z podziałem odpowiedzialności, więc widać swoje zadania."
     }

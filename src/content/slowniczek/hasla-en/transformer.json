@@ -7,12 +7,12 @@
   "przyAi": "A transformer lets a model analyze all the text you entered at once, but only within a limited window. In a very long conversation the model can lose earlier threads, so go back to the important points you agreed on and repeat them.",
   "prompty": [
     {
-      "slabo": "Explain the transformer to me.",
+      "slabo": "What is this transformer thing in language models?",
       "lepiej": "I am an analyst at a logistics company, not a programmer, and next week I am talking to a vendor about deploying a language model. Explain what a transformer and the attention mechanism are, in five sentences and with one example using a sentence from an invoice. At the end, say what follows from this for the length of documents we can paste.",
       "dlaczego": "You give the situation, the purpose of the talk and the shape of the answer, so you get usable knowledge and not a lecture."
     },
     {
-      "slabo": "Why is long text processed more slowly?",
+      "slabo": "why is AI so slow and expensive with long contracts?",
       "lepiej": "My team pastes 80-page contracts into a model, and the answers come slowly and cost a lot. Explain technically how the attention mechanism makes the cost grow with the length of the context, and propose three ways to lower the cost without losing meaning, with the drawback of each.",
       "dlaczego": "You describe a real problem, so the answer connects theory with a decision."
     }

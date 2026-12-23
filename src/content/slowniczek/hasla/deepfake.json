@@ -11,12 +11,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy to prawdziwe nagranie?",
+      "slabo": "czy ten film z lekarzem to deepfake, po czym poznać?",
       "lepiej": "Dostałem na telefon film, na którym znany lekarz poleca suplement, i mam wrażenie, że coś jest nie tak. Wymień, na co zwrócić uwagę, żeby rozpoznać deepfake: twarz, głos, ruch ust i źródło. Zależy mi na krótkiej liście pięciu rzeczy, które sprawdzę w minutę, prostym językiem.",
       "dlaczego": "Prosisz o listę do sprawdzenia, więc możesz z niej korzystać od ręki."
     },
     {
-      "slabo": "Jak się bronić przed oszustami?",
+      "slabo": "Jak ochronić mamę przed oszustami podrabiającymi głos?",
       "lepiej": "Mama dostaje telefony od osób, które podszywają się pod członków rodziny przy pomocy sztucznego głosu. Zależy mi, żeby umiała się zabezpieczyć. Napisz dla niej instrukcję na jedną stronę: jak rozpoznać oszusta, jakie pytanie zadać, żeby sprawdzić rozmówcę, i do kogo zadzwonić. Pisz prostym językiem, krótkimi zdaniami.",
       "dlaczego": "Odbiorca i forma są jasne, więc instrukcja nadaje się do wręczenia mamie."
     }

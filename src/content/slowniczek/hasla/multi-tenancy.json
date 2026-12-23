@@ -11,12 +11,12 @@
   "poziom": 3,
   "prompty": [
     {
-      "slabo": "Chcemy sprzedawać to wielu firmom.",
+      "slabo": "jak przerobić narzędzie dla jednej firmy, żeby służyło wielu?",
       "lepiej": "Jestem tech leadem. Nasze narzędzie do grafików działa dla jednej firmy, a chcemy je sprzedawać wielu. Opisz możliwe podejścia do multi-tenancy (wspólna baza z kolumną klienta, osobne schematy, osobne bazy) z plusami, minusami i kosztem dla stu klientów. Odpowiedz tabelą i zaleceniem.",
       "dlaczego": "Podajesz kontekst i skalę, więc dostajesz porównanie z rekomendacją."
     },
     {
-      "slabo": "Czy dane klientów są oddzielone?",
+      "slabo": "Skąd mam wiedzieć, że inne firmy nie zobaczą naszych danych?",
       "lepiej": "Kupuję od software housu system, z którego korzysta wiele firm. Zależy mi na pewności, że klient A nigdy nie zobaczy danych klienta B. Napisz pięć pytań o to, jak izolują dane, jak to testują i co się dzieje przy błędzie. Pytania pisz prostym językiem.",
       "dlaczego": "Prosisz o pytania weryfikujące mechanizm, nie o zapewnienie, że wszystko jest dobrze."
     }

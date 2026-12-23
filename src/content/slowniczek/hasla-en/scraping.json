@@ -8,12 +8,12 @@
   "przyAi": "An AI will quickly write a program that collects data from websites, but it will not judge whether you are allowed to. Before collecting, check the site's terms, copyright and GDPR, especially with personal data.",
   "prompty": [
     {
-      "slabo": "Download data from shop websites.",
+      "slabo": "write a program that checks prices in other shops",
       "lepiej": "I want to compare prices at three tool shops for my own market analysis. Write a simple program that once a day fetches the name and price of products from one category and saves them to a CSV file. Keep pauses between requests so the sites are not overloaded, and first check whether the shops offer an API. Explain in plain language how the program works.",
       "dlaczego": "You give the purpose, the scale and the reason for the pauses, so the code is polite to the sites and you know what it does."
     },
     {
-      "slabo": "Can I legally collect this?",
+      "slabo": "Is it allowed to collect company emails from websites for my list?",
       "lepiej": "I am considering a program that collects public email addresses and phone numbers from company websites to build a sales list. I am not a lawyer. List in general terms which issues need checking: the sites' terms, copyright, GDPR, consent to marketing contact. For each, say what to ask a lawyer. Note that this is not legal advice.",
       "dlaczego": "You ask for a list of questions for a lawyer, so the AI prepares you for the talk instead of pretending to settle the matter."
     }

@@ -12,12 +12,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Zrób mi aplikację.",
+      "slabo": "Jak zrobić umawianie wizyt przez formularz bez programisty?",
       "lepiej": "Prowadzę małą firmę sprzątającą i chcę, żeby klienci umawiali wizyty przez formularz, a zlecenia lądowały w jednej tabeli. Zastanów się, czy wystarczy narzędzie no-code, czy lepiej zamówić program. Porównaj obie opcje pod względem kosztu miesięcznego, czasu uruchomienia i ryzyka uzależnienia od platformy. Na końcu zarekomenduj jedną i napisz, co by tę rekomendację zmieniło.",
       "dlaczego": "Podajesz kryteria porównania, więc rekomendacja ma uzasadnienie."
     },
     {
-      "slabo": "Czy to się skaluje?",
+      "slabo": "Czy aplikacja z no-code wytrzyma tysiąc klientów?",
       "lepiej": "Moja aplikacja zbudowana w narzędziu no-code działa dla trzydziestu klientów, a planuję tysiąc. Wypisz, co w platformach tego typu najczęściej sprawia kłopot przy takim wzroście: limity, ceny, wydajność, eksport danych. Dla każdego punktu podaj, co sprawdzić w cenniku i regulaminie mojej platformy, zanim urosnę.",
       "dlaczego": "Prosisz o listę rzeczy do sprawdzenia we własnym cenniku, więc dostajesz plan zamiast ogólników."
     }

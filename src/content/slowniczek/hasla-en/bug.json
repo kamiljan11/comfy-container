@@ -8,12 +8,12 @@
   "przyAi": "When you want AI to fix a bug, tell it what you did, what you expected and what happened, and best of all attach the text of the error message. With only “it does not work” it guesses and may fix something completely different.",
   "prompty": [
     {
-      "slabo": "It does not work.",
+      "slabo": "the “Book now” button in my app does nothing, fix it",
       "lepiej": "In my booking app the 'Book now' button does nothing when clicked. I expect a confirmation and an email to the customer. Below I am pasting the form code and the message from the console. Find the cause, fix it and describe in two sentences what was wrong, so I understand why the fix works.",
       "dlaczego": "A description of expected and actual behavior plus data helps find the cause."
     },
     {
-      "slabo": "How do I report a bug?",
+      "slabo": "how do I describe a bug in the app so the company understands it?",
       "lepiej": "I found a bug in an app and I want to report it to a software house. Ask me the questions needed for a good report, then put the answers into a short description: steps to reproduce it, what I saw, what I expected, on what device. Eight sentences at most.",
       "dlaczego": "You ask for questions and a ready report in a set form."
     }

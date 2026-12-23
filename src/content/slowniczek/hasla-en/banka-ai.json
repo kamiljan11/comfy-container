@@ -8,12 +8,12 @@
   "przyAi": "The AI tools you build your work on are made by companies that depend on investors' money. It is worth having a plan B: keep your data outside the tool, do not tie your whole process to one provider, and expect changes in prices or rules.",
   "prompty": [
     {
-      "slabo": "Is AI a bubble?",
+      "slabo": "Is AI a bubble and is it going to burst soon?",
       "lepiej": "I have a small training company and I am wondering whether to buy a yearly subscription to an AI tool, because I keep reading about an AI bubble. Explain in plain language what a bubble in a market means, what the arguments are for it being a bubble and what the arguments are against. At the end give me three questions I should ask myself before buying. Answer in 200 words at most.",
       "dlaczego": "You give your own situation and ask for arguments from both sides, so you get an overview instead of one opinion."
     },
     {
-      "slabo": "What if that company goes under?",
+      "slabo": "What do we do if the company behind our AI tool folds?",
       "lepiej": "My whole team uses one AI tool and I worry that its provider could go under or raise prices sharply. Prepare a one-page checklist: what I should save and export, how to check alternatives, and how I will know it is time to switch tools.",
       "dlaczego": "You describe the risk and the format you expect, so the answer is an action plan, not generalities."
     }

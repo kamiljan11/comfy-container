@@ -15,12 +15,12 @@
   "poziom": 1,
   "prompty": [
     {
-      "slabo": "Czy ta wiadomość to spam?",
+      "slabo": "czy ten mail z propozycją współpracy jest bezpieczny?",
       "lepiej": "Dostałem mail od nieznanej firmy z ofertą „współpracy”, w którym jest link do pliku. Wklejam treść niżej bez adresów. Wskaż sygnały, że to spam lub próba wyłudzenia, i powiedz, co bezpiecznie zrobić: usunąć, zgłosić czy odpisać. Pisz krótko.",
       "dlaczego": "Podajesz materiał i prosisz o decyzję na końcu, więc dostajesz konkretny krok."
     },
     {
-      "slabo": "Napisz mailing do klientów.",
+      "slabo": "Napisz maila o promocji do klientów salonu fryzjerskiego",
       "lepiej": "Prowadzę salon fryzjerski i chcę wysłać klientom, którzy zapisali się na listę, informację o promocji. Napisz mail tak, żeby nie wyglądał jak spam: konkretny temat, krótko, link do wypisania się, bez wielkich liter i wykrzykników. Ton ma być ciepły, a mail nie dłuższy niż 120 słów.",
       "dlaczego": "Opisujesz odbiorców i wymagania, więc tekst jest dla ludzi, a nie dla filtra."
     }

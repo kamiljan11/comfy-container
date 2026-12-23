@@ -8,12 +8,12 @@
   "przyAi": "AI can help with checking, but it also makes things up and writes persuasively. When you ask it for facts, have it give sources and check them yourself. Be careful with images and recordings that fit a claim “too well.”",
   "prompty": [
     {
-      "slabo": "Is this true?",
+      "slabo": "is this fake? pasting a message about a change in the rules",
       "lepiej": "I got a message in a group chat about a supposed change in the rules, pasted below. I want to know if it could be a fake before I pass it on to my family. Point out what makes it suspicious (no source, emotional language, pressure to hurry) and tell me where I can check it myself in official sources. Do not decide for me if you are not sure.",
       "dlaczego": "You ask for warning signs and places to check, and the AI does not have to pretend it knows the answer."
     },
     {
-      "slabo": "Write a post saying this works.",
+      "slabo": "write a post about our association's new campaign",
       "lepiej": "I run the website of a local association and want to write a post about a new campaign. Use only the facts I give below, and mark the places where I am missing a date or a number instead of guessing. The post should be about 800 characters, in a calm tone. That way we will not publish anything we cannot confirm.",
       "dlaczego": "You limit the AI to the given facts, so it does not add a convincing invention."
     }
