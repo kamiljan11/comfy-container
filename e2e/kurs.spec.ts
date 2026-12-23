@@ -1109,6 +1109,8 @@ test.describe("phone", () => {
     const bot = page.locator(".kurs-bot");
     await expect(bot).toHaveAttribute("data-shown", "");
     await expect(page.locator(".kurs-bot-say")).toContainText("napisz", { timeout: 4000 });
+    // it jumps in (kurs-bot-jump) and on a slow machine already speaks on the way: measure where it lands
+    await bot.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const box = await bot.boundingBox();
     const view = page.viewportSize()!;
     expect(box!.y + box!.height).toBeLessThanOrEqual(view.height);
