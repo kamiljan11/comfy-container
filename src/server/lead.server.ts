@@ -13,6 +13,7 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { generateText } from "ai";
 import { getRequestHeader } from "@tanstack/react-start/server";
+import { isCut, MODEL, MODEL_SETTINGS } from "./model";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
 import {
   createResend,
@@ -21,7 +22,6 @@ import {
   type Resend,
 } from "./resendContacts.server";
 
-const MODEL = "claude-haiku-4-5-20251001";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Input caps — keep the brief prompt small and the lead email readable, and
@@ -128,7 +128,13 @@ async function buildBrief(transcript: LeadMessage[], message: string): Promise<s
           content: `Visitor message:\n${message}\n\nChat so far:\n${convo || "(none)"}`,
         },
       ],
+      ...MODEL_SETTINGS,
     });
+    // half a brief could lose the part that matters; the message and the chat are in the mail anyway
+    if (isCut(res.finishReason)) {
+      console.warn("[lead] AI brief cut, sending without it", { finishReason: res.finishReason });
+      return "";
+    }
     return (res.text || "").trim();
   } catch (err) {
     console.warn("[lead] AI brief failed, sending without it", { error: String(err) });

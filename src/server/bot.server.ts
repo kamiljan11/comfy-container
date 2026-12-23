@@ -9,9 +9,9 @@ import { generateText } from "ai";
 import { type Lang } from "../i18n";
 import { CONTACT } from "../lib/social";
 import { systemPrompt } from "./bot.prompt";
+import { isCut, MODEL, MODEL_SETTINGS } from "./model";
 import { createLimiter } from "./rateLimit";
 
-const MODEL = "claude-haiku-4-5-20251001";
 /** For the whole call, retries included; after that the visitor gets the polite fallback. */
 const TIME_LIMIT_MS = 25_000;
 
@@ -28,10 +28,14 @@ export type BotMessage = { role: "user" | "assistant"; content: string };
 export type BotError = "unconfigured" | "empty" | "prompt-error" | "api-error";
 export type BotResult = { ok: true; text: string } | { ok: false; error: BotError };
 
+// Closing tags of any name, and the opening tags a model is likely to write.
+const HTML_TAG =
+  /<\/[a-z][a-z0-9_-]*\s*>|<(?:p|div|span|b|i|u|em|strong|a|ul|ol|li|sup|sub|code|h[1-6]|answer|response|thinking|reasoning)(?:\s[^<>]*)?\/?>/gi;
+
 /**
  * The chat bubble renders raw text, so any markdown the model emits shows up as
- * literal `**asterisks**`. The system prompt forbids it; this makes it true
- * regardless of whether the model obeys.
+ * literal `**asterisks**`, and so does a stray HTML tag. The system prompt forbids
+ * both; this makes it true regardless of whether the model obeys.
  */
 function plain(s: string): string {
   return s
@@ -41,6 +45,8 @@ function plain(s: string): string {
     .replace(/(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])/g, "$1") // italic
     .replace(/(?<![\w_])_(?!\s)([^_\n]+?)(?<!\s)_(?![\w_])/g, "$1") // italic, underscores
     .replace(/`([^`\n]+)`/g, "$1") // inline code
+    .replace(/<\/?br\s*\/?>/gi, "\n") // line breaks written as HTML, "</br>" too
+    .replace(HTML_TAG, "") // other tags; "<name>" or "a < b" stay
     .replace(/^\s{0,3}#{1,6}\s+/gm, "") // headings
     .replace(/^\s{0,3}[-*+]\s+/gm, "") // bullets
     .replace(/^\s{0,3}>\s?/gm, "") // block quotes
@@ -72,6 +78,12 @@ const PAUSE: Record<Lang, string> = {
 const UNSURE: Record<Lang, string> = {
   en: `I am not certain — reach Kamil at ${CONTACT.email}.`,
   pl: `Nie mam na to pewnej odpowiedzi. Napisz do Kamila: ${CONTACT.email}.`,
+};
+
+/** Under an answer that stopped in the middle, so it does not read as the whole one. */
+const CUT: Record<Lang, string> = {
+  en: `The answer was cut off here. For the rest, write to Kamil: ${CONTACT.email}.`,
+  pl: `Odpowiedź urwała się w tym miejscu. Po resztę napisz do Kamila: ${CONTACT.email}.`,
 };
 
 /** The page keeps its language in the address (?lang=, src/hooks/useLang.ts). Pure. */
@@ -122,8 +134,15 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
       system,
       messages: clean,
       timeout: TIME_LIMIT_MS,
+      ...MODEL_SETTINGS,
     });
     const text = plain(res.text || "");
+    if (text && isCut(res.finishReason)) {
+      console.warn("[bot] answer cut", { finishReason: res.finishReason });
+      // a half written follow-up line would show as prose above the note
+      const body = text.replace(/\n?\s*SUGGESTED:[^\n]*$/i, "").trim();
+      return { ok: true, text: body ? `${body}…\n\n${CUT[lang]}` : CUT[lang] };
+    }
     return { ok: true, text: text || UNSURE[lang] };
   } catch (error) {
     console.error("[bot] no answer", failure(error));

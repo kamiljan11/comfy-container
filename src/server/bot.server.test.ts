@@ -23,6 +23,7 @@ const { pageLang, runBot, BOT_MAX_PER_HOUR } = await import("./bot.server");
 const { systemPrompt } = await import("./bot.prompt");
 
 const { CONTACT } = await import("../lib/social");
+const { MODEL, MODEL_SETTINGS } = await import("./model");
 
 const reply = (text: string) => generateText.mockResolvedValueOnce({ text });
 
@@ -106,6 +107,49 @@ describe("runBot", () => {
         "end",
       ].join("\n"),
     });
+  });
+
+  it("never shows the visitor an HTML tag, and leaves other angle brackets alone", async () => {
+    reply("One<br>two<br />three <b>bold</b> <answer>x</answer>\nSUGGESTED: a | b\n</br>");
+    expect(await runBot([{ role: "user", content: "q" }])).toEqual({
+      ok: true,
+      text: "One\ntwo\nthree bold x\nSUGGESTED: a | b",
+    });
+    reply("a < b, <your name>, Array<string>");
+    expect(await runBot([{ role: "user", content: "q" }])).toEqual({
+      ok: true,
+      text: "a < b, <your name>, Array<string>",
+    });
+  });
+
+  it("sends the settings of the model and no sampling parameters", async () => {
+    reply("ok");
+    await runBot([{ role: "user", content: "q" }]);
+    const arg = generateText.mock.calls[0][0];
+    expect(arg).toMatchObject({ model: { model: MODEL }, ...MODEL_SETTINGS });
+    for (const key of ["temperature", "topP", "topK"]) expect(arg).not.toHaveProperty(key);
+  });
+
+  it.each([
+    ["", "length", `The answer was cut off here. For the rest, write to Kamil: ${CONTACT.email}.`],
+    [
+      "https://kamiljan.com/?lang=pl",
+      "content-filter",
+      `Odpowiedź urwała się w tym miejscu. Po resztę napisz do Kamila: ${CONTACT.email}.`,
+    ],
+  ])("does not show a cut answer as complete (page %s)", async (referer, finishReason, note) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    header.referer = referer;
+    generateText.mockResolvedValueOnce({ text: "He built\nSUGGESTED: wh", finishReason });
+    expect(await runBot([{ role: "user", content: "my secret plan" }])).toEqual({
+      ok: true,
+      text: `He built…\n\n${note}`,
+    });
+    generateText.mockResolvedValueOnce({ text: "SUGGESTED: wh", finishReason });
+    expect(await runBot([{ role: "user", content: "q" }])).toEqual({ ok: true, text: note });
+    expect(warn.mock.calls[0]).toEqual(["[bot] answer cut", { finishReason }]);
+    header.referer = "";
+    warn.mockRestore();
   });
 
   it("leaves snake_case, 2*3*4 and lone asterisks alone", async () => {

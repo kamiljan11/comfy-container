@@ -26,5 +26,12 @@ can't be confirmed from the repo alone. If it is set, this is a second live paid
 consumer beyond `mas-warsztat-app` and should be reflected wherever that's tracked.
 
 **Pulapki dla przyszlego siebie:** Don't reintroduce `@ai-sdk/google` here from an old brief or
-memory note — the live code is Anthropic. `MODEL` is a literal string in both `bot.server.ts` and
-`lead.server.ts`; a future model bump means editing both.
+memory note — the live code is Anthropic. The model and its settings live in
+`src/server/model.ts` only (amendment below).
+
+## Zmiana 2026-12-23: Claude Haiku 5.5, jedno miejsce
+
+`claude-haiku-5-5` zamiast `claude-haiku-4-5`: nastepca wskazany przez Anthropic, tanszy za token, a w probie 12 pytan czatu
+odpowiadal krocej i bez bledow w faktach. Model, effort `low` i limit 4000 tokenow wyjscia (obejmuje myslenie modelu) stoja
+w `src/server/model.ts`. Ten model odrzuca `temperature`, `top_p` i `top_k`. `@ai-sdk/anthropic` 3.0.107 go nie zna z nazwy
+i przy braku `maxOutputTokens` przyjmuje 128000; jawny limit to zalatwia.
