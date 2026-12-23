@@ -179,7 +179,6 @@ describe("addresses", () => {
       ...Object.values(SOCIAL),
       CONTACT.whatsapp,
       "journeyiceland.is",
-      "github.com/kamiljan11/code-reading-quest",
       // demo sites, named only so that the chat stops calling them client sites
       "cars.reykjawwwik.is",
       "tours.reykjawwwik.is",
@@ -206,7 +205,7 @@ describe("addresses", () => {
         : !ALLOWED.has(a),
     );
     // code names that only look like addresses
-    expect(unknown.filter((a) => !["Boot.dev", "fal.ai"].includes(a))).toEqual([]);
+    expect(unknown.filter((a) => a !== "fal.ai")).toEqual([]);
   });
 
   it("reaches Kamil the way /cv and the contact pages do", () => {
@@ -233,6 +232,10 @@ describe("sentences agreed with the owner", () => {
     const roles = CV_CONTENT.en.openTo.replace(/\.$/, "").split(" · ");
     expect(PROMPT).toContain(`Open to, as on his CV: ${roles.join(", ")}.`);
     expect(PROMPT).not.toMatch(/Head of AI|Founding operator|co-founding|full-time or contract/i);
+  });
+
+  it("does not say that he practises reading code (withdrawn by Kamil on 2026-12-23)", () => {
+    expect(PROMPT).not.toMatch(/code[- ]reading|Boot\.dev|predict-then-verify/i);
   });
 });
 

@@ -5,6 +5,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /kurs program: the descriptions are questions, like the lesson titles (Kamil 2026-12-23, to match his course notes): the names of the 62 films, the line on what you get from each lesson (now "Po lekcji znasz odpowiedź:") and the summaries of the four parts. The facts are the same. The course notes and films.json still hold the old film names.
+- Chat and `/claude`: they no longer say that Kamil practises reading code every day; the case study about that programme stays.
 - /slowniczek/mapa: smooth, also on a weaker computer. The moving map is drawn on a canvas (at rest it is the same drawing as before), resting the mouse on a point no longer redraws every point, and a device that does not keep up first loses the web of links during motion and only then the motion itself. The first swing waits until the reader reaches the map. Fix: a browser window that was covered by another one was taken for a slow device, and the map stood still until a reload.
 - /slowniczek/mapa: names no longer cover each other. A name takes a free place around its point, and one with no room is left out until you zoom in (the card lists every linked entry). Names have the same readable size on every screen and zoom step, and zooming in names more entries. On a phone the names of linked entries show without zooming.
 - /slowniczek: the install button no longer disappears when the browser offers no install dialog (Firefox, a dialog refused earlier, the app already installed): it then shows the steps through the browser's menu. It is on the map page too, and the map is stored for offline reading without having been opened first.
