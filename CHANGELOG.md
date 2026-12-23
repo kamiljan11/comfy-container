@@ -5,6 +5,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Chat: at most 15 questions in ten minutes from one address; the shared cap of 200 an hour stays behind it. Past either one the visitor gets the same short polite sentence with the e-mail address. The privacy policy now names the chat next to the form.
+- Forms and chat: the server forgets an IP address ten minutes after the last request it counted, as the privacy policy says. Until now it stopped counting then, but kept the address until a restart or 5000 newer ones.
 - /kurs program: the descriptions are questions, like the lesson titles (Kamil 2026-12-23, to match his course notes): the names of the 62 films, the line on what you get from each lesson (now "Po lekcji znasz odpowiedź:") and the summaries of the four parts. The facts are the same. The course notes and films.json still hold the old film names.
 - Chat and `/claude`: they no longer say that Kamil practises reading code every day; the case study about that programme stays.
 - /slowniczek/mapa: smooth, also on a weaker computer. The moving map is drawn on a canvas (at rest it is the same drawing as before), resting the mouse on a point no longer redraws every point, and a device that does not keep up first loses the web of links during motion and only then the motion itself. The first swing waits until the reader reaches the map. Fix: a browser window that was covered by another one was taken for a slow device, and the map stood still until a reload.
