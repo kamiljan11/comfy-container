@@ -116,12 +116,17 @@ describe("runBot", () => {
     });
   });
 
-  it("falls back to a contact line when the model returns nothing", async () => {
+  it.each([
+    ["", `I am not certain — reach Kamil at ${CONTACT.email}.`],
+    [
+      "https://kamiljan.com/?lang=pl",
+      `Nie mam na to pewnej odpowiedzi. Napisz do Kamila: ${CONTACT.email}.`,
+    ],
+  ])("gives a contact line when the model returns nothing (page %s)", async (referer, text) => {
+    header.referer = referer;
     reply("   ");
-    expect(await runBot([{ role: "user", content: "q" }])).toEqual({
-      ok: true,
-      text: `I am not certain — reach Kamil at ${CONTACT.email}.`,
-    });
+    expect(await runBot([{ role: "user", content: "q" }])).toEqual({ ok: true, text });
+    header.referer = "";
   });
 
   describe("a failing model call", () => {

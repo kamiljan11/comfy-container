@@ -3,7 +3,7 @@
 // lost sentence does.
 import { describe, expect, it } from "vitest";
 import { T } from "../i18n";
-import { hero, plannedLessons, START_LESSONS } from "../content/kurs/pl";
+import { CTA, hero, plannedLessons, START_LESSONS } from "../content/kurs/pl";
 import { AREAS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT } from "../data/cv";
@@ -18,6 +18,7 @@ import {
   LINKEDIN,
   milestoneLines,
   openToRoles,
+  partnerLine,
   postLines,
   projectLines,
   REACH,
@@ -198,12 +199,11 @@ describe("siteLines", () => {
     expect(all()).toContain(`- ${AREAS.en[0].navLabel} (/obszary/${AREAS.en[0].slug})`);
   });
 
-  it("tells the paid course from the free guide", () => {
+  it("quotes the state of the course from its page, and tells it from the free guide", () => {
     expect(all()).toContain(
-      "- kamiljan.com/kurs: Kamil's own paid course about Claude, not open yet; the page takes sign-ups for the waitlist. " +
+      `- kamiljan.com/kurs: Kamil's own course about Claude. What the page says about its state, price and date (in Polish): "${hero.status}" The button on the page: "${CTA}". ` +
         `Planned: ${String(START_LESSONS)} lessons at the start, ${String(plannedLessons())} in the whole plan. ` +
         "Every lesson and video is recorded in Polish. " +
-        `Its status in the words of the page (Polish): "${hero.status}" ` +
         "It is a different thing from the free guide with a film on the blog (kamiljan.com/blog/claude-od-zera-darmowy-kurs).",
     );
     expect(all().filter((l) => l.startsWith("- kamiljan.com/kurs"))).toHaveLength(1);
@@ -227,6 +227,11 @@ describe("the small ones", () => {
       "email hello@kamiljan.com or WhatsApp +354 8888901 (wa.me/3548888901)",
     );
     expect(LINKEDIN).toBe("linkedin.com/in/kamiljan11");
+  });
+
+  it("names the partner in the words of the homepage", () => {
+    expect(partnerLine()).toBe(`- ${T.en.hero.partner}`);
+    expect(partnerLine()).toContain("CetusPro");
   });
 
   it("gives only the facts asked for, one line each", () => {

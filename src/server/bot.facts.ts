@@ -13,7 +13,15 @@ import { POSTS, type Post } from "../data/posts";
 import { HOME_PROJECTS, PROJECTS, type Project } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
-import { hero, later, levels, plannedLessons, polishOnly, START_LESSONS } from "../content/kurs/pl";
+import {
+  CTA,
+  hero,
+  later,
+  levels,
+  plannedLessons,
+  polishOnly,
+  START_LESSONS,
+} from "../content/kurs/pl";
 import { CONTACT, SOCIAL } from "../lib/social";
 
 const SITE = "kamiljan.com";
@@ -133,10 +141,9 @@ export function postLines(today: string, posts: readonly Post[] = POSTS): string
 
 function courseLine(): string {
   return line(
-    `${SITE}/kurs: Kamil's own paid course about Claude, not open yet; the page takes sign-ups for the waitlist.`,
+    `${SITE}/kurs: Kamil's own course about Claude. What the page says about its state, price and date (in Polish): "${hero.status}" The button on the page: "${CTA}".`,
     `Planned: ${String(START_LESSONS)} lessons at the start, ${String(plannedLessons(levels, later))} in the whole plan.`,
     polishOnly.en.text.split(". ")[0] + ".",
-    `Its status in the words of the page (Polish): "${hero.status}"`,
     `It is a different thing from the free guide with a film on the blog (${SITE}/blog/claude-od-zera-darmowy-kurs).`,
   );
 }
@@ -164,6 +171,9 @@ export function siteLines(today: string): string {
     postLines(today),
   ].join("\n");
 }
+
+/** Who joins when a project is bigger, in the words of the homepage. */
+export const partnerLine = () => line(T.en.hero.partner);
 
 /** The one way to hand a visitor over; canonical answers end with it. */
 export const REACH = `${CONTACT.email} or WhatsApp ${CONTACT.whatsapp}`;

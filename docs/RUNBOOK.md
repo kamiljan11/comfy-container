@@ -98,10 +98,12 @@ Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych 
   i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
   `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
   bez niego.
-- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez gotowa odpowiedz o pracy w
-  `src/components/ChatBot.tsx`; jest pisana recznie i zaden test jej nie porownuje.
+- **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez pierwsza gotowa odpowiedz
+  w `src/lib/chatTexts.ts` (PL i EN); czerwony `chatTexts.test.ts` poda, czego brakuje.
 - **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`
   i ustaw `checked` na dzis. Nie da sie potwierdzic = usun wpis; czat powie wtedy, ze nie wie.
+  Dwa wpisy sa kopia tekstu strony: `consultation` powtarza /kontakt (`src/routes/kontakt.tsx`, `ConsultForm.tsx`, porownuje
+  je test), `bigger-team` odpowiedzi na stronach /obszary (`src/data/areas.ts`, bez testu). Zmieniasz strone = zmien wpis.
 - **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
 
 **Recznie w `bot.prompt.ts` zostaja** gotowe pytania i odpowiedzi (CANONICAL ANSWERS) oraz sekcje DOMAINS, HOW HE BUILDS,

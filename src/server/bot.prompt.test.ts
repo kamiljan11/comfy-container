@@ -263,7 +263,9 @@ describe("what the chat must not say", () => {
       "HARD-BLOCKED",
       "deal, contract, salary, rate, or revenue figures",
       "Never state a headcount for CetusPro",
-      "Never name the client company",
+      "never name the client company",
+      "never call it a client site",
+      "never state a current star rating",
       "self-employed AI engineering work: describe the work, never name them",
       "Never claim Icelandic fluency",
       "LENGTH IS A HARD LIMIT",
@@ -278,6 +280,14 @@ describe("what the chat must not say", () => {
 });
 
 describe("hand-written facts", () => {
+  it("the copy about the consultation follows /kontakt and its form", () => {
+    const page = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+    const text = chatFacts.facts.find((f) => f.id === "consultation")?.text;
+    expect(text).toMatch(/free consultation takes thirty minutes.*within one working day/);
+    expect(page("../routes/kontakt.tsx")).toContain("FREE CONSULTATION · 30 MIN");
+    expect(page("../components/ConsultForm.tsx")).toContain("within one working day");
+  });
+
   it("each has a source and a day it was checked, and reaches the prompt", () => {
     for (const f of chatFacts.facts) {
       expect(f.source).not.toBe("");
@@ -287,7 +297,8 @@ describe("hand-written facts", () => {
   });
 
   it("carry no rule: a fact can be withdrawn, a rule must stay (it belongs in bot.prompt.ts)", () => {
-    for (const f of chatFacts.facts) expect(f.text).not.toMatch(/\b(never|do not|must not)\b/i);
+    for (const text of [...chatFacts.facts.map((f) => f.text), ...PROJECTS.map((p) => p.note)])
+      expect(text).not.toMatch(/\b(never|do not|must not)\b/i);
   });
 
   it("every section of claims written by hand is registered with a date", () => {

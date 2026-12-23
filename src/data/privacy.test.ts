@@ -43,7 +43,7 @@ describe("privacy policy", () => {
   });
 
   it("says the chat history lives in sessionStorage, as the chat does", () => {
-    expect(src("../components/ChatBot.tsx")).toContain("sessionStorage.setItem");
+    expect(src("../lib/chatStore.ts")).toContain("sessionStorage.setItem");
     expect(text("pl")).toContain("sessionStorage");
   });
 

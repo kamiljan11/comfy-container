@@ -68,6 +68,12 @@ const PAUSE: Record<Lang, string> = {
   pl: `Dostaję teraz dużo pytań, więc robię krótką przerwę. Kamil chętnie odpowie sam: ${CONTACT.email}.`,
 };
 
+/** For an empty reply of the model. */
+const UNSURE: Record<Lang, string> = {
+  en: `I am not certain — reach Kamil at ${CONTACT.email}.`,
+  pl: `Nie mam na to pewnej odpowiedzi. Napisz do Kamila: ${CONTACT.email}.`,
+};
+
 /** The page keeps its language in the address (?lang=, src/hooks/useLang.ts). Pure. */
 export function pageLang(referer: string | null | undefined): Lang {
   return /[?&]lang=pl(?:[&#]|$)/.test(referer ?? "") ? "pl" : "en";
@@ -92,10 +98,11 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
   if (!clean.length) return { ok: false, error: "empty" };
 
   const now = Date.now();
+  const lang = pageLang(getRequestHeader("referer"));
   if (!everybody.hit("all", now)) {
     console.warn("[bot] rate-limited: hourly cap");
     // a normal answer, not an error: for an error the chat says that something is broken
-    return { ok: true, text: PAUSE[pageLang(getRequestHeader("referer"))] };
+    return { ok: true, text: PAUSE[lang] };
   }
 
   let system: string;
@@ -117,7 +124,7 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
       timeout: TIME_LIMIT_MS,
     });
     const text = plain(res.text || "");
-    return { ok: true, text: text || `I am not certain — reach Kamil at ${CONTACT.email}.` };
+    return { ok: true, text: text || UNSURE[lang] };
   } catch (error) {
     console.error("[bot] no answer", failure(error));
     return { ok: false, error: "api-error" };
