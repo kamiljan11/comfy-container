@@ -1,0 +1,22 @@
+{
+  "slug": "podpis-elektroniczny",
+  "haslo": "electronic signature",
+  "inaczej": ["e-signature", "eSignature"],
+  "krotko": "A way to sign a document electronically; the stronger kinds tie the signature to a specific person and to the content of the file.",
+  "dluzej": "EU law (eIDAS) distinguishes three kinds: simple, advanced and qualified. A qualified signature requires a special certificate issued by a trusted provider and has the same legal effect as a handwritten signature across the whole EU. In Poland, dealings with government offices also use the trusted signature from the Trusted Profile (Profil Zaufany). Many contracts between companies can be concluded without any special signature. It matters where a law or the contract requires written or electronic form.",
+  "poCo": "You know a signature is not one single thing, and you can ask the contractor what kind your contract needs.",
+  "przyAi": "AI can explain the differences between kinds of signature, but it does not sign for you. When a document involves a lot of money, check the required kind of signature with a lawyer.",
+  "prompty": [
+    {
+      "slabo": "How do I sign a contract online?",
+      "lepiej": "I am signing a website contract with a software house in another city and I want to do it without printing. Explain in plain language the difference between a simple, advanced and qualified signature and the Polish trusted signature, and when each is enough in a contract between two companies. Add questions I should ask a lawyer before choosing.",
+      "dlaczego": "You ask for the differences and for questions to a lawyer, so you get a map, not a ready verdict."
+    },
+    {
+      "slabo": "Is a signature from a scan valid?",
+      "lepiej": "The contractor sent a contract as a PDF and asks me to sign it and send back a scan. Describe what validity of the contract really means in this situation, how a scanned signature differs from an electronic signature, and what risk comes from not having a qualified signature. Write for a non-technical person and mark what depends on the type of contract.",
+      "dlaczego": "You ask for the risk and for what depends on the contract type, so the answer is not flattened to yes or no."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "uptime",
+  "haslo": "uptime",
+  "inaczej": ["availability", "the nines"],
+  "krotko": "The share of time a service is up and usable, usually counted over a month or a year.",
+  "dluzej": "Uptime is the time a service is running divided by the whole observation time, given as a percentage. For 99.9%, an outage can last about 43 minutes in a 30-day month. For 99% it is already over 7 hours, even though the two numbers sound alike. It is worth settling what counts as unavailability, who measures it and how, and whether planned outages are excluded. Hosting uptime usually does not cover bugs in the program itself.",
+  "poCo": "You convert promised percentages into minutes and know whether an offer protects you.",
+  "przyAi": "When you draft requirements or a contract with AI, ask it to convert the availability percentage into minutes of outage. A higher percentage usually means more expensive maintenance, so you choose the level with the contractor, and AI only helps you calculate it.",
+  "prompty": [
+    {
+      "slabo": "What is 99.5%?",
+      "lepiej": "I run an online store and my hosting provider promises 99.5% availability per month. Convert it to minutes of possible outage per month and per day. Then tell me whether an outage on Black Friday counts the same as one at night, and what to ask the provider to find out.",
+      "dlaczego": "You get numbers and questions, not just an explanation of percentages."
+    },
+    {
+      "slabo": "Draft a clause on availability.",
+      "lepiej": "I am ordering an appointment booking program that dozens of people will use every day. Help me write a simple availability clause for a conversation with the contractor: what percentage, how it is measured, what does not count (for example planned outages) and what happens if it is not met. Explain each item in one sentence.",
+      "dlaczego": "You ask for all the elements of the clause, so nothing slips by at signing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Availability is measured by checking from outside at intervals, so short outages can slip through. A system that depends on several services has availability no higher than the weakest of them."
+    }
+  ]
+}

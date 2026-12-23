@@ -1,0 +1,22 @@
+{
+  "slug": "automatyzacja-procesow",
+  "haslo": "process automation",
+  "inaczej": ["RPA", "Robotic Process Automation", "workflow automation"],
+  "krotko": "Telling software to do the repeatable tasks that someone used to do by hand.",
+  "dluzej": "If you copy data between email, a spreadsheet and a system at work, that process can be automated. Tools like n8n do it by connecting apps through their APIs. RPA programs (software robots) click through screens the way a person does. This is often simpler and cheaper than writing your own app.",
+  "poCo": "Before you commission an app, ask whether a simple automation would solve the problem. It saves weeks of work and budget.",
+  "przyAi": "AI can be one step in an automation, for example reading emails and sorting them. Start by describing the steps you do by hand today. Some steps are best left to fixed rules, not AI.",
+  "prompty": [
+    {
+      "slabo": "What can I automate?",
+      "lepiej": "I run a small business and every week I retype orders from email into a spreadsheet. Lay out the process step by step and point out which steps a tool like n8n can automate and which still need a person. Format: table.",
+      "dlaczego": "You describe a specific process, so you get a plan, not generalities."
+    },
+    {
+      "slabo": "App or automation?",
+      "lepiej": "A software company proposes building an app to handle orders. List the arguments for and against it compared with a simple automation. I care about cost, time to launch and later maintenance. No more than 8 points.",
+      "dlaczego": "You give criteria for the comparison, so you get a useful result."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "bash",
+  "haslo": "Bash",
+  "inaczej": ["Bourne Again Shell"],
+  "krotko": "A shell and command language in the terminal, popular on Linux, in which you can also write short scripts that automate work.",
+  "dluzej": "Bash is a shell, a program in the terminal that reads the command you type and runs the matching program. You can save the same commands in a file (usually ending in .sh) to make a script that runs them one by one and can run automatically at a set time. Bash is good at chaining ready-made programs: for example copying files, processing text or starting a backup. For more complex logic, Python is usually better, because Bash scripts easily break on unusual file names.",
+  "poCo": "When AI gives you a command “in bash” or a .sh file, you know where to run it. You also know it is worth asking what it will do, because bash runs commands without asking for permission.",
+  "przyAi": "An AI agent with terminal access runs bash commands on its own, including ones that delete files. Read what it plans to run, and on important data tell it to first describe the effect or show a dry run with no changes.",
+  "prompty": [
+    {
+      "slabo": "Write a bash script for backups.",
+      "lepiej": "I have a Linux computer that hosts my website and I want to copy the folder with customer files to a separate disk every day at 3:00. Write a Bash script that does this, adds the date to the name of the copy and deletes copies older than 14 days. Explain each line in plain language and show how to run it first on a test folder. I do not program.",
+      "dlaczego": "You give the schedule and the deletion rules and ask for a test run, so the script will not delete anything by accident."
+    },
+    {
+      "slabo": "What does this command do?",
+      "lepiej": "I got a command from AI to paste into the terminal and I am afraid it will delete something. I am pasting it below. Break it into parts, write one sentence on what each part does, and tell me plainly whether any of them can delete or overwrite files. If so, suggest a safer version to try on a test folder.",
+      "dlaczego": "You ask for a breakdown and a warning about the effects before running anything."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A script ends with an exit code (0 means success), and automations, for example in CI/CD, rely on it. It is worth starting a script with settings that stop it at the first error (set -euo pipefail)."
+    }
+  ]
+}

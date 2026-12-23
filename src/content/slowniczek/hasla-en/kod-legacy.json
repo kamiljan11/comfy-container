@@ -1,0 +1,22 @@
+{
+  "slug": "kod-legacy",
+  "haslo": "legacy code",
+  "inaczej": ["legacy system", "inherited code"],
+  "krotko": "Old code that still runs and is needed, but few people understand it and few want to change it.",
+  "dluzej": "Code is called legacy when it cannot be changed safely, because people, tests and documentation are missing. Age is only one of the causes. Such code has often been running for years and handles an important process, so any change risks a failure no one notices. A team first works out what the code does (from reading it, logs and the program's behavior), wraps it in tests and only then changes it. This is why an estimate for rewriting or extending such a system includes time for discovery and has a wide range.",
+  "poCo": "You understand why a software company prices the discovery of an old system separately, and why “let's rewrite it from scratch” can be risky.",
+  "przyAi": "AI can explain a piece of old code and write tests for it, but it may guess wrong about why something was done. Ask for an explanation that points to lines, and check it against data from real use.",
+  "prompty": [
+    {
+      "slabo": "What does this old code do?",
+      "lepiej": "I inherited an order system written about ten years ago in PHP, with no documentation. I am pasting one file (about 200 lines). Explain in plain language what it does and what data it reads and changes, and list the places where you are not sure why something was done. Do not change anything, I only want to understand it.",
+      "dlaczego": "You ask for understanding and for doubts to be named, so you won't get confident guesses."
+    },
+    {
+      "slabo": "Let's rewrite it from scratch.",
+      "lepiej": "A software company estimated six months to rewrite our old booking system from scratch. I am a business owner, not a programmer. Prepare the risk questions I should ask them: what happens to the data, how they will check that the new system does the same thing, whether it can be done in stages. For each one, add how I will recognize a good answer.",
+      "dlaczego": "You ask for questions together with a criterion for a good answer, so the talk with the contractor is concrete."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "mcp",
+  "haslo": "MCP",
+  "inaczej": ["Model Context Protocol"],
+  "krotko": "A standard that lets AI use external tools and data.",
+  "dluzej": "MCP, or Model Context Protocol, is a common way of connecting tools to AI. An MCP server is a small program that gives the AI, for example, a mailbox, a calendar or a database as a set of tools. The model picks a tool, the chat app runs it and the result comes back into the conversation. Thanks to this, a chat not only answers in text but can also check or do something.",
+  "poCo": "When someone says AI can be connected to your tools, they often mean MCP. Then you ask what permissions it gets.",
+  "przyAi": "This standard lets AI reach your tools and data, not just talk. Before you connect it, check exactly what it is allowed to read and change, because those are its real permissions.",
+  "prompty": [
+    {
+      "slabo": "Connect the AI to our CRM.",
+      "lepiej": "I lead a sales team and I want an AI assistant to be able to read customer records from our CRM. Explain how to use MCP for that and what permissions to give so it only reads and changes nothing. Describe the steps in bullet points and warn me about the two biggest risks.",
+      "dlaczego": "The goal and the permission limit are clear, so the plan is safe."
+    },
+    {
+      "slabo": "Let the AI do everything by itself.",
+      "lepiej": "I have many tools in my company: a calendar, email and spreadsheets. Help me decide which ones are worth connecting to AI through MCP. Make a table: tool, what the AI could do, what should stay subject to my approval. I want a person to approve decisions about sending and deleting.",
+      "dlaczego": "You say up front what needs your approval, so the proposal is cautious."
+    },
+    {
+      "slabo": "What tools does the agent have?",
+      "lepiej": "I'm working with an AI agent connected to several MCP servers and I don't know what it is allowed to do. List in a table the tools you have access to: name, what it does, whether it only reads or can also change things. Mark the ones you consider risky, with one sentence of reasoning each.",
+      "dlaczego": "You ask for a summary with a risk assessment, so you see what to control."
+    }
+  ],
+  "glebiej": []
+}

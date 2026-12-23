@@ -1,0 +1,27 @@
+{
+  "slug": "archiwum-zip",
+  "haslo": "ZIP archive",
+  "inaczej": ["zip file", "zipped folder"],
+  "krotko": "One file that packs many files and folders, usually taking less space than they do on their own.",
+  "dluzej": "ZIP joins many files and folders into one file and compresses them without loss. The recipient has to unpack it before seeing the contents, which most systems do with one click. That way you send a whole project or folder as one attachment. Photos and videos are already compressed, so ZIP rarely makes them noticeably smaller.",
+  "poCo": "You know what to do with a .zip file from AI or from a contractor and how to send many files at once.",
+  "przyAi": "When AI prepares a project for download, it sometimes packs it into a ZIP. Unpack it into a separate folder. Do not open a ZIP from strangers, because a harmful file may be inside.",
+  "prompty": [
+    {
+      "slabo": "Send me everything.",
+      "lepiej": "I want to download from you the whole set of files for my simple website. I own a shop and I do not program. Pack everything into one ZIP file if you can, and if you cannot, tell me how I can do it myself. At the end describe how to unpack it on a Windows computer.",
+      "dlaczego": "You ask for a fallback plan and unpacking instructions, so you will not get stuck."
+    },
+    {
+      "slabo": "How do I send this by email?",
+      "lepiej": "I have a folder with 40 product photos and I want to email it to a graphic designer, but the attachment is too big. Explain whether ZIP will help, given that the photos are already compressed, and give two other ways to send large files. Tell me what to pick for files around 300 MB.",
+      "dlaczego": "You give numbers and ask for alternatives, so you get a realistic solution."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "ZIP keeps the folder structure and file names, so after unpacking the project looks the same as before packing."
+    }
+  ]
+}

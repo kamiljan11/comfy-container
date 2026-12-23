@@ -1,0 +1,22 @@
+{
+  "slug": "2fa",
+  "haslo": "two-factor authentication",
+  "inaczej": ["2FA", "MFA", "multi-factor authentication", "two-step verification"],
+  "krotko": "A second proof that it is you, on top of your password: a code from an app, a text message or a hardware key.",
+  "dluzej": "A password alone can leak or be guessed. With 2FA, after you type the password you also need a second factor that a person with only the password does not have. A code from a phone app or a hardware key is usually safer than a text message. Never give your codes to anyone, even when someone claims to be your bank.",
+  "poCo": "You can turn it on in your email, bank and chatbot accounts. It is one of the cheapest ways to protect your accounts from being taken over.",
+  "przyAi": "An AI chat account holds your conversations and uploaded files, and often a paid subscription. A hijacked account gives a stranger a view of all of it, so turn on the second factor.",
+  "prompty": [
+    {
+      "slabo": "How do I turn on 2FA?",
+      "lepiej": "I am in my sixties and I use a phone, but technology makes me nervous. Explain step by step how to turn on two-factor authentication on my Google account. Write each step as one short sentence, with no jargon, and at the end tell me what to do if I lose my phone.",
+      "dlaczego": "You give your level and ask for steps and a backup plan."
+    },
+    {
+      "slabo": "I got a code in a text message.",
+      "lepiej": "I got a text message with a code, and a phone call from someone who says they are from my bank and asks for that code. Explain in plain language whether I should give it out, what could happen and how to check that the caller is real. Then write three rules I can repeat to myself during calls like this.",
+      "dlaczego": "You describe the situation and ask for rules you will remember."
+    }
+  ],
+  "glebiej": []
+}

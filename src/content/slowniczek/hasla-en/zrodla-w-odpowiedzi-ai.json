@@ -1,0 +1,27 @@
+{
+  "slug": "zrodla-w-odpowiedzi-ai",
+  "haslo": "sources in AI answers",
+  "inaczej": ["citations", "sources and citations"],
+  "krotko": "A link or document name the AI took the information from, so you can check it.",
+  "dluzej": "A chat can tell you where it knows something from: a web address, a document title, a page number. Giving a source is not proof in itself. AI can point to a page that does not exist, or to one that says something different. Only opening the source and reading it confirms the answer.",
+  "poCo": "For health, money and government matters, you ask for the source and click it before you do anything.",
+  "przyAi": "AI can give a link that does not exist, or credit a text with something that is not in it. Open the source and find the passage that confirms that statement before you base a decision on it.",
+  "prompty": [
+    {
+      "slabo": "How much is the child tax credit?",
+      "lepiej": "I want to find out how much the child tax credit is this year in Poland. Search the internet, give me a link to the tax office's page and quote the passage it comes from. I want to check it myself, so write the result in three sentences.",
+      "dlaczego": "The quote and the link let you check the answer quickly."
+    },
+    {
+      "slabo": "Can I take this medicine with alcohol?",
+      "lepiej": "Below I paste the leaflet of a medicine. Answer whether it can be combined with alcohol, based only on this leaflet, and point to the sentence it comes from. If the leaflet does not say, write that plainly, because I will ask the pharmacist anyway.",
+      "dlaczego": "Limiting it to the leaflet and quoting cut down on guessing."
+    },
+    {
+      "slabo": "Give sources.",
+      "lepiej": "I wrote a short text about the history of my town and I want to check it. For every number and date in your answer, add where you got it. If it is your guess, mark it with the word “guessing” so I know what to check.",
+      "dlaczego": "Marking guesses shows what to check first."
+    }
+  ],
+  "glebiej": []
+}

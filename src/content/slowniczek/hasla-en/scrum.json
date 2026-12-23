@@ -1,0 +1,21 @@
+{
+  "slug": "scrum",
+  "haslo": "Scrum",
+  "krotko": "A way for a team to work in short cycles, with a working piece of the product at the end of each.",
+  "dluzej": "The team works in sprints, which are stretches of at most a month, most often one or two weeks. At the start it takes from the task list (the backlog) as much as it can finish, and at the end it shows the result and talks about what to improve. There are three roles: the product owner, who looks after what is to be built, the Scrum Master, who makes sure the team follows Scrum, and the developers, who build.",
+  "poCo": "When a software company says “we use Scrum”, you know how often you will see results and when you can change direction.",
+  "przyAi": "With AI a sprint seems shorter, because code appears faster, but checking it still takes time. Ask the team how it shows results after each sprint and how it checks what the AI generated.",
+  "prompty": [
+    {
+      "slabo": "How do we work in Scrum?",
+      "lepiej": "I am ordering an app from a software company that uses Scrum, and I do not know these words. Describe in plain language what a typical sprint looks like, which meetings will include me and how much time I should give them. At the end, say what I, as the client, should prepare before the first sprint. At most 10 sentences.",
+      "dlaczego": "You describe your role, so you get information about your own duties."
+    },
+    {
+      "slabo": "Is Scrum for us?",
+      "lepiej": "I have a company of five people and we are making an app for a client who often changes their mind. Compare working in Scrum with a contract for a fixed scope and a fixed price in a table: who bears the risk of changes, how payment works and what I see along the way. At the end say when you would choose which.",
+      "dlaczego": "You ask for a comparison on the criteria that matter to you."
+    }
+  ],
+  "glebiej": []
+}

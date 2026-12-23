@@ -1,0 +1,22 @@
+{
+  "slug": "opoznienie",
+  "haslo": "latency",
+  "inaczej": ["lag"],
+  "krotko": "The time from sending a command to the moment you get an answer.",
+  "dluzej": "With AI, two times are often measured: when the first word appears and when the whole answer is ready. Latency depends on the size of the model, the length of the question and the answer, the load on the server and the connection. A faster model is sometimes worse at hard tasks, so the choice is always a trade-off.",
+  "poCo": "When users complain that “it runs slowly,” you know what to measure, and you can agree on a target with the vendor, for example a response time.",
+  "przyAi": "An AI answer does not appear instantly, and a longer question and a longer answer usually take longer. When you order a program with AI, agree on how long a user may wait, and measure it on real questions.",
+  "prompty": [
+    {
+      "slabo": "Why is this so slow?",
+      "lepiej": "Our chatbot on the website answers after several seconds and customers leave. Write a list of possible causes of latency in such a chatbot, starting with the most common: model size, answer length, slow search in documents, network. For each one, add what to ask the team. In plain language, in a table.",
+      "dlaczego": "You break the problem into causes and questions, so you know where to start."
+    },
+    {
+      "slabo": "Let's put the speed in the contract.",
+      "lepiej": "I'm negotiating performance terms for an AI application with a software company. I care that the user does not wait too long. Suggest how to describe the expected response time in the contract or the SLA: what time to measure, under what conditions and how to check it. Use blanks for the numbers (……), because I will set the values myself.",
+      "dlaczego": "You ask for the skeleton of a clause with gaps for your own values."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "mqtt",
+  "haslo": "MQTT",
+  "inaczej": ["Message Queuing Telemetry Transport"],
+  "krotko": "A lightweight way for devices, such as sensors, to send short messages to each other.",
+  "dluzej": "Devices do not connect directly, but through an intermediary called a broker. A sensor “publishes” a message on a topic, and anyone who subscribed to that topic receives it. It suits the internet of things, because it uses little power and little data transfer.",
+  "poCo": "When someone says the sensors talk over MQTT, you know it means lightweight sending of readings through an intermediary, not an ordinary web page.",
+  "przyAi": "When data from sensors is going to be analyzed by AI, it often arrives through exactly this channel. You recognize that it is a lightweight transfer of short readings through an intermediary, not an ordinary web page.",
+  "prompty": [
+    {
+      "slabo": "The sensor should send the temperature.",
+      "lepiej": "I'm a developer and I have temperature sensors in cold storage rooms that have to send a reading every minute. Design the communication over MQTT: topic names, the message format in JSON, and behavior when the network is lost (messages saved and sent after it comes back). Also describe how to choose the quality of service (QoS) level, and justify the choice.",
+      "dlaczego": "You ask for decisions, so you get a design instead of just code."
+    },
+    {
+      "slabo": "How is it different from an ordinary API?",
+      "lepiej": "We have two hundred sensors sending data every minute and we are wondering whether to use MQTT or ordinary API requests. Compare the two approaches on server load, sensor battery use and reliability. Put the result in a table and give a recommendation in three sentences.",
+      "dlaczego": "You give the scale and the criteria, so the comparison is concrete."
+    }
+  ],
+  "glebiej": []
+}

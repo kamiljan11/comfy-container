@@ -1,0 +1,27 @@
+{
+  "slug": "klonowanie-repozytorium",
+  "haslo": "cloning a repository",
+  "inaczej": ["git clone", "clone a repo"],
+  "krotko": "Downloading a full copy of a project, with its change history, from a server such as GitHub to your computer.",
+  "dluzej": "The git clone command with an address creates a folder on your disk with the project files and the whole commit history. It also remembers where the copy came from (a remote repository named origin), so you can later send and fetch changes. This is different from downloading a ZIP from the GitHub page: a ZIP gives only the files, with no history and no connection to the repository. To clone a private project, you need access to it.",
+  "poCo": "You know how to start work on an existing project and why an AI request to “clone the repo” means more than downloading files.",
+  "przyAi": "Coding agents usually work on a local copy, so they start with a clone. Check which folder it will create the clone in and whether it is the right repository before you let it change files.",
+  "prompty": [
+    {
+      "slabo": "Download this project for me.",
+      "lepiej": "I have the address of a GitHub repository with a website project and want to get it onto my computer so I can ask AI for fixes. I use Windows and have never used a terminal. Walk me through it step by step: how to check whether I have Git, how to clone the repository into my Documents folder and how to make sure everything downloaded.",
+      "dlaczego": "You give your system and your level, so you get steps suited to a beginner."
+    },
+    {
+      "slabo": "What is the difference between clone and a ZIP download?",
+      "lepiej": "A developer sent me a link to a repository and I wonder whether to clone it or download a ZIP. For now I only want to browse the code, but later I may ask AI for changes and send them back. Tell me which to choose and explain the difference in three bullet points.",
+      "dlaczego": "You state your plan for later, so the recommendation covers sending changes back."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A shallow clone (git clone --depth 1) downloads only the latest commit without older history, which speeds up work in CI. In large repositories a partial clone (--filter) also helps by postponing the download of some objects."
+    }
+  ]
+}

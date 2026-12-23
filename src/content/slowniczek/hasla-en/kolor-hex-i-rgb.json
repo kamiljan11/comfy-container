@@ -1,0 +1,27 @@
+{
+  "slug": "kolor-hex-i-rgb",
+  "haslo": "HEX and RGB colors",
+  "inaczej": ["color code", "HEX", "RGB"],
+  "krotko": "Ways of writing a color as numbers: RGB gives the amount of red, green and blue, and HEX is the same in short form, such as #1A2B3C.",
+  "dluzej": "A screen makes colors by mixing red, green and blue light (RGB). Each part has a value from 0 to 255. HEX writes the same three numbers in base 16 (digits 0-9 and letters A-F), two characters per part: #1A2B3C is red 26, green 43 and blue 60. Print uses a different model (CMYK), so a color on screen and on paper can differ.",
+  "poCo": "You can give a website your brand colors exactly, and you understand a color code from AI or a designer.",
+  "przyAi": "AI gives colors as HEX codes. When you describe your brand to AI, include the codes of your colors instead of names like “navy”, because everyone understands names differently and AI cannot guess the exact shade from a verbal description.",
+  "prompty": [
+    {
+      "slabo": "Make it blue.",
+      "lepiej": "I am building a website for a yoga studio. The brand colors are dark green #2F5E33 and cream #F3EAD3. Use them as the main colors on the site, and for the buttons pick one complementary color and give its HEX code. Make sure the text is readable on the background. At the end, list all the colors used with their roles.",
+      "dlaczego": "You give exact codes and a readability requirement, so the brand colors are kept."
+    },
+    {
+      "slabo": "What color is that?",
+      "lepiej": "A designer sent me the brand colors as #1A2B3C and #E8C547. I don't know what that means. Explain in plain language how to read them, and describe in words what they look like. Also say whether these codes suit printing business cards, or whether I should ask the designer for a different version.",
+      "dlaczego": "You ask about specific codes and printing, so you learn what to ask the designer."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Color is also an accessibility matter: text on a background needs enough contrast, which can be calculated from the color codes according to the WCAG guidelines."
+    }
+  ]
+}

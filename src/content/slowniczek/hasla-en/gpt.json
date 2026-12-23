@@ -1,0 +1,22 @@
+{
+  "slug": "gpt",
+  "haslo": "GPT",
+  "inaczej": ["Generative Pre-trained Transformer"],
+  "krotko": "The name of a series of OpenAI models. It stands for generative, pre-trained, and a type of network called a transformer.",
+  "dluzej": "GPT stands for Generative Pre-trained Transformer. Generative means it creates text, pre-trained means it first learned from a huge amount of text, and a transformer is a kind of neural network. ChatGPT is a chat app built on GPT models, and a “custom GPT” is a version of the chat set up for one specific task. Other models, like Claude, do not carry this name.",
+  "poCo": "When someone says “make a custom GPT,” you know it is a chat with your instructions and files, not a separate, new model.",
+  "przyAi": "The name shows up in offers and ads as a synonym for AI. Knowing it is a specific series of models from one company, you can ask a vendor which model really runs under its product.",
+  "prompty": [
+    {
+      "slabo": "Make a custom GPT.",
+      "lepiej": "I run a small dance school and I want a chat that answers customers' questions about the schedule and prices. Write me the instructions for such a custom GPT: who it is, what it answers about, in what tone (friendly, short), and what it does when it does not know the answer. At the end, add a list of files I should give it.",
+      "dlaczego": "You ask for instructions with a scope, a tone and a fallback for when there is no answer."
+    },
+    {
+      "slabo": "What's the difference between ChatGPT and GPT?",
+      "lepiej": "I hear “GPT” and “ChatGPT” used interchangeably and I do not understand the difference. Explain in plain language what GPT is and what ChatGPT is. Add whether Claude or Gemini are also GPT. Six sentences at most, in bullet points, because I will pass this on to my team.",
+      "dlaczego": "You ask about specific pairs of terms and set a length limit."
+    }
+  ],
+  "glebiej": []
+}

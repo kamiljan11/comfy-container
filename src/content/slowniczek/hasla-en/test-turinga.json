@@ -1,0 +1,26 @@
+{
+  "slug": "test-turinga",
+  "haslo": "Turing test",
+  "krotko": "Alan Turing's idea to replace the question “can a machine think?” with a test: can a conversation partner tell it apart from a human.",
+  "dluzej": "In 1950 Turing described an imitation game: a judge exchanges written messages with a hidden human and a machine and has to say which is which. The test checks only whether the conversation sounds human. It does not check whether the machine understands or is conscious. That is why its value today is more historical: a good chatbot can fool a conversation partner, though that does not prove it has a mind.",
+  "poCo": "When someone writes that an AI “passed the Turing test,” you know what the test measured and what it did not, and you do not take it as proof of understanding.",
+  "przyAi": "When an AI writes in a way that is hard to tell from a human, that says nothing yet about understanding or whether its answers are true. Check the content, not how natural it sounds.",
+  "prompty": [
+    {
+      "slabo": "Did AI pass the Turing test?",
+      "lepiej": "I am reading a headline that an AI passed the Turing test. Explain what this test is, which versions have been run and what really follows from such a result. Write for a non-IT person, in at most six sentences, and add one sentence on what this test does not prove.",
+      "dlaczego": "You ask for what the test is and its limits, so you get what lets you judge the headline."
+    },
+    {
+      "slabo": "Why does it matter?",
+      "lepiej": "I run a class on artificial intelligence for seniors at a library. Prepare a short eight-minute story about the Turing test for me: who the author was, how the game works and why today we do not treat it as a measure of understanding. Add two questions for discussion with the participants.",
+      "dlaczego": "You give the audience and the time, so the story is tailored and ready to use."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Turing himself replaced the question “can machines think?” with a question about behavior, because he found the first too vague. Critics, as in the Chinese room argument, say that correct behavior does not prove understanding."
+    }
+  ]
+}

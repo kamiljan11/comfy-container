@@ -1,0 +1,21 @@
+{
+  "slug": "jira",
+  "haslo": "Jira",
+  "krotko": "A program for recording and tracking a team's tasks, which clients are often given access to.",
+  "dluzej": "Each task is a card with a status such as “to do”, “in progress” or “done”, a description, an owner and a history of changes. Jira is a product of Atlassian, one tool of this kind, and teams use others too. A client can see progress and leave comments, but should not change priorities without agreeing it with the team.",
+  "poCo": "You know how to read a task board and where to check a status before you ask the team; when a card sits still for a long time, ask whether its description is up to date.",
+  "przyAi": "AI can summarize a long list of Jira tasks or write a ticket with a description, steps and the expected result. Paste into a chat only data you are allowed to share there, because tasks are sometimes confidential.",
+  "prompty": [
+    {
+      "slabo": "What is happening in the project?",
+      "lepiej": "A software company gave me access to Jira, but I see lots of columns and abbreviations. I am a business owner and not technical. Explain how to read the task board and what the typical statuses mean. A good result will let me ask in the meeting about the tasks that have been stuck the longest.",
+      "dlaczego": "You give your situation and goal, so you get an explanation you can use in the meeting."
+    },
+    {
+      "slabo": "Write a ticket.",
+      "lepiej": "I found a bug in the app: after I click “Pay”, the page refreshes and the cart is empty. I am writing a ticket for the team in Jira. Put it together with a title, steps to reproduce, what I saw and what I expected. Reason: the team will fix it faster if they know how to reproduce it.",
+      "dlaczego": "You ask for steps to reproduce, so the ticket is concrete."
+    }
+  ],
+  "glebiej": []
+}

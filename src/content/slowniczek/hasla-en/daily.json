@@ -1,0 +1,22 @@
+{
+  "slug": "daily",
+  "haslo": "daily stand-up",
+  "inaczej": ["daily scrum", "daily meeting", "stand-up"],
+  "krotko": "A short daily team meeting: what I did, what I'm doing, what is in my way.",
+  "dluzej": "The team meets for about fifteen minutes, usually in the morning and standing up. Each person says what they finished, what they are working on and what is blocking them. It is not a report to the boss, but a way to keep the team from getting stuck in silence.",
+  "poCo": "A software house may invite you to the daily. You then know it is not a place for new ideas, but for quick signals: what is stuck and what they need from you.",
+  "przyAi": "With a team working with AI, the daily is a good place to hear what the AI generated, what someone checked and where it got stuck. It is good to ask which parts a person has reviewed.",
+  "prompty": [
+    {
+      "slabo": "What are they doing week after week?",
+      "lepiej": "I own a small company and I'm commissioning an online shop from a software house. I want to know what happens between the weekly meetings. Write me 3 questions I can ask at the daily or post in the team chat to catch blockers quickly. In plain language, without jargon.",
+      "dlaczego": "You give the situation and the goal, so you get questions to use right away."
+    },
+    {
+      "slabo": "Should I go to the daily?",
+      "lepiej": "I'm commissioning an app from a software house and I got an invitation to the daily. I don't want to be in the way, but I don't want to miss my own tasks. Explain in 5 sentences how to behave at such a meeting and what to report if they are blocked waiting for a decision from me.",
+      "dlaczego": "The goal and the sentence limit set the form of the answer."
+    }
+  ],
+  "glebiej": []
+}

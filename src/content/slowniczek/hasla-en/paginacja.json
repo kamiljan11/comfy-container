@@ -1,0 +1,22 @@
+{
+  "slug": "paginacja",
+  "haslo": "pagination",
+  "inaczej": ["paging"],
+  "krotko": "Splitting a large list into pages so that not everything has to load at once.",
+  "dluzej": "When you have 50 thousand orders, you do not send them all to the browser. You show 20 at a time and give a “next” button. The page works faster, and the server does not choke on large tables.",
+  "poCo": "When a list takes long to load or freezes, you ask whether there is pagination. For large tables it is standard.",
+  "przyAi": "In simple examples AI often loads the whole list at once, which works on a few rows and fails on thousands. For large tables, add to your request that results must be split into pages.",
+  "prompty": [
+    {
+      "slabo": "The order list freezes.",
+      "lepiej": "My application loads all the orders at once, and with more than ten thousand the page freezes. Add pagination: fifty items per page, next and previous buttons, and a limit and an offset in the database query. Show the code and point out one thing that could fail with a very large number of records.",
+      "dlaczego": "The symptom and the parameters are given, so the code solves this problem."
+    },
+    {
+      "slabo": "What is the difference between a page number and a cursor?",
+      "lepiej": "I'm designing an API with a list of events that are added often. Compare pagination by page numbers and by cursor in a table: performance, behavior when records are added, complexity. At the end, pick one for my case and justify it in three sentences.",
+      "dlaczego": "You give a characteristic of the data, so the choice of method has a reason."
+    }
+  ],
+  "glebiej": []
+}

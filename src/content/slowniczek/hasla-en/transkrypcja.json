@@ -1,0 +1,27 @@
+{
+  "slug": "transkrypcja",
+  "haslo": "transcription",
+  "inaczej": ["speech-to-text"],
+  "krotko": "Speech written down as text, for example from a meeting recording or a voice message.",
+  "dluzej": "A tool listens to a recording and turns it into text. It usually does this well, but it makes mistakes with surnames, company names, numbers and when several people talk at once. From the text, AI can then make a summary, a to-do list or a note.",
+  "poCo": "From an hour-long meeting you get a note in a few minutes, but you check surnames and amounts, because that is where mistakes come easiest.",
+  "przyAi": "AI can turn a recording into text and then summarize it or pull out tasks. Mistakes happen with surnames, company names and amounts, so check them against the recording.",
+  "prompty": [
+    {
+      "slabo": "Summarize this recording.",
+      "lepiej": "Below I paste the transcript of a meeting with a client. Make a note from it: decisions, who does what and by when. List surnames and amounts separately, because these are the things AI most easily gets wrong, and I will check them myself. The note should be at most twenty lines.",
+      "dlaczego": "A separate list of things easy to get wrong makes checking easier."
+    },
+    {
+      "slabo": "Turn a voice message into text.",
+      "lepiej": "I have a voice message from a client and I need it written down. Make a transcription and fix obvious word mix-ups, but stick to what was said, because the text will go into documentation. Mark the places you are not sure about in square brackets.",
+      "dlaczego": "Marked doubts show what has to be checked."
+    },
+    {
+      "slabo": "What did he say?",
+      "lepiej": "Below I paste a transcript of a conversation. Find the places where a deadline or an amount was agreed and quote them exactly, saying who said it. I care about the quotes, because the settlement with the contractor depends on them.",
+      "dlaczego": "Exact quotes instead of a summary give you evidence."
+    }
+  ],
+  "glebiej": []
+}

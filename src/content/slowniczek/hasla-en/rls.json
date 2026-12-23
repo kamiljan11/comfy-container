@@ -1,0 +1,27 @@
+{
+  "slug": "rls",
+  "haslo": "row-level security (RLS)",
+  "inaczej": ["RLS", "row level security"],
+  "krotko": "Rules in a database that decide which rows of a table a given user can see or change.",
+  "dluzej": "A row is one record in a table, for example one order. RLS (row-level security) is a set of rules stored in the database itself: every query is filtered so the user sees only the rows the rule gives them access to, for example their own. It works even when someone bypasses the website and queries the database directly. When RLS is off and the database can be reached from the browser (as in Supabase), anyone with the public key from the site can usually read and change all the rows.",
+  "poCo": "You understand where the warnings about missing RLS in app generators come from, and you know what to ask the contractor.",
+  "przyAi": "Apps built with AI often connect the page straight to the database. Ask AI to turn on RLS for every table with user data and to describe the rules. Then check it with a test on two accounts.",
+  "prompty": [
+    {
+      "slabo": "Make an app with user accounts.",
+      "lepiej": "With AI I'm building a simple notes app where each person should have access only to their own entries. Use a database with RLS rules turned on: I want a user to see, add and change only their own rows. Describe the rules in plain language and tell me how to check on two accounts that nobody sees other people's notes.",
+      "dlaczego": "You say who should see which data and ask for a way to check."
+    },
+    {
+      "slabo": "Is my database safe?",
+      "lepiej": "I have an app made with AI on Supabase and I got a warning about missing RLS. List which tables may contain personal data, and for each propose an access rule. Before you change anything, point out what may stop working once RLS is on, because I don't want to break a working site.",
+      "dlaczego": "You ask for a plan and side effects, so the change does not break anything quietly."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Policies have to be tested separately for reading, inserting, changing and deleting; accounts with service privileges can bypass RLS."
+    }
+  ]
+}

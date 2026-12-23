@@ -1,0 +1,26 @@
+{
+  "slug": "woocommerce",
+  "haslo": "WooCommerce",
+  "krotko": "A free add-on for WordPress that turns an ordinary website into an online shop.",
+  "dluzej": "WordPress is a popular program for running websites. WooCommerce adds products, a cart, orders and payments to it. The add-on itself is free, but a shop costs money: you need space on a server, often paid extensions, and the payment provider's fees. The shop runs on your hosting, so you (or the company that runs it) are responsible for updates, backups and speed.",
+  "poCo": "You know that a “free shop” has running costs, and you can compare them with ready-made platforms.",
+  "przyAi": "When AI suggests WooCommerce, ask who will do the updates and backups. AI likes to describe the installation, but you have to ask separately about duties after launch.",
+  "prompty": [
+    {
+      "slabo": "Make me a shop on WordPress.",
+      "lepiej": "I want to launch a jewelry shop (about 50 products) on WordPress with WooCommerce. I'm not a programmer. Write what to buy and set up, in order, roughly what it costs per month, and what I will have to do regularly after launch. At the end, list the three things that most often cause trouble for beginners.",
+      "dlaczego": "You ask about costs and duties after launch, not only about installation."
+    },
+    {
+      "slabo": "WooCommerce or Shopify?",
+      "lepiej": "I run a small business and I want an online shop with about 100 products. I have basic knowledge of WordPress, but no time for updates. Compare WooCommerce and Shopify on cost in the first year, time to run it, and the ability to move the shop in the future. Finish with a recommendation for my situation.",
+      "dlaczego": "You state a constraint (no time for updates), so the recommendation has a criterion."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "WooCommerce runs on your hosting and keeps products and orders in the site's database. It gives you a lot of control over the code, but you take care of WordPress and plugin versions, backups and performance."
+    }
+  ]
+}

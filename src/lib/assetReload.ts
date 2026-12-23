@@ -31,6 +31,8 @@ export const RELOAD_KEY = "asset-reload";
  *   healthy page four times (2026-12-22, found in the owner's Brave).
  * - `vite:preloadError` covers a lazy chunk that is gone: a tab left open across a deploy, then a
  *   click to another page.
+ * - Offline it does nothing: a reload cannot fetch the file, and it would throw away what the
+ *   visitor typed (the dictionary works offline; its English entries are a lazy chunk).
  * - Healing = one reload after the next delay. sessionStorage keeps "count:timeOfFirstFailure";
  *   after the last delay, or without storage to count in, it only logs.
  */
@@ -47,6 +49,7 @@ return url.indexOf(location.origin+"/assets/")===0?url:"";
 function empty(sheet){try{return !sheet||sheet.cssRules.length===0;}catch(e){return false;}}
 function heal(url){
 if(pending)return;
+if(typeof navigator!=="undefined"&&navigator.onLine===false){console.warn("[asset-reload] "+url+" failed; offline, no automatic reload");return;}
 var count,since,now=Date.now();
 try{
 var parts=(sessionStorage.getItem(KEY)||"").split(":");

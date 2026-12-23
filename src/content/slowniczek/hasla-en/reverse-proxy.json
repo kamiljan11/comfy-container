@@ -1,0 +1,22 @@
+{
+  "slug": "reverse-proxy",
+  "haslo": "reverse proxy",
+  "inaczej": ["reverse proxy server"],
+  "krotko": "An intermediary in front of your servers: it takes traffic from the internet and passes it on.",
+  "dluzej": "The user connects to one address, and the reverse proxy decides which server to send the request to. It can also handle encryption, remember responses and reject suspicious traffic. It is like the reception desk in an office building: nobody walks straight into the offices.",
+  "poCo": "You understand why the application server is not exposed directly to the internet, and what “we'll put an intermediary server in front of the app” means.",
+  "przyAi": "In an app with AI, the intermediary can protect the keys to AI services, limit the number of requests and hide the server. Without it, a key is sometimes written into code visible to anyone who opens the page.",
+  "prompty": [
+    {
+      "slabo": "Secure the server.",
+      "lepiej": "I'm a tech lead. We have three services on one server, each exposed to the internet separately. Propose a layout with a reverse proxy: how to route traffic by address, where to handle HTTPS and what to protect with limits. Answer with a text diagram and a short configuration example.",
+      "dlaczego": "You give the current layout, so the proposal shows a specific change."
+    },
+    {
+      "slabo": "Why is the site slow?",
+      "lepiej": "Our company site slows down under heavier traffic. I'm wondering whether a reverse proxy with a cache would help. Explain what can be stored there and what cannot, and how to check whether the effect is real. Give three steps for the test. In plain language.",
+      "dlaczego": "You ask for limits and a way to check, so you don't deploy blindly."
+    }
+  ],
+  "glebiej": []
+}

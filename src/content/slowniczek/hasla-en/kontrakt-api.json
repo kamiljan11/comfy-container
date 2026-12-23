@@ -1,0 +1,26 @@
+{
+  "slug": "kontrakt-api",
+  "haslo": "API contract",
+  "krotko": "A written agreement on how two programs talk to each other: what they send and what to expect back.",
+  "dluzej": "It describes the addresses, the input and output data, and the errors with their codes. When both sides keep to the contract, they can work in parallel and not break each other's work. Changing the contract without warning breaks other people's programs.",
+  "poCo": "Before integrating with an outside system, you ask for the contract. It also makes it easier to assign work to two teams at the same time.",
+  "przyAi": "When you ask AI to connect to another system, describe what you send and what you get back. Without that, AI guesses the data format, and the code easily ends up not matching the other side.",
+  "prompty": [
+    {
+      "slabo": "Connect us to the warehouse system.",
+      "lepiej": "I am a tech lead and we are integrating our shop with a supplier's warehouse system. Before we start coding, I want to write down the API contract. I am pasting the supplier's documentation below. Describe in a table: endpoints, fields sent, possible responses and error codes. Mark the places where the documentation is unclear.",
+      "dlaczego": "You ask for a contract that covers error codes and flags gaps, so the integration starts from firm agreements."
+    },
+    {
+      "slabo": "The update broke the mobile app.",
+      "lepiej": "Our mobile app stopped working after a change to the server API. I want to make sure this doesn't happen again. Propose how to write down the API contract and how to test it at every change, so a mismatch shows up before deployment. Answer with a plan in four steps.",
+      "dlaczego": "You turn a failure into a process, so the next change shows up in tests and not with users."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A contract can be written in machine-readable form and tested automatically, so no change gets through without being detected."
+    }
+  ]
+}

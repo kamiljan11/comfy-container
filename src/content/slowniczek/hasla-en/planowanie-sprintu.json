@@ -1,0 +1,22 @@
+{
+  "slug": "planowanie-sprintu",
+  "haslo": "sprint planning",
+  "inaczej": ["planning meeting"],
+  "krotko": "A meeting at the start of a sprint where the team picks the tasks for the next few weeks.",
+  "dluzej": "The team takes tasks from the backlog, estimates how much it can do and sets a goal for the sprint. A sprint lasts at most a month, and in many teams two weeks. The result is a list of tasks for that time. The client usually does not choose tasks directly, but the product owner says what matters most, so the order follows their priorities.",
+  "poCo": "You know when you can influence the order of work, and that changes of scope are hard during a sprint.",
+  "przyAi": "AI can help sort the wish list and prepare priorities before planning. You make the decision about what matters more, because the model does not know your deadlines and budget.",
+  "prompty": [
+    {
+      "slabo": "What do we do in the sprint?",
+      "lepiej": "I'm the product owner on a small project, an app for a dance school. We have 25 items in the backlog and the team has two weeks. Help me choose priorities for sprint planning: group the items by value for students and effort. A good result is a list of five items with a short justification.",
+      "dlaczego": "You give the role, the scale and the time, so you get a proposal of priorities."
+    },
+    {
+      "slabo": "Prepare me.",
+      "lepiej": "Tomorrow I'm attending sprint planning as the client's representative and I do not know this meeting. Explain briefly how it goes, what I can ask the team and what I should prepare. I want a list of questions, because I want to understand what will be done by the end of the sprint.",
+      "dlaczego": "You ask for a list of questions for your role, so you know how to act in the meeting."
+    }
+  ],
+  "glebiej": []
+}

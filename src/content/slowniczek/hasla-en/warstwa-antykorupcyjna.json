@@ -1,0 +1,22 @@
+{
+  "slug": "warstwa-antykorupcyjna",
+  "haslo": "anti-corruption layer",
+  "inaczej": ["ACL"],
+  "krotko": "A translator between your system and an external one, so that someone else's mess does not get inside.",
+  "dluzej": "When you connect to an old or oddly designed system, its names and structures can start to rule your code. An anti-corruption layer turns its data into your own clean model, and only that layer knows the other system's quirks. When the other system changes, you fix one place.",
+  "poCo": "You know how to protect a new system from the technical debt of the old one it has to work with.",
+  "przyAi": "When AI has to work with an old system, ask for a separate module that translates its data into your model. Then the old system's names and quirks do not spread across the new code.",
+  "prompty": [
+    {
+      "slabo": "Connect to our old system.",
+      "lepiej": "I am an architect and we are integrating a new app with an old warehouse system whose data format is chaotic. Connect to it through an anti-corruption layer: the rest of the app uses our names and structures, and the external format stays in one module. Describe what functions this layer has.",
+      "dlaczego": "The external format stays in one place, so the rest of the system is clean."
+    },
+    {
+      "slabo": "The old system changed its format.",
+      "lepiej": "An external system changed its data format and I want to know how much code has to be fixed. Show in how many places in the code the old format is used. If it is more than one, propose a translation layer and describe how to introduce it gradually.",
+      "dlaczego": "The number of places decides whether the layer is needed."
+    }
+  ],
+  "glebiej": []
+}

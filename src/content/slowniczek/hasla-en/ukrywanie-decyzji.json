@@ -1,0 +1,26 @@
+{
+  "slug": "ukrywanie-decyzji",
+  "haslo": "information hiding",
+  "krotko": "A rule for splitting a program: whatever changes often is hidden in one place.",
+  "dluzej": "David Parnas described the rule in 1972. Instead of splitting a program by successive steps, you split it by decisions that may change: the payment provider, the data format, the discount rules. Each such decision sits in one module and the rest of the program does not know about it, so a change touches one place.",
+  "poCo": "You ask what will change most often and ask for it to be hidden in one place. Then replacing a provider touches one module, not the whole app.",
+  "przyAi": "AI likes to scatter the same decision, for example the choice of a provider, across many files. Ask it to hide the decision in one module, so changing it does not require rework across the whole project.",
+  "prompty": [
+    {
+      "slabo": "Integrate payments.",
+      "lepiej": "I am a tech lead. We are adding payments to the app and the provider may change. Design a single module that hides the payment provider behind a simple interface (pay, refund, check status), so the rest of the code knows nothing about it. Show the interface and a skeleton of the module.",
+      "dlaczego": "You point to the decision to hide, so changing the provider touches one place."
+    },
+    {
+      "slabo": "We change the discount rules every month.",
+      "lepiej": "In our store the discount rules change every month, and each change needs a programmer. I want marketing to be able to edit them on their own. Suggest how to move the rules from code into data (a table or a settings file) and how to validate them. Answer with a plan in four steps.",
+      "dlaczego": "You point to what changes often, so you get a solution in data, not in code."
+    },
+    {
+      "slabo": "What will change most often?",
+      "lepiej": "We are planning a new app and before we start I want to do a design exercise. Help me list ten things that will probably change within a year (provider, price list, rules, texts), and for each propose the one place to hide it. Answer with a table.",
+      "dlaczego": "You ask to predict changes and where to hide them, so the design holds up."
+    }
+  ],
+  "glebiej": []
+}

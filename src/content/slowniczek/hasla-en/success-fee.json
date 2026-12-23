@@ -1,0 +1,22 @@
+{
+  "slug": "success-fee",
+  "haslo": "success fee",
+  "inaczej": ["performance-based fee"],
+  "krotko": "The contractor gets paid, in full or in part, only for a result achieved, for example a sale.",
+  "dluzej": "Instead of paying only for time worked, you set pay based on the result: a percentage of sales, an amount per customer won or a share of the savings. A related model is revenue share, a share of revenue over a longer time. The risk at the start is smaller, but the contract must say exactly what counts as a result and how it is measured.",
+  "poCo": "You know what to ask about: what the percentage is calculated from, who measures the result and whether there is a limit on time or amount.",
+  "przyAi": "When you commission a campaign or a tool based on AI, part of the fee may depend on the result. Settle in advance how and by whom the result is measured, and whether the credit goes to the AI or to your work, because this is where disputes easily start.",
+  "prompty": [
+    {
+      "slabo": "We will pay a percentage of sales.",
+      "lepiej": "I am considering a contract with an agency for my shop's site in which part of the pay is a percentage of sales. I want both sides to be protected. List what has to be settled: what counts as a sale, above what amount, for how long, how it is measured and what happens if there are no results. Answer with a list.",
+      "dlaczego": "You ask for the items to settle, so you leave no gaps in the contract."
+    },
+    {
+      "slabo": "Is this worth it?",
+      "lepiej": "An agency proposes 5,000 PLN a month or 10 percent of sales from their campaigns. My sales from ads average 40,000 PLN a month. Compare both options in three scenarios: weak, average and good. Show in a table which comes out cheaper and what to watch for.",
+      "dlaczego": "You give numbers and ask for scenarios, so you can compare costs."
+    }
+  ],
+  "glebiej": []
+}

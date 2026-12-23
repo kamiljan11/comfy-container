@@ -1,0 +1,21 @@
+{
+  "slug": "skalowalnosc",
+  "haslo": "scalability",
+  "krotko": "A system's ability to handle more traffic without being rewritten from scratch.",
+  "dluzej": "If 100 people use an app today and 10,000 tomorrow, a scalable system will cope by adding resources, not by starting from zero. Not every project needs this at the start. Scaling too early costs time and money.",
+  "poCo": "You know to ask “at what traffic will this stop being enough”, instead of paying for a system for millions of users you do not have yet.",
+  "przyAi": "An AI will build a system for millions of users if you ask, which costs time and money. Describe the real traffic for the coming year and ask for a solution of that size, with room to grow.",
+  "prompty": [
+    {
+      "slabo": "Make it work for many people.",
+      "lepiej": "I am a tech lead. Our app serves five hundred people today and we are preparing a campaign after which there may be ten thousand. Point out the three most likely bottlenecks and a way to check each with a load test. Answer with a table: element, risk, how to check.",
+      "dlaczego": "You give numbers, so you get specific risks and tests."
+    },
+    {
+      "slabo": "Is this scalable?",
+      "lepiej": "A software company presented us with an app plan and claims it is scalable. I want to verify this without technical knowledge. Write five questions that will show whether it is true: at how many users, what changes then, how much it costs and whether it was tested.",
+      "dlaczego": "The questions demand numbers and proof, so “yes, it is” is not enough."
+    }
+  ],
+  "glebiej": []
+}

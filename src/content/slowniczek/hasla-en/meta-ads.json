@@ -1,0 +1,31 @@
+{
+  "slug": "meta-ads",
+  "haslo": "Meta Ads",
+  "inaczej": ["Facebook Ads", "Instagram ads"],
+  "krotko": "Paid ads on Facebook and Instagram, where you choose which people they reach.",
+  "dluzej": "Meta is the company that owns Facebook and Instagram. You set up ads in its dashboard: you choose a goal (for example visits to your site or messages), an audience by age, location and interests, and a budget. Results are measured with a pixel, a short piece of code on your site that tells Meta that someone visited it or bought something. The pixel collects data about visitors, so in the EU their prior consent is usually required.",
+  "poCo": "You know what you are dealing with when an agency talks about a campaign, audiences and a pixel, and you understand why the site asks for consent.",
+  "przyAi": "AI will write texts and ideas for graphics, but it can't see your ad account. Paste in the results from the dashboard and describe the audience, and you will get conclusions from your own numbers.",
+  "prompty": [
+    {
+      "slabo": "Make an ad for Instagram.",
+      "lepiej": "I run a ceramics studio in Gdansk and I want to encourage people to sign up for Saturday workshops. Write three ad texts for Facebook and Instagram, up to 3 sentences each, warm in tone, each with a different angle: price, atmosphere, gift. Add a suggestion of which audience to target (age, city, interests) so I can set it up in the dashboard.",
+      "dlaczego": "You describe the business and the goal, so you get variants to compare along with an audience suggestion."
+    },
+    {
+      "slabo": "What is a pixel?",
+      "lepiej": "I have an online store and the contractor said I need a Meta pixel. Explain in plain language what this pixel does on my site, what data it collects and what I have to do about visitors' consent. At the end make a list of questions to ask the contractor to make sure it was set up correctly.",
+      "dlaczego": "You ask for an explanation and for questions for the contractor, so you know what to check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Besides the browser pixel, events can also be sent from the server (Conversions API), which fills gaps in measurement when the browser blocks the pixel."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Meta learns from the recorded events, so they must be well defined and must not duplicate each other. Errors in events spoil campaign optimization."
+    }
+  ]
+}

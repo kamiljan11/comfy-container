@@ -1,0 +1,27 @@
+{
+  "slug": "roi",
+  "haslo": "ROI",
+  "inaczej": ["return on investment", "rate of return"],
+  "krotko": "A measure of how much you gain from an expense compared with what it cost.",
+  "dluzej": "ROI is calculated like this: benefit minus cost, and you divide the result by the cost. If an implementation costs 20,000 PLN and brings savings of 30,000 PLN in a year, the ROI is 50 percent. The result depends on the period and on what you include: licenses, maintenance, employees' time. It says nothing about risk or about benefits you cannot put a price on.",
+  "poCo": "You know how to check whether an AI implementation or a new website will pay off, and you can ask what assumptions someone's result came from.",
+  "przyAi": "Ask AI to calculate ROI, but give it your own numbers and the period. Also ask which costs are missing from the calculation. Without data, AI will make up assumptions that look credible.",
+  "prompty": [
+    {
+      "slabo": "Will this pay off?",
+      "lepiej": "I run a shop and I'm considering a customer service chatbot for 400 PLN a month. Today two people spend about 40 hours a week answering the same questions, and an hour costs me 35 PLN. Calculate the ROI over a year with the formula (benefit minus cost) divided by cost, show the calculation step by step and list which costs I may have left out, for example setup or correcting answers. It should be clear to someone without a finance background.",
+      "dlaczego": "Your own numbers, the formula and a request for missing costs give you a calculation you can check."
+    },
+    {
+      "slabo": "Assess the website offer.",
+      "lepiej": "A software company offers a new website for 18,000 PLN. I run a service company, and today the site brings me an average of 10 inquiries a month, and one in four ends in a job from which I earn about 2,000 PLN. Show three scenarios (cautious, realistic, optimistic) for growth in the number of inquiries and calculate the ROI after 12 months for each. State clearly that these are scenarios, not a forecast.",
+      "dlaczego": "Three scenarios show how sensitive the result is to the assumptions."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "ROI does not take the time value of money into account. Net present value (NPV) does that. The simpler payback period says how long it takes to recover the expense, but it also ignores the time value of money."
+    }
+  ]
+}

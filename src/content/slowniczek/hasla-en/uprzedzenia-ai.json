@@ -1,0 +1,22 @@
+{
+  "slug": "uprzedzenia-ai",
+  "haslo": "AI bias",
+  "inaczej": ["bias", "algorithmic bias"],
+  "krotko": "AI repeats skewed patterns from the texts it learned from, for example stereotypes.",
+  "dluzej": "The model learned from texts written by people, and people are sometimes one-sided. So its answers may favor one point of view, repeat stereotypes, or know more about topics popular in one language or country. The model does not do this out of ill will. It mostly mirrors the data it learned from and the choices of the people who trained it.",
+  "poCo": "You know that when judging people, hiring or making important decisions, you must not blindly trust a single AI answer.",
+  "przyAi": "AI may have learned stereotypes from texts. When you ask for an assessment of candidates, a description of people or an image of people, check the result for skews and do not base a decision on a single answer.",
+  "prompty": [
+    {
+      "slabo": "Describe the ideal candidate.",
+      "lepiej": "I run a small transport company and I am writing a job ad for a driver. I want the text to encourage anyone who meets the requirements, not selected groups. Write an 8-line ad and add a list of words or phrases that might discourage someone, with a short reason.",
+      "dlaczego": "You ask to check your own text for bias, which AI usually does well."
+    },
+    {
+      "slabo": "What do you think about this issue?",
+      "lepiej": "I am preparing a short talk on a controversial issue and I want to see it from different sides. Present the three strongest positions, each as a person who believes in it would put it, 3 sentences each. Mark where the facts are disputed, so I can check them myself.",
+      "dlaczego": "You ask for several perspectives, so you limit the one-sidedness of the answer."
+    }
+  ],
+  "glebiej": []
+}

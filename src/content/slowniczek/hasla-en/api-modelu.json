@@ -1,0 +1,22 @@
+{
+  "slug": "api-modelu",
+  "haslo": "LLM API",
+  "inaczej": ["language model API", "model API"],
+  "krotko": "The way your program talks to an AI without opening a chat.",
+  "dluzej": "Instead of typing in a window, a program sends a question to the model through an API and gets an answer. This is how chatbots on websites and AI features in apps work. You usually pay for the amount of text processed, counted in tokens.",
+  "poCo": "You know that AI inside an app is a separate service with a cost and limits, not the same thing as your chat subscription.",
+  "przyAi": "If a program is to use AI, it talks to the model through an API and pays for each use. Ask about the cost per answer, the limits and who holds the access key. A chat subscription is a separate matter.",
+  "prompty": [
+    {
+      "slabo": "Add AI to my app.",
+      "lepiej": "I am building an app with AI for a small accounting office, and I want it to summarize client messages. Add a language model API call that returns a summary in at most three sentences. The API key must be in an environment variable, because it is a password that must not go into the code. Before you start, ask me which provider I use.",
+      "dlaczego": "You give the goal, the format of the result and the reason for the key, so the code does not leak the secret."
+    },
+    {
+      "slabo": "The AI bill is high.",
+      "lepiej": "Our app calls the model API about two thousand times a day, and the bill is growing faster than the number of customers. I want to lower the cost without making the answers worse. Show where the most tokens are lost in the calls and suggest three changes sorted from the biggest saving. I paste an example call below.",
+      "dlaczego": "You give the scale and the goal, so you get concrete changes, not general advice."
+    }
+  ],
+  "glebiej": []
+}

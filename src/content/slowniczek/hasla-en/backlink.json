@@ -1,0 +1,27 @@
+{
+  "slug": "backlink",
+  "haslo": "backlink",
+  "inaczej": ["inbound link", "incoming link"],
+  "krotko": "A link on someone else's website that points to yours.",
+  "dluzej": "When another site (a portal, a blog, a business directory) puts a link to yours, you get a backlink. A search engine treats it as a signal that someone found your site worth recommending, and its crawler uses links to discover new sites. The quality of the linking site and how well its topic fits matter more than the number of links. Buying links to boost your ranking violates Google's guidelines.",
+  "poCo": "You understand what is going on when someone offers “SEO” or “link building”, and you can tell honest work from risky link buying.",
+  "przyAi": "AI can prepare a list of places where it is worth introducing yourself and write an email asking for a link. It will not check whether a site is trustworthy or whether a link is paid. You verify that yourself.",
+  "prompty": [
+    {
+      "slabo": "Get me links to my site.",
+      "lepiej": "I run a local bookstore with a cafe in Torun and I have a website. Suggest 8 honest ways to get links to it from local sites: city portals, book blogs, associations. For each one, say how to go about it and how much work it takes. Point out ideas to avoid, because a search engine may treat them as manipulation.",
+      "dlaczego": "You give the business and the place, so the suggestions are local, and the request for ideas to avoid protects you from risk."
+    },
+    {
+      "slabo": "Write an email about a link.",
+      "lepiej": "I own a ceramics studio and I wrote a guide to caring for clay dishes. I found a local home blogger who wrote about a similar topic. Write her a short, warm email of up to 100 words: praise one specific post of hers (I will insert the title myself), suggest she take a look at my guide, and leave the decision to her.",
+      "dlaczego": "You give context and tone, so the email is personal and not pushy."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The rel attribute marks a link: sponsored means paid, ugc means added by users, and nofollow means the site does not endorse it. Google treats these as hints and usually does not count such links when judging a site."
+    }
+  ]
+}

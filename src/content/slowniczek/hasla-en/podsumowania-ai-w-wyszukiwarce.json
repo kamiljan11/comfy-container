@@ -1,0 +1,22 @@
+{
+  "slug": "podsumowania-ai-w-wyszukiwarce",
+  "haslo": "AI summaries in search",
+  "inaczej": ["AI Overviews", "AI Mode", "AI answers in Google"],
+  "krotko": "An answer written by AI that a search engine shows above the list of pages or in a separate chat mode.",
+  "dluzej": "Instead of only a list of links, a search engine can pass your question to an AI program that reads the pages it found and builds a short answer from them. It usually also shows links to the pages it used. The answer can be incomplete or wrong, because the AI summarizes sources, may misread them or may add something they do not say. The names and workings of these features differ between search engines and change over time.",
+  "poCo": "You know the summary above the results is a proposed answer, not a verified fact, and you click through to the source when the matter is important.",
+  "przyAi": "For health, law and money, open the sources the answer links to. For your own site, this means some people will read only the summary and not visit, so your content has to be clear and specific.",
+  "prompty": [
+    {
+      "slabo": "Is what Google wrote true?",
+      "lepiej": "The search engine showed me an AI summary about the deadline for returning goods bought online. Help me check it: list the sources where I should find the answer (the law, a government office page) and say what to look for to tell fact from simplification. I am a consumer, not a lawyer.",
+      "dlaczego": "You ask for sources to check, so you do not have to take it on faith."
+    },
+    {
+      "slabo": "How do I get AI to cite my site?",
+      "lepiej": "I run the website of a small yoga studio. Search engines show AI summaries that sometimes cite competitors' pages. Tell me what I can do on my site to make the content clear to people and to search engines: heading structure, concrete answers to typical customer questions. Do not promise that this will guarantee a citation.",
+      "dlaczego": "A clear goal and a request for honest limits give a realistic list."
+    }
+  ],
+  "glebiej": []
+}

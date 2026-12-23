@@ -1,0 +1,21 @@
+{
+  "slug": "build",
+  "haslo": "build",
+  "krotko": "Turning code into an app ready to run: processing the files and putting them together into a package.",
+  "dluzej": "Before publishing, code written by a person or by AI has to be turned into a form that a computer or a browser can run, and put together into a ready package. Along the way the program often runs checks for errors. When you hear “the build failed”, something in the code or the settings made it impossible to prepare the app. The error message says what and where.",
+  "poCo": "When AI or a programmer writes “the build passed”, you know the code can be prepared for publishing. You do not yet know whether it works the way you want.",
+  "przyAi": "AI can write that everything is ready even though the project does not even build. Ask it to run the build and show the result. Passing this step does not yet prove that the program does what you want.",
+  "prompty": [
+    {
+      "slabo": "The build failed.",
+      "lepiej": "With the help of AI I built a simple website and when I try to publish it I get a red error. I am not a programmer. Below I am pasting the whole message. Explain in plain language what happened, what to fix and how to check that the fix worked. Give the steps in order, one sentence each.",
+      "dlaczego": "You paste the full message and ask for steps, so you get a useful fix."
+    },
+    {
+      "slabo": "Check whether it builds.",
+      "lepiej": "Before every change in my project, run the build and tell me whether it passed. If not, give the cause in three sentences and fix it. I want to avoid publishing a broken version. At the end give a short summary of what you changed.",
+      "dlaczego": "You ask for a check before publishing and for a summary."
+    }
+  ],
+  "glebiej": []
+}

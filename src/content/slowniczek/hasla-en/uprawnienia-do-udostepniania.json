@@ -1,0 +1,27 @@
+{
+  "slug": "uprawnienia-do-udostepniania",
+  "haslo": "sharing permissions",
+  "inaczej": ["file access rights", "link sharing", "document access"],
+  "krotko": "Settings that say who can open a shared file or link and what they may do with it.",
+  "dluzej": "When you share a document, you choose two things: who has access and what kind. Access can go to anyone who knows the link, or only to named people. The level is usually viewer (only looks), commenter or editor (changes the content). An “anyone with the link” link is more convenient, but if it falls into the wrong hands, strangers will see the document.",
+  "poCo": "You know that before sending a link you have to choose who can do what, and you can check it later.",
+  "przyAi": "When AI asks for a file from your drive or a link to a document, check what you are sharing. With tools that connect to your drive, select only the folders needed for the task.",
+  "prompty": [
+    {
+      "slabo": "How do I share a document?",
+      "lepiej": "I want to send my accountant a spreadsheet with invoices, but only to her, without the ability to make changes. Explain step by step how to set up sharing: to a chosen person, as a viewer, without a link for everyone. Also tell me how to check later who has access and how to take it away.",
+      "dlaczego": "You say who should have what access and ask how to take it away, so the whole cycle is covered."
+    },
+    {
+      "slabo": "It looks like someone has access.",
+      "lepiej": "I accidentally sent a link to a folder with company documents set to “anyone with the link”. Tell me how to close access quickly, how to check whether any stranger opened the files, and what to do if the files contained customer data. Write in order, briefly, because I am upset.",
+      "dlaczego": "You describe an urgent situation and the format you expect, so you get a list of steps, not an essay."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In apps, the permissions granted to integrations matter: choose the narrowest scope and revoke access when the task is done."
+    }
+  ]
+}

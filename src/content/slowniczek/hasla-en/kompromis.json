@@ -1,0 +1,22 @@
+{
+  "slug": "kompromis",
+  "haslo": "trade-off",
+  "inaczej": ["tradeoff"],
+  "krotko": "A choice in which gaining one thing means losing another, because you can't have everything at once.",
+  "dluzej": "In building systems, almost every decision costs something. A faster launch usually means fewer features or fewer tests, a cheaper solution can be harder to maintain, and more security can make a system harder to use. An architect looks for a solution in which the costs are well known and accepted by the people who bear the consequences.",
+  "poCo": "You know to ask “what do we lose by choosing this?”, and you stop treating one option as obviously better.",
+  "przyAi": "AI leans toward confident, clear-cut answers. Ask for a comparison of the options with the downsides of each and for what the choice depends on, and make the decision after matching it with your own priorities.",
+  "prompty": [
+    {
+      "slabo": "What should I pick?",
+      "lepiej": "I am ordering a booking system for a small clinic. The contractor gave me two options: a ready-made tool with a subscription or an app built to order. Compare them in a table: cost at the start and after two years, time to launch, flexibility and risks. At the end, say what the choice depends on instead of giving one answer.",
+      "dlaczego": "Asking for the decision factors instead of a verdict leads to a comparison that depends on your priorities."
+    },
+    {
+      "slabo": "Is this idea any good?",
+      "lepiej": "I run a small online shop with about 50 orders a day. I want the whole shop to run on one server, because it is the cheapest. Say what I gain, what I lose and at what scale this choice stops paying off. Start with the strongest argument against.",
+      "dlaczego": "Asking for the argument against limits the AI's tendency to agree with you."
+    }
+  ],
+  "glebiej": []
+}

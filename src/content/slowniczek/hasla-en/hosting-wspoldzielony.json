@@ -1,0 +1,22 @@
+{
+  "slug": "hosting-wspoldzielony",
+  "haslo": "shared hosting",
+  "inaczej": ["shared web hosting"],
+  "krotko": "A cheap service where your site sits on the same computer in a data center as the sites of many other customers.",
+  "dluzej": "The hosting provider rents one big computer, permanently connected to the internet, to many customers at once. Each has their own space for files, but the power and memory are shared, and the settings are fixed in advance. That is why it is cheap and simple, but with more traffic the site can slow down, and many programs cannot be installed there.",
+  "poCo": "You know where the low price comes from and why a site on such hosting can slow down or fail to handle a new feature.",
+  "przyAi": "When AI builds you something that needs its own program on the server, this kind of hosting may make that impossible. Ask the AI about the requirements and check whether your plan meets them.",
+  "prompty": [
+    {
+      "slabo": "Is this hosting enough?",
+      "lepiej": "I have a simple brochure site for my repair shop on shared hosting for around 15 PLN a month. I want to add online appointment booking that AI built for me in a modern framework. Write in plain language whether such hosting can usually handle it and which questions to ask the provider before I upload anything.",
+      "dlaczego": "Naming the type of hosting and the planned feature gives you a list of questions that will save you a failed launch."
+    },
+    {
+      "slabo": "Change my hosting.",
+      "lepiej": "I want to move my company site from shared hosting to another provider without any downtime. I am not a programmer. Prepare a checklist: what to copy, what to do with the domain and the company email, what to check after the move. A good result is a list I can tick off.",
+      "dlaczego": "Mentioning the domain and the email draws attention to the things that are most often forgotten."
+    }
+  ],
+  "glebiej": []
+}

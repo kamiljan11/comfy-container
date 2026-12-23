@@ -1,0 +1,27 @@
+{
+  "slug": "cta",
+  "haslo": "call to action (CTA)",
+  "inaczej": ["CTA", "call to action button"],
+  "krotko": "An invitation to act, usually a button or a sentence, that tells a visitor what to do next, for example “Order now.”",
+  "dluzej": "A CTA is one clear step visible on a page or in a message: click, call, sign up, buy. It works better when it starts with a verb and says what the person will get, for example “Download the price list.” A page can have one main CTA and several supporting ones. A loud call to action alone does not replace a good offer, and what works for you will only show in a test.",
+  "poCo": "You know that a button and its text are a separate decision, and you can ask for better calls to action on a page.",
+  "przyAi": "Ask the AI for several versions of the button text, each differing in something specific, then test them on your own site. The AI does not know what will work for your customers.",
+  "prompty": [
+    {
+      "slabo": "Write the button text.",
+      "lepiej": "I run a hair salon and my site has a button that says “Submit.” Write five better texts for the button that leads to booking an appointment. Each should be up to four words, start with a verb and say what the customer gets. Add one sentence to each on when it fits best.",
+      "dlaczego": "The limits on length and form give you texts you can use at once."
+    },
+    {
+      "slabo": "Check my site.",
+      "lepiej": "Below I paste the text of my home page. I own a car repair shop and I want people to call for a quote. Point out where the page lacks a clear call to action and propose one text for each of those places. Mark which one should be the main one.",
+      "dlaczego": "The AI has the material, the goal and a request for one main call to action, so the page does not get ten buttons."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Calls to action are tested with an A/B test: two versions of a button are shown to different visitors and you compare which got more people to act. The result is reliable with enough visits."
+    }
+  ]
+}

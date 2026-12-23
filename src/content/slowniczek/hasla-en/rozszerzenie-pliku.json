@@ -1,0 +1,27 @@
+{
+  "slug": "rozszerzenie-pliku",
+  "haslo": "file extension",
+  "inaczej": ["filename extension", "file type"],
+  "krotko": "The few characters after the dot at the end of a file name that tell you what kind of file it is.",
+  "dluzej": "In the name report.docx, the extension is .docx. The computer guesses from it what to open the file with, so .docx opens in a word processor and .png in a photo viewer. Changing only the ending does not turn the file into another kind: a photo renamed to .pdf will not become a document. You have to save the file in the new format or convert it. Some systems hide extensions by default.",
+  "poCo": "You know which format to ask for and why a file “won’t open”.",
+  "przyAi": "When you order a file from an AI, name the extension you need (.docx, .xlsx, .csv). Sometimes a chat gives you text to paste instead of a real file, so check what you actually received.",
+  "prompty": [
+    {
+      "slabo": "Save this in a file.",
+      "lepiej": "I run a café and want to print the menu. Save the list of dishes below in a format I can open in Word, that is, as a .docx file. If you cannot create a file, say so and give me text ready to paste. Group the dishes into categories and put prices in a separate column.",
+      "dlaczego": "You give the extension, the purpose and a fallback, so you know what you will get."
+    },
+    {
+      "slabo": "The website won't take my photo.",
+      "lepiej": "The photo from my iPhone has the .heic extension and my company website will not accept it. I am not an IT person. Tell me in plain language which photo extensions most websites accept and how to change the format of a photo on a phone or a computer. Describe the steps one by one.",
+      "dlaczego": "You name the extension and the device, so you get steps that fit your situation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Code and settings files often have names that start with a dot, or have no extension at all. The name itself then tells you the kind of file, for example .env is a file with a program's settings."
+    }
+  ]
+}

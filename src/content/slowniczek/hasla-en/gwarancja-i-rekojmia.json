@@ -1,0 +1,22 @@
+{
+  "slug": "gwarancja-i-rekojmia",
+  "haslo": "statutory warranty and commercial guarantee",
+  "inaczej": ["warranty for defects", "quality guarantee"],
+  "krotko": "Two ways a contractor answers for defects in delivered software: the statutory warranty comes from law, the guarantee from the contract.",
+  "dluzej": "The statutory warranty is liability for defects that comes from the Polish civil code, and a contract between companies can limit its scope. A guarantee is an additional, voluntary commitment by the contractor, for example “we fix bugs free of charge for 12 months,” and the contractor writes its terms into the contract. Both can exist together, so the contract should describe how they relate. Also check what counts as a defect (for example, a mismatch with the specification), how to report it and what the guarantee excludes.",
+  "poCo": "You know what to ask about at acceptance and what to put in the contract, instead of assuming bugs will be fixed for free.",
+  "przyAi": "AI can summarize a guarantee clause and suggest questions, but it does not replace a lawyer. Paste in a fragment of the contract and ask for a list of unclear points that you can settle with the contractor.",
+  "prompty": [
+    {
+      "slabo": "What does this clause mean?",
+      "lepiej": "Below I paste the guarantee clause from a contract for an app. I am a small business owner, not a lawyer. Explain in plain language what the contractor promises, what it does not cover and which three things are unclear. Turn that into questions I will take to a lawyer, because I leave the legal assessment to them.",
+      "dlaczego": "You ask for unclear points, not a verdict, so you get questions for a lawyer."
+    },
+    {
+      "slabo": "Compare the guarantees.",
+      "lepiej": "I have two offers for a company website. One gives a 6-month guarantee, the other 12 months, but excludes changes made by others. Put them in a table: period, what counts as a defect, how to report, what is excluded, what happens after the period. Add what to ask each contractor so I can compare them fairly.",
+      "dlaczego": "You ask for a table with the same criteria, so the comparison is fair."
+    }
+  ],
+  "glebiej": []
+}

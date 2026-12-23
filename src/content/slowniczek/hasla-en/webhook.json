@@ -1,0 +1,21 @@
+{
+  "slug": "webhook",
+  "haslo": "webhook",
+  "krotko": "A notification that one service sends to your program on its own when something happens.",
+  "dluzej": "Instead of calling the shop every minute to ask whether the package has arrived, you leave your number and the shop calls you. That is how a webhook works: a payment went through, an order came in, and your program gets a message right away.",
+  "poCo": "You know how to ask AI to connect two services so they react right away, without checking by hand.",
+  "przyAi": "Thanks to webhooks, services can start your AI automation the moment something happens. When you describe the task, say what the starting signal should be and what should happen if the notification does not arrive.",
+  "prompty": [
+    {
+      "slabo": "Let my spreadsheet know about new orders.",
+      "lepiej": "I run a small shop and I want every new order to land in my spreadsheet. Check whether my shop sends a webhook for a new order, and if it does, describe step by step how to set up saving it to the spreadsheet as a new row. Use plain language, because I'm not a programmer.",
+      "dlaczego": "You ask for a check and for steps, so you get a plan that works."
+    },
+    {
+      "slabo": "Connect payments.",
+      "lepiej": "I'm a developer for a small shop. Handle the payment webhook so that the same message arriving twice does not save the order twice, and verify the signature so nobody can pose as the payment provider. Reason: payment services sometimes resend notifications.",
+      "dlaczego": "Giving the reasons for the safeguards helps the AI choose the right solution."
+    }
+  ],
+  "glebiej": []
+}

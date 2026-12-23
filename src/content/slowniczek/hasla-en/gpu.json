@@ -1,0 +1,27 @@
+{
+  "slug": "gpu",
+  "haslo": "GPU",
+  "inaczej": ["graphics processing unit", "graphics card"],
+  "krotko": "Graphics processor: a chip for thousands of parallel calculations, today the main engine for training and running AI models.",
+  "dluzej": "The GPU was built to draw graphics, where the same simple operations have to be computed for millions of points at once. The work of an AI model is mostly multiplying huge tables of numbers, the same kind of task, so a GPU computes it many times faster than an ordinary processor. For a model to run fast, it has to fit in the memory of the card; whatever does not fit is computed by the slower processor. That is why the amount of this memory often decides which model you can run comfortably.",
+  "poCo": "You understand why AI servers are expensive and why the memory of a graphics card is key when you run models on your own machine.",
+  "przyAi": "When someone wants to run an AI model on their own hardware, the first question is about the graphics card and its memory. It decides how big a model will fit at all and how fast it will answer.",
+  "prompty": [
+    {
+      "slabo": "What computer should I buy for AI?",
+      "lepiej": "I run a one-person translation business and I want to run AI models on my own computer so my clients' data never leaves it. The budget is about 8,000 PLN. Explain what to look at in a graphics card (memory, manufacturer, drivers) and give three configurations with reasons. Also say how to check whether a model will fit in the card's memory.",
+      "dlaczego": "You give the goal, the budget and the shape of the answer, so you get concrete options."
+    },
+    {
+      "slabo": "Why is my AI slow?",
+      "lepiej": "I ran a model on a laptop with a graphics card and the words appear with a long delay. Below I paste the computer specs and the model name. Check whether the model fits in the card's memory or runs on the processor, tell me how to measure that myself, and give three fixes, starting with the cheapest.",
+      "dlaczego": "You give the hardware details, so the diagnosis is specific."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The speed of text generation is often limited by memory bandwidth, not by the number of cores. That is why specialized AI chips like TPUs and NPUs also exist."
+    }
+  ]
+}

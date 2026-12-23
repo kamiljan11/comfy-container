@@ -1,0 +1,26 @@
+{
+  "slug": "firebase",
+  "haslo": "Firebase",
+  "krotko": "A set of Google services for apps: a database, login, hosting and other ready parts in one place.",
+  "dluzej": "Firebase gives an app builder ready-made building blocks running on Google servers, so there is no need to write your own back end. The most common ones are its databases (Firestore keeps data in documents, Realtime Database in one big tree of data), user login, file storage and hosting. Data can refresh on screen live. Supabase plays a similar role, but it is built on PostgreSQL, that is on tables and SQL.",
+  "poCo": "You understand what you get with Firebase, and you can compare it with alternatives when AI proposes a back end for an app.",
+  "przyAi": "AI may suggest Firebase for simple apps. Ask about costs at higher traffic, and about how to export your data if you ever want to change provider.",
+  "prompty": [
+    {
+      "slabo": "Make a backend for the app.",
+      "lepiej": "With AI's help I want to build a simple mobile app for signing up to yoga classes. I have a few dozen people and no developer. Compare Firebase and Supabase for my case: login, database, cost at the start and the risk of being tied to one provider. End with a recommendation and one sentence of reasoning.",
+      "dlaczego": "You give the scale and the lack of a developer, so the AI weighs what matters to you."
+    },
+    {
+      "slabo": "How does Firebase work?",
+      "lepiej": "AI gave me app code that uses Firestore. I own a small business and I do not program. Explain in plain language where this app keeps its data, who can see it, and what I should check in the access rules so that customer data is not public.",
+      "dlaczego": "You ask about access to data, so you get a checklist."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A document database has to be designed around your queries, because it has no joins like SQL. In Firestore, billing depends partly on the number of reads and writes, so a badly designed list can produce unexpected costs."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "klucz-glowny-i-obcy",
+  "haslo": "primary key and foreign key",
+  "inaczej": ["PK and FK"],
+  "krotko": "A primary key identifies exactly one row of a table, and a foreign key links it to a row in another table.",
+  "dluzej": "A primary key is a column (usually an ID) whose value is different in every row, so there is no doubt which row you mean. A foreign key is a column in another table that holds such a value, for example a customer number in the orders table. The database guards this link: it will not let you add an order for a customer who does not exist, or delete a customer whose orders still exist, unless you set different behavior.",
+  "poCo": "You understand a table layout from AI and can ask what happens to the orders when you delete a customer.",
+  "przyAi": "When designing tables, AI fills in keys based on its own assumptions. Ask what should happen to related records on deletion, and check that the relationships in your description match what it generated.",
+  "prompty": [
+    {
+      "slabo": "Connect the tables.",
+      "lepiej": "I have a small bike rental shop and need a database with customers, bikes and rentals. Propose tables with primary and foreign keys and describe the links in words: which table points to which. Also explain what will happen to the rental history when I delete a customer, and suggest a safe setting.",
+      "dlaczego": "You ask for a description of the links and the effect of deletion, so you see the risk right away."
+    },
+    {
+      "slabo": "Foreign key constraint error.",
+      "lepiej": "When I add an order to the database I get an error about a foreign key violation. I am pasting it below with the definitions of the customers and orders tables. Explain in plain language what the database considered invalid, and show how to fix the data or the order of adding so the order gets saved.",
+      "dlaczego": "You paste the error and the structure, so the AI points to a specific column."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Foreign key options (cascade, restrict, set null) decide the fate of related records. A foreign key column is usually worth indexing, because otherwise joins and deletes on large tables slow down."
+    }
+  ]
+}

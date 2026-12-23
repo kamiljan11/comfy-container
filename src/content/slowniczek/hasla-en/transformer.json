@@ -1,0 +1,21 @@
+{
+  "slug": "transformer",
+  "haslo": "transformer",
+  "krotko": "A neural network architecture on which most of today's language models are built; its core is the attention mechanism.",
+  "dluzej": "Text is split into tokens. In each layer, every token is compared with the other tokens (in models that write text, only with those before it), and from that it computes attention weights, meaning how much information to take from each one, and mixes that information. That is how the word “she” can draw its meaning from a name several sentences earlier. From many such layers the model computes the probabilities of the next token. The cost of computation grows sharply with the length of the text, because every token looks at the earlier ones.",
+  "poCo": "You understand where the context limit comes from and why long conversations use more computing power. It is also the “T” in GPT.",
+  "przyAi": "A transformer lets a model analyze all the text you entered at once, but only within a limited window. In a very long conversation the model can lose earlier threads, so go back to the important points you agreed on and repeat them.",
+  "prompty": [
+    {
+      "slabo": "Explain the transformer to me.",
+      "lepiej": "I am an analyst at a logistics company, not a programmer, and next week I am talking to a vendor about deploying a language model. Explain what a transformer and the attention mechanism are, in five sentences and with one example using a sentence from an invoice. At the end, say what follows from this for the length of documents we can paste.",
+      "dlaczego": "You give the situation, the purpose of the talk and the shape of the answer, so you get usable knowledge and not a lecture."
+    },
+    {
+      "slabo": "Why is long text processed more slowly?",
+      "lepiej": "My team pastes 80-page contracts into a model, and the answers come slowly and cost a lot. Explain technically how the attention mechanism makes the cost grow with the length of the context, and propose three ways to lower the cost without losing meaning, with the drawback of each.",
+      "dlaczego": "You describe a real problem, so the answer connects theory with a decision."
+    }
+  ],
+  "glebiej": []
+}

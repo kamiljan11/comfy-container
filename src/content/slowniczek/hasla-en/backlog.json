@@ -1,0 +1,21 @@
+{
+  "slug": "backlog",
+  "haslo": "backlog",
+  "krotko": "A list of everything to be done in a project, ordered by importance.",
+  "dluzej": "Ideas, fixes and features wait here for their turn. The most important are at the top, and the team takes them in order. A backlog is alive: you add, reorder and remove items. This is where you have real influence: you can change the order.",
+  "poCo": "Instead of saying “do it now”, you move an item in the backlog and see what gets delayed as a result.",
+  "przyAi": "AI speeds up work, so the to-do list grows faster. It helps you keep it in order: ask it to break an idea into tasks and to split them into urgent and later. You still set the order.",
+  "prompty": [
+    {
+      "slabo": "Organize our tasks.",
+      "lepiej": "Together with a software company we are building an online shop and we have forty loose ideas for features. I need a backlog that shows what to do first. The list is pasted below. Group it by value for the customer and by work for the developers, and give the result as a table: task, importance, short reason. Point out five items for the first month.",
+      "dlaczego": "The criteria for importance are explicit, so the order can be defended in front of the team."
+    },
+    {
+      "slabo": "What do we have to do in the project?",
+      "lepiej": "I am the owner of a small company and I have an outside team building an app. I want to understand our backlog, so I am pasting an export from the tool below. List what is already done, in progress and not yet started, with one line per task at most. End with three tasks I should ask the team about, because they look unclear.",
+      "dlaczego": "You ask for the status and for questions to the team, so you have a plan for the conversation."
+    }
+  ],
+  "glebiej": []
+}

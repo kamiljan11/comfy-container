@@ -1,0 +1,32 @@
+{
+  "slug": "petla-zrob-sprawdz-popraw",
+  "haslo": "self-correction loop",
+  "inaczej": ["iterative refinement loop"],
+  "krotko": "The AI does a task, checks the result itself, fixes it and repeats until it is right.",
+  "dluzej": "Instead of one answer, the AI gets a goal and a way to check, for example tests. It does the work, checks, sees the errors, fixes them and checks again. It is good to set a limit on rounds and a stop condition, so it does not spin forever.",
+  "poCo": "You get a result that has already been checked, not a first draft. You only have to say how to tell that it is right.",
+  "przyAi": "The result of such a loop is only as good as the check you give it. Provide tests or criteria, a limit on rounds and a stop condition, because without them the AI may go in circles or call a draft finished.",
+  "prompty": [
+    {
+      "slabo": "Fix these errors in my program.",
+      "lepiej": "My program has several failing tests. Fix them in a loop: run the tests, fix the code, run again and so on until they all pass, but at most five times. If the same error comes back twice, stop and describe what you tried. At the end, show the test results.",
+      "dlaczego": "A limit on attempts and a stop condition protect against going in circles."
+    },
+    {
+      "slabo": "Improve this text.",
+      "lepiej": "I'm pasting a description of a service offer for a client below. Improve it in several passes: first check for mistakes, then the length, so it fits in six sentences, then the tone, so it is warm. After each pass, say in one sentence what you changed, and at the end give the final version.",
+      "dlaczego": "Each pass has its own criterion, so the fixes are orderly."
+    },
+    {
+      "slabo": "Make a website.",
+      "lepiej": "Build a simple brochure website for my ceramics studio. After each step, run the site and take a screenshot, compare it with my description and fix what does not match. Repeat until the site looks right on a phone and a computer, at most four times. At the end, list what you checked.",
+      "dlaczego": "You say what the AI should check, so it finds the gaps itself."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In bigger systems the checking is done by a separate agent with fresh context, and the limit on rounds and the stop condition are set in advance."
+    }
+  ]
+}

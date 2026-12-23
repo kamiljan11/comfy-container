@@ -1,0 +1,32 @@
+{
+  "slug": "model-ai",
+  "haslo": "AI model",
+  "inaczej": ["LLM", "large language model"],
+  "krotko": "A program that learned from a huge amount of text and uses it to put together answers.",
+  "dluzej": "The model is the “brain” of a chat. It was given a huge amount of text to read and learned which words usually follow each other. That is why it writes smoothly but does not check on its own whether something is true. The chat is the window you talk through, and the model is what answers inside.",
+  "poCo": "When someone says “this model is better,” you know they mean the engine under the chat. Different models differ in quality, speed and price.",
+  "przyAi": "The model name under the chat decides the quality of answers, the speed and the price. When someone says a model is better, ask for which task, because a cheaper one is enough for simple jobs.",
+  "prompty": [
+    {
+      "slabo": "Which chat is the best?",
+      "lepiej": "I write a lot of emails and sometimes translate texts into another language. Explain in plain language how the AI models in chats differ and what to look at when choosing: language support, text length, price. Make a short list of questions I should answer before I choose. Six points at most.",
+      "dlaczego": "You describe what you use AI for, so the selection criteria fit."
+    },
+    {
+      "slabo": "How do you work?",
+      "lepiej": "I'm not technical and I want to understand how an AI model puts together its answers. Explain it with an example, the way you would to an eighth grader, in five sentences. Add one sentence on why the model sometimes says something untrue in a confident tone.",
+      "dlaczego": "You give the reader's level and the length, so the explanation is easy to follow."
+    },
+    {
+      "slabo": "Check this.",
+      "lepiej": "Below I'm pasting a passage from the internet about health, and I want to know how far I can trust it. Tell me what you know for sure and what you might not know, because the model learned only up to a certain point. Suggest two ways to check it against other sources. Seven sentences at most.",
+      "dlaczego": "You separate what the model knows from what has to be checked elsewhere."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Models differ in size, price and speed. A smaller one is enough for simple things, and a bigger one is better for hard ones."
+    }
+  ]
+}

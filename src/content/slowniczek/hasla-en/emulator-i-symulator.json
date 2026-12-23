@@ -1,0 +1,22 @@
+{
+  "slug": "emulator-i-symulator",
+  "haslo": "emulator and simulator",
+  "inaczej": ["Android emulator", "iOS Simulator"],
+  "krotko": "Programs on a computer that pretend to be a phone, so you can test an app without a real device.",
+  "dluzej": "An emulator imitates a device along with its system, so Android runs on a computer as it does on a phone. A simulator imitates the system's environment without recreating the hardware: the iOS Simulator runs on a Mac inside Xcode. Both let you check screens, sizes and language. They reproduce battery, camera, sensors and speed only roughly, so before launch the app must be tested on real phones.",
+  "poCo": "You know what “we tested in an emulator” means in a contractor's report, and when that is not enough.",
+  "przyAi": "AI can run app tests in an emulator and report the results. Ask which things were checked only in an emulator, because the camera, notifications and battery often behave differently.",
+  "prompty": [
+    {
+      "slabo": "How do I test the app?",
+      "lepiej": "I am ordering a mobile app and I want to check what was tested. List what is usually checked in an emulator or simulator, and what must be checked on real phones (camera, notifications, battery, weak internet). Prepare a short set of questions for the contractor about the devices they tested on.",
+      "dlaczego": "You ask for a split between emulator and real phone, so you can check the report."
+    },
+    {
+      "slabo": "I only have an iPhone.",
+      "lepiej": "I want to see how my app works on Android, but I have only an iPhone and a Windows computer. Describe the options: an Android emulator, a real cheap phone, online testing services. For each, give the pros, the cons and the approximate cost or how to find it out. Recommend the best option for someone who does not program.",
+      "dlaczego": "You name your own devices, so the options are realistic."
+    }
+  ],
+  "glebiej": []
+}

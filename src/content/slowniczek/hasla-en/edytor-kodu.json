@@ -1,0 +1,27 @@
+{
+  "slug": "edytor-kodu",
+  "haslo": "code editor",
+  "inaczej": ["IDE", "development environment"],
+  "krotko": "A program for writing and reading code that colors the syntax and makes suggestions, and in AI-powered versions can propose changes itself.",
+  "dluzej": "Code is plain text, so you could write it in Notepad, but a code editor makes the work easier: it colors the syntax, suggests names, shows errors, searches the whole project and works with Git. Visual Studio Code and Cursor, which is built on it, are popular. In editors with AI, the model sees the open project and can propose or make changes across many files. In many setups you approve them.",
+  "poCo": "You know what to install to open a project made with AI and see its files.",
+  "przyAi": "Tutorials on building with AI assume an open code editor. Before you accept changes the AI made in files, look at the preview of the differences (the diff) and run the project.",
+  "prompty": [
+    {
+      "slabo": "How do I start coding with AI?",
+      "lepiej": "I am not a programmer and I want to build a simple site for my ceramics studio with the help of AI. I have Windows 11. Describe step by step what to install (a code editor), how to open the project folder in it and how to start a preview of the site. For each step, say what I should see on the screen so I know it went well.",
+      "dlaczego": "You give your level, system and goal, so the instructions fit and can be checked."
+    },
+    {
+      "slabo": "The AI changed some files.",
+      "lepiej": "I asked an editor with AI to add a contact form, and it turned out it had changed six files. I do not know if that is normal. Explain how to view in the editor what exactly was changed (a comparison of differences), how to undo everything or one file and how to check that the site still starts.",
+      "dlaczego": "You ask about viewing and undoing changes, so you gain control over what the AI does."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "An editor with AI may have permission to run commands in the terminal. It is worth setting it to ask for approval before each such command."
+    }
+  ]
+}

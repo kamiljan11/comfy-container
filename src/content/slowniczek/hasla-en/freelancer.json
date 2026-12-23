@@ -1,0 +1,27 @@
+{
+  "slug": "freelancer",
+  "haslo": "freelancer",
+  "inaczej": ["independent contractor", "self-employed contractor"],
+  "krotko": "A person who works for themselves and takes on assignments instead of being an employee of one company.",
+  "dluzej": "In software, a freelancer is usually one person, often running a one-person business, who does a project or part of one. You have direct contact with them and usually lower overhead than at a company with an office. The risk is that all the knowledge about the project may sit in one head: a vacation, an illness or the contractor disappearing stops the work, and a new person takes a long time to get into someone else's code.",
+  "poCo": "You know what to ask before hiring: who has access to the code, what happens if the contractor is ill, and who owns the rights to the result.",
+  "przyAi": "A freelancer can also write code with AI, so ask how they check the result (tests, review) before they hand it over. AI can help you draft questions for the contractor and an outline of contract points, but have a lawyer check them.",
+  "prompty": [
+    {
+      "slabo": "How do I vet a freelancer?",
+      "lepiej": "I want to hire a freelancer to build a site with bookings and I do not know IT. Prepare a list of 10 questions to ask before signing a contract: about experience, how the code will be handed over, access to the hosting account, a stand-in during illness and rights to the result. Write them in plain language, and after each add a sentence on which answer should reassure me and which should worry me.",
+      "dlaczego": "You give the situation and the way to judge, so each question comes with a way to rate the answer."
+    },
+    {
+      "slabo": "Write a contract with a freelancer.",
+      "lepiej": "I am ordering a simple online shop from a freelancer and I want to be sure that after the work is done the code and access are mine. List the points that should be in the contract: scope, deadline, handover of source code, access, copyright, fixes after acceptance. Mark which ones are worth showing to a lawyer. This is a draft for a talk with a lawyer, not a finished contract.",
+      "dlaczego": "Saying it is a draft for a lawyer sets the AI to produce a list of points rather than confident legal text."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Project knowledge concentrated in one person is a risk called the “bus factor”: the number of people whose loss would stop the project. With a freelancer it is one, so put documentation and repository access in the contract."
+    }
+  ]
+}

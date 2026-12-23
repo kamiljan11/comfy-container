@@ -1,0 +1,27 @@
+{
+  "slug": "rynek-pracy-ai",
+  "haslo": "AI and the job market (job automation)",
+  "inaczej": ["AI and jobs", "automation of work", "will AI take my job"],
+  "krotko": "The question of how AI changes occupations: which tasks it takes over, which roles disappear and which are only now appearing.",
+  "dluzej": "AI usually automates single tasks, not whole occupations: writing drafts, summarizing, translating, simple programming. An occupation where a large share of tasks can be automated changes or needs fewer people, but new roles also appear. Estimates of how many jobs will vanish differ a lot and are forecasts, not measurements. Companies sometimes blame layoffs on AI, but it is hard to judge how much AI is really the cause.",
+  "poCo": "You read headlines critically and look at your own tasks: which can be handed to AI and where your judgment counts.",
+  "przyAi": "Instead of asking whether AI will replace your occupation, break your work into tasks and check in a chat which ones AI does well and which need you. Treat the result as the start of a conversation, not a verdict.",
+  "prompty": [
+    {
+      "slabo": "Will AI take my job?",
+      "lepiej": "I am an accountant at a small company and I am afraid AI will take over my work. List my typical tasks (retyping invoices, reconciling statements, talking with clients, tax advice) and for each one rate how much AI can help and where a human is needed. At the end suggest three skills worth investing in. Say that this is a rough estimate.",
+      "dlaczego": "You break the occupation into tasks, so you get a useful answer instead of a general “yes” or “no”."
+    },
+    {
+      "slabo": "Which jobs will disappear?",
+      "lepiej": "I am preparing a presentation about AI and work for students at a vocational school. Make a comparison: which tasks in the jobs of electrician, hairdresser, driver and accountant are easiest to automate today, and which are hardest. Mark which statements are forecasts, and give sources I can check.",
+      "dlaczego": "You ask to separate forecasts from facts and to give sources, so you can verify the presentation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Economists study the effect of AI at the level of tasks, not whole occupations, because the same occupation is made of tasks that differ in how easy they are to automate."
+    }
+  ]
+}

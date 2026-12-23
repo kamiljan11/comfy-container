@@ -1,0 +1,27 @@
+{
+  "slug": "outbox",
+  "haslo": "transactional outbox",
+  "inaczej": ["outbox pattern"],
+  "krotko": "A way to make sure a message to another system does not get lost, even when something fails along the way.",
+  "dluzej": "Instead of sending a message right away, the system saves it at the same moment as the order, in a special table, like an outgoing mail tray. A separate process sends it later and retries until it works. An order will not be saved without its message, or the other way around. Because of the retries, the same message may arrive twice, so the receiver has to tolerate that.",
+  "poCo": "When it matters that an email or a note to the warehouse always goes out after an order, you know what to ask the contractor.",
+  "przyAi": "When AI builds a system in which an email or a message to the warehouse should go out after an order, it is easy to get a version that loses the message in a failure. State the requirement that a message must not be lost, and ask how it is ensured.",
+  "prompty": [
+    {
+      "slabo": "The order doesn't always reach the warehouse.",
+      "lepiej": "I'm the architect of an online store, and sometimes an order is saved in the database but the message to the warehouse system does not go out. Propose the outbox pattern: a table of messages saved in the same transaction and a process that sends them. Show the table schema and pseudocode for the process. I need no message to be lost and none to be sent twice.",
+      "dlaczego": "You describe a real problem and two goals, so the solution has concrete requirements."
+    },
+    {
+      "slabo": "How do I send messages without duplicates?",
+      "lepiej": "We have an outbox table and a process that sends messages from it to a queue. When the process fails, some messages go out twice. Show how to mark messages as sent and how to protect the receiver from a duplicate. Give the result in three points with an example for each.",
+      "dlaczego": "You describe the symptom and ask for two safeguards, so you cover both sides."
+    },
+    {
+      "slabo": "When does outbox make sense?",
+      "lepiej": "I lead a team that is considering an outbox in a booking system. Write a short comparison: when the pattern pays off, when it is overkill and what alternative we have. I need an answer of half a page at most that I will show the team before a decision.",
+      "dlaczego": "You ask for the limits of use, so you do not adopt the pattern out of habit."
+    }
+  ],
+  "glebiej": []
+}

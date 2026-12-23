@@ -1,0 +1,30 @@
+{
+  "slug": "dashboard",
+  "haslo": "dashboard",
+  "krotko": "One screen with the most important numbers and charts, pulled together from different places.",
+  "dluzej": "A dashboard takes data from a source, such as a spreadsheet, a shop or a database, works out totals and averages, and shows them as tiles and charts. It refreshes every so often or live. It is like a car dashboard, except a car shows fixed readings, while a business dashboard shows only what someone chose and calculated. A poor choice of numbers gives a pretty but misleading picture.",
+  "poCo": "You can ask for a dashboard with numbers that help you make decisions.",
+  "przyAi": "AI can quickly draw a dashboard with tiles and charts, but you decide which numbers it shows and from what source. Describe the decision the dashboard should help with, and check a few values against the source data.",
+  "prompty": [
+    {
+      "slabo": "Make me a dashboard.",
+      "lepiej": "I run a bakery with two points of sale, and every week I type the sales into a spreadsheet. Suggest six numbers for one screen, for the owner, who looks at it for a minute in the morning. For each, say what decision it helps with and how often it should refresh. Leave out anything that looks good but serves no purpose.",
+      "dlaczego": "You ask for numbers tied to decisions, so the dashboard is not just decoration."
+    },
+    {
+      "slabo": "A dashboard from my file.",
+      "lepiej": "Below is a CSV export of the last three months of sales. Build a simple summary page: sales month over month, the five best products and a weekly chart. The data must stay on my computer. At the end, point out three things in the data that could be misleading, such as missing days.",
+      "dlaczego": "You set the content and where the data stays, and you ask for warnings, so the result can be checked."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A dashboard pulls data through an API or reads a database directly, and how fresh it is depends on the refresh schedule."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Dashboard queries put load on the database, so with more traffic they are run in a separate reporting layer or on a read replica."
+    }
+  ]
+}

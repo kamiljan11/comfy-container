@@ -1,0 +1,22 @@
+{
+  "slug": "model-kaskadowy",
+  "haslo": "waterfall",
+  "inaczej": ["waterfall model", "waterfall approach", "waterfall methodology"],
+  "krotko": "A way of running a project in stages, one after another: first requirements, then design, build, testing and acceptance.",
+  "dluzej": "Each stage starts after the previous one ends, and the scope and price are usually fixed at the start. This gives a clear plan and a contract split into stages, but changing requirements midway is hard and costly, and the first working program shows up only late. The agile approach does the opposite: small pieces and frequent corrections.",
+  "poCo": "You understand why a staged contract needs well-prepared requirements, and how this differs from working in sprints.",
+  "przyAi": "Waterfall needs a good description at the start, and AI helps with that. Ask it to check the requirements for gaps before you sign the contract, because a late change is expensive.",
+  "prompty": [
+    {
+      "slabo": "Agile or waterfall?",
+      "lepiej": "I'm ordering an order management system for my wholesale business. I know the requirements well and they should not change much, and the board wants a fixed price and deadline. Explain when the waterfall model makes sense and when working in sprints would be better. A good answer has two arguments for each and a recommendation for my case.",
+      "dlaczego": "You give the project conditions, so the recommendation fits."
+    },
+    {
+      "slabo": "Check the requirements.",
+      "lepiej": "We have a staged contract in the waterfall model. Below I'm pasting the requirements description for the first stage. I'm on the client side. Point out unclear sentences and missing information that could later cost us a change, and suggest questions for the vendor. Reason: a fix after a stage is closed is something we pay for.",
+      "dlaczego": "You give the reason, so the AI looks for gaps that would raise the cost of changes."
+    }
+  ],
+  "glebiej": []
+}

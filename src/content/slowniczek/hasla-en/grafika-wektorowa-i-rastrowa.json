@@ -1,0 +1,27 @@
+{
+  "slug": "grafika-wektorowa-i-rastrowa",
+  "haslo": "vector vs raster graphics",
+  "inaczej": ["vector and raster", "bitmap"],
+  "krotko": "Two ways to store an image: a description of shapes you can enlarge without losing sharpness, or a grid of colored dots.",
+  "dluzej": "Raster graphics (photos, JPG and PNG files) are a grid of tiny colored dots, called pixels. When you zoom in a lot, the dots become visible and the image turns blurry. Vector graphics store shapes and lines together with a description of how to draw them, so the computer draws them again at any size. That is why a logo for a printed banner should be a vector, while a photo is raster.",
+  "poCo": "You know which logo file to ask a designer for, and why you cannot turn a small picture into a big poster.",
+  "przyAi": "AI image generators usually create raster images, so you cannot enlarge a logo from them for print without losing sharpness. Need a vector? Ask for SVG code, or have the logo redrawn.",
+  "prompty": [
+    {
+      "slabo": "Make a logo for a banner.",
+      "lepiej": "I run a car repair shop and I am ordering a banner that is 3 by 1 meters. I only have my logo as a small PNG file. Explain in plain language whether I can use it for the banner and what I should ask the designer to hand over. Add a short list of file formats I should get for printing.",
+      "dlaczego": "You give the use and the size, so the AI points to specific formats."
+    },
+    {
+      "slabo": "The AI image is blurry.",
+      "lepiej": "I generated an illustration with AI for an A5 flyer, but it looks fuzzy after printing. I do not know much about graphics. Explain whether this is a matter of raster and size, and give three ways to fix it: generating at a higher resolution, enlarging it with an image upscaling program, and redrawing it as vector graphics. For each, say what it achieves and what it costs.",
+      "dlaczego": "You ask for a comparison of options with costs, so you can choose sensibly."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A raster image can be turned into a vector one by automatically tracing its shapes (vectorizing), but for photos and complex images the result is an approximation and needs touch-ups."
+    }
+  ]
+}

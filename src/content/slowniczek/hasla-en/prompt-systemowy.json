@@ -1,0 +1,32 @@
+{
+  "slug": "prompt-systemowy",
+  "haslo": "custom instructions",
+  "inaczej": ["system prompt"],
+  "krotko": "A standing instruction that the chat receives before every conversation with you.",
+  "dluzej": "You enter it once, in settings, and do not have to repeat it. For example: answer in English, briefly, call me by my first name, and if you do not know something, say so. The chat attaches it to its system prompt, the hidden instructions the model gets at the start of a conversation. Where you enter it depends on the chat.",
+  "poCo": "You do not start every conversation with the same requests. If you do not know where to set it, ask the chat itself.",
+  "przyAi": "Standing rules entered in settings apply in every conversation, so it is worth checking them when answers sound odd. If someone gave you a ready-made chatbot, its behavior also comes from a hidden instruction that you cannot see.",
+  "prompty": [
+    {
+      "slabo": "Answer briefly.",
+      "lepiej": "I own a small business and use the chat mostly for emails to customers. Write my custom instructions: answer in English, politely, in five sentences at most, with no headings or bullet points unless I ask. Ask me if something important is missing.",
+      "dlaczego": "You record a standing preference once, so you do not repeat it in every conversation."
+    },
+    {
+      "slabo": "You wrote a lot again, I wanted it short.",
+      "lepiej": "The chat keeps giving answers that are too long, and I have little time. Suggest three ready versions of custom instructions that set short answers of up to three sentences, but allow longer ones for hard questions. Each version in two sentences, so I can choose.",
+      "dlaczego": "You ask for several versions to choose from, so it is easy to pick the one that fits."
+    },
+    {
+      "slabo": "Write simpler.",
+      "lepiej": "I want the chat to always explain things as if speaking to a person with no technical knowledge. Write custom instructions: simple words, short sentences, jargon always explained in parentheses, and one sentence of summary at the end. Up to fifty words.",
+      "dlaczego": "You describe what a good answer looks like, so the chat holds to it every time."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In an app you build, the system prompt sets the role and limits of the assistant. The user does not see it, and the model receives it before every conversation."
+    }
+  ]
+}

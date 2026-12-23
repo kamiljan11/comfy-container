@@ -1,0 +1,22 @@
+{
+  "slug": "css",
+  "haslo": "CSS",
+  "inaczej": ["Cascading Style Sheets", "stylesheets"],
+  "krotko": "The language that tells a page how to look: colors, spacing, fonts, layout.",
+  "dluzej": "HTML says what is on the page, and CSS says how it looks. The full name is Cascading Style Sheets. “Cascading” because when several rules apply to the same element, the more specific or later one wins. That is why one change sometimes affects half the page.",
+  "poCo": "You understand why a small change in looks can be troublesome, and how to ask for it.",
+  "przyAi": "Appearance fixes from AI often break other places. Describe the change the way you see it: color, spacing, size and place on the page. Attach a screenshot, and ask for a change to that one element only.",
+  "prompty": [
+    {
+      "slabo": "Make it look nice.",
+      "lepiej": "I have a small hair salon's site where the text is cramped and the buttons are barely visible. I want the site to look calm and readable on a phone. Propose changes in CSS: more spacing, a clear booking button and a readable font. Show the corrected code and describe each change in one sentence.",
+      "dlaczego": "You give the goal and the device, so the CSS changes have a direction."
+    },
+    {
+      "slabo": "The button is not centered.",
+      "lepiej": "On my site the 'Order' button sticks to the left edge, but it should be in the middle of the section, on a phone too. Below I paste a piece of HTML and CSS. Explain in plain language why this happens, and fix the code so that the change applies only to this button.",
+      "dlaczego": "You ask for the cause and a limited scope, so the rest of the page stays as it is."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "wyszukiwanie-pelnotekstowe",
+  "haslo": "full-text search",
+  "krotko": "Searching the whole content of documents, understanding word forms and ranking by relevance.",
+  "dluzej": "A plain search in a database looks for an exact fragment. Full-text search can find “invoices” when you type “invoice”, and sort the results from most to least relevant. It is useful in shops, knowledge bases and dashboards with many documents.",
+  "poCo": "When users complain that “it finds nothing”, you know that what is needed is a better search, not more content.",
+  "przyAi": "When you want to ask AI about your own documents, their search decides which pieces the model will see. A weak search gives answers based on random fragments, so check what was found.",
+  "prompty": [
+    {
+      "slabo": "Our search finds nothing.",
+      "lepiej": "I'm a tech lead. The article search in our app finds no results when someone types a different form of a word, for example “invoices” instead of “invoice”. Propose full-text search in our database: the dictionary configuration for Polish, a way of ranking relevance, and a test with ten queries.",
+      "dlaczego": "You give an example of the error, so the solution addresses Polish word forms."
+    },
+    {
+      "slabo": "Is a plain database enough?",
+      "lepiej": "We have about twenty thousand articles and we're thinking about a separate search engine. Assess whether full-text search in the existing database is enough, or whether a separate tool pays off. Compare cost of upkeep, quality of results and speed of rollout in a table, and give a recommendation.",
+      "dlaczego": "You give the scale and the criteria, so the recommendation is justified."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Semantic search looks by meaning, not by words, and it is often combined with full-text search."
+    }
+  ]
+}

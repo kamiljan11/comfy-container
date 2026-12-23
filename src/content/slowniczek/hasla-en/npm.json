@@ -1,0 +1,31 @@
+{
+  "slug": "npm",
+  "haslo": "npm",
+  "inaczej": ["package manager", "Node Package Manager"],
+  "krotko": "A program that downloads and installs ready-made pieces of code for JavaScript, so you do not have to write everything from scratch.",
+  "dluzej": "JavaScript projects use other people's libraries: for dates, charts, payments. npm is the package manager that comes with Node.js. The list of needed packages is saved in a file called package.json. The command npm install downloads them from a public registry into a folder called node_modules, and npm install with a package name adds a new package and writes it to the list. A package can itself use other packages, so one command can pull in a great many of them.",
+  "poCo": "You understand the commands that AI tells you to type in the terminal, and you know where the node_modules folder comes from and that someone else's code is behind it.",
+  "przyAi": "AI often tells you to run npm install or npm run dev. When an install fails, paste the whole message and give your Node.js version. Packages are someone else's code, so install only the ones you ask for and recognize.",
+  "prompty": [
+    {
+      "slabo": "npm doesn't work.",
+      "lepiej": "I'm learning to build a site with AI on a Windows laptop. When I type npm install in the project folder, I get a red message, which I'm pasting below in full. Explain what it means and tell me in order what to check: the Node.js version, whether the package.json file is there, and whether I'm in the right folder. After each step, tell me how I will recognize that it worked.",
+      "dlaczego": "You give the system, the command and the whole error text, so the AI has data to diagnose."
+    },
+    {
+      "slabo": "Add a chart.",
+      "lepiej": "I have a site made with AI and I want to add a simple chart of monthly sales. Suggest an npm package that is widely used and well maintained, and tell me how to recognize that, for example by the date of the last update. Do not install anything until I confirm. Also give one alternative that needs no extra package.",
+      "dlaczego": "You ask for selection criteria and approval before installing, so you do not let in random code."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "package.json is the list of a project's dependencies and scripts, and package-lock.json records the exact versions so that everyone gets the same thing. Scripts are run with the command npm run."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Supply chain: a malicious or hijacked package reaches many projects at once. Version pinning, an audit (npm audit) and a review of dependencies before updating all help."
+    }
+  ]
+}

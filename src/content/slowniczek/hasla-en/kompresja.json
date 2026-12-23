@@ -1,0 +1,27 @@
+{
+  "slug": "kompresja",
+  "haslo": "compression",
+  "inaczej": ["file compression"],
+  "krotko": "Making a file smaller so it takes less space and is faster to send.",
+  "dluzej": "Compression makes use of repetition in data. Lossless compression (for example ZIP, PNG) stores the same thing in less space, and after unpacking you get an identical file. Lossy compression (for example JPG, MP3, video) removes details that the eye or ear barely notices, so the file is much smaller, but what was removed cannot be recovered. Too much lossy compression gives a photo with visible blocky squares.",
+  "poCo": "You know why one photo is 200 KB and another 8 MB, and how to shrink a file without ruining it.",
+  "przyAi": "Chat apps have file size limits, so a compressed file fits more easily. With photos containing text to read, too much compression can make the result worse, so check that the text is still legible.",
+  "prompty": [
+    {
+      "slabo": "The file is too big.",
+      "lepiej": "I want to upload a photo of an invoice to a chat, but the file is too big. I don't know much about editing photos. Give simple ways to reduce the size on a phone or computer, and tell me how to check that the text on the invoice is still readable. Give the result in three steps.",
+      "dlaczego": "You add a requirement that the text stays readable, so compression won't ruin the photo."
+    },
+    {
+      "slabo": "The page loads slowly.",
+      "lepiej": "My gallery page loads slowly because the photos are several megabytes each. I run a photo studio and care about quality. Explain the difference between lossy and lossless compression and propose settings that will shrink the files with a loss of quality the eye can't see.",
+      "dlaczego": "You state that quality is the priority, so the AI picks a compromise and not the strongest compression."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "On a website, the WebP format helps, and so does shrinking photos to the size at which they are displayed. How fast a page loads depends on the file size of its photos."
+    }
+  ]
+}

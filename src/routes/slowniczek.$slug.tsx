@@ -1,10 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import slwCss from "../slowniczek.css?url";
-import { ENTRIES, getEntry } from "../content/slowniczek";
-import { SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
+import { getEntry } from "../content/slowniczek";
+import { SITE_URL, TITLE } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { EntryView } from "../components/slowniczek/EntryView";
-import { InstallButton, NoEnglishYet, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { EnglishNote } from "../components/slowniczek/EnglishNote";
+import { useDict } from "../components/slowniczek/useDict";
 import { pwaHead } from "../lib/slowniczek/pwa";
 
 /** /slowniczek/<slug>: one entry of the dictionary, with neighbours in A-Z order. */
@@ -42,18 +44,20 @@ export const Route = createFileRoute("/slowniczek/$slug")({
 
 function EntryPage() {
   const { slug } = Route.useParams();
-  const e = getEntry(slug);
+  const d = useDict();
+  const ui = d.t.ui;
+  const e = d.get(slug);
   if (!e) return null; // the loader already threw notFound
-  const i = ENTRIES.findIndex((x) => x.slug === slug);
-  const prev = ENTRIES[i - 1];
-  const next = ENTRIES[i + 1];
+  const i = d.entries.findIndex((x) => x.slug === slug);
+  const prev = d.entries[i - 1];
+  const next = d.entries[i + 1];
   return (
-    <main className="slw-page" lang="pl">
-      <NoEnglishYet />
+    <main className="slw-page" lang={d.t.lang}>
+      <EnglishNote />
       <SlowniczekPwa />
       <div className="slw-wrap slw-entry-page">
         <p className="slw-crumbs">
-          <Link to="/slowniczek">← {ui.back}</Link> · {TITLE}
+          <Link to="/slowniczek">← {ui.back}</Link> · {d.t.title}
         </p>
         <EntryView e={e} />
         <p className="slw-report">

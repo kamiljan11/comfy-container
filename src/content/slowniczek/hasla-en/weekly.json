@@ -1,0 +1,27 @@
+{
+  "slug": "weekly",
+  "haslo": "weekly",
+  "inaczej": ["weekly meeting", "weekly sync", "weekly check-in"],
+  "krotko": "A short meeting once a week: what is done, what is next, what is blocked.",
+  "dluzej": "The team and the client meet at a fixed time, usually for fifteen minutes to an hour. They go over progress, the plan for the coming week, and things that are stuck. This way nobody learns about a problem a month later.",
+  "poCo": "You know what to expect from these meetings and what to prepare, so neither decisions nor materials wait on you.",
+  "przyAi": "In AI projects things change fast, so a short weekly helps you notice when a project is drifting from the plan. Bring what the AI produced and a list of decisions the team is waiting on.",
+  "prompty": [
+    {
+      "slabo": "(to a software company) How will we stay in touch?",
+      "lepiej": "We're starting a project with a software company and I care about steady, short communication. Write a proposal for a weekly meeting: a day, twenty minutes, a fixed order (what is done, what is next, what is blocked) and a follow-up note by email after the meeting. Polite, five sentences at most.",
+      "dlaczego": "You give the format and the time, so the meeting has structure from the first one."
+    },
+    {
+      "slabo": "Get me ready for the meeting.",
+      "lepiej": "Tomorrow I have a weekly with the team building my app. I'm pasting notes from the last meeting below. Prepare me: what was agreed, what should be done by now, and three questions worth asking. Answer with a short list, up to twelve lines.",
+      "dlaczego": "The material and the format are given, so you go into the meeting prepared."
+    },
+    {
+      "slabo": "Summarize this meeting.",
+      "lepiej": "Below are loose notes from a weekly. Turn them into a summary with three sections: what is done, what is next (with a person and a date), and what is blocked. If something is missing, flag it as a question. Keep it to fifteen lines, ready to send to the team.",
+      "dlaczego": "The sections match the weekly format, so the summary is ready to send right away."
+    }
+  ],
+  "glebiej": []
+}

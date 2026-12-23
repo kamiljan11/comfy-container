@@ -1,0 +1,27 @@
+{
+  "slug": "cors",
+  "haslo": "CORS",
+  "inaczej": ["cross-origin resource sharing", "CORS error"],
+  "krotko": "A browser rule that lets one site fetch data from another address only if that address agrees.",
+  "dluzej": "By default, the browser does not let a script from site A read the response from server B, because that could expose a logged-in user's data. CORS (cross-origin resource sharing) is a mechanism in which server B states in its response headers which sites may use it. A CORS error in the console usually means the server did not send that permission. The browser alone will not get around it, and the fix is on the server side.",
+  "poCo": "You recognize a common error and know it has to be fixed in the server settings, not by rewriting the whole site.",
+  "przyAi": "AI often suggests “turn off CORS” or allowing everyone. Ask it for a narrow rule: specific addresses and methods. Paste the exact error text from the console, because the diagnosis depends on it.",
+  "prompty": [
+    {
+      "slabo": "CORS error, fix it.",
+      "lepiej": "My site on my own domain can't fetch data from my own API, and the browser console shows a CORS error (pasted below). Explain in plain language what is happening and show a fix on the server side that allows only my site. Add what CORS does not protect, because I want to know whether my API needs other safeguards too.",
+      "dlaczego": "You ask for a narrow rule and give a reason, so the AI does not reach for allowing everyone."
+    },
+    {
+      "slabo": "Should I turn off CORS?",
+      "lepiej": "I was advised to set CORS to “everything allowed,” because then the error goes away. I own a small shop, and my API returns order data after login. Tell me what risk that carries and what a safer configuration is. Answer so that I can pass it on to the contractor.",
+      "dlaczego": "You describe what data is in the API, so the risk assessment is concrete."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "For requests with cookies the “allow all” value cannot be used; some requests are preceded by a preliminary OPTIONS request (preflight)."
+    }
+  ]
+}

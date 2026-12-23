@@ -1,0 +1,22 @@
+{
+  "slug": "few-shot",
+  "haslo": "few-shot",
+  "inaczej": ["few-shot prompting", "in-context examples"],
+  "krotko": "A few examples in the prompt instead of a long description.",
+  "dluzej": "You show the AI two or three finished examples, and it writes the next one in the same style. It picks up length, tone and humor from examples better than from a description alone.",
+  "poCo": "You get texts in your own style without having to explain what your style is.",
+  "przyAi": "When AI misses your style, paste two or three of your own examples and say the next one should be similar. This often works better than a long description: examples show length, tone and form.",
+  "prompty": [
+    {
+      "slabo": "Write funny wishes for Ann.",
+      "lepiej": "I want a birthday wish for my friend Ann, who likes dry humor. My earlier ones went like this: “Live long, because the cake won't eat itself” and “One year older, still younger than me”. Write three new ones in the same style, each up to twenty words.",
+      "dlaczego": "Two examples show the tone better than a description, so the wishes sound like yours."
+    },
+    {
+      "slabo": "Describe a thermal mug for the shop.",
+      "lepiej": "I run a small online shop and I want a description of a thermal mug. Below I am pasting two descriptions of other products that I like: short, specific, no exaggeration. Write the mug description in the same style, up to eighty words, with one interesting feature at the start.",
+      "dlaczego": "The samples set the style and length, so you do not have to describe them."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "stan-aplikacji",
+  "haslo": "state",
+  "inaczej": ["application state", "view state"],
+  "krotko": "What an app remembers at a given moment: who is logged in, what is in the cart, which window is open.",
+  "dluzej": "State can be kept in different places: in the page's memory in the browser (it disappears on refresh), in a cookie or the address, or in a database on the server (it stays for good). A typical bug appears when what you see on screen gets out of sync with the data because one changed and the other did not. That is why programmers decide where the true version of each piece of information lives.",
+  "poCo": "You understand what a programmer means by a state problem or by a view that does not refresh.",
+  "przyAi": "When AI builds an app and nothing changes after a click, or data disappears after a refresh, describe the symptom exactly. Ask where that piece of state is stored.",
+  "prompty": [
+    {
+      "slabo": "The cart disappears after refresh.",
+      "lepiej": "I built a simple shop with AI and after I refresh the page the cart is empty. I own the shop and I barely understand code. Explain in plain language where the cart can be stored in an app like this and why a refresh clears it. Suggest two or three ways to save it and describe the pros of each in one sentence.",
+      "dlaczego": "You describe the symptom and ask about places to save it, so you get the cause and a choice of fixes."
+    },
+    {
+      "slabo": "The list does not refresh.",
+      "lepiej": "In an app built with AI, after I add a new customer the list on screen does not change, but after I refresh the page by hand the new person is visible. I am pasting the code for the list below. Point out where the screen state and the data in the database may disagree, and give one test that will confirm the cause.",
+      "dlaczego": "You paste the code and ask for a test, so the diagnosis is specific."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "One source of truth for each piece of information makes upkeep simpler. A server that keeps no state between requests (statelessness) is easier to scale to many machines."
+    }
+  ]
+}

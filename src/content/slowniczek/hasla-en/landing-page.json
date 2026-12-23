@@ -1,0 +1,27 @@
+{
+  "slug": "landing-page",
+  "haslo": "landing page",
+  "inaczej": ["lander", "destination page"],
+  "krotko": "A page built for one goal, which you reach from an ad or a link and where you are meant to take one action.",
+  "dluzej": "An ordinary home page has many menus and paths. A landing page has one: signing up for a list, buying or asking to be contacted. Everything on it leads to that one step. It works when what the ad promises is visible on the page right away. A single page can't replace a whole website, because it won't show the full offer or help with browsing.",
+  "poCo": "You order a page for a specific goal and describe it so the AI builds it around a single action.",
+  "przyAi": "A landing page is a good task for AI, but it needs one goal and one audience from you. Describe who lands on the page, what the ad promises and what single action should happen. Then the text and layout will fit together.",
+  "prompty": [
+    {
+      "slabo": "Make me a page.",
+      "lepiej": "I run a yoga studio and I want a page that my ad for trial classes links to. The audience is people in their thirties who have never tried yoga. Plan the page layout from top to bottom: a headline, a short description, three concerns visitors have with answers, testimonials and one sign-up button. For each section write one sentence explaining why it is there.",
+      "dlaczego": "You name the audience and one goal, so the layout works toward one action."
+    },
+    {
+      "slabo": "Why is nobody signing up?",
+      "lepiej": "I'm pasting the text of my landing page, which my ad for a photography course links to. I get visits, but almost nobody signs up. Check whether the content matches the promise in the ad, how many different buttons there are and which parts needlessly pull attention away. Give three changes in order of importance.",
+      "dlaczego": "You ask for a check against the ad and for changes in priority order, so you know where to start."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "The form has to be connected to a place where the submissions land, for example a spreadsheet, a CRM or email, and in the EU it needs a consent checkbox for data processing."
+    }
+  ]
+}

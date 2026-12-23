@@ -1,0 +1,22 @@
+{
+  "slug": "synchronizacja",
+  "haslo": "synchronization",
+  "inaczej": ["sync", "file sync"],
+  "krotko": "Making sure the same files or data look the same on several devices.",
+  "dluzej": "When you change a file on one device, the program sends the change to the others, usually through the provider's server. Without internet, changes wait and go through when the network returns. If you change the same file in two places before the change arrives, a version conflict appears: the program usually keeps both copies or asks which one to keep. Sync also carries over deletions, so on its own it is not a backup.",
+  "poCo": "You understand why two copies of a file with “conflict” in the name appear, and why deleting something on your phone can make it vanish from your computer.",
+  "przyAi": "When you ask AI for an app used on a phone and a computer, or without internet, describe what should happen in a conflict. The AI will not guess this on its own, and that decides whether someone loses their changes.",
+  "prompty": [
+    {
+      "slabo": "Files are duplicating.",
+      "lepiej": "I work on a laptop and a desktop computer and use one cloud drive. Files with “conflicted copy” in the name have appeared. Explain in plain language why this happens, how to merge both versions safely, and how to work so it does not happen again. I am an accountant, not an IT person.",
+      "dlaczego": "You describe your work and the symptom, so you get an explanation and a way of working."
+    },
+    {
+      "slabo": "Offline notes app.",
+      "lepiej": "I am planning a simple notes app with AI that works on a phone without internet. I want the notes to reach the server when the network is back. Ask me what should happen when the same note is changed on two devices, then propose a rule and describe it in simple words.",
+      "dlaczego": "Asking for questions forces a decision about conflicts before the AI designs the whole thing."
+    }
+  ],
+  "glebiej": []
+}

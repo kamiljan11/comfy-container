@@ -1,0 +1,31 @@
+{
+  "slug": "sql",
+  "haslo": "SQL",
+  "inaczej": ["Structured Query Language"],
+  "krotko": "A language for asking databases questions and changing their contents, for example “show customers from Krakow.”",
+  "dluzej": "In SQL you describe what data you want, and the database works out how to find it. Example: SELECT name FROM customers WHERE city = 'Krakow'. The same language adds, changes and deletes rows and creates tables. SQL is the language, and a relational database is the place where the data sits. PostgreSQL and MySQL use it, with small differences in syntax. A command that changes data without a condition covers all rows.",
+  "poCo": "When you ask AI for a database query, you know you are asking for SQL, and you know it is worth reading it and trying it on a copy before running it on real data.",
+  "przyAi": "AI readily writes SQL queries, but it can mix up table names or leave out a condition, so the command covers too many rows. Give it the database schema, read the query before use and run it on a copy first.",
+  "prompty": [
+    {
+      "slabo": "Pull the data out of the database.",
+      "lepiej": "I have a shop, and I keep my data in a PostgreSQL database in the tables customers and orders (orders have columns customer_id, amount, date). Write an SQL query that shows the ten customers with the largest total of orders this year. After the query, explain each line in plain language and say whether the query only reads data or changes it. I will run it on a copy.",
+      "dlaczego": "You give table and column names, so the query fits your database, and the line-by-line explanation lets you understand it."
+    },
+    {
+      "slabo": "Delete old data from the database.",
+      "lepiej": "I want to delete from my shop's database the accounts of customers who have not logged in for three years. Before you write the SQL command, explain how to first count and look at the rows to be deleted and how to make a backup. Only then give the delete command with a condition, and remind me what happens to the related orders.",
+      "dlaczego": "You ask for a preview and a backup before deleting, so a mistake in the condition does not cost you data."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Queries join tables using JOIN and group results with GROUP BY, for example order totals per customer."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Slow queries are fixed with indexes and by analyzing the execution plan. Text typed by a user is passed to the database as a query parameter and not pasted into the query itself, otherwise SQL injection is a threat."
+    }
+  ]
+}

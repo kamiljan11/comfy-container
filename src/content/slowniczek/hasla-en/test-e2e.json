@@ -1,0 +1,27 @@
+{
+  "slug": "test-e2e",
+  "haslo": "end-to-end test",
+  "inaczej": ["E2E test", "e2e test"],
+  "krotko": "An automated test that walks through a whole user journey in a running app, for example from login to an order.",
+  "dluzej": "A special program opens the app in a real browser, clicks, types data and checks what appears on the screen. That way it catches errors that show up only when the parts of the system work together. Such tests take longer than unit tests and can be flaky, so they usually cover only the most important user flows. The abbreviation e2e comes from “end-to-end.”",
+  "poCo": "You know that “it works on my machine” is not enough, and you ask for the main flows, such as a purchase, to be checked before the app goes out to customers.",
+  "przyAi": "AI can write code that passes its own small tests and still does not let anyone place an order. Ask for a test of the main user flow and run it before you accept the app.",
+  "prompty": [
+    {
+      "slabo": "Check that the shop works.",
+      "lepiej": "I run an online shop built with AI help. Write an end-to-end test that goes to the site, adds a product to the cart, fills in the details and reaches the order confirmation screen without a real payment. The reason: I want to be sure that after every change a customer can still buy. Explain how to run it.",
+      "dlaczego": "You name the single most important flow and the reason, so the test protects what brings in money."
+    },
+    {
+      "slabo": "My e2e test passes sometimes and fails sometimes.",
+      "lepiej": "My end-to-end test sometimes passes and sometimes fails, with no changes to the code. I paste the test and two error messages below. List the possible causes, for example waiting too briefly for the page to load or a dependence on data, and give a fix for each. Stability matters to me more than speed.",
+      "dlaczego": "You say what matters more, so the fixes go toward stability."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "E2E tests sit at the top of the test pyramid: there are few of them because they are slow and brittle, and unit tests form the base. They are run in a CI pipeline on a test environment with controlled data."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "url-i-https",
+  "haslo": "URL and HTTPS",
+  "krotko": "A URL is the address of a web page. HTTPS means the connection to it is encrypted.",
+  "dluzej": "A URL is the full address, for example https://name.com/page. It starts with the way of connecting (https://), then comes the name of the site, the domain, and then the rest of the path. The padlock in the browser means only that the connection is encrypted, not that the site is honest.",
+  "poCo": "Scammers make addresses that look very much like the real ones. When you can read an address starting from the domain and going right, you spot a fake link more easily.",
+  "przyAi": "AI answers can contain links, including ones that do not exist or are wrong. Before you click, read the domain in the address, and when logging in, check that it matches the official site.",
+  "prompty": [
+    {
+      "slabo": "Is this link real?",
+      "lepiej": "I got a text message with a link to pay an extra fee for a parcel. I am not clicking. I am pasting the address below. Explain step by step how to read it, where the domain is and whether anything looks suspicious. Write in plain language, at most 6 sentences.",
+      "dlaczego": "You ask for the address to be read step by step, so you learn, not just get a verdict."
+    },
+    {
+      "slabo": "What does the padlock mean?",
+      "lepiej": "A customer asked me whether the padlock next to a website's address means it can be trusted. I am the owner of a small shop. Explain in 4 sentences what exactly HTTPS means and what it does not guarantee, so I can repeat it to the customer.",
+      "dlaczego": "You give the audience and the length, so you get text you can repeat."
+    }
+  ],
+  "glebiej": []
+}

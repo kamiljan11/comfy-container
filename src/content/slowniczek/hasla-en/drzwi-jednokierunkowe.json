@@ -1,0 +1,22 @@
+{
+  "slug": "drzwi-jednokierunkowe",
+  "haslo": "one-way door",
+  "inaczej": ["irreversible decision"],
+  "krotko": "A decision that cannot easily be undone, so it deserves thought before you make it.",
+  "dluzej": "Jeff Bezos of Amazon popularized this split. A two-way door: you walk in, you do not like it, you walk back, so you decide fast. You cannot come back through a one-way door: deleting data, choosing a database, sending an email to all your customers. For these you slow down, make a backup and ask for approval.",
+  "poCo": "You know which steps in a project need approval and a backup, and which you can take boldly and fast.",
+  "przyAi": "AI works fast and can take an irreversible step without stopping. Deleting data, sending emails and payments are one-way doors: require your own approval here and keep a backup.",
+  "prompty": [
+    {
+      "slabo": "Delete the old data.",
+      "lepiej": "I am a tech lead, and we plan to delete old customer records from the production database to shrink it. Before we do it, judge whether this is a one-way decision. Suggest what to do before deleting (a backup, a grace period, a test on a copy) and how to verify the result. Give a list of steps with a short reason for each.",
+      "dlaczego": "You first ask for an assessment of reversibility, so the safe steps come before the action."
+    },
+    {
+      "slabo": "Switch to a different database.",
+      "lepiej": "We are considering moving the system from one database to another. I do not want to end up with no way back. Point out which parts of this change are hard to undo, and suggest a way to run on both databases for a while. Answer with a table: part, reversibility, safeguard.",
+      "dlaczego": "You ask about the reversibility of each part, so you see where the risk is greatest."
+    }
+  ],
+  "glebiej": []
+}

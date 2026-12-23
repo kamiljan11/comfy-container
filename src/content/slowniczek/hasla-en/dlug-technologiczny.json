@@ -1,0 +1,22 @@
+{
+  "slug": "dlug-technologiczny",
+  "haslo": "technical debt",
+  "inaczej": ["tech debt"],
+  "krotko": "Shortcuts and mess in code: everything works today, but they make every later change cost more.",
+  "dluzej": "It is like an extension cord run under the carpet instead of a cable in the wall: it works, but every renovation in the apartment gets harder. AI takes shortcuts too. The debt is paid off by cleaning up, which professionals call refactoring: the program does the same thing, but the inside is tidy.",
+  "poCo": "You know when to ask the AI to tidy up, before every fix starts breaking something else.",
+  "przyAi": "AI adds code quickly, and shortcuts from successive fixes pile up until every change breaks something else. When that happens, ask it to clean up the code before you add more features.",
+  "prompty": [
+    {
+      "slabo": "Add one more feature.",
+      "lepiej": "Our app is three years old, and every new feature takes longer and longer. Before you add the next one, point out three places in the code that slow the work the most, and estimate what cleaning them up would gain. I need a decision on whether to pay off the debt now or after this feature. Answer in a table.",
+      "dlaczego": "You ask for the cost of waiting, so you have a basis for a decision."
+    },
+    {
+      "slabo": "Fix this bug.",
+      "lepiej": "I am building an app with AI, and the same bug keeps coming back in different places because the logic is copied across several files. Fix it at the source, not just in one place: find the repeats and suggest how to merge them. Start with a plan in three points before you change anything.",
+      "dlaczego": "You ask for a fix of the cause and a plan first, so the debt does not grow."
+    }
+  ],
+  "glebiej": []
+}

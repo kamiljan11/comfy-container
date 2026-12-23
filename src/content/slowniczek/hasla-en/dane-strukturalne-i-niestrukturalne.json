@@ -1,0 +1,31 @@
+{
+  "slug": "dane-strukturalne-i-niestrukturalne",
+  "haslo": "structured and unstructured data",
+  "inaczej": ["structured vs unstructured data"],
+  "krotko": "Structured data has a fixed layout like a table in a spreadsheet, and unstructured data is free text, an image or a recording.",
+  "dluzej": "In a spreadsheet each invoice has columns: date, amount, buyer. That layout lets you sort and add up the data. The same invoice as a photo, a PDF or an email written in free text has no fixed places for the individual pieces of information. AI is good at reading such text and pulling fields out of it, but it works from patterns and sometimes gets it wrong. That is why it is worth moving the results into a table and checking them.",
+  "poCo": "You know when to ask an AI to put text into a table, and why data from emails or PDFs needs checking.",
+  "przyAi": "AI can turn untidy text into a table if you say which columns you want. Ask for an explicit output format and for fields it did not find in the text to be marked, instead of filling them in by guessing.",
+  "prompty": [
+    {
+      "slabo": "Pull the data out of the emails.",
+      "lepiej": "I run a small service company and have dozens of emails from customers asking for a quote in my inbox. Below I paste three. Make a table from them with the columns: first name, company, what they need, deadline. Where information is missing, write “none.” That way I can paste the table into a spreadsheet and review it in a few minutes.",
+      "dlaczego": "You give the columns and a rule for gaps, so the result fits a spreadsheet at once."
+    },
+    {
+      "slabo": "Summarize this PDF.",
+      "lepiej": "I got a PDF with a cost summary from my accountant, and I paste its content below. Rebuild a table from it with the columns: category, amount, month, and check whether the sum of the amounts matches the “total” in the document. If it does not, show where you see the difference.",
+      "dlaczego": "You ask for a check of the sum, so a reading error shows up at once."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Programs usually turn unstructured data into organized fields, for example in JSON format, and store them in a database. A model can return the result according to a given schema, which makes further automation easier."
+    },
+    {
+      "poziom": 3,
+      "tekst": "At large scale, reading documents is combined with quality control: a person checks a random sample, and the accuracy of the extracted fields is measured separately for each field."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "no-code",
+  "haslo": "no-code",
+  "inaczej": ["no code", "no-code platform"],
+  "krotko": "Building applications and automations by clicking and arranging ready-made blocks, without writing code.",
+  "dluzej": "A no-code platform gives you ready elements, for example a form, a table, a button and a connection to a calendar, and you arrange a program out of them on the screen. The application runs on the platform's computers. Low-code is the middle version: most of it you assemble from blocks, and you add the harder parts in code. The limit is where blocks are missing or the platform's rules start to get in the way, and moving the program elsewhere can be hard or impossible.",
+  "poCo": "You understand how no-code differs from building with AI, and you know what to ask before choosing: where does my data live and can I leave the platform.",
+  "przyAi": "Building with AI means an assistant writes code, and no-code means clicking ready blocks on a platform. Before choosing, ask about both: where the data lives and whether you can take it with you.",
+  "prompty": [
+    {
+      "slabo": "Make me an app.",
+      "lepiej": "I run a small cleaning company and I want customers to book visits through a form, with orders landing in one table. Consider whether a no-code tool is enough, or whether it is better to order a custom program. Compare both options on monthly cost, time to launch and the risk of depending on a platform. At the end, recommend one and say what would change that recommendation.",
+      "dlaczego": "You give the comparison criteria, so the recommendation has reasons."
+    },
+    {
+      "slabo": "Does it scale?",
+      "lepiej": "My application built in a no-code tool works for thirty customers, and I'm planning for a thousand. List what on platforms of this type most often causes trouble with such growth: limits, prices, performance, data export. For each point, say what to check in the pricing and terms of my platform before I grow.",
+      "dlaczego": "You ask for a list of things to check in your own pricing, so you get a plan instead of generalities."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "When you build with AI, you usually get code that you can move elsewhere, although some builders keep the project with them. In no-code the program stays on the platform, so it is harder to leave."
+    },
+    {
+      "poziom": 3,
+      "tekst": "At large scale the license cost grows with the number of users, and performance and integrations can be tuned only within the limits the platform gives. Moving to your own code usually means a rewrite."
+    }
+  ]
+}

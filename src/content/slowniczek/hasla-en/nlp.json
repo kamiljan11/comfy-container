@@ -1,0 +1,22 @@
+{
+  "slug": "nlp",
+  "haslo": "natural language processing",
+  "inaczej": ["NLP"],
+  "krotko": "The branch of computing where computers learn to understand and produce human language.",
+  "dluzej": "NLP covers tasks such as translating, summarizing, telling whether a review is positive, pulling names and dates out of text, and talking with a user. AI chats are today the best-known tool from this area. In vendor proposals, the term NLP usually means: a program that works on text.",
+  "poCo": "When a vendor writes “NLP module,” you know it means tasks on text, and you can ask which ones exactly and on what model.",
+  "przyAi": "These are tasks on text, such as recognizing meaning, summarizing or translating. When a vendor offers an “NLP module,” ask what exactly it does and on what model, because today that is usually a language model.",
+  "prompty": [
+    {
+      "slabo": "What is NLP in this offer?",
+      "lepiej": "A software company's proposal has an item “NLP module for analyzing customer reviews.” I run an online store and I want to know what customers complain about. Explain in plain language what such a module can do, and write five questions I should ask the vendor to judge whether it is worth its price.",
+      "dlaczego": "You paste the context and ask for questions you can put to the vendor right away."
+    },
+    {
+      "slabo": "Analyze the reviews.",
+      "lepiej": "Below I'm pasting 40 reviews of my store. Group them by topic (delivery, quality, service) and for each topic say whether the reviews are mostly positive or negative, and give two sample quotes. Put the result in a table, because I will pass it on to the team.",
+      "dlaczego": "This is exactly an NLP task, described with a goal and a form for the result."
+    }
+  ],
+  "glebiej": []
+}

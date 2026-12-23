@@ -1,0 +1,22 @@
+{
+  "slug": "rate-limiting",
+  "haslo": "rate limiting",
+  "inaczej": ["request throttling", "throttling"],
+  "krotko": "A limit on how many times someone can make a request to a system in a given time.",
+  "dluzej": "For example, at most 5 login attempts per minute. It protects against password guessing, flooding a system and accidental loops in someone else's program. When the limit is exceeded, the system replies that you have to wait.",
+  "poCo": "When someone floods your form or API with requests, the limit keeps the system usable for everyone else.",
+  "przyAi": "AI services and programs connected to them have request limits, and an agent in a loop can exceed them or run up a high bill. Set limits on your own system's side and on the provider's side.",
+  "prompty": [
+    {
+      "slabo": "Someone keeps sending us fake submissions.",
+      "lepiej": "I have a contact form on the company website and I get dozens of fake submissions from one sender. Add a limit on submissions, for example three per hour from one IP address, and a message for blocked senders. I want ordinary customers not to notice the change, so choose gentle values.",
+      "dlaczego": "The goal and the gentle values protect ordinary users."
+    },
+    {
+      "slabo": "Secure the login.",
+      "lepiej": "I'm the developer of a small app and I want to protect the login against password guessing. Add rate limiting: after five failed attempts, a pause of fifteen minutes, and write every event to the log. Also write a test that checks the block after the sixth attempt.",
+      "dlaczego": "The test shows that the limit works the way you assume."
+    }
+  ],
+  "glebiej": []
+}

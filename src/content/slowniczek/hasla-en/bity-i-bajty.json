@@ -1,0 +1,22 @@
+{
+  "slug": "bity-i-bajty",
+  "haslo": "bits and bytes",
+  "inaczej": ["bit", "byte", "MB", "GB", "megabit"],
+  "krotko": "A bit is the smallest piece of data (0 or 1), and a byte is 8 bits: file and memory sizes are measured in bytes.",
+  "dluzej": "A computer stores everything as strings of zeros and ones, and one zero or one is a bit. Eight bits make a byte. A thousand bytes is a kilobyte (KB), a million is a megabyte (MB), a billion is a gigabyte (GB). File and memory sizes are given in bytes, and internet speed is usually given in bits per second. A small letter b means bits and a capital B means bytes. Some programs count a “thousand” as 1000, others as 1024, so a disk may show as slightly smaller than on the box.",
+  "poCo": "You know whether “100 Mb” in an internet plan is about speed or size, and you can estimate how long it takes to send a file.",
+  "przyAi": "With file limits in a chat, recording sizes and plans quoted in gigabytes, you know exactly what you get. You can also check whether AI mixed up megabits and megabytes.",
+  "prompty": [
+    {
+      "slabo": "How many GB is that?",
+      "lepiej": "I am sending a PDF file to AI and I get a message that I exceeded the limit. I do not understand the units. Explain in plain language the difference between KB, MB and GB, show how to check a file's size on my computer, and give two ways to shrink a PDF without losing readability. Do not assume I know computer terms.",
+      "dlaczego": "You say you do not know the terms, so the answer is simple."
+    },
+    {
+      "slabo": "Megabits or megabytes?",
+      "lepiej": "My internet provider offers a 500 Mb/s connection, and the files from work are 3 GB each. Work out roughly how long downloading one file will take, and show the calculation step by step, including the conversion of bits to bytes. Note that in practice it will be slower and say what may cause that.",
+      "dlaczego": "You ask for a step-by-step calculation, so you can check it."
+    }
+  ],
+  "glebiej": []
+}

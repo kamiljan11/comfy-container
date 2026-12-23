@@ -1,0 +1,27 @@
+{
+  "slug": "wydajnosc",
+  "haslo": "performance and optimization",
+  "inaczej": ["optimization", "performance", "site speed"],
+  "krotko": "Performance tells how fast and efficiently something runs, and optimization is improving it once you find what slows it down.",
+  "dluzej": "A site or program is slow for specific reasons: images that are too big, too many database queries, heavy code, a server that is too weak. Optimization starts with measuring, which means finding out exactly what takes the time. Only then do you fix that spot. Fixing blindly often changes the code and does not change the speed.",
+  "poCo": "You know that “speed up the site” is too vague, and you can ask for a measurement before and after the change.",
+  "przyAi": "AI likes to “optimize” code without measuring and can make it more complicated. Ask it first to point out the suspect spot and a way to check it, and compare times after the change.",
+  "prompty": [
+    {
+      "slabo": "Speed up my site.",
+      "lepiej": "I have a company website on WordPress that takes about five seconds to open on a phone. I take photos with a camera and upload them without shrinking them. List the three most likely causes, from cheapest to fix to most expensive, and write how to check each one with a measuring tool. A good result is a list of steps for a non-technical person.",
+      "dlaczego": "Describing the symptom and asking for a way to check gives you a diagnosis instead of general advice."
+    },
+    {
+      "slabo": "Optimize this code.",
+      "lepiej": "I'm pasting a function that computes a sales report and takes about a minute with ten thousand orders. First point out which spot probably takes the most time and how to measure it. Then suggest the smallest change that will help, and explain how to check that the report's result has not changed.",
+      "dlaczego": "Measuring and checking correctness protect you from “faster” but wrong code."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "With heavy traffic, scaling (more servers), caching and cutting delays across the whole chain also count, not just one function."
+    }
+  ]
+}

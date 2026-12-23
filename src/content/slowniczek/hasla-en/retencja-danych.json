@@ -1,0 +1,22 @@
+{
+  "slug": "retencja-danych",
+  "haslo": "data retention",
+  "inaczej": ["data retention policy", "retention period"],
+  "krotko": "How long you may and must keep personal data, and when to delete it.",
+  "dluzej": "You keep data as long as needed for the purpose it was collected for, or as long as the law requires, for example for invoices. In the EU, this follows from the GDPR. After that you delete or anonymize it, backups included. The periods are set with a lawyer, not with a developer.",
+  "poCo": "A system that deletes nothing keeps more data every year, and you are responsible for it. You set the retention period at the start of a project.",
+  "przyAi": "What you type into a chat may be stored for a set time, and a system with AI collects data that nobody cleans up later. Find out how long the provider keeps conversations and when customer data is deleted.",
+  "prompty": [
+    {
+      "slabo": "We collect customer data.",
+      "lepiej": "We run a shop and we collect customer data, but nobody has decided how long we keep it. Prepare questions for the contractor and a lawyer about the retention period and automatic deletion after it ends. List which categories of data we need to decide on, and mark which ones need a legal decision.",
+      "dlaczego": "The split into categories and legal decisions organizes the work."
+    },
+    {
+      "slabo": "A customer asks for their data to be deleted.",
+      "lepiej": "A customer asked me to delete their data, and I don't know everywhere it sits. Describe how to delete one customer's data from the database, files and backups, and how to confirm it. Prepare a list of steps the contractor can follow and a short confirmation template for the customer.",
+      "dlaczego": "The list of steps and the confirmation close the matter on both sides."
+    }
+  ],
+  "glebiej": []
+}

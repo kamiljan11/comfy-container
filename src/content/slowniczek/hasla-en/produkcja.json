@@ -1,0 +1,27 @@
+{
+  "slug": "produkcja",
+  "haslo": "production",
+  "inaczej": ["prod", "live environment"],
+  "krotko": "The real, working version that customers use.",
+  "dluzej": "Production, in jargon “prod,” is the environment real users work in, with real data. It is set apart from the test environment, where you can safely experiment. A bug in production is seen by customers, so changes there are made carefully.",
+  "poCo": "When you hear that something is already on prod, you know customers see it. You ask whether it was checked on the test environment first.",
+  "przyAi": "AI can change code or data in a way that real customers see. Do not give an agent access to production without need, and check changes first on a test environment.",
+  "prompty": [
+    {
+      "slabo": "Just put it on the site right away.",
+      "lepiej": "We are ordering a change to the order form on the shop's site. I want to make sure customers do not see an unfinished version. Write a request to the software house to first show the change on the test version, give me a day to check it, and only then deploy to production. Polite, up to five sentences.",
+      "dlaczego": "You set the order of steps, so the customers' version is protected."
+    },
+    {
+      "slabo": "Something broke for customers.",
+      "lepiej": "Customers report that the cart will not open in production. I want to find the cause quickly without breaking anything else. Propose a plan: what to check first, when to roll back the last change, and what to tell customers. Five points, short.",
+      "dlaczego": "You ask for a plan with an order and communication, so you act calmly, not chaotically."
+    },
+    {
+      "slabo": "Test it on real data.",
+      "lepiej": "I want to test a new order import. I want to avoid touching customer data in production. Suggest how to prepare a copy or test data similar to the real thing, and how to run the import safely. Give the steps and what to watch for. Up to six points.",
+      "dlaczego": "The goal of protecting data is named, so the test will not harm production."
+    }
+  ],
+  "glebiej": []
+}

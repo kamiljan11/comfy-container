@@ -1,0 +1,27 @@
+{
+  "slug": "marketplace",
+  "haslo": "marketplace",
+  "inaczej": ["online marketplace"],
+  "krotko": "An online market where many sellers list goods in one place, for example Amazon or, in Poland, Allegro.",
+  "dluzej": "A marketplace provides a place where many sellers list offers and buyers compare them. The platform looks after payments, rules and reviews, and in return usually takes a commission on sales or a fee for an account. Your own store has to bring in customers itself, while on a marketplace the buyers are already there, but the look of listings, the rules and some of the prices are set by the platform. A seller can connect their own store to the platform so that listings and stock levels are the same in both places.",
+  "poCo": "You know that selling on a marketplace is a different model from your own store, and you can compare costs, reach and dependence on the platform.",
+  "przyAi": "When you ask AI for an online sales plan, say whether you want your own store, a marketplace or both. The plan, the costs and the required connections between programs look completely different then.",
+  "prompty": [
+    {
+      "slabo": "Where should I sell my candles?",
+      "lepiej": "I make candles by hand and sell them at fairs. I want to start selling online and I can't decide between my own store and listings on Allegro, a Polish marketplace. Compare the two options in terms of startup costs, commissions, where customers will come from and how much time it will take me to run. Use plain language, preferably a table and a short conclusion for someone who lists about 30 products.",
+      "dlaczego": "You give your situation, scale and comparison criteria, so you get a conclusion that fits you."
+    },
+    {
+      "slabo": "Connect my store to Allegro.",
+      "lepiej": "I run an online store and I want to list the same products on Allegro. Describe what data has to match between the store and the platform (prices, stock levels, orders) and what the possible ways of connecting are: a plugin, a ready-made intermediary or a connection ordered through an API. For each, give the pros and cons for a business with no developer of its own.",
+      "dlaczego": "You ask about the options and trade-offs, so you can choose a variant before anyone starts work."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Integration with a store usually uses the platform's API: a program sends listings and stock levels and receives orders. Access is granted through a key or OAuth, and the limits and rules depend on the platform."
+    }
+  ]
+}

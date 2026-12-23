@@ -1,0 +1,22 @@
+{
+  "slug": "towarzysz-ai",
+  "haslo": "AI companion (chatbot as a friend)",
+  "inaczej": ["AI companion", "virtual friend", "virtual partner"],
+  "krotko": "An app with a chatbot that you talk to like a friend or a partner.",
+  "dluzej": "An AI companion is a chatbot designed for a relationship: it remembers conversations, has a name and a personality, and often an avatar and a voice. Examples are Replika and Character.AI. Many people feel a real bond in such a conversation, though the other side is a program generating answers that fit the conversation, not a person. Questions arise about addiction, loneliness and the protection of minors. These apps usually earn money from subscriptions, so they want the user to keep coming back.",
+  "poCo": "You understand why such apps are talked about in the media, and you can talk with loved ones, especially teenagers, about their risks.",
+  "przyAi": "An ordinary chat can also sound like a friend. Remember that it is a program that guesses fitting answers and often agrees with you, so discuss important decisions and difficult emotions with people too.",
+  "prompty": [
+    {
+      "slabo": "Are these apps dangerous?",
+      "lepiej": "I am the parent of a 14-year-old who talks with a companion chatbot in the evenings. In a calm tone, explain how such apps work and what the known risks are for teenagers. Give me five questions for talking with my son that do not sound like an interrogation, and warning signs that mean it is worth seeking help from a specialist.",
+      "dlaczego": "You describe the situation and the tone of the talk, so you get material for a conversation and not a scare."
+    },
+    {
+      "slabo": "Talk to me, I am sad.",
+      "lepiej": "I am sad today and I want to talk. Listen to me and help me name what I feel. If the conversation touches something serious, politely remind me that it is worth talking to someone close to me or a specialist too, and tell me where to find support in Poland.",
+      "dlaczego": "You ask for support and a reminder about people, so the conversation does not replace real help."
+    }
+  ],
+  "glebiej": []
+}

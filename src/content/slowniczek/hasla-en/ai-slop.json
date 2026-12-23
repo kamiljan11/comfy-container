@@ -1,0 +1,26 @@
+{
+  "slug": "ai-slop",
+  "haslo": "AI slop",
+  "krotko": "Mass-produced, low-effort AI content: texts and images that add nothing.",
+  "dluzej": "Generating a text or an image costs almost nothing, so it is easy to flood the internet with thousands of similar items no person has read. Typical signs are generalities, repeated phrases, no specifics and errors nobody checked. Using AI does not by itself make content slop. What decides it is whether a person checked it and whether it adds something.",
+  "poCo": "You can recognize such content in others and avoid it in your own work, before you publish an AI text under your name.",
+  "przyAi": "AI will generate a text in a second, so the temptation to post it without reading is strong. Improve the content with your own examples, facts and specifics, because readers quickly recognize a generic text that adds nothing.",
+  "prompty": [
+    {
+      "slabo": "Write a post about my business.",
+      "lepiej": "I run a bike repair shop in a small town and I am writing a post for the website. I have three true facts: I repair scooters, I do inspections during the day and we have a dog in the back room. Write the post in three paragraphs, warm and specific, using only those facts, with no generalities about passion and quality. At the end list what you do not know and what I have to add myself.",
+      "dlaczego": "You give real facts and rule out generalities by saying what the text may contain, so it is not slop."
+    },
+    {
+      "slabo": "Does this text sound like AI?",
+      "lepiej": "Below I paste a text that AI prepared for my gardening blog. Point out the parts that sound generic and repetitive, and for each suggest what specific detail from my garden is missing. I will then answer your questions about the details and add my own experience.",
+      "dlaczego": "You ask for the places that lack specifics, so you fix the content with your own experience, not just the style."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "For websites and shops this is a risk: search engines lower the value of sites with mass-generated, unhelpful content, and readers sense it quickly."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "czat-tymczasowy",
+  "haslo": "temporary chat",
+  "inaczej": ["incognito chat"],
+  "krotko": "A conversation that does not stay in your list of chats and does not feed the AI's memory about you.",
+  "dluzej": "In an ordinary chat the conversation stays in your history, and some chats also remember facts about you for later. A temporary chat does not save this to your account: it does not return to the list and does not feed the memory. The provider may still keep such a conversation for a short time, for example for safety reasons, and the rules differ between companies. The mode tidies your account, but it does not make the data you type secret.",
+  "poCo": "You know when to use it for a one-off question so as not to clutter your history, and what not to expect from it about privacy.",
+  "przyAi": "Use it for one-off questions that should not affect the AI's later answers or stay in the conversation list. It is still better to leave out confidential data, because the provider may keep conversations for some time.",
+  "prompty": [
+    {
+      "slabo": "Help me with a gift.",
+      "lepiej": "I opened a temporary chat because I'm planning a surprise for my wife and want this idea to stay out of my account's history. Budget is 300 PLN, and she likes ceramics and mountains. Give me five ideas with one sentence of reasoning each, and at the end ask me one question that will help me choose.",
+      "dlaczego": "You give the reason for the mode and the constraints, so the answer is tailored and nothing stays in the history."
+    },
+    {
+      "slabo": "Check this contract.",
+      "lepiej": "I don't have a lawyer at hand. Below is an excerpt of a rental contract in which I replaced names and addresses with labels A and B, because even in a temporary chat I don't type real data. Explain in plain language what the clause about the deposit means, and list the questions I should ask a lawyer.",
+      "dlaczego": "You anonymize the data despite the temporary mode, and the questions for a lawyer make the AI a help, not an oracle."
+    }
+  ],
+  "glebiej": []
+}

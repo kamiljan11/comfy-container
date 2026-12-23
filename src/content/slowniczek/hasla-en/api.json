@@ -1,0 +1,22 @@
+{
+  "slug": "api",
+  "haslo": "API",
+  "inaczej": ["Application Programming Interface"],
+  "krotko": "An agreed way for one program to ask another for data or to do something.",
+  "dluzej": "Like a counter window at an office: you do not walk into the back room, you hand in a request in the set form and get an answer. A weather page asks a weather service through an API, and a shop asks a payment provider.",
+  "poCo": "You know what to ask for when you want to connect your website or spreadsheet to another service.",
+  "przyAi": "When you ask AI to connect a spreadsheet, a shop or email to another service, it usually writes code that uses that service's API. It helps to know that this needs an access key and that the service may have limits.",
+  "prompty": [
+    {
+      "slabo": "Connect my website to a calendar.",
+      "lepiej": "I run a hair salon and I have a simple website with a booking form. I want new bookings to land in my Google Calendar by themselves, because right now I copy them by hand. Explain how to do this through the API, step by step, in plain language, without assuming I know programming.",
+      "dlaczego": "The goal and your level of knowledge are clear, so the instructions fit you."
+    },
+    {
+      "slabo": "Get the data from this page.",
+      "lepiej": "I am working on a currency rates page for a small company. Instead of copying the rates by hand, I want to pull them automatically from a public API. Point out which API from an official source suits this and show in a few lines how to get today's euro rate. Add what to do when the API does not respond.",
+      "dlaczego": "A specific task and an error condition make the example usable."
+    }
+  ],
+  "glebiej": []
+}

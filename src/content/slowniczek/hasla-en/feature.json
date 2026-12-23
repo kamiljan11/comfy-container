@@ -1,0 +1,26 @@
+{
+  "slug": "feature",
+  "haslo": "feature",
+  "krotko": "A single function of a product that users can see or use.",
+  "dluzej": "For example login, a shopping cart, search or export to PDF. In project talk you hear: we are adding a new feature, this feature goes into the first version, that one comes later. A small feature can be hours of work, a big one can be weeks.",
+  "poCo": "You split your idea into separate features, and each one can be priced, postponed or cut without touching the rest.",
+  "przyAi": "When you ask AI for one feature at a time, it is easier to check the result and undo a mistake. Describe a feature like this: what the user does, what should happen then, and how you will know it works.",
+  "prompty": [
+    {
+      "slabo": "Add search.",
+      "lepiej": "A friend and I are commissioning a shop that sells bicycle parts, and we want to add product search. I want customers to find a part by name and by catalog number. Describe this as a feature: who uses it, what it does, and what happens when nothing is found. End with three criteria that will tell me it works.",
+      "dlaczego": "You ask for acceptance criteria, so you know when the feature is done."
+    },
+    {
+      "slabo": "We have too many ideas.",
+      "lepiej": "We have an app for the clients of a yoga studio and ten ideas for new features. I am pasting them below. For each one, write in one sentence what benefit it gives the client, and rate the work as small, medium or large. Pick the two to start with, because our budget covers one per month.",
+      "dlaczego": "You state the budget limit, so the choice comes with a reason."
+    },
+    {
+      "slabo": "The feature works differently than I thought.",
+      "lepiej": "A software company delivered an appointment reminder feature, but it sends text messages at night too. I want reminders sent only between 8 am and 8 pm. Write a ticket for the team: a description of the problem, the expected behavior and an acceptance criterion. Eight sentences at most, polite tone.",
+      "dlaczego": "You describe the expectation and the criterion, so the ticket needs no guessing."
+    }
+  ],
+  "glebiej": []
+}

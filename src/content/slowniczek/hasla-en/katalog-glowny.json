@@ -1,0 +1,27 @@
+{
+  "slug": "katalog-glowny",
+  "haslo": "root directory",
+  "inaczej": ["root", "root folder", "project root"],
+  "krotko": "The folder at the very top that everything else starts from: for a whole disk or for one project.",
+  "dluzej": "This term has two meanings. The system root is the top level of a disk, written as C:\\ or /. The project root is the folder that holds a project's most important files, such as the README or the settings file, with the other subfolders below it. When AI says “in the root directory”, it usually means the second one.",
+  "poCo": "You know where to put the file AI asks for, and that it means the project folder, while the top level of the disk is something else.",
+  "przyAi": "Ask AI whether the root directory means the project folder, and ask for an example of the folder tree. Settings files placed in the wrong folder are often silently ignored.",
+  "prompty": [
+    {
+      "slabo": "Where do I create it?",
+      "lepiej": "AI asked me to create a file named .env in the project's root directory. My website project is in the folder Documents/shop. Show what the folder tree should look like after I create the file, how to add it in VS Code and how to check that it is in the right place.",
+      "dlaczego": "You give the project folder, so you get a specific location and a test."
+    },
+    {
+      "slabo": "What is root?",
+      "lepiej": "I am reading AI's instructions for building a website and keep seeing the word root. I own a business and don't code. Explain with a simple example what the system root is and what the project root is. Tell me what should not be changed in these folders without being sure, so I don't break anything by accident.",
+      "dlaczego": "You ask for a distinction between the two meanings and for warnings, so you won't mix up the folders."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "On Unix systems, root is also the administrator account, which is a different meaning of the word. Working as root increases the damage a mistake can do."
+    }
+  ]
+}

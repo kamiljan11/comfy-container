@@ -1,0 +1,31 @@
+{
+  "slug": "blad-skladni",
+  "haslo": "syntax error",
+  "inaczej": ["SyntaxError"],
+  "krotko": "A mistake in how code is written: something is missing or in the wrong place, so the program cannot read it.",
+  "dluzej": "A programming language has strict writing rules, like spelling but with no leniency: one missing bracket, comma or quotation mark and the program will not run at all. It reports a syntax error, usually with a line number. This is a different kind of error from a logic error. With a logic error the code is written correctly but does something other than what you wanted.",
+  "poCo": "You know that such a message usually points to a small detail in the writing and shows the place, and does not doom the whole program.",
+  "przyAi": "After pasting code from a chat, a syntax error often comes from a cut-off answer or from code mixed with explanation. Paste the whole message and the area around the indicated line into the AI, not only “it does not work”.",
+  "prompty": [
+    {
+      "slabo": "It does not work, there is an error.",
+      "lepiej": "I pasted into a file the code you gave me earlier, and the program stops with the message “SyntaxError: Unexpected token” on line 14. I am not a programmer; I run a small blog. Point out what is wrong in that line, write a corrected version of the whole snippet, and tell me how to check that the code has all its brackets. I am pasting the message and the code below.",
+      "dlaczego": "You give the text of the message and the line number, so the AI does not have to guess."
+    },
+    {
+      "slabo": "Fix the code.",
+      "lepiej": "I copied code from the chat to my site and I get a syntax error when I run it. I suspect I pasted only part of the answer, because it was long. Check whether the code pasted below is complete: whether every open bracket and quotation mark has a closing one. If something is missing, add the missing parts and point out what you added.",
+      "dlaczego": "You give a hypothesis about the cause, so the AI checks completeness instead of guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "An editor with syntax highlighting and a linter show such errors before you run the program. The message gives the file and the line, and the real cause is sometimes a line earlier."
+    },
+    {
+      "poziom": 3,
+      "tekst": "In compiled languages a syntax error stops the build. In CI, the linting or build step catches it before the code reaches production."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "kod-statusu-http",
+  "haslo": "HTTP status code",
+  "krotko": "A three-digit number a website sends back with every response, telling you whether the request worked.",
+  "dluzej": "When a browser asks for a page, the computer that holds it answers first with a number and then with the content. The first digit tells the kind: 2 is success (200 means all is well), 3 is a redirect elsewhere, 4 is a problem with the request (404: nothing is at this address), 5 is a failure on the side of the computer holding the page (500: something broke in it). You usually don't see this number until something goes wrong.",
+  "poCo": "When you give AI or an IT person the code from a message, you at once narrow down whether to look for the error in the address, in permissions or in the program itself.",
+  "przyAi": "AI can't see your screen, so paste the exact code from the message, for example 404 or 500, and the page address. Without it, AI guesses the cause, and with it AI knows where to look.",
+  "prompty": [
+    {
+      "slabo": "The site is not working.",
+      "lepiej": "When I open the services page of my company website, it shows 404. I am not a programmer. Explain what this code means and give the three most common causes, starting with the simplest. For each, write how to check whether it is the cause, without changing anything.",
+      "dlaczego": "You give the code and your level and ask for checks without changes, so you break nothing."
+    },
+    {
+      "slabo": "I get a 500 error.",
+      "lepiej": "The form on my company website shows a 500 error after I submit it. I am reporting it to the company that built the site. Write a short message to them: what exactly I did (which field, at what time), what I saw, and a request to check the error logs on their side. Polite tone, six sentences at most.",
+      "dlaczego": "The code, the steps and the time let the developer find the entry in the error log."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "401 means not logged in, 403 no permission, 429 too many requests, 503 service temporarily unavailable. Each calls for a different fix."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Client programs usually retry 429 and 503 after waiting. Other 4xx codes usually are not retried, because the same request would give the same result."
+    }
+  ]
+}

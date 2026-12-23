@@ -41,6 +41,9 @@ export function ssrLangFor(pathname: string): Lang {
 }
 
 let current: Lang | null = null;
+// true when the reader picked the language (the address or a saved choice), false when it only
+// follows the browser's language
+let chosen = false;
 const listeners = new Set<() => void>();
 
 function persist(lang: Lang) {
@@ -62,8 +65,11 @@ function readSaved(): string | null {
 
 function snapshot(): Lang {
   if (current) return current;
-  current = resolveLang(window.location.search, readSaved(), navigator.language);
-  if (isLang(new URLSearchParams(window.location.search).get("lang"))) persist(current);
+  const saved = readSaved();
+  const inUrl = isLang(new URLSearchParams(window.location.search).get("lang"));
+  current = resolveLang(window.location.search, saved, navigator.language);
+  chosen = inUrl || isLang(saved);
+  if (inUrl) persist(current);
   return current;
 }
 
@@ -76,12 +82,27 @@ function subscribe(fn: () => void) {
 
 function setLang(next: Lang) {
   current = next;
+  chosen = true;
   persist(next);
   listeners.forEach((fn) => fn());
 }
 
+function isChosen(): boolean {
+  snapshot();
+  return chosen;
+}
+
 /** The store behind useLang, exported so its behaviour is testable without a DOM. */
-export const langStore = { get: snapshot, set: setLang, subscribe };
+export const langStore = { get: snapshot, set: setLang, subscribe, chosen: isChosen };
+
+/**
+ * Whether the reader picked the language (address, saved choice or the switch) rather than getting
+ * the browser's. For pages that must not change language on their own: a search engine's browser
+ * reports English, and a Polish page that switched for it would be indexed in English.
+ */
+export function useLangChosen(): boolean {
+  return useSyncExternalStore(subscribe, isChosen, () => false);
+}
 
 export function useLang(ssrDefault: Lang = "en"): [Lang, () => void] {
   const lang = useSyncExternalStore(subscribe, snapshot, () => ssrDefault);

@@ -1,0 +1,22 @@
+{
+  "slug": "zgodnosc-compliance",
+  "haslo": "compliance",
+  "inaczej": ["regulatory compliance"],
+  "krotko": "Showing with evidence that a company and its system meet laws, standards and contract requirements.",
+  "dluzej": "The requirements can come from the law (for example GDPR), an industry standard or a contract with a large customer. Compliance means describing exactly what has to be met, putting suitable safeguards and procedures in place, and keeping evidence: documents, logs, records. Without evidence, you cannot show during an audit that the requirements were met.",
+  "poCo": "You understand why a corporate customer asks for questionnaires, certificates and contracts before it starts working with you.",
+  "przyAi": "When you ask AI for a solution that handles customer data, ask which legal requirements come with it. Treat the result as a starting point for a lawyer.",
+  "prompty": [
+    {
+      "slabo": "Is our app compliant?",
+      "lepiej": "We're building an appointment booking app that stores patients' first names, phone numbers and notes. I'm a business owner, not a lawyer. List which areas of law and customer requirements need checking, and for each add a question I will ask a lawyer. Mark which points are general knowledge and which need checking in the current text of the law.",
+      "dlaczego": "You ask to separate general knowledge from what must be verified, so you do not take a guess as certain."
+    },
+    {
+      "slabo": "Fill in the customer's questionnaire.",
+      "lepiej": "A large corporate client sent a questionnaire with questions about security and legal compliance, and we have a team of three. I'm pasting the questions below. For each one, propose a draft answer based only on my facts, which I will give one by one, and where facts are missing, ask me instead of guessing. Our lawyer will check everything before it goes out.",
+      "dlaczego": "The ban on guessing and the request for questions lower the risk of a false answer in a document for the customer."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "ios-i-android",
+  "haslo": "iOS and Android",
+  "inaczej": ["mobile operating systems", "phone operating system", "iPhone and Android"],
+  "krotko": "The two most popular phone operating systems: iOS on Apple iPhones, Android on phones from many makers.",
+  "dluzej": "iOS runs only on Apple devices, while Android, developed by Google, is used by many manufacturers, so phones with it differ in screens and versions. An app made for one system will not run directly on the other. That is why it is built separately, or with a technology that lets you make versions for both from one code base. Each system has its own app store and its own rules for publishing there.",
+  "poCo": "You know that a “mobile app” is often two tasks, and you can ask the contractor which systems and versions it should run on.",
+  "przyAi": "When you ask AI for a phone app, say which systems it should run on. Without that, you may get code for only one of them or a web page in the browser, and you still have to do the tests on real phones yourself.",
+  "prompty": [
+    {
+      "slabo": "I want a phone app.",
+      "lepiej": "I run a gym and I want an app where customers sign up for classes. Some have iPhones, some have Android phones. Explain in plain language the three ways of making such an app (two separate ones, one shared, a web page on the phone), with the costs and drawbacks of each. Note that this is a general comparison, not an estimate.",
+      "dlaczego": "You say that customers use both systems, so you get a comparison of options, not one answer."
+    },
+    {
+      "slabo": "The app doesn't work on an old phone.",
+      "lepiej": "My mom has an older phone and cannot install the appointment booking app, because it says the system version is too old. Explain what that means, whether anything can be done (an update, a different version) and when the only option left is the website in a browser. Write so I can retell it to my mom.",
+      "dlaczego": "You describe the audience of the answer, so the explanation is understandable for an older person."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "You can write separately for each system (a native app) or use a technology such as React Native or Flutter that gives shared code. Separate tests and settings for each store are usually still needed then."
+    }
+  ]
+}

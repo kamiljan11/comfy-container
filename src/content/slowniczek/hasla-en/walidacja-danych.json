@@ -1,0 +1,22 @@
+{
+  "slug": "walidacja-danych",
+  "haslo": "data validation",
+  "inaczej": ["validation", "input validation"],
+  "krotko": "Checking whether the data entered into a program fits the rules before it is accepted.",
+  "dluzej": "The program compares the entered data with rules: whether an email address has an @ sign, whether a required field is not empty, whether a number is within a range. Checking in the browser gives the user a quick hint, but it can be bypassed, so the final check must also happen on the server. Good validation protects the database from mess and from some attacks, but it does not guarantee by itself that the data is true.",
+  "poCo": "You know that the message “invalid address” comes from a rule that someone set, and that you can ask for that rule to be changed.",
+  "przyAi": "When AI builds a form, describe the rules for each field: length, format, allowed values. Also ask for a check on the server side, because validation in the browser can be bypassed.",
+  "prompty": [
+    {
+      "slabo": "Add validation to the form.",
+      "lepiej": "I have an order form with the fields name, email, phone and quantity. Add validation: email in a correct format, phone with only digits and characters allowed in phone numbers, quantity from 1 to 50. Write the error messages in plain English, in a human tone. The check must also work on the server side.",
+      "dlaczego": "You give the rules, the language of the messages and where the check happens, so you get a complete solution."
+    },
+    {
+      "slabo": "The form rejects good data.",
+      "lepiej": "My form rejects valid surnames with accented letters and hyphens, for example a double-barreled Polish surname written with its accents. Explain which validation rule could have caused this and propose a rule that will accept such surnames and still reject an empty field and strings made only of digits.",
+      "dlaczego": "You give an example of the error and the expected result, so the fix is precise."
+    }
+  ],
+  "glebiej": []
+}

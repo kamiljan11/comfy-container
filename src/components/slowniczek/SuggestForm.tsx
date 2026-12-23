@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { CONSENT_TEXT, form } from "../../content/slowniczek/pl";
+import { useDict } from "./useDict";
 import { suggestSlowniczekWord } from "../../lib/slowniczek.functions";
 import type { SuggestError, SuggestKind } from "../../server/slowniczekSuggest.server";
 
@@ -26,6 +26,11 @@ export function SuggestForm({
   kind: SuggestKind;
   word: string;
 }) {
+  const { form, consentText: CONSENT_TEXT, lang } = useDict().t;
+  // The e-mail and its consent are asked for in Polish only: the server stores one consent version
+  // (the Polish text) and sends a Polish confirmation mail, so a consent ticked under a translation
+  // would not say which wording the person saw (docs/quality/BACKLOG.md › /slowniczek EN).
+  const withEmail = lang === "pl";
   const [kind, setKind] = useState<SuggestKind>(initialKind);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -147,34 +152,38 @@ export function SuggestForm({
         <span>{form.contextLabel[kind]}</span>
         <textarea id="slw-context" name="context" maxLength={500} rows={3} />
       </label>
-      <label className="slw-field">
-        <span>{form.emailLabel}</span>
-        <input
-          id="slw-email"
-          name="email"
-          type="email"
-          maxLength={254}
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          {...describe("slw-email", "slw-email-hint")}
-        />
-      </label>
-      {fieldError("slw-email")}
-      <small id="slw-email-hint" className="slw-hint">
-        {form.emailHint}
-      </small>
-      <label className="slw-consent">
-        <input
-          id="slw-consent"
-          name="consent"
-          type="checkbox"
-          required={email.trim() !== ""}
-          {...describe("slw-consent")}
-        />
-        <span>{CONSENT_TEXT}</span>
-      </label>
-      {fieldError("slw-consent")}
+      {withEmail && (
+        <>
+          <label className="slw-field">
+            <span>{form.emailLabel}</span>
+            <input
+              id="slw-email"
+              name="email"
+              type="email"
+              maxLength={254}
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              {...describe("slw-email", "slw-email-hint")}
+            />
+          </label>
+          {fieldError("slw-email")}
+          <small id="slw-email-hint" className="slw-hint">
+            {form.emailHint}
+          </small>
+          <label className="slw-consent">
+            <input
+              id="slw-consent"
+              name="consent"
+              type="checkbox"
+              required={email.trim() !== ""}
+              {...describe("slw-consent")}
+            />
+            <span>{CONSENT_TEXT}</span>
+          </label>
+          {fieldError("slw-consent")}
+        </>
+      )}
       {/* honeypot: hidden from people and screen readers, bots fill it */}
       <div className="slw-hp" aria-hidden="true">
         <label>

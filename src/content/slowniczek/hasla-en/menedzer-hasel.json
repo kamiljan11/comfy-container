@@ -1,0 +1,30 @@
+{
+  "slug": "menedzer-hasel",
+  "haslo": "password manager",
+  "krotko": "A program that remembers long, different passwords for every site for you and types them in when needed.",
+  "dluzej": "Instead of one password for everything, the manager holds a separate, randomly generated password for each site. They all sit in an encrypted vault that you open with one long master password. The manager fills in a password only on the right site, so on a fake one it usually offers nothing, which is itself a warning sign. In many managers a lost master password means losing the vault, so write it down in a safe place.",
+  "poCo": "When one password leaks, it won't open your other accounts, and you don't have to invent or remember passwords.",
+  "przyAi": "Never paste passwords into an AI chat. If an assistant needs access, give it a separate, limited key, and keep real passwords in the manager, because ones pasted into a conversation stay in the history.",
+  "prompty": [
+    {
+      "slabo": "How do I manage passwords?",
+      "lepiej": "I have about 60 accounts, and for years I've used three similar passwords. I'm not technical, and I have an Android phone and a Windows laptop. Make a plan for switching to a password manager in one weekend: what type to choose, in what order to change passwords (email and bank first), how to come up with a master password and where to write it down safely. Write in short steps.",
+      "dlaczego": "You describe your devices and starting point, so the plan is doable."
+    },
+    {
+      "slabo": "Which password is secure?",
+      "lepiej": "I'm choosing a master password for a password manager. Explain why a long password of several random words is better than a short one with digits and symbols, and describe a method I can use to come up with such a password myself, outside the chat, because I no longer consider a password typed into a chat to be secret.",
+      "dlaczego": "You ask for a method, not a ready password, so the password never reaches the chat."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Many managers also store passkeys and codes for the second sign-in factor, and some let you share chosen passwords with family or a team."
+    },
+    {
+      "poziom": 3,
+      "tekst": "The encryption key for the vault is derived from the master password, so its strength decides how hard a stolen vault is to crack."
+    }
+  ]
+}

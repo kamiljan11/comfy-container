@@ -1,0 +1,22 @@
+{
+  "slug": "cms",
+  "haslo": "CMS",
+  "inaczej": ["content management system"],
+  "krotko": "A panel where you change your site's content yourself, without a programmer. The most popular one is WordPress.",
+  "dluzej": "CMS stands for content management system. You edit text, photos and subpages in the browser, and the site updates itself. The downside is that such systems need updates, and add-ons can have security holes. There are also sites built from scratch, where a programmer makes the changes.",
+  "poCo": "Before ordering a site, you decide what you want to change yourself (text, prices, photos). That affects the choice of technology and the cost of upkeep.",
+  "przyAi": "AI can build a site, but text changes will still need code if there is no panel. Decide up front what you want to edit yourself, and ask for a panel or a content file, not text buried in the code.",
+  "prompty": [
+    {
+      "slabo": "Which site should I choose?",
+      "lepiej": "I run a physiotherapy clinic and need a site with a price list and a schedule that I will change myself every month. Explain in plain language whether a CMS (for example WordPress) or a custom-built site would be better, and compare in a table the cost, ease of changes, security and upkeep.",
+      "dlaczego": "You describe what you will change, so the comparison is tailored."
+    },
+    {
+      "slabo": "What can I change myself?",
+      "lepiej": "I have a WordPress site made by an agency. Write me a list of questions to ask so I know what I can change on my own (text, prices, photos, menu) and what needs a programmer, who does updates and backups, and what happens when something breaks. One sentence each.",
+      "dlaczego": "You ask for questions for the agency that you can use right away."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "kary-umowne",
+  "haslo": "contractual penalties",
+  "inaczej": ["liquidated damages", "penalty clause"],
+  "krotko": "An amount set in a contract that a party pays if it fails to meet an agreed condition, such as a deadline.",
+  "dluzej": "A contract can say in advance how much a contractor pays for each day of delay or for each unfixed defect. This way no one has to calculate the loss. In Poland, a contractual penalty is set for obligations other than paying money, for example a deadline or quality. The details depend on the contract, so on bigger projects a lawyer should check them.",
+  "poCo": "You know what to ask before signing: what the penalty is for, how much it is, from which day it applies and whether there is a cap.",
+  "przyAi": "When a contractor uses AI, a deadline is easy to describe with the word “done”, which everyone understands differently. Write acceptance conditions you can check into the contract, and only then attach a penalty to them.",
+  "prompty": [
+    {
+      "slabo": "Can we add a penalty for delay?",
+      "lepiej": "I am signing a contract with a software house for a website that has to be ready before a March campaign. I want a delay to have consequences. Propose a contractual penalty clause for delay, with an amount per day, a cap, and an exception for delays that are my fault. Use plain language and note that this is a template for a lawyer to review.",
+      "dlaczego": "The goal, the deadline and the exception are given, so the clause is realistic and fair to both sides."
+    },
+    {
+      "slabo": "Check the contract.",
+      "lepiej": "Below is the contract with the contractor of my app. I want to understand what I could have to pay a penalty for. List all clauses on contractual penalties in a table: what for, how much, when it applies and whether there is a cap. Add which ones seem unclear.",
+      "dlaczego": "You ask for a table with specific columns, so the clauses are easy to compare."
+    }
+  ],
+  "glebiej": []
+}

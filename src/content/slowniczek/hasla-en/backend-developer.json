@@ -1,0 +1,21 @@
+{
+  "slug": "backend-developer",
+  "haslo": "backend developer",
+  "krotko": "A programmer for the part users cannot see: the server, the data and the logic.",
+  "dluzej": "They work on what happens behind the screen: saving orders, logging in, the database, connections to other systems. Users do not see their work until something stops working.",
+  "poCo": "You know who to look for when you need a database, a login, payments or a connection to another system.",
+  "przyAi": "When AI writes server-side logic, it usually touches data, passwords and payments, so mistakes cost more than on screen. Someone experienced should review this code before it reaches real users.",
+  "prompty": [
+    {
+      "slabo": "I need a programmer for an app.",
+      "lepiej": "I am planning an ordering app for my bakery: customers place orders and I see the list in the morning. Write a job ad or a request to a software company for a backend developer. At the start, explain their tasks in three points, because I am not technical. Businesslike tone, no more than twelve lines.",
+      "dlaczego": "You explain the situation and the goal, so the AI can pick the right tasks instead of guessing."
+    },
+    {
+      "slabo": "Who will handle this part?",
+      "lepiej": "I got a quote from a software company that lists frontend and backend separately, and I only have budget for one. Explain the difference between these roles in plain language, using an ordering app as the example. Then tell me which questions to ask the team so I know who is responsible for what. No more than seven points.",
+      "dlaczego": "You ask about something you really have to decide, so the answer is useful right away."
+    }
+  ],
+  "glebiej": []
+}

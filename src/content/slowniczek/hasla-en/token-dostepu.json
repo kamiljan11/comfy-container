@@ -1,0 +1,27 @@
+{
+  "slug": "token-dostepu",
+  "haslo": "access token",
+  "inaczej": ["OAuth token"],
+  "krotko": "A string of characters that a program gets after logging in and shows to a server as proof that it has the right to the data.",
+  "dluzej": "When you connect two services, for example by clicking “Allow this app to access your calendar” (this is how the OAuth standard works), the second service does not get your password. It gets an access token: a string of characters that confirms permission for a defined scope and works for a limited time. After it expires it has to be renewed (often with a separate refresh token) or you have to log in again. Whoever gets the token can act in your name until it expires, so it is treated like a password.",
+  "poCo": "You understand the message “token expired” and know that a token has to be protected like a password.",
+  "przyAi": "Do not paste tokens into a chat or into code that goes to a shared repository (for example on GitHub). Ask AI to make the program read them from separate, secret server settings, and to describe how to renew them. If a token has leaked, revoke it.",
+  "prompty": [
+    {
+      "slabo": "The integration stopped working.",
+      "lepiej": "My automation connects to a calendar and for two days it has been returning an expired token error. Explain in plain language what happened, how to renew access and how to build this so that it does not break every few days. I am not pasting the token into the chat, so describe only the steps.",
+      "dlaczego": "You describe the symptom and require that the token not go into the chat."
+    },
+    {
+      "slabo": "I pasted a token into the code.",
+      "lepiej": "I put an access token into a file that I pushed to GitHub. Tell me what to do first, how to revoke this token, and then how to change the code so that secrets are not in files. Give the steps in order, because I am under pressure.",
+      "dlaczego": "You ask for the order of actions, so you revoke the token first and only then clean up."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A short lifetime limits the damage; refresh tokens are stored more securely than access tokens and can be revoked."
+    }
+  ]
+}

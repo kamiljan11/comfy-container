@@ -1,0 +1,31 @@
+{
+  "slug": "baza-danych",
+  "haslo": "database",
+  "krotko": "An organized place where an application permanently stores its data.",
+  "dluzej": "A database stores, for example, customers, orders and products. A program saves them and reads them on demand, faster and more reliably than a file in a spreadsheet. The data survives when the program is turned off, which is why backups matter.",
+  "poCo": "You know that this is where your data lives. You ask where the database is, who has access and whether there is a backup.",
+  "przyAi": "When AI changes a database, a mistake can destroy real data. Before such an operation, ask it to describe the change in its own words, make a backup and test first on sample data, not on real customers.",
+  "prompty": [
+    {
+      "slabo": "Where is this saved?",
+      "lepiej": "I have an app for class sign-ups, built with the help of AI, and I do not know where the participants' data goes. Explain in plain language how to find out where my database is and who has access to it. Add what questions to ask the person who set it up for me. Five points at most, no jargon.",
+      "dlaczego": "You describe the situation and ask for steps, so you get a list to carry out."
+    },
+    {
+      "slabo": "Add a field for the customer's phone.",
+      "lepiej": "I am working on an ordering app and I want customers to be able to give a phone number. Add a new phone field in the database, but I want old orders left untouched and the field to be optional. Before the change, tell me exactly what you will change, and at the end describe how to check that no data disappeared.",
+      "dlaczego": "You give the goal and the data safety rules, so the change does not break existing orders."
+    },
+    {
+      "slabo": "The page loads slowly.",
+      "lepiej": "My order list takes over ten seconds to load and I suspect the problem is in the database. Help me check: explain what an index is and tell me which columns are worth indexing for searching by date and by customer. I am pasting the table description below. Before you change anything, ask me about the size of the data.",
+      "dlaczego": "The task has a cause and a goal, and asking for questions protects you from guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A relational database keeps data in tables linked by keys, and a document database keeps it in flexible documents. The choice depends on how the data is used."
+    }
+  ]
+}

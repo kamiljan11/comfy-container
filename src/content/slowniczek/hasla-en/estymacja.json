@@ -1,0 +1,22 @@
+{
+  "slug": "estymacja",
+  "haslo": "estimation",
+  "inaczej": ["estimate"],
+  "krotko": "An estimate of how much work a task will take. Usually in hours or days, with a range.",
+  "dluzej": "It is not a promise, but an assessment based on experience. A good estimate gives a minimum and a maximum, because some things only come to light during the work. The less is known about the task, the wider the range.",
+  "poCo": "You understand why the same quote is sometimes lower and sometimes higher, and what to do to make it more accurate.",
+  "przyAi": "AI will happily give you a deadline, but that is guessing: it does not know your rules or integrations. When you price a project with AI, ask for ranges and for which parts are uncertain.",
+  "prompty": [
+    {
+      "slabo": "How long will it take?",
+      "lepiej": "I am hiring a contractor for an order handling app and I want to understand the quote. Prepare an estimation template in hours: min-max ranges for each feature separately and a list of the assumptions the result depends on. I want to see where the numbers come from, so put it in a table.",
+      "dlaczego": "You ask for ranges and assumptions, so you can see where the result comes from."
+    },
+    {
+      "slabo": "Why did the quote change?",
+      "lepiej": "The contractor raised the quote by thirty percent compared to the first estimate. Both are pasted below. Show which assumptions from the first version did not hold and what added hours, and at the end write three questions I should ask at the meeting.",
+      "dlaczego": "Comparing two versions plus questions at the end gives you a plan for the conversation."
+    }
+  ],
+  "glebiej": []
+}

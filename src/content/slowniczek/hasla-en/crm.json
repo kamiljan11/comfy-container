@@ -1,0 +1,22 @@
+{
+  "slug": "crm",
+  "haslo": "CRM",
+  "inaczej": ["customer relationship management"],
+  "krotko": "A program for storing customer details and the history of contacts with them.",
+  "dluzej": "A CRM is a customer database: who bought, when you talked to them, what you promised. With the data entered well, you can send an email to the right people and forget no one. A typical CRM connects to the form on a website, to email or to invoices.",
+  "poCo": "Offers often say “we will integrate with your CRM.” You then know it means passing data automatically, not a separate application for copying by hand.",
+  "przyAi": "When you want AI to write emails to customers or answer them, the best data comes from the CRM. Before you give the AI access to it, decide what may be sent to an outside model, because it is your customers' personal data.",
+  "prompty": [
+    {
+      "slabo": "Do I need a CRM?",
+      "lepiej": "I run a small company with a few dozen regular customers and I note everything in a spreadsheet. I want to stop losing contacts. Compare a spreadsheet and a CRM in a table: when a spreadsheet is enough and when it is worth moving to a CRM. In plain language.",
+      "dlaczego": "You describe the scale, so the comparison fits your company."
+    },
+    {
+      "slabo": "What does CRM integration mean?",
+      "lepiej": "A software house promises to integrate the form on my site with my CRM. I'm a shop owner. Write 5 questions I can ask to know what data will be passed on, what happens when the CRM does not respond, and who will maintain it.",
+      "dlaczego": "The questions cover the boundaries of the integration, so the contract leaves no gaps."
+    }
+  ],
+  "glebiej": []
+}

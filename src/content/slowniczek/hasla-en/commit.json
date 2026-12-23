@@ -1,0 +1,31 @@
+{
+  "slug": "commit",
+  "haslo": "commit",
+  "krotko": "A saved point in the code's history: what changed, when and why.",
+  "dluzej": "Think of it as “save game” with a short description. A programmer or an AI gathers several changes to the code and saves them together as one commit. That way you can see who changed what, and go back to an earlier state when something breaks.",
+  "poCo": "You ask the AI for a commit after every working step, so you always have somewhere to go back to if the next change ruins everything.",
+  "przyAi": "Ask the AI to save the changes after every working step. When the next change breaks everything, you go back to the last good state instead of asking the chat for a fix that may make things worse.",
+  "prompty": [
+    {
+      "slabo": "Add a contact form.",
+      "lepiej": "I'm building a company site with AI, and we added a contact form. I want the history of changes to be readable. After you finish this feature, save a commit with a short one-line title and two sentences of description: what was added and why. Write in English, in the past tense.",
+      "dlaczego": "You get a readable entry in the history, because you give the form and the language."
+    },
+    {
+      "slabo": "Something broke, fix it.",
+      "lepiej": "After the last change, the order button on my site stopped working. Before you fix it, check the commit history and point to the change that may have caused it. Then fix it in a separate commit whose description says what was wrong.",
+      "dlaczego": "The commit history helps find the cause, and a separate commit leaves a trace of the fix."
+    },
+    {
+      "slabo": "What changed?",
+      "lepiej": "I'm back from vacation and the team worked on our app. I want to quickly understand what changed. Go through the commits from the last two weeks and summarize them in five points in plain language, grouped by topic. Mark the changes that need my decision.",
+      "dlaczego": "You ask for a summary with grouping and the decisions flagged, not a raw list."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Good commits are small and have a single purpose, and their descriptions make a readable history of the project. That helps with code review and with finding the change that broke something."
+    }
+  ]
+}

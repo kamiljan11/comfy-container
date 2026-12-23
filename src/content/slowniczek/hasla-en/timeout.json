@@ -1,0 +1,31 @@
+{
+  "slug": "timeout",
+  "haslo": "timeout",
+  "inaczej": ["time limit", "request timed out"],
+  "krotko": "A limit on waiting time: if the answer does not arrive in that time, the program stops waiting and reports an error.",
+  "dluzej": "When a program asks another service for something, it cannot wait forever. So a maximum time is set, after which the program gives up and reports a timeout. Such an error says only that the answer did not come in time. The service may have been overloaded, the network slow or the task too big. It is possible that the operation was carried out on the other side anyway.",
+  "poCo": "You know that a timeout means no answer arrived in time, not a clear “no,” so before you try again you check whether the earlier attempt went through.",
+  "przyAi": "Requests to AI models take from seconds to minutes, and cloud functions have time limits. When an automation cuts off a long AI answer, check the time limit, split the task into smaller parts or set up retries with safeguards.",
+  "prompty": [
+    {
+      "slabo": "It crashes after a moment.",
+      "lepiej": "I have an automation in a no-code tool that sends long documents to AI for summarizing. With larger files I get a “request timed out” error. Explain what it means and give three ways to fix it, starting with the simplest: a longer time limit, splitting the document into parts, setting up a retry. For each, say what could go wrong.",
+      "dlaczego": "You describe the tool and the scale of the task, so the AI proposes solutions for your automation."
+    },
+    {
+      "slabo": "Add retries.",
+      "lepiej": "I am the developer for a small online store, and the integration with a courier company sometimes ends in a timeout. I do not know whether the parcel was ordered in that case. Propose a way to handle this error without ordering two couriers: should I check the status before retrying, or use an idempotency key? Explain briefly why and show an example in Python.",
+      "dlaczego": "You describe the risk of a double operation, so the AI proposes safe retrying."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "There are often separate limits for making the connection and for waiting for the response. After a timeout, the attempt is usually repeated with a longer and longer pause."
+    },
+    {
+      "poziom": 3,
+      "tekst": "In a chain of services, time limits should get shorter going deeper, otherwise an internal call is still running when the whole request has already failed. A circuit breaker and idempotent retries help."
+    }
+  ]
+}

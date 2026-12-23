@@ -1,0 +1,22 @@
+{
+  "slug": "maszyna-wirtualna",
+  "haslo": "virtual machine",
+  "inaczej": ["VM"],
+  "krotko": "A computer recreated in software inside another computer, with its own operating system, disk and memory.",
+  "dluzej": "A special program, a hypervisor, divides the hardware of one computer into several isolated virtual machines. Each has its own system and its own files, and programs in it by default can't see the rest of the computer unless you turn on shared folders or the clipboard. That is why a server rented in the cloud is usually a virtual machine, and risky programs are tested in isolation. The power and memory still come from the real computer.",
+  "poCo": "You understand what you get when a company “spins up a VM,” and you can ask how much power and disk it should have.",
+  "przyAi": "AI often suggests trying something on a virtual machine so you don't touch your main computer. Ask it to describe how much memory and disk to give the machine, and how to delete it after testing.",
+  "prompty": [
+    {
+      "slabo": "I need a VM for a program.",
+      "lepiej": "Our software vendor is installing a program for us and asks for a virtual machine. I work in operations, not IT. Prepare a list of questions I should ask about the system, the amount of memory, disk space, backups and remote access. I need them to order the resources correctly from our provider.",
+      "dlaczego": "You describe your role and goal, so the list of questions is practical."
+    },
+    {
+      "slabo": "I want to test an unknown program.",
+      "lepiej": "I got a program to install from a company I have never heard of, and I don't want to risk the computer that holds company data. Describe in simple steps how to test it in a virtual machine on Windows, and explain what isolation does not guarantee. Finish with a list of things to check after the test.",
+      "dlaczego": "You also ask about the limits of isolation, so you don't get a false sense of safety."
+    }
+  ],
+  "glebiej": []
+}

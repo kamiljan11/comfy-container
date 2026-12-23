@@ -1,0 +1,22 @@
+{
+  "slug": "cookies",
+  "haslo": "cookies",
+  "inaczej": ["browser cookies"],
+  "krotko": "Small pieces of data that a site saves in your browser so it can remember you.",
+  "dluzej": "Thanks to them, a site remembers that you are logged in, what is in your cart and which language you chose. Other cookies are used to count visits or for ads. That is why you are asked for consent. In the EU, cookies essential for the site to work usually do not require consent, while analytics and advertising ones usually do. Check the details with a lawyer.",
+  "poCo": "When you order a site, you decide which cookies will run on it and how consent is collected. That affects the site's legal obligations.",
+  "przyAi": "When AI builds a site, it may add scripts that collect data without mentioning them. Ask for a list of everything the site stores on visitors' devices, because the consent banner and legal duties depend on it.",
+  "prompty": [
+    {
+      "slabo": "Do I need a banner?",
+      "lepiej": "I have a small site presenting my beauty salon's services, with a visit counter. Explain in plain language which kinds of cookies can be on such a site, which usually need consent and which do not, and what I should check. Note that the final assessment will be made by a lawyer. Eight sentences at most.",
+      "dlaczego": "You describe the site and say who will make the final decision."
+    },
+    {
+      "slabo": "What does my site collect?",
+      "lepiej": "I'm talking to the contractor who built my shop site. Write a list of questions about cookies: which ones it sets, for what purpose, for how long, whether any are third-party (analytics, ads) and what the consent banner looks like. Put the result in a table, because I will take it to the meeting.",
+      "dlaczego": "You get a table of questions you can use right away."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "baza-relacyjna",
+  "haslo": "relational database",
+  "inaczej": ["SQL database"],
+  "krotko": "A database made of tables that connect to each other, like customers and their orders.",
+  "dluzej": "Data sits in tables with columns and rows, and relationships describe what belongs to what. For example, an order points to a customer. Popular databases of this type are PostgreSQL and MySQL. They are good at keeping data orderly and consistent.",
+  "poCo": "You understand that for a shop, bookings or invoices you usually want exactly this kind of database.",
+  "przyAi": "If AI is designing a shop, bookings or invoices, ask for a schema of tables and relationships before it starts writing code. Then you can check whether the customer, the order and the product are connected the way your business works.",
+  "prompty": [
+    {
+      "slabo": "Where do we save orders?",
+      "lepiej": "I am planning a shop with a few hundred products with a software company and I want to understand how the data will be stored. Design a simple relational database for customers, orders and products and show the relationships as a text schema (table: columns, keys). Describe it so that I can check with the contractor that nothing is missing.",
+      "dlaczego": "You ask for a schema to review, so you can show it to the contractor."
+    },
+    {
+      "slabo": "Why did the data get out of sync?",
+      "lepiej": "In our order database there are orders assigned to customers who no longer exist. I am a shop owner and I want to know whether the database has any safeguards. Explain in plain language what a foreign key and a constraint are in a relational database and what questions to ask the programmer so these errors do not come back.",
+      "dlaczego": "You describe the symptom and your level of knowledge, so you get questions for the contractor."
+    }
+  ],
+  "glebiej": []
+}

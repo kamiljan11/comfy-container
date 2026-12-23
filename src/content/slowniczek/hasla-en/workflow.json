@@ -1,0 +1,22 @@
+{
+  "slug": "workflow",
+  "haslo": "workflow",
+  "inaczej": ["process flow", "step-by-step process"],
+  "krotko": "A set order of steps that work goes through from start to finish.",
+  "dluzej": "A workflow describes what happens in sequence: what starts the work, who or what carries out each step, what the next step depends on, and when the case is finished. A person can carry it out, a program can, or both at once. It resembles a cooking recipe, but a recipe usually does not say what to do when something goes wrong, and a well-described workflow does.",
+  "poCo": "You can break your repetitive work into steps, so it is easier to hand to a person or to automate.",
+  "przyAi": "When AI proposes a “workflow”, you get a list of steps to judge. Check that it knows your start, your end, and the places where a person should approve the result before it goes further.",
+  "prompty": [
+    {
+      "slabo": "Make me a workflow for handling emails.",
+      "lepiej": "I run a small training company and get about 30 emails a day: questions about dates, signups and invoices. Lay out a workflow for handling these emails: what starts the work, what the steps are, which of them I can hand to AI, and where I must approve the reply myself. I want a numbered list I can paste into the team's notes.",
+      "dlaczego": "You give the situation, the output and the control points, so you get a plan you can put into practice."
+    },
+    {
+      "slabo": "Automate my invoicing.",
+      "lepiej": "I'm a freelancer and every month I issue invoices by hand after a project is finished. Describe the workflow from “project closed” to “invoice sent and paid”, divided into steps done by hand and steps to automate. At the end, ask me what you do not know about my tools.",
+      "dlaczego": "The start and end of the process are named, and the questions fill the gaps."
+    }
+  ],
+  "glebiej": []
+}

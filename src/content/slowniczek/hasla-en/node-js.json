@@ -1,0 +1,27 @@
+{
+  "slug": "node-js",
+  "haslo": "Node.js",
+  "inaczej": ["Node", "nodejs"],
+  "krotko": "A program that lets you run JavaScript code outside the browser, for example on a server or on your own computer.",
+  "dluzej": "JavaScript was created for browsers. Node.js contains a JavaScript engine (V8, the same one as in Chrome) and adds abilities that a browser does not give, for example reading files from the disk and running a server that accepts requests from the network. Thanks to that, you can write both a site and its server in one language. Many tools for building sites with AI require Node.js, because they use npm, the program installed along with it for downloading ready-made libraries.",
+  "poCo": "You know why AI instructions tell you to install Node.js and what it does on your computer.",
+  "przyAi": "AI often starts instructions with “install Node.js.” Ask which version is needed, and check yours with the command node -v, because a mismatched version is a common cause of errors when starting a project.",
+  "prompty": [
+    {
+      "slabo": "npm doesn't work.",
+      "lepiej": "I'm trying to run a site project from AI and the terminal says the command npm does not exist. I use Windows and I'm a beginner. Explain whether that means I don't have Node.js, how to check, and how to install the right version from the official site. Describe the steps one by one and tell me how I will know it worked.",
+      "dlaczego": "You give the system and your level, so the steps fit and can be verified."
+    },
+    {
+      "slabo": "Do I need a server?",
+      "lepiej": "The software company building my store proposes a backend in Node.js. I'm the owner of an online store. Explain in plain language what that means, what the advantages and risks of this technology are, and what questions to ask the contractor about upkeep and updates. The answer should be short, up to one page.",
+      "dlaczego": "You ask for advantages, risks and questions, so you can talk to the contractor as a partner."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Node.js handles many requests at once thanks to an event loop and asynchronous operations. Heavy computation in a single thread can block the other requests."
+    }
+  ]
+}

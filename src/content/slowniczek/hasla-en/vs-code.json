@@ -1,0 +1,27 @@
+{
+  "slug": "vs-code",
+  "haslo": "VS Code",
+  "inaczej": ["Visual Studio Code", "VSCode"],
+  "krotko": "A free code editor from Microsoft in which you write and open program files.",
+  "dluzej": "VS Code is a code editor: a program for opening folders with a project's files and editing them, with syntax highlighting and search. It has a built-in terminal and an extension marketplace with add-ons that bring new features. Do not confuse it with Visual Studio: that is a separate, much bigger program from the same company.",
+  "poCo": "You know what you are installing when a tutorial says “open the project in VS Code”, and that it is an ordinary tool for files, not a magic app.",
+  "przyAi": "Many guides to programming with AI start with VS Code, because coding assistants work in it as extensions, and some AI editors are built on it. The editor will show you what the AI changed in the files.",
+  "prompty": [
+    {
+      "slabo": "How do I install VS Code?",
+      "lepiej": "I am not a programmer, but I want to look through the code of a website that AI generated for me. I have a Windows laptop. Describe step by step how to download VS Code from the official site, open the project folder in it and find the index.html file. After each step, tell me what I should see on the screen.",
+      "dlaczego": "You give the system and the goal, so you get steps with a check after each one."
+    },
+    {
+      "slabo": "What is VS Code and why do I need it?",
+      "lepiej": "A programmer friend advises me to work with AI in VS Code instead of in the chat alone. I am a graphic designer and I am building a website for a client. Explain in plain language what I will gain and what will be harder, and say whether the chat alone is enough for me to start.",
+      "dlaczego": "You ask for the benefits and the difficulties, so the AI helps you decide and does not just advertise."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Extensions can read and change a project's files, so install them from trusted publishers and check their permissions."
+    }
+  ]
+}

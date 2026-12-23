@@ -1,0 +1,27 @@
+{
+  "slug": "zero-shot",
+  "haslo": "zero-shot",
+  "inaczej": ["zero-shot prompting"],
+  "krotko": "A task given to the AI with no example, only a description.",
+  "dluzej": "The model gets only the instruction and has to guess the format and style itself. For simple tasks that is enough, because the model saw a great many similar texts while learning. When a specific form matters to you, adding one or several examples usually helps, which is called few-shot. Zero-shot is the simplest starting point, not a guarantee of quality.",
+  "poCo": "You know that when the result is poor, adding an example is often enough, instead of rewriting the whole instruction.",
+  "przyAi": "A first try without an example can come out vague. When the answer misses what you want, add one sample of the result you want to your request and see whether the model changes style and layout.",
+  "prompty": [
+    {
+      "slabo": "Write a product description.",
+      "lepiej": "I run a ceramics shop and today I'm writing product descriptions. Below I paste the name, dimensions and material of a mug. Write a description in four sentences, in a warm tone, for someone buying a gift. If it comes out too generic, in my next message I'll paste my own sample description.",
+      "dlaczego": "You say who you are, who you write for and what the result should be, so even without an example the result is close."
+    },
+    {
+      "slabo": "What is few-shot?",
+      "lepiej": "I have a problem with AI: it formats my messages to customers differently every time. Write instructions in three steps on how to include two of my examples in a request so the AI keeps the format. Give me a template I can paste into the chat, with space for my examples.",
+      "dlaczego": "You ask for a template with space for examples, so you move from zero-shot to few-shot without guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In research, zero-shot serves as a baseline. Results are compared with few-shot and with chain of thought to measure how much examples and step-by-step reasoning add."
+    }
+  ]
+}

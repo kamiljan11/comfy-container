@@ -1,0 +1,27 @@
+{
+  "slug": "serwer-deweloperski",
+  "haslo": "development server",
+  "inaczej": ["dev server", "local server", "npm run dev"],
+  "krotko": "A small program on your own computer that shows the site you are building only to you, before it goes online.",
+  "dluzej": "A command such as “npm run dev” starts a program on your computer that serves the site at a localhost address. When you save a change in a file, the view usually refreshes by itself. The site works as long as the terminal window is open, and only you can see it. The name of the command depends on the project.",
+  "poCo": "You know what to do when an AI tells you to “run the project”, and why the site disappears when you close the terminal.",
+  "przyAi": "When an AI builds a site for you, it asks you to run such a command and then to describe what you see in the browser. You paste errors from the terminal back into the chat, because that is how the AI knows what to fix.",
+  "prompty": [
+    {
+      "slabo": "I don't know how to run this.",
+      "lepiej": "I am building a simple one-page website for my ceramics studio with you and I have never programmed. Explain step by step how to start the development server on my Windows computer, what to type in the terminal and at what address I will see the site. At the end, tell me how I will know that everything works.",
+      "dlaczego": "You describe your situation and ask for a sign of success, so you get instructions you can check."
+    },
+    {
+      "slabo": "The site doesn't work.",
+      "lepiej": "I ran the npm run dev command and a red message appeared in the terminal, and at the localhost address I see an empty page. I am pasting the whole message below. Explain in plain language what went wrong and give one thing to check first. I want to avoid breaking the rest of the project.",
+      "dlaczego": "You paste the exact message and ask for one step, so the diagnosis is specific."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A dev server is usually part of the build tool, which swaps in the changed pieces without reloading the whole page. It works differently from the production version, so an error may show up only after deployment."
+    }
+  ]
+}

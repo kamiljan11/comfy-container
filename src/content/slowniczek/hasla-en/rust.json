@@ -1,0 +1,21 @@
+{
+  "slug": "rust",
+  "haslo": "Rust",
+  "krotko": "A language for fast programs where the compiler catches most memory errors before the program ever runs.",
+  "dluzej": "In languages like C and C++, memory management errors show up only in a running program and are often the source of security holes. Rust enforces rules of ownership and borrowing of data, and the compiler rejects code that breaks them (except parts marked unsafe). Memory is freed at places fixed at compile time, with no separate cleanup mechanism (a garbage collector), so the program runs fast and predictably. The price is a longer learning curve.",
+  "poCo": "When a contractor picks Rust for an engine or a tool, you know the point is speed and safety, and that there are usually fewer programmers than for more popular languages.",
+  "przyAi": "AI can write Rust, and the compiler catches many memory errors, which helps with code you do not know. When the code will not build, paste the message back to the AI and ask for a fix one error at a time.",
+  "prompty": [
+    {
+      "slabo": "Rewrite this in Rust.",
+      "lepiej": "I am a tech lead at a small company. We have a tool for processing large files, written in Python, and it is too slow for files of several gigabytes. Judge whether rewriting only the bottleneck in Rust makes sense, and describe how to connect such a piece to Python. First explain how to measure which part is slow, so we do not rewrite blindly.",
+      "dlaczego": "You ask for measurement before rewriting and for a narrower scope, so you avoid a costly rewrite of everything."
+    },
+    {
+      "slabo": "Why is Rust so hard?",
+      "lepiej": "I am commissioning a tool in Rust and the programmer tells me the compiler keeps rejecting code with errors about borrowing. I do not program in it myself. Explain in plain language what ownership and borrowing of data are, what kind of errors disappear thanks to them, and why they slow down the work at the start. Give one analogy and say where it stops fitting.",
+      "dlaczego": "You ask for an analogy with its limit, so you understand the mechanism without misleading simplifications."
+    }
+  ],
+  "glebiej": []
+}

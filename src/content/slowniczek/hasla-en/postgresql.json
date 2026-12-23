@@ -1,0 +1,31 @@
+{
+  "slug": "postgresql",
+  "haslo": "PostgreSQL",
+  "inaczej": ["Postgres"],
+  "krotko": "An open-source, highly regarded system for storing data in linked tables, in other words a relational database.",
+  "dluzej": "Data sits in tables, with links between them, for example a customer and their orders. You ask questions in the SQL language. The database makes sure a write either succeeds completely or not at all (transactions), and that data follows rules, for example that an amount is not empty. It is free, has been developed for decades and is often chosen for serious applications. People casually call it “Postgres.”",
+  "poCo": "When a contractor says the data will be in Postgres, you know it is a proven database with no license fees, and that many companies can work with it.",
+  "przyAi": "AI knows Postgres well and often suggests it as the database. Ask for the table schema before building, and check that customer data has a backup. The database does not protect itself from a mistake by an agent that deletes something.",
+  "prompty": [
+    {
+      "slabo": "Which database should I choose?",
+      "lepiej": "With AI we are building a booking system for three practices: clients, appointments and payments, whose data must stay consistent. Compare PostgreSQL with a plain spreadsheet file and with a document database. Make a table with cost, risk of mistakes and ease of further growth, then give a recommendation in three sentences.",
+      "dlaczego": "You describe the data and the requirements, so the comparison ends in a concrete recommendation."
+    },
+    {
+      "slabo": "I have an error in the database.",
+      "lepiej": "The app saves the same order twice in a table in PostgreSQL. Describe the possible causes, from a missing uniqueness constraint to a form being submitted again. For each, give an SQL query that checks whether it is the cause. Change nothing in the data, only read it, because this is a database with real orders.",
+      "dlaczego": "You forbid changes and give the reason, so you get a safe diagnosis."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Schema changes are made with migrations, meaning saved steps. The speed of queries on large tables depends on indexes."
+    },
+    {
+      "poziom": 3,
+      "tekst": "It also supports JSON fields, full-text search and row-level security (RLS), so it often replaces several separate tools."
+    }
+  ]
+}

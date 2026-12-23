@@ -1,0 +1,27 @@
+{
+  "slug": "kodowanie-znakow-utf-8",
+  "haslo": "character encoding (UTF-8)",
+  "inaczej": ["UTF-8", "encoding", "garbled text"],
+  "krotko": "A standard for how letters are turned into numbers stored in a file. UTF-8 covers accented letters and many alphabets.",
+  "dluzej": "A computer stores text as numbers, and an encoding is a table saying which number stands for which letter. UTF-8 is today the most common encoding on the internet and covers characters of many alphabets, including accented letters such as é and ü. When a file was saved in one encoding and a program reads it in another, you get garbled characters instead of letters, for example in some programs after opening a CSV file.",
+  "poCo": "You know where garbled characters instead of letters come from and how to ask for a file that opens correctly.",
+  "przyAi": "When you ask AI for a CSV file with accented characters, say which program you will open it in. If garbled characters appear, describe them to AI together with the program name, because the fix depends on how that program reads the encoding.",
+  "prompty": [
+    {
+      "slabo": "The file has garbled characters.",
+      "lepiej": "I exported a customer list to a CSV file, and when I open it in Excel I see strange characters instead of “Zürich”. I am a shop owner and not a programmer. Explain in plain language where this comes from, and describe step by step how to open this file so the letters are correct.",
+      "dlaczego": "You give the concrete symptom and the tool, so the AI gives steps you can follow."
+    },
+    {
+      "slabo": "I am getting a file to import.",
+      "lepiej": "The software company we work with wants a CSV file with a product list from us to load into the shop. Our descriptions have accented characters. Write a simple message to the contractor asking in which encoding we should save the file and in which program to prepare it. Add two sentences on why I am asking.",
+      "dlaczego": "You ask for a ready-made question with a reason, so the contractor will answer specifically."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In UTF-8, accented letters take two bytes each, and basic Latin letters one. Older encodings such as Windows-1252 and ISO-8859-1 store accented letters in one byte, and a UTF-8 file read in them shows garbled characters."
+    }
+  ]
+}

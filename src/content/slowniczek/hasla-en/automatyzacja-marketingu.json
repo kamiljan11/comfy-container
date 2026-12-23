@@ -1,0 +1,27 @@
+{
+  "slug": "automatyzacja-marketingu",
+  "haslo": "marketing automation",
+  "inaczej": ["campaign automation", "drip campaign"],
+  "krotko": "Software that sends messages and reacts to customer behavior by itself, following rules you set up earlier.",
+  "dluzej": "A rule takes the form: when X happens, do Y. Someone downloaded a free guide, so they get a series of three emails. Someone visited the pricing page, so they are tagged in the customer database and a salesperson gets a notification. The program records what the person did and, on that basis, gives them points or moves them to another group. It works only as well as the data and the rules. Set up badly, it sends ill-fitting messages to many people at once.",
+  "poCo": "You know what can be automated in dealing with customers and where a person is still needed.",
+  "przyAi": "AI will help design the sequence, write the content and describe the rules, but you test how they work yourself on a few trial contacts. A mistake in a rule reaches all recipients at once.",
+  "prompty": [
+    {
+      "slabo": "Automate my marketing.",
+      "lepiej": "I run a language school and I get about 20 inquiries a month from the form on my website. Today I reply by hand after 2-3 days. Suggest a simple automation: what should happen after the form is sent, what after three days without a reply and when the case should come to me. Describe each rule as a “when…, then…” sentence and point out where it is better to reach out personally.",
+      "dlaczego": "You give the scale and the current way of working, so the automation is proportionate."
+    },
+    {
+      "slabo": "Write an email sequence.",
+      "lepiej": "I sell a photography course for beginners. A person who downloaded the free guide should get three emails over a week. Write them: the first with a thank you and one practical tip, the second with a short story, the third with an invitation to the course. Each up to 120 words, in the tone of a friendly teacher, with an unsubscribe link.",
+      "dlaczego": "You give the role of each email, the length and the tone, so the series is consistent."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Lead scoring: points for actions (an opened email, a visit to the pricing page) and a threshold after which the lead goes to sales. The thresholds need to be checked from time to time against actual results."
+    }
+  ]
+}

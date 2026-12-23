@@ -89,4 +89,24 @@ describe("langStore", () => {
     expect(store.get()).toBe("en");
     expect(warn).toHaveBeenCalled();
   });
+
+  it("knows a language from the address or a saved choice as chosen, the browser's as not", async () => {
+    stubBrowser({ browser: "en-US" });
+    expect((await freshStore()).chosen()).toBe(false);
+    stubBrowser({ search: "?lang=en", browser: "pl-PL" });
+    expect((await freshStore()).chosen()).toBe(true);
+    stubBrowser({ saved: "en", browser: "pl-PL" });
+    expect((await freshStore()).chosen()).toBe(true);
+    // not a language: neither the address nor the saved value counts
+    stubBrowser({ search: "?lang=de", saved: "de", browser: "en-US" });
+    expect((await freshStore()).chosen()).toBe(false);
+  });
+
+  it("counts the switch as a choice, and answers before anyone asked for the language", async () => {
+    stubBrowser({ browser: "en-US" });
+    const store = await freshStore();
+    expect(store.chosen()).toBe(false); // resolves the language itself on the first call
+    store.set("en");
+    expect(store.chosen()).toBe(true);
+  });
 });

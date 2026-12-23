@@ -1,0 +1,31 @@
+{
+  "slug": "ctr",
+  "haslo": "CTR",
+  "inaczej": ["click-through rate", "clickthrough rate"],
+  "krotko": "The percentage of impressions (times an ad or a Google result is shown) that end in a click.",
+  "dluzej": "CTR is the number of clicks divided by the number of impressions and multiplied by a hundred. If an ad was shown a thousand times and clicked twenty times, the CTR is two percent. It only says whether someone clicked. It does not say whether they bought anything afterward, so a high CTR alone does not mean the ad pays off.",
+  "poCo": "You read an ad or Google report and know whether the title and description invite a click.",
+  "przyAi": "AI will happily write several versions of an ad title, but it does not know which will work. The CTR from a real test decides that, so you give the AI your numbers and ask for conclusions from them.",
+  "prompty": [
+    {
+      "slabo": "Is my CTR good?",
+      "lepiej": "I run a small tea shop and for a week I have been paying for a search ad. I have two versions: the first was shown 4,200 times and got 63 clicks, the second 3,900 times and 82 clicks. Work out the CTR of each, say in plain language which does better, and tell me whether the sample is large enough to trust the result. Then suggest what to check next.",
+      "dlaczego": "You give numbers and ask about the reliability of the sample, so the AI calculates and warns against a hasty conclusion."
+    },
+    {
+      "slabo": "Write an ad for my salon.",
+      "lepiej": "I have a hair salon in a mid-sized city, and my ad has a low CTR: one person in fifty clicks. Write five versions of a headline of up to 30 characters and a description of up to 90 characters, in a friendly tone, with a concrete benefit in each. Say which one you would pick and why, so I can set them up as a test.",
+      "dlaczego": "You give the result so far and the goal, so the AI writes variants to compare."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In Google Search Console, CTR is measured separately for queries and pages, and it depends heavily on the position in the results, so compare results at a similar position."
+    },
+    {
+      "poziom": 3,
+      "tekst": "With a small number of impressions, differences in CTR can be chance. An A/B test with a calculated sample size settles it."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "ocr",
+  "haslo": "OCR",
+  "inaczej": ["optical character recognition", "text recognition"],
+  "krotko": "Reading text from a photo or a scan and turning it into text that you can copy and search.",
+  "dluzej": "A photo of a page is, for a computer, a picture and not text. OCR finds the letters in it and turns them into characters that you can copy, search and paste into a chat. Chats that accept images usually read the text with the model itself, with no separate OCR program, and the result is similar. Quality depends on sharpness, light and the font. The easiest things to get wrong are similar digits, small letters and handwriting, so always check amounts and numbers.",
+  "poCo": "You know how to turn a scan of an invoice or a photo of a document into text, and why you have to check the numbers.",
+  "przyAi": "A chat that accepts images can read text, but it may garble a digit or a name. With scans of invoices and contracts, compare the key numbers with the original before you calculate anything from them.",
+  "prompty": [
+    {
+      "slabo": "What does this say?",
+      "lepiej": "I'm attaching a photo of an invoice from a wholesaler, taken with a phone. Copy from it the invoice number, the date, the seller's tax ID and the gross amount into a table with two columns: field and value. If a field is unreadable or you are not sure of a digit, mark it with a question mark instead of guessing. I will check the amounts myself before I enter them in the books.",
+      "dlaczego": "You ask for uncertainty to be marked, so it is easy to find the places to check by hand."
+    },
+    {
+      "slabo": "Retype this scan.",
+      "lepiej": "I have a scan of three pages of an old contract, and part of the text is faint. Transcribe it into plain text and keep the numbering of the clauses. Mark the parts you cannot read as [illegible] and say where they are. I need it for searching words in the contract, so accuracy matters, not nice formatting.",
+      "dlaczego": "You say what the text is for, so the AI aims at accuracy and marks the gaps."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A chat that accepts images usually uses a model that reads the image without a separate OCR step. A separate program, for example Tesseract, can be run on your own computer, without sending files to the cloud, and suits large batches of documents."
+    },
+    {
+      "poziom": 3,
+      "tekst": "A scan for an archive is usually saved as a PDF with a text layer: an image of the page with invisible text over it, which lets you search the file."
+    }
+  ]
+}

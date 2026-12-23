@@ -1,0 +1,22 @@
+{
+  "slug": "frontend-i-backend",
+  "haslo": "frontend and backend",
+  "inaczej": ["frontend vs backend", "front end and back end", "client side and server side"],
+  "krotko": "Frontend is what you see and click. Backend is what works on the server side.",
+  "dluzej": "In a restaurant, the frontend is the dining room, the menu and the waiter, and the backend is the kitchen and the storeroom. The guest sees only the dining room, but without the kitchen nothing happens. In a program, the frontend sends a request, and the backend carries it out and sends back the result.",
+  "poCo": "You know which part your request is about and whom to involve when something does not work.",
+  "przyAi": "When you describe a problem to AI, say whether it concerns what you see on screen or what happens on the server. Then the AI looks for the error in the right place instead of changing both parts at once.",
+  "prompty": [
+    {
+      "slabo": "What do frontend and backend do?",
+      "lepiej": "I am ordering an online shop, and in meetings with the software company I get lost when they talk about frontend and backend. Explain in plain language what each part is responsible for, using a shopping cart as the example. I want a table: what the customer sees, what happens on the server, who is responsible for it. End with three questions I can ask the team.",
+      "dlaczego": "You ask for the cart example, so the split becomes tangible."
+    },
+    {
+      "slabo": "The button does nothing.",
+      "lepiej": "I built a class sign-up form with AI, and after I click 'Save' nothing happens. Tell me how to check whether the problem is on the frontend or the backend, in three steps I can do in the browser. I want plain language, because I am not a programmer.",
+      "dlaczego": "You ask for diagnostic steps, so you can tell where to look for the error."
+    }
+  ],
+  "glebiej": []
+}

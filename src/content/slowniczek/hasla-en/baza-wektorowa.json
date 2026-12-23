@@ -1,0 +1,21 @@
+{
+  "slug": "baza-wektorowa",
+  "haslo": "vector database",
+  "krotko": "A database that searches by the meaning of text, not by exact words.",
+  "dluzej": "A regular database finds “bike” when you type “bike”. A vector database also finds a passage about a “two-wheeler”. An AI model turns each piece of text into a list of numbers (embeddings), where similar meanings give similar numbers. The database quickly finds the passages whose numbers are closest to the question. How well it matches depends on that model, not on the database itself. It is used in RAG: the passages found go into the AI's context.",
+  "poCo": "When someone says “we need a vector database”, you know it means searching by meaning, usually for a chatbot over your own documents.",
+  "przyAi": "When AI is to answer questions from your documents, it often first looks in such a database for the closest passages. The quality of the answers depends on what ended up there, so check which passages were used.",
+  "prompty": [
+    {
+      "slabo": "Make a search for the documents.",
+      "lepiej": "I am a tech lead at a company with a thousand internal documents. People do not remember the exact words and cannot find anything. Propose a search built on a vector database: how to split the documents, which embedding model to choose and how to check the quality of the results. Answer with a five-step plan.",
+      "dlaczego": "You describe the scale and the problem, so the plan fits your case and is not a textbook one."
+    },
+    {
+      "slabo": "Why does it find nothing?",
+      "lepiej": "Our knowledge base search returns random passages even though the answer is in the documents. I am pasting three queries and what it returned. Point out the most likely causes on the vector database side (passages, embedding model, number of results) and the order in which to check them, starting with the cheapest.",
+      "dlaczego": "You provide data to analyze and ask for an order of checks, so you have a diagnosis plan."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "wymiana-plikowa-csv",
+  "haslo": "file-based data exchange",
+  "inaczej": ["CSV file exchange", "file transfer between systems"],
+  "krotko": "Passing data between systems through a file, most often CSV, instead of a direct connection.",
+  "dluzej": "One system produces a file with data, another reads it in, by hand or at a set hour. CSV is a plain table saved as text, and you can open it in Excel. It is simple and works everywhere, but the data is only as fresh as the last file, and format errors are easy to miss.",
+  "poCo": "With older systems it is often the only option. You know what to ask about: the format, the frequency, and what happens with a faulty file.",
+  "przyAi": "AI is good with CSV files: it tidies, merges and reshapes them. But check the encoding of accented characters and the separator, because that is where an import into an older system most often breaks.",
+  "prompty": [
+    {
+      "slabo": "We'll move the data from our old program.",
+      "lepiej": "My company's old program exports data to CSV and I want to move it to a new system. Write questions for the contractor: how will you load the file, what will you do with faulty rows, and how will you check that the number of records matches. Questions in bullet points, understandable for a non-technical person.",
+      "dlaczego": "Questions about faulty rows and a count check protect the data."
+    },
+    {
+      "slabo": "Why is the data on the site from yesterday?",
+      "lepiej": "The data on our site is always from the previous day. I'm a tech lead and I suspect the file exchange happens once a day. Describe how to check the frequency of the exchange and whether it can be replaced with a direct connection (an API). Present the advantages and risks of both solutions.",
+      "dlaczego": "You describe the symptom and ask for a comparison."
+    }
+  ],
+  "glebiej": []
+}

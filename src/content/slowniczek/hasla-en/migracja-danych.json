@@ -1,0 +1,22 @@
+{
+  "slug": "migracja-danych",
+  "haslo": "data migration",
+  "inaczej": ["data transfer", "data conversion"],
+  "krotko": "Moving data from an old system to a new one, together with reshaping it into the layout the new one requires.",
+  "dluzej": "The old and new systems store data differently: they have different fields, different rules and sometimes a different understanding of the same word, for example “customer.” A migration has several steps: pulling out the data, transforming it to the new layout, loading it and checking that nothing was lost or doubled. A trial migration is done on a copy to learn about errors before the real transfer. Cleaning the data often takes the most time, while the copying itself is quick.",
+  "poCo": "You understand why the quote for a new system lists the data transfer separately, and why that stage can be labor-intensive.",
+  "przyAi": "AI is good at helping write a script that transforms data, but it doesn't know what the fields in your old system mean. Describe them to it and ask it to count records before and after, because the absence of an error message does not prove that nothing was lost.",
+  "prompty": [
+    {
+      "slabo": "Move the data from the old system.",
+      "lepiej": "I run a service business and we are moving from an old system to a new one. I have an export of customers and orders in CSV. Make a migration plan: what to check in the old data (duplicates, missing fields), how to transform it, how to do a trial on a copy and how I will know everything came through. Answer as a bulleted list, because I will pass it to the software company.",
+      "dlaczego": "You ask for a plan with a trial and a success criterion, not just “moving.”"
+    },
+    {
+      "slabo": "Check whether the data moved.",
+      "lepiej": "I run an accounting firm and we have just moved customers to a new CRM. The old system has 12,400 customers and the new one has 12,187, and I need to be sure we haven't lost anyone. I'm pasting ten records that didn't come through and a description of the fields. Suggest possible causes (duplicates, a wrong email format, empty required fields) and a way to find all the missing records. Answer with a list of steps.",
+      "dlaczego": "You give numbers and examples of errors, so the AI can name causes instead of generalities."
+    }
+  ],
+  "glebiej": []
+}

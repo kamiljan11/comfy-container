@@ -1,0 +1,27 @@
+{
+  "slug": "multimodalnosc",
+  "haslo": "multimodality",
+  "inaczej": ["multimodal AI", "multimodal model"],
+  "krotko": "When AI understands not only text, but also photos, voice and files.",
+  "dluzej": "You can type a question, record it by voice, or take a photo and ask what is in it. It is the same AI, it just gets different kinds of data. Not every model and not every version can do everything, so check what your chat can do.",
+  "poCo": "Instead of describing a broken valve or a government letter in words, you take a photo and ask.",
+  "przyAi": "A photo can be faster than a description: a government letter, a broken valve, a table on a screen. But AI can misread an image, so check amounts, dates and names from the answer against the original.",
+  "prompty": [
+    {
+      "slabo": "What is this?",
+      "lepiej": "I took a photo of a plant in my garden that showed up on its own, and I'm uploading it to the chat. Tell me what it might be, and name three features in the photo by which you can tell. Also say what is not visible in the photo that would help with identifying it. In plain language, five sentences at most.",
+      "dlaczego": "You ask for the reasons and the gaps, so you know how far to trust the answer."
+    },
+    {
+      "slabo": "Help me with this bill.",
+      "lepiej": "I'm uploading a photo of an electricity bill. Explain to me in plain language how much I have to pay, by when and where the amount comes from. Mark the items that look unusual. If something is unreadable in the photo, ask me instead of guessing.",
+      "dlaczego": "You let the AI ask about blurry spots, so it does not make up numbers."
+    },
+    {
+      "slabo": "I'll tell you what happened.",
+      "lepiej": "I'm talking into my phone because it's faster than typing: yesterday at work I had an argument with a coworker about the schedule. First summarize in three sentences what you understood. Then suggest how to talk to her. In a calm tone, without judging.",
+      "dlaczego": "You ask for a summary before the advice, so you can see right away whether the AI understood."
+    }
+  ],
+  "glebiej": []
+}

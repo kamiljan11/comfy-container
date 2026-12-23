@@ -1,0 +1,26 @@
+{
+  "slug": "negative-prompt",
+  "haslo": "negative prompt",
+  "krotko": "A separate field in an image generator where you write what should not appear in the image.",
+  "dluzej": "In an ordinary description the generator reacts to every word, so writing “no people” can be read as a request for people, especially in older models. A negative prompt is a separate field: at every step the image is pulled toward the main description and pushed away from what you wrote in this field. It works only in generators that offer it, for example in many Stable Diffusion programs. Chats with image generation usually do not have it, so then you describe everything in one text. It gives no guarantee, but it lowers the chance of unwanted features.",
+  "poCo": "You fix images without guessing: unwanted features, such as blur, extra fingers or lettering, go in the right place.",
+  "przyAi": "When a generator has a separate field for what you do not want, put unwanted features there, such as blur, extra fingers or lettering. In an ordinary chat you do it in the description and it also works, though less reliably.",
+  "prompty": [
+    {
+      "slabo": "No people in the photo.",
+      "lepiej": "I'm generating a photo of an empty beach for a travel agency flyer, but the first tries have people in the background. My generator has a negative prompt field. Suggest an entry for that field and a corrected main description: empty beach at dawn, calm sea, light sand. Give both texts separately, ready to paste.",
+      "dlaczego": "The main description says what should be there, and the negative field what should not, so one does not spoil the other."
+    },
+    {
+      "slabo": "Improve the quality.",
+      "lepiej": "Portraits from my generator come out with a blurry face and odd hands. List ten typical terms for the negative prompt field that help with such flaws, and briefly explain what each one is for. At the end, write how to check after a few tries which terms really help.",
+      "dlaczego": "The explanation next to each term tells you what to remove when one starts to get in the way."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Technically it replaces the “empty” condition in classifier-free guidance: the image is pushed away from the prediction for the negative description and pulled toward the prediction for the main one, and the guidance scale sets the strength."
+    }
+  ]
+}

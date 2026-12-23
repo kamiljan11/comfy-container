@@ -1,0 +1,22 @@
+{
+  "slug": "replikacja-danych",
+  "haslo": "data replication",
+  "inaczej": ["database replication", "replication"],
+  "krotko": "Automatic copying of data from one database to another as changes happen.",
+  "dluzej": "Every change in the main database goes to one or several copies. When the main one fails, a copy can take over, and reports are calculated on a copy without slowing down the app. This is not the same as a backup: data deleted by mistake will disappear from the copy too.",
+  "poCo": "You know that replication protects against hardware failure, but not against human error, which needs a backup.",
+  "przyAi": "A replica copies mistakes too, so data deleted by an AI agent disappears from the copy as well. Before an agent gets access to the database, make a backup you can restore to the state before the change.",
+  "prompty": [
+    {
+      "slabo": "Is our data safe?",
+      "lepiej": "I run an online shop and I want to know how our data is protected. Write questions for the contractor: is the database replicated and separately backed up, what happens if someone deletes a table by mistake, and how fast can we recover the data. I want the answers in hours and minutes.",
+      "dlaczego": "Asking about recovery time forces a concrete answer."
+    },
+    {
+      "slabo": "The system is slow with reports.",
+      "lepiej": "Our system slows down when the accountant generates reports. I'm a tech lead and I'm thinking about a database replica. Assess whether the reports can be calculated on the replica so they don't load the main database, and describe the risks, for example data delay. Answer in five bullet points.",
+      "dlaczego": "Risks next to benefits let you make a decision."
+    }
+  ],
+  "glebiej": []
+}

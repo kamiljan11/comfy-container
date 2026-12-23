@@ -1,0 +1,31 @@
+{
+  "slug": "polityka-prywatnosci",
+  "haslo": "privacy policy",
+  "inaczej": ["privacy notice", "data protection policy"],
+  "krotko": "A document on your site that describes what data you collect about visitors, why, and who you share it with.",
+  "dluzej": "In the EU, the GDPR requires that a person whose data you collect gets clear information about it (Articles 13 and 14). In practice a privacy policy does this job: who the data controller is (the company or person who decides why and how data is used), what data is collected, for what purpose, how long it is kept, who processes it for you and what rights the person has. It must describe what the site really does, so a ready-made template has to be adapted to it.",
+  "poCo": "You know a template alone is not enough: the document has to match what your site does with data.",
+  "przyAi": "AI will write a nice policy in a minute, but it cannot see your site. Tell it which forms and outside services run on the site, and show the finished text to a lawyer before you publish it.",
+  "prompty": [
+    {
+      "slabo": "Write a privacy policy.",
+      "lepiej": "I run a small online cosmetics shop in Poland. I collect data from the order form, use online payments, send a newsletter and have visit statistics. Write a draft privacy policy in plain language, with a separate section for each of these purposes. At the end, list what I have to fill in myself and what to ask a lawyer.",
+      "dlaczego": "You describe the real data collection, so the text matches the site."
+    },
+    {
+      "slabo": "Is my policy good?",
+      "lepiej": "Below is my site's privacy policy and a list of what the site does: a contact form, a Google map, a YouTube video, visit statistics. Compare the two and list things the policy does not mention or describes differently from reality. Point out only the discrepancies, because I will leave the legal assessment to a lawyer.",
+      "dlaczego": "You ask for a comparison with the facts, so you catch gaps instead of getting praise."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A new form, an analytics tool or an embedded video usually means a change to the policy. Add this to the checklist of every release."
+    },
+    {
+      "poziom": 3,
+      "tekst": "In the contract with a contractor, check who is the data controller and who processes data on its behalf, and whether a data processing agreement exists (Article 28 GDPR)."
+    }
+  ]
+}

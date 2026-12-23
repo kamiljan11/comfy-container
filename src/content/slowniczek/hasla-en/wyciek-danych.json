@@ -1,0 +1,31 @@
+{
+  "slug": "wyciek-danych",
+  "haslo": "data breach",
+  "inaczej": ["data leak", "personal data breach"],
+  "krotko": "A situation in which people's data ends up with someone who should not have it.",
+  "dluzej": "A breach can result from a break-in, but also from a drive shared by mistake, a lost laptop, an email sent to the wrong person, or an employee having more access than they need. Exposed passwords and addresses are later used for fraud and for attempts to log into other accounts. Under the GDPR, a company reports a breach to the data protection authority (in Poland, UODO) within 72 hours of finding it, unless it is unlikely to put people's rights at risk.",
+  "poCo": "You know what to do after news of a breach, and what to ask a company you entrust with customer data.",
+  "przyAi": "When you paste customer data, passwords or service access keys into a chat, you raise the risk of a leak. Give AI only as much data as it needs, check the service's privacy settings, and ask the contractor how data reaches the model.",
+  "prompty": [
+    {
+      "slabo": "I got an email about a breach.",
+      "lepiej": "I got a message that email addresses and passwords of customers leaked from a shopping site, and I have an account there. I use a similar password on several sites. Make me a plan for today in five steps, most important first: what to change, what to turn on, and what to watch out for in the coming weeks. Write plainly, without jargon.",
+      "dlaczego": "You say the password repeats in several places, so the steps fit the real risk."
+    },
+    {
+      "slabo": "An employee sent a file to the wrong person.",
+      "lepiej": "I run an accounting office. An employee sent a file with client data to the wrong address. Help me prepare a plan for the first 72 hours: who to notify, what to record, and what to find out about the scope of the data. Explain what the duty to report depends on. Mark the places where I must consult a lawyer.",
+      "dlaczego": "You ask for a plan with a time frame and for AI's limits, so you do not replace legal advice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Leaks from your own programs often have a mundane cause: a password typed into the code and pushed to a repository, a file store left open to the public, or a database reachable from the internet without a login."
+    },
+    {
+      "poziom": 3,
+      "tekst": "The principle of least privilege, data encryption and access logs limit the effects of a breach and let you find out exactly what leaked."
+    }
+  ]
+}

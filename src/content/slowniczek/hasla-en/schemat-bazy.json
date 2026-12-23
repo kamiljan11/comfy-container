@@ -1,0 +1,27 @@
+{
+  "slug": "schemat-bazy",
+  "haslo": "database schema",
+  "inaczej": ["schema", "data model", "database structure"],
+  "krotko": "A plan of which tables and columns a database has and how they are linked to each other.",
+  "dluzej": "A schema describes what can be stored in the database. For example, a customers table with columns for name, address and email, an orders table with a date and an amount, and a link: each order belongs to one customer. The schema also sets data types and constraints (for example, an email must be unique). Changing a schema after years of use can be costly, because existing data has to be moved.",
+  "poCo": "You know that a conversation about the schema is a conversation about how you will be able to count and report, and that it is worth having before any code is written.",
+  "przyAi": "AI will propose a schema fast, but based on what you write. Describe what you will want to ask the data in the future (reports, filters) and ask for a reason for each table.",
+  "prompty": [
+    {
+      "slabo": "Make a database for my app.",
+      "lepiej": "I am building an app for signing up for classes: customers, classes, time slots, bookings and payments. Propose a database schema: tables, columns and links, with a short reason for each. Later I want to be able to check who came how many times and how much they paid in a month. A good result is a list of tables and a simple description of the relations.",
+      "dlaczego": "Naming the questions you will ask the data later steers the table design toward reports."
+    },
+    {
+      "slabo": "Check this schema.",
+      "lepiej": "I am pasting a database schema I got from the contractor for my shop. I am not a programmer. Explain in plain language what each table stores, point out data that may be duplicated, and write three questions worth asking the contractor before I approve it.",
+      "dlaczego": "Asking for questions for the contractor turns reading the schema into preparation for a conversation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Changes to a schema on a running system are made with migrations. So that the old and the new version of a program can briefly run side by side, a change is split into steps: first add, then move the data, and finally remove the old one."
+    }
+  ]
+}

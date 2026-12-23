@@ -1,0 +1,22 @@
+{
+  "slug": "on-premise",
+  "haslo": "on-premise",
+  "inaczej": ["on-premises", "on-prem", "on-site"],
+  "krotko": "Software that runs on the customer's own servers, in their building or their own server room, not in a vendor's cloud.",
+  "dluzej": "With on-premise, a company installs the system on its own machines and is responsible for keeping it running: updates, backups, power, security and failures. This gives control over the data and independence from a cloud provider, and sometimes laws or customer rules require it. The price is hardware, people and slower scaling: more capacity means buying and installing it. The choice affects how the system is built and what a proposal has to include.",
+  "poCo": "You understand the word “on-premise” in a proposal or a list of requirements, and you know what questions to ask about rollout and maintenance.",
+  "przyAi": "When you ask AI for an architecture, say that the system must run on-premise. Otherwise AI often proposes cloud services, and the customer will not be able to use them.",
+  "prompty": [
+    {
+      "slabo": "Design a system for a client.",
+      "lepiej": "My client, a county hospital, requires that patient data never leaves its building, so the system must run on-premise. I own a software company and I'm preparing a proposal. List how such a delivery differs from a cloud one: installation, updates, backups, who is responsible for what. Add the questions I need to ask their IT department before pricing.",
+      "dlaczego": "You give the client's requirement and your goal, so you get the questions you need for the proposal."
+    },
+    {
+      "slabo": "Can we use AI on-premise?",
+      "lepiej": "Our company cannot send documents to outside services, but we want an AI assistant running on our own servers. Describe in plain language what that would mean: what hardware, what model (open weights), who maintains it, and where it may fall short of cloud services. End with a recommendation on whether to start with a trial on one computer.",
+      "dlaczego": "You give the constraint and ask for a recommendation with reasons."
+    }
+  ],
+  "glebiej": []
+}

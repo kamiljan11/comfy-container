@@ -1,0 +1,27 @@
+{
+  "slug": "json",
+  "haslo": "JSON",
+  "inaczej": ["JavaScript Object Notation"],
+  "krotko": "A simple format for writing data as text, where each value has a name.",
+  "dluzej": "It looks like this: { \"name\": \"Anna\", \"age\": 30 }. A person can read it and a program can process it easily, so it is used to send data between programs and in settings files. One missing comma or quotation mark is enough for a program to fail to read the whole file.",
+  "poCo": "You recognize JSON in settings files and API responses, and you can ask AI to give you data in this format or to check that a file is valid.",
+  "przyAi": "AI readily returns data and settings in this format, because programs read it easily. You can ask for the result as JSON or ask it to check that a pasted file is valid, since one comma can break the whole thing.",
+  "prompty": [
+    {
+      "slabo": "Save the customer data.",
+      "lepiej": "I run a small business and have three customer contacts: name, phone, city. Write them in JSON format as a list in which every person has the same field names. I need the file to load into an app without fixes, so check the quotation marks and commas.",
+      "dlaczego": "You ask for consistent field names and a syntax check, so the file will load."
+    },
+    {
+      "slabo": "My JSON file won't load.",
+      "lepiej": "My app won't load the configuration file and shows the error 'Unexpected token'. I am pasting the file below. Find the syntax error and give me the corrected version of the whole file, then explain in plain language what was wrong.",
+      "dlaczego": "You ask for the whole corrected file and an explanation, so you understand the cause."
+    },
+    {
+      "slabo": "Turn this text into JSON.",
+      "lepiej": "Below are four emails with requests for a quote. Pull the details out of each one and write them as JSON with the fields: company name, person, subject, deadline. If something is missing, put null. I want the result ready to load into a spreadsheet.",
+      "dlaczego": "You give the fields and a rule for gaps, so the result is predictable."
+    }
+  ],
+  "glebiej": []
+}

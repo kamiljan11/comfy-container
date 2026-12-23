@@ -1,0 +1,26 @@
+{
+  "slug": "petla",
+  "haslo": "loop",
+  "krotko": "A piece of a program that repeats the same action many times.",
+  "dluzej": "If you have a hundred photos to shrink, you do not write a hundred commands. You write one and say it should repeat for each. That is a loop. It ends when the items run out or a condition is met. If it is written wrongly, it may never end.",
+  "poCo": "You understand descriptions of code, and you know that AI does something for each item of a list instead of copying it by hand.",
+  "przyAi": "A request to do something for every item on a list usually results in a loop in the code AI writes. Try it first on two or three examples, because a mistake in a loop will repeat on every item.",
+  "prompty": [
+    {
+      "slabo": "Do it for all the files.",
+      "lepiej": "I have a folder with three hundred product photos and I want to resize each one to 800 pixels wide. Write a short script with a loop that goes through all the files, saves the new ones in a separate folder and prints how many it processed. Explain to me in one sentence how the loop works.",
+      "dlaczego": "You describe the material and the result, and by asking for an explanation you learn along the way."
+    },
+    {
+      "slabo": "The program froze.",
+      "lepiej": "My script freezes and does not finish, probably in a loop. I'm pasting the code below. Point out why the loop may never end, and fix it by adding a clear stop condition. Explain the change in two sentences.",
+      "dlaczego": "You give the symptom and the code, so the AI looks for the loop's stop condition."
+    },
+    {
+      "slabo": "What does this piece do?",
+      "lepiej": "I'm learning programming and I'm pasting a loop below that I do not understand. Trace how it works step by step for the first three repetitions and show how the value of the variable changes. In plain language, in a table: repetition, value, what happens.",
+      "dlaczego": "You ask for a trace with numbers, so you see how the loop works."
+    }
+  ],
+  "glebiej": []
+}

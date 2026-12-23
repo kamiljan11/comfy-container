@@ -1,0 +1,27 @@
+{
+  "slug": "uuid-i-identyfikator",
+  "haslo": "UUID and ID",
+  "inaczej": ["ID", "GUID", "unique identifier"],
+  "krotko": "An ID is a number or code that tells one record from the others, and a UUID is a long, usually random code used in that role.",
+  "dluzej": "Every record in a database, such as a customer or an order, gets an identifier the program uses to find it. It can be a sequential number (1, 2, 3) or a UUID, a 128-bit number written as 36 characters, for example 3f2b8c1e-5a4d-4e9b-8c2a-1d7f6e0a9b34. A UUID can be generated without asking the database for the next number, and the chance that two repeat is negligible. The code alone does not protect data, though: an address that is hard to guess does not replace checking whether the user has the right to the record.",
+  "poCo": "You understand why tables have an “id” field, and you can decide with AI whether sequential numbers are enough or a UUID is better.",
+  "przyAi": "When designing a database, AI picks the kind of ID itself. Say whether records will be visible in addresses or synced between systems, because then a UUID is often better, while sequential numbers make it easier to guess neighboring addresses.",
+  "prompty": [
+    {
+      "slabo": "Design a customer table.",
+      "lepiej": "I am designing a simple booking system for a hair salon. Propose a customer table and explain what kind of identifier to use: sequential numbers or UUIDs. There will be a few hundred customers, but their identifiers will be visible in the addresses of the panel. Justify the choice in three sentences and show a sample table.",
+      "dlaczego": "You give the scale and where the ID is used, so the AI justifies the choice instead of imposing it."
+    },
+    {
+      "slabo": "What is an id in a database?",
+      "lepiej": "I got a database structure from AI in which every table has an id field of type uuid. I am the owner of a small company and I do not program. Explain in plain language what this field is for, how a UUID differs from ordinary numbers and whether I have to do anything about it when entering data by hand. Use a comparison with receipt numbers.",
+      "dlaczego": "You describe your role and ask for a comparison with an everyday example."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A random UUID scatters entries across the database index, which can slow writes on large tables. Time-ordered versions, for example UUIDv7 from RFC 9562, ease this problem."
+    }
+  ]
+}

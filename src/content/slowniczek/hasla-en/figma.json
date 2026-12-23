@@ -1,0 +1,27 @@
+{
+  "slug": "figma",
+  "haslo": "Figma",
+  "inaczej": ["Figma mockup", "Figma design"],
+  "krotko": "An online tool where designers draw how websites and apps look, and a team and client comment on the design together.",
+  "dluzej": "In Figma a designer lays out the screens of a site or app from elements such as buttons, texts and images, and can link them into a clickable prototype. The client adds comments right on the screens. A developer reads sizes, colors and fonts from the design. A Figma design is a drawing, not a working site, so before you approve it, also check the states, such as an error message, an empty list or the phone version.",
+  "poCo": "You know what you are approving, and you leave comments where they will not get lost.",
+  "przyAi": "You can show AI a screenshot of a Figma design and ask for the page code. The result is an approximation: check spacing, fonts and the phone version against the design. Some AI tools also connect to Figma directly.",
+  "prompty": [
+    {
+      "slabo": "Is this design good?",
+      "lepiej": "A designer sent me a website design in Figma and I have to approve it. I run a small company and I am not a designer. Prepare a checklist for approval: which screens and states I should see (phone, errors, empty lists), what to check in the texts, and how to leave comments so the contractor understands them.",
+      "dlaczego": "You ask for a checklist for a non-technical person, so you approve with your eyes open."
+    },
+    {
+      "slabo": "Turn the design into a page.",
+      "lepiej": "I am pasting a screenshot of a website design from Figma. Build a page from it in HTML and CSS, keeping the layout, colors and fonts. It should look good on a phone. At the end, list the places where you were unsure about sizes, so I can compare them with the design.",
+      "dlaczego": "You ask for a list of doubts, so you know what to check."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Components and styles in Figma correspond to components and variables in code. A shared design system keeps things consistent and shortens work on later screens."
+    }
+  ]
+}

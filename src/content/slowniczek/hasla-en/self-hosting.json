@@ -1,0 +1,27 @@
+{
+  "slug": "self-hosting",
+  "haslo": "self-hosting",
+  "inaczej": ["self-hosted"],
+  "krotko": "Running a program on a server that you rent or run yourself, instead of using the maker's hosted service.",
+  "dluzej": "Usually a program runs on the maker's servers and you pay a subscription. With self-hosting you install it yourself: on a rented server or on your own computer. You gain control over your data and often pay nothing for the program itself, but you are responsible for updates, backups, security and for everything working at night too.",
+  "poCo": "You know that a “free program to set up yourself” has a hidden cost: your time and your responsibility for keeping it running.",
+  "przyAi": "Many automation tools and AI models can be run on your own hardware. Ask the AI to list what you will have to maintain, because installation guides often skip backups and updates.",
+  "prompty": [
+    {
+      "slabo": "How do I install n8n myself?",
+      "lepiej": "I run a small online shop and want to set up n8n on my own server so I do not pay a subscription. I am not a programmer. Describe step by step the installation on a rented server, and at the end list what I will have to do regularly (updates, backups, security) and roughly how much time that takes per month.",
+      "dlaczego": "Asking for the regular duties shows the real cost, not only the installation."
+    },
+    {
+      "slabo": "Is self-hosting worth it?",
+      "lepiej": "I have a company of three people and I am considering setting up our own chat with an AI model instead of a paid service, because our customers' data is confidential. Compare both options for security, cost and work on our side. A good answer is a table and a recommendation with a reason.",
+      "dlaczego": "The stated reason (confidentiality) and the answer format lead to a comparison you can use."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "At larger scale you also need backups tested by restoring them, monitoring, security patches and a plan for a server failure."
+    }
+  ]
+}

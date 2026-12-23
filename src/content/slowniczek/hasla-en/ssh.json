@@ -1,0 +1,27 @@
+{
+  "slug": "ssh",
+  "haslo": "SSH",
+  "inaczej": ["Secure Shell"],
+  "krotko": "A secure way to log in to another computer or server over a network and give it commands.",
+  "dluzej": "SSH (Secure Shell) is a way of connecting to a server in which the whole connection is encrypted, so nobody along the way can see your passwords or commands. You can log in with a password or with a pair of keys: the private key stays with you, and the public key sits on the server. The private key is like a secret and must never be sent to anyone. Hosting companies often give SSH access so that a specialist can work directly on the server.",
+  "poCo": "You understand what “give me SSH access” means and why you must never send your private key.",
+  "przyAi": "AI often gives commands to paste into a terminal after you log in over SSH. Before you run them on a server with real data, ask it to explain what each one does. Never paste a private key into a chat.",
+  "prompty": [
+    {
+      "slabo": "How do I get onto the server?",
+      "lepiej": "I have a VPS where my website runs, and I want to log in over SSH from my laptop. I am not an administrator. Describe step by step how to generate a key pair, what to send to the server and what to keep only on my side. Also tell me how to turn off password login. Do not use abbreviations without explaining them.",
+      "dlaczego": "You describe your level and goal, and the AI separates the public key from the private one."
+    },
+    {
+      "slabo": "How do I give a contractor access to the server?",
+      "lepiej": "A contractor asked me to add his SSH key to my server. Explain in plain language what this means, which key he should send me (public or private), where to put it and how to take his access away when the work is done. I want to be sure I am not giving up control of the server for good.",
+      "dlaczego": "You ask about taking access away, so you get the full cycle, not just the beginning."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Good practice is separate keys for people and tasks, password login and root login turned off, and access limited by address and by user."
+    }
+  ]
+}

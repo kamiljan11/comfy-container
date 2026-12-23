@@ -1,0 +1,22 @@
+{
+  "slug": "falszywa-strona",
+  "haslo": "fake website",
+  "inaczej": ["typosquatting", "phishing site", "spoofed website", "lookalike site"],
+  "krotko": "A site that pretends to be a real company or bank to steal your data, passwords or money.",
+  "dluzej": "A scammer registers an address very close to the real one, for example with one letter swapped or a word added, and copies the look of the original. The link arrives in an email, a text message or an ad. The padlock next to the address only means the connection is encrypted, and a scammer's site can have one too. It is safer to open the site from your own bookmark or type the address yourself.",
+  "poCo": "You know how to check an address before you type a password or card number, and how to report a scam.",
+  "przyAi": "AI tools make it easier for scammers to write convincing messages and copy sites. When you ask a chatbot for a link to a bank or shop, always check the address against an official source.",
+  "prompty": [
+    {
+      "slabo": "Is this site real?",
+      "lepiej": "I got a text about an unpaid postage fee with a link to a payment page. Below I am pasting only the website address, with no personal data. Explain in plain language how to spot a fake site from the address alone, and what to do if I clicked the link but typed nothing. Also tell me where in Poland to report this kind of scam.",
+      "dlaczego": "You paste only the address and ask about next steps, so you reveal no data and get a plan."
+    },
+    {
+      "slabo": "Training for staff.",
+      "lepiej": "I run an office with eight people, and someone almost typed their login details into a site that looked like our supplier's. Prepare a ten-minute training: three examples of look-alike addresses, five check questions to ask before typing a password, and one way to report a suspicious site inside the company. Use plain language for non-technical people.",
+      "dlaczego": "You give the incident, the audience and the time, so the material fits the situation in your company."
+    }
+  ],
+  "glebiej": []
+}

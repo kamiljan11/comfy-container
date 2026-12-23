@@ -1,0 +1,27 @@
+{
+  "slug": "sdk",
+  "haslo": "SDK",
+  "inaczej": ["Software Development Kit"],
+  "krotko": "A ready-made set of tools and code that makes it easy to use someone else's service in your own program.",
+  "dluzej": "A service, such as a payment gateway or an AI model, has an API, which is a way of talking to it over the network. An SDK is a package from its maker that does this talking for you: you get ready-made functions in your chosen programming language, authentication and error handling, often documentation and examples. Instead of building requests by hand, you call a function. The price is a dependence on someone else's package and its version.",
+  "poCo": "You know what to ask an AI for when you connect a service to a program, and why it is worth checking first whether the maker has an official SDK.",
+  "przyAi": "Asked to connect to a service, an AI may write the requests by hand or use an outdated method. Point to the official SDK and ask for current documentation, because makers change how the service is used.",
+  "prompty": [
+    {
+      "slabo": "Connect me to a payment service.",
+      "lepiej": "I am building a shop in Python and want to accept payments. Check in the payment provider's documentation whether it has an official SDK for Python, and use it instead of sending requests by hand. Show an example of creating a payment for 49 PLN, and explain in comments what each line does. Say which SDK version you chose.",
+      "dlaczego": "You ask for the official SDK and the version, so you get a solution the maker supports."
+    },
+    {
+      "slabo": "The code stopped working after an update.",
+      "lepiej": "After updating the SDK of a service I use, my program throws an error that was not there before. Below I paste the error and a piece of code. Check in this SDK's changelog whether something was removed or renamed, and suggest the smallest fix. If you are not sure about the changelog, say so.",
+      "dlaczego": "You name the changelog as the source and allow “I don't know”, so there is less guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "An SDK is sometimes generated automatically from the API description. Versions are marked with numbers, and pinning a version protects you from surprises after an update."
+    }
+  ]
+}

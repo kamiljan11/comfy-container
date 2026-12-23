@@ -1,0 +1,27 @@
+{
+  "slug": "wyrazenie-regularne",
+  "haslo": "regular expression (regex)",
+  "inaczej": ["regex", "regexp"],
+  "krotko": "A way of writing a pattern that describes the shape of text, so a program can find, check or replace it.",
+  "dluzej": "Instead of searching for a specific word, you describe the shape of the text: the pattern \\d{2}-\\d{3} matches a Polish postal code, which is two digits, a hyphen and three digits. The program moves along the text and marks everything that fits the pattern. It is used to check form fields, pull numbers out of documents and replace text in bulk. Patterns are compact and hard to read, and the variants differ slightly between programming languages.",
+  "poCo": "You know what to ask AI for when you have a thousand rows to tidy, and how to check that the pattern does not catch too much.",
+  "przyAi": "AI likes to write such patterns for tidying data, but a pattern sometimes catches too much or too little. Test it on a few examples, including ones that should not match.",
+  "prompty": [
+    {
+      "slabo": "Pull out the numbers.",
+      "lepiej": "I have an export from our company's order system in which order numbers look like ZL/2024/0153, but they are typed in the middle of descriptions. Write a regular expression that will catch them, and explain each part of it in plain language. Then show on five examples what matches and what does not, including one number with a typo.",
+      "dlaczego": "Examples of matches and non-matches show whether the pattern does what you mean."
+    },
+    {
+      "slabo": "Check if this is an email.",
+      "lepiej": "I have a newsletter signup form. Suggest checking the email address with a pattern that rejects obvious mistakes, such as a missing @ sign, but lets through correct, unusual addresses. Write what such a pattern will not detect, and suggest a supplement: sending a confirmation email.",
+      "dlaczego": "You ask for the limits of the pattern, so you know that for certainty you need a confirmation email."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "A badly written pattern can freeze a program on specially crafted text (catastrophic backtracking, ReDoS). This is sometimes used to attack services."
+    }
+  ]
+}

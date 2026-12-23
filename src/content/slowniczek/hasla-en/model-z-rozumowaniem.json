@@ -1,0 +1,32 @@
+{
+  "slug": "model-z-rozumowaniem",
+  "haslo": "reasoning model",
+  "inaczej": ["reasoning", "thinking mode", "extended thinking"],
+  "krotko": "A mode or an AI model that thinks longer before it answers.",
+  "dluzej": "An ordinary chat answers right away. A reasoning model first works through the problem quietly, step by step, and only then gives the result. The answer comes more slowly, but for calculations, planning and hard questions it is usually better.",
+  "poCo": "You know when to turn this mode on (a hard task) and when you do not need it (a simple question, translating a sentence).",
+  "przyAi": "For hard tasks like calculating, planning or analysis, turn on the mode with longer thinking. For simple questions and translating sentences it only makes you wait longer.",
+  "prompty": [
+    {
+      "slabo": "Split 4200 PLN of trip costs among 5 people, because someone paid more.",
+      "lepiej": "Turn on reasoning mode. We are back from a trip, five of us: Ann paid 2400 PLN for the hotel, Ben paid 900 PLN for fuel, and the rest each paid 300 PLN for food. Split the costs so that everyone spends the same amount, and show who transfers money to whom. Put the result in a short table.",
+      "dlaczego": "A harder calculation with concrete numbers deserves longer thinking."
+    },
+    {
+      "slabo": "Which is better, two offers?",
+      "lepiej": "I have two job offers and I have to decide by Friday: the first pays more but the commute takes an hour, the second pays less and is remote. First lay out step by step how to compare them, taking into account salary, commute time and risk, and then give a recommendation with reasons in five sentences.",
+      "dlaczego": "You ask for the steps before the conclusion, so the reasoning is visible."
+    },
+    {
+      "slabo": "Translate: good morning, how are you, sir?",
+      "lepiej": "Translate into Spanish the sentence “good morning, how are you, sir?” in a polite form, because I'm writing to a client. It's a simple task, so use the ordinary, fast mode without reasoning.",
+      "dlaczego": "A simple task does not need long thinking, and you save time."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Such models use more tokens on thinking, so they can be slower and more expensive. When building software, an ordinary model is chosen for simple tasks."
+    }
+  ]
+}

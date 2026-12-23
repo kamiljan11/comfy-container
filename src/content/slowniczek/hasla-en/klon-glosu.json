@@ -1,0 +1,22 @@
+{
+  "slug": "klon-glosu",
+  "haslo": "voice clone",
+  "inaczej": ["voice cloning", "AI voice clone"],
+  "krotko": "An artificial voice that sounds like a specific person, made from a sample recording of them.",
+  "dluzej": "Programs can learn someone's voice from a short recording sample and read any text in it. This is useful for a narrator or an audiobook in your own voice. In the same way, someone's voice can be faked without their knowledge.",
+  "poCo": "You know not to trust a phone call in the voice of a loved one asking for money without checking, and you clone your own voice only on purpose.",
+  "przyAi": "A voice can be faked from a short sample, so a call from a loved one asking for money may be a scam. Agree on a family code word and call back on a number you know.",
+  "prompty": [
+    {
+      "slabo": "Make my voice.",
+      "lepiej": "I would like to record an audiobook for my grandchildren and use AI to clone my voice so it reads longer stories. Explain in plain language how it works, how much recording is needed and whether it is safe. List as three bullet points what to watch out for so that no one can use my voice without my knowledge.",
+      "dlaczego": "You ask about safety right away, so you get rules and not just a sales pitch."
+    },
+    {
+      "slabo": "Can I use an actor's voice?",
+      "lepiej": "I run a small cooking channel and want the videos to be read by a voice similar to a well-known narrator. Explain whether I can make a clone of that voice, what the legal risks are and what I can do legally. Answer in six sentences at most and say that this is not legal advice.",
+      "dlaczego": "You ask about risk and limits, so you avoid trouble with someone else's voice."
+    }
+  ],
+  "glebiej": []
+}

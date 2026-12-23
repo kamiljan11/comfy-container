@@ -1,0 +1,22 @@
+{
+  "slug": "guardrails",
+  "haslo": "guardrails",
+  "inaczej": ["AI safety filters"],
+  "krotko": "Safeguards that block inappropriate requests to an AI and inappropriate answers from it.",
+  "dluzej": "These are filters and rules around the model: they stop vulgar content, data leaks and off-topic answers. They can act on the question before it reaches the model and on the answer after it. They do not give a hundred percent certainty, so a person still has to watch the most important cases.",
+  "poCo": "When you deploy a chatbot for customers, guardrails decide what it must not talk about. Ask who sets them and how to test them.",
+  "przyAi": "A customer chatbot without safeguards will answer anything, including what the company does not want. When you commission one, decide what the assistant should refuse, and demand tests that check it.",
+  "prompty": [
+    {
+      "slabo": "How do I limit a chatbot?",
+      "lepiej": "My chatbot should only answer about the products of a ceramics shop. Write the rules (guardrails) as 6 bullet points: what it may talk about, what to leave alone, what to say to off-topic questions and when to hand the conversation to a person.",
+      "dlaczego": "You give the scope and ask for rules with a fallback."
+    },
+    {
+      "slabo": "How do I test them?",
+      "lepiej": "I have a chatbot with rules limiting its topics. Come up with 10 tough questions I can use to check whether the rules work: attempts to get around them, off-topic questions, requests for data. For each, give the expected response.",
+      "dlaczego": "You ask for a test with an expected result, so you have a pass criterion."
+    }
+  ],
+  "glebiej": []
+}

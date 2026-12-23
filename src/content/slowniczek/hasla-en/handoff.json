@@ -1,0 +1,22 @@
+{
+  "slug": "handoff",
+  "haslo": "handoff",
+  "inaczej": ["handover"],
+  "krotko": "Handing over a finished system so you can run it yourself or pass it to someone else.",
+  "dluzej": "When a project ends, you get not only a working app but also the access, the code, the instructions and a description of how everything is built. A good handoff means you can change contractors without starting from zero.",
+  "poCo": "You protect yourself from a situation where the knowledge about your system lives only in one person's head.",
+  "przyAi": "When a system was built with the help of AI, the knowledge about it easily stays in the chat history. At acceptance, demand a description of how it works, where the data and passwords are kept and how to run it without the author.",
+  "prompty": [
+    {
+      "slabo": "We are finishing the project.",
+      "lepiej": "In a month we finish an online store project with a software company and I want to be able to run it on my own. Prepare a list of items for the handoff package: access, repository address, a description of how it works, run instructions, a way to pass on passwords and a backup plan. Write it as a checklist that I will send to the contractor.",
+      "dlaczego": "You name what should be in the package, so nothing gets missed."
+    },
+    {
+      "slabo": "What if I change software companies?",
+      "lepiej": "I am wondering what happens if I want to change contractors after the project. Write a question to the contractor before signing the contract: will I get the code, access and documentation so that another team can take over the project without their help. The email should be five sentences at most, polite and businesslike in tone.",
+      "dlaczego": "You ask the question before the contract, so the contractor answers before you sign."
+    }
+  ],
+  "glebiej": []
+}

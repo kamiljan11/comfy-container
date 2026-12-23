@@ -1,0 +1,22 @@
+{
+  "slug": "oauth",
+  "haslo": "OAuth",
+  "inaczej": ["Open Authorization", "OAuth 2.0"],
+  "krotko": "A permission standard: a site gets access to chosen data from Google or Microsoft, and never learns your password.",
+  "dluzej": "Your application does not get the user's password. After the user agrees, Google issues it a token, that is, a pass to specific data. OAuth itself is about permissions. Signing in “with Google” is usually OIDC, that is, OpenID Connect: an add-on to OAuth that confirms who the user is.",
+  "poCo": "Users do not have to invent yet another password, and you do not have to store them.",
+  "przyAi": "When an AI tool needs to use your email or cloud drive, it should get permission through this kind of sign-in, not through your password. On the consent screen you check what it is asking to access, and you can take that access back later.",
+  "prompty": [
+    {
+      "slabo": "Add sign-in with Google.",
+      "lepiej": "I'm a tech lead and we are building an application for accounting firms where users sign in with a Google account. Propose the OAuth flow step by step: redirect, code, exchange for a token, refresh. I want the application to never see the password, so say where to store the tokens, and add a list of typical configuration mistakes.",
+      "dlaczego": "You state the security rule and ask for mistakes, so the flow is secure."
+    },
+    {
+      "slabo": "Sign-in with Google doesn't work.",
+      "lepiej": "After I click 'Sign in with Google' I get the error redirect_uri_mismatch. I'm pasting the OAuth client configuration and the application address below. Explain what this error means and show exactly what to change in the Google console. Also add how to check that the fix works on the test address and the production address.",
+      "dlaczego": "You paste the error and the configuration, so you get a concrete fix."
+    }
+  ],
+  "glebiej": []
+}

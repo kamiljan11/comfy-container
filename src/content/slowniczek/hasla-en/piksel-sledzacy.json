@@ -1,0 +1,22 @@
+{
+  "slug": "piksel-sledzacy",
+  "haslo": "tracking pixel",
+  "inaczej": ["Meta Pixel", "Facebook Pixel"],
+  "krotko": "A small piece of code from an advertising platform that reports to it who visited your site and what they did there.",
+  "dluzej": "An advertising platform, for example Meta, gives you a piece of code to put on your site. When someone opens the page or buys something, the code sends the platform information about that event. This lets you measure how well ads work and show ads to people who have already been on the site, which is called remarketing. In the European Union, this kind of tracking usually requires the visitor's prior consent to cookies and an entry in the privacy policy.",
+  "poCo": "You understand why a pixel is added, and you know that running it without the visitor's consent may break the law.",
+  "przyAi": "When AI builds a site with ads, it may add the pixel right away. Add to the prompt that it should turn on only after consent to cookies, and ask it to point out exactly what it sends to the platform.",
+  "prompty": [
+    {
+      "slabo": "Add the pixel to the site.",
+      "lepiej": "I want to add the Meta pixel to my shop's website. I'm the business owner and I do not know code. Describe what this pixel does, what data it sends, how to add it so that it runs after consent to cookies, and what to add to the privacy policy. Ask me questions if anything is needed.",
+      "dlaczego": "You ask for a description of how it works and for compliance, so you do not get just a piece of code."
+    },
+    {
+      "slabo": "The ads have no results.",
+      "lepiej": "I run ads on Facebook, but Meta shows me that it does not measure purchases in my shop. I have the pixel on the site. List in order what to check: whether the pixel loads, whether the purchase event is sent and whether the cookie consent blocks it. Name the diagnostic tools the platform has.",
+      "dlaczego": "You give the symptom and the current state, so the list of checks is orderly."
+    }
+  ],
+  "glebiej": []
+}

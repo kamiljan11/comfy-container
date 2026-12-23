@@ -1,0 +1,26 @@
+{
+  "slug": "wspolbieznosc",
+  "haslo": "concurrency",
+  "krotko": "A situation where several actions start at once on the same data and can get in each other's way.",
+  "dluzej": "Two people buy the last ticket in the same second. Both see “available” and both click, and the system sells it twice. Programmers call this a race condition. It is prevented with locks, a queue, or checking the condition at the moment of saving.",
+  "poCo": "You ask the contractor what happens when two customers do the same thing at once, because that is where bugs often hide that do not show up in tests.",
+  "przyAi": "Code from AI often assumes that one user is active at a time. Ask what happens when two people do the same thing at once, for example book the last slot, and ask for a test of that case.",
+  "prompty": [
+    {
+      "slabo": "Two orders for the last item.",
+      "lepiej": "In our shop two customers bought the last item in the same second, and the stock showed minus one. Explain why this happened and suggest three ways to protect against it: a lock, a conditional update and a queue. For each, describe the trade-off.",
+      "dlaczego": "You give a real case and ask for trade-offs, so the choice is informed."
+    },
+    {
+      "slabo": "The bug only appears sometimes.",
+      "lepiej": "We have a bug that occurs once in several hundred runs and cannot be reproduced. I suspect a concurrency problem. Show how to trigger it in a test, for example by running the operation in parallel many times, and how to confirm the cause. Give a code example.",
+      "dlaczego": "You ask for a way to trigger the bug in a test, so you can reproduce it."
+    },
+    {
+      "slabo": "Is a transaction enough?",
+      "lepiej": "We have an operation: read the balance, check it and write the new balance in a transaction. Explain whether this is enough with parallel requests, and show which isolation level or lock to add. Finish with a description of a scenario in which an error could still happen.",
+      "dlaczego": "You ask for a failure scenario, so you test the limits of the solution."
+    }
+  ],
+  "glebiej": []
+}

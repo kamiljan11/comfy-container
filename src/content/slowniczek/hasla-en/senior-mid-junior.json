@@ -1,0 +1,27 @@
+{
+  "slug": "senior-mid-junior",
+  "haslo": "senior, mid and junior",
+  "inaczej": ["seniority levels", "junior developer", "senior developer"],
+  "krotko": "Three everyday levels of a programmer's experience: beginner, independent and someone who guides others.",
+  "dluzej": "A junior is starting a career and needs someone to check their work. A mid does typical tasks independently. A senior judges risk, picks solutions that will last for years and teaches others. In Poland the name “regular” is also used for mid. This is not an official standard: every company draws the lines differently, and years of experience do not always match the level.",
+  "poCo": "You can read an offer and its rates and know what you pay for when a senior or juniors appear in a quote, and what to ask.",
+  "przyAi": "AI speeds up simple tasks, but someone has to check that the result is good, and that takes experience. Tell the AI your own level of knowledge and you will get explanations at the right level.",
+  "prompty": [
+    {
+      "slabo": "Do I need a junior or a senior?",
+      "lepiej": "I want to build an app for booking appointments at a clinic and I am thinking of hiring a programmer. Explain in plain language how a junior, a mid and a senior differ, and say what level makes sense for this project: the task is small, but it will process patient data. Also tell me what to ask in the interview to check the level without knowing programming.",
+      "dlaczego": "The project description and the sensitive data let the AI match the level to the risk."
+    },
+    {
+      "slabo": "Analyze this cost estimate.",
+      "lepiej": "Below I paste a quote from a software company. I am not a programmer. List how many hours go to seniors, mids and juniors, and judge whether such team proportions make sense for this scope. Mark the parts worth asking about and write one question to the contractor for each.",
+      "dlaczego": "Asking for the proportions and the questions turns the quote into a list of things to clarify."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In a team, a junior's work takes a senior's time for code review and guidance, so a lower rate does not always mean a lower total cost. A good mix depends on the task and the risk, not on the price of an hour alone."
+    }
+  ]
+}

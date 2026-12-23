@@ -1,0 +1,22 @@
+{
+  "slug": "siec-lokalna",
+  "haslo": "local network",
+  "inaczej": ["LAN", "local area network", "office network", "home network"],
+  "krotko": "A network that links devices in one place, such as an office or a home: computers, printers, a network drive.",
+  "dluzej": "Devices connect by cable or Wi-Fi to a router or a switch and get addresses in the same network. They see each other without going out to the internet, so a printer works fast and files from a network drive (NAS) open inside the office. You reach the internet through the router. A local network is usually hidden from the world, but it is the settings of the router and the devices that decide what can be reached from outside.",
+  "poCo": "You know what “the server is in our office” means and why a service available in the office can be unreachable from home.",
+  "przyAi": "When an AI advises running something on your own computer or server, it will give an address like 192.168... or localhost. Knowing the term, you can tell “works only in my network” from “works on the internet”.",
+  "prompty": [
+    {
+      "slabo": "How do I connect the printer?",
+      "lepiej": "In the office we have 8 computers, a router and a network printer. One computer does not see it. Lead me step by step through checking whether this computer is in the same local network as the printer and how to confirm it. Use plain language and tell me what to skip when I am not sure what I am doing.",
+      "dlaczego": "You describe the situation and ask for steps that settle the question, so you know where to look."
+    },
+    {
+      "slabo": "Access to files from home.",
+      "lepiej": "In the office we have a network drive with documents and I want to use it from home. List safe ways (for example a VPN) and unsafe ones (opening the drive to the internet). For each, say what has to be set up and what can go wrong, so that I can pass it to an IT person.",
+      "dlaczego": "You ask to separate safe and risky options, so you will not open the office to strangers."
+    }
+  ],
+  "glebiej": []
+}

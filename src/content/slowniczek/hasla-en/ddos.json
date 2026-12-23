@@ -1,0 +1,27 @@
+{
+  "slug": "ddos",
+  "haslo": "DDoS",
+  "inaczej": ["distributed denial of service"],
+  "krotko": "An attack in which thousands of devices send requests to a site at once until it stops working for normal customers.",
+  "dluzej": "A server can handle only a limited number of requests at once. In a DDoS (distributed denial of service) attack, the attacker makes thousands of hijacked devices (a botnet) send requests at the same time. The server or the connection clogs, and real customers get an error or a slow page. Such attacks usually aim to stop a service, not to steal data.",
+  "poCo": "You can tell that a site went down from overload rather than from a bug in the program, and you know what to ask your hosting company or software house.",
+  "przyAi": "An app built with AI often has no protection against a flood of requests. When you order one, ask what protects it, and remember that a site or service that pays for every AI request can also be hit by a flood that runs up the bill.",
+  "prompty": [
+    {
+      "slabo": "My site is down, what do I do?",
+      "lepiej": "I run a small online shop, and for an hour the site has been very slow or not working, right when a promotion started. Describe how to tell ordinary heavy traffic from a DDoS attack, what data to collect from the hosting panel and what to ask technical support. Answer with a list of steps for today, in plain language, because I am not a programmer.",
+      "dlaczego": "You give the situation and ask how to tell the cases apart and what to ask, so you get a plan, not generalities."
+    },
+    {
+      "slabo": "Do we have protection against attacks?",
+      "lepiej": "I am hiring a software house to build a shop that should handle a few thousand visits a day. Write me a list of seven questions about DDoS protection that I can ask at the meeting, and for each briefly explain what a good answer sounds like and what a worrying one sounds like. I want the contract to say clearly who responds at night.",
+      "dlaczego": "You ask for questions together with how to judge the answers, so you know what to put in the contract."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Volumetric attacks flood the connection with huge amounts of data, while application-layer attacks (for example, many heavy requests to a shop's search) wear out the program itself at low traffic. The defense differs for each."
+    }
+  ]
+}

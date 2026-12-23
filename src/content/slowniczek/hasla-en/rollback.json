@@ -1,0 +1,27 @@
+{
+  "slug": "rollback",
+  "haslo": "rollback",
+  "inaczej": ["revert", "roll back a release"],
+  "krotko": "Undoing a change and going back to the previous, working version.",
+  "dluzej": "After a new version is deployed, it turns out something does not work. A rollback is a quick return to the version from before the change, before anyone finds and fixes the bug. It is possible only when the previous version is kept and the changes to the database did not destroy the old data.",
+  "poCo": "Before an important release, you ask what the rollback plan looks like and how long it takes, not only whether the release will succeed.",
+  "przyAi": "An AI agent can make a change that breaks a working system. Before you let it deploy anything, check whether you can quickly return to the previous version, and settle how to do it.",
+  "prompty": [
+    {
+      "slabo": "Is this deployment safe?",
+      "lepiej": "In an hour we are deploying a new version of the app and I want a rollback plan. Propose a rollback plan: how we will know something is wrong, who decides to roll back, how to return to the previous version and how to check that it works. Answer in seven steps.",
+      "dlaczego": "You settle the scenario before the change, so under stress you only follow the list."
+    },
+    {
+      "slabo": "The site doesn't work after the update.",
+      "lepiej": "After the last update, my shop's site shows an error and customers cannot place orders. Help me return to the previous version. Explain in plain language the steps in the hosting panel or in the repository, and tell me what to ask the contractor if I can't manage. The fastest solution first.",
+      "dlaczego": "You state the urgency, so AI puts the fastest route first."
+    },
+    {
+      "slabo": "Change the database structure.",
+      "lepiej": "I want to rename a column in the customers table in production. Prepare the migration so that it can be undone: steps forward, steps back and a check that no data disappeared. Also write what to do if the migration stops halfway. Code and a short description.",
+      "dlaczego": "A change in production is risky, so you ask for the way back right away."
+    }
+  ],
+  "glebiej": []
+}

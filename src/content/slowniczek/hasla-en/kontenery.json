@@ -1,0 +1,27 @@
+{
+  "slug": "kontenery",
+  "haslo": "containers",
+  "inaczej": ["Docker containers", "container"],
+  "krotko": "A program packed together with everything it needs, which runs the same way on different computers.",
+  "dluzej": "A container is a package with a program, its libraries and settings, isolated from the rest of the system. You can run it on a laptop, a test server and a production server, and it will behave almost the same. Most “it works for me, but not for you” problems go away. Data and passwords are usually kept outside the package. The most commonly used tool is Docker.",
+  "poCo": "When a contractor says the app is in containers, you know that moving it to another server is simpler.",
+  "przyAi": "Code from AI works on one computer and can crash on another because of different settings. A container packs the program with the environment it needs, so you can run it the same way elsewhere.",
+  "prompty": [
+    {
+      "slabo": "It works for me, not on the server.",
+      "lepiej": "I am a developer on a small team, and our app works on my machine but not on the test server. Package it in a container so the test and production environments are the same. Describe in short instructions how to run it with one command and what is inside.",
+      "dlaczego": "The goal (identical environments) and the form of the instructions are clear."
+    },
+    {
+      "slabo": "Can we change hosting?",
+      "lepiej": "I want to know whether I can easily move our app to another provider. Write questions for the contractor: whether the app is in containers, what has to be done to move it, and how long that will take. The questions should be understandable to a non-technical person.",
+      "dlaczego": "You ask for questions, so the talk with the contractor is concrete."
+    },
+    {
+      "slabo": "We want to run this ourselves.",
+      "lepiej": "We want to run the app on a test computer in our company. Prepare a file that starts the app, the database and the supporting services locally with one command, together with short instructions for someone with no experience. The instructions should have eight steps at most.",
+      "dlaczego": "The reader and the step limit make the instructions doable."
+    }
+  ],
+  "glebiej": []
+}

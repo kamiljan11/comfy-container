@@ -1,0 +1,21 @@
+{
+  "slug": "kolejka",
+  "haslo": "queue",
+  "krotko": "A list of tasks waiting to be done. A background program (a worker) takes them one by one, at its own pace.",
+  "dluzej": "Like ticket numbers at an office: everyone gets a number at once, and the counter serves them in turn. Sending a thousand emails or making thumbnails of photos goes into a queue, and the website keeps working in the meantime.",
+  "poCo": "When something takes a long time or arrives all at once, you know a queue may be the answer, not a stronger server.",
+  "przyAi": "When an app with AI does something long, such as processing many files, a queue lets the tasks run one by one in the background. The user doesn't wait at the screen, and the system doesn't get overloaded.",
+  "prompty": [
+    {
+      "slabo": "Send an email to all customers.",
+      "lepiej": "I have a shop with twenty thousand customers and want to send a newsletter. Design the sending through a queue: a few dozen emails at a time, with a retry after a failed attempt and a report at the end. I want to make sure the email provider does not block my account, so add how to choose the pace.",
+      "dlaczego": "The goal (not getting blocked) justifies the queue and the sending pace."
+    },
+    {
+      "slabo": "The site freezes when someone uploads photos.",
+      "lepiej": "In our app the page freezes for a few seconds when a user uploads a photo, because thumbnails are made right away. Move the photo processing to a queue so the page responds immediately and thumbnails are made in the background. Describe what the user will see when the thumbnail is not ready yet.",
+      "dlaczego": "You describe the symptom and the effect you expect, so the solution fits the problem."
+    }
+  ],
+  "glebiej": []
+}

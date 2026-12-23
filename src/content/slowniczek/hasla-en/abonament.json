@@ -1,0 +1,27 @@
+{
+  "slug": "abonament",
+  "haslo": "subscription",
+  "inaczej": ["paid plan", "subscription plan"],
+  "krotko": "A fee you pay every month or every year to use a service, instead of buying it once.",
+  "dluzej": "With a subscription you get access to a service for the period you pay for, not something you own. When you stop paying, access usually ends, and what happens to your files and settings depends on that company's terms. Many subscriptions renew on their own, so it is worth noting the date and knowing how to cancel.",
+  "poCo": "You know you are paying for access, not ownership, and you can compare the monthly cost with the yearly one and check what happens after you cancel.",
+  "przyAi": "AI chats usually have a free plan with limits and paid subscriptions with higher limits or better models. Check exactly what you get for the fee before you add another tool.",
+  "prompty": [
+    {
+      "slabo": "Is it worth paying for an AI chat plan?",
+      "lepiej": "I am a translator and I use an AI chat to check texts, about an hour a day. Help me decide whether a paid subscription is worth it. List the questions I should ask myself about message limits, answer quality and data privacy, then ask me for my answers and sum up what they mean. Do not assume a price, I will give it to you myself.",
+      "dlaczego": "Asking for questions instead of a ready verdict fits the decision to how you really use the tool."
+    },
+    {
+      "slabo": "Sort out my subscriptions.",
+      "lepiej": "I run a one-person business and pay monthly for several tools. I will paste a list with prices below. Make a table: name, monthly cost, yearly cost, whether there is a free or cheaper alternative, and a question I should ask myself before renewing. When you judge alternatives, note that I will check the terms on the services' own websites.",
+      "dlaczego": "A table with a questions column helps you decide what to cancel, and it guards against the AI's outdated data."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Companies that sell access to software over the internet by subscription are called SaaS. Check whether you can export your data before you cancel, because some services give you only limited time for it."
+    }
+  ]
+}

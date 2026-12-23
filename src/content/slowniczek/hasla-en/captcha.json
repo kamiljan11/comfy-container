@@ -1,0 +1,21 @@
+{
+  "slug": "captcha",
+  "haslo": "CAPTCHA",
+  "krotko": "A small task on a website meant to show that there is a person on the other side, not a program.",
+  "dluzej": "The name is short for “Completely Automated Public Turing test to tell Computers and Humans Apart”. The site shows pictures, distorted text or a puzzle. Newer versions first judge signals from the visit, for example mouse movements, cookies and the address you connect to the internet from, and ask only when something looks suspicious. It is not a foolproof barrier, because many programs, AI included, can now solve some of these tasks.",
+  "poCo": "You understand why a site asks for it, and why it sometimes asks more often, for example when you use a VPN.",
+  "przyAi": "Programs driven by AI often run into a CAPTCHA and should not get around it, because that is exactly what the site is defending against. When an agent gets stuck on such a task, solve it yourself or look for official access.",
+  "prompty": [
+    {
+      "slabo": "Why do I keep having to click pictures?",
+      "lepiej": "When I log in to my email, the site keeps making me pick pictures with crosswalks. I use a VPN and I block cookies in my browser. Explain in plain language whether that could be the cause and what I can change so the test appears less often without lowering security. Give three things to check, simplest first.",
+      "dlaczego": "You describe your setup, so you get causes that fit you."
+    },
+    {
+      "slabo": "I am getting form spam.",
+      "lepiej": "I run an association's website and the contact form gets dozens of junk messages a day. Compare CAPTCHA with other methods, such as a hidden field and a limit on submissions. For each, say how it affects visitors' convenience, and recommend one solution for someone who does not program.",
+      "dlaczego": "You ask for a comparison with the effect on convenience, so the choice is considered."
+    }
+  ],
+  "glebiej": []
+}

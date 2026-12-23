@@ -1,0 +1,27 @@
+{
+  "slug": "ftp-i-sftp",
+  "haslo": "FTP and SFTP",
+  "inaczej": ["FTP protocol", "SSH File Transfer Protocol", "File Transfer Protocol"],
+  "krotko": "Ways of sending files from your computer to a server, where SFTP does it in an encrypted way.",
+  "dluzej": "FTP is an old protocol for uploading files to a server. In its basic form it does not encrypt the connection, so a login and password may be visible to an eavesdropper. SFTP is a separate protocol that runs over SSH, an encrypted connection to a server, and encrypts everything. There is also FTPS, which is FTP with encryption added (the same kind as in https addresses). Programs such as FileZilla handle all of these.",
+  "poCo": "You know that when uploading a site it is worth choosing SFTP, and you understand what is meant when a provider gives you “FTP details”.",
+  "przyAi": "If an AI instruction gives plain FTP, ask for a version with SFTP or an SSH key. Do not paste your real server password into a chat, put a placeholder in its place.",
+  "prompty": [
+    {
+      "slabo": "How do I upload a site over FTP?",
+      "lepiej": "I have a finished site of HTML files that I made with AI's help, and a rented hosting plan. I am not a programmer. Describe step by step how to upload the files with FileZilla, and whether to use FTP, FTPS or SFTP. I will type the password myself and will not give it here. A good result is a list of steps and what to check after uploading.",
+      "dlaczego": "Saying the password stays with you, and asking about the protocol type, gives a safer set of instructions."
+    },
+    {
+      "slabo": "Connect to my server.",
+      "lepiej": "The IT person gave me SFTP details: an address, a port and a key. Explain in plain language how this differs from ordinary FTP and how to set up the connection in a file upload program. Include what to do when a message about an unknown server key appears.",
+      "dlaczego": "Stating which details you have aims the answer at your situation, and the key message is a common moment of hesitation."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In bigger projects, files usually reach the server through automatic deployment from a repository, and manual uploading is kept for exceptions."
+    }
+  ]
+}

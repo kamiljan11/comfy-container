@@ -1,0 +1,31 @@
+{
+  "slug": "code-review",
+  "haslo": "code review",
+  "krotko": "Someone else, or an AI, reads the changes to the code before they go into the project.",
+  "dluzej": "It works like proofreading before printing: a person other than the author reads what changed and looks for errors, security holes and mess. It usually happens in a pull request. An AI can do a code review too, but its comments also have to be judged.",
+  "poCo": "You know that before release someone besides the author should read the changes, and you can ask the contractor who does it.",
+  "przyAi": "Read code from AI like code from a new employee. Ask a second conversation or a second model to review the changes, and do not trust the AI to have checked its own work. Have a human review the important parts, such as payments and passwords.",
+  "prompty": [
+    {
+      "slabo": "Check this code.",
+      "lepiej": "I'm the tech lead of a small team, and below I paste a change in the payment module that goes to production tomorrow. Do a code review: look for bugs, missing tests and places where user data could leak. List the comments from most to least important, and for each give the file, the line and a proposed fix.",
+      "dlaczego": "It is clear what matters, so the comments are ordered and checkable."
+    },
+    {
+      "slabo": "Is this code good?",
+      "lepiej": "I'm taking over a module written by someone who left, and I will maintain it for at least two years. Below is the code. Judge it from that angle: what will make changes hard, and what is worth fixing first. Give the three most important fixes with a short reason.",
+      "dlaczego": "You give the perspective and a limit of three fixes, so the assessment is useful."
+    },
+    {
+      "slabo": "Did anyone check this?",
+      "lepiej": "I'm ordering an app from a software house and want to know how they keep quality up. Write me three questions about code review to put to the contractor: who does it, whether every change is checked before release, and whether I will be able to see those checks. The questions should be understandable to a non-technical person.",
+      "dlaczego": "You ask for questions for a non-technical person, so the language is simple."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Specialist reviews: separate reviewers for security, data and the interface, and the risk level of the change decides how many are needed."
+    }
+  ]
+}

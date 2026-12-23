@@ -1,0 +1,21 @@
+{
+  "slug": "git",
+  "haslo": "Git",
+  "krotko": "A program that records the whole history of changes in a project and lets you return to an earlier version.",
+  "dluzej": "Every change in the files is saved with a note on who made it and when. Several people can work on the same files and later merge their changes. Git runs on the programmer's computer. Services such as GitHub or GitLab keep a copy of the project online.",
+  "poCo": "You know that after a mistake you can go back to the version from before the change, and you understand what someone means by “push it to git”.",
+  "przyAi": "AI can change dozens of files at once, in seconds. When a project is in Git, every change is visible and can be undone, so experiments with AI do not risk losing the working version.",
+  "prompty": [
+    {
+      "slabo": "I broke the project.",
+      "lepiej": "I built a simple site with AI's help, and after the last change it stopped working. I do not know Git. Explain step by step how to check what changed since the last working version and how to go back to it. Give each step as one command with a plain-language description of what it will do, so I do not lose any files.",
+      "dlaczego": "It is clear you are a beginner and what you fear, so the steps are safe."
+    },
+    {
+      "slabo": "Add this to the project.",
+      "lepiej": "Before every bigger change in my project, save the state in Git as a separate commit with a short description in English. I want to be able to undo a single change if it does not work out. When you are done, list the commits with their descriptions.",
+      "dlaczego": "You ask the AI to work in Git and give you a list at the end that you can check."
+    }
+  ],
+  "glebiej": []
+}

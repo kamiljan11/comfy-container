@@ -1,0 +1,22 @@
+{
+  "slug": "tryb-nauki",
+  "haslo": "study mode (AI tutor)",
+  "inaczej": ["study mode", "guided learning", "tutor mode"],
+  "krotko": "A chat setting where the AI guides you step by step with questions instead of handing you the finished result right away.",
+  "dluzej": "An ordinary chat gives you the answer as soon as you ask. In study mode the assistant behaves like a tutor: it asks what you already know, breaks the task into stages, gives hints, checks your answers and asks for your own solution. Different chats have similar features under different names, and in some you can set this up with your own instruction. The point is that recalling things yourself and solving problems yourself makes knowledge stick better than reading a ready answer.",
+  "poCo": "You learn with AI in a way that makes you really understand, not just copy a finished solution.",
+  "przyAi": "If you want to understand something, say so directly and ask for questions instead of answers. If you need a quick result, turn this mode off or write that you want the ready answer.",
+  "prompty": [
+    {
+      "slabo": "Explain fractions to me.",
+      "lepiej": "I am the parent of a 6th grader and I want to help my daughter with fractions, but I cannot explain them. Act like a patient tutor: start by asking what my daughter already knows, then give one task at a time and hints instead of results. When she makes a mistake, ask how she got there. Explain in simple words.",
+      "dlaczego": "You ask for hints and questions instead of results, so the student works out the solution herself."
+    },
+    {
+      "slabo": "Solve this task.",
+      "lepiej": "I am preparing for a professional accounting exam and I am stuck on the problem I am pasting below. Guide me with questions and give one hint at a time when I get stuck. Give the result only at the end, so I can check myself.",
+      "dlaczego": "You ask for hints and the result at the end, so you practice and then check yourself."
+    }
+  ],
+  "glebiej": []
+}

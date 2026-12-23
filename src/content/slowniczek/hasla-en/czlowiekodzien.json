@@ -1,0 +1,22 @@
+{
+  "slug": "czlowiekodzien",
+  "haslo": "man-day",
+  "inaczej": ["MD", "person-day"],
+  "krotko": "A unit of estimation: one person working one day, usually counted as eight hours.",
+  "dluzej": "An estimate states how many days of one person's work a task will take: 10 man-days is, for example, one person for two working weeks or two people for one week. The price is the number of days times the daily rate. A day is usually counted as eight hours, but an offer or a contract may define it differently, and two people will not always cut the work in half.",
+  "poCo": "With an offer, you know that the price is driven by the number of days and the rate, so you can ask about both.",
+  "przyAi": "An AI can convert an offer into days and rates and compare two estimates. Ask it to break an estimate down into man-days for each feature, and treat the result as an estimate to discuss.",
+  "prompty": [
+    {
+      "slabo": "How much does it cost?",
+      "lepiej": "I got an estimate from a software house for 120 man-days at 1,800 PLN. I own a company and I'm not familiar with this unit. Explain what usually stands behind a man-day, and put together questions I can ask to understand what those days are made of. Give the answer as a short list for the meeting.",
+      "dlaczego": "You give numbers and your role, so you get questions about your own offer."
+    },
+    {
+      "slabo": "Convert the offer.",
+      "lepiej": "Below are two offers for the same app, one in man-days and one at a fixed price. Compare them in a table: what they cover, roughly how many hours that means at eight hours a day, and what is missing from either. I need to decide which offer to follow up on.",
+      "dlaczego": "You ask for a comparison table and the gaps, so you see the differences between the offers."
+    }
+  ],
+  "glebiej": []
+}

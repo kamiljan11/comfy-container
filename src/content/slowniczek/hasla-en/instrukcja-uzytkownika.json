@@ -1,0 +1,22 @@
+{
+  "slug": "instrukcja-uzytkownika",
+  "haslo": "user manual",
+  "inaczej": ["user guide", "instruction manual"],
+  "krotko": "A description for an ordinary person of how to do, step by step, what a program was made for.",
+  "dluzej": "A user manual answers the “how do I do this” questions from the point of view of someone who uses the program every day, not of the person who built it. A good one has screenshots, numbered steps and a description of what to do when something goes wrong. It is often part of project acceptance, because without it the knowledge of how to use the system stays in the contractors' heads.",
+  "poCo": "You know that a manual is worth writing into the contract as part of acceptance, and that you should check it by doing the described steps yourself.",
+  "przyAi": "AI will quickly write a manual from a description, but it may describe buttons that do not exist. Paste in real screenshots or a list of features and check every step in the program.",
+  "prompty": [
+    {
+      "slabo": "Write a manual for the app.",
+      "lepiej": "I received a panel from a software company for managing orders in my shop. Below I paste the description of features I was given. Write a manual for my employee, who is not technical: steps for the three most common tasks (a new order, a return, a price change), a few sentences per step. Mark the places where you are not sure what the screen looks like.",
+      "dlaczego": "Your own feature description and the request to mark uncertainty make invented buttons less likely."
+    },
+    {
+      "slabo": "Is this manual good?",
+      "lepiej": "I am pasting the manual from the contractor and I will check it before acceptance. Turn it into a checklist: every step as an item to tick off, with room for notes. Also point out the steps where there is no description of what to do when an error occurs.",
+      "dlaczego": "Turning it into a checklist makes checking practical, not just reading."
+    }
+  ],
+  "glebiej": []
+}

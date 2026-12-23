@@ -1,0 +1,22 @@
+{
+  "slug": "siec-neuronowa",
+  "haslo": "neural network",
+  "inaczej": ["artificial neural network", "ANN"],
+  "krotko": "A kind of program built from layers of simple calculations that learns patterns from examples.",
+  "dluzej": "The name refers to the brain, but that is only a loose comparison. A network is many layers of numbers that are gradually adjusted during training until the results match the examples. Deep learning means networks with many layers. Today's chats, image recognition and translation run on such networks.",
+  "poCo": "You understand that an AI has no rules written in, only learned patterns, so it is not always possible to say why it gave a certain answer.",
+  "przyAi": "An AI model is a network trained on examples, not a set of rules, so you cannot point exactly to why it answered one way and not another. That is why you check the result independently instead of trusting the model's explanation.",
+  "prompty": [
+    {
+      "slabo": "Explain neural networks.",
+      "lepiej": "I am a geography teacher and on Friday I want to tell my class how AI works. Explain a neural network to 14-year-olds using an everyday comparison, for example learning to recognize dogs. At most 8 sentences, no formulas, and end with one question for the class.",
+      "dlaczego": "It is clear who the text is for and what it should look like, so it is ready to use right away."
+    },
+    {
+      "slabo": "What is the difference between AI and deep learning?",
+      "lepiej": "I am reading an article about AI and I am lost in the words: artificial intelligence, machine learning, neural network, deep learning. Put them in one table from the most general to the most specific, with one sentence and one example for each. In plain language.",
+      "dlaczego": "You ask for the terms to be put in order in a table, so you see how they relate to each other."
+    }
+  ],
+  "glebiej": []
+}

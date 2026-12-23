@@ -1,0 +1,27 @@
+{
+  "slug": "adr",
+  "haslo": "ADR",
+  "inaczej": ["Architecture Decision Record"],
+  "krotko": "A short note: which technical decision was made, why, and what was rejected.",
+  "dluzej": "ADR stands for Architecture Decision Record. It usually runs a few paragraphs: context, the choice, the reasons and the consequences. Thanks to it, six months later nobody has to ask why this database or this vendor was chosen.",
+  "poCo": "When a team or a vendor changes, ADRs are the project's memory. You can ask for them at handover.",
+  "przyAi": "AI readily changes technical choices as it works. Ask it to record every important decision in a short note with the reason. A month from now, in a new conversation, the AI and you will both know why something was built this way.",
+  "prompty": [
+    {
+      "slabo": "Why did you use this database?",
+      "lepiej": "A software company is building my online shop and chose a database I do not know. I want us not to revisit this a year from now. Ask them for an ADR: the options they considered, the reason for the choice and what would have to change to switch. One page at most.",
+      "dlaczego": "You ask for a specific document and explain why, so you get reasons, not generalities."
+    },
+    {
+      "slabo": "Write down what we agreed.",
+      "lepiej": "I own a small business, and my team and I just agreed to log in with Google instead of our own passwords. Turn this into an ADR so a new person on the team understands the choice right away. Five points: context, decision, rejected options, consequences, date.",
+      "dlaczego": "The structure and the reader are given, so the note comes out ready to file."
+    },
+    {
+      "slabo": "We have a lot of ideas for the architecture.",
+      "lepiej": "I am building a booking app with AI and I have three ideas for how to lay it out, but I do not know which to pick. Before you write any code, describe two pros and two cons of each and record the chosen option as an ADR. I want to remember in a month why we decided this. Use plain language.",
+      "dlaczego": "The AI compares options first and only then writes code, and the reason stays on record."
+    }
+  ],
+  "glebiej": []
+}

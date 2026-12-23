@@ -1,0 +1,26 @@
+{
+  "slug": "outsourcing",
+  "haslo": "outsourcing",
+  "krotko": "Handing a task or a whole project to an outside company.",
+  "dluzej": "Instead of hiring programmers yourself, you assign their work to an outside company, for example a software company or agency. You pay for the result or for the time. You gain expertise and flexibility, but you have to describe well what you want and keep an eye on communication.",
+  "poCo": "You know what you are handing over and what stays on your side: decisions, access to the code and knowledge of the project.",
+  "przyAi": "When you hire an outside company to build software with AI, ask whether it uses AI for the code and how it checks the quality. Also agree that access to the code and knowledge of the project stay with you.",
+  "prompty": [
+    {
+      "slabo": "Find us a company that will do this.",
+      "lepiej": "We run a small logistics company and want to outsource an app for route planning. Write a brief for software companies: goal, scope, deadline, budget, what is on our side and who makes decisions. I want the proposals to be comparable, so the brief should be one page with numbered points.",
+      "dlaczego": "A uniform brief lets you compare proposals."
+    },
+    {
+      "slabo": "What do we keep after the project?",
+      "lepiej": "We are outsourcing an application to an outside contractor, and I want to know what we will get at the end. List the things to settle in the contract: code, documentation, access to servers and accounts, transfer of copyright. Next to each item, add briefly why it matters.",
+      "dlaczego": "A list with reasons makes negotiation easier."
+    },
+    {
+      "slabo": "What if the contractor disappears?",
+      "lepiej": "I'm afraid the contractor will stop responding in the middle of the project. Suggest contract clauses for that case: access to the repository, documentation and handing over knowledge to a new team. Write them as a bulleted list to show a lawyer.",
+      "dlaczego": "A specific scenario gives you specific clauses."
+    }
+  ],
+  "glebiej": []
+}

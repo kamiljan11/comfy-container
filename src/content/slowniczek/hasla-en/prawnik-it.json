@@ -1,0 +1,22 @@
+{
+  "slug": "prawnik-it",
+  "haslo": "IT lawyer",
+  "inaczej": ["technology lawyer", "software lawyer"],
+  "krotko": "A lawyer who knows contracts and rules related to software, data and copyright.",
+  "dluzej": "They help with a contract with a software company, data protection, licenses and who owns the code. They do not program, but they know which clauses protect you. They are most useful before you sign a contract and when you accept the finished work.",
+  "poCo": "You do not sign a contract for an app without knowing who owns the code and what happens with customer data. An IT lawyer checks such things.",
+  "przyAi": "AI brings questions that an ordinary lawyer may not be familiar with: who owns generated code, what happens with data pasted into a chat, and whether a model may be trained on customer data. Discuss them with an IT lawyer.",
+  "prompty": [
+    {
+      "slabo": "Is this contract ok?",
+      "lepiej": "Below is a contract with a software company for an app for my company. Read it like an IT lawyer and list the clauses on copyright, liability for bugs and contractual penalties. For each, say in plain language what it means for me and what to ask. Reminder: this is material for a talk with a lawyer.",
+      "dlaczego": "The AI sorts out the questions, and a human makes the legal decision."
+    },
+    {
+      "slabo": "Who owns the code?",
+      "lepiej": "I am ordering an app and the contractor writes about a license in the contract, while I thought I was buying the code. Explain in simple words how a copyright transfer differs from a license and what to ask the contractor before signing. Answer in five points.",
+      "dlaczego": "You describe the misunderstanding, so the explanation gets to the point."
+    }
+  ],
+  "glebiej": []
+}

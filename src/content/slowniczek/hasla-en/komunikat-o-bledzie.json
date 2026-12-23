@@ -1,0 +1,31 @@
+{
+  "slug": "komunikat-o-bledzie",
+  "haslo": "error message",
+  "inaczej": ["error"],
+  "krotko": "A message in which a program tells you what went wrong and where.",
+  "dluzej": "When an app or a website can't do something, it often shows or records a message about the cause: the kind of error, the place, sometimes a number. It looks scary, but it is the best clue you have, because it holds the exact wording instead of the feeling that “something broke”. The most important thing is to copy it in full, together with a few lines above it.",
+  "poCo": "Instead of panicking, you copy the message and know it is a concrete clue for a fix.",
+  "przyAi": "A message pasted into a chat lets AI find the cause instead of guessing. Also include what you did just before the error and what was supposed to happen.",
+  "prompty": [
+    {
+      "slabo": "It doesn't work.",
+      "lepiej": "I am making a simple website with the help of AI and I don't know programming. After I clicked “Send”, a message appeared, which I am pasting below in full. Just before that I typed a name and an email address. Explain in plain language what it means, and give the fix steps one at a time, so I can check after each whether it helped.",
+      "dlaczego": "You give the whole text and your last step, so the AI sees what you see."
+    },
+    {
+      "slabo": "An error appeared, what do I do?",
+      "lepiej": "A contractor gave me a booking app, and after I log in I see an error message, which I am copying below. Tell me whether this is something I can fix myself, for example by changing settings, or whether I should report it to the contractor. If the latter, write a short report: what I was doing, what I saw and what I am asking for.",
+      "dlaczego": "You ask for a decision on whether to fix it yourself and for a ready report."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In programs, an error usually has a type, a text and a trail of places in the code it passed through (a traceback). Paste it in full, together with the line that triggered it."
+    },
+    {
+      "poziom": 3,
+      "tekst": "In production systems, messages go to logs and monitoring. The user sees a friendly version, and the technical details stay in the logs, so the inside of the system is not revealed."
+    }
+  ]
+}

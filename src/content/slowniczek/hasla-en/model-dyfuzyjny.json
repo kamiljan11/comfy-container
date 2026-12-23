@@ -1,0 +1,30 @@
+{
+  "slug": "model-dyfuzyjny",
+  "haslo": "diffusion model",
+  "krotko": "An image AI model that starts from noise and removes it step by step until an image matching the description appears.",
+  "dluzej": "In training, more and more noise is added to images from the training set, and the model learns to guess what noise was added. When creating an image, the process runs the other way: the model gets random noise and a text description, then removes noise over many steps, each time nudging the image toward the description. It does not paste together ready-made images from a database: the model learns patterns and builds a new image from them. Because the start is random, the same description gives different results.",
+  "poCo": "You understand why the same description gives different images, and where the seed, the number of steps and other sliders in generators come from.",
+  "przyAi": "These models build an image from noise, so the same description gives a different result every time. When a generator has sliders like seed and number of steps, those are what steer this process.",
+  "prompty": [
+    {
+      "slabo": "Why did the image come out weird?",
+      "lepiej": "I make posters for my cafe in an image generator based on a diffusion model. I got an image where a hand has too many fingers. Explain in plain language why such models go wrong on small details, and give three changes to the description or settings that I can try. Answer in five sentences.",
+      "dlaczego": "You ask for an explanation and concrete things to try, so you get an improvement plan instead of generalities."
+    },
+    {
+      "slabo": "Generate a logo.",
+      "lepiej": "I own a small bakery and I need a few logo sketches. Write me a description for an image generator in three variants: simple, retro and hand-drawn. In each, include the colors, the composition and what should be in the center. Add which generator setting, for example the seed, is worth changing to get several variations.",
+      "dlaczego": "You give the goal, three styles and the form of the result, so the descriptions can be pasted in and compared right away."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Many generators, for example Stable Diffusion, work in a latent space (latent diffusion): noise is removed from a compressed form of the image, and only at the end is it decoded into pixels, which lowers the computing cost."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Matching the description is controlled by, among other things, classifier-free guidance: a parameter (guidance scale, CFG) sets how strongly the steps follow the description."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "procesor",
+  "haslo": "CPU",
+  "inaczej": ["processor", "central processing unit"],
+  "krotko": "The main chip of a computer, which does the calculations and carries out the commands of programs.",
+  "dluzej": "The CPU carries out program instructions: it calculates, compares and moves data between components. In personal computers it usually has from a few to a dozen or so cores (more in servers), and each can work on a separate task, so more cores help when many tasks run at once. Clock speed says how fast a core works, but it does not settle performance, because the design of the chip counts too. For doing many things at once, such as graphics, there is the graphics chip (GPU): a separate card or a part built into the processor.",
+  "poCo": "You know the CPU is not the same as RAM or the disk, and you can check whether a computer meets a program's requirements.",
+  "przyAi": "AI models that run locally often work on the CPU, but much faster on a graphics card. Before you count on running AI locally on an old laptop, check whether the tool works at all without a dedicated card.",
+  "prompty": [
+    {
+      "slabo": "Is my computer too weak?",
+      "lepiej": "I want to install a video editing program. The manufacturer's site talks about processor requirements, but I do not know what that means. I am a beginner. Show me step by step how to check the processor in my computer (Windows) and how to compare it with the requirements. Also tell me which other specs are worth checking besides the processor.",
+      "dlaczego": "You give the system and your level, so you get instructions you can follow."
+    },
+    {
+      "slabo": "Which laptop should I buy for AI work?",
+      "lepiej": "I work as an accountant and want to use AI tools in a browser, and maybe one day run a small model on my computer. My budget is 4,000 PLN. Explain what to look at in the processor, RAM and disk, and which specs matter only for local models. Say what you do not know about the current offers in shops.",
+      "dlaczego": "You state the budget and the goal, and you name the uncertainty about current offers right away."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "A single core can sometimes run two threads at once (for example Hyper-Threading), but the program must split its work into threads itself to benefit. Many AI tasks run on a GPU because they do a huge number of similar calculations in parallel."
+    }
+  ]
+}

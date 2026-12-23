@@ -1,0 +1,21 @@
+{
+  "slug": "feature-flag",
+  "haslo": "feature flag",
+  "krotko": "A switch that turns a feature on or off in a running program without a new release.",
+  "dluzej": "You can release a new feature switched off and turn it on later, for chosen people or for everyone. If something goes wrong, you turn it off with one click. It separates releasing the code from deciding when users see it.",
+  "poCo": "You know that a risky change can be introduced gradually and quickly taken back.",
+  "przyAi": "With AI features, a switch lets you turn them on first for a few people and quickly turn them off when the answers disappoint. Ask your contractor whether the AI in the program can be turned off without a new release.",
+  "prompty": [
+    {
+      "slabo": "Add a new order wizard.",
+      "lepiej": "I am a developer at a small online shop, and I am adding a new order wizard that I do not want to show to everyone right away. Put it behind a feature flag: off by default and switched on in settings for a few test accounts. That way we can check the wizard in production before customers see it. Add a test for both states of the flag.",
+      "dlaczego": "You give the reason and both states of the flag, so the code is safe either way."
+    },
+    {
+      "slabo": "Roll it back if there are problems.",
+      "lepiej": "Next week we release a new payment feature, and I want a fallback plan. Describe how to turn it off within a minute if customers start reporting errors, who has permission to do it, and how to check that turning it off worked. Write it as a short five-step instruction for the person on call.",
+      "dlaczego": "You ask for instructions for a specific person, so they can be used in a crisis."
+    }
+  ],
+  "glebiej": []
+}

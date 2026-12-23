@@ -1,0 +1,31 @@
+{
+  "slug": "przekierowanie",
+  "haslo": "redirect",
+  "inaczej": ["URL redirect", "URL forwarding"],
+  "krotko": "Automatically sending a person who goes to one page address on to a different address.",
+  "dluzej": "The site answers the browser with a short number, a response code (from the 3xx group), and a new address, and the browser goes to that address by itself. Code 301 means “moved permanently,” code 302 means “moved temporarily.” For a search engine the difference matters: with 301 it treats the new address as the right one, and with 302 it usually keeps the old one. When redirects loop, the browser shows an error about too many redirects.",
+  "poCo": "When you change an address or move a site, you know what to ask for so that old links and your Google ranking are not lost.",
+  "przyAi": "When AI generates a new site or changes addresses, it usually does not care about old links. Add to your instruction that every old address must point to the new one, because without it links and search ranking are lost.",
+  "prompty": [
+    {
+      "slabo": "I am changing my site, help.",
+      "lepiej": "I am moving my practice's site to a new domain and some pages have new addresses. I am pasting a list of old and new addresses below. Prepare a list of 301 redirects, old address to new, in a simple table, and then explain how to ask the person who looks after the site to set them up. I want customers coming from Google links not to land on a 404 error.",
+      "dlaczego": "You give the material and the goal, so you get a ready table instead of general advice."
+    },
+    {
+      "slabo": "The page keeps looping.",
+      "lepiej": "After I turned on a certificate on my site, the browser shows “too many redirects.” I am not a programmer. Explain in plain language how such a loop arises and give the three most common causes. Tell me how to check where each step sends me before I change anything.",
+      "dlaczego": "You ask for the mechanism and a way to check, so you diagnose without guessing."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "With 301 and 302, the browser may turn data sent by a form into a plain page visit, so the form data is lost. Codes 307 and 308 keep the method of sending."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Chains of redirects slow loading, so the old address should send people straight to the final one, with no stops in between."
+    }
+  ]
+}

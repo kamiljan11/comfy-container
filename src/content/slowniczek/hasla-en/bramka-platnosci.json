@@ -1,0 +1,31 @@
+{
+  "slug": "bramka-platnosci",
+  "haslo": "payment gateway",
+  "inaczej": ["payment provider", "online payments"],
+  "krotko": "A service that safely takes a card or bank transfer payment in a shop and tells the shop that it was paid.",
+  "dluzej": "When a customer pays, the shop does not process the card data itself. The customer goes to the provider's page or form (for example Stripe, PayPal, Przelewy24), which settles with the bank and sends the result back to the shop: paid or not. The money reaches the seller under agreed rules, usually minus the provider's fee. The provider handles the card data, so the shop has fewer obligations.",
+  "poCo": "You know that payments in a shop are not something you build yourself, and you can compare providers by fee, payment methods and how payouts work.",
+  "przyAi": "Payments are a place where you must not trust ready-made code from AI without checking it. Ask for an integration with a specific provider, set the keys in test mode and never paste production keys into the chat.",
+  "prompty": [
+    {
+      "slabo": "How do I take payments in my shop?",
+      "lepiej": "I run a small shop and I sell mostly in Poland. Customers want to pay with BLIK, a card and a fast bank transfer. Compare two payment providers on payment methods, fees and payout times, and where you are not sure about current rates, say so plainly. Answer with a table and a short conclusion.",
+      "dlaczego": "You ask for uncertain data to be marked openly, because providers' rates change."
+    },
+    {
+      "slabo": "Add payments to my app.",
+      "lepiej": "I am commissioning a shop and I want to understand the offer. Explain in plain language how paying through a provider differs from handling cards yourself, and give five questions I should ask the contractor about payments. For each question, say what a good answer looks like and what a worrying one looks like.",
+      "dlaczego": "Instead of code you ask for questions to the contractor, so you know what to check in the offer."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "The provider sends the shop a payment confirmation, usually through a webhook. The shop should check its signature and be able to accept the same message twice without a double order."
+    },
+    {
+      "poziom": 3,
+      "tekst": "The scope of PCI DSS requirements is smallest when card data never reaches the shop's servers, for example with a form hosted by the provider. The shop then stores only the transaction ID."
+    }
+  ]
+}

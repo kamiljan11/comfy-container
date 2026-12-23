@@ -1,0 +1,27 @@
+{
+  "slug": "agi",
+  "haslo": "AGI",
+  "inaczej": ["artificial general intelligence"],
+  "krotko": "Artificial general intelligence: a loose name for a system that could handle any mental task at a human level.",
+  "dluzej": "Today's systems handle many kinds of tasks, but there is no single definition of AGI that everyone accepts, and no test that settles it. Anyone who says “AGI will arrive in two years” is using their own definition. So statements about AGI are worth reading together with how the author understands it.",
+  "poCo": "When someone scares you with AGI or promises it, you know what to ask: what exactly is it supposed to be, and how will we know it is here.",
+  "przyAi": "The word shows up in headlines and sales pitches, but it has no single definition. When someone sells something as AGI, ask for a concrete list of tasks it can do. You test today's tools on your own tasks anyway.",
+  "prompty": [
+    {
+      "slabo": "When will AGI come?",
+      "lepiej": "I read in the paper that AGI will appear any moment, and I do not know whether that is a serious forecast. Explain what different groups mean by AGI and show why their forecasts differ so much. Write for a person with no technical background, without deciding who is right, and mark what is fact and what is opinion.",
+      "dlaczego": "You ask to separate fact from opinion, so you do not get one confident forecast."
+    },
+    {
+      "slabo": "Will AI take my job?",
+      "lepiej": "I am an accountant with ten years of experience, and I hear about AGI in every conversation about the future of my profession. Tell me which of my daily tasks today's AI already supports and what still needs a human, without referring to AGI. I want to plan what to learn this year, so give me three concrete steps.",
+      "dlaczego": "You narrow the question to today's tools, so you get a plan, not a debate about the future."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Different companies and researchers have their own thresholds, for example “replaces a human in most paid work”. With no shared measure, such announcements are hard to check."
+    }
+  ]
+}

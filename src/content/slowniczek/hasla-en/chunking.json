@@ -1,0 +1,27 @@
+{
+  "slug": "chunking",
+  "haslo": "chunking",
+  "inaczej": ["text chunking", "document splitting"],
+  "krotko": "Splitting long documents into pieces so that search can find the right passage and hand it to the AI.",
+  "dluzej": "In the RAG approach, the system first searches for a few passages that match the question and pastes them into the context. The model reads only those, not the whole collection. That is why documents are cut into pieces, for example by section. Pieces that are too small lose their meaning, and pieces that are too large bring in noise. The way of splitting often decides whether a chatbot hits the mark.",
+  "poCo": "When a chatbot built on your documents answers off topic, one of the first places to check is how they were cut.",
+  "przyAi": "A chatbot on your documents reads only the passages it found, not all of it. If it answers off topic, split the text differently: pieces that are too short lose context, and pieces that are too long clutter the answer.",
+  "prompty": [
+    {
+      "slabo": "The chatbot is wrong.",
+      "lepiej": "My chatbot answers questions from a shop's terms and conditions, but it often returns passages that don't match the question. I suspect the problem is how the document is split. Explain how to choose the size of the pieces and the overlap between them, and suggest three settings to test. Answer in a table.",
+      "dlaczego": "You give the symptom and a hypothesis, so you get settings to test."
+    },
+    {
+      "slabo": "(to a software house) How do you split documents?",
+      "lepiej": "We are ordering a chatbot based on our contracts and instructions. I want us to understand how their system splits documents into pieces. Write questions for them: what chunk size, whether they split by headings, whether the pieces overlap, and how they check accuracy. Six questions at most.",
+      "dlaczego": "The questions cover decisions that affect quality, so the answers will tell you something."
+    },
+    {
+      "slabo": "Build a knowledge base from the terms.",
+      "lepiej": "Below I paste a shop's forty-page terms and conditions. I want a chatbot to answer customers based on it. Propose a split into pieces that keeps the meaning: by chapters and points, each with a title. Show the first three pieces and the rule for the rest.",
+      "dlaczego": "The material and the splitting rule are clear, so the AI shows an example to judge."
+    }
+  ],
+  "glebiej": []
+}

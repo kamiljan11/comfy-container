@@ -1,0 +1,27 @@
+{
+  "slug": "srodowisko-uruchomieniowe",
+  "haslo": "runtime",
+  "inaczej": ["runtime environment", "execution environment"],
+  "krotko": "The program that runs your code and gives it what it needs to work, for example Node.js or Python.",
+  "dluzej": "Code written in a language such as JavaScript or Python does not run by itself. It needs a program that executes it: for JavaScript outside a browser that is Node.js, for Python the Python interpreter. Each such runtime has versions, and a project may be written for a specific one. When the server has a different version than the author's machine, you get an error about an unsupported version or a missing function. This is different from a test or production environment, which is the place where the program runs.",
+  "poCo": "When an error about a version appears, you know it is about the program that runs the code, and you can check its version.",
+  "przyAi": "AI writes code for some version of the runtime and does not always mention it. State in your request the version you have or the one your hosting offers, and ask for code that works on it.",
+  "prompty": [
+    {
+      "slabo": "This program doesn't work for me.",
+      "lepiej": "I am running a project built with AI help on my own computer and I get an error about the wrong Node version. I am pasting the message below. Explain in plain language what a Node version is and where this error comes from, then give step-by-step instructions to check my version and install the required one without breaking other programs on the computer.",
+      "dlaczego": "The pasted message and the request to check the version give you concrete commands."
+    },
+    {
+      "slabo": "Which hosting should I choose?",
+      "lepiej": "I have a small app written in Python with AI help and I am looking for cheap hosting. List what I should check with the provider about the runtime: whether it supports Python, in which versions and whether I can install my own libraries. Give it as a short list of questions to send to the support chat.",
+      "dlaczego": "You get a ready list of questions for the provider that narrows the choice."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In production the runtime version is pinned in the project file or in the container image, so the author's machine, the tests and the server all run the same version."
+    }
+  ]
+}

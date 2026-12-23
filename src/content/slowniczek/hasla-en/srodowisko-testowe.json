@@ -1,0 +1,22 @@
+{
+  "slug": "srodowisko-testowe",
+  "haslo": "staging environment",
+  "inaczej": ["staging", "test environment"],
+  "krotko": "A copy of an app for trying out changes before real users see them.",
+  "dluzej": "It looks and works like the real app, but it has test data, and a mistake costs nobody anything. This is where the client and the tester check a new version. Only when everything works does the version go to production.",
+  "poCo": "You ask the software company for a link to the staging environment and click through it yourself before you agree to a release.",
+  "przyAi": "Put changes made with AI on the staging environment first and click through them yourself. Generated code can seem to work well and break something only in use.",
+  "prompty": [
+    {
+      "slabo": "When will it be on the site?",
+      "lepiej": "I ordered a new feature in my shop and the contractor says it is on the staging environment. Explain in plain language what that means, how I should view it there and what to check before I agree to the release. Make a list of five things to click, including a test order.",
+      "dlaczego": "You give the situation and ask for a checklist, so you can act right away."
+    },
+    {
+      "slabo": "Does it work yet?",
+      "lepiej": "The programmer sent a link to the staging environment with a new booking form. Prepare a test scenario for me: what to click, what data to enter and what response to expect. Add three unusual cases, such as an empty form. Put the result in a table with a column for my notes.",
+      "dlaczego": "You ask for a scenario with unusual cases, so the test is thorough."
+    }
+  ],
+  "glebiej": []
+}

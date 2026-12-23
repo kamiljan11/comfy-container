@@ -1,0 +1,27 @@
+{
+  "slug": "pdf",
+  "haslo": "PDF",
+  "inaczej": ["Portable Document Format"],
+  "krotko": "A document format that looks about the same on different devices, but is harder to edit than plain text.",
+  "dluzej": "A PDF saves a page together with its layout, fonts and images, which is why it is used for contracts, quotes and invoices. It comes in two kinds: with text you can select and copy, or with a scan, which is a photo of a page. In a scan, a program does not see the letters until it recognizes them (OCR), and it may make mistakes doing so.",
+  "poCo": "You know why you can copy text from one PDF and not from another, and when to be careful when reading one.",
+  "przyAi": "A chat reads the text from a PDF, but a scan may be read with errors, especially in digits and surnames. When you upload a long document, point to the pages you are asking about and check the key numbers in the original.",
+  "prompty": [
+    {
+      "slabo": "Summarize this contract.",
+      "lepiej": "I'm uploading a commercial lease as a PDF. I own a small company and I'm not a lawyer. List as bullet points: amounts, deadlines, the notice period and penalties. For each point, give the page number where you found it, so I can check it in the document. This is only help with reading, and I will consult a lawyer on the final decisions.",
+      "dlaczego": "You ask for page numbers, so you can easily check each point in the document."
+    },
+    {
+      "slabo": "Make this into a PDF.",
+      "lepiej": "I prepared a quote for a client in the chat and I want to send it as a PDF. I'm a freelancer and I care about a neat look. If you can create a PDF, make it with a header, a price table and a footer. If you cannot, guide me step by step on how to save the text as a PDF from an editor.",
+      "dlaczego": "You give the content and a fallback plan, so you get a file or instructions."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "With large PDFs, AI tools are sometimes limited by file size or page count, so it is worth splitting the document into parts."
+    }
+  ]
+}

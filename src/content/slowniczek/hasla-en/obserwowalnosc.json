@@ -1,0 +1,26 @@
+{
+  "slug": "obserwowalnosc",
+  "haslo": "observability",
+  "krotko": "The ability to look into a system and see what is happening in it and why.",
+  "dluzej": "Observability means logs, metrics and traces (a trace is a record of the path of a single request through the parts of a system). Together they let you work out why something does not work, without guessing. Monitoring tells you the system went down. Observability helps you find where and for what reason.",
+  "poCo": "When users report an error that cannot be reproduced, without observability you search in the dark.",
+  "przyAi": "When AI is part of an application, answers vary and are hard to repeat. Records of conversations and errors let you see what the model received and what it answered when a user reports a problem.",
+  "prompty": [
+    {
+      "slabo": "A customer says something is freezing.",
+      "lepiej": "A customer reports that order number 1234 froze, and we do not know what happened. I'm a tech lead and I want to understand how to check this. Describe what logs and request traces (from the browser to the database) we should have to reproduce this case in a few minutes, and what is missing today if we do not have them.",
+      "dlaczego": "A concrete case shows the gaps in observability."
+    },
+    {
+      "slabo": "Add logs.",
+      "lepiej": "Add logs to our API with the request ID and the duration of each step, so we can quickly find slow spots. Replace passwords and personal data with the marker “hidden,” because the logs go to an outside tool. Show an example of one log line.",
+      "dlaczego": "The reason and the example line make the logs useful and safe."
+    },
+    {
+      "slabo": "How will we know about an outage?",
+      "lepiej": "I want us to learn about an outage before customers do. Set up alerts for errors and response time, and describe in a table: who gets the alert, when, and what they should do. Add the thresholds at which an alert fires and justify them.",
+      "dlaczego": "An alert with described actions leads to a response, not just to noise."
+    }
+  ],
+  "glebiej": []
+}

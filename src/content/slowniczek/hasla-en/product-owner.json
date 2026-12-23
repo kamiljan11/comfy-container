@@ -1,0 +1,21 @@
+{
+  "slug": "product-owner",
+  "haslo": "product owner",
+  "krotko": "The person who decides what the team builds and what matters most.",
+  "dluzej": "A product owner looks after the list of things to do and sets their order. They answer the team's questions about how something should work. On the client side this is often the business owner or someone they appoint.",
+  "poCo": "If you commission a project, you are usually the product owner. The team then waits for your decisions, and every delay slows the work.",
+  "przyAi": "An AI agent usually builds what you describe and rarely questions the idea itself. Someone has to decide what matters and how to tell it is done, and in your own project with AI that is you.",
+  "prompty": [
+    {
+      "slabo": "What should I do as a client in the project?",
+      "lepiej": "I am ordering an app from a software company and the team asked me to be the product owner. I work a full-time job and have about an hour a day. List in points what this role requires of me each week and what I can delegate, so I do not become a bottleneck.",
+      "dlaczego": "You give your time, so the plan is realistic."
+    },
+    {
+      "slabo": "Write me a product owner job description.",
+      "lepiej": "I run a small service company and I want to name a product owner on my side for a project with a software company. Write a short description of the role in 6 points that I can show an employee: what they are responsible for and which decisions they make alone.",
+      "dlaczego": "It is clear who it is for and in what form, so the text is ready to use."
+    }
+  ],
+  "glebiej": []
+}

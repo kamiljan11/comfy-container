@@ -1,0 +1,22 @@
+{
+  "slug": "najmniejsze-uprawnienia",
+  "haslo": "principle of least privilege",
+  "inaczej": ["least privilege", "PoLP"],
+  "krotko": "Every person and program gets only as much access as they need for their job.",
+  "dluzej": "An intern does not get the key to the cash register, and a program that sends emails does not need to see the customer database. If something is taken over, the damage is limited. Network isolation is part of this too: servers talk only to those they have to.",
+  "poCo": "When you ask for access to a system, you ask for a specific scope, not “give me admin.” With AI, you limit what the agent can reach.",
+  "przyAi": "An AI agent with full access can delete or send more than you intended. Give it access only to the folder or account needed for the task, and preferably read-only.",
+  "prompty": [
+    {
+      "slabo": "Give the agent access to everything.",
+      "lepiej": "I want an AI agent to help with my project, but I'm worried about the data. Give it access only to the project folder and read-only access to the test database, with no write access on production. List in a table what permissions it got and why, so I can check them.",
+      "dlaczego": "A list of permissions with reasons is easy to verify."
+    },
+    {
+      "slabo": "Does the company have too many admin accounts?",
+      "lepiej": "I own a company with ten employees and I suspect too many have administrator rights. Propose a way to review them: how to collect the list of accounts, what to ask about each one, and who can lose access or have it limited to one system. Answer in five steps.",
+      "dlaczego": "You get a review process, not a general slogan about security."
+    }
+  ],
+  "glebiej": []
+}

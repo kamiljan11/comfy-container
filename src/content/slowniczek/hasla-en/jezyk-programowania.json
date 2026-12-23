@@ -1,0 +1,30 @@
+{
+  "slug": "jezyk-programowania",
+  "haslo": "programming language",
+  "krotko": "A set of strict rules for writing instructions to a computer so it does exactly what you want.",
+  "dluzej": "A computer cannot handle everyday English, because the same sentence can be read in several ways. A programming language has fixed words and rules of writing, and each instruction has exactly one meaning. Languages differ in purpose and style: some are used mainly for websites, others for phone apps, others for working with data. The same result can often be written in several of them.",
+  "poCo": "When AI asks which language to write a program in, you know it is a choice with consequences (who will maintain it, where it will run), and you can ask why that one.",
+  "przyAi": "AI can write in many languages and usually picks one on its own. Name the language in your request if the program has to fit an existing project or someone will maintain it, because changing later costs money.",
+  "prompty": [
+    {
+      "slabo": "Which language should I pick?",
+      "lepiej": "I own a small renovation company and want to commission a quoting program that four people will use in a browser and on a phone. Compare, in simple words, three programming languages that programs like this are usually built in. For each, say how easy it is to find someone to maintain the program and what might make it harder to grow. At the end, recommend one and explain why.",
+      "dlaczego": "You describe your situation and ask for a comparison with a reason, so you get a decision, not a list of names."
+    },
+    {
+      "slabo": "Is this language any good?",
+      "lepiej": "A software company proposed building my shop in a language I don't know. Prepare a list of questions for the contractor that will help me judge this choice: how easy it is to find other developers, what happens if the contractor drops out, what the limitations are. If you don't have solid data about the market, say so plainly. I will print the list for the meeting.",
+      "dlaczego": "You ask for questions and for an admission of missing data, so you get meeting material without invented statistics."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Some languages require you to describe what kind of data you use and check it before the program runs (Java, TypeScript). In others (Python, JavaScript), some mistakes only show up in the running program."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Choosing a language means choosing an ecosystem: available libraries, tools, the job market for developers and how the program is run. Changing the language of a working system usually means rewriting it."
+    }
+  ]
+}

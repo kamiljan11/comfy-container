@@ -1,0 +1,22 @@
+{
+  "slug": "e-mail-transakcyjny",
+  "haslo": "transactional email",
+  "inaczej": ["triggered email", "automated email"],
+  "krotko": "An automated message sent after a user's action, such as an order confirmation or a link to change a password.",
+  "dluzej": "A system sends such an email when someone has done something: placed an order, created an account, asked for a password reset. It differs from a newsletter, which goes to many people at once. For the emails to reach inboxes and not spam, they are usually sent through a specialized service, for example Resend or SendGrid, and records (SPF, DKIM) are added in the domain settings to confirm that you have the right to send on its behalf.",
+  "poCo": "You understand why a shop or a sign-up needs a separate email service and why the sender domain has to be configured.",
+  "przyAi": "Ask the AI to add transactional emails, but say outright which events trigger them and what content they should have. Also ask what happens if sending fails, so the customer is not left without a password link.",
+  "prompty": [
+    {
+      "slabo": "Add emails to the shop.",
+      "lepiej": "I run a small shop on custom-built software. I want a customer to get an order confirmation after a purchase, and a link to change the password after a reset request. Suggest a service for transactional email, describe what to configure for the domain and say what to do when sending fails. Answer briefly, as a bulleted list.",
+      "dlaczego": "You name the events and ask for a fallback plan, so the solution covers errors too."
+    },
+    {
+      "slabo": "Emails go to spam.",
+      "lepiej": "Order confirmation emails sent from my shop land in customers' spam. I send through a transactional email service from my own domain. List in order what to check in the domain settings and in the service panel, and say how to read the result of a deliverability test.",
+      "dlaczego": "You give the way of sending, so the list is about domain configuration, not general advice."
+    }
+  ],
+  "glebiej": []
+}

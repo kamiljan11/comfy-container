@@ -1,0 +1,26 @@
+{
+  "slug": "kotlin",
+  "haslo": "Kotlin",
+  "krotko": "A programming language Google supports as one of the main ones for Android apps, also used on servers.",
+  "dluzej": "Kotlin was created at JetBrains and runs on the Java virtual machine, so it can use code written in Java. It is more concise than Java and has built-in protection against the common null value error (the null pointer error). It is used on the server, and with Kotlin Multiplatform part of the code can be shared between Android, iPhone and the server.",
+  "poCo": "When a contractor quotes for a “native Android app”, it usually means Kotlin, so you know what to expect and what to ask.",
+  "przyAi": "AI will write the screens and logic of an Android app in Kotlin, but building and testing it needs separate tools. Ask for code that follows current Android style, because older patterns in AI answers are a common problem.",
+  "prompty": [
+    {
+      "slabo": "Write an Android app.",
+      "lepiej": "I own a small gym and want a simple Android app for booking classes. I don't program. Suggest how to build a trial version in Kotlin with AI: which program to install, how to run the app on a phone and what most often causes trouble along the way. At the end, say when it is worth handing the project to professionals and why.",
+      "dlaczego": "You give the goal and your level and ask where solo work ends, so the plan is realistic."
+    },
+    {
+      "slabo": "Kotlin or Java?",
+      "lepiej": "We have an old Android app in Java, and the contractor proposes writing new features in Kotlin. Explain whether both languages can work in one project, what the pros and risks of such a mix are and how it affects maintenance costs. I am the person ordering the work, so prepare three questions for the contractor.",
+      "dlaczego": "You describe the state of the project and your role, so you get concrete questions and not a general comparison."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Coroutines make it convenient to write code that waits for the network or a database without blocking the rest of the program."
+    }
+  ]
+}

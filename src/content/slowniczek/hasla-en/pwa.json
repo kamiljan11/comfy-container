@@ -1,0 +1,27 @@
+{
+  "slug": "pwa",
+  "haslo": "PWA",
+  "inaczej": ["Progressive Web App"],
+  "krotko": "A website you can install on your phone and use like an app.",
+  "dluzej": "PWA stands for Progressive Web App. It looks and works like an app: it has an icon on your screen, opens without the browser bar and can show notifications. You do not have to download it from a store. Its abilities can be more limited than those of a native app, though.",
+  "poCo": "When you need something on a phone and do not want the cost of store apps, you ask whether a PWA is enough.",
+  "przyAi": "Asking for a phone app does not have to end with a store app. Ask about a PWA: a site installed on the phone's screen, usually simpler to build, but with less access to the phone's features.",
+  "prompty": [
+    {
+      "slabo": "I want a phone app.",
+      "lepiej": "I run a hair salon and customers book appointments through the website. I'm wondering whether a PWA is enough or whether I need a store app. Compare the two options in a table: cost, time, notifications, offline access. Then say in three sentences which one you recommend at my scale.",
+      "dlaczego": "You give the scale and the criteria, so the recommendation is justified."
+    },
+    {
+      "slabo": "Make it work like an app.",
+      "lepiej": "We have a site built in React and we want customers to be able to add it to their home screen and use it without internet. Add a manifest and a service worker, take care of the icon and an offline start for the home page. List what to check on iPhone and on Android.",
+      "dlaczego": "The goal and the platforms are clear, so the changes have the right scope."
+    },
+    {
+      "slabo": "Does this have to go in the store?",
+      "lepiej": "A client asks whether a PWA has to be published in the App Store and Google Play. Explain in plain language how people install it and what is missing compared to a store app. Make a list of three drawbacks and three advantages so I can present it to the client.",
+      "dlaczego": "You name who the answer is for, so the list is ready for the conversation."
+    }
+  ],
+  "glebiej": []
+}

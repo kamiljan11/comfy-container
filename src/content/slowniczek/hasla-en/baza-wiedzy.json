@@ -1,0 +1,22 @@
+{
+  "slug": "baza-wiedzy",
+  "haslo": "knowledge base",
+  "inaczej": ["FAQ", "help center"],
+  "krotko": "An organized collection of articles and answers that people or a chatbot use.",
+  "dluzej": "A knowledge base is texts gathered so they can be searched: questions and answers, instructions, terms and conditions. For people it is often a page of help articles. A chatbot can use the same collection: it is usually split into passages and searched with RAG, and the passages found go to the AI together with the question. The quality of the answers depends on the content: an outdated or contradictory document gives a wrong answer.",
+  "poCo": "You know that behind a good chatbot there is an organized, current knowledge base, and that you are responsible for its content.",
+  "przyAi": "Before you ask for a chatbot over your documents, put them in order: one topic per article, a current date, no contradictory versions. Ask AI to review the documents for gaps and contradictions.",
+  "prompty": [
+    {
+      "slabo": "Make a chatbot for the FAQ.",
+      "lepiej": "I run a hair salon and customers often ask about prices, hours and the rules for canceling appointments. I have this in three different files. Help me combine it into one knowledge base for a chatbot: propose a structure of articles, point out contradictions and gaps in the text I will paste below, and ask me questions if something is missing.",
+      "dlaczego": "You give the business and the sources, and the request for contradictions and questions gives you a base that is ready for a chatbot."
+    },
+    {
+      "slabo": "The chatbot gives old prices.",
+      "lepiej": "Our chatbot answers from the knowledge base, but it gives old prices because both versions of the price list are in the documents. Describe how to organize the base so the bot sees only current information, and how to review it regularly. List three rules the team should follow when adding articles.",
+      "dlaczego": "You ask for a process for the team, not just a one-time fix."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "iteracja",
+  "haslo": "iteration",
+  "krotko": "One round: you make a version, look at it, fix it and make the next one.",
+  "dluzej": "In projects, it is a short stage of work that ends with something you can look at. In a conversation with AI, it is the next version of the instruction or the answer, improved based on what came out. The point is that you do not have to get it right the first time.",
+  "poCo": "You know that the first AI answer is only the start and that corrections are a normal part of the work. In a project, you know that after each iteration you can change something before the cost grows.",
+  "przyAi": "Treat the first AI answer as a draft. Judge it, say what to change and ask for the next version. That way you get what you really wanted, not the first thing the AI guessed.",
+  "prompty": [
+    {
+      "slabo": "Write a post about the new collection.",
+      "lepiej": "I run a small ceramics shop and I need an Instagram post about the new collection. Write a first version in 3 sentences, and then ask me what to fix, because we will iterate. I want a warm, simple tone.",
+      "dlaczego": "You tell the AI this is the start of the work, so you get a version to improve."
+    },
+    {
+      "slabo": "Fix this post.",
+      "lepiej": "Below I paste the version of the post I got. Make the next iteration: shorten it to 2 sentences, keep the price and add one question for the customers. Tell me what you changed so I can judge the change.",
+      "dlaczego": "Specific changes and a request to describe them make further corrections easier."
+    }
+  ],
+  "glebiej": []
+}

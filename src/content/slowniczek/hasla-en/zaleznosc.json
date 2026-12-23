@@ -1,0 +1,31 @@
+{
+  "slug": "zaleznosc",
+  "haslo": "dependency",
+  "inaczej": ["package dependency"],
+  "krotko": "Someone else's ready-made code package that your program needs to work, downloaded by a package manager.",
+  "dluzej": "A program is rarely built from scratch. It uses ready-made packages, for example for handling dates or payments, and a package manager (npm, pip) downloads them from a public registry according to a list kept in the project. Each package has dependencies of its own, so the list can grow to hundreds of items. You save work. The price is someone else's code in your program: it may have bugs, stop being maintained or change its license.",
+  "poCo": "You understand why AI installs packages, and you know it is worth asking why a given package is needed before it goes into the project.",
+  "przyAi": "AI often adds ready-made packages, even outdated or suspicious ones. Ask why each one is needed and check that it comes from a trustworthy source.",
+  "prompty": [
+    {
+      "slabo": "Install whatever is needed.",
+      "lepiej": "I'm using AI to build a simple page with a newsletter signup form. Before you add a new package, tell me what problem it solves, whether it can be done without it, and whether it is popular and actively maintained. I want as few third-party packages as possible, because I'll have to keep them updated.",
+      "dlaczego": "You ask for a reason for every package, so the list of dependencies stays short."
+    },
+    {
+      "slabo": "Is this safe?",
+      "lepiej": "I got a project from a team and the file listing its packages has several dozen. I'm not a developer. Explain how to check whether any of them has a known security hole or has been abandoned, and which command does that. I want the result as a short list: package, problem, what to do.",
+      "dlaczego": "You say where the project came from and what shape the result should have, so you get a list you can act on."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Each package pulls in dependencies of its own (transitive ones). A lock file records their exact versions, scanners look for known vulnerabilities, and in supply chain attacks someone impersonates a popular package or takes it over."
+    },
+    {
+      "poziom": 3,
+      "tekst": "AI sometimes gives the name of a package that does not exist. Someone can register that name with malicious code, so check the name in the registry before you install."
+    }
+  ]
+}

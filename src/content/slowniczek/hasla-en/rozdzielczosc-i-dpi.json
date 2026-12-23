@@ -1,0 +1,27 @@
+{
+  "slug": "rozdzielczosc-i-dpi",
+  "haslo": "resolution and DPI",
+  "inaczej": ["image resolution", "DPI", "PPI"],
+  "krotko": "Resolution is the number of pixels in an image, and DPI (more precisely PPI) says how many of them fall on one inch of a print.",
+  "dluzej": "An image is made of tiny colored dots, pixels. Resolution gives their number, e.g. 1920 by 1080. In printing, what counts is how many dots fall on an inch of paper (about 2.5 cm), which is DPI. The more, the sharper the print. For print, the usual target is about 300 DPI, and for a screen less is enough. Raising the DPI in a file does not add detail the photo does not contain.",
+  "poCo": "You know whether a photo or an AI image is good enough for print, and what to ask the print shop.",
+  "przyAi": "An image from an AI generator has a specific number of pixels. Before you order a poster, check it and ask whether it is enough for the chosen size. AI upscaling invents added detail, so look at the result before printing.",
+  "prompty": [
+    {
+      "slabo": "Will this do for print?",
+      "lepiej": "I generated an image in AI for an A3 poster. It is 1024 by 1024 pixels. I own a small shop and I don't know graphics. Explain whether this file is enough for printing at that size, work it out step by step and suggest what to do if not.",
+      "dlaczego": "You give the size and the file dimensions, so AI calculates and offers a solution."
+    },
+    {
+      "slabo": "How big should the photo on the site be?",
+      "lepiej": "I'm building a simple one-page business site and adding photos from my phone that are several megabytes. The site loads slowly. Explain what resolution and file size photos on a site should have, and what for print. Add two simple rules I can stick to.",
+      "dlaczego": "You separate screen from print, so you get separate recommendations for each use."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "The number of pixels you need is the print size in inches times the DPI. A width of 10 inches at 300 DPI is 3000 pixels."
+    }
+  ]
+}

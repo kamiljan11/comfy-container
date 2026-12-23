@@ -1,0 +1,26 @@
+{
+  "slug": "content-marketing",
+  "haslo": "content marketing",
+  "krotko": "Attracting customers with content that is useful to them, such as guides, blog posts and videos, instead of ads alone.",
+  "dluzej": "Instead of paying every time an ad is shown, a company publishes material that answers customers' questions: a guide, a comparison, a video, a recurring email to readers. When someone searches Google for an answer and lands on your text, they get to know the company before they buy anything. Results come more slowly than with paid ads, but the content stays on the site and can work for months. It takes regularity, knowing what customers ask, and an idea of what to do with the reader next.",
+  "poCo": "You understand why agencies suggest a blog, and why it is worth writing about what you know and not only advertising a service.",
+  "przyAi": "AI shortens the path from idea to draft, so it is easy to produce a lot of weak text. Give it your own experience and facts about customers, so the text does not sound like everyone else's.",
+  "prompty": [
+    {
+      "slabo": "Write a blog post.",
+      "lepiej": "I run a carpentry shop in a small city in southern Poland and make custom furniture. Customers most often ask how long a built-in wardrobe takes and what the price depends on. Propose a plan for the month: four blog post topics, each answering one real customer question, with one sentence on what the reader will take away and what action to invite them to.",
+      "dlaczego": "You base the plan on real customer questions, so the topics are useful."
+    },
+    {
+      "slabo": "Give me content ideas.",
+      "lepiej": "I'm a financial advisor for families. I want to build trust before the first meeting, and I have half an hour a week to write. Point to three forms of content that make sense with that much time (for example a short post, an email, a video) and justify the choice. For each, give a sample title and a simple measure to check whether it works, without special tools.",
+      "dlaczego": "You state the goal and the time, so the recommendation is tailored and checkable."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Content is grouped around topics and tied together with internal links, so that the search engine and the reader can see what matters."
+    }
+  ]
+}

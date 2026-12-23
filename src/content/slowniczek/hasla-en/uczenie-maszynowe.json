@@ -1,0 +1,22 @@
+{
+  "slug": "uczenie-maszynowe",
+  "haslo": "machine learning",
+  "inaczej": ["ML"],
+  "krotko": "Programs learn from examples instead of getting every rule from a programmer.",
+  "dluzej": "Instead of writing “if the email contains this word, it is spam”, you show the program thousands of emails labeled as spam or not. The program finds patterns on its own and then recognizes new ones. Machine learning is a part of AI, and the models behind chatbots are an advanced form of it.",
+  "poCo": "You understand that the quality of AI depends on the examples it learned from, so bad data gives bad results.",
+  "przyAi": "AI systems learn patterns from examples, so their answers reflect that data, including its gaps and errors. When you order a solution, ask what data the model was trained on.",
+  "prompty": [
+    {
+      "slabo": "How does it learn?",
+      "lepiej": "I want to sort emails in my company automatically into urgent and ordinary. Using this example, explain how machine learning works: what I would have to prepare, roughly how many examples are needed and why mistakes will happen. In plain language, in at most 8 sentences.",
+      "dlaczego": "An example from your own company makes the explanation concrete."
+    },
+    {
+      "slabo": "How is it different from an ordinary program?",
+      "lepiej": "I am talking to a programmer who says my problem needs machine learning. Tell me how to recognize when ordinary rules are enough and when you have to learn from data. Add three questions I should ask him about the data and about how we will check the quality. In bullet points.",
+      "dlaczego": "You ask for criteria and for questions you can use in the meeting."
+    }
+  ],
+  "glebiej": []
+}

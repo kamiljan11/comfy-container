@@ -1,0 +1,22 @@
+{
+  "slug": "saas",
+  "haslo": "SaaS",
+  "inaczej": ["software as a service", "cloud software", "subscription software"],
+  "krotko": "A program you pay a subscription for and use over the internet, usually in a browser, with nothing to install.",
+  "dluzej": "You do not buy the program once and for all, you rent access every month or year. The provider keeps the servers and updates running. Example: an invoicing system you reach after logging in.",
+  "poCo": "You count the cost over years, not one invoice. You also ask what happens to your data when you stop paying.",
+  "przyAi": "Many AI tools are SaaS, so what you type into them goes to the provider's servers. Before choosing, check what happens to your data, what use costs over years and how you can export it.",
+  "prompty": [
+    {
+      "slabo": "Is it worth it?",
+      "lepiej": "I am wondering whether to pay a subscription for a ready-made SaaS program for handling orders, or to commission my own app. Compare the cost of the subscription after three years with the cost of commissioning and maintaining my own app. Give the assumptions separately so I can change them, and show the result in a table.",
+      "dlaczego": "A comparison over time with explicit assumptions shows the real cost."
+    },
+    {
+      "slabo": "What if I cancel?",
+      "lepiej": "I am considering a SaaS subscription and I want to know what happens to my data if I cancel. Write questions for the provider: can I export my data, in what format, and how long it is kept after cancellation. Questions in bullet points, in plain language.",
+      "dlaczego": "Questions about leaving, asked before you buy, protect you from vendor lock-in."
+    }
+  ],
+  "glebiej": []
+}

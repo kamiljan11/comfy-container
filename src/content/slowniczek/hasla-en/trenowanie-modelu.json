@@ -1,0 +1,22 @@
+{
+  "slug": "trenowanie-modelu",
+  "haslo": "model training",
+  "inaczej": ["AI model training"],
+  "krotko": "The stage where a model learns language from a huge amount of text, before it ever reaches you.",
+  "dluzej": "First the model reads enormous amounts of text and learns to predict which piece of text fits next (this is pretraining). Then it gets extra lessons on how to answer helpfully and safely (post-training). After that the model is ready. During an ordinary conversation it does not learn new things. It sees only what is in that conversation.",
+  "poCo": "You understand why a model does not know the latest events and why you have to give it the information it needs in the conversation. Check the privacy settings of your own chat separately.",
+  "przyAi": "The model learned from text from a certain period, so it does not know what happened later, and it does not know your documents. That is why you paste the information you need into the conversation, and check the settings for whether your chats are used for training.",
+  "prompty": [
+    {
+      "slabo": "How do you know that?",
+      "lepiej": "I am asking because I want to judge how far I can trust you when writing a letter to a government office. Explain in plain language how you were trained: from what and up to when. Also tell me what kinds of information may be outdated or wrong in your answers, so I know what to check myself. At most 6 sentences.",
+      "dlaczego": "You give the reason for the question, so the answer covers what you actually care about."
+    },
+    {
+      "slabo": "Does AI learn from my conversation?",
+      "lepiej": "I am pasting data from my small business into this chat and I want to know what happens to it. Explain how training a model differs from an ordinary conversation with it. Then tell me what to check in the privacy settings of my tool, and list in bullet points which data I had better not paste.",
+      "dlaczego": "You ask for a distinction between two concepts and for a concrete list of steps."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "shadow-ai",
+  "haslo": "shadow AI",
+  "inaczej": ["unsanctioned AI use", "AI outside company control", "shadow IT with AI"],
+  "krotko": "Employees using AI tools that the company does not know about and does not control.",
+  "dluzej": "When a company does not provide an approved tool, people reach for their own account in a free chat and paste contracts, customer lists or pieces of code into it. The data leaves the company without the knowledge of the IT department or the legal team. It usually comes from convenience, not from ill will. In many free services the provider may use conversations to improve its models, depending on the settings and the terms.",
+  "poCo": "You know what you may and may not paste into a chat on a personal account, and you can ask the company for an official tool.",
+  "przyAi": "Before you paste anything from work into a chat, check the company rules and your account settings. Ask which tool is approved. If there is none, instead of hiding your use of AI, ask for clear rules.",
+  "prompty": [
+    {
+      "slabo": "Summarize this contract.",
+      "lepiej": "I work at a small company and I want to summarize a customer contract with AI. Before I paste the text, tell me which data I should remove or replace with placeholders (names, amounts, addresses) so that I do not reveal anything confidential in a chat on my personal account. Then show me how to prepare the version to paste.",
+      "dlaczego": "You first ask for rules to protect the data, and only then for the summary."
+    },
+    {
+      "slabo": "Write an AI policy for the company.",
+      "lepiej": "I own a company with ten employees and I see people using AI chats on personal accounts. Write a one-page set of rules: what may be pasted, what may not, which tool is approved and whom to ask when in doubt. The tone should be calm, without scaring anyone, because I want people to follow it.",
+      "dlaczego": "You describe the company, the goal and the tone, so the document is useful and not only a list of bans."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Company versions of AI tools usually have separate terms on data. Check the contract to see whether conversations are used to train models."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Control covers an inventory of the tools in use, restrictions at the network and account level, and a data processing agreement with the provider."
+    }
+  ]
+}

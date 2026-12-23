@@ -1,0 +1,31 @@
+{
+  "slug": "dezinformacja",
+  "haslo": "disinformation",
+  "inaczej": ["fake news"],
+  "krotko": "Deliberately false information spread to mislead people.",
+  "dluzej": "Disinformation is made-up or manipulated content put into circulation with the intent to deceive its audience. When someone passes on a falsehood in good faith because they were mistaken, it is called misinformation, and “fake news” is the everyday name for false reports. AI has lowered the cost: a faked photo or voice, or a convincing-sounding text, can be made in a few minutes.",
+  "poCo": "You know that a polished, confident message does not prove truth, and you check the source before passing something on.",
+  "przyAi": "AI can help with checking, but it also makes things up and writes persuasively. When you ask it for facts, have it give sources and check them yourself. Be careful with images and recordings that fit a claim “too well.”",
+  "prompty": [
+    {
+      "slabo": "Is this true?",
+      "lepiej": "I got a message in a group chat about a supposed change in the rules, pasted below. I want to know if it could be a fake before I pass it on to my family. Point out what makes it suspicious (no source, emotional language, pressure to hurry) and tell me where I can check it myself in official sources. Do not decide for me if you are not sure.",
+      "dlaczego": "You ask for warning signs and places to check, and the AI does not have to pretend it knows the answer."
+    },
+    {
+      "slabo": "Write a post saying this works.",
+      "lepiej": "I run the website of a local association and want to write a post about a new campaign. Use only the facts I give below, and mark the places where I am missing a date or a number instead of guessing. The post should be about 800 characters, in a calm tone. That way we will not publish anything we cannot confirm.",
+      "dlaczego": "You limit the AI to the given facts, so it does not add a convincing invention."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "For content on a website or in an app, labeling AI-generated content and moderating reports become important."
+    },
+    {
+      "poziom": 3,
+      "tekst": "AI systems are worth testing for false content slipped into their sources. What helps is showing sources next to the answer, separate fact-checking and a record of where the model got its data."
+    }
+  ]
+}

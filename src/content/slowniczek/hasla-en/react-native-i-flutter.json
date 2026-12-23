@@ -1,0 +1,27 @@
+{
+  "slug": "react-native-i-flutter",
+  "haslo": "React Native and Flutter",
+  "inaczej": ["RN", "cross-platform framework"],
+  "krotko": "Two popular tools for writing one app that runs on both iPhone and Android.",
+  "dluzej": "React Native was created at Facebook (now Meta), and you write the app in JavaScript or TypeScript. It shows the system's own components, so buttons look like those of each system. Flutter comes from Google, uses the Dart language and draws the whole screen with its own engine, so it looks the same on both systems. In both cases most of the code is shared. Sometimes, though, you have to add a separate piece for one system, for example to handle an unusual sensor.",
+  "poCo": "You know what “one app for two systems” means in an offer, and you can ask the contractor about the chosen technology.",
+  "przyAi": "When you ask AI for a mobile app, say whether it has to run on both systems. AI may then suggest one of these tools, and you ask who will develop it later, because maintenance cost depends on that.",
+  "prompty": [
+    {
+      "slabo": "Make a phone app.",
+      "lepiej": "I run a gym and I want an app where customers sign up for classes. I need an iPhone and an Android version, and the budget is limited. Compare React Native and Flutter on cost, how easy it is to find a developer and limitations. At the end, tell me what to ask the company that is sending me an offer.",
+      "dlaczego": "You give the use and the budget, so the comparison has criteria."
+    },
+    {
+      "slabo": "What does this mean in the offer?",
+      "lepiej": "I got an offer for an app written in Flutter. Explain in plain language what that means for me: will I get one app for both systems, what will maintenance cost and what happens if I want to change contractors. List three questions for the company that will show whether they know this technology well.",
+      "dlaczego": "You ask for the business impact and for questions to the contractor, not a dry definition."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "React Native uses the system's own components, so new iOS and Android elements show up sooner. Flutter draws the whole interface itself, which gives an identical look but requires recreating system elements in its own engine."
+    }
+  ]
+}

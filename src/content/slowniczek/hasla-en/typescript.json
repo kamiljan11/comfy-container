@@ -1,0 +1,26 @@
+{
+  "slug": "typescript",
+  "haslo": "TypeScript",
+  "krotko": "A programming language that is JavaScript with added types, meaning a description of what kind of data each element should accept.",
+  "dluzej": "The programmer adds a type to variables and functions, for example “this must be a number”. A special program checks this before the code runs and reports a mistake before a user sees it. Then the code is turned into plain JavaScript, which the browser or the server runs. Types do not replace tests, because they only catch mistakes in kinds of data.",
+  "poCo": "When AI builds your website in TypeScript, you know that some mistakes will be caught automatically and that the code will be easier to maintain later.",
+  "przyAi": "AI often writes in TypeScript, because types help it keep track of what data goes where. If the code does not compile, paste the type error message into the chat instead of turning the checking off.",
+  "prompty": [
+    {
+      "slabo": "Write it in JavaScript.",
+      "lepiej": "I am building an order form for a service company with AI, and it is meant to keep growing. Write it in TypeScript, with the data types for the order defined (customer, amount, deadline). The reason: I want mistakes in the data to show up during checking, not when a customer uses it. After the code, list in three bullet points what the code checks for me.",
+      "dlaczego": "You give the reason for the choice of language, so the AI fits the types to the data you care about."
+    },
+    {
+      "slabo": "It throws a type error.",
+      "lepiej": "The TypeScript compiler reports a type error in my function. I am pasting the code and the full message below. Explain what is wrong and fix it so that the types stay in place. Do not use the any type or turn off checking, because I want the check to work. At the end, tell me how to verify it.",
+      "dlaczego": "You forbid the any shortcut and give the reason, so you get a fix of the cause, not a workaround."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Types exist only until the code is turned into JavaScript, so data from outside (responses from services, forms) must also be checked while the program runs, for example with a validation library."
+    }
+  ]
+}

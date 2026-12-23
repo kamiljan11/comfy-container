@@ -1,0 +1,22 @@
+{
+  "slug": "cykl-zycia-systemu",
+  "haslo": "system life cycle",
+  "inaczej": ["system lifecycle"],
+  "krotko": "The stages of a system's life: idea, build, operation, development and shutdown.",
+  "dluzej": "A system does not end at launch. First comes analysis and design, then building and testing, then deployment, and after it upkeep and changes. In the end the system may be shut down and its data moved elsewhere. The operating stage usually lasts the longest.",
+  "poCo": "You plan the budget not only for the build but also for upkeep, development and an eventual shutdown.",
+  "przyAi": "A program built with AI is made quickly, but then it has to be maintained, updated and understood. Plan who will do that in half a year, and ask the AI for documentation before you forget how it works.",
+  "prompty": [
+    {
+      "slabo": "How much does such an app cost?",
+      "lepiej": "I'm planning to order an app for handling jobs in a small company, and I got a quote only for the build. Prepare questions for the contractor about the whole life cycle of the system: a separate yearly cost of hosting, updates and fixes, and what will happen to the data when I stop using it some day. I want to compare the offer with others, so write the questions in bullet points.",
+      "dlaczego": "You want to compare offers, so the questions cover costs after the build."
+    },
+    {
+      "slabo": "When will it be finished?",
+      "lepiej": "I'm commissioning an online shop and all I hear is “it will be ready soon.” Describe the stages from analysis to upkeep, in a table: stage, what is produced, who is responsible and what I have to provide. I want to plan my time, so use simple language.",
+      "dlaczego": "You ask for a table with a split of responsibility, so you can see your own tasks."
+    }
+  ],
+  "glebiej": []
+}

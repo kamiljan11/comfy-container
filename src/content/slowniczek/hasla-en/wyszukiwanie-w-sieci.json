@@ -1,0 +1,31 @@
+{
+  "slug": "wyszukiwanie-w-sieci",
+  "haslo": "web search",
+  "krotko": "A chat feature in which AI checks pages on the internet before it answers.",
+  "dluzej": "The model alone knows only what it learned up to a certain date. When search is on, it types the question into a search engine, reads several pages it finds, and answers based on them, usually with links. It can land on a weak source. Not every chat has this feature, and sometimes you need to turn it on in settings or ask for it in your question.",
+  "poCo": "For prices, rules, exchange rates and news, you ask for a search instead of getting an answer from the model's memory.",
+  "przyAi": "Without this feature the model answers from what it learned, so it may not know new prices or changes in the law. Turn on search for current matters and open the pages it shows.",
+  "prompty": [
+    {
+      "slabo": "How much is a monthly ticket in my city?",
+      "lepiej": "I live in Rzeszow and I want to know the current price of a monthly public transport ticket. Use web search, and give the price with a date and a link to the official operator's source. If prices differ, list them separately, in three sentences at most.",
+      "dlaczego": "You ask for a date and a source, so you can check yourself whether the price is current."
+    },
+    {
+      "slabo": "What are the new rules on leave?",
+      "lepiej": "I'm an employee and I want to know whether the rules on leave changed this year in Poland. Check it on the web, on official government sites, and give the changes with the dates they take effect and links. Separate what is certain from what is only announced. In plain language.",
+      "dlaczego": "You separate facts from announcements and demand sources, so it is easy to judge how certain it is."
+    },
+    {
+      "slabo": "Is this company trustworthy?",
+      "lepiej": "I want to order a service from a company I found online and had never heard of. Check on the web its reviews, the business register, and sites where there might be warnings. Write what you found and what you could not confirm, and include links. Do not judge whether I should trust it, just give the facts.",
+      "dlaczego": "You ask for facts with links and keep the decision for yourself."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "In an application, search is connected to the model as a tool, and the results go into the context of the conversation."
+    }
+  ]
+}

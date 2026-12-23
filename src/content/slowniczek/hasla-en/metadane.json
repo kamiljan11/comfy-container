@@ -1,0 +1,27 @@
+{
+  "slug": "metadane",
+  "haslo": "metadata",
+  "inaczej": ["data about data"],
+  "krotko": "Data about data: information describing a file, photo or page, such as author, date, size or description.",
+  "dluzej": "A file carries extra information besides its content. A photo from a phone usually contains the date and the camera model in EXIF fields, and if location saving is on, also GPS coordinates. A document has an author and a last modified date. A web page has metadata in its code, for example a title and description, which search engines and link previews on social media see. Metadata is easy to overlook, because it isn't visible in the content itself.",
+  "poCo": "You know that when you send a file, you may reveal more than the image shows, and that a page's description affects how it looks in search results.",
+  "przyAi": "When you ask AI for descriptions of pages, photos or files, you can ask for metadata too. Before you send photos or documents to a chat, check whether their hidden fields contain a location or the author's name.",
+  "prompty": [
+    {
+      "slabo": "Write a description for the page.",
+      "lepiej": "I have a website for a cleaning company in Rzeszow, and the subpage is about cleaning after renovation. Write a title (up to about 60 characters) and a description (up to about 155 characters) that will encourage a person from Rzeszow to click in search results. Use simple, specific language without exaggeration and give two variants to choose from.",
+      "dlaczego": "You give the limits, the audience and a result to choose from, so the title and description can be pasted right away."
+    },
+    {
+      "slabo": "Can I send this photo?",
+      "lepiej": "I want to publish on my website photos taken with a phone in a client's home. Explain what metadata may be hidden in them, including location, and how to remove it on an Android phone and in a simple program on a computer. Give a short list of steps I will follow before publishing.",
+      "dlaczego": "You describe the situation and the device, so the steps fit."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "In larger systems, metadata (schema, owner, refresh date) describes datasets in a data catalog. Good metadata lets tools and AI find the right dataset."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "brief",
+  "haslo": "brief",
+  "krotko": "A short description of a job for a contractor: what is to be done, why, for whom and under what conditions.",
+  "dluzej": "A good brief contains the goal, the audience, the scope, the deadline, the budget, examples you like or dislike, and how you will check the result. With it the contractor does not guess, and you have a point of reference at handover. A brief is shorter than a specification, which describes the details of how things work, and it usually comes first. The word originally means a short summary.",
+  "poCo": "You know what to prepare before talking to a contractor, so the offer matches what you need.",
+  "przyAi": "The more precisely you describe the job, the better the result, even when the contractor is an AI. The same questions (goal, audience, scope, examples and the measure of success) are a good basis for a chat prompt.",
+  "prompty": [
+    {
+      "slabo": "Write a brief.",
+      "lepiej": "I run a physiotherapy practice and I need a website with a price list and appointment booking. Write a one-page brief for a software house: goal, audience, scope, a six-week deadline, a budget of up to 15,000 PLN, and sites I like. First ask me questions about the things I did not give, and only then write the brief.",
+      "dlaczego": "You give the situation and ask for questions, so the brief is complete and contains no invented assumptions."
+    },
+    {
+      "slabo": "Is this a good brief?",
+      "lepiej": "Below I am pasting a brief I prepared for an app contractor. Assess it through the eyes of a programmer seeing it for the first time: what is unclear, what is missing, which sentences can be read two ways. Give a list of fixes starting with the most important, and rewrite the two weakest passages.",
+      "dlaczego": "You ask for an assessment from the recipient's point of view, so you get the real gaps to fill."
+    }
+  ],
+  "glebiej": []
+}

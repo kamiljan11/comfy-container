@@ -1,0 +1,31 @@
+{
+  "slug": "warunek-if-else",
+  "haslo": "if/else condition",
+  "inaczej": ["conditional", "conditional statement", "if-then"],
+  "krotko": "A rule in a program: if something is true, do one thing, otherwise do another.",
+  "dluzej": "The program checks a condition, which is a yes-or-no question, and takes one of two paths. For example: if the cart is over 200 PLN, shipping is free, otherwise you pay for it. Conditions can be placed one after another and joined with “and” and “or”. Automation tools usually offer the same thing as a panel of rules, often under a different name.",
+  "poCo": "You can describe a rule so it can become code or an automation: which conditions, what result, and what to do when nothing matches.",
+  "przyAi": "AI turns rules into code well, as long as you give it every case, including “otherwise”. When you read the AI's explanation of the logic, check that edge values, such as exactly 200 PLN, land where you want them.",
+  "prompty": [
+    {
+      "slabo": "Make a discount for regular customers.",
+      "lepiej": "I run a coffee shop and want to apply a discount in the cart automatically. Rules: a customer with an account and at least three orders gets 10 percent, everyone else gets nothing. Write this as an if/else condition and list the edge cases, for example exactly three orders or no account. Show the list of cases first, then the code.",
+      "dlaczego": "You give the rules and ask for edge cases, so nothing is left to guesswork."
+    },
+    {
+      "slabo": "What does this code do?",
+      "lepiej": "I'm not a programmer, I run an accounting firm. I'm pasting a piece of code from our request form and I want to understand what conditions it has. Describe each “if” in a plain sentence, as a list: when it triggers and what happens then. At the end, say whether there is a case the code does not handle.",
+      "dlaczego": "You ask for plain sentences and for gaps, so you get understanding and a check at once."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Conditions can be nested and combined with operators (and, or, not). There is also a short form, the conditional operator, and a switch statement for choosing among many options."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Large trees of conditions are hard to test and maintain. Rules that change often are moved out of the code into data or into a separate rules engine."
+    }
+  ]
+}

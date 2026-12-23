@@ -1,0 +1,22 @@
+{
+  "slug": "wsparcie-powdrozeniowe",
+  "haslo": "post-launch support",
+  "inaczej": ["post-go-live support", "hypercare", "post-implementation support"],
+  "krotko": "The agreed care a contractor gives a program after it goes into use: bug fixes, help and often small changes.",
+  "dluzej": "After launch, things appear that did not show up in testing: real data, other browsers, unusual behavior by people. Post-launch support is the period, often several weeks or months, in which the contractor responds to reports. In the offer, check the scope (bugs only, or small changes too), the response time, the reporting channel, the price after the period ends, and whether it is the same as a warranty.",
+  "poCo": "You read a support clause as an agreement on scope and response time, not as a general assurance.",
+  "przyAi": "If the contractor writes code with AI, ask whether support covers fixes in such code and who knows it well enough to make them. Documentation helps both the maintainer and the model you will ask to make a change.",
+  "prompty": [
+    {
+      "slabo": "Is this support okay?",
+      "lepiej": "I got an offer with three months of post-launch support included in the price. I run a small service business and I don't know IT. Prepare a list of questions for the contractor about scope, response time, reporting channel, what happens after three months and how this differs from a warranty. For each question, write in one sentence why it matters.",
+      "dlaczego": "You describe your situation and ask for the reason behind each question, so you understand the answers."
+    },
+    {
+      "slabo": "Write a support clause.",
+      "lepiej": "I'm ordering an app for a team of a dozen people. Help me word a draft support clause for after launch: period, scope, response time for critical and ordinary bugs, who may report, and the price after the period ends. Use plain language. Point out the places a lawyer must check.",
+      "dlaczego": "You ask for ready-made wording with the places to check marked, so you have a basis for the conversation."
+    }
+  ],
+  "glebiej": []
+}

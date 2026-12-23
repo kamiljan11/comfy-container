@@ -1,0 +1,22 @@
+{
+  "slug": "odnowienie-domeny",
+  "haslo": "domain renewal",
+  "inaczej": ["domain registration extension", "domain registration renewal"],
+  "krotko": "Extending the registration of a site address for the next period, for a fee, so that the address stays yours.",
+  "dluzej": "A domain is rented for a set time, usually a year or longer. When the term passes without payment, the site and the email at that address usually stop working soon after. After some time the address can return to the pool and someone else can buy it. That is why it matters who is listed as the owner and to whose email the registrar sends reminders.",
+  "poCo": "You know to check in the contract with an agency whom the domain is registered to, and to set a reminder for the deadline.",
+  "przyAi": "AI does not know when your domain expires and will not pay for it for you. Ask for a list of things to write down (date, account, email) and put it in your calendar.",
+  "prompty": [
+    {
+      "slabo": "My domain expired.",
+      "lepiej": "My company site's address expired a week ago, and the site and email do not work. The domain was registered by an agency we no longer work with. Write which steps to take in order, what to ask the agency and the registrar, and how to find out whether the address can still be recovered. Plain language.",
+      "dlaczego": "The description with the agency shows the biggest problem, which is who the owner is."
+    },
+    {
+      "slabo": "Write the rules into the contract.",
+      "lepiej": "I'm ordering a site from a software company. Write a short clause for the contract saying that the domain is to be registered to my company and that I have access to the registrar's control panel. Add two notes on what else to ask about when taking over the site. In plain English, not legalese.",
+      "dlaczego": "Naming the purpose of the clause gives you text that you can show the contractor."
+    }
+  ],
+  "glebiej": []
+}

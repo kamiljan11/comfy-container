@@ -1,0 +1,27 @@
+{
+  "slug": "yagni",
+  "haslo": "YAGNI",
+  "inaczej": ["You Aren't Gonna Need It"],
+  "krotko": "Don't write code for later: add only what you need now.",
+  "dluzej": "Short for “You Aren't Gonna Need It.” AI likes to add features, settings and extra layers in case they come in handy someday. Every such piece then has to be maintained, tested and understood.",
+  "poCo": "You make sure the AI does what you asked for. Less code means fewer places where something can break, and cheaper changes.",
+  "przyAi": "AI often adds features and solutions you did not ask for. State the scope clearly and tell it to add only what is needed now, because every unnecessary piece has to be checked and maintained later.",
+  "prompty": [
+    {
+      "slabo": "Add everything that might be useful.",
+      "lepiej": "I'm building an order management app with AI and I'm tempted to add roles, reports and integrations right away. Judge this with the YAGNI rule: which of these are needed today and which are for later. Give it in a table, and for each one write what happens if I add it later.",
+      "dlaczego": "You ask what postponing would cost, so the decision rests on facts."
+    },
+    {
+      "slabo": "This code is too complicated.",
+      "lepiej": "The AI wrote me an order-saving function with three layers of abstraction, though we have only one payment method. I'm pasting it below. Simplify it following YAGNI, keeping only what is needed now. List what you removed and how easy it would be to add back when needed.",
+      "dlaczego": "You ask for a list of removals and a way back, so the simplifying carries no risk."
+    },
+    {
+      "slabo": "Is this feature needed?",
+      "lepiej": "The team proposes adding export to five formats, though customers asked for one. Judge this with the YAGNI rule and write two questions I should ask the team before we agree the rest is needed. Answer in four sentences, no sarcasm.",
+      "dlaczego": "You ask for questions for the team, so the conversation stays factual and calm."
+    }
+  ],
+  "glebiej": []
+}

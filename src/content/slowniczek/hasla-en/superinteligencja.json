@@ -1,0 +1,27 @@
+{
+  "slug": "superinteligencja",
+  "haslo": "superintelligence",
+  "inaczej": ["artificial superintelligence", "ASI"],
+  "krotko": "A hypothetical AI that would think better than the most gifted humans in nearly every important field.",
+  "dluzej": "Superintelligence (ASI) is an idea from discussions about the future of AI: a system that beats humans not at one task, like chess, but across nearly the whole range of thinking. It does not exist today, and nobody knows if or when it will. It is described as the next step after AGI, an AI that matches humans across a wide range of tasks. AI company leaders like to talk about it, and critics point out that these are statements about the future, not established facts.",
+  "poCo": "When “superintelligence” comes up in an interview, you can tell a prediction from something that already works.",
+  "przyAi": "The chatbot you talk to today is not a superintelligence. Give it specific tasks and check the results instead of assuming it knows everything, because it still makes mistakes and invents things.",
+  "prompty": [
+    {
+      "slabo": "Will AI destroy us?",
+      "lepiej": "I am preparing a short talk for seniors at a library about what people say regarding the future of AI. In a calm tone, explain what superintelligence is, how it differs from the AI we use today, and what is fact and what is prediction. Maximum 200 words and one example from everyday life.",
+      "dlaczego": "You ask to separate facts from predictions, so the text neither scares nor promises too much."
+    },
+    {
+      "slabo": "When will superintelligence happen?",
+      "lepiej": "I am reading statements by AI company leaders about superintelligence and I do not know how to judge them. Make a summary: which predictions are being made, who makes them, what they are based on, and what the skeptics argue. Mark where you lack reliable data, because I want to write a solid note.",
+      "dlaczego": "You ask for the basis of the predictions and the skeptics' voice, so you get a picture of the debate."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "The safety debate includes the so-called alignment problem: how to make sure a very capable system acts in line with human goals."
+    }
+  ]
+}

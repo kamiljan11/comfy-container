@@ -1,0 +1,22 @@
+{
+  "slug": "nda",
+  "haslo": "NDA",
+  "inaczej": ["non-disclosure agreement", "confidentiality agreement"],
+  "krotko": "A confidentiality agreement: you promise not to reveal information that someone entrusted to you.",
+  "dluzej": "You sign it before talking about an idea, data or code. It sets out what is confidential, for how long, and what happens if you break it. It makes an open conversation with a contractor easier, but it does not guarantee that nothing will leak: it gives you grounds for a claim if it does. Check the details, for example contractual penalties, with a lawyer.",
+  "poCo": "Before you show a contractor customer data or a product plan, you set up an NDA. Also watch what you paste into an AI chat, because an NDA may forbid it.",
+  "przyAi": "Everything you paste into an AI chat goes to an outside service, and an NDA may forbid that. Before you paste a client's documents, check the terms of the agreement and the privacy settings of the tool.",
+  "prompty": [
+    {
+      "slabo": "I have to sign an NDA.",
+      "lepiej": "A software house sent me an NDA before a conversation about my project. I'm pasting its text below. Explain in plain language what it commits me to, for how long, and what is excluded from confidentiality. Point out the clauses worth asking a lawyer about. Remind me that you do not replace legal advice.",
+      "dlaczego": "You ask for an explanation and questions for a lawyer, so you do not sign blind."
+    },
+    {
+      "slabo": "Can I paste client documents into a chat?",
+      "lepiej": "I have a signed NDA with a client and I want AI to help me summarize their contract. Explain what to watch for before pasting: what my confidentiality clause says, how a chat processes data and how to anonymize names. As a list, six points at most.",
+      "dlaczego": "You ask about the risk before pasting, so you protect the client and yourself."
+    }
+  ],
+  "glebiej": []
+}

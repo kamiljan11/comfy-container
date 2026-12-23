@@ -1,0 +1,21 @@
+{
+  "slug": "vendor-lock-in",
+  "haslo": "vendor lock-in",
+  "krotko": "A situation where switching providers costs so much that you are practically stuck.",
+  "dluzej": "The more your system uses the unique features of one provider, the harder it is to change: data in a specific format, code written for one interface, contracts. This is not always bad, because ready-made services save time. What matters is a conscious choice and an exit plan.",
+  "poCo": "When choosing a service, you ask: how do I get my data out, and how much would moving cost?",
+  "przyAi": "When building with AI, it is easy to become dependent on one platform or one model. Ask whether you can export the data and the code, and keep the logic in a place that can be moved.",
+  "prompty": [
+    {
+      "slabo": "Let's use this platform.",
+      "lepiej": "I am a tech lead. We are considering a low-code platform for a company app. Assess the vendor lock-in risk: what would be hard to move (data, logic, users), what the cost of leaving is and what to do right now to limit it. Answer with a table with a rating of low, medium, high.",
+      "dlaczego": "You ask for an assessment and remedies, so you decide with your eyes open."
+    },
+    {
+      "slabo": "Can we change this later?",
+      "lepiej": "We are ordering an app from a software company and they chose their own platform. Write questions about the possibility of leaving: will I get the code and the data, in what format, does the code work outside their platform and how much does the handover cost. Five questions, to the point.",
+      "dlaczego": "You ask about the exit before signing, so you know the cost of changing providers up front."
+    }
+  ],
+  "glebiej": []
+}

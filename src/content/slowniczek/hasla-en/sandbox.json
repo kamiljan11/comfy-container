@@ -1,0 +1,27 @@
+{
+  "slug": "sandbox",
+  "haslo": "sandbox",
+  "inaczej": ["sandboxed environment", "isolated environment"],
+  "krotko": "An isolated place where a program, such as an AI, runs code with no access to the rest of the computer.",
+  "dluzej": "When an AI in a chat calculates in Python or draws a chart, the code usually does not run on your computer. It runs in a closed environment with its own files, a time and memory limit, and often no internet access. After the session the environment can be deleted. If the code crashes or does something silly, the damage stays in the sandbox. Isolation lowers the risk but does not remove it, and the scope of the limits depends on the product.",
+  "poCo": "You know why an AI can safely run code, and why files from such a session disappear and your own documents are not visible in it.",
+  "przyAi": "In a sandbox an AI can run code without access to your files, so a mistake costs less. An agent working directly on your computer or server has no such protection, so limit its permissions.",
+  "prompty": [
+    {
+      "slabo": "Calculate this.",
+      "lepiej": "I am pasting a file with my company's monthly costs. Run an analysis in your code environment, calculate the totals and the average for each category, and show a chart. Also show the code you ran, so I can check that the numbers are not guessed. I want the result as a table and one bar chart.",
+      "dlaczego": "You ask for the calculation by code and for the code itself, so the result can be checked."
+    },
+    {
+      "slabo": "Save it on the disk.",
+      "lepiej": "Yesterday I asked you for an Excel report and today the link to the file no longer works. Explain whether files from your code environment disappear when the session ends, and what I should do so I do not lose results: what to download right away and in what format.",
+      "dlaczego": "You ask how the environment behaves, so you learn when to download the file."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 3,
+      "tekst": "Sandboxes are built from containers, virtual machines or operating system kernel restrictions, and they differ in the strength of isolation. An agent with network access and secrets can still leak data."
+    }
+  ]
+}

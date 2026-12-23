@@ -1,0 +1,22 @@
+{
+  "slug": "use-case",
+  "haslo": "use case",
+  "inaczej": ["usage scenario"],
+  "krotko": "A description of one concrete situation in which someone uses a product to reach their goal.",
+  "dluzej": "A use case says who the user is, what they want to achieve and how their path through the program goes. For example: “an accountant uploads 40 invoices and wants to get one table”. A good use case is concrete enough that you can check whether the finished program really meets the goal. The phrase “AI for the company” is not one, because it has neither a person nor a goal.",
+  "poCo": "You can answer the question “what is your use case?” with one concrete situation instead of a generality.",
+  "przyAi": "Contractors ask about the use case because it determines what to build and how to test it. With AI it works the same way: the more concrete the description of the person, the goal and the steps, the better the result and the fewer the corrections.",
+  "prompty": [
+    {
+      "slabo": "I want a chatbot in my company.",
+      "lepiej": "I run a bike shop and every day customers ask about open service slots and tune-up prices. My use case: a customer writes on the website “when can I drop off my bike” and sees the open slots without calling. Suggest how such a chatbot could work and what you need to know about my repair service to plan it well. Ask me questions before you answer.",
+      "dlaczego": "One situation with a person, a goal and a result replaces a vague “I want a chatbot”."
+    },
+    {
+      "slabo": "What use case for AI in my office?",
+      "lepiej": "I am the office manager at an accounting firm with 8 people. We lose the most time retyping data from invoices into a spreadsheet. Give three AI use cases that could shorten this, and for each say who uses it, what goes in, what comes out and how I will know it works. Write in plain language.",
+      "dlaczego": "You ask for who, what goes in, what comes out and a measure of success, which makes a complete description."
+    }
+  ],
+  "glebiej": []
+}

@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import slwCss from "../slowniczek.css?url";
-import { mapa, SITE_URL, TITLE, ui } from "../content/slowniczek/pl";
+import { mapa as mapaPl, SITE_URL, TITLE } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { MapView } from "../components/slowniczek/MapView";
-import { NoEnglishYet, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
+import { EnglishNote } from "../components/slowniczek/EnglishNote";
+import { useDict } from "../components/slowniczek/useDict";
 import { pwaHead } from "../lib/slowniczek/pwa";
 
 /**
@@ -16,8 +18,8 @@ export const Route = createFileRoute("/slowniczek/mapa")({
   head: () => ({
     meta: [
       ...pageMeta({
-        title: mapa.metaTitle,
-        description: mapa.metaDescription,
+        title: mapaPl.metaTitle,
+        description: mapaPl.metaDescription,
         url: `${SITE_URL}/slowniczek/mapa`,
         locale: "pl_PL",
         image: `${SITE_URL}/og/slowniczek/index.jpg`,
@@ -36,13 +38,15 @@ export const Route = createFileRoute("/slowniczek/mapa")({
 
 function MapPage() {
   const { haslo } = Route.useSearch();
+  const { t } = useDict();
+  const { ui, mapa } = t;
   return (
-    <main className="slw-page" lang="pl">
-      <NoEnglishYet />
+    <main className="slw-page" lang={t.lang}>
+      <EnglishNote />
       <SlowniczekPwa />
       <div className="slw-wrap slw-entry-page">
         <p className="slw-crumbs">
-          <Link to="/slowniczek">← {ui.back}</Link> · {TITLE}
+          <Link to="/slowniczek">← {ui.back}</Link> · {t.title}
         </p>
         <h1 className="slw-head">{mapa.title}</h1>
         <p className="slw-lead">{mapa.lead}</p>

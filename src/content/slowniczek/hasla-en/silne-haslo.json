@@ -1,0 +1,31 @@
+{
+  "slug": "silne-haslo",
+  "haslo": "strong password",
+  "inaczej": ["good password", "passphrase"],
+  "krotko": "A password that is hard to guess or crack with a program, most often because it is long and not used anywhere else.",
+  "dluzej": "A password's strength comes above all from its length and from being unique. A long password, for example several random words, is hard for a program to crack and still possible to remember. A password used on many sites is dangerous, because a leak from one gives access to the others. Guidelines, for example from NIST, advise against forcing frequent changes for no reason and recommend checking passwords against lists of leaked ones.",
+  "poCo": "You know that length and a separate password for each service count, not fancy characters, and that a password manager helps.",
+  "przyAi": "Do not paste your passwords into a chat, even to “check the strength”. Ask the AI for the rules and for a pattern for a memorable phrase, but generate the actual password in a password manager.",
+  "prompty": [
+    {
+      "slabo": "Think of a password for me.",
+      "lepiej": "I want to set a new password for my email and I do not know how to come up with one. Explain what makes a password strong and describe how to build a memorable phrase from a few random words. Do not give me a ready password to use, because I do not want to use something generated in a chat. Add how to turn on two-factor authentication.",
+      "dlaczego": "You ask for a method, not a ready password, so nothing sensitive appears in the chat."
+    },
+    {
+      "slabo": "What password rules for a company?",
+      "lepiej": "I run a company with eight employees and I want to write a simple password policy. Propose five rules based on current guidelines (length, uniqueness, password manager, second factor, change after a leak) and add one sentence of reasoning to each. Write so that anyone who does not know IT can understand.",
+      "dlaczego": "You ask for a reason with every rule, so people know why to follow them."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Services should not store passwords in plain text. They save a hash, that is, the result of a one-way calculation, with added random characters (a salt), made deliberately slow so that guessing takes a long time."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Many guidelines prefer passkeys or a second factor to ever more complicated passwords."
+    }
+  ]
+}

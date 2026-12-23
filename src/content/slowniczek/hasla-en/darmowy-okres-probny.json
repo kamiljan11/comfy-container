@@ -1,0 +1,22 @@
+{
+  "slug": "darmowy-okres-probny",
+  "haslo": "free trial",
+  "inaczej": ["trial", "trial period", "trial version"],
+  "krotko": "A period in which you can use a paid service for free to see whether it suits you.",
+  "dluzej": "The provider gives access for a few days or weeks at no charge. The rules vary: sometimes you have to give card details and a fee is charged after the trial unless you cancel earlier. Sometimes the trial ends with the account being blocked. It is worth reading what happens to your data and files if you do not move to the paid version.",
+  "poCo": "You know to check, before entering a card, when and how much will be charged, and to set yourself a reminder to cancel.",
+  "przyAi": "There are many AI tools and many have a trial. Ask an AI for a list of criteria to check during the trial, so that after two weeks you have a decision, not an impression.",
+  "prompty": [
+    {
+      "slabo": "Is it worth taking this trial?",
+      "lepiej": "I'm considering a free trial of a tool for making graphics for my small shop. Write a list of things to check during the trial so that after two weeks I can decide: which tasks to do, what to compare with how I do it now, and what questions to ask about price and data. A good result is a one-page list.",
+      "dlaczego": "The goal of the trial and its length make the list lead to a decision."
+    },
+    {
+      "slabo": "How do I avoid paying too late?",
+      "lepiej": "I signed up for a free trial of a service and gave my card details. Write a short procedure: what to note down today (end date, the amount after the trial), when to set a reminder and how to check that the cancellation went through. In plain language.",
+      "dlaczego": "Specific things to write down and a way to confirm cancellation turn general advice into a habit."
+    }
+  ],
+  "glebiej": []
+}

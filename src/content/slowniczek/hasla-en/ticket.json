@@ -1,0 +1,22 @@
+{
+  "slug": "ticket",
+  "haslo": "ticket",
+  "inaczej": ["issue"],
+  "krotko": "One entry in an issue tracker: a description of a bug, a request or a piece of work to be done.",
+  "dluzej": "It has a title, a description, a status (new, in progress, done) and a person responsible. Tickets go to systems such as Jira, Trello or GitHub Issues. That way nothing gets lost in email, and you can see where things stand. A good ticket says what to do, where, and how to check that it is done.",
+  "poCo": "When you get access to Jira, you know you can report problems yourself and follow their status instead of writing emails.",
+  "przyAi": "You can write a ticket description with AI, but make sure it has steps to reproduce and the expected result. A good ticket lets the contractor, and sometimes an AI assistant, understand the problem without asking more questions.",
+  "prompty": [
+    {
+      "slabo": "Report a bug.",
+      "lepiej": "I have an app built for me by a software company and I found a bug in the cart. Help me write a ticket that a programmer will understand without calling me. Ask me questions about the steps, what I saw and what I expected, then write the title and a description as short bullet points.",
+      "dlaczego": "You ask the AI to put questions to you, so the ticket will be complete."
+    },
+    {
+      "slabo": "Sort out the tickets.",
+      "lepiej": "Below I paste 15 customer tickets, all jumbled together. Group them into bugs, feature requests and questions, and in each group point out the three most urgent with a short reason. Give the result in a table, because I will pass it to the team.",
+      "dlaczego": "You provide the material and the form, so you get an organized list."
+    }
+  ],
+  "glebiej": []
+}

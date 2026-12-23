@@ -1,0 +1,31 @@
+{
+  "slug": "typ-danych",
+  "haslo": "data type",
+  "inaczej": ["value type"],
+  "krotko": "The kind of value in a program, for example text, a number, true or false, or a date. The type decides what you can do with the value.",
+  "dluzej": "A program treats a value differently depending on its type. You can add numbers and join pieces of text, and a Boolean (logical) value has only two possibilities: true or false. That is why “5” in quotation marks is text, while 5 without quotation marks is a number, and in many languages adding them gives a surprising result or an error. Some languages check types in advance, others only while the program is running.",
+  "poCo": "You understand messages like “expected a number, got text”, and you know why data from a form has to be turned into a number before you add it up.",
+  "przyAi": "When you describe data to AI, say what it is: an amount is a number, a postal code and a phone number are text. Then the AI's code makes fewer mistakes in calculations and comparisons, and type errors are easier for you to understand.",
+  "prompty": [
+    {
+      "slabo": "The total is wrong.",
+      "lepiej": "I run a small catering company and I have an order form on my website, made with the help of AI. The “number of guests” field joins numbers instead of adding them: 3 and 4 give 34. Explain in plain language what type of data comes from the form and how to turn it into numbers before summing. I am pasting the code below.",
+      "dlaczego": "Describing the symptom with an example of numbers lets the AI recognize the type problem right away."
+    },
+    {
+      "slabo": "Make a customer table.",
+      "lepiej": "I own a hair salon and I want to keep my customers in a spreadsheet, and later in a database. For each column (first name, phone, visit date, amount, whether it is the first visit) give the data type and explain why, for example why a phone number is text. Put the result in a table: column, type, reason.",
+      "dlaczego": "You ask for a reason, so you learn the rule and can spot a mistake more easily."
+    }
+  ],
+  "glebiej": [
+    {
+      "poziom": 2,
+      "tekst": "Types fall into simple ones (text, number, Boolean) and complex ones (list, object). In TypeScript, types are checked before the program runs."
+    },
+    {
+      "poziom": 3,
+      "tekst": "Languages differ in static and dynamic typing and in implicit conversions. Amounts are better stored in the smallest currency unit or in a decimal type, because floating-point numbers round."
+    }
+  ]
+}
