@@ -2,6 +2,7 @@
 // expected values come from the data files, so new content does not turn these red; a changed or
 // lost sentence does.
 import { describe, expect, it } from "vitest";
+import chatFacts from "../data/chatFacts.json";
 import { T } from "../i18n";
 import { CTA, hero, plannedLessons, START_LESSONS } from "../content/kurs/pl";
 import { AREAS } from "../data/areas";
@@ -235,10 +236,8 @@ describe("the small ones", () => {
   });
 
   it("gives only the facts asked for, one line each", () => {
-    expect(factLines("consultation").split("\n")).toHaveLength(1);
-    const two = factLines("ai-work", "glue-work").split("\n");
-    expect(two.map((l) => l.slice(0, 20))).toEqual(
-      ["- AI and automation: ", "- Integration glue: "].map((l) => l.slice(0, 20)),
-    );
+    const [first, second] = chatFacts.facts; // whichever they are: any fact may be deleted one day
+    expect(factLines(first.id)).toBe(`- ${first.text}`);
+    expect(factLines(first.id, second.id)).toBe(`- ${first.text}\n- ${second.text}`);
   });
 });

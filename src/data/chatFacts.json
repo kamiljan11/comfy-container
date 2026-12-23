@@ -120,6 +120,12 @@
       "heading": "CANONICAL ANSWERS",
       "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23",
       "checked": "2026-12-19"
+    },
+    {
+      "heading": "CHAT WINDOW, READY ANSWERS",
+      "file": "src/lib/chatTexts.ts",
+      "source": "compared with the CV, services, areas and case studies",
+      "checked": "2026-12-23"
     }
   ]
 }

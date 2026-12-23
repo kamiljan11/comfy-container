@@ -282,8 +282,9 @@ describe("what the chat must not say", () => {
 describe("hand-written facts", () => {
   it("the copy about the consultation follows /kontakt and its form", () => {
     const page = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
-    const text = chatFacts.facts.find((f) => f.id === "consultation")?.text;
-    expect(text).toMatch(/free consultation takes thirty minutes.*within one working day/);
+    // a filter, not a lookup: deleting a fact nobody can confirm must not turn the tests red
+    for (const { text } of chatFacts.facts.filter((f) => f.id === "consultation"))
+      expect(text).toMatch(/free consultation takes thirty minutes.*within one working day/);
     expect(page("../routes/kontakt.tsx")).toContain("FREE CONSULTATION · 30 MIN");
     expect(page("../components/ConsultForm.tsx")).toContain("within one working day");
   });
@@ -310,8 +311,13 @@ describe("hand-written facts", () => {
       "EXPERIENCE & TIMELINE",
     ];
     const headings = [...PROMPT.matchAll(/^==== (.+?)(?: \(.*\))? ====$/gm)].map((m) => m[1]);
-    const known = [...rules, ...data, ...chatFacts.sections.map((s) => s.heading)];
-    expect(headings.sort()).toEqual(known.sort());
+    // an entry with a `file` is about hand-written texts outside the prompt
+    const dated = chatFacts.sections.filter((s) => !s.file).map((s) => s.heading);
+    expect(headings.sort()).toEqual([...rules, ...data, ...dated].sort());
+  });
+
+  it("the ready answers of the chat window are registered with a date too", () => {
+    expect(chatFacts.sections.map((s) => s.file)).toContain("src/lib/chatTexts.ts");
   });
 
   it("a withdrawn fact disappears without breaking the prompt", () => {

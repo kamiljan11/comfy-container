@@ -141,7 +141,8 @@ route -> `*.functions.ts` (validate) -> `email.server.ts` (`sendEmail`) -> Resen
   hardcoded recipient (`hello@kamiljan.com` by default), so the worst an abuser can do is spam
   Kamil's own inbox, not run an open relay.
 - **i18n:** `src/i18n.ts` (site chrome) + `src/hooks/useLang.ts` (resolution/persistence). Content
-  files (`caseStudies.ts`, `services.ts`, `bot.prompt.ts`) carry their own EN/PL copy inline.
+  files (`caseStudies.ts`, `services.ts`) carry their own EN/PL copy inline; the texts of the chat
+  window are in `src/lib/chatTexts.ts` (EN/PL), its prompt (`bot.prompt.ts`) is English only.
 - **Secrets:** Vercel project environment variables only. Nothing in the repo; see `.env.example`
   for names.
 - **Feature flags:** none — the codebase doesn't have a flag system. The email transport's
