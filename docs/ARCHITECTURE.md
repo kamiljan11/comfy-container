@@ -134,7 +134,7 @@ route -> `*.functions.ts` (validate) -> `email.server.ts` (`sendEmail`) -> Resen
 ## Where is…
 
 - **The AI system prompt / what the bot can and can't say:** `systemPrompt(today)` in
-  `src/server/bot.prompt.ts`: rules, tone and ready answers by hand, facts put in by `src/server/bot.facts.ts` from the data of
+  `src/server/bot.prompt.ts`: rules, tone and canonical answers by hand, facts put in by `src/server/bot.facts.ts` from the data of
   the pages (a new blog post arrives by itself). It's the bot's entire knowledge base — no RAG, no external lookup. How to
   correct a fact: `docs/RUNBOOK.md`, "Fakty czatu".
 - **Lead delivery / spam handling:** `src/server/lead.server.ts` — honeypot field, email regex,
@@ -143,6 +143,14 @@ route -> `*.functions.ts` (validate) -> `email.server.ts` (`sendEmail`) -> Resen
 - **i18n:** `src/i18n.ts` (site chrome) + `src/hooks/useLang.ts` (resolution/persistence). Content
   files (`caseStudies.ts`, `services.ts`) carry their own EN/PL copy inline; the texts of the chat
   window are in `src/lib/chatTexts.ts` (EN/PL), its prompt (`bot.prompt.ts`) is English only.
+- **Prices:** nowhere in code. The site sells nothing online: no checkout, no price logic. What it says about cost is
+  text (`src/data/services.ts`, `src/data/areas.ts`, `src/content/kurs/pl.ts`).
+- **Accounts and permissions:** none. No login, no database. The only protected actions are the signed links in the
+  dictionary mails (`signedToken` in `docs/GLOSSARY.md`).
+- **A new field in the contact form:** `src/components/ConsultForm.tsx` (field) -> `src/lib/leadInput.ts` (validation, with
+  tests) -> `src/server/lead.server.ts` (mail to Kamil) -> `src/data/privacy.ts`, because the policy lists what is collected.
+- **Risk level of a change:** at least T2 for everything (`pg.tier_floor` in `CLAUDE.md`). T3 means accounts, payments or a
+  database; nothing in this repository is T3 today.
 - **Secrets:** Vercel project environment variables only. Nothing in the repo; see `.env.example`
   for names.
 - **Feature flags:** none — the codebase doesn't have a flag system. The email transport's

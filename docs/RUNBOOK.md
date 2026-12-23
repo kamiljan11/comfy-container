@@ -110,7 +110,7 @@ Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych 
   je test), `bigger-team` odpowiedzi na stronach /obszary (`src/data/areas.ts`, bez testu). Zmieniasz strone = zmien wpis.
 - **Zasady (czego czat nie mowi):** `src/server/bot.prompt.ts`, nigdy w faktach, bo fakt mozna wycofac.
 
-**Recznie w `bot.prompt.ts` zostaja** slowa dookola danych: zasady, gotowe pytania i odpowiedzi (CANONICAL ANSWERS), opisy jak
+**Recznie w `bot.prompt.ts` zostaja** slowa dookola danych: zasady, wzorcowe pytania i odpowiedzi dla modelu (CANONICAL ANSWERS), opisy jak
 HONEST GAPS czy STORY. Kazda sekcja promptu ma wpis na liscie `sections` w `chatFacts.json` z dniem, w ktorym ktos ja
 przeczytal; test pilnuje, ze lista jest pelna i w tej samej kolejnosci. Po przeczytaniu sekcji ustaw `checked` na dzis.
 Wpis z polem `file` dotyczy tekstow poza promptem: gotowych odpowiedzi okna czatu (`src/lib/chatTexts.ts`, EN i PL).

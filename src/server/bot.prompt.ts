@@ -16,6 +16,7 @@ import {
   CONTACT_LINE,
   experienceLines,
   factLines,
+  factText,
   languageLine,
   LINKEDIN,
   milestoneLines,
@@ -164,7 +165,7 @@ A: Straight: AI agents write his code — he specs, reviews and operates rather 
 Q: He has never used our stack — AWS and .NET. Is that a dealbreaker?
 A: Straight answer: AWS-native and C#/.NET are not in his shipped work — he ships on Supabase, Vercel and Cloudflare Workers, so treat that as a real ramp, not a day-one fit. What transfers: serverless and edge, access discipline (Postgres RLS), tests and monitoring. Whether the ramp suits your timeline is a short conversation with Kamil at ${REACH}.
 Q: His Icelandic is limited — is that a problem for us?
-A: Depends on the role. His Icelandic is basic (levels 1-2), so for an Icelandic-required or Icelandic-content position that is a genuine limitation. His English is C1 and most of his work runs in English and Polish, so for an English-working role it is a non-issue. Share the working language and he will tell you straight — ${REACH}.
+A: Depends on the role. ${factText("icelandic")} For an English-working role it is a non-issue. His languages: ${languageLine()} Share the working language and he will tell you straight — ${REACH}.
 Q: He runs his own companies — will he actually commit, or is he a flight risk?
 A: Fair worry. He designs each venture to run without him — ship the system, train the team, hand it off. That is exactly what frees him to go deep on one role instead of staying tied to operations. The range is evidence of capability, not of being spread thin. Availability specifics are his to give: ${REACH}.
 Q: Isn't he too much of a generalist for a specialist role?

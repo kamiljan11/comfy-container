@@ -53,6 +53,9 @@ export function factLines(...ids: string[]): string {
     .join("\n");
 }
 
+/** The same fact inside a sentence; nothing when it was withdrawn. */
+export const factText = (id: string): string => factLines(id).replace(/^- /, "");
+
 const STATUS_WORDS: Record<Project["status"], string> = {
   active: "ACTIVE",
   delivered: "DELIVERED TO A CLIENT",
@@ -84,7 +87,7 @@ export function projectLines(): string {
 }
 
 /**
- * An address for a sentence written by hand (the ready answers). When the project has lost it, the
+ * An address for a sentence written by hand (the canonical answers). When the project has lost it, the
  * case studies page: the sentence stays true and the visitor still lands somewhere.
  */
 export function projectLink(id: string, field: "site" | "writeUp"): string {

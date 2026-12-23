@@ -15,6 +15,7 @@ import {
   CONTACT_LINE,
   experienceLines,
   factLines,
+  factText,
   languageLine,
   LINKEDIN,
   milestoneLines,
@@ -239,5 +240,7 @@ describe("the small ones", () => {
     const [first, second] = chatFacts.facts; // whichever they are: any fact may be deleted one day
     expect(factLines(first.id)).toBe(`- ${first.text}`);
     expect(factLines(first.id, second.id)).toBe(`- ${first.text}\n- ${second.text}`);
+    expect(factText(first.id)).toBe(first.text);
+    expect(factText("no-such-fact")).toBe("");
   });
 });

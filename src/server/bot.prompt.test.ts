@@ -134,14 +134,14 @@ describe("projects", () => {
 describe("sentences written by hand in bot.prompt.ts", () => {
   const SOURCE = readFileSync(new URL("./bot.prompt.ts", import.meta.url), "utf8");
 
-  // The ready answers describe these projects in the state given here. After a change in
+  // The canonical answers describe these projects in the state given here. After a change in
   // projects.json: read the answers that name the project, correct them, then change this list.
   it.each([
     ["mas-group", "handed-over", "Used live by the team"],
     ["workshop", "active", "In production"],
     ["reykjawwwik", "active", "journeyiceland.is"],
     ["higher-mind", "active", "Open source"],
-  ])("%s is still %s, as the ready answers say", (id, status, said) => {
+  ])("%s is still %s, as the canonical answers say", (id, status, said) => {
     const p = PROJECTS.find((x) => x.id === id);
     expect(p?.status).toBe(status);
     expect(p?.note).toContain(said);
