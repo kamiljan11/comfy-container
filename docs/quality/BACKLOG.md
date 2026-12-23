@@ -118,3 +118,10 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
 - /slowniczek with 300+ entries (PR D): done for the list in #182 (measured 41 875 px on a 390 px phone; Kamil picked category tiles, now 4 550 px). Still open: measure precache over mobile data.
 - /slowniczek, for Kamil to decide: keep or drop "recenzja-wielodzialowa" and "tier-ryzyka" (terms from our own PG process, not industry terms); "dług technologiczny" or "dług techniczny"; a lawyer to read rodo, ai-act, cookies, kary-umowne, prawa-autorskie, nda, wyciek-danych (RODO art. 33, 72 h), anonimizacja and scraping.
 - /slowniczek `przyAi`: the test checks only that the note exists. On 2026-12-22 reviewers found 30 overstated or invented claims in 388 notes (fixed). New entries: the note goes through the same fresh-context review as the rest of the entry (recipe.md).
+
+## /slowniczek/mapa: motion (2026-12-23, ADR 0015)
+
+1. Not measured on a real phone or a slow laptop: frame rate of the first swing and of the pull, and whether the `tooSlow` limit (median frame gap above 34 ms) switches at the right moment. Measured only in a headless browser on a loaded laptop.
+2. A pen does not drag (only hovers): `touch-action` on the drawing was not tried on a device with a stylus.
+3. `MapView.tsx` is over 400 lines; the card and the tools above the map can move to their own files when the map is next changed.
+4. No error reporting from visitors' browsers (no Sentry or similar): a script error in the map's motion would not reach us.
