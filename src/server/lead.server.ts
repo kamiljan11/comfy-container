@@ -24,6 +24,9 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** The mail to Kamil waits for the brief, retries included; after that it goes out without one. */
+export const BRIEF_TIME_LIMIT_MS = 15_000;
+
 // Input caps — keep the brief prompt small and the lead email readable, and
 // bound how much of a visitor's own input we ever forward or pay to summarize.
 const MAX_TRANSCRIPT_MESSAGES = 20; // how many chat turns feed the AI brief / email
@@ -128,6 +131,7 @@ async function buildBrief(transcript: LeadMessage[], message: string): Promise<s
           content: `Visitor message:\n${message}\n\nChat so far:\n${convo || "(none)"}`,
         },
       ],
+      timeout: BRIEF_TIME_LIMIT_MS,
       ...MODEL_SETTINGS,
     });
     // half a brief could lose the part that matters; the message and the chat are in the mail anyway

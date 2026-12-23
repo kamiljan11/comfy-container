@@ -1,7 +1,7 @@
 // Pure helpers, plus sendLead() against a stubbed fetch (Resend) with no ANTHROPIC_API_KEY, so no AI
 // brief is requested. See docs/ARCHITECTURE.md for the full lead-capture flow.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { br, esc, isValidEmail, leadContact, sendLead } from "./lead.server";
+import { BRIEF_TIME_LIMIT_MS, br, esc, isValidEmail, leadContact, sendLead } from "./lead.server";
 import { MODEL, MODEL_SETTINGS } from "./model";
 
 const header = { value: "" };
@@ -320,6 +320,39 @@ describe("sendLead: the AI brief", () => {
       "[lead] AI brief cut, sending without it",
       expect.anything(),
     );
+  });
+
+  it("sends the lead without a brief when the model does not answer in time", async () => {
+    vi.useFakeTimers();
+    // the SDK limits a call with AbortSignal.timeout, a clock that fake timers do not move
+    vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      const limit = new AbortController();
+      setTimeout(() => limit.abort(new DOMException("too slow", "TimeoutError")), ms);
+      return limit.signal;
+    });
+    try {
+      let mail = "";
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockImplementation((url: string, init: RequestInit) => {
+          if (url.includes("anthropic"))
+            return new Promise<Response>((_, reject) => {
+              init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+            });
+          if (url.endsWith("/emails")) mail = JSON.parse(String(init.body)).text;
+          return Promise.resolve(new Response("{}", { status: 200 }));
+        }),
+      );
+      const result = sendLead(lead);
+      await vi.advanceTimersByTimeAsync(BRIEF_TIME_LIMIT_MS - 1);
+      expect(mail).toBe("");
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await result).toEqual({ ok: true });
+      expect(mail).toContain("We need quotes automated");
+      expect(mail).not.toContain("AI brief");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("sends the lead without a brief when the model call fails", async () => {

@@ -31,7 +31,9 @@ memory note — the live code is Anthropic. The model and its settings live in
 
 ## Zmiana 2026-12-23: Claude Haiku 5.5, jedno miejsce
 
-`claude-haiku-5-5` zamiast `claude-haiku-4-5`: nastepca wskazany przez Anthropic, tanszy za token, a w probie 12 pytan czatu
-odpowiadal krocej i bez bledow w faktach. Model, effort `low` i limit 4000 tokenow wyjscia (obejmuje myslenie modelu) stoja
+Powod: Anthropic wylacza Haiku 4.5 „nie wczesniej niz 15.10.2026”, wiec data moze przyjsc w kazdej chwili, a czat umilklby
+bez ostrzezenia. `claude-haiku-5-5` to wskazany nastepca, w probie 12 pytan odpowiadal krocej i bez bledow w faktach.
+Odrzucone: zostac na 4.5 do ogloszenia daty (gorsze odpowiedzi, zmiana pod presja czasu).
+**Koszt cykliczny:** ok. 0,0024 USD za odpowiedz zamiast 0,0166 USD (proba 23.12.2026). Model, effort `low` i limit 4000 tokenow wyjscia (obejmuje myslenie modelu) stoja
 w `src/server/model.ts`. Ten model odrzuca `temperature`, `top_p` i `top_k`. `@ai-sdk/anthropic` 3.0.107 go nie zna z nazwy
 i przy braku `maxOutputTokens` przyjmuje 128000; jawny limit to zalatwia.

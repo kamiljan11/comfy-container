@@ -30,7 +30,7 @@ export type BotResult = { ok: true; text: string } | { ok: false; error: BotErro
 
 // Closing tags of any name, and the opening tags a model is likely to write.
 const HTML_TAG =
-  /<\/[a-z][a-z0-9_-]*\s*>|<(?:p|div|span|b|i|u|em|strong|a|ul|ol|li|sup|sub|code|h[1-6]|answer|response|thinking|reasoning)(?:\s[^<>]*)?\/?>/gi;
+  /<\/[a-z][a-z0-9_-]*\s*>|<(?:p|div|span|b|i|u|s|em|strong|mark|small|a|ul|ol|li|sup|sub|code|pre|hr|img|blockquote|table|thead|tbody|tr|td|th|h[1-6]|answer|response|thinking|reasoning)(?:\s[^<>]*)?\/?>/gi;
 
 /**
  * The chat bubble renders raw text, so any markdown the model emits shows up as
@@ -137,11 +137,11 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
       ...MODEL_SETTINGS,
     });
     const text = plain(res.text || "");
-    if (text && isCut(res.finishReason)) {
-      console.warn("[bot] answer cut", { finishReason: res.finishReason });
+    if (isCut(res.finishReason)) {
+      console.warn("[bot] answer cut", { finishReason: res.finishReason, empty: !text });
       // a half written follow-up line would show as prose above the note
       const body = text.replace(/\n?\s*SUGGESTED:[^\n]*$/i, "").trim();
-      return { ok: true, text: body ? `${body}…\n\n${CUT[lang]}` : CUT[lang] };
+      if (text) return { ok: true, text: body ? `${body}…\n\n${CUT[lang]}` : CUT[lang] };
     }
     return { ok: true, text: text || UNSURE[lang] };
   } catch (error) {

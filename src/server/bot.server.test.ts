@@ -115,6 +115,8 @@ describe("runBot", () => {
       ok: true,
       text: "One\ntwo\nthree bold x\nSUGGESTED: a | b",
     });
+    reply('<table><tr><td>a</td></tr></table><pre>x</pre> y<hr><img src="z.png"><blockquote>q');
+    expect(await runBot([{ role: "user", content: "q" }])).toEqual({ ok: true, text: "ax yq" });
     reply("a < b, <your name>, Array<string>");
     expect(await runBot([{ role: "user", content: "q" }])).toEqual({
       ok: true,
@@ -147,7 +149,13 @@ describe("runBot", () => {
     });
     generateText.mockResolvedValueOnce({ text: "SUGGESTED: wh", finishReason });
     expect(await runBot([{ role: "user", content: "q" }])).toEqual({ ok: true, text: note });
-    expect(warn.mock.calls[0]).toEqual(["[bot] answer cut", { finishReason }]);
+    expect(warn.mock.calls[0]).toEqual(["[bot] answer cut", { finishReason, empty: false }]);
+    // cut before the first word: the contact line of an empty answer, and still a line in the log
+    generateText.mockResolvedValueOnce({ text: "", finishReason });
+    const empty = await runBot([{ role: "user", content: "q" }]);
+    expect(empty).toMatchObject({ ok: true, text: expect.stringContaining(CONTACT.email) });
+    expect(empty).not.toMatchObject({ text: note });
+    expect(warn.mock.lastCall).toEqual(["[bot] answer cut", { finishReason, empty: true }]);
     header.referer = "";
     warn.mockRestore();
   });
