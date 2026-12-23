@@ -67,7 +67,7 @@ function createPainter(
     font: css.getPropertyValue("--font-body").trim() || "sans-serif",
   };
   return (resting: boolean, withWeb: boolean) => {
-    stage.classList.toggle("is-moving", !resting);
+    for (const el of [stage, canvas]) el.classList.toggle("is-moving", !resting);
     if (resting) return;
     const width = scroll.clientWidth;
     const height = scroll.clientHeight;
@@ -217,9 +217,20 @@ export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Opti
           motion,
           () => latest.current.options.scene(latest.current.hovered),
         );
+    let broken = false;
     const loop = createLoop({
       motion,
-      draw: (resting, pace) => paint?.(resting, pace === "full"),
+      draw: (resting, pace) => {
+        if (!paint || broken) return;
+        try {
+          paint(resting, pace === "full");
+        } catch (err) {
+          // never an empty map: the drawing under the canvas comes back and stays
+          broken = true;
+          paint(true, false);
+          console.warn("[slowniczek] the word map could not be drawn in motion", err);
+        }
+      },
       still: paint === null,
       // visible in the page for support and for the browser tests: what this device was given
       onSlower: (pace) => {

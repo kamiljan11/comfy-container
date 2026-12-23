@@ -312,17 +312,57 @@ function nameWishes(o: {
   );
 }
 
-/** Width of an element on the screen, kept up to date. */
-function useWidth(ref: RefObject<HTMLElement | null>, first: number) {
-  const [width, setWidth] = useState(first);
+/** Width of an element on the screen, kept up to date; `null` until it is measured. */
+function useWidth(ref: RefObject<HTMLElement | null>) {
+  const [width, setWidth] = useState<number | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const watch = new ResizeObserver(() => setWidth(Math.round(el.offsetWidth) || first));
+    const watch = new ResizeObserver(() => setWidth(Math.round(el.offsetWidth) || null));
     watch.observe(el);
     return () => watch.disconnect();
-  }, [ref, first]);
+  }, [ref]);
   return width;
+}
+
+/** What the map shows for the point under the mouse (-1 = none), drawn the same by SVG and canvas. */
+function useScene(o: {
+  isShown: (slug: string) => boolean;
+  pickedAt: number;
+  zoomed: boolean;
+  width: number;
+}) {
+  const d = useDict();
+  const { isShown, pickedAt, zoomed, width } = o;
+  return useMemo(() => {
+    const dots = SLUGS.map((slug) => ({
+      r: radius(slug),
+      fill: STEP_COLORS[ringOf(GRAPH, slug)],
+      hidden: !isShown(slug),
+    }));
+    let last: { hovered: number; scene: Scene } | null = null;
+    // asked for on every frame of the motion: worked out again only when the focus changes
+    return (hovered: number): Scene => {
+      if (last?.hovered === hovered) return last.scene;
+      const focus = hoveredSlug(SLUGS, hovered, isShown) === null ? pickedAt : hovered;
+      const wishes = nameWishes({
+        focus,
+        shown: (i) => isShown(SLUGS[i]),
+        zoomed,
+        nameOf: (i) => d.get(SLUGS[i])!.haslo,
+        unit: MAP_SIZE / width,
+      });
+      const scene: Scene = {
+        dots,
+        edges: BY_INDEX.edges,
+        focus:
+          focus < 0 ? null : { i: focus, picked: focus === pickedAt, near: BY_INDEX.links[focus] },
+        names: placeNames(wishes, MAP_SIZE, zoomed ? Infinity : MAX_NAMES),
+      };
+      last = { hovered, scene };
+      return scene;
+    };
+  }, [isShown, pickedAt, zoomed, width, d]);
 }
 
 /**
@@ -338,39 +378,16 @@ function Drawing({ picked, shown, zoom, setPicked }: DrawingProps) {
   const svg = useRef<SVGSVGElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const width = useWidth(stage, USUAL_WIDTH * ZOOMS[zoom]);
+  const width = useWidth(stage);
   const isShown = useCallback((slug: string) => shown.has(getEntry(slug)!.kategoria), [shown]);
   const pickedAt = picked ? INDEX_OF.get(picked)! : -1;
 
-  const sceneFor = useMemo(() => {
-    const dots = SLUGS.map((slug) => ({
-      r: radius(slug),
-      fill: STEP_COLORS[ringOf(GRAPH, slug)],
-      hidden: !isShown(slug),
-    }));
-    let last: { hovered: number; scene: Scene } | null = null;
-    // asked for on every frame of the motion: worked out again only when the focus changes
-    return (hovered: number): Scene => {
-      if (last?.hovered === hovered) return last.scene;
-      const focus = hoveredSlug(SLUGS, hovered, isShown) === null ? pickedAt : hovered;
-      const wishes = nameWishes({
-        focus,
-        shown: (i) => isShown(SLUGS[i]),
-        zoomed: zoom > 0,
-        nameOf: (i) => d.get(SLUGS[i])!.haslo,
-        unit: MAP_SIZE / width,
-      });
-      const scene: Scene = {
-        dots,
-        edges: BY_INDEX.edges,
-        focus:
-          focus < 0 ? null : { i: focus, picked: focus === pickedAt, near: BY_INDEX.links[focus] },
-        names: placeNames(wishes, MAP_SIZE, zoom > 0 ? Infinity : MAX_NAMES),
-      };
-      last = { hovered, scene };
-      return scene;
-    };
-  }, [isShown, pickedAt, zoom, width, d]);
+  const sceneFor = useScene({
+    isShown,
+    pickedAt,
+    zoomed: zoom > 0,
+    width: width ?? USUAL_WIDTH * ZOOMS[zoom],
+  });
 
   const motion = useMapMotion(
     { stage, svg, scroll, canvas },
@@ -397,7 +414,11 @@ function Drawing({ picked, shown, zoom, setPicked }: DrawingProps) {
   return (
     <>
       <div className="slw-map-scroll" ref={scroll}>
-        <div className={`slw-map-stage zoom-${zoom}`} ref={stage} style={stageWidth(zoom)}>
+        <div
+          className={`slw-map-stage zoom-${zoom}${width ? " is-measured" : ""}`}
+          ref={stage}
+          style={stageWidth(zoom)}
+        >
           <svg
             ref={svg}
             className={`slw-map-svg${scene.focus ? " has-focus" : ""}`}

@@ -68,7 +68,7 @@ export const EN: Texts = {
     installHint:
       "On a phone or a computer, no app store needed. It also works without the internet.",
     installMenu:
-      "On an Android phone: open the browser menu (three dots) and choose “Install app” or “Add to Home screen”. On a computer: in Chrome, Edge or Brave click the install icon at the end of the address bar. If the dictionary icon is already on your screen, open it from there.",
+      "On an Android phone: open the browser menu (three dots) and choose “Install app” or “Add to Home screen”. On a computer: in Chrome, Edge or Brave click the install icon at the end of the address bar; in Safari on a Mac choose File, then “Add to Dock”. Using Firefox? Open this page in one of those browsers. If the dictionary icon is already on your screen, open it from there.",
     installIos:
       "On iPhone and iPad: open this page in Safari, tap Share (the square with an arrow pointing up), then “Add to Home Screen”.",
   },

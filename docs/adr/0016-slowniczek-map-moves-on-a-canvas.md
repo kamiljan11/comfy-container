@@ -32,6 +32,19 @@ Kamil's requirement: smooth, and usable on a weaker computer.
 5. Names are placed by `mapNames.ts` so that none covers another; one with no room is left out (the
    card lists all linked entries). They have one size on the screen, so zooming in names more entries.
 
+## Measured after the change
+
+Headless, no graphics card, on a loaded laptop; median time between frames in ms:
+
+| processor      | swing | mouse over points | drag |
+| -------------- | ----- | ----------------- | ---- |
+| normal         | 17    | 17                | 17   |
+| 4 times slower | 17    | 17                | 50   |
+| 6 times slower | 17    | 117               | 50   |
+
+Moving the mouse across points on a very slow processor is still rough. No real slow computer or
+phone was measured.
+
 ## Alternatives
 
 - **Canvas only.** One renderer, but the page as served would show no map, and points would stop

@@ -187,6 +187,29 @@ test("the install button appears on the browser's install event and opens its di
   await expect(btn).toHaveCount(0);
 });
 
+test("a refused install dialog leaves the button, with the steps", async ({ page }) => {
+  await page.goto("/slowniczek");
+  const btn = page.getByRole("button", { name: "Zainstaluj słowniczek" });
+  const steps = page.getByText("Dodaj do ekranu głównego");
+  await expect(async () => {
+    await btn.click();
+    await expect(steps).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await page.evaluate(() => {
+    const ev = new Event("beforeinstallprompt", { cancelable: true });
+    Object.assign(ev, {
+      prompt: async () => undefined,
+      userChoice: Promise.resolve({ outcome: "dismissed" }),
+    });
+    window.dispatchEvent(ev);
+  });
+  // the browser's dialog is back, so the steps are not needed
+  await expect(steps).toHaveCount(0);
+  await btn.click();
+  await expect(steps).toBeVisible();
+  await expect(btn).toBeVisible();
+});
+
 test("without the browser's install event the button stays and shows the steps", async ({
   page,
 }) => {

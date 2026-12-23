@@ -854,14 +854,19 @@ abbr[title] {
   visibility: hidden;
   pointer-events: none;
 }
-.is-moving .slw-map-svg,
-.is-moving .slw-map-focus {
+/* on the stage, not on the drawings: their own fades must not run when the motion ends, or the map
+   would blink */
+.slw-map-stage.is-moving {
   opacity: 0;
-  transition: none;
-  animation: none;
 }
-.slw-map-scroll:has(.is-moving) + .slw-map-canvas {
+.slw-map-canvas.is-moving {
   visibility: visible;
+}
+/* names are sized for a wide window until the script has measured this one: on a phone they wait */
+@media (max-width: 640px) {
+  .slw-map-stage:not(.is-measured) .slw-map-name {
+    display: none;
+  }
 }
 .slw-map-zoom {
   position: absolute;

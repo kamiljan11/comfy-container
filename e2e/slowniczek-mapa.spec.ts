@@ -190,6 +190,10 @@ test("the map swings when the reader reaches it, not before, and comes to rest",
   expect(await motionFrames(page)).toBe(0);
   await toMap(page);
   await expect.poll(() => motionFrames(page)).toBeGreaterThan(3);
+  // the drawing is hidden as a whole, so nothing of it fades in (blinks) when the motion ends
+  expect(await page.locator(".slw-map-svg").evaluate((el) => getComputedStyle(el).opacity)).toBe(
+    "1",
+  );
   await expect(page.locator(".slw-map-stage.is-moving")).toHaveCount(0, { timeout: 10_000 });
   await expect(page.locator(".slw-map-canvas")).toBeHidden();
   // once is a greeting; coming back to the map does not repeat it
@@ -242,6 +246,7 @@ test("the mouse shows the links of a point and can drag it; a drag is not a pick
   await page.mouse.down();
   await page.mouse.move(x + 40, y + 30, { steps: 8 });
   await expect(moving).toHaveCount(1);
+  await expect(page.locator(".slw-map-canvas")).toBeVisible();
   await expect.poll(() => canvasAt(page, x + 40, y + 30)).toEqual([r, g, b, 255]);
   await page.mouse.up();
   // let go: no entry got picked, and everything returns
