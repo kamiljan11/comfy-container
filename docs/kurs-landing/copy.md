@@ -53,7 +53,7 @@ Zastępczo: obiekcje i bóle, na które Kamil odpowiada w filmie (źródło = tr
 2. Data startu albo choćby miesiąc.
 3. Nazwa kursu (robocza: „Kurs Claude w praktyce”).
 4. Platforma społeczności (Skool? Discord? własna).
-5. Link do longa na YT: strona /kurs i mail z podziękowaniem linkują prosto do filmu https://youtu.be/LaEbM3B53w4 (Kamil 2026-12-18; jedno źródło: `FREE_FILM_URL` w src/content/kurs/pl.ts).
+5. Link do longa na YT: strona /kurs i mail z podziękowaniem linkują prosto do filmu https://youtu.be/LaEbM3B53w4 (Kamil 2026-12-18; jedno źródło: `FREE_FILM_URL` w src/lib/freeFilm.ts, tam też godzina premiery: do 29.12.2026 11:00 strona i mail podają datę zamiast linku).
 6. Mail do zapisanego: TAK, double opt-in (ADR 0011). Formularz -> mail z podziękowaniem i linkiem; dopiero klik na `/kurs/potwierdz` zapisuje kontakt w Resend i wysyła powiadomienie do Kamila.
 7. Zgoda przy formularzu: jedna linia pod przyciskiem z linkiem do /polityka-prywatnosci (sekcja „Lista oczekujących na kurs”, podstawa: zgoda). Retencja 2 lata do potwierdzenia przez Kamila.
 8. Metryka: liczba zapisów (maile z tematem „[kurs] zapis na listę”); celu liczbowego brak. Lupa z grą i taniec robota nie mają własnej metryki (świadomie: to zabawa i pokaz, nie lejek); oceniamy je tylko przez liczbę zapisów przed i po wdrożeniu #148.
