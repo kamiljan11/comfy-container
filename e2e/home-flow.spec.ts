@@ -80,7 +80,9 @@ for (const width of [1280, 390]) {
     const cards = new Set<string>();
     for (;;) {
       await page.keyboard.press("Tab");
-      const ring = await page.evaluate(() => {
+      const ring = await page.evaluate(async () => {
+        // reduced motion gives every change 0.01 ms, so the first frame still holds the width from before
+        for (let i = 0; i < 2; i++) await new Promise((done) => requestAnimationFrame(done));
         const el = document.activeElement;
         const card = el?.closest(".work-row, .tool");
         if (!el || !card) return null;
