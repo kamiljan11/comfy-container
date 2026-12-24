@@ -35,7 +35,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-12-23";
+export const PRIVACY_UPDATED = "2026-12-24";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
