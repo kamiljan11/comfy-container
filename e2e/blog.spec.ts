@@ -1,17 +1,18 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
 import { test, expect } from "./fixtures";
-import { POSTS } from "../src/data/posts";
 import { FREE_FILM_PREMIERE } from "../src/lib/freeFilm";
+import { postsOut, today } from "../src/server/blog.server";
 
 const EXTERNAL = "https://torzeszow.pl/news/oszusci-moga-podrobic-glos-wnuczka";
+// a post dated ahead is not on the site yet (e2e/blog-day.spec.ts)
+const POSTS = postsOut(today());
 
 test("/blog lists the posts newest first and links to them", async ({ page }) => {
   await page.goto("/blog?lang=pl");
   await page.waitForLoadState("networkidle");
   const first = page.locator(".blog-item h2 a").first();
-  // the newest by date, as blog.index.tsx sorts (a hard-coded slug broke on every new post)
-  const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date))[0];
-  await expect(first).toHaveAttribute("href", `/blog/${newest.slug}`);
+  // the newest by date (a hard-coded slug broke on every new post)
+  await expect(first).toHaveAttribute("href", `/blog/${POSTS[0].slug}`);
   // it was noindex while empty; with a post it must be indexable
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   // every card opens with a thumbnail that actually loaded

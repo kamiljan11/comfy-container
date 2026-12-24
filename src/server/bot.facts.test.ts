@@ -11,6 +11,7 @@ import { CV_CONTENT } from "../data/cv";
 import { POSTS, type Post } from "../data/posts";
 import { PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
+import { postsOut } from "./blog.server";
 import {
   CONTACT_LINE,
   experienceLines,
@@ -18,6 +19,7 @@ import {
   factText,
   languageLine,
   LINKEDIN,
+  MAX_POSTS,
   milestoneLines,
   openToRoles,
   partnerLine,
@@ -170,9 +172,25 @@ describe("postLines", () => {
     );
   });
 
-  it("warns about a film only until its day, and only when there is one", () => {
+  it("does not know a post before its day, and counts it from that day on", () => {
+    const posts = [post("out", "2026-12-01"), post("waits", "2027-01-14")];
+    expect(postLines("2027-01-13", posts)).toBe("- kamiljan.com/blog/out: Title out. About out.");
+    expect(postLines("2027-01-14", posts).split("\n")).toEqual([
+      "- kamiljan.com/blog/waits: Title waits. About waits.",
+      "- kamiljan.com/blog/out: Title out. About out.",
+    ]);
+    // the line about older posts must not give the waiting one away by a number
+    const many = Array.from({ length: MAX_POSTS + 2 }, (_, i) =>
+      post(`p${String(i)}`, `2026-01-${String(i + 1).padStart(2, "0")}`),
+    );
+    expect(postLines("2027-01-13", [...many, post("waits", "2027-01-14")])).toContain(
+      "- 2 older posts are listed at kamiljan.com/blog.",
+    );
+  });
+
+  it("warns about the film of a post that is out early, until its day", () => {
     const at = (today: string, body = film) =>
-      postLines(today, [post("f", "2026-12-30", { body })]);
+      postLines(today, [post("f", "2026-12-30", { body, early: true })]);
     const warning = "Its film is NOT public yet; it opens around 2026-12-30.";
     expect(at("2026-12-29")).toBe(`- kamiljan.com/blog/f: Title film. About film. ${warning}`);
     expect(at("2026-12-30")).toBe("- kamiljan.com/blog/f: Title film. About film.");
@@ -204,7 +222,7 @@ describe("siteLines", () => {
       "Contact form: kamiljan.com/kontakt.",
       "About him: kamiljan.com/o-mnie (who he is, ways to work together), kamiljan.com/cv (CV), kamiljan.com/claude (how he builds with AI agents). Profiles: linkedin.com/in/kamiljan11, github.com/kamiljan11, youtube.com/@kamiljan11 (his channel, in Polish).",
       `Case studies, ${String(CASE_STUDIES.en.length)} write-ups of real builds, each at kamiljan.com/case-studies#name. Those not linked in SELECTED WORK:`,
-      `Blog (kamiljan.com/blog), ${String(POSTS.length)} posts so far, newest first:`,
+      `Blog (kamiljan.com/blog), ${String(postsOut("2026-12-23").length)} posts so far, newest first:`,
     ];
     const places = headings.map(at);
     expect(places).not.toContain(-1);

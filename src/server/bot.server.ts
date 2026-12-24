@@ -8,6 +8,7 @@ import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/serve
 import { generateText } from "ai";
 import { type Lang } from "../i18n";
 import { CONTACT } from "../lib/social";
+import { today } from "./blog.server";
 import { systemPrompt } from "./bot.prompt";
 import { failure, withChosenModel } from "./chatModel";
 import { isCut, MODEL_SETTINGS } from "./model";
@@ -113,7 +114,7 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
 
   let system: string;
   try {
-    system = systemPrompt(new Date(now).toISOString().slice(0, 10));
+    system = systemPrompt(today());
   } catch (error) {
     // our own data is broken (e.g. a renamed line on the CV): its message names the place
     console.error("[bot] the prompt cannot be built", String(error));

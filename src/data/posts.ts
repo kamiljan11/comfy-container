@@ -1,8 +1,11 @@
-import { type Lang } from "../i18n";
+import type { Lang } from "../i18n";
 
 /**
  * Blog posts. Content is data, not JSX, so a post is added here and nowhere
- * else: /blog lists this array and /blog/$slug renders one entry.
+ * else: /blog lists this array, /blog/$slug renders one entry and /sitemap.xml
+ * names it, each through src/server/blog.server.ts, which leaves out the posts
+ * whose day has not come. Pages must not import this file: every text in it
+ * would travel to the browser.
  *
  * Text blocks may carry links written as [label](https://…); `inlineSegments` in
  * src/lib/inline.ts turns them into anchors. Every fact in a post has to come
@@ -11,7 +14,8 @@ import { type Lang } from "../i18n";
  */
 
 export type Block =
-  | { t: "p"; text: string }
+  /** `film`: id of a YouTube film the paragraph links; it shows once YouTube shows the film (ADR 0021) */
+  | { t: "p"; text: string; film?: string }
   | { t: "h2"; id: string; text: string }
   | { t: "list"; items: string[] }
   | { t: "code"; code: string }
@@ -28,8 +32,13 @@ export type PostBody = {
 
 export type Post = {
   slug: string;
-  /** ISO date, shown as the publication date */
+  /**
+   * ISO date, shown as the publication date. The post exists from midnight in Poland on that day: a
+   * date ahead makes it wait on the site and come out by itself (ADR 0021).
+   */
   date: string;
+  /** stands on the site before its date; only for the one post that was public before the date decided */
+  early?: true;
   repo?: string;
   /**
    * Set when the full text was published elsewhere (ADR 0007). The post is then
@@ -96,6 +105,7 @@ export const POSTS: Post[] = [
   {
     slug: "claude-od-zera-darmowy-kurs",
     date: "2026-12-30",
+    early: true, // public since 2026-12-19, dated for its film; can go after 2026-12-30
     cover: {
       src: "/blog/claude-od-zera-darmowy-kurs/thumb.webp",
       srcEn: "/blog/claude-od-zera-darmowy-kurs/thumb-en.webp",
@@ -4098,16 +4108,6 @@ export const POSTS: Post[] = [
     },
   },
 ];
-
-/** The /blog card picture in the reader's language. */
-export function coverSrc(post: Post, lang: Lang): string {
-  return lang === "en" ? (post.cover.srcEn ?? post.cover.src) : post.cover.src;
-}
-
-/** The 1200x630 picture a shared link shows (worded, so it reads without the page around it). */
-export function shareImage(slug: string): string {
-  return `/blog/${slug}/og.jpg`;
-}
 
 export function findPost(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);

@@ -1,16 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useLang } from "../hooks/useLang";
-import { coverSrc, POSTS, type Post } from "../data/posts";
+import { loadPostCards } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
+import { coverSrc } from "../lib/postPictures";
 import { pageMeta } from "../lib/seo";
+import type { PostCard } from "../server/blog.server";
 
 /**
- * /blog — the list of posts from src/data/posts.ts, newest first. It was a
- * noindex placeholder until the first post existed; now it is a real page.
+ * /blog — the posts that exist today, newest first. The server picks them at
+ * every request (src/server/blog.server.ts), so a post dated ahead joins the
+ * list on its day.
  */
 
 export const Route = createFileRoute("/blog/")({
+  loader: () => loadPostCards(),
   head: () => ({
     meta: [
       ...pageMeta({
@@ -47,7 +51,7 @@ const COPY: Record<
 };
 
 /** The photo's author and licence over the card; a CC licence gets its two links. */
-function Credit({ cover, lang }: { cover: Post["cover"]; lang: Lang }) {
+function Credit({ cover, lang }: { cover: PostCard["cover"]; lang: Lang }) {
   const text = cover.credit?.[lang];
   if (!text) return null;
   const links = cover.creditLinks;
@@ -67,7 +71,7 @@ function Credit({ cover, lang }: { cover: Post["cover"]; lang: Lang }) {
   );
 }
 
-function BlogCard({ post: p, lang, eager }: { post: Post; lang: Lang; eager: boolean }) {
+function BlogCard({ post: p, lang, eager }: { post: PostCard; lang: Lang; eager: boolean }) {
   const c = COPY[lang];
   const b = p.body[lang];
   return (
@@ -116,7 +120,7 @@ function BlogCard({ post: p, lang, eager }: { post: Post; lang: Lang; eager: boo
 function BlogPage() {
   const [lang] = useLang("pl");
   const c = COPY[lang];
-  const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = Route.useLoaderData();
   return (
     <div className="svc-page blog-page">
       <div className="container">
