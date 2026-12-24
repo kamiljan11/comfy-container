@@ -109,13 +109,13 @@ const COPY: Record<Lang, Copy> = {
 /** Title and description follow the language in the address; without one they are Polish, like the page. */
 const META: Record<Lang, { title: string; description: string; locale: "pl_PL" | "en_US" }> = {
   pl: {
-    title: "Książki | Duchowość na co dzień | Kamil Jan",
+    title: "Simplified Practical Spirituality: duchowość na co dzień | Kamil Jan",
     description:
       "Przewodnik Kamila Jana po duchowości na co dzień, w wersji krótkiej i pełnej, po angielsku. Do czytania od razu, także na telefonie, albo do pobrania jako EPUB i PDF, bezpłatnie i bez zapisu na listę.",
     locale: "pl_PL",
   },
   en: {
-    title: "Books | Spirituality for everyday life | Kamil Jan",
+    title: "Simplified Practical Spirituality: books for everyday life | Kamil Jan",
     description:
       "A guide by Kamil Jan to spirituality in everyday life, in a short and a full version. Read it right away, also on a phone, or download the EPUB and PDF, free and without signing up.",
     locale: "en_US",
