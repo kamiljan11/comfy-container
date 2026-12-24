@@ -76,6 +76,10 @@ const UI: Record<
     backTop: string;
     more: string;
     moreSub: string;
+    footTitle: string;
+    footText: string;
+    footCta: string;
+    footMail: string;
   }
 > = {
   en: {
@@ -98,6 +102,10 @@ const UI: Record<
     backTop: "↑ Back to top",
     more: "More work",
     moreSub: "Shorter write-ups: same honesty, less depth.",
+    footTitle: "Does one of these look like your company?",
+    footText: "Tell me which one, and we will go through your process in a free 30-minute call.",
+    footCta: "Book a free consultation",
+    footMail: "or write to",
   },
   pl: {
     h1: "Realizacje",
@@ -119,6 +127,10 @@ const UI: Record<
     backTop: "↑ Do góry",
     more: "Więcej prac",
     moreSub: "Krótsze opisy: ta sama szczerość, mniej głębi.",
+    footTitle: "Któryś z tych projektów przypomina Twoją firmę?",
+    footText: "Napisz który, a przejdziemy przez Twój proces na bezpłatnej, 30-minutowej rozmowie.",
+    footCta: "Umów bezpłatną konsultację",
+    footMail: "albo napisz na",
   },
 };
 
@@ -194,7 +206,7 @@ function CaseStudiesPage() {
   }, [hash]);
 
   return (
-    <div className="cv-page">
+    <main className="cv-page">
       <div className="read-progress" aria-hidden="true" />
       <script
         type="application/ld+json"
@@ -336,15 +348,16 @@ function CaseStudiesPage() {
         </section>
       )}
 
-      <div className="cs-foot">
-        <p>
-          Want the depth behind any of these?{" "}
-          <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
-        </p>
-        <Link to="/" className="cv-back">
-          ← back to kamiljan.com
+      <section className="svc-cta cs-cta">
+        <h2>{t.footTitle}</h2>
+        <p>{t.footText}</p>
+        <Link className="btn-primary" to="/kontakt">
+          {t.footCta}
         </Link>
-      </div>
-    </div>
+        <p className="cs-cta-mail">
+          {t.footMail} <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+        </p>
+      </section>
+    </main>
   );
 }
