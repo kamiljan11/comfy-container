@@ -2,7 +2,17 @@ import { describe, expect, it } from "vitest";
 import file from "../data/workday.json";
 import { WORKDAY_COPY } from "../content/workday";
 import { minuteOf, ownerWrote, summarise } from "../../scripts/workday-core";
-import { clock, readWorkDay, readingAt, ridge, stretches, type Lane } from "./workday";
+import {
+  clock,
+  laneWorks,
+  middle,
+  playAt,
+  readWorkDay,
+  readingAt,
+  ridge,
+  stretches,
+  type Lane,
+} from "./workday";
 
 const DAY = "2026-12-23";
 const at = (time: string) => `${DAY}T${time}:00.000Z`;
@@ -111,6 +121,43 @@ describe("the day on the page", () => {
     expect(() => readWorkDay({ ...file, stopped: file.stopped.replace(/^0/, "-1") })).toThrow(
       /stopped/,
     );
+  });
+});
+
+describe("reading one moment", () => {
+  const lane = (more: Partial<Lane>): Lane => ({
+    id: "x",
+    talking: [false],
+    agents: [0],
+    peak: 0,
+    agentsTotal: 0,
+    ...more,
+  });
+  const talks = lane({ talking: [true] });
+  const waits = lane({ agents: [3] });
+
+  it("counts a conversation as working when it answers or its agents do", () => {
+    expect(laneWorks(talks, 0)).toBe(true);
+    expect(laneWorks(waits, 0)).toBe(true);
+    expect(laneWorks(lane({}), 0)).toBe(false);
+    const day = { ...readWorkDay(file), lanes: [talks, waits, lane({})], stopped: [4], owner: [2] };
+    expect(readingAt(day, 0)).toEqual({ conversations: 2, agents: 3, stopped: 4, owner: 2 });
+  });
+});
+
+describe("the playing clock", () => {
+  const clip = { from: 0, to: 9, steps: 10, dayMs: 1000 };
+
+  it("starts in the middle of the first step and moves with the time", () => {
+    expect(playAt(clip, 0)).toEqual({ at: 0.05, step: 0, done: false });
+    expect(playAt(clip, 500).step).toBe(5);
+    expect(playAt(clip, 500).done).toBe(false);
+  });
+
+  it("ends exactly on the last step, however late the frame comes", () => {
+    const end = { at: middle(9, 10), step: 9, done: true };
+    expect(playAt(clip, 900)).toEqual(end);
+    expect(playAt(clip, 60_000)).toEqual(end);
   });
 });
 

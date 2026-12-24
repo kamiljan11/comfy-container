@@ -109,3 +109,16 @@ export function stretches(talking: boolean[]): [number, number][] {
   });
   return out;
 }
+
+/** Where the needle stands at a step: the middle of its ten minutes, as a share of the day. */
+export const middle = (step: number, steps: number): number => (step + 0.5) / steps;
+
+/** The playing clock: where the needle is after `elapsed` ms, on the way from one step to another. */
+export function playAt(
+  { from, to, steps, dayMs }: { from: number; to: number; steps: number; dayMs: number },
+  elapsed: number,
+): { at: number; step: number; done: boolean } {
+  const end = middle(to, steps);
+  const at = Math.min(middle(from, steps) + elapsed / dayMs, end);
+  return { at, step: Math.min(Math.floor(at * steps), to), done: at >= end };
+}

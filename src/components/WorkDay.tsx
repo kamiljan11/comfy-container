@@ -5,6 +5,8 @@ import type { Lang } from "../i18n";
 import {
   clock,
   laneWorks,
+  middle,
+  playAt,
   readWorkDay,
   readingAt,
   ridge,
@@ -26,7 +28,6 @@ const START = DAY.totals.busiestStep;
 const PLAY_MS = 11_000;
 const MOST_STOPPED = Math.max(...DAY.stopped);
 
-const middle = (step: number) => (step + 0.5) / DAY.steps;
 const href = (path: string, lang: Lang) => `${path}?lang=${lang}`;
 
 const LaneRow = memo(function LaneRow({
@@ -77,7 +78,7 @@ const Marks = memo(function Marks({
             key={s}
             style={
               {
-                left: `${String(middle(s) * 100)}%`,
+                left: `${String(middle(s, DAY.steps) * 100)}%`,
                 "--n": kind === "stopped" ? n / MOST_STOPPED : Math.min(n, 5) / 5,
               } as CSSProperties
             }
@@ -118,17 +119,13 @@ export function WorkDay({ lang }: { lang: Lang }) {
       let begin: number | null = null;
       const tick = (ms: number) => {
         begin ??= ms;
-        const at = Math.min(middle(from) + (ms - begin) / PLAY_MS, middle(to));
+        const clip = { from, to, steps: DAY.steps, dayMs: PLAY_MS };
+        const { at, step: s, done } = playAt(clip, ms - begin);
         place(at);
-        const s = Math.min(Math.floor(at * DAY.steps), to);
         setStep(s);
-        resumeAt.current = s;
-        if (at < middle(to)) {
-          frame.current = requestAnimationFrame(tick);
-          return;
-        }
-        resumeAt.current = null;
-        setPlaying(false);
+        resumeAt.current = done ? null : s;
+        if (done) setPlaying(false);
+        else frame.current = requestAnimationFrame(tick);
       };
       frame.current = requestAnimationFrame(tick);
     },
@@ -159,7 +156,7 @@ export function WorkDay({ lang }: { lang: Lang }) {
     stop();
     resumeAt.current = s;
     setStep(s);
-    place(middle(s));
+    place(middle(s, DAY.steps));
   };
 
   const onPlay = () => {
@@ -217,7 +214,7 @@ export function WorkDay({ lang }: { lang: Lang }) {
           <div
             className="day-chart"
             ref={chartRef}
-            style={{ "--at": middle(START) } as CSSProperties}
+            style={{ "--at": middle(START, DAY.steps) } as CSSProperties}
           >
             <input
               type="range"
