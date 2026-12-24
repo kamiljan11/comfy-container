@@ -41,10 +41,14 @@ npm run dev
 ```bash
 npm run lint
 npx tsc -b        # this repo has no project references, but -b still typechecks it fully
-npm test          # vitest — pure helpers only, see src/server/*.test.ts
+npm test          # vitest: helpers, data, and the gate of the blog
 npm run build
 node scripts/check-chat-facts.mjs   # which facts of the chat nobody has confirmed for 90 days
+npm run blog:receipt -- verify <slug>   # what a blog post still needs before it may be published
 ```
+
+A new or edited blog post goes through the steps of `docs/BLOG.md`. The language step needs `python3` and two
+checkers from outside this repository; their paths can be set in `HUMANIZER_CHECK` and `LANGUAGE_TOOL_CHECK`.
 
 What the chat knows comes from the data of the pages (`src/server/bot.facts.ts`, ADR 0016). How to
 correct a fact: `docs/RUNBOOK.md`, section "Fakty czatu".

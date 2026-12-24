@@ -5,6 +5,10 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Blog: a post reaches the site only with a receipt (`docs/BLOG.md`, ADR 0019): search phrase, facts with opened sources, a language check, a cold reader without any background per language (every term they do not understand is explained where it first stands, or gone; the text has to be worth reading without its film), no copying from the guest article or the film's description. The test names what is missing. 18 older posts are exempt while their text stays, by a list that only shrinks; the deepfake article is the first one with a receipt. In the guide "Claude od zera" four statements that Anthropic's help pages contradict are corrected.
+- Blog: search results get titles of about 60 and descriptions of about 155 characters (a hard stop at 65 and 165), the data for search engines names the picture and the day of the last change, and every post links to related ones ("Czytaj też").
+- `/sitemap.xml` is built from the pages and the posts, so a new post cannot be missing from it (the November news episode was).
+
 - /case-studies, the agency platform: it said in three places that three client sites run on it; cars, tours and beauty.reykjawwwik.is are demos of invented companies (projects.json), the one client site is journeyiceland.is.
 - /case-studies: 25 studies instead of 23. New: the AI dictionary written and reviewed by AI agents, and code tests moved from paid GitHub machines to a throw-away virtual machine. Rewritten: the chat on this site (facts from the site's own data, eight control questions before, the four wrong ones again after, the newer model). Polish and English.
 - Chat: at most 15 questions in ten minutes from one address; the shared cap of 200 an hour stays behind it. Past either one the visitor gets the same short polite sentence with the e-mail address. The privacy policy now names the chat next to the form.

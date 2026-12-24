@@ -1,6 +1,7 @@
 // Share previews (LinkedIn, Facebook, X) read og:* from the server HTML. Before
 // this test every page except blog posts sent the homepage's og:title.
 import { test, expect } from "./fixtures";
+import { POSTS } from "../src/data/posts";
 
 // English pages keep the root en_US; everything else is Polish on the server
 const EN = new Set(["/case-studies", "/claude", "/cv"]);
@@ -18,24 +19,7 @@ const PAGES = [
   "/uslugi",
   "/uslugi/integracje",
   "/blog",
-  "/blog/claude-autoshutdown",
-  "/blog/oszusci-moga-podrobic-glos-wnuczka",
-  "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem",
-  "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt",
-  "/blog/95-procent-firm-bez-zwrotu-z-ai",
-  "/blog/anna-z-116-117-to-automat",
-  "/blog/szkola-750-tys-na-cyberbezpieczenstwo",
-  "/blog/ai-gotowe-bez-dowodu",
-  "/blog/czat-ai-a-agent-ai",
-  "/blog/orzeczenia-ktore-mowily-co-innego",
-  "/blog/dane-klienta-w-czacie-ai",
-  "/blog/ksef-bez-przepisywania",
-  "/blog/aplikacje-rozbierajace-zakazane",
-  "/blog/ksef-najmniejsze-firmy",
-  "/blog/7-zachowan-ai-ktore-cie-zawodza",
-  "/blog/ile-naprawde-kosztuje-ai-w-firmie",
-  "/blog/deepfake-jak-sie-chronic",
-  "/blog/claude-od-zera-darmowy-kurs",
+  ...POSTS.map((p) => `/blog/${p.slug}`),
 ];
 
 // one literal pattern over all meta tags; a later tag with the same key wins,

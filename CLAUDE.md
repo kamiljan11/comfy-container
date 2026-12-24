@@ -33,6 +33,7 @@
 
 ## Kontekst projektu
 
+- **Wpis na blogu:** kazdy nowy albo zmieniany wpis przechodzi kroki z `docs/BLOG.md` (`npm run blog:receipt`); bez waznego kwitu test nie przepuszcza. Nie dopisuj do `exempt.json`, nie edytuj kwitu recznie.
 - Stack: TanStack Start/Router 1.16x + React 19 + Vite 7 + Tailwind 4 + shadcn/ui; AI = Anthropic Claude Haiku przez `@ai-sdk/anthropic`; mail = Resend; hosting = Vercel (git push = deploy). Brak bazy danych. Pelna mapa: `docs/ARCHITECTURE.md`.
 - Komendy: `npm run dev` / `npm run build` / `npm run lint` / `npx tsc -b` / `npm test`
 - Plik wzorcowy komponentu: `src/components/ChatBot.tsx` (stan + efekty + fallbacky UI)

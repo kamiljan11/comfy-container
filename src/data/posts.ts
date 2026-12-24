@@ -1,8 +1,10 @@
-import { type Lang } from "../i18n";
+import type { Lang } from "../i18n";
 
 /**
  * Blog posts. Content is data, not JSX, so a post is added here and nowhere
- * else: /blog lists this array and /blog/$slug renders one entry.
+ * else: /blog lists this array, /blog/$slug renders one entry and /sitemap.xml
+ * names it. The steps before a post may be published are in docs/BLOG.md; the
+ * tests refuse a post that skipped them.
  *
  * Text blocks may carry links written as [label](https://…); `inlineSegments` in
  * src/lib/inline.ts turns them into anchors. Every fact in a post has to come
@@ -21,6 +23,9 @@ export type Block =
 
 export type PostBody = {
   title: string;
+  /** the title for search results and shared links, when `title` is too long for them (src/lib/blogSeo.ts) */
+  seoTitle?: string;
+  /** shown on the /blog card and, the Polish one, under the title in search results */
   description: string;
   lead: string;
   blocks: Block[];
@@ -30,6 +35,10 @@ export type Post = {
   slug: string;
   /** ISO date, shown as the publication date */
   date: string;
+  /** ISO date of the last change a reader would notice; set it when you edit a published text */
+  updated?: string;
+  /** slugs of posts on a close subject; the link shows on both pages (src/lib/blogSeo.ts) */
+  related: string[];
   repo?: string;
   /**
    * Set when the full text was published elsewhere (ADR 0007). The post is then
@@ -85,6 +94,11 @@ export const POSTS: Post[] = [
   {
     slug: "claude-od-zera-darmowy-kurs",
     date: "2026-12-30",
+    related: [
+      "7-zachowan-ai-ktore-cie-zawodza",
+      "ai-gotowe-bez-dowodu",
+      "dane-klienta-w-czacie-ai",
+    ],
     cover: {
       src: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
       width: 1600,
@@ -97,8 +111,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
+        seoTitle: "Claude od zera: darmowy poradnik po polsku w 4 poziomach",
         description:
-          "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude oraz mój system pracy. Dokładne kliknięcia, gotowe polecenia i rzeczy do sprawdzenia.",
+          "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude i mój system pracy. Dokładne kliknięcia i gotowe polecenia.",
         lead: "Ten poradnik prowadzi przez 4 poziomy Claude: od założenia konta po AI, które pracuje, gdy Ciebie nie ma. Każdy krok ma kliknięcia, gotowe polecenia i rzecz do sprawdzenia. Nagrałem wszystko w jednym filmie, który trwa 2 godziny, a tu masz wersję do robienia krok po kroku. [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
         blocks: [
           {
@@ -193,11 +208,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Zmyślanie. To jedyny rozdział, który polecam obejrzeć w całości. AI potrafi zmyślić przepis, liczbę albo cytat z pełnym przekonaniem, a nazywa się to halucynacją. W 2023 roku w Nowym Jorku prawnicy złożyli w sądzie pismo z wyrokami wymyślonymi przez ChatGPT, takie sprawy się nigdy nie odbyły, a sąd ukarał ich grzywną 5 tysięcy dolarów. Zasada brzmi: Claude pisze, a Ty odpowiadasz za fakty. Liczby, daty, przepisy i nazwiska sprawdzasz w źródle. Jak to robić, pokazuję w rozdziale [Dlaczego Claude zmyśla fakty](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+            text: "Zmyślanie. To jedyny rozdział, który polecam obejrzeć w całości. AI potrafi zmyślić przepis, liczbę albo cytat z pełnym przekonaniem, a nazywa się to [halucynacją](/slowniczek/halucynacja). W 2023 roku w Nowym Jorku prawnicy złożyli w sądzie pismo z wyrokami wymyślonymi przez ChatGPT, takie sprawy się nigdy nie odbyły, a sąd ukarał ich grzywną 5 tysięcy dolarów. Zasada brzmi: Claude pisze, a Ty odpowiadasz za fakty. Liczby, daty, przepisy i nazwiska sprawdzasz w źródle. Jak to robić, pokazuję w rozdziale [Dlaczego Claude zmyśla fakty](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
           },
           {
             t: "p",
-            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat z źródła, a obok kolumna "zgadza się / nie jestem pewien":',
+            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat ze źródła, a obok kolumna "zgadza się / nie jestem pewien":',
           },
           {
             t: "code",
@@ -225,7 +240,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude Design. To osobne narzędzie do prezentacji i projektów wizualnych: po lewej rozmawiasz, po prawej powstaje projekt, który możesz klikać, komentować i eksportować do PDF albo PowerPointa. Jest też w darmowym planie, z mniejszym limitem. Najważniejsza rada: im dokładniej opiszesz, co ma być na slajdzie, jakie czcionki i ile slajdów, tym lepszy wynik. Wgraj swoje kolory, czcionki i logo jako system marki, a wszystko, co powstaje, będzie wyglądać jak Twoje. [Rozdział o Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+            text: "Claude Design. To osobne narzędzie do prezentacji i projektów wizualnych: po lewej rozmawiasz, po prawej powstaje projekt, który możesz klikać, komentować i eksportować do PDF albo PowerPointa. Jest też w darmowym planie, z mniejszym limitem. Najważniejsza rada: im dokładniej opiszesz, co ma być na slajdzie, jakie czcionki i ile slajdów, tym lepszy wynik. Na płatnym planie wgraj swoje kolory, czcionki i logo jako system marki, a wszystko, co powstaje, będzie wyglądać jak Twoje. [Rozdział o Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
           },
           {
             t: "img",
@@ -267,7 +282,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Limity i cena. Claude liczy pracę w tokenach, czyli małych kawałkach tekstu. Im dłuższa rozmowa, tym więcej tekstu bierze pod uwagę przy każdej odpowiedzi, więc limit znika szybciej. Limity są dwa i mają je wszystkie plany: sesja, która odnawia się po 5 godzinach od pierwszej wiadomości, oraz limit tygodniowy wspólny dla przeglądarki, komputera i telefonu. Ile zostało, zobaczysz w ustawieniach w zakładce Usage. Cztery sposoby, żeby nie przepalać: nowy temat to nowa rozmowa, stałe dokumenty wgraj raz do projektu, do prostych rzeczy użyj lżejszego modelu i wrzucaj tylko potrzebne pliki. [Skąd się biorą limity](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+            text: "Limity i cena. Claude liczy pracę w tokenach, czyli małych kawałkach tekstu. Im dłuższa rozmowa, tym więcej tekstu bierze pod uwagę przy każdej odpowiedzi, więc limit znika szybciej. Limity na płatnych planach są dwa: sesja, która odnawia się po 5 godzinach od pierwszej wiadomości, oraz limit tygodniowy wspólny dla przeglądarki, komputera i telefonu. Ile zostało, zobaczysz w ustawieniach w zakładce Usage. Cztery sposoby, żeby nie przepalać: nowy temat to nowa rozmowa, stałe dokumenty wgraj raz do projektu, do prostych rzeczy użyj lżejszego modelu i wrzucaj tylko potrzebne pliki. [Skąd się biorą limity](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
           },
           {
             t: "p",
@@ -308,7 +323,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Uwaga:** gdy Claude ma wysłać e-mail, domyślnie zapyta o zgodę. W trybie auto nie pyta o zgodę przed wysłaniem, a w trybie Bypass praktycznie wcale. Na początku zostań przy pytaniu o zgodę i nie dawaj Claude wysyłania poczty bez Twojego kliknięcia.",
+            text: "**Uwaga:** w trybie manual Claude pyta o zgodę, zanim wyśle e-mail. W trybie auto, który na płatnych planach może być ustawiony od początku, potrafi wysłać go bez pytania, a w trybie Bypass nie pyta praktycznie wcale. Tryb widzisz w okienku wiadomości. Na początku ustaw manual i nie dawaj Claude wysyłania poczty bez Twojego kliknięcia.",
           },
           {
             t: "p",
@@ -349,11 +364,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Kto go pilnuje? Domyślnie Claude pracuje w trybie auto: nie pyta o zgodę przy każdym kroku, a jego działania sprawdza automat. Przy ważnych plikach albo gdy coś ma zostać wysłane, przełącz w okienku wiadomości na tryb manual, wtedy pyta przed każdym działaniem. Opcja Bypass pyta jeszcze mniej. [Tryb auto i manual](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+            text: "Kto go pilnuje? Na płatnych planach Claude zwykle pracuje w trybie auto: nie pyta o zgodę przy każdym kroku, a jego działania sprawdza automat. Przy ważnych plikach albo gdy coś ma zostać wysłane, przełącz w okienku wiadomości na tryb manual, wtedy pyta przed każdym działaniem. Opcja Bypass pyta jeszcze mniej. [Tryb auto i manual](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
           },
           {
             t: "p",
-            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (działa też w przeglądarkach na silniku Chrome, na przykład w Brave), logujesz się i otwierasz panel z boku. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
+            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (potrzebny jest płatny plan; oficjalnie działa tylko w Chrome, ja używam go też w Brave), logujesz się i otwierasz panel z boku. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
           },
           {
             t: "code",
@@ -361,7 +376,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Płatności i zakupy Claude zostawia Ci do potwierdzenia, więc nie omijaj tego na początku. Najważniejsze zagrożenie to prompt injection: na stronach albo w mailach bywają ukryte instrukcje, nawet białą, malutką czcionką, które mają oszukać model, żeby wykradł Twoje dane albo zrobił coś niebezpiecznego. Instrukcja w ustawieniach pomaga, ale nie daje gwarancji. Lepiej powiedz wprost: "Przy każdej niebezpiecznej akcji zatrzymaj się i poproś mnie o pozwolenie." I nie każ szukać podejrzanych rzeczy. [Zakupy i bezpieczeństwo](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). Cały rozdział o przeglądarce: [Jak Claude sam klika po stronach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+            text: 'Płatności i zakupy Claude zostawia Ci do potwierdzenia, więc nie omijaj tego na początku. Najważniejsze zagrożenie to [prompt injection](/slowniczek/prompt-injection): na stronach albo w mailach bywają ukryte instrukcje, nawet białą, malutką czcionką, które mają oszukać model, żeby wykradł Twoje dane albo zrobił coś niebezpiecznego. Instrukcja w ustawieniach pomaga, ale nie daje gwarancji. Lepiej powiedz wprost: "Przy każdej niebezpiecznej akcji zatrzymaj się i poproś mnie o pozwolenie." I nie każ szukać podejrzanych rzeczy. [Zakupy i bezpieczeństwo](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). Cały rozdział o przeglądarce: [Jak Claude sam klika po stronach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
           },
           {
             t: "p",
@@ -570,7 +585,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Made-up facts. This is the one chapter I recommend watching in full. AI can invent a regulation, a number or a quote with total confidence, and this is called a hallucination. In 2023 in New York, lawyers filed a court paper with rulings invented by ChatGPT, such cases never existed, and the court fined them 5 thousand dollars. The rule: Claude writes, you answer for the facts. Numbers, dates, regulations and names you check in the source. I show how in the chapter [Why Claude makes up facts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+            text: "Made-up facts. This is the one chapter I recommend watching in full. AI can invent a regulation, a number or a quote with total confidence, and this is called a [hallucination](/slowniczek/halucynacja?lang=en). In 2023 in New York, lawyers filed a court paper with rulings invented by ChatGPT, such cases never existed, and the court fined them 5 thousand dollars. The rule: Claude writes, you answer for the facts. Numbers, dates, regulations and names you check in the source. I show how in the chapter [Why Claude makes up facts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
           },
           {
             t: "p",
@@ -602,7 +617,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude Design. A separate tool for presentations and visual projects: you talk on the left, and on the right the project appears, which you can click, comment on and export to PDF or PowerPoint. It is also on the free plan, with a smaller limit. The key advice: the more exactly you describe what goes on the slide, which fonts and how many slides, the better the result. Upload your colours, fonts and logo as a brand system, and everything that is made will look like yours. [Chapter on Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+            text: "Claude Design. A separate tool for presentations and visual projects: you talk on the left, and on the right the project appears, which you can click, comment on and export to PDF or PowerPoint. It is also on the free plan, with a smaller limit. The key advice: the more exactly you describe what goes on the slide, which fonts and how many slides, the better the result. On a paid plan upload your colours, fonts and logo as a brand system, and everything that is made will look like yours. [Chapter on Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
           },
           {
             t: "img",
@@ -644,7 +659,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Limits and price. Claude counts work in tokens, small pieces of text. The longer the conversation, the more text it considers with each answer, so the limit disappears faster. There are two limits and every plan has them: a session that renews 5 hours after your first message, and a weekly limit shared by the browser, the computer and the phone. You see what is left in the settings, in the Usage tab. Four ways not to burn it: a new topic is a new conversation, upload fixed documents once to a project, use a lighter model for simple things and upload only the files you need. [Where limits come from](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+            text: "Limits and price. Claude counts work in tokens, small pieces of text. The longer the conversation, the more text it considers with each answer, so the limit disappears faster. Paid plans have two limits: a session that renews 5 hours after your first message, and a weekly limit shared by the browser, the computer and the phone. You see what is left in the settings, in the Usage tab. Four ways not to burn it: a new topic is a new conversation, upload fixed documents once to a project, use a lighter model for simple things and upload only the files you need. [Where limits come from](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
           },
           {
             t: "p",
@@ -685,7 +700,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Warning:** when Claude is to send an e-mail, it asks for your consent by default. In auto mode it does not ask before sending, and in Bypass mode practically never. At the start stay with asking for consent and do not let Claude send mail without your click.",
+            text: "**Warning:** in manual mode Claude asks for your consent before it sends an e-mail. In auto mode, which may be set from the start on paid plans, it can send one without asking, and in Bypass mode it practically never asks. You see the mode in the message box. At the start set it to manual and do not let Claude send mail without your click.",
           },
           {
             t: "p",
@@ -726,11 +741,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Who watches it? By default Claude works in auto mode: it does not ask for consent at every step, and its actions are checked by an automatic checker. With important files, or when something is to be sent, switch to manual mode in the message box, and then it asks before every action. The Bypass option asks even less. [Auto and manual mode](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+            text: "Who watches it? On paid plans Claude usually works in auto mode: it does not ask for consent at every step, and its actions are checked by an automatic checker. With important files, or when something is to be sent, switch to manual mode in the message box, and then it asks before every action. The Bypass option asks even less. [Auto and manual mode](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
           },
           {
             t: "p",
-            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it also works in Chrome based browsers, for example Brave), log in and open the side panel. You write what it should do, and it clicks, types and fills in forms.",
+            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it needs a paid plan; officially it works only in Chrome, I use it in Brave too), log in and open the side panel. You write what it should do, and it clicks, types and fills in forms.",
           },
           {
             t: "code",
@@ -738,7 +753,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Claude leaves payments and purchases to your confirmation, so do not bypass that at the start. The biggest threat is prompt injection: on websites or in e-mails there are sometimes hidden instructions, even in tiny white text, meant to trick the model into stealing your data or doing something dangerous. An instruction in the settings helps but gives no guarantee. Better say it plainly: "Before any dangerous action, stop and ask me for permission." And do not send it looking for suspicious things. [Purchases and safety](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). The whole browser chapter: [How Claude clicks through websites by itself](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+            text: 'Claude leaves payments and purchases to your confirmation, so do not bypass that at the start. The biggest threat is [prompt injection](/slowniczek/prompt-injection?lang=en): on websites or in e-mails there are sometimes hidden instructions, even in tiny white text, meant to trick the model into stealing your data or doing something dangerous. An instruction in the settings helps but gives no guarantee. Better say it plainly: "Before any dangerous action, stop and ask me for permission." And do not send it looking for suspicious things. [Purchases and safety](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). The whole browser chapter: [How Claude clicks through websites by itself](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
           },
           {
             t: "p",
@@ -857,6 +872,8 @@ export const POSTS: Post[] = [
     // the panel's read-only client returns HTTP 500 since 2026-12-10; not the draft)
     slug: "deepfake-jak-sie-chronic",
     date: "2026-12-13",
+    updated: "2026-12-24",
+    related: ["oszusci-moga-podrobic-glos-wnuczka", "aplikacje-rozbierajace-zakazane"],
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
     // pixel-matched to the portal image), with the title on it; nothing taken from the portal
@@ -873,26 +890,28 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Deepfake'i z ministrami i fałszywy policjant na wideo. Jak chronić się przed atakami AI. Mój tekst na toRzeszów.pl",
+        seoTitle: "Deepfake: jak chronić się przed atakami AI",
         description:
-          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” wygenerowany przez AI namówił kobietę do wpłaty 50 tys. zł. Napisałem dla toRzeszów.pl, jak się chronić: trzy poziomy ochrony.",
-        lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sztuczna inteligencja pomaga oszustom i szpiegom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
+          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” z AI namówił kobietę do wpłaty 50 tys. zł. Trzy poziomy ochrony.",
+        lead: "Napisałem dla toRzeszów.pl, portalu o Rzeszowie i okolicy, tekst o tym, jak sztuczna inteligencja (w skrócie AI) pomaga oszustom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
         blocks: [
           {
             t: "p",
-            text: "20 listopada 2026 r., po ostrzeżeniach na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako **deepfake'i**. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie. Według policji nagranie było deepfakiem. Pieniądze udało się zablokować.",
+            text: "20 listopada 2026 r., po ostrzeżeniach przed atakiem z powietrza na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako [deepfake'i](/slowniczek/deepfake), czyli fałszywe filmy, w których AI podrabia czyjąś twarz i głos. Taki film może też trafić do każdego z nas. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie, czyli automacie do kryptowalut, pieniędzy istniejących tylko w internecie. Według policji nagranie było deepfakiem. Prawdziwy policjant, do którego się zgłosiła, poprosił właściciela bitomatu o zablokowanie pieniędzy i oszuści nic nie dostali.",
           },
           {
             t: "p",
-            text: "Rządowe sprawozdanie o cyberbezpieczeństwie za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**. Według Microsoftu w wiadomość phishingową przygotowaną automatycznie przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
+            text: "Rządowe sprawozdanie o cyberbezpieczeństwie, czyli bezpieczeństwie w internecie, za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**: dzięki niej robią szybciej to, co robili już wcześniej. Na przykład piszą wiadomości phishingowe, czyli takie, które udają bank albo urząd, żeby wyłudzić dane. Według Microsoftu w wiadomość przygotowaną przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
           },
           { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
           {
             t: "list",
             items: [
-              "**Zastrzeż PESEL** w aplikacji mObywatel. Zastrzeżenie działa od razu i jest bezpłatne.",
-              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska.",
-              "**Rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
-              "**Włącz weryfikację dwuetapową**, zacznij od poczty i mediów społecznościowych, a zdjęcia i dokumenty chroń kopią zapasową według zasady 3:2:1.",
+              "**Zastrzeż PESEL**, numer, po którym poznają Cię bank i urząd. Zrobisz to w mObywatelu, rządowej aplikacji na telefon: bank widzi wtedy, że nie wolno dać nikomu kredytu na Twoje dane. Zastrzeżenie działa od razu i jest bezpłatne.",
+              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska, zespołu, który w Polsce zajmuje się oszustwami w sieci.",
+              "Gdy ktoś w rozmowie prosi o pieniądze, **rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
+              "**Włącz weryfikację dwuetapową**, czyli drugie potwierdzenie przy logowaniu, na przykład kod z telefonu. Zacznij od poczty i mediów społecznościowych.",
+              "**Rób kopie zdjęć i dokumentów** według zasady 3:2:1: trzy kopie, na dwóch różnych nośnikach (na przykład dysk komputera i pendrive), jedna poza domem.",
             ],
           },
           {
@@ -905,16 +924,24 @@ export const POSTS: Post[] = [
         title:
           "Deepfakes of ministers and a fake police officer on video. How to protect yourself from AI attacks. My article on toRzeszów.pl",
         description:
-          "After an alert in Podkarpacie, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
-        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on how AI helps scammers and spies and what each of us can do about it. The article is in Polish, so here is the short version.",
+          "After warnings of an air attack in south-east Poland, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a news site about Rzeszów, a city in south-east Poland, on how artificial intelligence (AI) helps scammers and what each of us can do about it. The article is in Polish, so here is the short version.",
         blocks: [
           {
             t: "p",
-            text: 'AI did not invent new scams. It makes old ones look and sound far more convincing. A Polish government report calls it a "force multiplier" for attackers, and a 58-year-old woman paid **50,000 PLN** after a video call with a man in a police uniform that the police say was a deepfake. The money was blocked in time.',
+            text: "In November 2026, after warnings of an attack from the air in south-east Poland, films of two Polish ministers spread online. The government said they were [deepfakes](/slowniczek/deepfake?lang=en): false films in which AI copies a face and a voice. In September a 58-year-old woman had a video call with a man in a police uniform, and the police say that was a deepfake too. She paid **50,000 PLN** (Polish zloty) into a machine that sells cryptocurrency, money that exists only on the internet. A real police officer, whom she went to later, asked the owner of the machine to block it, and the scammers got nothing.",
           },
           {
             t: "p",
-            text: "The article gives three levels of protection: ten minutes with your phone (restrict your PESEL number in mObywatel, forward suspicious texts to 8080, hang up and call back), half an hour at the computer (two-step verification, a leak check, a different password for every service) and steps to do with someone who knows computers (3:2:1 backups, new router passwords).",
+            text: "The article gives three levels of protection: ten minutes with your phone, half an hour at the computer, and steps to do with someone who knows computers. From the first level, three things you can do today if you live in Poland:",
+          },
+          {
+            t: "list",
+            items: [
+              "**Lock your PESEL**, the personal number of everybody in Poland, in the government's phone app mObywatel. A bank then sees that nobody may get a loan in your name.",
+              "**Forward a suspicious text message to 8080**, the free number of CERT Polska, the Polish team that deals with online fraud.",
+              "When somebody asks you for money on a call, **hang up and call back** on the number from the website of the bank or the police.",
+            ],
           },
         ],
       },
@@ -923,6 +950,7 @@ export const POSTS: Post[] = [
   {
     slug: "ile-naprawde-kosztuje-ai-w-firmie",
     date: "2026-12-13",
+    related: ["95-procent-firm-bez-zwrotu-z-ai", "czat-ai-a-agent-ai"],
     cover: {
       src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
       width: 1080,
@@ -935,8 +963,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+        seoTitle: "Ile kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
         description:
-          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem, ile AI naprawdę kosztuje małą firmę w pierwszym miesiącu: limity, dane, opis procesów, błędy, pomiar czasu i wdrożenie, ze źródłami.",
+          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem pierwszy miesiąc AI w małej firmie: limity, dane, błędy, pomiar czasu i wdrożenie.",
         lead: "Większość ludzi powie, że AI kosztuje 20 dolarów miesięcznie. Policzyłem rachunek małej firmy, która pisze oferty z AI: w pierwszym miesiącu wychodzi 1500 zł. Niżej 6 kosztów spoza cennika, każdy ze źródłem i z tym, czego nie zmieściłem w filmie. Sam płacę za AI 15 razy więcej niż 20 dolarów, a abonament i tak jest najmniej ważną liczbą na moim rachunku. [Obejrzyj film na YouTube](https://youtu.be/6sbutNsnNws).",
         blocks: [
           {
@@ -1472,6 +1501,7 @@ export const POSTS: Post[] = [
   {
     slug: "nowosci-ze-swiata-ai-listopad-2026",
     date: "2026-12-11",
+    related: ["deepfake-jak-sie-chronic", "orzeczenia-ktore-mowily-co-innego"],
     cover: {
       src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
       width: 1600,
@@ -1485,7 +1515,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "Nowości ze świata AI: listopad 2026",
         description:
-          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut, z myślą o Twoich pieniądzach, pracy i bezpieczeństwie.",
+          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut.",
         lead: "Co miesiąc zbieram najważniejsze wiadomości ze świata AI i sprawdzam każdą w dwóch niezależnych źródłach. Listopad zmieścił się w 20 minutach.",
         blocks: [
           {
@@ -1558,6 +1588,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "ksef-bez-przepisywania",
     date: "2026-12-08",
+    related: ["ksef-najmniejsze-firmy", "czat-ai-a-agent-ai"],
     external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
     // pixel-matched to the portal image), with the title on it; nothing taken from the portal
@@ -1574,8 +1605,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Faktura z KSeF nie wymaga przepisywania. Od stycznia system obejmie też najmniejsze firmy. Mój tekst na toRzeszów.pl",
+        seoTitle: "Faktura z KSeF nie wymaga przepisywania",
         description:
-          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Napisałem dla toRzeszów.pl, dlaczego faktury z KSeF nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu kosztuje to Twoją firmę.",
+          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Dlaczego faktur nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu to zabiera.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego faktury z Krajowego Systemu e-Faktur nie trzeba przepisywać do programu. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -1624,6 +1656,7 @@ export const POSTS: Post[] = [
   {
     slug: "7-zachowan-ai-ktore-cie-zawodza",
     date: "2026-12-06",
+    related: ["ai-gotowe-bez-dowodu", "orzeczenia-ktore-mowily-co-innego"],
     cover: {
       src: "/blog/7-zachowan-ai-ktore-cie-zawodza/cover.webp",
       width: 1600,
@@ -1636,8 +1669,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "7 zachowań AI, które Cię zawodzą, i zdania, które je naprawiają",
+        seoTitle: "7 zachowań AI, które Cię zawodzą, i jak je naprawić",
         description:
-          "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem powtarzalnych zachowań, przy każdym gotowe zdanie do zwykłego czatu i sposób, w jaki pilnuję tego we własnym systemie.",
+          "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem takich zachowań i do każdego gotowe zdanie, które wkleisz do zwykłego czatu.",
         lead: "AI potrafi napisać „zrobione”, choć nic nie zrobiło. Kazałem AI przejrzeć skargi programistów i moje poprawki z ostatnich tygodni. Wyszło 7 powtarzalnych zachowań. Przy każdym dostajesz jedno zdanie do wpisania w zwykłym czacie i to, jak pilnuję tego u siebie.",
         blocks: [
           {
@@ -2220,6 +2254,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "aplikacje-rozbierajace-zakazane",
     date: "2026-11-30",
+    related: ["deepfake-jak-sie-chronic"],
     external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
     // pixel-matched to the portal image), with the title on it; nothing taken from the portal
@@ -2236,8 +2271,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Aplikacje AI „rozbierające” ludzi ze zdjęć zakazane od 2 grudnia. Gdzie zgłosić przeróbkę. Mój tekst na toRzeszów.pl",
+        seoTitle: "Aplikacje AI „rozbierające” ludzi: zakaz od 2 grudnia",
         description:
-          "Od 2 grudnia 2026 r. w całej Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Napisałem dla toRzeszów.pl, kogo obejmuje zakaz i co zrobić, gdy ktoś przerobi zdjęcie.",
+          "Od 2 grudnia 2026 r. w Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Kogo obejmuje zakaz i gdzie zgłosić przeróbkę.",
         lead: "Napisałem dla toRzeszów.pl tekst o nowym unijnym zakazie aplikacji AI, które „rozbierają” ludzi na zdjęciach, i o tym, gdzie zgłosić przerobione zdjęcie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2289,6 +2325,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-26, not the draft)
     slug: "dane-klienta-w-czacie-ai",
     date: "2026-11-22",
+    related: ["7-zachowan-ai-ktore-cie-zawodza", "lekarz-sprawdzal-diagnoze-w-chatgpt"],
     external: { url: DANE_KLIENTA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by MART PRODUCTION (Pexels id 7222858,
     // pixel-matched to the portal image), with the title on it; nothing taken from the portal
@@ -2305,8 +2342,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Wklejasz do czatu AI maila od klienta? Najpierw usuń z niego nazwisko, adres i numery. Mój tekst na toRzeszów.pl",
+        seoTitle: "Dane klienta w czacie AI: co usunąć przed wklejeniem",
         description:
-          "Prawie 40 proc. osób w Polsce w wieku 16-74 lata używało ostatnio narzędzi AI. Napisałem dla toRzeszów.pl, co się dzieje z danymi klienta wklejonymi do czatu i co zrobić dziś, a co w tym tygodniu.",
+          "Co się dzieje z danymi klienta wklejonymi do czatu AI i co zrobić dziś, a co w tym tygodniu. Skrót mojego tekstu dla toRzeszów.pl.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, co się dzieje z mailem, umową albo fakturą klienta, gdy wkleisz je do czatu AI. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2358,6 +2396,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-19, not the draft)
     slug: "orzeczenia-ktore-mowily-co-innego",
     date: "2026-11-15",
+    related: ["7-zachowan-ai-ktore-cie-zawodza"],
     external: { url: HALUCYNACJE_NSA, source: "toRzeszów.pl" },
     // the article's main picture is a Wikimedia Commons photo of the NSA building
     // by Adrian Grycuk, CC BY-SA 3.0 PL (vault file Makiety/siedziba-nsa-warszawa.jpg,
@@ -2377,8 +2416,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Pełnomocnik powołał się w sądzie na orzeczenia, które mówiły co innego. Mój tekst na toRzeszów.pl",
+        seoTitle: "Halucynacje AI w sądzie: orzeczenia, które mówiły co innego",
         description:
-          "Pełnomocnik powołał się w NSA na trzy orzeczenia, które mówiły co innego. Sąd: to ślady halucynacji AI. Napisałem dla toRzeszów.pl, skąd czat zmyśla i jak w dziesięć minut sprawdzić, czy Twój zgaduje.",
+          "Pełnomocnik powołał się w NSA na trzy orzeczenia, które mówiły co innego. Skąd czat zmyśla i jak w dziesięć minut sprawdzić, czy Twój zgaduje.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego czat AI potrafi podać źródło, które nie mówi tego, co twierdzi, i jak to sprawdzić u siebie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2430,6 +2470,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-19, not the draft)
     slug: "czat-ai-a-agent-ai",
     date: "2026-11-12",
+    related: ["95-procent-firm-bez-zwrotu-z-ai"],
     external: { url: CZAT_AGENT, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Nataliya Vaitkevich (laptop
     // file zdjecia/2026-11-07-czat-agent/hero.jpg, pixel-matched to the portal
@@ -2446,8 +2487,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Czat AI odpowiada, agent AI wykonuje pracę. Mój tekst na toRzeszów.pl",
+        seoTitle: "Czat AI a agent AI: czym się różnią w firmie",
         description:
-          "Czat AI napisze maila, ale zamówienie i tak trzeba potem przepisać samemu. Agent AI dostaje cel i dostęp do narzędzi. Napisałem dla toRzeszów.pl, czym się różnią, gdzie agent się myli i od czego zacząć w firmie.",
+          "Czat AI napisze maila, ale zamówienie przepiszesz sam. Agent AI dostaje cel i narzędzia. Czym się różnią, gdzie agent się myli i od czego zacząć.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, czym agent AI różni się od czatu, który już znasz, i kiedy naprawdę przydaje się firmie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2495,6 +2537,7 @@ export const POSTS: Post[] = [
   {
     slug: "ai-gotowe-bez-dowodu",
     date: "2026-11-09",
+    related: ["7-zachowan-ai-ktore-cie-zawodza", "claude-autoshutdown"],
     cover: {
       // thumbnail variant B from the film's render (video-pipeline
       // render/montaz/2026-11-04-v5/out/thumbnails/long_B), picked by Kamil's
@@ -3084,6 +3127,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "ksef-najmniejsze-firmy",
     date: "2026-11-02",
+    related: ["ksef-bez-przepisywania"],
     external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
     // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
     // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
@@ -3101,8 +3145,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Od 1 stycznia KSeF także dla najmniejszych firm. Kary odroczone, ale obowiązek zostaje. Mój tekst na toRzeszów.pl",
+        seoTitle: "KSeF dla najmniejszych firm od 1 stycznia 2027",
         description:
-          "Firmy, które sprzedają na fakturach za nie więcej niż 10 tys. zł brutto miesięcznie, od 1 stycznia 2027 r. też muszą korzystać z KSeF. Napisałem dla toRzeszów.pl, kogo to dotyczy i jak zacząć za darmo.",
+          "Firmy z fakturami do 10 tys. zł brutto miesięcznie od 1 stycznia 2027 r. też muszą korzystać z KSeF. Kogo to dotyczy i jak zacząć za darmo.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, kogo od 1 stycznia obejmie Krajowy System e-Faktur i jak korzystać z niego bez kupowania programu. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3154,6 +3199,7 @@ export const POSTS: Post[] = [
     // for the full write-up)
     slug: "95-procent-firm-bez-zwrotu-z-ai",
     date: "2026-10-25",
+    related: ["ile-naprawde-kosztuje-ai-w-firmie"],
     // the video's own thumbnail (our design), copied locally, never hotlinked
     cover: {
       src: "/blog/95-procent-firm-bez-zwrotu-z-ai/cover.webp",
@@ -3168,7 +3214,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "95% firm nie widzi zysku z AI. Byłem w tych 95%",
         description:
-          "Trzy zasady, których trzymam się przy wdrożeniach AI w firmach, rozpisane krok po kroku: jak znaleźć proces, który boli, jak sprawdzić, czy ludzie dalej z tego korzystają, i 5 pytań przed budowaniem.",
+          "Trzy zasady wdrażania AI w firmach, krok po kroku: jak znaleźć proces, który boli, jak sprawdzić, czy ludzie z tego korzystają, i 5 pytań przed budową.",
         lead: "Według badania MIT 95% firm, które inwestują w AI, nie widzi z tego zwrotu. Przez długi czas sam byłem w tych 95%: budowałem narzędzia, które wydawały mi się świetne, a żadne nie zarobiło ani złotówki. Poniżej rozpisuję film krok po kroku, z przykładem do policzenia i pytaniami, które możesz zadać u siebie.",
         blocks: [
           { ...VIDEO_95, title: "95% firm nie widzi zysku z AI. Byłem w tych 95%" },
@@ -3487,6 +3533,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-05, not the draft)
     slug: "szkola-750-tys-na-cyberbezpieczenstwo",
     date: "2026-10-25",
+    related: ["oszusci-moga-podrobic-glos-wnuczka"],
     external: { url: SZKOLY, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/szkoly/szkoly_a2.png, pixel-matched to the portal image), not a portal
@@ -3504,8 +3551,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Szkoła może dostać do 750 tys. zł na lekcje o cyberbezpieczeństwie. Mój tekst na toRzeszów.pl",
+        seoTitle: "Do 750 tys. zł dla szkoły na lekcje o cyberbezpieczeństwie",
         description:
-          "Szkoły z Podkarpacia mogą dostać do 750 tys. zł na zajęcia o bezpieczeństwie w sieci, także o oszustach, którzy używają AI. Wnioski do 10 listopada. Napisałem dla toRzeszów.pl, jak nie odpaść na starcie.",
+          "Szkoły z Podkarpacia mogą dostać do 750 tys. zł na zajęcia o bezpieczeństwie w sieci. Wnioski do 10 listopada. Jak nie odpaść na starcie.",
         lead: "Napisałem dla toRzeszów.pl tekst o naborze, w którym szkoły z Podkarpacia mogą dostać pieniądze na lekcje o cyberbezpieczeństwie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3557,6 +3605,10 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-22, not the draft)
     slug: "anna-z-116-117-to-automat",
     date: "2026-10-18",
+    related: [
+      "oszusci-moga-podrobic-glos-wnuczka",
+      "czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem",
+    ],
     external: { url: ANNA, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/anna/anna_a.png, pixel-matched to the portal image), not a portal
@@ -3573,8 +3625,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Przed wizytą u kardiologa dzwoni Anna z 116 117. Mój tekst na toRzeszów.pl",
+        seoTitle: "Dzwoni Anna z 116 117: jak odróżnić automat od oszusta",
         description:
-          "Od 1 października 2026 roku wirtualna asystentka Anna z Ministerstwa Zdrowia dzwoni z numeru 116 117 i przypomina o wizytach z centralnej e-rejestracji. Napisałem dla toRzeszów.pl, jak odróżnić ją od oszusta.",
+          "Od 1 października 2026 r. wirtualna asystentka Anna dzwoni z numeru 116 117 i przypomina o wizytach z e-rejestracji. Jak odróżnić ją od oszusta.",
         lead: "Napisałem dla toRzeszów.pl tekst o automacie, który dzwoni do pacjentów przed wizytą, i o tym, jak go odróżnić od oszusta. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3625,6 +3678,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-15, not the draft)
     slug: "lekarz-sprawdzal-diagnoze-w-chatgpt",
     date: "2026-10-13",
+    related: ["dane-klienta-w-czacie-ai"],
     external: { url: LEKARZ, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 39192328, Vitaly Gariev, Pexels licence
     // allows changes), taken from Pexels, not from torzeszow.pl, with the title on it
@@ -3640,8 +3694,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Lekarz rodzinny sprawdzał diagnozę w ChatGPT. Mój tekst na toRzeszów.pl",
+        seoTitle: "Lekarz rodzinny sprawdzał diagnozę w ChatGPT",
         description:
-          "Podczas wizyty lekarz rodzinny wpisał moje objawy do ChatGPT, żeby sprawdzić swoją diagnozę. Sprawdziłem przepisy i napisałem o tym dla toRzeszów.pl: Kodeks Etyki Lekarskiej pozwala na AI, ale o ogólnodostępnych czatach nie mówi ani słowa.",
+          "Lekarz wpisał moje objawy do ChatGPT, żeby sprawdzić diagnozę. Kodeks Etyki Lekarskiej pozwala na AI, ale o ogólnodostępnych czatach nie mówi ani słowa.",
         lead: "Napisałem dla toRzeszów.pl tekst o wizycie, na której lekarz sprawdzał moją diagnozę w czacie, i o tym, co mówią na to przepisy. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3692,6 +3747,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-15, not the draft)
     slug: "czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem",
     date: "2026-10-10",
+    related: ["anna-z-116-117-to-automat"],
     external: { url: CZATBOT, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (vault file
     // czatbot-v6-miniatura-czlowiek-robot-AI.jpg), not a portal or agency
@@ -3708,8 +3764,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Czatbot musi powiedzieć, że nie jest człowiekiem. Mój tekst na toRzeszów.pl",
+        seoTitle: "Czatbot musi powiedzieć, że nie jest człowiekiem",
         description:
-          "Od 2 sierpnia 2026 roku czatbot i automat w słuchawce mają informować, że rozmawiamy ze sztuczną inteligencją. Od 28 października firmę, której bot tego nie robi, można zgłosić do nowej komisji. Napisałem o tym dla toRzeszów.pl.",
+          "Od 2 sierpnia 2026 r. czatbot i automat w słuchawce mają mówić, że są sztuczną inteligencją. Od 28 października można zgłosić firmę, której bot to przemilcza.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sprawdzić, czy po drugiej stronie czatu albo infolinii siedzi człowiek. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3759,6 +3816,7 @@ export const POSTS: Post[] = [
     // 2026-10-01 (checked against the live page, not the draft)
     slug: "oszusci-moga-podrobic-glos-wnuczka",
     date: "2026-10-01",
+    related: ["deepfake-jak-sie-chronic"],
     external: { url: GLOS_WNUCZKA, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 7544758, Pexels licence allows changes),
     // taken from Pexels, not from torzeszow.pl, with the title on it
@@ -3774,8 +3832,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Oszuści mogą podrobić głos wnuczka. Mój tekst na toRzeszów.pl",
+        seoTitle: "Oszuści mogą podrobić głos wnuczka: jak się obronić",
         description:
-          "Rzeszowscy seniorzy stracili w 2025 roku ponad 3,2 mln zł na oszustwach „na legendę”. Teraz oszuści mogą podrobić głos bliskiej osoby. Napisałem dla toRzeszów.pl, jak rodzina może się przed tym obronić.",
+          "Seniorzy z Rzeszowa stracili w 2025 r. ponad 3,2 mln zł na oszustwach „na legendę”. Teraz oszuści mogą podrobić głos bliskich. Jak się obronić.",
         lead: "Napisałem dla toRzeszów.pl tekst o oszustwach „na wnuczka” w czasach, gdy program potrafi podrobić głos bliskiej osoby. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3827,6 +3886,7 @@ export const POSTS: Post[] = [
   {
     slug: "claude-autoshutdown",
     date: "2026-09-21",
+    related: ["ai-gotowe-bez-dowodu"],
     repo: "https://github.com/kamiljan11/claude-autoshutdown",
     cover: {
       src: MONITOR.src,
@@ -3841,7 +3901,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
-          "Małe narzędzie na Windows, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
+          "Małe narzędzie na Windows: wyłącza, hibernuje albo usypia komputer dopiero, gdy każda sesja Claude Code i każdy subagent skończyły pracę.",
         lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Napisałem narzędzie, które czeka na koniec pracy.",
         blocks: [
           { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },

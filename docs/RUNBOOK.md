@@ -91,6 +91,13 @@
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slw-")).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));`
   i wdroż. Zmiana reguł cache: podbij `VERSION` w tym pliku (stare cache znikają przy aktywacji).
 
+## Blog i /sitemap.xml (ADR 0019)
+
+- Czerwony test „Blog post … may not be published”: komunikat wymienia brakujacy krok; procedura w `docs/BLOG.md`.
+- `/sitemap.xml` to trasa serwera (`src/routes/sitemap[.]xml.ts`), nie plik w `public/`. Po deployu:
+  `curl -sI https://kamiljan.com/sitemap.xml` ma dac 200 i `application/xml`. Cofniecie: w Vercel „Promote” poprzedniego deployu. Sam `git revert` nie wystarczy, gdy doszly nowe wpisy: maja pole `related`, a statyczny plik ich nie zna.
+- Nowa strona, ktora nie jest wpisem: dopisz ja w `src/data/sitePages.ts`.
+
 ## Fakty czatu (ADR 0016)
 
 Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:

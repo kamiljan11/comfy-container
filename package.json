@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "blog:receipt": "node scripts/blog-receipt.mjs",
     "check:encoding": "node scripts/check-encoding.mjs --all",
     "test": "vitest run",
     "prepare": "node scripts/setup-hooks.mjs"
