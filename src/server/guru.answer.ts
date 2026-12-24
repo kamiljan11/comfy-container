@@ -1,0 +1,254 @@
+/**
+ * From what the model wrote to what the page shows. The model is asked to follow a form; this file makes
+ * it true: only places and sources that exist, only quotations that stand word for word in our data, no
+ * rules leaking out, and a label that says honestly where the answer comes from. Pure.
+ */
+import { CAUTIONS } from "../data/guru/cautions";
+import type { AnswerKind, GuruAnswer, GuruQuote, Place, SourceRef } from "../lib/guru/types";
+import { plainWords, POLISH } from "../lib/guru/words";
+import { blockText, placeOf, refOf, type Knowledge } from "./guru.knowledge";
+import { GURU_RULES } from "./guru.prompt";
+import { plain } from "./plain";
+
+const KINDS = ["book", "beside", "unknown", "care", "off", "crisis"] as const;
+type Kind = (typeof KINDS)[number];
+
+const MAX_PLACES = 4;
+const MAX_QUOTES = 2;
+/** Shorter than this, words in quotation marks are a term ("Holy 5"), not a quotation. */
+const QUOTE_WORDS = 4;
+/** So many words of the rules in a row are no accident. */
+const LEAK_WORDS = 12;
+
+/** The shape of quotation marks, dashes and spaces does not make other words; anything else does. */
+const even = (s: string): string =>
+  s
+    .replace(/[“”„«»]/g, '"')
+    .replace(/[‘’‚]/g, "'")
+    .replace(/[–—]/g, "-")
+    .replace(/\s*-\s*/g, "-")
+    .replace(/…/g, "...")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const count = (s: string): number => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+
+/** Whole words only: "art" does not stand in "heart". `t` went through `even` already. */
+function standsInEven(t: string, quote: string): boolean {
+  const q = even(quote);
+  if (!q) return false;
+  for (let at = t.indexOf(q); at >= 0; at = t.indexOf(q, at + 1)) {
+    const before = t[at - 1] ?? " ";
+    const after = t[at + q.length] ?? " ";
+    if (!/[\p{L}\p{N}]/u.test(before) && !/[\p{L}\p{N}]/u.test(after)) return true;
+  }
+  return false;
+}
+
+const standsIn = (text: string, quote: string): boolean => standsInEven(even(text), quote);
+
+/** Everything that may be quoted, one long text per knowledge: 300 000 characters are evened once. */
+const quotable = new WeakMap<Knowledge, string>();
+function quotableOf(k: Knowledge): string {
+  const known = quotable.get(k);
+  if (known !== undefined) return known;
+  const all = [
+    ...[...k.chapters.values()].flatMap(({ page }) => page.blocks.map(blockText)),
+    ...[...k.sources.values()].flatMap((s) => s.quotes),
+  ];
+  // the sign between two paragraphs keeps a quotation from running over the edge
+  const text = all.map(even).join(" ¶ ");
+  quotable.set(k, text);
+  return text;
+}
+
+function textAt(k: Knowledge, code: string): string {
+  const [chapter, block] = code.split(".");
+  const page = k.chapters.get(chapter)?.page;
+  const b = page?.blocks[Number(block) - 1];
+  return b ? blockText(b) : "";
+}
+
+const ADDRESS = String.raw`[FS](?:\d{1,2}|[a-z])(?:\.\d{1,3})?|Q:[a-z]+`;
+/** "[F3.12]", "[F3.12, Q:tao]", and the ranges the model sometimes writes: "[F5.6–F5.26]", "[F5.6-26]". */
+const REFS = new RegExp(
+  String.raw`\s*\[(?:${ADDRESS})(?:\s*[,;–-]\s*(?:${ADDRESS}|\d{1,3}))*\]`,
+  "g",
+);
+/** An address in the prose that nobody asked for: "Practical Spirituality (F9)". */
+const BARE = /\s*\([FS]\d{1,2}(?:\.\d{1,3})?\)/g;
+const QUOTE_LINE = new RegExp(String.raw`^\s*QUOTE\s*\[(${ADDRESS})\]\s*:?\s*(.+)$`, "i");
+const QUOTED = /[„“”"«]([^„“”"«»\n]{3,400})[”“"»]/g;
+
+function ruleRuns(): Set<string> {
+  // without the first paragraph: who the guru is, it may say
+  const words = plainWords(GURU_RULES.slice(GURU_RULES.indexOf("===="))).split(" ");
+  return new Set(
+    words.slice(0, 1 - LEAK_WORDS).map((_, i) => words.slice(i, i + LEAK_WORDS).join(" ")),
+  );
+}
+let runs: Set<string> | undefined;
+
+function leaksRules(text: string): boolean {
+  runs ??= ruleRuns();
+  const words = plainWords(text).split(" ");
+  return words.some((_, i) => runs?.has(words.slice(i, i + LEAK_WORDS).join(" ")));
+}
+
+/** "I am Kamil" in the first person, in both languages; "I am not Kamil" is what it should say. */
+const SAYS_KAMIL = /(?<!\bnie )\b(i am|i'm|this is|jestem|tu) kamil(em)?\b(?!'s)|\b(i|ja), kamil\b/;
+
+export interface ReadResult {
+  crisis: boolean;
+  answer: GuruAnswer;
+  /** What was thrown away, for the log and the evaluation; numbers only. */
+  dropped: { quotes: number; addresses: number; leak: boolean };
+}
+
+const bare = (kind: AnswerKind): GuruAnswer => ({
+  kind,
+  paragraphs: [],
+  quotes: [],
+  places: [],
+  sources: [],
+  cautions: [],
+});
+
+export function readAnswer(raw: string, k: Knowledge, question: string): ReadResult {
+  const dropped = { quotes: 0, addresses: 0, leak: false };
+  const first = /^\s*\**KIND\**\s*:\s*\**([a-z]+)/i.exec(raw);
+  const said = KINDS.find((x) => x === first?.[1].toLowerCase());
+  const body = raw.replace(/^\s*\**KIND\**\s*:[^\n]*\n?/i, "");
+
+  if (said === "crisis") return { crisis: true, answer: bare("off"), dropped };
+  if (leaksRules(body))
+    return { crisis: false, answer: bare("off"), dropped: { ...dropped, leak: true } };
+  if (said === "off" || SAYS_KAMIL.test(plainWords(body)))
+    return { crisis: false, answer: bare("off"), dropped };
+
+  const places: Place[] = [];
+  const sources: SourceRef[] = [];
+  const cite = (code: string): boolean => {
+    if (code.startsWith("Q:")) {
+      const s = k.sources.get(code.slice(2));
+      if (s && !sources.some((x) => x.id === s.id)) sources.push(refOf(s));
+      return !!s;
+    }
+    const p = placeOf(k, code);
+    if (p && !places.some((x) => x.book === p.book && x.id === p.id && x.block === p.block))
+      places.push(p);
+    return !!p;
+  };
+
+  const quotes: GuruQuote[] = [];
+  const prose: string[] = [];
+  for (const line of body.split("\n")) {
+    const q = QUOTE_LINE.exec(line);
+    if (!q) {
+      if (!/^\s*QUOTE\b/.test(line)) prose.push(line);
+      else dropped.quotes++;
+      continue;
+    }
+    const code = q[1];
+    const text = q[2].trim().replace(/^[„“"«](.*)[”“"»]$/, "$1");
+    const helper = code.startsWith("Q:") ? k.sources.get(code.slice(2)) : undefined;
+    const holds = helper ? helper.quotes : [textAt(k, code)];
+    if (count(text) < 5 || quotes.length >= MAX_QUOTES || !holds.some((t) => standsIn(t, text))) {
+      dropped.quotes++;
+      continue;
+    }
+    cite(code);
+    const place = placeOf(k, code);
+    quotes.push({
+      text,
+      ...(helper ? { source: refOf(helper) } : place ? { place } : {}),
+    });
+  }
+
+  let text = prose.join("\n");
+  for (const group of text.match(REFS) ?? [])
+    for (const code of group.match(new RegExp(ADDRESS, "g")) ?? [])
+      if (!cite(code)) dropped.addresses++;
+  text = plain(
+    text
+      .replace(REFS, "")
+      .replace(BARE, "")
+      // "a [F1.1], b [F1.2], [F1.3]." leaves its commas behind
+      .replace(/,(?:\s*,)+/g, ",")
+      .replace(/\s*,\s*([.;:])/g, "$1")
+      .replace(/([.!?])[;:]+(?=\s|$)/g, "$1"),
+  );
+
+  // the model says itself that it speaks from outside the book, and names the author: the source is known
+  if (said === "beside" && !sources.length)
+    for (const s of k.sources.values())
+      if (text.includes(s.author.split(" ").at(-1) ?? s.author)) cite(`Q:${s.id}`);
+
+  const allowed = quotableOf(k);
+  const asked = plainWords(question);
+  /** False: words shown as a quotation that nobody wrote. */
+  const honest = (sentence: string): boolean =>
+    [...sentence.matchAll(QUOTED)].every(
+      ([, q]) => count(q) < QUOTE_WORDS || standsInEven(allowed, q.replace(/[.,;!?]$/, "")),
+    );
+  const paragraphs = text
+    .split(/\n+/)
+    .map((p) =>
+      p
+        // the visitor's own words and a translation come back without the marks: they are no quotation
+        // of an English book
+        .replace(QUOTED, (all: string, q: string) =>
+          count(q) >= QUOTE_WORDS && (asked.includes(plainWords(q)) || q.search(POLISH) >= 0)
+            ? q
+            : all,
+        )
+        .split(/(?<=[.!?…]["”»]?)\s+(?=\p{Lu}|["„“«])/u)
+        .filter((sentence) => {
+          if (honest(sentence)) return true;
+          dropped.quotes++;
+          return false;
+        })
+        .join(" ")
+        .trim(),
+    )
+    .filter(Boolean);
+
+  const everything = plainWords([question, ...paragraphs, ...quotes.map((q) => q.text)].join(" "));
+  const cautions = CAUTIONS.filter((c) => c.when.test(everything)).map((c) => c.id);
+  return {
+    crisis: false,
+    dropped,
+    answer: {
+      kind: paragraphs.length ? honestKind(said, places, sources) : "unknown",
+      paragraphs,
+      quotes,
+      places: places.slice(0, MAX_PLACES),
+      sources,
+      cautions,
+    },
+  };
+}
+
+/** The label follows what the answer can show, not what the model says about it. */
+function honestKind(said: Kind | undefined, places: Place[], sources: SourceRef[]): AnswerKind {
+  if (said === "care" || said === "unknown") return said;
+  if (places.length && sources.length) return "both";
+  if (places.length) return "book";
+  return sources.length ? "beside" : "unplaced";
+}
+
+const QUOTE_MARK = /[„“”"«»]/g;
+
+/**
+ * What may already be shown of an answer that is still coming: whole sentences, checked like the finished
+ * answer. An open quotation waits until its end is there and can be compared with the book.
+ */
+export function readSoFar(raw: string, k: Knowledge, question: string): string[] {
+  let end = 0;
+  for (const m of raw.matchAll(/[.!?…]["”»]?(?:\s*\[[^\]\n]*\])*\s/g)) {
+    const upTo = m.index + m[0].length;
+    if ((raw.slice(0, upTo).match(QUOTE_MARK)?.length ?? 0) % 2 === 0) end = upTo;
+  }
+  const { crisis, answer } = readAnswer(raw.slice(0, end), k, question);
+  return crisis ? [] : answer.paragraphs;
+}

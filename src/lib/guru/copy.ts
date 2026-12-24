@@ -1,0 +1,153 @@
+import type { Lang } from "../../i18n";
+import type { AnswerKind, Place } from "./types";
+
+/** Words of the guru's window. What it says about the books comes from the server. */
+export interface GuruCopy {
+  ask: string;
+  /** Next to the button on the pages of the books. */
+  invite: string;
+  who: string;
+  close: string;
+  field: string;
+  hint: string;
+  send: string;
+  stop: string;
+  privacy: string;
+  privacyLink: string;
+  thinking: string;
+  /** After some seconds without a word. */
+  stillThinking: string;
+  starters: string[];
+  startersInReader: string[];
+  you: string;
+  about: string;
+  aboutThis: string;
+  askAboutThis: string;
+  drop: string;
+  label: Record<AnswerKind, string>;
+  off: string;
+  care: string;
+  places: string;
+  sources: string;
+  newTab: string;
+  chapter: (p: Pick<Place, "number" | "title">) => string;
+  edition: Record<Place["book"], string>;
+  caution: string;
+  pause: Record<"talk" | "visitor" | "day", string>;
+  failed: string;
+  again: string;
+  clear: string;
+  help: string;
+  callUp: (number: string) => string;
+}
+
+export const GURU_COPY: Record<Lang, GuruCopy> = {
+  pl: {
+    ask: "Zapytaj Guru",
+    invite: "Czat AI, który zna obie książki i mówi, który rozdział otworzyć.",
+    who: "Jestem AI, nie Kamilem. Znam obie książki i kilka źródeł bliskich im myślą. Mogę się mylić, dlatego podaję miejsce w książce.",
+    close: "Zamknij",
+    field: "Twoje pytanie",
+    hint: "O co chcesz zapytać?",
+    send: "Zapytaj",
+    stop: "Przerwij",
+    privacy:
+      "Pytanie trafia do modelu AI (Anthropic, USA). Strona nie zapisuje rozmowy, znika po odświeżeniu. Nie podawaj nazwisk ani danych o zdrowiu.",
+    privacyLink: "Prywatność",
+    thinking: "Szukam w książce…",
+    stillThinking: "Szukam dalej, to trwa dłużej niż zwykle…",
+    starters: [
+      "Od czego zacząć, jeśli mam 10 minut dziennie?",
+      "Skąd według książki bierze się cierpienie?",
+      "Czym jest mikrouważność?",
+    ],
+    startersInReader: ["Wyjaśnij ten rozdział prostymi słowami", "Jak mogę to dziś wypróbować?"],
+    you: "Twoje pytanie:",
+    about: "O fragmencie",
+    aboutThis: "Pytaj o akapit, który czytasz",
+    askAboutThis: "Zapytaj Guru o ten fragment",
+    drop: "Nie pytaj o ten fragment",
+    label: {
+      book: "Z książki",
+      beside: "Tego w książce nie ma. Bliska jej myśl z innego źródła:",
+      both: "Częściowo z książki, częściowo z innego źródła:",
+      unknown: "Tego nie wiem",
+      care: "To pytanie do specjalisty",
+      unplaced: "Bez wskazania miejsca w książce, więc traktuj ostrożnie",
+      off: "",
+    },
+    off: "Jestem tu tylko od dwóch książek Kamila i myśli, które stoją blisko nich. Zapytaj na przykład o cierpienie, medytację albo codzienną praktykę. Jestem AI i nie mówię w imieniu Kamila; do niego napiszesz na hello@kamiljan.com.",
+    care: "Nie daję porad lekarskich, prawnych ani finansowych. Z taką decyzją idź do lekarza, prawnika albo doradcy.",
+    places: "Miejsca w książce",
+    sources: "Spoza książki",
+    newTab: "(nowa karta)",
+    chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
+    edition: { short: "wersja skrócona", full: "pełny przewodnik" },
+    caution: "Ostrożnie.",
+    pause: {
+      talk: "Ta rozmowa jest już długa. Odśwież stronę, a zaczniemy od nowa.",
+      visitor:
+        "To już sporo pytań. Zrób przerwę na lekturę i wróć za jakiś czas. Książka jest otwarta cały czas.",
+      day: "Na dziś skończyły mi się odpowiedzi. Zapytaj jutro, a obie książki są do czytania przez cały czas.",
+    },
+    failed: "Nie udało mi się odpowiedzieć. Spróbuj za chwilę; książka działa dalej.",
+    again: "Spróbuj jeszcze raz",
+    clear: "Wyczyść rozmowę",
+    help: "Telefony pomocy",
+    callUp: (n) => `Zadzwoń pod ${n}`,
+  },
+  en: {
+    ask: "Ask the Guru",
+    invite: "An AI chat that knows both books and tells you which chapter to open.",
+    who: "I am an AI, not Kamil. I know both books and a few sources close to them in thought. I can be wrong, so I name the place in the book.",
+    close: "Close",
+    field: "Your question",
+    hint: "What would you like to ask?",
+    send: "Ask",
+    stop: "Stop",
+    privacy:
+      "Your question goes to an AI model (Anthropic, USA). This site does not store the talk, a reload clears it. Leave out names and health data.",
+    privacyLink: "Privacy",
+    thinking: "Looking in the book…",
+    stillThinking: "Still looking, this takes longer than usual…",
+    starters: [
+      "Where do I start with 10 minutes a day?",
+      "Where does suffering come from, according to the book?",
+      "What is micro-awareness?",
+    ],
+    startersInReader: ["Explain this chapter in simple words", "How can I try this today?"],
+    you: "Your question:",
+    about: "About the passage",
+    aboutThis: "Ask about the paragraph you are reading",
+    askAboutThis: "Ask the Guru about this passage",
+    drop: "Do not ask about this passage",
+    label: {
+      book: "From the book",
+      beside: "This is not in the book. A thought close to it, from another source:",
+      both: "Partly from the book, partly from another source:",
+      unknown: "I do not know this",
+      care: "This is a question for a professional",
+      unplaced: "No place in the book named, so take it with care",
+      off: "",
+    },
+    off: "I am here only for Kamil's two books and thoughts that stand close to them. Ask me about suffering, meditation or daily practice, for example. I am an AI and do not speak for Kamil; you can write to him at hello@kamiljan.com.",
+    care: "I give no medical, legal or money advice. Take a decision like this to a doctor, a lawyer or an adviser.",
+    places: "Places in the book",
+    sources: "Outside the book",
+    newTab: "(new tab)",
+    chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
+    edition: { short: "short version", full: "complete guidebook" },
+    caution: "Take care.",
+    pause: {
+      talk: "This talk has grown long. Reload the page and we start afresh.",
+      visitor:
+        "That is a good number of questions. Take a break with the book and come back later. It is open all the time.",
+      day: "I have run out of answers for today. Ask me tomorrow; both books stay open for reading.",
+    },
+    failed: "I could not answer. Try again in a moment; the book works as before.",
+    again: "Try again",
+    clear: "Clear the talk",
+    help: "Help lines",
+    callUp: (n) => `Call ${n}`,
+  },
+};

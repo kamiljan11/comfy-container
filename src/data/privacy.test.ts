@@ -2,7 +2,9 @@
 // facts it states to the code, so a change on one side fails the build.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { GURU } from "../lib/guru/settings";
 import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
+import { GURU_VISITOR_WINDOW_MS } from "../server/guru.server";
 import { LEAD_CLIENT_WINDOW_MS } from "../server/lead.server";
 import { PRIVACY, PRIVACY_UPDATED } from "./privacy";
 
@@ -41,6 +43,7 @@ describe("privacy policy", () => {
     // the constant, not the source text: Stryker rewrites the source of a mutated file (PR #139)
     expect(LEAD_CLIENT_WINDOW_MS).toBe(10 * 60_000);
     expect(BOT_VISITOR_WINDOW_MS).toBe(LEAD_CLIENT_WINDOW_MS);
+    expect(GURU_VISITOR_WINDOW_MS).toBe(LEAD_CLIENT_WINDOW_MS);
     expect(text("pl")).toContain(
       "Żeby chronić formularz i czat przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci",
     );
@@ -52,6 +55,15 @@ describe("privacy policy", () => {
   it("says the chat history lives in sessionStorage, as the chat does", () => {
     expect(src("../lib/chatStore.ts")).toContain("sessionStorage.setItem");
     expect(text("pl")).toContain("sessionStorage");
+  });
+
+  it("says the guru's talk is stored nowhere, and no file of the guru stores one", () => {
+    expect(text("pl")).toContain("Strona nie zapisuje rozmowy, także w przeglądarce");
+    expect(text("en")).toContain("does not store the talk, not even in your browser");
+    for (const file of ["../lib/guru/talk.ts", "../components/books/guru/useGuru.ts"])
+      expect(src(file)).not.toMatch(/(local|session)Storage\.|indexedDB|document\.cookie/);
+    expect(GURU.memory.hours).toBe(24);
+    expect(text("pl")).toContain("w pamięci do 24 godzin");
   });
 
   it("says there is no analytics, and the root layout loads none", () => {

@@ -9,6 +9,7 @@ import { blockClass, CREDITS_TITLE, headingLevel } from "../../lib/reader/pages"
 import { BlockView } from "./BlockView";
 import { Contents } from "./Contents";
 import { Inline } from "./Inline";
+import { ReaderGuru } from "./guru/ReaderGuru";
 import { LookSettings } from "./LookSettings";
 import { Opener } from "./Opener";
 import { Search } from "./Search";
@@ -133,6 +134,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <span>{left > 0 ? t.left(left) : t.end}</span>
           <span>{t.ofBook(percent)}</span>
         </p>
+        <ReaderGuru book={book.key} chapter={page.id} body={body} lang={lang} />
         <button
           type="button"
           className="rd-tool rd-tool-look"

@@ -1,0 +1,474 @@
+/* The guru: a chat about the books (ADR 0020). In the reader it takes the colours the reader has chosen
+   (reader.css); on the shelf, where that file is not loaded, it is the night and gold of the covers. */
+.rd-sheet-guru,
+.guru-call {
+  --g-bg: var(--rd-bg, #07151d);
+  --g-fg: var(--rd-fg, #d9d6cf);
+  --g-soft: var(--rd-soft, #a3a7a6);
+  --g-gold: var(--rd-accent, #e2b25b);
+  --g-link: var(--rd-link, #e2b25b);
+  --g-line: var(--rd-line, #4f4a34);
+  --g-tint: var(--rd-tint, #0b2730);
+  --g-face: var(--face-text, Literata, Georgia, serif);
+  --g-display: var(--face-display, "Cormorant Garamond", Georgia, serif);
+}
+
+/* ── the sign ── */
+.guru-mark {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--g-gold, currentColor);
+}
+.guru-mark-line,
+.guru-mark-run {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.guru-mark-light,
+.guru-mark-point {
+  fill: currentColor;
+}
+.guru-mark-thinking .guru-mark-line {
+  opacity: 0.32;
+}
+.guru-mark-run {
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 22;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guru-mark-run {
+    animation: guru-run 2.6s ease-in-out infinite;
+  }
+  .guru-mark-thinking .guru-mark-light {
+    animation: guru-glow 2.6s ease-in-out infinite;
+  }
+}
+@keyframes guru-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes guru-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+.guru-mark-error .guru-mark-line {
+  stroke-dasharray: 3 7;
+}
+.guru-mark-error .guru-mark-light {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+/* ── the button on the shelf and on a title page ── */
+.guru-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 2.5rem;
+  color: var(--g-fg);
+  font-family: var(--g-face);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.guru-call button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.25rem 0 0.9rem;
+  border: 1px solid var(--g-gold);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--g-gold);
+  font: 600 1rem var(--g-face);
+}
+.guru-call button:hover {
+  background: var(--g-tint);
+}
+.guru-call p {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--g-soft);
+}
+.rd-cover .guru-call {
+  /* the cover page is night in every theme */
+  --g-gold: var(--gold-night);
+  --g-tint: var(--deep);
+  --g-soft: var(--on-night-soft);
+  flex-direction: column;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+.rd-cover .guru-call p {
+  flex: none;
+  max-width: 24rem;
+}
+
+/* ── in the reader: a tool in the bar, and a word above it when something is marked ── */
+.rd-tool-guru .guru-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--rd-accent);
+}
+.guru-marked {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem 0 0.75rem;
+  border: 1px solid var(--rd-accent);
+  border-radius: 1.5rem;
+  background: var(--rd-bg);
+  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--night) 30%, transparent);
+  color: var(--rd-fg);
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ── the window ── */
+.rd-sheet-guru {
+  width: 100%;
+  max-width: none;
+  height: 92dvh;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--g-line);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--g-bg);
+  color: var(--g-fg);
+  font-family: var(--g-face);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: left; /* a title page centres everything in it */
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.rd-sheet-guru,
+.rd-sheet-guru * {
+  box-sizing: border-box;
+  cursor: auto !important; /* the site draws its own pointer, which a window like this covers */
+}
+.rd-sheet-guru :is(button, a) {
+  cursor: pointer !important;
+}
+.rd-sheet-guru::backdrop {
+  background: rgb(7 21 29 / 60%);
+}
+.rd-sheet-guru .rd-sheet-in {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+.rd-sheet-guru[open] .rd-sheet-in {
+  min-height: 0;
+}
+.rd-sheet-guru .rd-sheet-top {
+  position: static;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.25rem 0;
+  background: none;
+}
+.rd-sheet-guru .rd-sheet-top h2 {
+  margin: 0;
+  font: 600 1.625rem/1.2 var(--g-display);
+}
+.rd-sheet-guru .rd-sheet-top button,
+.guru-passage button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.rd-sheet-guru .rd-sheet-top svg,
+.guru-passage svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.rd-sheet-guru :focus-visible {
+  outline: 2px solid var(--g-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.guru {
+  /* the box that scrolls is also the one the hidden texts and offsets are measured in */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 1.25rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.guru p,
+.guru h3,
+.guru h4,
+.guru ul,
+.guru figure,
+.guru blockquote,
+.guru-form p {
+  margin: 0;
+  padding: 0;
+}
+.guru ul {
+  list-style: none;
+}
+.guru a,
+.guru-form a {
+  color: var(--g-link);
+  text-underline-offset: 0.2em;
+}
+.guru-who {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--g-soft);
+  font-size: 0.9375rem;
+}
+.guru-who .guru-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.guru-starters {
+  display: grid;
+  margin-top: 1.25rem !important;
+  border-bottom: 1px solid var(--g-line);
+}
+.guru-starters button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0;
+  border: 0;
+  border-top: 1px solid var(--g-line);
+  background: none;
+  color: var(--g-link);
+  font: inherit;
+  text-align: left;
+}
+
+/* question and answer */
+.guru-turn {
+  padding-top: 1.5rem;
+  scroll-margin-top: 0;
+}
+.guru-q {
+  color: var(--g-gold);
+  font: 600 1.375rem/1.25 var(--g-display);
+  overflow-wrap: anywhere;
+}
+.guru-q small,
+.guru-refs small {
+  color: var(--g-soft);
+  font: 400 0.875rem/1.45 var(--g-face);
+}
+.guru-q small {
+  display: block;
+  margin-top: 0.25rem;
+}
+.guru-a {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  overflow-wrap: break-word;
+}
+.guru-label {
+  color: var(--g-soft);
+  font-size: 0.875rem;
+}
+.guru-wait {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--g-soft);
+}
+.guru-wait button,
+.guru-privacy button,
+.guru-attach {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--g-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.guru-wait button {
+  min-height: 2.75rem;
+}
+.guru-quote blockquote {
+  font: italic 500 1.25rem/1.4 var(--g-display);
+}
+.guru-quote figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+.guru-caution {
+  padding: 0.6rem 0 !important;
+  border-block: 1px solid var(--g-line);
+  font-size: 0.9375rem;
+}
+.guru-refs h3,
+.guru-help h4 {
+  color: var(--g-soft);
+  font: 400 0.875rem/1.5 var(--g-face);
+}
+.guru-refs a {
+  display: inline-block;
+  padding: 0.45rem 0;
+  line-height: 1.4;
+}
+.guru-help {
+  display: grid;
+  gap: 0.9rem;
+}
+.guru-help h3 {
+  font: 600 1.375rem/1.25 var(--g-display);
+}
+.guru-help li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--g-line);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.guru-help li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.guru-help li:last-child a[target] {
+  font-size: 0.9375rem;
+}
+
+/* the field stays at the bottom, above the keyboard */
+.guru-form {
+  flex: none;
+  padding: 0.6rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--g-line);
+}
+.guru-attach {
+  min-height: 2.25rem;
+  font-size: 0.875rem;
+}
+.guru-passage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--g-soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.guru-passage > span {
+  display: -webkit-box;
+  flex: 1;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.guru-ask {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.guru-ask textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--g-soft);
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font: inherit; /* 16 px: a smaller field makes a phone zoom in */
+  line-height: 1.4;
+  resize: none;
+}
+.guru-ask textarea::placeholder {
+  color: var(--g-soft);
+  opacity: 1;
+}
+.guru-ask button {
+  flex: none;
+  min-width: 5.25rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--g-gold);
+  color: var(--g-bg);
+  font: 600 1rem var(--g-face);
+}
+.guru-ask button:disabled {
+  background: var(--g-tint);
+  color: var(--g-soft);
+}
+.guru-privacy {
+  margin-top: 0.5rem !important;
+  color: var(--g-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.guru-helpline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+.guru-helpline a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  font-weight: 600;
+}
+.guru-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .rd-sheet-guru {
+    width: 27rem;
+    height: calc(100dvh - 2rem);
+    max-height: 46rem;
+    margin: auto 1.5rem 1rem auto;
+    border: 1px solid var(--g-line);
+    border-radius: 0.5rem;
+  }
+}
+@media print {
+  .guru-call,
+  .guru-marked {
+    display: none;
+  }
+}

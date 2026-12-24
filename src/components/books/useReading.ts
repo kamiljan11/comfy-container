@@ -25,7 +25,7 @@ const BAR_MOVE_PX = 28;
 /** Signs that a person, not the page, moves the text. */
 const HAND = ["wheel", "touchstart", "keydown"] as const;
 
-function currentBlock(body: HTMLElement): number {
+export function currentBlock(body: HTMLElement): number {
   let n = 0;
   for (const el of body.children) {
     if (el.getBoundingClientRect().top > READING_LINE) break;

@@ -153,6 +153,29 @@ rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, 
 limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
 gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
 
+## Guru przy ksiazkach (ADR 0020)
+
+**Wlacz / wylacz bez wdrozenia:** w schowku konfiguracji Vercel (ten sam, co `chatModel`) wartosc `guru` = `"on"` wlacza, kazda
+inna albo brak wylacza. Dziala do minuty. Wylaczony Guru znika ze stron, ksiazki dzialaja jak zwykle.
+
+**Pierwsze wlaczenie:** 1) Vercel -> Storage -> Redis (Upstash, plan darmowy) podlaczony do projektu: ustawia `KV_REST_API_URL` i
+`KV_REST_API_TOKEN`; 2) nowe wdrozenie; 3) `guru` = `"on"`; 4) dwa pytania na zywo i w logach `[guru] answered` z `usd`.
+
+**Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). Sufit liczy sie przed wywolaniem, po
+najwyzszej cenie. Zuzycie: klucze `guru:money:<dzien>` i `guru:money:<miesiac>` w Redisie, w milionowych dolara. Drozszy dzien
+(`tellKamilAt`) = jeden mail na `LEAD_TO`. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
+
+**Logi:** `[guru] answered` (rodzaj, koszt, tokeny, ile cytatow odrzucono), `[guru] no answer` (rodzaj bledu), `the limit of the
+day or the month is used up`. Tresci pytan nie ma nigdzie. `bill could not be corrected` = Redis nie odpowiedzial po odpowiedzi;
+zostaje wyzsza cena, wiec sufit zadziala za wczesnie, nie za pozno.
+
+**Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu); `scripts/guru/attack.mjs`
+(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,08 USD); `scripts/guru/check-sources.mjs`
+(cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
+
+**Dwa razy w roku:** przeczytaj strony z `src/data/guru/help.ts` (telefony pomocy sie zmieniaja: Pieta ma nowy numer 1799) i popraw
+`HELP_CHECKED`.
+
 ## Rollback (cel: <5 min)
 
 ```bash

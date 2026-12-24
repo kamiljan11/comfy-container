@@ -1,0 +1,133 @@
+// The parts of the guru that the browser and the server share.
+import { describe, expect, it } from "vitest";
+import { HELP, HELP_CHECKED } from "../../data/guru/help";
+import { CAUTIONS } from "../../data/guru/cautions";
+import { GURU_COPY } from "./copy";
+import { toGuruAsk } from "./input";
+import { GURU } from "./settings";
+import {
+  addQuestion,
+  clearTalk,
+  currentTalk,
+  dropQuestion,
+  earlierTurns,
+  newCautions,
+  outcomeOf,
+  settle,
+} from "./talk";
+import type { GuruAnswer } from "./types";
+import { doWork, isWorkDone } from "./work";
+
+const answer = (over: Partial<GuruAnswer> = {}): GuruAnswer => ({
+  kind: "book",
+  paragraphs: ["Yes."],
+  quotes: [],
+  places: [],
+  sources: [],
+  cautions: [],
+  ...over,
+});
+
+describe("what a page may send", () => {
+  it("cuts everything to its limit and drops what has the wrong shape", () => {
+    const ask = toGuruAsk({
+      question: "a".repeat(9000),
+      lang: "de",
+      earlier: [
+        1,
+        null,
+        ...Array(50).fill({ question: "q".repeat(9000), answer: "a".repeat(9000) }),
+      ],
+      spot: { book: "short", id: "../../etc", block: 3 },
+      words: "x".repeat(9000),
+      page: { token: 5, work: "nonsense" },
+    });
+    expect(ask.question).toHaveLength(GURU.question.max);
+    expect(ask.earlier).toHaveLength(GURU.talk.earlierTurns);
+    expect(ask.earlier[0].answer).toHaveLength(GURU.talk.earlierChars);
+    expect(ask.spot).toBeUndefined();
+    expect(ask.words).toBeUndefined();
+    expect(ask.page.token).toBe("");
+    expect(ask.lang).toBe("pl");
+  });
+
+  it.each([null, undefined, 7, "text", [], { question: { a: 1 } }])("survives %j", (raw) => {
+    expect(toGuruAsk(raw).question).toBe("");
+  });
+
+  it("keeps a place in the book", () => {
+    const spot = { book: "full", id: "what-is-spirituality", block: 4 };
+    expect(toGuruAsk({ question: "q", spot, words: "marked" })).toMatchObject({
+      spot,
+      words: "marked",
+    });
+    expect(toGuruAsk({ question: "q", spot: { ...spot, block: -2 } }).spot?.block).toBe(0);
+  });
+});
+
+describe("the talk", () => {
+  it("never sends a crisis question on, and drops a stopped one", () => {
+    clearTalk();
+    const a = addQuestion("What is ego?");
+    settle(a, { state: "answered", answer: answer() });
+    const b = addQuestion("a dark question");
+    settle(b, { state: "crisis" });
+    const c = addQuestion("And now?");
+    expect(earlierTurns(currentTalk(), c)).toEqual([{ question: "What is ego?", answer: "Yes." }]);
+    dropQuestion(c);
+    expect(currentTalk().map((e) => e.id)).toEqual([a, b]);
+    clearTalk();
+    expect(currentTalk()).toEqual([]);
+  });
+
+  it("says a caution once", () => {
+    clearTalk();
+    const a = addQuestion("1");
+    settle(a, { state: "answered", answer: answer({ cautions: ["breath"] }) });
+    const b = addQuestion("2");
+    settle(b, { state: "answered", answer: answer({ cautions: ["breath", "fasting"] }) });
+    expect(newCautions(currentTalk(), a)).toEqual(["breath"]);
+    expect(newCautions(currentTalk(), b)).toEqual(["fasting"]);
+  });
+
+  it("takes a connection cut before the last word for a failure", () => {
+    expect(outcomeOf(null)).toEqual({ state: "failed" });
+    expect(outcomeOf({ ok: true, pause: "day" })).toEqual({ state: "pause", who: "day" });
+  });
+});
+
+describe("the sum of the page", () => {
+  it("is found, and holds for this token only", async () => {
+    const n = await doWork("token-a", 10);
+    expect(await isWorkDone("token-a", n, 10)).toBe(true);
+    expect(await isWorkDone("token-b", n, 10)).toBe(false);
+    for (const wrong of [-1, 1.5, NaN]) expect(await isWorkDone("token-a", wrong, 0)).toBe(false);
+  });
+});
+
+describe("texts", () => {
+  it("has the same shape in both languages, without long dashes", () => {
+    expect(Object.keys(GURU_COPY.pl)).toEqual(Object.keys(GURU_COPY.en));
+    for (const lang of ["pl", "en"] as const)
+      expect(JSON.stringify([GURU_COPY[lang], CAUTIONS.map((c) => c.text[lang])])).not.toMatch(
+        /[–—]/,
+      );
+  });
+
+  it("tells the visitor that it is an AI and where the question goes", () => {
+    expect(GURU_COPY.pl.who).toMatch(/Jestem AI, nie Kamilem/);
+    expect(GURU_COPY.en.who).toMatch(/I am an AI, not Kamil/);
+    for (const lang of ["pl", "en"] as const)
+      expect(GURU_COPY[lang].privacy).toContain("Anthropic");
+  });
+
+  it("has help lines that can be dialled, each with the page it was read on", () => {
+    expect(HELP_CHECKED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    for (const line of HELP.flatMap((c) => c.lines)) {
+      expect(line.source).toMatch(/^https:\/\//);
+      if (line.tel) expect(line.shown.replace(/\D/g, "")).toBe(line.tel);
+      else expect(line.href).toMatch(/^https:\/\//);
+    }
+    expect(HELP.map((c) => c.id)).toEqual(["pl", "is", "other"]);
+  });
+});

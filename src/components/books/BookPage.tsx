@@ -7,6 +7,7 @@ import type { BookInfo } from "../../lib/reader/reader.functions";
 import { loadPlace, LOOK_SCRIPT, placeHash, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
+import { GuruCall } from "./guru/GuruCall";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
 
@@ -46,6 +47,7 @@ export function BookPage({ book }: { book: BookInfo }) {
           <p className="rd-by">Kamil Jan</p>
           <p className="rd-time">{t.about(minutes(words))}</p>
           <GoOn book={book} place={place} first={first.id} />
+          <GuruCall lang={lang} />
         </header>
         <section className="rd-contents" aria-labelledby="rd-contents-h">
           <h2 id="rd-contents-h">{t.contents}</h2>

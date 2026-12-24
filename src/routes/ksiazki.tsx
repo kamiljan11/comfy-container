@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { BookErrorBoundary } from "../components/BookErrorBoundary";
 import { CoverImage } from "../components/books/CoverImage";
 import shelfCss from "../components/books/shelf.css?url";
+import { GuruCall } from "../components/books/guru/GuruCall";
 import { FlowWaves } from "../components/FlowWaves";
 import { useLang } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
@@ -137,6 +138,7 @@ function BooksPage() {
         </div>
         <p className="svc-lead shelf-lead">{b.body}</p>
         <p className="shelf-note">{c.english}</p>
+        <GuruCall lang={lang} />
         <Flip lang={lang} />
       </div>
     </div>

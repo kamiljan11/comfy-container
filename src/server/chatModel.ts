@@ -3,19 +3,26 @@
  * store can replace it without a deploy and be taken back the same way (docs/RUNBOOK.md, ADR 0002).
  * Whatever is wrong with the store or with the stored model, the built-in one answers.
  */
+import { readStore } from "./configStore";
 import { isCut, MODEL } from "./model";
 
 export const STORE_KEY = "chatModel";
-/** A visitor is waiting: a slow store is not waited for. */
-export const STORE_TIME_LIMIT_MS = 500;
 /** A stored model that keeps failing is left alone for a while, so that not every visitor waits for it. */
 export const PAUSE_AFTER_MISSES = 2;
 export const PAUSE_MS = 10 * 60_000;
 /** An answer that took more than this share of the whole time limit counts as a miss too. */
 const SLOW_SHARE = 0.4;
 /** Whole literals: nothing is put together in the first argument of a log call. */
-const LOG_LINE = { bot: "[bot] model", lead: "[lead] model" } as const;
-const MISS_LINE = { bot: "[bot] stored model failed", lead: "[lead] stored model failed" } as const;
+const LOG_LINE = {
+  bot: "[bot] model",
+  lead: "[lead] model",
+  guru: "[guru] model",
+} as const;
+const MISS_LINE = {
+  bot: "[bot] stored model failed",
+  lead: "[lead] stored model failed",
+  guru: "[guru] stored model failed",
+} as const;
 /** Only this family, because the settings in model.ts are made for it. */
 const ALLOWED = /^claude-haiku-\d{1,2}(-\d{1,2})?(-\d{8})?$/;
 
@@ -54,29 +61,11 @@ function count(miss: boolean) {
 }
 
 export async function chosenModel(): Promise<Choice> {
-  const builtIn = (why: Why): Choice => ({ model: MODEL, why });
-  // set by Vercel when a store is connected to the project; the second name is the older one
-  const connection = process.env.GLOBAL_CONFIG || process.env.EDGE_CONFIG;
-  if (!connection) return builtIn("no-store");
-  try {
-    const url = new URL(connection);
-    url.pathname = `${url.pathname.replace(/\/$/, "")}/item/${STORE_KEY}`;
-    const res = await fetch(url, {
-      cache: "no-store",
-      signal: AbortSignal.timeout(STORE_TIME_LIMIT_MS),
-    });
-    if (res.status === 404) return builtIn("empty");
-    if (!res.ok) return builtIn("unreachable");
-    const value: unknown = await res.json();
-    if (value === null || value === "") return builtIn("empty");
-    if (typeof value !== "string" || !ALLOWED.test(value)) return builtIn("strange");
-    return { model: value, why: "store" };
-  } catch (error) {
-    // the message could carry the address with its token, so only the kind is looked at
-    return builtIn(
-      error instanceof Error && error.name === "TimeoutError" ? "slow" : "unreachable",
-    );
-  }
+  const stored = await readStore(STORE_KEY);
+  if (!stored.found) return { model: MODEL, why: stored.why };
+  if (typeof stored.value !== "string" || !ALLOWED.test(stored.value))
+    return { model: MODEL, why: "strange" };
+  return { model: stored.value, why: "store" };
 }
 
 export type CallLimits = { timeout: number; maxRetries?: number };
