@@ -16,7 +16,7 @@ import {
   sourceLines,
   toJson,
 } from "../../../scripts/books/build-model.ts";
-import { FULL_SLIPS, SHORT_SLIPS } from "../../../scripts/books/slips.ts";
+import { FULL_SLIPS, READ_NOTE, SHORT_SLIPS } from "../../../scripts/books/slips.ts";
 import { differences, type Difference } from "./word-diff.ts";
 import { blockStrings, bookStrings, MARK_PATTERN, MARKS } from "./model.ts";
 import type { Block, Book } from "./model.ts";
@@ -47,7 +47,14 @@ const authors = (book: Book): Book => {
   const own = (blocks: Block[]): Block[] =>
     blocks
       .filter((b) => b.kind !== "idea" || b.tone !== "warning")
-      .map((b) => (b.kind === "practice" ? { ...b, blocks: own(b.blocks) } : b));
+      .map((b) => {
+        if (b.kind === "practice") return { ...b, blocks: own(b.blocks) };
+        if (b.kind !== "list") return b;
+        const items = b.items.map(({ note, ...i }) =>
+          note && note !== READ_NOTE ? { ...i, note } : i,
+        );
+        return { ...b, items };
+      });
   return { ...book, chapters: book.chapters.map((c) => ({ ...c, blocks: own(c.blocks) })) };
 };
 const augustLines = (key: Book["key"]) => applyEdits(sourceLines(key), EDITS[key]);

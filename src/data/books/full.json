@@ -1628,7 +1628,8 @@
             },
             {
               "head": "Intentional Use of Psychedelics:",
-              "text": "Psychedelics are well-documented for directly inducing altered states and peak experiences, provided they are used responsibly with proper guidance."
+              "text": "Psychedelics are well-documented for directly inducing altered states and peak experiences, provided they are used responsibly with proper guidance.",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Silence, Darkness, and Sensory Deprivation:",
@@ -2753,7 +2754,8 @@
             },
             {
               "head": "Breathwork (Pranayama)",
-              "text": "Settle into stillness (floor or chair) and practice breathwork/breath control. It will help to prepare your mind to blow away much of the internal noise. It’s best to experiment with different techniques to find one that aligns best with your own unique needs. I follow DMT (Dynamic Meditation Technique) session for 2 rounds, which includes intensive inhalations and exhalations through the mouth with breath retention on full and empty lungs between rounds. Interestingly breathing can help you to control the way how you feel, and even how resistant you are to extreme temperatures."
+              "text": "Settle into stillness (floor or chair) and practice breathwork/breath control. It will help to prepare your mind to blow away much of the internal noise. It’s best to experiment with different techniques to find one that aligns best with your own unique needs. I follow DMT (Dynamic Meditation Technique) session for 2 rounds, which includes intensive inhalations and exhalations through the mouth with breath retention on full and empty lungs between rounds. Interestingly breathing can help you to control the way how you feel, and even how resistant you are to extreme temperatures.",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Sensory Withdrawal (Pratyahara)",
@@ -3358,7 +3360,8 @@
             },
             {
               "head": "Unstructured Wandering",
-              "text": "Allow your mind the freedom to explore ideas without immediate judgment or direction. This can be done during a quiet walk, while gazing out a window, when driving a car, or during a dedicated moment of solitude. Set aside 20 minutes of “thinking time” with no devices, no specific agenda, and no expectation of productivity."
+              "text": "Allow your mind the freedom to explore ideas without immediate judgment or direction. This can be done during a quiet walk, while gazing out a window, when driving a car, or during a dedicated moment of solitude. Set aside 20 minutes of “thinking time” with no devices, no specific agenda, and no expectation of productivity.",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Meditation",
@@ -3747,7 +3750,8 @@
             },
             {
               "head": "Consider Fasting",
-              "text": "Explore strategic and data-driven fasting protocols (intermittent fasting, longer fasts) to leverage potential benefits like cellular autophagy, improved insulin sensitivity, and metabolic optimization for longevity. It also makes the body more sharpened for unhealthy food. (Requires careful research, planning, and personalized consideration). [Learn more](https://www.youtube.com/watch?v=vhmtoAYVRSo)"
+              "text": "Explore strategic and data-driven fasting protocols (intermittent fasting, longer fasts) to leverage potential benefits like cellular autophagy, improved insulin sensitivity, and metabolic optimization for longevity. It also makes the body more sharpened for unhealthy food. (Requires careful research, planning, and personalized consideration). [Learn more](https://www.youtube.com/watch?v=vhmtoAYVRSo)",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Support Detox",
@@ -3796,7 +3800,8 @@
             },
             {
               "head": "Other:",
-              "text": "Microdosing psilocybin, mix of cognitive mushrooms (Stamets Protocol – every 3rd day), monthly 72-hour water fast."
+              "text": "Microdosing psilocybin, mix of cognitive mushrooms (Stamets Protocol – every 3rd day), monthly 72-hour water fast.",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Alternatively:",
@@ -3809,8 +3814,7 @@
           "tone": "warning",
           "title": "Please read this before you copy it",
           "text": [
-            "This is a personal routine, not advice.",
-            "Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
+            "This is a personal routine, not advice. Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
             "Three days on water alone can make you seriously ill. Do it only under the care of a doctor, and not at all if you are pregnant or breastfeeding, under 18, underweight, have diabetes, heart or kidney disease, or have ever had an eating disorder. If you feel faint or confused, or your heart beats unevenly, stop and get medical help at once."
           ]
         },

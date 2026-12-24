@@ -16,7 +16,7 @@ import type {
 } from "../../src/lib/books/model.ts";
 import { setTypographically } from "../../src/lib/books/typography.ts";
 import * as T from "./book-tables.ts";
-import { FULL_NOTES, FULL_SLIPS, SHORT_NOTES, SHORT_SLIPS, type Note } from "./slips.ts";
+import { FULL_NOTES, FULL_SLIPS, SHORT_NOTES, SHORT_SLIPS, READ_NOTE, type Note } from "./slips.ts";
 
 const ROOT = new URL("../../", import.meta.url);
 const FULL_FILES = [1, 2, 3, 4, 5, 6].map((n) => `sps-part-${n}.md`);
@@ -475,13 +475,18 @@ function faq(lines: Line[]): Block[] {
 
 /** The warnings go behind the block they belong to; one that finds no place stops the builder. */
 export function withNotes(chapters: Chapter[], notes: Note[]): void {
-  for (const { chapter, after, title, text } of notes) {
+  for (const { chapter, after, item, title, text } of notes) {
     const blocks = chapters.find((c) => c.id === slug(spell(chapter)))?.blocks ?? [];
     const has = (b: Block) => blockStrings(b).some((s) => s.includes(after));
     const at = blocks.findIndex(has);
     const found = blocks[at];
     const run = found?.kind === "practice" ? found.blocks : blocks;
     if (at < 0) throw new Error(`no place for the note "${title}": ${after}`);
+    if (item) {
+      const own = found.kind === "list" && found.items.find((i) => i.text.includes(after));
+      if (!own || own.note) throw new Error(`no item for the note "${title}": ${after}`);
+      own.note = READ_NOTE;
+    }
     run.splice(run.findIndex(has) + 1, 0, { kind: "idea", tone: "warning", title, text });
   }
 }

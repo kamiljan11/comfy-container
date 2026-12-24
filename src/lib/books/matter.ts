@@ -11,8 +11,8 @@ export interface Place {
   item?: number;
 }
 
-/** A name in the contents or in a list needs no colon after it. */
-const name = (text: string) => plainText(text).replace(/\s*:$/, "");
+/** A name in the contents or in a list needs no colon and no full stop after it. */
+const name = (text: string) => plainText(text).replace(/\s*[:.]$/, "");
 
 /** The headings that the contents show: those of level 2, and the title of the list that opens the
  *  complete book. A chapter of the short book repeats the same headings and is short: none. */
@@ -56,17 +56,23 @@ function exercisesIn(chapter: Chapter): Exercise[] {
       out.push({ title: name(b.title), kind: b.when && name(b.when), block });
     } else if (b.kind !== "list") return;
     else if (b.entries)
-      b.items.forEach((i, item) =>
-        out.push({ title: name(i.head ?? i.text).replace(/\.$/, ""), block, item }),
-      );
+      b.items.forEach((i, item) => out.push({ title: name(i.head ?? i.text), block, item }));
     else if (b.role === "questions") {
       const own = name(b.title ?? "");
       // a title that is a sentence leads in, it is no name; the other titles name the kind
       const kind = own && own.length <= 20 ? own : "Questions";
-      // "Visualizing the Cosmic Journey ...": a title that says more than its heading
-      const title = own.length > 20 && !own.startsWith("Here") ? own : topic || chapter.title;
-      out.push({ title, kind: title === own ? undefined : kind, block });
-    } else if (b.role === "steps" && topic && since <= 3)
+      const lists = chapter.blocks.filter((x) => x.kind === "list" && x.role === "questions");
+      // The only questions of a chapter ask about all of it, unless they follow their own heading
+      // closely; a heading that says how ("How to Practice It") is no topic.
+      const wide =
+        lists.length === 1 &&
+        (since > 3 || /^How /.test(topic) || out.some((e) => e.title === topic));
+      if (own.length > 20 && !own.startsWith("Here"))
+        // "Visualizing the Cosmic Journey ...": a title that says more than its heading
+        out.push({ title: own, block });
+      else if (topic && !wide) out.push({ title: topic, kind, block });
+      else out.push({ title: /^Think/.test(kind) ? kind : `${kind} on the chapter`, block });
+    } else if (b.role === "steps" && !b.start && topic && since <= 3)
       out.push({ title: topic, kind: "Steps", block });
   });
   // the same words twice in a chapter: a number tells them apart
