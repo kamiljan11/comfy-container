@@ -30,7 +30,7 @@ function PrivacyPage() {
   const [lang] = useLang("pl");
   const d = PRIVACY[lang];
   return (
-    <div className="svc-page privacy-page">
+    <main className="svc-page privacy-page">
       <article className="post">
         <h1 className="post-h1">{d.title}</h1>
         <p className="post-lead">{d.lead}</p>
@@ -49,6 +49,6 @@ function PrivacyPage() {
           ))}
         </div>
       </article>
-    </div>
+    </main>
   );
 }

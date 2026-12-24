@@ -33,6 +33,7 @@ export const Route = createFileRoute("/uslugi/")({
         description:
           "Systemy wewnętrzne, automatyzacja procesów, AI w procesach, integracje, doradztwo i wdrożenia. Wszystko oparte na wdrożeniach działających w produkcji.",
         url: "https://kamiljan.com/uslugi",
+        image: "https://kamiljan.com/og/uslugi.jpg",
         locale: "pl_PL",
       }),
     ],
@@ -47,7 +48,7 @@ function ServicesIndex() {
   const list = SERVICES[lang];
 
   return (
-    <div className="svc-page">
+    <main className="svc-page">
       <div className="container">
         <header className="svc-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
@@ -80,6 +81,6 @@ function ServicesIndex() {
           </Link>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

@@ -18,6 +18,7 @@ export const Route = createFileRoute("/kontakt")({
         description:
           "Umów bezpłatną, 30-minutową rozmowę o jednym procesie w Twojej firmie. Powiem wprost, co warto zautomatyzować, a czego nie ruszać.",
         url: "https://kamiljan.com/kontakt",
+        image: "https://kamiljan.com/og/kontakt.jpg",
         locale: "pl_PL",
       }),
     ],
@@ -99,7 +100,7 @@ function ContactPage() {
   const c = COPY[lang];
 
   return (
-    <div className="svc-page kontakt-page">
+    <main className="svc-page kontakt-page">
       <div className="container">
         <header className="svc-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
@@ -132,6 +133,6 @@ function ContactPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
