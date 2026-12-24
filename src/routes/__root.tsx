@@ -1,7 +1,6 @@
 import { SAME_AS } from "@/lib/social";
 import {
   Outlet,
-  Link,
   createRootRoute,
   HeadContent,
   Scripts,
@@ -12,6 +11,7 @@ import { Cursor } from "../components/Cursor";
 import { useLang, useLangChosen, ssrLangFor } from "../hooks/useLang";
 import { wantsEnglish } from "../lib/slowniczek/dictStore";
 import { SiteHeader } from "../components/SiteHeader";
+import { NotFoundPage } from "../components/NotFoundPage";
 import { SiteFooter } from "../components/SiteFooter";
 import appCss from "../styles.css?url";
 import siteCss from "../site.css?url";
@@ -67,28 +67,6 @@ const WEBSITE_SCHEMA = {
   description:
     "Portfolio of Kamil Jan, entrepreneur, operator, and AI automation & implementation engineer based in Reykjavík, Iceland.",
 };
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -159,7 +137,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
