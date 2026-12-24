@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { chosenModel, STORE_TIME_LIMIT_MS, withChosenModel } from "./chatModel";
+import {
+  chosenModel,
+  forgetMisses,
+  PAUSE_MS,
+  STORE_TIME_LIMIT_MS,
+  withChosenModel,
+} from "./chatModel";
 import { MODEL } from "./model";
 
 const STORE = "https://global-config.vercel.com/ecfg_test?token=read-token";
@@ -81,34 +87,77 @@ describe("chosenModel", () => {
 
 describe("withChosenModel", () => {
   const log = () => vi.mocked(console.info).mock.calls;
+  const good = { text: "answer", finishReason: "stop" };
+  const refusal = Object.assign(new Error("secret question"), {
+    name: "AI_APICallError",
+    statusCode: 404,
+  });
+  const ask = (generate: Parameters<typeof withChosenModel>[2]) => {
+    holds(NEWER);
+    return withChosenModel("bot", 25_000, generate);
+  };
+
+  beforeEach(() => {
+    forgetMisses();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
 
   it("calls the stored model with a shorter limit and one retry, and logs it once", async () => {
-    holds(NEWER);
-    const generate = vi.fn().mockResolvedValue("answer");
-    expect(await withChosenModel("bot", 25_000, generate)).toEqual({
-      result: "answer",
-      model: NEWER,
-      why: "store",
-    });
+    const generate = vi.fn().mockResolvedValue(good);
+    expect(await ask(generate)).toEqual({ result: good, model: NEWER, why: "store" });
     expect(generate.mock.calls).toEqual([[NEWER, { timeout: 15_000, maxRetries: 1 }]]);
     expect(log()).toEqual([["[bot] model", { model: NEWER, why: "store" }]]);
   });
 
-  it("answers with the built-in model when the stored one fails", async () => {
-    holds(NEWER);
-    const generate = vi.fn().mockRejectedValueOnce(new Error("404")).mockResolvedValue("answer");
-    expect(await withChosenModel("lead", 15_000, generate)).toEqual({
-      result: "answer",
-      model: MODEL,
-      why: "failed",
-    });
-    expect(generate.mock.calls[1]).toEqual([MODEL, { timeout: 15_000 }]);
-    expect(log()).toEqual([["[lead] model", { model: MODEL, why: "failed" }]]);
+  it("answers with the built-in model when the stored one fails, and logs kind and status", async () => {
+    const generate = vi.fn().mockRejectedValueOnce(refusal).mockResolvedValue(good);
+    expect(await ask(generate)).toEqual({ result: good, model: MODEL, why: "failed" });
+    expect(generate.mock.calls[1]).toEqual([MODEL, { timeout: 25_000 }]);
+    expect(vi.mocked(console.warn).mock.calls).toEqual([
+      ["[bot] stored model failed", { kind: "AI_APICallError", status: 404 }],
+    ]);
+  });
+
+  it.each([
+    ["fails", () => Promise.reject(refusal)],
+    ["answers nothing", () => Promise.resolve({ text: " ", finishReason: "stop" })],
+    ["is cut off", () => Promise.resolve({ text: "half", finishReason: "length" })],
+    [
+      "is slow",
+      () => {
+        vi.advanceTimersByTime(10_001);
+        return Promise.resolve(good);
+      },
+    ],
+  ])("leaves the stored model alone for ten minutes after it twice %s", async (_how, miss) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const generate = vi.fn((name: string) => (name === MODEL ? Promise.resolve(good) : miss()));
+    const asked = () => generate.mock.calls.filter(([name]) => name === NEWER).length;
+    await ask(generate);
+    await ask(generate);
+    expect(await ask(generate)).toEqual({ result: good, model: MODEL, why: "paused" });
+    expect(asked()).toBe(2);
+    vi.advanceTimersByTime(PAUSE_MS);
+    await ask(generate);
+    expect(asked()).toBe(3);
+    vi.useRealTimers();
+  });
+
+  it("forgets a single miss after a good answer, and all of them for another name", async () => {
+    const generate = vi.fn().mockResolvedValue(good);
+    generate.mockRejectedValueOnce(refusal);
+    await ask(generate);
+    await ask(generate);
+    generate.mockRejectedValueOnce(refusal);
+    await ask(generate);
+    expect((await ask(generate)).why).toBe("store");
+    holds("claude-haiku-7");
+    expect((await withChosenModel("bot", 25_000, generate)).model).toBe("claude-haiku-7");
   });
 
   it("calls the built-in model as before when there is no store", async () => {
     vi.stubEnv("GLOBAL_CONFIG", "");
-    const generate = vi.fn().mockResolvedValue("answer");
+    const generate = vi.fn().mockResolvedValue(good);
     await withChosenModel("bot", 25_000, generate);
     expect(generate.mock.calls).toEqual([[MODEL, { timeout: 25_000 }]]);
   });

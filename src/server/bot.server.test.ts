@@ -11,9 +11,17 @@ vi.mock("./bot.prompt", async (original) => {
   const real = await original<typeof import("./bot.prompt")>();
   return { ...real, systemPrompt: vi.fn(real.systemPrompt) };
 });
-const header = vi.hoisted(() => ({ referer: "", asked: [] as string[], sent: [] as string[][] }));
+const header = vi.hoisted(() => ({
+  referer: "",
+  asked: [] as string[],
+  sent: [] as string[][],
+  broken: false,
+}));
 vi.mock("@tanstack/react-start/server", () => ({
-  setResponseHeader: (name: string, value: string) => header.sent.push([name, value]),
+  setResponseHeader: (name: string, value: string) => {
+    if (header.broken) throw new Error("headers already sent");
+    header.sent.push([name, value]);
+  },
   getRequestHeader: (name: string) => {
     header.asked.push(name);
     return name === "referer" ? header.referer : "203.0.113.7";
@@ -52,6 +60,16 @@ describe("runBot", () => {
     header.sent.length = 0;
     await runBot([{ role: "user", content: "hi" }]);
     expect(header.sent).toEqual([["x-chat-model", `${MODEL} no-store`]]);
+  });
+
+  it("still answers when the header cannot be set", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    header.broken = true;
+    reply("ok");
+    expect(await runBot([{ role: "user", content: "hi" }])).toEqual({ ok: true, text: "ok" });
+    expect(warn).toHaveBeenCalledWith("[bot] header not set", { kind: "Error" });
+    header.broken = false;
+    warn.mockRestore();
   });
 
   it("refuses a conversation with nothing to answer", async () => {

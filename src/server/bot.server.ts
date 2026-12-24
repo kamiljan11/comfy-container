@@ -9,7 +9,7 @@ import { generateText } from "ai";
 import { type Lang } from "../i18n";
 import { CONTACT } from "../lib/social";
 import { systemPrompt } from "./bot.prompt";
-import { withChosenModel } from "./chatModel";
+import { failure, withChosenModel } from "./chatModel";
 import { isCut, MODEL_SETTINGS } from "./model";
 import { createLimiter } from "./rateLimit";
 
@@ -54,20 +54,6 @@ function plain(s: string): string {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 ($2)") // links
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-}
-
-/**
- * What went wrong, for the log: kind and HTTP status only. Never the message or the request, which
- * can carry what the visitor wrote. The SDK wraps the last failure after its retries (lastError).
- */
-function failure(error: unknown): { kind: string; status?: number } {
-  if (typeof error !== "object" || error === null) return { kind: typeof error };
-  const last = "lastError" in error ? error.lastError : undefined;
-  if (typeof last === "object" && last !== null) return failure(last);
-  const kind = "name" in error && typeof error.name === "string" ? error.name : "unknown";
-  return "statusCode" in error && typeof error.statusCode === "number"
-    ? { kind, status: error.statusCode }
-    : { kind };
 }
 
 const PAUSE: Record<Lang, string> = {
@@ -144,7 +130,12 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
       }),
     );
     // for the check that runs after the model was changed: which one answered this very question
-    setResponseHeader("x-chat-model", `${model} ${why}`);
+    // guarded: a header that cannot be set must not cost the visitor the answer
+    try {
+      setResponseHeader("x-chat-model", `${model} ${why}`);
+    } catch (error) {
+      console.warn("[bot] header not set", failure(error));
+    }
     const text = plain(res.text || "");
     if (isCut(res.finishReason)) {
       console.warn("[bot] answer cut", { finishReason: res.finishReason, empty: !text });
