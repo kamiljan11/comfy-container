@@ -23,6 +23,13 @@ XML_TYPES = {"application/xhtml+xml", "image/svg+xml", "application/x-dtbncx+xml
 CORE = XML_TYPES | {"image/jpeg", "image/png", "text/css"}
 
 
+def must(found, what="part of the package"):
+    """The value, or a clear stop when the file does not have it at all."""
+    if found is None:
+        raise SystemExit(f"FAULT missing: {what}")
+    return found
+
+
 def check(path):
     bad = []
 
@@ -44,26 +51,26 @@ def check(path):
 
     box = ET.fromstring(z.read("META-INF/container.xml"))
     c = "{urn:oasis:names:tc:opendocument:xmlns:container}"
-    root = box.find(f"{c}rootfiles/{c}rootfile")
+    root = must(box.find(f"{c}rootfiles/{c}rootfile"), "rootfile")
     need(box.get("version") == "1.0" and root.get("media-type") == "application/oebps-package+xml", "container.xml")
-    opf_path = root.get("full-path")
+    opf_path = must(root.get("full-path"), "full-path")
     base = posixpath.dirname(opf_path)
     opf = ET.fromstring(z.read(opf_path))
     need(opf.tag == f"{OPF}package" and opf.get("version") == "3.0", "package version")
     need([e.tag for e in opf][:3] == [f"{OPF}metadata", f"{OPF}manifest", f"{OPF}spine"], "order in package")
-    md = opf.find(f"{OPF}metadata")
-    ident = md.find(f"{DC}identifier[@id='{opf.get('unique-identifier')}']")
-    need(ident is not None and ident.text, "unique identifier")
+    md = must(opf.find(f"{OPF}metadata"), "metadata")
+    ident = must(md.find(f"{DC}identifier[@id='{opf.get('unique-identifier')}']"), "unique identifier")
+    need(ident.text, "unique identifier")
     for tag in ("title", "language"):
-        need(md.find(f"{DC}{tag}") is not None and md.find(f"{DC}{tag}").text.strip(), f"dc:{tag}")
-    modified = [m.text for m in md.findall(f"{OPF}meta[@property='dcterms:modified']")]
+        need((md.findtext(f"{DC}{tag}") or "").strip(), f"dc:{tag}")
+    modified = [m.text or "" for m in md.findall(f"{OPF}meta[@property='dcterms:modified']")]
     need(len(modified) == 1 and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", modified[0]), "dcterms:modified")
     for prop in ("accessMode", "accessibilityFeature", "accessibilityHazard", "accessibilitySummary"):
         need(md.find(f"{OPF}meta[@property='schema:{prop}']") is not None, f"schema:{prop}")
 
     items = opf.findall(f"{OPF}manifest/{OPF}item")
-    ids = [i.get("id") for i in items]
-    by_path = {posixpath.normpath(posixpath.join(base, i.get("href"))): i for i in items}
+    ids = [must(i.get("id"), "id in manifest") for i in items]
+    by_path = {posixpath.normpath(posixpath.join(base, must(i.get("href"), "href"))): i for i in items}
     need(len(set(ids)) == len(ids) and len(by_path) == len(items), "double id or href in manifest")
     need(all(re.match(r"[A-Za-z_]", i) for i in ids), "id starts with a digit")
     listed = set(by_path) | {"mimetype", "META-INF/container.xml", opf_path}
@@ -71,7 +78,7 @@ def check(path):
     need(all(i.get("media-type") in CORE for i in items), "not a core media type")
     props = [p for i in items for p in (i.get("properties") or "").split()]
     need(props.count("nav") == 1 and props.count("cover-image") == 1, "nav or cover-image")
-    spine = opf.find(f"{OPF}spine")
+    spine = must(opf.find(f"{OPF}spine"), "spine")
     refs = [r.get("idref") for r in spine]
     need(refs and set(refs) <= set(ids) and len(set(refs)) == len(refs), "spine")
     need(spine.get("toc") in ids, "spine toc")
@@ -94,7 +101,7 @@ def check(path):
         full = posixpath.normpath(posixpath.join(posixpath.dirname(page), file)) if file else page
         need(full in by_path, f"{page}: link to nothing: {href}")
         need(not frag or frag in anchors.get(full, set()), f"{page}: no such place: {href}")
-        return full
+        return posixpath.normpath(posixpath.join(posixpath.dirname(page), href)) if file else f"{page}{href}"
 
     used = set()
     pictures = 0
@@ -121,7 +128,7 @@ def check(path):
                 if not re.match(r"(https?|mailto):", href):
                     target(p, href)
     for p, i in by_path.items():
-        if i.get("media-type").startswith("image/") and i.get("properties") != "cover-image":
+        if (i.get("media-type") or "").startswith("image/") and i.get("properties") != "cover-image":
             need(p in used, f"{p}: picture nobody shows")
 
     nav_path = next(p for p, i in by_path.items() if "nav" in (i.get("properties") or "").split())
@@ -133,6 +140,7 @@ def check(path):
         for li in ol:
             kids = [k.tag for k in li]
             need(kids in ([f"{X}a"], [f"{X}a", f"{X}ol"]), f"nav: li holds {kids}")
+            need("".join(li[0].itertext()).strip(), "nav: entry without words")
             out.append(target(nav_path, li[0].get("href")))
             if len(kids) > 1:
                 walk(li[1], out)
@@ -142,10 +150,18 @@ def check(path):
         need(sum(k.tag == f"{X}ol" for k in n) == 1, "nav without exactly one ol")
     toc = walk(navs["toc"].find(f"{X}ol"), [])
     marks = walk(navs["landmarks"].find(f"{X}ol"), [])
-    need(set(toc + marks) <= in_spine, "nav points outside the spine")
-    need(set(toc) >= in_spine - {nav_path} - set(marks[:2]), "a page is missing from the contents")
-    order = [posixpath.normpath(posixpath.join(base, next(i for i in items if i.get("id") == r).get("href"))) for r in refs]
-    need([p for p in order if p in toc] == toc, "contents and spine in another order")
+    # An entry may lead to a place inside a page; the page itself comes before its places.
+    toc_pages = list(dict.fromkeys(e.partition("#")[0] for e in toc))
+    need(len(set(toc)) == len(toc), "two entries of the contents lead to one place")
+    need(all(p in toc for p in toc_pages), "contents lead into a page, but not to its beginning")
+    need(set(toc_pages) | {m.partition("#")[0] for m in marks} <= in_spine, "nav points outside the spine")
+    need(set(toc_pages) >= in_spine - {nav_path} - set(marks[:2]), "a page is missing from the contents")
+    order = [posixpath.normpath(posixpath.join(base, must(next(i for i in items if i.get("id") == r).get("href")))) for r in refs]
+    need([p for p in order if p in toc_pages] == toc_pages, "contents and spine in another order")
+    for p in toc_pages:
+        places = [e.partition("#")[2] for e in toc if e.startswith(f"{p}#")]
+        there = [e.get("id") for e in trees[p].iter() if e.get("id") in places]
+        need(there == places, f"{p}: contents and headings in another order")
     n = "{http://www.daisy.org/z3986/2005/ncx/}"
     ncx = next(t for p, t in trees.items() if p.endswith(".ncx"))
     need([target(opf_path, e.get("src")) for e in ncx.iter(f"{n}content")] == toc, "ncx and nav differ")
@@ -155,7 +171,9 @@ def check(path):
     need(not re.search(r"font-size:\s*[\d.]+(px|pt|cm|mm)", css), "fixed font size")
     need(not re.search(r"#[0-9a-f]{3,6}\b|rgb|background|font-family|url\(", css), "colour, face or file in css")
     need(all(v.strip() == "inherit" for v in re.findall(r"[^-]color:([^;]+)", css)), "colour in css")
-    words = sum(len("".join(trees[p].find(f"{X}body").itertext()).split()) for p in order if p != nav_path)
+    words = sum(
+        len(re.findall(r"[^\W_]+", " ".join(trees[p].find(f"{X}body").itertext()))) for p in order if p != nav_path
+    )
     print(f"{path}: {len(raw) / 1e6:.1f} MB, {len(refs)} pages, {pictures} pictures, {len(toc)} entries, {words} words")
     for b in bad:
         print("  FAULT", b)

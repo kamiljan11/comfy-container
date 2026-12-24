@@ -1,11 +1,13 @@
 // The pages of the EPUB: book model in, XHTML out. Pure, so src/lib/reader/epub.test.ts can compare
 // every word with the model. The look is in style.css; nothing here sets a size or a colour.
-import type {
-  Block,
-  Inline,
-  LinkBlock,
-  ListBlock,
-  MarkName,
+import {
+  plainText,
+  type Block,
+  type Inline,
+  type LinkBlock,
+  type ListBlock,
+  type ListItem,
+  type MarkName,
 } from "../../../src/lib/books/model.ts";
 import { leadingMark, parseInline, type InlineNode } from "../../../src/lib/reader/inline.ts";
 import { MARK_LABELS } from "../../../src/lib/reader/marks.ts";
@@ -42,11 +44,14 @@ function address(href: string): string {
   return esc(book ? `${SITE}/${book}` : href);
 }
 
-export function inline(src: Inline, ctx: Context): string {
+/** `quiet`: the sign repeats what the words or the label above already say, so nobody hears it. */
+export function inline(src: Inline, ctx: Context, quiet = false): string {
   const mark = (name: MarkName) =>
     ctx.signs[name].replace(
       "<svg ",
-      `<svg class="sign" role="img" aria-label="${MARK_LABELS[name]}" `,
+      quiet
+        ? `<svg class="sign" aria-hidden="true" `
+        : `<svg class="sign" role="img" aria-label="${MARK_LABELS[name]}" `,
     );
   const render = (nodes: InlineNode[]): string =>
     nodes
@@ -62,20 +67,36 @@ export function inline(src: Inline, ctx: Context): string {
   return render(parseInline(src));
 }
 
-function list(b: ListBlock, ctx: Context): string {
+/** A name that has no sign of its own at the end ("Survival") runs into the text after it. */
+const runsOn = (i: ListItem) => !!i.head && !!i.text && !/[.:?!…]$/.test(plainText(i.head));
+
+const entryId = (block: number, item: number) => `s${block + 1}-${item + 1}`;
+
+/** `index` is the place of the block on its page; the names of a catalogue are reached by it. */
+function list(b: ListBlock, ctx: Context, index: number): string {
+  const label = b.title ? inline(b.title, ctx, true) : "";
+  if (b.entries) {
+    // directly under the title of the chapter, so level 2 with the look of a small heading
+    const entry = (i: ListItem, n: number) =>
+      `<h2 class="small" id="${entryId(index, n)}">${inline(i.head ?? "", ctx, true)}</h2>
+<p>${inline([i.text, i.note].filter(Boolean).join(" "), ctx)}</p>`;
+    return `<section class="entries">${label ? `<p class="label">${label}</p>` : ""}${b.items.map(entry).join("\n")}</section>`;
+  }
   const tag = b.role === "steps" ? "ol" : "ul";
+  const after = b.items.some(runsOn) ? "<br/>" : " ";
   const items = b.items.map((item) => {
     const [sign, text] = leadingMark(item.text);
-    const parts = [
-      item.head ? `<strong>${inline(item.head, ctx)}</strong>` : "",
-      sign ? inline(`[[${sign}]]`, ctx) : "",
+    const rest = [
+      sign ? inline(`[[${sign}]]`, ctx, b.role !== "plain") : "",
       text ? inline(text, ctx) : "",
       item.note ? `<span class="note">${inline(item.note, ctx)}</span>` : "",
     ];
-    return `<li>${parts.filter(Boolean).join(" ")}</li>`;
+    const head = item.head ? `<strong>${inline(item.head, ctx, true)}</strong>` : "";
+    return `<li>${[head, rest.filter(Boolean).join(" ")].filter(Boolean).join(after)}</li>`;
   });
-  const title = b.title ? `<h2 class="label">${inline(b.title, ctx)}</h2>` : "";
-  return `<section class="${b.role}">${title}<${tag}>${items.join("\n")}</${tag}></section>`;
+  const title = label ? `<h2 class="label">${label}</h2>` : "";
+  const start = b.start ? ` start="${b.start}"` : "";
+  return `<section class="${b.role}">${title}<${tag}${start}>${items.join("\n")}</${tag}></section>`;
 }
 
 function link(b: LinkBlock, ctx: Context): string {
@@ -91,7 +112,15 @@ const credit = (line: Inline | undefined, ctx: Context): string =>
 export const sourcesPage = (title: string, lines: Inline[], ctx: Context): string =>
   `<h1>${esc(title)}</h1>\n<ul class="sources">${lines.map((l) => `<li>${inline(l, ctx)}</li>`).join("\n")}</ul>`;
 
-export function block(b: Block, ctx: Context, level?: 2 | 3): string {
+/** A picture and the words under it are one piece: first its caption, then our line of credit. */
+function figure(d: Drawing | undefined, ctx: Context, caption?: Inline, by?: Inline): string {
+  const img = d ? `<img src="${esc(d.src)}" alt="${esc(d.alt)}"/>` : "";
+  const under = [caption ? inline(caption, ctx) : "", credit(by, ctx)].join("");
+  if (!under) return img && `<figure class="bare">${img}</figure>`;
+  return `<figure>${img}<figcaption>${under}</figcaption></figure>`;
+}
+
+export function block(b: Block, ctx: Context, level?: 2 | 3, index = 0): string {
   switch (b.kind) {
     case "lead":
     case "p":
@@ -99,10 +128,10 @@ export function block(b: Block, ctx: Context, level?: 2 | 3): string {
       return `<p class="${b.kind}">${inline(b.text, ctx)}</p>`;
     case "h": {
       const tag = `h${level ?? b.level}`;
-      return `<${tag}${b.level === 3 ? ' class="small"' : ""}>${inline(b.text, ctx)}</${tag}>`;
+      return `<${tag}${b.level === 3 ? ' class="small"' : ` id="${entryId(index, 0)}"`}>${inline(b.text, ctx)}</${tag}>`;
     }
     case "list":
-      return list(b, ctx);
+      return list(b, ctx, index);
     case "idea":
       return `<section class="idea"><h2 class="label">${inline(b.title, ctx)}</h2>${b.text
         .map((t) => `<p>${inline(t, ctx)}</p>`)
@@ -119,11 +148,7 @@ export function block(b: Block, ctx: Context, level?: 2 | 3): string {
       return link(b, ctx);
     case "figure": {
       const src = ctx.figure(b.id);
-      const img = src ? `<img src="${esc(src)}" alt="${esc(b.alt)}"/>` : "";
-      const under = [b.caption ? inline(b.caption, ctx) : "", credit(b.credit, ctx)].join("");
-      return img || under
-        ? `<figure>${img}${under ? `<figcaption>${under}</figcaption>` : ""}</figure>`
-        : "";
+      return figure(src ? { src, alt: b.alt } : undefined, ctx, b.caption, b.credit);
     }
     case "faq":
       return `<section class="faq"><h2>${inline(b.q, ctx)}</h2><p>${inline(b.a, ctx)}</p></section>`;
@@ -131,7 +156,40 @@ export function block(b: Block, ctx: Context, level?: 2 | 3): string {
 }
 
 export const blocks = (all: Block[], ctx: Context): string =>
-  all.map((b, i) => block(b, ctx, headingLevel(all, i))).join("\n");
+  all.map((b, i) => block(b, ctx, headingLevel(all, i), i)).join("\n");
+
+export interface Section {
+  id: string;
+  title: string;
+  /** One of the many names of a catalogue; the page of contents does not print them. */
+  entry: boolean;
+}
+
+/** The places inside a page that the contents lead to: its headings of level 2, as in the PDF, and
+ *  the names of a catalogue. */
+export const sections = (all: Block[]): Section[] =>
+  all.flatMap((b, i): Section[] => {
+    if (b.kind === "h" && b.level === 2)
+      return [{ id: entryId(i, 0), title: plainText(b.text), entry: false }];
+    if (b.kind !== "list" || !b.entries) return [];
+    return b.items.map((item, n) => ({
+      id: entryId(i, n),
+      title: plainText(item.head ?? item.text),
+      entry: true,
+    }));
+  });
+
+/** The matter before the chapters has no title of the author; it gets the name the contents give it. */
+export const frontPage = (title: string, p: ReaderPage, ctx: Context): string =>
+  `<h1 class="number">${esc(title)}</h1>\n${blocks(p.blocks, ctx)}`;
+
+/** The last text opens with its own name as the first word: "DISCLAIMER. The content ...". */
+export function backPage(p: ReaderPage, ctx: Context): string {
+  const [first, ...rest] = p.blocks;
+  const named = first?.kind === "p" ? /^(DISCLAIMER\.) (.+)$/s.exec(first.text) : null;
+  if (!named) return blocks(p.blocks, ctx);
+  return `<h1>${esc(named[1])}</h1>\n${blocks([{ kind: "p", text: named[2] }, ...rest], ctx)}`;
+}
 
 /** One XHTML file. `type` is the epub:type of the body's section, `role` its ARIA twin. */
 export function page(title: string, body: string, type: string, role?: string): string {
@@ -155,24 +213,40 @@ ${body}
 const picture = (d: Drawing) =>
   `<div class="plate"><img src="${esc(d.src)}" alt="${esc(d.alt)}"/></div>`;
 
+/** Number, title and picture: one piece that no page break may take apart. */
+const opening = (number: string, title: string, below: string) => `<div class="opening">
+${number ? `<p class="number">${number}</p>` : ""}
+<h1>${title}</h1>
+${below}
+</div>`;
+
 export function partPage(p: ReaderPage, ctx: Context, drawing?: Drawing): string {
   const part = p.opensPart;
   if (!part) return "";
-  return `<p class="number">Part ${["one", "two", "three"][part.number - 1] ?? part.number}</p>
-<h1>${inline(part.title, ctx)}</h1>
-${drawing ? picture(drawing) : ""}
-${drawing ? credit(part.credit, ctx) : ""}
+  const number = `Part ${["one", "two", "three"][part.number - 1] ?? part.number}`;
+  const title = inline(part.title, ctx);
+  if (part.picture) return opening(number, title, figure(drawing, ctx, part.intro, part.credit));
+  return `${opening(number, title, drawing ? picture(drawing) : "")}
 ${part.intro ? `<p class="intro">${inline(part.intro, ctx)}</p>` : ""}`;
 }
 
+/** The words of a drawing. The chapter says most of them again under headings of its own, so the
+ *  labels here only look like headings. */
+const plateWords = (all: Block[], ctx: Context) =>
+  all
+    .map((b) =>
+      b.kind === "p" && b.text.endsWith("?")
+        ? `<p class="question">${inline(b.text, ctx)}</p>`
+        : block(b, ctx).replace(/<(\/?)h[2-6]\b/g, "<$1p"),
+    )
+    .join("\n");
+
 export function chapterPage(p: ReaderPage, title: string, ctx: Context, drawing?: Drawing): string {
   const words = p.plate?.blocks.length
-    ? `<div class="plate-words">${p.plate.blocks.map((b) => block(b, ctx)).join("\n")}</div>`
+    ? `<div class="plate-words">${plateWords(p.plate.blocks, ctx)}</div>`
     : "";
   return `<header>
-${p.number !== null ? `<p class="number">Chapter ${p.number}</p>` : ""}
-<h1>${esc(title)}</h1>
-${drawing ? picture(drawing) : ""}
+${opening(p.number !== null ? `Chapter ${p.number}` : "", esc(title), drawing ? picture(drawing) : "")}
 ${words}
 </header>
 ${blocks(p.blocks, ctx)}`;
