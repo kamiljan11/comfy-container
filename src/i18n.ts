@@ -217,13 +217,13 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         title: "AI & Automation",
-        desc: "n8n workflows, LLM integrations, automated status calls and SMS, running in production; a two-way voice agent is still being hardened. But building is only half of it: I coach teams to actually adopt AI, turn complex tools into simple daily habits, and leave behind documentation and people who can run it without me.",
+        desc: "I build AI into work a company already does: reading documents, drafting replies and quotes, moving data between systems. Running today, for example: the chat on this site and the agents that work for me on a schedule. A phone agent got as far as a prototype in May 2026. Building is only half of it: I coach teams to adopt AI, turn complex tools into simple daily habits, and leave behind documentation and people who can run it without me.",
         tags: [
           "n8n Workflows",
           "Structured JSON Outputs",
           "Error Handling & Retries",
           "Webhooks & REST APIs",
-          "Voice Agents",
+          "AI Agents",
           "LLM Integrations",
           "AI Enablement",
         ],
@@ -418,8 +418,8 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         title: "AI i Automatyzacja",
-        desc: "Workflowy n8n, integracje LLM, automatyczne telefony i SMS-y o statusie, działające na produkcji; dwukierunkowy agent głosowy jest jeszcze dopracowywany. Ale budowanie to połowa roboty: szkolę zespoły z realnej adopcji AI, zamieniam złożone narzędzia w proste codzienne nawyki i zostawiam dokumentację oraz ludzi, którzy poprowadzą to beze mnie.",
-        tags: ["Workflowy n8n", "Agenty Głosowe", "Integracje LLM", "Wdrażanie AI"],
+        desc: "Wbudowuję AI w pracę, którą firma i tak wykonuje: czytanie dokumentów, przygotowanie odpowiedzi i wycen, przenoszenie danych między systemami. Dziś działają na przykład czat na tej stronie i agenci, którzy pracują dla mnie według harmonogramu. Agent telefoniczny doszedł w maju 2026 do prototypu. Budowanie to połowa roboty: uczę zespoły korzystać z AI, zamieniam złożone narzędzia w proste codzienne nawyki i zostawiam dokumentację oraz ludzi, którzy poprowadzą to beze mnie.",
+        tags: ["Workflowy n8n", "Agenci AI", "Integracje LLM", "Wdrażanie AI"],
       },
       {
         title: "Strategia, Przywództwo i Consulting",
@@ -454,7 +454,7 @@ export const T: Record<Lang, SiteTranslation> = {
         title: "Etat lub długoterminowo",
         desc: "Otwarty zarówno na zatrudnienie, jak i długoterminowe projekty. Remote-first. Najskuteczniejszy tam, gdzie trzeba zbudować infrastrukturę AI od zera i sprawić, żeby zespół naprawdę z niej korzystał. Jedno i drugie robiłem we własnych firmach. Równie mocny w przejęciu warstwy produktowej, wzrostowej lub operacyjnej.",
         detail:
-          "Etat lub kontrakt · Remote-first · AI Coach / Lead ds. wdrażania AI · Head of AI / Ops",
+          "Etat lub kontrakt · Remote-first · Inżynier automatyzacji i wdrożeń AI · Inżynier rozwiązań AI",
         cta: "Skontaktuj się",
       },
     ],

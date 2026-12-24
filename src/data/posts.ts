@@ -438,15 +438,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Gdy mnie nie ma, pracują zadania zaplanowane. Mam ich prawie 30: jedno raz w miesiącu sprawdza biblioteki pod kątem luk bezpieczeństwa, inne przegląda zmiany w kodzie, inne zbiera nowości o AI. Uwaga: zadanie zaplanowane potrafi po cichu przestać działać, więc mam osobny program, który sprawdza, czy się wykonują, wysyła powiadomienie na telefon i wznawia te, które można. Do tego prawie 30 małych programów w tle, tak zwanych cron albo timer, które robią kopie notatek, haseł i baz danych. [Cron i timery](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+            text: "Gdy mnie nie ma, pracują zadania zaplanowane. W grudniu 2026 mam ich około 20: jedno zbiera nowości o AI, inne wysyła maile, które zatwierdziłem, a jeszcze inne porządkuje notatki. Uwaga: zadanie zaplanowane potrafi po cichu przestać działać, więc mam osobny program, który sprawdza, czy się wykonują, wysyła powiadomienie na telefon i wznawia te, które można. Do tego ponad 60 małych programów w tle, tak zwanych cron albo timer: robią kopie notatek, haseł i baz danych, a raz w tygodniu sprawdzają biblioteki pod kątem luk bezpieczeństwa. [Cron i timery](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
           },
           {
             t: "p",
-            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube, Google Maps i Twilio (wirtualny numer i automatyczna sekretarka), a do grafik fal.ai. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube i Google Maps, a do grafik fal.ai. Miałem też wirtualny numer telefonu w Twilio, do prób z telefonami i SMS-ami, i oddałem go w czerwcu 2026. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, tak że Claude go nigdy nie widzi. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, więc Claude nie musi go widzieć. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -454,7 +454,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Lokalne modele AI możesz zainstalować na swoim laptopie, a bez dostępu do internetu nie wyślą niczego w świat. Są jednak słabsze i wolniejsze niż Claude, więc to opcja na dane, których nie chcesz wysyłać do chmury. [Czy AI może działać lokalnie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) to darmowe narzędzie do automatyzacji, w którym łączysz aplikacje w łańcuchy z klocków. Robi zawsze dokładnie to samo krok po kroku, chyba że wstawisz w środku bramkę AI. U mnie działa cały czas w tle. [Czym jest n8n](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+            text: "Lokalne modele AI możesz zainstalować na swoim laptopie, a bez dostępu do internetu nie wyślą niczego w świat. Są jednak słabsze i wolniejsze niż Claude, więc to opcja na dane, których nie chcesz wysyłać do chmury. [Czy AI może działać lokalnie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) to darmowe narzędzie do automatyzacji, w którym łączysz aplikacje w łańcuchy z klocków. Robi zawsze dokładnie to samo krok po kroku, chyba że wstawisz w środku bramkę AI. U mnie działał w tle do grudnia 2026, potem ostatnie zadanie przejął zwykły timer. [Czym jest n8n](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
           },
           {
             t: "h2",
@@ -815,15 +815,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "When I am away, scheduled tasks work. I have almost 30: one checks once a month the libraries for security holes, another reviews code changes, another collects AI news. Note: a scheduled task can quietly stop working, so I have a separate program that checks whether they run, sends a phone notification and resumes those that can be resumed. On top of that almost 30 small programs in the background, called cron or timers, which back up notes, passwords and databases. [Cron and timers](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+            text: "When I am away, scheduled tasks work. In December 2026 I have about 20: one collects AI news, another sends e-mails I approved, another tidies my notes. Note: a scheduled task can quietly stop working, so I have a separate program that checks whether they run, sends a phone notification and resumes those that can be resumed. On top of that more than 60 small programs in the background, called cron or timers: they back up notes, passwords and databases, and once a week they check the libraries for security holes. [Cron and timers](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
           },
           {
             t: "p",
-            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube, Google Maps and Twilio APIs (a virtual number and an automatic receptionist), and fal.ai for graphics. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube and Google Maps APIs, and fal.ai for graphics. I also had a virtual phone number at Twilio, for trying out calls and texts, and gave it back in June 2026. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude never sees it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude doesn't need to see it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -831,7 +831,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Local AI models you can install on your own laptop, and without internet access they send nothing out into the world. They are weaker and slower than Claude, though, so it is an option for data you do not want to send to the cloud. [Can AI run locally](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) is a free automation tool in which you join apps into chains of blocks. It always does exactly the same, step by step, unless you put an AI gate in the middle. In my setup it runs in the background all the time. [What n8n is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+            text: "Local AI models you can install on your own laptop, and without internet access they send nothing out into the world. They are weaker and slower than Claude, though, so it is an option for data you do not want to send to the cloud. [Can AI run locally](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) is a free automation tool in which you join apps into chains of blocks. It always does exactly the same, step by step, unless you put an AI gate in the middle. In my setup it ran in the background until December 2026, then a plain timer took over its last job. [What n8n is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
           },
           {
             t: "h2",
@@ -2597,7 +2597,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "U mnie wygląda to inaczej. Razem z Arkiem prowadzimy Cetus Automation przy software house’ie CetusPro. Arek jest u klientów, ustawia procesy i pilnuje wdrożenia, a w większości projektów cały kod piszę ja. Jestem autorem bez redaktora.",
+            text: "U mnie wygląda to inaczej. Razem z Arkiem prowadzimy Cetus Automation przy software house’ie CetusPro. Arek jest u klientów, ustawia procesy i pilnuje wdrożenia, a w większości projektów za cały kod odpowiadam ja. Jestem autorem bez redaktora.",
           },
           {
             t: "img",
@@ -2774,7 +2774,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Klucze do systemów leżą u mnie w sejfie, AI może ich użyć, ale nigdy ich nie zobaczy: nie trafiają do rozmowy ani do kodu. To moja własna konfiguracja, nie część paczki. Na koniec sygnał stop: gdy AI cztery razy z rzędu robi to samo, jak mucha uderzająca w tę samą szybę, system je zatrzymuje, a ono szuka innego rozwiązania.",
+            text: "Klucze do systemów leżą u mnie w sejfie, AI może ich użyć, ale nie musi ich widzieć: w rozmowie ani w kodzie nie są do niczego potrzebne. To moja własna konfiguracja, nie część paczki. Na koniec sygnał stop: gdy AI cztery razy z rzędu robi to samo, jak mucha uderzająca w tę samą szybę, system je zatrzymuje, a ono szuka innego rozwiązania.",
           },
           {
             t: "h2",
@@ -2881,7 +2881,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "My setup is different. Together with Arek I run Cetus Automation inside the software house CetusPro. Arek works with clients, sets up processes and watches deployments, and in most projects I write all the code myself. I am an author without an editor.",
+            text: "My setup is different. Together with Arek I run Cetus Automation inside the software house CetusPro. Arek works with clients, sets up processes and watches deployments, and in most projects all the code is on me. I am an author without an editor.",
           },
           {
             t: "img",
@@ -3058,7 +3058,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "My keys to other systems sit in a vault, the AI can use them but never sees them: they reach neither the conversation nor the code. That is my own setup, not part of the package. Last, the stop signal: when the AI does the same thing four times in a row, like a fly hitting the same window, the system stops it and it looks for another solution.",
+            text: "My keys to other systems sit in a vault, the AI can use them without seeing them: neither the conversation nor the code needs them. That is my own setup, not part of the package. Last, the stop signal: when the AI does the same thing four times in a row, like a fly hitting the same window, the system stops it and it looks for another solution.",
           },
           {
             t: "h2",

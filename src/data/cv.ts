@@ -70,8 +70,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       "an open-source meta-system for building software with AI (quality gates and reviewer agents " +
       "check the agents' work), and works with AI coding agents through it, owning the spec, " +
       "architecture, review, deployment and client support. Background in sales and marketing: ran a " +
-      "marketing agency in Poland, then moved to Iceland, where the systems below run in real " +
-      "businesses. Looking for a full-time role in a team.",
+      "marketing agency in Poland, then moved to Iceland. Looking for a full-time role in a team.",
     skills: [
       {
         label: "AI & automation:",
@@ -119,7 +118,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2025",
         bullets: [
           "Built an order system for a manufacturing company in Poland: mobile ordering, office approval, a warehouse queue, a client portal and an AI assistant, on the client's own virtual machine (Supabase in Docker, VPN access).",
-          "Built a tender radar for an IT company that collects IT tenders daily from Polish and EU procurement databases and runs the bid pipeline.",
+          "Built a working test version of a tender radar for an IT company: daily collection of IT tenders from Polish and EU procurement databases, a filter that picks the ones that fit and a board that takes each bid through six stages.",
         ],
       },
       {
@@ -217,7 +216,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "Booking, contract and alert system for a rental fleet in Iceland, replacing a paid system that had no export and no API. React, TypeScript, Supabase, Vercel.",
-          "Audited the data migration before go-live and found 32 of 82 calendar entries silently dropped, five of them live bookings. Used daily from July 2026 until the rental closed in September 2026.",
+          "Audited the data migration three days after go-live and found 32 of 82 calendar entries silently dropped, five of them live bookings. Used daily from July 2026 until the rental closed in September 2026.",
         ],
       },
       {
@@ -323,7 +322,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2025",
         bullets: [
           "System zamówień dla firmy produkcyjnej w Polsce: zamówienia z telefonu, akceptacja w biurze, kolejka magazynu, portal klienta i asystent AI; na maszynie wirtualnej klienta (Supabase w Dockerze, dostęp przez VPN).",
-          "Radar przetargów dla firmy IT: codzienne pobieranie przetargów IT z polskich i unijnych baz zamówień publicznych oraz prowadzenie lejka ofert.",
+          "Działająca wersja testowa radaru przetargów dla firmy IT: codzienne pobieranie przetargów IT z polskich i unijnych baz zamówień publicznych, filtr wybierający pasujące i tablica z sześcioma etapami oferty.",
         ],
       },
       {
@@ -421,7 +420,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         dates: "2026",
         bullets: [
           "System rezerwacji, umów i alertów dla floty wypożyczalni na Islandii, zastępujący płatny system bez eksportu i API. React, TypeScript, Supabase, Vercel.",
-          "Audyt migracji danych przed uruchomieniem: wykrycie 32 z 82 wpisów kalendarza utraconych po cichu, w tym pięciu realnych rezerwacji. W codziennym użyciu od lipca 2026 do zamknięcia wypożyczalni we wrześniu 2026.",
+          "Audyt migracji danych trzy dni po uruchomieniu: wykrycie 32 z 82 wpisów kalendarza utraconych po cichu, w tym pięciu realnych rezerwacji. W codziennym użyciu od lipca 2026 do zamknięcia wypożyczalni we wrześniu 2026.",
         ],
       },
       {

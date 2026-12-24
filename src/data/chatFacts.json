@@ -15,9 +15,9 @@
     },
     {
       "id": "ai-work",
-      "text": "AI and automation: n8n workflow automation, LLM integrations, MCP integrations and multi-agent workflows; works hands-on with RAG, MCP and agent patterns at an integrator level; has experimented with voice agents (Twilio + realtime LLMs, RetellAI) and WhatsApp automation in his own projects, not in client production. fal.ai for generative media.",
-      "source": "PR #124 (2026-12-19)",
-      "checked": "2026-12-19"
+      "text": "AI and automation: LLM integrations, MCP integrations and multi-agent workflows; works hands-on with RAG, MCP and agent patterns at an integrator level. n8n carried part of his own automations until December 2026 and is switched off now. A phone agent (Twilio + a realtime model, RetellAI tried) got as far as a prototype in May 2026, and WhatsApp automation stayed in his own projects; neither was in client production. fal.ai for generative media.",
+      "source": "phone account log, services on his computer, case studies",
+      "checked": "2026-12-24"
     },
     {
       "id": "growth-work",
@@ -27,9 +27,9 @@
     },
     {
       "id": "glue-work",
-      "text": "Integration glue: Twilio (SMS/voice), Google Apps Script, Playwright: wiring systems together so the automation actually runs.",
-      "source": "PR #124 (2026-12-19)",
-      "checked": "2026-12-19"
+      "text": "Integration glue he has worked with: Twilio (SMS, and calls in a prototype), Google Apps Script, Playwright.",
+      "source": "phone account log, case studies",
+      "checked": "2026-12-24"
     },
     {
       "id": "garage-days",
@@ -113,7 +113,7 @@
     },
     {
       "heading": "CANONICAL ANSWERS",
-      "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23",
+      "source": "PR #124 (2026-12-19), statuses corrected 2026-12-23, what runs today corrected 2026-12-24",
       "checked": "2026-12-19"
     },
     {

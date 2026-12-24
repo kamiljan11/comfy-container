@@ -118,7 +118,6 @@ const STACK = [
   "PostgreSQL",
   "Docker",
   "Claude API",
-  "RetellAI",
   "Twilio",
   "fal.ai",
   "Playwright",

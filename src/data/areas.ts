@@ -177,7 +177,7 @@ const PL: Service[] = [
       },
       {
         title: "Powtarzalne rozmowy bez człowieka, ale z granicą",
-        body: "Połączenia i SMS-y o statusie mogą działać bez nadzoru człowieka, po polsku i po angielsku. Połączenie o statusie to stały skrypt czytany przez syntezator mowy, bez udziału modelu językowego. W dwukierunkowym agencie głosowym model tylko formułuje zdania i wybiera ścieżkę, a każdą zmianę zamówienia i każdą wysyłkę wykonuje zwykły, przewidywalny kod. Ten rodzaj agenta wciąż wymaga dopracowania i nie nazywam go gotowym produktem.",
+        body: "Połączenia i SMS-y o statusie mogą działać bez nadzoru człowieka, po polsku i po angielsku. Połączenie o statusie to stały skrypt czytany przez syntezator mowy, bez udziału modelu językowego. W dwukierunkowym agencie głosowym model tylko formułuje zdania i wybiera ścieżkę, a każdą zmianę zamówienia i każdą wysyłkę wykonuje zwykły, przewidywalny kod. Taki agent to na razie mój prototyp z maja 2026, nie gotowy produkt.",
       },
       {
         title: "Akceptacja jednym kliknięciem, zapisana przez system",
@@ -381,7 +381,7 @@ const PL: Service[] = [
       },
       {
         title: "Dokumenty kadrowe z danych, nie z ręcznie wypełnianego szablonu",
-        body: "Umowy, aneksy i skierowania na badania generuje system z danych pracownika: szablon Word z nazwanymi polami, wynik w PDF. Brak wymaganego pola zatrzymuje generowanie, zamiast wypuścić dokument z luką. Na tej samej zasadzie mogą działać inne dokumenty generowane z danych, na przykład oferty czy umowy, z których zespoły sprzedażowe korzystają na co dzień w terenie.",
+        body: "Umowy, aneksy i skierowania na badania generuje system z danych pracownika: szablon Word z nazwanymi polami, wynik w PDF. Brak wymaganego pola zatrzymuje generowanie, zamiast wypuścić dokument z luką. Na tej samej zasadzie mogą działać inne dokumenty generowane z danych, na przykład oferty czy umowy, które handlowiec wystawia w terenie z telefonu.",
       },
       {
         title: "Wnioski i akceptacje w jednym obiegu",
@@ -793,7 +793,7 @@ const EN: Service[] = [
       },
       {
         title: "Repetitive conversations without a person, but with a boundary",
-        body: "Status calls and SMS can run unattended, in Polish and English. A status call is a fixed script read by text-to-speech, with no language model involved. In a two-way voice agent the model only phrases the sentence and picks the route; every order change and every send is done by ordinary, predictable code. This kind of agent still needs hardening, and I don't call it a finished product.",
+        body: "Status calls and SMS can run unattended, in Polish and English. A status call is a fixed script read by text-to-speech, with no language model involved. In a two-way voice agent the model only phrases the sentence and picks the route; every order change and every send is done by ordinary, predictable code. So far such an agent is a prototype of mine from May 2026, not a finished product.",
       },
       {
         title: "Approval in one click, recorded by the system",
@@ -916,7 +916,7 @@ const EN: Service[] = [
       },
       {
         q: "Do we have to replace our CRM or accounting software?",
-        a: "Usually not. If the tool offers a way to reach its data, even just an export, documents can draw from it. Sometimes the best system is the spreadsheet someone already works in: at dozens of orders and one person running the desk, a Google spreadsheet handles quotes, acceptances, VAT invoices and texts at zero infrastructure cost.",
+        a: "Usually not. If the tool offers a way to reach its data, even just an export, documents can draw from it. Sometimes the best system is the spreadsheet someone already works in: at dozens of orders and one person running the desk, a Google spreadsheet with no extra infrastructure handles quotes, acceptances, VAT invoices and texts.",
       },
       {
         q: "Will the e-signatures and the archive be legally compliant?",
@@ -997,7 +997,7 @@ const EN: Service[] = [
       },
       {
         title: "HR documents built from data, not from a template filled by hand",
-        body: "Contracts, amendments and medical-check referrals are generated from the employee record: a Word template with named fields, output as PDF. A missing required field stops generation instead of letting a document out with a gap. Other documents generated from data, such as offers or contracts field sales teams use daily, can work on the same principle.",
+        body: "Contracts, amendments and medical-check referrals are generated from the employee record: a Word template with named fields, output as PDF. A missing required field stops generation instead of letting a document out with a gap. Other documents generated from data, such as offers or contracts a salesperson issues in the field from a phone, can work on the same principle.",
       },
       {
         title: "Requests and approvals in one flow",

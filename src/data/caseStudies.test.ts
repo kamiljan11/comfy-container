@@ -56,10 +56,10 @@ describe("case studies in two languages", () => {
 });
 
 describe("case-study count", () => {
-  it("is twenty-five — the /case-studies intro says so in words", () => {
-    // src/routes/case-studies.tsx: "Twenty-five projects" / "Dwadzieścia pięć projektów".
+  it("is twenty-seven — the /case-studies intro says so in words", () => {
+    // src/routes/case-studies.tsx: "Twenty-seven projects" / "Dwadzieścia siedem projektów".
     // Change both intros together with this number.
-    expect(CASE_STUDIES.en).toHaveLength(25);
-    expect(CASE_STUDIES.pl).toHaveLength(25);
+    expect(CASE_STUDIES.en).toHaveLength(27);
+    expect(CASE_STUDIES.pl).toHaveLength(27);
   });
 });

@@ -85,7 +85,7 @@ const UI: Record<
   en: {
     h1: "Case studies",
     intro:
-      "Twenty-five projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
+      "Twenty-seven projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
     problem: "The problem",
     context: "Context & constraints",
     role: "My role.",
@@ -110,7 +110,7 @@ const UI: Record<
   pl: {
     h1: "Realizacje",
     intro:
-      "Dwadzieścia pięć projektów, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
+      "Dwadzieścia siedem projektów, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
     problem: "Problem",
     context: "Kontekst i ograniczenia",
     role: "Moja rola.",
@@ -145,6 +145,12 @@ const PROOF_LINKS: Record<string, string> = {
   "kamiljan.com/case-studies": "https://kamiljan.com/case-studies",
   "kamiljan.com/slowniczek": "https://kamiljan.com/slowniczek",
   "github.com/kamiljan11/code-reading-quest": "https://github.com/kamiljan11/code-reading-quest",
+  "github.com/kamiljan11/predict-then-verify": "https://github.com/kamiljan11/predict-then-verify",
+  "github.com/kamiljan11/coding-higher-mind": "https://github.com/kamiljan11/coding-higher-mind",
+  "github.com/kamiljan11/worktime-open": "https://github.com/kamiljan11/worktime-open",
+  "github.com/kamiljan11/video-pipeline": "https://github.com/kamiljan11/video-pipeline",
+  "github.com/kamiljan11/recording-studio": "https://github.com/kamiljan11/recording-studio",
+  "github.com/kamiljan11/waiting-for-you": "https://github.com/kamiljan11/waiting-for-you",
 };
 const PROOF_RE = new RegExp(
   `(${Object.keys(PROOF_LINKS)
@@ -221,7 +227,7 @@ function CaseStudiesPage() {
         <details key={cs.slug} id={cs.slug} className="cs-fold">
           {/* Collapsed, this is one card: title, preview and a few tags are
               always visible: the same info the old separate TOC cards
-              showed, so twenty-five of these scan in a screen or two without a
+              showed, so twenty-seven of these scan in a screen or two without a
               second, duplicate list above them. Everything else waits until
               it is opened. */}
           <summary className="cs-fold-sum">
