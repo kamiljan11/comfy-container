@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Home page: a browser that cannot draw in 3D shows the first screen without an error; only the faint net behind the title is missing there.
 - Subpages, shared parts (review of 24.12): the header keeps every item on one line from 1001 px up and is no longer grey over the light pages; the signature is readable on a phone; filled buttons have enough contrast (5.4:1 instead of 3.7:1); the footer titles are visible in the dictionary (1.4:1 before); small print on phones is 14 px. Until the web fonts arrive, text shows in stand-ins of the same width, so /case-studies no longer jumps (layout shift on a phone 0.14 -> 0.02); the big Syne titles may still move.
 - An unknown address answers in the reader's language, in the site's look, with links to the pages people look for; the error screen too. Both were an English template on white.
 - /case-studies ends in the page's language with a button to the consultation (the closing line was English in Polish too). /claude has three short ways in at the top ("W 30 sekund", questions from clients and from recruiters): the page is 60 phone screens long. /uslugi and /obszary show their six cards in two columns on a computer.
