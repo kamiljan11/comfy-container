@@ -124,11 +124,17 @@ Reszty zdan zaden test nie sprawdza: czytaj je, gdy sekcja sie zestarzeje.
 wiek faktu blokowalby niezwiazane PR-y. Wlasciciel ma osobne cotygodniowe sprawdzenie poza tym repozytorium: czyta
 opublikowane dane i sprawdza ich wiek, linki i domeny. Kto przejmuje repo, nie dostaje go w spadku i planuje wlasne.
 
-**Limit pytan:** 200 na godzine od wszystkich razem (`BOT_MAX_PER_HOUR` w
-`src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach kazda liczy osobno, a po
-restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki ustawia sie jako limit wydatkow
-na koncie Anthropic. To jedyny limit czatu i nic nie zapisuje o odwiedzajacym, wiec jedna osoba albo skrypt moze go wyczerpac
-wszystkim do konca godziny. Limit na odwiedzajacego wymagalby pamietania adresu IP, czyli zmiany polityki prywatnosci.
+**Limit pytan:** 15 na 10 minut z jednego adresu IP i 200 na godzine od wszystkich razem (`BOT_MAX_PER_VISITOR`,
+`BOT_MAX_PER_HOUR` w `src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach
+kazda liczy osobno, a po restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki
+ustawia sie jako limit wydatkow na koncie Anthropic. Ludzie za jednym adresem (biuro, siec komorkowa) dziela limit 15 pytan.
+
+**Adres IP** (czat i formularze) znika z pamieci 10 minut po ostatnim policzonym zapytaniu, takze gdy nikt wiecej nie
+przychodzi (`src/server/rateLimit.ts`). Wyjatek: instancja uspiona przez Vercel nie wykonuje kodu, wiec kasuje adres zaraz po
+obudzeniu. Tak mowi polityka prywatnosci: zmiana okna = zmiana `src/data/privacy.ts`. Adres bierzemy z `x-forwarded-for`,
+bo Vercel nadpisuje ten naglowek prawdziwym adresem i nie przepuszcza wartosci od klienta. Przeniesienie na inny hosting
+albo proxy przed Vercel (np. pomaranczowa chmurka w Cloudflare) = sprawdz to od nowa, inaczej limit da sie obejsc albo
+wszyscy wpadna w jeden adres.
 
 **Model:** nazwa i ustawienia czatu i skrotu leada stoja tylko w `src/server/model.ts` (+ opis stacku i diagram w `docs/ARCHITECTURE.md`).
 Zmiana: popraw ten plik i oczekiwane wartosci w `model.test.ts`, sprawdz na podgladzie 3 pytania. Powrot: `git revert` commita,

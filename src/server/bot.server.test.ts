@@ -11,26 +11,31 @@ vi.mock("./bot.prompt", async (original) => {
   const real = await original<typeof import("./bot.prompt")>();
   return { ...real, systemPrompt: vi.fn(real.systemPrompt) };
 });
-const header = vi.hoisted(() => ({ referer: "", asked: [] as string[] }));
+const header = vi.hoisted(() => ({ referer: "", ip: "", asked: [] as string[] }));
 vi.mock("@tanstack/react-start/server", () => ({
   getRequestHeader: (name: string) => {
     header.asked.push(name);
-    return name === "referer" ? header.referer : "203.0.113.7";
+    return name === "referer" ? header.referer : header.ip;
   },
 }));
 
-const { pageLang, runBot, BOT_MAX_PER_HOUR } = await import("./bot.server");
+const { pageLang, runBot, BOT_MAX_PER_HOUR, BOT_MAX_PER_VISITOR, BOT_VISITOR_WINDOW_MS } =
+  await import("./bot.server");
 const { systemPrompt } = await import("./bot.prompt");
 
 const { CONTACT } = await import("../lib/social");
 const { MODEL, MODEL_SETTINGS } = await import("./model");
 
+let visitor = 0;
 const reply = (text: string) => generateText.mockResolvedValueOnce({ text });
 
 describe("runBot", () => {
   beforeEach(() => {
     vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
     generateText.mockReset();
+    visitor += 1;
+    header.ip = `203.0.113.${String(visitor)}`; // a fresh visitor per test, the limiter is module-wide
+    header.asked = [];
   });
   afterEach(() => vi.unstubAllEnvs());
 
@@ -259,7 +264,7 @@ describe("runBot", () => {
 
     it("asks for a break in the language of the page", async () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-      for (let i = 0; i < BOT_MAX_PER_HOUR; i++) await answered();
+      for (let i = 0; i < BOT_MAX_PER_VISITOR; i++) await answered();
       header.referer = "https://kamiljan.com/?lang=pl";
       expect(await ask()).toEqual({
         ok: true,
@@ -269,21 +274,51 @@ describe("runBot", () => {
       warn.mockRestore();
     });
 
-    it("stops at the hourly cap and answers again an hour later", async () => {
+    it("stops one visitor, still answers another, and answers the first again after ten minutes", async () => {
       const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-      for (let i = 0; i < BOT_MAX_PER_HOUR; i++) await answered();
+      const first = header.ip;
+      for (let i = 0; i < BOT_MAX_PER_VISITOR; i++) await answered();
+      expect(await ask()).toEqual(LIMITED);
+      expect(generateText).toHaveBeenCalledTimes(BOT_MAX_PER_VISITOR);
+      // one line, with neither the address nor the question
+      expect(warn.mock.calls).toEqual([["[bot] rate-limited: visitor or hourly cap"]]);
+
+      header.ip = "198.51.100.1";
+      await answered();
+
+      header.ip = first;
+      vi.setSystemTime(Date.now() + BOT_VISITOR_WINDOW_MS - 1);
+      expect(await ask()).toEqual(LIMITED);
+      vi.setSystemTime(Date.now() + 1);
+      await answered();
+      warn.mockRestore();
+    });
+
+    it("stops everybody at the hourly cap, whatever address they come from", async () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      for (let i = 0; i < BOT_MAX_PER_HOUR; i++) {
+        header.ip = `10.0.0.${String(i)}`;
+        await answered();
+      }
+      header.ip = "10.0.1.1";
       expect(await ask()).toEqual(LIMITED);
       expect(generateText).toHaveBeenCalledTimes(BOT_MAX_PER_HOUR);
-      // one line, without the question
-      expect(warn.mock.calls).toEqual([["[bot] rate-limited: hourly cap"]]);
       vi.setSystemTime(Date.now() + 60 * 60_000);
       await answered();
       warn.mockRestore();
     });
 
-    it("never asks who the visitor is", async () => {
+    it("a stopped visitor uses up nothing of the hourly cap", async () => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      for (let i = 0; i < BOT_MAX_PER_VISITOR + BOT_MAX_PER_HOUR; i++) await ask();
+      header.ip = "198.51.100.2";
       await answered();
-      expect(header.asked).not.toContain("x-forwarded-for");
+      warn.mockRestore();
+    });
+
+    it("takes the address only from the header the host writes, never from one a visitor could add", async () => {
+      await answered();
+      expect(new Set(header.asked)).toEqual(new Set(["referer", "x-forwarded-for"]));
     });
   });
 

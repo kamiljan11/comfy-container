@@ -8,7 +8,7 @@ Data: 2026-12-23 | Status: przyjete
 
 **Rozwazone alternatywy:** Wyszukiwanie w treści strony (RAG): więcej ruchomych części, a cała wiedza mieści się w jednym prompcie. Test wieku w `npm test`: po 90 dniach blokowałby każdy niezwiązany PR.
 
-**Konsekwencje:** Limit 200 pytań na godzinę liczy każda instancja serwera osobno i od zera po restarcie: to hamulec, nie sufit rachunku. Zmiana w CV albo statusu projektu zmienia odpowiedzi czatu bez drugiej edycji. Błąd w danych strony też trafia do czatu, więc poprawia się go w danych, nie w prompcie.
+**Konsekwencje:** Limit pytań (15 na 10 minut z jednego adresu, 200 na godzinę od wszystkich) liczy każda instancja serwera osobno i od zera po restarcie: to hamulec, nie sufit rachunku. Zmiana w CV albo statusu projektu zmienia odpowiedzi czatu bez drugiej edycji. Błąd w danych strony też trafia do czatu, więc poprawia się go w danych, nie w prompcie.
 
 **Koszt cykliczny:** bez zmian, jedno wywołanie modelu na pytanie; prompt ma ok. 58 tys. znaków, a test nie puszcza go ponad 62 tys.
 
