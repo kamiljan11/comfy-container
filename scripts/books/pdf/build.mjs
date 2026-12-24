@@ -83,7 +83,7 @@ async function setBook(browser, key, { white, print }) {
     unmatched: drawn.unmatched,
     signs: drawings("signs"),
     ornaments: drawings("ornaments"),
-    figures: await figureFiles(book, OUT, Object.values(meta.partPictures ?? {})),
+    figures: await figureFiles(book, OUT),
     otherPages: readJson(join(OUT, `${other}.pages.json`), {}),
   };
   const page = await browser.newPage();

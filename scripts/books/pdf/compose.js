@@ -344,10 +344,8 @@
   }
 
   function listKind(b) {
+    if (b.entries) return "catalogue";
     if (b.role !== "plain" && b.role !== "words") return b.role;
-    // A long run of named items, each with a paragraph, is a catalogue and not a bullet list.
-    const mean = b.items.reduce((sum, i) => sum + i.text.length, 0) / b.items.length;
-    if (b.items.length >= 24 && mean > 140 && b.items.every((i) => i.head)) return "catalogue";
     const lengths = b.items.map((i) => T.parseInline(join(i.head, i.text)).length);
     const longest = Math.max(...lengths);
     const short = lengths.filter((n) => n <= 30).length >= lengths.length * 0.8;
@@ -422,7 +420,7 @@
         const li = el("li");
         const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { x: 17, align: "left" });
         rows[0].parts.unshift(sign('<i class="dot"></i>', 3, 8.5));
-        if (it.note) rows.push(...noteRows(it.note, [ul, li], 17, rows.length));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 17, rows.length));
         return rows;
       });
       const title = titleRows(b, ctx);
@@ -451,7 +449,7 @@
           mark.endsWith("~") ? sign(svg, 0, 2.4) : { raw: svg, path: [ul, li], x: 0, y: 2.4 },
         );
         rows.forEach((r, i) => i && (r.pen = NEVER));
-        if (it.note) rows.push(...noteRows(it.note, [ul, li], inset, 0));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], inset, 0));
         return rows;
       });
       const rows = stack(
@@ -478,7 +476,7 @@
         const li = el("li");
         const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { align: "left" });
         rows[0].parts.unshift({ ...rule(PAGE.body, 0, -8, "hair"), notAtTop: true });
-        if (it.note) rows.push(...noteRows(it.note, [ul, li], 0, 0));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 0, 0));
         return rows;
       });
       return {
@@ -535,9 +533,7 @@
     steps: (b, ctx) => {
       const ol = el("ol", "steps", idOf(b.anchor));
       const x = 34;
-      // A single step after a paragraph goes on counting from the list before it.
-      const from = b.start ? b.start - 1 : b.items.length === 1 ? (ctx.memo.steps ?? 0) : 0;
-      ctx.memo.steps = from + b.items.length;
+      const from = (b.start ?? 1) - 1;
       const items = b.items.map((it, i) => {
         const li = el("li", "", ` value="${from + i + 1}"`);
         const rows = [];
@@ -590,7 +586,7 @@
     const blocks = versed(pairUp(source)).map((b, i, all) =>
       b.kind === "h" && asks(all[i + 1]) ? { ...b, asks: true } : b,
     );
-    const ctx = { ...context, memo: {} };
+    const ctx = context;
     const rows = [];
     let after = 0;
     let keep = false;

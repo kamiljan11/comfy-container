@@ -398,11 +398,6 @@
       },
       target: (b) => (b.to && otherPages[b.to] ? `${b.href}#page=${otherPages[b.to]}` : b.href),
     };
-    /** Picture of a part page with its description: from the model, else the id of meta.mjs. */
-    const partPicture = (p, no) => {
-      const id = meta.partPictures?.[no];
-      return p.picture ?? (id ? { id, alt: "" } : null);
-    };
     const plateOf = (id) => {
       const p = plates[id] || {};
       if (!p.url) missing.plates.push(id);
@@ -488,8 +483,7 @@
     // The contents take the pages they need; their numbers are filled in at the end.
     const contentsAt = pages.length;
     const hasSources =
-      pictures.some((f) => f.block.source) ||
-      book.parts.some((p, i) => p.source && partPicture(p, i + 1));
+      pictures.some((f) => f.block.source) || book.parts.some((p) => p.source && p.picture);
     const after = [exercises.length && INDEX_TITLE, hasSources && CREDITS_TITLE].filter(Boolean);
     const contentsPages = contents(
       book,
@@ -510,8 +504,7 @@
       if (ch.part !== null && ch.part !== part) {
         part = ch.part;
         const p = book.parts[part - 1];
-        const picture = partPicture(p, part);
-        const own = picture && ctx.figure(picture.id);
+        const own = p.picture && ctx.figure(p.picture.id);
         // The author's picture of a part stands with its words on the page after the plate.
         const intro = p.intro && !own ? [{ gap: 16, text: p.intro, st: DISPLAY.plateText }] : [];
         const over = carried.splice(0).map((b, i) => ({
@@ -538,7 +531,7 @@
         if (own) {
           const figure = {
             kind: "figure",
-            ...picture,
+            ...p.picture,
             caption: p.intro,
             credit: p.credit,
             source: p.source,

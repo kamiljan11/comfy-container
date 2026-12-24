@@ -23,7 +23,9 @@ const point = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[
 /**
  * Reads a page. `source` = its orders as text, `codesOf(font)` = Map code -> text,
  * `drawn(name)` = { image, box, matrix } of an outside drawing.
- * Returns { root, marks }: marks = Map MCID -> { text, image, box, letters }, box in page points.
+ * Returns { root, marks, bare }: marks = Map MCID -> { text (the letters drawn), heard (the same
+ * with ActualText followed), image, box in page points, letters }, bare = how many things are
+ * painted that are neither in a piece nor marked as decoration.
  */
 export function readPage(source, { codesOf, drawn }) {
   const root = { kids: [] };
@@ -31,6 +33,7 @@ export function readPage(source, { codesOf, drawn }) {
   const pieces = [];
   const marks = new Map();
   const saved = [];
+  let bare = 0;
   let state = { matrix: [1, 0, 0, 1, 0, 0], font: null };
   let operands = [];
   let from = 0;
@@ -47,10 +50,14 @@ export function readPage(source, { codesOf, drawn }) {
     const id = owner();
     const unit = { text, paints: true, owner: id, said: more.said };
     top().kids.push(unit);
-    if (id === null) return;
+    if (id === null) {
+      if (!pieces.some((p) => p.decoration)) bare += 1;
+      return;
+    }
     const mark = marks.get(id);
     if (more.said) mark.letters.push({ holder: top(), unit });
     mark.text += more.said ?? "";
+    if (!pieces.some((p) => p.actual !== undefined)) mark.heard += more.said ?? "";
     mark.image ||= Boolean(more.image);
     for (const [x, y] of points) {
       const b = mark.box;
@@ -116,10 +123,13 @@ export function readPage(source, { codesOf, drawn }) {
     } else if (op === "sh") paint(text, []);
     else if (op === "BDC" || op === "BMC") {
       const id = args[1] instanceof Map ? args[1].get("MCID") : undefined;
-      const keep = id === undefined && !(args[0] instanceof Name && args[0].name === "Artifact");
-      pieces.push({ id, keep });
+      const decoration = args[0] instanceof Name && args[0].name === "Artifact";
+      const keep = id === undefined && !decoration;
+      const actual = args[1] instanceof Map ? args[1].get("ActualText")?.toString() : undefined;
+      if (actual !== undefined && owner() !== null) marks.get(owner()).heard += actual;
+      pieces.push({ id, keep, decoration, actual });
       if (id !== undefined && !marks.has(id))
-        marks.set(id, { text: "", image: false, box: null, letters: [] });
+        marks.set(id, { text: "", heard: "", image: false, box: null, letters: [] });
       if (keep) {
         flat();
         const holder = { open: text, close: "EMC\n", ends: "EMC", kids: [] };
@@ -150,7 +160,7 @@ export function readPage(source, { codesOf, drawn }) {
   }
   flat();
   if (holders.length > 1) throw new Error("A bracket of the page is never closed");
-  return { root, marks };
+  return { root, marks, bare };
 }
 
 /** Letters `from` to `to` of a piece are to be read as `text`, whatever is drawn. */
