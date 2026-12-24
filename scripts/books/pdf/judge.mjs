@@ -17,6 +17,11 @@ export const RULES = {
   /** A page that ends inside a sentence is full; less than this share is a page that looks finished. */
   fullWhenCut: 0.9,
   /** Light type on a night plate, in px: nothing under 10 pt, and nothing in the regular cut under 11 pt. */
+  /** A picture alone on a page fills at least this share of the height of the text. */
+  aloneShare: 0.4,
+  /** The room of a picture alone on its page, in px (109 x 140 mm), and the least sharpness it is enlarged to. */
+  pictureRoom: [412, 529],
+  pictureDots: 220,
   plateType: 13.3,
   plateTypeRegular: 14.6,
   /** No word of a plate ends nearer to the foot than 18 mm (page 210 mm; 96 px per inch). */
@@ -33,6 +38,8 @@ export function judge({ pages, missing, spaces = {} }) {
   let open = 0;
   let hyphens = 0;
   let worst = 0;
+  // Lines whose letters were moved apart or together, or set in another size, to fill the measure.
+  const touched = { spaced: 0, sized: 0, most: 0 };
   for (const p of pages) if (p.over) fault(p, "text runs out of its page");
   for (const id of missing.plateWords ?? []) faults.push(`plate-words.mjs names no block: ${id}`);
   for (const p of pages.filter((x) => x.kind === "plate" || x.kind === "part")) {
@@ -53,6 +60,14 @@ export function judge({ pages, missing, spaces = {} }) {
       fault(p, `only ${Math.round(p.afterHead)} px under a heading at the foot`);
     if (p.hyphenEnd) fault(p, "a word is broken over the page");
     if (p.smallAlone) fault(p, "a small picture alone on the page");
+    if (p.plate && p.picture) {
+      const { w, h, dots } = p.picture;
+      if (h / 640 < RULES.aloneShare)
+        fault(p, `a picture alone on the page fills ${Math.round((h / 640) * 100)} % of it`);
+      const k = Math.min(RULES.pictureRoom[0] / w, RULES.pictureRoom[1] / h);
+      if (k > 1.03 && dots / ((w * k) / 96) >= RULES.pictureDots)
+        fault(p, `the picture could stand ${k.toFixed(2)} times larger on its page`);
+    }
     const tinted = (p.bands ?? []).filter((b) => !b.plain).length;
     if (tinted > RULES.panelsOnPage) fault(p, `${tinted} tinted panels on one page`);
     if (p.bandFirst) fault(p, "a panel of questions opens the page");
@@ -64,6 +79,11 @@ export function judge({ pages, missing, spaces = {} }) {
     const lines = p.lines;
     let run = 0;
     lines.forEach((l, i) => {
+      if (l.ls) {
+        touched.spaced += 1;
+        touched.most = Math.max(touched.most, Math.abs(l.ls) / l.size);
+      }
+      if (Math.abs(l.size - 13.6) > 0.01 && Math.abs(l.size - 13.6) < 0.5) touched.sized += 1;
       if (l.align === "justify" && !l.last) {
         justified += 1;
         worst = Math.max(worst, l.gap);
@@ -123,6 +143,9 @@ export function judge({ pages, missing, spaces = {} }) {
       Number((spaces.widest ?? 0).toFixed(3)),
     ],
     brokenLineEnds: hyphens,
+    lettersSpaced: touched.spaced,
+    mostLetterSpace: Number(touched.most.toFixed(4)),
+    linesInAnotherSize: touched.sized,
     longestPanel,
     chaptersClosedBySpiral: `${text.filter((p) => p.closed).length} of ${text.filter((p) => p.last && p.closes).length}`,
     missing,

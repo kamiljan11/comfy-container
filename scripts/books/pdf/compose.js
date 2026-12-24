@@ -260,6 +260,7 @@
           h: size.h,
           gap: 0,
           pen: 0,
+          pic: { id: b.id, w: size.w, h: size.h, dots: pic.w },
           parts: [
             {
               raw: `<img src="${pic.src}" alt="${T.esc(b.alt)}" style="${css}">`,
@@ -835,6 +836,7 @@
         midSentence:
           to < rows.length && own.at(-1).parts.some((p) => p.line && !p.line.last && !p.raw),
         restFirst: Boolean(own[0].rest),
+        picture: own.find((r) => r.pic)?.pic ?? null,
       };
     });
   }
