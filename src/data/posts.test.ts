@@ -190,6 +190,27 @@ describe("posts", () => {
     }
   });
 
+  it("a paragraph that waits for a film links that film, the same ones in both languages", () => {
+    const films = POSTS.flatMap((p) => {
+      const of = (lang: "pl" | "en") =>
+        p.body[lang].blocks.flatMap((b) => {
+          if (b.t !== "p" || !b.film) return [];
+          expect(isVideoId(b.film), b.film).toBe(true);
+          const links = ["www.youtube.com/shorts/", "www.youtube.com/watch?v=", "youtu.be/"].map(
+            (at) => `](https://${at}${b.film ?? ""})`,
+          );
+          expect(
+            links.some((l) => b.text.includes(l)),
+            p.slug,
+          ).toBe(true);
+          return [b.film];
+        });
+      expect(of("en"), p.slug).toEqual(of("pl"));
+      return of("pl");
+    });
+    expect(films).toContain("FLJ8HI8lKIk");
+  });
+
   it("findPost returns undefined for an unknown slug", () => {
     expect(findPost("nie-ma")).toBeUndefined();
     expect(findPost("claude-autoshutdown")?.repo).toContain("github.com/kamiljan11");
@@ -205,7 +226,11 @@ describe("card pictures and their credits", () => {
   });
 
   it("the cards with Polish words in them have an English picture of their own", () => {
-    for (const slug of ["95-procent-firm-bez-zwrotu-z-ai", "nowosci-ze-swiata-ai-listopad-2026"]) {
+    for (const slug of [
+      "95-procent-firm-bez-zwrotu-z-ai",
+      "nowosci-ze-swiata-ai-listopad-2026",
+      "klon-ai-na-laptopie",
+    ]) {
       const p = findPost(slug);
       expect(p && coverSrc(p, "en"), slug).toBe(`/blog/${slug}/thumb-en.webp`);
     }

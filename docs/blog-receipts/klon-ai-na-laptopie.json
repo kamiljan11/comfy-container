@@ -1,0 +1,1122 @@
+{
+  "started": "2026-12-24",
+  "slug": "klon-ai-na-laptopie",
+  "phrase": "klonowanie głosu ai",
+  "intent": "wants to record without a camera; needs to know the cost, the hardware and whether one may earn on it",
+  "by": "Claude Opus 5.6; Polish text by Claude Fable 5.2",
+  "facts": [
+    {
+      "quote": "Laptop od 13 999 zł albo abonament za około 120 zł miesięcznie",
+      "source": "https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a",
+      "says": "laptop from 13 999 zł; 29 dollars at 4.1542 zł is 120.47 zł",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "na laptopie, który w lutym 2026 kosztował od 13 999 zł",
+      "source": "https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a",
+      "says": "the price starts from 13 999 zł for the version with 128 GB, article of 25 February 2026",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "takiej jak w najmocniejszych laptopach do gier",
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+      "says": "16 and 24 GB only in the two strongest laptop cards",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "programy wyuczone na tysiącach przykładów",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "trained on over 2 million hours of speech; the program for the lips on 85,435 selected clips (https://github.com/LAW1223/VidDub)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "w serwisie HeyGen, od 29 dolarów miesięcznie, czyli za około 120 zł, i na filmach z tego planu wolno zarabiać",
+      "source": "https://www.heygen.com/terms",
+      "says": "section 3(b): on a paid plan HeyGen does not restrict the use of the films, commercial purposes included; 29 dollars on the pricing page when billed monthly",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "na laptopie ASUS ProArt PX13, tym za 13 999 zł",
+      "source": "https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a",
+      "says": "ProArt PX13 GoPro Edition, from 13 999 zł; the own laptop is that model",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Prąd na film to mniej niż złotówka",
+      "source": "https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/",
+      "says": "3 hours at 200 W, the most the power adapter of this laptop gives, is 0.6 kWh; at 1.30 zł for a kilowatt-hour that is 0.78 zł",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Prąd na film to mniej niż złotówka",
+      "source": "https://www.ultrabookreview.com/74980-asus-proart-px13-gopro-review/",
+      "says": "power adapter of up to 200 W",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "od 20 dolarów miesięcznie",
+      "source": "https://claude.com/pricing",
+      "says": "Pro: 20 dollars when billed monthly, 17 when billed yearly",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Film na około 40 sekund to dla laptopa około 3 godzin pracy: mniej więcej po godzinie na głos, na usta i na resztę",
+      "source": "own",
+      "says": "logs of 23 and 24 December 2026, one film: voice 60 minutes, lips 63 to 70 minutes, stubble, music and putting it together 40 to 55 minutes",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "minęło mi 14 dni",
+      "source": "own",
+      "says": "first installation 9 December, first finished film 23 December 2026",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "HeyGen kosztował 24 grudnia 2026 od 29 dolarów miesięcznie przy płatności co miesiąc",
+      "source": "https://www.heygen.com/pricing",
+      "says": "Creator plan: 29 dollars a month, 24 when paid yearly",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "czyli około 120 zł",
+      "source": "https://api.nbp.pl/api/exchangerates/rates/a/usd/2026-12-23/?format=json",
+      "says": "29 dollars at 4.1542 zł, National Bank of Poland, 23 December 2026, is 120.47 zł",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Wersja bezpłatna daje 3 filmy w miesiącu, każdy do minuty i ze znakiem HeyGen na obrazie",
+      "source": "https://www.heygen.com/pricing",
+      "says": "free: 3 videos a month, watermarked, up to 1 minute each",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Za 13 999 zł masz około 116 miesięcy HeyGen, prawie dziesięć lat",
+      "source": "own",
+      "says": "13 999 divided by 120.47 is 116.2 months, 9.7 years",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "trzeba od 16 do 20 GB (gigabajtów, miary pamięci) lub więcej, na karcie firmy NVIDIA",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "an NVIDIA CUDA GPU, 16 to 20 GB or more of its own memory",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "tylko dwie jej karty: RTX 5080 (16 GB) i RTX 5090 (24 GB). Pozostałe mają 8 albo 12 GB",
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+      "says": "standard memory of the RTX 50 laptop cards: 24, 16, 12 and 8 GB",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "jego karta firmy AMD nie ma własnej pamięci i korzysta ze 128 GB całego komputera",
+      "source": "own",
+      "says": "own laptop: AMD Ryzen AI Max+ 395 with a Radeon 8060S that shares the memory of the computer, 128 GB",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "chce około 8 GB pamięci karty i ma polski na liście 30 języków",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "VRAM about 8 GB; 30 supported languages, Polish among them",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "naciśnij razem Ctrl, Shift i Esc. Otworzy się okno Menedżer zadań",
+      "source": "https://support.microsoft.com/pl-pl/accessibility/windows/keyboard-shortcuts-in-windows",
+      "says": "Ctrl+Shift+Esc opens Task Manager",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "spójrz pod wykres: pamięć dedykowana GPU to własna pamięć karty",
+      "source": "https://www.corsair.com/ww/pl/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/",
+      "says": "Task Manager, Performance, the GPU: the dedicated memory shows in the lower part of the chart",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Jeśli tej linii nie ma, karta nie ma własnej pamięci",
+      "source": "https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/",
+      "says": "dedicated memory is reserved for the card alone; some graphics built into the processor have none and use memory shared with it",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Nagraj dziś 9 sekund czystego głosu i około minuty twarzy",
+      "source": "own",
+      "says": "voice sample 9.3 s, face recording 63 s",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Niżej stan na 24.12.2026",
+      "source": "own",
+      "says": "the terms were read on that day",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "w planie płatnym wolno, serwis nie ogranicza użycia filmów. Plan bezpłatny jest tylko do użytku prywatnego i na próbę",
+      "source": "https://www.heygen.com/terms",
+      "says": "section 3(b): commercial use allowed on a paid plan; 3(c): free plan solely for personal, non-commercial and internal evaluation purposes",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Film z niego należy do HeyGen, który może go sprzedawać, a nagrania Twojej twarzy i głosu przekazać innym firmom do uczenia ich AI, nawet gdy zamkniesz konto",
+      "source": "https://www.heygen.com/terms",
+      "says": "section 3(c): HeyGen owns what is generated on the free plan and may sell it; free plan content, source recordings included, may be provided to third parties to train their own AI; that licence survives the closure of the account; where the law requires consent, only after that consent (terms of 22 December 2026)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "klonowanie i zgoda na zarabianie od planu za 6 dolarów miesięcznie",
+      "source": "https://elevenlabs.io/pricing",
+      "says": "Starter: commercial licence and instant voice cloning, 6 dollars a month after the first month",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "głos u siebie: wolno zarabiać, także w firmie",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "Apache 2.0, free for commercial use",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "program, który klonuje głos z 9 sekund nagrania",
+      "source": "https://github.com/k2-fsa/OmniVoice",
+      "says": "the authors advise a voice sample of 3 to 10 seconds",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "jego model, czyli plik, bez którego program nie działa, jest tylko do użytku niekomercyjnego",
+      "source": "https://huggingface.co/k2-fsa/OmniVoice",
+      "says": "code Apache 2.0, the pre-trained model CC-BY-NC because of its training data",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Twórcy, który chciał używać go w filmach na YouTube i na nich zarabiać, autorzy odpisali, że nie mogą dać na to licencji",
+      "source": "https://github.com/k2-fsa/OmniVoice/issues/235",
+      "says": "question of 24 July 2026 about monetized YouTube videos; answer of 30 July: the authors do not hold the rights to grant any commercial licence for the model",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "możesz zarabiać na filmach, które robisz samodzielnie i we własnym imieniu, także na zamówienie klienta",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "sections 1 and 3: an individual acting on their own behalf may charge for completed videos and do project-based work for a client when they operate the program themselves",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Nie możesz używać go jako pracownik ani w imieniu firmy, chyba że autorzy zgodzą się na piśmie",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "section 4(a): no use on behalf of an employer, corporation, partnership or other for-profit entity unless authorized in writing",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Nikomu nie dawaj dostępu do programu",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "section 3: no client or other third party may get access to the model",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "od 2 sierpnia 2026 kto publikuje film z klonem zawodowo, dla firmy albo regularnie na tym zarabia, musi ujawnić, że zrobiła go AI",
+      "source": "https://digital-strategy.ec.europa.eu/pl/faqs/transparency-obligations-under-article-50-ai-act",
+      "says": "article 50 applies from 2 August 2026; a person who gains an economic benefit on a regular basis counts as professional; private activity is outside",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Widz ma się o tym dowiedzieć najpóźniej wtedy, gdy pierwszy raz widzi film",
+      "source": "https://digital-strategy.ec.europa.eu/pl/faqs/transparency-obligations-under-article-50-ai-act",
+      "says": "disclosure upon first exposure at the latest, visible or audible, without the viewer having to do anything",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "„Tylko mrugać zapomniał”",
+      "source": "https://www.youtube.com/watch?v=uQkXD9WZEKs",
+      "says": "a viewer's comment of 8 September 2026 under a film with an AI clone",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "„dziwnie wygląda ten avatar, jak by nie miał zębów”",
+      "source": "https://www.youtube.com/watch?v=JSf0vvL4Dwk",
+      "says": "a viewer's comment of 20 July 2026 under a film with an AI avatar",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "jak karta graficzna zawiesiła się 6 razy",
+      "source": "own",
+      "says": "6 stops of the graphics card in the test log",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Trwa niecałą minutę",
+      "source": "own",
+      "says": "the film lasts 59 seconds",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Pomogło zwolnienie mowy o 8 procent",
+      "source": "own",
+      "says": "speed 0.926 in the voice settings",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "W długich pytaniach na „Czy” głos nie podnosił się u mnie",
+      "source": "own",
+      "says": "0 of 16 takes rose enough",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "psuło się w 13 z 18 prób, a „Nikt nie prosił ich o czuwanie” wyszło 5 razy na 5",
+      "source": "own",
+      "says": "production notes of 24 December 2026",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "jedną z 9 sekund nagrania, drugą ze 107 minut",
+      "source": "own",
+      "says": "a sample of 9.3 s in one program, 107 minutes of recordings learned by the other",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "W trzech spokojnych tekstach wybrałem tę z 9 sekund, w dwóch pełnych emocji tę ze 107 minut",
+      "source": "own",
+      "says": "blind choice of 21 December 2026 on five texts: news, apology and instructions against excitement and suspense",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "W drugim dniu prób usta rysował inny program, LTX-2.3, i zęby świeciły na biało. W VidDub to zniknęło",
+      "source": "own",
+      "says": "frames of the tests of 10 December (LTX-2.3) and 15 December 2026 (VidDub), first installation on 9 December",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Drugi dzień prób, LTX-2.3: zęby świecą. Siódmy dzień, VidDub: już nie",
+      "source": "own",
+      "says": "frames of the tests of 10 December (LTX-2.3) and 15 December 2026 (VidDub)",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Masz kartę NVIDIA, która ma 16 GB własnej pamięci lub więcej",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "an NVIDIA CUDA GPU, 16 to 20 GB or more",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "bo 16 GB to najmniej, ile podają autorzy",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "16 to 20 GB or more for making the video",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Przy 8 albo 12 GB zrób sam głos w VoxCPM2",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "about 8 GB",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "A laptop for about 3,370 dollars, or a subscription for 29 dollars a month",
+      "source": "https://api.nbp.pl/api/exchangerates/rates/a/usd/2026-12-23/?format=json",
+      "says": "13 999 zł at 4.1542 zł for a dollar is 3 369.8 dollars",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "a laptop that cost from 13,999 zloty (about 3,370 dollars) in Poland in February 2026",
+      "source": "https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a",
+      "says": "from 13 999 zł for the version with 128 GB, article of 25 February 2026; 3 369.8 dollars at the rate of 23 December",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "from 29 dollars a month, and you may make money from videos made on that plan",
+      "source": "https://www.heygen.com/terms",
+      "says": "section 3(b): commercial purposes allowed on a paid plan",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "on an ASUS ProArt PX13, the laptop for 13,999 zloty",
+      "source": "https://www.notebookcheck.net/AMD-Strix-Halo-128-GB-RAM-in-a-13-inch-convertible-Asus-ProArt-PX13-GoPro-Edition-Review.1232755.0.html",
+      "says": "English review of the same laptop, ProArt PX13 GoPro Edition",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "costs less than 1 zloty, under 25 US cents",
+      "source": "https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/",
+      "says": "3 hours at 200 W, the most the power adapter of this laptop gives, is 0.6 kWh; at 1.30 zł for a kilowatt-hour that is 0.78 zł, 19 cents at 4.1542 zł for a dollar",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "costs less than 1 zloty, under 25 US cents",
+      "source": "https://www.ultrabookreview.com/74980-asus-proart-px13-gopro-review/",
+      "says": "power adapter of up to 200 W",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "from 20 dollars a month",
+      "source": "https://claude.com/pricing",
+      "says": "Pro: 20 dollars when billed monthly",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "A video of about 40 seconds takes the laptop about 3 hours: roughly an hour each for the voice, the lips and the rest",
+      "source": "own",
+      "says": "logs of 23 and 24 December 2026, one film: voice 60 minutes, lips 63 to 70 minutes, stubble, music and putting it together 40 to 55 minutes",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "From the first installation to the first finished video it took me 14 days",
+      "source": "own",
+      "says": "9 to 23 December 2026",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "On 24 December 2026 HeyGen cost from 29 dollars a month, paid month by month",
+      "source": "https://www.heygen.com/pricing",
+      "says": "Creator plan: 29 dollars a month, 24 when paid yearly",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "The free version gives you 3 videos a month. Each can last up to a minute and has the HeyGen mark",
+      "source": "https://www.heygen.com/pricing",
+      "says": "3 videos a month, watermarked, up to 1 minute each",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "you get about 116 months of HeyGen, almost ten years",
+      "source": "own",
+      "says": "13 999 divided by 120.47 is 116.2 months, 9.7 years",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "like the ones in the strongest gaming laptops",
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+      "says": "16 and 24 GB only in the two strongest laptop cards",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "programs that learned from thousands of examples",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "trained on over 2 million hours of speech; the program for the lips on 85,435 selected clips (https://github.com/LAW1223/VidDub)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "ask for 16 to 20 GB (gigabytes, the measure of memory) or more, on a card made by the company NVIDIA",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "an NVIDIA CUDA GPU, 16 to 20 GB or more of its own memory",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "only two of its cards have that much: the RTX 5080 (16 GB) and the RTX 5090 (24 GB). The rest have 8 or 12 GB",
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/",
+      "says": "standard memory of the RTX 50 laptop cards: 24, 16, 12 and 8 GB",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "its card, made by AMD, has no memory of its own and uses the 128 GB of the whole computer",
+      "source": "own",
+      "says": "own laptop: AMD Ryzen AI Max+ 395 with a Radeon 8060S that shares the memory of the computer, 128 GB",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "asks for about 8 GB of the card's memory. It speaks 30 languages, English and Polish among them",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "VRAM about 8 GB; 30 supported languages",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "press Ctrl, Shift and Esc together. A window called Task Manager opens",
+      "source": "https://support.microsoft.com/en-us/accessibility/windows/keyboard-shortcuts-in-windows",
+      "says": "Ctrl+Shift+Esc opens Task Manager",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "look under the chart: dedicated GPU memory is the card's own memory",
+      "source": "https://www.corsair.com/us/en/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/",
+      "says": "Task Manager, Performance, the GPU tab shows Dedicated GPU Memory at the bottom",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "If the line is missing, the card has no memory of its own",
+      "source": "https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/",
+      "says": "dedicated memory is reserved for the card alone; some graphics built into the processor have none and use memory shared with it",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Record 9 seconds of clean speech and about a minute of your face today",
+      "source": "own",
+      "says": "voice sample 9.3 s, face recording 63 s",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "below is how they stood on 24 December 2026",
+      "source": "own",
+      "says": "the terms were read on that day",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "on a paid plan you may, and the service does not limit what you do with the videos. The free plan is only for private use and for trying things out",
+      "source": "https://www.heygen.com/terms",
+      "says": "sections 3(b) and 3(c)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "A video made on it belongs to HeyGen, which may sell it and may pass the recordings of your face and voice to other companies to train their AI, even after you close your account",
+      "source": "https://www.heygen.com/terms",
+      "says": "section 3(c): HeyGen owns what is generated on the free plan and may sell it; free plan content, source recordings included, may be provided to third parties to train their own AI; that licence survives the closure of the account; where the law requires consent, only after that consent (terms of 22 December 2026)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "start with the plan for 6 dollars a month",
+      "source": "https://elevenlabs.io/pricing",
+      "says": "Starter: commercial licence and instant voice cloning",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "you may make money with it, in a company too",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "Apache 2.0, free for commercial use",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "a program that clones a voice from 9 seconds of recording",
+      "source": "https://github.com/k2-fsa/OmniVoice",
+      "says": "the authors advise a voice sample of 3 to 10 seconds",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Its model, the file it cannot run without, is for non-commercial use only",
+      "source": "https://huggingface.co/k2-fsa/OmniVoice",
+      "says": "the pre-trained model is licensed under CC-BY-NC",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Somebody who makes YouTube videos wanted to use it in them and earn money, and the authors answered that they cannot license it for that",
+      "source": "https://github.com/k2-fsa/OmniVoice/issues/235",
+      "says": "30 July 2026: the authors do not hold the rights to grant any commercial licence for the model",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "you may make money from videos you make yourself and in your own name, also when a client orders them",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "sections 1 and 3: an individual acting on their own behalf may charge for completed videos and do project-based work for a client when they operate the program themselves",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "You may not use it as an employee or in the name of a company, unless the authors agree in writing",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "section 4(a)",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Give nobody access to the program",
+      "source": "https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE",
+      "says": "section 3: no client or other third party may get access to the model",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Since 2 August 2026 anyone who publishes a video with a clone as part of their job, for a company or for regular income has to say that AI made it",
+      "source": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "says": "article 50 applies from 2 August 2026; a regular economic benefit makes the use professional",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Viewers must learn this at the latest when they first see the video",
+      "source": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+      "says": "upon first exposure at the latest, visible or audible",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "“He just forgot to blink”",
+      "source": "https://www.youtube.com/watch?v=uQkXD9WZEKs",
+      "says": "translated from the Polish comment of 8 September 2026",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "“this avatar looks strange, as if it had no teeth”",
+      "source": "https://www.youtube.com/watch?v=JSf0vvL4Dwk",
+      "says": "translated from the Polish comment of 20 July 2026",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "tells how the graphics card froze 6 times",
+      "source": "own",
+      "says": "6 stops of the graphics card in the test log",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Slowing the speech down by 8 percent helped",
+      "source": "own",
+      "says": "speed 0.926 in the voice settings",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "my clone's voice did not rise the way it should",
+      "source": "own",
+      "says": "0 of 16 takes rose enough",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "came out wrong in 13 of 18 tries. After I moved a single word, it came out right 5 times out of 5",
+      "source": "own",
+      "says": "production notes of 24 December 2026",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "one from 9 seconds of recording, the other from 107 minutes",
+      "source": "own",
+      "says": "a sample of 9.3 s in one program, 107 minutes of recordings learned by the other",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "In three calm texts I chose the one from 9 seconds, in two full of emotion the one from 107 minutes",
+      "source": "own",
+      "says": "blind choice of 21 December 2026 on five texts",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "another program, LTX-2.3, drew the lips and the teeth glowed white. In VidDub that was gone",
+      "source": "own",
+      "says": "frames of the tests of 10 December (LTX-2.3) and 15 December 2026 (VidDub), first installation on 9 December",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Day two of the tests, LTX-2.3: the teeth glow. Day seven, VidDub: no more",
+      "source": "own",
+      "says": "frames of the tests of 10 December (LTX-2.3) and 15 December 2026 (VidDub)",
+      "read": "2026-12-24"
+    },
+    {
+      "quote": "Do you have an NVIDIA card with 16 GB of its own memory or more",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "an NVIDIA CUDA GPU, 16 to 20 GB or more",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "because 16 GB is the least the authors ask for",
+      "source": "https://github.com/LAW1223/VidDub",
+      "says": "16 to 20 GB or more for making the video",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "With 8 or 12 GB make the voice alone in VoxCPM2",
+      "source": "https://huggingface.co/openbmb/VoxCPM2",
+      "says": "about 8 GB",
+      "read": "2026-12-24",
+      "status": 200
+    }
+  ],
+  "language": {
+    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
+    "date": "2026-12-24",
+    "pl": {
+      "tells": {
+        "banned_phrase": 1,
+        "lt_zdania_zlozone": 1,
+        "lt_spelling": 10
+      },
+      "kept": {
+        "banned_phrase": "pamięć dedykowana is what Windows and the linked guide call the memory of the card itself; another word would not lead to that line",
+        "lt_zdania_zlozone": "short sentences on purpose",
+        "lt_spelling": "names of programs and graphics cards and one respelling shown on purpose"
+      }
+    },
+    "en": {
+      "tells": {},
+      "kept": {}
+    }
+  },
+  "readers": {
+    "pl": {
+      "by": "fresh agent without this conversation, only the reading sheet, second pair of 24 December",
+      "date": "2026-12-24",
+      "parts": [
+        "9476bbb0ff:5",
+        "bc632be0fe:6",
+        "9b01d748c6:5",
+        "fc69939ab9:3",
+        "b7d415c1d5:12",
+        "efb8a4a360:10",
+        "ae06b82ba6:17",
+        "a7c1463a6b:13",
+        "332fdb71ab:19",
+        "3981614939:3",
+        "86f12a2c84:25",
+        "31effa2e28:7",
+        "2405e9cf06:23",
+        "5281b18e66:13",
+        "e595e829a0:12",
+        "e40c0383b7:20",
+        "deb1912a04:3",
+        "0255e310b1:12",
+        "6939eded03:16",
+        "39b5a0de7f:11",
+        "e8fda0b25e:17",
+        "cfeca87474:16",
+        "9e56c5b83d:12",
+        "98afe89a35:8",
+        "bc3add56af:20",
+        "a4f1f48cec:5",
+        "9f69d2345f:14",
+        "52e4914bd4:11",
+        "b1df3841ab:23",
+        "1f4f2b4027:11",
+        "30dcab054b:9",
+        "34d7d4446b:6",
+        "9287a2b4e6:14",
+        "51877402a1:4",
+        "e70513e162:18",
+        "001afd0734:4",
+        "9a9b925578:8",
+        "b8a7e88342:5",
+        "d05a78c6ee:13",
+        "a0812bd531:7",
+        "2ee319909a:14",
+        "861ff45777:12",
+        "272d6b39ad:4",
+        "c59b65ae13:12",
+        "391ba69055:5",
+        "3c835726bd:12",
+        "c9da40dd7f:6",
+        "b046a02fec:13",
+        "b4b11960cd:1",
+        "adb8e0dfd5:9",
+        "585f6fab80:10",
+        "3ef572fc40:27",
+        "39c03a7d27:15",
+        "71cf0d8433:3",
+        "c3bec4aad4:7",
+        "5cdbfd75da:5",
+        "938e791708:11",
+        "0f0c0b0f43:4",
+        "95a08792e1:5",
+        "24fbba0584:9",
+        "4f9533f6dd:14",
+        "ff96cf5476:22",
+        "233069f30d:2",
+        "62deb609ef:18",
+        "7f92368bef:11",
+        "a777b4d0a7:16",
+        "86191bd7f6:8",
+        "8b0841cf67:5",
+        "74554d5704:23",
+        "016378d8a1:23",
+        "fe503d0694:6",
+        "a2415707a5:8",
+        "b65c47dc59:8",
+        "71b23679d6:9",
+        "242f8851f4:6",
+        "f282071e1e:13",
+        "040b976c13:7",
+        "f702e53de6:22",
+        "96c77fe799:14",
+        "35ba90d5fc:4",
+        "1b279607af:2",
+        "c394f6da34:7",
+        "b3d7d4f5e7:4",
+        "a242ad676a:4",
+        "bf3740cdae:4",
+        "97bd20de24:9",
+        "fe93b8907f:2",
+        "b13c7af9a5:3",
+        "c1026d4004:2",
+        "11450382f5:4",
+        "b593e8ff85:5",
+        "7caa5656fb:13",
+        "eecb53cac3:10",
+        "5059b40f8c:16",
+        "8c1c8c3dc4:5",
+        "1dd58eb26d:6",
+        "7c55fe53e1:2",
+        "35c2774e50:15",
+        "f86a649142:6",
+        "2fe73f2585:5",
+        "323271d284:20",
+        "440bc0692c:4",
+        "53aa113fad:19",
+        "0cf9e33cd6:5",
+        "5ac5d391de:2",
+        "9f3d272e79:25",
+        "ba107ea156:4",
+        "bb67fed0d8:9",
+        "3a8dfab1ab:9",
+        "263546ed90:7",
+        "cd3e988771:17",
+        "1919b1e966:4",
+        "569f9b91ef:8",
+        "faa834f288:21",
+        "94525ff73f:12",
+        "b7d0dd600d:10",
+        "946b5ae4bb:18",
+        "62614dfadc:6"
+      ],
+      "understood": "The article says you can make a video where an AI copy of your face and voice says things you never recorded, either on an expensive laptop with a strong graphics card or through the paid online service HeyGen (about 120 zł a month), and it covers cost, time, hardware, rules on earning money and why the result can look or sound artificial. After reading I could check how much memory my graphics card has, record a voice and face sample, and choose between VidDub with VoxCPM2, the voice only, or HeyGen. I could not actually install the programs, because the article gives no steps.",
+      "takeaway": "You can clone your own face and voice on a strong gaming-class laptop or for a monthly fee, buying an expensive laptop only for this does not pay, and you should check the licence terms and say at the start that AI made the film if you publish it professionally.",
+      "terms": [
+        {
+          "term": "karty graficznej",
+          "why": "in the first paragraph I could not tell what a graphics card is; it is explained only two sections later",
+          "explained": "to część komputera, która rysuje obraz"
+        }
+      ],
+      "stops": [
+        {
+          "quote": "Na słabszym laptopie możesz spróbować w bezpłatnej wersji HeyGen, jeśli zgadzasz się oddać mu nagranie twarzy i głosu. Zarabiać na tym filmie nie wolno.",
+          "why": "The last words of the article; \"tym filmie\" could mean the free HeyGen film or any film made this way, and at the top I read that earning is allowed",
+          "answer": "changed: the last sentence now says that it is a film made in the free version that may not earn"
+        },
+        {
+          "quote": "VidDub, usta: jako osoba prywatna możesz zarabiać na gotowych filmach, także zamówionych przez klienta (licencja nie odróżnia osoby od firmy).",
+          "why": "It says \"as a private person\" and then that the licence does not tell a person from a company, and then that using it for a company is forbidden; I do not know whether I may make a film for a company that orders it",
+          "answer": "changed: one order now: you may in your own name, also when a client orders it; you may not as an employee or in the name of a company without written permission"
+        },
+        {
+          "quote": "Karta ma 16 GB własnej pamięci lub więcej? Nagraj dziś 9 sekund czystego głosu i około minuty twarzy, a potem otwórz strony VidDub i VoxCPM2, bo tam są instrukcje.",
+          "why": "Earlier the authors require an NVIDIA card and do not promise other makes, but this advice asks only about 16 GB",
+          "answer": "changed: the question now asks for an NVIDIA card with 16 GB, as in the part about the computer"
+        },
+        {
+          "quote": "U mnie VidDub działa na karcie innej firmy, AMD, ale autorzy tego nie obiecują.",
+          "why": "It does not say how much memory the author's card has, and the start said the card must be like those in the strongest gaming laptops, so I could not tell what his 13 999 zł laptop has",
+          "answer": "changed: the text now says that this laptop is an exception, that its AMD card uses the 128 GB of the whole computer and that no other AMD card was tested"
+        },
+        {
+          "quote": "Dlaczego awatar nie mruga i ma dziwne usta?",
+          "why": "The heading promises a reason, but the text below says the author did not study why other avatars do not blink",
+          "answer": "changed: the heading now asks what the text answers, whether the clone blinks and how its lips look"
+        },
+        {
+          "quote": "Prąd na film to około 23 groszy za same obliczenia, bez ekranu.",
+          "why": "I do not understand what \"calculations without the screen\" means or what the full electricity cost is",
+          "answer": "changed: now one figure for the whole laptop with its screen, less than 1 zloty"
+        },
+        {
+          "quote": "Jeśli prawo w Twoim kraju wymaga na to zgody, musi Cię o nią najpierw zapytać.",
+          "why": "After \"may sell the film and pass on your face and voice, even after you close the account\" I could not tell what \"na to\" covers or whether Polish law requires this consent",
+          "answer": "changed: the sentence is gone; the advice that holds in every country stays, not to upload what you do not want to give away"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "HeyGen po polsku cennik i czy można zarabiać na filmach",
+          "answer": "the price and whether you may earn are in the text, with links to the pages of HeyGen"
+        },
+        {
+          "phrase": "VidDub instrukcja instalacji Windows krok po kroku",
+          "answer": "a post for later: the steps have been checked on one computer only"
+        },
+        {
+          "phrase": "czy mój laptop ma kartę graficzną 16 GB i czy klon AI na nim zadziała",
+          "answer": "in the text: the part about the computer says where to look and what number is needed"
+        }
+      ]
+    },
+    "en": {
+      "by": "fresh agent without this conversation, only the reading sheet, second pair of 24 December",
+      "date": "2026-12-24",
+      "parts": [
+        "2827eee3ba:7",
+        "6a2b23256f:8",
+        "7f66559d0f:15",
+        "02b1bd6db4:18",
+        "706bee84c8:18",
+        "bdde7d6ead:21",
+        "cd4eecd47c:22",
+        "a693f28c61:3",
+        "6e4f3320b2:26",
+        "7b125c4165:9",
+        "0dafb00627:32",
+        "4828b31317:19",
+        "c9498befbe:24",
+        "2eeedf7ba9:25",
+        "9076fe908c:3",
+        "cc6b95384f:12",
+        "30dc21d9d1:20",
+        "df26fdc094:14",
+        "ed4041f6e1:15",
+        "98fce8332e:9",
+        "e3b88f7046:15",
+        "a9bbf2d49f:16",
+        "ffe102f1bf:12",
+        "ffca2428e7:23",
+        "7d17222990:4",
+        "b91aff3908:20",
+        "645f3df86b:19",
+        "769f0a022d:30",
+        "605cd19bb0:12",
+        "bb4a29cde8:11",
+        "99eb1cc119:7",
+        "0a96502045:18",
+        "602fe49f9f:5",
+        "1daede38ee:16",
+        "c06608a045:9",
+        "20196ce329:6",
+        "a3d38199a2:8",
+        "518e4d19eb:6",
+        "d5f0136b4d:17",
+        "c4bb44fafd:9",
+        "8316b3a20b:19",
+        "b8b04bc4b6:15",
+        "cd965b678b:5",
+        "de106d812d:16",
+        "2e7fe31b56:8",
+        "210bf676aa:8",
+        "0d88575843:18",
+        "2ea49b0580:18",
+        "b4b11960cd:1",
+        "45393c2dbb:18",
+        "6e501d0c57:13",
+        "707e0c9ed6:35",
+        "01c68bd9b3:17",
+        "1a61d65235:4",
+        "52bf5bbb25:8",
+        "f9e1361ede:7",
+        "2acbe12c10:17",
+        "3cea7a8a1c:7",
+        "e9863ac82d:10",
+        "75b31c7169:12",
+        "3856ad4b18:14",
+        "71c7a13e95:25",
+        "4d6188b9f5:3",
+        "bc2be62073:28",
+        "146493a825:13",
+        "d7ec7829ae:23",
+        "05a9c3ab3c:10",
+        "dff0d458bb:9",
+        "db99cb9ac5:31",
+        "703e3d7b0e:25",
+        "01b03f2efb:7",
+        "0f01e424b5:13",
+        "5ed45132be:12",
+        "0438fa8836:11",
+        "5d084c609a:26",
+        "4bc2ff9ec7:12",
+        "2925f54e53:2",
+        "37bb13a2e4:27",
+        "f96787151f:20",
+        "2a085904a6:5",
+        "1b279607af:2",
+        "268fa33fd0:9",
+        "178ec6c0b5:5",
+        "69845e537d:4",
+        "d4ee246018:5",
+        "1750819b4b:12",
+        "4c67a87905:3",
+        "53ea431cae:3",
+        "a2052849d2:2",
+        "e1d5927c77:5",
+        "b58f5b4876:8",
+        "39470faa49:18",
+        "c19f8d4fa8:12",
+        "74adcfc7c2:21",
+        "f1b70a99a6:7",
+        "a0791b14d7:11",
+        "5b7ca3d1df:9",
+        "7907caa121:4",
+        "1c9b40cfd6:11",
+        "8b2f456dd0:11",
+        "3f899aed39:8",
+        "2aa56e7623:5",
+        "284d91f777:29",
+        "fa79b133cb:4",
+        "ddab7f8ddd:19",
+        "ae9c151748:10",
+        "065ca89578:6",
+        "4181279db3:6",
+        "b52b6f736c:11",
+        "9328f0851f:15",
+        "8e74c1f1b5:7",
+        "830dc98aa7:12",
+        "9aa2e7c6bb:11",
+        "1afc2fcf15:7",
+        "2cf8a9e524:21",
+        "391a109541:5",
+        "ac90069ac3:12",
+        "4dfc39c106:14",
+        "22070dcf86:12",
+        "2a6efcd41d:15",
+        "8e4d0115cd:11",
+        "a4812e5a2e:25",
+        "9b4b9b4342:8"
+      ],
+      "understood": "You can make videos where a copy of your face and voice says things you never recorded, either at home on an expensive laptop with a big enough graphics card or through a paid internet service (HeyGen, from 29 dollars a month). Whether you may earn money from the videos depends on the terms of each program, and in the EU work or income videos must say AI made them. After reading I could check my computer's graphics memory, decide between home and HeyGen, and record the voice and face samples, but I could not install anything from this text.",
+      "takeaway": "Without seeing any film, I learn that a home AI clone needs a costly laptop with at least 16 GB of graphics memory or else a subscription, that it is slow, and that I must check the money rules and say AI made it.",
+      "terms": [
+        {
+          "term": "graphics card",
+          "why": "in the first paragraph I could not tell what it is or why lips need it; it is only explained further down",
+          "explained": "the part of a computer that draws the picture"
+        },
+        {
+          "term": "AI",
+          "why": "the article uses it from the title on and never says what it is",
+          "explained": "AI, programs that learned from thousands of examples"
+        },
+        {
+          "term": "for the computing alone, without the screen",
+          "why": "I could not tell what is counted in the 0.23 zloty and what is left out",
+          "removed": true
+        },
+        {
+          "term": "LTX-2.3",
+          "why": "only \"a program\", I could not tell what it does (lips? whole face? video?) or whether I need it",
+          "explained": "another program, LTX-2.3, drew the lips"
+        }
+      ],
+      "stops": [
+        {
+          "quote": "as a private person you may make money from finished videos, also from ones a client ordered (the licence makes no difference between a person and a company)",
+          "why": "it says person and company are treated the same, then the same line says I may not use it for an employer or in a company's name, so I do not know what I am allowed to do",
+          "answer": "changed: one order now: you may in your own name, also when a client orders it; you may not as an employee or in the name of a company without written permission"
+        },
+        {
+          "quote": "Why does an avatar not blink, and why do its lips look odd?",
+          "why": "the heading promises an answer, then the author says they have not studied why others do not blink, and I found no real reason for the odd lips either",
+          "answer": "changed: the heading now asks what the text answers, whether the clone blinks and how its lips look"
+        },
+        {
+          "quote": "VidDub works for me on a card from another company, AMD, but the authors do not promise that.",
+          "why": "the first paragraph said a card from the strongest gaming laptops is needed; I do not know how much memory the author's own card has or whether an AMD card would do for me",
+          "answer": "changed: the text now says that this laptop is an exception, that its AMD card uses the 128 GB of the whole computer and that no other AMD card was tested"
+        },
+        {
+          "quote": "If the law in your country requires your consent to that, it has to ask you first.",
+          "why": "just before, HeyGen may sell the video and pass on my face even after I close the account; I cannot tell if I am protected or not, or what \"that\" covers",
+          "answer": "changed: the sentence is gone; the advice that holds in every country stays, not to upload what you do not want to give away"
+        },
+        {
+          "quote": "For the price of my laptop you get about 116 months of HeyGen, almost ten years.",
+          "why": "it does not say how many or how long videos the 29 dollar plan gives, so I doubt the comparison",
+          "answer": "kept: it compares two prices and nothing more; the plan counts in credits, not in videos, and the linked page shows them"
+        },
+        {
+          "quote": "Endings get cut off. The program decides in advance how long a sentence will take.",
+          "why": "which program, and how do I slow speech by 8 percent?",
+          "answer": "changed in part: it now says the voice program; how to set the speed belongs to the installation steps, a post for later"
+        },
+        {
+          "quote": "For the texts and the editing I also pay for Claude, an AI assistant you write to in plain sentences, from 20 dollars a month.",
+          "why": "I cannot tell if I must pay this too to make a clone, and it is not in the price in the title or summary",
+          "answer": "changed: a sentence now says that the clone does not need it"
+        },
+        {
+          "quote": "Private use outside work is not covered.",
+          "why": "if I post a hobby video and earn a little once, is that private or not?",
+          "answer": "kept: the rule itself speaks of regular income, as the sentence before says; a single payment is a question for a lawyer, and the text is no legal advice"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "HeyGen paid plan how many videos per month does it keep my face",
+          "answer": "the terms for recordings and the page with the plan are linked in the text; the number of videos depends on credits"
+        },
+        {
+          "phrase": "VidDub VoxCPM2 how to install on Windows for beginners",
+          "answer": "a post for later: the steps have been checked on one computer only"
+        },
+        {
+          "phrase": "do I have to say a video is AI if I earn money from YouTube in the EU",
+          "answer": "in the text: the paragraph about the rule of the European Union, with a link"
+        }
+      ]
+    }
+  },
+  "overlap": {
+    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
+    "date": "2026-12-24",
+    "against": [
+      {
+        "name": "film:klon-s1",
+        "words": 93,
+        "share": 0,
+        "fromFile": true
+      },
+      {
+        "name": "film:klon-s2",
+        "words": 140,
+        "share": 0,
+        "fromFile": true
+      },
+      {
+        "name": "film:klon-s3",
+        "words": 86,
+        "share": 0,
+        "fromFile": true
+      },
+      {
+        "name": "film:klon-s4",
+        "words": 94,
+        "share": 0,
+        "fromFile": true
+      },
+      {
+        "name": "film:klon-s5",
+        "words": 117,
+        "share": 0,
+        "fromFile": true
+      }
+    ]
+  },
+  "seal": {
+    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
+    "by": "Claude Opus 5.6, the session of the clone article",
+    "date": "2026-12-24"
+  }
+}

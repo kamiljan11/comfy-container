@@ -25,6 +25,8 @@ export type Block =
 
 export type PostBody = {
   title: string;
+  /** the title for search results and shared links, when `title` is too long for them */
+  seoTitle?: string;
   description: string;
   lead: string;
   blocks: Block[];
@@ -39,6 +41,8 @@ export type Post = {
   date: string;
   /** stands on the site before its date; only for the one post that was public before the date decided */
   early?: true;
+  /** slugs of posts on a close subject; nothing shows them yet, the blog gate (pull request 207) will */
+  related?: string[];
   repo?: string;
   /**
    * Set when the full text was published elsewhere (ADR 0007). The post is then
@@ -102,6 +106,253 @@ const MONITOR = {
 } as const;
 
 export const POSTS: Post[] = [
+  {
+    slug: "klon-ai-na-laptopie",
+    // the day of the film about how the clone was made (YouTube, 17:00 in Poland)
+    date: "2027-01-14",
+    related: [
+      "oszusci-moga-podrobic-glos-wnuczka",
+      "deepfake-jak-sie-chronic",
+      "ile-naprawde-kosztuje-ai-w-firmie",
+    ],
+    cover: {
+      src: "/blog/klon-ai-na-laptopie/thumb.webp",
+      srcEn: "/blog/klon-ai-na-laptopie/thumb-en.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Okładka: napis Klon AI na laptopie, 13 999 zł albo 120 zł miesięcznie, obok kadr z filmu, w którym usta zrobiła AI",
+        en: "Cover: the words AI clone on a laptop, 3,370 dollars or 29 dollars a month, next to a video frame in which AI made the lips",
+      },
+      credit: {
+        pl: "Usta na tym kadrze zrobiła AI",
+        en: "The lips in this frame were made by AI",
+      },
+    },
+    body: {
+      pl: {
+        title: "Klon AI na własnym laptopie: ile kosztuje i jaki sprzęt wystarczy",
+        seoTitle: "Klonowanie głosu AI i twarzy: koszt, sprzęt, licencje",
+        description:
+          "Laptop od 13\u00a0999\u00a0zł albo abonament za około 120 zł miesięcznie. Sprawdź, czy Twój komputer wystarczy na klon głosu i twarzy.",
+        lead: "Mój klon AI to film, w którym moja twarz mówi moim głosem słowa, których nigdy nie nagrałem. Robię go na laptopie, który w lutym 2026 kosztował od 13\u00a0999\u00a0zł. Głos i usta robi AI, czyli programy wyuczone na tysiącach przykładów. Zwykły laptop biurowy jest za słaby, bo program do ruchu ust potrzebuje mocnej karty graficznej (to część komputera, która rysuje obraz), takiej jak w najmocniejszych laptopach do gier. Nie masz takiego? Podobny film zrobisz w internecie, w serwisie HeyGen, od 29 dolarów miesięcznie, czyli za około 120 zł, i na filmach z tego planu wolno zarabiać.",
+        blocks: [
+          { t: "h2", id: "koszt", text: "Ile kosztuje klon AI zrobiony u siebie?" },
+          {
+            t: "p",
+            text: "Programy do głosu i ruchu ust pobrałem i uruchamiam u siebie bez opłat, na laptopie ASUS ProArt PX13, tym [za 13\u00a0999\u00a0zł](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a). Każdy program ma jednak warunki użycia, o nich niżej, w części o zarabianiu. [Prąd na film](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) to mniej niż złotówka. Do tekstów i montażu płacę jeszcze za [Claude](https://claude.com/pricing), asystenta AI, do którego pisze się zwykłymi zdaniami, od 20 dolarów miesięcznie. Do klona nie jest potrzebny.",
+          },
+          {
+            t: "p",
+            text: "Więcej kosztuje czas. Film na około 40 sekund to dla laptopa około 3 godzin pracy: mniej więcej po godzinie na głos, na usta i na resztę, czyli muzykę i złożenie całości. Od pierwszej instalacji do pierwszego gotowego filmu minęło mi 14 dni.",
+          },
+          {
+            t: "p",
+            text: "HeyGen kosztował 24 grudnia 2026 [od 29 dolarów miesięcznie](https://www.heygen.com/pricing) przy płatności co miesiąc, czyli około 120 zł. Wersja bezpłatna daje 3 filmy w miesiącu, każdy do minuty i ze znakiem HeyGen na obrazie. Za 13\u00a0999\u00a0zł masz około 116 miesięcy HeyGen, prawie dziesięć lat. Dlatego nie kupowałbym takiego laptopa tylko dla klona. Klon u siebie opłaca się, gdy masz już taki laptop albo gdy Twoje nagrania nie mogą trafić do obcej firmy.",
+          },
+          { t: "h2", id: "sprzet", text: "Jaki komputer do tego wystarczy?" },
+          {
+            t: "p",
+            text: "Liczy się [karta graficzna](/slowniczek/gpu), która tutaj rysuje także usta. Ma [własną pamięć](/slowniczek/vram), osobną od pamięci komputera, i to jej szukasz. [Autorzy VidDub](https://github.com/LAW1223/VidDub), programu do ruchu ust, piszą, że trzeba od 16 do 20 GB (gigabajtów, miary pamięci) lub więcej, na karcie firmy NVIDIA. W obecnych laptopach do gier tyle mają [tylko dwie jej karty](https://www.nvidia.com/en-us/geforce/laptops/compare/): RTX 5080 (16 GB) i RTX 5090 (24 GB). Pozostałe mają 8 albo 12 GB. Mój laptop jest wyjątkiem: jego karta firmy AMD nie ma własnej pamięci i korzysta ze 128 GB całego komputera. Innej karty AMD nie sprawdzałem.",
+          },
+
+          {
+            t: "p",
+            text: "Sam głos potrzebuje mniej: [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), program do klonowania głosu, chce około 8 GB pamięci karty i ma polski na liście 30 języków.",
+          },
+          {
+            t: "p",
+            text: "Ile ma Twoja karta? W Windows naciśnij razem Ctrl, Shift i Esc. Otworzy się okno Menedżer zadań. Kliknij Wydajność, potem GPU (tak Windows nazywa kartę graficzną) i spójrz pod wykres: [pamięć dedykowana GPU](https://www.corsair.com/ww/pl/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/) to własna pamięć karty. Jeśli tej linii nie ma, karta nie ma własnej pamięci i zostaje Ci HeyGen.",
+          },
+          {
+            t: "p",
+            text: "Programy uruchamia się, wpisując [polecenia](/slowniczek/terminal), czyli krótkie linie tekstu, w osobnym oknie. Instrukcje są po angielsku. Kroków instalacji tu nie ma, bo sprawdziłem je tylko na swoim komputerze.",
+          },
+          { t: "h2", id: "zarabianie", text: "Czy wolno na tym zarabiać?" },
+          {
+            t: "p",
+            text: "Zależy od programu i serwisu, bo każdy ma własne warunki, czyli [licencję](/slowniczek/licencja). Niżej stan na 24.12.2026. To nie jest porada prawna, więc przed pierwszym płatnym filmem przeczytaj warunki samodzielnie.",
+          },
+          {
+            t: "list",
+            items: [
+              "[HeyGen](https://www.heygen.com/terms): w planie płatnym wolno, serwis nie ogranicza użycia filmów. Plan bezpłatny jest tylko do użytku prywatnego i na próbę. Film z niego należy do HeyGen, który może go sprzedawać, a nagrania Twojej twarzy i głosu przekazać innym firmom do uczenia ich AI, nawet gdy zamkniesz konto. Nie chcesz tego? Nie wgrywaj tam swojej twarzy ani głosu.",
+              "[ElevenLabs](https://elevenlabs.io/pricing), serwis do samego głosu: klonowanie i zgoda na zarabianie od planu za 6 dolarów miesięcznie.",
+              "[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), głos u siebie: wolno zarabiać, także w firmie.",
+              "[OmniVoice](https://huggingface.co/k2-fsa/OmniVoice), program, który klonuje głos z 9 sekund nagrania: jego model, czyli plik, bez którego program nie działa, jest tylko do użytku niekomercyjnego. Twórcy, który chciał używać go w filmach na YouTube i na nich zarabiać, autorzy [odpisali](https://github.com/k2-fsa/OmniVoice/issues/235), że nie mogą dać na to licencji.",
+              "[VidDub](https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE), usta: możesz zarabiać na filmach, które robisz samodzielnie i we własnym imieniu, także na zamówienie klienta. Nie możesz używać go jako pracownik ani w imieniu firmy, chyba że autorzy zgodzą się na piśmie. Nikomu nie dawaj dostępu do programu.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Klonujesz tylko siebie albo kogoś, kto się zgodził. Jest też przepis Unii Europejskiej: [od 2 sierpnia 2026](https://digital-strategy.ec.europa.eu/pl/faqs/transparency-obligations-under-article-50-ai-act) kto publikuje film z klonem zawodowo, dla firmy albo regularnie na tym zarabia, musi ujawnić, że zrobiła go AI. Widz ma się o tym dowiedzieć najpóźniej wtedy, gdy pierwszy raz widzi film, więc powiedz to na początku, a nie tylko w opisie. Prywatnego, niezawodowego użytku to nie dotyczy.",
+          },
+
+          { t: "h2", id: "mruganie", text: "Czy klon mruga i jak wyglądają jego usta?" },
+          {
+            t: "p",
+            text: "[Awatar](/slowniczek/awatar-ai) to postać na ekranie, którą porusza komputer. Klon to awatar z Twoją twarzą i Twoim głosem. Pod filmami z awatarami widzowie piszą: „Tylko mrugać zapomniał” albo „dziwnie wygląda ten avatar, jak by nie miał zębów”. Mój mruga, bo oczy, mruganie i ruch głowy pochodzą z prawdziwego nagrania, a program rysuje od nowa tylko usta i ich okolicę.",
+          },
+          {
+            t: "p",
+            text: "W drugim dniu prób usta rysował inny program, LTX-2.3, i zęby świeciły na biało. W VidDub to zniknęło.",
+          },
+          {
+            t: "img",
+            src: "/blog/klon-ai-na-laptopie/proba-pl.webp",
+            alt: "Dwa kadry z moich prób obok siebie. Po lewej drugi dzień: zęby świecą na biało. Po prawej siódmy dzień: usta wyglądają zwyczajnie",
+            caption: "Drugi dzień prób, LTX-2.3: zęby świecą. Siódmy dzień, VidDub: już nie.",
+            width: 1600,
+            height: 870,
+          },
+          {
+            t: "p",
+            text: "Jeden słaby punkt został: program wygładza skórę wokół ust. Zarost przywróciłem z prawdziwego nagrania, ale wargi dalej są gładsze niż w życiu.",
+          },
+          {
+            t: "p",
+            text: "Możesz to ocenić w [filmie, w którym mówi mój klon](https://www.youtube.com/shorts/FLJ8HI8lKIk). Trwa niecałą minutę i opowiada, jak karta graficzna zawiesiła się 6 razy, zanim to wszystko zadziałało.",
+            film: "FLJ8HI8lKIk",
+          },
+          { t: "h2", id: "glos", text: "Dlaczego sklonowany głos brzmi sztucznie?" },
+          {
+            t: "p",
+            text: "Przyczyny zmierzyłem na własnym [sklonowanym głosie](/slowniczek/klon-glosu).",
+          },
+          {
+            t: "list",
+            items: [
+              "**Ucięte końcówki.** Program do głosu z góry zakłada, ile potrwa zdanie, a gdy się nie mieści, urywa ostatnią sylabę. Pomogło zwolnienie mowy o 8 procent.",
+              "**Pytania nie idą w górę.** W długich pytaniach na „Czy” głos nie podnosił się u mnie tak, jak powinien, więc bezpieczniej zacząć film zwykłym zdaniem.",
+              "**Angielskie nazwy i liczby.** W tekście, który program ma przeczytać, zapisz nazwy tak, jak się je mówi („Klod” zamiast „Claude”), a liczby słowami.",
+              "**Zdanie, które wciąż nie wychodzi.** Zmień szyk: „Nikt ich nie prosił o czuwanie” psuło się w 13 z 18 prób, a „Nikt nie prosił ich o czuwanie” wyszło 5 razy na 5.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Godzin nagrań nie potrzebujesz. Zrobiłem dwie wersje swojego głosu, każdą w innym programie: jedną z 9 sekund nagrania, drugą ze 107 minut. Słuchałem ich, nie wiedząc, która jest która. W trzech spokojnych tekstach wybrałem tę z 9 sekund, w dwóch pełnych emocji tę ze 107 minut.",
+          },
+          { t: "h2", id: "start", text: "Od czego zacząć dzisiaj?" },
+          {
+            t: "p",
+            text: "Masz kartę NVIDIA, która ma 16 GB własnej pamięci lub więcej? Nagraj dziś 9 sekund czystego głosu i około minuty twarzy, a potem otwórz strony [VidDub](https://github.com/LAW1223/VidDub) i [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), bo tam są instrukcje. Zacznij od krótkiej próby, bo 16 GB to najmniej, ile podają autorzy. Przy 8 albo 12 GB zrób sam głos w VoxCPM2. Na słabszym laptopie możesz spróbować w bezpłatnej wersji HeyGen, jeśli zgadzasz się oddać mu nagranie twarzy i głosu. Na filmie z wersji bezpłatnej nie wolno zarabiać.",
+          },
+        ],
+      },
+      en: {
+        title: "An AI clone on your own laptop: what it costs and what computer it takes",
+        description:
+          "A laptop for about 3,370 dollars, or a subscription for 29 dollars a month. What it takes to clone your voice and face, and when you may make money from the videos.",
+        lead: "My AI clone is a video in which my face says, in my voice, words I never recorded. I make it on a laptop that cost from 13,999 zloty (about 3,370 dollars) in Poland in February 2026. The voice and the lips are made by AI, programs that learned from thousands of examples. An ordinary office laptop is too weak, because the program for the lips needs a strong graphics card (the part of a computer that draws the picture), like the ones in the strongest gaming laptops. No such laptop? A service called HeyGen makes similar videos over the internet from 29 dollars a month, and you may make money from videos made on that plan.",
+        blocks: [
+          { t: "h2", id: "cost", text: "What does an AI clone made at home cost?" },
+          {
+            t: "p",
+            text: "I downloaded the programs for the voice and the lips and run them at home free of charge, on an [ASUS ProArt PX13](https://www.notebookcheck.net/AMD-Strix-Halo-128-GB-RAM-in-a-13-inch-convertible-Asus-ProArt-PX13-GoPro-Edition-Review.1232755.0.html), [the laptop for 13,999 zloty](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a) (article in Polish). Each program has its own terms of use; I get to them below, in the part about making money. [Electricity for one video](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) (also in Polish) costs less than 1 zloty, under 25 US cents. For the texts and the editing I also pay for [Claude](https://claude.com/pricing), an AI assistant you write to in plain sentences, from 20 dollars a month. The clone does not need it.",
+          },
+          {
+            t: "p",
+            text: "Time costs more. A video of about 40 seconds takes the laptop about 3 hours: roughly an hour each for the voice, the lips and the rest, which means the music and putting everything together. From the first installation to the first finished video it took me 14 days.",
+          },
+          {
+            t: "p",
+            text: "On 24 December 2026 HeyGen cost [from 29 dollars a month](https://www.heygen.com/pricing), paid month by month. The free version gives you 3 videos a month. Each can last up to a minute and has the HeyGen mark on the picture. For the price of my laptop you get about 116 months of HeyGen, almost ten years. So I would not buy such a laptop only for a clone. Making one at home pays off if you already have such a laptop, or if your recordings must not go to another company.",
+          },
+          { t: "h2", id: "computer", text: "What computer is enough?" },
+          {
+            t: "p",
+            text: "What counts is the [graphics card](/slowniczek/gpu?lang=en), which here draws the lips too. It has [memory of its own](/slowniczek/vram?lang=en), separate from the computer's memory, and that is the number you need. [The authors of VidDub](https://github.com/LAW1223/VidDub), the program for the lips, ask for 16 to 20 GB (gigabytes, the measure of memory) or more, on a card made by the company NVIDIA. In current gaming laptops [only two of its cards](https://www.nvidia.com/en-us/geforce/laptops/compare/) have that much: the RTX 5080 (16 GB) and the RTX 5090 (24 GB). The rest have 8 or 12 GB. My laptop is an exception: its card, made by AMD, has no memory of its own and uses the 128 GB of the whole computer. I have not tested any other AMD card.",
+          },
+
+          {
+            t: "p",
+            text: "The voice alone needs less. [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), a program that clones voices, asks for about 8 GB of the card's memory. It speaks 30 languages, English and Polish among them.",
+          },
+          {
+            t: "p",
+            text: "How much does your card have? In Windows press Ctrl, Shift and Esc together. A window called Task Manager opens. Click Performance, then GPU (that is what Windows calls the graphics card) and look under the chart: [dedicated GPU memory](https://www.corsair.com/us/en/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/) is the card's own memory. If the line is missing, the card has no memory of its own and HeyGen is what is left.",
+          },
+          {
+            t: "p",
+            text: "You start these programs by typing [commands](/slowniczek/terminal?lang=en), short lines of text, in a separate window. The instructions are in English. There are no installation steps here, because I have checked them only on my own computer.",
+          },
+          { t: "h2", id: "earning", text: "Are you allowed to make money with it?" },
+          {
+            t: "p",
+            text: "That depends on the program or the service. Each has its own terms, called a [licence](/slowniczek/licencja?lang=en), and below is how they stood on 24 December 2026. This is not legal advice, so read the terms yourself before the first video you are paid for.",
+          },
+          {
+            t: "list",
+            items: [
+              "[HeyGen](https://www.heygen.com/terms): on a paid plan you may, and the service does not limit what you do with the videos. The free plan is only for private use and for trying things out. A video made on it belongs to HeyGen, which may sell it and may pass the recordings of your face and voice to other companies to train their AI, even after you close your account. Do not want that? Do not upload your face or voice there.",
+              "[ElevenLabs](https://elevenlabs.io/pricing), a service for the voice alone: cloning and permission to make money with it start with the plan for 6 dollars a month.",
+              "[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), the voice on your own computer: you may make money with it, in a company too.",
+              "[OmniVoice](https://huggingface.co/k2-fsa/OmniVoice), a program that clones a voice from 9 seconds of recording. Its model, the file it cannot run without, is for non-commercial use only. Somebody who makes YouTube videos wanted to use it in them and earn money, and the authors [answered](https://github.com/k2-fsa/OmniVoice/issues/235) that they cannot license it for that.",
+              "[VidDub](https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE), the lips: you may make money from videos you make yourself and in your own name, also when a client orders them. You may not use it as an employee or in the name of a company, unless the authors agree in writing. Give nobody access to the program.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Clone only yourself or somebody who has agreed to it. There is also a rule of the European Union. [Since 2 August 2026](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) anyone who publishes a video with a clone as part of their job, for a company or for regular income has to say that AI made it. Viewers must learn this at the latest when they first see the video, so say it at the start, as well as in the description. Private use outside work is not covered.",
+          },
+
+          {
+            t: "h2",
+            id: "blinking",
+            text: "Does the clone blink, and how do its lips look?",
+          },
+          {
+            t: "p",
+            text: "An [avatar](/slowniczek/awatar-ai?lang=en) is a figure on the screen that a computer moves. A clone is an avatar with your face and your voice. Under videos with avatars viewers write “He just forgot to blink” or “this avatar looks strange, as if it had no teeth” (my translation from Polish). Mine blinks. Its eyes, its blinking and the movement of its head come from a real recording, and the program draws only the lips and the area around them.",
+          },
+          {
+            t: "p",
+            text: "On the second day of my tests another program, LTX-2.3, drew the lips and the teeth glowed white. In VidDub that was gone.",
+          },
+          {
+            t: "img",
+            src: "/blog/klon-ai-na-laptopie/proba-en.webp",
+            alt: "Two frames from my tests next to each other. On the left day two: the teeth glow white. On the right day seven: the mouth looks ordinary",
+            caption: "Day two of the tests, LTX-2.3: the teeth glow. Day seven, VidDub: no more.",
+            width: 1600,
+            height: 870,
+          },
+          {
+            t: "p",
+            text: "One weak point is left: the program smooths the skin around the mouth. I brought the stubble back from the real recording, but the lips are still smoother than in life.",
+          },
+          {
+            t: "p",
+            text: "You can judge that in [a video in which my clone speaks](https://www.youtube.com/shorts/FLJ8HI8lKIk). It is in Polish, lasts under a minute and tells how the graphics card froze 6 times before all this worked.",
+            film: "FLJ8HI8lKIk",
+          },
+          { t: "h2", id: "voice", text: "Why does a cloned voice sound artificial?" },
+          {
+            t: "p",
+            text: "I measured the causes on [the clone of my own voice](/slowniczek/klon-glosu?lang=en). It speaks Polish, so the examples are Polish too.",
+          },
+          {
+            t: "list",
+            items: [
+              "**Endings get cut off.** The voice program decides in advance how long a sentence will take. When the sentence does not fit, the last syllable is lost. Slowing the speech down by 8 percent helped.",
+              "**Questions do not go up.** In long yes-or-no questions my clone's voice did not rise the way it should, so it is safer to open a video with a plain statement.",
+              "**Foreign names and numbers.** In the text the program is to read, write names the way you say them and numbers as words. For my Polish voice I type “Klod” instead of “Claude”.",
+              "**A sentence that keeps going wrong.** Change the order of its words. One Polish sentence came out wrong in 13 of 18 tries. After I moved a single word, it came out right 5 times out of 5.",
+            ],
+          },
+          {
+            t: "p",
+            text: "You do not need hours of recordings. I made two versions of my voice, each in a different program: one from 9 seconds of recording, the other from 107 minutes. I listened without knowing which was which. In three calm texts I chose the one from 9 seconds, in two full of emotion the one from 107 minutes.",
+          },
+          { t: "h2", id: "start", text: "Where do you start today?" },
+          {
+            t: "p",
+            text: "Do you have an NVIDIA card with 16 GB of its own memory or more? Record 9 seconds of clean speech and about a minute of your face today. Then open the pages of [VidDub](https://github.com/LAW1223/VidDub) and [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), where the instructions are. Start with a short trial, because 16 GB is the least the authors ask for. With 8 or 12 GB make the voice alone in VoxCPM2. On a weaker laptop you can try the free version of HeyGen, if you agree to give it the recording of your face and voice. You may not make money from a video made on the free version.",
+          },
+        ],
+      },
+    },
+  },
   {
     slug: "claude-od-zera-darmowy-kurs",
     date: "2026-12-30",

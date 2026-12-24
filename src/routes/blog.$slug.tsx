@@ -30,7 +30,7 @@ export const Route = createFileRoute("/blog/$slug")({
     return {
       meta: [
         ...pageMeta({
-          title: b ? `${b.title} | Kamil Jan` : "Blog | Kamil Jan",
+          title: b ? (b.seoTitle ?? `${b.title} | Kamil Jan`) : "Blog | Kamil Jan",
           description: b?.description ?? "",
           url,
           locale: "pl_PL",

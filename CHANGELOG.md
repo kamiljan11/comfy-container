@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Blog: "Klon AI na własnym laptopie" / "An AI clone on your own laptop", dated 14 January 2027, the day of the film about it, and until then not on the site. A line that links the film appears once YouTube shows the film. A post may carry a shorter title for search results (`seoTitle`).
 - Blog: a post with a date ahead waits on the site and comes out by itself at midnight in Poland (ADR 0021). Until then its address answers 404 and the list, the sitemap and the chat do not know it. `/sitemap.xml` is built at every request instead of being a file (`public/sitemap.xml` is gone, `src/data/sitePages.ts` holds the fixed pages). The texts of the posts no longer sit in the script of every page: 246 KB less to download (89 KB compressed). The free guide, public before the rule although dated 30 December, stays where it is.
 - The chat takes the date from Poland; between midnight there and midnight UTC it lived a day behind the site.
 
