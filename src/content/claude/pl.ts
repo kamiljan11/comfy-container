@@ -15,7 +15,7 @@ export const pl: Content = {
   versionLine:
     "PG v1.12.0 z 18 grudnia 2026. Dziewiętnaście wersji publicznych w 98 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; wersje od 1.9.0 do 1.12.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
   intro:
-    "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, nigdy ich nie widząc. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Dwie rzeczy nie działają: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym, a zaplanowane rutyny są wyłączone, dopóki nie naprawię ich ustawień po przeprowadzce na nowy komputer. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
+    "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, choć nie musi ich widzieć. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Jedna część nie działa: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym. Z zaplanowanych rutyn kontrola zdrowia i nadzór podatności działają jako zwykłe zegary bez AI, nowsza co drugi tydzień przygotowuje poprawki z pomocą AI, a pozostałe są wyłączone celowo. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
     { n: "211", label: "awarie zamienione w kontrole" },
@@ -25,7 +25,7 @@ export const pl: Content = {
     { n: "757", label: "sprawdzeń w testach bramek" },
     { n: "19", label: "wersji publicznych w 98 dni" },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
-    { n: "193", label: "klucze i hasła, których AI nie widzi" },
+    { n: "193", label: "klucze i hasła w sejfie" },
   ],
   statsNote:
     "Policzone 7 grudnia 2026: hooki, narzędzia, recenzenci i blizny w publicznym eksporcie. Testy, ochrona gałęzi i sekrety policzone 5 grudnia, na moim komputerze i na GitHubie.",
@@ -74,7 +74,7 @@ export const pl: Content = {
         },
         {
           label: "Właściwy model do zadania:",
-          body: "główna sesja planuje i sprawdza. Agenci pomocniczy dostają model dopasowany do zadania: najmniejszy do wyszukiwania, średni do pisania i recenzji według listy, najmocniejszy do trudnego rozumowania oraz do bezpieczeństwa, danych i weryfikacji przy ryzykownych zmianach. Moc obliczeniowa to tygodniowy budżet, a system wydaje go świadomie.",
+          body: "główna sesja planuje i sprawdza. Od 18 grudnia jedna tabela mówi, jaki model i wysiłek dostaje agent pomocniczy: średni model z krótkim myśleniem do wyszukiwania, z dłuższym do pisania i recenzji według listy, najmocniejszy do trudnego rozumowania oraz do bezpieczeństwa, danych i weryfikacji przy ryzykownych zmianach. Moc obliczeniowa to tygodniowy budżet, a system wydaje go świadomie.",
         },
       ],
     },
@@ -235,8 +235,8 @@ export const pl: Content = {
           body: "decyzje architektoniczne przechodzą stałe kroki: fakty, stanowiska, obowiązkowy dysydent, agregacja w kodzie i spisany zapis decyzji. Wstrzyknięty sprzeciw to jedyna interwencja, która w badaniach zmniejsza porażki wynikające z cichej zgody w grupach agentów.",
         },
         {
-          label: "Kalibracja co miesiąc:",
-          body: "ten sam błąd jest pakowany dwa razy, raz goły i raz z przekonującym opisem, a świeży recenzenci sprawdzają oba w losowej kolejności. Gdy werdykty się różnią, długość albo opis ich przekrzywia, i wtedy człowiek poprawia listę kontrolną.",
+          label: "Kalibracja, uruchamiana ręcznie:",
+          body: "ten sam błąd jest pakowany dwa razy, raz goły i raz z przekonującym opisem, a świeży recenzenci sprawdzają oba w losowej kolejności. Gdy werdykty się różnią, długość albo opis ich przekrzywia, i wtedy człowiek poprawia listę kontrolną. Ostatnia próba, z 1 października, dała ten sam werdykt przy wszystkich trzech parach. Od 22 grudnia recenzenci pracują na nowszym modelu i na nim tej próby jeszcze nie powtórzyłem.",
         },
       ],
     },
@@ -522,12 +522,12 @@ export const pl: Content = {
     {
       id: "vault",
       part: 4,
-      title: "Hasła i klucze, których AI nigdy nie widzi",
+      title: "Hasła i klucze, których AI nie musi widzieć",
       figure: "vault",
       items: [
         {
           label: "Sejf na moim własnym sprzęcie:",
-          body: "193 klucze API, tokeny i loginy leżą w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc nigdy nie pojawia się w czacie, w kodzie ani w logach. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI pilnują, żeby tak zostało.",
+          body: "193 klucze API, tokeny i loginy leżą w sejfie, który sam hostuję. Pośrednik przekazuje wartość prosto do procesu, który jej potrzebuje, jako zmienną środowiska, więc w czacie, w kodzie ani w logach nie jest do niczego potrzebna. Strażnik komend blokuje sekret wpisany w komendę, a skany przy commicie i w CI wyłapują taki, który wślizgnie się do kodu.",
         },
       ],
     },
@@ -560,20 +560,20 @@ export const pl: Content = {
       figure: "cadence",
       items: [
         {
-          label: "Dlaczego są wyłączone:",
-          body: "po przeprowadzce na nowy komputer 3 października większość rutyn startowała w folderze, któremu aplikacja już nie ufa, a reszta stawała na pytaniu o uprawnienia, na które nie miał kto odpowiedzieć. Żadna nie wykonała prawdziwej pracy, więc wszystkie są wyłączone do czasu naprawy ustawień. Wrócą trzy: recenzja pull requestów, cotygodniowa kontrola zdrowia i nadzór podatności. Trzy, które pracują tylko nad samym PG, zostają wyłączone.",
+          label: "Co działa, a co nie:",
+          body: "po przeprowadzce na nowy komputer 3 października żadna rutyna nie wykonała prawdziwej pracy: większość startowała w folderze, któremu aplikacja już nie ufała, a reszta stawała na pytaniu o uprawnienia, na które nie miał kto odpowiedzieć. Wyłączyłem wszystkie i przy każdej zapytałem, czy w ogóle potrzebuje AI. Kontrola zdrowia i nadzór podatności wróciły jako zwykłe zegary systemowe, które go nie używają. Nowsza rutyna go używa: co drugi tydzień agent przygotowuje najwyżej trzy poprawki z tego, co znalazła kontrola zdrowia, a ja je przyjmuję albo odrzucam. Reszta jest wyłączona.",
         },
         {
-          label: "Recenzja pull requestów (dni robocze):",
-          body: "przegląda otwarte pull requesty w aktywnych repozytoriach tak, jak zrobiłby to starszy inżynier. Mechaniczne poprawki lądują jako osobne commity z dowodem; uwagi o projekcie i bezpieczeństwie zostają komentarzami do mojej decyzji.",
+          label: "Recenzja pull requestów (zostaje wyłączona):",
+          body: "w dni robocze czytała otwarte pull requesty, już po tym, jak praca została nazwana skończoną. Recenzja odbywa się teraz wcześniej, w sesji, w której powstaje kod, więc druga następnego dnia nie jest warta swoich tokenów.",
         },
         {
           label: "Kontrola zdrowia (cotygodniowy zegar systemowy, włączony 15 listopada):",
           body: "skrypty sprawdzają, czy system jakości jest dalej wpięty: hooki zarejestrowane, bramki dalej blokują, które wyjątki były użyte i która rutyna zaczęła, ale nie skończyła. Nieudany albo przerwany przebieg dowolnej rutyny to czerwień.",
         },
         {
-          label: "Nadzór podatności (co miesiąc):",
-          body: "skrypt czyta alerty podatności z samego GitHuba (włączone w 44 z 58 repozytoriów) i audytuje plik blokady zależności. Odróżnia „brak skanu” od „brak znalezisk”, więc pusty albo nieudany odczyt nigdy nie liczy się jako spokojny miesiąc. Poprawki to aktualizacje patch albo minor, zawsze jako pull request z dowodem.",
+          label: "Nadzór podatności (cotygodniowy zegar systemowy, włączony 23 grudnia):",
+          body: "skrypt czyta alerty podatności z samego GitHuba dla repozytoriów, nad którymi pracuję, i wpisuje to, co znajdzie, na listę spraw czekających na moją decyzję. Niepełny skan kończy się błędem, a stara lista zostaje, więc nieudany odczyt nigdy nie liczy się jako spokojny tydzień. Sam niczego nie naprawia: robi to sesja, kiedy powiem.",
         },
       ],
     },
@@ -655,12 +655,12 @@ export const pl: Content = {
         },
         {
           label: "Czym to nie jest:",
-          body: "nic tu nie jest zautomatyzowane: rejestr to tabela w pliku edytowana ręcznie, a koordynatora uruchamiam sam. Nie ma interfejsu, demona ani bazy danych i na razie mają nie powstać. Miarą włączenia będzie dzień, w którym przy każdym sprawdzeniu żaden wiersz nie zostaje bez właściciela i żadne twierdzenie nie trafia do mnie niesprawdzone. Takiego dnia jeszcze nie zmierzyłem.",
+          body: "prawie nic tu nie jest zautomatyzowane: rejestr to tabela w pliku edytowana ręcznie, a koordynatora uruchamiam sam. Od 23 grudnia wyrosła z tego jedna część: mały program zbiera decyzje, które na mnie czekają, i pokazuje je w panelu. Prostsza jego wersja jest publiczna jako Waiting for you. Miarą włączenia będzie dzień, w którym przy każdym sprawdzeniu żaden wiersz nie zostaje bez właściciela i żadne twierdzenie nie trafia do mnie niesprawdzone. Takiego dnia jeszcze nie zmierzyłem.",
         },
       ],
       link: {
         href: REPO_URL + "/tree/main/pg/orchestrator",
-        text: "Protokół i 44 lekcje w repozytorium →",
+        text: "Protokół i jego lekcje w repozytorium →",
       },
     },
 
@@ -688,7 +688,7 @@ export const pl: Content = {
         },
         {
           label: "Czego jeszcze nie ma:",
-          body: "pętla i wykrywacze zostały scalone 15 listopada, a tygodniowe uruchamianie jest włączone. Martwych reguł raport na razie nie wskaże, bo potrzebuje sześciu tygodni cotygodniowych migawek, a ma dopiero pierwszą. Czy system rzeczywiście poprawia się od samego używania, będzie widać po kilku tygodniach decyzji. Dziś tego nie wiem.",
+          body: "pętla i wykrywacze zostały scalone 15 listopada, a tygodniowe uruchamianie jest włączone. Martwych reguł raport na razie nie wskaże: potrzebuje siedmiu cotygodniowych migawek, a 24 grudnia miał pięć. Pierwsze dwie poprawki przyjąłem 23 grudnia. Czy system rzeczywiście poprawia się od samego używania, będzie widać po kolejnych takich decyzjach. Dziś tego nie wiem.",
         },
       ],
     },
@@ -764,7 +764,7 @@ export const pl: Content = {
       title: "Uczciwe granice",
       paragraphs: [
         "Korzystam z modeli bazowych przez ich dostawców; nie trenuję ich. Niezawodność jest sprawdzona w skali jednego właściciela i kilkudziesięciu repozytoriów, nie dużej firmy. Działy recenzentów kosztują tokeny (mniej więcej cztery pojedyncze recenzje przy T2 i osiem do dziesięciu przy T3), dlatego darmowe kontrole skryptowe idą pierwsze. Scalanie bez mojej frazy opiera się na recenzji jednego modelu, czyli na dowodzie probabilistycznym. Część bramek zależy od tego, czy repozytorium ma to, co sprawdzają, i pomija się z zapisanym powodem, gdy nie ma.",
-        "Dwie części są zaprojektowane, ale jeszcze nie przećwiczone: potok wydań nie miał ćwiczenia na żywym projekcie, a rutyny są wyłączone do czasu naprawy ustawień. Strażnik zatrzymuje pomyłki, nie zdeterminowanego atakującego. Sens tej strony nie polega na tym, że nic nie może pójść źle. Polega na tym, że sposoby, w jakie praca z AI idzie źle, są rozbrajane jawnie, i na tym, że wiem, gdzie dokładanie reguł przestaje się opłacać.",
+        "Jedna część jest zaprojektowana, ale jeszcze nie przećwiczona: potok wydań nie miał ćwiczenia na żywym projekcie. Strażnik zatrzymuje pomyłki, nie zdeterminowanego atakującego. Sens tej strony nie polega na tym, że nic nie może pójść źle. Polega na tym, że sposoby, w jakie praca z AI idzie źle, są rozbrajane jawnie, i na tym, że wiem, gdzie dokładanie reguł przestaje się opłacać.",
       ],
     },
     ...tellSectionsPl,
@@ -838,7 +838,11 @@ export const pl: Content = {
         },
         {
           title: "Rutyny",
-          leaves: ["recenzent PR · kontrola zdrowia", "nadzór podatności", "wstrzymane do naprawy"],
+          leaves: [
+            "kontrola zdrowia · nadzór podatności",
+            "zwykłe zegary, bez AI",
+            "co 2 tygodnie poprawki z AI",
+          ],
         },
         {
           title: "Samotesty",
@@ -1179,22 +1183,22 @@ export const pl: Content = {
       target: "PROCES DOCELOWY",
       targetSub: "deploy · wywołanie API · CI",
       never: ["czat ✕", "kod ✕", "logi ✕"],
-      caption: "Agent może użyć hasła lub klucza, którego nigdy nie zobaczy.",
+      caption: "Agent może użyć hasła lub klucza bez czytania go.",
     },
     cadence: {
       status:
-        "Stan na 15 listopada: rutyny PG wyłączone do czasu naprawy ustawień; kontrola zdrowia działa zamiast tego jako zegar systemowy.",
+        "Stan na 24 grudnia: kontrola zdrowia i nadzór podatności działają jako zegary systemowe bez AI; pozostałe rutyny z tego wykresu są wyłączone.",
       rows: [
-        { name: "Recenzja pull requestów", dots: 5, freq: "dni robocze · wraca" },
+        { name: "Recenzja pull requestów", dots: 5, freq: "dni robocze · zostaje wył." },
         { name: "Kontrola zdrowia", dots: 1, freq: "co tydzień · zegar od 15 listopada" },
-        { name: "Nadzór podatności", dots: 1, freq: "co miesiąc · wraca" },
-        { name: "Kalibracja recenzentów", dots: 1, freq: "co miesiąc · zostaje wył." },
+        { name: "Nadzór podatności", dots: 1, freq: "co tydzień · zegar od 23 grudnia" },
+        { name: "Kalibracja recenzentów", dots: 0, freq: "tylko ręcznie", manual: true },
         { name: "Przegląd podobnych projektów", dots: 1, freq: "co miesiąc · zostaje wył." },
         { name: "Przegląd modeli", dots: 1, freq: "co miesiąc · zostaje wył." },
         { name: "Sprzątanie repozytorium", dots: 0, freq: "tylko ręcznie", manual: true },
       ],
       caption:
-        "Kropki pokazują planowaną częstotliwość. Trzy, które zostają wyłączone, pracują tylko nad samym PG, a ten jest w trybie utrzymania.",
+        "Kropki pokazują planowaną częstotliwość. Dwie comiesięczne pracują tylko nad samym PG, a ten jest w trybie utrzymania; recenzja pull requestów przeniosła się do sesji, w której powstaje kod.",
     },
     waffle: {
       groups: [

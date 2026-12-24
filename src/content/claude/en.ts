@@ -15,7 +15,7 @@ export const en: Content = {
   versionLine:
     "PG v1.12.0 of December 18, 2026. Nineteen public versions in 98 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0 to 1.12.0 collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
   intro:
-    "My CV says AI coding agents write the code, while I own the specification, the review and the deploy. A claim like that needs evidence, so this page shows the system itself: what runs in the background, what it enforces, how it learns from its own failures, and where it stops. PG (Prompt-Guard) is not a project; it sits under all of them. Whatever repository an agent opens on my machine, the same rules apply: a change written by AI does not reach a product without passing automatic checks, the AI shows proof before it says “done”, and it uses passwords and keys without ever seeing them. Everything below runs today unless a section says otherwise. Two things do not: the release pipeline from version 1.7.0 has not had its first drill on a test project yet, and the scheduled routines are switched off until I fix their setup after a computer move. The whole system is a public repository you can install in five minutes.",
+    "My CV says AI coding agents write the code, while I own the specification, the review and the deploy. A claim like that needs evidence, so this page shows the system itself: what runs in the background, what it enforces, how it learns from its own failures, and where it stops. PG (Prompt-Guard) is not a project; it sits under all of them. Whatever repository an agent opens on my machine, the same rules apply: a change written by AI does not reach a product without passing automatic checks, the AI shows proof before it says “done”, and it uses passwords and keys without needing to see them. Everything below runs today unless a section says otherwise. One part does not: the release pipeline from version 1.7.0 has not had its first drill on a test project yet. Of the scheduled routines, the health check and the vulnerability watch run as plain timers without AI, a newer one prepares fixes with AI every second week, and the others stay off on purpose. The whole system is a public repository you can install in five minutes.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
   stats: [
     { n: "211", label: "past failures turned into checks" },
@@ -25,7 +25,7 @@ export const en: Content = {
     { n: "757", label: "checks in the gate test battery" },
     { n: "19", label: "public versions in 98 days" },
     { n: "32 / 58", label: "repos under strict branch protection" },
-    { n: "193", label: "keys and passwords the AI never sees" },
+    { n: "193", label: "keys and passwords in the vault" },
   ],
   statsNote:
     "Counted on December 7, 2026: hooks, tools, reviewers and scars in the public export. Tests, protection and secrets counted on December 5, on my machine and on GitHub.",
@@ -78,7 +78,7 @@ export const en: Content = {
         },
         {
           label: "The right model for the job:",
-          body: "the main session plans and checks. Helper agents get a model sized to the task: the smallest for lookups, the middle one for writing and checklist reviews, the strongest for hard reasoning and for security, data and verification on risky changes. Capacity is a weekly budget, and the system spends it on purpose.",
+          body: "the main session plans and checks. Since December 18 one table says which model and effort a helper agent gets: the middle model with little thinking for lookups and with more for writing and checklist reviews, the strongest for hard reasoning and for security, data and verification on risky changes. Capacity is a weekly budget, and the system spends it on purpose.",
         },
       ],
     },
@@ -239,8 +239,8 @@ export const en: Content = {
           body: "architecture decisions go through fixed steps: facts, positions, a mandatory dissenter, aggregation in code, and a written decision record. Injected dissent is the one intervention shown to cut failures caused by quiet agreement in groups of agents.",
         },
         {
-          label: "Calibrated monthly:",
-          body: "the same bug is packaged twice, once bare and once with a persuasive description, and fresh reviewers check both in random order. If their verdicts differ, length or wording is biasing them, and a person adjusts the checklist.",
+          label: "Calibrated by hand:",
+          body: "the same bug is packaged twice, once bare and once with a persuasive description, and fresh reviewers check both in random order. If their verdicts differ, length or wording is biasing them, and a person adjusts the checklist. The last run, on October 1, gave the same verdict on all three pairs. The reviewers have used a newer model since December 22, and I have not repeated the test on it yet.",
         },
       ],
     },
@@ -526,12 +526,12 @@ export const en: Content = {
     {
       id: "vault",
       part: 4,
-      title: "Passwords and keys the AI never sees",
+      title: "Passwords and keys the AI doesn't need to see",
       figure: "vault",
       items: [
         {
           label: "A vault on my own hardware:",
-          body: "193 API keys, tokens and logins live in a self-hosted vault. A bridge passes a value straight into the process that needs it, as an environment variable, so it never appears in the chat, the code or the logs. The command guard blocks a secret typed into a command, and the scans at commit time and in CI keep it that way.",
+          body: "193 API keys, tokens and logins live in a self-hosted vault. A bridge passes a value straight into the process that needs it, as an environment variable, so it has no business in the chat, the code or the logs. The command guard blocks a secret typed into a command, and the scans at commit time and in CI catch one that slips into the code.",
         },
       ],
     },
@@ -563,20 +563,20 @@ export const en: Content = {
       figure: "cadence",
       items: [
         {
-          label: "Why they are off:",
-          body: "after the move to a new computer on October 3, most routines started in a folder the app no longer trusts, and the rest stopped at a permission prompt nobody was there to answer. None did real work, so all are switched off until the setup is fixed. Three come back: the pull request review, the weekly health check and the vulnerability watch. Three that only work on PG itself stay off.",
+          label: "What runs and what does not:",
+          body: "after the move to a new computer on October 3 no routine did real work: most started in a folder the app no longer trusted, and the rest stopped at a permission prompt nobody was there to answer. I switched them all off and asked of each whether it needs AI at all. The health check and the vulnerability watch came back as plain system timers that use none. A newer one does use it: every second week an agent prepares at most three fixes from what the health check found, and I accept or reject them. The rest stay off.",
         },
         {
-          label: "Pull request review (weekdays):",
-          body: "reviews open pull requests in the active repositories the way a senior engineer would. Mechanical fixes land as separate commits with proof; design and security findings stay as comments for me.",
+          label: "Pull request review (stays off):",
+          body: "it read open pull requests on weekdays, after the work was already called done. The review now happens earlier, in the session that writes the code, so a second one the next day is not worth its tokens.",
         },
         {
           label: "Health check (weekly system timer, switched on November 15):",
           body: "script checks that the quality system is still wired in: hooks registered, gates still blocking, which escape hatches were used, and which routine started but never finished. A failed or interrupted run of any routine is red.",
         },
         {
-          label: "Vulnerability watch (monthly):",
-          body: "a script reads GitHub's own vulnerability alerts (on in 44 of 58 repositories) and audits the lockfile. It tells “no scan” from “no findings”, so an empty or failed read never counts as a quiet month. Fixes are patch or minor updates, always as pull requests with evidence.",
+          label: "Vulnerability watch (weekly system timer, switched on December 23):",
+          body: "a script reads GitHub's own vulnerability alerts for the repositories I am working on and puts what it finds on the list of things that wait for my decision. An incomplete scan ends as an error and the old list stays, so a failed read never counts as a quiet week. It repairs nothing by itself: a session does that when I say so.",
         },
       ],
     },
@@ -658,12 +658,12 @@ export const en: Content = {
         },
         {
           label: "What it is not:",
-          body: "nothing here is automated: the ledger is a table in a file edited by hand, and I start the coordinator myself. There is no interface, daemon or database, and for now none is planned. It counts as switched on after one day in which no row is left without an owner at any check and no claim reaches me unchecked. I have not measured such a day yet.",
+          body: "almost nothing here is automated: the ledger is a table in a file edited by hand, and I start the coordinator myself. One part has grown out of it since December 23: a small program collects the decisions that wait for me and shows them in a panel. A simpler version of it is public as Waiting for you. It counts as switched on after one day in which no row is left without an owner at any check and no claim reaches me unchecked. I have not measured such a day yet.",
         },
       ],
       link: {
         href: REPO_URL + "/tree/main/pg/orchestrator",
-        text: "Read the protocol and the 44 lessons →",
+        text: "Read the protocol and its lessons →",
       },
     },
 
@@ -691,7 +691,7 @@ export const en: Content = {
         },
         {
           label: "What is not there yet:",
-          body: "the loop and the detectors were merged on November 15 and the weekly run is switched on. The report cannot point at dead rules yet, because it needs six weeks of weekly snapshots and has only the first. Whether the system really improves just from being used will show after a few weeks of decisions. Today I do not know.",
+          body: "the loop and the detectors were merged on November 15 and the weekly run is switched on. The report cannot point at dead rules yet: it needs seven weekly snapshots and had five on December 24. I accepted the first two fixes on December 23. Whether the system really improves just from being used will show after more such decisions. Today I do not know.",
         },
       ],
     },
@@ -767,7 +767,7 @@ export const en: Content = {
       title: "Honest limits",
       paragraphs: [
         "I use foundation models through their providers; I do not train them. Reliability is proven at the scale of one owner and dozens of repositories, not a large company. Reviewer departments cost tokens (roughly four times one review at T2 and eight to ten at T3), which is why the free script checks run first. Merging without my phrase rests on one model's review, a probabilistic proof. Some gates depend on a repository having what they check and skip with a logged reason when it does not.",
-        "Two parts are designed but not yet exercised: the release pipeline has had no drill on a live project, and the routines are off until their setup is fixed. The guard stops mistakes, not a determined attacker. The point of this page is not that nothing can go wrong. It is that the ways AI work goes wrong are engineered against in the open, and that I know where adding more rules stops paying.",
+        "One part is designed but not yet exercised: the release pipeline has had no drill on a live project. The guard stops mistakes, not a determined attacker. The point of this page is not that nothing can go wrong. It is that the ways AI work goes wrong are engineered against in the open, and that I know where adding more rules stops paying.",
       ],
     },
     ...tellSectionsEn,
@@ -834,9 +834,9 @@ export const en: Content = {
         {
           title: "Routines",
           leaves: [
-            "PR reviewer · health check",
-            "vulnerability watch",
-            "paused until setup is fixed",
+            "health check · vulnerability watch",
+            "plain timers, no AI",
+            "fixes by AI, every 2nd week",
           ],
         },
         {
@@ -1178,22 +1178,22 @@ export const en: Content = {
       target: "TARGET PROCESS",
       targetSub: "deploy · API call · CI",
       never: ["chat ✕", "code ✕", "logs ✕"],
-      caption: "The agent can use a password or key it can never read.",
+      caption: "The agent can use a password or key without reading it.",
     },
     cadence: {
       status:
-        "Status on November 15: PG routines switched off until their setup is fixed; the health check runs as a system timer instead.",
+        "Status on December 24: the health check and the vulnerability watch run as system timers without AI; the other routines in this chart are off.",
       rows: [
-        { name: "Pull request review", dots: 5, freq: "weekdays · returns" },
+        { name: "Pull request review", dots: 5, freq: "weekdays · stays off" },
         { name: "Health check", dots: 1, freq: "weekly · timer since Nov 15" },
-        { name: "Vulnerability watch", dots: 1, freq: "monthly · returns" },
-        { name: "Reviewer calibration", dots: 1, freq: "monthly · stays off" },
+        { name: "Vulnerability watch", dots: 1, freq: "weekly · timer since Dec 23" },
+        { name: "Reviewer calibration", dots: 0, freq: "manual only", manual: true },
         { name: "Look at similar projects", dots: 1, freq: "monthly · stays off" },
         { name: "Model line-up check", dots: 1, freq: "monthly · stays off" },
         { name: "Repository clean-up", dots: 0, freq: "manual only", manual: true },
       ],
       caption:
-        "Dots show the planned cadence. The three that stay off only work on PG itself, which is in maintenance mode.",
+        "Dots show the planned cadence. The two monthly ones only work on PG itself, which is in maintenance mode; the pull request review moved into the session that writes the code.",
     },
     waffle: {
       groups: [

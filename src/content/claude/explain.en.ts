@@ -28,7 +28,7 @@ export const explainEn: Explains = {
     {
       id: "vault",
       term: "Safe for passwords",
-      body: "193 passwords and API keys (the codes programs use to talk to each other) are kept in one place. A program receives a key only at the moment it needs it, like a hotel desk handing over a room key. The key never appears in the chat.",
+      body: "193 passwords and API keys (the codes programs use to talk to each other) are kept in one place. A program receives a key only at the moment it needs it, like a hotel desk handing over a room key. The chat doesn't need to see the key.",
     },
     {
       id: "memory",
@@ -85,7 +85,7 @@ export const explainEn: Explains = {
     {
       id: "branch-6",
       term: "Scheduled helpers",
-      body: "Jobs that run on a timer while nobody is typing: reviewing open pull requests (proposed changes), a health check and a watch for known security holes. Right now all of them are switched off until their setup is repaired.",
+      body: "Jobs that run on a timer while nobody is typing. Two of them run every week without AI: a health check of the system and a watch for known security holes. A third uses AI: every second week it prepares at most three fixes, and I accept or reject them. The others are switched off.",
     },
     {
       id: "branch-7",
@@ -242,30 +242,30 @@ export const explainEn: Explains = {
     },
     {
       id: "never",
-      term: "Where the key never appears",
-      body: "The key never shows up in the chat, the code or the logs. PG also blocks a secret typed into a command line and scans every save for leaks, so pasting a key into a public file gets stopped.",
+      term: "Where the key isn't needed",
+      body: "The chat, the code and the logs have no use for the key. PG also blocks a secret typed into a command line and scans every save for leaks, so pasting a key into a public file gets stopped.",
     },
   ],
   cadence: [
     {
       id: "row-0",
       term: "Daily pull request review",
-      body: "On weekdays an AI reads open pull requests (proposed changes) in active projects and reports problems. Active means touched in the last 30 days: 15 of 58 on December 5. One of three routines due to return.",
+      body: "On weekdays an AI read open pull requests (proposed changes) in active projects and reported problems. It stays off: the review now happens earlier, in the session that writes the code.",
     },
     {
       id: "row-1",
       term: "Weekly health check",
-      body: "Once a week a script, not an AI, inspects the whole system: do the checks still fire, did any routine fail, how often were gates bypassed. Like a car service. Due to return.",
+      body: "Once a week a script, not an AI, inspects the whole system: do the checks still fire, did any routine fail, how often were gates bypassed. Like a car service. Running since November 15.",
     },
     {
       id: "row-2",
-      term: "Monthly vulnerability watch",
-      body: 'Once a month it checks active projects for known security holes in the libraries they use. It tells "scanned, nothing found" from "could not scan", so a failed read never looks like an all clear. Due to return.',
+      term: "Weekly vulnerability watch",
+      body: 'Once a week a script, not an AI, checks active projects for known security holes in the libraries they use. It tells "scanned, nothing found" from "could not scan", so a failed read never looks like an all clear. Running since December 23.',
     },
     {
       id: "row-3",
       term: "Reviewer calibration",
-      body: "Once a month it tests that the AI reviewers stay consistent: the same defect shown in two different wrappers must get the same verdict. It only concerns PG itself, so it stays off while PG is in maintenance.",
+      body: "It tests that the AI reviewers stay consistent: the same defect shown in two different wrappers must get the same verdict. I start it by hand. The last run was on October 1, and the reviewers have used a newer model since December 22.",
     },
     {
       id: "row-4",
@@ -520,7 +520,7 @@ export const explainEn: Explains = {
     {
       id: "row-5",
       term: "Routines' scope",
-      body: "Routines are checks that run on a schedule. When they run, they look only at the 15 of 58 repositories with real work in the last 30 days. Right now they are switched off until their setup is fixed.",
+      body: "Routines are checks that run on a schedule. They look only at repositories with real work in the last 30 days: 15 of 58 on December 5.",
     },
   ],
   limits: [
@@ -564,7 +564,7 @@ export const explainEn: Explains = {
     {
       id: "group-0",
       term: "Active",
-      body: "12 repositories had real work in the last 30 days. When the routines run, they spend their time only on these; days when PG swept every repository at once or the same change was rolled out everywhere do not count as work.",
+      body: "15 repositories had real work in the last 30 days. The scheduled checks spend their time only on these; days when PG swept every repository at once or the same change was rolled out everywhere do not count as work.",
     },
     {
       id: "group-1",

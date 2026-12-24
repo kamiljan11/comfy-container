@@ -29,7 +29,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
   en: {
     label: "What I have built",
     title: "Eight projects you can check",
-    lead: "Four are systems that carry the work: three in companies, one on this page. Four are public tools, free to open and use.",
+    lead: "Four are systems: three built for companies, one at work on this page. Four are public tools, free to open and use.",
     systems: {
       title: "Systems for companies",
       note: "Each has a write-up: the problem, the decisions, what did not work.",
@@ -82,7 +82,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
   pl: {
     label: "Co zbudowałem",
     title: "Osiem projektów, które możesz sprawdzić",
-    lead: "Cztery to systemy, które wykonują pracę: trzy w firmach, jeden na tej stronie. Cztery to publiczne narzędzia: otwórz i używaj za darmo.",
+    lead: "Cztery to systemy: trzy zbudowane dla firm, jeden działa na tej stronie. Cztery to publiczne narzędzia: otwórz i używaj za darmo.",
     systems: {
       title: "Systemy dla firm",
       note: "Każdy ma opis: problem, decyzje i to, co nie wyszło.",
