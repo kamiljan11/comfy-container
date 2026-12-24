@@ -91,13 +91,16 @@ export async function withChosenModel<T extends { text?: string; finishReason?: 
   limitMs: number,
   generate: (model: string, limits: CallLimits) => Promise<T>,
 ): Promise<{ result: T } & Choice> {
+  const asked = Date.now();
   const choice = await chosenModel();
+  // limitMs is for the whole answer: what the store and a failed try used is gone
+  const left = () => limitMs - (Date.now() - asked);
   const answered = (result: T, model: string, why: Why) => {
     console.info(LOG_LINE[tag], { model, why });
     return { result, model, why };
   };
   const builtIn = async (why: Why) =>
-    answered(await generate(MODEL, { timeout: limitMs }), MODEL, why);
+    answered(await generate(MODEL, { timeout: left() }), MODEL, why);
   if (choice.model === MODEL) return builtIn(choice.why);
   // another name in the store starts with a clean sheet
   if (watched.model !== choice.model) watched = { model: choice.model, misses: 0, until: 0 };

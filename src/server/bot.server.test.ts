@@ -314,9 +314,11 @@ describe("runBot", () => {
   });
 
   it("gives the model call a time limit", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); // the limit is what is left of 25 s
     reply("ok");
     await runBot([{ role: "user", content: "q" }]);
     expect(generateText.mock.calls[0][0].timeout).toBe(25_000);
+    vi.useRealTimers();
   });
 });
 

@@ -97,7 +97,12 @@ describe("withChosenModel", () => {
     return withChosenModel("bot", 25_000, generate);
   };
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
     forgetMisses();
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
@@ -130,7 +135,6 @@ describe("withChosenModel", () => {
       },
     ],
   ])("leaves the stored model alone for ten minutes after it twice %s", async (_how, miss) => {
-    vi.useFakeTimers({ toFake: ["Date"] });
     const generate = vi.fn((name: string) => (name === MODEL ? Promise.resolve(good) : miss()));
     const asked = () => generate.mock.calls.filter(([name]) => name === NEWER).length;
     await ask(generate);
@@ -140,7 +144,20 @@ describe("withChosenModel", () => {
     vi.advanceTimersByTime(PAUSE_MS);
     await ask(generate);
     expect(asked()).toBe(3);
-    vi.useRealTimers();
+  });
+
+  it.each([
+    [25_000, 15_000],
+    [15_000, 9_000],
+  ])("keeps both tries together within %i ms", async (limit, share) => {
+    holds(NEWER);
+    const generate = vi.fn((name: string, limits: { timeout: number }) => {
+      if (name === MODEL) return Promise.resolve(good);
+      vi.advanceTimersByTime(limits.timeout); // the stored model hangs until its limit
+      return Promise.reject(refusal);
+    });
+    await withChosenModel("bot", limit, generate);
+    expect(generate.mock.calls.map(([, limits]) => limits.timeout)).toEqual([share, limit - share]);
   });
 
   it("forgets a single miss after a good answer, and all of them for another name", async () => {
