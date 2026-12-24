@@ -430,6 +430,17 @@ html:has(.rd) :is(a, button, label) * {
   line-height: calc(var(--rd-lead) - 0.08);
 }
 
+/* a warning: a frame and the size of the text, so it is taken for what it is */
+.rd-warning {
+  padding: var(--rd-gap);
+  border: 2px solid var(--rd-accent);
+  background: var(--rd-tint);
+}
+.rd-warning p {
+  font-size: 1em;
+  line-height: var(--rd-lead);
+}
+
 /* lists */
 .rd-list ul,
 .rd-list ol {

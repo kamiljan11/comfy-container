@@ -56,7 +56,10 @@ export function BlockView({
       return <ListView block={block} plate={plate} level={level} id={id} />;
     case "idea":
       return (
-        <section className="rd-idea">
+        // a warning beside an advice that can harm (`tone`) must not look like the key idea of a chapter
+        <section
+          className={"tone" in block && block.tone === "warning" ? "rd-idea rd-warning" : "rd-idea"}
+        >
           <h2 className="rd-label">
             <Inline text={block.title} heading />
           </h2>

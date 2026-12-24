@@ -30,6 +30,11 @@ for an easier way to read on small screens, with the author's words untouched.
 - Text size, spacing, typeface, colours and the place stay in `localStorage` (`src/lib/reader/storage.ts`), nothing is sent.
   An inline script sets the look before the first paint.
 - The place is the number of a paragraph (`#b12`), not pixels, so it survives another text size and can be shared.
+- `kamiljan.com/#beyond`, the address printed in the books and on cards, leads to `/ksiazki`: an inline script in the head
+  of the home page (`src/lib/reader/anchor.ts`), because a server never sees what follows the `#`.
+- The reader's last page also has the list of exercises, the picture credits and the imprint (`places.ts`, `imprint.ts`).
+  The words of a drawing that the chapter repeats are left out by the list of the PDF
+  (`scripts/books/pdf/plate-words.mjs`), in `readerPages`, so the EPUB follows.
 - The EPUB is written by `scripts/books/epub/` without new packages and checked by our own `check.py`.
 - The flipbook stays for windows of 900 px and more and loads only on a click.
 

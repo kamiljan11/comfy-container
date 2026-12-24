@@ -186,7 +186,7 @@ test("on a phone the books open as text, not as pictures of pages", async ({ pag
     .getByRole("link", { name: /^Czytaj/ })
     .first()
     .tap();
-  await expect(page.locator(".rd-body")).toContainText("I'm Kamil Jan");
+  await expect(page.locator(".rd-body")).toContainText("I’m Kamil Jan");
 });
 
 test("the contact portrait network does not block scrolling on a phone", async ({ page }) => {
