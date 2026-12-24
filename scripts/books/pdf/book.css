@@ -29,6 +29,22 @@ main {
   break-after: page;
   background: var(--paper);
 }
+/* The page as it is cut. In the print file the sheet is 3 mm larger on every side. */
+.trim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 210mm;
+}
+.print .page {
+  width: calc(560px + 6mm);
+  height: 816px;
+}
+.print .trim {
+  left: 3mm;
+  top: 3mm;
+}
 .page:last-child {
   break-after: auto;
 }
@@ -68,6 +84,7 @@ blockquote {
   position: absolute;
   left: 0;
   width: 109mm;
+  color: inherit;
 }
 .sig {
   position: absolute;
@@ -110,6 +127,26 @@ a {
 .t-caption {
   font: italic 400 11.2px/15px var(--face-text);
   color: var(--ink-soft);
+}
+.t-credit {
+  font: 400 10.8px/15px var(--face-text);
+  color: var(--ink-soft);
+}
+.t-index {
+  font: 400 11.4px/15.5px var(--face-text);
+  color: var(--ink);
+}
+.t-index.soft {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.t-index-head {
+  font: 600 15.5px/18px var(--face-display);
+  color: var(--gold-ink);
+}
+.t-index a,
+.t-credit a {
+  color: inherit;
 }
 .t-link {
   font: italic 400 12px/18px var(--face-text);
@@ -191,16 +228,16 @@ a {
 }
 .front sup {
   position: absolute;
-  margin-left: 0.02em;
-  font-size: 0.5em;
+  margin-left: 0.01em;
+  font-size: 0.66em;
   line-height: 0;
-  vertical-align: 0.5em;
+  vertical-align: 0.36em;
   letter-spacing: 0;
   font-variant-numeric: lining-nums;
 }
 .front .edition {
-  margin-top: 3mm;
-  font: italic 500 7.2mm/1.2 var(--face-display);
+  margin-top: 2.6mm;
+  font: italic 600 9mm/1.2 var(--face-display);
   color: #f0d9a8;
 }
 .front .goals p {
@@ -248,6 +285,9 @@ a {
   font-family: var(--face-display);
   font-weight: 600;
   color: #f6ecd8;
+}
+.d-caps {
+  text-transform: uppercase;
 }
 .d-words strong {
   color: var(--gold-night);
@@ -301,8 +341,8 @@ a {
 }
 .band {
   position: absolute;
-  left: -80px;
-  width: 580px;
+  left: -110px;
+  width: 800px;
   background: #f3ebd8;
 }
 .head,
@@ -320,4 +360,31 @@ a {
 .folio {
   bottom: 9.6mm;
   font-style: normal;
+}
+
+/* The text face is set without ligatures, the display face with them (see typeset.js). The
+   rules stand last: every `font:` above sets the ligatures back to normal. */
+.ln,
+.head,
+.folio {
+  font-variant-ligatures: none;
+}
+.ln.t-h3,
+.ln.t-h4,
+.ln.t-label,
+.ln.t-opener,
+.ln.t-idea,
+.ln.t-quote,
+.ln.t-word,
+.ln.t-num,
+.ln.t-num-small,
+.ln.t-index-head,
+.ln.d-edition,
+.ln.d-gold,
+.ln.d-gold-ink,
+.ln.d-half,
+.ln.d-title,
+.ln.d-author,
+.ln.d-cream {
+  font-variant-ligatures: normal;
 }

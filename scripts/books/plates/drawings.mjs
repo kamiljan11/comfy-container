@@ -69,60 +69,62 @@ function risen(s, x, y, r, horizon, color, mm) {
   return s.stroke(arc(x, y, r, Math.PI - a, TAU + a), color, mm);
 }
 
-/** A rising helix: five turns, each wider than the one below, opening to the light. */
+/** A rising helix: five turns, each wider than the one below, and above the last one the light. */
 export function levels(s, g) {
   const { cx, cy, R } = g;
   const turns = 5;
-  const bottom = cy + R * 1.04;
-  const top = cy - R * 0.5;
+  const bottom = cy + R * 1.02;
+  const top = cy - R * 0.3;
+  const crown = cy - R * 0.72;
+  const flat = 0.17;
   const at = (turn, k = 1) => {
     const p = turn / turns;
     const a = Math.PI + turn * TAU;
-    const w = R * (0.1 + 0.95 * p ** 1.35) * k;
-    const y = bottom + (top - bottom) * p ** 0.95;
-    return [cx + w * Math.cos(a), y - w * 0.27 * Math.sin(a)];
+    const w = R * (0.3 + 0.66 * p ** 1.1) * k;
+    const y = bottom + (top - bottom) * p;
+    return [cx + w * Math.cos(a), y - w * flat * Math.sin(a)];
   };
   // Short pieces, so that a strand grows dim on the far side and bright on the near one.
   const piece = 1 / 8;
   const near = (turn) => 0.5 + 0.5 * Math.sin(TAU * (turn + piece / 2));
   const pieces = range(turns * 8, (i) => i * piece).sort((a, b) => near(a) - near(b));
   for (const turn of pieces) {
-    const tone = (0.2 + 0.8 * near(turn)) * (0.7 + (0.3 * turn) / turns);
+    const tone = (0.22 + 0.78 * near(turn)) * (0.7 + (0.3 * turn) / turns);
     for (let j = 7; j >= 0; j--) {
-      if (turn + piece > turns - 0.25 - j * 0.09) continue;
       const pts = range(5, (_, q) => at(turn + q * piece, 1 - j * 0.05));
       s.stroke(curve(pts), onNight(tone * (1 - j * 0.08)), j ? 0.2 : 0.3 + 0.22 * near(turn));
     }
   }
-  // The outer strand alone leaves the others and winds into the light.
-  const crown = cy - R * 0.98;
-  const last = range(29, (_, t) => {
-    const [x, y] = at(turns - 0.25 + t * 1.1, (1 - t) ** 0.9);
-    return [x, y + (crown - y) * t ** 1.5];
-  });
-  s.stroke(curve(last), onNight(0.6), 0.26);
+  // The whole bundle turns once more, inward and upward, and ends in the light.
+  for (let j = 7; j >= 0; j--) {
+    const reach = 1 - j * 0.07;
+    const pts = range(25, (_, t) => {
+      const u = t * reach;
+      const [x, y] = at(turns + u * 0.75, (1 - j * 0.05) * (1 - u) ** 0.8);
+      return [x, y + (crown - y) * u ** 1.6];
+    });
+    s.stroke(curve(pts), onNight(0.62 - j * 0.05), j ? 0.2 : 0.3);
+  }
   for (let t = 0; t < turns; t++) s.dot(...at(t + 0.25), 0.8 + t * 0.16, light);
-  s.light(cx, crown, R * 0.08, { halo: 6, step: R * 0.042 });
+  s.light(cx, crown, R * 0.08, { halo: 5, step: R * 0.03 });
   stars(s, g, 11, 34, 1.2);
 }
 
-/** The summit touches the light; the lines of the mountain run on under the ground as roots. */
+/** For a moment the summit touches the light: one line of the mountain reaches it. */
 export function peak(s, g) {
   const { cx, cy, R, W } = g;
-  const summit = cy - R * 0.4;
-  const ground = cy + R * 0.42;
-  const sun = R * 0.36;
-  const sy = summit - R * 0.08;
-  for (let i = 11; i >= 1; i--)
-    risen(s, cx, sy, sun + i * R * 0.042 * (1 + i * 0.05), ground, onNight(0.68 - i * 0.05), 0.17);
-  s.fill(ring(cx, sy, sun), gold);
-  s.fill(ring(cx, sy, sun * 0.84), mix(gold, light, 0.6));
+  const summit = cy - R * 0.36;
+  const ground = cy + R * 0.82;
+  const glow = R * 0.15;
+  const ly = summit - glow;
+  for (let i = 9; i >= 1; i--)
+    s.stroke(ring(cx, ly, glow + i * R * 0.036 * (1 + i * 0.05)), onNight(0.7 - i * 0.06), 0.17);
   // Two flanks: steep under the summit, long at the foot, with shoulders that differ.
   const flank = (side, t) => {
-    const wide = R * (side < 0 ? 1.12 : 1.2);
-    const shoulder = Math.sin(t * (side < 0 ? 9.5 : 11.5)) * 0.035 * Math.sin(Math.PI * t);
+    const wide = R * (side < 0 ? 1.16 : 1.26);
+    const shoulder = Math.sin(t * (side < 0 ? 9.5 : 11.5)) * 0.03 * Math.sin(Math.PI * t);
     return [
-      cx + side * wide * (0.42 * t + 0.58 * t ** 2.1),
+      cx + side * wide * (0.34 * t + 0.66 * t ** 2.3),
       summit + (ground - summit) * Math.min(1, t + shoulder),
     ];
   };
@@ -130,19 +132,24 @@ export function peak(s, g) {
   const right = range(31, (_, t) => flank(1, t));
   s.fill(line([...left.toReversed(), ...right], true), deep);
   const lines = 15;
-  const feet = [];
   for (let i = 0; i < lines; i++) {
     const v = (2 * i) / (lines - 1) - 1;
+    if (v === 0) continue;
     const pts = range(19, (_, t) => {
       const edge = flank(v < 0 ? -1 : 1, t);
       const share = Math.abs(v) ** (1.15 - 0.15 * t);
       const drift = Math.sin(t * 7 + i * 1.7) * R * 0.014 * Math.sin(Math.PI * t) * (1 - v * v);
       return [cx + (edge[0] - cx) * share + drift, edge[1]];
     });
-    s.stroke(curve(pts), mix(deep, gold, v > 0.05 ? 0.42 : 0.95), 0.27);
-    feet.push([pts.at(-1)[0], v]);
+    s.stroke(curve(pts), mix(deep, gold, v > 0 ? 0.36 : 0.8), 0.25);
   }
   s.stroke(curve([...left.toReversed(), ...right.slice(1)]), gold, 0.34);
+  // The one line that goes all the way up.
+  const ridge = range(13, (_, t) => [
+    cx + Math.sin(t * 6) * R * 0.012 * (1 - t),
+    ground + (summit - ground) * t,
+  ]);
+  s.stroke(curve(ridge), light, 0.42);
   s.stroke(
     line([
       [0, ground],
@@ -151,31 +158,22 @@ export function peak(s, g) {
     onNight(0.55),
     0.2,
   );
-  const rnd = seeded(9);
-  const root = (x, y, angle, length, depth) => {
-    const bend = (rnd() - 0.5) * 0.5;
-    const pts = range(5, (_, t) => [
-      x + Math.sin(angle + bend * t) * length * t,
-      y + Math.cos(angle + bend * t) * length * t,
-    ]);
-    s.stroke(curve(pts), onNight(0.95 - depth * 0.17), 0.5 - depth * 0.1);
-    if (depth === 3) return;
-    const [ex, ey] = pts.at(-1);
-    const fork = 0.24 + rnd() * 0.16;
-    for (const way of [1, -1])
-      root(ex, ey, (angle + bend) * 0.94 + way * fork, length * (0.66 + rnd() * 0.16), depth + 1);
-  };
-  for (const [x, v] of feet.filter((_, i) => i % 2 === 1))
-    root(x, ground, v * 0.62, R * (0.27 - 0.08 * Math.abs(v)), 0);
-  stars(s, { ...g, cy: sy, R: R * 0.95, floor: ground - 4 }, 23, 26, 1);
+  s.fill(ring(cx, ly, glow), gold);
+  s.fill(ring(cx, ly, glow * 0.66), light);
+  stars(s, { ...g, cy: ly, R: R * 0.8, floor: ground - 6 }, 23, 26, 1);
 }
 
 /** The veil of the visible world parts, and behind it there is depth. */
 export function spirituality(s, g) {
   const { cx, cy, R, W, H, floor } = g;
   const tall = R * 1.12;
-  const open = (y) =>
-    Math.abs(y - cy) < tall ? R * 0.62 * Math.cos((Math.PI * (y - cy)) / (2 * tall)) ** 1.7 : 0;
+  // Above the words the opening closes a little sooner, so that its point stays inside the veil.
+  const open = (y) => {
+    const half = y < cy || floor === H ? tall : R * 0.98;
+    return Math.abs(y - cy) < half
+      ? R * 0.62 * Math.cos((Math.PI * (y - cy)) / (2 * half)) ** 1.7
+      : 0;
+  };
   const reach = W / 2 + 6;
   const ys = range(41, (_, t) => cy - tall + 2 * tall * t);
   const shape = [
@@ -191,18 +189,34 @@ export function spirituality(s, g) {
     if (Math.hypot(x - cx, y - cy) > R * 0.27) s.dot(x, y, rnd() < 0.15 ? 0.34 : 0.16, tone);
   }
   const n = 27;
+  const faded = [];
   for (const side of [-1, 1]) {
     for (let i = 0; i < n; i++) {
       const d = (reach * (i + 0.35)) / n;
-      const hem =
-        floor === H ? H : Math.min(floor, cy + R * (1.06 - 0.06 * Math.cos((d / reach) * 9)));
-      const pts = range(27, (_, t) => {
-        const w = open(hem * t);
-        return [cx + side * (w + (d * (reach - w)) / reach), hem * t];
-      });
-      s.stroke(curve(pts), onNight(0.95 - 0.72 * (i / n) ** 0.6), i ? 0.2 : 0.38);
+      const tone = 0.95 - 0.72 * (i / n) ** 0.6;
+      const strand = (from, to, steps) =>
+        range(steps, (_, t) => {
+          const y = from + (to - from) * t;
+          const w = open(y);
+          return [cx + side * (w + (d * (reach - w)) / reach), y];
+        });
+      if (floor === H) {
+        s.stroke(curve(strand(0, H, 27)), onNight(tone), i ? 0.2 : 0.38);
+        continue;
+      }
+      // On the page the veil does not end in a cut: every thread grows dim in six short steps.
+      const calm = cy + R * 0.7;
+      s.stroke(curve(strand(0, calm, 19)), onNight(tone), i ? 0.2 : 0.38);
+      const step = (floor - calm) / 6;
+      for (let k = 0; k < 6; k++) {
+        // Few tones, so that threads of one tone are written as one path.
+        const dim = Math.round(tone * (1 - (k + 1) / 7) * 16);
+        const piece = strand(calm + k * step, calm + (k + 1) * step, 3);
+        faded[dim] = (faded[dim] ?? "") + curve(piece);
+      }
     }
   }
+  faded.forEach((d, dim) => d && s.stroke(d, onNight(dim / 16), 0.2));
   s.light(cx, cy, R * 0.1, { halo: 6, step: R * 0.03, ground: deep });
 }
 
@@ -340,59 +354,44 @@ export function happiness(s, g) {
   }
 }
 
-/** A plain bowl, eight rings high, that holds the light: the sacred in a thing of every day. */
+/** A plain bowl of water with one gold rim. The light above is mirrored in it; eight rings, one for each principle, go out from the mirror. */
 export function practical(s, g) {
   const { cx, cy, R } = g;
-  const rim = cy + R * 0.08;
-  const tilt = 0.2;
-  const wide = R * 0.84;
-  const tall = R * 0.72;
-  const radius = (t) => wide * (0.3 + 0.7 * Math.sqrt(Math.max(0, 1 - (t * 0.94) ** 2.6)));
-  const body = range(25, (_, t) => [radius(t), rim + tall * t]);
-  const foot = radius(1);
-  for (let i = 0; i < 5; i++) {
-    const r = wide * (0.62 + i * 0.2);
-    s.stroke(ring(cx, rim + tall + foot * tilt, r, r * tilt), tealOn(0.62 - i * 0.11), 0.2);
-  }
-  // Where on a round the edge of the bowl lies, as the eye sees it from a little above.
-  const touch = (t) => {
-    const slope = (radius(Math.min(1, t + 0.005)) - radius(Math.max(0, t - 0.005))) / (tall * 0.01);
-    return Math.asin(Math.min(0.98, -tilt * slope * (t < 1 && t > 0 ? 1 : 2)));
-  };
-  const outline = (side) =>
-    range(40, (_, t) => {
-      const r = radius(t);
-      return [cx + side * r * Math.cos(touch(t)), rim + tall * t + r * tilt * Math.sin(touch(t))];
+  const rim = cy + R * 0.3;
+  const wide = R * 0.9;
+  const tilt = 0.25;
+  const tall = R * 0.62;
+  const foot = wide * 0.36;
+  const clay = mix(deep, teal, 0.3);
+  // The wall of the bowl from the rim down to the foot, as a potter throws it: full, then drawn in.
+  const wall = (side) =>
+    range(25, (_, t) => {
+      const r = foot + (wide - foot) * Math.cos((t * Math.PI) / 2) ** 0.62;
+      return [cx + side * r, rim + tall * t];
     });
-  s.fill(ring(cx, rim + tall, foot, foot * tilt), deep);
-  s.fill(line([...outline(-1), ...outline(1).toReversed()], true), deep);
-  for (let i = 1; i < 24; i++) {
-    const a = (Math.PI * i) / 24;
-    const pts = body
-      .filter((_, k) => k % 2 === 0)
-      .map(([r, y]) => [cx - r * Math.cos(a), y + r * tilt * Math.sin(a)]);
-    s.stroke(curve(pts), mix(deep, gold, 0.3), 0.15);
+  const base = rim + tall;
+  const under = range(17, (_, t) => [
+    cx - foot * Math.cos(Math.PI * t),
+    base + foot * tilt * Math.sin(Math.PI * t),
+  ]);
+  s.fill(ring(cx, base + foot * tilt * 0.9, wide * 0.92, wide * 0.092), mix(night, deep, 0.55));
+  s.stroke(ring(cx, base + foot * tilt * 0.9, wide * 1.22, wide * 0.122), tealOn(0.34), 0.18);
+  s.fill(line([...wall(-1), ...under, ...wall(1).toReversed()], true), clay);
+  // The inside of the wall, and the water a little below the rim.
+  s.fill(ring(cx, rim, wide, wide * tilt), mix(night, deep, 0.75));
+  const level = rim + wide * tilt * 0.13;
+  const water = wide * 0.93;
+  s.fill(ring(cx, level, water, water * tilt * 0.93), night);
+  for (let i = 8; i >= 1; i--) {
+    const r = water * 0.96 * (i / 8) ** 0.85;
+    s.stroke(ring(cx, level, r, r * tilt * 0.93), onNight(0.92 - i * 0.085), 0.2);
   }
-  for (let k = 1; k <= 8; k++) {
-    const t = (k / 8) ** 1.1;
-    s.stroke(
-      arc(cx, rim + tall * t, radius(t), Math.PI - touch(t), touch(t), radius(t) * tilt),
-      mix(deep, gold, 0.95 - k * 0.05),
-      0.26,
-    );
-  }
-  s.stroke(curve(outline(-1)) + curve(outline(1)), gold, 0.3);
-  s.fill(ring(cx, rim, wide, wide * tilt), night);
-  for (let i = 1; i <= 7; i++) {
-    const r = wide * 0.94 * (i / 7) ** 0.9;
-    s.stroke(ring(cx, rim + R * 0.012, r, r * tilt), onNight(1 - i * 0.1), 0.2);
-  }
-  s.stroke(ring(cx, rim, wide, wide * tilt), gold, 0.5);
-  s.fill(ring(cx, rim + R * 0.012, R * 0.075, R * 0.021), light);
-  s.light(cx, cy - R * 0.56, R * 0.12, { halo: 7, step: R * 0.036 });
+  s.fill(ring(cx, level, R * 0.07, R * 0.07 * tilt), light);
+  s.stroke(ring(cx, rim, wide, wide * tilt), gold, 0.62);
+  s.light(cx, cy - R * 0.6, R * 0.11, { halo: 6, step: R * 0.034 });
 }
 
-/** One way in, no crossroads: the oldest labyrinth, seven rounds, eight marks on the way. */
+/** One way in, no crossroads: the oldest labyrinth. Seven rounds, and on each of them one mark: the seven practices. */
 export function path(s, g) {
   const { cx, cy, R } = g;
   const gap = R * 0.117;
@@ -434,13 +433,9 @@ export function path(s, g) {
   s.stroke(curve(pts), gold, R * 0.05);
   s.stroke(curve(pts), deep, R * 0.035);
   s.stroke(curve(pts), mix(deep, gold, 0.5), 0.18);
-  const lengths = [0];
-  pts
-    .slice(1)
-    .forEach(([x, y], i) => lengths.push(lengths[i] + Math.hypot(x - pts[i][0], y - pts[i][1])));
-  for (let m = 0; m < 8; m++) {
-    const target = lengths.at(-1) * (0.03 + (0.9 * m) / 7);
-    s.dot(...pts[lengths.findIndex((l) => l >= target)], R * 0.027, light);
+  for (let c = 1; c <= 7; c++) {
+    s.fill(ring(cx, cy - radius(c), R * 0.04), deep);
+    s.fill(ring(cx, cy - radius(c), R * 0.024), light);
   }
   s.light(cx, cy, R * 0.055, { halo: 1, step: R * 0.03, ground: deep });
 }
@@ -464,9 +459,9 @@ export function activation(s, g) {
     s.stroke(ring(cx, cy, r), onNight(0.62 - k * 0.04), 0.24);
     for (const d of days) {
       const [x, y] = polar(cx, cy, r, day(d));
-      s.fill(ring(x, y, R * 0.052), night);
-      s.stroke(ring(x, y, R * 0.036), gold, 0.3);
-      s.fill(ring(x, y, R * 0.022), days.length < 3 ? light : gold);
+      s.fill(ring(x, y, R * 0.044), night);
+      s.stroke(ring(x, y, R * 0.03), gold, 0.28);
+      s.fill(ring(x, y, R * 0.017), days.length < 3 ? light : gold);
     }
   });
   s.light(cx, cy, R * 0.09, { halo: 4, step: R * 0.03, ground: deep });
@@ -503,10 +498,9 @@ export function mindset(s, g) {
         [cx - lens(y), y],
         [cx + lens(y), bend(y)],
       ]),
-      mix(deep, gold, 0.6),
-      0.26,
+      mix(deep, gold, 0.42),
+      0.2,
     );
-  for (const k of [-0.66, -0.33, 0.33, 0.66]) s.stroke(curve(side(k)), mix(deep, gold, 0.4), 0.16);
   for (const k of [-1, 1]) s.stroke(curve(side(k)), gold, 0.46);
   s.light(...focus, R * 0.075, { halo: 5, step: R * 0.036 });
 }
@@ -539,13 +533,15 @@ export function best(s, g) {
 /** Morning and evening stand on one horizon; day goes over it, night goes under it. */
 export function formal(s, g) {
   const { cx, cy, R, W } = g;
-  const y = cy + R * 0.06;
+  const y = cy + R * 0.04;
+  const orb = R * 0.16;
+  const span = R * 0.82;
   for (let i = 0; i < 9; i++) {
-    const r = R * (0.98 - i * 0.052);
-    s.stroke(arc(cx, y, r, Math.PI, TAU), onNight(1 - i * 0.075), 0.32 - i * 0.012);
-
-    for (let k = 1; k < 48; k++)
-      s.dot(...polar(cx, y, r, (Math.PI * k) / 48), 0.24, tealOn(0.98 - i * 0.07));
+    const r = span + R * (0.2 - i * 0.05);
+    s.stroke(arc(cx, y, r, Math.PI, TAU), onNight(1 - i * 0.07), 0.36 - i * 0.014);
+    const dots = Math.round(r * 1.25);
+    for (let k = 1; k < dots; k++)
+      s.dot(...polar(cx, y, r, (Math.PI * k) / dots), 0.27, tealOn(1 - i * 0.06));
   }
   s.stroke(
     line([
@@ -555,16 +551,16 @@ export function formal(s, g) {
     onNight(0.75),
     0.26,
   );
-  const orb = R * 0.15;
-  const [east, west] = [cx - R * 0.772, cx + R * 0.772];
-  for (const x of [east, west]) {
-    s.fill(ring(x, y, orb * 1.75), night);
-    s.stroke(ring(x, y, orb * 1.42), x === east ? gold : tealOn(1), 0.24);
-  }
+  const [east, west] = [cx - span, cx + span];
+  for (const x of [east, west]) s.fill(ring(x, y, orb * 1.9), night);
+  // Morning: the full light. Evening: the same circle, empty, with a thin lit edge towards the day.
+  s.stroke(ring(east, y, orb * 1.48), gold, 0.26);
   s.fill(ring(east, y, orb), gold);
   s.fill(ring(east, y, orb * 0.7), light);
-  s.fill(ring(west, y, orb), mix(night, light, 0.85));
-  s.fill(ring(west - orb * 0.42, y - orb * 0.16, orb * 0.86), night);
+  s.stroke(ring(west, y, orb * 1.48), tealOn(1), 0.26);
+  s.fill(ring(west, y, orb), mix(night, light, 0.88));
+  s.fill(ring(west + orb * 0.3, y, orb * 0.92), night);
+  s.stroke(ring(west, y, orb), mix(night, light, 0.5), 0.2);
 }
 
 /** Five drops fall on one water; their rings meet. */
@@ -572,42 +568,59 @@ export function micro(s, g) {
   const { cx, cy, R } = g;
   const drops = range(5, (i) => polar(cx, cy, R * 0.56, (i / 5) * TAU - Math.PI / 2));
   for (const [x, y] of drops) {
-    for (let k = 10; k >= 1; k--)
-      s.stroke(ring(x, y, R * (0.05 + k * 0.047)), onNight(0.98 - k * 0.062), 0.22);
+    for (let k = 8; k >= 1; k--)
+      s.stroke(ring(x, y, R * (0.05 + k * 0.058)), onNight(1 - k * 0.07), 0.27 - k * 0.008);
   }
   for (const [x, y] of drops) {
-    s.fill(ring(x, y, R * 0.052), night);
-    s.fill(ring(x, y, R * 0.034), light);
+    s.fill(ring(x, y, R * 0.06), night);
+    s.fill(ring(x, y, R * 0.04), light);
   }
-  s.light(cx, cy, R * 0.075, { halo: 1, step: R * 0.025 });
+  s.light(cx, cy, R * 0.07, { halo: 1, step: R * 0.025 });
 }
 
-/** A winding stair seen from above; every step goes further in. */
+/** A shell cut open: one smooth spiral, and chamber after chamber the way goes further in, to the light. */
 export function reflection(s, g) {
   const { cx, cy, R } = g;
-  const perTurn = 20;
-  const steps = 58;
-  const radius = (i) => R * 1.08 * 0.9685 ** i;
-  const angle = (i) => (i / perTurn) * TAU - Math.PI * 0.62;
-  for (let i = 0; i < steps; i++) {
-    const [r, a, b] = [radius(i), angle(i), angle(i + 1)];
-    const lit = 0.5 + 0.5 * Math.cos((a + b) / 2 + 0.9);
-    const inward = i / steps;
-    const outer = range(6, (_, t) => polar(cx, cy, r, a + (b - a) * t));
-    const stone = mix(night, deep, 0.35 + 0.65 * lit);
-    s.fill(
-      line([...outer, [cx, cy]], true),
-      mix(stone, gold, 0.72 * inward ** 1.3 * (0.35 + 0.65 * lit) + (i % 2) * 0.035),
-    );
-    s.stroke(curve(outer), onNight(0.7 + 0.3 * inward), 0.3);
-    s.stroke(
-      line([outer[0], polar(cx, cy, Math.max(R * 0.13, radius(i + perTurn)), a)]),
-      onNight(0.4 + 0.45 * inward),
-      0.2,
-    );
+  const perTurn = 10;
+  const turns = 2.9;
+  const grow = Math.log(2.75) / TAU;
+  const last = turns * TAU;
+  const raw = (a, k = 1) => {
+    const r = k * Math.exp(grow * (a - last));
+    return [r * Math.cos(a - 0.5), r * Math.sin(a - 0.5)];
+  };
+  // The shell is placed by its outline, not by its pole, so that it sits in the middle of the stage.
+  const rim = range(121, (_, t) => raw(last - TAU + TAU * t));
+  const xs = rim.map((p) => p[0]);
+  const ys = rim.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const scale = (2 * R) / Math.max(x1 - x0, y1 - y0);
+  const at = (a, k = 1) => {
+    const [x, y] = raw(a, k);
+    return [cx + (x - (x0 + x1) / 2) * scale, cy + (y - (y0 + y1) / 2) * scale];
+  };
+  const pole = at(0, 0);
+  const bow = (p, back, q) =>
+    range(9, (_, t) => [
+      (1 - t) ** 2 * p[0] + 2 * t * (1 - t) * back[0] + t * t * q[0],
+      (1 - t) ** 2 * p[1] + 2 * t * (1 - t) * back[1] + t * t * q[1],
+    ]);
+  const mouth = bow(at(last), at(last - 0.2, 0.7), at(last - TAU));
+  s.fill(line([...range(121, (_, t) => at(last - TAU + TAU * t)), ...mouth], true), deep);
+  // Chamber walls: each one a bow from the outer whorl to the whorl inside it, hollow towards the mouth.
+  const first = 0.55 * TAU;
+  const chambers = Math.floor(((last - first) / TAU) * perTurn);
+  for (let k = 1; k <= chambers; k++) {
+    const a = last - (k * TAU) / perTurn;
+    const inward = k / chambers;
+    const [p, q] = [at(a), a - TAU > first ? at(a - TAU) : at(a, 0.2)];
+    const back = at(a - 0.42, 0.66);
+    s.stroke(curve(bow(p, back, q)), mix(deep, gold, 0.42 + 0.5 * inward), 0.2 + 0.1 * inward);
   }
-  s.fill(ring(cx, cy, R * 0.19), night);
-  s.light(cx, cy, R * 0.085, { halo: 2, step: R * 0.028 });
+  const spiral = range(Math.round(turns * 40) + 1, (_, t) => at(first + (last - first) * t));
+  s.stroke(curve(spiral), gold, 0.5);
+  s.stroke(curve(mouth), gold, 0.5);
+  s.light(...pole, R * 0.06, { halo: 2, step: R * 0.024, ground: deep });
 }
 
 /** One trunk, five boughs and five roots; what is under the ground carries what is above. */
@@ -662,30 +675,34 @@ export function lifestyle(s, g) {
   );
 }
 
-/** Lines of a field that cannot be seen, drawn as if they could. */
+/** Still water. A drop of light has touched it, and the finest rings answer far out, past the edge of the page. */
 export function sensitivity(s, g) {
-  const { cx, cy, R } = g;
-  s.fill(ring(cx, cy, R * 0.34), deep);
-  for (let i = 14; i >= 0; i--) {
-    const size = R * (0.3 + 0.075 * i + 0.0085 * i * i);
-    for (const side of [-1, 1]) {
-      const pts = range(33, (_, t) => {
-        const a = Math.PI * (0.02 + 0.96 * t);
-        const r = size * Math.sin(a) ** 2;
-        return [cx + side * r * Math.sin(a) * 0.92, cy - r * Math.cos(a) * 0.98];
-      });
-      s.stroke(curve(pts), onNight(1 - i * 0.048), 0.36 - i * 0.012);
+  const { cx, cy, R, W, floor } = g;
+  const y = cy + R * 0.34;
+  const far = W * 0.72;
+  // As open as the room above the words allows: flat over a list, fuller on an open page.
+  const tilt = Math.min(0.3, (floor - 5 - y) / far);
+  const rnd = seeded(29);
+  for (let r = R * 0.2; r < far; r *= 1.31) {
+    const p = Math.min(1, r / far);
+    const tone = onNight(0.8 * (1 - p) ** 1.1 + 0.22);
+    const mm = 0.27 - 0.13 * p;
+    if (p < 0.62) {
+      s.stroke(ring(cx, y, r, r * tilt), tone, mm);
+      continue;
+    }
+    // Far out a ring is only heard in places.
+    let a = rnd() * TAU;
+    const stop = a + TAU;
+    while (a < stop) {
+      const len = (0.9 + rnd() * 1.3) * (1.5 - p);
+      s.stroke(arc(cx, y, r, a, Math.min(stop, a + len), r * tilt), tone, mm);
+      a += len + (0.1 + rnd() * 0.3) * p;
     }
   }
-  s.stroke(
-    line([
-      [cx, cy - R * 1.2],
-      [cx, cy + R * 1.1],
-    ]),
-    onNight(0.5),
-    0.2,
-  );
-  s.light(cx, cy, R * 0.07, { halo: 3, step: R * 0.026, ground: deep });
+  s.fill(ring(cx, y, R * 0.045, R * 0.045 * tilt), light);
+  s.light(cx, y - R * 0.5, R * 0.05, { halo: 3, step: R * 0.024 });
+  stars(s, { ...g, cx, cy: y - R * 0.5, R: R * 0.3, floor: y - R * 0.28 }, 5, 22, 1);
 }
 
 /** Two centres, one figure: what goes out from one goes round the other and comes back. */
@@ -804,13 +821,16 @@ export function partTwo(s, g) {
 /** Preface of the full book: single stars, and the figure that somebody saw in them. */
 export function preface(s, g) {
   const { cx, cy, R } = g;
-  const points = range(11, (i) => polar(cx, cy, R * 0.25 * 1.145 ** i, i * 0.86 + 0.9));
-  stars(s, { ...g, R: 0 }, 101, 130, 0);
-  s.stroke(line(points), onNight(0.6), 0.22);
+  const n = 12;
+  const points = range(n, (i) => polar(cx, cy, R * 0.3 * 1.135 ** i, i * 0.74 + 0.9));
+  stars(s, { ...g, R: 0 }, 101, 150, 0);
+  s.stroke(line([[cx, cy], ...points]), onNight(0.7), 0.34);
   points.forEach(([x, y], i) => {
-    s.fill(ring(x, y, 1.9), night);
-    if (i % 4 === 0) s.stroke(ring(x, y, 1.5), onNight(0.7), 0.2);
-    s.dot(x, y, 0.45 + (i % 3) * 0.17, light);
+    const big = i % 4 === 3;
+    s.fill(ring(x, y, big ? 2.6 : 1.9), night);
+    if (big) s.stroke(ring(x, y, 2.1), onNight(0.75), 0.24);
+    s.fill(ring(x, y, big ? 1.05 : 0.62 + (i % 3) * 0.14), big ? light : mix(gold, light, 0.5));
   });
-  s.light(cx, cy, R * 0.05, { halo: 2, step: R * 0.026 });
+  s.fill(ring(cx, cy, R * 0.16), night);
+  s.light(cx, cy, R * 0.065, { halo: 4, step: R * 0.026 });
 }

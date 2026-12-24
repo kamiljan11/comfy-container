@@ -1,0 +1,184 @@
+import type { Lang } from "../../i18n";
+import type { PageInfo } from "./pages";
+
+/** Words of the reader's own interface. The book itself is English and never passes through here. */
+export interface ReaderCopy {
+  shelf: string;
+  skip: string;
+  bar: string;
+  contents: string;
+  contentsOf: (book: string) => string;
+  look: string;
+  close: string;
+  chapter: (n: number) => string;
+  part: (n: number) => string;
+  front: string;
+  back: string;
+  minutes: (n: number) => string;
+  left: (n: number) => string;
+  ofBook: (percent: number) => string;
+  about: (n: number) => string;
+  end: string;
+  next: string;
+  previous: string;
+  start: string;
+  goOn: string;
+  again: string;
+  stopped: string;
+  here: string;
+  read: string;
+  size: string;
+  smaller: string;
+  larger: string;
+  sizeNow: (percent: number) => string;
+  spacing: string;
+  spacings: { tight: string; normal: string; loose: string };
+  face: string;
+  faces: { serif: string; plain: string };
+  theme: string;
+  themes: { auto: string; day: string; sepia: string; night: string };
+  reset: string;
+  language: string;
+  files: string;
+  epub: string;
+  epubFor: string;
+  pdf: string;
+  pdfFor: string;
+  search: string;
+  searchFor: string;
+  found: (n: number) => string;
+  searchFailed: string;
+}
+
+const PARTS_EN = ["one", "two", "three", "four", "five", "six"];
+const PARTS_PL = ["pierwsza", "druga", "trzecia", "czwarta", "piąta", "szósta"];
+
+/** "1 godz. 15 min" / "1 h 15 min": from an hour up in quarters, a guess to the minute is no use. */
+function long(n: number, h: string): string {
+  if (n < 55) return `${n} min`;
+  const quarters = Math.round(n / 15) * 15;
+  const rest = quarters % 60;
+  return `${Math.floor(quarters / 60)} ${h}${rest ? ` ${rest} min` : ""}`;
+}
+
+export const READER_COPY: Record<Lang, ReaderCopy> = {
+  en: {
+    shelf: "Books",
+    skip: "Skip to the text",
+    bar: "Reading tools",
+    contents: "Contents",
+    contentsOf: (b) => `Contents: ${b}`,
+    look: "Text and colours",
+    close: "Close",
+    chapter: (n) => `Chapter ${n}`,
+    part: (n) => `Part ${PARTS_EN[n - 1] ?? n}`,
+    front: "Opening pages",
+    back: "After the last chapter",
+    minutes: (n) => `${n} min`,
+    left: (n) => `${n} min left in this chapter`,
+    ofBook: (p) => `${p}% of the book`,
+    about: (n) => `about ${long(n, "h")} of reading`,
+    end: "End of the chapter",
+    next: "Next",
+    previous: "Previous",
+    start: "Start reading",
+    goOn: "Continue where you stopped",
+    again: "Read again from the start",
+    stopped: "You stopped here",
+    here: "You are here",
+    read: "Read",
+    size: "Text size",
+    smaller: "Smaller text",
+    larger: "Larger text",
+    sizeNow: (p) => `${p}%`,
+    spacing: "Line spacing",
+    spacings: { tight: "Tight", normal: "Normal", loose: "Loose" },
+    face: "Typeface",
+    faces: { serif: "Book", plain: "Plain" },
+    theme: "Colours",
+    themes: { auto: "Like the device", day: "Day", sepia: "Sepia", night: "Night" },
+    reset: "Back to the defaults",
+    language: "Język: polski",
+    files: "Take the book with you",
+    epub: "EPUB",
+    epubFor: "for a phone or an e-reader",
+    pdf: "PDF",
+    pdfFor: "for a computer and print",
+    search: "Search",
+    searchFor: "Find a word in the book",
+    searchFailed: "The search did not answer. Try again in a moment.",
+    found: (n) => (n === 0 ? "Nothing found" : n === 1 ? "1 place" : `${n} places`),
+  },
+  pl: {
+    shelf: "Książki",
+    skip: "Przejdź do tekstu",
+    bar: "Narzędzia czytania",
+    contents: "Spis treści",
+    contentsOf: (b) => `Spis treści: ${b}`,
+    look: "Tekst i kolory",
+    close: "Zamknij",
+    chapter: (n) => `Rozdział ${n}`,
+    part: (n) => `Część ${PARTS_PL[n - 1] ?? n}`,
+    front: "Strony początkowe",
+    back: "Po ostatnim rozdziale",
+    minutes: (n) => `${n} min`,
+    left: (n) => `${n} min do końca rozdziału`,
+    ofBook: (p) => `${p}% książki`,
+    about: (n) => `około ${long(n, "godz.")} czytania`,
+    end: "Koniec rozdziału",
+    next: "Następny",
+    previous: "Poprzedni",
+    start: "Zacznij czytać",
+    goOn: "Czytaj dalej",
+    again: "Czytaj jeszcze raz od początku",
+    stopped: "Ostatnio tutaj",
+    here: "Jesteś tutaj",
+    read: "Czytaj",
+    size: "Wielkość tekstu",
+    smaller: "Mniejszy tekst",
+    larger: "Większy tekst",
+    sizeNow: (p) => `${p}%`,
+    spacing: "Odstępy między wierszami",
+    spacings: { tight: "Ciasno", normal: "Zwykle", loose: "Luźno" },
+    face: "Krój pisma",
+    faces: { serif: "Książkowy", plain: "Prosty" },
+    theme: "Kolory",
+    themes: { auto: "Jak w telefonie", day: "Dzień", sepia: "Sepia", night: "Noc" },
+    reset: "Wróć do ustawień domyślnych",
+    language: "Language: English",
+    files: "Zabierz książkę ze sobą",
+    epub: "EPUB",
+    epubFor: "na telefon albo czytnik",
+    pdf: "PDF",
+    pdfFor: "na komputer i do druku",
+    search: "Szukaj",
+    searchFor: "Znajdź słowo w książce (po angielsku)",
+    searchFailed: "Wyszukiwanie nie odpowiedziało. Spróbuj za chwilę.",
+    found: (n) => (n === 0 ? "Nic nie znaleziono" : `Znalezione miejsca: ${n}`),
+  },
+};
+
+export const FILES = {
+  short: {
+    pdf: "/books/Simplified-Practical-Spirituality-Short.pdf",
+    epub: "/books/Simplified-Practical-Spirituality-Short.epub",
+  },
+  full: {
+    pdf: "/books/Simplified-Practical-Spirituality.pdf",
+    epub: "/books/Simplified-Practical-Spirituality.epub",
+  },
+} as const;
+
+/** Name of an address: the author's title, or our word for front and back matter. */
+export function pageName(page: Pick<PageInfo, "kind" | "title">, t: ReaderCopy): string {
+  if (page.kind === "front") return t.front;
+  return page.kind === "back" ? t.back : page.title;
+}
+
+/** The two faces of the books (scripts/books/tokens.css), from Google Fonts like the site's own. */
+export const readerFonts = [
+  {
+    rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap",
+  },
+];

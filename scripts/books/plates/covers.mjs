@@ -14,7 +14,7 @@ const { night, deep, gold, light, teal } = COLOR;
 // Asked like an old browser, Google Fonts gives one file for each weight; the variable
 // file would end up in the PDF as drawings instead of a font.
 const FACES = await fetch(
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=block",
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=block",
   {
     headers: {
       "User-Agent": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 Chrome/30.0 Safari/537.36",
@@ -56,10 +56,12 @@ function galaxy(s, cx, cy, R) {
   const rnd = seeded(2024);
   const angle = (p) => Math.log(p + 0.09) * 3.3 - 0.2;
   const bronze = "#a86c2a";
+  // The outer arms one step lighter than the teal of the plates: they must not sink into the night at 120 px.
+  const far = mix(teal, light, 0.3);
   const tone = (p) => {
     if (p < 0.12) return mix(light, gold, p / 0.12);
     if (p < 0.42) return mix(gold, bronze, (p - 0.12) / 0.3);
-    return mix(bronze, teal, Math.min(1, (p - 0.42) / 0.25));
+    return mix(bronze, far, Math.min(1, (p - 0.42) / 0.25));
   };
   // Fine strands under the points hold the arms together.
   for (let arm = 0; arm < 4; arm++) {
@@ -92,7 +94,7 @@ function galaxy(s, cx, cy, R) {
     const level = (Math.floor(p * 12) + 0.5) / 12;
     // Points in the middle of an arm shine, those at its edge are dim.
     const bright = Math.abs(off) < 0.26 ? 1 : 0.7;
-    const color = mix(night, tone(level), bright * (1 - 0.3 * level));
+    const color = mix(night, tone(level), bright * (1 - 0.14 * level));
     const size = i % 37 === 0 ? 0.44 : i % 3 === 0 ? 0.28 : 0.18;
     const key = `${color} ${size}`;
     if (!buckets.has(key)) buckets.set(key, { color, size, points: [] });
@@ -132,6 +134,8 @@ const EDITIONS = {
   short: {
     ground: deep,
     draw: oneLine,
+    // The spiral opens to the left, so its pole stands a little right of the middle.
+    shift: 3,
     last: "SPIRITUALITY<sup>2</sup>",
     name: "The Short Version",
   },
@@ -139,20 +143,29 @@ const EDITIONS = {
 };
 
 function art(key, W, H, cy, R) {
-  const { ground, draw } = EDITIONS[key];
+  const { ground, draw, shift = 0 } = EDITIONS[key];
   const s = new Sheet(W, H, 1, ground);
   frame(s, ground);
   sky(s, W / 2, cy, R, ground, 60, 7);
-  draw(s, W / 2, cy, R);
+  draw(s, W / 2 + shift, cy, R);
   return s.svg();
 }
 
 // Lengths in mm on a page 154 mm wide; the taller cover only gets more air.
-const page = (key, svg, W, H, top, foot) => `<!doctype html><html lang="en"><meta charset="utf-8">
+const page = (
+  key,
+  svg,
+  W,
+  H,
+  top,
+  foot,
+  tall = H,
+) => `<!doctype html><html lang="en"><meta charset="utf-8">
 <title>The Simplified Practical Spirituality: ${EDITIONS[key].name}</title>
 <style>${FACES}${TOKENS}
 @page{size:${W}mm ${H}mm;margin:0}
 *{margin:0;box-sizing:border-box}
+html{background:${EDITIONS[key].ground};overflow:hidden}
 body{position:relative;width:${W}mm;height:${H}mm;overflow:hidden;text-align:center;font-family:var(--face-display);color:var(--gold-night);-webkit-print-color-adjust:exact}
 body>svg{position:absolute;inset:0;width:${W}mm;height:${H}mm;display:block}
 header,footer{position:absolute;left:0;right:0}
@@ -160,8 +173,8 @@ header{top:${top}mm}footer{bottom:${foot}mm}
 h1{font-weight:700;font-size:15mm;line-height:1;letter-spacing:.055em}
 h1 span{display:block;margin-right:-.055em}
 h1 .first{font-size:8.6mm;letter-spacing:.17em;margin:0 -.17em 2.4mm 0;font-weight:600}
-sup{font-size:.5em;line-height:0;vertical-align:.5em;letter-spacing:0;font-variant-numeric:lining-nums;position:absolute;margin-left:.02em}
-.edition{font:italic 500 7.2mm/1.2 var(--face-display);margin-top:3mm;color:#f0d9a8}
+sup{font-size:.66em;line-height:0;vertical-align:.36em;letter-spacing:0;font-variant-numeric:lining-nums;position:absolute;margin-left:.01em}
+.edition{font:italic 600 9mm/1.2 var(--face-display);margin-top:2.6mm;color:#f0d9a8}
 .goals p{font-weight:600;font-size:4.9mm;line-height:1.5;color:#f0d9a8}
 .author{font-weight:700;font-size:10.4mm;line-height:1;letter-spacing:.17em;margin:6.4mm -.17em 0 0}
 .from{font-weight:600;font-size:4.1mm;line-height:1;margin-top:3mm;color:#f0d9a8}
@@ -185,6 +198,12 @@ for (const key of Object.keys(EDITIONS)) {
   await tab.evaluate(() => document.fonts.ready);
   if (!(await tab.evaluate(() => document.fonts.check("700 20px 'Cormorant Garamond'"))))
     throw new Error("no font");
+  // The small 2 hangs beside the centred word; it must keep 4 mm of air to the frame (11 mm from the edge).
+  const air = await tab.evaluate((mm) => {
+    const two = document.querySelector("sup");
+    return two ? document.body.clientWidth / mm - 11 - two.getBoundingClientRect().right / mm : 99;
+  }, PX);
+  if (air < 4) throw new Error(`cover-${key}: the 2 stands ${air.toFixed(1)} mm from the frame`);
   const clip = { x: 0, y: 0, width: W * PX, height: H * PX };
   const shot = await tab.screenshot({ clip });
   const { default: sharp } = await import("sharp");
@@ -192,6 +211,8 @@ for (const key of Object.keys(EDITIONS)) {
     .resize(1600, 2560, { fit: "fill" })
     .jpeg({ quality: 90, chromaSubsampling: "4:4:4" })
     .toFile(`${BOOKS}cover-${key}.jpg`);
+  // In print the spaced capitals reached 1.6 mm past the body (its overflow goes to the viewport unless
+  // html clips too), and Chrome shrank the whole cover by one per cent: a white strip at foot and side.
   await tab.setContent(page(key, print, 154, 216, 18, 17), { waitUntil: "networkidle" });
   await tab.evaluate(() => document.fonts.ready);
   await tab.pdf({

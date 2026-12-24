@@ -1,0 +1,179 @@
+/* Phones and e-readers set the face, the size, the margins and the colours of the page. This file only
+   says what belongs together. No colour and no fixed size: black, sepia and white must all work. */
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1 {
+  margin: 0.3em 0 0.9em;
+  font-size: 1.75em;
+  font-weight: normal;
+}
+h2 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.35em;
+}
+h3,
+.small {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.15em;
+}
+p {
+  margin: 0 0 0.85em;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+.number {
+  margin: 2em 0 0;
+  font-size: 0.95em;
+}
+.lead {
+  font-size: 1.12em;
+}
+.closing,
+.intro,
+.when {
+  font-style: italic;
+}
+.closing {
+  margin-top: 1.8em;
+}
+.label {
+  margin-top: 0;
+  font-size: 1.2em;
+}
+.plate {
+  margin: 0 0 1.5em;
+  text-align: center;
+}
+.plate img,
+figure img {
+  max-width: 100%;
+  max-height: 90vh;
+}
+.plate-words {
+  margin: 0 0 2em;
+  padding: 0 0 1em;
+  border-bottom: 1px solid;
+}
+section.idea,
+section.questions,
+section.definitions,
+section.plain,
+section.words,
+section.steps,
+section.practice,
+section.faq {
+  margin: 1.6em 0;
+}
+section.idea {
+  padding: 1em 0 0.2em;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+section.practice {
+  padding-top: 1.2em;
+  border-top: 1px solid;
+}
+section.practice h2 {
+  margin: 0 0 0.2em;
+}
+ul,
+ol {
+  margin: 0.6em 0;
+  padding: 0 0 0 1.4em;
+}
+li {
+  margin: 0 0 0.6em;
+}
+.questions ul,
+.words ul {
+  padding: 0;
+  list-style: none;
+}
+.questions li {
+  margin-bottom: 0.9em;
+  font-style: italic;
+}
+.words li {
+  margin-bottom: 0.35em;
+}
+.sign {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+}
+.quote {
+  margin: 2em 1.5em;
+  font-size: 1.15em;
+  font-style: italic;
+  text-align: center;
+}
+.by {
+  font-size: 0.85em;
+}
+.link {
+  margin-top: 1.4em;
+}
+figure {
+  margin: 1.8em 0;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+figcaption {
+  margin-top: 0.5em;
+  font-size: 0.9em;
+  text-align: left;
+}
+.credit {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.9em;
+}
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sources li {
+  margin: 0 0 0.6em;
+}
+.cover {
+  margin: 0;
+  text-align: center;
+}
+.cover img {
+  max-width: 100%;
+  max-height: 100vh;
+}
+.title {
+  margin-top: 20%;
+  text-align: center;
+}
+.title h1 {
+  text-align: center;
+}
+.imprint {
+  margin-top: 4em;
+  font-size: 0.9em;
+}
+nav ol {
+  list-style: none;
+}
+nav > ol {
+  padding: 0;
+}

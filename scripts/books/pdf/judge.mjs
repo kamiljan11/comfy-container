@@ -1,8 +1,24 @@
-// openGap: widest word space allowed in a justified line, in em (0.25 is normal, 0.5 the printer's limit).
-// Measures the set pages against the rules of the house (see SKLAD.md).
-export const RULES = { minFill: 0.4, minEndFill: 0.25, hyphenRun: 2, openGap: 0.5 };
+// Measures the set pages against the rules of the house (see SKLAD.md). Every rule has a
+// number that can fail the build check (check.mjs reads the faults).
+// openGap: widest word space allowed in a justified line, in em (0.5 is the printer's limit).
+// tightGap: narrowest, as a share of the natural space of the text face (Literata: 0.19 em).
+export const RULES = {
+  minFill: 0.4,
+  minEndFill: 0.25,
+  hyphenRun: 2,
+  openGap: 0.5,
+  tightGap: 0.78,
+  /** px that must stand under a heading before the page ends: two lines. */
+  underHeading: 38,
+  /** A tinted panel of questions runs over this many pages at most. */
+  panelPages: 2,
+  /** No word of a plate ends nearer to the foot than 18 mm (page 210 mm; 96 px per inch). */
+  plateFloor: ((210 - 18) * 96) / 25.4 + 0.5,
+  /** Words on the opening page of a chapter, under its title. */
+  plateWords: 64,
+};
 
-export function judge({ pages, missing }) {
+export function judge({ pages, missing, spaces = {} }) {
   const text = pages.filter((p) => p.kind === "text");
   const faults = [];
   const fault = (p, what) => faults.push(`p. ${p.no} (${p.chapter ?? p.kind}): ${what}`);
@@ -11,10 +27,21 @@ export function judge({ pages, missing }) {
   let hyphens = 0;
   let worst = 0;
   for (const p of pages) if (p.over) fault(p, "text runs out of its page");
+  for (const id of missing.plateWords ?? []) faults.push(`plate-words.mjs names no block: ${id}`);
+  for (const p of pages.filter((x) => x.kind === "plate" || x.kind === "part")) {
+    if (p.foot > RULES.plateFloor)
+      fault(p, `words end ${Math.round(((793.7 - p.foot) * 25.4) / 96)} mm above the foot`);
+    if (p.kind === "plate" && !p.second && p.words > RULES.plateWords)
+      fault(p, `${p.words} words on the opening page`);
+  }
   for (const p of text) {
     const limit = p.last ? RULES.minEndFill : RULES.minFill;
-    if (p.fill < limit && !p.plate) fault(p, `filled ${Math.round(p.fill * 100)} %`);
+    if (p.fill < limit && !p.plate && !p.designed) fault(p, `filled ${Math.round(p.fill * 100)} %`);
     if (p.endsWith === "h") fault(p, "heading at the foot");
+    else if (!p.last && !p.designed && p.afterHead < RULES.underHeading)
+      fault(p, `only ${Math.round(p.afterHead)} px under a heading at the foot`);
+    if (p.hyphenEnd) fault(p, "a word is broken over the page");
+    if (p.smallAlone) fault(p, "a small picture alone on the page");
     const lines = p.lines;
     let run = 0;
     lines.forEach((l, i) => {
@@ -43,18 +70,42 @@ export function judge({ pages, missing }) {
     const end = lines.at(-1);
     if (end && end.starts && !end.last) fault(p, `lone line at the foot: ${end.text}`);
   }
+  // Panels of questions: how many pages in a row carry the same tint.
+  const runs = new Map();
+  for (const p of text)
+    for (const b of p.bands ?? []) if (!b.plain) runs.set(b.id, [...(runs.get(b.id) ?? []), p]);
+  let longestPanel = 0;
+  for (const set of runs.values()) {
+    longestPanel = Math.max(longestPanel, set.length);
+    if (set.length > RULES.panelPages)
+      fault(set[0], `a panel of questions over ${set.length} pages`);
+  }
+  // Word spaces as Chrome really sets them, after the last fit to the margin.
+  for (const line of spaces.tight ?? [])
+    faults.push(`word space under ${RULES.tightGap} of the natural space: ${line}`);
+  for (const line of spaces.open ?? [])
+    if (!faults.some((f) => f.includes("open line"))) faults.push(`open as set: ${line}`);
+  const inChapter = text.filter((p) => !p.last && !p.plate && !p.designed);
   const fills = text.map((p) => p.fill);
   const mean = fills.reduce((a, b) => a + b, 0) / Math.max(1, fills.length);
+  const least = (set) => Number(Math.min(1, ...set.map((p) => p.fill)).toFixed(2));
   const summary = {
     pages: pages.length,
     textPages: text.length,
     meanFill: Number(mean.toFixed(3)),
-    under40: text.filter((p) => !p.last && p.fill < 0.4).length,
-    endsUnder25: text.filter((p) => p.last && !p.plate && p.fill < 0.25).length,
+    leastFill: least(inChapter),
+    leastEndFill: least(text.filter((p) => p.last && !p.plate && !p.designed)),
     justifiedLines: justified,
     openLines: open,
     widestGap: Number(worst.toFixed(2)),
+    naturalSpace: Number((spaces.natural ?? 0).toFixed(3)),
+    setSpaces: [
+      Number((spaces.narrowest ?? 0).toFixed(3)),
+      Number((spaces.widest ?? 0).toFixed(3)),
+    ],
     brokenLineEnds: hyphens,
+    longestPanel,
+    chaptersClosedBySpiral: `${text.filter((p) => p.closed).length} of ${text.filter((p) => p.last && p.closes).length}`,
     missing,
   };
   return {

@@ -20,6 +20,7 @@
     question: { family: TEXT, size: 13.6, lh: 20, italic: true, cls: "t-question" },
     small: { family: TEXT, size: 11.4, lh: 16, cls: "t-small" },
     caption: { family: TEXT, size: 11.2, lh: 15, italic: true, cls: "t-caption" },
+    credit: { family: TEXT, size: 10.8, lh: 15, cls: "t-credit" },
     link: { family: TEXT, size: 12, lh: 18, italic: true, cls: "t-link" },
     h3: { family: SHOW, size: 24, lh: 26, weight: 600, cls: "t-h3" },
     h4: { family: SHOW, size: 19, lh: 22, weight: 600, cls: "t-h4" },
@@ -43,6 +44,12 @@
 
   let serial = 0;
   const el = (tag, cls = "", attrs = "") => ({ tag, cls, attrs, key: ++serial });
+  /** A place the contents or the index of exercises points to. */
+  const idOf = (anchor) => (anchor ? ` id="${anchor}"` : "");
+  const mark = (rows, anchor) => {
+    if (anchor && rows.length) rows[0].anchors = [...(rows[0].anchors || []), anchor];
+    return rows;
+  };
 
   /** One set line as a part of a row. */
   const linePart = (line, st, path, x, w, y = 0) => ({ line, st, path, x, w, y });
@@ -70,12 +77,13 @@
   /** Lines of a paragraph as rows; two lines at least stay together at either end. */
   function textRows(src, st, path, o = {}) {
     const x = o.x || 0;
-    const w = o.width || PAGE.body - x;
+    const hang = o.hang || 0;
+    const w = (o.width || PAGE.body - x) - hang;
     let lines = T.breakLines(src, st, { ...o, width: w });
     const widest = (set) => Math.max(0, ...set.filter((l) => !l.last).map((l) => l.gap));
     if (!o.align && widest(lines) > 0.49) {
       // One paragraph in fifty has no calm way at this size; a change of 1-2 % that no eye sees finds one.
-      for (const k of [0.99, 1.01, 0.98, 1.015]) {
+      for (const k of [0.99, 1.01, 0.98, 1.015, 0.975, 1.02, 0.97, 1.025, 0.965, 1.03]) {
         const near = { ...st, size: st.size * k, fitted: true };
         const set = T.breakLines(src, near, { ...o, width: w });
         if (widest(set) < widest(lines) - 0.02) [lines, st] = [set, near];
@@ -87,9 +95,11 @@
       if (i > 0) {
         pen = 4;
         if (i === 1 || i === lines.length - 1) pen = NEVER;
-        else if (lines[i - 1].hyphen) pen = 30;
+        // A word is never cut in two by a page.
+        else if (lines[i - 1].hyphen) pen = 6000;
       }
-      return { h: st.lh, gap: 0, pen, parts: [linePart(line, st, path, x, w)], text: true };
+      const at = i && hang ? x + hang : x;
+      return { h: st.lh, gap: 0, pen, parts: [linePart(line, st, path, at, w)], text: true };
     });
   }
 
@@ -121,11 +131,16 @@
     }),
     p: (b, ctx) => {
       const runsOn = ctx.prev === "p" || ctx.prev === "closing";
-      let rows = textRows(b.text, ST.body, [el("p")], { indent: runsOn ? 17 : 0 });
-      // One-line paragraphs in a row are set flush, like verse; an indent would only make stairs.
-      const flush = runsOn && ctx.memo.oneLine && rows.length === 1;
-      if (flush) rows = textRows(b.text, ST.body, [el("p")]);
-      ctx.memo.oneLine = rows.length === 1 && (flush || !runsOn);
+      if (b.verse) {
+        // Short lines one under another (a signature, a list without bullets): flush, ragged,
+        // a turned line hangs; an indent would only make stairs.
+        const rows = textRows(b.text, ST.body, [el("p")], { align: "left", hang: 17 });
+        rows.forEach((r, i) => i && (r.pen = NEVER));
+        const opens = b.verse === "first";
+        if (!opens) rows[0].pen = 900;
+        return { before: opens ? 10 : 3, after: 0, rows, runsOn: !opens && runsOn, loose: true };
+      }
+      const rows = textRows(b.text, ST.body, [el("p")], { indent: runsOn ? 17 : 0 });
       return { before: runsOn ? 0 : 10, after: 0, rows, runsOn };
     },
     opener: (b) => {
@@ -156,9 +171,11 @@
       rows: [{ h: 16, gap: 0, pen: 0, parts: [ornament("break")] }],
     }),
     h: (b) => {
-      const st = b.level === 2 ? ST.h3 : ST.h4;
-      const rows = textRows(b.text, st, [el(b.level === 2 ? "h3" : "h4")], { align: "left" });
+      const st = b.asks ? ST.label : b.level === 2 ? ST.h3 : ST.h4;
+      const tag = el(b.level === 2 ? "h3" : "h4", "", idOf(b.anchor));
+      const rows = mark(textRows(b.text, st, [tag], { align: "left" }), b.anchor);
       rows.forEach((r, i) => i && (r.pen = NEVER));
+      if (b.fresh) rows[0].fresh = true;
       return { before: b.level === 2 ? 34 : 24, after: b.level === 2 ? 9 : 4, rows, keep: true };
     },
     idea: (b) => {
@@ -224,32 +241,27 @@
     },
     figure: (b, ctx) => {
       const pic = ctx.figure(b.id);
-      const wrap = el("figure");
+      const wrap = el("figure", "", idOf(b.anchor));
       const rows = [];
-      const cap = b.caption
-        ? textRows(b.caption, ST.caption, [wrap, el("figcaption")], {
-            align: "center",
-            x: 24,
-            width: PAGE.body - 48,
-            balance: true,
-          })
-        : [];
-      const maxH = 400 - cap.length * ST.caption.lh;
+      const o = { align: "center", x: 24, width: PAGE.body - 48, balance: true };
+      const cap = b.caption ? textRows(b.caption, ST.caption, [wrap, el("figcaption")], o) : [];
+      if (b.credit) {
+        const by = textRows(b.credit, ST.credit, [wrap, el("p", "credit")], o);
+        by[0].gap = 3;
+        cap.push(...by);
+      }
+      const size = pic ? figureSize(pic, b.small) : null;
       if (pic) {
-        // Every picture keeps 300 dots per inch.
-        const k = Math.min(PAGE.body / pic.w, maxH / pic.h, 96 / 300);
-        const w = pic.w * k;
-        const h = pic.h * k;
-        const css = `width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
+        const css = `width:${size.w.toFixed(1)}px;height:${size.h.toFixed(1)}px`;
         rows.push({
-          h,
+          h: size.h,
           gap: 0,
           pen: 0,
           parts: [
             {
               raw: `<img src="${pic.src}" alt="${T.esc(b.alt)}" style="${css}">`,
               path: [wrap],
-              x: (PAGE.body - w) / 2,
+              x: (PAGE.body - size.w) / 2,
               y: 0,
             },
           ],
@@ -258,7 +270,15 @@
       if (cap.length) cap[0].gap = pic ? 10 : 0;
       rows.push(...cap);
       rows.forEach((r, i) => i && (r.pen = NEVER));
-      return { before: 26, after: 24, rows };
+      mark(rows, b.anchor);
+      // A small picture never stands alone on a page: it stays under the text it follows.
+      return {
+        before: 26,
+        after: 24,
+        rows,
+        glue: size && size.small ? 9000 : 0,
+        large: !size?.small,
+      };
     },
     /** A small picture with its heading and paragraph beside it. */
     duo: (b, ctx) => {
@@ -285,7 +305,7 @@
       return { before: 16, after: 16, rows: [{ h: Math.max(h, size), gap: 0, pen: 0, parts }] };
     },
     practice: (b, ctx) => {
-      const wrap = el("section", "practice");
+      const wrap = el("section", "practice", idOf(b.anchor));
       const rows = [{ h: 1, gap: 0, pen: -20, parts: [rule(PAGE.body, 0, 0, "soft")] }];
       const title = textRows(b.title, ST.h3, [wrap, el("h3")], { align: "left" });
       title[0].gap = 14;
@@ -298,28 +318,49 @@
         inner[0].pen = NEVER;
       }
       rows.push(...inner);
-      return { before: 26, after: 22, rows };
+      return { before: 26, after: 22, rows: mark(rows, b.anchor) };
     },
     list: (b, ctx) => lists[listKind(b)](b, ctx),
   };
 
+  /**
+   * Three sizes, by the shape and the sharpness of a picture: the full measure, 96 mm for an
+   * upright picture, 64 mm for a small one (under 880 dots wide it would blur when larger).
+   */
+  const WIDE = PAGE.body;
+  const UPRIGHT = 96 * MM;
+  const SMALL = 64 * MM;
+  function figureSize(pic, asked = false) {
+    const small = asked || pic.w < 880;
+    const upright = pic.h > pic.w * 1.08;
+    let w = small ? SMALL : upright ? UPRIGHT : WIDE;
+    // `asked`: the greatest height in mm of a picture that is to stand with its text.
+    const most = (typeof asked === "number" ? asked : small ? 86 : 132) * MM;
+    if ((pic.h / pic.w) * w > most) w = (most * pic.w) / pic.h;
+    return { w, h: (pic.h / pic.w) * w, small };
+  }
+
   function listKind(b) {
-    if (b.role !== "plain") return b.role;
+    if (b.role !== "plain" && b.role !== "words") return b.role;
     // A long run of named items, each with a paragraph, is a catalogue and not a bullet list.
     const mean = b.items.reduce((sum, i) => sum + i.text.length, 0) / b.items.length;
     if (b.items.length >= 24 && mean > 140 && b.items.every((i) => i.head)) return "catalogue";
-    const longest = Math.max(...b.items.map((i) => (i.head || "").length + i.text.length));
-    return b.items.length >= 6 && longest <= 44 && b.items.every((i) => !i.note)
+    const lengths = b.items.map((i) => T.parseInline(join(i.head, i.text)).length);
+    const longest = Math.max(...lengths);
+    const short = lengths.filter((n) => n <= 30).length >= lengths.length * 0.8;
+    return b.items.length >= 6 && longest <= 66 && short && b.items.every((i) => !i.note)
       ? "words"
       : "plain";
   }
 
   /** The author's line above a list; right under a heading it is a sentence, not a second heading. */
   function titleRows(b, ctx, own = ST.h4) {
-    const st = ctx.prev === "h" ? ST.body : own;
     if (!b.title) return [];
-    const rows = textRows(b.title, st, [el("p")], { align: "left" });
+    // A whole sentence is no label: it is set as text, and the list follows after a breath.
+    const sentence = own === ST.h4 && (ctx.prev === "h" || T.parseInline(b.title).length > 46);
+    const rows = textRows(b.title, sentence ? ST.body : own, [el("p")], { align: "left" });
     rows.forEach((r, i) => i && (r.pen = NEVER));
+    rows.sentence = sentence;
     return rows;
   }
 
@@ -347,8 +388,11 @@
     catalogue: (b, ctx) => {
       const ul = el("ul", "catalogue");
       const items = b.items.map((it) => {
-        const li = el("li");
-        const head = textRows(it.head, ST.h4, [ul, li, el("p")], { align: "left" });
+        const li = el("li", "", idOf(it.anchor));
+        const head = mark(
+          textRows(it.head, ST.h4, [ul, li, el("h4")], { align: "left" }),
+          it.anchor,
+        );
         const text = textRows(it.text, ST.body, [ul, li, el("p")]);
         head.forEach((r, i) => i && (r.pen = NEVER));
         text[0].pen = NEVER;
@@ -356,10 +400,20 @@
         if (it.note) text.push(...noteRows(it.note, [ul, li, el("p")], 0, text.length));
         return [...head, ...text];
       });
-      return { before: 22, after: 14, rows: stack(titleRows(b, ctx), items, 17, 10, 0) };
+      // A small star after every eighth practice gives the eye a place to rest.
+      items.forEach((set, i) => {
+        if (i && i % 8 === 0) {
+          set.unshift({ h: 16, gap: 0, pen: 0, parts: [ornament("break")], rest: true });
+          set[1].gap = 22;
+          set[1].pen = NEVER;
+        }
+      });
+      const rows = stack(titleRows(b, ctx), items, 24, 10, 0);
+      rows.forEach((r) => r.rest && (r.gap = 30));
+      return { before: 22, after: 14, rows };
     },
     plain: (b, ctx) => {
-      const ul = el("ul");
+      const ul = el("ul", "", idOf(b.anchor));
       const items = b.items.map((it) => {
         const li = el("li");
         const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { x: 17, align: "left" });
@@ -367,28 +421,30 @@
         if (it.note) rows.push(...noteRows(it.note, [ul, li], 17, rows.length));
         return rows;
       });
-      return { before: b.title ? 26 : 12, after: 12, rows: stack(titleRows(b, ctx), items, 7, 6) };
+      const title = titleRows(b, ctx);
+      const before = !b.title ? 12 : title.sentence ? 12 : 26;
+      return {
+        before,
+        after: 12,
+        rows: mark(stack(title, items, 7, title.sentence ? 9 : 6), b.anchor),
+      };
     },
     questions: (b, ctx) => {
-      const ul = el("ul", "questions");
-      // Where the sign stands in the title already, a single question needs none of its own.
-      const inset = b.items.length > 1 || /^\[\[/.test(b.items[0].head || b.items[0].text) ? 24 : 0;
+      const ul = el("ul", "questions", idOf(b.anchor));
+      const inset = 24;
       const items = b.items.map((it) => {
         const li = el("li");
-        const [, mark, lead] = /^(?:\[\[(\w+)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
+        const [, sign_, lead] = /^(?:\[\[(\w+)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
         const rows = textRows(it.head ? join(lead, it.text) : lead, ST.question, [ul, li], {
           x: inset,
           align: "left",
         });
-        // The author's sign for a question hangs in front of it.
-        if (mark) {
-          rows[0].parts.unshift({
-            raw: `<b class="ask">${T.markSvg(mark, 13.5)}</b>`,
-            path: [ul, li],
-            x: 0,
-            y: 2.4,
-          });
-        } else if (inset) rows[0].parts.unshift(sign('<i class="dot"></i>', 5, 8.5));
+        // One marker for every question: the author's sign where he set it, the same drawing
+        // (silent for a screen reader) where he did not.
+        const svg = `<b class="ask">${T.markSvg(sign_ || "think", 13.5)}</b>`;
+        rows[0].parts.unshift(
+          sign_ ? { raw: svg, path: [ul, li], x: 0, y: 2.4 } : sign(svg, 0, 2.4),
+        );
         rows.forEach((r, i) => i && (r.pen = NEVER));
         if (it.note) rows.push(...noteRows(it.note, [ul, li], inset, 0));
         return rows;
@@ -400,13 +456,16 @@
         10,
         items.length < 4 ? NEVER : 1400,
       );
-      const band = ++serial;
       const tall = rows.reduce((sum, r) => sum + r.h + r.gap, 0);
+      // A long set would be a coloured page and no panel: it stands on paper between two rules.
+      const plain = tall > PAGE.height * 0.8;
+      const band = ++serial;
       rows.forEach((r) => {
         r.band = band;
-        r.pen = Math.max(r.pen, tall < PAGE.height * 0.45 ? 900 : 340);
+        r.plainBand = plain;
+        if (!plain) r.pen = Math.max(r.pen, tall < PAGE.height * 0.45 ? 900 : 340);
       });
-      return { before: 48, after: 52, rows };
+      return { before: plain ? 40 : 48, after: plain ? 44 : 52, rows: mark(rows, b.anchor) };
     },
     definitions: (b, ctx) => {
       const ul = el("ul", "definitions");
@@ -423,28 +482,21 @@
       };
     },
     words: (b, ctx) => {
-      const ul = el("ul", "words");
-      const inCols = (width) =>
-        b.items.map((it) =>
-          T.breakLines(join(it.head, it.text).replace(/^\*\*|\*\*$/g, ""), ST.word, {
-            width,
-            align: "left",
-          }),
-        );
-      let colW = (PAGE.body - 24) / 2;
-      let sets = inCols(colW);
-      // A short list of longer phrases reads better in one column than broken in two.
-      const single =
-        sets.length <= 12 && sets.filter((set) => set.length > 1).length > sets.length / 5;
-      if (single) {
-        colW = PAGE.body;
-        sets = inCols(colW);
-      }
+      // Short items: the same type and the same point as every list, in two columns that are
+      // read down the first and then down the second.
+      const ul = el("ul", "words", idOf(b.anchor));
+      const gutter = 22;
+      const colW = (PAGE.body - gutter) / 2;
+      const inset = 17;
+      const sets = b.items.map((it) =>
+        T.breakLines(join(it.head, it.text), ST.body, { width: colW - inset, align: "left" }),
+      );
       const pitch = 5;
-      const heights = sets.map((s) => s.length * ST.word.lh + pitch);
+      const heights = sets.map((set) => set.length * ST.body.lh + pitch);
       const chunks = [];
-      // Up to 26 words stand as one table; longer lists break into tables of 26.
-      for (let i = 0; i < sets.length; i += 26) chunks.push([i, Math.min(sets.length, i + 26)]);
+      // Up to 26 items stand as one block; a longer list breaks into even blocks.
+      const each = Math.ceil(sets.length / Math.ceil(sets.length / 26));
+      for (let i = 0; i < sets.length; i += each) chunks.push([i, Math.min(sets.length, i + each)]);
       const items = chunks.map(([from, to]) => {
         const sum = heights.slice(from, to).reduce((a, c) => a + c, 0);
         const parts = [];
@@ -452,26 +504,30 @@
         let y = 0;
         let tallest = 0;
         for (let i = from; i < to; i++) {
-          if (!single && col === 0 && y + heights[i] / 2 > sum / 2) {
+          if (col === 0 && y + heights[i] / 2 > sum / 2) {
             col = 1;
             y = 0;
           }
           const li = el("li");
+          const x = col * (colW + gutter);
+          parts.push(sign('<i class="dot"></i>', x + 3, y + 8.5));
           sets[i].forEach((line, k) =>
             parts.push(
-              linePart(line, ST.word, [ul, li], col * (colW + 24), colW, y + k * ST.word.lh),
+              linePart(line, ST.body, [ul, li], x + inset, colW - inset, y + k * ST.body.lh),
             ),
           );
           y += heights[i];
-          parts.push(rule(colW, col * (colW + 24), y - 3, "hair"));
           tallest = Math.max(tallest, y);
         }
-        return [{ h: tallest - 2, gap: 0, pen: 0, parts, text: true }];
+        return [{ h: tallest - pitch, gap: 0, pen: 0, parts, text: true }];
       });
-      return { before: b.title ? 26 : 14, after: 18, rows: stack(titleRows(b, ctx), items, 0, 8) };
+      const title = titleRows(b, ctx);
+      const before = !b.title ? 12 : title.sentence ? 12 : 26;
+      const rows = stack(title, items, 10, title.sentence ? 9 : 6);
+      return { before, after: 14, rows: mark(rows, b.anchor) };
     },
     steps: (b, ctx) => {
-      const ol = el("ol", "steps");
+      const ol = el("ol", "steps", idOf(b.anchor));
       const x = 34;
       // A single step after a paragraph goes on counting from the list before it.
       const from = b.items.length === 1 && ctx.memo.steps ? ctx.memo.steps : 0;
@@ -491,7 +547,9 @@
         rows[0].parts.unshift({ ...linePart(n, ST.num, null, 0, 26, -5), quiet: true });
         return rows;
       });
-      return { before: b.title ? 26 : 14, after: 14, rows: stack(titleRows(b, ctx), items, 11, 8) };
+      const title = titleRows(b, ctx);
+      const before = !b.title ? 14 : title.sentence ? 12 : 26;
+      return { before, after: 14, rows: mark(stack(title, items, 11, 12), b.anchor) };
     },
   };
 
@@ -509,9 +567,22 @@
     return out;
   }
 
+  /** Short lines in a row (a signature, a list without bullets) are marked as verse. */
+  function versed(blocks) {
+    const short = (b) =>
+      b && b.kind === "p" && T.parseInline(b.text).length <= 92 && !/:\s*$/.test(b.text);
+    return blocks.map((b, i) => {
+      if (!short(b) || !(short(blocks[i - 1]) || short(blocks[i + 1]))) return b;
+      return { ...b, verse: short(blocks[i - 1]) ? "next" : "first" };
+    });
+  }
+
   /** A run of blocks as one list of rows, every block rounded up to the grid. */
   function flow(source, context, wrap = []) {
-    const blocks = pairUp(source);
+    const asks = (x) => x && x.kind === "list" && x.role === "questions";
+    const blocks = versed(pairUp(source)).map((b, i, all) =>
+      b.kind === "h" && asks(all[i + 1]) ? { ...b, asks: true } : b,
+    );
     const ctx = { ...context, memo: {} };
     const rows = [];
     let after = 0;
@@ -519,15 +590,21 @@
     let prev = null;
     let announced = null;
     let announces = false;
-    for (const [i, b] of blocks.entries()) {
+    // Lines that must still follow a heading on its page.
+    let held = 0;
+    for (const b of blocks) {
       const set = makers[b.kind](b, { ...ctx, prev });
-      const asks = (x) => x && x.kind === "list" && x.role === "questions";
       // A heading that announces questions stands with them in the band.
-      if (announced && asks(b)) announced.forEach((r) => (r.band = set.rows[0].band));
-      announced = b.kind === "h" && asks(blocks[i + 1]) ? set.rows : null;
+      if (announced && asks(b))
+        announced.forEach((r) => {
+          r.band = set.rows[0].band;
+          r.plainBand = set.rows[0].plainBand;
+        });
+      announced = b.asks ? set.rows : null;
       if (announced) set.before = 48;
       if (!set.rows.length) continue;
       const first = set.rows[0];
+      if (b.fresh) first.fresh = true;
       const own =
         set.rows.reduce((sum, r) => sum + r.h + r.gap, 0) - first.gap + (set.keep ? set.after : 0);
       first.gap = rows.length && !set.runsOn ? Math.max(set.before, after) : 0;
@@ -535,22 +612,30 @@
         // The heading took its share of the grid; what it announces follows closely.
         first.gap = after;
         first.pen = NEVER;
-      } else if (rows.length && !ctx.inPractice && !set.runsOn) {
+      } else if (rows.length && !ctx.inPractice && !set.runsOn && !set.loose) {
         // To the nearest line of the grid, but never much tighter than asked.
         const step = ["p", "h", "closing", "lead"].includes(b.kind) ? G : G / 2;
         const over = (own + first.gap) % step;
         first.gap += over <= Math.min(7, first.gap * 0.3) ? -over : (step - over) % step;
       }
+      if (set.loose && rows.length && b.verse === "next") first.gap = set.before;
       // What a line announces ("... in practice:") stays near it.
-      if (announces && rows.length) first.pen = Math.max(first.pen, 420);
+      if (announces && rows.length) first.pen = Math.max(first.pen, 2500);
       announces = b.kind === "p" && /:\s*$/.test(b.text);
       if (set.glue && rows.length) first.pen = Math.max(first.pen, set.glue);
       first.flex = first.gap >= 10 && !keep ? 1 : 0;
-      set.rows.forEach((r) => {
+      set.rows.forEach((r, k) => {
         r.kind = r.kind || b.kind;
+        if (b.kind === "figure") r.large = set.large;
+        // A heading is never left with one line under it: three lines follow, or the block ends.
+        if (held > 0 && b.kind !== "h") {
+          if (b.kind !== "figure" && (k > 0 || rows.length)) r.pen = NEVER;
+          held -= 1;
+        }
         if (wrap.length)
           r.parts.forEach((p) => p.path && p.path[0] !== wrap[0] && p.path.unshift(...wrap));
       });
+      if (b.kind === "h") held = 3;
       rows.push(...set.rows);
       after = set.after;
       keep = Boolean(set.keep);
@@ -559,14 +644,26 @@
     return rows;
   }
 
-  /** Best page breaks for one chapter. */
-  function paginate(rows, sink = 0) {
+  /** Best page breaks for one chapter; a row marked `fresh` always opens a page. */
+  function paginate(rows) {
+    const cuts = [0];
+    rows.forEach((r, i) => i && r.fresh && cuts.push(i));
+    cuts.push(rows.length);
+    const pages = [];
+    for (let c = 0; c + 1 < cuts.length; c++) {
+      const part = breaks(rows.slice(cuts[c], cuts[c + 1]), c > 0 || cuts.length > 2);
+      pages.push(...part.map(([from, to]) => [from + cuts[c], to + cuts[c]]));
+    }
+    return { pages };
+  }
+
+  function breaks(rows, designed) {
     const n = rows.length;
     const best = new Array(n + 1).fill(null);
     best[0] = { cost: 0, from: -1 };
     for (let i = 0; i < n; i++) {
       if (!best[i]) continue;
-      const H = PAGE.height - (i === 0 ? sink : 0);
+      const H = PAGE.height;
       let used = 0;
       let flex = 0;
       for (let j = i; j < n; j++) {
@@ -591,7 +688,7 @@
                 : fill < 0.4
                   ? 300 * (0.4 - fill)
                   : 0;
-          if (i === 0) cost = 0;
+          if (i === 0 || designed) cost = used > H ? 3 * (used - H) : 0;
         } else {
           const rest = Math.max(0, (H - used) / G - flex * 0.5);
           cost = 5 * rest ** 2 + (fill < 0.45 ? 12000 : 0) + pen;
@@ -604,7 +701,7 @@
     if (!best[n]) throw new Error("No way to break this chapter into pages");
     const pages = [];
     for (let j = n; j > 0; j = best[j].from) pages.unshift([best[j].from, j]);
-    return { pages, cost: best[n].cost };
+    return pages;
   }
 
   /** Rows of one page -> positioned HTML, wrapped in the right elements. */
@@ -650,7 +747,7 @@
         if (p.line) report.push({ y: y + p.y, ...p.line, html: undefined, size: p.st.size });
       }
       if (r.band) {
-        const b = bands.get(r.band) || { from: y, row: i };
+        const b = bands.get(r.band) || { from: y, row: i, plain: r.plainBand };
         b.to = y + r.h;
         b.end = i;
         bands.set(r.band, b);
@@ -658,14 +755,26 @@
       y += r.h;
     });
     close(0);
+    const marks = [];
     for (const [id, b] of bands) {
       const fromEdge = b.row === 0 && (opens === id || b.from <= sink + 1);
       const toEdge = b.end === rows.length - 1 && goesOn === id;
-      const top = fromEdge ? -PAGE.top : b.from - 24;
-      const bottom = toEdge ? PAGE.h - PAGE.top : Math.min(b.to + 24, PAGE.height + 18);
+      if (b.plain) {
+        // A long set of questions: paper, with a fine rule where it begins and where it ends.
+        const line = (at) =>
+          `<span class="sig" aria-hidden="true" style="left:0;top:${at.toFixed(1)}px"><i class="rule soft" style="width:${PAGE.body}px"></i></span>`;
+        if (!fromEdge) under += line(b.from - 20);
+        if (!toEdge) under += line(b.to + 20);
+        marks.push({ id, plain: true });
+        continue;
+      }
+      // A panel that goes on begins under the running head and ends above the page number.
+      const top = fromEdge ? -14 : b.from - 24;
+      const bottom = toEdge ? PAGE.height + 16 : Math.min(b.to + 24, PAGE.height + 16);
       under += `<i class="band" style="top:${top.toFixed(1)}px;height:${(bottom - top).toFixed(1)}px"></i>`;
+      marks.push({ id, plain: false });
     }
-    return { html: under + html, fill: (y - sink) / PAGE.height, lines: report };
+    return { html: under + html, fill: (y - sink) / PAGE.height, lines: report, bands: marks };
   }
 
   /** Blocks -> finished pages of running text. */
@@ -677,14 +786,9 @@
       // The end sign takes room that is left; it never makes a page of its own.
       const [from] = pages.at(-1);
       const used = rows.slice(from).reduce((sum, r, i) => sum + r.h + (i ? r.gap : 0), 0);
-      if (used < PAGE.height - 82) {
-        rows.push({
-          h: 25,
-          gap: rows.at(-1).band ? 52 : 30,
-          pen: 0,
-          parts: [ornament("end")],
-          kind: "end",
-        });
+      const gap = rows.at(-1).band && !rows.at(-1).plainBand ? 52 : 30;
+      if (used + gap + 25 <= PAGE.height + 14) {
+        rows.push({ h: 25, gap, pen: 0, parts: [ornament("end")], kind: "end" });
         pages.at(-1)[1] = rows.length;
       }
     }
@@ -703,11 +807,23 @@
         body: set.html,
         fill: set.fill,
         plate: alone,
+        smallAlone: alone && own.some((r) => r.kind === "figure" && r.large === false),
+        designed: Boolean(own[0].fresh) || Boolean(rows[to]?.fresh),
         lines: set.lines,
+        bands: set.bands,
+        anchors: own.flatMap((r) => r.anchors || []),
         last: to === rows.length,
         first: i === 0,
+        closed: own.at(-1).kind === "end",
         startsWith: rows[from].kind,
         endsWith: rows[to - 1].kind,
+        afterHead: (() => {
+          // How much stands under the last heading of the page, in px (two lines are 40).
+          const at = own.map((r) => r.kind).lastIndexOf("h");
+          if (at < 0) return 99;
+          return own.slice(at + 1).reduce((sum, r) => sum + r.h, 0);
+        })(),
+        hyphenEnd: Boolean(to < rows.length && own.at(-1).parts.some((p) => p.line?.hyphen)),
       };
     });
   }
@@ -724,6 +840,9 @@
     textRows,
     textPages,
     layPage,
+    figureSize,
+    listKind,
+    idOf,
     linePart,
     lineHtml,
     sign,

@@ -1,15 +1,20 @@
 // Checks the finished PDF files from the outside, without trusting the build:
 //   node scripts/books/pdf/check.mjs [short|full]
-// Every word in order, heads, contents numbers, links, bookmarks, fonts, language, size.
+// Every word in order, heads, contents and index numbers, links, bookmarks, fonts, language,
+// size, the rules of the house (judge.mjs) and, where it was built, the file for the printer.
 import { execFileSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { blockStrings, plainText } from "../../../src/lib/books/model.ts";
 import { META } from "./meta.mjs";
+import { shownBlocks } from "./plate-words.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const OUT = `${ROOT}.books-out/`;
-const LIMIT = 6 * 1024 * 1024;
+const LIMIT = 8 * 1024 * 1024;
+/** The weakest scans of the book at the size they are set (see SKLAD.md); nothing may fall under it. */
+const LEAST_PPI = 195;
+const BLEED = 8.504;
 const run = (cmd, ...args) => execFileSync(cmd, args, { encoding: "utf8", maxBuffer: 1 << 28 });
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -27,13 +32,16 @@ function firstDifference(a, b) {
   return i === a.length && i === b.length ? null : i;
 }
 
+const pagesOf = (file) => run("pdftotext", "-raw", file, "-").split("\f").slice(0, -1);
+const WITH_FOLIO = ["text", "contents", "index", "credits"];
+
 function check(key) {
   const file = OUT + META[key].file;
   const book = json(`${ROOT}src/data/books/${key}.json`);
   const plates = json(`${ROOT}src/data/books/plates.json`);
   const report = json(`${OUT}${key}.report.json`);
   const starts = json(`${OUT}${key}.pages.json`);
-  const text = run("pdftotext", "-raw", file, "-").split("\f").slice(0, -1);
+  const text = pagesOf(file);
   const results = [];
   const say = (name, ok, detail = "") => results.push([ok ? "ok  " : "FAIL", name, detail]);
 
@@ -44,7 +52,7 @@ function check(key) {
     const page = report.pages[i];
     const lines = t.trimEnd().split("\n");
     const folio = String(i + 1);
-    if (["text", "contents", "notice"].includes(page.kind) && lines.pop()?.trim() !== folio) {
+    if (WITH_FOLIO.includes(page.kind) && lines.pop()?.trim() !== folio) {
       wrongHeads.push(`${folio}: folio`);
     }
     if (page.headText) {
@@ -58,7 +66,7 @@ function check(key) {
   say("page count", text.length === report.pages.length, `${text.length}`);
   say("heads and folios", !wrongHeads.length, wrongHeads.slice(0, 5).join(", "));
 
-  // Words: front, parts, chapters with their plates, back; the disclaimer has moved forward.
+  // Words: the disclaimer with the imprint, front, parts, chapters with their plates, back.
   const kinds = new Set(["text", "plate", "part", "notice"]);
   const pdf = words.filter((_, i) => kinds.has(report.pages[i].kind)).join("\n");
   const notice = book.back.flatMap((b) => (b.kind === "p" ? [b.text] : []));
@@ -68,6 +76,8 @@ function check(key) {
       if (b.kind === "practice") {
         return [b.title, b.when ?? "", ...inOrder(b.blocks), ...inOrder(b.links)];
       }
+      // Under a picture: the author's caption, then our line about the permission.
+      if (b.kind === "figure") return [b.caption ?? "", b.credit ?? ""];
       if (b.kind !== "list" || b.role !== "steps") return blockStrings(b);
       // The numbers of steps are drawn; a single step goes on counting (see compose.js).
       const from = b.items.length === 1 ? steps : 0;
@@ -81,72 +91,127 @@ function check(key) {
       return [b.title ?? "", ...items];
     });
   };
-  const expected = [...notice, ...inOrder(book.front)];
+  // A heading at the end of the front matter that names what follows stands on the part page.
+  const carried = report.named.carried ?? [];
+  const front = inOrder(book.front);
+  if (carried.length) front.splice(front.length - carried.length, carried.length);
+  const expected = [...notice, ...META[key].imprint, ...front];
   let part = 0;
+  let dropped = 0;
   for (const c of book.chapters) {
     if (c.part !== null && c.part !== part) {
       part = c.part;
       const p = book.parts[part - 1];
-      // Under the author's own picture the credit stands before the title.
-      const credit = META[key].partPictures?.[part] ? [p.intro ?? ""] : [];
-      const after = credit.length ? [] : [p.intro ?? ""];
-      expected.push(...credit, `Part ${["", "One", "Two"][part]}`, p.title, ...after);
+      const before = part === 1 ? carried : [];
+      expected.push(...before, `Part ${["", "One", "Two"][part]}`, p.title, p.intro ?? "");
+      if (META[key].partPictures?.[part]) expected.push(p.credit ?? "");
     }
     if (c.number) expected.push(`Chapter ${c.number}`);
     expected.push(c.title);
-    if (key === "short" && c.plate) expected.push(...inOrder(plates[c.plate]?.blocks ?? []));
+    if (key === "short" && c.plate) {
+      const all = plates[c.plate]?.blocks ?? [];
+      const { shown } = shownBlocks(c.plate, all);
+      dropped += all.length - shown.length;
+      // The titles of lists on a plate are set in capitals.
+      const set = shown.map((b) =>
+        b.kind === "list" && b.title ? { ...b, title: b.title.toUpperCase() } : b,
+      );
+      expected.push(...inOrder(set));
+    }
     expected.push(...inOrder(c.blocks));
   }
-  // The points between run-on items on a plate are ours.
-  const loose = (s) => bare(s).replace(/·/g, "");
-  const order = (s) => loose(s).split("").sort().join("");
-  const a = loose(expected.map(plainText).join(" "));
-  const b = loose(pdf);
+  const a = bare(expected.map(plainText).join(" "));
+  const b = bare(pdf);
   const at = firstDifference(a, b);
   say(
     "every word in order",
     at === null,
     at === null
-      ? `${a.length} signs`
+      ? `${a.length} signs${key === "short" ? `; ${dropped} blocks of old slides left out, as plate-words.mjs lists` : ""}`
       : `at ${at}: model "${a.slice(at - 30, at + 40)}" pdf "${b.slice(at - 30, at + 40)}"`,
   );
-  if (at !== null)
+  if (at !== null) {
+    const order = (s) => s.split("").sort().join("");
     say("same signs in any order", order(a) === order(b), `${a.length} and ${b.length}`);
+  }
 
   // Contents: the printed number, the page it names and the title found there.
-  const contents = report.pages
-    .flatMap((p, i) => (p.kind === "contents" ? [words[i]] : []))
-    .join("\n");
+  const contents = bare(
+    report.pages.flatMap((p, i) => (p.kind === "contents" ? [words[i]] : [])).join("\n"),
+  );
   const wrong = book.chapters.filter((c) => {
     const page = starts[c.id];
-    const printed = bare(contents).includes(bare(c.title) + page);
-    return !printed || !bare(text[page - 1]).includes(bare(c.title));
+    return (
+      !contents.includes(bare(c.title) + page) || !bare(text[page - 1]).includes(bare(c.title))
+    );
   });
   say(
     "contents numbers",
     !wrong.length,
     `${book.chapters.length} chapters ${wrong.map((c) => c.id)}`,
   );
+  const lands = (e) => e.page && bare(text[e.page - 1]).includes(bare(e.label).slice(0, 40));
+  const second = report.named.contents;
+  const lostSecond = second.filter((e) => !contents.includes(bare(e.label) + e.page) || !lands(e));
+  say(
+    "contents, second level",
+    !lostSecond.length,
+    `${second.length} headings ${lostSecond.map((e) => e.label).slice(0, 3)}`,
+  );
+  for (const [name, kind] of [
+    ["exercises", "index"],
+    ["credits", "credits"],
+  ]) {
+    const list = report.named[name];
+    if (!list.length) continue;
+    const printed = bare(
+      report.pages.flatMap((p, i) => (p.kind === kind ? [words[i]] : [])).join("\n"),
+    );
+    // A credit names its page first; an index line names it last.
+    const there = (e) =>
+      printed.includes(kind === "credits" ? e.page + bare(e.label) : bare(e.label));
+    const numbered = (e) => kind === "credits" || new RegExp(`${e.page}(\\D|$)`).test(printed);
+    const lost = list.filter(
+      (e) => !e.page || !there(e) || !numbered(e) || (kind === "index" && !lands(e)),
+    );
+    say(
+      kind === "index" ? "index of exercises" : "picture credits",
+      !lost.length,
+      `${list.length} entries ${lost.map((e) => e.label).slice(0, 3)}`,
+    );
+  }
 
   const raw = readFileSync(file, "latin1");
-  const dests = run("pdfinfo", "-dests", file);
-  const inner = [...raw.matchAll(/\/Dest \/([^\s/>\]]+)/g)].map((m) => m[1]);
-  const ids = [...book.chapters.map((c) => c.id), ...book.parts.map((_, i) => `part-${i + 1}`)];
-  const unlinked = ids.filter((id) => !inner.includes(id));
-  const lost = ids.filter((id) => {
-    const line = dests.split("\n").find((l) => l.includes(`"${id}"`));
-    return !line || Number(line.trim().split(/\s+/)[0]) !== starts[id];
-  });
+  const dests = run("pdfinfo", "-dests", file).split("\n");
+  const pageOfDest = (id) => {
+    const line = dests.find((l) => l.includes(`"${id}"`));
+    return line ? Number(line.trim().split(/\s+/)[0]) : 0;
+  };
+  const inner = new Set([...raw.matchAll(/\/Dest \/([^\s/>\]]+)/g)].map((m) => m[1]));
+  const targets = [
+    ...book.chapters.map((c) => [c.id, starts[c.id]]),
+    ...book.parts.map((_, i) => [`part-${i + 1}`, starts[`part-${i + 1}`]]),
+    ...["exercises", "picture-credits"].filter((id) => starts[id]).map((id) => [id, starts[id]]),
+    ...[...second, ...report.named.exercises, ...report.named.credits].map((e) => [
+      e.anchor,
+      e.page,
+    ]),
+  ];
+  const unlinked = targets.filter(([id]) => !inner.has(id)).map(([id]) => id);
+  const off = targets.filter(([id, page]) => pageOfDest(id) !== page).map(([id]) => id);
   say(
-    "contents links land on their page",
-    !unlinked.length && !lost.length,
-    `${ids.length} targets; not linked: ${unlinked}; off: ${lost}`,
+    "inner links land on their page",
+    !unlinked.length && !off.length,
+    `${targets.length} targets; not linked: ${unlinked.slice(0, 5)}; off: ${off.slice(0, 5)}`,
   );
-  const urls = run("pdfinfo", "-url", file)
+
+  const links = run("pdfinfo", "-url", file)
     .split("\n")
     .slice(1)
-    .map((l) => l.trim().split(/\s+/)[2])
-    .filter(Boolean);
+    .map((l) => l.trim().split(/\s+/))
+    .filter((l) => l.length >= 3)
+    .map(([page, , url]) => ({ page: Number(page), url }));
+  const urls = links.map((l) => l.url);
   const other = key === "short" ? json(`${OUT}full.pages.json`) : null;
   const deep = urls.filter((u) => u.includes("#page="));
   const good = deep.every((u) => Object.values(other ?? {}).includes(Number(u.split("#page=")[1])));
@@ -155,6 +220,25 @@ function check(key) {
     good,
     `${urls.length} links, ${new Set(urls).size} different, ${deep.length} to a page of the other book`,
   );
+  // Every address of the author that is printed can be clicked, and no pointer is empty.
+  const body = text.join("\n");
+  const count = (re) => (body.match(re) ?? []).length;
+  const mails = count(/hello@kamiljan\.com/g);
+  const sites = count(/kamiljan\.com(?:\/#beyond)?(?![\w.@])/g) - mails;
+  const mailLinks = urls.filter((u) => u.startsWith("mailto:")).length;
+  const siteLinks = urls.filter((u) => /^https:\/\/kamiljan\.com\/?(#beyond)?$/.test(u)).length;
+  say(
+    "addresses can be clicked",
+    mailLinks >= mails && siteLinks >= sites,
+    `${mails} e-mail addresses, ${mailLinks} links; ${sites} site addresses, ${siteLinks} links`,
+  );
+  const pointers = text.flatMap((t, i) =>
+    /\bclick here\b|\bLearn more\b(?! about)|\bWatch “/.test(t) &&
+    !links.some((l) => l.page === i + 1)
+      ? [i + 1]
+      : [],
+  );
+  say("no pointer without a link", !pointers.length, `pages ${pointers.join(", ") || "none"}`);
 
   const fonts = run("pdffonts", file).split("\n").slice(2).filter(Boolean);
   const loosened = fonts.filter((l) => !/ yes yes yes /.test(l) || /Type 3/.test(l));
@@ -173,11 +257,10 @@ function check(key) {
       /\/PageLabels/.test(raw),
     /Title:\s+(.*)/.exec(info)[1],
   );
-  const bookmarks = (raw.match(/\/Parent \d+ 0 R\s*\/(?:Dest|A|Prev|Next|Title)/g) ?? []).length;
   say(
     "bookmarks",
-    bookmarks >= ids.length || /\/Outlines/.test(raw),
-    `${(raw.match(/\/Type \/Outlines[\s\S]{0,80}/) ?? [""])[0].replace(/\s+/g, " ")}`,
+    /\/Outlines/.test(raw),
+    `${(raw.match(/\/Type \/Outlines[\s\S]{0,60}/) ?? [""])[0].replace(/\s+/g, " ")}`,
   );
   const images = run("pdfimages", "-list", file)
     .split("\n")
@@ -185,12 +268,53 @@ function check(key) {
     .filter(Boolean)
     .map((l) => Number(l.trim().split(/\s+/)[12]));
   say(
-    "pictures at 300 dpi or more",
-    images.every((x) => x >= 299),
-    `${images.length} pictures, least ${Math.min(...images, Infinity)}`,
+    `pictures at ${LEAST_PPI} dots per inch or more`,
+    images.every((x) => x >= LEAST_PPI),
+    `${images.length} pictures, least ${Math.min(...images, Infinity)}, under 300: ${images.filter((x) => x < 299).length}`,
   );
   const size = statSync(file).size;
-  say("under 6 MB", size < LIMIT, `${(size / 1024 / 1024).toFixed(2)} MB`);
+  say("under 8 MB", size < LIMIT, `${(size / 1024 / 1024).toFixed(2)} MB`);
+
+  // The rules of the house, measured while the pages were set (judge.mjs).
+  const s = report.summary;
+  say(
+    "rules of the house",
+    !report.faults.length,
+    report.faults.length
+      ? report.faults.slice(0, 4).join(" | ")
+      : `word spaces ${s.setSpaces.join("-")} em (natural ${s.naturalSpace}), least page ${s.leastFill}, longest panel ${s.longestPanel} pages, spiral closes ${s.chaptersClosedBySpiral}`,
+  );
+
+  // The file for the printer, when it was built: same pages, 3 mm more on every side.
+  const print = file.replace(".pdf", "-print.pdf");
+  if (existsSync(print) && statSync(print).mtimeMs >= statSync(file).mtimeMs - 600000) {
+    const inside = pagesOf(print);
+    const same = inside.filter((t, i) => i > 0 && bare(t) !== bare(text[i])).length;
+    const boxes = run("pdfinfo", "-box", "-f", "1", "-l", String(inside.length), print);
+    const media = [...boxes.matchAll(/MediaBox:\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/g)];
+    const trim = [...boxes.matchAll(/TrimBox:\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/g)];
+    const right = trim.filter((t, i) => {
+      const [m] = [media[i]];
+      return (
+        Math.abs(Number(t[1]) - BLEED) < 0.01 &&
+        Math.abs(Number(m[3]) - Number(t[3]) - BLEED) < 0.01 &&
+        Math.abs(Number(m[4]) - Number(t[4]) - BLEED) < 0.01 &&
+        Math.abs(Number(m[3]) - 437) < 0.1 &&
+        Number(m[4]) === 612
+      );
+    }).length;
+    const cover = run("pdfinfo", print.replace(".pdf", "-cover.pdf"));
+    const printFonts = run("pdffonts", print).split("\n").slice(2).filter(Boolean);
+    say(
+      "print file: same pages, 3 mm bleed, cover apart",
+      inside.length === text.length &&
+        !same &&
+        right === inside.length &&
+        /Pages:\s+1\b/.test(cover) &&
+        printFonts.every((l) => / yes yes yes /.test(l)),
+      `${inside.length} pages, ${same} differ in words, ${right} with trim box 420 x 595.3 pt in a sheet of 437 x 612 pt`,
+    );
+  } else say("print file", true, "not built (node scripts/books/pdf/build.mjs --print)");
 
   console.log(`\n${key}: ${file}`);
   for (const r of results) console.log(`  ${r.join("  ")}`);

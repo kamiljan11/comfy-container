@@ -1,0 +1,130 @@
+/* /ksiazki: two books on a shelf, in the colours of the site (site.css). Phone first. */
+.shelf-head .svc-h1 {
+  text-wrap: balance;
+}
+.shelf {
+  display: grid;
+  gap: 40px;
+  margin-top: 24px;
+}
+.shelf-book {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px 18px;
+  align-items: start;
+}
+.shelf-cover-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid rgba(226, 178, 91, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.shelf-start {
+  margin-bottom: 4px;
+  color: var(--teal-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.shelf-title {
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.shelf-size {
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.shelf-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shelf-actions .btn-primary,
+.shelf-actions .btn-ghost {
+  flex: 1;
+  min-height: 48px;
+  justify-content: center;
+  text-align: center;
+}
+.shelf-link,
+.shelf-files a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  color: var(--teal-2);
+  font-size: 15px;
+}
+.shelf-link {
+  padding: 0 8px;
+}
+.shelf-files {
+  grid-column: 1 / -1;
+  margin-top: -4px;
+  list-style: none;
+}
+.shelf-files a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.shelf-lead {
+  margin-top: 48px;
+}
+.shelf-note {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.shelf-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shelf-flip {
+  display: none;
+  margin-top: 72px;
+}
+@media (min-width: 900px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .shelf-book {
+    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto;
+    gap: 16px 24px;
+  }
+  .shelf-cover {
+    grid-row: 1 / span 2;
+  }
+  .shelf-title {
+    font-size: 21px;
+  }
+  .shelf-actions {
+    grid-column: 2;
+  }
+  .shelf-link {
+    padding: 0;
+    white-space: nowrap;
+  }
+  .shelf-actions .btn-primary,
+  .shelf-actions .btn-ghost {
+    flex: 0 1 auto;
+    padding-inline: 18px;
+  }
+  .shelf-flip {
+    display: block;
+  }
+}

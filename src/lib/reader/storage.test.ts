@@ -1,0 +1,109 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  DEFAULT_PREFS,
+  loadPlace,
+  loadPrefs,
+  LOOK_SCRIPT,
+  parsePlace,
+  parsePrefs,
+  savePlace,
+  savePrefs,
+  SIZE_STEPS,
+} from "./storage";
+
+afterEach(() => vi.unstubAllGlobals());
+
+function memory(): Storage {
+  const m = new Map<string, string>();
+  return {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+  } as Storage;
+}
+
+describe("parsePrefs", () => {
+  it("falls back on every broken value by itself", () => {
+    expect(parsePrefs(null)).toEqual(DEFAULT_PREFS);
+    expect(parsePrefs("{half")).toEqual(DEFAULT_PREFS);
+    expect(parsePrefs('"text"')).toEqual(DEFAULT_PREFS);
+    expect(parsePrefs('{"size":99,"theme":"pink","face":"plain"}')).toEqual({
+      ...DEFAULT_PREFS,
+      size: SIZE_STEPS.length - 1,
+      face: "plain",
+    });
+  });
+  it("follows the device until somebody chooses", () => {
+    expect(DEFAULT_PREFS.theme).toBe("auto");
+    expect(SIZE_STEPS[DEFAULT_PREFS.size]).toBe(1);
+  });
+});
+
+describe("parsePlace", () => {
+  it("takes only an address that can be ours", () => {
+    expect(parsePlace('{"id":"../x","block":1,"share":0.5}')).toBeNull();
+    expect(parsePlace('{"id":"a","title":"A","block":3,"share":0.5}')).toEqual({
+      id: "a",
+      title: "A",
+      block: 3,
+      share: 0.5,
+    });
+    expect(parsePlace('{"id":"a","block":-3,"share":7}')).toEqual({
+      id: "a",
+      title: "",
+      block: 0,
+      share: 0,
+    });
+  });
+});
+
+describe("saving on the device", () => {
+  it("keeps the look, and one place for each book", () => {
+    vi.stubGlobal("localStorage", memory());
+    savePrefs({ ...DEFAULT_PREFS, theme: "night" });
+    savePlace("short", { id: "a", title: "A", block: 2, share: 0.1 });
+    savePlace("full", { id: "b", title: "B", block: 4, share: 0.2 });
+    expect(loadPrefs().theme).toBe("night");
+    expect(loadPlace("short")?.id).toBe("a");
+    expect(loadPlace("full")?.id).toBe("b");
+  });
+
+  it("goes on reading when storage is blocked", () => {
+    const blocked = () => {
+      throw new Error("SecurityError");
+    };
+    vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(loadPrefs()).toEqual(DEFAULT_PREFS);
+    expect(() => savePrefs(DEFAULT_PREFS)).not.toThrow();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
+  });
+});
+
+describe("LOOK_SCRIPT", () => {
+  function run(saved: string | null) {
+    const set: Record<string, string> = {};
+    const parentElement = {
+      dataset: {} as Record<string, string>,
+      style: { setProperty: (k: string, v: number) => (set[k] = String(v)) },
+    };
+    const store = { getItem: () => saved };
+    new Function("localStorage", "document", LOOK_SCRIPT)(store, {
+      currentScript: { parentElement },
+    });
+    return { ...parentElement.dataset, ...set };
+  }
+  it("sets before the paint what applyPrefs sets later", () => {
+    expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain"}')).toEqual({
+      theme: "night",
+      spacing: "loose",
+      face: "plain",
+      "--rd-scale": "1.25",
+    });
+  });
+  it("does nothing on a first visit or with a broken value", () => {
+    expect(run(null)).toEqual({});
+    expect(run("{half")).toEqual({});
+    expect(run('{"theme":"<b>","size":"4x"}')).toEqual({});
+  });
+});

@@ -1,6 +1,6 @@
 {
   "preface": {
-    "alt": "A few bright stars joined by a thin line into a spiral, with one light in the middle of the night sky.",
+    "alt": "Twelve stars joined by a thin line into a spiral around one light in the night sky.",
     "blocks": []
   },
   "part-1": {
@@ -50,7 +50,7 @@
   },
   "consciousness": {
     "alt": "A light in the middle, around it a ring of fine rays like the iris of an eye, and around that a field of dots that has no edge.",
-    "slideTitle": "What Is Concioussness?",
+    "slideTitle": "What Is Consciousness?",
     "blocks": [
       {
         "kind": "p",
@@ -66,11 +66,11 @@
           },
           {
             "head": "The Inner Witness",
-            "text": "There’s a quet awareness behind it all It sees without judging. It’s deeper than thoughts."
+            "text": "There’s a quiet awareness behind it all It sees without judging. It’s deeper than thoughts."
           },
           {
             "head": "Universal Field",
-            "text": "This awareness feels shares. Not just mine but something larger. One presents flowing through all life."
+            "text": "This awareness feels shared. Not just mine but something larger. One presence flowing through all life."
           }
         ]
       },
@@ -89,20 +89,26 @@
     ],
     "proposals": [
       {
-        "printed": "Concioussness",
-        "correct": "Consciousness"
-      },
-      {
         "printed": "I feel, I feel, I act",
         "correct": "I think, I feel, I act."
       },
       {
-        "printed": "quet",
-        "correct": "quiet"
-      },
-      {
         "printed": "behind it all It sees",
         "correct": "behind it all. It sees"
+      },
+      {
+        "printed": "my Individual Experience",
+        "correct": "my Individual Experience."
+      }
+    ],
+    "corrected": [
+      {
+        "printed": "Concioussness",
+        "correct": "Consciousness"
+      },
+      {
+        "printed": "quet",
+        "correct": "quiet"
       },
       {
         "printed": "feels shares",
@@ -111,10 +117,6 @@
       {
         "printed": "One presents",
         "correct": "One presence"
-      },
-      {
-        "printed": "my Individual Experience",
-        "correct": "my Individual Experience."
       }
     ]
   },
@@ -129,7 +131,7 @@
     ]
   },
   "levels": {
-    "alt": "A spiral rises in five turns, each wider than the one below, and its last thread winds into a light.",
+    "alt": "A spiral rises in five turns, each wider than the one below, and above the last turn it winds into a light.",
     "slideTitle": "What Are The Levels/Depth Of The Consciousness?",
     "blocks": [
       {
@@ -146,10 +148,10 @@
           },
           {
             "head": "Integration",
-            "text": "Begining of Inner Healing"
+            "text": "Beginning of Inner Healing"
           },
           {
-            "head": "Nutruting Awareness",
+            "head": "Nurturing Awareness",
             "text": "Spiritual Realisations"
           },
           {
@@ -165,33 +167,37 @@
     ],
     "proposals": [
       {
+        "printed": "Curiosity There Must Be More",
+        "correct": "Curiosity: There Must Be More"
+      }
+    ],
+    "corrected": [
+      {
         "printed": "Begining",
         "correct": "Beginning"
       },
       {
         "printed": "Nutruting",
         "correct": "Nurturing"
-      },
-      {
-        "printed": "Curiosity There Must Be More",
-        "correct": "Curiosity: There Must Be More"
       }
     ]
   },
   "peak": {
-    "alt": "The top of a mountain touches the sun, and the lines of the mountain run on under the ground as roots.",
+    "alt": "The top of a mountain touches a light above the horizon; one bright line runs up the mountain to it.",
     "slideTitle": "What Are The Peak Experiences?",
     "blocks": [
       {
         "kind": "p",
-        "text": "Temporary, transformative glimpses into higher-states of concioussness, often intense, awe-filled moments of unity, insight or deep connection."
+        "text": "Temporary, transformative glimpses into higher-states of consciousness, often intense, awe-filled moments of unity, insight or deep connection."
       }
     ],
     "proposals": [
       {
         "printed": "higher-states",
         "correct": "higher states"
-      },
+      }
+    ],
+    "corrected": [
       {
         "printed": "concioussness",
         "correct": "consciousness"
@@ -267,7 +273,7 @@
     ]
   },
   "practical": {
-    "alt": "A plain bowl of water stands on a table and mirrors the light above it.",
+    "alt": "A plain bowl of water with a gold rim; the light above it is mirrored in the water, and eight fine rings go out from the mirror.",
     "slideTitle": "What Is The Practical Spirituality?",
     "blocks": [
       {
@@ -322,21 +328,18 @@
     "blocks": []
   },
   "path": {
-    "alt": "A labyrinth with one single way; eight marks stand on it and it ends at a light in the middle.",
+    "alt": "A labyrinth with one single way; seven marks stand in a row on its seven rounds, and the way ends at a light in the middle.",
     "slideTitle": "The Practical Spiritual Path",
     "blocks": [
       {
         "kind": "p",
-        "text": "Key practices to accelerate The Evolution of Concioussness, reduce unessesary suffering, and cultivate deep life satisfaction."
+        "text": "Key practices to accelerate The Evolution of Consciousness, reduce unnecessary suffering, and cultivate deep life satisfaction."
       },
       {
         "kind": "list",
         "role": "steps",
         "title": "HOW TO WALK IT",
         "items": [
-          {
-            "text": "Join the Community"
-          },
           {
             "text": "Practice the Activation Sessions Regularly"
           },
@@ -373,7 +376,7 @@
         "text": "Recognize distractions and either transform or eliminate them."
       }
     ],
-    "proposals": [
+    "corrected": [
       {
         "printed": "Concioussness",
         "correct": "Consciousness"
@@ -381,6 +384,12 @@
       {
         "printed": "unessesary",
         "correct": "unnecessary"
+      }
+    ],
+    "removed": [
+      {
+        "printed": "Join the Community",
+        "why": "Kamil 24.12.2026: the community no longer exists"
       }
     ]
   },
@@ -640,12 +649,12 @@
     ]
   },
   "formal": {
-    "alt": "The sun and the moon stand on one horizon; gold arcs of the day join them above, dotted arcs of the night below.",
+    "alt": "The sun and a thin moon stand on one horizon; gold arcs of the day join them above, dotted arcs of the night below.",
     "slideTitle": "Develop Formal Spiritual Practice",
     "blocks": [
       {
         "kind": "p",
-        "text": "Regular, intentionally structured block of time devoted to sacred activities that unite mind, body, and spirit and deepe connection with the divine, the self, or the universe."
+        "text": "Regular, intentionally structured block of time devoted to sacred activities that unite mind, body, and spirit and deepen connection with the divine, the self, or the universe."
       },
       {
         "kind": "list",
@@ -715,10 +724,6 @@
     ],
     "proposals": [
       {
-        "printed": "deepe connection",
-        "correct": "deepen connection"
-      },
-      {
         "printed": "Begin the day with, intention",
         "correct": "Begin the day with intention"
       },
@@ -729,6 +734,12 @@
       {
         "printed": "at the evening",
         "correct": "in the evening"
+      }
+    ],
+    "corrected": [
+      {
+        "printed": "deepe connection",
+        "correct": "deepen connection"
       }
     ]
   },
@@ -830,12 +841,12 @@
     ]
   },
   "reflection": {
-    "alt": "A winding stair seen from above; its steps grow brighter on the way in to a light.",
+    "alt": "A shell cut open: one smooth spiral with curved chamber walls, and a light at its innermost point.",
     "slideTitle": "Engage in Deep Reflection",
     "blocks": [
       {
         "kind": "p",
-        "text": "Practice of slowing down to deeply examine thoughts, feelings, and experiences, with honesty and curiocity."
+        "text": "Practice of slowing down to deeply examine thoughts, feelings, and experiences, with honesty and curiosity."
       },
       {
         "kind": "list",
@@ -918,16 +929,18 @@
     ],
     "proposals": [
       {
-        "printed": "curiocity",
-        "correct": "curiosity"
-      },
-      {
         "printed": "Let insights to emerge.",
         "correct": "Let insights emerge."
       },
       {
         "printed": "constant questioning Why",
         "correct": "constant questioning: Why?"
+      }
+    ],
+    "corrected": [
+      {
+        "printed": "curiocity",
+        "correct": "curiosity"
       }
     ]
   },
@@ -948,13 +961,13 @@
             "text": "Regenerative High Quality Sleep"
           },
           {
-            "text": "Healthy Nutitional Balanced Diet"
+            "text": "Healthy Nutritional Balanced Diet"
           },
           {
             "text": "Regular Daily Movement"
           },
           {
-            "text": "Supportive Nutruting Social Connections."
+            "text": "Supportive Nurturing Social Connections."
           },
           {
             "text": "Mental Well-Being & Stress Management"
@@ -967,7 +980,7 @@
         "title": "HOW TO",
         "items": [
           {
-            "text": "Try Your Very Best every day to live in a healthy conciouss way."
+            "text": "Try Your Very Best every day to live in a healthy conscious way."
           }
         ]
       },
@@ -983,7 +996,7 @@
             "text": "How can I increase quality of each of the pillars?"
           },
           {
-            "text": "What destructive habits go againt my healthy lifestyle?"
+            "text": "What destructive habits go against my healthy lifestyle?"
           },
           {
             "text": "How can I actively eliminate or transform them?"
@@ -993,16 +1006,18 @@
     ],
     "proposals": [
       {
+        "printed": "Connections.",
+        "correct": "Connections"
+      }
+    ],
+    "corrected": [
+      {
         "printed": "Nutitional",
         "correct": "Nutritional"
       },
       {
         "printed": "Nutruting",
         "correct": "Nurturing"
-      },
-      {
-        "printed": "Connections.",
-        "correct": "Connections"
       },
       {
         "printed": "conciouss",
@@ -1015,7 +1030,7 @@
     ]
   },
   "sensitivity": {
-    "alt": "Fine lines of a field spread like wings on both sides of a light.",
+    "alt": "A small drop of light above still water, and very fine rings spreading from it far out to the edge.",
     "slideTitle": "Cultivate Spiritual Sensitivity",
     "blocks": [
       {
@@ -1037,10 +1052,10 @@
             "text": "Seek sacred in the ordinary"
           },
           {
-            "text": "Practice Concious Presence"
+            "text": "Practice Conscious Presence"
           },
           {
-            "text": "Value Spontanous Insights"
+            "text": "Value Spontaneous Insights"
           },
           {
             "text": "Embrace Spontaneity in Life"
@@ -1119,14 +1134,6 @@
     ],
     "proposals": [
       {
-        "printed": "Concious",
-        "correct": "Conscious"
-      },
-      {
-        "printed": "Spontanous",
-        "correct": "Spontaneous"
-      },
-      {
         "printed": "Everyday Encounter",
         "correct": "Everyday Encounters"
       },
@@ -1137,6 +1144,16 @@
       {
         "printed": "Gaze the Night Sky",
         "correct": "Gaze at the Night Sky"
+      }
+    ],
+    "corrected": [
+      {
+        "printed": "Concious",
+        "correct": "Conscious"
+      },
+      {
+        "printed": "Spontanous",
+        "correct": "Spontaneous"
       }
     ]
   },

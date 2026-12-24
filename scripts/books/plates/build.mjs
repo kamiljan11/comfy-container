@@ -1,4 +1,6 @@
 // Draws every plate: node scripts/books/plates/build.mjs [id ...]
+// Files: <id>.svg (A5 with bleed), <id>-phone.svg (4:5) and, for the list plates, <id>-open.svg
+// (A5 with bleed, the drawing as large and as high as on an open plate).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Sheet } from "./ink.mjs";
@@ -49,6 +51,8 @@ for (const [id, kind, drawing = id] of PLATES) {
     [STAGES[kind], "", 1],
     [STAGES.phone, "-phone", 1.45],
   ];
+  // The full book sets no lists on a plate, so its openers of part two get the large stage of part one.
+  if (kind === "list") versions.push([STAGES.open, "-open", 1]);
   for (const [stage, suffix, weight] of versions) {
     const sheet = new Sheet(stage.W, stage.H, weight);
     drawings[drawing](sheet, stage);

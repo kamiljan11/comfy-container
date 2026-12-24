@@ -5,7 +5,21 @@
 
   /** Inline markup -> characters, each with its style. */
   function parseInline(src) {
-    return curl(readInline(src));
+    return curl(addressed(readInline(src)));
+  }
+
+  /** The author's own addresses in running text are links, also where the source had none. */
+  const ADDRESSES = [
+    [/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (t) => `mailto:${t}`],
+    [/(?<![\w@.-])kamiljan\.com(?:\/[#\w/-]*)?/g, (t) => `https://${t}`],
+  ];
+  function addressed(chars) {
+    const text = chars.map((c) => (c.mark || c.ch.length !== 1 ? "\uFFFC" : c.ch)).join("");
+    for (const [pattern, href] of ADDRESSES)
+      for (const m of text.matchAll(pattern))
+        for (let i = m.index; i < m.index + m[0].length; i++)
+          if (!chars[i].href) chars[i].href = href(m[0]);
+    return chars;
   }
 
   function readInline(src) {
@@ -69,8 +83,12 @@
     }
   }
 
+  /** Words the patterns of English do not know; they break between their two parts. */
+  const KNOWN = { pratītyasamutpāda: [8] };
+
   /** Allowed break positions in a word, at least three letters on either side. */
   function hyphenate(word) {
+    if (KNOWN[word.toLowerCase()]) return KNOWN[word.toLowerCase()];
     if (word.length < 6 || !/^[a-z]+$/i.test(word)) return [];
     const w = `.${word.toLowerCase()}.`;
     const score = new Array(w.length + 1).fill(0);
@@ -88,6 +106,14 @@
   const ctx = document.createElement("canvas").getContext("2d");
   const SCALE = 20;
   const cache = new Map();
+  /**
+   * The text face is set without ligatures. With any letter space Chrome sets "Th" and "fi"
+   * as two letters instead of one sign, so a line with a hair of letter space came out up
+   * to 5 px wider than measured, and the same word looked two ways on one page. The canvas
+   * leaves the ligatures out as well when it is given a letter space; that is how the width
+   * is taken here. The display face keeps its ligatures; it is never letter-spaced.
+   */
+  const PLAIN_FACE = "Literata";
   function textWidth(text, st, em, strong) {
     const italic = st.italic ? !em : em;
     const weight = strong ? st.bold || 600 : st.weight || 400;
@@ -95,9 +121,11 @@
     const key = `${font}|${text}`;
     let w = cache.get(key);
     if (w === undefined) {
+      const apart = st.family === PLAIN_FACE;
       ctx.font = font;
       ctx.fontKerning = "normal";
-      w = ctx.measureText(text).width / SCALE;
+      ctx.letterSpacing = apart ? `${SCALE}px` : "0px";
+      w = ctx.measureText(text).width / SCALE - (apart ? [...text].length : 0);
       cache.set(key, w);
     }
     return w + (st.track || 0) * text.length;
@@ -122,11 +150,11 @@
       0,
     );
 
-  const isLetter = (c) => Boolean(c) && !c.mark && /[a-z]/i.test(c.ch);
+  const isLetter = (c) => Boolean(c) && !c.mark && /\p{L}/u.test(c.ch);
   const isSpace = (c) => Boolean(c) && c.ch !== "\u00A0" && /\s/.test(c.ch);
 
   /** Characters -> boxes with the kind of break allowed after each. */
-  function boxes(chars, st, mayHyphenate) {
+  function boxes(chars, st, mayHyphenate, whole = false) {
     const out = [];
     let cur = [];
     const flush = (after) => {
@@ -176,15 +204,24 @@
       const c = chars[i];
       cur.push(c);
       const next = chars[i + 1];
-      const around = letters(i - 1, i - 3) && letters(i + 1, i + 3);
+      // After a hyphen of the author: two letters before it, three after ("fixed-by-|timing").
+      const around = letters(i - 1, i - 2) && letters(i + 1, i + 2) && isLetter(chars[i + 3]);
       if (/[—–]/.test(c.ch) && next && !/[\s”’,.]/.test(next.ch)) flush("dash");
-      else if (/[-/]/.test(c.ch) && around) flush("dash");
+      else if (/[-/]/.test(c.ch) && around && !whole) flush("dash");
       i += 1;
     }
     flush("end");
     if (out.length) out[out.length - 1].after = "end";
     return out;
   }
+
+  /**
+   * How far a justified line may be pulled: `tight` = the most a word space shrinks, as a
+   * share of itself; `calm` = how much it shrinks and grows before letters are touched;
+   * `track` = the hair of letter space, in em; `loose` = the growth that costs as much as
+   * the tightest line. A caller may pass other limits (the comparison with Typst's does).
+   */
+  const LIMITS = { tight: 0.2, calm: [-0.1, 0.3], track: [-0.006, 0.014], loose: 0.45 };
 
   /** How far a sign at the line end may hang into the margin, in em. */
   const HANG = { ".": 0.12, ",": 0.12, "-": 0.16, "’": 0.1, "”": 0.1 };
@@ -197,7 +234,8 @@
     const align = opts.align || "justify";
     const justify = align === "justify";
     const chars = typeof src === "string" ? parseInline(src) : src;
-    const list = boxes(chars, st, justify || opts.hyphenate);
+    // `whole`: display lines keep a hyphened word of the author in one piece.
+    const list = boxes(chars, st, justify || opts.hyphenate, opts.whole);
     const n = list.length;
     if (!n) return [];
     const W = opts.width;
@@ -218,12 +256,16 @@
       return (HANG[ch] || 0) * st.size;
     };
 
-    /** Shares the free width of a line between word space and a hair of letter space. */
+    /**
+     * Shares the free width of a line between its word spaces and, past what they take
+     * calmly, a hair of letter space (at most 1.4 % of the type size, which no eye sees).
+     */
+    const lim = { ...LIMITS, ...opts.limits };
     const share = (free, spaces, count) => {
-      const [least, most] = [-0.12 * space * spaces, 0.3 * space * spaces];
+      const [least, most] = lim.calm.map((k) => k * space * spaces);
       let ls = 0;
-      if (free < least) ls = Math.max(-0.006 * st.size, (free - least) / count);
-      if (free > most) ls = Math.min(0.014 * st.size, (free - most) / count);
+      if (free < least) ls = Math.max(lim.track[0] * st.size, (free - least) / count);
+      if (free > most) ls = Math.min(lim.track[1] * st.size, (free - most) / count);
       return { ls, ws: spaces ? (free - ls * count) / spaces : 0 };
     };
 
@@ -235,8 +277,9 @@
       if (last && free >= 0) return nat / room < 0.14 ? 70 : 0;
       if (!spaces) return Math.abs(free) < 0.5 ? 0 : slack > 50 && free > 0 ? 5000 : null;
       const adj = share(free, spaces, count).ws / space;
-      if (adj < -0.22 || adj > slack) return null;
-      return adj < 0 ? 40 * (-adj / 0.22) ** 3 : 60 * (adj / 0.45) ** 3;
+      // A word space never shrinks by more than a fifth: below that words run together.
+      if (adj < -lim.tight || adj > slack) return null;
+      return adj < 0 ? 40 * (-adj / lim.tight) ** 3 : 60 * (adj / lim.loose) ** 3;
     };
 
     const solve = (measure, slack) => {

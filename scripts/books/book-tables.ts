@@ -409,6 +409,7 @@ export const H2 = new Set([
   "Collective Evolution and Interconnectedness",
   "Forms of Peak Experiences",
   "Who Can Experiences These States",
+  "Who Can Experience These States",
   "Pathways to Peak Experiences",
   "Peak Experiences as Reference Points",
   "The Characteristics of the Evolutionary Mindset and True Seeker of The Truth:",
@@ -468,6 +469,8 @@ export const H3 = new Set([
   "Self-Awareness (Understanding what is happening and why):",
   "Reflection (Considering implications and quality; deciding on conscious action):",
   "My favourite exercise routine:",
+  "Spiritual Qualities That Often Emerge:",
+  "Full Body Bodyweight Workout (Excuses Proof, No Equipment Needed Except for Pull-ups):",
   "How to Confront Destructive Habits:",
 ]);
 
@@ -655,3 +658,244 @@ export const NOT_A_BULLET = ["With all my love, Kamil Jan"];
 
 /** Here 🤔 is the icon of an entry in a list, not a question to the reader. */
 export const THINK_AS_ICON = ["Engage in Deep Reflection"];
+
+// ---------------------------------------------------------------------------
+// Kamil Jan's decisions of 24.12.2026 (ksiazki/ZASADY.md, last section). Every
+// difference between the books and the August wording is one line below; the
+// word-for-word test allows these and nothing else. `times` = how often
+// `before` stands in the source of that book (default 1); the builder stops
+// when the count is not met, so no change can spread or get lost unseen.
+
+export interface Change {
+  before: string;
+  after: string;
+  times?: number;
+  /** For the list he reads (ksiazki/ZMIANY-W-TEKSCIE.md). */
+  note?: string;
+}
+
+/** 1. Plain spelling mistakes, as listed in LISTA-DLA-KAMILA.md. */
+const SPELLING_BOTH: Change[] = [
+  { before: "Is this another another self-help book", after: "Is this another self-help book" },
+  {
+    before: "from the begining, that it's rather life long journey",
+    after: "from the beginning, that it's rather lifelong journey",
+  },
+  { before: "as well as cosidered as advanced", after: "as well as considered as advanced" },
+];
+
+export const SHORT_SPELLING: Change[] = [
+  ...SPELLING_BOTH,
+  { before: "complete lasting lasting life happiness", after: "complete lasting life happiness" },
+];
+
+export const FULL_SPELLING: Change[] = [
+  ...SPELLING_BOTH,
+  {
+    before: "What is the Evolution of the Concioussness?",
+    after: "What is the Evolution of the Consciousness?",
+    note: "chapter title",
+  },
+  {
+    before: "Develop Conciouss Healthy Lifestyle",
+    after: "Develop Conscious Healthy Lifestyle",
+    note: "chapter title",
+  },
+  { before: "Who Can Experiences These States", after: "Who Can Experience These States" },
+  { before: "When you see🤔, pause", after: "When you see 🤔, pause", note: "missing space" },
+  { before: "It's recommend first bookmarking", after: "It's recommended first bookmarking" },
+  { before: "transform suffering in our lines and", after: "transform suffering in our lives and" },
+  {
+    before: "ailing to recognize our shared humanity",
+    after: "Failing to recognize our shared humanity",
+  },
+  { before: "Toronto Distellery Districkt.", after: "Toronto Distillery District." },
+  {
+    before: "(Aaucha - purity, Aantosha - contentment",
+    after: "(Saucha - purity, Santosha - contentment",
+  },
+  { before: "Yamas and Nyjamas are", after: "Yamas and Niyamas are" },
+  { before: "DMT (Dynamic Mediation Technique)", after: "DMT (Dynamic Meditation Technique)" },
+  {
+    before: "located in Alrece Costero National Park. photo by. Cristian",
+    after: "located in Alerce Costero National Park. photo by Cristian",
+  },
+  { before: "🔹Ikegai 🔹", after: "🔹Ikigai 🔹" },
+  { before: "🔹 Striking for the Balance 🔹", after: "🔹 Striving for the Balance 🔹" },
+  { before: "and long term-health.", after: "and long-term health." },
+  {
+    before: "to find your canter and internal peace",
+    after: "to find your center and internal peace",
+  },
+  { before: "to calm and canter your mind", after: "to calm and center your mind" },
+  { before: "nourish us or drain us and and how", after: "nourish us or drain us and how" },
+  { before: "Practice Micro- Awareness", after: "Practice Micro-Awareness" },
+];
+
+/** Listed for him, but more than spelling (a word comes or goes): left as the author wrote it. */
+export const NOT_SPELLING: { book: string; is: string; proposed: string }[] = [
+  { book: "full", is: "practical ways how to get there", proposed: "practical ways to get there" },
+  { book: "short", is: "Set daily an intentions.", proposed: "Set daily intentions." },
+  { book: "both", is: "it's rather lifelong journey", proposed: "it's rather a lifelong journey" },
+  { book: "full", is: "Don't play guess game.", proposed: "Don't play a guessing game." },
+];
+
+const SOCIAL = "or on social media";
+
+/** 3. Promises of myspiritway, a community or a newsletter: gone with the smallest cut. */
+export const SHORT_CUTS: Change[] = [
+  {
+    before:
+      "with a trusted friend, family member, on social media, or in the MySpiritWay community and schedule",
+    after: `with a trusted friend, family member ${SOCIAL} and schedule`,
+    note: "the MySpiritWay community does not exist any more",
+  },
+  {
+    before: "Here is Modular Yoga Asana that I follow.",
+    after: "",
+    note: "pointed to myspiritway.org/blog/modular-yoga-asana-for-daily-practice",
+  },
+];
+
+export const FULL_CUTS: Change[] = [
+  {
+    before: "👼 Connect with Like-Minded Community",
+    after: "",
+    note: "offer of a community in »You Will Find Here«",
+  },
+  {
+    before:
+      "I will do my best to keep the web address unchanged, but if it does change, I will notify you via email. You can leave your email address here.",
+    after: "I will do my best to keep the web address unchanged.",
+    note: "there is no e-mail list to notify from",
+  },
+  {
+    before:
+      "You're encouraged to explore these systems on your own, and we'll continue touching on them in the weekly newsletter.",
+    after: "You're encouraged to explore these systems on your own.",
+    note: "no newsletter",
+  },
+  {
+    before: " or transcendent awareness. For live sessions click here",
+    after: " or transcendent awareness.",
+    note: "pointed to youtube.com/@myspiritway/streams, which answers »not found«",
+  },
+  {
+    before:
+      "**1. Join the Community** - subscribe to the YouTube channel, and leave your name and email to be added to email list.",
+    after: `**1. Find Support Around You** - If you need direct help or guidance, email me at ${MAIL}. Beyond that, look for a supportive circle where you actually live — a meditation group, a sitting group, a class, or simply people walking a similar path. Practising alongside others in person carries you further than any online list can.`,
+    note: "no community, no e-mail list, the channel youtube.com/@myspiritway answers »not found«; the step now reads as it does in the short edition since August, so both editions count the same nine steps",
+  },
+  {
+    before: "with a friend, family member, on social media, or MySpiritWay community.",
+    after: `with a friend, family member ${SOCIAL}.`,
+    note: "the MySpiritWay community does not exist any more",
+  },
+  {
+    before: "(many of them we will explore in the weekly newsletter)",
+    after: "",
+    note: "no newsletter",
+  },
+  {
+    before:
+      " You might also want to reach out to other members of MySpiritWay community on the WhatsApp Group. Simply write short story of what you would like to achieve, who you are, where are you based, and if there is someone else who has similar goals you can more actively support one another.",
+    after: "",
+    note: "no community, no WhatsApp group",
+  },
+];
+
+const tube = "https://www.youtube.com/watch?v=";
+
+/**
+ * 3. Pointers »here / click here / learn more«. The capture of the page lost their addresses;
+ * the saved page (Obsidian, Source HTML) still has them. Where the address is alive and is
+ * not myspiritway, the author's words carry it again and no word goes.
+ */
+export const FULL_POINTERS: Change[] = [
+  {
+    before: "of awareness itself. Learn more here 🔎",
+    after:
+      "of awareness itself. [Learn more here](https://www.siftingtothetruth.com/blog/2019/6/7/the-ultimate-guide-to-spiritual-self-inquiry) 🔎",
+  },
+  {
+    before: "Blueprint by Bryan Johnson🔎",
+    after: "[Blueprint by Bryan Johnson](https://protocol.bryanjohnson.com/)🔎",
+  },
+  {
+    before: "🔹 A healthy lifestyle - WHO recommendations",
+    after:
+      "🔹 [A healthy lifestyle - WHO recommendations](https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations)",
+  },
+  {
+    before: "find out about what are Microgreens here▶️",
+    after: `find out about what are Microgreens [here](${tube}dtvuMNVLISo)▶️`,
+  },
+  {
+    before: "and personalized consideration). Learn more",
+    after: `and personalized consideration). [Learn more](${tube}vhmtoAYVRSo)`,
+  },
+  {
+    before: "nature of consciousness itself. Best Trilogy about OOBE here",
+    after:
+      "nature of consciousness itself. Best Trilogy about OOBE [here](https://www.amazon.com/Journeys-Trilogy-Robert-Monroe/dp/B0CZLZFPWJ)",
+  },
+  {
+    before: "Cool List of Random Acts of Kindness click here",
+    after:
+      "Cool List of Random Acts of Kindness [click here](https://www.randomactsofkindness.org/kindness-ideas)",
+  },
+  {
+    before: "For extensive list of Festivals in Europe click here",
+    after:
+      "For extensive list of Festivals in Europe [click here](https://festivalsandretreats.com/)",
+  },
+  {
+    before: "Those places often have volunteer programs. For extensive list of Eco Villages",
+    after:
+      "Those places often have volunteer programs. [For extensive list of Eco Villages](https://ecovillage.org/ecovillages/)",
+  },
+  {
+    before: 'Watch "How Universal Sacred Geometry Works"',
+    after: `[Watch "How Universal Sacred Geometry Works"](${tube}KStDRQcV-Nc)`,
+  },
+];
+
+/**
+ * 4. The pictures of others: he has their consent, and the source is named. `PERMISSION`
+ * stands under the picture of a living artist or an agency; `SOURCES` is the line of each
+ * picture on the page "Picture credits". Author, title and year are taken from the captions
+ * and from the illustrator's table (ksiazki/PLANSZE.md); a year stands here only where that
+ * table calls it sure. Not the author's words.
+ */
+export const PERMISSION = "Used with permission.";
+export const WITH_PERMISSION = [
+  "oversoul",
+  "the-universe",
+  "light-in-the-soul",
+  "alerce",
+  "spiritual-pilgrim",
+];
+export const SOURCES: Record<string, string> = {
+  toronto:
+    "Symbolic Peace, sculpture by Mathew Rosenblatt and Liquid PXL, Distillery District, Toronto. Photograph, 2023.",
+  "eternitys-gate": "Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890.",
+  "ancient-of-days":
+    "William Blake, The Ancient of Days, 1794. Digital image courtesy of the William Blake Archive.",
+  "eye-of-providence": "The Eye of Providence; the caption names William Preston (1742–1818).",
+  labyrinth: "The Great Lost Labyrinth of Egypt, engraving.",
+  "jacobs-dream": "William Blake, Jacob's Dream.",
+  oversoul: `Alex Grey, Oversoul. ${PERMISSION}`,
+  "green-lion":
+    "The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum.",
+  "the-universe": `Lindsay Manolakos, The Universe, 2014. ${PERMISSION}`,
+  "emblem-21": "Michael Maier, Atalanta Fugiens, Emblem 21, 1617.",
+  "spiritual-pilgrim": `Wood engraving, artist unknown, from Camille Flammarion, L'atmosphère: météorologie populaire, 1888, p. 163. Colour version: Gunther Scholl. ${PERMISSION}`,
+  "dmt-session": "Kamil Jan leading a session at Festival Wibracje, Poland. Photograph.",
+  "creation-of-adam": "Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512.",
+  "light-in-the-soul": `Chirila Corina, The Light in the Soul. ${PERMISSION}`,
+  alchemist: "Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century.",
+  scholar: "Rembrandt van Rijn, A Scholar in His Study, 1652.",
+  wanderer: "Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818.",
+  alerce: `Alerce Milenario (Gran Abuelo), Alerce Costero National Park, Chile. Photograph: Cristian Kovadloff / Anadolu Agency / Getty Images. ${PERMISSION}`,
+  "munch-sun": "Edvard Munch, The Sun, 1909.",
+};

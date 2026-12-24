@@ -1,0 +1,114 @@
+import type { ReaderCopy } from "../../lib/reader/copy";
+import {
+  DEFAULT_PREFS,
+  FACES,
+  SIZE_STEPS,
+  SPACINGS,
+  THEMES,
+  type Prefs,
+} from "../../lib/reader/storage";
+
+/** Text size, colours, spacing, typeface. Everything changes at once behind the sheet. */
+export function LookSettings({
+  t,
+  prefs,
+  onChange,
+  onLanguage,
+}: {
+  t: ReaderCopy;
+  prefs: Prefs;
+  onChange: (p: Prefs) => void;
+  onLanguage: () => void;
+}) {
+  const set = (change: Partial<Prefs>) => onChange({ ...prefs, ...change });
+  return (
+    <div className="rd-look">
+      <div className="rd-size" role="group" aria-label={t.size}>
+        <button
+          type="button"
+          aria-label={t.smaller}
+          disabled={prefs.size === 0}
+          onClick={() => set({ size: prefs.size - 1 })}
+        >
+          <span aria-hidden="true">A</span>
+        </button>
+        <output>{t.sizeNow(Math.round(SIZE_STEPS[prefs.size] * 100))}</output>
+        <button
+          type="button"
+          aria-label={t.larger}
+          disabled={prefs.size === SIZE_STEPS.length - 1}
+          onClick={() => set({ size: prefs.size + 1 })}
+        >
+          <span aria-hidden="true">A</span>
+        </button>
+      </div>
+      <Choice
+        name="theme"
+        legend={t.theme}
+        values={THEMES}
+        labels={t.themes}
+        now={prefs.theme}
+        onPick={(theme) => set({ theme })}
+      />
+      <Choice
+        name="spacing"
+        legend={t.spacing}
+        values={SPACINGS}
+        labels={t.spacings}
+        now={prefs.spacing}
+        onPick={(spacing) => set({ spacing })}
+      />
+      <Choice
+        name="face"
+        legend={t.face}
+        values={FACES}
+        labels={t.faces}
+        now={prefs.face}
+        onPick={(face) => set({ face })}
+      />
+      <div className="rd-look-foot">
+        <button type="button" onClick={() => onChange(DEFAULT_PREFS)}>
+          {t.reset}
+        </button>
+        <button type="button" onClick={onLanguage}>
+          {t.language}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Choice<V extends string>({
+  name,
+  legend,
+  values,
+  labels,
+  now,
+  onPick,
+}: {
+  name: string;
+  legend: string;
+  values: readonly V[];
+  labels: Record<V, string>;
+  now: V;
+  onPick: (v: V) => void;
+}) {
+  return (
+    <fieldset className={`rd-choice rd-choice-${name}`}>
+      <legend>{legend}</legend>
+      <div>
+        {values.map((v) => (
+          <label key={v} data-value={v}>
+            <input
+              type="radio"
+              name={`rd-${name}`}
+              checked={now === v}
+              onChange={() => onPick(v)}
+            />
+            <span>{labels[v]}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}

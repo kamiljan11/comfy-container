@@ -30,6 +30,8 @@ import { Route as SlowniczekMapaRouteImport } from './routes/slowniczek.mapa'
 import { Route as SlowniczekPotwierdzRouteImport } from './routes/slowniczek.potwierdz'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi.index'
 import { Route as UslugiSlugRouteImport } from './routes/uslugi.$slug'
+import { Route as KsiazkiBookIndexRouteImport } from './routes/ksiazki_.$book.index'
+import { Route as KsiazkiBookChapterRouteImport } from './routes/ksiazki_.$book.$chapter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -136,6 +138,16 @@ const UslugiSlugRoute = UslugiSlugRouteImport.update({
   path: '/uslugi/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KsiazkiBookIndexRoute = KsiazkiBookIndexRouteImport.update({
+  id: '/ksiazki_/$book/',
+  path: '/ksiazki/$book/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KsiazkiBookChapterRoute = KsiazkiBookChapterRouteImport.update({
+  id: '/ksiazki_/$book/$chapter',
+  path: '/ksiazki/$book/$chapter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -159,6 +171,8 @@ export interface FileRoutesByFullPath {
   '/obszary/': typeof ObszaryIndexRoute
   '/slowniczek/': typeof SlowniczekIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
+  '/ksiazki/$book/$chapter': typeof KsiazkiBookChapterRoute
+  '/ksiazki/$book/': typeof KsiazkiBookIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,6 +196,8 @@ export interface FileRoutesByTo {
   '/obszary': typeof ObszaryIndexRoute
   '/slowniczek': typeof SlowniczekIndexRoute
   '/uslugi': typeof UslugiIndexRoute
+  '/ksiazki/$book/$chapter': typeof KsiazkiBookChapterRoute
+  '/ksiazki/$book': typeof KsiazkiBookIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -206,6 +222,8 @@ export interface FileRoutesById {
   '/obszary/': typeof ObszaryIndexRoute
   '/slowniczek/': typeof SlowniczekIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
+  '/ksiazki_/$book/$chapter': typeof KsiazkiBookChapterRoute
+  '/ksiazki_/$book/': typeof KsiazkiBookIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +249,8 @@ export interface FileRouteTypes {
     | '/obszary/'
     | '/slowniczek/'
     | '/uslugi/'
+    | '/ksiazki/$book/$chapter'
+    | '/ksiazki/$book/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -254,6 +274,8 @@ export interface FileRouteTypes {
     | '/obszary'
     | '/slowniczek'
     | '/uslugi'
+    | '/ksiazki/$book/$chapter'
+    | '/ksiazki/$book'
   id:
     | '__root__'
     | '/'
@@ -277,6 +299,8 @@ export interface FileRouteTypes {
     | '/obszary/'
     | '/slowniczek/'
     | '/uslugi/'
+    | '/ksiazki_/$book/$chapter'
+    | '/ksiazki_/$book/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -301,6 +325,8 @@ export interface RootRouteChildren {
   ObszaryIndexRoute: typeof ObszaryIndexRoute
   SlowniczekIndexRoute: typeof SlowniczekIndexRoute
   UslugiIndexRoute: typeof UslugiIndexRoute
+  KsiazkiBookChapterRoute: typeof KsiazkiBookChapterRoute
+  KsiazkiBookIndexRoute: typeof KsiazkiBookIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -452,6 +478,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UslugiSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ksiazki_/$book/': {
+      id: '/ksiazki_/$book/'
+      path: '/ksiazki/$book'
+      fullPath: '/ksiazki/$book/'
+      preLoaderRoute: typeof KsiazkiBookIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ksiazki_/$book/$chapter': {
+      id: '/ksiazki_/$book/$chapter'
+      path: '/ksiazki/$book/$chapter'
+      fullPath: '/ksiazki/$book/$chapter'
+      preLoaderRoute: typeof KsiazkiBookChapterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -477,6 +517,8 @@ const rootRouteChildren: RootRouteChildren = {
   ObszaryIndexRoute: ObszaryIndexRoute,
   SlowniczekIndexRoute: SlowniczekIndexRoute,
   UslugiIndexRoute: UslugiIndexRoute,
+  KsiazkiBookChapterRoute: KsiazkiBookChapterRoute,
+  KsiazkiBookIndexRoute: KsiazkiBookIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

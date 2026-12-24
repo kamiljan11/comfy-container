@@ -1,6 +1,8 @@
-// Runs inside the page. Puts the whole book together: display pages, text pages, heads, numbers.
+// Runs inside the page. Puts the whole book together: display pages, text pages, contents,
+// the index of exercises, the picture credits, heads and numbers.
 (() => {
-  const { PAGE, ST, ornament, MM, textPages, lineHtml, linePart, flow, layPage } = window.Compose;
+  const C = window.Compose;
+  const { PAGE, ST, ornament, MM, textPages, lineHtml, linePart, flow, layPage } = C;
   const T = window.Typeset;
   const WORDS = ["", "One", "Two", "Three", "Four"];
   const NIGHT = { family: "Cormorant Garamond", weight: 600, bold: 700 };
@@ -14,11 +16,16 @@
     chapter: { ...NIGHT, size: 37, lh: 40, cls: "d-cream" },
     chapterSmall: { ...NIGHT, size: 31, lh: 34, cls: "d-cream" },
     plateText: { family: "Literata", size: 13.4, lh: 20, cls: "d-words" },
-    plateCaps: { ...NIGHT, size: 14, lh: 20, weight: 600, track: 1.3, cls: "d-gold" },
-    plateLabel: { ...NIGHT, size: 18, lh: 24, italic: true, cls: "d-gold" },
-    plateItem: { family: "Literata", size: 12.2, lh: 17, cls: "d-words" },
+    plateCaps: { ...NIGHT, size: 13.5, lh: 20, weight: 600, track: 1.5, cls: "d-gold d-caps" },
+    plateItem: { family: "Literata", size: 12.2, lh: 17.5, bold: 600, cls: "d-words" },
     contents: { ...NIGHT, size: 37, lh: 42, cls: "d-title" },
   };
+  const plain = (s) =>
+    T.parseInline(s)
+      .filter((c) => !c.mark)
+      .map((c) => c.ch)
+      .join("")
+      .trim();
 
   /** Centred (or left) lines at y; returns html and the next y. */
   function set(text, st, y, o = {}) {
@@ -76,25 +83,41 @@
   const art = (url, seed, rings = 8) =>
     url ? `<img class="art" src="${url}" alt="" aria-hidden="true">` : sky(seed, rings, [118, 206]);
 
-  /** The smallest type of the book is 11.2 px (8.4 pt); the words of a plate never go under it. */
-  const SMALLEST = 11.2;
-  const nbsp = "\u00A0";
+  /** No word of a plate ends nearer to the foot of the page than this (18 mm). */
+  const FLOOR = (210 - 18) * MM;
+  /**
+   * "Chapter N" stands over the title alone at one height, and over words of the plate at
+   * another; where the words would otherwise not fit, it stands 4 mm higher, right under
+   * the stage of the drawing.
+   */
+  const HEAD = { words: 124.5 * MM, high: 120.5 * MM, alone: 134 * MM };
+  /** The second night page of an opener. */
+  const SECOND = [36 * MM, FLOOR];
+
+  const wordsIn = (blocks) =>
+    blocks
+      .flatMap((b) =>
+        b.kind === "list"
+          ? [b.title, ...b.items.flatMap((i) => [i.head, i.text, i.note])]
+          : [b.text, b.title, b.q, b.a].flat(),
+      )
+      .filter(Boolean)
+      .join(" ")
+      .split(/\s+/)
+      .filter(Boolean).length;
 
   /**
-   * The words of a plate, in cream on the night ground, set at `k` of their full size.
-   * mode 0: lists side by side; 1: the last list under the others; 2: all one under another,
-   * lists of short items run on in centred lines with a point between them.
+   * The words of a plate, in cream on the night ground, at `k` of their full size. Two forms
+   * only: lines one under another in the middle (text, and lists of five items or fewer), and
+   * two columns set from the left (longer lists). Titles of lists are small gold capitals.
    */
-  function plateWords(blocks, y0, k, mode = 0) {
+  function plateWords(blocks, y0, k) {
     const x0 = PAGE.x;
     const full = PAGE.body;
     const text = { ...DISPLAY.plateText, size: 13.4 * k, lh: 20 * k };
-    const item = { ...DISPLAY.plateItem, size: 12.4 * k, lh: 17 * k, bold: 600 };
-    const label = { ...DISPLAY.plateLabel, size: 18.5 * k, lh: 24 * k };
-    const caps = { ...DISPLAY.plateCaps, size: 14 * k, lh: 21 * k };
-    const labelFor = (t) => (t === t.toUpperCase() ? caps : label);
-    const number = { ...DISPLAY.plateLabel, italic: false, size: 16.5 * k, lh: 17 * k };
-    const gutter = 20;
+    const item = { ...DISPLAY.plateItem, size: 12.2 * k, lh: 17.5 * k };
+    const caps = { ...DISPLAY.plateCaps, size: 13.5 * k, lh: 20 * k };
+    const gutter = 22;
     const colW = (full - gutter) / 2;
     let y = y0;
     let html = "";
@@ -103,169 +126,232 @@
       html += r.html;
       return r.y;
     };
-    const title = (b, x, w, at, align) =>
-      b.title ? put(b.title, labelFor(b.title), at, { x, w, align, balance: false }) + 3 * k : at;
     const wide = (t, strong) => T.textWidth(t || "", item, false, strong);
     /** Name and text of an item stand on one line where the line has room for both. */
     const linesOf = (it, w) => {
       if (!it.head) return [it.text, it.note].filter(Boolean);
-      const one = `**${it.head}** ${it.text}`;
       const fits = wide(it.head, true) + wide(it.text, false) + 8 < w;
-      return [...(fits ? [one] : [`**${it.head}**`, it.text]), it.note].filter(Boolean);
+      const first = fits ? [`**${it.head}** ${it.text}`] : [`**${it.head}**`, it.text];
+      return [...first, it.note].filter(Boolean);
     };
-    /** The items of one list in a column; returns the next y. */
+    const title = (b, at) =>
+      b.title ? put(b.title, caps, at, { x: x0, w: full, balance: false }) + 5 * k : at;
+    /** Items one under another; `first` = the number the first step carries. */
     const items = (b, some, first, x, w, at, align) => {
       const steps = b.role === "steps";
-      const inset = align === "left" && steps ? 19 : 0;
       let cy = at;
-      html += steps ? "<ol>" : "<ul>";
       some.forEach((it, i) => {
         html += "<li>";
-        if (inset) put(`${first + i + 1}`, number, cy, { x, w: 19, align: "left" });
-        const centred =
-          steps && !inset ? { ...it, head: `${first + i + 1} ${it.head || ""}`.trim() } : it;
-        for (const t of linesOf(centred, w - inset)) {
-          const o = { x: x + inset, w: w - inset, align, balance: align === "center" };
-          cy = put(t, item, cy, o);
-        }
+        const own = steps ? { ...it, head: `${first + i + 1} ${it.head || ""}`.trim() } : it;
+        const said = linesOf(own, w);
+        for (const t of said) cy = put(t, item, cy, { x, w, align, balance: align === "center" });
         html += "</li>";
-        cy += (it.head && it.text ? 5 : 3) * k;
+        // A name with its text under it needs more air than a line of its own.
+        cy += (b.items.length <= 5 ? (said.length > 1 ? 9 : 5) : 3.5) * k;
       });
-      html += steps ? "</ol>" : "</ul>";
       return cy;
     };
-    const lineW = (b) =>
-      Math.max(...b.items.flatMap((i) => [wide(i.text, false), wide(i.head, true)]));
-    const column = (l, x, at) =>
-      items(l, l.items, 0, x, colW, title(l, x, colW, at, "left"), "left");
-    /** A list over the whole measure. */
-    const across = (b, at) => {
-      const cy = title(b, x0, full, at, "center");
-      const short = b.items.every((i) => !i.head && !i.note && i.text.length < 52);
-      const asks = b.items.some((i) => /\?$/.test(i.text) && i.text.length > 32);
-      if (short && !asks && b.role !== "steps" && b.items.length > 3) {
-        const keep = (t) => (t.length < 30 ? t.replace(/ /g, nbsp) : t);
-        const line = b.items.map((i) => keep(i.text)).join(" · ");
-        return put(line, { ...item, lh: 19 * k }, cy, { x: x0, w: full });
-      }
-      return items(b, b.items, 0, x0, full, cy, "center");
-    };
-    const sideBySide = (run, at) => {
-      // Two columns in reading order, as even as they can be.
-      const before = html;
-      const heights = run.map((l) => column(l, x0, 0) + 9 * k);
-      html = before;
-      const sum = (from, to) => heights.slice(from, to).reduce((s, h) => s + h, 0);
-      const cuts = run.slice(1).map((_, c) => c + 1);
-      const tallest = (c) => Math.max(sum(0, c), sum(c));
-      const cut = cuts.reduce((a, c) => (tallest(c) < tallest(a) ? c : a));
-      const ends = [run.slice(0, cut), run.slice(cut)].map((side, c) =>
-        side.reduce((cy, l) => column(l, x0 + c * (colW + gutter), cy) + 9 * k, at),
-      );
-      return Math.max(...ends);
-    };
-    for (let i = 0; i < blocks.length; i++) {
-      const b = blocks[i];
+    blocks.forEach((b, i) => {
       if (b.kind !== "list") {
-        const said = [b.title, b.text, b.q, b.a].flat().filter(Boolean);
-        for (const t of said) {
-          y += (blocks[i - 1]?.kind === "p" ? 2 : 9) * k;
-          y = put(t, text, y, { x: x0 + 6, w: full - 12 });
+        for (const t of [b.title, b.text, b.q, b.a].flat().filter(Boolean)) {
+          y += (blocks[i - 1]?.kind === "p" ? 3 : i ? 12 : 0) * k;
+          y = put(t, text, y, { x: x0 + 6, w: full - 12, whole: true });
         }
-        continue;
+        return;
       }
-      const run = [b];
-      while (blocks[i + 1]?.kind === "list") run.push(blocks[++i]);
-      y += 13 * k;
-      if (mode === 2 || (run.length === 2 && mode === 1)) {
-        for (const l of run) y = across(l, y) + 9 * k;
-      } else if (run.length > 1) {
-        const last = mode === 1 ? run.pop() : null;
-        y = sideBySide(run, y);
-        if (last) y = across(last, y) + 4 * k;
-      } else if (b.items.length > 5 && lineW(b) < colW * 1.9) {
-        y = title(b, x0, full, y, "center") + 2 * k;
+      y += (i ? 15 : 0) * k;
+      y = title(b, y);
+      html += b.role === "steps" ? "<ol>" : "<ul>";
+      if (b.items.length <= 5) y = items(b, b.items, 0, x0, full, y, "center");
+      else {
+        // Two columns from the left; the pair stands in the middle of the page as one block.
         const half = Math.ceil(b.items.length / 2);
-        const left = items(b, b.items.slice(0, half), 0, x0, colW, y, "left");
-        const right = items(b, b.items.slice(half), half, x0 + colW + gutter, colW, y, "left");
+        const sides = [b.items.slice(0, half), b.items.slice(half)];
+        const [wl, wr] = sides.map((side) =>
+          Math.max(
+            ...side.flatMap((it) =>
+              linesOf(it, colW).flatMap((t) =>
+                T.breakLines(t, item, { width: colW, align: "left" }).map((l) => l.nat),
+              ),
+            ),
+          ),
+        );
+        const from = x0 + (full - (wl + gutter + wr)) / 2;
+        const left = items(b, sides[0], 0, from, colW, y, "left");
+        const right = items(b, sides[1], half, from + wl + gutter, colW, y, "left");
         y = Math.max(left, right);
-      } else y = across(b, y);
-    }
+      }
+      html += b.role === "steps" ? "</ol>" : "</ul>";
+    });
     return { html, y };
   }
 
-  /** The largest size, and the calmest way, in which the words end above `floor`; or null. */
-  function fitWords(blocks, y0, floor, { largest = 1, centred = false } = {}) {
-    const ways = [
-      [0, 0.94],
-      [1, 0.92],
-      [2, SMALLEST / 12.4],
-    ];
-    for (const [mode, least] of centred ? ways.slice(2) : ways) {
-      for (let k = largest; k >= least; k -= 0.02) {
-        const r = plateWords(blocks, y0, k, mode);
-        if (r.y <= floor) return { ...r, k, mode };
-      }
+  /** The largest size at which the words end above `floor`; null when none does. */
+  function fitWords(blocks, y0, floor, largest = 1, least = 0.92) {
+    for (let k = largest; k >= least - 0.001; k -= 0.01) {
+      const r = plateWords(blocks, y0, k);
+      if (r.y <= floor) return { ...r, k };
     }
     return null;
   }
 
-  /** The opening page of a chapter: drawing, number, title and the words of its plate. */
+  /**
+   * The opening of a chapter: drawing, number, title and the words of its plate. One opener
+   * for every chapter of both books. Words that do not fit, or that would crowd the page
+   * (more than about sixty), go on to a second night page; a line that announces a list
+   * ("... on many levels:") goes with its list.
+   */
   function chapterPages(ch, plate) {
-    const list = plate.kind === "list";
     const words = plate.words;
-    const long = list || ch.title.length > 44 || words.some((b) => b.kind === "list");
-    const titleSt = long ? DISPLAY.chapterSmall : DISPLAY.chapter;
-    const floor = (list ? 202 : 200) * MM;
-    const attrs = ` id="${ch.id}"`;
+    // One size for titles; the smaller one only where a title would not stand in one line.
+    const oneLine = T.textWidth(ch.title, DISPLAY.chapter, false, false) <= PAGE.body;
+    const titleSt = oneLine ? DISPLAY.chapter : DISPLAY.chapterSmall;
     const tag = ch.part === null ? "h1" : "h2";
     const head = (y) =>
       column(y, [
         ...(ch.number === null ? [] : [{ text: `Chapter ${ch.number}`, st: DISPLAY.over }]),
-        { gap: ch.number === null ? 0 : 6, text: ch.title, st: titleSt, tag, attrs },
+        {
+          gap: ch.number === null ? 0 : 6,
+          text: ch.title,
+          st: titleSt,
+          tag,
+          attrs: ` id="${ch.id}"`,
+        },
       ]);
-    const from = (list ? (words.length ? 88 : 108) : words.length ? 121.5 : 125) * MM;
-    let top = head(from);
-    const none = { html: "", y: top.y, k: 1, mode: 0 };
-    const fill = (some) => (some.length ? fitWords(some, top.y + 6, floor) : none);
-    // What does not fit in readable type goes on to a second night page: a full one, never a
-    // single line, and never away from the sentence that announces it.
-    const second = [34 * MM, 190 * MM];
-    let here = words.length;
-    let fit = fill(words);
-    while (!fit || here < words.length) {
-      const before = words[here - 1];
-      const rest = words.slice(here);
-      const enough = rest.length && plateWords(rest, 0, 1, 2).y > 105;
-      if (fit && enough && !(before?.kind === "p" && /:$/.test(before.text))) break;
-      here -= 1;
-      fit = fill(words.slice(0, here));
+    const page = { kind: "plate", night: true, chapter: ch.id };
+    const drawing = art(plate.url, ch.id.length * 7919 + 11);
+    if (!words.length) {
+      const top = head(HEAD.alone);
+      return [{ ...page, html: drawing + top.html, foot: top.y, words: 0 }];
     }
-    // The type sits a little above the middle of the room it has.
-    top = head(from + Math.max(0, Math.min((floor - fit.y) * 0.36, 60)));
-    if (here) fit = { ...fit, ...plateWords(words.slice(0, here), top.y + 6, fit.k, fit.mode) };
-    const page = { kind: "plate", night: true, chapter: ch.id, scale: fit.k };
+    // How many blocks stay on the first page, with the title at height `at`.
+    const place = (at) => {
+      const top = head(at);
+      for (let here = words.length; here >= 0; here--) {
+        const first = words.slice(0, here);
+        const announces = first.at(-1)?.kind === "p" && /:\s*$/.test(first.at(-1).text);
+        if (here < words.length && announces) continue;
+        if (wordsIn(first) > 64) continue;
+        // A second page is a full one: never a line or two that were left over.
+        if (here && here < words.length && wordsIn(words.slice(here)) < 30) continue;
+        const fit = here ? fitWords(first, top.y + 9, FLOOR) : { html: "", y: top.y, k: 1 };
+        if (fit) return { top, here, fit };
+      }
+      throw new Error(`No place for the title of ${ch.id}`);
+    };
+    const low = place(HEAD.words);
+    const high = place(HEAD.high);
+    const { top, here, fit } = high.here > low.here ? high : low;
     const pages = [
-      { ...page, html: art(plate.url, ch.id.length * 7919 + 11) + top.html + fit.html },
+      {
+        ...page,
+        html: drawing + top.html + fit.html,
+        foot: fit.y,
+        scale: fit.k,
+        words: wordsIn(words.slice(0, here)),
+      },
     ];
     if (here < words.length) {
       const rest = words.slice(here);
-      const more = fitWords(rest, second[0], second[1], { largest: 1.1, centred: true });
+      // On a page of their own the words are set as large as reading text, if they are few.
+      const more = fitWords(rest, SECOND[0], SECOND[1] - 60, 1.22, 0.9);
       if (!more) throw new Error(`The words of plate ${ch.plate} need a third page`);
-      const down = second[0] + Math.max(0, (second[1] - more.y) * 0.42);
-      const laid = plateWords(rest, down, more.k, more.mode);
-      const mark = column(down - 34, [orn("break")]);
-      const html = sky(311, 0, [20, 205]) + mark.html + laid.html;
-      pages.push({ ...page, scale: more.k, second: true, html });
+      // The type sits a little above the middle of the page.
+      const down = SECOND[0] + Math.max(0, (SECOND[1] - more.y) * 0.44);
+      const laid = plateWords(rest, down, more.k);
+      const star = column(down - 40, [orn("break")]);
+      pages.push({
+        ...page,
+        second: true,
+        html: sky(ch.id.length * 311 + 7, 0, [20, 205]) + star.html + laid.html,
+        foot: laid.y,
+        scale: more.k,
+        words: wordsIn(rest),
+      });
     }
     return pages;
   }
 
+  /** Deep copy of the book with a name on every place the contents and the index point to. */
+  function named(source) {
+    const book = JSON.parse(JSON.stringify(source));
+    let n = 0;
+    const id = (kind) => `${kind}-${++n}`;
+    const contents = { front: [], chapters: {} };
+    const exercises = [];
+    const figures = [];
+    const visit = (blocks, where) => {
+      const own = [];
+      let last = null;
+      blocks.forEach((b, i) => {
+        const prev = blocks[i - 1];
+        if (b.kind === "h") {
+          last = b;
+          if (b.level === 2 && where !== "back") {
+            b.anchor = id("h");
+            const list = where === "front" ? contents.front : (contents.chapters[where] ??= []);
+            list.push({ label: plain(b.text), anchor: b.anchor });
+          }
+        }
+        if (b.kind === "figure" && (b.caption || b.source)) {
+          b.anchor = id("f");
+          figures.push({ block: b, anchor: b.anchor });
+        }
+        if (b.kind === "practice") {
+          b.anchor = id("x");
+          own.push({ label: plain(b.title), anchor: b.anchor });
+        }
+        if (b.kind !== "list") return;
+        const announced = prev?.kind === "h" ? prev : null;
+        if (b.role === "questions") {
+          // A heading names the set; the author's label does where no heading stands, and a
+          // sentence that leads in ("Here are themes ...") is no name.
+          const short = b.title && plain(b.title).length <= 46 ? plain(b.title) : "";
+          const label = announced && !short ? plain(announced.text) : short;
+          if (!label) return;
+          b.anchor = id("x");
+          const under = last && last !== announced ? plain(last.text) : "";
+          own.push({ label, under, anchor: b.anchor });
+        } else if (C.listKind(b) === "catalogue") {
+          for (const it of b.items) {
+            it.anchor = id("x");
+            own.push({ label: plain(it.head), anchor: it.anchor });
+          }
+        } else if (b.role === "steps" && announced) {
+          // Steps under a heading of their own; a sentence that leads in is no name.
+          b.anchor = id("x");
+          own.push({ label: plain(announced.text), anchor: b.anchor });
+        }
+      });
+      return own;
+    };
+    // The front matter: the title of the list it opens with, and its headings.
+    const first = book.front[0];
+    if (first?.kind === "list" && first.title) {
+      first.anchor = id("h");
+      contents.front.push({ label: plain(first.title), anchor: first.anchor });
+    }
+    visit(book.front, "front");
+    for (const ch of book.chapters) {
+      const own = visit(ch.blocks, ch.id);
+      // The same label twice in a chapter: the heading it stands under tells them apart.
+      const seen = {};
+      own.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
+      own.forEach((e) => {
+        if (seen[e.label] < 2) delete e.under;
+      });
+      if (own.length) exercises.push({ chapter: ch, items: own });
+    }
+    visit(book.back, "back");
+    return { book, contents, exercises, figures };
+  }
+
   function build(data) {
-    const { book, plates, figures, meta, otherPages } = data;
+    const { plates, figures, meta, otherPages, mode } = data;
+    const { book, contents: toc, exercises, figures: pictures } = named(data.book);
     const bookTitle = book.title;
     const pages = [];
-    const missing = { plates: [], figures: [] };
+    const missing = { plates: [], figures: [], plateWords: data.unmatched ?? [] };
     const ctx = {
       figure: (id) => {
         if (!figures[id]) missing.figures.push(id);
@@ -279,10 +365,11 @@
       return p;
     };
 
-    // 1 cover, as scripts/books/plates/covers.mjs sets it
+    // The cover, as scripts/books/plates/covers.mjs sets it. In the print file it is a file
+    // of its own, and the first leaf of the book is a quiet page of paper.
     const c = meta.coverWords;
     const goals = c.goals.map((t) => `<p>${t}</p>`).join("");
-    pages.push({
+    const cover = {
       kind: "cover",
       night: true,
       html:
@@ -291,9 +378,11 @@
         `<p class="big">${c.third}</p><p class="edition">${c.edition}</p></header>` +
         `<footer><div class="goals">${goals}</div><p class="author">${c.author}</p>` +
         `<p class="from">${c.from}</p></footer></div>`,
-    });
+    };
+    const print = mode === "print";
+    pages.push(print ? { kind: "leaf", html: column(92 * MM, [orn("break")]).html } : cover);
 
-    // 2 half title, facing 3 title
+    // half title, facing the title
     const half = column(76 * MM, [
       orn("break"),
       { gap: 16, text: bookTitle, st: DISPLAY.half, w: 300, x: PAGE.w / 2 - 150 },
@@ -308,34 +397,66 @@
     const place = column(187 * MM, [{ text: meta.site, st: { ...ST.small, cls: "t-small" } }]);
     pages.push({ kind: "title", html: title.html + place.html });
 
-    // 4 imprint, 5 disclaimer
-    const imprint = column(
-      PAGE.top + 542,
-      meta.imprint.map((t, i) => ({
-        gap: i ? 7 : 0,
-        text: t,
-        st: ST.small,
-        align: "left",
-        balance: false,
-      })),
-    );
-    pages.push({ kind: "imprint", html: imprint.html });
-    if (meta.disclaimer.length) {
-      const rows = flow(
-        meta.disclaimer.flatMap((t) => [{ kind: "p", text: t }]),
-        ctx,
-      );
-      const laid = layPage(rows, { last: true });
-      pages.push({ kind: "notice", body: laid.html, over: laid.fill > 1 });
-    }
+    // The imprint, and above it the disclaimer in the small type of an imprint page.
+    const imprintLines = meta.imprint.map((t, i) => ({
+      gap: i ? 7 : 0,
+      text: t,
+      st: ST.small,
+      align: "left",
+      balance: false,
+    }));
+    const imprintHigh = column(0, imprintLines).y;
+    const imprint = column(PAGE.top + PAGE.height - imprintHigh, imprintLines);
+    let notice = "";
+    let noticeEnd = 0;
+    meta.disclaimer.forEach((t, i) => {
+      const rows = C.textRows(t, ST.small, [C.el("p")], { indent: i ? 14 : 0 });
+      notice += "<p>";
+      rows.forEach((r) => {
+        notice += lineHtml(r.parts[0], noticeEnd);
+        noticeEnd += r.h;
+      });
+      notice += "</p>";
+    });
+    pages.push({
+      kind: "notice",
+      html: `<div class="block">${notice}</div>${imprint.html}`,
+      over: noticeEnd > PAGE.height - imprintHigh - 24,
+    });
 
-    // contents on one spread: pages are numbered now, filled in at the end
+    // The front matter: every heading opens a page, and so does the letter after the links.
+    const front = book.front.map((b, i, all) => {
+      const letter = b.kind === "p" && all[i - 1]?.kind === "link" && /,\s*$/.test(b.text);
+      // The author's photograph stands small under his own words, on their page.
+      if (b.kind === "figure" && b.caption) return { ...b, small: book.key === "short" ? 62 : 86 };
+      return (b.kind === "h" && b.level === 2) || letter ? { ...b, fresh: true } : b;
+    });
+    // A heading that only names what follows the front matter stands on the page it names.
+    let carried = [];
+    const tail = front.findLastIndex((b) => b.kind === "h" && b.level === 2);
+    if (tail >= 0 && front.length - tail <= 2 && front.slice(tail + 1).every((b) => b.kind === "p"))
+      carried = front.splice(tail);
+    toc.front = toc.front.filter((e) => !carried.some((b) => b.anchor === e.anchor));
+    const carriedWords = carried.map((b) => b.text);
+    if (book.key !== "full") toc.chapters = {};
+    // The contents take the pages they need; their numbers are filled in at the end.
     const contentsAt = pages.length;
-    pages.push({ kind: "contents" }, { kind: "contents" });
+    const hasSources =
+      pictures.some((f) => f.block.source) ||
+      book.parts.some((p, i) => p.source && meta.partPictures?.[i + 1]);
+    const after = [exercises.length && INDEX_TITLE, hasSources && CREDITS_TITLE].filter(Boolean);
+    const contentsPages = contents(
+      book,
+      toc,
+      {},
+      {},
+      after.map((title) => ({ title })),
+    ).length;
+    for (let i = 0; i < contentsPages; i++) pages.push({ kind: "contents" });
 
     const text = (blocks, m) => textPages(blocks, ctx, m);
-    if (book.front.length)
-      pages.push(...text([{ kind: "star" }, ...book.front], { head: bookTitle, chapter: "front" }));
+    if (front.length)
+      pages.push(...text([{ kind: "star" }, ...front], { head: bookTitle, chapter: "front" }));
 
     const starts = new Map();
     let part = 0;
@@ -343,29 +464,58 @@
       if (ch.part !== null && ch.part !== part) {
         part = ch.part;
         const p = book.parts[part - 1];
-        const credit = p.intro && p.intro.length > 140;
-        const small = { ...DISPLAY.plateText, size: 11.2, lh: 16, italic: true };
         const id = meta.partPictures?.[part];
-        const pic = id && ctx.figure(id);
-        // The author's own picture takes the place of the drawing, its credit stands under it.
-        const w = pic ? Math.min(PAGE.body, (pic.w * 96) / 300) : 0;
-        const h = pic ? (pic.h / pic.w) * w : 0;
-        const top = 34 * MM;
-        const shown = pic
-          ? sky(part * 31337, 0, [0, 216]) +
-            `<figure><img class="shown" src="${pic.src}" alt="${T.esc(pic.alt || "")}" style="left:${((PAGE.w - w) / 2).toFixed(1)}px;top:${top}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px"></figure>`
-          : art(plateOf(`part-${part}`).url, part * 31337, 11);
-        const intro = p.intro
-          ? [{ text: p.intro, st: credit ? small : DISPLAY.plateText, w: 330, x: PAGE.w / 2 - 165 }]
-          : [];
-        const under = pic ? column(top + h + 10, intro) : { html: "" };
-        const block = column((pic ? 128 : 106) * MM, [
+        const own = id && ctx.figure(id);
+        // The author's picture of a part stands with its words on the page after the plate.
+        const intro = p.intro && !own ? [{ gap: 16, text: p.intro, st: DISPLAY.plateText }] : [];
+        const over = carried.splice(0).map((b, i) => ({
+          gap: i ? 2 : 0,
+          text: b.text,
+          st: i ? { ...DISPLAY.plateText, italic: true } : DISPLAY.over,
+          tag: i ? "p" : "h2",
+          w: 330,
+          x: PAGE.w / 2 - 165,
+        }));
+        const lead = over.length ? column(99 * MM, over) : { html: "", y: 0 };
+        const block = column(over.length ? Math.max(118 * MM, lead.y + 22) : 106 * MM, [
           { text: `Part ${WORDS[part]}`, st: DISPLAY.over },
           { gap: 8, text: p.title, st: DISPLAY.part, tag: "h1", attrs: ` id="part-${part}"` },
-          ...(pic ? [] : intro.map((x) => ({ gap: 16, ...x }))),
+          ...intro.map((x) => ({ ...x, w: 330, x: PAGE.w / 2 - 165 })),
         ]);
         starts.set(`part-${part}`, pages.length + 1);
-        pages.push({ kind: "part", night: true, html: shown + under.html + block.html });
+        pages.push({
+          kind: "part",
+          night: true,
+          html: art(plateOf(`part-${part}`).url, part * 31337, 11) + lead.html + block.html,
+          foot: block.y,
+        });
+        if (own) {
+          const figure = {
+            kind: "figure",
+            id,
+            alt: own.alt || "",
+            caption: p.intro,
+            credit: p.credit,
+            source: p.source,
+            anchor: `f-part-${part}`,
+          };
+          pictures.push({ block: figure, anchor: figure.anchor });
+          const rows = flow([figure], ctx);
+          const used = rows.reduce((sum, r, k) => sum + r.h + (k ? r.gap : 0), 0);
+          const laid = layPage(rows, { last: true, sink: Math.max(0, (PAGE.height - used) * 0.4) });
+          pages.push({
+            kind: "text",
+            display: true,
+            plate: true,
+            chapter: `part-${part}`,
+            body: laid.html,
+            fill: laid.fill,
+            lines: laid.lines,
+            anchors: [figure.anchor],
+            last: true,
+            afterHead: 99,
+          });
+        }
       }
       starts.set(ch.id, pages.length + 1);
       if (ch.plate) pages.push(...chapterPages(ch, plateOf(ch.plate)));
@@ -381,6 +531,28 @@
     }
     pages.push(...text(book.back, { head: bookTitle, chapter: "back" }));
 
+    // Where every named place has landed.
+    const where = {};
+    pages.forEach((p, i) => (p.anchors || []).forEach((a) => (where[a] = i + 1)));
+
+    // The index of exercises and the picture credits: navigation, made of the author's own
+    // headings and captions.
+    const more = [];
+    const indexPages = exerciseIndex(exercises, where, bookTitle);
+    if (indexPages.length) {
+      starts.set("exercises", pages.length + 1);
+      more.push({ id: "exercises", title: INDEX_TITLE });
+      pages.push(...indexPages);
+    }
+    const credited = pictures
+      .filter((f) => f.block.source)
+      .sort((a, b) => where[a.anchor] - where[b.anchor]);
+    if (credited.length) {
+      starts.set("picture-credits", pages.length + 1);
+      more.push({ id: "picture-credits", title: CREDITS_TITLE });
+      pages.push(...creditPages(credited, where, bookTitle));
+    }
+
     // last page
     const end = column(88 * MM, [
       orn("end"),
@@ -389,57 +561,94 @@
     ]);
     pages.push({ kind: "end", night: true, html: sky(1234, 0, [82, 125]) + end.html });
 
-    contents(book, pages, contentsAt, starts);
+    const filled = contents(book, toc, Object.fromEntries(starts), where, more);
+    if (filled.length !== contentsPages)
+      throw new Error(`The contents need ${filled.length} pages, ${contentsPages} were kept free`);
+    filled.forEach((p, i) => Object.assign(pages[contentsAt + i], p));
 
-    const html = pages.map((p, i) => {
-      const no = i + 1;
+    const sheets = print ? [cover, ...pages] : pages;
+    const html = sheets.map((p) => {
+      const no = pages.indexOf(p) + 1;
       p.no = no;
       const inside = p.html || `<div class="block">${p.body}</div>`;
       const running = p.kind === "text" && !p.display;
       const h = running ? (no % 2 ? p.head : bookTitle) : "";
       p.headText = h;
       const headHtml = h ? `<div class="head" aria-hidden="true">${T.esc(curly(h))}</div>` : "";
-      const folio = ["text", "contents", "notice"].includes(p.kind)
+      const folio = ["text", "contents", "index", "credits"].includes(p.kind)
         ? `<div class="folio" aria-hidden="true">${no}</div>`
         : "";
       const id = p.anchor ? ` id="${p.anchor}"` : "";
-      return `<section class="page ${p.kind}${p.night ? " night" : ""}"${id}>${inside}${headHtml}${folio}</section>`;
+      return `<section class="page ${p.kind}${p.night ? " night" : ""}"${id}><div class="trim">${inside}${headHtml}${folio}</div></section>`;
     });
     document.querySelector("main").innerHTML = html.join("");
-    alignRight();
+    const spaces = alignRight();
     return {
       starts: Object.fromEntries(starts),
+      where,
       missing,
+      spaces,
+      // What the contents, the index and the credits name, with the page each one gives.
+      named: {
+        contents: [...toc.front, ...Object.values(toc.chapters).flat()].map((e) => ({
+          label: e.label,
+          page: where[e.anchor],
+          anchor: e.anchor,
+        })),
+        exercises: exercises.flatMap((g) =>
+          g.items.map((e) => ({ label: e.label, page: where[e.anchor], anchor: e.anchor })),
+        ),
+        credits: credited.map((f) => ({
+          label: f.block.source,
+          page: where[f.anchor],
+          anchor: f.anchor,
+        })),
+        carried: carriedWords,
+      },
       pages: pages.map(({ html: _h, body: _b, ...p }) => p),
     };
   }
 
-  /** Justified lines meet the margin exactly: measured once more as Chrome really sets them. */
+  /**
+   * Justified lines meet the margin exactly: measured once more as Chrome really sets them.
+   * Returns the narrowest and the widest word space that results, in em, with their lines.
+   */
   function alignRight() {
     const lines = [...document.querySelectorAll(".ln[data-right]")];
+    const sheets = [...document.querySelectorAll(".page")];
     const now = lines.map((l) => {
       const range = document.createRange();
       range.selectNodeContents(l);
       const box = range.getBoundingClientRect();
       const block = l.closest(".block").getBoundingClientRect();
       const tail = / $/.test(l.textContent);
-      const spaces = (l.textContent.trimEnd().match(/ /g) || []).length;
-      return { right: box.right - block.left, tail, spaces };
+      const count = (l.textContent.trimEnd().match(/ /g) || []).length;
+      return { right: box.right - block.left, tail, count };
     });
+    const natural = T.textWidth(" ", { family: "Literata", size: 13.6 }) / 13.6;
+    const out = { natural, narrowest: 9, widest: 0, tight: [], open: [] };
     lines.forEach((l, i) => {
-      const { right, tail, spaces } = now[i];
+      const { right, tail, count } = now[i];
       const ws = parseFloat(l.style.wordSpacing) || 0;
       const ls = parseFloat(l.style.letterSpacing) || 0;
-      const end = tail
-        ? T.textWidth(" ", { family: "Literata", size: parseFloat(getComputedStyle(l).fontSize) }) +
-          ws +
-          ls
-        : 0;
+      const size = parseFloat(getComputedStyle(l).fontSize);
+      const space = T.textWidth(" ", { family: "Literata", size });
+      const end = tail ? space + ws + ls : 0;
       const miss = Number(l.dataset.right) - (right - end);
-      if (spaces && Math.abs(miss) < 12)
-        l.style.wordSpacing = `${(ws + miss / spaces).toFixed(3)}px`;
+      const fixed = count && Math.abs(miss) < 12 ? ws + miss / count : ws;
+      if (fixed !== ws) l.style.wordSpacing = `${fixed.toFixed(3)}px`;
       l.removeAttribute("data-right");
+      if (!count) return;
+      // The space between two words; a hair of letter space (if any) lies on both sides of it.
+      const em = (space + fixed + Math.min(ls, 0)) / size;
+      const said = () =>
+        `${em.toFixed(2)} p. ${sheets.indexOf(l.closest(".page")) + 1}: ${l.textContent.trim().slice(0, 60)}`;
+      if (em < natural * 0.78) out.tight.push(said());
+      if (em > 0.5) out.open.push(said());
+      out.narrowest = Math.min(out.narrowest, em);
+      out.widest = Math.max(out.widest, em);
     });
+    return { ...out, lines: lines.length };
   }
 
   const curly = (s) =>
@@ -447,78 +656,249 @@
       .map((c) => c.ch)
       .join("");
 
-  /** Contents: part one left, part two right, one line height for both. */
-  function contents(book, pages, at, starts) {
-    const groups = book.parts.map((p, i) => ({
-      part: i + 1,
-      title: p.title,
-      items: book.chapters.filter((c) => c.part === i + 1),
-    }));
-    const firstPart = book.chapters.findIndex((c) => c.part !== null);
-    const before = book.chapters.filter((c, i) => c.part === null && i < firstPart);
-    const after = book.chapters.filter((c, i) => c.part === null && i > firstPart);
-    const sides = [groups[0] ? [groups[0]] : [], groups.slice(1)];
+  /** Lines at fixed places, as the contents and the indexes need them. */
+  const put = (t, style, x, w, y, align = "left") =>
+    T.breakLines(t, style, { width: w, align })
+      .map((line, i) => lineHtml(linePart(line, style, null, x, w), y + i * style.lh))
+      .join("");
+  const linked = (id, top, height, inner, x = 0, w = PAGE.body) =>
+    `<a class="row" href="#${id}" style="left:${x}px;width:${w}px;top:${top.toFixed(1)}px;height:${height}px">${inner}</a>`;
+  const figure = (n, x, w, top, cls = "t-num-small") =>
+    `<span class="ln ${cls}" style="left:${x}px;top:${top}px;width:${w}px;text-align:right">${n ?? ""}</span>`;
+  const hair = (x, w, top) =>
+    `<span class="sig" aria-hidden="true" style="left:${x}px;top:${top.toFixed(1)}px"><i class="rule hair" style="width:${w}px"></i></span>`;
+
+  /**
+   * Contents: front matter, parts, chapters and, under a chapter, its own headings. Laid out
+   * the same way with or without numbers, so the pages it needs are known before the book is
+   * set. Returns one object per page.
+   */
+  function contents(book, toc, starts, where, more = []) {
     const st = { family: "Literata", size: 13.6, lh: 19, cls: "t-body" };
-    const most = Math.max(
-      ...sides.map(
-        (s, i) => s.reduce((n, g) => n + g.items.length, 0) + (i ? after.length : before.length),
-      ),
-    );
-    const pitch = Math.min(42, Math.max(29, 505 / Math.max(most, 1)));
-    sides.forEach((side, s) => {
-      let y = 0;
-      let html = "";
-      const put = (t, style, x, w, yy, align = "left") => {
-        const l = T.breakLines(t, style, { width: w, align });
-        return l
-          .map((line, i) => lineHtml(linePart(line, style, null, x, w), yy + i * style.lh))
-          .join("");
+    const sub = { family: "Literata", size: 11.4, lh: 16, cls: "t-small" };
+    const chapters = book.chapters;
+    // The short book repeats the same two headings in every chapter: one level is its map.
+    const deep = book.key === "full";
+    const count = chapters.length + more.length + toc.front.length;
+    // A book with one level has air between its lines; with two levels the lines stand closer.
+    const pitch = deep ? 27 : Math.min(34, Math.max(26, 1010 / count));
+    const blocks = [];
+    const entry = (label, id, page, n) => {
+      const title = T.breakLines(label || "-", st, { width: PAGE.body - 74, align: "left" });
+      const high = title.length * st.lh;
+      const name = title.map((l, i) => lineHtml(linePart(l, st, null, 34, 300), i * st.lh));
+      const no = n == null ? "" : `${figure(n, 0, 20, -1)} `;
+      const inner = `${no}${name.join("")} ${figure(page, PAGE.body - 40, 40, -1)}`;
+      return { high, html: (y) => `<li>${linked(id, y, high, inner)}</li>` };
+    };
+    const subEntry = (e) => {
+      const title = T.breakLines(e.label, sub, { width: PAGE.body - 100, align: "left" });
+      const high = title.length * sub.lh;
+      const name = title.map((l, i) => lineHtml(linePart(l, sub, null, 34, 300), i * sub.lh));
+      const inner = `${name.join("")} ${figure(where[e.anchor], PAGE.body - 40, 40, 0, "t-small")}`;
+      return { high, html: (y) => `<li>${linked(e.anchor, y, high, inner)}</li>` };
+    };
+    const chapterBlock = (c) => {
+      const own = entry(c.title, c.id, starts[c.id], c.number);
+      const subs = (toc.chapters[c.id] || []).map(subEntry);
+      const high = own.high + subs.reduce((sum, s) => sum + s.high + 2, subs.length ? 5 : 0);
+      return {
+        h: high + pitch - st.lh,
+        html: (y) => {
+          let out = own.html(y);
+          let at = y + own.high + 5;
+          if (subs.length) out += "<ul>";
+          for (const s of subs) {
+            out += s.html(at);
+            at += s.high + 2;
+          }
+          if (subs.length) out += "</ul>";
+          return out + hair(34, PAGE.body - 34, y + high + (pitch - st.lh) / 2 + 0.5);
+        },
       };
-      if (s === 0) html += `<h1>${put("Contents", DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
-      y = 62;
-      // The whole line is the link: a box of its own, the type stands inside it.
-      const linked = (id, top, height, inner) =>
-        `<a class="row" href="#${id}" style="top:${top.toFixed(1)}px;height:${height}px">${inner}</a>`;
-      const figure = (n, x, w, top) =>
-        `<span class="ln t-num-small" style="left:${x}px;top:${top}px;width:${w}px;text-align:right">${n}</span>`;
-      const entry = (c) => {
-        const title = T.breakLines(c.title, st, { width: PAGE.body - 74, align: "left" });
-        const n = c.number === null ? "" : `${figure(c.number, 0, 20, -1)} `;
-        const name = title.map((l, i) => lineHtml(linePart(l, st, null, 34, 300), i * st.lh));
-        const page = figure(starts.get(c.id), PAGE.body - 40, 40, -1);
-        const high = title.length * st.lh;
-        const h = high + pitch - st.lh;
-        html += `<li>${linked(c.id, y, high, `${n}${name.join("")} ${page}`)}</li>`;
-        const line = y + high + (h - high) / 2 + 0.5;
-        html += `<span class="sig" aria-hidden="true" style="left:34px;top:${line.toFixed(1)}px"><i class="rule hair" style="width:${PAGE.body - 34}px"></i></span>`;
-        y += h;
+    };
+    const single = (label, id, page) => {
+      const own = entry(label, id, page, null);
+      return {
+        h: own.high + pitch - st.lh,
+        html: (y) => own.html(y) + hair(34, PAGE.body - 34, y + own.high + (pitch - st.lh) / 2),
       };
-      if (s === 0 && before.length) {
-        html += "<ul>";
-        before.forEach(entry);
-        html += "</ul>";
-        y += 14;
-      }
-      for (const g of side) {
-        const label = put(`Part ${WORDS[g.part]}`, ST.label, 0, 200, 0);
-        const name = put(g.title, ST.h3, 0, PAGE.body - 40, 22);
-        const page = figure(starts.get(`part-${g.part}`), PAGE.body - 40, 40, 26);
-        html += `<p>${linked(`part-${g.part}`, y, 50, `${label} ${name} ${page}`)}</p>`;
-        y += 62;
-        html += "<ul>";
-        g.items.forEach(entry);
-        html += "</ul>";
-        y += 20;
-      }
-      if (s === 1 && after.length) {
-        html += "<ul>";
-        after.forEach(entry);
-        html += "</ul>";
-      }
-      pages[at + s].body = html;
-      pages[at + s].fill = y / PAGE.height;
-      pages[at + s].over = y > PAGE.height + 14;
+    };
+    const firstPart = chapters.findIndex((c) => c.part !== null);
+    const outside = (before) =>
+      chapters.filter((c, i) => c.part === null && (before ? i < firstPart : i > firstPart));
+    toc.front.forEach((e) => blocks.push(single(e.label, e.anchor, where[e.anchor])));
+    outside(true).forEach((c) => blocks.push(chapterBlock(c)));
+    if (blocks.length) blocks.at(-1).h += 12;
+    book.parts.forEach((p, i) => {
+      const label = put(`Part ${WORDS[i + 1]}`, ST.label, 0, 200, 0);
+      const name = put(p.title, ST.h3, 0, PAGE.body - 40, 22);
+      const page = figure(starts[`part-${i + 1}`], PAGE.body - 40, 40, 26);
+      blocks.push({
+        h: 62,
+        part: true,
+        html: (y) => `<p>${linked(`part-${i + 1}`, y, 50, `${label} ${name} ${page}`)}</p>`,
+      });
+      chapters.filter((c) => c.part === i + 1).forEach((c) => blocks.push(chapterBlock(c)));
+      blocks.at(-1).h += 18;
     });
+    outside(false).forEach((c) => blocks.push(chapterBlock(c)));
+    more.forEach((m) => blocks.push(single(m.title, m.id, starts[m.id])));
+
+    const pages = [];
+    let y = 62;
+    let html = `<h1>${put("Contents", DISPLAY.contents, 0, PAGE.body, -8)}</h1><ul>`;
+    const close = () => {
+      pages.push({ kind: "contents", body: `${html}</ul>`, fill: y / PAGE.height });
+      html = "<ul>";
+      y = 0;
+    };
+    blocks.forEach((b, i) => {
+      // A part never ends a page; it stands with its first chapter. In a book of one level
+      // the second part opens the second page.
+      const needs = b.part ? b.h + blocks[i + 1].h : b.h;
+      const second = b.part && !deep && !pages.length && blocks.slice(0, i).some((x) => x.part);
+      if (y + needs - (pitch - st.lh) > PAGE.height || second) close();
+      html += b.html(y);
+      y += b.h;
+    });
+    close();
+    return pages;
+  }
+
+  const INDEX_TITLE = "Exercises";
+  const CREDITS_TITLE = "Picture credits";
+
+  /**
+   * The index of exercises: every reflection, practice and set of steps of the book under
+   * the title of its chapter, in the order of the book, in two columns.
+   */
+  function exerciseIndex(groups, where, bookTitle) {
+    if (!groups.length) return [];
+    const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
+    const soft = { ...st, italic: true, cls: "t-index soft" };
+    const head = {
+      family: "Cormorant Garamond",
+      size: 15.5,
+      lh: 18,
+      weight: 600,
+      cls: "t-index-head",
+    };
+    const gutter = 24;
+    const colW = (PAGE.body - gutter) / 2;
+    const inW = colW - 26;
+    // Everything as boxes with a height, then poured into columns.
+    const boxes = [];
+    for (const g of groups) {
+      const title = T.breakLines(g.chapter.title, head, { width: colW, align: "left" });
+      boxes.push({
+        h: title.length * head.lh + 4,
+        gap: 15,
+        head: true,
+        html: (x, y) =>
+          `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
+      });
+      for (const e of g.items) {
+        const label = T.breakLines(e.label, st, { width: inW, align: "left" });
+        const under = e.under
+          ? T.breakLines(e.under, soft, { width: inW - 10, align: "left" })
+          : [];
+        const high = (label.length + under.length) * st.lh;
+        boxes.push({
+          h: high,
+          gap: 2.5,
+          html: (x, y) => {
+            const a = label.map((l, i) => lineHtml(linePart(l, st, null, 0, inW), i * st.lh));
+            const b = under.map((l, i) =>
+              lineHtml(linePart(l, soft, null, 10, inW - 10), (label.length + i) * st.lh),
+            );
+            const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
+            return `<li>${linked(e.anchor, y, high, `${a.join("")}${b.join("")} ${page}`, x, colW)}</li>`;
+          },
+        });
+      }
+    }
+    // Poured into columns; `air` scales the white between the lines.
+    const pour = (air) => {
+      const pages = [];
+      let html = "";
+      let col = 0;
+      let y = 0;
+      let top = 62;
+      let count = 0;
+      const flush = () => {
+        const title = pages.length
+          ? ""
+          : `<h1 id="exercises">${put(INDEX_TITLE, DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
+        const body = `${title}<ul>${html}</ul>`;
+        pages.push({ kind: "index", head: bookTitle, body, fill: 1, count });
+        html = "";
+        col = 0;
+        y = 0;
+        top = 0;
+        count = 0;
+      };
+      boxes.forEach((b, i) => {
+        // A chapter title is never the last line of a column.
+        const next = boxes[i + 1];
+        const needs = b.gap * air + b.h + (b.head && next ? next.gap * air + next.h : 0);
+        if (y && top + y + needs > PAGE.height) {
+          if (col === 1) flush();
+          else col = 1;
+          y = 0;
+        }
+        if (y) y += b.gap * air;
+        html += b.html(col * (colW + gutter), top + y);
+        y += b.h;
+        count += 1;
+      });
+      flush();
+      return pages;
+    };
+    // A last page with a few lines only is taken back by setting the lines a little closer.
+    const pages = pour(1);
+    if (pages.length > 1 && pages.at(-1).count < 12) {
+      const closer = pour(0.6);
+      if (closer.length < pages.length) return closer;
+    }
+    return pages;
+  }
+
+  /** The sources of the pictures, in the order of the book, each with its page. */
+  function creditPages(list, where, bookTitle) {
+    const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
+    const pages = [];
+    let html = "";
+    let y = 62;
+    const flush = () => {
+      const title = pages.length
+        ? ""
+        : `<h1 id="picture-credits">${put(CREDITS_TITLE, DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
+      const body = `${title}<ul>${html}</ul>`;
+      pages.push({ kind: "credits", head: bookTitle, body, fill: y / PAGE.height });
+      html = "";
+      y = 0;
+    };
+    const set = list.map((f) => ({
+      f,
+      lines: T.breakLines(f.block.source, st, { width: PAGE.body - 40, align: "left" }),
+    }));
+    // The white between the entries closes up a little rather than send two lines to a new page.
+    const high = set.reduce((sum, e) => sum + e.lines.length * st.lh, 0);
+    const room = (PAGE.height - 62 - high) / Math.max(1, set.length - 1);
+    const gap = room >= 3 ? Math.min(5.5, room) : 5.5;
+    for (const { f, lines } of set) {
+      const own = lines.length * st.lh;
+      if (y + own > PAGE.height + 0.5) flush();
+      const page = figure(where[f.anchor], 0, 24, 0, "t-index");
+      const said = lines.map((l, i) =>
+        lineHtml(linePart(l, st, null, 40, PAGE.body - 40), i * st.lh),
+      );
+      html += `<li>${linked(f.anchor, y, own, `${page} ${said.join("")}`)}</li>`;
+      y += own + gap;
+    }
+    flush();
+    return pages;
   }
 
   window.BookPages = { build };

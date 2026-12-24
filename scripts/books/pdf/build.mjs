@@ -1,6 +1,8 @@
-// Sets the books as PDF: node scripts/books/pdf/build.mjs [sample|short|full ...] [--white]
+// Sets the books as PDF: node scripts/books/pdf/build.mjs [sample|short|full ...] [--white|--print]
 // Input: src/data/books/<book>.json and plates.json, public/books/plates, tokens.css.
 // Output: .books-out/<file>.pdf, <book>.pages.json (page map for links), <book>.report.json.
+// --print: the same pages for a printer, 3 mm larger on every side (bleed), without the cover,
+// as <file>-print.pdf, and the cover alone as <file>-print-cover.pdf.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, parse } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -9,6 +11,7 @@ import { META } from "./meta.mjs";
 import { figureFiles } from "./figures.mjs";
 import { finish } from "./finish.mjs";
 import { judge } from "./judge.mjs";
+import { shownBlocks } from "./plate-words.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
@@ -23,9 +26,9 @@ const FONTS =
 const OLD_BROWSER =
   "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/534.57 (KHTML, like Gecko) Version/5.1.7 Safari/534.57.2";
 
-/** Drawings that end higher, because the short book sets a list under the title (PLANSZE.md). */
-const LIST_PLATES =
-  "path activation mindset best formal micro reflection lifestyle sensitivity".split(" ");
+/** 3 mm of bleed on every side, in points; Chrome makes the sheet whole points. */
+const BLEED = 8.504;
+const SHEET = { screen: "420pt 595.276pt", print: "437pt 612pt" };
 
 const readJson = (path, fallback) =>
   existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : fallback;
@@ -39,17 +42,18 @@ function plateData(book, meta) {
     ...book.chapters.map((c) => c.plate).filter(Boolean),
   ]);
   const plates = {};
+  const unmatched = [];
   for (const id of ids) {
-    const svg = join(ROOT, "public/books/plates", `${id}.svg`);
-    const own = words[id] ?? {};
-    plates[id] = {
-      url: existsSync(svg) ? pathToFileURL(svg).href : null,
-      // The words of the old slides belong to the short book; the full book has the title alone.
-      words: book.key === "short" ? (own.blocks ?? []) : [],
-      kind: LIST_PLATES.includes(id) ? "list" : "open",
-    };
+    // One opener for every chapter: where a drawing was made small for a list under it, its
+    // twin on the stage of an open plate is taken (PLANSZE.md); the lists stand on a page of their own.
+    const files = [`${id}-open.svg`, `${id}.svg`].map((f) => join(ROOT, "public/books/plates", f));
+    const svg = files.find((f) => existsSync(f));
+    // The words of the old slides belong to the short book; the full book has the title alone.
+    const own = shownBlocks(id, book.key === "short" ? (words[id]?.blocks ?? []) : []);
+    if (book.key === "short") unmatched.push(...own.unmatched);
+    plates[id] = { url: svg ? pathToFileURL(svg).href : null, words: own.shown };
   }
-  return plates;
+  return { plates, unmatched };
 }
 
 function drawings(folder) {
@@ -64,15 +68,19 @@ function takeDisclaimer(book) {
   return from < 0 ? [] : book.back.splice(from).map((b) => b.text);
 }
 
-async function setBook(browser, key, white) {
+async function setBook(browser, key, { white, print }) {
   const book = readJson(join(DATA, `${key}.json`));
   if (!book) throw new Error(`No src/data/books/${key}.json yet`);
   const meta = { ...META[book.key], disclaimer: takeDisclaimer(book) };
   const other = book.key === "short" ? "full" : "short";
+  const mode = print ? "print" : "screen";
+  const drawn = plateData(book, meta);
   const data = {
     book,
     meta,
-    plates: plateData(book, meta),
+    mode,
+    plates: drawn.plates,
+    unmatched: drawn.unmatched,
     signs: drawings("signs"),
     ornaments: drawings("ornaments"),
     figures: await figureFiles(book, OUT, Object.values(meta.partPictures ?? {})),
@@ -91,7 +99,8 @@ async function setBook(browser, key, white) {
     shell,
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${book.title}</title>` +
       `<meta name="author" content="${meta.author}"><link rel="stylesheet" href="${FONTS.replace(/&/g, "&amp;")}">` +
-      `<style>${css}${white ? ":root{--paper:#fff}" : ""}</style></head><body><main></main></body></html>`,
+      `<style>${css}${white ? ":root{--paper:#fff}" : ""}@page{size:${SHEET[mode]}}</style></head>` +
+      `<body class="${mode}"><main></main></body></html>`,
   );
   await page.goto(pathToFileURL(shell).href, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
@@ -116,47 +125,63 @@ async function setBook(browser, key, white) {
   await page.evaluate(() =>
     Promise.all([...document.images].map((i) => i.decode().catch(() => null))),
   );
-  const raw = await page.pdf({
-    preferCSSPageSize: true,
-    printBackground: true,
-    tagged: true,
-    outline: true,
-  });
-  await page.close();
-
+  const pdf = (pageRanges) =>
+    page.pdf({
+      preferCSSPageSize: true,
+      printBackground: true,
+      tagged: true,
+      outline: true,
+      pageRanges,
+    });
   const name = key === book.key ? meta.file : `${key}.pdf`;
-  const file = join(OUT, white ? name.replace(".pdf", "-white-paper.pdf") : name);
-  writeFileSync(
-    file,
-    finish(raw, {
-      title: `${book.title}: ${book.edition}`,
-      author: meta.author,
-      pages: result.pages.length,
-    }),
-  );
+  const info = { title: `${book.title}: ${book.edition}`, author: meta.author };
+  const count = result.pages.length;
+  let file;
+  if (print) {
+    // Sheet 1 is the cover, a file of its own; the book begins with sheet 2.
+    file = join(OUT, name.replace(".pdf", "-print.pdf"));
+    writeFileSync(
+      file,
+      finish(await pdf(`2-${count + 1}`), { ...info, pages: count, bleed: BLEED }),
+    );
+    const cover = join(OUT, name.replace(".pdf", "-print-cover.pdf"));
+    writeFileSync(cover, finish(await pdf("1"), { ...info, pages: 1, bleed: BLEED }));
+  } else {
+    file = join(OUT, white ? name.replace(".pdf", "-white-paper.pdf") : name);
+    writeFileSync(file, finish(await pdf(""), { ...info, pages: count }));
+  }
+  await page.close();
+  console.log(`${key}${print ? " (print)" : ""}: ${count} pages -> ${file}`);
+  if (print || white) return result.starts;
+
   writeFileSync(join(OUT, `${key}.pages.json`), JSON.stringify(result.starts, null, 1));
   const report = judge(result);
   writeFileSync(
     join(OUT, `${key}.report.json`),
     JSON.stringify(
-      { ...report, pages: result.pages.map(({ lines, ...p }) => ({ ...p, lines: lines?.length })) },
+      {
+        ...report,
+        where: result.where,
+        named: result.named,
+        pages: result.pages.map(({ lines, ...p }) => ({ ...p, lines: lines?.length })),
+      },
       null,
       1,
     ),
   );
-  console.log(`${key}: ${result.pages.length} pages -> ${file}`);
   console.log(report.text);
   return result.starts;
 }
 
 const args = process.argv.slice(2);
 const white = args.includes("--white");
+const print = args.includes("--print");
 const wanted = args.filter((a) => !a.startsWith("--"));
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const key of wanted.length ? wanted : ["full", "short", "full"])
-    await setBook(browser, key, white);
+    await setBook(browser, key, { white, print });
 } finally {
   await browser.close();
 }

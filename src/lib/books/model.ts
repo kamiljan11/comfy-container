@@ -88,6 +88,10 @@ export interface FigureBlock {
   alt: string;
   /** The author's words under the picture. */
   caption?: Inline;
+  /** Our line under a work of somebody else ("Used with permission."). Not the author's words. */
+  credit?: Inline;
+  /** Our line for the page "Picture credits": author, title, year where sure. */
+  source?: Inline;
 }
 
 export interface FaqBlock {
@@ -110,6 +114,9 @@ export type Block =
 export interface Part {
   title: Inline;
   intro?: Inline;
+  /** As FigureBlock.credit and .source, for the picture of the part page. */
+  credit?: Inline;
+  source?: Inline;
 }
 
 export interface Chapter {
@@ -169,6 +176,27 @@ export function blockStrings(block: Block): string[] {
     case "faq":
       return [block.q, block.a];
   }
+}
+
+/** Lines of the page "Picture credits" (FigureBlock.source, Part.source), in the order of the book.
+ *  Not the author's words, so blockStrings does not count them. */
+export function pictureSources(book: Book): Inline[] {
+  const of = (blocks: Block[]): Inline[] =>
+    blocks.flatMap((b) => {
+      if (b.kind === "practice") return of(b.blocks);
+      return b.kind === "figure" && b.source ? [b.source] : [];
+    });
+  const out = of(book.front);
+  let part = 0;
+  for (const chapter of book.chapters) {
+    if (chapter.part !== null && chapter.part !== part) {
+      part = chapter.part;
+      const source = book.parts[part - 1].source;
+      if (source) out.push(source);
+    }
+    out.push(...of(chapter.blocks));
+  }
+  return [...out, ...of(book.back)];
 }
 
 /** Reading order of the whole book: front, chapters (a part's title and intro

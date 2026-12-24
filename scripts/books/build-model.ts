@@ -52,6 +52,31 @@ export function applyEdits(lines: string[], edits: T.Edit[]): string[] {
   return out;
 }
 
+/** How often `part` stands in `text`. */
+const timesIn = (text: string, part: string) => text.split(part).length - 1;
+
+/** Kamil Jan's decisions of 24.12.2026: each change is made exactly as often as its table says. */
+export function applyChanges(lines: string[], changes: T.Change[]): string[] {
+  let out = lines;
+  for (const change of changes) {
+    const found = out.reduce((sum, l) => sum + timesIn(l, change.before), 0);
+    if (found !== (change.times ?? 1))
+      throw new Error(`change found ${found} times, not ${change.times ?? 1}: ${change.before}`);
+    out = out.map((l) => l.split(change.before).join(change.after).trim()).filter(Boolean);
+  }
+  return out;
+}
+
+export const DECISIONS: Record<Book["key"], T.Change[]> = {
+  short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS],
+  full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS],
+};
+
+/** A heading or caption of the tables, spelled as the book now spells it. */
+let spell = (s: string) => s;
+const speller = (changes: T.Change[]) => (s: string) =>
+  changes.reduce((t, c) => t.split(c.before).join(c.after), s);
+
 type Bullet = "dot" | "think" | "num";
 
 interface Line {
@@ -218,7 +243,7 @@ function headingLevel(l: Line): 2 | 3 | undefined {
   return undefined;
 }
 
-const caption = (l: Line) => T.CAPTIONS.find((c) => c.from === l.text);
+const caption = (l: Line) => T.CAPTIONS.find((c) => spell(c.from) === l.text);
 
 /** A line that can never belong to the list item or reflection above it. */
 function isBoundary(l: Line): boolean {
@@ -290,6 +315,9 @@ const link = (l: Line): LinkBlock | undefined => {
   return m ? { kind: "link", text: m[1], href: m[2] } : undefined;
 };
 
+/** The line under a picture of a living artist or an agency; empty before the decisions. */
+let credited = (_id: string): { credit?: string; source?: string } => ({});
+
 function practices(lines: Line[]): Block[] {
   const out: Block[] = [];
   let i = 0;
@@ -336,12 +364,13 @@ export function blocksOf(lines: Line[]): Block[] {
     } else if (cap) {
       let end = i;
       if (cap.through) end = lines.findIndex((x, n) => n >= i && x.text === cap.through);
+      const credit = credited(cap.id);
       if (end < 0) throw new Error(`caption has no end: ${cap.from}`);
       const text = lines
         .slice(i, end + 1)
         .map(shown)
         .join(" ");
-      out.push({ kind: "figure", id: cap.id, alt: cap.alt, caption: text });
+      out.push({ kind: "figure", id: cap.id, alt: cap.alt, caption: text, ...credit });
       i = end + 1;
     } else if (REFLECTION.test(l.text)) {
       const items: ListItem[] = [];
@@ -419,10 +448,17 @@ function faq(lines: Line[]): Block[] {
   return out;
 }
 
-export function build(key: Book["key"]): Book {
+/** `decided: false` gives the book as it read in August, for the comparison with the old PDF. */
+export function build(key: Book["key"], decided = true): Book {
   const short = key === "short";
   const specs = short ? T.SHORT_CHAPTERS : T.FULL_CHAPTERS;
-  const lines = toLines(applyEdits(sourceLines(key), short ? T.SHORT_EDITS : T.FULL_EDITS));
+  const august = applyEdits(sourceLines(key), short ? T.SHORT_EDITS : T.FULL_EDITS);
+  spell = decided ? speller(short ? T.SHORT_SPELLING : T.FULL_SPELLING) : (s) => s;
+  credited = (id) => ({
+    ...(decided && T.WITH_PERMISSION.includes(id) ? { credit: T.PERMISSION } : {}),
+    ...(decided && T.SOURCES[id] ? { source: T.SOURCES[id] } : {}),
+  });
+  const lines = toLines(decided ? applyChanges(august, DECISIONS[key]) : august);
 
   const front: Line[] = [];
   const back: Line[] = [];
@@ -440,7 +476,7 @@ export function build(key: Book["key"]): Book {
       inIntro = true;
     } else if (
       spec &&
-      line.text.replace(/ \[\[think\]\]$/, "") === spec.src &&
+      line.text.replace(/ \[\[think\]\]$/, "") === spell(spec.src) &&
       (line.hashes || !short)
     ) {
       const inPart = spec.numbered || spec.src === "Preface";
@@ -457,11 +493,13 @@ export function build(key: Book["key"]): Book {
     throw new Error(`${key}: chapter not found: ${specs[raw.length].src}`);
   parts.forEach((p, i) => {
     if (intros[i].length) p.intro = intros[i].join(" ");
+    if (p.intro?.startsWith(T.PART_CAPTION)) Object.assign(p, credited("spiritual-pilgrim"));
   });
 
   let number = 0;
   const chapters: Chapter[] = raw.map(({ spec, part, lines: own }) => {
-    const id = slug(spec.src);
+    const title = spell(spec.src);
+    const id = slug(title);
     let blocks: Block[];
     if (spec.src === "Activation Sessions") blocks = practices(own);
     else if (spec.src === "The GuideBook's FAQ") blocks = faq(own);
@@ -470,13 +508,14 @@ export function build(key: Book["key"]): Book {
     if (first?.kind === "list" && !first.title && first.items.length === 1 && !first.items[0].head)
       blocks[0] = { kind: "p", text: first.items[0].text };
     for (const b of blocks)
-      if (b.kind === "link" && b.href === T.FULL_URL && spec.full) b.to = spec.full;
+      if (b.kind === "link" && b.href === T.FULL_URL && spec.full)
+        b.to = decided ? slug(speller(T.FULL_SPELLING)(fullTitle(spec.full))) : spec.full;
     if (spec.numbered && blocks[0]?.kind === "p") blocks[0] = { ...blocks[0], kind: "lead" };
     return {
       id,
       part,
       number: spec.numbered ? ++number : null,
-      title: spec.src,
+      title,
       ...(spec.short ? { short: spec.short } : {}),
       blocks,
       ...(spec.plate ? { plate: spec.plate } : {}),
@@ -493,6 +532,13 @@ export function build(key: Book["key"]): Book {
     back: blocksOf(back),
   };
 }
+
+/** The heading of the full book that a short chapter points to, by its id of August. */
+const fullTitle = (id: string) => {
+  const spec = T.FULL_CHAPTERS.find((c) => slug(c.src) === id);
+  if (!spec) throw new Error(`no chapter of the complete book: ${id}`);
+  return spec.src;
+};
 
 export const toJson = (book: Book) => `${JSON.stringify(book, null, 2)}\n`;
 
