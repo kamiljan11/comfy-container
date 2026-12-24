@@ -11,7 +11,8 @@ import { META } from "./meta.mjs";
 import { figureFiles } from "./figures.mjs";
 import { finish } from "./finish.mjs";
 import { judge } from "./judge.mjs";
-import { shownBlocks } from "./plate-words.mjs";
+import { pictureSources } from "../../../src/lib/books/model.ts";
+import { exercises, headings } from "../../../src/lib/books/matter.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
@@ -42,21 +43,28 @@ function plateData(book, meta) {
     ...book.chapters.map((c) => c.plate).filter(Boolean),
   ]);
   const plates = {};
-  const unmatched = [];
   for (const id of ids) {
     // One opener for every chapter: where a drawing was made small for a list under it, its
     // twin on the stage of an open plate is taken (PLANSZE.md); the lists stand on a page of their own.
     const files = [`${id}-open.svg`, `${id}.svg`].map((f) => join(ROOT, "public/books/plates", f));
     const svg = files.find((f) => existsSync(f));
     // The words of the old slides belong to the short book; the full book has the title alone.
-    const own = shownBlocks(id, book.key === "short" ? (words[id]?.blocks ?? []) : []);
-    if (book.key === "short") unmatched.push(...own.unmatched);
+    // Which of them an opener shows is a rule of the model (src/lib/books/plate-rule.ts).
+    const shown = book.key === "short" ? (words[id]?.blocks ?? []) : [];
     // Where a plate has both forms, the one that is not the opener can stand as a quiet page.
     const rest = files.every((f) => existsSync(f)) ? pathToFileURL(files[1]).href : null;
-    plates[id] = { url: svg ? pathToFileURL(svg).href : null, rest, words: own.shown };
+    plates[id] = { url: svg ? pathToFileURL(svg).href : null, rest, words: shown };
   }
-  return { plates, unmatched };
+  return { plates };
 }
+
+/** Contents, exercises and credits as every form of the book has them (src/lib/books/matter.ts). */
+const matterOf = (book) => ({
+  front: headings(book, "front"),
+  chapters: Object.fromEntries(book.chapters.map((c) => [c.id, headings(book, c)])),
+  exercises: exercises(book),
+  credits: pictureSources(book),
+});
 
 function drawings(folder) {
   const dir = join(ROOT, "public/books/plates", folder);
@@ -82,7 +90,7 @@ async function setBook(browser, key, { white, print }) {
     meta,
     mode,
     plates: drawn.plates,
-    unmatched: drawn.unmatched,
+    matter: matterOf(book),
     signs: drawings("signs"),
     ornaments: drawings("ornaments"),
     figures: await figureFiles(book, OUT),

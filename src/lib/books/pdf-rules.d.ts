@@ -22,17 +22,9 @@ declare module "*/pdf/judge.mjs" {
   };
   export function judge(result: {
     pages: unknown[];
-    missing: { plates: string[]; figures: string[]; plateWords?: string[] };
+    missing: { plates: string[]; figures: string[] };
     spaces?: { tight?: string[]; open?: string[]; natural?: number };
   }): { summary: Record<string, unknown>; faults: string[]; text: string };
-}
-
-declare module "*/pdf/plate-words.mjs" {
-  import type { Block } from "@/lib/books/model";
-
-  /** Plate id -> [name of the block, why it is left out][]. */
-  export const PLATE_DROPS: Record<string, [string, string][]>;
-  export function shownBlocks(id: string, blocks: Block[]): { shown: Block[]; unmatched: string[] };
 }
 
 /** A tag, or a leaf of the tree: a piece of text on a page, or a link's active place. */

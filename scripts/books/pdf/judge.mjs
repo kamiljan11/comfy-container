@@ -45,7 +45,6 @@ export function judge({ pages, missing, spaces = {} }) {
   // Lines whose letters were moved apart or together, or set in another size, to fill the measure.
   const touched = { spaced: 0, sized: 0, most: 0, larger: 13.6 };
   for (const p of pages) if (p.over) fault(p, "text runs out of its page");
-  for (const id of missing.plateWords ?? []) faults.push(`plate-words.mjs names no block: ${id}`);
   for (const p of pages.filter((x) => x.kind === "plate" || x.kind === "part")) {
     if (p.foot > RULES.plateFloor)
       fault(p, `words end ${Math.round(((793.7 - p.foot) * 25.4) / 96)} mm above the foot`);
@@ -80,6 +79,8 @@ export function judge({ pages, missing, spaces = {} }) {
     if (p.midSentence && !p.designed && p.fill < RULES.fullWhenCut)
       fault(p, `ends inside a sentence, filled ${Math.round(p.fill * 100)} %`);
     if (p.restFirst) fault(p, "an ornament opens the page");
+    if ((p.frames ?? []).some((f) => f.first))
+      fault(p, "a warning opens the page, apart from the advice it belongs to");
     if (p.last && p.closes && !p.closed) fault(p, "the chapter ends without its spiral");
     const lines = p.lines;
     let run = 0;

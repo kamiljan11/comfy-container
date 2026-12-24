@@ -350,6 +350,13 @@ a {
   border-radius: 50%;
   background: var(--gold-line);
 }
+/* The frame of a warning: the only frame of the book. */
+.frame {
+  position: absolute;
+  left: 0;
+  width: 109mm;
+  border: 3.2px double var(--ink);
+}
 .band {
   position: absolute;
   left: -110px;

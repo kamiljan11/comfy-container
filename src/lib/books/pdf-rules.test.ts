@@ -33,7 +33,7 @@ const line = (more: Record<string, unknown>) => ({
   ...more,
 });
 const faults = (pages: unknown[], spaces = {}) =>
-  judge({ pages, missing: { plates: [], figures: [], plateWords: [] }, spaces }).faults;
+  judge({ pages, missing: { plates: [], figures: [] }, spaces }).faults;
 
 describe("rules of the set pages", () => {
   it("pass a clean page", () => {
@@ -61,6 +61,11 @@ describe("rules of the set pages", () => {
       "ends inside a sentence",
     ],
     ["an ornament first on a page", page({ restFirst: true }), "ornament opens the page"],
+    [
+      "a warning parted from its advice",
+      page({ frames: [{ first: true }] }),
+      "warning opens the page",
+    ],
     [
       "a chapter without its spiral",
       page({ last: true, closes: true, closed: false }),

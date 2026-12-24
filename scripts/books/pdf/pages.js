@@ -324,99 +324,56 @@
   }
 
   /** Deep copy of the book with a name on every place the contents and the index point to. */
-  function named(source) {
+  function named(source, matter) {
     const book = JSON.parse(JSON.stringify(source));
     for (const blocks of [book.front, ...book.chapters.map((c) => c.blocks), book.back])
       hush(blocks);
     let n = 0;
     const id = (kind) => `${kind}-${++n}`;
     const contents = { front: [], chapters: {} };
-    const exercises = [];
     const figures = [];
-    const visit = (blocks, where) => {
-      const own = [];
-      let last = null;
-      // The look of every block, as the pages will set it (a question without tint is no exercise).
-      const shaped = C.shape(blocks);
-      blocks.forEach((b, i) => {
-        const prev = blocks[i - 1];
-        if (b.kind === "h") {
-          last = b;
-          if (b.level === 2 && where !== "back") {
-            b.anchor = id("h");
-            const list = where === "front" ? contents.front : (contents.chapters[where] ??= []);
-            list.push({ label: plain(b.text), anchor: b.anchor });
-          }
-        }
+    // The contents: the headings that every form of the book lists (matter.ts).
+    const place = (blocks, places, list) =>
+      places.forEach((p) => {
+        const b = blocks[p.block];
+        b.anchor ??= id("h");
+        if (b.kind === "list") b.top = true;
+        list.push({ label: p.title, anchor: b.anchor });
+      });
+    place(book.front, matter.front, contents.front);
+    for (const ch of book.chapters) {
+      const own = matter.chapters[ch.id] ?? [];
+      if (own.length) place(ch.blocks, own, (contents.chapters[ch.id] = []));
+    }
+    for (const blocks of [book.front, ...book.chapters.map((c) => c.blocks), book.back])
+      for (const b of blocks)
         if (b.kind === "figure" && (b.caption || b.source)) {
           b.anchor = id("f");
           figures.push({ block: b, anchor: b.anchor });
         }
-        if (b.kind === "practice") {
-          b.anchor = id("x");
-          own.push({ label: plain(b.title), anchor: b.anchor });
-        }
-        if (b.kind !== "list") return;
-        const announced = prev?.kind === "h" ? prev : null;
-        if (b.role === "questions") {
-          if (shaped[i].prompt) return;
-          // A heading names the set; the author's label does where no heading stands. A set
-          // without either is named by the words it opens with.
-          const title = b.title ? plain(b.title) : "";
-          const short = title.length <= 46 ? title : "";
-          const opening = plain(b.items[0].head || b.items[0].text)
-            .split(/\s+/)
-            .slice(0, 7)
-            .join(" ")
-            .replace(/[,;:.!?…]+$/, "");
-          const label = short || (announced ? plain(announced.text) : "") || title || opening;
-          b.anchor = id("x");
-          const under = last && last !== announced ? plain(last.text).replace(/:$/, "") : "";
-          own.push({ label, under, more: label === opening, anchor: b.anchor });
-        } else if (C.listKind(b) === "catalogue") {
-          for (const it of b.items) {
-            it.anchor = id("x");
-            own.push({ label: plain(it.head), anchor: it.anchor });
-          }
-        } else if (b.role === "steps" && announced) {
-          // Steps under a heading of their own; a sentence that leads in is no name.
-          b.anchor = id("x");
-          own.push({ label: plain(announced.text), anchor: b.anchor });
-        }
+    // The exercises: topic and kind from the same module; `probe` = words of the place itself,
+    // by which check.mjs finds it on the page the index names.
+    const exercises = matter.exercises.map((g) => {
+      const chapter = book.chapters.find((c) => c.id === g.id);
+      const items = g.items.map((e) => {
+        const b = chapter.blocks[e.block];
+        const at = e.item === undefined ? b : b.items[e.item];
+        at.anchor ??= id("x");
+        const own = e.item === undefined && b.kind === "list" ? b.items[0] : at;
+        const probe = plain(own.head || own.text || own.title).slice(0, 40);
+        return { label: e.title, kind: e.kind, anchor: at.anchor, probe };
       });
-      return own;
-    };
-    // The front matter: the title of the list it opens with, and its headings.
-    const first = book.front[0];
-    if (first?.kind === "list" && first.title) {
-      first.anchor = id("h");
-      first.top = true;
-      contents.front.push({ label: plain(first.title), anchor: first.anchor });
-    }
-    visit(book.front, "front");
-    for (const ch of book.chapters) {
-      const own = visit(ch.blocks, ch.id);
-      if (own.length) exercises.push({ chapter: ch, items: own });
-    }
-    // A label that comes back in its chapter ("Reflection") tells nothing: the heading it
-    // stands under goes first. Where it stands once, the title of the chapter says enough.
-    for (const g of exercises) {
-      const seen = {};
-      g.items.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
-      g.items.forEach((e) => {
-        if (seen[e.label] < 2) delete e.under;
-      });
-    }
-    visit(book.back, "back");
+      return { chapter, items };
+    });
     return { book, contents, exercises, figures };
   }
 
   function build(data) {
     const { plates, figures, meta, otherPages, mode } = data;
-    const { book, contents: toc, exercises, figures: pictures } = named(data.book);
+    const { book, contents: toc, exercises, figures: pictures } = named(data.book, data.matter);
     const bookTitle = book.title;
     const pages = [];
-    const missing = { plates: [], figures: [], plateWords: data.unmatched ?? [] };
+    const missing = { plates: [], figures: [] };
     const ctx = {
       figure: (id) => {
         if (!figures[id]) missing.figures.push(id);
@@ -465,7 +422,7 @@
     pages.push({ kind: "title", html: title.html + place.html });
 
     // The imprint, and above it the disclaimer in the small type of an imprint page.
-    const imprintLines = meta.imprint.map((t, i) => ({
+    const imprintLines = book.imprint.map((t, i) => ({
       gap: i ? 7 : 0,
       text: t,
       st: ST.small,
@@ -495,7 +452,7 @@
     const front = book.front.map((b, i, all) => {
       const letter = b.kind === "p" && all[i - 1]?.kind === "link" && /,\s*$/.test(b.text);
       // The author's photograph stands small under his own words, on their page.
-      if (b.kind === "figure" && b.caption) return { ...b, small: book.key === "short" ? 62 : 86 };
+      if (b.kind === "figure" && b.caption) return { ...b, small: book.key === "short" ? 44 : 86 };
       // Before the parts there is no chapter: these headings stand as high as a part.
       if (b.kind === "h" && b.level === 2) return { ...b, fresh: true, top: true };
       return letter ? { ...b, fresh: true } : b;
@@ -676,7 +633,13 @@
           anchor: e.anchor,
         })),
         exercises: exercises.flatMap((g) =>
-          g.items.map((e) => ({ label: e.label, page: where[e.anchor], anchor: e.anchor })),
+          g.items.map((e) => ({
+            label: e.label,
+            kind: e.kind,
+            probe: e.probe,
+            page: where[e.anchor],
+            anchor: e.anchor,
+          })),
         ),
         credits: credited.map((f) => ({
           label: f.block.source,
@@ -858,54 +821,58 @@
    */
   function exerciseIndex(groups, where, bookTitle) {
     if (!groups.length) return [];
-    const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
-    const soft = { ...st, italic: true, cls: "t-index soft" };
-    const head = {
-      family: "Cormorant Garamond",
-      size: 15.5,
-      lh: 18,
-      weight: 600,
-      cls: "t-index-head",
+    // `lh`: the leading of the entries; a list that ends with a few lines on a page of their
+    // own is set a little closer instead.
+    const boxesAt = (lh) => {
+      const st = { family: "Literata", size: 11.4, lh, cls: "t-index" };
+      const soft = { ...st, italic: true, cls: "t-index soft" };
+      const head = {
+        family: "Cormorant Garamond",
+        size: 15.5,
+        lh: 18,
+        weight: 600,
+        cls: "t-index-head",
+      };
+      const inW = colW - 26;
+      // Everything as boxes with a height, then poured into columns.
+      const boxes = [];
+      for (const g of groups) {
+        const title = T.breakLines(g.chapter.title, head, { width: colW, align: "left" });
+        boxes.push({
+          h: title.length * head.lh + 4,
+          gap: 15,
+          head: true,
+          html: (x, y) =>
+            `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
+        });
+        for (const e of g.items) {
+          // The words that tell one exercise from another stand first, the kind after them.
+          const safe = (t) => t.replace(/([*[\]\\])/g, "\\$1");
+          const told = e.kind ? `${safe(e.label)} · *${safe(e.kind)}*` : safe(e.label);
+          const label = T.breakLines(told, st, { width: inW, align: "left" });
+          const under = [];
+          const high = (label.length + under.length) * st.lh;
+          boxes.push({
+            h: high,
+            gap: 2.5,
+            html: (x, y) => {
+              const a = label.map((l, i) => lineHtml(linePart(l, st, null, 0, inW), i * st.lh));
+              const b = under.map((l, i) =>
+                lineHtml(linePart(l, soft, null, 10, inW - 10), (label.length + i) * st.lh),
+              );
+              const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
+              const inner = [a.join(""), b.join(""), page].filter(Boolean).join(APART);
+              return `<li>${linked(e.anchor, y, high, inner, x, colW)}</li>`;
+            },
+          });
+        }
+      }
+      return boxes;
     };
     const gutter = 24;
     const colW = (PAGE.body - gutter) / 2;
-    const inW = colW - 26;
-    // Everything as boxes with a height, then poured into columns.
-    const boxes = [];
-    for (const g of groups) {
-      const title = T.breakLines(g.chapter.title, head, { width: colW, align: "left" });
-      boxes.push({
-        h: title.length * head.lh + 4,
-        gap: 15,
-        head: true,
-        html: (x, y) =>
-          `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
-      });
-      for (const e of g.items) {
-        // The words that tell one exercise from another stand first, the kind after them.
-        const safe = (t) => t.replace(/([*[\]\\])/g, "\\$1");
-        const name = e.more ? `${safe(e.label)}…` : safe(e.label);
-        const told = e.under ? `${safe(e.under)} · *${name}*` : name;
-        const label = T.breakLines(told, st, { width: inW, align: "left" });
-        const under = [];
-        const high = (label.length + under.length) * st.lh;
-        boxes.push({
-          h: high,
-          gap: 2.5,
-          html: (x, y) => {
-            const a = label.map((l, i) => lineHtml(linePart(l, st, null, 0, inW), i * st.lh));
-            const b = under.map((l, i) =>
-              lineHtml(linePart(l, soft, null, 10, inW - 10), (label.length + i) * st.lh),
-            );
-            const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
-            const inner = [a.join(""), b.join(""), page].filter(Boolean).join(APART);
-            return `<li>${linked(e.anchor, y, high, inner, x, colW)}</li>`;
-          },
-        });
-      }
-    }
     // Poured into columns; `air` scales the white between the lines.
-    const pour = (air) => {
+    const pour = (air, boxes = boxesAt(15.5)) => {
       const pages = [];
       let html = "";
       let col = 0;
@@ -944,8 +911,14 @@
     // A last page with a few lines only is taken back by setting the lines a little closer.
     const pages = pour(1);
     if (pages.length > 1 && pages.at(-1).count < 12) {
-      const closer = pour(0.6);
-      if (closer.length < pages.length) return closer;
+      for (const [air, lh] of [
+        [0.6, 15.5],
+        [0.45, 14.6],
+        [0.3, 14],
+      ]) {
+        const closer = pour(air, boxesAt(lh));
+        if (closer.length < pages.length) return closer;
+      }
     }
     return pages;
   }

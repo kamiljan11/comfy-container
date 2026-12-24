@@ -268,6 +268,7 @@
       return { before: large ? 34 : 24, after: large ? 9 : 4, rows, keep: true };
     },
     idea: (b) => {
+      if (b.tone === "warning") return warning(b);
       const long = b.text.join("").length > 430;
       const w = PAGE.body - 40;
       const rows = [{ h: 8, gap: 0, pen: 0, parts: [ornament("rule")] }];
@@ -390,9 +391,11 @@
       if (pic) {
         const css = `width:${w.toFixed(1)}px;height:${h}px`;
         const raw = `<img src="${pic.src}" alt="${T.esc(b.figure.alt)}" style="${css}">`;
-        parts.push({ raw, path: [el("figure")], x: 0, y: 0 });
+        parts.push({ raw, path: [el("figure", "", idOf(b.figure.anchor))], x: 0, y: 0 });
       }
-      return { before: 16, after: 16, rows: [{ h: Math.max(h, size), gap: 0, pen: 0, parts }] };
+      const rows = [{ h: Math.max(h, size), gap: 0, pen: 0, parts }];
+      // The picture credits point to the picture.
+      return { before: 16, after: 16, rows: mark(rows, b.figure.anchor) };
     },
     practice: (b, ctx) => {
       const wrap = el("section", "practice", idOf(b.anchor));
@@ -412,6 +415,36 @@
     },
     list: (b, ctx) => lists[listKind(b)](b, ctx),
   };
+
+  const CAUTION =
+    '<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" style="stroke:var(--gold-ink)" stroke-width="1.2"/><path d="M9 4.6v5.6" fill="none" style="stroke:var(--gold-ink)" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="13" r="1" style="fill:var(--gold-ink)"/></svg>';
+  /**
+   * A warning beside an advice that can harm (our words, not the author's). Calm type in a
+   * double frame, the only frame of the book: it cannot be overlooked. It is never cut by a
+   * page turn, and it never leaves the advice it stands under.
+   */
+  function warning(b) {
+    const wrap = el("div", "warning");
+    const inset = 22;
+    const o = { align: "left", x: inset, width: PAGE.body - 2 * inset };
+    const rows = textRows(b.title, ST.h4, [wrap, el("h4")], {
+      ...o,
+      x: inset + 26,
+      width: o.width - 26,
+    });
+    rows[0].parts.unshift(sign(CAUTION, inset, 2));
+    b.text.forEach((t) => {
+      const set = textRows(t, ST.body, [wrap, el("p")], o);
+      set[0].gap = 8;
+      rows.push(...set);
+    });
+    const frame = ++serial;
+    rows.forEach((r, i) => {
+      r.frame = frame;
+      if (i) r.pen = NEVER;
+    });
+    return { before: 38, after: 40, rows, glue: NEVER };
+  }
 
   /**
    * A picture stands as large as its page and its sharpness allow: the full measure or the
@@ -1090,6 +1123,7 @@
     let under = "";
     const open = [];
     const bands = new Map();
+    const frames = new Map();
     const report = [];
     const close = (to) => {
       while (open.length > to) html += `</${open.pop().tag}>`;
@@ -1119,6 +1153,11 @@
             : lineHtml(p, y);
         if (p.line) report.push({ y: y + p.y, ...p.line, html: undefined, size: p.st.size });
       }
+      if (r.frame) {
+        const f = frames.get(r.frame) || { from: y, row: i };
+        f.to = y + r.h;
+        frames.set(r.frame, f);
+      }
       if (r.band) {
         const b = bands.get(r.band) || { from: y, row: i, plain: r.plainBand };
         b.to = y + r.h;
@@ -1147,7 +1186,16 @@
       under += `<i class="band" style="top:${top.toFixed(1)}px;height:${(bottom - top).toFixed(1)}px"></i>`;
       marks.push({ id, plain: false, first: b.row === 0 && opens !== id });
     }
-    return { html: under + html, fill: (y - sink) / PAGE.height, lines: report, bands: marks };
+    for (const f of frames.values())
+      under += `<i class="frame" style="top:${(f.from - 18).toFixed(1)}px;height:${(f.to - f.from + 36).toFixed(1)}px"></i>`;
+    const framed = [...frames.values()].map((f) => ({ first: f.row === 0 }));
+    return {
+      html: under + html,
+      fill: (y - sink) / PAGE.height,
+      lines: report,
+      bands: marks,
+      frames: framed,
+    };
   }
 
   /** Blocks -> finished pages of running text. */
@@ -1207,6 +1255,7 @@
         designed: Boolean(own[0].fresh) || Boolean(rows[to]?.fresh),
         lines: set.lines,
         bands: set.bands,
+        frames: set.frames,
         anchors: own.flatMap((r) => r.anchors || []),
         last: to === rows.length,
         first: i === 0,

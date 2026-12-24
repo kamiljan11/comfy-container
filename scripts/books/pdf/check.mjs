@@ -5,10 +5,9 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { blockStrings, plainText } from "../../../src/lib/books/model.ts";
+import { blockStrings, pictureSources, plainText } from "../../../src/lib/books/model.ts";
 import { META } from "./meta.mjs";
 import { PdfFile } from "./pdf-file.mjs";
-import { shownBlocks } from "./plate-words.mjs";
 import { elements, heard, readHeard, strangers, tagFaults } from "./tag-rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
@@ -93,9 +92,8 @@ function check(key) {
   const carried = report.named.carried ?? [];
   const front = inOrder(book.front);
   if (carried.length) front.splice(front.length - carried.length, carried.length);
-  const expected = [...notice, ...META[key].imprint, ...front];
+  const expected = [...notice, ...book.imprint, ...front];
   let part = 0;
-  let dropped = 0;
   for (const c of book.chapters) {
     if (c.part !== null && c.part !== part) {
       part = c.part;
@@ -107,9 +105,7 @@ function check(key) {
     if (c.number) expected.push(`Chapter ${c.number}`);
     expected.push(c.title);
     if (key === "short" && c.plate) {
-      const all = plates[c.plate]?.blocks ?? [];
-      const { shown } = shownBlocks(c.plate, all);
-      dropped += all.length - shown.length;
+      const shown = plates[c.plate]?.blocks ?? [];
       // The titles of lists on a plate are set in capitals.
       const set = shown.map((b) =>
         b.kind === "list" && b.title ? { ...b, title: b.title.toUpperCase() } : b,
@@ -125,7 +121,7 @@ function check(key) {
     "every word in order",
     at === null,
     at === null
-      ? `${a.length} signs${key === "short" ? `; ${dropped} blocks of old slides left out, as plate-words.mjs lists` : ""}`
+      ? `${a.length} signs`
       : `at ${at}: model "${a.slice(at - 30, at + 40)}" pdf "${b.slice(at - 30, at + 40)}"`,
   );
   if (at !== null) {
@@ -235,8 +231,11 @@ function check(key) {
       printed.includes(kind === "credits" ? e.page + bare(e.label) : bare(e.label));
     // The number is looked for with the white space kept: the next entry may open with a figure.
     const numbered = (e) => kind === "credits" || new RegExp(`(^|\\D)${e.page}(\\D|$)`).test(lines);
+    // An exercise is named by its topic; on the page the index gives stand the words of the
+    // exercise itself.
+    const found = (e) => bare(text[e.page - 1]).includes(bare(e.probe));
     const lost = list.filter(
-      (e) => !e.page || !there(e) || !numbered(e) || (kind === "index" && !lands(e)),
+      (e) => !e.page || !there(e) || !numbered(e) || (kind === "index" && !found(e)),
     );
     say(
       kind === "index" ? "index of exercises" : "picture credits",
@@ -245,6 +244,24 @@ function check(key) {
     );
   }
 
+  // The credits are the lines of the model, in the order of the book.
+  const sources = pictureSources(book);
+  say(
+    "picture credits are those of the model",
+    report.named.credits.map((e) => e.label).join("|") === sources.join("|"),
+    `${sources.length} lines`,
+  );
+  // Every warning of the model stands whole on one page, framed, under the advice it belongs to.
+  const warned = everyBlock.filter((b) => b.kind === "idea" && b.tone === "warning");
+  const framed = report.pages.flatMap((p) => p.frames ?? []);
+  const titles = warned.filter((b) => text.some((t) => bare(t).includes(bare(plainText(b.title)))));
+  say(
+    "warnings framed and whole",
+    framed.length === warned.length &&
+      titles.length === warned.length &&
+      !framed.some((f) => f.first),
+    `${warned.length} in the model, ${framed.length} frames, ${framed.filter((f) => f.first).length} parted from the advice above`,
+  );
   const raw = readFileSync(file, "latin1");
   const dests = run("pdfinfo", "-dests", file).split("\n");
   const pageOfDest = (id) => {
