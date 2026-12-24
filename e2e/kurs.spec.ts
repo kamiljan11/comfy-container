@@ -78,7 +78,7 @@ test("/kurs/potwierdz confirms only on a click", async ({ page }) => {
 test("/kurs is light but keeps the dark header, also after a client-side move", async ({
   page,
 }) => {
-  const dark = "rgba(6, 16, 26, 0.82)";
+  const dark = "rgba(6, 16, 26, 0.96)";
   const navBg = () => page.locator(".nav").evaluate((n) => getComputedStyle(n).backgroundColor);
   await page.goto("/kurs?lang=pl");
   await expect(page.locator(".kurs-page")).toBeVisible();

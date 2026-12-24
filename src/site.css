@@ -6432,6 +6432,16 @@ header[id] {
   .nav-dd-btn {
     gap: 4px;
   }
+  /* the wide panels hung centred under the first items and lost their left edge off the screen */
+  #dd-services,
+  #dd-areas {
+    left: -24px;
+    transform: translateY(8px);
+  }
+  #dd-services.open,
+  #dd-areas.open {
+    transform: none;
+  }
   .nav-right {
     gap: 12px;
   }

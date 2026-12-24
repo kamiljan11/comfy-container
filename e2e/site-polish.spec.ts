@@ -34,6 +34,23 @@ test("header: every top item stays on one line and the bar never overflows", asy
   }
 });
 
+test("header: an open menu lies fully on the screen", async ({ page }) => {
+  await page.goto("/kontakt?lang=pl");
+  await page.waitForLoadState("networkidle");
+  for (const width of [1001, 1100, 1200, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const id of ["services", "areas", "knowledge", "about"]) {
+      await page.locator(`[aria-controls="dd-${id}"]`).click();
+      const panel = page.locator(`#dd-${id}`);
+      await expect(panel).toHaveCSS("opacity", "1");
+      const box = await panel.boundingBox();
+      const at = `${id} at ${String(width)}`;
+      expect(box?.x ?? -1, at).toBeGreaterThanOrEqual(0);
+      expect((box?.x ?? 0) + (box?.width ?? 0), at).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test("an unknown address speaks the reader's language and leads somewhere", async ({ page }) => {
   const res = await page.goto("/nie-ma-takiej?lang=pl");
   expect(res?.status()).toBe(404);

@@ -111,6 +111,20 @@ const jpegSize = (b: Buffer): [number, number] => {
   return [0, 0];
 };
 
+test("service, area and contact pages share a 1200x630 picture of themselves", async ({
+  request,
+}) => {
+  for (const path of ["/uslugi", "/uslugi/integracje", "/obszary/hr-i-rekrutacja", "/cv"]) {
+    const name = path.slice(1).replace("/", "-");
+    const html = await (await request.get(path)).text();
+    expect(html.match(/property="og:image"/g)?.length, path).toBe(1);
+    expect(meta(html, "og:image"), path).toBe(`https://kamiljan.com/og/${name}.jpg`);
+    const img = await request.get(`/og/${name}.jpg`);
+    expect(img.headers()["content-type"], name).toBe("image/jpeg");
+    expect(jpegSize(await img.body()), name).toEqual([1200, 630]);
+  }
+});
+
 test("the dictionary and each entry share their own 1200x630 card", async ({ request }) => {
   // public/og/slowniczek/ comes from scripts/slowniczek-og.mjs
   for (const [path, name] of [
