@@ -1,5 +1,6 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
 import { test, expect } from "./fixtures";
+import { postUrl, searchTitle } from "../src/lib/blogSeo";
 import { FREE_FILM_PREMIERE } from "../src/lib/freeFilm";
 import { postsOut, today } from "../src/server/blog.server";
 
@@ -42,7 +43,7 @@ test("a post published elsewhere is labelled on the list and opens out in a new 
   });
   await expect(card.locator(".blog-source")).toContainText("toRzeszów.pl");
   // only the external posts carry the label
-  await expect(page.locator(".blog-source")).toHaveCount(13);
+  await expect(page.locator(".blog-source")).toHaveCount(POSTS.filter((p) => p.external).length);
 
   await card.locator("h2 a").click();
   await expect(page).toHaveURL(/\/blog\/oszusci-moga-podrobic-glos-wnuczka/);
@@ -188,4 +189,70 @@ test.describe("on a touch screen", () => {
     const box = await sign.boundingBox();
     expect(box && img && box.y >= img.y + img.height - 1).toBe(true);
   });
+});
+
+test("every post tells search engines its address, title, picture and dates", async ({
+  request,
+}) => {
+  for (const p of POSTS) {
+    const html = await (await request.get(`/blog/${p.slug}`)).text();
+    const canonical = [...html.matchAll(/<link[^>]+rel="canonical"[^>]*>/g)].map((m) => m[0]);
+    expect(canonical, p.slug).toHaveLength(1);
+    expect(canonical[0], p.slug).toContain(`href="${postUrl(p.slug)}"`);
+    expect(/<title>([^<]*)<\/title>/.exec(html)?.[1], p.slug).toBe(searchTitle(p));
+
+    const ld = /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
+    const data = JSON.parse(ld ?? "null");
+    expect(data, p.slug).toMatchObject({
+      "@type": "BlogPosting",
+      headline: p.body.pl.title,
+      datePublished: p.date,
+      dateModified: p.updated ?? p.date,
+      mainEntityOfPage: postUrl(p.slug),
+    });
+    const picture = await request.get(new URL(data.image.url).pathname);
+    expect(picture.status(), data.image.url).toBe(200);
+    expect(picture.headers()["content-type"], data.image.url).toBe("image/webp");
+
+    // one h1, and no heading level skipped on the way down
+    const article = /<article[\s\S]*<\/article>/.exec(html)?.[0] ?? "";
+    const levels = [...article.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    expect(html.match(/<h1[\s>]/g), p.slug).toHaveLength(1);
+    expect(levels[0], p.slug).toBe(1);
+    levels.forEach((level, i) => expect(level - (levels[i - 1] ?? 0), p.slug).toBeLessThan(2));
+  }
+});
+
+test("/sitemap.xml is built from the posts and served as XML", async ({ request }) => {
+  const res = await request.get("/sitemap.xml");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("xml");
+  const xml = await res.text();
+  for (const p of POSTS) expect(xml).toContain(`<loc>${postUrl(p.slug)}</loc>`);
+  expect(xml).toContain("<loc>https://kamiljan.com/slowniczek</loc>");
+});
+
+test("a post links to the posts on a close subject, in the reader's language", async ({ page }) => {
+  await page.goto("/blog/ksef-najmniejsze-firmy?lang=pl");
+  const nav = page.getByRole("navigation", { name: "Czytaj też" });
+  const link = nav.locator('a[href="/blog/ksef-bez-przepisywania"]');
+  await expect(link).toContainText("Faktura z KSeF");
+  await link.click();
+  await expect(page).toHaveURL(/\/blog\/ksef-bez-przepisywania/);
+  // and back: the link shows on both pages
+  await expect(nav.locator('a[href="/blog/ksef-najmniejsze-firmy"]')).toBeVisible();
+});
+
+test("a film started in one post does not start in the next one", async ({ page }) => {
+  // "Read also" goes from post to post without a new page: the player's state must not come along
+  const [from, to] = ["ai-gotowe-bez-dowodu", "claude-od-zera-darmowy-kurs"];
+  await page.clock.install({ time: FREE_FILM_PREMIERE });
+  await page.goto(`/blog/${from}?lang=pl`);
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: /Odtwórz film/ }).click();
+  await expect(page.locator(".post-video iframe")).toHaveCount(1);
+  await page.locator(`.post-related a[href="/blog/${to}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`/blog/${to}`));
+  await expect(page.getByRole("button", { name: /Odtwórz film/ })).toBeVisible();
+  await expect(page.locator(".post-video iframe")).toHaveCount(0);
 });

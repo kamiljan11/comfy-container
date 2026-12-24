@@ -1,5 +1,6 @@
 import { POSTS, type Block, type Post, type PostBody } from "../data/posts";
 import { type Lang } from "../i18n";
+import { relatedPosts } from "../lib/blogSeo";
 import { dayKey } from "../lib/slowniczek/logic";
 import { isFilmPublic } from "./filmPublic.server";
 
@@ -34,6 +35,17 @@ export function postCards(day: string, posts?: readonly Post[]): PostCard[] {
     external,
     cover,
     body: { pl: words(body.pl), en: words(body.en) },
+  }));
+}
+
+/** One line under "Read also": the address of a post and its title in both languages. */
+export type PostLink = { slug: string; title: Record<Lang, string> };
+
+/** The posts on a close subject that exist on this day; one that still waits is not named. */
+export function relatedLinks(post: Post, day: string, posts?: readonly Post[]): PostLink[] {
+  return relatedPosts(post, postsOut(day, posts)).map(({ slug, body }) => ({
+    slug,
+    title: { pl: body.pl.title, en: body.en.title },
   }));
 }
 

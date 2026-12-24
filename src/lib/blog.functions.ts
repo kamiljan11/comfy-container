@@ -1,6 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { postCards, readPost, today } from "../server/blog.server";
+import { postCards, readPost, relatedLinks, today } from "../server/blog.server";
 
 /**
  * How the blog pages get their posts. Server functions, because a route's loader also runs in the
@@ -11,7 +11,8 @@ export const loadPostCards = createServerFn({ method: "GET" }).handler(() => pos
 export const loadPost = createServerFn({ method: "GET" })
   .inputValidator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
-    const post = await readPost(slug, today());
+    const day = today();
+    const post = await readPost(slug, day);
     if (!post) throw notFound();
-    return post;
+    return { post, related: relatedLinks(post, day) };
   });
