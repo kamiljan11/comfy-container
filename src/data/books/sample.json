@@ -1,0 +1,121 @@
+{
+  "key": "short",
+  "title": "Simplified Practical Spirituality²",
+  "edition": "The Short Version",
+  "front": [],
+  "parts": [
+    {
+      "title": "Develop Deeper Understanding",
+      "intro": "Below you can find summaries for each of the knowledge chapters."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "what-is-the-essence-of-suffering",
+      "part": 1,
+      "number": 1,
+      "title": "What Is The Essence of Suffering?",
+      "short": "Suffering",
+      "blocks": [
+        {
+          "kind": "lead",
+          "text": "Suffering is something we all face, yet few of us truly pause to explore where it actually comes from. Most spiritual traditions agree: the root of suffering comes from misunderstanding. More specifically, misunderstanding about how we perceive ourselves and the world."
+        },
+        {
+          "kind": "p",
+          "text": "We often think we're separate, isolated selves — trying to control a world that's always changing. But that's not the full truth. Beneath our thoughts, identities, and stories, we're part of something deeper — an evolving, intelligent, and interconnected unity. To forget this is what many wisdom traditions call \"spiritual ignorance\"—and it quietly fuels much of the suffering we carry."
+        },
+        {
+          "kind": "p",
+          "text": "This misunderstanding shapes how we relate to our bodies, our minds, others. It fuels fear, anxiety, ego struggles, and disconnection."
+        },
+        {
+          "kind": "p",
+          "text": "The good news is: once we begin to see this more clearly, everything starts to shift. Not instantly, but gradually — through awareness, and through practices that reconnect us to what's real."
+        },
+        {
+          "kind": "idea",
+          "title": "Key Idea:",
+          "text": [
+            "A great deal of suffering arises from a lack of true understanding—especially about the nature of the self, the impermanence of all things, and our deep interconnectedness with everything."
+          ]
+        },
+        {
+          "kind": "h",
+          "level": 2,
+          "text": "How We Can Meet It Differently:"
+        },
+        {
+          "kind": "p",
+          "text": "The journey begins with recognizing certain truths, first as intellectual understanding or logic, then through direct experience. Spiritual practices help us move from intellectual understanding to living, embodied wisdom."
+        },
+        {
+          "kind": "list",
+          "role": "questions",
+          "title": "Reflection:",
+          "items": [
+            {
+              "text": "[[think]] What kind of pain or struggle shows up most often in my life — physical, emotional, or something else?"
+            },
+            {
+              "text": "[[think]] When I feel pain, what is my usual reaction — do I try to avoid it, fight it, ignore it?"
+            },
+            {
+              "text": "[[think]] Do I ever notice that my thoughts or beliefs about a situation make it feel worse?"
+            },
+            {
+              "text": "[[think]] Is it possible that the way I see or think about things is part of what creates my suffering?"
+            },
+            {
+              "text": "[[think]] Have there been hard moments in my life that also helped me grow, learn, or understand something important?"
+            },
+            {
+              "text": "[[think]] What might change if, instead of pushing pain away, I tried to listen to what it was showing me?"
+            }
+          ]
+        },
+        {
+          "kind": "p",
+          "text": "These questions don't have to be answered perfectly. Just exploring them with honesty can begin to shift how we relate to suffering."
+        },
+        {
+          "kind": "list",
+          "role": "definitions",
+          "title": "Micro-definitions of Suffering:",
+          "items": [
+            {
+              "text": "Suffering is the emotional tension between what is — and our resistance to it."
+            },
+            {
+              "text": "Suffering is the pain that comes from forgetting our deeper nature beyond ego and identity."
+            },
+            {
+              "text": "Suffering is what arises when we cling to what's passing or fear what's changing."
+            },
+            {
+              "text": "Suffering is a signal — inviting us to look deeper and grow in understanding."
+            },
+            {
+              "text": "Suffering isn't just about what happens to us — it's about how we relate to what happens."
+            },
+            {
+              "text": "Suffering can be a doorway to spiritual transformation."
+            }
+          ]
+        },
+        {
+          "kind": "closing",
+          "text": "In the end, suffering also carries transformative potential. When met with awareness, it can become a powerful catalyst for the evolution of consciousness."
+        },
+        {
+          "kind": "link",
+          "text": "Read the full chapter → (Read about different dimensions of suffering in greater details)",
+          "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
+          "to": "what-is-the-essence-of-suffering"
+        }
+      ],
+      "plate": "suffering"
+    }
+  ],
+  "back": []
+}

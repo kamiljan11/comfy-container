@@ -1,0 +1,199 @@
+// One structured source for both books. The PDF, the phone reader and the EPUB
+// are all made from src/data/books/{short,full}.json, built by
+// scripts/books/build-model.ts. Never edit the JSON by hand.
+
+/** Plain text with small markdown: *em*, **strong**, [text](url), and the
+ *  author's signs as named marks ([[think]] ...). Other characters are literal;
+ *  a literal `*`, `[` or `\` is written with a `\`. */
+export type Inline = string;
+
+/** The author's signs. They stand in the text as `[[name]]`; renderers draw
+ *  them. The value is the sign as it stands in the source. */
+export const MARKS = {
+  video: "▶️",
+  look: "🔎",
+  write: "✏️",
+  think: "🤔",
+} as const;
+
+export type MarkName = keyof typeof MARKS;
+
+export const MARK_PATTERN = /\[\[(video|look|write|think)\]\]/g;
+
+export interface TextBlock {
+  /** lead = opening paragraph of a chapter; closing = its "In the end ..." paragraph. */
+  kind: "lead" | "p" | "closing";
+  text: Inline;
+}
+
+export interface HeadingBlock {
+  kind: "h";
+  level: 2 | 3;
+  text: Inline;
+}
+
+export type ListRole = "plain" | "questions" | "definitions" | "words" | "steps";
+
+export interface ListItem {
+  /** Name of the item ("Meditation."), shown before or above the text. */
+  head?: Inline;
+  /** May be empty when the item is only a head. */
+  text: Inline;
+  note?: Inline;
+}
+
+export interface ListBlock {
+  kind: "list";
+  role: ListRole;
+  /** The author's own label above the list ("Reflection:"). */
+  title?: Inline;
+  items: ListItem[];
+}
+
+export interface IdeaBlock {
+  kind: "idea";
+  title: Inline;
+  text: Inline[];
+}
+
+export interface QuoteBlock {
+  kind: "quote";
+  text: Inline;
+  by?: Inline;
+}
+
+export interface LinkBlock {
+  kind: "link";
+  text: Inline;
+  /** Absolute URL. */
+  href: string;
+  /** Chapter id in the OTHER edition, when the link means "the same chapter there". */
+  to?: string;
+}
+
+export interface PracticeBlock {
+  kind: "practice";
+  title: Inline;
+  /** How often ("(Practice once a week)"). */
+  when?: Inline;
+  blocks: Block[];
+  links: LinkBlock[];
+}
+
+export interface FigureBlock {
+  kind: "figure";
+  /** Id of the picture. The renderer owns the file. */
+  id: string;
+  /** Description for screen readers. Not the author's words. */
+  alt: string;
+  /** The author's words under the picture. */
+  caption?: Inline;
+}
+
+export interface FaqBlock {
+  kind: "faq";
+  q: Inline;
+  a: Inline;
+}
+
+export type Block =
+  | TextBlock
+  | HeadingBlock
+  | ListBlock
+  | IdeaBlock
+  | QuoteBlock
+  | PracticeBlock
+  | LinkBlock
+  | FigureBlock
+  | FaqBlock;
+
+export interface Part {
+  title: Inline;
+  intro?: Inline;
+}
+
+export interface Chapter {
+  /** Slug of the title, unique in the book. */
+  id: string;
+  /** 1-based index into Book.parts (parts[part - 1]); null before Part one. */
+  part: number | null;
+  /** One running count through the whole book; null for unnumbered matter. */
+  number: number | null;
+  title: string;
+  /** Shorter form for running heads. Navigation only. */
+  short?: string;
+  blocks: Block[];
+  /** Id of the chapter's picture card. */
+  plate?: string;
+}
+
+export interface Book {
+  key: "short" | "full";
+  /** Title and edition are cover data, not part of the running text. */
+  title: string;
+  edition: string;
+  front: Block[];
+  parts: Part[];
+  chapters: Chapter[];
+  /** Matter after the last chapter. */
+  back: Block[];
+}
+
+/** Reading order of every piece of the author's text in one block. */
+export function blockStrings(block: Block): string[] {
+  switch (block.kind) {
+    case "lead":
+    case "p":
+    case "closing":
+    case "h":
+    case "link":
+      return [block.text];
+    case "list":
+      return [
+        ...(block.title ? [block.title] : []),
+        ...block.items.flatMap((i) => [i.head ?? "", i.text, i.note ?? ""]).filter(Boolean),
+      ];
+    case "idea":
+      return [block.title, ...block.text];
+    case "quote":
+      return [block.text, ...(block.by ? [block.by] : [])];
+    case "practice":
+      return [
+        block.title,
+        ...(block.when ? [block.when] : []),
+        ...block.blocks.flatMap(blockStrings),
+        ...block.links.flatMap(blockStrings),
+      ];
+    case "figure":
+      return block.caption ? [block.caption] : [];
+    case "faq":
+      return [block.q, block.a];
+  }
+}
+
+/** Reading order of the whole book: front, chapters (a part's title and intro
+ *  stand before its first chapter), back. */
+export function bookStrings(book: Book): string[] {
+  const out = book.front.flatMap(blockStrings);
+  let part = 0;
+  for (const chapter of book.chapters) {
+    if (chapter.part !== null && chapter.part !== part) {
+      part = chapter.part;
+      const p = book.parts[part - 1];
+      out.push(p.title, ...(p.intro ? [p.intro] : []));
+    }
+    out.push(chapter.title, ...chapter.blocks.flatMap(blockStrings));
+  }
+  out.push(...book.back.flatMap(blockStrings));
+  return out;
+}
+
+/** Inline markdown to plain text, without the marks. */
+export function plainText(inline: Inline): string {
+  return inline
+    .replace(MARK_PATTERN, "")
+    .replace(/(?<!\\)\[((?:\\.|[^\]\\])*)\]\([^)]*\)/g, "$1")
+    .replace(/(?<!\\)\*/g, "")
+    .replace(/\\([*[\]\\])/g, "$1")
+    .trim();
+}

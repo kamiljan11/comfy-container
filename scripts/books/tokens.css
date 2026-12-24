@@ -1,0 +1,14 @@
+/* Look of the two books: PDF, reader and EPUB take their colours and faces from here. */
+:root {
+  --paper: #fbf8f1;
+  --ink: #20262b;
+  --ink-soft: #5b646b;
+  --night: #07151d;
+  --deep: #0d3239;
+  --gold-night: #e2b25b;
+  --gold-ink: #8a6420;
+  --gold-line: #c08f3a;
+  --teal-ink: #1c666b;
+  --face-text: "Literata", Georgia, serif;
+  --face-display: "Cormorant Garamond", "Literata", Georgia, serif;
+}
