@@ -37,3 +37,11 @@ Odrzucone: zostac na 4.5 do ogloszenia daty (gorsze odpowiedzi, zmiana pod presj
 **Koszt cykliczny:** ok. 0,0024 USD za odpowiedz zamiast 0,0166 USD (proba 23.12.2026). Model, effort `low` i limit 4000 tokenow wyjscia (obejmuje myslenie modelu) stoja
 w `src/server/model.ts`. Ten model odrzuca `temperature`, `top_p` i `top_k`. `@ai-sdk/anthropic` 3.0.107 go nie zna z nazwy
 i przy braku `maxOutputTokens` przyjmuje 128000; jawny limit to zalatwia.
+
+## Zmiana 2026-12-24: nazwa modelu moze przyjsc ze schowka konfiguracji
+
+Nowszy model ma wchodzic i wracac bez wdrozenia i bez czlowieka (decyzja wlasciciela: cotygodniowe sprawdzenie poza repo samo
+probuje i przelacza). Wybrane: wartosc w Vercel Global Config czytana przy kazdym pytaniu (`src/server/chatModel.ts`), bez nowej
+zaleznosci. Odrzucone: zmiana w kodzie scalana automatycznie (powrot czekalby na testy i recenzje), Instant Rollback (cofa cala
+strone i wstrzymuje publikowanie nowych wersji), zmienna srodowiskowa (dziala dopiero po wdrozeniu). Cena: przelaczenie nie
+przechodzi przez chroniona galaz, dlatego liczy sie tylko rodzina `claude-haiku`, a awaria wraca sama do modelu z `model.ts`.

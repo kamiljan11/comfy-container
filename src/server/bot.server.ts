@@ -4,12 +4,13 @@
  * bot.prompt.ts, the facts it takes from the site in bot.facts.ts.
  */
 import { createAnthropic } from "@ai-sdk/anthropic";
-import { getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { generateText } from "ai";
 import { type Lang } from "../i18n";
 import { CONTACT } from "../lib/social";
 import { systemPrompt } from "./bot.prompt";
-import { isCut, MODEL, MODEL_SETTINGS } from "./model";
+import { withChosenModel } from "./chatModel";
+import { isCut, MODEL_SETTINGS } from "./model";
 import { createLimiter } from "./rateLimit";
 
 /** For the whole call, retries included; after that the visitor gets the polite fallback. */
@@ -129,13 +130,21 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
   try {
     const anthropic = createAnthropic({ apiKey });
 
-    const res = await generateText({
-      model: anthropic(MODEL),
-      system,
-      messages: clean,
-      timeout: TIME_LIMIT_MS,
-      ...MODEL_SETTINGS,
-    });
+    const {
+      result: res,
+      model,
+      why,
+    } = await withChosenModel("bot", TIME_LIMIT_MS, (name, limits) =>
+      generateText({
+        model: anthropic(name),
+        system,
+        messages: clean,
+        ...limits,
+        ...MODEL_SETTINGS,
+      }),
+    );
+    // for the check that runs after the model was changed: which one answered this very question
+    setResponseHeader("x-chat-model", `${model} ${why}`);
     const text = plain(res.text || "");
     if (isCut(res.finishReason)) {
       console.warn("[bot] answer cut", { finishReason: res.finishReason, empty: !text });

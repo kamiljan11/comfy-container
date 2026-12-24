@@ -11,8 +11,9 @@ vi.mock("./bot.prompt", async (original) => {
   const real = await original<typeof import("./bot.prompt")>();
   return { ...real, systemPrompt: vi.fn(real.systemPrompt) };
 });
-const header = vi.hoisted(() => ({ referer: "", asked: [] as string[] }));
+const header = vi.hoisted(() => ({ referer: "", asked: [] as string[], sent: [] as string[][] }));
 vi.mock("@tanstack/react-start/server", () => ({
+  setResponseHeader: (name: string, value: string) => header.sent.push([name, value]),
   getRequestHeader: (name: string) => {
     header.asked.push(name);
     return name === "referer" ? header.referer : "203.0.113.7";
@@ -44,6 +45,13 @@ describe("runBot", () => {
     expect(generateText).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("ANTHROPIC_API_KEY not set"));
     warn.mockRestore();
+  });
+
+  it("says in a response header which model answered and why", async () => {
+    reply("ok");
+    header.sent.length = 0;
+    await runBot([{ role: "user", content: "hi" }]);
+    expect(header.sent).toEqual([["x-chat-model", `${MODEL} no-store`]]);
   });
 
   it("refuses a conversation with nothing to answer", async () => {

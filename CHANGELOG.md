@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Chat and lead brief: the model name can be changed, and taken back, without a deploy, by the value `chatModel` in a Vercel configuration store. Only `claude-haiku-<version>` names count. Without a store, or when the store or the stored model fails, the built-in model answers. The response header `x-chat-model` says which one did.
 - /slowniczek: the "Słabo" / "Weak" example is new in all 666 entries (1420 pairs, Polish and English). The old ones were shorter than what people really type (median 4 words against 10 in 1026 real Polish messages) and some were not prompts to an AI at all. Each new one asks for the same thing as its "Lepiej". Small errors in 19 "Lepiej" prompts are fixed too (typos, requests an AI cannot carry out such as "ask them for"). A test keeps the length; the rule, the numbers and a blind test of 20 entries are in `docs/slowniczek/recipe.md`.
 - /kurs program: the descriptions are questions, like the lesson titles (Kamil 2026-12-23, to match his course notes): the names of the 62 films, the line on what you get from each lesson (now "Po lekcji znasz odpowiedź:") and the summaries of the four parts. The facts are the same. The course notes and films.json still hold the old film names.
 - Chat and `/claude`: they no longer say that Kamil practises reading code every day; the case study about that programme stays.
