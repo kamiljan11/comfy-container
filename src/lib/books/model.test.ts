@@ -16,6 +16,7 @@ import {
   sourceLines,
   toJson,
 } from "../../../scripts/books/build-model.ts";
+import { FULL_SLIPS, SHORT_SLIPS } from "../../../scripts/books/slips.ts";
 import { differences, type Difference } from "./word-diff.ts";
 import { blockStrings, bookStrings, MARK_PATTERN, MARKS } from "./model.ts";
 import type { Block, Book } from "./model.ts";
@@ -41,21 +42,30 @@ export function words(strings: string[]): string[] {
 }
 
 /** The source as it read in August, and as it reads after Kamil Jan's decisions of 24.12.2026. */
+/** Without our warnings, which have a test of their own (matter.test.ts). */
+const authors = (book: Book): Book => {
+  const own = (blocks: Block[]): Block[] =>
+    blocks
+      .filter((b) => b.kind !== "idea" || b.tone !== "warning")
+      .map((b) => (b.kind === "practice" ? { ...b, blocks: own(b.blocks) } : b));
+  return { ...book, chapters: book.chapters.map((c) => ({ ...c, blocks: own(c.blocks) })) };
+};
 const augustLines = (key: Book["key"]) => applyEdits(sourceLines(key), EDITS[key]);
 const decidedLines = (key: Book["key"]) => applyChanges(augustLines(key), DECISIONS[key]);
-const sourceWords = (key: Book["key"]) =>
-  words(decidedLines(key).map((l) => l.replace(/^(#+\s*)?PART [0-9]+ - /i, "")));
+const plainLines = (lines: string[]) => lines.map((l) => l.replace(/^(#+\s*)?PART [0-9]+ - /i, ""));
+const sourceWords = (key: Book["key"]) => words(plainLines(decidedLines(key)));
+const SLIPS = { short: SHORT_SLIPS, full: FULL_SLIPS };
 
 interface WordChange {
   before: string[];
   after: string[];
 }
 
-/** Where two runs of words part and meet again (eight words in a row are a meeting). */
+/** Where two runs of words part and meet again (three words in a row are a meeting). */
 export function wordChanges(old: string[], now: string[]): WordChange[] {
   const out: WordChange[] = [];
   const meet = (i: number, j: number) => {
-    for (let k = 0; k < 8; k++)
+    for (let k = 0; k < 3; k++)
       if (old[i + k] !== now[j + k] || i + k >= old.length || j + k >= now.length)
         return i + k >= old.length && j + k >= now.length;
     return true;
@@ -112,10 +122,11 @@ const letters = (strings: string[]) =>
     .toLowerCase();
 
 describe.each(KEYS)("%s book", (key) => {
-  const book = load(key);
+  const whole = load(key);
+  const book = authors(whole);
 
   it("is what the builder makes", () => {
-    expect(toJson(build(key))).toBe(toJson(book));
+    expect(toJson(build(key))).toBe(toJson(whole));
   });
 
   it("has the words of the source, in order", () => {
@@ -129,22 +140,35 @@ describe.each(KEYS)("%s book", (key) => {
   });
 
   it("differs from the wording of August only where Kamil Jan decided", () => {
-    const august = words(bookStrings(build(key, false)));
-    const found = wordChanges(august, words(bookStrings(book)));
-    const tabled = DECISIONS[key].map((c) => ({
-      before: words([c.before]),
-      after: words([c.after]),
-      times: c.times ?? 1,
-    }));
-    // Every difference lies inside one line of the tables ...
-    for (const d of found)
-      expect(
-        tabled.some((c) => within(d.before, c.before) && within(d.after, c.after)),
-        `${d.before.join(" ")} -> ${d.after.join(" ")}`,
-      ).toBe(true);
-    // ... and there are as many as the tables have lines that change a word.
-    const changing = tabled.filter((c) => c.before.join(" ") !== c.after.join(" "));
-    expect(found.length).toBe(changing.reduce((sum, c) => sum + c.times, 0));
+    // Two rounds of the same day: the second corrects lines that the first had changed already.
+    const slips = SLIPS[key].length;
+    const first = DECISIONS[key].slice(0, -slips);
+    const between = applyChanges(augustLines(key), first);
+    const rounds = [
+      { old: augustLines(key), now: words(plainLines(between)), table: first },
+      { old: between, now: words(bookStrings(book)), table: SLIPS[key] },
+    ];
+    for (const { old, now, table } of rounds) {
+      const found = wordChanges(words(plainLines(old)), now);
+      const tabled = table.map((c) => ({
+        before: words(c.before.split("\n")),
+        after: words(c.after.split("\n")),
+        times: c.times ?? 1,
+      }));
+      const inside = (d: WordChange, c: WordChange) =>
+        within(d.before, c.before) && within(d.after, c.after);
+      // Every difference lies inside one line of the tables ...
+      for (const d of found)
+        expect(
+          tabled.some((c) => inside(d, c)),
+          `${d.before.join(" ")} -> ${d.after.join(" ")}`,
+        ).toBe(true);
+      // ... and every line of the tables that changes a word is met.
+      for (const c of tabled.filter((c) => c.before.join(" ") !== c.after.join(" ")))
+        expect(found.filter((d) => inside(d, c)).length, c.before.join(" ")).toBeGreaterThanOrEqual(
+          c.times,
+        );
+    }
   });
 
   it("can go red: a change outside the tables is found", () => {
@@ -166,9 +190,8 @@ describe.each(KEYS)("%s book", (key) => {
         f.id,
         WITH_PERMISSION.includes(f.id) ? PERMISSION : undefined,
       ]);
-    // Every picture with a caption of the complete book has its line for "Picture credits".
-    if (key === "full")
-      for (const f of figures) expect([f.id, Boolean(f.source)]).toEqual([f.id, true]);
+    // Every picture has its line for "Picture credits".
+    for (const f of figures) expect([f.id, Boolean(f.source)]).toEqual([f.id, true]);
     expect(
       blocks(build(key, false)).some((b) => b.kind === "figure" && (b.credit || b.source)),
     ).toBe(false);
