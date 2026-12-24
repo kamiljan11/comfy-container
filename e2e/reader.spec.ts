@@ -17,6 +17,7 @@ test.use({ viewport: PHONE, hasTouch: true, locale: "pl-PL" });
 
 for (const key of ["short", "full"]) {
   test(`every chapter of the ${key} book is real text without JavaScript`, async ({ browser }) => {
+    test.slow(); // more than twenty pages one after another
     const context = await newBoundedContext(browser, { javaScriptEnabled: false });
     const page = await context.newPage();
     const { front, chapters, back } = book(key);
@@ -306,10 +307,10 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
     if (/\/books\/pages\/|page-flip/.test(r.url())) foreign.push(r.url());
   });
   // the site's own bundle and faces are not counted: they are the same on every page
-  let bytes = 0;
+  const sizes: Promise<number>[] = [];
   page.on("response", (r) => {
     const own = /\/ksiazki|\/books\/|_serverFn/.test(r.url());
-    if (own) void r.body().then((b) => (bytes += b.length));
+    if (own && r.ok()) sizes.push(r.body().then((b) => b.length));
   });
   await page.goto("/ksiazki");
   await page
@@ -320,6 +321,9 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);
   expect(foreign).toEqual([]);
+  // read while the page is still open: on a busy machine a late body used to fail the test after its end
+  const bytes = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
+  expect(bytes).toBeGreaterThan(0);
   expect(bytes).toBeLessThan(500_000);
 });
 
