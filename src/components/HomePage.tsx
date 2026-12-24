@@ -9,6 +9,7 @@ import { T, type Lang } from "../i18n";
 import { HOME_PROJECTS } from "../data/projects";
 import { localizeYears } from "../lib/years";
 import { NetworkPortrait } from "./NetworkPortrait";
+import { WorkDay, WorkDayTeaser } from "./WorkDay";
 
 /* ── Rotating colored hero word ── */
 const HERO_ROT: Record<Lang, string[]> = {
@@ -299,6 +300,7 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               <div className="hero-stats">
                 <StatCounter value={6} suffix="+" label={t.stats[0]} />
                 <StatCounter value={12} suffix="+" label={t.about.meta[0]} />
+                <WorkDayTeaser text={t.hero.dayTeaser} />
               </div>
             </div>
           </section>
@@ -325,6 +327,9 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               </div>
             </div>
           </section>
+
+          {/* ── One real working day, played on a chart ── */}
+          <WorkDay lang={lang} />
         </>
       )}
 

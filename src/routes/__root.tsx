@@ -9,7 +9,8 @@ import {
 } from "@tanstack/react-router";
 import { ASSET_RELOAD_SCRIPT } from "../lib/assetReload";
 import { Cursor } from "../components/Cursor";
-import { useLang, ssrLangFor } from "../hooks/useLang";
+import { useLang, useLangChosen, ssrLangFor } from "../hooks/useLang";
+import { wantsEnglish } from "../lib/slowniczek/dictStore";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import appCss from "../styles.css?url";
@@ -168,7 +169,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
   // once hydrated. A fixed lang="en" over Polish copy misled search engines
   // and screen readers alike.
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [lang] = useLang(ssrLangFor(pathname));
+  const [stored] = useLang(ssrLangFor(pathname));
+  // The course exists only in Polish, and the dictionary stays Polish until the reader picks
+  // English, so an English browser alone must not relabel those pages.
+  const chosen = useLangChosen();
+  const polishOnly = /^\/kurs(\/|$)/.test(pathname);
+  const polishDictionary = /^\/slowniczek(\/|$)/.test(pathname) && !wantsEnglish(stored, chosen);
+  const lang = polishOnly || polishDictionary ? "pl" : stored;
   return (
     <html lang={lang}>
       <head>

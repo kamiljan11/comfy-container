@@ -16,6 +16,6 @@ describe("deploy config: no deployment pinning", () => {
     expect(config).toContain('"__vdpl=; Path=/; Max-Age=0; SameSite=Strict; Secure; HttpOnly"');
     expect(config).toContain('{ type: "header", key: "Sec-Fetch-Dest", value: "document" }');
     expect(config).toMatch(/continue:\s*true/);
-    expect(config).toMatch(/config:\s*\{\s*routes:\s*\[DROP_SKEW_COOKIE\]\s*\}/);
+    expect(config).toMatch(/config:\s*\{\s*routes:\s*\[DROP_SKEW_COOKIE, SECURITY_HEADERS\]\s*\}/);
   });
 });
