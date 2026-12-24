@@ -1,0 +1,94 @@
+import { expect, test } from "./fixtures";
+
+/** The homepage as one line of sections: their order, the needle in their heads, and where the projects lead. */
+
+const ORDER = ["problems", "solutions", "work", "day", "difference", "contact"];
+
+for (const [name, viewport] of [
+  ["1280 px", { width: 1280, height: 800 }],
+  ["390 px", { width: 390, height: 844 }],
+] as const) {
+  test.describe(name, () => {
+    test.use({ viewport });
+
+    test("the sections come in the buyer's order and nothing scrolls sideways", async ({
+      page,
+    }) => {
+      await page.goto("/?lang=pl");
+      const ids = await page
+        .locator("section[id]")
+        .evaluateAll((els) => els.map((el) => el.id).filter(Boolean));
+      expect(ids).toEqual(ORDER);
+      const over = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(over).toBeLessThanOrEqual(0);
+    });
+
+    test("the needle stands one tick further in every section", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/?lang=en");
+      const share = async (id: string) => {
+        const axis = page.locator(`#${id} .axis`);
+        await axis.scrollIntoViewIfNeeded();
+        await expect(axis).toHaveClass(/label-in/);
+        return axis.evaluate((el) => {
+          const needle = el.querySelector("i");
+          if (!needle) throw new Error("no needle");
+          const line = el.getBoundingClientRect();
+          return (needle.getBoundingClientRect().left - line.left) / line.width;
+        });
+      };
+      for (const [i, id] of ORDER.entries())
+        await expect.poll(() => share(id)).toBeCloseTo((i + 1) / ORDER.length, 2);
+    });
+
+    test("every project picture loads and every link is big enough for a finger", async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/?lang=pl");
+      const shots = page.locator(".tool-shot");
+      await expect(shots).toHaveCount(4);
+      for (const shot of await shots.all()) {
+        await shot.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => shot.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+          .toBe(960);
+      }
+      const heights = await page
+        .locator("#work a, .contact-ways a")
+        .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+      expect(heights.length).toBeGreaterThan(15);
+      for (const h of heights) expect(h).toBeGreaterThanOrEqual(44);
+    });
+  });
+}
+
+test("a system opens its own case study, in the language of the page", async ({ page }) => {
+  await page.goto("/?lang=pl");
+  await page.getByRole("link", { name: /Ekomoc CRM/ }).click();
+  await expect(page).toHaveURL(/\/case-studies\?lang=pl#energy-audit-field-crm$/);
+  await expect(page.locator("details#energy-audit-field-crm")).toHaveAttribute("open", "");
+  await expect(page.getByRole("heading", { level: 1, name: "Realizacje" })).toBeVisible();
+});
+
+test("the hero leads to the projects, and a tool leads to the thing itself", async ({ page }) => {
+  await page.goto("/?lang=en");
+  await page.getByRole("link", { name: "See systems and tools" }).click();
+  await expect(page.locator("#work h2")).toBeInViewport();
+  await page.getByRole("link", { name: "Open the dictionary: AI dictionary" }).click();
+  await expect(page).toHaveURL(/\/slowniczek\/?\?lang=en$/);
+});
+
+test("the page closes with three ways on, one for each kind of visitor", async ({ page }) => {
+  await page.goto("/?lang=en");
+  const ways = page.locator(".contact-ways a");
+  expect(await ways.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual([
+    "/kontakt?lang=en",
+    "/cv?lang=en",
+    "/kurs?lang=en",
+  ]);
+  // the chart no longer closes with calls of its own
+  await expect(page.locator("#day a[href^='/kontakt']")).toHaveCount(0);
+});
