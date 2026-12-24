@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import slwCss from "../slowniczek.css?url";
-import { getEntry } from "../content/slowniczek";
 import { SITE_URL, TITLE } from "../content/slowniczek/pl";
 import { pageMeta } from "../lib/seo";
 import { EntryView } from "../components/slowniczek/EntryView";
@@ -11,11 +10,16 @@ import { pwaHead } from "../lib/slowniczek/pwa";
 
 /** /slowniczek/<slug>: one entry of the dictionary, with neighbours in A-Z order. */
 export const Route = createFileRoute("/slowniczek/$slug")({
-  loader: ({ params }) => {
-    if (!getEntry(params.slug)) throw notFound();
-  },
-  head: ({ params }) => {
+  // Loaded here and not imported at the top: the router keeps `loader` and `head` in the file every page of
+  // the site downloads, and an import there took all entries (1.7 MB) with it. `head` gets only the fields it
+  // prints; the page itself reads the entries through useDict, from their own file.
+  loader: async ({ params }) => {
+    const { getEntry } = await import("../content/slowniczek");
     const e = getEntry(params.slug);
+    if (!e) throw notFound();
+    return { slug: e.slug, haslo: e.haslo, krotko: e.krotko, poCo: e.poCo };
+  },
+  head: ({ params, loaderData: e }) => {
     const url = `${SITE_URL}/slowniczek/${params.slug}`;
     return {
       meta: e
