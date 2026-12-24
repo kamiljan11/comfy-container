@@ -45,7 +45,6 @@ export const META = {
     file: FILES.full,
     cover: "cover-full",
     coverWords: coverWords("The Complete Guidebook", "SPIRITUALITY"),
-    partPictures: { 2: "spiritual-pilgrim" },
     imprint: imprint(
       "Complete edition. Originally published at myspiritway.org; book edition typeset 2026.",
       `Short version: [Simplified Practical Spirituality²](${BASE}${FILES.short})`,

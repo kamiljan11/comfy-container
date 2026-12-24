@@ -1,7 +1,10 @@
 // Runs inside the page. Text -> lines: inline markup, typographic quotes,
 // hyphenation (Liang) and best line breaks over a whole paragraph (Knuth and Plass).
 (() => {
-  const MARK_RE = /^\[\[(video|look|write|think)\]\]/;
+  // A `~` after the name: the sign is drawn and not spoken, because the words beside it say the same.
+  const MARK_RE = /^\[\[(video|look|write|think)(~?)\]\]/;
+  /** What a voice says for a sign (as src/lib/reader/marks.ts). */
+  const SAID = { video: "Video", look: "Look closer", write: "Write", think: "Think" };
 
   /** Inline markup -> characters, each with its style. */
   function parseInline(src) {
@@ -27,11 +30,11 @@
     let em = false;
     let strong = false;
     for (let i = 0; i < src.length;) {
-      const mark = MARK_RE.exec(src.slice(i, i + 12));
+      const mark = MARK_RE.exec(src.slice(i, i + 13));
       const link =
         src[i] === "[" && !mark && /^\[((?:\\.|[^\]\\])*)\]\(([^)]*)\)/.exec(src.slice(i));
       if (mark) {
-        chars.push({ ch: "\uFFFC", mark: mark[1], em, strong, href: null });
+        chars.push({ ch: "\uFFFC", mark: mark[1] + mark[2], em, strong, href: null });
         i += mark[0].length;
       } else if (link) {
         for (const c of readInline(link[1])) {
@@ -371,8 +374,13 @@
           });
         }
       });
+      let drawn = lineChars;
       if (tail === "hyphen") {
-        lineChars.push({ ...lineChars[lineChars.length - 1], ch: "-" });
+        const end = lineChars[lineChars.length - 1];
+        // Drawn alike, but another sign than a hyphen of the author: tags.mjs makes it a soft
+        // one, so that a voice, a search and a copy get the whole word.
+        drawn = [...lineChars, { ...end, ch: "\u2010" }];
+        lineChars.push({ ...end, ch: "-" });
       }
       const spaces = lineChars.filter((c) => c.ch === " ").length;
       const nat = width(lineChars, st);
@@ -382,7 +390,8 @@
       const fits = !justify || (lastLine && free >= 0);
       const { ws, ls } = fits ? { ws: 0, ls: 0 } : share(free, spaces, lineChars.length);
       lines.push({
-        html: html(lineChars, st) + (lastLine || tail === "hyphen" ? "" : " "),
+        // A space where the author has one: not after a dash or a hyphen inside a word.
+        html: html(drawn, st) + (lastLine || tail === "hyphen" || tail === "dash" ? "" : " "),
         text: lineChars.map((c) => c.ch).join(""),
         nat,
         ws,
@@ -418,9 +427,11 @@
   /** The author's four signs, drawn by the plates person (public/books/plates/signs). */
   const signs = {};
   const useSigns = (files) => Object.assign(signs, files);
-  function markSvg(name, size) {
+  function markSvg(mark, size) {
     const s = (size * 1.12).toFixed(2);
-    const label = `class="sign" role="img" aria-label="${name}" width="${s}" height="${s}"`;
+    const name = mark.replace("~", "");
+    const said = mark === name ? `role="img" aria-label="${SAID[name]}"` : `aria-hidden="true"`;
+    const label = `class="sign" ${said} width="${s}" height="${s}"`;
     return signs[name].trim().replace("<svg", `<svg ${label}`);
   }
 

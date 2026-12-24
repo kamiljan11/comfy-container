@@ -272,9 +272,47 @@
     return pages;
   }
 
+  /**
+   * A sign is spoken once and only where it says something: not beside words that say the
+   * same ("Reflection", "Think Critically"), and not again before every question of a set.
+   */
+  function hush(blocks) {
+    const quiet = (t) => t?.replace(/\[\[(\w+)\]\]/g, "[[$1~]]");
+    const same = (t) => /\b(reflect|think)/i.test(plain(t));
+    const think = (t) => t?.replace(/\[\[think\]\]/g, "[[think~]]");
+    blocks.forEach((b, i) => {
+      if (b.kind === "practice") hush(b.blocks);
+      if (b.kind !== "list") return;
+      if (b.title && same(b.title)) b.title = think(b.title);
+      const labelled = Boolean(b.title) || blocks[i - 1]?.kind === "h";
+      b.items.forEach((it, k) => {
+        if (it.head) it.head = quiet(it.head);
+        const asks = b.role === "questions" && (labelled || k > 0);
+        const names = it.text.length < 60 && same(it.text);
+        if (asks || names) it.text = it.text.replace(/^\[\[think\]\]/, "[[think~]]");
+      });
+    });
+  }
+
+  /**
+   * Levels of headings without a gap: every heading one level under the last one that stands
+   * above it. The size on the page belongs to the line, not to the level.
+   */
+  function steadyLevels(html) {
+    const above = [];
+    return html.replace(/<(\/?)h([1-6])(?=[\s>])/g, (_, end, level) => {
+      if (end) return `</h${above.length}`;
+      while (above.length && above.at(-1) >= Number(level)) above.pop();
+      above.push(Number(level));
+      return `<h${above.length}`;
+    });
+  }
+
   /** Deep copy of the book with a name on every place the contents and the index point to. */
   function named(source) {
     const book = JSON.parse(JSON.stringify(source));
+    for (const blocks of [book.front, ...book.chapters.map((c) => c.blocks), book.back])
+      hush(blocks);
     let n = 0;
     const id = (kind) => `${kind}-${++n}`;
     const contents = { front: [], chapters: {} };
@@ -329,6 +367,7 @@
     const first = book.front[0];
     if (first?.kind === "list" && first.title) {
       first.anchor = id("h");
+      first.top = true;
       contents.front.push({ label: plain(first.title), anchor: first.anchor });
     }
     visit(book.front, "front");
@@ -429,7 +468,9 @@
       const letter = b.kind === "p" && all[i - 1]?.kind === "link" && /,\s*$/.test(b.text);
       // The author's photograph stands small under his own words, on their page.
       if (b.kind === "figure" && b.caption) return { ...b, small: book.key === "short" ? 62 : 86 };
-      return (b.kind === "h" && b.level === 2) || letter ? { ...b, fresh: true } : b;
+      // Before the parts there is no chapter: these headings stand as high as a part.
+      if (b.kind === "h" && b.level === 2) return { ...b, fresh: true, top: true };
+      return letter ? { ...b, fresh: true } : b;
     });
     // A heading that only names what follows the front matter stands on the page it names.
     let carried = [];
@@ -442,8 +483,7 @@
     // The contents take the pages they need; their numbers are filled in at the end.
     const contentsAt = pages.length;
     const hasSources =
-      pictures.some((f) => f.block.source) ||
-      book.parts.some((p, i) => p.source && meta.partPictures?.[i + 1]);
+      pictures.some((f) => f.block.source) || book.parts.some((p) => p.source && p.picture);
     const after = [exercises.length && INDEX_TITLE, hasSources && CREDITS_TITLE].filter(Boolean);
     const contentsPages = contents(
       book,
@@ -464,15 +504,14 @@
       if (ch.part !== null && ch.part !== part) {
         part = ch.part;
         const p = book.parts[part - 1];
-        const id = meta.partPictures?.[part];
-        const own = id && ctx.figure(id);
+        const own = p.picture && ctx.figure(p.picture.id);
         // The author's picture of a part stands with its words on the page after the plate.
         const intro = p.intro && !own ? [{ gap: 16, text: p.intro, st: DISPLAY.plateText }] : [];
         const over = carried.splice(0).map((b, i) => ({
           gap: i ? 2 : 0,
           text: b.text,
           st: i ? { ...DISPLAY.plateText, italic: true } : DISPLAY.over,
-          tag: i ? "p" : "h2",
+          tag: i ? "p" : "h1",
           w: 330,
           x: PAGE.w / 2 - 165,
         }));
@@ -492,8 +531,7 @@
         if (own) {
           const figure = {
             kind: "figure",
-            id,
-            alt: own.alt || "",
+            ...p.picture,
             caption: p.intro,
             credit: p.credit,
             source: p.source,
@@ -581,7 +619,7 @@
       const id = p.anchor ? ` id="${p.anchor}"` : "";
       return `<section class="page ${p.kind}${p.night ? " night" : ""}"${id}><div class="trim">${inside}${headHtml}${folio}</div></section>`;
     });
-    document.querySelector("main").innerHTML = html.join("");
+    document.querySelector("main").innerHTML = steadyLevels(html.join(""));
     const spaces = alignRight();
     return {
       starts: Object.fromEntries(starts),
@@ -661,6 +699,8 @@
     T.breakLines(t, style, { width: w, align })
       .map((line, i) => lineHtml(linePart(line, style, null, x, w), y + i * style.lh))
       .join("");
+  /** The names and numbers of a line stand apart on the page; for a voice a space does it. */
+  const APART = '<span class="ln t-small" style="left:0;top:0"> </span>';
   const linked = (id, top, height, inner, x = 0, w = PAGE.body) =>
     `<a class="row" href="#${id}" style="left:${x}px;width:${w}px;top:${top.toFixed(1)}px;height:${height}px">${inner}</a>`;
   const figure = (n, x, w, top, cls = "t-num-small") =>
@@ -687,15 +727,15 @@
       const title = T.breakLines(label || "-", st, { width: PAGE.body - 74, align: "left" });
       const high = title.length * st.lh;
       const name = title.map((l, i) => lineHtml(linePart(l, st, null, 34, 300), i * st.lh));
-      const no = n == null ? "" : `${figure(n, 0, 20, -1)} `;
-      const inner = `${no}${name.join("")} ${figure(page, PAGE.body - 40, 40, -1)}`;
-      return { high, html: (y) => `<li>${linked(id, y, high, inner)}</li>` };
+      const no = n == null ? "" : `${figure(n, 0, 20, -1)}${APART}`;
+      const inner = `${no}${name.join("")}${APART}${figure(page, PAGE.body - 40, 40, -1)}`;
+      return { high, html: (y, under = "") => `<li>${linked(id, y, high, inner)}${under}</li>` };
     };
     const subEntry = (e) => {
       const title = T.breakLines(e.label, sub, { width: PAGE.body - 100, align: "left" });
       const high = title.length * sub.lh;
       const name = title.map((l, i) => lineHtml(linePart(l, sub, null, 34, 300), i * sub.lh));
-      const inner = `${name.join("")} ${figure(where[e.anchor], PAGE.body - 40, 40, 0, "t-small")}`;
+      const inner = `${name.join("")}${APART}${figure(where[e.anchor], PAGE.body - 40, 40, 0, "t-small")}`;
       return { high, html: (y) => `<li>${linked(e.anchor, y, high, inner)}</li>` };
     };
     const chapterBlock = (c) => {
@@ -705,14 +745,13 @@
       return {
         h: high + pitch - st.lh,
         html: (y) => {
-          let out = own.html(y);
+          let under = "";
           let at = y + own.high + 5;
-          if (subs.length) out += "<ul>";
           for (const s of subs) {
-            out += s.html(at);
+            under += s.html(at);
             at += s.high + 2;
           }
-          if (subs.length) out += "</ul>";
+          const out = own.html(y, under && `<ul>${under}</ul>`);
           return out + hair(34, PAGE.body - 34, y + high + (pitch - st.lh) / 2 + 0.5);
         },
       };
@@ -737,7 +776,9 @@
       blocks.push({
         h: 62,
         part: true,
-        html: (y) => `<p>${linked(`part-${i + 1}`, y, 50, `${label} ${name} ${page}`)}</p>`,
+        // The name of a part stands between two lists, not in one.
+        html: (y) =>
+          `</ul><p>${linked(`part-${i + 1}`, y, 50, [label, name, page].join(APART))}</p><ul>`,
       });
       chapters.filter((c) => c.part === i + 1).forEach((c) => blocks.push(chapterBlock(c)));
       blocks.at(-1).h += 18;
@@ -813,7 +854,8 @@
               lineHtml(linePart(l, soft, null, 10, inW - 10), (label.length + i) * st.lh),
             );
             const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
-            return `<li>${linked(e.anchor, y, high, `${a.join("")}${b.join("")} ${page}`, x, colW)}</li>`;
+            const inner = [a.join(""), b.join(""), page].filter(Boolean).join(APART);
+            return `<li>${linked(e.anchor, y, high, inner, x, colW)}</li>`;
           },
         });
       }
@@ -894,7 +936,7 @@
       const said = lines.map((l, i) =>
         lineHtml(linePart(l, st, null, 40, PAGE.body - 40), i * st.lh),
       );
-      html += `<li>${linked(f.anchor, y, own, `${page} ${said.join("")}`)}</li>`;
+      html += `<li>${linked(f.anchor, y, own, `${page}${APART}${said.join("")}`)}</li>`;
       y += own + gap;
     }
     flush();

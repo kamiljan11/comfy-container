@@ -42,6 +42,9 @@
     return { ...sign(`<b class="orn">${svg}</b>`, (PAGE.body - w) / 2, 0), w, h };
   };
 
+  /** Keys of the elements that a page has opened, and the language that marks them as going on. */
+  const begun = new Set();
+  const GOES_ON = "x-on";
   let serial = 0;
   const el = (tag, cls = "", attrs = "") => ({ tag, cls, attrs, key: ++serial });
   /** A place the contents or the index of exercises points to. */
@@ -172,7 +175,7 @@
     }),
     h: (b) => {
       const st = b.asks ? ST.label : b.level === 2 ? ST.h3 : ST.h4;
-      const tag = el(b.level === 2 ? "h3" : "h4", "", idOf(b.anchor));
+      const tag = el(b.top ? "h1" : b.level === 2 ? "h3" : "h4", "", idOf(b.anchor));
       const rows = mark(textRows(b.text, st, [tag], { align: "left" }), b.anchor);
       rows.forEach((r, i) => i && (r.pen = NEVER));
       if (b.fresh) rows[0].fresh = true;
@@ -183,7 +186,7 @@
       const w = PAGE.body - 40;
       const rows = [{ h: 8, gap: 0, pen: 0, parts: [ornament("rule")] }];
       const wrap = el("div", "idea");
-      const title = textRows(b.title, ST.label, [wrap, el("p")], {
+      const title = textRows(b.title, ST.label, [wrap, el("h4")], {
         align: "center",
         x: 20,
         width: w,
@@ -341,10 +344,8 @@
   }
 
   function listKind(b) {
+    if (b.entries) return "catalogue";
     if (b.role !== "plain" && b.role !== "words") return b.role;
-    // A long run of named items, each with a paragraph, is a catalogue and not a bullet list.
-    const mean = b.items.reduce((sum, i) => sum + i.text.length, 0) / b.items.length;
-    if (b.items.length >= 24 && mean > 140 && b.items.every((i) => i.head)) return "catalogue";
     const lengths = b.items.map((i) => T.parseInline(join(i.head, i.text)).length);
     const longest = Math.max(...lengths);
     const short = lengths.filter((n) => n <= 30).length >= lengths.length * 0.8;
@@ -358,7 +359,8 @@
     if (!b.title) return [];
     // A whole sentence is no label: it is set as text, and the list follows after a breath.
     const sentence = own === ST.h4 && (ctx.prev === "h" || T.parseInline(b.title).length > 46);
-    const rows = textRows(b.title, sentence ? ST.body : own, [el("p")], { align: "left" });
+    const tag = el(sentence ? "p" : b.top ? "h1" : "h4");
+    const rows = textRows(b.title, sentence ? ST.body : own, [tag], { align: "left" });
     rows.forEach((r, i) => i && (r.pen = NEVER));
     rows.sentence = sentence;
     return rows;
@@ -390,7 +392,7 @@
       const items = b.items.map((it) => {
         const li = el("li", "", idOf(it.anchor));
         const head = mark(
-          textRows(it.head, ST.h4, [ul, li, el("h4")], { align: "left" }),
+          textRows(it.head, ST.h4, [ul, li, el("h5")], { align: "left" }),
           it.anchor,
         );
         const text = textRows(it.text, ST.body, [ul, li, el("p")]);
@@ -418,7 +420,7 @@
         const li = el("li");
         const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { x: 17, align: "left" });
         rows[0].parts.unshift(sign('<i class="dot"></i>', 3, 8.5));
-        if (it.note) rows.push(...noteRows(it.note, [ul, li], 17, rows.length));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 17, rows.length));
         return rows;
       });
       const title = titleRows(b, ctx);
@@ -434,19 +436,20 @@
       const inset = 24;
       const items = b.items.map((it) => {
         const li = el("li");
-        const [, sign_, lead] = /^(?:\[\[(\w+)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
+        const [, sign_, lead] = /^(?:\[\[(\w+~?)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
         const rows = textRows(it.head ? join(lead, it.text) : lead, ST.question, [ul, li], {
           x: inset,
           align: "left",
         });
         // One marker for every question: the author's sign where he set it, the same drawing
         // (silent for a screen reader) where he did not.
-        const svg = `<b class="ask">${T.markSvg(sign_ || "think", 13.5)}</b>`;
+        const mark = sign_ || "think~";
+        const svg = `<b class="ask">${T.markSvg(mark, 13.5)}</b>`;
         rows[0].parts.unshift(
-          sign_ ? { raw: svg, path: [ul, li], x: 0, y: 2.4 } : sign(svg, 0, 2.4),
+          mark.endsWith("~") ? sign(svg, 0, 2.4) : { raw: svg, path: [ul, li], x: 0, y: 2.4 },
         );
         rows.forEach((r, i) => i && (r.pen = NEVER));
-        if (it.note) rows.push(...noteRows(it.note, [ul, li], inset, 0));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], inset, 0));
         return rows;
       });
       const rows = stack(
@@ -470,9 +473,10 @@
     definitions: (b, ctx) => {
       const ul = el("ul", "definitions");
       const items = b.items.map((it) => {
-        const rows = textRows(join(it.head, it.text), ST.body, [ul, el("li")], { align: "left" });
+        const li = el("li");
+        const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { align: "left" });
         rows[0].parts.unshift({ ...rule(PAGE.body, 0, -8, "hair"), notAtTop: true });
-        if (it.note) rows.push(...noteRows(it.note, [ul, el("li")], 0, 0));
+        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 0, 0));
         return rows;
       });
       return {
@@ -529,9 +533,7 @@
     steps: (b, ctx) => {
       const ol = el("ol", "steps", idOf(b.anchor));
       const x = 34;
-      // A single step after a paragraph goes on counting from the list before it.
-      const from = b.items.length === 1 && ctx.memo.steps ? ctx.memo.steps : 0;
-      ctx.memo.steps = from + b.items.length;
+      const from = (b.start ?? 1) - 1;
       const items = b.items.map((it, i) => {
         const li = el("li", "", ` value="${from + i + 1}"`);
         const rows = [];
@@ -544,7 +546,8 @@
         if (it.note) rows.push(...noteRows(it.note, [ol, li, el("p")], x, rows.length));
         rows.forEach((r, k) => k > 0 && k < 3 && (r.pen = NEVER));
         const n = T.breakLines(String(from + i + 1), ST.num, { width: 26, align: "left" })[0];
-        rows[0].parts.unshift({ ...linePart(n, ST.num, null, 0, 26, -5), quiet: true });
+        // `code` has no other use in the books; tags.mjs makes it the label of the item.
+        rows[0].parts.unshift(linePart(n, ST.num, [ol, li, el("code")], 0, 26, -5));
         return rows;
       });
       const title = titleRows(b, ctx);
@@ -583,7 +586,7 @@
     const blocks = versed(pairUp(source)).map((b, i, all) =>
       b.kind === "h" && asks(all[i + 1]) ? { ...b, asks: true } : b,
     );
-    const ctx = { ...context, memo: {} };
+    const ctx = context;
     const rows = [];
     let after = 0;
     let keep = false;
@@ -728,17 +731,16 @@
           html += `<span class="sig" aria-hidden="true" style="left:${p.x.toFixed(2)}px;top:${(y + p.y).toFixed(2)}px">${p.raw}</span>`;
           continue;
         }
-        if (p.quiet) {
-          html += lineHtml(p, y).replace("<span", '<span aria-hidden="true"');
-          continue;
-        }
         let k = 0;
         while (k < open.length && k < p.path.length && open[k].key === p.path[k].key) k++;
         close(k);
         for (; k < p.path.length; k++) {
           const e = p.path[k];
-          html += `<${e.tag}${e.cls ? ` class="${e.cls}"` : ""}${e.attrs}>`;
+          // Opened on a page before: the same paragraph, item or list goes on (see tags.mjs).
+          const attrs = begun.has(e.key) ? ` lang="${GOES_ON}"` : e.attrs;
+          html += `<${e.tag}${e.cls ? ` class="${e.cls}"` : ""}${attrs}>`;
           open.push(e);
+          begun.add(e.key);
         }
         html +=
           p.raw !== undefined

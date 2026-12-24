@@ -14,7 +14,7 @@ function blocksOf(book) {
   return all.flatMap((b) => (b.kind === "practice" ? [b, ...b.blocks] : [b]));
 }
 
-export async function figureFiles(book, out, extra = []) {
+export async function figureFiles(book, out) {
   const cache = join(out, "figures");
   mkdirSync(cache, { recursive: true });
   const have = existsSync(FIGURES) ? readdirSync(FIGURES) : [];
@@ -22,7 +22,8 @@ export async function figureFiles(book, out, extra = []) {
   const wanted = blocksOf(book)
     .filter((b) => b.kind === "figure")
     .map((b) => b.id);
-  for (const id of [...wanted, ...extra]) {
+  const ofParts = book.parts.flatMap((p) => (p.picture ? [p.picture.id] : []));
+  for (const id of [...wanted, ...ofParts]) {
     const file = have.find((f) => f.replace(/\.\w+$/, "") === id);
     if (!file) continue;
     const from = join(FIGURES, file);

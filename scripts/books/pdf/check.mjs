@@ -7,7 +7,9 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { blockStrings, plainText } from "../../../src/lib/books/model.ts";
 import { META } from "./meta.mjs";
+import { PdfFile } from "./pdf-file.mjs";
 import { shownBlocks } from "./plate-words.mjs";
+import { elements, heard, readHeard, strangers, tagFaults } from "./tag-rules.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const OUT = `${ROOT}.books-out/`;
@@ -70,18 +72,15 @@ function check(key) {
   const kinds = new Set(["text", "plate", "part", "notice"]);
   const pdf = words.filter((_, i) => kinds.has(report.pages[i].kind)).join("\n");
   const notice = book.back.flatMap((b) => (b.kind === "p" ? [b.text] : []));
-  const inOrder = (blocks) => {
-    let steps = 0;
-    return blocks.flatMap((b) => {
+  const inOrder = (blocks) =>
+    blocks.flatMap((b) => {
       if (b.kind === "practice") {
         return [b.title, b.when ?? "", ...inOrder(b.blocks), ...inOrder(b.links)];
       }
       // Under a picture: the author's caption, then our line about the permission.
       if (b.kind === "figure") return [b.caption ?? "", b.credit ?? ""];
       if (b.kind !== "list" || b.role !== "steps") return blockStrings(b);
-      // The numbers of steps are drawn; a single step goes on counting (see compose.js).
-      const from = b.items.length === 1 ? steps : 0;
-      steps = from + b.items.length;
+      const from = (b.start ?? 1) - 1;
       const items = b.items.flatMap((it, n) => [
         `${from + n + 1}`,
         it.head ?? "",
@@ -90,7 +89,6 @@ function check(key) {
       ]);
       return [b.title ?? "", ...items];
     });
-  };
   // A heading at the end of the front matter that names what follows stands on the part page.
   const carried = report.named.carried ?? [];
   const front = inOrder(book.front);
@@ -104,7 +102,7 @@ function check(key) {
       const p = book.parts[part - 1];
       const before = part === 1 ? carried : [];
       expected.push(...before, `Part ${["", "One", "Two"][part]}`, p.title, p.intro ?? "");
-      if (META[key].partPictures?.[part]) expected.push(p.credit ?? "");
+      if (p.picture) expected.push(p.credit ?? "");
     }
     if (c.number) expected.push(`Chapter ${c.number}`);
     expected.push(c.title);
@@ -134,6 +132,72 @@ function check(key) {
     const order = (s) => s.split("").sort().join("");
     say("same signs in any order", order(a) === order(b), `${a.length} and ${b.length}`);
   }
+
+  // The same words again as a voice gets them: from the tag tree, not from the page.
+  const voice = readHeard(new PdfFile(readFileSync(file)));
+  const all = elements(voice.tree);
+  // A block is heard apart from its neighbours; a run inside a line is not.
+  const said = (e) => {
+    const inside = e.kids.map((k) =>
+      k.s ? said(k) : kinds.has(report.pages[k.no - 1]?.kind) ? (k.text ?? "") : "",
+    );
+    return /^(P|H\d|LI|Caption|Lbl)$/.test(e.s) ? ` ${inside.join("")} ` : inside.join("");
+  };
+  const spoken = said(voice.tree);
+  const model = expected.map(plainText).join(" ");
+  // What the page sets between a name and its text is no word of the model.
+  const odd = strangers(spoken, model);
+  const astray = firstDifference(bare(model), bare(spoken));
+  say(
+    "every word heard whole and in order",
+    astray === null && !odd.length,
+    `${odd.length} broken words ${odd.slice(0, 6).join(", ")}${astray === null ? "" : `; order differs at ${astray}: "${bare(spoken).slice(astray - 20, astray + 30)}"`}`,
+  );
+  const tagged = tagFaults(voice);
+  say(
+    "tags: headings, lists, pictures, links, decoration",
+    !tagged.length,
+    `${all.length} tags, ${tagged.length} faults ${tagged.slice(0, 4).join(" | ")}`,
+  );
+  const everyBlock = [
+    ...book.front,
+    ...book.chapters.flatMap((c) => c.blocks),
+    ...book.back,
+  ].flatMap((b) => (b.kind === "practice" ? [b, ...b.blocks] : [b]));
+  const numbers = everyBlock
+    .filter((b) => b.role === "steps")
+    .flatMap((b) => b.items.map((_, i) => String((b.start ?? 1) + i)));
+  const labels = all.filter((e) => e.s === "Lbl").map((e) => heard(e).trim());
+  say(
+    "steps have their numbers",
+    numbers.join() === labels.join(),
+    `${labels.length} of ${numbers.length}`,
+  );
+  const names = everyBlock
+    .filter((b) => b.kind === "idea" || (b.role === "questions" && b.title))
+    .map((b) => bare(plainText(b.title)));
+  const headings = all.filter((e) => /^H\d$/.test(e.s)).map((e) => bare(heard(e)));
+  const spare = [...headings];
+  const missed = names.filter((n) => {
+    const i = spare.indexOf(n);
+    if (i >= 0) spare.splice(i, 1);
+    return i < 0;
+  });
+  say(
+    "exercises and key ideas are headings",
+    !missed.length,
+    `${names.length - missed.length} of ${names.length}, ${headings.length} headings`,
+  );
+  const alts = [
+    ...everyBlock.filter((b) => b.kind === "figure").map((b) => b.alt),
+    ...book.parts.flatMap((p) => (p.picture ? [p.picture.alt] : [])),
+  ];
+  const told = new Set(all.filter((e) => e.s === "Figure").map((e) => e.alt));
+  say(
+    "every picture has the description of the model",
+    alts.every((t) => told.has(t)),
+    `${alts.filter((t) => told.has(t)).length} of ${alts.length}`,
+  );
 
   // Contents: the printed number, the page it names and the title found there.
   const contents = bare(
