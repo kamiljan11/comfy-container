@@ -45,3 +45,12 @@ stays the accessible one). The external post uses the article's own photo
 (Pexels 7544758; the Pexels licence allows changes), downloaded from Pexels,
 never hotlinked from the portal, with the title drawn on it. claude-autoshutdown
 reuses its monitor screenshot. `posts.test.ts` fails on a missing file or alt.
+
+## Revision 2026-12-24: card pictures carry no title
+
+The title drawn on a thumbnail repeated the title under it, was 5 to 8 px high
+on a phone and stayed Polish on the English page. The card picture is now the
+photo alone, 16:9 (`thumb.webp`), with its credit as text on the card
+(`cover.credit`). A card with words has a picture per language (`cover.srcEn`).
+The picture with the title is what a shared link shows (`og.jpg`, 1200:630).
+`posts.test.ts` checks the files, their sizes, the credits and `og.jpg`.

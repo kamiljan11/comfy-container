@@ -5,6 +5,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /blog: the cards are 16:9 and no longer cut their pictures. Teaser posts show the photo without words drawn into it, with the photo credit as text on the card; the course and cost guides have new covers in Polish and English, and the three-ideas guide an English one.
+- /blog/<slug>: a shared link shows the article's own picture instead of the home page's. Pictures in an article open at full size on a tap, prompts and commands wrap on a phone instead of running off the screen, and the pictures of the course, three-ideas and seven-behaviours guides are redrawn or trimmed (camera window and half-finished frames gone).
 - /case-studies, the agency platform: it said in three places that three client sites run on it; cars, tours and beauty.reykjawwwik.is are demos of invented companies (projects.json), the one client site is journeyiceland.is.
 - /case-studies: 25 studies instead of 23. New: the AI dictionary written and reviewed by AI agents, and code tests moved from paid GitHub machines to a throw-away virtual machine. Rewritten: the chat on this site (facts from the site's own data, eight control questions before, the four wrong ones again after, the newer model). Polish and English.
 - Chat: at most 15 questions in ten minutes from one address; the shared cap of 200 an hour stays behind it. Past either one the visitor gets the same short polite sentence with the e-mail address. The privacy policy now names the chat next to the form.
