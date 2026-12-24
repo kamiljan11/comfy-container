@@ -62,11 +62,11 @@
         "items": [
           {
             "head": "Personal Awareness",
-            "text": "I know that I exist. I feel, I feel, I act This is my Individual Experience"
+            "text": "I know that I exist. I think, I feel, I act. This is my Individual Experience."
           },
           {
             "head": "The Inner Witness",
-            "text": "There’s a quiet awareness behind it all It sees without judging. It’s deeper than thoughts."
+            "text": "There’s a quiet awareness behind it all. It sees without judging. It’s deeper than thoughts."
           },
           {
             "head": "Universal Field",
@@ -87,7 +87,7 @@
         "text": "What Everything Is Made Of?"
       }
     ],
-    "proposals": [
+    "corrected": [
       {
         "printed": "I feel, I feel, I act",
         "correct": "I think, I feel, I act."
@@ -99,9 +99,7 @@
       {
         "printed": "my Individual Experience",
         "correct": "my Individual Experience."
-      }
-    ],
-    "corrected": [
+      },
       {
         "printed": "Concioussness",
         "correct": "Consciousness"
@@ -144,7 +142,7 @@
           },
           {
             "head": "Awakening",
-            "text": "Curiosity There Must Be More"
+            "text": "Curiosity: There Must Be More"
           },
           {
             "head": "Integration",
@@ -165,13 +163,11 @@
         "text": "The levels of consciousness are the attempt to organize patterns of the expanding stages of awareness."
       }
     ],
-    "proposals": [
+    "corrected": [
       {
         "printed": "Curiosity There Must Be More",
         "correct": "Curiosity: There Must Be More"
-      }
-    ],
-    "corrected": [
+      },
       {
         "printed": "Begining",
         "correct": "Beginning"
@@ -188,16 +184,14 @@
     "blocks": [
       {
         "kind": "p",
-        "text": "Temporary, transformative glimpses into higher-states of consciousness, often intense, awe-filled moments of unity, insight or deep connection."
-      }
-    ],
-    "proposals": [
-      {
-        "printed": "higher-states",
-        "correct": "higher states"
+        "text": "Temporary, transformative glimpses into higher states of consciousness, often intense, awe-filled moments of unity, insight or deep connection."
       }
     ],
     "corrected": [
+      {
+        "printed": "higher-states",
+        "correct": "higher states"
+      },
       {
         "printed": "concioussness",
         "correct": "consciousness"
@@ -275,44 +269,30 @@
   "practical": {
     "alt": "A plain bowl of water with a gold rim; the light above it is mirrored in the water, and eight fine rings go out from the mirror.",
     "slideTitle": "What Is The Practical Spirituality?",
-    "blocks": [
+    "blocks": [],
+    "dropped": [
       {
-        "kind": "p",
-        "text": "Practical spirituality is about practicing spirituality, making it a living, part of your daily life."
+        "lines": [
+          "Practical spirituality is about practicing spirituality, making it a living part of your daily life."
+        ],
+        "why": "the chapter opens with the same sentence"
       },
       {
-        "kind": "list",
-        "role": "plain",
         "title": "Core Principles of Practical Spirituality:",
-        "items": [
-          {
-            "text": "Place the evolution of consciousness at the center of your life."
-          },
-          {
-            "text": "Take full responsibility for your own life and growth."
-          },
-          {
-            "text": "Do not seek escape from the world instead bring presence into it."
-          },
-          {
-            "text": "Look for fruits of the practices, and verify promises."
-          },
-          {
-            "text": "Practice daily, for lasting change is earned through lived experience, not the mere accumulation of knowledge."
-          },
-          {
-            "text": "Lay a strong foundation before chasing complex teachings."
-          },
-          {
-            "text": "Question all things to find truth through your own direct insight."
-          },
-          {
-            "text": "Stay true to your own way, and let the journeys of others inspire you."
-          }
-        ]
+        "lines": [
+          "Place the evolution of consciousness at the center of your life.",
+          "Take full responsibility for your own life and growth.",
+          "Do not seek escape from the world — instead, bring presence into it.",
+          "Look for fruits of the practices, and verify promises.",
+          "Practice daily, for lasting change is earned through lived experience, not the mere accumulation of knowledge.",
+          "Lay a strong foundation before chasing complex teachings.",
+          "Question all things to find truth through your own direct insight.",
+          "Stay true to your own way, and let the journeys of others inspire you."
+        ],
+        "why": "the same eight principles are the chapter"
       }
     ],
-    "proposals": [
+    "corrected": [
       {
         "printed": "a living, part of",
         "correct": "a living part of"
@@ -333,38 +313,6 @@
     "blocks": [
       {
         "kind": "p",
-        "text": "Key practices to accelerate The Evolution of Consciousness, reduce unnecessary suffering, and cultivate deep life satisfaction."
-      },
-      {
-        "kind": "list",
-        "role": "steps",
-        "title": "HOW TO WALK IT",
-        "items": [
-          {
-            "text": "Practice the Activation Sessions Regularly"
-          },
-          {
-            "text": "Always Try Your Very Best"
-          },
-          {
-            "text": "Develop Formal Spiritual Practice"
-          },
-          {
-            "text": "Practice Micro-Awareness"
-          },
-          {
-            "text": "Engage in Deep Reflection"
-          },
-          {
-            "text": "Develop Conscious Healthy Lifestyle"
-          },
-          {
-            "text": "Tune Into the Subtle"
-          }
-        ]
-      },
-      {
-        "kind": "p",
         "text": "Walk the path steadily; don’t rush as this is a marathon, not a sprint."
       },
       {
@@ -374,6 +322,27 @@
       {
         "kind": "p",
         "text": "Recognize distractions and either transform or eliminate them."
+      }
+    ],
+    "dropped": [
+      {
+        "lines": [
+          "Key practices to accelerate The Evolution of Consciousness, reduce unnecessary suffering, and cultivate deep life satisfaction."
+        ],
+        "why": "the chapter opens with the same sentence"
+      },
+      {
+        "title": "HOW TO WALK IT",
+        "lines": [
+          "Practice the Activation Sessions Regularly",
+          "Always Try Your Very Best",
+          "Develop Formal Spiritual Practice",
+          "Practice Micro-Awareness",
+          "Engage in Deep Reflection",
+          "Develop Conscious Healthy Lifestyle",
+          "Tune Into the Subtle"
+        ],
+        "why": "the steps of the chapter, each with its text"
       }
     ],
     "corrected": [
@@ -420,7 +389,7 @@
           },
           {
             "head": "Integrate Your Shattered Self",
-            "text": "Daily For 21 Days Later Once a Week"
+            "text": "Daily For 21 Days, Later Once a Week"
           },
           {
             "head": "Oneness Energy Work",
@@ -429,7 +398,7 @@
         ]
       }
     ],
-    "proposals": [
+    "corrected": [
       {
         "printed": "Daily For 21 Days Later Once a Week",
         "correct": "Daily For 21 Days, Later Once a Week"
@@ -446,77 +415,6 @@
       },
       {
         "kind": "list",
-        "role": "plain",
-        "title": "HOW TO PRACTICE",
-        "items": [
-          {
-            "text": "Question Assumptions"
-          },
-          {
-            "text": "Stay Curious"
-          },
-          {
-            "text": "Pause & Reflect"
-          },
-          {
-            "text": "Engage Diverse Perspectives"
-          },
-          {
-            "text": "Apply Insights in Action"
-          },
-          {
-            "text": "Welcome the Unknown"
-          },
-          {
-            "text": "Develop Self-Awareness"
-          },
-          {
-            "text": "Practice Gratitude"
-          },
-          {
-            "text": "Learn from Failure"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "title": "CORE QUALITIES",
-        "items": [
-          {
-            "text": "Curiosity > Certainty"
-          },
-          {
-            "text": "Openness > Defensiveness"
-          },
-          {
-            "text": "Adaptability > Rigidity"
-          },
-          {
-            "text": "Responsibility > Blame"
-          },
-          {
-            "text": "Discernment > Blind Belief"
-          },
-          {
-            "text": "Patience > Urgency"
-          },
-          {
-            "text": "Commitment > Inconsistency"
-          },
-          {
-            "text": "Integrity > Appearance"
-          },
-          {
-            "text": "Courage > Comfort"
-          },
-          {
-            "text": "Self-Awareness > Reactivity"
-          }
-        ]
-      },
-      {
-        "kind": "list",
         "role": "questions",
         "title": "REFLECTION",
         "items": [
@@ -524,6 +422,39 @@
             "text": "Do I lean toward the core qualities of the evolutionary mindset or the opposite end of the spectrum?"
           }
         ]
+      }
+    ],
+    "dropped": [
+      {
+        "title": "HOW TO PRACTICE",
+        "lines": [
+          "Question Assumptions",
+          "Stay Curious",
+          "Pause & Reflect",
+          "Engage Diverse Perspectives",
+          "Apply Insights in Action",
+          "Welcome the Unknown",
+          "Develop Self-Awareness",
+          "Practice Gratitude",
+          "Learn from Failure"
+        ],
+        "why": "the chapter has the same points"
+      },
+      {
+        "title": "CORE QUALITIES",
+        "lines": [
+          "Curiosity > Certainty",
+          "Openness > Defensiveness",
+          "Adaptability > Rigidity",
+          "Responsibility > Blame",
+          "Discernment > Blind Belief",
+          "Patience > Urgency",
+          "Commitment > Inconsistency",
+          "Integrity > Appearance",
+          "Courage > Comfort",
+          "Self-Awareness > Reactivity"
+        ],
+        "why": "the same ten pairs stand in the chapter"
       }
     ]
   },
@@ -534,101 +465,6 @@
       {
         "kind": "p",
         "text": "Show up with full attention, presence and effort to every moment."
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "title": "HOW TO PRACTICE IT",
-        "items": [
-          {
-            "text": "Set an Intention Each Morning"
-          },
-          {
-            "text": "Use Gentle Reminders Throughout the Day"
-          },
-          {
-            "text": "Take a Deep Breath Before Reacting"
-          },
-          {
-            "text": "Reflect in the Evening"
-          },
-          {
-            "text": "Accountability Partners"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "words",
-        "title": "CORE QUALITIES",
-        "items": [
-          {
-            "text": "Love"
-          },
-          {
-            "text": "Contentment"
-          },
-          {
-            "text": "Truthfulness"
-          },
-          {
-            "text": "Forgiveness"
-          },
-          {
-            "text": "Compassion"
-          },
-          {
-            "text": "Courage"
-          },
-          {
-            "text": "Non-Violence"
-          },
-          {
-            "text": "Patience"
-          },
-          {
-            "text": "Justice"
-          },
-          {
-            "text": "Self-Discipline"
-          },
-          {
-            "text": "Surrender"
-          },
-          {
-            "text": "Mindfulness"
-          },
-          {
-            "text": "Respect"
-          },
-          {
-            "text": "Detachment"
-          },
-          {
-            "text": "Generosity"
-          },
-          {
-            "text": "Humility"
-          },
-          {
-            "text": "Purity"
-          },
-          {
-            "text": "Gratitude"
-          },
-          {
-            "text": "Kindness"
-          },
-          {
-            "text": "Service"
-          },
-          {
-            "text": "The Golden Rule"
-          },
-          {
-            "text": "Equality"
-          }
-        ]
       },
       {
         "kind": "list",
@@ -645,6 +481,47 @@
             "text": "Which core qualities come naturally to me, and which need more emphasis?"
           }
         ]
+      }
+    ],
+    "dropped": [
+      {
+        "title": "HOW TO PRACTICE IT",
+        "lines": [
+          "Set an Intention Each Morning",
+          "Use Gentle Reminders Throughout the Day",
+          "Take a Deep Breath Before Reacting",
+          "Reflect in the Evening",
+          "Accountability Partners"
+        ],
+        "why": "the five points of the chapter, in the same order"
+      },
+      {
+        "title": "CORE QUALITIES",
+        "lines": [
+          "Love",
+          "Contentment",
+          "Truthfulness",
+          "Forgiveness",
+          "Compassion",
+          "Courage",
+          "Non-Violence",
+          "Patience",
+          "Justice",
+          "Self-Discipline",
+          "Surrender",
+          "Mindfulness",
+          "Respect",
+          "Detachment",
+          "Generosity",
+          "Humility",
+          "Purity",
+          "Gratitude",
+          "Kindness",
+          "Service",
+          "The Golden Rule",
+          "Equality"
+        ],
+        "why": "all are among the 25 virtues of the chapter"
       }
     ]
   },
@@ -697,7 +574,7 @@
         "items": [
           {
             "head": "Morning:",
-            "text": "Begin the day with, intention, movement, breathing and meditation"
+            "text": "Begin the day with intention, movement, breathing and meditation"
           },
           {
             "head": "Evening:",
@@ -711,18 +588,24 @@
       {
         "kind": "list",
         "role": "questions",
-        "title": "HOLISTIC FRAMEWORK",
+        "title": "REFLECTION",
         "items": [
           {
             "text": "What is the quality of my day when I practice in the morning?"
           },
           {
-            "text": "What is the quality of my evening, and sleep when I practice at the evening?"
+            "text": "What is the quality of my evening, and sleep when I practice in the evening?"
           }
         ]
       }
     ],
-    "proposals": [
+    "kept": [
+      {
+        "title": "HOW TO PRACTICE",
+        "why": "one of the nine, Chanting & Recitations, stands only here; alone under this title it would say something else"
+      }
+    ],
+    "corrected": [
       {
         "printed": "Begin the day with, intention",
         "correct": "Begin the day with intention"
@@ -734,9 +617,7 @@
       {
         "printed": "at the evening",
         "correct": "in the evening"
-      }
-    ],
-    "corrected": [
+      },
       {
         "printed": "deepe connection",
         "correct": "deepen connection"
@@ -753,65 +634,6 @@
       },
       {
         "kind": "list",
-        "role": "plain",
-        "title": "HOW TO PRACTICE",
-        "items": [
-          {
-            "head": "Mindfulness:",
-            "text": "Noticing the immediate experience without judgment"
-          },
-          {
-            "head": "Self-Awareness:",
-            "text": "Understanding what is happening and why"
-          },
-          {
-            "head": "Reflection:",
-            "text": "Considering implications and quality; deciding on conscious action"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "words",
-        "title": "THE HOLY 5",
-        "items": [
-          {
-            "text": "Thoughts"
-          },
-          {
-            "text": "Feelings"
-          },
-          {
-            "text": "Bodily Sensations"
-          },
-          {
-            "text": "Speech"
-          },
-          {
-            "text": "Behaviour"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "items": [
-          {
-            "text": "Choose one element per week."
-          },
-          {
-            "text": "Use Reminders."
-          },
-          {
-            "text": "Journal briefly each day."
-          },
-          {
-            "text": "Rotate Weekly."
-          }
-        ]
-      },
-      {
-        "kind": "list",
         "role": "questions",
         "title": "REFLECTIONS",
         "items": [
@@ -822,7 +644,7 @@
             "text": "What emotion is present?"
           },
           {
-            "text": "What my body is telling me?"
+            "text": "What is my body telling me?"
           },
           {
             "text": "What am I speaking?"
@@ -833,7 +655,38 @@
         ]
       }
     ],
-    "proposals": [
+    "dropped": [
+      {
+        "title": "HOW TO PRACTICE",
+        "lines": [
+          "Mindfulness: Noticing the immediate experience without judgment",
+          "Self-Awareness: Understanding what is happening and why",
+          "Reflection: Considering implications and quality; deciding on conscious action"
+        ],
+        "why": "the three capacities are explained under How It Works"
+      },
+      {
+        "title": "THE HOLY 5",
+        "lines": ["Thoughts", "Feelings", "Bodily Sensations", "Speech", "Behaviour"],
+        "why": "the five areas are the headings of the chapter"
+      },
+      {
+        "lines": [
+          "Choose one element per week.",
+          "Use Reminders.",
+          "Journal briefly each day.",
+          "Rotate Weekly."
+        ],
+        "why": "A Weekly Practice Flow and Tips for Success say the same"
+      }
+    ],
+    "kept": [
+      {
+        "title": "REFLECTIONS",
+        "why": "five questions in five words each; the chapter asks them in another way"
+      }
+    ],
+    "corrected": [
       {
         "printed": "What my body is telling me?",
         "correct": "What is my body telling me?"
@@ -846,88 +699,54 @@
     "blocks": [
       {
         "kind": "p",
-        "text": "Practice of slowing down to deeply examine thoughts, feelings, and experiences, with honesty and curiosity."
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "title": "HOW TO PRACTICE",
-        "items": [
-          {
-            "text": "Journaling"
-          },
-          {
-            "text": "Unstructured Wandering"
-          },
-          {
-            "text": "Meaningful Conversations"
-          },
-          {
-            "text": "Meditation (Invites Insights)"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "title": "KEY ELEMENTS",
-        "items": [
-          {
-            "text": "Start with doubt."
-          },
-          {
-            "text": "Ask meaningful questions."
-          },
-          {
-            "text": "Look inward honestly."
-          },
-          {
-            "text": "Let insights to emerge."
-          },
-          {
-            "text": "Deepen answers with constant questioning Why"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "plain",
-        "title": "AREAS OF REFLECTION",
-        "items": [
-          {
-            "text": "Quality of Your Day"
-          },
-          {
-            "text": "Life Choices"
-          },
-          {
-            "text": "Existential Questions"
-          },
-          {
-            "text": "Spiritual and Ethical Virtues"
-          },
-          {
-            "text": "Life Satisfaction"
-          },
-          {
-            "text": "Energy Management"
-          },
-          {
-            "text": "Personal Desires and Aspirations"
-          },
-          {
-            "text": "Impact on Others"
-          },
-          {
-            "text": "Habits and Routines"
-          },
-          {
-            "text": "Distractions and Impediments"
-          }
-        ]
+        "text": "Deepen answers with constant questioning: Why?"
       }
     ],
-    "proposals": [
+    "dropped": [
+      {
+        "lines": [
+          "Practice of slowing down to deeply examine thoughts, feelings, and experiences, with honesty and curiosity."
+        ],
+        "why": "the chapter opens with the same sentence"
+      },
+      {
+        "title": "HOW TO PRACTICE",
+        "lines": [
+          "Journaling",
+          "Unstructured Wandering",
+          "Meaningful Conversations",
+          "Meditation (Invites Insights)"
+        ],
+        "why": "the four methods of the chapter, in the same order"
+      },
+      {
+        "title": "KEY ELEMENTS",
+        "lines": [
+          "Start with doubt.",
+          "Ask meaningful questions.",
+          "Look inward honestly.",
+          "Let insights emerge."
+        ],
+        "why": "the four key elements of the chapter, in the same order"
+      },
+      {
+        "title": "AREAS OF REFLECTION",
+        "lines": [
+          "Quality of Your Day",
+          "Life Choices",
+          "Existential Questions",
+          "Spiritual and Ethical Virtues",
+          "Life Satisfaction",
+          "Energy Management",
+          "Personal Desires and Aspirations",
+          "Impact on Others",
+          "Habits and Routines",
+          "Distractions and Impediments"
+        ],
+        "why": "the ten themes of the chapter"
+      }
+    ],
+    "corrected": [
       {
         "printed": "Let insights to emerge.",
         "correct": "Let insights emerge."
@@ -935,9 +754,7 @@
       {
         "printed": "constant questioning Why",
         "correct": "constant questioning: Why?"
-      }
-    ],
-    "corrected": [
+      },
       {
         "printed": "curiocity",
         "correct": "curiosity"
@@ -947,70 +764,46 @@
   "lifestyle": {
     "alt": "A tree with five boughs, and under the ground its five roots.",
     "slideTitle": "Develop Conscious Healthy Lifestyle",
-    "blocks": [
+    "blocks": [],
+    "dropped": [
       {
-        "kind": "p",
-        "text": "Conscious Healthy Lifestyle means doing your best each day to live in a healthy, balanced, and intentional way."
+        "lines": [
+          "Conscious Healthy Lifestyle means doing your best each day to live in a healthy, balanced, and intentional way."
+        ],
+        "why": "the chapter opens with the same sentence"
       },
       {
-        "kind": "list",
-        "role": "plain",
         "title": "5 PILLARS OF LONGEVITY",
-        "items": [
-          {
-            "text": "Regenerative High Quality Sleep"
-          },
-          {
-            "text": "Healthy Nutritional Balanced Diet"
-          },
-          {
-            "text": "Regular Daily Movement"
-          },
-          {
-            "text": "Supportive Nurturing Social Connections."
-          },
-          {
-            "text": "Mental Well-Being & Stress Management"
-          }
-        ]
+        "lines": [
+          "Regenerative High Quality Sleep",
+          "Healthy Nutritional Balanced Diet",
+          "Regular Daily Movement",
+          "Supportive Nurturing Social Connections",
+          "Mental Well-Being & Stress Management"
+        ],
+        "why": "the chapter has the same points"
       },
       {
-        "kind": "list",
-        "role": "plain",
         "title": "HOW TO",
-        "items": [
-          {
-            "text": "Try Your Very Best every day to live in a healthy conscious way."
-          }
-        ]
+        "lines": ["Try Your Very Best every day to live in a healthy conscious way."],
+        "why": "the first sentence of the chapter says it"
       },
       {
-        "kind": "list",
-        "role": "questions",
         "title": "REFLECTION",
-        "items": [
-          {
-            "text": "What is the current quality of each of the 5 pillars?"
-          },
-          {
-            "text": "How can I increase quality of each of the pillars?"
-          },
-          {
-            "text": "What destructive habits go against my healthy lifestyle?"
-          },
-          {
-            "text": "How can I actively eliminate or transform them?"
-          }
-        ]
-      }
-    ],
-    "proposals": [
-      {
-        "printed": "Connections.",
-        "correct": "Connections"
+        "lines": [
+          "What is the current quality of each of the 5 pillars?",
+          "How can I increase quality of each of the pillars?",
+          "What destructive habits go against my healthy lifestyle?",
+          "How can I actively eliminate or transform them?"
+        ],
+        "why": "the four questions of the chapter"
       }
     ],
     "corrected": [
+      {
+        "printed": "Connections.",
+        "correct": "Connections"
+      },
       {
         "printed": "Nutitional",
         "correct": "Nutritional"
@@ -1034,25 +827,15 @@
     "slideTitle": "Cultivate Spiritual Sensitivity",
     "blocks": [
       {
-        "kind": "p",
-        "text": "Actively explore various spiritually connected practices that, over time, help you tune more easily and naturally into the spiritual aspects present in daily life."
-      },
-      {
         "kind": "list",
         "role": "plain",
         "title": "SOME CHOSEN WAYS",
         "items": [
           {
-            "text": "Develop Your Intuition"
-          },
-          {
             "text": "Get Interested in “Out-of-This-World”"
           },
           {
             "text": "Seek sacred in the ordinary"
-          },
-          {
-            "text": "Practice Conscious Presence"
           },
           {
             "text": "Value Spontaneous Insights"
@@ -1061,16 +844,10 @@
             "text": "Embrace Spontaneity in Life"
           },
           {
-            "text": "Notice Meaningful Coincidences"
-          },
-          {
-            "text": "Seek Wisdom in Everyday Encounter"
+            "text": "Seek Wisdom in Everyday Encounters"
           },
           {
             "text": "Cultivate Ecological Empathy"
-          },
-          {
-            "text": "Pay Attention to Dream Messages"
           },
           {
             "text": "Surrender to Higher Guidance"
@@ -1088,13 +865,10 @@
             "text": "Recognize Emerging Patterns"
           },
           {
-            "text": "Attend Spiritual Festival"
+            "text": "Attend a Spiritual Festival"
           },
           {
             "text": "Practice Mirror Gazing"
-          },
-          {
-            "text": "Explore Spontaneous Holy-Text Reading"
           },
           {
             "text": "Connect with your Heart Space"
@@ -1127,12 +901,31 @@
             "text": "Explore Sacred Sites"
           },
           {
-            "text": "Gaze the Night Sky"
+            "text": "Gaze at the Night Sky"
           }
         ]
       }
     ],
-    "proposals": [
+    "dropped": [
+      {
+        "lines": [
+          "Actively explore various spiritually connected practices that, over time, help you tune more easily and naturally into the spiritual aspects present in daily life."
+        ],
+        "why": "the chapter opens with the same sentence"
+      },
+      {
+        "title": "SOME CHOSEN WAYS",
+        "lines": [
+          "Develop Your Intuition",
+          "Practice Conscious Presence",
+          "Notice Meaningful Coincidences",
+          "Pay Attention to Dream Messages",
+          "Explore Spontaneous Holy-Text Reading"
+        ],
+        "why": "the chapter explains the same five ways"
+      }
+    ],
+    "corrected": [
       {
         "printed": "Everyday Encounter",
         "correct": "Everyday Encounters"
@@ -1144,9 +937,7 @@
       {
         "printed": "Gaze the Night Sky",
         "correct": "Gaze at the Night Sky"
-      }
-    ],
-    "corrected": [
+      },
       {
         "printed": "Concious",
         "correct": "Conscious"

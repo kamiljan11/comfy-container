@@ -3,7 +3,7 @@
 // The source is a capture of a web page, so the structure is put back here: the
 // repeating shapes by rule, the rest from book-tables.ts.
 import { readFileSync, writeFileSync } from "node:fs";
-import { MARKS } from "../../src/lib/books/model.ts";
+import { blockStrings, MARKS } from "../../src/lib/books/model.ts";
 import type {
   Block,
   Book,
@@ -14,7 +14,9 @@ import type {
   ListRole,
   Part,
 } from "../../src/lib/books/model.ts";
+import { setTypographically } from "../../src/lib/books/typography.ts";
 import * as T from "./book-tables.ts";
+import { FULL_NOTES, FULL_SLIPS, SHORT_NOTES, SHORT_SLIPS, type Note } from "./slips.ts";
 
 const ROOT = new URL("../../", import.meta.url);
 const FULL_FILES = [1, 2, 3, 4, 5, 6].map((n) => `sps-part-${n}.md`);
@@ -58,19 +60,21 @@ const timesIn = (text: string, part: string) => text.split(part).length - 1;
 
 /** Kamil Jan's decisions of 24.12.2026: each change is made exactly as often as its table says. */
 export function applyChanges(lines: string[], changes: T.Change[]): string[] {
-  let out = lines;
-  for (const change of changes) {
-    const found = out.reduce((sum, l) => sum + timesIn(l, change.before), 0);
-    if (found !== (change.times ?? 1))
-      throw new Error(`change found ${found} times, not ${change.times ?? 1}: ${change.before}`);
-    out = out.map((l) => l.split(change.before).join(change.after).trim()).filter(Boolean);
+  let out = `${lines.join("\n")}\n`;
+  for (const { before, after, times = 1 } of changes) {
+    const found = timesIn(out, before);
+    if (found !== times) throw new Error(`change found ${found} times, not ${times}: ${before}`);
+    out = out.split(before).join(after);
   }
-  return out;
+  return out
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
 }
 
 export const DECISIONS: Record<Book["key"], T.Change[]> = {
-  short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS],
-  full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS],
+  short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS, ...SHORT_SLIPS],
+  full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS, ...FULL_SLIPS],
 };
 
 /** A heading or caption of the tables, spelled as the book now spells it. */
@@ -340,6 +344,8 @@ function practices(lines: Line[]): Block[] {
   const out: Block[] = [];
   let i = 0;
   const isStart = (l: Line) => l.bullet && /\(Practice [^)]*\)$/.test(l.text);
+  /** What no longer belongs to a session. */
+  const isOutside = (l: Line) => caption(l) || READ_ON.test(l.text);
   while (i < lines.length) {
     const l = lines[i];
     if (!isStart(l)) {
@@ -351,7 +357,7 @@ function practices(lines: Line[]): Block[] {
     }
     const [, title, when] = /^(.*?) \((Practice [^)]*)\)$/.exec(l.text) as RegExpExecArray;
     const blocks: Block[] = [];
-    for (i++; i < lines.length && !isStart(lines[i]) && !caption(lines[i]); i++) {
+    for (i++; i < lines.length && !isStart(lines[i]) && !isOutside(lines[i]); i++) {
       const x = lines[i];
       if (/^Develop your own \w+ session\.$/.test(x.text))
         blocks.push({ kind: "h", level: 3, text: x.text });
@@ -420,7 +426,7 @@ export function blocksOf(lines: Line[]): Block[] {
       out.push({ kind: "h", level, text: shown(l) });
       const picture = T.PICTURES_AFTER[l.text];
       if (picture && next && /^(Begin|Free|Discover)/.test(next.text))
-        out.push({ kind: "figure", ...picture });
+        out.push({ kind: "figure", ...picture, ...credited(picture.id) });
       i++;
     } else if (l.bullet) {
       const { items, end } = readList(lines, i);
@@ -467,12 +473,31 @@ function faq(lines: Line[]): Block[] {
   return out;
 }
 
+/** The warnings go behind the block they belong to; one that finds no place stops the builder. */
+export function withNotes(chapters: Chapter[], notes: Note[]): void {
+  for (const { chapter, after, title, text } of notes) {
+    const blocks = chapters.find((c) => c.id === slug(spell(chapter)))?.blocks ?? [];
+    const has = (b: Block) => blockStrings(b).some((s) => s.includes(after));
+    const at = blocks.findIndex(has);
+    const found = blocks[at];
+    const run = found?.kind === "practice" ? found.blocks : blocks;
+    if (at < 0) throw new Error(`no place for the note "${title}": ${after}`);
+    run.splice(run.findIndex(has) + 1, 0, { kind: "idea", tone: "warning", title, text });
+  }
+}
+
+/** Commas that ended the lines of a list on the web page. */
+const withoutCommas = (b: Block): Block =>
+  b.kind === "list" && b.role === "words"
+    ? { ...b, items: b.items.map((i) => ({ ...i, text: i.text.replace(/[,.]$/, "") })) }
+    : b;
+
 /** `decided: false` gives the book as it read in August, for the comparison with the old PDF. */
 export function build(key: Book["key"], decided = true): Book {
   const short = key === "short";
   const specs = short ? T.SHORT_CHAPTERS : T.FULL_CHAPTERS;
   const august = applyEdits(sourceLines(key), short ? T.SHORT_EDITS : T.FULL_EDITS);
-  spell = decided ? speller(short ? T.SHORT_SPELLING : T.FULL_SPELLING) : (s) => s;
+  spell = decided ? speller(DECISIONS[key]) : (s) => s;
   credited = (id) => ({
     ...(decided && T.WITH_PERMISSION.includes(id) ? { credit: T.PERMISSION } : {}),
     ...(decided && T.SOURCES[id] ? { source: T.SOURCES[id] } : {}),
@@ -542,15 +567,20 @@ export function build(key: Book["key"], decided = true): Book {
     };
   });
 
-  return {
+  const book: Book = {
     key,
     title: short ? "Simplified Practical Spirituality²" : "Simplified Practical Spirituality",
     edition: short ? "The Short Version" : "The Complete Guidebook",
+    ...{ about: T.EDITION[key].about, date: T.EDITION.date, imprint: T.EDITION[key].imprint },
     front: blocksOf(front),
     parts,
     chapters,
     back: blocksOf(back),
   };
+  if (!decided) return book;
+  withNotes(chapters, short ? SHORT_NOTES : FULL_NOTES);
+  for (const c of chapters) c.blocks = c.blocks.map(withoutCommas);
+  return setTypographically(book);
 }
 
 /** The heading of the full book that a short chapter points to, by its id of August. */

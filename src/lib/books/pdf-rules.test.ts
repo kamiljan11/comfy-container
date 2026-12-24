@@ -1,9 +1,7 @@
-// The rules the set pages are measured against (scripts/books/pdf/judge.mjs) and the table
-// of slide words an opener leaves out (plate-words.mjs). Each rule is shown to go red.
-import { readFileSync } from "node:fs";
+// The rules the set pages are measured against (scripts/books/pdf/judge.mjs). Each rule is shown to go
+// red. Which words of the drawings an opener shows is a rule of the model (plate-rule.ts, matter.test.ts).
 import { describe, expect, it } from "vitest";
 import { judge, RULES } from "../../../scripts/books/pdf/judge.mjs";
-import { PLATE_DROPS, shownBlocks } from "../../../scripts/books/pdf/plate-words.mjs";
 import { PdfFile } from "../../../scripts/books/pdf/pdf-file.mjs";
 import {
   elements,
@@ -13,13 +11,6 @@ import {
   tagFaults,
 } from "../../../scripts/books/pdf/tag-rules.mjs";
 import { GOES_ON, joinPages, retag, shape } from "../../../scripts/books/pdf/tags.mjs";
-import type { Block } from "./model.ts";
-
-const at = (path: string) => new URL(path, import.meta.url);
-const plates = JSON.parse(readFileSync(at("../../data/books/plates.json"), "utf8")) as Record<
-  string,
-  { blocks?: Block[] }
->;
 
 /** A text page that breaks no rule. */
 const page = (more: Record<string, unknown> = {}) => ({
@@ -101,31 +92,6 @@ describe("rules of the set pages", () => {
     expect(faults([page()], { tight: ["0.15 p. 9: words run together"] }).join()).toContain(
       "word space under",
     );
-  });
-});
-
-describe("words of the old slides on the openers", () => {
-  it("every name in the table is a block of its plate", () => {
-    for (const id of Object.keys(PLATE_DROPS)) {
-      const { unmatched, shown } = shownBlocks(id, plates[id]?.blocks ?? []);
-      expect(unmatched, id).toEqual([]);
-      expect(shown.length).toBe((plates[id].blocks ?? []).length - PLATE_DROPS[id].length);
-    }
-  });
-
-  it("go red: a name that matches nothing is reported, and nothing else is left out", () => {
-    const blocks = plates.path.blocks ?? [];
-    const { unmatched, shown } = shownBlocks("path", blocks.slice(0, 1));
-    expect(unmatched).toEqual(["path: HOW TO WALK IT"]);
-    expect(shown).toHaveLength(1);
-    expect(shownBlocks("suffering", plates.suffering.blocks ?? []).shown).toEqual(
-      plates.suffering.blocks,
-    );
-  });
-
-  it("gives a reason for every block it leaves out", () => {
-    for (const drops of Object.values(PLATE_DROPS))
-      for (const [name, why] of drops) expect(why.length, name).toBeGreaterThan(20);
   });
 });
 

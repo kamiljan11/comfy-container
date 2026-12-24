@@ -115,6 +115,17 @@ section.idea {
   border-top: 1px solid;
   border-bottom: 1px solid;
 }
+/* A warning beside an advice that can harm: framed on all sides, and kept with the advice. */
+section.warning {
+  margin: 1.6em 0;
+  padding: 1em 1em 0.2em;
+  border: 3px double;
+  page-break-before: avoid;
+  break-before: avoid;
+}
+section.warning .label {
+  font-weight: bold;
+}
 section.practice {
   padding-top: 1.2em;
   border-top: 1px solid;
@@ -185,6 +196,17 @@ figcaption {
   display: block;
   margin-top: 0.3em;
   font-size: 0.9em;
+}
+.exercises {
+  padding: 0;
+  list-style: none;
+}
+.exercises li {
+  margin-bottom: 0.45em;
+}
+.kind {
+  font-size: 0.9em;
+  font-style: italic;
 }
 .sources {
   margin: 0;

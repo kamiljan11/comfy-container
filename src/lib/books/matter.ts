@@ -1,0 +1,85 @@
+// What stands around the text in every form of the book: the contents and the list of exercises.
+// The PDF, the EPUB and the site take them from here, so all of them have the same map.
+import { plainText, type Block, type Book, type Chapter } from "./model.ts";
+
+/** A place inside a run of blocks (Book.front, Chapter.blocks). */
+export interface Place {
+  title: string;
+  /** Index of the block. */
+  block: number;
+  /** Index of the entry, in a list with `entries`. */
+  item?: number;
+}
+
+/** A name in the contents or in a list needs no colon after it. */
+const name = (text: string) => plainText(text).replace(/\s*:$/, "");
+
+/** The headings that the contents show: those of level 2, and the title of the list that opens the
+ *  complete book. A chapter of the short book repeats the same headings and is short: none. */
+export function headings(book: Book, of: Chapter | "front"): Place[] {
+  if (of !== "front" && book.key === "short") return [];
+  const blocks = of === "front" ? book.front : of.blocks;
+  return blocks.flatMap((b, block): Place[] => {
+    if (b.kind === "h" && b.level === 2) return [{ title: name(b.text), block }];
+    if (of === "front" && block === 0 && b.kind === "list" && b.title)
+      return [{ title: name(b.title), block }];
+    return [];
+  });
+}
+
+export interface Exercise extends Place {
+  /** What there is to do: "Reflection", "Steps", "Practice once a week"; none for a catalogue. */
+  kind?: string;
+}
+
+export interface ExerciseGroup {
+  /** Id and title of the chapter. */
+  id: string;
+  chapter: string;
+  items: Exercise[];
+}
+
+/** A heading that only announces ("Step by Step:"); the one above it tells what it is about. */
+const ANNOUNCES = /^step by step/i;
+
+function exercisesIn(chapter: Chapter): Exercise[] {
+  const out: Exercise[] = [];
+  /** The last heading, and how many blocks ago it stood. */
+  let topic = "";
+  let since = 0;
+  chapter.blocks.forEach((b: Block, block) => {
+    since++;
+    if (b.kind === "h") {
+      if (!ANNOUNCES.test(b.text)) topic = name(b.text);
+      since = 0;
+    } else if (b.kind === "practice") {
+      out.push({ title: name(b.title), kind: b.when && name(b.when), block });
+    } else if (b.kind !== "list") return;
+    else if (b.entries)
+      b.items.forEach((i, item) =>
+        out.push({ title: name(i.head ?? i.text).replace(/\.$/, ""), block, item }),
+      );
+    else if (b.role === "questions") {
+      const own = name(b.title ?? "");
+      // a title that is a sentence leads in, it is no name; the other titles name the kind
+      const kind = own && own.length <= 20 ? own : "Questions";
+      // "Visualizing the Cosmic Journey ...": a title that says more than its heading
+      const title = own.length > 20 && !own.startsWith("Here") ? own : topic || chapter.title;
+      out.push({ title, kind: title === own ? undefined : kind, block });
+    } else if (b.role === "steps" && topic && since <= 3)
+      out.push({ title: topic, kind: "Steps", block });
+  });
+  // the same words twice in a chapter: a number tells them apart
+  const same = (e: Exercise) => out.filter((x) => x.title === e.title && x.kind === e.kind);
+  return out.map((e) => {
+    const twins = same(e);
+    if (twins.length < 2 || !e.kind) return e;
+    return { ...e, kind: `${e.kind} ${twins.indexOf(e) + 1}` };
+  });
+}
+
+/** Everything the book asks the reader to do, chapter by chapter, the topic first. */
+export const exercises = (book: Book): ExerciseGroup[] =>
+  book.chapters
+    .map((c) => ({ id: c.id, chapter: c.title, items: exercisesIn(c) }))
+    .filter((g) => g.items.length > 0);

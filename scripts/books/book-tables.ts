@@ -621,6 +621,7 @@ export const JOIN_NEXT = [
   "I follow",
   "Charlie Follows has really good flows, I currently practice",
   "Modula Yoga",
+  "Modular Yoga",
   "Option 1:",
   "Option 2:",
 ];
@@ -665,6 +666,7 @@ export const BREAK_BEFORE: { before: string; bullet: boolean }[] = [
   // Two walls of text over 1200 characters get one paragraph break each.
   { before: "Many spiritual traditions have pointed toward this deeper", bullet: false },
   { before: "This website may contain links", bullet: false },
+  { before: "This book may contain links", bullet: false },
 ];
 
 /** Lines with an icon in front that are a signature, not a list item. */
@@ -681,6 +683,7 @@ export const THINK_AS_ICON = ["Engage in Deep Reflection"];
 // when the count is not met, so no change can spread or get lost unseen.
 
 export interface Change {
+  /** Words of the source; "\n" where a line ends. */
   before: string;
   after: string;
   times?: number;
@@ -749,14 +752,6 @@ export const FULL_SPELLING: Change[] = [
     note: "title of the book the engraving comes from, as in Picture credits",
   },
   { before: "Practice Micro- Awareness", after: "Practice Micro-Awareness" },
-];
-
-/** Listed for him, but more than spelling (a word comes or goes): left as the author wrote it. */
-export const NOT_SPELLING: { book: string; is: string; proposed: string }[] = [
-  { book: "full", is: "practical ways how to get there", proposed: "practical ways to get there" },
-  { book: "short", is: "Set daily an intentions.", proposed: "Set daily intentions." },
-  { book: "both", is: "it's rather lifelong journey", proposed: "it's rather a lifelong journey" },
-  { book: "full", is: "Don't play guess game.", proposed: "Don't play a guessing game." },
 ];
 
 const SOCIAL = "or on social media";
@@ -884,7 +879,8 @@ export const FULL_POINTERS: Change[] = [
  * stands under the picture of a living artist or an agency; `SOURCES` is the line of each
  * picture on the page "Picture credits". Author, title and year are taken from the captions
  * and from the illustrator's table (ksiazki/PLANSZE.md); a year stands here only where that
- * table calls it sure. Not the author's words.
+ * table calls it sure, "Public domain" only where the artist died more than seventy years ago.
+ * Not the author's words.
  */
 export const PERMISSION = "Used with permission.";
 export const WITH_PERMISSION = [
@@ -894,27 +890,61 @@ export const WITH_PERMISSION = [
   "alerce",
   "spiritual-pilgrim",
 ];
+const FREE = "Public domain.";
+const EARLIER = "Picture from the earlier edition of this book.";
 export const SOURCES: Record<string, string> = {
+  // short book: who made the three pictures of the goals is a question to the author
+  rishikesh: "Kamil Jan in Rishikesh, India. Photograph, 2024.",
+  "goal-consciousness": `Accelerate the Evolution of Consciousness. ${EARLIER}`,
+  "goal-suffering": `Reduce Unnecessary Suffering. ${EARLIER}`,
+  "goal-happiness": `Achieve Complete Lasting Life Happiness. ${EARLIER}`,
   toronto:
     "Symbolic Peace, sculpture by Mathew Rosenblatt and Liquid PXL, Distillery District, Toronto. Photograph, 2023.",
-  "eternitys-gate": "Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890.",
-  "ancient-of-days":
-    "William Blake, The Ancient of Days, 1794. Digital image courtesy of the William Blake Archive.",
+  "eternitys-gate": `Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890. ${FREE}`,
+  "ancient-of-days": `William Blake, The Ancient of Days, 1794. ${FREE} Digital image courtesy of the William Blake Archive.`,
   "eye-of-providence": "The Eye of Providence; the caption names William Preston (1742–1818).",
   labyrinth: "The Great Lost Labyrinth of Egypt, engraving.",
-  "jacobs-dream": "William Blake, Jacob's Dream.",
+  "jacobs-dream": `William Blake, Jacob's Dream. ${FREE}`,
   oversoul: `Alex Grey, Oversoul. ${PERMISSION}`,
-  "green-lion":
-    "The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum.",
+  "green-lion": `The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum. ${FREE}`,
   "the-universe": `Lindsay Manolakos, The Universe, 2014. ${PERMISSION}`,
-  "emblem-21": "Michael Maier, Atalanta Fugiens, Emblem 21, 1617.",
+  "emblem-21": `Michael Maier, Atalanta Fugiens, Emblem 21, 1617. ${FREE}`,
   "spiritual-pilgrim": `Wood engraving, artist unknown, from Camille Flammarion, L'atmosphère: météorologie populaire, 1888, p. 163. Colour version: Gunther Scholl. ${PERMISSION}`,
   "dmt-session": "Kamil Jan leading a session at Festival Wibracje, Poland. Photograph.",
-  "creation-of-adam": "Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512.",
+  "creation-of-adam": `Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512. ${FREE}`,
   "light-in-the-soul": `Chirila Corina, The Light in the Soul. ${PERMISSION}`,
-  alchemist: "Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century.",
-  scholar: "Rembrandt van Rijn, A Scholar in His Study, 1652.",
-  wanderer: "Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818.",
+  alchemist: `Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century. ${FREE}`,
+  scholar: `Rembrandt van Rijn, A Scholar in His Study, 1652. ${FREE}`,
+  wanderer: `Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818. ${FREE}`,
   alerce: `Alerce Milenario (Gran Abuelo), Alerce Costero National Park, Chile. Photograph: Cristian Kovadloff / Anadolu Agency / Getty Images. ${PERMISSION}`,
-  "munch-sun": "Edvard Munch, The Sun, 1909.",
+  "munch-sun": `Edvard Munch, The Sun, 1909. ${FREE}`,
+};
+
+/** The imprint: edition, right, the other edition, address. Not the author's words. */
+const imprint = (edition: string, other: string): string[] => [
+  `${edition} First book edition, December 2026. First published on the MySpiritWay website.`,
+  "© 2026 Kamil Jan. Free to read and to share. · [kamiljan.com](https://kamiljan.com)",
+  other,
+  `Questions, or one-to-one help: [${MAIL}](mailto:${MAIL})`,
+];
+export const EDITION = {
+  date: "2026-12-24",
+  short: {
+    // the second sentence of the short book
+    about:
+      '"The Simplified Practical Spirituality" offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness.',
+    imprint: imprint(
+      "Short edition (²).",
+      `Complete guidebook: [Simplified Practical Spirituality](${FULL_URL})`,
+    ),
+  },
+  full: {
+    // from his letter to the reader
+    about:
+      "This collection is meticulously crafted to provide you with everything you need to know about practical spirituality and the evolution of consciousness.",
+    imprint: imprint(
+      "Complete edition.",
+      `Short version: [Simplified Practical Spirituality²](${SHORT_URL})`,
+    ),
+  },
 };

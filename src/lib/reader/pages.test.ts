@@ -22,6 +22,7 @@ const BOOK: Book = {
   key: "short",
   title: "T",
   edition: "E",
+  ...{ about: "", date: "", imprint: [] },
   front: [p("one two three")],
   parts: [{ title: "First", intro: "intro" }, { title: "Second" }],
   chapters: [
