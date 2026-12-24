@@ -95,14 +95,18 @@
 
 Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:
 
-- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, tagi, rok i link `writeUp`; `status`, `note`
+- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, rok i linki; `status`, `note`
   i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
   Po sprawdzeniu wpisu ustaw `checked` na dzis, skrypt nizej liczy tez wiek projektow.
   `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
   bez niego.
-- **Nowy projekt na stronie glownej:** wpis w `projects.json` z `onHome`, `logo` i `tags`, jego `id` w `HomeProjectId`
-  (`src/data/projects.ts`), opis EN i PL w `src/i18n.ts` pod tym `id` (inaczej nie przejdzie `tsc`) i wzorzec w `MARK`
-  (`bot.prompt.test.ts`). Projekt tylko dla czatu: sam wpis z `onHome: false`.
+- **Nowy projekt na stronie glownej:** wpis w `projects.json` z `home: "system"` (firmowy, potrzebuje `logo` i
+  `caseStudy`) albo `home: "tool"` (publiczne narzedzie), jego `id` w `SystemId` lub `ToolId` (`projects.ts`) i tekst
+  w `src/i18n.ts` › `projects` po polsku i angielsku. Narzedzie ma tez obrazek 960x540 w `public/work/`, osobny na jezyk (`-pl.webp`, `-en.webp`), i opis w
+  `src/content/homeWork.ts`. Pilnuja tego `HomeWork.test.ts` i `bot.prompt.test.ts`. Projekt tylko dla czatu: `home: null`.
+  Zmienia sie wtedy liczba projektow, a stoi ona slowami w `homeWork.ts`: `title`, `lead` i `tools.note` (osiem, cztery,
+  trzy; PL i EN), oraz w tescie "shows four systems and four tools" w `HomeWork.test.ts` i w `home-flow.spec.ts`
+  (cztery obrazki). System bez `logo` zatrzymuje testy i strone bledem z jego `id`.
 - **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez pierwsza gotowa odpowiedz
   w `src/lib/chatTexts.ts` (PL i EN); czerwony `chatTexts.test.ts` poda, czego brakuje.
 - **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`

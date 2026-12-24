@@ -222,7 +222,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       },
       {
         role: "claude-autoshutdown",
-        org: "open source, Windows tool, MIT licence",
+        org: "open source, Windows and Linux tool, MIT licence",
         url: "https://github.com/kamiljan11/claude-autoshutdown",
         dates: "2026",
         bullets: [
@@ -426,7 +426,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       },
       {
         role: "claude-autoshutdown",
-        org: "open source, narzędzie na Windows, licencja MIT",
+        org: "open source, narzędzie na Windows i Linuksa, licencja MIT",
         url: "https://github.com/kamiljan11/claude-autoshutdown",
         dates: "2026",
         bullets: [

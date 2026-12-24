@@ -1,4 +1,4 @@
-// "Wybrane projekty": an open year speaks the page's language, never wraps, and
+// The systems on the homepage: an open year speaks the page's language, never wraps, and
 // the hover arrow never lands on it (Kamil's screenshot showed the arrow over
 // "2021–now"). Waits on the arrow's own end state, not on a timer.
 import { test, expect } from "./fixtures";

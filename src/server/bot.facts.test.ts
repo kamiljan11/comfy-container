@@ -74,6 +74,13 @@ describe("projectLines", () => {
     );
   });
 
+  it("takes the CV before the homepage text, which points at a chart only the page shows", () => {
+    const cv = CV_CONTENT.en.projects.find((j) => j.role === project("higher-mind").cvProject);
+    expect(lineOf("higher-mind")).toContain(cv?.bullets[0]);
+    expect(T.en.projects["higher-mind"].outcome).toContain("chart below");
+    expect(projectLines()).not.toContain("chart below");
+  });
+
   it("describes the others by the first two sentences of their case study", () => {
     const p = project("recording-studio");
     const study = CASE_STUDIES.en.find((c) => c.slug === p.caseStudy);

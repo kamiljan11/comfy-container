@@ -10,7 +10,7 @@ import { AREAS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT, type Job, type Labeled } from "../data/cv";
 import { POSTS, type Post } from "../data/posts";
-import { HOME_PROJECTS, PROJECTS, type Project } from "../data/projects";
+import { PROJECTS, type Project } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import {
@@ -67,10 +67,12 @@ const STATUS_WORDS: Record<Project["status"], string> = {
 
 /** What the project does, in the words of the page that already describes it. */
 function about(p: Project): string {
-  const home = HOME_PROJECTS.find((h) => h.id === p.id);
-  if (home) return T.en.projects[home.id].outcome;
+  // the CV first: the homepage text of a tool points at things only the page shows (the chart)
   const cv = p.cvProject && CV_CONTENT.en.projects.find((j) => j.role === p.cvProject);
   if (cv) return plainLinks(cv.bullets[0].replace(/ \[Code on GitHub\].*$/, ""));
+  const texts: Partial<Record<string, { outcome: string }>> = T.en.projects;
+  const text = texts[p.id];
+  if (text) return text.outcome;
   const study = CASE_STUDIES.en.find((c) => c.slug === p.caseStudy);
   return study ? firstSentences(study.resultsPreview, 2) : "";
 }
