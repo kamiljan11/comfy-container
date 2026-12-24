@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useLang } from "../hooks/useLang";
-import { POSTS } from "../data/posts";
+import { coverSrc, POSTS, type Post } from "../data/posts";
 import { formatDate } from "../lib/formatDate";
 import { pageMeta } from "../lib/seo";
 
@@ -46,6 +46,73 @@ const COPY: Record<
   },
 };
 
+/** The photo's author and licence over the card; a CC licence gets its two links. */
+function Credit({ cover, lang }: { cover: Post["cover"]; lang: Lang }) {
+  const text = cover.credit?.[lang];
+  if (!text) return null;
+  const links = cover.creditLinks;
+  if (!links) return <span className="blog-credit">{text}</span>;
+  const [author, rest] = text.split(`, ${links.licenceName}`);
+  return (
+    <span className="blog-credit">
+      <a href={links.source} target="_blank" rel="noreferrer">
+        {author}
+      </a>
+      {", "}
+      <a href={links.licence} target="_blank" rel="noreferrer license">
+        {links.licenceName}
+      </a>
+      {rest}
+    </span>
+  );
+}
+
+function BlogCard({ post: p, lang, eager }: { post: Post; lang: Lang; eager: boolean }) {
+  const c = COPY[lang];
+  const b = p.body[lang];
+  return (
+    <li className="blog-item">
+      <div className="blog-media">
+        <Link
+          to="/blog/$slug"
+          params={{ slug: p.slug }}
+          className="blog-thumb"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img
+            src={coverSrc(p, lang)}
+            alt={p.cover.alt[lang]}
+            width={p.cover.width}
+            height={p.cover.height}
+            // the first card is on screen at once, the rest wait for the scroll
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </Link>
+        <Credit cover={p.cover} lang={lang} />
+      </div>
+      <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
+      {p.external && (
+        // the full text lives on another site (ADR 0007); the card
+        // still opens our teaser, which links out in a new tab
+        <span className="blog-source">
+          {c.source} {p.external.source}
+        </span>
+      )}
+      <h2>
+        <Link to="/blog/$slug" params={{ slug: p.slug }}>
+          {b.title}
+        </Link>
+      </h2>
+      <p>{b.description}</p>
+      <Link to="/blog/$slug" params={{ slug: p.slug }} className="blog-more">
+        {c.read} →
+      </Link>
+    </li>
+  );
+}
+
 function BlogPage() {
   const [lang] = useLang("pl");
   const c = COPY[lang];
@@ -59,46 +126,9 @@ function BlogPage() {
           <p className="svc-lead">{c.lead}</p>
         </header>
         <ul className="blog-list">
-          {posts.map((p) => {
-            const b = p.body[lang];
-            return (
-              <li key={p.slug} className="blog-item">
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: p.slug }}
-                  className="blog-thumb"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  <img
-                    src={p.cover.src}
-                    alt={p.cover.alt[lang]}
-                    width={p.cover.width}
-                    height={p.cover.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </Link>
-                <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
-                {p.external && (
-                  // the full text lives on another site (ADR 0007); the card
-                  // still opens our teaser, which links out in a new tab
-                  <span className="blog-source">
-                    {c.source} {p.external.source}
-                  </span>
-                )}
-                <h2>
-                  <Link to="/blog/$slug" params={{ slug: p.slug }}>
-                    {b.title}
-                  </Link>
-                </h2>
-                <p>{b.description}</p>
-                <Link to="/blog/$slug" params={{ slug: p.slug }} className="blog-more">
-                  {c.read} →
-                </Link>
-              </li>
-            );
-          })}
+          {posts.map((p, i) => (
+            <BlogCard key={p.slug} post={p} lang={lang} eager={i === 0} />
+          ))}
         </ul>
       </div>
     </div>

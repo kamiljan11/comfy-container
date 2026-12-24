@@ -37,7 +37,18 @@ export type Post = {
    */
   external?: { url: string; source: string };
   /** Thumbnail on the /blog list; every post has one (ADR 0007, revision). */
-  cover: { src: string; width: number; height: number; alt: Record<Lang, string> };
+  cover: {
+    src: string;
+    /** the English card, for a card with Polish words in it */
+    srcEn?: string;
+    width: number;
+    height: number;
+    alt: Record<Lang, string>;
+    /** photo source or "AI-generated", written over the card as text */
+    credit?: Record<Lang, string>;
+    /** for a licence that asks for them (CC): `licenceName` is the part of `credit` that links to it */
+    creditLinks?: { source: string; licence: string; licenceName: string };
+  };
   body: Record<Lang, PostBody>;
 };
 
@@ -86,12 +97,13 @@ export const POSTS: Post[] = [
     slug: "claude-od-zera-darmowy-kurs",
     date: "2026-12-30",
     cover: {
-      src: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+      src: "/blog/claude-od-zera-darmowy-kurs/thumb.webp",
+      srcEn: "/blog/claude-od-zera-darmowy-kurs/thumb-en.webp",
       width: 1600,
       height: 900,
       alt: {
-        pl: "Okładka poradnika: napis Claude od zera i lista czterech poziomów, od czatu po mój system",
-        en: "Guide cover: the words Claude from scratch and a list of four levels, from the chat to my own system",
+        pl: "Okładka poradnika: napis Claude od zera, 4 poziomy",
+        en: "Guide cover: the words Claude from scratch, 4 levels",
       },
     },
     body: {
@@ -110,7 +122,7 @@ export const POSTS: Post[] = [
             id: "LaEbM3B53w4",
             title:
               "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
-            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+            poster: "/blog/claude-od-zera-darmowy-kurs/poster.webp",
           },
           {
             t: "p",
@@ -197,7 +209,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat z źródła, a obok kolumna "zgadza się / nie jestem pewien":',
+            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat ze źródła, a obok kolumna "zgadza się / nie jestem pewien":',
           },
           {
             t: "code",
@@ -487,7 +499,7 @@ export const POSTS: Post[] = [
             id: "LaEbM3B53w4",
             title:
               "Claude from scratch: 4 levels, from your first question to AI that works for you",
-            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+            poster: "/blog/claude-od-zera-darmowy-kurs/poster-en.webp",
           },
           {
             t: "p",
@@ -859,14 +871,15 @@ export const POSTS: Post[] = [
     date: "2026-12-13",
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/deepfake-jak-sie-chronic/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/deepfake-jak-sie-chronic/thumb.webp",
+      credit: { pl: "Fot. Yan Krukau / Pexels", en: "Photo: Yan Krukau / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu, z napisem: Fałszywy policjant na wideo. Jak chronić się przed AI?",
-        en: "A man looks at his phone in disbelief, with the Polish title: a fake police officer on video. How to protect yourself from AI?",
+        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu.",
+        en: "A man looks at his phone in disbelief.",
       },
     },
     body: {
@@ -924,12 +937,13 @@ export const POSTS: Post[] = [
     slug: "ile-naprawde-kosztuje-ai-w-firmie",
     date: "2026-12-13",
     cover: {
-      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
-      width: 1080,
-      height: 1350,
+      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb.webp",
+      srcEn: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb-en.webp",
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Grafika: 20 dolarów z cennika to cena na próbę, ile naprawdę kosztuje AI w firmie",
-        en: "Graphic: 20 dollars from the price list is a trial price, what AI really costs a company",
+        pl: "Napis: ile kosztuje AI w firmie, 1500 zł zamiast 20 dolarów",
+        en: "The words: what AI costs a company, 1500 PLN instead of 20 dollars",
       },
     },
     body: {
@@ -947,7 +961,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "6sbutNsnNws",
             title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
-            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/poster.webp",
           },
           {
             t: "h2",
@@ -1212,7 +1226,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "6sbutNsnNws",
             title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
-            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/poster-en.webp",
           },
           {
             t: "h2",
@@ -1474,11 +1488,12 @@ export const POSTS: Post[] = [
     date: "2026-12-11",
     cover: {
       src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+      srcEn: "/blog/nowosci-ze-swiata-ai-listopad-2026/thumb-en.webp",
       width: 1600,
       height: 900,
       alt: {
-        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026, z listą tematów z Polski i ze świata.",
-        en: "Episode title card: News from the world of AI, November 2026, with the list of Polish and world topics.",
+        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026.",
+        en: "Episode title card: News from the world of AI, November 2026.",
       },
     },
     body: {
@@ -1560,14 +1575,15 @@ export const POSTS: Post[] = [
     date: "2026-12-08",
     external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/ksef-bez-przepisywania/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/ksef-bez-przepisywania/thumb.webp",
+      credit: { pl: "Fot. Mikhail Nilov / Pexels", en: "Photo: Mikhail Nilov / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane, z napisem: Faktura z KSeF nie wymaga przepisywania.",
-        en: "A woman in glasses at a desk using a calculator and writing down figures, with the Polish title: an invoice from KSeF does not need retyping.",
+        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane.",
+        en: "A woman in glasses at a desk using a calculator and writing down figures.",
       },
     },
     body: {
@@ -1688,8 +1704,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
             alt: "Waga z szalkami za i przeciw obok rysunku pytania zamiast stwierdzenia: pytanie daje ocenę, nie zgodę.",
             caption: "Pytanie daje ocenę, stwierdzenie daje zgodę.",
-            width: 1600,
-            height: 900,
+            width: 1498,
+            height: 681,
           },
           {
             t: "h2",
@@ -1717,8 +1733,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
             alt: "Paragon z cytatem i adresem strony, pieczątka niesprawdzone i rysunek zgadywania pewnym tonem.",
             caption: "Cytat i adres strony zamiast pewnego tonu.",
-            width: 1600,
-            height: 900,
+            width: 1539,
+            height: 700,
           },
           {
             t: "h2",
@@ -1746,8 +1762,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
             alt: "Podkładka z listą: przy dwóch punktach dowód, przy trzecim pieczątka bez dowodu.",
             caption: "Punkt bez dowodu to punkt niesprawdzony.",
-            width: 1600,
-            height: 900,
+            width: 939,
+            height: 854,
           },
           {
             t: "h2",
@@ -1779,8 +1795,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
             alt: "Długi czat streszczony do skrótu i koperta z zasadami trzymanymi poza rozmową.",
             caption: "Zasady trzymane poza rozmową nie wypadają ze skrótu.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -1808,8 +1824,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
             alt: "Długa lista zadań podzielona na trzy ponumerowane porcje obok listy zrobionej tylko w połowie.",
             caption: "Porcje po kilka punktów i lista, którą ktoś prowadzi.",
-            width: 1600,
-            height: 900,
+            width: 1548,
+            height: 704,
           },
           {
             t: "h2",
@@ -1837,8 +1853,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
             alt: "Taśma filmowa z przekreślonymi wstawkami, kolorem i muzyką oraz dwie karty: zrobione w programie i zrobione w filmie.",
             caption: "„Zrobione” w programie to jeszcze nie „zrobione” w filmie.",
-            width: 1600,
-            height: 900,
+            width: 1518,
+            height: 690,
           },
           {
             t: "h2",
@@ -1862,8 +1878,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
             alt: "Chwast ścięty przy liściu z zakreślonym korzeniem obok zeszytu z zapisanymi bliznami po błędach AI.",
             caption: "Ścięty liść odrośnie, dopóki korzeń zostaje.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -1879,8 +1895,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
             alt: "Trzy rysunki: karta ze znakiem zapytania, paragon z ptaszkiem jako dowód i nowe okno czatu z lupą nad samą pracą.",
             caption: "Pytanie, dowód i świeże oko.",
-            width: 1600,
-            height: 900,
+            width: 1526,
+            height: 694,
           },
           {
             t: "p",
@@ -1895,8 +1911,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
             alt: "Pętla sprawdź i popraw z wyjściem po dwóch zielonych ptaszkach oraz wykres błędów spadający do zera.",
             caption: "Sprawdź, popraw, sprawdź znowu. Koniec po dwóch czystych rundach.",
-            width: 1600,
-            height: 900,
+            width: 1570,
+            height: 714,
           },
           {
             t: "h2",
@@ -1979,8 +1995,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
             alt: "Scales with pros and cons next to a question instead of a statement: a question gets an assessment, not agreement.",
             caption: "A question gets an assessment, a statement gets agreement.",
-            width: 1600,
-            height: 900,
+            width: 1498,
+            height: 681,
           },
           {
             t: "h2",
@@ -2008,8 +2024,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
             alt: "A receipt with a quote and a page address, an unverified stamp and a drawing of a confident guess.",
             caption: "A quote and an address instead of a confident tone.",
-            width: 1600,
-            height: 900,
+            width: 1539,
+            height: 700,
           },
           {
             t: "h2",
@@ -2037,8 +2053,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
             alt: "A clipboard list: proof next to two items, a no proof stamp on the third.",
             caption: "A point without proof is an unverified point.",
-            width: 1600,
-            height: 900,
+            width: 939,
+            height: 854,
           },
           {
             t: "h2",
@@ -2070,8 +2086,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
             alt: "A long chat squeezed into a summary and an envelope with rules kept outside the conversation.",
             caption: "Rules kept outside the conversation do not drop out of the summary.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -2095,8 +2111,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
             alt: "A long task list split into three numbered batches next to a list done only halfway.",
             caption: "Small batches and a list that someone keeps.",
-            width: 1600,
-            height: 900,
+            width: 1548,
+            height: 704,
           },
           {
             t: "h2",
@@ -2124,8 +2140,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
             alt: "A film strip with crossed out inserts, colour and music, and two cards: done in the program versus done in the film.",
             caption: "Done in the program is not yet done in the video.",
-            width: 1600,
-            height: 900,
+            width: 1518,
+            height: 690,
           },
           {
             t: "h2",
@@ -2149,8 +2165,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
             alt: "A weed cut at the leaf with its root circled, next to a notebook of scars left by AI mistakes.",
             caption: "A cut leaf grows back while the root stays.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -2166,8 +2182,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
             alt: "Three drawings: a card with a question mark, a receipt with a tick as proof and a fresh chat window with a magnifier over the work alone.",
             caption: "A question, proof and fresh eyes.",
-            width: 1600,
-            height: 900,
+            width: 1526,
+            height: 694,
           },
           {
             t: "p",
@@ -2182,8 +2198,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
             alt: "A check and fix loop with an exit after two green ticks, and a chart of errors falling to zero.",
             caption: "Check, fix, check again. Stop after two clean rounds.",
-            width: 1600,
-            height: 900,
+            width: 1570,
+            height: 714,
           },
           {
             t: "h2",
@@ -2222,14 +2238,15 @@ export const POSTS: Post[] = [
     date: "2026-11-30",
     external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/aplikacje-rozbierajace-zakazane/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/aplikacje-rozbierajace-zakazane/thumb.webp",
+      credit: { pl: "Fot. Dima Sh / Pexels", en: "Photo: Dima Sh / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie, z napisem: Aplikacje rozbierające ze zdjęć zakazane od 2 grudnia.",
-        en: "A teenage girl looking sadly at her phone by a window, with the Polish title: AI apps that undress people in photos banned from 2 December.",
+        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie.",
+        en: "A teenage girl looking sadly at her phone by a window.",
       },
     },
     body: {
@@ -2291,14 +2308,15 @@ export const POSTS: Post[] = [
     date: "2026-11-22",
     external: { url: DANE_KLIENTA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by MART PRODUCTION (Pexels id 7222858,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/dane-klienta-w-czacie-ai/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/dane-klienta-w-czacie-ai/thumb.webp",
+      credit: { pl: "Fot. MART PRODUCTION / Pexels", en: "Photo: MART PRODUCTION / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta w biurze czyta dokument przy stole, z napisem: Mail od klienta w czacie AI? Najpierw usuń nazwisko i numery.",
-        en: "A woman in an office reading a document at a table, with the Polish title: a client's email in a chat AI? Remove the name and numbers first.",
+        pl: "Kobieta w biurze czyta dokument przy stole.",
+        en: "A woman in an office reading a document at a table.",
       },
     },
     body: {
@@ -2361,16 +2379,26 @@ export const POSTS: Post[] = [
     external: { url: HALUCYNACJE_NSA, source: "toRzeszów.pl" },
     // the article's main picture is a Wikimedia Commons photo of the NSA building
     // by Adrian Grycuk, CC BY-SA 3.0 PL (vault file Makiety/siedziba-nsa-warszawa.jpg,
-    // pixel-matched to the portal image), with the title on it; the credit on the
-    // image names the licence and says it was modified, as CC BY-SA requires
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); the credit over the
+    // card names the licence and says it was modified, as CC BY-SA requires
     // (https://creativecommons.org/licenses/by-sa/3.0/pl/); nothing taken from the portal
     cover: {
-      src: "/blog/orzeczenia-ktore-mowily-co-innego/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/orzeczenia-ktore-mowily-co-innego/thumb.webp",
+      credit: {
+        pl: "Fot. Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, zmodyfikowano",
+        en: "Photo: Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, modified",
+      },
+      creditLinks: {
+        source:
+          "https://commons.wikimedia.org/wiki/File:Naczelny_S%C4%85d_Administracyjny_w_Warszawie_2020.jpg",
+        licence: "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+        licenceName: "CC BY-SA 3.0 PL",
+      },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Budynek Naczelnego Sądu Administracyjnego w Warszawie, z napisem: Orzeczenia w piśmie do NSA mówiły co innego. Sąd: to ślady AI.",
-        en: "The Supreme Administrative Court building in Warsaw, with the Polish title: the rulings cited in a brief said something else, the court calls it traces of AI.",
+        pl: "Budynek Naczelnego Sądu Administracyjnego w Warszawie.",
+        en: "The Supreme Administrative Court building in Warsaw.",
       },
     },
     body: {
@@ -2433,14 +2461,18 @@ export const POSTS: Post[] = [
     external: { url: CZAT_AGENT, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Nataliya Vaitkevich (laptop
     // file zdjecia/2026-11-07-czat-agent/hero.jpg, pixel-matched to the portal
-    // image), with the title on it; nothing taken from the portal
+    // image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/czat-ai-a-agent-ai/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/czat-ai-a-agent-ai/thumb.webp",
+      credit: {
+        pl: "Fot. Nataliya Vaitkevich / Pexels",
+        en: "Photo: Nataliya Vaitkevich / Pexels",
+      },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Młoda kobieta przy biurku pełnym dokumentów przepisuje dane do laptopa, z napisem: Czat AI odpowiada, agent AI wykonuje pracę.",
-        en: "A young woman at a desk full of documents typing data into a laptop, with the Polish title: a chat AI answers, an AI agent does the work.",
+        pl: "Młoda kobieta przy biurku pełnym dokumentów przepisuje dane do laptopa.",
+        en: "A young woman at a desk full of documents typing data into a laptop.",
       },
     },
     body: {
@@ -2500,6 +2532,7 @@ export const POSTS: Post[] = [
       // render/montaz/2026-11-04-v5/out/thumbnails/long_B), picked by Kamil's
       // request on 2026-11-15 because it names the post's three ideas
       src: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+      srcEn: "/blog/ai-gotowe-bez-dowodu/thumb-en.webp",
       width: 1280,
       height: 720,
       alt: {
@@ -2522,7 +2555,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "VeM1WTRy8nA",
             title: "3 pomysły, żeby AI nie mówiło „gotowe” bez dowodu",
-            poster: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+            poster: "/blog/ai-gotowe-bez-dowodu/poster.webp",
           },
           {
             t: "h2",
@@ -2550,8 +2583,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_raport.webp",
             alt: "Raport AI kończy się jednym z trzech słów: sprawdzone, niesprawdzone albo nie wyszło",
             caption: "Raport AI kończy się jednym z trzech słów",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 753,
           },
           {
             t: "h2",
@@ -2571,8 +2604,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_ksiazka.webp",
             alt: "Taśma redaktor, korektor, księgarnia: kto sprawdza tekst, zanim trafi do czytelnika",
             caption: "Autor, redaktor, korektor: tak kod przechodzi przez firmę",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2620,8 +2653,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_force.webp",
             alt: "Terminal pokazuje zablokowane polecenie git push --force i zalecenie zapisania nowej zmiany",
             caption: "Szlaban zatrzymuje nadpisanie historii i podpowiada nową zmianę",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 757,
           },
           {
             t: "p",
@@ -2645,8 +2678,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_faktura.webp",
             alt: "Faktura, na której po usunięciu profilu cicho podmieniła się nazwa sprzedawcy, i blokada tej podmiany",
             caption: "Cicha podmiana sprzedawcy na fakturze dostała własny szlaban",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 907,
           },
           {
             t: "p",
@@ -2674,8 +2707,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_mutacje.webp",
             alt: "Lista zmienionych plików z celowo wprowadzonymi usterkami i czerwonym znakiem, gdy testy ich nie łapią",
             caption: "Celowo zepsuty kod pokazuje, czy testy w ogóle coś łapią",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2698,8 +2731,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_slepi.webp",
             alt: "Cztery osobne kabiny recenzentów: kod, bezpieczeństwo, dane i działanie, każda widzi tylko zmianę",
             caption: "Każdy recenzent widzi tylko zmianę i swoje zadanie",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 747,
           },
           {
             t: "p",
@@ -2806,7 +2839,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "VeM1WTRy8nA",
             title: "3 ideas to stop AI from saying “done” without proof",
-            poster: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+            poster: "/blog/ai-gotowe-bez-dowodu/poster-en.webp",
           },
           {
             t: "h2",
@@ -2834,8 +2867,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_raport.webp",
             alt: "An AI report ends with one of three words: verified, unverified or failed, each with a note",
             caption: "An AI report ends with one of three words",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 753,
           },
           {
             t: "h2",
@@ -2855,8 +2888,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_ksiazka.webp",
             alt: "An editor, proofreader and bookshop line: who checks the text before it reaches the reader",
             caption: "Author, editor, proofreader: how code goes through a company",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2904,8 +2937,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_force.webp",
             alt: "A terminal showing the blocked git push --force command and the advice to record a new change",
             caption: "The barrier stops the history overwrite and suggests a new change",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 757,
           },
           {
             t: "p",
@@ -2929,8 +2962,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_faktura.webp",
             alt: "An invoice where the seller name was silently swapped after a profile was deleted, and the block on that swap",
             caption: "The silent seller swap on an invoice got its own barrier",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 907,
           },
           {
             t: "p",
@@ -2958,8 +2991,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_mutacje.webp",
             alt: "A list of changed files with deliberately injected defects and a red mark when tests miss them",
             caption: "Deliberately broken code shows whether the tests catch anything",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2982,8 +3015,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_slepi.webp",
             alt: "Four separate reviewer booths: code, security, data and behaviour, each seeing only the change",
             caption: "Each reviewer sees only the change and its own task",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 747,
           },
           {
             t: "p",
@@ -3087,14 +3120,15 @@ export const POSTS: Post[] = [
     external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
     // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
     // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
-    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    // same model, desk and receipts) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/ksef-najmniejsze-firmy/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/ksef-najmniejsze-firmy/thumb.webp",
+      credit: { pl: "Fot. Kaboompics.com / Pexels", en: "Photo: Kaboompics.com / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop, z napisem: Od 1 stycznia KSeF także dla najmniejszych firm.",
-        en: "A woman at a desk going through receipts next to a calculator and a laptop, with the Polish title: KSeF for the smallest firms from 1 January.",
+        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop.",
+        en: "A woman at a desk going through receipts next to a calculator and a laptop.",
       },
     },
     body: {
@@ -3157,11 +3191,12 @@ export const POSTS: Post[] = [
     // the video's own thumbnail (our design), copied locally, never hotlinked
     cover: {
       src: "/blog/95-procent-firm-bez-zwrotu-z-ai/cover.webp",
+      srcEn: "/blog/95-procent-firm-bez-zwrotu-z-ai/thumb-en.webp",
       width: 1280,
       height: 720,
       alt: {
         pl: "Kamil Jan mówi do kamery, obok napis: 95% firm bez zwrotu z AI, 3 zasady, które działają.",
-        en: "Kamil Jan talking to the camera next to the Polish caption: 95% of companies with no return from AI, 3 rules that work.",
+        en: "Kamil Jan talking to the camera next to the words: 95% of companies with no return from AI, 3 rules that work.",
       },
     },
     body: {
@@ -3490,14 +3525,15 @@ export const POSTS: Post[] = [
     external: { url: SZKOLY, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/szkoly/szkoly_a2.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/szkola-750-tys-na-cyberbezpieczenstwo/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/szkola-750-tys-na-cyberbezpieczenstwo/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Czworo nastolatków i nauczycielka w klasie pochylają się nad smartfonem, z napisem: Szkoła może dostać do 750 tys. zł na lekcje o cyberbezpieczeństwie.",
-        en: "Four teenagers and a teacher in a classroom leaning over a smartphone, with the Polish title: a school can get up to 750,000 PLN for cybersecurity lessons.",
+        pl: "Czworo nastolatków i nauczycielka w klasie pochylają się nad smartfonem.",
+        en: "Four teenagers and a teacher in a classroom leaning over a smartphone.",
       },
     },
     body: {
@@ -3560,14 +3596,15 @@ export const POSTS: Post[] = [
     external: { url: ANNA, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/anna/anna_a.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/anna-z-116-117-to-automat/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/anna-z-116-117-to-automat/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starsza kobieta w swetrze rozmawia przez telefon stacjonarny w przedpokoju, z napisem: Przed wizytą dzwoni Anna z 116 117. To automat.",
-        en: "An older woman in a cardigan talking on a landline phone in a hallway, with the Polish title: before a visit, Anna calls from 116 117, and it is a bot.",
+        pl: "Starsza kobieta w swetrze rozmawia przez telefon stacjonarny w przedpokoju.",
+        en: "An older woman in a cardigan talking on a landline phone in a hallway.",
       },
     },
     body: {
@@ -3627,14 +3664,15 @@ export const POSTS: Post[] = [
     date: "2026-10-13",
     external: { url: LEKARZ, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 39192328, Vitaly Gariev, Pexels licence
-    // allows changes), taken from Pexels, not from torzeszow.pl, with the title on it
+    // allows changes), taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt/thumb.webp",
+      credit: { pl: "Zdjęcie: Vitaly Gariev / Pexels", en: "Photo: Vitaly Gariev / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starszy lekarz w białym fartuchu ze stetoskopem pisze na klawiaturze, z napisem: Lekarz rodzinny sprawdzał diagnozę w ChatGPT.",
-        en: "An older doctor in a white coat with a stethoscope typing on a keyboard, with the Polish title: a family doctor checked a diagnosis in ChatGPT.",
+        pl: "Starszy lekarz w białym fartuchu ze stetoskopem pisze na klawiaturze.",
+        en: "An older doctor in a white coat with a stethoscope typing on a keyboard.",
       },
     },
     body: {
@@ -3695,14 +3733,15 @@ export const POSTS: Post[] = [
     external: { url: CZATBOT, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (vault file
     // czatbot-v6-miniatura-czlowiek-robot-AI.jpg), not a portal or agency
-    // photo, with the title on it
+    // photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Mężczyzna z telefonem przy uchu i robot ze słuchawkami przy biurku infolinii, z napisem: Czatbot musi powiedzieć, że nie jest człowiekiem.",
-        en: "A man on the phone and a robot with a headset at a call centre desk, with the Polish title: a chatbot must say it is not human.",
+        pl: "Mężczyzna z telefonem przy uchu i robot ze słuchawkami przy biurku infolinii.",
+        en: "A man on the phone and a robot with a headset at a call centre desk.",
       },
     },
     body: {
@@ -3761,14 +3800,15 @@ export const POSTS: Post[] = [
     date: "2026-10-01",
     external: { url: GLOS_WNUCZKA, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 7544758, Pexels licence allows changes),
-    // taken from Pexels, not from torzeszow.pl, with the title on it
+    // taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/oszusci-moga-podrobic-glos-wnuczka/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/oszusci-moga-podrobic-glos-wnuczka/thumb.webp",
+      credit: { pl: "Fot. SHVETS production / Pexels", en: "Photo: SHVETS production / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starsza kobieta z telefonem przy uchu i napis: Oszuści mogą podrobić głos wnuczka. Pomoże jedno rodzinne hasło.",
-        en: "An older woman with a phone at her ear and the Polish title: scammers can fake a grandchild's voice; one family password helps.",
+        pl: "Starsza kobieta z telefonem przy uchu.",
+        en: "An older woman with a phone at her ear.",
       },
     },
     body: {
@@ -3829,9 +3869,9 @@ export const POSTS: Post[] = [
     date: "2026-09-21",
     repo: "https://github.com/kamiljan11/claude-autoshutdown",
     cover: {
-      src: MONITOR.src,
-      width: MONITOR.width,
-      height: MONITOR.height,
+      src: "/blog/claude-autoshutdown/thumb.webp",
+      width: 1600,
+      height: 900,
       alt: {
         pl: "Okno Claude AutoShutdown: tabela sesji Claude i lista warunków wyłączenia komputera",
         en: "The Claude AutoShutdown window: a table of Claude sessions and the list of shutdown conditions",
@@ -4055,6 +4095,16 @@ export const POSTS: Post[] = [
     },
   },
 ];
+
+/** The /blog card picture in the reader's language. */
+export function coverSrc(post: Post, lang: Lang): string {
+  return lang === "en" ? (post.cover.srcEn ?? post.cover.src) : post.cover.src;
+}
+
+/** The 1200x630 picture a shared link shows (worded, so it reads without the page around it). */
+export function shareImage(slug: string): string {
+  return `/blog/${slug}/og.jpg`;
+}
 
 export function findPost(slug: string): Post | undefined {
   return POSTS.find((p) => p.slug === slug);
