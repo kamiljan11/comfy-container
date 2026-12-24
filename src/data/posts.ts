@@ -35,7 +35,7 @@ export type Post = {
   slug: string;
   /** ISO date, shown as the publication date */
   date: string;
-  /** ISO date of the last change a reader would notice; set it when you edit a published text */
+  /** ISO date of the last change of what the text says, when later than `date`; a shorter description is not one */
   updated?: string;
   /** slugs of posts on a close subject; the link shows on both pages (src/lib/blogSeo.ts) */
   related: string[];
@@ -929,7 +929,7 @@ export const POSTS: Post[] = [
         blocks: [
           {
             t: "p",
-            text: "In November 2026, after warnings of an attack from the air in south-east Poland, films of two Polish ministers spread online. The government said they were [deepfakes](/slowniczek/deepfake?lang=en): false films in which AI copies a face and a voice. In September a 58-year-old woman had a video call with a man in a police uniform, and the police say that was a deepfake too. She paid **50,000 PLN** (Polish zloty) into a machine that sells cryptocurrency, money that exists only on the internet. A real police officer, whom she went to later, asked the owner of the machine to block it, and the scammers got nothing.",
+            text: "In November 2026, after warnings of an attack from the air in south-east Poland, films of two Polish ministers spread online. The government said they were [deepfakes](/slowniczek/deepfake?lang=en): false films in which AI copies a face and a voice. In September a 58-year-old woman had a video call with a man in a police uniform, and the police say that was a deepfake too. She paid **50,000 PLN** (Polish zloty) into a machine that sells cryptocurrency, money that exists only on the internet. A real police officer, whom she went to later, asked the owner of the machine to block the money, and the scammers got nothing.",
           },
           {
             t: "p",

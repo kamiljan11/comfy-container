@@ -5,7 +5,7 @@
   "intent": "has seen or heard of false films made with AI and wants to know what to do today so as not to be cheated",
   "by": "Claude Opus 5.6, session blog gate",
   "overlap": {
-    "hash": "c3dedc7122300fe0c99622af8eee95cf2f882f456551b49a0236749fcc0a2b88",
+    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
     "date": "2026-12-24",
     "against": [
       {
@@ -116,7 +116,7 @@
     }
   ],
   "language": {
-    "hash": "c3dedc7122300fe0c99622af8eee95cf2f882f456551b49a0236749fcc0a2b88",
+    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
     "date": "2026-12-24",
     "pl": {
       "tells": {
@@ -245,13 +245,13 @@
       ]
     },
     "en": {
-      "by": "fresh Claude Sonnet agent without background, third reading",
+      "by": "fresh Claude Sonnet agent without background, fourth reading",
       "date": "2026-12-24",
       "parts": [
         "af87f33d27:10",
         "a8945ae064:7",
         "2ce7b1a583:5",
-        "5d8928dd95:28",
+        "f91c87c1df:30",
         "06537596e3:9",
         "74a8982ba2:5",
         "48149f9973:34",
@@ -261,90 +261,59 @@
         "f1573baf56:11",
         "b3695043c7:27",
         "40e673cf63:20",
-        "375af76a97:23",
+        "36f8f23a84:24",
         "5847b836ef:7",
         "1d66a924bd:20",
         "d564bbebe2:15",
         "865721997f:17",
         "ff48e1a578:13",
         "af280cc618:21",
-        "3fac37c088:17"
+        "ef7333e316:26"
       ],
-      "understood": "Scammers use AI to make fake films and video calls, such as fake Polish ministers and a fake police officer who got a woman to pay 50,000 PLN, which she did not lose in the end. If I live in Poland, I can lock my PESEL in the mObywatel app, forward suspicious texts to 8080, and hang up and call the bank or police back on the number from their website.",
-      "takeaway": "Scammers can fake faces and voices, even of police officers, so do not pay because of a video call, and hang up and call back on an official number.",
-      "terms": [
-        {
-          "term": "Deepfakes",
-          "why": "what they are, since the title and opening use the word and it is explained only further down",
-          "explained": "false films in which AI copies a face and a voice"
-        },
-        {
-          "term": "AI",
-          "why": "what it is, at the title and opening, where it is not yet spelled out",
-          "explained": "artificial intelligence (AI)"
-        },
-        {
-          "term": "toRzeszów.pl",
-          "why": "what kind of site it is, at the title and opening, before the later explanation",
-          "explained": "a news site about Rzeszów, a city in south-east Poland"
-        },
-        {
-          "term": "air alert",
-          "why": "what sort of alert it is and what danger it warned of, where it first appears",
-          "removed": true
-        },
-        {
-          "term": "PLN",
-          "why": "what currency it is, at the opening, where it is not yet explained",
-          "explained": "50,000 PLN (Polish zloty)"
-        }
-      ],
+      "understood": "Scammers and others use AI to make fake videos of real-looking people, such as two Polish ministers and a police officer, and one woman paid 50,000 PLN after such a video call but the money was blocked in time. If I lived in Poland, I could lock my PESEL in the mObywatel app, forward suspicious text messages to 8080, and hang up and call back on an official number when asked for money.",
+      "takeaway": "Videos and video calls can be faked with AI, so when someone asks for money, hang up and call the bank or police yourself on the number from their website.",
+      "terms": [],
       "stops": [
         {
-          "quote": "A real police officer, whom she went to later, asked the owner",
-          "why": "I doubted how money already turned into internet money could still be stopped",
-          "answer": "stays: the police say the owner of the machine blocked it"
-        },
-        {
-          "quote": "Hang up and call back on the number from the website",
-          "why": "hang up on whom, and in what situation, as no phone call is mentioned before it",
-          "answer": "added when: somebody asks you for money on a call"
-        },
-        {
-          "quote": "A bank then sees that nobody may get a loan in your name.",
-          "why": "unclear whether banks must check this and refuse, or only see it",
-          "answer": "stays: who has to check it is in the full article"
+          "quote": "asked the owner of the machine to block the money",
+          "why": "I doubted that money paid into cryptocurrency can be stopped like this, and it does not say whether she got it back.",
+          "answer": "stays: this is what the police said happened, told in the full article"
         },
         {
           "quote": "films of two Polish ministers spread online",
-          "why": "I never learn what the fake ministers said or why it mattered to me",
+          "why": "It does not say what the fake ministers said or wanted, so I could not tell how this was a danger to me.",
           "answer": "stays: a teaser, the full article tells it"
         },
         {
-          "quote": "and the police say that was a deepfake too",
-          "why": "I could not tell how a live video call can be faked, or how she could have noticed",
-          "answer": "stays: a post of its own for later"
+          "quote": "A bank then sees that nobody may get a loan",
+          "why": "I was not sure whether this stops only loans, and it does not seem to protect against the video call scam described above.",
+          "answer": "stays: who has to check the lock is in the full article"
         },
         {
-          "quote": "The article gives three levels of protection: ten minutes with your phone",
-          "why": "I get only three steps from the first level and nothing from the other two",
+          "quote": "In September a 58-year-old woman had a video call",
+          "why": "It comes after November 2026, so for a moment I did not know which September was meant.",
+          "answer": "stays: the same year, understood"
+        },
+        {
+          "quote": "half an hour at the computer, and steps to do with someone",
+          "why": "Two of the three levels are announced but nothing says what is in them.",
           "answer": "stays: a teaser on purpose, the levels are in the full article"
         }
       ],
       "next": [
         {
-          "phrase": "how to recognise a deepfake video call",
+          "phrase": "how to tell if a video call is a deepfake",
           "answer": "a post for later; the dictionary entry is linked"
         },
         {
-          "phrase": "how to lock PESEL in mObywatel",
-          "answer": "step by step in the full article, in Polish"
+          "phrase": "how to protect yourself from deepfake scams in my country",
+          "answer": "outside the subject: the teaser is about Poland and says so"
         }
       ]
     }
   },
   "seal": {
-    "hash": "c3dedc7122300fe0c99622af8eee95cf2f882f456551b49a0236749fcc0a2b88",
+    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
     "by": "Claude Opus 5.6, session blog gate",
     "date": "2026-12-24"
   }

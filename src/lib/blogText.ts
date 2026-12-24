@@ -82,8 +82,11 @@ export function editableText(post: Post, lang: Lang): string {
 
 /** Whether a text has the term as a word of its own: "AI" is not in "maila". */
 export function hasTerm(text: string, term: string): boolean {
-  const literal = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${literal}(?![\\p{L}\\p{N}])`, "iu").test(text);
+  const [t, wanted] = [text.toLowerCase(), term.toLowerCase()];
+  const inWord = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+  for (let at = t.indexOf(wanted); wanted && at >= 0; at = t.indexOf(wanted, at + 1))
+    if (!inWord(t[at - 1]) && !inWord(t[at + wanted.length])) return true;
+  return false;
 }
 
 /** The paragraphs that may explain a term: where it first stands, or, for a term of a picture or a heading, beside it. */

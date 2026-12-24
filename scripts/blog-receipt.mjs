@@ -3,7 +3,7 @@
 // tests refuse the post (src/data/posts.test.ts). The procedure, step by step: docs/BLOG.md.
 //
 //   npm run blog:receipt -- start <slug> --phrase "..." --intent "..." --by "..."
-//   npm run blog:receipt -- facts <slug> [file] [--by-hand <address>]...   quote | source | what it says
+//   npm run blog:receipt -- facts <slug> [file] [--by-hand <address>]... [--read-again]   quote | source | what it says
 //   npm run blog:receipt -- language <slug> [--keep pl:kind="why it stays"]...
 //   npm run blog:receipt -- prompt <slug> pl|en <file>     writes what a cold reader gets, nothing more
 //   npm run blog:receipt -- reader <slug> pl|en <answer> --read <prompt file> --by "..."
@@ -29,7 +29,6 @@ const load = (path) =>
 const { POSTS, findPost } = await load("../src/data/posts.ts");
 const {
   MAX_COPIED,
-  MAX_FACT_AGE_DAYS,
   MIN_PAGE_WORDS,
   MIN_SOURCE_WORDS,
   looseNumbers,
@@ -53,6 +52,7 @@ const CHECKER =
   join(homedir(), ".claude/skills/humanizer/scripts/humanizer_check.py");
 const LANGUAGE_TOOL = process.env.LANGUAGE_TOOL_CHECK ?? "";
 const FETCH_MS = 20_000;
+const CHECKER_MS = 120_000;
 
 class Stop extends Error {}
 /** The post is not ready: the caller has something to fix in the text or the notes. */
@@ -137,20 +137,18 @@ async function facts(post, [file], opts) {
       }
     }),
   );
+  // a line that did not change keeps its day, however old: only --read-again says somebody read it anew
   const readBefore = (row) =>
-    receipt.facts?.find(
-      (f) =>
-        f.quote === row.quote &&
-        f.source === row.source &&
-        f.says === row.says &&
-        Date.now() - Date.parse(f.read) < MAX_FACT_AGE_DAYS * 86_400_000,
-    )?.read;
-  const found = rows.map(({ quote, source, says, byHand, read }) => ({
+    opts["read-again"]
+      ? undefined
+      : receipt.facts?.find(
+          (f) => f.quote === row.quote && f.source === row.source && f.says === row.says,
+        )?.read;
+  const found = rows.map(({ quote, source, says, byHand }) => ({
     quote,
     source,
     says,
-    // the day somebody read the source: an address that answers, or the same line again, is not a reading
-    read: read ?? readBefore({ quote, source, says }) ?? today(),
+    read: readBefore({ quote, source, says }) ?? today(),
     ...(status.has(source) ? { status: status.get(source) } : {}),
     ...(byHand || opts["by-hand"]?.includes(source) ? { byHand: true } : {}),
   }));
@@ -170,7 +168,12 @@ function mistakes(file) {
     throw new Stop(
       `set LANGUAGE_TOOL_CHECK to the LanguageTool script (docs/BLOG.md); "${LANGUAGE_TOOL}" is not a file`,
     );
-  const out = JSON.parse(execFileSync("python3", [LANGUAGE_TOOL, file], { encoding: "utf8" }));
+  const out = JSON.parse(
+    execFileSync("python3", [LANGUAGE_TOOL, file], {
+      encoding: "utf8",
+      timeout: CHECKER_MS,
+    }),
+  );
   if (!Array.isArray(out.uwagi)) throw new Stop(`${LANGUAGE_TOOL} gave no list of remarks`);
   const hard = {};
   const examples = {};
@@ -195,7 +198,12 @@ function tells(text, lang) {
   try {
     const file = join(dir, "text.txt");
     writeFileSync(file, text);
-    const out = JSON.parse(execFileSync("python3", [CHECKER, file], { encoding: "utf8" }));
+    const out = JSON.parse(
+      execFileSync("python3", [CHECKER, file], {
+        encoding: "utf8",
+        timeout: CHECKER_MS,
+      }),
+    );
     if (typeof out.hard_tells !== "object" || !out.hard_tells)
       throw new Stop(`${CHECKER} gave no hard_tells: it changed, so its answer means nothing here`);
     const hard = { ...out.hard_tells };
@@ -373,6 +381,7 @@ try {
       intent: { type: "string" },
       by: { type: "string" },
       read: { type: "string" },
+      "read-again": { type: "boolean" },
       "by-hand": { type: "string", multiple: true },
       keep: { type: "string", multiple: true },
       text: { type: "string", multiple: true },

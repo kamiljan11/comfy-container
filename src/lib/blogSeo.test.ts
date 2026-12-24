@@ -90,10 +90,12 @@ it("internalLinks leaves out other sites and the post itself", () => {
 it("sitemapXml lists pages and posts with the day of the last change", () => {
   const xml = sitemapXml(
     [{ path: "/a&b", lastmod: "2026-01-02" }],
-    [post("p", { updated: "2026-12-09" })],
+    [post("p", { updated: "2026-12-09" }), post("soon", { date: "2026-12-30" })],
+    "2026-12-10",
   );
   expect(xml).toContain("<loc>https://kamiljan.com/a&amp;b</loc>\n    <lastmod>2026-01-02<");
-  // the list changes with its newest post
-  expect(xml).toContain("<loc>https://kamiljan.com/blog</loc>\n    <lastmod>2026-12-09<");
+  // a premiere to come is not a change of tomorrow, and the list is as new as its newest post
+  expect(xml).toContain("<loc>https://kamiljan.com/blog/soon</loc>\n    <lastmod>2026-12-10<");
+  expect(xml).toContain("<loc>https://kamiljan.com/blog</loc>\n    <lastmod>2026-12-10<");
   expect(xml).toContain("<loc>https://kamiljan.com/blog/p</loc>\n    <lastmod>2026-12-09<");
 });

@@ -134,7 +134,11 @@ describe("blog-receipt.mjs", () => {
       writeFileSync(path, JSON.stringify(old));
       expect(await step("facts")).toMatchObject({ code: 0 });
       expect(JSON.parse(readFileSync(path, "utf8")).facts[0].read).toBe("2026-01-02");
+      const readDay = () => JSON.parse(readFileSync(path, "utf8")).facts[0].read;
       expect(await step("facts", at("f200"))).toMatchObject({ code: 0 });
+      expect(readDay()).toBe("2026-01-02");
+      expect(await step("facts", "--read-again")).toMatchObject({ code: 0 });
+      expect(readDay()).not.toBe("2026-01-02");
 
       // language: a checker that changed is an error, a tell needs a reason
       const language = (checker: string, ...keep: string[]) =>

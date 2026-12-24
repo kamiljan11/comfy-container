@@ -339,7 +339,7 @@ describe("search results", () => {
   });
 
   it("the sitemap names every post once", () => {
-    const xml = sitemapXml(SITE_PAGES, POSTS);
+    const xml = sitemapXml(SITE_PAGES, POSTS, "2026-12-24");
     for (const p of POSTS) expect(xml.split(`<loc>${postUrl(p.slug)}</loc>`)).toHaveLength(2);
     // a static file would be served instead of the generated one
     expect(existsSync(join(process.cwd(), "public", "sitemap.xml"))).toBe(false);

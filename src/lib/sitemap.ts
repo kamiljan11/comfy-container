@@ -11,11 +11,14 @@ const escapeXml = (s: string): string =>
 export function sitemapXml(
   pages: readonly { path: string; lastmod: string }[],
   posts: readonly Post[],
+  today: string,
 ): string {
+  // a post may carry the day of a premiere that is still to come: the last change is never in the future
+  const changed = (p: Post) => (modified(p) < today ? modified(p) : today);
   const entries = [
     ...pages.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
-    { loc: `${SITE}/blog`, lastmod: posts.map(modified).sort().at(-1) ?? "" },
-    ...posts.map((p) => ({ loc: postUrl(p.slug), lastmod: modified(p) })),
+    { loc: `${SITE}/blog`, lastmod: posts.map(changed).sort().at(-1) ?? "" },
+    ...posts.map((p) => ({ loc: postUrl(p.slug), lastmod: changed(p) })),
   ];
   const urls = entries.map(
     (e) =>
