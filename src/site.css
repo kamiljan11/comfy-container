@@ -4987,10 +4987,10 @@ section {
   max-width: 100%;
   padding: 2px 8px;
   border-radius: 6px 0 0 0;
-  background: rgba(9, 14, 22, 0.72);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
   font-size: 11px;
   line-height: 1.5;
-  color: #e6edf3;
+  color: var(--text);
   pointer-events: none;
 }
 /* a post whose full text is on another site (ADR 0007) */
@@ -5144,6 +5144,24 @@ section {
 .post-fig a {
   display: block;
   cursor: zoom-in;
+}
+.blog-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* under the corner of a picture: a touch screen has no zoom cursor to say it opens */
+.post-zoom {
+  display: none;
+  justify-content: flex-end;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-2);
+}
+@media (hover: none) {
+  .post-zoom {
+    display: flex;
+  }
 }
 /* an upright card fits on a desktop screen whole */
 .post-fig-tall {

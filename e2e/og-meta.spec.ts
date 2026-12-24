@@ -129,3 +129,23 @@ test("the dictionary and each entry share their own 1200x630 card", async ({ req
     expect(jpegSize(await img.body()), name).toEqual([1200, 630]);
   }
 });
+
+test("a blog post shares its own 1200x630 picture, in both languages", async ({ request }) => {
+  for (const slug of [
+    "claude-autoshutdown",
+    "95-procent-firm-bez-zwrotu-z-ai",
+    "orzeczenia-ktore-mowily-co-innego",
+  ]) {
+    const url = `https://kamiljan.com/blog/${slug}/og.jpg`;
+    for (const path of [`/blog/${slug}?lang=pl`, `/blog/${slug}?lang=en`]) {
+      const html = await (await request.get(path)).text();
+      expect(html.match(/property="og:image"/g)?.length, path).toBe(1);
+      expect(meta(html, "og:image"), path).toBe(url);
+      expect(meta(html, "twitter:image"), path).toBe(url);
+    }
+    const img = await request.get(`/blog/${slug}/og.jpg`);
+    expect(img.status(), slug).toBe(200);
+    expect(img.headers()["content-type"], slug).toBe("image/jpeg");
+    expect(jpegSize(await img.body()), slug).toEqual([1200, 630]);
+  }
+});

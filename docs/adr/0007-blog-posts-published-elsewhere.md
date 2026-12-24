@@ -54,3 +54,6 @@ photo alone, 16:9 (`thumb.webp`), with its credit as text on the card
 (`cover.credit`). A card with words has a picture per language (`cover.srcEn`).
 The picture with the title is what a shared link shows (`og.jpg`, 1200:630).
 `posts.test.ts` checks the files, their sizes, the credits and `og.jpg`.
+The old titled `cover.webp` of those posts is removed (git history keeps it).
+A Creative Commons photo links its source and licence from the card
+(`cover.creditLinks`).

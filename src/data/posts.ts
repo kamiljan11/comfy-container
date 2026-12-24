@@ -46,6 +46,8 @@ export type Post = {
     alt: Record<Lang, string>;
     /** photo source or "AI-generated", written over the card as text */
     credit?: Record<Lang, string>;
+    /** for a licence that asks for them (CC): `licenceName` is the part of `credit` that links to it */
+    creditLinks?: { source: string; licence: string; licenceName: string };
   };
   body: Record<Lang, PostBody>;
 };
@@ -207,7 +209,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat z źródła, a obok kolumna "zgadza się / nie jestem pewien":',
+            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat ze źródła, a obok kolumna "zgadza się / nie jestem pewien":',
           },
           {
             t: "code",
@@ -869,7 +871,7 @@ export const POSTS: Post[] = [
     date: "2026-12-13",
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/deepfake-jak-sie-chronic/thumb.webp",
       credit: { pl: "Fot. Yan Krukau / Pexels", en: "Photo: Yan Krukau / Pexels" },
@@ -1486,11 +1488,12 @@ export const POSTS: Post[] = [
     date: "2026-12-11",
     cover: {
       src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+      srcEn: "/blog/nowosci-ze-swiata-ai-listopad-2026/thumb-en.webp",
       width: 1600,
       height: 900,
       alt: {
-        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026, z listą tematów z Polski i ze świata.",
-        en: "Episode title card: News from the world of AI, November 2026, with the list of Polish and world topics.",
+        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026.",
+        en: "Episode title card: News from the world of AI, November 2026.",
       },
     },
     body: {
@@ -1572,7 +1575,7 @@ export const POSTS: Post[] = [
     date: "2026-12-08",
     external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/ksef-bez-przepisywania/thumb.webp",
       credit: { pl: "Fot. Mikhail Nilov / Pexels", en: "Photo: Mikhail Nilov / Pexels" },
@@ -2235,7 +2238,7 @@ export const POSTS: Post[] = [
     date: "2026-11-30",
     external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/aplikacje-rozbierajace-zakazane/thumb.webp",
       credit: { pl: "Fot. Dima Sh / Pexels", en: "Photo: Dima Sh / Pexels" },
@@ -2305,7 +2308,7 @@ export const POSTS: Post[] = [
     date: "2026-11-22",
     external: { url: DANE_KLIENTA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by MART PRODUCTION (Pexels id 7222858,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/dane-klienta-w-czacie-ai/thumb.webp",
       credit: { pl: "Fot. MART PRODUCTION / Pexels", en: "Photo: MART PRODUCTION / Pexels" },
@@ -2376,14 +2379,20 @@ export const POSTS: Post[] = [
     external: { url: HALUCYNACJE_NSA, source: "toRzeszów.pl" },
     // the article's main picture is a Wikimedia Commons photo of the NSA building
     // by Adrian Grycuk, CC BY-SA 3.0 PL (vault file Makiety/siedziba-nsa-warszawa.jpg,
-    // pixel-matched to the portal image), with the title on it; the credit on the
-    // image names the licence and says it was modified, as CC BY-SA requires
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); the credit over the
+    // card names the licence and says it was modified, as CC BY-SA requires
     // (https://creativecommons.org/licenses/by-sa/3.0/pl/); nothing taken from the portal
     cover: {
       src: "/blog/orzeczenia-ktore-mowily-co-innego/thumb.webp",
       credit: {
         pl: "Fot. Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, zmodyfikowano",
         en: "Photo: Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, modified",
+      },
+      creditLinks: {
+        source:
+          "https://commons.wikimedia.org/wiki/File:Naczelny_S%C4%85d_Administracyjny_w_Warszawie_2020.jpg",
+        licence: "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+        licenceName: "CC BY-SA 3.0 PL",
       },
       width: 1600,
       height: 900,
@@ -2452,7 +2461,7 @@ export const POSTS: Post[] = [
     external: { url: CZAT_AGENT, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Nataliya Vaitkevich (laptop
     // file zdjecia/2026-11-07-czat-agent/hero.jpg, pixel-matched to the portal
-    // image), with the title on it; nothing taken from the portal
+    // image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/czat-ai-a-agent-ai/thumb.webp",
       credit: {
@@ -3111,7 +3120,7 @@ export const POSTS: Post[] = [
     external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
     // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
     // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
-    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    // same model, desk and receipts) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
       src: "/blog/ksef-najmniejsze-firmy/thumb.webp",
       credit: { pl: "Fot. Kaboompics.com / Pexels", en: "Photo: Kaboompics.com / Pexels" },
@@ -3182,11 +3191,12 @@ export const POSTS: Post[] = [
     // the video's own thumbnail (our design), copied locally, never hotlinked
     cover: {
       src: "/blog/95-procent-firm-bez-zwrotu-z-ai/cover.webp",
+      srcEn: "/blog/95-procent-firm-bez-zwrotu-z-ai/thumb-en.webp",
       width: 1280,
       height: 720,
       alt: {
         pl: "Kamil Jan mówi do kamery, obok napis: 95% firm bez zwrotu z AI, 3 zasady, które działają.",
-        en: "Kamil Jan talking to the camera next to the Polish caption: 95% of companies with no return from AI, 3 rules that work.",
+        en: "Kamil Jan talking to the camera next to the words: 95% of companies with no return from AI, 3 rules that work.",
       },
     },
     body: {
@@ -3515,7 +3525,7 @@ export const POSTS: Post[] = [
     external: { url: SZKOLY, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/szkoly/szkoly_a2.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
       src: "/blog/szkola-750-tys-na-cyberbezpieczenstwo/thumb.webp",
       credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
@@ -3586,7 +3596,7 @@ export const POSTS: Post[] = [
     external: { url: ANNA, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/anna/anna_a.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
       src: "/blog/anna-z-116-117-to-automat/thumb.webp",
       credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
@@ -3654,7 +3664,7 @@ export const POSTS: Post[] = [
     date: "2026-10-13",
     external: { url: LEKARZ, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 39192328, Vitaly Gariev, Pexels licence
-    // allows changes), taken from Pexels, not from torzeszow.pl, with the title on it
+    // allows changes), taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
       src: "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt/thumb.webp",
       credit: { pl: "Zdjęcie: Vitaly Gariev / Pexels", en: "Photo: Vitaly Gariev / Pexels" },
@@ -3723,7 +3733,7 @@ export const POSTS: Post[] = [
     external: { url: CZATBOT, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (vault file
     // czatbot-v6-miniatura-czlowiek-robot-AI.jpg), not a portal or agency
-    // photo, with the title on it
+    // photo (the title is drawn only on og.jpg)
     cover: {
       src: "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem/thumb.webp",
       credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
@@ -3790,7 +3800,7 @@ export const POSTS: Post[] = [
     date: "2026-10-01",
     external: { url: GLOS_WNUCZKA, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 7544758, Pexels licence allows changes),
-    // taken from Pexels, not from torzeszow.pl, with the title on it
+    // taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
       src: "/blog/oszusci-moga-podrobic-glos-wnuczka/thumb.webp",
       credit: { pl: "Fot. SHVETS production / Pexels", en: "Photo: SHVETS production / Pexels" },

@@ -193,3 +193,31 @@ describe("posts", () => {
     expect(findPost("claude-autoshutdown")?.repo).toContain("github.com/kamiljan11");
   });
 });
+
+describe("card pictures and their credits", () => {
+  it("coverSrc gives the English card where there is one, else the Polish one", () => {
+    for (const p of POSTS) {
+      expect(coverSrc(p, "pl"), p.slug).toBe(p.cover.src);
+      expect(coverSrc(p, "en"), p.slug).toBe(p.cover.srcEn ?? p.cover.src);
+    }
+  });
+
+  it("the cards with Polish words in them have an English picture of their own", () => {
+    for (const slug of ["95-procent-firm-bez-zwrotu-z-ai", "nowosci-ze-swiata-ai-listopad-2026"]) {
+      const p = findPost(slug);
+      expect(p && coverSrc(p, "en"), slug).toBe(`/blog/${slug}/thumb-en.webp`);
+    }
+  });
+
+  it("a Creative Commons photo links its source and its licence", () => {
+    const cc = POSTS.filter((p) => p.cover.credit?.pl.includes("CC "));
+    expect(cc.length).toBeGreaterThan(0);
+    for (const p of cc) {
+      const links = p.cover.creditLinks;
+      expect(links?.source, p.slug).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(links?.licence, p.slug).toMatch(/^https:\/\/creativecommons\.org\/licenses\//);
+      for (const lang of ["pl", "en"] as const)
+        expect(p.cover.credit?.[lang], p.slug).toContain(`, ${links?.licenceName}`);
+    }
+  });
+});

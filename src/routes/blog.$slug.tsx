@@ -187,6 +187,11 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
               loading="lazy"
               decoding="async"
             />
+            <span className="post-zoom" aria-hidden="true">
+              ⤢
+            </span>
+            {/* not inside the sign: that one is display:none where there is a mouse */}
+            <span className="sr-only">{COPY[lang].enlarge}</span>
           </a>
           <figcaption>{b.caption}</figcaption>
         </figure>
