@@ -9,6 +9,7 @@ import {
   bookShare,
   findInPages,
   findPlaces,
+  hashOf,
   headingLevel,
   minutes,
   pageSummary,
@@ -64,19 +65,6 @@ describe("readerPages", () => {
     const page = readerPages({ ...BOOK, key: "full" }, PLATES)[1];
     expect(page.plate).toEqual({ id: "sun", alt: "sun", blocks: [] });
   });
-});
-
-it("says the words of a drawing once: what the chapter repeats is left out", () => {
-  const pages = readerPages(short as Book, plates as Plates);
-  const words = (id: string) =>
-    pages
-      .find((x) => x.plate?.id === id)!
-      .plate!.blocks.flatMap(blockStrings)
-      .join("\n");
-  expect(words("practical")).not.toContain("Core Principles of Practical Spirituality");
-  expect(words("micro")).not.toContain("THE HOLY 5");
-  // the five roots stand nowhere else
-  expect(pages.find((x) => x.number === 1)?.plate?.blocks.length).toBeGreaterThan(1);
 });
 
 describe("bookShare", () => {
@@ -213,6 +201,38 @@ describe.each([
     const there = new Set(other.chapters.map((c) => c.id));
     const dead = all.filter((b) => b.kind === "link" && b.to && !there.has(b.to));
     expect(dead).toEqual([]);
+  });
+
+  it("leads from the contents and the exercises to a place there is", () => {
+    const last = pages.at(-1)!;
+    const places = [
+      ...last.exercises!.flatMap((g) => g.items.map((e) => ({ id: g.id, hash: hashOf(e) }))),
+      ...pages.slice(0, -1).flatMap((p) => p.sections?.map((s) => ({ id: p.id, ...s })) ?? []),
+    ];
+    expect(places.length).toBeGreaterThan(book.key === "full" ? 100 : 20);
+    for (const { id, hash } of places) {
+      const [, block, item] = /^b(\d+)(?:-(\d+))?$/.exec(hash)!;
+      const b = pages.find((p) => p.id === id)?.blocks[Number(block) - 1];
+      expect(b, `${id}#${hash}`).toBeDefined();
+      if (item) expect(b?.kind === "list" && b.entries && b.items[Number(item) - 1]).toBeTruthy();
+    }
+    expect(last.sections?.map((s) => s.title)).toEqual([
+      "Disclaimer",
+      "Exercises",
+      "Picture credits",
+      "About this edition",
+    ]);
+  });
+
+  it("has an imprint with year, edition, rights and pictures, and no promise about the price", () => {
+    const text = pages.at(-1)!.edition!.map(plainText).join("\n");
+    expect(text).toMatch(/First book edition, December 2026/);
+    expect(text).toMatch(/© 2026 Kamil Jan/);
+    expect(text).toMatch(/Picture credits/);
+    expect(text).not.toMatch(/always|forever|price/i);
+    // the other edition opens for reading, not as a file
+    const other = book.key === "short" ? "full" : "short";
+    expect(pages.at(-1)!.edition!.join("\n")).toContain(`](/ksiazki/${other})`);
   });
 
   it("has a summary for a search engine on every page", () => {

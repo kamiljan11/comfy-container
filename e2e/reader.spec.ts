@@ -2,16 +2,14 @@
 // device, nothing scrolls sideways, and every control is big enough for a thumb.
 import { readFileSync } from "node:fs";
 import { blockStrings, plainText, type Block, type Book } from "../src/lib/books/model";
-import { curlBook } from "../src/lib/reader/quotes";
 import { expect, newBoundedContext, test } from "./fixtures";
 
 const CHAPTER = "/ksiazki/short/what-is-the-essence-of-suffering";
 const LONGEST = "/ksiazki/full/develop-conscious-healthy-lifestyle";
 const PHONE = { width: 390, height: 844 };
 
-// the file has straight quotes, the page typographic ones
 const book = (key: string) =>
-  curlBook(JSON.parse(readFileSync(`src/data/books/${key}.json`, "utf8")) as Book);
+  JSON.parse(readFileSync(`src/data/books/${key}.json`, "utf8")) as Book;
 const squash = (s: string) => s.replace(/\s+/g, "");
 const wordsOf = (blocks: Block[]) => squash(blocks.flatMap(blockStrings).map(plainText).join(""));
 

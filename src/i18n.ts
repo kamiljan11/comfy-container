@@ -125,7 +125,7 @@ export const T: Record<Lang, SiteTranslation> = {
     engage: { label: "Work With Me" },
     beyond: {
       title: "Spirituality for everyday life",
-      lead: "A guide in two versions, short and full, for people looking for a spiritual path of their own, whatever they believe. It explains suffering, consciousness and happiness, then shows what to practise on an ordinary day. There is no religion or group to join.",
+      lead: "A guide in two versions, short and full, for people looking for a spiritual path of their own. It explains suffering, consciousness and happiness, then shows what to practise on an ordinary day. There is no religion or group to join.",
       facts: "In English, free. Read here right away, or take the EPUB or PDF with you.",
       author: "Who wrote it",
       body: "I'm Kamil Jan. I spent twelve years practising and studying spiritual, religious and philosophical traditions, and for the last six of them I was writing this guide. Two earlier books taught me how to write it. Today I build AI systems, which is what the rest of this site is about.",
@@ -297,7 +297,7 @@ export const T: Record<Lang, SiteTranslation> = {
     engage: { label: "Współpraca" },
     beyond: {
       title: "Duchowość na co dzień",
-      lead: "Przewodnik w dwóch wersjach, krótkiej i pełnej, dla osób, które szukają własnej drogi duchowej, niezależnie od tego, w co wierzą. Tłumaczy, skąd bierze się cierpienie, czym są świadomość i szczęście, a potem pokazuje, co ćwiczyć w zwykły dzień. Nie trzeba należeć do żadnej religii ani grupy.",
+      lead: "Przewodnik w dwóch wersjach, krótkiej i\u00a0pełnej, dla osób, które szukają własnej drogi duchowej. Tłumaczy, skąd bierze się cierpienie, czym są świadomość i\u00a0szczęście, i\u00a0pokazuje, co ćwiczyć w zwykły dzień. Nie trzeba należeć do żadnej religii ani grupy.",
       facts: "Po angielsku, bezpłatnie. Czytasz od razu tutaj albo pobierasz EPUB lub PDF.",
       author: "Kto to napisał",
       body: "Nazywam się Kamil Jan. Przez dwanaście lat praktykowałem i poznawałem tradycje duchowe, religijne i filozoficzne, a przez ostatnie sześć z nich pisałem ten przewodnik. Na dwóch wcześniejszych książkach nauczyłem się, jak go napisać. Dziś buduję systemy AI i o tym jest reszta tej strony.",

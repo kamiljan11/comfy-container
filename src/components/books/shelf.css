@@ -13,8 +13,10 @@
   line-height: 1.55;
   text-wrap: pretty;
 }
-.shelf-head {
+/* what the books are and the first "Read" fit on the first screen */
+.books-page .shelf-head {
   margin-bottom: 0;
+  padding-top: 0;
 }
 .shelf-facts {
   margin-top: 0.75rem;
@@ -184,7 +186,7 @@ html:has(.books-page) .nav-cta,
   padding: 4px calc(50vw - 50%) 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: calc(50vw - 50%);
+  scroll-padding-inline: max(16px, calc(50vw - 450px));
   list-style: none;
 }
 .shelf-inside li {
@@ -280,21 +282,27 @@ html:has(.books-page) .nav-cta,
   .books-page {
     padding-bottom: 80px;
   }
+  .books-page .container {
+    max-width: 1080px;
+  }
+  .shelf-head .svc-h1 {
+    font-size: 2.6rem;
+  }
   .books-page .flow-waves {
     top: 0;
     height: auto;
     -webkit-mask-image: linear-gradient(
       to right,
       #000,
-      transparent calc(50% - 470px),
-      transparent calc(50% + 470px),
+      transparent calc(50% - 560px),
+      transparent calc(50% + 560px),
       #000
     );
     mask-image: linear-gradient(
       to right,
       #000,
-      transparent calc(50% - 470px),
-      transparent calc(50% + 470px),
+      transparent calc(50% - 560px),
+      transparent calc(50% + 560px),
       #000
     );
   }

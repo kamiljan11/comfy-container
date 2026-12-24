@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { editionLines } from "../../lib/reader/imprint";
-import { CREDITS, EDITION, EXERCISES, type ReaderPage } from "../../lib/reader/pages";
-import type { ExerciseGroup } from "../../lib/reader/places";
+import type { ExerciseGroup } from "../../lib/books/matter";
+import { CREDITS, EDITION, EXERCISES, hashOf, type ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { Inline } from "./Inline";
 
@@ -26,9 +25,11 @@ export function AfterBook({ book, page }: { book: BookInfo; page: ReaderPage }) 
           <Lines lines={page.sources} />
         </Part>
       )}
-      <Part at={EDITION}>
-        <Lines lines={editionLines(book, !!page.sources)} />
-      </Part>
+      {page.edition && (
+        <Part at={EDITION}>
+          <Lines lines={page.edition} />
+        </Part>
+      )}
     </div>
   );
 }
@@ -58,14 +59,14 @@ function ExercisesOf({ group, book }: { group: ExerciseGroup; book: BookInfo }) 
   const list = (
     <ul className="rd-ex" role="list">
       {group.items.map((e) => (
-        <li key={e.hash}>
+        <li key={hashOf(e)}>
           <Link
             to="/ksiazki/$book/$chapter"
             params={{ book: book.key, chapter: group.id }}
-            hash={e.hash}
+            hash={hashOf(e)}
           >
             {e.title}
-            {e.note && <small>{e.note}</small>}
+            {e.kind && <small>{e.kind}</small>}
           </Link>
         </li>
       ))}

@@ -66,8 +66,8 @@ const COPY: Record<Lang, Copy> = {
     eyebrow: "KSIĄŻKI",
     editions: { short: "Wersja skrócona", full: "Pełny przewodnik" },
     forWhom: {
-      short: "Na początek: najważniejsze myśli, praktyki i pytania do przemyślenia.",
-      full: "Do powolnej pracy: te same tematy szerzej, z większą liczbą ćwiczeń i przykładów.",
+      short: "Na początek: najważniejsze myśli, praktyki i\u00a0pytania do przemyślenia.",
+      full: "Do powolnej pracy: te same tematy szerzej, z większą liczbą ćwiczeń i\u00a0przykładów.",
     },
     size: (edition, n, time) => `${edition} po angielsku: ${n} rozdziałów, ${time}`,
     startHere: "Zacznij od tej",

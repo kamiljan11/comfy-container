@@ -7,8 +7,22 @@ import {
   type Inline,
   type Part,
 } from "../books/model.ts";
-import { shownBlocks } from "../../../scripts/books/pdf/plate-words.mjs";
-import { exerciseGroups, sectionsOf, type ExerciseGroup, type Section } from "./places.ts";
+import { exercises, headings, type ExerciseGroup, type Place } from "../books/matter.ts";
+import { editionLines } from "./imprint.ts";
+
+/** A heading inside a page, for the contents. */
+export interface Section {
+  title: string;
+  /** Address on its page (hashOf). */
+  hash: string;
+}
+
+/** Address of a place on its page: "b12" = the twelfth block, "b3-12" = an entry of a long list. */
+export const hashOf = ({ block, item }: Pick<Place, "block" | "item">): string =>
+  item === undefined ? `b${block + 1}` : `b${block + 1}-${item + 1}`;
+
+const sectionsOf = (places: Place[]): Section[] =>
+  places.map((p) => ({ title: p.title, hash: hashOf(p) }));
 
 /** One address of the reader: a chapter, or the matter before and after the chapters. */
 export interface PageInfo {
@@ -40,8 +54,9 @@ export interface ReaderPage extends PageInfo {
   opensPart?: Part & { number: number };
   /** On the last page: where the pictures of the book come from. */
   sources?: Inline[];
-  /** On the last page: every exercise of the book, by chapter. */
+  /** On the last page: every exercise of the book, by chapter, and the imprint. */
   exercises?: ExerciseGroup[];
+  edition?: Inline[];
 }
 
 /** Headings of what stands after the book, in the language of the book; `hash` is their address. */
@@ -83,16 +98,20 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
     if (!blocks.length) return;
     const words = countWords(blocks);
     const page = { id, kind, title: "", short: "", number: null, part: null, words, blocks };
-    if (kind === "front") return void pages.push({ ...page, sections: sectionsOf(blocks, true) });
+    if (kind === "front") {
+      pages.push({ ...page, sections: sectionsOf(headings(book, "front")) });
+      return;
+    }
     const sources = pictureSources(book);
-    const exercises = exerciseGroups(pages);
+    const tasks = exercises(book);
     pages.push({
       ...page,
       ...(sources.length ? { sources } : {}),
-      ...(exercises.length ? { exercises } : {}),
+      ...(tasks.length ? { exercises: tasks } : {}),
+      edition: editionLines(book, sources.length > 0),
       sections: [
         { title: "Disclaimer", hash: "b1" },
-        ...(exercises.length ? [EXERCISES] : []),
+        ...(tasks.length ? [EXERCISES] : []),
         ...(sources.length ? [CREDITS] : []),
         EDITION,
       ],
@@ -104,15 +123,9 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
     const opens = c.part !== null && c.part !== part ? book.parts[c.part - 1] : undefined;
     if (c.part !== null) part = c.part;
     const found = c.plate ? plates[c.plate] : undefined;
-    // The slides belonged to the short book; the full one has the drawing with the title only. What the
-    // chapter says again in the same words is left out, by the list of the printed book.
-    const said = found && c.plate && book.key === "short";
-    const plate = found && {
-      ...found,
-      blocks: said ? shownBlocks(c.plate as string, found.blocks).shown : [],
-    };
-    // the short book has the same two headings in every chapter: one level is its map
-    const sections = book.key === "full" ? sectionsOf(c.blocks) : [];
+    // the slides belonged to the short book; the full one has the drawing with the title only
+    const plate = found && book.key === "full" ? { ...found, blocks: [] } : found;
+    const sections = sectionsOf(headings(book, c));
     pages.push({
       id: c.id,
       kind: "chapter",
