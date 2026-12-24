@@ -194,6 +194,7 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
       "/ksiazki/full",
       "/ksiazki/full/what-is-the-practical-pragmatic-spirituality",
       "/ksiazki/full/the-practical-spiritual-path",
+      "/ksiazki/full/after",
       LATER,
     ]) {
       await page.goto(path);

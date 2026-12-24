@@ -1045,10 +1045,10 @@ html:has(.rd) :is(a, button, label) * {
   border: 0;
 }
 .rd-toc .rd-toc-in a {
-  display: flex;
-  align-items: center;
+  /* one line is 44 px high with this air; a long word breaks instead of running out of the window */
+  display: block;
   min-height: 2.75rem;
-  padding: 0.25rem 0;
+  padding: 0.75rem 0;
   color: var(--rd-soft);
   font-size: 0.9375rem;
 }
@@ -1059,6 +1059,9 @@ html:has(.rd) :is(a, button, label) * {
   }
   .rd-toc-t {
     overflow-wrap: anywhere;
+  }
+  .rd-toc-in {
+    hyphens: auto;
   }
   .rd-toc-m {
     grid-column: 2;
