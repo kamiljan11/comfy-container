@@ -1,0 +1,115 @@
+import type { BookKey, Hit, ReaderPage } from "./pages";
+import { findInPages } from "./pages";
+import {
+  getBook,
+  getPage,
+  getWhole,
+  isBookKey,
+  searchBook,
+  type BookInfo,
+  type WholeBook,
+} from "./reader.functions";
+
+/** The book on the device (ADR 0019): once a chapter is open the whole book comes down in the background
+ *  (35 to 95 KB on the wire), so the next chapter, the contents and the search need no net. It stays in
+ *  memory for this visit and in the browser's cache for the next one. The server never fills this. */
+
+/** public/ksiazki-sw.js clears caches by the same beginning of the name. */
+const CACHE = "kjb-books-v1";
+const addressOf = (key: BookKey) => `/ksiazki/-/${key}.json`;
+
+const held = new Map<BookKey, WholeBook>();
+const coming = new Map<BookKey, Promise<WholeBook | null>>();
+
+const isWhole = (v: unknown): v is WholeBook =>
+  typeof v === "object" &&
+  v !== null &&
+  Array.isArray((v as WholeBook).pages) &&
+  Array.isArray((v as WholeBook).book?.pages);
+
+async function toDevice(key: BookKey, whole: WholeBook): Promise<void> {
+  try {
+    const cache = await caches.open(CACHE);
+    await cache.put(addressOf(key), new Response(JSON.stringify(whole)));
+  } catch (err) {
+    // no room or a private window: the book is still held for this visit
+    console.warn("[reader] could not keep the book on this device", err);
+  }
+}
+
+async function fromDevice(key: BookKey): Promise<WholeBook | null> {
+  try {
+    const kept: unknown = await (await caches.match(addressOf(key)))?.json();
+    return isWhole(kept) ? kept : null;
+  } catch {
+    return null; // blocked or damaged storage reads as "nothing kept"
+  }
+}
+
+/** Fetches the whole book once; without the net it takes the copy of an earlier visit. */
+export function holdBook(key: BookKey): Promise<WholeBook | null> {
+  const here = held.get(key);
+  if (here) return Promise.resolve(here);
+  const running = coming.get(key);
+  if (running) return running;
+  const job = getWhole({ data: { book: key } })
+    .then(async (whole) => {
+      if (whole) await toDevice(key, whole);
+      return whole;
+    })
+    .catch(() => fromDevice(key))
+    .then((whole) => {
+      if (whole) held.set(key, whole);
+      return whole;
+    })
+    .finally(() => coming.delete(key));
+  coming.set(key, job);
+  return job;
+}
+
+export function heldPage(key: string, id: string): { book: BookInfo; page: ReaderPage } | null {
+  const whole = isBookKey(key) ? held.get(key) : undefined;
+  const page = whole?.pages.find((p) => p.id === id);
+  return whole && page ? { book: whole.book, page } : null;
+}
+
+/** From the server, or, when it cannot be reached, from the device; throws when neither has it. */
+async function orHeld<T>(key: string, ask: () => Promise<T>, take: (w: WholeBook) => T | null) {
+  try {
+    return await ask();
+  } catch (err) {
+    const whole = typeof window !== "undefined" && isBookKey(key) ? await holdBook(key) : null;
+    const kept = whole && take(whole);
+    if (!kept) throw err;
+    return kept;
+  }
+}
+
+export async function openPage(key: string, id: string) {
+  return (
+    heldPage(key, id) ??
+    (await orHeld(
+      key,
+      () => getPage({ data: { book: key, id } }),
+      () => heldPage(key, id),
+    ))
+  );
+}
+
+export async function openBook(key: string): Promise<BookInfo | null> {
+  return orHeld(
+    key,
+    () => getBook({ data: { book: key } }),
+    (whole) => whole.book,
+  );
+}
+
+export async function searchHeld(key: BookKey, q: string): Promise<Hit[]> {
+  const whole = held.get(key);
+  if (whole) return findInPages(whole.pages, q);
+  return orHeld(
+    key,
+    () => searchBook({ data: { book: key, q } }),
+    (kept) => findInPages(kept.pages, q),
+  );
+}

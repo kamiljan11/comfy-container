@@ -144,10 +144,51 @@ export interface Hit {
 
 const AROUND = 48;
 
-/** Places where the book has `query`, in reading order, with a few words on both sides. */
+/** The text as a search sees it: no capitals, no accents ("samādhi" is found by "samadhi"), one kind of
+ *  apostrophe. `at` leads from a letter of it back to its place in the original. */
+export function fold(text: string): { text: string; at: number[] } {
+  let out = "";
+  const at: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    const plain =
+      c.charCodeAt(0) < 128 ? c : c.normalize("NFD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'");
+    for (const letter of plain.toLowerCase()) {
+      out += letter;
+      at.push(i);
+    }
+  }
+  at.push(text.length);
+  return { text: out, at };
+}
+
+/** Where `query` stands in `text`: as it was typed, or, when it does not, its words one by one. */
+export function findPlaces(text: string, query: string): { from: number; to: number }[] {
+  const folded = fold(text);
+  const asked = fold(query).text.trim().replace(/\s+/g, " ");
+  if (asked.length < 2) return [];
+  const words = asked.split(" ").filter((w) => w.length > 1);
+  const places: { from: number; to: number }[] = [];
+  for (const wanted of folded.text.includes(asked) ? [asked] : words) {
+    for (let i = folded.text.indexOf(wanted); i >= 0;) {
+      places.push({ from: folded.at[i], to: folded.at[i + wanted.length] });
+      i = folded.text.indexOf(wanted, i + wanted.length);
+    }
+  }
+  return places.sort((a, b) => a.from - b.from);
+}
+
+/** Places where the book has `query`, in reading order, with a few words on both sides. When the words
+ *  stand nowhere together, paragraphs that have all of them count. */
 export function findInPages(pages: ReaderPage[], query: string, max = 50): Hit[] {
-  const q = query.trim().toLowerCase();
-  if (q.length < 2) return [];
+  const asked = fold(query).text.trim().replace(/\s+/g, " ");
+  if (asked.length < 2) return [];
+  const together = find(pages, [asked], max);
+  const words = asked.split(" ").filter((w) => w.length > 1);
+  return together.length || words.length < 2 ? together : find(pages, words, max);
+}
+
+function find(pages: ReaderPage[], wanted: string[], max: number): Hit[] {
   const hits: Hit[] = [];
   for (const page of pages) {
     const texts = [
@@ -155,18 +196,20 @@ export function findInPages(pages: ReaderPage[], query: string, max = 50): Hit[]
       ...page.blocks.map(blockStrings),
     ];
     for (const [block, strings] of texts.entries()) {
+      const lines = strings.map((s) => plainText(s));
+      const all = fold(lines.join("\n")).text;
+      if (!wanted.every((w) => all.includes(w))) continue;
       // one line per block is enough to find the place
-      const text = strings.map(plainText).find((s) => s.toLowerCase().includes(q));
-      if (!text) continue;
-      const at = text.toLowerCase().indexOf(q);
+      const text = lines.find((s) => fold(s).text.includes(wanted[0])) ?? lines[0];
+      const { from: at, to: end } = findPlaces(text, wanted[0])[0];
       const from = Math.max(0, at - AROUND);
-      const to = at + q.length + AROUND;
+      const to = end + AROUND;
       hits.push({
         id: page.id,
         block,
         before: (from > 0 ? "…" : "") + text.slice(from, at),
-        hit: text.slice(at, at + q.length),
-        after: text.slice(at + q.length, to) + (to < text.length ? "…" : ""),
+        hit: text.slice(at, end),
+        after: text.slice(end, to) + (to < text.length ? "…" : ""),
       });
       if (hits.length >= max) return hits;
     }
@@ -201,9 +244,11 @@ const isSecondLevel = (b: Block): boolean =>
   b.kind === "h" ? b.level === 2 : b.kind === "list" ? !!b.title : HAS_HEADING.has(b.kind);
 
 /** Level a heading gets on the page. The model marks some small headings (3) that stand directly under
- *  the chapter's title (1); they keep their small look, but a screen reader must not miss a level. */
+ *  the chapter's title (1), and the entries of a long list are headings too; they keep their small look, but a screen reader must not miss a level. */
 export function headingLevel(blocks: Block[], index: number): 2 | 3 {
   const b = blocks[index];
-  if (b.kind !== "h" || b.level === 2) return 2;
+  const entries = b.kind === "list" && b.entries;
+  if (entries && b.title) return 3;
+  if (!entries && (b.kind !== "h" || b.level === 2)) return 2;
   return blocks.slice(0, index).some(isSecondLevel) ? 3 : 2;
 }

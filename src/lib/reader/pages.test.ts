@@ -8,6 +8,7 @@ import {
   bookOfFile,
   bookShare,
   findInPages,
+  findPlaces,
   headingLevel,
   minutes,
   pageSummary,
@@ -99,9 +100,42 @@ describe("findInPages", () => {
   it("finds the words that stand with a picture (block 0)", () => {
     expect(findInPages(pages, "eleven").map((h) => [h.id, h.block])).toEqual([["a", 0]]);
   });
+  it("does not mind accents, and shows the word as the book writes it", () => {
+    const plain = findInPages(readerPages(full as Book), "Samadhi");
+    expect(plain.length).toBeGreaterThan(0);
+    expect(findInPages(readerPages(full as Book), "samādhi")).toEqual(plain);
+    expect(plain.some((h) => /ā/.test(h.hit))).toBe(true);
+  });
+  it("takes paragraphs with all the words when the words stand nowhere together", () => {
+    const pages = readerPages(short as Book);
+    expect(findInPages(pages, "breathing").length).toBeGreaterThan(0);
+    expect(findInPages(pages, "exercise breathing suffering xyz")).toEqual([]);
+    const both = findInPages(pages, "consciousness suffering");
+    expect(both.length).toBeGreaterThan(0);
+    for (const h of both) expect(h.hit.toLowerCase()).toBe("consciousness");
+  });
   it("asks for two letters and stops at the limit", () => {
     expect(findInPages(pages, "e")).toEqual([]);
     expect(findInPages(readerPages(short as Book), "suffering", 7)).toHaveLength(7);
+  });
+});
+
+describe("findPlaces", () => {
+  const cut = (text: string, q: string) => findPlaces(text, q).map((p) => text.slice(p.from, p.to));
+  it("leads back to the letters of the original", () => {
+    expect(cut("Samādhi, then samadhi", "SAMADHI")).toEqual(["Samādhi", "samadhi"]);
+    expect(cut("you can’t", "can't")).toEqual(["can’t"]);
+  });
+  it("falls back to single words, in the order of the text", () => {
+    expect(cut("breath by breath, an exercise", "exercise  breath")).toEqual([
+      "breath",
+      "breath",
+      "exercise",
+    ]);
+  });
+  it("finds nothing for one letter or nothing", () => {
+    expect(findPlaces("a b", "a")).toEqual([]);
+    expect(findPlaces("a b", " ")).toEqual([]);
   });
 });
 
@@ -110,6 +144,16 @@ describe("headingLevel", () => {
   it("lifts a small heading that would skip a level under the title", () => {
     const blocks = [h(3), h(2), h(3)];
     expect(blocks.map((_, i) => headingLevel(blocks, i))).toEqual([2, 2, 3]);
+  });
+  it("puts the entries of a long list under its title, or under the heading before it", () => {
+    const list = (title?: string): Block => ({
+      ...{ kind: "list", role: "plain", entries: true, items: [{ head: "a", text: "b" }] },
+      ...(title ? { title } : {}),
+    });
+    expect(headingLevel([list("t")], 0)).toBe(3);
+    expect(headingLevel([list()], 0)).toBe(2);
+    expect(headingLevel([h(2), list()], 1)).toBe(3);
+    expect(headingLevel([p("x")], 0)).toBe(2);
   });
 });
 
