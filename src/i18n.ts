@@ -12,6 +12,8 @@ interface SiteTranslation {
     cta: string;
     ctaGhost: string;
     partner: string;
+    /** Under the number of tasks from src/data/workday.json; leads down to the chart. */
+    dayTeaser: string;
   };
   pains: { label: string; title: string; lead: string };
   // What sets Kamil apart from other engineers: business context and building only what pays off.
@@ -61,6 +63,7 @@ export const T: Record<Lang, SiteTranslation> = {
       ctaGhost: "See systems in production",
       partner:
         "Bigger builds run with CetusPro, a Rzeszów software house whose developers join when a project needs more people.",
+      dayTeaser: "tasks for AI agents in one day",
     },
     pains: {
       label: "Sound familiar?",
@@ -229,6 +232,7 @@ export const T: Record<Lang, SiteTranslation> = {
       ctaGhost: "Zobacz działające systemy",
       partner:
         "Większe wdrożenia realizuję z rzeszowskim software house'em CetusPro: jego developerzy dołączają, gdy projekt wymaga większego zespołu.",
+      dayTeaser: "zadań dla agentów AI w jeden dzień",
     },
     pains: {
       label: "Znasz to?",
