@@ -23,12 +23,24 @@ const DROP_SKEW_COOKIE = {
   continue: true,
 };
 
+// Vercel adds only HSTS by itself: these stop other sites from framing our pages and browsers from
+// guessing file types.
+const SECURITY_HEADERS = {
+  src: "/.*",
+  headers: {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+  },
+  continue: true,
+};
+
 // The wrapper's type lists only the Nitro options it sets itself (preset, output, cloudflare), but
 // it hands the whole object on to Nitro, which knows `vercel`. Hence the wider type here.
 const nitro: { preset?: string } & Record<string, unknown> = {
   vercel: {
     skewProtection: false,
-    config: { routes: [DROP_SKEW_COOKIE] },
+    config: { routes: [DROP_SKEW_COOKIE, SECURITY_HEADERS] },
   },
 };
 
