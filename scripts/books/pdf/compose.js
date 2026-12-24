@@ -479,11 +479,10 @@
         if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 0, 0));
         return rows;
       });
-      return {
-        before: 28,
-        after: 18,
-        rows: stack(titleRows(b, ctx), items, 15, 17, items.length < 4 ? NEVER : 260),
-      };
+      const rows = stack(titleRows(b, ctx), items, 15, 17, items.length < 4 ? NEVER : 260);
+      const whole = ++serial;
+      rows.forEach((r) => Object.assign(r, { whole, wholeKind: "definitions" }));
+      return { before: 28, after: 18, rows };
     },
     words: (b, ctx) => {
       // Short items: the same type and the same point as every list, in two columns that are
@@ -767,14 +766,14 @@
           `<span class="sig" aria-hidden="true" style="left:0;top:${at.toFixed(1)}px"><i class="rule soft" style="width:${PAGE.body}px"></i></span>`;
         if (!fromEdge) under += line(b.from - 20);
         if (!toEdge) under += line(b.to + 20);
-        marks.push({ id, plain: true });
+        marks.push({ id, plain: true, first: b.row === 0 && opens !== id });
         continue;
       }
       // A panel that goes on begins under the running head and ends above the page number.
       const top = fromEdge ? -14 : b.from - 24;
       const bottom = toEdge ? PAGE.height + 16 : Math.min(b.to + 24, PAGE.height + 16);
       under += `<i class="band" style="top:${top.toFixed(1)}px;height:${(bottom - top).toFixed(1)}px"></i>`;
-      marks.push({ id, plain: false });
+      marks.push({ id, plain: false, first: b.row === 0 && opens !== id });
     }
     return { html: under + html, fill: (y - sink) / PAGE.height, lines: report, bands: marks };
   }
@@ -826,6 +825,16 @@
           return own.slice(at + 1).reduce((sum, r) => sum + r.h, 0);
         })(),
         hyphenEnd: Boolean(to < rows.length && own.at(-1).parts.some((p) => p.line?.hyphen)),
+        // What check.mjs measures of the rules for bands, short lists and the foot of a page.
+        bandCut: Boolean(goesOn || opens) && set.bands.some((b) => !b.plain),
+        bandFirst: set.bands.some((b) => !b.plain && b.first),
+        cutWhole:
+          to < rows.length && rows[to].whole && rows[to].whole === rows[to - 1].whole
+            ? rows[to].wholeKind
+            : null,
+        midSentence:
+          to < rows.length && own.at(-1).parts.some((p) => p.line && !p.line.last && !p.raw),
+        restFirst: Boolean(own[0].rest),
       };
     });
   }

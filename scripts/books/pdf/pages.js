@@ -121,7 +121,11 @@
     const colW = (full - gutter) / 2;
     let y = y0;
     let html = "";
+    // The smallest type of the plate, and the smallest in the regular cut (for the printer's rule).
+    const least = { size: 99, light: 99 };
     const put = (t, st, at, o = {}) => {
+      least.size = Math.min(least.size, st.size);
+      if ((st.weight || 400) < 500 && !/\*\*/.test(t)) least.light = Math.min(least.light, st.size);
       const r = set(t, st, at, o);
       html += r.html;
       return r.y;
@@ -183,7 +187,7 @@
       }
       html += b.role === "steps" ? "</ol>" : "</ul>";
     });
-    return { html, y };
+    return { html, y, least };
   }
 
   /** The largest size at which the words end above `floor`; null when none does. */
@@ -248,6 +252,7 @@
         html: drawing + top.html + fit.html,
         foot: fit.y,
         scale: fit.k,
+        least: fit.least,
         words: wordsIn(words.slice(0, here)),
       },
     ];
@@ -266,6 +271,7 @@
         html: sky(ch.id.length * 311 + 7, 0, [20, 205]) + star.html + laid.html,
         foot: laid.y,
         scale: more.k,
+        least: laid.least,
         words: wordsIn(rest),
       });
     }

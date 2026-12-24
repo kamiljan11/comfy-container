@@ -10,8 +10,15 @@ export const RULES = {
   tightGap: 0.78,
   /** px that must stand under a heading before the page ends: two lines. */
   underHeading: 38,
-  /** A tinted panel of questions runs over this many pages at most. */
-  panelPages: 2,
+  /** A tinted panel of questions stands on one page: a page turn never cuts it. */
+  panelPages: 1,
+  /** Tinted panels on one page. */
+  panelsOnPage: 1,
+  /** A page that ends inside a sentence is full; less than this share is a page that looks finished. */
+  fullWhenCut: 0.9,
+  /** Light type on a night plate, in px: nothing under 10 pt, and nothing in the regular cut under 11 pt. */
+  plateType: 13.3,
+  plateTypeRegular: 14.6,
   /** No word of a plate ends nearer to the foot than 18 mm (page 210 mm; 96 px per inch). */
   plateFloor: ((210 - 18) * 96) / 25.4 + 0.5,
   /** Words on the opening page of a chapter, under its title. */
@@ -33,6 +40,10 @@ export function judge({ pages, missing, spaces = {} }) {
       fault(p, `words end ${Math.round(((793.7 - p.foot) * 25.4) / 96)} mm above the foot`);
     if (p.kind === "plate" && !p.second && p.words > RULES.plateWords)
       fault(p, `${p.words} words on the opening page`);
+    const pt = (px) => `${(px * 0.75).toFixed(1)} pt`;
+    if (p.least?.size < RULES.plateType) fault(p, `type of ${pt(p.least.size)} on a night plate`);
+    else if (p.least?.light < RULES.plateTypeRegular)
+      fault(p, `regular type of ${pt(p.least.light)} on a night plate`);
   }
   for (const p of text) {
     const limit = p.last ? RULES.minEndFill : RULES.minFill;
@@ -42,6 +53,14 @@ export function judge({ pages, missing, spaces = {} }) {
       fault(p, `only ${Math.round(p.afterHead)} px under a heading at the foot`);
     if (p.hyphenEnd) fault(p, "a word is broken over the page");
     if (p.smallAlone) fault(p, "a small picture alone on the page");
+    const tinted = (p.bands ?? []).filter((b) => !b.plain).length;
+    if (tinted > RULES.panelsOnPage) fault(p, `${tinted} tinted panels on one page`);
+    if (p.bandFirst) fault(p, "a panel of questions opens the page");
+    if (p.cutWhole) fault(p, `a short list is cut by the page turn (${p.cutWhole})`);
+    if (p.midSentence && !p.designed && p.fill < RULES.fullWhenCut)
+      fault(p, `ends inside a sentence, filled ${Math.round(p.fill * 100)} %`);
+    if (p.restFirst) fault(p, "an ornament opens the page");
+    if (p.last && p.closes && !p.closed) fault(p, "the chapter ends without its spiral");
     const lines = p.lines;
     let run = 0;
     lines.forEach((l, i) => {
