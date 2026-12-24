@@ -1,5 +1,6 @@
 import type { BookKey } from "../../lib/reader/pages";
 import { Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import {
   plainText,
   type Block,
@@ -21,10 +22,14 @@ export function BlockView({
   block,
   book,
   level,
+  plate = false,
 }: {
   block: Block;
   book: BookKey;
-  /** Level of a heading among its neighbours (headingLevel); its look follows the model. */
+  /** On the opening drawing: its labels come again in the chapter, so there they are no headings. */
+  plate?: boolean;
+  /** Level of a heading, or of the entries of a long list, among its neighbours (headingLevel); its look
+   *  follows the model. */
   level?: 2 | 3;
 }) {
   switch (block.kind) {
@@ -40,17 +45,17 @@ export function BlockView({
       const Tag = (level ?? block.level) === 2 ? "h2" : "h3";
       return (
         <Tag className={`rd-h rd-h${block.level}`}>
-          <Inline text={block.text} />
+          <Inline text={block.text} heading />
         </Tag>
       );
     }
     case "list":
-      return <ListView block={block} />;
+      return <ListView block={block} plate={plate} level={level} />;
     case "idea":
       return (
         <section className="rd-idea">
           <h2 className="rd-label">
-            <Inline text={block.title} />
+            <Inline text={block.title} heading />
           </h2>
           {block.text.map((t, i) => (
             <p key={i}>
@@ -76,7 +81,7 @@ export function BlockView({
       return (
         <section className="rd-practice">
           <h2 className="rd-practice-h">
-            <Inline text={block.title} />
+            <Inline text={block.title} heading />
           </h2>
           {block.when && (
             <p className="rd-when">
@@ -135,7 +140,7 @@ export function BlockView({
       return (
         <section className="rd-faq">
           <h2 className="rd-faq-q">
-            <Inline text={block.q} />
+            <Inline text={block.q} heading />
           </h2>
           <p>
             <Inline text={block.a} />
@@ -165,28 +170,44 @@ function readItem(item: ListItem, role: ListRole): { sign: MarkName | null; item
   return sign ? { sign, item: { ...item, text } } : { sign, item };
 }
 
-function ListView({ block }: { block: ListBlock }) {
+function ListView({
+  block,
+  plate,
+  level = 3,
+}: {
+  block: ListBlock;
+  plate: boolean;
+  level?: 2 | 3;
+}) {
   const List = block.role === "steps" ? "ol" : "ul";
+  const Title = plate ? "p" : "h2";
+  // in a long run of entries one can jump from name to name
+  const Head = block.entries ? (`h${level}` as const) : "strong";
   const isLong = (item: ListItem) => plainText(item.head ?? item.text).length > SHORT_WORD;
   const columns = block.items.filter(isLong).length * 3 <= block.items.length;
   return (
     <section className={`rd-list rd-${block.role}${columns ? " rd-columns" : ""}`}>
       {block.title && (
-        <h2 className="rd-label">
-          <Inline text={block.title} />
-        </h2>
+        <Title className="rd-label">
+          <Inline text={block.title} heading />
+        </Title>
       )}
       {/* role: Safari drops the list for a screen reader when the bullets are drawn by CSS */}
-      <List role="list">
+      <List
+        role="list"
+        {...(block.start
+          ? { start: block.start, style: { "--rd-from": block.start - 1 } as CSSProperties }
+          : {})}
+      >
         {block.items
           .map((item) => readItem(item, block.role))
           .map(({ sign, item }, i) => (
             <li key={i} className={itemClass(item, sign !== null, i === block.items.length - 1)}>
-              {sign && <Mark name={sign} />}
+              {sign && <Mark name={sign} silent={sign === "think"} />}
               {item.head && (
-                <strong className="rd-head">
+                <Head className="rd-head">
                   <Inline text={item.head} />
-                </strong>
+                </Head>
               )}
               {item.head && item.text ? " " : null}
               {item.text && (
@@ -215,7 +236,7 @@ function LinkView({ link, book }: { link: LinkBlock; book: BookKey }) {
         to="/ksiazki/$book/$chapter"
         params={{ book: otherBook(book), chapter: link.to }}
       >
-        <Inline text={link.text} />
+        <Inline text={link.text} inLink />
       </Link>
     );
   }
@@ -224,13 +245,13 @@ function LinkView({ link, book }: { link: LinkBlock; book: BookKey }) {
   if (whole) {
     return (
       <Link className="rd-link" to="/ksiazki/$book" params={{ book: whole }}>
-        <Inline text={link.text} />
+        <Inline text={link.text} inLink />
       </Link>
     );
   }
   return (
     <a className="rd-link" href={link.href} rel="noopener">
-      <Inline text={link.text} />
+      <Inline text={link.text} inLink />
     </a>
   );
 }

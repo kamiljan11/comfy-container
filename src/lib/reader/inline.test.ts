@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadingMark, parseInline } from "./inline";
+import { leadingMark, linkMail, parseInline } from "./inline";
 
 const text = (t: string) => ({ kind: "text", text: t });
 
@@ -52,5 +52,29 @@ describe("leadingMark", () => {
       "When you see [[write]], write",
     ]);
     expect(leadingMark("[[toString]] x")).toEqual([null, "[[toString]] x"]);
+  });
+});
+
+describe("linkMail", () => {
+  it("makes an address in plain text a link and keeps every letter", () => {
+    expect(linkMail(parseInline("write to *me at hello@kamiljan.com.*"))).toEqual([
+      { kind: "text", text: "write to " },
+      {
+        kind: "em",
+        children: [
+          { kind: "text", text: "me at " },
+          {
+            kind: "link",
+            href: "mailto:hello@kamiljan.com",
+            children: [{ kind: "text", text: "hello@kamiljan.com" }],
+          },
+          { kind: "text", text: "." },
+        ],
+      },
+    ]);
+  });
+  it("leaves a link of the author alone", () => {
+    const link = parseInline("[a@b.is](mailto:a@b.is)");
+    expect(linkMail(link)).toEqual(link);
   });
 });

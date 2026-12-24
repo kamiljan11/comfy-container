@@ -4,7 +4,8 @@ import { BookErrorBoundary } from "../components/BookErrorBoundary";
 import { CoverImage } from "../components/books/CoverImage";
 import shelfCss from "../components/books/shelf.css?url";
 import { FlowWaves } from "../components/FlowWaves";
-import { useLang } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
+import { ssrLangFor } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
 import { FILES, READER_COPY } from "../lib/reader/copy";
 import { minutes, type BookKey } from "../lib/reader/pages";
@@ -70,7 +71,8 @@ const COPY: Record<Lang, Copy> = {
     contents: "Spis treści",
     take: "Do pobrania",
     flip: "Przejrzyj strony wydania drukowanego",
-    flipLead: "Tak wygląda książka w pliku PDF, strona po stronie.",
+    flipLead:
+      "Tak wygląda książka w pliku PDF, strona po stronie. To są obrazy; ten sam tekst do czytania i słuchania otwiera „Czytaj” powyżej.",
     flipHint: "Przewracaj strony kliknięciem albo strzałkami na klawiaturze.",
     flipOpen: { short: "Pokaż wersję skróconą", full: "Pokaż pełny przewodnik" },
     loading: "Wczytuję książkę…",
@@ -87,7 +89,8 @@ const COPY: Record<Lang, Copy> = {
     contents: "Contents",
     take: "Download",
     flip: "Leaf through the printed edition",
-    flipLead: "This is how the book looks in the PDF, page by page.",
+    flipLead:
+      "This is how the book looks in the PDF, page by page. These are pictures; “Read” above opens the same text to read or to hear.",
     flipHint: "Turn pages with a click or the arrow keys.",
     flipOpen: { short: "Show the short version", full: "Show the complete guidebook" },
     loading: "Loading the book…",
@@ -95,19 +98,30 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string; locale: "pl_PL" | "en_US" }> = {
+  pl: {
+    title: "Książki | Simplified Practical Spirituality | Kamil Jan",
+    description:
+      "Dwie darmowe książki Kamila Jana: praktyczny przewodnik ponad tradycjami, w wersji skróconej i pełnej. Po angielsku, do czytania na telefonie albo do pobrania jako PDF i EPUB, bez zapisu na listę.",
+    locale: "pl_PL",
+  },
+  en: {
+    title: "Books | Simplified Practical Spirituality | Kamil Jan",
+    description:
+      "Two free books by Kamil Jan: a practical guidebook beyond traditions, short and complete. Read them on a phone or download the PDF and EPUB, without signing up.",
+    locale: "en_US",
+  },
+};
+
 export const Route = createFileRoute("/ksiazki")({
   loader: () => getShelf(),
   staleTime: Infinity,
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Książki | Simplified Practical Spirituality | Kamil Jan",
-        description:
-          "Dwie darmowe książki Kamila Jana: praktyczny przewodnik ponad tradycjami, w wersji skróconej i pełnej. Po angielsku, do czytania na telefonie albo do pobrania jako PDF i EPUB, bez zapisu na listę.",
-        url: "https://kamiljan.com/ksiazki",
-        locale: "pl_PL",
-      }),
-    ],
+  head: ({ match }) => ({
+    meta: pageMeta({
+      ...META[ssrLangFor("/ksiazki", match.search)],
+      url: "https://kamiljan.com/ksiazki",
+    }),
     links: [
       { rel: "stylesheet", href: shelfCss },
       { rel: "canonical", href: "https://kamiljan.com/ksiazki" },
@@ -118,14 +132,14 @@ export const Route = createFileRoute("/ksiazki")({
 
 function BooksPage() {
   const shelf = Route.useLoaderData();
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const b = T[lang].beyond;
   const c = COPY[lang];
 
   return (
     <div className="svc-page books-page">
       <FlowWaves />
-      <div className="container">
+      <main className="container">
         <header className="svc-head shelf-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
           <h1 className="svc-h1">{b.title}</h1>
@@ -138,7 +152,7 @@ function BooksPage() {
         <p className="svc-lead shelf-lead">{b.body}</p>
         <p className="shelf-note">{c.english}</p>
         <Flip lang={lang} />
-      </div>
+      </main>
     </div>
   );
 }

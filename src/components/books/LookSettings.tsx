@@ -8,6 +8,8 @@ import {
   type Prefs,
 } from "../../lib/reader/storage";
 
+const LAST = SIZE_STEPS.length - 1;
+
 /** Text size, colours, spacing, typeface. Everything changes at once behind the sheet. */
 export function LookSettings({
   t,
@@ -22,22 +24,28 @@ export function LookSettings({
 }) {
   const set = (change: Partial<Prefs>) => onChange({ ...prefs, ...change });
   return (
-    <div className="rd-look">
+    <div className="rd-look rd-sheet-scroll">
+      {/* at either end the button only stops working: one that is switched off loses the focus */}
       <div className="rd-size" role="group" aria-label={t.size}>
         <button
           type="button"
           aria-label={t.smaller}
-          disabled={prefs.size === 0}
-          onClick={() => set({ size: prefs.size - 1 })}
+          aria-disabled={prefs.size === 0}
+          onClick={() => set({ size: Math.max(0, prefs.size - 1) })}
         >
           <span aria-hidden="true">A</span>
         </button>
-        <output>{t.sizeNow(Math.round(SIZE_STEPS[prefs.size] * 100))}</output>
+        <output>
+          {t.sizeNow(
+            Math.round(SIZE_STEPS[prefs.size] * 100),
+            prefs.size === 0 ? "first" : prefs.size === LAST ? "last" : undefined,
+          )}
+        </output>
         <button
           type="button"
           aria-label={t.larger}
-          disabled={prefs.size === SIZE_STEPS.length - 1}
-          onClick={() => set({ size: prefs.size + 1 })}
+          aria-disabled={prefs.size === LAST}
+          onClick={() => set({ size: Math.min(LAST, prefs.size + 1) })}
         >
           <span aria-hidden="true">A</span>
         </button>

@@ -77,6 +77,24 @@ export function parseInline(src: Inline): InlineNode[] {
   return out;
 }
 
+const MAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+
+/** The same tree with every mail address in plain text made a link, for a page where it can be tapped. */
+export function linkMail(list: InlineNode[]): InlineNode[] {
+  return list.flatMap((n): InlineNode[] => {
+    if (n.kind === "em" || n.kind === "strong") return [{ ...n, children: linkMail(n.children) }];
+    if (n.kind !== "text") return [n];
+    // split() with one group: text and addresses take turns
+    return n.text
+      .split(MAIL)
+      .map((text, i): InlineNode => {
+        const plain: InlineNode = { kind: "text", text };
+        return i % 2 ? { kind: "link", href: `mailto:${text}`, children: [plain] } : plain;
+      })
+      .filter((x) => x.kind !== "text" || x.text !== "");
+  });
+}
+
 /** A sign that opens the text, and the text without it. */
 export function leadingMark(src: Inline): [MarkName | null, Inline] {
   const m = /^\s*\[\[([a-z]+)\]\]\s*/.exec(src);

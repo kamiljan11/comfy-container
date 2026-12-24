@@ -1,5 +1,5 @@
 import type { BookKey } from "../../lib/reader/pages";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   bookShare,
   minutes,
@@ -16,14 +16,13 @@ import {
   savePrefs,
   type Prefs,
 } from "../../lib/reader/storage";
+import { HAND, useBrowserLayoutEffect } from "./arrival";
 
 /** Blocks carry the ids b1, b2, ...; one whose top is above this line is being read. */
 const READING_LINE = 96;
 const SAVE_EVERY_MS = 600;
 /** A finger wobbles; the bar reacts only to a real move. */
 const BAR_MOVE_PX = 28;
-/** Signs that a person, not the page, moves the text. */
-const HAND = ["wheel", "touchstart", "keydown"] as const;
 
 function currentBlock(body: HTMLElement): number {
   let n = 0;
@@ -33,9 +32,6 @@ function currentBlock(body: HTMLElement): number {
   }
   return n;
 }
-
-/** React warns about a layout effect on the server, where there is nothing to lay out. */
-const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Look of the text, kept on the device. A change keeps the paragraph being read in its place. */
 export function useLook(root: RefObject<HTMLElement | null>, body?: RefObject<HTMLElement | null>) {
@@ -156,24 +152,11 @@ export function useReading(
     };
   }, [body, book, page, pages]);
 
-  // Arriving at #b12: the text faces load after the jump and move the paragraph, so once more.
-  useEffect(() => {
-    const target = /^#b\d+$/.test(window.location.hash)
-      ? document.getElementById(window.location.hash.slice(1))
-      : null;
-    if (!target) return;
-    let touched = false;
-    const stop = () => {
-      touched = true;
-    };
-    HAND.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
-    document.fonts.ready
-      .then(() => {
-        if (!touched) target.scrollIntoView({ block: "start", behavior: "instant" });
-      })
-      .catch((err: unknown) => console.warn("[reader] faces did not load", err));
-    return () => HAND.forEach((e) => window.removeEventListener(e, stop));
-  }, [page.id]);
+  /** The paragraph being read. */
+  const current = useCallback((): HTMLElement | undefined => {
+    const el = body.current;
+    return el ? (el.children[Math.max(0, currentBlock(el) - 1)] as HTMLElement) : undefined;
+  }, [body]);
 
-  return { ...state, bars, toggleBars, line };
+  return { ...state, bars, toggleBars, line, current };
 }

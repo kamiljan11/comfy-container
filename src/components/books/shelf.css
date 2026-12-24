@@ -1,6 +1,57 @@
 /* /ksiazki: two books on a shelf, in the colours of the site (site.css). Phone first. */
 .shelf-head .svc-h1 {
+  /* 9vw: with large letters in the browser the longest word still fits a phone */
+  font-size: min(clamp(1.9rem, 5.2vw, 3.1rem), 9vw);
   text-wrap: balance;
+}
+.shelf-head .svc-eyebrow {
+  font-size: 0.75rem;
+}
+.shelf-lead.svc-lead {
+  font-size: 1.0625rem;
+}
+.books-page :is(.books-tab, .books-reader-hint) {
+  font-size: 0.9375rem;
+}
+.books-page .books-reader-h {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+}
+
+/* the header and the backdrop of the site, quieter while somebody chooses a book */
+html:has(.books-page) .nav:not(.nav-sheet-open) {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+/* an open search lies over the header, not under it */
+html:has(.books-page) body[data-scroll-locked] > .nav {
+  z-index: 40;
+}
+html:has(.books-page) .nav-cta,
+.books-page .btn-primary {
+  background: #0e7490;
+  color: #fff;
+}
+.books-page .btn-primary:hover {
+  background: #155e75;
+}
+/* the waves come to rest: nothing moves behind a text for longer than five seconds */
+.books-page .flow-wave {
+  animation: shelf-wave 4.5s ease-out 1 both;
+}
+@keyframes shelf-wave {
+  from {
+    transform: translateX(-9%);
+  }
+}
+@media (forced-colors: active) {
+  .books-page :is(.btn-primary, .btn-ghost) {
+    border: 1px solid;
+  }
+  /* the three lines of the menu are backgrounds, which high contrast takes away */
+  html:has(.books-page) .hamburger span {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
 }
 .shelf {
   display: grid;
@@ -23,13 +74,13 @@
 .shelf-start {
   margin-bottom: 4px;
   color: var(--teal-2);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .shelf-title {
   color: var(--text);
   font-family: var(--font-head);
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
@@ -37,7 +88,7 @@
 .shelf-size {
   margin-top: 8px;
   color: var(--text-2);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 .shelf-actions {
@@ -49,9 +100,16 @@
 .shelf-actions .btn-primary,
 .shelf-actions .btn-ghost {
   flex: 1;
+  font-size: 0.9375rem;
   min-height: 48px;
   justify-content: center;
   text-align: center;
+}
+/* the second book is as open as the first */
+.shelf-actions .btn-ghost {
+  border-color: var(--teal-2);
+  color: var(--text);
+  font-weight: 600;
 }
 .shelf-link,
 .shelf-files a {
@@ -60,7 +118,7 @@
   gap: 0.35em;
   min-height: 44px;
   color: var(--teal-2);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .shelf-link {
   padding: 0 8px;
@@ -71,6 +129,8 @@
   list-style: none;
 }
 .shelf-files a {
+  align-items: baseline;
+  padding-block: 0.6rem;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
   text-underline-offset: 0.2em;
@@ -78,10 +138,29 @@
 .shelf-lead {
   margin-top: 48px;
 }
+/* large letters: the cover stands above its title, not beside it */
+.shelf {
+  container: shelf / inline-size;
+}
+@container shelf (max-width: 16rem) {
+  .shelf-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelf-cover {
+    width: 116px;
+  }
+  .shelf-actions {
+    flex-wrap: wrap;
+  }
+  .shelf-title {
+    font-size: min(1.25rem, 8.5vw);
+    overflow-wrap: anywhere;
+  }
+}
 .shelf-note {
   margin-top: 12px;
   color: var(--text-2);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .shelf-hidden {
   position: absolute;
@@ -97,7 +176,8 @@
 }
 @media (min-width: 900px) {
   .shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* side by side only while the letters leave room for two */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: 48px;
     margin-top: 40px;
   }
@@ -110,7 +190,7 @@
     grid-row: 1 / span 2;
   }
   .shelf-title {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .shelf-actions {
     grid-column: 2;

@@ -1,18 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useLang } from "../../hooks/useLang";
 import { FILES, READER_COPY } from "../../lib/reader/copy";
 import { minutes } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { loadPlace, LOOK_SCRIPT, placeHash, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
+import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
 
 /** Title page of one book: start or continue, the contents, the files to take away. */
 export function BookPage({ book }: { book: BookInfo }) {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const t = READER_COPY[lang];
   const root = useRef<HTMLDivElement>(null);
   const [prefs] = useLook(root);
@@ -64,7 +64,7 @@ export function BookPage({ book }: { book: BookInfo }) {
 
 /** "Continue" at the paragraph where the reader stopped, or "Start" on the first visit. */
 function GoOn({ book, place, first }: { book: BookInfo; place: Place | null; first: string }) {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const t = READER_COPY[lang];
   if (!place) {
     return (
@@ -91,7 +91,7 @@ function GoOn({ book, place, first }: { book: BookInfo; place: Place | null; fir
 }
 
 export function Files({ book }: { book: BookInfo["key"] }) {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const t = READER_COPY[lang];
   return (
     <ul className="rd-files" role="list">

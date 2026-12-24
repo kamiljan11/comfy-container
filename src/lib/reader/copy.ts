@@ -30,7 +30,7 @@ export interface ReaderCopy {
   size: string;
   smaller: string;
   larger: string;
-  sizeNow: (percent: number) => string;
+  sizeNow: (percent: number, end?: "first" | "last") => string;
   spacing: string;
   spacings: { tight: string; normal: string; loose: string };
   face: string;
@@ -48,6 +48,15 @@ export interface ReaderCopy {
   searchFor: string;
   found: (n: number) => string;
   searchFailed: string;
+  /** The answer to a tap the net could not serve. */
+  noNet: string;
+  opening: string;
+  /** "Aa" was tapped before the page could answer. */
+  early: string;
+  trouble: string;
+  troubleNet: string;
+  troubleOther: string;
+  retry: string;
 }
 
 const PARTS_EN = ["one", "two", "three", "four", "five", "six"];
@@ -90,7 +99,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     size: "Text size",
     smaller: "Smaller text",
     larger: "Larger text",
-    sizeNow: (p) => `${p}%`,
+    sizeNow: (p, end) => `${p}%${end ? (end === "last" ? ", the largest" : ", the smallest") : ""}`,
     spacing: "Line spacing",
     spacings: { tight: "Tight", normal: "Normal", loose: "Loose" },
     face: "Typeface",
@@ -107,7 +116,21 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     search: "Search",
     searchFor: "Find a word in the book",
     searchFailed: "The search did not answer. Try again in a moment.",
-    found: (n) => (n === 0 ? "Nothing found" : n === 1 ? "1 place" : `${n} places`),
+    noNet:
+      "No connection. Nothing is lost: read on here, or wait, and the page opens when the net is back.",
+    opening: "Opening…",
+    early: "One moment, the page is still loading.",
+    trouble: "This page did not open",
+    troubleNet:
+      "There is no connection. Your place in the book is kept, and the page opens by itself when the net is back.",
+    troubleOther: "Your place in the book is kept. Try again in a moment.",
+    retry: "Try again",
+    found: (n) =>
+      n === 0
+        ? "Nothing found. Try one word, or only its beginning."
+        : n === 1
+          ? "1 place"
+          : `${n} places`,
   },
   pl: {
     shelf: "Książki",
@@ -137,7 +160,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     size: "Wielkość tekstu",
     smaller: "Mniejszy tekst",
     larger: "Większy tekst",
-    sizeNow: (p) => `${p}%`,
+    sizeNow: (p, end) => `${p}%${end ? (end === "last" ? ", największy" : ", najmniejszy") : ""}`,
     spacing: "Odstępy między wierszami",
     spacings: { tight: "Ciasno", normal: "Zwykle", loose: "Luźno" },
     face: "Krój pisma",
@@ -154,7 +177,19 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     search: "Szukaj",
     searchFor: "Znajdź słowo w książce (po angielsku)",
     searchFailed: "Wyszukiwanie nie odpowiedziało. Spróbuj za chwilę.",
-    found: (n) => (n === 0 ? "Nic nie znaleziono" : `Znalezione miejsca: ${n}`),
+    noNet:
+      "Brak internetu. Nic nie zginęło: czytaj dalej tutaj albo poczekaj, a strona otworzy się, gdy sieć wróci.",
+    opening: "Otwieram…",
+    early: "Chwileczkę, strona jeszcze się wczytuje.",
+    trouble: "Ta strona się nie otworzyła",
+    troubleNet:
+      "Nie ma internetu. Miejsce w książce jest zapamiętane, a strona otworzy się sama, gdy sieć wróci.",
+    troubleOther: "Miejsce w książce jest zapamiętane. Spróbuj za chwilę.",
+    retry: "Spróbuj jeszcze raz",
+    found: (n) =>
+      n === 0
+        ? "Nic nie znaleziono. Spróbuj jednego słowa albo jego początku."
+        : `Znalezione miejsca: ${n}`,
   },
 };
 

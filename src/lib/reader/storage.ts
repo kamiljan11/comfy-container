@@ -99,6 +99,11 @@ export function applyPrefs(p: Prefs, root: HTMLElement): void {
  *  first child of that element, before any module; it copies only values parsePrefs would accept. */
 export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme))r.dataset.theme=p.theme;if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
 
+/** Answers a tap on "Aa" that comes before the page's own script (up to 20 s on a slow phone): a line says
+ *  that it is still loading, and the panel opens as soon as it can (Reader.tsx). Runs right after
+ *  LOOK_SCRIPT. */
+export const EARLY_SCRIPT = `(function(){var r=document.currentScript.parentElement;r.addEventListener("click",function(e){if(!("ready" in r.dataset)&&e.target.closest(".rd-tool-look"))r.dataset.wait="look"})})();`;
+
 /** Address of the paragraph to go back to; a place at the very start needs none. */
 export const placeHash = (p: Place | null): string | undefined =>
   p && p.block > 0 ? `b${p.block}` : undefined;

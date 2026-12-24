@@ -18,7 +18,13 @@ export interface BookInfo {
   pages: PageInfo[];
 }
 
-const isBookKey = (v: unknown): v is BookKey => v === "short" || v === "full";
+/** A whole book for a device that may lose the net (held.ts). */
+export interface WholeBook {
+  book: BookInfo;
+  pages: ReaderPage[];
+}
+
+export const isBookKey = (v: unknown): v is BookKey => v === "short" || v === "full";
 
 export function toBookInput(raw: unknown): { book: BookKey } | null {
   const book = (raw as { book?: unknown } | null)?.book;
@@ -61,6 +67,15 @@ export const getPage = createServerFn({ method: "GET" })
     const { info: book, pages } = await info(data.book);
     const page = pages.find((p) => p.id === data.id);
     return page ? { book, page } : null;
+  });
+
+/** Every chapter at once: the page asks for it when it has nothing else to do. */
+export const getWhole = createServerFn({ method: "GET" })
+  .inputValidator(toBookInput)
+  .handler(async ({ data }): Promise<WholeBook | null> => {
+    if (!data) return null;
+    const { info: book, pages } = await info(data.book);
+    return { book, pages };
   });
 
 export function toSearchInput(raw: unknown): { book: BookKey; q: string } | null {
