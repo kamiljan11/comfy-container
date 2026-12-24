@@ -6,8 +6,8 @@ import sharp from "sharp";
 
 const HERE = new URL(import.meta.url).pathname;
 const FIGURES = new URL("../../../public/books/figures/", import.meta.url).pathname;
-/** 109 x 132 mm, the largest a picture is set, at 300 dots per inch. Nothing is enlarged. */
-const LARGEST = { width: 1290, height: 1560, fit: "inside", withoutEnlargement: true };
+/** 109 x 140 mm, the largest a picture is set, at 300 dots per inch. Nothing is enlarged. */
+const LARGEST = { width: 1290, height: 1654, fit: "inside", withoutEnlargement: true };
 
 function blocksOf(book) {
   const all = [...book.front, ...book.chapters.flatMap((c) => c.blocks), ...book.back];

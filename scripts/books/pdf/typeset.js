@@ -391,7 +391,9 @@
       const { ws, ls } = fits ? { ws: 0, ls: 0 } : share(free, spaces, lineChars.length);
       lines.push({
         // A space where the author has one: not after a dash or a hyphen inside a word.
-        html: html(drawn, st) + (lastLine || tail === "hyphen" || tail === "dash" ? "" : " "),
+        html:
+          html(drawn, st, opts.ring) +
+          (lastLine || tail === "hyphen" || tail === "dash" ? "" : " "),
         text: lineChars.map((c) => c.ch).join(""),
         nat,
         ws,
@@ -411,10 +413,10 @@
   const esc = (s) =>
     s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  function html(chars, st) {
+  function html(chars, st, ring = false) {
     return runs(chars)
       .map((r) => {
-        if (r.mark) return markSvg(r.mark, st.size);
+        if (r.mark) return markSvg(r.mark, st.size, ring && r.mark.startsWith("think"));
         let t = esc(r.text);
         if (r.strong) t = `<strong>${t}</strong>`;
         if (r.em) t = `<em>${t}</em>`;
@@ -427,12 +429,19 @@
   /** The author's four signs, drawn by the plates person (public/books/plates/signs). */
   const signs = {};
   const useSigns = (files) => Object.assign(signs, files);
-  function markSvg(mark, size) {
+  function markSvg(mark, size, ring = false) {
     const s = (size * 1.12).toFixed(2);
     const name = mark.replace("~", "");
     const said = mark === name ? `role="img" aria-label="${SAID[name]}"` : `aria-hidden="true"`;
     const label = `class="sign" ${said} width="${s}" height="${s}"`;
-    return signs[name].trim().replace("<svg", `<svg ${label}`);
+    if (!ring) return signs[name].trim().replace("<svg", `<svg ${label}`);
+    // Inside a line of text the question sign stands in a ring: without it, it reads as a
+    // stray question mark after a full stop.
+    const inner = signs[name]
+      .trim()
+      .replace("<svg", '<svg style="color:inherit" x="5" y="4.2" width="14" height="14"');
+    const circle = '<circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/>';
+    return `<svg ${label} viewBox="0 0 24 24" stroke-width="1.1">${circle}${inner}</svg>`;
   }
 
   window.Typeset = {

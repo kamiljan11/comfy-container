@@ -22,7 +22,7 @@ const HYPHENS = "/usr/share/hyphen/hyph_en_US.dic";
 // fonts; the variable files would end up as Type 3 drawings.
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700" +
-  "&family=Literata:ital,opsz,wght@0,10,400;0,10,600;1,10,400;1,10,600";
+  "&family=Literata:ital,opsz,wght@0,10,400;0,10,500;0,10,600;1,10,400;1,10,600";
 const OLD_BROWSER =
   "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/534.57 (KHTML, like Gecko) Version/5.1.7 Safari/534.57.2";
 
@@ -51,7 +51,9 @@ function plateData(book, meta) {
     // The words of the old slides belong to the short book; the full book has the title alone.
     const own = shownBlocks(id, book.key === "short" ? (words[id]?.blocks ?? []) : []);
     if (book.key === "short") unmatched.push(...own.unmatched);
-    plates[id] = { url: svg ? pathToFileURL(svg).href : null, words: own.shown };
+    // Where a plate has both forms, the one that is not the opener can stand as a quiet page.
+    const rest = files.every((f) => existsSync(f)) ? pathToFileURL(files[1]).href : null;
+    plates[id] = { url: svg ? pathToFileURL(svg).href : null, rest, words: own.shown };
   }
   return { plates, unmatched };
 }
@@ -85,6 +87,7 @@ async function setBook(browser, key, { white, print }) {
     ornaments: drawings("ornaments"),
     figures: await figureFiles(book, OUT),
     otherPages: readJson(join(OUT, `${other}.pages.json`), {}),
+    watch: process.env.BOOK_ROWS,
   };
   const page = await browser.newPage();
   await page.route("https://fonts.googleapis.com/**", async (route) => {
@@ -109,8 +112,8 @@ async function setBook(browser, key, { white, print }) {
     await Promise.all(all.map((f) => f.load()));
     return all.filter((f) => f.status === "loaded").length;
   });
-  if (loaded < 10)
-    throw new Error(`Only ${loaded} of 10 font files loaded; without them the pages are wrong`);
+  if (loaded < 11)
+    throw new Error(`Only ${loaded} of 11 font files loaded; without them the pages are wrong`);
   for (const f of ["typeset.js", "compose.js", "pages.js"])
     await page.addScriptTag({ path: join(HERE, f) });
   const result = await page.evaluate(
@@ -133,6 +136,11 @@ async function setBook(browser, key, { white, print }) {
       outline: true,
       pageRanges,
     });
+  if (result.watched)
+    writeFileSync(
+      join(OUT, `${key}.rows.json`),
+      JSON.stringify(result.watched, null, 0).replace(/\},/g, "},\n"),
+    );
   const name = key === book.key ? meta.file : `${key}.pdf`;
   const info = { title: `${book.title}: ${book.edition}`, author: meta.author };
   const count = result.pages.length;

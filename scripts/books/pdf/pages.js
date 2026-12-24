@@ -15,9 +15,10 @@
     over: { ...NIGHT, size: 21, lh: 26, italic: true, weight: 500, cls: "d-gold" },
     chapter: { ...NIGHT, size: 37, lh: 40, cls: "d-cream" },
     chapterSmall: { ...NIGHT, size: 31, lh: 34, cls: "d-cream" },
-    plateText: { family: "Literata", size: 13.4, lh: 20, cls: "d-words" },
+    // Light type on the night ground is set in the medium cut: thin serifs fill in on paper.
+    plateText: { family: "Literata", size: 13.4, lh: 20, weight: 500, cls: "d-words" },
     plateCaps: { ...NIGHT, size: 13.5, lh: 20, weight: 600, track: 1.5, cls: "d-gold d-caps" },
-    plateItem: { family: "Literata", size: 12.2, lh: 17.5, bold: 600, cls: "d-words" },
+    plateItem: { family: "Literata", size: 13.4, lh: 19, weight: 500, bold: 600, cls: "d-words" },
     contents: { ...NIGHT, size: 37, lh: 42, cls: "d-title" },
   };
   const plain = (s) =>
@@ -114,9 +115,11 @@
   function plateWords(blocks, y0, k) {
     const x0 = PAGE.x;
     const full = PAGE.body;
-    const text = { ...DISPLAY.plateText, size: 13.4 * k, lh: 20 * k };
-    const item = { ...DISPLAY.plateItem, size: 12.2 * k, lh: 17.5 * k };
-    const caps = { ...DISPLAY.plateCaps, size: 13.5 * k, lh: 20 * k };
+    // Where the words are many, the lines stand closer; the type never falls under 10 pt.
+    const big = Math.max(1, k);
+    const text = { ...DISPLAY.plateText, size: 13.4 * big, lh: 20 * k };
+    const item = { ...DISPLAY.plateItem, size: 13.4 * big, lh: 19 * k };
+    const caps = { ...DISPLAY.plateCaps, size: 13.5 * big, lh: 20 * k };
     const gutter = 22;
     const colW = (full - gutter) / 2;
     let y = y0;
@@ -191,7 +194,7 @@
   }
 
   /** The largest size at which the words end above `floor`; null when none does. */
-  function fitWords(blocks, y0, floor, largest = 1, least = 0.92) {
+  function fitWords(blocks, y0, floor, largest = 1, least = 0.9) {
     for (let k = largest; k >= least - 0.001; k -= 0.01) {
       const r = plateWords(blocks, y0, k);
       if (r.y <= floor) return { ...r, k };
@@ -403,6 +406,8 @@
         return figures[id] || null;
       },
       target: (b) => (b.to && otherPages[b.to] ? `${b.href}#page=${otherPages[b.to]}` : b.href),
+      // BOOK_ROWS=<chapter id>: the rows of that chapter with their pens, for the typesetter.
+      watch: data.watch,
     };
     const plateOf = (id) => {
       const p = plates[id] || {};
@@ -571,6 +576,18 @@
         own[0].anchor = ch.id;
         own[0].display = true;
       }
+      // The pause in the middle of a long catalogue: a night page without words.
+      const pause = own.findIndex((p) => p.pause);
+      if (pause > 0) {
+        const quiet = art(plateOf(ch.plate).rest, ch.id.length * 131 + 5, 0);
+        own.splice(pause, 0, {
+          kind: "plate",
+          night: true,
+          rest: true,
+          chapter: ch.id,
+          html: quiet,
+        });
+      }
       pages.push(...own);
     }
     pages.push(...text(book.back, { head: bookTitle, chapter: "back" }));
@@ -629,6 +646,7 @@
     const spaces = alignRight();
     return {
       starts: Object.fromEntries(starts),
+      watched: ctx.watched,
       where,
       missing,
       spaces,

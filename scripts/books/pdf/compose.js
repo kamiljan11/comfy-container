@@ -30,6 +30,11 @@
     quote: { family: SHOW, size: 21, lh: 26, weight: 500, italic: true, bold: 600, cls: "t-quote" },
     opener: { family: SHOW, size: 35, lh: 40, weight: 600, cls: "t-opener" },
     num: { family: SHOW, size: 27, lh: 26, weight: 500, bold: 600, cls: "t-num" },
+    numSmall: { family: SHOW, size: 17, lh: 19, weight: 600, cls: "t-num-small" },
+    // What a thing does (a family of look-alike items): one size smaller, as one quiet block.
+    quiet: { family: TEXT, size: 12, lh: 17, cls: "t-quiet" },
+    // The name of a practice in a long catalogue.
+    entry: { family: SHOW, size: 21, lh: 24, weight: 700, cls: "t-entry" },
   };
 
   /** Ornaments of the book (public/books/plates/ornaments), centred on the measure. */
@@ -86,7 +91,8 @@
     const widest = (set) => Math.max(0, ...set.filter((l) => !l.last).map((l) => l.gap));
     if (!o.align && widest(lines) > 0.49) {
       // One paragraph in fifty has no calm way at this size; a change of 1-2 % that no eye sees finds one.
-      for (const k of [0.99, 1.01, 0.98, 1.015, 0.975, 1.02, 0.97, 1.025, 0.965, 1.03]) {
+      // Never larger: a paragraph that is set larger than its neighbours seems to shout.
+      for (const k of [0.99, 1.006, 0.985, 0.98, 1.012, 0.975, 0.97, 0.965, 0.96, 1.018, 1.025]) {
         const near = { ...st, size: st.size * k, fitted: true };
         const set = T.breakLines(src, near, { ...o, width: w });
         if (widest(set) < widest(lines) - 0.02) [lines, st] = [set, near];
@@ -102,9 +108,28 @@
         else if (lines[i - 1].hyphen) pen = 6000;
       }
       const at = i && hang ? x + hang : x;
-      return { h: st.lh, gap: 0, pen, parts: [linePart(line, st, path, at, w)], text: true };
+      const part = linePart(line, st, path, at, w);
+      return { h: st.lh, gap: 0, pen, parts: [part], text: true, inner: i > 0 };
     });
   }
+
+  const tallOf = (rows) => rows.reduce((sum, r) => sum + r.h + r.gap, 0);
+
+  /** k of n: the place of a heading in a family of look-alike sections. */
+  const dots = (k, n) => {
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const at = `cx="${4 + i * 12}" cy="4"`;
+      out +=
+        i === k - 1
+          ? `<circle ${at} r="3.3" style="fill:var(--gold-ink)"/>`
+          : `<circle ${at} r="2.7" fill="none" style="stroke:var(--gold-line)" stroke-width="0.9"/>`;
+    }
+    return `<svg width="${n * 12}" height="8" viewBox="0 0 ${n * 12} 8">${out}</svg>`;
+  };
+  /** An open ring before a practice: something to tick. */
+  const RING =
+    '<svg width="13" height="13" viewBox="0 0 13 13"><circle cx="6.5" cy="6.5" r="5.4" fill="none" style="stroke:var(--gold-line)" stroke-width="1"/></svg>';
 
   const join = (head, text) => {
     if (!head) return text;
@@ -127,11 +152,24 @@
 
   /** Blocks: before/after = white space, rows, keep = the next block must follow on the page. */
   const makers = {
-    lead: (b) => ({
-      before: 0,
-      after: 14,
-      rows: textRows(b.text, ST.lead, [el("p")], { align: "left" }),
-    }),
+    lead: (b) => {
+      const o = { align: "left" };
+      const whole = textRows(b.text, ST.lead, [el("p")], o);
+      if (whole.length <= 6) return { before: 0, after: 14, rows: whole };
+      // Half a page of large type is no lead: the first sentences carry the reader in (five
+      // lines at most), the rest of the author's paragraph follows as text.
+      const sentences = b.text.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [b.text];
+      let take = 1;
+      while (
+        take < sentences.length - 1 &&
+        textRows(sentences.slice(0, take + 1).join(""), ST.lead, [el("p")], o).length <= 5
+      )
+        take += 1;
+      const rows = textRows(sentences.slice(0, take).join("").trim(), ST.lead, [el("p")], o);
+      const rest = textRows(sentences.slice(take).join("").trim(), ST.body, [el("p")]);
+      rest[0].gap = 14;
+      return { before: 0, after: 0, rows: [...rows, ...rest], runsText: true };
+    },
     p: (b, ctx) => {
       const runsOn = ctx.prev === "p" || ctx.prev === "closing";
       if (b.verse) {
@@ -143,7 +181,34 @@
         if (!opens) rows[0].pen = 900;
         return { before: opens ? 10 : 3, after: 0, rows, runsOn: !opens && runsOn, loose: true };
       }
-      const rows = textRows(b.text, ST.body, [el("p")], { indent: runsOn ? 17 : 0 });
+      if (b.under) {
+        // It belongs to the item above it: the same indent and the same ragged lines.
+        const rows = textRows(b.text, ST.body, [el("p")], { x: b.under, align: "left" });
+        return { before: 7, after: 12, rows, loose: true };
+      }
+      if (b.key) {
+        // The key to the signs: each sign hangs in the margin at the size of a heading, and
+        // the author's sentence about it stands beside it.
+        const marks = [...b.text.matchAll(/\[\[(\w+)\]\]/g)].map((m) => m[1]);
+        const rows = textRows(b.text, ST.body, [el("p")], { x: 38, align: "left" });
+        rows.forEach((r, i) => i && (r.pen = NEVER));
+        marks.forEach((m, i) =>
+          rows[0].parts.unshift(
+            sign(`<b class="ask">${T.markSvg(`${m}~`, 19)}</b>`, i * 0, -1 + i * 24),
+          ),
+        );
+        const short = marks.length * 24 - rows.length * ST.body.lh;
+        if (short > 0) rows.at(-1).h += short;
+        return { before: 12, after: 2, rows, loose: true };
+      }
+      if (b.display) {
+        // A line of the author's questions that the text announces stands as a display line.
+        const o = { align: "center", x: 24, width: PAGE.body - 48, balance: true };
+        const rows = textRows(b.text, ST.quote, [el("p")], o);
+        rows.forEach((r, i) => i && (r.pen = NEVER));
+        return { before: 20, after: 22, rows };
+      }
+      const rows = textRows(b.text, ST.body, [el("p")], { indent: runsOn ? 17 : 0, ring: true });
       return { before: runsOn ? 0 : 10, after: 0, rows, runsOn };
     },
     opener: (b) => {
@@ -174,12 +239,23 @@
       rows: [{ h: 16, gap: 0, pen: 0, parts: [ornament("break")] }],
     }),
     h: (b) => {
-      const st = b.asks ? ST.label : b.level === 2 ? ST.h3 : ST.h4;
+      // The heads of a family stand a step larger than their level.
+      const large = b.level === 2 || Boolean(b.family);
+      const st = b.asks ? ST.label : large ? ST.h3 : ST.h4;
       const tag = el(b.top ? "h1" : b.level === 2 ? "h3" : "h4", "", idOf(b.anchor));
-      const rows = mark(textRows(b.text, st, [tag], { align: "left" }), b.anchor);
+      const text = b.exercise ? `${b.text} [[write~]]` : b.text;
+      const rows = mark(textRows(text, st, [tag], { align: "left" }), b.anchor);
       rows.forEach((r, i) => i && (r.pen = NEVER));
+      const over = (row, gap) => {
+        rows[0].gap = gap;
+        rows[0].pen = NEVER;
+        rows.unshift(row);
+      };
+      if (b.family) over({ h: 8, gap: 0, pen: 0, parts: [sign(dots(...b.family), 0, 0)] }, 9);
+      // An exercise opens as the sessions do: under a fine rule.
+      if (b.exercise) over({ h: 1, gap: 0, pen: 0, parts: [rule(PAGE.body, 0, 0, "soft")] }, 16);
       if (b.fresh) rows[0].fresh = true;
-      return { before: b.level === 2 ? 34 : 24, after: b.level === 2 ? 9 : 4, rows, keep: true };
+      return { before: large ? 34 : 24, after: large ? 9 : 4, rows, keep: true };
     },
     idea: (b) => {
       const long = b.text.join("").length > 430;
@@ -255,21 +331,21 @@
       }
       const size = pic ? figureSize(pic, b.small) : null;
       if (pic) {
-        const css = `width:${size.w.toFixed(1)}px;height:${size.h.toFixed(1)}px`;
-        rows.push({
-          h: size.h,
-          gap: 0,
-          pen: 0,
-          pic: { id: b.id, w: size.w, h: size.h, dots: pic.w },
-          parts: [
-            {
-              raw: `<img src="${pic.src}" alt="${T.esc(b.alt)}" style="${css}">`,
-              path: [wrap],
-              x: (PAGE.body - size.w) / 2,
-              y: 0,
-            },
-          ],
+        const drawn = (w, h) => ({
+          raw: `<img src="${pic.src}" alt="${T.esc(b.alt)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">`,
+          path: [wrap],
+          x: (PAGE.body - w) / 2,
+          y: 0,
         });
+        const row = { h: size.h, gap: 0, pen: 0, parts: [drawn(size.w, size.h)] };
+        row.pic = { id: b.id, w: size.w, h: size.h, dots: pic.w };
+        // The page may ask a picture to give a little of its height (to the sign that closes a chapter).
+        row.fit = (h) => {
+          const w = (size.w * h) / size.h;
+          Object.assign(row, { h, parts: [drawn(w, h)] });
+          Object.assign(row.pic, { w, h, gave: true });
+        };
+        rows.push(row);
       }
       if (cap.length) cap[0].gap = pic ? 10 : 0;
       rows.push(...cap);
@@ -328,24 +404,30 @@
   };
 
   /**
-   * Three sizes, by the shape and the sharpness of a picture: the full measure, 96 mm for an
-   * upright picture, 64 mm for a small one (under 880 dots wide it would blur when larger).
+   * A picture stands as large as its page and its sharpness allow: the full measure or the
+   * full height; 64 mm for a small scan (under 880 dots wide it would blur when larger).
    */
   const WIDE = PAGE.body;
-  const UPRIGHT = 96 * MM;
   const SMALL = 64 * MM;
+  /** A picture is never enlarged past this many of its own dots per inch. */
+  const DOTS = 220;
+  /** 140 mm: what a page holds above a caption of three lines and the sign that closes a chapter. */
+  const TALLEST = 140;
   function figureSize(pic, asked = false) {
     const small = asked || pic.w < 880;
-    const upright = pic.h > pic.w * 1.08;
-    let w = small ? SMALL : upright ? UPRIGHT : WIDE;
+    // As large as the page allows: the full measure, or the full height for an upright picture.
+    let w = small ? SMALL : Math.min(WIDE, (pic.w / DOTS) * 96);
     // `asked`: the greatest height in mm of a picture that is to stand with its text.
-    const most = (typeof asked === "number" ? asked : small ? 86 : 132) * MM;
+    const most = (typeof asked === "number" ? asked : small ? 86 : TALLEST) * MM;
     if ((pic.h / pic.w) * w > most) w = (most * pic.w) / pic.h;
-    return { w, h: (pic.h / pic.w) * w, small };
+    const h = (pic.h / pic.w) * w;
+    // A low picture would be lost on a page of its own: it stands under its text.
+    return { w, h, small: small || h < PAGE.height * 0.4 };
   }
 
   function listKind(b) {
     if (b.entries) return "catalogue";
+    if (b.look) return b.look;
     if (b.role !== "plain" && b.role !== "words") return b.role;
     const lengths = b.items.map((i) => T.parseInline(join(i.head, i.text)).length);
     const longest = Math.max(...lengths);
@@ -356,10 +438,11 @@
   }
 
   /** The author's line above a list; right under a heading it is a sentence, not a second heading. */
-  function titleRows(b, ctx, own = ST.h4) {
+  function titleRows(b, ctx, own = ST.h4, label = false) {
     if (!b.title) return [];
     // A whole sentence is no label: it is set as text, and the list follows after a breath.
-    const sentence = own === ST.h4 && (ctx.prev === "h" || T.parseInline(b.title).length > 46);
+    const sentence =
+      !label && own === ST.h4 && (ctx.prev === "h" || T.parseInline(b.title).length > 46);
     const tag = el(sentence ? "p" : b.top ? "h1" : "h4");
     const rows = textRows(b.title, sentence ? ST.body : own, [tag], { align: "left" });
     rows.forEach((r, i) => i && (r.pen = NEVER));
@@ -392,82 +475,131 @@
       const ul = el("ul", "catalogue");
       const items = b.items.map((it) => {
         const li = el("li", "", idOf(it.anchor));
+        const x = 24;
         const head = mark(
-          textRows(it.head, ST.h4, [ul, li, el("h5")], { align: "left" }),
+          textRows(it.head, ST.entry, [ul, li, el("h5")], { align: "left", x }),
           it.anchor,
         );
-        const text = textRows(it.text, ST.body, [ul, li, el("p")]);
+        const text = textRows(it.text, ST.body, [ul, li, el("p")], { x });
         head.forEach((r, i) => i && (r.pen = NEVER));
+        head[0].parts.unshift(sign(RING, 0, 6));
         text[0].pen = NEVER;
-        text[0].gap = 1;
-        if (it.note) text.push(...noteRows(it.note, [ul, li, el("p")], 0, text.length));
+        text[0].gap = 2;
+        if (it.note) text.push(...noteRows(it.note, [ul, li, el("p")], x, text.length));
         return [...head, ...text];
       });
-      // A small star after every eighth practice gives the eye a place to rest.
+      // A small star after every eighth practice gives the eye a place to rest; in the middle
+      // of a long catalogue the page ends, and the second half opens a page of its own.
+      const half = b.items.length >= 32 ? Math.round(b.items.length / 16) * 8 : -1;
       items.forEach((set, i) => {
-        if (i && i % 8 === 0) {
+        if (i && i === half) Object.assign(set[0], { fresh: true, pause: true });
+        else if (i && i % 8 === 0) {
           set.unshift({ h: 16, gap: 0, pen: 0, parts: [ornament("break")], rest: true });
           set[1].gap = 22;
           set[1].pen = NEVER;
         }
       });
-      const rows = stack(titleRows(b, ctx), items, 24, 10, 0);
-      rows.forEach((r) => r.rest && (r.gap = 30));
+      const rows = stack(titleRows(b, ctx), items, 22, 10, 0);
+      // The star stays under the practice it follows: it never opens a page.
+      rows.forEach((r) => r.rest && Object.assign(r, { gap: 30, pen: 5000 }));
       return { before: 22, after: 14, rows };
+    },
+    /** The same few aspects under every member of a family: one quiet block between two hairlines. */
+    aspects: (b, ctx) => {
+      const ul = el("ul", "aspects", idOf(b.anchor));
+      const items = b.items.map((it) => {
+        const li = el("li");
+        const said = join(it.head, it.text).replace(/^\*\*([^*]+)\*\*/, "*$1*");
+        const rows = textRows(said, ST.quiet, [ul, li], { ring: true });
+        if (it.note) rows.push(...textRows(it.note, ST.quiet, [ul, li, el("p")]));
+        return rows;
+      });
+      const rows = stack(titleRows(b, ctx), items, 5, 8);
+      const line = (y) => ({ ...rule(PAGE.body, 0, y, "hair"), notAtTop: y < 0 });
+      items[0][0].parts.unshift(line(-10));
+      rows.at(-1).parts.push(line(ST.quiet.lh + 9));
+      return { before: 22, after: 26, rows: mark(rows, b.anchor) };
     },
     plain: (b, ctx) => {
       const ul = el("ul", "", idOf(b.anchor));
       const items = b.items.map((it) => {
         const li = el("li");
-        const rows = textRows(join(it.head, it.text), ST.body, [ul, li], { x: 17, align: "left" });
+        // "Squats - legs (...), Lunges - legs (...)": a table set as a sentence. Each name
+        // opens a line, what belongs to it hangs under it.
+        const clauses = it.text.split(/(?<=,) (?=[A-Z][^,]*? - )/);
+        const table =
+          Boolean(it.head) && clauses.length > 1 && clauses.every((c) => c.includes(" - "));
+        const rows = table
+          ? [`**${it.head}**`, ...clauses].flatMap((t, k) => {
+              const set = textRows(t, ST.body, [ul, li], {
+                x: 17,
+                align: "left",
+                hang: k ? 14 : 0,
+              });
+              set.forEach((r, n) => (k || n) && (r.pen = n ? NEVER : k === 1 ? NEVER : 30));
+              return set;
+            })
+          : textRows(join(it.head, it.text), ST.body, [ul, li], {
+              x: 17,
+              align: "left",
+              ring: true,
+            });
         rows[0].parts.unshift(sign('<i class="dot"></i>', 3, 8.5));
+        // In a family the same few items come back in every member: each one stays whole.
+        if (b.unit) rows.forEach((r, k) => k && (r.pen = NEVER));
         if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 17, rows.length));
         return rows;
       });
       const title = titleRows(b, ctx);
-      const before = !b.title ? 12 : title.sentence ? 12 : 26;
+      const before = b.joined ? 7 : !b.title ? 12 : title.sentence ? 12 : 26;
       return {
         before,
         after: 12,
+        loose: Boolean(b.joined),
         rows: mark(stack(title, items, 7, title.sentence ? 9 : 6), b.anchor),
       };
     },
     questions: (b, ctx) => {
       const ul = el("ul", "questions", idOf(b.anchor));
-      const inset = 24;
-      const items = b.items.map((it) => {
-        const li = el("li");
-        const [, sign_, lead] = /^(?:\[\[(\w+~?)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
-        const rows = textRows(it.head ? join(lead, it.text) : lead, ST.question, [ul, li], {
-          x: inset,
-          align: "left",
+      // One sentence under a title that carries the signs needs no sign of its own.
+      const lone = b.items.length === 1 && /\[\[\w+~?\]\]/.test(b.title || "");
+      const inset = lone ? 0 : 24;
+      const build = (st) => {
+        const items = b.items.map((it) => {
+          const li = el("li");
+          const [, sign_, lead] = /^(?:\[\[(\w+~?)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
+          const rows = textRows(it.head ? join(lead, it.text) : lead, st, [ul, li], {
+            x: inset,
+            align: "left",
+          });
+          // One marker for every question: the author's sign where he set it, the same drawing
+          // (silent for a screen reader) where he did not.
+          const mark = sign_ || "think~";
+          const svg = `<b class="ask">${T.markSvg(mark, 13.5)}</b>`;
+          if (!lone)
+            rows[0].parts.unshift(
+              mark.endsWith("~") ? sign(svg, 0, 2.4) : { raw: svg, path: [ul, li], x: 0, y: 2.4 },
+            );
+          rows.forEach((r, i) => i && (r.pen = NEVER));
+          if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], inset, 0));
+          return rows;
         });
-        // One marker for every question: the author's sign where he set it, the same drawing
-        // (silent for a screen reader) where he did not.
-        const mark = sign_ || "think~";
-        const svg = `<b class="ask">${T.markSvg(mark, 13.5)}</b>`;
-        rows[0].parts.unshift(
-          mark.endsWith("~") ? sign(svg, 0, 2.4) : { raw: svg, path: [ul, li], x: 0, y: 2.4 },
-        );
-        rows.forEach((r, i) => i && (r.pen = NEVER));
-        if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], inset, 0));
-        return rows;
-      });
-      const rows = stack(
-        titleRows(b, ctx, ST.label),
-        items,
-        11,
-        10,
-        items.length < 4 ? NEVER : 1400,
-      );
-      const tall = rows.reduce((sum, r) => sum + r.h + r.gap, 0);
-      // A long set would be a coloured page and no panel: it stands on paper between two rules.
-      const plain = tall > PAGE.height * 0.8;
+        return stack(titleRows(b, ctx, ST.label), items, 11, 10, items.length < 4 ? NEVER : 1400);
+      };
+      let rows = build(ST.question);
+      // A long set would be a coloured page and no panel: it stands on paper between two rules,
+      // and upright, because sixty lines of italic tire the eye.
+      const plain = !b.prompt && tallOf(rows) > PAGE.height * 0.8;
+      if (plain) rows = build(ST.body);
+      // The question that opens a section is a line with its sign; the tint belongs to the
+      // panel that closes it.
+      if (b.prompt) return { before: 18, after: 18, rows: mark(rows, b.anchor) };
       const band = ++serial;
-      rows.forEach((r) => {
+      rows.forEach((r, i) => {
         r.band = band;
         r.plainBand = plain;
-        if (!plain) r.pen = Math.max(r.pen, tall < PAGE.height * 0.45 ? 900 : 340);
+        // A panel is never cut by a page turn.
+        if (!plain && i) r.pen = NEVER;
       });
       return { before: plain ? 40 : 48, after: plain ? 44 : 52, rows: mark(rows, b.anchor) };
     },
@@ -480,7 +612,15 @@
         if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 0, 0));
         return rows;
       });
-      const rows = stack(titleRows(b, ctx), items, 15, 17, items.length < 4 ? NEVER : 260);
+      const rows = stack(
+        titleRows(b, ctx, ST.h4, true),
+        items,
+        15,
+        17,
+        items.length < 4 ? NEVER : 260,
+      );
+      // A handful of definitions is taken in at a glance: it stays on one page.
+      if (tallOf(rows) < PAGE.height * 0.72) rows.forEach((r, i) => i && (r.pen = NEVER));
       const whole = ++serial;
       rows.forEach((r) => Object.assign(r, { whole, wholeKind: "definitions" }));
       return { before: 28, after: 18, rows };
@@ -532,7 +672,10 @@
     },
     steps: (b, ctx) => {
       const ol = el("ol", "steps", idOf(b.anchor));
-      const x = 34;
+      // The big numerals belong to steps one can take; a few bare lines get small ones.
+      const bareLines = b.items.every((it) => !it.head && !it.note && it.text.length < 70);
+      const x = bareLines ? 24 : 34;
+      const numeral = bareLines ? ST.numSmall : ST.num;
       const from = (b.start ?? 1) - 1;
       const items = b.items.map((it, i) => {
         const li = el("li", "", ` value="${from + i + 1}"`);
@@ -545,14 +688,16 @@
           rows.push(...textRows(it.text, ST.body, [ol, li, el("p")], { x, align: "left" }));
         if (it.note) rows.push(...noteRows(it.note, [ol, li, el("p")], x, rows.length));
         rows.forEach((r, k) => k > 0 && k < 3 && (r.pen = NEVER));
-        const n = T.breakLines(String(from + i + 1), ST.num, { width: 26, align: "left" })[0];
+        const n = T.breakLines(String(from + i + 1), numeral, { width: 26, align: "left" })[0];
         // `code` has no other use in the books; tags.mjs makes it the label of the item.
-        rows[0].parts.unshift(linePart(n, ST.num, [ol, li, el("code")], 0, 26, -5));
+        const up = bareLines ? 0.5 : -5;
+        rows[0].parts.unshift(linePart(n, numeral, [ol, li, el("code")], 0, 26, up));
         return rows;
       });
       const title = titleRows(b, ctx);
       const before = !b.title ? 14 : title.sentence ? 12 : 26;
-      return { before, after: 14, rows: mark(stack(title, items, 11, 12), b.anchor) };
+      const gaps = bareLines ? [6, 9] : [11, 12];
+      return { before, after: 14, rows: mark(stack(title, items, ...gaps), b.anchor) };
     },
   };
 
@@ -580,11 +725,181 @@
     });
   }
 
+  /** Letters and figures of a name, to compare names with each other. */
+  const bare = (t) =>
+    (t || "")
+      .replace(/\[\[\w+~?\]\]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const sizeOf = (b) =>
+    b.kind === "list"
+      ? b.items.reduce((n, i) => n + [i.head, i.text, i.note].join("").length, 0)
+      : String(b.text || "").length;
+  /** The first heading of a chapter that names an exercise opens a page, as the sessions do. */
+  const EXERCISE = /\bchallenge\b/i;
+
+  /**
+   * Reads the build of a chapter off its blocks and marks what the makers set in a look of
+   * its own. Nothing here knows a page or a line of the books; every mark follows from the
+   * shape of the text:
+   * - aspects: a list whose items all open with the same two words ("Impact on ...");
+   * - family: three or more sections in a row that repeat the same named items. Long members
+   *   open a page each, short ones are never cut; every head shows its place (2 of 5);
+   * - headings the author numbered (1. ... 5.) open a page each and show their place too;
+   * - under: paragraphs between the pieces of one list belong to the item above them;
+   * - prompt: a question that opens a section, or is not the last of it, stands without tint;
+   * - display: a short paragraph made of questions only;
+   * - key: paragraphs in a row that explain the author's signs.
+   */
+  function shape(source) {
+    const blocks = source.map((b) => ({ ...b }));
+    const n = blocks.length;
+    const heads = blocks.flatMap((b, i) => (b.kind === "h" ? [i] : []));
+    const end = (i) => {
+      let j = i + 1;
+      while (j < n && !(blocks[j].kind === "h" && blocks[j].level <= blocks[i].level)) j++;
+      return j;
+    };
+    const named = (b) =>
+      b.kind === "list" && !b.entries && b.items.length >= 3 && b.items.every((it) => it.head);
+    const opening = (t) => bare(t).split(" ").slice(0, 2).join(" ");
+    for (const b of blocks)
+      if (
+        named(b) &&
+        b.role === "plain" &&
+        new Set(b.items.map((it) => opening(it.head))).size === 1
+      )
+        b.look = "aspects";
+
+    // Families.
+    const shared = (i) => {
+      const at = blocks.slice(i + 1, end(i)).findIndex(named);
+      return at < 0
+        ? null
+        : { at: i + 1 + at, key: blocks[i + 1 + at].items.map((it) => bare(it.head)).join("|") };
+    };
+    const place = (run, long) =>
+      run.forEach((i, k) => {
+        const b = blocks[i];
+        b.family = [k + 1, run.length];
+        if (!long) return;
+        // The first member opens its page together with the heading that stands over it.
+        const over = blocks.slice(0, i).findLastIndex((x) => x.kind === "h");
+        const only =
+          over >= 0 && blocks.slice(over + 1, i).every((x) => x.kind === "p" || x.kind === "lead");
+        if (k === 0 && only && blocks[over].level < b.level) blocks[over].fresh = true;
+        else b.fresh = true;
+      });
+    for (let k = 0; k < heads.length; k++) {
+      const run = [heads[k]];
+      const first = shared(heads[k]);
+      if (!first) continue;
+      while (k + 1 < heads.length) {
+        const next = heads[k + 1];
+        const same = blocks[next].level === blocks[run[0]].level && end(run.at(-1)) === next;
+        if (!same || shared(next)?.key !== first.key) break;
+        run.push(next);
+        k += 1;
+      }
+      if (run.length < 3) continue;
+      const span = (run.at(-1) - run[0]) / (run.length - 1);
+      const size = blocks.slice(run[0], run.at(-1)).reduce((sum, b) => sum + sizeOf(b), 0);
+      const long = size / (run.length - 1) > 2000;
+      place(run, long);
+      if (!long && span <= 4)
+        for (const i of run) {
+          const unit = ++serial;
+          for (let j = i; j <= shared(i).at; j++) blocks[j].unit = unit;
+        }
+    }
+    const numbered = heads.filter((i) => blocks[i].level === 2 && /^\d+\.\s/.test(blocks[i].text));
+    if (numbered.length >= 3) {
+      numbered.forEach((i, k) => {
+        blocks[i].family = [k + 1, numbered.length];
+        blocks[i].fresh = true;
+      });
+    }
+    const exercise = heads.find((i) => blocks[i].level === 2 && EXERCISE.test(blocks[i].text));
+    if (exercise !== undefined) Object.assign(blocks[exercise], { exercise: true, fresh: true });
+
+    // Sections between two headings of any level.
+    const bounds = [-1, ...heads, n];
+    for (let s = 0; s + 1 < bounds.length; s++) {
+      const [from, to] = [bounds[s] + 1, bounds[s + 1]];
+      const asks = [];
+      const pieces = [];
+      for (let i = from; i < to; i++) {
+        const b = blocks[i];
+        if (b.kind === "list" && b.role === "questions") asks.push(i);
+        const piece = b.kind === "list" && !b.look && !b.entries && b.items.every((it) => it.head);
+        if (piece && (b.role === "plain" || b.role === "steps")) pieces.push(i);
+      }
+      asks.slice(0, -1).forEach((i) => (blocks[i].prompt = true));
+      // One short question right under the heading, with more of the section to come.
+      for (const i of asks) {
+        const b = blocks[i];
+        const opens = blocks.slice(from, i).every((x) => x.kind === "p");
+        const follows =
+          blocks[i + 1] && blocks[i + 1].kind !== "h" && blocks[i + 1].kind !== "figure";
+        if (b.items.length === 1 && sizeOf(b) < 160 && opens && follows && from > 0)
+          b.prompt = true;
+      }
+      let joined = 0;
+      pieces.forEach((i, k) => {
+        const next = pieces[k + 1];
+        const between = next === undefined ? [] : blocks.slice(i + 1, next);
+        const goesOn =
+          between.length > 0 &&
+          between.every((x) => x.kind === "p") &&
+          blocks[next].role === blocks[i].role &&
+          !blocks[next].title;
+        if (!goesOn) return;
+        const under = blocks[i].role === "steps" ? 34 : 17;
+        between.forEach((x) => (x.under = under));
+        blocks[next].joined = true;
+        joined = next;
+      });
+      // What follows the last piece up to the next heading belongs to its last item as well.
+      if (joined && blocks[joined].role === "plain")
+        for (let i = joined + 1; i < to && blocks[i].kind === "p"; i++) blocks[i].under = 17;
+    }
+
+    // The last panel of a chapter closes its page; the few words that lead on stand with the picture.
+    const lastAsk = blocks.findLastIndex((b) => b.kind === "list" && b.role === "questions");
+    const after = blocks.slice(lastAsk + 1);
+    const leadsOn =
+      lastAsk > 0 &&
+      after.length >= 1 &&
+      after.length <= 3 &&
+      after[0].kind === "p" &&
+      after.every((b, i) => b.kind === (i === after.length - 1 && i ? "figure" : "p")) &&
+      after.reduce((sum, b) => sum + sizeOf(b), 0) < 700;
+    if (leadsOn && !blocks[lastAsk].prompt) after[0].bridge = true;
+
+    blocks.forEach((b, i) => {
+      if (b.kind !== "p" || b.under) return;
+      const said = T.parseInline(b.text);
+      const text = said
+        .map((c) => (c.mark ? "" : c.ch))
+        .join("")
+        .trim();
+      const sentences = text.match(/[^?.!]+[?.!]+[”"]?/g) || [];
+      const allAsk = sentences.length >= 3 && sentences.every((x) => /\?[”"]?\s*$/.test(x));
+      if (allAsk && text.length < 160 && sentences.join("").length >= text.length - 2)
+        b.display = true;
+      const signed = (x) => x && x.kind === "p" && /\[\[\w+\]\]/.test(x.text) && !/\?/.test(x.text);
+      if (signed(b) && (signed(blocks[i - 1]) || signed(blocks[i + 1]))) b.key = true;
+    });
+    return blocks;
+  }
+
   /** A run of blocks as one list of rows, every block rounded up to the grid. */
   function flow(source, context, wrap = []) {
     const asks = (x) => x && x.kind === "list" && x.role === "questions";
-    const blocks = versed(pairUp(source)).map((b, i, all) =>
-      b.kind === "h" && asks(all[i + 1]) ? { ...b, asks: true } : b,
+    const shaped = context.inPractice ? source : shape(source);
+    const blocks = versed(pairUp(shaped)).map((b, i, all) =>
+      b.kind === "h" && asks(all[i + 1]) && !all[i + 1].prompt ? { ...b, asks: true } : b,
     );
     const ctx = context;
     const rows = [];
@@ -595,6 +910,7 @@
     let announces = false;
     // Lines that must still follow a heading on its page.
     let held = 0;
+    let unit = 0;
     for (const b of blocks) {
       const set = makers[b.kind](b, { ...ctx, prev });
       // A heading that announces questions stands with them in the band.
@@ -603,6 +919,7 @@
           r.band = set.rows[0].band;
           r.plainBand = set.rows[0].plainBand;
         });
+      if (announced && asks(b) && !b.prompt) announced[0].pen = Math.max(announced[0].pen, 3000);
       announced = b.asks ? set.rows : null;
       if (announced) set.before = 48;
       if (!set.rows.length) continue;
@@ -622,6 +939,16 @@
         first.gap += over <= Math.min(7, first.gap * 0.3) ? -over : (step - over) % step;
       }
       if (set.loose && rows.length && b.verse === "next") first.gap = set.before;
+      if ((b.under || b.joined || b.key) && rows.length) first.gap = set.before;
+      // A panel of questions never opens a page: it stands under the text it asks about.
+      const tinted = (r) => Boolean(r && r.band && !r.plainBand);
+      if (tinted(first) && rows.length && !tinted(rows.at(-1)))
+        first.pen = Math.max(first.pen, 3000);
+      // And a page gladly ends with it.
+      if (tinted(rows.at(-1)) && !first.band && first.pen !== NEVER) {
+        first.pen -= b.bridge ? 2500 : 150;
+        first.bridge = Boolean(b.bridge);
+      }
       // What a line announces ("... in practice:") stays near it.
       if (announces && rows.length) first.pen = Math.max(first.pen, 2500);
       announces = b.kind === "p" && /:\s*$/.test(b.text);
@@ -639,28 +966,36 @@
           r.parts.forEach((p) => p.path && p.path[0] !== wrap[0] && p.path.unshift(...wrap));
       });
       if (b.kind === "h") held = 3;
+      // The members of a small family stay whole where the page allows it.
+      if (b.unit)
+        set.rows.forEach((r, k) => (k || b.unit === unit) && (r.pen = Math.max(r.pen, 400)));
+      unit = b.unit || 0;
       rows.push(...set.rows);
       after = set.after;
       keep = Boolean(set.keep);
-      prev = b.kind;
+      prev = set.runsText ? "p" : b.kind;
     }
     return rows;
   }
 
   /** Best page breaks for one chapter; a row marked `fresh` always opens a page. */
-  function paginate(rows) {
+  function paginate(rows, tail = 0) {
     const cuts = [0];
     rows.forEach((r, i) => i && r.fresh && cuts.push(i));
     cuts.push(rows.length);
     const pages = [];
     for (let c = 0; c + 1 < cuts.length; c++) {
-      const part = breaks(rows.slice(cuts[c], cuts[c + 1]), c > 0 || cuts.length > 2);
+      const designed = c > 0 || cuts.length > 2;
+      const room = c + 2 === cuts.length ? tail : 0;
+      const part = breaks(rows.slice(cuts[c], cuts[c + 1]), designed, room);
       pages.push(...part.map(([from, to]) => [from + cuts[c], to + cuts[c]]));
     }
     return { pages };
   }
 
-  function breaks(rows, designed) {
+  /** `tail`: px that the last page keeps free for the sign that closes a chapter. */
+  function breaks(rows, designed, tail = 0) {
+    const tinted = (r) => Boolean(r.band && !r.plainBand);
     const n = rows.length;
     const best = new Array(n + 1).fill(null);
     best[0] = { cost: 0, from: -1 };
@@ -683,19 +1018,29 @@
         const fill = used / H;
         let cost;
         if (last) {
+          // A chapter does not end with a few lines on a page of their own.
           cost =
             used > H
               ? 3 * (used - H)
               : fill < 0.26
                 ? 9000 * (0.26 - fill + 0.3)
-                : fill < 0.4
-                  ? 300 * (0.4 - fill)
+                : fill < 0.5
+                  ? 4000 * (0.5 - fill)
                   : 0;
           if (i === 0 || designed) cost = used > H ? 3 * (used - H) : 0;
+          // Nor does a section that opens a page of its own.
+          if (designed && i > 0 && fill < 0.35) cost += 2500 * (0.35 - fill + 0.2);
+          // The spiral that closes a chapter needs its room.
+          if (tail && used + tail > H + 14) cost += 1800;
         } else {
           const rest = Math.max(0, (H - used) / G - flex * 0.5);
-          cost = 5 * rest ** 2 + (fill < 0.45 ? 12000 : 0) + pen;
+          // White under a panel of questions is a pause on purpose; other white is a hole.
+          const paused = tinted(rows[j]) && !tinted(rows[next]);
+          const least = paused ? (rows[next].bridge ? 0.2 : 0.3) : 0.45;
+          cost = 5 * rest ** 2 * (paused ? 0.4 : 1) + (fill < least ? 12000 : 0) + pen;
           if (used > H) cost += 3 * (used - H);
+          // A page that ends inside a paragraph is a full page.
+          if (rows[next].inner && (used + Math.min(10 * flex, H - used)) / H < 0.91) cost += 3000;
         }
         const total = best[i].cost + cost + 1;
         if (!best[next] || total < best[next].cost) best[next] = { cost: total, from: i };
@@ -783,13 +1128,34 @@
   function textPages(blocks, ctx, meta) {
     const rows = flow(blocks, ctx);
     if (!rows.length) return [];
-    const { pages } = paginate(rows);
+    if (ctx.watch === meta.chapter)
+      ctx.watched = rows.map((r, i) => ({
+        i,
+        kind: r.kind,
+        h: Math.round(r.h),
+        gap: Math.round(r.gap),
+        pen: r.pen === NEVER ? "never" : Math.round(r.pen),
+        band: r.band && !r.plainBand ? 1 : 0,
+        fresh: r.fresh ? 1 : 0,
+        text: r.parts.find((p) => p.line)?.line.text.slice(0, 40),
+      }));
+    const closesBand = rows.at(-1).band && !rows.at(-1).plainBand;
+    const { pages } = paginate(rows, meta.closes ? (closesBand ? 52 : 30) + 25 : 0);
     if (meta.closes) {
       // The end sign takes room that is left; it never makes a page of its own.
       const [from] = pages.at(-1);
-      const used = rows.slice(from).reduce((sum, r, i) => sum + r.h + (i ? r.gap : 0), 0);
+      const own = rows.slice(from);
+      const used = own.reduce((sum, r, i) => sum + r.h + (i ? r.gap : 0), 0);
       const gap = rows.at(-1).band && !rows.at(-1).plainBand ? 52 : 30;
-      if (used + gap + 25 <= PAGE.height + 14) {
+      // White space of the page closes up a little for it, and a picture gives a little.
+      const flexed = own.reduce((sum, r, i) => sum + (i ? r.flex || 0 : 0), 0);
+      let over = used + gap + 25 - (PAGE.height + 14 + Math.min(40, 6 * flexed));
+      const picture = own.find((r) => r.fit);
+      if (over > 0 && picture && over < picture.h * 0.3) {
+        picture.fit(picture.h - over);
+        over = 0;
+      }
+      if (over <= 0) {
         rows.push({ h: 25, gap, pen: 0, parts: [ornament("end")], kind: "end" });
         pages.at(-1)[1] = rows.length;
       }
@@ -833,8 +1199,8 @@
           to < rows.length && rows[to].whole && rows[to].whole === rows[to - 1].whole
             ? rows[to].wholeKind
             : null,
-        midSentence:
-          to < rows.length && own.at(-1).parts.some((p) => p.line && !p.line.last && !p.raw),
+        midSentence: to < rows.length && Boolean(rows[to].inner),
+        pause: Boolean(own[0].pause),
         restFirst: Boolean(own[0].rest),
         picture: own.find((r) => r.pic)?.pic ?? null,
       };
