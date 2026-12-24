@@ -141,6 +141,13 @@ Zmiana: popraw ten plik i oczekiwane wartosci w `model.test.ts`, sprawdz na podg
 ktory zmienil model (sama nazwa nie wystarczy, jesli nowy model mial inne ustawienia). Przed powrotem sprawdz, czy stary
 model jeszcze dziala: https://platform.claude.com/docs/en/about-claude/model-deprecations
 
+**Model bez wdrozenia:** wartosc `chatModel` w schowku konfiguracji Vercel (Global Config, `czat-model`) zastepuje nazwe z
+`model.ts` w ok. 10 s; usuniecie wartosci przywraca wbudowana. Liczy sie tylko `claude-haiku-<wersja>`. Gdy schowka nie ma,
+jest pusty, wolny (ponad 0,5 s) albo zapisany model zawodzi, odpowiada model wbudowany. Kto odpowiedzial i czemu: naglowek
+odpowiedzi `x-chat-model` i linia `[bot] model` w logach (`why`: store, no-store, empty, strange, slow, unreachable, failed, paused). Po dwoch wpadkach z rzedu (blad, pustka, urwana albo wolna odpowiedz) dana instancja
+serwera nie pyta zapisanego modelu przez 10 minut (`paused`); blad z rodzajem i statusem: `[bot] stored model failed`.
+Nowy schowek dziala dopiero od nastepnego wdrozenia (nowa zmienna `GLOBAL_CONFIG`).
+
 **Awarie:** w Vercel Function Logs szukaj `[bot]`. `no answer` = wywolanie modelu (rodzaj bledu i status HTTP, bez tresci
 rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, komunikat mowi ktore. `rate-limited` =
 limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);

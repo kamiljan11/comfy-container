@@ -15,7 +15,7 @@ a contact form, emailed straight to Kamil and filed as a Resend contact (ADR 001
   server functions under `src/lib/*.functions.ts` + `src/server/*.server.ts`) on React 19 + Vite 7.
 - **Styling:** Tailwind CSS 4 + shadcn/ui components on Radix primitives (`src/components/ui/`).
 - **AI:** Vercel AI SDK (`ai` 6.x) + `@ai-sdk/anthropic` 3.x, model `claude-haiku-5-5` and its settings
-  in one place, `src/server/model.ts`. Why Anthropic and not Google Gemini or the Lovable AI Gateway: `docs/adr/0002-anthropic-for-bot-and-lead-brief.md`.
+  built in at `src/server/model.ts`, replaceable by a value in a Vercel configuration store (`src/server/chatModel.ts`). Why Anthropic and not Google Gemini or the Lovable AI Gateway: `docs/adr/0002-anthropic-for-bot-and-lead-brief.md`.
 - **Mail:** Resend, called directly over `fetch` (no SDK dependency).
 - **Hosting:** Vercel — every push to `main` deploys (verified live: `Server: Vercel` response
   header on kamiljan.com). Why not Lovable: `docs/adr/0001-lovable-to-vercel-hosting.md`.
