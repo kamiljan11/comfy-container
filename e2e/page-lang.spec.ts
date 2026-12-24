@@ -6,6 +6,7 @@ test.use({ locale: "en-US" });
 const cases = [
   { path: "/kurs", lang: "pl", why: "the course exists only in Polish" },
   { path: "/slowniczek", lang: "pl", why: "Polish until the reader picks English" },
+  { path: "/slowniczek?lang=en", lang: "en", why: "the reader picked English" },
   { path: "/", lang: "en", why: "follows the browser" },
 ];
 

@@ -10,6 +10,7 @@ import {
 import { ASSET_RELOAD_SCRIPT } from "../lib/assetReload";
 import { Cursor } from "../components/Cursor";
 import { useLang, useLangChosen, ssrLangFor } from "../hooks/useLang";
+import { wantsEnglish } from "../lib/slowniczek/dictStore";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import appCss from "../styles.css?url";
@@ -173,8 +174,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
   // English, so an English browser alone must not relabel those pages.
   const chosen = useLangChosen();
   const polishOnly = /^\/kurs(\/|$)/.test(pathname);
-  const polishUntilChosen = /^\/slowniczek(\/|$)/.test(pathname) && !chosen;
-  const lang = polishOnly || polishUntilChosen ? "pl" : stored;
+  const polishDictionary = /^\/slowniczek(\/|$)/.test(pathname) && !wantsEnglish(stored, chosen);
+  const lang = polishOnly || polishDictionary ? "pl" : stored;
   return (
     <html lang={lang}>
       <head>
