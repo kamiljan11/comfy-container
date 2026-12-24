@@ -23,7 +23,12 @@ export function Sheet({
     if (!d) return;
     if (open && !d.open) {
       d.showModal();
-      d.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+      const list = d.querySelector(".rd-sheet-scroll");
+      const here = d.querySelector("[aria-current]");
+      if (list && here) {
+        const [a, b] = [list.getBoundingClientRect(), here.getBoundingClientRect()];
+        list.scrollTop += b.top - a.top - (a.height - b.height) / 2;
+      }
     }
     if (!open && d.open) d.close();
   }, [open]);
@@ -37,6 +42,7 @@ export function Sheet({
         if (e.target === e.currentTarget) onClose(); // the darkened area around the panel
       }}
     >
+      {/* the head stands still, only the list under it (.rd-sheet-scroll) moves */}
       <div className="rd-sheet-in">
         <div className="rd-sheet-top">
           <h2 id={`rd-sheet-${name}`}>{title}</h2>
