@@ -79,8 +79,8 @@ const Marks = memo(function Marks({
             key={s}
             style={
               {
-                left: `${String(middle(s, DAY.steps) * 100)}%`,
-                "--n": kind === "stopped" ? n / MOST_STOPPED : Math.min(n, 5) / 5,
+                left: `${(middle(s, DAY.steps) * 100).toFixed(2)}%`,
+                "--n": (kind === "stopped" ? n / MOST_STOPPED : Math.min(n, 5) / 5).toFixed(2),
               } as CSSProperties
             }
           />
