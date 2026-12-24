@@ -23,6 +23,10 @@ for (const [name, viewport] of [
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(over).toBeLessThanOrEqual(0);
+      // what lies outside the window but is hidden by the page itself: a phone may still zoom out to it
+      const cdp = await page.context().newCDPSession(page);
+      const { cssContentSize } = await cdp.send("Page.getLayoutMetrics");
+      expect(cssContentSize.width).toBe(viewport.width);
     });
 
     test("the needle stands one tick further in every section", async ({ page }) => {

@@ -4046,6 +4046,8 @@ section {
 .difference {
   padding: 88px 0;
   scroll-margin-top: 80px;
+  /* the needle of the line is as wide as the line and moves by its width: what sticks out is cut here */
+  overflow-x: clip;
 }
 .difference {
   background: var(--bg-alt);
