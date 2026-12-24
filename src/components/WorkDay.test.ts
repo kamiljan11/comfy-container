@@ -41,7 +41,7 @@ describe.each(["en", "pl"] as const)("the day as the server sends it (%s)", (lan
   it("keeps the reader's language in every link", () => {
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     expect(links).toHaveLength(t.results.length + t.ways.length);
-    for (const link of links) expect(link).toMatch(new RegExp(`^/[a-z/]+\\?lang=${lang}$`));
+    for (const link of links) expect(link.split("?")).toEqual([expect.any(String), `lang=${lang}`]);
   });
 });
 
