@@ -22,6 +22,7 @@ import {
   polishOnly,
   START_LESSONS,
 } from "../content/kurs/pl";
+import { FREE_FILM_ID, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { CONTACT, SOCIAL } from "../lib/social";
 
 const SITE = "kamiljan.com";
@@ -124,12 +125,18 @@ function postLine(p: Post, i: number, today: string): string {
     / (The article|The video) is in Polish[.]$/,
     "",
   );
-  const video = p.body.pl.blocks.some((b) => b.t === "youtube");
+  const video = p.body.pl.blocks.find((b) => b.t === "youtube");
+  // the chat knows the day, not the hour: on the day itself the sentence still holds
+  const soon =
+    video?.id === FREE_FILM_ID
+      ? !isFreeFilmOut(Date.parse(today)) &&
+        `Its film opens on ${premiereLabel("en")}; until then it is NOT public yet.`
+      : video && p.date > today && `Its film is NOT public yet; it opens around ${p.date}.`;
   return line(
     `${SITE}/blog/${p.slug}: ${title}${p.external ? ` (on ${p.external.source}, in Polish)` : ""}.`,
     i < POSTS_IN_FULL && description,
     // the page can be read before its film is public; the chat once told people to go and watch it
-    video && p.date > today && `Its film is NOT public yet; it opens around ${p.date}.`,
+    soon,
   );
 }
 

@@ -5,6 +5,8 @@
 // says so. FAQ order and the hero lead follow what people ask most in Polish
 // (Obsidian: Kurs Claude - edycja 1/materialy/pytania-ludzi, ranking of 2026-12-19).
 
+import { FREE_FILM_URL, premiereLabel } from "../../lib/freeFilm";
+
 export type Lesson = {
   n: number;
   title: string;
@@ -540,9 +542,6 @@ export const subscription = {
   ],
 };
 
-/** The free course on YouTube: one link for the page and the confirmation email. */
-export const FREE_FILM_URL = "https://youtu.be/LaEbM3B53w4";
-
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
   text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: na start pięć lekcji, a potem kolejne, dogrywane po jednej. Po każdej lekcji jest zadanie na twoich własnych sprawach, więc zostajesz z rzeczami, które Claude już robi za ciebie.",
@@ -604,6 +603,54 @@ export const faq = [
     a: "Najpierw dostajesz mail z podziękowaniem i linkiem. Na moją listę kursu (w usłudze Resend, razem z odpowiedziami z formularza) trafiasz dopiero po kliknięciu. Potem jedna wiadomość, gdy kurs ruszy. Jeśli zmienisz zdanie, odpisz na dowolny mail, a usunę adres.",
   },
 ];
+
+/** The signup section of the page: where "sign up" links lead (#zapis). */
+export const FORM_ID = "zapis";
+
+/**
+ * Every text of the page that speaks of the free film, for the time after its premiere (the texts
+ * above, as they are) and before it. The page asks once (useFreeFilmOut) and takes them from here.
+ */
+export function filmTexts(out: boolean) {
+  if (out)
+    return {
+      free: freeStart,
+      voice: author.voice.text,
+      faq,
+      robot: threadBot,
+      doneNext: signup.doneNext,
+      doneLinks: freeStart.links,
+    };
+  const when = premiereLabel("pl");
+  const [day] = when.split(" o ");
+  return {
+    free: {
+      title: freeStart.title,
+      text: freeStart.text.replace(
+        "Zanim się zapiszesz, obejrzyj darmową część na YouTube:",
+        `Darmowa część wychodzi na YouTube ${when}:`,
+      ),
+      links: [{ label: `Darmowy kurs wychodzi ${day}. Zapisz się na listę`, href: `#${FORM_ID}` }],
+    },
+    voice: author.voice.text.replace(
+      "Posłuchaj darmowej części i oceń, czy słychać różnicę.",
+      `Darmowa część wychodzi ${day}: posłuchasz i ocenisz, czy słychać różnicę.`,
+    ),
+    faq: faq.map((f) => ({
+      ...f,
+      a:
+        f.q === "Czy darmowy film nie wystarczy?"
+          ? f.a.replace("Na początek wystarczy.", `Na początek wystarczy. Wychodzi ${day}.`)
+          : f.a,
+    })),
+    robot: { ...threadBot, "kurs-free-h": "zapowiadam darmowy film" } as typeof threadBot,
+    doneNext: signup.doneNext.replace(
+      "Zanim kurs ruszy, możesz zacząć od darmowej części:",
+      `Darmowa część kursu wychodzi na YouTube ${when}.`,
+    ),
+    doneLinks: [],
+  };
+}
 
 export const signup = {
   title: "Zapisz się na listę",

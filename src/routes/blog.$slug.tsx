@@ -1,8 +1,11 @@
+import { createContext, useContext } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
+import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
 import { useLang } from "../hooks/useLang";
 import { findPost, type Block } from "../data/posts";
 import { formatDate } from "../lib/formatDate";
+import { FREE_FILM_ID, isFreeFilmLink, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
 import { pageMeta } from "../lib/seo";
 import { YouTubeFacade } from "../components/YouTubeFacade";
@@ -16,7 +19,7 @@ import { YouTubeFacade } from "../components/YouTubeFacade";
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     if (!findPost(params.slug)) throw notFound();
-    return { slug: params.slug };
+    return { slug: params.slug, filmOut: isFreeFilmOut(Date.now()) };
   },
   head: ({ params }) => {
     const p = findPost(params.slug);
@@ -81,6 +84,14 @@ const COPY: Record<
   },
 };
 
+const FILM_SOON: Record<Lang, string> = {
+  pl: `Film wychodzi na YouTube ${premiereLabel("pl")}. Wtedy zadziałają też linki do rozdziałów.`,
+  en: `The film opens on YouTube on ${premiereLabel("en")}. The links to its chapters start working then.`,
+};
+
+/** Before the premiere of the free film its links are plain text: they would open a private video. */
+const FilmOut = createContext(true);
+
 /** The way out to an article published elsewhere (ADR 0007): new tab, so this one stays. */
 function ExternalRead({ url, source, lang }: { url: string; source: string; lang: Lang }) {
   const c = COPY[lang];
@@ -97,6 +108,7 @@ function ExternalRead({ url, source, lang }: { url: string; source: string; lang
 }
 
 function Inline({ text }: { text: string }) {
+  const filmOut = useContext(FilmOut);
   return (
     <>
       {inlineSegments(text).map((s, i) =>
@@ -104,7 +116,7 @@ function Inline({ text }: { text: string }) {
           <code key={i}>{s.text}</code>
         ) : s.kind === "bold" ? (
           <strong key={i}>{s.text}</strong>
-        ) : s.kind === "link" ? (
+        ) : s.kind === "link" && (filmOut || !isFreeFilmLink(s.href)) ? (
           <a
             key={i}
             href={s.href}
@@ -121,6 +133,7 @@ function Inline({ text }: { text: string }) {
 }
 
 function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
+  const filmOut = useContext(FilmOut);
   switch (b.t) {
     case "h2":
       return (
@@ -165,50 +178,67 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
         </figure>
       );
     case "youtube":
-      return <YouTubeFacade id={b.id} title={b.title} poster={b.poster} lang={lang} />;
+      return (
+        <YouTubeFacade
+          id={b.id}
+          title={b.title}
+          poster={b.poster}
+          lang={lang}
+          soon={!filmOut && b.id === FREE_FILM_ID ? FILM_SOON[lang] : undefined}
+        />
+      );
   }
 }
 
 function PostPage() {
-  const { slug } = Route.useLoaderData();
+  const { slug, filmOut: outAtLoad } = Route.useLoaderData();
+  const filmOut = useFreeFilmOut(outAtLoad);
   const [lang] = useLang("pl");
   const post = findPost(slug);
   if (!post) return null;
   const b = post.body[lang];
   const c = COPY[lang];
+  const soon = !filmOut && b.blocks.some((x) => x.t === "youtube" && x.id === FREE_FILM_ID);
   return (
-    <div className="svc-page post-page">
-      <article className="post">
-        <Link to="/blog" className="post-back">
-          ← {c.back}
-        </Link>
-        <time className="post-date" dateTime={post.date}>
-          {formatDate(post.date, lang)}
-        </time>
-        <h1 className="post-h1">{b.title}</h1>
-        {/* the lead links the film as markdown, like the paragraphs (article_check wants the film linked before the first h2) */}
-        <p className="post-lead">
-          <Inline text={b.lead} />
-        </p>
-        {post.repo && (
-          <a className="post-repo" href={post.repo} target="_blank" rel="noreferrer">
-            {c.repo} ↗
-          </a>
-        )}
-        {post.external && <ExternalRead {...post.external} lang={lang} />}
-        <div className="post-body">
-          {b.blocks.map((x, i) => (
-            <PostBlock key={i} b={x} lang={lang} />
-          ))}
-        </div>
-        {post.external && <ExternalRead {...post.external} lang={lang} />}
-        <aside className="post-cta">
-          <p>{c.cta}</p>
-          <Link to="/kontakt" className="btn-primary">
-            {c.ctaLink}
+    <FilmOut value={filmOut}>
+      <div className="svc-page post-page">
+        <article className="post">
+          <Link to="/blog" className="post-back">
+            ← {c.back}
           </Link>
-        </aside>
-      </article>
-    </div>
+          <time className="post-date" dateTime={post.date}>
+            {formatDate(post.date, lang)}
+          </time>
+          <h1 className="post-h1">{b.title}</h1>
+          {soon && (
+            <p className="post-lead">
+              <strong>{FILM_SOON[lang]}</strong>
+            </p>
+          )}
+          {/* the lead links the film as markdown, like the paragraphs (article_check wants the film linked before the first h2) */}
+          <p className="post-lead">
+            <Inline text={b.lead} />
+          </p>
+          {post.repo && (
+            <a className="post-repo" href={post.repo} target="_blank" rel="noreferrer">
+              {c.repo} ↗
+            </a>
+          )}
+          {post.external && <ExternalRead {...post.external} lang={lang} />}
+          <div className="post-body">
+            {b.blocks.map((x, i) => (
+              <PostBlock key={i} b={x} lang={lang} />
+            ))}
+          </div>
+          {post.external && <ExternalRead {...post.external} lang={lang} />}
+          <aside className="post-cta">
+            <p>{c.cta}</p>
+            <Link to="/kontakt" className="btn-primary">
+              {c.ctaLink}
+            </Link>
+          </aside>
+        </article>
+      </div>
+    </FilmOut>
   );
 }

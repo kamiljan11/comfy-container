@@ -2,7 +2,7 @@
 // runConfirm are tested against a fake Resend that records calls; joinWaitlist / confirmWaitlist (env,
 // request header, rate limit) against a stubbed fetch.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FREE_FILM_URL } from "../content/kurs/pl";
+import { FREE_FILM_PREMIERE, FREE_FILM_URL } from "../lib/freeFilm";
 import {
   buildConfirmEmail,
   CONFIRM_QUESTION,
@@ -117,7 +117,7 @@ describe("messages", () => {
   });
 
   it("thanks in Polish, carries the link, says Polish-only and names no price", () => {
-    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def");
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def", NOW);
     expect(m.text.startsWith("Cześć Anna,")).toBe(true);
     expect(m.text).toContain("dzięki za zapis");
     expect(m.text).toContain("https://kamiljan.com/kurs/potwierdz?t=abc.def");
@@ -126,15 +126,23 @@ describe("messages", () => {
     expect(m.text).not.toMatch(/\d+\s?(zł|PLN)/);
   });
 
-  it("links the free course film, the same one as the page", () => {
-    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def");
-    expect(m.text).toContain(FREE_FILM_URL);
-    expect(m.html).toContain(`href="${FREE_FILM_URL}"`);
+  it.each([
+    ["before", FREE_FILM_PREMIERE - 1, false],
+    ["at", FREE_FILM_PREMIERE, true],
+    ["after", FREE_FILM_PREMIERE + 86_400_000, true],
+  ])("%s the premiere: links the free film only when it is public", (_when, now, out) => {
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def", now);
+    const soon = "Darmowa część kursu wychodzi na YouTube 29 grudnia o 11:00.";
+    expect(m.text.includes(FREE_FILM_URL)).toBe(out);
+    expect(m.html.includes(`href="${FREE_FILM_URL}"`)).toBe(out);
+    expect(m.text.includes(soon)).toBe(!out);
+    expect(m.html.includes(soon)).toBe(!out);
+    expect(m.html.match(/<a /g)).toHaveLength(out ? 2 : 1); // the button, then the film
     expect(m.text).not.toContain("@kamiljan11");
   });
 
   it("asks one question to answer by reply, after the link and before the sign-off", () => {
-    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def");
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=abc.def", NOW);
     for (const body of [m.text, m.html]) {
       expect(body.split(CONFIRM_QUESTION)).toHaveLength(2); // exactly once
       expect(body.indexOf(CONFIRM_QUESTION)).toBeGreaterThan(body.indexOf("potwierdz?t=abc.def"));
@@ -147,6 +155,7 @@ describe("messages", () => {
     const m = buildConfirmEmail(
       { ...anna, name: "Ann" },
       "https://kamiljan.com/kurs/potwierdz?t=a.b",
+      FREE_FILM_PREMIERE,
     );
     expect(m.html.match(/<a /g)).toHaveLength(2); // the button and the fixed YouTube link
   });
@@ -190,6 +199,15 @@ describe("runSignup (step 1: the form)", () => {
     expect((f.calls[0].body as { text: string }).text).toMatch(
       /https:\/\/kamiljan\.com\/kurs\/potwierdz\?t=[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/,
     );
+  });
+
+  it("takes the time of sending from its clock, so the mail changes by itself at the premiere", async () => {
+    for (const now of [FREE_FILM_PREMIERE - 1, FREE_FILM_PREMIERE]) {
+      const f = fakeResend(() => [200, "{}"]);
+      await runSignup(anna, { ...deps(f.resend), now: () => now });
+      const { text } = f.calls[0].body as { text: string };
+      expect(text.includes(FREE_FILM_URL)).toBe(now === FREE_FILM_PREMIERE);
+    }
   });
 
   it("asks its one question with the reply going to Kamil, where the answer is read", async () => {

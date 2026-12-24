@@ -171,6 +171,18 @@ describe("postLines", () => {
     expect(at("2026-12-30")).toBe("- kamiljan.com/blog/f: Title film. About film.");
     expect(at("2026-12-29", post("f", "").body)).not.toContain("film is NOT");
   });
+
+  it("gives the free course film its real premiere, not the date of its post", () => {
+    const line = (today: string) =>
+      postLines(today)
+        .split("\n")
+        .find((l) => l.includes("claude-od-zera"));
+    const soon =
+      "Its film opens on 29 December at 11:00 Polish time; until then it is NOT public yet.";
+    expect(line("2026-12-24")).toContain(soon);
+    expect(line("2026-12-29")).toContain(soon); // the chat knows the day, not the hour
+    expect(line("2026-12-30")).not.toContain("NOT public");
+  });
 });
 
 describe("siteLines", () => {
