@@ -113,7 +113,8 @@ ready and with 2 when the call was wrong or a tool failed.
 
 Any change of the Polish or English text voids the seal. Run `facts` without a file (it only checks that the saved addresses still answer),
 `language`, `overlap` and `seal`; reasons given with `--keep` stay. A new number, or a changed sentence that a fact
-quotes, needs the facts file again, with all facts in it: it replaces the list. So does a source read more than 30 days ago. A new cold reader is needed only when
+quotes, needs the facts file again, with all facts in it: it replaces the list. A source read more than 30 days ago is read again;
+then `facts` with `--read-again` says so. Without it an unchanged line keeps its old day. A new cold reader is needed only when
 more than a fifth of the words changed since the last one. `start` again changes the phrase and the intent and leaves
 the other steps.
 
