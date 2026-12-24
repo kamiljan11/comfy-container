@@ -124,9 +124,11 @@ export function ConsultForm({ lang, source, idPrefix }: Props) {
   };
 
   // The thank-you is far shorter than the form it replaces, so on a phone the reader was left looking
-  // at whatever slid up. Focus brings it into view and a screen reader reads it.
+  // at whatever slid up. A screen reader reads what gets the focus. The jump is instant: the page's smooth
+  // scrolling was cut short now and then, because the page grows shorter at the same moment.
   const focusOnMount = useCallback((el: HTMLDivElement | null) => {
-    el?.focus();
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "center", behavior: "instant" });
   }, []);
 
   if (status.state === "sent") {
