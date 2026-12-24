@@ -3826,20 +3826,6 @@ section {
   color: #0a7d8c;
   font-weight: 600;
 }
-.cs-foot {
-  max-width: 860px;
-  margin: 12px auto 0;
-  padding: 0 16px 8px;
-  text-align: center;
-  color: var(--text-2);
-  font-size: 14px;
-}
-.cs-foot p {
-  margin-bottom: 10px;
-}
-.cs-foot a {
-  color: var(--teal-2);
-}
 
 /* ── Case studies: editorial polish (CSS-only, progressive enhancement) ── */
 
@@ -4123,7 +4109,7 @@ section {
 }
 @media print {
   .cs-back-top,
-  .cs-foot {
+  .cs-cta {
     display: none !important;
   }
   .cs-paper {
@@ -4145,10 +4131,6 @@ section {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-.cs-foot a {
-  display: inline-block;
-  padding: 10px 6px;
 }
 .cv-back {
   display: inline-flex;
@@ -6353,6 +6335,323 @@ header[id] {
   .sl-btn {
     width: 100%;
   }
+}
+
+/* ── Site polish 24.12.2026: shared parts of the subpages ─────────────────
+   Header, buttons, footer, forms, 404. Kept in one block after the rules it
+   adjusts, so one place shows what the review of 24.12 changed. */
+
+/* Stand-ins shown until the web fonts arrive, scaled to the same width, so lines break where they will
+   break in the end and the page does not jump (/case-studies: layout shift 0.14-0.47 before). Syne at 800
+   is the exception: as wide as Syne, a system font is so tall that its lines run into each other (tried
+   with Arial at 168% and Verdana at 142%), so big titles get the 115% face and may still move a little. */
+@font-face {
+  font-family: "Syne Stand-in";
+  font-weight: 600 800;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 115%;
+  ascent-override: 80%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Stand-in";
+  font-weight: 300 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: "Inter Stand-in";
+  font-weight: 600 700;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 101%;
+}
+@font-face {
+  font-family: "Newsreader Stand-in";
+  font-weight: 600;
+  src:
+    local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold");
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: "Newsreader Stand-in";
+  font-weight: 400 500;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  size-adjust: 102%;
+}
+:root {
+  --font-head: "Syne", "Syne Stand-in", system-ui, sans-serif;
+  --font-body: "Inter", "Inter Stand-in", system-ui, sans-serif;
+  --font-serif: "Newsreader", "Newsreader Stand-in", Georgia, "Times New Roman", serif;
+  /* white on --teal is 3.7:1; on this one 5.4:1. Same hue, for filled buttons only. */
+  --teal-btn: #0e7490;
+}
+.nav-cta,
+.btn-primary,
+.sl-btn,
+.cv-download {
+  background: var(--teal-btn);
+  border-color: var(--teal-btn);
+}
+.nav-cta[aria-current="page"] {
+  color: #fff;
+}
+.nav-cta[aria-current="page"]:hover {
+  color: #06101a;
+}
+
+/* An almost solid bar: at 82% it turned grey over the light pages (course, dictionary). */
+.nav:not(.nav-sheet-open) {
+  background: rgba(6, 16, 26, 0.96);
+}
+/* Around 1200px "O mnie" broke into two lines beside the search field. */
+.nav-links > li > a,
+.nav-dd-btn,
+.nav-cta {
+  white-space: nowrap;
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .nav {
+    padding: 0 24px;
+  }
+  .nav-links {
+    gap: clamp(13px, 1.7vw, 24px);
+  }
+  .nav-dd-btn {
+    gap: 4px;
+  }
+  /* the wide panels hung centred under the first items and lost their left edge off the screen */
+  #dd-services,
+  #dd-areas {
+    left: -24px;
+    transform: translateY(8px);
+  }
+  #dd-services.open,
+  #dd-areas.open {
+    transform: none;
+  }
+  .nav-right {
+    gap: 12px;
+  }
+  .nav-sig-wrap {
+    min-width: 0;
+  }
+  .nav-search-kbd {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  /* signature.webp is a square with the ink in its middle half: crop the empty part, so the name
+     is readable on a phone instead of 19px tall */
+  .nav-sig {
+    width: 92px;
+    height: 46px;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
+/* /uslugi and /obszary: six cards in two columns, all in view at once on a computer */
+@media (min-width: 861px) {
+  .svc-index-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.svc-index-card:hover .svc-index-title {
+  color: var(--teal-2);
+}
+/* a long word such as "automatyzacja" must keep the page's right margin on a phone */
+@media (max-width: 560px) {
+  .svc-head h1 {
+    font-size: clamp(1.6rem, 7.4vw, 1.9rem);
+  }
+}
+
+/* Service and area pages. The strip halfway down touched the last step above it. */
+.sl-mid {
+  margin-top: 64px;
+}
+/* Stacked, the closing section showed the form first and its heading under it. */
+.sl-cta-card {
+  order: 0;
+}
+
+/* /kontakt: the list of what you leave with had lost its marks */
+.kontakt-get li {
+  position: relative;
+  padding-left: 10px;
+}
+.kontakt-get li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0.45em;
+  width: 12px;
+  height: 6px;
+  border: solid var(--teal-2);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.kontakt-done {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* /case-studies: the way to a conversation after the list, on the dark shell */
+.cs-cta {
+  max-width: 860px;
+  margin: 40px auto 48px;
+}
+.cs-cta .cs-cta-mail {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+.cs-cta-mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal-2);
+}
+.cs-tag {
+  color: #07616d;
+}
+/* the numbers set in Syne differ in width, so titles started at different places and moved when the
+   font came */
+.cs-fold-num {
+  width: 28px;
+}
+
+/* /claude: three ways in for a reader with little time */
+.cv-page .cv-head h1 + .cv-role {
+  margin-top: 8px;
+}
+.ai-short {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+.ai-short span {
+  font-weight: 600;
+  margin-right: 4px;
+}
+.ai-short a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(14, 116, 144, 0.4);
+  border-radius: 999px;
+  color: var(--teal-btn);
+  font-weight: 600;
+}
+.ai-short a:hover {
+  background: rgba(14, 116, 144, 0.08);
+}
+
+/* /o-mnie: half a phone screen of nothing stood between the name and the photo */
+.omnie-head .hero-stats {
+  padding: 28px 0 24px;
+}
+.contact-alts {
+  color: var(--text-2);
+}
+@media (max-width: 768px) {
+  .omnie-head {
+    padding: calc(var(--header-h) + 36px) 0 8px;
+  }
+  .omnie-head .hero-stats {
+    padding: 8px 0 12px;
+  }
+  .omnie-head + .about {
+    padding-top: 28px;
+  }
+}
+
+/* Small print a phone has to be able to read */
+@media (max-width: 768px) {
+  .sf-col a,
+  .sf-bottom,
+  .kontakt-form label > span,
+  .kontakt-form small,
+  .kontakt-privacy,
+  .kontakt-alt,
+  .sl-more-link,
+  .sl-cta-note {
+    font-size: 14px;
+  }
+  .sf-h {
+    font-size: 13px;
+  }
+  /* the address, the phone number and the links need the full width, not half of it */
+  .sf-grid > .sf-col:last-child {
+    grid-column: 1 / -1;
+  }
+  .kontakt-alt a,
+  .sf-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .sf-col a {
+    min-width: 44px;
+  }
+}
+
+/* 404 and the error screen (MessagePage.tsx) */
+.msg-page .container {
+  padding-top: 40px;
+}
+.msg-h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--text);
+}
+.msg-links {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  margin: 32px 0;
+}
+.msg-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+.msg-link:hover {
+  border-color: var(--teal-2);
+}
+.msg-link strong {
+  color: var(--text);
+}
+.msg-link span {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.msg-dev {
+  max-height: 160px;
+  margin-top: 16px;
+  overflow: auto;
+  font-size: 12px;
+  color: #fca5a5;
 }
 
 /* ── Command palette (Ctrl+K / ⌘K) ──

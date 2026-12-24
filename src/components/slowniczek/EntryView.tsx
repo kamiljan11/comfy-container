@@ -85,6 +85,8 @@ export function EntryView({ e, headingLevel = 1 }: { e: ShownEntry; headingLevel
   const d = useDict();
   const { ui, levelNames: LEVEL_NAMES } = d.t;
   const H = headingLevel === 1 ? "h1" : "h2";
+  // one level under the headword, so a heading list has no gap on the entry page
+  const Sub = headingLevel === 1 ? "h2" : "h3";
   const related = e.powiazane.map(d.get).filter((x): x is ShownEntry => !!x);
   return (
     <article className="slw-entry">
@@ -95,12 +97,12 @@ export function EntryView({ e, headingLevel = 1 }: { e: ShownEntry; headingLevel
         <Linked text={e.dluzej} self={e.slug} />
       </p>
       <div className="slw-why">
-        <h3>{ui.whyLabel}</h3>
+        <Sub>{ui.whyLabel}</Sub>
         <p>{e.poCo}</p>
       </div>
       {e.przyAi && (
         <div className="slw-why slw-why-ai">
-          <h3>{ui.whyAiLabel}</h3>
+          <Sub>{ui.whyAiLabel}</Sub>
           <p>{e.przyAi}</p>
         </div>
       )}
@@ -122,7 +124,7 @@ export function EntryView({ e, headingLevel = 1 }: { e: ShownEntry; headingLevel
       </ol>
       {e.glebiej.length > 0 && (
         <div className="slw-deeper">
-          <h3>{ui.deeperLabel}</h3>
+          <Sub>{ui.deeperLabel}</Sub>
           <ul>
             {e.glebiej.map((g) => (
               <li key={g.poziom}>

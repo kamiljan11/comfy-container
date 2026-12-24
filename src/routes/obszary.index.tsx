@@ -33,6 +33,7 @@ export const Route = createFileRoute("/obszary/")({
         description:
           "Automatyzacja procesów i AI według obszaru firmy: sprzedaż i marketing, obsługa klienta, administracja i dokumenty, HR i rekrutacja, dane i raporty, nietypowe procesy.",
         url: "https://kamiljan.com/obszary",
+        image: "https://kamiljan.com/og/obszary.jpg",
         locale: "pl_PL",
       }),
     ],
@@ -47,7 +48,7 @@ function AreasIndex() {
   const list = AREAS[lang];
 
   return (
-    <div className="svc-page">
+    <main className="svc-page">
       <div className="container">
         <header className="svc-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
@@ -80,6 +81,6 @@ function AreasIndex() {
           </Link>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

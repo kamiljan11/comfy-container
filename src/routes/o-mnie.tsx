@@ -11,6 +11,7 @@ export const Route = createFileRoute("/o-mnie")({
         description:
           "Kamil Jan: ponad 12 lat prowadzenia firm, sześć własnych. Buduję systemy i automatyzacje AI działające na produkcji i szkolę zespoły, które je prowadzą.",
         url: "https://kamiljan.com/o-mnie",
+        image: "https://kamiljan.com/og/o-mnie.jpg",
         locale: "pl_PL",
       }),
     ],

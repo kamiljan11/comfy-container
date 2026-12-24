@@ -46,6 +46,9 @@ type Ui = {
   withChart: string;
   chartSr: string;
   counts: string;
+  shortLabel: string;
+  /** the sections a reader with little time wants, by id (content/claude/tell.*.ts) */
+  short: Array<{ id: string; label: string }>;
 };
 
 const TABS: Record<Lang, Ui> = {
@@ -58,6 +61,12 @@ const TABS: Record<Lang, Ui> = {
     withChart: "with a chart",
     chartSr: " (chart)",
     counts: "System counts",
+    shortLabel: "Short on time?",
+    short: [
+      { id: "in-30-seconds", label: "In 30 seconds" },
+      { id: "faq-clients", label: "Questions from clients" },
+      { id: "faq-recruiters", label: "Questions from recruiters" },
+    ],
   },
   pl: {
     system: "System",
@@ -68,6 +77,12 @@ const TABS: Record<Lang, Ui> = {
     withChart: "z wykresem",
     chartSr: " (wykres)",
     counts: "Liczby systemu",
+    shortLabel: "Mało czasu?",
+    short: [
+      { id: "in-30-seconds", label: "W 30 sekund" },
+      { id: "faq-clients", label: "Pytania klientów" },
+      { id: "faq-recruiters", label: "Pytania rekruterów" },
+    ],
   },
 };
 
@@ -228,20 +243,28 @@ function ClaudePage() {
 
   if (tab === "skills") {
     return (
-      <div className="cv-page">
+      <main className="cv-page">
         <article className="cv-paper">
           <ClaudeHead title={c.title} role={c.role} lang={lang} />
           <SkillsTab lang={lang} />
         </article>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="cv-page">
+    <main className="cv-page">
       <div className="read-progress" aria-hidden="true" />
       <article className="cv-paper">
         <ClaudeHead title={c.title} role={c.role} lang={lang} />
+        <nav className="ai-short" aria-label={TABS[lang].shortLabel}>
+          <span>{TABS[lang].shortLabel}</span>
+          {TABS[lang].short.map((x) => (
+            <a key={x.id} href={`#${x.id}`}>
+              {x.label}
+            </a>
+          ))}
+        </nav>
         <p className="ai-lead">{c.versionLine}</p>
 
         <section className="cv-sec ai-sec">
@@ -275,6 +298,6 @@ function ClaudePage() {
 
         <p className="ai-colophon">{c.colophon}</p>
       </article>
-    </div>
+    </main>
   );
 }

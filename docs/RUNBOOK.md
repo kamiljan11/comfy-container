@@ -202,6 +202,10 @@ node scripts/share-images.mjs https://kamiljan.com
 
 Nowa strona z wlasnym obrazkiem: wpis w `SHARE_PAGES` (`scripts/share-images.mjs`), `image: "https://kamiljan.com/og/<plik>.png"` w jej `pageMeta(...)`, wiersz w tescie `e2e/og-meta.spec.ts` ("pages shared on LinkedIn show a screenshot of themselves").
 
+Tylko czesc obrazkow: drugi argument, np. `node scripts/share-images.mjs http://localhost:5392 uslugi` (pliki z "uslugi" w nazwie). Uslugi i obszary: `public/og/uslugi-<slug>.jpg`, `public/og/obszary-<slug>.jpg`.
+
+Mapa slowniczka dla wyszukiwarek: po dodaniu lub usunieciu hasla `node scripts/slowniczek-sitemap.mjs` (pilnuje tego `src/data/sitemapXml.test.ts`).
+
 Slowniczek ma karty, nie zrzuty: `public/og/slowniczek/<slug>.jpg` + `index.jpg`, rysowane z JSON hasel przez `scripts/slowniczek-og.mjs` (Playwright; czcionki Newsreader i Inter z Google Fonts, wiec potrzebny internet, bez niego skrypt sie zatrzymuje). Po dodaniu albo zmianie hasla:
 
 ```bash

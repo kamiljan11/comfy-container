@@ -27,6 +27,7 @@ export const Route = createFileRoute("/obszary/$slug")({
           title: a?.metaTitle ?? "Obszary | Kamil Jan",
           description: a?.metaDescription ?? "",
           url: `https://kamiljan.com/obszary/${params.slug}`,
+          image: `https://kamiljan.com/og/obszary-${params.slug}.jpg`,
           locale: "pl_PL",
         }),
       ],
