@@ -57,7 +57,10 @@ export function BlockView({
     case "idea":
       return (
         // a warning beside an advice that can harm (`tone`) must not look like the key idea of a chapter
-        <section className={block.tone === "warning" ? "rd-idea rd-warning" : "rd-idea"}>
+        <section
+          className={block.tone === "warning" ? "rd-idea rd-warning" : "rd-idea"}
+          role={block.tone === "warning" ? "note" : undefined}
+        >
           <h2 className="rd-label">
             <Inline text={block.title} heading />
           </h2>

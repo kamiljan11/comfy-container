@@ -153,7 +153,7 @@ test("a change of page puts the focus where the reading goes on, and marks the f
   expect(await count("samādhi")).toBe(await count("Samadhi"));
 
   await count("breathing");
-  await sheet.locator("li a", { hasText: "breathing" }).nth(1).click();
+  await sheet.locator("li a", { hasText: "breathing" }).nth(2).click();
   await expect(sheet).toBeHidden();
   const focus = () => page.evaluate(() => document.activeElement?.textContent ?? "");
   await expect.poll(focus).toMatch(/breathing/i);
@@ -165,11 +165,11 @@ test("a change of page puts the focus where the reading goes on, and marks the f
     );
   await expect.poll(marked).toContain("breathing");
 
-  // the first place stands with the drawing, in the same chapter: no new page, still an answer
+  // the place before it stands with the drawing, in the same chapter: no new page, still an answer
   const second = await page.evaluate(() => window.scrollY);
   sheet = await openContents(page);
   await count("breathing");
-  await sheet.locator("li a", { hasText: "breathing" }).first().click();
+  await sheet.locator("li a", { hasText: "breathing" }).nth(1).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(second);
   await expect.poll(focus).toMatch(/breathing/i);
   expect(await top()).toBeGreaterThanOrEqual(0);
@@ -206,6 +206,8 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
           // the text itself, not its box: a title in the middle runs out on both sides
           return [...root.querySelectorAll("*")].flatMap((el) => {
             if (!el.getClientRects().length || el.closest(".shelf-hidden, script")) return [];
+            // pictures to swipe through run out of the window on purpose
+            if (el.closest(".shelf-inside ul")) return [];
             return [...el.childNodes].flatMap((n) => {
               if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return [];
               const range = document.createRange();
@@ -320,12 +322,12 @@ test("the server already speaks the language of the address", async ({ browser }
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator(".rd-bar .rd-tool").first()).toHaveAttribute("aria-label", "Contents");
   await page.goto("/ksiazki?lang=en");
-  await expect(page).toHaveTitle(/^Books \|/);
+  await expect(page).toHaveTitle(/books for everyday life/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator(".shelf-actions a").first()).toContainText("Read");
   await expect(page.locator(".nav-dd-btn").first()).toContainText("Services");
   await page.goto("/ksiazki");
-  await expect(page).toHaveTitle(/^Książki \|/);
+  await expect(page).toHaveTitle(/duchowość na co dzień/);
   await context.close();
 });
 
