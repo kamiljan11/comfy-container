@@ -9,6 +9,7 @@ import type {
   Book,
   Chapter,
   LinkBlock,
+  ListBlock,
   ListItem,
   ListRole,
   Part,
@@ -82,6 +83,8 @@ type Bullet = "dot" | "think" | "num";
 interface Line {
   text: string;
   bullet?: Bullet;
+  /** The number the author gave this step. */
+  step?: number;
   /** The author's signs standing before the text. */
   signs: string;
   hashes: boolean;
@@ -120,7 +123,10 @@ function read(raw: string): { line: Line; numbered?: boolean } {
       line.signs += "[[think]]";
     }
     if (write) line.signs += "[[write]]";
-    if (keycap) line.bullet = "num";
+    if (keycap) {
+      line.bullet = "num";
+      line.step = Number.parseInt(keycap, 10);
+    }
     rest = rest.slice(whole.length);
   }
   const hashes = /^#{1,3}\s+/.exec(rest);
@@ -170,6 +176,7 @@ export function toLines(raw: string[]): Line[] {
     if (!line.text || /^(\[\[(think|write)\]\])+$/.test(line.text)) {
       pending ??= { text: "", signs: "", hashes: false, bold: false, dash: false };
       pending.bullet = line.bullet ?? pending.bullet;
+      pending.step = line.step ?? pending.step;
       pending.signs += line.signs + line.text;
       continue;
     }
@@ -181,12 +188,14 @@ export function toLines(raw: string[]): Line[] {
     if (T.THINK_AS_ICON.includes(line.text)) line.bullet = "dot";
     if (pending) {
       line.bullet ??= pending.bullet;
+      line.step ??= pending.step;
       line.signs = pending.signs + line.signs;
       pending = undefined;
     }
     const numbered = /^(\*\*)?[0-9]+\.\s+/.exec(line.text);
     if (numbered && !T.H2.has(line.text)) {
       line.bullet = "num";
+      line.step = Number.parseInt(numbered[0].replace("**", ""), 10);
       line.text = (numbered[1] ?? "") + line.text.slice(numbered[0].length);
     }
     if (prev && !line.bullet) {
@@ -275,6 +284,8 @@ function readList(
   let heads = false;
   while (i < lines.length && lines[i].bullet === bullet && !headingLevel(lines[i])) {
     const l = lines[i++];
+    if (bullet === "num" && l.step !== (lines[start].step ?? 0) + items.length)
+      throw new Error(`step ${l.step} out of order: ${l.text}`);
     const inline = /^\*\*(.+?)\*\*\s*(?:[-–—]\s*)?(.+)$/.exec(l.text);
     let item: ListItem = inline ? { head: inline[1], text: inline[2] } : { text: l.text };
     const next = lines[i];
@@ -308,6 +319,13 @@ function roleOf(bullet: Bullet, items: ListItem[], title: string): ListRole {
     items.every((i) => !i.head && wordCount(i.text) <= 12 && !/\?$/.test(i.text)) &&
     items.filter((i) => /\.$/.test(i.text)).length <= 1;
   return short && items.length >= 3 ? "words" : "plain";
+}
+
+/** What every form of the book must know about a list besides its role. */
+function listTraits(first: Line, items: ListItem[]): Pick<ListBlock, "start" | "entries"> {
+  if (first.step && first.step > 1) return { start: first.step };
+  const mean = items.reduce((sum, i) => sum + i.text.length, 0) / items.length;
+  return items.length >= 24 && mean > 140 && items.every((i) => i.head) ? { entries: true } : {};
 }
 
 const link = (l: Line): LinkBlock | undefined => {
@@ -406,12 +424,13 @@ export function blocksOf(lines: Line[]): Block[] {
       i++;
     } else if (l.bullet) {
       const { items, end } = readList(lines, i);
-      out.push({ kind: "list", role: roleOf(l.bullet, items, ""), items });
+      const role = roleOf(l.bullet, items, "");
+      out.push({ kind: "list", role, ...listTraits(l, items), items });
       i = end;
     } else if (isListTitle(l, next)) {
       const { items, end } = readList(lines, i + 1);
       const role = roleOf(next.bullet as Bullet, items, l.text);
-      out.push({ kind: "list", role, title: shown(l), items });
+      out.push({ kind: "list", role, title: shown(l), ...listTraits(next, items), items });
       i = end;
     } else if (HOLY.test(l.text)) {
       const items: ListItem[] = [];
@@ -493,7 +512,8 @@ export function build(key: Book["key"], decided = true): Book {
     throw new Error(`${key}: chapter not found: ${specs[raw.length].src}`);
   parts.forEach((p, i) => {
     if (intros[i].length) p.intro = intros[i].join(" ");
-    if (p.intro?.startsWith(T.PART_CAPTION)) Object.assign(p, credited("spiritual-pilgrim"));
+    if (p.intro?.startsWith(T.PART_CAPTION))
+      Object.assign(p, { picture: T.PART_PICTURE }, credited(T.PART_PICTURE.id));
   });
 
   let number = 0;

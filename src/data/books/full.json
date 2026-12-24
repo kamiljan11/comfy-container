@@ -97,7 +97,7 @@
     {
       "kind": "figure",
       "id": "toronto",
-      "alt": "The sculpture Symbolic Peace in Toronto",
+      "alt": "Kamil Jan stands beside a round metal peace sign taller than he is; small symbols are cut all over it, among them the cross, the crescent, the Om and yin and yang. The photograph follows his letter to the reader.",
       "caption": "Toronto 2023, \"Symbolic Peace\" sculpture by Mathew Rosenblatt and Liquid PXL. Toronto Distillery District.",
       "source": "Symbolic Peace, sculpture by Mathew Rosenblatt and Liquid PXL, Distillery District, Toronto. Photograph, 2023."
     },
@@ -245,7 +245,11 @@
     },
     {
       "title": "Take Actionable Steps",
-      "intro": "\"Spiritual Pilgrim\", wood engraving. Artist unknown. \"L'atomosphere: meteorologie populaire\" written by Camille Flammarion, p. 163, published in 1888. Color version – Gunther Scholl.",
+      "intro": "\"Spiritual Pilgrim\", wood engraving. Artist unknown. \"L'atmosphère: météorologie populaire\" written by Camille Flammarion, p. 163, published in 1888. Color version – Gunther Scholl.",
+      "picture": {
+        "id": "spiritual-pilgrim",
+        "alt": "A man in a long red robe kneels where the starry sky meets the earth and puts his head and one hand through it, into a world of clouds, fire and wheels. The picture opens part two, before the practical chapters."
+      },
       "credit": "Used with permission.",
       "source": "Wood engraving, artist unknown, from Camille Flammarion, L'atmosphère: météorologie populaire, 1888, p. 163. Colour version: Gunther Scholl. Used with permission."
     }
@@ -304,7 +308,7 @@
         {
           "kind": "figure",
           "id": "eternitys-gate",
-          "alt": "Painting of an old man bent in his chair, his face in his hands",
+          "alt": "A man in blue sits bent forward on a wooden chair by a fire, his face hidden in his fists. The painting closes the preface, before the chapter on suffering.",
           "caption": "\"Sorrowing Old Man (At Eternity's Gate)\" by Vincent van Gogh",
           "source": "Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890."
         }
@@ -821,7 +825,7 @@
         {
           "kind": "figure",
           "id": "ancient-of-days",
-          "alt": "William Blake, The Ancient of Days",
+          "alt": "A bearded old man kneels in a red sun among dark clouds and reaches down into the dark with an open pair of compasses. The picture closes the chapter on suffering.",
           "caption": "William Blake, The Ancient of Days, 1794. (Digital image courtesy of the William Blake Archive.)",
           "source": "William Blake, The Ancient of Days, 1794. Digital image courtesy of the William Blake Archive."
         }
@@ -1094,7 +1098,7 @@
         {
           "kind": "figure",
           "id": "eye-of-providence",
-          "alt": "Engraving of the Eye of Providence",
+          "alt": "One open human eye, painted on dark blue, with golden rays going out from it. The painting closes the chapter on spirituality, where the text turns to consciousness.",
           "caption": "William Preston (1742–1818) - The Eye Of Providence",
           "source": "The Eye of Providence; the caption names William Preston (1742–1818)."
         }
@@ -1228,7 +1232,7 @@
         {
           "kind": "figure",
           "id": "labyrinth",
-          "alt": "Drawing of the lost labyrinth of Egypt",
+          "alt": "An old engraved plan of a square building: a maze in the middle, twelve courts with patterns of their own around it, and a border of standing figures. It closes the chapter on consciousness.",
           "caption": "The Great Lost Labyrinth of Egypt.",
           "source": "The Great Lost Labyrinth of Egypt, engraving."
         }
@@ -1307,7 +1311,7 @@
         {
           "kind": "figure",
           "id": "jacobs-dream",
-          "alt": "William Blake, Jacob's Dream",
+          "alt": "A man sleeps on the ground under the stars; from beside him a wide winding stair climbs to the sun, and robed figures, some with wings, walk up and down. The picture closes the chapter on the evolution of consciousness.",
           "caption": "\"Jacob's Dream\" (William Blake)",
           "source": "William Blake, Jacob's Dream."
         }
@@ -1521,7 +1525,7 @@
         {
           "kind": "figure",
           "id": "oversoul",
-          "alt": "Alex Grey, Oversoul",
+          "alt": "A golden face looks up, a point of light on its forehead; around it, row upon row to the edges, stand burning rings and blue eyes. The painting closes the chapter on the levels of consciousness.",
           "caption": "Oversoul – Alex Grey",
           "credit": "Used with permission.",
           "source": "Alex Grey, Oversoul. Used with permission."
@@ -1748,7 +1752,7 @@
         {
           "kind": "figure",
           "id": "green-lion",
-          "alt": "Alchemical emblem of a green lion devouring the sun",
+          "alt": "A coloured emblem: the lion rears up in a landscape of hills and bites into a sun that has a human face, and red runs from the bite. It closes the chapter on peak experiences.",
           "caption": "The Green Lion Devouring the Sun (D. Stolcius von Stolcenberg, Viridarium chymicum)",
           "source": "The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum."
         }
@@ -1815,7 +1819,7 @@
         {
           "kind": "figure",
           "id": "the-universe",
-          "alt": "Painting of the universe",
+          "alt": "Two people stand side by side on a rock, dark against a huge spiral galaxy in orange, pink and blue. The painting closes the chapter on why consciousness should be central to life.",
           "caption": "\"The Universe\" by Lindsay Manolakos",
           "credit": "Used with permission.",
           "source": "Lindsay Manolakos, The Universe, 2014. Used with permission."
@@ -1899,7 +1903,7 @@
         {
           "kind": "figure",
           "id": "emblem-21",
-          "alt": "Emblem 21 from Atalanta Fugiens",
+          "alt": "An engraving: a man in a long robe draws on a brick wall with large compasses, a circle around a triangle, a square, and a small circle with a man and a woman in it. It closes the chapter on complete lasting happiness.",
           "caption": "Emblem 21 (Michael Maier, Atalanta Fugiens, 1617)",
           "source": "Michael Maier, Atalanta Fugiens, Emblem 21, 1617."
         }
@@ -2073,7 +2077,7 @@
         {
           "kind": "figure",
           "id": "dmt-session",
-          "alt": "A breathing session led at Festival Wibracje",
+          "alt": "About fifteen people sit in a circle on mats in the grass, in evening light, with a hand drum beside them and tents behind. The photograph closes the chapter on the practical path.",
           "caption": "Festival Wibracje (Poland) - Kamil Jan Running DMT Session",
           "source": "Kamil Jan leading a session at Festival Wibracje, Poland. Photograph."
         }
@@ -2218,7 +2222,7 @@
         {
           "kind": "figure",
           "id": "creation-of-adam",
-          "alt": "Michelangelo, The Creation of Adam",
+          "alt": "A naked man lies on the ground and stretches out his hand; God, carried by angels in a red cloak, reaches towards him, and their fingers almost touch. The fresco closes the chapter on the sessions.",
           "caption": "Michelangelo - Creation of Adam",
           "source": "Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512."
         }
@@ -2421,7 +2425,7 @@
         {
           "kind": "figure",
           "id": "light-in-the-soul",
-          "alt": "Chirila Corina, The Light in the Soul",
+          "alt": "The outline of a person in pale blue strokes, a yellow light whirling in the chest and a smaller one in the head. The painting closes the chapter on the evolutionary mindset.",
           "caption": "The Light in The Soul' by Chirila Corina",
           "credit": "Used with permission.",
           "source": "Chirila Corina, The Light in the Soul. Used with permission."
@@ -2602,7 +2606,7 @@
         {
           "kind": "figure",
           "id": "alchemist",
-          "alt": "An alchemist seated at a table",
+          "alt": "In a dark, high room a man in a black cap bends over his writing; beside him large open books catch the light, and a globe stands behind them. The painting closes the chapter on doing your very best.",
           "caption": "Wijck (follower) Alchemist Seated at a Table",
           "source": "Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century."
         }
@@ -2787,7 +2791,7 @@
         {
           "kind": "figure",
           "id": "scholar",
-          "alt": "A scholar in his study by a bright window",
+          "alt": "An etching in black and white: a man in a white cap leans on his desk and looks at a disc of light that shines in front of the window. It closes the chapter on formal practice.",
           "caption": "A Scholar in his Study by Rembrandt van Rijn 1652",
           "source": "Rembrandt van Rijn, A Scholar in His Study, 1652."
         }
@@ -3176,6 +3180,7 @@
         {
           "kind": "list",
           "role": "steps",
+          "start": 8,
           "items": [
             {
               "head": "Interconnectedness.",
@@ -3225,7 +3230,7 @@
         {
           "kind": "figure",
           "id": "wanderer",
-          "alt": "A man on a rock above a sea of fog",
+          "alt": "Seen from behind, a man in a dark coat stands on a rock with a stick in his hand and looks out over mist, cliffs and far mountains. The painting closes the chapter on micro-awareness.",
           "caption": "Wanderer above the Sea of Fog, Caspar David Friedrich",
           "source": "Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818."
         }
@@ -3423,7 +3428,7 @@
         {
           "kind": "figure",
           "id": "alerce",
-          "alt": "A very old alerce tree in a Chilean forest",
+          "alt": "A look up from the foot of a huge tree: a broad, furrowed trunk, twisted bare branches and a dark green crown against the sky. The photograph closes the chapter on deep reflection.",
           "caption": "Alerce Milenario or Gran Abuelo - possibly oldest tree in the world unconfirmed estimation of 5484 years located in Alerce Costero National Park. photo by Cristian Kovadloff / Anadolu Agency / Gettyimages.ru",
           "credit": "Used with permission.",
           "source": "Alerce Milenario (Gran Abuelo), Alerce Costero National Park, Chile. Photograph: Cristian Kovadloff / Anadolu Agency / Getty Images. Used with permission."
@@ -4146,7 +4151,7 @@
         {
           "kind": "figure",
           "id": "munch-sun",
-          "alt": "Edvard Munch, The Sun",
+          "alt": "A white sun stands over the sea between bare rocks and sends coloured rays across the whole sky. The painting closes the chapter on a healthy lifestyle.",
           "caption": "The Sun, 1909 by Edvard Munch",
           "source": "Edvard Munch, The Sun, 1909."
         }
@@ -4171,6 +4176,7 @@
         {
           "kind": "list",
           "role": "plain",
+          "entries": true,
           "items": [
             {
               "head": "Develop your intuition (gut feeling, inner voice).",
