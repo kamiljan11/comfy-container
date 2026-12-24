@@ -170,7 +170,8 @@ export function WorkDay({ lang }: { lang: Lang }) {
     { key: "conversations", n: now.conversations, text: t.now.conversations },
     { key: "agents", n: now.agents, text: t.now.agents },
     { key: "stopped", n: now.stopped, text: t.now.stopped },
-    { key: "owner", n: now.owner, text: t.now.owner },
+    // only when the figures hold the hours of the owner's messages
+    ...(now.owner === undefined ? [] : [{ key: "owner", n: now.owner, text: t.now.owner }]),
   ];
   const whole = [
     { n: DAY.totals.agents, text: t.whole.agents },
@@ -225,10 +226,12 @@ export function WorkDay({ lang }: { lang: Lang }) {
               aria-valuetext={t.sentence({ time, ...now })}
               onChange={(e) => moveTo(Number(e.target.value))}
             />
-            <div className="day-lane day-lane-marks">
-              <span className="day-name">{t.ownerRow}</span>
-              <Marks counts={DAY.owner} kind="owner" />
-            </div>
+            {DAY.owner && (
+              <div className="day-lane day-lane-marks">
+                <span className="day-name">{t.ownerRow}</span>
+                <Marks counts={DAY.owner} kind="owner" />
+              </div>
+            )}
             {DAY.lanes.map((lane) => (
               <LaneRow
                 key={lane.id}

@@ -14,7 +14,8 @@ private text to leak. Screenshots of panels: client names on them, and a picture
 visitor's own process drawn as a graph: `/obszary` pages already do this.
 
 **Consequences:** No dependency, no request, no cookie. A new day is a pull request (`docs/WORKDAY.md`). The
-section shows at what hours Kamil wrote messages that day.
+hours of Kamil's messages are left out, and a conversation is shown by the whole hour: at ten minutes a short
+answer after a silence mostly gave away the message before it (28 of 39 on the first day).
 
 **Traps:** The log of the checks is kept for about two days. Lane names are written by hand: they are the one
 place where a client's name could get in.

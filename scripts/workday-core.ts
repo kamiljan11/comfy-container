@@ -5,6 +5,7 @@
 
 export const STEP = 10;
 export const STEPS = (24 * 60) / STEP;
+const HOURS = 24;
 /** A conversation with fewer minutes of work than this is counted, not drawn. */
 export const MIN_MINUTES = 30;
 
@@ -62,18 +63,23 @@ function countSteps(minutes: number[]): number[] {
   return steps;
 }
 
-/** Turns the minutes of every conversation into the figures of the page (src/lib/workday.ts reads them). */
+/**
+ * Turns the minutes of every conversation into the figures of the page (src/lib/workday.ts reads them). The
+ * hours of the owner's messages are left out unless `ownerHours` asks for them; their total is always there.
+ */
 export function summarise({
   day,
   conversations,
   lanes,
   published,
+  ownerHours = false,
 }: {
   day: string;
   conversations: Map<string, Conversation>;
   /** conversation id -> lane id; the conversation id stays out of the result */
   lanes: Record<string, string>;
   published: Published[];
+  ownerHours?: boolean;
 }) {
   const active = [...conversations].filter(([, c]) => c.answers.size > 0 || c.agents.length > 0);
   const long = active.filter(([, c]) => c.answers.size >= MIN_MINUTES);
@@ -91,11 +97,12 @@ export function summarise({
           working[s] += 1;
           all[s] += 1;
         }
-      const talking = new Set([...c.answers].map(stepOf));
+      const hours = new Set([...c.answers].map((m) => Math.floor(m / 60)));
       return {
         id: lanes[id],
-        // one character for each ten minutes: 1 = the conversation itself answered
-        talking: working.map((_, s) => (talking.has(s) ? "1" : "0")).join(""),
+        // one character for each hour: 1 = the conversation itself answered. Not finer on purpose: a short
+        // answer after a silence mostly follows a message, so ten minutes would show when the owner wrote.
+        talking: Array.from({ length: HOURS }, (_, h) => (hours.has(h) ? "1" : "0")).join(""),
         agents: working.join(" "),
         agentsTotal: c.agents.length,
       };
@@ -110,7 +117,7 @@ export function summarise({
     day,
     step: STEP,
     lanes: drawn,
-    owner: owner.join(" "),
+    ...(ownerHours ? { owner: owner.join(" ") } : {}),
     stopped: stopped.join(" "),
     published,
     totals: {

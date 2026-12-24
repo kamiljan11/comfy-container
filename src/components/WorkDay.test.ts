@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import file from "../data/workday.json";
 import { WORKDAY_COPY } from "../content/workday";
-import { readWorkDay } from "../lib/workday";
+import { readWorkDay, readingAt } from "../lib/workday";
 import { WorkDay, WorkDayTeaser } from "./WorkDay";
 
 /** What the server sends: the whole chart has to be there before any script runs. */
@@ -16,17 +16,21 @@ describe.each(["en", "pl"] as const)("the day as the server sends it (%s)", (lan
   const html = plain(renderToStaticMarkup(createElement(WorkDay, { lang })));
   const t = WORKDAY_COPY[lang];
 
-  it("draws every conversation, message and stop", () => {
+  it("draws every conversation and stop, and his messages only when the file has their hours", () => {
     for (const name of Object.values(t.lanes)) expect(html).toContain(`>${name}<`);
     expect(count(html, 'class="day-ridge"')).toBe(day.lanes.length);
-    const marks = [...day.owner, ...day.stopped].filter((n) => n > 0);
+    const marks = [...(day.owner ?? []), ...day.stopped].filter((n) => n > 0);
     expect(count(html, "<i ")).toBe(marks.length);
+    expect(html.includes(`>${t.ownerRow}<`)).toBe(day.owner !== undefined);
+    expect(html.includes("day-reading-owner")).toBe(day.owner !== undefined);
+    expect(html).not.toContain("undefined");
   });
 
   it("opens at the busiest moment, with the clock and a screen reader saying the same", () => {
     expect(html).toContain('<span class="day-clock" aria-hidden="true">21:30</span>');
-    expect(html).toMatch(/aria-valuetext="21:30\. [^"]*: 7\. [^"]*: 29\. [^"]*: 18\. [^"]*: 3\."/);
-    expect(count(html, "day-lane is-at-work")).toBe(7);
+    const now = readingAt(day, day.totals.busiestStep);
+    expect(html).toContain(`aria-valuetext="${t.sentence({ time: "21:30", ...now })}"`);
+    expect(count(html, "day-lane is-at-work")).toBe(now.conversations);
     expect(html).toContain(t.play);
     expect(html).not.toContain(t.pause);
   });

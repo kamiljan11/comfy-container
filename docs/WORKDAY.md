@@ -16,13 +16,14 @@ and its alternatives: `docs/adr/0018-one-day-of-work-counted-from-logs.md`.
 Time is UTC, which is also the time in Iceland. A step is ten minutes.
 
 - **Conversation:** one Claude Code session of the owner that answered in at least 30 different minutes that
-  day. Shorter ones are only counted (`totals.shorter`).
+  day. Shorter ones are only counted (`totals.shorter`). When it worked is shown by the whole hour.
 - **Agent:** one helper started by such a conversation that answered at least once that day. "Agents at work"
   is the number of different agents that answered in a step; one agent counts once in a step, however busy.
-- **My messages:** messages the app marks as written by a person, in the drawn conversations. Notes the app
+- **My messages:** the total only. The hours stay out of the file, because this repository is public; the script
+  writes them only with `--owner-hours`, and the chart then draws a row for them by itself. They are messages the app marks as written by a person, in the drawn conversations. Notes the app
   adds by itself are cut off first.
 - **Stopped by checks:** `blocked` events in the log of the automatic checks for those conversations. A block
-  is not always a real mistake: it also holds false alarms and small style faults the agent then repairs.
+  is not always a real mistake (the page says so): it also holds false alarms and small style faults the agent then repairs.
 - **Published:** commits on `main` of this repository that day, by commit time.
 
 ## A new day

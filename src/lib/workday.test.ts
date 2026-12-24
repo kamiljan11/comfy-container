@@ -66,7 +66,7 @@ describe("counting a day (scripts/workday-core)", () => {
       published: [],
     });
     expect(out.lanes[0].agents.startsWith("2 1 0")).toBe(true);
-    expect(out.lanes[0].talking.startsWith("1110")).toBe(true);
+    expect(out.lanes[0].talking).toBe(`1${"0".repeat(23)}`);
     expect(out.totals).toEqual({
       conversations: 1,
       shorter: 1,
@@ -76,6 +76,18 @@ describe("counting a day (scripts/workday-core)", () => {
       stopped: 1,
     });
     expect(JSON.stringify(out)).not.toContain("-id");
+  });
+
+  it("writes the hours of the owner's messages only when asked, their number always", () => {
+    const input = {
+      day: DAY,
+      conversations: new Map([["a", conversation({ owner: [3, 25] })]]),
+      lanes: { a: "laptop" },
+      published: [],
+    };
+    expect(summarise(input)).not.toHaveProperty("owner");
+    expect(summarise(input).totals.ownerMessages).toBe(2);
+    expect(summarise({ ...input, ownerHours: true }).owner?.startsWith("1 0 1 0")).toBe(true);
   });
 
   it("stops at a long conversation without a name, and at a commit without a pull request", () => {
@@ -101,9 +113,9 @@ describe("the day on the page", () => {
   it("has totals that agree with the rows they sum up", () => {
     expect(day.totals.conversations).toBe(day.lanes.length);
     expect(day.totals.agents).toBe(sum(day.lanes.map((l) => l.agentsTotal)));
-    expect(day.totals.ownerMessages).toBe(sum(day.owner));
+    if (day.owner) expect(day.totals.ownerMessages).toBe(sum(day.owner));
     expect(day.totals.stopped).toBe(sum(day.stopped));
-    const agents = day.owner.map((_, s) => readingAt(day, s).agents);
+    const agents = day.stopped.map((_, s) => readingAt(day, s).agents);
     expect(agents[day.totals.busiestStep]).toBe(Math.max(...agents));
   });
 
@@ -114,6 +126,12 @@ describe("the day on the page", () => {
     // the title and the lead say these in words
     expect(day.day).toBe("2026-12-23");
     expect(day.lanes).toHaveLength(8);
+  });
+
+  it("shows a conversation by the whole hour", () => {
+    for (const lane of file.lanes) expect(lane.talking).toMatch(/^[01]{24}$/);
+    const hours = day.lanes[0].talking;
+    expect(hours.every((on, s) => on === hours[s - (s % 6)])).toBe(true);
   });
 
   it("refuses a list that does not cover the day", () => {

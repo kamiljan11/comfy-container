@@ -8135,7 +8135,9 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
 }
 .day-now dl {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* three figures, or four when the file holds the hours of the owner's messages */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 12px 20px;
   margin: 0;
 }
@@ -8486,8 +8488,12 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   }
   /* the figure beside its name: the clock, the figures and the chart fit on one phone screen */
   .day-now dl {
+    grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px 12px;
+  }
+  .day-reading:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .day-reading {
     flex-direction: row-reverse;

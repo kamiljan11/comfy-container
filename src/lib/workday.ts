@@ -6,7 +6,7 @@
 
 export type Lane = {
   id: string;
-  /** Per step: did the conversation itself answer. */
+  /** Per step: did the conversation itself answer in the hour this step belongs to. */
   talking: boolean[];
   /** Per step: how many of its agents were at work. */
   agents: number[];
@@ -21,7 +21,8 @@ export type WorkDay = {
   step: number;
   steps: number;
   lanes: Lane[];
-  owner: number[];
+  /** Messages from the owner per step; missing when the file keeps his hours private. */
+  owner?: number[];
   stopped: number[];
   published: { minute: number; pr: number }[];
   totals: {
@@ -37,7 +38,7 @@ export type WorkDay = {
 /** The file as the script writes it: a list of counts is one line of text. */
 export type WorkDayFile = Omit<WorkDay, "steps" | "lanes" | "owner" | "stopped"> & {
   lanes: { id: string; talking: string; agents: string; agentsTotal: number }[];
-  owner: string;
+  owner?: string;
   stopped: string;
 };
 
@@ -52,7 +53,7 @@ export function readWorkDay(file: WorkDayFile): WorkDay {
   return {
     ...file,
     steps,
-    owner: counts(file.owner, "owner"),
+    owner: file.owner === undefined ? undefined : counts(file.owner, "owner"),
     stopped: counts(file.stopped, "stopped"),
     lanes: file.lanes.map((lane) => {
       const agents = counts(lane.agents, lane.id);
@@ -60,7 +61,10 @@ export function readWorkDay(file: WorkDayFile): WorkDay {
         ...lane,
         agents,
         peak: Math.max(...agents),
-        talking: Array.from({ length: steps }, (_, s) => lane.talking[s] === "1"),
+        talking: Array.from(
+          { length: steps },
+          (_, s) => lane.talking[Math.floor((s * file.step) / 60)] === "1",
+        ),
       };
     }),
   };
@@ -70,19 +74,19 @@ export type Reading = {
   conversations: number;
   agents: number;
   stopped: number;
-  owner: number;
+  owner?: number;
 };
 
 export const laneWorks = (lane: Lane, step: number): boolean =>
   lane.talking[step] || lane.agents[step] > 0;
 
-/** What was going on in one step. */
+/** What was going on in one step (the conversations: in its hour). */
 export function readingAt(day: WorkDay, step: number): Reading {
   return {
     conversations: day.lanes.filter((lane) => laneWorks(lane, step)).length,
     agents: day.lanes.reduce((sum, lane) => sum + lane.agents[step], 0),
     stopped: day.stopped[step],
-    owner: day.owner[step],
+    owner: day.owner?.[step],
   };
 }
 

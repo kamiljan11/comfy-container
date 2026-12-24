@@ -4,6 +4,8 @@
  * (src/data/workday.json). Records in, counts out: no title, text, path or name from a conversation ever
  * reaches the output, only how many of something happened in each ten minutes.
  *
+ * The hours of the owner's messages are written only with --owner-hours.
+ *
  *   node scripts/workday.mjs --day 2026-12-23 --lanes lanes.json --checks <dir with gates*.jsonl> <projects dir>...
  *
  * lanes.json stays outside this repository: { "<conversation id>": "<lane id from src/content/workday.ts>" }.
@@ -24,6 +26,7 @@ const { values, positionals: roots } = parseArgs({
     day: { type: "string" },
     lanes: { type: "string" },
     checks: { type: "string" },
+    "owner-hours": { type: "boolean", default: false },
     out: {
       type: "string",
       default: fileURLToPath(new URL("../src/data/workday.json", import.meta.url)),
@@ -111,6 +114,7 @@ const data = summarise({
   conversations,
   lanes: JSON.parse(readFileSync(lanesFile, "utf8")),
   published,
+  ownerHours: values["owner-hours"],
 });
 writeFileSync(out, `${JSON.stringify(data, null, 2)}\n`);
 console.log(data.totals);

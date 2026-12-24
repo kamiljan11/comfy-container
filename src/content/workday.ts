@@ -21,7 +21,8 @@ export type WorkDayCopy = {
     conversations: number;
     agents: number;
     stopped: number;
-    owner: number;
+    /** Missing when the figures keep the owner's hours private. */
+    owner?: number;
   }) => string;
   ownerRow: string;
   stoppedRow: string;
@@ -42,13 +43,13 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
     play: "Play the day",
     pause: "Pause",
     now: {
-      conversations: "conversations at work",
+      conversations: "conversations in this hour",
       agents: "agents at work",
       stopped: "stopped by checks",
       owner: "messages from me",
     },
     sentence: (n) =>
-      `${n.time}. Conversations at work: ${n.conversations}. Agents at work: ${n.agents}. Stopped by checks: ${n.stopped}. Messages from me: ${n.owner}.`,
+      `${n.time}. Conversations in this hour: ${n.conversations}. Agents at work: ${n.agents}. Stopped by checks: ${n.stopped}.${n.owner === undefined ? "" : ` Messages from me: ${n.owner}.`}`,
     ownerRow: "My messages",
     stoppedRow: "Stopped by checks",
     lanes: {
@@ -68,7 +69,7 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
       published: "changes published on this site",
     },
     note: (shorter) =>
-      `Counted every ten minutes from the logs Claude Code keeps on my laptop, in Icelandic time. An agent is a helper that gets one task and hands back the result. ${String(shorter)} shorter conversations are not drawn.`,
+      `Counted from the logs Claude Code keeps on my laptop, in Icelandic time: agents and stops every ten minutes, conversations by the hour. Every stop counts, false alarms included. An agent is a helper that gets one task and hands back the result. ${String(shorter)} shorter conversations are not drawn.`,
     resultsTitle: "Published here that day, open and check",
     results: [
       { pr: 193, text: "The AI dictionary got an English version", href: "/slowniczek" },
@@ -98,13 +99,13 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
     play: "Odtwórz dzień",
     pause: "Zatrzymaj",
     now: {
-      conversations: "rozmowy przy pracy",
+      conversations: "rozmowy w tej godzinie",
       agents: "agenci przy pracy",
       stopped: "zatrzymane przez kontrole",
       owner: "moje wiadomości",
     },
     sentence: (n) =>
-      `${n.time}. Rozmowy przy pracy: ${n.conversations}. Agenci przy pracy: ${n.agents}. Zatrzymane przez kontrole: ${n.stopped}. Moje wiadomości: ${n.owner}.`,
+      `${n.time}. Rozmowy w tej godzinie: ${n.conversations}. Agenci przy pracy: ${n.agents}. Zatrzymane przez kontrole: ${n.stopped}.${n.owner === undefined ? "" : ` Moje wiadomości: ${n.owner}.`}`,
     ownerRow: "Moje wiadomości",
     stoppedRow: "Zatrzymane przez kontrole",
     lanes: {
@@ -124,7 +125,7 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
       published: "zmian opublikowanych na tej stronie",
     },
     note: (shorter) =>
-      `Policzone co dziesięć minut z dzienników, które Claude Code prowadzi na moim laptopie, według czasu islandzkiego. Agent to pomocnik, który dostaje jedno zadanie i oddaje wynik. Krótsze rozmowy, których tu nie narysowałem: ${String(shorter)}.`,
+      `Policzone z dzienników, które Claude Code prowadzi na moim laptopie, według czasu islandzkiego: agenci i zatrzymania co dziesięć minut, rozmowy co godzinę. Liczy się każde zatrzymanie, także fałszywy alarm. Agent to pomocnik, który dostaje jedno zadanie i oddaje wynik. Krótsze rozmowy, których tu nie narysowałem: ${String(shorter)}.`,
     resultsTitle: "Opublikowane tu tego dnia, otwórz i sprawdź",
     results: [
       { pr: 193, text: "Słowniczek AI dostał wersję angielską", href: "/slowniczek" },
