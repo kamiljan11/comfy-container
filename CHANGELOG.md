@@ -5,6 +5,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /case-studies, the agency platform: it said in three places that three client sites run on it; cars, tours and beauty.reykjawwwik.is are demos of invented companies (projects.json), the one client site is journeyiceland.is.
+- /case-studies: 25 studies instead of 23. New: the AI dictionary written and reviewed by AI agents, and code tests moved from paid GitHub machines to a throw-away virtual machine. Rewritten: the chat on this site (facts from the site's own data, eight control questions before, the four wrong ones again after, the newer model). Polish and English.
 - Chat: at most 15 questions in ten minutes from one address; the shared cap of 200 an hour stays behind it. Past either one the visitor gets the same short polite sentence with the e-mail address. The privacy policy now names the chat next to the form.
 - Forms and chat: the server forgets an IP address ten minutes after the last request it counted, as the privacy policy says. Until now it stopped counting then, but kept the address until a restart or 5000 newer ones.
 - Chat and lead brief: the model name can be changed, and taken back, without a deploy, by the value `chatModel` in a Vercel configuration store. Only `claude-haiku-<version>` names count. Without a store, or when the store or the stored model fails, the built-in model answers. After two failed, empty, cut or slow answers in a row a server instance leaves the stored model alone for ten minutes. The response header `x-chat-model` says which one did.
