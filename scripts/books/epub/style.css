@@ -115,13 +115,22 @@ section.idea {
   border-top: 1px solid;
   border-bottom: 1px solid;
 }
-/* A warning beside an advice that can harm: framed on all sides, and kept with the advice. */
+/* A warning beside an advice that can harm: framed on all sides. A short one is never cut,
+   a long one only between its paragraphs. */
 section.warning {
   margin: 1.6em 0;
   padding: 1em 1em 0.2em;
   border: 3px double;
-  page-break-before: avoid;
-  break-before: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning.long {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+section.warning p {
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
 section.warning .label {
   font-weight: bold;

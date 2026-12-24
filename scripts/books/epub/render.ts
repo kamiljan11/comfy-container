@@ -146,6 +146,9 @@ function figure(d: Drawing | undefined, ctx: Context, caption?: Inline, by?: Inl
   return `<figure>${img}<figcaption>${under}</figcaption></figure>`;
 }
 
+/** A warning of more than half a page may go on over the page, but only between its paragraphs. */
+const long = (text: Inline[]) => text.length > 1 && text.join("").length > 500;
+
 export function block(b: Block, ctx: Context, level?: 2 | 3, index?: number): string {
   switch (b.kind) {
     case "lead":
@@ -160,7 +163,7 @@ export function block(b: Block, ctx: Context, level?: 2 | 3, index?: number): st
       return list(b, ctx, index);
     case "idea":
       // a warning is announced as a note, and its frame is heavier than that of a key idea
-      return `<section class="idea${b.tone ? ` ${b.tone}" role="note" epub:type="notice"` : '"'}><h2 class="label">${inline(b.title, ctx)}</h2>${b.text
+      return `<section class="idea${b.tone ? ` ${b.tone}${long(b.text) ? " long" : ""}" role="note" epub:type="notice"` : '"'}><h2 class="label">${inline(b.title, ctx)}</h2>${b.text
         .map((t) => `<p>${inline(t, ctx)}</p>`)
         .join("")}</section>`;
     case "quote":

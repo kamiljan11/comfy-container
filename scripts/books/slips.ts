@@ -393,9 +393,14 @@ export interface Note {
   chapter: string;
   /** Words of the block that the note follows; inside a session the note stays in the session. */
   after: string;
+  /** The advice is one item of a list: the item itself sends to the note, which stands under the list
+   *  and may fall on the next page. */
+  item?: true;
   title: string;
   text: string[];
 }
+
+export const READ_NOTE = "Please read the note below this list first.";
 
 const BREATH = {
   title: "Before you practise strong breathing",
@@ -423,6 +428,7 @@ export const SHORT_NOTES: Note[] = [
   {
     chapter: "Develop Formal Spiritual Practice",
     after: "Settle into stillness and practice controlled breathing",
+    item: true,
     ...BREATH_AGAIN,
   },
 ];
@@ -431,6 +437,7 @@ export const FULL_NOTES: Note[] = [
   {
     chapter: "What are the Peak Experiences?",
     after: "Psychedelics are well-documented",
+    item: true,
     title: "Not every way on this list is for everyone",
     text: [
       "Psychedelics are against the law in many countries. They can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them.",
@@ -442,11 +449,13 @@ export const FULL_NOTES: Note[] = [
   {
     chapter: "Develop Formal Spiritual Practice",
     after: "Settle into stillness (floor or chair)",
+    item: true,
     ...BREATH_AGAIN,
   },
   {
     chapter: "Practice Deep Reflection",
     after: "Allow your mind the freedom to explore ideas",
+    item: true,
     title: "When you drive",
     text: [
       "Keep your mind on the road. Deep thinking can wait for a walk, a window or a parked car.",
@@ -455,6 +464,7 @@ export const FULL_NOTES: Note[] = [
   {
     chapter: "Develop Conciouss Healthy Lifestyle",
     after: "Explore strategic and data-driven fasting protocols",
+    item: true,
     title: "Fasting is not for everyone",
     text: [
       "Do not fast, and do not cut your food sharply, if you are pregnant or breastfeeding, under 18, underweight, or have ever had an eating disorder. If you have diabetes or another illness, or take any medicines, ask your doctor first, and do not change your medicines on your own.",
@@ -463,10 +473,10 @@ export const FULL_NOTES: Note[] = [
   {
     chapter: "Develop Conciouss Healthy Lifestyle",
     after: "Microdosing psilocybin",
+    item: true,
     title: "Please read this before you copy it",
     text: [
-      "This is a personal routine, not advice.",
-      "Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
+      "This is a personal routine, not advice. Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
       "Three days on water alone can make you seriously ill. Do it only under the care of a doctor, and not at all if you are pregnant or breastfeeding, under 18, underweight, have diabetes, heart or kidney disease, or have ever had an eating disorder. If you feel faint or confused, or your heart beats unevenly, stop and get medical help at once.",
     ],
   },

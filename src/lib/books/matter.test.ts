@@ -2,7 +2,7 @@
 // exercises, typographic signs. One source for the PDF, the EPUB and the site.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FULL_NOTES, SHORT_NOTES } from "../../../scripts/books/slips.ts";
+import { FULL_NOTES, READ_NOTE, SHORT_NOTES } from "../../../scripts/books/slips.ts";
 import { build, withNotes } from "../../../scripts/books/build-model.ts";
 import { exercises, headings } from "./matter.ts";
 import { blockStrings, bookStrings, pictureSources, plainText } from "./model.ts";
@@ -66,6 +66,10 @@ describe("warnings beside advice that can harm", () => {
     const note = blocks[at + 1];
     expect(notes([note])).toHaveLength(1);
     for (const words of must) expect(blockStrings(note).join(" ")).toMatch(words);
+    // the item itself sends to the note, which may fall on the next page
+    const list = blocks[at];
+    const item = list.kind === "list" && list.items.find((i) => i.text.includes(advice));
+    expect(item && item.note).toBe(READ_NOTE);
   });
 
   it.each(["short", "full"] as const)("%s: inside the session they belong to", (key) => {
@@ -146,7 +150,7 @@ describe("contents and exercises", () => {
       for (const g of groups) {
         const rows = g.items.map((e) => `${e.title}|${e.kind}`);
         expect(new Set(rows).size, rows.join("\n")).toBe(rows.length);
-        for (const e of g.items) expect(e.title).not.toMatch(/^Reflection|:$|\[\[/);
+        for (const e of g.items) expect(e.title).not.toMatch(/^Reflection$|:$|\[\[/);
       }
       const listed = groups.flatMap((g) => g.items.map((e) => `${g.id} ${e.block}`));
       for (const c of book.chapters)
@@ -159,6 +163,11 @@ describe("contents and exercises", () => {
     expect(at("what-is-the-essence-of-suffering").map((e) => e.title)).toContain(
       "Desire and Craving",
     );
+    // the only questions of a chapter do not borrow the heading they happen to stand under
+    expect(at("what-are-the-levels-depth-of-the-consciousness").map((e) => e.title)).toEqual([
+      "Reflection on the chapter",
+    ]);
+    expect(at("always-try-your-very-best").map((e) => e.title)).toEqual(["25 Spiritual Virtues"]);
     // the four places the reader of the evening missed
     expect(at("what-is-consciousness")).toHaveLength(1);
     expect(at("what-is-the-evolution-of-the-consciousness")[0].title).toBe(

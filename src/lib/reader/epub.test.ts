@@ -219,8 +219,8 @@ describe("what stands around the text", () => {
   });
   it("frames a warning as a note, on the page of the advice", () => {
     const xhtml = chapter(full, "develop-conscious-healthy-lifestyle");
-    expect(xhtml.match(/<section class="idea warning" role="note"/g)).toHaveLength(3);
-    expect(rules("section.warning")).toContain("break-before: avoid");
+    expect(xhtml.match(/<section class="idea warning( long)?" role="note"/g)).toHaveLength(3);
+    expect(rules("section.warning")).toContain("break-inside: avoid");
     expect(rules("section.warning")).toMatch(/border: \d+px/);
     expect(chapter(short, "what-is-consciousness")).toContain('<section class="idea"><h2');
   });
