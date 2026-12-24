@@ -6341,23 +6341,13 @@ header[id] {
    Header, buttons, footer, forms, 404. Kept in one block after the rules it
    adjusts, so one place shows what the review of 24.12 changed. */
 
-/* Stand-ins shown until the web fonts arrive, scaled to the same width. Syne is up to 1.68 times as wide
-   as Arial, so every heading broke its lines anew when it came and pushed the page down
-   (layout shift 0.14-0.37 on /case-studies). Ratios measured on the site's own texts:
-   at 168% 222 of 234 headings of the service and area pages take the same number of lines. */
+/* Stand-ins shown until the web fonts arrive, scaled to the same width, so lines break where they will
+   break in the end and the page does not jump (/case-studies: layout shift 0.14-0.47 before). Syne at 800
+   is the exception: as wide as Syne, a system font is so tall that its lines run into each other (tried
+   with Arial at 168% and Verdana at 142%), so big titles get the 115% face and may still move a little. */
 @font-face {
   font-family: "Syne Stand-in";
-  font-weight: 800;
-  src:
-    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
-  size-adjust: 168%;
-  ascent-override: 56%;
-  descent-override: 16%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Syne Stand-in";
-  font-weight: 600 700;
+  font-weight: 600 800;
   src:
     local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
   size-adjust: 115%;
