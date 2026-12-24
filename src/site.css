@@ -8103,6 +8103,7 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   padding: 100px 0;
   background: var(--bg-deep);
   scroll-margin-top: 80px;
+  overflow-x: clip;
 }
 .day .section-label {
   margin-bottom: 24px;
@@ -8274,41 +8275,48 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   height: calc(2px + 24px * var(--n));
   background: var(--day-stop);
 }
-/* What is still ahead of the clock stays readable, only dimmer. */
+/* What is still ahead of the clock stays readable, only dimmer. Both this and the needle move by transform:
+   by `left` every frame of the play counted as a layout shift. */
 .day-veil {
   position: absolute;
   z-index: 1;
   inset: 0 0 26px;
-  left: calc(var(--at) * 100%);
   background: var(--bg);
   opacity: 0.58;
+  transform: scaleX(calc(1 - var(--at)));
+  transform-origin: right;
   pointer-events: none;
 }
+/* as wide as the chart, so a move of 100 % is the whole day; .day cuts off what sticks out */
 .day-needle {
   position: absolute;
   z-index: 2;
-  top: 0;
-  bottom: 26px;
-  left: calc(var(--at) * 100%);
-  width: 2px;
-  margin-left: -1px;
-  background: var(--text);
+  inset: 0 0 26px;
+  transform: translateX(calc(var(--at) * 100%));
   pointer-events: none;
+}
+.day-needle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--text);
 }
 /* the grip that says the line can be moved */
 .day-needle::after {
   content: "";
   position: absolute;
   bottom: -9px;
-  left: 50%;
+  left: -9px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   background: var(--text);
   box-shadow: 0 0 0 5px rgba(224, 239, 245, 0.16);
-  transform: translateX(-50%);
 }
-.day-chart input:focus-visible ~ .day-needle {
+.day-chart input:focus-visible ~ .day-needle::before {
   background: var(--teal-2);
 }
 .day-chart input:focus-visible ~ .day-needle::after {
