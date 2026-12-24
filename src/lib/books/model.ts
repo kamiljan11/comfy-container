@@ -47,6 +47,10 @@ export interface ListBlock {
   role: ListRole;
   /** The author's own label above the list ("Reflection:"). */
   title?: Inline;
+  /** Number of the first step, when the list goes on counting after a paragraph; default 1. */
+  start?: number;
+  /** A long run of named entries, each with its paragraph: every `head` is a heading of its own. */
+  entries?: true;
   items: ListItem[];
 }
 
@@ -84,7 +88,8 @@ export interface FigureBlock {
   kind: "figure";
   /** Id of the picture. The renderer owns the file. */
   id: string;
-  /** Description for screen readers. Not the author's words. */
+  /** What is to be seen and where it stands, for screen readers. It does not repeat the caption.
+   *  Not the author's words. */
   alt: string;
   /** The author's words under the picture. */
   caption?: Inline;
@@ -113,7 +118,10 @@ export type Block =
 
 export interface Part {
   title: Inline;
+  /** With a `picture`, these words are its caption. */
   intro?: Inline;
+  /** Picture of the part page, id and alt as in FigureBlock; without it the part has its drawing. */
+  picture?: { id: string; alt: string };
   /** As FigureBlock.credit and .source, for the picture of the part page. */
   credit?: Inline;
   source?: Inline;
