@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AREA_SLUGS } from "./areas";
+import { POSTS } from "./posts";
 import { SERVICE_SLUGS } from "./services";
 
 const SITE = "https://kamiljan.com";
@@ -17,6 +18,11 @@ describe("what search engines are told about", () => {
       ...AREA_SLUGS.map((s) => `obszary/${s}`),
     ];
     expect(pages.filter((p) => !listed.has(`${SITE}/${p}`))).toEqual([]);
+  });
+
+  it("lists exactly the blog posts that exist", () => {
+    const listed = locs("sitemap.xml").filter((loc) => loc.startsWith(`${SITE}/blog/`));
+    expect(listed.sort()).toEqual(POSTS.map((post) => `${SITE}/blog/${post.slug}`).sort());
   });
 
   it("lists exactly the dictionary entries that exist", () => {
