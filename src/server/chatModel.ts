@@ -8,6 +8,8 @@ import { MODEL } from "./model";
 export const STORE_KEY = "chatModel";
 /** A visitor is waiting: a slow store is not waited for. */
 export const STORE_TIME_LIMIT_MS = 500;
+/** Whole literals: nothing is put together in the first argument of a log call. */
+const LOG_LINE = { bot: "[bot] model", lead: "[lead] model" } as const;
 /** Only this family, because the settings in model.ts are made for it. */
 const ALLOWED = /^claude-haiku-\d{1,2}(-\d{1,2})?(-\d{8})?$/;
 
@@ -48,13 +50,13 @@ export type CallLimits = { timeout: number; maxRetries?: number };
  * replaced by the built-in one in the same request. Writes one log line: who answered and why.
  */
 export async function withChosenModel<T>(
-  tag: "bot" | "lead",
+  tag: keyof typeof LOG_LINE,
   limitMs: number,
   generate: (model: string, limits: CallLimits) => Promise<T>,
 ): Promise<{ result: T } & Choice> {
   const choice = await chosenModel();
   const answered = (result: T, model: string, why: Why) => {
-    console.info(`[${tag}] model`, { model, why });
+    console.info(LOG_LINE[tag], { model, why });
     return { result, model, why };
   };
   if (choice.model !== MODEL) {
