@@ -13,7 +13,8 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { generateText } from "ai";
 import { getRequestHeader } from "@tanstack/react-start/server";
-import { isCut, MODEL, MODEL_SETTINGS } from "./model";
+import { withChosenModel } from "./chatModel";
+import { isCut, MODEL_SETTINGS } from "./model";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
 import {
   createResend,
@@ -121,19 +122,21 @@ async function buildBrief(transcript: LeadMessage[], message: string): Promise<s
       .map((m) => `${m.role}: ${m.content}`)
       .join("\n")
       .slice(0, MAX_CONVERSATION_CHARS);
-    const res = await generateText({
-      model: gateway(MODEL),
-      system:
-        "You write a 2-3 sentence brief of a website lead for the site owner (Kamil Jan). Cover who they seem to be, what they want, and any urgency or hiring signal. Plain text, no preamble, no markdown.",
-      messages: [
-        {
-          role: "user",
-          content: `Visitor message:\n${message}\n\nChat so far:\n${convo || "(none)"}`,
-        },
-      ],
-      timeout: BRIEF_TIME_LIMIT_MS,
-      ...MODEL_SETTINGS,
-    });
+    const { result: res } = await withChosenModel("lead", BRIEF_TIME_LIMIT_MS, (name, limits) =>
+      generateText({
+        model: gateway(name),
+        system:
+          "You write a 2-3 sentence brief of a website lead for the site owner (Kamil Jan). Cover who they seem to be, what they want, and any urgency or hiring signal. Plain text, no preamble, no markdown.",
+        messages: [
+          {
+            role: "user",
+            content: `Visitor message:\n${message}\n\nChat so far:\n${convo || "(none)"}`,
+          },
+        ],
+        ...limits,
+        ...MODEL_SETTINGS,
+      }),
+    );
     // half a brief could lose the part that matters; the message and the chat are in the mail anyway
     if (isCut(res.finishReason)) {
       console.warn("[lead] AI brief cut, sending without it", { finishReason: res.finishReason });

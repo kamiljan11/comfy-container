@@ -5154,6 +5154,7 @@ section {
   background: none;
   cursor: pointer;
 }
+.post-video-frame > img,
 .post-video-play img {
   display: block;
   width: 100%;

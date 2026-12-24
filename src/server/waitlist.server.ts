@@ -1,6 +1,6 @@
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
-import { FREE_FILM_URL } from "../content/kurs/pl";
+import { FREE_FILM_URL, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { esc, isValidEmail } from "./lead.server";
 import { signToken, verifyToken } from "./waitlistToken";
 import { createResend, upsertContact, type Resend } from "./resendContacts.server";
@@ -118,10 +118,13 @@ export const CONFIRM_QUESTION_HINT =
 /**
  * The one email a signup gets: thanks in Polish plus the confirmation link. Pure. Only the name is
  * user input; it is already restricted by NAME_RX and escaped. Links are fixed, never built from input
- * except the token, whose alphabet is [A-Za-z0-9_.-].
+ * except the token, whose alphabet is [A-Za-z0-9_.-]. `now` decides whether the free film is linked or
+ * announced: before its premiere the link would lead to a private video.
  */
-export function buildConfirmEmail(s: Signup, link: string) {
+export function buildConfirmEmail(s: Signup, link: string, now: number) {
   const hello = s.name ? `Cześć ${s.name},` : "Cześć,";
+  const filmOut = isFreeFilmOut(now);
+  const filmSoon = `Darmowa część kursu wychodzi na YouTube ${premiereLabel("pl")}.`;
   const text = [
     hello,
     "",
@@ -135,7 +138,9 @@ export function buildConfirmEmail(s: Signup, link: string) {
     "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, razem z ceną i datą startu.",
     "Kurs jest nagrany tylko po polsku.",
     "",
-    `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`,
+    filmOut
+      ? `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`
+      : filmSoon,
     "",
     `Jedno pytanie: ${CONFIRM_QUESTION}`,
     CONFIRM_QUESTION_HINT,
@@ -159,7 +164,9 @@ export function buildConfirmEmail(s: Signup, link: string) {
         "razem z ceną i datą startu. Kurs jest nagrany tylko po polsku.",
     ) +
     p(
-      `Zanim ruszy, możesz zacząć od darmowej części na YouTube: <a href="${FREE_FILM_URL}">obejrzyj darmowy kurs</a>`,
+      filmOut
+        ? `Zanim ruszy, możesz zacząć od darmowej części na YouTube: <a href="${FREE_FILM_URL}">obejrzyj darmowy kurs</a>`
+        : filmSoon,
     ) +
     p(`<b>Jedno pytanie: ${CONFIRM_QUESTION}</b><br/>${CONFIRM_QUESTION_HINT}`) +
     p("Jeśli to nie Ty, zignoruj tę wiadomość.") +
@@ -217,7 +224,7 @@ export async function runSignup(s: Signup, d: SignupDeps): Promise<WaitlistResul
     from: d.from.person,
     to: [s.email],
     reply_to: d.to,
-    ...buildConfirmEmail(s, link),
+    ...buildConfirmEmail(s, link, d.now()),
   });
   return sent ? { ok: true } : { ok: false, error: "send-failed" };
 }

@@ -51,14 +51,26 @@ export function YouTubeFacade({
   title,
   poster,
   lang,
+  soon,
 }: {
   id: string;
   title: string;
   poster: string;
   lang: Lang;
+  /** the film is not public yet: this sentence and the picture instead of a player and a link */
+  soon?: string;
 }) {
   const [playing, setPlaying] = useState(false);
   const c = COPY[lang];
+  if (soon)
+    return (
+      <figure className="post-video">
+        <div className="post-video-frame">
+          <img src={poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+        </div>
+        <figcaption>{soon}</figcaption>
+      </figure>
+    );
   return (
     <figure className="post-video">
       <div className="post-video-frame">

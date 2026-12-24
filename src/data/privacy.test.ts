@@ -2,6 +2,7 @@
 // facts it states to the code, so a change on one side fails the build.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
 import { LEAD_CLIENT_WINDOW_MS } from "../server/lead.server";
 import { PRIVACY, PRIVACY_UPDATED } from "./privacy";
 
@@ -39,7 +40,13 @@ describe("privacy policy", () => {
   it("states the IP window the rate limiter really uses", () => {
     // the constant, not the source text: Stryker rewrites the source of a mutated file (PR #139)
     expect(LEAD_CLIENT_WINDOW_MS).toBe(10 * 60_000);
-    expect(text("pl")).toContain("10 minut");
+    expect(BOT_VISITOR_WINDOW_MS).toBe(LEAD_CLIENT_WINDOW_MS);
+    expect(text("pl")).toContain(
+      "Żeby chronić formularz i czat przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci",
+    );
+    expect(text("en")).toContain(
+      "To protect the form and the chat from automated floods, the server remembers the IP address for 10 minutes, in memory only",
+    );
   });
 
   it("says the chat history lives in sessionStorage, as the chat does", () => {

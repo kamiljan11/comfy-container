@@ -4,14 +4,14 @@ import { useState } from "react";
 const focusOnMount = (el: HTMLDivElement | null) => el?.focus();
 import { Link } from "@tanstack/react-router";
 import { joinCourseWaitlist } from "../../lib/waitlist.functions";
-import { CTA, freeStart, signup } from "../../content/kurs/pl";
+import { CTA, filmTexts, signup } from "../../content/kurs/pl";
 import { waitlistErrorText } from "./waitlistErrors";
 import { RobotFigure } from "./RobotFigure";
 import { GOALS, LEVELS } from "../../lib/waitlistOptions";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export function WaitlistForm({ id }: { id: string }) {
+export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [errorCode, setErrorCode] = useState("");
@@ -50,17 +50,20 @@ export function WaitlistForm({ id }: { id: string }) {
   }
 
   if (status === "sent") {
+    const { doneNext, doneLinks } = filmTexts(filmOut);
     return (
       <div className="kurs-form-done" role="status" tabIndex={-1} ref={focusOnMount}>
         <p className="kurs-form-done-title">{signup.done}</p>
-        <p>{signup.doneNext}</p>
-        <ul>
-          {freeStart.links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
+        <p>{doneNext}</p>
+        {doneLinks.length > 0 && (
+          <ul>
+            {doneLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     );
   }

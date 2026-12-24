@@ -124,16 +124,29 @@ Reszty zdan zaden test nie sprawdza: czytaj je, gdy sekcja sie zestarzeje.
 wiek faktu blokowalby niezwiazane PR-y. Wlasciciel ma osobne cotygodniowe sprawdzenie poza tym repozytorium: czyta
 opublikowane dane i sprawdza ich wiek, linki i domeny. Kto przejmuje repo, nie dostaje go w spadku i planuje wlasne.
 
-**Limit pytan:** 200 na godzine od wszystkich razem (`BOT_MAX_PER_HOUR` w
-`src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach kazda liczy osobno, a po
-restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki ustawia sie jako limit wydatkow
-na koncie Anthropic. To jedyny limit czatu i nic nie zapisuje o odwiedzajacym, wiec jedna osoba albo skrypt moze go wyczerpac
-wszystkim do konca godziny. Limit na odwiedzajacego wymagalby pamietania adresu IP, czyli zmiany polityki prywatnosci.
+**Limit pytan:** 15 na 10 minut z jednego adresu IP i 200 na godzine od wszystkich razem (`BOT_MAX_PER_VISITOR`,
+`BOT_MAX_PER_HOUR` w `src/server/bot.server.ts`). Licznik zyje w pamieci jednej instancji serwera: przy kilku instancjach
+kazda liczy osobno, a po restarcie liczy od zera. Spowalnia wiec naduzycie, ale nie jest twardym sufitem kosztow; taki
+ustawia sie jako limit wydatkow na koncie Anthropic. Ludzie za jednym adresem (biuro, siec komorkowa) dziela limit 15 pytan.
+
+**Adres IP** (czat i formularze) znika z pamieci 10 minut po ostatnim policzonym zapytaniu, takze gdy nikt wiecej nie
+przychodzi (`src/server/rateLimit.ts`). Wyjatek: instancja uspiona przez Vercel nie wykonuje kodu, wiec kasuje adres zaraz po
+obudzeniu. Tak mowi polityka prywatnosci: zmiana okna = zmiana `src/data/privacy.ts`. Adres bierzemy z `x-forwarded-for`,
+bo Vercel nadpisuje ten naglowek prawdziwym adresem i nie przepuszcza wartosci od klienta. Przeniesienie na inny hosting
+albo proxy przed Vercel (np. pomaranczowa chmurka w Cloudflare) = sprawdz to od nowa, inaczej limit da sie obejsc albo
+wszyscy wpadna w jeden adres.
 
 **Model:** nazwa i ustawienia czatu i skrotu leada stoja tylko w `src/server/model.ts` (+ opis stacku i diagram w `docs/ARCHITECTURE.md`).
 Zmiana: popraw ten plik i oczekiwane wartosci w `model.test.ts`, sprawdz na podgladzie 3 pytania. Powrot: `git revert` commita,
 ktory zmienil model (sama nazwa nie wystarczy, jesli nowy model mial inne ustawienia). Przed powrotem sprawdz, czy stary
 model jeszcze dziala: https://platform.claude.com/docs/en/about-claude/model-deprecations
+
+**Model bez wdrozenia:** wartosc `chatModel` w schowku konfiguracji Vercel (Global Config, `czat-model`) zastepuje nazwe z
+`model.ts` w ok. 10 s; usuniecie wartosci przywraca wbudowana. Liczy sie tylko `claude-haiku-<wersja>`. Gdy schowka nie ma,
+jest pusty, wolny (ponad 0,5 s) albo zapisany model zawodzi, odpowiada model wbudowany. Kto odpowiedzial i czemu: naglowek
+odpowiedzi `x-chat-model` i linia `[bot] model` w logach (`why`: store, no-store, empty, strange, slow, unreachable, failed, paused). Po dwoch wpadkach z rzedu (blad, pustka, urwana albo wolna odpowiedz) dana instancja
+serwera nie pyta zapisanego modelu przez 10 minut (`paused`); blad z rodzajem i statusem: `[bot] stored model failed`.
+Nowy schowek dziala dopiero od nastepnego wdrozenia (nowa zmienna `GLOBAL_CONFIG`).
 
 **Awarie:** w Vercel Function Logs szukaj `[bot]`. `no answer` = wywolanie modelu (rodzaj bledu i status HTTP, bez tresci
 rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, komunikat mowi ktore. `rate-limited` =

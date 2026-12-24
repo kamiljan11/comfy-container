@@ -11,8 +11,9 @@ import { type Lang } from "../i18n";
  *   is written to a database;
  * - the chat sends messages to Anthropic to get answers and keeps the history
  *   in the browser's sessionStorage (src/lib/chatStore.ts);
- * - the rate limiter keeps the IP address in server memory for 10 minutes
- *   (src/server/lead.server.ts, createLimiter);
+ * - the rate limiters of the forms and of the chat keep the IP address in server memory for 10
+ *   minutes after the last request they counted, then drop it (src/server/rateLimit.ts, used by
+ *   lead.server.ts, waitlist.server.ts, slowniczekSuggest.server.ts and bot.server.ts);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);
  * - fonts load from Google Fonts; the site runs on Vercel;
  * - the /slowniczek form mails suggestions to Kamil; a given email is stored in Resend only after
@@ -34,7 +35,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-12-21";
+export const PRIVACY_UPDATED = "2026-12-24";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -83,7 +84,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Dane techniczne",
         p: [
-          "Żeby chronić formularz przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci, bez zapisu na dysk. Serwery hostingu (Vercel) prowadzą standardowe logi techniczne.",
+          "Żeby chronić formularz i czat przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci, bez zapisu na dysk. Serwery hostingu (Vercel) prowadzą standardowe logi techniczne.",
           "Czcionki ładują się z Google Fonts, więc Twoja przeglądarka łączy się z serwerami Google, które widzą adres IP.",
           "Niektóre wpisy na blogu pokazują moje filmy z YouTube. Dopóki nie klikniesz w film, strona nie łączy się z YouTube. Po kliknięciu odtwarzacz ładuje się z youtube-nocookie.com (tryb rozszerzonej prywatności YouTube, usługa Google), który może zapisać w przeglądarce własne dane i widzi adres IP.",
           "W przeglądarce zapisuję jedną rzecz: wybrany język strony (localStorage). Strona nie używa narzędzi analitycznych ani ciasteczek reklamowych.",
@@ -158,7 +159,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Technical data",
         p: [
-          "To protect the form from automated floods, the server remembers the IP address for 10 minutes, in memory only, never written to disk. The hosting servers (Vercel) keep standard technical logs.",
+          "To protect the form and the chat from automated floods, the server remembers the IP address for 10 minutes, in memory only, never written to disk. The hosting servers (Vercel) keep standard technical logs.",
           "Fonts load from Google Fonts, so your browser connects to Google's servers, which see your IP address.",
           "Some blog posts show my YouTube videos. Until you click a video, the page does not connect to YouTube. After the click the player loads from youtube-nocookie.com (YouTube's privacy-enhanced mode, a Google service), which may store its own data in your browser and sees your IP address.",
           "The site saves one thing in your browser: the language you picked (localStorage). It uses no analytics tools and no advertising cookies.",
