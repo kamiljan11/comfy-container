@@ -77,19 +77,22 @@ export function parseInline(src: Inline): InlineNode[] {
   return out;
 }
 
-const MAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+/** A mail address, or the address of the books as the author gives it to friends. */
+const ADDRESS = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|kamiljan\.com\/#beyond)/;
+const hrefOf = (address: string) => (address.includes("@") ? `mailto:${address}` : "/ksiazki");
 
-/** The same tree with every mail address in plain text made a link, for a page where it can be tapped. */
-export function linkMail(list: InlineNode[]): InlineNode[] {
+/** The same tree with every such address in plain text made a link, for a page where it can be tapped. */
+export function linkAddresses(list: InlineNode[]): InlineNode[] {
   return list.flatMap((n): InlineNode[] => {
-    if (n.kind === "em" || n.kind === "strong") return [{ ...n, children: linkMail(n.children) }];
+    if (n.kind === "em" || n.kind === "strong")
+      return [{ ...n, children: linkAddresses(n.children) }];
     if (n.kind !== "text") return [n];
     // split() with one group: text and addresses take turns
     return n.text
-      .split(MAIL)
+      .split(ADDRESS)
       .map((text, i): InlineNode => {
         const plain: InlineNode = { kind: "text", text };
-        return i % 2 ? { kind: "link", href: `mailto:${text}`, children: [plain] } : plain;
+        return i % 2 ? { kind: "link", href: hrefOf(text), children: [plain] } : plain;
       })
       .filter((x) => x.kind !== "text" || x.text !== "");
   });

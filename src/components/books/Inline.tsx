@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { linkMail, parseInline, type InlineNode } from "../../lib/reader/inline";
+import { linkAddresses, parseInline, type InlineNode } from "../../lib/reader/inline";
 import { Mark } from "./Mark";
 
 /** "Practical/Pragmatic" may break after the stroke; no letter and no hyphen is added. */
@@ -39,5 +39,5 @@ export function Inline({
   inLink?: boolean;
 }) {
   const parsed = parseInline(text);
-  return <>{nodes(inLink ? parsed : linkMail(parsed), heading)}</>;
+  return <>{nodes(inLink ? parsed : linkAddresses(parsed), heading)}</>;
 }

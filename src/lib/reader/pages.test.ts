@@ -65,6 +65,19 @@ describe("readerPages", () => {
   });
 });
 
+it("says the words of a drawing once: what the chapter repeats is left out", () => {
+  const pages = readerPages(short as Book, plates as Plates);
+  const words = (id: string) =>
+    pages
+      .find((x) => x.plate?.id === id)!
+      .plate!.blocks.flatMap(blockStrings)
+      .join("\n");
+  expect(words("practical")).not.toContain("Core Principles of Practical Spirituality");
+  expect(words("micro")).not.toContain("THE HOLY 5");
+  // the five roots stand nowhere else
+  expect(pages.find((x) => x.number === 1)?.plate?.blocks.length).toBeGreaterThan(1);
+});
+
 describe("bookShare", () => {
   const pages = readerPages(BOOK, PLATES);
   it("goes from 0 to 1 by words", () => {
@@ -125,6 +138,7 @@ describe("findPlaces", () => {
   it("leads back to the letters of the original", () => {
     expect(cut("Samādhi, then samadhi", "SAMADHI")).toEqual(["Samādhi", "samadhi"]);
     expect(cut("you can’t", "can't")).toEqual(["can’t"]);
+    expect(cut("the “Holy 5”", '"holy 5"')).toEqual(["“Holy 5”"]);
   });
   it("falls back to single words, in the order of the text", () => {
     expect(cut("breath by breath, an exercise", "exercise  breath")).toEqual([

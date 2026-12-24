@@ -34,8 +34,14 @@ interface SiteTranslation {
   work: { label: string };
   capabilities: { label: string };
   engage: { label: string };
+  /** The page of the books, /ksiazki. */
   beyond: {
     title: string;
+    /** What the books are and for whom. */
+    lead: string;
+    /** Language, price of today, forms. */
+    facts: string;
+    author: string;
     body: string;
     short: string;
     full: string;
@@ -118,8 +124,11 @@ export const T: Record<Lang, SiteTranslation> = {
     capabilities: { label: "Capabilities" },
     engage: { label: "Work With Me" },
     beyond: {
-      title: "Twelve years of practice, one guidebook",
-      body: 'Before I built AI systems, my long project was inner: twelve years of spiritual practice and study, and for the last six of them I was writing this book. It took two earlier books to learn how to write this one. The result is "Simplified Practical Spirituality," a practical, tradition-agnostic guidebook. Both editions are free and always will be. It\'s what I have to give back, and it stays that way. Start with the short one.',
+      title: "Spirituality for everyday life",
+      lead: "A guide in two versions, short and full, for people looking for a spiritual path of their own, whatever they believe. It explains suffering, consciousness and happiness, then shows what to practise on an ordinary day. There is no religion or group to join.",
+      facts: "In English, free. Read here right away, or take the EPUB or PDF with you.",
+      author: "Who wrote it",
+      body: "I'm Kamil Jan. I spent twelve years practising and studying spiritual, religious and philosophical traditions, and for the last six of them I was writing this guide. Two earlier books taught me how to write it. Today I build AI systems, which is what the rest of this site is about.",
       short: `Short version: ${BOOK_PAGES.short.pages} pages, about an hour`,
       full: `Complete guidebook: ${BOOK_PAGES.full.pages} pages`,
       hint: "PDFs with clickable contents and chapter navigation.",
@@ -287,8 +296,11 @@ export const T: Record<Lang, SiteTranslation> = {
     capabilities: { label: "Kompetencje" },
     engage: { label: "Współpraca" },
     beyond: {
-      title: "Dwanaście lat praktyki, jeden przewodnik",
-      body: 'Zanim zacząłem budować systemy AI, moim długim projektem była praca wewnętrzna: dwanaście lat praktyki i poszukiwań, a przez ostatnie sześć z nich pisałem tę książkę. Zanim powstała wersja ostateczna, napisałem dwie wcześniejsze książki. Tak powstało „Simplified Practical Spirituality", praktyczny przewodnik ponad tradycjami (po angielsku). Obie wersje są darmowe i takie zostaną. To mój wkład od siebie i tak ma zostać. Zacznij od krótkiej.',
+      title: "Duchowość na co dzień",
+      lead: "Przewodnik w dwóch wersjach, krótkiej i pełnej, dla osób, które szukają własnej drogi duchowej, niezależnie od tego, w co wierzą. Tłumaczy, skąd bierze się cierpienie, czym są świadomość i szczęście, a potem pokazuje, co ćwiczyć w zwykły dzień. Nie trzeba należeć do żadnej religii ani grupy.",
+      facts: "Po angielsku, bezpłatnie. Czytasz od razu tutaj albo pobierasz EPUB lub PDF.",
+      author: "Kto to napisał",
+      body: "Nazywam się Kamil Jan. Przez dwanaście lat praktykowałem i poznawałem tradycje duchowe, religijne i filozoficzne, a przez ostatnie sześć z nich pisałem ten przewodnik. Na dwóch wcześniejszych książkach nauczyłem się, jak go napisać. Dziś buduję systemy AI i o tym jest reszta tej strony.",
       short: `Wersja skrócona: ${BOOK_PAGES.short.pages} stron, około godziny`,
       full: `Pełny przewodnik: ${BOOK_PAGES.full.pages} stron`,
       hint: "PDF-y z klikalnym spisem treści i nawigacją po rozdziałach.",

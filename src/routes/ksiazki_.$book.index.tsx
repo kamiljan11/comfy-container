@@ -22,7 +22,7 @@ export const Route = createFileRoute("/ksiazki_/$book/")({
       meta: book
         ? pageMeta({
             title: `${book.title}: ${book.edition} | Kamil Jan`,
-            description: `Read „${book.title}” (${book.edition}) by Kamil Jan online, free, chapter by chapter, also on a phone.`,
+            description: `Read “${book.title}” (${book.edition}) by Kamil Jan online, free, chapter by chapter, also on a phone.`,
             url,
             locale: "en_US",
           })

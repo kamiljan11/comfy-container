@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { FILES, READER_COPY } from "../../lib/reader/copy";
-import { minutes } from "../../lib/reader/pages";
+import { BACK_ID, minutes } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { loadPlace, LOOK_SCRIPT, placeHash, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
@@ -46,12 +46,19 @@ export function BookPage({ book }: { book: BookInfo }) {
           <p className="rd-by">Kamil Jan</p>
           <p className="rd-time">{t.about(minutes(words))}</p>
           <GoOn book={book} place={place} first={first.id} />
+          <p className="rd-advice">
+            {t.noAdvice}{" "}
+            <Link to="/ksiazki/$book/$chapter" params={{ book: book.key, chapter: BACK_ID }}>
+              {t.disclaimer}
+            </Link>
+          </p>
         </header>
         <section className="rd-contents" aria-labelledby="rd-contents-h">
           <h2 id="rd-contents-h">{t.contents}</h2>
           <Contents
             book={book}
             t={t}
+            deep
             mark={place ? { id: place.id, label: t.stopped } : undefined}
           />
           <h2>{t.files}</h2>

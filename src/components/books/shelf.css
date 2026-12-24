@@ -8,7 +8,22 @@
   font-size: 0.75rem;
 }
 .shelf-lead.svc-lead {
+  margin-top: 1rem;
   font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.shelf-head {
+  margin-bottom: 0;
+}
+.shelf-facts {
+  margin-top: 0.75rem;
+  max-width: 62ch;
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 .books-page :is(.books-tab, .books-reader-hint) {
   font-size: 0.9375rem;
@@ -33,6 +48,19 @@ html:has(.books-page) .nav-cta,
 }
 .books-page .btn-primary:hover {
   background: #155e75;
+}
+/* no line runs through words: on a phone the waves lie under the last text, on a wide screen beside the
+   column */
+.books-page {
+  padding-bottom: 170px;
+}
+.books-page .flow-waves {
+  top: auto;
+  height: 170px;
+}
+.books-page .flow-wave {
+  top: 0;
+  height: 150px;
 }
 /* the waves come to rest: nothing moves behind a text for longer than five seconds */
 .books-page .flow-wave {
@@ -85,8 +113,14 @@ html:has(.books-page) .nav-cta,
   line-height: 1.25;
   text-wrap: balance;
 }
-.shelf-size {
+.shelf-for {
   margin-top: 8px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.shelf-size {
+  margin-top: 6px;
   color: var(--text-2);
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -104,6 +138,7 @@ html:has(.books-page) .nav-cta,
   min-height: 48px;
   justify-content: center;
   text-align: center;
+  white-space: nowrap;
 }
 /* the second book is as open as the first */
 .shelf-actions .btn-ghost {
@@ -135,8 +170,40 @@ html:has(.books-page) .nav-cta,
   text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
   text-underline-offset: 0.2em;
 }
-.shelf-lead {
-  margin-top: 48px;
+.shelf-author {
+  margin-top: 56px;
+}
+/* pages to swipe through, for the screens where the page-turning view does not open */
+.shelf-inside {
+  margin-top: 56px;
+}
+.shelf-inside ul {
+  display: flex;
+  gap: 14px;
+  margin-inline: calc(50% - 50vw);
+  padding: 4px calc(50vw - 50%) 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: calc(50vw - 50%);
+  list-style: none;
+}
+.shelf-inside li {
+  flex: 0 0 min(82%, 21rem);
+  scroll-snap-align: start;
+}
+.shelf-inside a {
+  display: block;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.shelf-inside img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  outline: 1px solid rgba(226, 178, 91, 0.3);
 }
 /* large letters: the cover stands above its title, not beside it */
 .shelf {
@@ -152,15 +219,13 @@ html:has(.books-page) .nav-cta,
   .shelf-actions {
     flex-wrap: wrap;
   }
+  .shelf-actions :is(.btn-primary, .btn-ghost) {
+    white-space: normal;
+  }
   .shelf-title {
     font-size: min(1.25rem, 8.5vw);
     overflow-wrap: anywhere;
   }
-}
-.shelf-note {
-  margin-top: 12px;
-  color: var(--text-2);
-  font-size: 0.9375rem;
 }
 .shelf-hidden {
   position: absolute;
@@ -194,6 +259,8 @@ html:has(.books-page) .nav-cta,
   }
   .shelf-actions {
     grid-column: 2;
+    /* "Continue reading · 45%" stays in one line; the contents go under it when both do not fit */
+    flex-wrap: wrap;
   }
   .shelf-link {
     padding: 0;
@@ -206,5 +273,41 @@ html:has(.books-page) .nav-cta,
   }
   .shelf-flip {
     display: block;
+  }
+  .shelf-inside {
+    display: none;
+  }
+  .books-page {
+    padding-bottom: 80px;
+  }
+  .books-page .flow-waves {
+    top: 0;
+    height: auto;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000,
+      transparent calc(50% - 470px),
+      transparent calc(50% + 470px),
+      #000
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000,
+      transparent calc(50% - 470px),
+      transparent calc(50% + 470px),
+      #000
+    );
+  }
+  .books-page .flow-wave {
+    height: 240px;
+  }
+  .books-page .flow-wave-1 {
+    top: 14%;
+  }
+  .books-page .flow-wave-2 {
+    top: 40%;
+  }
+  .books-page .flow-wave-3 {
+    top: 64%;
   }
 }

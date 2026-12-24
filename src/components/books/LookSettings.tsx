@@ -56,6 +56,7 @@ export function LookSettings({
         values={THEMES}
         labels={t.themes}
         now={prefs.theme}
+        hint={t.themeAuto}
         onPick={(theme) => set({ theme })}
       />
       <Choice
@@ -92,6 +93,7 @@ function Choice<V extends string>({
   values,
   labels,
   now,
+  hint,
   onPick,
 }: {
   name: string;
@@ -99,10 +101,15 @@ function Choice<V extends string>({
   values: readonly V[];
   labels: Record<V, string>;
   now: V;
+  /** What a choice does, where its name alone does not say it. */
+  hint?: string;
   onPick: (v: V) => void;
 }) {
   return (
-    <fieldset className={`rd-choice rd-choice-${name}`}>
+    <fieldset
+      className={`rd-choice rd-choice-${name}`}
+      aria-describedby={hint ? `rd-${name}-hint` : undefined}
+    >
       <legend>{legend}</legend>
       <div>
         {values.map((v) => (
@@ -117,6 +124,11 @@ function Choice<V extends string>({
           </label>
         ))}
       </div>
+      {hint && (
+        <p className="rd-choice-hint" id={`rd-${name}-hint`}>
+          {hint}
+        </p>
+      )}
     </fieldset>
   );
 }
