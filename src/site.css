@@ -8170,6 +8170,7 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   justify-content: center;
   gap: 10px;
   /* wide enough for either word, so the figures beside it do not move */
+  justify-self: end;
   min-width: 158px;
   min-height: 46px;
   padding: 0 18px;
@@ -8225,6 +8226,9 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   border-bottom: 1px solid var(--border-2);
 }
 .day-name {
+  /* above the veil: a name is never dimmed */
+  position: relative;
+  z-index: 2;
   display: block;
   padding: 8px 0 2px 8px;
   font-size: 13px;
@@ -8539,5 +8543,14 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   .hero-stats:has(.hero-stat-day) .hero-stat-val,
   .hero-stats:has(.hero-stat-day) .hero-stat-val span {
     font-size: 1.6rem;
+  }
+}
+@media (max-width: 360px) {
+  .day-clock {
+    font-size: 34px;
+  }
+  .day-play {
+    min-width: 132px;
+    padding: 0 10px;
   }
 }
