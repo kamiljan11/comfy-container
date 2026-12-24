@@ -202,6 +202,53 @@ describe.each(KEYS)("%s book", (key) => {
       ]);
   });
 
+  it("tells what every picture shows, and not its name again", () => {
+    const plain = (t: string) => words([t.toLowerCase()]).join(" ");
+    const pictures = [
+      ...blocks(book).flatMap((b) => (b.kind === "figure" ? [b] : [])),
+      ...book.parts.flatMap((p) => (p.picture ? [{ ...p.picture, caption: p.intro }] : [])),
+    ];
+    expect(pictures.length).toBe(key === "full" ? 19 : 4);
+    expect(book.parts.map((p) => p.picture?.id)).toEqual([
+      undefined,
+      key === "full" ? "spiritual-pilgrim" : undefined,
+    ]);
+    for (const { id, alt, caption } of pictures) {
+      expect(words([alt]).length, id).toBeGreaterThanOrEqual(20);
+      expect(alt.match(/[.!?](\s|$)/g)?.length, id).toBeLessThanOrEqual(2);
+      // no three words in a row of the caption
+      const under = words([(caption ?? "").toLowerCase()]);
+      for (let i = 0; i + 3 <= under.length; i++)
+        expect(plain(alt), id).not.toContain(under.slice(i, i + 3).join(" "));
+    }
+  });
+
+  it("counts the steps of a list on after a paragraph", () => {
+    const steps = blocks(book).flatMap((b) => (b.kind === "list" && b.role === "steps" ? [b] : []));
+    expect(steps.map((l) => [l.start ?? 1, l.items.length])).toEqual(
+      key === "full"
+        ? [
+            [1, 3],
+            [1, 9],
+            [1, 8],
+            [1, 7],
+            [8, 1],
+          ]
+        : [
+            [1, 9],
+            [1, 8],
+            [1, 4],
+          ],
+    );
+  });
+
+  it("marks the one long catalogue, whose entries are headings", () => {
+    const entries = book.chapters.flatMap((c) =>
+      c.blocks.flatMap((b) => (b.kind === "list" && b.entries ? [[c.id, b.items.length]] : [])),
+    );
+    expect(entries).toEqual(key === "full" ? [["cultivate-spiritual-sensitivity", 64]] : []);
+  });
+
   it("has no empty list and no heading swallowed by an item", () => {
     const heading = /(Micro-definitions of|Tips for |How to Practice|Key Idea:)/i;
     for (const b of blocks(book)) {

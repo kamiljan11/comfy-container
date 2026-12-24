@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   chapterPage,
+  frontPage,
+  backPage,
   partPage,
   blocks as render,
+  sections,
   sourcesPage,
   type Context,
 } from "../../../scripts/books/epub/render";
@@ -52,6 +56,117 @@ describe.each([
     const page = readerPages(book, plates as Plates).find((p) => p.plate?.id === "levels");
     const xhtml = words(chapterPage(page!, page!.title, ctx(book)));
     expect(xhtml.includes("FocusonSafety")).toBe(book.key === "short");
+  });
+});
+
+const pageOf = (book: unknown, id: string) => {
+  const found = readerPages(book as Book, plates as Plates).find((p) => p.id === id);
+  if (!found) throw new Error(`no page ${id}`);
+  return found;
+};
+const chapter = (book: unknown, id: string) =>
+  chapterPage(pageOf(book, id), "Title", ctx(book as Book), drawing);
+const css = readFileSync(new URL("../../../scripts/books/epub/style.css", import.meta.url), "utf8");
+/** The declarations of every rule whose selector is `selector`, alone or in a list. */
+const rules = (selector: string) =>
+  [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^}]*)\}/g)]
+    .filter((m) => m[1].split(",").some((s) => s.trim() === selector))
+    .map((m) => m[2])
+    .join("");
+
+describe("pages that hold together at large letters", () => {
+  it("keeps the chapter line, the title and the drawing in one piece", () => {
+    const xhtml = chapter(short, "what-is-the-essence-of-suffering");
+    expect(xhtml).toMatch(
+      /<div class="opening">\s*<p class="number">Chapter 1<\/p>\s*<h1>[^<]+<\/h1>\s*<div class="plate"><img [^>]+\/><\/div>\s*<\/div>/,
+    );
+    expect(rules(".opening")).toContain("break-inside: avoid");
+    expect(rules(".number")).toContain("break-after: avoid");
+  });
+  it("leaves room under a picture for its caption", () => {
+    for (const picture of [".plate img", "figure img", ".bare img"]) {
+      const height = /max-height: (\d+)vh/.exec(rules(picture));
+      expect(Number(height?.[1]), picture).toBeLessThanOrEqual(65);
+    }
+    expect(rules("figure")).toContain("break-inside: avoid");
+    expect(rules("figcaption")).toContain("break-before: avoid");
+  });
+  it("does not cut a heading at the end of a page", () => {
+    for (const h of ["h1", "h2", "h3"]) {
+      expect(rules(h)).toContain("break-inside: avoid");
+      expect(rules(h)).toContain("break-after: avoid");
+    }
+  });
+});
+
+it("goes on counting the steps after a paragraph", () => {
+  const xhtml = chapter(full, "practice-micro-awareness");
+  expect(xhtml).toMatch(/<ol start="8"><li><strong>Interconnectedness\.<\/strong>/);
+  expect(xhtml.match(/<ol/g)).toHaveLength(2);
+});
+
+it("names the engraving of part two first and the permission after it", () => {
+  const xhtml = partPage(pageOf(full, "the-practical-spiritual-path"), ctx(full as Book), drawing);
+  expect(xhtml).toMatch(
+    /<figure><img [^>]+\/><figcaption>&quot;Spiritual Pilgrim&quot;[^<]+<span class="credit">Used with permission\.<\/span><\/figcaption><\/figure>/,
+  );
+  expect(xhtml).toContain("L'atmosphère: météorologie populaire");
+});
+
+it("gives each entry of the long catalogue a heading, and the contents a way to it", () => {
+  const page = pageOf(full, "cultivate-spiritual-sensitivity");
+  const xhtml = render(page.blocks, ctx(full as Book));
+  const list = page.blocks.flatMap((b) => (b.kind === "list" && b.entries ? b.items : []));
+  expect(list).toHaveLength(64);
+  const found = sections(page.blocks);
+  expect(found.filter((s) => s.entry).map((s) => s.title)).toEqual(list.map((i) => i.head));
+  for (const s of found) expect(xhtml).toMatch(new RegExp(`<h2[^>]* id="${s.id}"[^>]*>`));
+});
+
+describe("what a screen reader says", () => {
+  it("is not the same sign before every question", () => {
+    for (const [book, id] of [
+      [short, "what-is-the-essence-of-suffering"],
+      [full, "practice-deep-reflection"],
+    ] as const) {
+      const lists = chapter(book, id).match(/<section class="questions">[\s\S]*?<\/section>/g);
+      expect(lists?.length).toBeGreaterThan(0);
+      for (const l of lists ?? []) {
+        expect(l).not.toContain("aria-label");
+        expect(l).toContain('aria-hidden="true"');
+      }
+    }
+  });
+  it("does not hear a sign that only decorates a name", () => {
+    const front = frontPage("Opening pages", pageOf(full, "opening"), ctx(full as Book));
+    expect(front).toMatch(/<svg class="sign" aria-hidden="true"[^>]*><\/svg> Engage in Deep/);
+  });
+  it("still names the sign where the author explains it", () => {
+    expect(frontPage("Opening pages", pageOf(full, "opening"), ctx(full as Book))).toMatch(
+      /When you see <svg class="sign" role="img" aria-label="Think"/,
+    );
+  });
+  it("hears the words of a drawing as text, not as a second set of headings", () => {
+    const words = /<div class="plate-words">([\s\S]*?)<\/div>/.exec(
+      chapter(short, "develop-formal-spiritual-practice"),
+    )?.[1];
+    expect(words).toContain("HOLISTIC FRAMEWORK");
+    expect(words).not.toMatch(/<h[1-6]/);
+  });
+  it("hears where the name of an item ends", () => {
+    expect(chapter(short, "what-are-the-levels-depth-of-the-consciousness")).toContain(
+      "<strong>Survival</strong><br/>Focus on Safety",
+    );
+  });
+  it("finds a first heading on the opening pages and the disclaimer", () => {
+    for (const book of [short, full]) {
+      const front = frontPage("Opening pages", pageOf(book, "opening"), ctx(book as Book));
+      expect(front.match(/<h1/g)).toHaveLength(1);
+      const last = pageOf(book, "after");
+      const back = backPage(last, ctx(book as Book));
+      expect(back).toMatch(/^<h1>DISCLAIMER\.<\/h1>\s*<p/);
+      expect(words(back)).toBe(model(last.blocks));
+    }
   });
 });
 
