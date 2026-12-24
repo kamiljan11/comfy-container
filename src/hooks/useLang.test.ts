@@ -55,4 +55,13 @@ describe("ssrLangFor", () => {
       expect(ssrLangFor(p)).toBe("en");
     }
   });
+
+  it("takes the language in the address on the pages of the books, and only there", () => {
+    expect(ssrLangFor("/ksiazki", { lang: "en" })).toBe("en");
+    expect(ssrLangFor("/ksiazki", { lang: "de" })).toBe("pl");
+    expect(ssrLangFor("/ksiazki/short/x", { lang: "pl" })).toBe("pl");
+    expect(ssrLangFor("/ksiazki/short/x", {})).toBe("en");
+    expect(ssrLangFor("/ksiazki/")).toBe("pl");
+    expect(ssrLangFor("/uslugi", { lang: "en" })).toBe("pl");
+  });
 });

@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
-import { useLang, ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { LangToggle } from "./LangToggle";
 import { CommandPalette } from "./CommandPalette";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
@@ -84,7 +84,7 @@ function Chevron() {
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [lang, toggleLang] = useLang(ssrLangFor(pathname));
+  const [lang, toggleLang] = usePageLang();
   const t = COPY[lang];
   const services = SERVICES[lang];
   const areas = AREAS[lang];
