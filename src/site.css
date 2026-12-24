@@ -8449,7 +8449,7 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   color: var(--teal-2);
 }
 .hero-stat-day .hero-stat-lbl {
-  max-width: 200px;
+  max-width: 260px;
   line-height: 1.45;
   text-decoration: underline;
   text-decoration-color: var(--border-teal);
