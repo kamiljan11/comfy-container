@@ -31,14 +31,13 @@ export type WorkDayCopy = {
   note: (shorter: number) => string;
   resultsTitle: string;
   results: { pr: number; text: string; href: string }[];
-  ways: { who: string; text: string; href: string }[];
 };
 
 export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
   en: {
-    label: "One working day",
+    label: "How it gets made",
     title: "One day, eight conversations with Claude, one laptop",
-    lead: "This was Wednesday, 23 December 2026. I write and decide, the conversations hand work out to agents, and automatic checks stop what looks like a mistake. Drag the clock across the chart to see what was going on.",
+    lead: "This was Wednesday, 23 December 2026. I write and decide, the conversations hand work out to agents, and Higher Mind stops what looks like a mistake. The dictionary shown above grows in the second row. Drag the clock across the chart to see what was going on.",
     slider: "Time of day",
     play: "Play the day",
     pause: "Pause",
@@ -85,16 +84,11 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
         href: "/slowniczek/prompt",
       },
     ],
-    ways: [
-      { who: "Hiring an AI engineer?", text: "See how the checks work", href: "/claude" },
-      { who: "Work to automate at your company?", text: "Show me your process", href: "/kontakt" },
-      { who: "Want to work like this yourself?", text: "See the Claude course", href: "/kurs" },
-    ],
   },
   pl: {
-    label: "Jeden dzień pracy",
+    label: "Jak to powstaje",
     title: "Jeden dzień, osiem rozmów z Claude'em, jeden laptop",
-    lead: "Tak wyglądała środa, 23 grudnia 2026. Ja piszę i decyduję, rozmowy rozdzielają pracę między agentów, a automatyczne kontrole zatrzymują to, co wygląda na błąd. Przesuń zegar po wykresie i zobacz, co się wtedy działo.",
+    lead: "Tak wyglądała środa, 23 grudnia 2026. Ja piszę i decyduję, rozmowy rozdzielają pracę między agentów, a Higher Mind zatrzymuje to, co wygląda na błąd. W drugim rzędzie rośnie słowniczek pokazany wyżej. Przesuń zegar po wykresie i zobacz, co się wtedy działo.",
     slider: "Godzina",
     play: "Odtwórz dzień",
     pause: "Zatrzymaj",
@@ -140,15 +134,6 @@ export const WORKDAY_COPY: Record<Lang, WorkDayCopy> = {
         text: "Słabe prompty przepisane tak, jak ludzie naprawdę piszą",
         href: "/slowniczek/prompt",
       },
-    ],
-    ways: [
-      { who: "Szukasz inżyniera AI?", text: "Zobacz, jak działają kontrole", href: "/claude" },
-      {
-        who: "Masz w firmie coś do zautomatyzowania?",
-        text: "Pokaż mi swój proces",
-        href: "/kontakt",
-      },
-      { who: "Chcesz sam tak pracować?", text: "Zobacz kurs Claude", href: "/kurs" },
     ],
   },
 };

@@ -1,4 +1,4 @@
-import { type HomeProjectId } from "./data/projects";
+import { type FormerHomeProjectId, type HomeProjectId } from "./data/projects";
 
 export type Lang = "en" | "pl";
 
@@ -17,7 +17,17 @@ interface SiteTranslation {
   };
   pains: { label: string; title: string; lead: string };
   // What sets Kamil apart from other engineers: business context and building only what pays off.
-  difference: { label: string; title: string; p1: string; p2a: string; p2b: string; p2c: string };
+  difference: {
+    label: string;
+    title: string;
+    /** Ties the section to the chart above it. */
+    lead: string;
+    p1: string;
+    p2a: string;
+    p2b: string;
+    p2c: string;
+    stack: string;
+  };
   solutions: { label: string; title: string; lead: string; more: string; proofLabel: string };
   stats: string[];
   about: {
@@ -30,7 +40,6 @@ interface SiteTranslation {
     meta: string[];
     milestones: Array<{ year: string; desc: string }>;
   };
-  work: { label: string };
   capabilities: { label: string };
   engage: { label: string };
   beyond: {
@@ -44,9 +53,14 @@ interface SiteTranslation {
     h2: string;
     sub: string;
     findMe: string;
+    /** The label of the last section of the homepage. */
+    label: string;
+    /** The homepage closes with three ways on, one for each kind of visitor. */
+    waysLead: string;
+    ways: { who: string; text: string; href: string }[];
   };
   /** By project id (src/data/projects.json), so a text cannot end up under another project. */
-  projects: Record<HomeProjectId, { outcome: string }>;
+  projects: Record<HomeProjectId | FormerHomeProjectId, { outcome: string }>;
   caps: Array<{ title: string; desc: string; tags: string[] }>;
   engageModes: Array<{ mode: string; title: string; desc: string; detail: string; cta: string }>;
 }
@@ -60,7 +74,7 @@ export const T: Record<Lang, SiteTranslation> = {
       h1em: "manual work.",
       sub: "I build systems that work instead of your team. Then I train them to run it.",
       cta: "Show me your process",
-      ctaGhost: "See systems in production",
+      ctaGhost: "See systems and tools",
       partner:
         "Bigger builds run with CetusPro, a Rzeszów software house whose developers join when a project needs more people.",
       dayTeaser: "tasks for AI agents in one day",
@@ -71,12 +85,14 @@ export const T: Record<Lang, SiteTranslation> = {
       lead: "Sometimes one order is enough for it to hurt, and every next one makes it worse.",
     },
     difference: {
-      label: "The difference",
-      title: "Business context, not just code",
+      label: "Who decides",
+      title: "First I check that it pays off",
+      lead: "The agents on the chart carry out tasks. Which tasks are worth doing at all is my part of the work.",
       p1: "Most engineers start from the technology. I start from the business, because I have built and run companies myself, and spent twelve-plus years on the side that pays for software. I know how a solution has to be built to really work inside a company, with the people, the processes and the mess that are actually there, not the ones on a slide.",
       p2a: "And I build only what pays off: ",
       p2b: "what saves time, saves money and cuts the chaos",
       p2c: ". If something will not earn back its cost, I will tell you before you pay for it.",
+      stack: "What I build with",
     },
     solutions: {
       label: "How I can help",
@@ -113,7 +129,6 @@ export const T: Record<Lang, SiteTranslation> = {
         },
       ],
     },
-    work: { label: "Selected Work" },
     capabilities: { label: "Capabilities" },
     engage: { label: "Work With Me" },
     beyond: {
@@ -127,11 +142,42 @@ export const T: Record<Lang, SiteTranslation> = {
       h2: "Ready to build something?",
       sub: "Have a project in mind, want to talk about working together, or looking for someone to hire? I reply personally.",
       findMe: "or find me on",
+      label: "Contact",
+      waysLead: "Pick what brought you here. I reply personally.",
+      ways: [
+        {
+          who: "Work to automate at your company?",
+          text: "Show me your process",
+          href: "/kontakt",
+        },
+        { who: "Hiring an AI engineer?", text: "See my CV", href: "/cv" },
+        { who: "Want to work like this yourself?", text: "See the Claude course", href: "/kurs" },
+      ],
     },
     projects: {
       "mas-group": {
         outcome:
-          "Built a custom B2B operations platform: pricing calculators per product line, quote-to-order pipeline with 13-stage tracking, commission management, and role-based access for clients, sales reps, and admins. Deployed across MAS Group's auto parts, print, and logistics verticals.",
+          "A platform that takes an order from the quote to delivery through a 13-stage pipeline: price calculators, commissions, SMS updates to customers. The sales team works on it in the field, from a phone. Auto parts, print and logistics in one place.",
+      },
+      "site-chat": {
+        outcome:
+          "It answers questions about my work from the same files the pages are built from, and says so when it does not know. It sits in the bottom corner of this page, so you can test it right now.",
+      },
+      "higher-mind": {
+        outcome:
+          "AI agents write my code, and this set of checks stops a change that looks wrong before it ships. The orange bars on the chart below are its stops.",
+      },
+      "ai-dictionary": {
+        outcome:
+          "666 hard words about AI and IT in plain language, Polish and English. Each one has a weak and a better prompt to copy. No account needed.",
+      },
+      "waiting-for-you": {
+        outcome:
+          "Several Claude Code conversations at once, and each may be waiting for your decision. This panel puts their questions on cards. You answer on the card and press Enter yourself.",
+      },
+      "claude-autoshutdown": {
+        outcome:
+          "Turns the computer off only when every Claude Code session and its helpers have really finished. For long jobs left running overnight, on Windows and Linux.",
       },
       flyt: {
         outcome:
@@ -151,7 +197,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       ekomoc: {
         outcome:
-          "Built a field-sales CRM for energy audit teams: 9-stage order pipeline, role-based access (salesperson / auditor / admin), automated DOCX/PDF generation for government funding contracts, map view, push notifications, and performance leaderboard.",
+          "A CRM for teams that sell energy audits in the field: a 9-stage order pipeline and a separate view for the salesperson, the auditor and the admin. The system builds the government funding contract from the order data (DOCX and PDF), so nobody fills it in by hand.",
       },
       workshop: {
         outcome:
@@ -229,7 +275,7 @@ export const T: Record<Lang, SiteTranslation> = {
       h1em: "ręcznej pracy.",
       sub: "Buduję systemy, które pracują za Twój zespół. Potem uczę go z nich korzystać.",
       cta: "Pokaż mi swój proces",
-      ctaGhost: "Zobacz działające systemy",
+      ctaGhost: "Zobacz systemy i narzędzia",
       partner:
         "Większe wdrożenia realizuję z rzeszowskim software house'em CetusPro: jego developerzy dołączają, gdy projekt wymaga większego zespołu.",
       dayTeaser: "zadań dla agentów AI w jeden dzień",
@@ -240,12 +286,14 @@ export const T: Record<Lang, SiteTranslation> = {
       lead: "Czasem boli już przy jednym zamówieniu, a z każdym kolejnym bardziej.",
     },
     difference: {
-      label: "Różnica",
-      title: "Kontekst biznesowy, nie tylko kod",
+      label: "Kto decyduje",
+      title: "Najpierw liczę, czy to się opłaca",
+      lead: "Agenci z wykresu wykonują zadania. Które zadania w ogóle warto zrobić, to już moja część pracy.",
       p1: "Większość inżynierów zaczyna od technologii. Ja zaczynam od biznesu, bo sam budowałem i prowadziłem firmy, a ponad dwanaście lat spędziłem po stronie, która za oprogramowanie płaci. Wiem, jak zbudować rozwiązanie, żeby naprawdę działało w firmie, z ludźmi, procesami i bałaganem, które są tam naprawdę, a nie na slajdzie.",
       p2a: "I buduję tylko to, co się opłaca: ",
       p2b: "co oszczędza czas, pieniądze i zmniejsza chaos",
       p2c: ". Jeśli coś nie zarobi na siebie, powiem to, zanim za to zapłacisz.",
+      stack: "W czym buduję",
     },
     solutions: {
       label: "Jak mogę pomóc",
@@ -282,7 +330,6 @@ export const T: Record<Lang, SiteTranslation> = {
         },
       ],
     },
-    work: { label: "Wybrane Projekty" },
     capabilities: { label: "Kompetencje" },
     engage: { label: "Współpraca" },
     beyond: {
@@ -296,11 +343,42 @@ export const T: Record<Lang, SiteTranslation> = {
       h2: "Gotowy coś zbudować?",
       sub: "Masz konkretny projekt, chcesz porozmawiać o współpracy albo szukasz kogoś do zatrudnienia? Odpowiadam osobiście.",
       findMe: "lub znajdź mnie na",
+      label: "Kontakt",
+      waysLead: "Wybierz, co Cię tu przyprowadziło. Odpowiadam osobiście.",
+      ways: [
+        {
+          who: "Masz w firmie coś do zautomatyzowania?",
+          text: "Pokaż mi swój proces",
+          href: "/kontakt",
+        },
+        { who: "Szukasz inżyniera AI?", text: "Zobacz moje CV", href: "/cv" },
+        { who: "Chcesz sam tak pracować?", text: "Zobacz kurs Claude", href: "/kurs" },
+      ],
     },
     projects: {
       "mas-group": {
         outcome:
-          "Zbudowałem własną platformę operacyjną B2B: kalkulatory cen per linia produktów, pipeline ofert z 13-etapowym śledzeniem, zarządzanie prowizjami i dostęp oparty na rolach dla klientów, handlowców i adminów. Wdrożone w pionach części, druku i logistyki MAS Group.",
+          "Platforma, która prowadzi zamówienie od wyceny do dostawy przez 13 etapów: kalkulatory cen, prowizje, SMS-y do klientów. Handlowcy pracują na niej w terenie, z telefonu. Części, druk i logistyka w jednym miejscu.",
+      },
+      "site-chat": {
+        outcome:
+          "Odpowiada na pytania o moją pracę z tych samych plików, z których powstają strony, i mówi, kiedy czegoś nie wie. Stoi w dolnym rogu tej strony, więc możesz go sprawdzić od razu.",
+      },
+      "higher-mind": {
+        outcome:
+          "Kod piszą mi agenci AI, a ten zestaw kontroli zatrzymuje zmianę, która wygląda na błędną, zanim trafi do produktu. Pomarańczowe słupki na wykresie niżej to jego zatrzymania.",
+      },
+      "ai-dictionary": {
+        outcome:
+          "666 trudnych słów o AI i IT prostym językiem, po polsku i angielsku. Przy każdym słabe i lepsze polecenie do skopiowania. Bez zakładania konta.",
+      },
+      "waiting-for-you": {
+        outcome:
+          "Kilka rozmów z Claude Code naraz, a każda może czekać na Twoją decyzję. Ten panel zbiera ich pytania na kartach. Odpowiadasz na karcie, Enter naciskasz sam.",
+      },
+      "claude-autoshutdown": {
+        outcome:
+          "Wyłącza komputer dopiero wtedy, gdy każda sesja Claude Code i jej pomocnicy naprawdę skończą. Do długich zadań zostawionych na noc, na Windowsie i Linuksie.",
       },
       flyt: {
         outcome:
@@ -320,7 +398,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       ekomoc: {
         outcome:
-          "Zbudowałem CRM dla zespołów sprzedaży audytów energetycznych: 9-etapowy pipeline zamówień, dostęp oparty na rolach (handlowiec / audytor / admin), automatyczne generowanie DOCX/PDF dla wniosków Czyste Powietrze, widok mapy, push notyfikacje i tabela wyników.",
+          "CRM dla zespołów, które sprzedają audyty energetyczne w terenie: 9 etapów zamówienia i osobny widok dla handlowca, audytora i admina. Dokumenty do programu Czyste Powietrze system składa z danych zamówienia (DOCX i PDF), więc nikt nie wypełnia ich ręcznie.",
       },
       workshop: {
         outcome:

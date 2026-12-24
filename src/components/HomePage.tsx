@@ -6,9 +6,9 @@ import ChatBot from "./ChatBot";
 import { useLang } from "../hooks/useLang";
 import { PainGrid, SolutionTabs } from "./OfferSections";
 import { T, type Lang } from "../i18n";
-import { HOME_PROJECTS } from "../data/projects";
-import { localizeYears } from "../lib/years";
 import { NetworkPortrait } from "./NetworkPortrait";
+import { HomeWork } from "./HomeWork";
+import { SectionHead } from "./SectionHead";
 import { WorkDay, WorkDayTeaser } from "./WorkDay";
 
 /* ── Rotating colored hero word ── */
@@ -101,7 +101,7 @@ function ScrollProg() {
   return <div ref={barRef} className="scroll-prog" />;
 }
 
-/* ── Marquee strip ── */
+/** What the systems are built with; one line in the "difference" section. */
 const STACK = [
   "React",
   "Next.js",
@@ -124,35 +124,6 @@ const STACK = [
   "Meta Ads",
   "Google Ads",
 ];
-
-function Marquee() {
-  const items = [...STACK, ...STACK];
-  return (
-    <div className="marquee">
-      <div className="marquee-track">
-        {items.map((s, i) => (
-          <span key={i} className="marquee-item">
-            {s}
-            <span className="marquee-sep">·</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Static structural data ── */
-/** Shared with the chat, so a status or a link changes on the page and in its answers together. */
-const PROJECT_META = HOME_PROJECTS.map((p, i) => ({
-  id: p.id,
-  num: String(i + 1).padStart(2, "0"),
-  logo: p.logo,
-  name: p.name,
-  tags: p.tags,
-  year: p.year,
-  // the project list points at the public write-up, not at live sites; without one the row is no link
-  href: p.writeUp,
-}));
 
 const CAP_NUMS = ["01", "02", "03", "04"];
 
@@ -193,14 +164,14 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
 
   useEffect(() => {
     const cards = document.querySelectorAll<HTMLElement>(".work-row, .cap-card, .engage-card");
-    const labels = document.querySelectorAll<HTMLElement>(".section-label");
+    const labels = document.querySelectorAll<HTMLElement>(".section-label, .axis");
     const heads = document.querySelectorAll<HTMLElement>(".contact-h2");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const el = entry.target as HTMLElement;
-            if (el.matches(".section-label")) el.classList.add("label-in");
+            if (el.matches(".section-label, .axis")) el.classList.add("label-in");
             else if (el.matches(".contact-h2")) el.classList.add("h2-in");
             else {
               const idx = Array.from(el.parentElement?.children ?? []).indexOf(el);
@@ -305,31 +276,35 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
             </div>
           </section>
 
-          {/* ── Tech marquee ── */}
-          <Marquee />
-
-          {/* ── Offer: the problem first, then the ways it gets solved ── */}
+          {/* The order a buyer thinks in: the problem, the ways to solve it, what already stands,
+              how it gets built, and who decides what is worth building. One line with a needle runs
+              through the section heads (SectionHead) and becomes the clock of the chart. */}
           <PainGrid lang={lang} />
           <SolutionTabs lang={lang} />
+          <HomeWork lang={lang} />
+          <WorkDay lang={lang} />
 
           {/* ── The difference: business context, building what pays off ── */}
-          <section className="about difference" id="difference">
+          <section className="difference" id="difference">
             <div className="container">
-              <span className="section-label">{t.difference.label}</span>
-              <h2 className="offer-title">{t.difference.title}</h2>
-              <div className="about-inner">
-                <p className="about-p">{t.difference.p1}</p>
-                <p className="about-p">
-                  {t.difference.p2a}
-                  <strong>{t.difference.p2b}</strong>
-                  {t.difference.p2c}
+              <SectionHead station="difference" label={t.difference.label} />
+              <div className="difference-grid">
+                <h2 className="offer-title">{t.difference.title}</h2>
+                <div>
+                  <p className="offer-lead">{t.difference.lead}</p>
+                  <p className="about-p">{t.difference.p1}</p>
+                  <p className="about-p">
+                    {t.difference.p2a}
+                    <strong>{t.difference.p2b}</strong>
+                    {t.difference.p2c}
+                  </p>
+                </div>
+                <p className="difference-stack">
+                  <b>{t.difference.stack}:</b> {STACK.join(" · ")}
                 </p>
               </div>
             </div>
           </section>
-
-          {/* ── One real working day, played on a chart ── */}
-          <WorkDay lang={lang} />
         </>
       )}
 
@@ -374,98 +349,6 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
                     />
                   </div>
                 </div>
-              </div>
-            </div>
-          </section>
-        </>
-      )}
-
-      {isOffer && (
-        <>
-          {/* ── Work ── */}
-          <section className="work" id="work">
-            <div className="container">
-              <span className="section-label">{t.work.label}</span>
-              <div className="work-table">
-                {PROJECT_META.map((p, i) => {
-                  const { outcome } = t.projects[p.id];
-                  const inner = (
-                    <>
-                      <div className="work-logo">
-                        <img
-                          src={p.logo}
-                          alt={p.name}
-                          loading="lazy"
-                          decoding="async"
-                          width="36"
-                          height="36"
-                        />
-                      </div>
-                      <div>
-                        <div className="work-name">{p.name}</div>
-                        <div className="work-outcome">{outcome}</div>
-                      </div>
-                      <div className="work-tags">
-                        {p.tags.map((tag) => (
-                          <span key={tag} className="work-tag">
-                            {tag}
-                          </span>
-                        ))}
-                        {/* a row that opens a GitHub write-up says so; a live product link does not */}
-                        {p.href?.startsWith("https://github.com/") ? (
-                          <span className="work-tag">GitHub</span>
-                        ) : null}
-                      </div>
-                      <div className="work-year">{localizeYears(p.year, lang)}</div>
-                      {p.href ? (
-                        <svg
-                          className="work-arrow"
-                          width="14"
-                          height="14"
-                          viewBox="0 0 14 14"
-                          fill="none"
-                        >
-                          <path
-                            d="M2 7h10M8 3l4 4-4 4"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      ) : null}
-                    </>
-                  );
-                  if (p.href) {
-                    return (
-                      <a
-                        key={p.num}
-                        href={p.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={
-                          p.href.startsWith("https://github.com/")
-                            ? `${p.name} (GitHub)`
-                            : undefined
-                        }
-                        className="work-row work-row-link"
-                      >
-                        {inner}
-                      </a>
-                    );
-                  }
-                  return (
-                    <div key={p.num} className="work-row">
-                      {inner}
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="work-swipe-hint">{lang === "pl" ? "Przesuń" : "Swipe"} →</div>
-              <div style={{ marginTop: 22, textAlign: "center" }}>
-                <a href="/case-studies" className="btn-ghost">
-                  {lang === "pl" ? "Czytaj pełne case studies" : "Read the full case studies"} →
-                </a>
               </div>
             </div>
           </section>
@@ -570,16 +453,33 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
       )}
 
       {/* ── Contact ── */}
-      <section className="contact" id="contact" ref={contactRef}>
+      <section
+        className={isOffer ? "contact contact-home" : "contact"}
+        id="contact"
+        ref={contactRef}
+      >
         <NetworkPortrait sectionRef={contactRef} />
         <div className="container">
+          {isOffer && <SectionHead station="contact" label={t.contact.label} />}
           <div className="contact-inner">
             <h2 className="contact-h2">
               <span className="line-mask">
                 <span className="line-in">{t.contact.h2}</span>
               </span>
             </h2>
-            <p className="contact-sub">{t.contact.sub}</p>
+            <p className="contact-sub">{isOffer ? t.contact.waysLead : t.contact.sub}</p>
+            {isOffer && (
+              <ul className="contact-ways">
+                {t.contact.ways.map((w) => (
+                  <li key={w.href}>
+                    <a href={`${w.href}?lang=${lang}`}>
+                      <span>{w.who}</span>
+                      <b>{w.text} →</b>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <a href="mailto:hello@kamiljan.com" className="contact-email">
               hello@kamiljan.com
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -605,8 +505,13 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               <a href={SOCIAL.youtube} target="_blank" rel="noreferrer">
                 YouTube
               </a>
-              &middot;
-              <a href="/cv">CV</a>
+              {/* on the homepage the CV is one of the three ways above */}
+              {!isOffer && (
+                <>
+                  &middot;
+                  <a href="/cv">CV</a>
+                </>
+              )}
             </div>
             <div className="contact-sig">
               <img

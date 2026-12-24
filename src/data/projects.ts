@@ -2,7 +2,7 @@ import raw from "./projects.json";
 
 /**
  * Kamil's projects: what each one is called, whether it runs, and where to read about it. One list
- * for the homepage ("Selected Work") and for the chat, so a changed status or link reaches both.
+ * for the homepage (section "work") and for the chat, so a changed status or link reaches both.
  *
  * JSON, not TypeScript, so that a tool can prepare a correction here too (a dead link becomes
  * null). What the project does is not repeated: the homepage texts are in src/i18n.ts under the same
@@ -16,10 +16,10 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 export type Project = {
   id: string;
   name: string;
-  /** Shown in "Selected Work" on the homepage. */
-  onHome: boolean;
+  /** Where the homepage shows it: among the systems for companies, among the tools anybody can take, or nowhere. */
+  home: "system" | "tool" | null;
+  /** Systems have a logo in their row; tools have a picture (src/content/homeWork.ts). */
   logo?: string;
-  tags?: string[];
   /** "2023–now" while it is active, closed otherwise. */
   year: string;
   status: ProjectStatus;
@@ -41,11 +41,17 @@ export type Project = {
 
 export const PROJECTS = raw as Project[];
 
+export type SystemId = "mas-group" | "workshop" | "ekomoc" | "site-chat";
+export type ToolId = "higher-mind" | "ai-dictionary" | "waiting-for-you" | "claude-autoshutdown";
 /** The projects on the homepage; each needs a text in src/i18n.ts. The compiler
  * holds the texts to this list, bot.prompt.test.ts holds projects.json to it (JSON has no types). */
-export type HomeProjectId =
-  "mas-group" | "flyt" | "quickfix" | "sleipnir" | "reykjawwwik" | "ekomoc" | "workshop";
-export type HomeProject = Project & { id: HomeProjectId; logo: string; tags: string[] };
-export const HOME_PROJECTS = PROJECTS.filter(
-  (p): p is HomeProject => p.onHome && p.logo !== undefined && p.tags !== undefined,
+export type HomeProjectId = SystemId | ToolId;
+/** No longer on the homepage; the chat still describes them with the same texts. */
+export type FormerHomeProjectId = "flyt" | "quickfix" | "sleipnir" | "reykjawwwik";
+
+export type SystemProject = Project & { id: SystemId; home: "system"; logo: string };
+export type ToolProject = Project & { id: ToolId; home: "tool" };
+export const HOME_SYSTEMS = PROJECTS.filter(
+  (p): p is SystemProject => p.home === "system" && p.logo !== undefined,
 );
+export const HOME_TOOLS = PROJECTS.filter((p): p is ToolProject => p.home === "tool");

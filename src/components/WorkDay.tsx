@@ -13,6 +13,7 @@ import {
   stretches,
   type Lane,
 } from "../lib/workday";
+import { SectionHead } from "./SectionHead";
 
 /**
  * One real working day as a chart that can be played: every conversation with Claude is a line across 24
@@ -183,9 +184,7 @@ export function WorkDay({ lang }: { lang: Lang }) {
   return (
     <section className="day" id="day">
       <div className="container">
-        <span className="section-label">{t.label}</span>
-        <h2 className="offer-title">{t.title}</h2>
-        <p className="offer-lead">{t.lead}</p>
+        <SectionHead station="day" label={t.label} title={t.title} lead={t.lead} />
 
         <div className="day-board">
           <div className="day-now">
@@ -263,30 +262,22 @@ export function WorkDay({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </div>
-        <p className="day-note">{t.note(DAY.totals.shorter)}</p>
-
-        <h3 className="day-sub">{t.resultsTitle}</h3>
-        <ul className="day-results">
-          {t.results.map((r) => (
-            <li key={r.pr}>
-              <a href={href(r.href, lang)}>
-                <time>{clock(DAY.published.find((p) => p.pr === r.pr)?.minute ?? 0)}</time>
-                <span>{r.text}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="day-ways">
-          {t.ways.map((w) => (
-            <li key={w.href}>
-              <a href={href(w.href, lang)}>
-                <span>{w.who}</span>
-                <b>{w.text} →</b>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="day-after">
+          <div>
+            <h3 className="day-sub">{t.resultsTitle}</h3>
+            <ul className="day-results">
+              {t.results.map((r) => (
+                <li key={r.pr}>
+                  <a href={href(r.href, lang)}>
+                    <time>{clock(DAY.published.find((p) => p.pr === r.pr)?.minute ?? 0)}</time>
+                    <span>{r.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="day-note">{t.note(DAY.totals.shorter)}</p>
+        </div>
       </div>
     </section>
   );
