@@ -3841,7 +3841,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
-          "Małe narzędzie na Windows, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
+          "Małe narzędzie na Windows i Linuksa, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
         lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Napisałem narzędzie, które czeka na koniec pracy.",
         blocks: [
           { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },
@@ -3884,7 +3884,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "tryby", text: "Wyłączenie, hibernacja, uśpienie" },
           {
             t: "p",
-            text: "W ustawieniach wybierasz, co ma się stać na końcu:",
+            text: "W ustawieniach wybierasz, co ma się stać na końcu. W nawiasach są polecenia Windows; na Linuksie robi to systemd (logind):",
           },
           {
             t: "list",
@@ -3921,7 +3921,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "instalacja", text: "Instalacja" },
           {
             t: "p",
-            text: "Tylko Windows. Najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
+            text: "Windows albo Linux z systemd; macOS nie jest obsługiwany. Na Windowsie najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
           },
           {
             t: "code",
@@ -3929,7 +3929,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
+            text: "Na Windowsie program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Na Linuksie `./install-linux.sh` dodaje go do menu programów i na pulpit. Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
           },
           { t: "h2", id: "ograniczenia", text: "Czego nie robi" },
           {
@@ -3938,7 +3938,7 @@ export const POSTS: Post[] = [
               "Sesja, która czeka na Twoją zgodę na użycie narzędzia, ma otwartą turę, więc blokuje wyłączenie. Celowo.",
               "Jeśli przerwiesz agenta klawiszem Esc w trakcie wywołania narzędzia, tura zostaje otwarta i program nie rozpozna, że sesja jest porzucona.",
               "Nie wie nic o pracy poza Claude Code, na przykład o trwającym `git push`. Na to są `guard_patterns`.",
-              "Nie ma instalatora.",
+              "Na Windowsie nie ma instalatora.",
             ],
           },
           {
@@ -3950,7 +3950,7 @@ export const POSTS: Post[] = [
       en: {
         title: "Shut the PC down when Claude Code is done with its work",
         description:
-          "A small Windows tool that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
+          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
         lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I wrote a tool that waits for the work to end.",
         blocks: [
           { t: "h2", id: "problem", text: "The problem: a timer can't see the agent" },
@@ -3990,7 +3990,10 @@ export const POSTS: Post[] = [
             text: "The second trap was less obvious. The program reads the end of a transcript to get the turn state, and at first it read 256 KB. My machine had 494 single records bigger than that, the largest 5.1 MB. A record that didn't fit in the window made the session read as unknown. The window now starts at 256 KB and grows up to 16 MB until it holds the whole record.",
           },
           { t: "h2", id: "modes", text: "Shut down, hibernate, sleep" },
-          { t: "p", text: "In Settings you pick what happens at the end:" },
+          {
+            t: "p",
+            text: "In Settings you pick what happens at the end. The commands in brackets are the Windows ones; on Linux systemd (logind) does it:",
+          },
           {
             t: "list",
             items: [
@@ -4026,7 +4029,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "install", text: "Install" },
           {
             t: "p",
-            text: "Windows only. The easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
+            text: "Windows, or Linux with systemd; macOS is not supported. On Windows the easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
           },
           {
             t: "code",
@@ -4034,7 +4037,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Start it with `Claude AutoShutdown.vbs` (no console window). No admin rights needed: a normal account may shut down its own machine.",
+            text: "On Windows start it with `Claude AutoShutdown.vbs` (no console window). On Linux `./install-linux.sh` adds it to the app menu and the desktop. No admin rights needed: a normal account may shut down its own machine.",
           },
           { t: "h2", id: "limits", text: "What it doesn't do" },
           {
@@ -4043,7 +4046,7 @@ export const POSTS: Post[] = [
               "A session waiting for your answer to a permission prompt has an open turn, so it blocks shutdown. On purpose.",
               "If you interrupt an agent with Esc in the middle of a tool call, the turn stays open and the app won't see the session as abandoned.",
               "It knows nothing about work outside Claude Code, like a running `git push`. That's what `guard_patterns` is for.",
-              "There is no installer.",
+              "There is no installer for Windows.",
             ],
           },
           {
