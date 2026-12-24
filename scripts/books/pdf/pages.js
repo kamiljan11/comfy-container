@@ -141,8 +141,11 @@
       const first = fits ? [`**${it.head}** ${it.text}`] : [`**${it.head}**`, it.text];
       return [...first, it.note].filter(Boolean);
     };
+    // Set in capitals and measured in capitals: measured in small letters, the line stood
+    // off the middle of the page.
+    const shout = (t) => (/\[\[/.test(t) ? t : t.toUpperCase());
     const title = (b, at) =>
-      b.title ? put(b.title, caps, at, { x: x0, w: full, balance: false }) + 5 * k : at;
+      b.title ? put(shout(b.title), caps, at, { x: x0, w: full, balance: false }) + 5 * k : at;
     /** Items one under another; `first` = the number the first step carries. */
     const items = (b, some, first, x, w, at, align) => {
       const steps = b.role === "steps";
@@ -299,6 +302,9 @@
         const asks = b.role === "questions" && (labelled || k > 0);
         const names = it.text.length < 60 && same(it.text);
         if (asks || names) it.text = it.text.replace(/^\[\[think\]\]/, "[[think~]]");
+        // In a list of names the sign stands after the name, as it does in the headings of steps.
+        if (names && b.role !== "questions" && !it.head)
+          it.text = it.text.replace(/^(\[\[think~\]\])\s*(.+)$/, "$2 $1");
       });
     });
   }
@@ -392,14 +398,15 @@
       const own = visit(ch.blocks, ch.id);
       if (own.length) exercises.push({ chapter: ch, items: own });
     }
-    // A label that comes back in the book ("Reflection") tells nothing: the heading it stands
-    // under goes first. A label of its own needs no heading.
-    const seen = {};
-    const all = exercises.flatMap((g) => g.items);
-    all.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
-    all.forEach((e) => {
-      if (seen[e.label] < 2 && !e.more) delete e.under;
-    });
+    // A label that comes back in its chapter ("Reflection") tells nothing: the heading it
+    // stands under goes first. Where it stands once, the title of the chapter says enough.
+    for (const g of exercises) {
+      const seen = {};
+      g.items.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
+      g.items.forEach((e) => {
+        if (seen[e.label] < 2) delete e.under;
+      });
+    }
     visit(book.back, "back");
     return { book, contents, exercises, figures };
   }

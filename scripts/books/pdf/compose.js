@@ -577,10 +577,21 @@
         const items = b.items.map((it) => {
           const li = el("li");
           const [, sign_, lead] = /^(?:\[\[(\w+~?)\]\]\s*)?([\s\S]*)$/.exec(it.head || it.text);
-          const rows = textRows(it.head ? join(lead, it.text) : lead, st, [ul, li], {
-            x: inset,
-            align: "left",
-          });
+          const said = it.head ? join(lead, it.text) : lead;
+          // A long exercise under its title (close your eyes and ...) is taken in one sentence
+          // at a time: every sentence opens a line, its turned lines hang.
+          const parts = lone ? said.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [] : [];
+          const rows =
+            parts.length >= 4 && parts.every((t) => t.trim().length > 12)
+              ? parts.flatMap((t, k) => {
+                  const o = { x: inset, align: "left", hang: 14 };
+                  const set = textRows(t.trim(), st, [ul, li], o);
+                  const end = set.at(-1).parts[0];
+                  if (k < parts.length - 1) end.line = { ...end.line, html: `${end.line.html} ` };
+                  if (k) set[0].gap = 3;
+                  return set;
+                })
+              : textRows(said, st, [ul, li], { x: inset, align: "left" });
           // One marker for every question: the author's sign where he set it, the same drawing
           // (silent for a screen reader) where he did not.
           const mark = sign_ || "think~";
