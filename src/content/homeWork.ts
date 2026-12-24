@@ -33,7 +33,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
     systems: {
       title: "Systems for companies",
       note: "Each has a write-up: the problem, the decisions, what did not work.",
-      all: "All 25 case studies",
+      all: "All 27 case studies",
     },
     tools: {
       title: "Tools for everybody",
@@ -86,7 +86,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
     systems: {
       title: "Systemy dla firm",
       note: "Każdy ma opis: problem, decyzje i to, co nie wyszło.",
-      all: "Wszystkie 25 realizacji",
+      all: "Wszystkie 27 realizacji",
     },
     tools: {
       title: "Narzędzia dla każdego",
