@@ -6,8 +6,9 @@ const SITE = "https://kamiljan.com";
 export const DICTIONARY_PAGES = [SW_SCOPE, `${SW_SCOPE}/spis`, `${SW_SCOPE}/mapa`] as const;
 
 /**
- * Entries not offered to search engines until their text is better (read 2026-12-24). People still find them in
- * the dictionary. Fixed one? Take its line out.
+ * Entries left out of the sitemap until their text is better (read 2026-12-24): we do not recommend them. They are
+ * not hidden: the dictionary and /slowniczek/spis link them, so a search engine may still find them, as it could
+ * before. Fixed one? Take its line out.
  */
 export const HELD_BACK: Readonly<Record<string, string>> = {
   "falszywa-strona": "promises how to report a fraud and does not say it",
