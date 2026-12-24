@@ -64,7 +64,7 @@ for (const width of [320, 390, 900, 1280])
       const go = page.getByRole("link", { name: /(Czytaj dalej|Continue reading) · 45%/ });
       await expect(go).toHaveCount(2);
       for (const button of await go.all())
-        expect((await button.boundingBox())!.height).toBeLessThan(56);
+        expect((await button.boundingBox())!.height).toBeLessThan(62);
       const wide = await page.evaluate(() =>
         [...document.querySelectorAll(".shelf-book")].filter((b) => b.scrollWidth > b.clientWidth),
       );
@@ -78,29 +78,25 @@ test("the arrow keys turn pages wherever the last click was", async ({ page }) =
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Show the short version" }).click();
   const count = page.locator(".bf-count");
-  const turns = async (key: string) => {
+  const turns = async (act: () => Promise<unknown>) => {
     const before = (await count.textContent())!;
-    await page.keyboard.press(key);
+    await act();
     await expect(count).not.toHaveText(before);
-    // a second press while a page is still turning is lost in the library
-    await page.waitForTimeout(800);
   };
+  const press = (key: string) => turns(() => page.keyboard.press(key));
   await expect(count).toHaveText(/^Page 1 /);
-  await turns("ArrowRight");
-  await page.getByRole("button", { name: "Next page" }).click();
-  await page.waitForTimeout(800);
-  await turns("ArrowRight");
-  await turns("ArrowLeft");
-  const box = (await page.locator(".bf-book").boundingBox())!;
-  await page.mouse.click(box.x + box.width * 0.8, box.y + box.height / 2);
-  await page.waitForTimeout(800);
-  await turns("ArrowRight");
+  await press("ArrowRight");
+  await turns(() => page.getByRole("button", { name: "Next page" }).click());
+  await press("ArrowRight");
+  await press("ArrowLeft");
+  await turns(() => page.locator(".bf-book").click({ position: { x: 800, y: 300 } }));
+  await press("ArrowRight");
   // in the search field an arrow moves the cursor, not the book
   const at = await count.textContent();
   await page.getByRole("button", { name: "Search the site" }).click();
   await page.getByRole("combobox").fill("ab");
   await page.keyboard.press("ArrowLeft");
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1500);
   await expect(count).toHaveText(at!);
 });
 

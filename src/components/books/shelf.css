@@ -130,6 +130,8 @@ html:has(.books-page) .nav-cta,
 .shelf-actions {
   grid-column: 1 / -1;
   display: flex;
+  /* "Continue reading · 45%" stays in one line; the contents go under it when both do not fit */
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -218,9 +220,6 @@ html:has(.books-page) .nav-cta,
   .shelf-cover {
     width: 116px;
   }
-  .shelf-actions {
-    flex-wrap: wrap;
-  }
   .shelf-actions :is(.btn-primary, .btn-ghost) {
     white-space: normal;
   }
@@ -261,8 +260,6 @@ html:has(.books-page) .nav-cta,
   }
   .shelf-actions {
     grid-column: 2;
-    /* "Continue reading · 45%" stays in one line; the contents go under it when both do not fit */
-    flex-wrap: wrap;
   }
   .shelf-link {
     padding: 0;
