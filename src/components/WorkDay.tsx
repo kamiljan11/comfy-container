@@ -13,6 +13,7 @@ import {
   stretches,
   type Lane,
 } from "../lib/workday";
+import { langHref } from "../lib/langHref";
 import { SectionHead } from "./SectionHead";
 
 /**
@@ -28,8 +29,6 @@ const START = DAY.totals.busiestStep;
 /** The whole day in this time when it plays. */
 const PLAY_MS = 11_000;
 const MOST_STOPPED = Math.max(...DAY.stopped);
-
-const href = (path: string, lang: Lang) => `${path}?lang=${lang}`;
 
 const LaneRow = memo(function LaneRow({
   lane,
@@ -268,7 +267,7 @@ export function WorkDay({ lang }: { lang: Lang }) {
             <ul className="day-results">
               {t.results.map((r) => (
                 <li key={r.pr}>
-                  <a href={href(r.href, lang)}>
+                  <a href={langHref(r.href, lang)}>
                     <time>{clock(DAY.published.find((p) => p.pr === r.pr)?.minute ?? 0)}</time>
                     <span>{r.text}</span>
                   </a>

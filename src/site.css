@@ -694,7 +694,6 @@ section {
   letter-spacing: 0.05em;
 }
 
-/* ── Marquee strip ── */
 /* ── About ── */
 .about {
   padding: 120px 0;
@@ -986,8 +985,6 @@ section {
   font-weight: 500;
 }
 
-/* ── About milestones (inline timeline) ── */
-
 .about-photo-wrap {
   position: sticky;
   top: 132px;
@@ -1116,15 +1113,34 @@ section {
   color: var(--text-2);
   line-height: 1.6;
 }
+/* the padding is the place of the arrow */
+.work-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-right: 26px;
+}
 .work-year {
-  position: absolute;
-  top: 30px;
-  right: 52px;
+  flex: none;
   white-space: nowrap;
   font-size: 13px;
-  line-height: 1;
   color: var(--text-2);
   font-variant-numeric: tabular-nums;
+}
+/* The ring is drawn inside the row: the table cuts off what sticks out of it, and the next row covers it. The
+   transparent outline is for forced colours, where the browser paints it. */
+.work-row:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: -5px;
+}
+.work-row:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--teal-2);
+  border-radius: 16px;
+  pointer-events: none;
 }
 .work-arrow {
   position: absolute;
@@ -1634,8 +1650,6 @@ section {
   letter-spacing: 0 !important;
 }
 
-/* ── WhatsApp float widget ── */
-
 /* ── Accordion (cap + engage) — desktop default: always open ── */
 .cap-head,
 .engage-head {
@@ -1889,6 +1903,9 @@ section {
   }
   .work-arrow {
     display: none;
+  }
+  .work-head {
+    padding-right: 0;
   }
   .work-logo {
     width: 36px;
@@ -4489,9 +4506,6 @@ section {
     max-width: 340px;
   }
 }
-.contact-home .contact-sig {
-  display: none;
-}
 
 @media (max-width: 900px) {
   .difference-grid {
@@ -4536,9 +4550,6 @@ section {
   /* the links to the profiles stay on one line */
   .contact-home .contact-alts {
     gap: 2px;
-  }
-  .work-year {
-    right: 18px;
   }
   /* the drawing beside the text, the tag only for a screen reader: six cards take less of a phone */
   .pain-card {

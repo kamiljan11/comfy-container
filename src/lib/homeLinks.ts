@@ -1,15 +1,19 @@
 import type { Project } from "../data/projects";
 import type { Lang } from "../i18n";
+import { langHref } from "./langHref";
 
 const SITE = "https://kamiljan.com";
 
 /** The pages of this site open in the reader's language; any other address stays as it is. */
 export function localHref(url: string, lang: Lang): { href: string; external: boolean } {
   if (!url.startsWith(`${SITE}/`)) return { href: url, external: true };
-  return { href: `${url.slice(SITE.length)}?lang=${lang}`, external: false };
+  return { href: langHref(url.slice(SITE.length), lang), external: false };
 }
 
-export const caseStudyHref = (slug: string, lang: Lang) => `/case-studies?lang=${lang}#${slug}`;
+export const caseStudyHref = (slug: string, lang: Lang) => langHref("/case-studies", lang, slug);
+
+/** "https://github.com/kamiljan11/worktime-open" -> "worktime-open": the name a visitor finds there. */
+export const repoName = (writeUp: string) => writeUp.split("/").at(-1) ?? writeUp;
 
 export type ToolLink = { kind: "open" | "code" | "caseStudy"; href: string; external: boolean };
 

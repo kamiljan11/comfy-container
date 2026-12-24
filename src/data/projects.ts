@@ -44,14 +44,20 @@ export const PROJECTS = raw as Project[];
 export type SystemId = "mas-group" | "workshop" | "ekomoc" | "site-chat";
 export type ToolId = "higher-mind" | "ai-dictionary" | "waiting-for-you" | "claude-autoshutdown";
 /** The projects on the homepage; each needs a text in src/i18n.ts. The compiler
- * holds the texts to this list, bot.prompt.test.ts holds projects.json to it (JSON has no types). */
+ * holds the texts to this list, HomeWork.test.ts holds projects.json to it (JSON has no types). */
 export type HomeProjectId = SystemId | ToolId;
 /** No longer on the homepage; the chat still describes them with the same texts. */
 export type FormerHomeProjectId = "flyt" | "quickfix" | "sleipnir" | "reykjawwwik";
 
 export type SystemProject = Project & { id: SystemId; home: "system"; logo: string };
 export type ToolProject = Project & { id: ToolId; home: "tool" };
-export const HOME_SYSTEMS = PROJECTS.filter(
-  (p): p is SystemProject => p.home === "system" && p.logo !== undefined,
-);
+/** A system without a logo stops everything that loads this file: left out quietly, nobody would miss it. */
+export function systemsOf(projects: Project[]): SystemProject[] {
+  return projects.filter((p): p is SystemProject => {
+    if (p.home !== "system") return false;
+    if (!p.logo) throw new Error(`projects.json: the system "${p.id}" has no logo`);
+    return true;
+  });
+}
+export const HOME_SYSTEMS = systemsOf(PROJECTS);
 export const HOME_TOOLS = PROJECTS.filter((p): p is ToolProject => p.home === "tool");

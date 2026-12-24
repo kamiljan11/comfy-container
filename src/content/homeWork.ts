@@ -29,7 +29,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
   en: {
     label: "What I have built",
     title: "Eight projects you can check",
-    lead: "Four are systems that carry the work: three in companies, one on this page. Four are public tools: open them, read the code, use them.",
+    lead: "Four are systems that carry the work: three in companies, one on this page. Four are public tools, free to open and use.",
     systems: {
       title: "Systems for companies",
       note: "Each has a write-up: the problem, the decisions, what did not work.",
@@ -37,7 +37,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
     },
     tools: {
       title: "Tools for everybody",
-      note: "Free. Three have open code, the dictionary opens straight away.",
+      note: "Three have open code, the dictionary opens straight away.",
       swipe: "Swipe",
     },
     names: {},
@@ -59,11 +59,11 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
         alt: "The map of the dictionary: entries as points on rings, with names such as AI model, API and hallucination",
       },
       "waiting-for-you": {
-        src: "/work/waiting-for-you.webp",
+        src: "/work/waiting-for-you-en.webp",
         alt: "A card in the panel asks whether a bakery site should show prices and gives two answers",
       },
       "claude-autoshutdown": {
-        src: "/work/claude-autoshutdown.webp",
+        src: "/work/claude-autoshutdown-en.webp",
         alt: "The program's window: two sessions at work, two idle, and the list of conditions for turning the computer off",
       },
     },
@@ -74,7 +74,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
         worktime: "counts the hours of people and AI agents",
         "recording-studio": "a teleprompter that listens",
         "resource-advisor": "shows what slows a Linux computer down",
-        "articles-redactor": "checks the facts in articles",
+        "articles-redactor": "helps write how-to articles with every fact checked",
       },
       all: "Everything on GitHub",
     },
@@ -82,7 +82,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
   pl: {
     label: "Co zbudowałem",
     title: "Osiem projektów, które możesz sprawdzić",
-    lead: "Cztery to systemy, które wykonują pracę: trzy w firmach, jeden na tej stronie. Cztery to publiczne narzędzia: otwórz, zajrzyj do kodu, używaj.",
+    lead: "Cztery to systemy, które wykonują pracę: trzy w firmach, jeden na tej stronie. Cztery to publiczne narzędzia: otwórz i używaj za darmo.",
     systems: {
       title: "Systemy dla firm",
       note: "Każdy ma opis: problem, decyzje i to, co nie wyszło.",
@@ -90,7 +90,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
     },
     tools: {
       title: "Narzędzia dla każdego",
-      note: "Darmowe. Trzy mają otwarty kod, a słowniczek otwierasz od razu.",
+      note: "Trzy mają otwarty kod, a słowniczek otwierasz od razu.",
       swipe: "Przesuń",
     },
     names: {
@@ -115,11 +115,11 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
         alt: "Mapa słowniczka: hasła jako punkty na okręgach, z nazwami takimi jak model AI, API i halucynacja",
       },
       "waiting-for-you": {
-        src: "/work/waiting-for-you.webp",
+        src: "/work/waiting-for-you-pl.webp",
         alt: "Karta w panelu pyta, czy strona piekarni ma pokazywać ceny, i podaje dwie odpowiedzi",
       },
       "claude-autoshutdown": {
-        src: "/work/claude-autoshutdown.webp",
+        src: "/work/claude-autoshutdown-pl.webp",
         alt: "Okno programu: dwie sesje pracują, dwie czekają, niżej lista warunków wyłączenia komputera",
       },
     },
@@ -130,7 +130,7 @@ export const HOME_WORK: Record<Lang, HomeWorkCopy> = {
         worktime: "liczy godziny ludzi i agentów AI",
         "recording-studio": "teleprompter, który słucha",
         "resource-advisor": "pokazuje, co spowalnia komputer z Linuksem",
-        "articles-redactor": "sprawdza fakty w artykułach",
+        "articles-redactor": "pomaga pisać poradniki i sprawdza w nich każdy fakt",
       },
       all: "Wszystko na GitHubie",
     },

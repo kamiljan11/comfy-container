@@ -65,6 +65,62 @@ for (const [name, viewport] of [
   });
 }
 
+for (const width of [1280, 390]) {
+  test(`the keyboard shows a whole ring on every system and tool at ${String(width)} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/?lang=pl");
+    await page.locator("#work .work-kind a").focus();
+    const cards = new Set<string>();
+    for (;;) {
+      await page.keyboard.press("Tab");
+      const ring = await page.evaluate(() => {
+        const el = document.activeElement;
+        const card = el?.closest(".work-row, .tool");
+        if (!el || !card) return null;
+        const r = el.getBoundingClientRect();
+        // a row draws its ring inside, a link of a tool 5 px outside itself
+        const isRow = el === card;
+        const out = isRow ? 0 : 5;
+        const box = card.getBoundingClientRect();
+        return {
+          name: card.querySelector(".work-name")?.textContent ?? "",
+          inCard: isRow || (r.left - out >= box.left && r.right + out <= box.right),
+          inWindow: r.left - out >= 0 && r.right + out <= document.documentElement.clientWidth,
+          drawn: isRow
+            ? getComputedStyle(el, "::after").borderTopWidth
+            : getComputedStyle(el).outlineWidth,
+        };
+      });
+      if (!ring) break;
+      cards.add(ring.name);
+      expect(ring).toEqual({ name: ring.name, inCard: true, inWindow: true, drawn: "2px" });
+    }
+    expect(cards.size).toBe(8);
+  });
+}
+
+test("the year of a system never runs into its name", async ({ page }) => {
+  for (const lang of ["pl", "en"]) {
+    await page.goto(`/?lang=${lang}`);
+    for (const width of [320, 769, 850, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const gaps = await page.locator(".work-head").evaluateAll((heads) =>
+        heads.map((head) => {
+          const name = document.createRange();
+          name.selectNodeContents(head.querySelector(".work-name") as Node);
+          const year = (head.querySelector(".work-year") as Element).getBoundingClientRect();
+          return year.left - name.getBoundingClientRect().right;
+        }),
+      );
+      expect(gaps).toHaveLength(4);
+      for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(8);
+    }
+  }
+});
+
 test("a system opens its own case study, in the language of the page", async ({ page }) => {
   await page.goto("/?lang=pl");
   await page.getByRole("link", { name: /Ekomoc CRM/ }).click();

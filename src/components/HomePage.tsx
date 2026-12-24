@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Hero3D from "./Hero3D";
 import ChatBot from "./ChatBot";
 import { useLang } from "../hooks/useLang";
+import { langHref } from "../lib/langHref";
 import { PainGrid, SolutionTabs } from "./OfferSections";
 import { T, type Lang } from "../i18n";
 import { NetworkPortrait } from "./NetworkPortrait";
@@ -472,7 +473,7 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               <ul className="contact-ways">
                 {t.contact.ways.map((w) => (
                   <li key={w.href}>
-                    <a href={`${w.href}?lang=${lang}`}>
+                    <a href={langHref(w.href, lang)}>
                       <span>{w.who}</span>
                       <b>{w.text} →</b>
                     </a>
@@ -513,14 +514,16 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
                 </>
               )}
             </div>
-            <div className="contact-sig">
-              <img
-                src="/signature.webp"
-                alt="Kamil Jan signature"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            {!isOffer && (
+              <div className="contact-sig">
+                <img
+                  src="/signature.webp"
+                  alt="Kamil Jan signature"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>

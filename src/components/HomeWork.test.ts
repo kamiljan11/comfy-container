@@ -4,10 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { HOME_WORK } from "../content/homeWork";
 import { CASE_STUDIES } from "../data/caseStudies";
-import { HOME_SYSTEMS, HOME_TOOLS, PROJECTS } from "../data/projects";
+import { HOME_SYSTEMS, HOME_TOOLS, PROJECTS, systemsOf } from "../data/projects";
 import { T } from "../i18n";
 import { STATIONS, stationAt } from "../lib/homeAxis";
-import { localHref, toolLinks } from "../lib/homeLinks";
+import { localHref, repoName, toolLinks } from "../lib/homeLinks";
+import { langHref } from "../lib/langHref";
 import { HomeWork } from "./HomeWork";
 
 describe.each(["en", "pl"] as const)("the projects as the server sends them (%s)", (lang) => {
@@ -30,8 +31,9 @@ describe.each(["en", "pl"] as const)("the projects as the server sends them (%s)
       expect(links).toContain(`/case-studies?lang=${lang}#${p.caseStudy ?? "missing"}`);
   });
 
-  it("gives every tool a picture that exists, in a language the page speaks", () => {
+  it("gives every tool a picture that exists, taken in the language of the page", () => {
     for (const { src, alt } of Object.values(t.shots)) {
+      expect(src).toMatch(new RegExp(`-${lang}\\.webp$`));
       expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
       expect(alt.length).toBeGreaterThan(30);
     }
@@ -44,6 +46,8 @@ describe.each(["en", "pl"] as const)("the projects as the server sends them (%s)
       const p = PROJECTS.find((x) => x.id === id);
       expect(p?.home, id).toBeNull();
       expect(links).toContain(p?.writeUp);
+      // the name a visitor finds on GitHub, not our id
+      expect(html).toContain(`<b>${repoName(p?.writeUp ?? "")}</b>`);
     }
   });
 
@@ -54,7 +58,22 @@ describe.each(["en", "pl"] as const)("the projects as the server sends them (%s)
   });
 });
 
+it("stops at a system without a logo instead of leaving it out", () => {
+  const system = { ...HOME_SYSTEMS[0], id: "new-one", logo: undefined };
+  expect(() => systemsOf([system])).toThrow(/"new-one" has no logo/);
+  expect(systemsOf(PROJECTS)).toEqual(HOME_SYSTEMS);
+});
+
 describe("where a tool leads", () => {
+  it("keeps the language in the address, before the part of the page", () => {
+    expect(langHref("/cv", "pl")).toBe("/cv?lang=pl");
+    expect(langHref("/case-studies", "en", "study")).toBe("/case-studies?lang=en#study");
+  });
+
+  it("names a repository as GitHub does", () => {
+    expect(repoName("https://github.com/kamiljan11/worktime-open")).toBe("worktime-open");
+  });
+
   it("opens pages of this site in the reader's language and leaves other addresses alone", () => {
     expect(localHref("https://kamiljan.com/claude", "pl")).toEqual({
       href: "/claude?lang=pl",

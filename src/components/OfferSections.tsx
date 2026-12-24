@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { T, type Lang } from "../i18n";
 import { SERVICES, pickHomePains } from "../data/services";
+import { langHref } from "../lib/langHref";
 import { PainIcon } from "./PainIcon";
 import { SectionHead } from "./SectionHead";
 
@@ -15,7 +16,7 @@ import { SectionHead } from "./SectionHead";
  * browser language.
  */
 
-const serviceHref = (slug: string, lang: Lang) => `/uslugi/${slug}?lang=${lang}`;
+const serviceHref = (slug: string, lang: Lang) => langHref(`/uslugi/${slug}`, lang);
 
 export function PainGrid({ lang }: { lang: Lang }) {
   const t = T[lang].pains;

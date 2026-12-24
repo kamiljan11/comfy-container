@@ -1,3 +1,4 @@
+import type { FocusEvent } from "react";
 import { HOME_WORK } from "../content/homeWork";
 import {
   HOME_SYSTEMS,
@@ -7,7 +8,8 @@ import {
   type ToolProject,
 } from "../data/projects";
 import { T, type Lang } from "../i18n";
-import { caseStudyHref, toolLinks } from "../lib/homeLinks";
+import { caseStudyHref, repoName, toolLinks } from "../lib/homeLinks";
+import { langHref } from "../lib/langHref";
 import { SOCIAL } from "../lib/social";
 import { localizeYears } from "../lib/years";
 import { SectionHead } from "./SectionHead";
@@ -20,6 +22,12 @@ import { SectionHead } from "./SectionHead";
 
 const external = { target: "_blank", rel: "noreferrer" } as const;
 
+/** In the swipe rows of a phone the browser leaves a focused card half outside; this brings it in whole. */
+const showFocused = (e: FocusEvent<HTMLElement>) => {
+  if (e.target.matches(":focus-visible"))
+    e.target.closest(".work-row, .tool")?.scrollIntoView({ inline: "center", block: "nearest" });
+};
+
 function SystemRow({ p, lang }: { p: SystemProject; lang: Lang }) {
   const t = HOME_WORK[lang];
   const inner = (
@@ -28,10 +36,12 @@ function SystemRow({ p, lang }: { p: SystemProject; lang: Lang }) {
         <img src={p.logo} alt="" loading="lazy" decoding="async" width="36" height="36" />
       </div>
       <div>
-        <h4 className="work-name">{t.names[p.id] ?? p.name}</h4>
+        <div className="work-head">
+          <h4 className="work-name">{t.names[p.id] ?? p.name}</h4>
+          <div className="work-year">{localizeYears(p.year, lang)}</div>
+        </div>
         <p className="work-outcome">{T[lang].projects[p.id].outcome}</p>
       </div>
-      <div className="work-year">{localizeYears(p.year, lang)}</div>
       <svg
         className="work-arrow"
         width="14"
@@ -111,9 +121,9 @@ export function HomeWork({ lang }: { lang: Lang }) {
         <div className="work-kind">
           <h3>{t.systems.title}</h3>
           <p>{t.systems.note}</p>
-          <a href={`/case-studies?lang=${lang}`}>{t.systems.all} →</a>
+          <a href={langHref("/case-studies", lang)}>{t.systems.all} →</a>
         </div>
-        <div className="work-table">
+        <div className="work-table" onFocus={showFocused}>
           {HOME_SYSTEMS.map((p) => (
             <SystemRow key={p.id} p={p} lang={lang} />
           ))}
@@ -127,7 +137,7 @@ export function HomeWork({ lang }: { lang: Lang }) {
           <h3>{t.tools.title}</h3>
           <p>{t.tools.note}</p>
         </div>
-        <ul className="tools">
+        <ul className="tools" onFocus={showFocused}>
           {HOME_TOOLS.map((p) => (
             <ToolCard key={p.id} p={p} lang={lang} />
           ))}
@@ -141,7 +151,7 @@ export function HomeWork({ lang }: { lang: Lang }) {
             {more.map((m) => (
               <li key={m.id}>
                 <a href={m.href} {...external}>
-                  <b>{m.id}</b> {m.text}
+                  <b>{repoName(m.href)}</b> {m.text}
                 </a>
               </li>
             ))}
