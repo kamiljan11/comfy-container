@@ -1,0 +1,323 @@
+/* Page look of both books. Colours and faces come from ../tokens.css; positions come from the
+   scripts, which measure every line. */
+@page {
+  size: 420pt 595.276pt;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+main {
+  text-rendering: geometricPrecision;
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+}
+.page {
+  position: relative;
+  width: 560px;
+  height: 210mm;
+  overflow: hidden;
+  break-after: page;
+  background: var(--paper);
+}
+.page:last-child {
+  break-after: auto;
+}
+.night {
+  background: var(--night);
+  color: #f4ead6;
+}
+.block {
+  position: absolute;
+  left: calc(19.5mm + 0.3px);
+  top: 19.4mm;
+  width: 109mm;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+ul,
+ol,
+li,
+figure,
+figcaption,
+blockquote {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  list-style: none;
+}
+.ln {
+  position: absolute;
+  white-space: pre;
+  font-variant-numeric: lining-nums !important;
+}
+.row {
+  position: absolute;
+  left: 0;
+  width: 109mm;
+}
+.sig {
+  position: absolute;
+  line-height: 0;
+}
+.sig img {
+  display: block;
+}
+strong {
+  font-weight: 600;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.t-body a,
+.t-lead a,
+.t-small a,
+.t-question a {
+  color: var(--gold-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 2.5px;
+}
+
+.t-body {
+  font: 400 13.6px/20px var(--face-text);
+}
+.t-lead {
+  font: 400 15.8px/24px var(--face-text);
+  color: var(--night);
+}
+.t-question {
+  font: italic 400 13.6px/20px var(--face-text);
+}
+.t-small {
+  font: 400 11.4px/16px var(--face-text);
+  color: var(--ink-soft);
+}
+.t-caption {
+  font: italic 400 11.2px/15px var(--face-text);
+  color: var(--ink-soft);
+}
+.t-link {
+  font: italic 400 12px/18px var(--face-text);
+  color: var(--gold-ink);
+}
+.t-h3 {
+  font: 600 24px/26px var(--face-display);
+  color: var(--night);
+}
+.t-h4 {
+  font: 600 19px/22px var(--face-display);
+  color: var(--night);
+}
+.t-label {
+  font: italic 600 18.5px/22px var(--face-display);
+  color: var(--gold-ink);
+}
+.t-opener {
+  font: 600 35px/40px var(--face-display);
+  color: var(--night);
+}
+.t-idea {
+  font: 500 21px/26px var(--face-display);
+  color: var(--night);
+}
+.t-quote {
+  font: italic 500 21px/26px var(--face-display);
+  color: var(--night);
+}
+.t-word {
+  font: 600 18px/22px var(--face-display);
+  color: var(--night);
+}
+.t-num {
+  font: 500 27px/26px var(--face-display);
+  color: var(--gold-ink);
+}
+.t-num-small {
+  font: 600 17px/19px var(--face-display);
+  color: var(--gold-ink);
+}
+
+/* The cover, word for word and size for size as scripts/books/plates/covers.mjs. */
+.front {
+  position: absolute;
+  left: -2.92mm;
+  top: -3mm;
+  width: 154mm;
+  height: 216mm;
+  text-align: center;
+  font-family: var(--face-display);
+  color: var(--gold-night);
+}
+.front header,
+.front footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.front header {
+  top: 18mm;
+}
+.front footer {
+  bottom: 17mm;
+}
+.front .big {
+  font-weight: 700;
+  font-size: 15mm;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  margin-right: -0.055em;
+}
+.front .first {
+  font-weight: 600;
+  font-size: 8.6mm;
+  line-height: 1;
+  letter-spacing: 0.17em;
+  margin: 0 -0.17em 2.4mm 0;
+}
+.front sup {
+  position: absolute;
+  margin-left: 0.02em;
+  font-size: 0.5em;
+  line-height: 0;
+  vertical-align: 0.5em;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums;
+}
+.front .edition {
+  margin-top: 3mm;
+  font: italic 500 7.2mm/1.2 var(--face-display);
+  color: #f0d9a8;
+}
+.front .goals p {
+  font-weight: 600;
+  font-size: 4.9mm;
+  line-height: 1.5;
+  color: #f0d9a8;
+}
+.front .author {
+  margin: 6.4mm -0.17em 0 0;
+  font-weight: 700;
+  font-size: 10.4mm;
+  line-height: 1;
+  letter-spacing: 0.17em;
+}
+.front .from {
+  margin-top: 3mm;
+  font-weight: 600;
+  font-size: 4.1mm;
+  line-height: 1;
+  color: #f0d9a8;
+}
+.d-edition,
+.d-gold {
+  font-family: var(--face-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-night);
+}
+.d-gold-ink {
+  font: italic 500 21px/26px var(--face-display);
+  color: var(--gold-ink);
+}
+.d-half {
+  font: 600 25px/31px var(--face-display);
+  color: var(--gold-night);
+}
+.d-title,
+.d-author {
+  font-family: var(--face-display);
+  font-weight: 600;
+  color: var(--night);
+}
+.d-cream {
+  font-family: var(--face-display);
+  font-weight: 600;
+  color: #f6ecd8;
+}
+.d-words strong {
+  color: var(--gold-night);
+}
+.d-words {
+  font-family: var(--face-text);
+  color: #e9dfcb;
+}
+
+.art {
+  position: absolute;
+  left: -3mm;
+  top: -3mm;
+  width: 154mm;
+  height: 216mm;
+}
+.orn {
+  display: block;
+}
+.night .orn svg {
+  color: var(--gold-night);
+}
+.shown {
+  position: absolute;
+}
+.ask {
+  display: block;
+  color: var(--gold-line);
+}
+.sign {
+  vertical-align: -0.16em;
+  color: var(--gold-ink);
+}
+.rule {
+  display: block;
+  height: 0;
+  border-top: 0.75px solid var(--gold-line);
+}
+.rule.hair {
+  border-top: 0.6px solid #ddd0b4;
+}
+.rule.soft {
+  border-top: 0.75px solid #c9b688;
+}
+.dot {
+  display: block;
+  width: 3.4px;
+  height: 3.4px;
+  border-radius: 50%;
+  background: var(--gold-line);
+}
+.band {
+  position: absolute;
+  left: -80px;
+  width: 580px;
+  background: #f3ebd8;
+}
+.head,
+.folio {
+  position: absolute;
+  left: 0;
+  width: 560px;
+  text-align: center;
+  font: italic 400 10.6px/14px var(--face-text);
+  color: var(--ink-soft);
+}
+.head {
+  top: 10.2mm;
+}
+.folio {
+  bottom: 9.6mm;
+  font-style: normal;
+}
