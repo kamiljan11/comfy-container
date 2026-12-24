@@ -38,6 +38,14 @@ describe("YouTubeFacade", () => {
     expect(html("en")).toContain("Open on YouTube");
   });
 
+  it("a film that is not public yet: the picture and the date, nothing to click", () => {
+    const soon = "Film wychodzi na YouTube 29 grudnia o 11:00.";
+    const out = renderToString(createElement(YouTubeFacade, { ...props, lang: "pl", soon }));
+    expect(out).toContain(`src="${props.poster}"`);
+    expect(out).toContain(soon);
+    expect(out).not.toMatch(/<button|<a |<iframe/);
+  });
+
   it("after the click: the privacy-enhanced player, titled, autoplaying, fullscreen-capable", () => {
     const out = renderToString(createElement(YouTubePlayer, { id: props.id, title: props.title }));
     expect(out).toContain(

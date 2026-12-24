@@ -19,9 +19,28 @@ export function createLimiter(opts: { windowMs: number; max: number; maxKeys?: n
   const { windowMs, max } = opts;
   const maxKeys = opts.maxKeys ?? 5000;
   const hits = new Map<string, number[]>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  /** Drops every key whose window is over. A key can be an IP address, and the privacy policy says how long it is kept. */
+  const forget = (now: number) => {
+    for (const [key, times] of hits) if (times.every((t) => now - t >= windowMs)) hits.delete(key);
+  };
+  /** Also when nobody comes any more: wakes up when the next key is due, without keeping the process alive. */
+  const forgetInTime = (now: number) => {
+    if (timer !== undefined || hits.size === 0) return;
+    const due = Math.min(...[...hits.values()].map((times) => Math.max(...times))) + windowMs;
+    timer = setTimeout(() => {
+      timer = undefined;
+      const then = Date.now();
+      forget(then);
+      forgetInTime(then);
+    }, due - now);
+    timer.unref();
+  };
 
   return {
     hit(key, now) {
+      forget(now);
       const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
       const allowed = recent.length < max;
       if (allowed) recent.push(now);
@@ -32,13 +51,20 @@ export function createLimiter(opts: { windowMs: number; max: number; maxKeys?: n
         const oldest = hits.keys().next().value;
         if (oldest !== undefined) hits.delete(oldest);
       }
+      forgetInTime(now);
       return allowed;
     },
     size: () => hits.size,
   };
 }
 
-/** First address in an X-Forwarded-For chain (the client, as Vercel sets it). Pure. */
+/**
+ * First address in an X-Forwarded-For chain. Pure. It can be trusted only because of the host: Vercel
+ * overwrites the header with the address the request really came from and does not pass on what the
+ * client or a proxy wrote there ("in place to prevent IP spoofing",
+ * https://vercel.com/docs/headers/request-headers). Behind a host that appends instead, the first
+ * address would be the visitor's own invention.
+ */
 export function firstForwardedIp(header: string | null | undefined): string {
   const first = (header ?? "").split(",")[0]?.trim();
   return first || "unknown";

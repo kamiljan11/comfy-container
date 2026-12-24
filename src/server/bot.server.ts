@@ -4,22 +4,28 @@
  * bot.prompt.ts, the facts it takes from the site in bot.facts.ts.
  */
 import { createAnthropic } from "@ai-sdk/anthropic";
-import { getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestHeader, setResponseHeader } from "@tanstack/react-start/server";
 import { generateText } from "ai";
 import { type Lang } from "../i18n";
 import { CONTACT } from "../lib/social";
 import { systemPrompt } from "./bot.prompt";
-import { isCut, MODEL, MODEL_SETTINGS } from "./model";
-import { createLimiter } from "./rateLimit";
+import { failure, withChosenModel } from "./chatModel";
+import { isCut, MODEL_SETTINGS } from "./model";
+import { createLimiter, firstForwardedIp } from "./rateLimit";
 
 /** For the whole call, retries included; after that the visitor gets the polite fallback. */
 const TIME_LIMIT_MS = 25_000;
 
 // Every question costs money on the paid key, and anybody can call the server function in a loop.
 // In memory, per server instance: a brake, not a hard ceiling (rateLimit.ts, docs/RUNBOOK.md).
+/** How long the visitor's IP is remembered; the privacy policy states it, privacy.test.ts pins both. */
+export const BOT_VISITOR_WINDOW_MS = 10 * 60_000;
+/** Longer than any real conversation in ten minutes, far below what a script asks. */
+export const BOT_MAX_PER_VISITOR = 15;
+const perVisitor = createLimiter({ windowMs: BOT_VISITOR_WINDOW_MS, max: BOT_MAX_PER_VISITOR });
 /**
- * For everybody together in an hour: far above what real visitors ask, and it bounds the bill of a
- * loop. It counts questions only and remembers nothing about who asked.
+ * For everybody together in an hour, the outer guard: far above what real visitors ask, and it bounds
+ * the bill of a script that changes its address.
  */
 export const BOT_MAX_PER_HOUR = 200;
 const everybody = createLimiter({ windowMs: 60 * 60_000, max: BOT_MAX_PER_HOUR, maxKeys: 1 });
@@ -53,20 +59,6 @@ function plain(s: string): string {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 ($2)") // links
     .replace(/\n{3,}/g, "\n\n")
     .trim();
-}
-
-/**
- * What went wrong, for the log: kind and HTTP status only. Never the message or the request, which
- * can carry what the visitor wrote. The SDK wraps the last failure after its retries (lastError).
- */
-function failure(error: unknown): { kind: string; status?: number } {
-  if (typeof error !== "object" || error === null) return { kind: typeof error };
-  const last = "lastError" in error ? error.lastError : undefined;
-  if (typeof last === "object" && last !== null) return failure(last);
-  const kind = "name" in error && typeof error.name === "string" ? error.name : "unknown";
-  return "statusCode" in error && typeof error.statusCode === "number"
-    ? { kind, status: error.statusCode }
-    : { kind };
 }
 
 const PAUSE: Record<Lang, string> = {
@@ -111,8 +103,10 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
 
   const now = Date.now();
   const lang = pageLang(getRequestHeader("referer"));
-  if (!everybody.hit("all", now)) {
-    console.warn("[bot] rate-limited: hourly cap");
+  const visitor = firstForwardedIp(getRequestHeader("x-forwarded-for"));
+  // the visitor first, so that one who is stopped does not use up the questions of the others
+  if (!perVisitor.hit(visitor, now) || !everybody.hit("all", now)) {
+    console.warn("[bot] rate-limited: visitor or hourly cap");
     // a normal answer, not an error: for an error the chat says that something is broken
     return { ok: true, text: PAUSE[lang] };
   }
@@ -129,13 +123,26 @@ export async function runBot(messages: BotMessage[]): Promise<BotResult> {
   try {
     const anthropic = createAnthropic({ apiKey });
 
-    const res = await generateText({
-      model: anthropic(MODEL),
-      system,
-      messages: clean,
-      timeout: TIME_LIMIT_MS,
-      ...MODEL_SETTINGS,
-    });
+    const {
+      result: res,
+      model,
+      why,
+    } = await withChosenModel("bot", TIME_LIMIT_MS, (name, limits) =>
+      generateText({
+        model: anthropic(name),
+        system,
+        messages: clean,
+        ...limits,
+        ...MODEL_SETTINGS,
+      }),
+    );
+    // for the check that runs after the model was changed: which one answered this very question
+    // guarded: a header that cannot be set must not cost the visitor the answer
+    try {
+      setResponseHeader("x-chat-model", `${model} ${why}`);
+    } catch (error) {
+      console.warn("[bot] header not set", failure(error));
+    }
     const text = plain(res.text || "");
     if (isCut(res.finishReason)) {
       console.warn("[bot] answer cut", { finishReason: res.finishReason, empty: !text });

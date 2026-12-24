@@ -1,6 +1,7 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
 import { test, expect } from "./fixtures";
 import { POSTS } from "../src/data/posts";
+import { FREE_FILM_PREMIERE } from "../src/lib/freeFilm";
 
 const EXTERNAL = "https://torzeszow.pl/news/oszusci-moga-podrobic-glos-wnuczka";
 
@@ -91,6 +92,8 @@ test("a video post contacts YouTube only after the reader clicks play", async ({
   page.on("request", (r) => {
     if (/youtube|ytimg|googlevideo/.test(r.url())) youtube.push(r.url());
   });
+  // its film may still wait for its premiere (e2e/free-film.spec.ts); here it is out
+  await page.clock.install({ time: FREE_FILM_PREMIERE });
   await page.goto(`/blog/${FILM?.slug}?lang=pl`);
   await page.waitForLoadState("networkidle");
   const play = page.getByRole("button", { name: /Odtwórz film/ });

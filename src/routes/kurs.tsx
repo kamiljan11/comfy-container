@@ -17,8 +17,8 @@ import { INTRO_GATE_SCRIPT, shouldSkipIntro, startsAtTop } from "../lib/kursIntr
 import {
   author,
   CTA,
-  faq,
-  freeStart,
+  filmTexts,
+  FORM_ID,
   hero,
   intro,
   later,
@@ -39,7 +39,6 @@ import {
   signup,
   subscription,
   swipeLabel,
-  threadBot,
   threadBotRewind,
   threadBotChangedMind,
   threadBotMyth,
@@ -53,7 +52,9 @@ import { HeroTerminal } from "../components/kurs/HeroTerminal";
 import { KursIntro } from "../components/kurs/KursIntro";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
+import { isFreeFilmOut } from "../lib/freeFilm";
 import { pageMeta } from "../lib/seo";
+import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
 import { useLang } from "../hooks/useLang";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { PageThread } from "../components/kurs/PageThread";
@@ -78,7 +79,6 @@ import {
  * FAQ, signup.
  */
 
-const FORM_ID = "zapis";
 const HERO_CTA_ID = "kurs-hero-cta";
 const TERM_ID = "kurs-term";
 
@@ -120,7 +120,9 @@ function SectionLabel({ id }: { id: SectionKey }) {
 }
 
 export const Route = createFileRoute("/kurs")({
-  head: () => ({
+  // asked on every request, never at build time: the page changes by itself at the premiere
+  loader: () => ({ filmOut: isFreeFilmOut(Date.now()) }),
+  head: ({ loaderData }) => ({
     meta: [
       ...pageMeta({
         title: "Kurs Claude od zera do pracy za ciebie | Kamil Jan",
@@ -135,7 +137,10 @@ export const Route = createFileRoute("/kurs")({
       { rel: "canonical", href: "https://kamiljan.com/kurs" },
     ],
     scripts: [
-      { type: "application/ld+json", children: faqJsonLd(faq) },
+      {
+        type: "application/ld+json",
+        children: faqJsonLd(filmTexts(loaderData?.filmOut ?? false).faq),
+      },
       // before the first paint: a returning visitor never sees the intro flash (kursIntroGate.ts)
       { children: INTRO_GATE_SCRIPT },
     ],
@@ -174,6 +179,8 @@ function KursPage() {
   const threadRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<HTMLDivElement>(null);
   const totals = programTotals();
+  const filmOut = useFreeFilmOut(Route.useLoaderData().filmOut);
+  const film = useMemo(() => filmTexts(filmOut), [filmOut]);
   const [lang] = useLang("pl");
   const [stage, setStage] = useState<Stage>("intro");
   const [live, setLive] = useState(false);
@@ -231,30 +238,33 @@ function KursPage() {
       revealDelay(threadBotSurprise, still ? 0 : BOT_MS_PER_CHAR) + 900,
     );
   }, []);
-  const onThreadSection = useCallback((id: string | null) => {
-    const host = threadRef.current;
-    if (!id) setBotLine(null);
-    if (!id || !host) return;
-    // a section the robot has already typed is not typed again (nor while the thread runs back); kept
-    // apart from data-said, which a fast scroll sets before the robot gets there
-    if (!typedIds.current.has(id) && !rewinding.current) {
-      typedIds.current.add(id);
-      setBotLine((last) => threadBot[id] ?? last);
-      // a new section's line comes first: what was queued for the last one is dropped
-      sayTimers.current.forEach((t) => window.clearTimeout(t));
-      sayTimers.current = [];
-      busyUntil.current = performance.now() + revealDelay(threadBot[id], BOT_MS_PER_CHAR) + 700;
-    }
-    const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
-    const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
-    const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
-    tipSection.current = order.indexOf(id);
-    // sections the tip has passed count as typed, also one it skipped in a single frame of a fast
-    // catch-up; so do sections it passes while running back: none is typed later out of turn
-    for (const h of order.slice(0, Math.max(0, order.indexOf(id)))) typedIds.current.add(h);
-    if (rewinding.current) typedIds.current.add(id);
-    for (const h of sectionsToReveal(order, id)) byId(h)?.setAttribute("data-said", "");
-  }, []);
+  const onThreadSection = useCallback(
+    (id: string | null) => {
+      const host = threadRef.current;
+      if (!id) setBotLine(null);
+      if (!id || !host) return;
+      // a section the robot has already typed is not typed again (nor while the thread runs back); kept
+      // apart from data-said, which a fast scroll sets before the robot gets there
+      if (!typedIds.current.has(id) && !rewinding.current) {
+        typedIds.current.add(id);
+        setBotLine((last) => film.robot[id] ?? last);
+        // a new section's line comes first: what was queued for the last one is dropped
+        sayTimers.current.forEach((t) => window.clearTimeout(t));
+        sayTimers.current = [];
+        busyUntil.current = performance.now() + revealDelay(film.robot[id], BOT_MS_PER_CHAR) + 700;
+      }
+      const sections = [...host.querySelectorAll<HTMLElement>(":scope > .kurs-section")];
+      const byId = (h: string) => sections.find((el) => el.getAttribute("aria-labelledby") === h);
+      const order = sections.map((el) => el.getAttribute("aria-labelledby") ?? "");
+      tipSection.current = order.indexOf(id);
+      // sections the tip has passed count as typed, also one it skipped in a single frame of a fast
+      // catch-up; so do sections it passes while running back: none is typed later out of turn
+      for (const h of order.slice(0, Math.max(0, order.indexOf(id)))) typedIds.current.add(h);
+      if (rewinding.current) typedIds.current.add(id);
+      for (const h of sectionsToReveal(order, id)) byId(h)?.setAttribute("data-said", "");
+    },
+    [film],
+  );
   // Finer than a section: the line reaching a level or a myth makes the robot say it (data-say), once
   // each, never while it runs back up.
   // They queue behind the line being typed (busyUntil), so a section's line is finished first.
@@ -583,7 +593,7 @@ function KursPage() {
             <aside className="kurs-voice" aria-labelledby="kurs-voice-h" data-thread="tap">
               <Sketch name="robot" className="kurs-card-icon" />
               <h3 id="kurs-voice-h">{author.voice.title}</h3>
-              <p>{author.voice.text}</p>
+              <p>{film.voice}</p>
             </aside>
           </div>
         </section>
@@ -595,11 +605,11 @@ function KursPage() {
             <div>
               <SectionLabel id="free" />
               <h2 id="kurs-free-h" className="kurs-h2">
-                {freeStart.title}
+                {film.free.title}
               </h2>
-              <p>{freeStart.text}</p>
+              <p>{film.free.text}</p>
               <p className="kurs-free-links">
-                {freeStart.links.map((l) =>
+                {film.free.links.map((l) =>
                   l.href.startsWith("/") ? (
                     <Link key={l.href} to={l.href} className="kurs-link">
                       {l.label}
@@ -847,7 +857,7 @@ function KursPage() {
               {faqTitle}
             </h2>
             <div className="kurs-faq">
-              {faq.map((f) => (
+              {film.faq.map((f) => (
                 <details key={f.q} data-thread="cross">
                   <summary>{f.q}</summary>
                   <p>{f.a}</p>
@@ -865,7 +875,7 @@ function KursPage() {
               {signup.title}
             </h2>
             <p className="kurs-note">{polishOnly.pl}</p>
-            <WaitlistForm id="kurs-form" />
+            <WaitlistForm id="kurs-form" filmOut={filmOut} />
           </div>
         </section>
       </div>

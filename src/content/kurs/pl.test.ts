@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { FREE_FILM_URL } from "../../lib/freeFilm";
 import * as content from "./pl";
 import {
   author,
+  filmTexts,
+  FORM_ID,
   freeStart,
   CTA,
   compare,
@@ -303,5 +306,47 @@ describe("/kurs meta description", () => {
   it("follows the program when it changes", () => {
     const one = levels.slice(0, 1);
     expect(metaDescription(one)).toContain(`${plannedLessons(one)} w planie`);
+  });
+});
+
+// The film is private until its premiere: 2026-12-24 the page and the mail sent people to an error page
+describe("/kurs before and after the premiere of the free film", () => {
+  it("before: no link to the film, the date in every text that speaks of it, and a way to sign up", () => {
+    const t = filmTexts(false);
+    const all = JSON.stringify(t);
+    expect(all).not.toContain(FREE_FILM_URL);
+    expect(all).not.toMatch(
+      /obejrzyj darmową|posłuchaj darmowej|możesz zacząć od darmowej|zaglądam do/i,
+    );
+    expect(t.free.links).toEqual([
+      { label: "Darmowy kurs wychodzi 29 grudnia. Zapisz się na listę", href: `#${FORM_ID}` },
+    ]);
+    expect(t.free.text).toMatch(/^Darmowa część wychodzi na YouTube 29 grudnia o 11:00: 2 godziny/);
+    expect(t.voice).toContain("Darmowa część wychodzi 29 grudnia");
+    expect(t.faq.find((f) => f.q === "Czy darmowy film nie wystarczy?")?.a).toContain(
+      "Wychodzi 29 grudnia.",
+    );
+    expect(t.robot["kurs-free-h"]).toBe("zapowiadam darmowy film");
+    expect(t.doneNext).toMatch(/wychodzi na YouTube 29 grudnia o 11:00\.$/);
+    expect(t.doneLinks).toEqual([]);
+  });
+
+  it("before: changes nothing that does not speak of the film", () => {
+    const t = filmTexts(false);
+    const changed = t.faq.filter((f, i) => f.a !== faq[i].a || f.q !== faq[i].q);
+    expect(changed.map((f) => f.q)).toEqual(["Czy darmowy film nie wystarczy?"]);
+    expect(t.free.title).toBe(freeStart.title);
+    expect({ ...t.robot, "kurs-free-h": "" }).toEqual({ ...content.threadBot, "kurs-free-h": "" });
+  });
+
+  it("after: the texts as they were written, with the button to the film", () => {
+    expect(filmTexts(true)).toEqual({
+      free: freeStart,
+      voice: author.voice.text,
+      faq,
+      robot: content.threadBot,
+      doneNext: signup.doneNext,
+      doneLinks: [{ label: "Obejrzyj darmowy kurs", href: FREE_FILM_URL }],
+    });
   });
 });

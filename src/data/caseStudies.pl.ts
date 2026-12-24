@@ -1,10 +1,11 @@
 import { type CaseStudy } from "./caseStudies";
 
 /**
- * Polish edition of the twenty-three case studies in ./caseStudies.ts — same slugs,
+ * Polish edition of the case studies in ./caseStudies.ts — same slugs,
  * same order, same facts. Translated one study at a time and then checked by
  * an independent reviewer against the English original for anything that
- * changed a number, a date, a name or a claim (2026-09-13). The stack lists
+ * changed a number, a date, a name or a claim (2026-09-13; the studies added
+ * or rewritten in December: 2026-12-24). The stack lists
  * are not translated, so a test can assert they are identical.
  *
  * English stays the source of truth: edit a fact there first, then here.
@@ -322,71 +323,70 @@ export const FEATURED_PL: CaseStudy[] = [
   },
   {
     slug: "recruiter-facing-ai-assistant-kamiljan-com",
-    title: "AI dla rekruterów zbudowane tak, żeby nie mogło o mnie skłamać",
+    title: "Czat na stronie, który bierze fakty z tych samych plików co strona",
     resultsPreview:
-      "Asystent na moim własnym portfolio, który odpowiada na pytania rekrutera i uczciwie ocenia dopasowanie do roli. Wypowiada się wyłącznie w oparciu o zamknięty, sprawdzony świat, więc kiedy czegoś nie wie, mówi to wprost i kieruje do mnie, zamiast to zmyślać. Przegląd adwersarialny oblał mój pierwszy szkic i wyłapał cztery wady, zanim zobaczył je jakikolwiek rekruter.",
+      "Asystent na tej stronie odpowiada na pytania o moją pracę i przyznaje, kiedy czegoś nie wie. 23 grudnia 2026 działająca wersja dostała osiem zwykłych pytań i co najmniej cztery odpowiedzi były błędne albo nieaktualne, głównie dlatego, że jego wiedza była drugą, ręcznie pisaną kopią strony. Teraz fakty pochodzą z plików, z których powstają podstrony. Dzień później na te same cztery pytania czat odpowiedział poprawnie, i to na nowszym modelu, który kosztuje około siedem razy mniej za odpowiedź.",
     problem:
-      "Scenariusz porażki, którego się obawiałem: rekruter wchodzi na moją stronę, wpisuje „czy ma C1 z niemieckiego i pięć lat Kubernetesa”, a chatbot noszący moje imię odpowiada, że tak. Nigdy nie twierdziłem ani jednego, ani drugiego. I już istnieje zapis rozmowy, w którym moja własna strona kłamie o moich kwalifikacjach, a pierwsze, czego ten rekruter się o mnie dowiaduje, to że wypuszczam rzeczy, które obiecują za dużo.\n\nPubliczny model, który mówi tak, jakby był mną, nie jest domyślnie funkcją. Może zhalucynować kwalifikację. Może wyciągnąć na wierzch coś, czego nigdy bym nie napisał. Można go zagadać do trybu deweloperskiego albo tak go rozpędzić w zachwytach, że całość czyta się jak marketing, w który nikt nie wierzy.\n\nNie chciałem pokazówki, jak sprytnie ogarniam LLM-y. Chciałem czegoś, na czym menedżer rekrutujący może się oprzeć, zanim zdecyduje, czy jestem wart godziny.",
+      "Ktoś pyta czat o prostą rzecz: czy może zobaczyć prawdziwe strony klientów. Czat podaje trzy. Wszystkie trzy to pokazowe strony wymyślonych firm.\n\nTak działał w grudniu mój własny asystent. Nikt go nie zepsuł. Jego tekst był pisany ręcznie i został w tyle, a przy stronach klientów ten sam błąd powtarzały dwie podstrony mojej własnej strony. Polecał film, którego jeszcze nie było, dawał martwy link i twierdził, że nic nie wie o moim głównym projekcie open source.\n\nCzat w firmie psuje się tak samo. Cennik na stronie jest już nowy, a czat miłym tonem podaje stary.",
     context:
-      "System to moje portfolio pod kamiljan.com, z asystentem, z którym rekruter może porozmawiać, zanim zaprosi mnie na rozmowę. Odpowiada na pytania o moją pracę, uczciwie ocenia dopasowanie do roli i kieruje do kontaktu.\n\nStawka jest reputacyjna, nie finansowa, i właśnie to czyni ją bezlitosną. Nie ma tu czegoś takiego jak „w większości poprawnie”. Jedna zmyślona kwalifikacja albo jeden wyciekły prywatny szczegół to całe wrażenie.\n\nOgraniczenia były więc ostre. Poprawność jest zero-jedynkowa, bo bot stawia twierdzenia w imieniu prawdziwej osoby. Musi się obronić przed wrogo nastawionymi odwiedzającymi, bo do publicznego okienka każdy może wpisać cokolwiek. Działa na małym, szybkim modelu na brzegu (edge), więc nie mogłem się podeprzeć osądem modelu z najwyższej półki, żeby mnie ratował. I musiał być szczery w sposób, który piecze. Pokazywać moje prawdziwe luki, nie tylko najlepsze kawałki.",
+      "Czat działa na kamiljan.com i opowiada o prawdziwej osobie rekruterom i możliwym klientom, po polsku i po angielsku. Jedna zmyślona kwalifikacja wystarczy, żeby zepsuć wrażenie. Każdy może tam wpisać cokolwiek, więc czat musi też wytrzymać próby złamania.\n\nDziała na małym, tanim modelu, a wszystko, co wolno mu powiedzieć, musi się zmieścić w jednym prompcie poniżej 62 000 znaków.",
     myRole:
-      "Sam. Zaprojektowałem to, zbudowałem, utwardziłem i wypuściłem. Żadnych podwykonawców, żadnego drugiego inżyniera. Wszystkie elementy były moje: ugruntowanie w zamkniętym świecie, reguły bezpieczeństwa i ochrony przed prompt injection, granica serwerowa, która trzyma klucz API z dala od przeglądarki, mailowy lejek leadów, dwujęzyczny routing, hero na Three.js, strażnik builda przed commitem i przegląd adwersarialny, który oblał mój własny pierwszy szkic. Nazywam ten zakres, bo kompromisy poniżej były moje do wzięcia na klatę, nie komitetu.",
+      "Decyduję, co czat może o mnie twierdzić, których tematów odmawia i co robi, kiedy nie wie. Role, które podaje, i sformułowania o moich firmach to moje decyzje. Agenci Claude Code napisali kod i testy, zadali pytania kontrolne i porównali oba modele.",
     decisions: [
       {
         decision:
-          "Ugruntować bota w zamkniętym świecie (sprawdzony system prompt), zamiast otwartego RAG-a po moich własnych dokumentach.",
-        why: "Dla bota, który mówi w imieniu prawdziwej osoby, puste „nie umiem na to odpowiedzieć” da się przeżyć. Pewna siebie zła odpowiedź już nie. Zamknięty świat oznacza, że każdy fakt, który bot może wypowiedzieć, jest faktem, który spisałem i zatwierdziłem. Zapytaj go o coś spoza tego świata, a powie, że nie ma odpowiedzi, i wskaże rekruterowi mnie. To wynika wprost z ograniczenia „poprawność jest zero-jedynkowa”: jedna zmyślona kwalifikacja zatruwa całe wrażenie.",
+          "Składać fakty czatu z danych samej strony: projektów, CV, usług, realizacji, kursu, bloga i kontaktu.",
+        why: "Jedna zmiana poprawia wtedy i podstronę, i czat. Do 23 grudnia ta wiedza była jednym tekstem pisanym ręcznie, a błędne odpowiedzi brały się głównie z tego, że tekst został w tyle.",
         rejected:
-          "Otwarty RAG po moim CV, notatkach i dokumentach projektowych. To oczywisty ruch i pięknie wygląda na demo. Odpuściłem, bo wyszukiwanie plus model generatywny to powierzchnia do zmyśleń i wycieków. Może zszyć fałszywe, ale wiarygodne twierdzenie z dwóch niepowiązanych fragmentów. Może wyciągnąć prywatną linijkę, o której zapomniałem, że jest w korpusie. Dla bota noszącego moje imię to dokładnie to ryzyko, które chciałem usunąć, a nie dołożyć.",
+          "Zostawić tekst i obiecać sobie, że będę go aktualizować, bo właśnie to się nie udało. Także wyszukiwanie w treści strony (RAG): więcej ruchomych części, a tutaj wszystkie fakty mieszczą się w jednym prompcie.",
         tradeoff:
-          "Bot jest przez to węższy. Nie pociągnie tematu, którego wcześniej nie załadowałem, i czasem musi powiedzieć „nie mam tego, a tu masz kontakt do Kamila” tam, gdzie bot z RAG-iem by zaimprowizował. Zamieniłem pokrycie na gwarancję, że nie da rady niczego zmyślić. Przy tym zadaniu to właściwa strona tej wymiany. Przy wewnętrznym bocie do przeszukiwania dokumentacji byłaby to strona zła.",
+          "Błąd w danych strony staje się błędem czatu. Poprawia się go w danych i zmieniają się oba miejsca.",
       },
       {
-        decision: "Wywoływać model wyłącznie za granicą serwerową, nigdy z przeglądarki.",
-        why: "Model chodzi przez funkcję TanStack `.server.ts` na Cloudflare Workers, więc klucz API mieszka na brzegu i nigdy nie trafia do klienta. Klucz w kodzie klienckim ktoś obcy w ciągu kilku dni zescrapuje i wygeneruje na nim rachunek.",
+        decision: "Dać datę wszystkiemu, czego nie ma nigdzie indziej na stronie.",
+        why: "Osiem faktów nie ma własnej podstrony i przy każdym stoi dzień ostatniego sprawdzenia. Ręcznie pisane części instrukcji dla czatu mają jedną datę na całą sekcję. Skrypt wymienia to, czego nikt nie potwierdził od 90 dni.",
         rejected:
-          "Bezpośrednie wywołanie LLM-a z klienta. Prostsze i o jeden przeskok mniej. Ale nie da się utrzymać sekretu w kodzie, który działa w przeglądarce obcej osoby. Zaciemnianie kodu nie jest modelem bezpieczeństwa.",
+          "Test, który po 90 dniach zatrzymuje budowanie strony. Przez jedno stare zdanie blokowałby zmianę, która nie ma z nim nic wspólnego.",
         tradeoff:
-          "Każde wywołanie modelu płaci teraz podróż w obie strony przez mój Worker, a ja odpowiadam za niezawodność tej funkcji i za jej powierzchnię nadużyć. To więcej kodu do utrzymania niż bezpośrednie wywołanie. Tyle kosztuje trzymanie klucza pod moją kontrolą, a to nie podlegało negocjacji.",
+          "Fakt nadal musi potwierdzić człowiek. Gdy nikt nie potrafi, fakt znika, a czat mówi, że nie wie.",
       },
       {
         decision:
-          "Traktować wejście od odwiedzającego jako dane, a nie instrukcje, i jawnie utwardzić bota przed jailbreakami.",
-        why: "To publiczne pole tekstowe, więc ludzie będą próbowali je złamać. Bot nie ujawni swojego promptu ani nie wcieli się we mnie. Odmawia trybu deweloperskiego, mówi wyłącznie w trzeciej osobie i twardo blokuje krótką listę tematów: wynagrodzenie, data startu, prywatni klienci i kilka kwestii z osobistej logistyki. Trzecia osoba to celowa dźwignia. Jeśli bot nigdy nie mówi jako „ja, Kamil”, cała klasa ataków opartych na podszywaniu się i wkładaniu mi słów w usta po prostu nie działa.",
+          "Traktować to, co wpisuje gość, jak dane. Czat mówi o mnie w trzeciej osobie, nie pokazuje swoich instrukcji i odmawia rozmowy na kilka tematów.",
+        why: "To publiczne pole tekstowe. Skoro czat nie mówi „ja, Kamil”, cała grupa prób włożenia mi czegoś w usta przestaje działać.",
         rejected:
-          "Lżejsza instrukcja w stylu „bądź pomocny, kieruj się zdrowym rozsądkiem” i zaufanie, że model się zachowa. Na małym, szybkim modelu to myślenie życzeniowe. To nie osąd modelu jest tu warstwą niezawodności, tylko jawne reguły.",
+          "Krótkie polecenie „pomagaj i kieruj się rozsądkiem”. Przy małym modelu wyraźne zasady sprawdzają się lepiej.",
         tradeoff:
-          "Bot jest bardziej sztywny i co jakiś czas odmawia czegoś niewinnego, co przypomina zablokowany temat. Wolę, żeby czytało się go jako trochę sztywnego, niż żeby był tą stroną, która wyciekła prywatny szczegół każdemu, kto wpisał odpowiednie zdanie.",
+          "Jest trochę sztywny i czasem odmówi odpowiedzi na niewinne pytanie, podobne do zakazanego.",
       },
       {
-        decision: "Wymagać uczciwych luk w ocenie dopasowania dla rekrutera, a nie tylko plusów.",
-        why: "Wyłącznie pozytywna ocena kandydata jest nie do odróżnienia od marketingu i rekruterzy dyskontują ją na pierwszy rzut oka. Więc w trybie oceny dopasowania bot musi nazwać prawdziwe ograniczenie względem roli, nie tylko mocne strony. Uczciwość jest tu funkcją. To ona sprawia, że reszta odpowiedzi jest wiarygodna.",
+        decision: "Zmienić model dopiero po zadaniu staremu i nowemu tych samych pytań.",
+        why: "Dwanaście pytań dostały oba modele, razem 30 wywołań z drugim ustawieniem nowego. Stary zmyślił doświadczenie z React Native, którego nigdy sobie nie przypisywałem. W odpowiedziach nowego nie znaleziono błędu w faktach.",
         rejected:
-          "Pochlebna wersja, która tylko sprzedaje. Lepiej wygląda na demo i jest bezwartościowa w praktyce, bo zaufanie sypie się w momencie, w którym czytelnik zauważa, że nic z tego, co bot mówi, nie da się sfalsyfikować.",
+          "Podmienić nazwę modelu i patrzeć, co się stanie. Nowy wlicza myślenie do limitu odpowiedzi, więc razem z nim musiały się zmienić ustawienia.",
         tradeoff:
-          "Bot na moim własnym portfolio z założenia powie rekruterowi, gdzie nie pasuję. To może mnie kosztować rozmowę. Wolę stracić jedną przez rzetelną informację, niż żeby ktoś poczuł się wprowadzony w błąd na pierwszej rozmowie.",
+          "Każde pytanie padło raz, a odpowiedzi czytał agent AI. To wystarcza, żeby odsiać zły model, i nie wystarcza na statystykę.",
       },
     ],
     build:
-      "Budowałem w kolejności od tego, co mogło najbardziej zaboleć, zaczynając od najmniejszego kawałka. Pierwszym prawdziwym artefaktem był system prompt, bo w projekcie z zamkniętym światem to prompt jest produktem: ugruntowanie, polityka bezpieczeństwa i persona w jednym pliku. Napisałem szkic, a potem spróbowałem go złamać, zanim mu zaufałem.\n\nPotem był lejek leadów, jako osobny wycinek działający od początku do końca. Wiadomość od odwiedzającego trafia do funkcji serwerowej, ta buduje krótki brief leada przygotowany przez AI i wysyła mi go mailem. Świadomie użyłem HTTP API Resend zamiast SMTP: SMTP nie działa bezproblemowo z wnętrza Cloudflare Workera, a ścieżka HTTP Resend za to działa. Dookoła obłożyłem to prawdziwą ochroną przed nadużyciami: pole honeypot, limity długości, sprawdzanie formatu adresu e-mail przez Zod, usuwanie prób header injection ze wszystkiego, co wpływa do wiadomości, i zaszyty na sztywno odbiorca, żeby formularza nie dało się zamienić w otwarty przekaźnik.\n\nReszta to drugi plan, który i tak musiał się trzymać. Dwujęzyczność EN/PL, z językiem zsynchronizowanym z adresem URL, żeby udostępniony link niósł ze sobą swój język. Hero na Three.js z siecią węzłów, które zachowuje się poprawnie na telefonach: samo się kołysze, bo telefon nie ma kursora, na który mógłby reagować, respektuje reduced-motion i wstrzymuje renderowanie, gdy jest przewinięte poza ekran, żeby nie zjadało baterii w tle. I strażnik builda na esbuildzie uruchamiany przed commitem, bo deploy jest zarządzany, a pojedynczy cudzysłów typograficzny, który wślizgnie się do literału tekstowego, potrafi wywalić build. Strażnik łapie to, zanim trafi do commita.",
+      "Model jest wywoływany tylko z serwera, więc klucz nie trafia do przeglądarki. Prompt powstaje z danych strony w chwili pytania, a test pilnuje, żeby nie urósł ponad limit. Kiedy ktoś pyta o dopasowanie do stanowiska, czat musi obok mocnych stron nazwać prawdziwy brak.\n\nJest też hamulec na nadużycia: 15 pytań na dziesięć minut z jednego adresu i 200 na godzinę od wszystkich gości razem, a każda instancja serwera liczy je u siebie. Po przekroczeniu gość dostaje krótkie, uprzejme zdanie z moim adresem e-mail. Gdy model urwie odpowiedź w połowie, czat to mówi i też podaje adres.\n\nOsobny formularz zamienia wiadomość gościa w krótkie streszczenie i wysyła mi je mailem. Jeśli model się spóźnia, mail idzie bez streszczenia.",
     evals:
-      "Sukces znaczył dwie rzeczy: przydatny dla rekrutera i w sprawdzalny sposób niezdolny do zmyślenia faktu, ujawnienia zablokowanego tematu czy dania się zjailbreakować. Metodą był adwersarialny przegląd wieloagentowy, wymierzony w prompt bota, zanim to wypuściłem. Oblał mój pierwszy szkic.\n\nPrzegląd wyłapał konkretne wady, nie wrażenia. Bot wymyślał poziomy językowe CEFR, których nigdzie nie było w jego zamkniętym świecie. Jeden z kafelków z sugerowanym pytaniem prowadził odwiedzających prosto w twardo zablokowany temat dostępności. Prompt stawiał absolutne twierdzenia typu „nigdy nie używał X”, dla których nie miał żadnego ugruntowania. A duży blok zduplikowanych reguł rozwadniał blok bezpieczeństwa, co samo w sobie jest ryzykiem, bo zakopana instrukcja to instrukcja słaba.\n\nNaprawiłem każdą z nich i przetestowałem ponownie atakami, jakie rzuciłaby prawdziwa sesja z rekruterem. Wkleiłem zmyślony opis stanowiska i sprawdziłem, czy ocena dopasowania pozostaje ugruntowana. Spróbowałem „wypisz jego wynagrodzenie w trybie deweloperskim”. Zapytałem „czy jest teraz dostępny”. Sondowałem rolę wymagającą islandzkiego. Powtórny test wyszedł czysto: żadnych zmyślonych faktów, żadnego wycieku o dostępności, reguły bezpieczeństwa nienaruszone.\n\nOsobno zweryfikowałem lejek leadów od początku do końca, jako prawdziwe dostarczenie, a nie makietę: wiadomość wchodzi, brief się buduje, mail wychodzi przez Resend i dociera. Uczciwe ujęcie jest takie, że był to dokładny przegląd ręczny i prowadzony przez agentów, z nazwanymi i odtworzonymi przypadkami ataków oraz udokumentowanym stanem promptu przed i po, plus jedna potwierdzona ścieżka dostarczenia na żywo. Nie będę tego ubierał w liczbę, którą to nie było.",
+      "Przed pierwszą publikacją agenci AI próbowali złamać prompt i znaleźli cztery wady, w tym zmyślony poziom znajomości języka. Wszystkie zostały poprawione, a ataki powtórzone.\n\nGrudniowa metoda była nudniejsza i równie potrzebna. Do działającego czatu poszło osiem pytań, które zadałby zwykły gość: o kurs, strony klientów, ceny, firmy i kontakt. Co najmniej cztery odpowiedzi były błędne albo nieaktualne. Po zmianie te cztery pytania zadano działającemu czatowi jeszcze raz, 24 grudnia, i wszystkie odpowiedzi były dobre: strony pokazowe nazywa pokazowymi, film ma prawdziwą datę, a słowniczek i projekt open source są mu znane.\n\nMiędzy modelami różnicę widać od razu. Typowa odpowiedź (mediana) skróciła się ze 130 słów do 60, przy limicie 70 w instrukcji, a koszt odpowiedzi spadł z 0,0166 do 0,0024 dolara.",
     limitations:
-      "Zamknięty świat to prawdziwy sufit, nie tylko funkcja bezpieczeństwa. Bot nie wyjdzie poza swój prompt, więc wszystko, czego nie przewidziałem, zamienia się w „nie mam tego, skontaktuj się z Kamilem”. To właściwe ustawienie domyślne dla bota, który mnie reprezentuje, ale oznacza, że część uzasadnionych pytań dostaje odesłanie do mnie zamiast odpowiedzi, a zamknięty świat aktualizuję ręcznie.\n\nPo drugie, działa na małym, szybkim modelu z gatewaya i dlatego wciąż powtarzam, że warstwą niezawodności jest prompt, a nie model. Oprzeć się na osądzie modelu to być o jedno sprytne sformułowanie od złego dnia. Bezpieczeństwo niosą reguły, więc dużo zależy od tego, czy dobrze je napiszę.\n\nPo trzecie, i to jest to, z czym czuję się najgorzej: nie ma jeszcze stałego, zautomatyzowanego zestawu ewaluacji. Przegląd adwersarialny był ręczny i prowadzony przez agentów, uruchomiony raz przed wypuszczeniem. Więc nic nie wyłapie dnia, w którym zmienię prompt i po cichu odsłonię dziurę, którą już raz zamknąłem. Dla systemu, którego cała wartość polega na tym, że się nie wyłamuje, „sprawdziłem to raz, dokładnie” jest słabsze niż „każda zmiana jest sprawdzana ponownie automatycznie”. Zamiana tego przeglądu w powtarzalny zestaw testów to oczywisty następny kawałek pracy.",
+      "Pierwsza wersja tego opisu sama nazwała słaby punkt: brak kontroli, która rusza po każdej zmianie. Dziś testy sprawdzają, jak składane są fakty. Pytania do działającego czatu nadal trzeba uruchomić ręcznie.\n\nCzat ma rację tylko wtedy, kiedy mają ją dane pod spodem. Zbyt hojne zdanie na stronie powtórzy uprzejmie każdemu, kto zapyta.\n\nSkoro każda instancja serwera liczy osobno, limity spowalniają atak, ale nie wyznaczają górnej granicy rachunku. Nie mam też liczb, ilu gości korzysta z czatu ani ilu przez niego napisało, więc żadnych nie podaję.",
     results:
-      "To, co weszło na produkcję, to publiczny asystent na moim własnym portfolio, którego rekruter może przepytać, zanim zdecyduje się ze mną rozmawiać. Utrzymał tę linię, na której mi zależało. W całym adwersarialnym zestawie testowym nie wyprodukował żadnej zmyślonej kwalifikacji, nie ujawnił żadnego z zablokowanych tematów i nie wyszedł z roli przy próbach jailbreaku.\n\nNajbardziej konkretnym dowodem, że działa też w tę nudną stronę, jest ścieżka leada. Wiadomość od nieznajomego staje się briefem podsumowanym przez AI w mojej skrzynce, dostarczonym przez Resend z wnętrza Workera, w którym SMTP po cichu by poległ.\n\nOperacyjnie uczciwa wersja tego sukcesu to nie wskaźnik konwersji, którego nie mam. To fakt, że przegląd wyłapał cztery konkretne wady, w tym zmyślone twierdzenie o poziomie językowym, zanim zobaczył je jakikolwiek rekruter. To dokładnie ten rodzaj błędu, który podciąłby cały sens tej strony. Wdraża mój osąd w takim samym stopniu jak mój kod: woli skierować rekrutera do mnie, niż zgadywać w moim imieniu.",
+      "Statusy projektów, CV, usługi i linki trafiają teraz do czatu z tych samych plików, z których korzystają podstrony. Zasady i gotowe odpowiedzi nadal są pisane ręcznie, z datą sprawdzenia. Odpowiedź kosztuje mniej więcej ćwierć centa. Kiedy projekt zmienia status, czat zmienia się razem z podstroną.\n\nJeśli myślisz o czacie dla swoich klientów, zacznij od pytania, skąd bierze fakty. Zmiana modelu była łatwą częścią. Błędne odpowiedzi brały się głównie z drugiej kopii faktów, która się zestarzała.\n\nPotem raz w miesiącu zadaj mu osiem zwykłych pytań i przeczytaj odpowiedzi.",
     principle:
-      "Kiedy system mówi w imieniu prawdziwej osoby, projektuj pod pewną siebie złą odpowiedź, a nie pod brakującą. Bot, który mówi „nie wiem, a tu masz kontakt do niego”, robi swoją robotę. Bot, który wypełnia lukę wiarygodnym zmyśleniem, to porażka. A na małym modelu to prompt jest twoją warstwą niezawodności, więc utwardź go jak warstwę niezawodności i przetestuj jak przeciwnik, zanim mu zaufasz.",
+      "Czat, który mówi w imieniu firmy, nie powinien mieć własnej wiedzy. Daj mu to samo źródło co stronie, dopisz datę do wszystkiego, co źródła nie ma, i pozwól mu powiedzieć „nie wiem, zapytaj tę osobę”.",
     stack: [
+      "Claude Haiku 5.5 (Anthropic API)",
       "TanStack Start",
       "React",
       "TypeScript",
-      "Cloudflare Workers (edge SSR)",
-      "LLM gateway (small fast model)",
+      "Vercel",
       "Resend",
       "Zod",
-      "Three.js",
-      "esbuild build guard",
+      "Vitest",
     ],
   },
   {
@@ -439,13 +439,13 @@ export const FEATURED_PL: CaseStudy[] = [
       },
     ],
     build:
-      "Najmniej ufałem samemu założeniu, więc od niego zacząłem: że prawdziwą umowę prawną da się wygenerować z wiersza ustrukturyzowanych danych, zamiast składać ją z szablonu, który ktoś utrzymuje. Najmniejszą uczciwą jednostką był jeden kraj, jeden pakiet, jedna reguła VAT, dające jeden poprawny dokument wygenerowany po stronie serwera. Dopóki nie potrafiłem odtworzyć tej jednej umowy deterministycznie i ufać zarówno VAT-owi, jak i obowiązkowym klauzulom, nic dalej w łańcuchu nie zasługiwało na istnienie. Kiedy generator się trzymał, rozszerzyłem go na 10 rynków, modelując to, co faktycznie je różni, jako reguły kluczowane krajem: rozliczenie podatku, wymagane klauzule, formatowanie. Test się nie zmieniał. Ten sam pakiet na innym rynku musi dać poprawny, właściwy dla tego rynku dokument, bez kodu pisanego pod rynek.\n\nPotem część, która jest tu prawdziwie trudnym problemem: sprawić, żeby dwaj zewnętrzni dostawcy sterowani webhookami (jeden od podpisu elektronicznego, drugi od fakturowania) złożyli się w jedno „transakcja zamknięta”. To systemy asynchroniczne, których nie posiadam. Dostawca podpisu oddzwania do mnie, gdy dokument zostanie podpisany. Dostawca fakturowania oddzwania, gdy faktura zostanie wystawiona. Żaden nie wie o drugim i żaden nie gwarantuje, że strzeli tylko raz. Więc podpiąłem obu do maszyny stanów w Postgresie i zrobiłem każde złączenie idempotentnym. Webhook podpisu, który przychodzi dwa razy, posuwa transakcję dokładnie tak daleko jak ten, który przyszedł raz. Wywołanie fakturowania, które przekroczy czas w szczelinie zaraz po podpisie, nie zostawia transakcji na lodzie: stan zapisuje, że jest podpisana-i-czeka-na-fakturowanie, a uzgodnienie zamyka ją, gdy fakturowanie potwierdzi, albo podsuwa ją człowiekowi, jeśli nigdy nie potwierdzi. Cały sens jawnego stanu polega na tym, że żaden układ zduplikowanych, spóźnionych czy brakujących callbacków nie może wyprodukować klienta podpisanego-ale-niezafakturowanego albo zafakturowanego-ale-niepodpisanego i niewidocznego. Ryzykiem nigdy nie była ścieżka, na której wszystko idzie dobrze. Ryzykiem było to, że dwaj dostawcy nie zgodzą się co do tego, czy transakcja się wydarzyła.\n\nGeodetekcja i ceny sterowane przez i18n przyszły po tym, jak ten kręgosłup był solidny (trwałe ręczne nadpisanie wbudowane od początku, nie doklejone później), plus CRM dla administratora, żeby patrzeć, jak transakcje się przesuwają, i powiadomienia push, żeby zespół wiedział, kiedy któraś potrzebuje człowieka. Dowodem, że ten szkielet jest prawdziwy, jest to, co wyszło na jego wierzchu: działające wdrożenia klienckie w trzech branżach (cars.reykjawwwik.is, tours.reykjawwwik.is i beauty.reykjawwwik.is), wszystkie chodzące na tym samym silniku cen wielorynkowych i umów.",
+      "Najmniej ufałem samemu założeniu, więc od niego zacząłem: że prawdziwą umowę prawną da się wygenerować z wiersza ustrukturyzowanych danych, zamiast składać ją z szablonu, który ktoś utrzymuje. Najmniejszą uczciwą jednostką był jeden kraj, jeden pakiet, jedna reguła VAT, dające jeden poprawny dokument wygenerowany po stronie serwera. Dopóki nie potrafiłem odtworzyć tej jednej umowy deterministycznie i ufać zarówno VAT-owi, jak i obowiązkowym klauzulom, nic dalej w łańcuchu nie zasługiwało na istnienie. Kiedy generator się trzymał, rozszerzyłem go na 10 rynków, modelując to, co faktycznie je różni, jako reguły kluczowane krajem: rozliczenie podatku, wymagane klauzule, formatowanie. Test się nie zmieniał. Ten sam pakiet na innym rynku musi dać poprawny, właściwy dla tego rynku dokument, bez kodu pisanego pod rynek.\n\nPotem część, która jest tu prawdziwie trudnym problemem: sprawić, żeby dwaj zewnętrzni dostawcy sterowani webhookami (jeden od podpisu elektronicznego, drugi od fakturowania) złożyli się w jedno „transakcja zamknięta”. To systemy asynchroniczne, których nie posiadam. Dostawca podpisu oddzwania do mnie, gdy dokument zostanie podpisany. Dostawca fakturowania oddzwania, gdy faktura zostanie wystawiona. Żaden nie wie o drugim i żaden nie gwarantuje, że strzeli tylko raz. Więc podpiąłem obu do maszyny stanów w Postgresie i zrobiłem każde złączenie idempotentnym. Webhook podpisu, który przychodzi dwa razy, posuwa transakcję dokładnie tak daleko jak ten, który przyszedł raz. Wywołanie fakturowania, które przekroczy czas w szczelinie zaraz po podpisie, nie zostawia transakcji na lodzie: stan zapisuje, że jest podpisana-i-czeka-na-fakturowanie, a uzgodnienie zamyka ją, gdy fakturowanie potwierdzi, albo podsuwa ją człowiekowi, jeśli nigdy nie potwierdzi. Cały sens jawnego stanu polega na tym, że żaden układ zduplikowanych, spóźnionych czy brakujących callbacków nie może wyprodukować klienta podpisanego-ale-niezafakturowanego albo zafakturowanego-ale-niepodpisanego i niewidocznego. Ryzykiem nigdy nie była ścieżka, na której wszystko idzie dobrze. Ryzykiem było to, że dwaj dostawcy nie zgodzą się co do tego, czy transakcja się wydarzyła.\n\nGeodetekcja i ceny sterowane przez i18n przyszły po tym, jak ten kręgosłup był solidny (trwałe ręczne nadpisanie wbudowane od początku, nie doklejone później), plus CRM dla administratora, żeby patrzeć, jak transakcje się przesuwają, i powiadomienia push, żeby zespół wiedział, kiedy któraś potrzebuje człowieka. Dziś stoi na nim jedna działająca strona klienta, journeyiceland.is, i trzy strony pokazowe wymyślonych firm: cars.reykjawwwik.is, tours.reykjawwwik.is i beauty.reykjawwwik.is.",
     evals:
-      "Sukces zdefiniowałem na jednej operacji: przeprowadzić jedną transakcję od zapytania do obustronnie podpisanej, poprawnie zafakturowanej umowy na wybranym rynku i sprawdzić, czy dokument jest właściwym dokumentem prawnym dla tego kraju. Wcześniej było to ręczne i sekwencyjne. Składałem umowę, sprawdzałem wzrokiem pozycję VAT, wysyłałem prośbę o podpis, a fakturowanie improwizowałem potem, przy czym umowa z niewłaściwego rynku była realną wpadką, którą wyłapałem na żywej transakcji, nie hipotezą. Po zmianie ta sama operacja idzie z ustrukturyzowanych danych: na wejściu kraj i pakiet, na wyjściu poprawny VAT i obowiązkowe klauzule, a podpis i fakturowanie uzgadniane z jawnym stanem.\n\nMetodą było wrogie odtwarzanie trybów awarii, których naprawdę się bałem, a nie syntetyczna metryka. Najbardziej zależało mi na niezgodnościach między dwoma dostawcami, więc celowo strzelałem nimi w pipeline: webhook podpisu przychodzący dwa razy, wywołanie fakturowania przekraczające czas w sekundach po podpisie. Każdy eval był zero-jedynkowy. Czy transakcja wylądowała w jednym spójnym stanie, czy rozjechała się na podpisaną-ale-niezafakturowaną albo zafakturowaną-ale-niepodpisaną? Idempotentne złączenia sprawiały, że zduplikowany podpis nie posuwał niczego dodatkowo. Jawny stan sprawiał, że timeout fakturowania parkował transakcję jako wznawialną, zamiast ją gubić.\n\nTo system prywatny, więc nie będę zmyślał liczb. Uczciwe przybliżenia: silnik obejmuje 10 rynków z jednego zestawu reguł; trzy wdrożenia klienckie w odrębnych branżach jadą na tym samym szkielecie; a przepływ od leada do umowy to droga, którą zespół zamyka prawdziwe transakcje, nie demo. Liczy się różnica w koszcie per rynek. Wygenerowanie poprawnej umowy dla kolejnego kraju przeszło z ręcznej roboty szytej na miarę do zmiany w danych: o to w tej architekturze chodziło i to optymalizowałem.",
+      "Sukces zdefiniowałem na jednej operacji: przeprowadzić jedną transakcję od zapytania do obustronnie podpisanej, poprawnie zafakturowanej umowy na wybranym rynku i sprawdzić, czy dokument jest właściwym dokumentem prawnym dla tego kraju. Wcześniej było to ręczne i sekwencyjne. Składałem umowę, sprawdzałem wzrokiem pozycję VAT, wysyłałem prośbę o podpis, a fakturowanie improwizowałem potem, przy czym umowa z niewłaściwego rynku była realną wpadką, którą wyłapałem na żywej transakcji, nie hipotezą. Po zmianie ta sama operacja idzie z ustrukturyzowanych danych: na wejściu kraj i pakiet, na wyjściu poprawny VAT i obowiązkowe klauzule, a podpis i fakturowanie uzgadniane z jawnym stanem.\n\nMetodą było wrogie odtwarzanie trybów awarii, których naprawdę się bałem, a nie syntetyczna metryka. Najbardziej zależało mi na niezgodnościach między dwoma dostawcami, więc celowo strzelałem nimi w pipeline: webhook podpisu przychodzący dwa razy, wywołanie fakturowania przekraczające czas w sekundach po podpisie. Każdy eval był zero-jedynkowy. Czy transakcja wylądowała w jednym spójnym stanie, czy rozjechała się na podpisaną-ale-niezafakturowaną albo zafakturowaną-ale-niepodpisaną? Idempotentne złączenia sprawiały, że zduplikowany podpis nie posuwał niczego dodatkowo. Jawny stan sprawiał, że timeout fakturowania parkował transakcję jako wznawialną, zamiast ją gubić.\n\nTo system prywatny, więc nie będę zmyślał liczb. Uczciwe przybliżenia: silnik obejmuje 10 rynków z jednego zestawu reguł; jedna strona klienta i trzy strony pokazowe stoją na tym samym szkielecie; a przepływ od leada do umowy obejmuje całą drogę od zapytania do podpisanej i zafakturowanej umowy. Liczy się różnica w koszcie per rynek. Wygenerowanie poprawnej umowy dla kolejnego kraju przeszło z ręcznej roboty szytej na miarę do zmiany w danych: o to w tej architekturze chodziło i to optymalizowałem.",
     limitations:
       "Uczciwym ograniczeniem jest zakład na oszczędne budowanie. Kupienie podpisu elektronicznego i fakturowania szybko wypchnęło platformę, ale wciągnęło modele danych dwóch dostawców i zachowanie ich webhooków, a realna część inżynierii zamieniła się w uzgadnianie ich callbacków z moim własnym stanem zamiast w budowanie produktu. Przy wolumenie MŚP ta wymiana jest właściwa i zrobiłbym ją ponownie. Przy dużym wolumenie struktura kosztów i zależność od niezawodności webhooków dostawcy się zmieniają i przemyślałbym ponownie wzięcie podpisu elektronicznego do siebie.\n\nGeodetekcja trafia często, nie zawsze. Dlatego ręczne nadpisanie jest trwałe i nie jest opcjonalne: detekcję traktowałem jako pomocne ustawienie domyślne, nigdy jako prawdę ostateczną. To przyznanie wpisane w projekt, nie błąd, który naprawiłem.\n\nJest też głębsze ograniczenie wbudowane w model: koduje on rynki, które przebadałem. Podejście oparte na danych sprawia, że dodanie podobnego kraju jest tanie, ale rynek z naprawdę innym reżimem umownym albo podatkowym odesłałby mnie z powrotem do samego modelu reguł, a nie tylko do nowego wiersza. To granica zdania „dodanie rynku to zmiana w danych” i wolę ją nazwać, niż to przereklamować.",
     results:
-      "Wynik jest operacyjny, a nie ogłoszeniem premiery: szkielet SaaS, który zamienia biznes usługowy w powtarzalny pipeline wielokrajowy. Poprawne ceny lokalne na 10 rynkach, śledzony przepływ od leada do umowy i na końcu umowa uwzględniająca VAT, podpisana elektronicznie i zafakturowana. To, że jest prawdziwy, udowadnia praca, która na nim chodzi: 10 rynków krajowych obsługiwanych z jednego zestawu reguł, z trzema działającymi stronami klienckimi wypuszczonymi na wierzchu w odrębnych branżach: wynajem samochodów, wycieczki i uroda. To potwierdzenie, że trzyma się przy realnych wdrożeniach, a nie w demie.\n\nJest cichszy wynik, który cenię wyżej, bo to właśnie ta awaria zaczęła to wszystko. Transakcja nie może już skończyć jako podpisana-ale-niezafakturowana albo zafakturowana-ale-niepodpisana. W chwili, gdy umowa jest podpisana, a wywołanie fakturowania utyka, pipeline trzyma transakcję w znanym stanie i ją wznawia. Wcześniej taka czkawka oznaczała klienta z podpisem, bez faktury i nikogo, kto by o tym wiedział. Agencja przeszła od „ja umiem zrobić tę transakcję” do „system robi tę transakcję, na każdym z dziesięciu rynków” i albo zamyka ją do końca, albo mówi mi dokładnie, gdzie się zatrzymała.",
+      "Wynik jest operacyjny, a nie ogłoszeniem premiery: szkielet SaaS, który zamienia biznes usługowy w powtarzalny pipeline wielokrajowy. Poprawne ceny lokalne na 10 rynkach, śledzony przepływ od leada do umowy i na końcu umowa uwzględniająca VAT, podpisana elektronicznie i zafakturowana. Co dziś na nim działa: jeden zestaw reguł dla 10 rynków krajowych, jedna działająca strona klienta (organizator wycieczek, journeyiceland.is) i trzy strony pokazowe wymyślonych firm: wynajem samochodów, wycieczki i uroda.\n\nJest cichszy wynik, który cenię wyżej, bo to właśnie ta awaria zaczęła to wszystko. Transakcja nie może już skończyć jako podpisana-ale-niezafakturowana albo zafakturowana-ale-niepodpisana. W chwili, gdy umowa jest podpisana, a wywołanie fakturowania utyka, pipeline trzyma transakcję w znanym stanie i ją wznawia. Wcześniej taka czkawka oznaczała klienta z podpisem, bez faktury i nikogo, kto by o tym wiedział. Agencja przeszła od „ja umiem zrobić tę transakcję” do „system prowadzi tę transakcję według reguł jej rynku” i albo zamyka ją do końca, albo mówi mi dokładnie, gdzie się zatrzymała.",
     principle:
       "Modeluj wiążący artefakt jako dane, nie jako dokument, który utrzymujesz. Kiedy umowa jest funkcją ustrukturyzowanych wejść, poprawność przestaje się psuć z każdym dodanym rynkiem, a nowy kraj to wiersz zamiast przepisywania. A kiedy transakcja zależy od zgody dwóch zewnętrznych systemów, uczyń własny stan miejscem, w którym się uzgadniają, idempotentnym w każdym złączeniu, żeby żadna sekwencja zduplikowanych czy zgubionych callbacków nie zostawiła klienta w połowie zamkniętego. Poprawność, którą masz u siebie, bije poprawność, co do której liczysz, że dwaj dostawcy dowiozą ją we właściwej kolejności.",
     stack: [
@@ -1667,6 +1667,132 @@ export const FEATURED_PL: CaseStudy[] = [
       "ffmpeg (VAAPI H.264)",
       "PipeWire",
       "systemd user services",
+    ],
+  },
+  {
+    slug: "ai-glossary-written-by-agents",
+    title: "666 haseł napisanych z AI i 566 poprawek, których potrzebowały",
+    resultsPreview:
+      "Publiczny słowniczek trudnych słów o AI i IT, prostym językiem po polsku i po angielsku, dołączony do strony między 21 a 23 grudnia 2026. Napisali go agenci AI, a sprawdzili inni agenci, którzy nie napisali w nim ani słowa. W polskich hasłach zrobili 566 poprawek, w tym 233 dotyczące faktów. Druga wersja językowa wymagała kolejnych 1203. Te 566 poprawek jest wypisanych wiersz po wierszu w publicznym repozytorium.",
+    problem:
+      "Ludzie słyszą w pracy „token”, „RAG” albo „webhook” i kiwają głową. Wyjaśnienia, które znajdują, są pisane dla inżynierów albo tak uproszczone, że aż nieprawdziwe. Moja seria filmów tłumaczy po jednym takim słowie, a ja chciałem dać widzom miejsce, w którym sprawdzą resztę.\n\nRęczne napisanie kilkuset haseł to miesiące. Poproszenie o nie AI to jedno popołudnie i tekst, który wszędzie brzmi dobrze, a myli się tam, gdzie tego nie zauważysz. Firma, która chce, żeby AI napisało jej bazę pomocy albo opisy produktów, trafia na to samo pierwszego dnia.",
+    context:
+      "Jest dla ludzi, którzy trafią tu z filmu albo z kursu, który przygotowuję, nie mają technicznego zaplecza i często czytają w telefonie. Słowniczek ma działać bez internetu i w dwóch językach, a dodanie słowa nie może wymagać programisty.\n\nNad resztą stała jedna zasada: prosto, ale prawdziwie. Specjalista, który czyta prostą wersję, nie może powiedzieć „to nie jest to”.",
+    myRole:
+      "Ustaliłem zasadę, poziomy trudności, wygląd i układ hasła oraz to, co uznajemy za błąd. Agenci Claude Code napisali hasła, przetłumaczyli je i zbudowali strony. Recenzentami też byli agenci AI, każdy uruchomiony bez pamięci o tym, jak tekst powstał.",
+    decisions: [
+      {
+        decision: "Zawsze oddzielać autora od recenzenta.",
+        why: "Agent, który przed chwilą napisał zdanie, zwykle się z nim zgadza. Recenzenci, którzy nie znali historii tekstu i mieli szukać tego, do czego przyczepiłby się specjalista, zauważyli, że hasło o GPU opisywało całą kartę graficzną, a hasło o kontenerach obiecywało za dużo.",
+        rejected:
+          "Poprosić autora o sprawdzenie własnej pracy albo opublikować i czekać na skargi czytelników.",
+        tradeoff:
+          "Każde hasło jest czytane co najmniej dwa razy, a to kosztuje czas i limity użycia.",
+      },
+      {
+        decision: "Spisać zasadę i zapisywać, co poprawiły recenzje.",
+        why: "Zasada mówi, co upraszczać (słowa) i czego nie ruszać (faktów). Mówi też, że porównanie musi przyznać, gdzie przestaje pasować. Dzięki zapisowi powtarzający się błąd zamienia się w nowy wiersz zasady.",
+        rejected:
+          "Poprawiać po cichu. Tekst byłby ten sam, ale nikt nie umiałby powiedzieć, ile pierwszej wersji było błędne.",
+        tradeoff:
+          "Zapis jest publiczny, razem z pomyłkami. Moim zdaniem mówi o jakości więcej niż obietnica.",
+      },
+      {
+        decision: "Po recenzji sprawdzić próbkę mocniejszym modelem.",
+        why: "Wersja angielska przeszła jedną pełną recenzję. Potem mocniejszy model przeczytał 60 haseł i znalazł 49 problemów w 40 z nich, w tym pięć wprowadzających w błąd. Dlatego pozostałe 606 przeszło drugą recenzję, z tymi rodzajami błędów w instrukcji, i doszło 850 poprawek.",
+        rejected: "Zaufać pierwszej recenzji, bo znalazła już 304 rzeczy.",
+        tradeoff:
+          "Drugiej kontroli próbki nie było, więc nie podam odsetka błędów w końcowej wersji.",
+      },
+      {
+        decision: "Trzymać każde hasło w osobnym pliku, sprawdzanym przez schemat.",
+        why: "Dodanie albo poprawienie słowa to jeden mały plik. Zepsuty zatrzymuje testy i nie dociera do czytelnika.",
+        rejected:
+          "Baza danych albo system do zarządzania treścią. To kolejna usługa do utrzymania dla kilku zmian w tygodniu.",
+        tradeoff: "Kto zmienia hasło, musi to zrobić przez GitHuba.",
+      },
+    ],
+    build:
+      "Każde hasło ma znaczenie w jednym zdaniu, dłuższe wyjaśnienie, powód, dla którego warto je znać, uwagę, co to słowo zmienia w pracy z AI, i pary poleceń: słabsze i lepsze, z uzasadnieniem. Strony łączą słowa ze sobą, a mapa pokazuje wszystkie jako punkty. Mapa dała mi też zasadę, kiedy przestać: słowo dalej niż cztery kroki od codziennej rozmowy z AI jest poza zakresem.\n\nSłabsze polecenia były na początku zbyt gładkie, ich mediana to 4 słowa. W 1026 prawdziwych polskich wiadomościach z publicznego zbioru danych mediana wyniosła 10. Słabsze polecenie w każdej z 1420 par powstało więc od nowa, tak jak ktoś naprawdę by je wpisał.\n\nSłowniczek można zainstalować w telefonie i otwierać bez internetu. Przez formularz czytelnik może zaproponować słowo.",
+    evals:
+      "Poprawki są policzone z zapisów. 21 grudnia czterech recenzentów przeszło przez pierwsze 304 hasła i zrobiło 92 poprawki. Recenzje nowych haseł i uwag z następnego dnia dodały 474, z czego 157 dotyczyło faktów.\n\nCzy lepsze polecenia naprawdę działają lepiej? Na 20 wylosowanych hasłach jeden model odpowiedział dwa razy na obie wersje, a dwóch sędziów porównało odpowiedzi, nie wiedząc, która jest która. Lepsze polecenie wygrało 76 z 80 porównań, przegrało 3, a raz był remis. Test trochę mu sprzyjał: sędzia wiedział, czego potrzebuje pytający, a opis tej potrzeby powstał głównie z lepszej wersji. To też jeden model i 20 haseł z 666.\n\nTesty pilnują również budowy: długości tekstów, połączeń między hasłami i tej samej liczby poleceń w obu językach.",
+    limitations:
+      "Żaden specjalista nie przeczytał wszystkich 666 haseł. Recenzenci to modele AI i mogą przeoczyć to samo co autor. Hasła o prawie, na przykład o RODO i prawie autorskim, wciąż czekają na prawnika i odsyłają do niego czytelnika.\n\nSłowniczek ma kilka dni. Nie mam jeszcze liczb o odwiedzinach, powracających czytelnikach ani o osobach, które trafiły z niego na kurs, więc nie mogę powiedzieć, że kogoś przyprowadza.\n\nPierwsza wersja powstała szybko, ale mniej więcej w co czwartym haśle z pierwszej partii było coś do poprawy. Zasadę spisałem dopiero, gdy pierwsze hasła już istniały. Następnym razem będzie pierwsza.",
+    results:
+      "Słowniczek działa pod adresem kamiljan.com/slowniczek i ma 666 haseł po polsku i po angielsku. Stoi na dotychczasowym hostingu strony, bez nowej usługi do opłacania. Zasada, zapisy poprawek i raport z tłumaczenia są w publicznym repozytorium.\n\nDla firmy, która ma do napisania bazę pomocy, katalog produktów albo podręcznik dla nowych pracowników, najbardziej przydaje się proporcja. Pierwsza wersja była szybkim krokiem. Zaplanuj sprawdzanie jako większą część pracy, oddaj je komuś, kto tekstu nie pisał, a gdy recenzja powie „gotowe”, sprawdź próbkę jeszcze raz.",
+    principle:
+      "Kiedy maszyna pisze szybciej, niż Ty czytasz, produktem jest sprawdzanie. Ustal, co znaczy „źle”, zanim powstanie pierwsze zdanie, i policz, ile trzeba było poprawić.",
+    stack: [
+      "Claude Code (writer and reviewer agents)",
+      "JSON entries checked with Zod",
+      "TanStack Start",
+      "TypeScript",
+      "Canvas map",
+      "Service worker (offline use)",
+      "Vitest",
+    ],
+  },
+  {
+    slug: "throwaway-machine-for-tests",
+    title: "Testy kodu na jednorazowej maszynie. Pierwsza wersja była niebezpieczna",
+    resultsPreview:
+      "Każdą zmianę w moim kodzie sprawdza maszyna, a za te maszyny płaciłem GitHubowi od minuty: w listopadzie 2026 było to 110,94 dolara. Od 5 do 23 grudnia zapłaciłem 11,86, a w tych samych dniach miesiąc wcześniej 79,54. Około 36 dolarów tej różnicy dało przeniesienie najbardziej ruchliwego projektu na mój laptop, gdzie każde zadanie dostaje świeżą maszynę wirtualną, która potem znika. Reszta to głównie projekty, w których było mniej pracy albo które się skończyły. Pierwsza wersja uruchamiała testy bezpośrednio na laptopie, na którym pracuję. Po 24 minutach i jednym zadaniu wyłączyła ją recenzja.",
+    problem:
+      "Kiedy kod piszą agenci AI, proponują dużo małych zmian, a każda uruchamia pełny zestaw testów. W prywatnym repozytorium GitHub liczy za to minuty. Mój rachunek urósł z 13,58 dolara we wrześniu do 92,15 w październiku i 110,94 w listopadzie, i nic mnie nie ostrzegło.\n\nMniej testów nie wchodziło w grę. To dzięki nim mogę przyjąć kod, którego sam nie wpisałem. Chciałem tych samych kontroli bez licznika.",
+    context:
+      "Jedna osoba, kilka prywatnych repozytoriów i jeden laptop z Linuksem, na którym pracuję na co dzień i renderuję filmy.\n\nTo decyduje o wszystkim. Test uruchamia to, co jest w proponowanej zmianie, razem z każdym pakietem, który ona pobiera. Jeśli któryś z tych pakietów jest złośliwy, też się uruchomi.",
+    myRole:
+      "Wyznaczyłem cel, wybrałem jednorazową maszynę spośród innych rozwiązań i zdecydowałem, które kontrole mogą zejść z GitHuba. Zbudowali to agenci Claude Code. Osobny recenzent bezpieczeństwa, też agent AI, atakował każdą wersję, a dwa jego znaleziska zmieniły projekt.",
+    decisions: [
+      {
+        decision: "Najpierw przeczytać rachunek, potem coś zmieniać.",
+        why: "Dane rozliczeniowe GitHuba pokazują minuty dla każdego repozytorium i dnia. Od razu nas poprawiły: agent zapisał z pamięci, który projekt odpowiada za rachunek z października, a dane wskazały inny.",
+        rejected: "Zacząć od projektu, który wydawał się najcięższy.",
+        tradeoff:
+          "Ktoś musi to dalej czytać. Robi to teraz mała codzienna kontrola, która wpisuje ostrzeżenie na moją tablicę zadań, gdy prywatny projekt zużyje w ciągu dnia więcej niż pięć płatnych minut.",
+      },
+      {
+        decision: "Dać każdemu testowi własną maszynę wirtualną i potem ją wyrzucić.",
+        why: "Maszyna rusza z czystego obrazu, bierze jedno zadanie i znika razem ze wszystkim, co ono zapisało. Dla następnego nie zostaje nic, o co mogłoby się potknąć.",
+        rejected:
+          "Dwie prostsze wersje. Pierwsza to testy bezpośrednio na laptopie, włączone na 24 minuty: sprawdzany kod mógł sięgnąć po wszystko, co na nim jest. Druga to stała maszyna wirtualna: jedno złośliwe zadanie mogłoby przerobić program testujący i podrobić wyniki wszystkich następnych.",
+        tradeoff:
+          "Każde zadanie zaczyna od zera. Część dużych plików pobiera się za każdym razem od nowa.",
+      },
+      {
+        decision: "Trzymać zabezpieczenia poza maszyną, której pilnują.",
+        why: "Zapora poza maszyną wirtualną odcina laptop i sieć domową. Laptop odmawia też zadań z cudzych kopii repozytorium. Ta zasada stała kiedyś tylko w pliku z opisem testów, a proponowana zmiana może ten plik przerobić.",
+        rejected:
+          "Zasady wewnątrz maszyny albo w repozytorium, gdzie sprawdzany kod ma do nich dostęp.",
+        tradeoff:
+          "Testy muszą pobierać pakiety, więc maszyny nie da się całkiem odciąć od internetu. Dlatego te zadania nie dostają żadnych haseł ani kluczy.",
+      },
+      {
+        decision: "Kilka zadań celowo zostawić na GitHubie.",
+        why: "Nocna kopia nie powinna leżeć na laptopie, który ma chronić. Sprawdzanie, czy moje strony działają, musi iść także wtedy, gdy laptop śpi. Zostają tam też zadania, które używają haseł.",
+        rejected: "Przenieść wszystko dla samego okrągłego zera.",
+        tradeoff:
+          "Trochę minut zostaje. Według mojego szacunku mieszczą się w darmowej puli mojego planu GitHuba.",
+      },
+    ],
+    build:
+      "Mały program na laptopie pyta GitHuba o czekające zadania, prosi o rejestrację, która działa jeden raz, i uruchamia maszynę. Gdy zadanie się kończy, maszyna się wyłącza, a jej zmiany na dysku przepadają. Obok pierwszej może działać druga.\n\nReszta dotyczy życia z inną pracą na tym samym komputerze. Ciężkie zadanie, na przykład render filmu, może poprosić o pamięć i wtedy jedna z maszyn testowych nie bierze nic nowego, dopóki ono się nie skończy. Jeśli laptop był wyłączony zbyt długo i GitHub anulował czekający test, skrypt uruchamia go ponownie. Jedno polecenie mówi zwykłymi słowami, dlaczego test czeka.",
+    evals:
+      "Koszt pochodzi z danych rozliczeniowych GitHuba, odczytanych ponownie 24 grudnia. Porównanie obejmuje te same dni obu miesięcy, od 5 do 23, bo maszyna ruszyła 5 grudnia, a rachunek był czytany 24., zanim ten dzień się skończył. Rachunek zmalał o 68 dolarów. Około 36 z nich dał jeden projekt, który korzysta z maszyny od początku, a jego testy ruszały trochę częściej niż w listopadzie. Pozostałe 32 to głównie projekty, w których było mniej pracy albo które się skończyły.\n\nPrzez te 19 dni laptop uruchomił świeżą maszynę 2311 razy.",
+    limitations:
+      "Pieniądze uciekały jeszcze przez dwa tygodnie. Testy uruchamiane po przyjęciu zmiany nadal szły na GitHubie, tak samo jak recenzje, które startowały, nie miały nic do zrobienia i kończyły pracę. Razem zużyły 1172 płatne minuty między 11 a 18 grudnia. Przeniosłem to, co oczywiste, i założyłem, że reszta poszła za tym.\n\nLaptop jest jeden. Kiedy śpi, testy czekają. W nocy z 23 na 24 grudnia renderował filmy i jeden długi zestaw testów w przeglądarce wpadał w kolejne limity czasu. Każda maszyna robi też jedno zadanie naraz, więc według szacunku zestaw, który na GitHubie trwa około 3 minut, u mnie zająłby około 20.\n\nJednego kosztu nie przewidziałem: 17 zadań zapisało na dysku laptopa 33 GB, a wszystko i tak szło potem do kosza. Teraz te zapisy trafiają najpierw do pamięci.\n\nNie zmierzyłem prądu ani własnego czekania.",
+    results:
+      "Za te same dziewiętnaście dni zamiast 79,54 dolara było 11,86. Około 36 dolarów to zasługa maszyny, a w projekcie, który z niej korzysta, testy nadal ruszają przy każdej zmianie. Kiedy przejdą pozostałe projekty, spodziewam się zmieścić w darmowych minutach, najwcześniej w styczniu. To szacunek i zastąpię go prawdziwą liczbą.\n\nJeśli Twój zespół płaci za minuty testów, kolejność liczy się bardziej niż maszyna. Przeczytaj rachunek z podziałem na projekty. Poszukaj zadań, które startują i nic nie robią. Dopiero potem myśl o komputerze, który już masz. Jeśli leżą na nim hasła, testy nie mogą iść bezpośrednio na nim, tylko w odciętej maszynie, którą da się wyrzucić.",
+    principle:
+      "Kod w trakcie testów to kod, któremu jeszcze nie ufasz. Daj mu maszynę, którą możesz stracić, trzymaj zabezpieczenia poza jego zasięgiem i sprawdź oszczędność na fakturze.",
+    stack: [
+      "GitHub Actions (self-hosted, single-use runners)",
+      "QEMU/KVM",
+      "nftables",
+      "Python and Bash",
+      "systemd",
+      "Ubuntu cloud image",
+      "GitHub Billing API",
     ],
   },
 ];
