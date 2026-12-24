@@ -2,12 +2,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   chapterPage,
+  exercisesPage,
   frontPage,
   backPage,
   partPage,
   blocks as render,
   sections,
   sourcesPage,
+  titlePage,
   type Context,
 } from "../../../scripts/books/epub/render";
 import full from "../../data/books/full.json";
@@ -108,9 +110,9 @@ it("goes on counting the steps after a paragraph", () => {
 it("names the engraving of part two first and the permission after it", () => {
   const xhtml = partPage(pageOf(full, "the-practical-spiritual-path"), ctx(full as Book), drawing);
   expect(xhtml).toMatch(
-    /<figure><img [^>]+\/><figcaption>&quot;Spiritual Pilgrim&quot;[^<]+<span class="credit">Used with permission\.<\/span><\/figcaption><\/figure>/,
+    /<figure><img [^>]+\/><figcaption>“Spiritual Pilgrim”[^<]+<span class="credit">Used with permission\.<\/span><\/figcaption><\/figure>/,
   );
-  expect(xhtml).toContain("L'atmosphère: météorologie populaire");
+  expect(xhtml).toContain("L’atmosphère: météorologie populaire");
 });
 
 it("gives each entry of the long catalogue a heading, and the contents a way to it", () => {
@@ -118,7 +120,7 @@ it("gives each entry of the long catalogue a heading, and the contents a way to 
   const xhtml = render(page.blocks, ctx(full as Book));
   const list = page.blocks.flatMap((b) => (b.kind === "list" && b.entries ? b.items : []));
   expect(list).toHaveLength(64);
-  const found = sections(page.blocks);
+  const found = sections(full as Book, page);
   expect(found.filter((s) => s.entry).map((s) => s.title)).toEqual(list.map((i) => i.head));
   for (const s of found) expect(xhtml).toMatch(new RegExp(`<h2[^>]* id="${s.id}"[^>]*>`));
 });
@@ -129,7 +131,7 @@ describe("what a screen reader says", () => {
       [short, "what-is-the-essence-of-suffering"],
       [full, "practice-deep-reflection"],
     ] as const) {
-      const lists = chapter(book, id).match(/<section class="questions">[\s\S]*?<\/section>/g);
+      const lists = chapter(book, id).match(/<section class="questions"[^>]*>[\s\S]*?<\/section>/g);
       expect(lists?.length).toBeGreaterThan(0);
       for (const l of lists ?? []) {
         expect(l).not.toContain("aria-label");
@@ -184,7 +186,49 @@ it("shows the permission under a picture and lists where the pictures come from"
   expect(sourcesPage("Picture credits", lines, ctx(book)).match(/<li>/g)).toHaveLength(
     lines.length,
   );
-  expect(readerPages(short as Book).at(-1)?.sources).toBeUndefined();
+  // the short book has pictures of others as well, and names them on the same page
+  expect(readerPages(short as Book).at(-1)?.sources).toHaveLength(4);
+});
+
+describe("what stands around the text", () => {
+  it("lists the exercises with links that arrive", () => {
+    for (const book of [short, full] as Book[]) {
+      const pages = readerPages(book, plates as Plates);
+      const xhtml = exercisesPage("Exercises", book, (id) => id);
+      const links = [...xhtml.matchAll(/href="([^#"]+)#([^"]+)"/g)];
+      expect(links.length).toBeGreaterThan(15);
+      for (const [, id, place] of links) {
+        const page = pages.find((p) => p.id === id);
+        expect(render(page?.blocks ?? [], ctx(book)), `${id}#${place}`).toContain(` id="${place}"`);
+      }
+    }
+  });
+  it("leads from the contents to every second heading, also a single one", () => {
+    const one = sections(full as Book, pageOf(full, "always-try-your-very-best"));
+    expect(one.map((s) => s.title)).toEqual(["25 Spiritual Virtues"]);
+    const front = pageOf(full, "opening");
+    const xhtml = frontPage("Opening pages", front, ctx(full as Book));
+    const places = sections(full as Book, front);
+    expect(places).toHaveLength(4);
+    for (const s of places) expect(xhtml).toContain(` id="${s.id}"`);
+  });
+  it("prints the imprint of the model", () => {
+    const book = full as Book;
+    const title = titlePage(book, "Kamil Jan", ctx(book));
+    expect(words(title)).toContain(book.imprint.map(plainText).join("").replace(/\s+/g, ""));
+  });
+  it("frames a warning as a note, on the page of the advice", () => {
+    const xhtml = chapter(full, "develop-conscious-healthy-lifestyle");
+    expect(xhtml.match(/<section class="idea warning( long)?" role="note"/g)).toHaveLength(3);
+    expect(rules("section.warning")).toContain("break-inside: avoid");
+    expect(rules("section.warning")).toMatch(/border: \d+px/);
+    expect(chapter(short, "what-is-consciousness")).toContain('<section class="idea"><h2');
+  });
+  it("makes the addresses of the author links", () => {
+    const xhtml = chapter(short, "fair-exchange-model");
+    expect(xhtml).toContain('<a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>');
+    expect(xhtml).toContain('<a href="https://kamiljan.com/#beyond">kamiljan.com/#beyond</a>');
+  });
 });
 
 it("escapes what XML would take for a tag", () => {

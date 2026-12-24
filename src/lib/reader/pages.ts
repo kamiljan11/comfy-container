@@ -7,6 +7,22 @@ import {
   type Inline,
   type Part,
 } from "../books/model.ts";
+import { exercises, headings, type ExerciseGroup, type Place } from "../books/matter.ts";
+import { editionLines } from "./imprint.ts";
+
+/** A heading inside a page, for the contents. */
+export interface Section {
+  title: string;
+  /** Address on its page (hashOf). */
+  hash: string;
+}
+
+/** Address of a place on its page: "b12" = the twelfth block, "b3-12" = an entry of a long list. */
+export const hashOf = ({ block, item }: Pick<Place, "block" | "item">): string =>
+  item === undefined ? `b${block + 1}` : `b${block + 1}-${item + 1}`;
+
+const sectionsOf = (places: Place[]): Section[] =>
+  places.map((p) => ({ title: p.title, hash: hashOf(p) }));
 
 /** One address of the reader: a chapter, or the matter before and after the chapters. */
 export interface PageInfo {
@@ -19,6 +35,8 @@ export interface PageInfo {
   /** 1-based part this chapter belongs to. */
   part: number | null;
   words: number;
+  /** Second level of the contents: headings inside the page, where the printed book lists them too. */
+  sections?: Section[];
 }
 
 /** Description and words of an old picture slide (src/data/books/plates.json, by plate id). */
@@ -36,10 +54,16 @@ export interface ReaderPage extends PageInfo {
   opensPart?: Part & { number: number };
   /** On the last page: where the pictures of the book come from. */
   sources?: Inline[];
+  /** On the last page: every exercise of the book, by chapter, and the imprint. */
+  exercises?: ExerciseGroup[];
+  edition?: Inline[];
 }
 
-/** Heading of those lines, in the language of the book. */
+/** Headings of what stands after the book, in the language of the book; `hash` is their address. */
 export const CREDITS_TITLE = "Picture credits";
+export const EXERCISES = { title: "Exercises", hash: "exercises" };
+export const CREDITS = { title: CREDITS_TITLE, hash: "credits" };
+export const EDITION = { title: "About this edition", hash: "edition" };
 
 export type BookKey = Book["key"];
 
@@ -73,10 +97,24 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
   const matter = (id: string, kind: "front" | "back", blocks: Block[]) => {
     if (!blocks.length) return;
     const words = countWords(blocks);
-    const sources = kind === "back" ? pictureSources(book) : [];
+    const page = { id, kind, title: "", short: "", number: null, part: null, words, blocks };
+    if (kind === "front") {
+      pages.push({ ...page, sections: sectionsOf(headings(book, "front")) });
+      return;
+    }
+    const sources = pictureSources(book);
+    const tasks = exercises(book);
     pages.push({
-      ...{ id, kind, title: "", short: "", number: null, part: null, words, blocks },
+      ...page,
       ...(sources.length ? { sources } : {}),
+      ...(tasks.length ? { exercises: tasks } : {}),
+      edition: editionLines(book, sources.length > 0),
+      sections: [
+        { title: "Disclaimer", hash: "b1" },
+        ...(tasks.length ? [EXERCISES] : []),
+        ...(sources.length ? [CREDITS] : []),
+        EDITION,
+      ],
     });
   };
   matter(FRONT_ID, "front", book.front);
@@ -87,6 +125,7 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
     const found = c.plate ? plates[c.plate] : undefined;
     // the slides belonged to the short book; the full one has the drawing with the title only
     const plate = found && book.key === "full" ? { ...found, blocks: [] } : found;
+    const sections = sectionsOf(headings(book, c));
     pages.push({
       id: c.id,
       kind: "chapter",
@@ -96,6 +135,7 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
       part: c.part,
       words: countWords([...(plate?.blocks ?? []), ...c.blocks]),
       blocks: c.blocks,
+      ...(sections.length ? { sections } : {}),
       ...(plate && c.plate ? { plate: { ...plate, id: c.plate } } : {}),
       ...(opens ? { opensPart: { ...opens, number: part } } : {}),
     });
@@ -104,8 +144,9 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
   return pages;
 }
 
-export function pageInfo({ id, kind, title, short, number, part, words }: ReaderPage): PageInfo {
-  return { id, kind, title, short, number, part, words };
+export function pageInfo(page: ReaderPage): PageInfo {
+  const { id, kind, title, short, number, part, words, sections } = page;
+  return { id, kind, title, short, number, part, words, ...(sections ? { sections } : {}) };
 }
 
 /** Share of the book read (0..1) when `within` (0..1) of page `id` is read. */
@@ -144,15 +185,17 @@ export interface Hit {
 
 const AROUND = 48;
 
-/** The text as a search sees it: no capitals, no accents ("samādhi" is found by "samadhi"), one kind of
- *  apostrophe. `at` leads from a letter of it back to its place in the original. */
+/** The text as a search sees it: no capitals, no accents ("samādhi" is found by "samadhi"), one shape of
+ *  quotes. `at` leads from a letter of it back to its place in the original. */
 export function fold(text: string): { text: string; at: number[] } {
   let out = "";
   const at: number[] = [];
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     const plain =
-      c.charCodeAt(0) < 128 ? c : c.normalize("NFD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'");
+      c.charCodeAt(0) < 128
+        ? c
+        : c.normalize("NFD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
     for (const letter of plain.toLowerCase()) {
       out += letter;
       at.push(i);

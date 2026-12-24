@@ -4,10 +4,10 @@ import { pageName, READER_COPY } from "../../lib/reader/copy";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { EARLY_SCRIPT, LOOK_SCRIPT } from "../../lib/reader/storage";
-import { blockClass, CREDITS_TITLE, headingLevel } from "../../lib/reader/pages";
+import { blockClass, headingLevel } from "../../lib/reader/pages";
+import { AfterBook } from "./AfterBook";
 import { BlockView } from "./BlockView";
 import { Contents } from "./Contents";
-import { Inline } from "./Inline";
 import { LookSettings } from "./LookSettings";
 import { Opener } from "./Opener";
 import { Search } from "./Search";
@@ -92,22 +92,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <div className="rd-body" id="text" tabIndex={-1} lang="en" ref={body}>
             {page.blocks.map((b, i) => (
               <div className={`rd-b rd-b-${blockClass(b)}`} id={`b${i + 1}`} key={i}>
-                <BlockView block={b} book={book.key} level={headingLevel(page.blocks, i)} />
+                <BlockView
+                  block={b}
+                  book={book.key}
+                  level={headingLevel(page.blocks, i)}
+                  id={`b${i + 1}`}
+                />
               </div>
             ))}
           </div>
-          {page.sources && (
-            <section className="rd-sources" lang="en">
-              <h2>{CREDITS_TITLE}</h2>
-              <ul role="list">
-                {page.sources.map((line) => (
-                  <li key={line}>
-                    <Inline text={line} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          {page.kind === "back" && <AfterBook book={book} page={page} />}
         </article>
         <nav className="rd-after" aria-label={t.end}>
           {next && (

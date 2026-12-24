@@ -78,22 +78,35 @@ export function parseInline(src: Inline): InlineNode[] {
 }
 
 const MAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+/** The address of the books as the author gives it to friends. */
+const BOOKS = /(kamiljan\.com\/#beyond)/;
 
-/** The same tree with every mail address in plain text made a link, for a page where it can be tapped. */
-export function linkMail(list: InlineNode[]): InlineNode[] {
+/** The same tree with every address of one kind in plain text made a link. `address` has one group. */
+function link(
+  list: InlineNode[],
+  address: RegExp,
+  hrefOf: (found: string) => string,
+): InlineNode[] {
   return list.flatMap((n): InlineNode[] => {
-    if (n.kind === "em" || n.kind === "strong") return [{ ...n, children: linkMail(n.children) }];
+    if (n.kind === "em" || n.kind === "strong")
+      return [{ ...n, children: link(n.children, address, hrefOf) }];
     if (n.kind !== "text") return [n];
     // split() with one group: text and addresses take turns
     return n.text
-      .split(MAIL)
+      .split(address)
       .map((text, i): InlineNode => {
         const plain: InlineNode = { kind: "text", text };
-        return i % 2 ? { kind: "link", href: `mailto:${text}`, children: [plain] } : plain;
+        return i % 2 ? { kind: "link", href: hrefOf(text), children: [plain] } : plain;
       })
       .filter((x) => x.kind !== "text" || x.text !== "");
   });
 }
+
+/** Mail addresses as links, for a page where they can be tapped. */
+export const linkMail = (list: InlineNode[]) => link(list, MAIL, (mail) => `mailto:${mail}`);
+
+/** On the site the address of the books opens them without a way round by the home page. */
+export const linkAddresses = (list: InlineNode[]) => link(linkMail(list), BOOKS, () => "/ksiazki");
 
 /** A sign that opens the text, and the text without it. */
 export function leadingMark(src: Inline): [MarkName | null, Inline] {

@@ -25,6 +25,9 @@ export interface ReaderCopy {
   goOn: string;
   again: string;
   stopped: string;
+  /** On the title page of a book, before the text. */
+  noAdvice: string;
+  disclaimer: string;
   here: string;
   read: string;
   size: string;
@@ -37,6 +40,8 @@ export interface ReaderCopy {
   faces: { serif: string; plain: string };
   theme: string;
   themes: { auto: string; day: string; sepia: string; night: string };
+  /** What "like the device" does, under the colours. */
+  themeAuto: string;
   reset: string;
   language: string;
   files: string;
@@ -94,6 +99,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     goOn: "Continue where you stopped",
     again: "Read again from the start",
     stopped: "You stopped here",
+    noAdvice: "This book is not medical or psychological advice.",
+    disclaimer: "Disclaimer",
     here: "You are here",
     read: "Read",
     size: "Text size",
@@ -106,6 +113,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     faces: { serif: "Book", plain: "Plain" },
     theme: "Colours",
     themes: { auto: "Like the device", day: "Day", sepia: "Sepia", night: "Night" },
+    themeAuto: "“Like the device”: light or dark, as your phone or computer is set.",
     reset: "Back to the defaults",
     language: "Język: polski",
     files: "Take the book with you",
@@ -155,6 +163,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     goOn: "Czytaj dalej",
     again: "Czytaj jeszcze raz od początku",
     stopped: "Ostatnio tutaj",
+    noAdvice: "Ta książka nie jest poradą medyczną ani psychologiczną.",
+    disclaimer: "Zastrzeżenie (po angielsku)",
     here: "Jesteś tutaj",
     read: "Czytaj",
     size: "Wielkość tekstu",
@@ -166,7 +176,9 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     face: "Krój pisma",
     faces: { serif: "Książkowy", plain: "Prosty" },
     theme: "Kolory",
-    themes: { auto: "Jak w telefonie", day: "Dzień", sepia: "Sepia", night: "Noc" },
+    themes: { auto: "Jak w urządzeniu", day: "Dzień", sepia: "Sepia", night: "Noc" },
+    themeAuto:
+      "„Jak w urządzeniu”: jasno albo ciemno, tak jak masz ustawione w telefonie lub komputerze.",
     reset: "Wróć do ustawień domyślnych",
     language: "Language: English",
     files: "Zabierz książkę ze sobą",

@@ -1,6 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, type RefObject } from "react";
-import { findPlaces } from "../../lib/reader/pages";
+import { CREDITS, EDITION, EXERCISES, findPlaces } from "../../lib/reader/pages";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -48,9 +48,14 @@ function mark(ranges: Range[]) {
   else CSS.highlights.delete(MARK);
 }
 
-/** The place an address leads to: a paragraph (#b12), in it the piece with the words looked for. */
+/** Addresses inside a page: a paragraph (#b12), an entry of its list (#b3-12), what stands after the book. */
+const PLACE = new RegExp(
+  `^(b\\d+(-\\d+)?|${[EXERCISES, CREDITS, EDITION].map((p) => p.hash).join("|")})$`,
+);
+
+/** The place an address leads to, in it the piece with the words looked for. */
 function placeOf(root: HTMLElement, hash: string, find: string | undefined): HTMLElement | null {
-  const block = /^b\d+$/.test(hash) ? document.getElementById(hash) : null;
+  const block = PLACE.test(hash) ? document.getElementById(hash) : null;
   const ranges = find ? rangesOf(block ?? root.querySelector(".rd-open") ?? root, find) : [];
   mark(ranges);
   return ranges[0]?.startContainer.parentElement?.closest<HTMLElement>(PIECE) ?? block;

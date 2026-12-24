@@ -23,6 +23,7 @@ export function BlockView({
   book,
   level,
   plate = false,
+  id,
 }: {
   block: Block;
   book: BookKey;
@@ -31,6 +32,8 @@ export function BlockView({
   /** Level of a heading, or of the entries of a long list, among its neighbours (headingLevel); its look
    *  follows the model. */
   level?: 2 | 3;
+  /** Address of the block on its page; the entries of a long list get their own from it ("b3-12"). */
+  id?: string;
 }) {
   switch (block.kind) {
     case "lead":
@@ -50,10 +53,14 @@ export function BlockView({
       );
     }
     case "list":
-      return <ListView block={block} plate={plate} level={level} />;
+      return <ListView block={block} plate={plate} level={level} id={id} />;
     case "idea":
       return (
-        <section className="rd-idea">
+        // a warning beside an advice that can harm (`tone`) must not look like the key idea of a chapter
+        <section
+          className={block.tone === "warning" ? "rd-idea rd-warning" : "rd-idea"}
+          role={block.tone === "warning" ? "note" : undefined}
+        >
           <h2 className="rd-label">
             <Inline text={block.title} heading />
           </h2>
@@ -174,10 +181,12 @@ function ListView({
   block,
   plate,
   level = 3,
+  id,
 }: {
   block: ListBlock;
   plate: boolean;
   level?: 2 | 3;
+  id?: string;
 }) {
   const List = block.role === "steps" ? "ol" : "ul";
   const Title = plate ? "p" : "h2";
@@ -202,7 +211,11 @@ function ListView({
         {block.items
           .map((item) => readItem(item, block.role))
           .map(({ sign, item }, i) => (
-            <li key={i} className={itemClass(item, sign !== null, i === block.items.length - 1)}>
+            <li
+              key={i}
+              id={block.entries && id ? `${id}-${i + 1}` : undefined}
+              className={itemClass(item, sign !== null, i === block.items.length - 1)}
+            >
               {sign && <Mark name={sign} silent={sign === "think"} />}
               {item.head && (
                 <Head className="rd-head">

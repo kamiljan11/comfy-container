@@ -3,13 +3,20 @@
 import {
   plainText,
   type Block,
+  type Book,
   type Inline,
   type LinkBlock,
   type ListBlock,
   type ListItem,
   type MarkName,
 } from "../../../src/lib/books/model.ts";
-import { leadingMark, parseInline, type InlineNode } from "../../../src/lib/reader/inline.ts";
+import { exercises, headings } from "../../../src/lib/books/matter.ts";
+import {
+  leadingMark,
+  linkMail,
+  parseInline,
+  type InlineNode,
+} from "../../../src/lib/reader/inline.ts";
 import { MARK_LABELS } from "../../../src/lib/reader/marks.ts";
 import {
   bookOfFile,
@@ -44,6 +51,21 @@ function address(href: string): string {
   return esc(book ? `${SITE}/${book}` : href);
 }
 
+/** The author's page, where the text names it without a link. */
+const OWN_PAGE = /(kamiljan\.com\/#beyond)/;
+const linkOwnPage = (list: InlineNode[]): InlineNode[] =>
+  list.flatMap((n) =>
+    n.kind !== "text"
+      ? [n]
+      : n.text
+          .split(OWN_PAGE)
+          .map((text, i): InlineNode => {
+            const plain: InlineNode = { kind: "text", text };
+            return i % 2 ? { kind: "link", href: `https://${text}`, children: [plain] } : plain;
+          })
+          .filter((x) => x.kind !== "text" || x.text),
+  );
+
 /** `quiet`: the sign repeats what the words or the label above already say, so nobody hears it. */
 export function inline(src: Inline, ctx: Context, quiet = false): string {
   const mark = (name: MarkName) =>
@@ -64,21 +86,25 @@ export function inline(src: Inline, ctx: Context, quiet = false): string {
           : `<${n.kind}>${inner}</${n.kind}>`;
       })
       .join("");
-  return render(parseInline(src));
+  return render(linkOwnPage(linkMail(parseInline(src))));
 }
 
 /** A name that has no sign of its own at the end ("Survival") runs into the text after it. */
 const runsOn = (i: ListItem) => !!i.head && !!i.text && !/[.:?!…]$/.test(plainText(i.head));
 
-const entryId = (block: number, item: number) => `s${block + 1}-${item + 1}`;
+/** Name of a place on its page: a block, or one entry of a catalogue. */
+export const placeId = (block: number, item?: number) =>
+  item === undefined ? `b${block + 1}` : `b${block + 1}-${item + 1}`;
+/** Blocks inside a session have no place of their own (`index` undefined). */
+const idOf = (index?: number) => (index === undefined ? "" : ` id="${placeId(index)}"`);
 
 /** `index` is the place of the block on its page; the names of a catalogue are reached by it. */
-function list(b: ListBlock, ctx: Context, index: number): string {
+function list(b: ListBlock, ctx: Context, index?: number): string {
   const label = b.title ? inline(b.title, ctx, true) : "";
   if (b.entries) {
     // directly under the title of the chapter, so level 2 with the look of a small heading
     const entry = (i: ListItem, n: number) =>
-      `<h2 class="small" id="${entryId(index, n)}">${inline(i.head ?? "", ctx, true)}</h2>
+      `<h2 class="small" id="${placeId(index ?? 0, n)}">${inline(i.head ?? "", ctx, true)}</h2>
 <p>${inline([i.text, i.note].filter(Boolean).join(" "), ctx)}</p>`;
     return `<section class="entries">${label ? `<p class="label">${label}</p>` : ""}${b.items.map(entry).join("\n")}</section>`;
   }
@@ -96,7 +122,7 @@ function list(b: ListBlock, ctx: Context, index: number): string {
   });
   const title = label ? `<h2 class="label">${label}</h2>` : "";
   const start = b.start ? ` start="${b.start}"` : "";
-  return `<section class="${b.role}">${title}<${tag}${start}>${items.join("\n")}</${tag}></section>`;
+  return `<section class="${b.role}"${idOf(index)}>${title}<${tag}${start}>${items.join("\n")}</${tag}></section>`;
 }
 
 function link(b: LinkBlock, ctx: Context): string {
@@ -120,7 +146,10 @@ function figure(d: Drawing | undefined, ctx: Context, caption?: Inline, by?: Inl
   return `<figure>${img}<figcaption>${under}</figcaption></figure>`;
 }
 
-export function block(b: Block, ctx: Context, level?: 2 | 3, index = 0): string {
+/** A warning of more than half a page may go on over the page, but only between its paragraphs. */
+const long = (text: Inline[]) => text.length > 1 && text.join("").length > 500;
+
+export function block(b: Block, ctx: Context, level?: 2 | 3, index?: number): string {
   switch (b.kind) {
     case "lead":
     case "p":
@@ -128,12 +157,13 @@ export function block(b: Block, ctx: Context, level?: 2 | 3, index = 0): string 
       return `<p class="${b.kind}">${inline(b.text, ctx)}</p>`;
     case "h": {
       const tag = `h${level ?? b.level}`;
-      return `<${tag}${b.level === 3 ? ' class="small"' : ` id="${entryId(index, 0)}"`}>${inline(b.text, ctx)}</${tag}>`;
+      return `<${tag}${b.level === 3 ? ' class="small"' : idOf(index)}>${inline(b.text, ctx)}</${tag}>`;
     }
     case "list":
       return list(b, ctx, index);
     case "idea":
-      return `<section class="idea"><h2 class="label">${inline(b.title, ctx)}</h2>${b.text
+      // a warning is announced as a note, and its frame is heavier than that of a key idea
+      return `<section class="idea${b.tone ? ` ${b.tone}${long(b.text) ? " long" : ""}" role="note" epub:type="notice"` : '"'}><h2 class="label">${inline(b.title, ctx)}</h2>${b.text
         .map((t) => `<p>${inline(t, ctx)}</p>`)
         .join("")}</section>`;
     case "quote":
@@ -141,7 +171,7 @@ export function block(b: Block, ctx: Context, level?: 2 | 3, index = 0): string 
         b.by ? `<p class="by">${inline(b.by, ctx)}</p>` : ""
       }</blockquote>`;
     case "practice":
-      return `<section class="practice"><h2>${inline(b.title, ctx)}</h2>${
+      return `<section class="practice"${idOf(index)}><h2>${inline(b.title, ctx)}</h2>${
         b.when ? `<p class="when">${inline(b.when, ctx)}</p>` : ""
       }${b.blocks.map((x) => block(x, ctx)).join("\n")}${b.links.map((l) => link(l, ctx)).join("\n")}</section>`;
     case "link":
@@ -165,19 +195,45 @@ export interface Section {
   entry: boolean;
 }
 
-/** The places inside a page that the contents lead to: its headings of level 2, as in the PDF, and
- *  the names of a catalogue. */
-export const sections = (all: Block[]): Section[] =>
-  all.flatMap((b, i): Section[] => {
-    if (b.kind === "h" && b.level === 2)
-      return [{ id: entryId(i, 0), title: plainText(b.text), entry: false }];
-    if (b.kind !== "list" || !b.entries) return [];
-    return b.items.map((item, n) => ({
-      id: entryId(i, n),
-      title: plainText(item.head ?? item.text),
-      entry: true,
+/** The places inside a page that the contents lead to: the same headings as in the PDF, and the names
+ *  of a catalogue. */
+export function sections(book: Book, p: ReaderPage): Section[] {
+  const chapter = book.chapters.find((c) => c.id === p.id);
+  const of = p.kind === "front" ? "front" : chapter;
+  if (!of) return [];
+  const found = headings(book, of).map((h) => ({ ...h, entry: false }));
+  const entries = p.blocks.flatMap((b, block) =>
+    b.kind === "list" && b.entries
+      ? b.items.map((i, item) => ({ title: plainText(i.head ?? i.text), block, item, entry: true }))
+      : [],
+  );
+  return [...found, ...entries]
+    .sort((x, y) => x.block - y.block)
+    .map((x) => ({
+      id: placeId(x.block, "item" in x ? x.item : undefined),
+      title: x.title,
+      entry: x.entry,
     }));
-  });
+}
+
+/** The list of exercises: the topic first, then what there is to do. */
+export const exercisesPage = (title: string, book: Book, file: (id: string) => string): string =>
+  `<h1>${esc(title)}</h1>\n${exercises(book)
+    .map(
+      (g) =>
+        `<h2 class="small">${esc(g.chapter)}</h2>\n<ul class="exercises">${g.items
+          .map((e) => {
+            const kind = e.kind ? ` <span class="kind">${esc(e.kind)}</span>` : "";
+            return `<li><a href="${file(g.id)}#${placeId(e.block, e.item)}">${esc(e.title)}</a>${kind}</li>`;
+          })
+          .join("\n")}</ul>`,
+    )
+    .join("\n")}`;
+
+/** Edition, right, the other book, address: the lines of the model. */
+export const titlePage = (book: Book, author: string, ctx: Context): string =>
+  `<div class="title"><h1>${esc(book.title)}</h1><p>${esc(book.edition)}</p><p>${esc(author)}</p></div>
+<div class="imprint">${book.imprint.map((t) => `<p>${inline(t, ctx)}</p>`).join("\n")}</div>`;
 
 /** The matter before the chapters has no title of the author; it gets the name the contents give it. */
 export const frontPage = (title: string, p: ReaderPage, ctx: Context): string =>

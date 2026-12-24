@@ -115,6 +115,26 @@ section.idea {
   border-top: 1px solid;
   border-bottom: 1px solid;
 }
+/* A warning beside an advice that can harm: framed on all sides. A short one is never cut,
+   a long one only between its paragraphs. */
+section.warning {
+  margin: 1.6em 0;
+  padding: 1em 1em 0.2em;
+  border: 3px double;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning.long {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+section.warning p {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning .label {
+  font-weight: bold;
+}
 section.practice {
   padding-top: 1.2em;
   border-top: 1px solid;
@@ -185,6 +205,17 @@ figcaption {
   display: block;
   margin-top: 0.3em;
   font-size: 0.9em;
+}
+.exercises {
+  padding: 0;
+  list-style: none;
+}
+.exercises li {
+  margin-bottom: 0.45em;
+}
+.kind {
+  font-size: 0.9em;
+  font-style: italic;
 }
 .sources {
   margin: 0;
