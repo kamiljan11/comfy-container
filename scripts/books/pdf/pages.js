@@ -330,6 +330,8 @@
     const visit = (blocks, where) => {
       const own = [];
       let last = null;
+      // The look of every block, as the pages will set it (a question without tint is no exercise).
+      const shaped = C.shape(blocks);
       blocks.forEach((b, i) => {
         const prev = blocks[i - 1];
         if (b.kind === "h") {
@@ -351,14 +353,20 @@
         if (b.kind !== "list") return;
         const announced = prev?.kind === "h" ? prev : null;
         if (b.role === "questions") {
-          // A heading names the set; the author's label does where no heading stands, and a
-          // sentence that leads in ("Here are themes ...") is no name.
-          const short = b.title && plain(b.title).length <= 46 ? plain(b.title) : "";
-          const label = announced && !short ? plain(announced.text) : short;
-          if (!label) return;
+          if (shaped[i].prompt) return;
+          // A heading names the set; the author's label does where no heading stands. A set
+          // without either is named by the words it opens with.
+          const title = b.title ? plain(b.title) : "";
+          const short = title.length <= 46 ? title : "";
+          const opening = plain(b.items[0].head || b.items[0].text)
+            .split(/\s+/)
+            .slice(0, 7)
+            .join(" ")
+            .replace(/[,;:.!?…]+$/, "");
+          const label = short || (announced ? plain(announced.text) : "") || title || opening;
           b.anchor = id("x");
-          const under = last && last !== announced ? plain(last.text) : "";
-          own.push({ label, under, anchor: b.anchor });
+          const under = last && last !== announced ? plain(last.text).replace(/:$/, "") : "";
+          own.push({ label, under, more: label === opening, anchor: b.anchor });
         } else if (C.listKind(b) === "catalogue") {
           for (const it of b.items) {
             it.anchor = id("x");
@@ -382,14 +390,16 @@
     visit(book.front, "front");
     for (const ch of book.chapters) {
       const own = visit(ch.blocks, ch.id);
-      // The same label twice in a chapter: the heading it stands under tells them apart.
-      const seen = {};
-      own.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
-      own.forEach((e) => {
-        if (seen[e.label] < 2) delete e.under;
-      });
       if (own.length) exercises.push({ chapter: ch, items: own });
     }
+    // A label that comes back in the book ("Reflection") tells nothing: the heading it stands
+    // under goes first. A label of its own needs no heading.
+    const seen = {};
+    const all = exercises.flatMap((g) => g.items);
+    all.forEach((e) => (seen[e.label] = (seen[e.label] || 0) + 1));
+    all.forEach((e) => {
+      if (seen[e.label] < 2 && !e.more) delete e.under;
+    });
     visit(book.back, "back");
     return { book, contents, exercises, figures };
   }
@@ -864,10 +874,12 @@
           `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
       });
       for (const e of g.items) {
-        const label = T.breakLines(e.label, st, { width: inW, align: "left" });
-        const under = e.under
-          ? T.breakLines(e.under, soft, { width: inW - 10, align: "left" })
-          : [];
+        // The words that tell one exercise from another stand first, the kind after them.
+        const safe = (t) => t.replace(/([*[\]\\])/g, "\\$1");
+        const name = e.more ? `${safe(e.label)}…` : safe(e.label);
+        const told = e.under ? `${safe(e.under)} · *${name}*` : name;
+        const label = T.breakLines(told, st, { width: inW, align: "left" });
+        const under = [];
         const high = (label.length + under.length) * st.lh;
         boxes.push({
           h: high,

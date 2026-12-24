@@ -5,6 +5,10 @@
 export const RULES = {
   minFill: 0.4,
   minEndFill: 0.25,
+  /** The last page of a chapter after a panel that closed the page before: the bridge and the spiral. */
+  minBridgeFill: 0.2,
+  /** No paragraph is set more than this much larger than the text around it. */
+  largerType: 1.02,
   hyphenRun: 2,
   openGap: 0.5,
   tightGap: 0.78,
@@ -39,7 +43,7 @@ export function judge({ pages, missing, spaces = {} }) {
   let hyphens = 0;
   let worst = 0;
   // Lines whose letters were moved apart or together, or set in another size, to fill the measure.
-  const touched = { spaced: 0, sized: 0, most: 0 };
+  const touched = { spaced: 0, sized: 0, most: 0, larger: 13.6 };
   for (const p of pages) if (p.over) fault(p, "text runs out of its page");
   for (const id of missing.plateWords ?? []) faults.push(`plate-words.mjs names no block: ${id}`);
   for (const p of pages.filter((x) => x.kind === "plate" || x.kind === "part")) {
@@ -53,7 +57,8 @@ export function judge({ pages, missing, spaces = {} }) {
       fault(p, `regular type of ${pt(p.least.light)} on a night plate`);
   }
   for (const p of text) {
-    const limit = p.last ? RULES.minEndFill : RULES.minFill;
+    const endLimit = p.bridgePage ? RULES.minBridgeFill : RULES.minEndFill;
+    const limit = p.last ? endLimit : RULES.minFill;
     if (p.fill < limit && !p.plate && !p.designed) fault(p, `filled ${Math.round(p.fill * 100)} %`);
     if (p.endsWith === "h") fault(p, "heading at the foot");
     else if (!p.last && !p.designed && p.afterHead < RULES.underHeading)
@@ -84,6 +89,10 @@ export function judge({ pages, missing, spaces = {} }) {
         touched.most = Math.max(touched.most, Math.abs(l.ls) / l.size);
       }
       if (Math.abs(l.size - 13.6) > 0.01 && Math.abs(l.size - 13.6) < 0.5) touched.sized += 1;
+      if (l.size > 13.6 * 1.0005 && l.size < 14.1)
+        touched.larger = Math.max(touched.larger, l.size);
+      if (l.starts && l.size > 13.6 * RULES.largerType && l.size < 14.1)
+        fault(p, `a paragraph set ${((l.size / 13.6 - 1) * 100).toFixed(1)} % larger: ${l.text}`);
       if (l.align === "justify" && !l.last) {
         justified += 1;
         worst = Math.max(worst, l.gap);
@@ -146,6 +155,7 @@ export function judge({ pages, missing, spaces = {} }) {
     lettersSpaced: touched.spaced,
     mostLetterSpace: Number(touched.most.toFixed(4)),
     linesInAnotherSize: touched.sized,
+    largestTextSize: Number((touched.larger / 13.6).toFixed(3)),
     longestPanel,
     chaptersClosedBySpiral: `${text.filter((p) => p.closed).length} of ${text.filter((p) => p.last && p.closes).length}`,
     missing,

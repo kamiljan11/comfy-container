@@ -91,9 +91,15 @@
     const widest = (set) => Math.max(0, ...set.filter((l) => !l.last).map((l) => l.gap));
     if (!o.align && widest(lines) > 0.49) {
       // One paragraph in fifty has no calm way at this size; a change of 1-2 % that no eye sees finds one.
-      // Never larger: a paragraph that is set larger than its neighbours seems to shout.
-      for (const k of [0.99, 1.006, 0.985, 0.98, 1.012, 0.975, 0.97, 0.965, 0.96, 1.018, 1.025]) {
-        const near = { ...st, size: st.size * k, fitted: true };
+      // The nearest size first, and never more than 2 % larger: a paragraph that is set
+      // larger than its neighbours seems to shout.
+      // Every step is taken from the size of the text itself: steps that built on each other
+      // had set single paragraphs up to 7 % wider than their neighbours.
+      const own = st.size;
+      for (const k of [
+        0.99, 1.006, 0.985, 1.012, 0.98, 1.018, 0.975, 0.97, 0.965, 0.96, 0.955, 0.95,
+      ]) {
+        const near = { ...st, size: own * k, fitted: true };
         const set = T.breakLines(src, near, { ...o, width: w });
         if (widest(set) < widest(lines) - 0.02) [lines, st] = [set, near];
         if (widest(lines) <= 0.49) break;
@@ -537,6 +543,9 @@
                 hang: k ? 14 : 0,
               });
               set.forEach((r, n) => (k || n) && (r.pen = n ? NEVER : k === 1 ? NEVER : 30));
+              // The space that stood between two clauses still stands there for a voice.
+              const end = set.at(-1).parts[0];
+              if (k < clauses.length) end.line = { ...end.line, html: `${end.line.html} ` };
               return set;
             })
           : textRows(join(it.head, it.text), ST.body, [ul, li], {
@@ -1149,14 +1158,16 @@
       const gap = rows.at(-1).band && !rows.at(-1).plainBand ? 52 : 30;
       // White space of the page closes up a little for it, and a picture gives a little.
       const flexed = own.reduce((sum, r, i) => sum + (i ? r.flex || 0 : 0), 0);
-      let over = used + gap + 25 - (PAGE.height + 14 + Math.min(40, 6 * flexed));
+      let over = used + gap + 25 - (PAGE.height + 14 + Math.min(42, 7 * flexed));
       const picture = own.find((r) => r.fit);
       if (over > 0 && picture && over < picture.h * 0.3) {
         picture.fit(picture.h - over);
         over = 0;
       }
-      if (over <= 0) {
-        rows.push({ h: 25, gap, pen: 0, parts: [ornament("end")], kind: "end" });
+      // Rather a spiral a little nearer to the text than a chapter without one.
+      const near = over > 0 && over <= gap - 16 ? over : 0;
+      if (over - near <= 0) {
+        rows.push({ h: 25, gap: gap - near, pen: 0, parts: [ornament("end")], kind: "end" });
         pages.at(-1)[1] = rows.length;
       }
     }
@@ -1201,6 +1212,8 @@
             : null,
         midSentence: to < rows.length && Boolean(rows[to].inner),
         pause: Boolean(own[0].pause),
+        // The lines that lead on after a panel which closed the page before.
+        bridgePage: from > 0 && Boolean(rows[from - 1].band && !rows[from - 1].plainBand),
         restFirst: Boolean(own[0].rest),
         picture: own.find((r) => r.pic)?.pic ?? null,
       };
@@ -1216,6 +1229,7 @@
     MM,
     el,
     flow,
+    shape,
     textRows,
     textPages,
     layPage,

@@ -207,8 +207,10 @@
       const c = chars[i];
       cur.push(c);
       const next = chars[i + 1];
-      // After a hyphen of the author: two letters before it, three after ("fixed-by-|timing").
-      const around = letters(i - 1, i - 2) && letters(i + 1, i + 2) && isLetter(chars[i + 3]);
+      // After a hyphen of the author: two letters before it, and three signs of the same word
+      // after it ("fixed-|by-|timing").
+      const more = chars[i + 3] && !isSpace(chars[i + 3]) && !chars[i + 3].mark;
+      const around = letters(i - 1, i - 2) && letters(i + 1, i + 2) && more;
       if (/[—–]/.test(c.ch) && next && !/[\s”’,.]/.test(next.ch)) flush("dash");
       else if (/[-/]/.test(c.ch) && around && !whole) flush("dash");
       i += 1;

@@ -228,13 +228,13 @@ function check(key) {
   ]) {
     const list = report.named[name];
     if (!list.length) continue;
-    const printed = bare(
-      report.pages.flatMap((p, i) => (p.kind === kind ? [words[i]] : [])).join("\n"),
-    );
+    const lines = report.pages.flatMap((p, i) => (p.kind === kind ? [words[i]] : [])).join("\n");
+    const printed = bare(lines);
     // A credit names its page first; an index line names it last.
     const there = (e) =>
       printed.includes(kind === "credits" ? e.page + bare(e.label) : bare(e.label));
-    const numbered = (e) => kind === "credits" || new RegExp(`${e.page}(\\D|$)`).test(printed);
+    // The number is looked for with the white space kept: the next entry may open with a figure.
+    const numbered = (e) => kind === "credits" || new RegExp(`(^|\\D)${e.page}(\\D|$)`).test(lines);
     const lost = list.filter(
       (e) => !e.page || !there(e) || !numbered(e) || (kind === "index" && !lands(e)),
     );
