@@ -38,5 +38,6 @@ export function finish(pdf, { title, author, pages, bleed = 0 }) {
       }),
     ),
   );
-  return file.write();
+  // The file for a printer keeps the version it always had.
+  return file.write(bleed ? "1.4" : "1.7");
 }
