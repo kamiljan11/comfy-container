@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Blog: new post "spis-narzedzi-ai-w-firmie", a short teaser of Kamil's toRzeszów.pl article (19 December 2026) on the government's AI security recommendation and a ten-minute list of AI tools for a small company; it links out to the full article (ADR 0007).
 - /case-studies, the agency platform: it said in three places that three client sites run on it; cars, tours and beauty.reykjawwwik.is are demos of invented companies (projects.json), the one client site is journeyiceland.is.
 - /case-studies: 25 studies instead of 23. New: the AI dictionary written and reviewed by AI agents, and code tests moved from paid GitHub machines to a throw-away virtual machine. Rewritten: the chat on this site (facts from the site's own data, eight control questions before, the four wrong ones again after, the newer model). Polish and English.
 - Chat: at most 15 questions in ten minutes from one address; the shared cap of 200 an hour stays behind it. Past either one the visitor gets the same short polite sentence with the e-mail address. The privacy policy now names the chat next to the form.

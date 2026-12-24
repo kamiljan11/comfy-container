@@ -128,6 +128,9 @@ describe("posts", () => {
     expect(findPost("deepfake-jak-sie-chronic")?.external?.url).toBe(
       "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
     );
+    expect(findPost("spis-narzedzi-ai-w-firmie")?.external?.url).toBe(
+      "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+    );
   });
 
   it("the video post embeds its video in both languages", () => {

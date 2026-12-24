@@ -73,6 +73,8 @@ const KSEF_BEZ_PRZEPISYWANIA =
   "https://torzeszow.pl/news/faktura-z-ksef-nie-wymaga-przepisywania-od-stycznia-system-obejmie-tez-najmniejsze-firmy";
 const DEEPFAKE_OCHRONA =
   "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai";
+const SPIS_NARZEDZI_AI =
+  "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut";
 
 const MONITOR = {
   t: "img",
@@ -846,6 +848,74 @@ export const POSTS: Post[] = [
           {
             t: "p",
             text: "Which one thing that you do every week will you turn first into a skill or a scheduled task?",
+          },
+        ],
+      },
+    },
+  },
+  {
+    // every fact below is from the article as published on toRzeszów.pl on
+    // 2026-12-19 (published blocks read through the panel's read-only client on 2026-12-24; not the draft)
+    slug: "spis-narzedzi-ai-w-firmie",
+    date: "2026-12-19",
+    external: { url: SPIS_NARZEDZI_AI, source: "toRzeszów.pl" },
+    // the article's main picture is a Pexels photo by Andrea Piacquadio (Pexels id 3861562,
+    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    cover: {
+      src: "/blog/spis-narzedzi-ai-w-firmie/cover.webp",
+      width: 1200,
+      height: 630,
+      alt: {
+        pl: "Mężczyzna podnosi rękę na zebraniu w biurze, z napisem: AI w firmie bez wiedzy szefa? Zrób spis narzędzi AI w 10 minut.",
+        en: "A man raises his hand at an office meeting, with the Polish title: AI in the company without the boss knowing? List your AI tools in 10 minutes.",
+      },
+    },
+    body: {
+      pl: {
+        title:
+          "Pracownicy używają AI bez wiedzy szefa? Rząd radzi to sprawdzić. Mój tekst na toRzeszów.pl",
+        description:
+          "16 grudnia Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał rekomendację o zagrożeniach związanych z AI. Napisałem dla toRzeszów.pl, jak w małej firmie zrobić spis narzędzi AI w 10 minut i po co.",
+        lead: "Napisałem dla toRzeszów.pl tekst o tym, co rządowa rekomendacja o bezpieczeństwie AI oznacza dla małej firmy. Tu krótko, co w nim jest.",
+        blocks: [
+          {
+            t: "p",
+            text: "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski jako Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał **rekomendację o zagrożeniach związanych z AI**. Jedno z zaleceń to **spis wszystkich narzędzi AI** w organizacji, także tych wbudowanych w inne programy. Formalnie dokument jest skierowany do podmiotów krajowego systemu cyberbezpieczeństwa, ale jego autorzy piszą, że ofiarami ataków wspieranych przez AI mogą się stać także „małe przedsiębiorstwa i podmioty działające lokalnie”.",
+          },
+          {
+            t: "p",
+            text: "Rekomendacja opisuje też **Shadow AI**, czyli korzystanie w pracy z usług AI, których firma nie zatwierdziła: darmowy czat na prywatnym koncie, aplikację na własnym telefonie albo nową funkcję AI w programie, który firma ma od lat. Firma nie wie wtedy, gdzie trafiają jej dane. Sam zakaz tego nie rozwiąże, jeśli pracownicy nie dostaną w zamian zatwierdzonego narzędzia.",
+          },
+          { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
+          {
+            t: "list",
+            items: [
+              "**Zapytaj zespół** jednym zdaniem, z jakich narzędzi AI korzysta w pracy, także na prywatnym telefonie, i od razu zapowiedz, że nikt nie dostanie za to nagany.",
+              "**Zapisz przy każdym narzędziu sześć rzeczy**: przeznaczenie, właściciela w firmie, dostawcę, dane, uprawnienia i status (zatwierdzone, do sprawdzenia albo wycofane).",
+              "**Traktuj agenta AI jak nowego pracownika na okresie próbnym**: tylko potrzebne uprawnienia, a ryzykowne działania, na przykład przelew, zatwierdza człowiek.",
+              "**Polecenie zapłaty z maila albo komunikatora potwierdzaj telefonem** pod znany numer.",
+            ],
+          },
+          {
+            t: "p",
+            text: "W tekście jest też link do bezpłatnej ankiety na biznes.gov.pl, która orientacyjnie sprawdzi, czy Twoja firma podlega ustawie o KSC. Pierwszą wersję spisu zrobisz na kartce albo w zwykłym arkuszu, jeszcze dziś.",
+          },
+        ],
+      },
+      en: {
+        title:
+          "Employees using AI without the boss knowing? The government advises checking. My article on toRzeszów.pl",
+        description:
+          "On 16 December the Polish Government Plenipotentiary for Cybersecurity issued a recommendation on AI threats. I wrote for toRzeszów.pl how a small company can list its AI tools in 10 minutes. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on what the Polish government's new recommendation on AI security means for a small company. The article is in Polish, so here is the short version.",
+        blocks: [
+          {
+            t: "p",
+            text: "One of the recommendations is a **register of every AI tool** an organisation uses, including AI built into other programs. It also names **Shadow AI**: AI services used at work that the company never approved, such as a free chat on a private account. Formally the document is addressed to entities in Poland's national cybersecurity system, but its authors warn that small, local businesses can be victims of AI-assisted attacks too.",
+          },
+          {
+            t: "p",
+            text: "The article turns this into a ten-minute task: ask the team which AI tools they use, write down six things about each tool (purpose, owner, vendor, data, permissions, status), give AI agents only the permissions they need with a human approving risky actions, and confirm every payment request by phone on a known number.",
           },
         ],
       },
