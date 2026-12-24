@@ -42,6 +42,8 @@ const SHARE_PAGES = [
 
 const base = (process.argv[2] ?? "https://kamiljan.com").replace(/\/$/, "");
 const only = process.argv[3] ?? "";
+const wanted = SHARE_PAGES.filter((p) => p.file.includes(only));
+if (!wanted.length) throw new Error(`no share picture has "${only}" in its name`);
 const out = new URL("../public/og/", import.meta.url);
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch();
@@ -51,7 +53,7 @@ try {
     deviceScaleFactor: 1,
     reducedMotion: "reduce",
   });
-  for (const { file, path } of SHARE_PAGES.filter((p) => p.file.includes(only))) {
+  for (const { file, path } of wanted) {
     const page = await context.newPage();
     const res = await page.goto(base + path, { waitUntil: "networkidle" });
     if (!res?.ok()) throw new Error(`${path}: HTTP ${res?.status()}`);

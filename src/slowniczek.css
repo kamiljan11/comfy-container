@@ -56,6 +56,10 @@ html:has(.slw-page) .sf {
   /* group titles and "all" links were the dark theme's light cyan here: 1.37:1 on paper */
   --teal-2: var(--s-red);
 }
+/* the button turns to that red under the pointer: its dark text would be 2.3:1 there */
+html:has(.slw-page) .sf .sf-cta:hover {
+  color: #fff;
+}
 
 /* ── page ── */
 .slw-page {
