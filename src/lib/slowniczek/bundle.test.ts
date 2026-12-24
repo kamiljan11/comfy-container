@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
  */
 describe("the dictionary stays out of the file every page downloads", () => {
   const dir = new URL("../../routes/", import.meta.url);
-  const routes = readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+  const routes = readdirSync(dir).filter((f) => /\.tsx?$/.test(f));
 
   it.each(routes)("%s does not import the entries at the top", (route) => {
     const source = readFileSync(new URL(encodeURIComponent(route), dir), "utf8");

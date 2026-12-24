@@ -18,6 +18,7 @@ import { Route as KsiazkiRouteImport } from './routes/ksiazki'
 import { Route as KursRouteImport } from './routes/kurs'
 import { Route as OMnieRouteImport } from './routes/o-mnie'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
+import { Route as SitemapSlowniczekDotxmlRouteImport } from './routes/sitemap-slowniczek[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as KursPotwierdzRouteImport } from './routes/kurs_.potwierdz'
@@ -28,6 +29,7 @@ import { Route as SlowniczekSlugRouteImport } from './routes/slowniczek.$slug'
 import { Route as SlowniczekDodajRouteImport } from './routes/slowniczek.dodaj'
 import { Route as SlowniczekMapaRouteImport } from './routes/slowniczek.mapa'
 import { Route as SlowniczekPotwierdzRouteImport } from './routes/slowniczek.potwierdz'
+import { Route as SlowniczekSpisRouteImport } from './routes/slowniczek.spis'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi.index'
 import { Route as UslugiSlugRouteImport } from './routes/uslugi.$slug'
 
@@ -74,6 +76,11 @@ const OMnieRoute = OMnieRouteImport.update({
 const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
   id: '/polityka-prywatnosci',
   path: '/polityka-prywatnosci',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapSlowniczekDotxmlRoute = SitemapSlowniczekDotxmlRouteImport.update({
+  id: '/sitemap-slowniczek.xml',
+  path: '/sitemap-slowniczek.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -126,6 +133,11 @@ const SlowniczekPotwierdzRoute = SlowniczekPotwierdzRouteImport.update({
   path: '/slowniczek/potwierdz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlowniczekSpisRoute = SlowniczekSpisRouteImport.update({
+  id: '/slowniczek/spis',
+  path: '/slowniczek/spis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UslugiIndexRoute = UslugiIndexRouteImport.update({
   id: '/uslugi/',
   path: '/uslugi/',
@@ -147,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap-slowniczek.xml': typeof SitemapSlowniczekDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -154,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/mapa': typeof SlowniczekMapaRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
+  '/slowniczek/spis': typeof SlowniczekSpisRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/obszary/': typeof ObszaryIndexRoute
@@ -170,6 +184,7 @@ export interface FileRoutesByTo {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap-slowniczek.xml': typeof SitemapSlowniczekDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -177,6 +192,7 @@ export interface FileRoutesByTo {
   '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/mapa': typeof SlowniczekMapaRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
+  '/slowniczek/spis': typeof SlowniczekSpisRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog': typeof BlogIndexRoute
   '/obszary': typeof ObszaryIndexRoute
@@ -194,6 +210,7 @@ export interface FileRoutesById {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap-slowniczek.xml': typeof SitemapSlowniczekDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs_/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -201,6 +218,7 @@ export interface FileRoutesById {
   '/slowniczek/dodaj': typeof SlowniczekDodajRoute
   '/slowniczek/mapa': typeof SlowniczekMapaRoute
   '/slowniczek/potwierdz': typeof SlowniczekPotwierdzRoute
+  '/slowniczek/spis': typeof SlowniczekSpisRoute
   '/uslugi/$slug': typeof UslugiSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/obszary/': typeof ObszaryIndexRoute
@@ -219,6 +237,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap-slowniczek.xml'
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
@@ -226,6 +245,7 @@ export interface FileRouteTypes {
     | '/slowniczek/dodaj'
     | '/slowniczek/mapa'
     | '/slowniczek/potwierdz'
+    | '/slowniczek/spis'
     | '/uslugi/$slug'
     | '/blog/'
     | '/obszary/'
@@ -242,6 +262,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap-slowniczek.xml'
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
@@ -249,6 +270,7 @@ export interface FileRouteTypes {
     | '/slowniczek/dodaj'
     | '/slowniczek/mapa'
     | '/slowniczek/potwierdz'
+    | '/slowniczek/spis'
     | '/uslugi/$slug'
     | '/blog'
     | '/obszary'
@@ -265,6 +287,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap-slowniczek.xml'
     | '/blog/$slug'
     | '/kurs_/potwierdz'
     | '/obszary/$slug'
@@ -272,6 +295,7 @@ export interface FileRouteTypes {
     | '/slowniczek/dodaj'
     | '/slowniczek/mapa'
     | '/slowniczek/potwierdz'
+    | '/slowniczek/spis'
     | '/uslugi/$slug'
     | '/blog/'
     | '/obszary/'
@@ -289,6 +313,7 @@ export interface RootRouteChildren {
   KursRoute: typeof KursRoute
   OMnieRoute: typeof OMnieRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  SitemapSlowniczekDotxmlRoute: typeof SitemapSlowniczekDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   KursPotwierdzRoute: typeof KursPotwierdzRoute
   ObszarySlugRoute: typeof ObszarySlugRoute
@@ -296,6 +321,7 @@ export interface RootRouteChildren {
   SlowniczekDodajRoute: typeof SlowniczekDodajRoute
   SlowniczekMapaRoute: typeof SlowniczekMapaRoute
   SlowniczekPotwierdzRoute: typeof SlowniczekPotwierdzRoute
+  SlowniczekSpisRoute: typeof SlowniczekSpisRoute
   UslugiSlugRoute: typeof UslugiSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ObszaryIndexRoute: typeof ObszaryIndexRoute
@@ -368,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap-slowniczek.xml': {
+      id: '/sitemap-slowniczek.xml'
+      path: '/sitemap-slowniczek.xml'
+      fullPath: '/sitemap-slowniczek.xml'
+      preLoaderRoute: typeof SitemapSlowniczekDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -438,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlowniczekPotwierdzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/slowniczek/spis': {
+      id: '/slowniczek/spis'
+      path: '/slowniczek/spis'
+      fullPath: '/slowniczek/spis'
+      preLoaderRoute: typeof SlowniczekSpisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uslugi/': {
       id: '/uslugi/'
       path: '/uslugi'
@@ -465,6 +505,7 @@ const rootRouteChildren: RootRouteChildren = {
   KursRoute: KursRoute,
   OMnieRoute: OMnieRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  SitemapSlowniczekDotxmlRoute: SitemapSlowniczekDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   KursPotwierdzRoute: KursPotwierdzRoute,
   ObszarySlugRoute: ObszarySlugRoute,
@@ -472,6 +513,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlowniczekDodajRoute: SlowniczekDodajRoute,
   SlowniczekMapaRoute: SlowniczekMapaRoute,
   SlowniczekPotwierdzRoute: SlowniczekPotwierdzRoute,
+  SlowniczekSpisRoute: SlowniczekSpisRoute,
   UslugiSlugRoute: UslugiSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   ObszaryIndexRoute: ObszaryIndexRoute,

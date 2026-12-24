@@ -230,6 +230,16 @@ export const mapa = {
     `Po tym poznaję, kiedy przestać dopisywać. Nowe słowo ląduje o krok dalej niż najbliższe hasło, z którym się łączy. Jeśli to najbliższe hasło stoi już na ostatnim pierścieniu (${last} ${plural(last, "krok", "kroki", "kroków")} od środka), nowe słowo wypadłoby poza mapę, czyli nie należy do słowniczka o AI.`,
 };
 
+/** /slowniczek/spis: every headword from A to Z. */
+export const spis = {
+  metaTitle: "Spis haseł od A do Z | Słowniczek EJ AJ",
+  metaDescription:
+    "Wszystkie hasła słowniczka w jednym miejscu, od A do Z: trudne słowa z AI i IT wyjaśnione po ludzku. Wybierz słowo i przeczytaj, co znaczy.",
+  title: "Spis haseł od A do Z",
+  lead: "Wszystkie słowa ze słowniczka po kolei. Kliknij słowo, żeby przeczytać, co znaczy i do czego Ci się przyda.",
+  linkFromIndex: "Zobacz wszystkie hasła od A do Z",
+};
+
 /** Part of speech as written in the entry files -> as shown. */
 export const partOfSpeech = {
   "rzecz.": "rzecz.",
@@ -250,6 +260,7 @@ export const PL = {
   consentText: CONSENT_TEXT,
   confirm,
   mapa,
+  spis,
   categories: CATEGORIES,
   partOfSpeech,
 };

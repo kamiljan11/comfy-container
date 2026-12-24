@@ -237,3 +237,30 @@ test("the series note links to the YouTube channel and the levels are explained"
   await expect(page.locator(".slw-levels li")).toHaveCount(3);
   await expect(page.getByText(/bez spłycania/)).toBeVisible();
 });
+
+test("a search engine finds every entry: links in the HTML of the index and a sitemap of its own", async ({
+  page,
+  request,
+}) => {
+  const html = await (await request.get("/slowniczek/spis")).text();
+  const linked = new Set([...html.matchAll(/href="\/slowniczek\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const res = await request.get("/sitemap-slowniczek.xml");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("xml");
+  const pages = new Set(["spis", "mapa"]);
+  const listed = [
+    ...(await res.text()).matchAll(
+      /<loc>https:\/\/kamiljan\.com\/slowniczek\/([a-z0-9-]+)<\/loc>/g,
+    ),
+  ].flatMap((m) => (pages.has(m[1]) ? [] : [m[1]]));
+  expect(listed.length).toBeGreaterThan(600);
+  expect(listed.filter((s) => !linked.has(s))).toEqual([]);
+
+  // the way there for a person and for a crawler that starts at the dictionary
+  expect(await (await request.get("/slowniczek")).text()).toContain('href="/slowniczek/spis"');
+  await page.goto("/slowniczek");
+  await page.getByRole("link", { name: "Zobacz wszystkie hasła od A do Z" }).click();
+  await expect(page).toHaveURL(/\/slowniczek\/spis/);
+  await page.getByRole("link", { name: "halucynacja", exact: true }).click();
+  await expect(page).toHaveURL(/\/slowniczek\/halucynacja/);
+});

@@ -21,7 +21,7 @@ export const pwaHead = {
 /** Pages the worker keeps for offline reading. Pure. */
 export function precacheUrls(slugs: readonly string[]): string[] {
   const pages = slugs.length <= PRECACHE_MAX ? slugs.map((s) => `${SW_SCOPE}/${s}`) : [];
-  return [SW_SCOPE, `${SW_SCOPE}/mapa`, ...pages];
+  return [SW_SCOPE, `${SW_SCOPE}/spis`, `${SW_SCOPE}/mapa`, ...pages];
 }
 
 /** What the install button does: the browser's own dialog, Safari's steps, menu steps, or nothing. */

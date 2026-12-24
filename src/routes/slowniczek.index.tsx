@@ -74,6 +74,7 @@ function SlowniczekPage() {
     hero,
     form,
     mapa,
+    spis,
     levels: LEVELS,
     levelNames: LEVEL_NAMES,
     categories: CATEGORIES,
@@ -265,6 +266,9 @@ function SlowniczekPage() {
         <p className="slw-map-link">
           <Link className="slw-btn slw-btn-2" to="/slowniczek/mapa">
             {mapa.linkFromIndex} →
+          </Link>
+          <Link className="slw-btn slw-btn-2" to="/slowniczek/spis">
+            {spis.linkFromIndex} →
           </Link>
         </p>
         {!shown ? (

@@ -147,6 +147,14 @@ export const EN: Texts = {
       other: "Something went wrong. Try again.",
     },
   },
+  spis: {
+    metaTitle: "All entries from A to Z | The EJ AJ Dictionary",
+    metaDescription:
+      "Every entry of the dictionary in one place, from A to Z: hard words from AI and IT explained plainly. Pick a word and read what it means.",
+    title: "All entries from A to Z",
+    lead: "Every word of the dictionary in order. Click a word to read what it means and what you need it for.",
+    linkFromIndex: "See all entries from A to Z",
+  },
   mapa: {
     metaTitle: "Word map: how the entries connect | The EJ AJ Dictionary",
     metaDescription:
