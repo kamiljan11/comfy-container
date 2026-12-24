@@ -1,11 +1,29 @@
 // Guards for blog content: every post complete in both languages, heading ids
 // unique (they are anchor targets), images present on disk with real alt text,
 // and no dash-heavy or hype wording sneaking back in.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isVideoId } from "../lib/youtube";
-import { POSTS, findPost } from "./posts";
+import { POSTS, coverSrc, findPost, shareImage } from "./posts";
+
+/** Width and height from the file itself (webp and jpeg, the two formats the blog uses). */
+function pictureSize(src: string): [number, number] {
+  const b = readFileSync(join(process.cwd(), "public", src));
+  if (b.toString("ascii", 8, 12) === "WEBP") {
+    const kind = b.toString("ascii", 12, 16);
+    if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    const bits = b.readUInt32LE(21); // VP8L
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  // jpeg: walk the segments to the start-of-frame marker
+  for (let at = 2; at < b.length; at += 2 + b.readUInt16BE(at + 2)) {
+    const marker = b[at + 1] ?? 0;
+    if (marker >= 0xc0 && marker <= 0xc2) return [b.readUInt16BE(at + 7), b.readUInt16BE(at + 5)];
+  }
+  throw new Error(`no picture size in ${src}`);
+}
 
 describe("posts", () => {
   it("have unique slugs and ISO dates", () => {
@@ -80,6 +98,38 @@ describe("posts", () => {
         expect(p.cover.alt[lang].length, `${p.slug} ${lang}`).toBeGreaterThan(20);
         expect(p.cover.alt[lang]).not.toMatch(/[–—]/);
       }
+    }
+  });
+
+  it("card pictures are 16:9 in both languages, so no card cuts its words", () => {
+    for (const p of POSTS) {
+      for (const lang of ["pl", "en"] as const) {
+        const [w, h] = pictureSize(coverSrc(p, lang));
+        expect([w, h], `${p.slug} ${lang}`).toEqual([p.cover.width, p.cover.height]);
+        expect(w / h, `${p.slug} ${lang}`).toBeCloseTo(16 / 9, 2);
+        expect(w, `${p.slug} ${lang} sharp on a dense screen`).toBeGreaterThanOrEqual(1000);
+      }
+    }
+  });
+
+  it("every post has its own 1200x630 sharing picture", () => {
+    for (const p of POSTS) expect(pictureSize(shareImage(p.slug)), p.slug).toEqual([1200, 630]);
+  });
+
+  it("pictures inside posts declare the size of the file, so the page does not jump", () => {
+    for (const p of POSTS) {
+      for (const lang of ["pl", "en"] as const) {
+        for (const x of p.body[lang].blocks) {
+          if (x.t === "img") expect([x.width, x.height], x.src).toEqual(pictureSize(x.src));
+        }
+      }
+    }
+  });
+
+  it("a card drawn from a wordless photo names its source in both languages", () => {
+    for (const p of POSTS.filter((x) => x.external)) {
+      expect(p.cover.credit?.pl.length, p.slug).toBeGreaterThan(5);
+      expect(p.cover.credit?.en.length, p.slug).toBeGreaterThan(5);
     }
   });
 

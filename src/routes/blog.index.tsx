@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useLang } from "../hooks/useLang";
-import { POSTS } from "../data/posts";
+import { coverSrc, POSTS } from "../data/posts";
 import { formatDate } from "../lib/formatDate";
 import { pageMeta } from "../lib/seo";
 
@@ -59,26 +59,30 @@ function BlogPage() {
           <p className="svc-lead">{c.lead}</p>
         </header>
         <ul className="blog-list">
-          {posts.map((p) => {
+          {posts.map((p, i) => {
             const b = p.body[lang];
             return (
               <li key={p.slug} className="blog-item">
-                <Link
-                  to="/blog/$slug"
-                  params={{ slug: p.slug }}
-                  className="blog-thumb"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  <img
-                    src={p.cover.src}
-                    alt={p.cover.alt[lang]}
-                    width={p.cover.width}
-                    height={p.cover.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </Link>
+                <div className="blog-media">
+                  <Link
+                    to="/blog/$slug"
+                    params={{ slug: p.slug }}
+                    className="blog-thumb"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={coverSrc(p, lang)}
+                      alt={p.cover.alt[lang]}
+                      width={p.cover.width}
+                      height={p.cover.height}
+                      // the first card is on screen at once, the rest wait for the scroll
+                      loading={i === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </Link>
+                  {p.cover.credit && <span className="blog-credit">{p.cover.credit[lang]}</span>}
+                </div>
                 <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
                 {p.external && (
                   // the full text lives on another site (ADR 0007); the card

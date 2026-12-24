@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
 import { useLang } from "../hooks/useLang";
-import { findPost, type Block } from "../data/posts";
+import { findPost, shareImage, type Block } from "../data/posts";
 import { formatDate } from "../lib/formatDate";
 import { FREE_FILM_ID, isFreeFilmLink, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
@@ -32,6 +32,7 @@ export const Route = createFileRoute("/blog/$slug")({
           description: b?.description ?? "",
           url,
           locale: "pl_PL",
+          ...(p ? { image: `https://kamiljan.com${shareImage(p.slug)}`, imageAlt: b?.title } : {}),
         }),
         { property: "og:type", content: "article" },
       ],
@@ -64,7 +65,15 @@ export const Route = createFileRoute("/blog/$slug")({
 
 const COPY: Record<
   Lang,
-  { back: string; repo: string; cta: string; ctaLink: string; readOn: string; readNote: string }
+  {
+    back: string;
+    repo: string;
+    cta: string;
+    ctaLink: string;
+    readOn: string;
+    readNote: string;
+    enlarge: string;
+  }
 > = {
   pl: {
     back: "Wszystkie wpisy",
@@ -73,6 +82,7 @@ const COPY: Record<
     ctaLink: "Bezpłatna konsultacja",
     readOn: "Czytaj cały artykuł na",
     readNote: "Otworzy się w nowej karcie.",
+    enlarge: "Otwórz obrazek w pełnym rozmiarze",
   },
   en: {
     back: "All posts",
@@ -81,6 +91,7 @@ const COPY: Record<
     ctaLink: "Free consultation",
     readOn: "Read the full article (in Polish) on",
     readNote: "Opens in a new tab.",
+    enlarge: "Open the picture at full size",
   },
 };
 
@@ -165,15 +176,18 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
       );
     case "img":
       return (
-        <figure className="post-fig">
-          <img
-            src={b.src}
-            alt={b.alt}
-            width={b.width}
-            height={b.height}
-            loading="lazy"
-            decoding="async"
-          />
+        <figure className={b.height > b.width ? "post-fig post-fig-tall" : "post-fig"}>
+          {/* a tap opens the file itself, where a phone can pinch into the small print */}
+          <a href={b.src} target="_blank" rel="noreferrer" title={COPY[lang].enlarge}>
+            <img
+              src={b.src}
+              alt={b.alt}
+              width={b.width}
+              height={b.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
           <figcaption>{b.caption}</figcaption>
         </figure>
       );
