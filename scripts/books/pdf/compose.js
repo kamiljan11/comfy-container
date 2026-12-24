@@ -82,6 +82,9 @@
     return `<span class="ln ${st.cls}"${fit} style="${css.join(";")}">${line.html}</span>`;
   };
 
+  /** A word space wider than this (in em) sends a paragraph to look for a calmer size. */
+  const FIT = 0.475;
+
   /** Lines of a paragraph as rows; two lines at least stay together at either end. */
   function textRows(src, st, path, o = {}) {
     const x = o.x || 0;
@@ -89,7 +92,7 @@
     const w = (o.width || PAGE.body - x) - hang;
     let lines = T.breakLines(src, st, { ...o, width: w });
     const widest = (set) => Math.max(0, ...set.filter((l) => !l.last).map((l) => l.gap));
-    if (!o.align && widest(lines) > 0.49) {
+    if (!o.align && widest(lines) > FIT) {
       // One paragraph in fifty has no calm way at this size; a change of 1-2 % that no eye sees finds one.
       // The nearest size first, and never more than 2 % larger: a paragraph that is set
       // larger than its neighbours seems to shout.
@@ -102,7 +105,7 @@
         const near = { ...st, size: own * k, fitted: true };
         const set = T.breakLines(src, near, { ...o, width: w });
         if (widest(set) < widest(lines) - 0.02) [lines, st] = [set, near];
-        if (widest(lines) <= 0.49) break;
+        if (widest(lines) <= FIT) break;
       }
     }
     return lines.map((line, i) => {
@@ -177,7 +180,7 @@
       return { before: 0, after: 0, rows: [...rows, ...rest], runsText: true };
     },
     p: (b, ctx) => {
-      const runsOn = ctx.prev === "p" || ctx.prev === "closing";
+      const runsOn = (ctx.prev === "p" || ctx.prev === "closing") && !b.fresh;
       if (b.verse) {
         // Short lines one under another (a signature, a list without bullets): flush, ragged,
         // a turned line hangs; an indent would only make stairs.
@@ -212,7 +215,8 @@
         const o = { align: "center", x: 24, width: PAGE.body - 48, balance: true };
         const rows = textRows(b.text, ST.quote, [el("p")], o);
         rows.forEach((r, i) => i && (r.pen = NEVER));
-        return { before: 20, after: 22, rows };
+        // It never ends a page: the text that answers it follows on the same one.
+        return { before: 20, after: 22, rows, keep: true };
       }
       const rows = textRows(b.text, ST.body, [el("p")], { indent: runsOn ? 17 : 0, ring: true });
       return { before: runsOn ? 0 : 10, after: 0, rows, runsOn };
@@ -837,7 +841,9 @@
     if (numbered.length >= 3) {
       numbered.forEach((i, k) => {
         blocks[i].family = [k + 1, numbered.length];
-        blocks[i].fresh = true;
+        // The line that announces the family ("... key areas including:") opens the page with it.
+        const leadIn = k === 0 && blocks[i - 1]?.kind === "p" && /:\s*$/.test(blocks[i - 1].text);
+        blocks[leadIn ? i - 1 : i].fresh = true;
       });
     }
     const exercise = heads.find((i) => blocks[i].level === 2 && EXERCISE.test(blocks[i].text));

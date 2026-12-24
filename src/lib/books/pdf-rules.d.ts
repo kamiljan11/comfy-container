@@ -8,6 +8,15 @@ declare module "*/pdf/judge.mjs" {
     tightGap: number;
     underHeading: number;
     panelPages: number;
+    panelsOnPage: number;
+    fullWhenCut: number;
+    minBridgeFill: number;
+    largerType: number;
+    aloneShare: number;
+    pictureRoom: [number, number];
+    pictureDots: number;
+    plateType: number;
+    plateTypeRegular: number;
     plateFloor: number;
     plateWords: number;
   };

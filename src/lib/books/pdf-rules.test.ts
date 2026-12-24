@@ -58,6 +58,39 @@ describe("rules of the set pages", () => {
     ["text that runs out of its page", page({ over: true }), "runs out of its page"],
     ["a gappy line", page({ lines: [line({ gap: RULES.openGap + 0.02 })] }), "open line"],
     [
+      "two tinted panels on a page",
+      page({ bands: [1, 2].map((id) => ({ id, plain: false })) }),
+      "2 tinted panels on one page",
+    ],
+    ["a panel that opens the page", page({ bandFirst: true }), "opens the page"],
+    ["definitions cut by the turn", page({ cutWhole: "definitions" }), "short list is cut"],
+    [
+      "a page that stops inside a sentence",
+      page({ midSentence: true, fill: 0.8 }),
+      "ends inside a sentence",
+    ],
+    ["an ornament first on a page", page({ restFirst: true }), "ornament opens the page"],
+    [
+      "a chapter without its spiral",
+      page({ last: true, closes: true, closed: false }),
+      "without its spiral",
+    ],
+    [
+      "a picture lost on its page",
+      page({ plate: true, picture: { w: 412, h: 200, dots: 1290 } }),
+      "alone on the page fills 31 %",
+    ],
+    [
+      "a picture smaller than its page allows",
+      page({ plate: true, picture: { w: 300, h: 380, dots: 1290 } }),
+      "times larger",
+    ],
+    [
+      "a paragraph set larger than the text",
+      page({ lines: [line({ starts: true, size: 13.6 * 1.03 }), line({ last: true, size: 14 })] }),
+      "% larger",
+    ],
+    [
       "a lone line at the foot",
       page({ lines: [line({}), line({ starts: true })] }),
       "lone line at the foot",
@@ -84,8 +117,32 @@ describe("rules of the set pages", () => {
     const tinted = [1, 2, 3].map((no) => page({ no, bands: [{ id: 7, plain: false }] }));
     expect(faults(tinted).join("\n")).toContain("panel of questions over 3 pages");
     expect(faults(tinted.slice(0, RULES.panelPages))).toEqual([]);
+    expect(RULES.panelPages).toBe(1);
     // The same questions on paper, between two rules, are no panel.
     expect(faults(tinted.map((p) => ({ ...p, bands: [{ id: 7, plain: true }] })))).toEqual([]);
+  });
+
+  it("go red on a panel of questions cut by a page turn", () => {
+    const cut = [1, 2].map((no) => page({ no, bands: [{ id: 7, plain: false }] }));
+    expect(faults(cut).join("\n")).toContain("panel of questions over 2 pages");
+  });
+
+  it("let a full page end inside a sentence, and a bridge page be short", () => {
+    expect(faults([page({ midSentence: true, fill: 0.95 })])).toEqual([]);
+    const end = { last: true, closes: true, closed: true };
+    expect(faults([page({ ...end, fill: 0.24 })]).join()).toContain("filled 24 %");
+    expect(faults([page({ ...end, fill: 0.24, bridgePage: true })])).toEqual([]);
+    // A picture that gives all the sharpness it has is not asked to grow.
+    const small = { w: 242, h: 300, dots: 500 };
+    expect(faults([page({ plate: true, picture: small })])).toEqual([]);
+  });
+
+  it("go red on small or thin type on a night plate", () => {
+    const plate = { kind: "plate", no: 20, chapter: "a-chapter", foot: 700, words: 40 };
+    const said = (least: object) => faults([{ ...plate, least }]).join();
+    expect(said({ size: 11.5, light: 11.5 })).toContain("type of 8.6 pt on a night plate");
+    expect(said({ size: 13.4, light: 13.4 })).toContain("regular type of 10.1 pt");
+    expect(said({ size: 13.4, light: 99 })).toBe("");
   });
 
   it("go red on a crowded opener and on words too near the foot", () => {

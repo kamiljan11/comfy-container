@@ -649,7 +649,8 @@
       const no = pages.indexOf(p) + 1;
       p.no = no;
       const inside = p.html || `<div class="block">${p.body}</div>`;
-      const running = p.kind === "text" && !p.display;
+      // A picture alone on its page is a display page: the number stays, the head goes.
+      const running = p.kind === "text" && !p.display && !p.plate;
       const h = running ? (no % 2 ? p.head : bookTitle) : "";
       p.headText = h;
       const headHtml = h ? `<div class="head" aria-hidden="true">${T.esc(curly(h))}</div>` : "";
