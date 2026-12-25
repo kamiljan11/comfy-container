@@ -166,8 +166,8 @@ test('after a finished page "continue" opens the start of the next one', async (
 });
 
 for (const [lang, short, full] of [
-  ["pl", /Cała książka jest na tej stronie: 18 rozdziałów, około .+ czytania\./, /około .+ godz/],
-  ["en", /The whole book is on this site: 18 chapters, about .+ of reading\./, /about .+ h/],
+  ["pl", /Cała książka jest na tej stronie: 18 rozdziałów, około .+ czytania\./, /około .+\sgodz/],
+  ["en", /The whole book is on this site: 18 chapters, about .+ of reading\./, /about .+\sh/],
 ] as const)
   test(`before the first click it is said that the whole book is there (${lang})`, async ({
     page,

@@ -69,6 +69,7 @@ export function BookPage({ book }: { book: BookInfo }) {
           />
           <h2 id="files">{t.files}</h2>
           <Files book={book.key} />
+          <p className="rd-devices">{t.devices}</p>
         </section>
       </main>
     </div>

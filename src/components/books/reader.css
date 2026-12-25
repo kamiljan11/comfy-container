@@ -179,7 +179,7 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-top-home img {
   width: auto;
-  height: 28px;
+  height: 44px;
   filter: brightness(0) invert(0.9);
 }
 .rd .rd-top-t {
@@ -199,6 +199,11 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-top-t span + span {
   color: var(--on-night);
+}
+.rd-top-t span + span::first-letter,
+.rd-where span::first-letter,
+.rd-way-name::first-letter {
+  text-transform: uppercase;
 }
 .rd-top-menu svg,
 .rd-back-line svg,
@@ -223,7 +228,7 @@ html:has(.rd)::view-transition-new(*) {
 /* very large letters: home, the books and the menu stay whole */
 @media (max-width: 351px) {
   .rd-top-home img {
-    height: 22px;
+    height: 36px;
   }
 }
 @media (min-width: 900px) {
@@ -1236,7 +1241,7 @@ html:has(.rd)::view-transition-new(*) {
     display: none;
   }
   .rd-way-name {
-    display: inline;
+    display: block;
     max-width: 11rem;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2156,6 +2161,16 @@ html:has(.rd)::view-transition-new(*) {
   font-size: 0.875rem;
   text-decoration: none;
 }
+@media (min-width: 900px) {
+  /* the button to begin with stands on the first screen of a laptop */
+  .rd-front .rd-cover-img {
+    width: min(15rem, 23svh);
+    margin-bottom: 1.25rem;
+  }
+  .rd-front .rd-by {
+    margin-top: 0.75rem;
+  }
+}
 @media (min-width: 769px) {
   .rd-front .rd-cover {
     padding-top: calc(120px + 1.75rem);
@@ -2217,6 +2232,11 @@ html:has(.rd-front) body > .sf {
 }
 .rd-contents h2:not(:first-child) {
   margin-top: 3rem;
+}
+.rd-devices {
+  margin-top: 0.5rem;
+  color: var(--rd-soft);
+  text-wrap: pretty;
 }
 .rd-files {
   margin-top: 0.5rem;

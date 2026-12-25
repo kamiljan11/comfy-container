@@ -70,6 +70,8 @@ export interface ReaderCopy {
   epubFor: string;
   pdf: string;
   pdfFor: string;
+  /** Which file is for which device; the same words as on the shelf (src/routes/ksiazki.tsx). */
+  devices: string;
   search: string;
   searchFor: string;
   found: (n: number) => string;
@@ -95,10 +97,11 @@ const PARTS_PL = ["pierwsza", "druga", "trzecia", "czwarta", "piąta", "szósta"
 
 /** "1 godz. 15 min" / "1 h 15 min": from an hour up in quarters, a guess to the minute is no use. */
 function long(n: number, h: string): string {
-  if (n < 55) return `${n} min`;
+  // no-break spaces: a number does not leave its unit at the end of a line
+  if (n < 55) return `${n}\u00a0min`;
   const quarters = Math.round(n / 15) * 15;
   const rest = quarters % 60;
-  return `${Math.floor(quarters / 60)} ${h}${rest ? ` ${rest} min` : ""}`;
+  return `${Math.floor(quarters / 60)}\u00a0${h}${rest ? ` ${rest}\u00a0min` : ""}`;
 }
 
 export const READER_COPY: Record<Lang, ReaderCopy> = {
@@ -165,6 +168,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     epubFor: "for a phone or an e-reader",
     pdf: "PDF",
     pdfFor: "for a computer and print",
+    devices:
+      "The EPUB opens on phones and on PocketBook and Kobo readers; for a Kindle, use Amazon’s Send to Kindle. The PDF is for a computer and for print.",
     search: "Search",
     searchFor: "Find a word in the book",
     searching: "Searching…",
@@ -248,6 +253,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     epubFor: "na telefon albo czytnik",
     pdf: "PDF",
     pdfFor: "na komputer i do druku",
+    devices:
+      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a na Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
     search: "Szukaj",
     searchFor: "Znajdź słowo w książce (po angielsku)",
     searching: "Szukam…",

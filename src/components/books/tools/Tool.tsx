@@ -5,7 +5,7 @@ export const SIGNS = {
   contents: "M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11",
   bookmark: "M7 4h10v16l-5-4.2L7 20z",
   find: "M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5",
-  scroll: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14",
+  scroll: "M6 6l6 6 6-6M6 13l6 6 6-6",
   stop: "M8 6v12M16 6v12",
   more: "M5 12h.01M12 12h.01M19 12h.01",
 } as const;

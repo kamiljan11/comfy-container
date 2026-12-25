@@ -80,6 +80,7 @@ for (const [name, viewport] of [
         const back = (await page.locator(".rd-shelf").boundingBox())!;
         expect(back.y).toBeGreaterThanOrEqual(nav.y + nav.height - 1);
         await expect(page.locator(".rd-go")).toBeVisible();
+        await expect(page.getByText("na Kindle wyślesz go przez Send to Kindle")).toHaveCount(1);
       }
     });
 
