@@ -124,7 +124,7 @@
     "blocks": [
       {
         "kind": "p",
-        "text": "Consciousness has the capacity to expand, evolve, encompass, and recognize itself, remaining fluid in nature. As individual consciousness develops, it moves through various levels of perception and understanding, each revealing a deeper, more refined reality. This journey ultimately leads to reconnecting with the state of greater wholeness."
+        "text": "Consciousness has the capacity to expand, evolve, encompass, and recognise itself, remaining fluid in nature. As individual consciousness develops, it moves through various levels of perception and understanding, each revealing a deeper, more refined reality. This journey ultimately leads to reconnecting with the state of greater wholeness."
       }
     ]
   },
@@ -160,7 +160,7 @@
       },
       {
         "kind": "p",
-        "text": "The levels of consciousness are the attempt to organize patterns of the expanding stages of awareness."
+        "text": "The levels of consciousness are the attempt to organise patterns of the expanding stages of awareness."
       }
     ],
     "corrected": [
@@ -321,7 +321,7 @@
       },
       {
         "kind": "p",
-        "text": "Recognize distractions and either transform or eliminate them."
+        "text": "Recognise distractions and either transform or eliminate them."
       }
     ],
     "dropped": [
@@ -419,7 +419,7 @@
         "title": "REFLECTION",
         "items": [
           {
-            "text": "Do I lean toward the core qualities of the evolutionary mindset or the opposite end of the spectrum?"
+            "text": "Do I lean towards the core qualities of the evolutionary mindset or the opposite end of the spectrum?"
           }
         ]
       }
@@ -536,40 +536,6 @@
       {
         "kind": "list",
         "role": "plain",
-        "title": "HOW TO PRACTICE",
-        "items": [
-          {
-            "text": "Meditation"
-          },
-          {
-            "text": "Journaling & Reflection"
-          },
-          {
-            "text": "Gratitude"
-          },
-          {
-            "text": "Prayer"
-          },
-          {
-            "text": "Chanting & Recitations"
-          },
-          {
-            "text": "Breathwork"
-          },
-          {
-            "text": "Energy Practices"
-          },
-          {
-            "text": "Movement"
-          },
-          {
-            "text": "Ritual"
-          }
-        ]
-      },
-      {
-        "kind": "list",
-        "role": "plain",
         "title": "HOLISTIC FRAMEWORK",
         "items": [
           {
@@ -591,18 +557,12 @@
         "title": "REFLECTION",
         "items": [
           {
-            "text": "What is the quality of my day when I practice in the morning?"
+            "text": "What is the quality of my day when I practise in the morning?"
           },
           {
-            "text": "What is the quality of my evening, and sleep when I practice in the evening?"
+            "text": "What is the quality of my evening, and sleep when I practise in the evening?"
           }
         ]
-      }
-    ],
-    "kept": [
-      {
-        "title": "HOW TO PRACTICE",
-        "why": "one of the nine, Chanting & Recitations, stands only here; alone under this title it would say something else"
       }
     ],
     "corrected": [
@@ -621,6 +581,23 @@
       {
         "printed": "deepe connection",
         "correct": "deepen connection"
+      }
+    ],
+    "dropped": [
+      {
+        "title": "HOW TO PRACTICE",
+        "lines": [
+          "Meditation",
+          "Journaling & Reflection",
+          "Gratitude",
+          "Prayer",
+          "Chanting & Recitations",
+          "Breathwork",
+          "Energy Practices",
+          "Movement",
+          "Ritual"
+        ],
+        "why": "all nine stand in the chapter since Chanting & Recitations is in its list (Kamil 25.12, point 9.12)"
       }
     ]
   },
@@ -862,13 +839,13 @@
             "text": "Sense your Body’s Wisdom"
           },
           {
-            "text": "Recognize Emerging Patterns"
+            "text": "Recognise Emerging Patterns"
           },
           {
             "text": "Attend a Spiritual Festival"
           },
           {
-            "text": "Practice Mirror Gazing"
+            "text": "Practise Mirror Gazing"
           },
           {
             "text": "Connect with your Heart Space"
@@ -895,7 +872,7 @@
             "text": "Embrace Beginner’s Mind"
           },
           {
-            "text": "Practice Body Scanning"
+            "text": "Practise Body Scanning"
           },
           {
             "text": "Explore Sacred Sites"

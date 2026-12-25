@@ -1,41 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { BookErrorBoundary } from "../components/BookErrorBoundary";
+import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
-import { LookInside } from "../components/books/LookInside";
 import shelfCss from "../components/books/shelf.css?url";
 import { FlowWaves } from "../components/FlowWaves";
 import { usePageLang } from "../hooks/usePageLang";
 import { ssrLangFor } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
 import { FILES, READER_COPY } from "../lib/reader/copy";
-import { minutes, type BookKey } from "../lib/reader/pages";
+import { chapterCount, resumeAt, resumeLabel } from "../lib/reader/flow";
+import { minutes, type BookKey, type PageInfo } from "../lib/reader/pages";
 import { getShelf } from "../lib/reader/reader.functions";
-import { loadPlace, placeHash, type Place } from "../lib/reader/storage";
+import { loadPlace, type Place } from "../lib/reader/storage";
 import { pageMeta } from "../lib/seo";
 
 /**
  * /ksiazki: the two books (ADR 0019). "Read" opens the text reader, on a phone and on a computer;
- * the files are named by what they are for. The page-turning pictures of the printed pages (ADR 0005)
- * stay for wide screens and load only when somebody asks for them.
+ * the files are named by what they are for.
  */
-
-const BookFlip = lazy(() =>
-  import("../components/BookFlip")
-    .then((m) => ({ default: m.BookFlip }))
-    .catch((err: unknown) => {
-      console.error("[books] flipbook failed to load", err);
-      return { default: BookFlipUnavailable };
-    }),
-);
-
-function BookFlipUnavailable({ lang }: { lang: Lang }) {
-  return (
-    <p className="books-reader-error" role="status">
-      {COPY[lang].failed}
-    </p>
-  );
-}
 
 const BOOKS: { key: BookKey; title: string }[] = [
   { key: "short", title: "Simplified Practical Spirituality²" },
@@ -48,17 +29,11 @@ type Copy = {
   /** Which of the two is for whom. */
   forWhom: Record<BookKey, string>;
   startHere: string;
-  size: (edition: string, chapters: number, time: string) => string;
+  /** The edition and the language of the book. */
+  size: (edition: string) => string;
   read: string;
-  goOn: string;
   contents: string;
   take: string;
-  flip: string;
-  flipLead: string;
-  flipHint: string;
-  flipOpen: Record<BookKey, string>;
-  loading: string;
-  failed: string;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -69,19 +44,11 @@ const COPY: Record<Lang, Copy> = {
       short: "Na początek: najważniejsze myśli, praktyki i\u00a0pytania do przemyślenia.",
       full: "Do powolnej pracy: te same tematy szerzej, z większą liczbą ćwiczeń i\u00a0przykładów.",
     },
-    size: (edition, n, time) => `${edition} po angielsku: ${n} rozdziałów, ${time}`,
+    size: (edition) => `${edition}, po angielsku`,
     startHere: "Zacznij od tej",
     read: "Czytaj",
-    goOn: "Czytaj dalej",
     contents: "Spis treści",
     take: "Do pobrania",
-    flip: "Przejrzyj książkę strona po stronie",
-    flipLead:
-      "Tak wygląda książka w pliku PDF. To są obrazy stron; ten sam tekst do czytania otwiera „Czytaj” powyżej.",
-    flipHint: "Przewracaj strony kliknięciem albo strzałkami na klawiaturze.",
-    flipOpen: { short: "Pokaż wersję skróconą", full: "Pokaż pełny przewodnik" },
-    loading: "Wczytuję książkę…",
-    failed: "Podgląd stron nie wczytał się. Obie książki są do czytania i pobrania powyżej.",
   },
   en: {
     eyebrow: "BOOKS",
@@ -90,19 +57,11 @@ const COPY: Record<Lang, Copy> = {
       short: "For a first meeting: the main ideas, the practices and questions to think over.",
       full: "For working through slowly: the same subjects in depth, with more exercises and examples.",
     },
-    size: (edition, n, time) => `${edition} in English: ${n} chapters, ${time}`,
+    size: (edition) => `${edition}, in English`,
     startHere: "Start with this one",
     read: "Read",
-    goOn: "Continue reading",
     contents: "Contents",
     take: "Download",
-    flip: "Leaf through the book page by page",
-    flipLead:
-      "This is how the book looks in the PDF. These are pictures of the pages; “Read” above opens the same text for reading.",
-    flipHint: "Turn pages with a click or the arrow keys.",
-    flipOpen: { short: "Show the short version", full: "Show the complete guidebook" },
-    loading: "Loading the book…",
-    failed: "The page preview did not load. Both books can be read and downloaded above.",
   },
 };
 
@@ -159,8 +118,6 @@ function BooksPage() {
             <BookCard key={key} book={key} title={title} size={shelf[key]} lang={lang} />
           ))}
         </div>
-        <LookInside lang={lang} />
-        <Flip lang={lang} />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}
@@ -180,17 +137,17 @@ function BookCard({
 }: {
   book: BookKey;
   title: string;
-  size: { chapters: number; words: number; ids: string[] };
+  size: { words: number; pages: PageInfo[] };
   lang: Lang;
 }) {
   const c = COPY[lang];
   const t = READER_COPY[lang];
   const [place, setPlace] = useState<Place | null>(null);
   useEffect(() => {
-    const saved = loadPlace(book);
-    // a chapter renamed since then is no place to go back to
-    setPlace(saved && size.ids.includes(saved.id) ? saved : null);
-  }, [book, size]);
+    setPlace(loadPlace(book));
+  }, [book]);
+  const count = chapterCount(size.pages);
+  const to = resumeAt(size.pages, place);
 
   return (
     <article className="shelf-book">
@@ -203,18 +160,17 @@ function BookCard({
           <span lang="en">{title}</span>
         </h2>
         <p className="shelf-for">{c.forWhom[book]}</p>
-        <p className="shelf-size">
-          {c.size(c.editions[book], size.chapters, t.about(minutes(size.words)))}
-        </p>
+        <p className="shelf-size">{c.size(c.editions[book])}</p>
       </div>
       <div className="shelf-actions">
+        <p className="shelf-whole">{t.whole(count, t.about(minutes(size.words)))}</p>
         <Link
           className={book === "short" ? "btn-primary" : "btn-ghost"}
           to="/ksiazki/$book/$chapter"
-          params={{ book, chapter: place?.id ?? size.ids[0] }}
-          hash={placeHash(place)}
+          params={{ book, chapter: (to?.page ?? size.pages[0]).id }}
+          hash={to?.hash}
         >
-          {place ? `${c.goOn} · ${Math.round(place.share * 100)}%` : c.read}
+          {to ? resumeLabel(to, count, t) : c.read}
           <span className="shelf-hidden" lang="en">
             : {title}
           </span>
@@ -239,48 +195,5 @@ function BookCard({
         </li>
       </ul>
     </article>
-  );
-}
-
-/** Pictures of the printed pages. Hidden on narrow screens (shelf.css), where they were too small to
- *  read; nothing of it is fetched before a click. */
-function Flip({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
-  const [book, setBook] = useState<BookKey | null>(null);
-  return (
-    <section className="shelf-flip" aria-labelledby="shelf-flip-h">
-      <h2 className="books-reader-h" id="shelf-flip-h">
-        {c.flip}
-      </h2>
-      <p className="books-reader-hint" id="shelf-flip-hint">
-        {book ? c.flipHint : c.flipLead}
-      </p>
-      <div className="books-tabs" role="group" aria-labelledby="shelf-flip-h">
-        {BOOKS.map(({ key }) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={book === key}
-            className="books-tab"
-            onClick={() => setBook(key)}
-          >
-            {c.flipOpen[key]}
-          </button>
-        ))}
-      </div>
-      {book && (
-        <BookErrorBoundary key={book} book={book} fallback={<BookFlipUnavailable lang={lang} />}>
-          <Suspense
-            fallback={
-              <div className="books-reader-wait" role="status">
-                {c.loading}
-              </div>
-            }
-          >
-            <BookFlip book={book} title={c.editions[book]} lang={lang} hintId="shelf-flip-hint" />
-          </Suspense>
-        </BookErrorBoundary>
-      )}
-    </section>
   );
 }

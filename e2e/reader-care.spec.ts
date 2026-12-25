@@ -19,9 +19,12 @@ const ready = async (page: Page) => {
     .toContain("kjb-books-v1");
 };
 const openContents = async (page: Page) => {
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   return page.getByRole("dialog", { name: "Contents" });
 };
+
+/** The chapter being read; the next one may stand below it already. */
+const title = (page: Page) => page.locator("[data-here] h1");
 
 test.describe("without the net", () => {
   test("next, contents and search go on, and a reload opens the chapter again", async ({
@@ -40,10 +43,10 @@ test.describe("without the net", () => {
     await context.setOffline(true);
 
     await page.locator(".rd-next").click();
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
     let sheet = await openContents(page);
     await sheet.getByRole("link", { name: /Activation Sessions/ }).click();
-    await expect(page.locator("h1")).toHaveText("Activation Sessions");
+    await expect(title(page)).toHaveText("Activation Sessions");
     sheet = await openContents(page);
     await sheet.getByRole("searchbox").fill("breathing");
     await page.keyboard.press("Enter");
@@ -52,10 +55,10 @@ test.describe("without the net", () => {
     await expect(page.getByText("Something went wrong")).toHaveCount(0);
 
     await page.goto(SECOND);
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await expect(page.locator(".rd-body")).toBeVisible();
     await page.locator(".rd-next").click();
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
   });
 
   test("a chapter that is not here yet leaves the text alone and opens when the net is back", async ({
@@ -69,12 +72,12 @@ test.describe("without the net", () => {
     await context.setOffline(true);
     await page.locator(".rd-next").click();
     await expect(page.getByText(/^No connection\./)).toBeVisible();
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await expect(page.locator(".rd-body")).toBeVisible();
 
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
     await expect(page.getByText(/^No connection\./)).toHaveCount(0);
   });
 
@@ -90,10 +93,10 @@ test.describe("without the net", () => {
     await sheet.getByRole("link", { name: /Activation Sessions/ }).click();
     await expect(page.getByText(/^No connection\./)).toBeInViewport();
     await expect(sheet).toBeHidden();
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
-    await expect(page.locator("h1")).toHaveText("Activation Sessions");
+    await expect(title(page)).toHaveText("Activation Sessions");
   });
 
   test("whoever reads on is not taken away when the net is back", async ({ page, context }) => {
@@ -108,7 +111,7 @@ test.describe("without the net", () => {
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
     await page.waitForTimeout(1500);
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
   });
 });
 
@@ -207,8 +210,6 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
           // the text itself, not its box: a title in the middle runs out on both sides
           return [...root.querySelectorAll("*")].flatMap((el) => {
             if (!el.getClientRects().length || el.closest(".shelf-hidden, script")) return [];
-            // pictures to swipe through run out of the window on purpose
-            if (el.closest(".shelf-inside ul")) return [];
             return [...el.childNodes].flatMap((n) => {
               if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return [];
               const range = document.createRange();
@@ -230,7 +231,8 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
       const bar = await page
         .locator(".rd-bar")
         .evaluate((el) => el.getBoundingClientRect().height / innerHeight);
-      expect(bar, path).toBeLessThan(0.135);
+      // two lines on a phone since 25.12.2026: "Back" and "Next" are always at hand
+      expect(bar, path).toBeLessThan(0.155);
       await page.getByRole("button", { name: "Text and colours" }).click();
       expect(await cut(), `look, ${width} px`).toEqual([]);
       await page.keyboard.press("Escape");
@@ -339,7 +341,7 @@ test("the author's signs are seen everywhere and read out only where they say so
   await expect(page.locator(".rd-mark-think").first()).toBeVisible();
   await expect(page.getByRole("img", { name: "Think" })).toHaveCount(0);
   await page.goto("/ksiazki/full/what-is-the-essence-of-suffering");
-  await expect(page.getByRole("heading", { name: "Reflection", exact: true })).toHaveCount(6);
+  await expect(page.getByRole("heading", { name: "Reflection", exact: true })).toHaveCount(2);
   // here the author explains them
   await page.goto("/ksiazki/full/opening");
   await expect(page.getByRole("img", { name: "Think" }).first()).toBeAttached();
@@ -389,16 +391,6 @@ test("the page of the books: header, buttons, waves, sizes", async ({ page }) =>
     return document.elementFromPoint(r.left + 40, r.top + r.height / 2) !== el;
   });
   expect(covered).toBe(false);
-});
-
-test("the waves behind the books come to rest within five seconds", async ({ page }) => {
-  await page.goto("/ksiazki");
-  await expect(page.locator(".flow-wave")).toHaveCount(3);
-  await page.waitForTimeout(5000);
-  const running = await page
-    .locator(".flow-wave")
-    .evaluateAll((all) => all.flatMap((w) => w.getAnimations()).map((a) => a.playState));
-  expect(running.filter((s) => s === "running")).toEqual([]);
 });
 
 test("the page takes over the server's text without a change, in any mix of languages", async ({

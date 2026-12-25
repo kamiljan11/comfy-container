@@ -278,12 +278,13 @@ ${spine.map((id) => `<itemref idref="${id}"/>`).join("\n")}
 
 /** The cover is a picture of words: they are its description, and then the drawing. */
 function coverAlt(book, meta) {
+  const man =
+    "a man in a hat, drawn in white lines and seen from behind, goes with a lamp in his hand";
   const drawing = {
-    short: "a golden spiral that winds out from a light",
-    full: "a spiral of stars around a light",
+    short: `Under the title, ${man} into a dark square.`,
+    full: `Under the title, ${man} into a dark doorway.`,
   };
-  const { goals, from } = meta.coverWords;
-  return `The ${book.title}. ${book.edition}. ${goals.join(". ")}. ${meta.author}. ${from}. Under the title, ${drawing[book.key]}.`;
+  return `${book.title}. ${book.edition}. ${meta.author}. ${drawing[book.key]}`;
 }
 
 /** Contents in the old form, for e-readers from before EPUB 3. */

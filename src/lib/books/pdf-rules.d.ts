@@ -62,6 +62,9 @@ declare module "*/pdf/tags.mjs" {
 declare module "*/pdf/pdf-file.mjs" {
   export class PdfFile {
     constructor(bytes: Buffer);
+    get(value: unknown): unknown;
+    at(value: unknown, ...keys: string[]): unknown;
+    pages(): unknown[];
     write(): Buffer;
   }
 }

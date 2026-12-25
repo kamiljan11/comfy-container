@@ -427,19 +427,25 @@
       return p;
     };
 
-    // The cover, as scripts/books/plates/covers.mjs sets it. In the print file it is a file
-    // of its own, and the first leaf of the book is a quiet page of paper.
-    const c = meta.coverWords;
-    const goals = c.goals.map((t) => `<p>${t}</p>`).join("");
+    // The cover: its art, and over it the letters where scripts/books/cover/build.py put them. In
+    // the print file it is a file of its own, and the first leaf of the book is a quiet page of paper.
+    const line = (t) => {
+      const look = [
+        `left:${t.left}mm`,
+        `top:${t.middle}mm`,
+        `font-size:${t.size}mm`,
+        `letter-spacing:${t.track}em`,
+        `color:${t.color}`,
+        t.italic ? "font-style:italic" : "",
+      ];
+      return `<p style="${look.filter(Boolean).join(";")}">${T.esc(t.text)}</p>`;
+    };
     const cover = {
       kind: "cover",
       night: true,
       html:
         art(plateOf(meta.cover).url, 4242, 0) +
-        `<div class="front"><header><p class="first">${c.first}</p><p class="big">${c.second}</p>` +
-        `<p class="big">${c.third}</p><p class="edition">${c.edition}</p></header>` +
-        `<footer><div class="goals">${goals}</div><p class="author">${c.author}</p>` +
-        `<p class="from">${c.from}</p></footer></div>`,
+        `<div class="front">${data.letters.map(line).join("")}</div>`,
     };
     const print = mode === "print";
     pages.push(print ? { kind: "leaf", html: column(92 * MM, [orn("break")]).html } : cover);

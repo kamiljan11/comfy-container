@@ -27,7 +27,7 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
-.books-page :is(.books-tab, .books-reader-hint) {
+.books-page .books-reader-hint {
   font-size: 0.9375rem;
 }
 .books-page .books-reader-h {
@@ -64,14 +64,9 @@ html:has(.books-page) .nav-cta,
   top: 0;
   height: 150px;
 }
-/* the waves come to rest: nothing moves behind a text for longer than five seconds */
-.books-page .flow-wave {
-  animation: shelf-wave 4.5s ease-out 1 both;
-}
-@keyframes shelf-wave {
-  from {
-    transform: translateX(-9%);
-  }
+/* they flow by the rule of site.css; out of sight they wait (FlowWaves.tsx) */
+.flow-waves[data-rest] .flow-wave {
+  animation-play-state: paused;
 }
 @media (forced-colors: active) {
   .books-page :is(.btn-primary, .btn-ghost) {
@@ -130,10 +125,19 @@ html:has(.books-page) .nav-cta,
 .shelf-actions {
   grid-column: 1 / -1;
   display: flex;
-  /* "Continue reading · 45%" stays in one line; the contents go under it when both do not fit */
+  /* "Continue reading: chapter 3 of 18" stays in one line; the contents go under it when both do not fit */
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+}
+/* said before the first click: what opens is the book, not a sample of it */
+.shelf-whole {
+  flex: 1 0 100%;
+  margin-bottom: -4px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .shelf-actions .btn-primary,
 .shelf-actions .btn-ghost {
@@ -177,38 +181,6 @@ html:has(.books-page) .nav-cta,
 .shelf-author {
   margin-top: 56px;
 }
-/* pages to swipe through, for the screens where the page-turning view does not open */
-.shelf-inside {
-  margin-top: 56px;
-}
-.shelf-inside ul {
-  display: flex;
-  gap: 14px;
-  margin-inline: calc(50% - 50vw);
-  padding: 4px calc(50vw - 50%) 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(16px, calc(50vw - 450px));
-  list-style: none;
-}
-.shelf-inside li {
-  flex: 0 0 min(82%, 21rem);
-  scroll-snap-align: start;
-}
-.shelf-inside a {
-  display: block;
-  color: var(--text-2);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-.shelf-inside img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 10px;
-  border-radius: 2px;
-  outline: 1px solid rgba(226, 178, 91, 0.3);
-}
 /* large letters: the cover stands above its title, not beside it */
 .shelf {
   container: shelf / inline-size;
@@ -235,10 +207,6 @@ html:has(.books-page) .nav-cta,
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.shelf-flip {
-  display: none;
-  margin-top: 72px;
 }
 @media (min-width: 900px) {
   .shelf {
@@ -270,17 +238,20 @@ html:has(.books-page) .nav-cta,
     flex: 0 1 auto;
     padding-inline: 18px;
   }
-  .shelf-flip {
-    display: block;
-  }
-  .shelf-inside {
-    display: none;
-  }
   .books-page {
     padding-bottom: 80px;
   }
   .books-page .container {
     max-width: 1080px;
+  }
+  /* what stands above and below the two books stands in the middle, like them */
+  .shelf-head,
+  .shelf-author {
+    text-align: center;
+  }
+  .shelf-head :is(.shelf-lead, .shelf-facts),
+  .shelf-author .shelf-lead {
+    margin-inline: auto;
   }
   .shelf-head .svc-h1 {
     font-size: 2.6rem;

@@ -140,8 +140,9 @@ describe("what a screen reader says", () => {
     }
   });
   it("does not hear a sign that only decorates a name", () => {
-    const front = frontPage("Opening pages", pageOf(full, "opening"), ctx(full as Book));
-    expect(front).toMatch(/<svg class="sign" aria-hidden="true"[^>]*><\/svg> Engage in Deep/);
+    const names = ["One", "[[think]] Two", "Three"].map((text) => ({ text }));
+    const list = render([{ kind: "list", role: "words", items: names }], ctx(full as Book));
+    expect(list).toMatch(/<svg class="sign" aria-hidden="true"[^>]*><\/svg> Two/);
   });
   it("still names the sign where the author explains it", () => {
     expect(frontPage("Opening pages", pageOf(full, "opening"), ctx(full as Book))).toMatch(

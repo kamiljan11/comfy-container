@@ -1,7 +1,9 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, useRouterState } from "@tanstack/react-router";
+import { useState } from "react";
 import readerCss from "../components/books/reader.css?url";
 import { Reader } from "../components/books/Reader";
 import { Trouble } from "../components/books/Trouble";
+import { isStep } from "../components/books/step";
 import { pageName, READER_COPY, readerFonts } from "../lib/reader/copy";
 import { pageSummary } from "../lib/reader/pages";
 import { openPage } from "../lib/reader/held";
@@ -42,6 +44,13 @@ export const Route = createFileRoute("/ksiazki_/$book/$chapter")({
 
 function ChapterRoute() {
   const { book, page } = Route.useLoaderData();
-  // a new chapter starts with its own progress, bars and closed panels
-  return <Reader key={page.id} book={book} page={page} />;
+  const state = useRouterState({ select: (s) => s.location.state });
+  const [visit, setVisit] = useState({ chapter: page.id, book: book.key, n: 0 });
+  if (visit.chapter !== page.id || visit.book !== book.key) {
+    // read on into the next chapter: the page stays as it is, only its address is new
+    const n = isStep(state) ? visit.n : visit.n + 1;
+    setVisit({ chapter: page.id, book: book.key, n });
+  }
+  // a chapter opened by a link starts with its own progress, bars and closed panels
+  return <Reader key={visit.n} book={book} page={page} />;
 }

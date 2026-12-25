@@ -14,8 +14,10 @@ import type {
   ListRole,
   Part,
 } from "../../src/lib/books/model.ts";
-import { setTypographically } from "../../src/lib/books/typography.ts";
+import { eachText, setTypographically } from "../../src/lib/books/typography.ts";
 import * as T from "./book-tables.ts";
+import { british } from "./british.ts";
+import { FULL_DECIDED, SHORT_DECIDED, inNamedOrder } from "./decisions.ts";
 import { FULL_NOTES, FULL_SLIPS, SHORT_NOTES, SHORT_SLIPS, READ_NOTE, type Note } from "./slips.ts";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -72,15 +74,28 @@ export function applyChanges(lines: string[], changes: T.Change[]): string[] {
     .filter(Boolean);
 }
 
-export const DECISIONS: Record<Book["key"], T.Change[]> = {
+/** What he decided on 24.12.2026. */
+export const FIRST: Record<Book["key"], T.Change[]> = {
   short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS, ...SHORT_SLIPS],
   full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS, ...FULL_SLIPS],
 };
+/** And on 25.12.2026. */
+const SECOND = { short: SHORT_DECIDED, full: FULL_DECIDED };
+
+/** The lines of August as the book has them today; only the spelling (british.ts) comes later. */
+export function decide(key: Book["key"], august: string[]): string[] {
+  const lines = applyChanges(august, FIRST[key]);
+  return applyChanges(key === "full" ? inNamedOrder(lines) : lines, SECOND[key]);
+}
 
 /** A heading or caption of the tables, spelled as the book now spells it. */
 let spell = (s: string) => s;
 const speller = (changes: T.Change[]) => (s: string) =>
   changes.reduce((t, c) => t.split(c.before).join(c.after), s);
+
+/** The address of a chapter. It was given out on 24.12.2026 and stays when the title changes: links,
+ *  saved places and the search engines go on finding the page. */
+let address = (title: string) => slug(title);
 
 type Bullet = "dot" | "think" | "num";
 
@@ -476,7 +491,7 @@ function faq(lines: Line[]): Block[] {
 /** The warnings go behind the block they belong to; one that finds no place stops the builder. */
 export function withNotes(chapters: Chapter[], notes: Note[]): void {
   for (const { chapter, after, item, title, text } of notes) {
-    const blocks = chapters.find((c) => c.id === slug(spell(chapter)))?.blocks ?? [];
+    const blocks = chapters.find((c) => c.id === address(chapter))?.blocks ?? [];
     const has = (b: Block) => blockStrings(b).some((s) => s.includes(after));
     const at = blocks.findIndex(has);
     const found = blocks[at];
@@ -502,12 +517,13 @@ export function build(key: Book["key"], decided = true): Book {
   const short = key === "short";
   const specs = short ? T.SHORT_CHAPTERS : T.FULL_CHAPTERS;
   const august = applyEdits(sourceLines(key), short ? T.SHORT_EDITS : T.FULL_EDITS);
-  spell = decided ? speller(DECISIONS[key]) : (s) => s;
+  spell = decided ? speller([...FIRST[key], ...SECOND[key]]) : (s) => s;
+  address = decided ? (title) => slug(speller(FIRST[key])(title)) : slug;
   credited = (id) => ({
     ...(decided && T.WITH_PERMISSION.includes(id) ? { credit: T.PERMISSION } : {}),
     ...(decided && T.SOURCES[id] ? { source: T.SOURCES[id] } : {}),
   });
-  const lines = toLines(decided ? applyChanges(august, DECISIONS[key]) : august);
+  const lines = toLines(decided ? decide(key, august) : august);
 
   const front: Line[] = [];
   const back: Line[] = [];
@@ -549,7 +565,7 @@ export function build(key: Book["key"], decided = true): Book {
   let number = 0;
   const chapters: Chapter[] = raw.map(({ spec, part, lines: own }) => {
     const title = spell(spec.src);
-    const id = slug(title);
+    const id = address(spec.src);
     let blocks: Block[];
     if (spec.src === "Activation Sessions") blocks = practices(own);
     else if (spec.src === "The GuideBook's FAQ") blocks = faq(own);
@@ -585,7 +601,7 @@ export function build(key: Book["key"], decided = true): Book {
   if (!decided) return book;
   withNotes(chapters, short ? SHORT_NOTES : FULL_NOTES);
   for (const c of chapters) c.blocks = c.blocks.map(withoutCommas);
-  return setTypographically(book);
+  return setTypographically(eachText(book, british));
 }
 
 /** The heading of the full book that a short chapter points to, by its id of August. */

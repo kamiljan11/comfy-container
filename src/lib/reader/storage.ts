@@ -7,6 +7,8 @@ export const SIZE_STEPS = [0.85, 0.92, 1, 1.12, 1.25, 1.45, 1.7, 2] as const;
 export const THEMES = ["auto", "day", "sepia", "night"] as const;
 export const SPACINGS = ["tight", "normal", "loose"] as const;
 export const FACES = ["serif", "plain"] as const;
+/** The contents beside the text on a wide screen. */
+export const SIDES = ["on", "off"] as const;
 
 export interface Prefs {
   /** Index into SIZE_STEPS. */
@@ -14,9 +16,16 @@ export interface Prefs {
   theme: (typeof THEMES)[number];
   spacing: (typeof SPACINGS)[number];
   face: (typeof FACES)[number];
+  side: (typeof SIDES)[number];
 }
 
-export const DEFAULT_PREFS: Prefs = { size: 2, theme: "auto", spacing: "normal", face: "serif" };
+export const DEFAULT_PREFS: Prefs = {
+  size: 2,
+  theme: "auto",
+  spacing: "normal",
+  face: "serif",
+  side: "on",
+};
 
 export interface Place {
   /** Address of the chapter. */
@@ -55,6 +64,7 @@ export function parsePrefs(raw: string | null): Prefs {
     theme: oneOf(THEMES, v.theme, DEFAULT_PREFS.theme),
     spacing: oneOf(SPACINGS, v.spacing, DEFAULT_PREFS.spacing),
     face: oneOf(FACES, v.face, DEFAULT_PREFS.face),
+    side: oneOf(SIDES, v.side, DEFAULT_PREFS.side),
   };
 }
 
@@ -92,12 +102,13 @@ export function applyPrefs(p: Prefs, root: HTMLElement): void {
   root.dataset.theme = p.theme;
   root.dataset.spacing = p.spacing;
   root.dataset.face = p.face;
+  root.dataset.side = p.side;
   root.style.setProperty("--rd-scale", String(SIZE_STEPS[p.size]));
 }
 
 /** The same before the first paint, so a night reader never gets a white flash. Runs inline as the
  *  first child of that element, before any module; it copies only values parsePrefs would accept. */
-export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme))r.dataset.theme=p.theme;if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
+export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme))r.dataset.theme=p.theme;if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(${JSON.stringify(SIDES)}.includes(p.side))r.dataset.side=p.side;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
 
 /** Answers a tap on "Aa" that comes before the page's own script (up to 20 s on a slow phone): a line says
  *  that it is still loading, and the panel opens as soon as it can (Reader.tsx). Runs right after

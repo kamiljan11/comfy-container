@@ -1,14 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { FILES, READER_COPY } from "../../lib/reader/copy";
+import { chapterCount, resumeAt, resumeLabel } from "../../lib/reader/flow";
 import { BACK_ID, DISCLAIMER, minutes } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
-import { loadPlace, LOOK_SCRIPT, placeHash, type Place } from "../../lib/reader/storage";
+import { loadPlace, LOOK_SCRIPT, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
+import { useReadPages } from "./tools/useReadPages";
 
 /** Title page of one book: start or continue, the contents, the files to take away. */
 export function BookPage({ book }: { book: BookInfo }) {
@@ -24,18 +26,17 @@ export function BookPage({ book }: { book: BookInfo }) {
   }, [book]);
   useBrowserColour(prefs.theme);
   const first = book.pages[0];
+  const read = useReadPages(book.key);
   const words = book.pages.reduce((sum, p) => sum + p.words, 0);
 
   return (
-    <div className="rd" ref={root} suppressHydrationWarning>
+    <div className="rd rd-front" ref={root} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
-      <div className="rd-top">
-        <Link to="/ksiazki" activeOptions={{ exact: true }}>
-          <span aria-hidden="true">←</span> {t.shelf}
-        </Link>
-      </div>
       <main>
         <header className="rd-open rd-cover">
+          <Link className="rd-shelf" to="/ksiazki" activeOptions={{ exact: true }}>
+            <span aria-hidden="true">←</span> {t.shelf}
+          </Link>
           <CoverImage book={book.key} className="rd-cover-img" eager />
           <p className="rd-num" lang="en">
             {book.edition}
@@ -44,7 +45,7 @@ export function BookPage({ book }: { book: BookInfo }) {
             {book.title}
           </h1>
           <p className="rd-by">Kamil Jan</p>
-          <p className="rd-time">{t.about(minutes(words))}</p>
+          <p className="rd-time">{t.whole(chapterCount(book.pages), t.about(minutes(words)))}</p>
           <GoOn book={book} place={place} first={first.id} />
           <p className="rd-advice">
             {t.noAdvice}{" "}
@@ -63,21 +64,24 @@ export function BookPage({ book }: { book: BookInfo }) {
             book={book}
             t={t}
             deep
+            read={read}
             mark={place ? { id: place.id, label: t.stopped } : undefined}
           />
-          <h2>{t.files}</h2>
+          <h2 id="files">{t.files}</h2>
           <Files book={book.key} />
+          <p className="rd-devices">{t.devices}</p>
         </section>
       </main>
     </div>
   );
 }
 
-/** "Continue" at the paragraph where the reader stopped, or "Start" on the first visit. */
+/** "Continue" at the paragraph where the reader stopped or, after a finished page, at the next one, or "Start" on the first visit. */
 function GoOn({ book, place, first }: { book: BookInfo; place: Place | null; first: string }) {
   const [lang] = usePageLang();
   const t = READER_COPY[lang];
-  if (!place) {
+  const to = resumeAt(book.pages, place);
+  if (!place || !to) {
     return (
       <Link
         className="rd-go"
@@ -92,10 +96,10 @@ function GoOn({ book, place, first }: { book: BookInfo; place: Place | null; fir
     <Link
       className="rd-go"
       to="/ksiazki/$book/$chapter"
-      params={{ book: book.key, chapter: place.id }}
-      hash={placeHash(place)}
+      params={{ book: book.key, chapter: to.page.id }}
+      hash={to.hash}
     >
-      {t.goOn}
+      {resumeLabel(to, chapterCount(book.pages), t)}
       <small>{t.ofBook(Math.round(place.share * 100))}</small>
     </Link>
   );

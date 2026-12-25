@@ -29,16 +29,27 @@ export interface ReaderCopy {
   ofBook: (percent: number) => string;
   about: (n: number) => string;
   end: string;
-  next: string;
   previous: string;
   start: string;
   goOn: string;
   again: string;
+  /** "Continue" with the place it leads to (flow.ts, placeName). */
+  goOnTo: (place: string) => string;
+  chapterOf: (n: number, count: number) => string;
+  /** Pages without a number, in the middle of a line. */
+  toFront: string;
+  toBack: string;
+  /** In the bar, at the end of a chapter. */
+  nextUp: (place: string) => string;
+  /** Before the first click: nothing is a sample. `time` is `about(...)`. */
+  whole: (chapters: number, time: string) => string;
   stopped: string;
   /** On the title page of a book, before the text. */
   noAdvice: string;
   disclaimer: string;
   here: string;
+  /** In the contents, at a chapter that was read to its end. */
+  readDone: string;
   read: string;
   size: string;
   smaller: string;
@@ -59,6 +70,8 @@ export interface ReaderCopy {
   epubFor: string;
   pdf: string;
   pdfFor: string;
+  /** Which file is for which device; the same words as on the shelf (src/routes/ksiazki.tsx). */
+  devices: string;
   search: string;
   searchFor: string;
   found: (n: number) => string;
@@ -84,10 +97,11 @@ const PARTS_PL = ["pierwsza", "druga", "trzecia", "czwarta", "piąta", "szósta"
 
 /** "1 godz. 15 min" / "1 h 15 min": from an hour up in quarters, a guess to the minute is no use. */
 function long(n: number, h: string): string {
-  if (n < 55) return `${n} min`;
+  // no-break spaces: a number does not leave its unit at the end of a line
+  if (n < 55) return `${n}\u00a0min`;
   const quarters = Math.round(n / 15) * 15;
   const rest = quarters % 60;
-  return `${Math.floor(quarters / 60)} ${h}${rest ? ` ${rest} min` : ""}`;
+  return `${Math.floor(quarters / 60)}\u00a0${h}${rest ? ` ${rest}\u00a0min` : ""}`;
 }
 
 export const READER_COPY: Record<Lang, ReaderCopy> = {
@@ -120,15 +134,21 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     ofBook: (p) => `${p}% of the book`,
     about: (n) => `about ${long(n, "h")} of reading`,
     end: "End of the chapter",
-    next: "Next",
     previous: "Previous",
     start: "Start reading",
-    goOn: "Continue where you stopped",
+    goOn: "Continue reading",
     again: "Read again from the start",
+    goOnTo: (place) => `Continue reading: ${place}`,
+    chapterOf: (n, count) => `chapter ${n} of ${count}`,
+    toFront: "the opening pages",
+    toBack: "the end of the book",
+    nextUp: (place) => `Next: ${place}`,
+    whole: (n, time) => `The whole book is on this site: ${n} chapters, ${time}.`,
     stopped: "You stopped here",
     noAdvice: "This book is not medical or psychological advice.",
     disclaimer: "Disclaimer",
     here: "You are here",
+    readDone: "read",
     read: "Read",
     size: "Text size",
     smaller: "Smaller text",
@@ -148,6 +168,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     epubFor: "for a phone or an e-reader",
     pdf: "PDF",
     pdfFor: "for a computer and print",
+    devices:
+      "The EPUB opens on phones and on PocketBook and Kobo readers; for a Kindle, use Amazon’s Send to Kindle. The PDF is for a computer and for print.",
     search: "Search",
     searchFor: "Find a word in the book",
     searching: "Searching…",
@@ -196,15 +218,21 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     ofBook: (p) => `${p}% książki`,
     about: (n) => `około ${long(n, "godz.")} czytania`,
     end: "Koniec rozdziału",
-    next: "Następny",
     previous: "Poprzedni",
     start: "Zacznij czytać",
     goOn: "Czytaj dalej",
     again: "Czytaj jeszcze raz od początku",
+    goOnTo: (place) => `Czytaj dalej: ${place}`,
+    chapterOf: (n, count) => `rozdział ${n} z ${count}`,
+    toFront: "strony początkowe",
+    toBack: "koniec książki",
+    nextUp: (place) => `Dalej: ${place}`,
+    whole: (n, time) => `Cała książka jest na tej stronie: ${n} rozdziałów, ${time}.`,
     stopped: "Ostatnio tutaj",
     noAdvice: "Ta książka nie jest poradą medyczną ani psychologiczną.",
     disclaimer: "Zastrzeżenie (po angielsku)",
     here: "Jesteś tutaj",
+    readDone: "przeczytane",
     read: "Czytaj",
     size: "Wielkość tekstu",
     smaller: "Mniejszy tekst",
@@ -225,6 +253,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     epubFor: "na telefon albo czytnik",
     pdf: "PDF",
     pdfFor: "na komputer i do druku",
+    devices:
+      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a na Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
     search: "Szukaj",
     searchFor: "Znajdź słowo w książce (po angielsku)",
     searching: "Szukam…",

@@ -1,4 +1,5 @@
 import type { BookKey } from "../../lib/reader/pages";
+import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   bookShare,
@@ -16,6 +17,7 @@ import {
   savePrefs,
   type Prefs,
 } from "../../lib/reader/storage";
+import { markRead } from "../../lib/reader/readPages";
 import { HAND, useBrowserLayoutEffect } from "./arrival";
 
 /** Blocks carry the ids b1, b2, ...; one whose top is above this line is being read. */
@@ -24,7 +26,7 @@ const SAVE_EVERY_MS = 600;
 /** A finger wobbles; the bar reacts only to a real move. */
 const BAR_MOVE_PX = 28;
 
-function currentBlock(body: HTMLElement): number {
+export function currentBlock(body: HTMLElement): number {
   let n = 0;
   for (const el of body.children) {
     if (el.getBoundingClientRect().top > READING_LINE) break;
@@ -82,11 +84,12 @@ export function useReading(
   page: ReaderPage,
   pages: PageInfo[],
 ) {
-  const [state, setState] = useState({ percent: 0, left: minutes(page.words) });
+  const [state, setState] = useState({ percent: 0, left: minutes(page.words), leftBook: 0 });
   const [bars, setBars] = useState(true);
   const line = useRef<HTMLDivElement>(null);
   /** Where the scroll last changed its direction. */
   const turn = useRef(0);
+  const router = useRouter();
   /** The text also moves without a person: on arriving at a paragraph, when the faces load. That must
    *  not take the bar away, least of all right after a tap that asked for it. */
   const byHand = useRef(false);
@@ -102,8 +105,10 @@ export function useReading(
     let frame = 0;
     let timer = 0;
     let last = window.scrollY;
-    const hand = () => {
-      byHand.current = true;
+    let begun = false;
+    const hand = (e: Event) => {
+      // a hand on the bar itself (the line of progress) must not send the bar away
+      byHand.current = !(e.target instanceof Element && e.target.closest(".rd-bar"));
     };
 
     const measure = () => {
@@ -112,23 +117,36 @@ export function useReading(
       return { within, share: bookShare(pages, page.id, within) };
     };
     const save = () => {
+      clearTimeout(timer);
       timer = 0;
       const block = currentBlock(el);
       // looking into a chapter from the contents does not lose the place in another one
-      if (block === 0) return;
+      if (block === 0 || !el.isConnected) return;
       savePlace(book, { id: page.id, title: page.title, block, share: measure().share });
     };
     const update = () => {
       frame = 0;
+      if (!el.isConnected) return;
       const { within, share } = measure();
       line.current?.style.setProperty("transform", `scaleX(${within})`);
       const percent = Math.round(share * 100);
+      // a chapter opened by a link stands for a moment at the height of the one before it
+      if (within < 1) begun = true;
+      else if (begun) markRead(book, [page.id]);
       const left = within >= 1 ? 0 : minutes(page.words * (1 - within));
-      setState((s) => (s.percent === percent && s.left === left ? s : { percent, left }));
+      const words = pages.reduce((sum, p) => sum + p.words, 0);
+      const leftBook = minutes(words * (1 - share));
+      setState((s) =>
+        s.percent === percent && s.left === left && s.leftBook === leftBook
+          ? s
+          : { percent, left, leftBook },
+      );
 
       const y = window.scrollY;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
       last = y;
+      // among pages only a tap in the middle hides the bars
+      if (el.closest<HTMLElement>(".rd")?.dataset.paged !== undefined) return;
       if (y < 40) setBars(true);
       else if (byHand.current && Math.abs(y - turn.current) > BAR_MOVE_PX)
         setBars(y < turn.current);
@@ -151,9 +169,12 @@ export function useReading(
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("pagehide", onHide);
+    // a link tapped right after the last line: the place must not stay a moment behind
+    const off = router.subscribe("onBeforeNavigate", onHide);
     // a phone on a slow net: he may have scrolled before this code was there to hear it
     if (window.scrollY > 0) timer ||= window.setTimeout(save, SAVE_EVERY_MS);
     return () => {
+      off();
       HAND.forEach((e) => window.removeEventListener(e, hand));
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -161,7 +182,7 @@ export function useReading(
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [body, book, page, pages]);
+  }, [body, book, page, pages, router]);
 
   /** The paragraph being read. */
   const current = useCallback((): HTMLElement | undefined => {
