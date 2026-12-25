@@ -83,7 +83,7 @@ export function useReading(
   page: ReaderPage,
   pages: PageInfo[],
 ) {
-  const [state, setState] = useState({ percent: 0, left: minutes(page.words) });
+  const [state, setState] = useState({ percent: 0, left: minutes(page.words), leftBook: 0 });
   const [bars, setBars] = useState(true);
   const line = useRef<HTMLDivElement>(null);
   /** Where the scroll last changed its direction. */
@@ -127,7 +127,13 @@ export function useReading(
       line.current?.style.setProperty("transform", `scaleX(${within})`);
       const percent = Math.round(share * 100);
       const left = within >= 1 ? 0 : minutes(page.words * (1 - within));
-      setState((s) => (s.percent === percent && s.left === left ? s : { percent, left }));
+      const words = pages.reduce((sum, p) => sum + p.words, 0);
+      const leftBook = minutes(words * (1 - share));
+      setState((s) =>
+        s.percent === percent && s.left === left && s.leftBook === leftBook
+          ? s
+          : { percent, left, leftBook },
+      );
 
       const y = window.scrollY;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;

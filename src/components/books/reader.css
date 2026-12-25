@@ -85,6 +85,8 @@ html:has(.rd)::view-transition-new(*) {
   --rd-face: var(--face-text);
   --rd-side: max(1.375rem, env(safe-area-inset-left));
   --rd-gap: calc(var(--rd-text) * 0.95);
+  /* the bar: 44 px for a thumb and the line above it; an eighth of the window however large the letters */
+  --rd-bar: calc(44px + min(1.5rem, 34px));
   /* night ground of openers: the same in every theme, like the plates in the printed book */
   --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
   --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
@@ -93,6 +95,11 @@ html:has(.rd)::view-transition-new(*) {
   line-height: 1.5;
   overflow-wrap: break-word;
   font-variant-numeric: lining-nums;
+}
+@media (min-width: 640px) {
+  .rd {
+    --rd-bar: 52px;
+  }
 }
 .rd[data-spacing="tight"] {
   --rd-lead: 1.42;
@@ -942,8 +949,7 @@ html:has(.rd)::view-transition-new(*) {
   justify-content: space-between;
   gap: 0.5rem;
   box-sizing: content-box;
-  /* about an eighth of the window at most, however large the letters are; 44 px for a thumb */
-  height: clamp(44px, 12.5dvh, 52px);
+  height: var(--rd-bar);
   padding: 0 0.5rem env(safe-area-inset-bottom);
   container: rd-bar / inline-size;
   background: var(--rd-bg);
@@ -965,9 +971,11 @@ html:has(.rd)::view-transition-new(*) {
 .rd-tool {
   display: grid;
   place-items: center;
+  align-content: center;
   flex: none;
-  width: 52px;
-  height: 100%;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--rd-fg);
@@ -985,26 +993,107 @@ html:has(.rd)::view-transition-new(*) {
   stroke-width: 1.7;
   stroke-linecap: round;
 }
-.rd-tool-look {
+.rd-tool-look,
+.rd-tool-size {
   font-family: var(--face-text);
   font-size: min(1.25rem, 30px);
+  line-height: 1.1;
+}
+.rd-tool-size {
+  font-size: min(1rem, 20px);
+}
+.rd-tool-larger {
+  font-size: min(1.25rem, 24px);
+}
+.rd-tool[aria-disabled="true"] {
+  color: var(--rd-soft);
+}
+.rd-tool .rd-sign-more {
+  stroke-width: 3.2;
+}
+/* on a computer every sign has its word under it */
+.rd-word {
+  display: none;
+  font-family: var(--face-text);
+  font-size: min(0.75rem, 15px);
+  font-weight: 400;
+  line-height: 1.2;
 }
 .rd-where {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
   color: var(--rd-soft);
   font-size: 0.8125rem;
   line-height: 1.35;
   text-align: center;
 }
+.rd-where span {
+  max-width: 100%;
+}
 .rd-where span:first-child {
+  overflow: hidden;
   color: var(--rd-fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* a phone: where one is stands in a line of its own above the tools */
+@media (max-width: 639px) {
+  .rd-bar {
+    flex-wrap: wrap;
+    align-content: flex-end;
+    row-gap: 0;
+    column-gap: 0;
+  }
+  .rd-where {
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    order: -1;
+    height: calc(var(--rd-bar) - 44px);
+    white-space: nowrap;
+  }
+  .rd-where span + span::before {
+    content: "·";
+    margin-inline: 0.4em;
+  }
+}
+/* the search stands in the contents too; it leaves a bar that is too narrow for eight thumbs */
+@media (max-width: 351px) {
+  .rd-tool-find {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .rd-bar:has(.rd-tool-guru) .rd-tool-find {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .rd-bar {
+    padding-inline: 1.25rem;
+  }
+  .rd-tool {
+    min-width: 4rem;
+    height: 100%;
+  }
+  .rd-tool-size {
+    min-width: 2.75rem;
+  }
+  .rd-word {
+    display: block;
+  }
 }
 /* large letters: one line is left, how much of the book is read */
 @container rd-bar (max-width: 18rem) {
   .rd-where span:first-child {
     display: none;
+  }
+  .rd-where span + span::before {
+    content: none;
   }
   .rd-where {
     font-size: min(0.8125rem, 26px);
@@ -1016,7 +1105,7 @@ html:has(.rd)::view-transition-new(*) {
   position: fixed;
   z-index: 19;
   right: 0;
-  bottom: calc(clamp(44px, 12.5dvh, 52px) + env(safe-area-inset-bottom));
+  bottom: calc(var(--rd-bar) + env(safe-area-inset-bottom));
   left: 0;
   max-width: 38rem;
   max-height: 40dvh;
@@ -1032,6 +1121,52 @@ html:has(.rd)::view-transition-new(*) {
 .rd-early {
   display: none;
 }
+/* what a tool did, and the hint of the first visit: a card above the bar */
+.rd-notice {
+  position: fixed;
+  z-index: 19;
+  right: 0.75rem;
+  bottom: calc(var(--rd-bar) + 0.75rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  max-width: 34rem;
+  max-height: 60dvh;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--rd-accent);
+  border-radius: 0.25rem;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.rd-notice p {
+  padding-block: 0.25rem;
+}
+.rd-notice button {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--rd-link);
+  font: inherit;
+  font-weight: 600;
+}
+.rd-hint {
+  flex-wrap: wrap;
+}
+.rd-hint p {
+  flex: 1 1 14rem;
+}
+.rd-hint button {
+  margin-left: auto;
+}
 .rd[data-wait] .rd-early {
   display: inline;
 }
@@ -1040,15 +1175,24 @@ html:has(.rd)::view-transition-new(*) {
   padding: 0;
   border: 0;
 }
+@media (min-width: 900px) {
+  /* here the bar never hides */
+  .rd-hint span {
+    display: none;
+  }
+}
 @media (max-width: 899px) {
   /* only the progress line stays while reading; scrolling back or a tap on the text brings the bar */
-  .rd[data-bars="off"] .rd-bar:not(:focus-within) {
+  .rd[data-bars="off"] .rd-bar:not(:has(:focus-visible)) {
     transform: translateY(calc(100% - 1px));
   }
 }
 /* a window so low that even a small bar would eat the text (page zoom of 400 %): it stands after the
    chapter instead of over it */
 @media (max-height: 300px) {
+  .rd-hint {
+    display: none;
+  }
   .rd-bar,
   .rd-net {
     position: static;
@@ -1282,6 +1426,44 @@ html:has(.rd)::view-transition-new(*) {
 .rd-hits mark {
   background: color-mix(in srgb, var(--gold-line) 34%, var(--rd-bg));
   color: inherit;
+}
+
+/* more tools */
+.rd-more ul {
+  list-style: none;
+}
+.rd-more > ul {
+  margin-block: 0.25rem 1.25rem;
+}
+.rd-more > ul > li {
+  border-top: 1px solid var(--rd-line);
+}
+.rd-more > ul > li:last-child {
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-more > ul :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--rd-fg);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+.rd-more-left {
+  padding-block: 0.25rem 0.5rem;
+  color: var(--rd-soft);
+}
+.rd-more h3 {
+  font-family: var(--face-display);
+  font-size: min(1.25rem, 11vw);
+  font-weight: 600;
 }
 
 /* text and colours */

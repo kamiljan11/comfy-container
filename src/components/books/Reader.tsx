@@ -4,6 +4,7 @@ import { pageName, READER_COPY } from "../../lib/reader/copy";
 import { nameInBar } from "../../lib/reader/flow";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
+import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
 import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
 import { Chapter } from "./Chapter";
 import { Contents } from "./Contents";
@@ -17,22 +18,29 @@ import { useFlow } from "./useFlow";
 import { useKeptBook } from "./useKeptBook";
 import { shownSize, useLook, useReading } from "./useReading";
 import { useSteadyLinks } from "./useSteadyLinks";
+import { BarEnd, BarStart } from "./tools/BarTools";
+import { Hint } from "./tools/Hint";
+import { NoticeLine } from "./tools/Notice";
+import { useHint } from "./tools/useHint";
+import { useLoaded } from "./tools/useLoaded";
+import { useNotice } from "./tools/useNotice";
 
 /** The book to read: chapters that follow each other while one scrolls, tools at the thumb, nothing that
  *  turns by accident. Without JavaScript the text, the contents link and next/previous still work. */
 export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const [lang, toggleLang] = usePageLang();
   const t = READER_COPY[lang];
+  const w = TOOLS_COPY[lang];
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [prefs, setPrefs] = useLook(root, body);
-  const { percent, left, bars, toggleBars, line, current } = useReading(
+  const { percent, left, leftBook, bars, toggleBars, line, current } = useReading(
     body,
     book.key,
     page,
     book.pages,
   );
-  const [sheet, setSheet] = useState<"contents" | "look" | null>(null);
+  const [sheet, setSheet] = useState<"contents" | "look" | "more" | null>(null);
   const closeSheet = () => setSheet(null);
   const [shown, setShown] = useState<number>();
   useEffect(() => {
@@ -41,6 +49,13 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   }, [sheet, prefs]);
   const next = book.pages[book.pages.findIndex((p) => p.id === page.id) + 1];
   const { open, entered } = useFlow(root, book, page);
+  const { notice, say } = useNotice();
+  const { hint, away } = useHint();
+  const notLoaded = () => {
+    setSheet(null);
+    say({ text: w.notLoaded });
+  };
+  const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
   useArrival(root, current);
   useKeptBook(book.key, page, next?.id);
@@ -67,6 +82,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // the reader wants it in a new tab
     e.preventDefault();
     setSheet("contents");
+  };
+
+  const openSearch = () => {
+    setSheet("contents");
+    // the panel gives the focus to its first button; whoever came to search wants the field
+    requestAnimationFrame(() => {
+      root.current?.querySelector<HTMLElement>(".rd-search input")?.focus();
+    });
   };
 
   return (
@@ -107,7 +130,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         <span className="rd-early">{t.early}</span>
         <span>{net === "none" ? t.noNet : net === "opening" ? t.opening : ""}</span>
       </p>
-      <div className="rd-bar" role="group" aria-label={t.bar}>
+      {hint && !notice && <Hint w={w} onAway={away} />}
+      <NoticeLine notice={notice} say={say} />
+      <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
         <div className="rd-line" aria-hidden="true">
           <div ref={line} />
         </div>
@@ -123,7 +148,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11" />
           </svg>
+          <span className="rd-word">{w.contents}</span>
         </Link>
+        <BarStart w={w} onFind={openSearch} />
         <p className="rd-where">
           <span>{left > 0 ? t.left(left) : next ? t.nextUp(nameInBar(next, t)) : t.endMark}</span>
           <span>{t.ofBook(percent)}</span>
@@ -136,7 +163,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           onClick={() => setSheet("look")}
         >
           <span aria-hidden="true">Aa</span>
+          <span className="rd-word">{w.look}</span>
         </button>
+        <BarEnd w={w} prefs={prefs} onPrefs={setPrefs} say={say} onMore={() => setSheet("more")} />
       </div>
       <Sheet
         name="contents"
@@ -163,6 +192,15 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           onChange={setPrefs}
           onLanguage={toggleLang}
         />
+      </Sheet>
+      <Sheet
+        name="more"
+        open={sheet === "more"}
+        title={w.more.name}
+        close={t.close}
+        onClose={closeSheet}
+      >
+        {more && <more.MorePanel book={book} t={t} w={w} leftBook={t.about(leftBook)} />}
       </Sheet>
     </div>
   );
