@@ -72,7 +72,7 @@ function AreasIndex() {
           <p className="svc-lead">{c.lead}</p>
         </header>
 
-        <div className="svc-index-grid">
+        <div className="svc-index-grid fill-rows">
           {list.map((a, i) => (
             <Link
               key={a.slug}

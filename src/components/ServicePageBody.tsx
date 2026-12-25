@@ -562,7 +562,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               <p className="sl-sec-lead">{s.answerLead}</p>
             </div>
 
-            <ol className="sl-flow">
+            <ol className="sl-flow fill-rows">
               {s.points.map((p, i) => (
                 <li key={`${String(i)}-${p.title}`} className="sl-step" data-sl-reveal>
                   <span className="sl-step-badge" aria-hidden="true">

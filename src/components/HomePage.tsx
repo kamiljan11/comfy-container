@@ -308,50 +308,37 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
       )}
 
       {!isOffer && (
-        <header className="omnie-head">
-          <div className="container">
-            <p className="hero-eyebrow">{t.hero.eyebrow}</p>
-            <h1 className="omnie-h1">Kamil Jan</h1>
-            <div className="hero-stats">
-              <StatCounter value={6} suffix="+" label={t.stats[0]} />
-              <StatCounter value={12} suffix="+" label={t.about.meta[0]} />
-            </div>
-          </div>
-        </header>
-      )}
-
-      {!isOffer && (
-        <>
-          {/* ── About ── */}
-          <section className="about" id="about">
-            <div className="container">
-              <span className="section-label">{t.about.label}</span>
-              <div className="about-grid">
-                <div className="about-inner">
-                  <p className="about-p">
-                    {t.about.p1a}
-                    <strong>{t.about.p1b}</strong>
-                    {t.about.p1c}
-                    <strong>{t.about.p1d}</strong>
-                    {t.about.p1e}
-                  </p>
-                </div>
-                <div className="about-photo-wrap">
-                  <div className="about-photo">
-                    <img
-                      src="/kamil-suit.webp"
-                      alt="Kamil Jan"
-                      loading="lazy"
-                      decoding="async"
-                      width="675"
-                      height="900"
-                    />
-                  </div>
-                </div>
+        /* ── Who he is: name, figures and words on one side, the photo on the other ── */
+        <section className="about" id="about">
+          <div className="container about-grid">
+            <header className="omnie-head">
+              <p className="hero-eyebrow">{t.hero.eyebrow}</p>
+              <h1 className="omnie-h1">Kamil Jan</h1>
+              <div className="hero-stats">
+                <StatCounter value={6} suffix="+" label={t.stats[0]} />
+                <StatCounter value={12} suffix="+" label={t.about.meta[0]} />
               </div>
+            </header>
+            <span className="section-label">{t.about.label}</span>
+            <div className="about-photo">
+              <img
+                src="/kamil-suit.webp"
+                alt="Kamil Jan"
+                loading="lazy"
+                decoding="async"
+                width="675"
+                height="900"
+              />
             </div>
-          </section>
-        </>
+            <p className="about-p">
+              {t.about.p1a}
+              <strong>{t.about.p1b}</strong>
+              {t.about.p1c}
+              <strong>{t.about.p1d}</strong>
+              {t.about.p1e}
+            </p>
+          </div>
+        </section>
       )}
 
       {!isOffer && (

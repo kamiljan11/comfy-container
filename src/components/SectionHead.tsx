@@ -28,8 +28,12 @@ export function SectionHead({
         <i />
       </div>
       <p className="axis-label">{label}</p>
-      {title && <h2 className="offer-title">{title}</h2>}
-      {lead && <p className="offer-lead">{lead}</p>}
+      {title && (
+        <div className="offer-head">
+          <h2 className="offer-title">{title}</h2>
+          {lead && <p className="offer-lead">{lead}</p>}
+        </div>
+      )}
     </>
   );
 }
