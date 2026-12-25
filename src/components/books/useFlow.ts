@@ -10,6 +10,8 @@ import { endSteps, isStep, newStep } from "./step";
 
 /** The text rests when nothing has moved for this long; only then chapters above it are taken out. */
 const RESTS_MS = 400;
+/** The router says when it has opened a page; if it does not, the reader goes on after this. */
+const SETTLES_MS = 1500;
 /** The next chapter is fetched this many windows before the end of the text, and set below it one window
  *  before. */
 const FETCH_AHEAD = 4;
@@ -101,6 +103,14 @@ export function useFlow(
         viewTransition: false,
       });
     };
+    /** The router puts a page it has opened at its top or at its old height once. Until then nothing may be
+     *  set above it: the chapter before would stand there instead. */
+    let settled = false;
+    const settledNow = () => {
+      settled = true;
+      frame ||= requestAnimationFrame(look);
+    };
+    const patience = window.setTimeout(settledNow, SETTLES_MS);
     /** Page by page (usePages.ts): the chapters on both sides stand ready, in their order. */
     const lookAround = (el: HTMLElement) => {
       const shown = now.current.open;
@@ -123,7 +133,7 @@ export function useFlow(
       frame = 0;
       const el = root.current;
       if (!el || gone) return;
-      if (el.dataset.paged !== undefined) return lookAround(el);
+      if (el.dataset.paged !== undefined) return settled ? lookAround(el) : undefined;
       // scrolled by itself the text never rests (AutoScroll.tsx): chapters behind it go all the same
       if (el.dataset.auto !== undefined) settle();
       const { at: here, open: shown } = now.current;
@@ -178,6 +188,7 @@ export function useFlow(
       return true;
     };
     const offs = [
+      router.subscribe("onRendered", settledNow),
       router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
         // a link or "back" ends the flow: the same address reached again is a page of its own
         if (isStep(toLocation.state)) return;
@@ -193,6 +204,7 @@ export function useFlow(
       gone = true;
       cancelAnimationFrame(frame);
       clearTimeout(rest);
+      clearTimeout(patience);
       offs.forEach((off) => off());
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

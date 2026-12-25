@@ -36,9 +36,9 @@ for (const width of [1366, 1536, 1920])
   test(`every page of the books stands in the middle at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: Math.round(width / 1.78) });
     for (const [path, scopes] of [
-      ["/ksiazki", [".shelf-head", ".shelf"]],
-      ["/ksiazki/short", [".rd-cover"]],
-      ["/ksiazki/full", [".rd-cover"]],
+      ["/ksiazki", [".shelf-head", ".shelf", ".shelf-inside", ".shelf-author"]],
+      ["/ksiazki/short", [".rd-cover", ".rd-contents"]],
+      ["/ksiazki/full", [".rd-cover", ".rd-contents"]],
       ["/ksiazki/short/opening", [".rd-body"]],
       ["/ksiazki/short/what-is-spirituality", [".rd-open", ".rd-body"]],
       ["/ksiazki/short/what-is-the-essence-of-suffering", [".rd-open"]],
@@ -49,7 +49,13 @@ for (const width of [1366, 1536, 1920])
       await page.goto(`${path}?lang=pl`);
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
+      // the contents beside the text come with the script; their room is kept from the first paint on
+      if (/short\/|full\//.test(path)) await expect(page.locator(".rd-side-toc")).toBeVisible();
       for (const scope of scopes) {
+        await page
+          .locator(scope)
+          .first()
+          .evaluate((el) => el.scrollIntoView({ block: "nearest", behavior: "instant" }));
         const { left, right } = await sides(page, scope);
         expect(
           Math.abs(left - right),
