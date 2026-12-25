@@ -8,8 +8,8 @@ const LOADED_WITH =
     ? undefined
     : { lang: new URLSearchParams(window.location.search).get("lang") };
 
-/** useLang for what stands on every page and for the books: the server renders the language of the page,
- *  on the books the one in the address, so an English reader never sees Polish buttons first. */
+/** useLang for every page and what stands around it: the server renders the language of the page, or the
+ *  one in the address where that counts (ssrLangFor), so an English reader never sees Polish first. */
 export function usePageLang() {
   const ssr = useRouterState({
     select: (s) => ssrLangFor(s.location.pathname, LOADED_WITH ?? s.location.search),

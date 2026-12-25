@@ -2,7 +2,8 @@ import { createContext, useContext } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import type { Block } from "../data/posts";
 import { loadPost } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
@@ -15,13 +16,13 @@ import {
 } from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
 import { shareImage } from "../lib/postPictures";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 import { YouTubeFacade } from "../components/YouTubeFacade";
 
 /**
  * One blog post. The server hands it over when its day has come (src/server/blog.server.ts) and
- * answers 404 until then; this file only lays it out. Meta is Polish on the server (the blog's
- * default language), the body follows the language toggle like every other page.
+ * answers 404 until then; this file only lays it out. Meta and body are in the language of
+ * the address on the server, Polish without one, and follow the toggle like every other page.
  */
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -29,9 +30,10 @@ export const Route = createFileRoute("/blog/$slug")({
     post: await loadPost({ data: params.slug }),
     filmOut: isFreeFilmOut(Date.now()),
   }),
-  head: ({ params, loaderData }) => {
+  head: ({ params, loaderData, match }) => {
+    const lang = ssrLangFor(`/blog/${params.slug}`, match.search);
     const p = loaderData?.post;
-    const b = p?.body.pl;
+    const b = p?.body[lang];
     const url = `https://kamiljan.com/blog/${params.slug}`;
     return {
       meta: [
@@ -39,7 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
           title: b ? (b.seoTitle ?? `${b.title} | Kamil Jan`) : "Blog | Kamil Jan",
           description: b?.description ?? "",
           url,
-          locale: "pl_PL",
+          locale: OG_LOCALE[lang],
           ...(p ? { image: `https://kamiljan.com${shareImage(p.slug)}`, imageAlt: b?.title } : {}),
         }),
         { property: "og:type", content: "article" },
@@ -235,7 +237,7 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
 function PostPage() {
   const { post, filmOut: outAtLoad } = Route.useLoaderData();
   const filmOut = useFreeFilmOut(outAtLoad);
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const b = post.body[lang];
   const c = COPY[lang];
   const soon = !filmOut && b.blocks.some((x) => x.t === "youtube" && x.id === FREE_FILM_ID);

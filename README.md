@@ -14,8 +14,10 @@ me. The public front for the work in the rest of this account.
 - **CV** (`/cv`) — background and contact
 - **`/claude`** — how the AI/agent tooling behind this account is actually built (skills,
   quality gates, the secrets vault)
-- **`/uslugi/*`** — Polish-market service pages, reachable via the sitemap, deliberately left
-  out of the header nav (see the file's own doc-comment for why)
+- **`/uslugi`, `/obszary`** — services, and the same work seen by part of the company, in Polish and
+  English, in the header and the footer
+- **`/blog`, `/kurs`, `/slowniczek`, `/ksiazki`** — posts, the Claude course (Polish only), the AI
+  dictionary, two free books
 
 See `docs/ARCHITECTURE.md` for the module map and `docs/adr/` for the decisions behind the stack.
 
@@ -26,10 +28,9 @@ Tailwind CSS 4 + shadcn/ui (Radix) · Anthropic Claude (`@ai-sdk/anthropic`) for
 AI-written lead briefs (the model is named in `src/server/model.ts`) · Resend for outbound mail · hosted on Vercel, deployed on every push to
 `main`.
 
-No database — there is nothing to migrate or back up. The chat bot, lead capture, contact form
-and newsletter signup all run as stateless TanStack Start server functions (`src/server/*.server.ts`)
-that call Anthropic/Resend directly per request; the newsletter subscriber list is an in-memory
-dev stub (see `docs/ARCHITECTURE.md`), not a persisted store.
+No database — there is nothing to migrate or back up. The chat bot, lead capture, the course
+waitlist and dictionary suggestions all run as stateless TanStack Start server functions (`src/server/*.server.ts`)
+that call Anthropic/Resend directly per request; contacts are kept at Resend.
 
 ## Running locally
 
@@ -44,6 +45,7 @@ npx tsc -b        # this repo has no project references, but -b still typechecks
 npm test          # vitest — pure helpers only, see src/server/*.test.ts
 npm run build
 node scripts/check-chat-facts.mjs   # which facts of the chat nobody has confirmed for 90 days
+node scripts/check-higher-mind.mjs  # does /claude name the release the public repository names
 ```
 
 What the chat knows comes from the data of the pages (`src/server/bot.facts.ts`, ADR 0016). How to
@@ -65,18 +67,18 @@ ever reaches the browser; each key is read only inside `src/server/*.server.ts`.
 them the site still runs: the bot returns a graceful "unconfigured" state and mail is only
 console-logged (stub transport).
 
-| Variable             | Used by                                                                                                                                                                                                  | Without it                                                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `ANTHROPIC_API_KEY`  | chat bot, AI lead brief                                                                                                                                                                                  | bot answers "unconfigured"; lead email sends without an AI summary                                                 |
-| `GLOBAL_CONFIG`      | chat model name without a deploy (`src/server/chatModel.ts`): connection string of the Vercel configuration store, with a read token; `EDGE_CONFIG` works too                                            | the built-in model from `src/server/model.ts` answers                                                              |
-| `RESEND_API_KEY`     | chat lead capture + `/kontakt` (direct to Resend in `lead.server.ts`); `/kurs` waitlist (direct to Resend in `waitlist.server.ts`, logs `[waitlist]`); contact form + newsletter (via `email.server.ts`) | leads return `unconfigured` and log `[lead] RESEND_API_KEY missing`; the other forms fall back to the console stub |
-| `EMAIL_PROVIDER`     | selects the transport in `email.server.ts`                                                                                                                                                               | defaults to `stub`                                                                                                 |
-| `RESEND_FROM`        | overrides the lead email's From header                                                                                                                                                                   | falls back to a pre-verified sender, see `docs/adr/`                                                               |
-| `LEAD_TO`            | overrides where lead emails land                                                                                                                                                                         | defaults to `hello@kamiljan.com`                                                                                   |
-| `KURS_FROM`          | `/kurs` confirmation email sender (must be on a domain verified in Resend)                                                                                                                               | falls back to `Kamil Jan <leads@mountaincar.is>`                                                                   |
-| `KURS_SEGMENT_ID`    | Resend segment the `/kurs` signups join                                                                                                                                                                  | contacts are saved without a segment (filter by property `kurs_zrodlo`)                                            |
-| `SLOWNIK_SEGMENT_ID` | Resend segment the confirmed `/slowniczek` contacts join                                                                                                                                                 | contacts are saved without a segment (filter by property `slownik_zrodlo`)                                         |
-| `KURS_SITE_URL`      | origin used in the `/kurs` confirmation link (set it on a Vercel preview to test there)                                                                                                                  | `https://kamiljan.com`                                                                                             |
+| Variable             | Used by                                                                                                                                                                                               | Without it                                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `ANTHROPIC_API_KEY`  | chat bot, AI lead brief                                                                                                                                                                               | bot answers "unconfigured"; lead email sends without an AI summary                                                 |
+| `GLOBAL_CONFIG`      | chat model name without a deploy (`src/server/chatModel.ts`): connection string of the Vercel configuration store, with a read token; `EDGE_CONFIG` works too                                         | the built-in model from `src/server/model.ts` answers                                                              |
+| `RESEND_API_KEY`     | chat lead capture + `/kontakt` (direct to Resend in `lead.server.ts`); `/kurs` waitlist (direct to Resend in `waitlist.server.ts`, logs `[waitlist]`); `contact.functions.ts` (via `email.server.ts`) | leads return `unconfigured` and log `[lead] RESEND_API_KEY missing`; the other forms fall back to the console stub |
+| `EMAIL_PROVIDER`     | selects the transport in `email.server.ts`                                                                                                                                                            | defaults to `stub`                                                                                                 |
+| `RESEND_FROM`        | overrides the lead email's From header                                                                                                                                                                | falls back to a pre-verified sender, see `docs/adr/`                                                               |
+| `LEAD_TO`            | overrides where lead emails land                                                                                                                                                                      | defaults to `hello@kamiljan.com`                                                                                   |
+| `KURS_FROM`          | `/kurs` confirmation email sender (must be on a domain verified in Resend)                                                                                                                            | falls back to `Kamil Jan <leads@mountaincar.is>`                                                                   |
+| `KURS_SEGMENT_ID`    | Resend segment the `/kurs` signups join                                                                                                                                                               | contacts are saved without a segment (filter by property `kurs_zrodlo`)                                            |
+| `SLOWNIK_SEGMENT_ID` | Resend segment the confirmed `/slowniczek` contacts join                                                                                                                                              | contacts are saved without a segment (filter by property `slownik_zrodlo`)                                         |
+| `KURS_SITE_URL`      | origin used in the `/kurs` confirmation link (set it on a Vercel preview to test there)                                                                                                               | `https://kamiljan.com`                                                                                             |
 
 ## How security is handled
 

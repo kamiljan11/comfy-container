@@ -2,9 +2,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Content, FigureKey } from "../../components/claude/types";
 import { releasesPerDay, stackPercents, timelineSpan } from "../../lib/chartMath";
+import { loadCatalog } from "../../lib/skillsCatalog";
 import { hasWholeNumber, numbersIn, stringsIn } from "../../lib/wholeNumber";
 import { en } from "./en";
 import { pl } from "./pl";
+import { RELEASE } from "./release";
 import { tellSectionsEn } from "./tell.en";
 
 // The two languages are one article. Anything a reader could compare across them (anchors, structure,
@@ -208,14 +210,29 @@ describe("/claude content", () => {
     });
   }
 
+  it("counts as many skills in the text as the Skills tab shows", () => {
+    for (const [c, re] of [
+      [pl, /(\d+) skilli, protokół/],
+      [en, /(\d+) skills, the coordinator/],
+    ] as const) {
+      const said = stringsIn(c).match(re)?.[1];
+      expect(said, String(re)).toBe(String(loadCatalog().count));
+    }
+  });
+
+  it("ends the strip of releases with the release the page names", () => {
+    for (const c of [en, pl]) {
+      expect(c.figures.versions.points.at(-1)?.v).toBe(RELEASE.version);
+      expect(c.figures.versions.ticks.at(-1)?.day).toBe(RELEASE.day);
+      expect(c.versionLine).toContain(`v${RELEASE.version} `);
+    }
+  });
+
   it("names the same PG version in the page description as in the version line", () => {
     // the route meta (search results, link previews) is outside the content files, so a recount can miss it
     const route = readFileSync(new URL("../../routes/claude.tsx", import.meta.url), "utf8");
-    const version = (s: string) => s.match(/PG v?(\d+\.\d+\.\d+)/)?.[1];
-    const meta = [...route.matchAll(/PG v?\d+\.\d+\.\d+/g)].map((m) => version(m[0]));
-    expect(meta.length).toBeGreaterThan(0);
-    for (const c of [en, pl]) {
-      for (const v of meta) expect(v).toBe(version(c.versionLine));
-    }
+    // it is built from release.ts, so no number may be typed there by hand
+    expect(route).toContain("PG ${RELEASE.version}");
+    expect(route).not.toMatch(/PG v?\d+\.\d+/);
   });
 });

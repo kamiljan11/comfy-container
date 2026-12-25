@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_by": "bin/pg-export-public.py",
-  "count": 19,
+  "count": 21,
   "skills": [
     {
       "name": "pg-review",
@@ -192,6 +192,26 @@
       "files": 1,
       "summary_pl": "Tryb pracy nad samym systemem jakości: najpierw indeks właścicieli, zmiana tylko u właściciela reguły, jedna komenda sprawdzająca przed commitem, potem recenzja. Do tego katalog błędów podejścia z prawdziwych sesji.",
       "summary_en": "How to work on the quality system itself: start from the owner index, change a rule only where it is owned, run one self-check command before committing, then review. Comes with a catalogue of approach errors taken from real sessions."
+    },
+    {
+      "name": "ci-vm",
+      "category": "Inne",
+      "summary": "Laptop CI VM for GitHub Actions PR jobs (single-use VM per job, ~/.claude/tools/ci-vm).",
+      "plugin": true,
+      "path": "skills/ci-vm",
+      "files": 1,
+      "summary_pl": "Prowadzi przez VM CI na laptopie: jednorazowa maszyna na każdy job pull requesta, podłączenie repozytorium, aktualizacja obrazu i postępowanie przy podejrzeniu włamania.",
+      "summary_en": "Walks through the laptop CI VM: a single-use machine per pull-request job, connecting a repository, updating the image and what to do when a compromise is suspected."
+    },
+    {
+      "name": "wada-colors",
+      "category": "Inne",
+      "summary": "Colour combinations from Sanzo Wada's \"A Dictionary of Colour Combinations\" (159 colours, 348 tested combinations of 2-4) with a script that finds combinations for a brand colour, a mood, or a whole brand palette, assigns roles (ground,…",
+      "plugin": true,
+      "path": "skills/wada-colors",
+      "files": 5,
+      "summary_pl": "Dobiera palety z ręcznie zestawionych kombinacji kolorów Sanzo Wady, przypisuje role (tło, tekst, akcent) i sprawdza kontrast WCAG.",
+      "summary_en": "Picks palettes from Sanzo Wada's hand-chosen colour combinations, assigns roles (ground, ink, accent) and checks WCAG contrast."
     }
   ],
   "agents_count": 10,

@@ -158,7 +158,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Remote / Iceland",
         dates: "2023",
         bullets: [
-          "Built a SaaS platform: a pricing engine for 10 markets with geo-detection, a lead-to-contract CRM and PDF contracts with per-country VAT.",
+          "Built a SaaS platform: a pricing engine for 10 markets (6 live) with geo-detection, a lead-to-contract CRM and PDF contracts with per-country VAT.",
           "Design the systems, direct developers and run sales; one client site live (tours), demo sites for car rental, tours and beauty.",
         ],
       },
@@ -232,7 +232,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         role: "Flyt, freight exchange and group-import marketplace",
         org: "own venture, flyt.is",
         url: "https://flyt.is",
-        loc: "Built solo; site online, development paused",
+        loc: "Built solo; pages online, no orders taken, development paused",
         dates: "2024",
         bullets: [
           "Freight exchange: a customer posts a delivery, verified carriers bid, the customer picks an offer. Real competing prices instead of one fixed rate card.",
@@ -248,7 +248,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       { label: "Driving licence:", body: "B." },
       {
         label: "Interests:",
-        body: "author of the guidebook The Simplified Practical Spirituality; certified 200-hour yoga teacher (YogaRenew); developed the Dynamic Meditation Technique, drawing on traditional practices; philosophy and healthy living.",
+        body: "author of the guidebook Simplified Practical Spirituality; certified 200-hour yoga teacher (YogaRenew); developed the Dynamic Meditation Technique, drawing on traditional practices; philosophy and healthy living.",
       },
     ],
     openTo:
@@ -362,7 +362,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         loc: "Zdalnie / Islandia",
         dates: "2023",
         bullets: [
-          "Budowa platformy SaaS: silnik cenowy na 10 rynków z geolokalizacją, CRM od leada do umowy, umowy PDF z VAT właściwym dla kraju.",
+          "Budowa platformy SaaS: silnik cenowy na 10 rynków (6 uruchomionych) z geolokalizacją, CRM od leada do umowy, umowy PDF z VAT właściwym dla kraju.",
           "Projektowanie systemów, koordynacja deweloperów i sprzedaż; jedna strona klienta na żywo (turystyka), strony demo dla wynajmu aut, turystyki i beauty.",
         ],
       },
@@ -436,7 +436,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
         role: "Flyt, giełda transportowa i marketplace importu grupowego",
         org: "własne przedsięwzięcie, flyt.is",
         url: "https://flyt.is",
-        loc: "Zbudowany samodzielnie; strona działa, rozwój wstrzymany",
+        loc: "Zbudowany samodzielnie; strona w sieci, bez przyjmowania zleceń, rozwój wstrzymany",
         dates: "2024",
         bullets: [
           "Giełda transportowa: klient publikuje przesyłkę, zweryfikowani przewoźnicy licytują, klient wybiera ofertę. Realne, konkurencyjne ceny zamiast jednego sztywnego cennika.",
@@ -455,7 +455,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       { label: "Prawo jazdy:", body: "kat. B." },
       {
         label: "Zainteresowania:",
-        body: "autor poradnika The Simplified Practical Spirituality; certyfikowany nauczyciel jogi (200 godzin, YogaRenew); autor Dynamic Meditation Technique, opartej na tradycyjnych praktykach; filozofia i zdrowy styl życia.",
+        body: "autor poradnika Simplified Practical Spirituality; certyfikowany nauczyciel jogi (200 godzin, YogaRenew); autor Dynamic Meditation Technique, opartej na tradycyjnych praktykach; filozofia i zdrowy styl życia.",
       },
     ],
     openTo:

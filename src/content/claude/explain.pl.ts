@@ -1,4 +1,5 @@
 import type { ExplainUi, Explains } from "../../components/claude/types";
+import { RELEASE } from "./release";
 
 // Plain-language explanations of the parts of the /claude figures (PL). Ids match the `data-explain`
 // attributes the figures draw; Explain.test.ts checks both directions and that EN and PL explain the same parts.
@@ -591,7 +592,7 @@ export const explainPl: Explains = {
     {
       id: "strip",
       term: "Pasek kalendarza",
-      body: "Jedna komórka na dzień, od 12 września do 18 grudnia. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.",
+      body: `Jedna komórka na dzień, od 12 września do ${RELEASE.date.pl}. Wypełniona komórka to dzień z wydaniem, liczba w niej oznacza kilka wydań tego dnia, a odstępy między nimi zachowują prawdziwą skalę.`,
     },
     {
       id: "number",

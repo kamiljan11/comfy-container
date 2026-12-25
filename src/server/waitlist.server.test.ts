@@ -2,9 +2,11 @@
 // runConfirm are tested against a fake Resend that records calls; joinWaitlist / confirmWaitlist (env,
 // request header, rate limit) against a stubbed fetch.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { author } from "../content/kurs/pl";
 import { FREE_FILM_PREMIERE, FREE_FILM_URL } from "../lib/freeFilm";
 import {
   buildConfirmEmail,
+  CLONE_LINE,
   CONFIRM_QUESTION,
   buildWaitlistNotice,
   confirmWaitlist,
@@ -106,6 +108,13 @@ describe("contactBody", () => {
 });
 
 describe("messages", () => {
+  it("says who leads the lessons, in the words of the page", () => {
+    const m = buildConfirmEmail(anna, "https://kamiljan.com/kurs/potwierdz?t=a.b", NOW);
+    expect(author.voice.text.startsWith(CLONE_LINE)).toBe(true);
+    expect(m.text).toContain(CLONE_LINE);
+    expect(m.html).toContain(CLONE_LINE);
+  });
+
   it("puts the category and email in a filterable subject for Kamil", () => {
     expect(buildWaitlistNotice(anna, "x", true).subject).toBe(
       "[kurs] zapis na listę (firma): anna@example.pl",

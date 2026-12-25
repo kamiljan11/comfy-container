@@ -4,6 +4,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FREE_FILM_ID, FREE_FILM_PREMIERE } from "../lib/freeFilm";
+import { dayKey } from "../lib/slowniczek/logic";
 import { coverSrc, shareImage } from "../lib/postPictures";
 import { isVideoId } from "../lib/youtube";
 import { POSTS, findPost } from "./posts";
@@ -32,6 +34,14 @@ describe("posts", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     // the date decides the day a post comes out: "2027-02-30" or "2027-1-4" would come out on a wrong one
     for (const p of POSTS) expect(new Date(p.date).toISOString().slice(0, 10), p.slug).toBe(p.date);
+  });
+
+  it("dates the post about the free film with the day of its premiere in Poland", () => {
+    const about = POSTS.filter((p) =>
+      p.body.pl.blocks.some((b) => b.t === "youtube" && b.id === FREE_FILM_ID),
+    );
+    expect(about).toHaveLength(1);
+    expect(about[0]?.date).toBe(dayKey(new Date(FREE_FILM_PREMIERE)));
   });
 
   for (const post of POSTS) {

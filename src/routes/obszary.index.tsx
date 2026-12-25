@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useLang } from "../hooks/useLang";
+import { type Lang } from "../i18n";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { AREAS } from "../data/areas";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /** Index of the area pages — where in a company the work lands. */
 
@@ -24,26 +26,40 @@ const COPY = {
   },
 } as const;
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string }> = {
+  pl: {
+    title: "Obszary: automatyzacja w sprzedaży, obsłudze, administracji, HR i danych | Kamil Jan",
+    description:
+      "Automatyzacja procesów i AI według obszaru firmy: sprzedaż i marketing, obsługa klienta, administracja i dokumenty, HR i rekrutacja, dane i raporty, nietypowe procesy.",
+  },
+  en: {
+    title: "Areas: automation in sales, service, admin, HR and data | Kamil Jan",
+    description:
+      "Process automation and AI by part of the company: sales and marketing, customer service, admin and documents, HR and recruitment, data and reports, unusual processes.",
+  },
+};
+
 export const Route = createFileRoute("/obszary/")({
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title:
-          "Obszary: automatyzacja w sprzedaży, obsłudze, administracji, HR i danych | Kamil Jan",
-        description:
-          "Automatyzacja procesów i AI według obszaru firmy: sprzedaż i marketing, obsługa klienta, administracja i dokumenty, HR i rekrutacja, dane i raporty, nietypowe procesy.",
-        url: "https://kamiljan.com/obszary",
-        image: "https://kamiljan.com/og/obszary.jpg",
-        locale: "pl_PL",
-      }),
-    ],
-    links: [{ rel: "canonical", href: "https://kamiljan.com/obszary" }],
-  }),
+  head: ({ match }) => {
+    const lang = ssrLangFor("/obszary", match.search);
+    return {
+      meta: [
+        ...pageMeta({
+          ...META[lang],
+          url: "https://kamiljan.com/obszary",
+          image: "https://kamiljan.com/og/obszary.jpg",
+          locale: OG_LOCALE[lang],
+        }),
+      ],
+      links: [{ rel: "canonical", href: "https://kamiljan.com/obszary" }],
+    };
+  },
   component: AreasIndex,
 });
 
 function AreasIndex() {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const c = COPY[lang];
   const list = AREAS[lang];
 

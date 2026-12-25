@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { ConsultForm } from "../components/ConsultForm";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /**
  * /kontakt — the page every "free consultation" button lands on. The form uses
@@ -10,20 +11,35 @@ import { pageMeta } from "../lib/seo";
  * the older contact server function still sits on a stub transport.
  */
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string }> = {
+  pl: {
+    title: "Bezpłatna konsultacja 30 min | Kamil Jan",
+    description:
+      "Umów bezpłatną, 30-minutową rozmowę o jednym procesie w Twojej firmie. Powiem wprost, co warto zautomatyzować, a czego nie ruszać.",
+  },
+  en: {
+    title: "Free 30-minute consultation | Kamil Jan",
+    description:
+      "Book a free 30-minute talk about one process in your company. I will tell you plainly what is worth automating and what to leave alone.",
+  },
+};
+
 export const Route = createFileRoute("/kontakt")({
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Bezpłatna konsultacja 30 min | Kamil Jan",
-        description:
-          "Umów bezpłatną, 30-minutową rozmowę o jednym procesie w Twojej firmie. Powiem wprost, co warto zautomatyzować, a czego nie ruszać.",
-        url: "https://kamiljan.com/kontakt",
-        image: "https://kamiljan.com/og/kontakt.jpg",
-        locale: "pl_PL",
-      }),
-    ],
-    links: [{ rel: "canonical", href: "https://kamiljan.com/kontakt" }],
-  }),
+  head: ({ match }) => {
+    const lang = ssrLangFor("/kontakt", match.search);
+    return {
+      meta: [
+        ...pageMeta({
+          ...META[lang],
+          url: "https://kamiljan.com/kontakt",
+          image: "https://kamiljan.com/og/kontakt.jpg",
+          locale: OG_LOCALE[lang],
+        }),
+      ],
+      links: [{ rel: "canonical", href: "https://kamiljan.com/kontakt" }],
+    };
+  },
   component: ContactPage,
 });
 
@@ -35,6 +51,8 @@ type Copy = {
   prep: Array<{ title: string; body: string }>;
   getTitle: string;
   get: string[];
+  /** Who else may take part; the chat says the same (chatFacts.json, "with-arek"). */
+  withArek: string;
   formTitle: string;
 };
 
@@ -64,6 +82,8 @@ const COPY: Record<Lang, Copy> = {
       "Kolejność kroków: co najpierw, co później, co zostawić ludziom",
       "Rozeznanie, czy wystarczy mniejsze wdrożenie, czy potrzebny jest większy zespół (z rzeszowskim software house'em CetusPro)",
     ],
+    withArek:
+      "W części wdrożeń pracuję z Arkadiuszem Dworakiem (Cetus Automation): on rozpisuje proces na miejscu, ja buduję.",
     formTitle: "Umów konsultację",
   },
   en: {
@@ -91,12 +111,14 @@ const COPY: Record<Lang, Copy> = {
       "An order of steps: what first, what later, what to leave with people",
       "A sense of whether a small build is enough or a bigger team is needed (with CetusPro, a Rzeszów software house)",
     ],
+    withArek:
+      "On some projects I work with Arkadiusz Dworak (Cetus Automation): he maps the process on site, I build.",
     formTitle: "Book the consultation",
   },
 };
 
 function ContactPage() {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const c = COPY[lang];
 
   return (
@@ -125,6 +147,7 @@ function ContactPage() {
                 <li key={g}>{g}</li>
               ))}
             </ul>
+            <p className="kontakt-with">{c.withArek}</p>
           </div>
 
           <div className="kontakt-card">

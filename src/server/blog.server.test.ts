@@ -67,7 +67,7 @@ describe("the one post that was public before the date decided", () => {
 
   it("stands on the site before its date", async () => {
     expect(slugs(postsOut("2026-12-24"))).toContain("claude-od-zera-darmowy-kurs");
-    expect((await readPost("claude-od-zera-darmowy-kurs", "2026-12-24"))?.date).toBe("2026-12-30");
+    expect((await readPost("claude-od-zera-darmowy-kurs", "2026-12-24"))?.date).toBe("2026-12-29");
   });
 });
 

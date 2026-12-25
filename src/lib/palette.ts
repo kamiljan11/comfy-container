@@ -117,7 +117,7 @@ const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
       href: "/case-studies",
     },
     { label: "Free consultation", hint: "30 minutes, no obligation", href: "/kontakt" },
-    { label: "Blog", hint: "First posts on the way", href: "/blog" },
+    { label: "Blog", hint: "Posts, films and guides about AI", href: "/blog" },
   ],
   pl: [
     { label: "Strona główna", hint: "Oferta na jednej stronie", href: "/" },
@@ -129,7 +129,7 @@ const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
       href: "/case-studies",
     },
     { label: "Bezpłatna konsultacja", hint: "30 minut, bez zobowiązań", href: "/kontakt" },
-    { label: "Blog", hint: "Pierwsze wpisy w drodze", href: "/blog" },
+    { label: "Blog", hint: "Wpisy, filmy i poradniki o AI", href: "/blog" },
   ],
 };
 

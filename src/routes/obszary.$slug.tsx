@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageFaq } from "../data/sharedFaq";
 import { AREAS, AREA_SLUGS, getArea } from "../data/areas";
 import { ServicePageBody } from "../components/ServicePageBody";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /**
  * One area page: a business function (sales, customer service, admin, HR,
@@ -19,8 +20,9 @@ export const Route = createFileRoute("/obszary/$slug")({
     if (!AREA_SLUGS.includes(params.slug)) throw notFound();
     return { slug: params.slug };
   },
-  head: ({ params }) => {
-    const a = getArea("pl", params.slug);
+  head: ({ params, match }) => {
+    const lang = ssrLangFor(`/obszary/${params.slug}`, match.search);
+    const a = getArea(lang, params.slug);
     return {
       meta: [
         ...pageMeta({
@@ -28,12 +30,12 @@ export const Route = createFileRoute("/obszary/$slug")({
           description: a?.metaDescription ?? "",
           url: `https://kamiljan.com/obszary/${params.slug}`,
           image: `https://kamiljan.com/og/obszary-${params.slug}.jpg`,
-          locale: "pl_PL",
+          locale: OG_LOCALE[lang],
         }),
       ],
       links: [{ rel: "canonical", href: `https://kamiljan.com/obszary/${params.slug}` }],
-      // FAQPage for the FAQ this page shows (Polish, as rendered on the server)
-      scripts: a ? [{ type: "application/ld+json", children: faqJsonLd(pageFaq(a, "pl")) }] : [],
+      // FAQPage for the FAQ this page shows (in the language the server renders)
+      scripts: a ? [{ type: "application/ld+json", children: faqJsonLd(pageFaq(a, lang)) }] : [],
     };
   },
   component: AreaPage,
@@ -41,7 +43,7 @@ export const Route = createFileRoute("/obszary/$slug")({
 
 function AreaPage() {
   const { slug } = Route.useLoaderData();
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const a = getArea(lang, slug);
   if (!a) return null;
   return (

@@ -189,6 +189,8 @@ Dane zakladki to `src/data/higher-mind-skills.json`, kopia `skills.json` z publi
 
 ## Tresc /claude (po wydaniu coding-higher-mind albo zmianie liczb)
 
+Najpierw `node scripts/check-higher-mind.mjs`: porownuje wersje, liczbe wydan i skilli na stronie z publicznym repo. Nowa wersja = `PUBLIC_VERSION` w `src/content/claude/release.ts` (wiersz w `RELEASES` i punkt paska musza juz istniec). Uruchamiaj po wydaniu i raz w tygodniu.
+
 PG jest w trybie utrzymania od 2026-10-14 (ADR 0008), wiec artykul nie dostaje juz sekcji "aktualizacja X.Y.Z" — zmieniamy zdania tam, gdzie fakt sie zmienil.
 
 1. Zrodla i komendy liczace kazdej liczby: `docs/CLAUDE-PAGE-NUMBERS.md` (publiczne repo `kamiljan11/coding-higher-mind`, laptop, GitHub, audyty). Po przeliczeniu zaktualizuj tam kolumne z wynikiem i date.

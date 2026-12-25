@@ -1,3 +1,8 @@
+import type { Lang } from "../i18n";
+
+/** What a page tells about its language to those who show a shared link. */
+export const OG_LOCALE = { en: "en_US", pl: "pl_PL" } as const satisfies Record<Lang, string>;
+
 /**
  * Per-page meta for a route's head(): the document title and description plus
  * the Open Graph and Twitter tags that LinkedIn, Facebook and X read when a
