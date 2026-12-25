@@ -4,7 +4,8 @@ import type { Lang } from "../../i18n";
  * Help lines, shown instead of an answer when somebody writes about suicide, violence or a mental crisis.
  * Every number and its hours were read on the page of the organisation itself on HELP_CHECKED; `source`
  * is that page. 116 123 is the exception: its page did not open for us, so its hours are not stated.
- * 988 in the USA: https://988lifeline.org/. docs/RUNBOOK.md says when to look again.
+ * docs/RUNBOOK.md says when to look again. The only place with numbers: the full list and the short line come
+ * from here.
  */
 export const HELP_CHECKED = "2026-12-24";
 
@@ -12,6 +13,8 @@ export interface HelpLine {
   /** As it is dialled; "" when the help is a web page. */
   tel: string;
   shown: string;
+  /** In the short line, where no word stands next to the number. */
+  short?: string;
   href?: string;
   who: Record<Lang, string>;
   source: string;
@@ -88,6 +91,7 @@ export const HELP: HelpCountry[] = [
       {
         tel: "1717",
         shown: "1717",
+        short: "1717 (Iceland)",
         who: {
           pl: "telefon i czat Czerwonego Krzyża: całą dobę, bezpłatnie",
           en: "Red Cross line and chat: day and night, free",
@@ -120,6 +124,13 @@ export const HELP: HelpCountry[] = [
     name: { pl: "Inne kraje", en: "Other countries" },
     lines: [
       {
+        tel: "988",
+        shown: "988",
+        short: "988 (USA)",
+        who: { pl: "USA, kryzys psychiczny", en: "USA, mental crisis" },
+        source: "https://988lifeline.org/",
+      },
+      {
         tel: "",
         shown: "findahelpline.com",
         href: "https://findahelpline.com/",
@@ -132,6 +143,24 @@ export const HELP: HelpCountry[] = [
     ],
   },
 ];
+
+/** The countries where readers of that language most likely are come first. */
+const ORDER: Record<Lang, HelpCountry["id"][]> = {
+  pl: ["pl", "is", "other"],
+  en: ["is", "other", "pl"],
+};
+export const helpFor = (lang: Lang): HelpCountry[] =>
+  ORDER[lang].flatMap((id) => HELP.filter((c) => c.id === id));
+
+/** The first ones to call, by what is dialled; "" is the web page for all other countries. */
+const SHORT: Record<Lang, string[]> = {
+  pl: ["112", "800702222", ""],
+  en: ["112", "1717", "988", ""],
+};
+export const shortHelp = (lang: Lang): HelpLine[] => {
+  const lines = helpFor(lang).flatMap((c) => c.lines);
+  return SHORT[lang].flatMap((tel) => lines.find((l) => l.tel === tel) ?? []);
+};
 
 export const HELP_TEXT: Record<Lang, { title: string; lead: string[]; after: string }> = {
   pl: {

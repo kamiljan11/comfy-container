@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CAUTIONS } from "../../../data/guru/cautions";
-import { HELP, HELP_TEXT } from "../../../data/guru/help";
+import { helpFor, HELP_TEXT } from "../../../data/guru/help";
 import type { Lang } from "../../../i18n";
 import { GURU_COPY } from "../../../lib/guru/copy";
 import type { GuruAnswer, Place, SourceRef } from "../../../lib/guru/types";
@@ -120,7 +120,7 @@ export function HelpView({ lang }: { lang: Lang }) {
       {text.lead.map((p) => (
         <p key={p}>{p}</p>
       ))}
-      {HELP.map((country) => (
+      {helpFor(lang).map((country) => (
         <section key={country.id}>
           <h4>{country.name[lang]}</h4>
           <ul role="list">
