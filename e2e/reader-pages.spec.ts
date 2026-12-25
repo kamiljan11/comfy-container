@@ -517,3 +517,25 @@ for (const turn of ["pages", "scroll"] as const)
           expect(await y(page)).toBeGreaterThan(300); // its end, not its beginning
         });
     });
+
+test("the first visit is told how pages turn, and a chapter opened by a link opens at its first page", async ({
+  page,
+}) => {
+  await page.setViewportSize(LAPTOP);
+  await page.addInitScript(() => localStorage.removeItem("kj-reader-hint"));
+  // the chapters around it, and the faces, come after the first page
+  for (const path of ["/ksiazki/full/practice-micro-awareness", SECOND]) {
+    await page.goto(`${path}?lang=pl`);
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1200);
+    expect(await where(page)).toMatchObject({ now: 1, id: path.split("/").at(-1) });
+    await expect(page.locator("[data-here] h1")).toBeInViewport();
+  }
+  const hint = page.locator(".rd-hint");
+  await expect(hint).toContainText("Strony przewracasz strzałkami");
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press("PageDown");
+    await page.waitForTimeout(150);
+  }
+  await expect(hint).toHaveCount(0);
+});

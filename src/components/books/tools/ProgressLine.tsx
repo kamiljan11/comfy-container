@@ -49,7 +49,10 @@ export function ProgressLine({
   useEffect(() => {
     if (!pages) return;
     if (input.current) input.current.value = String(pages.now);
-    line.current?.style.setProperty("transform", `scaleX(${(pages.now + 1) / pages.count})`);
+    line.current?.style.setProperty(
+      "transform",
+      `scaleX(${pages.now / Math.max(1, pages.count - 1)})`,
+    );
   }, [line, pages]);
 
   const go = (value: number) => {

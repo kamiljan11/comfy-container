@@ -1,7 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import { chapterAt, chapterFrom, pagedSpan, restingSpan } from "../../lib/reader/flow";
+import { chapterAt, pagedSpan, restingSpan } from "../../lib/reader/flow";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { useBrowserLayoutEffect } from "./arrival";
@@ -14,9 +14,6 @@ const RESTS_MS = 400;
  *  before. */
 const FETCH_AHEAD = 4;
 const SHOW_AHEAD = 1;
-
-/** Page by page the chapter begins right under the line at the top. */
-const PAGE_LINE = 60;
 
 const chaptersIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("main > .rd-chapter"),
@@ -106,10 +103,9 @@ export function useFlow(
     };
     /** Page by page (usePages.ts): the chapters on both sides stand ready, in their order. */
     const lookAround = (el: HTMLElement) => {
-      const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect().top);
       const shown = now.current.open;
-      if (boxes.length !== shown.length) return;
-      const is = shown[chapterFrom(boxes, PAGE_LINE)];
+      const is = shown.find((p) => p.id === el.dataset.leaf);
+      if (!is) return;
       if (is.id !== book.pages[now.current.at].id) enter(is);
       const span = pagedSpan(
         book.pages.findIndex((p) => p.id === is.id),

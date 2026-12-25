@@ -72,7 +72,6 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const [turn, setTurn] = useTurn();
   const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages");
   const { notice, say } = useNotice();
-  const { hint, away } = useHint();
   const notLoaded = () => {
     setSheet(null);
     say({ text: w.notLoaded });
@@ -132,6 +131,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       if (!navigator.onLine) say({ text: t.noNet });
     },
   });
+  const { hint, away } = useHint(pages ? `${page.id} ${pages.now}` : null);
   const first = !previous && pages?.now === 0;
   const last = !next && !!pages && pages.now === pages.count - 1;
   const ends = useMemo(() => (paged ? { first, last } : null), [paged, first, last]);

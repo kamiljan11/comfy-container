@@ -38,6 +38,8 @@ export interface Pages {
 
 const chapterOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`.rd-chapter[data-chapter="${CSS.escape(id)}"]`);
+const articleHeight = (chapter: HTMLElement): number =>
+  chapter.querySelector("article")?.getBoundingClientRect().height ?? 0;
 const blocksOf = (chapter: HTMLElement) =>
   chapter.querySelectorAll<HTMLElement>(".rd-body > .rd-b");
 /** The whole bar, also when its tools are hidden. */
@@ -75,6 +77,7 @@ export function usePages({
   const on = wanted && fits;
   const [pages, setPages] = useState<Pages | null>(null);
   const cut = useRef(new Map<string, Leaf[]>());
+  const heights = useRef(new Map<string, number>());
   const at = useRef({ chapter: "", index: 0 });
   const anchor = useRef<Anchor | null>(null);
   const missing = useRef(onMissing);
@@ -86,7 +89,10 @@ export function usePages({
   const leaves = useCallback((el: HTMLElement, chapter: HTMLElement): Leaf[] => {
     const id = chapter.dataset.chapter ?? "";
     let found = cut.current.get(id);
-    if (!found) cut.current.set(id, (found = leavesOf(chapter, roomOf(el) - AIR)));
+    if (!found) {
+      cut.current.set(id, (found = leavesOf(chapter, roomOf(el) - AIR)));
+      heights.current.set(id, articleHeight(chapter));
+    }
     return found;
   }, []);
 
@@ -115,6 +121,8 @@ export function usePages({
       const delta = chapter.getBoundingClientRect().top + from - head;
       if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, behavior: "instant" });
       at.current = { chapter: chapter.dataset.chapter ?? "", index: i };
+      // which chapter is being read is said here, not guessed from heights that may change (useFlow.ts)
+      el.dataset.leaf = at.current.chapter;
       if (!keep) drop(chapter);
       // what the covers need (reader.css): the first and the last line of the page, and whether they lie on night
       const opener = chapter.querySelector<HTMLElement>(".rd-open")?.offsetHeight ?? 0;
@@ -175,6 +183,7 @@ export function usePages({
   const settle = useCallback(
     (el: HTMLElement) => {
       cut.current.clear();
+      heights.current.clear();
       const a = anchor.current;
       const chapter = a && chapterOf(el, a.chapter);
       if (!chapter) return snap(el);
@@ -217,6 +226,7 @@ export function usePages({
       hold(() => {
         delete el.dataset.paged;
         delete el.dataset.edge;
+        delete el.dataset.leaf;
       });
       known.clear();
       anchor.current = null;
@@ -239,11 +249,19 @@ export function usePages({
     let frame = 0;
     let idle = 0;
     let pressed = false;
+    /** Whether the chapters still have the heights they were cut at. */
+    const measured = (el: HTMLElement) =>
+      [...el.querySelectorAll<HTMLElement>(".rd-chapter")].every((c) => {
+        const was = heights.current.get(c.dataset.chapter ?? "");
+        return was === undefined || Math.abs(was - articleHeight(c)) < 1;
+      });
     /** Something else has moved the text: a link, a found word, "back", the focus. */
     const onScroll = () => {
       frame ||= requestAnimationFrame(() => {
         frame = 0;
         if (pressed) return; // a selection that is being drawn over the edge
+        // not moved by anybody: the faces have come, and what stands above has another height
+        if (!measured(el)) return settle(el);
         const chapter = chapterOf(el, at.current.chapter);
         const leaf = chapter && leaves(el, chapter)[at.current.index];
         const head = TOP + (at.current.index > 0 ? AIR : 0);
@@ -322,13 +340,8 @@ export function usePages({
     let width = main.offsetWidth;
     let window_ = window.innerHeight;
     const size = new ResizeObserver(() => {
-      const chapters = [...el.querySelectorAll<HTMLElement>(".rd-chapter")];
-      const known = chapters.every((c) => {
-        const was = cut.current.get(c.dataset.chapter ?? "");
-        return !was || Math.abs(was[was.length - 1].to - articleHeight(c)) < 1;
-      });
       const same =
-        known && width === main.offsetWidth && window_ === window.innerHeight && height > 0;
+        measured(el) && width === main.offsetWidth && window_ === window.innerHeight && height > 0;
       [height, width, window_] = [main.offsetHeight, main.offsetWidth, window.innerHeight];
       if (!same) settle(el);
     });
@@ -377,6 +390,3 @@ export function usePages({
 
   return { on, pages: on ? pages : null, turn, goTo };
 }
-
-const articleHeight = (chapter: HTMLElement): number =>
-  chapter.querySelector("article")?.getBoundingClientRect().height ?? 0;
