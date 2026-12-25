@@ -50,7 +50,7 @@ test("before the script is there, no form can put what was typed into the addres
   const page = await context.newPage();
   for (const path of [
     ...["/kontakt", "/uslugi/integracje", "/uslugi/szkolenia-ai-dla-firm"],
-    ...["/kurs", "/slowniczek/dodaj"],
+    ...["/kurs", "/slowniczek"],
   ]) {
     await page.goto(path);
     // the course page has its form more than once
