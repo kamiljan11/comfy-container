@@ -70,6 +70,12 @@ test("the training form says what is missing, asks for the town on site only, an
     expect(body).toContain(sent);
   // nothing a person typed stands in the address
   expect(new URL(page.url()).search).toBe("?lang=pl");
+
+  // the thank-you belongs to this page: the next service shows its own form
+  await page.locator('.sl-more a[href*="/uslugi/system-ai-na-miare"]').click();
+  await expect(page).toHaveURL(/system-ai-na-miare/);
+  await expect(page.locator(FORM)).toBeVisible();
+  await expect(done).toHaveCount(0);
 });
 
 for (const { slug, fields } of SERVICE_FORMS) {

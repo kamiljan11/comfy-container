@@ -5279,6 +5279,11 @@ section {
   outline: 2px solid var(--teal-2);
   outline-offset: -4px;
 }
+/* the sentence below covers the button and its own outline, so the frame shows the focus */
+.post-video-frame:has(.post-video-play:focus-visible) {
+  outline: 2px solid var(--teal-2);
+  outline-offset: 3px;
+}
 /* what a click says before the premiere: over the whole picture; empty until then, so a screen reader
    hears it appear. Clicks go through it to the button, which plays the film once it is out. */
 .post-video .post-video-wait {

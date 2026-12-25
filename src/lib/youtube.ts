@@ -25,3 +25,10 @@ export function watchUrl(id: string): string {
   if (!isVideoId(id)) throw new Error(`not a YouTube video id: ${id}`);
   return `https://www.youtube.com/watch?v=${id}`;
 }
+
+/**
+ * Whether the film came out while this page stood open. A page opened after the planned hour got its
+ * answer from YouTube a moment ago (blog.server.ts): still closed means that the premiere has moved.
+ */
+export const opensMeanwhile = (premiere: number | undefined, openedAt: number, now: number) =>
+  premiere !== undefined && openedAt < premiere && now >= premiere;

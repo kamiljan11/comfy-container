@@ -5,6 +5,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { opensMeanwhile } from "../lib/youtube";
 import { YouTubeFacade, YouTubePlayer } from "./YouTubeFacade";
 
 const props = {
@@ -46,6 +47,13 @@ describe("YouTubeFacade", () => {
     expect(out).toContain("post-video-icon");
     expect(out).toContain(`aria-label="Odtwórz film: ${props.title}. ${soon}"`);
     expect(out).not.toMatch(/<a |<iframe/);
+  });
+
+  it("plays a film that came out while the page stood open, not one whose premiere has moved", () => {
+    expect(opensMeanwhile(100, 50, 99)).toBe(false);
+    expect(opensMeanwhile(100, 50, 100)).toBe(true);
+    expect(opensMeanwhile(100, 150, 200)).toBe(false);
+    expect(opensMeanwhile(undefined, 50, 200)).toBe(false);
   });
 
   it("a short gets a tall frame", () => {

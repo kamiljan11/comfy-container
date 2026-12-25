@@ -688,9 +688,9 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               </div>
               <div className="kontakt-card sl-cta-card">
                 {form ? (
-                  <ServiceForm {...formProps} def={form} button={t.ctaPrimary} />
+                  <ServiceForm key={s.slug} {...formProps} def={form} button={t.ctaPrimary} />
                 ) : (
-                  <ConsultForm {...formProps} />
+                  <ConsultForm key={s.slug} {...formProps} />
                 )}
               </div>
             </div>
