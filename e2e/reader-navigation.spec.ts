@@ -116,12 +116,16 @@ for (const [name, viewport] of [
       await start(page, "/ksiazki/short/fair-exchange-model");
       await page.keyboard.press("End");
       await page.waitForTimeout(400);
+      // only opened from the end of another chapter, not read
+      await page.locator(".rd-way-next").click();
+      await expect(title(page)).toHaveText("The GuideBook’s FAQ");
+      await page.waitForTimeout(300);
       await start(page, SECOND);
       await page.locator(".rd-tool-contents").click();
       const sheet = page.getByRole("dialog", { name: "Spis treści" });
       const done = sheet.locator("li", { has: page.locator(".rd-toc-read") });
       await expect(done).toHaveCount(1);
-      await expect(done).toContainText("przeczytany");
+      await expect(done).toContainText("przeczytane");
       const inside = sheet.locator(".rd-toc-in").first().locator("a");
       expect(await inside.count()).toBeGreaterThan(2);
       const heading = inside.nth(1);

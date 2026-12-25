@@ -232,7 +232,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     noAdvice: "Ta książka nie jest poradą medyczną ani psychologiczną.",
     disclaimer: "Zastrzeżenie (po angielsku)",
     here: "Jesteś tutaj",
-    readDone: "przeczytany",
+    readDone: "przeczytane",
     read: "Czytaj",
     size: "Wielkość tekstu",
     smaller: "Mniejszy tekst",

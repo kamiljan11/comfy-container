@@ -105,6 +105,7 @@ export function useReading(
     let frame = 0;
     let timer = 0;
     let last = window.scrollY;
+    let begun = false;
     const hand = (e: Event) => {
       // a hand on the bar itself (the line of progress) must not send the bar away
       byHand.current = !(e.target instanceof Element && e.target.closest(".rd-bar"));
@@ -120,15 +121,18 @@ export function useReading(
       timer = 0;
       const block = currentBlock(el);
       // looking into a chapter from the contents does not lose the place in another one
-      if (block === 0) return;
+      if (block === 0 || !el.isConnected) return;
       savePlace(book, { id: page.id, title: page.title, block, share: measure().share });
     };
     const update = () => {
       frame = 0;
+      if (!el.isConnected) return;
       const { within, share } = measure();
       line.current?.style.setProperty("transform", `scaleX(${within})`);
       const percent = Math.round(share * 100);
-      if (within >= 1) markRead(book, [page.id]);
+      // a chapter opened by a link stands for a moment at the height of the one before it
+      if (within < 1) begun = true;
+      else if (begun) markRead(book, [page.id]);
       const left = within >= 1 ? 0 : minutes(page.words * (1 - within));
       const words = pages.reduce((sum, p) => sum + p.words, 0);
       const leftBook = minutes(words * (1 - share));

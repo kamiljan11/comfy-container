@@ -1079,6 +1079,12 @@ html:has(.rd)::view-transition-new(*) {
   border-radius: 50%;
   background: var(--rd-accent);
 }
+@media (max-width: 899px) {
+  /* of a bar that is out of sight only the line itself is left */
+  .rd[data-bars="off"] .rd-line input:not(:focus-visible) {
+    visibility: hidden;
+  }
+}
 /* the chapter before and after */
 .rd .rd-way {
   display: flex;
@@ -1345,8 +1351,9 @@ html:has(.rd)::view-transition-new(*) {
   }
 }
 @media (max-width: 899px) {
+  /* out of sight, not out of the page: the text must not move when it starts and stops */
   .rd[data-auto] :is(.rd-top, .rd-bar) {
-    display: none;
+    visibility: hidden;
   }
 }
 /* words the reader has marked; a see-through colour, so the ink on it stays the ink of the page */
