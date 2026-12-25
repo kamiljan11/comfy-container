@@ -290,7 +290,8 @@ function Entry({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const text = String(new FormData(e.currentTarget).get("note") ?? "").trim();
+            // no name on the field: the browser itself never sends a note anywhere (forms.test.ts)
+            const text = (area.current?.value ?? "").trim();
             onChange({ ...note, note: text || undefined });
             setEditing(false);
           }}
@@ -299,7 +300,6 @@ function Entry({
           <textarea
             id={field}
             ref={area}
-            name="note"
             rows={3}
             maxLength={MAX_NOTE}
             defaultValue={note.note}
