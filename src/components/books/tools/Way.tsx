@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { memo } from "react";
 import type { ReaderCopy } from "../../../lib/reader/copy";
 import { nameInBar, sentenceCase } from "../../../lib/reader/flow";
 import type { PageInfo } from "../../../lib/reader/pages";
@@ -6,7 +7,7 @@ import type { BookInfo } from "../../../lib/reader/reader.functions";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 
 /** The chapter before or after, beside the steps in the bar: a sign, on a wide screen with its name. */
-export function Way({
+export const Way = memo(function Way({
   book,
   to,
   rel,
@@ -40,4 +41,4 @@ export function Way({
       </span>
     </Link>
   );
-}
+});

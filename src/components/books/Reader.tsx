@@ -200,18 +200,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
 
   const place = sentenceCase(placeName(page, chapterCount(book.pages), t));
 
-  return (
-    <div
-      className="rd rd-reading"
-      data-bars={bars ? "on" : "off"}
-      ref={root}
-      onClickCapture={onLink}
-      suppressHydrationWarning
-    >
-      <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT + EARLY_SCRIPT }} />
-      <a className="rd-skip" href="#text">
-        {t.skip}
-      </a>
+  // links cost the most of the frame; they change with the chapter, not with the page
+  const topLine = useMemo(
+    () => (
       <TopLine
         book={book}
         place={place}
@@ -224,6 +215,23 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         }}
         onMenu={() => setSheet("site")}
       />
+    ),
+    [book, place, t, w, turn, setTurn],
+  );
+
+  return (
+    <div
+      className="rd rd-reading"
+      data-bars={bars ? "on" : "off"}
+      ref={root}
+      onClickCapture={onLink}
+      suppressHydrationWarning
+    >
+      <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT + EARLY_SCRIPT }} />
+      <a className="rd-skip" href="#text">
+        {t.skip}
+      </a>
+      {topLine}
       {side}
       <main onClick={onTap}>
         {paged && <Covers />}

@@ -81,6 +81,7 @@ export function usePages({
   const at = useRef({ chapter: "", index: 0 });
   const anchor = useRef<Anchor | null>(null);
   const missing = useRef(onMissing);
+  const numbers = useRef(0);
   const waiting = useRef<1 | -1 | 0>(0);
   useEffect(() => {
     missing.current = onMissing;
@@ -136,7 +137,15 @@ export function usePages({
         under.toggleAttribute("data-night", to <= opener + 1);
       }
       el.dataset.edge = String(Math.round(edge));
-      setPages((p) => (p?.now === i && p.count === all.length ? p : { now: i, count: all.length }));
+      // the page first, its number one frame later: on a slow phone the frame of the reader takes longer
+      // to draw anew than the page itself
+      const next = { now: i, count: all.length };
+      cancelAnimationFrame(numbers.current);
+      numbers.current = requestAnimationFrame(() => {
+        setTimeout(() => {
+          setPages((p) => (p?.now === next.now && p.count === next.count ? p : next));
+        });
+      });
     },
     [leaves, drop],
   );

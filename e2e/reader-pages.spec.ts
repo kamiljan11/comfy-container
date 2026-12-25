@@ -24,6 +24,10 @@ const start = async (page: Page, path: string, hash = "") => {
 };
 /** "Strona 4 z 12 w rozdziale" and the chapter in the address. */
 const where = async (page: Page) => {
+  // the number follows its page one frame later
+  await page.evaluate(
+    () => new Promise((r) => requestAnimationFrame(() => setTimeout(() => setTimeout(r, 20)))),
+  );
   const text = (await page.locator(".rd-where span").first().textContent()) ?? "";
   const [, now, count] = /Strona (\d+) z (\d+)/.exec(text) ?? [];
   return {
@@ -62,6 +66,8 @@ const faults = (page: Page) =>
         (r.top < from - 3 || r.bottom > to + 3)
       )
         out.push(`picture cut: ${img.getAttribute("src")} ${r.top}-${r.bottom} in ${from}-${to}`);
+      if (r.height && r.bottom > from + 3 && r.top < to - 3 && (!last || r.bottom > last.bottom))
+        last = { bottom: r.bottom, el: img };
     }
     if (!last) out.push("an empty page");
     // the last words of a chapter may be a heading themselves: nothing follows it
