@@ -33,13 +33,28 @@ for (const width of [320, 390, 768, 1366])
       all
         .filter((el) => el.getClientRects().length)
         .map((el) => el.getBoundingClientRect())
-        .map((r) => ({ w: r.width, h: r.height, left: r.left, right: r.right, bottom: r.bottom })),
+        .map(({ width: w, height: h, left, right, top, bottom }) => ({
+          w,
+          h,
+          left,
+          right,
+          top,
+          bottom,
+        })),
     );
     for (const [i, b] of boxes.entries()) {
+      const over = boxes.filter(
+        (o, k) =>
+          k !== i &&
+          o.left < b.right - 0.5 &&
+          o.right > b.left + 0.5 &&
+          o.top < b.bottom - 0.5 &&
+          o.bottom > b.top + 0.5,
+      );
+      expect(over).toEqual([]);
       expect(b.w).toBeGreaterThanOrEqual(44);
       expect(b.h).toBeGreaterThanOrEqual(44);
       expect(b.right).toBeLessThanOrEqual(width);
-      if (i > 0) expect(b.left).toBeGreaterThanOrEqual(boxes[i - 1].right - 0.5);
     }
     // a word under every sign, where there is room for it
     const words = bar.locator(".rd-word");
@@ -61,7 +76,7 @@ test("A+ and A− change the letters in one tap and keep the paragraph", async (
   await page.getByRole("button", { name: "Mniejsze litery" }).click();
   await page.getByRole("button", { name: "Mniejsze litery" }).click();
   expect(await px()).toBeCloseTo(before * 0.92, 1);
-  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Mniejsze litery" }).click();
+  await page.getByRole("button", { name: "Mniejsze litery" }).click();
   await expect(page.getByRole("button", { name: "Mniejsze litery" })).toHaveAttribute(
     "aria-disabled",
     "true",

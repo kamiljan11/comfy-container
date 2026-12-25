@@ -23,6 +23,9 @@ const openContents = async (page: Page) => {
   return page.getByRole("dialog", { name: "Contents" });
 };
 
+/** The chapter being read; the next one may stand below it already. */
+const title = (page: Page) => page.locator("[data-here] h1");
+
 test.describe("without the net", () => {
   test("next, contents and search go on, and a reload opens the chapter again", async ({
     page,
@@ -40,10 +43,10 @@ test.describe("without the net", () => {
     await context.setOffline(true);
 
     await page.locator(".rd-next").click();
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
     let sheet = await openContents(page);
     await sheet.getByRole("link", { name: /Activation Sessions/ }).click();
-    await expect(page.locator("h1")).toHaveText("Activation Sessions");
+    await expect(title(page)).toHaveText("Activation Sessions");
     sheet = await openContents(page);
     await sheet.getByRole("searchbox").fill("breathing");
     await page.keyboard.press("Enter");
@@ -52,10 +55,10 @@ test.describe("without the net", () => {
     await expect(page.getByText("Something went wrong")).toHaveCount(0);
 
     await page.goto(SECOND);
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await expect(page.locator(".rd-body")).toBeVisible();
     await page.locator(".rd-next").click();
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
   });
 
   test("a chapter that is not here yet leaves the text alone and opens when the net is back", async ({
@@ -69,12 +72,12 @@ test.describe("without the net", () => {
     await context.setOffline(true);
     await page.locator(".rd-next").click();
     await expect(page.getByText(/^No connection\./)).toBeVisible();
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await expect(page.locator(".rd-body")).toBeVisible();
 
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
-    await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
+    await expect(title(page)).toHaveText("What Is Consciousness?");
     await expect(page.getByText(/^No connection\./)).toHaveCount(0);
   });
 
@@ -90,10 +93,10 @@ test.describe("without the net", () => {
     await sheet.getByRole("link", { name: /Activation Sessions/ }).click();
     await expect(page.getByText(/^No connection\./)).toBeInViewport();
     await expect(sheet).toBeHidden();
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
-    await expect(page.locator("h1")).toHaveText("Activation Sessions");
+    await expect(title(page)).toHaveText("Activation Sessions");
   });
 
   test("whoever reads on is not taken away when the net is back", async ({ page, context }) => {
@@ -108,7 +111,7 @@ test.describe("without the net", () => {
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
     await page.waitForTimeout(1500);
-    await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+    await expect(title(page)).toHaveText("What Is Spirituality?");
   });
 });
 
