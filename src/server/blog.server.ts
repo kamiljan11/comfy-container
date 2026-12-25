@@ -37,11 +37,20 @@ export function postCards(day: string, posts?: readonly Post[]): PostCard[] {
   }));
 }
 
-const filmOf = (b: Block): string | undefined => (b.t === "p" ? b.film : undefined);
+/** The film YouTube has to be asked about: one a paragraph links, or a player that waits for its premiere. */
+const filmOf = (b: Block): string | undefined =>
+  b.t === "p" ? b.film : b.t === "youtube" && b.premiere ? b.id : undefined;
+
+/** The block as the page gets it, or none when it only makes sense with a film that is not public yet. */
+function whenFilm(b: Block, open: boolean): Block[] {
+  if (b.t !== "youtube") return open ? [b] : [];
+  return [open ? { ...b, premiere: undefined } : b];
+}
 
 /**
  * One post as its page shows it, or null when there is none on this day. A paragraph about a film
- * that YouTube does not show yet is left out: its link would lead to "this video is private".
+ * that YouTube does not show yet is left out: its link would lead to "this video is private". The
+ * player of such a film stays and says when the film starts; it forgets the date once the film is out.
  */
 export async function readPost(
   slug: string,
@@ -58,7 +67,7 @@ export async function readPost(
   );
   const shown = (b: PostBody): PostBody => ({
     ...b,
-    blocks: b.blocks.filter((x) => open.get(filmOf(x) ?? "") !== false),
+    blocks: b.blocks.flatMap((x) => whenFilm(x, open.get(filmOf(x) ?? "") !== false)),
   });
   return { ...post, body: { pl: shown(post.body.pl), en: shown(post.body.en) } };
 }

@@ -6,7 +6,13 @@ import { useLang } from "../hooks/useLang";
 import type { Block } from "../data/posts";
 import { loadPost } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
-import { FREE_FILM_ID, isFreeFilmLink, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
+import {
+  FREE_FILM_ID,
+  FREE_FILM_PREMIERE,
+  isFreeFilmLink,
+  isFreeFilmOut,
+  premiereLabel,
+} from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
 import { shareImage } from "../lib/postPictures";
 import { pageMeta } from "../lib/seo";
@@ -101,6 +107,20 @@ const FILM_SOON: Record<Lang, string> = {
   pl: `Film wychodzi na YouTube ${premiereLabel("pl")}. Wtedy zadziałają też linki do rozdziałów.`,
   en: `The film opens on YouTube on ${premiereLabel("en")}. The links to its chapters start working then.`,
 };
+
+/** The moment a film that is not public yet opens, and the sentence about it. */
+function waiting(b: Extract<Block, { t: "youtube" }>, freeFilmOut: boolean, lang: Lang) {
+  if (b.id === FREE_FILM_ID)
+    return freeFilmOut ? {} : { premiere: FREE_FILM_PREMIERE, soon: FILM_SOON[lang] };
+  if (!b.premiere) return {};
+  const premiere = Date.parse(b.premiere);
+  const when = premiereLabel(lang, premiere);
+  return {
+    premiere,
+    soon:
+      lang === "pl" ? `Film wychodzi na YouTube ${when}.` : `The film opens on YouTube on ${when}.`,
+  };
+}
 
 /** Before the premiere of the free film its links are plain text: they would open a private video. */
 const FilmOut = createContext(true);
@@ -205,7 +225,8 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
           title={b.title}
           poster={b.poster}
           lang={lang}
-          soon={!filmOut && b.id === FREE_FILM_ID ? FILM_SOON[lang] : undefined}
+          tall={b.tall}
+          {...waiting(b, filmOut, lang)}
         />
       );
   }

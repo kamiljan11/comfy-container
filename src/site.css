@@ -5232,7 +5232,14 @@ section {
   background: none;
   cursor: pointer;
 }
-.post-video-frame > img,
+/* a short, 9:16: as wide as a phone, in the middle of the text */
+.post-video-tall {
+  max-width: 340px;
+  margin-inline: auto;
+}
+.post-video-tall .post-video-frame {
+  aspect-ratio: 9 / 16;
+}
 .post-video-play img {
   display: block;
   width: 100%;
@@ -5267,6 +5274,25 @@ section {
 .post-video-play:focus-visible {
   outline: 2px solid var(--teal-2);
   outline-offset: -4px;
+}
+/* what a click says before the premiere: over the whole picture; empty until then, so a screen reader
+   hears it appear. Clicks go through it to the button, which plays the film once it is out. */
+.post-video .post-video-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px 22px;
+  background: rgba(0, 0, 0, 0.86);
+  color: #fff;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.post-video .post-video-wait:empty {
+  background: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .post-video-icon {

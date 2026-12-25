@@ -193,6 +193,20 @@ describe("posts", () => {
     }
   });
 
+  it("a post that links one of his films also shows it in a player, public or not", () => {
+    const linked = /(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=))([\w-]{11})/g;
+    for (const p of POSTS)
+      for (const lang of ["pl", "en"] as const) {
+        const b = p.body[lang];
+        const players = b.blocks.flatMap((x) => (x.t === "youtube" ? [x.id] : []));
+        const links = [...JSON.stringify([b.lead, b.blocks]).matchAll(linked)].map((m) => m[1]);
+        expect(
+          links.filter((id) => id && !players.includes(id)),
+          `${p.slug} ${lang}: a film with a link and without a player`,
+        ).toEqual([]);
+      }
+  });
+
   it("a paragraph that waits for a film links that film, the same ones in both languages", () => {
     const films = POSTS.flatMap((p) => {
       const of = (lang: "pl" | "en") =>

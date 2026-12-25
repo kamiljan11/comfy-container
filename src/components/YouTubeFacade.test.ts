@@ -38,12 +38,20 @@ describe("YouTubeFacade", () => {
     expect(html("en")).toContain("Open on YouTube");
   });
 
-  it("a film that is not public yet: the picture and the date, nothing to click", () => {
+  it("a film that is not public yet: the same picture and play button, the date, no way to YouTube", () => {
     const soon = "Film wychodzi na YouTube 29 grudnia o 11:00.";
     const out = renderToString(createElement(YouTubeFacade, { ...props, lang: "pl", soon }));
     expect(out).toContain(`src="${props.poster}"`);
     expect(out).toContain(soon);
-    expect(out).not.toMatch(/<button|<a |<iframe/);
+    expect(out).toContain("post-video-icon");
+    expect(out).toContain(`aria-label="Odtwórz film: ${props.title}. ${soon}"`);
+    expect(out).not.toMatch(/<a |<iframe/);
+  });
+
+  it("a short gets a tall frame", () => {
+    const out = renderToString(createElement(YouTubeFacade, { ...props, lang: "pl", tall: true }));
+    expect(out).toContain("post-video-tall");
+    expect(out).toContain('height="1280"');
   });
 
   it("after the click: the privacy-enhanced player, titled, autoplaying, fullscreen-capable", () => {

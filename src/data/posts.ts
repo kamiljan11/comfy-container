@@ -20,8 +20,19 @@ export type Block =
   | { t: "list"; items: string[] }
   | { t: "code"; code: string }
   | { t: "img"; src: string; alt: string; caption: string; width: number; height: number }
-  /** one of Kamil's own videos; `poster` is a local image, e.g. the post's cover (ADR 0009) */
-  | { t: "youtube"; id: string; title: string; poster: string };
+  /**
+   * One of Kamil's own videos; `poster` is a local image, e.g. the post's cover (ADR 0009). The player
+   * stands in the post before the film is public too (Kamil, 2026-12-25): give `premiere`, the planned
+   * moment (ISO, UTC), and it says when the film starts. `tall` is for a short, 9:16.
+   */
+  | {
+      t: "youtube";
+      id: string;
+      title: string;
+      poster: string;
+      premiere?: string;
+      tall?: true;
+    };
 
 export type PostBody = {
   title: string;
@@ -105,6 +116,14 @@ const MONITOR = {
   src: "/blog/claude-autoshutdown/monitor.webp",
   width: 1600,
   height: 970,
+} as const;
+
+const CLONE_SHORT = {
+  t: "youtube",
+  id: "FLJ8HI8lKIk",
+  poster: "/blog/klon-ai-na-laptopie/short.webp",
+  premiere: "2027-01-14T16:00:00Z",
+  tall: true,
 } as const;
 
 export const POSTS: Post[] = [
@@ -216,6 +235,7 @@ export const POSTS: Post[] = [
             text: "Możesz to ocenić w [filmie, w którym mówi mój klon](https://www.youtube.com/shorts/FLJ8HI8lKIk). Trwa niecałą minutę i opowiada, jak karta graficzna zawiesiła się 6 razy, zanim to wszystko zadziałało.",
             film: "FLJ8HI8lKIk",
           },
+          { ...CLONE_SHORT, title: "Klon AI za darmo? 6 zawieszeń" },
           { t: "h2", id: "glos", text: "Dlaczego sklonowany głos brzmi sztucznie?" },
           {
             t: "p",
@@ -328,6 +348,7 @@ export const POSTS: Post[] = [
             text: "You can judge that in [a video in which my clone speaks](https://www.youtube.com/shorts/FLJ8HI8lKIk). It is in Polish, lasts under a minute and tells how the graphics card froze 6 times before all this worked.",
             film: "FLJ8HI8lKIk",
           },
+          { ...CLONE_SHORT, title: "An AI clone for free? 6 crashes (in Polish)" },
           { t: "h2", id: "voice", text: "Why does a cloned voice sound artificial?" },
           {
             t: "p",
