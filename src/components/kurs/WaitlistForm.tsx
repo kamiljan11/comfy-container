@@ -3,6 +3,7 @@ import { useState } from "react";
 // The submit button leaves the DOM on success: move keyboard focus to the message instead.
 const focusOnMount = (el: HTMLDivElement | null) => el?.focus();
 import { Link } from "@tanstack/react-router";
+import { useScriptReady } from "../../hooks/useScriptReady";
 import { joinCourseWaitlist } from "../../lib/waitlist.functions";
 import { CTA, filmTexts, signup } from "../../content/kurs/pl";
 import { waitlistErrorText } from "./waitlistErrors";
@@ -12,6 +13,7 @@ import { GOALS, LEVELS } from "../../lib/waitlistOptions";
 type Status = "idle" | "sending" | "sent" | "error";
 
 export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) {
+  const ready = useScriptReady();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [errorCode, setErrorCode] = useState("");
@@ -69,7 +71,7 @@ export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) 
   }
 
   return (
-    <form className="kurs-form" onSubmit={onSubmit} aria-describedby={`${id}-note`}>
+    <form className="kurs-form" method="post" onSubmit={onSubmit} aria-describedby={`${id}-note`}>
       <div className="kurs-form-row">
         <label className="kurs-field">
           <span>{signup.nameLabel}</span>
@@ -126,7 +128,7 @@ export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) 
         <button
           className="kurs-btn"
           type="submit"
-          disabled={status === "sending"}
+          disabled={!ready || status === "sending"}
           data-thread="end"
         >
           {status === "sending" ? signup.sending : CTA}

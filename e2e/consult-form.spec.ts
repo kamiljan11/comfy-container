@@ -48,12 +48,18 @@ test("before the script is there, no form can put what was typed into the addres
 }) => {
   const context = await newBoundedContext(browser, { baseURL, javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const path of ["/kontakt", "/uslugi/integracje", "/uslugi/szkolenia-ai-dla-firm"]) {
+  for (const path of [
+    ...["/kontakt", "/uslugi/integracje", "/uslugi/szkolenia-ai-dla-firm"],
+    ...["/kurs", "/slowniczek/dodaj"],
+  ]) {
     await page.goto(path);
-    const form = page.locator(".kontakt-form");
+    // the course page has its form more than once
+    const form = page
+      .locator("form")
+      .filter({ has: page.locator('input[name="email"]') })
+      .first();
     await expect(form).toHaveAttribute("method", "post");
     await expect(form.locator('button[type="submit"]')).toBeDisabled();
-    await form.locator('input[name="name"]').fill("E2E");
     await form.locator('input[name="email"]').fill("e2e@example.com");
     await form.locator('input[name="email"]').press("Enter");
     expect(new URL(page.url()).search, path).toBe("");
