@@ -15,21 +15,22 @@ export const PLANS = {
   pro: {
     writesAMonth: Infinity,
     /**
-     * One address (IPv6: one /64, which is what a household gets). `day`: answers really given, five by
-     * Kamil's decision of 2026-12-25; what fails or is no answer does not count (guru.server.ts). `tries`:
-     * accepted questions, whatever became of them, so that failing for free has an end too.
+     * One browser, known by the number the server gave it (visitor.ts). `day`: answers really given, five a
+     * person by Kamil's decision of 2026-12-25; what fails or is no answer does not count (guru.server.ts).
+     * `tries`: accepted questions, whatever became of them, so that failing for free has an end too.
      */
     visitor: { minute: 8, day: 5, tries: 15 },
-    /** The addresses around it (IPv4 /24, IPv6 /48): an office or a school, or somebody who changes theirs.
-     *  Far below everybody's, or one of them could close the guru for all others. Ten readers a day. */
-    network: { hour: 15, day: 50 },
+    /** One address with those around it (IPv4 /24, IPv6 /48): a home, an office, a school, phones of one
+     *  operator. `answers` is what stops somebody who clears the browser again and again; `hour` and `day`
+     *  count questions. All far below everybody's, or one network could close the guru for all others. */
+    network: { hour: 15, day: 50, answers: 25 },
     /** Forty readers a day who ask all their questions. */
     everybody: { hour: 60, day: 200 },
   },
   hobby: {
     writesAMonth: 2_000,
     visitor: { minute: 6, day: 5, tries: 10 },
-    network: { hour: 6, day: 15 },
+    network: { hour: 6, day: 15, answers: 10 },
     everybody: { hour: 25, day: 50 },
   },
 } as const;

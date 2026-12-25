@@ -25,10 +25,16 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   model is the third net. Then help lines are shown, not an answer.
 - **Money.** One step checks all limits and sets the worst price of the question aside before the model is called; the real
   price replaces it with the next question of that server. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
-- **Five answers a day** for one address (Kamil, 2026-12-25). Only answers really given count: a failure, a question stopped
-  before any text, a refusal, help lines, ready and remembered answers do not. The page says quietly how many are left, and
-  after the last one the hour, on the reader's clock, at which the count starts anew (midnight UTC). How many somebody may
-  have is decided in one function, `answersToday()` in `guru.allowance.ts`.
+- **Five answers a day for one person** (Kamil, 2026-12-25), which means one browser. With the first question that is let in
+  the server gives it a random number, signed, good until midnight UTC and kept in localStorage (`visitor.ts`); there is no
+  fingerprint and no account, and tomorrow's number has nothing to do with today's. A number that was made up or is from
+  yesterday counts as none. Only answers really given count: a failure, a question stopped before any text, a refusal, help
+  lines, ready and remembered answers do not. The page says quietly how many are left, and after the last one the hour, on
+  the reader's clock, at which the count starts anew. How many somebody may have is decided in `answersToday()`
+  (`guru.allowance.ts`).
+- **25 answers a day for one network** (`network.answers`; IPv4 /24, IPv6 /48) stop somebody who clears the browser again and
+  again, with a sentence of their own. The hourly limit of the network, the limits of everybody and the ceiling in dollars
+  are the real protection. All counters are in the one file, so this costs no further write: still one a question.
 - **The ledger is one small file in a private Vercel Blob store** (changed 2026-12-25, `guru.ledger.ts`, `guru.blob.ts`). A
   change reads it past the cache and writes it back on condition that it is still the version that was read; Vercel refuses
   the write otherwise and the change starts again. That is as safe as a transaction and needs no new provider: the site
@@ -51,8 +57,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   without it, because nothing is sent.
 - **Only our page:** signed page token bound to the network, two hours, a small sum the browser works out, same origin.
 - **Off until switched on:** `guru` = `on` in the configuration store; anything else hides it within a minute.
-- **Nothing is stored:** the talk lives in the memory of the open page, logs hold numbers only, addresses reach the ledger as a
-  keyed hash that changes every day.
+- **Nothing is stored:** the talk lives in the memory of the open page, logs hold numbers only, the network and the number of
+  the browser reach the ledger as keyed hashes that change every day.
 
 ## Alternatives considered
 
@@ -72,7 +78,7 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   override gives it the `zod` of the site; that part only reads the login of the Vercel command line and does not run on
   the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
 - Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
-- Hashes of addresses expire after a day but leave the file only with the next question; the privacy policy says so.
+- Those hashes expire after a day but leave the file only with the next question; the privacy policy says so.
 - A changed book: the ready answers may lose places (`guru.memory.test.ts` says so); run `scripts/guru/make-ready.ts` again.
 - The guru always asks the built-in model (`model.ts`), not the one named in the store: the ceiling in dollars needs a known
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
@@ -81,8 +87,9 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   real one does (2026-12-25, a real store was not at hand, and before the limits went down to five answers a day): 600 callers from 600 networks at once got 45 questions
   through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
-- One address is not always one person: a household, an office or the phones of one mobile operator can share the five
-  answers. A count by browser would be friendlier and is emptied by a private window, so it was not chosen.
+- A private window or a cleared browser gets five more, up to the 25 of the network. The phones of one mobile operator can
+  share a network, so on a busy day the 25 can be gone before somebody's five: one number in `settings.ts`, to be looked at
+  in the log (`why: network-answers`) after the first weeks.
 - `readAnswer` stays one function of five steps in a fixed order over the same collected places and quotations. Splitting it
   would pass that state around and makes none of these rules simpler; `GuruWindow` was split into asking (`useAsking`),
   focus (`useKeptFocus`) and its smaller parts (`GuruAsides`), because each has rules of its own.

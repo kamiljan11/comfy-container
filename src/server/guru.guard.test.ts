@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { GURU } from "../lib/guru/settings";
 import { doWork } from "../lib/guru/work";
-import { addressParts, checkPage, fromOurPage, pageToken, reserve } from "./guru.guard";
+import {
+  checkPage,
+  fromOurPage,
+  knownVisitor,
+  networkOf,
+  newVisitor,
+  pageToken,
+  reserve,
+} from "./guru.guard";
 import { fileLedger, readCounters, type Ledger } from "./guru.ledger";
 import { costOf, dollars, hasPrice, LONG_PROMPT, millionths, worstCost } from "./guru.price";
 import { memoryFile } from "./__fixtures__/memoryFile";
@@ -32,15 +40,13 @@ describe("where a call comes from", () => {
   });
 
   it.each([
-    ["203.0.113.7", "203.0.113.7", "203.0.113"],
-    ["::ffff:203.0.113.7", "203.0.113.7", "203.0.113"],
-    ["2001:db8:1:2:aaaa::1", "2001:db8:1:2", "2001:db8:1"],
-    ["2001:0db8:0001:0002:0:0:0:1", "2001:db8:1:2", "2001:db8:1"],
-    ["2001:db8::1", "2001:db8:0:0", "2001:db8:0"],
-    ["unknown", "unknown", "unknown"],
-  ])("cuts %s into a visitor and a network", (ip, visitor, network) =>
-    expect(addressParts(ip)).toEqual({ visitor, network }),
-  );
+    ["203.0.113.7", "203.0.113"],
+    ["::ffff:203.0.113.7", "203.0.113"],
+    ["2001:db8:1:2:aaaa::1", "2001:db8:1"],
+    ["2001:0db8:0001:0002:0:0:0:1", "2001:db8:1"],
+    ["2001:db8::1", "2001:db8:0"],
+    ["unknown", "unknown"],
+  ])("finds the network of %s", (ip, network) => expect(networkOf(ip)).toBe(network));
 });
 
 describe("the token of the page", () => {
@@ -70,62 +76,125 @@ describe("the token of the page", () => {
   });
 });
 
+describe("the number of the browser", () => {
+  const later = NOW + 60_000;
+
+  it("is good until midnight UTC, and only the one we gave", async () => {
+    const { token, until } = await newVisitor(SECRET, NOW);
+    expect(until).toBe(Date.UTC(2026, 11, 25));
+    const id = await knownVisitor(token, SECRET, later);
+    expect(id).toMatch(/^[0-9a-f-]{36}$/);
+    expect(await knownVisitor(token, SECRET, until)).toBeNull();
+    expect(await knownVisitor(token, "other", later)).toBeNull();
+    // a page token is signed too, but it is no visitor
+    const page = await pageToken("203.0.113.7", SECRET, NOW);
+    for (const made of ["", "anna", `x${token}`, page])
+      expect(await knownVisitor(made, SECRET, later)).toBeNull();
+  });
+});
+
 describe("limits", () => {
-  const who = (ip: string, page = ip) => ({ ip, page, secret: SECRET });
+  const who = (ip: string, page = ip, visitor = ip) => ({ ip, page, visitor, secret: SECRET });
   const WORST = 20_000; // two cents
 
   /** Asks and gets an answer, or gets none. */
-  const asks = async (ledger: Ledger, ip: string, page: string, now: number, answered = true) => {
-    const held = await reserve(ledger, who(ip, page), 1, now);
+  const asks = async (
+    ledger: Ledger,
+    { ip = "203.0.113.7", visitor = "anna", page = "p" },
+    now: number,
+    answered = true,
+  ) => {
+    const held = await reserve(ledger, who(ip, page, visitor), 1, now);
     return held.stop ? held : held.settle(1, answered);
   };
   const midnight = Date.UTC(2026, 11, 25);
+  const HOUR = 3_600_000;
 
-  it("gives a visitor the answers of the day, counts them down, and starts anew at midnight UTC", async () => {
+  it("gives a reader the answers of the day, counts them down, and starts anew at midnight UTC", async () => {
     const { ledger } = memoryLedger();
-    const ip = "203.0.113.7";
     for (let left = GURU.visitor.day - 1; left >= 0; left--)
-      expect(await asks(ledger, ip, "p", NOW)).toEqual({ left, again: midnight });
-    expect(await asks(ledger, ip, "p", NOW)).toEqual({
+      expect(await asks(ledger, {}, NOW)).toEqual({ left, again: midnight, by: "reader" });
+    expect(await asks(ledger, {}, NOW)).toEqual({
       stop: "answers",
       limit: "visitor-answers",
-      quota: { left: 0, again: midnight },
+      quota: { left: 0, again: midnight, by: "reader" },
     });
-    expect(await asks(ledger, ip, "p", midnight + 1)).toMatchObject({ left: GURU.visitor.day - 1 });
-    // that costs the others nothing
-    expect(await asks(ledger, "198.51.100.1", "q", NOW)).toMatchObject({
-      left: GURU.visitor.day - 1,
+    expect(await asks(ledger, {}, midnight + 1)).toMatchObject({ left: GURU.visitor.day - 1 });
+  });
+
+  it("gives everybody behind one address answers of their own", async () => {
+    const { ledger } = memoryLedger();
+    for (const visitor of ["anna", "piotr"])
+      for (let left = GURU.visitor.day - 1; left >= 0; left--)
+        expect(await asks(ledger, { visitor }, NOW)).toMatchObject({ left });
+    for (const visitor of ["anna", "piotr"])
+      expect(await asks(ledger, { visitor }, NOW)).toMatchObject({ limit: "visitor-answers" });
+  });
+
+  it("stops somebody who clears the browser again and again at the cap of the network, also after a restart", async () => {
+    const { ledger, file } = memoryLedger();
+    let answers = 0;
+    let last;
+    for (let id = 0; id < 9; id++)
+      for (let i = 0; i < GURU.visitor.day; i++) {
+        // other addresses of the network do not help either, nor does patience
+        const from = { visitor: `new ${id}`, ip: `203.0.113.${id}`, page: `p${id}` };
+        last = await asks(ledger, from, NOW + Math.floor(answers / 10) * HOUR);
+        if (!("stop" in last)) answers++;
+      }
+    expect(answers).toBe(GURU.network.answers);
+    const full = {
+      stop: "answers",
+      limit: "network-answers",
+      quota: { left: 0, again: midnight, by: "network" },
+    };
+    expect(last).toEqual(full);
+    const restarted = fileLedger(file);
+    expect(await asks(restarted, { visitor: "one more" }, NOW + 5 * HOUR)).toEqual(full);
+    // a reader somewhere else has all five
+    const elsewhere = { visitor: "ola", ip: "198.51.100.1" };
+    expect(await asks(restarted, elsewhere, NOW)).toMatchObject({ left: GURU.visitor.day - 1 });
+  });
+
+  it("does not promise more than the network has left", async () => {
+    const { ledger } = memoryLedger();
+    for (let i = 0; i < GURU.network.answers - 1; i++)
+      await asks(ledger, { visitor: `v${i}`, page: `p${i}` }, NOW + Math.floor(i / 10) * HOUR);
+    expect(await asks(ledger, { visitor: "anna" }, NOW + 4 * HOUR)).toEqual({
+      left: 0,
+      again: midnight,
+      by: "network",
     });
   });
 
-  it("gives a question back that brought no answer, but not for ever", async () => {
-    const { ledger } = memoryLedger();
-    const ip = "203.0.113.7";
+  it("gives a question back that brought no answer, to the reader and the network, but not for ever", async () => {
+    const { ledger, file } = memoryLedger();
     for (let i = 0; i < GURU.visitor.tries; i++)
-      expect(await asks(ledger, ip, `p${i}`, NOW + i * 60_000, false)).toMatchObject({
+      expect(await asks(ledger, { page: `p${i}` }, NOW + i * 600_000, false)).toMatchObject({
         left: GURU.visitor.day,
       });
-    expect(await asks(ledger, ip, "p", NOW + 20 * 60_000)).toMatchObject({
+    expect(await asks(ledger, {}, NOW + 3 * HOUR)).toMatchObject({
       stop: "answers",
       limit: "visitor-tries",
     });
+    await asks(ledger, { visitor: "piotr" }, NOW + 4 * HOUR);
+    const network = [...readCounters(file.text ?? "{}", 0)].find(([key]) => /^guru:na:/.test(key));
+    expect(network?.[1][0]).toBe(1);
   });
 
   it("opens again when the last question of the day was given back", async () => {
     const { ledger } = memoryLedger();
-    const ip = "203.0.113.7";
-    for (let i = 1; i < GURU.visitor.day; i++) await asks(ledger, ip, "p", NOW);
-    const last = await reserve(ledger, who(ip, "p"), 1, NOW);
-    expect(await asks(ledger, ip, "p", NOW)).toMatchObject({ stop: "answers" });
+    for (let i = 1; i < GURU.visitor.day; i++) await asks(ledger, {}, NOW);
+    const last = await reserve(ledger, who("203.0.113.7", "p", "anna"), 1, NOW);
+    expect(await asks(ledger, {}, NOW)).toMatchObject({ stop: "answers" });
     if (!last.stop) last.settle(1, false);
-    expect(await asks(ledger, ip, "p", NOW)).toMatchObject({ left: 0 });
+    expect(await asks(ledger, {}, NOW)).toMatchObject({ left: 0 });
   });
 
   it("stops a visitor in a minute", async () => {
     const { ledger } = memoryLedger();
     const all = [];
-    for (let i = 0; i <= GURU.visitor.minute; i++)
-      all.push(await asks(ledger, "203.0.113.7", "p", NOW, false));
+    for (let i = 0; i <= GURU.visitor.minute; i++) all.push(await asks(ledger, {}, NOW, false));
     expect(all.at(-1)).toMatchObject({ stop: "visitor", limit: "visitor-minute" });
   });
 
@@ -140,11 +209,15 @@ describe("limits", () => {
     expect((await reserve(ledger, who("198.51.100.9"), 1, NOW + 60_000)).stop).toBeUndefined();
   });
 
-  it("stops a network that comes back every hour", async () => {
+  it("stops a network that comes back every hour, also when nothing was answered", async () => {
     const { ledger } = memoryLedger();
     const all = [];
-    for (let i = 0; i < 6 * 60; i++)
-      all.push(await reserve(ledger, who(`203.0.113.${i % 250}`, `p${i}`), 1, NOW + i * 60_000));
+    for (let i = 0; i < 6 * 60; i++) {
+      const from = who(`203.0.113.${i % 250}`, `p${i}`, `v${i}`);
+      const held = await reserve(ledger, from, 1, NOW + i * 60_000);
+      if (!held.stop) held.settle(1, false);
+      all.push(held);
+    }
     expect(all.filter((r) => !r.stop)).toHaveLength(GURU.network.day);
     expect(all.at(-1)).toMatchObject({ stop: "visitor", limit: "network-day" });
   });

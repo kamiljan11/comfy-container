@@ -5,7 +5,7 @@
  * after it. All numbers: src/lib/guru/settings.ts.
  */
 import { GURU } from "../lib/guru/settings";
-import type { Quota } from "../lib/guru/types";
+import type { Quota, VisitorPass } from "../lib/guru/types";
 import { isWorkDone } from "../lib/guru/work";
 import { answersToday } from "./guru.allowance";
 import type { Ledger, Limited } from "./guru.ledger";
@@ -16,21 +16,19 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 const PURPOSE = "guru-page";
+const VISITOR = "guru-visitor";
 
-/** An address and the network around it, cut the way providers hand them out. Pure. */
-export function addressParts(ip: string): { visitor: string; network: string } {
-  const v4 = /(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip);
-  if (v4) {
-    const [, a, b, c, d] = v4;
-    return { visitor: `${a}.${b}.${c}.${d}`, network: `${a}.${b}.${c}` };
-  }
-  if (!ip.includes(":")) return { visitor: "unknown", network: "unknown" };
+/** The network around an address, cut the way providers hand them out. Pure. */
+export function networkOf(ip: string): string {
+  const v4 = /(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.\d{1,3}$/.exec(ip);
+  if (v4) return v4.slice(1, 4).join(".");
+  if (!ip.includes(":")) return "unknown";
   const [head, tail] = ip.toLowerCase().split("::");
   const left = head.split(":").filter(Boolean);
   const right = (tail ?? "").split(":").filter(Boolean);
   const zeros = Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0");
   const all = [...left, ...zeros, ...right].map((g) => g.replace(/^0+(?=.)/, ""));
-  return { visitor: all.slice(0, 4).join(":"), network: all.slice(0, 3).join(":") };
+  return all.slice(0, 3).join(":");
 }
 
 /** The addresses never reach the ledger: only a keyed hash of them that is another one every day. */
@@ -71,7 +69,7 @@ const isPageToken = (v: unknown): v is PageToken => {
 
 /** A token for one open page: bound to the network it was given to and good for two hours. */
 export async function pageToken(ip: string, secret: string, now: number): Promise<string> {
-  const v = await hidden(addressParts(ip).network, secret, "page");
+  const v = await hidden(networkOf(ip), secret, "page");
   return signPayload(PURPOSE, { t: now, n: crypto.randomUUID(), v }, secret);
 }
 
@@ -87,11 +85,38 @@ export async function checkPage(
   const { t, n, v } = read.payload;
   const age = now - t;
   if (age > GURU.page.tokenMinutes * MINUTE * 1000 || age < GURU.page.minAgeMs) return null;
-  if (v !== (await hidden(addressParts(ip).network, secret, "page"))) return null;
+  if (v !== (await hidden(networkOf(ip), secret, "page"))) return null;
   return (await isWorkDone(sent.token, sent.work, GURU.page.workBits)) ? n : null;
 }
 
-/** answers: the reader's own allowance of the day. visitor: too fast, or too many from around there. */
+type Numbered = { t: number; n: string };
+const isNumbered = (v: unknown): v is Numbered => {
+  const o = v as Partial<Numbered> | null;
+  return typeof o?.t === "number" && typeof o.n === "string";
+};
+const nextMidnight = (now: number) => Date.parse(dayOf(now)) + DAY * 1000;
+
+/** A number by chance for a browser that has none, good for this day (UTC). */
+export async function newVisitor(
+  secret: string,
+  now: number,
+): Promise<VisitorPass & { id: string }> {
+  const id = crypto.randomUUID();
+  const token = await signPayload(VISITOR, { t: now, n: id }, secret);
+  return { id, token, until: nextMidnight(now) };
+}
+
+/** The number in it when we gave it today, null otherwise: one made up or kept from yesterday is none. */
+export async function knownVisitor(
+  token: string,
+  secret: string,
+  now: number,
+): Promise<string | null> {
+  const read = await verifyPayload(VISITOR, token, secret, now, isNumbered);
+  return read.ok && dayOf(read.payload.t) === dayOf(now) ? read.payload.n : null;
+}
+
+/** answers: the allowance of the day, the reader's own or that of the network. visitor: too fast, or too many from around there. */
 export type Stop = "talk" | "answers" | "visitor" | "day";
 
 export type Reservation =
@@ -112,16 +137,15 @@ const MONEY_FULL_FOR = 5 * MINUTE;
 /** Counts the question and sets its worst price aside, or says which limit stops it. */
 export async function reserve(
   ledger: Ledger,
-  who: { ip: string; page: string; secret: string },
+  who: { ip: string; page: string; visitor: string; secret: string },
   worst: number,
   now: number,
 ): Promise<Reservation> {
   const day = dayOf(now);
   const month = day.slice(0, 7);
-  const at = addressParts(who.ip);
   const [visitor, network] = await Promise.all([
-    hidden(at.visitor, who.secret, day),
-    hidden(at.network, who.secret, day),
+    hidden(who.visitor, who.secret, day),
+    hidden(networkOf(who.ip), who.secret, day),
   ]);
   const { everybody, money, network: around, page, talk, visitor: one } = GURU;
   const minute = Math.floor(now / 60_000);
@@ -129,11 +153,13 @@ export async function reserve(
   const dayMoney = { key: `guru:money:${day}`, ttl: 2 * DAY };
   const monthMoney = { key: `guru:money:${month}`, ttl: 40 * DAY };
   const answers = { key: `guru:a:${visitor}:${day}`, ttl: DAY };
+  const nearby = { key: `guru:na:${network}:${day}`, ttl: DAY };
   const allowed = answersToday();
-  const quota = (used: number): Quota => ({
-    left: Math.max(0, allowed - used),
-    again: Date.parse(day) + DAY * 1000,
-  });
+  const quota = (used: number, usedNearby: number): Quota => {
+    const own = Math.max(0, allowed - used);
+    const left = Math.min(own, Math.max(0, around.answers - usedNearby));
+    return { left, again: nextMidnight(now), by: left < own ? "network" : "reader" };
+  };
   const count = (stop: Stop, limit: string, key: string, max: number, ttl: number) => ({
     stop,
     limit,
@@ -150,11 +176,12 @@ export async function reserve(
     max: millionths(usd),
     fullFor: MONEY_FULL_FOR,
   });
-  // the money of the day and the answers of the reader are read by their place below: first and third
+  // the first three are read by their place below
   const limits: (Limited & { stop: Stop; limit: string })[] = [
     coins("money-day", dayMoney, money.day),
-    coins("money-month", monthMoney, money.month),
     count("answers", "visitor-answers", answers.key, allowed, answers.ttl),
+    count("answers", "network-answers", nearby.key, around.answers, nearby.ttl),
+    coins("money-month", monthMoney, money.month),
     count("answers", "visitor-tries", `guru:t:${visitor}:${day}`, one.tries, DAY),
     count("visitor", "visitor-minute", `guru:v:${visitor}:${minute}`, one.minute, 2 * MINUTE),
     count("visitor", "network-hour", `guru:n:${network}:${hour}`, around.hour, 2 * HOUR),
@@ -164,18 +191,21 @@ export async function reserve(
     count("day", "everybody-day", `guru:all:${day}`, everybody.day, 2 * DAY),
   ];
   const { full, totals } = await ledger.take(limits);
-  if (full !== null)
-    return { stop: limits[full].stop, limit: limits[full].limit, quota: quota(allowed) };
-  const [bookedToday, , used] = totals;
+  if (full !== null) {
+    const { stop, limit } = limits[full];
+    const none = limit === "network-answers" ? quota(0, around.answers) : quota(allowed, 0);
+    return { stop, limit, quota: none };
+  }
+  const [bookedToday, used, usedNearby] = totals;
   return {
     today: bookedToday - worst,
     settle: (real, answered) => {
       ledger.owe([
         { ...dayMoney, add: real - worst },
         { ...monthMoney, add: real - worst },
-        ...(answered ? [] : [{ ...answers, add: -1 }]),
+        ...(answered ? [] : [answers, nearby].map((entry) => ({ ...entry, add: -1 }))),
       ]);
-      return quota(answered ? used : used - 1);
+      return answered ? quota(used, usedNearby) : quota(used - 1, usedNearby - 1);
     },
   };
 }

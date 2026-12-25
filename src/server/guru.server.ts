@@ -11,7 +11,7 @@ import type { GuruAsk, GuruEvent, GuruPage, GuruReply } from "../lib/guru/types"
 import { failure } from "./chatModel";
 import { alarmOnDearDay } from "./guru.alarm";
 import { answerQuestion, worstOfAsk } from "./guru.ask";
-import { checkPage, fromOurPage, pageToken, reserve } from "./guru.guard";
+import { checkPage, fromOurPage, knownVisitor, newVisitor, pageToken, reserve } from "./guru.guard";
 import { knowledge, type Knowledge } from "./guru.knowledge";
 import { ledgerFromEnv } from "./guru.ledger";
 import { readyAnswer, recall, remember } from "./guru.memory";
@@ -23,9 +23,9 @@ import { createLimiter } from "./rateLimit";
 /** How long the address itself stays in the memory of the server; the privacy policy says it too. */
 export const GURU_VISITOR_WINDOW_MS = 10 * 60_000;
 /** In front of the ledger, where one change waits for the other: a script in a loop must not make every
- *  reader wait. The ledger decides; these two only keep the crowd away from it. */
-const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.visitor.tries });
-const burst = createLimiter({ windowMs: 60_000, max: GURU.visitor.minute });
+ *  reader wait. The ledger decides; this only keeps the crowd away from it, as many as it would let in from
+ *  one network in a whole hour. */
+const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.network.hour });
 
 /** Signs page tokens and hides addresses. Only a hash made with it ever leaves the server. */
 const secretOf = (): string => process.env.GURU_SECRET || process.env.ANTHROPIC_API_KEY || "";
@@ -94,12 +94,17 @@ async function answer(
     const known = readyAnswer(ask, k) ?? (await recall(ask, secret, now));
     if (known) return { reply: { ok: true, answer: known } };
 
-    if (!burst.hit(caller.ip, now) || !loop.hit(caller.ip, now))
-      return no("visitor-loop", { ok: true, pause: "visitor" });
-    const held = await reserve(ledger, { ip: caller.ip, page, secret }, worstOfAsk(ask, k), now);
+    if (!loop.hit(caller.ip, now)) return no("visitor-loop", { ok: true, pause: "visitor" });
+    const id = await knownVisitor(ask.visitor, secret, now);
+    const fresh = id ? null : await newVisitor(secret, now);
+    const who = { ip: caller.ip, page, visitor: id ?? fresh?.id ?? "", secret };
+    const held = await reserve(ledger, who, worstOfAsk(ask, k), now);
     if (held.stop === "answers")
       return no(held.limit, { ok: true, pause: "answers", quota: held.quota });
     if (held.stop) return no(held.limit, { ok: true, pause: held.stop });
+
+    // before anything can go wrong or be stopped: this question counts for that number already
+    if (fresh) send({ type: "visitor", token: fresh.token, until: fresh.until });
 
     const bill = new Bill();
     let seen = false; // did the reader see anything of the answer?

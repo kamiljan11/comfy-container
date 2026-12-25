@@ -136,6 +136,7 @@ for (const q of set.questions as Question[]) {
       earlier: [...earlier],
       page: { token: "", work: 0 },
       agreed: true,
+      visitor: "",
       ...(q.spot ? { spot: q.spot } : {}),
     };
     try {

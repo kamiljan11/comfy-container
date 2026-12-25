@@ -4,6 +4,7 @@ import type { Locator, Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "../e2e/fixtures";
 import { CONSENT_KEY, CONSENT_WORDS } from "../src/lib/guru/consent";
 import { GURU } from "../src/lib/guru/settings";
+import { VISITOR_KEY } from "../src/lib/guru/visitor";
 
 const LOCAL = `http://127.0.0.1:${process.env.GURU_LOCAL_PORT ?? 4311}`;
 const CHAPTER = "/ksiazki/full/what-is-the-essence-of-suffering";
@@ -251,6 +252,44 @@ test("counts the answers of the day down, then says when to come back, and helps
   await expect(page.locator(".guru-help")).toContainText("Tu potrzebny jest człowiek");
   expect((await seen()).calls).toBe(calls);
   await bigEnough(page.getByRole("dialog", { name: "Guru" }));
+});
+
+test("two people behind one address have five each, and the network has its own sentence", async ({
+  browser,
+}) => {
+  const people = await Promise.all(
+    ["a", "b"].map(async () => {
+      const context = await newBoundedContext(browser, {
+        viewport: PHONE,
+        locale: "pl-PL",
+        extraHTTPHeaders: { "x-forwarded-for": "172.16.9.1" },
+      });
+      const page = await context.newPage();
+      await openGuru(page);
+      return page;
+    }),
+  );
+  for (const page of people) {
+    await ask(page);
+    await expect(page.locator(".guru-left")).toContainText("Zostały 4 pytania na dziś");
+  }
+  const [anna, piotr] = people;
+  const number = () => anna.evaluate((key) => localStorage.getItem(key), VISITOR_KEY);
+  const first = await number();
+  expect(first).toContain("token");
+  // the same number after a reload, and it goes on counting
+  await anna.reload();
+  await anna.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await anna.waitForTimeout(GURU.page.minAgeMs);
+  await ask(anna);
+  await expect(anna.locator(".guru-left")).toContainText("Zostały 3");
+  expect(await number()).toBe(first);
+  // the rest of the network has used up its answers
+  await set({ full: "guru:na:" });
+  await ask(piotr);
+  await expect(piotr.locator(".guru-a-pause")).toBeVisible();
+  await expect(piotr.locator(".guru-none-left")).toContainText("Z tej sieci zadano dziś już dużo");
+  await Promise.all(people.map((p) => p.context().close()));
 });
 
 test("asking again after a failure takes the passage along and leaves the draft alone", async ({

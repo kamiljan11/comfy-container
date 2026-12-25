@@ -50,7 +50,14 @@ const answers: { questions: string[]; raw: string }[] = [];
 for (const lang of ["pl", "en"] as const)
   for (const questions of QUESTIONS[lang]) {
     const got = await answerQuestion(
-      { question: questions[0], lang, earlier: [], page: { token: "", work: 0 }, agreed: true },
+      {
+        question: questions[0],
+        lang,
+        earlier: [],
+        page: { token: "", work: 0 },
+        agreed: true,
+        visitor: "",
+      },
       k,
       { start: () => {}, text: () => {} },
       new AbortController().signal,

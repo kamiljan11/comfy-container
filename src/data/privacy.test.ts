@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GURU_COPY } from "../lib/guru/copy";
 import { GURU } from "../lib/guru/settings";
+import { VISITOR_KEY } from "../lib/guru/visitor";
 import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
 import { GURU_VISITOR_WINDOW_MS } from "../server/guru.server";
 import { LEAD_CLIENT_WINDOW_MS } from "../server/lead.server";
@@ -67,8 +68,12 @@ describe("privacy policy", () => {
     for (const lang of ["pl", "en"] as const)
       expect(text(lang)).toContain(GURU_COPY[lang].consent.takeBack);
     expect(GURU.memory.hours).toBe(24);
-    expect(text("pl")).toContain(`dostać ${GURU.visitor.day} odpowiedzi dziennie`);
-    expect(text("en")).toContain(`${GURU.visitor.day} answers a day`);
+    expect(text("pl")).toContain(`dostawała ${GURU.visitor.day} odpowiedzi dziennie`);
+    expect(text("en")).toContain(`one person gets ${GURU.visitor.day} answers a day`);
+    for (const lang of ["pl", "en"] as const) {
+      expect(text(lang)).toContain(VISITOR_KEY);
+      expect(text(lang)).toContain(` ${GURU.network.answers} `);
+    }
     expect(text("pl")).toContain("w pamięci do 24 godzin");
   });
 

@@ -1,5 +1,5 @@
 import type { Lang } from "../../i18n";
-import type { AnswerKind, Place } from "./types";
+import type { AnswerKind, Place, Quota } from "./types";
 
 /** Words of the guru's window. What it says about the books comes from the server. */
 export interface GuruCopy {
@@ -39,7 +39,7 @@ export interface GuruCopy {
   /** How many answers are left today. */
   left: (n: number) => string;
   /** None is left; `when` comes from whenAgain(). The questions with ready answers stand below it. */
-  noneLeft: (when: string) => string;
+  noneLeft: Record<Quota["by"], (when: string) => string>;
   stopped: string;
   /** Asked before the talk is cleared, for good. */
   sure: Record<"clear" | "takeBack", { text: string; yes: string }>;
@@ -109,8 +109,12 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     edition: { short: "wersja skrócona", full: "pełny przewodnik" },
     caution: "Ostrożnie.",
     left: (n) => `${POLISH_LEFT[PL.select(n)] ?? POLISH_LEFT.many} na dziś`.replace("#", String(n)),
-    noneLeft: (when) =>
-      `Na dziś to już wszystkie Twoje pytania. Następne możesz zadać ${when}. Książka jest otwarta przez cały czas, a na te pytania odpowiadam zawsze:`,
+    noneLeft: {
+      reader: (when) =>
+        `Na dziś to już wszystkie Twoje pytania. Następne możesz zadać ${when}. Książka jest otwarta przez cały czas, a na te pytania odpowiadam zawsze:`,
+      network: (when) =>
+        `Z tej sieci zadano dziś już dużo pytań. Domownicy, biuro albo telefony jednego operatora liczą się tu razem. Następne możesz zadać ${when}. Książka jest otwarta przez cały czas, a na te pytania odpowiadam zawsze:`,
+    },
     stopped: "Przerwane, zanim skończyłem.",
     sure: {
       clear: { text: "Wyczyścić rozmowę? Nie da się jej przywrócić.", yes: "Tak, wyczyść" },
@@ -183,8 +187,12 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     edition: { short: "short version", full: "complete guidebook" },
     caution: "Take care.",
     left: (n) => `${n} ${n === 1 ? "question" : "questions"} left today`,
-    noneLeft: (when) =>
-      `Those were all your questions for today. You can ask the next ones ${when}. The book stays open all the time, and these questions I always answer:`,
+    noneLeft: {
+      reader: (when) =>
+        `Those were all your questions for today. You can ask the next ones ${when}. The book stays open all the time, and these questions I always answer:`,
+      network: (when) =>
+        `Many questions have come from this network today already. A home, an office or the phones of one operator count together here. You can ask the next ones ${when}. The book stays open all the time, and these questions I always answer:`,
+    },
     stopped: "Stopped before I was done.",
     sure: {
       clear: { text: "Clear the talk? It cannot be brought back.", yes: "Yes, clear it" },

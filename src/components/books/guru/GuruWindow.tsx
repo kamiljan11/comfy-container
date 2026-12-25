@@ -111,7 +111,7 @@ export function GuruWindow({
         {held !== null && <Consent lang={lang} question={held} onAnswer={asking.answerConsent} />}
         {held === null && !busy && quota && left === 0 && (
           <div className="guru-none-left">
-            <p>{t.noneLeft(whenAgain(quota.again, Date.now(), lang))}</p>
+            <p>{t.noneLeft[quota.by](whenAgain(quota.again, Date.now(), lang))}</p>
             <Offers questions={t.starters} onAsk={asking.offer} />
           </div>
         )}

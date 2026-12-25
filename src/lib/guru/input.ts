@@ -33,6 +33,7 @@ export function toGuruAsk(raw: unknown): GuruAsk {
     earlier,
     page: { token: words(page.token, 400), work: Number(page.work) },
     agreed: v.agreed === true,
+    visitor: words(v.visitor, 400),
     ...(spot ? { spot } : {}),
     ...(spot && marked ? { words: marked } : {}),
   };

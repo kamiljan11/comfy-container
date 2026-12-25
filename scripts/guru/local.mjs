@@ -8,7 +8,8 @@
  *
  *   node scripts/guru/local.mjs [port 4311]
  *
- * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"} or {"store":"down"};
+ * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"} or {"store":"down"}, or {"full":"guru:na:"}
+ * to fill the counters that begin like this;
  * model: good, slow, hang, cut, refuse, garbage. GET /seen tells what the model was asked and how many calls were left by the client.
  */
 import { createServer } from "node:http";
@@ -135,6 +136,12 @@ createServer(async (req, res) => {
   if (pathname === "/set") {
     const wanted = JSON.parse(await body(req));
     if (wanted.clear) file.text = null;
+    if (wanted.full) {
+      const all = JSON.parse(file.text ?? "{}");
+      for (const key of Object.keys(all)) if (key.startsWith(wanted.full)) all[key][0] = 1e6;
+      file.text = JSON.stringify(all);
+      file.version++;
+    }
     Object.assign(state, wanted);
     return json(res, state);
   }

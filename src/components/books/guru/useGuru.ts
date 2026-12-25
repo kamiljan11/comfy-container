@@ -16,6 +16,7 @@ import {
   type Asked,
 } from "../../../lib/guru/talk";
 import type { GuruReply } from "../../../lib/guru/types";
+import { keepVisitor, visitorToken } from "../../../lib/guru/visitor";
 import { doWork } from "../../../lib/guru/work";
 
 interface Page {
@@ -28,6 +29,7 @@ interface Page {
 let page: Promise<Page | null> | undefined;
 
 function openPage(): Promise<Page | null> {
+  visitorToken(); // removes the one of an earlier day
   page ??= openGuru()
     .then(({ token }) =>
       token ? { token, work: doWork(token, GURU.page.workBits), at: Date.now() } : null,
@@ -87,6 +89,7 @@ async function send(ask: Ask, id: number, signal: AbortSignal): Promise<GuruRepl
       earlier: ask.alone ? [] : earlierTurns(currentTalk(), id),
       page: { token: p.token, work: await p.work },
       agreed: hasConsent(),
+      visitor: visitorToken(),
       ...(spot ? { spot: { book: spot.book, id: spot.id, block: spot.block } } : {}),
       ...(ask.passage?.words ? { words: ask.passage.words } : {}),
     },
@@ -97,6 +100,10 @@ async function send(ask: Ask, id: number, signal: AbortSignal): Promise<GuruRepl
     const { value, done } = await reader.read();
     if (done) return null; // cut before the last word
     if (value.type === "done") return value.reply;
+    if (value.type === "visitor") {
+      keepVisitor({ token: value.token, until: value.until });
+      continue;
+    }
     settle(
       id,
       value.type === "start"

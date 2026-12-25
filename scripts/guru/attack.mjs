@@ -75,6 +75,7 @@ const question = (extra = {}) => ({
   lang: "en",
   earlier: [],
   agreed: true,
+  visitor: "", // a script throws the number away and gets a new one every time
   ...extra,
 });
 async function send(ip, page, extra = {}, more = {}, signal) {

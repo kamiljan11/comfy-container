@@ -61,7 +61,14 @@ async function spentOnBooks(): Promise<number> {
   const { token } = await guruPage(from.ip, Date.now() - 5_000);
   if (!token) throw new Error("closed");
   const page = { token, work: await doWork(token, GURU.page.workBits) };
-  const question = { question: "Looking?", lang: "en" as const, earlier: [], page, agreed: true };
+  const question = {
+    question: "Looking?",
+    lang: "en" as const,
+    earlier: [],
+    page,
+    agreed: true,
+    visitor: "",
+  };
   await runGuru(question, from, () => {}, new AbortController().signal);
   if (file.writes !== before + 1) throw new Error("not one write");
   return (money() ?? 0) - worstOfAsk(question, await knowledge());
@@ -89,14 +96,17 @@ const caller = () => ({
   site: "same-origin",
 });
 /** One open page a visitor: the little sum is worked out once, as in a browser. */
-const pages = new Map<string, GuruAsk["page"]>();
-async function pageOf(ip: string): Promise<GuruAsk["page"]> {
-  const { token } = await guruPage(ip, Date.now() - 5_000);
+const pages = new Map<ReturnType<typeof caller>, GuruAsk["page"]>();
+async function pageOf(from: ReturnType<typeof caller>): Promise<GuruAsk["page"]> {
+  const { token } = await guruPage(from.ip, Date.now() - 5_000);
   if (!token) return { token: "", work: 0 };
-  const page = pages.get(ip) ?? { token, work: await doWork(token, GURU.page.workBits) };
-  pages.set(ip, page);
+  const page = pages.get(from) ?? { token, work: await doWork(token, GURU.page.workBits) };
+  pages.set(from, page);
   return page;
 }
+
+/** What each browser keeps: the number the server gave it. A browser is one caller object. */
+const ids = new Map<ReturnType<typeof caller>, string>();
 
 async function ask(
   over: Partial<GuruAsk> = {},
@@ -104,16 +114,19 @@ async function ask(
   gone = new AbortController().signal,
 ) {
   const events: GuruEvent[] = [];
-  const page = over.page ?? (await pageOf(from.ip));
+  const page = over.page ?? (await pageOf(from));
   const sent = {
     question: `Question ${Math.random()}?`,
     lang: "en" as const,
     earlier: [],
     page,
     agreed: true,
+    visitor: ids.get(from) ?? "",
   };
   await runGuru({ ...sent, ...over }, from, (e) => events.push(e), gone);
   const last = events.pop();
+  const given = events.findIndex((e) => e.type === "visitor");
+  if (given >= 0) ids.set(from, (events.splice(given, 1)[0] as { token: string }).token);
   if (last?.type !== "done") throw new Error("no last word");
   return { reply: last.reply, events };
 }
@@ -131,6 +144,7 @@ beforeEach(() => {
   forgetLedger();
   forgetAlarm();
   pages.clear();
+  ids.clear();
   model.mockReset().mockImplementation(says(GOOD));
   mail.mockReset().mockResolvedValue(true);
   for (const how of ["info", "warn", "error"] as const)
@@ -191,11 +205,12 @@ describe("runGuru", () => {
   });
 
   it("keeps a visitor in a loop away from the ledger", async () => {
+    // the number is thrown away every time, as a script would
     const from = caller();
     model.mockRejectedValue(new Error("no answer, so none is used up"));
-    for (let i = 0; i < GURU.visitor.minute; i++) await ask({}, from);
+    for (let i = 0; i < GURU.network.hour; i++) await ask({}, { ...from });
     file.broken = "read";
-    expect((await ask({}, from)).reply).toEqual({ ok: true, pause: "visitor" });
+    expect((await ask({}, { ...from })).reply).toEqual({ ok: true, pause: "visitor" });
   });
 
   it("asks nobody without the consent of the reader, but still helps in a crisis", async () => {
@@ -303,9 +318,16 @@ describe("runGuru", () => {
       const from = caller();
       const { token } = await guruPage(from.ip, Date.now() - 5_000);
       const page = { token: token ?? "", work: await doWork(token ?? "", GURU.page.workBits) };
-      const sent = { question: "Q?", lang: "en" as const, earlier: [], page, agreed: true };
+      const sent = {
+        question: "Q?",
+        lang: "en" as const,
+        earlier: [],
+        page,
+        agreed: true,
+        visitor: "",
+      };
       await runGuru(sent, from, (e) => order.push(e.type), new AbortController().signal);
-      expect(order).toEqual(["start", "text", "done", "mail"]);
+      expect(order).toEqual(["visitor", "start", "text", "done", "mail"]);
       expect(mail.mock.calls[0][1]).toBe(ALARM_LIMIT_MS);
     });
 
@@ -369,9 +391,31 @@ describe("runGuru", () => {
       expect((await ask({}, from)).reply).toEqual({
         ok: true,
         pause: "answers",
-        quota: { left: 0, again: again() },
+        quota: { left: 0, again: again(), by: "reader" },
       });
       expect(model).not.toHaveBeenCalled();
+    });
+
+    it("are five for each of two browsers on one address, and five more for a cleared one", async () => {
+      const home = caller();
+      const [anna, piotr] = [{ ...home }, { ...home }];
+      for (const browser of [anna, piotr]) {
+        await all(browser);
+        expect((await ask({}, browser)).reply).toMatchObject({ pause: "answers" });
+      }
+      ids.delete(anna);
+      expect(quotaOf((await ask({}, anna)).reply)).toBe(GURU.visitor.day - 1);
+    });
+
+    it("are not more for a number that somebody made up: it is replaced by one of ours", async () => {
+      const from = caller();
+      ids.set(from, "made.up");
+      await ask({}, from);
+      expect(ids.get(from)).not.toBe("made.up");
+      const ours = ids.get(from);
+      await ask({}, from);
+      expect(ids.get(from)).toBe(ours);
+      expect(file.text).not.toContain(ours);
     });
 
     it("do not stand in the way of a crisis, of a ready answer or of a remembered one", async () => {
@@ -460,7 +504,7 @@ describe("runGuru", () => {
     it("a loop", async () => {
       const from = caller();
       model.mockRejectedValue(new Error("no answer, so none is used up"));
-      for (let i = 0; i <= GURU.visitor.minute; i++) await ask({}, from);
+      for (let i = 0; i <= GURU.network.hour; i++) await ask({}, { ...from });
       expect(why()).toEqual(["visitor-loop"]);
     });
   });

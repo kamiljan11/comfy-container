@@ -266,6 +266,7 @@ describe("the question", () => {
         earlier: [],
         page: { token: "", work: 0 },
         agreed: true,
+        visitor: "",
         ...over,
       },
       k,

@@ -14,6 +14,9 @@ describe.each(Object.entries(PLANS))("the limits on the plan %s", (_, plan) => {
     expect(plan.network.hour).toBeLessThanOrEqual(plan.everybody.hour / 4);
     expect(plan.network.day).toBeLessThanOrEqual(plan.everybody.day / 3);
     expect(plan.visitor.tries).toBeLessThanOrEqual(plan.network.day);
+    // more than one person has room, and failures around do not use up the answers
+    expect(plan.network.answers).toBeGreaterThanOrEqual(2 * plan.visitor.day);
+    expect(plan.network.answers).toBeLessThan(plan.network.day);
   });
 });
 
@@ -30,6 +33,8 @@ it("a reader has five answers a day on every plan, and can ask them in one go", 
     expect(visitor.tries).toBeGreaterThan(visitor.day);
   }
 });
+
+it("a network has 25 answers a day on our plan", () => expect(GURU.network.answers).toBe(25));
 
 it("the chosen plan is the one that counts", () =>
   expect(GURU).toMatchObject({ everybody: PLANS[PLAN].everybody, network: PLANS[PLAN].network }));

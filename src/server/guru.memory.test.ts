@@ -12,6 +12,7 @@ const ask = (question: string, over: Partial<GuruAsk> = {}): GuruAsk => ({
   earlier: [],
   page: { token: "", work: 0 },
   agreed: true,
+  visitor: "",
   ...over,
 });
 

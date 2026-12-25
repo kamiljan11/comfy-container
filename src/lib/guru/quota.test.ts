@@ -30,15 +30,21 @@ describe("the answers left today", () => {
     setQuota(null);
     countStopped();
     expect(currentQuota()).toBeNull();
-    setQuota({ left: 1, again: 7 });
+    setQuota({ left: 1, again: 7, by: "reader" });
     countStopped();
     countStopped();
-    expect(currentQuota()).toEqual({ left: 0, again: 7 });
+    expect(currentQuota()).toEqual({ left: 0, again: 7, by: "reader" });
     setQuota(null);
   });
 
   it("promise nothing for money", () =>
     expect(
-      JSON.stringify([GURU_COPY, GURU_COPY.pl.noneLeft(""), GURU_COPY.en.noneLeft("")]),
+      JSON.stringify([
+        GURU_COPY,
+        GURU_COPY.pl.noneLeft.reader(""),
+        GURU_COPY.pl.noneLeft.network(""),
+        GURU_COPY.en.noneLeft.reader(""),
+        GURU_COPY.en.noneLeft.network(""),
+      ]),
     ).not.toMatch(/płat|zapłac|kup|premium|\bpay|\bbuy|subscri/i));
 });

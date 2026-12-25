@@ -53,6 +53,14 @@ export interface GuruAnswer {
 export interface Quota {
   left: number;
   again: number;
+  /** Whose number it is: the reader's own five, or what the network around has left when that is less. */
+  by: "reader" | "network";
+}
+
+/** The number of a browser as the server signed it (visitor.ts), good until a moment (ms). */
+export interface VisitorPass {
+  token: string;
+  until: number;
 }
 
 export type GuruReply =
@@ -68,10 +76,13 @@ export type GuruReply =
    *  ask for it, which our own page always does. */
   | { ok: false; error: "off" | "empty" | "no-consent" | "old-page" | "api-error" };
 
-/** An answer on its way: checked paragraphs so far, then the whole reply. Without the last one the
+/** An answer on its way: a number for a browser that had none, checked paragraphs so far, then the whole reply. Without the last one the
  *  connection was cut. "start" also comes again when a second model had to take over. */
 export type GuruEvent =
-  { type: "start" } | { type: "text"; paragraphs: string[] } | { type: "done"; reply: GuruReply };
+  | ({ type: "visitor" } & VisitorPass)
+  | { type: "start" }
+  | { type: "text"; paragraphs: string[] }
+  | { type: "done"; reply: GuruReply };
 
 /** What a page of the books needs to show the guru; token null = it is switched off. */
 export interface GuruPage {
@@ -96,4 +107,6 @@ export interface GuruAsk {
   page: { token: string; work: number };
   /** The reader agreed that the question goes to the AI model (src/lib/guru/consent.ts). */
   agreed: boolean;
+  /** The number of the browser, "" when it has none yet (src/lib/guru/visitor.ts). */
+  visitor: string;
 }
