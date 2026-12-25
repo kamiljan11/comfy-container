@@ -7,6 +7,7 @@ import { Figure } from "../components/claude/Figure";
 import type { Content, Item, Section } from "../components/claude/types";
 import { en } from "../content/claude/en";
 import { pl } from "../content/claude/pl";
+import { RELEASE } from "../content/claude/release";
 import { REPO_URL } from "../lib/skillsCatalog";
 import { useLang } from "../hooks/useLang";
 import { type Lang } from "../i18n";
@@ -17,8 +18,7 @@ export const Route = createFileRoute("/claude")({
     meta: [
       ...pageMeta({
         title: "Kamil Jan | Coding Higher Mind: the AI system behind the work",
-        description:
-          "The meta layer under every project Kamil Jan builds with AI: hardened prompts, automatic checks at every step, reviewer departments with fresh context, and a loop that turns failures into checks. PG 1.12.0, counted rather than estimated, with charts. Open source.",
+        description: `The meta layer under every project Kamil Jan builds with AI: hardened prompts, automatic checks at every step, reviewer departments with fresh context, and a loop that turns failures into checks. PG ${RELEASE.version}, counted rather than estimated, with charts. Open source.`,
         url: "https://kamiljan.com/claude",
         image: "https://kamiljan.com/og/claude.png",
       }),

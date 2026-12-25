@@ -1,4 +1,5 @@
 import type { Part, Section } from "../../components/claude/types";
+import { RELEASE } from "./release";
 
 // Ostatnia część /claude: ten sam system opowiedziany jako pitch, jako zasady i w dwóch dłuższych wersjach, oraz pytania, które ludzie o niego zadają.
 // Fakty, które artykuł wyżej podaje (zasady także z plików PG: pg/design.md, bin/plan-refs-check.js, hooks/lib/risk-tier.js, bin/pg-aggregate.js,
@@ -189,7 +190,7 @@ export const tellSectionsPl: Section[] = [
       },
       {
         label: "Jak szybko to się zmienia?",
-        body: "Dziewiętnaście publicznych wersji w 98 dni, każda odpowiadała na coś prawdziwego: audyt, porównanie z 35 projektami open source, wpadkę albo tarcie w mojej własnej pracy. Od 14 października system jest w trybie utrzymania: zmienia się po incydencie, zepsutym hooku albo na moją prośbę, nie dla samej zmiany.",
+        body: `${RELEASE.count.pl} publicznych wersji w ${RELEASE.days} dni, każda odpowiadała na coś prawdziwego: audyt, porównanie z 35 projektami open source, wpadkę albo tarcie w mojej własnej pracy. Od 14 października system jest w trybie utrzymania: zmienia się po incydencie, zepsutym hooku albo na moją prośbę, nie dla samej zmiany.`,
       },
     ],
   },

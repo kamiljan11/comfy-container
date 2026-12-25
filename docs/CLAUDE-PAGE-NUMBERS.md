@@ -10,6 +10,9 @@ Stan: 7 grudnia 2026, PG 1.11.0 (prywatne PG: main `c45605a`; poprzednio 5 grudn
 `src/content/claude/content.test.ts`. Wersja PG stoi tez poza plikami tresci: opis strony w `src/routes/claude.tsx`
 (meta `description`, wyniki wyszukiwania i podglady linkow); ten sam test pilnuje, ze ma te sama wersje co `versionLine`.
 Data konca paska wersji stoi slownie w objasnieniu paska (`explain.*.ts`, klucz `strip`; ostatnie wydanie, 18 grudnia).
+25 grudnia: strona mowi o wydaniu, ktore podaje README publicznego repo (1.11.0, 18 wydan), a nie o 1.12.0, ktorego repo jeszcze nie
+oglosilo. Wersja, liczba wydan, dni i koniec paska stoja w jednym miejscu: `PUBLIC_VERSION` w `src/content/claude/release.ts`.
+Porownanie z repo: `node scripts/check-higher-mind.mjs` (kod 0 zgodne, 1 do poprawy, 2 nie sprawdzono).
 18 grudnia (PG 1.12.0) przeliczone tylko: wersja, liczba wersji i dni, pasek oraz liczby trzech nowych sekcji (`model-routing`,
 `scars-by-tool`, `export-leak`); kafelki statystyk i reszta liczb zostaja z 7 grudnia i tak sa podpisane na stronie.
 Status rysunku rutyn (`figures.cadence.status`) ma wlasna date stanu rutyn (15 listopada: wlaczenie zegara kontroli

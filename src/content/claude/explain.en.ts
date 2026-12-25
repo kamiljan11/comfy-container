@@ -1,4 +1,5 @@
 import type { ExplainUi, Explains } from "../../components/claude/types";
+import { RELEASE } from "./release";
 
 // Plain-language explanations of the parts of the /claude figures (EN). Ids match the `data-explain`
 // attributes the figures draw; Explain.test.ts checks both directions and that EN and PL explain the same parts.
@@ -591,7 +592,7 @@ export const explainEn: Explains = {
     {
       id: "strip",
       term: "The calendar strip",
-      body: "One cell per day, from September 12 to December 18. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.",
+      body: `One cell per day, from September 12 to ${RELEASE.date.en}. A filled cell is a day with a release, and a number in it means several releases that day; the gaps between them are true to scale.`,
     },
     {
       id: "number",

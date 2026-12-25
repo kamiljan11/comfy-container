@@ -1,4 +1,5 @@
 import type { Part, Section } from "../../components/claude/types";
+import { RELEASE } from "./release";
 
 // The last part of /claude: the same system told as a pitch, as rules and at two longer lengths, and the questions people ask about it.
 // Built from facts the article above states (the rules also from PG's own files: pg/design.md, bin/plan-refs-check.js, hooks/lib/risk-tier.js, bin/pg-aggregate.js,
@@ -189,7 +190,7 @@ export const tellSectionsEn: Section[] = [
       },
       {
         label: "How fast does it change?",
-        body: "Nineteen public versions in 98 days, each answering something real: an audit, a comparison with 35 open-source projects, a failure, or friction in my own work. Since October 14 it is in maintenance mode: it changes after an incident, a broken hook or my request, not for its own sake.",
+        body: `${RELEASE.count.en} public versions in ${RELEASE.days} days, each answering something real: an audit, a comparison with 35 open-source projects, a failure, or friction in my own work. Since October 14 it is in maintenance mode: it changes after an incident, a broken hook or my request, not for its own sake.`,
       },
     ],
   },
