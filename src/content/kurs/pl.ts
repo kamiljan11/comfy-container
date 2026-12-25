@@ -54,11 +54,11 @@ export const CTA = "Zapisz się na listę";
 
 /** Shown near the top in both languages: the site has an English toggle and browsers translate pages. */
 export const polishOnly = {
-  pl: "Kurs jest nagrany tylko po polsku.",
+  pl: "Kurs jest tylko po polsku.",
   /** Shown only when the site runs in English (header toggle or an English browser). */
   en: {
     title: "This course is available in Polish only",
-    text: "Every lesson and video is recorded in Polish. The page below stays in Polish; if your browser translates it, the course itself is still in Polish.",
+    text: "Every lesson and video is in Polish. The page below stays in Polish; if your browser translates it, the course itself is still in Polish.",
   },
 };
 
@@ -373,7 +373,7 @@ export const later: LaterEdition[] = [
 ];
 
 export const programNote =
-  "Na start nagrywam lekcje od 1 do 5, z dopiskiem „na start” na liście. Każdą kolejną lekcję dogrywam osobno, po jednej, w kolejności numerów. Tytuły dalszych lekcji mogą się jeszcze zmienić. Dużą część zrobisz na darmowym planie Claude.";
+  "Na start wychodzą lekcje od 1 do 5, z dopiskiem „na start” na liście. Każda kolejna lekcja wychodzi osobno, po jednej, w kolejności numerów. Tytuły dalszych lekcji mogą się jeszcze zmienić. Dużą część zrobisz na darmowym planie Claude.";
 
 export const lessonAnatomy = {
   title: "Jak wygląda jedna lekcja",
@@ -490,8 +490,8 @@ export const author = {
     "Sam używam tego, czego uczę: mój Claude o stałych porach zbiera dla mnie nowości o AI.",
   ],
   voice: {
-    title: "Mój głos, sklonowany",
-    text: "Wstęp i koniec każdej lekcji nagrywam sam, przed kamerą. Pokazy na ekranie i rysunki czyta mój klon głosu. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
+    title: "Lekcje prowadzi mój klon",
+    text: "Lekcje, od pierwszej, prowadzi mój cyfrowy klon: głos i twarz zrobiła sztuczna inteligencja z moich nagrań. Za to, co mówi, odpowiadam ja. Darmowy film nagrałem sam. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
   },
 };
 
@@ -530,7 +530,7 @@ export const threadBot: Readonly<Record<string, string>> = {
 export const subscription = {
   title: "Co planuję w subskrypcji",
   items: [
-    { title: "Ten kurs", text: "Na start lekcje od 1 do 5, a potem kolejne, dogrywane po jednej." },
+    { title: "Ten kurs", text: "Na start lekcje od 1 do 5, a potem kolejne, dodawane po jednej." },
     {
       title: "Zamknięta społeczność",
       text: "Miejsce na pytania i wymianę z innymi, którzy przechodzą ten sam kurs.",
@@ -544,7 +544,7 @@ export const subscription = {
 
 export const freeStart = {
   title: "Sprawdź, czy pasuje ci mój sposób uczenia",
-  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: na start pięć lekcji, a potem kolejne, dogrywane po jednej. Po każdej lekcji jest zadanie na twoich własnych sprawach, więc zostajesz z rzeczami, które Claude już robi za ciebie.",
+  text: "Zanim się zapiszesz, obejrzyj darmową część na YouTube: 2 godziny 18 minut, od założenia konta do tego, jak pracuję na co dzień. Jeśli po niej wiesz, co robić dalej, to wystarczy i nic nie musisz kupować. Kurs idzie dalej: na start pięć lekcji, a potem kolejne, dodawane po jednej. Po każdej lekcji jest zadanie na twoich własnych sprawach, więc zostajesz z rzeczami, które Claude już robi za ciebie.",
   links: [
     // one link only: the coding system (/claude) is hard to follow for a beginner and pulls them
     // away from the course (Kamil 2026-12-19); the course page does not describe or link it
@@ -561,10 +561,10 @@ export const faq = [
     a: "Cenę podam przy starcie. Plan jest taki, że to jedna subskrypcja: ten kurs, społeczność i kursy innych praktyków.",
   },
   {
-    // Pro price and Cowork on paid plans only: checked 2026-12-19 on claude.com/pricing and
+    // Pro price and Cowork on paid plans only: checked 2026-12-25 on claude.com/pricing and
     // support.claude.com (~/Dane/kurs-claude/pytania-ludzi/weryfikacja-2026-12-19.md). Recheck before launch.
     q: "Czy potrzebuję płatnego Claude?",
-    a: "Na start nie. Lekcje od 1 do 12 zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, czyli raporcie z wielu stron. Potrzebujesz go przy Coworku, czyli zlecaniu Claude'owi dłuższych zadań. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus VAT. Płacisz za niego firmie Anthropic, która robi Claude'a, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
+    a: "Na start nie. Lekcje od 1 do 12 zrobisz prawie w całości na darmowym planie. Płatny przydaje się przy kilku funkcjach, na przykład przy trybie Research, czyli raporcie z wielu stron. Potrzebujesz go przy Coworku, czyli zlecaniu Claude'owi dłuższych zadań. Wtedy wystarcza plan Pro: 20 dolarów miesięcznie plus VAT (cena z 25 grudnia 2026). Płacisz za niego firmie Anthropic, która robi Claude'a, osobno od kursu. W lekcji drugiej pokazuję plany dla jednej osoby i mówię, kiedy warto dopłacić.",
   },
   {
     q: "Pro czy Max?",
@@ -584,7 +584,7 @@ export const faq = [
   },
   {
     q: "Czy wszystko jest po polsku?",
-    a: "Tak, kurs jest nagrany tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
+    a: "Tak, kurs jest tylko po polsku. Menu Claude nie ma polskiej wersji, więc każdą angielską nazwę od razu tłumaczę. Z Claude rozmawiasz po polsku bez problemu.",
   },
   {
     q: "Używam ChatGPT albo Gemini. Czy ten kurs jest dla mnie?",
@@ -596,7 +596,7 @@ export const faq = [
   },
   {
     q: "Kiedy kurs ruszy?",
-    a: "Nie podaję daty, dopóki lekcje nie są nagrane i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
+    a: "Nie podaję daty, dopóki lekcje nie są gotowe i sprawdzone. Osoby z listy dostaną wiadomość pierwsze.",
   },
   {
     q: "Co się stanie z moim adresem e-mail?",
@@ -735,7 +735,7 @@ export const intro = {
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
   ],
-  verbs: ["Układam program", "Nagrywam lekcje", "Piszę zadania", "Sprawdzam całość"],
+  verbs: ["Układam program", "Składam lekcje", "Piszę zadania", "Sprawdzam całość"],
   done: "Gotowe. Ten terminal zostaje na stronie.",
   agentsDone: "agenty skończyły",
   docking: "Zwijam sesję do strony…",

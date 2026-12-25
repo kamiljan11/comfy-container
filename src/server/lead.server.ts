@@ -16,6 +16,8 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 import { withChosenModel } from "./chatModel";
 import { isCut, MODEL_SETTINGS } from "./model";
 import { createLimiter, firstForwardedIp } from "./rateLimit";
+import { isValidEmail } from "../lib/emailShape";
+import { serviceBrief, type ServiceFormInput } from "../lib/serviceForm";
 import {
   createResend,
   upsertContact,
@@ -23,7 +25,7 @@ import {
   type Resend,
 } from "./resendContacts.server";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export { isValidEmail };
 
 /** The mail to Kamil waits for the brief, retries included; after that it goes out without one. */
 export const BRIEF_TIME_LIMIT_MS = 15_000;
@@ -34,7 +36,8 @@ const MAX_TRANSCRIPT_MESSAGES = 20; // how many chat turns feed the AI brief / e
 const MAX_CONVERSATION_CHARS = 6000; // chat history truncation before it hits the model
 const MAX_NAME_CHARS = 120;
 const MAX_EMAIL_CHARS = 160;
-const MAX_MESSAGE_CHARS = 4000;
+/** Exported for the test that the longest service form fits. */
+export const MAX_MESSAGE_CHARS = 4000;
 const MIN_MESSAGE_CHARS = 2;
 
 export type LeadMessage = { role: "user" | "assistant"; content: string };
@@ -46,6 +49,8 @@ export type LeadInput = {
   hp?: string; // honeypot, real users never fill this
   /** "chat", or the path of the page the consultation form sat on (e.g. "/kontakt"). */
   source?: string;
+  /** A dedicated service form: its answers are checked and written out here, `message` is ignored. */
+  form?: ServiceFormInput;
 };
 export type LeadResult = { ok: true } | { ok: false; error: string };
 
@@ -103,10 +108,6 @@ export function esc(s: string) {
 /** HTML-escape then turn newlines into <br/>. Pure — exported for tests, no I/O. */
 export function br(s: string) {
   return esc(s).replace(/\n/g, "<br/>");
-}
-/** Same shape check used by the contact/newsletter forms. Pure — exported for tests. */
-export function isValidEmail(email: string): boolean {
-  return EMAIL_RE.test(email);
 }
 
 async function buildBrief(transcript: LeadMessage[], message: string): Promise<string> {
@@ -174,7 +175,14 @@ export async function sendLead(input: LeadInput): Promise<LeadResult> {
     .trim()
     .slice(0, MAX_NAME_CHARS);
   const email = (input.email || "").replace(/\s+/g, "").slice(0, MAX_EMAIL_CHARS);
-  const message = (input.message || "").trim().slice(0, MAX_MESSAGE_CHARS);
+  // the text of a service form is made here from the checked answers, never taken from the request
+  const brief = input.form ? serviceBrief(input.form) : null;
+  if (input.form && !brief) {
+    console.warn("[lead] service form refused: an answer does not hold", { form: input.form.slug });
+    return { ok: false, error: "bad-answers" };
+  }
+  const source = brief?.source ?? input.source;
+  const message = (brief?.message ?? input.message ?? "").trim().slice(0, MAX_MESSAGE_CHARS);
   const transcript = Array.isArray(input.transcript)
     ? input.transcript.slice(-MAX_TRANSCRIPT_MESSAGES)
     : [];
@@ -209,14 +217,13 @@ export async function sendLead(input: LeadInput): Promise<LeadResult> {
     from,
     to: [to],
     reply_to: email,
-    subject: `New lead from kamiljan.com: ${name || email}`,
+    subject: `New lead from kamiljan.com${brief ? `, ${brief.service}` : ""}: ${name || email}`,
     html,
     text,
   });
   // Only a delivered lead is filed: on send-failed the visitor is told to write again, and an
   // address nobody's lead reached Kamil with must not land in the list (PR #139 review).
-  if (sent.ok)
-    await fileLead(resend, leadContact({ name, email, source: input.source }, new Date(now)), now);
+  if (sent.ok) await fileLead(resend, leadContact({ name, email, source }, new Date(now)), now);
   return sent;
 }
 

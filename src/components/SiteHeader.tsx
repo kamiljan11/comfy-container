@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
-import { SERVICES } from "../data/services";
+import { SERVICE_GROUPS } from "../data/services";
 import { AREAS } from "../data/areas";
 import { usePageLang } from "../hooks/usePageLang";
 import { LangToggle } from "./LangToggle";
@@ -86,7 +86,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [lang, toggleLang] = usePageLang();
   const t = COPY[lang];
-  const services = SERVICES[lang];
+  const serviceGroups = SERVICE_GROUPS[lang];
   const areas = AREAS[lang];
   const aboutItems = ABOUT_ITEMS[lang];
   const knowledgeItems = KNOWLEDGE_ITEMS[lang];
@@ -182,17 +182,24 @@ export function SiteHeader() {
               <Chevron />
             </button>
             <div id="dd-services" className={`nav-dd-panel${open === "services" ? " open" : ""}`}>
-              {services.map((s) => (
-                <Link
-                  key={s.slug}
-                  className="nav-dd-item"
-                  to="/uslugi/$slug"
-                  params={{ slug: s.slug }}
-                  onClick={() => setOpen(null)}
-                >
-                  <strong>{s.navLabel}</strong>
-                  <span>{s.micro[0]}</span>
-                </Link>
+              {serviceGroups.map((g) => (
+                <div key={g.id} className="nav-dd-group" role="group" aria-label={g.title}>
+                  <span className="nav-dd-title" aria-hidden="true">
+                    {g.title}
+                  </span>
+                  {g.list.map((s) => (
+                    <Link
+                      key={s.slug}
+                      className="nav-dd-item"
+                      to="/uslugi/$slug"
+                      params={{ slug: s.slug }}
+                      onClick={() => setOpen(null)}
+                    >
+                      <strong>{s.navLabel}</strong>
+                      <span>{s.micro[0]}</span>
+                    </Link>
+                  ))}
+                </div>
               ))}
               <Link className="nav-dd-all" to="/uslugi" onClick={() => setOpen(null)}>
                 {t.allServices} →
@@ -369,10 +376,17 @@ export function SiteHeader() {
             <Chevron />
           </button>
           <div className="mm-sub" id="mm-services" hidden={sheetGroup !== "services"}>
-            {services.map((s) => (
-              <Link key={s.slug} to="/uslugi/$slug" params={{ slug: s.slug }}>
-                {s.navLabel}
-              </Link>
+            {serviceGroups.map((g) => (
+              <div key={g.id} className="mm-part" role="group" aria-label={g.title}>
+                <span className="mm-part-title" aria-hidden="true">
+                  {g.title}
+                </span>
+                {g.list.map((s) => (
+                  <Link key={s.slug} to="/uslugi/$slug" params={{ slug: s.slug }}>
+                    {s.navLabel}
+                  </Link>
+                ))}
+              </div>
             ))}
             <Link to="/uslugi" className="mm-all">
               {t.allServices} →

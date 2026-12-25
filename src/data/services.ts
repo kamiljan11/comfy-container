@@ -1,8 +1,12 @@
 import { type Lang } from "../i18n";
+import { AI_SERVICES_EN } from "./aiServices.en";
+import { AI_SERVICES_PL } from "./aiServices.pl";
 
 /**
  * Service pages under /uslugi, listed in the header's Usługi menu and fed to
- * the homepage offer block (pickHomePains) and ServicePageBody.
+ * the homepage offer block (pickHomePains) and ServicePageBody. Two groups
+ * (SERVICE_GROUPS): systems and automation, written here, and AI for the team
+ * itself, written in aiServices.pl.ts / aiServices.en.ts.
  *
  * Every claim here maps to something that is actually running in production.
  * The pages used to end in a tile row of production metrics; Kamil cut it
@@ -13,6 +17,21 @@ import { type Lang } from "../i18n";
 export type ServiceProblem = { tag: string; title: string; body: string };
 export type ServicePoint = { title: string; body: string };
 export type ServiceFaq = { q: string; a: string };
+export type ServiceLink = { label: string; href: string };
+export type ServiceStep = { meta: string; title: string; body: string };
+
+/** What a page says about working together, instead of the shared copy in ServicePageBody. */
+export type ServiceCollab = {
+  /** The one call to action of the page: hero, middle and the form's button. */
+  cta: string;
+  processTitle: string;
+  processLead: string;
+  steps: ServiceStep[];
+  midTitle: string;
+  finalTitle: string;
+  finalLead: string;
+  finalNote: string;
+};
 
 export type Service = {
   slug: string;
@@ -35,9 +54,16 @@ export type Service = {
   uses?: ServicePoint[];
   faqTitle: string;
   faq: ServiceFaq[];
+  /** The page answers everything itself: the shared questions speak of a system built for a client. */
+  ownFaqOnly?: boolean;
+  /** What he runs himself in this field, with links a reader can check. */
+  proof?: { eyebrow: string; title: string; body: string; links: ServiceLink[] };
+  /** For whom this is not. */
+  notFor?: { title: string; items: ServicePoint[] };
+  collab?: ServiceCollab;
 };
 
-const PL: Service[] = [
+const SYSTEMS_PL: Service[] = [
   {
     slug: "systemy-dla-firm",
     navLabel: "Systemy dla firm",
@@ -291,7 +317,7 @@ const PL: Service[] = [
       },
       {
         title: "Granice powiedziane, zanim zapytasz",
-        body: "Korzystam z modeli przez API. Nie trenuję ich ani nie dostrajam. Formalnego zestawu testów jakości modelu jeszcze nie mam i mówię to od razu, bo dowiedzenie się o tym później kosztowałoby Cię więcej.",
+        body: "W takich wdrożeniach korzystam z gotowych modeli przez API i ich nie dostrajam. Formalnego zestawu testów jakości modelu jeszcze nie mam i mówię to od razu, bo dowiedzenie się o tym później kosztowałoby Cię więcej.",
       },
     ],
     faqTitle: "Pytania, które padają najczęściej",
@@ -503,11 +529,11 @@ const PL: Service[] = [
 
   {
     slug: "wdrozenie-i-szkolenie",
-    navLabel: "Wdrożenie i szkolenie",
-    metaTitle: "Wdrożenie systemu i szkolenie zespołu z AI | Kamil Jan",
+    navLabel: "Wdrożenie systemu",
+    metaTitle: "Wdrożenie systemu i nauka zespołu | Kamil Jan",
     metaDescription:
-      "Doprowadzam system do momentu, w którym zespół używa go bez mojego udziału. Szkolenia z AI i automatyzacji oparte na procesach, które ludzie faktycznie wykonują.",
-    eyebrow: "WDROŻENIE I SZKOLENIE",
+      "Doprowadzam system do momentu, w którym zespół używa go bez mojego udziału. Ludzie uczą się go na własnych zleceniach, a materiały zostają w firmie.",
+    eyebrow: "WDROŻENIE SYSTEMU",
     h1: "System, którego zespół faktycznie zaczyna używać",
     lead: "Zbudowanie systemu to połowa roboty. Druga połowa to doprowadzenie do momentu, w którym ludzie używają go bez przypominania, a ta połowa decyduje, czy projekt był inwestycją czy kosztem.",
     micro: ["Zespół umie to prowadzić", "Materiały zostają u Was", "Wsparcie po starcie"],
@@ -580,7 +606,7 @@ const PL: Service[] = [
       },
       {
         q: "Czy szkolicie też z narzędzi, których nie budowaliście?",
-        a: "Tak, jeśli chodzi o pracę z AI i automatyzacją w codziennych zadaniach. Szkolenie z konkretnego systemu zewnętrznego ma sens tylko wtedy, gdy najpierw go poznam: inaczej byłoby czytaniem cudzej dokumentacji na głos.",
+        a: "Tak, pracy z gotowymi programami AI uczę w ramach osobnej usługi „Szkolenia z AI”. Szkolenie z konkretnego systemu zewnętrznego ma sens tylko wtedy, gdy najpierw go poznam: inaczej byłoby czytaniem cudzej dokumentacji na głos.",
       },
       {
         q: "Co, jeśli zespół nie chce nowego systemu?",
@@ -594,7 +620,7 @@ const PL: Service[] = [
   },
 ];
 
-const EN: Service[] = [
+const SYSTEMS_EN: Service[] = [
   {
     slug: "systemy-dla-firm",
     navLabel: "Internal systems",
@@ -849,7 +875,7 @@ const EN: Service[] = [
       },
       {
         title: "Limits stated before you ask",
-        body: "I use foundation models via API. I don't train or fine-tune them. There is no formal eval harness yet, and I say so immediately, because finding that out later would cost you more.",
+        body: "In this kind of work I use ready-made models via API and don't fine-tune them. There is no formal eval harness yet, and I say so immediately, because finding that out later would cost you more.",
       },
     ],
     faqTitle: "Questions I get asked",
@@ -1060,11 +1086,11 @@ const EN: Service[] = [
 
   {
     slug: "wdrozenie-i-szkolenie",
-    navLabel: "Rollout & training",
-    metaTitle: "System rollout and team training on AI and automation | Kamil Jan",
+    navLabel: "System rollout",
+    metaTitle: "System rollout: your team learns to run it | Kamil Jan",
     metaDescription:
-      "I take a system to the point where the team uses it without me. Training on AI and automation grounded in the processes people actually perform.",
-    eyebrow: "ROLLOUT & TRAINING",
+      "I take a system to the point where the team uses it without me. People learn it on their own jobs, and the materials stay in the company.",
+    eyebrow: "SYSTEM ROLLOUT",
     h1: "A system the team actually starts using",
     lead: "Building the system is half the work. The other half is getting to the point where people use it without being reminded, and that half decides whether the project was an investment or a cost.",
     micro: ["Your team can run it", "Materials stay with you", "Support after launch"],
@@ -1137,7 +1163,7 @@ const EN: Service[] = [
       },
       {
         q: "Do you train on tools you didn't build?",
-        a: "Yes, for working with AI and automation in everyday tasks. Training on a specific third-party system only makes sense once I've learned it properly: otherwise it's reading someone else's documentation aloud.",
+        a: "Yes, work with ready-made AI programs is a service of its own, “AI training”. Training on a specific third-party system only makes sense once I've learned it properly: otherwise it's reading someone else's documentation aloud.",
       },
       {
         q: "What if the team doesn't want the new system?",
@@ -1151,21 +1177,61 @@ const EN: Service[] = [
   },
 ];
 
-export const SERVICES: Record<Lang, Service[]> = { en: EN, pl: PL };
+/** Every service, group after group: the order of the menu, the footer and the palette. */
+export const SERVICES: Record<Lang, Service[]> = {
+  en: [...SYSTEMS_EN, ...AI_SERVICES_EN],
+  pl: [...SYSTEMS_PL, ...AI_SERVICES_PL],
+};
+
+export type ServiceGroup = { id: "systems" | "ai"; title: string; lead: string; list: Service[] };
+
+/** The same services in the two parts a reader sees in the menu, on /uslugi and on the homepage. */
+export const SERVICE_GROUPS: Record<Lang, ServiceGroup[]> = {
+  en: [
+    {
+      id: "systems",
+      title: "Systems and automation",
+      lead: "I build a program or a connection that takes work over.",
+      list: SYSTEMS_EN,
+    },
+    {
+      id: "ai",
+      title: "AI for your team",
+      lead: "Your people get the knowledge and tools to work with AI themselves.",
+      list: AI_SERVICES_EN,
+    },
+  ],
+  pl: [
+    {
+      id: "systems",
+      title: "Systemy i automatyzacja",
+      lead: "Buduję program albo połączenie, które przejmuje część pracy.",
+      list: SYSTEMS_PL,
+    },
+    {
+      id: "ai",
+      title: "AI dla zespołu",
+      lead: "Twoi ludzie dostają wiedzę i narzędzia, żeby sami pracować z AI.",
+      list: AI_SERVICES_PL,
+    },
+  ],
+};
 
 export function getService(lang: Lang, slug: string): Service | undefined {
   return SERVICES[lang].find((s) => s.slug === slug);
 }
 
-export const SERVICE_SLUGS = PL.map((s) => s.slug);
+export const SERVICE_SLUGS = SERVICES.pl.map((s) => s.slug);
 
 export type HomePain = ServiceProblem & { slug: string };
 
 /**
- * Six problem cards for the homepage, one per service: the i-th problem of the
- * i-th service. Every service lists its problems in the same tag order (data,
- * efficiency, process, risk, technology, people), so walking the diagonal
- * gives six different tags and every card links to a different service page.
+ * Problem cards for the homepage, one per service it is given: the i-th problem
+ * of the i-th service. The homepage gives it the systems group only: its heading
+ * says "problems I get called in for", and nobody has called for the AI group
+ * yet. Those six list their problems in the same tag order (data, efficiency,
+ * process, risk, technology, people), so walking the diagonal gives six
+ * different tags and every card links to a different service page.
  * A service without problems is skipped rather than rendering an empty card.
  */
 export function pickHomePains(services: Service[]): HomePain[] {

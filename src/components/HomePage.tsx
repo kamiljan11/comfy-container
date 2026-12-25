@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import Hero3D from "./Hero3D";
 import ChatBot from "./ChatBot";
-import { useLang } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { langHref } from "../lib/langHref";
 import { PainGrid, SolutionTabs } from "./OfferSections";
 import { T, type Lang } from "../i18n";
@@ -112,7 +112,6 @@ const STACK = [
   "Cloudflare Workers",
   "Vercel",
   "Python",
-  "n8n",
   "MCP",
   "RAG",
   "PostgreSQL",
@@ -139,11 +138,11 @@ const ENGAGE_META = [
  * the proof (Work) and a way to get in touch. `about` is /o-mnie — who Kamil
  * is: About, capabilities, ways to work together, the books. Kamil's split:
  * Work stays on the homepage, everything personal moves to /o-mnie.
- * The server language follows ssrLangFor: English on /, Polish on /o-mnie.
+ * The server language follows ssrLangFor: English on /, on /o-mnie Polish or the one in the address.
  */
 export function HomePage({ variant }: { variant: "offer" | "about" }) {
   const isOffer = variant === "offer";
-  const [lang] = useLang(isOffer ? "en" : "pl");
+  const [lang] = usePageLang();
   const [openEngage, setOpenEngage] = useState<number | null>(0);
   const btnRef = useRef<HTMLAnchorElement>(null);
   const contactRef = useRef<HTMLElement>(null);

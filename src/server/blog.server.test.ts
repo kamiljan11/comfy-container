@@ -67,7 +67,7 @@ describe("the one post that was public before the date decided", () => {
 
   it("stands on the site before its date", async () => {
     expect(slugs(postsOut("2026-12-24"))).toContain("claude-od-zera-darmowy-kurs");
-    expect((await readPost("claude-od-zera-darmowy-kurs", "2026-12-24"))?.date).toBe("2026-12-30");
+    expect((await readPost("claude-od-zera-darmowy-kurs", "2026-12-24"))?.date).toBe("2026-12-29");
   });
 });
 
@@ -120,6 +120,22 @@ describe("readPost and a paragraph about a film", () => {
     ask.mockClear();
     await readPost("claude-autoshutdown", "2027-01-14", { filmIsPublic: ask });
     expect(ask).not.toHaveBeenCalled();
+  });
+
+  it("keeps the player of a closed film with its date, and drops the date once the film is out", async () => {
+    const player: Block = {
+      t: "youtube",
+      id: "one",
+      title: "the film",
+      poster: "/p.webp",
+      premiere: "2027-01-14T16:00:00Z",
+    };
+    const posts = [post("a", "2027-01-14", [player])];
+    const blocks = async (open: boolean) =>
+      (await readPost("a", "2027-01-14", { posts, filmIsPublic: () => Promise.resolve(open) }))
+        ?.body.pl.blocks;
+    expect(await blocks(false)).toEqual([player]);
+    expect(await blocks(true)).toEqual([{ ...player, premiere: undefined }]);
   });
 
   it("leaves the data as it is: the next visitor may find the film open", async () => {

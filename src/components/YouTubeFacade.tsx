@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type Lang } from "../i18n";
-import { embedUrl, watchUrl } from "../lib/youtube";
+import { embedUrl, premierePassed, watchUrl } from "../lib/youtube";
 
 /**
  * A YouTube video in a blog post (ADR 0009). Until the reader clicks, this is
@@ -8,18 +8,23 @@ import { embedUrl, watchUrl } from "../lib/youtube";
  * so the page keeps its "no third-party cookies" promise. The click swaps in
  * the youtube-nocookie player, which then starts playing; focus moves into it
  * so a keyboard or screen reader user is not thrown back to the top of the page.
+ *
+ * A film that is not public yet has the same place, picture and play button (Kamil, 2026-12-25). Until
+ * its premiere a click says when it starts instead of loading YouTube's "this video is private".
  */
 
-const COPY: Record<Lang, { play: string; note: string; open: string }> = {
+const COPY: Record<Lang, { play: string; note: string; open: string; wait: string }> = {
   pl: {
     play: "Odtwórz film",
     note: "Po kliknięciu film ładuje się z YouTube (Google).",
     open: "Otwórz na YouTube",
+    wait: "Film zacznie grać w tym miejscu.",
   },
   en: {
     play: "Play the video",
     note: "After the click the video loads from YouTube (Google).",
     open: "Open on YouTube",
+    wait: "The film will play right here.",
   },
 };
 
@@ -52,27 +57,31 @@ export function YouTubeFacade({
   poster,
   lang,
   soon,
+  premiere,
+  tall,
 }: {
   id: string;
   title: string;
   poster: string;
   lang: Lang;
-  /** the film is not public yet: this sentence and the picture instead of a player and a link */
+  /** the film is not public yet: the sentence that says when it opens */
   soon?: string;
+  /** when it opens (ms): a page left open over that moment plays the film at the next click */
+  premiere?: number;
+  /** a short, 9:16 */
+  tall?: boolean;
 }) {
   const [playing, setPlaying] = useState(false);
+  const [asked, setAsked] = useState(false);
   const c = COPY[lang];
-  if (soon)
-    return (
-      <figure className="post-video">
-        <div className="post-video-frame">
-          <img src={poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
-        </div>
-        <figcaption>{soon}</figcaption>
-      </figure>
-    );
+  const figure = tall ? "post-video post-video-tall" : "post-video";
+  const size = tall ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
+  const click = () => {
+    if (soon && !premierePassed(premiere, Date.now())) setAsked(true);
+    else setPlaying(true);
+  };
   return (
-    <figure className="post-video">
+    <figure className={figure}>
       <div className="post-video-frame">
         {playing ? (
           <YouTubePlayer id={id} title={title} />
@@ -80,19 +89,28 @@ export function YouTubeFacade({
           <button
             type="button"
             className="post-video-play"
-            onClick={() => setPlaying(true)}
-            aria-label={`${c.play}: ${title}`}
+            onClick={click}
+            aria-label={`${c.play}: ${title}${soon ? `. ${soon}` : ""}`}
           >
-            <img src={poster} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+            <img src={poster} alt="" {...size} loading="lazy" decoding="async" />
             <span className="post-video-icon" aria-hidden="true" />
           </button>
         )}
+        {soon && !playing && (
+          <p className="post-video-wait" role="status">
+            {asked && `${soon} ${c.wait}`}
+          </p>
+        )}
       </div>
       <figcaption>
-        {c.note}{" "}
-        <a href={watchUrl(id)} target="_blank" rel="noreferrer">
-          {c.open} ↗
-        </a>
+        {soon ?? (
+          <>
+            {c.note}{" "}
+            <a href={watchUrl(id)} target="_blank" rel="noreferrer">
+              {c.open} ↗
+            </a>
+          </>
+        )}
       </figcaption>
     </figure>
   );

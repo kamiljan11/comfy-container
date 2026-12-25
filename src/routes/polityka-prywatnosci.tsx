@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useLang } from "../hooks/useLang";
+import { type Lang } from "../i18n";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { PRIVACY, PRIVACY_UPDATED } from "../data/privacy";
 import { formatDate } from "../lib/formatDate";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /**
  * /polityka-prywatnosci — the GDPR information the consultation form and the
@@ -10,24 +12,39 @@ import { pageMeta } from "../lib/seo";
  * code does; this file only lays it out.
  */
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string }> = {
+  pl: {
+    title: "Polityka prywatności | Kamil Jan",
+    description:
+      "Jakie dane zbiera kamiljan.com, po co, kto je przetwarza i jakie masz prawa. Administrator: Kamil Jan Włodarczyk.",
+  },
+  en: {
+    title: "Privacy policy | Kamil Jan",
+    description:
+      "What data kamiljan.com collects, what for, who processes it and what your rights are. Controller: Kamil Jan Włodarczyk.",
+  },
+};
+
 export const Route = createFileRoute("/polityka-prywatnosci")({
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Polityka prywatności | Kamil Jan",
-        description:
-          "Jakie dane zbiera kamiljan.com, po co, kto je przetwarza i jakie masz prawa. Administrator: Kamil Jan Włodarczyk.",
-        url: "https://kamiljan.com/polityka-prywatnosci",
-        locale: "pl_PL",
-      }),
-    ],
-    links: [{ rel: "canonical", href: "https://kamiljan.com/polityka-prywatnosci" }],
-  }),
+  head: ({ match }) => {
+    const lang = ssrLangFor("/polityka-prywatnosci", match.search);
+    return {
+      meta: [
+        ...pageMeta({
+          ...META[lang],
+          url: "https://kamiljan.com/polityka-prywatnosci",
+          locale: OG_LOCALE[lang],
+        }),
+      ],
+      links: [{ rel: "canonical", href: "https://kamiljan.com/polityka-prywatnosci" }],
+    };
+  },
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const d = PRIVACY[lang];
   return (
     <main className="svc-page privacy-page">

@@ -2,7 +2,7 @@
  * Pluggable email transport.
  *
  * Right now we run in STUB mode — emails are written to the console so we can
- * confirm the contact and welcome-sequence flows work end to end. Nothing is
+ * confirm the contact flow works end to end. Nothing is
  * lost; once Kamil hands over credentials we flip ONE switch in this file to
  * route everything through the real provider.
  *
@@ -98,41 +98,4 @@ export async function sendEmail(msg: EmailMessage): Promise<void> {
     // Don't throw — we never want a failing provider to lose the user's submission.
     // The form caller logs the data, and the user always gets the success state.
   }
-}
-
-/**
- * Trigger a welcome-sequence email. Today this just sends one immediate
- * welcome message via the active transport. When Kamil hands over the
- * sequence content (extracted from Systeme.io), we drop the additional
- * messages into the `welcomeSequence` array and add a scheduler (Cloudflare
- * Cron) that dispatches them on the right cadence.
- */
-export interface SequenceEmail {
-  delayHours: number;
-  subject: string;
-  body: string;
-}
-
-export const welcomeSequence: SequenceEmail[] = [
-  {
-    delayHours: 0,
-    subject: "Welcome to MySpiritWay (now at kamiljan.com)",
-    body: "Hi {{name}},\n\nThanks for connecting. You'll find the full Simplified Practical Spirituality at https://kamiljan.com/spirituality.\n\nKamil",
-  },
-  // TODO: paste extracted email-campaign content here once exported from Systeme.io.
-];
-
-export async function startWelcomeSequence(_subscriber: {
-  email: string;
-  name?: string;
-}): Promise<void> {
-  // First email goes out immediately. Future emails are queued via the cron
-  // worker once we add it (see iteration 5 of the migration plan).
-  const first = welcomeSequence[0];
-  if (!first) return;
-  await sendEmail({
-    to: _subscriber.email,
-    subject: first.subject,
-    text: first.body.replace("{{name}}", _subscriber.name ?? "friend"),
-  });
 }

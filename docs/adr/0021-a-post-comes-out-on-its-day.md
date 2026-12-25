@@ -12,6 +12,11 @@ through server functions (`src/lib/blog.functions.ts`), so neither the visitor's
 post that waits. Before its day the address answers 404 like one that never existed. A paragraph with `film` shows once
 YouTube itself says the film is public (`src/server/filmPublic.server.ts`): a planned hour can move, a dead link stays.
 
+**Changed 2026-12-25 (Kamil):** a player is no longer hidden until its film is public. It stands in the post from the
+first day with its picture, its play button and the date; before the premiere a click says when the film starts, so
+nobody meets YouTube's "this video is private" (only a premiere that moved without its date in the data does that). A post that links one of his films must also carry the player
+(`posts.test.ts`). Paragraphs with `film` and links to chapters still wait, because a link would open the private video.
+
 **Alternatives:** A timer that merges or deploys on the day: one more part that can fail at night, and nothing here
 merges by itself. The check in the route's loader alone, as for the free film: a loader also runs in the browser, so the
 text would have to be there. A cached sitemap (`s-maxage`): it would name the post up to that much later.

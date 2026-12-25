@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useDict } from "./useDict";
+import { useScriptReady } from "../../hooks/useScriptReady";
 import { suggestSlowniczekWord } from "../../lib/slowniczek.functions";
 import type { SuggestError, SuggestKind } from "../../server/slowniczekSuggest.server";
 
@@ -31,6 +32,7 @@ export function SuggestForm({
   // (the Polish text) and sends a Polish confirmation mail, so a consent ticked under a translation
   // would not say which wording the person saw (docs/quality/BACKLOG.md › /slowniczek EN).
   const withEmail = lang === "pl";
+  const ready = useScriptReady();
   const [kind, setKind] = useState<SuggestKind>(initialKind);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -118,7 +120,7 @@ export function SuggestForm({
     ) : null;
 
   return (
-    <form className="slw-form" onSubmit={onSubmit} noValidate>
+    <form className="slw-form" method="post" onSubmit={onSubmit} noValidate>
       <fieldset className="slw-kind">
         <legend>{form.kindLabel}</legend>
         {(Object.keys(form.kinds) as SuggestKind[]).map((k) => (
@@ -191,7 +193,7 @@ export function SuggestForm({
           <input name="website" type="text" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" className="slw-btn" disabled={status === "sending"}>
+      <button type="submit" className="slw-btn" disabled={!ready || status === "sending"}>
         {status === "sending" ? form.sending : form.submit[kind]}
       </button>
       <small className="slw-hint">

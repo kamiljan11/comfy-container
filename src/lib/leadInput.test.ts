@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_SOURCE_CHARS, toLeadInput } from "./leadInput";
+import { MAX_RAW_CHARS } from "./serviceForm";
 
 describe("toLeadInput", () => {
   it("keeps string fields and the transcript array", () => {
@@ -40,6 +41,41 @@ describe("toLeadInput", () => {
         source: "",
       });
     }
+  });
+
+  it("carries a service form only when one was sent, cut to the fields it really has", () => {
+    expect(toLeadInput({ message: "hej" })).not.toHaveProperty("form");
+    const { form } = toLeadInput({
+      form: {
+        slug: "szkolenia-ai-dla-firm",
+        lang: "en",
+        company: 7,
+        answers: { place: "online", today: ["claude", 3], goal: "x".repeat(9000), extra: "?" },
+      },
+    });
+    expect(form).toEqual({
+      slug: "szkolenia-ai-dla-firm",
+      lang: "en",
+      company: "",
+      answers: {
+        place: "online",
+        town: "",
+        people: "",
+        today: ["claude"],
+        goal: "x".repeat(MAX_RAW_CHARS),
+      },
+    });
+  });
+
+  it("keeps an unknown form visible as one, so the server can refuse it", () => {
+    for (const form of [{}, { slug: "integracje" }, { slug: 4, answers: "x" }, []])
+      expect(toLeadInput({ form }).form).toEqual({
+        slug: "",
+        lang: "pl",
+        company: "",
+        answers: {},
+      });
+    expect(toLeadInput({ form: null })).not.toHaveProperty("form");
   });
 
   it("bounds the source", () => {

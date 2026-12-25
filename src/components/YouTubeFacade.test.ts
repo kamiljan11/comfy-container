@@ -5,6 +5,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { premierePassed } from "../lib/youtube";
 import { YouTubeFacade, YouTubePlayer } from "./YouTubeFacade";
 
 const props = {
@@ -38,12 +39,27 @@ describe("YouTubeFacade", () => {
     expect(html("en")).toContain("Open on YouTube");
   });
 
-  it("a film that is not public yet: the picture and the date, nothing to click", () => {
+  it("a film that is not public yet: the same picture and play button, the date, no way to YouTube", () => {
     const soon = "Film wychodzi na YouTube 29 grudnia o 11:00.";
     const out = renderToString(createElement(YouTubeFacade, { ...props, lang: "pl", soon }));
     expect(out).toContain(`src="${props.poster}"`);
     expect(out).toContain(soon);
-    expect(out).not.toMatch(/<button|<a |<iframe/);
+    expect(out).toContain("post-video-icon");
+    expect(out).toContain(`aria-label="Odtwórz film: ${props.title}. ${soon}"`);
+    expect(out).not.toMatch(/<a |<iframe/);
+  });
+
+  it("a click plays the film from the planned hour on, also when nobody told the page that it is out", () => {
+    expect(premierePassed(100, 99)).toBe(false);
+    expect(premierePassed(100, 100)).toBe(true);
+    expect(premierePassed(100, 10_000)).toBe(true);
+    expect(premierePassed(undefined, 200)).toBe(false);
+  });
+
+  it("a short gets a tall frame", () => {
+    const out = renderToString(createElement(YouTubeFacade, { ...props, lang: "pl", tall: true }));
+    expect(out).toContain("post-video-tall");
+    expect(out).toContain('height="1280"');
   });
 
   it("after the click: the privacy-enhanced player, titled, autoplaying, fullscreen-capable", () => {

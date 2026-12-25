@@ -182,14 +182,16 @@ const WITH_FILM = POSTS.flatMap((p) =>
   p.body.pl.blocks.flatMap((b) => (b.t === "p" && b.film ? [{ post: p, id: b.film }] : [])),
 ).at(0);
 
-test("a paragraph about a film shows only when YouTube shows the film", async () => {
+test("before YouTube shows a film its player says when it opens, and nothing links it", async () => {
   test.skip(!WITH_FILM, "no post waits for a film");
   if (!WITH_FILM) return;
   const { post, id } = WITH_FILM;
   const noon = midnightInPoland(post.date) + 12 * HOUR;
   const closed = await get(`${await siteAt(noon)}/blog/${post.slug}`);
   expect(closed.status).toBe(200);
-  expect(closed.html).not.toContain(id);
+  // the player stands there with its date (posts.test.ts makes every linked film have one), no link does
+  expect(hrefs(closed.html).filter((h) => h.includes(id))).toEqual([]);
+  expect(closed.html).toContain("Film wychodzi na YouTube");
   const open = await get(`${await siteAt(noon, [id])}/blog/${post.slug}`);
   expect(hrefs(open.html).filter((h) => h.startsWith("https://") && h.includes(id))).not.toEqual(
     [],

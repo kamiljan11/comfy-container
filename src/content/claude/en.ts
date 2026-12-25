@@ -1,6 +1,7 @@
 import { REPO_URL } from "../../lib/skillsCatalog";
 import type { Content } from "../../components/claude/types";
 import { explainEn, explainUiEn } from "./explain.en";
+import { RELEASE, isReleased } from "./release";
 import { tellPartEn, tellSectionsEn } from "./tell.en";
 
 // Every number on this page was recounted on 2026-12-07, private counts on 2026-12-05 (sources and commands: docs/CLAUDE-PAGE-NUMBERS.md). A number that was not recounted says so and carries its own date.
@@ -12,8 +13,7 @@ export const en: Content = {
   mapTitle: "How this page is laid out",
   mapLead:
     "Seven parts. Pick the one you came for; every section has its own link, and a small square marks the ones with a chart. In a hurry? The last part tells the whole system in 30 seconds.",
-  versionLine:
-    "PG v1.12.0 of December 18, 2026. Nineteen public versions in 98 days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0 to 1.12.0 collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.",
+  versionLine: `PG v${RELEASE.version} of ${RELEASE.date.en}. ${RELEASE.count.en} public versions in ${RELEASE.days} days. On October 14 the system was declared complete and moved to maintenance mode; 1.9.0 to ${RELEASE.version} collect the changes made under that rule, and the section “Where improving stops” explains what that means and why.`,
   intro:
     "My CV says AI coding agents write the code, while I own the specification, the review and the deploy. A claim like that needs evidence, so this page shows the system itself: what runs in the background, what it enforces, how it learns from its own failures, and where it stops. PG (Prompt-Guard) is not a project; it sits under all of them. Whatever repository an agent opens on my machine, the same rules apply: a change written by AI does not reach a product without passing automatic checks, the AI shows proof before it says “done”, and it uses passwords and keys without needing to see them. Everything below runs today unless a section says otherwise. One part does not: the release pipeline from version 1.7.0 has not had its first drill on a test project yet. Of the scheduled routines, the health check and the vulnerability watch run as plain timers without AI, a newer one prepares fixes with AI every second week, and the others stay off on purpose. The whole system is a public repository you can install in five minutes.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
@@ -23,7 +23,7 @@ export const en: Content = {
     { n: "9", label: "specialist AI reviewers" },
     { n: "83", label: "tools that use no AI tokens" },
     { n: "757", label: "checks in the gate test battery" },
-    { n: "19", label: "public versions in 98 days" },
+    { n: String(RELEASE.releases), label: `public versions in ${RELEASE.days} days` },
     { n: "32 / 58", label: "repos under strict branch protection" },
     { n: "193", label: "keys and passwords in the vault" },
   ],
@@ -51,7 +51,7 @@ export const en: Content = {
     },
     {
       title: "History and use",
-      blurb: "Nineteen versions, how to install it, and the honest limits.",
+      blurb: `${RELEASE.count.en} versions, how to install it, and the honest limits.`,
     },
     tellPartEn,
   ],
@@ -700,7 +700,7 @@ export const en: Content = {
     {
       id: "history",
       part: 5,
-      title: "Nineteen versions in 98 days",
+      title: `${RELEASE.count.en} versions in ${RELEASE.days} days`,
       lead: "Each release answered something real: an audit, a comparison with other projects, a failure, or friction in my own work. The details of every version are in the public changelog.",
       figure: "versions",
       items: [
@@ -730,7 +730,7 @@ export const en: Content = {
         },
         {
           label: "Model choice, scars and a safer export (December 18):",
-          body: "1.12.0 routes every subagent call by one table of model and effort, finds recurring review findings missing from the register with a tool, and makes the exporter that builds the public repository fail closed after a pull request with private paths was closed unmerged.",
+          body: "three things joined the public code. Every subagent call goes by one table of model and effort. A tool finds recurring review findings that are missing from the register. The exporter that builds the public repository stops when in doubt, after a pull request with private paths was closed unmerged.",
         },
       ],
     },
@@ -766,7 +766,7 @@ export const en: Content = {
       part: 5,
       title: "Honest limits",
       paragraphs: [
-        "I use foundation models through their providers; I do not train them. Reliability is proven at the scale of one owner and dozens of repositories, not a large company. Reviewer departments cost tokens (roughly four times one review at T2 and eight to ten at T3), which is why the free script checks run first. Merging without my phrase rests on one model's review, a probabilistic proof. Some gates depend on a repository having what they check and skip with a logged reason when it does not.",
+        "I use foundation models through their providers and do not train those. I have tuned one, on my own laptop: a model of my own voice, on my own recordings. Reliability is proven at the scale of one owner and dozens of repositories, not a large company. Reviewer departments cost tokens (roughly four times one review at T2 and eight to ten at T3), which is why the free script checks run first. Merging without my phrase rests on one model's review, a probabilistic proof. Some gates depend on a repository having what they check and skip with a logged reason when it does not.",
         "One part is designed but not yet exercised: the release pipeline has had no drill on a live project. The guard stops mistakes, not a determined attacker. The point of this page is not that nothing can go wrong. It is that the ways AI work goes wrong are engineered against in the open, and that I know where adding more rules stops paying.",
       ],
     },
@@ -1215,7 +1215,7 @@ export const en: Content = {
         { day: 66, label: "Nov 17" },
         { day: 86, label: "Dec 7" },
         { day: 97, label: "Dec 18" },
-      ],
+      ].filter(isReleased),
       points: [
         { v: "1.0.0", date: "Sep 12", day: 0, theme: "first public export of Prompt-Guard" },
         {
@@ -1269,7 +1269,7 @@ export const en: Content = {
           day: 97,
           theme: "model choice by table, scars by tool, safer export",
         },
-      ],
+      ].filter(isReleased),
       caption:
         "The strip has one cell per day; a filled cell is a release, and a number means several that day.",
     },

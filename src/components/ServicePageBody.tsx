@@ -1,10 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, type ReactElement, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
-import { type Service } from "../data/services";
+import { type Service, type ServiceStep } from "../data/services";
 import { pageFaq } from "../data/sharedFaq";
 import { Illustration } from "./illustrations";
 import { ConsultForm } from "./ConsultForm";
+import { ServiceForm } from "./ServiceForm";
+import { NotForSection, ProofSection } from "./ServicePageExtras";
+import { serviceForm } from "../data/serviceForms";
 import { normalizeText } from "../lib/text";
 import { hashToId, openStudy } from "../lib/caseStudyHash";
 
@@ -26,7 +29,10 @@ import { hashToId, openStudy } from "../lib/caseStudyHash";
  * on these routes, so this supplies the one the page is currently missing.
  *
  * Everything that is not in `s` lives in COPY below, in both languages — a
- * page must never fall back to Polish strings on the English toggle.
+ * page must never fall back to Polish strings on the English toggle. A page with
+ * `collab` brings its own words about working together (the AI services: the
+ * shared ones speak of one process and its quote), and one listed in
+ * src/data/serviceForms.ts its own form.
  *
  * Motion is progressive enhancement. The markup renders fully visible; the
  * reveal hook only hides what is still below the fold, and only once it is
@@ -34,14 +40,12 @@ import { hashToId, openStudy } from "../lib/caseStudyHash";
  * prefers-reduced-motion it hides nothing at all.
  */
 
-type Step = { meta: string; title: string; body: string };
-
 type Copy = {
   ctaPrimary: string;
   processEyebrow: string;
   processTitle: string;
   processLead: string;
-  steps: Step[];
+  steps: ServiceStep[];
   faqEyebrow: string;
   usesEyebrow: string;
   usesTitle: string;
@@ -459,7 +463,15 @@ type Props = {
 
 export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const t = COPY[lang];
+  const shared = COPY[lang];
+  const own = s.collab;
+  const t: Copy = own ? { ...shared, ...own, ctaPrimary: own.cta, midButton: own.cta } : shared;
+  const form = serviceForm(s.slug);
+  const formProps = {
+    lang,
+    source: othersTo.replace("$slug", s.slug),
+    idPrefix: `consult-${s.slug}`,
+  };
   useReveal(rootRef);
   useFaqHash();
 
@@ -588,6 +600,8 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
           </section>
         )}
 
+        <ProofSection proof={s.proof} lang={lang} />
+
         {/* a way out halfway down, for the reader who has already recognised
             their problem and does not need the rest of the page */}
         <aside className="sl-mid" aria-label={t.midButton}>
@@ -623,6 +637,8 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
             </ol>
           </div>
         </section>
+
+        <NotForSection notFor={s.notFor} />
 
         <section className="sl-sec" id="sl-faq" aria-labelledby="sl-faq-h">
           <div className="sl-wrap">
@@ -671,11 +687,11 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                 </Link>
               </div>
               <div className="kontakt-card sl-cta-card">
-                <ConsultForm
-                  lang={lang}
-                  source={othersTo.replace("$slug", s.slug)}
-                  idPrefix={`consult-${s.slug}`}
-                />
+                {form ? (
+                  <ServiceForm key={s.slug} {...formProps} def={form} button={t.ctaPrimary} />
+                ) : (
+                  <ConsultForm key={s.slug} {...formProps} />
+                )}
               </div>
             </div>
           </div>

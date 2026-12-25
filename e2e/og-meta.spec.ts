@@ -18,6 +18,7 @@ const PAGES = [
   "/polityka-prywatnosci",
   "/uslugi",
   "/uslugi/integracje",
+  "/uslugi/szkolenia-ai-dla-firm",
   "/blog",
   ...postsOut(today()).map((p) => `/blog/${p.slug}`),
 ];
@@ -54,6 +55,18 @@ test("every page has its own og:title, matching its <title>, and its own og:url"
     expect(meta(html, "og:url"), path).toBe(`https://kamiljan.com${path}`);
     expect(seen.get(ogTitle ?? ""), `${path} shares og:title with`).toBeUndefined();
     seen.set(ogTitle ?? "", path);
+  }
+});
+
+test("a shared link with ?lang=en is in English from the server on", async ({ request }) => {
+  for (const path of ["/uslugi", "/uslugi/integracje", "/obszary/hr-i-rekrutacja", "/kontakt"]) {
+    const [pl, en] = await Promise.all(
+      [path, `${path}?lang=en`].map(async (u) => (await request.get(u)).text()),
+    );
+    expect(meta(en, "og:locale"), path).toBe("en_US");
+    expect(meta(en, "og:title"), path).not.toBe(meta(pl, "og:title"));
+    expect(en, path).toContain('<html lang="en"');
+    expect(pl, path).toContain('<html lang="pl"');
   }
 });
 

@@ -154,8 +154,8 @@ const PL: Uses = {
       body: "Kandydat wybiera termin z wolnych okienek rekrutera, bez wymiany maili.",
     },
     {
-      title: "Wstępne porządkowanie CV",
-      body: "AI układa zgłoszenia według kryteriów ustalonych przez rekrutera. Decyzja zostaje przy człowieku.",
+      title: "Każde CV na takiej samej karcie",
+      body: "AI przenosi dane z CV do jednakowej karty, żeby rekruter porównywał to samo. Oceny i kolejność ustala człowiek.",
     },
     {
       title: "Onboarding z listą zadań",
@@ -239,7 +239,7 @@ const PL: Uses = {
     },
     {
       title: "Agent głosowy do prostych rozmów",
-      body: "Odbiera telefon, zbiera dane i umawia termin. Resztę przekazuje człowiekowi.",
+      body: "Ma zebrać dane i umówić termin, a resztę oddać człowiekowi. Na razie to mój prototyp, więc zaczynamy od próby.",
     },
     {
       title: "Porównanie dokumentów",
@@ -409,8 +409,8 @@ const EN: Uses = {
       body: "The candidate picks from the recruiter's free slots, no email back and forth.",
     },
     {
-      title: "A first sort of CVs",
-      body: "AI orders applications by criteria the recruiter sets. The decision stays with a person.",
+      title: "Every CV on the same card",
+      body: "AI moves each CV into the same card, so the recruiter compares like with like. A person does the judging and the ranking.",
     },
     {
       title: "Onboarding with a task list",
@@ -494,7 +494,7 @@ const EN: Uses = {
     },
     {
       title: "A voice agent for simple calls",
-      body: "It picks up, collects the details and books a time. Everything else goes to a person.",
+      body: "Meant to collect the details, book a time and hand the rest to a person. So far it is my prototype, so we start with a trial.",
     },
     {
       title: "Comparing documents",

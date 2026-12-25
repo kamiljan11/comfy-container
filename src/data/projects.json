@@ -6,12 +6,12 @@
     "logo": "/logos/masgroup.webp",
     "year": "2021–2026",
     "status": "handed-over",
-    "note": "Used live by the team in the field as a mobile app. Kamil founded the group and led it until 2026; both facts are true, so give both when somebody asks who runs it.",
+    "note": "The sales team used it in the field as a mobile app. Kamil founded the group, led it until 2026 and handed the platform over with the company. He does not know how it works there today.",
     "writeUp": "https://github.com/kamiljan11/mas-group",
     "site": null,
     "caseStudy": "b2b-quote-to-order-platform",
     "cvProject": null,
-    "checked": "2026-12-23",
+    "checked": "2026-12-25",
     "fixedWording": true
   },
   {
@@ -115,12 +115,12 @@
     "home": null,
     "year": "2023–2026",
     "status": "paused",
-    "note": "Development is paused; the site is still online.",
+    "note": "Development is paused; the pages are still online but take no orders.",
     "writeUp": "https://github.com/kamiljan11/flyt-marketplace",
     "site": "https://flyt.is",
     "caseStudy": "flyt-pooled-container-money-state-machine",
     "cvProject": null,
-    "checked": "2026-12-23"
+    "checked": "2026-12-25"
   },
   {
     "id": "quickfix",

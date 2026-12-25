@@ -6,21 +6,6 @@ why deferred, and the risk of leaving it.
 
 ## Content
 
-- **`src/server/email.server.ts`'s `welcomeSequence[0].body` links a dead route, and this one IS
-  live** (corrected after checking callers — an earlier pass of this file wrongly called it inert).
-  It points at `https://kamiljan.com/spirituality`, which doesn't exist as a route (see the
-  orphaned-content item below) — the real files are served at
-  `/books/Simplified-Practical-Spirituality.pdf` (used correctly elsewhere: `src/routes/index.tsx`,
-  `src/routes/__root.tsx`). `welcomeSequence[0]` sends immediately (only _additional_ future
-  messages need the not-yet-built scheduler, per this file's own comment) and IS wired: every
-  newsletter signup (`src/lib/newsletter.functions.ts` `subscribeToNewsletter` ->
-  `startWelcomeSequence`) sends it to the real subscriber address, via whichever transport is
-  active — a real email via Resend if `RESEND_API_KEY`/`EMAIL_PROVIDER=resend` are set in Vercel
-  (unverified from the repo whether they are), or just a console log otherwise. A content/link fix
-  was drafted and then reverted out of this PR (docs/CI-only scope, per explicit instruction to
-  keep this pass to type/log/const/test changes) — recommend a one-line follow-up PR to fix the
-  URL; low severity (cosmetic dead link, not a security/data issue) but worth doing soon since it
-  is reachable today, not hypothetical.
 - **`src/content/spirituality/*.md` (6 files) is orphaned.** The `/spirituality/*` route section
   was built (see `migration/STATUS.md`, 2026-05-21) and later removed — commits `815d069` (drop 13
   dead `/spirituality` 404s from the sitemap) and `ea811cc` (remove orphaned spirituality

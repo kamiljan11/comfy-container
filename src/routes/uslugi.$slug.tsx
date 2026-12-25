@@ -1,10 +1,11 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { pageFaq } from "../data/sharedFaq";
 import { SERVICES, SERVICE_SLUGS, getService } from "../data/services";
 import { ServicePageBody } from "../components/ServicePageBody";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /**
  * One service page. The slug is language-independent (Polish, because these
@@ -13,18 +14,18 @@ import { pageMeta } from "../lib/seo";
  * The sections themselves live in ServicePageBody, shared with /obszary.
  */
 
-const MORE = { en: "Other things I build", pl: "Inne rzeczy, które buduję" } as const;
+const MORE = { en: "Other services", pl: "Inne usługi" } as const;
 
 export const Route = createFileRoute("/uslugi/$slug")({
   loader: ({ params }) => {
     if (!SERVICE_SLUGS.includes(params.slug)) throw notFound();
     return { slug: params.slug };
   },
-  head: ({ params }) => {
-    // Meta has to be resolvable on the server, before the client picks a
-    // language. Polish is the default here because these pages target Polish
-    // search queries.
-    const s = getService("pl", params.slug);
+  head: ({ params, match }) => {
+    const lang = ssrLangFor(`/uslugi/${params.slug}`, match.search);
+    // Resolvable on the server: the language in the address, else Polish, because
+    // these pages target Polish search queries.
+    const s = getService(lang, params.slug);
     return {
       meta: [
         ...pageMeta({
@@ -32,12 +33,12 @@ export const Route = createFileRoute("/uslugi/$slug")({
           description: s?.metaDescription ?? "",
           url: `https://kamiljan.com/uslugi/${params.slug}`,
           image: `https://kamiljan.com/og/uslugi-${params.slug}.jpg`,
-          locale: "pl_PL",
+          locale: OG_LOCALE[lang],
         }),
       ],
       links: [{ rel: "canonical", href: `https://kamiljan.com/uslugi/${params.slug}` }],
-      // FAQPage for the FAQ this page shows (Polish, as rendered on the server)
-      scripts: s ? [{ type: "application/ld+json", children: faqJsonLd(pageFaq(s, "pl")) }] : [],
+      // FAQPage for the FAQ this page shows (in the language the server renders)
+      scripts: s ? [{ type: "application/ld+json", children: faqJsonLd(pageFaq(s, lang)) }] : [],
     };
   },
   component: ServicePage,
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/uslugi/$slug")({
 
 function ServicePage() {
   const { slug } = Route.useLoaderData();
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const s = getService(lang, slug);
   if (!s) return null;
   return (
