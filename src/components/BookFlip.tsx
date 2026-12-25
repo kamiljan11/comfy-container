@@ -7,7 +7,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type KeyboardEvent,
 } from "react";
 import HTMLFlipBook from "react-pageflip";
 import { type Lang } from "../i18n";
@@ -20,7 +19,7 @@ import { pagesToLoad } from "../lib/bookWindow";
  *
  * Only the pages around the one being read get an image source (see
  * pagesToLoad), so a phone does not download 199 pages to show one.
- * Arrow keys turn pages when the book has focus, and prefers-reduced-motion
+ * The arrow keys turn pages as long as the book is open (the page has no other use for them), and prefers-reduced-motion
  * turns the flip animation off; the library does neither on its own.
  *
  * The page elements handed to HTMLFlipBook must stay the same objects: the
@@ -103,15 +102,21 @@ export function BookFlip({ book, title, lang, hintId }: Props) {
   const next = useCallback(() => api()?.flipNext(), []);
   const prev = useCallback(() => api()?.flipPrev(), []);
 
-  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight") {
+  // on the window, not on the book: after "Show the book", after a button and after a click on a page the
+  // focus stands somewhere else, and the arrows that the text above promises did nothing
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const at = e.target instanceof Element ? e.target : null;
+      if (at?.closest("input, textarea, select, [contenteditable], [role='dialog']")) return;
       e.preventDefault();
-      next();
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      prev();
-    }
-  };
+      if (e.key === "ArrowRight") next();
+      else prev();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [next, prev]);
 
   const load = useMemo(() => pagesToLoad(current, meta.pages), [current, meta.pages]);
   const onFlip = useCallback((e: { data: number }) => setCurrent(e.data), []);
@@ -138,7 +143,6 @@ export function BookFlip({ book, title, lang, hintId }: Props) {
         role="region"
         aria-label={`${c.label}: ${title}`}
         aria-describedby={hintId}
-        onKeyDown={onKey}
       >
         <LoadedPages.Provider value={load}>
           <HTMLFlipBook

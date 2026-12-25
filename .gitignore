@@ -50,3 +50,4 @@ stryker.pr.config.json
 
 # notes of the steps in docs/BLOG.md: they do not belong in a public repository
 /blog-work/
+.books-out/

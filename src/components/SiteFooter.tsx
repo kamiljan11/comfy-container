@@ -4,7 +4,7 @@ import { T, type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
-import { useLang, ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 
 /**
  * One footer for every route, rendered by __root next to SiteHeader. It used
@@ -63,7 +63,7 @@ const COPY: Record<Lang, Copy> = {
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [lang] = useLang(ssrLangFor(pathname));
+  const [lang] = usePageLang();
   const t = COPY[lang];
   // the "About" menu also has #anchors into /o-mnie; the footer lists pages only
   const aboutPages = ABOUT_ITEMS[lang].filter((a) => !a.hash);

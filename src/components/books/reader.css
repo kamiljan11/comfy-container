@@ -1,0 +1,1426 @@
+/* The reader of the two books: /ksiazki/<book> and /ksiazki/<book>/<chapter>.
+   Colours and faces come from the tokens of the books; every other shade here is mixed from them.
+   Written for a phone first; the wide screen gets a few lines at the end of each part. */
+@import "../../../scripts/books/tokens.css";
+
+/* ── colours of the page: day (also without JavaScript), sepia, night ── */
+html:has(.rd) {
+  color-scheme: light;
+  --rd-bg: var(--paper);
+  --rd-fg: var(--ink);
+  --rd-soft: var(--ink-soft);
+  --rd-accent: var(--gold-ink);
+  --rd-link: var(--teal-ink);
+  --rd-line: color-mix(in srgb, var(--gold-line) 42%, var(--rd-bg));
+  --rd-tint: color-mix(in srgb, var(--gold-line) 9%, var(--rd-bg));
+  scroll-behavior: auto;
+  scrollbar-color: auto;
+}
+html:has(.rd[data-theme="sepia"]) {
+  --rd-bg: color-mix(in srgb, var(--gold-line) 20%, var(--paper));
+  --rd-fg: color-mix(in srgb, var(--gold-ink) 18%, var(--ink));
+  --rd-soft: color-mix(in srgb, var(--gold-ink) 30%, var(--ink));
+  --rd-accent: color-mix(in srgb, var(--gold-ink) 66%, var(--ink));
+  --rd-link: color-mix(in srgb, var(--teal-ink) 80%, var(--ink));
+  --rd-tint: color-mix(in srgb, var(--gold-line) 14%, var(--rd-bg));
+}
+html:has(.rd[data-theme="night"]) {
+  color-scheme: dark;
+  --rd-bg: var(--night);
+  --rd-fg: color-mix(in srgb, var(--paper) 84%, var(--night));
+  --rd-soft: color-mix(in srgb, var(--paper) 62%, var(--night));
+  --rd-accent: var(--gold-night);
+  --rd-link: var(--gold-night);
+  --rd-line: color-mix(in srgb, var(--gold-night) 34%, var(--rd-bg));
+  --rd-tint: color-mix(in srgb, var(--deep) 62%, var(--night));
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.rd:not([data-theme="day"], [data-theme="sepia"])) {
+    color-scheme: dark;
+    --rd-bg: var(--night);
+    --rd-fg: color-mix(in srgb, var(--paper) 84%, var(--night));
+    --rd-soft: color-mix(in srgb, var(--paper) 62%, var(--night));
+    --rd-accent: var(--gold-night);
+    --rd-link: var(--gold-night);
+    --rd-line: color-mix(in srgb, var(--gold-night) 34%, var(--rd-bg));
+    --rd-tint: color-mix(in srgb, var(--deep) 62%, var(--night));
+  }
+}
+
+/* ── the site steps back while somebody reads ── */
+html:has(.rd) body {
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+}
+html:has(.rd) body::before,
+html:has(.rd) .cursor-ptr,
+html:has(.rd) body > .nav,
+html:has(.rd) body > .mobile-menu,
+html:has(.rd) body > .sf {
+  display: none;
+}
+html:has(.rd) body,
+html:has(.rd) body * {
+  cursor: auto !important;
+}
+html:has(.rd) :is(a, button, label, input[type="radio"]),
+html:has(.rd) :is(a, button, label) * {
+  cursor: pointer !important;
+}
+
+/* ── type ── */
+.rd {
+  --rd-scale: 1;
+  --rd-base: 1.125rem;
+  --rd-text: calc(var(--rd-base) * var(--rd-scale));
+  --rd-lead: 1.6;
+  --rd-face: var(--face-text);
+  --rd-side: max(1.375rem, env(safe-area-inset-left));
+  --rd-gap: calc(var(--rd-text) * 0.95);
+  /* night ground of openers: the same in every theme, like the plates in the printed book */
+  --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
+  --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
+  font-family: var(--face-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+.rd[data-spacing="tight"] {
+  --rd-lead: 1.42;
+}
+.rd[data-spacing="loose"] {
+  --rd-lead: 1.85;
+  --rd-gap: calc(var(--rd-text) * 1.2);
+}
+.rd[data-face="plain"] {
+  --rd-face: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.rd ::selection {
+  background: color-mix(in srgb, var(--gold-line) 38%, transparent);
+  color: inherit;
+}
+.rd :focus-visible {
+  outline: 2px solid var(--rd-link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.rd-body:focus {
+  outline: none;
+}
+.rd a {
+  color: var(--rd-link);
+}
+
+/* ── above the chapter ── */
+.rd-skip {
+  position: absolute;
+  z-index: 30;
+  top: -100px;
+  left: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--rd-bg);
+}
+.rd-skip:focus {
+  top: 0.75rem;
+}
+.rd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem var(--rd-side);
+  background: var(--night);
+  font-size: 0.875rem;
+}
+.rd-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-right: 0.75rem;
+  color: var(--gold-night);
+  text-decoration: none;
+}
+.rd-top-t {
+  color: var(--on-night-soft);
+  line-height: 1.2;
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* ── opener: the only page of night in a chapter ── */
+.rd-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.75rem var(--rd-side) 2.5rem;
+  background: var(--night);
+  color: var(--on-night);
+  text-align: center;
+}
+.rd-open :focus-visible,
+.rd-top :focus-visible {
+  outline-color: var(--gold-night);
+}
+.rd-plate {
+  display: block;
+  width: min(100%, 21rem, 42svh);
+  /* the drawing keeps to the middle square of its field; the plain night above and below goes */
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: -1.25rem 0 1rem;
+}
+.rd-num,
+.rd-part-n {
+  color: var(--gold-night);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+.rd-title {
+  max-width: 17em;
+  margin-top: 0.5rem;
+  font-family: var(--face-display);
+  /* 13vw: with large letters in the browser the longest word of a title still fits a phone */
+  font-size: min(clamp(2.125rem, 9.6vw, 3.5rem), 13vw);
+  font-weight: 500;
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.rd-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 1.5rem auto 0;
+  background: var(--gold-line);
+}
+.rd-time {
+  margin-top: 1.25rem;
+  color: var(--on-night-soft);
+  font-size: 0.875rem;
+}
+.rd-part {
+  max-width: 30rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold-line) 45%, var(--night));
+}
+.rd-part-t {
+  margin-top: 0.375rem;
+  color: var(--gold-night);
+  font-family: var(--face-display);
+  font-size: min(clamp(1.625rem, 7vw, 2.25rem), 13vw);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.rd-part-img {
+  width: 100%;
+  height: auto;
+  margin-top: 1.25rem;
+}
+.rd-part-i {
+  margin-top: 0.75rem;
+  color: var(--on-night-soft);
+  font-style: italic;
+  text-wrap: pretty;
+}
+/* the words of the old slide: one voice, whatever block they are */
+.rd-plate-words {
+  width: 100%;
+  max-width: 27rem;
+  margin-top: 1.5rem;
+  font-size: calc(1.0625rem * var(--rd-scale));
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.rd-plate-words > * + * {
+  margin-top: 1rem;
+}
+.rd-plate-words > * + .rd-list:has(.rd-label) {
+  margin-top: 1.75rem;
+}
+.rd-plate-words .rd-label,
+.rd-plate-words .rd-h {
+  color: var(--gold-night);
+}
+.rd-plate-words .rd-list li {
+  display: block;
+  margin: 0;
+  padding: 0.5rem 0;
+  border: 0;
+}
+.rd-plate-words .rd-list li::before {
+  content: none;
+}
+.rd-plate-words .rd-questions {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.rd-plate-words .rd-words ul {
+  columns: 8em 2;
+}
+.rd-plate-words .rd-words li {
+  break-inside: avoid;
+}
+.rd-plate-words .rd-text:not(:only-child),
+.rd-plate-words .rd-note {
+  color: var(--on-night-soft);
+}
+.rd-plate-words .rd-head {
+  display: block;
+  color: var(--on-night);
+  font-family: var(--face-display);
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ── the text ── */
+.rd-body {
+  max-width: calc(34em + 2 * var(--rd-side));
+  margin: 0 auto;
+  padding: calc(var(--rd-text) * 1.9) var(--rd-side) calc(var(--rd-text) * 2);
+  font-family: var(--rd-face);
+  font-size: var(--rd-text);
+  line-height: var(--rd-lead);
+  hyphens: manual;
+  container: rd-body / inline-size;
+}
+/* fewer than about 28 letters in a line: a word that does not fit breaks with a hyphen, and never leaves
+   one or two letters alone. A normal phone at the normal size has longer lines and no hyphens. */
+@container rd-body (max-width: 14em) {
+  .rd-b {
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+  /* browsers do not divide words with a capital letter ("Consciousness"): room for thirteen letters */
+  .rd-b {
+    font-size: min(1em, 12cqi);
+  }
+  .rd-b .rd-lead {
+    font-size: 1em;
+  }
+  .rd-b :is(.rd-plain, .rd-definitions) li {
+    padding-left: 0.85em;
+  }
+  .rd-b .rd-steps li {
+    padding-left: 1.6em;
+  }
+  .rd-b .rd-signed {
+    column-gap: 0.4em;
+  }
+}
+.rd-b,
+.rd [tabindex="-1"] {
+  scroll-margin-top: 1.25rem;
+}
+/* where the focus is put after a change of page: the title or the found line, not a control */
+.rd [tabindex="-1"]:focus {
+  outline: none;
+}
+/* a found word, as with a yellow pen; the same on every paper */
+::highlight(rd-found) {
+  background-color: #f3d089;
+  color: #20262b;
+}
+.rd-b + .rd-b {
+  margin-top: var(--rd-gap);
+}
+.rd-lead {
+  font-size: 1.16em;
+  line-height: calc(var(--rd-lead) - 0.1);
+}
+.rd-closing {
+  font-style: italic;
+}
+.rd-b-closing::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: calc(var(--rd-gap) * 1.7) 0;
+  background: var(--rd-line);
+}
+.rd-h {
+  font-family: var(--face-display);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.rd-h2 {
+  /* capitals of the author's headings must fit a small phone at the largest size */
+  font-size: min(1.62em, 10.4vw);
+}
+.rd-h3 {
+  font-size: min(1.32em, 10.4vw);
+}
+/* the author's signs */
+.rd-mark {
+  display: inline-block;
+  margin-inline: 0.1em;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.22em;
+  background: var(--rd-accent);
+  mask: var(--rd-sign) center / contain no-repeat;
+  forced-color-adjust: none;
+}
+.rd-mark-video {
+  --rd-sign: url("/books/plates/signs/video.svg");
+}
+.rd-mark-look {
+  --rd-sign: url("/books/plates/signs/look.svg");
+}
+.rd-mark-write {
+  --rd-sign: url("/books/plates/signs/write.svg");
+}
+.rd-mark-think {
+  --rd-sign: url("/books/plates/signs/think.svg");
+}
+
+/* label above a list or an idea: the author's „Reflection:” */
+.rd-label {
+  color: var(--rd-accent);
+  font-family: var(--face-display);
+  font-size: min(1.42em, 10.4vw);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.rd-b + :is(.rd-b-list, .rd-b-idea, .rd-b-quote, .rd-b-practice, .rd-b-figure, .rd-b-faq) {
+  margin-top: calc(var(--rd-gap) * 1.9);
+}
+:is(.rd-b-list, .rd-b-idea, .rd-b-quote, .rd-b-practice, .rd-b-figure, .rd-b-faq) + .rd-b {
+  margin-top: calc(var(--rd-gap) * 1.9);
+}
+
+.rd-b + :is(.rd-b-plain, .rd-b-words, .rd-b-steps) {
+  margin-top: var(--rd-gap);
+}
+.rd-b + .rd-b-h {
+  margin-top: calc(var(--rd-gap) * 2.4);
+}
+.rd-b-h + .rd-b {
+  margin-top: calc(var(--rd-gap) * 0.55);
+}
+
+.rd-b-questions + .rd-b:not(.rd-b-h),
+.rd-b-practice + .rd-b:not(.rd-b-h, .rd-b-practice) {
+  margin-top: calc(var(--rd-gap) * 1.7);
+}
+
+.rd-b-h + .rd-b-practice {
+  margin-top: calc(var(--rd-gap) * 1.2);
+}
+
+/* key idea: larger, between two gold lines */
+.rd-idea {
+  padding: calc(var(--rd-gap) * 1.35) 0;
+  border-block: 1px solid var(--rd-line);
+}
+.rd-idea p {
+  margin-top: 0.5em;
+  font-size: 1.12em;
+  line-height: calc(var(--rd-lead) - 0.08);
+}
+
+/* a warning: a frame and the size of the text, so it is taken for what it is */
+.rd-warning {
+  padding: var(--rd-gap);
+  border: 2px solid var(--rd-accent);
+  background: var(--rd-tint);
+}
+.rd-warning p {
+  font-size: 1em;
+  line-height: var(--rd-lead);
+}
+
+/* lists */
+.rd-list ul,
+.rd-list ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rd-label + :is(ul, ol) {
+  margin-top: 0.6em;
+}
+.rd-note {
+  color: var(--rd-soft);
+}
+.rd-head {
+  /* a heading in a long list, a strong word in a short one: the same look */
+  display: inline;
+  font-size: inherit;
+  font-weight: 650;
+}
+.rd-named .rd-head {
+  display: block;
+}
+.rd-plain li,
+.rd-definitions li {
+  position: relative;
+  padding-left: 1.35em;
+}
+.rd-plain li + li {
+  margin-top: 0.5em;
+}
+.rd-plain li::before,
+.rd-definitions li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5em * var(--rd-lead) - 0.2em);
+  left: 0.15em;
+  width: 0.36em;
+  height: 0.36em;
+  background: var(--rd-accent);
+  transform: rotate(45deg);
+}
+/* questions: a calm band across the whole screen, one question at a time */
+.rd-questions {
+  margin-inline: calc(var(--rd-side) * -1);
+  padding: calc(var(--rd-gap) * 1.6) var(--rd-side);
+  background: var(--rd-tint);
+}
+.rd-signed {
+  display: grid;
+  grid-template-columns: 1.15em minmax(0, 1fr);
+  column-gap: 0.75em;
+}
+.rd-questions li {
+  padding: 0.95em 0;
+}
+.rd-questions li:first-child {
+  padding-top: 0;
+}
+.rd-questions li:last-child {
+  padding-bottom: 0;
+}
+.rd-questions .rd-label + ul {
+  margin-top: 1em;
+}
+.rd-questions li + li {
+  border-top: 1px solid var(--rd-line);
+}
+.rd-signed > :not(.rd-mark) {
+  grid-column: 2;
+}
+.rd-signed > .rd-mark {
+  margin-top: calc(0.5em * var(--rd-lead) - 0.575em);
+}
+.rd-questions .rd-text {
+  font-style: italic;
+}
+.rd-definitions li + li {
+  margin-top: 0.85em;
+}
+/* word lists: columns when the words are short, otherwise close lines instead of bullets */
+.rd-words.rd-columns ul {
+  columns: 8em 3;
+  column-gap: 1.3em;
+}
+.rd-words.rd-columns .rd-long {
+  column-span: all;
+}
+.rd-words li {
+  break-inside: avoid;
+  padding: 0.34em 0;
+  border-bottom: 1px solid var(--rd-line);
+  line-height: 1.35;
+}
+.rd-steps ol {
+  counter-reset: step var(--rd-from, 0);
+}
+.rd-steps li {
+  position: relative;
+  padding-left: 2.3em;
+  counter-increment: step;
+}
+.rd-steps li + li {
+  margin-top: 0.95em;
+}
+.rd-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--rd-accent);
+  font-family: var(--face-display);
+  font-size: 1.7em;
+  font-weight: 600;
+  line-height: calc(var(--rd-lead) / 1.7);
+}
+
+.rd-plain .rd-named + li,
+.rd-steps .rd-named + li {
+  margin-top: 1.05em;
+}
+
+/* a practice to do: its own ground, name, how often, then the text */
+.rd-practice {
+  margin-inline: calc(var(--rd-side) * -1);
+  padding: calc(var(--rd-gap) * 1.7) var(--rd-side);
+  border-block: 1px solid var(--rd-line);
+  background: var(--rd-tint);
+}
+.rd-b-practice + .rd-b-practice {
+  margin-top: 0;
+}
+.rd-b-practice + .rd-b-practice .rd-practice {
+  border-top: 0;
+}
+.rd-practice .rd-questions {
+  padding-block: 0;
+  background: none;
+}
+.rd-practice-h {
+  font-family: var(--face-display);
+  font-size: min(1.62em, 10.4vw);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rd-when {
+  margin-top: 0.35em;
+  color: var(--rd-accent);
+  font-style: italic;
+}
+.rd-in {
+  margin-top: var(--rd-gap);
+}
+
+.rd-quote {
+  padding: 0 0.5em;
+  text-align: center;
+}
+.rd-quote blockquote {
+  font-family: var(--face-display);
+  font-size: 1.5em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.rd-quote figcaption {
+  margin-top: 0.75em;
+  color: var(--rd-accent);
+}
+
+/* links are quiet lines of text with a target a thumb can hit */
+.rd-body a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--rd-link) 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+.rd-links {
+  list-style: none;
+}
+.rd-practice .rd-links {
+  margin-top: var(--rd-gap);
+}
+.rd-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35em 0;
+  line-height: 1.4;
+}
+.rd-b-link + .rd-b-link {
+  margin-top: 0;
+}
+
+.rd-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78svh;
+  margin: 0 auto;
+}
+.rd-figure figcaption {
+  margin-top: 0.7em;
+  color: var(--rd-soft);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.rd-open .rd-credit {
+  color: var(--on-night-soft);
+}
+.rd-credit {
+  display: block;
+  margin-top: 0.3em;
+  color: var(--rd-soft);
+  font-size: max(0.9em, 14px);
+}
+/* the column of .rd-body; not part of it, because these lines are not the author's text */
+.rd-back {
+  max-width: calc(34em + 2 * var(--rd-side));
+  margin: 0 auto;
+  padding: 0 var(--rd-side) calc(var(--rd-text) * 2);
+  font-family: var(--rd-face);
+  font-size: var(--rd-text);
+  line-height: var(--rd-lead);
+}
+.rd-back section + section {
+  margin-top: calc(var(--rd-gap) * 2);
+}
+.rd-back section {
+  scroll-margin-top: 1rem;
+}
+.rd-back :is(h2, h3) {
+  font-family: var(--face-display);
+  font-weight: 600;
+  line-height: 1.18;
+}
+.rd-back h2 {
+  padding-top: var(--rd-gap);
+  border-top: 1px solid var(--rd-line);
+  font-size: min(1.42em, 10.4vw);
+}
+.rd-back h3 {
+  margin-top: 1.1em;
+  font-size: 1.12em;
+}
+.rd-back ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rd-back li {
+  margin-top: 0.7em;
+  color: var(--rd-soft);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.rd-back .rd-ex li {
+  margin-top: 0;
+}
+.rd-ex a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.3em 0;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rd-back small {
+  color: var(--rd-soft);
+  font-size: max(0.85em, 14px);
+}
+.rd-back summary {
+  margin-top: 0.4em;
+  padding: 0.55em 0;
+}
+.rd-back summary h3 {
+  display: inline;
+}
+.rd-b-faq + .rd-b-faq {
+  margin-top: calc(var(--rd-gap) * 1.5);
+  padding-top: calc(var(--rd-gap) * 1.5);
+  border-top: 1px solid var(--rd-line);
+}
+.rd-faq-q {
+  font-family: var(--face-display);
+  font-size: min(1.42em, 10.4vw);
+  font-weight: 600;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.rd-faq p {
+  margin-top: 0.55em;
+}
+
+/* ── after the chapter ── */
+.rd-after {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 0 var(--rd-side) calc(6.5rem + env(safe-area-inset-bottom));
+}
+.rd-next {
+  display: block;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--rd-line);
+  text-decoration: none;
+}
+.rd-next span {
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-next strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--rd-fg);
+  font-family: var(--face-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.rd-after-more {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+.rd-after-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+/* ── bar at the thumb ── */
+.rd-bar {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-sizing: content-box;
+  /* about an eighth of the window at most, however large the letters are; 44 px for a thumb */
+  height: clamp(44px, 12.5dvh, 52px);
+  padding: 0 0.5rem env(safe-area-inset-bottom);
+  container: rd-bar / inline-size;
+  background: var(--rd-bg);
+  border-top: 1px solid var(--rd-line);
+  transition: transform 0.22s ease-out;
+}
+.rd-line {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+}
+.rd-line > div {
+  height: 100%;
+  background: var(--rd-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.rd-tool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--rd-fg);
+  text-decoration: none;
+}
+.rd .rd-tool {
+  color: var(--rd-fg);
+}
+.rd-tool svg,
+.rd-sheet-top svg {
+  width: min(1.5rem, 32px);
+  height: min(1.5rem, 32px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.rd-tool-look {
+  font-family: var(--face-text);
+  font-size: min(1.25rem, 30px);
+}
+.rd-where {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--rd-soft);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.rd-where span:first-child {
+  color: var(--rd-fg);
+}
+/* large letters: one line is left, how much of the book is read */
+@container rd-bar (max-width: 18rem) {
+  .rd-where span:first-child {
+    display: none;
+  }
+  .rd-where {
+    font-size: min(0.8125rem, 26px);
+    white-space: nowrap;
+  }
+}
+/* what the net could not do, or a tap that came too early: a quiet line above the bar */
+.rd-net {
+  position: fixed;
+  z-index: 19;
+  right: 0;
+  bottom: calc(clamp(44px, 12.5dvh, 52px) + env(safe-area-inset-bottom));
+  left: 0;
+  max-width: 38rem;
+  max-height: 40dvh;
+  margin: 0 auto;
+  padding: 0.75rem var(--rd-side);
+  overflow: auto;
+  border-top: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.rd-early {
+  display: none;
+}
+.rd[data-wait] .rd-early {
+  display: inline;
+}
+/* empty it takes no room, but stays there for a screen reader to listen to */
+.rd:not([data-wait]) .rd-net:not([data-says]) {
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 899px) {
+  /* only the progress line stays while reading; scrolling back or a tap on the text brings the bar */
+  .rd[data-bars="off"] .rd-bar:not(:focus-within) {
+    transform: translateY(calc(100% - 1px));
+  }
+}
+/* a window so low that even a small bar would eat the text (page zoom of 400 %): it stands after the
+   chapter instead of over it */
+@media (max-height: 300px) {
+  .rd-bar,
+  .rd-net {
+    position: static;
+    transform: none !important;
+  }
+  .rd-after {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* ── panels ── */
+.rd-sheet {
+  width: 100%;
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--rd-line);
+  border-radius: 1rem 1rem 0 0;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.rd-sheet::backdrop {
+  background: color-mix(in srgb, var(--night) 55%, transparent);
+}
+/* the text stays in sight while its look changes */
+.rd-sheet-look::backdrop {
+  background: none;
+}
+.rd-sheet-look {
+  box-shadow: 0 -0.5rem 2rem color-mix(in srgb, var(--night) 28%, transparent);
+}
+/* a head that stands and a list that moves under it: nothing can slide over the cross */
+.rd-sheet-in {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.rd-sheet-in > * {
+  flex: none;
+  padding-inline: var(--rd-side);
+}
+.rd-sheet-in > .rd-sheet-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.rd-sheet-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  background: var(--rd-bg);
+}
+.rd-sheet-top h2,
+.rd-contents h2 {
+  font-family: var(--face-display);
+  font-size: min(1.625rem, 11vw);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.rd-sheet-top button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -0.625rem;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+/* contents */
+.rd-toc {
+  container: rd-toc / inline-size;
+}
+.rd-toc section:first-child {
+  margin-top: 0.5rem;
+}
+.rd-toc-part {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.75rem;
+  padding-bottom: 0.5rem;
+  font-family: var(--face-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.rd-toc-part span:first-child {
+  color: var(--rd-accent);
+  font-family: var(--face-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.rd-toc ul {
+  list-style: none;
+}
+.rd-toc li {
+  border-top: 1px solid var(--rd-line);
+}
+.rd-toc a {
+  scroll-margin-block: 5rem;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: 0.7rem 0;
+  color: var(--rd-fg);
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rd-toc-n {
+  color: var(--rd-accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rd-toc-t {
+  text-wrap: pretty;
+}
+.rd-toc-mark {
+  display: block;
+  color: var(--rd-accent);
+  font-size: 0.875rem;
+}
+.rd-toc-m {
+  padding-left: 0.75rem;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+/* the headings inside a page */
+.rd-toc .rd-toc-in {
+  padding: 0 0 0.5rem 1.75rem;
+}
+.rd-toc .rd-toc-in li {
+  border: 0;
+}
+.rd-toc .rd-toc-in a {
+  /* one line is 44 px high with this air; a long word breaks instead of running out of the window */
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.75rem 0;
+  color: var(--rd-soft);
+  font-size: 0.9375rem;
+}
+/* large letters: the minutes go under the title */
+@container rd-toc (max-width: 14rem) {
+  .rd-toc a {
+    grid-template-columns: 1.75rem 1fr;
+  }
+  .rd-toc-t {
+    overflow-wrap: anywhere;
+  }
+  .rd-toc-in {
+    hyphens: auto;
+  }
+  .rd-toc-m {
+    grid-column: 2;
+    padding-left: 0;
+  }
+}
+
+/* search */
+.rd-search {
+  padding-top: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-search form {
+  display: flex;
+  gap: 0.5rem;
+}
+.rd-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.rd-search input::placeholder {
+  color: var(--rd-soft);
+  opacity: 1;
+}
+.rd-search button,
+.rd-look-foot button {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--rd-link);
+  font: inherit;
+}
+.rd-search-n {
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-search-n:not(:empty) {
+  padding: 0.5rem 0 0;
+}
+.rd-hits {
+  list-style: none;
+}
+.rd-hits li + li {
+  border-top: 1px solid var(--rd-line);
+}
+.rd-hits li a {
+  display: block;
+  padding: 0.7rem 0;
+  color: var(--rd-fg);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.rd-hits b {
+  display: block;
+  color: var(--rd-accent);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.rd-hits mark {
+  background: color-mix(in srgb, var(--gold-line) 34%, var(--rd-bg));
+  color: inherit;
+}
+
+/* text and colours */
+.rd-size {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+.rd-size button {
+  height: 3.25rem;
+  border: 1px solid var(--rd-line);
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font-size: 1.125rem;
+}
+.rd-size button:last-child {
+  font-size: 1.75rem;
+}
+.rd-size button[aria-disabled="true"] {
+  border-style: dashed;
+  color: var(--rd-soft);
+}
+.rd-size output {
+  min-width: 5rem;
+  max-width: 7rem;
+  padding: 0 0.5rem;
+  line-height: 1.25;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.rd-choice {
+  margin-top: 0.75rem;
+  border: 0;
+}
+.rd-choice legend {
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-choice > div {
+  /* side by side while there is room, in more rows with large letters */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+.rd-choice label {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-width: min-content;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.rd-choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+/* the chosen one: a tick and a thick frame, so it can be told without colour too; the tick is not read
+   out, the radio button says it */
+.rd-choice label:has(:checked) {
+  border-color: currentcolor;
+  outline: 1px solid currentcolor;
+  outline-offset: -2px;
+  font-weight: 650;
+}
+.rd-choice label:has(:checked)::before {
+  content: "✓";
+  content: "✓" / "";
+  font-family: system-ui, sans-serif;
+}
+.rd-choice label:has(:focus-visible) {
+  outline: 2px solid var(--rd-link);
+  outline-offset: 2px;
+}
+.rd-choice-theme label[data-value="day"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.rd-choice-theme label[data-value="sepia"] {
+  background: color-mix(in srgb, var(--gold-line) 20%, var(--paper));
+  color: var(--ink);
+}
+.rd-choice-theme label[data-value="night"] {
+  background: var(--night);
+  color: var(--paper);
+}
+.rd-choice-hint {
+  margin-top: 0.375rem;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.rd-choice-face label[data-value="plain"] {
+  font-family: system-ui, sans-serif;
+}
+.rd-look-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 0.5rem -0.5rem 0;
+  font-size: 0.9375rem;
+}
+
+/* ── title page of a book ── */
+.rd-cover {
+  padding-block: 1.25rem 3rem;
+}
+.rd-cover-img {
+  display: block;
+  width: min(56vw, 15rem);
+  height: auto;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 0.5rem 2.5rem color-mix(in srgb, black 55%, transparent);
+}
+.rd-by {
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+.rd .rd-go {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 14rem;
+  min-height: 3.25rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.25rem;
+  background: var(--gold-night);
+  color: var(--night);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.rd-advice {
+  max-width: 26rem;
+  margin: 1.25rem auto 0;
+  color: var(--on-night-soft);
+  font-size: 0.875rem;
+}
+.rd .rd-advice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--gold-night);
+}
+.rd-go small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.rd-contents {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.25rem var(--rd-side) 4rem;
+}
+.rd-contents h2:not(:first-child) {
+  margin-top: 3rem;
+}
+.rd-files {
+  margin-top: 0.5rem;
+  list-style: none;
+}
+.rd-files a {
+  display: flex;
+  gap: 0.4em;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+}
+
+/* ── wide screens: larger text, tools always in sight at the top edge of the window ── */
+@media (min-width: 900px) {
+  .rd {
+    --rd-base: 1.25rem;
+    --rd-side: 2.5rem;
+  }
+  .rd-open {
+    padding-block: 4rem 3.5rem;
+  }
+  .rd-open-plate {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 32rem);
+    column-gap: 4rem;
+    align-content: center;
+    justify-content: center;
+    text-align: left;
+  }
+  .rd-open-plate > * {
+    grid-column: 2;
+  }
+  .rd-open-plate > .rd-part {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
+  .rd-open-plate > .rd-plate {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+  .rd-open-plate .rd-title::after {
+    margin-left: 0;
+  }
+  .rd-body {
+    padding-block: 3.5rem;
+  }
+  .rd-bar {
+    right: 0;
+    left: 0;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .rd-where {
+    flex-direction: row;
+    gap: 1.25rem;
+    min-width: 24rem;
+    justify-content: center;
+  }
+  .rd-sheet {
+    width: min(38rem, 92vw);
+    max-height: 80dvh;
+    margin: auto;
+    border: 1px solid var(--rd-line);
+    border-radius: 0.5rem;
+  }
+  .rd-sheet-look {
+    width: 26rem;
+    margin: auto 2rem 4.5rem auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-bar {
+    transition: none;
+  }
+}
+/* a low window: the search moves with the list, only the title and the cross stand */
+@media (max-height: 480px) {
+  .rd-sheet-in:has(> .rd-search) {
+    overflow-y: auto;
+  }
+  .rd-sheet-in:has(> .rd-search) > .rd-sheet-top {
+    position: sticky;
+    top: 0;
+  }
+  .rd-sheet-in > .rd-search + .rd-sheet-scroll {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* ── a page that did not open ── */
+.rd-trouble {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 20vh var(--rd-side) 4rem;
+  font-size: 1.125rem;
+}
+.rd-trouble p {
+  margin-top: 1rem;
+}
+.rd-trouble button {
+  border: 0;
+  font: inherit;
+}
+.rd-trouble a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+@media print {
+  .rd-net,
+  .rd-bar,
+  .rd-top,
+  .rd-after {
+    display: none;
+  }
+}

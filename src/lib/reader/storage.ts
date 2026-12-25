@@ -1,0 +1,109 @@
+import type { BookKey } from "./pages";
+
+/** What the reader keeps on the device: how the text looks and where each book was left.
+ *  Nothing leaves the phone. Broken or foreign values read as "nothing saved". */
+
+export const SIZE_STEPS = [0.85, 0.92, 1, 1.12, 1.25, 1.45, 1.7, 2] as const;
+export const THEMES = ["auto", "day", "sepia", "night"] as const;
+export const SPACINGS = ["tight", "normal", "loose"] as const;
+export const FACES = ["serif", "plain"] as const;
+
+export interface Prefs {
+  /** Index into SIZE_STEPS. */
+  size: number;
+  theme: (typeof THEMES)[number];
+  spacing: (typeof SPACINGS)[number];
+  face: (typeof FACES)[number];
+}
+
+export const DEFAULT_PREFS: Prefs = { size: 2, theme: "auto", spacing: "normal", face: "serif" };
+
+export interface Place {
+  /** Address of the chapter. */
+  id: string;
+  /** Its name at the time, so the books page needs no second request. */
+  title: string;
+  /** 1-based number of the block at the top of the screen; 0 = the chapter's opening. */
+  block: number;
+  /** Share of the book read, 0..1. */
+  share: number;
+}
+
+const PREFS_KEY = "kj-reader-look";
+const placeKey = (book: BookKey) => `kj-reader-place-${book}`;
+
+const oneOf = <T extends string>(all: readonly T[], v: unknown, fallback: T): T =>
+  all.includes(v as T) ? (v as T) : fallback;
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
+
+function parse(raw: string | null): Record<string, unknown> | null {
+  if (!raw) return null;
+  try {
+    const v: unknown = JSON.parse(raw);
+    return isRecord(v) ? v : null;
+  } catch {
+    return null; // an old or half-written value: start fresh
+  }
+}
+
+export function parsePrefs(raw: string | null): Prefs {
+  const v = parse(raw) ?? {};
+  const size = Number.isInteger(v.size) ? (v.size as number) : DEFAULT_PREFS.size;
+  return {
+    size: Math.min(SIZE_STEPS.length - 1, Math.max(0, size)),
+    theme: oneOf(THEMES, v.theme, DEFAULT_PREFS.theme),
+    spacing: oneOf(SPACINGS, v.spacing, DEFAULT_PREFS.spacing),
+    face: oneOf(FACES, v.face, DEFAULT_PREFS.face),
+  };
+}
+
+export function parsePlace(raw: string | null): Place | null {
+  const v = parse(raw);
+  if (!v || typeof v.id !== "string" || !/^[a-z0-9-]{1,120}$/.test(v.id)) return null;
+  const share = typeof v.share === "number" && v.share >= 0 && v.share <= 1 ? v.share : 0;
+  const block = Number.isInteger(v.block) && (v.block as number) > 0 ? (v.block as number) : 0;
+  return { id: v.id, title: typeof v.title === "string" ? v.title : "", block, share };
+}
+
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null; // blocked storage: the reader works, it only forgets
+  }
+}
+
+function write(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    console.warn("[reader] could not save on this device", err);
+  }
+}
+
+export const loadPrefs = () => parsePrefs(read(PREFS_KEY));
+export const savePrefs = (p: Prefs) => write(PREFS_KEY, p);
+export const loadPlace = (book: BookKey) => parsePlace(read(placeKey(book)));
+export const savePlace = (book: BookKey, p: Place) => write(placeKey(book), p);
+
+/** Puts the look on the reader's root element, where reader.css reads it. */
+export function applyPrefs(p: Prefs, root: HTMLElement): void {
+  root.dataset.theme = p.theme;
+  root.dataset.spacing = p.spacing;
+  root.dataset.face = p.face;
+  root.style.setProperty("--rd-scale", String(SIZE_STEPS[p.size]));
+}
+
+/** The same before the first paint, so a night reader never gets a white flash. Runs inline as the
+ *  first child of that element, before any module; it copies only values parsePrefs would accept. */
+export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme))r.dataset.theme=p.theme;if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
+
+/** Answers a tap on "Aa" that comes before the page's own script (up to 20 s on a slow phone): a line says
+ *  that it is still loading, and the panel opens as soon as it can (Reader.tsx). Runs right after
+ *  LOOK_SCRIPT. */
+export const EARLY_SCRIPT = `(function(){var r=document.currentScript.parentElement;r.addEventListener("click",function(e){if(!("ready" in r.dataset)&&e.target.closest(".rd-tool-look"))r.dataset.wait="look"})})();`;
+
+/** Address of the paragraph to go back to; a place at the very start needs none. */
+export const placeHash = (p: Place | null): string | undefined =>
+  p && p.block > 0 ? `b${p.block}` : undefined;

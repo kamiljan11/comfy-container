@@ -54,7 +54,8 @@ export const PALETTE_COPY: Record<Lang, PaletteCopy> = {
     description: "Type to filter pages, services, areas and case studies. Enter opens, Esc closes.",
     open: "Search the site",
     placeholder: "Search pages, services, case studies…",
-    empty: "Nothing matches. Try another word.",
+    empty:
+      "Nothing matches. This searches the pages of the site. To find a word in a book, open the book and its contents.",
     groups: {
       pages: "Pages",
       services: "Services",
@@ -81,7 +82,8 @@ export const PALETTE_COPY: Record<Lang, PaletteCopy> = {
       "Wpisz, żeby zawęzić strony, usługi, obszary i realizacje. Enter otwiera, Esc zamyka.",
     open: "Szukaj na stronie",
     placeholder: "Szukaj stron, usług, realizacji…",
-    empty: "Nic nie pasuje. Spróbuj innego słowa.",
+    empty:
+      "Nic nie pasuje. Tu szukasz stron tej witryny. Słowo w książce znajdziesz po otwarciu książki, w jej spisie treści.",
     groups: {
       pages: "Strony",
       services: "Usługi",

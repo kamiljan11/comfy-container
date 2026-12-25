@@ -1,57 +1,52 @@
-// /ksiazki: both books readable as a flipbook (ADR 0005). Checks it turns
-// pages by button and keyboard, switches books, only downloads the pages
-// near the one being read, and logs no errors.
-import { test, expect } from "./fixtures";
+// The page-turning pictures of the printed pages on /ksiazki (ADR 0005, narrowed by ADR 0019): wide screens
+// only, and nothing of them is fetched before a click. The text reader has its own spec (reader.spec.ts).
+import { expect, test } from "./fixtures";
 
-test("the reader turns pages, switches books and loads only nearby pages", async ({ page }) => {
+const SHOW = "Pokaż wersję skróconą";
+
+test("turns pages by button and keyboard, switches books and loads only nearby pages", async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
+  const pictures: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/books/pages/")) pictures.push(r.url());
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/ksiazki?lang=pl");
   await page.waitForLoadState("networkidle");
+  expect(pictures).toEqual([]);
 
+  await page.getByRole("button", { name: SHOW }).click();
   const count = page.locator(".bf-count");
-  await expect(count).toHaveText("Strona 1 / 99");
-  // a 99-page book should not ask for 99 images up front
+  await expect(count).toHaveText(/^Strona 1 \/ \d+$/);
   const withSrc = await page.locator(".bf-page img").count();
   expect(withSrc).toBeGreaterThan(0);
   expect(withSrc).toBeLessThanOrEqual(12);
 
   await page.getByRole("button", { name: "Następna strona" }).click();
-  await expect(count).not.toHaveText("Strona 1 / 99");
-  // desktop keeps the soft page curl; phones get hard pages (e2e/mobile.spec.ts)
-  expect(await page.locator('.bf-page[data-density="hard"]').count()).toBe(0);
-
+  await expect(count).not.toHaveText(/^Strona 1 /);
   await page.locator(".bf-stage").focus();
-  const before = await count.textContent();
-  await page.keyboard.press("ArrowRight");
-  await expect(count).not.toHaveText(before ?? "");
   // go far enough that the cover leaves the loaded window (WINDOW = 4)
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     const at = await count.textContent();
     await page.keyboard.press("ArrowRight");
     await expect(count).not.toHaveText(at ?? "");
   }
   await expect(page.locator('.bf-page img[src$="/short/p-001.webp"]')).toHaveCount(0);
 
-  await page.getByRole("button", { name: /Pełny/ }).click();
-  await expect(count).toHaveText("Strona 1 / 199");
-  // and the new book really opens on its cover, not on the old book's page
+  await page.getByRole("button", { name: "Pokaż pełny przewodnik" }).click();
+  await expect(count).toHaveText(/^Strona 1 \/ \d+$/);
   await expect(page.locator('.bf-page img[src$="/full/p-001.webp"]')).toHaveCount(1);
-
   expect(errors).toEqual([]);
 });
 
-test("a card's read button brings the reader into view", async ({ page }) => {
-  await page.goto("/ksiazki?lang=pl");
-  await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: "Czytaj na stronie" }).first().click();
-  await expect(page.locator("#books-reader")).toBeInViewport();
-});
-
-test("a crash inside the flipbook shows the fallback and keeps the PDFs", async ({ page }) => {
+test("a crash inside the flipbook shows the fallback and keeps the reader and the files", async ({
+  page,
+}) => {
   // make the flipbook throw while rendering: its first call to matchMedia
   // (the reduced-motion check) fails, and only when called from BookFlip
   await page.addInitScript(() => {
@@ -68,22 +63,9 @@ test("a crash inside the flipbook shows the fallback and keeps the PDFs", async 
     if (m.type() === "error") logged.push(m.text());
   });
   await page.goto("/ksiazki?lang=pl");
-  await expect(page.locator(".books-reader-error")).toContainText("Czytnik nie wczytał się");
-  await expect(page.getByRole("link", { name: "Pobierz PDF" }).first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: SHOW }).click();
+  await expect(page.locator(".books-reader-error")).toContainText("Podgląd stron nie wczytał się");
+  await expect(page.getByRole("link", { name: /^PDF/ }).first()).toBeVisible();
   expect(logged.some((t) => t.includes("[books] flipbook crashed"))).toBe(true);
-});
-
-test("narrowing the window switches to hard pages and keeps the page", async ({ page }) => {
-  await page.goto("/ksiazki?lang=pl");
-  const count = page.locator(".bf-count");
-  await expect(count).toHaveText("Strona 1 / 99", { timeout: 20000 });
-  await page.getByRole("button", { name: "Następna strona" }).click();
-  await expect(count).toHaveText("Strona 2 / 99");
-  expect(await page.locator('.bf-page[data-density="hard"]').count()).toBe(0);
-  // a phone rotated to portrait, or a split screen
-  await page.setViewportSize({ width: 412, height: 900 });
-  await expect(page.locator('.bf-page[data-density="hard"]')).toHaveCount(99);
-  await expect(count).toHaveText("Strona 2 / 99");
-  await page.getByRole("button", { name: "Następna strona" }).click();
-  await expect(count).toHaveText("Strona 3 / 99");
 });

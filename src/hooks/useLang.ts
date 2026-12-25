@@ -31,8 +31,15 @@ export function resolveLang(search: string, saved: string | null, browser: strin
 }
 
 /** Pure: what the server renders on a given path. Polish-first pages are the
- *  ones with Polish slugs and Polish meta. Exported for tests. */
-export function ssrLangFor(pathname: string): Lang {
+ *  ones with Polish slugs and Polish meta. Exported for tests.
+ *  The books are English and get links from abroad: there the language in the
+ *  address counts on the server already, and a chapter without one is English,
+ *  like its title and meta. */
+export function ssrLangFor(pathname: string, search?: { lang?: unknown }): Lang {
+  if (/^\/ksiazki(\/|$)/.test(pathname)) {
+    if (search?.lang === "en" || search?.lang === "pl") return search.lang;
+    if (/^\/ksiazki\/./.test(pathname)) return "en";
+  }
   return /^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci|kurs|slowniczek)(\/|$)/.test(
     pathname,
   )
