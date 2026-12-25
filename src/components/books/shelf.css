@@ -309,6 +309,22 @@ html:has(.books-page) .nav-cta,
   .books-page .container {
     max-width: 1080px;
   }
+  /* what stands above and below the two books stands in the middle, like them */
+  .shelf-head,
+  .shelf-author,
+  .shelf-inside {
+    text-align: center;
+  }
+  .shelf-head :is(.shelf-lead, .shelf-facts),
+  .shelf-author .shelf-lead {
+    margin-inline: auto;
+  }
+  .shelf-inside li {
+    text-align: left;
+  }
+  .shelf-ways {
+    justify-content: center;
+  }
   .shelf-head .svc-h1 {
     font-size: 2.6rem;
   }

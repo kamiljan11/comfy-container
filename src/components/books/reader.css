@@ -2377,16 +2377,6 @@ html:has(.rd[data-paged]) {
   font-size: 0.875rem;
   text-decoration: none;
 }
-@media (min-width: 900px) {
-  /* the button to begin with stands on the first screen of a laptop */
-  .rd-front .rd-cover-img {
-    width: min(15rem, 23svh);
-    margin-bottom: 1.25rem;
-  }
-  .rd-front .rd-by {
-    margin-top: 0.75rem;
-  }
-}
 @media (min-width: 769px) {
   .rd-front .rd-cover {
     padding-top: calc(120px + 1.75rem);
@@ -2491,6 +2481,8 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   .rd-open .rd-title {
     font-size: 2.75rem;
+    /* full lines: a balanced one would leave the right side of the pair empty */
+    text-wrap: wrap;
   }
   .rd-open .rd-title::after {
     margin-top: 1rem;
@@ -2508,7 +2500,8 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   .rd-open-plate {
     display: grid;
-    grid-template-columns: minmax(0, 16rem) minmax(0, 32rem);
+    /* the second column is as wide as its words, so that both together stand in the middle */
+    grid-template-columns: 16rem fit-content(38rem);
     column-gap: 3rem;
     align-content: center;
     justify-content: center;
@@ -2535,13 +2528,13 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
   .rd-open-plate:has(.rd-plate-words .rd-list) {
-    grid-template-columns: 10rem minmax(0, 33rem);
+    grid-template-columns: 10rem fit-content(38rem);
   }
   .rd-open-plate .rd-plate-words:has(.rd-list) {
     grid-column: 1 / -1;
     grid-row: 8;
-    max-width: none;
-    margin-top: 1.5rem;
+    max-width: 46rem;
+    margin: 1.5rem auto 0;
     columns: 2;
     column-gap: 3rem;
   }
@@ -2553,6 +2546,38 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   .rd-body {
     padding-block: 2.25rem 3.5rem;
+  }
+  /* the title page: the cover and the words beside it, both together in the middle */
+  .rd-front .rd-cover {
+    display: grid;
+    grid-template-columns: auto fit-content(34rem);
+    column-gap: clamp(3rem, 5vw, 5.5rem);
+    align-content: center;
+    align-items: start;
+    justify-content: center;
+    justify-items: start;
+    padding-bottom: 3.5rem;
+    text-align: left;
+  }
+  .rd-front .rd-cover > * {
+    grid-column: 2;
+  }
+  .rd-front .rd-cover-img {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    width: clamp(15rem, 19vw, 20rem);
+    margin: 0;
+  }
+  .rd-front .rd-shelf {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+  .rd-front .rd-title::after {
+    margin-left: 0;
+  }
+  .rd-front .rd-advice {
+    max-width: 30rem;
+    margin-inline: 0;
   }
   .rd-sheet {
     width: min(38rem, 92vw);
