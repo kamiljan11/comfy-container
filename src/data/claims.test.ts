@@ -105,6 +105,25 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
     phrase: /Nie trenuję modeli|I don't train models/i,
     why: "he has tuned one model, of his own voice; say which models he does not train",
   },
+  // The four AI services (2026-12-25) are offers; he runs their tools himself, no company has bought one:
+  {
+    phrase:
+      /(przeszkoliłem|przeszkoliliśmy|wyszkoliłem)[^.]{0,40}(firm|zespoł|osób|pracownik)|\b(I|we)('ve| have)? trained (over |more than )?\d+/i,
+    why: "there is no record of an AI training held at a company",
+  },
+  {
+    phrase:
+      /(wytrenował|dostroił)(em|iśmy)[^.]{0,40}dla (firmy|firm|klient)|\b(trained|tuned|fine-tuned) [^.]{0,30}models? for (a |our |my )?(client|compan)/i,
+    why: "the only model he tuned is one of his own voice",
+  },
+  {
+    phrase: /\b(nasi|naszych|naszym) klien|\bour (clients|customers)\b/i,
+    why: "he works in his own name, and the AI services have no clients yet",
+  },
+  {
+    phrase: /Kod i dane zostają po Waszej stronie|The code and the data stay on your side/i,
+    why: "with AI in the system its provider receives what it needs to answer",
+  },
 ];
 
 // Every source file the site renders or the bot grounds on — including the

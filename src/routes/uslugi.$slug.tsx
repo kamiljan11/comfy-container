@@ -14,7 +14,7 @@ import { OG_LOCALE, pageMeta } from "../lib/seo";
  * The sections themselves live in ServicePageBody, shared with /obszary.
  */
 
-const MORE = { en: "Other things I build", pl: "Inne rzeczy, które buduję" } as const;
+const MORE = { en: "Other services", pl: "Inne usługi" } as const;
 
 export const Route = createFileRoute("/uslugi/$slug")({
   loader: ({ params }) => {

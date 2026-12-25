@@ -80,7 +80,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
       {
         label: "Train my team to use AI",
         reply:
-          "An AI enablement engagement: he ships a real workflow into production while your team learns to run it, training while building, with a documented handoff. Share your team's setup and he'll tell you where he'd start. Send it below.",
+          "He trains teams on their own tasks, at your place or online. The form at kamiljan.com/uslugi/szkolenia-ai-dla-firm asks the few things he needs to know. Or write below how many people there are and what they should be able to do afterwards.",
       },
       {
         label: "Growth & marketing",
@@ -141,7 +141,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
       {
         label: "Przeszkolić zespół z AI",
         reply:
-          "Wdrożenie AI z naciskiem na ludzi: wdraża realny workflow na produkcję, a Twój zespół uczy się go obsługiwać, buduje i uczy w trakcie, z dokumentacją. Opisz sytuację zespołu, a powie od czego zacząć. Wyślij poniżej.",
+          "Uczy zespoły na ich własnych zadaniach, u Was w firmie albo online. Formularz na kamiljan.com/uslugi/szkolenia-ai-dla-firm pyta o kilka rzeczy, które musi wiedzieć. Możesz też napisać poniżej, ile jest osób i co mają umieć po szkoleniu.",
       },
       {
         label: "Wzrost i marketing",

@@ -10,14 +10,18 @@ import { HrIRekrutacja } from "./HrIRekrutacja";
 import { Integracje } from "./Integracje";
 import { NietypoweProcesyAi } from "./NietypoweProcesyAi";
 import { ObslugaKlienta } from "./ObslugaKlienta";
+import { SilnikiTresci } from "./SilnikiTresci";
 import { SprzedazIMarketing } from "./SprzedazIMarketing";
+import { SystemAiNaMiare } from "./SystemAiNaMiare";
 import { SystemyDlaFirm } from "./SystemyDlaFirm";
+import { SzkoleniaAi } from "./SzkoleniaAi";
 import { WdrozenieISzkolenie } from "./WdrozenieISzkolenie";
+import { WlasnyModelAi } from "./WlasnyModelAi";
 
 /**
  * One before/after drawing per service and area page, shown in the hero of
- * ServicePageBody. Twelve inline SVGs (drawn and then reviewed by a visual
- * critic pass, 2026-09-13), one file each, keyed by the page slug.
+ * ServicePageBody. Inline SVGs (twelve drawn and then reviewed by a visual
+ * critic pass, 2026-09-13; four for the AI services, 2026-12-25), one file each, keyed by the page slug.
  *
  * Every colour is a CSS variable with a fallback, so the drawings follow the
  * site tokens; the dashed "flow" paths animate through .ill-flow in site.css,
@@ -36,9 +40,13 @@ const BY_SLUG: Record<string, (p: DrawingProps) => ReactNode> = {
   integracje: Integracje,
   "nietypowe-procesy-ai": NietypoweProcesyAi,
   "obsluga-klienta": ObslugaKlienta,
+  "silniki-tresci": SilnikiTresci,
   "sprzedaz-i-marketing": SprzedazIMarketing,
+  "system-ai-na-miare": SystemAiNaMiare,
   "systemy-dla-firm": SystemyDlaFirm,
+  "szkolenia-ai-dla-firm": SzkoleniaAi,
   "wdrozenie-i-szkolenie": WdrozenieISzkolenie,
+  "wlasny-model-ai": WlasnyModelAi,
 };
 
 /** The drawing for one page, or nothing when the page has none. The only

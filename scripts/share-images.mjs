@@ -16,6 +16,10 @@ const SERVICES = [
   "integracje",
   "doradztwo-ai",
   "wdrozenie-i-szkolenie",
+  "szkolenia-ai-dla-firm",
+  "system-ai-na-miare",
+  "wlasny-model-ai",
+  "silniki-tresci",
 ];
 const AREAS = [
   "sprzedaz-i-marketing",

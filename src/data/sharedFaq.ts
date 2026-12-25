@@ -2,7 +2,7 @@ import { type Lang } from "../i18n";
 import { type Service, type ServiceFaq } from "./services";
 
 /**
- * Two questions every service and area page answers, kept in one place
+ * Two questions every page about a built system answers (all but `ownFaqOnly`), kept in one place
  * instead of copied twelve times. The letsautomate comparison (2026-09-21)
  * showed both on every page of theirs and on none of ours: "is it secure" and
  * "can it grow later". Answers only claim what the site already states
@@ -34,6 +34,7 @@ const SHARED: Record<Lang, ServiceFaq[]> = {
 
 /** The page's own questions first, then the shared ones it doesn't already ask. */
 export function pageFaq(s: Service, lang: Lang): ServiceFaq[] {
+  if (s.ownFaqOnly) return s.faq;
   const own = new Set(s.faq.map((f) => f.q.toLowerCase()));
   return [...s.faq, ...SHARED[lang].filter((f) => !own.has(f.q.toLowerCase()))];
 }

@@ -10,6 +10,8 @@ import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT } from "../data/cv";
 import { POSTS } from "../data/posts";
 import { PROJECT_STATUSES, PROJECTS } from "../data/projects";
+import { MONEY } from "../data/moneyWords";
+import { SERVICE_FORMS } from "../data/serviceForms";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
@@ -42,6 +44,14 @@ describe("the bot's prompt knows the site", () => {
     // by hand into a prompt the bot treats as fact.
     expect(PROMPT).toContain(`${String(CASE_STUDIES.pl.length)} write-ups of real builds`);
     for (const c of CASE_STUDIES.en) expect(PROMPT).toContain(`#${c.slug}`);
+  });
+
+  it("sends people with one of the four AI services to the form on its page", () => {
+    expect(PROMPT).toContain("OWN FORMS: AI training");
+    expect(SERVICE_FORMS).toHaveLength(4);
+    const answer = PROMPT.split("Q: How much is AI training")[1]?.split("\nQ:")[0] ?? "";
+    expect(answer).toContain("/uslugi/szkolenia-ai-dla-firm");
+    expect(answer).not.toMatch(MONEY);
   });
 
   it("points at the consultation form, which is how people start", () => {
@@ -236,7 +246,7 @@ describe("addresses", () => {
     // /kontakt: the form gives the address, the footer under it the address and the number
     const component = (name: string) =>
       readFileSync(new URL(`../components/${name}.tsx`, import.meta.url), "utf8");
-    expect(component("ConsultForm")).toContain(`mailto:${CONTACT.email}`);
+    expect(component("LeadFormParts")).toContain(`mailto:${CONTACT.email}`);
     expect(component("SiteFooter")).toContain(`mailto:${CONTACT.email}`);
     expect(component("SiteFooter")).toContain(`https://${CONTACT.whatsapp}`);
   });
@@ -293,6 +303,7 @@ describe("what the chat must not say", () => {
       "Never claim Icelandic fluency",
       "LENGTH IS A HARD LIMIT",
       "NEVER BLUFF A STACK OR LANGUAGE",
+      "there is no price list. Give no figure, no range",
     ])
       expect(PROMPT).toContain(rule);
   });

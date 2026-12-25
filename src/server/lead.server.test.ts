@@ -137,6 +137,58 @@ describe("sendLead (env, request, Resend)", () => {
     });
   });
 
+  const training = {
+    name: "Jan",
+    email: "jan@example.pl",
+    message: "to be ignored",
+    source: "/kontakt",
+    form: {
+      slug: "szkolenia-ai-dla-firm",
+      lang: "pl" as const,
+      company: "Firma <b>",
+      answers: {
+        place: "onsite",
+        town: "Rzeszów",
+        people: "6-15",
+        today: ["chatgpt"],
+        goal: "Odpisywać na reklamacje",
+      },
+    },
+  };
+
+  it("mails a service form as text, with the service in the subject and its page as the source", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await sendLead(training)).toEqual({ ok: true });
+    const [mail, contact] = fetchMock.mock.calls.map((c) =>
+      JSON.parse((c[1] as RequestInit).body as string),
+    );
+    expect(mail.subject).toBe("New lead from kamiljan.com, Szkolenia z AI: Jan");
+    expect(mail.text).toContain("Formularz usługi: Szkolenia z AI (/uslugi/szkolenia-ai-dla-firm)");
+    expect(mail.text).toContain("Miejscowość: Rzeszów");
+    expect(mail.text).toContain("Odpisywać na reklamacje");
+    expect(mail.text).not.toContain("to be ignored");
+    expect(mail.html).toContain("Firma: Firma &lt;b&gt;");
+    expect(contact.properties.lead_strona).toBe("/uslugi/szkolenia-ai-dla-firm");
+  });
+
+  it("refuses a service form whose answers do not hold, whatever the browser let through", async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    const { form } = training;
+    for (const bad of [
+      { ...form, slug: "" },
+      { ...form, answers: {} },
+      { ...form, answers: { ...form.answers, people: "a million" } },
+      { ...form, answers: { ...form.answers, town: " " } },
+    ])
+      expect(await sendLead({ ...training, form: bad })).toEqual({
+        ok: false,
+        error: "bad-answers",
+      });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("still reports delivered when only the contact write fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal(

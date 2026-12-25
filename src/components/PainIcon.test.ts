@@ -2,14 +2,18 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PainIcon } from "./PainIcon";
-import { SERVICE_SLUGS } from "../data/services";
+import { SERVICE_GROUPS } from "../data/services";
 
+// the homepage draws problem cards for the systems only (OfferSections.tsx)
+const CARDS = SERVICE_GROUPS.pl
+  .filter((g) => g.id === "systems")
+  .flatMap((g) => g.list.map((s) => s.slug));
 const render = (slug: string) => renderToStaticMarkup(createElement(PainIcon, { slug }));
 
 describe("PainIcon", () => {
-  it("has a drawing for every service slug", () => {
+  it("has a drawing for every card", () => {
     // a typo in a BY_SLUG key would otherwise leave a homepage card without its drawing, silently
-    for (const slug of SERVICE_SLUGS) {
+    for (const slug of CARDS) {
       const html = render(slug);
       expect(html, slug).toContain('class="pain-icon"');
       expect(html, slug).toContain('aria-hidden="true"');
@@ -18,8 +22,8 @@ describe("PainIcon", () => {
   });
 
   it("gives every card its own drawing", () => {
-    const drawings = new Set(SERVICE_SLUGS.map(render));
-    expect(drawings.size).toBe(SERVICE_SLUGS.length);
+    const drawings = new Set(CARDS.map(render));
+    expect(drawings.size).toBe(CARDS.length);
   });
 
   it("renders nothing for a slug without a drawing", () => {

@@ -21,6 +21,8 @@ import { type Lang } from "../i18n";
  * - the /slowniczek form mails suggestions to Kamil; a given email is stored in Resend only after
  *   the ticked consent is confirmed by a click (src/server/slowniczekSuggest.server.ts, ADR 0013);
  * - no analytics, no advertising cookies, no newsletter in use.
+ * - the forms of the AI services ask their own questions (src/data/serviceForms.ts) and go the same
+ *   way as the consultation form;
  * If any of that changes, this file has to change in the same PR.
  *
  * Controller: Kamil personally (his answer, 2026-09-21).
@@ -52,9 +54,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
-        h: "Formularz konsultacji",
+        h: "Formularze konsultacji i usług",
         p: [
-          "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
+          "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Formularze szkoleń z AI, systemu AI na miarę, własnego modelu i silników treści pytają zamiast wiadomości o szczegóły zlecenia, na przykład liczbę osób, miejscowość szkolenia, używane programy, rodzaj danych, sprzęt albo link do przykładu. Nie wpisuj tam samych danych firmy ani haseł. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
           "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Adres e-mail, imię, źródło (formularz albo czat), stronę, z której przyszło zgłoszenie, i datę zapisuję też na liście kontaktów w usłudze Resend (Resend, Inc., USA), żeby żadne zgłoszenie nie zginęło. Ten wpis jest oznaczony jako wypisany z wysyłek: nie wysyłam na niego newslettera. Treść wiadomości zostaje tylko w mojej skrzynce pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy) oraz art. 6 ust. 1 lit. f RODO (odpowiedź na wiadomość). Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć.",
         ],
@@ -127,9 +129,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
-        h: "The consultation form",
+        h: "The consultation and service forms",
         p: [
-          "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. I use them only to reply to your request and to talk about working together.",
+          "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. The forms for AI training, the made-to-measure AI set-up, your own model and content engines ask for details of the job instead of a message, for example the number of people, the town of the training, the programs you use, the kind of data, your hardware or a link to an example. Please don't put the company data itself or passwords there. I use them only to reply to your request and to talk about working together.",
           "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. Your email address, name, the source (form or chat), the page the request came from and the date are also saved to a contact list at Resend (Resend, Inc., USA), so no request gets lost. That entry is marked as unsubscribed from mailings: I do not send newsletters to it. The message itself stays only in my inbox. The site has no database of its own.",
           "Legal basis: Art. 6(1)(b) GDPR (steps taken at your request before a contract) and Art. 6(1)(f) GDPR (replying to your message). Giving the data is voluntary, but without an email address I can't reply.",
         ],

@@ -8951,3 +8951,207 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
     padding: 0 10px;
   }
 }
+
+/* ── The AI services (2026-12-25) ─────────────────────────────────────────── */
+
+/* /uslugi in two parts */
+.svc-group > h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.25rem, 3.4vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.svc-group > p {
+  margin: 8px 0 20px;
+  max-width: 60ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* the Usługi menu: one column per part */
+.nav-dd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-dd-title,
+.mm-part-title,
+.sol-group {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-2);
+}
+.nav-dd-title {
+  padding: 8px 14px 4px;
+}
+.mm-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mm-part-title {
+  padding: 12px 14px 2px;
+  font-size: 13px;
+}
+
+/* homepage: the parts inside the list of ways to help */
+.sol-group {
+  flex: none;
+  padding: 6px 18px 2px;
+}
+.sol-tab + .sol-group {
+  margin-top: 14px;
+}
+@media (min-width: 901px) {
+  /* ten rows now: closer together, and the text stays beside the one that is chosen */
+  .sol-tab {
+    padding: 12px 18px;
+  }
+  .sol-panel {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+@media (max-width: 900px) {
+  /* ten chips no longer fit a row that is swiped: the last four would never be found */
+  .sol-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sol-group {
+    flex-basis: 100%;
+    padding: 0 2px 2px;
+    font-size: 12px;
+  }
+  .sol-tab {
+    border-color: var(--border);
+  }
+}
+
+/* what he runs himself, with links */
+.sl-proof {
+  padding: 32px 30px;
+  border: 1px solid var(--border-teal);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, var(--surface-2), var(--bg-alt));
+}
+.sl-proof .sl-sec-lead {
+  max-width: 72ch;
+}
+.sl-proof .sl-more-grid {
+  margin-top: 22px;
+}
+.sl-proof .sl-more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--teal-2);
+}
+@media (max-width: 560px) {
+  .sl-proof {
+    padding: 24px 18px;
+  }
+}
+/* for whom it is not: a dash instead of the lit square of an example */
+.sl-uses-not .sl-use::before {
+  top: 26px;
+  height: 2px;
+  background: var(--text-2);
+  box-shadow: none;
+}
+
+/* the dedicated service forms: questions with answers to tick (ServiceForm.tsx) */
+.svf-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.svf-group legend {
+  padding: 0;
+  margin-bottom: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.svf-group legend small {
+  font-weight: 400;
+}
+.svf-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kontakt-form .svf-option {
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+.kontakt-form .svf-option > span {
+  font-size: 14.5px;
+  font-weight: 400;
+}
+.kontakt-form .svf-option input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  padding: 0;
+  /* the browser's dark boxes: white ones were the brightest thing on the page */
+  color-scheme: dark;
+  accent-color: var(--teal);
+}
+.svf-option:hover,
+.svf-option:has(input:checked) {
+  border-color: var(--teal);
+}
+.svf-option:has(input:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.kontakt-form .svf-error {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fca5a5;
+}
+.svf-group .svf-error {
+  margin-top: 8px;
+}
+.kontakt-form [aria-invalid="true"]:not(fieldset) {
+  border-color: #f87171;
+}
+@media (min-width: 900px) {
+  /* these forms are taller than the text beside them, so the text goes along */
+  .sl-cta-form:has(.svf) {
+    overflow: clip;
+  }
+  .sl-cta-form:has(.svf) .sl-cta-copy {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+.svf label,
+.svf-group {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+@media (max-width: 768px) {
+  .svf-group legend {
+    font-size: 14px;
+  }
+}
