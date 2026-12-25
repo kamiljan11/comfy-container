@@ -53,7 +53,7 @@ export const KNOWLEDGE_ITEMS: Record<Lang, KnowledgeItem[]> = {
     {
       to: "/ksiazki",
       label: "Practical spirituality book",
-      hint: "Read on the page or download the PDF",
+      hint: "Read on the page, or take the EPUB or PDF",
     },
   ],
   pl: [
@@ -62,7 +62,7 @@ export const KNOWLEDGE_ITEMS: Record<Lang, KnowledgeItem[]> = {
     {
       to: "/ksiazki",
       label: "Książka o praktycznej duchowości",
-      hint: "Czytaj na stronie albo pobierz PDF",
+      hint: "Czytaj na stronie albo pobierz EPUB lub PDF",
     },
   ],
 };

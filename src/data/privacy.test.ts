@@ -9,6 +9,7 @@ import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
 import { GURU_VISITOR_WINDOW_MS } from "../server/guru.server";
 import { LEAD_CLIENT_WINDOW_MS } from "../server/lead.server";
 import { PRIVACY, PRIVACY_UPDATED } from "./privacy";
+import { SERVICE_FORMS } from "./serviceForms";
 
 const src = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
 const text = (lang: "pl" | "en") => JSON.stringify(PRIVACY[lang]);
@@ -52,6 +53,29 @@ describe("privacy policy", () => {
     expect(text("en")).toContain(
       "To protect the form and the chat from automated floods, the server remembers the IP address for 10 minutes, in memory only",
     );
+  });
+
+  it("names what the forms of the AI services ask for", () => {
+    // a new kind of question in serviceForms.ts has to be named in the policy, then added here
+    expect(SERVICE_FORMS.flatMap((f) => f.fields.map((q) => q.id)).sort()).toEqual(
+      [
+        ...["place", "town", "people", "today", "goal"],
+        ...["tools", "people", "stop", "auto"],
+        ...["job", "data", "leave", "hardware", "task"],
+        ...["output", "weekly", "approver", "example", "pattern"],
+      ].sort(),
+    );
+    for (const word of [
+      "liczbę osób",
+      "miejscowość",
+      "programy",
+      "rodzaj danych",
+      "sprzęt",
+      "link",
+    ])
+      expect(text("pl")).toContain(word);
+    for (const word of ["number of people", "town", "programs", "kind of data", "hardware", "link"])
+      expect(text("en")).toContain(word);
   });
 
   it("says the chat history lives in sessionStorage, as the chat does", () => {

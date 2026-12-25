@@ -25,3 +25,13 @@ export function watchUrl(id: string): string {
   if (!isVideoId(id)) throw new Error(`not a YouTube video id: ${id}`);
   return `https://www.youtube.com/watch?v=${id}`;
 }
+
+/**
+ * Whether a click plays the film, for a post that still carries a premiere. The server takes the premiere
+ * out as soon as YouTube shows the film (blog.server.ts), so this answers only for a page left open over
+ * that moment, and for the day on which YouTube did not answer the server: past the planned hour the film
+ * plays. A film that then turns out to be moved shows YouTube's own message; a film nobody can start for
+ * good would be worse.
+ */
+export const premierePassed = (premiere: number | undefined, now: number) =>
+  premiere !== undefined && now >= premiere;

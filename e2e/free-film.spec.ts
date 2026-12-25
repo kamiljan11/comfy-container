@@ -45,7 +45,7 @@ test("/kurs opened after the premiere links the film", async ({ page }) => {
   await expect(page.locator(".kurs-free-links a")).toHaveAttribute("href", FREE_FILM_URL);
 });
 
-test("the guide on the blog: date and picture before the premiere, player and chapters after", async ({
+test("the guide on the blog: a player that says the date before the premiere, and plays after it", async ({
   page,
 }) => {
   await page.clock.install({ time: FREE_FILM_PREMIERE - 10 * MINUTE });
@@ -53,8 +53,9 @@ test("the guide on the blog: date and picture before the premiere, player and ch
   await page.waitForLoadState("networkidle");
   await page.locator(`a[href="${GUIDE}"]`).first().click();
   await expect(page.locator(".post-video figcaption")).toContainText("29 grudnia o 11:00");
-  await expect(page.locator(".post-video img")).toBeVisible();
-  await expect(page.locator(".post-video-play")).toHaveCount(0);
+  await page.locator(".post-video-play").click();
+  await expect(page.locator(".post-video-wait")).toContainText("29 grudnia o 11:00");
+  await expect(page.locator(".post-video iframe")).toHaveCount(0);
   await expect(page.locator(`a[href*="${FREE_FILM_ID}"]`)).toHaveCount(0);
 
   await page.clock.fastForward(11 * MINUTE);

@@ -4,6 +4,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FREE_FILM_ID, FREE_FILM_PREMIERE } from "../lib/freeFilm";
+import { dayKey } from "../lib/slowniczek/logic";
 import { coverSrc, shareImage } from "../lib/postPictures";
 import { isVideoId } from "../lib/youtube";
 import { POSTS, findPost } from "./posts";
@@ -32,6 +34,14 @@ describe("posts", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     // the date decides the day a post comes out: "2027-02-30" or "2027-1-4" would come out on a wrong one
     for (const p of POSTS) expect(new Date(p.date).toISOString().slice(0, 10), p.slug).toBe(p.date);
+  });
+
+  it("dates the post about the free film with the day of its premiere in Poland", () => {
+    const about = POSTS.filter((p) =>
+      p.body.pl.blocks.some((b) => b.t === "youtube" && b.id === FREE_FILM_ID),
+    );
+    expect(about).toHaveLength(1);
+    expect(about[0]?.date).toBe(dayKey(new Date(FREE_FILM_PREMIERE)));
   });
 
   for (const post of POSTS) {
@@ -191,6 +201,27 @@ describe("posts", () => {
       const videos = p?.body[lang].blocks.filter((x) => x.t === "youtube") ?? [];
       expect(videos.map((v) => (v.t === "youtube" ? v.id : ""))).toEqual(["DogPvuwTPBI"]);
     }
+  });
+
+  it("a post that links one of his films also shows it in a player, public or not", () => {
+    const linked = /(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=))([\w-]{11})/g;
+    for (const p of POSTS)
+      for (const lang of ["pl", "en"] as const) {
+        const b = p.body[lang];
+        const players = b.blocks.flatMap((x) => (x.t === "youtube" ? [x.id] : []));
+        const links = [...JSON.stringify([b.lead, b.blocks]).matchAll(linked)].map((m) => m[1]);
+        expect(
+          links.filter((id) => id && !players.includes(id)),
+          `${p.slug} ${lang}: a film with a link and without a player`,
+        ).toEqual([]);
+      }
+  });
+
+  it("a premiere in the data is a real moment", () => {
+    for (const p of POSTS)
+      for (const x of [...p.body.pl.blocks, ...p.body.en.blocks])
+        if (x.t === "youtube" && x.premiere)
+          expect(Date.parse(x.premiere), `${p.slug}: ${x.premiere}`).toBeGreaterThan(0);
   });
 
   it("a paragraph that waits for a film links that film, the same ones in both languages", () => {

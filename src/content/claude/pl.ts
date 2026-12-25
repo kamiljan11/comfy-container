@@ -1,6 +1,7 @@
 import { REPO_URL } from "../../lib/skillsCatalog";
 import type { Content } from "../../components/claude/types";
 import { explainPl, explainUiPl } from "./explain.pl";
+import { RELEASE, isReleased } from "./release";
 import { tellPartPl, tellSectionsPl } from "./tell.pl";
 
 // Każdą liczbę na tej stronie przeliczyłem 7 grudnia 2026, prywatne liczby 5 grudnia (źródła i komendy: docs/CLAUDE-PAGE-NUMBERS.md). Liczba, której nie przeliczałem, mówi to wprost i ma własną datę.
@@ -12,8 +13,7 @@ export const pl: Content = {
   mapTitle: "Jak ułożona jest ta strona",
   mapLead:
     "Siedem części. Wybierz tę, której szukasz; każda sekcja ma własny link, a mały kwadrat oznacza te z wykresem. Mało czasu? Ostatnia część opowiada cały system w 30 sekund.",
-  versionLine:
-    "PG v1.12.0 z 18 grudnia 2026. Dziewiętnaście wersji publicznych w 98 dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; wersje od 1.9.0 do 1.12.0 zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.",
+  versionLine: `PG v${RELEASE.version} z ${RELEASE.date.pl}. ${RELEASE.count.pl} wersji publicznych w ${RELEASE.days} dni. 14 października uznałem system za skończony i przeszedł w tryb utrzymania; wersje od 1.9.0 do ${RELEASE.version} zbierają zmiany zrobione według tej reguły, a sekcja „Gdzie kończy się ulepszanie” wyjaśnia, co to znaczy i dlaczego.`,
   intro:
     "Moje CV mówi, że kod piszą agenci AI, a ja odpowiadam za specyfikację, recenzję i wdrożenie. Takie twierdzenie wymaga dowodu, więc ta strona pokazuje sam system: co działa w tle, czego pilnuje, jak uczy się na własnych błędach i gdzie się kończy. PG (Prompt-Guard) nie jest projektem; leży pod wszystkimi projektami. Jakiekolwiek repozytorium otworzy agent na moim komputerze, obowiązują te same zasady: zmiana napisana przez AI nie trafi do produktu bez automatycznych kontroli, AI pokazuje dowód, zanim powie „gotowe”, a z haseł i kluczy korzysta, choć nie musi ich widzieć. Wszystko poniżej działa dziś, chyba że sekcja mówi inaczej. Jedna część nie działa: potok wydań z wersji 1.7.0 nie miał jeszcze pierwszego ćwiczenia na projekcie testowym. Z zaplanowanych rutyn kontrola zdrowia i nadzór podatności działają jako zwykłe zegary bez AI, nowsza co drugi tydzień przygotowuje poprawki z pomocą AI, a pozostałe są wyłączone celowo. Cały system to publiczne repozytorium, które zainstalujesz w pięć minut.",
   repoCta: "github.com/kamiljan11/coding-higher-mind →",
@@ -23,7 +23,7 @@ export const pl: Content = {
     { n: "9", label: "wyspecjalizowanych recenzentów AI" },
     { n: "83", label: "narzędzia bez tokenów AI" },
     { n: "757", label: "sprawdzeń w testach bramek" },
-    { n: "19", label: "wersji publicznych w 98 dni" },
+    { n: String(RELEASE.releases), label: `wersji publicznych w ${RELEASE.days} dni` },
     { n: "32 / 58", label: "repo pod ścisłą ochroną gałęzi" },
     { n: "193", label: "klucze i hasła w sejfie" },
   ],
@@ -48,7 +48,10 @@ export const pl: Content = {
       title: "Zaufanie i codzienna praca",
       blurb: "Słowa statusu, sekrety, rutyny, pamięć i to, czy całość wytrzymuje skalę.",
     },
-    { title: "Historia i użycie", blurb: "Dziewiętnaście wersji, instalacja i uczciwe granice." },
+    {
+      title: "Historia i użycie",
+      blurb: `${RELEASE.count.pl} wersji, instalacja i uczciwe granice.`,
+    },
     tellPartPl,
   ],
   sections: [
@@ -697,7 +700,7 @@ export const pl: Content = {
     {
       id: "history",
       part: 5,
-      title: "Dziewiętnaście wersji w 98 dni",
+      title: `${RELEASE.count.pl} wersji w ${RELEASE.days} dni`,
       lead: "Każde wydanie odpowiadało na coś prawdziwego: audyt, porównanie z innymi projektami, awarię albo tarcie w mojej własnej pracy. Szczegóły każdej wersji są w publicznym changelogu.",
       figure: "versions",
       items: [
@@ -727,7 +730,7 @@ export const pl: Content = {
         },
         {
           label: "Wybór modelu, blizny i bezpieczniejszy eksport (18 grudnia):",
-          body: "1.12.0 kieruje każde wywołanie subagenta według jednej tabeli modelu i wysiłku, narzędziem znajduje powtarzające się uwagi z recenzji, których brakuje w rejestrze, i sprawia, że eksporter budujący publiczne repozytorium zamyka się przy wątpliwości, po tym jak pull request z prywatnymi ścieżkami został zamknięty bez scalenia.",
+          body: "do publicznego kodu doszły trzy rzeczy. Każde wywołanie subagenta idzie według jednej tabeli modelu i wysiłku. Narzędzie znajduje powtarzające się uwagi z recenzji, których brakuje w rejestrze. Eksporter, który buduje publiczne repozytorium, zatrzymuje się przy wątpliwości, po tym jak pull request z prywatnymi ścieżkami został zamknięty bez scalenia.",
         },
       ],
     },
@@ -763,7 +766,7 @@ export const pl: Content = {
       part: 5,
       title: "Uczciwe granice",
       paragraphs: [
-        "Korzystam z modeli bazowych przez ich dostawców; nie trenuję ich. Niezawodność jest sprawdzona w skali jednego właściciela i kilkudziesięciu repozytoriów, nie dużej firmy. Działy recenzentów kosztują tokeny (mniej więcej cztery pojedyncze recenzje przy T2 i osiem do dziesięciu przy T3), dlatego darmowe kontrole skryptowe idą pierwsze. Scalanie bez mojej frazy opiera się na recenzji jednego modelu, czyli na dowodzie probabilistycznym. Część bramek zależy od tego, czy repozytorium ma to, co sprawdzają, i pomija się z zapisanym powodem, gdy nie ma.",
+        "Korzystam z modeli bazowych przez ich dostawców i tych modeli nie trenuję. Dostroiłem jeden, na własnym laptopie: model mojego głosu, na moich nagraniach. Niezawodność jest sprawdzona w skali jednego właściciela i kilkudziesięciu repozytoriów, nie dużej firmy. Działy recenzentów kosztują tokeny (mniej więcej cztery pojedyncze recenzje przy T2 i osiem do dziesięciu przy T3), dlatego darmowe kontrole skryptowe idą pierwsze. Scalanie bez mojej frazy opiera się na recenzji jednego modelu, czyli na dowodzie probabilistycznym. Część bramek zależy od tego, czy repozytorium ma to, co sprawdzają, i pomija się z zapisanym powodem, gdy nie ma.",
         "Jedna część jest zaprojektowana, ale jeszcze nie przećwiczona: potok wydań nie miał ćwiczenia na żywym projekcie. Strażnik zatrzymuje pomyłki, nie zdeterminowanego atakującego. Sens tej strony nie polega na tym, że nic nie może pójść źle. Polega na tym, że sposoby, w jakie praca z AI idzie źle, są rozbrajane jawnie, i na tym, że wiem, gdzie dokładanie reguł przestaje się opłacać.",
       ],
     },
@@ -1220,7 +1223,7 @@ export const pl: Content = {
         { day: 66, label: "17 lis" },
         { day: 86, label: "7 gru" },
         { day: 97, label: "18 gru" },
-      ],
+      ].filter(isReleased),
       points: [
         { v: "1.0.0", date: "12 wrz", day: 0, theme: "pierwszy publiczny eksport Prompt-Guard" },
         {
@@ -1284,7 +1287,7 @@ export const pl: Content = {
           day: 97,
           theme: "model z tabeli, blizny z narzędzia, bezpieczniejszy eksport",
         },
-      ],
+      ].filter(isReleased),
       caption:
         "Pasek ma jedną komórkę na dzień; wypełniona komórka to wydanie, a liczba oznacza kilka wydań tego dnia.",
     },

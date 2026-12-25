@@ -1,6 +1,6 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
-import { ssrLangFor, useLang } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { MessagePage } from "./MessagePage";
 
 /**
@@ -50,8 +50,7 @@ const COPY: Record<Lang, Copy> = {
 };
 
 export function NotFoundPage() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [lang] = useLang(ssrLangFor(pathname));
+  const [lang] = usePageLang();
   const c = COPY[lang];
   return (
     <MessagePage code={c.code} title={c.title} text={c.text}>

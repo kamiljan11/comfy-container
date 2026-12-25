@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { T, type Lang } from "../i18n";
-import { SERVICES, pickHomePains } from "../data/services";
+import { SERVICE_GROUPS, SERVICES, pickHomePains } from "../data/services";
 import { langHref } from "../lib/langHref";
 import { PainIcon } from "./PainIcon";
 import { SectionHead } from "./SectionHead";
@@ -20,7 +20,10 @@ const serviceHref = (slug: string, lang: Lang) => langHref(`/uslugi/${slug}`, la
 
 export function PainGrid({ lang }: { lang: Lang }) {
   const t = T[lang].pains;
-  const pains = pickHomePains(SERVICES[lang]);
+  // "Problems I get called in for": true of the systems, not yet of the AI services (services.ts)
+  const pains = SERVICE_GROUPS[lang]
+    .filter((g) => g.id === "systems")
+    .flatMap((g) => pickHomePains(g.list));
   return (
     <section className="pains" id="problems">
       <div className="container">
@@ -44,13 +47,13 @@ export function PainGrid({ lang }: { lang: Lang }) {
 
 const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 
-/** Same breakpoint as the CSS that turns the tab column into a row of chips. */
+/** Same breakpoint as the CSS that turns the tab column into rows of chips. */
 const NARROW = "(max-width: 900px)";
 
 /**
- * The tab list is a column on desktop and a scrolling row below 900px, and
+ * The tab list is a column on desktop and rows of chips below 900px, and
  * aria-orientation has to say which, or a screen reader announces a vertical
- * list the user is swiping sideways. Starts vertical to match the server
+ * list to somebody who moves through it sideways. Starts vertical to match the server
  * render, then follows the viewport.
  */
 function useTabOrientation(): "vertical" | "horizontal" {
@@ -68,11 +71,11 @@ function useTabOrientation(): "vertical" | "horizontal" {
 export function SolutionTabs({ lang }: { lang: Lang }) {
   const t = T[lang].solutions;
   const list = SERVICES[lang];
+  const groupStart = new Map(SERVICE_GROUPS[lang].map((g) => [g.list[0]?.slug, g.title]));
   const [active, setActive] = useState(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const orientation = useTabOrientation();
-  // SERVICES has six entries per language and services.test.ts pins that
-  // list, so an index is always valid here
+  // both languages list the same services (services.test.ts), so an index is always valid here
   const current = list[active] ?? list[0];
 
   const select = (i: number) => {
@@ -102,23 +105,30 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
         <div className="sol-wrap">
           <div className="sol-tabs" role="tablist" aria-orientation={orientation} onKeyDown={onKey}>
             {list.map((s, i) => (
-              <button
-                key={s.slug}
-                ref={(el) => {
-                  tabs.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`sol-tab-${s.slug}`}
-                aria-selected={i === active}
-                aria-controls="sol-panel"
-                tabIndex={i === active ? 0 : -1}
-                className={`sol-tab${i === active ? " active" : ""}`}
-                onClick={() => setActive(i)}
-              >
-                <span className="sol-num">{String(i + 1).padStart(2, "0")}</span>
-                {s.navLabel}
-              </button>
+              <Fragment key={s.slug}>
+                {/* a tab list may hold only tabs, so the name of the part is for the eye */}
+                {groupStart.has(s.slug) && (
+                  <span className="sol-group" aria-hidden="true">
+                    {groupStart.get(s.slug)}
+                  </span>
+                )}
+                <button
+                  ref={(el) => {
+                    tabs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`sol-tab-${s.slug}`}
+                  aria-selected={i === active}
+                  aria-controls="sol-panel"
+                  tabIndex={i === active ? 0 : -1}
+                  className={`sol-tab${i === active ? " active" : ""}`}
+                  onClick={() => setActive(i)}
+                >
+                  <span className="sol-num">{String(i + 1).padStart(2, "0")}</span>
+                  {s.navLabel}
+                </button>
+              </Fragment>
             ))}
           </div>
           <div

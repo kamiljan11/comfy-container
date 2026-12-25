@@ -10,6 +10,8 @@ import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT } from "../data/cv";
 import { POSTS } from "../data/posts";
 import { PROJECT_STATUSES, PROJECTS } from "../data/projects";
+import { MONEY } from "../data/moneyWords";
+import { SERVICE_FORMS } from "../data/serviceForms";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
@@ -42,6 +44,14 @@ describe("the bot's prompt knows the site", () => {
     // by hand into a prompt the bot treats as fact.
     expect(PROMPT).toContain(`${String(CASE_STUDIES.pl.length)} write-ups of real builds`);
     for (const c of CASE_STUDIES.en) expect(PROMPT).toContain(`#${c.slug}`);
+  });
+
+  it("sends people with one of the four AI services to the form on its page", () => {
+    expect(PROMPT).toContain("OWN FORMS: AI training");
+    expect(SERVICE_FORMS).toHaveLength(4);
+    const answer = PROMPT.split("Q: How much is AI training")[1]?.split("\nQ:")[0] ?? "";
+    expect(answer).toContain("/uslugi/szkolenia-ai-dla-firm");
+    expect(answer).not.toMatch(MONEY);
   });
 
   it("points at the consultation form, which is how people start", () => {
@@ -157,7 +167,7 @@ describe("sentences written by hand in bot.prompt.ts", () => {
   // The canonical answers describe these projects in the state given here. After a change in
   // projects.json: read the answers that name the project, correct them, then change this list.
   it.each([
-    ["mas-group", "handed-over", "Used live by the team"],
+    ["mas-group", "handed-over", "used it in the field"],
     ["workshop", "active", "In production"],
     ["reykjawwwik", "active", "journeyiceland.is"],
     ["higher-mind", "active", "Open source"],
@@ -236,7 +246,7 @@ describe("addresses", () => {
     // /kontakt: the form gives the address, the footer under it the address and the number
     const component = (name: string) =>
       readFileSync(new URL(`../components/${name}.tsx`, import.meta.url), "utf8");
-    expect(component("ConsultForm")).toContain(`mailto:${CONTACT.email}`);
+    expect(component("LeadFormParts")).toContain(`mailto:${CONTACT.email}`);
     expect(component("SiteFooter")).toContain(`mailto:${CONTACT.email}`);
     expect(component("SiteFooter")).toContain(`https://${CONTACT.whatsapp}`);
   });
@@ -244,7 +254,7 @@ describe("addresses", () => {
 
 describe("sentences agreed with the owner", () => {
   it("keeps his wording about MAS Group and the workshop app", () => {
-    expect(projectLines()).toContain("Used live by the team in the field as a mobile app.");
+    expect(projectLines()).toContain("The sales team used it in the field as a mobile app.");
     expect(projectLines()).toContain("In production with paying workshops.");
   });
 
@@ -293,6 +303,7 @@ describe("what the chat must not say", () => {
       "Never claim Icelandic fluency",
       "LENGTH IS A HARD LIMIT",
       "NEVER BLUFF A STACK OR LANGUAGE",
+      "there is no price list. Give no figure, no range",
     ])
       expect(PROMPT).toContain(rule);
   });
@@ -303,6 +314,18 @@ describe("what the chat must not say", () => {
 });
 
 describe("hand-written facts", () => {
+  it("names Arkadiusz Dworak on /kontakt, in the posts and in the chat, for some projects only", () => {
+    const kontakt = readFileSync(new URL("../routes/kontakt.tsx", import.meta.url), "utf8");
+    expect(kontakt).toContain(
+      "W części wdrożeń pracuję z Arkadiuszem Dworakiem (Cetus Automation)",
+    );
+    expect(kontakt).toContain("On some projects I work with Arkadiusz Dworak (Cetus Automation)");
+    expect(PROMPT).toContain("On some projects he works with Arkadiusz Dworak (Cetus Automation)");
+    const posts = JSON.stringify(POSTS);
+    expect(posts).toContain("Część wdrożeń robię z Arkadiuszem Dworakiem");
+    expect(posts).toContain("I do some rollouts with Arkadiusz Dworak");
+  });
+
   it("the copy about the consultation follows /kontakt and its form", () => {
     const page = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
     // a filter, not a lookup: deleting a fact nobody can confirm must not turn the tests red

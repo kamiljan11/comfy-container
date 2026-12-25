@@ -13,10 +13,10 @@ export function isFreeFilmOut(now: number): boolean {
   return now >= FREE_FILM_PREMIERE;
 }
 
-/** "29 grudnia o 11:00" / "29 December at 11:00 Polish time" */
-export function premiereLabel(lang: "pl" | "en"): string {
+/** "29 grudnia o 11:00" / "29 December at 11:00 Polish time"; of the free film when no other moment is given */
+export function premiereLabel(lang: "pl" | "en", moment = FREE_FILM_PREMIERE): string {
   const at = (locale: string, o: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { ...o, timeZone: "Europe/Warsaw" }).format(FREE_FILM_PREMIERE);
+    new Intl.DateTimeFormat(locale, { ...o, timeZone: "Europe/Warsaw" }).format(moment);
   const time = at("pl-PL", { hour: "2-digit", minute: "2-digit" });
   return lang === "pl"
     ? `${at("pl-PL", { day: "numeric", month: "long" })} o ${time}`

@@ -11,6 +11,7 @@ import {
 import { SERVICES, SERVICE_SLUGS } from "../data/services";
 import { AREAS, AREA_SLUGS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
+import { POSTS } from "../data/posts";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 
 describe("paletteItems", () => {
@@ -38,6 +39,19 @@ describe("paletteItems", () => {
       }
     });
   }
+
+  /** Numbers in words that a hint may use for the services. */
+  const COUNTED = { sześć: 6, dziesięć: 10, six: 6, ten: 10 } as const;
+
+  it.each(["pl", "en"] as const)("says in %s what is behind a page, not what was once", (lang) => {
+    const hint = (href: string) =>
+      paletteItems(lang).find((i) => i.group === "pages" && i.href === href)?.hint ?? "";
+    expect(POSTS.length).toBeGreaterThan(0);
+    expect(hint("/blog")).not.toMatch(/w drodze|wkrótce|on the way|soon/i);
+    const words = hint("/uslugi").toLowerCase().split(/\s+/);
+    for (const [word, n] of Object.entries(COUNTED))
+      if (words.includes(word)) expect(SERVICES[lang], word).toHaveLength(n);
+  });
 
   it("links services, areas and case studies to pages that exist", () => {
     const items = paletteItems("pl");

@@ -27,6 +27,8 @@ import { GURU } from "../lib/guru/settings";
  * - the /slowniczek form mails suggestions to Kamil; a given email is stored in Resend only after
  *   the ticked consent is confirmed by a click (src/server/slowniczekSuggest.server.ts, ADR 0013);
  * - no analytics, no advertising cookies, no newsletter in use.
+ * - the forms of the AI services ask their own questions (src/data/serviceForms.ts) and go the same
+ *   way as the consultation form;
  * If any of that changes, this file has to change in the same PR.
  *
  * Controller: Kamil personally (his answer, 2026-09-21).
@@ -58,9 +60,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
-        h: "Formularz konsultacji",
+        h: "Formularze konsultacji i usług",
         p: [
-          "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
+          "Formularz na stronach usług, obszarów i w zakładce Kontakt zbiera imię i nazwisko, adres e-mail, opcjonalnie nazwę firmy i treść wiadomości. Formularze szkoleń z AI, systemu AI na miarę, własnego modelu i silników treści pytają zamiast wiadomości o szczegóły zlecenia, na przykład liczbę osób, miejscowość szkolenia, używane programy, rodzaj danych, sprzęt albo link do przykładu. Nie wpisuj tam samych danych firmy ani haseł. Te dane służą wyłącznie do odpowiedzi na Twoje zgłoszenie i rozmowy o ewentualnej współpracy.",
           "Po wysłaniu formularza serwer przygotowuje krótkie podsumowanie zgłoszenia przy pomocy modelu AI (Anthropic) i wysyła zgłoszenie razem z podsumowaniem na mój adres e-mail przez usługę Resend. Adres e-mail, imię, źródło (formularz albo czat), stronę, z której przyszło zgłoszenie, i datę zapisuję też na liście kontaktów w usłudze Resend (Resend, Inc., USA), żeby żadne zgłoszenie nie zginęło. Ten wpis jest oznaczony jako wypisany z wysyłek: nie wysyłam na niego newslettera. Treść wiadomości zostaje tylko w mojej skrzynce pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO (działania na Twoje żądanie przed zawarciem umowy) oraz art. 6 ust. 1 lit. f RODO (odpowiedź na wiadomość). Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć.",
         ],
@@ -85,7 +87,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Lista oczekujących na kurs",
         p: [
-          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go nagrywam.",
+          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go przygotowuję.",
           "Po wysłaniu formularza dostajesz mail z linkiem potwierdzającym; do tego czasu strona niczego nie zapisuje. Po kliknięciu zapis trafia na listę kontaktów w usłudze Resend (Resend, Inc., USA) oraz mailem do mojej skrzynki pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. a RODO (Twoja zgoda, wyrażona zapisem i potwierdzona kliknięciem linku). Możesz ją wycofać w każdej chwili, pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Dane z listy usuwam najpóźniej 2 lata po zapisie, jeśli kurs do tego czasu nie ruszy.",
         ],
@@ -142,9 +144,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
-        h: "The consultation form",
+        h: "The consultation and service forms",
         p: [
-          "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. I use them only to reply to your request and to talk about working together.",
+          "The form on the service, area and contact pages collects your name, email address, optionally your company, and your message. The forms for AI training, the made-to-measure AI set-up, your own model and content engines ask for details of the job instead of a message, for example the number of people, the town of the training, the programs you use, the kind of data, your hardware or a link to an example. Please don't put the company data itself or passwords there. I use them only to reply to your request and to talk about working together.",
           "When you send the form, the server asks an AI model (Anthropic) for a short summary and emails your request with that summary to me through Resend. Your email address, name, the source (form or chat), the page the request came from and the date are also saved to a contact list at Resend (Resend, Inc., USA), so no request gets lost. That entry is marked as unsubscribed from mailings: I do not send newsletters to it. The message itself stays only in my inbox. The site has no database of its own.",
           "Legal basis: Art. 6(1)(b) GDPR (steps taken at your request before a contract) and Art. 6(1)(f) GDPR (replying to your message). Giving the data is voluntary, but without an email address I can't reply.",
         ],
@@ -169,7 +171,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Course waitlist",
         p: [
-          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am recording it for.",
+          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am preparing it for.",
           "After you send the form you get an email with a confirmation link; until you click it the site stores nothing. After the click the signup is saved to a contact list at Resend (Resend, Inc., USA) and sent to my inbox by email. The site has no database of its own.",
           "Legal basis: Art. 6(1)(a) GDPR (your consent, given by signing up and confirmed by clicking the link). You can withdraw it at any time by writing to hello@kamiljan.com, and I remove your address from the list. If the course has not opened within 2 years of your signup, I delete it.",
         ],
@@ -177,7 +179,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Word suggestions for the dictionary",
         p: [
-          "The form under the dictionary (/slowniczek) collects a word or the name of an entry with an error, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
+          "The form under the dictionary (/slowniczek) collects a word, the name of an entry with an error or an idea for a new category, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
           "If you give an email address, you must tick the consent, and you get a thank-you email with a confirmation link; until you click it I do not add you to the contact list. After the click I review the suggestion and, if I accept it, save the address, the word, the date and the version of the consent text to a contact list at Resend (Resend, Inc., USA). I write when your word is added to the dictionary and about other important things, for example when I release a new product (a course, a tool) or when something important changes. I do not send newsletters.",
           "Legal basis: Art. 6(1)(a) GDPR (consent ticked in the form and confirmed by clicking the link). You can withdraw it at any time with the link in every email or by writing to hello@kamiljan.com, and I remove your address from the list. I delete the address at the latest 2 years after our last contact.",
         ],

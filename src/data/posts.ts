@@ -20,8 +20,19 @@ export type Block =
   | { t: "list"; items: string[] }
   | { t: "code"; code: string }
   | { t: "img"; src: string; alt: string; caption: string; width: number; height: number }
-  /** one of Kamil's own videos; `poster` is a local image, e.g. the post's cover (ADR 0009) */
-  | { t: "youtube"; id: string; title: string; poster: string };
+  /**
+   * One of Kamil's own videos; `poster` is a local image, e.g. the post's cover (ADR 0009). The player
+   * stands in the post before the film is public too (Kamil, 2026-12-25): give `premiere`, the planned
+   * moment (ISO, UTC), and it says when the film starts. `tall` is for a short, 9:16.
+   */
+  | {
+      t: "youtube";
+      id: string;
+      title: string;
+      poster: string;
+      premiere?: string;
+      tall?: true;
+    };
 
 export type PostBody = {
   title: string;
@@ -107,6 +118,14 @@ const MONITOR = {
   height: 970,
 } as const;
 
+const CLONE_SHORT = {
+  t: "youtube",
+  id: "FLJ8HI8lKIk",
+  poster: "/blog/klon-ai-na-laptopie/short.webp",
+  premiere: "2027-01-14T16:00:00Z",
+  tall: true,
+} as const;
+
 export const POSTS: Post[] = [
   {
     slug: "klon-ai-na-laptopie",
@@ -142,7 +161,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "koszt", text: "Ile kosztuje klon AI zrobiony u siebie?" },
           {
             t: "p",
-            text: "Programy do głosu i ruchu ust pobrałem i uruchamiam u siebie bez opłat, na laptopie ASUS ProArt PX13, tym [za 13\u00a0999\u00a0zł](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a). Każdy program ma jednak warunki użycia, o nich niżej, w części o zarabianiu. [Prąd na film](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) to mniej niż złotówka. Do tekstów i montażu płacę jeszcze za [Claude](https://claude.com/pricing), asystenta AI, do którego pisze się zwykłymi zdaniami, od 20 dolarów miesięcznie. Do klona nie jest potrzebny.",
+            text: "Programy do głosu i ruchu ust pobrałem i uruchamiam u siebie bez opłat, na laptopie ASUS ProArt PX13, tym [za 13\u00a0999\u00a0zł](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a). Każdy program ma jednak warunki użycia, o nich niżej, w części o zarabianiu. [Prąd na film](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) to mniej niż złotówka. Do tekstów i montażu płacę jeszcze za [Claude](https://claude.com/pricing), asystenta AI, do którego pisze się zwykłymi zdaniami, od 20 dolarów miesięcznie (cena z 25 grudnia 2026). Do klona nie jest potrzebny.",
           },
           {
             t: "p",
@@ -216,6 +235,7 @@ export const POSTS: Post[] = [
             text: "Możesz to ocenić w [filmie, w którym mówi mój klon](https://www.youtube.com/shorts/FLJ8HI8lKIk). Trwa niecałą minutę i opowiada, jak karta graficzna zawiesiła się 6 razy, zanim to wszystko zadziałało.",
             film: "FLJ8HI8lKIk",
           },
+          { ...CLONE_SHORT, title: "Klon AI za darmo? 6 zawieszeń" },
           { t: "h2", id: "glos", text: "Dlaczego sklonowany głos brzmi sztucznie?" },
           {
             t: "p",
@@ -250,7 +270,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "cost", text: "What does an AI clone made at home cost?" },
           {
             t: "p",
-            text: "I downloaded the programs for the voice and the lips and run them at home free of charge, on an [ASUS ProArt PX13](https://www.notebookcheck.net/AMD-Strix-Halo-128-GB-RAM-in-a-13-inch-convertible-Asus-ProArt-PX13-GoPro-Edition-Review.1232755.0.html), [the laptop for 13,999 zloty](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a) (article in Polish). Each program has its own terms of use; I get to them below, in the part about making money. [Electricity for one video](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) (also in Polish) costs less than 1 zloty, under 25 US cents. For the texts and the editing I also pay for [Claude](https://claude.com/pricing), an AI assistant you write to in plain sentences, from 20 dollars a month. The clone does not need it.",
+            text: "I downloaded the programs for the voice and the lips and run them at home free of charge, on an [ASUS ProArt PX13](https://www.notebookcheck.net/AMD-Strix-Halo-128-GB-RAM-in-a-13-inch-convertible-Asus-ProArt-PX13-GoPro-Edition-Review.1232755.0.html), [the laptop for 13,999 zloty](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a) (article in Polish). Each program has its own terms of use; I get to them below, in the part about making money. [Electricity for one video](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) (also in Polish) costs less than 1 zloty, under 25 US cents. For the texts and the editing I also pay for [Claude](https://claude.com/pricing), an AI assistant you write to in plain sentences, from 20 dollars a month (price of 25 December 2026). The clone does not need it.",
           },
           {
             t: "p",
@@ -328,6 +348,7 @@ export const POSTS: Post[] = [
             text: "You can judge that in [a video in which my clone speaks](https://www.youtube.com/shorts/FLJ8HI8lKIk). It is in Polish, lasts under a minute and tells how the graphics card froze 6 times before all this worked.",
             film: "FLJ8HI8lKIk",
           },
+          { ...CLONE_SHORT, title: "An AI clone for free? 6 crashes (in Polish)" },
           { t: "h2", id: "voice", text: "Why does a cloned voice sound artificial?" },
           {
             t: "p",
@@ -357,8 +378,8 @@ export const POSTS: Post[] = [
   },
   {
     slug: "claude-od-zera-darmowy-kurs",
-    date: "2026-12-30",
-    early: true, // public since 2026-12-19, dated for its film; can go after 2026-12-30
+    date: "2026-12-29",
+    early: true, // public since 2026-12-19, dated for its film (freeFilm.ts); can go after 2026-12-29
     cover: {
       src: "/blog/claude-od-zera-darmowy-kurs/thumb.webp",
       srcEn: "/blog/claude-od-zera-darmowy-kurs/thumb-en.webp",
@@ -374,7 +395,7 @@ export const POSTS: Post[] = [
         title: "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
         description:
           "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude oraz mój system pracy. Dokładne kliknięcia, gotowe polecenia i rzeczy do sprawdzenia.",
-        lead: "Ten poradnik prowadzi przez 4 poziomy Claude: od założenia konta po AI, które pracuje, gdy Ciebie nie ma. Każdy krok ma kliknięcia, gotowe polecenia i rzecz do sprawdzenia. Nagrałem wszystko w jednym filmie, który trwa 2 godziny, a tu masz wersję do robienia krok po kroku. [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
+        lead: "Ten poradnik prowadzi przez 4 poziomy Claude: od założenia konta po AI, które pracuje, gdy Ciebie nie ma. Każdy krok ma kliknięcia, gotowe polecenia i rzecz do sprawdzenia. Nagrałem wszystko w jednym filmie, który trwa 2 godziny 18 minut, a tu masz wersję do robienia krok po kroku. [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
         blocks: [
           {
             t: "p",
@@ -389,7 +410,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Uwaga:** wszystko o planach, cenach, limitach i funkcjach to stan na początek grudnia 2026 roku. Claude zmienia się co kilka tygodni, więc jeśli czytasz to później, coś mogło się przesunąć. Aktualną informację sprawdzisz w pomocy technicznej Anthropic albo po prostu zapytasz Claude, a on poszuka.",
+            text: "**Uwaga:** plany, ceny i limity sprawdziłem w cenniku i pomocy Anthropic 25 grudnia 2026 roku, a reszta to stan na początek grudnia. Claude zmienia się co kilka tygodni, więc jeśli czytasz to później, coś mogło się przesunąć. Aktualną informację sprawdzisz w pomocy technicznej Anthropic albo po prostu zapytasz Claude, a on poszuka.",
           },
           {
             t: "h2",
@@ -496,7 +517,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Artefakty. To małe narzędzia i dokumenty, które powstają obok rozmowy, na przykład kalkulator wydatków na paliwo, quiz do słówek albo planer treningów. Możesz je zapisać i poprawiać kolejnymi wiadomościami. Artefakt możesz też udostępnić linkiem, a zmiany pojawiają się pod tym samym adresem, więc nie krążą pliki w 10 wersjach. Na darmowym planie udostępnisz linkiem dokumenty, slajdy i arkusze, jeśli konto ma co najmniej 30 dni. W filmie mówię, że nie jestem pewien, czy odbiorca bez konta otworzy taki link, więc przetestuj to na znajomym. [Rozdział o artefaktach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
+            text: "Artefakty. To małe narzędzia i dokumenty, które powstają obok rozmowy, na przykład kalkulator wydatków na paliwo, quiz do słówek albo planer treningów. Możesz je zapisać i poprawiać kolejnymi wiadomościami. Artefakt możesz też udostępnić linkiem, a zmiany pojawiają się pod tym samym adresem, więc nie krążą pliki w 10 wersjach. Na darmowym planie udostępnisz linkiem dokumenty, slajdy i arkusze, jeśli konto ma co najmniej 30 dni. W filmie mówię, że nie jestem pewien, czy odbiorca bez konta otworzy taki link. Sprawdziłem 25 grudnia: zwykle otworzy, ale arkusze i starsze dokumenty wymagają zalogowania. [Rozdział o artefaktach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
           },
           {
             t: "p",
@@ -538,15 +559,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Model i wysiłek. W okienku czatu wybierasz model: najmocniejszy w tym filmie to Fable, za nim Opus i Sonnet, a najlżejszy to Haiku. Darmowy plan ma Sonnet i Haiku, a Opus i Fable są w płatnych planach. Obok wybierasz poziom wysiłku (low, medium, high, extra high, max): wyższy daje dokładniejsze odpowiedzi, ale trwa dłużej i szybciej zużywa limit. Na start zostaw ustawienia domyślne, a mocniejszy model i wyższy wysiłek włączaj dopiero przy trudnych rzeczach. [Którego modelu użyć](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
+            text: "Model i wysiłek. W okienku czatu wybierasz model: najmocniejszy w tym filmie to Fable, za nim Opus i Sonnet, a najlżejszy to Haiku. Darmowy plan ma Sonnet i Haiku, a Opus jest w płatnych. Fable jest w cenie dopiero od planu Max, a w planie Pro płacisz za niego dodatkowo. Obok wybierasz poziom wysiłku (low, medium, high, extra high, max): wyższy daje dokładniejsze odpowiedzi, ale trwa dłużej i szybciej zużywa limit. Na start zostaw ustawienia domyślne, a mocniejszy model i wyższy wysiłek włączaj dopiero przy trudnych rzeczach. [Którego modelu użyć](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
           },
           {
             t: "p",
-            text: "Limity i cena. Claude liczy pracę w tokenach, czyli małych kawałkach tekstu. Im dłuższa rozmowa, tym więcej tekstu bierze pod uwagę przy każdej odpowiedzi, więc limit znika szybciej. Limity są dwa i mają je wszystkie plany: sesja, która odnawia się po 5 godzinach od pierwszej wiadomości, oraz limit tygodniowy wspólny dla przeglądarki, komputera i telefonu. Ile zostało, zobaczysz w ustawieniach w zakładce Usage. Cztery sposoby, żeby nie przepalać: nowy temat to nowa rozmowa, stałe dokumenty wgraj raz do projektu, do prostych rzeczy użyj lżejszego modelu i wrzucaj tylko potrzebne pliki. [Skąd się biorą limity](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+            text: "Limity i cena. Claude liczy pracę w tokenach, czyli małych kawałkach tekstu. Im dłuższa rozmowa, tym więcej tekstu bierze pod uwagę przy każdej odpowiedzi, więc limit znika szybciej. Limity są dwa: sesja, która odnawia się po 5 godzinach od pierwszej wiadomości, oraz limit tygodniowy, wspólny dla przeglądarki, komputera i telefonu. Limitu sesji nie ma tylko plan Ultra na zweryfikowanym koncie (stan na 25 grudnia 2026). Ile zostało, zobaczysz w ustawieniach w zakładce Usage. Cztery sposoby, żeby nie przepalać: nowy temat to nowa rozmowa, stałe dokumenty wgraj raz do projektu, do prostych rzeczy użyj lżejszego modelu i wrzucaj tylko potrzebne pliki. [Skąd się biorą limity](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
           },
           {
             t: "p",
-            text: "Cena według filmu: darmowy plan z limitami, plan Pro za około 20 dolarów miesięcznie, Max za 100 dolarów (5 razy więcej niż Pro) i Ultra za 200 dolarów dla osób pracujących z Claude na co dzień. Moja rada: jeśli przez 2 albo 3 tygodnie na darmowym planie regularnie trafiasz w limit, Claude Ci się naprawdę przydaje. Wtedy weź Pro na miesiąc i sprawdź, czy różnica jest warta pieniędzy. Gdy Claude nie odpowiada, najpierw sprawdź, czy to nie limit, a potem [status.claude.com](https://status.claude.com), gdzie Anthropic pokazuje awarie. [Ile kosztuje Claude](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
+            text: "Ceny z 25 grudnia 2026, bez podatku: darmowy plan z limitami, plan Pro za 20 dolarów miesięcznie, Max za 100 dolarów (5 razy więcej niż Pro) i Ultra za 200 dolarów dla osób pracujących z Claude na co dzień. Moja rada: jeśli przez 2 albo 3 tygodnie na darmowym planie regularnie trafiasz w limit, Claude Ci się naprawdę przydaje. Wtedy weź Pro na miesiąc i sprawdź, czy różnica jest warta pieniędzy. Gdy Claude nie odpowiada, najpierw sprawdź, czy to nie limit, a potem [status.claude.com](https://status.claude.com), gdzie Anthropic pokazuje awarie. [Ile kosztuje Claude](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
           },
           {
             t: "p",
@@ -591,7 +612,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Jeśli Twoja firma pracuje na Microsoft, jest osobny konektor do Microsoft 365: Outlook, Teams, OneDrive i SharePoint. Claude potrafi też działać wewnątrz Excela, Worda, PowerPointa i Outlooka jako dodatek z boku okienka oraz przenosić dane między plikami, na przykład z arkusza do prezentacji. Według filmu potrzebny jest do tego płatny plan i zainstalowanie dodatku. Ja pracuję na Linuksie, więc tego nie pokazałem na żywo. [Rozdział o Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
+            text: "Jeśli Twoja firma pracuje na Microsoft, jest osobny konektor do Microsoft 365: Outlook, Teams, OneDrive i SharePoint. Claude potrafi też działać wewnątrz Excela, Worda, PowerPointa i Outlooka jako dodatek z boku okienka oraz przenosić dane między plikami, na przykład z arkusza do prezentacji. Potrzebujesz do tego płatnego planu (wystarczy Pro) i zainstalowanego dodatku. Ja pracuję na Linuksie, więc tego nie pokazałem na żywo. [Rozdział o Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
           },
           {
             t: "p",
@@ -628,7 +649,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (działa też w przeglądarkach na silniku Chrome, na przykład w Brave), logujesz się i otwierasz panel z boku. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
+            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (działa też w przeglądarkach na silniku Chrome, na przykład w Brave), logujesz się i otwierasz panel z boku. Działa w płatnych planach, od Pro w górę. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
           },
           {
             t: "code",
@@ -640,7 +661,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Zadania zaplanowane. Ustawiasz zadanie i godzinę, a Claude robi je sam: codziennie, co tydzień albo o wybranej porze. Pomysły: co rano krótki raport z poczty i kalendarza, co poniedziałek podsumowanie tego, co działo się w zespole, co piątek zestawienie wydatków. Płatny plan jest tu najprawdopodobniej potrzebny, a jeśli zadanie używa plików z Twojego komputera, komputer musi być włączony. Zadanie zaplanowane robi to, co raz mu opiszesz. [Jak Claude pracuje, gdy śpisz](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
+            text: "Zadania zaplanowane. Ustawiasz zadanie i godzinę, a Claude robi je sam: codziennie, co tydzień albo o wybranej porze. Pomysły: co rano krótki raport z poczty i kalendarza, co poniedziałek podsumowanie tego, co działo się w zespole, co piątek zestawienie wydatków. Potrzebny jest płatny plan, wystarczy Pro. Jeśli zadanie używa plików z Twojego komputera, komputer musi być włączony. Zadanie zaplanowane robi to, co raz mu opiszesz. [Jak Claude pracuje, gdy śpisz](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
           },
           {
             t: "code",
@@ -705,11 +726,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube i Google Maps, a do grafik fal.ai. Miałem też wirtualny numer telefonu w Twilio, do prób z telefonami i SMS-ami, i oddałem go w czerwcu 2026. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno: płacisz za to, co zużyjesz. Plany Max i Ultra dają na nie co miesiąc 100 i 200 dolarów (stan na 25 grudnia 2026). Ja używam API YouTube i Google Maps, a do grafik fal.ai. Miałem też wirtualny numer telefonu w Twilio, do prób z telefonami i SMS-ami, i oddałem go w czerwcu 2026. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, więc Claude nie musi go widzieć. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam prawie 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, więc Claude nie musi go widzieć. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -751,7 +772,7 @@ export const POSTS: Post[] = [
         title: "Claude from scratch: 4 levels, from your first question to AI that works for you",
         description:
           "A free guide in Polish and English: account and privacy, chat, connectors, tasks for Claude and my own working setup. Exact clicks, ready prompts and things to check.",
-        lead: "This guide walks through 4 levels of Claude, from creating an account to AI that works while you are away. Every step has clicks, ready prompts and one thing to check. I recorded it all in one film of about 2 hours, and this is the version you can follow step by step. [Watch the film on YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
+        lead: "This guide walks through 4 levels of Claude, from creating an account to AI that works while you are away. Every step has clicks, ready prompts and one thing to check. I recorded it all in one film of 2 hours 18 minutes, and this is the version you can follow step by step. [Watch the film on YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
         blocks: [
           {
             t: "p",
@@ -766,7 +787,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Warning:** everything about plans, prices, limits and features is the state at the beginning of December 2026. Claude changes every few weeks, so if you read this later, something may have moved. You can check the current state in Anthropic's help pages or simply ask Claude, who will look it up. (The film and its chapter titles are in Polish.)",
+            text: "**Warning:** I checked the plans, prices and limits on Anthropic's price list and help pages on 25 December 2026; the rest is the state at the beginning of December. Claude changes every few weeks, so if you read this later, something may have moved. You can check the current state in Anthropic's help pages or simply ask Claude, who will look it up. (The film and its chapter titles are in Polish.)",
           },
           {
             t: "h2",
@@ -873,7 +894,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Artifacts. These are small tools and documents that appear next to the conversation, for example a fuel cost calculator, a vocabulary quiz or a training planner. You can save them and improve them with further messages. You can also share an artifact with a link, and changes appear under the same address, so files do not circulate in 10 versions. On the free plan you can share documents, slides and spreadsheets by link if the account is at least 30 days old. In the film I say I am not sure whether a person without an account can open such a link, so test it on a friend. [Chapter on artifacts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
+            text: "Artifacts. These are small tools and documents that appear next to the conversation, for example a fuel cost calculator, a vocabulary quiz or a training planner. You can save them and improve them with further messages. You can also share an artifact with a link, and changes appear under the same address, so files do not circulate in 10 versions. On the free plan you can share documents, slides and spreadsheets by link if the account is at least 30 days old. In the film I say I am not sure whether a person without an account can open such a link. I checked on 25 December: usually yes, but spreadsheets and older documents ask for a sign-in. [Chapter on artifacts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1427s).",
           },
           {
             t: "p",
@@ -915,15 +936,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Model and effort. In the chat box you choose a model: the strongest in this film is Fable, then Opus and Sonnet, and the lightest is Haiku. The free plan has Sonnet and Haiku, while Opus and Fable are in paid plans. Next to it you choose an effort level (low, medium, high, extra high, max): a higher one gives more precise answers but takes longer and uses the limit faster. At the start leave the defaults, and switch on a stronger model and higher effort only for hard things. [Which model to use](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
+            text: "Model and effort. In the chat box you choose a model: the strongest in this film is Fable, then Opus and Sonnet, and the lightest is Haiku. The free plan has Sonnet and Haiku, while Opus is in the paid ones. Fable is included only from the Max plan up; on Pro you pay extra for it. Next to it you choose an effort level (low, medium, high, extra high, max): a higher one gives more precise answers but takes longer and uses the limit faster. At the start leave the defaults, and switch on a stronger model and higher effort only for hard things. [Which model to use](https://www.youtube.com/watch?v=LaEbM3B53w4&t=2854s).",
           },
           {
             t: "p",
-            text: "Limits and price. Claude counts work in tokens, small pieces of text. The longer the conversation, the more text it considers with each answer, so the limit disappears faster. There are two limits and every plan has them: a session that renews 5 hours after your first message, and a weekly limit shared by the browser, the computer and the phone. You see what is left in the settings, in the Usage tab. Four ways not to burn it: a new topic is a new conversation, upload fixed documents once to a project, use a lighter model for simple things and upload only the files you need. [Where limits come from](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
+            text: "Limits and price. Claude counts work in tokens, small pieces of text. The longer the conversation, the more text it considers with each answer, so the limit disappears faster. There are two limits: a session that renews 5 hours after your first message, and a weekly limit shared by the browser, the computer and the phone. Only the Ultra plan on a verified account has no session limit (as of 25 December 2026). You see what is left in the settings, in the Usage tab. Four ways not to burn it: a new topic is a new conversation, upload fixed documents once to a project, use a lighter model for simple things and upload only the files you need. [Where limits come from](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3054s).",
           },
           {
             t: "p",
-            text: "The price according to the film: a free plan with limits, the Pro plan for about 20 dollars a month, Max for 100 dollars (5 times more than Pro) and Ultra for 200 dollars for people who work with Claude daily. My advice: if for 2 or 3 weeks on the free plan you regularly hit the limit, Claude is truly useful to you. Then take Pro for a month and check whether the difference is worth the money. When Claude does not answer, first check whether it is the limit, and then [status.claude.com](https://status.claude.com), where Anthropic shows outages. [How much Claude costs](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
+            text: "Prices on 25 December 2026, before tax: a free plan with limits, the Pro plan for 20 dollars a month, Max for 100 dollars (5 times more than Pro) and Ultra for 200 dollars for people who work with Claude daily. My advice: if for 2 or 3 weeks on the free plan you regularly hit the limit, Claude is truly useful to you. Then take Pro for a month and check whether the difference is worth the money. When Claude does not answer, first check whether it is the limit, and then [status.claude.com](https://status.claude.com), where Anthropic shows outages. [How much Claude costs](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3236s).",
           },
           {
             t: "p",
@@ -968,7 +989,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "If your company works on Microsoft, there is a separate Microsoft 365 connector: Outlook, Teams, OneDrive and SharePoint. Claude can also work inside Excel, Word, PowerPoint and Outlook as an add-in at the side of the window and move data between files, for example from a spreadsheet to a presentation. According to the film you need a paid plan and the add-in installed. I work on Linux, so I did not show this live. [Chapter on Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
+            text: "If your company works on Microsoft, there is a separate Microsoft 365 connector: Outlook, Teams, OneDrive and SharePoint. Claude can also work inside Excel, Word, PowerPoint and Outlook as an add-in at the side of the window and move data between files, for example from a spreadsheet to a presentation. You need a paid plan (Pro is enough) and the add-in installed. I work on Linux, so I did not show this live. [Chapter on Microsoft 365](https://www.youtube.com/watch?v=LaEbM3B53w4&t=3820s).",
           },
           {
             t: "p",
@@ -1005,7 +1026,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it also works in Chrome based browsers, for example Brave), log in and open the side panel. You write what it should do, and it clicks, types and fills in forms.",
+            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it also works in Chrome based browsers, for example Brave), log in and open the side panel. It works in the paid plans, from Pro up. You write what it should do, and it clicks, types and fills in forms.",
           },
           {
             t: "code",
@@ -1017,7 +1038,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Scheduled tasks. You set a task and a time, and Claude does it on its own: daily, weekly or at a chosen hour. Ideas: every morning a short report from mail and calendar, every Monday a summary of what happened in the team, every Friday a list of the week's expenses. A paid plan is most probably needed here, and if the task uses files from your computer, the computer must be on. A scheduled task does what you describe once. [How Claude works while you sleep](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
+            text: "Scheduled tasks. You set a task and a time, and Claude does it on its own: daily, weekly or at a chosen hour. Ideas: every morning a short report from mail and calendar, every Monday a summary of what happened in the team, every Friday a list of the week's expenses. You need a paid plan, and Pro is enough. If the task uses files from your computer, the computer must be on. A scheduled task does what you describe once. [How Claude works while you sleep](https://www.youtube.com/watch?v=LaEbM3B53w4&t=5056s).",
           },
           {
             t: "code",
@@ -1082,11 +1103,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube and Google Maps APIs, and fal.ai for graphics. I also had a virtual phone number at Twilio, for trying out calls and texts, and gave it back in June 2026. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately: you pay for what you use. The Max and Ultra plans include 100 and 200 dollars of it a month (as of 25 December 2026). I use the YouTube and Google Maps APIs, and fal.ai for graphics. I also had a virtual phone number at Twilio, for trying out calls and texts, and gave it back in June 2026. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude doesn't need to see it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have almost 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude doesn't need to see it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -1310,7 +1331,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Jak to wygląda dziś w [cenniku Claude](https://claude.com/pricing): plan Pro kosztuje 20 dolarów przy płatności co miesiąc i 17 dolarów miesięcznie przy płatności z góry za rok. Plan Max za 100 dolarów daje 5 razy więcej użycia niż Pro, liczone w oknie 5 godzin i w oknie tygodniowym. Cenniki zmieniają się często, więc przed zakupem sprawdź je sam.",
+            text: "Tak to wyglądało w [cenniku Claude](https://claude.com/pricing) 25 grudnia 2026: plan Pro kosztuje 20 dolarów przy płatności co miesiąc i 17 dolarów miesięcznie przy płatności z góry za rok. Plan Max za 100 dolarów daje 5 razy więcej użycia niż Pro, liczone w oknie 5 godzin i w oknie tygodniowym. Cenniki zmieniają się często, więc przed zakupem sprawdź je sam.",
           },
           {
             t: "p",
@@ -1318,7 +1339,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Kiedy limit się kończy, zostają dwa wyjścia i oba kosztują. Możesz płacić za każde użycie osobno przez API, co przy intensywnej pracy wychodzi drożej niż abonament. Albo zmieniasz narzędzie. Tylko że im dłużej pracujesz na jednym, tym trudniej się przesiąść, a przesiadka to godziny, za które ktoś płaci.",
+            text: "Kiedy limit się kończy, zostają dwa wyjścia i oba kosztują. Możesz dopłacać za każde użycie osobno, w samym Claude albo przez API, co przy intensywnej pracy wychodzi drożej niż abonament. Albo zmieniasz narzędzie. Tylko że im dłużej pracujesz na jednym, tym trudniej się przesiąść, a przesiadka to godziny, za które ktoś płaci.",
           },
           {
             t: "p",
@@ -1380,7 +1401,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Wdrożenia robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
+            text: "Część wdrożeń robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
           },
           {
             t: "p",
@@ -1463,7 +1484,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Skąd więc filmy, w których AI robi aplikację w 5 minut? Zwykle mówią prawdę, tylko że powstaje prototyp: ładne ekrany, które działają, dopóki wszystko idzie zgodnie z planem. Aplikacje, które buduję, zajmują od 3 do 6 miesięcy. Tę dla warsztatów budowałem około 6 miesięcy: około 70 ekranów, płatności, osobne konta dla właściciela i pracowników, około 250 do 400 godzin pracy z narzędziem.",
+            text: "Skąd więc filmy, w których AI robi aplikację w 5 minut? Zwykle mówią prawdę, tylko że powstaje prototyp: ładne ekrany, które działają, dopóki wszystko idzie zgodnie z planem. Aplikacje, które buduję, zajmują od 3 do 6 miesięcy. Tę dla warsztatów budowałem około 6 miesięcy: dziś to około 70 ekranów, płatności, osobne konta dla właściciela i pracowników, około 250 do 400 godzin pracy z narzędziem.",
           },
           {
             t: "p",
@@ -1575,7 +1596,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "What the [Claude price list](https://claude.com/pricing) says today: Pro costs 20 dollars billed monthly or 17 dollars a month billed yearly. Max at 100 dollars gives 5 times the usage of Pro, counted in a 5 hour window and a weekly window. Prices change often, so check them yourself before you buy.",
+            text: "What the [Claude price list](https://claude.com/pricing) said on 25 December 2026: Pro costs 20 dollars billed monthly or 17 dollars a month billed yearly. Max at 100 dollars gives 5 times the usage of Pro, counted in a 5 hour window and a weekly window. Prices change often, so check them yourself before you buy.",
           },
           {
             t: "p",
@@ -1583,7 +1604,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "When the limit runs out, you have two ways out and both cost money. You can pay for every use separately through the API, which for heavy work costs more than the subscription. Or you switch tools. But the longer you work on one, the harder it is to move, and moving takes hours someone pays for.",
+            text: "When the limit runs out, you have two ways out and both cost money. You can pay for every use separately, in Claude itself or through the API, which for heavy work costs more than the subscription. Or you switch tools. But the longer you work on one, the harder it is to move, and moving takes hours someone pays for.",
           },
           {
             t: "p",
@@ -1645,7 +1666,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "I do rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
+            text: "I do some rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
           },
           {
             t: "p",
@@ -1728,7 +1749,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "So where do the videos come from in which AI builds an app in 5 minutes? They usually tell the truth, but what you get is a prototype: nice screens that work as long as everything goes to plan. The apps I build take 3 to 6 months. The workshop app took me about 6 months: about 70 screens, payments, separate accounts for the owner and the staff, about 250 to 400 hours of work with the tool.",
+            text: "So where do the videos come from in which AI builds an app in 5 minutes? They usually tell the truth, but what you get is a prototype: nice screens that work as long as everything goes to plan. The apps I build take 3 to 6 months. The workshop app took me about 6 months: about 70 screens today, payments, separate accounts for the owner and the staff, about 250 to 400 hours of work with the tool.",
           },
           {
             t: "p",
@@ -3678,7 +3699,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Chcesz przejść przez jeden proces ze mną? Napisz przez formularz albo mailem na [kamiljan.com](/). Nie obiecuję, że odpiszę szybko, ale odpiszę osobiście.",
+            text: "Chcesz przejść przez jeden proces ze mną? Napisz przez [formularz](/kontakt). Odpiszę osobiście, w ciągu jednego dnia roboczego.",
           },
           { t: "h2", id: "zrodla", text: "Źródła i kulisy" },
           {
@@ -3687,7 +3708,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Film zmontował AI (Claude Code) na moim laptopie z Linuxem, na darmowych narzędziach open source. Narzędzie jest na GitHubie: [video-pipeline](https://github.com/kamiljan11/video-pipeline). Wdrożenia robię razem z [Cetus Automation](https://automation.cetuspro.com), ich logo jest na miniaturze.",
+            text: "Film zmontował AI (Claude Code) na moim laptopie z Linuxem, na darmowych narzędziach open source. Narzędzie jest na GitHubie: [video-pipeline](https://github.com/kamiljan11/video-pipeline). Część wdrożeń robię razem z [Cetus Automation](https://automation.cetuspro.com), ich logo jest na miniaturze.",
           },
         ],
       },
@@ -3833,7 +3854,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Want to go through one process with me? Write through the form or by email at [kamiljan.com](/). I cannot promise a fast reply, but I reply personally.",
+            text: "Want to go through one process with me? Write through the [form](/kontakt). I reply personally, within one working day.",
           },
           { t: "h2", id: "sources", text: "Sources and behind the scenes" },
           {
@@ -3842,7 +3863,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "The video was edited by AI (Claude Code) on my Linux laptop, with free open-source tools. The tool is on GitHub: [video-pipeline](https://github.com/kamiljan11/video-pipeline). I do these rollouts together with [Cetus Automation](https://automation.cetuspro.com), whose logo is on the thumbnail.",
+            text: "The video was edited by AI (Claude Code) on my Linux laptop, with free open-source tools. The tool is on GitHub: [video-pipeline](https://github.com/kamiljan11/video-pipeline). I do some rollouts together with [Cetus Automation](https://automation.cetuspro.com), whose logo is on the thumbnail.",
           },
         ],
       },
@@ -3952,7 +3973,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Sam buduję automatyczne telefony i SMS-y, więc patrzę też na to, czego automatowi nie wolno. **Anna nie umawia nowych wizyt i nie zmienia terminów.** Uważam to za dobrą decyzję: gdy program źle usłyszy odpowiedź, nikt nie trafi na wizytę w innym terminie.",
+            text: "Sam zbudowałem prototyp automatu, który dzwoni, więc patrzę też na to, czego automatowi nie wolno. **Anna nie umawia nowych wizyt i nie zmienia terminów.** Uważam to za dobrą decyzję: gdy program źle usłyszy odpowiedź, nikt nie trafi na wizytę w innym terminie.",
           },
           { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
           {
@@ -4214,7 +4235,7 @@ export const POSTS: Post[] = [
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
           "Małe narzędzie na Windows i Linuksa, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
-        lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Napisałem narzędzie, które czeka na koniec pracy.",
+        lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Zbudowałem narzędzie, które czeka na koniec pracy.",
         blocks: [
           { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },
           {
@@ -4323,7 +4344,7 @@ export const POSTS: Post[] = [
         title: "Shut the PC down when Claude Code is done with its work",
         description:
           "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
-        lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I wrote a tool that waits for the work to end.",
+        lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I built a tool that waits for the work to end.",
         blocks: [
           { t: "h2", id: "problem", text: "The problem: a timer can't see the agent" },
           {

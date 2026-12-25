@@ -109,7 +109,7 @@ export const PALETTE_COPY: Record<Lang, PaletteCopy> = {
 const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
   en: [
     { label: "Home", hint: "The offer on one page", href: "/" },
-    { label: "Services", hint: "All six kinds of work", href: "/uslugi" },
+    { label: "Services", hint: "Systems, automation, AI for your team", href: "/uslugi" },
     { label: "Areas", hint: "Where in a company the work lands", href: "/obszary" },
     {
       label: "Case studies",
@@ -117,11 +117,11 @@ const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
       href: "/case-studies",
     },
     { label: "Free consultation", hint: "30 minutes, no obligation", href: "/kontakt" },
-    { label: "Blog", hint: "First posts on the way", href: "/blog" },
+    { label: "Blog", hint: "Posts, films and guides about AI", href: "/blog" },
   ],
   pl: [
     { label: "Strona główna", hint: "Oferta na jednej stronie", href: "/" },
-    { label: "Usługi", hint: "Sześć rodzajów pracy", href: "/uslugi" },
+    { label: "Usługi", hint: "Systemy, automatyzacja, AI dla zespołu", href: "/uslugi" },
     { label: "Obszary", hint: "Gdzie w firmie ląduje automatyzacja", href: "/obszary" },
     {
       label: "Realizacje",
@@ -129,7 +129,7 @@ const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
       href: "/case-studies",
     },
     { label: "Bezpłatna konsultacja", hint: "30 minut, bez zobowiązań", href: "/kontakt" },
-    { label: "Blog", hint: "Pierwsze wpisy w drodze", href: "/blog" },
+    { label: "Blog", hint: "Wpisy, filmy i poradniki o AI", href: "/blog" },
   ],
 };
 

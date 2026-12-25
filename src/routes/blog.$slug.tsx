@@ -2,20 +2,27 @@ import { createContext, useContext } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import type { Block } from "../data/posts";
 import { loadPost } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
-import { FREE_FILM_ID, isFreeFilmLink, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
+import {
+  FREE_FILM_ID,
+  FREE_FILM_PREMIERE,
+  isFreeFilmLink,
+  isFreeFilmOut,
+  premiereLabel,
+} from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
 import { shareImage } from "../lib/postPictures";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 import { YouTubeFacade } from "../components/YouTubeFacade";
 
 /**
  * One blog post. The server hands it over when its day has come (src/server/blog.server.ts) and
- * answers 404 until then; this file only lays it out. Meta is Polish on the server (the blog's
- * default language), the body follows the language toggle like every other page.
+ * answers 404 until then; this file only lays it out. Meta and body are in the language of
+ * the address on the server, Polish without one, and follow the toggle like every other page.
  */
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -23,9 +30,10 @@ export const Route = createFileRoute("/blog/$slug")({
     post: await loadPost({ data: params.slug }),
     filmOut: isFreeFilmOut(Date.now()),
   }),
-  head: ({ params, loaderData }) => {
+  head: ({ params, loaderData, match }) => {
+    const lang = ssrLangFor(`/blog/${params.slug}`, match.search);
     const p = loaderData?.post;
-    const b = p?.body.pl;
+    const b = p?.body[lang];
     const url = `https://kamiljan.com/blog/${params.slug}`;
     return {
       meta: [
@@ -33,7 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
           title: b ? (b.seoTitle ?? `${b.title} | Kamil Jan`) : "Blog | Kamil Jan",
           description: b?.description ?? "",
           url,
-          locale: "pl_PL",
+          locale: OG_LOCALE[lang],
           ...(p ? { image: `https://kamiljan.com${shareImage(p.slug)}`, imageAlt: b?.title } : {}),
         }),
         { property: "og:type", content: "article" },
@@ -101,6 +109,20 @@ const FILM_SOON: Record<Lang, string> = {
   pl: `Film wychodzi na YouTube ${premiereLabel("pl")}. Wtedy zadziałają też linki do rozdziałów.`,
   en: `The film opens on YouTube on ${premiereLabel("en")}. The links to its chapters start working then.`,
 };
+
+/** The moment a film that is not public yet opens, and the sentence about it. */
+function waiting(b: Extract<Block, { t: "youtube" }>, freeFilmOut: boolean, lang: Lang) {
+  if (b.id === FREE_FILM_ID)
+    return freeFilmOut ? {} : { premiere: FREE_FILM_PREMIERE, soon: FILM_SOON[lang] };
+  if (!b.premiere) return {};
+  const premiere = Date.parse(b.premiere);
+  const when = premiereLabel(lang, premiere);
+  return {
+    premiere,
+    soon:
+      lang === "pl" ? `Film wychodzi na YouTube ${when}.` : `The film opens on YouTube on ${when}.`,
+  };
+}
 
 /** Before the premiere of the free film its links are plain text: they would open a private video. */
 const FilmOut = createContext(true);
@@ -205,7 +227,8 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
           title={b.title}
           poster={b.poster}
           lang={lang}
-          soon={!filmOut && b.id === FREE_FILM_ID ? FILM_SOON[lang] : undefined}
+          tall={b.tall}
+          {...waiting(b, filmOut, lang)}
         />
       );
   }
@@ -214,7 +237,7 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
 function PostPage() {
   const { post, filmOut: outAtLoad } = Route.useLoaderData();
   const filmOut = useFreeFilmOut(outAtLoad);
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const b = post.body[lang];
   const c = COPY[lang];
   const soon = !filmOut && b.blocks.some((x) => x.t === "youtube" && x.id === FREE_FILM_ID);
