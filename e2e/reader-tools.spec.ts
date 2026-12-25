@@ -295,3 +295,95 @@ test.describe("auto-scroll", () => {
     await expect.poll(log).toEqual(["on", "off"]);
   });
 });
+
+test.describe("marked words and notes", () => {
+  /** Selects words of a paragraph as a finger or a mouse would leave them. */
+  const select = (page: Page, block: number, from: number, to: number) =>
+    page.evaluate(
+      ([n, a, b]) => {
+        const walk = document.createTreeWalker(document.getElementById(`b${n}`)!, 4);
+        const text = walk.nextNode()!;
+        const range = document.createRange();
+        range.setStart(text, a);
+        range.setEnd(text, b);
+        const selection = getSelection()!;
+        selection.removeAllRanges();
+        selection.addRange(range);
+        return selection.toString();
+      },
+      [block, from, to],
+    );
+  const painted = (page: Page, colour: string) =>
+    page.evaluate((c) => [...(CSS.highlights.get(`rd-${c}`) ?? [])].map((r) => String(r)), colour);
+  const menu = (page: Page) => page.getByRole("group", { name: "Zaznaczony tekst" });
+
+  test("three colours, a note, a list and a copy; a tap on marked words opens them again", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b2`);
+    const words = (await select(page, 2, 4, 30)).trim();
+    await menu(page).getByRole("button", { name: "Zaznacz na turkusowo" }).click();
+    await expect.poll(() => painted(page, "teal")).toEqual([words]);
+    await expect(menu(page)).toHaveCount(0);
+
+    await page.reload();
+    await expect.poll(() => painted(page, "teal")).toEqual([words]);
+
+    // a tap on the words: another colour, a note
+    const spot = await page.evaluate(() => {
+      const [range] = CSS.highlights.get("rd-teal")!;
+      const r = (range as Range).getClientRects()[0];
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    await page.mouse.click(spot.x, spot.y);
+    await menu(page).getByRole("button", { name: "Notatka" }).click();
+    await page.getByLabel("Twoja notatka do tych słów").fill("Zapytać o to Olę.");
+    await page.getByRole("button", { name: "Zapisz" }).click();
+    await page.mouse.click(spot.x, spot.y);
+    await expect(menu(page)).toContainText("Zapytać o to Olę.");
+    await menu(page).getByRole("button", { name: "Zaznacz na różowo" }).click();
+    await expect.poll(() => painted(page, "rose")).toEqual([words]);
+    expect(await painted(page, "teal")).toEqual([]);
+
+    await page.mouse.wheel(0, -50);
+    await page.getByRole("button", { name: "Więcej narzędzi" }).click();
+    await page.getByRole("button", { name: /^Zakładki i notatki/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Zakładki i notatki" });
+    await expect(sheet.locator(".rd-note-entry")).toHaveCount(1);
+    await expect(sheet.locator(".rd-note-entry")).toContainText("Zapytać o to Olę.");
+    await sheet.getByRole("button", { name: "Kopiuj wszystko jako tekst" }).click();
+    await expect(sheet.locator(".rd-notice")).toContainText("Skopiowane.");
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain(`“${words}”`);
+    expect(text).toContain("Notatka: Zapytać o to Olę.");
+    expect(text).toContain("Rozdział 2. What Is Spirituality?");
+  });
+
+  test("goes from the last lines of a chapter over its end, and can be undone", async ({
+    page,
+  }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b4`);
+    await page.evaluate(() => {
+      const range = document.createRange();
+      range.setStart(document.getElementById("b4")!.querySelector("p, li, span")!, 0);
+      range.setEnd(document.getElementById("b6")!, 1);
+      getSelection()!.removeAllRanges();
+      getSelection()!.addRange(range);
+    });
+    await menu(page).getByRole("button", { name: "Zaznacz na złoto" }).click();
+    await expect.poll(async () => (await painted(page, "gold")).length).toBe(1);
+    const spot = await page.evaluate(() => {
+      const r = ([...CSS.highlights.get("rd-gold")!][0] as Range).getClientRects()[0];
+      return { x: r.left + 8, y: r.top + r.height / 2 };
+    });
+    await page.mouse.click(spot.x, spot.y);
+    await menu(page).getByRole("button", { name: "Usuń" }).click();
+    await expect.poll(() => painted(page, "gold")).toEqual([]);
+    await page.locator(".rd-notice").getByRole("button", { name: "Cofnij" }).click();
+    await expect.poll(async () => (await painted(page, "gold")).length).toBe(1);
+  });
+});

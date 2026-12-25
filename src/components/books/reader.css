@@ -1343,6 +1343,91 @@ html:has(.rd)::view-transition-new(*) {
     display: none;
   }
 }
+/* words the reader has marked; a see-through colour, so the ink on it stays the ink of the page */
+::highlight(rd-gold) {
+  background-color: rgb(226 178 91 / 42%);
+}
+::highlight(rd-teal) {
+  background-color: rgb(52 162 160 / 36%);
+}
+::highlight(rd-rose) {
+  background-color: rgb(206 104 124 / 36%);
+}
+.rd-swatch::before,
+.rd-note-entry[data-colour] > a::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 50%;
+  background: var(--rd-mark);
+}
+.rd-note-entry[data-colour] > a::before {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+[data-colour="gold"] {
+  --rd-mark: #e2b25b;
+}
+[data-colour="teal"] {
+  --rd-mark: #34a2a0;
+}
+[data-colour="rose"] {
+  --rd-mark: #ce687c;
+}
+/* the colour in use has a ring, not only another shade */
+.rd-swatch[aria-pressed="true"]::before {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+.rd-strip .rd-swatch {
+  padding: 0;
+}
+.rd-strip-marked > .rd-note-own {
+  flex: 1 0 100%;
+  max-height: 30dvh;
+  padding: 0.35rem 0.5rem;
+  overflow-y: auto;
+}
+.rd-note-own {
+  padding-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-strip-note {
+  align-items: stretch;
+  padding-block: 0.75rem;
+}
+.rd-strip-note label,
+.rd-note-entry label {
+  flex: 1 0 100%;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-strip-note textarea,
+.rd-note-entry textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 16px); /* a phone zooms into a smaller field */
+  line-height: 1.4;
+}
+.rd-strip .rd-strip-main {
+  border-color: var(--rd-accent);
+}
+@media (min-width: 900px) {
+  .rd-strip-note {
+    width: 30rem;
+  }
+}
 /* after a look somewhere else: the way back to the place where one was reading */
 .rd-back-line {
   position: fixed;

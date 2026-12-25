@@ -29,6 +29,7 @@ import { useBookmarks } from "./tools/useBookmarks";
 import { useHint } from "./tools/useHint";
 import { useKeys } from "./tools/useKeys";
 import { useLoaded } from "./tools/useLoaded";
+import { useMarking } from "./tools/useMarking";
 import { useNotice } from "./tools/useNotice";
 import { useReadPages, useWide } from "./tools/useReadPages";
 import { useReturn } from "./tools/useReturn";
@@ -90,6 +91,11 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       setAuto(false);
       notLoaded();
     },
+  );
+  const marker = useLoaded(
+    useMarking(root, notes),
+    () => import("./tools/Highlights"),
+    () => say({ text: w.notLoaded }),
   );
   const site = useLoaded(sheet === "site", () => import("./tools/SiteMenu"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
@@ -190,6 +196,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       )}
       {hint && !notice && !isAway && <Hint w={w} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
+      {marker && (
+        <marker.default root={root} book={book.key} open={open} lang={lang} w={w} say={say} />
+      )}
       {auto && scroller && <scroller.default root={root} lang={lang} onStop={stopAuto} />}
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
         <ProgressLine body={body} line={line} chapter={page.id} name={w.progress} />
