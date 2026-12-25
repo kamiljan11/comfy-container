@@ -54,9 +54,9 @@ html:has(.rd) body {
 }
 html:has(.rd) body::before,
 html:has(.rd) .cursor-ptr,
-html:has(.rd) body > .nav,
-html:has(.rd) body > .mobile-menu,
-html:has(.rd) body > .sf {
+html:has(.rd:not(.rd-front)) body > .nav,
+html:has(.rd:not(.rd-front)) body > .mobile-menu,
+html:has(.rd:not(.rd-front)) body > .sf {
   display: none;
 }
 html:has(.rd) body,
@@ -85,8 +85,8 @@ html:has(.rd)::view-transition-new(*) {
   --rd-face: var(--face-text);
   --rd-side: max(1.375rem, env(safe-area-inset-left));
   --rd-gap: calc(var(--rd-text) * 0.95);
-  /* the bar: 44 px for a thumb and the line above it; an eighth of the window however large the letters */
-  --rd-bar: calc(44px + min(1.5rem, 34px));
+  /* the bar: two lines for a thumb on a phone, however large the letters are */
+  --rd-bar: 88px;
   /* night ground of openers: the same in every theme, like the plates in the printed book */
   --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
   --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
@@ -149,29 +149,98 @@ html:has(.rd)::view-transition-new(*) {
 .rd-skip:focus {
   top: 0.75rem;
 }
+/* a slim line of night that leaves and comes back with the bar; the text runs under it, never moved by it */
 .rd-top {
+  position: sticky;
+  z-index: 18;
+  top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem var(--rd-side);
+  gap: 0.25rem;
+  height: 48px;
+  padding: 0 0.5rem;
   background: var(--night);
-  font-size: 0.875rem;
+  font-size: min(0.875rem, 20px);
+  line-height: 1.2;
 }
-.rd-top a {
+.rd-top :is(a, button) {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding-right: 0.75rem;
+  min-width: 44px;
+  height: 100%;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
   color: var(--gold-night);
+  font: inherit;
   text-decoration: none;
 }
-.rd-top-t {
+.rd-top-home img {
+  width: auto;
+  height: 28px;
+  filter: brightness(0) invert(0.9);
+}
+.rd .rd-top-t {
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
   color: var(--on-night-soft);
-  line-height: 1.2;
-  text-align: right;
-  text-wrap: balance;
+}
+.rd-top-t span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-top-t span + span {
+  color: var(--on-night);
+}
+.rd-top-menu svg,
+.rd-back-line svg,
+.rd-side-fold svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 639px) {
+  .rd-top-menu span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* very large letters: home, the books and the menu stay whole */
+@media (max-width: 351px) {
+  .rd-top-home img {
+    height: 22px;
+  }
+}
+@media (min-width: 900px) {
+  .rd-top {
+    padding-inline: 1rem;
+  }
+  .rd .rd-top-t {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 899px) {
+  .rd[data-bars="off"] .rd-top:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
 }
 
 /* ── opener: the only page of night in a chapter ── */
@@ -343,7 +412,8 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-b,
 .rd [tabindex="-1"] {
-  scroll-margin-top: 1.25rem;
+  /* below the line at the top */
+  scroll-margin-top: 56px;
 }
 /* where the focus is put after a change of page: the title or the found line, not a control */
 .rd [tabindex="-1"]:focus {
@@ -705,7 +775,7 @@ html:has(.rd)::view-transition-new(*) {
   margin-top: calc(var(--rd-gap) * 2);
 }
 .rd-back section {
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 52px;
 }
 .rd-back :is(h2, h3) {
   font-family: var(--face-display);
@@ -955,18 +1025,81 @@ html:has(.rd)::view-transition-new(*) {
   background: var(--rd-bg);
   border-top: 1px solid var(--rd-line);
 }
+/* how far one is in the chapter: a thin line that can be tapped or pulled */
 .rd-line {
   position: absolute;
   top: -1px;
   right: 0;
   left: 0;
-  height: 2px;
+  height: 3px;
 }
 .rd-line > div {
   height: 100%;
   background: var(--rd-accent);
   transform: scaleX(0);
   transform-origin: left;
+}
+.rd-line input {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+  appearance: none;
+}
+.rd-line input::-webkit-slider-runnable-track {
+  height: 24px;
+  background: none;
+}
+.rd-line input::-moz-range-track {
+  height: 24px;
+  background: none;
+}
+.rd-line input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border: 2px solid var(--rd-bg);
+  border-radius: 50%;
+  background: var(--rd-accent);
+  appearance: none;
+}
+.rd-line input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--rd-bg);
+  border-radius: 50%;
+  background: var(--rd-accent);
+}
+/* the chapter before and after */
+.rd .rd-way {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 56px;
+  height: 44px;
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 20px);
+  text-decoration: none;
+}
+.rd-way svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-way-next svg {
+  order: 1;
+}
+.rd-way-name {
+  display: none;
 }
 .rd-tool {
   display: grid;
@@ -1039,7 +1172,7 @@ html:has(.rd)::view-transition-new(*) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* a phone: where one is stands in a line of its own above the tools */
+/* a phone: where one is, between the chapter before and after, stands in a line of its own above the tools */
 @media (max-width: 639px) {
   .rd-bar {
     flex-wrap: wrap;
@@ -1048,17 +1181,17 @@ html:has(.rd)::view-transition-new(*) {
     column-gap: 0;
   }
   .rd-where {
-    flex: 1 0 100%;
-    flex-direction: row;
+    flex: 1 0 calc(100% - 112px);
     justify-content: center;
-    align-items: center;
-    order: -1;
-    height: calc(var(--rd-bar) - 44px);
+    order: -2;
+    height: 44px;
     white-space: nowrap;
   }
-  .rd-where span + span::before {
-    content: "·";
-    margin-inline: 0.4em;
+  .rd-way-prev {
+    order: -3;
+  }
+  .rd-way-next {
+    order: -1;
   }
 }
 /* the search stands in the contents too; it leaves a bar that is too narrow for eight thumbs */
@@ -1086,14 +1219,33 @@ html:has(.rd)::view-transition-new(*) {
   .rd-word {
     display: block;
   }
+  /* before and after stand on both sides of the line between them */
+  .rd-way-prev {
+    order: 0;
+  }
+  .rd-bar > .rd-where ~ * {
+    order: 2;
+  }
+  .rd-way-next {
+    order: 1;
+  }
+}
+@media (min-width: 1100px) {
+  .rd-way-n {
+    display: none;
+  }
+  .rd-way-name {
+    display: inline;
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 /* large letters: one line is left, how much of the book is read */
 @container rd-bar (max-width: 18rem) {
   .rd-where span:first-child {
     display: none;
-  }
-  .rd-where span + span::before {
-    content: none;
   }
   .rd-where {
     font-size: min(0.8125rem, 26px);
@@ -1120,6 +1272,39 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-early {
   display: none;
+}
+/* after a look somewhere else: the way back to the place where one was reading */
+.rd-back-line {
+  position: fixed;
+  z-index: 18;
+  bottom: calc(var(--rd-bar) + 0.75rem + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  max-width: calc(100vw - 1.5rem);
+  border: 1px solid var(--rd-accent);
+  border-radius: 1.5rem;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 24px);
+  transform: translateX(-50%);
+}
+.rd-back-line button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem 0 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+}
+.rd-back-line button + button {
+  padding: 0 0.5rem 0 0;
+  color: var(--rd-soft);
 }
 /* what a tool did, and the hint of the first visit: a card above the bar */
 .rd-notice {
@@ -1193,6 +1378,7 @@ html:has(.rd)::view-transition-new(*) {
   .rd-hint {
     display: none;
   }
+  .rd-top,
   .rd-bar,
   .rd-net {
     position: static;
@@ -1325,6 +1511,12 @@ html:has(.rd)::view-transition-new(*) {
   color: var(--rd-accent);
   font-size: 0.875rem;
 }
+.rd-toc-read {
+  display: block;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+  font-style: normal;
+}
 .rd-toc-m {
   padding-left: 0.75rem;
   color: var(--rd-soft);
@@ -1360,6 +1552,77 @@ html:has(.rd)::view-transition-new(*) {
   .rd-toc-m {
     grid-column: 2;
     padding-left: 0;
+  }
+}
+
+/* the contents beside the text, where there is room; the room is kept free from the first paint on */
+.rd-side-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .rd-reading:not([data-side="off"]) > main {
+    padding-left: 19rem;
+  }
+  .rd-side-toc {
+    position: fixed;
+    z-index: 17;
+    top: 48px;
+    bottom: calc(var(--rd-bar) + 1px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 19rem;
+    border-right: 1px solid var(--rd-line);
+    background: var(--rd-bg);
+  }
+  .rd[data-side="off"] .rd-side-toc {
+    bottom: auto;
+    width: auto;
+    border-bottom: 1px solid var(--rd-line);
+  }
+  .rd[data-side="off"] .rd-side-list {
+    display: none;
+  }
+  .rd-side-fold {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--rd-soft);
+    font: inherit;
+    font-size: 0.875rem;
+  }
+  .rd-side-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 1rem 1.5rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rd-line) transparent;
+  }
+  .rd-side-list .rd-toc-m {
+    display: none;
+  }
+  .rd-side-list .rd-toc-part {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+  }
+  .rd-side-list .rd-toc a {
+    padding-block: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .rd-side-list .rd-toc .rd-toc-in a {
+    padding-block: 0.65rem;
+    font-size: 0.875rem;
+  }
+  .rd-side-list a[data-now] {
+    color: var(--rd-accent);
+    font-weight: 650;
   }
 }
 
@@ -1458,6 +1721,26 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-more-left {
   padding-block: 0.25rem 0.5rem;
+  color: var(--rd-soft);
+}
+/* keys are for a keyboard */
+.rd-keys {
+  display: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .rd-keys {
+    display: block;
+    margin-top: 1.25rem;
+  }
+}
+.rd-keys dl > div {
+  display: flex;
+  gap: 1rem;
+  padding: 0.35rem 0;
+}
+.rd-keys dt {
+  flex: none;
+  width: 11.5rem;
   color: var(--rd-soft);
 }
 .rd-more h3 {
@@ -1697,8 +1980,33 @@ html:has(.rd)::view-transition-new(*) {
 }
 
 /* ── title page of a book ── */
-.rd-cover {
-  padding-block: 1.25rem 3rem;
+/* the header of the site stands above it (site.css: 64 px on a phone, 120 px from 769 px up) */
+.rd-front .rd-cover {
+  position: relative;
+  padding-block: calc(64px + 3.5rem) 3rem;
+}
+.rd-front .rd-shelf {
+  position: absolute;
+  top: calc(64px + 0.25rem);
+  left: var(--rd-side);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--gold-night);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+@media (min-width: 769px) {
+  .rd-front .rd-cover {
+    padding-top: calc(120px + 1.75rem);
+  }
+  .rd-front .rd-shelf {
+    top: calc(120px + 0.75rem);
+  }
+}
+html:has(.rd-front) body > .sf {
+  background: var(--night);
 }
 .rd-cover-img {
   display: block;
@@ -1769,13 +2077,31 @@ html:has(.rd)::view-transition-new(*) {
     --rd-base: 1.25rem;
     --rd-side: 2.5rem;
   }
+  /* low: the first lines of the text have to stand on the first screen beside the drawing */
   .rd-open {
-    padding-block: 4rem 3.5rem;
+    padding-block: 2rem 1.75rem;
+  }
+  .rd-open .rd-title {
+    font-size: 2.75rem;
+  }
+  .rd-open .rd-title::after {
+    margin-top: 1rem;
+  }
+  .rd-open .rd-time {
+    margin-top: 0.75rem;
+  }
+  .rd-open .rd-plate-words {
+    margin-top: 1rem;
+    font-size: calc(1rem * var(--rd-scale));
+    line-height: 1.45;
+  }
+  .rd-open .rd-plate-words > * + * {
+    margin-top: 0.6rem;
   }
   .rd-open-plate {
     display: grid;
-    grid-template-columns: minmax(0, 24rem) minmax(0, 32rem);
-    column-gap: 4rem;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 32rem);
+    column-gap: 3rem;
     align-content: center;
     justify-content: center;
     text-align: left;
@@ -1800,19 +2126,7 @@ html:has(.rd)::view-transition-new(*) {
     margin-left: 0;
   }
   .rd-body {
-    padding-block: 3.5rem;
-  }
-  .rd-bar {
-    right: 0;
-    left: 0;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-  .rd-where {
-    flex-direction: row;
-    gap: 1.25rem;
-    min-width: 24rem;
-    justify-content: center;
+    padding-block: 2.25rem 3.5rem;
   }
   .rd-sheet {
     width: min(38rem, 92vw);

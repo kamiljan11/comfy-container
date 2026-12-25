@@ -5,6 +5,18 @@ import type { Lang } from "../../i18n";
  *  reader says and has to contain the word. */
 export interface ToolsCopy {
   contents: string;
+  home: string;
+  menu: string;
+  previous: string;
+  next: string;
+  /** The line of progress, as a slider. */
+  progress: string;
+  /** Folds the contents beside the text away. */
+  fold: string;
+  goBack: string;
+  stay: string;
+  /** Keys and what they do. */
+  keys: { title: string; list: [string, string][] };
   find: { word: string; name: string };
   look: string;
   smaller: string;
@@ -37,6 +49,25 @@ export interface ToolsCopy {
 export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
   pl: {
     contents: "Spis",
+    home: "Kamil Jan, strona główna",
+    menu: "Menu",
+    previous: "Poprzedni",
+    next: "Następny",
+    progress: "Miejsce w rozdziale",
+    fold: "Zwiń spis",
+    goBack: "Wróć tam, gdzie czytałeś",
+    stay: "Zostań tutaj",
+    keys: {
+      title: "Klawisze",
+      list: [
+        ["→", "następny rozdział"],
+        ["←", "poprzedni rozdział"],
+        ["Spacja, Page Down", "ekran w dół"],
+        ["Shift + spacja, Page Up", "ekran w górę"],
+        ["Esc", "zamyka okno"],
+        ["?", "pokazuje te klawisze"],
+      ],
+    },
     find: { word: "Znajdź", name: "Znajdź słowo w książce" },
     look: "Tekst",
     smaller: "Mniejsze litery",
@@ -63,6 +94,25 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
   },
   en: {
     contents: "Contents",
+    home: "Kamil Jan, home page",
+    menu: "Menu",
+    previous: "Previous",
+    next: "Next",
+    progress: "Place in the chapter",
+    fold: "Fold away",
+    goBack: "Back to where you were reading",
+    stay: "Stay here",
+    keys: {
+      title: "Keys",
+      list: [
+        ["→", "next chapter"],
+        ["←", "previous chapter"],
+        ["Space, Page Down", "one screen down"],
+        ["Shift + Space, Page Up", "one screen up"],
+        ["Esc", "closes a window"],
+        ["?", "shows these keys"],
+      ],
+    },
     find: { word: "Find", name: "Find a word in the book" },
     look: "Text",
     smaller: "Smaller letters",

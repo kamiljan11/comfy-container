@@ -48,6 +48,8 @@ export interface ReaderCopy {
   noAdvice: string;
   disclaimer: string;
   here: string;
+  /** In the contents, at a chapter that was read to its end. */
+  readDone: string;
   read: string;
   size: string;
   smaller: string;
@@ -143,6 +145,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     noAdvice: "This book is not medical or psychological advice.",
     disclaimer: "Disclaimer",
     here: "You are here",
+    readDone: "read",
     read: "Read",
     size: "Text size",
     smaller: "Smaller text",
@@ -224,6 +227,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     noAdvice: "Ta książka nie jest poradą medyczną ani psychologiczną.",
     disclaimer: "Zastrzeżenie (po angielsku)",
     here: "Jesteś tutaj",
+    readDone: "przeczytany",
     read: "Czytaj",
     size: "Wielkość tekstu",
     smaller: "Mniejszy tekst",

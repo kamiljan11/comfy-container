@@ -18,7 +18,7 @@ test("a slow search says that it searches, and a late answer does not come back"
   });
   await page.goto(CHAPTER);
   await expect(page.locator(".rd[data-ready]")).toBeVisible();
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   const field = page.getByRole("searchbox");
   await field.fill("breath");
   await page.getByRole("button", { name: "Szukaj" }).click();

@@ -160,7 +160,7 @@ test("the reader has an imprint, and leads to every exercise", async ({ page }) 
   await expect(edition).toContainText("First book edition, December 2026");
   await expect(edition).toContainText("© 2026 Kamil Jan");
 
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   await page.getByRole("dialog").getByRole("link", { name: "Exercises", exact: true }).click();
   const list = page.locator("#exercises");
   await expect(list).toBeInViewport();

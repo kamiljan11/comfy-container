@@ -30,6 +30,7 @@ describe("parsePrefs", () => {
       ...DEFAULT_PREFS,
       size: SIZE_STEPS.length - 1,
       face: "plain",
+      side: "on",
     });
   });
   it("follows the device until somebody chooses", () => {
@@ -94,12 +95,15 @@ describe("LOOK_SCRIPT", () => {
     return { ...parentElement.dataset, ...set };
   }
   it("sets before the paint what applyPrefs sets later", () => {
-    expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain"}')).toEqual({
-      theme: "night",
-      spacing: "loose",
-      face: "plain",
-      "--rd-scale": "1.25",
-    });
+    expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain","side":"off"}')).toEqual(
+      {
+        theme: "night",
+        spacing: "loose",
+        face: "plain",
+        side: "off",
+        "--rd-scale": "1.25",
+      },
+    );
   });
   it("does nothing on a first visit or with a broken value", () => {
     expect(run(null)).toEqual({});

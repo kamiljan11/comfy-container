@@ -17,6 +17,7 @@ import {
   savePrefs,
   type Prefs,
 } from "../../lib/reader/storage";
+import { markRead } from "../../lib/reader/readPages";
 import { HAND, useBrowserLayoutEffect } from "./arrival";
 
 /** Blocks carry the ids b1, b2, ...; one whose top is above this line is being read. */
@@ -104,8 +105,9 @@ export function useReading(
     let frame = 0;
     let timer = 0;
     let last = window.scrollY;
-    const hand = () => {
-      byHand.current = true;
+    const hand = (e: Event) => {
+      // a hand on the bar itself (the line of progress) must not send the bar away
+      byHand.current = !(e.target instanceof Element && e.target.closest(".rd-bar"));
     };
 
     const measure = () => {
@@ -126,6 +128,7 @@ export function useReading(
       const { within, share } = measure();
       line.current?.style.setProperty("transform", `scaleX(${within})`);
       const percent = Math.round(share * 100);
+      if (within >= 1) markRead(book, [page.id]);
       const left = within >= 1 ? 0 : minutes(page.words * (1 - within));
       const words = pages.reduce((sum, p) => sum + p.words, 0);
       const leftBook = minutes(words * (1 - share));

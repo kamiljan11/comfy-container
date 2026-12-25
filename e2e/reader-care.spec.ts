@@ -19,7 +19,7 @@ const ready = async (page: Page) => {
     .toContain("kjb-books-v1");
 };
 const openContents = async (page: Page) => {
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   return page.getByRole("dialog", { name: "Contents" });
 };
 
@@ -230,7 +230,8 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
       const bar = await page
         .locator(".rd-bar")
         .evaluate((el) => el.getBoundingClientRect().height / innerHeight);
-      expect(bar, path).toBeLessThan(0.135);
+      // two lines of 44 px on a phone since 25.12.2026: the way to the next chapter is always at hand
+      expect(bar, path).toBeLessThan(0.14);
       await page.getByRole("button", { name: "Text and colours" }).click();
       expect(await cut(), `look, ${width} px`).toEqual([]);
       await page.keyboard.press("Escape");

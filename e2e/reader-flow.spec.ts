@@ -60,7 +60,7 @@ test("from the opening into chapter 2 by scrolling only; address, title, bar and
   // one book, one entry in the history: "back" does not go through every chapter
   expect(await page.evaluate(() => history.length)).toBe(entries);
   await page.mouse.wheel(0, -100);
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   await expect(page.getByRole("dialog").locator("[aria-current]")).toContainText(
     "What Is Spirituality?",
   );
@@ -90,7 +90,7 @@ test("a reload, and the way back from another chapter, return to the same paragr
   await page.waitForTimeout(800);
   await same();
 
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   await page
     .getByRole("dialog")
     .getByRole("link", { name: /Activation Sessions/ })
@@ -152,7 +152,10 @@ test('after a finished page "continue" opens the start of the next one', async (
     el.scrollIntoView({ block: "end", behavior: "instant" });
   });
   // at once, before the place was saved in passing
-  await page.locator(".rd-top a").evaluate((el) => (el as HTMLElement).click());
+  await page
+    .locator(".rd-top")
+    .getByRole("link", { name: "Książki" })
+    .evaluate((el) => (el as HTMLElement).click());
   const go = page.getByRole("link", { name: /^Czytaj dalej: rozdział 1 z 18/ });
   await expect(go).toHaveAttribute("href", FIRST);
   await page.goto("/ksiazki/short?lang=pl");

@@ -10,6 +10,7 @@ import { CoverImage } from "./CoverImage";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
+import { useReadPages } from "./tools/useReadPages";
 
 /** Title page of one book: start or continue, the contents, the files to take away. */
 export function BookPage({ book }: { book: BookInfo }) {
@@ -25,18 +26,17 @@ export function BookPage({ book }: { book: BookInfo }) {
   }, [book]);
   useBrowserColour(prefs.theme);
   const first = book.pages[0];
+  const read = useReadPages(book.key);
   const words = book.pages.reduce((sum, p) => sum + p.words, 0);
 
   return (
-    <div className="rd" ref={root} suppressHydrationWarning>
+    <div className="rd rd-front" ref={root} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
-      <div className="rd-top">
-        <Link to="/ksiazki" activeOptions={{ exact: true }}>
-          <span aria-hidden="true">←</span> {t.shelf}
-        </Link>
-      </div>
       <main>
         <header className="rd-open rd-cover">
+          <Link className="rd-shelf" to="/ksiazki" activeOptions={{ exact: true }}>
+            <span aria-hidden="true">←</span> {t.shelf}
+          </Link>
           <CoverImage book={book.key} className="rd-cover-img" eager />
           <p className="rd-num" lang="en">
             {book.edition}
@@ -64,6 +64,7 @@ export function BookPage({ book }: { book: BookInfo }) {
             book={book}
             t={t}
             deep
+            read={read}
             mark={place ? { id: place.id, label: t.stopped } : undefined}
           />
           <h2>{t.files}</h2>

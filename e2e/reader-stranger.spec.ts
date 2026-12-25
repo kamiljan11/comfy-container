@@ -12,7 +12,7 @@ test.use({ viewport: PHONE, hasTouch: true, locale: "pl-PL" });
 const colour = (el: Locator) => el.evaluate((e) => getComputedStyle(e).color);
 const box = async (el: Locator) => (await el.boundingBox())!;
 const openContents = async (page: Page) => {
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   return page.getByRole("dialog", { name: "Spis treści" });
 };
 

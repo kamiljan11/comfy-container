@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { pageName, READER_COPY } from "../../lib/reader/copy";
-import { nameInBar } from "../../lib/reader/flow";
+import { chapterCount, nameInBar, placeName } from "../../lib/reader/flow";
+import { headingsInside } from "../../lib/reader/inside";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
@@ -21,10 +22,17 @@ import { useSteadyLinks } from "./useSteadyLinks";
 import { BarEnd, BarStart } from "./tools/BarTools";
 import { Hint } from "./tools/Hint";
 import { NoticeLine } from "./tools/Notice";
+import { ProgressLine } from "./tools/ProgressLine";
+import { SideContents } from "./tools/SideContents";
+import { TopLine } from "./tools/TopLine";
 import { useBookmarks } from "./tools/useBookmarks";
 import { useHint } from "./tools/useHint";
+import { useKeys } from "./tools/useKeys";
 import { useLoaded } from "./tools/useLoaded";
 import { useNotice } from "./tools/useNotice";
+import { useReadPages, useWide } from "./tools/useReadPages";
+import { useReturn } from "./tools/useReturn";
+import { Way } from "./tools/Way";
 
 /** The book to read: chapters that follow each other while one scrolls, tools at the thumb, nothing that
  *  turns by accident. Without JavaScript the text, the contents link and next/previous still work. */
@@ -41,7 +49,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     page,
     book.pages,
   );
-  const [sheet, setSheet] = useState<"contents" | "look" | "more" | "notes" | null>(null);
+  const [sheet, setSheet] = useState<"contents" | "look" | "more" | "notes" | "site" | null>(null);
   const closeSheet = () => setSheet(null);
   /** One panel may open another: the late "closed" of the first must not take the second away. */
   const closed = (name: typeof sheet) => () => setSheet((s) => (s === name ? null : s));
@@ -50,7 +58,12 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     // measured when the panel opens and after every change of size
     if (sheet === "look" && body.current) setShown(shownSize(body.current, SIZE_STEPS[prefs.size]));
   }, [sheet, prefs]);
-  const next = book.pages[book.pages.findIndex((p) => p.id === page.id) + 1];
+  const at = book.pages.findIndex((p) => p.id === page.id);
+  const [previous, next] = [book.pages[at - 1], book.pages[at + 1]];
+  const inside = useMemo(() => headingsInside(page), [page]);
+  const read = useReadPages(book.key);
+  const wide = useWide();
+  const { away: isAway, goBack, stay } = useReturn(root);
   const { open, entered } = useFlow(root, book, page);
   const { notice, say } = useNotice();
   const { hint, away } = useHint();
@@ -68,6 +81,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     onList: showNotes,
   });
   const list = useLoaded(sheet === "notes", () => import("./tools/NotesPanel"), notLoaded);
+  const site = useLoaded(sheet === "site", () => import("./tools/SiteMenu"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
   useArrival(root, current);
@@ -91,6 +105,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     if (window.getSelection()?.toString()) return;
     toggleBars();
   };
+  const showKeys = useCallback(() => setSheet("more"), []);
+  useKeys(root, true, showKeys);
   const openContents = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // the reader wants it in a new tab
     e.preventDefault();
@@ -105,9 +121,11 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     });
   };
 
+  const place = placeName(page, chapterCount(book.pages), t);
+
   return (
     <div
-      className="rd"
+      className="rd rd-reading"
       data-bars={bars ? "on" : "off"}
       ref={root}
       onClickCapture={onLink}
@@ -117,14 +135,19 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       <a className="rd-skip" href="#text">
         {t.skip}
       </a>
-      <div className="rd-top">
-        <Link to="/ksiazki" activeOptions={{ exact: true }}>
-          <span aria-hidden="true">←</span> {t.shelf}
-        </Link>
-        <span className="rd-top-t" lang="en">
-          {book.title}
-        </span>
-      </div>
+      <TopLine book={book} place={place} t={t} w={w} onMenu={() => setSheet("site")} />
+      {wide && (
+        <SideContents
+          book={book}
+          t={t}
+          w={w}
+          here={page.id}
+          inside={inside}
+          read={read}
+          shown={prefs.side === "on"}
+          onFold={(on) => setPrefs({ ...prefs, side: on ? "on" : "off" })}
+        />
+      )}
       <main onClick={onTap}>
         {open.map((p) => (
           <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
@@ -143,14 +166,24 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         <span className="rd-early">{t.early}</span>
         <span>{net === "none" ? t.noNet : net === "opening" ? t.opening : ""}</span>
       </p>
-      {hint && !notice && <Hint w={w} onAway={away} />}
+      {isAway && (
+        <div className="rd-back-line">
+          <button type="button" onClick={goBack}>
+            <span aria-hidden="true">←</span> {w.goBack}
+          </button>
+          <button type="button" aria-label={w.stay} onClick={stay}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      )}
+      {hint && !notice && !isAway && <Hint w={w} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
-        <div className="rd-line" aria-hidden="true">
-          <div ref={line} />
-        </div>
+        <ProgressLine body={body} line={line} chapter={page.id} name={w.progress} />
         <Link
-          className="rd-tool"
+          className="rd-tool rd-tool-contents"
           to="/ksiazki/$book"
           activeOptions={{ exact: true }}
           params={{ book: book.key }}
@@ -164,9 +197,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <span className="rd-word">{w.contents}</span>
         </Link>
         <BarStart w={w} bookmarked={here} onBookmark={toggle} onFind={openSearch} />
+        <Way book={book} to={previous} rel="prev" t={t} w={w} />
+        <Way book={book} to={next} rel="next" t={t} w={w} />
         <p className="rd-where">
           <span>{left > 0 ? t.left(left) : next ? t.nextUp(nameInBar(next, t)) : t.endMark}</span>
-          <span>{t.ofBook(percent)}</span>
+          <span>
+            {page.number !== null && `${place} · `}
+            {t.ofBook(percent)}
+          </span>
         </p>
         <button
           type="button"
@@ -193,7 +231,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
               {w.notes} <small>{notes.length}</small>
             </button>
           )}
-          <Contents book={book} t={t} mark={{ id: page.id, label: t.here }} onPick={closeSheet} />
+          <Contents
+            book={book}
+            t={t}
+            mark={{ id: page.id, label: t.here }}
+            inside={inside}
+            read={read}
+            onPick={closeSheet}
+          />
         </Search>
       </Sheet>
       <Sheet
@@ -228,6 +273,15 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             onNotes={showNotes}
           />
         )}
+      </Sheet>
+      <Sheet
+        name="site"
+        open={sheet === "site"}
+        title="kamiljan.com"
+        close={t.close}
+        onClose={closed("site")}
+      >
+        {site && <site.SiteMenu lang={lang} />}
       </Sheet>
       <Sheet
         name="notes"

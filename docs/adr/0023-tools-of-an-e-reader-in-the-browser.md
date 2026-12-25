@@ -13,6 +13,13 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
 
 - **The bar shows its tools.** Contents, bookmark, search, "Aa", A−, A+, auto-scroll, more: a sign each, on a computer with a word
   under it, 44 px on a phone, where the line that says how much is left stands above them. A hint names them once.
+- **The way on and the way out are always at hand.** The chapter before and after stand in the bar and on the arrow keys; a line at
+  the top leads home, to the books and to the menu of the site, and leaves and comes back with the bar. From 1100 px up the
+  contents stand beside the text; the room for them is kept free by the stylesheet from the first paint, the list comes with the
+  script, so the text does not jump and a phone does not carry a second list.
+- **After a look somewhere else one tap leads back** (`useReturn.ts`): the entry of the history one was reading in is
+  remembered when a link into the contents, a found word or a note is followed; the next and the previous chapter are no look
+  somewhere else.
 - **Nothing moves by itself** except the text during auto-scroll, which somebody has started. A page, a chapter and the bar are there at
   once.
 - **Everything a reader makes stays in the browser** (`localStorage`): `kj-reader-notes-<book>` (bookmarks, marked words, notes), next

@@ -54,14 +54,16 @@ describe("privacy policy", () => {
     expect(text("pl")).toContain("sessionStorage");
   });
 
-  it("says that the reader of the books keeps the place, the look and a copy, as it does", () => {
+  it("says what the reader of the books keeps in the browser, as it does", () => {
     expect(src("../lib/reader/storage.ts")).toContain("localStorage.setItem");
+    expect(src("../lib/reader/notes.ts")).toContain("localStorage.setItem");
+    expect(src("../lib/reader/readPages.ts")).toContain("localStorage.setItem");
     expect(src("../lib/reader/held.ts")).toContain("caches.open");
     expect(text("pl")).toContain(
-      "miejsce, w którym kończysz, wybrany wygląd tekstu i kopię książki",
+      "miejsce, w którym kończysz, przeczytane rozdziały, wybrany wygląd tekstu, Twoje zakładki, zaznaczenia i notatki oraz kopię książki",
     );
     expect(text("en")).toContain(
-      "the place where you stop, the look of the text you chose and a copy",
+      "the place where you stop, the chapters you have read, the look of the text you chose, your bookmarks, marked words and notes, and a copy",
     );
   });
 

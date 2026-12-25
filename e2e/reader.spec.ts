@@ -148,7 +148,7 @@ test("only looking into a chapter does not lose the place", async ({ page }) => 
 
 test("contents, search and next chapter are one tap away", async ({ page }) => {
   await page.goto(CHAPTER);
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   const sheet = page.getByRole("dialog", { name: "Spis treści" });
   await expect(sheet.locator("[aria-current]")).toContainText("What Is The Essence of Suffering?");
   await sheet.getByRole("searchbox").fill("compassion");
@@ -179,7 +179,6 @@ test("a tap on the text or a swipe never turns a page", async ({ page }) => {
     .nth(3)
     .click({ position: { x: 5, y: 5 } });
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "on");
-  await page.keyboard.press("ArrowRight");
   await page.mouse.wheel(400, 0);
   expect(page.url().split("?")[0]).toBe(url);
 });
@@ -258,7 +257,7 @@ test("controls are at least 44 px", async ({ page }) => {
   await page.getByRole("button", { name: "Tekst i kolory" }).click();
   expect(await small("dialog[open] button, dialog[open] label")).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   expect(await small("dialog[open] a, dialog[open] button")).toEqual([]);
 });
 

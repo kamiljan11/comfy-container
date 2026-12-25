@@ -41,6 +41,17 @@ export function MorePanel({
       </ul>
       <h3>{t.files}</h3>
       <Files book={book.key} />
+      <div className="rd-keys">
+        <h3>{w.keys.title}</h3>
+        <dl>
+          {w.keys.list.map(([key, does]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{does}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   );
 }
