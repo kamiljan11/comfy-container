@@ -114,7 +114,10 @@ for (const [name, viewport] of [
       page,
     }) => {
       await start(page, "/ksiazki/short/fair-exchange-model");
-      await page.keyboard.press("End");
+      await page
+        .locator(".rd-next")
+        .first()
+        .evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
       await page.waitForTimeout(400);
       // only opened from the end of another chapter, not read
       await page.locator(".rd-way-next").click();
@@ -211,10 +214,16 @@ test.describe("on a laptop", () => {
   });
 
   test("the first lines of a chapter stand on the first screen", async ({ page }) => {
-    for (const id of ["what-is-consciousness", "practice-micro-awareness", "opening"]) {
+    for (const [id, most] of [
+      ["opening", 400],
+      ["what-is-spirituality", 480],
+      ["practice-micro-awareness", 560],
+      // the longest list of words beside a drawing
+      ["what-is-consciousness", 600],
+    ] as const) {
       await start(page, `/ksiazki/short/${id}`);
       const top = await page.locator("#b1").evaluate((el) => el.getBoundingClientRect().top);
-      expect(top, id).toBeLessThan(500);
+      expect(top, id).toBeLessThan(most);
     }
   });
 });

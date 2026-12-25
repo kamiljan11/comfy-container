@@ -95,7 +95,7 @@ test("a reload, and the way back from another chapter, return to the same paragr
     .getByRole("dialog")
     .getByRole("link", { name: /Activation Sessions/ })
     .click();
-  await expect(page.locator("h1")).toHaveText("Activation Sessions");
+  await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(SECOND));
@@ -140,8 +140,8 @@ test("the way on is a large button, for whoever reads page by page", async ({ pa
   await expect(page.locator(".rd-where")).toContainText("Dalej: rozdział 1");
   await next.first().click();
   await expect(page).toHaveURL(new RegExp(FIRST));
-  await expect(page.locator("h1")).toHaveText("What Is The Essence of Suffering?");
-  await expect(page.locator("h1")).toBeFocused();
+  await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
+  await expect(page.locator("[data-here] h1")).toBeFocused();
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
@@ -162,7 +162,7 @@ test('after a finished page "continue" opens the start of the next one', async (
   await expect(page.locator(".rd-go")).toContainText("Czytaj dalej: rozdział 1 z 18");
   await page.locator(".rd-go").click();
   await expect(page).toHaveURL(new RegExp(`${FIRST}(\\?lang=pl)?$`));
-  await expect(page.locator("h1")).toHaveText("What Is The Essence of Suffering?");
+  await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
 });
 
 for (const [lang, short, full] of [
@@ -189,7 +189,7 @@ test("without JavaScript every chapter is a page with a way on and back", async 
   await expect(page.locator('.rd-bar a[rel="prev"]')).toHaveAttribute("href", OPENING);
   await page.locator(".rd-next").click();
   await expect(page).toHaveURL(new RegExp(SECOND));
-  await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+  await expect(page.locator("[data-here] h1")).toHaveText("What Is Spirituality?");
   await context.close();
 });
 

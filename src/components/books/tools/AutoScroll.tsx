@@ -135,7 +135,16 @@ export default function AutoScroll({
     const onHand = (e: Event) => {
       // its own buttons change the pace or stop it themselves
       const own = e.target instanceof Element && e.target.closest(".rd-strip, .rd-tool-auto");
-      if (!own) onStop();
+      if (own) return;
+      onStop();
+      if (e.type !== "touchstart") return;
+      // the same tap must not hide the bars, which have just come back
+      const swallow = (tap: Event) => {
+        if (!(tap.target instanceof Element && tap.target.closest("a, button")))
+          tap.preventDefault();
+      };
+      window.addEventListener("click", swallow, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener("click", swallow, true), 600);
     };
     const onHide = () => {
       if (document.hidden) onStop();

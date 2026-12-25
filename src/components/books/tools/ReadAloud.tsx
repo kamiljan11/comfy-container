@@ -4,7 +4,7 @@ import { DEFAULT_SPEED, pickVoice, sentencesOf, SPEEDS } from "../../../lib/read
 import { mapText, paint, rangeOf } from "./textRanges";
 import { edgeOf } from "../pages/usePages";
 import { useAwake } from "./useAwake";
-import { paragraphAt } from "./paragraph";
+import { blockElement, paragraphAt } from "./paragraph";
 
 const COPY = {
   pl: {
@@ -50,13 +50,17 @@ interface Spot {
   sentence: number;
 }
 
+/** Below the line at the top of the window; and where the first lines of the text are. */
+const TOP_LINE = 44;
+const FIRST_LINE = 96;
+
 /** Brings the sentence into sight when it is not, and leaves the text alone when it is. */
 function follow(range: Range, root: HTMLElement) {
   // the beginning of the sentence: it may end on the next page
   const r = range.getClientRects()[0];
   const pages = root.dataset.paged !== undefined;
   const low = pages ? edgeOf(root) : window.innerHeight * 0.75;
-  if (!r || (r.top > 46 && r.bottom < low + 1)) return;
+  if (!r || (r.top > TOP_LINE && r.bottom < low + 1)) return;
   // among pages the page around the sentence is shown then (usePages.ts)
   window.scrollBy({
     top: r.top - (pages ? 64 : window.innerHeight * 0.25),
@@ -147,14 +151,29 @@ export default function ReadAloud({
 
   useEffect(() => {
     const el = root.current;
-    const at = el && paragraphAt(el, Math.min(window.innerHeight * 0.2, edgeOf(el) - 12));
+    const at = el && paragraphAt(el, FIRST_LINE);
     if (!at) return onStop();
     // part 0 is the title: at the very start of a chapter it is read too
     const title = el
       .querySelector(`[data-chapter="${CSS.escape(at.chapter)}"] h1`)
       ?.getBoundingClientRect();
     const fromTitle = at.block === 1 && !!title && title.bottom > 0;
-    spot.current = { chapter: at.chapter, part: fromTitle ? 0 : at.block, sentence: 0 };
+    const part = fromTitle ? 0 : at.block;
+    // a paragraph that began above the screen: from its first sentence in sight
+    const words = fromTitle ? null : blockElement(el, at);
+    const map = words && mapText(words);
+    const inSight = map
+      ? sentencesOf(map.text).findIndex((s) => {
+          const top = rangeOf(map, s.from, s.to)?.getClientRects()[0]?.top ?? 0;
+          return top >= TOP_LINE;
+        })
+      : 0;
+    // it ends on this screen without a new sentence: on with the next one
+    spot.current = {
+      chapter: at.chapter,
+      part: inSight < 0 ? part + 1 : part,
+      sentence: Math.max(0, inSight),
+    };
     read();
     window.addEventListener("pagehide", quiet);
     return () => {
