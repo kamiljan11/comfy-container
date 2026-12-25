@@ -175,6 +175,29 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     });
   };
 
+  const shownSide = prefs.side === "on";
+  const fold = useCallback(
+    (on: boolean) => setPrefs({ ...prefs, side: on ? "on" : "off" }),
+    [prefs, setPrefs],
+  );
+  // a long list that has nothing to do with the page being turned
+  const side = useMemo(
+    () =>
+      wide && (
+        <SideContents
+          book={book}
+          t={t}
+          w={w}
+          here={page.id}
+          inside={inside}
+          read={read}
+          shown={shownSide}
+          onFold={fold}
+        />
+      ),
+    [wide, book, t, w, page.id, inside, read, shownSide, fold],
+  );
+
   const place = placeName(page, chapterCount(book.pages), t);
 
   return (
@@ -201,18 +224,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         }}
         onMenu={() => setSheet("site")}
       />
-      {wide && (
-        <SideContents
-          book={book}
-          t={t}
-          w={w}
-          here={page.id}
-          inside={inside}
-          read={read}
-          shown={prefs.side === "on"}
-          onFold={(on) => setPrefs({ ...prefs, side: on ? "on" : "off" })}
-        />
-      )}
+      {side}
       <main onClick={onTap}>
         {paged && <Covers />}
         {open.map((p) => (
@@ -334,14 +346,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
               {w.notes} <small>{notes.length}</small>
             </button>
           )}
-          <Contents
-            book={book}
-            t={t}
-            mark={{ id: page.id, label: t.here }}
-            inside={inside}
-            read={read}
-            onPick={closeSheet}
-          />
+          {sheet === "contents" && (
+            <Contents
+              book={book}
+              t={t}
+              mark={{ id: page.id, label: t.here }}
+              inside={inside}
+              read={read}
+              onPick={closeSheet}
+            />
+          )}
         </Search>
       </Sheet>
       <Sheet

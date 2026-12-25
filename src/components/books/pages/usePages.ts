@@ -116,13 +116,18 @@ export function usePages({
       if (Math.abs(delta) > 0.5) window.scrollBy({ top: delta, behavior: "instant" });
       at.current = { chapter: chapter.dataset.chapter ?? "", index: i };
       if (!keep) drop(chapter);
-      // what the covers need (reader.css): the first and the last line, and whether they lie on night
+      // what the covers need (reader.css): the first and the last line of the page, and whether they lie on night
       const opener = chapter.querySelector<HTMLElement>(".rd-open")?.offsetHeight ?? 0;
       const edge = head + to - from;
-      el.style.setProperty("--rd-from", `${head - 2}px`);
-      el.style.setProperty("--rd-to", `${edge}px`);
+      // on the covers themselves: a value on the root would style the whole text anew with every page
+      const [over, under] = el.querySelectorAll<HTMLElement>(".rd-over");
+      if (over && under) {
+        over.style.height = `${head - 2}px`;
+        over.toggleAttribute("data-night", from < opener - 1);
+        under.style.top = `${edge}px`;
+        under.toggleAttribute("data-night", to <= opener + 1);
+      }
       el.dataset.edge = String(Math.round(edge));
-      el.dataset.night = `${from < opener - 1 ? "from " : ""}${to <= opener + 1 ? "to" : ""}`;
       setPages((p) => (p?.now === i && p.count === all.length ? p : { now: i, count: all.length }));
     },
     [leaves, drop],
@@ -160,9 +165,10 @@ export function usePages({
       const all = [...el.querySelectorAll<HTMLElement>(".rd-chapter")];
       const chapter = [...all].reverse().find((c) => c.getBoundingClientRect().top <= y) ?? all[0];
       if (!chapter) return;
-      show(el, chapter, leafAt(leaves(el, chapter), y - chapter.getBoundingClientRect().top));
+      drop(chapter); // what the text was moved to, wherever on its page it stands
+      show(el, chapter, leafAt(leaves(el, chapter), y - chapter.getBoundingClientRect().top), true);
     },
-    [leaves, show],
+    [leaves, show, drop],
   );
 
   /** Everything has another height: the same paragraph again. */
@@ -211,7 +217,6 @@ export function usePages({
       hold(() => {
         delete el.dataset.paged;
         delete el.dataset.edge;
-        delete el.dataset.night;
       });
       known.clear();
       anchor.current = null;

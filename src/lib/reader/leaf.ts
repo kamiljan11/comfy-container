@@ -54,7 +54,8 @@ export function paginate(all: Unit[], total: number, height: number): Leaf[] {
     // a unit higher than a page goes on where it was cut
     const goesOn = onPage.some((u) => u.top < to - 1 && u.bottom > to + 1);
     if (!next && !goesOn) {
-      leaves[leaves.length - 1].to = total;
+      // only air is left
+      leaves[leaves.length - 1].to = Math.min(total, from + room);
       break;
     }
     from = goesOn || !next ? to : next.top;

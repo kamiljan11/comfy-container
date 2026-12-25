@@ -64,7 +64,9 @@ const faults = (page: Page) =>
         out.push(`picture cut: ${img.getAttribute("src")} ${r.top}-${r.bottom} in ${from}-${to}`);
     }
     if (!last) out.push("an empty page");
-    if (last?.el.closest("h2, h3, .rd-label, .rd-leadin"))
+    // the last words of a chapter may be a heading themselves: nothing follows it
+    const [now, count] = document.querySelector(".rd-where")!.textContent!.match(/\d+/g)!;
+    if (now !== count && last?.el.closest("h2, h3, .rd-label, .rd-leadin"))
       out.push(`ends with ${last.el.textContent}`);
     return out;
   });
@@ -286,7 +288,8 @@ test.describe("a thumb", () => {
       for (let i = 0; i < 12; i++) {
         const from = performance.now();
         window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
-        document.body.getBoundingClientRect(); // the page is laid out anew
+        // until the new page has been painted
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
         out.push(performance.now() - from);
         await new Promise((r) => setTimeout(r, 400));
       }

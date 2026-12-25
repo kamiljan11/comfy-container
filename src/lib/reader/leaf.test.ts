@@ -52,6 +52,10 @@ describe("pages of a chapter", () => {
     expect(leaves[1]).toEqual({ from: 600, to: 600 + 600 - AIR });
     expect(leaves.at(-1)!.to).toBe(1640);
   });
+  it("leave the air at the end of a chapter off the page when it does not fit", () => {
+    const leaves = paginate(lines(12), 12 * 40 + 200, 500);
+    expect(leaves).toEqual([{ from: 0, to: 500 }]);
+  });
   it("are one page for a short text, and always at least one", () => {
     expect(paginate(lines(3), 120, 700)).toEqual([{ from: 0, to: 120 }]);
     expect(paginate([], 0, 700)).toEqual([{ from: 0, to: 0 }]);

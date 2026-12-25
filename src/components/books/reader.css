@@ -1092,7 +1092,8 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-line input {
   position: absolute;
-  top: -11px;
+  /* it reaches up, not down into the buttons */
+  top: -20px;
   left: 0;
   width: 100%;
   height: 24px;
@@ -1111,13 +1112,14 @@ html:has(.rd)::view-transition-new(*) {
 .rd-line input::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
-  margin-top: 5px;
+  margin-top: 14px;
   border: 2px solid var(--rd-bg);
   border-radius: 50%;
   background: var(--rd-accent);
   appearance: none;
 }
 .rd-line input::-moz-range-thumb {
+  transform: translateY(9px);
   width: 10px;
   height: 10px;
   border: 2px solid var(--rd-bg);
@@ -1407,7 +1409,8 @@ html:has(.rd[data-paged]) {
   display: none;
 }
 .rd[data-paged] .rd-figure img {
-  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.8);
+  /* room for a heading above it and a caption below */
+  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.68);
 }
 .rd[data-paged] .rd-plate {
   max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.6);
@@ -1422,14 +1425,11 @@ html:has(.rd[data-paged]) {
 }
 .rd-over-top {
   top: 0;
-  height: var(--rd-from);
 }
 .rd-over-end {
-  top: var(--rd-to);
   bottom: 0;
 }
-.rd[data-night^="from"] .rd-over-top,
-.rd[data-night$="to"] .rd-over-end {
+.rd-over[data-night] {
   background: var(--night);
 }
 .rd-turn {

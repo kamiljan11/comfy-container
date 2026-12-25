@@ -48,6 +48,8 @@ export function SideArrow({ to, onStep }: { to: "prev" | "next"; onStep: (by: 1 
       className={`rd-turn rd-turn-${to}`}
       aria-hidden="true"
       tabIndex={-1}
+      // it takes no focus: Space after it has to turn the next page, not to press it again
+      onMouseDown={(e) => e.preventDefault()}
       onClick={() => onStep(to === "next" ? 1 : -1)}
     >
       <svg viewBox="0 0 24 24">
