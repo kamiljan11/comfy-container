@@ -57,6 +57,18 @@ test("every page has its own og:title, matching its <title>, and its own og:url"
   }
 });
 
+test("a shared link with ?lang=en is in English from the server on", async ({ request }) => {
+  for (const path of ["/uslugi", "/uslugi/integracje", "/obszary/hr-i-rekrutacja", "/kontakt"]) {
+    const [pl, en] = await Promise.all(
+      [path, `${path}?lang=en`].map(async (u) => (await request.get(u)).text()),
+    );
+    expect(meta(en, "og:locale"), path).toBe("en_US");
+    expect(meta(en, "og:title"), path).not.toBe(meta(pl, "og:title"));
+    expect(en, path).toContain('<html lang="en"');
+    expect(pl, path).toContain('<html lang="pl"');
+  }
+});
+
 test("pages shared on LinkedIn show a screenshot of themselves, served as a 1200x630 png", async ({
   request,
 }) => {

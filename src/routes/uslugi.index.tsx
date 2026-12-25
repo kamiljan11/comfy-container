@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useLang } from "../hooks/useLang";
+import { type Lang } from "../i18n";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { SERVICES } from "../data/services";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /** Index of the service pages — "Wszystkie usługi" in the header's Usługi menu. */
 
@@ -25,25 +27,40 @@ const COPY = {
   },
 } as const;
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string }> = {
+  pl: {
+    title: "Usługi: automatyzacja, AI i systemy dla firm | Kamil Jan",
+    description:
+      "Systemy wewnętrzne, automatyzacja procesów, AI w procesach, integracje, doradztwo i wdrożenia. Co buduję, gdzie kończy się sens i kiedy odradzam wdrożenie.",
+  },
+  en: {
+    title: "Services: automation, AI and systems for companies | Kamil Jan",
+    description:
+      "Internal systems, process automation, AI in your process, integrations, advisory and rollouts. What I build, where it stops making sense and when I advise against it.",
+  },
+};
+
 export const Route = createFileRoute("/uslugi/")({
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Usługi: automatyzacja, AI i systemy dla firm | Kamil Jan",
-        description:
-          "Systemy wewnętrzne, automatyzacja procesów, AI w procesach, integracje, doradztwo i wdrożenia. Co buduję, gdzie kończy się sens i kiedy odradzam wdrożenie.",
-        url: "https://kamiljan.com/uslugi",
-        image: "https://kamiljan.com/og/uslugi.jpg",
-        locale: "pl_PL",
-      }),
-    ],
-    links: [{ rel: "canonical", href: "https://kamiljan.com/uslugi" }],
-  }),
+  head: ({ match }) => {
+    const lang = ssrLangFor("/uslugi", match.search);
+    return {
+      meta: [
+        ...pageMeta({
+          ...META[lang],
+          url: "https://kamiljan.com/uslugi",
+          image: "https://kamiljan.com/og/uslugi.jpg",
+          locale: OG_LOCALE[lang],
+        }),
+      ],
+      links: [{ rel: "canonical", href: "https://kamiljan.com/uslugi" }],
+    };
+  },
   component: ServicesIndex,
 });
 
 function ServicesIndex() {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const c = COPY[lang];
   const list = SERVICES[lang];
 

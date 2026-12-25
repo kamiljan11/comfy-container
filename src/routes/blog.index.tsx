@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
-import { useLang } from "../hooks/useLang";
+import { ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { loadPostCards } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
 import { coverSrc } from "../lib/postPictures";
-import { pageMeta } from "../lib/seo";
+import { OG_LOCALE, pageMeta } from "../lib/seo";
 import type { PostCard } from "../server/blog.server";
 
 /**
@@ -13,20 +14,35 @@ import type { PostCard } from "../server/blog.server";
  * list on its day.
  */
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string }> = {
+  pl: {
+    title: "Blog: automatyzacja i AI w praktyce | Kamil Jan",
+    description:
+      "Wpisy o tym, co buduję z AI: narzędzia, które zbudowałem, wdrożenia, którymi mogę się podzielić, i rzeczy, których się przy tym nauczyłem.",
+  },
+  en: {
+    title: "Blog: automation and AI in practice | Kamil Jan",
+    description:
+      "Posts about what I build with AI: tools I have made, rollouts I can share, and what I learned on the way.",
+  },
+};
+
 export const Route = createFileRoute("/blog/")({
   loader: () => loadPostCards(),
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Blog: automatyzacja i AI w praktyce | Kamil Jan",
-        description:
-          "Wpisy o tym, co buduję z AI: narzędzia, które sam napisałem, wdrożenia, którymi mogę się podzielić, i rzeczy, których się przy tym nauczyłem.",
-        url: "https://kamiljan.com/blog",
-        locale: "pl_PL",
-      }),
-    ],
-    links: [{ rel: "canonical", href: "https://kamiljan.com/blog" }],
-  }),
+  head: ({ match }) => {
+    const lang = ssrLangFor("/blog", match.search);
+    return {
+      meta: [
+        ...pageMeta({
+          ...META[lang],
+          url: "https://kamiljan.com/blog",
+          locale: OG_LOCALE[lang],
+        }),
+      ],
+      links: [{ rel: "canonical", href: "https://kamiljan.com/blog" }],
+    };
+  },
   component: BlogPage,
 });
 
@@ -118,7 +134,7 @@ function BlogCard({ post: p, lang, eager }: { post: PostCard; lang: Lang; eager:
 }
 
 function BlogPage() {
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const c = COPY[lang];
   const posts = Route.useLoaderData();
   return (

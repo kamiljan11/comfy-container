@@ -32,11 +32,12 @@ export function resolveLang(search: string, saved: string | null, browser: strin
 
 /** Pure: what the server renders on a given path. Polish-first pages are the
  *  ones with Polish slugs and Polish meta. Exported for tests.
- *  The books are English and get links from abroad: there the language in the
- *  address counts on the server already, and a chapter without one is English,
- *  like its title and meta. */
+ *  The language in the address (?lang=en) counts on the server already, so a
+ *  shared English link has an English title and text. Not on /kurs and
+ *  /slowniczek: the course is only in Polish, the dictionary has its own rule.
+ *  A chapter of the books without a language is English, like its title. */
 export function ssrLangFor(pathname: string, search?: { lang?: unknown }): Lang {
-  if (/^\/ksiazki(\/|$)/.test(pathname)) {
+  if (/^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci)(\/|$)/.test(pathname)) {
     if (search?.lang === "en" || search?.lang === "pl") return search.lang;
     if (/^\/ksiazki\/./.test(pathname)) return "en";
   }

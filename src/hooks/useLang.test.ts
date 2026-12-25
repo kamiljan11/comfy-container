@@ -56,12 +56,30 @@ describe("ssrLangFor", () => {
     }
   });
 
-  it("takes the language in the address on the pages of the books, and only there", () => {
+  it("takes the language in the address, so a shared English link has an English title", () => {
+    for (const p of [
+      "/uslugi",
+      "/uslugi/integracje",
+      "/obszary",
+      "/kontakt",
+      "/o-mnie",
+      "/blog",
+      "/blog/claude-autoshutdown",
+      "/polityka-prywatnosci",
+    ]) {
+      expect(ssrLangFor(p, { lang: "en" }), p).toBe("en");
+      expect(ssrLangFor(p, { lang: "de" }), p).toBe("pl");
+    }
+    // the course exists only in Polish, the dictionary switches in the browser (ADR 0014)
+    expect(ssrLangFor("/kurs", { lang: "en" })).toBe("pl");
+    expect(ssrLangFor("/slowniczek/rag", { lang: "en" })).toBe("pl");
+  });
+
+  it("does so on the pages of the books, where a chapter without a language is English", () => {
     expect(ssrLangFor("/ksiazki", { lang: "en" })).toBe("en");
     expect(ssrLangFor("/ksiazki", { lang: "de" })).toBe("pl");
     expect(ssrLangFor("/ksiazki/short/x", { lang: "pl" })).toBe("pl");
     expect(ssrLangFor("/ksiazki/short/x", {})).toBe("en");
     expect(ssrLangFor("/ksiazki/")).toBe("pl");
-    expect(ssrLangFor("/uslugi", { lang: "en" })).toBe("pl");
   });
 });
