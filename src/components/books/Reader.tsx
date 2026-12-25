@@ -304,7 +304,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         close={t.close}
         onClose={closed("more")}
       >
-        {more && (
+        {more && sheet === "more" && (
           <more.MorePanel
             book={book}
             t={t}
@@ -335,7 +335,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         close={t.close}
         onClose={closed("notes")}
       >
-        {list && (
+        {list && sheet === "notes" && (
           <list.NotesPanel
             book={book}
             open={open}
