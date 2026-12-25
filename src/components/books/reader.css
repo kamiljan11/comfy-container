@@ -89,6 +89,7 @@ html:has(.rd)::view-transition-new(*) {
      pixels, usePages.ts reads them */
   --rd-bar: 96px;
   --rd-steps: 52px;
+  --rd-pic: 78svh;
   /* the contents beside the text: with large letters it must leave the text its room */
   --rd-side-w: min(19rem, 26vw);
   /* night ground of openers: the same in every theme, like the plates in the printed book */
@@ -798,10 +799,9 @@ html:has(.rd)::view-transition-new(*) {
 
 .rd-figure img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  /* as wide as its own size, the column and the highest it may stand allow */
+  width: min(100%, var(--pic-w, 9999) * 1px, var(--rd-pic) * var(--pic-r, 1));
   height: auto;
-  max-height: 78svh;
   margin: 0 auto;
 }
 .rd-figure figcaption {
@@ -1412,9 +1412,9 @@ html:has(.rd[data-paged]) {
 .rd[data-paged] .rd-after {
   display: none;
 }
-.rd[data-paged] .rd-figure img {
-  /* room for a heading above it and a caption below */
-  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.68);
+.rd[data-paged] {
+  /* the highest picture: with room for a heading above it and a caption below */
+  --rd-pic: calc((100dvh - 48px - var(--rd-bar)) * 0.68);
 }
 .rd[data-paged] .rd-plate {
   max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.6);

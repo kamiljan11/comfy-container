@@ -90,10 +90,7 @@ export function usePages({
   const leaves = useCallback((el: HTMLElement, chapter: HTMLElement): Leaf[] => {
     const id = chapter.dataset.chapter ?? "";
     let found = cut.current.get(id);
-    if (!found) {
-      cut.current.set(id, (found = leavesOf(chapter, roomOf(el) - AIR)));
-      heights.current.set(id, articleHeight(chapter));
-    }
+    if (!found) cut.current.set(id, (found = leavesOf(chapter, roomOf(el) - AIR)));
     return found;
   }, []);
 
@@ -116,6 +113,11 @@ export function usePages({
   const show = useCallback(
     (el: HTMLElement, chapter: HTMLElement, index: number, keep = false) => {
       const all = leaves(el, chapter);
+      // the height of every chapter, also of one not cut yet: a picture that comes later moves the page too
+      for (const c of el.querySelectorAll<HTMLElement>(".rd-chapter")) {
+        const id = c.dataset.chapter ?? "";
+        if (!heights.current.has(id)) heights.current.set(id, articleHeight(c));
+      }
       const i = Math.min(Math.max(0, index), all.length - 1);
       const { from, to } = all[i];
       const head = TOP + (i > 0 ? AIR : 0);
@@ -127,11 +129,12 @@ export function usePages({
       if (!keep) drop(chapter);
       // what the covers need (reader.css): the first and the last line of the page, and whether they lie on night
       const opener = chapter.querySelector<HTMLElement>(".rd-open")?.offsetHeight ?? 0;
-      const edge = head + to - from;
+      // of the last page a hair less: the next chapter begins there, on night
+      const edge = head + to - from - (i === all.length - 1 ? 1 : 0);
       // on the covers themselves: a value on the root would style the whole text anew with every page
       const [over, under] = el.querySelectorAll<HTMLElement>(".rd-over");
       if (over && under) {
-        over.style.height = `${head - 2}px`;
+        over.style.height = `${i > 0 ? head - 2 : head}px`;
         over.toggleAttribute("data-night", from < opener - 1);
         under.style.top = `${edge}px`;
         under.toggleAttribute("data-night", to <= opener + 1);

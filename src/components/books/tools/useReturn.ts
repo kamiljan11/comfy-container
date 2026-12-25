@@ -20,6 +20,10 @@ const subscribe = (fn: () => void) => {
 
 /** Somebody at the very top of a chapter was not reading yet. */
 const READING_PX = 200;
+function isReading(root: HTMLElement): boolean {
+  const top = root.querySelector("[data-here]")?.getBoundingClientRect().top ?? 0;
+  return top < -READING_PX;
+}
 
 /** "Back to where you were reading", after a link into another chapter, a found word or a heading. The next
  *  and the previous chapter are the way of reading itself and leave nothing to go back to. */
@@ -36,9 +40,11 @@ export function useReturn(root: RefObject<HTMLElement | null>) {
       if (!link || !root.current?.contains(link)) return;
       if (/^(next|prev)$/.test(link.rel)) return set(null);
       const url = new URL(link.href);
-      const looksUp = /^\/ksiazki\/[a-z]+\/[a-z0-9-]+$/.test(url.pathname);
+      // a heading of this chapter is where one goes on reading; a found word may stand anywhere
+      const elsewhere = url.pathname !== window.location.pathname || !!link.closest(".rd-hits");
+      const looksUp = /^\/ksiazki\/[a-z]+\/[a-z0-9-]+$/.test(url.pathname) && elsewhere;
       // the first place counts: from one looked-up word to the next one is still away from it
-      if (looksUp && from === null && window.scrollY > READING_PX)
+      if (looksUp && from === null && isReading(root.current))
         set(router.latestLocation.state.__TSR_index);
     };
     const off = router.subscribe("onRendered", ({ toLocation }) => {

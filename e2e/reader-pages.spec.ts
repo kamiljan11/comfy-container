@@ -366,6 +366,29 @@ test.describe("on a computer", () => {
   });
 });
 
+test("a picture has its room before it comes, so nothing below it moves", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  let release = () => {};
+  const gate = new Promise<void>((go) => (release = go));
+  await page.route(/\/books\/(web|plates)\//, async (r) => {
+    await gate;
+    await r.continue();
+  });
+  await page.goto(`${OPENING}?lang=pl`, { waitUntil: "commit" });
+  await expect(page.locator(".rd[data-paged]")).toBeVisible();
+  await page.waitForTimeout(500);
+  const heights = () =>
+    page
+      .locator("[data-here] .rd-body img")
+      .evaluateAll((all) => all.map((i) => Math.round(i.clientHeight)));
+  const before = await heights();
+  expect(before.length).toBeGreaterThan(2);
+  for (const h of before) expect(h).toBeGreaterThan(50);
+  release();
+  await page.waitForLoadState("networkidle");
+  expect(await heights()).toEqual(before);
+});
+
 test("without JavaScript the text scrolls as before", async ({ browser }) => {
   const context = await newBoundedContext(browser, { javaScriptEnabled: false, viewport: PHONE });
   const page = await context.newPage();
@@ -536,6 +559,12 @@ test("the first visit is told how pages turn, and a chapter opened by a link ope
     await page.waitForTimeout(1200);
     expect(await where(page)).toMatchObject({ now: 1, id: path.split("/").at(-1) });
     await expect(page.locator("[data-here] h1")).toBeInViewport();
+  }
+  // the pages of the chapter before are full of pictures, which come late
+  await page.locator('.rd-bar a[rel="prev"]').click();
+  for (const wait of [300, 1500, 1500]) {
+    await page.waitForTimeout(wait);
+    expect(await where(page)).toMatchObject({ now: 1, id: "what-is-the-essence-of-suffering" });
   }
   const hint = page.locator(".rd-hint");
   await expect(hint).toContainText("Strony przewracasz strzałkami");
