@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { pageName, READER_COPY } from "../../lib/reader/copy";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
-import { EARLY_SCRIPT, LOOK_SCRIPT } from "../../lib/reader/storage";
-import { blockClass, headingLevel } from "../../lib/reader/pages";
-import { AfterBook } from "./AfterBook";
+import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
+import { blockClass, headingLevel, nameLinks } from "../../lib/reader/pages";
+import { AfterBook, SmallPrint } from "./AfterBook";
+import { NameLinks } from "./NameLinks";
 import { BlockView } from "./BlockView";
 import { Contents } from "./Contents";
 import { LookSettings } from "./LookSettings";
@@ -16,7 +17,7 @@ import { useArrival } from "./arrival";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useKeptBook } from "./useKeptBook";
-import { useLook, useReading } from "./useReading";
+import { shownSize, useLook, useReading } from "./useReading";
 import { useSteadyLinks } from "./useSteadyLinks";
 
 /** One chapter to read: a page that scrolls, tools at the thumb, nothing that turns by accident.
@@ -35,6 +36,11 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   );
   const [sheet, setSheet] = useState<"contents" | "look" | null>(null);
   const closeSheet = () => setSheet(null);
+  const [shown, setShown] = useState<number>();
+  useEffect(() => {
+    // measured when the panel opens and after every change of size
+    if (sheet === "look" && body.current) setShown(shownSize(body.current, SIZE_STEPS[prefs.size]));
+  }, [sheet, prefs]);
   const at = book.pages.findIndex((p) => p.id === page.id);
   const previous = book.pages[at - 1];
   const next = book.pages[at + 1];
@@ -66,6 +72,34 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     setSheet("contents");
   };
 
+  const back = page.kind === "back";
+  const text = (
+    <div
+      className={back ? "rd-body rd-print" : "rd-body"}
+      id="text"
+      tabIndex={-1}
+      lang="en"
+      ref={body}
+    >
+      <NameLinks.Provider value={nameLinks(book.key, page.id)}>
+        {page.blocks.map((b, i) => (
+          <div className={`rd-b rd-b-${blockClass(b)}`} id={`b${i + 1}`} key={i}>
+            {back && b.kind === "p" ? (
+              <SmallPrint text={b.text} />
+            ) : (
+              <BlockView
+                block={b}
+                book={book.key}
+                level={headingLevel(page.blocks, i)}
+                id={`b${i + 1}`}
+              />
+            )}
+          </div>
+        ))}
+      </NameLinks.Provider>
+    </div>
+  );
+
   return (
     <div
       className="rd"
@@ -89,19 +123,13 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       <main onClick={onTap}>
         <article>
           <Opener page={page} book={book.key} t={t} />
-          <div className="rd-body" id="text" tabIndex={-1} lang="en" ref={body}>
-            {page.blocks.map((b, i) => (
-              <div className={`rd-b rd-b-${blockClass(b)}`} id={`b${i + 1}`} key={i}>
-                <BlockView
-                  block={b}
-                  book={book.key}
-                  level={headingLevel(page.blocks, i)}
-                  id={`b${i + 1}`}
-                />
-              </div>
-            ))}
-          </div>
-          {page.kind === "back" && <AfterBook book={book} page={page} />}
+          {back ? (
+            <AfterBook book={book} page={page} t={t}>
+              {text}
+            </AfterBook>
+          ) : (
+            text
+          )}
         </article>
         <nav className="rd-after" aria-label={t.end}>
           {next && (
@@ -188,7 +216,13 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         close={t.close}
         onClose={closeSheet}
       >
-        <LookSettings t={t} prefs={prefs} onChange={setPrefs} onLanguage={toggleLang} />
+        <LookSettings
+          t={t}
+          prefs={prefs}
+          shown={shown}
+          onChange={setPrefs}
+          onLanguage={toggleLang}
+        />
       </Sheet>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { Lang } from "../../i18n";
-import type { PageInfo } from "./pages";
+import type { BookKey, PageInfo } from "./pages";
 
 /** Words of the reader's own interface. The book itself is English and never passes through here. */
 export interface ReaderCopy {
@@ -13,7 +13,17 @@ export interface ReaderCopy {
   chapter: (n: number) => string;
   part: (n: number) => string;
   front: string;
+  /** Name of the last page: what is there. */
   back: string;
+  /** Above that name, where a chapter has its number. */
+  endMark: string;
+  /** The panel on top of the last page. Ours, not the author's: no "I", no selling. */
+  endTitle: string;
+  endLead: string;
+  /** Name and one line for each next step; the other book by the key of that book. */
+  endOther: Record<BookKey, [string, string]>;
+  endExercises: [string, string];
+  endShare: [string, string];
   minutes: (n: number) => string;
   left: (n: number) => string;
   ofBook: (percent: number) => string;
@@ -53,6 +63,10 @@ export interface ReaderCopy {
   searchFor: string;
   found: (n: number) => string;
   searchFailed: string;
+  /** One letter was typed: why nothing comes. */
+  searchShort: string;
+  /** Beside the chapter's name, when the words stand with its drawing at the head of the chapter. */
+  atHead: string;
   /** The answer to a tap the net could not serve. */
   noNet: string;
   opening: string;
@@ -87,7 +101,19 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     chapter: (n) => `Chapter ${n}`,
     part: (n) => `Part ${PARTS_EN[n - 1] ?? n}`,
     front: "Opening pages",
-    back: "After the last chapter",
+    back: "Exercises, sources, about this edition",
+    endMark: "End of the book",
+    endTitle: "What next?",
+    endLead: "Nothing more is needed. If you feel like it, here are four quiet steps.",
+    endOther: {
+      full: [
+        "The complete guidebook",
+        "the same subjects in depth, with more exercises and examples",
+      ],
+      short: ["The short version", "the main ideas in about an hour, good for coming back to them"],
+    },
+    endExercises: ["The list of exercises", "pick one and begin tomorrow"],
+    endShare: ["The page of both books", "the address to pass on: kamiljan.com/ksiazki"],
     minutes: (n) => `${n} min`,
     left: (n) => `${n} min left in this chapter`,
     ofBook: (p) => `${p}% of the book`,
@@ -124,6 +150,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     search: "Search",
     searchFor: "Find a word in the book",
     searchFailed: "The search did not answer. Try again in a moment.",
+    searchShort: "Type at least two letters.",
+    atHead: "at the head of the chapter",
     noNet:
       "No connection. Nothing is lost: read on here, or wait, and the page opens when the net is back.",
     opening: "Opening…",
@@ -151,7 +179,16 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     chapter: (n) => `Rozdział ${n}`,
     part: (n) => `Część ${PARTS_PL[n - 1] ?? n}`,
     front: "Strony początkowe",
-    back: "Po ostatnim rozdziale",
+    back: "Ćwiczenia, źródła, o wydaniu",
+    endMark: "Koniec książki",
+    endTitle: "Co dalej?",
+    endLead: "Nic więcej nie trzeba. Jeśli masz ochotę, tu są cztery spokojne kroki.",
+    endOther: {
+      full: ["Pełny przewodnik", "te same tematy szerzej, z większą liczbą ćwiczeń i przykładów"],
+      short: ["Wersja skrócona", "najważniejsze myśli w około godzinę, dobra, żeby do nich wracać"],
+    },
+    endExercises: ["Lista ćwiczeń", "wybierz jedno i zacznij jutro"],
+    endShare: ["Strona obu książek", "adres, który można podać dalej: kamiljan.com/ksiazki"],
     minutes: (n) => `${n} min`,
     left: (n) => `${n} min do końca rozdziału`,
     ofBook: (p) => `${p}% książki`,
@@ -189,6 +226,8 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     search: "Szukaj",
     searchFor: "Znajdź słowo w książce (po angielsku)",
     searchFailed: "Wyszukiwanie nie odpowiedziało. Spróbuj za chwilę.",
+    searchShort: "Wpisz co najmniej dwie litery.",
+    atHead: "na początku rozdziału",
     noNet:
       "Brak internetu. Nic nie zginęło: czytaj dalej tutaj albo poczekaj, a strona otworzy się, gdy sieć wróci.",
     opening: "Otwieram…",

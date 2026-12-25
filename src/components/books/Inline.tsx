@@ -1,6 +1,7 @@
-import { Fragment } from "react";
-import { linkAddresses, parseInline, type InlineNode } from "../../lib/reader/inline";
+import { Fragment, useContext } from "react";
+import { linkAddresses, linkNames, parseInline, type InlineNode } from "../../lib/reader/inline";
 import { Mark } from "./Mark";
+import { NameLinks } from "./NameLinks";
 
 /** "Practical/Pragmatic" may break after the stroke; no letter and no hyphen is added. */
 export function Breakable({ text }: { text: string }) {
@@ -38,6 +39,8 @@ export function Inline({
   heading?: boolean;
   inLink?: boolean;
 }) {
+  const names = useContext(NameLinks);
   const parsed = parseInline(text);
-  return <>{nodes(inLink ? parsed : linkAddresses(parsed), heading)}</>;
+  const linked = inLink ? parsed : linkAddresses(parsed);
+  return <>{nodes(inLink || heading ? linked : linkNames(linked, names), heading)}</>;
 }

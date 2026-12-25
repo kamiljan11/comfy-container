@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadingMark, linkAddresses, parseInline } from "./inline";
+import { leadingMark, linkAddresses, linkNames, parseInline } from "./inline";
 
 const text = (t: string) => ({ kind: "text", text: t });
 
@@ -83,5 +83,27 @@ describe("linkAddresses", () => {
   it("leaves a link of the author alone", () => {
     const link = parseInline("[a@b.is](mailto:a@b.is)");
     expect(linkAddresses(link)).toEqual(link);
+  });
+});
+
+describe("a name made a link", () => {
+  const names = [{ name: "DMT", href: "/ksiazki/short/activation-sessions#b3" }];
+  it("changes no word, and takes the name only where it stands alone", () => {
+    const out = linkNames(parseInline("two rounds of **DMT** breathing, not DMTx or aDMT"), names);
+    expect(out).toEqual([
+      { kind: "text", text: "two rounds of " },
+      {
+        kind: "strong",
+        children: [
+          { kind: "link", href: names[0].href, children: [{ kind: "text", text: "DMT" }] },
+        ],
+      },
+      { kind: "text", text: " breathing, not DMTx or aDMT" },
+    ]);
+  });
+  it("leaves a link of the author alone, and a text without the name as it is", () => {
+    const link = parseInline("[DMT](https://example.com) and breath");
+    expect(linkNames(link, names)).toEqual(link);
+    expect(linkNames(link, [])).toEqual(link);
   });
 });

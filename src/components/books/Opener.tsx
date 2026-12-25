@@ -53,6 +53,7 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
         />
       )}
       {page.number !== null && <p className="rd-num">{t.chapter(page.number)}</p>}
+      {page.kind === "back" && <p className="rd-num">{t.endMark}</p>}
       <h1 className="rd-title" lang={page.kind === "chapter" ? "en" : undefined}>
         <Breakable text={pageName(page, t)} />
       </h1>

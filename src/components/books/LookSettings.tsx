@@ -14,11 +14,15 @@ const LAST = SIZE_STEPS.length - 1;
 export function LookSettings({
   t,
   prefs,
+  shown,
   onChange,
   onLanguage,
 }: {
   t: ReaderCopy;
   prefs: Prefs;
+  /** Size of the text as it stands on this screen, 1 = normal; a narrow screen holds the largest steps
+   *  back, and the number says what the reader gets. */
+  shown?: number;
   onChange: (p: Prefs) => void;
   onLanguage: () => void;
 }) {
@@ -37,7 +41,7 @@ export function LookSettings({
         </button>
         <output>
           {t.sizeNow(
-            Math.round(SIZE_STEPS[prefs.size] * 100),
+            Math.round((shown ?? SIZE_STEPS[prefs.size]) * 100),
             prefs.size === 0 ? "first" : prefs.size === LAST ? "last" : undefined,
           )}
         </output>

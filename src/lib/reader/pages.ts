@@ -9,6 +9,7 @@ import {
 } from "../books/model.ts";
 import { exercises, headings, type ExerciseGroup, type Place } from "../books/matter.ts";
 import { editionLines } from "./imprint.ts";
+import type { NameLink } from "./inline.ts";
 
 /** A heading inside a page, for the contents. */
 export interface Section {
@@ -64,6 +65,15 @@ export const CREDITS_TITLE = "Picture credits";
 export const EXERCISES = { title: "Exercises", hash: "exercises" };
 export const CREDITS = { title: CREDITS_TITLE, hash: "credits" };
 export const EDITION = { title: "About this edition", hash: "edition" };
+/** The author's disclaimer is the text of the last page: its first block. */
+export const DISCLAIMER = { title: "Disclaimer", hash: "b1" };
+
+/** A long paragraph of small print, sentence by sentence, so that it can be read. Every word and sign
+ *  stays; only the breaks are new. */
+export const sentences = (text: Inline): Inline[] => text.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+
+/** A sentence that is only a name in capitals ("DISCLAIMER."): the heading of what follows. */
+export const isCapsName = (sentence: Inline): boolean => /^[\p{Lu} ]{3,}\.?$/u.test(sentence);
 
 export type BookKey = Book["key"];
 
@@ -109,9 +119,10 @@ export function readerPages(book: Book, plates: Plates = {}): ReaderPage[] {
       ...(sources.length ? { sources } : {}),
       ...(tasks.length ? { exercises: tasks } : {}),
       edition: editionLines(book, sources.length > 0),
+      // what one can do comes before the small print
       sections: [
-        { title: "Disclaimer", hash: "b1" },
         ...(tasks.length ? [EXERCISES] : []),
+        DISCLAIMER,
         ...(sources.length ? [CREDITS] : []),
         EDITION,
       ],
@@ -160,6 +171,23 @@ export function bookShare(pages: PageInfo[], id: string, within: number): number
 
 /** The edition a link with `to` points at: always the other one. */
 export const otherBook = (key: BookKey): BookKey => (key === "short" ? "full" : "short");
+
+/** Short names that a chapter uses before it says what they mean, and the session that explains them
+ *  (`to`: its chapter, `block`: its 1-based block there). */
+const NAMES: Record<BookKey, Record<string, { name: string; to: string; block: number }[]>> = {
+  // step 4 of the morning practice: "two rounds of DMT breathing"; the name stands only in chapter 11
+  short: {
+    "develop-formal-spiritual-practice": [{ name: "DMT", to: "activation-sessions", block: 3 }],
+  },
+  full: {},
+};
+
+/** The names of page `id` that the reader makes links (inline.ts, linkNames). */
+export const nameLinks = (book: BookKey, id: string): NameLink[] =>
+  (NAMES[book][id] ?? []).map((n) => ({
+    name: n.name,
+    href: `/ksiazki/${book}/${n.to}#b${n.block}`,
+  }));
 
 /** Drawing without words, made for a phone by scripts/books/plates/build.mjs. */
 export const plateSrc = (id: string) => `/books/plates/${id}-phone.svg`;
@@ -281,17 +309,35 @@ export function bookOfFile(href: string): BookKey | null {
 export const blockClass = (b: Block): string =>
   b.kind === "list" ? `list rd-b-${b.role}` : b.kind;
 
+/** The one line under a list item that is ours, not the author's: it sends to the warning below the list
+ *  (READ_NOTE in scripts/books/slips.ts). Every other `note` is the author's text going on. */
+export const EDITORS_NOTE = "Please read the note below this list first.";
+export const isEditorsNote = (note: Inline): boolean => note === EDITORS_NOTE;
+
+/** Whether the words above a list are a sentence that leads into it ("Here are some practical
+ *  methods:") and no name ("Tips for Making It a Habit:"). The author writes names with capitals. */
+export function isLeadIn(title: Inline): boolean {
+  const words = plainText(title)
+    .split(/\s+/)
+    .slice(1)
+    .filter((w) => /^\p{L}{3,}/u.test(w));
+  const small = words.filter((w) => w[0] === w[0].toLowerCase()).length;
+  return small > words.length - small;
+}
+
 const HAS_HEADING = new Set<Block["kind"]>(["idea", "practice", "faq"]);
 
+const hasName = (b: Block): boolean => b.kind === "list" && !!b.title && !isLeadIn(b.title);
+
 const isSecondLevel = (b: Block): boolean =>
-  b.kind === "h" ? b.level === 2 : b.kind === "list" ? !!b.title : HAS_HEADING.has(b.kind);
+  b.kind === "h" ? b.level === 2 : b.kind === "list" ? hasName(b) : HAS_HEADING.has(b.kind);
 
 /** Level a heading gets on the page. The model marks some small headings (3) that stand directly under
  *  the chapter's title (1), and the entries of a long list are headings too; they keep their small look, but a screen reader must not miss a level. */
 export function headingLevel(blocks: Block[], index: number): 2 | 3 {
   const b = blocks[index];
   const entries = b.kind === "list" && b.entries;
-  if (entries && b.title) return 3;
+  if (entries && hasName(b)) return 3;
   if (!entries && (b.kind !== "h" || b.level === 2)) return 2;
   return blocks.slice(0, index).some(isSecondLevel) ? 3 : 2;
 }

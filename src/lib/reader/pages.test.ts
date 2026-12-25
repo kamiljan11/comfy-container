@@ -3,6 +3,7 @@ import full from "../../data/books/full.json";
 import plates from "../../data/books/plates.json";
 import short from "../../data/books/short.json";
 import { blockStrings, plainText, type Block, type Book } from "../books/model";
+import { READ_NOTE } from "../../../scripts/books/slips.ts";
 import figures from "./figures.json";
 import {
   bookOfFile,
@@ -11,14 +12,145 @@ import {
   findPlaces,
   hashOf,
   headingLevel,
+  EDITORS_NOTE,
+  isCapsName,
+  isEditorsNote,
+  isLeadIn,
   minutes,
+  nameLinks,
   pageSummary,
   readerPages,
   readsOn,
+  sentences,
   type Plates,
 } from "./pages";
 
 const p = (text: string): Block => ({ kind: "p", text });
+
+/** Every list of a book, also those inside a session. */
+const listsOf = (book: Book) =>
+  [...book.front, ...book.chapters.flatMap((c) => c.blocks), ...book.back]
+    .flatMap((b) => (b.kind === "practice" ? b.blocks : [b]))
+    .filter((b) => b.kind === "list");
+
+describe("grey is only for the line of the edition", () => {
+  it("is the line the model builder adds", () => {
+    expect(EDITORS_NOTE).toBe(READ_NOTE);
+  });
+
+  it("tells the edition's line from the author's text in every list of both books", () => {
+    const notes = [short, full].flatMap((b) =>
+      listsOf(b as Book).flatMap((l) => l.items.flatMap((i) => (i.note ? [i.note] : []))),
+    );
+    const ours = notes.filter(isEditorsNote);
+    const authors = notes.filter((n) => !isEditorsNote(n));
+    // one in the short book, five in the full one: each sends to a warning under its list
+    expect(ours).toHaveLength(6);
+    // the author's own lines that go on under an entry: the questions of the Holy 5 and the closing
+    // line of the weekly challenge (full ch. 15), the second meal of dinner and supper (full ch. 17)
+    expect(authors.map((n) => n.slice(0, 28))).toEqual([
+      "“What thoughts are here righ",
+      "“Are these thoughts helping ",
+      "“Are my actions today helpin",
+      "“What am I feeling right now",
+      "“Is this emotion guiding me ",
+      "“What is my body asking for ",
+      "After completing a week, shi",
+      "Option 2: occasional salmon ",
+      "Option 2: steamed broccoli w",
+    ]);
+    // none of them looks like a line of ours
+    for (const n of authors) expect(n).not.toMatch(/note below/i);
+  });
+});
+
+describe("words above a list", () => {
+  it("tells a sentence that leads in from a name", () => {
+    const titles = [short, full].flatMap((b) =>
+      listsOf(b as Book).flatMap((l) => (l.title ? [plainText(l.title)] : [])),
+    );
+    expect([...new Set(titles.filter(isLeadIn))]).toEqual([
+      "A well-rounded spiritual practice may combine any of the elements:",
+      "Micro-awareness weaves together three core capacities:",
+      "Here are themes to explore during your reflection sessions:",
+      "There’s no single path. There are many doorways. Here are just a few ways to turn toward the subtle:",
+      "Below are some ways you can contribute:",
+      "Here is the list:",
+      "Here are some supportive ways to integrate a peak experience:",
+      "Let’s now explore practical methods that support our primary directions:",
+      "You are already engaged in developing the evolutionary mindset. Here are ways you can further support it:",
+      "List of highly vibrational spiritual virtues:",
+      "Here’s how to implement it step-by-step:",
+      "When practiced consistently, deep reflection offers transformative benefits:",
+      "Here are some practical methods:",
+      "You can get inspired and develop your own conscious lifestyle by reading more about:",
+      "Things that you can do:",
+      "Things you can do:",
+    ]);
+    for (const name of [
+      "Reflection:",
+      "Tips:",
+      "Morning and Evening:",
+      "A Weekly Practice Flow:",
+      "Tips for Making It a Habit:",
+      "Micro-definitions of the Evolution of Consciousness:",
+      "You Will Find Here:",
+      "My Favourite Diet – Routine:",
+      "[[think]] Visualizing the Cosmic Journey of Consciousness:",
+    ])
+      expect(isLeadIn(name), name).toBe(false);
+  });
+
+  it("is no heading when it leads in, so the next small heading does not skip a level", () => {
+    const blocks: Block[] = [
+      { kind: "list", role: "plain", title: "Here are some practical methods:", items: [] },
+      { kind: "h", level: 3, text: "Small" },
+    ];
+    expect(headingLevel(blocks, 1)).toBe(2);
+    blocks[0] = { kind: "list", role: "plain", title: "Key Principles:", items: [] };
+    expect(headingLevel(blocks, 1)).toBe(3);
+  });
+});
+
+describe("a short name that the chapter does not explain", () => {
+  it("leads to the session that does, and stands once in its chapter", () => {
+    const links = nameLinks("short", "develop-formal-spiritual-practice");
+    expect(links).toEqual([{ name: "DMT", href: "/ksiazki/short/activation-sessions#b3" }]);
+    const chapters = (short as Book).chapters;
+    const session = chapters.find((c) => c.id === "activation-sessions")!.blocks[2];
+    expect(session.kind === "practice" && session.title).toBe("Dynamic Meditation Practice DMT");
+    const text = chapters
+      .find((c) => c.id === "develop-formal-spiritual-practice")!
+      .blocks.flatMap(blockStrings)
+      .join(" ");
+    expect(text.match(/\bDMT\b/g)).toHaveLength(1);
+    expect(nameLinks("full", "develop-formal-spiritual-practice")).toEqual([]);
+    expect(nameLinks("short", "what-is-spirituality")).toEqual([]);
+  });
+});
+
+describe("the small print, one sentence a line", () => {
+  it.each(["short", "full"] as const)("keeps every sign of the %s disclaimer", (key) => {
+    const back = ({ short, full }[key] as Book).back;
+    expect(back.length).toBeGreaterThan(0);
+    for (const b of back) {
+      if (b.kind !== "p") continue;
+      const parts = sentences(b.text);
+      expect(parts.join(" ")).toBe(b.text);
+      expect(parts.length).toBeGreaterThan(4);
+      for (const s of parts) expect(s.split(" ").length).toBeLessThan(60);
+    }
+    const first = back[0];
+    expect(first.kind === "p" && sentences(first.text)[0]).toBe("DISCLAIMER.");
+  });
+
+  it("knows a name in capitals from a sentence", () => {
+    expect(isCapsName("DISCLAIMER.")).toBe(true);
+    expect(isCapsName("The content provided in this book is offered for education.")).toBe(false);
+    expect(isCapsName("OK")).toBe(false);
+  });
+});
+
 const BOOK: Book = {
   key: "short",
   title: "T",
@@ -216,9 +348,10 @@ describe.each([
       expect(b, `${id}#${hash}`).toBeDefined();
       if (item) expect(b?.kind === "list" && b.entries && b.items[Number(item) - 1]).toBeTruthy();
     }
+    // what there is to do stands before the small print
     expect(last.sections?.map((s) => s.title)).toEqual([
-      "Disclaimer",
       "Exercises",
+      "Disclaimer",
       "Picture credits",
       "About this edition",
     ]);
