@@ -24,23 +24,34 @@ export function Search({
   const [error, setError] = useState(false);
   /** Asked with one letter: a line says why nothing comes. */
   const [short, setShort] = useState(false);
+  /** A slow net: a line says that the book is being searched. */
+  const [busy, setBusy] = useState(false);
+  /** Counts the questions; an answer to an earlier one, or to words changed since, is dropped. */
+  const asked = useRef(0);
   const list = useRef<HTMLDivElement>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    const mine = ++asked.current;
     setError(false);
+    setBusy(false);
     if (q.trim().length < 2) {
       setShort(q.trim().length > 0);
       return setFound(null);
     }
+    setBusy(true);
     try {
-      setFound({ q, hits: await searchHeld(book.key, q) });
+      const hits = await searchHeld(book.key, q);
+      if (mine !== asked.current) return;
+      setFound({ q, hits });
       list.current?.scrollTo(0, 0);
     } catch (err) {
       console.error("[reader] search failed", err);
+      if (mine !== asked.current) return;
       setFound(null);
       setError(true);
     }
+    setBusy(false);
   }
 
   return (
@@ -53,6 +64,8 @@ export function Search({
             onChange={(e) => {
               setQ(e.target.value);
               setShort(false);
+              setBusy(false);
+              asked.current++;
               if (!e.target.value) setFound(null);
             }}
             placeholder={t.searchFor}
@@ -63,7 +76,15 @@ export function Search({
           <button type="submit">{t.search}</button>
         </form>
         <p className="rd-search-n" role="status">
-          {error ? t.searchFailed : short ? t.searchShort : found ? t.found(found.hits.length) : ""}
+          {busy
+            ? t.searching
+            : error
+              ? t.searchFailed
+              : short
+                ? t.searchShort
+                : found
+                  ? t.found(found.hits.length)
+                  : ""}
         </p>
       </div>
       <div className="rd-sheet-scroll" ref={list}>

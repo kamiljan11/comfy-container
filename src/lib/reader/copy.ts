@@ -62,6 +62,7 @@ export interface ReaderCopy {
   search: string;
   searchFor: string;
   found: (n: number) => string;
+  searching: string;
   searchFailed: string;
   /** One letter was typed: why nothing comes. */
   searchShort: string;
@@ -149,6 +150,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     pdfFor: "for a computer and print",
     search: "Search",
     searchFor: "Find a word in the book",
+    searching: "Searching…",
     searchFailed: "The search did not answer. Try again in a moment.",
     searchShort: "Type at least two letters.",
     atHead: "at the head of the chapter",
@@ -225,6 +227,7 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     pdfFor: "na komputer i do druku",
     search: "Szukaj",
     searchFor: "Znajdź słowo w książce (po angielsku)",
+    searching: "Szukam…",
     searchFailed: "Wyszukiwanie nie odpowiedziało. Spróbuj za chwilę.",
     searchShort: "Wpisz co najmniej dwie litery.",
     atHead: "na początku rozdziału",
