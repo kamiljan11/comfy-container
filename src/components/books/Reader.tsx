@@ -26,8 +26,9 @@ import { ProgressLine } from "./tools/ProgressLine";
 import { SideContents } from "./tools/SideContents";
 import { TopLine } from "./tools/TopLine";
 import { useBookmarks } from "./tools/useBookmarks";
-import { Covers, PageArrow } from "./pages/PageParts";
+import { Covers, SideArrow, StepButton } from "./pages/PageParts";
 import { usePages } from "./pages/usePages";
+import { useSteps } from "./pages/useSteps";
 import { useTurn } from "./pages/useTurn";
 import { useHint } from "./tools/useHint";
 import { useKeys } from "./tools/useKeys";
@@ -69,7 +70,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const wide = useWide();
   const { away: isAway, goBack, stay } = useReturn(root);
   const [turn, setTurn] = useTurn();
-  const { open, entered, lookNow } = useFlow(root, book, page, turn === "pages");
+  const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages");
   const { notice, say } = useNotice();
   const { hint, away } = useHint();
   const notLoaded = () => {
@@ -131,8 +132,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       if (!navigator.onLine) say({ text: t.noNet });
     },
   });
-  const firstPage = !previous && pages?.now === 0;
-  const lastPage = !next && !!pages && pages.now === pages.count - 1;
+  const first = !previous && pages?.now === 0;
+  const last = !next && !!pages && pages.now === pages.count - 1;
+  const ends = useMemo(() => (paged ? { first, last } : null), [paged, first, last]);
+  const toEnd = useCallback(() => {
+    // the page opens with the panel "what next": the other book, the files
+    root.current?.querySelector(".rd-chapter:last-of-type h1")?.scrollIntoView();
+  }, []);
+  const step = useSteps({ root, book: book.key, pages: ends, turn: turnPage, toEnd, before });
   const { net, onLink } = useSteadyLinks();
   useEffect(() => {
     // the answer stands above the bar, where an open panel would hide it
@@ -212,8 +219,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
         ))}
       </main>
-      {paged && <PageArrow beside to="prev" w={w} end={firstPage} onTurn={turnPage} />}
-      {paged && <PageArrow beside to="next" w={w} end={lastPage} onTurn={turnPage} />}
+      {paged && <SideArrow to="prev" onStep={step} />}
+      {paged && <SideArrow to="next" onStep={step} />}
       {/* a screen reader hears that the reading has gone over into the next chapter */}
       <p className="rd-hidden" role="status">
         {entered && (
@@ -272,8 +279,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         <BarStart w={w} bookmarked={here} onBookmark={toggle} onFind={openSearch} />
         <Way book={book} to={previous} rel="prev" t={t} w={w} />
         <Way book={book} to={next} rel="next" t={t} w={w} />
-        {paged && <PageArrow to="prev" w={w} end={firstPage} onTurn={turnPage} />}
-        {paged && <PageArrow to="next" w={w} end={lastPage} onTurn={turnPage} />}
+        <StepButton to="prev" w={w} onStep={step} />
+        <StepButton to="next" w={w} onStep={step} />
         <p className="rd-where">
           <span>
             {pages
@@ -286,7 +293,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           </span>
           <span>
             {page.number !== null && `${place} · `}
-            {pages && left > 0 && `${w.leftShort(left)} · `}
+            {pages && left > 0 && <i>{`${w.leftShort(left)} · `}</i>}
             {t.ofBook(percent)}
           </span>
         </p>

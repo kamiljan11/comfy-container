@@ -58,7 +58,7 @@ for (const width of [320, 390, 768, 1366])
     }
     // a word under every sign, where there is room for it
     const words = bar.locator(".rd-word");
-    if (width >= 900) for (const word of await words.all()) await expect(word).toBeVisible();
+    if (width >= 1200) for (const word of await words.all()) await expect(word).toBeVisible();
     else await expect(words.first()).toBeHidden();
     await expect(bar.locator(".rd-where")).toContainText("do końca rozdziału");
   });

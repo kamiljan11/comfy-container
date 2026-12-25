@@ -33,15 +33,14 @@ for (const [name, viewport] of [
       const bar = page.locator(".rd-bar");
       await expect(bar.locator(".rd-where")).toContainText("rozdział 2 z 18");
       await expect(bar.locator(".rd-where")).toContainText("min do końca rozdziału");
-      const next = bar.getByRole("link", { name: "Następny: rozdział 3, What Is Consciousness?" });
+      const next = bar.getByRole("link", { name: "Następny rozdział: 3, What Is Consciousness?" });
       await expect(next).toBeInViewport({ ratio: 1 });
-      await expect(next).toContainText("3");
       const [a, b] = [(await next.boundingBox())!, (await bar.boundingBox())!];
       expect(a.height).toBeGreaterThanOrEqual(44);
       expect(a.y + a.height).toBeLessThanOrEqual(b.y + b.height + 1);
       await next.click();
       await expect(title(page)).toHaveText("What Is Consciousness?");
-      await bar.getByRole("link", { name: /^Poprzedni: rozdział 2/ }).click();
+      await bar.getByRole("link", { name: /^Poprzedni rozdział: 2/ }).click();
       await expect(title(page)).toHaveText("What Is Spirituality?");
     });
 

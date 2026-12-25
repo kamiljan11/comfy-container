@@ -233,8 +233,8 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
       const bar = await page
         .locator(".rd-bar")
         .evaluate((el) => el.getBoundingClientRect().height / innerHeight);
-      // two lines of 44 px on a phone since 25.12.2026: the way to the next chapter is always at hand
-      expect(bar, path).toBeLessThan(0.14);
+      // two lines on a phone since 25.12.2026: "Back" and "Next" are always at hand
+      expect(bar, path).toBeLessThan(0.155);
       await page.getByRole("button", { name: "Text and colours" }).click();
       expect(await cut(), `look, ${width} px`).toEqual([]);
       await page.keyboard.press("Escape");

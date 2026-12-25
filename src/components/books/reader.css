@@ -85,8 +85,10 @@ html:has(.rd)::view-transition-new(*) {
   --rd-face: var(--face-text);
   --rd-side: max(1.375rem, env(safe-area-inset-left));
   --rd-gap: calc(var(--rd-text) * 0.95);
-  /* the bar: two lines for a thumb on a phone, however large the letters are */
-  --rd-bar: 88px;
+  /* the bar: on a phone the tools (44 px), which can be hidden, and under them the steps, which stay; plain
+     pixels, usePages.ts reads them */
+  --rd-bar: 96px;
+  --rd-steps: 52px;
   /* night ground of openers: the same in every theme, like the plates in the printed book */
   --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
   --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
@@ -98,7 +100,8 @@ html:has(.rd)::view-transition-new(*) {
 }
 @media (min-width: 640px) {
   .rd {
-    --rd-bar: 52px;
+    --rd-bar: 56px;
+    --rd-steps: 56px;
   }
 }
 .rd[data-spacing="tight"] {
@@ -1121,12 +1124,6 @@ html:has(.rd)::view-transition-new(*) {
   border-radius: 50%;
   background: var(--rd-accent);
 }
-@media (max-width: 899px) {
-  /* of a bar that is out of sight only the line itself is left */
-  .rd[data-bars="off"] .rd-line input:not(:focus-visible) {
-    visibility: hidden;
-  }
-}
 /* the chapter before and after */
 .rd .rd-way {
   display: flex;
@@ -1134,8 +1131,8 @@ html:has(.rd)::view-transition-new(*) {
   align-items: center;
   justify-content: center;
   gap: 0.125rem;
-  min-width: 56px;
-  height: 44px;
+  min-width: 44px;
+  height: 48px;
   color: var(--rd-fg);
   font-size: min(0.9375rem, 20px);
   text-decoration: none;
@@ -1226,27 +1223,84 @@ html:has(.rd)::view-transition-new(*) {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* a phone: where one is, between the chapter before and after, stands in a line of its own above the tools */
+.rd-where i {
+  font-style: normal;
+}
+/* "Back" and "Next": in sight at every moment */
+.rd-step {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 60px;
+  height: 52px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--rd-accent);
+  font: inherit;
+  font-size: min(1rem, 22px);
+  font-weight: 600;
+}
+.rd-step svg {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-step-next svg {
+  order: 1;
+}
+/* a phone: the tools above, the steps with the place between them below */
 @media (max-width: 639px) {
   .rd-bar {
     flex-wrap: wrap;
-    align-content: flex-end;
+    align-content: flex-start;
     row-gap: 0;
     column-gap: 0;
     padding-inline: 0;
   }
-  .rd-where {
-    flex: 1 0 calc(100% - 112px);
-    justify-content: center;
-    order: -2;
-    height: 44px;
-    white-space: nowrap;
+  .rd-bar::before {
+    content: "";
+    flex: 0 0 100%;
+    order: 9;
+    height: 0;
+  }
+  .rd-step span {
+    /* the word is for a screen reader here */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rd-step-prev {
+    order: 10;
   }
   .rd-way-prev {
-    order: -3;
+    order: 11;
+  }
+  .rd-where {
+    order: 12;
+    justify-content: center;
+    height: 52px;
+    white-space: nowrap;
+  }
+  .rd-where i {
+    display: none;
   }
   .rd-way-next {
-    order: -1;
+    order: 13;
+  }
+  .rd-step-next {
+    order: 14;
+  }
+  .rd .rd-way {
+    height: 52px;
   }
 }
 /* the search stands in the contents too; it leaves a bar that is too narrow for eight thumbs */
@@ -1260,13 +1314,37 @@ html:has(.rd)::view-transition-new(*) {
     display: none;
   }
 }
+@media (min-width: 640px) {
+  .rd-way-prev {
+    order: 1;
+  }
+  .rd-step-prev {
+    order: 2;
+  }
+  .rd-where {
+    order: 3;
+  }
+  .rd-step-next {
+    order: 4;
+  }
+  .rd-way-next {
+    order: 5;
+  }
+  .rd-bar > .rd-where ~ * {
+    order: 6;
+  }
+}
 @media (min-width: 900px) {
   .rd-bar {
-    padding-inline: 1.25rem;
+    padding-inline: 0.75rem;
   }
   .rd-tool {
-    min-width: 4rem;
     height: 100%;
+  }
+}
+@media (min-width: 1200px) {
+  .rd-tool {
+    min-width: 3.75rem;
   }
   .rd-tool-size {
     min-width: 2.75rem;
@@ -1274,24 +1352,9 @@ html:has(.rd)::view-transition-new(*) {
   .rd-word {
     display: block;
   }
-  /* before and after stand on both sides of the line between them */
-  .rd-way-prev {
-    order: 0;
-  }
-  .rd-bar > .rd-where ~ * {
-    order: 2;
-  }
-  .rd-way-next {
-    order: 1;
-  }
-}
-@media (min-width: 1100px) {
-  .rd-way-n {
-    display: none;
-  }
   .rd-way-name {
     display: block;
-    max-width: 11rem;
+    max-width: 8.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1369,27 +1432,10 @@ html:has(.rd[data-paged]) {
 .rd[data-night$="to"] .rd-over-end {
   background: var(--night);
 }
-.rd .rd-leaf {
-  border: 0;
-  background: none;
-}
 .rd-turn {
   display: none;
 }
-.rd :is(.rd-turn, .rd-leaf)[aria-disabled="true"] {
-  opacity: 0.3;
-}
-@media (max-width: 899px) {
-  /* a phone: in the bar the arrows turn pages; chapters are in the contents */
-  .rd[data-paged] a.rd-way,
-  .rd[data-paged] span.rd-way {
-    display: none;
-  }
-}
 @media (min-width: 900px) {
-  .rd .rd-leaf {
-    display: none;
-  }
   /* large, beside the text, always there */
   .rd-turn {
     position: fixed;
@@ -1405,7 +1451,7 @@ html:has(.rd[data-paged]) {
     background: none;
     color: var(--rd-accent);
   }
-  .rd-turn:not([aria-disabled="true"]):hover {
+  .rd-turn:hover {
     background: var(--rd-tint);
   }
   .rd-turn svg {
@@ -1435,20 +1481,20 @@ html:has(.rd[data-paged]) {
     display: none;
   }
 }
-/* what runs by itself or waits for a choice (auto-scroll, marked words, reading aloud): a strip in the place
-   of the bar on a phone, above it on a computer */
+/* what runs by itself or waits for a choice (auto-scroll, marked words, reading aloud): a strip over the tools
+   on a phone, never over the steps, and above the bar on a computer */
 .rd-strip {
   position: fixed;
   z-index: 21;
   right: 0;
-  bottom: 0;
+  bottom: calc(var(--rd-steps) + env(safe-area-inset-bottom));
   left: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.5rem;
   border-top: 1px solid var(--rd-line);
   background: var(--rd-bg);
   color: var(--rd-fg);
@@ -1501,7 +1547,7 @@ html:has(.rd[data-paged]) {
 }
 @media (max-width: 899px) {
   /* out of sight, not out of the page: the text must not move when it starts and stops */
-  .rd[data-auto] :is(.rd-top, .rd-bar) {
+  .rd[data-auto] :is(.rd-top, .rd-tool) {
     visibility: hidden;
   }
 }
@@ -1691,10 +1737,19 @@ html:has(.rd[data-paged]) {
     display: none;
   }
 }
-@media (max-width: 899px) {
-  /* only the progress line stays while reading; scrolling back or a tap on the text brings the bar */
-  .rd[data-bars="off"] .rd-bar:not(:has(:focus-visible)) {
-    transform: translateY(calc(100% - 1px));
+/* while reading only the steps and the line of progress stay; scrolling back or a tap on the text brings the
+   tools */
+@media (max-width: 639px) {
+  .rd[data-bars="off"] .rd-bar:not(:has(.rd-tool:focus-visible)) {
+    height: var(--rd-steps);
+  }
+  .rd[data-bars="off"] .rd-bar:not(:has(.rd-tool:focus-visible)) .rd-tool {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .rd[data-bars="off"] .rd-tool:not(:focus-visible) {
+    visibility: hidden;
   }
 }
 /* a window so low that even a small bar would eat the text (page zoom of 400 %): it stands after the

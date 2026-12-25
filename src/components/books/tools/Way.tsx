@@ -5,7 +5,7 @@ import type { PageInfo } from "../../../lib/reader/pages";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 
-/** The chapter before or after, always at hand in the bar: an arrow with its number, on a computer its name. */
+/** The chapter before or after, beside the steps in the bar: a sign, on a wide screen with its name. */
 export function Way({
   book,
   to,
@@ -22,7 +22,7 @@ export function Way({
 }) {
   if (!to) return <span className={`rd-way rd-way-${rel}`} />;
   const name = nameInBar(to, t);
-  const full = to.number !== null ? `${name}, ${to.title}` : name;
+  const full = to.number !== null ? `${to.number}, ${to.title}` : name;
   return (
     <Link
       className={`rd-way rd-way-${rel}`}
@@ -33,11 +33,8 @@ export function Way({
       title={full}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={rel === "next" ? "M9 5l7 7-7 7" : "M15 5l-7 7 7 7"} />
+        <path d={rel === "next" ? "M7 5l7 7-7 7M17.5 5v14" : "M17 5l-7 7 7 7M6.5 5v14"} />
       </svg>
-      <span className="rd-way-n" aria-hidden="true">
-        {to.number}
-      </span>
       <span className="rd-way-name" aria-hidden="true">
         {name}
       </span>

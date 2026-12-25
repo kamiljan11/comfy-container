@@ -24,6 +24,9 @@ read, scrolling the second one. He also asked for calm: no curl, no slide.
 - The size of a page does not depend on whether the bars are shown.
 - Pages are the default; the choice is `kj-reader-turn` in `localStorage`, and the switch stands in the line at the top. The server
   sends the text that scrolls, so nothing changes without JavaScript. In a window too low for a page (zoom of 400 %) it scrolls too.
+- **"Back" and "Next" are always there** (`useSteps.ts`), in the bar, in both ways of reading, also when a tap has hidden the tools. In the
+  text that scrolls they move it by a screen. The first page of a book leads back to its title page, the last one to the panel of the end
+  page, so there is no button that does nothing.
 - Auto-scroll belongs to scrolling: it switches there and says so.
 - One comfortable column, also on a wide screen.
 

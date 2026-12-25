@@ -14,30 +14,43 @@ export function Covers() {
 
 const ARROW = { prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7" } as const;
 
-/** Page back and on: large beside the text on a computer (`beside`), in the bar on a phone. */
-export function PageArrow({
+/** "Back" and "Next": in the bar at every moment, also when the tools are hidden, and in both ways of reading
+ *  (Kamil, 25.12.2026). Among pages they turn one, in the text that scrolls they move it by a screen. */
+export function StepButton({
   to,
-  beside = false,
   w,
-  end,
-  onTurn,
+  onStep,
 }: {
   to: "prev" | "next";
-  beside?: boolean;
   w: ToolsCopy;
-  /** The first page of the book has nothing before it, the last one nothing after. */
-  end: boolean;
-  onTurn: (by: 1 | -1) => void;
+  onStep: (by: 1 | -1) => void;
 }) {
   return (
     <button
       type="button"
-      className={beside ? `rd-turn rd-turn-${to}` : `rd-way rd-way-${to} rd-leaf`}
-      aria-label={to === "next" ? w.pageNext : w.pagePrevious}
-      aria-disabled={end}
-      onClick={() => !end && onTurn(to === "next" ? 1 : -1)}
+      className={`rd-step rd-step-${to}`}
+      onClick={() => onStep(to === "next" ? 1 : -1)}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={ARROW[to]} />
+      </svg>
+      <span>{to === "next" ? w.stepNext : w.stepBack}</span>
+    </button>
+  );
+}
+
+/** The same, large, beside the pages on a computer. Only for the hand: a keyboard and a screen reader have
+ *  the buttons of the bar. */
+export function SideArrow({ to, onStep }: { to: "prev" | "next"; onStep: (by: 1 | -1) => void }) {
+  return (
+    <button
+      type="button"
+      className={`rd-turn rd-turn-${to}`}
+      aria-hidden="true"
+      tabIndex={-1}
+      onClick={() => onStep(to === "next" ? 1 : -1)}
+    >
+      <svg viewBox="0 0 24 24">
         <path d={ARROW[to]} />
       </svg>
     </button>

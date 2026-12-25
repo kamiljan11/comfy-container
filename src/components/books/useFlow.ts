@@ -33,7 +33,8 @@ export function useFlow(
 ) {
   const router = useRouter();
   const at = book.pages.findIndex((p) => p.id === page.id);
-  const [origin] = useState(at);
+  /** The first page of this reading: nothing is set above it by itself. */
+  const origin = useRef(at);
   const [open, setOpen] = useState([page]);
   /** Every chapter this reader has seen here, for the way back up. Only text; the pictures stay out. */
   const seen = useRef(new Map([[page.id, page]]));
@@ -45,6 +46,9 @@ export function useFlow(
   }, [at, open]);
 
   const looking = useRef(() => {});
+  /** Sets the chapter before above the text, without moving it; false when there is none. */
+  const openBefore = useRef(async () => false);
+  const before = useCallback(() => openBefore.current(), []);
   const lookNow = useCallback(() => looking.current(), []);
 
   /** Changes the chapters on the page and leaves the text where it is on the screen. */
@@ -149,7 +153,7 @@ export function useFlow(
       if (root.current?.dataset.paged !== undefined) return;
       const { at: here, open: shown } = now.current;
       const from = book.pages.findIndex((p) => p.id === shown[0].id);
-      const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin);
+      const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin.current);
       if (span.from === from && span.to === from + shown.length - 1) return;
       // words that are marked just now must not vanish
       if (window.getSelection()?.toString()) return;
@@ -165,6 +169,18 @@ export function useFlow(
       if (root.current) keepSpot(router.latestLocation, root.current);
     };
     looking.current = look;
+    openBefore.current = async () => {
+      const { at: here, open: shown } = now.current;
+      const first = book.pages.findIndex((p) => p.id === shown[0].id);
+      const before = book.pages[first - 1];
+      if (!before) return false;
+      await fetchPage(before.id);
+      const loaded = seen.current.get(before.id);
+      if (!loaded || gone || now.current.open !== shown) return false;
+      origin.current = Math.min(origin.current, first - 1, here);
+      change([loaded, ...shown]);
+      return true;
+    };
     const offs = [
       router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
         // a link or "back" ends the flow: the same address reached again is a page of its own
@@ -187,9 +203,9 @@ export function useFlow(
       window.removeEventListener("online", onScroll);
       window.removeEventListener("pagehide", onLeave);
     };
-  }, [root, router, book, origin, change]);
+  }, [root, router, book, change]);
 
   useEffect(lookNow, [lookNow, at, paged]);
 
-  return { open, entered, lookNow };
+  return { open, entered, lookNow, before };
 }

@@ -238,10 +238,11 @@ test.describe("a thumb", () => {
     await page.touchscreen.tap(30, 300);
     await expect.poll(now).toBe(1);
     await page.touchscreen.tap(195, 420);
-    await expect(page.locator(".rd-bar")).not.toBeInViewport({ ratio: 0.1 });
+    await expect(page.locator(".rd-tool-contents")).toBeHidden();
+    await expect(page.locator(".rd-top")).not.toBeInViewport();
     expect(await now()).toBe(1);
     await page.touchscreen.tap(195, 420);
-    await expect(page.locator(".rd-bar")).toBeInViewport({ ratio: 0.9 });
+    await expect(page.locator(".rd-tool-contents")).toBeInViewport({ ratio: 1 });
 
     const swipe = (from: number, to: number) =>
       page.evaluate(
@@ -262,12 +263,6 @@ test.describe("a thumb", () => {
     await expect.poll(now).toBe(2);
     await swipe(100, 300);
     await expect.poll(now).toBe(1);
-
-    // the arrows in the bar, as large as a thumb
-    const next = page.locator(".rd-bar").getByRole("button", { name: "Następna strona" });
-    expect((await next.boundingBox())!.width).toBeGreaterThanOrEqual(44);
-    await next.click();
-    await expect.poll(now).toBe(2);
   });
 
   test("auto-scroll changes to scrolling, and says so", async ({ page }) => {
@@ -332,7 +327,7 @@ test.describe("on a computer", () => {
     // the bar keeps the way to the next chapter
     await page
       .locator(".rd-bar")
-      .getByRole("link", { name: /^Następny: rozdział 3/ })
+      .getByRole("link", { name: /^Następny rozdział: 3/ })
       .click();
     await expect.poll(() => where(page)).toMatchObject({ id: "what-is-consciousness", now: 1 });
   });
@@ -359,7 +354,6 @@ test.describe("on a computer", () => {
     expect(bad).toEqual([]);
     expect(chapters).toHaveLength(22);
     expect(chapters.at(-1)).toBe("after");
-    await expect(page.locator(".rd-turn-next")).toHaveAttribute("aria-disabled", "true");
   });
 });
 
@@ -374,3 +368,149 @@ test("without JavaScript the text scrolls as before", async ({ browser }) => {
   );
   await context.close();
 });
+
+// Kamil, 25.12.2026, for the third time: "remember that there should be those navigation buttons"
+for (const turn of ["pages", "scroll"] as const)
+  for (const [name, viewport] of [
+    ["phone", PHONE],
+    ["laptop", LAPTOP],
+  ] as const)
+    test.describe(`"Wstecz" and "Dalej" on a ${name}, ${turn}`, () => {
+      test.use({ viewport, turn, hasTouch: name === "phone" });
+
+      const button = (page: Page, word: "Wstecz" | "Dalej") =>
+        page.getByRole("button", { name: word, exact: true });
+      /** Both in sight, large enough, and nothing lies over them. */
+      const inHand = async (page: Page, when: string) => {
+        for (const word of ["Wstecz", "Dalej"] as const) {
+          const b = button(page, word);
+          await expect(b, `${word}, ${when}`).toBeInViewport({ ratio: 1 });
+          const box = (await b.boundingBox())!;
+          expect(box.height).toBeGreaterThanOrEqual(48);
+          expect(box.width).toBeGreaterThanOrEqual(48);
+          const free = await b.evaluate((el) => {
+            const r = el.getBoundingClientRect();
+            return [
+              [0.5, 0.5],
+              [0.15, 0.2],
+              [0.85, 0.8],
+            ].every(([x, y]) => {
+              const top = document.elementFromPoint(r.left + r.width * x, r.top + r.height * y);
+              return !!top && el.contains(top);
+            });
+          });
+          expect(free, `${word} is covered, ${when}`).toBe(true);
+          if (name === "laptop") await expect(b.locator("span")).toBeVisible();
+        }
+      };
+      const begin = async (page: Page, path: string) => {
+        await page.goto(`${path}?lang=pl`);
+        await expect(page.locator(".rd[data-ready]")).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(700);
+      };
+      const height = () => viewport.height;
+      const y = (page: Page) => page.evaluate(() => window.scrollY);
+      const id = (page: Page) => new URL(page.url()).pathname.split("/").at(-1);
+
+      test("are there on the first, a middle and the last page, and do what they say", async ({
+        page,
+      }) => {
+        test.slow();
+        await begin(page, SECOND);
+        await inHand(page, "first page");
+        // one page or one screen
+        if (turn === "pages") {
+          await button(page, "Dalej").click();
+          await expect.poll(async () => (await where(page)).now).toBe(2);
+          await inHand(page, "middle");
+          await button(page, "Wstecz").click();
+          await expect.poll(async () => (await where(page)).now).toBe(1);
+          await page.keyboard.press("End");
+          const { now, count } = await where(page);
+          expect(now).toBe(count);
+        } else {
+          await button(page, "Dalej").click();
+          await expect.poll(() => y(page)).toBeGreaterThan(height() * 0.6);
+          expect(await y(page)).toBeLessThan(height());
+          await inHand(page, "middle");
+          await button(page, "Wstecz").click();
+          await expect.poll(() => y(page)).toBeLessThan(5);
+          await page
+            .locator("[data-here] .rd-b")
+            .last()
+            .evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+          await page.waitForTimeout(300);
+        }
+        await inHand(page, "last page");
+        // on into the next chapter
+        for (let i = 0; i < 3 && id(page) === "what-is-spirituality"; i++) {
+          await button(page, "Dalej").click();
+          await page.waitForTimeout(400);
+        }
+        expect(id(page)).toBe("what-is-consciousness");
+        await inHand(page, "next chapter");
+        for (let i = 0; i < 3 && id(page) !== "what-is-spirituality"; i++) {
+          await button(page, "Wstecz").click();
+          await page.waitForTimeout(400);
+        }
+        expect(id(page)).toBe("what-is-spirituality");
+        // the chapters and the contents stand beside them, one tap away
+        for (const rel of ["prev", "next"])
+          await expect(page.locator(`.rd-bar a[rel="${rel}"]`)).toBeInViewport({ ratio: 1 });
+        await expect(page.locator(".rd-tool-contents")).toBeInViewport({ ratio: 1 });
+      });
+
+      test("stay when the bars are hidden and while the text scrolls by itself", async ({
+        page,
+      }) => {
+        await begin(page, SECOND);
+        if (name === "phone") {
+          await page.touchscreen.tap(195, 420);
+          await expect(page.locator(".rd")).toHaveAttribute("data-bars", "off");
+          await inHand(page, "bars hidden");
+          await button(page, "Dalej").click();
+          await inHand(page, "bars hidden, after a page");
+          await page.touchscreen.tap(195, 420);
+        }
+        await page.getByRole("button", { name: "Przewijaj tekst automatycznie" }).click();
+        await expect(page.getByRole("group", { name: "Przewijanie samo" })).toBeVisible();
+        await inHand(page, "auto-scroll");
+      });
+
+      test("the first page of the book leads back to its title page, the last one to the end page", async ({
+        page,
+      }) => {
+        await begin(page, OPENING);
+        await inHand(page, "first page of the book");
+        await button(page, "Wstecz").click();
+        await expect(page).toHaveURL(/\/ksiazki\/short(\?|$)/);
+        await expect(page.locator(".rd-go")).toBeVisible();
+
+        await begin(page, "/ksiazki/short/after");
+        if (turn === "pages") {
+          await page.keyboard.press("End");
+          const { now, count } = await where(page);
+          expect(now).toBe(count);
+          expect(count).toBeGreaterThan(1);
+        } else {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          await page.waitForTimeout(300);
+        }
+        await inHand(page, "last page of the book");
+        await button(page, "Dalej").click();
+        const panel = page.getByRole("region", { name: "Co dalej?" });
+        await expect(panel.getByRole("link", { name: /^Pełny przewodnik/ })).toBeInViewport();
+        await inHand(page, "end page");
+      });
+
+      if (turn === "scroll")
+        test("back from a chapter opened by a link goes on into the one before it", async ({
+          page,
+        }) => {
+          await begin(page, SECOND);
+          await button(page, "Wstecz").click();
+          await expect(page).toHaveURL(/what-is-the-essence-of-suffering/);
+          expect(await y(page)).toBeGreaterThan(300); // its end, not its beginning
+        });
+    });

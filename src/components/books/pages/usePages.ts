@@ -40,7 +40,12 @@ const chapterOf = (root: HTMLElement, id: string) =>
   root.querySelector<HTMLElement>(`.rd-chapter[data-chapter="${CSS.escape(id)}"]`);
 const blocksOf = (chapter: HTMLElement) =>
   chapter.querySelectorAll<HTMLElement>(".rd-body > .rd-b");
-const barOf = (root: HTMLElement) => root.querySelector<HTMLElement>(".rd-bar")?.offsetHeight ?? 0;
+/** The whole bar, also when its tools are hidden. */
+function barOf(root: HTMLElement): number {
+  const bar = root.querySelector(".rd-bar");
+  const free = bar ? parseFloat(getComputedStyle(bar).paddingBottom) : 0;
+  return (parseFloat(getComputedStyle(root).getPropertyValue("--rd-bar")) || 0) + (free || 0);
+}
 const roomOf = (root: HTMLElement) => window.innerHeight - TOP - barOf(root);
 
 /** Where a page ends on the screen, for whoever asks what is in sight; without pages the whole window. */

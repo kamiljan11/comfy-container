@@ -10,8 +10,9 @@ export interface ToolsCopy {
   /** Pages or scrolling. */
   turn: string;
   turns: { pages: string; scroll: string };
-  pagePrevious: string;
-  pageNext: string;
+  /** The two buttons that are always there. */
+  stepBack: string;
+  stepNext: string;
   pageOf: (n: number, count: number) => string;
   /** After the number of the chapter: how long it still is. */
   leftShort: (minutes: number) => string;
@@ -64,14 +65,14 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     menu: "Menu",
     turn: "Jak czytać",
     turns: { pages: "Kartki", scroll: "Przewijanie" },
-    pagePrevious: "Poprzednia strona",
-    pageNext: "Następna strona",
+    stepBack: "Wstecz",
+    stepNext: "Dalej",
     pageOf: (n, count) => `Strona ${n} z ${count} w rozdziale`,
     leftShort: (n) => `jeszcze ${n}\u00a0min`,
     autoSwitched:
       "Tekst przewija się sam tylko w trybie „Przewijanie”, więc ten tryb jest teraz włączony. Do kartek wrócisz przełącznikiem u góry.",
-    previous: "Poprzedni",
-    next: "Następny",
+    previous: "Poprzedni rozdział",
+    next: "Następny rozdział",
     progress: "Miejsce w rozdziale",
     fold: "Zwiń spis",
     goBack: "Wróć tam, gdzie czytałeś",
@@ -126,14 +127,14 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     menu: "Menu",
     turn: "How to read",
     turns: { pages: "Pages", scroll: "Scrolling" },
-    pagePrevious: "Previous page",
-    pageNext: "Next page",
+    stepBack: "Back",
+    stepNext: "Next",
     pageOf: (n, count) => `Page ${n} of ${count} in this chapter`,
     leftShort: (n) => `${n}\u00a0min left`,
     autoSwitched:
       "The text scrolls by itself only in “Scrolling”, so that is on now. The way back to pages is at the top.",
-    previous: "Previous",
-    next: "Next",
+    previous: "Previous chapter",
+    next: "Next chapter",
     progress: "Place in the chapter",
     fold: "Fold away",
     goBack: "Back to where you were reading",
