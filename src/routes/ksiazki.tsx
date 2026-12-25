@@ -53,6 +53,8 @@ type Copy = {
   goOn: string;
   contents: string;
   take: string;
+  /** Which file is for which device. */
+  devices: string;
   flip: string;
   flipLead: string;
   flipHint: string;
@@ -75,6 +77,8 @@ const COPY: Record<Lang, Copy> = {
     goOn: "Czytaj dalej",
     contents: "Spis treści",
     take: "Do pobrania",
+    devices:
+      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a na Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
     flip: "Przejrzyj książkę strona po stronie",
     flipLead:
       "Tak wygląda książka w pliku PDF. To są obrazy stron; ten sam tekst do czytania otwiera „Czytaj” powyżej.",
@@ -96,6 +100,8 @@ const COPY: Record<Lang, Copy> = {
     goOn: "Continue reading",
     contents: "Contents",
     take: "Download",
+    devices:
+      "The EPUB opens on phones and on PocketBook and Kobo readers; for a Kindle, use Amazon’s Send to Kindle. The PDF is for a computer and for print.",
     flip: "Leaf through the book page by page",
     flipLead:
       "This is how the book looks in the PDF. These are pictures of the pages; “Read” above opens the same text for reading.",
@@ -158,6 +164,7 @@ function BooksPage() {
           {BOOKS.map(({ key, title }) => (
             <BookCard key={key} book={key} title={title} size={shelf[key]} lang={lang} />
           ))}
+          <p className="shelf-size shelf-devices">{c.devices}</p>
         </div>
         <LookInside lang={lang} />
         <Flip lang={lang} />

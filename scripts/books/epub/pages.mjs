@@ -6,7 +6,7 @@
 // quarter or more is filled is only named: a text ends there and the next page has its picture.
 // The pages are Chromium's; a Kindle or a Kobo breaks in its own way.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -18,6 +18,8 @@ const SETTINGS = [
   [600, 800, 130],
   [600, 800, 150],
   [536, 724, 120],
+  // an engine that does not know "vh": only the size of the pictures is judged, breaks are its own matter
+  [600, 800, 100, "old engine"],
 ];
 const TOP = 30;
 const SIDE = 0.06;
@@ -29,6 +31,7 @@ const NAMES = {
   captions: "caption cut off",
   cut: "heading cut",
   left: "heading left behind",
+  large: "picture larger than the page",
   empty: "nearly empty",
   short: "short page (no fault)",
 };
@@ -68,6 +71,8 @@ function measure() {
     (e.getAttribute("src") ?? e.textContent).split("/").at(-1).trim().slice(0, 40);
   const number = document.querySelector(".number");
   const title = document.querySelector("h1");
+  const { height, paddingTop } = getComputedStyle(document.body);
+  const room = parseFloat(height) - 2 * parseFloat(paddingTop);
   const heads = all.filter((e) => /^h[1-3]$/i.test(e.tagName));
   return {
     fill,
@@ -76,6 +81,9 @@ function measure() {
       const [img, under] = [f.querySelector("img"), f.querySelector("figcaption")];
       return img && under && first(img) !== last(under) ? [name(img)] : [];
     }),
+    large: [...document.images]
+      .filter((i) => i.height > room + 1 || i.width > width || rects(i).length !== 1)
+      .map(name),
     cut: heads.filter((h) => first(h) !== last(h)).map(name),
     left: heads.flatMap((h) => {
       const next = all.slice(all.indexOf(h) + 1).find((e) => !h.contains(e));
@@ -99,7 +107,11 @@ try {
       const spine = [...opf.matchAll(/<itemref idref="([^"]+)"/g)]
         .map((m) => href[m[1]])
         .filter((f) => !only || only.includes(basename(f, ".xhtml")));
-      for (const [w, h, scale] of SETTINGS) {
+      for (const [w, h, scale, old] of SETTINGS) {
+        if (old) {
+          const css = readFileSync(join(root, "style.css"), "utf8");
+          writeFileSync(join(root, "style.css"), css.replace(/[^;{}]*:\s*[\d.]+vh;/g, ""));
+        }
         const page = await browser.newPage({ viewport: { width: w, height: h } });
         const found = Object.fromEntries(Object.keys(NAMES).map((k) => [k, []]));
         let pages = 0;
@@ -110,6 +122,8 @@ try {
           await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
           const r = await page.evaluate(measure);
           pages += r.fill.length;
+          found.large.push(...r.large.map((what) => `${id}: ${what}`));
+          if (old) continue;
           if (r.alone) found.alone.push(id);
           for (const kind of ["captions", "cut", "left"])
             found[kind].push(...r[kind].map((what) => `${id}: ${what}`));
@@ -133,8 +147,11 @@ try {
           }
         }
         await page.close();
-        console.log(`${basename(file)} ${w}x${h} ${scale} %: ${pages} pages`);
+        console.log(
+          `${basename(file)} ${w}x${h} ${scale} %${old ? `, ${old}` : ""}: ${pages} pages`,
+        );
         for (const [kind, list] of Object.entries(found)) {
+          if (old && kind !== "large") continue;
           if (kind !== "short") faults += list.length;
           console.log(
             `  ${NAMES[kind]}: ${list.length}${list.length ? `  ${list.join(" | ")}` : ""}`,
