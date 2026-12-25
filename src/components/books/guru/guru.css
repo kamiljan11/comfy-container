@@ -283,12 +283,12 @@
   margin: 0;
   font: 600 1.125rem/1.3 var(--g-face);
 }
-.guru-consent div {
+.guru-choice {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
-.guru-consent button {
+.guru-choice button {
   min-height: 3rem;
   padding: 0 1.1rem;
   border: 1px solid var(--g-soft);
@@ -297,10 +297,18 @@
   color: inherit;
   font: 600 1rem var(--g-face);
 }
-.guru-consent button:first-child {
+.guru-choice button:first-child {
   border-color: var(--g-gold);
   background: var(--g-gold);
   color: var(--g-bg);
+}
+
+/* asked before the talk goes away */
+.guru-sure {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
 }
 
 /* question and answer */
@@ -339,7 +347,7 @@
   color: var(--g-soft);
 }
 .guru-wait button,
-.guru-privacy button,
+.guru-tools button,
 .guru-attach {
   padding: 0;
   border: 0;
@@ -352,9 +360,33 @@
 .guru-wait button {
   min-height: 2.75rem;
 }
-.guru-privacy button {
-  min-height: 1.5rem; /* room for a finger */
-  margin-right: 0.75rem;
+.guru-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font-size: 0.875rem;
+}
+.guru-tools > *,
+.guru-consent > a,
+.guru-quote figcaption a,
+.guru-refs a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.4rem;
+  min-height: 2.75rem; /* room for a finger */
+}
+.guru-consent > a {
+  justify-self: start;
+}
+.guru-left {
+  color: var(--g-fg);
+}
+.guru:focus-visible {
+  outline: none; /* it only holds the place of a button that went away */
+}
+.guru-none-left {
+  margin-top: 1.5rem;
 }
 .guru-quote blockquote {
   font: italic 500 1.25rem/1.4 var(--g-display);
@@ -398,7 +430,7 @@
 .guru-help li a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -413,7 +445,7 @@
   border-top: 1px solid var(--g-line);
 }
 .guru-attach {
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   font-size: 0.875rem;
 }
 .guru-passage {
@@ -482,8 +514,12 @@
 .guru-helpline a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   font-weight: 600;
+}
+.guru-help li a,
+.guru-helpline a {
+  min-width: 2.75rem; /* "112" is a narrow target */
 }
 .guru-hidden {
   position: absolute;

@@ -1,24 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { Lang } from "../../../i18n";
-import { hasConsent, setConsent, useConsent } from "../../../lib/guru/consent";
+import { setConsent, useConsent } from "../../../lib/guru/consent";
 import { GURU_COPY } from "../../../lib/guru/copy";
-import { soundsLikeCrisis } from "../../../lib/guru/crisis";
 import { GURU } from "../../../lib/guru/settings";
 import {
   clearTalk,
-  isOpen,
   newCautions,
+  useQuota,
   useTalk,
   type Exchange,
   type Passage,
 } from "../../../lib/guru/talk";
 import type { Spot } from "../../../lib/guru/types";
+import { whenAgain } from "../../../lib/guru/when";
 import { Sheet } from "../Sheet";
 import { AnswerView, HelpView } from "./GuruAnswerView";
+import { Consent, HelpRow, Offers, Sure } from "./GuruAsides";
 import guruCss from "./guru.css?url";
 import { GuruMark } from "./GuruMark";
-import { askTheGuru } from "./useGuru";
+import { useAsking } from "./useAsking";
+import { hasFinePointer, useKeptFocus } from "./useKeptFocus";
 
 export const GuruStyles = () => <link rel="stylesheet" href={guruCss} precedence="guru" />;
 
@@ -28,7 +30,7 @@ export function GuruWindow({
   onClose,
   lang,
   spot,
-  passage,
+  passage = null,
   onPassage,
   nearby,
 }: {
@@ -45,80 +47,51 @@ export function GuruWindow({
 }) {
   const t = GURU_COPY[lang];
   const talk = useTalk();
-  const [question, setQuestion] = useState("");
+  const asking = useAsking({ talk, lang, spot, passage, onPassage });
+  const { busy, held } = asking;
   const agreed = useConsent();
-  /** The question that waits for the consent of the reader; nothing of it has left the browser. */
-  const [held, setHeld] = useState<string | null>(null);
+  const quota = useQuota();
+  const [sure, setSure] = useState<"clear" | "takeBack" | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const call = useRef<AbortController | null>(null);
+  const scroll = useRef<HTMLDivElement>(null);
   const hint = useId();
   const last = talk.at(-1);
-  const busy = !!last && isOpen(last.outcome);
   const inCrisis = talk.some((e) => e.outcome.state === "crisis");
+  // a quota of yesterday says nothing any more
+  const left = quota && quota.again > Date.now() ? quota.left : null;
 
   useEffect(() => {
     // on a phone the keyboard would cover the window before anybody has read it
-    if (open && window.matchMedia("(pointer: fine)").matches) field.current?.focus();
+    if (open && hasFinePointer()) field.current?.focus();
   }, [open]);
-
-  const asking = held !== null;
-  const wasAsking = useRef(false);
-  useEffect(() => {
-    // the field was away while the consent was asked for; a phone would open its keyboard for nothing
-    if (wasAsking.current && !asking && window.matchMedia("(pointer: fine)").matches)
-      field.current?.focus();
-    wasAsking.current = asking;
-  }, [asking]);
+  useKeptFocus(open, field, scroll);
 
   const lastId = last?.id;
   useEffect(() => {
     // not scrollIntoView: it would also move the window around the talk
     const turn = document.getElementById(`guru-${lastId}`);
-    if (open && turn) turn.parentElement?.parentElement?.scrollTo({ top: turn.offsetTop - 8 });
+    if (open && turn) scroll.current?.scrollTo({ top: turn.offsetTop - 8 });
   }, [open, lastId]);
 
-  // a page that is left does not go on paying for an answer
-  useEffect(() => () => call.current?.abort(), []);
-
-  function ask(text: string) {
-    const asked = text.trim();
-    if (!asked || busy) return;
-    // somebody in a crisis gets the help lines at once: they are on the page and nothing is sent
-    if (!hasConsent() && !soundsLikeCrisis(asked)) return setHeld(asked);
-    call.current = new AbortController();
-    void askTheGuru(
-      { question: asked, lang, ...(spot ? { spot } : {}), ...(passage ? { passage } : {}) },
-      call.current.signal,
-    );
-    setQuestion("");
-    onPassage?.(null);
-  }
-  function stop() {
-    if (last) setQuestion(last.question);
-    call.current?.abort();
-    field.current?.focus();
-  }
-  function answerConsent(yes: boolean) {
-    const waiting = held ?? "";
-    setHeld(null);
-    if (yes) {
-      setConsent(true);
-      ask(waiting);
-    } else setQuestion(waiting);
-  }
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    ask(question);
+    asking.send();
   };
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
     e.preventDefault();
-    ask(question);
+    asking.send();
+  };
+  const onSure = (yes: boolean) => {
+    // the last turns of the talk would go along with the next question, so it goes with the consent
+    if (yes && sure === "takeBack") setConsent(false);
+    if (yes) clearTalk();
+    setSure(null);
   };
 
   return (
     <Sheet name="guru" open={open} title="Guru" close={t.close} onClose={onClose}>
-      <div className="guru">
+      <div className="guru" ref={scroll} tabIndex={-1}>
         <p className="guru-who">
           <GuruMark />
           <span>{t.who}</span>
@@ -131,26 +104,24 @@ export function GuruWindow({
               cautions={newCautions(talk, e.id)}
               lang={lang}
               onGo={onClose}
-              onAgain={e === last && !busy ? () => ask(e.question) : undefined}
+              onAgain={e === last && !busy ? () => asking.again(e) : undefined}
             />
           ))}
         </div>
-        {held !== null && <Consent lang={lang} question={held} onAnswer={answerConsent} />}
-        {talk.length === 0 && !asking && (
-          <ul className="guru-starters" role="list">
-            {(spot ? t.startersInReader : t.starters).map((s) => (
-              <li key={s}>
-                <button type="button" onClick={() => ask(s)}>
-                  {s}
-                </button>
-              </li>
-            ))}
-          </ul>
+        {held !== null && <Consent lang={lang} question={held} onAnswer={asking.answerConsent} />}
+        {held === null && !busy && quota && left === 0 && (
+          <div className="guru-none-left">
+            <p>{t.noneLeft(whenAgain(quota.again, Date.now(), lang))}</p>
+            <Offers questions={t.starters} onAsk={asking.offer} />
+          </div>
+        )}
+        {talk.length === 0 && held === null && left !== 0 && (
+          <Offers questions={spot ? t.startersInReader : t.starters} onAsk={asking.offer} />
         )}
       </div>
       {/* one decision at a time: while the consent is asked for there is no field */}
-      <form className="guru-form" onSubmit={onSubmit} hidden={asking}>
-        {inCrisis && !asking && <HelpLine lang={lang} />}
+      <form className="guru-form" onSubmit={onSubmit} hidden={held !== null}>
+        {inCrisis && held === null && <HelpRow lang={lang} />}
         {passage ? (
           <p className="guru-passage">
             <span>
@@ -183,8 +154,8 @@ export function GuruWindow({
             ref={field}
             rows={2}
             maxLength={GURU.question.max}
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
+            value={asking.text}
+            onChange={(e) => asking.setText(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={t.hint}
             aria-label={t.field}
@@ -194,81 +165,41 @@ export function GuruWindow({
           {busy ? (
             // keys: one button that turns from "stop" into "submit" in the middle of a click sends the
             // question again
-            <button key="stop" type="button" onClick={stop}>
+            <button key="stop" type="button" onClick={asking.stop}>
               {t.stop}
             </button>
           ) : (
-            <button key="send" type="submit" disabled={!question.trim()}>
+            <button key="send" type="submit" disabled={!asking.text.trim()}>
               {t.send}
             </button>
           )}
         </div>
         <p className="guru-privacy" id={hint}>
-          {t.privacy} <Link to="/polityka-prywatnosci">{t.privacyLink}</Link>
-          {talk.length > 0 && !busy && (
-            <>
-              {" "}
-              <button type="button" onClick={clearTalk}>
+          {!!left && <span className="guru-left">{t.left(left)}. </span>}
+          {t.privacy}
+        </p>
+        {sure ? (
+          <Sure key={sure} lang={lang} what={sure} onAnswer={onSure} />
+        ) : (
+          <div className="guru-tools">
+            <Link to="/polityka-prywatnosci">{t.privacyLink}</Link>
+            {talk.length > 0 && !busy && (
+              <button type="button" onClick={() => setSure("clear")}>
                 {t.clear}
               </button>
-            </>
-          )}
-          {agreed && !busy && (
-            <>
-              {" "}
+            )}
+            {agreed && !busy && (
               <button
                 type="button"
-                onClick={() => {
-                  setConsent(false);
-                  clearTalk(); // its last turns would go along with the next question
-                }}
+                onClick={() => (talk.length ? setSure("takeBack") : setConsent(false))}
               >
                 {t.consent.takeBack}
               </button>
-            </>
-          )}
-        </p>
+            )}
+          </div>
+        )}
       </form>
     </Sheet>
-  );
-}
-
-/** Asked once, before the first question is sent. */
-function Consent({
-  lang,
-  question,
-  onAnswer,
-}: {
-  lang: Lang;
-  question: string;
-  onAnswer: (yes: boolean) => void;
-}) {
-  const t = GURU_COPY[lang];
-  const title = useId();
-  const box = useRef<HTMLElement>(null);
-  // on the box, not on the button: a second Enter must not agree by accident
-  useEffect(() => box.current?.focus(), []);
-  return (
-    <section className="guru-consent" ref={box} tabIndex={-1} aria-labelledby={title}>
-      <p className="guru-q">
-        <span className="guru-hidden">{t.you} </span>
-        {question}
-      </p>
-      <h3 id={title}>{t.consent.title}</h3>
-      <p>
-        {t.consent.text} <Link to="/polityka-prywatnosci">{t.privacyLink}</Link>
-      </p>
-      <div>
-        <button type="button" onClick={() => onAnswer(true)}>
-          {t.consent.yes}
-        </button>
-        <button type="button" onClick={() => onAnswer(false)}>
-          {t.consent.no}
-        </button>
-      </div>
-      {/* a crisis that crisis.ts did not hear must not end at a legal text */}
-      <HelpLine lang={lang} />
-    </section>
   );
 }
 
@@ -314,7 +245,24 @@ function ExchangeView({
           <AnswerView answer={outcome.answer} cautions={cautions} lang={lang} onGo={onGo} />
         )}
         {outcome.state === "crisis" && <HelpView lang={lang} />}
-        {outcome.state === "pause" && <p>{t.pause[outcome.who]}</p>}
+        {outcome.state === "pause" && (
+          <>
+            <p>{t.pause[outcome.who]}</p>
+            <HelpRow lang={lang} />
+          </>
+        )}
+        {outcome.state === "stopped" && (
+          <p className="guru-wait">
+            <span>
+              {t.stopped}{" "}
+              {onAgain && (
+                <button type="button" onClick={onAgain}>
+                  {t.again}
+                </button>
+              )}
+            </span>
+          </p>
+        )}
         {outcome.state === "failed" && (
           <p className="guru-wait">
             <GuruMark mood="error" />
@@ -345,25 +293,6 @@ function Waiting({ lang }: { lang: Lang }) {
   return (
     <p className="guru-wait">
       <GuruMark mood="thinking" /> {long ? t.stillThinking : t.thinking}
-    </p>
-  );
-}
-
-/** The first numbers to call: after a question that sounded like a crisis, and next to the consent. */
-function HelpLine({ lang }: { lang: Lang }) {
-  const t = GURU_COPY[lang];
-  const numbers = lang === "pl" ? ["112", "800 70 2222"] : ["112", "988 (USA)"];
-  return (
-    <p className="guru-helpline">
-      {t.help}:{" "}
-      {numbers.map((n) => (
-        <a key={n} href={`tel:${n.replace(/\D/g, "")}`} aria-label={t.callUp(n)}>
-          {n}
-        </a>
-      ))}
-      <a href="https://findahelpline.com/" target="_blank" rel="noreferrer">
-        findahelpline.com<span className="guru-hidden"> {t.newTab}</span>
-      </a>
     </p>
   );
 }

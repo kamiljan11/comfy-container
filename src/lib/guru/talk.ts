@@ -24,12 +24,18 @@ export interface Passage extends Spot {
   words?: string;
 }
 
-export interface Exchange {
-  id: number;
+export interface Asked {
   question: string;
   passage?: Passage;
   /** The chapter that was open: "this chapter" means that one, also when it is asked again. */
   spot?: Spot;
+  /** Offered by the window and understood without the talk before it, which stays at home: only so can the
+   *  ready answer be given, which costs nothing and is there when the answers of the day are not. */
+  alone?: boolean;
+}
+
+export interface Exchange extends Asked {
+  id: number;
   outcome: Outcome;
 }
 
@@ -73,24 +79,9 @@ function change(next: Exchange[]) {
 
 export const currentTalk = (): Exchange[] => talk;
 
-export interface Asked {
-  question: string;
-  passage?: Passage;
-  spot?: Spot;
-}
-
-export function addQuestion({ question, passage, spot }: Asked): number {
+export function addQuestion(asked: Asked): number {
   const id = nextId++;
-  change([
-    ...talk,
-    {
-      id,
-      question,
-      ...(passage ? { passage } : {}),
-      ...(spot ? { spot } : {}),
-      outcome: { state: "waiting" },
-    },
-  ]);
+  change([...talk, { ...asked, id, outcome: { state: "waiting" } }]);
   return id;
 }
 

@@ -84,7 +84,7 @@ async function send(ask: Ask, id: number, signal: AbortSignal): Promise<GuruRepl
     data: {
       question: ask.question,
       lang: ask.lang,
-      earlier: earlierTurns(currentTalk(), id),
+      earlier: ask.alone ? [] : earlierTurns(currentTalk(), id),
       page: { token: p.token, work: await p.work },
       agreed: hasConsent(),
       ...(spot ? { spot: { book: spot.book, id: spot.id, block: spot.block } } : {}),
@@ -119,7 +119,8 @@ function stoppedBy(signal: AbortSignal): Promise<never> {
 /** Asks and writes the outcome into the talk. A question that sounds like a crisis does not leave the
  *  browser: the help lines are here already. */
 export async function askTheGuru(ask: Ask, signal: AbortSignal): Promise<void> {
-  const id = addQuestion(ask);
+  const { question, passage, spot, alone } = ask;
+  const id = addQuestion({ question, passage, spot, alone });
   if (soundsLikeCrisis(ask.question)) return settle(id, { state: "crisis" });
   try {
     const stopped = stoppedBy(signal);

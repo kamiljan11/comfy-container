@@ -16,7 +16,7 @@ import { createServer } from "node:http";
 const port = Number(process.argv[2] ?? 4311);
 const file = { text: null, version: 0 };
 const state = { guru: "on", model: "good", store: "up" };
-const seen = { calls: 0, finished: 0, left: 0, reads: 0, writes: 0 };
+const seen = { calls: 0, passages: 0, finished: 0, left: 0, reads: 0, writes: 0 };
 
 const body = (req) =>
   new Promise((done) => {
@@ -64,6 +64,7 @@ QUOTE [F1.40]: From a spiritual perspective, suffering is not simply a negative 
 async function model(req, res) {
   const asked = await body(req);
   seen.calls++;
+  if (asked.includes("<passage address=")) seen.passages++;
   // the first step of the guru asks for chapters only
   const where = asked.includes("PICK: none");
   // 3 characters a token, as measured with the real model; nothing is ever in the cache here, so the
