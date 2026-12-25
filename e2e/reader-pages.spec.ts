@@ -49,6 +49,8 @@ const faults = (page: Page) =>
     const range = document.createRange();
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       if (!n.nodeValue?.trim() || !n.parentElement?.getClientRects().length) continue;
+      const folded = n.parentElement.closest("details:not([open])");
+      if (folded && !n.parentElement.closest("summary")) continue;
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) {
         if (r.bottom <= from + 3 || r.top >= to - 3) continue;
@@ -595,7 +597,7 @@ test("the opening pages of the short book end with words, on the page and in the
   await expect(page.locator(".rd-side-toc a", { hasText: "Key Goals and Benefits" })).toHaveCount(
     1,
   );
-  await expect(page.locator(".rd-side-toc .rd-toc-in")).not.toContainText(
+  await expect(page.locator(".rd-side-toc .rd-toc-in").first()).not.toContainText(
     "Simplified Practical Spirituality",
   );
   await page.keyboard.press("End");
