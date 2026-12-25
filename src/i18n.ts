@@ -1,4 +1,5 @@
-import { type HomeProjectId } from "./data/projects";
+import { BOOK_PAGES } from "./data/bookPages";
+import { type FormerHomeProjectId, type HomeProjectId } from "./data/projects";
 
 export type Lang = "en" | "pl";
 
@@ -17,7 +18,17 @@ interface SiteTranslation {
   };
   pains: { label: string; title: string; lead: string };
   // What sets Kamil apart from other engineers: business context and building only what pays off.
-  difference: { label: string; title: string; p1: string; p2a: string; p2b: string; p2c: string };
+  difference: {
+    label: string;
+    title: string;
+    /** Ties the section to the chart above it. */
+    lead: string;
+    p1: string;
+    p2a: string;
+    p2b: string;
+    p2c: string;
+    stack: string;
+  };
   solutions: { label: string; title: string; lead: string; more: string; proofLabel: string };
   stats: string[];
   about: {
@@ -30,11 +41,16 @@ interface SiteTranslation {
     meta: string[];
     milestones: Array<{ year: string; desc: string }>;
   };
-  work: { label: string };
   capabilities: { label: string };
   engage: { label: string };
+  /** The page of the books, /ksiazki. */
   beyond: {
     title: string;
+    /** What the books are and for whom. */
+    lead: string;
+    /** Language, price of today, forms. */
+    facts: string;
+    author: string;
     body: string;
     short: string;
     full: string;
@@ -44,9 +60,14 @@ interface SiteTranslation {
     h2: string;
     sub: string;
     findMe: string;
+    /** The label of the last section of the homepage. */
+    label: string;
+    /** The homepage closes with three ways on, one for each kind of visitor. */
+    waysLead: string;
+    ways: { who: string; text: string; href: string }[];
   };
   /** By project id (src/data/projects.json), so a text cannot end up under another project. */
-  projects: Record<HomeProjectId, { outcome: string }>;
+  projects: Record<HomeProjectId | FormerHomeProjectId, { outcome: string }>;
   caps: Array<{ title: string; desc: string; tags: string[] }>;
   engageModes: Array<{ mode: string; title: string; desc: string; detail: string; cta: string }>;
 }
@@ -60,7 +81,7 @@ export const T: Record<Lang, SiteTranslation> = {
       h1em: "manual work.",
       sub: "I build systems that work instead of your team. Then I train them to run it.",
       cta: "Show me your process",
-      ctaGhost: "See systems in production",
+      ctaGhost: "See systems and tools",
       partner:
         "Bigger builds run with CetusPro, a Rzeszów software house whose developers join when a project needs more people.",
       dayTeaser: "tasks for AI agents in one day",
@@ -71,12 +92,14 @@ export const T: Record<Lang, SiteTranslation> = {
       lead: "Sometimes one order is enough for it to hurt, and every next one makes it worse.",
     },
     difference: {
-      label: "The difference",
-      title: "Business context, not just code",
+      label: "Who decides",
+      title: "First I check that it pays off",
+      lead: "The agents on the chart carry out tasks. Which tasks are worth doing at all is my part of the work.",
       p1: "Most engineers start from the technology. I start from the business, because I have built and run companies myself, and spent twelve-plus years on the side that pays for software. I know how a solution has to be built to really work inside a company, with the people, the processes and the mess that are actually there, not the ones on a slide.",
       p2a: "And I build only what pays off: ",
       p2b: "what saves time, saves money and cuts the chaos",
       p2c: ". If something will not earn back its cost, I will tell you before you pay for it.",
+      stack: "What I build with",
     },
     solutions: {
       label: "How I can help",
@@ -113,25 +136,58 @@ export const T: Record<Lang, SiteTranslation> = {
         },
       ],
     },
-    work: { label: "Selected Work" },
     capabilities: { label: "Capabilities" },
     engage: { label: "Work With Me" },
     beyond: {
-      title: "Twelve years of practice, one guidebook",
-      body: 'Before I built AI systems, my long project was inner: twelve years of spiritual practice and study, and for the last six of them I was writing this book. It took two earlier books to learn how to write this one. The result is "Simplified Practical Spirituality," a practical, tradition-agnostic guidebook. Both editions are free and always will be. It\'s what I have to give back, and it stays that way. Start with the short one.',
-      short: "Short version: 99 pages, about an hour",
-      full: "Complete guidebook: 199 pages",
+      title: "Spirituality for everyday life",
+      lead: "A guide in two versions, short and full, for people looking for a spiritual path of their own. It explains suffering, consciousness and happiness, then shows what to practise on an ordinary day. There is no religion or group to join.",
+      facts: "In English, free. Read here right away, or take the EPUB or PDF with you.",
+      author: "Who wrote it",
+      body: "I'm Kamil Jan. I spent twelve years practising and studying spiritual, religious and philosophical traditions, and for the last six of them I was writing this guide. Two earlier books taught me how to write it. Today I build AI systems, which is what the rest of this site is about.",
+      short: `Short version: ${BOOK_PAGES.short.pages} pages, about an hour`,
+      full: `Complete guidebook: ${BOOK_PAGES.full.pages} pages`,
       hint: "PDFs with clickable contents and chapter navigation.",
     },
     contact: {
       h2: "Ready to build something?",
       sub: "Have a project in mind, want to talk about working together, or looking for someone to hire? I reply personally.",
       findMe: "or find me on",
+      label: "Contact",
+      waysLead: "Pick what brought you here. I reply personally.",
+      ways: [
+        {
+          who: "Work to automate at your company?",
+          text: "Show me your process",
+          href: "/kontakt",
+        },
+        { who: "Hiring an AI engineer?", text: "See my CV", href: "/cv" },
+        { who: "Want to work like this yourself?", text: "See the Claude course", href: "/kurs" },
+      ],
     },
     projects: {
       "mas-group": {
         outcome:
-          "Built a custom B2B operations platform: pricing calculators per product line, quote-to-order pipeline with 13-stage tracking, commission management, and role-based access for clients, sales reps, and admins. Deployed across MAS Group's auto parts, print, and logistics verticals.",
+          "A platform that takes an order from the quote to delivery through a 13-stage pipeline: price calculators, commissions, SMS updates to customers. The sales team works on it in the field, from a phone. Auto parts, print and logistics in one place.",
+      },
+      "site-chat": {
+        outcome:
+          "It answers questions about my work from the same files the pages are built from, and says so when it does not know. It sits in the bottom corner of this page, so you can test it right now.",
+      },
+      "higher-mind": {
+        outcome:
+          "AI agents write my code, and this set of checks stops a change that looks wrong before it ships. The orange bars on the chart below are its stops.",
+      },
+      "ai-dictionary": {
+        outcome:
+          "666 hard words about AI and IT in plain language, Polish and English. Each one has a weak and a better prompt to copy. No account needed.",
+      },
+      "waiting-for-you": {
+        outcome:
+          "Several Claude Code conversations at once, and each may be waiting for your decision. This panel puts their questions on cards. You answer on the card and press Enter yourself.",
+      },
+      "claude-autoshutdown": {
+        outcome:
+          "Turns the computer off only when every Claude Code session and its helpers have really finished. For long jobs left running overnight, on Windows and Linux.",
       },
       flyt: {
         outcome:
@@ -151,7 +207,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       ekomoc: {
         outcome:
-          "Built a field-sales CRM for energy audit teams: 9-stage order pipeline, role-based access (salesperson / auditor / admin), automated DOCX/PDF generation for government funding contracts, map view, push notifications, and performance leaderboard.",
+          "A CRM for teams that sell energy audits in the field: a 9-stage order pipeline and a separate view for the salesperson, the auditor and the admin. The system builds the government funding contract from the order data (DOCX and PDF), so nobody fills it in by hand.",
       },
       workshop: {
         outcome:
@@ -171,13 +227,13 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         title: "AI & Automation",
-        desc: "n8n workflows, LLM integrations, automated status calls and SMS, running in production; a two-way voice agent is still being hardened. But building is only half of it: I coach teams to actually adopt AI, turn complex tools into simple daily habits, and leave behind documentation and people who can run it without me.",
+        desc: "I build AI into work a company already does: reading documents, drafting replies and quotes, moving data between systems. Running today, for example: the chat on this site and the agents that work for me on a schedule. A phone agent got as far as a prototype in May 2026. Building is only half of it: I coach teams to adopt AI, turn complex tools into simple daily habits, and leave behind documentation and people who can run it without me.",
         tags: [
           "n8n Workflows",
           "Structured JSON Outputs",
           "Error Handling & Retries",
           "Webhooks & REST APIs",
-          "Voice Agents",
+          "AI Agents",
           "LLM Integrations",
           "AI Enablement",
         ],
@@ -229,7 +285,7 @@ export const T: Record<Lang, SiteTranslation> = {
       h1em: "ręcznej pracy.",
       sub: "Buduję systemy, które pracują za Twój zespół. Potem uczę go z nich korzystać.",
       cta: "Pokaż mi swój proces",
-      ctaGhost: "Zobacz działające systemy",
+      ctaGhost: "Zobacz systemy i narzędzia",
       partner:
         "Większe wdrożenia realizuję z rzeszowskim software house'em CetusPro: jego developerzy dołączają, gdy projekt wymaga większego zespołu.",
       dayTeaser: "zadań dla agentów AI w jeden dzień",
@@ -240,12 +296,14 @@ export const T: Record<Lang, SiteTranslation> = {
       lead: "Czasem boli już przy jednym zamówieniu, a z każdym kolejnym bardziej.",
     },
     difference: {
-      label: "Różnica",
-      title: "Kontekst biznesowy, nie tylko kod",
+      label: "Kto decyduje",
+      title: "Najpierw liczę, czy to się opłaca",
+      lead: "Agenci z wykresu wykonują zadania. Które zadania w ogóle warto zrobić, to już moja część pracy.",
       p1: "Większość inżynierów zaczyna od technologii. Ja zaczynam od biznesu, bo sam budowałem i prowadziłem firmy, a ponad dwanaście lat spędziłem po stronie, która za oprogramowanie płaci. Wiem, jak zbudować rozwiązanie, żeby naprawdę działało w firmie, z ludźmi, procesami i bałaganem, które są tam naprawdę, a nie na slajdzie.",
       p2a: "I buduję tylko to, co się opłaca: ",
       p2b: "co oszczędza czas, pieniądze i zmniejsza chaos",
       p2c: ". Jeśli coś nie zarobi na siebie, powiem to, zanim za to zapłacisz.",
+      stack: "W czym buduję",
     },
     solutions: {
       label: "Jak mogę pomóc",
@@ -282,25 +340,58 @@ export const T: Record<Lang, SiteTranslation> = {
         },
       ],
     },
-    work: { label: "Wybrane Projekty" },
     capabilities: { label: "Kompetencje" },
     engage: { label: "Współpraca" },
     beyond: {
-      title: "Dwanaście lat praktyki, jeden przewodnik",
-      body: 'Zanim zacząłem budować systemy AI, moim długim projektem była praca wewnętrzna: dwanaście lat praktyki i poszukiwań, a przez ostatnie sześć z nich pisałem tę książkę. Zanim powstała wersja ostateczna, napisałem dwie wcześniejsze książki. Tak powstało „Simplified Practical Spirituality", praktyczny przewodnik ponad tradycjami (po angielsku). Obie wersje są darmowe i takie zostaną. To mój wkład od siebie i tak ma zostać. Zacznij od krótkiej.',
-      short: "Wersja skrócona: 99 stron, około godziny",
-      full: "Pełny przewodnik: 199 stron",
+      title: "Duchowość na co dzień",
+      lead: "Przewodnik w dwóch wersjach, krótkiej i\u00a0pełnej, dla osób, które szukają własnej drogi duchowej. Tłumaczy, skąd bierze się cierpienie, czym są świadomość i\u00a0szczęście, i\u00a0pokazuje, co ćwiczyć w zwykły dzień. Nie trzeba należeć do żadnej religii ani grupy.",
+      facts: "Po angielsku, bezpłatnie. Czytasz od razu tutaj albo pobierasz EPUB lub PDF.",
+      author: "Kto to napisał",
+      body: "Nazywam się Kamil Jan. Przez dwanaście lat praktykowałem i poznawałem tradycje duchowe, religijne i filozoficzne, a przez ostatnie sześć z nich pisałem ten przewodnik. Na dwóch wcześniejszych książkach nauczyłem się, jak go napisać. Dziś buduję systemy AI i o tym jest reszta tej strony.",
+      short: `Wersja skrócona: ${BOOK_PAGES.short.pages} stron, około godziny`,
+      full: `Pełny przewodnik: ${BOOK_PAGES.full.pages} stron`,
       hint: "PDF-y z klikalnym spisem treści i nawigacją po rozdziałach.",
     },
     contact: {
       h2: "Gotowy coś zbudować?",
       sub: "Masz konkretny projekt, chcesz porozmawiać o współpracy albo szukasz kogoś do zatrudnienia? Odpowiadam osobiście.",
       findMe: "lub znajdź mnie na",
+      label: "Kontakt",
+      waysLead: "Wybierz, co Cię tu przyprowadziło. Odpowiadam osobiście.",
+      ways: [
+        {
+          who: "Masz w firmie coś do zautomatyzowania?",
+          text: "Pokaż mi swój proces",
+          href: "/kontakt",
+        },
+        { who: "Szukasz inżyniera AI?", text: "Zobacz moje CV", href: "/cv" },
+        { who: "Chcesz sam tak pracować?", text: "Zobacz kurs Claude", href: "/kurs" },
+      ],
     },
     projects: {
       "mas-group": {
         outcome:
-          "Zbudowałem własną platformę operacyjną B2B: kalkulatory cen per linia produktów, pipeline ofert z 13-etapowym śledzeniem, zarządzanie prowizjami i dostęp oparty na rolach dla klientów, handlowców i adminów. Wdrożone w pionach części, druku i logistyki MAS Group.",
+          "Platforma, która prowadzi zamówienie od wyceny do dostawy przez 13 etapów: kalkulatory cen, prowizje, SMS-y do klientów. Handlowcy pracują na niej w terenie, z telefonu. Części, druk i logistyka w jednym miejscu.",
+      },
+      "site-chat": {
+        outcome:
+          "Odpowiada na pytania o moją pracę z tych samych plików, z których powstają strony, i mówi, kiedy czegoś nie wie. Stoi w dolnym rogu tej strony, więc możesz go sprawdzić od razu.",
+      },
+      "higher-mind": {
+        outcome:
+          "Kod piszą mi agenci AI, a ten zestaw kontroli zatrzymuje zmianę, która wygląda na błędną, zanim trafi do produktu. Pomarańczowe słupki na wykresie niżej to jego zatrzymania.",
+      },
+      "ai-dictionary": {
+        outcome:
+          "666 trudnych słów o AI i IT prostym językiem, po polsku i angielsku. Przy każdym słabe i lepsze polecenie do skopiowania. Bez zakładania konta.",
+      },
+      "waiting-for-you": {
+        outcome:
+          "Kilka rozmów z Claude Code naraz, a każda może czekać na Twoją decyzję. Ten panel zbiera ich pytania na kartach. Odpowiadasz na karcie, Enter naciskasz sam.",
+      },
+      "claude-autoshutdown": {
+        outcome:
+          "Wyłącza komputer dopiero wtedy, gdy każda sesja Claude Code i jej pomocnicy naprawdę skończą. Do długich zadań zostawionych na noc, na Windowsie i Linuksie.",
       },
       flyt: {
         outcome:
@@ -320,7 +411,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       ekomoc: {
         outcome:
-          "Zbudowałem CRM dla zespołów sprzedaży audytów energetycznych: 9-etapowy pipeline zamówień, dostęp oparty na rolach (handlowiec / audytor / admin), automatyczne generowanie DOCX/PDF dla wniosków Czyste Powietrze, widok mapy, push notyfikacje i tabela wyników.",
+          "CRM dla zespołów, które sprzedają audyty energetyczne w terenie: 9 etapów zamówienia i osobny widok dla handlowca, audytora i admina. Dokumenty do programu Czyste Powietrze system składa z danych zamówienia (DOCX i PDF), więc nikt nie wypełnia ich ręcznie.",
       },
       workshop: {
         outcome:
@@ -340,8 +431,8 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         title: "AI i Automatyzacja",
-        desc: "Workflowy n8n, integracje LLM, automatyczne telefony i SMS-y o statusie, działające na produkcji; dwukierunkowy agent głosowy jest jeszcze dopracowywany. Ale budowanie to połowa roboty: szkolę zespoły z realnej adopcji AI, zamieniam złożone narzędzia w proste codzienne nawyki i zostawiam dokumentację oraz ludzi, którzy poprowadzą to beze mnie.",
-        tags: ["Workflowy n8n", "Agenty Głosowe", "Integracje LLM", "Wdrażanie AI"],
+        desc: "Wbudowuję AI w pracę, którą firma i tak wykonuje: czytanie dokumentów, przygotowanie odpowiedzi i wycen, przenoszenie danych między systemami. Dziś działają na przykład czat na tej stronie i agenci, którzy pracują dla mnie według harmonogramu. Agent telefoniczny doszedł w maju 2026 do prototypu. Budowanie to połowa roboty: uczę zespoły korzystać z AI, zamieniam złożone narzędzia w proste codzienne nawyki i zostawiam dokumentację oraz ludzi, którzy poprowadzą to beze mnie.",
+        tags: ["Workflowy n8n", "Agenci AI", "Integracje LLM", "Wdrażanie AI"],
       },
       {
         title: "Strategia, Przywództwo i Consulting",
@@ -376,7 +467,7 @@ export const T: Record<Lang, SiteTranslation> = {
         title: "Etat lub długoterminowo",
         desc: "Otwarty zarówno na zatrudnienie, jak i długoterminowe projekty. Remote-first. Najskuteczniejszy tam, gdzie trzeba zbudować infrastrukturę AI od zera i sprawić, żeby zespół naprawdę z niej korzystał. Jedno i drugie robiłem we własnych firmach. Równie mocny w przejęciu warstwy produktowej, wzrostowej lub operacyjnej.",
         detail:
-          "Etat lub kontrakt · Remote-first · AI Coach / Lead ds. wdrażania AI · Head of AI / Ops",
+          "Etat lub kontrakt · Remote-first · Inżynier automatyzacji i wdrożeń AI · Inżynier rozwiązań AI",
         cta: "Skontaktuj się",
       },
     ],

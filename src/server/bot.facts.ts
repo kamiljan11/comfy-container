@@ -9,8 +9,8 @@ import chatFacts from "../data/chatFacts.json";
 import { AREAS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT, type Job, type Labeled } from "../data/cv";
-import { POSTS, type Post } from "../data/posts";
-import { HOME_PROJECTS, PROJECTS, type Project } from "../data/projects";
+import type { Post } from "../data/posts";
+import { PROJECTS, type Project } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import {
@@ -24,6 +24,7 @@ import {
 } from "../content/kurs/pl";
 import { FREE_FILM_ID, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { CONTACT, SOCIAL } from "../lib/social";
+import { postsOut } from "./blog.server";
 
 const SITE = "kamiljan.com";
 /** Posts with a description in the prompt; older ones keep title and address, so it stays short. */
@@ -67,10 +68,12 @@ const STATUS_WORDS: Record<Project["status"], string> = {
 
 /** What the project does, in the words of the page that already describes it. */
 function about(p: Project): string {
-  const home = HOME_PROJECTS.find((h) => h.id === p.id);
-  if (home) return T.en.projects[home.id].outcome;
+  // the CV first: the homepage text of a tool points at things only the page shows (the chart)
   const cv = p.cvProject && CV_CONTENT.en.projects.find((j) => j.role === p.cvProject);
   if (cv) return plainLinks(cv.bullets[0].replace(/ \[Code on GitHub\].*$/, ""));
+  const texts: Partial<Record<string, { outcome: string }>> = T.en.projects;
+  const text = texts[p.id];
+  if (text) return text.outcome;
   const study = CASE_STUDIES.en.find((c) => c.slug === p.caseStudy);
   return study ? firstSentences(study.resultsPreview, 2) : "";
 }
@@ -140,9 +143,10 @@ function postLine(p: Post, i: number, today: string): string {
   );
 }
 
-export function postLines(today: string, posts: readonly Post[] = POSTS): string {
-  const newest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
-  const older = posts.length - newest.length;
+export function postLines(today: string, posts?: readonly Post[]): string {
+  const out = postsOut(today, posts);
+  const newest = out.slice(0, MAX_POSTS);
+  const older = out.length - newest.length;
   return [
     ...newest.map((p, i) => postLine(p, i, today)),
     ...(older ? [line(`${String(older)} older posts are listed at ${SITE}/blog.`)] : []),
@@ -177,7 +181,7 @@ export function siteLines(today: string): string {
     ...CASE_STUDIES.en
       .filter((c) => !linked.has(c.slug))
       .map((c) => line(`#${c.slug}: ${c.title}`)),
-    `Blog (${SITE}/blog), ${String(POSTS.length)} posts so far, newest first:`,
+    `Blog (${SITE}/blog), ${String(postsOut(today).length)} posts so far, newest first:`,
     postLines(today),
   ].join("\n");
 }

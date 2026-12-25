@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
 import { type Lang } from "../i18n";
 import { submitLead } from "../lib/lead.functions";
 import { consultMessage } from "../lib/consult";
+import { CONTACT, SOCIAL } from "../lib/social";
 
 /**
  * The free-consultation form, shared by /kontakt and every service and area
@@ -122,9 +123,17 @@ export function ConsultForm({ lang, source, idPrefix }: Props) {
     }
   };
 
+  // The thank-you is far shorter than the form it replaces, so on a phone the reader was left looking
+  // at whatever slid up. A screen reader reads what gets the focus. The jump is instant: the page's smooth
+  // scrolling was cut short now and then, because the page grows shorter at the same moment.
+  const focusOnMount = useCallback((el: HTMLDivElement | null) => {
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, []);
+
   if (status.state === "sent") {
     return (
-      <div className="kontakt-done" role="status">
+      <div className="kontakt-done" role="status" tabIndex={-1} ref={focusOnMount}>
         <strong>{c.sent}</strong>
         <span>{c.sentBody}</span>
       </div>
@@ -194,7 +203,11 @@ export function ConsultForm({ lang, source, idPrefix }: Props) {
       </form>
       <p className="kontakt-alt">
         {c.or} <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a> ·{" "}
-        <a href="https://linkedin.com/in/kamiljan11" target="_blank" rel="noreferrer">
+        <a href={`https://${CONTACT.whatsapp}`} target="_blank" rel="noreferrer">
+          WhatsApp
+        </a>{" "}
+        ·{" "}
+        <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
           LinkedIn
         </a>
       </p>

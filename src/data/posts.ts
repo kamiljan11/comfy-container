@@ -1,8 +1,11 @@
-import { type Lang } from "../i18n";
+import type { Lang } from "../i18n";
 
 /**
  * Blog posts. Content is data, not JSX, so a post is added here and nowhere
- * else: /blog lists this array and /blog/$slug renders one entry.
+ * else: /blog lists this array, /blog/$slug renders one entry and /sitemap.xml
+ * names it, each through src/server/blog.server.ts, which leaves out the posts
+ * whose day has not come. Pages must not import this file: every text in it
+ * would travel to the browser.
  *
  * Text blocks may carry links written as [label](https://…); `inlineSegments` in
  * src/lib/inline.ts turns them into anchors. Every fact in a post has to come
@@ -11,7 +14,8 @@ import { type Lang } from "../i18n";
  */
 
 export type Block =
-  | { t: "p"; text: string }
+  /** `film`: id of a YouTube film the paragraph links; it shows once YouTube shows the film (ADR 0021) */
+  | { t: "p"; text: string; film?: string }
   | { t: "h2"; id: string; text: string }
   | { t: "list"; items: string[] }
   | { t: "code"; code: string }
@@ -21,6 +25,8 @@ export type Block =
 
 export type PostBody = {
   title: string;
+  /** the title for search results and shared links, when `title` is too long for them */
+  seoTitle?: string;
   description: string;
   lead: string;
   blocks: Block[];
@@ -28,8 +34,15 @@ export type PostBody = {
 
 export type Post = {
   slug: string;
-  /** ISO date, shown as the publication date */
+  /**
+   * ISO date, shown as the publication date. The post exists from midnight in Poland on that day: a
+   * date ahead makes it wait on the site and come out by itself (ADR 0021).
+   */
   date: string;
+  /** stands on the site before its date; only for the one post that was public before the date decided */
+  early?: true;
+  /** slugs of posts on a close subject; nothing shows them yet, the blog gate (pull request 207) will */
+  related?: string[];
   repo?: string;
   /**
    * Set when the full text was published elsewhere (ADR 0007). The post is then
@@ -37,7 +50,18 @@ export type Post = {
    */
   external?: { url: string; source: string };
   /** Thumbnail on the /blog list; every post has one (ADR 0007, revision). */
-  cover: { src: string; width: number; height: number; alt: Record<Lang, string> };
+  cover: {
+    src: string;
+    /** the English card, for a card with Polish words in it */
+    srcEn?: string;
+    width: number;
+    height: number;
+    alt: Record<Lang, string>;
+    /** photo source or "AI-generated", written over the card as text */
+    credit?: Record<Lang, string>;
+    /** for a licence that asks for them (CC): `licenceName` is the part of `credit` that links to it */
+    creditLinks?: { source: string; licence: string; licenceName: string };
+  };
   body: Record<Lang, PostBody>;
 };
 
@@ -85,15 +109,264 @@ const MONITOR = {
 
 export const POSTS: Post[] = [
   {
-    slug: "claude-od-zera-darmowy-kurs",
-    date: "2026-12-30",
+    slug: "klon-ai-na-laptopie",
+    // the day of the film about how the clone was made (YouTube, 17:00 in Poland)
+    date: "2027-01-14",
+    related: [
+      "oszusci-moga-podrobic-glos-wnuczka",
+      "deepfake-jak-sie-chronic",
+      "ile-naprawde-kosztuje-ai-w-firmie",
+    ],
     cover: {
-      src: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+      src: "/blog/klon-ai-na-laptopie/thumb.webp",
+      srcEn: "/blog/klon-ai-na-laptopie/thumb-en.webp",
       width: 1600,
       height: 900,
       alt: {
-        pl: "Okładka poradnika: napis Claude od zera i lista czterech poziomów, od czatu po mój system",
-        en: "Guide cover: the words Claude from scratch and a list of four levels, from the chat to my own system",
+        pl: "Okładka: napis Klon AI na laptopie, 13 999 zł albo 120 zł miesięcznie, obok kadr z filmu, w którym usta zrobiła AI",
+        en: "Cover: the words AI clone on a laptop, 3,370 dollars or 29 dollars a month, next to a video frame in which AI made the lips",
+      },
+      credit: {
+        pl: "Usta na tym kadrze zrobiła AI",
+        en: "The lips in this frame were made by AI",
+      },
+    },
+    body: {
+      pl: {
+        title: "Klon AI na własnym laptopie: ile kosztuje i jaki sprzęt wystarczy",
+        seoTitle: "Klonowanie głosu AI i twarzy: koszt, sprzęt, licencje",
+        description:
+          "Laptop od 13\u00a0999\u00a0zł albo abonament za około 120 zł miesięcznie. Sprawdź, czy Twój komputer wystarczy na klon głosu i twarzy.",
+        lead: "Mój klon AI to film, w którym moja twarz mówi moim głosem słowa, których nigdy nie nagrałem. Robię go na laptopie, który w lutym 2026 kosztował od 13\u00a0999\u00a0zł. Głos i usta robi AI, czyli programy wyuczone na tysiącach przykładów. Zwykły laptop biurowy jest za słaby, bo program do ruchu ust potrzebuje mocnej karty graficznej (to część komputera, która rysuje obraz), takiej jak w najmocniejszych laptopach do gier. Nie masz takiego? Podobny film zrobisz w internecie, w serwisie HeyGen, od 29 dolarów miesięcznie, czyli za około 120 zł, i na filmach z tego planu wolno zarabiać.",
+        blocks: [
+          { t: "h2", id: "koszt", text: "Ile kosztuje klon AI zrobiony u siebie?" },
+          {
+            t: "p",
+            text: "Programy do głosu i ruchu ust pobrałem i uruchamiam u siebie bez opłat, na laptopie ASUS ProArt PX13, tym [za 13\u00a0999\u00a0zł](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a). Każdy program ma jednak warunki użycia, o nich niżej, w części o zarabianiu. [Prąd na film](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) to mniej niż złotówka. Do tekstów i montażu płacę jeszcze za [Claude](https://claude.com/pricing), asystenta AI, do którego pisze się zwykłymi zdaniami, od 20 dolarów miesięcznie. Do klona nie jest potrzebny.",
+          },
+          {
+            t: "p",
+            text: "Więcej kosztuje czas. Film na około 40 sekund to dla laptopa około 3 godzin pracy: mniej więcej po godzinie na głos, na usta i na resztę, czyli muzykę i złożenie całości. Od pierwszej instalacji do pierwszego gotowego filmu minęło mi 14 dni.",
+          },
+          {
+            t: "p",
+            text: "HeyGen kosztował 24 grudnia 2026 [od 29 dolarów miesięcznie](https://www.heygen.com/pricing) przy płatności co miesiąc, czyli około 120 zł. Wersja bezpłatna daje 3 filmy w miesiącu, każdy do minuty i ze znakiem HeyGen na obrazie. Za 13\u00a0999\u00a0zł masz około 116 miesięcy HeyGen, prawie dziesięć lat. Dlatego nie kupowałbym takiego laptopa tylko dla klona. Klon u siebie opłaca się, gdy masz już taki laptop albo gdy Twoje nagrania nie mogą trafić do obcej firmy.",
+          },
+          { t: "h2", id: "sprzet", text: "Jaki komputer do tego wystarczy?" },
+          {
+            t: "p",
+            text: "Liczy się [karta graficzna](/slowniczek/gpu), która tutaj rysuje także usta. Ma [własną pamięć](/slowniczek/vram), osobną od pamięci komputera, i to jej szukasz. [Autorzy VidDub](https://github.com/LAW1223/VidDub), programu do ruchu ust, piszą, że trzeba od 16 do 20 GB (gigabajtów, miary pamięci) lub więcej, na karcie firmy NVIDIA. W obecnych laptopach do gier tyle mają [tylko dwie jej karty](https://www.nvidia.com/en-us/geforce/laptops/compare/): RTX 5080 (16 GB) i RTX 5090 (24 GB). Pozostałe mają 8 albo 12 GB. Mój laptop jest wyjątkiem: jego karta firmy AMD nie ma własnej pamięci i korzysta ze 128 GB całego komputera. Innej karty AMD nie sprawdzałem.",
+          },
+
+          {
+            t: "p",
+            text: "Sam głos potrzebuje mniej: [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), program do klonowania głosu, chce około 8 GB pamięci karty i ma polski na liście 30 języków.",
+          },
+          {
+            t: "p",
+            text: "Ile ma Twoja karta? W Windows naciśnij razem Ctrl, Shift i Esc. Otworzy się okno Menedżer zadań. Kliknij Wydajność, potem GPU (tak Windows nazywa kartę graficzną) i spójrz pod wykres: [pamięć dedykowana GPU](https://www.corsair.com/ww/pl/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/) to własna pamięć karty. Jeśli tej linii nie ma, karta nie ma własnej pamięci i zostaje Ci HeyGen.",
+          },
+          {
+            t: "p",
+            text: "Programy uruchamia się, wpisując [polecenia](/slowniczek/terminal), czyli krótkie linie tekstu, w osobnym oknie. Instrukcje są po angielsku. Kroków instalacji tu nie ma, bo sprawdziłem je tylko na swoim komputerze.",
+          },
+          { t: "h2", id: "zarabianie", text: "Czy wolno na tym zarabiać?" },
+          {
+            t: "p",
+            text: "Zależy od programu i serwisu, bo każdy ma własne warunki, czyli [licencję](/slowniczek/licencja). Niżej stan na 24.12.2026. To nie jest porada prawna, więc przed pierwszym płatnym filmem przeczytaj warunki samodzielnie.",
+          },
+          {
+            t: "list",
+            items: [
+              "[HeyGen](https://www.heygen.com/terms): w planie płatnym wolno, serwis nie ogranicza użycia filmów. Plan bezpłatny jest tylko do użytku prywatnego i na próbę. Film z niego należy do HeyGen, który może go sprzedawać, a nagrania Twojej twarzy i głosu przekazać innym firmom do uczenia ich AI, nawet gdy zamkniesz konto. Nie chcesz tego? Nie wgrywaj tam swojej twarzy ani głosu.",
+              "[ElevenLabs](https://elevenlabs.io/pricing), serwis do samego głosu: klonowanie i zgoda na zarabianie od planu za 6 dolarów miesięcznie.",
+              "[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), głos u siebie: wolno zarabiać, także w firmie.",
+              "[OmniVoice](https://huggingface.co/k2-fsa/OmniVoice), program, który klonuje głos z 9 sekund nagrania: jego model, czyli plik, bez którego program nie działa, jest tylko do użytku niekomercyjnego. Twórcy, który chciał używać go w filmach na YouTube i na nich zarabiać, autorzy [odpisali](https://github.com/k2-fsa/OmniVoice/issues/235), że nie mogą dać na to licencji.",
+              "[VidDub](https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE), usta: możesz zarabiać na filmach, które robisz samodzielnie i we własnym imieniu, także na zamówienie klienta. Nie możesz używać go jako pracownik ani w imieniu firmy, chyba że autorzy zgodzą się na piśmie. Nikomu nie dawaj dostępu do programu.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Klonujesz tylko siebie albo kogoś, kto się zgodził. Jest też przepis Unii Europejskiej: [od 2 sierpnia 2026](https://digital-strategy.ec.europa.eu/pl/faqs/transparency-obligations-under-article-50-ai-act) kto publikuje film z klonem zawodowo, dla firmy albo regularnie na tym zarabia, musi ujawnić, że zrobiła go AI. Widz ma się o tym dowiedzieć najpóźniej wtedy, gdy pierwszy raz widzi film, więc powiedz to na początku, a nie tylko w opisie. Prywatnego, niezawodowego użytku to nie dotyczy.",
+          },
+
+          { t: "h2", id: "mruganie", text: "Czy klon mruga i jak wyglądają jego usta?" },
+          {
+            t: "p",
+            text: "[Awatar](/slowniczek/awatar-ai) to postać na ekranie, którą porusza komputer. Klon to awatar z Twoją twarzą i Twoim głosem. Pod filmami z awatarami widzowie piszą: „Tylko mrugać zapomniał” albo „dziwnie wygląda ten avatar, jak by nie miał zębów”. Mój mruga, bo oczy, mruganie i ruch głowy pochodzą z prawdziwego nagrania, a program rysuje od nowa tylko usta i ich okolicę.",
+          },
+          {
+            t: "p",
+            text: "W drugim dniu prób usta rysował inny program, LTX-2.3, i zęby świeciły na biało. W VidDub to zniknęło.",
+          },
+          {
+            t: "img",
+            src: "/blog/klon-ai-na-laptopie/proba-pl.webp",
+            alt: "Dwa kadry z moich prób obok siebie. Po lewej drugi dzień: zęby świecą na biało. Po prawej siódmy dzień: usta wyglądają zwyczajnie",
+            caption: "Drugi dzień prób, LTX-2.3: zęby świecą. Siódmy dzień, VidDub: już nie.",
+            width: 1600,
+            height: 870,
+          },
+          {
+            t: "p",
+            text: "Jeden słaby punkt został: program wygładza skórę wokół ust. Zarost przywróciłem z prawdziwego nagrania, ale wargi dalej są gładsze niż w życiu.",
+          },
+          {
+            t: "p",
+            text: "Możesz to ocenić w [filmie, w którym mówi mój klon](https://www.youtube.com/shorts/FLJ8HI8lKIk). Trwa niecałą minutę i opowiada, jak karta graficzna zawiesiła się 6 razy, zanim to wszystko zadziałało.",
+            film: "FLJ8HI8lKIk",
+          },
+          { t: "h2", id: "glos", text: "Dlaczego sklonowany głos brzmi sztucznie?" },
+          {
+            t: "p",
+            text: "Przyczyny zmierzyłem na własnym [sklonowanym głosie](/slowniczek/klon-glosu).",
+          },
+          {
+            t: "list",
+            items: [
+              "**Ucięte końcówki.** Program do głosu z góry zakłada, ile potrwa zdanie, a gdy się nie mieści, urywa ostatnią sylabę. Pomogło zwolnienie mowy o 8 procent.",
+              "**Pytania nie idą w górę.** W długich pytaniach na „Czy” głos nie podnosił się u mnie tak, jak powinien, więc bezpieczniej zacząć film zwykłym zdaniem.",
+              "**Angielskie nazwy i liczby.** W tekście, który program ma przeczytać, zapisz nazwy tak, jak się je mówi („Klod” zamiast „Claude”), a liczby słowami.",
+              "**Zdanie, które wciąż nie wychodzi.** Zmień szyk: „Nikt ich nie prosił o czuwanie” psuło się w 13 z 18 prób, a „Nikt nie prosił ich o czuwanie” wyszło 5 razy na 5.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Godzin nagrań nie potrzebujesz. Zrobiłem dwie wersje swojego głosu, każdą w innym programie: jedną z 9 sekund nagrania, drugą ze 107 minut. Słuchałem ich, nie wiedząc, która jest która. W trzech spokojnych tekstach wybrałem tę z 9 sekund, w dwóch pełnych emocji tę ze 107 minut.",
+          },
+          { t: "h2", id: "start", text: "Od czego zacząć dzisiaj?" },
+          {
+            t: "p",
+            text: "Masz kartę NVIDIA, która ma 16 GB własnej pamięci lub więcej? Nagraj dziś 9 sekund czystego głosu i około minuty twarzy, a potem otwórz strony [VidDub](https://github.com/LAW1223/VidDub) i [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), bo tam są instrukcje. Zacznij od krótkiej próby, bo 16 GB to najmniej, ile podają autorzy. Przy 8 albo 12 GB zrób sam głos w VoxCPM2. Na słabszym laptopie możesz spróbować w bezpłatnej wersji HeyGen, jeśli zgadzasz się oddać mu nagranie twarzy i głosu. Na filmie z wersji bezpłatnej nie wolno zarabiać.",
+          },
+        ],
+      },
+      en: {
+        title: "An AI clone on your own laptop: what it costs and what computer it takes",
+        description:
+          "A laptop for about 3,370 dollars, or a subscription for 29 dollars a month. What it takes to clone your voice and face, and when you may make money from the videos.",
+        lead: "My AI clone is a video in which my face says, in my voice, words I never recorded. I make it on a laptop that cost from 13,999 zloty (about 3,370 dollars) in Poland in February 2026. The voice and the lips are made by AI, programs that learned from thousands of examples. An ordinary office laptop is too weak, because the program for the lips needs a strong graphics card (the part of a computer that draws the picture), like the ones in the strongest gaming laptops. No such laptop? A service called HeyGen makes similar videos over the internet from 29 dollars a month, and you may make money from videos made on that plan.",
+        blocks: [
+          { t: "h2", id: "cost", text: "What does an AI clone made at home cost?" },
+          {
+            t: "p",
+            text: "I downloaded the programs for the voice and the lips and run them at home free of charge, on an [ASUS ProArt PX13](https://www.notebookcheck.net/AMD-Strix-Halo-128-GB-RAM-in-a-13-inch-convertible-Asus-ProArt-PX13-GoPro-Edition-Review.1232755.0.html), [the laptop for 13,999 zloty](https://www.benchmark.pl/asus-proart-px13-gopro-cena-7268561078891073a) (article in Polish). Each program has its own terms of use; I get to them below, in the part about making money. [Electricity for one video](https://wysokienapiecie.pl/123620-taryfy-na-prad-zatwierdzone-bedzie-taniej-zwykle/) (also in Polish) costs less than 1 zloty, under 25 US cents. For the texts and the editing I also pay for [Claude](https://claude.com/pricing), an AI assistant you write to in plain sentences, from 20 dollars a month. The clone does not need it.",
+          },
+          {
+            t: "p",
+            text: "Time costs more. A video of about 40 seconds takes the laptop about 3 hours: roughly an hour each for the voice, the lips and the rest, which means the music and putting everything together. From the first installation to the first finished video it took me 14 days.",
+          },
+          {
+            t: "p",
+            text: "On 24 December 2026 HeyGen cost [from 29 dollars a month](https://www.heygen.com/pricing), paid month by month. The free version gives you 3 videos a month. Each can last up to a minute and has the HeyGen mark on the picture. For the price of my laptop you get about 116 months of HeyGen, almost ten years. So I would not buy such a laptop only for a clone. Making one at home pays off if you already have such a laptop, or if your recordings must not go to another company.",
+          },
+          { t: "h2", id: "computer", text: "What computer is enough?" },
+          {
+            t: "p",
+            text: "What counts is the [graphics card](/slowniczek/gpu?lang=en), which here draws the lips too. It has [memory of its own](/slowniczek/vram?lang=en), separate from the computer's memory, and that is the number you need. [The authors of VidDub](https://github.com/LAW1223/VidDub), the program for the lips, ask for 16 to 20 GB (gigabytes, the measure of memory) or more, on a card made by the company NVIDIA. In current gaming laptops [only two of its cards](https://www.nvidia.com/en-us/geforce/laptops/compare/) have that much: the RTX 5080 (16 GB) and the RTX 5090 (24 GB). The rest have 8 or 12 GB. My laptop is an exception: its card, made by AMD, has no memory of its own and uses the 128 GB of the whole computer. I have not tested any other AMD card.",
+          },
+
+          {
+            t: "p",
+            text: "The voice alone needs less. [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), a program that clones voices, asks for about 8 GB of the card's memory. It speaks 30 languages, English and Polish among them.",
+          },
+          {
+            t: "p",
+            text: "How much does your card have? In Windows press Ctrl, Shift and Esc together. A window called Task Manager opens. Click Performance, then GPU (that is what Windows calls the graphics card) and look under the chart: [dedicated GPU memory](https://www.corsair.com/us/en/explorer/gamer/gaming-pcs/how-much-vram-do-i-have/) is the card's own memory. If the line is missing, the card has no memory of its own and HeyGen is what is left.",
+          },
+          {
+            t: "p",
+            text: "You start these programs by typing [commands](/slowniczek/terminal?lang=en), short lines of text, in a separate window. The instructions are in English. There are no installation steps here, because I have checked them only on my own computer.",
+          },
+          { t: "h2", id: "earning", text: "Are you allowed to make money with it?" },
+          {
+            t: "p",
+            text: "That depends on the program or the service. Each has its own terms, called a [licence](/slowniczek/licencja?lang=en), and below is how they stood on 24 December 2026. This is not legal advice, so read the terms yourself before the first video you are paid for.",
+          },
+          {
+            t: "list",
+            items: [
+              "[HeyGen](https://www.heygen.com/terms): on a paid plan you may, and the service does not limit what you do with the videos. The free plan is only for private use and for trying things out. A video made on it belongs to HeyGen, which may sell it and may pass the recordings of your face and voice to other companies to train their AI, even after you close your account. Do not want that? Do not upload your face or voice there.",
+              "[ElevenLabs](https://elevenlabs.io/pricing), a service for the voice alone: cloning and permission to make money with it start with the plan for 6 dollars a month.",
+              "[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), the voice on your own computer: you may make money with it, in a company too.",
+              "[OmniVoice](https://huggingface.co/k2-fsa/OmniVoice), a program that clones a voice from 9 seconds of recording. Its model, the file it cannot run without, is for non-commercial use only. Somebody who makes YouTube videos wanted to use it in them and earn money, and the authors [answered](https://github.com/k2-fsa/OmniVoice/issues/235) that they cannot license it for that.",
+              "[VidDub](https://raw.githubusercontent.com/LAW1223/VidDub/main/LICENSE), the lips: you may make money from videos you make yourself and in your own name, also when a client orders them. You may not use it as an employee or in the name of a company, unless the authors agree in writing. Give nobody access to the program.",
+            ],
+          },
+          {
+            t: "p",
+            text: "Clone only yourself or somebody who has agreed to it. There is also a rule of the European Union. [Since 2 August 2026](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) anyone who publishes a video with a clone as part of their job, for a company or for regular income has to say that AI made it. Viewers must learn this at the latest when they first see the video, so say it at the start, as well as in the description. Private use outside work is not covered.",
+          },
+
+          {
+            t: "h2",
+            id: "blinking",
+            text: "Does the clone blink, and how do its lips look?",
+          },
+          {
+            t: "p",
+            text: "An [avatar](/slowniczek/awatar-ai?lang=en) is a figure on the screen that a computer moves. A clone is an avatar with your face and your voice. Under videos with avatars viewers write “He just forgot to blink” or “this avatar looks strange, as if it had no teeth” (my translation from Polish). Mine blinks. Its eyes, its blinking and the movement of its head come from a real recording, and the program draws only the lips and the area around them.",
+          },
+          {
+            t: "p",
+            text: "On the second day of my tests another program, LTX-2.3, drew the lips and the teeth glowed white. In VidDub that was gone.",
+          },
+          {
+            t: "img",
+            src: "/blog/klon-ai-na-laptopie/proba-en.webp",
+            alt: "Two frames from my tests next to each other. On the left day two: the teeth glow white. On the right day seven: the mouth looks ordinary",
+            caption: "Day two of the tests, LTX-2.3: the teeth glow. Day seven, VidDub: no more.",
+            width: 1600,
+            height: 870,
+          },
+          {
+            t: "p",
+            text: "One weak point is left: the program smooths the skin around the mouth. I brought the stubble back from the real recording, but the lips are still smoother than in life.",
+          },
+          {
+            t: "p",
+            text: "You can judge that in [a video in which my clone speaks](https://www.youtube.com/shorts/FLJ8HI8lKIk). It is in Polish, lasts under a minute and tells how the graphics card froze 6 times before all this worked.",
+            film: "FLJ8HI8lKIk",
+          },
+          { t: "h2", id: "voice", text: "Why does a cloned voice sound artificial?" },
+          {
+            t: "p",
+            text: "I measured the causes on [the clone of my own voice](/slowniczek/klon-glosu?lang=en). It speaks Polish, so the examples are Polish too.",
+          },
+          {
+            t: "list",
+            items: [
+              "**Endings get cut off.** The voice program decides in advance how long a sentence will take. When the sentence does not fit, the last syllable is lost. Slowing the speech down by 8 percent helped.",
+              "**Questions do not go up.** In long yes-or-no questions my clone's voice did not rise the way it should, so it is safer to open a video with a plain statement.",
+              "**Foreign names and numbers.** In the text the program is to read, write names the way you say them and numbers as words. For my Polish voice I type “Klod” instead of “Claude”.",
+              "**A sentence that keeps going wrong.** Change the order of its words. One Polish sentence came out wrong in 13 of 18 tries. After I moved a single word, it came out right 5 times out of 5.",
+            ],
+          },
+          {
+            t: "p",
+            text: "You do not need hours of recordings. I made two versions of my voice, each in a different program: one from 9 seconds of recording, the other from 107 minutes. I listened without knowing which was which. In three calm texts I chose the one from 9 seconds, in two full of emotion the one from 107 minutes.",
+          },
+          { t: "h2", id: "start", text: "Where do you start today?" },
+          {
+            t: "p",
+            text: "Do you have an NVIDIA card with 16 GB of its own memory or more? Record 9 seconds of clean speech and about a minute of your face today. Then open the pages of [VidDub](https://github.com/LAW1223/VidDub) and [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), where the instructions are. Start with a short trial, because 16 GB is the least the authors ask for. With 8 or 12 GB make the voice alone in VoxCPM2. On a weaker laptop you can try the free version of HeyGen, if you agree to give it the recording of your face and voice. You may not make money from a video made on the free version.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "claude-od-zera-darmowy-kurs",
+    date: "2026-12-30",
+    early: true, // public since 2026-12-19, dated for its film; can go after 2026-12-30
+    cover: {
+      src: "/blog/claude-od-zera-darmowy-kurs/thumb.webp",
+      srcEn: "/blog/claude-od-zera-darmowy-kurs/thumb-en.webp",
+      width: 1600,
+      height: 900,
+      alt: {
+        pl: "Okładka poradnika: napis Claude od zera, 4 poziomy",
+        en: "Guide cover: the words Claude from scratch, 4 levels",
       },
     },
     body: {
@@ -112,7 +385,7 @@ export const POSTS: Post[] = [
             id: "LaEbM3B53w4",
             title:
               "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
-            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+            poster: "/blog/claude-od-zera-darmowy-kurs/poster.webp",
           },
           {
             t: "p",
@@ -199,7 +472,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat z źródła, a obok kolumna "zgadza się / nie jestem pewien":',
+            text: 'Dwa sposoby, które zmniejszają ryzyko. Po pierwsze, wklej własny materiał, na przykład regulamin, i pytaj o niego zamiast pytać z pamięci. Po drugie, poproś o tabelę, w której przy każdym zdaniu stoi cytat ze źródła, a obok kolumna "zgadza się / nie jestem pewien":',
           },
           {
             t: "code",
@@ -428,15 +701,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Gdy mnie nie ma, pracują zadania zaplanowane. Mam ich prawie 30: jedno raz w miesiącu sprawdza biblioteki pod kątem luk bezpieczeństwa, inne przegląda zmiany w kodzie, inne zbiera nowości o AI. Uwaga: zadanie zaplanowane potrafi po cichu przestać działać, więc mam osobny program, który sprawdza, czy się wykonują, wysyła powiadomienie na telefon i wznawia te, które można. Do tego prawie 30 małych programów w tle, tak zwanych cron albo timer, które robią kopie notatek, haseł i baz danych. [Cron i timery](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+            text: "Gdy mnie nie ma, pracują zadania zaplanowane. W grudniu 2026 mam ich około 20: jedno zbiera nowości o AI, inne wysyła maile, które zatwierdziłem, a jeszcze inne porządkuje notatki. Uwaga: zadanie zaplanowane potrafi po cichu przestać działać, więc mam osobny program, który sprawdza, czy się wykonują, wysyła powiadomienie na telefon i wznawia te, które można. Do tego ponad 60 małych programów w tle, tak zwanych cron albo timer: robią kopie notatek, haseł i baz danych, a raz w tygodniu sprawdzają biblioteki pod kątem luk bezpieczeństwa. [Cron i timery](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
           },
           {
             t: "p",
-            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube, Google Maps i Twilio (wirtualny numer i automatyczna sekretarka), a do grafik fal.ai. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "API to sposób, w jaki programy rozmawiają ze sobą bez człowieka. Do poziomów od pierwszego do trzeciego go nie potrzebujesz. Claude API rozlicza się osobno od planu w czacie, płacisz za to, co zużyjesz. Ja używam API YouTube i Google Maps, a do grafik fal.ai. Miałem też wirtualny numer telefonu w Twilio, do prób z telefonami i SMS-ami, i oddałem go w czerwcu 2026. [Czym jest API](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, tak że Claude go nigdy nie widzi. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "Klucz API to sekret. Zakładasz konto w usłudze, generujesz klucz w panelu i nigdy nie wklejasz go do czatu. Na początek wyłącz automatyczne doładowanie, płać z góry (na przykład 20 dolarów) i ustaw alert, gdy środki się kończą. Ja mam ponad 200 kluczy i trzymam je w sejfie [Infisical](https://infisical.com): gdy Claude potrzebuje klucza, uruchamia program, który prosi sejf, a sejf podaje klucz bezpośrednio temu programowi, więc Claude nie musi go widzieć. [Gdzie trzymać klucze](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -444,7 +717,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Lokalne modele AI możesz zainstalować na swoim laptopie, a bez dostępu do internetu nie wyślą niczego w świat. Są jednak słabsze i wolniejsze niż Claude, więc to opcja na dane, których nie chcesz wysyłać do chmury. [Czy AI może działać lokalnie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) to darmowe narzędzie do automatyzacji, w którym łączysz aplikacje w łańcuchy z klocków. Robi zawsze dokładnie to samo krok po kroku, chyba że wstawisz w środku bramkę AI. U mnie działa cały czas w tle. [Czym jest n8n](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+            text: "Lokalne modele AI możesz zainstalować na swoim laptopie, a bez dostępu do internetu nie wyślą niczego w świat. Są jednak słabsze i wolniejsze niż Claude, więc to opcja na dane, których nie chcesz wysyłać do chmury. [Czy AI może działać lokalnie](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) to darmowe narzędzie do automatyzacji, w którym łączysz aplikacje w łańcuchy z klocków. Robi zawsze dokładnie to samo krok po kroku, chyba że wstawisz w środku bramkę AI. U mnie działał w tle do grudnia 2026, potem ostatnie zadanie przejął zwykły timer. [Czym jest n8n](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
           },
           {
             t: "h2",
@@ -489,7 +762,7 @@ export const POSTS: Post[] = [
             id: "LaEbM3B53w4",
             title:
               "Claude from scratch: 4 levels, from your first question to AI that works for you",
-            poster: "/blog/claude-od-zera-darmowy-kurs/cover.webp",
+            poster: "/blog/claude-od-zera-darmowy-kurs/poster-en.webp",
           },
           {
             t: "p",
@@ -805,15 +1078,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "When I am away, scheduled tasks work. I have almost 30: one checks once a month the libraries for security holes, another reviews code changes, another collects AI news. Note: a scheduled task can quietly stop working, so I have a separate program that checks whether they run, sends a phone notification and resumes those that can be resumed. On top of that almost 30 small programs in the background, called cron or timers, which back up notes, passwords and databases. [Cron and timers](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
+            text: "When I am away, scheduled tasks work. In December 2026 I have about 20: one collects AI news, another sends e-mails I approved, another tidies my notes. Note: a scheduled task can quietly stop working, so I have a separate program that checks whether they run, sends a phone notification and resumes those that can be resumed. On top of that more than 60 small programs in the background, called cron or timers: they back up notes, passwords and databases, and once a week they check the libraries for security holes. [Cron and timers](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7268s).",
           },
           {
             t: "p",
-            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube, Google Maps and Twilio APIs (a virtual number and an automatic receptionist), and fal.ai for graphics. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
+            text: "An API is the way programs talk to each other without a person. For levels one to three you do not need it. The Claude API is billed separately from the chat plan, you pay for what you use. I use the YouTube and Google Maps APIs, and fal.ai for graphics. I also had a virtual phone number at Twilio, for trying out calls and texts, and gave it back in June 2026. [What an API is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7345s).",
           },
           {
             t: "p",
-            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude never sees it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
+            text: "An API key is a secret. You create an account in the service, generate the key in the panel and never paste it into the chat. At the start switch off automatic top up, pay in advance (for example 20 dollars) and set an alert for when the funds run out. I have over 200 keys and keep them in the [Infisical](https://infisical.com) vault: when Claude needs a key, it runs a program that asks the vault, and the vault hands the key straight to that program, so Claude doesn't need to see it. [Where to keep keys](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7550s).",
           },
           {
             t: "p",
@@ -821,7 +1094,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Local AI models you can install on your own laptop, and without internet access they send nothing out into the world. They are weaker and slower than Claude, though, so it is an option for data you do not want to send to the cloud. [Can AI run locally](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) is a free automation tool in which you join apps into chains of blocks. It always does exactly the same, step by step, unless you put an AI gate in the middle. In my setup it runs in the background all the time. [What n8n is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
+            text: "Local AI models you can install on your own laptop, and without internet access they send nothing out into the world. They are weaker and slower than Claude, though, so it is an option for data you do not want to send to the cloud. [Can AI run locally](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7881s). [n8n](https://n8n.io) is a free automation tool in which you join apps into chains of blocks. It always does exactly the same, step by step, unless you put an AI gate in the middle. In my setup it ran in the background until December 2026, then a plain timer took over its last job. [What n8n is](https://www.youtube.com/watch?v=LaEbM3B53w4&t=7989s).",
           },
           {
             t: "h2",
@@ -860,14 +1133,15 @@ export const POSTS: Post[] = [
     date: "2026-12-19",
     external: { url: SPIS_NARZEDZI_AI, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Andrea Piacquadio (Pexels id 3861562,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/spis-narzedzi-ai-w-firmie/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/spis-narzedzi-ai-w-firmie/thumb.webp",
+      credit: { pl: "Fot. Andrea Piacquadio / Pexels", en: "Photo: Andrea Piacquadio / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Mężczyzna podnosi rękę na zebraniu w biurze, z napisem: AI w firmie bez wiedzy szefa? Zrób spis narzędzi AI w 10 minut.",
-        en: "A man raises his hand at an office meeting, with the Polish title: AI in the company without the boss knowing? List your AI tools in 10 minutes.",
+        pl: "Mężczyzna podnosi rękę na zebraniu w biurze.",
+        en: "A man raises his hand at an office meeting.",
       },
     },
     body: {
@@ -929,14 +1203,15 @@ export const POSTS: Post[] = [
     date: "2026-12-13",
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/deepfake-jak-sie-chronic/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/deepfake-jak-sie-chronic/thumb.webp",
+      credit: { pl: "Fot. Yan Krukau / Pexels", en: "Photo: Yan Krukau / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu, z napisem: Fałszywy policjant na wideo. Jak chronić się przed AI?",
-        en: "A man looks at his phone in disbelief, with the Polish title: a fake police officer on video. How to protect yourself from AI?",
+        pl: "Mężczyzna z niedowierzaniem patrzy na ekran telefonu.",
+        en: "A man looks at his phone in disbelief.",
       },
     },
     body: {
@@ -994,12 +1269,13 @@ export const POSTS: Post[] = [
     slug: "ile-naprawde-kosztuje-ai-w-firmie",
     date: "2026-12-13",
     cover: {
-      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
-      width: 1080,
-      height: 1350,
+      src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb.webp",
+      srcEn: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb-en.webp",
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Grafika: 20 dolarów z cennika to cena na próbę, ile naprawdę kosztuje AI w firmie",
-        en: "Graphic: 20 dollars from the price list is a trial price, what AI really costs a company",
+        pl: "Napis: ile kosztuje AI w firmie, 1500 zł zamiast 20 dolarów",
+        en: "The words: what AI costs a company, 1500 PLN instead of 20 dollars",
       },
     },
     body: {
@@ -1017,7 +1293,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "6sbutNsnNws",
             title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
-            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/poster.webp",
           },
           {
             t: "h2",
@@ -1282,7 +1558,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "6sbutNsnNws",
             title: "What AI really costs a company: 1500 PLN instead of 20 dollars",
-            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/cover.webp",
+            poster: "/blog/ile-naprawde-kosztuje-ai-w-firmie/poster-en.webp",
           },
           {
             t: "h2",
@@ -1544,11 +1820,12 @@ export const POSTS: Post[] = [
     date: "2026-12-11",
     cover: {
       src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
+      srcEn: "/blog/nowosci-ze-swiata-ai-listopad-2026/thumb-en.webp",
       width: 1600,
       height: 900,
       alt: {
-        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026, z listą tematów z Polski i ze świata.",
-        en: "Episode title card: News from the world of AI, November 2026, with the list of Polish and world topics.",
+        pl: "Plansza odcinka: Nowości ze świata AI, listopad 2026.",
+        en: "Episode title card: News from the world of AI, November 2026.",
       },
     },
     body: {
@@ -1630,14 +1907,15 @@ export const POSTS: Post[] = [
     date: "2026-12-08",
     external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/ksef-bez-przepisywania/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/ksef-bez-przepisywania/thumb.webp",
+      credit: { pl: "Fot. Mikhail Nilov / Pexels", en: "Photo: Mikhail Nilov / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane, z napisem: Faktura z KSeF nie wymaga przepisywania.",
-        en: "A woman in glasses at a desk using a calculator and writing down figures, with the Polish title: an invoice from KSeF does not need retyping.",
+        pl: "Kobieta w okularach przy biurku liczy na kalkulatorze i zapisuje dane.",
+        en: "A woman in glasses at a desk using a calculator and writing down figures.",
       },
     },
     body: {
@@ -1758,8 +2036,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
             alt: "Waga z szalkami za i przeciw obok rysunku pytania zamiast stwierdzenia: pytanie daje ocenę, nie zgodę.",
             caption: "Pytanie daje ocenę, stwierdzenie daje zgodę.",
-            width: 1600,
-            height: 900,
+            width: 1498,
+            height: 681,
           },
           {
             t: "h2",
@@ -1787,8 +2065,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
             alt: "Paragon z cytatem i adresem strony, pieczątka niesprawdzone i rysunek zgadywania pewnym tonem.",
             caption: "Cytat i adres strony zamiast pewnego tonu.",
-            width: 1600,
-            height: 900,
+            width: 1539,
+            height: 700,
           },
           {
             t: "h2",
@@ -1816,8 +2094,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
             alt: "Podkładka z listą: przy dwóch punktach dowód, przy trzecim pieczątka bez dowodu.",
             caption: "Punkt bez dowodu to punkt niesprawdzony.",
-            width: 1600,
-            height: 900,
+            width: 939,
+            height: 854,
           },
           {
             t: "h2",
@@ -1849,8 +2127,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
             alt: "Długi czat streszczony do skrótu i koperta z zasadami trzymanymi poza rozmową.",
             caption: "Zasady trzymane poza rozmową nie wypadają ze skrótu.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -1878,8 +2156,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
             alt: "Długa lista zadań podzielona na trzy ponumerowane porcje obok listy zrobionej tylko w połowie.",
             caption: "Porcje po kilka punktów i lista, którą ktoś prowadzi.",
-            width: 1600,
-            height: 900,
+            width: 1548,
+            height: 704,
           },
           {
             t: "h2",
@@ -1907,8 +2185,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
             alt: "Taśma filmowa z przekreślonymi wstawkami, kolorem i muzyką oraz dwie karty: zrobione w programie i zrobione w filmie.",
             caption: "„Zrobione” w programie to jeszcze nie „zrobione” w filmie.",
-            width: 1600,
-            height: 900,
+            width: 1518,
+            height: 690,
           },
           {
             t: "h2",
@@ -1932,8 +2210,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
             alt: "Chwast ścięty przy liściu z zakreślonym korzeniem obok zeszytu z zapisanymi bliznami po błędach AI.",
             caption: "Ścięty liść odrośnie, dopóki korzeń zostaje.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -1949,8 +2227,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
             alt: "Trzy rysunki: karta ze znakiem zapytania, paragon z ptaszkiem jako dowód i nowe okno czatu z lupą nad samą pracą.",
             caption: "Pytanie, dowód i świeże oko.",
-            width: 1600,
-            height: 900,
+            width: 1526,
+            height: 694,
           },
           {
             t: "p",
@@ -1965,8 +2243,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
             alt: "Pętla sprawdź i popraw z wyjściem po dwóch zielonych ptaszkach oraz wykres błędów spadający do zera.",
             caption: "Sprawdź, popraw, sprawdź znowu. Koniec po dwóch czystych rundach.",
-            width: 1600,
-            height: 900,
+            width: 1570,
+            height: 714,
           },
           {
             t: "h2",
@@ -2049,8 +2327,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/01-przytakuje.webp",
             alt: "Scales with pros and cons next to a question instead of a statement: a question gets an assessment, not agreement.",
             caption: "A question gets an assessment, a statement gets agreement.",
-            width: 1600,
-            height: 900,
+            width: 1498,
+            height: 681,
           },
           {
             t: "h2",
@@ -2078,8 +2356,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/02-zmysla.webp",
             alt: "A receipt with a quote and a page address, an unverified stamp and a drawing of a confident guess.",
             caption: "A quote and an address instead of a confident tone.",
-            width: 1600,
-            height: 900,
+            width: 1539,
+            height: 700,
           },
           {
             t: "h2",
@@ -2107,8 +2385,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/03-zrobione.webp",
             alt: "A clipboard list: proof next to two items, a no proof stamp on the third.",
             caption: "A point without proof is an unverified point.",
-            width: 1600,
-            height: 900,
+            width: 939,
+            height: 854,
           },
           {
             t: "h2",
@@ -2140,8 +2418,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/04-ustalenia.webp",
             alt: "A long chat squeezed into a summary and an envelope with rules kept outside the conversation.",
             caption: "Rules kept outside the conversation do not drop out of the summary.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -2165,8 +2443,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/05-pol-listy.webp",
             alt: "A long task list split into three numbered batches next to a list done only halfway.",
             caption: "Small batches and a list that someone keeps.",
-            width: 1600,
-            height: 900,
+            width: 1548,
+            height: 704,
           },
           {
             t: "h2",
@@ -2194,8 +2472,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/06-minimum.webp",
             alt: "A film strip with crossed out inserts, colour and music, and two cards: done in the program versus done in the film.",
             caption: "Done in the program is not yet done in the video.",
-            width: 1600,
-            height: 900,
+            width: 1518,
+            height: 690,
           },
           {
             t: "h2",
@@ -2219,8 +2497,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/07-objaw.webp",
             alt: "A weed cut at the leaf with its root circled, next to a notebook of scars left by AI mistakes.",
             caption: "A cut leaf grows back while the root stays.",
-            width: 1600,
-            height: 900,
+            width: 1549,
+            height: 704,
           },
           {
             t: "h2",
@@ -2236,8 +2514,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/09-trzy-zasady.webp",
             alt: "Three drawings: a card with a question mark, a receipt with a tick as proof and a fresh chat window with a magnifier over the work alone.",
             caption: "A question, proof and fresh eyes.",
-            width: 1600,
-            height: 900,
+            width: 1526,
+            height: 694,
           },
           {
             t: "p",
@@ -2252,8 +2530,8 @@ export const POSTS: Post[] = [
             src: "/blog/7-zachowan-ai-ktore-cie-zawodza/08-petla.webp",
             alt: "A check and fix loop with an exit after two green ticks, and a chart of errors falling to zero.",
             caption: "Check, fix, check again. Stop after two clean rounds.",
-            width: 1600,
-            height: 900,
+            width: 1570,
+            height: 714,
           },
           {
             t: "h2",
@@ -2292,14 +2570,15 @@ export const POSTS: Post[] = [
     date: "2026-11-30",
     external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/aplikacje-rozbierajace-zakazane/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/aplikacje-rozbierajace-zakazane/thumb.webp",
+      credit: { pl: "Fot. Dima Sh / Pexels", en: "Photo: Dima Sh / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie, z napisem: Aplikacje rozbierające ze zdjęć zakazane od 2 grudnia.",
-        en: "A teenage girl looking sadly at her phone by a window, with the Polish title: AI apps that undress people in photos banned from 2 December.",
+        pl: "Nastolatka patrzy ze smutkiem na ekran telefonu przy oknie.",
+        en: "A teenage girl looking sadly at her phone by a window.",
       },
     },
     body: {
@@ -2361,14 +2640,15 @@ export const POSTS: Post[] = [
     date: "2026-11-22",
     external: { url: DANE_KLIENTA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by MART PRODUCTION (Pexels id 7222858,
-    // pixel-matched to the portal image), with the title on it; nothing taken from the portal
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/dane-klienta-w-czacie-ai/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/dane-klienta-w-czacie-ai/thumb.webp",
+      credit: { pl: "Fot. MART PRODUCTION / Pexels", en: "Photo: MART PRODUCTION / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta w biurze czyta dokument przy stole, z napisem: Mail od klienta w czacie AI? Najpierw usuń nazwisko i numery.",
-        en: "A woman in an office reading a document at a table, with the Polish title: a client's email in a chat AI? Remove the name and numbers first.",
+        pl: "Kobieta w biurze czyta dokument przy stole.",
+        en: "A woman in an office reading a document at a table.",
       },
     },
     body: {
@@ -2431,16 +2711,26 @@ export const POSTS: Post[] = [
     external: { url: HALUCYNACJE_NSA, source: "toRzeszów.pl" },
     // the article's main picture is a Wikimedia Commons photo of the NSA building
     // by Adrian Grycuk, CC BY-SA 3.0 PL (vault file Makiety/siedziba-nsa-warszawa.jpg,
-    // pixel-matched to the portal image), with the title on it; the credit on the
-    // image names the licence and says it was modified, as CC BY-SA requires
+    // pixel-matched to the portal image) (the title is drawn only on og.jpg); the credit over the
+    // card names the licence and says it was modified, as CC BY-SA requires
     // (https://creativecommons.org/licenses/by-sa/3.0/pl/); nothing taken from the portal
     cover: {
-      src: "/blog/orzeczenia-ktore-mowily-co-innego/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/orzeczenia-ktore-mowily-co-innego/thumb.webp",
+      credit: {
+        pl: "Fot. Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, zmodyfikowano",
+        en: "Photo: Adrian Grycuk / Wikimedia Commons, CC BY-SA 3.0 PL, modified",
+      },
+      creditLinks: {
+        source:
+          "https://commons.wikimedia.org/wiki/File:Naczelny_S%C4%85d_Administracyjny_w_Warszawie_2020.jpg",
+        licence: "https://creativecommons.org/licenses/by-sa/3.0/pl/",
+        licenceName: "CC BY-SA 3.0 PL",
+      },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Budynek Naczelnego Sądu Administracyjnego w Warszawie, z napisem: Orzeczenia w piśmie do NSA mówiły co innego. Sąd: to ślady AI.",
-        en: "The Supreme Administrative Court building in Warsaw, with the Polish title: the rulings cited in a brief said something else, the court calls it traces of AI.",
+        pl: "Budynek Naczelnego Sądu Administracyjnego w Warszawie.",
+        en: "The Supreme Administrative Court building in Warsaw.",
       },
     },
     body: {
@@ -2503,14 +2793,18 @@ export const POSTS: Post[] = [
     external: { url: CZAT_AGENT, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Nataliya Vaitkevich (laptop
     // file zdjecia/2026-11-07-czat-agent/hero.jpg, pixel-matched to the portal
-    // image), with the title on it; nothing taken from the portal
+    // image) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/czat-ai-a-agent-ai/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/czat-ai-a-agent-ai/thumb.webp",
+      credit: {
+        pl: "Fot. Nataliya Vaitkevich / Pexels",
+        en: "Photo: Nataliya Vaitkevich / Pexels",
+      },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Młoda kobieta przy biurku pełnym dokumentów przepisuje dane do laptopa, z napisem: Czat AI odpowiada, agent AI wykonuje pracę.",
-        en: "A young woman at a desk full of documents typing data into a laptop, with the Polish title: a chat AI answers, an AI agent does the work.",
+        pl: "Młoda kobieta przy biurku pełnym dokumentów przepisuje dane do laptopa.",
+        en: "A young woman at a desk full of documents typing data into a laptop.",
       },
     },
     body: {
@@ -2570,6 +2864,7 @@ export const POSTS: Post[] = [
       // render/montaz/2026-11-04-v5/out/thumbnails/long_B), picked by Kamil's
       // request on 2026-11-15 because it names the post's three ideas
       src: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+      srcEn: "/blog/ai-gotowe-bez-dowodu/thumb-en.webp",
       width: 1280,
       height: 720,
       alt: {
@@ -2592,7 +2887,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "VeM1WTRy8nA",
             title: "3 pomysły, żeby AI nie mówiło „gotowe” bez dowodu",
-            poster: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+            poster: "/blog/ai-gotowe-bez-dowodu/poster.webp",
           },
           {
             t: "h2",
@@ -2620,8 +2915,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_raport.webp",
             alt: "Raport AI kończy się jednym z trzech słów: sprawdzone, niesprawdzone albo nie wyszło",
             caption: "Raport AI kończy się jednym z trzech słów",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 753,
           },
           {
             t: "h2",
@@ -2634,15 +2929,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "U mnie wygląda to inaczej. Razem z Arkiem prowadzimy Cetus Automation przy software house’ie CetusPro. Arek jest u klientów, ustawia procesy i pilnuje wdrożenia, a w większości projektów cały kod piszę ja. Jestem autorem bez redaktora.",
+            text: "U mnie wygląda to inaczej. Razem z Arkiem prowadzimy Cetus Automation przy software house’ie CetusPro. Arek jest u klientów, ustawia procesy i pilnuje wdrożenia, a w większości projektów za cały kod odpowiadam ja. Jestem autorem bez redaktora.",
           },
           {
             t: "img",
             src: "/blog/ai-gotowe-bez-dowodu/s_ksiazka.webp",
             alt: "Taśma redaktor, korektor, księgarnia: kto sprawdza tekst, zanim trafi do czytelnika",
             caption: "Autor, redaktor, korektor: tak kod przechodzi przez firmę",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2690,8 +2985,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_force.webp",
             alt: "Terminal pokazuje zablokowane polecenie git push --force i zalecenie zapisania nowej zmiany",
             caption: "Szlaban zatrzymuje nadpisanie historii i podpowiada nową zmianę",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 757,
           },
           {
             t: "p",
@@ -2715,8 +3010,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_faktura.webp",
             alt: "Faktura, na której po usunięciu profilu cicho podmieniła się nazwa sprzedawcy, i blokada tej podmiany",
             caption: "Cicha podmiana sprzedawcy na fakturze dostała własny szlaban",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 907,
           },
           {
             t: "p",
@@ -2744,8 +3039,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_mutacje.webp",
             alt: "Lista zmienionych plików z celowo wprowadzonymi usterkami i czerwonym znakiem, gdy testy ich nie łapią",
             caption: "Celowo zepsuty kod pokazuje, czy testy w ogóle coś łapią",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2768,8 +3063,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_slepi.webp",
             alt: "Cztery osobne kabiny recenzentów: kod, bezpieczeństwo, dane i działanie, każda widzi tylko zmianę",
             caption: "Każdy recenzent widzi tylko zmianę i swoje zadanie",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 747,
           },
           {
             t: "p",
@@ -2811,7 +3106,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Klucze do systemów leżą u mnie w sejfie, AI może ich użyć, ale nigdy ich nie zobaczy: nie trafiają do rozmowy ani do kodu. To moja własna konfiguracja, nie część paczki. Na koniec sygnał stop: gdy AI cztery razy z rzędu robi to samo, jak mucha uderzająca w tę samą szybę, system je zatrzymuje, a ono szuka innego rozwiązania.",
+            text: "Klucze do systemów leżą u mnie w sejfie, AI może ich użyć, ale nie musi ich widzieć: w rozmowie ani w kodzie nie są do niczego potrzebne. To moja własna konfiguracja, nie część paczki. Na koniec sygnał stop: gdy AI cztery razy z rzędu robi to samo, jak mucha uderzająca w tę samą szybę, system je zatrzymuje, a ono szuka innego rozwiązania.",
           },
           {
             t: "h2",
@@ -2876,7 +3171,7 @@ export const POSTS: Post[] = [
             t: "youtube",
             id: "VeM1WTRy8nA",
             title: "3 ideas to stop AI from saying “done” without proof",
-            poster: "/blog/ai-gotowe-bez-dowodu/cover.webp",
+            poster: "/blog/ai-gotowe-bez-dowodu/poster-en.webp",
           },
           {
             t: "h2",
@@ -2904,8 +3199,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_raport.webp",
             alt: "An AI report ends with one of three words: verified, unverified or failed, each with a note",
             caption: "An AI report ends with one of three words",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 753,
           },
           {
             t: "h2",
@@ -2918,15 +3213,15 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "My setup is different. Together with Arek I run Cetus Automation inside the software house CetusPro. Arek works with clients, sets up processes and watches deployments, and in most projects I write all the code myself. I am an author without an editor.",
+            text: "My setup is different. Together with Arek I run Cetus Automation inside the software house CetusPro. Arek works with clients, sets up processes and watches deployments, and in most projects all the code is on me. I am an author without an editor.",
           },
           {
             t: "img",
             src: "/blog/ai-gotowe-bez-dowodu/s_ksiazka.webp",
             alt: "An editor, proofreader and bookshop line: who checks the text before it reaches the reader",
             caption: "Author, editor, proofreader: how code goes through a company",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -2974,8 +3269,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_force.webp",
             alt: "A terminal showing the blocked git push --force command and the advice to record a new change",
             caption: "The barrier stops the history overwrite and suggests a new change",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 757,
           },
           {
             t: "p",
@@ -2999,8 +3294,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_faktura.webp",
             alt: "An invoice where the seller name was silently swapped after a profile was deleted, and the block on that swap",
             caption: "The silent seller swap on an invoice got its own barrier",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 907,
           },
           {
             t: "p",
@@ -3028,8 +3323,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_mutacje.webp",
             alt: "A list of changed files with deliberately injected defects and a red mark when tests miss them",
             caption: "Deliberately broken code shows whether the tests catch anything",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 700,
           },
           {
             t: "p",
@@ -3052,8 +3347,8 @@ export const POSTS: Post[] = [
             src: "/blog/ai-gotowe-bez-dowodu/s_slepi.webp",
             alt: "Four separate reviewer booths: code, security, data and behaviour, each seeing only the change",
             caption: "Each reviewer sees only the change and its own task",
-            width: 960,
-            height: 540,
+            width: 1400,
+            height: 747,
           },
           {
             t: "p",
@@ -3095,7 +3390,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "My keys to other systems sit in a vault, the AI can use them but never sees them: they reach neither the conversation nor the code. That is my own setup, not part of the package. Last, the stop signal: when the AI does the same thing four times in a row, like a fly hitting the same window, the system stops it and it looks for another solution.",
+            text: "My keys to other systems sit in a vault, the AI can use them without seeing them: neither the conversation nor the code needs them. That is my own setup, not part of the package. Last, the stop signal: when the AI does the same thing four times in a row, like a fly hitting the same window, the system stops it and it looks for another solution.",
           },
           {
             t: "h2",
@@ -3157,14 +3452,15 @@ export const POSTS: Post[] = [
     external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
     // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
     // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
-    // same model, desk and receipts), with the title on it; nothing taken from the portal
+    // same model, desk and receipts) (the title is drawn only on og.jpg); nothing taken from the portal
     cover: {
-      src: "/blog/ksef-najmniejsze-firmy/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/ksef-najmniejsze-firmy/thumb.webp",
+      credit: { pl: "Fot. Kaboompics.com / Pexels", en: "Photo: Kaboompics.com / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop, z napisem: Od 1 stycznia KSeF także dla najmniejszych firm.",
-        en: "A woman at a desk going through receipts next to a calculator and a laptop, with the Polish title: KSeF for the smallest firms from 1 January.",
+        pl: "Kobieta przy biurku przegląda rachunki, obok kalkulator i laptop.",
+        en: "A woman at a desk going through receipts next to a calculator and a laptop.",
       },
     },
     body: {
@@ -3227,11 +3523,12 @@ export const POSTS: Post[] = [
     // the video's own thumbnail (our design), copied locally, never hotlinked
     cover: {
       src: "/blog/95-procent-firm-bez-zwrotu-z-ai/cover.webp",
+      srcEn: "/blog/95-procent-firm-bez-zwrotu-z-ai/thumb-en.webp",
       width: 1280,
       height: 720,
       alt: {
         pl: "Kamil Jan mówi do kamery, obok napis: 95% firm bez zwrotu z AI, 3 zasady, które działają.",
-        en: "Kamil Jan talking to the camera next to the Polish caption: 95% of companies with no return from AI, 3 rules that work.",
+        en: "Kamil Jan talking to the camera next to the words: 95% of companies with no return from AI, 3 rules that work.",
       },
     },
     body: {
@@ -3560,14 +3857,15 @@ export const POSTS: Post[] = [
     external: { url: SZKOLY, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/szkoly/szkoly_a2.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/szkola-750-tys-na-cyberbezpieczenstwo/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/szkola-750-tys-na-cyberbezpieczenstwo/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Czworo nastolatków i nauczycielka w klasie pochylają się nad smartfonem, z napisem: Szkoła może dostać do 750 tys. zł na lekcje o cyberbezpieczeństwie.",
-        en: "Four teenagers and a teacher in a classroom leaning over a smartphone, with the Polish title: a school can get up to 750,000 PLN for cybersecurity lessons.",
+        pl: "Czworo nastolatków i nauczycielka w klasie pochylają się nad smartfonem.",
+        en: "Four teenagers and a teacher in a classroom leaning over a smartphone.",
       },
     },
     body: {
@@ -3630,14 +3928,15 @@ export const POSTS: Post[] = [
     external: { url: ANNA, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/anna/anna_a.png, pixel-matched to the portal image), not a portal
-    // or agency photo, with the title on it
+    // or agency photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/anna-z-116-117-to-automat/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/anna-z-116-117-to-automat/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starsza kobieta w swetrze rozmawia przez telefon stacjonarny w przedpokoju, z napisem: Przed wizytą dzwoni Anna z 116 117. To automat.",
-        en: "An older woman in a cardigan talking on a landline phone in a hallway, with the Polish title: before a visit, Anna calls from 116 117, and it is a bot.",
+        pl: "Starsza kobieta w swetrze rozmawia przez telefon stacjonarny w przedpokoju.",
+        en: "An older woman in a cardigan talking on a landline phone in a hallway.",
       },
     },
     body: {
@@ -3697,14 +3996,15 @@ export const POSTS: Post[] = [
     date: "2026-10-13",
     external: { url: LEKARZ, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 39192328, Vitaly Gariev, Pexels licence
-    // allows changes), taken from Pexels, not from torzeszow.pl, with the title on it
+    // allows changes), taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/lekarz-sprawdzal-diagnoze-w-chatgpt/thumb.webp",
+      credit: { pl: "Zdjęcie: Vitaly Gariev / Pexels", en: "Photo: Vitaly Gariev / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starszy lekarz w białym fartuchu ze stetoskopem pisze na klawiaturze, z napisem: Lekarz rodzinny sprawdzał diagnozę w ChatGPT.",
-        en: "An older doctor in a white coat with a stethoscope typing on a keyboard, with the Polish title: a family doctor checked a diagnosis in ChatGPT.",
+        pl: "Starszy lekarz w białym fartuchu ze stetoskopem pisze na klawiaturze.",
+        en: "An older doctor in a white coat with a stethoscope typing on a keyboard.",
       },
     },
     body: {
@@ -3765,14 +4065,15 @@ export const POSTS: Post[] = [
     external: { url: CZATBOT, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (vault file
     // czatbot-v6-miniatura-czlowiek-robot-AI.jpg), not a portal or agency
-    // photo, with the title on it
+    // photo (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem/thumb.webp",
+      credit: { pl: "Ilustracja wygenerowana przez AI", en: "AI-generated illustration" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Mężczyzna z telefonem przy uchu i robot ze słuchawkami przy biurku infolinii, z napisem: Czatbot musi powiedzieć, że nie jest człowiekiem.",
-        en: "A man on the phone and a robot with a headset at a call centre desk, with the Polish title: a chatbot must say it is not human.",
+        pl: "Mężczyzna z telefonem przy uchu i robot ze słuchawkami przy biurku infolinii.",
+        en: "A man on the phone and a robot with a headset at a call centre desk.",
       },
     },
     body: {
@@ -3831,14 +4132,15 @@ export const POSTS: Post[] = [
     date: "2026-10-01",
     external: { url: GLOS_WNUCZKA, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 7544758, Pexels licence allows changes),
-    // taken from Pexels, not from torzeszow.pl, with the title on it
+    // taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
     cover: {
-      src: "/blog/oszusci-moga-podrobic-glos-wnuczka/cover.webp",
-      width: 1200,
-      height: 630,
+      src: "/blog/oszusci-moga-podrobic-glos-wnuczka/thumb.webp",
+      credit: { pl: "Fot. SHVETS production / Pexels", en: "Photo: SHVETS production / Pexels" },
+      width: 1600,
+      height: 900,
       alt: {
-        pl: "Starsza kobieta z telefonem przy uchu i napis: Oszuści mogą podrobić głos wnuczka. Pomoże jedno rodzinne hasło.",
-        en: "An older woman with a phone at her ear and the Polish title: scammers can fake a grandchild's voice; one family password helps.",
+        pl: "Starsza kobieta z telefonem przy uchu.",
+        en: "An older woman with a phone at her ear.",
       },
     },
     body: {
@@ -3899,9 +4201,9 @@ export const POSTS: Post[] = [
     date: "2026-09-21",
     repo: "https://github.com/kamiljan11/claude-autoshutdown",
     cover: {
-      src: MONITOR.src,
-      width: MONITOR.width,
-      height: MONITOR.height,
+      src: "/blog/claude-autoshutdown/thumb.webp",
+      width: 1600,
+      height: 900,
       alt: {
         pl: "Okno Claude AutoShutdown: tabela sesji Claude i lista warunków wyłączenia komputera",
         en: "The Claude AutoShutdown window: a table of Claude sessions and the list of shutdown conditions",
@@ -3911,7 +4213,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
-          "Małe narzędzie na Windows, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
+          "Małe narzędzie na Windows i Linuksa, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
         lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Napisałem narzędzie, które czeka na koniec pracy.",
         blocks: [
           { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },
@@ -3954,7 +4256,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "tryby", text: "Wyłączenie, hibernacja, uśpienie" },
           {
             t: "p",
-            text: "W ustawieniach wybierasz, co ma się stać na końcu:",
+            text: "W ustawieniach wybierasz, co ma się stać na końcu. W nawiasach są polecenia Windows; na Linuksie robi to systemd (logind):",
           },
           {
             t: "list",
@@ -3991,7 +4293,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "instalacja", text: "Instalacja" },
           {
             t: "p",
-            text: "Tylko Windows. Najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
+            text: "Windows albo Linux z systemd; macOS nie jest obsługiwany. Na Windowsie najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
           },
           {
             t: "code",
@@ -3999,7 +4301,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
+            text: "Na Windowsie program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Na Linuksie `./install-linux.sh` dodaje go do menu programów i na pulpit. Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
           },
           { t: "h2", id: "ograniczenia", text: "Czego nie robi" },
           {
@@ -4008,7 +4310,7 @@ export const POSTS: Post[] = [
               "Sesja, która czeka na Twoją zgodę na użycie narzędzia, ma otwartą turę, więc blokuje wyłączenie. Celowo.",
               "Jeśli przerwiesz agenta klawiszem Esc w trakcie wywołania narzędzia, tura zostaje otwarta i program nie rozpozna, że sesja jest porzucona.",
               "Nie wie nic o pracy poza Claude Code, na przykład o trwającym `git push`. Na to są `guard_patterns`.",
-              "Nie ma instalatora.",
+              "Na Windowsie nie ma instalatora.",
             ],
           },
           {
@@ -4020,7 +4322,7 @@ export const POSTS: Post[] = [
       en: {
         title: "Shut the PC down when Claude Code is done with its work",
         description:
-          "A small Windows tool that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
+          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
         lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I wrote a tool that waits for the work to end.",
         blocks: [
           { t: "h2", id: "problem", text: "The problem: a timer can't see the agent" },
@@ -4060,7 +4362,10 @@ export const POSTS: Post[] = [
             text: "The second trap was less obvious. The program reads the end of a transcript to get the turn state, and at first it read 256 KB. My machine had 494 single records bigger than that, the largest 5.1 MB. A record that didn't fit in the window made the session read as unknown. The window now starts at 256 KB and grows up to 16 MB until it holds the whole record.",
           },
           { t: "h2", id: "modes", text: "Shut down, hibernate, sleep" },
-          { t: "p", text: "In Settings you pick what happens at the end:" },
+          {
+            t: "p",
+            text: "In Settings you pick what happens at the end. The commands in brackets are the Windows ones; on Linux systemd (logind) does it:",
+          },
           {
             t: "list",
             items: [
@@ -4096,7 +4401,7 @@ export const POSTS: Post[] = [
           { t: "h2", id: "install", text: "Install" },
           {
             t: "p",
-            text: "Windows only. The easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
+            text: "Windows, or Linux with systemd; macOS is not supported. On Windows the easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
           },
           {
             t: "code",
@@ -4104,7 +4409,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Start it with `Claude AutoShutdown.vbs` (no console window). No admin rights needed: a normal account may shut down its own machine.",
+            text: "On Windows start it with `Claude AutoShutdown.vbs` (no console window). On Linux `./install-linux.sh` adds it to the app menu and the desktop. No admin rights needed: a normal account may shut down its own machine.",
           },
           { t: "h2", id: "limits", text: "What it doesn't do" },
           {
@@ -4113,7 +4418,7 @@ export const POSTS: Post[] = [
               "A session waiting for your answer to a permission prompt has an open turn, so it blocks shutdown. On purpose.",
               "If you interrupt an agent with Esc in the middle of a tool call, the turn stays open and the app won't see the session as abandoned.",
               "It knows nothing about work outside Claude Code, like a running `git push`. That's what `guard_patterns` is for.",
-              "There is no installer.",
+              "There is no installer for Windows.",
             ],
           },
           {

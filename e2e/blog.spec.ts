@@ -1,17 +1,18 @@
 // The blog: a list at /blog and one page per post from src/data/posts.ts.
 import { test, expect } from "./fixtures";
-import { POSTS } from "../src/data/posts";
 import { FREE_FILM_PREMIERE } from "../src/lib/freeFilm";
+import { postsOut, today } from "../src/server/blog.server";
 
 const EXTERNAL = "https://torzeszow.pl/news/oszusci-moga-podrobic-glos-wnuczka";
+// a post dated ahead is not on the site yet (e2e/blog-day.spec.ts)
+const POSTS = postsOut(today());
 
 test("/blog lists the posts newest first and links to them", async ({ page }) => {
   await page.goto("/blog?lang=pl");
   await page.waitForLoadState("networkidle");
   const first = page.locator(".blog-item h2 a").first();
-  // the newest by date, as blog.index.tsx sorts (a hard-coded slug broke on every new post)
-  const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date))[0];
-  await expect(first).toHaveAttribute("href", `/blog/${newest.slug}`);
+  // the newest by date (a hard-coded slug broke on every new post)
+  await expect(first).toHaveAttribute("href", `/blog/${POSTS[0].slug}`);
   // it was noindex while empty; with a post it must be indexable
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   // every card opens with a thumbnail that actually loaded
@@ -128,4 +129,63 @@ test("a post lead renders its film link as a link, not as markdown text", async 
   await expect(lead).not.toContainText("](");
   // pg-review 16.12 ux-1: a link in the lead looks like a link (the global "a" has no underline)
   await expect(lead.locator("a").first()).toHaveCSS("text-decoration-line", "underline");
+});
+
+test("a picture in an article opens at full size, and an upright one stays whole", async ({
+  page,
+}) => {
+  await page.goto("/blog/ile-naprawde-kosztuje-ai-w-firmie?lang=en");
+  await page.waitForLoadState("networkidle");
+  const links = page.locator(".post-fig a");
+  await expect(links).not.toHaveCount(0);
+  for (const link of await links.all()) {
+    const src = await link.locator("img").getAttribute("src");
+    await expect(link).toHaveAttribute("href", src ?? "no src");
+    await expect(link).toHaveAttribute("target", "_blank");
+    // the label a screen reader hears after the picture's own description
+    await expect(link).toHaveAccessibleName(/Open the picture at full size/);
+  }
+  // no sign where the cursor already says it
+  await expect(page.locator(".post-zoom").first()).toBeHidden();
+  const tall = page.locator(".post-fig-tall img").first();
+  await tall.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => tall.evaluate((i: HTMLImageElement) => i.naturalWidth))
+    .toBeGreaterThan(0);
+  const shape = await tall.evaluate((i: HTMLImageElement) => ({
+    shown: i.clientWidth / i.clientHeight,
+    own: i.naturalWidth / i.naturalHeight,
+    width: i.clientWidth,
+  }));
+  expect(Math.abs(shape.shown - shape.own)).toBeLessThan(0.01);
+  expect(shape.width).toBeLessThanOrEqual(540);
+});
+
+test("the English list shows the English card and the CC photo links its licence", async ({
+  page,
+}) => {
+  await page.goto("/blog?lang=en");
+  await page.waitForLoadState("networkidle");
+  await expect(
+    page.locator('img[src="/blog/95-procent-firm-bez-zwrotu-z-ai/thumb-en.webp"]'),
+  ).toHaveCount(1);
+  await expect(
+    page.locator('.blog-credit a[href="https://creativecommons.org/licenses/by-sa/3.0/pl/"]'),
+  ).toHaveCount(1);
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("a picture in an article says it can be tapped, under its corner", async ({ page }) => {
+    await page.goto("/blog/ile-naprawde-kosztuje-ai-w-firmie?lang=pl");
+    await page.waitForLoadState("networkidle");
+    const link = page.locator(".post-fig a").first();
+    const sign = link.locator(".post-zoom");
+    await sign.scrollIntoViewIfNeeded();
+    await expect(sign).toBeVisible();
+    const img = await link.locator("img").boundingBox();
+    const box = await sign.boundingBox();
+    expect(box && img && box.y >= img.y + img.height - 1).toBe(true);
+  });
 });

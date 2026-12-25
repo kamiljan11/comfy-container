@@ -15,3 +15,5 @@ User-agent: GoogleOther
 Allow: /
 
 Sitemap: https://kamiljan.com/sitemap.xml
+Sitemap: https://kamiljan.com/sitemap-slowniczek.xml
+Sitemap: https://kamiljan.com/sitemap-ksiazki.xml

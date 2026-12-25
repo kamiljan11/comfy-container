@@ -31,6 +31,7 @@ export const Route = createFileRoute("/uslugi/$slug")({
           title: s?.metaTitle ?? "Usługi | Kamil Jan",
           description: s?.metaDescription ?? "",
           url: `https://kamiljan.com/uslugi/${params.slug}`,
+          image: `https://kamiljan.com/og/uslugi-${params.slug}.jpg`,
           locale: "pl_PL",
         }),
       ],

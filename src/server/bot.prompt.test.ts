@@ -9,10 +9,11 @@ import { AREAS } from "../data/areas";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { CV_CONTENT } from "../data/cv";
 import { POSTS } from "../data/posts";
-import { HOME_PROJECTS, PROJECT_STATUSES, PROJECTS } from "../data/projects";
+import { PROJECT_STATUSES, PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
+import { postsOut } from "./blog.server";
 import {
   factLines,
   languageLine,
@@ -50,10 +51,19 @@ describe("the bot's prompt knows the site", () => {
   it("names the newest blog posts and counts all of them the way the data does", () => {
     // it used to say the blog was empty; claude-review caught that on the PR
     // that published the first post
-    const count = `${String(POSTS.length)} post${POSTS.length === 1 ? "" : "s"} so far`;
-    expect(PROMPT).toContain(count);
-    const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
-    for (const p of newest) expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+    const out = postsOut(TODAY);
+    expect(PROMPT).toContain(`${String(out.length)} posts so far`);
+    for (const p of out.slice(0, MAX_POSTS))
+      expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+  });
+
+  it("has not heard of a post whose day has not come", () => {
+    const waiting = POSTS.filter((p) => !postsOut(TODAY).includes(p));
+    for (const p of waiting) {
+      expect(PROMPT).not.toContain(p.slug);
+      expect(PROMPT).not.toContain(p.body.en.title);
+      expect(systemPrompt(p.date)).toContain(`kamiljan.com/blog/${p.slug}: ${p.body.en.title}`);
+    }
   });
 
   it("does not grow with every post: older ones become one line with the address of the blog", () => {
@@ -104,20 +114,30 @@ describe("projects", () => {
     for (const url of [p.site, p.writeUp]) if (url) expect(said).toContain(bare(url));
   });
 
-  it("every homepage project has its own text, in both languages", () => {
-    // a word only that project's text can contain, for all seven
-    const MARK: Record<(typeof HOME_PROJECTS)[number]["id"], RegExp> = {
-      "mas-group": /MAS Group/,
+  it("every project with a homepage text has its own one, in both languages", () => {
+    // a word only that project's text can contain
+    const MARK: Record<keyof typeof T.en.projects, RegExp> = {
+      "mas-group": /13/,
+      workshop: /workshop|warsztat/i,
+      ekomoc: /DOCX/,
+      "site-chat": /corner|rogu/,
+      "higher-mind": /bars|słupki/,
+      "ai-dictionary": /666/,
+      "waiting-for-you": /cards|kartach/,
+      "claude-autoshutdown": /Linux|Linuksie/,
       flyt: /import/i,
       quickfix: /EN \/ PL \/ IS/,
       sleipnir: /lodow|glacier/i,
       reykjawwwik: /agency|agencj/i,
-      ekomoc: /DOCX/,
-      workshop: /workshop|warsztat/i,
     };
+    const known = PROJECTS.map((p) => p.id);
     for (const lang of ["en", "pl"] as const) {
-      expect(Object.keys(T[lang].projects)).toEqual(HOME_PROJECTS.map((p) => p.id));
-      for (const { id } of HOME_PROJECTS) expect(T[lang].projects[id].outcome).toMatch(MARK[id]);
+      const texts = Object.entries(T[lang].projects);
+      expect(texts.map(([id]) => id).sort()).toEqual(Object.keys(MARK).sort());
+      for (const [id, { outcome }] of texts) {
+        expect(known).toContain(id);
+        expect(outcome).toMatch(MARK[id as keyof typeof MARK]);
+      }
     }
   });
 

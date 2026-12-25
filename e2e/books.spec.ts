@@ -9,7 +9,7 @@ test("/ksiazki has the flowing waves behind the books", async ({ page }) => {
   await expect(waves).toHaveCount(3);
   await expect(page.locator(".books-page > .flow-waves")).toHaveAttribute("aria-hidden", "true");
   // the waves sit behind the content: the download buttons stay clickable
-  await expect(page.locator(".books-card a[download]").first()).toBeVisible();
+  await expect(page.locator(".shelf-files a[download]").first()).toBeVisible();
   const z = await page.evaluate(
     () => getComputedStyle(document.querySelector(".books-page > .container")!).zIndex,
   );

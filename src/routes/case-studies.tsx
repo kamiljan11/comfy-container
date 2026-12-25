@@ -76,12 +76,16 @@ const UI: Record<
     backTop: string;
     more: string;
     moreSub: string;
+    footTitle: string;
+    footText: string;
+    footCta: string;
+    footMail: string;
   }
 > = {
   en: {
     h1: "Case studies",
     intro:
-      "Twenty-five projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
+      "Twenty-seven projects, each written up the same way: the problem, the decisions I made and the alternatives I rejected, how I knew it worked, and what I'd do differently. Open any one to read it in full.",
     problem: "The problem",
     context: "Context & constraints",
     role: "My role.",
@@ -98,11 +102,15 @@ const UI: Record<
     backTop: "↑ Back to top",
     more: "More work",
     moreSub: "Shorter write-ups: same honesty, less depth.",
+    footTitle: "Does one of these look like your company?",
+    footText: "Tell me which one, and we will go through your process in a free 30-minute call.",
+    footCta: "Book a free consultation",
+    footMail: "or write to",
   },
   pl: {
     h1: "Realizacje",
     intro:
-      "Dwadzieścia pięć projektów, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
+      "Dwadzieścia siedem projektów, każdy opisany tak samo: problem, decyzje, które podjąłem, i alternatywy, które odrzuciłem, skąd wiedziałem, że działa, i co zrobiłbym inaczej. Otwórz dowolny, żeby przeczytać całość.",
     problem: "Problem",
     context: "Kontekst i ograniczenia",
     role: "Moja rola.",
@@ -119,6 +127,10 @@ const UI: Record<
     backTop: "↑ Do góry",
     more: "Więcej prac",
     moreSub: "Krótsze opisy: ta sama szczerość, mniej głębi.",
+    footTitle: "Któryś z tych projektów przypomina Twoją firmę?",
+    footText: "Napisz który, a przejdziemy przez Twój proces na bezpłatnej, 30-minutowej rozmowie.",
+    footCta: "Umów bezpłatną konsultację",
+    footMail: "albo napisz na",
   },
 };
 
@@ -133,6 +145,12 @@ const PROOF_LINKS: Record<string, string> = {
   "kamiljan.com/case-studies": "https://kamiljan.com/case-studies",
   "kamiljan.com/slowniczek": "https://kamiljan.com/slowniczek",
   "github.com/kamiljan11/code-reading-quest": "https://github.com/kamiljan11/code-reading-quest",
+  "github.com/kamiljan11/predict-then-verify": "https://github.com/kamiljan11/predict-then-verify",
+  "github.com/kamiljan11/coding-higher-mind": "https://github.com/kamiljan11/coding-higher-mind",
+  "github.com/kamiljan11/worktime-open": "https://github.com/kamiljan11/worktime-open",
+  "github.com/kamiljan11/video-pipeline": "https://github.com/kamiljan11/video-pipeline",
+  "github.com/kamiljan11/recording-studio": "https://github.com/kamiljan11/recording-studio",
+  "github.com/kamiljan11/waiting-for-you": "https://github.com/kamiljan11/waiting-for-you",
 };
 const PROOF_RE = new RegExp(
   `(${Object.keys(PROOF_LINKS)
@@ -194,7 +212,7 @@ function CaseStudiesPage() {
   }, [hash]);
 
   return (
-    <div className="cv-page">
+    <main className="cv-page">
       <div className="read-progress" aria-hidden="true" />
       <script
         type="application/ld+json"
@@ -209,7 +227,7 @@ function CaseStudiesPage() {
         <details key={cs.slug} id={cs.slug} className="cs-fold">
           {/* Collapsed, this is one card: title, preview and a few tags are
               always visible: the same info the old separate TOC cards
-              showed, so twenty-five of these scan in a screen or two without a
+              showed, so twenty-seven of these scan in a screen or two without a
               second, duplicate list above them. Everything else waits until
               it is opened. */}
           <summary className="cs-fold-sum">
@@ -336,15 +354,16 @@ function CaseStudiesPage() {
         </section>
       )}
 
-      <div className="cs-foot">
-        <p>
-          Want the depth behind any of these?{" "}
-          <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
-        </p>
-        <Link to="/" className="cv-back">
-          ← back to kamiljan.com
+      <section className="svc-cta cs-cta">
+        <h2>{t.footTitle}</h2>
+        <p>{t.footText}</p>
+        <Link className="btn-primary" to="/kontakt">
+          {t.footCta}
         </Link>
-      </div>
-    </div>
+        <p className="cs-cta-mail">
+          {t.footMail} <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+        </p>
+      </section>
+    </main>
   );
 }

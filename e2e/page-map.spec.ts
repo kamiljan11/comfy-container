@@ -33,7 +33,8 @@ test("the page map links every section and jumps to one", async ({ page }) => {
 
 test("the map follows the language switch, and the anchors stay put", async ({ page }) => {
   await page.goto("/claude?lang=pl");
-  await page.waitForLoadState("networkidle");
+  // the server sends this page in English; the script turns it Polish (read earlier, "pl" below was English)
+  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
 
   const links = page.locator(".pm-links a");
   const pl = await links.allInnerTexts();

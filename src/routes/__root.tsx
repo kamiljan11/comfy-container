@@ -1,7 +1,6 @@
 import { SAME_AS } from "@/lib/social";
 import {
   Outlet,
-  Link,
   createRootRoute,
   HeadContent,
   Scripts,
@@ -9,9 +8,11 @@ import {
 } from "@tanstack/react-router";
 import { ASSET_RELOAD_SCRIPT } from "../lib/assetReload";
 import { Cursor } from "../components/Cursor";
-import { useLang, useLangChosen, ssrLangFor } from "../hooks/useLang";
+import { useLangChosen } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { wantsEnglish } from "../lib/slowniczek/dictStore";
 import { SiteHeader } from "../components/SiteHeader";
+import { NotFoundPage } from "../components/NotFoundPage";
 import { SiteFooter } from "../components/SiteFooter";
 import appCss from "../styles.css?url";
 import siteCss from "../site.css?url";
@@ -40,7 +41,7 @@ const PERSON_SCHEMA = {
     "B2B Operations",
     "MCP Servers",
     "LLM Workflows",
-    "Voice Agents",
+    "AI Agents",
   ],
   sameAs: SAME_AS,
   author: [
@@ -68,28 +69,6 @@ const WEBSITE_SCHEMA = {
     "Portfolio of Kamil Jan, entrepreneur, operator, and AI automation & implementation engineer based in Reykjavík, Iceland.",
 };
 
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -101,13 +80,13 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Reykjavík-based builder who ships AI in production and trains teams to actually use it. Available as an AI enablement lead, co-founder, advisor, or senior hire. 5+ years building B2B operations in Iceland.",
+          "Reykjavík-based engineer who builds AI systems and automations for companies and trains the team that uses them. Open to a full-time role in a team.",
       },
       { name: "author", content: "Kamil Jan" },
       {
         name: "keywords",
         content:
-          "Kamil Jan, AI enablement, AI coach, AI trainer, AI adoption, AI implementation, AI automation Reykjavik, builder Iceland, co-founder Iceland, MAS Group, Flyt Iceland",
+          "Kamil Jan, AI enablement, AI coach, AI trainer, AI adoption, AI implementation, AI automation Reykjavik, builder Iceland, MAS Group, Flyt Iceland",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://kamiljan.com" },
@@ -120,7 +99,7 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "Reykjavík-based builder who ships AI in production and trains teams to actually use it. Available as an AI enablement lead, co-founder, advisor, or senior hire.",
+          "Reykjavík-based engineer who builds AI systems and automations for companies and trains the team that uses them. Open to a full-time role in a team.",
       },
       { property: "og:image", content: "https://kamiljan.com/og/home.png" },
       { property: "og:image:width", content: "1200" },
@@ -133,7 +112,7 @@ export const Route = createRootRoute({
       {
         name: "twitter:description",
         content:
-          "Reykjavík-based builder who ships AI in production and trains teams to actually use it. Available as an AI enablement lead, co-founder, advisor, or senior hire.",
+          "Reykjavík-based engineer who builds AI systems and automations for companies and trains the team that uses them. Open to a full-time role in a team.",
       },
       { name: "twitter:image", content: "https://kamiljan.com/og/home.png" },
     ],
@@ -159,7 +138,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
@@ -169,7 +148,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   // once hydrated. A fixed lang="en" over Polish copy misled search engines
   // and screen readers alike.
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [stored] = useLang(ssrLangFor(pathname));
+  const [stored] = usePageLang();
   // The course exists only in Polish, and the dictionary stays Polish until the reader picks
   // English, so an English browser alone must not relabel those pages.
   const chosen = useLangChosen();

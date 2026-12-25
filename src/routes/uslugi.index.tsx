@@ -9,7 +9,7 @@ const COPY = {
   en: {
     eyebrow: "SERVICES",
     h1: "What I build for companies",
-    lead: "Six kinds of work. Each one is running at a client right now, and each page says where it stops working, including when I would tell you not to build it.",
+    lead: "Six kinds of work. Each page says what I build, where it stops making sense and when I would tell you not to build it.",
     cta: "Talk it through",
     button: "Book a free consultation",
     ctaLead:
@@ -18,7 +18,7 @@ const COPY = {
   pl: {
     eyebrow: "USŁUGI",
     h1: "Co buduję dla firm",
-    lead: "Sześć rodzajów pracy. Każdy działa dziś u któregoś klienta, a na każdej stronie piszę, gdzie się kończy sens, łącznie z sytuacjami, w których odradzam wdrożenie.",
+    lead: "Sześć rodzajów pracy. Na każdej stronie piszę, co buduję, gdzie kończy się sens i kiedy odradzam wdrożenie.",
     cta: "Porozmawiajmy",
     button: "Umów bezpłatną konsultację",
     ctaLead: "Jedna rozmowa zwykle wystarcza, żeby zobaczyć, czy jest tu w ogóle co automatyzować.",
@@ -31,8 +31,9 @@ export const Route = createFileRoute("/uslugi/")({
       ...pageMeta({
         title: "Usługi: automatyzacja, AI i systemy dla firm | Kamil Jan",
         description:
-          "Systemy wewnętrzne, automatyzacja procesów, AI w procesach, integracje, doradztwo i wdrożenia. Wszystko oparte na wdrożeniach działających w produkcji.",
+          "Systemy wewnętrzne, automatyzacja procesów, AI w procesach, integracje, doradztwo i wdrożenia. Co buduję, gdzie kończy się sens i kiedy odradzam wdrożenie.",
         url: "https://kamiljan.com/uslugi",
+        image: "https://kamiljan.com/og/uslugi.jpg",
         locale: "pl_PL",
       }),
     ],
@@ -47,7 +48,7 @@ function ServicesIndex() {
   const list = SERVICES[lang];
 
   return (
-    <div className="svc-page">
+    <main className="svc-page">
       <div className="container">
         <header className="svc-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
@@ -80,6 +81,6 @@ function ServicesIndex() {
           </Link>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

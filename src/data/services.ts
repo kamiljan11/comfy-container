@@ -286,8 +286,8 @@ const PL: Service[] = [
         body: "Asystent na tej stronie nie potrafi wymyślić kwalifikacji, których nie mam, bo sięga wyłącznie po fakty zapisane wcześniej. Ta sama zasada chroni Twoje ceny i warunki przed kreatywnością modelu.",
       },
       {
-        title: "Sekrety, których model nigdy nie widzi",
-        body: "Klucze i hasła leżą w osobnym, szyfrowanym sejfie i trafiają prosto do docelowego systemu. Nie pojawiają się w czacie, w kodzie ani w logach, a automatyczna kontrola pilnuje, żeby tak zostało.",
+        title: "Sekrety, których model nie musi widzieć",
+        body: "Klucze i hasła leżą w osobnym, szyfrowanym sejfie i trafiają prosto do docelowego systemu. W czacie, w kodzie i w logach nie mają czego szukać, a automatyczna kontrola wyłapuje te, które się tam znajdą.",
       },
       {
         title: "Granice powiedziane, zanim zapytasz",
@@ -785,7 +785,7 @@ const EN: Service[] = [
     navLabel: "AI in your process",
     metaTitle: "AI in business: grounded in your own data | Kamil Jan",
     metaDescription:
-      "I deploy AI where it computes from your data instead of guessing. Answers grounded in your numbers, deterministic where a table suffices, secrets the model never sees.",
+      "I deploy AI where it computes from your data instead of guessing. Answers grounded in your numbers, deterministic where a table suffices, secrets out of the model's reach.",
     eyebrow: "ARTIFICIAL INTELLIGENCE",
     h1: "Not another chatbot: AI that computes from your data",
     lead: "A model that guesses is more dangerous than no model, because it sounds credible. I build systems where AI works from your numbers and your rules, and where the answer must be identical every time, it doesn't ask a model at all.",
@@ -844,8 +844,8 @@ const EN: Service[] = [
         body: "The assistant on this site cannot invent a qualification I don't have, because the only facts it can reach are the ones written down beforehand. The same principle protects your prices and terms from a model's creativity.",
       },
       {
-        title: "Secrets the model never sees",
-        body: "Keys and passwords sit in a separate, encrypted store and go straight into the target system. They never appear in chat, code or logs, and an automatic check keeps it that way.",
+        title: "Secrets the model doesn't need to see",
+        body: "Keys and passwords sit in a separate, encrypted store and go straight into the target system. They have no business in chat, code or logs, and an automatic check catches any that end up there.",
       },
       {
         title: "Limits stated before you ask",

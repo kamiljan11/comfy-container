@@ -1,0 +1,173 @@
+import type { BookKey } from "../../lib/reader/pages";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import {
+  bookShare,
+  minutes,
+  readsOn,
+  type PageInfo,
+  type ReaderPage,
+} from "../../lib/reader/pages";
+import {
+  applyPrefs,
+  DEFAULT_PREFS,
+  loadPlace,
+  loadPrefs,
+  savePlace,
+  savePrefs,
+  type Prefs,
+} from "../../lib/reader/storage";
+import { HAND, useBrowserLayoutEffect } from "./arrival";
+
+/** Blocks carry the ids b1, b2, ...; one whose top is above this line is being read. */
+const READING_LINE = 96;
+const SAVE_EVERY_MS = 600;
+/** A finger wobbles; the bar reacts only to a real move. */
+const BAR_MOVE_PX = 28;
+
+function currentBlock(body: HTMLElement): number {
+  let n = 0;
+  for (const el of body.children) {
+    if (el.getBoundingClientRect().top > READING_LINE) break;
+    n++;
+  }
+  return n;
+}
+
+/** How large the running text really is, 1 = the normal size: the chosen step, less what a narrow screen
+ *  takes back so that a long word still fits (reader.css, container rd-body). */
+export function shownSize(body: HTMLElement, step: number): number {
+  const block = body.querySelector<HTMLElement>(".rd-b");
+  const whole = parseFloat(getComputedStyle(body).fontSize);
+  const real = block ? parseFloat(getComputedStyle(block).fontSize) : whole;
+  return whole > 0 && real > 0 ? (step * real) / whole : step;
+}
+
+/** Look of the text, kept on the device. A change keeps the paragraph being read in its place. */
+export function useLook(root: RefObject<HTMLElement | null>, body?: RefObject<HTMLElement | null>) {
+  const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
+  // before the paint: a chapter opened by a click has no inline script to do it
+  useBrowserLayoutEffect(() => {
+    const saved = loadPrefs();
+    if (root.current) applyPrefs(saved, root.current);
+    setPrefs(saved);
+  }, [root]);
+  const change = useCallback(
+    (next: Prefs) => {
+      if (!root.current) return;
+      const n = body?.current ? currentBlock(body.current) : 0;
+      const el = n > 0 ? body?.current?.children[n - 1] : undefined;
+      const before = el?.getBoundingClientRect();
+      // share of the paragraph already above the reading line, so a long one keeps its place too
+      const share = before ? (READING_LINE - before.top) / Math.max(1, before.height) : 0;
+      applyPrefs(next, root.current);
+      if (el) {
+        const after = el.getBoundingClientRect();
+        window.scrollBy({
+          top: after.top + share * after.height - READING_LINE,
+          behavior: "instant",
+        });
+      }
+      setPrefs(next);
+      savePrefs(next);
+    },
+    [root, body],
+  );
+  return [prefs, change] as const;
+}
+
+/** Follows the scroll: progress, minutes left, the place to come back to, and the hiding bar. */
+export function useReading(
+  body: RefObject<HTMLElement | null>,
+  book: BookKey,
+  page: ReaderPage,
+  pages: PageInfo[],
+) {
+  const [state, setState] = useState({ percent: 0, left: minutes(page.words) });
+  const [bars, setBars] = useState(true);
+  const line = useRef<HTMLDivElement>(null);
+  /** Where the scroll last changed its direction. */
+  const turn = useRef(0);
+  /** The text also moves without a person: on arriving at a paragraph, when the faces load. That must
+   *  not take the bar away, least of all right after a tap that asked for it. */
+  const byHand = useRef(false);
+  const toggleBars = () => {
+    turn.current = window.scrollY;
+    byHand.current = false;
+    setBars((b) => !b);
+  };
+
+  useEffect(() => {
+    const el = body.current;
+    if (!el) return;
+    let frame = 0;
+    let timer = 0;
+    let last = window.scrollY;
+    const hand = () => {
+      byHand.current = true;
+    };
+
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const within = Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, r.height)));
+      return { within, share: bookShare(pages, page.id, within) };
+    };
+    const save = () => {
+      timer = 0;
+      const block = currentBlock(el);
+      // looking into a chapter from the contents does not lose the place in another one
+      if (block === 0) return;
+      savePlace(book, { id: page.id, title: page.title, block, share: measure().share });
+    };
+    const update = () => {
+      frame = 0;
+      const { within, share } = measure();
+      line.current?.style.setProperty("transform", `scaleX(${within})`);
+      const percent = Math.round(share * 100);
+      const left = within >= 1 ? 0 : minutes(page.words * (1 - within));
+      setState((s) => (s.percent === percent && s.left === left ? s : { percent, left }));
+
+      const y = window.scrollY;
+      if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
+      last = y;
+      if (y < 40) setBars(true);
+      else if (byHand.current && Math.abs(y - turn.current) > BAR_MOVE_PX)
+        setBars(y < turn.current);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+      timer ||= window.setTimeout(save, SAVE_EVERY_MS);
+    };
+    const onHide = () => {
+      if (timer) save();
+    };
+    if (readsOn(pages, loadPlace(book), page.id)) {
+      const share = bookShare(pages, page.id, 0);
+      savePlace(book, { id: page.id, title: page.title, block: 0, share });
+    }
+    turn.current = window.scrollY;
+    byHand.current = false;
+    update();
+    HAND.forEach((e) => window.addEventListener(e, hand, { passive: true }));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("pagehide", onHide);
+    // a phone on a slow net: he may have scrolled before this code was there to hear it
+    if (window.scrollY > 0) timer ||= window.setTimeout(save, SAVE_EVERY_MS);
+    return () => {
+      HAND.forEach((e) => window.removeEventListener(e, hand));
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pagehide", onHide);
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [body, book, page, pages]);
+
+  /** The paragraph being read. */
+  const current = useCallback((): HTMLElement | undefined => {
+    const el = body.current;
+    return el ? (el.children[Math.max(0, currentBlock(el) - 1)] as HTMLElement) : undefined;
+  }, [body]);
+
+  return { ...state, bars, toggleBars, line, current };
+}

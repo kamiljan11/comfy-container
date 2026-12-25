@@ -1,0 +1,252 @@
+/* Phones and e-readers set the face, the size, the margins and the colours of the page. This file only
+   says what belongs together. No colour and no fixed size: black, sepia and white must all work. */
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+h1,
+h2,
+h3,
+.label {
+  line-height: 1.2;
+  text-align: left;
+  -webkit-hyphens: none;
+  hyphens: none;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1 {
+  margin: 0.3em 0 0.9em;
+  font-size: 1.75em;
+  font-weight: normal;
+}
+h2 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.35em;
+}
+h3,
+.small {
+  margin: 1.5em 0 0.4em;
+  font-size: 1.15em;
+}
+p {
+  margin: 0 0 0.85em;
+}
+p,
+li,
+figcaption {
+  orphans: 2;
+  widows: 2;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* Number, title and drawing of a chapter: the piece is lower than a page even at large letters. */
+.opening {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.number {
+  margin: 0.5em 0 0;
+  font-size: 0.95em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1.number {
+  margin-bottom: 1.5em;
+}
+.lead {
+  font-size: 1.12em;
+}
+.closing,
+.intro,
+.when {
+  font-style: italic;
+}
+.closing {
+  margin-top: 1.8em;
+}
+.label {
+  margin-top: 0;
+  font-size: 1.2em;
+}
+.plate-words .label {
+  font-weight: bold;
+}
+.plate {
+  margin: 0 0 1.5em;
+  text-align: center;
+}
+/* A picture leaves room on its page for its title or its caption. */
+.plate img,
+figure img {
+  max-width: 100%;
+  max-height: 55vh;
+}
+/* The picture of a part stands under its number and title, over a long caption. */
+.opening figure img {
+  max-height: 40vh;
+}
+/* Without a caption it belongs to the heading above and the text below: all three on one page. */
+.bare img {
+  max-height: 45vh;
+}
+.plate-words {
+  margin: 0 0 2em;
+  padding: 0 0 1em;
+  border-bottom: 1px solid;
+}
+section.idea,
+section.questions,
+section.definitions,
+section.plain,
+section.words,
+section.steps,
+section.practice,
+section.faq {
+  margin: 1.6em 0;
+}
+section.idea {
+  padding: 1em 0 0.2em;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+/* A warning beside an advice that can harm: framed on all sides. A short one is never cut,
+   a long one only between its paragraphs. */
+section.warning {
+  margin: 1.6em 0;
+  padding: 1em 1em 0.2em;
+  border: 3px double;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning.long {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+section.warning p {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning .label {
+  font-weight: bold;
+}
+section.practice {
+  padding-top: 1.2em;
+  border-top: 1px solid;
+}
+section.practice h2 {
+  margin: 0 0 0.2em;
+}
+ul,
+ol {
+  margin: 0.6em 0;
+  padding: 0 0 0 1.4em;
+}
+li {
+  margin: 0 0 0.6em;
+}
+.questions ul,
+.words ul {
+  padding: 0;
+  list-style: none;
+}
+.questions li {
+  margin-bottom: 0.9em;
+}
+.questions li,
+.question {
+  font-style: italic;
+}
+.words li {
+  margin-bottom: 0.35em;
+}
+.sign {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+}
+.quote {
+  margin: 2em 1.5em;
+  font-size: 1.15em;
+  font-style: italic;
+  text-align: center;
+}
+.by {
+  font-size: 0.85em;
+}
+.link {
+  margin-top: 1.4em;
+}
+figure {
+  margin: 1.8em 0;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+figure.bare {
+  margin: 0.8em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+figcaption {
+  page-break-before: avoid;
+  break-before: avoid;
+  margin-top: 0.5em;
+  font-size: 0.9em;
+  line-height: 1.35;
+  text-align: left;
+}
+.credit {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.9em;
+}
+.exercises {
+  padding: 0;
+  list-style: none;
+}
+.exercises li {
+  margin-bottom: 0.45em;
+}
+.kind {
+  font-size: 0.9em;
+  font-style: italic;
+}
+.sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sources li {
+  margin: 0 0 0.6em;
+}
+.cover {
+  margin: 0;
+  text-align: center;
+}
+.cover img {
+  max-width: 100%;
+  max-height: 100vh;
+}
+.title {
+  margin-top: 20%;
+  text-align: center;
+}
+.title h1 {
+  text-align: center;
+}
+.imprint {
+  margin-top: 4em;
+  font-size: 0.9em;
+}
+nav ol {
+  list-style: none;
+}
+nav > ol {
+  padding: 0;
+}

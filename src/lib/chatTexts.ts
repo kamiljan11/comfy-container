@@ -42,7 +42,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
     human: "Prefer a human?",
     privacy: "Privacy",
     title: "Kamil's AI",
-    sub: "trained on his work",
+    sub: "answers from this site",
     fallback:
       "I can't reach my brain right now, but Kamil replies personally. Email hello@kamiljan.com or message him on WhatsApp.",
     /*
@@ -75,7 +75,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
       {
         label: "Add AI / automation to my business",
         reply:
-          "His core work: ship AI into your production (n8n workflows, LLM integrations, automated status calls and SMS), then train your team to run it. Tell him the task that eats the most time and he'll map it. Send it below.",
+          "He builds AI into work your company already does, for example reading documents, drafting replies and quotes or moving data between systems, and then trains your team to run it. Tell him the task that eats the most time and he'll say where he would start. Send it below.",
       },
       {
         label: "Train my team to use AI",
@@ -111,7 +111,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
     human: "Wolisz człowieka?",
     privacy: "Prywatność",
     title: "AI Kamila",
-    sub: "wytrenowany na jego pracy",
+    sub: "odpowiada z treści strony",
     fallback:
       "Chwilowo nie mam dostępu do mózgu, ale Kamil odpisuje osobiście. Napisz na hello@kamiljan.com albo na WhatsApp.",
     starters: ["Czy pasuje do mojej roli?", "Co realnie zbudował?"],
@@ -136,7 +136,7 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
       {
         label: "Wdrożyć AI / automatyzację w firmie",
         reply:
-          "Jego rdzeń: wdrożyć AI na Twoją produkcję (workflowy n8n, integracje LLM, automatyczne telefony i SMS-y o statusie), a potem nauczyć zespół to obsługiwać. Napisz, które zadanie zżera najwięcej czasu, a on to zmapuje. Wyślij poniżej.",
+          "Wbudowuje AI w pracę, którą Twoja firma i tak wykonuje, na przykład czytanie dokumentów, przygotowanie odpowiedzi i wycen albo przenoszenie danych między systemami, a potem uczy zespół to obsługiwać. Napisz, które zadanie zjada najwięcej czasu, a powie, od czego by zaczął. Wyślij poniżej.",
       },
       {
         label: "Przeszkolić zespół z AI",
