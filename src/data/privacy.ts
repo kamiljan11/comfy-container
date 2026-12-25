@@ -37,7 +37,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-12-24";
+export const PRIVACY_UPDATED = "2026-12-25";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -70,7 +70,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Lista oczekujących na kurs",
         p: [
-          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go nagrywam.",
+          "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go przygotowuję.",
           "Po wysłaniu formularza dostajesz mail z linkiem potwierdzającym; do tego czasu strona niczego nie zapisuje. Po kliknięciu zapis trafia na listę kontaktów w usłudze Resend (Resend, Inc., USA) oraz mailem do mojej skrzynki pocztowej. Strona nie ma własnej bazy danych.",
           "Podstawa prawna: art. 6 ust. 1 lit. a RODO (Twoja zgoda, wyrażona zapisem i potwierdzona kliknięciem linku). Możesz ją wycofać w każdej chwili, pisząc na hello@kamiljan.com; wtedy usuwam Twój adres z listy. Dane z listy usuwam najpóźniej 2 lata po zapisie, jeśli kurs do tego czasu nie ruszy.",
         ],
@@ -145,7 +145,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Course waitlist",
         p: [
-          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am recording it for.",
+          "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am preparing it for.",
           "After you send the form you get an email with a confirmation link; until you click it the site stores nothing. After the click the signup is saved to a contact list at Resend (Resend, Inc., USA) and sent to my inbox by email. The site has no database of its own.",
           "Legal basis: Art. 6(1)(a) GDPR (your consent, given by signing up and confirmed by clicking the link). You can withdraw it at any time by writing to hello@kamiljan.com, and I remove your address from the list. If the course has not opened within 2 years of your signup, I delete it.",
         ],
@@ -153,7 +153,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
       {
         h: "Word suggestions for the dictionary",
         p: [
-          "The form under the dictionary (/slowniczek) collects a word or the name of an entry with an error, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
+          "The form under the dictionary (/slowniczek) collects a word, the name of an entry with an error or an idea for a new category, optionally a note (where you heard the word or what is wrong) and optionally your email address. The suggestion is emailed straight to my inbox through Resend; if you give an email address, it is in that email so I can reply about your suggestion.",
           "If you give an email address, you must tick the consent, and you get a thank-you email with a confirmation link; until you click it I do not add you to the contact list. After the click I review the suggestion and, if I accept it, save the address, the word, the date and the version of the consent text to a contact list at Resend (Resend, Inc., USA). I write when your word is added to the dictionary and about other important things, for example when I release a new product (a course, a tool) or when something important changes. I do not send newsletters.",
           "Legal basis: Art. 6(1)(a) GDPR (consent ticked in the form and confirmed by clicking the link). You can withdraw it at any time with the link in every email or by writing to hello@kamiljan.com, and I remove your address from the list. I delete the address at the latest 2 years after our last contact.",
         ],

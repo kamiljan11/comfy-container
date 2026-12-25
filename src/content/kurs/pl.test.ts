@@ -194,7 +194,11 @@ describe("/kurs program data", () => {
     // the free part is named by lesson numbers, the same in the FAQ and in the myths
     expect(withMoney[0]).toMatch(/Lekcje od 1 do 12/);
     expect(myths.items[1]?.truth).toMatch(/lekcje od 1 do 12/);
-    expect(text).not.toMatch(
+    // the day Anthropic's price was checked is no start date; it stands once, beside that price
+    const checked = / \(cena z \d+ \p{L}+ 20\d\d\)/gu;
+    expect(text.match(checked)).toHaveLength(1);
+    expect(withMoney[0]).toMatch(/plus VAT \(cena z /);
+    expect(text.replace(checked, "")).not.toMatch(
       /\b(stycz|lut|mar|kwie|maj|czerw|lip|sierp|wrze|paźdz|listop|grud)\p{L}*\s20\d\d/iu,
     );
   });

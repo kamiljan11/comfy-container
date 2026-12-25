@@ -242,7 +242,8 @@ describe("siteLines", () => {
     expect(all()).toContain(
       `- kamiljan.com/kurs: Kamil's own course about Claude. What the page says about its state, price and date (in Polish): "${hero.status}" The button on the page: "${CTA}". ` +
         `Planned: ${String(START_LESSONS)} lessons at the start, ${String(plannedLessons())} in the whole plan. ` +
-        "Every lesson and video is recorded in Polish. " +
+        "Every lesson and video is in Polish. " +
+        'Who speaks in it (in Polish): "Pierwszą lekcję nagrywam sam, przed kamerą. Od drugiej lekcji mówi mój klon głosu, a obraz powstaje z pomocą AI." ' +
         "It is a different thing from the free guide with a film on the blog (kamiljan.com/blog/claude-od-zera-darmowy-kurs).",
     );
     expect(all().filter((l) => l.startsWith("- kamiljan.com/kurs"))).toHaveLength(1);

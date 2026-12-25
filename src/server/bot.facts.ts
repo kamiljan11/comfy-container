@@ -14,6 +14,7 @@ import { PROJECTS, type Project } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import {
+  author,
   CTA,
   hero,
   later,
@@ -158,6 +159,7 @@ function courseLine(): string {
     `${SITE}/kurs: Kamil's own course about Claude. What the page says about its state, price and date (in Polish): "${hero.status}" The button on the page: "${CTA}".`,
     `Planned: ${String(START_LESSONS)} lessons at the start, ${String(plannedLessons(levels, later))} in the whole plan.`,
     polishOnly.en.text.split(". ")[0] + ".",
+    `Who speaks in it (in Polish): "${firstSentences(author.voice.text, 2)}"`,
     `It is a different thing from the free guide with a film on the blog (${SITE}/blog/claude-od-zera-darmowy-kurs).`,
   );
 }

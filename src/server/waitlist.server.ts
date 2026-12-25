@@ -21,7 +21,6 @@ import {
  *   2. confirmWaitlist: the click on /kurs/potwierdz. Saves the person as a Resend contact with the
  *      category properties (goal, experience) and, when KURS_SEGMENT_ID is set, adds them to that
  *      segment; then notifies Kamil (LEAD_TO) with the categories.
- * The old welcome sequence in email.server.ts (MySpiritWay) is never used here.
  */
 
 export type WaitlistInput = {
@@ -136,7 +135,7 @@ export function buildConfirmEmail(s: Signup, link: string, now: number) {
     "Bez kliknięcia nie zapiszę Cię na listę i nie napiszę więcej.",
     "",
     "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, razem z ceną i datą startu.",
-    "Kurs jest nagrany tylko po polsku.",
+    "Kurs jest tylko po polsku.",
     "",
     filmOut
       ? `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`
@@ -161,7 +160,7 @@ export function buildConfirmEmail(s: Signup, link: string, now: number) {
     p("Bez kliknięcia nie zapiszę Cię na listę i nie napiszę więcej.") +
     p(
       "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, " +
-        "razem z ceną i datą startu. Kurs jest nagrany tylko po polsku.",
+        "razem z ceną i datą startu. Kurs jest tylko po polsku.",
     ) +
     p(
       filmOut
