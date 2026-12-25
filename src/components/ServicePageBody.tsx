@@ -472,6 +472,13 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
     source: othersTo.replace("$slug", s.slug),
     idPrefix: `consult-${s.slug}`,
   };
+  // two columns on a computer, each with its own heights; read and tabbed down the first, then the second
+  const faq = pageFaq(s, lang);
+  const half = Math.ceil(faq.length / 2);
+  const faqColumns = [
+    { from: 0, items: faq.slice(0, half) },
+    { from: half, items: faq.slice(half) },
+  ];
   useReveal(rootRef);
   useFaqHash();
 
@@ -650,22 +657,26 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
             </div>
 
             <div className="sl-faq">
-              {pageFaq(s, lang).map((f, i) => (
-                <details
-                  key={`${String(i)}-${f.q}`}
-                  id={`faq-${String(i + 1)}`}
-                  className="sl-faq-item"
-                  open={i === 0}
-                  data-sl-reveal
-                >
-                  {/* a real h3 so the questions show up in a screen reader's
-                      heading list like every other section's subheads */}
-                  <summary className="sl-faq-q">
-                    <h3 className="sl-faq-q-text">{f.q}</h3>
-                    <Chevron />
-                  </summary>
-                  <p className="sl-faq-a">{f.a}</p>
-                </details>
+              {faqColumns.map((column) => (
+                <div key={column.from} className="sl-faq-col">
+                  {column.items.map((f, i) => (
+                    <details
+                      key={f.q}
+                      id={`faq-${String(column.from + i + 1)}`}
+                      className="sl-faq-item"
+                      open={column.from + i === 0}
+                      data-sl-reveal
+                    >
+                      {/* a real h3 so the questions show up in a screen reader's
+                          heading list like every other section's subheads */}
+                      <summary className="sl-faq-q">
+                        <h3 className="sl-faq-q-text">{f.q}</h3>
+                        <Chevron />
+                      </summary>
+                      <p className="sl-faq-a">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
               ))}
             </div>
           </div>

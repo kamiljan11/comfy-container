@@ -6115,6 +6115,10 @@ header[id] {
   gap: 10px;
   margin-top: 32px;
 }
+/* one list on a phone and a tablet */
+.sl-faq-col {
+  display: contents;
+}
 .sl-faq-item {
   border: 1px solid var(--border);
   border-radius: var(--r);
@@ -9321,6 +9325,14 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   .sl-uses,
   .sl-faq {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* two columns of their own: an opened question moves only what stands under it */
+  .sl-faq {
+    align-items: start;
+  }
+  .sl-faq-col {
+    display: grid;
+    gap: 10px;
   }
   .sl-flow {
     display: grid;
