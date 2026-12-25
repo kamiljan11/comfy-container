@@ -18,13 +18,14 @@ type Fulfilled = Parameters<Route["fulfill"]>[0];
 // a stand-in Route: records what the handler asked for, no browser needed
 function fakeRoute(opts: {
   resourceType: string;
+  url?: string;
   fetch: () => Promise<APIResponse>;
   fulfillFails?: boolean;
 }) {
   const calls: { fetch: unknown[]; fulfill: Fulfilled[] } = { fetch: [], fulfill: [] };
   const route = {
     request: () => ({
-      url: () => "https://fonts.googleapis.com/css2?family=Inter",
+      url: () => opts.url ?? "https://fonts.googleapis.com/css2?family=Inter",
       resourceType: () => opts.resourceType,
       headers: () => ({ "user-agent": "a test" }),
     }),
@@ -69,6 +70,7 @@ test("a stylesheet that does not answer in time becomes empty CSS, not an aborte
 test("a font file that does not answer in time becomes an empty font", async () => {
   const { route, calls } = fakeRoute({
     resourceType: "font",
+    url: "https://fonts.gstatic.com/s/inter/v21/x.woff2",
     fetch: async () => {
       throw new Error("Timeout 5000ms exceeded");
     },
@@ -109,6 +111,21 @@ test("the first good answer serves every later page, also when Google is silent"
   const old = fakeRoute({ resourceType: "stylesheet", fetch: async () => good });
   await fetchFont(old.route, dir);
   expect(old.calls.fetch).toHaveLength(1);
+});
+
+test("a kept stylesheet stays one when the service worker asks for it", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "e2e-fonts-test-"));
+  const good = { ok: () => true, body: async () => Buffer.from("a{}") } as unknown as APIResponse;
+  const fetch = async () => good;
+  for (const [url, contentType] of [
+    ["https://fonts.googleapis.com/css2?family=Inter", "text/css"],
+    ["https://fonts.gstatic.com/s/inter/v21/x.woff2", "font/woff2"],
+  ]) {
+    await fetchFont(fakeRoute({ resourceType: "fetch", url, fetch }).route, dir);
+    const again = fakeRoute({ resourceType: "fetch", url, fetch });
+    await fetchFont(again.route, dir);
+    expect(again.calls.fulfill).toMatchObject([{ contentType }]);
+  }
 });
 
 test("an answer that is not good, or none, is not kept", async () => {

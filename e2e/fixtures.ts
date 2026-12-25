@@ -53,7 +53,10 @@ export function keep(file: string, body: Buffer): void {
 export const boundedFontFetch = (route: Route) => fetchFont(route, KEPT);
 
 export async function fetchFont(route: Route, dir: string): Promise<void> {
-  const css = route.request().resourceType() === "stylesheet";
+  // by the address, not by resourceType(): once the site's service worker runs (a reload, the next page) it
+  // fetches the stylesheet itself and the type is "fetch"; answered as a font, it was refused by the browser
+  // and the page went on in other faces than before
+  const css = new URL(route.request().url()).hostname === "fonts.googleapis.com";
   const contentType = css ? "text/css" : "font/woff2";
   const file = keptAt(route.request().url(), route.request().headers()["user-agent"] ?? "", dir);
   const kept = readKept(file);
