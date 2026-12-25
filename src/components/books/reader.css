@@ -941,7 +941,8 @@ html:has(.rd)::view-transition-new(*) {
 
 /* ── after the chapter ── */
 .rd-after {
-  max-width: 38rem;
+  /* as wide as the text above it */
+  max-width: calc(34 * var(--rd-text) + 2 * var(--rd-side));
   margin: 0 auto;
   padding: 0 var(--rd-side) 2.5rem;
 }
@@ -2182,6 +2183,19 @@ html:has(.rd)::view-transition-new(*) {
 html:has(.rd-front) body > .sf {
   background: var(--night);
 }
+/* its light half runs under the header: nothing shows through */
+html:has(.rd-front) .nav:not(.nav-sheet-open) {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+.rd-front [id] {
+  scroll-margin-top: calc(64px + 1rem);
+}
+@media (min-width: 769px) {
+  .rd-front [id] {
+    scroll-margin-top: calc(120px + 1rem);
+  }
+}
 .rd-cover-img {
   display: block;
   width: min(56vw, 15rem);
@@ -2303,6 +2317,24 @@ html:has(.rd-front) body > .sf {
   }
   .rd-open-plate .rd-title::after {
     margin-left: 0;
+  }
+  /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
+  .rd-open-plate:has(.rd-plate-words .rd-list) {
+    grid-template-columns: 10rem minmax(0, 33rem);
+  }
+  .rd-open-plate .rd-plate-words:has(.rd-list) {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    max-width: none;
+    margin-top: 1.5rem;
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .rd-plate-words:has(.rd-list) li {
+    break-inside: avoid;
+  }
+  .rd-plate-words .rd-list li {
+    padding: 0.3rem 0;
   }
   .rd-body {
     padding-block: 2.25rem 3.5rem;

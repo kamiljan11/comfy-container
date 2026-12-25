@@ -186,8 +186,8 @@ test("without JavaScript every chapter is a page with a way on and back", async 
   const page = await context.newPage();
   await page.goto(`${FIRST}?lang=pl`);
   await expect(page.locator(".rd-chapter")).toHaveCount(1);
-  await expect(page.locator('a[rel="prev"]')).toHaveAttribute("href", OPENING);
-  await page.locator('a[rel="next"]').click();
+  await expect(page.locator('.rd-bar a[rel="prev"]')).toHaveAttribute("href", OPENING);
+  await page.locator(".rd-next").click();
   await expect(page).toHaveURL(new RegExp(SECOND));
   await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
   await context.close();
