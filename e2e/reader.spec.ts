@@ -85,6 +85,7 @@ test("size, colours and spacing change at once, keep the paragraph, and are reme
 
 test("the books page and the title page lead back to the paragraph", async ({ page }) => {
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   await page.locator("#b4").evaluate((el) => {
     window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 20);
   });
@@ -151,6 +152,7 @@ test("only looking into a chapter does not lose the place", async ({ page }) => 
 
 test("contents, search and next chapter are one tap away", async ({ page }) => {
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   await page.locator(".rd-tool-contents").click();
   const sheet = page.getByRole("dialog", { name: "Spis treści" });
   await expect(sheet.locator("[aria-current]")).toContainText("What Is The Essence of Suffering?");
@@ -162,6 +164,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   await expect(page).not.toHaveURL(new RegExp(CHAPTER));
 
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   await page.locator(".rd-next").scrollIntoViewIfNeeded();
   const saved = () => page.evaluate(() => localStorage.getItem("kj-reader-place-short") ?? "");
   await expect.poll(saved).toContain("essence-of-suffering");
@@ -174,6 +177,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
 
 test("a tap on the text or a swipe never turns a page", async ({ page }) => {
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   const url = page.url().split("?")[0];
   await page.mouse.wheel(0, 900);
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "off");

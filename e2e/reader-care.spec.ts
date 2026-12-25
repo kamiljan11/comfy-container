@@ -396,6 +396,7 @@ test("the page of the books: header, buttons, waves, sizes", async ({ page }) =>
 test("the page takes over the server's text without a change, in any mix of languages", async ({
   browser,
 }) => {
+  test.slow(); // twelve pages, each in a fresh load
   for (const [locale, query] of [
     ["pl-PL", ""],
     ["en-US", ""],
