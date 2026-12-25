@@ -1,0 +1,105 @@
+{
+  "short": [
+    {
+      "text": "SIMPLIFIED",
+      "left": 22.715,
+      "middle": 30.962,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#e2b25b",
+      "italic": false
+    },
+    {
+      "text": "PRACTICAL",
+      "left": 22.715,
+      "middle": 51.733,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#f3ead6",
+      "italic": false
+    },
+    {
+      "text": "SPIRITUALITY",
+      "left": 22.715,
+      "middle": 72.504,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#f3ead6",
+      "italic": false
+    },
+    {
+      "text": "2",
+      "left": 135.215,
+      "middle": 67.343,
+      "size": 13.57,
+      "track": 0.0,
+      "color": "#e2b25b",
+      "italic": false
+    },
+    {
+      "text": "The Short Version",
+      "left": 22.715,
+      "middle": 161.134,
+      "size": 12.705,
+      "track": 0.0,
+      "color": "#07151d",
+      "italic": true
+    },
+    {
+      "text": "KAMIL JAN",
+      "left": 22.715,
+      "middle": 207.122,
+      "size": 7.384,
+      "track": 0.16,
+      "color": "#07151d",
+      "italic": false
+    }
+  ],
+  "full": [
+    {
+      "text": "SIMPLIFIED",
+      "left": 30.415,
+      "middle": 38.277,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#e2b25b",
+      "italic": false
+    },
+    {
+      "text": "PRACTICAL",
+      "left": 32.878,
+      "middle": 59.048,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#f3ead6",
+      "italic": false
+    },
+    {
+      "text": "SPIRITUALITY",
+      "left": 21.229,
+      "middle": 79.819,
+      "size": 21.887,
+      "track": 0.02,
+      "color": "#f3ead6",
+      "italic": false
+    },
+    {
+      "text": "The Complete Guidebook",
+      "left": 21.421,
+      "middle": 97.417,
+      "size": 12.705,
+      "track": 0.0,
+      "color": "#f3ead6",
+      "italic": true
+    },
+    {
+      "text": "KAMIL JAN",
+      "left": 22.715,
+      "middle": 207.122,
+      "size": 7.384,
+      "track": 0.16,
+      "color": "#f3ead6",
+      "italic": false
+    }
+  ]
+}

@@ -339,7 +339,7 @@ test("the author's signs are seen everywhere and read out only where they say so
   await expect(page.locator(".rd-mark-think").first()).toBeVisible();
   await expect(page.getByRole("img", { name: "Think" })).toHaveCount(0);
   await page.goto("/ksiazki/full/what-is-the-essence-of-suffering");
-  await expect(page.getByRole("heading", { name: "Reflection", exact: true })).toHaveCount(6);
+  await expect(page.getByRole("heading", { name: "Reflection", exact: true })).toHaveCount(2);
   // here the author explains them
   await page.goto("/ksiazki/full/opening");
   await expect(page.getByRole("img", { name: "Think" }).first()).toBeAttached();

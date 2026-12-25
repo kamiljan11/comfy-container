@@ -248,7 +248,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       { label: "Driving licence:", body: "B." },
       {
         label: "Interests:",
-        body: "author of the guidebook The Simplified Practical Spirituality; certified 200-hour yoga teacher (YogaRenew); developed the Dynamic Meditation Technique, drawing on traditional practices; philosophy and healthy living.",
+        body: "author of the guidebook Simplified Practical Spirituality; certified 200-hour yoga teacher (YogaRenew); developed the Dynamic Meditation Technique, drawing on traditional practices; philosophy and healthy living.",
       },
     ],
     openTo:
@@ -455,7 +455,7 @@ export const CV_CONTENT: Record<Lang, CV> = {
       { label: "Prawo jazdy:", body: "kat. B." },
       {
         label: "Zainteresowania:",
-        body: "autor poradnika The Simplified Practical Spirituality; certyfikowany nauczyciel jogi (200 godzin, YogaRenew); autor Dynamic Meditation Technique, opartej na tradycyjnych praktykach; filozofia i zdrowy styl życia.",
+        body: "autor poradnika Simplified Practical Spirituality; certyfikowany nauczyciel jogi (200 godzin, YogaRenew); autor Dynamic Meditation Technique, opartej na tradycyjnych praktykach; filozofia i zdrowy styl życia.",
       },
     ],
     openTo:

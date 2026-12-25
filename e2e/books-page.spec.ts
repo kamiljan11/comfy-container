@@ -52,7 +52,7 @@ test("a phone can look inside: four pages to swipe, each opens its chapter", asy
     .evaluateAll((all) => all.map((a) => a.getAttribute("href")!)))
     expect((await page.request.get(href)).status(), href).toBe(200);
   await row.locator("a").last().click();
-  await expect(page.locator("h1")).toHaveText("Practice Micro-Awareness");
+  await expect(page.locator("h1")).toHaveText("Practise Micro-Awareness");
 });
 
 for (const width of [320, 390, 900, 1280])
@@ -162,8 +162,8 @@ test("the reader has an imprint, and leads to every exercise", async ({ page }) 
   await page.getByRole("dialog").getByRole("link", { name: "Exercises", exact: true }).click();
   const list = page.locator("#exercises");
   await expect(list).toBeInViewport();
-  // the topic stands first, not "Reflection" five times
-  await list.getByRole("link", { name: /^Desire and Craving/ }).click();
+  // the topic stands first, and not the word "Reflection"
+  await list.getByRole("link", { name: /^Not Recognising Interconnectedness/ }).click();
   await expect(page.locator("h1")).toHaveText("What is the Essence of Suffering?");
   const seen = page.locator(":focus");
   await expect(seen).toContainText(/Reflection/);

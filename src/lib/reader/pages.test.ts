@@ -44,17 +44,17 @@ describe("grey is only for the line of the edition", () => {
     );
     const ours = notes.filter(isEditorsNote);
     const authors = notes.filter((n) => !isEditorsNote(n));
-    // one in the short book, five in the full one: each sends to a warning under its list
-    expect(ours).toHaveLength(6);
+    // one in the short book, four in the full one: each sends to a warning under its list
+    expect(ours).toHaveLength(5);
     // the author's own lines that go on under an entry: the questions of the Holy 5 and the closing
     // line of the weekly challenge (full ch. 15), the second meal of dinner and supper (full ch. 17)
     expect(authors.map((n) => n.slice(0, 28))).toEqual([
       "“What thoughts are here righ",
       "“Are these thoughts helping ",
-      "“Are my actions today helpin",
       "“What am I feeling right now",
       "“Is this emotion guiding me ",
       "“What is my body asking for ",
+      "“Are my actions today helpin",
       "After completing a week, shi",
       "Option 2: occasional salmon ",
       "Option 2: steamed broccoli w",
@@ -73,7 +73,7 @@ describe("words above a list", () => {
       "A well-rounded spiritual practice may combine any of the elements:",
       "Micro-awareness weaves together three core capacities:",
       "Here are themes to explore during your reflection sessions:",
-      "There’s no single path. There are many doorways. Here are just a few ways to turn toward the subtle:",
+      "There’s no single path. There are many doorways. Here are just a few ways to turn towards the subtle:",
       "Below are some ways you can contribute:",
       "Here is the list:",
       "Here are some supportive ways to integrate a peak experience:",
@@ -81,7 +81,7 @@ describe("words above a list", () => {
       "You are already engaged in developing the evolutionary mindset. Here are ways you can further support it:",
       "List of highly vibrational spiritual virtues:",
       "Here’s how to implement it step-by-step:",
-      "When practiced consistently, deep reflection offers transformative benefits:",
+      "When practised consistently, deep reflection offers transformative benefits:",
       "Here are some practical methods:",
       "You can get inspired and develop your own conscious lifestyle by reading more about:",
       "Things that you can do:",
@@ -96,7 +96,7 @@ describe("words above a list", () => {
       "Micro-definitions of the Evolution of Consciousness:",
       "You Will Find Here:",
       "My Favourite Diet – Routine:",
-      "[[think]] Visualizing the Cosmic Journey of Consciousness:",
+      "[[think]] Visualising the Cosmic Journey of Consciousness:",
     ])
       expect(isLeadIn(name), name).toBe(false);
   });
@@ -118,7 +118,7 @@ describe("a short name that the chapter does not explain", () => {
     expect(links).toEqual([{ name: "DMT", href: "/ksiazki/short/activation-sessions#b3" }]);
     const chapters = (short as Book).chapters;
     const session = chapters.find((c) => c.id === "activation-sessions")!.blocks[2];
-    expect(session.kind === "practice" && session.title).toBe("Dynamic Meditation Practice DMT");
+    expect(session.kind === "practice" && session.title).toBe("Dynamic Meditation Technique (DMT)");
     const text = chapters
       .find((c) => c.id === "develop-formal-spiritual-practice")!
       .blocks.flatMap(blockStrings)

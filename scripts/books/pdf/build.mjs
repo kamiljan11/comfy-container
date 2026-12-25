@@ -2,7 +2,8 @@
 // Input: src/data/books/<book>.json and plates.json, public/books/plates, tokens.css.
 // Output: .books-out/<file>.pdf, <book>.pages.json (page map for links), <book>.report.json.
 // --print: the same pages for a printer, 3 mm larger on every side (bleed), without the cover,
-// as <file>-print.pdf, and the cover alone as <file>-print-cover.pdf.
+// as <file>-print.pdf, and the front alone as <file>-print-cover.pdf. The whole cover with spine and
+// back is made after that by scripts/books/cover/jacket.mjs.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, parse } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -18,6 +19,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
 const OUT = join(ROOT, ".books-out");
 const DATA = join(ROOT, "src/data/books");
+const COVER = join(HERE, "../cover");
 const HYPHENS = "/usr/share/hyphen/hyph_en_US.dic";
 // Asked by an old browser, Google Fonts sends one file per cut. Chrome embeds those as real
 // fonts; the variable files would end up as Type 3 drawings.
@@ -26,6 +28,16 @@ const FONTS =
   "&family=Literata:ital,opsz,wght@0,10,400;0,10,500;0,10,600;1,10,400;1,10,600";
 const OLD_BROWSER =
   "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/534.57 (KHTML, like Gecko) Version/5.1.7 Safari/534.57.2";
+
+/** The two cuts of the cover, inside the page: a file beside it would not be let in. */
+const COVER_FACES = ["Regular", "Italic"]
+  .map((cut) => {
+    const file = readFileSync(join(COVER, `fonts/InstrumentSerif-${cut}.ttf`)).toString("base64");
+    const style = cut === "Italic" ? "italic" : "normal";
+    return `@font-face{font-family:"Instrument Serif";font-style:${style};src:url(data:font/ttf;base64,${file})}`;
+  })
+  .join("");
+const FACES = 13;
 
 /** 3 mm of bleed on every side, in points; Chrome makes the sheet whole points. */
 const BLEED = 8.504;
@@ -94,6 +106,7 @@ async function setBook(browser, key, { white, print }) {
     signs: drawings("signs"),
     ornaments: drawings("ornaments"),
     figures: await figureFiles(book, OUT),
+    letters: readJson(join(COVER, "letters.json"))[book.key],
     otherPages: readJson(join(OUT, `${other}.pages.json`), {}),
     watch: process.env.BOOK_ROWS,
   };
@@ -110,7 +123,7 @@ async function setBook(browser, key, { white, print }) {
     shell,
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${book.title}</title>` +
       `<meta name="author" content="${meta.author}"><link rel="stylesheet" href="${FONTS.replace(/&/g, "&amp;")}">` +
-      `<style>${css}${white ? ":root{--paper:#fff}" : ""}@page{size:${SHEET[mode]}}</style></head>` +
+      `<style>${COVER_FACES}${css}${white ? ":root{--paper:#fff}" : ""}@page{size:${SHEET[mode]}}</style></head>` +
       `<body class="${mode}"><main></main></body></html>`,
   );
   await page.goto(pathToFileURL(shell).href, { waitUntil: "networkidle" });
@@ -120,8 +133,10 @@ async function setBook(browser, key, { white, print }) {
     await Promise.all(all.map((f) => f.load()));
     return all.filter((f) => f.status === "loaded").length;
   });
-  if (loaded < 11)
-    throw new Error(`Only ${loaded} of 11 font files loaded; without them the pages are wrong`);
+  if (loaded < FACES)
+    throw new Error(
+      `Only ${loaded} of ${FACES} font files loaded; without them the pages are wrong`,
+    );
   for (const f of ["typeset.js", "compose.js", "pages.js"])
     await page.addScriptTag({ path: join(HERE, f) });
   const result = await page.evaluate(

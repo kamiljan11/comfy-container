@@ -453,15 +453,6 @@ export const FULL_NOTES: Note[] = [
     ...BREATH_AGAIN,
   },
   {
-    chapter: "Practice Deep Reflection",
-    after: "Allow your mind the freedom to explore ideas",
-    item: true,
-    title: "When you drive",
-    text: [
-      "Keep your mind on the road. Deep thinking can wait for a walk, a window or a parked car.",
-    ],
-  },
-  {
     chapter: "Develop Conciouss Healthy Lifestyle",
     after: "Explore strategic and data-driven fasting protocols",
     item: true,
@@ -476,7 +467,8 @@ export const FULL_NOTES: Note[] = [
     item: true,
     title: "Please read this before you copy it",
     text: [
-      "This is a personal routine, not advice. Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
+      // the second sentence: Kamil 25.12, point 9.4; the list above names "coconut charcoal"
+      "This is a personal routine, not advice. Charcoal can weaken medicines, birth control pills among them. Psilocybin is against the law in many countries, whatever the amount, and it is not clear whether small amounts are safe or do any good. It can be dangerous for anyone who has, or has in the family, a psychotic illness or bipolar disorder, for people with serious heart disease, during pregnancy, and together with some medicines, lithium among them. Mind-altering drugs also stand among the destructive habits at the end of this chapter.",
       "Three days on water alone can make you seriously ill. Do it only under the care of a doctor, and not at all if you are pregnant or breastfeeding, under 18, underweight, have diabetes, heart or kidney disease, or have ever had an eating disorder. If you feel faint or confused, or your heart beats unevenly, stop and get medical help at once.",
     ],
   },

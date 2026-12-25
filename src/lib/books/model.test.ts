@@ -12,10 +12,18 @@ import {
   applyChanges,
   applyEdits,
   build,
-  DECISIONS,
+  decide,
+  FIRST,
   sourceLines,
   toJson,
 } from "../../../scripts/books/build-model.ts";
+import { british } from "../../../scripts/books/british.ts";
+import {
+  FULL_DECIDED,
+  HOLY_5,
+  inNamedOrder,
+  SHORT_DECIDED,
+} from "../../../scripts/books/decisions.ts";
 import { FULL_SLIPS, READ_NOTE, SHORT_SLIPS } from "../../../scripts/books/slips.ts";
 import { differences, type Difference } from "./word-diff.ts";
 import { blockStrings, bookStrings, MARK_PATTERN, MARKS } from "./model.ts";
@@ -41,7 +49,6 @@ export function words(strings: string[]): string[] {
   );
 }
 
-/** The source as it read in August, and as it reads after Kamil Jan's decisions of 24.12.2026. */
 /** Without our warnings, which have a test of their own (matter.test.ts). */
 const authors = (book: Book): Book => {
   const own = (blocks: Block[]): Block[] =>
@@ -57,11 +64,13 @@ const authors = (book: Book): Book => {
       });
   return { ...book, chapters: book.chapters.map((c) => ({ ...c, blocks: own(c.blocks) })) };
 };
+/** The source as it read in August, and as it reads after Kamil Jan's decisions of 24 and 25.12.2026. */
 const augustLines = (key: Book["key"]) => applyEdits(sourceLines(key), EDITS[key]);
-const decidedLines = (key: Book["key"]) => applyChanges(augustLines(key), DECISIONS[key]);
+const decidedLines = (key: Book["key"]) => decide(key, augustLines(key)).map(british);
 const plainLines = (lines: string[]) => lines.map((l) => l.replace(/^(#+\s*)?PART [0-9]+ - /i, ""));
 const sourceWords = (key: Book["key"]) => words(plainLines(decidedLines(key)));
 const SLIPS = { short: SHORT_SLIPS, full: FULL_SLIPS };
+const DECIDED = { short: SHORT_DECIDED, full: FULL_DECIDED };
 
 interface WordChange {
   before: string[];
@@ -147,13 +156,24 @@ describe.each(KEYS)("%s book", (key) => {
   });
 
   it("differs from the wording of August only where Kamil Jan decided", () => {
-    // Two rounds of the same day: the second corrects lines that the first had changed already.
-    const slips = SLIPS[key].length;
-    const first = DECISIONS[key].slice(0, -slips);
+    // Three rounds: the later ones correct lines that the earlier ones had changed already. The change
+    // of an order (point 9.8) and the spelling (9.14) are rules and have tests of their own.
+    const first = FIRST[key].slice(0, -SLIPS[key].length);
+    const ordered = (lines: string[]) => (key === "full" ? inNamedOrder(lines) : lines);
     const between = applyChanges(augustLines(key), first);
+    const until24 = applyChanges(between, SLIPS[key]);
     const rounds = [
       { old: augustLines(key), now: words(plainLines(between)), table: first },
-      { old: between, now: words(bookStrings(book)), table: SLIPS[key] },
+      { old: between, now: words(plainLines(until24)), table: SLIPS[key] },
+      {
+        old: ordered(until24).map(british),
+        now: words(bookStrings(book)),
+        table: DECIDED[key].map((c) => ({
+          ...c,
+          before: british(c.before),
+          after: british(c.after),
+        })),
+      },
     ];
     for (const { old, now, table } of rounds) {
       const found = wordChanges(words(plainLines(old)), now);
@@ -176,6 +196,25 @@ describe.each(KEYS)("%s book", (key) => {
           c.times,
         );
     }
+  });
+
+  it("names the Holy 5 in one order, and moves no word out of its area", () => {
+    if (key === "short") return;
+    const lines = applyChanges(augustLines(key), FIRST[key]);
+    const moved = inNamedOrder(lines);
+    expect([...moved].sort()).toEqual([...lines].sort());
+    expect(moved).not.toEqual(lines);
+    expect(inNamedOrder(moved)).toEqual(moved);
+    const micro = book.chapters.find((c) => c.id === "practice-micro-awareness");
+    const names = micro?.blocks.flatMap((b) => (b.kind === "h" && b.level === 3 ? [b.text] : []));
+    expect(names?.filter((n) => /^(Thoughts|Feelings|Bodily|Speech|Behaviour)/.test(n))).toEqual([
+      "Thoughts:",
+      "Feelings:",
+      "Bodily Sensations:",
+      "Speech:",
+      "Behaviour:",
+    ]);
+    expect(() => inNamedOrder(lines.filter((l) => l !== HOLY_5[2]))).toThrow("no single place");
   });
 
   it("can go red: a change outside the tables is found", () => {
@@ -222,7 +261,7 @@ describe.each(KEYS)("%s book", (key) => {
   it("keeps every mark of the source", () => {
     // A chapter title is a plain string: the icon after "Deep Reflection" stays off it.
     const source = decidedLines(key)
-      .filter((l) => l !== "Practice Deep Reflection 🤔")
+      .filter((l) => l !== "Practise Deep Reflection 🤔")
       .join("\n");
     const model = bookStrings(book).join("\n");
     for (const [name, sign] of Object.entries(MARKS))
@@ -277,6 +316,17 @@ describe.each(KEYS)("%s book", (key) => {
       c.blocks.flatMap((b) => (b.kind === "list" && b.entries ? [[c.id, b.items.length]] : [])),
     );
     expect(entries).toEqual(key === "full" ? [["cultivate-spiritual-sensitivity", 64]] : []);
+  });
+
+  it("keeps the address of a chapter whose title changed on 25.12.2026", () => {
+    const ids = book.chapters.map((c) => c.id);
+    expect(ids).toContain(
+      key === "short" ? "engage-in-deep-reflection" : "practice-deep-reflection",
+    );
+    expect(ids).toContain("practice-micro-awareness");
+    const titles = book.chapters.map((c) => c.title);
+    expect(titles).toContain("Practise Deep Reflection");
+    expect(titles).toContain("Practise Micro-Awareness");
   });
 
   it("has no empty list and no heading swallowed by an item", () => {

@@ -38,6 +38,14 @@ for an easier way to read on small screens, with the author's words untouched.
   and four quiet steps (the other book, the files, the exercises, the page to pass on). The exercises stand before the
   author's disclaimer. In a list, grey marks only the line the edition added (`EDITORS_NOTE` in
   `src/lib/reader/pages.ts`); a short name a chapter does not explain may be a link to the place that does (`nameLinks`).
+- The author's decisions are tables on top of the captured text (`scripts/books/slips.ts` of 24.12.2026,
+  `scripts/books/decisions.ts` of 25.12.2026), each line with its reason; British spelling is a rule
+  (`scripts/books/british.ts`) made to the finished model. A test lets no other difference through.
+- The address of a chapter was given out on 24.12.2026 and does not follow a later title: "Practise Deep Reflection" of
+  the short book stays at `/ksiazki/short/engage-in-deep-reflection`.
+- The covers (Kamil Jan, 25.12.2026: the direction with the picture) are drawn by `scripts/books/cover/`: `build.py front`
+  makes the shop picture, the art for the first page of the PDF and the places of its letters, `jacket.mjs` the cover
+  for print, whose spine follows the page count of the print file.
 - The EPUB is written by `scripts/books/epub/` without new packages and checked by our own `check.py`.
 - The flipbook stays for windows of 900 px and more and loads only on a click.
 
@@ -54,7 +62,7 @@ for an easier way to read on small screens, with the author's words untouched.
 ## Consequences
 
 - A changed text or drawing means: rebuild the model, then `node scripts/books/reader-figures.mjs` and
-  `node scripts/books/epub/build.mjs`, then the PDF.
+  `node scripts/books/epub/build.mjs`, then the PDF (also with `--print`), then `node scripts/books/cover/jacket.mjs`.
 - A renamed chapter id is a changed address, and a saved place in it is forgotten.
 - Everything kept on the device lies in caches named `kjb-*` and in `localStorage`; the privacy page says so.
 - Kill switch of the worker: replace `public/ksiazki-sw.js` by one that calls `self.registration.unregister()` and deletes

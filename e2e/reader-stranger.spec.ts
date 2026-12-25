@@ -110,7 +110,7 @@ test("the contents name the last page by what is there, and the short index has 
   ]);
   await entry.click();
   const list = page.locator("#exercises");
-  await expect(list.getByRole("heading", { name: "Practice Micro-Awareness" })).toBeVisible();
+  await expect(list.getByRole("heading", { name: "Practise Micro-Awareness" })).toBeVisible();
   await expect(list.getByRole("link", { name: /^The “Holy 5”/ })).toContainText("Questions");
   await list.getByRole("link", { name: "A Weekly Practice Flow" }).click();
   await expect(page).toHaveURL(/\/ksiazki\/short\/practice-micro-awareness(\?lang=pl)?#b18$/);
@@ -176,7 +176,9 @@ test("“DMT” in the morning practice leads to its session, and no word is cha
   await expect(page).toHaveURL(/\/ksiazki\/short\/activation-sessions#b3$/);
   const session = page.locator("#b3");
   await expect(session).toBeInViewport();
-  await expect(session.getByRole("heading").first()).toHaveText("Dynamic Meditation Practice DMT");
+  await expect(session.getByRole("heading").first()).toHaveText(
+    "Dynamic Meditation Technique (DMT)",
+  );
 });
 
 test.describe("on a laptop", () => {
