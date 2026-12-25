@@ -8,7 +8,6 @@ import { readAnswer, readSoFar, type ReadResult } from "./guru.answer";
 import { chapterAt, chaptersWithWords, chapterTexts, type Knowledge } from "./guru.knowledge";
 import { askModel, worstOf, type Bill, type Prompt, type Told } from "./guru.model";
 import { askText, guruSystem, readWhere, whereText, withChapters } from "./guru.prompt";
-import { isCut } from "./model";
 
 export interface Outcome extends ReadResult {
   /** The answer stopped in the middle: it could have lost its caution or its place. */
@@ -68,7 +67,13 @@ export async function answerQuestion(
   const system = guruSystem(k);
   const question = askText(ask, k);
   const silent = { start: () => {}, text: () => {} };
-  const findChapters = () => askModel(whereOf(system, question), silent, gone, bill);
+  const findChapters = async () => {
+    const told = await askModel(whereOf(system, question), silent, gone, bill);
+    // half a line could be half of "crisis"
+    if (!["stop", "length", "content-filter"].includes(told.finishReason))
+      throw new Error("the first step broke off");
+    return told;
+  };
   // once in some hundred calls the provider lets a small question hang (seen 24.12.2026: 30 seconds)
   const first = await findChapters().catch((error: unknown) => {
     if (gone.aborted) throw error;
@@ -107,7 +112,7 @@ export async function answerQuestion(
   const add = (key: keyof Told["tokens"]) => first.tokens[key] + told.tokens[key];
   return {
     ...readAnswer(told.text, k, ask.question),
-    cut: isCut(told.finishReason),
+    cut: told.finishReason !== "stop", // the limit, the filter, or a stream that ended early
     filtered: filtered(told),
     raw: told.text,
     picked: [...where, ...extra],

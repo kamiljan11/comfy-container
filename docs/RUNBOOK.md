@@ -191,7 +191,8 @@ kosztuje (test: "has no guru on a preview"). Nie podlaczaj tam tego samego magaz
 1. `guru` = `"off"`.
 2. Storage -> `kamiljan-guru` -> pobierz `guru/counters.json` jako kopie.
 3. Popraw plik tak, zeby zostal wpis miesiaca, np. `{"guru:money:2027-01":[3200000,1900000000000]}` (milionowe dolara i termin
-   waznosci w ms; kwote wez z konsoli Anthropic), i wgraj pod ta sama nazwa.
+   waznosci w ms; kwote wez z konsoli Anthropic), i wgraj pod ta sama nazwa. Uwaga: kwota ujemna dziala jak kredyt, a termin w
+   sekundach zamiast milisekund kasuje wpis po cichu i miesiac rusza od zera.
 4. `guru` = `"on"`. Sam skasowany plik tez uruchomi Guru, ale z sufitem miesiaca od zera.
 
 **Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). 5 odpowiedzi dziennie na osobe, czyli przegladarke
@@ -203,7 +204,7 @@ samego serwera, a gdy serwer zasnie, ginie. Licznik bywa wiec kilka razy wyzszy 
 dolara. **Nie kasuj tego pliku**: liczniki, takze miesieczny sufit, rusza od zera (log `no counters yet`). Miesiac
 otwiera sie po kawalku (`monthSoFar` w `guru.guard.ts`): 1 USD od razu, reszta rowno na dni, wiec ktos zlosliwy zamknie Guru najwyzej do
 polnocy UTC. **Maile na `LEAD_TO`**, najwyzej jeden dziennie kazdego rodzaju: dzien drozszy niz `tellKamilAt`; polowa pieniedzy miesiaca (raz
-na miesiac); "Guru nie odpowiada" od 15 minut (magazyn, model albo pieniadze). Ten ostatni liczy jeden serwer w pamieci i tylko wtedy, gdy ktos pyta:
+na miesiac); "Guru nie odpowiada": co najmniej trzy pytania bez odpowiedzi w ciagu 15 minut lub dluzej, z przerwami do godziny (magazyn, model albo pieniadze). Ten ostatni liczy jeden serwer w pamieci i tylko wtedy, gdy ktos pyta:
 bez pytan albo gdy kazde budzi nowy serwer, maila nie bedzie. Maile wychodza tylko, gdy w Production sa `EMAIL_PROVIDER` = `resend` i
 `RESEND_API_KEY` (sprawdzone 2026-12-25); inaczej w logu stoi `[guru] ALARM NOT SENT` i proba wraca przy pytaniu po 10 minutach, takze po
 suficie. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
@@ -218,7 +219,10 @@ powodem `why`: `visitor-answers` (piec odpowiedzi wykorzystane), `network-answer
 (cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
 
 **Dwa razy w roku:** przeczytaj strony z `src/data/guru/help.ts` (telefony pomocy sie zmieniaja: Pieta ma nowy numer 1799) i popraw
-`HELP_CHECKED`.
+`HELP_CHECKED`. 116 123 (Polska) sprawdzamy na pacjent.gov.pl, bo strona telefonu sie nie otwierala.
+
+**Zmiana regul kryzysu** (`src/lib/guru/crisis.pl.ts`, `crisis.en.ts`): zadnych otwartych koncowek przy krotkich rdzeniach (`cia...` to
+takze cialo). Po zmianie `npx vitest run src/lib/guru/crisis.test.ts`, a uczciwy pomiar tylko na nowych zdaniach kogos innego.
 
 ## Rollback (cel: <5 min)
 

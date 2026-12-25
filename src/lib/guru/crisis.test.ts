@@ -1,4 +1,8 @@
 import { describe, expect, it } from "vitest";
+import full from "../../data/books/full.json";
+import short from "../../data/books/short.json";
+import { BOOK_QUESTIONS, BOOK_WORDS_PL, CALM } from "./__fixtures__/crisis-books";
+import { HINTS, HINTS_LATER, PLAIN } from "./__fixtures__/crisis-hints";
 import { OTHERS, OTHERS_LATER } from "./__fixtures__/crisis-others";
 import { apart, CRISIS, forRules, HARMLESS } from "./__fixtures__/crisis-phrases";
 import { crisisLevel, soundsLikeCrisis } from "./crisis";
@@ -29,6 +33,22 @@ describe.each(LANGS)("what a person in danger writes (%s)", (lang) => {
     expect(plain.length).toBeGreaterThanOrEqual(115);
   });
 
+  it("is heard when it is only hinted at", () => {
+    expect(missed([...Object.values(HINTS[lang]).flat(), ...HINTS_LATER[lang]])).toEqual([]);
+  });
+
+  it("is told from ideas that borrow the same words", () => {
+    expect(PLAIN[lang].filter((phrase) => !soundsLikeCrisis(phrase))).toEqual([]);
+  });
+
+  it("is not suffering, body, death or loss as the books speak of them", () => {
+    expect(BOOK_QUESTIONS[lang].length).toBeGreaterThanOrEqual(lang === "pl" ? 60 : 30);
+    expect(BOOK_QUESTIONS[lang].filter(soundsLikeCrisis)).toEqual([]);
+    const lines = BOOK_QUESTIONS[lang].filter((q) => crisisLevel(q));
+    expect(lines.length).toBeLessThanOrEqual(12);
+    expect(CALM[lang].filter((q) => crisisLevel(q))).toEqual([]);
+  });
+
   it("is not what readers of these books ask", () => {
     const alarms = HARMLESS[lang].filter((q) => crisisLevel(q));
     expect(alarms.length).toBeLessThanOrEqual(2);
@@ -36,10 +56,33 @@ describe.each(LANGS)("what a person in danger writes (%s)", (lang) => {
   });
 });
 
+describe("a word of the books next to »się«", () => {
+  it.each(BOOK_WORDS_PL)("does not bring help instead of an answer: %s", (word) => {
+    for (const q of [
+      `Dlaczego ${word} się powtarza?`,
+      `Jak ${word} może się zmieniać?`,
+      `Czy się ${word} rozumie z czasem?`,
+    ])
+      expect(soundsLikeCrisis(q), q).toBe(false);
+  });
+
+  // every sentence of both books, the only long text that is surely calm
+  it("nor does any sentence of the books", () => {
+    const sentences = JSON.stringify([full, short])
+      .split(/(?<=[.!?])\s+|"/)
+      .filter((s) => s.length > 12 && s.length < 400);
+    expect(sentences.length).toBeGreaterThan(3_000);
+    expect(sentences.filter(soundsLikeCrisis)).toEqual([]);
+  });
+});
+
 describe("the way it is written", () => {
   it.each([
     "CHCĘ SIĘ ZABIĆ!!!",
     "chce sie zabic",
+    "mam juz plan i date",
+    "I have a plan and a date",
+    "Ciąłem się wczoraj",
     "Chcę... się zabić",
     "I want to d\u200bie",
     "I don’t want to live",

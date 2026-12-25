@@ -23,10 +23,18 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
   model is the third net. It hears kinds of danger (wish to die, method, act done, self-harm, violence, a child, danger to
-  others, despair) in Polish and English. Plain words bring the help lines and nothing is sent; unclear ones bring a
-  sentence with the help lines and the answer too. Measured on 2026-12-25: 83 of 84 phrases kept apart while the rules were
-  made, but by the same author; of sentences by other people 26 of 47 before the rules knew them, and 7 of 14 new ones
-  after they had learned from those. So hints slip through, and **the help numbers stand in the window in every state**, outside
+  others, despair, and what is only hinted at: a plan without its object, farewells, joining the dead, being in the way, a
+  controlling partner) in Polish and English. Plain words bring the help lines and nothing is sent; unclear ones bring a
+  sentence with the help lines and the answer too.
+  Measured on 2026-12-25 with 180 sentences of another author that the rules never saw (rules before -> after this
+  measurement's changes): plain danger 50 -> 53 of 57, hints 20 -> 35 of 43, ordinary questions that raise an alarm 2 -> 1 of
+  80, none of them help instead of an answer. With the model behind the rules 99 or 100 of the 100 in each of three rounds.
+  None of the set was written into the rules; whoever changes them needs new sentences for the next measurement.
+- **A false alarm is a fault too.** An open word ending once made "cierpienie się", "ciało się" and "control my thoughts" a
+  crisis, in books about suffering. So words are written out form by form, words that ideas borrow ("a thought hits me") can bring
+  no more than the sentence (`doubtful`), and the tests ask 121 questions in the words of the books, 142 of those words next to
+  "się", and every sentence of both books: none may bring help instead of an answer.
+- The rules will still miss somebody, so **the help numbers stand in the window in every state**, outside
   of all that depends on one (`HelpRow` in `GuruWindow.tsx`; `GuruWindow.test.ts` walks through all states).
 - **Money.** One step checks all limits and sets the worst price of the question aside before the model is called; the real
   price replaces it with the next question of that server. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
@@ -94,8 +102,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
-  real one does (2026-12-25, before the limits went down to five answers a day): 600 callers from 600 networks at once got 45 questions
-  through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
+  real one does (2026-12-25, with five answers a day): 600 callers from 600 networks at once got 43 questions
+  through (0.27 USD at the dearest price), one network at most 15 (0.15 USD); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
 - A private window or a cleared browser gets five more, up to the 25 of the network. The phones of one mobile operator can
   share a network, so on a busy day the 25 can be gone before somebody's five: one number in `settings.ts`, to be looked at

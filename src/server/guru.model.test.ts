@@ -127,6 +127,24 @@ describe("the bill of a paid call", () => {
     expect(spent).toBeLessThan(WORST);
   });
 
+  it.each([
+    ["without a word of its end", ""],
+    [
+      "before its last event",
+      event("message_delta", {
+        delta: { stop_reason: "end_turn", stop_sequence: null },
+        usage: { output_tokens: 3 },
+      }),
+    ],
+  ])("is the same when the stream just ends, %s", async (_, rest) => {
+    net.mockImplementation(async () =>
+      streamed(start({ input_tokens: 900 }) + words("Half") + rest),
+    );
+    const { told, spent } = await ask();
+    expect(spent).toBe(HALF);
+    if (!(told instanceof Error)) expect(told.finishReason).not.toBe("stop");
+  });
+
   it("is no more than that, once, when the reader leaves, and the model is not asked again", async () => {
     // a model named in the store must not bring a second call either
     vi.stubEnv("GLOBAL_CONFIG", "https://config.example/x?token=t");

@@ -1,6 +1,6 @@
 /**
  * Mails to Kamil, with numbers and no questions: a day has become unusually dear, half of the month's money is
- * gone, or the guru has not been able to answer for a quarter of an hour. One of each kind a day at most (one a
+ * gone, or at least three questions in a quarter of an hour or more got no answer. One of each kind a day at most (one a
  * month for the half). Told is only what a provider took; until then every try leaves a loud line in the
  * log, and a later question tries again. Two servers can both tell him: twice is better than never.
  *
@@ -16,6 +16,9 @@ import { dollars, millionths } from "./guru.price";
 export const ALARM_LIMIT_MS = 8_000;
 export const ALARM_AGAIN_MS = 10 * 60_000;
 export const SILENT_MS = 15 * 60_000;
+/** A failure long after the last one begins a new count: two unlucky questions a day are no silence. */
+export const SILENT_GAP_MS = 60 * 60_000;
+const SILENT_TIMES = 3;
 const TWO_DAYS = 2 * 24 * 60 * 60;
 const FORTY_DAYS = 20 * TWO_DAYS;
 
@@ -39,10 +42,10 @@ interface Letter {
 
 /** By key: told, or when this server tried last. */
 const known = new Map<string, { told: boolean; triedAt: number }>();
-let silentSince: number | undefined;
+let silent: { since: number; last: number; times: number } | undefined;
 export const forgetAlarm = (): void => {
   known.clear();
-  silentSince = undefined;
+  silent = undefined;
 };
 
 const OFF =
@@ -61,8 +64,11 @@ export async function tellKamil(ledger: Ledger | null, news: News, now: number):
   const day = new Date(now).toISOString().slice(0, 10);
   const usd = (n: number) => dollars(n).toFixed(2);
   const { today = 0, month = 0, trouble, answered } = news;
-  if (answered) silentSince = undefined;
-  if (trouble) silentSince ??= now;
+  if (answered) silent = undefined;
+  if (trouble) {
+    const goesOn = silent && now - silent.last <= SILENT_GAP_MS ? silent : { since: now, times: 0 };
+    silent = { since: goesOn.since, last: now, times: goesOn.times + 1 };
+  }
 
   if (today >= millionths(GURU.money.tellKamilAt))
     await write(ledger, now, {
@@ -78,12 +84,12 @@ export async function tellKamil(ledger: Ledger | null, news: News, now: number):
       subject: "Guru: połowa pieniędzy na ten miesiąc",
       text: `Czat Guru przy książkach ma w tym miesiącu na liczniku ${usd(month)} USD z ${GURU.money.month}. ${BOOKS}\n\n${NOTHING_TO_DO}\n\n${OFF}`,
     });
-  if (trouble && silentSince !== undefined && now - silentSince >= SILENT_MS)
+  if (trouble && silent && silent.times >= SILENT_TIMES && now - silent.since >= SILENT_MS)
     await write(ledger, now, {
       key: `guru:told:silent:${day}`,
       ttl: TWO_DAYS,
       subject: "Guru nie odpowiada",
-      text: `Czat Guru przy książkach nie odpowiada czytelnikom od co najmniej ${Math.floor((now - silentSince) / 60_000)} minut. ${WHY[trouble]}\n\nCzytelnik widzi spokojne zdanie i telefony pomocy, a książki działają. Co zrobić krok po kroku: docs/RUNBOOK.md, „Guru przy ksiazkach”.\n\n${OFF}`,
+      text: `Czat Guru przy książkach nie odpowiada czytelnikom od co najmniej ${Math.floor((now - silent.since) / 60_000)} minut. ${WHY[trouble]}\n\nCzytelnik widzi spokojne zdanie i telefony pomocy, a książki działają. Co zrobić krok po kroku: docs/RUNBOOK.md, „Guru przy ksiazkach”.\n\n${OFF}`,
     });
 }
 

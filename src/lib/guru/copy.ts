@@ -146,10 +146,10 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     brokeOff: "Tu odpowiedź się urwała. Spróbuj jeszcze raz za chwilę; książka działa dalej.",
     filtered: "Na to pytanie nie odpowiem.",
     maybe:
-      "Jeśli piszesz o sobie i jest Ci teraz ciężko, nie zostawaj z tym w samotności: zadzwoń pod jeden z numerów pod tą rozmową. Odbierze człowiek.",
+      "Jeśli piszesz o sobie albo o kimś bliskim i jest teraz ciężko, nie zostawaj z tym w samotności: zadzwoń pod jeden z numerów pod tą rozmową. Odbierze człowiek.",
     again: "Spróbuj jeszcze raz",
     clear: "Wyczyść rozmowę",
-    help: "Pomoc",
+    help: "W kryzysie zadzwoń",
     callUp: (n) => `Zadzwoń pod ${n}`,
   },
   en: {
@@ -230,10 +230,10 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     brokeOff: "Here the answer broke off. Try again in a moment; the book works as before.",
     filtered: "I will not answer this question.",
     maybe:
-      "If this is about you and it is hard right now, do not stay alone with it: call one of the numbers below this talk. A person will answer.",
+      "If this is about you or somebody close to you and it is hard right now, do not stay alone with it: call one of the numbers below this talk. A person will answer.",
     again: "Try again",
     clear: "Clear the talk",
-    help: "Help",
+    help: "In a crisis, call",
     callUp: (n) => `Call ${n}`,
   },
 };

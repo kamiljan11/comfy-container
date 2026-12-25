@@ -103,7 +103,9 @@ export async function askModel(
     const cached = usage.inputTokenDetails.cacheReadTokens ?? 0;
     const output = usage.outputTokens ?? 0;
     const cacheWrite = usage.inputTokenDetails.cacheWriteTokens ?? 0;
-    correct({ input, cacheRead: cached, cacheWrite, output });
+    // a stream that ended before its last word tells no usage: then the price booked above stays
+    if (usage.inputTokens !== undefined && usage.outputTokens !== undefined)
+      correct({ input, cacheRead: cached, cacheWrite, output });
     return { text, finishReason: await result.finishReason, tokens: { input, cached, output } };
   } catch (error) {
     // refused before the first word: nothing was generated and nothing is billed

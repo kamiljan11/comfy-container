@@ -64,7 +64,7 @@ async function bigEnough(box: Locator) {
 /** The numbers can be seen and touched, whatever the window is doing. */
 async function helpInSight(page: Page) {
   await expect(page.locator('.guru-helpline a[href="tel:112"]')).toBeInViewport({ ratio: 1 });
-  await expect(page.locator(".guru-helpline a")).toHaveCount(3);
+  await expect(page.locator(".guru-helpline a")).toHaveCount(4);
 }
 const passageChip = (page: Page) => page.locator(".guru-passage q");
 /** Marks a paragraph of the book and takes it along into the window. */

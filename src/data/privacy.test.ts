@@ -96,6 +96,12 @@ describe("privacy policy", () => {
     expect(text("en")).toContain(`one person gets ${GURU.visitor.day} answers a day`);
     for (const lang of ["pl", "en"] as const) {
       expect(text(lang)).toContain(VISITOR_KEY);
+      // {token, until, quota: {left, again, by}} is all that visitor.ts keeps
+      expect(text(lang)).toMatch(
+        lang === "pl"
+          ? /ile odpowiedzi zostało na dziś, o której wrócą i czy skończyły się Tobie, czy całej sieci/
+          : /how many answers are left today, when they come back, and whether it is you or your network/,
+      );
       expect(text(lang)).toContain(` ${GURU.network.answers} `);
     }
     expect(text("pl")).toContain("w pamięci do 24 godzin");

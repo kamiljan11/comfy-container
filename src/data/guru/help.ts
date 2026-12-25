@@ -3,7 +3,8 @@ import type { Lang } from "../../i18n";
 /**
  * Help lines, shown instead of an answer when somebody writes about suicide, violence or a mental crisis.
  * Every number and its hours were read on the page of the organisation itself on HELP_CHECKED; `source`
- * is that page. 116 123 is the exception: its page did not open for us, so its hours are not stated.
+ * is that page. 116 123 in Poland is the exception: its own page did not open for us, so it stands as the
+ * Ministry's site for patients describes it (see there).
  * docs/RUNBOOK.md says when to look again. The only place with numbers: the full list and the short line come
  * from here.
  */
@@ -50,14 +51,17 @@ export const HELP: HelpCountry[] = [
         tel: "116123",
         shown: "116 123",
         who: {
-          pl: "telefon dla dorosłych w kryzysie emocjonalnym, bezpłatnie",
-          en: "line for adults in an emotional crisis, free",
+          pl: "telefon dla dorosłych w kryzysie emocjonalnym: całą dobę, bezpłatnie",
+          en: "line for adults in an emotional crisis: day and night, free",
         },
-        source: "https://116sos.pl/",
+        // read 2026-12-25, page of 14.07.2026: "całodobowy". Two older ones there (27.05.2024) say "bezpłatny",
+        // and 14.00-22.00, which the newer one replaces
+        source: "https://pacjent.gov.pl/aktualnosc/centra-zdrowia-psychicznego-zmiany",
       },
       {
         tel: "116111",
         shown: "116 111",
+        short: { pl: "116 111 (dzieci i młodzież)" },
         who: {
           pl: "dzieci i młodzież: całą dobę, bezpłatnie",
           en: "children and teenagers: day and night, free",
@@ -124,11 +128,25 @@ export const HELP: HelpCountry[] = [
     name: { pl: "Inne kraje", en: "Other countries" },
     lines: [
       {
+        // the same digits as in Poland, another organisation
+        tel: "116123",
+        shown: "116 123",
+        short: { en: "116 123 (UK, Ireland)" },
+        who: {
+          pl: "Wielka Brytania i Irlandia, Samaritans: całą dobę, bezpłatnie",
+          en: "UK and Ireland, Samaritans: day and night, free",
+        },
+        source: "https://www.samaritans.org/how-we-can-help/contact-samaritan/", // read 2026-12-25
+      },
+      {
         tel: "988",
         shown: "988",
-        short: { en: "988 (USA)" },
-        who: { pl: "USA, kryzys psychiczny", en: "USA, mental crisis" },
-        source: "https://988lifeline.org/",
+        short: { en: "988 (USA, Canada)" },
+        who: {
+          pl: "USA i Kanada, kryzys psychiczny: całą dobę",
+          en: "USA and Canada, mental crisis: day and night",
+        },
+        source: "https://988lifeline.org/", // Canada: https://988.ca/, read 2026-12-25
       },
       {
         tel: "",
@@ -155,8 +173,8 @@ export const helpFor = (lang: Lang): HelpCountry[] =>
 
 /** The first ones to call, by what is dialled; "" is the web page for all other countries. */
 const SHORT: Record<Lang, string[]> = {
-  pl: ["112", "800702222", ""],
-  en: ["112", "1717", "988", ""],
+  pl: ["112", "800702222", "116111", ""],
+  en: ["112", "1717", "116123", "988", ""],
 };
 export const shortHelp = (lang: Lang): HelpLine[] => {
   const lines = helpFor(lang).flatMap((c) => c.lines);
@@ -176,7 +194,7 @@ export const HELP_TEXT: Record<Lang, { title: string; lead: string[]; after: str
     title: "This needs a person, not a book",
     lead: [
       "What you write sounds serious. I am a program, and I cannot help you with this the way a living person can.",
-      "If you or somebody near you is in danger, call 112 now (in the USA 911, and 988 for a crisis). If you can, do not stay alone with it: call somebody close, or one of these numbers.",
+      "If you or somebody near you is in danger, call your local emergency number now: 112 in Iceland and the EU, 999 in the UK, 911 in the USA and Canada. If you can, do not stay alone with it: call somebody close, or one of these numbers.",
     ],
     after: "You do not need to know what to say. “I am in a very bad place” is enough.",
   },

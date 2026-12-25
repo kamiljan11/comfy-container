@@ -274,12 +274,19 @@ describe("runGuru", () => {
     expect(await spentOnBooks()).toBe(100);
   });
 
-  it("does not show half an answer", async () => {
+  it.each(["length", "other", "unknown"])("does not show half an answer: %s", async (reason) => {
     model.mockImplementation(async (...a) => ({
       ...(await says(GOOD)(...a)),
-      finishReason: "length",
+      finishReason: a[0].think ? reason : "stop",
     }));
     expect((await ask()).reply).toMatchObject({ ok: false, error: "api-error" });
+  });
+
+  it("asks once more where to look when the first line broke off", async () => {
+    const tokens = { input: 1, cached: 0, output: 1 };
+    model.mockResolvedValueOnce({ text: "PICK: cri", finishReason: "other", tokens });
+    model.mockResolvedValueOnce({ text: "PICK: crisis", finishReason: "stop", tokens });
+    expect((await ask()).reply).toEqual({ ok: true, crisis: true });
   });
 
   describe("when the real price cannot be written down after a paid answer", () => {
@@ -563,6 +570,18 @@ describe("runGuru", () => {
       await ask();
       expect(subjects()).toEqual([expect.stringContaining("nie odpowiada")]);
       expect((mail.mock.calls[0][0] as unknown as { text: string }).text).toContain(why);
+    });
+
+    it("none for single failures hours apart, or for two", async () => {
+      const start = Date.now();
+      model.mockRejectedValue(new Error("down"));
+      for (const hours of [0, 5, 10]) {
+        at(start + hours * 60 * MINUTES);
+        await ask();
+      }
+      at(start + 10.5 * 60 * MINUTES);
+      await ask();
+      expect(mail).not.toHaveBeenCalled();
     });
 
     it("none when an answer came in between", async () => {

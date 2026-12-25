@@ -82,6 +82,14 @@ describe("what a page may send", () => {
     expect(toGuruAsk({ question }).question).toBe(question.normalize("NFC")),
   );
 
+  it("cuts after the cleaning and never through a character", () => {
+    const grows = "\u0958".repeat(100) + "a" + "\u{20000}".repeat(199);
+    const { question } = toGuruAsk({ question: grows });
+    expect(question.length).toBeLessThanOrEqual(GURU.question.max);
+    expect(question.length).toBeGreaterThanOrEqual(GURU.question.max - 1);
+    expect(question).not.toMatch(/[\ud800-\udbff](?![\udc00-\udfff])/);
+  });
+
   it("takes nothing but a plain yes for a consent", () => {
     for (const agreed of [undefined, "true", 1, {}, false])
       expect(toGuruAsk({ question: "q", agreed }).agreed).toBe(false);

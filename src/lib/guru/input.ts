@@ -4,8 +4,12 @@ import { ordinary } from "./words";
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 const words = (v: unknown, max: number): string => (typeof v === "string" ? v.slice(0, max) : "");
-/** Words that go to the model and into the key of the answer memory: the same ones, cleaned. */
-const said = (v: unknown, max: number): string => ordinary(words(v, max));
+/** Words that go to the model and into the key of the answer memory: the same ones, cleaned. Cut once more
+ *  afterwards, because cleaning can make them longer, and never through the middle of a character. */
+const said = (v: unknown, max: number): string =>
+  ordinary(words(v, max))
+    .slice(0, max)
+    .replace(/[\ud800-\udbff]$/, "");
 
 function toSpot(v: unknown): Spot | undefined {
   if (!isRecord(v) || (v.book !== "short" && v.book !== "full")) return undefined;
