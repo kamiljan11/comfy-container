@@ -42,7 +42,7 @@ test("a post published elsewhere is labelled on the list and opens out in a new 
   });
   await expect(card.locator(".blog-source")).toContainText("toRzeszów.pl");
   // only the external posts carry the label
-  await expect(page.locator(".blog-source")).toHaveCount(12);
+  await expect(page.locator(".blog-source")).toHaveCount(13);
 
   await card.locator("h2 a").click();
   await expect(page).toHaveURL(/\/blog\/oszusci-moga-podrobic-glos-wnuczka/);
