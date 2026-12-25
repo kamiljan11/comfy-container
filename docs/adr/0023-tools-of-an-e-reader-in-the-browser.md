@@ -35,14 +35,13 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
   read faster. It stops at a touch, a key, a wheel, an open window or a page in the background.
 - **Reading aloud uses only English voices that live on the device** (`localService`): some browsers also offer voices that send the
   text to a server. Without one the tool is not shown.
-- What is not needed for the first text loads when it is used (`useLoaded`): "more", the list, auto-scroll, marking, reading aloud, page
-  by page. Bookmarks are in the first load, because they must also work without the net.
+- What is not needed for the first text loads when it is used (`useLoaded`): "more", the list, auto-scroll, marking, reading aloud. Bookmarks are in the first load, because they must also work without the net.
 
 ## Alternatives considered
 
 - An account, to have the notes everywhere: personal data on a server, for a book that is free and needs no sign-up. The file does it.
-- Columns of CSS for page mode: every page would be laid out anew after each change of size, and 0022 could not add chapters to it.
-  Instead the page that scrolls is moved by whole screens, and what does not fit whole is covered.
+- A mode that turns pages like an e-reader: left out. Without an effect it gives what Space and Page Down give already, and to
+  keep lines whole at the edge of every screen it would need a layout of its own beside 0022.
 - `speechSynthesis.pause()`: on phones it loses the voice. A pause stops, and going on says the same sentence again.
 
 ## Consequences

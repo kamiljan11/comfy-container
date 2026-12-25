@@ -387,3 +387,100 @@ test.describe("marked words and notes", () => {
     await expect.poll(async () => (await painted(page, "gold")).length).toBe(1);
   });
 });
+
+test.describe("reading aloud", () => {
+  /** A device with these voices, which "speaks" a sentence in 150 ms and writes it down. */
+  const voices = (page: Page, all: { lang: string; localService: boolean }[]) =>
+    page.addInitScript((list) => {
+      const said: { text: string; rate: number }[] = [];
+      let timer = 0;
+      class Utterance {
+        rate = 1;
+        voice = null;
+        lang = "";
+        onend: (() => void) | null = null;
+        onerror = null;
+        constructor(public text: string) {}
+      }
+      Object.assign(window, { said, SpeechSynthesisUtterance: Utterance });
+      Object.defineProperty(window, "speechSynthesis", {
+        value: {
+          getVoices: () => list.map((v, i) => ({ ...v, name: `v${i}`, default: false })),
+          speak(u: Utterance) {
+            said.push({ text: u.text, rate: u.rate });
+            timer = window.setTimeout(() => u.onend?.(), 150);
+          },
+          cancel: () => clearTimeout(timer),
+          addEventListener() {},
+          removeEventListener() {},
+        },
+      });
+    }, all);
+  const said = (page: Page) =>
+    page.evaluate(() => (window as unknown as { said: { text: string; rate: number }[] }).said);
+  const more = (page: Page) => page.getByRole("button", { name: "Więcej narzędzi" }).click();
+  const spoken = (page: Page) =>
+    page.evaluate(() => String([...(CSS.highlights.get("rd-spoken") ?? [])][0] ?? ""));
+
+  test("reads sentence by sentence from the paragraph on the screen, marks it, pauses", async ({
+    page,
+  }) => {
+    await known(page);
+    await voices(page, [{ lang: "en-GB", localService: true }]);
+    await start(page, `${CHAPTER}?lang=pl#b5`);
+    await more(page);
+    await page.getByRole("button", { name: "Czytaj na głos od tego miejsca" }).click();
+    const strip = page.getByRole("group", { name: "Czytanie na głos" });
+    await expect.poll(async () => (await said(page)).length).toBeGreaterThan(3);
+    expect(await page.locator("#b5").textContent()).toContain((await said(page))[0].text);
+    expect((await spoken(page)).length).toBeGreaterThan(3);
+
+    await strip.getByRole("button", { name: "Pauza" }).click();
+    const last = (await said(page)).at(-1)!;
+    await page.waitForTimeout(500);
+    expect((await said(page)).at(-1)).toEqual(last);
+    await strip.getByRole("button", { name: "Czytaj dalej" }).click();
+    await expect
+      .poll(async () => (await said(page)).filter((s) => s.text === last.text).length)
+      .toBe(2);
+    await strip.getByRole("button", { name: "Tempo 1×" }).click();
+    await expect.poll(async () => (await said(page)).at(-1)!.rate).toBe(1.2);
+    await strip.getByRole("button", { name: "Zakończ" }).click();
+    await expect(strip).toHaveCount(0);
+    expect(await spoken(page)).toBe("");
+  });
+
+  test("goes on into the next chapter, with its title", async ({ page }) => {
+    test.slow();
+    await known(page);
+    await voices(page, [{ lang: "en-US", localService: true }]);
+    await start(page);
+    await page
+      .locator("[data-here] .rd-b")
+      .last()
+      .evaluate((el) => {
+        el.scrollIntoView({ behavior: "instant" });
+      });
+    await page.mouse.wheel(0, -30);
+    await more(page);
+    await page.getByRole("button", { name: "Czytaj na głos od tego miejsca" }).click();
+    await expect
+      .poll(async () => (await said(page)).map((s) => s.text), { timeout: 20_000 })
+      .toContain("What Is Consciousness?");
+    await expect(page).toHaveURL(/what-is-consciousness/);
+  });
+
+  test("is not offered without an English voice of the device itself", async ({ page }) => {
+    await known(page);
+    await voices(page, [
+      { lang: "pl-PL", localService: true },
+      { lang: "en-US", localService: false },
+    ]);
+    await start(page);
+    await more(page);
+    await expect(page.getByRole("button", { name: "Pełny ekran" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Czytaj na głos od tego miejsca" })).toHaveCount(
+      0,
+    );
+  });
+});

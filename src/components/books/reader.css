@@ -1353,6 +1353,10 @@ html:has(.rd)::view-transition-new(*) {
 ::highlight(rd-rose) {
   background-color: rgb(206 104 124 / 36%);
 }
+/* the sentence a voice is reading */
+::highlight(rd-spoken) {
+  background-color: rgb(226 178 91 / 30%);
+}
 .rd-swatch::before,
 .rd-note-entry[data-colour] > a::before {
   content: "";

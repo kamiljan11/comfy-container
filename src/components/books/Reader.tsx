@@ -92,6 +92,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       notLoaded();
     },
   );
+  const [aloud, setAloud] = useState(false);
+  const stopAloud = useCallback(() => setAloud(false), []);
+  const voice = useLoaded(
+    aloud,
+    () => import("./tools/ReadAloud"),
+    () => {
+      setAloud(false);
+      notLoaded();
+    },
+  );
   const marker = useLoaded(
     useMarking(root, notes),
     () => import("./tools/Highlights"),
@@ -122,7 +132,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     toggleBars();
   };
   const showKeys = useCallback(() => setSheet("more"), []);
-  useKeys(root, true, showKeys);
+  useKeys(root, showKeys);
   const openContents = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // the reader wants it in a new tab
     e.preventDefault();
@@ -196,6 +206,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       )}
       {hint && !notice && !isAway && <Hint w={w} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
+      {aloud && voice && <voice.default root={root} lang={lang} onStop={stopAloud} />}
       {marker && (
         <marker.default root={root} book={book.key} open={open} lang={lang} w={w} say={say} />
       )}
@@ -241,7 +252,10 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           prefs={prefs}
           onPrefs={setPrefs}
           say={say}
-          onAuto={() => setAuto(true)}
+          onAuto={() => {
+            setAloud(false);
+            setAuto(true);
+          }}
           onMore={() => setSheet("more")}
         />
       </div>
@@ -298,6 +312,10 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             leftBook={t.about(leftBook)}
             notes={notes.length}
             onNotes={showNotes}
+            onAloud={() => {
+              closeSheet();
+              setAloud(true);
+            }}
           />
         )}
       </Sheet>

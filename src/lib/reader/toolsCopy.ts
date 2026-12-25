@@ -40,6 +40,7 @@ export interface ToolsCopy {
   /** The device did not take it. */
   notSaved: string;
   auto: { word: string; name: string };
+  aloud: string;
   full: string;
   fullEnd: string;
   leftBook: (time: string) => string;
@@ -86,6 +87,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     notes: "Zakładki i notatki",
     notSaved: "Przeglądarka nie pozwala nic zapisać, więc zakładka zniknie po zamknięciu strony.",
     auto: { word: "Przewijaj", name: "Przewijaj tekst automatycznie" },
+    aloud: "Czytaj na głos od tego miejsca",
     full: "Pełny ekran",
     fullEnd: "Zamknij pełny ekran",
     leftBook: (time) => `Do końca książki: ${time}`,
@@ -131,6 +133,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     notSaved:
       "The browser does not allow anything to be saved, so this is gone when the page closes.",
     auto: { word: "Scroll", name: "Scroll the text by itself" },
+    aloud: "Read aloud from here",
     full: "Full screen",
     fullEnd: "Leave full screen",
     leftBook: (time) => `To the end of the book: ${time}`,

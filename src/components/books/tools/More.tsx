@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { ReaderCopy } from "../../../lib/reader/copy";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
+import { pickVoice } from "../../../lib/reader/speech";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 import { Files } from "../BookPage";
 
@@ -13,6 +14,7 @@ export function MorePanel({
   leftBook,
   notes,
   onNotes,
+  onAloud,
 }: {
   book: BookInfo;
   t: ReaderCopy;
@@ -22,7 +24,9 @@ export function MorePanel({
   /** How many bookmarks and marked words there are. */
   notes: number;
   onNotes: () => void;
+  onAloud: () => void;
 }) {
+  const voice = useVoice();
   return (
     <div className="rd-sheet-scroll rd-more">
       <p className="rd-more-left">{w.leftBook(leftBook)}</p>
@@ -32,6 +36,13 @@ export function MorePanel({
             {w.notes} {notes > 0 && <small>{notes}</small>}
           </button>
         </li>
+        {voice && (
+          <li>
+            <button type="button" onClick={onAloud}>
+              {w.aloud}
+            </button>
+          </li>
+        )}
         <FullScreen w={w} />
         <li>
           <Link to="/ksiazki/$book" params={{ book: book.key }} activeOptions={{ exact: true }}>
@@ -54,6 +65,20 @@ export function MorePanel({
       </div>
     </div>
   );
+}
+
+/** Whether the device has an English voice of its own. The list of voices comes late in some browsers. */
+function useVoice(): boolean {
+  const [voice, setVoice] = useState(false);
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const read = () => setVoice(pickVoice(synth.getVoices()) !== null);
+    read();
+    synth.addEventListener("voiceschanged", read);
+    return () => synth.removeEventListener("voiceschanged", read);
+  }, []);
+  return voice;
 }
 
 /** Only where the browser can do it (not on an iPhone). */

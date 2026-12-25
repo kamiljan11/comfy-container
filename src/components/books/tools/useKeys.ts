@@ -2,12 +2,7 @@ import { useEffect, type RefObject } from "react";
 
 /** Keys of the reader: the arrows go to the chapter before and after, "?" shows them all. Space and the
  *  page keys stay the browser's own. */
-export function useKeys(
-  root: RefObject<HTMLElement | null>,
-  /** Page by page the arrows turn screens (PageMode.tsx). */
-  arrows: boolean,
-  onHelp: () => void,
-) {
+export function useKeys(root: RefObject<HTMLElement | null>, onHelp: () => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = root.current;
@@ -21,12 +16,12 @@ export function useKeys(
         return;
       }
       // shift with an arrow makes a selection longer
-      if (!arrows || e.shiftKey || !/^Arrow(Left|Right)$/.test(e.key)) return;
+      if (e.shiftKey || !/^Arrow(Left|Right)$/.test(e.key)) return;
       const rel = e.key === "ArrowRight" ? "next" : "prev";
       // the link itself: it waits for its page like any other (useSteadyLinks.ts)
       el.querySelector<HTMLAnchorElement>(`.rd-bar a[rel="${rel}"]`)?.click();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [root, arrows, onHelp]);
+  }, [root, onHelp]);
 }
