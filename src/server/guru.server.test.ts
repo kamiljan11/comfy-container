@@ -21,6 +21,11 @@ vi.mock("./guru.model", async (original) => ({
   ...(await original<typeof import("./guru.model")>()),
   askModel: (...a: Parameters<Call>) => model(...a),
 }));
+/** The little sum of a page with 4 bits instead of 13, for dozens of visitors; guru.guard.test.ts does it whole. */
+vi.mock("../lib/guru/settings", async (original) => {
+  const real = await original<typeof import("../lib/guru/settings")>();
+  return { ...real, GURU: { ...real.GURU, page: { ...real.GURU.page, workBits: 4 } } };
+});
 const mail = vi.fn<(m: { subject: string }, limitMs?: number) => Promise<boolean>>();
 vi.mock("./email.server", () => ({
   sendEmail: (...a: Parameters<typeof mail>) => mail(...a),
