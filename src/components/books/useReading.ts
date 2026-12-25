@@ -145,8 +145,12 @@ export function useReading(
       const y = window.scrollY;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
       last = y;
+      const how = el.closest<HTMLElement>(".rd")?.dataset;
       // among pages only a tap in the middle hides the bars
-      if (el.closest<HTMLElement>(".rd")?.dataset.paged !== undefined) return;
+      if (how?.paged !== undefined) return;
+      // The way the text went by itself does not count as his: else the touch that stops the auto-scroll
+      // hid the bar when a last scroll came after it, and with it the button that starts it again.
+      if (!byHand.current || how?.auto !== undefined) turn.current = y;
       if (y < 40) setBars(true);
       else if (byHand.current && Math.abs(y - turn.current) > BAR_MOVE_PX)
         setBars(y < turn.current);

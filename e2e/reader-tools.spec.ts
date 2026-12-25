@@ -272,6 +272,32 @@ test.describe("auto-scroll", () => {
     await expect(strip(page)).toHaveCount(0);
   });
 
+  test("the touch that stops it leaves the bars, also on a phone that is late with everything", async ({
+    page,
+  }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b4`);
+    await begin(page);
+    const from = await y(page);
+    for (let i = 0; i < 3; i++) await strip(page).getByRole("button", { name: "Szybciej" }).click();
+    await expect.poll(() => y(page)).toBeGreaterThan(from + 60);
+    // the last scroll comes after the touch, and the click of the same tap much later
+    await page.evaluate(async () => {
+      const words = document.querySelector("[data-here] .rd-b")!;
+      words.dispatchEvent(new Event("touchstart", { bubbles: true }));
+      window.scrollBy({ top: 2, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 1200));
+      words.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    });
+    await expect(strip(page)).toHaveCount(0);
+    await page.waitForTimeout(300);
+    await expect(page.locator(".rd")).toHaveAttribute("data-bars", "on");
+    await expect(page.getByRole("button", { name: "Przewijaj tekst automatycznie" })).toBeVisible();
+    // the next tap is a tap again
+    await page.touchscreen.tap(200, 300);
+    await expect(page.locator(".rd")).toHaveAttribute("data-bars", "off");
+  });
+
   test("goes on into the next chapter, also with reduced motion", async ({ page }) => {
     test.slow();
     await known(page);

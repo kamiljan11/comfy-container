@@ -315,10 +315,25 @@ test("text stands out enough in every theme", async ({ page }) => {
         for (const el of document.querySelectorAll(".rd *")) {
           const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
           if (!own || !el.getClientRects().length || el.closest("script, .rd-skip")) continue;
-          const a = light(rgba(getComputedStyle(el).color));
-          const b = light(ground(el));
-          const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-          if (ratio < 4.5) out.add(`${el.className || el.tagName} ${ratio.toFixed(2)}`);
+          const under = ground(el);
+          const check = (ink: number[], paper: number[], what: string) => {
+            const [a, b] = [light(ink.slice(0, 3)), light(paper.slice(0, 3))];
+            const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+            if (ratio < 4.5)
+              out.add(
+                `${el.className || el.tagName}${what} ${ratio.toFixed(2)} [${el.textContent?.trim().slice(0, 30)}] in ${el.parentElement?.className}`,
+              );
+          };
+          check(rgba(getComputedStyle(el).color), under, "");
+          // the same words marked by a finger or a mouse
+          const marked = getComputedStyle(el, "::selection");
+          const tint = rgba(marked.backgroundColor);
+          const share = tint[3] / 255;
+          check(
+            rgba(marked.color),
+            under.map((v, i) => tint[i] * share + v * (1 - share)),
+            " marked",
+          );
         }
         return [...out];
       });

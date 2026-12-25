@@ -145,7 +145,13 @@ export default function AutoScroll({
           tap.preventDefault();
       };
       window.addEventListener("click", swallow, { capture: true, once: true });
-      setTimeout(() => window.removeEventListener("click", swallow, true), 600);
+      // a touch that became a scroll sends no click; the next one is another touch (a time limit would let
+      // the late click of a busy phone through)
+      window.addEventListener(
+        "touchstart",
+        () => window.removeEventListener("click", swallow, true),
+        { capture: true, once: true, passive: true },
+      );
     };
     const onHide = () => {
       if (document.hidden) onStop();

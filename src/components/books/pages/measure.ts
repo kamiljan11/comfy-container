@@ -15,6 +15,14 @@ const ANNOUNCES = 2;
 const announces = (p: Element | null | undefined): boolean =>
   !!p && /:\s*$/.test(p.textContent ?? "");
 
+/** A box of a line higher than this many sizes of its letters has empty room above them. */
+const LETTERS = 1.25;
+/** The height of a line without that room. In the serif of the books the box of a line is higher than its
+ *  place, so the tails of the line before (g, y, p) reach into it, and a page that began at the box began
+ *  with them. */
+const lettersOf = (el: Element | null): number =>
+  el ? parseFloat(getComputedStyle(el).fontSize) * LETTERS : Infinity;
+
 /** Lines of text and pictures of a chapter, from its top. */
 function unitsOf(chapter: HTMLElement, top: number): Unit[] {
   const units: Unit[] = [];
@@ -37,9 +45,10 @@ function unitsOf(chapter: HTMLElement, top: number): Unit[] {
     }
     range.selectNodeContents(n);
     const keep = !!n.parentElement?.closest(KEEP);
+    const letters = lettersOf(n.parentElement);
     for (const r of range.getClientRects()) {
       if (r.height === 0) continue;
-      const [a, b] = [r.top - top, r.bottom - top];
+      const [a, b] = [Math.max(r.top, r.bottom - letters) - top, r.bottom - top];
       // pieces of one line (a link, a word in italics) are one line
       if (last && Math.abs(last.top - a) < 3 && Math.abs(last.bottom - b) < 6) {
         last.top = Math.min(last.top, a);

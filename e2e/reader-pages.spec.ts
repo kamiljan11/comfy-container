@@ -1,6 +1,7 @@
 // The book in pages of the size of the screen, one after another, forward and back (ADR 0024; Kamil,
 // 25.12.2026: "there should be the navigation, so that the pages go in turn, or back").
 import type { Page } from "@playwright/test";
+import { SIZE_STEPS } from "../src/lib/reader/storage";
 import { expect, newBoundedContext, test } from "./fixtures";
 
 const OPENING = "/ksiazki/short/opening";
@@ -52,7 +53,14 @@ const faults = (page: Page) =>
       const folded = n.parentElement.closest("details:not([open])");
       if (folded && !n.parentElement.closest("summary")) continue;
       range.selectNodeContents(n);
-      for (const r of range.getClientRects()) {
+      // the box of a line in the serif has empty room above the letters (pages/measure.ts)
+      const letters = parseFloat(getComputedStyle(n.parentElement).fontSize) * 1.25;
+      for (const box of range.getClientRects()) {
+        const r = {
+          top: Math.max(box.top, box.bottom - letters),
+          bottom: box.bottom,
+          height: box.height,
+        };
         if (r.bottom <= from + 3 || r.top >= to - 3) continue;
         if (r.top < from - 3 || r.bottom > to + 3)
           out.push(`cut: ${n.nodeValue.slice(0, 40)} ${r.top}-${r.bottom} in ${from}-${to}`);
@@ -95,7 +103,7 @@ const firstWords = (page: Page) =>
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       if (!n.nodeValue?.trim()) continue;
       range.selectNodeContents(n);
-      const r = [...range.getClientRects()].find((c) => c.top >= from - 2);
+      const r = [...range.getClientRects()].find((c) => c.bottom > from + 8);
       if (r) return n.nodeValue.trim();
     }
     return "";
@@ -242,6 +250,38 @@ for (const [name, viewport] of [
         .toMatchObject({ id: "what-is-spirituality", now: count });
     });
   });
+
+test.describe("the top of a page", () => {
+  test.use({ viewport: PHONE });
+
+  for (const size of [0, 2, SIZE_STEPS.length - 1])
+    test(`has no remains of the line before it, letters ${SIZE_STEPS[size]}`, async ({ page }) => {
+      test.slow();
+      await page.addInitScript((size) => {
+        localStorage.setItem("kj-reader-look", JSON.stringify({ size, spacing: "tight" }));
+      }, size);
+      await start(page, "/ksiazki/full/what-is-the-essence-of-suffering");
+      expect(await page.evaluate(() => document.fonts.check("18px Literata"))).toBe(true);
+      const cut: string[] = [];
+      for (let i = 2; i <= 14; i++) {
+        await page.keyboard.press("PageDown");
+        const at = await where(page);
+        expect(at.now).toBe(i);
+        // tails of g, y and p hang down to just under the cover, the first line begins lower
+        const y = await page.evaluate(
+          () => document.querySelector(".rd-over-top")!.getBoundingClientRect().bottom,
+        );
+        const strip = () => page.screenshot({ clip: { x: 0, y, width: PHONE.width, height: 2 } });
+        const seen = await strip();
+        const hide = await page.addStyleTag({
+          content: "main .rd-b, main .rd-b * { color: transparent !important }",
+        });
+        if (!seen.equals(await strip())) cut.push(`page ${i}`);
+        await hide.evaluate((el) => (el as Element).remove());
+      }
+      expect(cut).toEqual([]);
+    });
+});
 
 test.describe("a thumb", () => {
   test.use({ viewport: PHONE, hasTouch: true });
