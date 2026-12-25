@@ -217,3 +217,81 @@ test.describe("bookmarks", () => {
     await expect(sheet.locator(".rd-note-entry")).toHaveCount(2);
   });
 });
+
+test.describe("auto-scroll", () => {
+  const begin = (page: Page) =>
+    page.getByRole("button", { name: "Przewijaj tekst automatycznie" }).click();
+  const strip = (page: Page) => page.getByRole("group", { name: "Przewijanie samo" });
+  const y = (page: Page) => page.evaluate(() => window.scrollY);
+  /** Pixels in the next `ms` milliseconds. */
+  const passed = async (page: Page, ms: number) => {
+    const from = await y(page);
+    await page.waitForTimeout(ms);
+    return (await y(page)) - from;
+  };
+
+  test("moves the text at a pace of reading, remembers it, and stops at a touch or a key", async ({
+    page,
+  }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b4`);
+    expect(await passed(page, 500)).toBe(0); // nothing moves until somebody asks
+    await begin(page);
+    await expect(strip(page)).toContainText("150 słów na minutę");
+    await page.waitForTimeout(600);
+    const slow = await passed(page, 2000);
+    expect(slow).toBeGreaterThan(5);
+    expect(slow).toBeLessThan(200);
+    for (let i = 0; i < 3; i++) await strip(page).getByRole("button", { name: "Szybciej" }).click();
+    await expect(strip(page)).toContainText("300 słów na minutę");
+    await page.waitForTimeout(1500);
+    expect(await passed(page, 2000)).toBeGreaterThan(slow * 1.3);
+
+    await page.touchscreen.tap(200, 300);
+    await expect(strip(page)).toHaveCount(0);
+    expect(await passed(page, 600)).toBeLessThan(3);
+
+    await begin(page);
+    await expect(strip(page)).toContainText("300 słów na minutę");
+    await page.keyboard.press("ArrowDown");
+    await expect(strip(page)).toHaveCount(0);
+  });
+
+  test("goes on into the next chapter, also with reduced motion", async ({ page }) => {
+    test.slow();
+    await known(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("kj-reader-pace", "4"));
+    await start(page);
+    const last = page.locator("[data-here] .rd-b").last();
+    await last.evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+    await page.mouse.wheel(0, -30); // the bar comes back
+    await begin(page);
+    await expect(page).toHaveURL(/what-is-consciousness/, { timeout: 60_000 });
+    await expect(strip(page)).toBeVisible();
+    await strip(page).getByRole("button", { name: "Zatrzymaj" }).click();
+    await expect(strip(page)).toHaveCount(0);
+  });
+
+  test("keeps the screen on while it runs, and needs no browser that can", async ({ page }) => {
+    await known(page);
+    await page.addInitScript(() => {
+      const log: string[] = [];
+      Object.assign(window, { wakeLog: log });
+      Object.defineProperty(navigator, "wakeLock", {
+        value: {
+          request: async () => {
+            log.push("on");
+            return { release: async () => void log.push("off") };
+          },
+        },
+      });
+    });
+    await start(page);
+    const log = () => page.evaluate(() => (window as unknown as { wakeLog: string[] }).wakeLog);
+    await begin(page);
+    await expect.poll(log).toEqual(["on"]);
+    await strip(page).getByRole("button", { name: "Zatrzymaj" }).click();
+    await expect.poll(log).toEqual(["on", "off"]);
+  });
+});

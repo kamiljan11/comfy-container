@@ -46,12 +46,15 @@ export function BarEnd({
   prefs,
   onPrefs,
   say,
+  onAuto,
   onMore,
 }: {
   w: ToolsCopy;
   prefs: Prefs;
   onPrefs: (next: Prefs) => void;
   say: (n: Notice) => void;
+  /** Starts the scrolling; while it runs its own strip stands here (AutoScroll.tsx). */
+  onAuto: () => void;
   onMore: () => void;
 }) {
   const resize = (by: 1 | -1) => {
@@ -76,6 +79,9 @@ export function BarEnd({
         onClick={() => resize(1)}
       >
         <span aria-hidden="true">A+</span>
+      </Tool>
+      <Tool name={w.auto.name} word={w.auto.word} className="rd-tool-auto" onClick={onAuto}>
+        <Sign name="scroll" />
       </Tool>
       <Tool
         name={w.more.name}

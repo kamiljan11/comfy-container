@@ -40,7 +40,6 @@ export interface ToolsCopy {
   /** The device did not take it. */
   notSaved: string;
   auto: { word: string; name: string };
-  autoEnd: string;
   full: string;
   fullEnd: string;
   leftBook: (time: string) => string;
@@ -74,7 +73,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     larger: "Większe litery",
     sizeSaid: (n, of) => `Wielkość liter: ${n} z ${of}`,
     more: { word: "Więcej", name: "Więcej narzędzi" },
-    hint: "Na dole są narzędzia: spis treści, szukanie, wielkość liter i kolory, a pod trzema kropkami reszta.",
+    hint: "Na dole są narzędzia: spis treści, zakładka, szukanie, wielkość liter, przewijanie, a pod trzema kropkami reszta.",
     hintBack: "Pasek chowa się przy czytaniu i wraca, gdy dotkniesz tekstu.",
     hintOk: "Rozumiem",
     notLoaded: "Ta część się nie wczytała. Sprawdź internet i spróbuj jeszcze raz.",
@@ -87,7 +86,6 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     notes: "Zakładki i notatki",
     notSaved: "Przeglądarka nie pozwala nic zapisać, więc zakładka zniknie po zamknięciu strony.",
     auto: { word: "Przewijaj", name: "Przewijaj tekst automatycznie" },
-    autoEnd: "Zatrzymaj",
     full: "Pełny ekran",
     fullEnd: "Zamknij pełny ekran",
     leftBook: (time) => `Do końca książki: ${time}`,
@@ -119,7 +117,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     larger: "Bigger letters",
     sizeSaid: (n, of) => `Size of the letters: ${n} of ${of}`,
     more: { word: "More", name: "More tools" },
-    hint: "The tools are down here: contents, search, size of the letters and colours, and the rest behind the three dots.",
+    hint: "The tools are down here: contents, bookmark, search, size of the letters, auto-scroll, and the rest behind the three dots.",
     hintBack: "The bar hides while you read and comes back when you tap the text.",
     hintOk: "Got it",
     notLoaded: "This part did not load. Check the connection and try again.",
@@ -133,7 +131,6 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     notSaved:
       "The browser does not allow anything to be saved, so this is gone when the page closes.",
     auto: { word: "Scroll", name: "Scroll the text by itself" },
-    autoEnd: "Stop",
     full: "Full screen",
     fullEnd: "Leave full screen",
     leftBook: (time) => `To the end of the book: ${time}`,

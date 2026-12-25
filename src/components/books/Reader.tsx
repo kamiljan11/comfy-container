@@ -81,6 +81,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     onList: showNotes,
   });
   const list = useLoaded(sheet === "notes", () => import("./tools/NotesPanel"), notLoaded);
+  const [auto, setAuto] = useState(false);
+  const stopAuto = useCallback(() => setAuto(false), []);
+  const scroller = useLoaded(
+    auto,
+    () => import("./tools/AutoScroll"),
+    () => {
+      setAuto(false);
+      notLoaded();
+    },
+  );
   const site = useLoaded(sheet === "site", () => import("./tools/SiteMenu"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
@@ -180,6 +190,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       )}
       {hint && !notice && !isAway && <Hint w={w} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
+      {auto && scroller && <scroller.default root={root} lang={lang} onStop={stopAuto} />}
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
         <ProgressLine body={body} line={line} chapter={page.id} name={w.progress} />
         <Link
@@ -216,7 +227,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           <span aria-hidden="true">Aa</span>
           <span className="rd-word">{w.look}</span>
         </button>
-        <BarEnd w={w} prefs={prefs} onPrefs={setPrefs} say={say} onMore={() => setSheet("more")} />
+        <BarEnd
+          w={w}
+          prefs={prefs}
+          onPrefs={setPrefs}
+          say={say}
+          onAuto={() => setAuto(true)}
+          onMore={() => setSheet("more")}
+        />
       </div>
       <Sheet
         name="contents"

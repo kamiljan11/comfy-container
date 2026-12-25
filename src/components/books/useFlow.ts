@@ -92,6 +92,8 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
       frame = 0;
       const el = root.current;
       if (!el || gone) return;
+      // scrolled by itself the text never rests (AutoScroll.tsx): chapters behind it go all the same
+      if (el.dataset.auto !== undefined) settle();
       const { at: here, open: shown } = now.current;
       const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect());
       if (boxes.length !== shown.length) return;
@@ -111,7 +113,7 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
       if (!loaded) void fetchPage(next.id);
       else if (left < height * SHOW_AHEAD) change([...shown, loaded]);
     };
-    const settle = () => {
+    function settle() {
       const { at: here, open: shown } = now.current;
       const from = book.pages.findIndex((p) => p.id === shown[0].id);
       const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin);
@@ -120,7 +122,7 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
       if (window.getSelection()?.toString()) return;
       const wanted = book.pages.slice(span.from, span.to + 1).map((p) => seen.current.get(p.id));
       if (wanted.every((p) => p !== undefined)) change(wanted);
-    };
+    }
     const onScroll = () => {
       frame ||= requestAnimationFrame(look);
       clearTimeout(rest);

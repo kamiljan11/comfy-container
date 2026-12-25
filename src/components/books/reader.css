@@ -1179,6 +1179,7 @@ html:has(.rd)::view-transition-new(*) {
     align-content: flex-end;
     row-gap: 0;
     column-gap: 0;
+    padding-inline: 0;
   }
   .rd-where {
     flex: 1 0 calc(100% - 112px);
@@ -1272,6 +1273,75 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-early {
   display: none;
+}
+/* what runs by itself or waits for a choice (auto-scroll, marked words, reading aloud): a strip in the place
+   of the bar on a phone, above it on a computer */
+.rd-strip {
+  position: fixed;
+  z-index: 21;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem calc(0.25rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 24px);
+}
+.rd-strip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.rd-strip button[aria-disabled="true"] {
+  color: var(--rd-soft);
+}
+.rd-strip svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.rd-strip output {
+  min-width: 9.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rd-strip .rd-strip-stop {
+  margin-left: 0.5rem;
+  border-color: var(--rd-accent);
+}
+@media (min-width: 900px) {
+  .rd-strip {
+    right: auto;
+    bottom: calc(var(--rd-bar) + 0.75rem);
+    left: 50%;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--rd-line);
+    border-radius: 0.25rem;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 899px) {
+  .rd[data-auto] :is(.rd-top, .rd-bar) {
+    display: none;
+  }
 }
 /* after a look somewhere else: the way back to the place where one was reading */
 .rd-back-line {
