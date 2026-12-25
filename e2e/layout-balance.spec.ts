@@ -25,6 +25,7 @@ const PAGES = [
   "/blog",
   "/case-studies",
   "/kurs",
+  "/ksiazki",
   "/slowniczek",
   "/polityka-prywatnosci",
 ];

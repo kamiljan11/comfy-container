@@ -297,13 +297,7 @@ function Entry({
           }}
         >
           <label htmlFor={field}>{c.note}</label>
-          <textarea
-            id={field}
-            ref={area}
-            rows={3}
-            maxLength={MAX_NOTE}
-            defaultValue={note.note}
-          />
+          <textarea id={field} ref={area} rows={3} maxLength={MAX_NOTE} defaultValue={note.note} />
           <button type="submit">{c.save}</button>
         </form>
       ) : (
