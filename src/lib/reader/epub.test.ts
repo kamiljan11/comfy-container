@@ -197,10 +197,10 @@ describe("what stands around the text", () => {
       const xhtml = exercisesPage("Exercises", book, (id) => id);
       const links = [...xhtml.matchAll(/href="([^#"]+)#([^"]+)"/g)];
       expect(links.length).toBeGreaterThan(15);
-      for (const [, id, place] of links) {
-        const page = pages.find((p) => p.id === id);
-        expect(render(page?.blocks ?? [], ctx(book)), `${id}#${place}`).toContain(` id="${place}"`);
-      }
+      // each page once: rendered anew for every link this took over 5 s on a slow machine
+      const drawn = new Map(pages.map((p) => [p.id, render(p.blocks, ctx(book))]));
+      for (const [, id, place] of links)
+        expect(drawn.get(id ?? ""), `${id}#${place}`).toContain(` id="${place}"`);
     }
   });
   it("leads from the contents to every second heading, also a single one", () => {

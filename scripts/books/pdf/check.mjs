@@ -232,7 +232,7 @@ function check(key) {
     const there = (e) =>
       printed.includes(kind === "credits" ? e.page + bare(e.label) : bare(e.label));
     // The number is looked for with the white space kept: the next entry may open with a figure.
-    const numbered = (e) => kind === "credits" || new RegExp(`(^|\\D)${e.page}(\\D|$)`).test(lines);
+    const numbered = (e) => kind === "credits" || lines.split(/\D+/).includes(String(e.page));
     // An exercise is named by its topic; on the page the index gives stand the words of the
     // exercise itself.
     const found = (e) => bare(text[e.page - 1]).includes(bare(e.probe));

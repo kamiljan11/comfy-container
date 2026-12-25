@@ -33,7 +33,7 @@ describe.each(["en", "pl"] as const)("the projects as the server sends them (%s)
 
   it("gives every tool a picture that exists, taken in the language of the page", () => {
     for (const { src, alt } of Object.values(t.shots)) {
-      expect(src).toMatch(new RegExp(`-${lang}\\.webp$`));
+      expect(src.endsWith(`-${lang}.webp`), src).toBe(true);
       expect(existsSync(new URL(`../../public${src}`, import.meta.url)), src).toBe(true);
       expect(alt.length).toBeGreaterThan(30);
     }

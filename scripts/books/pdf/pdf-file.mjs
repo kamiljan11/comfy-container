@@ -277,11 +277,17 @@ function readObject(s, buffer, offset) {
   const from = end + open[0].length;
   const long = value.get("Length");
   // A length of its own object is read directly: "12 0 obj <number> endobj".
-  const bytes =
-    long instanceof Ref
-      ? Number(new RegExp(`(?:^|\\n)${long.no} 0 obj\\s+(\\d+)`).exec(s)[1])
-      : long;
+  const bytes = long instanceof Ref ? readNumber(s, long.no) : long;
   return { value, stream: buffer.subarray(from, from + bytes) };
+}
+
+/** The number that stands alone in object `no`, which begins a line of the file. */
+function readNumber(s, no) {
+  const mark = `${no} 0 obj`;
+  const at = s.startsWith(mark) ? 0 : s.indexOf(`\n${mark}`) + 1;
+  const found = s.startsWith(mark, at) && /^\s+(\d+)/.exec(s.slice(at + mark.length).slice(0, 40));
+  if (!found) throw new Error(`No number in object ${no}`);
+  return Number(found[1]);
 }
 
 /** What a font's codes stand for: Map code -> text, read from its ToUnicode table. */
