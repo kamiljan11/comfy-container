@@ -5314,6 +5314,34 @@ section {
   line-height: 1.5;
   color: var(--text-2);
 }
+.post-related {
+  margin-top: 44px;
+}
+.post-related h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.post-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post-related li {
+  border-top: 1px solid var(--border-2);
+}
+.post-related a {
+  display: block;
+  padding: 12px 0;
+  color: var(--teal-2);
+  line-height: 1.45;
+}
+.post-related a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .post-cta {
   margin-top: 48px;
   padding: 26px 28px;

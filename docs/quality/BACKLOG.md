@@ -111,3 +111,8 @@ copy; do it as its own PR with a diff a reviewer can actually read, not folded i
 3. `MapView.tsx` is 592 lines (limit 400): move the drawing (`nameWishes`, `useScene`, `Drawing`, `Dots`, `Focus`, `Name`) and the card to their own files, as a change of its own. `useMapMotion` is 98 lines (limit 60).
    Browsers without `:has()` (Firefox before 121) get the site's dark colours on the whole dictionary, because the paper colours hang on `html:has(.slw-page)`. The build targets Firefox 104 and newer, so this is Firefox 104-120 only.
 4. No error reporting from visitors' browsers (no Sentry or similar): a script error in the map's motion would not reach us.
+
+## Blog gate (2026-12-24, ADR 0025)
+
+1. The two ways that make posts outside this repository have to learn the receipt steps, or they stop at the test: `publish_post.py` in video-pipeline (it also still edits the static sitemap that is gone; the patch is with the owner's orchestrator notes of 2026-12-24) and the monthly AI news task (first run in January 2027; the text is in the same place). Remove this line when both are in.
+2. `claude-od-zera-darmowy-kurs` stays exempt: on 2026-12-24 a reader without background found about 80 terms per language that it does not explain ("co-work", "app password", "cron", "terminal" ...), so a receipt means rewriting it. Known wording to fix then: "5 times more than Pro" does not say more of what (the usage limit); the Desktop Commander box stands before the tool is introduced; "a paid plan is most probably needed" for scheduled tasks can be said for sure.

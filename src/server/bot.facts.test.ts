@@ -121,6 +121,7 @@ describe("postLines", () => {
   const post = (slug: string, date: string, more: Partial<Post> = {}): Post => ({
     slug,
     date,
+    related: [],
     cover: POSTS[0].cover,
     body: {
       en: { title: `Title ${slug}`, description: `About ${slug}.`, lead: "", blocks: [] },

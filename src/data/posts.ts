@@ -5,7 +5,8 @@ import type { Lang } from "../i18n";
  * else: /blog lists this array, /blog/$slug renders one entry and /sitemap.xml
  * names it, each through src/server/blog.server.ts, which leaves out the posts
  * whose day has not come. Pages must not import this file: every text in it
- * would travel to the browser.
+ * would travel to the browser. The steps before a post may be published are in
+ * docs/BLOG.md; the tests refuse a post that skipped them.
  *
  * Text blocks may carry links written as [label](https://…); `inlineSegments` in
  * src/lib/inline.ts turns them into anchors. Every fact in a post has to come
@@ -36,8 +37,9 @@ export type Block =
 
 export type PostBody = {
   title: string;
-  /** the title for search results and shared links, when `title` is too long for them */
+  /** the title for search results and shared links, when `title` is too long for them (src/lib/blogSeo.ts) */
   seoTitle?: string;
+  /** shown on the /blog card and, the Polish one, under the title in search results */
   description: string;
   lead: string;
   blocks: Block[];
@@ -52,8 +54,10 @@ export type Post = {
   date: string;
   /** stands on the site before its date; only for the one post that was public before the date decided */
   early?: true;
-  /** slugs of posts on a close subject; nothing shows them yet, the blog gate (pull request 207) will */
-  related?: string[];
+  /** ISO date of the last change of what the text says, when later than `date`; a shorter description is not one */
+  updated?: string;
+  /** slugs of posts on a close subject; the link shows on both pages (src/lib/blogSeo.ts) */
+  related: string[];
   repo?: string;
   /**
    * Set when the full text was published elsewhere (ADR 0007). The post is then
@@ -380,6 +384,11 @@ export const POSTS: Post[] = [
     slug: "claude-od-zera-darmowy-kurs",
     date: "2026-12-29",
     early: true, // public since 2026-12-19, dated for its film (freeFilm.ts); can go after 2026-12-29
+    related: [
+      "7-zachowan-ai-ktore-cie-zawodza",
+      "ai-gotowe-bez-dowodu",
+      "dane-klienta-w-czacie-ai",
+    ],
     cover: {
       src: "/blog/claude-od-zera-darmowy-kurs/thumb.webp",
       srcEn: "/blog/claude-od-zera-darmowy-kurs/thumb-en.webp",
@@ -393,8 +402,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Claude od zera: 4 poziomy, od pierwszego pytania do AI, które pracuje za Ciebie",
+        seoTitle: "Claude od zera: darmowy poradnik po polsku w 4 poziomach",
         description:
-          "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude oraz mój system pracy. Dokładne kliknięcia, gotowe polecenia i rzeczy do sprawdzenia.",
+          "Darmowy poradnik po polsku: konto i prywatność, czat, konektory, zlecenia dla Claude i mój system pracy. Dokładne kliknięcia i gotowe polecenia.",
         lead: "Ten poradnik prowadzi przez 4 poziomy Claude: od założenia konta po AI, które pracuje, gdy Ciebie nie ma. Każdy krok ma kliknięcia, gotowe polecenia i rzecz do sprawdzenia. Nagrałem wszystko w jednym filmie, który trwa 2 godziny 18 minut, a tu masz wersję do robienia krok po kroku. [Obejrzyj film na YouTube](https://www.youtube.com/watch?v=LaEbM3B53w4).",
         blocks: [
           {
@@ -489,7 +499,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Zmyślanie. To jedyny rozdział, który polecam obejrzeć w całości. AI potrafi zmyślić przepis, liczbę albo cytat z pełnym przekonaniem, a nazywa się to halucynacją. W 2023 roku w Nowym Jorku prawnicy złożyli w sądzie pismo z wyrokami wymyślonymi przez ChatGPT, takie sprawy się nigdy nie odbyły, a sąd ukarał ich grzywną 5 tysięcy dolarów. Zasada brzmi: Claude pisze, a Ty odpowiadasz za fakty. Liczby, daty, przepisy i nazwiska sprawdzasz w źródle. Jak to robić, pokazuję w rozdziale [Dlaczego Claude zmyśla fakty](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+            text: "Zmyślanie. To jedyny rozdział, który polecam obejrzeć w całości. AI potrafi zmyślić przepis, liczbę albo cytat z pełnym przekonaniem, a nazywa się to [halucynacją](/slowniczek/halucynacja). W 2023 roku w Nowym Jorku prawnicy złożyli w sądzie pismo z wyrokami wymyślonymi przez ChatGPT, takie sprawy się nigdy nie odbyły, a sąd ukarał ich grzywną 5 tysięcy dolarów. Zasada brzmi: Claude pisze, a Ty odpowiadasz za fakty. Liczby, daty, przepisy i nazwiska sprawdzasz w źródle. Jak to robić, pokazuję w rozdziale [Dlaczego Claude zmyśla fakty](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
           },
           {
             t: "p",
@@ -521,7 +531,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude Design. To osobne narzędzie do prezentacji i projektów wizualnych: po lewej rozmawiasz, po prawej powstaje projekt, który możesz klikać, komentować i eksportować do PDF albo PowerPointa. Jest też w darmowym planie, z mniejszym limitem. Najważniejsza rada: im dokładniej opiszesz, co ma być na slajdzie, jakie czcionki i ile slajdów, tym lepszy wynik. Wgraj swoje kolory, czcionki i logo jako system marki, a wszystko, co powstaje, będzie wyglądać jak Twoje. [Rozdział o Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+            text: "Claude Design. To osobne narzędzie do prezentacji i projektów wizualnych: po lewej rozmawiasz, po prawej powstaje projekt, który możesz klikać, komentować i eksportować do PDF albo PowerPointa. Jest też w darmowym planie, z mniejszym limitem. Najważniejsza rada: im dokładniej opiszesz, co ma być na slajdzie, jakie czcionki i ile slajdów, tym lepszy wynik. Na płatnym planie wgraj swoje kolory, czcionki i logo jako system marki, a wszystko, co powstaje, będzie wyglądać jak Twoje. [Rozdział o Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
           },
           {
             t: "img",
@@ -604,7 +614,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Uwaga:** gdy Claude ma wysłać e-mail, domyślnie zapyta o zgodę. W trybie auto nie pyta o zgodę przed wysłaniem, a w trybie Bypass praktycznie wcale. Na początku zostań przy pytaniu o zgodę i nie dawaj Claude wysyłania poczty bez Twojego kliknięcia.",
+            text: "**Uwaga:** w trybie manual Claude pyta o zgodę, zanim wyśle e-mail. W trybie auto, który na płatnych planach może być ustawiony od początku, potrafi wysłać go bez pytania, a w trybie Bypass nie pyta praktycznie wcale. Tryb widzisz w okienku wiadomości. Na początku ustaw manual i nie dawaj Claude wysyłania poczty bez Twojego kliknięcia.",
           },
           {
             t: "p",
@@ -645,11 +655,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Kto go pilnuje? Domyślnie Claude pracuje w trybie auto: nie pyta o zgodę przy każdym kroku, a jego działania sprawdza automat. Przy ważnych plikach albo gdy coś ma zostać wysłane, przełącz w okienku wiadomości na tryb manual, wtedy pyta przed każdym działaniem. Opcja Bypass pyta jeszcze mniej. [Tryb auto i manual](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+            text: "Kto go pilnuje? Na płatnych planach Claude zwykle pracuje w trybie auto: nie pyta o zgodę przy każdym kroku, a jego działania sprawdza automat. Przy ważnych plikach albo gdy coś ma zostać wysłane, przełącz w okienku wiadomości na tryb manual, wtedy pyta przed każdym działaniem. Opcja Bypass pyta jeszcze mniej. [Tryb auto i manual](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
           },
           {
             t: "p",
-            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (działa też w przeglądarkach na silniku Chrome, na przykład w Brave), logujesz się i otwierasz panel z boku. Działa w płatnych planach, od Pro w górę. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
+            text: "Claude w przeglądarce. Dodatek [Claude in Chrome](https://claude.com/claude-in-chrome) instalujesz ze sklepu Chrome (potrzebny jest płatny plan; oficjalnie działa tylko w Chrome, ja używam go też w Brave), logujesz się i otwierasz panel z boku. Piszesz, co ma zrobić, a on klika, wpisuje i wypełnia formularze.",
           },
           {
             t: "code",
@@ -657,7 +667,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Płatności i zakupy Claude zostawia Ci do potwierdzenia, więc nie omijaj tego na początku. Najważniejsze zagrożenie to prompt injection: na stronach albo w mailach bywają ukryte instrukcje, nawet białą, malutką czcionką, które mają oszukać model, żeby wykradł Twoje dane albo zrobił coś niebezpiecznego. Instrukcja w ustawieniach pomaga, ale nie daje gwarancji. Lepiej powiedz wprost: "Przy każdej niebezpiecznej akcji zatrzymaj się i poproś mnie o pozwolenie." I nie każ szukać podejrzanych rzeczy. [Zakupy i bezpieczeństwo](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). Cały rozdział o przeglądarce: [Jak Claude sam klika po stronach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+            text: 'Płatności i zakupy Claude zostawia Ci do potwierdzenia, więc nie omijaj tego na początku. Najważniejsze zagrożenie to [prompt injection](/slowniczek/prompt-injection): na stronach albo w mailach bywają ukryte instrukcje, nawet białą, malutką czcionką, które mają oszukać model, żeby wykradł Twoje dane albo zrobił coś niebezpiecznego. Instrukcja w ustawieniach pomaga, ale nie daje gwarancji. Lepiej powiedz wprost: "Przy każdej niebezpiecznej akcji zatrzymaj się i poproś mnie o pozwolenie." I nie każ szukać podejrzanych rzeczy. [Zakupy i bezpieczeństwo](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). Cały rozdział o przeglądarce: [Jak Claude sam klika po stronach](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
           },
           {
             t: "p",
@@ -866,7 +876,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Made-up facts. This is the one chapter I recommend watching in full. AI can invent a regulation, a number or a quote with total confidence, and this is called a hallucination. In 2023 in New York, lawyers filed a court paper with rulings invented by ChatGPT, such cases never existed, and the court fined them 5 thousand dollars. The rule: Claude writes, you answer for the facts. Numbers, dates, regulations and names you check in the source. I show how in the chapter [Why Claude makes up facts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
+            text: "Made-up facts. This is the one chapter I recommend watching in full. AI can invent a regulation, a number or a quote with total confidence, and this is called a [hallucination](/slowniczek/halucynacja?lang=en). In 2023 in New York, lawyers filed a court paper with rulings invented by ChatGPT, such cases never existed, and the court fined them 5 thousand dollars. The rule: Claude writes, you answer for the facts. Numbers, dates, regulations and names you check in the source. I show how in the chapter [Why Claude makes up facts](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1154s).",
           },
           {
             t: "p",
@@ -898,7 +908,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Claude Design. A separate tool for presentations and visual projects: you talk on the left, and on the right the project appears, which you can click, comment on and export to PDF or PowerPoint. It is also on the free plan, with a smaller limit. The key advice: the more exactly you describe what goes on the slide, which fonts and how many slides, the better the result. Upload your colours, fonts and logo as a brand system, and everything that is made will look like yours. [Chapter on Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
+            text: "Claude Design. A separate tool for presentations and visual projects: you talk on the left, and on the right the project appears, which you can click, comment on and export to PDF or PowerPoint. It is also on the free plan, with a smaller limit. The key advice: the more exactly you describe what goes on the slide, which fonts and how many slides, the better the result. On a paid plan upload your colours, fonts and logo as a brand system, and everything that is made will look like yours. [Chapter on Claude Design](https://www.youtube.com/watch?v=LaEbM3B53w4&t=1542s).",
           },
           {
             t: "img",
@@ -981,7 +991,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "**Warning:** when Claude is to send an e-mail, it asks for your consent by default. In auto mode it does not ask before sending, and in Bypass mode practically never. At the start stay with asking for consent and do not let Claude send mail without your click.",
+            text: "**Warning:** in manual mode Claude asks for your consent before it sends an e-mail. In auto mode, which may be set from the start on paid plans, it can send one without asking, and in Bypass mode it practically never asks. You see the mode in the message box. At the start set it to manual and do not let Claude send mail without your click.",
           },
           {
             t: "p",
@@ -1022,11 +1032,11 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Who watches it? By default Claude works in auto mode: it does not ask for consent at every step, and its actions are checked by an automatic checker. With important files, or when something is to be sent, switch to manual mode in the message box, and then it asks before every action. The Bypass option asks even less. [Auto and manual mode](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
+            text: "Who watches it? On paid plans Claude usually works in auto mode: it does not ask for consent at every step, and its actions are checked by an automatic checker. With important files, or when something is to be sent, switch to manual mode in the message box, and then it asks before every action. The Bypass option asks even less. [Auto and manual mode](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4753s).",
           },
           {
             t: "p",
-            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it also works in Chrome based browsers, for example Brave), log in and open the side panel. It works in the paid plans, from Pro up. You write what it should do, and it clicks, types and fills in forms.",
+            text: "Claude in the browser. You install the [Claude in Chrome](https://claude.com/claude-in-chrome) extension from the Chrome store (it needs a paid plan; officially it works only in Chrome, I use it in Brave too), log in and open the side panel. You write what it should do, and it clicks, types and fills in forms.",
           },
           {
             t: "code",
@@ -1034,7 +1044,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: 'Claude leaves payments and purchases to your confirmation, so do not bypass that at the start. The biggest threat is prompt injection: on websites or in e-mails there are sometimes hidden instructions, even in tiny white text, meant to trick the model into stealing your data or doing something dangerous. An instruction in the settings helps but gives no guarantee. Better say it plainly: "Before any dangerous action, stop and ask me for permission." And do not send it looking for suspicious things. [Purchases and safety](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). The whole browser chapter: [How Claude clicks through websites by itself](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
+            text: 'Claude leaves payments and purchases to your confirmation, so do not bypass that at the start. The biggest threat is [prompt injection](/slowniczek/prompt-injection?lang=en): on websites or in e-mails there are sometimes hidden instructions, even in tiny white text, meant to trick the model into stealing your data or doing something dangerous. An instruction in the settings helps but gives no guarantee. Better say it plainly: "Before any dangerous action, stop and ask me for permission." And do not send it looking for suspicious things. [Purchases and safety](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4896s). The whole browser chapter: [How Claude clicks through websites by itself](https://www.youtube.com/watch?v=LaEbM3B53w4&t=4796s).',
           },
           {
             t: "p",
@@ -1152,6 +1162,8 @@ export const POSTS: Post[] = [
     // 2026-12-19 (published blocks read through the panel's read-only client on 2026-12-24; not the draft)
     slug: "spis-narzedzi-ai-w-firmie",
     date: "2026-12-19",
+    updated: "2026-12-25",
+    related: ["dane-klienta-w-czacie-ai", "czat-ai-a-agent-ai"],
     external: { url: SPIS_NARZEDZI_AI, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Andrea Piacquadio (Pexels id 3861562,
     // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
@@ -1169,31 +1181,32 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Pracownicy używają AI bez wiedzy szefa? Rząd radzi to sprawdzić. Mój tekst na toRzeszów.pl",
+        seoTitle: "Shadow AI w firmie: spis narzędzi AI w 10 minut",
         description:
-          "16 grudnia Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał rekomendację o zagrożeniach związanych z AI. Napisałem dla toRzeszów.pl, jak w małej firmie zrobić spis narzędzi AI w 10 minut i po co.",
-        lead: "Napisałem dla toRzeszów.pl tekst o tym, co rządowa rekomendacja o bezpieczeństwie AI oznacza dla małej firmy. Tu krótko, co w nim jest.",
+          "Jakich narzędzi AI używają Twoi pracownicy? Pierwszy spis w małej firmie zrobisz w 10 minut: o co zapytać i co zapisać.",
+        lead: "Napisałem dla toRzeszów.pl, portalu o Rzeszowie i okolicy, tekst o tym, co rządowa rekomendacja o bezpieczeństwie sztucznej inteligencji (w skrócie AI) oznacza dla małej firmy. Rekomendacja to zalecenie, a nie nakaz. Niżej jest skrót, a przycisk prowadzi do całości.",
         blocks: [
           {
             t: "p",
-            text: "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski jako Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał **rekomendację o zagrożeniach związanych z AI**. Jedno z zaleceń to **spis wszystkich narzędzi AI** w organizacji, także tych wbudowanych w inne programy. Formalnie dokument jest skierowany do podmiotów krajowego systemu cyberbezpieczeństwa, ale jego autorzy piszą, że ofiarami ataków wspieranych przez AI mogą się stać także „małe przedsiębiorstwa i podmioty działające lokalnie”.",
+            text: "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski, który odpowiada w rządzie za cyberbezpieczeństwo, czyli ochronę komputerów i danych przed atakami, wydał **rekomendację o zagrożeniach związanych z AI**. Jedno z zaleceń to **spis wszystkich narzędzi AI** w firmie, na przykład czatów, które piszą za nas maile, i programów, które robią notatki z rozmów. Liczą się też funkcje AI wbudowane w inne programy, na przykład przycisk „asystent” w programie do faktur. Dokument jest skierowany do firm i instytucji objętych ustawą o krajowym systemie cyberbezpieczeństwa, na przykład z energetyki i ochrony zdrowia. Ustawa każe im między innymi zabezpieczać komputery i zgłaszać ataki. Mała firma zwykle do nich nie należy, choć są wyjątki. Radzę jej zrobić spis mimo to, bo bez niego nie wiadomo, dokąd trafiają dane firmy.",
           },
           {
             t: "p",
-            text: "Rekomendacja opisuje też **Shadow AI**, czyli korzystanie w pracy z usług AI, których firma nie zatwierdziła: darmowy czat na prywatnym koncie, aplikację na własnym telefonie albo nową funkcję AI w programie, który firma ma od lat. Firma nie wie wtedy, gdzie trafiają jej dane. Sam zakaz tego nie rozwiąże, jeśli pracownicy nie dostaną w zamian zatwierdzonego narzędzia.",
+            text: "Rekomendacja opisuje też [**Shadow AI**](/slowniczek/shadow-ai) (po angielsku „AI w cieniu”), czyli korzystanie w pracy z narzędzi AI, których firma nie zatwierdziła: darmowego czatu z AI na prywatnym koncie, aplikacji na własnym telefonie albo nowej funkcji AI w programie, który firma ma od lat. Sam zakaz nie pomoże. Pracownicy muszą dostać w zamian zatwierdzone narzędzie.",
           },
           { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
           {
             t: "list",
             items: [
-              "**Zapytaj zespół** jednym zdaniem, z jakich narzędzi AI korzysta w pracy, także na prywatnym telefonie, i od razu zapowiedz, że nikt nie dostanie za to nagany.",
-              "**Zapisz przy każdym narzędziu sześć rzeczy**: przeznaczenie, właściciela w firmie, dostawcę, dane, uprawnienia i status (zatwierdzone, do sprawdzenia albo wycofane).",
-              "**Traktuj agenta AI jak nowego pracownika na okresie próbnym**: tylko potrzebne uprawnienia, a ryzykowne działania, na przykład przelew, zatwierdza człowiek.",
-              "**Polecenie zapłaty z maila albo komunikatora potwierdzaj telefonem** pod znany numer.",
+              "**Zapytaj zespół**, z jakich narzędzi AI korzysta w pracy, także na prywatnym telefonie, i od razu zapowiedz, że nikt nie dostanie za to nagany.",
+              "**Zapisz przy każdym narzędziu sześć rzeczy**: do czego służy, kto w firmie za nie odpowiada, jaka firma je dostarcza, jakie dane do niego trafiają, do czego ma dostęp (poczta, pliki) i czy jest zatwierdzone.",
+              "**Traktuj agenta AI jak nowego pracownika na okresie próbnym.** [Agent](/slowniczek/agent-ai) to program z AI, który sam wykonuje zadania, na przykład wysyła maile. Daj mu dostęp tylko do tego, czego potrzebuje, a ryzykowne działania, takie jak przelew, niech zatwierdza człowiek.",
+              "**Gdy mail albo wiadomość każe zapłacić, zadzwoń i zapytaj**, czy to prawda, pod numer, który firma zna od dawna. Rekomendacja też to zaleca. AI pomaga oszustom pisać takie wiadomości bez błędów i podrabiać głos znajomej osoby.",
             ],
           },
           {
             t: "p",
-            text: "W tekście jest też link do bezpłatnej ankiety na biznes.gov.pl, która orientacyjnie sprawdzi, czy Twoja firma podlega ustawie o KSC. Pierwszą wersję spisu zrobisz na kartce albo w zwykłym arkuszu, jeszcze dziś.",
+            text: "W pełnym artykule jest link do bezpłatnej ankiety na rządowej stronie biznes.gov.pl. Pokaże orientacyjnie, czy ustawa o krajowym systemie cyberbezpieczeństwa obejmuje Twoją firmę. Pierwszą wersję spisu, z narzędziami, które zespół wymieni od razu, zrobisz na kartce albo w zwykłym arkuszu.",
           },
         ],
       },
@@ -1201,16 +1214,30 @@ export const POSTS: Post[] = [
         title:
           "Employees using AI without the boss knowing? The government advises checking. My article on toRzeszów.pl",
         description:
-          "On 16 December the Polish Government Plenipotentiary for Cybersecurity issued a recommendation on AI threats. I wrote for toRzeszów.pl how a small company can list its AI tools in 10 minutes. The article is in Polish.",
-        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on what the Polish government's new recommendation on AI security means for a small company. The article is in Polish, so here is the short version.",
+          "Which AI tools do your people use? A first list takes a small company 10 minutes: what to ask and what to write down. The full article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, a city in south-eastern Poland. It says what the Polish government's new recommendation on the security of artificial intelligence (AI) means for a small company. A recommendation is advice, not an order. The article is in Polish, so here is the short version.",
         blocks: [
           {
             t: "p",
-            text: "One of the recommendations is a **register of every AI tool** an organisation uses, including AI built into other programs. It also names **Shadow AI**: AI services used at work that the company never approved, such as a free chat on a private account. Formally the document is addressed to entities in Poland's national cybersecurity system, but its authors warn that small, local businesses can be victims of AI-assisted attacks too.",
+            text: "The document came out on 16 December 2026. One of its recommendations is a **list of every AI tool** a company uses, for example chats that write e-mails for us and programs that take notes from conversations. AI features built into other programs count too, for example an “assistant” button in a program for invoices. The document is addressed to companies and institutions covered by Poland's law on cybersecurity, for example in energy and health care. The law obliges them, among other things, to secure their computers and report attacks. A small company is usually not one of them, though there are exceptions. I advise it to make the list anyway, because without it nobody knows where the company's data goes.",
           },
           {
             t: "p",
-            text: "The article turns this into a ten-minute task: ask the team which AI tools they use, write down six things about each tool (purpose, owner, vendor, data, permissions, status), give AI agents only the permissions they need with a human approving risky actions, and confirm every payment request by phone on a known number.",
+            text: "The document also names [**Shadow AI**](/slowniczek/shadow-ai?lang=en): AI tools used at work that the company never approved, such as a free AI chat on a private account. A ban alone won't stop it. People also need an approved tool that they can use instead.",
+          },
+          { t: "h2", id: "what-i-advise", text: "What I advise in the article" },
+          {
+            t: "list",
+            items: [
+              "**Ask the team** in one sentence which AI tools they use at work, on private phones too, and say at once that nobody will be told off for it.",
+              "**Write down six things about each tool**: what it is for, who in the company answers for it, which company supplies it, what data goes into it, what it has access to (e-mail, files) and whether it is approved.",
+              "**Treat an AI agent like a new employee on probation.** An [agent](/slowniczek/agent-ai?lang=en) is a program with AI that carries out tasks by itself, for example sends e-mails. Give it access only to what it needs, and let a person approve risky actions such as a bank transfer.",
+              "**When an e-mail or a message tells you to pay, call and ask** whether it is true, on a number the company has known for a long time. The document recommends this too. AI helps fraudsters write such messages without mistakes and copy the voice of somebody you know.",
+            ],
+          },
+          {
+            t: "p",
+            text: "You can make the first version of the list today, with the tools the team names at once, on a sheet of paper or in an ordinary spreadsheet.",
           },
         ],
       },
@@ -1222,6 +1249,8 @@ export const POSTS: Post[] = [
     // the panel's read-only client returns HTTP 500 since 2026-12-10; not the draft)
     slug: "deepfake-jak-sie-chronic",
     date: "2026-12-13",
+    updated: "2026-12-25",
+    related: ["oszusci-moga-podrobic-glos-wnuczka", "aplikacje-rozbierajace-zakazane"],
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
     // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
@@ -1239,26 +1268,28 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Deepfake'i z ministrami i fałszywy policjant na wideo. Jak chronić się przed atakami AI. Mój tekst na toRzeszów.pl",
+        seoTitle: "Deepfake: jak chronić się przed atakami AI",
         description:
-          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” wygenerowany przez AI namówił kobietę do wpłaty 50 tys. zł. Napisałem dla toRzeszów.pl, jak się chronić: trzy poziomy ochrony.",
-        lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sztuczna inteligencja pomaga oszustom i szpiegom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
+          "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami, a na Warmii „policjant” z AI namówił kobietę do wpłaty 50 tys. zł. Trzy poziomy ochrony.",
+        lead: "Napisałem dla toRzeszów.pl, portalu o Rzeszowie i okolicy, tekst o tym, jak sztuczna inteligencja (w skrócie AI) pomaga oszustom i co każdy z nas może z tym zrobić. Tu krótko, co w nim jest.",
         blocks: [
           {
             t: "p",
-            text: "20 listopada 2026 r., po ostrzeżeniach na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako **deepfake'i**. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie. Według policji nagranie było deepfakiem. Pieniądze udało się zablokować.",
+            text: "20 listopada 2026 r., po ostrzeżeniach przed atakiem z powietrza na Podkarpaciu i Lubelszczyźnie, w sieci krążyły nagrania z ministrem obrony narodowej i ministrem spraw wewnętrznych. Ministerstwo Cyfryzacji opisało je jako [deepfake'i](/slowniczek/deepfake), czyli fałszywe filmy, w których AI podrabia czyjąś twarz i głos. Taki film może też trafić do każdego z nas. We wrześniu 2026 r. 58-letnia kobieta odebrała wideorozmowę od mężczyzny w policyjnym mundurze, wypłaciła **50 tys. zł** i wpłaciła je w bitomacie, czyli automacie do kryptowalut, pieniędzy istniejących tylko w internecie. Według policji nagranie było deepfakiem. Prawdziwy policjant, do którego się zgłosiła, poprosił właściciela bitomatu o zablokowanie pieniędzy i oszuści nic nie dostali.",
           },
           {
             t: "p",
-            text: "Rządowe sprawozdanie o cyberbezpieczeństwie za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**. Według Microsoftu w wiadomość phishingową przygotowaną automatycznie przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
+            text: "Rządowe sprawozdanie o cyberbezpieczeństwie, czyli bezpieczeństwie w internecie, za 2025 r. nazywa AI **„mnożnikiem siły” atakujących**: dzięki niej robią szybciej to, co robili już wcześniej. Na przykład piszą wiadomości phishingowe, czyli takie, które udają bank albo urząd, żeby wyłudzić dane. Według Microsoftu w wiadomość przygotowaną przez AI klika **54 proc. odbiorców**, 4,5 raza więcej niż w zwykłą. Literówki już nie zdradzają oszusta.",
           },
           { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
           {
             t: "list",
             items: [
-              "**Zastrzeż PESEL** w aplikacji mObywatel. Zastrzeżenie działa od razu i jest bezpłatne.",
-              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska.",
-              "**Rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
-              "**Włącz weryfikację dwuetapową**, zacznij od poczty i mediów społecznościowych, a zdjęcia i dokumenty chroń kopią zapasową według zasady 3:2:1.",
+              "**Zastrzeż PESEL**, numer, po którym poznają Cię bank i urząd. Zrobisz to w mObywatelu, rządowej aplikacji na telefon: bank widzi wtedy, że nie wolno dać nikomu kredytu na Twoje dane. Zastrzeżenie działa od razu i jest bezpłatne.",
+              "**Podejrzany SMS prześlij na numer 8080**, to bezpłatny numer CERT Polska, zespołu, który w Polsce zajmuje się oszustwami w sieci.",
+              "Gdy ktoś w rozmowie prosi o pieniądze, **rozłącz się i oddzwoń** na numer ze strony banku albo policji. Policja nigdy nie dzwoni z prośbą o przekazanie pieniędzy.",
+              "**Włącz weryfikację dwuetapową**, czyli drugie potwierdzenie przy logowaniu, na przykład kod z telefonu. Zacznij od poczty i mediów społecznościowych.",
+              "**Rób kopie zdjęć i dokumentów** według zasady 3:2:1: trzy kopie, na dwóch różnych nośnikach (na przykład dysk komputera i pendrive), jedna poza domem.",
             ],
           },
           {
@@ -1271,16 +1302,24 @@ export const POSTS: Post[] = [
         title:
           "Deepfakes of ministers and a fake police officer on video. How to protect yourself from AI attacks. My article on toRzeszów.pl",
         description:
-          "After an alert in Podkarpacie, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
-        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on how AI helps scammers and spies and what each of us can do about it. The article is in Polish, so here is the short version.",
+          "After warnings of an air attack in south-east Poland, deepfakes of two Polish ministers spread online, and an AI police officer talked a woman into paying 50,000 PLN. I wrote for toRzeszów.pl how to protect yourself. The article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a news site about Rzeszów, a city in south-east Poland, on how artificial intelligence (AI) helps scammers and what each of us can do about it. The article is in Polish, so here is the short version.",
         blocks: [
           {
             t: "p",
-            text: 'AI did not invent new scams. It makes old ones look and sound far more convincing. A Polish government report calls it a "force multiplier" for attackers, and a 58-year-old woman paid **50,000 PLN** after a video call with a man in a police uniform that the police say was a deepfake. The money was blocked in time.',
+            text: "In November 2026, after warnings of an attack from the air in south-east Poland, films of two Polish ministers spread online. The government said they were [deepfakes](/slowniczek/deepfake?lang=en): false films in which AI copies a face and a voice. In September a 58-year-old woman had a video call with a man in a police uniform, and the police say that was a deepfake too. She paid **50,000 PLN** (Polish zloty) into a machine that sells cryptocurrency, money that exists only on the internet. A real police officer, whom she went to later, asked the owner of the machine to block the money, and the scammers got nothing.",
           },
           {
             t: "p",
-            text: "The article gives three levels of protection: ten minutes with your phone (restrict your PESEL number in mObywatel, forward suspicious texts to 8080, hang up and call back), half an hour at the computer (two-step verification, a leak check, a different password for every service) and steps to do with someone who knows computers (3:2:1 backups, new router passwords).",
+            text: "The article gives three levels of protection: ten minutes with your phone, half an hour at the computer, and steps to do with someone who knows computers. From the first level, three things you can do today if you live in Poland:",
+          },
+          {
+            t: "list",
+            items: [
+              "**Lock your PESEL**, the personal number of everybody in Poland, in the government's phone app mObywatel. A bank then sees that nobody may get a loan in your name.",
+              "**Forward a suspicious text message to 8080**, the free number of CERT Polska, the Polish team that deals with online fraud.",
+              "When somebody asks you for money on a call, **hang up and call back** on the number from the website of the bank or the police.",
+            ],
           },
         ],
       },
@@ -1289,6 +1328,7 @@ export const POSTS: Post[] = [
   {
     slug: "ile-naprawde-kosztuje-ai-w-firmie",
     date: "2026-12-13",
+    related: ["95-procent-firm-bez-zwrotu-z-ai", "czat-ai-a-agent-ai"],
     cover: {
       src: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb.webp",
       srcEn: "/blog/ile-naprawde-kosztuje-ai-w-firmie/thumb-en.webp",
@@ -1302,8 +1342,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Ile naprawdę kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
+        seoTitle: "Ile kosztuje AI w firmie: 1500 zł zamiast 20 dolarów",
         description:
-          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem, ile AI naprawdę kosztuje małą firmę w pierwszym miesiącu: limity, dane, opis procesów, błędy, pomiar czasu i wdrożenie, ze źródłami.",
+          "Abonament za 20 dolarów to najmniejsza część rachunku. Policzyłem pierwszy miesiąc AI w małej firmie: limity, dane, błędy, pomiar czasu i wdrożenie.",
         lead: "Większość ludzi powie, że AI kosztuje 20 dolarów miesięcznie. Policzyłem rachunek małej firmy, która pisze oferty z AI: w pierwszym miesiącu wychodzi 1500 zł. Niżej 6 kosztów spoza cennika, każdy ze źródłem i z tym, czego nie zmieściłem w filmie. Sam płacę za AI 15 razy więcej niż 20 dolarów, a abonament i tak jest najmniej ważną liczbą na moim rachunku. [Obejrzyj film na YouTube](https://youtu.be/6sbutNsnNws).",
         blocks: [
           {
@@ -1839,6 +1880,7 @@ export const POSTS: Post[] = [
   {
     slug: "nowosci-ze-swiata-ai-listopad-2026",
     date: "2026-12-11",
+    related: ["deepfake-jak-sie-chronic", "orzeczenia-ktore-mowily-co-innego"],
     cover: {
       src: "/blog/nowosci-ze-swiata-ai-listopad-2026/cover.webp",
       srcEn: "/blog/nowosci-ze-swiata-ai-listopad-2026/thumb-en.webp",
@@ -1853,7 +1895,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "Nowości ze świata AI: listopad 2026",
         description:
-          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut, z myślą o Twoich pieniądzach, pracy i bezpieczeństwie.",
+          "Pierwszy polski wyrok o głosie z AI, wojsko kupuje AI od Palantira, Anthropic na giełdzie, Nvidia traci i odzyskuje prezesa. Miesiąc w AI w 20 minut.",
         lead: "Co miesiąc zbieram najważniejsze wiadomości ze świata AI i sprawdzam każdą w dwóch niezależnych źródłach. Listopad zmieścił się w 20 minutach.",
         blocks: [
           {
@@ -1926,6 +1968,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "ksef-bez-przepisywania",
     date: "2026-12-08",
+    related: ["ksef-najmniejsze-firmy", "czat-ai-a-agent-ai"],
     external: { url: KSEF_BEZ_PRZEPISYWANIA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Mikhail Nilov (Pexels id 8297034,
     // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
@@ -1943,8 +1986,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Faktura z KSeF nie wymaga przepisywania. Od stycznia system obejmie też najmniejsze firmy. Mój tekst na toRzeszów.pl",
+        seoTitle: "Faktura z KSeF nie wymaga przepisywania",
         description:
-          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Napisałem dla toRzeszów.pl, dlaczego faktury z KSeF nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu kosztuje to Twoją firmę.",
+          "Od 1 stycznia KSeF obejmie ostatnią grupę firm. Dlaczego faktur nie trzeba przepisywać z PDF-ów i jak w dziesięć minut policzyć, ile czasu to zabiera.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego faktury z Krajowego Systemu e-Faktur nie trzeba przepisywać do programu. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -1993,6 +2037,7 @@ export const POSTS: Post[] = [
   {
     slug: "7-zachowan-ai-ktore-cie-zawodza",
     date: "2026-12-06",
+    related: ["ai-gotowe-bez-dowodu", "orzeczenia-ktore-mowily-co-innego"],
     cover: {
       src: "/blog/7-zachowan-ai-ktore-cie-zawodza/cover.webp",
       width: 1600,
@@ -2005,8 +2050,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "7 zachowań AI, które Cię zawodzą, i zdania, które je naprawiają",
+        seoTitle: "7 zachowań AI, które Cię zawodzą, i jak je naprawić",
         description:
-          "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem powtarzalnych zachowań, przy każdym gotowe zdanie do zwykłego czatu i sposób, w jaki pilnuję tego we własnym systemie.",
+          "AI przytakuje, zmyśla i melduje „zrobione”, choć nic nie zrobiło. Siedem takich zachowań i do każdego gotowe zdanie, które wkleisz do zwykłego czatu.",
         lead: "AI potrafi napisać „zrobione”, choć nic nie zrobiło. Kazałem AI przejrzeć skargi programistów i moje poprawki z ostatnich tygodni. Wyszło 7 powtarzalnych zachowań. Przy każdym dostajesz jedno zdanie do wpisania w zwykłym czacie i to, jak pilnuję tego u siebie.",
         blocks: [
           {
@@ -2589,6 +2635,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "aplikacje-rozbierajace-zakazane",
     date: "2026-11-30",
+    related: ["deepfake-jak-sie-chronic"],
     external: { url: APLIKACJE_ROZBIERAJACE, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Dima Sh (Pexels id 14385055,
     // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
@@ -2606,8 +2653,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Aplikacje AI „rozbierające” ludzi ze zdjęć zakazane od 2 grudnia. Gdzie zgłosić przeróbkę. Mój tekst na toRzeszów.pl",
+        seoTitle: "Aplikacje AI „rozbierające” ludzi: zakaz od 2 grudnia",
         description:
-          "Od 2 grudnia 2026 r. w całej Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Napisałem dla toRzeszów.pl, kogo obejmuje zakaz i co zrobić, gdy ktoś przerobi zdjęcie.",
+          "Od 2 grudnia 2026 r. w Unii zakazane są programy AI, które bez zgody „rozbierają” ludzi na zdjęciach. Kogo obejmuje zakaz i gdzie zgłosić przeróbkę.",
         lead: "Napisałem dla toRzeszów.pl tekst o nowym unijnym zakazie aplikacji AI, które „rozbierają” ludzi na zdjęciach, i o tym, gdzie zgłosić przerobione zdjęcie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2659,6 +2707,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-26, not the draft)
     slug: "dane-klienta-w-czacie-ai",
     date: "2026-11-22",
+    related: ["7-zachowan-ai-ktore-cie-zawodza", "lekarz-sprawdzal-diagnoze-w-chatgpt"],
     external: { url: DANE_KLIENTA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by MART PRODUCTION (Pexels id 7222858,
     // pixel-matched to the portal image) (the title is drawn only on og.jpg); nothing taken from the portal
@@ -2676,8 +2725,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Wklejasz do czatu AI maila od klienta? Najpierw usuń z niego nazwisko, adres i numery. Mój tekst na toRzeszów.pl",
+        seoTitle: "Dane klienta w czacie AI: co usunąć przed wklejeniem",
         description:
-          "Prawie 40 proc. osób w Polsce w wieku 16-74 lata używało ostatnio narzędzi AI. Napisałem dla toRzeszów.pl, co się dzieje z danymi klienta wklejonymi do czatu i co zrobić dziś, a co w tym tygodniu.",
+          "Co się dzieje z danymi klienta wklejonymi do czatu AI i co zrobić dziś, a co w tym tygodniu. Skrót mojego tekstu dla toRzeszów.pl.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, co się dzieje z mailem, umową albo fakturą klienta, gdy wkleisz je do czatu AI. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2729,6 +2779,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-19, not the draft)
     slug: "orzeczenia-ktore-mowily-co-innego",
     date: "2026-11-15",
+    related: ["7-zachowan-ai-ktore-cie-zawodza"],
     external: { url: HALUCYNACJE_NSA, source: "toRzeszów.pl" },
     // the article's main picture is a Wikimedia Commons photo of the NSA building
     // by Adrian Grycuk, CC BY-SA 3.0 PL (vault file Makiety/siedziba-nsa-warszawa.jpg,
@@ -2758,8 +2809,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Pełnomocnik powołał się w sądzie na orzeczenia, które mówiły co innego. Mój tekst na toRzeszów.pl",
+        seoTitle: "Halucynacje AI w sądzie: orzeczenia, które mówiły co innego",
         description:
-          "Pełnomocnik powołał się w NSA na trzy orzeczenia, które mówiły co innego. Sąd: to ślady halucynacji AI. Napisałem dla toRzeszów.pl, skąd czat zmyśla i jak w dziesięć minut sprawdzić, czy Twój zgaduje.",
+          "Pełnomocnik powołał się w NSA na trzy orzeczenia, które mówiły co innego. Skąd czat zmyśla i jak w dziesięć minut sprawdzić, czy Twój zgaduje.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, dlaczego czat AI potrafi podać źródło, które nie mówi tego, co twierdzi, i jak to sprawdzić u siebie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2811,6 +2863,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-19, not the draft)
     slug: "czat-ai-a-agent-ai",
     date: "2026-11-12",
+    related: ["95-procent-firm-bez-zwrotu-z-ai"],
     external: { url: CZAT_AGENT, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Nataliya Vaitkevich (laptop
     // file zdjecia/2026-11-07-czat-agent/hero.jpg, pixel-matched to the portal
@@ -2831,8 +2884,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Czat AI odpowiada, agent AI wykonuje pracę. Mój tekst na toRzeszów.pl",
+        seoTitle: "Czat AI a agent AI: czym się różnią w firmie",
         description:
-          "Czat AI napisze maila, ale zamówienie i tak trzeba potem przepisać samemu. Agent AI dostaje cel i dostęp do narzędzi. Napisałem dla toRzeszów.pl, czym się różnią, gdzie agent się myli i od czego zacząć w firmie.",
+          "Czat AI napisze maila, ale zamówienie przepiszesz sam. Agent AI dostaje cel i narzędzia. Czym się różnią, gdzie agent się myli i od czego zacząć.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, czym agent AI różni się od czatu, który już znasz, i kiedy naprawdę przydaje się firmie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -2880,6 +2934,7 @@ export const POSTS: Post[] = [
   {
     slug: "ai-gotowe-bez-dowodu",
     date: "2026-11-09",
+    related: ["7-zachowan-ai-ktore-cie-zawodza", "claude-autoshutdown"],
     cover: {
       // thumbnail variant B from the film's render (video-pipeline
       // render/montaz/2026-11-04-v5/out/thumbnails/long_B), picked by Kamil's
@@ -3470,6 +3525,7 @@ export const POSTS: Post[] = [
     // client was down with HTTP 500, so not the draft)
     slug: "ksef-najmniejsze-firmy",
     date: "2026-11-02",
+    related: ["ksef-bez-przepisywania"],
     external: { url: KSEF_NAJMNIEJSZE_FIRMY, source: "toRzeszów.pl" },
     // the article's main picture comes from a Kaboompics session on Pexels; the exact frame
     // was not found, so the cover uses another photo from the same session (Pexels id 5900077,
@@ -3488,8 +3544,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Od 1 stycznia KSeF także dla najmniejszych firm. Kary odroczone, ale obowiązek zostaje. Mój tekst na toRzeszów.pl",
+        seoTitle: "KSeF dla najmniejszych firm od 1 stycznia 2027",
         description:
-          "Firmy, które sprzedają na fakturach za nie więcej niż 10 tys. zł brutto miesięcznie, od 1 stycznia 2027 r. też muszą korzystać z KSeF. Napisałem dla toRzeszów.pl, kogo to dotyczy i jak zacząć za darmo.",
+          "Firmy z fakturami do 10 tys. zł brutto miesięcznie od 1 stycznia 2027 r. też muszą korzystać z KSeF. Kogo to dotyczy i jak zacząć za darmo.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, kogo od 1 stycznia obejmie Krajowy System e-Faktur i jak korzystać z niego bez kupowania programu. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3541,6 +3598,7 @@ export const POSTS: Post[] = [
     // for the full write-up)
     slug: "95-procent-firm-bez-zwrotu-z-ai",
     date: "2026-10-25",
+    related: ["ile-naprawde-kosztuje-ai-w-firmie"],
     // the video's own thumbnail (our design), copied locally, never hotlinked
     cover: {
       src: "/blog/95-procent-firm-bez-zwrotu-z-ai/cover.webp",
@@ -3556,7 +3614,7 @@ export const POSTS: Post[] = [
       pl: {
         title: "95% firm nie widzi zysku z AI. Byłem w tych 95%",
         description:
-          "Trzy zasady, których trzymam się przy wdrożeniach AI w firmach, rozpisane krok po kroku: jak znaleźć proces, który boli, jak sprawdzić, czy ludzie dalej z tego korzystają, i 5 pytań przed budowaniem.",
+          "Trzy zasady wdrażania AI w firmach, krok po kroku: jak znaleźć proces, który boli, jak sprawdzić, czy ludzie z tego korzystają, i 5 pytań przed budową.",
         lead: "Według badania MIT 95% firm, które inwestują w AI, nie widzi z tego zwrotu. Przez długi czas sam byłem w tych 95%: budowałem narzędzia, które wydawały mi się świetne, a żadne nie zarobiło ani złotówki. Poniżej rozpisuję film krok po kroku, z przykładem do policzenia i pytaniami, które możesz zadać u siebie.",
         blocks: [
           { ...VIDEO_95, title: "95% firm nie widzi zysku z AI. Byłem w tych 95%" },
@@ -3875,6 +3933,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-11-05, not the draft)
     slug: "szkola-750-tys-na-cyberbezpieczenstwo",
     date: "2026-10-25",
+    related: ["oszusci-moga-podrobic-glos-wnuczka"],
     external: { url: SZKOLY, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/szkoly/szkoly_a2.png, pixel-matched to the portal image), not a portal
@@ -3893,8 +3952,9 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Szkoła może dostać do 750 tys. zł na lekcje o cyberbezpieczeństwie. Mój tekst na toRzeszów.pl",
+        seoTitle: "Do 750 tys. zł dla szkoły na lekcje o cyberbezpieczeństwie",
         description:
-          "Szkoły z Podkarpacia mogą dostać do 750 tys. zł na zajęcia o bezpieczeństwie w sieci, także o oszustach, którzy używają AI. Wnioski do 10 listopada. Napisałem dla toRzeszów.pl, jak nie odpaść na starcie.",
+          "Szkoły z Podkarpacia mogą dostać do 750 tys. zł na zajęcia o bezpieczeństwie w sieci. Wnioski do 10 listopada. Jak nie odpaść na starcie.",
         lead: "Napisałem dla toRzeszów.pl tekst o naborze, w którym szkoły z Podkarpacia mogą dostać pieniądze na lekcje o cyberbezpieczeństwie. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -3946,6 +4006,10 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-22, not the draft)
     slug: "anna-z-116-117-to-automat",
     date: "2026-10-18",
+    related: [
+      "oszusci-moga-podrobic-glos-wnuczka",
+      "czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem",
+    ],
     external: { url: ANNA, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (laptop file
     // foto/anna/anna_a.png, pixel-matched to the portal image), not a portal
@@ -3963,8 +4027,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Przed wizytą u kardiologa dzwoni Anna z 116 117. Mój tekst na toRzeszów.pl",
+        seoTitle: "Dzwoni Anna z 116 117: jak odróżnić automat od oszusta",
         description:
-          "Od 1 października 2026 roku wirtualna asystentka Anna z Ministerstwa Zdrowia dzwoni z numeru 116 117 i przypomina o wizytach z centralnej e-rejestracji. Napisałem dla toRzeszów.pl, jak odróżnić ją od oszusta.",
+          "Od 1 października 2026 r. wirtualna asystentka Anna dzwoni z numeru 116 117 i przypomina o wizytach z e-rejestracji. Jak odróżnić ją od oszusta.",
         lead: "Napisałem dla toRzeszów.pl tekst o automacie, który dzwoni do pacjentów przed wizytą, i o tym, jak go odróżnić od oszusta. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -4015,6 +4080,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-15, not the draft)
     slug: "lekarz-sprawdzal-diagnoze-w-chatgpt",
     date: "2026-10-13",
+    related: ["dane-klienta-w-czacie-ai"],
     external: { url: LEKARZ, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 39192328, Vitaly Gariev, Pexels licence
     // allows changes), taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
@@ -4031,8 +4097,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Lekarz rodzinny sprawdzał diagnozę w ChatGPT. Mój tekst na toRzeszów.pl",
+        seoTitle: "Lekarz rodzinny sprawdzał diagnozę w ChatGPT",
         description:
-          "Podczas wizyty lekarz rodzinny wpisał moje objawy do ChatGPT, żeby sprawdzić swoją diagnozę. Sprawdziłem przepisy i napisałem o tym dla toRzeszów.pl: Kodeks Etyki Lekarskiej pozwala na AI, ale o ogólnodostępnych czatach nie mówi ani słowa.",
+          "Lekarz wpisał moje objawy do ChatGPT, żeby sprawdzić diagnozę. Kodeks Etyki Lekarskiej pozwala na AI, ale o ogólnodostępnych czatach nie mówi ani słowa.",
         lead: "Napisałem dla toRzeszów.pl tekst o wizycie, na której lekarz sprawdzał moją diagnozę w czacie, i o tym, co mówią na to przepisy. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -4083,6 +4150,7 @@ export const POSTS: Post[] = [
     // against the live page on 2026-10-15, not the draft)
     slug: "czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem",
     date: "2026-10-10",
+    related: ["anna-z-116-117-to-automat"],
     external: { url: CZATBOT, source: "toRzeszów.pl" },
     // the article's main picture is our own AI illustration (vault file
     // czatbot-v6-miniatura-czlowiek-robot-AI.jpg), not a portal or agency
@@ -4100,8 +4168,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Czatbot musi powiedzieć, że nie jest człowiekiem. Mój tekst na toRzeszów.pl",
+        seoTitle: "Czatbot musi powiedzieć, że nie jest człowiekiem",
         description:
-          "Od 2 sierpnia 2026 roku czatbot i automat w słuchawce mają informować, że rozmawiamy ze sztuczną inteligencją. Od 28 października firmę, której bot tego nie robi, można zgłosić do nowej komisji. Napisałem o tym dla toRzeszów.pl.",
+          "Od 2 sierpnia 2026 r. czatbot i automat w słuchawce mają mówić, że są sztuczną inteligencją. Od 28 października można zgłosić firmę, której bot to przemilcza.",
         lead: "Napisałem dla toRzeszów.pl tekst o tym, jak sprawdzić, czy po drugiej stronie czatu albo infolinii siedzi człowiek. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -4151,6 +4220,7 @@ export const POSTS: Post[] = [
     // 2026-10-01 (checked against the live page, not the draft)
     slug: "oszusci-moga-podrobic-glos-wnuczka",
     date: "2026-10-01",
+    related: ["deepfake-jak-sie-chronic"],
     external: { url: GLOS_WNUCZKA, source: "toRzeszów.pl" },
     // the article's own photo (Pexels 7544758, Pexels licence allows changes),
     // taken from Pexels, not from torzeszow.pl (the title is drawn only on og.jpg)
@@ -4167,8 +4237,9 @@ export const POSTS: Post[] = [
     body: {
       pl: {
         title: "Oszuści mogą podrobić głos wnuczka. Mój tekst na toRzeszów.pl",
+        seoTitle: "Oszuści mogą podrobić głos wnuczka: jak się obronić",
         description:
-          "Rzeszowscy seniorzy stracili w 2025 roku ponad 3,2 mln zł na oszustwach „na legendę”. Teraz oszuści mogą podrobić głos bliskiej osoby. Napisałem dla toRzeszów.pl, jak rodzina może się przed tym obronić.",
+          "Seniorzy z Rzeszowa stracili w 2025 r. ponad 3,2 mln zł na oszustwach „na legendę”. Teraz oszuści mogą podrobić głos bliskich. Jak się obronić.",
         lead: "Napisałem dla toRzeszów.pl tekst o oszustwach „na wnuczka” w czasach, gdy program potrafi podrobić głos bliskiej osoby. Tu krótko, co w nim jest.",
         blocks: [
           {
@@ -4220,6 +4291,8 @@ export const POSTS: Post[] = [
   {
     slug: "claude-autoshutdown",
     date: "2026-09-21",
+    updated: "2026-12-25",
+    related: ["ai-gotowe-bez-dowodu"],
     repo: "https://github.com/kamiljan11/claude-autoshutdown",
     cover: {
       src: "/blog/claude-autoshutdown/thumb.webp",
@@ -4234,217 +4307,192 @@ export const POSTS: Post[] = [
       pl: {
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
-          "Małe narzędzie na Windows i Linuksa, które wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy każda sesja Claude Code i każdy jej subagent skończyły pracę. Jak rozpoznaje koniec pracy i dlaczego nie patrzy na CPU.",
-        lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Zbudowałem narzędzie, które czeka na koniec pracy.",
+          "Małe narzędzie na Windows i Linuksa: wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy Claude Code skończy całą pracę.",
+        lead: "Claude Code to program, w którym Claude, sztuczna inteligencja (AI) firmy Anthropic, sama wykonuje na komputerze długie zadania, na przykład pisze i poprawia inne programy. Zostawiam mu pracę na wieczór. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie zadania, bo wyłączył go zegar. Zbudowałem narzędzie, które czeka na koniec pracy.",
         blocks: [
-          { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },
+          { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi AI" },
           {
             t: "p",
-            text: "Claude Code nie ma opcji „wyłącz komputer, jak skończysz”. Zostają dwa wyjścia i oba są złe. Można zostawić komputer włączony do rana i płacić za prąd, gdy nic się nie dzieje. Można też ustawić wyłączenie po czasie albo usypianie po bezczynności. Tylko że Windows liczy bezczynność po ruchach myszki i klawiatury, a agent nie rusza myszką. Timer tnie według zegara.",
+            text: "Claude Code nie ma opcji „wyłącz komputer, jak skończysz”. Zostają dwa wyjścia i oba są złe. Można zostawić komputer włączony do rana i płacić za prąd, gdy nic się nie dzieje. Można też zdać się na zegar albo na automatyczne usypianie. Zegar zna tylko godzinę. Usypianie włącza się, gdy nikt nie rusza myszką ani klawiaturą, a AI ich nie dotyka. Komputer może więc zgasnąć albo zasnąć w środku zadania.",
           },
           {
             t: "p",
-            text: "Claude AutoShutdown zamienia „wyłącz o trzeciej” na „wyłącz, kiedy praca się skończy”. Tak to wygląda w trakcie pracy: dwie sesje jeszcze pracują, więc nic się nie wyłączy.",
+            text: "Moje narzędzie nazywa się Claude AutoShutdown i zamienia „wyłącz o trzeciej” na „wyłącz, kiedy praca się skończy”. Na obrazku niżej widać jego okno w trakcie pracy. Każdy wiersz tabeli to jedna sesja, czyli jedna rozmowa z Claude razem z zadaniem, które w niej dostał. Dwie sesje jeszcze pracują (WORKING), dwie skończyły (IDLE), więc komputer zostaje włączony.",
           },
           {
             ...MONITOR,
             alt: "Okno Claude AutoShutdown: tabela czterech sesji Claude (dwie WORKING, dwie IDLE) i lista warunków wyłączenia, z których pięć jest na czerwono",
             caption:
-              "Monitor na żywo. Na dole warunki: wszystkie muszą być zielone, zanim cokolwiek się stanie.",
+              "Na dole okna jest lista warunków. Wszystkie muszą być zielone, zanim komputer zgaśnie.",
           },
           { t: "h2", id: "jak-rozpoznaje", text: "Jak rozpoznaje, że praca się skończyła" },
           {
             t: "p",
-            text: "Nie zgaduje z obciążenia systemu. Co 10 sekund czyta to, co Claude Code sam zapisuje na dysku: rejestr sesji w `~/.claude/sessions/`, transkrypt każdej sesji i transkrypty wszystkich subagentów, także tych zagnieżdżonych, które powstają przy rozgałęzionych workflowach.",
+            text: "Claude Code zapisuje na dysku przebieg każdej rozmowy: co dostał, co zrobił i co odpisał. Mój program czyta te zapisy co 10 sekund. Sprawdza też zapisy [subagentów](/slowniczek/subagent), czyli pomocników, którym Claude zleca kawałki większego zadania.",
           },
           {
             t: "p",
-            text: "Z ostatnich wpisów transkryptu wynika stan tury. Odpowiedź modelu zakończona normalnie zamyka turę; wywołanie narzędzia, wiadomość użytkownika albo podsumowanie po kompaktowaniu zostawia ją otwartą. Cokolwiek innego jest nieznane i też blokuje wyłączenie. Lista jest zamknięta: nowy typ wpisu, którego program nie zna, nigdy nie zostanie uznany za „skończone”.",
+            text: "Ostatni wpis mówi, na czym stoi praca. Jeśli to dokończona odpowiedź Claude, sesja skończyła. Jeśli to Twoja wiadomość albo czynność, którą Claude właśnie wykonuje, praca trwa. Wpis, którego program nie zna, też zatrzymuje wyłączenie, bo nieznane nigdy nie liczy się jako „skończone”.",
           },
           {
             t: "p",
-            text: "Sesja liczy się jako żywa tylko wtedy, gdy jej proces działa i czas startu procesu zgadza się z zapisanym co do sekundy. Dzięki temu Windows, który nadał ten sam numer PID nowemu programowi, nie oszuka monitora. Działający `claude.exe`, którego nie ma w rejestrze, też blokuje wyłączenie.",
+            text: "Zapis na dysku zostaje także po zamknięciu Claude Code. Dlatego program sprawdza, czy dana sesja naprawdę jeszcze działa. Windows nadaje działającym programom numery i po zamknięciu jednego może dać jego numer innemu, dlatego mój program porównuje z zapisem dwie rzeczy: numer i godzinę uruchomienia, co do sekundy. Gdy któraś się nie zgadza, tamta sesja już nie działa.",
           },
-          { t: "h2", id: "cpu", text: "Dlaczego nie patrzy na CPU" },
+          { t: "h2", id: "cpu", text: "Dlaczego nie patrzy, jak bardzo zajęty jest komputer" },
           {
             t: "p",
-            text: "To było pierwsze, co przyszło mi do głowy, i pierwsze, co odrzuciłem po pomiarze. Sesja czekająca na mnie zużywała od 0,9 do 2,0% procesora, z pikami do 5,0%. Sesja, która pracowała: 2,7%, z pikami do 5,3%. Rozkłady się pokrywają, więc żaden próg ich nie rozdzieli. Większość pracy agenta dzieje się po stronie serwera, a lokalnie proces głównie czeka.",
+            text: "Wyłączać, gdy komputer nie ma nic do roboty: to było pierwsze, co przyszło mi do głowy, i pierwsze, co odrzuciłem po pomiarze. [Procesor](/slowniczek/procesor) to część komputera, która wykonuje obliczenia, a Windows pokazuje w procentach, jak bardzo jest zajęty. Sesja, która czekała na mnie, zajmowała od 0,9 do 2,0% procesora, chwilami do 5,0%. Sesja, która pracowała: 2,7%, chwilami do 5,3%. Różnica jest za mała, żeby po niej poznać, czy praca trwa. Większość obliczeń robią komputery firmy Anthropic, a mój głównie czeka na odpowiedź.",
           },
           {
             t: "p",
-            text: "Druga pułapka była mniej oczywista. Program czyta końcówkę transkryptu, żeby ustalić stan tury. Na początku czytał 256 KB. Na moim komputerze było 494 pojedynczych wpisów większych niż 256 KB, największy miał 5,1 MB. Taki wpis nie mieścił się w oknie odczytu, więc sesja wychodziła jako „nieznana”. Teraz okno zaczyna od 256 KB i rośnie do 16 MB, aż znajdzie cały wpis.",
+            text: "Kłopot był też z czytaniem zapisów. Zapis rozmowy bywa długi, więc program czyta tylko jego koniec. Najpierw było to 256 KB (kilobajtów), czyli najwyżej ćwierć miliona znaków tekstu. Na moim komputerze znalazły się jednak 494 pojedyncze wpisy dłuższe niż to, a największy miał 5,1 MB (megabajta), około 20 razy więcej. Program widział wtedy tylko koniec wpisu i nie wiedział, czy praca trwa. Teraz, gdy wpis się nie mieści, czyta coraz dłuższy kawałek, aż do 16 MB. Jeśli i to nie wystarczy, komputer zostaje włączony.",
           },
           { t: "h2", id: "tryby", text: "Wyłączenie, hibernacja, uśpienie" },
-          {
-            t: "p",
-            text: "W ustawieniach wybierasz, co ma się stać na końcu. W nawiasach są polecenia Windows; na Linuksie robi to systemd (logind):",
-          },
+          { t: "p", text: "W ustawieniach wybierasz, co ma się stać na końcu:" },
           {
             t: "list",
             items: [
-              "`shutdown`: wyłączenie (`shutdown /s /t 0 /f`),",
-              "`hibernate`: hibernacja (`shutdown /h`),",
-              "`sleep`: uśpienie przez `SetSuspendState` z Windows API,",
-              "`lock`: tylko blokada ekranu,",
-              "`nothing`: nic, do testów.",
+              "**wyłączenie**: komputer gaśnie całkowicie,",
+              "**hibernacja**: otwarte programy zapisują się na dysku i komputer gaśnie, a po włączeniu wracają tak, jak były,",
+              "**uśpienie**: ekran gaśnie, a komputer czeka włączony i zużywa mało prądu,",
+              "**blokada**: komputer działa dalej, tylko ekran prosi o hasło,",
+              "**nic**: do prób.",
             ],
           },
           {
             t: "p",
-            text: "Jedna uwaga z README: jeśli hibernacja jest w Windows włączona, uśpienie często i tak kończy się hibernacją. Tak działa Windows.",
+            text: "Przy wyłączaniu, na Windows i na Linuksie, inne programy zamykają się siłą, więc niezapisana praca w nich przepada. Zapisz ją, zanim odejdziesz od komputera. Zamykanie siłą możesz też wyłączyć w ustawieniach mojego programu, ale wtedy system może zatrzymać się na pytaniu o niezapisaną pracę i komputer zostanie włączony do rana.",
           },
-          { t: "h2", id: "bezpieczniki", text: "Bezpieczniki" },
+          { t: "h2", id: "bezpieczniki", text: "Co chroni przed wyłączeniem za wcześnie" },
           {
             t: "p",
-            text: "Program, który sam gasi komputer, musi się bardziej bać wyłączenia za wcześnie niż za późno. Dlatego wyłączenie przechodzi przez 17 niezależnych bramek. Najważniejsze:",
+            text: "Program, który sam gasi komputer, musi się bardziej bać wyłączenia za wcześnie niż za późno. Dlatego ma 17 osobnych zabezpieczeń. Najważniejsze:",
           },
           {
             t: "list",
             items: [
-              "startuje rozbrojony, uzbrojenie wymaga kliknięcia i potwierdzenia,",
-              "każdy warunek musi być zielony 3 razy z rzędu, a każda sesja cicha od co najmniej 300 sekund,",
-              "Ty też musisz być nieaktywny przez 600 sekund, więc nie wyłączy komputera, przy którym siedzisz,",
-              "przed akcją jest 90 sekund odliczania z przyciskiem Anuluj (działa też Esc), a po anulowaniu 60 sekund przerwy,",
-              "plik `STOP` w katalogu programu blokuje wszystko, bez względu na resztę,",
-              "błąd skanera blokuje wyłączenie: „nic nie widzę” nie znaczy „wszystko skończone”,",
-              "procesy z listy `guard_patterns`, na przykład render w ffmpeg, też blokują,",
-              "przykładowy config ma `dry_run: true`, więc na start program tylko zapisuje w logu, co by zrobił.",
+              "na początku działa na próbę: tylko zapisuje, co by zrobił, a prawdziwe wyłączanie włączasz w ustawieniach,",
+              "także potem po każdym uruchomieniu czeka, aż klikniesz „Uzbrój”, czyli każesz mu pilnować komputera, i to potwierdzisz,",
+              "każdy warunek musi być zielony przy 3 sprawdzeniach z rzędu, a w żadnej sesji od co najmniej 300 sekund nie może przybyć żaden wpis,",
+              "komputer zgaśnie dopiero wtedy, gdy od 600 sekund nikt nie ruszał myszką ani klawiaturą, więc nie wyłączy się podczas Twojej pracy,",
+              "przed wyłączeniem jest 90 sekund odliczania z przyciskiem Anuluj, a po anulowaniu 60 sekund przerwy,",
+              "gdy program nie może odczytać zapisów, komputer zostaje włączony: „nic nie widzę” nie znaczy „wszystko skończone”,",
+              "możesz podać nazwy innych programów, na przykład do montażu filmów, i dopóki działają, komputer nie zgaśnie.",
             ],
           },
           { t: "h2", id: "instalacja", text: "Instalacja" },
           {
             t: "p",
-            text: "Windows albo Linux z systemd; macOS nie jest obsługiwany. Na Windowsie najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
-          },
-          {
-            t: "code",
-            code: "git clone https://github.com/kamiljan11/claude-autoshutdown.git\ncd claude-autoshutdown\npython -m pytest -q",
-          },
-          {
-            t: "p",
-            text: "Na Windowsie program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Na Linuksie `./install-linux.sh` dodaje go do menu programów i na pulpit. Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
+            text: "Potrzebujesz Claude Code i komputera z Windows albo [Linuksem](/slowniczek/linux), darmowym systemem używanym zamiast Windows. Na komputerach Mac program nie działa. Na Windows pobierz go ze [strony programu w serwisie GitHub](https://github.com/kamiljan11/claude-autoshutdown/releases), gdzie programiści udostępniają swoje programy, i otwórz pobrany plik. Za pierwszym razem Windows ostrzeże, że nie zna autora, bo plik nie ma podpisu cyfrowego, który to potwierdza. Pobieraj go więc tylko z tej strony. Instrukcja dla Linuksa jest [w opisie programu](https://github.com/kamiljan11/claude-autoshutdown#readme), po angielsku. Do działania wystarczy zwykłe konto na komputerze, bez specjalnych zgód.",
           },
           { t: "h2", id: "ograniczenia", text: "Czego nie robi" },
           {
             t: "list",
             items: [
-              "Sesja, która czeka na Twoją zgodę na użycie narzędzia, ma otwartą turę, więc blokuje wyłączenie. Celowo.",
-              "Jeśli przerwiesz agenta klawiszem Esc w trakcie wywołania narzędzia, tura zostaje otwarta i program nie rozpozna, że sesja jest porzucona.",
-              "Nie wie nic o pracy poza Claude Code, na przykład o trwającym `git push`. Na to są `guard_patterns`.",
-              "Na Windowsie nie ma instalatora.",
+              "Gdy Claude czeka na Twoją zgodę, na przykład na usunięcie pliku, program uznaje, że praca trwa, i nie wyłączy komputera. Tak ma być: nie wie, czy zaraz nie wrócisz z odpowiedzią.",
+              "Gdy przerwiesz Claude w połowie zadania klawiszem Esc i odejdziesz, program dalej uważa, że praca trwa, i nie wyłączy komputera.",
+              "Nie wie nic o pracy w innych programach, na przykład o filmie, który właśnie się zapisuje. Nazwę takiego programu trzeba dopisać w ustawieniach.",
             ],
           },
           {
             t: "p",
-            text: "Kod jest na licencji MIT: [github.com/kamiljan11/claude-autoshutdown](https://github.com/kamiljan11/claude-autoshutdown). README opisuje każdą bramkę i każdy pomiar, o którym tu piszę.",
+            text: "Program jest darmowy. Jego [kod](/slowniczek/kod-zrodlowy), czyli tekst, z którego powstał, może przeczytać i zmienić każdy na [stronie programu](https://github.com/kamiljan11/claude-autoshutdown). W opisie na tej stronie są wszystkie zabezpieczenia i pomiary, o których tu piszę.",
           },
         ],
       },
       en: {
         title: "Shut the PC down when Claude Code is done with its work",
         description:
-          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
-        lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I built a tool that waits for the work to end.",
+          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after Claude Code has finished all of its work.",
+        lead: "Claude Code is a program in which Claude, the artificial intelligence (AI) of the company Anthropic, does long jobs on your computer by itself, for example writing and fixing other programs. I leave it work for the evening. In the morning the PC had either run idle all night, or a timer had switched it off halfway through a job. So I built a tool that waits for the work to end.",
         blocks: [
-          { t: "h2", id: "problem", text: "The problem: a timer can't see the agent" },
+          { t: "h2", id: "problem", text: "The problem: a timer can't see what the AI is doing" },
           {
             t: "p",
-            text: "Claude Code has no \"shut down when you're done\". That leaves two options, both bad. Leave the machine on until morning and pay for power while nothing happens. Or set a shutdown timer or idle sleep. But Windows measures idle time by mouse and keyboard, and an agent doesn't move the mouse. The timer cuts by the clock.",
+            text: "Claude Code has no \"shut down when you're done\". That leaves two options, both bad. You can leave the computer on until morning and pay for power while nothing happens. Or you can leave it to a timer or to automatic sleep. A timer knows only the hour. Automatic sleep starts when nobody touches the mouse or the keyboard, and an AI doesn't touch them. So the computer may shut down or fall asleep in the middle of a job.",
           },
           {
             t: "p",
-            text: 'Claude AutoShutdown turns "shut down at 3" into "shut down when the work is finished". Here it is mid-run: two sessions are still working, so nothing will happen.',
+            text: 'My tool is called Claude AutoShutdown, and it turns "shut down at 3" into "shut down when the work is finished". The picture below shows its window while work is going on. Each row of the table is one session: one conversation with Claude, together with the job it was given there. Two sessions are still working (WORKING) and two have finished (IDLE), so the computer stays on.',
           },
           {
             ...MONITOR,
             alt: "Claude AutoShutdown window: a table of four Claude sessions (two WORKING, two IDLE) and a list of shutdown conditions, five of them red",
-            caption: "The live monitor. The conditions at the bottom all have to be green first.",
+            caption:
+              "At the bottom of the window is the list of conditions. All of them have to be green before the computer goes off.",
           },
           { t: "h2", id: "how", text: "How it knows the work is over" },
           {
             t: "p",
-            text: "It doesn't guess from system load. Every 10 seconds it reads what Claude Code itself writes to disk: the session registry in `~/.claude/sessions/`, each session's transcript, and every subagent transcript, including the nested ones that workflow fan-outs create.",
+            text: "Claude Code keeps a record of every conversation on the disk: the job, the steps and the answers. My program reads those records every 10 seconds. It also checks the records of [subagents](/slowniczek/subagent?lang=en), helpers to which Claude hands pieces of a bigger job.",
           },
           {
             t: "p",
-            text: 'The last records of a transcript give the state of the turn. A model reply that ended normally closes the turn; a tool call, a user message or a post-compaction summary leaves it open. Anything else is unknown, and unknown blocks too. The list is closed: a record type the program has never seen can never count as "done".',
+            text: 'The last entry says where the work stands. If it is a finished answer from Claude, the session is done. If it is your message, or something Claude is doing right now, the work goes on. An entry the program doesn\'t recognise also stops the shutdown, because unknown never counts as "done".',
           },
           {
             t: "p",
-            text: "A session counts as alive only if its process is running and the process start time matches the recorded one to the second, so Windows reusing a PID for another program can't fool it. A running `claude.exe` that isn't in the registry also blocks shutdown.",
+            text: "The record stays on the disk after Claude Code is closed. So the program checks that the session is really still running. Windows gives running programs numbers, and once one is closed its number may go to another. That is why my program compares two things with the record: the number and the time the session was started, to the second. If either differs, that session is no longer running.",
           },
-          { t: "h2", id: "cpu", text: "Why not CPU" },
+          { t: "h2", id: "cpu", text: "Why it doesn't look at how busy the computer is" },
           {
             t: "p",
-            text: "It was my first idea and the first one I dropped after measuring. A session waiting for me used 0.9 to 2.0% CPU, peaking at 5.0%. A working session: 2.7%, peaking at 5.3%. The ranges overlap, so no threshold separates them. Most of an agent's work happens on the server; locally the process mostly waits.",
+            text: "Switching off when the computer has little to do was my first idea, and the first one I dropped after measuring. The [processor](/slowniczek/procesor?lang=en) is the part of a computer that does the calculating, and Windows shows how busy it is as a percentage. A session waiting for me used 0.9 to 2.0% of the processor, at moments 5.0%. A working session used 2.7%, at moments 5.3%. The difference is too small to tell whether work is going on. Most of the calculating is done by Anthropic's computers, while mine mostly waits for the answer.",
           },
           {
             t: "p",
-            text: "The second trap was less obvious. The program reads the end of a transcript to get the turn state, and at first it read 256 KB. My machine had 494 single records bigger than that, the largest 5.1 MB. A record that didn't fit in the window made the session read as unknown. The window now starts at 256 KB and grows up to 16 MB until it holds the whole record.",
+            text: "Reading the records had a trap of its own. The record of a conversation can be long, so the program reads only the end of it. At first that was 256 KB (kilobytes), a quarter of a million characters of text at most. But my computer had 494 single entries longer than that, and the largest was 5.1 MB (megabytes), about 20 times more. The program then saw only the end of an entry and could not tell whether work was going on. Now, when an entry doesn't fit, it reads a longer and longer piece, up to 16 MB. If even that is not enough, the computer stays on.",
           },
           { t: "h2", id: "modes", text: "Shut down, hibernate, sleep" },
-          {
-            t: "p",
-            text: "In Settings you pick what happens at the end. The commands in brackets are the Windows ones; on Linux systemd (logind) does it:",
-          },
+          { t: "p", text: "In the settings you pick what happens at the end:" },
           {
             t: "list",
             items: [
-              "`shutdown`: power off (`shutdown /s /t 0 /f`),",
-              "`hibernate`: hibernate (`shutdown /h`),",
-              "`sleep`: sleep through the Windows `SetSuspendState` API,",
-              "`lock`: just lock the screen,",
-              "`nothing`: nothing, for testing.",
+              "**shut down**: the computer goes off completely,",
+              "**hibernate**: open programs are saved to the disk and the computer goes off, and when you switch it on they come back as they were,",
+              "**sleep**: the screen goes dark, and the computer stays on and uses little power,",
+              "**lock**: the computer keeps running, only the screen asks for a password,",
+              "**nothing**: for trying it out.",
             ],
           },
           {
             t: "p",
-            text: "One note from the README: with hibernation enabled in Windows, sleep often ends up as hibernation anyway. That's how Windows behaves.",
+            text: "When the computer shuts down, on Windows and on Linux, other programs are closed by force, so unsaved work in them is lost. Save it before you walk away. You can also switch the forced closing off in the settings of my program, but then the system may stop at a question about unsaved work and the computer stays on until morning.",
           },
-          { t: "h2", id: "safety", text: "The brakes" },
+          { t: "h2", id: "safety", text: "What keeps it from shutting down too early" },
           {
             t: "p",
-            text: "A program that powers off your machine should fear shutting down too early far more than too late. So a shutdown has to pass 17 independent gates. The main ones:",
+            text: "A program that switches off your computer should fear doing it too early far more than too late. So it has 17 separate safeguards. The main ones:",
           },
           {
             t: "list",
             items: [
-              "it starts disarmed; arming takes a click and a confirmation,",
-              "every condition must be green 3 times in a row, and every session quiet for at least 300 seconds,",
-              "you must be idle for 600 seconds too, so it won't power off a machine you're sitting at,",
-              "a 90-second countdown with Cancel (Esc works too) comes first, then a 60-second cooldown after any cancel,",
-              "a `STOP` file in the program folder blocks everything, no matter what else is true,",
-              'a scanner error blocks shutdown: "I can\'t see anything" is not "everything is done",',
-              "processes listed in `guard_patterns`, say an ffmpeg render, block it as well,",
-              "the example config ships with `dry_run: true`, so at first it only logs what it would have done.",
+              "at first it runs as a rehearsal: it only writes down what it would have done, and you turn on real shutdown in the settings,",
+              'even then it waits after every start until you click "Arm", which tells it to watch the computer, and confirm,',
+              "every condition must be green at 3 checks in a row, and nothing new may have appeared in any session's record for at least 300 seconds,",
+              "the computer goes off only when nobody has touched the mouse or the keyboard for 600 seconds, so it won't go off while you work,",
+              "before a shutdown there is a 90-second countdown with a Cancel button, and after a cancel a 60-second break,",
+              'when the program can\'t read the records, the computer stays on: "I can\'t see anything" is not "everything is done",',
+              "you can name other programs, for example a video editor, and while they run the computer won't go off.",
             ],
           },
           { t: "h2", id: "install", text: "Install" },
           {
             t: "p",
-            text: "Windows, or Linux with systemd; macOS is not supported. On Windows the easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
-          },
-          {
-            t: "code",
-            code: "git clone https://github.com/kamiljan11/claude-autoshutdown.git\ncd claude-autoshutdown\npython -m pytest -q",
-          },
-          {
-            t: "p",
-            text: "On Windows start it with `Claude AutoShutdown.vbs` (no console window). On Linux `./install-linux.sh` adds it to the app menu and the desktop. No admin rights needed: a normal account may shut down its own machine.",
+            text: "You need Claude Code and a computer with Windows or [Linux](/slowniczek/linux?lang=en), a free system used instead of Windows. It doesn't work on a Mac. On Windows, download it from [the program's page on GitHub](https://github.com/kamiljan11/claude-autoshutdown/releases), a site where programmers share their programs, and open the downloaded file. The first time, Windows warns that it doesn't know the author, because the file has no digital signature to confirm it. So download it only from that page. Instructions for Linux are [in the program's description](https://github.com/kamiljan11/claude-autoshutdown#readme). An ordinary account on the computer is enough to run it, without special permissions.",
           },
           { t: "h2", id: "limits", text: "What it doesn't do" },
           {
             t: "list",
             items: [
-              "A session waiting for your answer to a permission prompt has an open turn, so it blocks shutdown. On purpose.",
-              "If you interrupt an agent with Esc in the middle of a tool call, the turn stays open and the app won't see the session as abandoned.",
-              "It knows nothing about work outside Claude Code, like a running `git push`. That's what `guard_patterns` is for.",
-              "There is no installer for Windows.",
+              "When Claude is waiting for your permission, for example to delete a file, the program takes the work as still going on and won't switch the computer off. That is on purpose: you may be about to answer.",
+              "If you stop Claude halfway through a job with the Esc key and walk away, the program still thinks the work goes on and won't switch the computer off.",
+              "It knows nothing about work in other programs, for example a film that is being saved. The name of such a program has to be added in the settings.",
             ],
           },
           {
             t: "p",
-            text: "The code is MIT-licensed: [github.com/kamiljan11/claude-autoshutdown](https://github.com/kamiljan11/claude-autoshutdown). The README documents every gate and every measurement mentioned here.",
+            text: "The program is free. Its [code](/slowniczek/kod-zrodlowy?lang=en), the text it was made from, can be read and changed by anyone on [the program's page](https://github.com/kamiljan11/claude-autoshutdown). The description on that page lists all the safeguards and measurements I write about here.",
           },
         ],
       },

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POSTS, type Block, type Post } from "../data/posts";
-import { postCards, postsOut, readPost, today } from "./blog.server";
+import { postCards, postsOut, readPost, relatedLinks, today } from "./blog.server";
 
 const post = (slug: string, date: string, blocks: Block[] = [], more: Partial<Post> = {}): Post => {
   const body = { title: `Title ${slug}`, description: `About ${slug}`, lead: "Lead", blocks };
@@ -89,6 +89,20 @@ describe("postCards", () => {
         en: { title: "Title a", description: "About a" },
       },
     });
+  });
+});
+
+describe("relatedLinks", () => {
+  it("names a post that waits for its day only from that day on", () => {
+    const old = post("old", "2026-05-01", [], { related: ["other"] });
+    const posts = [
+      post("waits", "2027-01-14", [], { related: ["old"] }),
+      old,
+      post("other", "2026-04-01", [], { related: ["old"] }),
+    ];
+    const title = { pl: "Title other", en: "Title other" };
+    expect(relatedLinks(old, "2027-01-13", posts)).toEqual([{ slug: "other", title }]);
+    expect(slugs(relatedLinks(old, "2027-01-14", posts))).toEqual(["other", "waits"]);
   });
 });
 

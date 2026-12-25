@@ -1,6 +1,5 @@
 import type { Post } from "../data/posts";
-
-const SITE = "https://kamiljan.com";
+import { SITE, modified, postUrl } from "./blogSeo";
 
 const escapeXml = (s: string): string =>
   s.replace(
@@ -11,15 +10,16 @@ const escapeXml = (s: string): string =>
 /** sitemap.xml: the fixed pages, the list of posts (as new as its newest post), then every blog post. No changefreq or priority: Google ignores both. */
 export function sitemapXml(
   pages: readonly { path: string; lastmod: string }[],
-  posts: readonly Pick<Post, "slug" | "date">[],
+  posts: readonly Pick<Post, "slug" | "date" | "updated">[],
   today: string,
 ): string {
   // a post may carry the day of a premiere that is still to come: the last change is never in the future
-  const changed = (p: Pick<Post, "date">) => (p.date < today ? p.date : today);
+  const changed = (p: Pick<Post, "date" | "updated">) =>
+    modified(p) < today ? modified(p) : today;
   const entries = [
     ...pages.map((p) => ({ loc: SITE + p.path, lastmod: p.lastmod })),
     { loc: `${SITE}/blog`, lastmod: posts.map(changed).sort().at(-1) ?? "" },
-    ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: changed(p) })),
+    ...posts.map((p) => ({ loc: postUrl(p.slug), lastmod: changed(p) })),
   ];
   const urls = entries.map(
     (e) =>

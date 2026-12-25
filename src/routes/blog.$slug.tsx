@@ -6,6 +6,8 @@ import { ssrLangFor } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
 import type { Block } from "../data/posts";
 import { loadPost } from "../lib/blog.functions";
+import type { PostLink } from "../server/blog.server";
+import { SITE, blogPostingLd, ldJson, postUrl, searchTitle } from "../lib/blogSeo";
 import { formatDate } from "../lib/formatDate";
 import {
   FREE_FILM_ID,
@@ -27,47 +29,27 @@ import { YouTubeFacade } from "../components/YouTubeFacade";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => ({
-    post: await loadPost({ data: params.slug }),
+    ...(await loadPost({ data: params.slug })),
     filmOut: isFreeFilmOut(Date.now()),
   }),
   head: ({ params, loaderData, match }) => {
     const lang = ssrLangFor(`/blog/${params.slug}`, match.search);
     const p = loaderData?.post;
     const b = p?.body[lang];
-    const url = `https://kamiljan.com/blog/${params.slug}`;
+    const url = postUrl(params.slug);
     return {
       meta: [
         ...pageMeta({
-          title: b ? (b.seoTitle ?? `${b.title} | Kamil Jan`) : "Blog | Kamil Jan",
+          title: p ? searchTitle(p, lang) : "Blog | Kamil Jan",
           description: b?.description ?? "",
           url,
           locale: OG_LOCALE[lang],
-          ...(p ? { image: `https://kamiljan.com${shareImage(p.slug)}`, imageAlt: b?.title } : {}),
+          ...(p ? { image: SITE + shareImage(p.slug), imageAlt: b?.title } : {}),
         }),
         { property: "og:type", content: "article" },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: p
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                headline: b?.title,
-                description: b?.description,
-                datePublished: p.date,
-                author: {
-                  "@type": "Person",
-                  name: "Kamil Jan Włodarczyk",
-                  url: "https://kamiljan.com",
-                },
-                mainEntityOfPage: url,
-                ...(p.external ? { isBasedOn: p.external.url } : {}),
-              }),
-            },
-          ]
-        : [],
+      scripts: p ? [{ type: "application/ld+json", children: ldJson(blogPostingLd(p, lang)) }] : [],
     };
   },
   component: PostPage,
@@ -83,6 +65,7 @@ const COPY: Record<
     readOn: string;
     readNote: string;
     enlarge: string;
+    related: string;
   }
 > = {
   pl: {
@@ -93,6 +76,7 @@ const COPY: Record<
     readOn: "Czytaj cały artykuł na",
     readNote: "Otworzy się w nowej karcie.",
     enlarge: "Otwórz obrazek w pełnym rozmiarze",
+    related: "Czytaj też",
   },
   en: {
     back: "All posts",
@@ -102,6 +86,7 @@ const COPY: Record<
     readOn: "Read the full article (in Polish) on",
     readNote: "Opens in a new tab.",
     enlarge: "Open the picture at full size",
+    related: "Read also",
   },
 };
 
@@ -234,8 +219,27 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
   }
 }
 
+/** Posts on a close subject, linked from both sides (relatedLinks in blog.server.ts). */
+function ReadAlso({ posts, lang }: { posts: readonly PostLink[]; lang: Lang }) {
+  if (posts.length === 0) return null;
+  return (
+    <nav className="post-related" aria-labelledby="post-related">
+      <h2 id="post-related">{COPY[lang].related}</h2>
+      <ul>
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link to="/blog/$slug" params={{ slug: p.slug }}>
+              {p.title[lang]}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function PostPage() {
-  const { post, filmOut: outAtLoad } = Route.useLoaderData();
+  const { post, related, filmOut: outAtLoad } = Route.useLoaderData();
   const filmOut = useFreeFilmOut(outAtLoad);
   const [lang] = usePageLang();
   const b = post.body[lang];
@@ -244,7 +248,8 @@ function PostPage() {
   return (
     <FilmOut value={filmOut}>
       <div className="svc-page post-page">
-        <article className="post">
+        {/* a new article per post: "Read also" goes from post to post, and a film started in one must not start in the next */}
+        <article className="post" key={post.slug}>
           <Link to="/blog" className="post-back">
             ← {c.back}
           </Link>
@@ -273,6 +278,7 @@ function PostPage() {
             ))}
           </div>
           {post.external && <ExternalRead {...post.external} lang={lang} />}
+          <ReadAlso posts={related} lang={lang} />
           <aside className="post-cta">
             <p>{c.cta}</p>
             <Link to="/kontakt" className="btn-primary">

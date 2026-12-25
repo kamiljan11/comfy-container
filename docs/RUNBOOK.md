@@ -107,6 +107,13 @@
 - **Akapit z filmem sie nie pokazuje, choc film juz jest:** serwer pyta YouTube najwyzej co 5 minut; w logach Vercel szukaj `[blog] YouTube did not say whether a film is public`. Film na stale publiczny: usun `film` z akapitu, wtedy stoi bez pytania.
 - **Wycofanie wpisu:** `date` na daleki dzien i deploy (adres wraca do 404), albo usuniecie z `POSTS`.
 
+## Blog i /sitemap.xml (ADR 0025)
+
+- Czerwony test „Blog post … may not be published”: komunikat wymienia brakujacy krok; procedura w `docs/BLOG.md`.
+- `/sitemap.xml` to trasa serwera (`src/routes/sitemap[.]xml.ts`), nie plik w `public/`. Po deployu:
+  `curl -sI https://kamiljan.com/sitemap.xml` ma dac 200 i `application/xml`. Cofniecie: w Vercel „Promote” poprzedniego deployu.
+- Nowa strona, ktora nie jest wpisem: dopisz ja w `src/data/sitePages.ts`.
+
 ## Fakty czatu (ADR 0016)
 
 Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:

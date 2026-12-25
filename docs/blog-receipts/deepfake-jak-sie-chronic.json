@@ -1,0 +1,320 @@
+{
+  "started": "2026-12-24",
+  "slug": "deepfake-jak-sie-chronic",
+  "phrase": "deepfake jak się chronić",
+  "intent": "has seen or heard of false films made with AI and wants to know what to do today so as not to be cheated",
+  "by": "Claude Opus 5.6, session blog gate",
+  "overlap": {
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "date": "2026-12-25",
+    "against": [
+      {
+        "name": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+        "words": 3355,
+        "share": 0.073
+      }
+    ]
+  },
+  "facts": [
+    {
+      "quote": "namówił kobietę do wpłaty 50 tys. zł",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "a woman in Biskupiec (Warmia) paid 50 thousand zł after a video call with a man in a police uniform",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "20 listopada 2026 r., po ostrzeżeniach przed atakiem z powietrza",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "on 20 November 2026 people in Podkarpacie and Lubelszczyzna got warnings, also of a threat from the air",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "We wrześniu 2026 r. 58-letnia kobieta",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "in September 2026 a 58-year-old woman reported it at the police station in Biskupiec",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "wypłaciła 50 tys. zł i wpłaciła je w bitomacie",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "she took 50 thousand zł out of the bank and paid it into a cryptocurrency machine",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "bezpieczeństwie w internecie, za 2025 r. nazywa AI „mnożnikiem siły”",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "the government report for 2025 calls AI a multiplier of the attackers' strength",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "klika 54 proc. odbiorców, 4,5 raza więcej",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "by Microsoft 54% of recipients click an automatically prepared phishing message, 4.5 times more than an ordinary one",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Podejrzany SMS prześlij na numer 8080",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "8080 is the free number of CERT Polska, the team that reacts to threats in the network",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "bank widzi wtedy, że nie wolno dać nikomu kredytu",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "banks, credit unions, notaries and phone operators have to check the lock, so nobody should get a loan on that PESEL",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "poprosił właściciela bitomatu o zablokowanie pieniędzy",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "a police officer asked the operator of the machine to block the money and the fraudsters got nothing",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "a 58-year-old woman had a video call",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "the same case: 58 years old, 50 thousand zł",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "Forward a suspicious text message to 8080",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "8080 is the free number of CERT Polska",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "talked a woman into paying 50,000 PLN",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "the same case: 50 thousand zł",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "She paid 50,000 PLN",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "50 thousand zł paid into a cryptocurrency machine",
+      "read": "2026-12-24",
+      "status": 200
+    },
+    {
+      "quote": "In November 2026, after warnings of an attack from the air",
+      "source": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
+      "says": "warnings on 20 November 2026, then deepfakes of two ministers",
+      "read": "2026-12-24",
+      "status": 200
+    }
+  ],
+  "language": {
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "date": "2026-12-25",
+    "pl": {
+      "tells": {
+        "lt_spelling": 5
+      },
+      "kept": {
+        "lt_spelling": "deepfake is the subject of the post, explained at first use"
+      }
+    },
+    "en": {
+      "tells": {},
+      "kept": {}
+    }
+  },
+  "readers": {
+    "pl": {
+      "by": "fresh Claude Sonnet agent without background, third reading",
+      "date": "2026-12-24",
+      "parts": [
+        "d41badfa9a:9",
+        "b94aa64ddb:6",
+        "b36642cc6c:5",
+        "79c3fdf261:1",
+        "2ea0c52ec7:6",
+        "550e9b7ed1:21",
+        "e0cb3481de:1",
+        "03fec50c41:3",
+        "56062f9eaf:29",
+        "3fc23d5408:6",
+        "58da56fbd5:26",
+        "551a41dc74:18",
+        "85a414b93a:9",
+        "d6e864eb4f:4",
+        "c4b3db459e:13",
+        "af24b76e6f:15",
+        "399c68d5f4:5",
+        "ae62f026e9:17",
+        "427cf42037:11",
+        "c719fe9624:5",
+        "78f8e135dd:9",
+        "04585b6d66:15",
+        "a9301e157e:10",
+        "860d97de0a:8",
+        "359c2bdb06:5",
+        "3f2a7c81cb:4",
+        "949c32b503:10",
+        "74166a2820:8",
+        "a6d07a223c:12",
+        "0a280d3a61:7",
+        "c39de819e6:20",
+        "260c13bc48:11",
+        "ed085cdbd5:9",
+        "85f55d6833:13",
+        "e9dbadd3f7:6",
+        "8c63e3dc43:10",
+        "05b67185b6:15",
+        "71d4401dc8:6",
+        "2b41c0a80d:20",
+        "eb93012bf7:2",
+        "7be7e578cb:13"
+      ],
+      "understood": "The article says criminals use AI to fake people's faces and voices and to write convincing scam messages, with examples of fake ministers and a fake policeman who got a woman to pay in 50,000 zł. Afterwards I could block my PESEL in mObywatel, forward suspicious texts to 8080, hang up and call back on an official number, turn on two-step verification and back up my files.",
+      "takeaway": "AI can fake a face and voice convincingly enough to steal money, so hang up and call back yourself, block your PESEL and turn on two-step verification.",
+      "terms": [
+        {
+          "term": "Deepfake'i",
+          "why": "in the headline and intro, what a deepfake is comes only further down",
+          "explained": "czyli fałszywe filmy, w których AI podrabia czyjąś twarz i głos"
+        },
+        {
+          "term": "AI",
+          "why": "it first appears in the headline and intro, and the full name comes only in a later paragraph",
+          "explained": "sztuczna inteligencja (w skrócie AI)"
+        }
+      ],
+      "stops": [
+        {
+          "quote": "Po alarmie na Podkarpaciu krążyły deepfake'i z ministrami",
+          "why": "I did not know what alarm this was, and the air attack warnings are mentioned only later",
+          "answer": "stays: a summary of 155 characters, the first paragraph says it"
+        },
+        {
+          "quote": "Rozłącz się i oddzwoń na numer ze strony banku albo policji.",
+          "why": "it does not say when to do this, as no kind of phone call is mentioned just before",
+          "answer": "added when: somebody asks for money on a call"
+        },
+        {
+          "quote": "Literówki już nie zdradzają oszusta.",
+          "why": "nothing before it mentions typos, and the click figures do not by themselves show this",
+          "answer": "stays: the reasons and the new signs are in the full article"
+        },
+        {
+          "quote": "Według policji nagranie było deepfakiem.",
+          "why": "she had a video call, so I was unsure which recording is meant or whether the caller was live",
+          "answer": "stays: these are the words of the police"
+        },
+        {
+          "quote": "klika 54 proc. odbiorców, 4,5 raza więcej niż w zwykłą",
+          "why": "I doubted such a high figure, and no study or conditions are given",
+          "answer": "stays: the source is named, the figure was read again on 2026-12-24"
+        },
+        {
+          "quote": "bank widzi wtedy, że nie wolno dać nikomu kredytu na Twoje dane",
+          "why": "I wondered whether this also stops me from getting a loan and how to undo it",
+          "answer": "stays: how to undo it is in the full article"
+        },
+        {
+          "quote": "Trzy poziomy ochrony.",
+          "why": "it stands alone in the intro, and I did not know what the levels were until the end",
+          "answer": "stays: a summary, the last paragraph names them"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "jak zastrzec PESEL w mObywatelu i jak cofnąć zastrzeżenie",
+          "answer": "step by step in the full article it links to"
+        },
+        {
+          "phrase": "jak rozpoznać deepfake podczas wideorozmowy",
+          "answer": "a post for later; the dictionary entry is linked"
+        },
+        {
+          "phrase": "jak włączyć weryfikację dwuetapową na poczcie",
+          "answer": "step by step in the full article it links to"
+        }
+      ]
+    },
+    "en": {
+      "by": "fresh Claude Sonnet agent without background, fourth reading",
+      "date": "2026-12-24",
+      "parts": [
+        "af87f33d27:10",
+        "a8945ae064:7",
+        "2ce7b1a583:5",
+        "f91c87c1df:30",
+        "06537596e3:9",
+        "74a8982ba2:5",
+        "48149f9973:34",
+        "84f49864d0:11",
+        "fae35b23b2:22",
+        "1ed255964d:6",
+        "f1573baf56:11",
+        "b3695043c7:27",
+        "40e673cf63:20",
+        "36f8f23a84:24",
+        "5847b836ef:7",
+        "1d66a924bd:20",
+        "d564bbebe2:15",
+        "865721997f:17",
+        "ff48e1a578:13",
+        "af280cc618:21",
+        "ef7333e316:26"
+      ],
+      "understood": "Scammers and others use AI to make fake videos of real-looking people, such as two Polish ministers and a police officer, and one woman paid 50,000 PLN after such a video call but the money was blocked in time. If I lived in Poland, I could lock my PESEL in the mObywatel app, forward suspicious text messages to 8080, and hang up and call back on an official number when asked for money.",
+      "takeaway": "Videos and video calls can be faked with AI, so when someone asks for money, hang up and call the bank or police yourself on the number from their website.",
+      "terms": [],
+      "stops": [
+        {
+          "quote": "asked the owner of the machine to block the money",
+          "why": "I doubted that money paid into cryptocurrency can be stopped like this, and it does not say whether she got it back.",
+          "answer": "stays: this is what the police said happened, told in the full article"
+        },
+        {
+          "quote": "films of two Polish ministers spread online",
+          "why": "It does not say what the fake ministers said or wanted, so I could not tell how this was a danger to me.",
+          "answer": "stays: a teaser, the full article tells it"
+        },
+        {
+          "quote": "A bank then sees that nobody may get a loan",
+          "why": "I was not sure whether this stops only loans, and it does not seem to protect against the video call scam described above.",
+          "answer": "stays: who has to check the lock is in the full article"
+        },
+        {
+          "quote": "In September a 58-year-old woman had a video call",
+          "why": "It comes after November 2026, so for a moment I did not know which September was meant.",
+          "answer": "stays: the same year, understood"
+        },
+        {
+          "quote": "half an hour at the computer, and steps to do with someone",
+          "why": "Two of the three levels are announced but nothing says what is in them.",
+          "answer": "stays: a teaser on purpose, the levels are in the full article"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "how to tell if a video call is a deepfake",
+          "answer": "a post for later; the dictionary entry is linked"
+        },
+        {
+          "phrase": "how to protect yourself from deepfake scams in my country",
+          "answer": "outside the subject: the teaser is about Poland and says so"
+        }
+      ]
+    }
+  },
+  "seal": {
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "by": "Claude Opus 5.6",
+    "date": "2026-12-25"
+  }
+}

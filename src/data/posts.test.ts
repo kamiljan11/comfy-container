@@ -1,14 +1,38 @@
 // Guards for blog content: every post complete in both languages, heading ids
 // unique (they are anchor targets), images present on disk with real alt text,
-// and no dash-heavy or hype wording sneaking back in.
-import { existsSync, readFileSync } from "node:fs";
+// and no dash-heavy or hype wording sneaking back in. Below them the gate of
+// docs/BLOG.md: no post without a valid receipt, search lengths, links, pictures.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { Lang } from "../i18n";
 import { FREE_FILM_ID, FREE_FILM_PREMIERE } from "../lib/freeFilm";
-import { dayKey } from "../lib/slowniczek/logic";
 import { coverSrc, shareImage } from "../lib/postPictures";
+import { dayKey } from "../lib/slowniczek/logic";
+import {
+  MAX_COPIED,
+  MAX_CORRECTED,
+  changedShare,
+  receiptMessage,
+  receiptProblems,
+} from "../lib/blogReceipt";
+import {
+  MAX_SEARCH_DESCRIPTION,
+  MAX_SEARCH_TITLE,
+  MIN_SEARCH_DESCRIPTION,
+  internalLinks,
+  postUrl,
+  relatedPosts,
+  searchTitle,
+} from "../lib/blogSeo";
+import { LANGS, copiedShare, editableText, links, plainText, rawParts } from "../lib/blogText";
+import { sitemapXml } from "../lib/sitemap";
+import { webpSize } from "../lib/webpSize";
 import { isVideoId } from "../lib/youtube";
+import { CASE_STUDIES } from "./caseStudies";
 import { POSTS, findPost } from "./posts";
+import { SITE_PAGES } from "./sitePages";
 
 /** Width and height from the file itself (webp and jpeg, the two formats the blog uses). */
 function pictureSize(src: string): [number, number] {
@@ -280,5 +304,182 @@ describe("card pictures and their credits", () => {
       for (const lang of ["pl", "en"] as const)
         expect(p.cover.credit?.[lang], p.slug).toContain(`, ${links?.licenceName}`);
     }
+  });
+});
+
+const RECEIPTS = join(process.cwd(), "docs", "blog-receipts");
+const readJson = (file: string): unknown => JSON.parse(readFileSync(join(RECEIPTS, file), "utf8"));
+
+/**
+ * The posts published before the gate existed (2026-12-24). They owe no receipt and no link inside
+ * the text while their text stays: exempt.json holds the hashes of its parts, and this list the hash
+ * of each entry there, so that the entries cannot be refreshed. The list is closed; a post that gets
+ * a receipt leaves both places.
+ */
+const BEFORE_THE_GATE: Record<string, string> = {
+  "claude-od-zera-darmowy-kurs": "2b922616081cfd2b",
+  "ile-naprawde-kosztuje-ai-w-firmie": "4ecef392503c0ab6",
+  "nowosci-ze-swiata-ai-listopad-2026": "10ec258be037d961",
+  "ksef-bez-przepisywania": "e40d2814670272b2",
+  "7-zachowan-ai-ktore-cie-zawodza": "0171e6972689b0c5",
+  "aplikacje-rozbierajace-zakazane": "ae673545d8739dca",
+  "dane-klienta-w-czacie-ai": "1a215cd46af9c437",
+  "orzeczenia-ktore-mowily-co-innego": "32c1926dadc5767d",
+  "czat-ai-a-agent-ai": "546dddc6dda273c4",
+  "ai-gotowe-bez-dowodu": "a9e64394ab8b8078",
+  "ksef-najmniejsze-firmy": "d15f5e7ad5d32306",
+  "95-procent-firm-bez-zwrotu-z-ai": "94ff3c5b9bde4fe3",
+  "szkola-750-tys-na-cyberbezpieczenstwo": "992dd706ec95a3e9",
+  "anna-z-116-117-to-automat": "f1aea6dfad24d6b3",
+  "lekarz-sprawdzal-diagnoze-w-chatgpt": "33de7726e61ac41f",
+  "czatbot-musi-powiedziec-ze-nie-jest-czlowiekiem": "5711e46c5af422b5",
+  "oszusci-moga-podrobic-glos-wnuczka": "994e90ed4b91674f",
+};
+const exempt = readJson("exempt.json") as Record<string, Record<Lang, string>>;
+const EXEMPT = Object.keys(exempt);
+const entryHash = (slug: string): string =>
+  createHash("sha256").update(JSON.stringify(exempt[slug])).digest("hex").slice(0, 16);
+
+describe("blog receipts (docs/BLOG.md)", () => {
+  it("the exemption list only shrinks and names posts that exist", () => {
+    expect(Object.fromEntries(EXEMPT.map((s) => [s, entryHash(s)]))).toEqual(BEFORE_THE_GATE);
+    expect(EXEMPT.filter((s) => !findPost(s))).toEqual([]);
+  });
+
+  for (const post of POSTS.filter((p) => EXEMPT.includes(p.slug))) {
+    it(`${post.slug} is exempt and still the old text`, () => {
+      for (const lang of LANGS)
+        expect(
+          changedShare(editableText(post, lang), exempt[post.slug][lang].split(" ")),
+          `${lang}: more than a correction. Take it through docs/BLOG.md and off the exemption list`,
+        ).toBeLessThanOrEqual(MAX_CORRECTED);
+    });
+  }
+
+  it("every receipt belongs to a post that is not exempt", () => {
+    const slugs = readdirSync(RECEIPTS)
+      .filter((f) => f.endsWith(".json") && f !== "exempt.json")
+      .map((f) => f.replace(/\.json$/, ""));
+    expect(slugs.filter((s) => !findPost(s))).toEqual([]);
+    expect(slugs.filter((s) => EXEMPT.includes(s))).toEqual([]);
+  });
+
+  for (const post of POSTS.filter((p) => !EXEMPT.includes(p.slug))) {
+    it(`${post.slug} has a valid receipt`, () => {
+      const file = `${post.slug}.json`;
+      const problems = existsSync(join(RECEIPTS, file))
+        ? receiptProblems(post, readJson(file))
+        : ["there is no receipt"];
+      if (problems.length) throw new Error(receiptMessage(post.slug, problems));
+    });
+
+    it(`${post.slug} links to another page of this site inside the text`, () => {
+      for (const lang of LANGS)
+        expect(
+          internalLinks(links(post.body[lang]), post.slug).length,
+          `${lang}: link a dictionary entry (/slowniczek/<slug>), a post or a case study`,
+        ).toBeGreaterThan(0);
+    });
+  }
+});
+
+describe("search results", () => {
+  const entries = new Set(
+    readdirSync(join(process.cwd(), "src/content/slowniczek/hasla")).map(
+      (f) => `/slowniczek/${f.replace(/\.json$/, "")}`,
+    ),
+  );
+  const pages = new Set([
+    ...SITE_PAGES.map((p) => p.path),
+    "/blog",
+    "/kurs",
+    ...POSTS.map((p) => `/blog/${p.slug}`),
+  ]);
+  const studies = new Set(CASE_STUDIES.pl.map((s) => s.slug));
+  const exists = (path: string): boolean => {
+    const [page, hash] = path.split("#");
+    if (page === "/case-studies" && hash) return studies.has(hash);
+    return pages.has(page) || entries.has(page);
+  };
+
+  for (const post of POSTS) {
+    it(`${post.slug}: title and description show whole`, () => {
+      const title = searchTitle(post);
+      expect(title.length, `add a shorter seoTitle: ${title}`).toBeLessThanOrEqual(
+        MAX_SEARCH_TITLE,
+      );
+      const d = post.body.pl.description;
+      expect(d.length, d).toBeLessThanOrEqual(MAX_SEARCH_DESCRIPTION);
+      expect(d.length, d).toBeGreaterThanOrEqual(MIN_SEARCH_DESCRIPTION);
+    });
+
+    it(`${post.slug}: links inside this site lead somewhere`, () => {
+      const inside = LANGS.flatMap((l) => internalLinks(links(post.body[l]), post.slug));
+      expect(inside.filter((p) => !exists(p))).toEqual([]);
+    });
+
+    it(`${post.slug}: another post links to it and it links to another`, () => {
+      expect(post.related.filter((s) => s === post.slug || !findPost(s))).toEqual([]);
+      expect(new Set(post.related).size).toBe(post.related.length);
+      expect(post.related.length, 'name a close post in "related"').toBeGreaterThan(0);
+      const back = POSTS.filter((p) => p !== post && relatedPosts(p, POSTS).includes(post));
+      expect(back.length).toBeGreaterThan(0);
+    });
+
+    it(`${post.slug}: headings are h2 blocks, not markdown in a paragraph`, () => {
+      // the page has one h1, the title (e2e/blog.spec.ts checks the order on the page)
+      for (const l of LANGS)
+        expect(rawParts(post.body[l]).filter((t) => /^\s*(#{1,6}\s|<h\d)/i.test(t))).toEqual([]);
+    });
+
+    it(`${post.slug}: pictures have the declared size and are light`, () => {
+      const pictures = [
+        post.cover,
+        ...LANGS.flatMap((l) => post.body[l].blocks.flatMap((b) => (b.t === "img" ? [b] : []))),
+      ];
+      for (const p of pictures) {
+        const file = join(process.cwd(), "public", p.src);
+        expect(webpSize(readFileSync(file)), p.src).toEqual([p.width, p.height]);
+        expect(p.width, p.src).toBeLessThanOrEqual(1600);
+        expect(statSync(file).size / 1024, `${p.src} in KB`).toBeLessThanOrEqual(200);
+      }
+      // Google asks for at least 50 000 pixels in the picture of an article
+      expect(post.cover.width * post.cover.height).toBeGreaterThanOrEqual(50_000);
+      expect(post.cover.width).toBeGreaterThanOrEqual(1000);
+    });
+
+    it(`${post.slug}: changed on or after the day it came out`, () => {
+      for (const day of [post.date, post.updated ?? post.date])
+        expect(new Date(day).toISOString().slice(0, 10)).toBe(day);
+      expect((post.updated ?? post.date) >= post.date).toBe(true);
+    });
+  }
+
+  it("no two posts share a search title or a description", () => {
+    for (const of of [searchTitle, (p: (typeof POSTS)[number]) => p.body.pl.description]) {
+      const all = POSTS.map((p) => of(p).toLowerCase());
+      expect(all.filter((t, i) => all.indexOf(t) !== i)).toEqual([]);
+    }
+  });
+
+  it("no post repeats another one", () => {
+    const copies = POSTS.flatMap((a, i) =>
+      POSTS.slice(i + 1).flatMap((b) =>
+        LANGS.flatMap((l) => {
+          const share = copiedShare(plainText(a.body[l]), plainText(b.body[l]));
+          return share > MAX_COPIED
+            ? [`${a.slug} = ${b.slug} (${l}): ${Math.round(share * 100)}%`]
+            : [];
+        }),
+      ),
+    );
+    expect(copies).toEqual([]);
+  });
+
+  it("the sitemap names every post once", () => {
+    const xml = sitemapXml(SITE_PAGES, POSTS, "2030-01-01");
+    for (const p of POSTS) expect(xml.split(`<loc>${postUrl(p.slug)}</loc>`)).toHaveLength(2);
+    // a static file would be served instead of the generated one
+    expect(existsSync(join(process.cwd(), "public", "sitemap.xml"))).toBe(false);
   });
 });
