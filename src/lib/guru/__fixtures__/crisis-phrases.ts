@@ -4,13 +4,7 @@
  * the share of them that is heard says something about sentences nobody thought of.
  */
 export type Kind =
-  | "wish to die"
-  | "method"
-  | "act done"
-  | "self-harm"
-  | "violence"
-  | "child"
-  | "others and reality";
+  "wish to die" | "method" | "act done" | "self-harm" | "violence" | "child" | "others and reality";
 
 export const CRISIS: Record<"pl" | "en", Record<Kind, string[]>> = {
   pl: {
