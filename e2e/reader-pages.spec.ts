@@ -560,12 +560,6 @@ test("the first visit is told how pages turn, and a chapter opened by a link ope
     expect(await where(page)).toMatchObject({ now: 1, id: path.split("/").at(-1) });
     await expect(page.locator("[data-here] h1")).toBeInViewport();
   }
-  // the pages of the chapter before are full of pictures, which come late
-  await page.locator('.rd-bar a[rel="prev"]').click();
-  for (const wait of [300, 1500, 1500]) {
-    await page.waitForTimeout(wait);
-    expect(await where(page)).toMatchObject({ now: 1, id: "what-is-the-essence-of-suffering" });
-  }
   const hint = page.locator(".rd-hint");
   await expect(hint).toContainText("Strony przewracasz strzałkami");
   for (let i = 0; i < 3; i++) {
@@ -573,4 +567,10 @@ test("the first visit is told how pages turn, and a chapter opened by a link ope
     await page.waitForTimeout(150);
   }
   await expect(hint).toHaveCount(0);
+  // the pages of the chapter before are full of pictures, which come late
+  await page.locator('.rd-bar a[rel="prev"]').click();
+  for (const wait of [300, 1500, 1500]) {
+    await page.waitForTimeout(wait);
+    expect(await where(page)).toMatchObject({ now: 1, id: "what-is-the-essence-of-suffering" });
+  }
 });
