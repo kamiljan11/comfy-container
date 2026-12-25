@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
 import shelfCss from "../components/books/shelf.css?url";
+import { GuruCall } from "../components/books/guru/GuruCall";
 import { FlowWaves } from "../components/FlowWaves";
 import { usePageLang } from "../hooks/usePageLang";
 import { ssrLangFor } from "../hooks/useLang";
@@ -125,6 +126,7 @@ function BooksPage() {
           ))}
           <p className="shelf-size shelf-devices">{c.devices}</p>
         </div>
+        <GuruCall lang={lang} />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}

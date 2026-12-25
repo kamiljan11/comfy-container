@@ -1,11 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  chosenModel,
-  forgetMisses,
-  PAUSE_MS,
-  STORE_TIME_LIMIT_MS,
-  withChosenModel,
-} from "./chatModel";
+import { chosenModel, forgetMisses, PAUSE_MS, withChosenModel } from "./chatModel";
+import { STORE_TIME_LIMIT_MS } from "./configStore";
 import { MODEL } from "./model";
 
 const STORE = "https://global-config.vercel.com/ecfg_test?token=read-token";

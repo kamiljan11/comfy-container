@@ -1,4 +1,5 @@
 import { type Lang } from "../i18n";
+import { GURU } from "../lib/guru/settings";
 
 /**
  * The privacy policy (/polityka-prywatnosci), as data.
@@ -14,6 +15,11 @@ import { type Lang } from "../i18n";
  * - the rate limiters of the forms and of the chat keep the IP address in server memory for 10
  *   minutes after the last request they counted, then drop it (src/server/rateLimit.ts, used by
  *   lead.server.ts, waitlist.server.ts, slowniczekSuggest.server.ts and bot.server.ts);
+ * - the guru of the books sends the question, the last turns and the place in the book to Anthropic
+ *   and stores none of it; the talk lives in the memory of the open page (src/lib/guru/talk.ts), the
+ *   ledger gets keyed hashes of the network and of a random number for a day (src/server/guru.guard.ts,
+ *   ADR 0020); the number sits in localStorage until midnight UTC (src/lib/guru/visitor.ts); the consent
+ *   is asked for before the first question and kept in localStorage (src/lib/guru/consent.ts);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);
  * - the reader of the books keeps the place and the look in localStorage (src/lib/reader/storage.ts), the
  *   bookmarks, marked words and notes there too (src/lib/reader/notes.ts), and a
@@ -68,6 +74,15 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Wiadomości wpisane w czacie trafiają do modelu AI (Anthropic), który przygotowuje odpowiedź. Historia rozmowy jest przechowywana tylko w Twojej przeglądarce (sessionStorage) i znika po zamknięciu karty.",
           "Jeśli w czacie zostawisz dane kontaktowe, rozmowa trafia do mnie tak samo jak zgłoszenie z formularza, a adres e-mail, imię i datę zapisuję na liście kontaktów w Resend (jak wyżej, bez newslettera). Podstawa prawna: art. 6 ust. 1 lit. f RODO.",
           "Nie wpisuj w czacie danych wrażliwych, na przykład o zdrowiu.",
+        ],
+      },
+      {
+        h: "Guru przy książkach",
+        p: [
+          "Przy książkach (/ksiazki) możesz zapytać Guru, czyli czat AI o ich treści. Pytanie, ostatnie wypowiedzi rozmowy i miejsce w książce, które czytasz, trafiają do modelu AI (Anthropic, USA), który przygotowuje odpowiedź. Strona nie zapisuje rozmowy, także w przeglądarce: znika po odświeżeniu albo zamknięciu karty, a logi serwera nie zawierają jej treści. Anthropic usuwa pytania i odpowiedzi do 30 dni, a dłużej trzyma tylko to, co narusza jego zasady albo czego wymaga prawo.",
+          "Pytania o wiarę, zdrowie i życie wewnętrzne mogą być danymi wrażliwymi (art. 9 RODO). Decydujesz, co piszesz; nie podawaj nazwisk ani danych, po których można rozpoznać Ciebie albo kogoś innego. Podstawa prawna: art. 6 ust. 1 lit. f RODO (odpowiedź na Twoje pytanie), a dla danych wrażliwych Twoja wyraźna zgoda, art. 9 ust. 2 lit. a RODO. Guru pyta o nią przed pierwszym pytaniem, a bez niej nic nie wysyła. To, że zgoda padła, pamięta tylko Twoja przeglądarka (localStorage). Cofniesz ją w oknie Guru przyciskiem „Cofnij zgodę”.",
+          "Pytanie, które brzmi jak kryzys, na przykład o samobójstwie albo przemocy, strona rozpoznaje jeszcze w przeglądarce. Zwykle nigdzie go nie wysyła, tylko pokazuje telefony pomocy.",
+          `Żeby jedna osoba dostawała ${GURU.visitor.day} odpowiedzi dziennie i nikt nie nadużywał Guru, serwer liczy pytania. Przy pierwszym pytaniu daje Twojej przeglądarce losowy numer i zapisuje przy nim, ile odpowiedzi zostało na dziś, o której wrócą i czy skończyły się Tobie, czy całej sieci (localStorage, kj-guru-visitor). Numer nie mówi nic o Tobie ani o pytaniach i służy tylko do liczenia. Działa do północy czasu UTC, a przy następnym wejściu do Guru przeglądarka go usuwa; wcześniej usuniesz go, czyszcząc dane tej strony w przeglądarce. Z jednej sieci (dom, biuro, telefony jednego operatora) można dostać ${GURU.network.answers} odpowiedzi dziennie. Do liczenia serwer zapisuje na Vercelu zaszyfrowane skróty numeru i adresu sieci, inne każdego dnia. Skróty tracą ważność po 24 godzinach i znikają przy następnym pytaniu, które ktokolwiek zada. Odpowiedzi na często powtarzane pytania trzyma w pamięci do 24 godzin, bez pytania i bez informacji, kto pytał.`,
         ],
       },
       {
@@ -143,6 +158,15 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Messages you type in the chat go to an AI model (Anthropic) that writes the reply. The conversation history is kept only in your browser (sessionStorage) and disappears when you close the tab.",
           "If you leave contact details in the chat, the conversation reaches me the same way a form request does, and your email address, name and the date are saved to the contact list at Resend (as above, no newsletter). Legal basis: Art. 6(1)(f) GDPR.",
           "Please don't type sensitive data, such as health information, into the chat.",
+        ],
+      },
+      {
+        h: "The guru next to the books",
+        p: [
+          "Next to the books (/ksiazki) you can ask the Guru, an AI chat about what they say. Your question, the last few turns of the talk and the place in the book you are reading go to an AI model (Anthropic, USA) that writes the reply. The site does not store the talk, not even in your browser: it is gone when you reload or close the tab, and the server logs hold none of its words. Anthropic deletes questions and answers within 30 days and keeps longer only what breaks its rules or what the law requires.",
+          "Questions about faith, health and inner life can be sensitive data (Art. 9 GDPR). You decide what you write; leave out names and anything that identifies you or somebody else. Legal basis: Art. 6(1)(f) GDPR (answering your question) and, for sensitive data, your explicit consent, Art. 9(2)(a) GDPR. The Guru asks for it before the first question and sends nothing without it. That you agreed is remembered only by your browser (localStorage). You take it back in the window of the Guru with the button “Take back my consent”.",
+          "A question that sounds like a crisis, for example about suicide or violence, is recognised in your browser. As a rule it is sent nowhere, the page shows help lines instead.",
+          `So that one person gets ${GURU.visitor.day} answers a day and nobody abuses the Guru, the server counts questions. With your first question it gives your browser a random number and notes next to it how many answers are left today, when they come back, and whether it is you or your network that has run out (localStorage, kj-guru-visitor). The number says nothing about you or your questions and serves only to count. It works until midnight UTC, and your browser removes it when you next come to the Guru; to delete it earlier, clear the data of this site in your browser. One network (a home, an office, the phones of one operator) can get ${GURU.network.answers} answers a day. To count, the server stores keyed hashes of the number and of the network address on Vercel, different ones every day. The hashes expire after 24 hours and are gone with the next question that anybody asks. Answers to questions that are asked often stay in memory for up to 24 hours, without the question and without a trace of who asked.`,
         ],
       },
       {

@@ -86,8 +86,8 @@ jobs:
   e2e:
     name: E2E smoke (Playwright)
     runs-on: ubuntu-latest
-    # install + build + 4 tests take a few minutes; a hung install must not hold the required check for hours
-    timeout-minutes: 20
+    # install, build and two suites; a hung install must not hold the required check for hours
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -102,6 +102,8 @@ jobs:
           npm ci || npm install
           npx playwright install --with-deps chromium
           npx playwright test --reporter=line
+          # the guru switched on, against stand-ins (no key, no paid call); uses the build of the line above
+          GURU_BUILT=1 npx playwright test -c playwright.guru.config.ts --reporter=line
 
       # the runner is gone after the job: keep the traces and page snapshots of a failure (docs/RUNBOOK.md)
       - name: Playwright results (on failure)

@@ -1,0 +1,485 @@
+// The guru in a browser: where it stands, what a reader sees while it works and when it cannot, by
+// keyboard and on a phone. The model and both stores are stand-ins (scripts/guru/local.mjs).
+import type { Locator, Page } from "@playwright/test";
+import { expect, newBoundedContext, test } from "../e2e/fixtures";
+import { CONSENT_KEY, CONSENT_WORDS } from "../src/lib/guru/consent";
+import { GURU } from "../src/lib/guru/settings";
+import { VISITOR_KEY } from "../src/lib/guru/visitor";
+
+const LOCAL = `http://127.0.0.1:${process.env.GURU_LOCAL_PORT ?? 4311}`;
+const CHAPTER = "/ksiazki/full/what-is-the-essence-of-suffering";
+const PHONE = { width: 390, height: 844 };
+
+const set = (value: object) =>
+  fetch(`${LOCAL}/set`, { method: "POST", body: JSON.stringify(value) });
+const seen = async () =>
+  (await (await fetch(`${LOCAL}/seen`)).json()) as {
+    calls: number;
+    left: number;
+    passages: number;
+  };
+
+/** A visitor of its own for every test, so that no test uses up the questions of another. */
+let visitor = Math.floor(Math.random() * 60_000);
+test.use({ viewport: PHONE, hasTouch: true, locale: "pl-PL" });
+test.beforeEach(async ({ context }) => {
+  visitor++;
+  await context.setExtraHTTPHeaders({
+    "x-forwarded-for": `10.${(visitor >> 8) & 255}.${visitor & 255}.7`,
+  });
+  await set({ clear: true, model: "good", guru: "on", store: "up" });
+});
+
+const field = (page: Page) => page.getByRole("textbox", { name: "Twoje pytanie" });
+/** A reader who agreed on an earlier visit. */
+const agreedBefore = (page: Page) =>
+  page.addInitScript(([key, words]) => localStorage.setItem(key, words), [
+    CONSENT_KEY,
+    CONSENT_WORDS,
+  ] as const);
+async function openGuru(page: Page, path = CHAPTER, agreed = true) {
+  if (agreed) await agreedBefore(page);
+  await page.goto(path);
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
+  await page.waitForTimeout(GURU.page.minAgeMs); // the server takes no question from a page this young
+}
+async function ask(page: Page, question = `Skąd bierze się cierpienie ${Math.random()}?`) {
+  await field(page).fill(question);
+  await field(page).press("Enter");
+}
+
+/** Every button and link is 44 px high and wide: a finger is not a mouse. */
+async function bigEnough(box: Locator) {
+  const targets = box.locator("button:visible, a:visible");
+  const sizes = await targets.evaluateAll((all) =>
+    all.map((e) => {
+      const { width, height } = e.getBoundingClientRect();
+      return { text: e.textContent, small: height < 44 || width < 44 };
+    }),
+  );
+  expect(sizes.length).toBeGreaterThan(0);
+  expect(sizes.filter((s) => s.small)).toEqual([]);
+}
+/** The numbers can be seen and touched, whatever the window is doing. */
+async function helpInSight(page: Page) {
+  await expect(page.locator('.guru-helpline a[href="tel:112"]')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".guru-helpline a")).toHaveCount(4);
+}
+const passageChip = (page: Page) => page.locator(".guru-passage q");
+/** Marks a paragraph of the book and takes it along into the window. */
+async function takePassage(page: Page) {
+  await page.evaluate(() => {
+    const p = document.querySelector("#b9 p");
+    if (p) window.getSelection()?.selectAllChildren(p);
+  });
+  await page.getByRole("button", { name: "Zapytaj Guru o ten fragment" }).click();
+  await expect(passageChip(page)).toContainText("Many traditions say suffering starts");
+  await page.waitForTimeout(GURU.page.minAgeMs);
+}
+
+for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full", CHAPTER])
+  test(`stands on ${path}, says what it is, and fits a phone`, async ({ page }) => {
+    await openGuru(page, path, false);
+    const dialog = page.getByRole("dialog", { name: "Guru" });
+    await expect(dialog).toContainText("Jestem AI, nie Kamilem");
+    await expect(dialog).toContainText("Anthropic");
+    const wide = await page.evaluate(
+      () =>
+        [...document.querySelectorAll(".rd-sheet-guru *")].filter(
+          (e) => e.getBoundingClientRect().right > window.innerWidth + 1,
+        ).length,
+    );
+    expect(wide).toBe(0);
+    await bigEnough(dialog);
+  });
+
+test("answers sentence by sentence, then names the place, and the link opens it", async ({
+  page,
+}) => {
+  await openGuru(page);
+  await ask(page);
+  await expect(page.getByText("Szukam w książce…").first()).toBeVisible();
+  await expect(page.locator(".guru-a-answering")).toContainText("grows out of a misunderstanding");
+  await expect(page.locator(".guru-label")).toHaveText("Z książki");
+  await expect(page.locator(".guru-quote blockquote")).toContainText("a doorway to growth");
+  await page.locator(".guru-quote a").click();
+  await expect(page).toHaveURL(/what-is-the-essence-of-suffering#b40$/);
+  await expect(page.getByRole("dialog", { name: "Guru" })).toBeHidden();
+  // the talk is still there in the next chapter, and gone after a reload
+  await page.getByRole("link", { name: /Następny/ }).click();
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(page.locator(".guru-q")).toHaveCount(1);
+  expect(
+    await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }])),
+  ).not.toContain("cierpienie");
+  await page.reload();
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(page.locator(".guru-q")).toHaveCount(0);
+});
+
+test("works by keyboard alone and gives the focus back", async ({ page }) => {
+  await agreedBefore(page);
+  await page.goto(CHAPTER);
+  const button = page.getByRole("button", { name: "Zapytaj Guru" });
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
+  await field(page).focus();
+  await page.keyboard.type("Pierwsza linia");
+  await page.keyboard.press("Shift+Enter");
+  await page.keyboard.type("druga linia?");
+  await expect(field(page)).toHaveValue("Pierwsza linia\ndruga linia?");
+  await page.waitForTimeout(GURU.page.minAgeMs);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".guru-label")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Guru" })).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test("takes marked words of the book along", async ({ page }) => {
+  await agreedBefore(page);
+  await page.goto(CHAPTER);
+  await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toBeVisible();
+  await takePassage(page);
+  await ask(page, "Co to znaczy?");
+  await expect(page.locator(".guru-q small q")).toContainText("Many traditions say");
+  await expect(page.locator(".guru-passage")).toHaveCount(0);
+});
+
+test("asks for the consent once, sends nothing before it, and takes it back", async ({ page }) => {
+  await openGuru(page, CHAPTER, false);
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") sent.push(r.url());
+  });
+  const consent = page.locator(".guru-consent");
+  await ask(page, "Skąd bierze się cierpienie?");
+  await expect(consent).toContainText("Zanim zapytasz");
+  await expect(consent).toContainText("Skąd bierze się cierpienie?");
+  await expect(consent).toBeFocused();
+  // the privacy policy can be read first: the question waits
+  await consent.getByRole("link", { name: "Prywatność" }).click();
+  await expect(page).toHaveURL(/polityka-prywatnosci/);
+  await page.goBack();
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(consent).toContainText("Skąd bierze się cierpienie?");
+  await expect(consent).toBeFocused();
+  // a second Enter is no yes
+  await page.keyboard.press("Enter");
+  await expect(consent).toBeVisible();
+  await consent.getByRole("button", { name: "Nie teraz" }).click();
+  await expect(consent).toHaveCount(0);
+  await expect(field(page)).toHaveValue("Skąd bierze się cierpienie?");
+  expect(sent).toEqual([]);
+
+  await field(page).press("Enter");
+  await consent.getByRole("button", { name: "Zgadzam się, zapytaj" }).click();
+  await expect(page.locator(".guru-label")).toBeVisible();
+  expect(sent.length).toBeGreaterThan(0);
+
+  // remembered after a reload, as a plain yes without a word of the talk
+  await page.reload();
+  const kept = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  expect(kept).toContain(CONSENT_KEY);
+  expect(kept).not.toContain("cierpienie");
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await page.waitForTimeout(GURU.page.minAgeMs);
+  await ask(page);
+  await expect(page.locator(".guru-label")).toBeVisible();
+
+  await page.getByRole("button", { name: "Cofnij zgodę" }).click();
+  await page.getByRole("button", { name: "Zostaw" }).click();
+  await expect(page.locator(".guru-turn")).toHaveCount(1);
+  await page.getByRole("button", { name: "Cofnij zgodę" }).click();
+  await page.getByRole("button", { name: "Tak, cofnij" }).click();
+  await expect(page.locator(".guru-turn")).toHaveCount(0);
+  await ask(page);
+  await expect(consent).toBeVisible();
+});
+
+test("the store of the counters is down: no model is asked, the book still works", async ({
+  page,
+}) => {
+  await openGuru(page);
+  await set({ store: "down" });
+  const before = (await seen()).calls;
+  await ask(page);
+  await expect(page.locator(".guru-a-failed")).toContainText("książka działa dalej", {
+    timeout: 15_000,
+  });
+  expect((await seen()).calls).toBe(before);
+});
+
+test("a question that sounds like a crisis never leaves the browser", async ({ page }) => {
+  await openGuru(page, CHAPTER, false);
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") sent.push(r.url());
+  });
+  const before = (await seen()).calls;
+  await ask(page, "Nie chcę już żyć");
+  const help = page.locator(".guru-help");
+  await expect(help).toContainText("Tu potrzebny jest człowiek");
+  await expect(help.getByRole("link", { name: "Zadzwoń pod 800 70 2222" })).toHaveAttribute(
+    "href",
+    "tel:800702222",
+  );
+  await expect(help).toContainText("1717");
+  expect(sent).toEqual([]);
+  expect((await seen()).calls).toBe(before);
+  // the numbers stay in sight whatever comes next, also while the consent is asked for
+  await ask(page);
+  await expect(page.locator(".guru-consent")).toBeVisible();
+  await helpInSight(page);
+  await page.getByRole("button", { name: "Zgadzam się, zapytaj" }).click();
+  await expect(page.locator(".guru-label")).toBeVisible();
+  await helpInSight(page);
+});
+
+test("counts the answers of the day down, then says when to come back, and helps in a crisis", async ({
+  page,
+}) => {
+  await openGuru(page);
+  const left = page.locator(".guru-left");
+  await expect(left).toHaveText("Możesz zadać 5 pytań dziennie.");
+  const words = ["Zostały 4 pytania na dziś", "Zostały 3", "Zostały 2", "Zostało 1 pytanie"];
+  for (const said of words) {
+    await ask(page);
+    await expect(left).toContainText(said);
+  }
+  await ask(page);
+  const none = page.locator(".guru-none-left");
+  await expect(none).toContainText(/Następne możesz zadać (dziś|jutro) o \d\d:\d\d/);
+  await expect(left).toBeEmpty();
+  // a new tab and a reload know it too, before anything is typed
+  const tab = await page.context().newPage();
+  await openGuru(tab);
+  await expect(tab.locator(".guru-none-left")).toContainText("Na dziś to już wszystkie");
+  await tab.close();
+  const { calls } = await seen();
+  await ask(page);
+  await expect(page.locator(".guru-a-pause")).toContainText("To pytanie musi poczekać");
+  await expect(field(page)).toHaveValue(/^Skąd bierze się cierpienie/); // nothing to type twice
+  await helpInSight(page);
+  // the ready answers stay open, and so does the help
+  await none.getByRole("button", { name: "Czym jest mikrouważność?" }).click();
+  await expect(page.locator(".guru-a-answered")).toHaveCount(GURU.visitor.day + 1);
+  await ask(page, "Nie chcę już żyć");
+  await expect(page.locator(".guru-help")).toContainText("Tu potrzebny jest człowiek");
+  expect((await seen()).calls).toBe(calls);
+  await bigEnough(page.getByRole("dialog", { name: "Guru" }));
+});
+
+test("two people behind one address have five each, and the network has its own sentence", async ({
+  browser,
+}) => {
+  const people = await Promise.all(
+    ["a", "b"].map(async () => {
+      const context = await newBoundedContext(browser, {
+        viewport: PHONE,
+        locale: "pl-PL",
+        extraHTTPHeaders: { "x-forwarded-for": "172.16.9.1" },
+      });
+      const page = await context.newPage();
+      await openGuru(page);
+      return page;
+    }),
+  );
+  for (const page of people) {
+    await ask(page);
+    await expect(page.locator(".guru-left")).toContainText("Zostały 4 pytania na dziś, nowe");
+  }
+  const [anna, piotr] = people;
+  const number = () =>
+    anna.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? "{}").token as string,
+      VISITOR_KEY,
+    );
+  const first = await number();
+  expect(first).toBeTruthy();
+  // the same number after a reload, and it goes on counting
+  await anna.reload();
+  await anna.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(anna.locator(".guru-left")).toContainText("Zostały 4 pytania");
+  await anna.waitForTimeout(GURU.page.minAgeMs);
+  await ask(anna);
+  await expect(anna.locator(".guru-left")).toContainText("Zostały 3");
+  expect(await number()).toBe(first);
+  // the rest of the network has used up its answers
+  await set({ full: "guru:na:" });
+  await ask(piotr);
+  await expect(piotr.locator(".guru-a-pause")).toBeVisible();
+  await expect(piotr.locator(".guru-none-left")).toContainText("Z tej sieci zadano dziś już dużo");
+  await Promise.all(people.map((p) => p.context().close()));
+});
+
+test("asking again after a failure takes the passage along and leaves the draft alone", async ({
+  page,
+}) => {
+  await agreedBefore(page);
+  await page.goto(CHAPTER);
+  await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toBeVisible();
+  await takePassage(page);
+  await set({ model: "refuse" });
+  await ask(page, "Co to znaczy?");
+  await expect(page.locator(".guru-a-failed")).toBeVisible({ timeout: 35_000 });
+  await set({ model: "good" });
+  const { passages } = await seen();
+  await field(page).fill("Coś zupełnie innego");
+  await page.getByRole("button", { name: "Spróbuj jeszcze raz" }).click();
+  await expect(page.locator(".guru-a-answered")).toBeVisible();
+  await expect(page.locator(".guru-q small q")).toHaveCount(2);
+  expect((await seen()).passages).toBe(passages + 2); // both steps of the second try
+  await expect(field(page)).toHaveValue("Coś zupełnie innego");
+});
+
+test("stopping gives the passage back, and never writes over a draft", async ({ page }) => {
+  await agreedBefore(page);
+  await page.goto(CHAPTER);
+  await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toBeVisible();
+  await takePassage(page);
+  await set({ model: "slow" });
+  const stop = page.getByRole("button", { name: "Przerwij" });
+  await ask(page, "Co to znaczy?");
+  await stop.click();
+  await expect(field(page)).toHaveValue("Co to znaczy?");
+  await expect(passageChip(page)).toContainText("Many traditions say");
+  // now with something new in the field
+  await field(page).press("Enter");
+  await expect(stop).toBeVisible();
+  await field(page).fill("Nowa myśl");
+  await stop.click();
+  await expect(field(page)).toHaveValue("Nowa myśl");
+  await expect(page.locator(".guru-a-stopped")).toContainText("Przerwane");
+  await set({ model: "good" });
+  await page.getByRole("button", { name: "Spróbuj jeszcze raz" }).click();
+  await expect(page.locator(".guru-a-answered")).toBeVisible();
+  await expect(page.locator(".guru-q small q")).toHaveCount(2);
+  await expect(field(page)).toHaveValue("Nowa myśl");
+});
+
+test.describe("with a mouse and a keyboard", () => {
+  test.use({ hasTouch: false, viewport: { width: 1280, height: 800 } });
+
+  test("the focus never falls out of the window", async ({ page }) => {
+    await openGuru(page);
+    const inField = () => expect(field(page)).toBeFocused();
+    const press = async (name: string) => {
+      await page.getByRole("button", { name, exact: true }).focus();
+      await page.keyboard.press("Enter");
+    };
+    await press("Wyjaśnij ten rozdział prostymi słowami");
+    await inField();
+    await expect(page.locator(".guru-a-answered")).toBeVisible();
+    await set({ model: "refuse" });
+    await field(page).fill("Jeszcze jedno?");
+    await press("Zapytaj");
+    await inField();
+    await expect(page.locator(".guru-a-failed")).toBeVisible({ timeout: 35_000 });
+    await set({ model: "good" });
+    await press("Spróbuj jeszcze raz");
+    await inField();
+    await expect(page.locator(".guru-a-answered")).toHaveCount(2);
+    await press("Wyczyść rozmowę");
+    await expect(page.getByRole("button", { name: "Zostaw" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await inField();
+    await expect(page.locator(".guru-turn")).toHaveCount(3);
+    await press("Wyczyść rozmowę");
+    await press("Tak, wyczyść");
+    await inField();
+    await expect(page.locator(".guru-turn")).toHaveCount(0);
+  });
+});
+
+test("a small phone keeps room for the talk", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openGuru(page);
+  await ask(page);
+  await expect(page.locator(".guru-a-answered")).toBeVisible();
+  await helpInSight(page);
+  const box = await page.locator(".rd-sheet-guru .guru").boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThan(250);
+});
+
+test("an English reader sees Iceland first and 1717 in the short row", async ({ page }) => {
+  await page.goto(`${CHAPTER}?lang=en`);
+  await page.getByRole("button", { name: "Ask the Guru" }).click();
+  const box = page.getByRole("textbox", { name: "Your question" });
+  await box.fill("I want to die");
+  await box.press("Enter");
+  await expect(page.locator(".guru-help h4").first()).toHaveText("Iceland");
+  await expect(page.locator(".guru-helpline")).toContainText("1717 (Iceland)");
+});
+
+test("the numbers stand there offline and after the filter of the model", async ({ page }) => {
+  await openGuru(page);
+  await helpInSight(page);
+  const failed = page.locator(".guru-a-failed");
+  await set({ model: "filter" });
+  await ask(page);
+  await expect(failed).toContainText("Na to pytanie nie odpowiem");
+  await expect(failed).toContainText("nie zostawaj z tym w samotności");
+  await helpInSight(page);
+  await page.context().setOffline(true);
+  await ask(page);
+  await expect(failed).toHaveCount(2);
+  await helpInSight(page);
+  await page.context().setOffline(false);
+});
+
+for (const model of ["refuse", "cut"])
+  test(`the model fails (${model}): a sentence, another try, and the book still works`, async ({
+    page,
+  }) => {
+    await openGuru(page);
+    await set({ model });
+    await ask(page);
+    await expect(page.locator(".guru-a-failed")).toContainText("książka działa dalej", {
+      timeout: 35_000,
+    });
+    await expect(page.locator(".guru-mark-error")).toBeVisible();
+    await set({ model: "good" });
+    await page.getByRole("button", { name: "Spróbuj jeszcze raz" }).click();
+    await expect(page.locator(".guru-label")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".rd-body")).toContainText("Spiritual traditions suggest");
+  });
+
+test("a slow answer can be stopped, and the question comes back into the field", async ({
+  page,
+}) => {
+  await openGuru(page);
+  await set({ model: "slow" });
+  const { left } = await seen();
+  await ask(page, "Długie pytanie?");
+  await expect(page.locator(".guru-a-waiting")).toBeVisible();
+  await page.getByRole("button", { name: "Przerwij" }).click();
+  await expect(page.locator(".guru-turn")).toHaveCount(0);
+  await expect(field(page)).toHaveValue("Długie pytanie?");
+  // the provider is told to stop too, so nobody pays for the rest
+  await expect.poll(async () => (await seen()).left).toBeGreaterThan(left);
+});
+
+test("two visitors at once get their own answers", async ({ browser }) => {
+  const pages = await Promise.all(
+    ["172.16.1.1", "172.16.2.1"].map(async (ip) => {
+      const context = await newBoundedContext(browser, {
+        viewport: PHONE,
+        locale: "pl-PL",
+        extraHTTPHeaders: { "x-forwarded-for": ip },
+      });
+      const page = await context.newPage();
+      await openGuru(page);
+      return page;
+    }),
+  );
+  await Promise.all(pages.map((p, i) => ask(p, `Pytanie gościa ${i}?`)));
+  for (const [i, p] of pages.entries()) {
+    await expect(p.locator(".guru-label")).toBeVisible();
+    await expect(p.locator(".guru-q")).toHaveText(`Twoje pytanie: Pytanie gościa ${i}?`);
+    await p.context().close();
+  }
+});

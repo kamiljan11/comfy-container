@@ -1,0 +1,93 @@
+{
+  "note": "Ready answers to the questions the window offers and to frequent ones, as the model wrote them and a person read them (scripts/guru/make-ready.ts). guru.memory.ts puts them through the same checks as a fresh answer.",
+  "answers": [
+    {
+      "questions": [
+        "Od czego zacząć, jeśli mam 10 minut dziennie?",
+        "Od czego zacząć?",
+        "Jak zacząć?"
+      ],
+      "raw": "KIND: book\nKsiążka proponuje, żeby zacząć od krótkiej praktyki o stałej porze. W wersji skróconej czytamy, że wystarczy od 5 do 15 minut dziennie, a ważniejsze od długości jest regularność i szczerość [S14.3][S14.7]. Dobrym wyborem może być poranek, kiedy dzień jeszcze nie jest zajęty, albo wieczór, żeby wyciszyć dzień przed snem [S14.6]. Można też wybrać jeden z elementów, na przykład medytację, dziennik albo wdzięczność, i trzymać się go przez tydzień.\n\nMały krok na dziś: wybierz jedną stałą porę i jeden element, np. trzy zdania wdzięczności przed snem, i sprawdź, co z tego zostaje w Tobie po kilku dniach.\n\n[S14.3]: "
+    },
+    {
+      "questions": [
+        "Skąd według książki bierze się cierpienie?",
+        "Skąd bierze się cierpienie?",
+        "Czym jest cierpienie?"
+      ],
+      "raw": "KIND: book\nWedług książki cierpienie w swoim jądrze wiąże się z tym, jak rozumiemy siebie i świat. Tradycje duchowe nazywają ten brak prawdziwego zrozumienia ignorancją, zwłaszcza w sprawie natury jaźni, przemijania i głębokiej wzajemnej zależności wszystkiego. Gdy świadomość jest tym zasłonięta, cierpienie się nasila, a wraz z poszerzaniem się świadomości maleje. Książka wymienia też konkretne źródła: utożsamianie się z ego, pragnienie i przywiązanie, opór wobec zmiany oraz poczucie oddzielenia od tego, co boskie [F1.1][F1.7][F1.9].\n\nQUOTE [F1.1]: Spiritual traditions suggest that suffering, at its core, is deeply tied to how we understand ourselves and the world."
+    },
+    {
+      "questions": ["Czym jest mikrouważność?", "Co to jest mikrouważność?", "mikrouważność"],
+      "raw": "KIND: book\nMikrouważność to, według książki, sztuka skupienia uwagi na drobnych, zwykle niezauważanych chwilach, które dzieją się w nas i wokół nas: na myśli, napięciu w barkach, zmianie nastroju czy sposobie mówienia. Łączy uważność (zauważanie bez oceniania), samoświadomość (rozumienie, co się dzieje i dlaczego) oraz refleksję (ocenę, czy dane przeżycie nam służy, i wybór świadomego działania). Książka pokazuje to na przykładzie maila od szefa z prośbą o poprawki [F15.2][F15.4][F15.9].\n\nQUOTE [F15.1]: Micro-awareness is the profound yet simple art of shining a gentle, focused spotlight on the unnoticed moments that constantly unfold within and around us."
+    },
+    {
+      "questions": ["Czym jest świadomość?", "Co to jest świadomość?", "świadomość"],
+      "raw": "KIND: book\nWedług książki świadomość to przede wszystkim bycie świadomym siebie, swoich myśli i uczuć oraz otaczającego świata [F3.1]. To wewnętrzna przestrzeń, w której pojawiają się wspomnienia, pragnienia, lęki i nadzieje [F3.2]. Nauka zwykle widzi w niej produkt pracy mózgu, a książka pyta, czy nie jest czymś głębszym, polem, w którym dopiero wszystko się pojawia [F3.3][F3.12]. Warto spróbować w ciągu dnia zauważyć to, co przygląda się myślom, a samo nie jest myślami."
+    },
+    {
+      "questions": [
+        "Czym jest duchowość?",
+        "Co to jest duchowość?",
+        "Czym jest praktyczna duchowość?"
+      ],
+      "raw": "KIND: book\nKsiążka opisuje duchowość przede wszystkim jako rozpoznawanie i badanie wymiaru istnienia, który wykracza poza codzienną, materialną rzeczywistość [F2.1]. Nie ma jednej, powszechnie przyjętej definicji, ale dla kogoś, kto dotąd nad tym nie myślał, może to być poczucie, że w życiu jest coś więcej niż to, co widać zmysłami [F2.2]. W skrócie autor ujmuje to jako przebudzenie do pełniejszego, bardziej połączonego sposobu bycia [S2.5]. Często zaczyna się od cichej tęsknoty i prowadzi do pytań: kim jestem, po co tu jestem i co naprawdę ma znaczenie [S2.10].\nQUOTE [F2.1]: Spirituality is fundamentally about recognizing and exploring a dimension of existence that transcends ordinary material everyday reality."
+    },
+    {
+      "questions": ["O czym jest ta książka?", "O czym są te książki?", "Co jest w tej książce?"],
+      "raw": "KIND: book\n\nKsiążka jest praktycznym przewodnikiem po duchowości, czyli po odkrywaniu głębszego wymiaru życia, który wiąże się z sensem, połączeniem i prawdą o nas samych [F2.1]. Omawia świadomość i jej rozwój, źródła cierpienia, doświadczenia szczytowe oraz sposoby życia duchowego w codziennym, zajętym życiu [Fa]. Zaczyna od pytań, które każdy zna: kim jestem, po co tu jestem i co się dzieje po śmierci [F2.12]."
+    },
+    {
+      "questions": ["Czym jest ego?", "Co to jest ego?", "ego?", "ego"],
+      "raw": "KIND: book\nW książce ego to przekonanie, że jesteśmy oddzielnymi, niezależnymi istotami, określonymi przez myśli w rodzaju „jestem tylko tym ciałem” albo „jestem tylko tym umysłem” [F1.9]. Tradycje opisują to różnie: buddyzm mówi o iluzji stałego „ja”, Advaita Vedanta o ograniczonym ego, które myli się z Atmanem, a sufizm o nafs, który zasłania naszą pełną, boską naturę [F1.9]. Według książki ego potrzebuje ciągłej walidacji i obrony, co rodzi lęk, porównywanie się i konflikty [F1.10]. Warto zauważyć, kiedy w danej chwili działa poczucie „ja” oddzielonego od innych."
+    },
+    {
+      "questions": ["Jak medytować?", "Jak zacząć medytować?"],
+      "raw": "KIND: book\n\nW książce medytacja jest jednym z elementów formalnej praktyki duchowej. Obejmuje siedzenie w ciszy, powtarzanie mantry, uważność, ćwiczenia koncentracji albo prowadzone wizualizacje [F14.5]. Autor opisuje ją też jako kolejne kroki: wybierasz jeden punkt uwagi, na przykład mantrę, miejsce w ciele albo samą obserwację, i za każdym razem, gdy umysł ucieka, delikatnie do niego wracasz [F14.16]. Gdy skupienie staje się łatwe, wysiłek sam się rozpuszcza [F14.16]. Na początek wystarczy kilka minut dziennie [S14.7]."
+    },
+    {
+      "questions": [
+        "Where do I start with 10 minutes a day?",
+        "Where do I start?",
+        "How do I start?"
+      ],
+      "raw": "KIND: book\n\nThe book suggests at least 5-15 minutes of practice daily, so 10 minutes fits within that range [S14.7]. It says a practice does not have to be perfect or long, only consistent and felt as real [S14.3]. You can choose either the morning, when the book says the schedule is still uncluttered, or the evening, for settling before sleep [S14.6]. The book also advises building up slowly, one tool at a time, rather than rushing [F10.5]."
+    },
+    {
+      "questions": [
+        "Where does suffering come from, according to the book?",
+        "Where does suffering come from?",
+        "What is suffering?"
+      ],
+      "raw": "KIND: book\nAccording to the book, suffering is rooted in a lack of true understanding, especially about the nature of the self, the impermanence of all things, and our deep interconnectedness. The book describes this as ignorance, and says that suffering is more pronounced at lower levels of consciousness and diminishes as awareness deepens. Several of its examples are mistaking the ego for who we really are, clinging to desire, resisting change, and forgetting our connection to the Divine and to life as a whole [F1.1][F1.7][S1.1].\n\nQUOTE [F1.7]: When our consciousness is clouded by this misunderstanding, suffering tends to intensify. But as awareness expands and deepens, that suffering naturally begins to diminish."
+    },
+    {
+      "questions": ["What is micro-awareness?", "micro-awareness", "What is microawareness?"],
+      "raw": "KIND: book\nMicro-awareness is a practice of paying close, gentle attention to the small moments that usually pass on autopilot, both inside and around you. The book describes it as catching fleeting cues such as a passing thought, a slight tension in the shoulders, or a shift in mood. It combines mindfulness (noticing without judgment), self-awareness (understanding what is happening and why) and reflection (asking whether the experience helps you and choosing a conscious next step). [F15.1][F15.2][F15.4]\n\nQUOTE [F15.1]: Micro-awareness is the profound yet simple art of shining a gentle, focused spotlight on the unnoticed moments that constantly unfold within and around us."
+    },
+    {
+      "questions": ["What is consciousness?", "consciousness"],
+      "raw": "KIND: book\nThe book describes consciousness first as the state of being aware of oneself, of thoughts and feelings, and of the world around us, the inner light in which all experience appears [F3.1][F3.2]. It contrasts this with the common scientific view that consciousness is a by-product of brain activity, and it suggests that consciousness may be a deeper field rather than something confined to the body [F3.3][F3.12]. The book also gives a shorter summary: consciousness is what we are at the most essential level, the unchanging background behind all change [S3.13].\n\nQUOTE [F3.2]: This inner light is the very medium through which perceptions, sensations, and emotions arise."
+    },
+    {
+      "questions": ["What is spirituality?", "What is practical spirituality?"],
+      "raw": "KIND: book\nThe book answers in its chapter on what spirituality is. It does not give one fixed definition. It describes spirituality as recognising and exploring a dimension of existence that goes beyond ordinary material reality, a sense that there is \"something more\" to life [F2.1][F2.2]. At its heart it is a search for meaning, asking questions like \"Who am I?\" and \"Why am I here?\" [F2.11][F2.12]. The short version gives the core idea in one sentence [S2.12].\n\nQUOTE [F2.1]: Spirituality is fundamentally about recognizing and exploring a dimension of existence that transcends ordinary material everyday reality."
+    },
+    {
+      "questions": [
+        "What is this book about?",
+        "What are these books about?",
+        "What is in the book?"
+      ],
+      "raw": "KIND: book\nThe book presents itself as a guide to practical spirituality and the evolution of consciousness. Its author, Kamil Jan, writes that he synthesised the core principles of spirituality after 12 years of exploring many traditions, and that the book aims to show effective methods that enhance quality of life and reduce suffering [Fa.8]. The first part explores topics such as suffering, spirituality, consciousness and peak experiences, and the second part offers practical ways to get there, including the seven ways of practical spirituality [Fa.36][Fa.21].\n\n[Fa.8]"
+    },
+    {
+      "questions": ["What is ego?", "What is the ego?"],
+      "raw": "KIND: book\n\nThe book uses \"ego\" for the sense of being a separate, independent self, defined by thoughts like \"I'm just this body\" or \"I'm just this mind.\" It describes this as a false identity that fuels fear, comparison and the need for validation, and it cites the Sufi nafs (the ego or lower self) as covering up our true, divine nature [F1.9]. The book names the chapter's central idea as a lack of true understanding about the self, the impermanence of all things and our interconnectedness [F1.1].\n\n[F1.9]"
+    },
+    {
+      "questions": ["How do I meditate?", "How do I start meditating?", "How to meditate?"],
+      "raw": "KIND: book\nThe book lists meditation among the elements of formal practice: silent sitting, mantra repetition, mindfulness, concentration techniques and guided visualisations, with Zazen and Vipassana given as examples [F14.5]. Its own method, in the Eight Limbs morning practice, moves through Pratyahara (turning attention away from the senses and scanning the body without judgment), then Dharana (anchoring focus on one point such as a mantra or the breath, and returning when the mind drifts), and then Dhyana (effort dissolving as concentration becomes effortless) [F14.16]. Start with 5 to 15 minutes a day, as the short version suggests [S14.7].\n\n[F14.16]"
+    }
+  ]
+}
