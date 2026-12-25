@@ -236,6 +236,12 @@ html:has(.books-page) .nav-cta,
   .shelf-actions {
     grid-column: 2;
   }
+  /* both files in one row: one under the other left the right half beside them empty */
+  .shelf-files {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+  }
   .shelf-link {
     padding: 0;
     white-space: nowrap;
