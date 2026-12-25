@@ -9178,7 +9178,8 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
     column-gap: 72px;
     align-items: end;
   }
-  .svc-head:not(.shelf-head) {
+  .svc-head:not(.shelf-head),
+  .svc-group {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
   .offer-head {
