@@ -67,6 +67,8 @@ describe("privacy policy", () => {
     for (const lang of ["pl", "en"] as const)
       expect(text(lang)).toContain(GURU_COPY[lang].consent.takeBack);
     expect(GURU.memory.hours).toBe(24);
+    expect(text("pl")).toContain(`dostać ${GURU.visitor.day} odpowiedzi dziennie`);
+    expect(text("en")).toContain(`${GURU.visitor.day} answers a day`);
     expect(text("pl")).toContain("w pamięci do 24 godzin");
   });
 

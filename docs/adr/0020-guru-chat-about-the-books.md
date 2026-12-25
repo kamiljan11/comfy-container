@@ -24,12 +24,28 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
   model is the third net. Then help lines are shown, not an answer.
 - **Money.** One step checks all limits and sets the worst price of the question aside before the model is called; the real
-  price replaces it after the answer. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
+  price replaces it with the next question of that server. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
+- **Five answers a day** for one address (Kamil, 2026-12-25). Only answers really given count: a failure, a question stopped
+  before any text, a refusal, help lines, ready and remembered answers do not. The page says quietly how many are left, and
+  after the last one the hour, on the reader's clock, at which the count starts anew (midnight UTC). How many somebody may
+  have is decided in one function, `answersToday()` in `guru.allowance.ts`.
 - **The ledger is one small file in a private Vercel Blob store** (changed 2026-12-25, `guru.ledger.ts`, `guru.blob.ts`). A
   change reads it past the cache and writes it back on condition that it is still the version that was read; Vercel refuses
   the write otherwise and the change starts again. That is as safe as a transaction and needs no new provider: the site
   runs on Vercel already. Unreadable, missing or late counters are an error, and then nobody is answered. An answer of the
   store that gets lost counts a question twice, never not at all.
+- **One write a question.** The correction of the price waits in the memory of the server and goes along with its next
+  write. It is lost with the server, and given up when nobody knows how a write ended: then about 0.01 USD too much stays
+  booked and the ceiling comes too early, never too late. A question given back to a reader can get lost the same way. Refusals write nothing, and a counter known to be full is not
+  read again. The limits follow the Vercel plan (`PLANS` in `settings.ts`, `settings.test.ts`):
+  - **Pro** (ours, asked of Vercel on 2026-12-25): a write costs 0.000005 USD and nothing locks. 200 questions a day and 60
+    an hour for everybody, 50 and 15 for a network. At most 31 x 201 = 6 231 writes a month, 0.03 USD, inside the monthly credit.
+  - **Hobby**: 2 000 writes a month; one more locks the store for 30 days, and the guru with it. 50 questions a day and 25 an
+    hour for everybody, 15 and 6 for a network: 31 x 51 = 1 581 writes, a fifth stays free. Change `PLAN` before the plan changes.
+- **Nothing hidden in a question** (`ordinary()` in `words.ts`): invisible and look-alike characters go before the prompt and
+  before the key of the shared answers; a question the key would still shorten by more than punctuation is not remembered.
+- **The alarm of a dear day** goes out after the reader has the answer, within 8 seconds, and counts as told only when the
+  mail was taken; otherwise a loud line in the log and another try after ten minutes (`guru.alarm.ts`).
 - **Consent before the first question** (Art. 9(2)(a) GDPR, `consent.ts`): one click, remembered in the browser only, taken
   back with one click. The server answers nothing without it. A question that sounds like a crisis gets the help lines
   without it, because nothing is sent.
@@ -51,9 +67,7 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 
 ## Consequences
 
-- One new package, `@vercel/blob`: the protocol of the store is not documented apart from it. About 0.12 USD a month for two
-  writes a question at 400 questions a day (5 USD a million writes), inside the monthly credit of the Vercel plan.
-  Rollback: `guru` = `off`, or disconnect the store.
+- One new package, `@vercel/blob`: the protocol of the store is not documented apart from it. Rollback: `guru` = `off`, or disconnect the store.
 - `@vercel/blob` 2.9.0 brings `@vercel/cli-config` with an old `zod` (GHSA-mrhx-c7xc-m3w5, high). As in ADR 0010 a narrow
   override gives it the `zod` of the site; that part only reads the login of the Vercel command line and does not run on
   the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
@@ -67,4 +81,16 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   real one does (2026-12-25; a real store was not at hand): 600 callers from 600 networks at once got 45 questions
   through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
+- One address is not always one person: a household, an office or the phones of one mobile operator can share the five
+  answers. A count by browser would be friendlier and is emptied by a private window, so it was not chosen.
+- `readAnswer` stays one function of five steps in a fixed order over the same collected places and quotations. Splitting it
+  would pass that state around and makes none of these rules simpler; `GuruWindow` was split into asking (`useAsking`),
+  focus (`useKeptFocus`) and its smaller parts (`GuruAsides`), because each has rules of its own.
 - Help lines grow old: look at `src/data/guru/help.ts` twice a year.
+
+## Planned next step
+
+A paid allowance for readers who want more than five answers a day (Kamil, 2026-12-25: "with time"). Nothing of it is built
+and the page promises nothing. The place is `answersToday()`: it would get what identifies the reader (a signed pass, for
+example) and return a larger number; the counting, the refusals and the sentence about what is left follow from it. The
+ceilings of the day and the month and the limits of `PLANS` have to grow with it, and the privacy policy changes.

@@ -9,18 +9,11 @@ import { soundsLikeCrisis } from "../lib/guru/crisis";
 import { GURU } from "../lib/guru/settings";
 import type { GuruAsk, GuruEvent, GuruPage, GuruReply } from "../lib/guru/types";
 import { failure } from "./chatModel";
-import { sendEmail } from "./email.server";
+import { alarmOnDearDay } from "./guru.alarm";
 import { answerQuestion, worstOfAsk } from "./guru.ask";
-import {
-  checkPage,
-  fromOurPage,
-  isDearDay,
-  pageToken,
-  reserve,
-  type Reservation,
-} from "./guru.guard";
-import { knowledge } from "./guru.knowledge";
-import { ledgerFromEnv, type Ledger } from "./guru.ledger";
+import { checkPage, fromOurPage, pageToken, reserve } from "./guru.guard";
+import { knowledge, type Knowledge } from "./guru.knowledge";
+import { ledgerFromEnv } from "./guru.ledger";
 import { readyAnswer, recall, remember } from "./guru.memory";
 import { Bill } from "./guru.model";
 import { dollars } from "./guru.price";
@@ -31,7 +24,7 @@ import { createLimiter } from "./rateLimit";
 export const GURU_VISITOR_WINDOW_MS = 10 * 60_000;
 /** In front of the ledger, where one change waits for the other: a script in a loop must not make every
  *  reader wait. The ledger decides; these two only keep the crowd away from it. */
-const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.visitor.day });
+const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.visitor.tries });
 const burst = createLimiter({ windowMs: 60_000, max: GURU.visitor.minute });
 
 /** Signs page tokens and hides addresses. Only a hash made with it ever leaves the server. */
@@ -49,90 +42,123 @@ export async function guruPage(ip: string, now = Date.now()): Promise<GuruPage> 
   return { token: await pageToken(ip, secretOf(), now) };
 }
 
+/** One line for every question that was turned away: the reason, never who asked or what. */
+const refused = (why: string) => console.warn("[guru] refused", { why });
+
+/** Answers, and only then looks whether the day has become dear: no reader waits for a mail. The promise
+ *  ends after that, so the caller keeps the connection, and with it the server, open so long. */
 export async function runGuru(
   ask: GuruAsk,
   caller: Caller,
   send: (event: GuruEvent) => void,
   gone: AbortSignal,
-): Promise<GuruReply> {
-  if (!ask.question.trim()) return { ok: false, error: "empty" };
-  if (soundsLikeCrisis(ask.question)) return { ok: true, crisis: true };
-  if (!ask.agreed) return { ok: false, error: "no-consent" };
+): Promise<void> {
   const now = Date.now();
+  const { reply, today } = await answer(ask, caller, send, gone, now);
+  send({ type: "done", reply });
+  const ledger = ledgerFromEnv();
+  if (ledger && today !== undefined) await alarmOnDearDay(ledger, today, now);
+}
+
+interface Answered {
+  reply: GuruReply;
+  /** Millionths of a dollar on the books of the day, once a question was paid for. */
+  today?: number;
+}
+
+async function answer(
+  ask: GuruAsk,
+  caller: Caller,
+  send: (event: GuruEvent) => void,
+  gone: AbortSignal,
+  now: number,
+): Promise<Answered> {
+  const no = (why: string, reply: GuruReply): Answered => {
+    refused(why);
+    return { reply };
+  };
+  if (!ask.question.trim()) return no("empty", { ok: false, error: "empty" });
+  // before everything else, also before the limits
+  if (soundsLikeCrisis(ask.question)) return { reply: { ok: true, crisis: true } };
+  if (!ask.agreed) return no("no-consent", { ok: false, error: "no-consent" });
   const secret = secretOf();
   const ledger = ledgerFromEnv();
   try {
-    if (!ledger || !(await guruIsOn(now))) return { ok: false, error: "off" };
-    const page = fromOurPage(caller) ? await checkPage(ask.page, caller.ip, secret, now) : null;
-    if (!page) return { ok: false, error: "old-page" };
+    if (!ledger) return no("no-store", { ok: false, error: "off" });
+    if (!(await guruIsOn(now))) return no("off", { ok: false, error: "off" });
+    if (!fromOurPage(caller)) return no("foreign-page", { ok: false, error: "old-page" });
+    const page = await checkPage(ask.page, caller.ip, secret, now);
+    if (!page) return no("page-token", { ok: false, error: "old-page" });
 
     const k = await knowledge();
     const known = readyAnswer(ask, k) ?? (await recall(ask, secret, now));
-    if (known) return { ok: true, answer: known };
+    if (known) return { reply: { ok: true, answer: known } };
 
     if (!burst.hit(caller.ip, now) || !loop.hit(caller.ip, now))
-      return { ok: true, pause: "visitor" };
+      return no("visitor-loop", { ok: true, pause: "visitor" });
     const held = await reserve(ledger, { ip: caller.ip, page, secret }, worstOfAsk(ask, k), now);
-    if (held.stop) {
-      if (held.stop === "day") console.warn("[guru] the limit of the day or the month is used up");
-      return { ok: true, pause: held.stop };
-    }
+    if (held.stop === "answers")
+      return no(held.limit, { ok: true, pause: "answers", quota: held.quota });
+    if (held.stop) return no(held.limit, { ok: true, pause: held.stop });
 
     const bill = new Bill();
-    try {
-      const { crisis, answer, dropped, cut, tokens } = await answerQuestion(
-        ask,
-        k,
-        {
-          start: () => send({ type: "start" }),
-          text: (paragraphs) => send({ type: "text", paragraphs }),
-        },
-        gone,
-        bill,
-      );
-      // numbers only: what it cost, and how often the model had to be corrected
-      console.info("[guru] answered", {
-        ms: Date.now() - now,
-        kind: crisis ? "crisis" : answer.kind,
-        cut,
-        usd: dollars(bill.total),
-        ...tokens,
-        ...dropped,
-      });
-      if (crisis) return { ok: true, crisis: true };
-      if (cut) return { ok: false, error: "api-error" };
-      await remember(ask, answer, secret, now);
-      return { ok: true, answer };
-    } finally {
-      await closeBill(ledger, held, bill.total, now);
-    }
+    let seen = false; // did the reader see anything of the answer?
+    const watched = (event: GuruEvent) => {
+      if (event.type === "text" && !gone.aborted) seen = true;
+      send(event);
+    };
+    const reply = await paidReply(ask, k, watched, gone, bill, secret, now);
+    const quota = held.settle(bill.total, gone.aborted ? seen : isAnswer(reply));
+    return {
+      reply: "answer" in reply ? { ...reply, quota } : reply,
+      today: held.today + bill.total,
+    };
   } catch (error) {
-    if (!gone.aborted) console.error("[guru] no answer", failure(error));
+    console.error("[guru] no answer", failure(error));
+    return { reply: { ok: false, error: "api-error" } };
+  }
+}
+
+/** Help lines, a failure and "this is not what I am here for" are no answers and cost the reader none. */
+const isAnswer = (reply: GuruReply): boolean => "answer" in reply && reply.answer.kind !== "off";
+
+/** The part that costs money. It never throws: whatever happened, the bill has to be settled. */
+async function paidReply(
+  ask: GuruAsk,
+  k: Knowledge,
+  send: (event: GuruEvent) => void,
+  gone: AbortSignal,
+  bill: Bill,
+  secret: string,
+  now: number,
+): Promise<GuruReply> {
+  try {
+    const { crisis, answer, dropped, cut, tokens } = await answerQuestion(
+      ask,
+      k,
+      {
+        start: () => send({ type: "start" }),
+        text: (paragraphs) => send({ type: "text", paragraphs }),
+      },
+      gone,
+      bill,
+    );
+    // numbers only: what it cost, and how often the model had to be corrected
+    console.info("[guru] answered", {
+      ms: Date.now() - now,
+      kind: crisis ? "crisis" : answer.kind,
+      cut,
+      usd: dollars(bill.total),
+      ...tokens,
+      ...dropped,
+    });
+    if (crisis) return { ok: true, crisis: true };
+    if (cut) return { ok: false, error: "api-error" };
+    await remember(ask, answer, secret, now);
+    return { ok: true, answer };
+  } catch (error) {
+    if (gone.aborted) console.info("[guru] the reader left", { usd: dollars(bill.total) });
+    else console.error("[guru] no answer", failure(error), { usd: dollars(bill.total) });
     return { ok: false, error: "api-error" };
   }
-}
-
-/** Puts the real price in place of the one set aside. When the store does not answer, the higher one
- *  stays: the reader still gets the answer, and the ceiling is reached too early, never too late. */
-async function closeBill(ledger: Ledger, held: Reservation, spent: number, now: number) {
-  try {
-    const today = await held.settle(spent);
-    if (await isDearDay(ledger, today, now)) await tellKamil(today);
-  } catch (error) {
-    console.error("[guru] the bill could not be corrected", failure(error));
-  }
-}
-
-/** One mail on a day that has become unusually dear. It carries numbers, no questions. */
-async function tellKamil(today: number): Promise<void> {
-  const spent = dollars(today).toFixed(2);
-  await sendEmail({
-    to: process.env.LEAD_TO || "hello@kamiljan.com",
-    subject: `Guru: dziś już ${spent} USD`,
-    text: [
-      `Czat Guru przy książkach kosztował dziś ${spent} USD. Zwykły dzień to kilka centów.`,
-      `Przy ${GURU.money.day} USD dziennie i ${GURU.money.month} USD miesięcznie sam przestaje odpowiadać i grzecznie to mówi. Nie musisz nic robić.`,
-      "Jeśli wolisz go wyłączyć od razu: w Vercel, w schowku konfiguracji, zmień wartość „guru” na „off”. Działa po minucie, bez wdrożenia.",
-    ].join("\n\n"),
-  });
 }

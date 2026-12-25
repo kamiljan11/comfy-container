@@ -35,13 +35,28 @@ export interface GuruCopy {
   chapter: (p: Pick<Place, "number" | "title">) => string;
   edition: Record<Place["book"], string>;
   caution: string;
-  pause: Record<"talk" | "visitor" | "day", string>;
+  pause: Record<"talk" | "answers" | "visitor" | "day", string>;
+  /** How many answers are left today. */
+  left: (n: number) => string;
+  /** None is left; `when` comes from whenAgain(). The questions with ready answers stand below it. */
+  noneLeft: (when: string) => string;
+  stopped: string;
+  /** Asked before the talk is cleared, for good. */
+  sure: Record<"clear" | "takeBack", { text: string; yes: string }>;
+  keep: string;
   failed: string;
   again: string;
   clear: string;
   help: string;
   callUp: (number: string) => string;
 }
+
+const PL = new Intl.PluralRules("pl");
+const POLISH_LEFT: Partial<Record<Intl.LDMLPluralRule, string>> & { many: string } = {
+  one: "Zostało # pytanie",
+  few: "Zostały # pytania",
+  many: "Zostało # pytań",
+};
 
 export const GURU_COPY: Record<Lang, GuruCopy> = {
   pl: {
@@ -93,7 +108,20 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
     edition: { short: "wersja skrócona", full: "pełny przewodnik" },
     caution: "Ostrożnie.",
+    left: (n) => `${POLISH_LEFT[PL.select(n)] ?? POLISH_LEFT.many} na dziś`.replace("#", String(n)),
+    noneLeft: (when) =>
+      `Na dziś to już wszystkie Twoje pytania. Następne możesz zadać ${when}. Książka jest otwarta przez cały czas, a na te pytania odpowiadam zawsze:`,
+    stopped: "Przerwane, zanim skończyłem.",
+    sure: {
+      clear: { text: "Wyczyścić rozmowę? Nie da się jej przywrócić.", yes: "Tak, wyczyść" },
+      takeBack: {
+        text: "Cofnąć zgodę? Ta rozmowa zniknie, a przed następnym pytaniem zapytam o zgodę jeszcze raz.",
+        yes: "Tak, cofnij",
+      },
+    },
+    keep: "Zostaw",
     pause: {
+      answers: "To pytanie musi jeszcze poczekać.",
       talk: "Ta rozmowa jest już długa. Odśwież stronę, a zaczniemy od nowa.",
       visitor:
         "To już sporo pytań. Zrób przerwę na lekturę i wróć za jakiś czas. Książka jest otwarta cały czas.",
@@ -154,7 +182,20 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
     edition: { short: "short version", full: "complete guidebook" },
     caution: "Take care.",
+    left: (n) => `${n} ${n === 1 ? "question" : "questions"} left today`,
+    noneLeft: (when) =>
+      `Those were all your questions for today. You can ask the next ones ${when}. The book stays open all the time, and these questions I always answer:`,
+    stopped: "Stopped before I was done.",
+    sure: {
+      clear: { text: "Clear the talk? It cannot be brought back.", yes: "Yes, clear it" },
+      takeBack: {
+        text: "Take back your consent? This talk goes away, and I will ask for consent again before the next question.",
+        yes: "Yes, take it back",
+      },
+    },
+    keep: "Keep it",
     pause: {
+      answers: "This question has to wait a little.",
       talk: "This talk has grown long. Reload the page and we start afresh.",
       visitor:
         "That is a good number of questions. Take a break with the book and come back later. It is open all the time.",

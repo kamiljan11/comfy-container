@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { GURU } from "../lib/guru/settings";
 import { doWork } from "../lib/guru/work";
-import { addressParts, checkPage, fromOurPage, isDearDay, pageToken, reserve } from "./guru.guard";
-import { fileLedger, readCounters } from "./guru.ledger";
+import { addressParts, checkPage, fromOurPage, pageToken, reserve } from "./guru.guard";
+import { fileLedger, readCounters, type Ledger } from "./guru.ledger";
 import { costOf, dollars, hasPrice, LONG_PROMPT, millionths, worstCost } from "./guru.price";
 import { memoryFile } from "./__fixtures__/memoryFile";
 
@@ -74,37 +74,86 @@ describe("limits", () => {
   const who = (ip: string, page = ip) => ({ ip, page, secret: SECRET });
   const WORST = 20_000; // two cents
 
-  it("stops a visitor in a minute and in a day, and that costs the others nothing", async () => {
-    const { ledger, money } = memoryLedger();
-    const stops = [];
-    for (let i = 0; i < 10; i++)
-      stops.push((await reserve(ledger, who("203.0.113.7", `p${i}`), WORST, NOW)).stop);
-    expect(stops.filter((s) => !s)).toHaveLength(GURU.visitor.minute);
-    expect(money()).toBe(GURU.visitor.minute * WORST);
+  /** Asks and gets an answer, or gets none. */
+  const asks = async (ledger: Ledger, ip: string, page: string, now: number, answered = true) => {
+    const held = await reserve(ledger, who(ip, page), 1, now);
+    return held.stop ? held : held.settle(1, answered);
+  };
+  const midnight = Date.UTC(2026, 11, 25);
 
-    let answered = 0;
-    for (let m = 1; m < 60; m++) {
-      const held = await reserve(ledger, who("198.51.100.1", `q${m}`), 1, NOW + m * 60_000);
-      if (!held.stop) answered++;
-    }
-    expect(answered).toBe(GURU.visitor.day);
+  it("gives a visitor the answers of the day, counts them down, and starts anew at midnight UTC", async () => {
+    const { ledger } = memoryLedger();
+    const ip = "203.0.113.7";
+    for (let left = GURU.visitor.day - 1; left >= 0; left--)
+      expect(await asks(ledger, ip, "p", NOW)).toEqual({ left, again: midnight });
+    expect(await asks(ledger, ip, "p", NOW)).toEqual({
+      stop: "answers",
+      limit: "visitor-answers",
+      quota: { left: 0, again: midnight },
+    });
+    expect(await asks(ledger, ip, "p", midnight + 1)).toMatchObject({ left: GURU.visitor.day - 1 });
+    // that costs the others nothing
+    expect(await asks(ledger, "198.51.100.1", "q", NOW)).toMatchObject({
+      left: GURU.visitor.day - 1,
+    });
   });
 
-  it("stops a network whose addresses keep changing", async () => {
+  it("gives a question back that brought no answer, but not for ever", async () => {
     const { ledger } = memoryLedger();
-    let answered = 0;
-    for (let i = 0; i < 250; i++) {
-      const held = await reserve(ledger, who(`203.0.113.${i}`), 1, NOW + i * 60_000);
-      if (!held.stop) answered++;
-    }
-    expect(answered).toBe(GURU.network.day);
+    const ip = "203.0.113.7";
+    for (let i = 0; i < GURU.visitor.tries; i++)
+      expect(await asks(ledger, ip, `p${i}`, NOW + i * 60_000, false)).toMatchObject({
+        left: GURU.visitor.day,
+      });
+    expect(await asks(ledger, ip, "p", NOW + 20 * 60_000)).toMatchObject({
+      stop: "answers",
+      limit: "visitor-tries",
+    });
+  });
+
+  it("opens again when the last question of the day was given back", async () => {
+    const { ledger } = memoryLedger();
+    const ip = "203.0.113.7";
+    for (let i = 1; i < GURU.visitor.day; i++) await asks(ledger, ip, "p", NOW);
+    const last = await reserve(ledger, who(ip, "p"), 1, NOW);
+    expect(await asks(ledger, ip, "p", NOW)).toMatchObject({ stop: "answers" });
+    if (!last.stop) last.settle(1, false);
+    expect(await asks(ledger, ip, "p", NOW)).toMatchObject({ left: 0 });
+  });
+
+  it("stops a visitor in a minute", async () => {
+    const { ledger } = memoryLedger();
+    const all = [];
+    for (let i = 0; i <= GURU.visitor.minute; i++)
+      all.push(await asks(ledger, "203.0.113.7", "p", NOW, false));
+    expect(all.at(-1)).toMatchObject({ stop: "visitor", limit: "visitor-minute" });
+  });
+
+  it("stops a network whose addresses keep changing, long before everybody is stopped", async () => {
+    const { ledger } = memoryLedger();
+    const all = [];
+    for (let i = 0; i < 59; i++)
+      all.push(await reserve(ledger, who(`203.0.113.${i}`), 1, NOW + i * 1_000));
+    expect(all.filter((r) => !r.stop)).toHaveLength(GURU.network.hour);
+    expect(all.at(-1)).toMatchObject({ stop: "visitor", limit: "network-hour" });
+    // a reader somewhere else still gets an answer
+    expect((await reserve(ledger, who("198.51.100.9"), 1, NOW + 60_000)).stop).toBeUndefined();
+  });
+
+  it("stops a network that comes back every hour", async () => {
+    const { ledger } = memoryLedger();
+    const all = [];
+    for (let i = 0; i < 6 * 60; i++)
+      all.push(await reserve(ledger, who(`203.0.113.${i % 250}`, `p${i}`), 1, NOW + i * 60_000));
+    expect(all.filter((r) => !r.stop)).toHaveLength(GURU.network.day);
+    expect(all.at(-1)).toMatchObject({ stop: "visitor", limit: "network-day" });
   });
 
   it("ends a talk that goes on for ever with one token", async () => {
     const { ledger } = memoryLedger();
     const stops = [];
     for (let i = 0; i < 25; i++)
-      stops.push((await reserve(ledger, who("203.0.113.7", "same"), 1, NOW + i * 60_000)).stop);
+      stops.push((await reserve(ledger, who(`203.0.113.${i}`, "same"), 1, NOW + i * 60_000)).stop);
     expect(stops.filter((s) => !s)).toHaveLength(GURU.talk.maxQuestions);
     expect(stops.at(-1)).toBe("talk");
   });
@@ -132,11 +181,15 @@ describe("limits", () => {
     expect(total("guru:money:2026-11-11")).toBe(0);
   });
 
-  it("puts the real price in place of the worst one", async () => {
+  it("puts the real price in place of the worst one, with the next question", async () => {
     const { ledger, money } = memoryLedger();
     const held = await reserve(ledger, who("203.0.113.7"), WORST, NOW);
-    expect(await held.settle(1_100)).toBe(1_100);
-    expect(money()).toBe(1_100);
+    if (held.stop) throw new Error("stopped");
+    held.settle(1_100, true);
+    expect(money()).toBe(WORST);
+    const next = await reserve(ledger, who("198.51.100.7"), WORST, NOW);
+    expect(next).toMatchObject({ today: 1_100 });
+    expect(money()).toBe(1_100 + WORST);
   });
 
   it("does not know the address of anybody", async () => {
@@ -145,12 +198,17 @@ describe("limits", () => {
     expect(file.text).not.toContain("203.0.113");
   });
 
-  it("tells Kamil once on a dear day", async () => {
-    const { ledger } = memoryLedger();
-    const dear = millionths(GURU.money.tellKamilAt);
-    expect(await isDearDay(ledger, dear - 1, NOW)).toBe(false);
-    expect(await isDearDay(ledger, dear, NOW)).toBe(true);
-    expect(await isDearDay(ledger, dear * 1.5, NOW)).toBe(false);
+  it("costs one write a question, and none when it refuses", async () => {
+    const { ledger, file } = memoryLedger();
+    for (let i = 0; i < 3; i++) {
+      const held = await reserve(ledger, who(`198.51.${i}.1`), WORST, NOW);
+      if (!held.stop) held.settle(1_000, true);
+    }
+    expect(file.writes).toBe(3);
+    for (let i = 0; i < 30; i++) await reserve(ledger, who("203.0.113.7", `p${i}`), 1, NOW);
+    expect(file.writes).toBe(3 + GURU.visitor.day);
+    // the refusals do not even read, after the first one
+    expect(file.reads).toBe(3 + GURU.visitor.day + 1);
   });
 });
 

@@ -5,7 +5,9 @@
  * after it. All numbers: src/lib/guru/settings.ts.
  */
 import { GURU } from "../lib/guru/settings";
+import type { Quota } from "../lib/guru/types";
 import { isWorkDone } from "../lib/guru/work";
+import { answersToday } from "./guru.allowance";
 import type { Ledger, Limited } from "./guru.ledger";
 import { millionths } from "./guru.price";
 import { signPayload, verifyPayload } from "./signedToken";
@@ -89,13 +91,23 @@ export async function checkPage(
   return (await isWorkDone(sent.token, sent.work, GURU.page.workBits)) ? n : null;
 }
 
-export type Stop = "talk" | "visitor" | "day";
+/** answers: the reader's own allowance of the day. visitor: too fast, or too many from around there. */
+export type Stop = "talk" | "answers" | "visitor" | "day";
 
-export interface Reservation {
-  stop?: Stop;
-  /** Corrects the money once the real price is known; tells what the day has cost so far. */
-  settle(real: number): Promise<number>;
-}
+export type Reservation =
+  /** `limit` names the full counter, for the log. */
+  | { stop: Stop; limit: string; quota: Quota }
+  | {
+      stop?: undefined;
+      /** Millionths of a dollar booked on this day before this question. */
+      today: number;
+      /** Corrects the money once the real price is known, and gives the question back when it brought no
+       *  answer. Tells what the reader has left. */
+      settle(real: number, answered: boolean): Quota;
+    };
+
+/** Money comes back when questions turn out cheaper; so long a full day is believed to stay full. */
+const MONEY_FULL_FOR = 5 * MINUTE;
 
 /** Counts the question and sets its worst price aside, or says which limit stops it. */
 export async function reserve(
@@ -116,41 +128,54 @@ export async function reserve(
   const hour = Math.floor(now / 3_600_000);
   const dayMoney = { key: `guru:money:${day}`, ttl: 2 * DAY };
   const monthMoney = { key: `guru:money:${month}`, ttl: 40 * DAY };
-  const limits: (Limited & { stop: Stop })[] = [
-    {
-      stop: "visitor",
-      key: `guru:v:${visitor}:${minute}`,
-      add: 1,
-      max: one.minute,
-      ttl: 2 * MINUTE,
-    },
-    { stop: "visitor", key: `guru:v:${visitor}:${day}`, add: 1, max: one.day, ttl: DAY },
-    { stop: "visitor", key: `guru:n:${network}:${day}`, add: 1, max: around.day, ttl: DAY },
-    {
-      stop: "talk",
-      key: `guru:page:${who.page}`,
-      add: 1,
-      max: talk.maxQuestions,
-      ttl: page.tokenMinutes * MINUTE,
-    },
-    { stop: "day", key: `guru:all:${hour}`, add: 1, max: everybody.hour, ttl: 2 * HOUR },
-    { stop: "day", key: `guru:all:${day}`, add: 1, max: everybody.day, ttl: 2 * DAY },
-    { stop: "day", ...dayMoney, add: worst, max: millionths(money.day) },
-    { stop: "day", ...monthMoney, add: worst, max: millionths(money.month) },
+  const answers = { key: `guru:a:${visitor}:${day}`, ttl: DAY };
+  const allowed = answersToday();
+  const quota = (used: number): Quota => ({
+    left: Math.max(0, allowed - used),
+    again: Date.parse(day) + DAY * 1000,
+  });
+  const count = (stop: Stop, limit: string, key: string, max: number, ttl: number) => ({
+    stop,
+    limit,
+    key,
+    add: 1,
+    max,
+    ttl,
+  });
+  const coins = (limit: string, entry: { key: string; ttl: number }, usd: number) => ({
+    stop: "day" as const,
+    limit,
+    ...entry,
+    add: worst,
+    max: millionths(usd),
+    fullFor: MONEY_FULL_FOR,
+  });
+  // the money of the day and the answers of the reader are read by their place below: first and third
+  const limits: (Limited & { stop: Stop; limit: string })[] = [
+    coins("money-day", dayMoney, money.day),
+    coins("money-month", monthMoney, money.month),
+    count("answers", "visitor-answers", answers.key, allowed, answers.ttl),
+    count("answers", "visitor-tries", `guru:t:${visitor}:${day}`, one.tries, DAY),
+    count("visitor", "visitor-minute", `guru:v:${visitor}:${minute}`, one.minute, 2 * MINUTE),
+    count("visitor", "network-hour", `guru:n:${network}:${hour}`, around.hour, 2 * HOUR),
+    count("visitor", "network-day", `guru:n:${network}:${day}`, around.day, DAY),
+    count("talk", "talk", `guru:page:${who.page}`, talk.maxQuestions, page.tokenMinutes * MINUTE),
+    count("day", "everybody-hour", `guru:all:${hour}`, everybody.hour, 2 * HOUR),
+    count("day", "everybody-day", `guru:all:${day}`, everybody.day, 2 * DAY),
   ];
-  const full = await ledger.take(limits);
-  if (full !== null) return { stop: limits[full].stop, settle: () => Promise.resolve(0) };
+  const { full, totals } = await ledger.take(limits);
+  if (full !== null)
+    return { stop: limits[full].stop, limit: limits[full].limit, quota: quota(allowed) };
+  const [bookedToday, , used] = totals;
   return {
-    settle: async (real) => {
-      const [total] = await ledger.add([
+    today: bookedToday - worst,
+    settle: (real, answered) => {
+      ledger.owe([
         { ...dayMoney, add: real - worst },
         { ...monthMoney, add: real - worst },
+        ...(answered ? [] : [{ ...answers, add: -1 }]),
       ]);
-      return total;
+      return quota(answered ? used : used - 1);
     },
   };
 }
-
-/** True once a day, when the day has become unusually dear: the moment to write to Kamil. */
-export const isDearDay = async (ledger: Ledger, total: number, now: number): Promise<boolean> =>
-  total >= millionths(GURU.money.tellKamilAt) && ledger.first(`guru:told:${dayOf(now)}`, 2 * DAY);

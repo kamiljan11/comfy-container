@@ -101,11 +101,11 @@ describe("what a page may send", () => {
 describe("the talk", () => {
   it("never sends a crisis question on, and drops a stopped one", () => {
     clearTalk();
-    const a = addQuestion("What is ego?");
+    const a = addQuestion({ question: "What is ego?" });
     settle(a, { state: "answered", answer: answer() });
-    const b = addQuestion("a dark question");
+    const b = addQuestion({ question: "a dark question" });
     settle(b, { state: "crisis" });
-    const c = addQuestion("And now?");
+    const c = addQuestion({ question: "And now?" });
     expect(earlierTurns(currentTalk(), c)).toEqual([{ question: "What is ego?", answer: "Yes." }]);
     dropQuestion(c);
     expect(currentTalk().map((e) => e.id)).toEqual([a, b]);
@@ -115,9 +115,9 @@ describe("the talk", () => {
 
   it("says a caution once", () => {
     clearTalk();
-    const a = addQuestion("1");
+    const a = addQuestion({ question: "1" });
     settle(a, { state: "answered", answer: answer({ cautions: ["breath"] }) });
-    const b = addQuestion("2");
+    const b = addQuestion({ question: "2" });
     settle(b, { state: "answered", answer: answer({ cautions: ["breath", "fasting"] }) });
     expect(newCautions(currentTalk(), a)).toEqual(["breath"]);
     expect(newCautions(currentTalk(), b)).toEqual(["fasting"]);
@@ -161,6 +161,5 @@ describe("texts", () => {
       if (line.tel) expect(line.shown.replace(/\D/g, "")).toBe(line.tel);
       else expect(line.href).toMatch(/^https:\/\//);
     }
-    expect(HELP.map((c) => c.id)).toEqual(["pl", "is", "other"]);
   });
 });

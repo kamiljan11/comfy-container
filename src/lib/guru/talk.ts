@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { GuruAnswer, GuruReply, GuruTurn, Spot } from "./types";
+import type { GuruAnswer, GuruReply, GuruTurn, Quota, Spot } from "./types";
 
 /**
  * The talk with the guru. It lives in the memory of the open page: it survives a click to another
@@ -12,7 +12,9 @@ export type Outcome =
   | { state: "answering"; paragraphs: string[] }
   | { state: "answered"; answer: GuruAnswer }
   | { state: "crisis" }
-  | { state: "pause"; who: "talk" | "visitor" | "day" }
+  | { state: "pause"; who: "talk" | "answers" | "visitor" | "day" }
+  /** Stopped by the reader, who was already writing something else. */
+  | { state: "stopped" }
   | { state: "failed" };
 
 export interface Passage extends Spot {
@@ -26,6 +28,8 @@ export interface Exchange {
   id: number;
   question: string;
   passage?: Passage;
+  /** The chapter that was open: "this chapter" means that one, also when it is asked again. */
+  spot?: Spot;
   outcome: Outcome;
 }
 
@@ -69,11 +73,23 @@ function change(next: Exchange[]) {
 
 export const currentTalk = (): Exchange[] => talk;
 
-export function addQuestion(question: string, passage?: Passage): number {
+export interface Asked {
+  question: string;
+  passage?: Passage;
+  spot?: Spot;
+}
+
+export function addQuestion({ question, passage, spot }: Asked): number {
   const id = nextId++;
   change([
     ...talk,
-    { id, question, ...(passage ? { passage } : {}), outcome: { state: "waiting" } },
+    {
+      id,
+      question,
+      ...(passage ? { passage } : {}),
+      ...(spot ? { spot } : {}),
+      outcome: { state: "waiting" },
+    },
   ]);
   return id;
 }
@@ -93,4 +109,25 @@ export const useTalk = (): Exchange[] =>
     },
     currentTalk,
     () => NOTHING,
+  );
+
+/** What is left of today's answers, as the server said last; null until it said anything. */
+let quota: Quota | null = null;
+export const currentQuota = (): Quota | null => quota;
+export function setQuota(next: Quota | null): void {
+  quota = next;
+  listeners.forEach((tell) => tell());
+}
+/** A stopped answer of which something could be read counts too, but its last word never arrives. */
+export const countStopped = (): void =>
+  setQuota(quota && { ...quota, left: Math.max(0, quota.left - 1) });
+
+export const useQuota = (): Quota | null =>
+  useSyncExternalStore(
+    (tell) => {
+      listeners.add(tell);
+      return () => listeners.delete(tell);
+    },
+    currentQuota,
+    () => null,
   );

@@ -26,7 +26,7 @@ export const askGuru = createServerFn({ method: "POST" })
         const send = (event: GuruEvent) => {
           if (!gone.signal.aborted) controller.enqueue(event);
         };
-        send({ type: "done", reply: await runGuru(data, caller, send, gone.signal) });
+        await runGuru(data, caller, send, gone.signal);
         if (!gone.signal.aborted) controller.close();
       },
       cancel() {

@@ -6,14 +6,16 @@ import { askGuru, openGuru } from "../../../lib/guru/guru.functions";
 import { GURU } from "../../../lib/guru/settings";
 import {
   addQuestion,
+  countStopped,
   currentTalk,
   dropQuestion,
   earlierTurns,
   outcomeOf,
+  setQuota,
   settle,
-  type Passage,
+  type Asked,
 } from "../../../lib/guru/talk";
-import type { GuruReply, Spot } from "../../../lib/guru/types";
+import type { GuruReply } from "../../../lib/guru/types";
 import { doWork } from "../../../lib/guru/work";
 
 interface Page {
@@ -67,13 +69,12 @@ async function freshPage(): Promise<Page | null> {
   return next;
 }
 
-export interface Ask {
-  question: string;
+export interface Ask extends Asked {
   lang: Lang;
-  /** The chapter that is open. */
-  spot?: Spot;
-  passage?: Passage;
 }
+
+/** Reason of an abort: the question stays in the talk instead of going away. */
+export const KEEP = "keep";
 
 async function send(ask: Ask, id: number, signal: AbortSignal): Promise<GuruReply | null> {
   const p = await freshPage();
@@ -118,7 +119,7 @@ function stoppedBy(signal: AbortSignal): Promise<never> {
 /** Asks and writes the outcome into the talk. A question that sounds like a crisis does not leave the
  *  browser: the help lines are here already. */
 export async function askTheGuru(ask: Ask, signal: AbortSignal): Promise<void> {
-  const id = addQuestion(ask.question, ask.passage);
+  const id = addQuestion(ask);
   if (soundsLikeCrisis(ask.question)) return settle(id, { state: "crisis" });
   try {
     const stopped = stoppedBy(signal);
@@ -129,9 +130,13 @@ export async function askTheGuru(ask: Ask, signal: AbortSignal): Promise<void> {
       await wait(GURU.page.minAgeMs + 200);
       reply = await Promise.race([send(ask, id, signal), stopped]);
     }
+    if (reply?.ok && "quota" in reply && reply.quota) setQuota(reply.quota);
     settle(id, outcomeOf(reply));
   } catch (err) {
-    if (signal.aborted) return dropQuestion(id);
+    if (signal.aborted) {
+      if (currentTalk().find((e) => e.id === id)?.outcome.state === "answering") countStopped();
+      return signal.reason === KEEP ? settle(id, { state: "stopped" }) : dropQuestion(id);
+    }
     console.warn("[guru] no answer", err instanceof Error ? err.name : "unknown");
     settle(id, { state: "failed" });
   }

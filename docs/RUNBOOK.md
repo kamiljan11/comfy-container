@@ -184,16 +184,21 @@ wdrozenie; 3) `guru` = `"on"`; 4) dwa pytania na zywo: w logach `[guru] answered
 `guru:money:<dzien>` wieksze po drugim pytaniu. "Nie udalo mi sie odpowiedziec" przy kazdym pytaniu + log `[guru] no counters: ...` =
 magazyn nie dziala, model nie byl pytany, nic nie kosztowalo; powod stoi po dwukropku.
 
-**Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). Sufit liczy sie przed wywolaniem, po
-najwyzszej cenie. Zuzycie: `guru:money:<dzien>` i `guru:money:<miesiac>` w pliku `guru/counters.json` (Vercel Blob), w milionowych
+**Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). 5 odpowiedzi dziennie na adres (`visitor.day`,
+licza sie tylko udzielone; od nowa o polnocy UTC), siec 15/h i 50/dzien, wszyscy 60/h i 200/dzien. **Plan Vercela:** liczby sa dla Pro;
+przed przejsciem na Hobby ustaw `PLAN = "hobby"` i wdroz, inaczej po 2000 zapisow magazyn jest zamkniety na 30 dni. Sufit liczy sie
+przed wywolaniem, po najwyzszej cenie; prawdziwa cena trafia do pliku z nastepnym pytaniem, wiec ostatnie pytanie wyglada na drozsze. Zuzycie: `guru:money:<dzien>` i `guru:money:<miesiac>` w pliku `guru/counters.json` (Vercel Blob), w milionowych
 dolara. **Nie kasuj tego pliku**: liczniki, takze miesieczny sufit, rusza od zera (log `no counters yet`). Drozszy dzien
-(`tellKamilAt`) = jeden mail na `LEAD_TO`. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
+(`tellKamilAt`) = jeden mail na `LEAD_TO`. Wychodzi tylko, gdy w Vercel Production sa `EMAIL_PROVIDER` = `resend` i `RESEND_API_KEY`
+(sprawdzone 2026-12-25: `EMAIL_PROVIDER` = `resend`, klucz jest); bez nich, albo gdy Resend odmowi, w logu stoi `[guru] ALARM NOT SENT`
+i proba wraca po 10 minutach. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
 
-**Logi:** `[guru] answered` (rodzaj, koszt, tokeny, ile cytatow odrzucono), `[guru] no answer` (rodzaj bledu), `the limit of the
-day or the month is used up`. Tresci pytan nie ma nigdzie. `bill could not be corrected` = magazyn licznikow nie odpowiedzial po odpowiedzi;
-zostaje wyzsza cena, wiec sufit zadziala za wczesnie, nie za pozno.
+**Logi:** `[guru] answered` (rodzaj, koszt, tokeny, ile cytatow odrzucono), `[guru] no answer` (rodzaj bledu), `[guru] refused` z
+powodem `why`: `visitor-answers` (piec odpowiedzi wykorzystane), `visitor-tries`, `visitor-minute`, `visitor-loop`, `network-hour`,
+`network-day`, `talk`, `everybody-hour`, `everybody-day`, `money-day`, `money-month`, `page-token`, `foreign-page`, `no-consent`, `empty`, `off`, `no-store`.
+`[guru] the reader left` = czytelnik przerwal, to nie awaria. Tresci pytan ani adresow nie ma nigdzie.
 
-**Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu); `scripts/guru/attack.mjs`
+**Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu; chodzi tez w CI, `quality.yml`); `scripts/guru/attack.mjs`
 (naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,08 USD); `scripts/guru/check-sources.mjs`
 (cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
 

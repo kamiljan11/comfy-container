@@ -49,11 +49,20 @@ export interface GuruAnswer {
   cautions: string[];
 }
 
+/** What a reader has left of today's answers, and from when (ms) the counting starts anew. */
+export interface Quota {
+  left: number;
+  again: number;
+}
+
 export type GuruReply =
-  | { ok: true; answer: GuruAnswer }
+  /** Without a quota the answer was a ready one and took nothing from it. */
+  | { ok: true; answer: GuruAnswer; quota?: Quota }
   /** The guru steps out of the role; the page shows src/data/guru/help.ts. */
   | { ok: true; crisis: true }
-  /** A limit is used up: of this talk, of this visitor, of the day. */
+  /** The reader has had all answers of the day. */
+  | { ok: true; pause: "answers"; quota: Quota }
+  /** Another limit is used up: of this talk, of this visitor, of the day. */
   | { ok: true; pause: "talk" | "visitor" | "day" }
   /** old-page: the token of the page is missing, too old or not worked out. no-consent: the page did not
    *  ask for it, which our own page always does. */
