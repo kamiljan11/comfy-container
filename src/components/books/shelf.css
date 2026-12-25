@@ -27,7 +27,7 @@
   line-height: 1.5;
   text-wrap: pretty;
 }
-.books-page :is(.books-tab, .books-reader-hint) {
+.books-page .books-reader-hint {
   font-size: 0.9375rem;
 }
 .books-page .books-reader-h {
@@ -186,7 +186,7 @@ html:has(.books-page) .nav-cta,
 .shelf-author {
   margin-top: 56px;
 }
-/* pages to swipe through, for the screens where the page-turning view does not open */
+/* pages of the PDFs, standing still: to swipe through on a phone, side by side on a wide screen */
 .shelf-inside {
   margin-top: 56px;
 }
@@ -245,9 +245,18 @@ html:has(.books-page) .nav-cta,
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.shelf-flip {
-  display: none;
-  margin-top: 72px;
+.shelf-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.shelf-ways a {
+  flex: 1 1 14rem;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 0.9375rem;
+  text-align: center;
 }
 @media (min-width: 900px) {
   .shelf {
@@ -279,11 +288,20 @@ html:has(.books-page) .nav-cta,
     flex: 0 1 auto;
     padding-inline: 18px;
   }
-  .shelf-flip {
-    display: block;
-  }
   .shelf-inside {
-    display: none;
+    margin-top: 72px;
+  }
+  .shelf-inside ul {
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: 24px;
+    overflow: visible;
+  }
+  .shelf-inside li {
+    flex: 1 1 0;
+  }
+  .shelf-ways a {
+    flex: 0 1 16rem;
   }
   .books-page {
     padding-bottom: 80px;

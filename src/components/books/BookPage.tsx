@@ -67,7 +67,7 @@ export function BookPage({ book }: { book: BookInfo }) {
             read={read}
             mark={place ? { id: place.id, label: t.stopped } : undefined}
           />
-          <h2>{t.files}</h2>
+          <h2 id="files">{t.files}</h2>
           <Files book={book.key} />
         </section>
       </main>

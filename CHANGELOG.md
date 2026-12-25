@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /ksiazki: the page-turning view ("Leaf through the book page by page") is gone; four still pictures of pages and two ways on, "Read on the site" and "Download PDF / EPUB", stand there on every screen.
 - Books, ways through the reader: the chapter before and after are always in the bar (and on the arrow keys, "?" shows the keys), which also says "chapter 3 of 18"; the line of progress can be tapped or pulled. A slim line at the top leads home, to the books, to the book and to the menu of the site, and comes back when one scrolls up. On a wide screen the contents stand beside the text, with the headings of the chapter that is open and a tick at chapters read; they can be folded away. After a search or a look into another chapter one tap leads back to where one was reading. The title pages of the books have the header and the footer of the site, and on a computer the first lines of a chapter stand on the first screen.
 - Books, tools of the reader (ADR 0023): the bar at the bottom shows them, on a computer with a word under every sign: contents, search, text and colours, A− and A+ in one tap, and "more" with the full screen, the time to the end of the book and the files. The first visit is told about it once.
 - Books, auto-scroll: the text moves by itself at 100 to 300 words a minute (five steps, counted from the words on the screen), through the chapters, with the screen kept on; a touch, a key or an open window stops it.

@@ -35,7 +35,8 @@ const LAST_WORDS = 20;
 
 export function readToEnd(pages: PageInfo[], place: Pick<Place, "id" | "share">): boolean {
   const total = pages.reduce((sum, p) => sum + p.words, 0);
-  return (bookShare(pages, place.id, 1) - place.share) * total <= LAST_WORDS;
+  // a share beyond the chapter comes from another version of the text: the paragraph counts then
+  return Math.abs(bookShare(pages, place.id, 1) - place.share) * total <= LAST_WORDS;
 }
 
 export interface Resume {

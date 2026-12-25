@@ -1,5 +1,5 @@
-// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, a look inside on a
-// phone, arrow keys that do what the page says, the printed address /#beyond, an imprint, the exercises.
+// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, a look inside, the
+// printed address /#beyond, an imprint, the exercises.
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "./fixtures";
 
@@ -74,32 +74,26 @@ for (const width of [320, 390, 900, 1280])
     }
   });
 
-test("the arrow keys turn pages wherever the last click was", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/ksiazki?lang=en");
-  await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: "Show the short version" }).click();
-  const count = page.locator(".bf-count");
-  const turns = async (act: () => Promise<unknown>) => {
-    const before = (await count.textContent())!;
-    await act();
-    await expect(count).not.toHaveText(before);
-  };
-  const press = (key: string) => turns(() => page.keyboard.press(key));
-  await expect(count).toHaveText(/^Page 1 /);
-  await press("ArrowRight");
-  await turns(() => page.getByRole("button", { name: "Next page" }).click());
-  await press("ArrowRight");
-  await press("ArrowLeft");
-  await turns(() => page.locator(".bf-book").click({ position: { x: 800, y: 300 } }));
-  await press("ArrowRight");
-  // in the search field an arrow moves the cursor, not the book
-  const at = await count.textContent();
-  await page.getByRole("button", { name: "Search the site" }).click();
-  await page.getByRole("combobox").fill("ab");
-  await page.keyboard.press("ArrowLeft");
-  await page.waitForTimeout(1500);
-  await expect(count).toHaveText(at!);
+test("on a wide screen the pages stand still beside each other, with two ways on", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/ksiazki?lang=pl");
+  const section = page.getByRole("region", { name: "Zajrzyj do środka" });
+  const boxes = await section
+    .locator("li img")
+    .evaluateAll((all) => all.map((i) => i.getBoundingClientRect().toJSON()));
+  expect(boxes).toHaveLength(4);
+  for (const b of boxes) expect(b.top).toBe(boxes[0].top);
+  expect(boxes[3].right).toBeLessThanOrEqual(1366);
+  await expect(page.locator(".bf-stage, .books-tab")).toHaveCount(0);
+  await expect(section.getByRole("link", { name: "Czytaj na stronie" })).toHaveAttribute(
+    "href",
+    "/ksiazki/short/opening",
+  );
+  await section.getByRole("link", { name: "Pobierz PDF / EPUB" }).click();
+  await expect(page.locator("#files")).toBeInViewport();
+  await expect(page.getByRole("link", { name: /^EPUB/ })).toBeInViewport();
 });
 
 test("no wave runs through words", async ({ page }) => {

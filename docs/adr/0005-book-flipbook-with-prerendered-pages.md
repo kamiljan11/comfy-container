@@ -1,6 +1,8 @@
 # 0005 — The books on /ksiazki as a flipbook of pre-rendered pages
 
-- Status: accepted
+- Status: superseded by 0019 and, on 2026-12-25, taken off the page (Kamil: the reader is for reading, the PDF for its looks).
+  The component is gone; the pictures in `public/books/pages`, their script and the packages `react-pageflip` and `page-flip`
+  are still there and can go in a change of their own.
 - Date: 2026-09-21
 
 ## Context

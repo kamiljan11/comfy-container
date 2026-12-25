@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { BookErrorBoundary } from "../components/BookErrorBoundary";
+import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
 import { LookInside } from "../components/books/LookInside";
 import shelfCss from "../components/books/shelf.css?url";
@@ -17,26 +16,8 @@ import { pageMeta } from "../lib/seo";
 
 /**
  * /ksiazki: the two books (ADR 0019). "Read" opens the text reader, on a phone and on a computer;
- * the files are named by what they are for. The page-turning pictures of the printed pages (ADR 0005)
- * stay for wide screens and load only when somebody asks for them.
+ * the files are named by what they are for, and four still pictures show the printed pages.
  */
-
-const BookFlip = lazy(() =>
-  import("../components/BookFlip")
-    .then((m) => ({ default: m.BookFlip }))
-    .catch((err: unknown) => {
-      console.error("[books] flipbook failed to load", err);
-      return { default: BookFlipUnavailable };
-    }),
-);
-
-function BookFlipUnavailable({ lang }: { lang: Lang }) {
-  return (
-    <p className="books-reader-error" role="status">
-      {COPY[lang].failed}
-    </p>
-  );
-}
 
 const BOOKS: { key: BookKey; title: string }[] = [
   { key: "short", title: "Simplified Practical Spirituality²" },
@@ -54,12 +35,6 @@ type Copy = {
   read: string;
   contents: string;
   take: string;
-  flip: string;
-  flipLead: string;
-  flipHint: string;
-  flipOpen: Record<BookKey, string>;
-  loading: string;
-  failed: string;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -75,13 +50,6 @@ const COPY: Record<Lang, Copy> = {
     read: "Czytaj",
     contents: "Spis treści",
     take: "Do pobrania",
-    flip: "Przejrzyj książkę strona po stronie",
-    flipLead:
-      "Tak wygląda książka w pliku PDF. To są obrazy stron; ten sam tekst do czytania otwiera „Czytaj” powyżej.",
-    flipHint: "Przewracaj strony kliknięciem albo strzałkami na klawiaturze.",
-    flipOpen: { short: "Pokaż wersję skróconą", full: "Pokaż pełny przewodnik" },
-    loading: "Wczytuję książkę…",
-    failed: "Podgląd stron nie wczytał się. Obie książki są do czytania i pobrania powyżej.",
   },
   en: {
     eyebrow: "BOOKS",
@@ -95,13 +63,6 @@ const COPY: Record<Lang, Copy> = {
     read: "Read",
     contents: "Contents",
     take: "Download",
-    flip: "Leaf through the book page by page",
-    flipLead:
-      "This is how the book looks in the PDF. These are pictures of the pages; “Read” above opens the same text for reading.",
-    flipHint: "Turn pages with a click or the arrow keys.",
-    flipOpen: { short: "Show the short version", full: "Show the complete guidebook" },
-    loading: "Loading the book…",
-    failed: "The page preview did not load. Both books can be read and downloaded above.",
   },
 };
 
@@ -159,7 +120,6 @@ function BooksPage() {
           ))}
         </div>
         <LookInside lang={lang} />
-        <Flip lang={lang} />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}
@@ -237,48 +197,5 @@ function BookCard({
         </li>
       </ul>
     </article>
-  );
-}
-
-/** Pictures of the printed pages. Hidden on narrow screens (shelf.css), where they were too small to
- *  read; nothing of it is fetched before a click. */
-function Flip({ lang }: { lang: Lang }) {
-  const c = COPY[lang];
-  const [book, setBook] = useState<BookKey | null>(null);
-  return (
-    <section className="shelf-flip" aria-labelledby="shelf-flip-h">
-      <h2 className="books-reader-h" id="shelf-flip-h">
-        {c.flip}
-      </h2>
-      <p className="books-reader-hint" id="shelf-flip-hint">
-        {book ? c.flipHint : c.flipLead}
-      </p>
-      <div className="books-tabs" role="group" aria-labelledby="shelf-flip-h">
-        {BOOKS.map(({ key }) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={book === key}
-            className="books-tab"
-            onClick={() => setBook(key)}
-          >
-            {c.flipOpen[key]}
-          </button>
-        ))}
-      </div>
-      {book && (
-        <BookErrorBoundary key={book} book={book} fallback={<BookFlipUnavailable lang={lang} />}>
-          <Suspense
-            fallback={
-              <div className="books-reader-wait" role="status">
-                {c.loading}
-              </div>
-            }
-          >
-            <BookFlip book={book} title={c.editions[book]} lang={lang} hintId="shelf-flip-hint" />
-          </Suspense>
-        </BookErrorBoundary>
-      )}
-    </section>
   );
 }

@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { Lang } from "../../i18n";
-import type { BookKey } from "../../lib/reader/pages";
+import { FRONT_ID, type BookKey } from "../../lib/reader/pages";
 
-/** Four pages of the PDFs to swipe through on a phone, where the page-turning view does not open. The
+/** Four pages of the PDFs, standing still (Kamil, 25.12.2026: no page-turning effects). The
  *  pictures are copies in public/books/inside, so a new page count does not move them; after a new layout
  *  take them again from public/books/pages: short 10, 13, 76 and full 157 on 25.12.2026. */
 const PAGES: {
@@ -73,14 +73,18 @@ const PAGES: {
   },
 ];
 
-const COPY: Record<Lang, { title: string; hint: string }> = {
+const COPY: Record<Lang, { title: string; hint: string; read: string; take: string }> = {
   pl: {
     title: "Zajrzyj do środka",
-    hint: "Cztery strony z plików PDF. Przesuń palcem; dotknięcie otwiera ten rozdział do czytania.",
+    hint: "Cztery strony z plików PDF. Każda otwiera swój rozdział do czytania na stronie.",
+    read: "Czytaj na stronie",
+    take: "Pobierz PDF / EPUB",
   },
   en: {
     title: "Look inside",
-    hint: "Four pages from the PDFs. Swipe to see them; a tap opens that chapter to read.",
+    hint: "Four pages from the PDFs. Each opens its chapter to read on the site.",
+    read: "Read on the site",
+    take: "Download PDF / EPUB",
   },
 };
 
@@ -109,6 +113,19 @@ export function LookInside({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ul>
+      {/* the short book: the one to start with */}
+      <p className="shelf-ways">
+        <Link
+          className="btn-primary"
+          to="/ksiazki/$book/$chapter"
+          params={{ book: "short", chapter: FRONT_ID }}
+        >
+          {c.read}
+        </Link>
+        <Link className="btn-ghost" to="/ksiazki/$book" params={{ book: "short" }} hash="files">
+          {c.take}
+        </Link>
+      </p>
     </section>
   );
 }

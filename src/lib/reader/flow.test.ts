@@ -53,6 +53,10 @@ describe("where to continue", () => {
     expect(resumeAt(SHORT, { id: "gone", title: "", block: 3, share: 0.4 })).toBeNull();
     expect(resumeAt(SHORT, null)).toBeNull();
   });
+  it("goes by the paragraph when the share belongs to another version of the text", () => {
+    const old = { ...place("what-is-spirituality", 5, 0.5), share: 0.45 };
+    expect(resumeAt(SHORT, old)).toEqual({ page: SHORT[2], hash: "b5" });
+  });
   it("does not take a page for read when its last paragraph is still to come", () => {
     expect(readToEnd(FULL, place("practice-micro-awareness", 40, 0.95, FULL))).toBe(false);
     expect(readToEnd(FULL, place("practice-micro-awareness", 49, 0.999, FULL))).toBe(true);
