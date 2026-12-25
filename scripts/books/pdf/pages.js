@@ -611,15 +611,21 @@
     // The index of exercises and the picture credits: navigation, made of the author's own
     // headings and captions.
     const more = [];
-    const indexPages = exerciseIndex(exercises, where, bookTitle);
+    const credited = pictures
+      .filter((f) => f.block.source)
+      .sort((a, b) => where[a.anchor] - where[b.anchor]);
+    // A handful of credits may stand under the index: what they need there, title and white included.
+    const alone = credited.length ? creditPages(credited, where, bookTitle) : [];
+    const below =
+      alone.length === 1 && credited.length <= CREDITS_UNDER.most
+        ? CREDITS_UNDER.above + alone[0].fill * PAGE.height
+        : 0;
+    const indexPages = exerciseIndex(exercises, where, bookTitle, below);
     if (indexPages.length) {
       starts.set("exercises", pages.length + 1);
       more.push({ id: "exercises", title: INDEX_TITLE });
       pages.push(...indexPages);
     }
-    const credited = pictures
-      .filter((f) => f.block.source)
-      .sort((a, b) => where[a.anchor] - where[b.anchor]);
     if (credited.length) {
       more.push({ id: "picture-credits", title: CREDITS_TITLE });
       // A handful of credits stands under the index on its last page, where that page has the
@@ -889,7 +895,7 @@
    * page are evened out.
    */
   const INDEX_FEW = 12;
-  function exerciseIndex(groups, where, bookTitle) {
+  function exerciseIndex(groups, where, bookTitle, below = 0) {
     if (!groups.length) return [];
     const colW = (PAGE.body - INDEX.gutter) / 2;
     const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
@@ -974,19 +980,27 @@
     const full = (n) => PAGE.height - (n < 2 ? INDEX.top : 0);
     const entriesOf = (cols) =>
       cols.reduce((n, c) => n + c.placed.filter(([b]) => !b.head).length, 0);
-    let columns = pour(full);
-    const sheets = Math.ceil(columns.length / 2);
-    const few = sheets > 1 && entriesOf(columns.slice(2 * (sheets - 1))) < INDEX_FEW;
-    // `foot`: where a column may end at the lowest, measured from the head of the page.
-    const evened = (n) => few || n >= 2 * (sheets - 1);
-    for (let foot = 100; foot < PAGE.height; foot += 6) {
-      const top = (n) => (n < 2 ? INDEX.top : 0);
-      const even = pour((n) => (evened(n) ? Math.min(foot - top(n), full(n)) : full(n)));
-      if (even.length <= 2 * sheets) {
-        columns = even;
-        break;
+    const poured = pour(full);
+    const sheets = Math.ceil(poured.length / 2);
+    const few = sheets > 1 && entriesOf(poured.slice(2 * (sheets - 1))) < INDEX_FEW;
+    const top = (n) => (n < 2 ? INDEX.top : 0);
+    /** Columns that end at the same height: those of every page (`all`), or of the last page only. */
+    const evenOut = (all) => {
+      // `foot`: where a column may end at the lowest, measured from the head of the page.
+      for (let foot = 100; foot < PAGE.height; foot += 6) {
+        const evened = (n) => all || n >= 2 * (sheets - 1);
+        const even = pour((n) => (evened(n) ? Math.min(foot - top(n), full(n)) : full(n)));
+        if (even.length <= 2 * sheets) return even;
       }
-    }
+      return poured;
+    };
+    const footOf = (cols) =>
+      Math.max(...cols.slice(2 * (sheets - 1)).map((c, k) => top(2 * (sheets - 1) + k) + c.y));
+    // `below`: px that the picture credits need under the index. Where they fit under one of
+    // the two ways and not under the other, that way is taken: a page less, and no thin pages.
+    const ways = few ? [evenOut(true), evenOut(false)] : [evenOut(false)];
+    const columns =
+      (below && ways.find((cols) => footOf(cols) + below <= PAGE.height + 0.5)) || ways[0];
     const pages = [];
     for (let n = 0; n < columns.length; n += 2) {
       const pair = columns.slice(n, n + 2);
