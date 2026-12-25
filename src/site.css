@@ -1748,7 +1748,14 @@ section {
 @media (max-width: 1024px) {
   .about-grid {
     grid-template-columns: 1fr 240px;
-    gap: 48px;
+    column-gap: 48px;
+  }
+  .about-grid > .omnie-head {
+    grid-column: 1 / -1;
+  }
+  .about-grid > .about-photo {
+    grid-area: 3 / 2;
+    align-self: start;
   }
   .engage-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -9246,31 +9253,7 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
     padding: 88px 0 120px;
   }
 
-  /* home, first screen: under the title the words on the left, the figures on the right */
-  .hero-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto auto auto 1fr;
-    column-gap: 72px;
-  }
-  .hero-content > * {
-    grid-column: 1;
-  }
-  .hero-content > :is(.hero-eyebrow, .hero-h1) {
-    grid-column: 1 / -1;
-  }
-  .hero-content > .hero-stats {
-    grid-area: 3 / 2 / 6;
-    align-self: end;
-    padding: 0;
-  }
-  .hero-content > .hero-partner {
-    padding-bottom: 0;
-  }
-  .hero {
-    padding-bottom: 64px;
-  }
-  /* two lines, the first as wide as the page: three short ones left the right half empty */
+  /* home, first screen: two lines, the first as wide as the page: three short ones left the right half empty */
   .hero-h1 {
     font-size: min(5.9vw, 5.1rem);
   }
@@ -9460,5 +9443,30 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   }
   .cs-head > .cs-intro {
     margin: 0;
+  }
+}
+
+/* where both fit (the two buttons and the three figures side by side) */
+@media (min-width: 1280px) {
+  /* home, first screen: under the title the words on the left, the figures on the right */
+  .hero {
+    padding-bottom: 64px;
+  }
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 72px;
+  }
+  .hero-content > * {
+    grid-column: 1;
+  }
+  .hero-content > :is(.hero-eyebrow, .hero-h1) {
+    grid-column: 1 / -1;
+  }
+  .hero-content > .hero-stats {
+    grid-area: 3 / 2 / 6;
+    align-self: end;
+    padding: 0;
   }
 }
