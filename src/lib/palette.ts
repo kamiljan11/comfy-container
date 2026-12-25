@@ -109,7 +109,7 @@ export const PALETTE_COPY: Record<Lang, PaletteCopy> = {
 const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
   en: [
     { label: "Home", hint: "The offer on one page", href: "/" },
-    { label: "Services", hint: "All six kinds of work", href: "/uslugi" },
+    { label: "Services", hint: "Systems, automation, AI for your team", href: "/uslugi" },
     { label: "Areas", hint: "Where in a company the work lands", href: "/obszary" },
     {
       label: "Case studies",
@@ -121,7 +121,7 @@ const PAGES: Record<Lang, { label: string; hint: string; href: string }[]> = {
   ],
   pl: [
     { label: "Strona główna", hint: "Oferta na jednej stronie", href: "/" },
-    { label: "Usługi", hint: "Sześć rodzajów pracy", href: "/uslugi" },
+    { label: "Usługi", hint: "Systemy, automatyzacja, AI dla zespołu", href: "/uslugi" },
     { label: "Obszary", hint: "Gdzie w firmie ląduje automatyzacja", href: "/obszary" },
     {
       label: "Realizacje",

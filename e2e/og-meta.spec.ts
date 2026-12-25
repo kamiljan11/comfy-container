@@ -18,6 +18,7 @@ const PAGES = [
   "/polityka-prywatnosci",
   "/uslugi",
   "/uslugi/integracje",
+  "/uslugi/szkolenia-ai-dla-firm",
   "/blog",
   ...postsOut(today()).map((p) => `/blog/${p.slug}`),
 ];

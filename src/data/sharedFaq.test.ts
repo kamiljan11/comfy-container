@@ -22,6 +22,11 @@ describe("pageFaq", () => {
     expect(faq[0]?.a).toBe("Własna odpowiedź.");
   });
 
+  it("adds nothing to a page that answers everything itself", () => {
+    const own: Service = { ...base, ownFaqOnly: true };
+    expect(pageFaq(own, "pl")).toEqual(base.faq);
+  });
+
   it("answers in English on English pages", () => {
     expect(pageFaq(SERVICES.en[0] as Service, "en").map((f) => f.q)).toContain("Is it secure?");
   });

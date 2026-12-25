@@ -103,7 +103,7 @@ export const T: Record<Lang, SiteTranslation> = {
     },
     solutions: {
       label: "How I can help",
-      title: "Six ways to take work off your team",
+      title: "What I can do for your company",
       lead: "Pick the one closest to what hurts.",
       more: "See how it works →",
       proofLabel: "Running in production",
@@ -307,7 +307,7 @@ export const T: Record<Lang, SiteTranslation> = {
     },
     solutions: {
       label: "Jak mogę pomóc",
-      title: "Sześć sposobów, żeby zdjąć pracę z Twojego zespołu",
+      title: "Co mogę zrobić dla Twojej firmy",
       lead: "Wybierz to, co najbliżej Twojego problemu.",
       more: "Zobacz, jak to działa →",
       proofLabel: "Działa w produkcji",
