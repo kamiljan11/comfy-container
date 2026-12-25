@@ -55,6 +55,12 @@ describe("what a page may send", () => {
     expect(toGuruAsk(raw).question).toBe("");
   });
 
+  it("takes nothing but a plain yes for a consent", () => {
+    for (const agreed of [undefined, "true", 1, {}, false])
+      expect(toGuruAsk({ question: "q", agreed }).agreed).toBe(false);
+    expect(toGuruAsk({ question: "q", agreed: true }).agreed).toBe(true);
+  });
+
   it("keeps a place in the book", () => {
     const spot = { book: "full", id: "what-is-spirituality", block: 4 };
     expect(toGuruAsk({ question: "q", spot, words: "marked" })).toMatchObject({

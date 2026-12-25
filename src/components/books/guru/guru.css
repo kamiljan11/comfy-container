@@ -270,6 +270,39 @@
   text-align: left;
 }
 
+/* asked once, before the first question is sent */
+.guru-consent {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+}
+.rd-sheet-guru .guru-consent:focus-visible {
+  outline: none; /* the focus stands here only to be read out; the buttons show theirs */
+}
+.guru-consent h3 {
+  margin: 0;
+  font: 600 1.125rem/1.3 var(--g-face);
+}
+.guru-consent div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.guru-consent button {
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--g-soft);
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font: 600 1rem var(--g-face);
+}
+.guru-consent button:first-child {
+  border-color: var(--g-gold);
+  background: var(--g-gold);
+  color: var(--g-bg);
+}
+
 /* question and answer */
 .guru-turn {
   padding-top: 1.5rem;
@@ -318,6 +351,10 @@
 }
 .guru-wait button {
   min-height: 2.75rem;
+}
+.guru-privacy button {
+  min-height: 1.5rem; /* room for a finger */
+  margin-right: 0.75rem;
 }
 .guru-quote blockquote {
   font: italic 500 1.25rem/1.4 var(--g-display);

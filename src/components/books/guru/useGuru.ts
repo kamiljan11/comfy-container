@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "../../../i18n";
 import { soundsLikeCrisis } from "../../../lib/guru/crisis";
+import { hasConsent } from "../../../lib/guru/consent";
 import { askGuru, openGuru } from "../../../lib/guru/guru.functions";
 import { GURU } from "../../../lib/guru/settings";
 import {
@@ -84,6 +85,7 @@ async function send(ask: Ask, id: number, signal: AbortSignal): Promise<GuruRepl
       lang: ask.lang,
       earlier: earlierTurns(currentTalk(), id),
       page: { token: p.token, work: await p.work },
+      agreed: hasConsent(),
       ...(spot ? { spot: { book: spot.book, id: spot.id, block: spot.block } } : {}),
       ...(ask.passage?.words ? { words: ask.passage.words } : {}),
     },

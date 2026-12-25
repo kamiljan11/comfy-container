@@ -16,7 +16,8 @@ import { type Lang } from "../i18n";
  *   lead.server.ts, waitlist.server.ts, slowniczekSuggest.server.ts and bot.server.ts);
  * - the guru of the books sends the question, the last turns and the place in the book to Anthropic
  *   and stores none of it; the talk lives in the memory of the open page (src/lib/guru/talk.ts), the
- *   ledger gets a keyed hash of the address for a day (src/server/guru.guard.ts, ADR 0020);
+ *   ledger gets a keyed hash of the address for a day (src/server/guru.guard.ts, ADR 0020); the consent
+ *   is asked for before the first question and kept in localStorage (src/lib/guru/consent.ts);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);
  * - the reader of the books keeps the place and the look in localStorage (src/lib/reader/storage.ts) and a
  *   copy of the book and its pages in the browser's cache (src/lib/reader/held.ts, public/ksiazki-sw.js);
@@ -40,7 +41,7 @@ export type PrivacyDoc = {
 };
 
 /** The one place the policy date lives; the page formats it per language. */
-export const PRIVACY_UPDATED = "2026-12-24";
+export const PRIVACY_UPDATED = "2026-12-25";
 
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   pl: {
@@ -74,9 +75,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "Guru przy książkach",
         p: [
           "Przy książkach (/ksiazki) możesz zapytać Guru, czyli czat AI o ich treści. Pytanie, ostatnie wypowiedzi rozmowy i miejsce w książce, które czytasz, trafiają do modelu AI (Anthropic, USA), który przygotowuje odpowiedź. Strona nie zapisuje rozmowy, także w przeglądarce: znika po odświeżeniu albo zamknięciu karty, a logi serwera nie zawierają jej treści. Anthropic usuwa pytania i odpowiedzi do 30 dni, a dłużej trzyma tylko to, co narusza jego zasady albo czego wymaga prawo.",
-          "Pytania o wiarę, zdrowie i życie wewnętrzne mogą być danymi wrażliwymi (art. 9 RODO). Decydujesz, co piszesz; nie podawaj nazwisk ani danych, po których można rozpoznać Ciebie albo kogoś innego. Podstawa prawna: art. 6 ust. 1 lit. f RODO (odpowiedź na Twoje pytanie), a dla danych wrażliwych Twoja wyraźna zgoda, art. 9 ust. 2 lit. a RODO.",
+          "Pytania o wiarę, zdrowie i życie wewnętrzne mogą być danymi wrażliwymi (art. 9 RODO). Decydujesz, co piszesz; nie podawaj nazwisk ani danych, po których można rozpoznać Ciebie albo kogoś innego. Podstawa prawna: art. 6 ust. 1 lit. f RODO (odpowiedź na Twoje pytanie), a dla danych wrażliwych Twoja wyraźna zgoda, art. 9 ust. 2 lit. a RODO. Guru pyta o nią przed pierwszym pytaniem, a bez niej nic nie wysyła. To, że zgoda padła, pamięta tylko Twoja przeglądarka (localStorage). Cofniesz ją w oknie Guru przyciskiem „Cofnij zgodę”.",
           "Pytanie, które brzmi jak kryzys, na przykład o samobójstwie albo przemocy, strona rozpoznaje jeszcze w przeglądarce. Zwykle nigdzie go nie wysyła, tylko pokazuje telefony pomocy.",
-          "Żeby nikt nie nadużywał Guru, serwer liczy pytania. Zamiast adresu IP zapisuje jego zaszyfrowany skrót, inny każdego dnia, i usuwa go po 24 godzinach. Odpowiedzi na często powtarzane pytania trzyma w pamięci do 24 godzin, bez pytania i bez informacji, kto pytał.",
+          "Żeby nikt nie nadużywał Guru, serwer liczy pytania. Zamiast adresu IP zapisuje na Vercelu jego zaszyfrowany skrót, inny każdego dnia. Skrót traci ważność po 24 godzinach i znika przy następnym pytaniu, które ktokolwiek zada. Odpowiedzi na często powtarzane pytania trzyma w pamięci do 24 godzin, bez pytania i bez informacji, kto pytał.",
         ],
       },
       {
@@ -158,9 +159,9 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         h: "The guru next to the books",
         p: [
           "Next to the books (/ksiazki) you can ask the Guru, an AI chat about what they say. Your question, the last few turns of the talk and the place in the book you are reading go to an AI model (Anthropic, USA) that writes the reply. The site does not store the talk, not even in your browser: it is gone when you reload or close the tab, and the server logs hold none of its words. Anthropic deletes questions and answers within 30 days and keeps longer only what breaks its rules or what the law requires.",
-          "Questions about faith, health and inner life can be sensitive data (Art. 9 GDPR). You decide what you write; leave out names and anything that identifies you or somebody else. Legal basis: Art. 6(1)(f) GDPR (answering your question) and, for sensitive data, your explicit consent, Art. 9(2)(a) GDPR.",
+          "Questions about faith, health and inner life can be sensitive data (Art. 9 GDPR). You decide what you write; leave out names and anything that identifies you or somebody else. Legal basis: Art. 6(1)(f) GDPR (answering your question) and, for sensitive data, your explicit consent, Art. 9(2)(a) GDPR. The Guru asks for it before the first question and sends nothing without it. That you agreed is remembered only by your browser (localStorage). You take it back in the window of the Guru with the button “Take back my consent”.",
           "A question that sounds like a crisis, for example about suicide or violence, is recognised in your browser. As a rule it is sent nowhere, the page shows help lines instead.",
-          "To keep the Guru from being abused, the server counts questions. Instead of the IP address it stores a keyed hash of it, a different one every day, and deletes it after 24 hours. Answers to questions that are asked often stay in memory for up to 24 hours, without the question and without a trace of who asked.",
+          "To keep the Guru from being abused, the server counts questions. Instead of the IP address it stores a keyed hash of it on Vercel, a different one every day. The hash expires after 24 hours and is gone with the next question that anybody asks. Answers to questions that are asked often stay in memory for up to 24 hours, without the question and without a trace of who asked.",
         ],
       },
       {

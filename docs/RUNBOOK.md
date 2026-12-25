@@ -178,15 +178,19 @@ gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powst
 **Wlacz / wylacz bez wdrozenia:** w schowku konfiguracji Vercel (ten sam, co `chatModel`) wartosc `guru` = `"on"` wlacza, kazda
 inna albo brak wylacza. Dziala do minuty. Wylaczony Guru znika ze stron, ksiazki dzialaja jak zwykle.
 
-**Pierwsze wlaczenie:** 1) Vercel -> Storage -> Redis (Upstash, plan darmowy) podlaczony do projektu: ustawia `KV_REST_API_URL` i
-`KV_REST_API_TOKEN`; 2) nowe wdrozenie; 3) `guru` = `"on"`; 4) dwa pytania na zywo i w logach `[guru] answered` z `usd`.
+**Pierwsze wlaczenie:** 1) Vercel -> projekt comfy-container -> Storage -> Create Storage -> Blob -> dostep **Private** (nie da sie
+zmienic pozniej), region iad1 (tam dzialaja funkcje), podlaczony do projektu, tylko Production: ustawia `BLOB_STORE_ID`; 2) nowe
+wdrozenie; 3) `guru` = `"on"`; 4) dwa pytania na zywo: w logach `[guru] answered` z `usd`, w Storage plik `guru/counters.json`, a w nim
+`guru:money:<dzien>` wieksze po drugim pytaniu. "Nie udalo mi sie odpowiedziec" przy kazdym pytaniu + log `[guru] no counters: ...` =
+magazyn nie dziala, model nie byl pytany, nic nie kosztowalo; powod stoi po dwukropku.
 
 **Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). Sufit liczy sie przed wywolaniem, po
-najwyzszej cenie. Zuzycie: klucze `guru:money:<dzien>` i `guru:money:<miesiac>` w Redisie, w milionowych dolara. Drozszy dzien
+najwyzszej cenie. Zuzycie: `guru:money:<dzien>` i `guru:money:<miesiac>` w pliku `guru/counters.json` (Vercel Blob), w milionowych
+dolara. **Nie kasuj tego pliku**: liczniki, takze miesieczny sufit, rusza od zera (log `no counters yet`). Drozszy dzien
 (`tellKamilAt`) = jeden mail na `LEAD_TO`. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
 
 **Logi:** `[guru] answered` (rodzaj, koszt, tokeny, ile cytatow odrzucono), `[guru] no answer` (rodzaj bledu), `the limit of the
-day or the month is used up`. Tresci pytan nie ma nigdzie. `bill could not be corrected` = Redis nie odpowiedzial po odpowiedzi;
+day or the month is used up`. Tresci pytan nie ma nigdzie. `bill could not be corrected` = magazyn licznikow nie odpowiedzial po odpowiedzi;
 zostaje wyzsza cena, wiec sufit zadziala za wczesnie, nie za pozno.
 
 **Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu); `scripts/guru/attack.mjs`

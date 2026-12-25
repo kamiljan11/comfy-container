@@ -2,6 +2,7 @@
 // facts it states to the code, so a change on one side fails the build.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { GURU_COPY } from "../lib/guru/copy";
 import { GURU } from "../lib/guru/settings";
 import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
 import { GURU_VISITOR_WINDOW_MS } from "../server/guru.server";
@@ -62,6 +63,9 @@ describe("privacy policy", () => {
     expect(text("en")).toContain("does not store the talk, not even in your browser");
     for (const file of ["../lib/guru/talk.ts", "../components/books/guru/useGuru.ts"])
       expect(src(file)).not.toMatch(/(local|session)Storage\.|indexedDB|document\.cookie/);
+    expect(src("../lib/guru/consent.ts")).toContain("localStorage.setItem(CONSENT_KEY");
+    for (const lang of ["pl", "en"] as const)
+      expect(text(lang)).toContain(GURU_COPY[lang].consent.takeBack);
     expect(GURU.memory.hours).toBe(24);
     expect(text("pl")).toContain("w pamięci do 24 godzin");
   });

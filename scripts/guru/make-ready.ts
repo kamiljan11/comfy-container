@@ -3,7 +3,8 @@
  * most, so that they cost nothing and come at once. Asks the PAID model once for each (about 0.03 USD in
  * all). Run it again after a change of the books or the rules, and READ every answer before you commit it.
  *
- *   npx esbuild scripts/guru/make-ready.ts --bundle --platform=node --format=esm --outfile=/tmp/ready.mjs
+ *   npx esbuild scripts/guru/make-ready.ts --bundle --platform=node --format=esm --outfile=/tmp/ready.mjs \
+ *     --banner:js="import{createRequire}from'node:module';const require=createRequire(import.meta.url);"
  *   ANTHROPIC_API_KEY=... node /tmp/ready.mjs <repository>
  */
 import { writeFileSync } from "node:fs";
@@ -46,7 +47,7 @@ const answers: { questions: string[]; raw: string }[] = [];
 for (const lang of ["pl", "en"] as const)
   for (const questions of QUESTIONS[lang]) {
     const got = await answerQuestion(
-      { question: questions[0], lang, earlier: [], page: { token: "", work: 0 } },
+      { question: questions[0], lang, earlier: [], page: { token: "", work: 0 }, agreed: true },
       k,
       { start: () => {}, text: () => {} },
       new AbortController().signal,

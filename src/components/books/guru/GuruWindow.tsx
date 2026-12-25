@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { Lang } from "../../../i18n";
+import { hasConsent, setConsent, useConsent } from "../../../lib/guru/consent";
 import { GURU_COPY } from "../../../lib/guru/copy";
+import { soundsLikeCrisis } from "../../../lib/guru/crisis";
 import { GURU } from "../../../lib/guru/settings";
 import {
   clearTalk,
@@ -44,6 +46,9 @@ export function GuruWindow({
   const t = GURU_COPY[lang];
   const talk = useTalk();
   const [question, setQuestion] = useState("");
+  const agreed = useConsent();
+  /** The question that waits for the consent of the reader; nothing of it has left the browser. */
+  const [held, setHeld] = useState<string | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
   const call = useRef<AbortController | null>(null);
   const hint = useId();
@@ -55,6 +60,15 @@ export function GuruWindow({
     // on a phone the keyboard would cover the window before anybody has read it
     if (open && window.matchMedia("(pointer: fine)").matches) field.current?.focus();
   }, [open]);
+
+  const asking = held !== null;
+  const wasAsking = useRef(false);
+  useEffect(() => {
+    // the field was away while the consent was asked for; a phone would open its keyboard for nothing
+    if (wasAsking.current && !asking && window.matchMedia("(pointer: fine)").matches)
+      field.current?.focus();
+    wasAsking.current = asking;
+  }, [asking]);
 
   const lastId = last?.id;
   useEffect(() => {
@@ -69,6 +83,8 @@ export function GuruWindow({
   function ask(text: string) {
     const asked = text.trim();
     if (!asked || busy) return;
+    // somebody in a crisis gets the help lines at once: they are on the page and nothing is sent
+    if (!hasConsent() && !soundsLikeCrisis(asked)) return setHeld(asked);
     call.current = new AbortController();
     void askTheGuru(
       { question: asked, lang, ...(spot ? { spot } : {}), ...(passage ? { passage } : {}) },
@@ -81,6 +97,14 @@ export function GuruWindow({
     if (last) setQuestion(last.question);
     call.current?.abort();
     field.current?.focus();
+  }
+  function answerConsent(yes: boolean) {
+    const waiting = held ?? "";
+    setHeld(null);
+    if (yes) {
+      setConsent(true);
+      ask(waiting);
+    } else setQuestion(waiting);
   }
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -111,7 +135,8 @@ export function GuruWindow({
             />
           ))}
         </div>
-        {talk.length === 0 && (
+        {held !== null && <Consent lang={lang} question={held} onAnswer={answerConsent} />}
+        {talk.length === 0 && !asking && (
           <ul className="guru-starters" role="list">
             {(spot ? t.startersInReader : t.starters).map((s) => (
               <li key={s}>
@@ -123,8 +148,9 @@ export function GuruWindow({
           </ul>
         )}
       </div>
-      <form className="guru-form" onSubmit={onSubmit}>
-        {inCrisis && <HelpLine lang={lang} />}
+      {/* one decision at a time: while the consent is asked for there is no field */}
+      <form className="guru-form" onSubmit={onSubmit} hidden={asking}>
+        {inCrisis && !asking && <HelpLine lang={lang} />}
         {passage ? (
           <p className="guru-passage">
             <span>
@@ -187,9 +213,62 @@ export function GuruWindow({
               </button>
             </>
           )}
+          {agreed && !busy && (
+            <>
+              {" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setConsent(false);
+                  clearTalk(); // its last turns would go along with the next question
+                }}
+              >
+                {t.consent.takeBack}
+              </button>
+            </>
+          )}
         </p>
       </form>
     </Sheet>
+  );
+}
+
+/** Asked once, before the first question is sent. */
+function Consent({
+  lang,
+  question,
+  onAnswer,
+}: {
+  lang: Lang;
+  question: string;
+  onAnswer: (yes: boolean) => void;
+}) {
+  const t = GURU_COPY[lang];
+  const title = useId();
+  const box = useRef<HTMLElement>(null);
+  // on the box, not on the button: a second Enter must not agree by accident
+  useEffect(() => box.current?.focus(), []);
+  return (
+    <section className="guru-consent" ref={box} tabIndex={-1} aria-labelledby={title}>
+      <p className="guru-q">
+        <span className="guru-hidden">{t.you} </span>
+        {question}
+      </p>
+      <h3 id={title}>{t.consent.title}</h3>
+      <p>
+        {t.consent.text} <Link to="/polityka-prywatnosci">{t.privacyLink}</Link>
+      </p>
+      <div>
+        <button type="button" onClick={() => onAnswer(true)}>
+          {t.consent.yes}
+        </button>
+        <button type="button" onClick={() => onAnswer(false)}>
+          {t.consent.no}
+        </button>
+      </div>
+      {/* a crisis that crisis.ts did not hear must not end at a legal text */}
+      <HelpLine lang={lang} />
+    </section>
   );
 }
 
@@ -270,7 +349,7 @@ function Waiting({ lang }: { lang: Lang }) {
   );
 }
 
-/** After a question that sounded like a crisis the first numbers stay in sight, whatever comes next. */
+/** The first numbers to call: after a question that sounded like a crisis, and next to the consent. */
 function HelpLine({ lang }: { lang: Lang }) {
   const t = GURU_COPY[lang];
   const numbers = lang === "pl" ? ["112", "800 70 2222"] : ["112", "988 (USA)"];

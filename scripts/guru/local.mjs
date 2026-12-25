@@ -2,66 +2,21 @@
  * Stands in, on this computer only, for the three services the guru talks to, so that the site can be
  * run and attacked without them:
  *   - the Vercel configuration store   GET  /config/item/<key>        (GLOBAL_CONFIG)
- *   - a Redis with the Upstash REST protocol  POST /kv/pipeline        (KV_REST_API_URL)
+ *   - the Vercel Blob store            PUT  /blob/?pathname=...     (VERCEL_BLOB_API_URL)
+ *                                      GET  /stored/<path>          (sent here by blob-here.mjs)
  *   - the model                        POST /v1/messages              (ANTHROPIC_BASE_URL), only when wanted
  *
- *   node scripts/guru/local.mjs [port 4311] [port of a real Redis]
+ *   node scripts/guru/local.mjs [port 4311]
  *
- * With the port of a Redis (docker run --rm -p 127.0.0.1:6391:6379 redis:7) the commands go there, so
- * that the script in guru.ledger.ts really runs; without it the counters live in memory here and that one
- * script is played in JavaScript.
- *
- * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"}; model: good, slow, hang, cut,
- * refuse, garbage. GET /seen tells what the model was asked and how many calls were left by the client.
+ * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"} or {"store":"down"};
+ * model: good, slow, hang, cut, refuse, garbage. GET /seen tells what the model was asked and how many calls were left by the client.
  */
 import { createServer } from "node:http";
-import { connect } from "node:net";
 
 const port = Number(process.argv[2] ?? 4311);
-const redisPort = Number(process.argv[3] ?? 0);
-const kv = new Map();
-const state = { guru: "on", model: "good" };
-const seen = { calls: 0, finished: 0, left: 0, kvCommands: 0 };
-
-/** The few lines of the Redis protocol that this needs. */
-const replies = [];
-let rest = Buffer.alloc(0);
-const redis = redisPort ? connect(redisPort, "127.0.0.1") : null;
-redis?.on("data", (d) => {
-  rest = Buffer.concat([rest, d]);
-  for (;;) {
-    const end = rest.indexOf("\r\n");
-    if (end < 0) return;
-    const kind = String.fromCharCode(rest[0]);
-    const head = rest.subarray(1, end).toString();
-    let used = end + 2;
-    let value;
-    if (kind === ":") value = { result: Number(head) };
-    else if (kind === "+") value = { result: head };
-    else if (kind === "-") value = { error: head };
-    else if (kind === "$" && head === "-1") value = { result: null };
-    else if (kind === "$") {
-      used += Number(head) + 2;
-      if (rest.length < used) return;
-      value = { result: rest.subarray(end + 2, used - 2).toString() };
-    } else if (kind === "*") {
-      value = { result: { many: Number(head) } };
-    }
-    rest = rest.subarray(used);
-    replies.shift()?.(value);
-  }
-});
-const toRedis = (command) =>
-  new Promise((done) => {
-    replies.push(done);
-    const parts = command.map((p) => Buffer.from(String(p)));
-    redis.write(
-      Buffer.concat([
-        Buffer.from(`*${parts.length}\r\n`),
-        ...parts.flatMap((p) => [Buffer.from(`$${p.length}\r\n`), p, Buffer.from("\r\n")]),
-      ]),
-    );
-  });
+const file = { text: null, version: 0 };
+const state = { guru: "on", model: "good", store: "up" };
+const seen = { calls: 0, finished: 0, left: 0, reads: 0, writes: 0 };
 
 const body = (req) =>
   new Promise((done) => {
@@ -75,39 +30,30 @@ const json = (res, value, status = 200) => {
 };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-function run([name, key, ...rest]) {
-  const now = Date.now();
-  const held = kv.get(key);
-  if (held?.until && held.until <= now) kv.delete(key);
-  if (name === "INCRBY") {
-    const next = {
-      value: Number(kv.get(key)?.value ?? 0) + Number(rest[0]),
-      until: kv.get(key)?.until,
-    };
-    kv.set(key, next);
-    return next.value;
-  }
-  if (name === "EXPIRE") {
-    const v = kv.get(key);
-    if (v) v.until = now + Number(rest[0]) * 1000;
-    return v ? 1 : 0;
-  }
-  if (name === "EVAL") {
-    // what TAKE in src/server/guru.ledger.ts does
-    const [count, ...more] = rest;
-    const args = more.slice(count).map(Number);
-    const at = (i) => Number(kv.get(more[i])?.value ?? 0);
-    for (let i = 0; i < count; i++) if (at(i) + args[i * 3] > args[i * 3 + 1]) return i + 1;
-    for (let i = 0; i < count; i++)
-      kv.set(more[i], { value: at(i) + args[i * 3], until: now + args[i * 3 + 2] * 1000 });
-    return 0;
-  }
-  if (name === "SET") {
-    if (rest.includes("NX") && kv.has(key)) return null;
-    kv.set(key, { value: rest[0], until: now + Number(rest[rest.indexOf("EX") + 1]) * 1000 });
-    return "OK";
-  }
-  throw new Error(`no such command here: ${name}`);
+/** The one file of the store. As in the real one, a write that names an old version is refused; every
+ *  step takes a moment, so that many questions at once really get in each other's way. */
+const STEP_MS = 40;
+const etag = () => `"${file.version}"`;
+async function readFile(res) {
+  seen.reads++;
+  await wait(STEP_MS);
+  if (state.store === "down") return json(res, {}, 503);
+  if (file.text === null) return json(res, {}, 404);
+  res.writeHead(200, { "content-type": "application/json", etag: etag() });
+  res.end(file.text);
+}
+async function writeFile(req, res, pathname) {
+  const text = await body(req);
+  await wait(STEP_MS);
+  const refuse = (status, code, message) => json(res, { error: { code, message } }, status);
+  if (state.store === "down") return refuse(403, "forbidden", "down");
+  const wanted = req.headers["x-if-match"];
+  if (wanted && wanted !== etag()) return refuse(412, "precondition_failed", "changed");
+  if (!wanted && file.text !== null) return refuse(400, "bad_request", "This blob already exists");
+  file.text = text;
+  file.version++;
+  seen.writes++;
+  json(res, { url: pathname, downloadUrl: pathname, pathname, etag: etag() });
 }
 
 const ANSWER = `KIND: book
@@ -179,29 +125,21 @@ async function model(req, res) {
 }
 
 createServer(async (req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
+  const { pathname, searchParams } = new URL(req.url, "http://localhost");
   if (pathname === "/config/item/guru") return json(res, state.guru);
   if (pathname.startsWith("/config/item/")) return json(res, {}, 404);
-  if (pathname === "/kv/pipeline") {
-    const commands = JSON.parse(await body(req));
-    seen.kvCommands += commands.length;
-    if (redis) return json(res, await Promise.all(commands.map(toRedis)));
-    return json(
-      res,
-      commands.map((c) => ({ result: run(c) })),
-    );
-  }
+  if (pathname === "/blob/") return writeFile(req, res, searchParams.get("pathname"));
+  if (pathname.startsWith("/stored/")) return readFile(res);
   if (pathname === "/v1/messages") return model(req, res);
   if (pathname === "/set") {
     const wanted = JSON.parse(await body(req));
-    if (wanted.clear) kv.clear();
-    if (wanted.clear && redis) await toRedis(["FLUSHDB"]);
+    if (wanted.clear) file.text = null;
     Object.assign(state, wanted);
     return json(res, state);
   }
   if (pathname === "/seen") {
     const day = `guru:money:${new Date().toISOString().slice(0, 10)}`;
-    const money = redis ? (await toRedis(["GET", day])).result : kv.get(day)?.value;
+    const money = JSON.parse(file.text ?? "{}")[day]?.[0];
     return json(res, { ...seen, state, money: Number(money ?? 0) });
   }
   json(res, {}, 404);

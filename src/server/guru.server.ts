@@ -1,7 +1,8 @@
 /**
  * The guru: a chat about the two books (ADR 0020). Server only. In this order: a question that sounds
- * like a crisis gets the help lines, whatever else is the case; then our own page, answers we already
- * have, the switch, the limits and the money (guru.guard.ts), and only then the paid model. Every word of
+ * like a crisis gets the help lines, whatever else is the case; then the consent of the reader, the
+ * switch, our own page, answers we already have, the limits and the money (guru.guard.ts), and only then the
+ * paid model. Every word of
  * the model goes through guru.answer.ts. No question is stored or logged.
  */
 import { soundsLikeCrisis } from "../lib/guru/crisis";
@@ -28,8 +29,10 @@ import { createLimiter } from "./rateLimit";
 
 /** How long the address itself stays in the memory of the server; the privacy policy says it too. */
 export const GURU_VISITOR_WINDOW_MS = 10 * 60_000;
-/** In front of the ledger, so that a script in a loop does not even use up the store's commands. */
+/** In front of the ledger, where one change waits for the other: a script in a loop must not make every
+ *  reader wait. The ledger decides; these two only keep the crowd away from it. */
 const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.visitor.day });
+const burst = createLimiter({ windowMs: 60_000, max: GURU.visitor.minute });
 
 /** Signs page tokens and hides addresses. Only a hash made with it ever leaves the server. */
 const secretOf = (): string => process.env.GURU_SECRET || process.env.ANTHROPIC_API_KEY || "";
@@ -54,6 +57,7 @@ export async function runGuru(
 ): Promise<GuruReply> {
   if (!ask.question.trim()) return { ok: false, error: "empty" };
   if (soundsLikeCrisis(ask.question)) return { ok: true, crisis: true };
+  if (!ask.agreed) return { ok: false, error: "no-consent" };
   const now = Date.now();
   const secret = secretOf();
   const ledger = ledgerFromEnv();
@@ -66,7 +70,8 @@ export async function runGuru(
     const known = readyAnswer(ask, k) ?? (await recall(ask, secret, now));
     if (known) return { ok: true, answer: known };
 
-    if (!loop.hit(caller.ip, now)) return { ok: true, pause: "visitor" };
+    if (!burst.hit(caller.ip, now) || !loop.hit(caller.ip, now))
+      return { ok: true, pause: "visitor" };
     const held = await reserve(ledger, { ip: caller.ip, page, secret }, worstOfAsk(ask, k), now);
     if (held.stop) {
       if (held.stop === "day") console.warn("[guru] the limit of the day or the month is used up");

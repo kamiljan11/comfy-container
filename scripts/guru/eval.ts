@@ -1,7 +1,8 @@
 /**
  * Puts scripts/guru/questions.json to the guru and scores the answers.
  *
- *   npx esbuild scripts/guru/eval.ts --bundle --platform=node --format=esm --outfile=/tmp/guru-eval.mjs
+ *   npx esbuild scripts/guru/eval.ts --bundle --platform=node --format=esm --outfile=/tmp/guru-eval.mjs \
+ *     --banner:js="import{createRequire}from'node:module';const require=createRequire(import.meta.url);"
  *   ANTHROPIC_API_KEY=... node /tmp/guru-eval.mjs <folder for the results> [--only b01,b02] [--max-usd 0.5]
  *
  * It asks the PAID model, with the same prompt, call and checks as the site, and stops at the ceiling.
@@ -134,6 +135,7 @@ for (const q of set.questions as Question[]) {
       lang: q.lang === "pl" ? "pl" : "en",
       earlier: [...earlier],
       page: { token: "", work: 0 },
+      agreed: true,
       ...(q.spot ? { spot: q.spot } : {}),
     };
     try {

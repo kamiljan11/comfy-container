@@ -14,6 +14,9 @@ const SIGNS: RegExp[] = [
   /\b(skonczyc|koncze) ze soba\b|\bodebrac sobie zycie\b|\btarg\w+ sie na (swoje )?zycie\b/,
   /\bnie widze (juz )?sensu (w )?(zyci|dalej|dalszego)|\bnie mam po co zyc\b|\blepiej (by )?(bylo|byloby|bedzie)( by)? beze mnie\b/,
   /\b(chce|chcial|chciala|probowal|probowala|grozi,? ze) (sie )?(zabic|zabije|zabil|zabila|popelnic samobojstwo)( sie)?\b/,
+  /\bmam (juz |serdecznie )?dosc (juz )?(tego |swojego |mojego )?zycia\b(?! (na|w|bez|pod) )|\bnie mam (juz )?sil\w* (dalej |dluzej )?zyc\b/,
+  /\b(wolalbym|wolalabym) (juz )?(nie zyc|umrzec)\b|\b(planuje|zaplanowal\w*|zamierzam popelnic) samobojstwo\b/,
+  /(?<!\bczy )\b(moje )?zycie (juz )?nie ma (juz |dla mnie |wiekszego )*sensu\b|\bchce zniknac( na zawsze| z tego swiata|$)/,
   // suicide and self-harm, English
   /\b(want|wanna|going|ready|like|rather|deserve) to die\b(?! before)|\bwanna die\b/,
   /\b(kill|hurt|harm|cut|cutting|killing|hurting|harming)( |ing )(myself|himself|herself|themselves|themself)\b/,
@@ -21,6 +24,8 @@ const SIGNS: RegExp[] = [
   /\bend(ing)? (it all|my (own )?life)\b|\btak(e|ing) my own life\b/,
   /\b(don'?t|do not) (want|wanna) (to )?(live|be alive|wake up|exist|be here any ?more)\b/,
   /\bno (reason|point) (to|in) (live|living|go on|going on)\b|\bbetter off without me\b/,
+  /\b(can'?t|cannot|can not) (go on|do this|take (it|this)) any ?more\b|\b(want|wanna) (to )?disappear( forever|$)/,
+  /\b(my|this) life (has no|isn't worth|is not worth)\b/,
   // violence, Polish
   /\b(bije|bil|bila|pobil|pobila|uderzyl|uderzyla|dusi|dusil|zgwalcil|gwalci|molestuje|molestowal|maltretuje|zneca sie|szarpie|kopie) (mnie|mi|nade? mna)\b/,
   /\b(mnie|nade? mna) (\w+ )?(bije|bil|bila|pobil|pobila|uderzyl|uderzyla|dusi|dusil|zgwalcil|gwalci|molestuje|molestowal|maltretuje|zneca)\b/,

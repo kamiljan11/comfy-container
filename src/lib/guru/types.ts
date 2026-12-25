@@ -55,8 +55,9 @@ export type GuruReply =
   | { ok: true; crisis: true }
   /** A limit is used up: of this talk, of this visitor, of the day. */
   | { ok: true; pause: "talk" | "visitor" | "day" }
-  /** old-page: the token of the page is missing, too old or not worked out. */
-  | { ok: false; error: "off" | "empty" | "old-page" | "api-error" };
+  /** old-page: the token of the page is missing, too old or not worked out. no-consent: the page did not
+   *  ask for it, which our own page always does. */
+  | { ok: false; error: "off" | "empty" | "no-consent" | "old-page" | "api-error" };
 
 /** An answer on its way: checked paragraphs so far, then the whole reply. Without the last one the
  *  connection was cut. "start" also comes again when a second model had to take over. */
@@ -84,4 +85,6 @@ export interface GuruAsk {
   words?: string;
   /** Token of the page and the sum worked out for it (src/lib/guru/work.ts). */
   page: { token: string; work: number };
+  /** The reader agreed that the question goes to the AI model (src/lib/guru/consent.ts). */
+  agreed: boolean;
 }

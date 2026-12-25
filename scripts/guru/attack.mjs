@@ -34,6 +34,7 @@ let ref = 0;
 function wire(v) {
   if (typeof v === "string") return { t: 1, s: v };
   if (typeof v === "number") return { t: 0, s: v };
+  if (v === true) return { t: 2, s: 2 };
   if (Array.isArray(v)) return { t: 9, i: ref++, a: v.map(wire), o: 0 };
   return { t: 10, i: ref++, p: { k: Object.keys(v), v: Object.values(v).map(wire) }, o: 0 };
 }
@@ -73,6 +74,7 @@ const question = (extra = {}) => ({
   question: `What is suffering ${Math.random()}?`,
   lang: "en",
   earlier: [],
+  agreed: true,
   ...extra,
 });
 async function send(ip, page, extra = {}, more = {}, signal) {

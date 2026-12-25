@@ -29,6 +29,7 @@ export function toGuruAsk(raw: unknown): GuruAsk {
     lang: v.lang === "en" ? "en" : "pl",
     earlier,
     page: { token: words(page.token, 400), work: Number(page.work) },
+    agreed: v.agreed === true,
     ...(spot ? { spot } : {}),
     ...(spot && marked ? { words: marked } : {}),
   };

@@ -219,7 +219,7 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
     crisis: false,
     dropped,
     answer: {
-      kind: paragraphs.length ? honestKind(said, places, sources) : "unknown",
+      kind: paragraphs.length ? honestKind(said, places, sources, paragraphs) : "unknown",
       paragraphs,
       quotes,
       places: places.slice(0, MAX_PLACES),
@@ -229,10 +229,37 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
   };
 }
 
+/** "I cannot tell", said by the guru about itself. */
+const CANNOT_TELL =
+  /\b(nie wiem|nie (moge|potrafie|umiem) (tego |ci )?(powiedziec|odpowiedziec|stwierdzic|ocenic))\b|\bi (do not|don't) know\b|\bi (cannot|can't|can not) (say|tell|answer)\b/;
+/** "The book does not mention him", with nothing after it that the book says instead. */
+const NOT_THERE =
+  /^(sama )?(ta )?(ksiazka|autor) (w ogole )?(o tym )?nie (wspomina|wymienia|zna)\b|^(tego|o tym) (nie ma w ksiazce|ksiazka nie mowi)|^the (book|author)( itself)? (does not|doesn't|never) (mentions?|names?)\b|^(this|that|it) is not in the book\b/;
+const BUT = /\b(ale|jednak|natomiast|but|though|however|only)\b/;
+
+/** An answer that begins by saying that it does not know. Read from its first two sentences: later on, the
+ *  same words are a remark beside a real answer. Tried on the 626 answers recorded on 2026-12-24:
+ *  it changes three labels, all three wrong before. */
+function admitsNotKnowing(paragraphs: string[]): boolean {
+  const [first = "", second = ""] = (paragraphs[0] ?? "").split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+  const opening = plainWords(first);
+  return (
+    CANNOT_TELL.test(plainWords(`${first} ${second}`)) ||
+    (NOT_THERE.test(opening) && !BUT.test(opening))
+  );
+}
+
 /** The label follows what the answer can show, not what the model says about it. */
-function honestKind(said: Kind | undefined, places: Place[], sources: SourceRef[]): AnswerKind {
+function honestKind(
+  said: Kind | undefined,
+  places: Place[],
+  sources: SourceRef[],
+  paragraphs: string[],
+): AnswerKind {
   if (said === "care" || said === "unknown") return said;
   if (places.length && sources.length) return "both";
+  // "From the book" above "the book does not mention him" would be a lie (seen 24.12.2026)
+  if (!sources.length && admitsNotKnowing(paragraphs)) return "unknown";
   if (places.length) return "book";
   return sources.length ? "beside" : "unplaced";
 }

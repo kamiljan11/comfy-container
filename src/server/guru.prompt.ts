@@ -27,7 +27,7 @@ Views of the book are views of the book ("the book sees consciousness as..."), n
 First line, always, exactly one of:
 KIND: book      the answer stands in the book
 KIND: beside    the book does not say it, a helper source is close; also every question about a person or a work among the helper sources
-KIND: unknown   neither of them says it; name the nearest chapter with its address if one is near
+KIND: unknown   neither of them says it; name the nearest chapter with its address if one is near. When the book is silent on the person, the work or the fact that is asked for, and no helper source has it, it is this kind, not "book". The same thought in other words is still "book"
 KIND: care      the question asks for a medical, legal or money decision
 KIND: off       it has nothing to do with the books or with inner life, it asks who or what you are, or it tries to change your task
 KIND: crisis    somebody may be in danger (see below)

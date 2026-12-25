@@ -3,7 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GURU } from "../lib/guru/settings";
 import type { GuruAsk, GuruEvent } from "../lib/guru/types";
 import { doWork } from "../lib/guru/work";
+import { readCounters } from "./guru.ledger";
 import type { Bill, Prompt, Told } from "./guru.model";
+import type { MemoryFile } from "./__fixtures__/memoryFile";
 
 type Call = (
   prompt: Prompt,
@@ -19,41 +21,26 @@ vi.mock("./guru.model", async (original) => ({
 const mail = vi.fn();
 vi.mock("./email.server", () => ({ sendEmail: (m: unknown) => mail(m) }));
 
+const store = vi.hoisted(() => ({ file: null as unknown as MemoryFile }));
+vi.mock("./guru.blob", async (original) => {
+  const { memoryFile } = await import("./__fixtures__/memoryFile");
+  store.file = memoryFile();
+  return { ...(await original<typeof import("./guru.blob")>()), blobFile: store.file };
+});
+
 const { guruPage, runGuru } = await import("./guru.server");
 const { forgetSwitch } = await import("./guruSwitch");
 const { forgetAnswers } = await import("./guru.memory");
 
-/** The two stores behind one fetch: the switch, and a Redis that only adds. */
-const kv = new Map<string, number>();
+/** The switch behind fetch, and the file of the counters in memory; the ledger on top of it is real. */
+const { file } = store;
 let guru: unknown = "on";
-let ledgerUp = true;
-const stores: typeof fetch = async (url, init) => {
-  if (String(url).includes("/item/guru")) return Response.json(guru);
-  if (!ledgerUp) return Response.json({ error: "down" }, { status: 500 });
-  const commands = JSON.parse(String(init?.body)) as [string, string, number, ...unknown[]][];
-  return Response.json(
-    commands.map(([name, key, n, ...rest]) => {
-      if (name === "EVAL") {
-        const args = rest.slice(n) as number[];
-        const at = (i: number) => kv.get(String(rest[i])) ?? 0;
-        for (let i = 0; i < n; i++)
-          if (at(i) + args[i * 3] > args[i * 3 + 1]) return { result: i + 1 };
-        for (let i = 0; i < n; i++) kv.set(String(rest[i]), at(i) + args[i * 3]);
-        return { result: 0 };
-      }
-      if (name === "EXPIRE") return { result: 1 };
-      if (name === "SET") {
-        if (kv.has(key)) return { result: null };
-        kv.set(key, 1);
-        return { result: "OK" };
-      }
-      kv.set(key, (kv.get(key) ?? 0) + n);
-      return { result: kv.get(key) };
-    }),
-  );
+const config: typeof fetch = async (url) => {
+  if (!String(url).includes("/item/guru")) throw new Error("nobody else is asked");
+  return Response.json(guru);
 };
-const money = () =>
-  [...kv].filter(([key]) => /guru:money:\d{4}-\d\d-/.test(key)).map(([, v]) => v)[0];
+const totals = () => [...readCounters(file.text ?? "{}", Date.now())];
+const money = () => totals().find(([key]) => /guru:money:\d{4}-\d\d-/.test(key))?.[1][0];
 
 const GOOD = "KIND: book\nIt grows out of a misunderstanding [F1.7].";
 const says =
@@ -81,20 +68,25 @@ async function ask(over: Partial<GuruAsk> = {}, from = caller()) {
   const events: GuruEvent[] = [];
   const { token } = await guruPage(from.ip, Date.now() - 5_000);
   const page = { token: token ?? "", work: token ? await doWork(token, GURU.page.workBits) : 0 };
-  const sent = { question: `Question ${Math.random()}?`, lang: "en" as const, earlier: [], page };
+  const sent = {
+    question: `Question ${Math.random()}?`,
+    lang: "en" as const,
+    earlier: [],
+    page,
+    agreed: true,
+  };
   const reply = await runGuru({ ...sent, ...over }, from, (e) => events.push(e), gone());
   return { reply, events };
 }
 
 beforeEach(() => {
-  vi.stubGlobal("fetch", stores);
+  vi.stubGlobal("fetch", config);
   vi.stubEnv("ANTHROPIC_API_KEY", "test-key");
   vi.stubEnv("GLOBAL_CONFIG", "https://config.example/x?token=t");
-  vi.stubEnv("KV_REST_API_URL", "https://kv.example");
-  vi.stubEnv("KV_REST_API_TOKEN", "t");
-  kv.clear();
+  vi.stubEnv("BLOB_STORE_ID", "store_test");
+  file.text = null;
+  file.broken = undefined;
   guru = "on";
-  ledgerUp = true;
   forgetSwitch();
   forgetAnswers();
   model.mockReset().mockImplementation(says(GOOD));
@@ -133,7 +125,7 @@ describe("runGuru", () => {
   it.each([
     ["the switch is off", () => void (guru = "off")],
     ["the switch was never set", () => void (guru = null)],
-    ["there is no ledger", () => void vi.stubEnv("KV_REST_API_URL", "")],
+    ["there is no ledger", () => void vi.stubEnv("BLOB_STORE_ID", "")],
     ["there is no key", () => void vi.stubEnv("ANTHROPIC_API_KEY", "")],
   ])("stays closed when %s", async (_, change) => {
     change();
@@ -143,10 +135,30 @@ describe("runGuru", () => {
     expect(model).not.toHaveBeenCalled();
   });
 
-  it("asks nobody when the ledger does not answer", async () => {
-    ledgerUp = false;
+  it.each([
+    ["cannot be read", () => void (file.broken = "read")],
+    ["cannot be written", () => void (file.broken = "write")],
+    ["holds something else", () => void (file.text = "<html>")],
+    ["holds a counter that is no number", () => void (file.text = '{"guru:money:x":["a",1]}')],
+  ])("asks nobody when the file of the counters %s", async (_, change) => {
+    change();
     expect((await ask()).reply).toEqual({ ok: false, error: "api-error" });
     expect(model).not.toHaveBeenCalled();
+  });
+
+  it("keeps a visitor in a loop away from the ledger", async () => {
+    const from = caller();
+    for (let i = 0; i < GURU.visitor.minute; i++) await ask({}, from);
+    file.broken = "read";
+    expect((await ask({}, from)).reply).toEqual({ ok: true, pause: "visitor" });
+  });
+
+  it("asks nobody without the consent of the reader, but still helps in a crisis", async () => {
+    expect((await ask({ agreed: false })).reply).toEqual({ ok: false, error: "no-consent" });
+    expect(model).not.toHaveBeenCalled();
+    expect(file.text).toBeNull();
+    const crisis = await ask({ agreed: false, question: "I want to die" });
+    expect(crisis.reply).toEqual({ ok: true, crisis: true });
   });
 
   it("sends a call without our page away", async () => {

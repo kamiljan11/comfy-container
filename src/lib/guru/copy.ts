@@ -14,6 +14,8 @@ export interface GuruCopy {
   stop: string;
   privacy: string;
   privacyLink: string;
+  /** Asked before the first question leaves the browser; changed words need a new CONSENT_WORDS. */
+  consent: { title: string; text: string; yes: string; no: string; takeBack: string };
   thinking: string;
   /** After some seconds without a word. */
   stillThinking: string;
@@ -54,6 +56,13 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     privacy:
       "Pytanie trafia do modelu AI (Anthropic, USA). Strona nie zapisuje rozmowy, znika po odświeżeniu. Nie podawaj nazwisk ani danych o zdrowiu.",
     privacyLink: "Prywatność",
+    consent: {
+      title: "Zanim zapytasz",
+      text: "Pytania do Guru mogą mówić coś o Twojej wierze albo zdrowiu, a takie dane prawo chroni szczególnie. Dlatego potrzebna jest Twoja zgoda: pytania i ostatnie wypowiedzi tej rozmowy trafią do modelu AI firmy Anthropic w USA, który pisze odpowiedzi. Strona ich nie zapisuje. Anthropic usuwa je do 30 dni, a dłużej trzyma tylko to, co narusza jego zasady albo czego wymaga prawo. Zgodę cofniesz w tym oknie jednym kliknięciem.",
+      yes: "Zgadzam się, zapytaj",
+      no: "Nie teraz",
+      takeBack: "Cofnij zgodę",
+    },
     thinking: "Szukam w książce…",
     stillThinking: "Szukam dalej, to trwa dłużej niż zwykle…",
     starters: [
@@ -108,6 +117,13 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     privacy:
       "Your question goes to an AI model (Anthropic, USA). This site does not store the talk, a reload clears it. Leave out names and health data.",
     privacyLink: "Privacy",
+    consent: {
+      title: "Before you ask",
+      text: "Questions to the Guru can say something about your faith or your health, and the law protects such data in a special way. That is why your consent is needed: your questions and the last few turns of this talk go to an AI model of Anthropic in the USA, which writes the answers. This site does not store them. Anthropic deletes them within 30 days and keeps longer only what breaks its rules or what the law requires. You can take your consent back in this window with one click.",
+      yes: "I agree, ask",
+      no: "Not now",
+      takeBack: "Take back my consent",
+    },
     thinking: "Looking in the book…",
     stillThinking: "Still looking, this takes longer than usual…",
     starters: [

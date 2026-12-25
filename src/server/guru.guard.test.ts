@@ -1,37 +1,24 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { GURU } from "../lib/guru/settings";
 import { doWork } from "../lib/guru/work";
 import { addressParts, checkPage, fromOurPage, isDearDay, pageToken, reserve } from "./guru.guard";
-import { ledgerFromEnv, type Entry, type Ledger, type Limited } from "./guru.ledger";
+import { fileLedger, readCounters } from "./guru.ledger";
 import { costOf, dollars, hasPrice, LONG_PROMPT, millionths, worstCost } from "./guru.price";
+import { memoryFile } from "./__fixtures__/memoryFile";
 
 const SECRET = "test-secret";
 const NOW = Date.UTC(2026, 11, 24, 10, 0, 30);
 
-/** A ledger in memory that adds like the real one: one after another, however many ask at once. */
+/** The real ledger over a file in memory. */
 function memoryLedger() {
-  const totals = new Map<string, number>();
-  const ledger: Ledger = {
-    take: async (entries: Limited[]) => {
-      const full = entries.findIndex(({ key, add, max }) => (totals.get(key) ?? 0) + add > max);
-      if (full >= 0) return full;
-      for (const { key, add } of entries) totals.set(key, (totals.get(key) ?? 0) + add);
-      return null;
-    },
-    add: async (entries: Entry[]) =>
-      entries.map(({ key, add }) => {
-        const total = (totals.get(key) ?? 0) + add;
-        totals.set(key, total);
-        return total;
-      }),
-    first: async (key) => {
-      if (totals.has(key)) return false;
-      totals.set(key, 1);
-      return true;
-    },
+  const file = memoryFile();
+  const total = (key: string) => readCounters(file.text ?? "{}", 0).get(key)?.[0] ?? 0;
+  return {
+    ledger: fileLedger(file),
+    file,
+    total,
+    money: (day = "2026-12-24") => total(`guru:money:${day}`),
   };
-  const money = (day = "2026-12-24") => totals.get(`guru:money:${day}`) ?? 0;
-  return { ledger, totals, money };
 }
 
 describe("where a call comes from", () => {
@@ -135,13 +122,14 @@ describe("limits", () => {
   });
 
   it("keeps the ceiling of the month over many days", async () => {
-    const { ledger, totals } = memoryLedger();
-    for (let day = 0; day < 30; day++)
-      for (let i = 0; i < 60; i++)
-        await reserve(ledger, who(`10.${day}.${i}.1`), WORST, Date.UTC(2026, 10, 1 + day, 1, i));
-    const month = totals.get("guru:money:2026-11") ?? 0;
-    expect(month).toBeLessThanOrEqual(millionths(GURU.money.month));
-    expect(month).toBeGreaterThan(millionths(GURU.money.month) - WORST * 2);
+    const { ledger, total } = memoryLedger();
+    const dear = millionths(GURU.money.day) / 10;
+    for (let day = 0; day < 12; day++)
+      for (let i = 0; i < 11; i++)
+        await reserve(ledger, who(`10.${day}.${i}.1`), dear, Date.UTC(2026, 10, 1 + day, 1, i));
+    const month = total("guru:money:2026-11");
+    expect(month).toBe(millionths(GURU.money.month));
+    expect(total("guru:money:2026-11-11")).toBe(0);
   });
 
   it("puts the real price in place of the worst one", async () => {
@@ -152,9 +140,9 @@ describe("limits", () => {
   });
 
   it("does not know the address of anybody", async () => {
-    const { ledger, totals } = memoryLedger();
+    const { ledger, file } = memoryLedger();
     await reserve(ledger, who("203.0.113.7", "page"), WORST, NOW);
-    expect([...totals.keys()].join()).not.toContain("203.0.113");
+    expect(file.text).not.toContain("203.0.113");
   });
 
   it("tells Kamil once on a dear day", async () => {
@@ -180,59 +168,5 @@ describe("prices", () => {
   it("does not guess the price of another model", () => {
     expect(hasPrice("claude-haiku-9-9")).toBe(false);
     expect(() => worstCost("claude-haiku-9-9", 1, 1)).toThrow();
-  });
-});
-
-describe("the ledger in the store", () => {
-  const store = vi.fn<typeof fetch>();
-  beforeEach(() => {
-    vi.stubGlobal("fetch", store);
-    vi.stubEnv("KV_REST_API_URL", "https://kv.example/");
-    vi.stubEnv("KV_REST_API_TOKEN", "t");
-    store.mockReset();
-  });
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.unstubAllEnvs();
-  });
-
-  it("adds in one request and reads the totals", async () => {
-    store.mockResolvedValueOnce(Response.json([{ result: 5 }, { result: 1 }]));
-    expect(await ledgerFromEnv()?.add([{ key: "a", add: 2, ttl: 60 }])).toEqual([5]);
-    const [url, init] = store.mock.calls[0];
-    expect(url).toBe("https://kv.example/pipeline");
-    expect(JSON.parse(String(init?.body))).toEqual([
-      ["INCRBY", "a", 2],
-      ["EXPIRE", "a", 60],
-    ]);
-  });
-
-  it("takes in one step, and tells which counter is full", async () => {
-    const entry = { key: "a", add: 2, max: 5.7, ttl: 60 };
-    store.mockResolvedValueOnce(Response.json([{ result: 0 }]));
-    expect(await ledgerFromEnv()?.take([entry, { ...entry, key: "b" }])).toBeNull();
-    const [command] = JSON.parse(String(store.mock.calls[0][1]?.body));
-    expect(command[0]).toBe("EVAL");
-    expect(command.slice(2)).toEqual([2, "a", "b", 2, 5, 60, 2, 5, 60]);
-    store.mockResolvedValueOnce(Response.json([{ result: 2 }]));
-    expect(await ledgerFromEnv()?.take([entry, entry])).toBe(1);
-    store.mockResolvedValueOnce(Response.json([{ result: null }]));
-    await expect(ledgerFromEnv()?.take([entry])).rejects.toThrow();
-  });
-
-  it.each([
-    ["an error", () => Response.json({ error: "WRONGPASS" }, { status: 401 })],
-    ["a refused command", () => Response.json([{ error: "ERR" }, { result: 1 }])],
-    ["something else", () => Response.json({ result: 1 })],
-    ["no number", () => Response.json([{ result: "x" }, { result: 1 }])],
-  ])("does not take %s for a zero", async (_, answer) => {
-    store.mockResolvedValueOnce(answer());
-    await expect(ledgerFromEnv()?.add([{ key: "a", add: 1, ttl: 1 }])).rejects.toThrow();
-  });
-
-  it("is missing without a store", () => {
-    vi.stubEnv("KV_REST_API_URL", "");
-    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-    expect(ledgerFromEnv()).toBeNull();
   });
 });

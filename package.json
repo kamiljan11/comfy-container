@@ -49,6 +49,7 @@
     "@tanstack/react-router": "^1.168.0",
     "@tanstack/react-start": "^1.168.60",
     "@tanstack/router-plugin": "^1.167.10",
+    "@vercel/blob": "^2.9.0",
     "ai": "^6.0.204",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -100,6 +101,9 @@
   "overrides": {
     "@ai-sdk/provider-utils": {
       "undici": "^6.29.1"
+    },
+    "@vercel/cli-config": {
+      "zod": "^4.6.7"
     },
     "miniflare": {
       "undici": "^7.30.1"

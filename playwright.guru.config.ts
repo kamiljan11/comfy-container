@@ -7,6 +7,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 4174);
 const LOCAL = Number(process.env.GURU_LOCAL_PORT ?? 4311);
+/** Reads of the store go to an address made from its name; blob-here.mjs turns them to the stand-in. */
+const SERVE = "node --import ./scripts/guru/blob-here.mjs .output/server/index.mjs";
 const local = `http://127.0.0.1:${LOCAL}`;
 
 export default defineConfig({
@@ -18,9 +20,7 @@ export default defineConfig({
   webServer: [
     { command: `node scripts/guru/local.mjs ${LOCAL}`, url: `${local}/seen` },
     {
-      command: process.env.GURU_BUILT
-        ? "node .output/server/index.mjs"
-        : "npx vite build && node .output/server/index.mjs",
+      command: process.env.GURU_BUILT ? SERVE : `npx vite build && ${SERVE}`,
       url: `http://localhost:${PORT}`,
       env: {
         NITRO_PRESET: "node-server",
@@ -28,8 +28,9 @@ export default defineConfig({
         ANTHROPIC_API_KEY: "not-a-key",
         ANTHROPIC_BASE_URL: `${local}/v1`,
         GLOBAL_CONFIG: `${local}/config?token=local`,
-        KV_REST_API_URL: `${local}/kv`,
-        KV_REST_API_TOKEN: "local",
+        BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_local_notakey",
+        VERCEL_BLOB_API_URL: `${local}/blob`,
+        GURU_LOCAL: local,
       },
       timeout: 240_000,
       stdout: "ignore",

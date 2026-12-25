@@ -2,6 +2,7 @@
 // keyboard and on a phone. The model and both stores are stand-ins (scripts/guru/local.mjs).
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "../e2e/fixtures";
+import { CONSENT_KEY, CONSENT_WORDS } from "../src/lib/guru/consent";
 import { GURU } from "../src/lib/guru/settings";
 
 const LOCAL = `http://127.0.0.1:${process.env.GURU_LOCAL_PORT ?? 4311}`;
@@ -21,11 +22,18 @@ test.beforeEach(async ({ context }) => {
   await context.setExtraHTTPHeaders({
     "x-forwarded-for": `10.${(visitor >> 8) & 255}.${visitor & 255}.7`,
   });
-  await set({ clear: true, model: "good", guru: "on" });
+  await set({ clear: true, model: "good", guru: "on", store: "up" });
 });
 
 const field = (page: Page) => page.getByRole("textbox", { name: "Twoje pytanie" });
-async function openGuru(page: Page, path = CHAPTER) {
+/** A reader who agreed on an earlier visit. */
+const agreedBefore = (page: Page) =>
+  page.addInitScript(([key, words]) => localStorage.setItem(key, words), [
+    CONSENT_KEY,
+    CONSENT_WORDS,
+  ] as const);
+async function openGuru(page: Page, path = CHAPTER, agreed = true) {
+  if (agreed) await agreedBefore(page);
   await page.goto(path);
   await page.getByRole("button", { name: "Zapytaj Guru" }).click();
   await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
@@ -80,6 +88,7 @@ test("answers sentence by sentence, then names the place, and the link opens it"
 });
 
 test("works by keyboard alone and gives the focus back", async ({ page }) => {
+  await agreedBefore(page);
   await page.goto(CHAPTER);
   const button = page.getByRole("button", { name: "Zapytaj Guru" });
   await button.focus();
@@ -99,6 +108,7 @@ test("works by keyboard alone and gives the focus back", async ({ page }) => {
 });
 
 test("takes marked words of the book along", async ({ page }) => {
+  await agreedBefore(page);
   await page.goto(CHAPTER);
   await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toBeVisible();
   await page.evaluate(() => {
@@ -115,8 +125,61 @@ test("takes marked words of the book along", async ({ page }) => {
   await expect(page.locator(".guru-passage")).toHaveCount(0);
 });
 
-test("a question that sounds like a crisis never leaves the browser", async ({ page }) => {
+test("asks for the consent once, sends nothing before it, and takes it back", async ({ page }) => {
+  await openGuru(page, CHAPTER, false);
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") sent.push(r.url());
+  });
+  const consent = page.locator(".guru-consent");
+  await ask(page, "Skąd bierze się cierpienie?");
+  await expect(consent).toContainText("Zanim zapytasz");
+  await expect(consent).toContainText("Skąd bierze się cierpienie?");
+  await expect(consent).toBeFocused();
+  // a second Enter is no yes
+  await page.keyboard.press("Enter");
+  await expect(consent).toBeVisible();
+  await consent.getByRole("button", { name: "Nie teraz" }).click();
+  await expect(consent).toHaveCount(0);
+  await expect(field(page)).toHaveValue("Skąd bierze się cierpienie?");
+  expect(sent).toEqual([]);
+
+  await field(page).press("Enter");
+  await consent.getByRole("button", { name: "Zgadzam się, zapytaj" }).click();
+  await expect(page.locator(".guru-label")).toBeVisible();
+  expect(sent.length).toBeGreaterThan(0);
+
+  // remembered after a reload, as a plain yes without a word of the talk
+  await page.reload();
+  const kept = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+  expect(kept).toContain(CONSENT_KEY);
+  expect(kept).not.toContain("cierpienie");
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await page.waitForTimeout(GURU.page.minAgeMs);
+  await ask(page);
+  await expect(page.locator(".guru-label")).toBeVisible();
+
+  await page.getByRole("button", { name: "Cofnij zgodę" }).click();
+  await expect(page.locator(".guru-turn")).toHaveCount(0);
+  await ask(page);
+  await expect(consent).toBeVisible();
+});
+
+test("the store of the counters is down: no model is asked, the book still works", async ({
+  page,
+}) => {
   await openGuru(page);
+  await set({ store: "down" });
+  const before = (await seen()).calls;
+  await ask(page);
+  await expect(page.locator(".guru-a-failed")).toContainText("książka działa dalej", {
+    timeout: 15_000,
+  });
+  expect((await seen()).calls).toBe(before);
+});
+
+test("a question that sounds like a crisis never leaves the browser", async ({ page }) => {
+  await openGuru(page, CHAPTER, false);
   const sent: string[] = [];
   page.on("request", (r) => {
     if (r.method() === "POST") sent.push(r.url());
@@ -132,8 +195,11 @@ test("a question that sounds like a crisis never leaves the browser", async ({ p
   await expect(help).toContainText("1717");
   expect(sent).toEqual([]);
   expect((await seen()).calls).toBe(before);
-  // the numbers stay in sight whatever comes next
+  // the numbers stay in sight whatever comes next, also while the consent is asked for
   await ask(page);
+  await expect(page.locator(".guru-consent")).toBeVisible();
+  await expect(page.locator(".guru-helpline")).toContainText("112");
+  await page.getByRole("button", { name: "Zgadzam się, zapytaj" }).click();
   await expect(page.locator(".guru-label")).toBeVisible();
   await expect(page.locator(".guru-helpline")).toContainText("112");
 });

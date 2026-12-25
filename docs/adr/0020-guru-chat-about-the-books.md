@@ -23,8 +23,16 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
   model is the third net. Then help lines are shown, not an answer.
-- **Money.** One atomic step in a Redis (Upstash REST protocol) checks all limits and sets the worst price of the question
-  aside; the real price replaces it after the answer. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
+- **Money.** One step checks all limits and sets the worst price of the question aside before the model is called; the real
+  price replaces it after the answer. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
+- **The ledger is one small file in a private Vercel Blob store** (changed 2026-12-25, `guru.ledger.ts`, `guru.blob.ts`). A
+  change reads it past the cache and writes it back on condition that it is still the version that was read; Vercel refuses
+  the write otherwise and the change starts again. That is as safe as a transaction and needs no new provider: the site
+  runs on Vercel already. Unreadable, missing or late counters are an error, and then nobody is answered. An answer of the
+  store that gets lost counts a question twice, never not at all.
+- **Consent before the first question** (Art. 9(2)(a) GDPR, `consent.ts`): one click, remembered in the browser only, taken
+  back with one click. The server answers nothing without it. A question that sounds like a crisis gets the help lines
+  without it, because nothing is sent.
 - **Only our page:** signed page token bound to the network, two hours, a small sum the browser works out, same origin.
 - **Off until switched on:** `guru` = `on` in the configuration store; anything else hides it within a minute.
 - **Nothing is stored:** the talk lives in the memory of the open page, logs hold numbers only, addresses reach the ledger as a
@@ -34,16 +42,28 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 
 - Both books in every prompt: simpler and a second faster, but five times dearer for a first question with an empty cache.
 - Search by embeddings: another provider and an index to keep; Polish questions to an English book need more than words.
+- Counters in a Redis (Upstash, the first version): made for counting and faster (some 10 ms against an estimated 200), but
+  a new account at a new provider that would hold hashes of addresses. Worth it when questions come faster than one a second.
+- Counters in the configuration store that holds the switch: it cannot write on a condition, two questions at once would
+  overwrite each other. In a Supabase of another product: mixes the data of two products.
 - Counters in memory, as in the site chat (0016): each instance counts for itself and forgets on a restart.
 - A CAPTCHA: a hurdle for readers and a third party that sees them.
 
 ## Consequences
 
-- A new outside service (Redis from the Vercel marketplace). Rollback: `guru` = `off`, or remove the store.
+- One new package, `@vercel/blob`: the protocol of the store is not documented apart from it. About 0.12 USD a month for two
+  writes a question at 400 questions a day (5 USD a million writes), inside the monthly credit of the Vercel plan.
+  Rollback: `guru` = `off`, or disconnect the store.
+- `@vercel/blob` 2.9.0 brings `@vercel/cli-config` with an old `zod` (GHSA-mrhx-c7xc-m3w5, high). As in ADR 0010 a narrow
+  override gives it the `zod` of the site; that part only reads the login of the Vercel command line and does not run on
+  the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
+- Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
+- Hashes of addresses expire after a day but leave the file only with the next question; the privacy policy says so.
 - A changed book: the ready answers may lose places (`guru.memory.test.ts` says so); run `scripts/guru/make-ready.ts` again.
 - A stored model without a price in `guru.price.ts` is not used by the guru, or the ceiling in dollars would mean nothing.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
-- Attacked from outside with `scripts/guru/attack.mjs` against a real Redis: 600 callers from 600 networks at once got 46
-  questions through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst
-  month 10 USD, by `settings.ts`.
+- Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
+  real one does (2026-12-25; a real store was not at hand): 600 callers from 600 networks at once got 45 questions
+  through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
+  10 USD, by `settings.ts`.
 - Help lines grow old: look at `src/data/guru/help.ts` twice a year.
