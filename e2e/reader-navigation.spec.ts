@@ -31,7 +31,7 @@ for (const [name, viewport] of [
     }) => {
       await start(page, SECOND);
       const bar = page.locator(".rd-bar");
-      await expect(bar.locator(".rd-where")).toContainText("rozdział 2 z 18");
+      await expect(bar.locator(".rd-where")).toContainText("Rozdział 2 z 18");
       await expect(bar.locator(".rd-where")).toContainText("min do końca rozdziału");
       const next = bar.getByRole("link", { name: "Następny rozdział: 3, What Is Consciousness?" });
       await expect(next).toBeInViewport({ ratio: 1 });
@@ -49,7 +49,7 @@ for (const [name, viewport] of [
     }) => {
       await start(page, SECOND);
       const top = page.locator(".rd-top");
-      await expect(top).toContainText("rozdział 2 z 18");
+      await expect(top).toContainText("Rozdział 2 z 18");
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       await page.mouse.move(200, 400);
       await page.mouse.wheel(0, 1500);

@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
-import { LookInside } from "../components/books/LookInside";
 import shelfCss from "../components/books/shelf.css?url";
 import { FlowWaves } from "../components/FlowWaves";
 import { usePageLang } from "../hooks/usePageLang";
@@ -16,7 +15,7 @@ import { pageMeta } from "../lib/seo";
 
 /**
  * /ksiazki: the two books (ADR 0019). "Read" opens the text reader, on a phone and on a computer;
- * the files are named by what they are for, and four still pictures show the printed pages.
+ * the files are named by what they are for.
  */
 
 const BOOKS: { key: BookKey; title: string }[] = [
@@ -119,7 +118,6 @@ function BooksPage() {
             <BookCard key={key} book={key} title={title} size={shelf[key]} lang={lang} />
           ))}
         </div>
-        <LookInside lang={lang} />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}

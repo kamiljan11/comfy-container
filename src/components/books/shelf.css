@@ -64,14 +64,9 @@ html:has(.books-page) .nav-cta,
   top: 0;
   height: 150px;
 }
-/* the waves come to rest: nothing moves behind a text for longer than five seconds */
-.books-page .flow-wave {
-  animation: shelf-wave 4.5s ease-out 1 both;
-}
-@keyframes shelf-wave {
-  from {
-    transform: translateX(-9%);
-  }
+/* they flow by the rule of site.css; out of sight they wait (FlowWaves.tsx) */
+.flow-waves[data-rest] .flow-wave {
+  animation-play-state: paused;
 }
 @media (forced-colors: active) {
   .books-page :is(.btn-primary, .btn-ghost) {
@@ -186,38 +181,6 @@ html:has(.books-page) .nav-cta,
 .shelf-author {
   margin-top: 56px;
 }
-/* pages of the PDFs, standing still: to swipe through on a phone, side by side on a wide screen */
-.shelf-inside {
-  margin-top: 56px;
-}
-.shelf-inside ul {
-  display: flex;
-  gap: 14px;
-  margin-inline: calc(50% - 50vw);
-  padding: 4px calc(50vw - 50%) 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: max(16px, calc(50vw - 450px));
-  list-style: none;
-}
-.shelf-inside li {
-  flex: 0 0 min(82%, 21rem);
-  scroll-snap-align: start;
-}
-.shelf-inside a {
-  display: block;
-  color: var(--text-2);
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-.shelf-inside img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 10px;
-  border-radius: 2px;
-  outline: 1px solid rgba(226, 178, 91, 0.3);
-}
 /* large letters: the cover stands above its title, not beside it */
 .shelf {
   container: shelf / inline-size;
@@ -244,19 +207,6 @@ html:has(.books-page) .nav-cta,
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.shelf-ways {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
-}
-.shelf-ways a {
-  flex: 1 1 14rem;
-  justify-content: center;
-  min-height: 48px;
-  font-size: 0.9375rem;
-  text-align: center;
 }
 @media (min-width: 900px) {
   .shelf {
@@ -288,21 +238,6 @@ html:has(.books-page) .nav-cta,
     flex: 0 1 auto;
     padding-inline: 18px;
   }
-  .shelf-inside {
-    margin-top: 72px;
-  }
-  .shelf-inside ul {
-    margin-inline: 0;
-    padding-inline: 0;
-    gap: 24px;
-    overflow: visible;
-  }
-  .shelf-inside li {
-    flex: 1 1 0;
-  }
-  .shelf-ways a {
-    flex: 0 1 16rem;
-  }
   .books-page {
     padding-bottom: 80px;
   }
@@ -311,19 +246,12 @@ html:has(.books-page) .nav-cta,
   }
   /* what stands above and below the two books stands in the middle, like them */
   .shelf-head,
-  .shelf-author,
-  .shelf-inside {
+  .shelf-author {
     text-align: center;
   }
   .shelf-head :is(.shelf-lead, .shelf-facts),
   .shelf-author .shelf-lead {
     margin-inline: auto;
-  }
-  .shelf-inside li {
-    text-align: left;
-  }
-  .shelf-ways {
-    justify-content: center;
   }
   .shelf-head .svc-h1 {
     font-size: 2.6rem;

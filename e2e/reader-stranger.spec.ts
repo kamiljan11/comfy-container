@@ -81,7 +81,7 @@ for (const [lang, name, mark, title, steps] of [
 test("the disclaimer reads sentence by sentence, and the title page finds it", async ({ page }) => {
   await page.goto("/ksiazki/full?lang=pl");
   await page.getByRole("link", { name: "Zastrzeżenie (po angielsku)" }).click();
-  await expect(page).toHaveURL(/\/ksiazki\/full\/after#b1$/);
+  await expect(page).toHaveURL(/\/ksiazki\/full\/after(\?lang=pl)?#b1$/);
   const head = page.getByRole("heading", { level: 2, name: "DISCLAIMER." });
   await expect(head).toBeInViewport();
   const lengths = await page

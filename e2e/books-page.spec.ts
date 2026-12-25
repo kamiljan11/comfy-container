@@ -1,5 +1,5 @@
-// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, a look inside, the
-// printed address /#beyond, an imprint, the exercises.
+// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, the printed
+// address /#beyond, an imprint, the exercises.
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "./fixtures";
 
@@ -33,28 +33,6 @@ for (const [lang, words] of [
   });
 }
 
-test("a phone can look inside: four pages to swipe, each opens its chapter", async ({ page }) => {
-  await page.setViewportSize(PHONE);
-  await page.goto("/ksiazki?lang=en");
-  const row = page.locator(".shelf-inside ul");
-  await row.scrollIntoViewIfNeeded();
-  const pictures = row.locator("img");
-  await expect(pictures).toHaveCount(4);
-  for (const picture of await pictures.all()) {
-    await picture.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => picture.evaluate((i: HTMLImageElement) => i.naturalWidth))
-      .toBeGreaterThan(600);
-  }
-  expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth * 2)).toBe(true);
-  for (const href of await row
-    .locator("a")
-    .evaluateAll((all) => all.map((a) => a.getAttribute("href")!)))
-    expect((await page.request.get(href)).status(), href).toBe(200);
-  await row.locator("a").last().click();
-  await expect(page.locator("h1")).toHaveText("Practise Micro-Awareness");
-});
-
 for (const width of [320, 390, 900, 1280])
   test(`"continue" stands in one line at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -74,26 +52,19 @@ for (const width of [320, 390, 900, 1280])
     }
   });
 
-test("on a wide screen the pages stand still beside each other, with two ways on", async ({
+test("one decides at the book: read, continue or take the file, and nothing else in between", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto("/ksiazki?lang=pl");
-  const section = page.getByRole("region", { name: "Zajrzyj do środka" });
-  const boxes = await section
-    .locator("li img")
-    .evaluateAll((all) => all.map((i) => i.getBoundingClientRect().toJSON()));
-  expect(boxes).toHaveLength(4);
-  for (const b of boxes) expect(b.top).toBe(boxes[0].top);
-  expect(boxes[3].right).toBeLessThanOrEqual(1366);
-  await expect(page.locator(".bf-stage, .books-tab")).toHaveCount(0);
-  await expect(section.getByRole("link", { name: "Czytaj na stronie" })).toHaveAttribute(
-    "href",
-    "/ksiazki/short/opening",
-  );
-  await section.getByRole("link", { name: "Pobierz PDF / EPUB" }).click();
-  await expect(page.locator("#files")).toBeInViewport();
-  await expect(page.getByRole("link", { name: /^EPUB/ })).toBeInViewport();
+  for (const size of [PHONE, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/ksiazki?lang=pl");
+    await expect(page.locator("main section")).toHaveCount(1); // who wrote it
+    for (const card of await page.locator(".shelf-book").all()) {
+      const read = card.getByRole("link", { name: /^Czytaj/ });
+      expect((await read.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+      await expect(card.getByRole("link", { name: /^EPUB/ })).toBeVisible();
+    }
+  }
 });
 
 test("no wave runs through words", async ({ page }) => {

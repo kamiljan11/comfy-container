@@ -36,7 +36,7 @@ for (const width of [1366, 1536, 1920])
   test(`every page of the books stands in the middle at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: Math.round(width / 1.78) });
     for (const [path, scopes] of [
-      ["/ksiazki", [".shelf-head", ".shelf", ".shelf-inside", ".shelf-author"]],
+      ["/ksiazki", [".shelf-head", ".shelf", ".shelf-author"]],
       ["/ksiazki/short", [".rd-cover", ".rd-contents"]],
       ["/ksiazki/full", [".rd-cover", ".rd-contents"]],
       ["/ksiazki/short/opening", [".rd-body"]],

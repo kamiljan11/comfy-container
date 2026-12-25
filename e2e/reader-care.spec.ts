@@ -210,8 +210,6 @@ test("letters twice as large: nothing cut off, and the bar stays small", async (
           // the text itself, not its box: a title in the middle runs out on both sides
           return [...root.querySelectorAll("*")].flatMap((el) => {
             if (!el.getClientRects().length || el.closest(".shelf-hidden, script")) return [];
-            // pictures to swipe through run out of the window on purpose
-            if (el.closest(".shelf-inside ul")) return [];
             return [...el.childNodes].flatMap((n) => {
               if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return [];
               const range = document.createRange();
@@ -393,16 +391,6 @@ test("the page of the books: header, buttons, waves, sizes", async ({ page }) =>
     return document.elementFromPoint(r.left + 40, r.top + r.height / 2) !== el;
   });
   expect(covered).toBe(false);
-});
-
-test("the waves behind the books come to rest within five seconds", async ({ page }) => {
-  await page.goto("/ksiazki");
-  await expect(page.locator(".flow-wave")).toHaveCount(3);
-  await page.waitForTimeout(5000);
-  const running = await page
-    .locator(".flow-wave")
-    .evaluateAll((all) => all.flatMap((w) => w.getAnimations()).map((a) => a.playState));
-  expect(running.filter((s) => s === "running")).toEqual([]);
 });
 
 test("the page takes over the server's text without a change, in any mix of languages", async ({
