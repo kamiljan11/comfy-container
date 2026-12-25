@@ -4,7 +4,7 @@ import type { BookKey } from "../../lib/reader/pages";
 
 /** Four pages of the PDFs to swipe through on a phone, where the page-turning view does not open. The
  *  pictures are copies in public/books/inside, so a new page count does not move them; after a new layout
- *  take them again from public/books/pages: short 10, 12, 77 and full 155 on 24.12.2026. */
+ *  take them again from public/books/pages: short 10, 13, 77 and full 158 on 24.12.2026 (late). */
 const PAGES: {
   picture: string;
   book: BookKey;
@@ -32,12 +32,12 @@ const PAGES: {
     chapter: "what-is-the-essence-of-suffering",
     words: {
       pl: {
-        name: "Główna myśl i pytania do siebie",
-        alt: "Jasna strona: główna myśl rozdziału, krótki tekst i trzy pytania na złotym tle",
+        name: "Krótki tekst i pytania do siebie",
+        alt: "Jasna strona: śródtytuł, krótki tekst i sześć pytań na złotym tle",
       },
       en: {
-        name: "The key idea and questions for you",
-        alt: "A light page: the key idea of the chapter, a short text and three questions on a golden ground",
+        name: "A short text and questions for you",
+        alt: "A light page: a heading, a short text and six questions on a golden ground",
       },
     },
   },

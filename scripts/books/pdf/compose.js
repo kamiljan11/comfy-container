@@ -591,6 +591,9 @@
               ring: true,
             });
         rows[0].parts.unshift(sign('<i class="dot"></i>', 3, 8.5));
+        // A name that fills the first line reads as a heading: three lines stay with it, as
+        // under every heading, or it would end a page with one line of its text.
+        if (it.head && T.parseInline(it.head).length > 36 && rows.length > 3) rows[2].pen = NEVER;
         // In a family the same few items come back in every member: each one stays whole.
         if (b.unit) rows.forEach((r, k) => k && (r.pen = NEVER));
         if (it.note) rows.push(...noteRows(it.note, [ul, li, el("p")], 17, rows.length));
@@ -1003,6 +1006,8 @@
       const tinted = (r) => Boolean(r && r.band && !r.plainBand);
       if (tinted(first) && rows.length && !tinted(rows.at(-1)))
         first.pen = Math.max(first.pen, 3000);
+      // Under the frame of a warning the tint keeps its distance.
+      if (tinted(first) && rows.at(-1)?.frame) first.gap = Math.max(first.gap, 62);
       // And a page gladly ends with it.
       if (tinted(rows.at(-1)) && !first.band && first.pen !== NEVER) {
         first.pen -= b.bridge ? 2500 : 150;
