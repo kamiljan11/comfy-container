@@ -199,15 +199,17 @@ export default function Highlights({
         at &&
         [...painted.current].reverse().find((p) => p.range.isPointInRange(at.node, at.offset));
       const note = hit && readNotes(book).find((n) => n.id === hit.id);
-      setPicked(note?.kind === "highlight" ? note : null);
+      if (note?.kind !== "highlight") return setPicked(null);
+      e.preventDefault(); // this tap turns no page and hides no bar
+      setPicked(note);
     };
     later(); // the selection that made this part load
     document.addEventListener("selectionchange", later);
-    el.addEventListener("click", onClick);
+    el.addEventListener("click", onClick, true);
     return () => {
       clearTimeout(timer);
       document.removeEventListener("selectionchange", later);
-      el.removeEventListener("click", onClick);
+      el.removeEventListener("click", onClick, true);
     };
   }, [root, book]);
 

@@ -1,0 +1,376 @@
+// The book in pages of the size of the screen, one after another, forward and back (ADR 0024; Kamil,
+// 25.12.2026: "there should be the navigation, so that the pages go in turn, or back").
+import type { Page } from "@playwright/test";
+import { expect, newBoundedContext, test } from "./fixtures";
+
+const OPENING = "/ksiazki/short/opening";
+const SECOND = "/ksiazki/short/what-is-spirituality";
+const LONGEST = "/ksiazki/full/cultivate-spiritual-sensitivity";
+const PHONE = { width: 390, height: 844 };
+const LAPTOP = { width: 1366, height: 768 };
+
+test.use({ locale: "pl-PL", turn: "pages" });
+test.beforeEach(({ page }) =>
+  page.addInitScript(() => localStorage.setItem("kj-reader-hint", "1")),
+);
+
+const start = async (page: Page, path: string, hash = "") => {
+  await page.goto(`${path}?lang=pl${hash}`);
+  await expect(page.locator(".rd[data-paged]")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  // the chapters on both sides stand ready
+  await expect.poll(() => page.locator(".rd-chapter").count()).toBeGreaterThan(1);
+  await page.waitForTimeout(150);
+};
+/** "Strona 4 z 12 w rozdziale" and the chapter in the address. */
+const where = async (page: Page) => {
+  const text = (await page.locator(".rd-where span").first().textContent()) ?? "";
+  const [, now, count] = /Strona (\d+) z (\d+)/.exec(text) ?? [];
+  return {
+    now: Number(now),
+    count: Number(count),
+    id: new URL(page.url()).pathname.split("/").at(-1),
+  };
+};
+/** What is wrong with the page on the screen: a line or a picture cut by an edge, a heading at its end. */
+const faults = (page: Page) =>
+  page.evaluate(() => {
+    const over = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const [from, to] = [over(".rd-over-top").bottom, over(".rd-over-end").top];
+    const bar = document.querySelector(".rd-bar")!.getBoundingClientRect().top;
+    const out: string[] = [];
+    if (to > bar + 1) out.push(`the page goes under the bar: ${to} > ${bar}`);
+    let last: { bottom: number; el: Element } | undefined;
+    const walk = document.createTreeWalker(document.querySelector("main")!, 4);
+    const range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.nodeValue?.trim() || !n.parentElement?.getClientRects().length) continue;
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) {
+        if (r.bottom <= from + 3 || r.top >= to - 3) continue;
+        if (r.top < from - 3 || r.bottom > to + 3)
+          out.push(`cut: ${n.nodeValue.slice(0, 40)} ${r.top}-${r.bottom} in ${from}-${to}`);
+        if (!last || r.bottom > last.bottom) last = { bottom: r.bottom, el: n.parentElement };
+      }
+    }
+    for (const img of document.querySelectorAll("main img")) {
+      const r = img.getBoundingClientRect();
+      if (
+        r.height &&
+        r.bottom > from + 3 &&
+        r.top < to - 3 &&
+        (r.top < from - 3 || r.bottom > to + 3)
+      )
+        out.push(`picture cut: ${img.getAttribute("src")} ${r.top}-${r.bottom} in ${from}-${to}`);
+    }
+    if (!last) out.push("an empty page");
+    if (last?.el.closest("h2, h3, .rd-label, .rd-leadin"))
+      out.push(`ends with ${last.el.textContent}`);
+    return out;
+  });
+/** The first words on the page. */
+const firstWords = (page: Page) =>
+  page.evaluate(() => {
+    const from = document.querySelector(".rd-over-top")!.getBoundingClientRect().bottom;
+    const range = document.createRange();
+    const walk = document.createTreeWalker(document.querySelector("main")!, 4);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.nodeValue?.trim()) continue;
+      range.selectNodeContents(n);
+      const r = [...range.getClientRects()].find((c) => c.top >= from - 2);
+      if (r) return n.nodeValue.trim();
+    }
+    return "";
+  });
+
+for (const [name, viewport] of [
+  ["phone", PHONE],
+  ["laptop", LAPTOP],
+] as const)
+  test.describe(`on a ${name}`, () => {
+    test.use({ viewport, hasTouch: name === "phone" });
+
+    test("by arrows only from the opening into chapter 2, and back, page by page", async ({
+      page,
+    }) => {
+      test.slow();
+      await start(page, OPENING);
+      const seen: string[] = [];
+      let at = await where(page);
+      expect(at.now).toBe(1);
+      while (at.id !== "what-is-spirituality" && seen.length < 60) {
+        expect(await faults(page), JSON.stringify(at)).toEqual([]);
+        seen.push(`${at.id} ${at.now}/${at.count}`);
+        const before = at;
+        await page.keyboard.press("ArrowRight");
+        const last = before.now === before.count;
+        await expect
+          .poll(async () => {
+            at = await where(page);
+            return last ? at.id !== before.id && at.now === 1 : at.now === before.now + 1;
+          })
+          .toBe(true);
+      }
+      expect(at).toMatchObject({ id: "what-is-spirituality", now: 1 });
+      await expect(page).toHaveTitle(/^What Is Spirituality\?/);
+      // the same pages the other way round: from a first page to the LAST one of the chapter before
+      for (const page_ of [...seen].reverse()) {
+        await page.keyboard.press("ArrowLeft");
+        await expect
+          .poll(async () => {
+            const a = await where(page);
+            return `${a.id} ${a.now}/${a.count}`;
+          })
+          .toBe(page_);
+      }
+      await page.keyboard.press("ArrowLeft"); // nothing before the first page
+      expect(await where(page)).toMatchObject({ id: "opening", now: 1 });
+    });
+
+    test("another size of the letters keeps the paragraph, and so does another window", async ({
+      page,
+    }) => {
+      await start(page, SECOND, "#b8");
+      const inSight = () =>
+        page.locator("#b8").evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const to = document.querySelector(".rd-over-end")!.getBoundingClientRect().top;
+          return r.top < to && r.bottom > 48;
+        });
+      expect(await inSight()).toBe(true);
+      for (const change of ["Większe litery", "Większe litery", "Mniejsze litery"]) {
+        await page.getByRole("button", { name: change }).click();
+        await page.waitForTimeout(150);
+        expect(await inSight(), change).toBe(true);
+        expect(await faults(page), change).toEqual([]);
+      }
+      await page.setViewportSize({ width: viewport.height, height: 600 });
+      await page.waitForTimeout(400);
+      expect(await inSight()).toBe(true);
+      expect(await faults(page)).toEqual([]);
+      await page.setViewportSize(viewport);
+      await page.waitForTimeout(400);
+      expect(await inSight()).toBe(true);
+    });
+
+    test("pages and scrolling hold the same place, also after a reload", async ({ page }) => {
+      await start(page, SECOND);
+      for (let i = 0; i < 3; i++) await page.keyboard.press("PageDown");
+      await page.waitForTimeout(800);
+      const words = await firstWords(page);
+      const at = await where(page);
+      expect(at.now).toBe(4);
+      await page.reload();
+      await expect(page.locator(".rd[data-paged]")).toBeVisible();
+      await expect.poll(async () => (await where(page)).now).toBe(4);
+      expect(await firstWords(page)).toBe(words);
+
+      await page.getByRole("button", { name: "Przewijanie", exact: true }).click();
+      await expect(page.locator(".rd[data-paged]")).toHaveCount(0);
+      const near = () =>
+        page.evaluate(
+          (w) =>
+            [...document.querySelectorAll("[data-here] .rd-b")].some((b) => {
+              const r = b.getBoundingClientRect();
+              return b.textContent?.includes(w) && r.top < 300 && r.bottom > 48;
+            }),
+          words,
+        );
+      await expect.poll(near).toBe(true);
+      await page.waitForTimeout(800);
+      await page.reload();
+      await expect(page.locator(".rd[data-ready]")).toBeVisible();
+      await expect(page.locator(".rd[data-paged]")).toHaveCount(0);
+      await expect.poll(near).toBe(true);
+      await page.getByRole("button", { name: "Kartki", exact: true }).click();
+      await expect.poll(async () => (await where(page)).now).toBe(4);
+    });
+
+    test("a found word, a bookmark and the line of progress lead to their page", async ({
+      page,
+    }) => {
+      await start(page, SECOND, "#b16");
+      expect(await faults(page)).toEqual([]);
+      await expect(page.locator("#b16")).toBeInViewport();
+      await page.getByRole("button", { name: "Zakładka przy tym akapicie" }).click();
+      const mark = page.getByRole("button", { name: "Zakładka przy tym akapicie" });
+      await expect(mark).toHaveAttribute("aria-pressed", "true");
+      await page.keyboard.press("Home");
+      expect((await where(page)).now).toBe(1);
+      await expect(mark).toHaveAttribute("aria-pressed", "false");
+      const slider = page.getByRole("slider", { name: "Miejsce w rozdziale" });
+      const { count } = await where(page);
+      await slider.fill(String(count - 1));
+      expect((await where(page)).now).toBe(count);
+
+      await page.getByRole("button", { name: "Znajdź słowo w książce" }).click();
+      await page.keyboard.type("breathing");
+      await page.keyboard.press("Enter");
+      await page.locator(".rd-hits a").nth(3).click();
+      await expect
+        .poll(async () => (await where(page)).id)
+        .toBe("develop-formal-spiritual-practice");
+      const hit = () =>
+        page.evaluate(() => {
+          const [range] = CSS.highlights.get("rd-found") ?? [];
+          const r = (range as Range | undefined)?.getBoundingClientRect();
+          const to = document.querySelector(".rd-over-end")!.getBoundingClientRect().top;
+          return !!r && r.top > 40 && r.bottom < to + 1;
+        });
+      await expect.poll(hit).toBe(true);
+      await page.getByRole("button", { name: "Wróć tam, gdzie czytałeś" }).click();
+      await expect
+        .poll(() => where(page))
+        .toMatchObject({ id: "what-is-spirituality", now: count });
+    });
+  });
+
+test.describe("a thumb", () => {
+  test.use({ viewport: PHONE, hasTouch: true });
+
+  test("turns the page at the sides and by a swipe; the middle hides and shows the bars", async ({
+    page,
+  }) => {
+    await start(page, SECOND);
+    const now = async () => (await where(page)).now;
+    await page.touchscreen.tap(360, 300);
+    await expect.poll(now).toBe(2);
+    await page.touchscreen.tap(30, 300);
+    await expect.poll(now).toBe(1);
+    await page.touchscreen.tap(195, 420);
+    await expect(page.locator(".rd-bar")).not.toBeInViewport({ ratio: 0.1 });
+    expect(await now()).toBe(1);
+    await page.touchscreen.tap(195, 420);
+    await expect(page.locator(".rd-bar")).toBeInViewport({ ratio: 0.9 });
+
+    const swipe = (from: number, to: number) =>
+      page.evaluate(
+        ([a, b]) => {
+          const main = document.querySelector("main")!;
+          const touch = (x: number) =>
+            new Touch({ identifier: 1, target: main, clientX: x, clientY: 400 });
+          const fire = (type: string, x: number, touches: Touch[]) =>
+            main.dispatchEvent(
+              new TouchEvent(type, { bubbles: true, touches, changedTouches: [touch(x)] }),
+            );
+          fire("touchstart", a, [touch(a)]);
+          fire("touchend", b, []);
+        },
+        [from, to],
+      );
+    await swipe(300, 100);
+    await expect.poll(now).toBe(2);
+    await swipe(100, 300);
+    await expect.poll(now).toBe(1);
+
+    // the arrows in the bar, as large as a thumb
+    const next = page.locator(".rd-bar").getByRole("button", { name: "Następna strona" });
+    expect((await next.boundingBox())!.width).toBeGreaterThanOrEqual(44);
+    await next.click();
+    await expect.poll(now).toBe(2);
+  });
+
+  test("auto-scroll changes to scrolling, and says so", async ({ page }) => {
+    await start(page, SECOND);
+    await page.getByRole("button", { name: "Przewijaj tekst automatycznie" }).click();
+    await expect(page.locator(".rd-notice")).toContainText("trybie „Przewijanie”");
+    await expect(page.locator(".rd[data-paged]")).toHaveCount(0);
+    await expect(page.getByRole("group", { name: "Przewijanie samo" })).toBeVisible();
+  });
+
+  test("a page of the longest chapter turns within a tenth of a second on a slow phone", async ({
+    page,
+  }) => {
+    test.slow();
+    await start(page, LONGEST);
+    const session = await page.context().newCDPSession(page);
+    await session.send("Emulation.setCPUThrottlingRate", { rate: 6 });
+    await page.waitForTimeout(2500);
+    const times = await page.evaluate(async () => {
+      const out: number[] = [];
+      for (let i = 0; i < 12; i++) {
+        const from = performance.now();
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        document.body.getBoundingClientRect(); // the page is laid out anew
+        out.push(performance.now() - from);
+        await new Promise((r) => setTimeout(r, 400));
+      }
+      return out.sort((a, b) => a - b);
+    });
+    console.log("[pages] ms for a page, 6x slower processor:", times.map(Math.round).join(" "));
+    expect(times[Math.floor(times.length / 2)]).toBeLessThan(100);
+  });
+});
+
+test.describe("on a computer", () => {
+  test.use({ viewport: LAPTOP });
+
+  test("large arrows stand beside the text, Space and the wheel turn pages too", async ({
+    page,
+  }) => {
+    await start(page, SECOND);
+    const now = async () => (await where(page)).now;
+    const next = page.locator(".rd-turn-next");
+    const box = (await next.boundingBox())!;
+    const text = (await page.locator("[data-here] #b2").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(text.x + text.width);
+    expect(box.height).toBeGreaterThanOrEqual(100);
+    await next.click();
+    await expect.poll(now).toBe(2);
+    await page.locator(".rd-turn-prev").click();
+    await expect.poll(now).toBe(1);
+    await page.keyboard.press("Space");
+    await expect.poll(now).toBe(2);
+    await page.keyboard.press("Shift+Space");
+    await expect.poll(now).toBe(1);
+    await page.mouse.move(800, 400);
+    await page.mouse.wheel(0, 200);
+    await expect.poll(now).toBe(2);
+    // a click on the words does not take the page away: they may be marked
+    await page.locator("#b4").click();
+    expect(await now()).toBe(2);
+    // the bar keeps the way to the next chapter
+    await page
+      .locator(".rd-bar")
+      .getByRole("link", { name: /^Następny: rozdział 3/ })
+      .click();
+    await expect.poll(() => where(page)).toMatchObject({ id: "what-is-consciousness", now: 1 });
+  });
+
+  test("there is no dead end in the whole book, and no page is faulty", async ({ page }) => {
+    test.setTimeout(600_000);
+    await start(page, OPENING);
+    const chapters: string[] = [];
+    const bad: string[] = [];
+    for (let i = 0; i < 400; i++) {
+      const at = await where(page);
+      if (chapters.at(-1) !== at.id) chapters.push(at.id!);
+      for (const f of await faults(page)) bad.push(`${at.id} ${at.now}: ${f}`);
+      if (at.id === "after" && at.now === at.count) break;
+      const before = `${at.id} ${at.now}`;
+      await page.keyboard.press("ArrowRight");
+      await expect
+        .poll(async () => {
+          const a = await where(page);
+          return `${a.id} ${a.now}`;
+        })
+        .not.toBe(before);
+    }
+    expect(bad).toEqual([]);
+    expect(chapters).toHaveLength(22);
+    expect(chapters.at(-1)).toBe("after");
+    await expect(page.locator(".rd-turn-next")).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
+test("without JavaScript the text scrolls as before", async ({ browser }) => {
+  const context = await newBoundedContext(browser, { javaScriptEnabled: false, viewport: PHONE });
+  const page = await context.newPage();
+  await page.goto(SECOND);
+  await expect(page.locator(".rd-next")).toHaveCount(1);
+  await expect(page.locator(".rd-over, .rd-turn")).toHaveCount(0);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe(
+    "hidden",
+  );
+  await context.close();
+});

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import type { Lang } from "../../../i18n";
 import { DEFAULT_SPEED, pickVoice, sentencesOf, SPEEDS } from "../../../lib/reader/speech";
 import { mapText, paint, rangeOf } from "./textRanges";
+import { edgeOf } from "../pages/usePages";
 import { useAwake } from "./useAwake";
 import { paragraphAt } from "./paragraph";
 
@@ -50,10 +51,17 @@ interface Spot {
 }
 
 /** Brings the sentence into sight when it is not, and leaves the text alone when it is. */
-function follow(range: Range) {
-  const r = range.getBoundingClientRect();
-  if (r.height === 0 || (r.top > 60 && r.bottom < window.innerHeight * 0.75)) return;
-  window.scrollBy({ top: r.top - window.innerHeight * 0.25, behavior: "instant" });
+function follow(range: Range, root: HTMLElement) {
+  // the beginning of the sentence: it may end on the next page
+  const r = range.getClientRects()[0];
+  const pages = root.dataset.paged !== undefined;
+  const low = pages ? edgeOf(root) : window.innerHeight * 0.75;
+  if (!r || (r.top > 46 && r.bottom < low + 1)) return;
+  // among pages the page around the sentence is shown then (usePages.ts)
+  window.scrollBy({
+    top: r.top - (pages ? 64 : window.innerHeight * 0.25),
+    behavior: "instant",
+  });
 }
 
 /** Reads the book aloud with a voice of the device. Mounted = begun; `onStop` takes it away. */
@@ -114,7 +122,7 @@ export default function ReadAloud({
       const range = rangeOf(map, sentence.from, sentence.to);
       if (range) {
         paint(MARK, [range]);
-        follow(range);
+        if (root.current) follow(range, root.current);
       }
       const words = new SpeechSynthesisUtterance(map.text.slice(sentence.from, sentence.to));
       const voice = pickVoice(synth.getVoices());
@@ -139,7 +147,7 @@ export default function ReadAloud({
 
   useEffect(() => {
     const el = root.current;
-    const at = el && paragraphAt(el, window.innerHeight * 0.2);
+    const at = el && paragraphAt(el, Math.min(window.innerHeight * 0.2, edgeOf(el) - 12));
     if (!at) return onStop();
     // part 0 is the title: at the very start of a chapter it is read too
     const title = el

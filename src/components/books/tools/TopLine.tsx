@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import type { ReaderCopy } from "../../../lib/reader/copy";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
+import type { Turn } from "../../../lib/reader/turn";
+import { TurnSwitch } from "../pages/PageParts";
 
 /** The line above the text: home, the books, which book and chapter this is, and the menu of the site. It
  *  goes away while one reads on and comes back with the bar below. */
@@ -10,6 +12,8 @@ export function TopLine({
   place,
   t,
   w,
+  turn,
+  onTurn,
   onMenu,
 }: {
   book: BookInfo;
@@ -17,6 +21,8 @@ export function TopLine({
   place: string;
   t: ReaderCopy;
   w: ToolsCopy;
+  turn: Turn;
+  onTurn: (next: Turn) => void;
   onMenu: () => void;
 }) {
   return (
@@ -37,6 +43,7 @@ export function TopLine({
         <span lang="en">{book.title}</span>
         <span>{place}</span>
       </Link>
+      <TurnSwitch turn={turn} w={w} onChange={onTurn} />
       <button type="button" className="rd-top-menu" aria-haspopup="dialog" onClick={onMenu}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />

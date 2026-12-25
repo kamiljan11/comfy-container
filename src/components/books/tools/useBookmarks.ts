@@ -12,12 +12,17 @@ import {
 import type { BookKey, ReaderPage } from "../../../lib/reader/pages";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 import { useBrowserLayoutEffect } from "../arrival";
+import { edgeOf } from "../pages/usePages";
 import { blockElement, paragraphAt } from "./paragraph";
 import type { Notice } from "./useNotice";
 import { useNotes } from "./useNotes";
 
 /** Where the eye rests: about a third of the window from above. */
 const EYE = 0.3;
+const paged = (root: HTMLElement) => root.dataset.paged !== undefined;
+/** On a short page the eye rests higher. */
+const eyeOf = (root: HTMLElement) =>
+  Math.min(window.innerHeight * EYE, edgeOf(root) - (paged(root) ? 12 : 0));
 /** A bookmarked paragraph counts as "on the screen" between these shares of the window. */
 const ZONE = [0.05, 0.65] as const;
 
@@ -61,7 +66,8 @@ export function useBookmarks({
   const find = useCallback((): string | null => {
     const el = root.current;
     if (!el) return null;
-    const [from, to] = ZONE.map((share) => share * window.innerHeight);
+    const from = ZONE[0] * window.innerHeight;
+    const to = paged(el) ? edgeOf(el) - 8 : ZONE[1] * window.innerHeight;
     const seen = placed.find((p) => {
       const r = blockElement(el, p)?.getBoundingClientRect();
       return !!r && r.bottom > from && r.top < to;
@@ -112,7 +118,7 @@ export function useBookmarks({
       });
       return;
     }
-    const at = root.current && paragraphAt(root.current, window.innerHeight * EYE);
+    const at = root.current && paragraphAt(root.current, eyeOf(root.current));
     const page = at && open.find((p) => p.id === at.chapter);
     if (!page) return;
     const words = firstWords(blockTexts(page)[at.block - 1] ?? "");

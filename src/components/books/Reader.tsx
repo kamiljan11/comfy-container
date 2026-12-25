@@ -26,6 +26,9 @@ import { ProgressLine } from "./tools/ProgressLine";
 import { SideContents } from "./tools/SideContents";
 import { TopLine } from "./tools/TopLine";
 import { useBookmarks } from "./tools/useBookmarks";
+import { Covers, PageArrow } from "./pages/PageParts";
+import { usePages } from "./pages/usePages";
+import { useTurn } from "./pages/useTurn";
 import { useHint } from "./tools/useHint";
 import { useKeys } from "./tools/useKeys";
 import { useLoaded } from "./tools/useLoaded";
@@ -65,7 +68,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const read = useReadPages(book.key);
   const wide = useWide();
   const { away: isAway, goBack, stay } = useReturn(root);
-  const { open, entered } = useFlow(root, book, page);
+  const [turn, setTurn] = useTurn();
+  const { open, entered, lookNow } = useFlow(root, book, page, turn === "pages");
   const { notice, say } = useNotice();
   const { hint, away } = useHint();
   const notLoaded = () => {
@@ -112,6 +116,23 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   useBrowserColour(prefs.theme);
   useArrival(root, current);
   useKeptBook(book.key, page, next?.id);
+  const {
+    on: paged,
+    pages,
+    turn: turnPage,
+    goTo,
+  } = usePages({
+    root,
+    wanted: turn === "pages",
+    layout: `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`,
+    chapters: open.map((p) => p.id).join(),
+    onMissing: () => {
+      lookNow();
+      if (!navigator.onLine) say({ text: t.noNet });
+    },
+  });
+  const firstPage = !previous && pages?.now === 0;
+  const lastPage = !next && !!pages && pages.now === pages.count - 1;
   const { net, onLink } = useSteadyLinks();
   useEffect(() => {
     // the answer stands above the bar, where an open panel would hide it
@@ -127,12 +148,12 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   }, []);
 
   const onTap = (e: MouseEvent) => {
-    if ((e.target as Element).closest("a, button")) return;
+    if (e.defaultPrevented || (e.target as Element).closest("a, button")) return;
     if (window.getSelection()?.toString()) return;
     toggleBars();
   };
   const showKeys = useCallback(() => setSheet("more"), []);
-  useKeys(root, showKeys);
+  useKeys(root, paged, showKeys);
   const openContents = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // the reader wants it in a new tab
     e.preventDefault();
@@ -161,7 +182,18 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       <a className="rd-skip" href="#text">
         {t.skip}
       </a>
-      <TopLine book={book} place={place} t={t} w={w} onMenu={() => setSheet("site")} />
+      <TopLine
+        book={book}
+        place={place}
+        t={t}
+        w={w}
+        turn={turn}
+        onTurn={(next) => {
+          setAuto(false);
+          setTurn(next);
+        }}
+        onMenu={() => setSheet("site")}
+      />
       {wide && (
         <SideContents
           book={book}
@@ -175,10 +207,13 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         />
       )}
       <main onClick={onTap}>
+        {paged && <Covers />}
         {open.map((p) => (
           <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
         ))}
       </main>
+      {paged && <PageArrow beside to="prev" w={w} end={firstPage} onTurn={turnPage} />}
+      {paged && <PageArrow beside to="next" w={w} end={lastPage} onTurn={turnPage} />}
       {/* a screen reader hears that the reading has gone over into the next chapter */}
       <p className="rd-hidden" role="status">
         {entered && (
@@ -204,7 +239,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           </button>
         </div>
       )}
-      {hint && !notice && !isAway && <Hint w={w} onAway={away} />}
+      {hint && !notice && !isAway && <Hint w={w} paged={paged} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
       {aloud && voice && <voice.default root={root} lang={lang} onStop={stopAloud} />}
       {marker && (
@@ -212,7 +247,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       )}
       {auto && scroller && <scroller.default root={root} lang={lang} onStop={stopAuto} />}
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
-        <ProgressLine body={body} line={line} chapter={page.id} name={w.progress} />
+        <ProgressLine
+          body={body}
+          line={line}
+          chapter={page.id}
+          name={w.progress}
+          pages={pages}
+          onPage={goTo}
+        />
         <Link
           className="rd-tool rd-tool-contents"
           to="/ksiazki/$book"
@@ -230,10 +272,21 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         <BarStart w={w} bookmarked={here} onBookmark={toggle} onFind={openSearch} />
         <Way book={book} to={previous} rel="prev" t={t} w={w} />
         <Way book={book} to={next} rel="next" t={t} w={w} />
+        {paged && <PageArrow to="prev" w={w} end={firstPage} onTurn={turnPage} />}
+        {paged && <PageArrow to="next" w={w} end={lastPage} onTurn={turnPage} />}
         <p className="rd-where">
-          <span>{left > 0 ? t.left(left) : next ? t.nextUp(nameInBar(next, t)) : t.endMark}</span>
+          <span>
+            {pages
+              ? w.pageOf(pages.now + 1, pages.count)
+              : left > 0
+                ? t.left(left)
+                : next
+                  ? t.nextUp(nameInBar(next, t))
+                  : t.endMark}
+          </span>
           <span>
             {page.number !== null && `${place} · `}
+            {pages && left > 0 && `${w.leftShort(left)} · `}
             {t.ofBook(percent)}
           </span>
         </p>
@@ -253,7 +306,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           onPrefs={setPrefs}
           say={say}
           onAuto={() => {
-            say(null);
+            say(turn === "pages" ? { text: w.autoSwitched } : null);
+            setTurn("scroll");
             setAloud(false);
             setAuto(true);
           }}
@@ -312,6 +366,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             w={w}
             leftBook={t.about(leftBook)}
             notes={notes.length}
+            turn={paged ? "pages" : "scroll"}
             onNotes={showNotes}
             onAloud={() => {
               closeSheet();

@@ -225,6 +225,48 @@ html:has(.rd)::view-transition-new(*) {
     clip-path: inset(50%);
   }
 }
+/* pages or scrolling: the switch stands in the line at the top */
+.rd-switch {
+  display: flex;
+  flex: none;
+  height: 100%;
+}
+.rd-top .rd-switch button {
+  gap: 0.35rem;
+  color: var(--on-night-soft);
+}
+.rd-top .rd-switch button[aria-pressed="true"] {
+  /* a line under it too: not only another colour */
+  box-shadow: inset 0 -3px var(--gold-night);
+  color: var(--gold-night);
+}
+.rd-switch svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 899px) {
+  .rd-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 359px) {
+  /* the bar below says the chapter too */
+  .rd .rd-top-t {
+    display: none;
+  }
+  .rd-top {
+    justify-content: space-between;
+  }
+}
 /* very large letters: home, the books and the menu stay whole */
 @media (max-width: 351px) {
   .rd-top-home img {
@@ -1285,6 +1327,113 @@ html:has(.rd)::view-transition-new(*) {
 }
 .rd-early {
   display: none;
+}
+/* ── page by page (usePages.ts) ── */
+html:has(.rd[data-paged]) {
+  /* the text is moved by whole pages, never by hand */
+  overflow: hidden;
+}
+.rd[data-paged] > main {
+  position: relative;
+  /* the last page of the book can stand at the top too */
+  padding-bottom: 100dvh;
+  touch-action: pinch-zoom;
+}
+/* the way on is the next page */
+.rd[data-paged] .rd-after {
+  display: none;
+}
+.rd[data-paged] .rd-figure img {
+  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.8);
+}
+.rd[data-paged] .rd-plate {
+  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.6);
+}
+/* what belongs to the page before and after lies under these */
+.rd-over {
+  position: fixed;
+  z-index: 15;
+  right: 0;
+  left: 0;
+  background: var(--rd-bg);
+}
+.rd-over-top {
+  top: 0;
+  height: var(--rd-from);
+}
+.rd-over-end {
+  top: var(--rd-to);
+  bottom: 0;
+}
+.rd[data-night^="from"] .rd-over-top,
+.rd[data-night$="to"] .rd-over-end {
+  background: var(--night);
+}
+.rd .rd-leaf {
+  border: 0;
+  background: none;
+}
+.rd-turn {
+  display: none;
+}
+.rd :is(.rd-turn, .rd-leaf)[aria-disabled="true"] {
+  opacity: 0.3;
+}
+@media (max-width: 899px) {
+  /* a phone: in the bar the arrows turn pages; chapters are in the contents */
+  .rd[data-paged] a.rd-way,
+  .rd[data-paged] span.rd-way {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  .rd .rd-leaf {
+    display: none;
+  }
+  /* large, beside the text, always there */
+  .rd-turn {
+    position: fixed;
+    z-index: 16;
+    top: calc(50dvh - 4rem);
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 8rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--rd-accent);
+  }
+  .rd-turn:not([aria-disabled="true"]):hover {
+    background: var(--rd-tint);
+  }
+  .rd-turn svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .rd-turn-prev {
+    left: 0.5rem;
+  }
+  .rd-turn-next {
+    right: 0.5rem;
+  }
+}
+@media (min-width: 1100px) {
+  .rd:not([data-side="off"]) .rd-turn-prev {
+    left: 19.75rem;
+  }
+}
+@media print {
+  .rd-over,
+  .rd-turn {
+    display: none;
+  }
 }
 /* what runs by itself or waits for a choice (auto-scroll, marked words, reading aloud): a strip in the place
    of the bar on a phone, above it on a computer */

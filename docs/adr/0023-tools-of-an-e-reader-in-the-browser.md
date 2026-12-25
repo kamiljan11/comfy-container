@@ -40,8 +40,7 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
 ## Alternatives considered
 
 - An account, to have the notes everywhere: personal data on a server, for a book that is free and needs no sign-up. The file does it.
-- A mode that turns pages like an e-reader: left out. Without an effect it gives what Space and Page Down give already, and to
-  keep lines whole at the edge of every screen it would need a layout of its own beside 0022.
+- A mode that turns pages like an e-reader: left out here, decided and built in 0024.
 - `speechSynthesis.pause()`: on phones it loses the voice. A pause stops, and going on says the same sentence again.
 
 ## Consequences

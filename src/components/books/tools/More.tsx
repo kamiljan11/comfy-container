@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { ReaderCopy } from "../../../lib/reader/copy";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
 import { pickVoice } from "../../../lib/reader/speech";
+import type { Turn } from "../../../lib/reader/turn";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 import { Files } from "../BookPage";
 
@@ -13,6 +14,7 @@ export function MorePanel({
   w,
   leftBook,
   notes,
+  turn,
   onNotes,
   onAloud,
 }: {
@@ -23,6 +25,7 @@ export function MorePanel({
   leftBook: string;
   /** How many bookmarks and marked words there are. */
   notes: number;
+  turn: Turn;
   onNotes: () => void;
   onAloud: () => void;
 }) {
@@ -55,7 +58,7 @@ export function MorePanel({
       <div className="rd-keys">
         <h3>{w.keys.title}</h3>
         <dl>
-          {w.keys.list.map(([key, does]) => (
+          {w.keys[turn].map(([key, does]) => (
             <div key={key}>
               <dt>{key}</dt>
               <dd>{does}</dd>

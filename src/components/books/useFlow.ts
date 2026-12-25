@@ -1,7 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import { chapterAt, restingSpan } from "../../lib/reader/flow";
+import { chapterAt, chapterFrom, pagedSpan, restingSpan } from "../../lib/reader/flow";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { useBrowserLayoutEffect } from "./arrival";
@@ -15,13 +15,22 @@ const RESTS_MS = 400;
 const FETCH_AHEAD = 4;
 const SHOW_AHEAD = 1;
 
+/** Page by page the chapter begins right under the line at the top. */
+const PAGE_LINE = 60;
+
 const chaptersIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("main > .rd-chapter"),
 ];
 
 /** Reading on without a click: the next chapter comes below the one being read, through to the end of the
  *  book, and the address follows. Returns the chapters that stand on the page now. */
-export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, page: ReaderPage) {
+export function useFlow(
+  root: RefObject<HTMLElement | null>,
+  book: BookInfo,
+  page: ReaderPage,
+  /** Page by page: then the chapter before stands ready too. */
+  paged: boolean,
+) {
   const router = useRouter();
   const at = book.pages.findIndex((p) => p.id === page.id);
   const [origin] = useState(at);
@@ -34,6 +43,9 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
   useBrowserLayoutEffect(() => {
     now.current = { at, open };
   }, [at, open]);
+
+  const looking = useRef(() => {});
+  const lookNow = useCallback(() => looking.current(), []);
 
   /** Changes the chapters on the page and leaves the text where it is on the screen. */
   const change = useCallback(
@@ -88,10 +100,30 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
         viewTransition: false,
       });
     };
+    /** Page by page (usePages.ts): the chapters on both sides stand ready, in their order. */
+    const lookAround = (el: HTMLElement) => {
+      const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect().top);
+      const shown = now.current.open;
+      if (boxes.length !== shown.length) return;
+      const is = shown[chapterFrom(boxes, PAGE_LINE)];
+      if (is.id !== book.pages[now.current.at].id) enter(is);
+      const span = pagedSpan(
+        book.pages.findIndex((p) => p.id === is.id),
+        book.pages.length - 1,
+      );
+      const wanted = book.pages.slice(span.from, span.to + 1).map((p) => p.id);
+      const lacks = wanted.find((id) => !seen.current.has(id));
+      if (lacks) void fetchPage(lacks);
+      const ready = wanted.flatMap((id) => seen.current.get(id) ?? []);
+      // the chapter being entered carries the text still; nothing is set anew before it does
+      if (is.id !== book.pages[now.current.at].id) return;
+      if (ready.map((p) => p.id).join() !== shown.map((p) => p.id).join()) change(ready);
+    };
     const look = () => {
       frame = 0;
       const el = root.current;
       if (!el || gone) return;
+      if (el.dataset.paged !== undefined) return lookAround(el);
       // scrolled by itself the text never rests (AutoScroll.tsx): chapters behind it go all the same
       if (el.dataset.auto !== undefined) settle();
       const { at: here, open: shown } = now.current;
@@ -114,6 +146,7 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
       else if (left < height * SHOW_AHEAD) change([...shown, loaded]);
     };
     function settle() {
+      if (root.current?.dataset.paged !== undefined) return;
       const { at: here, open: shown } = now.current;
       const from = book.pages.findIndex((p) => p.id === shown[0].id);
       const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin);
@@ -131,6 +164,7 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
     const onLeave = () => {
       if (root.current) keepSpot(router.latestLocation, root.current);
     };
+    looking.current = look;
     const offs = [
       router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
         // a link or "back" ends the flow: the same address reached again is a page of its own
@@ -155,5 +189,7 @@ export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, pag
     };
   }, [root, router, book, origin, change]);
 
-  return { open, entered };
+  useEffect(lookNow, [lookNow, at, paged]);
+
+  return { open, entered, lookNow };
 }

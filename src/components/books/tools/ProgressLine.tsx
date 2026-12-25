@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import type { Pages } from "../pages/usePages";
 
 /** The line of progress of the chapter, at the upper edge of the bar. It can be tapped or pulled: a range
  *  input of the browser, so the keys work too. */
@@ -7,12 +8,17 @@ export function ProgressLine({
   line,
   chapter,
   name,
+  pages,
+  onPage,
 }: {
   body: RefObject<HTMLElement | null>;
   /** Drawn by useReading.ts with every scroll. */
   line: RefObject<HTMLDivElement | null>;
   chapter: string;
   name: string;
+  /** Reading page by page the line goes in pages. */
+  pages: Pages | null;
+  onPage: (index: number) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   /** The hand is on it: the line does not answer its own scroll. */
@@ -21,6 +27,7 @@ export function ProgressLine({
     let frame = 0;
     const read = () => {
       frame = 0;
+      if (pages) return;
       const [el, range] = [body.current, input.current];
       if (!el || !range || pulled.current) return;
       const r = el.getBoundingClientRect();
@@ -38,7 +45,12 @@ export function ProgressLine({
       window.removeEventListener("scroll", later);
       window.removeEventListener("resize", later);
     };
-  }, [body, chapter]);
+  }, [body, chapter, pages]);
+  useEffect(() => {
+    if (!pages) return;
+    if (input.current) input.current.value = String(pages.now);
+    line.current?.style.setProperty("transform", `scaleX(${(pages.now + 1) / pages.count})`);
+  }, [line, pages]);
 
   const go = (value: number) => {
     const el = body.current;
@@ -56,8 +68,8 @@ export function ProgressLine({
         ref={input}
         type="range"
         min={0}
-        max={1000}
-        step={10}
+        max={pages ? pages.count - 1 : 1000}
+        step={pages ? 1 : 10}
         defaultValue={0}
         aria-label={name}
         onPointerDown={() => {
@@ -69,7 +81,7 @@ export function ProgressLine({
         onPointerCancel={() => {
           pulled.current = false;
         }}
-        onChange={(e) => go(Number(e.target.value))}
+        onChange={(e) => (pages ? onPage : go)(Number(e.target.value))}
       />
     </div>
   );

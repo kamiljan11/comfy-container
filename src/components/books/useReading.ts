@@ -145,6 +145,8 @@ export function useReading(
       const y = window.scrollY;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
       last = y;
+      // among pages only a tap in the middle hides the bars
+      if (el.closest<HTMLElement>(".rd")?.dataset.paged !== undefined) return;
       if (y < 40) setBars(true);
       else if (byHand.current && Math.abs(y - turn.current) > BAR_MOVE_PX)
         setBars(y < turn.current);

@@ -51,7 +51,29 @@ export async function newBoundedContext(
   return context;
 }
 
-export const test = base.extend<{ boundedFonts: void }>({
+export const test = base.extend<{
+  boundedFonts: void;
+  /** How the books are read (ADR 0024). Pages is what a visitor gets; the tests written for the text that
+   *  scrolls ask for that. */
+  turn: "pages" | "scroll";
+  chosenTurn: void;
+}>({
+  turn: ["scroll", { option: true }],
+  chosenTurn: [
+    async ({ context, turn }, use) => {
+      if (turn === "scroll")
+        await context.addInitScript(() => {
+          try {
+            if (!localStorage.getItem("kj-reader-turn"))
+              localStorage.setItem("kj-reader-turn", "scroll");
+          } catch {
+            // a page without storage of its own (about:blank)
+          }
+        });
+      await use();
+    },
+    { auto: true },
+  ],
   boundedFonts: [
     async ({ context }, use) => {
       await context.route(FONT_HOSTS, boundedFontFetch);

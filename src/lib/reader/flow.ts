@@ -24,6 +24,19 @@ export function chapterAt(tops: number[], height: number, current: number): numb
   return i;
 }
 
+/** The same page by page: the chapter whose page begins at the top (`line`) of the window. */
+export function chapterFrom(tops: number[], line: number): number {
+  let i = 0;
+  while (i + 1 < tops.length && tops[i + 1] <= line) i++;
+  return i;
+}
+
+/** Page by page one goes both ways at once: the chapters on both sides are wanted. */
+export const pagedSpan = (at: number, last: number): Span => ({
+  from: Math.max(0, at - 1),
+  to: Math.min(last, at + 1),
+});
+
 /** Chapters that may stay, once the text rests: one before the one being read (never above the page the
  *  reader opened, `origin`), and at most two after it. */
 export function restingSpan(span: Span, at: number, origin: number): Span {
