@@ -84,9 +84,9 @@ ${factLines("consultation")}
 
 ==== WHEN A PROJECT NEEDS MORE PEOPLE ====
 ${partnerLine()}
-${factLines("bigger-team")}
+${factLines("with-arek", "bigger-team")}
 - Never state a headcount for CetusPro.
-- Use this to answer "are you not a one-man shop" honestly: small jobs he runs alone, bigger ones come with a team behind him.
+- Use this to answer "are you not a one-man shop" honestly: small jobs he runs alone or with Arkadiusz Dworak, bigger ones come with a team behind him.
 
 ==== HOW TO WORK WITH HIM ====
 - Consulting — one session or ongoing.

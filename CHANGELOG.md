@@ -5,7 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
-- Whole site: pages, chat, CV and search no longer contradict each other (review of 25 December). Among others: MAS Group in the past tense, since it was handed over in 2026; one answer time; the roles of the CV on /o-mnie too; six of ten Reykjawwwik markets are open; the voice agent is called a prototype; AI does not rank candidates; what stays with the client when AI works in a system; the course, its waitlist e-mail and the chat say that his digital clone leads the lessons.
+- Whole site: pages, chat, CV and search no longer contradict each other (review of 25 December). Among others: MAS Group in the past tense, since it was handed over in 2026; one answer time; the roles of the CV on /o-mnie too; six of ten Reykjawwwik markets are open; the voice agent is called a prototype; AI does not rank candidates; what stays with the client when AI works in a system; the course, its waitlist e-mail and the chat say that his digital clone leads the lessons; /kontakt, the posts and the chat say that he does some of the projects with Arkadiusz Dworak.
 - Guides about Claude: plans, prices and limits checked against Anthropic's pages on 25 December 2026, with the date in the text. The course guide carries the day of its film, 29 December.
 - /claude names the release its public repository names (1.11.0, eighteen releases) from one place, `src/content/claude/release.ts`; `scripts/check-higher-mind.mjs` compares the two. The Skills tab shows all 21 skills.
 - A shared link with `?lang=en` to services, areas, contact, about, blog or the privacy policy is in English from the server on, its title and description too.

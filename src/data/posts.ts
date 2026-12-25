@@ -1380,7 +1380,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Wdrożenia robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
+            text: "Część wdrożeń robię z Arkadiuszem Dworakiem, który rozpisuje firmom procesy. W jednej firmie prezes, biuro, handlowiec i magazyn opisali mu ten sam proces na cztery różne sposoby i nikt z nich nie kłamał. Ludzie nie wiedzą dokładnie, jak wygląda ich dzień, bo większość rzeczy robią automatycznie. Dlatego ktoś z zewnątrz musi to z nich wyciągnąć, ustalić jedną wersję i dopiero ją opisać dla AI.",
           },
           {
             t: "p",
@@ -1645,7 +1645,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "I do rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
+            text: "I do some rollouts with Arkadiusz Dworak, who maps processes for companies. In one company the CEO, the office, a salesperson and the warehouse described the same process to him in four different ways, and none of them lied. People do not know exactly what their day looks like, because they do most things on autopilot. So someone from outside has to draw it out of them, agree on one version and only then describe it for AI.",
           },
           {
             t: "p",
@@ -3687,7 +3687,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "Film zmontował AI (Claude Code) na moim laptopie z Linuxem, na darmowych narzędziach open source. Narzędzie jest na GitHubie: [video-pipeline](https://github.com/kamiljan11/video-pipeline). Wdrożenia robię razem z [Cetus Automation](https://automation.cetuspro.com), ich logo jest na miniaturze.",
+            text: "Film zmontował AI (Claude Code) na moim laptopie z Linuxem, na darmowych narzędziach open source. Narzędzie jest na GitHubie: [video-pipeline](https://github.com/kamiljan11/video-pipeline). Część wdrożeń robię razem z [Cetus Automation](https://automation.cetuspro.com), ich logo jest na miniaturze.",
           },
         ],
       },
@@ -3842,7 +3842,7 @@ export const POSTS: Post[] = [
           },
           {
             t: "p",
-            text: "The video was edited by AI (Claude Code) on my Linux laptop, with free open-source tools. The tool is on GitHub: [video-pipeline](https://github.com/kamiljan11/video-pipeline). I do these rollouts together with [Cetus Automation](https://automation.cetuspro.com), whose logo is on the thumbnail.",
+            text: "The video was edited by AI (Claude Code) on my Linux laptop, with free open-source tools. The tool is on GitHub: [video-pipeline](https://github.com/kamiljan11/video-pipeline). I do some rollouts together with [Cetus Automation](https://automation.cetuspro.com), whose logo is on the thumbnail.",
           },
         ],
       },

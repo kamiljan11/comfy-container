@@ -51,6 +51,8 @@ type Copy = {
   prep: Array<{ title: string; body: string }>;
   getTitle: string;
   get: string[];
+  /** Who else may take part; the chat says the same (chatFacts.json, "with-arek"). */
+  withArek: string;
   formTitle: string;
 };
 
@@ -80,6 +82,8 @@ const COPY: Record<Lang, Copy> = {
       "Kolejność kroków: co najpierw, co później, co zostawić ludziom",
       "Rozeznanie, czy wystarczy mniejsze wdrożenie, czy potrzebny jest większy zespół (z rzeszowskim software house'em CetusPro)",
     ],
+    withArek:
+      "W części wdrożeń pracuję z Arkadiuszem Dworakiem (Cetus Automation): on rozpisuje proces na miejscu, ja buduję.",
     formTitle: "Umów konsultację",
   },
   en: {
@@ -107,6 +111,8 @@ const COPY: Record<Lang, Copy> = {
       "An order of steps: what first, what later, what to leave with people",
       "A sense of whether a small build is enough or a bigger team is needed (with CetusPro, a Rzeszów software house)",
     ],
+    withArek:
+      "On some projects I work with Arkadiusz Dworak (Cetus Automation): he maps the process on site, I build.",
     formTitle: "Book the consultation",
   },
 };
@@ -141,6 +147,7 @@ function ContactPage() {
                 <li key={g}>{g}</li>
               ))}
             </ul>
+            <p className="kontakt-with">{c.withArek}</p>
           </div>
 
           <div className="kontakt-card">

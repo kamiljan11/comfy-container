@@ -86,6 +86,10 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
     why: "AI coding agents write the code",
   },
   {
+    phrase: /"Wdrożenia robię|[.] Wdrożenia robię|I do (these )?rollouts/,
+    why: "he does some of them with Arkadiusz Dworak, not all (Kamil, 2026-12-25)",
+  },
+  {
     phrase: /Sam buduję automatyczne telefony/i,
     why: "one prototype in May 2026, the number was given back in June",
   },

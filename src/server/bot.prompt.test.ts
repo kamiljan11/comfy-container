@@ -303,6 +303,18 @@ describe("what the chat must not say", () => {
 });
 
 describe("hand-written facts", () => {
+  it("names Arkadiusz Dworak on /kontakt, in the posts and in the chat, for some projects only", () => {
+    const kontakt = readFileSync(new URL("../routes/kontakt.tsx", import.meta.url), "utf8");
+    expect(kontakt).toContain(
+      "W części wdrożeń pracuję z Arkadiuszem Dworakiem (Cetus Automation)",
+    );
+    expect(kontakt).toContain("On some projects I work with Arkadiusz Dworak (Cetus Automation)");
+    expect(PROMPT).toContain("On some projects he works with Arkadiusz Dworak (Cetus Automation)");
+    const posts = JSON.stringify(POSTS);
+    expect(posts).toContain("Część wdrożeń robię z Arkadiuszem Dworakiem");
+    expect(posts).toContain("I do some rollouts with Arkadiusz Dworak");
+  });
+
   it("the copy about the consultation follows /kontakt and its form", () => {
     const page = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
     // a filter, not a lookup: deleting a fact nobody can confirm must not turn the tests red
