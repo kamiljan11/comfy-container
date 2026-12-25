@@ -157,6 +157,14 @@ afterEach(() => {
 });
 
 describe("runGuru", () => {
+  // every counter starts anew at midnight UTC: a run in the last hour of the day would move past it
+  beforeEach(
+    () =>
+      void vi
+        .spyOn(Date, "now")
+        .mockReturnValue(Date.parse(`${new Date().toISOString().slice(0, 10)}T12:00:00Z`)),
+  );
+
   it("answers, streams checked text, and books the real price", async () => {
     const { reply, events } = await ask();
     expect(reply).toMatchObject({
