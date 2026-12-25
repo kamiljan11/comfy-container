@@ -126,7 +126,6 @@ html:has(.books-page) .nav-cta,
 .shelf-devices {
   grid-column: 1 / -1;
   margin-top: 0;
-  text-align: center;
   text-wrap: balance;
 }
 .shelf-actions {
@@ -259,6 +258,7 @@ html:has(.books-page) .nav-cta,
   }
   /* what stands above and below the two books stands in the middle, like them */
   .shelf-head,
+  .shelf-devices,
   .shelf-author {
     text-align: center;
   }

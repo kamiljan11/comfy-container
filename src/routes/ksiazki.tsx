@@ -52,7 +52,7 @@ const COPY: Record<Lang, Copy> = {
     contents: "Spis treści",
     take: "Do pobrania",
     devices:
-      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a na Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
+      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a\u00a0na\u00a0Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
   },
   en: {
     eyebrow: "BOOKS",
