@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReaderCopy } from "../../../lib/reader/copy";
-import { nameInBar } from "../../../lib/reader/flow";
+import { nameInBar, sentenceCase } from "../../../lib/reader/flow";
 import type { PageInfo } from "../../../lib/reader/pages";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
@@ -36,7 +36,7 @@ export function Way({
         <path d={rel === "next" ? "M7 5l7 7-7 7M17.5 5v14" : "M17 5l-7 7 7 7M6.5 5v14"} />
       </svg>
       <span className="rd-way-name" aria-hidden="true">
-        {name}
+        {sentenceCase(name)}
       </span>
     </Link>
   );

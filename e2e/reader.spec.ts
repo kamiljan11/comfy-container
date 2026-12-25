@@ -164,7 +164,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   const saved = () => page.evaluate(() => localStorage.getItem("kj-reader-place-short") ?? "");
   await expect.poll(saved).toContain("essence-of-suffering");
   await page.locator(".rd-next").first().click(); // the next chapter stands below already
-  await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+  await expect(page.locator("[data-here] h1")).toHaveText("What Is Spirituality?");
   // reading on moves the place along, although nothing was scrolled here yet
   await expect.poll(saved).toContain("what-is-spirituality");
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);

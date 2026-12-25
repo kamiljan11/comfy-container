@@ -83,6 +83,9 @@ export function placeName(page: PageInfo, count: number, t: ReaderCopy): string 
   return page.kind === "front" ? t.toFront : t.toBack;
 }
 
+/** The same at the beginning of a line. */
+export const sentenceCase = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** The label of "continue": it says where it leads. */
 export const resumeLabel = (to: Resume, count: number, t: ReaderCopy): string =>
   to.again ? t.again : t.goOnTo(placeName(to.page, count, t));

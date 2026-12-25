@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { pageName, READER_COPY } from "../../lib/reader/copy";
-import { chapterCount, nameInBar, placeName } from "../../lib/reader/flow";
+import { chapterCount, nameInBar, placeName, sentenceCase } from "../../lib/reader/flow";
 import { headingsInside } from "../../lib/reader/inside";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
@@ -198,7 +198,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     [wide, book, t, w, page.id, inside, read, shownSide, fold],
   );
 
-  const place = placeName(page, chapterCount(book.pages), t);
+  const place = sentenceCase(placeName(page, chapterCount(book.pages), t));
 
   return (
     <div

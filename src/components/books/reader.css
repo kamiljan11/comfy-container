@@ -89,6 +89,8 @@ html:has(.rd)::view-transition-new(*) {
      pixels, usePages.ts reads them */
   --rd-bar: 96px;
   --rd-steps: 52px;
+  /* the contents beside the text: with large letters it must leave the text its room */
+  --rd-side-w: min(19rem, 26vw);
   /* night ground of openers: the same in every theme, like the plates in the printed book */
   --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
   --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
@@ -203,10 +205,15 @@ html:has(.rd)::view-transition-new(*) {
 .rd-top-t span + span {
   color: var(--on-night);
 }
-.rd-top-t span + span::first-letter,
-.rd-where span::first-letter,
-.rd-way-name::first-letter {
-  text-transform: uppercase;
+@media (max-width: 639px) {
+  /* a phone has room for the chapter, in two lines when the letters are set wide */
+  .rd-top-t span:first-child {
+    display: none;
+  }
+  .rd-top-t span + span {
+    overflow: visible;
+    white-space: normal;
+  }
 }
 .rd-top-menu svg,
 .rd-back-line svg,
@@ -1220,10 +1227,12 @@ html:has(.rd)::view-transition-new(*) {
   max-width: 100%;
 }
 .rd-where span:first-child {
+  /* the name of a chapter without a number can be long: two lines of it at most */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
   color: var(--rd-fg);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .rd-where i {
   font-style: normal;
@@ -1290,7 +1299,7 @@ html:has(.rd)::view-transition-new(*) {
     order: 12;
     justify-content: center;
     height: 52px;
-    white-space: nowrap;
+    line-height: 1.25;
   }
   .rd-where i {
     display: none;
@@ -1472,7 +1481,7 @@ html:has(.rd[data-paged]) {
 }
 @media (min-width: 1100px) {
   .rd:not([data-side="off"]) .rd-turn-prev {
-    left: 19.75rem;
+    left: calc(var(--rd-side-w) + 0.5rem);
   }
 }
 @media print {
@@ -1941,7 +1950,7 @@ html:has(.rd[data-paged]) {
 }
 @media (min-width: 1100px) {
   .rd-reading:not([data-side="off"]) > main {
-    padding-left: 19rem;
+    padding-left: var(--rd-side-w);
   }
   .rd-side-toc {
     position: fixed;
@@ -1951,7 +1960,7 @@ html:has(.rd[data-paged]) {
     left: 0;
     display: flex;
     flex-direction: column;
-    width: 19rem;
+    width: var(--rd-side-w);
     border-right: 1px solid var(--rd-line);
     background: var(--rd-bg);
   }
@@ -2501,8 +2510,8 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   .rd-open-plate {
     display: grid;
     /* the second column is as wide as its words, so that both together stand in the middle */
-    grid-template-columns: 16rem fit-content(38rem);
-    column-gap: 3rem;
+    grid-template-columns: min(16rem, 24vw) fit-content(38rem);
+    column-gap: min(3rem, 4vw);
     align-content: center;
     justify-content: center;
     text-align: left;
@@ -2528,7 +2537,7 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
   .rd-open-plate:has(.rd-plate-words .rd-list) {
-    grid-template-columns: 10rem fit-content(38rem);
+    grid-template-columns: min(10rem, 16vw) fit-content(38rem);
   }
   .rd-open-plate .rd-plate-words:has(.rd-list) {
     grid-column: 1 / -1;
@@ -2550,7 +2559,7 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   /* the title page: the cover and the words beside it, both together in the middle */
   .rd-front .rd-cover {
     display: grid;
-    grid-template-columns: auto fit-content(34rem);
+    grid-template-columns: auto minmax(0, max-content);
     column-gap: clamp(3rem, 5vw, 5.5rem);
     align-content: center;
     align-items: start;
@@ -2561,6 +2570,7 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   }
   .rd-front .rd-cover > * {
     grid-column: 2;
+    max-width: 34rem;
   }
   .rd-front .rd-cover-img {
     grid-column: 1;

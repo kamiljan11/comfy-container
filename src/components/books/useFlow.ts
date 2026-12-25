@@ -205,7 +205,10 @@ export function useFlow(
     };
   }, [root, router, book, change]);
 
-  useEffect(lookNow, [lookNow, at, paged]);
+  // among pages the chapters on both sides are wanted at once; the text that scrolls waits for a scroll
+  useEffect(() => {
+    if (paged) lookNow();
+  }, [lookNow, at, paged]);
 
   return { open, entered, lookNow, before };
 }
