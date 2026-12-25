@@ -81,7 +81,8 @@ export function ConsultForm({ lang, source, idPrefix }: Props) {
 
   return (
     <>
-      <form className="kontakt-form" onSubmit={onSubmit}>
+      {/* post: sent before the script is ready, a plain form would put the answers into the address */}
+      <form className="kontakt-form" method="post" onSubmit={onSubmit}>
         <label>
           <span>{shared.name}</span>
           <input name="name" required maxLength={120} autoComplete="name" />

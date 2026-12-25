@@ -1,4 +1,4 @@
-import { useCallback, type ReactNode } from "react";
+import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { type Lang } from "../i18n";
 import { type LeadStatus } from "../hooks/useLeadSend";
 import { LEAD_FORM_COPY } from "../lib/leadFormCopy";
@@ -22,6 +22,15 @@ export function LeadSent({ title, body }: { title: string; body: string }) {
   );
 }
 
+const never = () => () => {};
+/** False in the HTML from the server, true once the script runs the page. */
+const useScriptReady = () =>
+  useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+
 /** Below the fields: the honeypot, what went wrong, the privacy note and the button. */
 export function LeadFormEnd({
   lang,
@@ -34,6 +43,8 @@ export function LeadFormEnd({
   children: ReactNode;
 }) {
   const c = LEAD_FORM_COPY[lang];
+  // until then nobody would receive the form, and what was typed would be gone
+  const ready = useScriptReady();
   return (
     <>
       {/* honeypot: hidden from people and from assistive tech, bots fill it */}
@@ -65,7 +76,7 @@ export function LeadFormEnd({
       <button
         type="submit"
         className="btn-primary kontakt-send"
-        disabled={status.state === "sending"}
+        disabled={!ready || status.state === "sending"}
       >
         {status.state === "sending" ? c.sending : children}
       </button>

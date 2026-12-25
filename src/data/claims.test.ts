@@ -90,6 +90,10 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
     phrase: /\b(nasi|naszych|naszym) klien|\bour (clients|customers)\b/i,
     why: "he works in his own name, and the AI services have no clients yet",
   },
+  {
+    phrase: /Kod i dane zostają po Waszej stronie|The code and the data stay on your side/i,
+    why: "with AI in the system its provider receives what it needs to answer",
+  },
 ];
 
 // Every source file the site renders or the bot grounds on — including the

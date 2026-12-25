@@ -82,8 +82,8 @@ export const AI_SERVICES_EN: Service[] = [
           body: "Learning a system I build for you belongs to the service “System rollout”.",
         },
         {
-          title: "The goal is to let people go",
-          body: "If people are to learn AI only to lose their jobs afterwards, I will not help.",
+          title: "The company has not decided whether AI is allowed",
+          body: "That decision comes first, the training after it. Otherwise people learn something they may not use.",
         },
       ],
     },
@@ -271,7 +271,7 @@ export const AI_SERVICES_EN: Service[] = [
       },
       {
         q: "Is it secure?",
-        a: "The AI gets access only to what the task needs. I keep passwords and keys out of its instructions. Sending, paying and deleting wait for a person's consent. No system of this kind is certain in every case, so somebody always reads an important result.",
+        a: "The AI gets access only to what the task needs. I keep passwords and keys out of its instructions. What it works on goes to the company that provides the model, so before the start we agree what it is not shown. Sending, paying and deleting wait for a person's consent. No system of this kind is certain in every case, so somebody always reads an important result.",
       },
       {
         q: "Do I need to know programming?",
@@ -316,7 +316,7 @@ export const AI_SERVICES_EN: Service[] = [
     points: [
       {
         title: "A ready-made model with good instructions",
-        body: "I give it a description of the task and a few of your examples. If the result is good, we stop there and train nothing.",
+        body: "I give it a description of the task and a few examples that may be shown to its provider. If the result is good, we stop there and train nothing.",
       },
       {
         title: "A ready-made model on your computer",
@@ -549,7 +549,7 @@ export const AI_SERVICES_EN: Service[] = [
       },
       {
         q: "What stays with me?",
-        a: "The program, the pattern and the finished files. For music, photos and AI models I check the terms of use, because some of them do not allow use in a company.",
+        a: "The program, the pattern and the finished files. The pieces the AI works on do go to the model's provider, unless the model runs on your computer. For music, photos and AI models I check the terms of use, because some of them do not allow use in a company.",
       },
       {
         q: "Can I use your programs on my own?",

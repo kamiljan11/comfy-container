@@ -91,8 +91,8 @@ export const AI_SERVICES_PL: Service[] = [
           body: "Naukę systemu, który dla Was buduję, prowadzę w ramach usługi „Wdrożenie systemu”.",
         },
         {
-          title: "Celem są zwolnienia",
-          body: "Jeśli ludzie mają się nauczyć AI, żeby potem stracić pracę, nie pomogę.",
+          title: "Firma nie zdecydowała, czy wolno używać AI",
+          body: "Najpierw ta decyzja, potem szkolenie. Inaczej ludzie nauczą się czegoś, czego nie mogą używać.",
         },
       ],
     },
@@ -281,7 +281,7 @@ export const AI_SERVICES_PL: Service[] = [
       },
       {
         q: "Czy to jest bezpieczne?",
-        a: "AI dostaje dostęp tylko do tego, czego wymaga zadanie. Hasła i klucze trzymam poza jej instrukcjami. Wysyłka, płatność i kasowanie czekają na zgodę człowieka. Pewności na sto procent nie da żaden taki system, więc ważny wynik zawsze ktoś czyta.",
+        a: "AI dostaje dostęp tylko do tego, czego wymaga zadanie. Hasła i klucze trzymam poza jej instrukcjami. To, nad czym pracuje, trafia do firmy, która udostępnia model, więc przed startem ustalamy, czego jej nie pokazujemy. Wysyłka, płatność i kasowanie czekają na zgodę człowieka. Pewności na sto procent nie da żaden taki system, więc ważny wynik zawsze ktoś czyta.",
       },
       {
         q: "Czy muszę umieć programować?",
@@ -326,7 +326,7 @@ export const AI_SERVICES_PL: Service[] = [
     points: [
       {
         title: "Gotowy model z dobrą instrukcją",
-        body: "Daję mu opis zadania i kilka Twoich przykładów. Jeśli wynik jest dobry, na tym kończymy i niczego nie trenujemy.",
+        body: "Daję mu opis zadania i kilka przykładów, które wolno pokazać jego dostawcy. Jeśli wynik jest dobry, na tym kończymy i niczego nie trenujemy.",
       },
       {
         title: "Gotowy model na Twoim komputerze",
@@ -562,7 +562,7 @@ export const AI_SERVICES_PL: Service[] = [
       },
       {
         q: "Co zostaje u mnie?",
-        a: "Program, wzór i gotowe pliki. Przy muzyce, zdjęciach i modelach AI sprawdzam warunki użycia, bo części z nich nie wolno używać w firmie.",
+        a: "Program, wzór i gotowe pliki. Fragmenty, które opracowuje AI, trafiają jednak do dostawcy modelu, chyba że model działa na Twoim komputerze. Przy muzyce, zdjęciach i modelach AI sprawdzam warunki użycia, bo części z nich nie wolno używać w firmie.",
       },
       {
         q: "Czy mogę sam użyć Twoich programów?",
