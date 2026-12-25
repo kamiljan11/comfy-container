@@ -27,7 +27,11 @@ export interface EmailMessage {
 
 export interface EmailTransport {
   name: string;
-  send(msg: EmailMessage): Promise<{ ok: true; id: string } | { ok: false; error: string }>;
+  /** `stub`: nothing was sent, the mail stands only in the log. */
+  send(
+    msg: EmailMessage,
+    signal?: AbortSignal,
+  ): Promise<{ ok: true; id: string; stub?: true } | { ok: false; error: string }>;
 }
 
 // ── Stub transport (default) ─────────────────────────────────────────────────
@@ -41,7 +45,7 @@ const stubTransport: EmailTransport = {
       replyTo: msg.replyTo,
       textPreview: msg.text.slice(0, 200),
     });
-    return { ok: true, id: `stub-${Date.now()}` };
+    return { ok: true, id: `stub-${Date.now()}`, stub: true };
   },
 };
 
@@ -49,7 +53,7 @@ const stubTransport: EmailTransport = {
 // Uncomment + set RESEND_API_KEY once you have the account.
 const resendTransport: EmailTransport = {
   name: "resend",
-  async send(msg) {
+  async send(msg, signal) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       console.warn("[email:resend] RESEND_API_KEY not set, falling back to stub");
@@ -70,6 +74,7 @@ const resendTransport: EmailTransport = {
           html: msg.html,
           reply_to: msg.replyTo,
         }),
+        signal,
       });
       if (!res.ok) {
         const errText = await res.text();
@@ -90,14 +95,16 @@ function pickTransport(): EmailTransport {
   return stubTransport;
 }
 
-export async function sendEmail(msg: EmailMessage): Promise<void> {
+/** True only when a provider took the mail; a stub or an error is false. With `limitMs` it gives up in time. */
+export async function sendEmail(msg: EmailMessage, limitMs?: number): Promise<boolean> {
   const transport = pickTransport();
-  const result = await transport.send(msg);
+  const result = await transport.send(msg, limitMs ? AbortSignal.timeout(limitMs) : undefined);
   if (!result.ok) {
     console.error("[email] send failed:", transport.name, result.error);
     // Don't throw — we never want a failing provider to lose the user's submission.
     // The form caller logs the data, and the user always gets the success state.
   }
+  return result.ok && !result.stub;
 }
 
 /**
