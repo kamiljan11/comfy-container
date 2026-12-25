@@ -80,7 +80,7 @@ function ServicesIndex() {
             <section key={g.id} className="svc-group" aria-labelledby={`svc-group-${g.id}`}>
               <h2 id={`svc-group-${g.id}`}>{g.title}</h2>
               <p>{g.lead}</p>
-              <div className="svc-index-grid">
+              <div className="svc-index-grid fill-rows">
                 {g.list.map((s, i) => (
                   <Link
                     key={s.slug}

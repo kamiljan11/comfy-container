@@ -851,7 +851,7 @@ function KursPage() {
 
         {/* 10. FAQ */}
         <section className="kurs-section" aria-labelledby="kurs-faq-h">
-          <div className="kurs-wrap kurs-narrow">
+          <div className="kurs-wrap">
             <SectionLabel id="faq" />
             <h2 id="kurs-faq-h" className="kurs-h2">
               {faqTitle}
@@ -869,7 +869,7 @@ function KursPage() {
 
         {/* 11. signup */}
         <section id={FORM_ID} className="kurs-section kurs-signup" aria-labelledby="kurs-signup-h">
-          <div className="kurs-wrap kurs-narrow">
+          <div className="kurs-wrap">
             <SectionLabel id="signup" />
             <h2 id="kurs-signup-h" className="kurs-h2">
               {signup.title}

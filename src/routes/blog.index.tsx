@@ -112,23 +112,25 @@ function BlogCard({ post: p, lang, eager }: { post: PostCard; lang: Lang; eager:
         </Link>
         <Credit cover={p.cover} lang={lang} />
       </div>
-      <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
-      {p.external && (
-        // the full text lives on another site (ADR 0007); the card
-        // still opens our teaser, which links out in a new tab
-        <span className="blog-source">
-          {c.source} {p.external.source}
-        </span>
-      )}
-      <h2>
-        <Link to="/blog/$slug" params={{ slug: p.slug }}>
-          {b.title}
+      <div className="blog-text">
+        <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
+        {p.external && (
+          // the full text lives on another site (ADR 0007); the card
+          // still opens our teaser, which links out in a new tab
+          <span className="blog-source">
+            {c.source} {p.external.source}
+          </span>
+        )}
+        <h2>
+          <Link to="/blog/$slug" params={{ slug: p.slug }}>
+            {b.title}
+          </Link>
+        </h2>
+        <p>{b.description}</p>
+        <Link to="/blog/$slug" params={{ slug: p.slug }} className="blog-more">
+          {c.read} →
         </Link>
-      </h2>
-      <p>{b.description}</p>
-      <Link to="/blog/$slug" params={{ slug: p.slug }} className="blog-more">
-        {c.read} →
-      </Link>
+      </div>
     </li>
   );
 }

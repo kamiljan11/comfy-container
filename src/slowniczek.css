@@ -1048,3 +1048,56 @@ abbr[title] {
   margin: 1rem 0 0;
   font: 600 16px var(--font-body);
 }
+
+/* ── on a computer every row ends at the right edge (Kamil, 25.12.2026; site.css has the rest) ── */
+@media (min-width: 1001px) {
+  .slw-wrap:not(.slw-narrow, .slw-entry-page, .slw-contrib) {
+    max-width: 1200px;
+    padding-inline: 0;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .slw-wrap:not(.slw-narrow, .slw-entry-page, .slw-contrib) {
+    max-width: calc(100% - 80px);
+  }
+}
+@media (min-width: 1001px) {
+  .slw-mast .slw-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: end;
+  }
+  .slw-mast .slw-wrap > * {
+    grid-column: 1;
+  }
+  .slw-mast .slw-wrap > .slw-title {
+    grid-row: 2 / 4;
+  }
+  .slw-mast .slw-wrap > .slw-sub {
+    grid-area: 1 / 2 / 3;
+  }
+  .slw-mast .slw-wrap > .slw-plain {
+    grid-column: 2;
+  }
+  .slw-filters {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  /* this file comes after site.css, so the columns of .fill-rows are said again */
+  .slw-tiles.fill-rows {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .slw-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 32px;
+    margin-top: 16px;
+  }
+  .slw-tools > * {
+    margin: 0;
+  }
+  .slw-map-link {
+    flex: none;
+  }
+}
