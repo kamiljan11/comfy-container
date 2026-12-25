@@ -4,7 +4,7 @@ import type { BookKey } from "../../lib/reader/pages";
 
 /** Four pages of the PDFs to swipe through on a phone, where the page-turning view does not open. The
  *  pictures are copies in public/books/inside, so a new page count does not move them; after a new layout
- *  take them again from public/books/pages: short 10, 13, 77 and full 158 on 24.12.2026 (late). */
+ *  take them again from public/books/pages: short 10, 13, 76 and full 157 on 25.12.2026. */
 const PAGES: {
   picture: string;
   book: BookKey;
