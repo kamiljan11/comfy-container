@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import type { Response } from "@playwright/test";
 import { blockStrings, plainText, type Block, type Book } from "../src/lib/books/model";
+import { withoutBareHeadings } from "../src/lib/reader/screen";
 import { expect, newBoundedContext, test } from "./fixtures";
 
 const CHAPTER = "/ksiazki/short/what-is-the-essence-of-suffering";
@@ -23,7 +24,8 @@ for (const key of ["short", "full"]) {
     const page = await context.newPage();
     const { front, chapters, back } = book(key);
     const all = [
-      { id: "opening", title: "", blocks: front },
+      // a heading with nothing under it is not shown (src/lib/reader/screen.ts)
+      { id: "opening", title: "", blocks: withoutBareHeadings(front) },
       ...chapters,
       { id: "after", title: "", blocks: back },
     ];

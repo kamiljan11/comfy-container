@@ -44,17 +44,25 @@ const faults = (page: Page) =>
     const bar = document.querySelector(".rd-bar")!.getBoundingClientRect().top;
     const out: string[] = [];
     if (to > bar + 1) out.push(`the page goes under the bar: ${to} > ${bar}`);
-    let last: { bottom: number; el: Element } | undefined;
+    let last: { bottom: number; el: Element; colon?: boolean } | undefined;
     const walk = document.createTreeWalker(document.querySelector("main")!, 4);
     const range = document.createRange();
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       if (!n.nodeValue?.trim() || !n.parentElement?.getClientRects().length) continue;
+      const folded = n.parentElement.closest("details:not([open])");
+      if (folded && !n.parentElement.closest("summary")) continue;
       range.selectNodeContents(n);
       for (const r of range.getClientRects()) {
         if (r.bottom <= from + 3 || r.top >= to - 3) continue;
         if (r.top < from - 3 || r.bottom > to + 3)
           out.push(`cut: ${n.nodeValue.slice(0, 40)} ${r.top}-${r.bottom} in ${from}-${to}`);
-        if (!last || r.bottom > last.bottom) last = { bottom: r.bottom, el: n.parentElement };
+        if (!last || r.bottom > last.bottom) {
+          // the last line of a paragraph that announces what comes next
+          const p = n.parentElement.closest("p, li");
+          const end = p?.getBoundingClientRect().bottom ?? 0;
+          const colon = !!p && /:\s*$/.test(p.textContent ?? "") && end - r.bottom < r.height;
+          last = { bottom: r.bottom, el: n.parentElement, colon };
+        }
       }
     }
     for (const img of document.querySelectorAll("main img")) {
@@ -72,6 +80,8 @@ const faults = (page: Page) =>
     if (!last) out.push("an empty page");
     // the last words of a chapter may be a heading themselves: nothing follows it
     const [now, count] = document.querySelector(".rd-where")!.textContent!.match(/\d+/g)!;
+    if (now !== count && last?.el.closest("p, li") && last.colon)
+      out.push(`ends with a colon: ${last.el.textContent?.slice(-60)}`);
     if (now !== count && last?.el.closest("h2, h3, .rd-label, .rd-leadin"))
       out.push(`ends with ${last.el.textContent}`);
     return out;
@@ -341,29 +351,33 @@ test.describe("on a computer", () => {
     await expect.poll(() => where(page)).toMatchObject({ id: "what-is-consciousness", now: 1 });
   });
 
-  test("there is no dead end in the whole book, and no page is faulty", async ({ page }) => {
-    test.setTimeout(600_000);
-    await start(page, OPENING);
-    const chapters: string[] = [];
-    const bad: string[] = [];
-    for (let i = 0; i < 400; i++) {
-      const at = await where(page);
-      if (chapters.at(-1) !== at.id) chapters.push(at.id!);
-      for (const f of await faults(page)) bad.push(`${at.id} ${at.now}: ${f}`);
-      if (at.id === "after" && at.now === at.count) break;
-      const before = `${at.id} ${at.now}`;
-      await page.keyboard.press("ArrowRight");
-      await expect
-        .poll(async () => {
-          const a = await where(page);
-          return `${a.id} ${a.now}`;
-        })
-        .not.toBe(before);
-    }
-    expect(bad).toEqual([]);
-    expect(chapters).toHaveLength(22);
-    expect(chapters.at(-1)).toBe("after");
-  });
+  for (const [key, addresses] of [
+    ["short", 22],
+    ["full", 23],
+  ] as const)
+    test(`there is no dead end in the ${key} book, and no page is faulty`, async ({ page }) => {
+      test.setTimeout(1_200_000);
+      await start(page, `/ksiazki/${key}/opening`);
+      const chapters: string[] = [];
+      const bad: string[] = [];
+      for (let i = 0; i < 900; i++) {
+        const at = await where(page);
+        if (chapters.at(-1) !== at.id) chapters.push(at.id!);
+        for (const f of await faults(page)) bad.push(`${at.id} ${at.now}: ${f}`);
+        if (at.id === "after" && at.now === at.count) break;
+        const before = `${at.id} ${at.now}`;
+        await page.keyboard.press("ArrowRight");
+        await expect
+          .poll(async () => {
+            const a = await where(page);
+            return `${a.id} ${a.now}`;
+          })
+          .not.toBe(before);
+      }
+      expect(bad).toEqual([]);
+      expect(chapters).toHaveLength(addresses);
+      expect(chapters.at(-1)).toBe("after");
+    });
 });
 
 test("a picture has its room before it comes, so nothing below it moves", async ({ page }) => {
@@ -573,4 +587,22 @@ test("the first visit is told how pages turn, and a chapter opened by a link ope
     await page.waitForTimeout(wait);
     expect(await where(page)).toMatchObject({ now: 1, id: "what-is-the-essence-of-suffering" });
   }
+});
+
+test("the opening pages of the short book end with words, on the page and in the contents", async ({
+  page,
+}) => {
+  await page.setViewportSize(LAPTOP);
+  await start(page, OPENING);
+  await expect(page.locator(".rd-side-toc a", { hasText: "Key Goals and Benefits" })).toHaveCount(
+    1,
+  );
+  await expect(page.locator(".rd-side-toc .rd-toc-in").first()).not.toContainText(
+    "Simplified Practical Spirituality",
+  );
+  await page.keyboard.press("End");
+  const { now, count } = await where(page);
+  expect(now).toBe(count);
+  await expect(page.locator("[data-here] .rd-b").last()).toContainText("comes from within.");
+  await expect(page.locator("[data-here] .rd-b").last()).toBeInViewport();
 });

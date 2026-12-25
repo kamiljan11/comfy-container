@@ -5,7 +5,7 @@
 export interface Unit {
   top: number;
   bottom: number;
-  /** A heading, or a picture above its caption: never the last thing on a page. */
+  /** A heading, a line that ends with a colon, a picture above its caption: never the last on a page. */
   keep?: boolean;
 }
 
@@ -17,6 +17,19 @@ export interface Leaf {
 
 /** Air above the first line of every page but the first, which opens with the drawing of the chapter. */
 export const AIR = 16;
+
+/** The highest end of a page, at `to` or above it, that divides nothing which would fit on a page. */
+function whole(units: Unit[], from: number, to: number, height: number): number {
+  for (let moved = true; moved;) {
+    moved = false;
+    for (const u of units)
+      if (u.top < to - 1 && u.bottom > to + 1 && u.top > from + 1 && u.bottom - u.top <= height) {
+        to = u.top;
+        moved = true;
+      }
+  }
+  return to;
+}
 
 /** Cuts so that nothing is divided unless it is higher than a whole page itself. */
 export function paginate(all: Unit[], total: number, height: number): Leaf[] {
@@ -31,24 +44,21 @@ export function paginate(all: Unit[], total: number, height: number): Leaf[] {
       break;
     }
     const onPage = units.filter((u) => u.bottom > from + 1 && u.top < to);
-    for (let moved = true; moved;) {
-      moved = false;
-      for (const u of onPage) {
-        const cut = u.top < to - 1 && u.bottom > to + 1;
-        if (cut && u.top > from + 1 && u.bottom - u.top <= height - AIR) {
-          to = u.top;
-          moved = true;
-        }
-      }
-      // what stands last must not be a heading
+    to = whole(onPage, from, to, height - AIR);
+    const plain = to;
+    // what stands last must not belong to what comes next
+    for (;;) {
+      const end = to;
       const last = onPage
-        .filter((u) => u.bottom <= to + 1)
+        .filter((u) => u.bottom <= end + 1)
         .reduce<Unit | undefined>((a, u) => (!a || u.bottom >= a.bottom ? u : a), undefined);
-      if (last?.keep && last.top > from + 1) {
-        to = last.top;
-        moved = true;
-      }
+      if (!last?.keep || last.top <= from + 1) break;
+      to = whole(onPage, from, last.top, height - AIR);
     }
+    // headings one under another with a picture that fills the page: better a heading that stands last
+    // than a page with one heading on it
+    const end = to;
+    if (onPage.filter((u) => u.bottom <= end + 1).every((u) => u.keep)) to = plain;
     leaves.push({ from, to });
     const next = units.find((u) => u.top >= to - 1);
     // a unit higher than a page goes on where it was cut
