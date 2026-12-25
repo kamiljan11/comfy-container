@@ -35,7 +35,12 @@ for (const size of SIZES) {
       await page.setViewportSize(size);
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`${path}?lang=pl`);
-      await page.evaluate(() => document.fonts.ready);
+      const loaded = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].some((f) => f.family.includes("Syne") && f.status === "loaded");
+      });
+      // Google gave no answer (fixtures.ts): titles then stand in another font, as wide as nobody sees them
+      test.skip(!loaded, "the web fonts did not arrive");
       await expect(page.locator("h1").first()).toBeVisible();
       await expect
         .poll(async () => uneven(await measureBands(page), size.width), { timeout: 15_000 })

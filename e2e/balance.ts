@@ -44,14 +44,18 @@ export async function measureBands(page: Page): Promise<Band[]> {
       };
     };
 
-    const isBox = (s: CSSStyleDeclaration) => {
+    const isBox = (el: Element, s: CSSStyleDeclaration, hasText: boolean) => {
       const sides = [
         s.borderTopWidth,
         s.borderRightWidth,
         s.borderBottomWidth,
         s.borderLeftWidth,
-      ].every((w) => parseFloat(w) > 0);
-      return sides || !/^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor);
+      ].map((w) => parseFloat(w) > 0);
+      // a row of a list with its line shows how wide it is; a line under a title does not fill a page
+      const lined = hasText && !el.matches("h1, h2, h3") && sides.includes(true);
+      return (
+        lined || !sides.includes(false) || !/^rgba\(.*, 0\)$|^transparent$/.test(s.backgroundColor)
+      );
     };
 
     /** The part of a box that no parent cuts off. */
@@ -83,8 +87,9 @@ export async function measureBands(page: Page): Promise<Band[]> {
       if (s.position === "fixed") continue;
       const text = ownText(el);
       const picture = el.matches(PICTURE);
-      if (text.length === 0 && !picture && (s.pointerEvents === "none" || !isBox(s))) continue;
-      const raw = text.length > 0 && !isBox(s) ? textBox(text) : el.getBoundingClientRect();
+      const box = isBox(el, s, text.length > 0);
+      if (text.length === 0 && !picture && (s.pointerEvents === "none" || !box)) continue;
+      const raw = text.length > 0 && !box ? textBox(text) : el.getBoundingClientRect();
       if (!raw) continue;
       const b = clip({ left: raw.left, right: raw.right, top: raw.top, bottom: raw.bottom }, el);
       const [w, h] = [b.right - b.left, b.bottom - b.top];
