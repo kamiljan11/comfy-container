@@ -122,6 +122,13 @@ html:has(.books-page) .nav-cta,
   font-size: 0.9375rem;
   line-height: 1.5;
 }
+/* one sentence for both books: it runs under the two of them, not in the left column alone */
+.shelf-devices {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  text-align: center;
+  text-wrap: balance;
+}
 .shelf-actions {
   grid-column: 1 / -1;
   display: flex;
