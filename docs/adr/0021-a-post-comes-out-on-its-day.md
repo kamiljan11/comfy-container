@@ -14,7 +14,7 @@ YouTube itself says the film is public (`src/server/filmPublic.server.ts`): a pl
 
 **Changed 2026-12-25 (Kamil):** a player is no longer hidden until its film is public. It stands in the post from the
 first day with its picture, its play button and the date; before the premiere a click says when the film starts, so
-nobody meets YouTube's "this video is private". A post that links one of his films must also carry the player
+nobody meets YouTube's "this video is private" (only a premiere that moved without its date in the data does that). A post that links one of his films must also carry the player
 (`posts.test.ts`). Paragraphs with `film` and links to chapters still wait, because a link would open the private video.
 
 **Alternatives:** A timer that merges or deploys on the day: one more part that can fail at night, and nothing here

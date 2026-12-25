@@ -217,6 +217,13 @@ describe("posts", () => {
       }
   });
 
+  it("a premiere in the data is a real moment", () => {
+    for (const p of POSTS)
+      for (const x of [...p.body.pl.blocks, ...p.body.en.blocks])
+        if (x.t === "youtube" && x.premiere)
+          expect(Date.parse(x.premiere), `${p.slug}: ${x.premiere}`).toBeGreaterThan(0);
+  });
+
   it("a paragraph that waits for a film links that film, the same ones in both languages", () => {
     const films = POSTS.flatMap((p) => {
       const of = (lang: "pl" | "en") =>

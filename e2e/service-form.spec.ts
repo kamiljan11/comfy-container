@@ -61,13 +61,22 @@ test("the training form says what is missing, asks for the town on site only, an
   await expect(form.getByLabel("Miejscowość")).toHaveValue("Rzeszów");
 
   refuse = false;
-  await send.click();
+  let sent = 0;
+  page.on(
+    "request",
+    (r) => void (r.url().includes("/_serverFn/") && r.method() === "POST" && sent++),
+  );
+  await send.evaluate((b: HTMLButtonElement) => {
+    b.click();
+    b.click();
+  });
   const done = page.locator("#sl-cta .kontakt-done");
   await expect(done).toContainText("Dziękuję, formularz dotarł");
   await expect(done).toBeFocused();
   await expect(done).toBeInViewport();
-  for (const sent of ["szkolenia-ai-dla-firm", "onsite", "Rzeszów", "6-15", "chatgpt"])
-    expect(body).toContain(sent);
+  expect(sent, "two quick clicks send one mail").toBe(1);
+  for (const part of ["szkolenia-ai-dla-firm", "onsite", "Rzeszów", "6-15", "chatgpt"])
+    expect(body).toContain(part);
   // nothing a person typed stands in the address
   expect(new URL(page.url()).search).toBe("?lang=pl");
 

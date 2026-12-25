@@ -5,7 +5,7 @@
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { opensMeanwhile } from "../lib/youtube";
+import { premierePassed } from "../lib/youtube";
 import { YouTubeFacade, YouTubePlayer } from "./YouTubeFacade";
 
 const props = {
@@ -49,11 +49,11 @@ describe("YouTubeFacade", () => {
     expect(out).not.toMatch(/<a |<iframe/);
   });
 
-  it("plays a film that came out while the page stood open, not one whose premiere has moved", () => {
-    expect(opensMeanwhile(100, 50, 99)).toBe(false);
-    expect(opensMeanwhile(100, 50, 100)).toBe(true);
-    expect(opensMeanwhile(100, 150, 200)).toBe(false);
-    expect(opensMeanwhile(undefined, 50, 200)).toBe(false);
+  it("a click plays the film from the planned hour on, also when nobody told the page that it is out", () => {
+    expect(premierePassed(100, 99)).toBe(false);
+    expect(premierePassed(100, 100)).toBe(true);
+    expect(premierePassed(100, 10_000)).toBe(true);
+    expect(premierePassed(undefined, 200)).toBe(false);
   });
 
   it("a short gets a tall frame", () => {

@@ -27,8 +27,11 @@ export function watchUrl(id: string): string {
 }
 
 /**
- * Whether the film came out while this page stood open. A page opened after the planned hour got its
- * answer from YouTube a moment ago (blog.server.ts): still closed means that the premiere has moved.
+ * Whether a click plays the film, for a post that still carries a premiere. The server takes the premiere
+ * out as soon as YouTube shows the film (blog.server.ts), so this answers only for a page left open over
+ * that moment, and for the day on which YouTube did not answer the server: past the planned hour the film
+ * plays. A film that then turns out to be moved shows YouTube's own message; a film nobody can start for
+ * good would be worse.
  */
-export const opensMeanwhile = (premiere: number | undefined, openedAt: number, now: number) =>
-  premiere !== undefined && openedAt < premiere && now >= premiere;
+export const premierePassed = (premiere: number | undefined, now: number) =>
+  premiere !== undefined && now >= premiere;

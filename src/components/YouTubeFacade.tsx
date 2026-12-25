@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type Lang } from "../i18n";
-import { embedUrl, opensMeanwhile, watchUrl } from "../lib/youtube";
+import { embedUrl, premierePassed, watchUrl } from "../lib/youtube";
 
 /**
  * A YouTube video in a blog post (ADR 0009). Until the reader clicks, this is
@@ -73,12 +73,11 @@ export function YouTubeFacade({
 }) {
   const [playing, setPlaying] = useState(false);
   const [asked, setAsked] = useState(false);
-  const [openedAt] = useState(() => Date.now());
   const c = COPY[lang];
   const figure = tall ? "post-video post-video-tall" : "post-video";
   const size = tall ? { width: 720, height: 1280 } : { width: 1280, height: 720 };
   const click = () => {
-    if (soon && !opensMeanwhile(premiere, openedAt, Date.now())) setAsked(true);
+    if (soon && !premierePassed(premiere, Date.now())) setAsked(true);
     else setPlaying(true);
   };
   return (
