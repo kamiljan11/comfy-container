@@ -59,7 +59,10 @@ export function GuruWindow({
 
   useEffect(() => {
     // on a phone the keyboard would cover the window before anybody has read it
-    if (open && hasFinePointer()) field.current?.focus();
+    if (!open) return;
+    const consent = scroll.current?.querySelector<HTMLElement>(".guru-consent");
+    if (consent) consent.focus(); // it waited there since the last time
+    else if (hasFinePointer()) field.current?.focus();
   }, [open]);
   useKeptFocus(open, field, scroll);
 

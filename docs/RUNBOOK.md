@@ -188,9 +188,11 @@ kosztuje (test: "has no guru on a preview"). Nie podlaczaj tam tego samego magaz
 
 **Uszkodzony plik licznikow** (`no counters: the counters are no counters`, `a counter is no number` albo blad JSON): Guru stoi celowo.
 
-1. `guru` = `"off"`; 2) Storage -> `kamiljan-guru` -> pobierz `guru/counters.json` jako kopie; 3) popraw go tak, zeby zostal wpis miesiaca, np.
-   `{"guru:money:2027-01":[3200000,1900000000000]}` (milionowe dolara, wazne do; kwote wez z konsoli Anthropic), i wgraj pod ta sama nazwa;
-2. `guru` = `"on"`. Sam skasowany plik tez uruchomi Guru, ale z sufitem miesiaca od zera.
+1. `guru` = `"off"`.
+2. Storage -> `kamiljan-guru` -> pobierz `guru/counters.json` jako kopie.
+3. Popraw plik tak, zeby zostal wpis miesiaca, np. `{"guru:money:2027-01":[3200000,1900000000000]}` (milionowe dolara i termin
+   waznosci w ms; kwote wez z konsoli Anthropic), i wgraj pod ta sama nazwa.
+4. `guru` = `"on"`. Sam skasowany plik tez uruchomi Guru, ale z sufitem miesiaca od zera.
 
 **Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). 5 odpowiedzi dziennie na osobe, czyli przegladarke
 (`visitor.day`, licza sie tylko udzielone; od nowa o polnocy UTC), 25 na siec (`network.answers`, przeciw czyszczeniu przegladarki;
