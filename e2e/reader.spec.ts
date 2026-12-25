@@ -106,6 +106,33 @@ test("the books page and the title page lead back to the paragraph", async ({ pa
   );
 });
 
+test("whoever scrolls before the script came stays there, and the place is kept", async ({
+  page,
+}) => {
+  for (const [path, y] of [
+    ["/blog", 1500],
+    [CHAPTER, 3500],
+  ] as const) {
+    let release = () => {};
+    const gate = new Promise<void>((go) => (release = go));
+    await page.unrouteAll();
+    await page.route(/\/assets\/.*\.js/, async (r) => {
+      await gate;
+      await r.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    await page.locator("footer, #b20").first().waitFor({ state: "attached" });
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await page.waitForTimeout(300); // its scroll event is over before anything can listen
+    release();
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(y - 300);
+  }
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("kj-reader-place-short")))
+    .toContain('"block":');
+});
+
 test("only looking into a chapter does not lose the place", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(

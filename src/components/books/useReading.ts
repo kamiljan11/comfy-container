@@ -142,6 +142,8 @@ export function useReading(
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("pagehide", onHide);
+    // a phone on a slow net: he may have scrolled before this code was there to hear it
+    if (window.scrollY > 0) timer ||= window.setTimeout(save, SAVE_EVERY_MS);
     return () => {
       HAND.forEach((e) => window.removeEventListener(e, hand));
       window.removeEventListener("scroll", onScroll);
