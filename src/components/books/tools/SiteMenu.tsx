@@ -41,7 +41,9 @@ export function SiteMenu({ lang }: { lang: Lang }) {
     <nav className="rd-sheet-scroll rd-more" aria-label="kamiljan.com">
       <ul role="list">
         <li>
-          <Link to="/">{c.home}</Link>
+          <Link to="/" reloadDocument>
+            {c.home}
+          </Link>
         </li>
         <li>
           <Link to="/uslugi">{c.services}</Link>

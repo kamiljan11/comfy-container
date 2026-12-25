@@ -68,6 +68,7 @@ for (const [name, viewport] of [
       await top.getByRole("link", { name: "Kamil Jan, strona główna" }).click();
       await expect(page).toHaveURL(/\/(\?lang=pl)?$/);
       await expect(page.locator("body > .nav")).toBeVisible();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
     });
 
     test("the title page has the header and the footer of the site", async ({ page }) => {

@@ -21,7 +21,8 @@ export function TopLine({
 }) {
   return (
     <div className="rd-top">
-      <Link to="/" className="rd-top-home" aria-label={w.home}>
+      {/* a page of its own: moved to by the router the home page often stays at the height of the text */}
+      <Link to="/" reloadDocument className="rd-top-home" aria-label={w.home}>
         <img src="/signature.webp" alt="" width={95} height={40} />
       </Link>
       <Link to="/ksiazki" activeOptions={{ exact: true }}>

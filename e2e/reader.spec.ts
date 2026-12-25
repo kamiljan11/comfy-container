@@ -1,6 +1,7 @@
 // The text reader of the books (ADR 0019): every word is in the HTML, the look and the place stay on the
 // device, nothing scrolls sideways, and every control is big enough for a thumb.
 import { readFileSync } from "node:fs";
+import type { Response } from "@playwright/test";
 import { blockStrings, plainText, type Block, type Book } from "../src/lib/books/model";
 import { expect, newBoundedContext, test } from "./fixtures";
 
@@ -82,24 +83,24 @@ test("size, colours and spacing change at once, keep the paragraph, and are reme
 
 test("the books page and the title page lead back to the paragraph", async ({ page }) => {
   await page.goto(CHAPTER);
-  await page.locator("#b10").evaluate((el) => {
+  await page.locator("#b4").evaluate((el) => {
     window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 20);
   });
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("kj-reader-place-short")))
-    .toContain('"block":10');
+    .toContain('"block":4');
 
   await page.goto("/ksiazki");
   const go = page.getByRole("link", { name: /Czytaj dalej/ });
   await expect(go).toBeVisible();
   await go.click();
-  await expect(page).toHaveURL(/what-is-the-essence-of-suffering.*#b10$/);
+  await expect(page).toHaveURL(/what-is-the-essence-of-suffering.*#b4$/);
   await expect
-    .poll(() => page.locator("#b10").evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
+    .poll(() => page.locator("#b4").evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
     .toBeLessThan(60);
 
   await page.goto("/ksiazki/short");
-  await expect(page.getByRole("link", { name: /Czytaj dalej/ })).toHaveAttribute("href", /#b10$/);
+  await expect(page.getByRole("link", { name: /Czytaj dalej/ })).toHaveAttribute("href", /#b4$/);
   // the contents say where that was
   await expect(page.locator(".rd-toc a", { has: page.locator(".rd-toc-mark") })).toContainText(
     "What Is The Essence of Suffering?",
@@ -162,7 +163,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   await page.locator(".rd-next").scrollIntoViewIfNeeded();
   const saved = () => page.evaluate(() => localStorage.getItem("kj-reader-place-short") ?? "");
   await expect.poll(saved).toContain("essence-of-suffering");
-  await page.locator(".rd-next").click();
+  await page.locator(".rd-next").first().click(); // the next chapter stands below already
   await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
   // reading on moves the place along, although nothing was scrolled here yet
   await expect.poll(saved).toContain("what-is-spirituality");
@@ -354,7 +355,7 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   // the site's own bundle and faces are not counted: they are the same on every page
   const sizes: Promise<number>[] = [];
   const answers: number[] = [];
-  page.on("response", (r) => {
+  const onResponse = (r: Response) => {
     const own = /\/ksiazki|\/books\/|_serverFn/.test(r.url());
     if (!own || !r.ok() || r.request().serviceWorker()) return;
     const size = r.body().then((b) => {
@@ -362,7 +363,8 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
       return b.length;
     });
     sizes.push(size);
-  });
+  };
+  page.on("response", onResponse);
   await page.goto("/ksiazki");
   await page
     .getByRole("link", { name: /^Czytaj/ })
@@ -372,6 +374,7 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   // the text itself came with one small answer, not with the whole book
   expect(answers[0]).toBeLessThan(60_000);
   await page.waitForLoadState("networkidle");
+  page.off("response", onResponse); // a picture that comes later is not waited for
   expect(errors).toEqual([]);
   expect(foreign).toEqual([]);
   // read while the page is still open: on a busy machine a late body used to fail the test after its end
