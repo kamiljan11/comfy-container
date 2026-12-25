@@ -1,10 +1,13 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, utimesSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { APIResponse, Browser, Route } from "@playwright/test";
 import {
   test,
   expect,
   boundedFontFetch,
+  fetchFont,
+  keptAt,
   newBoundedContext,
   FONT_HOSTS,
   FONT_FETCH_TIMEOUT_MS,
@@ -23,6 +26,7 @@ function fakeRoute(opts: {
     request: () => ({
       url: () => "https://fonts.googleapis.com/css2?family=Inter",
       resourceType: () => opts.resourceType,
+      headers: () => ({ "user-agent": "a test" }),
     }),
     fetch: (o: unknown) => {
       calls.fetch.push(o);
@@ -38,7 +42,8 @@ function fakeRoute(opts: {
   return { route, calls };
 }
 
-const fontResponse = {} as APIResponse;
+// "not ok", so that these tests keep nothing on the disk
+const fontResponse = { ok: () => false } as APIResponse;
 
 test("a font that answers in time is passed through unchanged", async () => {
   const { route, calls } = fakeRoute({
@@ -79,6 +84,37 @@ test("a page closed before the answer does not fail the test that owned it", asy
     fulfillFails: true,
   });
   await expect(boundedFontFetch(route)).resolves.toBeUndefined();
+});
+
+test("the first good answer serves every later page, also when Google is silent", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "e2e-fonts-test-"));
+  const good = { ok: () => true, body: async () => Buffer.from("a{}") } as unknown as APIResponse;
+  const first = fakeRoute({ resourceType: "stylesheet", fetch: async () => good });
+  await fetchFont(first.route, dir);
+  expect(first.calls.fulfill).toEqual([{ response: good }]);
+
+  const silent = async (): Promise<APIResponse> => {
+    throw new Error("Timeout 5000ms exceeded");
+  };
+  const later = fakeRoute({ resourceType: "stylesheet", fetch: silent });
+  await fetchFont(later.route, dir);
+  expect(later.calls.fetch).toEqual([]);
+  expect(later.calls.fulfill).toMatchObject([
+    { status: 200, contentType: "text/css", body: Buffer.from("a{}") },
+  ]);
+
+  // an answer older than a week is asked for again
+  const file = keptAt("https://fonts.googleapis.com/css2?family=Inter", "a test", dir);
+  utimesSync(file, new Date(0), new Date(0));
+  const old = fakeRoute({ resourceType: "stylesheet", fetch: async () => good });
+  await fetchFont(old.route, dir);
+  expect(old.calls.fetch).toHaveLength(1);
+});
+
+test("an answer that is not good, or none, is not kept", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "e2e-fonts-test-"));
+  await fetchFont(fakeRoute({ resourceType: "font", fetch: async () => fontResponse }).route, dir);
+  expect(readdirSync(dir)).toEqual([]);
 });
 
 test("only Google's font hosts are bounded", () => {

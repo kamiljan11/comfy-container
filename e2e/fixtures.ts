@@ -7,6 +7,14 @@
 // failed it with no failing assertion. Here every font request goes through a 5 s fetch:
 // the real font when Google answers in time, an empty answer when it does not, so a slow
 // third party can cost a test at most 5 s instead of its whole budget.
+//
+// A good answer is kept on the disk (KEPT) for all tests and workers: a run used to ask Google several
+// times for every page, and one page waits for the stylesheet and then for its fonts, so a slow quarter
+// of an hour still failed tests at random (PR #212, 25.12.2026). Only the first good answer is needed now.
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   test as base,
   expect,
@@ -18,7 +26,46 @@ import {
 export const FONT_HOSTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 export const FONT_FETCH_TIMEOUT_MS = 5_000;
 
-export async function boundedFontFetch(route: Route): Promise<void> {
+const KEPT = join(tmpdir(), "kamiljan-e2e-fonts");
+const KEEP_MS = 7 * 24 * 3600 * 1000;
+
+/** Where the answer for an address is kept; a browser of another kind may get another stylesheet. */
+export const keptAt = (url: string, agent: string, dir: string) =>
+  join(dir, createHash("sha256").update(`${agent}\n${url}`).digest("hex"));
+
+export function readKept(file: string): Buffer | undefined {
+  try {
+    if (Date.now() - statSync(file).mtimeMs > KEEP_MS) return undefined;
+    return readFileSync(file);
+  } catch {
+    return undefined; // not kept yet
+  }
+}
+
+/** Written beside and renamed, so that another worker never reads half a font. */
+export function keep(file: string, body: Buffer): void {
+  mkdirSync(join(file, ".."), { recursive: true });
+  const part = `${file}.${String(process.pid)}`;
+  writeFileSync(part, body);
+  renameSync(part, file);
+}
+
+export const boundedFontFetch = (route: Route) => fetchFont(route, KEPT);
+
+export async function fetchFont(route: Route, dir: string): Promise<void> {
+  const css = route.request().resourceType() === "stylesheet";
+  const contentType = css ? "text/css" : "font/woff2";
+  const file = keptAt(route.request().url(), route.request().headers()["user-agent"] ?? "", dir);
+  const kept = readKept(file);
+  if (kept) {
+    await answerWith(route, {
+      status: 200,
+      contentType,
+      headers: { "access-control-allow-origin": "*" },
+      body: kept,
+    });
+    return;
+  }
   let response: Awaited<ReturnType<Route["fetch"]>> | undefined;
   try {
     response = await route.fetch({ timeout: FONT_FETCH_TIMEOUT_MS, maxRetries: 0 });
@@ -28,11 +75,12 @@ export async function boundedFontFetch(route: Route): Promise<void> {
       `[e2e fonts] ${route.request().url()} gave no answer in ${FONT_FETCH_TIMEOUT_MS} ms: ${String(error)}`,
     );
   }
-  const css = route.request().resourceType() === "stylesheet";
+  if (response?.ok()) keep(file, await response.body());
   // an aborted stylesheet would log a console error and fail the console checks; an empty one does not
-  const answer = response
-    ? { response }
-    : { status: 200, contentType: css ? "text/css" : "font/woff2", body: "" };
+  await answerWith(route, response ? { response } : { status: 200, contentType, body: "" });
+}
+
+async function answerWith(route: Route, answer: Parameters<Route["fulfill"]>[0]): Promise<void> {
   await route
     .fulfill(answer)
     .catch((error: unknown) =>
