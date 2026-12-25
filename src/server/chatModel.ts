@@ -13,16 +13,8 @@ export const PAUSE_MS = 10 * 60_000;
 /** An answer that took more than this share of the whole time limit counts as a miss too. */
 const SLOW_SHARE = 0.4;
 /** Whole literals: nothing is put together in the first argument of a log call. */
-const LOG_LINE = {
-  bot: "[bot] model",
-  lead: "[lead] model",
-  guru: "[guru] model",
-} as const;
-const MISS_LINE = {
-  bot: "[bot] stored model failed",
-  lead: "[lead] stored model failed",
-  guru: "[guru] stored model failed",
-} as const;
+const LOG_LINE = { bot: "[bot] model", lead: "[lead] model" } as const;
+const MISS_LINE = { bot: "[bot] stored model failed", lead: "[lead] stored model failed" } as const;
 /** Only this family, because the settings in model.ts are made for it. */
 const ALLOWED = /^claude-haiku-\d{1,2}(-\d{1,2})?(-\d{8})?$/;
 

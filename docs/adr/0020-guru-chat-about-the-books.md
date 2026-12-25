@@ -60,7 +60,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 - Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
 - Hashes of addresses expire after a day but leave the file only with the next question; the privacy policy says so.
 - A changed book: the ready answers may lose places (`guru.memory.test.ts` says so); run `scripts/guru/make-ready.ts` again.
-- A stored model without a price in `guru.price.ts` is not used by the guru, or the ceiling in dollars would mean nothing.
+- The guru always asks the built-in model (`model.ts`), not the one named in the store: the ceiling in dollars needs a known
+  price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
   real one does (2026-12-25; a real store was not at hand): 600 callers from 600 networks at once got 45 questions
