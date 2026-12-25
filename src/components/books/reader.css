@@ -1515,6 +1515,10 @@ html:has(.rd)::view-transition-new(*) {
   font: inherit;
   font-weight: 600;
 }
+/* one above the other, never one over the other */
+.rd:has(> .rd-strip) :is(.rd-notice, .rd-back-line) {
+  bottom: calc(var(--rd-bar) + 5rem + env(safe-area-inset-bottom));
+}
 .rd-hint {
   flex-wrap: wrap;
 }

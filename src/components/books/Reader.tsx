@@ -253,6 +253,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           onPrefs={setPrefs}
           say={say}
           onAuto={() => {
+            say(null);
             setAloud(false);
             setAuto(true);
           }}
