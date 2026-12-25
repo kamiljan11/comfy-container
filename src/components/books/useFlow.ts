@@ -1,0 +1,157 @@
+import { useRouter } from "@tanstack/react-router";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
+import { chapterAt, restingSpan } from "../../lib/reader/flow";
+import type { ReaderPage } from "../../lib/reader/pages";
+import type { BookInfo } from "../../lib/reader/reader.functions";
+import { useBrowserLayoutEffect } from "./arrival";
+import { keepSpot } from "./spot";
+import { endSteps, isStep, newStep } from "./step";
+
+/** The text rests when nothing has moved for this long; only then chapters above it are taken out. */
+const RESTS_MS = 400;
+/** The next chapter is fetched this many windows before the end of the text, and set below it one window
+ *  before. */
+const FETCH_AHEAD = 4;
+const SHOW_AHEAD = 1;
+
+const chaptersIn = (root: HTMLElement) => [
+  ...root.querySelectorAll<HTMLElement>("main > .rd-chapter"),
+];
+
+/** Reading on without a click: the next chapter comes below the one being read, through to the end of the
+ *  book, and the address follows. Returns the chapters that stand on the page now. */
+export function useFlow(root: RefObject<HTMLElement | null>, book: BookInfo, page: ReaderPage) {
+  const router = useRouter();
+  const at = book.pages.findIndex((p) => p.id === page.id);
+  const [origin] = useState(at);
+  const [open, setOpen] = useState([page]);
+  /** Every chapter this reader has seen here, for the way back up. Only text; the pictures stay out. */
+  const seen = useRef(new Map([[page.id, page]]));
+  /** Entered by reading, and to be said aloud. */
+  const [entered, setEntered] = useState<ReaderPage | null>(null);
+  const now = useRef({ at, open });
+  useBrowserLayoutEffect(() => {
+    now.current = { at, open };
+  }, [at, open]);
+
+  /** Changes the chapters on the page and leaves the text where it is on the screen. */
+  const change = useCallback(
+    (next: ReaderPage[]) => {
+      const here = () => root.current?.querySelector("[data-here]")?.getBoundingClientRect().top;
+      const before = here();
+      flushSync(() => setOpen(next));
+      const after = here();
+      if (before !== undefined && after !== undefined && after !== before)
+        window.scrollBy({ top: after - before, behavior: "instant" });
+    },
+    [root],
+  );
+
+  useEffect(() => {
+    let frame = 0;
+    let rest = 0;
+    let gone = false;
+    /** The chapter being fetched; one at a time. */
+    let fetching = "";
+
+    const fetchPage = async (id: string) => {
+      if (fetching || seen.current.has(id)) return;
+      fetching = id;
+      try {
+        const matches = await router.preloadRoute({
+          to: "/ksiazki/$book/$chapter",
+          params: { book: book.key, chapter: id },
+        });
+        const match = matches?.find((m) => m.routeId === "/ksiazki_/$book/$chapter");
+        const data = match?.status === "success" ? match.loaderData : undefined;
+        if (data) seen.current.set(id, data.page);
+      } catch (err) {
+        // without the net the text simply ends here; the button below it says so when it is tapped
+        console.warn("[reader] the next chapter did not come", err);
+      }
+      fetching = "";
+      if (!gone && seen.current.has(id)) look();
+    };
+    const enter = (next: ReaderPage) => {
+      // the address is there already, the page follows in a moment
+      if (router.latestLocation.pathname.endsWith(`/${next.id}`)) return;
+      setEntered(next);
+      void router.navigate({
+        to: "/ksiazki/$book/$chapter",
+        params: { book: book.key, chapter: next.id },
+        search: true,
+        state: { step: newStep(next.id) },
+        replace: true,
+        resetScroll: false,
+        hashScrollIntoView: false,
+        viewTransition: false,
+      });
+    };
+    const look = () => {
+      frame = 0;
+      const el = root.current;
+      if (!el || gone) return;
+      const { at: here, open: shown } = now.current;
+      const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect());
+      if (boxes.length !== shown.length) return;
+      const height = window.innerHeight;
+      const was = shown.findIndex((p) => p.id === book.pages[here].id);
+      const is = chapterAt(
+        boxes.map((b) => b.top),
+        height,
+        was,
+      );
+      if (is !== was) enter(shown[is]);
+      const last = shown[shown.length - 1];
+      const next = book.pages[book.pages.findIndex((p) => p.id === last.id) + 1];
+      const left = boxes[boxes.length - 1].bottom - height;
+      if (!next || left > height * FETCH_AHEAD) return;
+      const loaded = seen.current.get(next.id);
+      if (!loaded) void fetchPage(next.id);
+      else if (left < height * SHOW_AHEAD) change([...shown, loaded]);
+    };
+    const settle = () => {
+      const { at: here, open: shown } = now.current;
+      const from = book.pages.findIndex((p) => p.id === shown[0].id);
+      const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin);
+      if (span.from === from && span.to === from + shown.length - 1) return;
+      // words that are marked just now must not vanish
+      if (window.getSelection()?.toString()) return;
+      const wanted = book.pages.slice(span.from, span.to + 1).map((p) => seen.current.get(p.id));
+      if (wanted.every((p) => p !== undefined)) change(wanted);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(look);
+      clearTimeout(rest);
+      rest = window.setTimeout(settle, RESTS_MS);
+    };
+    const onLeave = () => {
+      if (root.current) keepSpot(router.latestLocation, root.current);
+    };
+    const offs = [
+      router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
+        // a link or "back" ends the flow: the same address reached again is a page of its own
+        if (isStep(toLocation.state)) return;
+        endSteps();
+        if (fromLocation && root.current) keepSpot(fromLocation, root.current);
+      }),
+    ];
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("online", onScroll);
+    window.addEventListener("pagehide", onLeave);
+    return () => {
+      gone = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(rest);
+      offs.forEach((off) => off());
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("online", onScroll);
+      window.removeEventListener("pagehide", onLeave);
+    };
+  }, [root, router, book, origin, change]);
+
+  return { open, entered };
+}

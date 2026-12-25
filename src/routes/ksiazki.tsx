@@ -9,9 +9,10 @@ import { usePageLang } from "../hooks/usePageLang";
 import { ssrLangFor } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
 import { FILES, READER_COPY } from "../lib/reader/copy";
-import { minutes, type BookKey } from "../lib/reader/pages";
+import { chapterCount, resumeAt, resumeLabel } from "../lib/reader/flow";
+import { minutes, type BookKey, type PageInfo } from "../lib/reader/pages";
 import { getShelf } from "../lib/reader/reader.functions";
-import { loadPlace, placeHash, type Place } from "../lib/reader/storage";
+import { loadPlace, type Place } from "../lib/reader/storage";
 import { pageMeta } from "../lib/seo";
 
 /**
@@ -48,9 +49,9 @@ type Copy = {
   /** Which of the two is for whom. */
   forWhom: Record<BookKey, string>;
   startHere: string;
-  size: (edition: string, chapters: number, time: string) => string;
+  /** The edition and the language of the book. */
+  size: (edition: string) => string;
   read: string;
-  goOn: string;
   contents: string;
   take: string;
   flip: string;
@@ -69,10 +70,9 @@ const COPY: Record<Lang, Copy> = {
       short: "Na początek: najważniejsze myśli, praktyki i\u00a0pytania do przemyślenia.",
       full: "Do powolnej pracy: te same tematy szerzej, z większą liczbą ćwiczeń i\u00a0przykładów.",
     },
-    size: (edition, n, time) => `${edition} po angielsku: ${n} rozdziałów, ${time}`,
+    size: (edition) => `${edition}, po angielsku`,
     startHere: "Zacznij od tej",
     read: "Czytaj",
-    goOn: "Czytaj dalej",
     contents: "Spis treści",
     take: "Do pobrania",
     flip: "Przejrzyj książkę strona po stronie",
@@ -90,10 +90,9 @@ const COPY: Record<Lang, Copy> = {
       short: "For a first meeting: the main ideas, the practices and questions to think over.",
       full: "For working through slowly: the same subjects in depth, with more exercises and examples.",
     },
-    size: (edition, n, time) => `${edition} in English: ${n} chapters, ${time}`,
+    size: (edition) => `${edition}, in English`,
     startHere: "Start with this one",
     read: "Read",
-    goOn: "Continue reading",
     contents: "Contents",
     take: "Download",
     flip: "Leaf through the book page by page",
@@ -180,17 +179,17 @@ function BookCard({
 }: {
   book: BookKey;
   title: string;
-  size: { chapters: number; words: number; ids: string[] };
+  size: { words: number; pages: PageInfo[] };
   lang: Lang;
 }) {
   const c = COPY[lang];
   const t = READER_COPY[lang];
   const [place, setPlace] = useState<Place | null>(null);
   useEffect(() => {
-    const saved = loadPlace(book);
-    // a chapter renamed since then is no place to go back to
-    setPlace(saved && size.ids.includes(saved.id) ? saved : null);
-  }, [book, size]);
+    setPlace(loadPlace(book));
+  }, [book]);
+  const count = chapterCount(size.pages);
+  const to = resumeAt(size.pages, place);
 
   return (
     <article className="shelf-book">
@@ -203,18 +202,17 @@ function BookCard({
           <span lang="en">{title}</span>
         </h2>
         <p className="shelf-for">{c.forWhom[book]}</p>
-        <p className="shelf-size">
-          {c.size(c.editions[book], size.chapters, t.about(minutes(size.words)))}
-        </p>
+        <p className="shelf-size">{c.size(c.editions[book])}</p>
       </div>
       <div className="shelf-actions">
+        <p className="shelf-whole">{t.whole(count, t.about(minutes(size.words)))}</p>
         <Link
           className={book === "short" ? "btn-primary" : "btn-ghost"}
           to="/ksiazki/$book/$chapter"
-          params={{ book, chapter: place?.id ?? size.ids[0] }}
-          hash={placeHash(place)}
+          params={{ book, chapter: (to?.page ?? size.pages[0]).id }}
+          hash={to?.hash}
         >
-          {place ? `${c.goOn} · ${Math.round(place.share * 100)}%` : c.read}
+          {to ? resumeLabel(to, count, t) : c.read}
           <span className="shelf-hidden" lang="en">
             : {title}
           </span>

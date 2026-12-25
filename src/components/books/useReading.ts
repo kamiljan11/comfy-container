@@ -1,4 +1,5 @@
 import type { BookKey } from "../../lib/reader/pages";
+import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   bookShare,
@@ -24,7 +25,7 @@ const SAVE_EVERY_MS = 600;
 /** A finger wobbles; the bar reacts only to a real move. */
 const BAR_MOVE_PX = 28;
 
-function currentBlock(body: HTMLElement): number {
+export function currentBlock(body: HTMLElement): number {
   let n = 0;
   for (const el of body.children) {
     if (el.getBoundingClientRect().top > READING_LINE) break;
@@ -87,6 +88,7 @@ export function useReading(
   const line = useRef<HTMLDivElement>(null);
   /** Where the scroll last changed its direction. */
   const turn = useRef(0);
+  const router = useRouter();
   /** The text also moves without a person: on arriving at a paragraph, when the faces load. That must
    *  not take the bar away, least of all right after a tap that asked for it. */
   const byHand = useRef(false);
@@ -112,6 +114,7 @@ export function useReading(
       return { within, share: bookShare(pages, page.id, within) };
     };
     const save = () => {
+      clearTimeout(timer);
       timer = 0;
       const block = currentBlock(el);
       // looking into a chapter from the contents does not lose the place in another one
@@ -151,9 +154,12 @@ export function useReading(
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("pagehide", onHide);
+    // a link tapped right after the last line: the place must not stay a moment behind
+    const off = router.subscribe("onBeforeNavigate", onHide);
     // a phone on a slow net: he may have scrolled before this code was there to hear it
     if (window.scrollY > 0) timer ||= window.setTimeout(save, SAVE_EVERY_MS);
     return () => {
+      off();
       HAND.forEach((e) => window.removeEventListener(e, hand));
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -161,7 +167,7 @@ export function useReading(
       cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
-  }, [body, book, page, pages]);
+  }, [body, book, page, pages, router]);
 
   /** The paragraph being read. */
   const current = useCallback((): HTMLElement | undefined => {

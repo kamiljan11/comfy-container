@@ -96,9 +96,9 @@ export const getShelf = createServerFn({ method: "GET" }).handler(async () => {
   const one = async (key: BookKey) => {
     const { pages } = await info(key);
     return {
-      chapters: pages.filter((p) => p.kind === "chapter" && p.number !== null).length,
       words: pages.reduce((sum, p) => sum + p.words, 0),
-      ids: pages.map((p) => p.id),
+      // what "continue" needs to name the next chapter; the headings inside stay out
+      pages: pages.map((p) => ({ ...pageInfo(p), sections: undefined })),
     };
   };
   return { short: await one("short"), full: await one("full") };

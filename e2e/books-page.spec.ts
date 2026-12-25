@@ -61,7 +61,9 @@ for (const width of [320, 390, 900, 1280])
     await page.addInitScript(`${place("short")};${place("full")}`);
     for (const lang of ["pl", "en"]) {
       await page.goto(`/ksiazki?lang=${lang}`);
-      const go = page.getByRole("link", { name: /(Czytaj dalej|Continue reading) · 45%/ });
+      const go = page.getByRole("link", {
+        name: /(Czytaj dalej: rozdział 2 z|Continue reading: chapter 2 of) 18/,
+      });
       await expect(go).toHaveCount(2);
       for (const button of await go.all())
         expect((await button.boundingBox())!.height).toBeLessThan(62);

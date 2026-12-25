@@ -68,6 +68,14 @@ html:has(.rd) :is(a, button, label) * {
   cursor: pointer !important;
 }
 
+/* nothing moves by itself here (Kamil, 25.12.2026): a page, a chapter and the bar are there at once, without
+   the cross-fade of the site */
+html:has(.rd)::view-transition-group(*),
+html:has(.rd)::view-transition-old(*),
+html:has(.rd)::view-transition-new(*) {
+  animation: none !important;
+}
+
 /* ── type ── */
 .rd {
   --rd-scale: 1;
@@ -110,6 +118,16 @@ html:has(.rd) :is(a, button, label) * {
 }
 .rd a {
   color: var(--rd-link);
+}
+
+/* only for a screen reader */
+.rd-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ── above the chapter ── */
@@ -843,27 +861,59 @@ html:has(.rd) :is(a, button, label) * {
 .rd-after {
   max-width: 38rem;
   margin: 0 auto;
-  padding: 0 var(--rd-side) calc(6.5rem + env(safe-area-inset-bottom));
+  padding: 0 var(--rd-side) 2.5rem;
 }
-.rd-next {
+/* the last one leaves room for the bar */
+.rd-chapter:last-child .rd-after {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+/* the way on: the largest thing at the end of a page, in the colours of the reader */
+.rd .rd-next {
+  position: relative;
   display: block;
-  padding: 1.5rem 0;
-  border-block: 1px solid var(--rd-line);
+  min-height: 4.5rem;
+  padding: 1.125rem 4rem 1.25rem 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--rd-accent);
+  color: var(--rd-bg);
   text-decoration: none;
 }
 .rd-next span {
-  color: var(--rd-soft);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 .rd-next strong {
   display: block;
-  margin-top: 0.25rem;
-  color: var(--rd-fg);
+  margin-top: 0.125rem;
   font-family: var(--face-display);
-  font-size: 1.75rem;
+  font-size: min(1.75rem, 10.4vw);
   font-weight: 600;
   line-height: 1.12;
+  overflow-wrap: anywhere;
   text-wrap: balance;
+}
+.rd-next svg {
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: min(1.75rem, 32px);
+  height: min(1.75rem, 32px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(-50%);
+}
+@media (hover: hover) {
+  .rd .rd-next:hover {
+    background: color-mix(in srgb, var(--rd-accent) 88%, var(--rd-fg));
+  }
+}
+@media (forced-colors: active) {
+  .rd .rd-next {
+    border: 1px solid;
+  }
 }
 .rd-after-more {
   display: flex;
@@ -898,7 +948,6 @@ html:has(.rd) :is(a, button, label) * {
   container: rd-bar / inline-size;
   background: var(--rd-bg);
   border-top: 1px solid var(--rd-line);
-  transition: transform 0.22s ease-out;
 }
 .rd-line {
   position: absolute;
@@ -1005,7 +1054,7 @@ html:has(.rd) :is(a, button, label) * {
     position: static;
     transform: none !important;
   }
-  .rd-after {
+  .rd-chapter:last-child .rd-after {
     padding-bottom: 1.5rem;
   }
 }
@@ -1478,11 +1527,6 @@ html:has(.rd) :is(a, button, label) * {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rd-bar {
-    transition: none;
-  }
-}
 /* a low window: the search moves with the list, only the title and the cross stand */
 @media (max-height: 480px) {
   .rd-sheet-in:has(> .rd-search) {

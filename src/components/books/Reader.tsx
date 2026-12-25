@@ -1,27 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { pageName, READER_COPY } from "../../lib/reader/copy";
+import { nameInBar } from "../../lib/reader/flow";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
-import { blockClass, headingLevel, nameLinks } from "../../lib/reader/pages";
-import { AfterBook, SmallPrint } from "./AfterBook";
-import { NameLinks } from "./NameLinks";
-import { BlockView } from "./BlockView";
+import { Chapter } from "./Chapter";
 import { Contents } from "./Contents";
 import { LookSettings } from "./LookSettings";
-import { Opener } from "./Opener";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
 import { useArrival } from "./arrival";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
+import { useFlow } from "./useFlow";
 import { useKeptBook } from "./useKeptBook";
 import { shownSize, useLook, useReading } from "./useReading";
 import { useSteadyLinks } from "./useSteadyLinks";
 
-/** One chapter to read: a page that scrolls, tools at the thumb, nothing that turns by accident.
- *  Without JavaScript the text, the contents link and next/previous still work. */
+/** The book to read: chapters that follow each other while one scrolls, tools at the thumb, nothing that
+ *  turns by accident. Without JavaScript the text, the contents link and next/previous still work. */
 export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const [lang, toggleLang] = usePageLang();
   const t = READER_COPY[lang];
@@ -41,9 +39,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     // measured when the panel opens and after every change of size
     if (sheet === "look" && body.current) setShown(shownSize(body.current, SIZE_STEPS[prefs.size]));
   }, [sheet, prefs]);
-  const at = book.pages.findIndex((p) => p.id === page.id);
-  const previous = book.pages[at - 1];
-  const next = book.pages[at + 1];
+  const next = book.pages[book.pages.findIndex((p) => p.id === page.id) + 1];
+  const { open, entered } = useFlow(root, book, page);
   useBrowserColour(prefs.theme);
   useArrival(root, current);
   useKeptBook(book.key, page, next?.id);
@@ -72,34 +69,6 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     setSheet("contents");
   };
 
-  const back = page.kind === "back";
-  const text = (
-    <div
-      className={back ? "rd-body rd-print" : "rd-body"}
-      id="text"
-      tabIndex={-1}
-      lang="en"
-      ref={body}
-    >
-      <NameLinks.Provider value={nameLinks(book.key, page.id)}>
-        {page.blocks.map((b, i) => (
-          <div className={`rd-b rd-b-${blockClass(b)}`} id={`b${i + 1}`} key={i}>
-            {back && b.kind === "p" ? (
-              <SmallPrint text={b.text} />
-            ) : (
-              <BlockView
-                block={b}
-                book={book.key}
-                level={headingLevel(page.blocks, i)}
-                id={`b${i + 1}`}
-              />
-            )}
-          </div>
-        ))}
-      </NameLinks.Provider>
-    </div>
-  );
-
   return (
     <div
       className="rd"
@@ -121,48 +90,19 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         </span>
       </div>
       <main onClick={onTap}>
-        <article>
-          <Opener page={page} book={book.key} t={t} />
-          {back ? (
-            <AfterBook book={book} page={page} t={t}>
-              {text}
-            </AfterBook>
-          ) : (
-            text
-          )}
-        </article>
-        <nav className="rd-after" aria-label={t.end}>
-          {next && (
-            <Link
-              className="rd-next"
-              to="/ksiazki/$book/$chapter"
-              params={{ book: book.key, chapter: next.id }}
-              preload="viewport"
-              rel="next"
-            >
-              <span>
-                {t.next}
-                {next.number !== null ? ` · ${t.chapter(next.number)}` : ""}
-              </span>
-              <strong lang={next.kind === "chapter" ? "en" : undefined}>{pageName(next, t)}</strong>
-            </Link>
-          )}
-          <div className="rd-after-more">
-            {previous && (
-              <Link
-                to="/ksiazki/$book/$chapter"
-                params={{ book: book.key, chapter: previous.id }}
-                rel="prev"
-              >
-                <span aria-hidden="true">←</span> {t.previous}
-              </Link>
-            )}
-            <Link to="/ksiazki/$book" params={{ book: book.key }} activeOptions={{ exact: true }}>
-              {t.contents}
-            </Link>
-          </div>
-        </nav>
+        {open.map((p) => (
+          <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
+        ))}
       </main>
+      {/* a screen reader hears that the reading has gone over into the next chapter */}
+      <p className="rd-hidden" role="status">
+        {entered && (
+          <>
+            {entered.number !== null && t.chapter(entered.number)}{" "}
+            <span lang={entered.kind === "chapter" ? "en" : undefined}>{pageName(entered, t)}</span>
+          </>
+        )}
+      </p>
       <p className="rd-net" role="status" data-says={net === "ok" ? undefined : net}>
         <span className="rd-early">{t.early}</span>
         <span>{net === "none" ? t.noNet : net === "opening" ? t.opening : ""}</span>
@@ -185,7 +125,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           </svg>
         </Link>
         <p className="rd-where">
-          <span>{left > 0 ? t.left(left) : t.end}</span>
+          <span>{left > 0 ? t.left(left) : next ? t.nextUp(nameInBar(next, t)) : t.endMark}</span>
           <span>{t.ofBook(percent)}</span>
         </p>
         <button

@@ -29,11 +29,20 @@ export interface ReaderCopy {
   ofBook: (percent: number) => string;
   about: (n: number) => string;
   end: string;
-  next: string;
   previous: string;
   start: string;
   goOn: string;
   again: string;
+  /** "Continue" with the place it leads to (flow.ts, placeName). */
+  goOnTo: (place: string) => string;
+  chapterOf: (n: number, count: number) => string;
+  /** Pages without a number, in the middle of a line. */
+  toFront: string;
+  toBack: string;
+  /** In the bar, at the end of a chapter. */
+  nextUp: (place: string) => string;
+  /** Before the first click: nothing is a sample. `time` is `about(...)`. */
+  whole: (chapters: number, time: string) => string;
   stopped: string;
   /** On the title page of a book, before the text. */
   noAdvice: string;
@@ -120,11 +129,16 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     ofBook: (p) => `${p}% of the book`,
     about: (n) => `about ${long(n, "h")} of reading`,
     end: "End of the chapter",
-    next: "Next",
     previous: "Previous",
     start: "Start reading",
-    goOn: "Continue where you stopped",
+    goOn: "Continue reading",
     again: "Read again from the start",
+    goOnTo: (place) => `Continue reading: ${place}`,
+    chapterOf: (n, count) => `chapter ${n} of ${count}`,
+    toFront: "the opening pages",
+    toBack: "the end of the book",
+    nextUp: (place) => `Next: ${place}`,
+    whole: (n, time) => `The whole book is on this site: ${n} chapters, ${time}.`,
     stopped: "You stopped here",
     noAdvice: "This book is not medical or psychological advice.",
     disclaimer: "Disclaimer",
@@ -196,11 +210,16 @@ export const READER_COPY: Record<Lang, ReaderCopy> = {
     ofBook: (p) => `${p}% książki`,
     about: (n) => `około ${long(n, "godz.")} czytania`,
     end: "Koniec rozdziału",
-    next: "Następny",
     previous: "Poprzedni",
     start: "Zacznij czytać",
     goOn: "Czytaj dalej",
     again: "Czytaj jeszcze raz od początku",
+    goOnTo: (place) => `Czytaj dalej: ${place}`,
+    chapterOf: (n, count) => `rozdział ${n} z ${count}`,
+    toFront: "strony początkowe",
+    toBack: "koniec książki",
+    nextUp: (place) => `Dalej: ${place}`,
+    whole: (n, time) => `Cała książka jest na tej stronie: ${n} rozdziałów, ${time}.`,
     stopped: "Ostatnio tutaj",
     noAdvice: "Ta książka nie jest poradą medyczną ani psychologiczną.",
     disclaimer: "Zastrzeżenie (po angielsku)",
