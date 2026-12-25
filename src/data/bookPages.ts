@@ -3,16 +3,16 @@ export type BookKey = "short" | "full";
 export type BookPages = { pages: number; width: number; height: number };
 
 export const BOOK_PAGES: Record<BookKey, BookPages> = {
-  short: {
-    pages: 99,
-    width: 672,
-    height: 953,
+  "short": {
+    "pages": 107,
+    "width": 672,
+    "height": 952
   },
-  full: {
-    pages: 199,
-    width: 672,
-    height: 953,
-  },
+  "full": {
+    "pages": 225,
+    "width": 672,
+    "height": 952
+  }
 };
 
 export const pageSrc = (book: BookKey, n: number): string =>
