@@ -19,3 +19,24 @@ test("strona glowna wstaje i renderuje bez bledow konsoli", async ({ page }) => 
   // Zero bledow JS/konsoli na starcie
   expect(errors, `Bledy konsoli:\n${errors.join("\n")}`).toHaveLength(0);
 });
+
+test("the home page stands without an error in a browser that cannot draw in 3D", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const draw = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: unknown[]
+    ) {
+      return /webgl/.test(String(args[0])) ? null : Reflect.apply(draw, this, args);
+    } as typeof draw;
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const said = page.waitForEvent("console", (m) => m.text().includes("[hero] no WebGL"));
+  await page.goto("/");
+  await said;
+  await expect(page.locator("h1")).toBeVisible();
+  expect(errors).toEqual([]);
+});

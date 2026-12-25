@@ -1,21 +1,23 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import readerCss from "../components/books/reader.css?url";
 import { Reader } from "../components/books/Reader";
+import { Trouble } from "../components/books/Trouble";
 import { pageName, READER_COPY, readerFonts } from "../lib/reader/copy";
 import { pageSummary } from "../lib/reader/pages";
-import { getPage } from "../lib/reader/reader.functions";
+import { openPage } from "../lib/reader/held";
 import { pageMeta } from "../lib/seo";
 
 /** /ksiazki/short/what-is-spirituality: one chapter as real text. */
 export const Route = createFileRoute("/ksiazki_/$book/$chapter")({
   loader: async ({ params }) => {
-    const found = await getPage({ data: { book: params.book, id: params.chapter } });
+    const found = await openPage(params.book, params.chapter);
     if (!found) throw notFound();
     return found;
   },
   // a book does not change while somebody reads it: a chapter fetched ahead is used as it is
   staleTime: Infinity,
   preloadStaleTime: Infinity,
+  preloadGcTime: Infinity,
   head: ({ params, loaderData }) => {
     const url = `https://kamiljan.com/ksiazki/${params.book}/${params.chapter}`;
     return {
@@ -35,6 +37,7 @@ export const Route = createFileRoute("/ksiazki_/$book/$chapter")({
     };
   },
   component: ChapterRoute,
+  errorComponent: Trouble,
 });
 
 function ChapterRoute() {

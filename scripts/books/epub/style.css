@@ -7,11 +7,14 @@ body {
 }
 h1,
 h2,
-h3 {
+h3,
+.label {
   line-height: 1.2;
   text-align: left;
   -webkit-hyphens: none;
   hyphens: none;
+  page-break-inside: avoid;
+  break-inside: avoid;
   page-break-after: avoid;
   break-after: avoid;
 }
@@ -32,13 +35,29 @@ h3,
 p {
   margin: 0 0 0.85em;
 }
+p,
+li,
+figcaption {
+  orphans: 2;
+  widows: 2;
+}
 a {
   color: inherit;
   text-decoration: underline;
 }
+/* Number, title and drawing of a chapter: the piece is lower than a page even at large letters. */
+.opening {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
 .number {
-  margin: 2em 0 0;
+  margin: 0.5em 0 0;
   font-size: 0.95em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+h1.number {
+  margin-bottom: 1.5em;
 }
 .lead {
   font-size: 1.12em;
@@ -55,14 +74,26 @@ a {
   margin-top: 0;
   font-size: 1.2em;
 }
+.plate-words .label {
+  font-weight: bold;
+}
 .plate {
   margin: 0 0 1.5em;
   text-align: center;
 }
+/* A picture leaves room on its page for its title or its caption. */
 .plate img,
 figure img {
   max-width: 100%;
-  max-height: 90vh;
+  max-height: 55vh;
+}
+/* The picture of a part stands under its number and title, over a long caption. */
+.opening figure img {
+  max-height: 40vh;
+}
+/* Without a caption it belongs to the heading above and the text below: all three on one page. */
+.bare img {
+  max-height: 45vh;
 }
 .plate-words {
   margin: 0 0 2em;
@@ -83,6 +114,26 @@ section.idea {
   padding: 1em 0 0.2em;
   border-top: 1px solid;
   border-bottom: 1px solid;
+}
+/* A warning beside an advice that can harm: framed on all sides. A short one is never cut,
+   a long one only between its paragraphs. */
+section.warning {
+  margin: 1.6em 0;
+  padding: 1em 1em 0.2em;
+  border: 3px double;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning.long {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+section.warning p {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+section.warning .label {
+  font-weight: bold;
 }
 section.practice {
   padding-top: 1.2em;
@@ -106,6 +157,9 @@ li {
 }
 .questions li {
   margin-bottom: 0.9em;
+}
+.questions li,
+.question {
   font-style: italic;
 }
 .words li {
@@ -134,15 +188,34 @@ figure {
   page-break-inside: avoid;
   break-inside: avoid;
 }
+figure.bare {
+  margin: 0.8em 0;
+  page-break-after: avoid;
+  break-after: avoid;
+}
 figcaption {
+  page-break-before: avoid;
+  break-before: avoid;
   margin-top: 0.5em;
   font-size: 0.9em;
+  line-height: 1.35;
   text-align: left;
 }
 .credit {
   display: block;
   margin-top: 0.3em;
   font-size: 0.9em;
+}
+.exercises {
+  padding: 0;
+  list-style: none;
+}
+.exercises li {
+  margin-bottom: 0.45em;
+}
+.kind {
+  font-size: 0.9em;
+  font-style: italic;
 }
 .sources {
   margin: 0;

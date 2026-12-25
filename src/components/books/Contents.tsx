@@ -2,18 +2,21 @@ import { Link } from "@tanstack/react-router";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { pageName, type ReaderCopy } from "../../lib/reader/copy";
 import { minutes, type PageInfo } from "../../lib/reader/pages";
-import { Inline } from "./Inline";
+import { Breakable, Inline } from "./Inline";
 
-/** The contents of a book, grouped by part; the same list on the book's page and in the reader. */
+/** The contents of a book, grouped by part; the same list on the book's page (`deep`) and in the reader. */
 export function Contents({
   book,
   t,
   mark,
+  deep = false,
   onPick,
 }: {
   book: BookInfo;
   t: ReaderCopy;
   mark?: { id: string; label: string };
+  /** The headings inside every page too; without it only those of the marked page and the last one. */
+  deep?: boolean;
   onPick?: () => void;
 }) {
   const groups: { part: number | null; pages: PageInfo[] }[] = [];
@@ -46,11 +49,30 @@ export function Contents({
                   >
                     <span className="rd-toc-n">{p.number}</span>
                     <span className="rd-toc-t">
-                      <span lang={p.kind === "chapter" ? "en" : undefined}>{pageName(p, t)}</span>
+                      <span lang={p.kind === "chapter" ? "en" : undefined}>
+                        <Breakable text={pageName(p, t)} />
+                      </span>
                       {current && <em className="rd-toc-mark">{mark.label}</em>}
                     </span>
                     <span className="rd-toc-m">{t.minutes(minutes(p.words))}</span>
                   </Link>
+                  {p.sections && (deep || current || p.kind === "back") && (
+                    <ul className="rd-toc-in" role="list" lang="en">
+                      {p.sections.map((s) => (
+                        <li key={s.hash}>
+                          <Link
+                            to="/ksiazki/$book/$chapter"
+                            params={{ book: book.key, chapter: p.id }}
+                            hash={s.hash}
+                            activeOptions={{ includeHash: true }}
+                            onClick={onPick}
+                          >
+                            {s.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               );
             })}

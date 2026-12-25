@@ -4,14 +4,14 @@ export type BookPages = { pages: number; width: number; height: number };
 
 export const BOOK_PAGES: Record<BookKey, BookPages> = {
   short: {
-    pages: 99,
+    pages: 106,
     width: 672,
-    height: 953,
+    height: 952,
   },
   full: {
-    pages: 199,
+    pages: 225,
     width: 672,
-    height: 953,
+    height: 952,
   },
 };
 

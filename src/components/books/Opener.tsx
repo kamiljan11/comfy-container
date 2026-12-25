@@ -3,15 +3,13 @@ import { FIGURE_SIZES, figureSrc } from "../../lib/reader/figures";
 import { minutes, plateSrc, type ReaderPage } from "../../lib/reader/pages";
 import { pageName, type ReaderCopy } from "../../lib/reader/copy";
 import { BlockView } from "./BlockView";
-import { Inline } from "./Inline";
-
-/** The engraving that opens part two of the full book; its caption is the intro of the part. */
-const PILGRIM = "spiritual-pilgrim";
+import { Breakable, Inline } from "./Inline";
 
 /** First screen of a chapter: drawing, number, title and the words of the old slide, on night. */
 export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: ReaderCopy }) {
   const { plate, opensPart } = page;
-  const pilgrim = book === "full" && opensPart?.number === 2 ? FIGURE_SIZES[PILGRIM] : undefined;
+  const picture = opensPart?.picture;
+  const size = picture && FIGURE_SIZES[picture.id];
   return (
     <header className={`rd-open${plate ? " rd-open-plate" : ""}`}>
       {opensPart && (
@@ -20,25 +18,26 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
           <p className="rd-part-t" lang="en">
             <Inline text={opensPart.title} />
           </p>
-          {pilgrim && (
+          {picture && size && (
             <img
               className="rd-part-img"
-              src={figureSrc(PILGRIM)}
-              alt="Wood engraving of a pilgrim who puts his head through the edge of the sky"
+              src={figureSrc(picture.id)}
+              alt={picture.alt}
               lang="en"
-              width={pilgrim[0]}
-              height={pilgrim[1]}
+              width={size[0]}
+              height={size[1]}
             />
           )}
-          {pilgrim && opensPart.credit && (
-            <small className="rd-credit" lang="en">
-              <Inline text={opensPart.credit} />
-            </small>
-          )}
+          {/* under a picture the intro is its caption, and the permission follows it */}
           {opensPart.intro && (
             <p className="rd-part-i" lang="en">
               <Inline text={opensPart.intro} />
             </p>
+          )}
+          {opensPart.credit && (
+            <small className="rd-credit" lang="en">
+              <Inline text={opensPart.credit} />
+            </small>
           )}
         </div>
       )}
@@ -54,13 +53,14 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
         />
       )}
       {page.number !== null && <p className="rd-num">{t.chapter(page.number)}</p>}
+      {page.kind === "back" && <p className="rd-num">{t.endMark}</p>}
       <h1 className="rd-title" lang={page.kind === "chapter" ? "en" : undefined}>
-        {pageName(page, t)}
+        <Breakable text={pageName(page, t)} />
       </h1>
       {plate && plate.blocks.length > 0 && (
         <div className="rd-plate-words" lang="en">
           {plate.blocks.map((b, i) => (
-            <BlockView key={i} block={b} book={book} />
+            <BlockView key={i} block={b} book={book} plate />
           ))}
         </div>
       )}

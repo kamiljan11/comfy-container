@@ -28,7 +28,7 @@ export const explainPl: Explains = {
     {
       id: "vault",
       term: "Sejf na hasła",
-      body: "193 hasła i klucze API (kody, którymi programy się ze sobą dogadują) leżą w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. W czacie klucz nie pojawia się nigdy.",
+      body: "193 hasła i klucze API (kody, którymi programy się ze sobą dogadują) leżą w jednym miejscu. Program dostaje klucz tylko w chwili, gdy go potrzebuje, jak od recepcjonisty klucz do pokoju. Czat nie musi widzieć klucza.",
     },
     {
       id: "memory",
@@ -85,7 +85,7 @@ export const explainPl: Explains = {
     {
       id: "branch-6",
       term: "Zadania cykliczne",
-      body: "Prace uruchamiane z zegara, gdy nikt nic nie pisze: przegląd otwartych pull requestów (propozycji zmian), kontrola zdrowia systemu i nadzór nad znanymi lukami w bezpieczeństwie. Teraz wszystkie są wyłączone do czasu naprawy ustawień.",
+      body: "Prace uruchamiane z zegara, gdy nikt nic nie pisze. Dwie z nich działają co tydzień bez AI: kontrola zdrowia systemu i nadzór nad znanymi lukami w bezpieczeństwie. Trzecia używa AI: co drugi tydzień przygotowuje najwyżej trzy poprawki, a ja je przyjmuję albo odrzucam. Pozostałe są wyłączone.",
     },
     {
       id: "branch-7",
@@ -242,30 +242,30 @@ export const explainPl: Explains = {
     },
     {
       id: "never",
-      term: "Gdzie klucza nie ma",
-      body: "Klucz nie pojawia się w czacie, w kodzie ani w logach. PG blokuje też sekret wpisany w linię komendy i skanuje każdy zapis pod kątem wycieków, więc wklejenie klucza do publicznego pliku zostaje zatrzymane.",
+      term: "Gdzie klucz nie jest potrzebny",
+      body: "W czacie, w kodzie ani w logach klucz nie jest do niczego potrzebny. PG blokuje też sekret wpisany w linię komendy i skanuje każdy zapis pod kątem wycieków, więc wklejenie klucza do publicznego pliku zostaje zatrzymane.",
     },
   ],
   cadence: [
     {
       id: "row-0",
       term: "Codzienny przegląd pull requestów",
-      body: "W dni robocze AI czyta otwarte pull requesty (propozycje zmian) w aktywnych projektach i zgłasza problemy. Aktywny znaczy ruszany w ostatnich 30 dniach: na 5 grudnia 15 z 58. Jedna z trzech rutyn, które mają wrócić.",
+      body: "W dni robocze AI czytało otwarte pull requesty (propozycje zmian) w aktywnych projektach i zgłaszało problemy. Zostaje wyłączony: przegląd odbywa się teraz wcześniej, w sesji, w której powstaje kod.",
     },
     {
       id: "row-1",
       term: "Cotygodniowa kontrola zdrowia",
-      body: "Raz w tygodniu skrypt, nie AI, przegląda cały system: czy kontrole się odpalają, czy jakaś rutyna padła, ile razy omijano bramki. Jak przegląd samochodu. Ma wrócić.",
+      body: "Raz w tygodniu skrypt, nie AI, przegląda cały system: czy kontrole się odpalają, czy jakaś rutyna padła, ile razy omijano bramki. Jak przegląd samochodu. Działa od 15 listopada.",
     },
     {
       id: "row-2",
-      term: "Miesięczny nadzór podatności",
-      body: "Raz w miesiącu sprawdza aktywne projekty pod kątem znanych luk w używanych bibliotekach. Odróżnia „przeskanowano, nic nie ma” od „nie dało się przeskanować”, więc nieudany odczyt nigdy nie wygląda jak czysty wynik. Ma wrócić.",
+      term: "Cotygodniowy nadzór podatności",
+      body: "Raz w tygodniu skrypt, nie AI, sprawdza aktywne projekty pod kątem znanych luk w używanych bibliotekach. Odróżnia „przeskanowano, nic nie ma” od „nie dało się przeskanować”, więc nieudany odczyt nigdy nie wygląda jak czysty wynik. Działa od 23 grudnia.",
     },
     {
       id: "row-3",
       term: "Kalibracja recenzentów",
-      body: "Raz w miesiącu sprawdza, czy recenzenci AI są spójni: ta sama wada pokazana w dwóch opakowaniach musi dostać ten sam werdykt. Dotyczy tylko samego PG, więc zostaje wyłączona, dopóki PG jest w trybie utrzymania.",
+      body: "Sprawdza, czy recenzenci AI są spójni: ta sama wada pokazana w dwóch opakowaniach musi dostać ten sam werdykt. Uruchamiam ją ręcznie. Ostatnia próba była 1 października, a od 22 grudnia recenzenci pracują na nowszym modelu.",
     },
     {
       id: "row-4",
@@ -520,7 +520,7 @@ export const explainPl: Explains = {
     {
       id: "row-5",
       term: "Zasięg rutyn",
-      body: "Rutyny to kontrole uruchamiane według harmonogramu. Gdy działają, patrzą tylko na 15 z 58 repozytoriów, w których była prawdziwa praca w ostatnich 30 dniach. Teraz są wyłączone do czasu naprawy ustawień.",
+      body: "Rutyny to kontrole uruchamiane według harmonogramu. Patrzą tylko na repozytoria, w których w ostatnich 30 dniach była prawdziwa praca: na 5 grudnia 15 z 58.",
     },
   ],
   limits: [
@@ -564,7 +564,7 @@ export const explainPl: Explains = {
     {
       id: "group-0",
       term: "Aktywne",
-      body: "W 12 repozytoriach była prawdziwa praca w ostatnich 30 dniach. Gdy rutyny działają, poświęcają czas tylko im, a dni, w których PG przeszedł naraz przez wszystkie repozytoria albo ta sama zmiana trafiła wszędzie, nie liczą się jako praca.",
+      body: "W 15 repozytoriach była prawdziwa praca w ostatnich 30 dniach. Zaplanowane kontrole poświęcają czas tylko im, a dni, w których PG przeszedł naraz przez wszystkie repozytoria albo ta sama zmiana trafiła wszędzie, nie liczą się jako praca.",
     },
     {
       id: "group-1",

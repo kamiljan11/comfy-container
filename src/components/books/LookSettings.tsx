@@ -8,36 +8,48 @@ import {
   type Prefs,
 } from "../../lib/reader/storage";
 
+const LAST = SIZE_STEPS.length - 1;
+
 /** Text size, colours, spacing, typeface. Everything changes at once behind the sheet. */
 export function LookSettings({
   t,
   prefs,
+  shown,
   onChange,
   onLanguage,
 }: {
   t: ReaderCopy;
   prefs: Prefs;
+  /** Size of the text as it stands on this screen, 1 = normal; a narrow screen holds the largest steps
+   *  back, and the number says what the reader gets. */
+  shown?: number;
   onChange: (p: Prefs) => void;
   onLanguage: () => void;
 }) {
   const set = (change: Partial<Prefs>) => onChange({ ...prefs, ...change });
   return (
-    <div className="rd-look">
+    <div className="rd-look rd-sheet-scroll">
+      {/* at either end the button only stops working: one that is switched off loses the focus */}
       <div className="rd-size" role="group" aria-label={t.size}>
         <button
           type="button"
           aria-label={t.smaller}
-          disabled={prefs.size === 0}
-          onClick={() => set({ size: prefs.size - 1 })}
+          aria-disabled={prefs.size === 0}
+          onClick={() => set({ size: Math.max(0, prefs.size - 1) })}
         >
           <span aria-hidden="true">A</span>
         </button>
-        <output>{t.sizeNow(Math.round(SIZE_STEPS[prefs.size] * 100))}</output>
+        <output>
+          {t.sizeNow(
+            Math.round((shown ?? SIZE_STEPS[prefs.size]) * 100),
+            prefs.size === 0 ? "first" : prefs.size === LAST ? "last" : undefined,
+          )}
+        </output>
         <button
           type="button"
           aria-label={t.larger}
-          disabled={prefs.size === SIZE_STEPS.length - 1}
-          onClick={() => set({ size: prefs.size + 1 })}
+          aria-disabled={prefs.size === LAST}
+          onClick={() => set({ size: Math.min(LAST, prefs.size + 1) })}
         >
           <span aria-hidden="true">A</span>
         </button>
@@ -48,6 +60,7 @@ export function LookSettings({
         values={THEMES}
         labels={t.themes}
         now={prefs.theme}
+        hint={t.themeAuto}
         onPick={(theme) => set({ theme })}
       />
       <Choice
@@ -84,6 +97,7 @@ function Choice<V extends string>({
   values,
   labels,
   now,
+  hint,
   onPick,
 }: {
   name: string;
@@ -91,10 +105,15 @@ function Choice<V extends string>({
   values: readonly V[];
   labels: Record<V, string>;
   now: V;
+  /** What a choice does, where its name alone does not say it. */
+  hint?: string;
   onPick: (v: V) => void;
 }) {
   return (
-    <fieldset className={`rd-choice rd-choice-${name}`}>
+    <fieldset
+      className={`rd-choice rd-choice-${name}`}
+      aria-describedby={hint ? `rd-${name}-hint` : undefined}
+    >
       <legend>{legend}</legend>
       <div>
         {values.map((v) => (
@@ -109,6 +128,11 @@ function Choice<V extends string>({
           </label>
         ))}
       </div>
+      {hint && (
+        <p className="rd-choice-hint" id={`rd-${name}-hint`}>
+          {hint}
+        </p>
+      )}
     </fieldset>
   );
 }

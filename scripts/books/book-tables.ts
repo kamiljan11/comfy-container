@@ -490,112 +490,126 @@ export interface Caption {
   alt: string;
 }
 
+/** `alt` says what is to be seen and why it stands there, in one or two sentences: no words of the
+ *  caption again, and no meaning the author did not give. */
 export const CAPTIONS: Caption[] = [
   {
     from: "Rishikesh India, 2024",
     id: "rishikesh",
-    alt: "Kamil Jan on a path above a river in Rishikesh",
+    alt: "Kamil Jan, a backpack on his shoulders, walks smiling towards the camera on a dusty road above a river between green hills. The photograph follows his words of welcome.",
   },
   {
     from: 'Toronto 2023, "Symbolic Peace" sculpture by Mathew Rosenblatt and Liquid PXL. Toronto Distellery Districkt.',
     id: "toronto",
-    alt: "The sculpture Symbolic Peace in Toronto",
+    alt: "Kamil Jan stands beside a round metal peace sign taller than he is; small symbols are cut all over it, among them the cross, the crescent, the Om and yin and yang. The photograph follows his letter to the reader.",
   },
   {
     from: '"Sorrowing Old Man (At Eternity\'s Gate)" by Vincent van Gogh',
     id: "eternitys-gate",
-    alt: "Painting of an old man bent in his chair, his face in his hands",
+    alt: "A man in blue sits bent forward on a wooden chair by a fire, his face hidden in his fists. The painting closes the preface, before the chapter on suffering.",
   },
   {
     from: "William Blake,",
     through: "(Digital image courtesy of the William Blake Archive.)",
     id: "ancient-of-days",
-    alt: "William Blake, The Ancient of Days",
+    alt: "A bearded old man kneels in a red sun among dark clouds and reaches down into the dark with an open pair of compasses. The picture closes the chapter on suffering.",
   },
   {
     from: "William Preston (1742–1818) - The Eye Of Providence",
     id: "eye-of-providence",
-    alt: "Engraving of the Eye of Providence",
+    alt: "One open human eye, painted on dark blue, with golden rays going out from it. The painting closes the chapter on spirituality, where the text turns to consciousness.",
   },
   {
     from: "The Great Lost Labyrinth of Egypt.",
     id: "labyrinth",
-    alt: "Drawing of the lost labyrinth of Egypt",
+    alt: "An old engraved plan of a square building: a maze in the middle, twelve courts with patterns of their own around it, and a border of standing figures. It closes the chapter on consciousness.",
   },
   {
     from: '"Jacob\'s Dream" (William Blake)',
     id: "jacobs-dream",
-    alt: "William Blake, Jacob's Dream",
+    alt: "A man sleeps on the ground under the stars; from beside him a wide winding stair climbs to the sun, and robed figures, some with wings, walk up and down. The picture closes the chapter on the evolution of consciousness.",
   },
-  { from: "Oversoul – Alex Grey", id: "oversoul", alt: "Alex Grey, Oversoul" },
+  {
+    from: "Oversoul – Alex Grey",
+    id: "oversoul",
+    alt: "A golden face looks up, a point of light on its forehead; around it, row upon row to the edges, stand burning rings and blue eyes. The painting closes the chapter on the levels of consciousness.",
+  },
   {
     from: "The Green Lion Devouring the Sun (D. Stolcius von Stolcenberg, Viridarium chymicum)",
     id: "green-lion",
-    alt: "Alchemical emblem of a green lion devouring the sun",
+    alt: "A coloured emblem: the lion rears up in a landscape of hills and bites into a sun that has a human face, and red runs from the bite. It closes the chapter on peak experiences.",
   },
   {
     from: '"The Universe" by Lindsay Manolakos',
     id: "the-universe",
-    alt: "Painting of the universe",
+    alt: "Two people stand side by side on a rock, dark against a huge spiral galaxy in orange, pink and blue. The painting closes the chapter on why consciousness should be central to life.",
   },
   {
     from: "Emblem 21 (Michael Maier, Atalanta Fugiens, 1617)",
     id: "emblem-21",
-    alt: "Emblem 21 from Atalanta Fugiens",
+    alt: "An engraving: a man in a long robe draws on a brick wall with large compasses, a circle around a triangle, a square, and a small circle with a man and a woman in it. It closes the chapter on complete lasting happiness.",
   },
   {
     from: "Festival Wibracje (Poland) - Kamil Jan Running DMT Session",
     id: "dmt-session",
-    alt: "A breathing session led at Festival Wibracje",
+    alt: "About fifteen people sit in a circle on mats in the grass, in evening light, with a hand drum beside them and tents behind. The photograph closes the chapter on the practical path.",
   },
   {
     from: "Michelangelo - Creation of Adam",
     id: "creation-of-adam",
-    alt: "Michelangelo, The Creation of Adam",
+    alt: "A naked man lies on the ground and stretches out his hand; God, carried by angels in a red cloak, reaches towards him, and their fingers almost touch. The fresco closes the chapter on the sessions.",
   },
   {
     from: "The Light in The Soul' by Chirila Corina",
     id: "light-in-the-soul",
-    alt: "Chirila Corina, The Light in the Soul",
+    alt: "The outline of a person in pale blue strokes, a yellow light whirling in the chest and a smaller one in the head. The painting closes the chapter on the evolutionary mindset.",
   },
   {
     from: "Wijck (follower) Alchemist Seated at a Table",
     id: "alchemist",
-    alt: "An alchemist seated at a table",
+    alt: "In a dark, high room a man in a black cap bends over his writing; beside him large open books catch the light, and a globe stands behind them. The painting closes the chapter on doing your very best.",
   },
   {
     from: "A Scholar in his Study by Rembrandt van Rijn 1652",
     id: "scholar",
-    alt: "A scholar in his study by a bright window",
+    alt: "An etching in black and white: a man in a white cap leans on his desk and looks at a disc of light that shines in front of the window. It closes the chapter on formal practice.",
   },
   {
     from: "Wanderer above the Sea of Fog, Caspar David Friedrich",
     id: "wanderer",
-    alt: "A man on a rock above a sea of fog",
+    alt: "Seen from behind, a man in a dark coat stands on a rock with a stick in his hand and looks out over mist, cliffs and far mountains. The painting closes the chapter on micro-awareness.",
   },
   {
     from: "Alerce Milenario or Gran Abuelo - possibly oldest tree in the world unconfirmed estimation of 5484 years located in Alrece Costero National Park. photo by. Cristian Kovadloff / Anadolu Agency / Gettyimages.ru",
     id: "alerce",
-    alt: "A very old alerce tree in a Chilean forest",
+    alt: "A look up from the foot of a huge tree: a broad, furrowed trunk, twisted bare branches and a dark green crown against the sky. The photograph closes the chapter on deep reflection.",
   },
-  { from: "The Sun, 1909 by Edvard Munch", id: "munch-sun", alt: "Edvard Munch, The Sun" },
+  {
+    from: "The Sun, 1909 by Edvard Munch",
+    id: "munch-sun",
+    alt: "A white sun stands over the sea between bare rocks and sends coloured rays across the whole sky. The painting closes the chapter on a healthy lifestyle.",
+  },
 ];
 /** The part-page engraving of the full book stays a part intro, not a figure. */
 export const PART_CAPTION = '"Spiritual Pilgrim", wood engraving.';
+export const PART_PICTURE = {
+  id: "spiritual-pilgrim",
+  alt: "A man in a long red robe kneels where the starry sky meets the earth and puts his head and one hand through it, into a world of clouds, fire and wheels. The picture opens part two, before the practical chapters.",
+};
 
 /** Pictures of the short book that have no words of their own. */
 export const PICTURES_AFTER: Record<string, { id: string; alt: string }> = {
   "Accelerate the Evolution of Consciousness": {
     id: "goal-consciousness",
-    alt: "A meditating figure in a column of light",
+    alt: "A figure of blue-green light sits in meditation, seen from behind, and a golden beam joins its head to a great eye in the night sky. The picture stands with the first of the three goals.",
   },
   "Reduce Unnecessary Suffering": {
     id: "goal-suffering",
-    alt: "Two figures, one passing warmth to the other",
+    alt: "Two figures, one light and one dark, kneel face to face with folded hands; a golden stream joins their hearts and rises into the night. The picture stands with the second of the three goals.",
   },
   "Achieve Complete Lasting Life Happiness": {
     id: "goal-happiness",
-    alt: "A figure with raised arms under flowing light",
+    alt: "A figure stands on a hilltop with arms raised; golden light shines behind it, and green and golden streams rise into the starry sky. The picture stands with the third of the three goals.",
   },
 };
 
@@ -607,6 +621,7 @@ export const JOIN_NEXT = [
   "I follow",
   "Charlie Follows has really good flows, I currently practice",
   "Modula Yoga",
+  "Modular Yoga",
   "Option 1:",
   "Option 2:",
 ];
@@ -651,6 +666,7 @@ export const BREAK_BEFORE: { before: string; bullet: boolean }[] = [
   // Two walls of text over 1200 characters get one paragraph break each.
   { before: "Many spiritual traditions have pointed toward this deeper", bullet: false },
   { before: "This website may contain links", bullet: false },
+  { before: "This book may contain links", bullet: false },
 ];
 
 /** Lines with an icon in front that are a signature, not a list item. */
@@ -667,6 +683,7 @@ export const THINK_AS_ICON = ["Engage in Deep Reflection"];
 // when the count is not met, so no change can spread or get lost unseen.
 
 export interface Change {
+  /** Words of the source; "\n" where a line ends. */
   before: string;
   after: string;
   times?: number;
@@ -729,15 +746,12 @@ export const FULL_SPELLING: Change[] = [
   },
   { before: "to calm and canter your mind", after: "to calm and center your mind" },
   { before: "nourish us or drain us and and how", after: "nourish us or drain us and how" },
+  {
+    before: "L'atomosphere: meteorologie populaire",
+    after: "L'atmosphère: météorologie populaire",
+    note: "title of the book the engraving comes from, as in Picture credits",
+  },
   { before: "Practice Micro- Awareness", after: "Practice Micro-Awareness" },
-];
-
-/** Listed for him, but more than spelling (a word comes or goes): left as the author wrote it. */
-export const NOT_SPELLING: { book: string; is: string; proposed: string }[] = [
-  { book: "full", is: "practical ways how to get there", proposed: "practical ways to get there" },
-  { book: "short", is: "Set daily an intentions.", proposed: "Set daily intentions." },
-  { book: "both", is: "it's rather lifelong journey", proposed: "it's rather a lifelong journey" },
-  { book: "full", is: "Don't play guess game.", proposed: "Don't play a guessing game." },
 ];
 
 const SOCIAL = "or on social media";
@@ -865,7 +879,8 @@ export const FULL_POINTERS: Change[] = [
  * stands under the picture of a living artist or an agency; `SOURCES` is the line of each
  * picture on the page "Picture credits". Author, title and year are taken from the captions
  * and from the illustrator's table (ksiazki/PLANSZE.md); a year stands here only where that
- * table calls it sure. Not the author's words.
+ * table calls it sure, "Public domain" only where the artist died more than seventy years ago.
+ * Not the author's words.
  */
 export const PERMISSION = "Used with permission.";
 export const WITH_PERMISSION = [
@@ -875,27 +890,61 @@ export const WITH_PERMISSION = [
   "alerce",
   "spiritual-pilgrim",
 ];
+const FREE = "Public domain.";
+const EARLIER = "Picture from the earlier edition of this book.";
 export const SOURCES: Record<string, string> = {
+  // short book: who made the three pictures of the goals is a question to the author
+  rishikesh: "Kamil Jan in Rishikesh, India. Photograph, 2024.",
+  "goal-consciousness": `Accelerate the Evolution of Consciousness. ${EARLIER}`,
+  "goal-suffering": `Reduce Unnecessary Suffering. ${EARLIER}`,
+  "goal-happiness": `Achieve Complete Lasting Life Happiness. ${EARLIER}`,
   toronto:
     "Symbolic Peace, sculpture by Mathew Rosenblatt and Liquid PXL, Distillery District, Toronto. Photograph, 2023.",
-  "eternitys-gate": "Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890.",
-  "ancient-of-days":
-    "William Blake, The Ancient of Days, 1794. Digital image courtesy of the William Blake Archive.",
+  "eternitys-gate": `Vincent van Gogh, Sorrowing Old Man (At Eternity's Gate), 1890. ${FREE}`,
+  "ancient-of-days": `William Blake, The Ancient of Days, 1794. ${FREE} Digital image courtesy of the William Blake Archive.`,
   "eye-of-providence": "The Eye of Providence; the caption names William Preston (1742–1818).",
   labyrinth: "The Great Lost Labyrinth of Egypt, engraving.",
-  "jacobs-dream": "William Blake, Jacob's Dream.",
+  "jacobs-dream": `William Blake, Jacob's Dream. ${FREE}`,
   oversoul: `Alex Grey, Oversoul. ${PERMISSION}`,
-  "green-lion":
-    "The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum.",
+  "green-lion": `The Green Lion Devouring the Sun, after Daniel Stolcius von Stolcenberg, Viridarium chymicum. ${FREE}`,
   "the-universe": `Lindsay Manolakos, The Universe, 2014. ${PERMISSION}`,
-  "emblem-21": "Michael Maier, Atalanta Fugiens, Emblem 21, 1617.",
+  "emblem-21": `Michael Maier, Atalanta Fugiens, Emblem 21, 1617. ${FREE}`,
   "spiritual-pilgrim": `Wood engraving, artist unknown, from Camille Flammarion, L'atmosphère: météorologie populaire, 1888, p. 163. Colour version: Gunther Scholl. ${PERMISSION}`,
   "dmt-session": "Kamil Jan leading a session at Festival Wibracje, Poland. Photograph.",
-  "creation-of-adam": "Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512.",
+  "creation-of-adam": `Michelangelo, The Creation of Adam, Sistine Chapel, about 1508–1512. ${FREE}`,
   "light-in-the-soul": `Chirila Corina, The Light in the Soul. ${PERMISSION}`,
-  alchemist: "Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century.",
-  scholar: "Rembrandt van Rijn, A Scholar in His Study, 1652.",
-  wanderer: "Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818.",
+  alchemist: `Follower of Thomas Wijck, An Alchemist Seated at a Table, 17th century. ${FREE}`,
+  scholar: `Rembrandt van Rijn, A Scholar in His Study, 1652. ${FREE}`,
+  wanderer: `Caspar David Friedrich, Wanderer above the Sea of Fog, about 1818. ${FREE}`,
   alerce: `Alerce Milenario (Gran Abuelo), Alerce Costero National Park, Chile. Photograph: Cristian Kovadloff / Anadolu Agency / Getty Images. ${PERMISSION}`,
-  "munch-sun": "Edvard Munch, The Sun, 1909.",
+  "munch-sun": `Edvard Munch, The Sun, 1909. ${FREE}`,
+};
+
+/** The imprint: edition, right, the other edition, address. Not the author's words. */
+const imprint = (edition: string, other: string): string[] => [
+  `${edition} First book edition, December 2026. First published on the MySpiritWay website.`,
+  "© 2026 Kamil Jan. Free to read and to share. · [kamiljan.com](https://kamiljan.com)",
+  other,
+  `Questions, or one-to-one help: [${MAIL}](mailto:${MAIL})`,
+];
+export const EDITION = {
+  date: "2026-12-24",
+  short: {
+    // the second sentence of the short book
+    about:
+      '"The Simplified Practical Spirituality" offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness.',
+    imprint: imprint(
+      "Short edition (²).",
+      `Complete guidebook: [Simplified Practical Spirituality](${FULL_URL})`,
+    ),
+  },
+  full: {
+    // from his letter to the reader
+    about:
+      "This collection is meticulously crafted to provide you with everything you need to know about practical spirituality and the evolution of consciousness.",
+    imprint: imprint(
+      "Complete edition.",
+      `Short version: [Simplified Practical Spirituality²](${SHORT_URL})`,
+    ),
+  },
 };

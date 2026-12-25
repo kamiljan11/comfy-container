@@ -91,18 +91,38 @@
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("slw-")).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));`
   i wdroż. Zmiana reguł cache: podbij `VERSION` w tym pliku (stare cache znikają przy aktywacji).
 
+## Blog: wpis, ktory czeka na swoj dzien (ADR 0021)
+
+- `date` w `src/data/posts.ts` = dzien wyjscia. Do polnocy w Polsce wpisu nie ma: adres 404, brak na liscie, w mapie strony i w czacie. Potem stoi sam, bez deployu. Przesuniecie dnia = zmiana `date` i deploy przed starym dniem.
+- **Zobacz wpis przed dniem** (lokalnie; na stronie nie zobaczy go nikt, takze my):
+
+  ```bash
+  NITRO_PRESET=node-server npx vite build
+  SERVER_TIME=2027-01-14T12:00:00Z PORT=5392 node --import ./e2e/server-clock.mjs .output/server/index.mjs
+  ```
+
+  `PUBLIC_FILMS=<id>,<id>` dodaje filmy, ktore YouTube "juz pokazuje".
+
+- **Ukryty jest tylko na stronie.** Repozytorium jest publiczne, wiec tekst widac na GitHubie od wypchniecia galezi, a obrazki z `public/blog/<slug>/` odpowiadaja pod swoim adresem od deployu.
+- **Akapit z filmem sie nie pokazuje, choc film juz jest:** serwer pyta YouTube najwyzej co 5 minut; w logach Vercel szukaj `[blog] YouTube did not say whether a film is public`. Film na stale publiczny: usun `film` z akapitu, wtedy stoi bez pytania.
+- **Wycofanie wpisu:** `date` na daleki dzien i deploy (adres wraca do 404), albo usuniecie z `POSTS`.
+
 ## Fakty czatu (ADR 0016)
 
 Czat odpowiada tylko z promptu. Fakty sklada `src/server/bot.facts.ts` z danych strony, wiec poprawia sie dane:
 
-- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, tagi, rok i link `writeUp`; `status`, `note`
+- **Projekt:** `src/data/projects.json`. Strona glowna bierze stad nazwe, logo, rok i linki; `status`, `note`
   i `site` widzi tylko czat. Opisy projektow na stronie glownej (czat tez je cytuje) sa w `src/i18n.ts` pod `id` projektu.
   Po sprawdzeniu wpisu ustaw `checked` na dzis, skrypt nizej liczy tez wiek projektow.
   `year` konczy sie na `now` tylko przy `active`. Wpis z `fixedWording` ma zdanie uzgodnione z wlascicielem: nie zmieniaj
   bez niego.
-- **Nowy projekt na stronie glownej:** wpis w `projects.json` z `onHome`, `logo` i `tags`, jego `id` w `HomeProjectId`
-  (`src/data/projects.ts`), opis EN i PL w `src/i18n.ts` pod tym `id` (inaczej nie przejdzie `tsc`) i wzorzec w `MARK`
-  (`bot.prompt.test.ts`). Projekt tylko dla czatu: sam wpis z `onHome: false`.
+- **Nowy projekt na stronie glownej:** wpis w `projects.json` z `home: "system"` (firmowy, potrzebuje `logo` i
+  `caseStudy`) albo `home: "tool"` (publiczne narzedzie), jego `id` w `SystemId` lub `ToolId` (`projects.ts`) i tekst
+  w `src/i18n.ts` › `projects` po polsku i angielsku. Narzedzie ma tez obrazek 960x540 w `public/work/`, osobny na jezyk (`-pl.webp`, `-en.webp`), i opis w
+  `src/content/homeWork.ts`. Pilnuja tego `HomeWork.test.ts` i `bot.prompt.test.ts`. Projekt tylko dla czatu: `home: null`.
+  Zmienia sie wtedy liczba projektow, a stoi ona slowami w `homeWork.ts`: `title`, `lead` i `tools.note` (osiem, cztery,
+  trzy; PL i EN), oraz w tescie "shows four systems and four tools" w `HomeWork.test.ts` i w `home-flow.spec.ts`
+  (cztery obrazki). System bez `logo` zatrzymuje testy i strone bledem z jego `id`.
 - **Role, doswiadczenie, jezyki:** `src/data/cv.ts`. Po zmianie `openTo` popraw tez pierwsza gotowa odpowiedz
   w `src/lib/chatTexts.ts` (PL i EN); czerwony `chatTexts.test.ts` poda, czego brakuje.
 - **Fakt, ktorego nie ma nigdzie indziej:** `src/data/chatFacts.json`. Porownaj ze zrodlem z pola `source`, popraw `text`
@@ -224,6 +244,10 @@ node scripts/share-images.mjs https://kamiljan.com
 ```
 
 Nowa strona z wlasnym obrazkiem: wpis w `SHARE_PAGES` (`scripts/share-images.mjs`), `image: "https://kamiljan.com/og/<plik>.png"` w jej `pageMeta(...)`, wiersz w tescie `e2e/og-meta.spec.ts` ("pages shared on LinkedIn show a screenshot of themselves").
+
+Tylko czesc obrazkow: drugi argument, np. `node scripts/share-images.mjs http://localhost:5392 uslugi` (pliki z "uslugi" w nazwie). Uslugi i obszary: `public/og/uslugi-<slug>.jpg`, `public/og/obszary-<slug>.jpg`.
+
+Mapa slowniczka dla wyszukiwarek: po dodaniu lub usunieciu hasla `node scripts/slowniczek-sitemap.mjs` (pilnuje tego `src/data/sitemapXml.test.ts`).
 
 Slowniczek ma karty, nie zrzuty: `public/og/slowniczek/<slug>.jpg` + `index.jpg`, rysowane z JSON hasel przez `scripts/slowniczek-og.mjs` (Playwright; czcionki Newsreader i Inter z Google Fonts, wiec potrzebny internet, bez niego skrypt sie zatrzymuje). Po dodaniu albo zmianie hasla:
 

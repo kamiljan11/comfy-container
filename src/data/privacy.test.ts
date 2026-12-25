@@ -66,6 +66,17 @@ describe("privacy policy", () => {
     expect(text("pl")).toContain("w pamięci do 24 godzin");
   });
 
+  it("says that the reader of the books keeps the place, the look and a copy, as it does", () => {
+    expect(src("../lib/reader/storage.ts")).toContain("localStorage.setItem");
+    expect(src("../lib/reader/held.ts")).toContain("caches.open");
+    expect(text("pl")).toContain(
+      "miejsce, w którym kończysz, wybrany wygląd tekstu i kopię książki",
+    );
+    expect(text("en")).toContain(
+      "the place where you stop, the look of the text you chose and a copy",
+    );
+  });
+
   it("says there is no analytics, and the root layout loads none", () => {
     expect(src("../routes/__root.tsx")).not.toMatch(
       /googletagmanager|gtag\(|clarity\.ms|plausible/,

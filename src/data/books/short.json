@@ -2,14 +2,22 @@
   "key": "short",
   "title": "Simplified Practical Spirituality²",
   "edition": "The Short Version",
+  "about": "“The Simplified Practical Spirituality” offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness.",
+  "date": "2026-12-24",
+  "imprint": [
+    "Short edition (²). First book edition, December 2026. First published on the MySpiritWay website.",
+    "© 2026 Kamil Jan. Free to read and to share. · [kamiljan.com](https://kamiljan.com)",
+    "Complete guidebook: [Simplified Practical Spirituality](https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf)",
+    "Questions, or one-to-one help: [hello@kamiljan.com](mailto:hello@kamiljan.com)"
+  ],
   "front": [
     {
       "kind": "p",
-      "text": "I'm Kamil Jan, a teacher of practical spirituality, sharing universal insights from 12 years of exploring spiritual, religious, and philosophical traditions."
+      "text": "I’m Kamil Jan, a teacher of practical spirituality, sharing universal insights from 12 years of exploring spiritual, religious, and philosophical traditions."
     },
     {
       "kind": "p",
-      "text": "\"The Simplified Practical Spirituality\" offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness."
+      "text": "“The Simplified Practical Spirituality” offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness."
     },
     {
       "kind": "p",
@@ -17,11 +25,15 @@
     },
     {
       "kind": "p",
-      "text": "Below, you'll find a summary of The Simplified Practical Spirituality."
+      "text": "Below, you’ll find a summary of The Simplified Practical Spirituality."
     },
     {
       "kind": "p",
-      "text": "Whenever you feel inspired, you can click the button at the end of each section to access its full corresponding chapter."
+      "text": "Whenever you feel inspired, you can follow the link at the end of each section to access its full corresponding chapter."
+    },
+    {
+      "kind": "p",
+      "text": "When you see [[think]], pause reading for a moment and think deeply, open up for answers that may arise."
     },
     {
       "kind": "p",
@@ -35,8 +47,9 @@
     {
       "kind": "figure",
       "id": "rishikesh",
-      "alt": "Kamil Jan on a path above a river in Rishikesh",
-      "caption": "Rishikesh India, 2024"
+      "alt": "Kamil Jan, a backpack on his shoulders, walks smiling towards the camera on a dusty road above a river between green hills. The photograph follows his words of welcome.",
+      "caption": "Rishikesh, India, 2024",
+      "source": "Kamil Jan in Rishikesh, India. Photograph, 2024."
     },
     {
       "kind": "h",
@@ -55,11 +68,12 @@
     {
       "kind": "figure",
       "id": "goal-consciousness",
-      "alt": "A meditating figure in a column of light"
+      "alt": "A figure of blue-green light sits in meditation, seen from behind, and a golden beam joins its head to a great eye in the night sky. The picture stands with the first of the three goals.",
+      "source": "Accelerate the Evolution of Consciousness. Picture from the earlier edition of this book."
     },
     {
       "kind": "p",
-      "text": "Begin to see life through a more awakened lens. As your consciousness evolves, you'll experience a deeper clarity, expanded awareness, and a more complete sense of reality itself."
+      "text": "Begin to see life through a more awakened lens. As your consciousness evolves, you’ll experience a deeper clarity, expanded awareness, and a more complete sense of reality itself."
     },
     {
       "kind": "h",
@@ -69,7 +83,8 @@
     {
       "kind": "figure",
       "id": "goal-suffering",
-      "alt": "Two figures, one passing warmth to the other"
+      "alt": "Two figures, one light and one dark, kneel face to face with folded hands; a golden stream joins their hearts and rises into the night. The picture stands with the second of the three goals.",
+      "source": "Reduce Unnecessary Suffering. Picture from the earlier edition of this book."
     },
     {
       "kind": "p",
@@ -83,11 +98,12 @@
     {
       "kind": "figure",
       "id": "goal-happiness",
-      "alt": "A figure with raised arms under flowing light"
+      "alt": "A figure stands on a hilltop with arms raised; golden light shines behind it, and green and golden streams rise into the starry sky. The picture stands with the third of the three goals.",
+      "source": "Achieve Complete Lasting Life Happiness. Picture from the earlier edition of this book."
     },
     {
       "kind": "p",
-      "text": "Discover what truly matters to you. As you bring awareness to neglected areas of your life, you begin to experience a deeper satisfaction—one that doesn't fade, because it comes from within."
+      "text": "Discover what truly matters to you. As you bring awareness to neglected areas of your life, you begin to experience a deeper satisfaction—one that doesn’t fade, because it comes from within."
     },
     {
       "kind": "h",
@@ -123,7 +139,7 @@
         },
         {
           "kind": "p",
-          "text": "We often think we're separate, isolated selves — trying to control a world that's always changing. But that's not the full truth. Beneath our thoughts, identities, and stories, we're part of something deeper — an evolving, intelligent, and interconnected unity. To forget this is what many wisdom traditions call \"spiritual ignorance\"—and it quietly fuels much of the suffering we carry."
+          "text": "We often think we’re separate, isolated selves — trying to control a world that’s always changing. But that’s not the full truth. Beneath our thoughts, identities, and stories, we’re part of something deeper — an evolving, intelligent, and interconnected unity. To forget this is what many wisdom traditions call “spiritual ignorance”—and it quietly fuels much of the suffering we carry."
         },
         {
           "kind": "p",
@@ -131,7 +147,7 @@
         },
         {
           "kind": "p",
-          "text": "The good news is: once we begin to see this more clearly, everything starts to shift. Not instantly, but gradually — through awareness, and through practices that reconnect us to what's real."
+          "text": "The good news is: once we begin to see this more clearly, everything starts to shift. Not instantly, but gradually — through awareness, and through practices that reconnect us to what’s real."
         },
         {
           "kind": "idea",
@@ -176,7 +192,7 @@
         },
         {
           "kind": "p",
-          "text": "These questions don't have to be answered perfectly. Just exploring them with honesty can begin to shift how we relate to suffering."
+          "text": "These questions don’t have to be answered perfectly. Just exploring them with honesty can begin to shift how we relate to suffering."
         },
         {
           "kind": "list",
@@ -190,13 +206,13 @@
               "text": "Suffering is the pain that comes from forgetting our deeper nature beyond ego and identity."
             },
             {
-              "text": "Suffering is what arises when we cling to what's passing or fear what's changing."
+              "text": "Suffering is what arises when we cling to what’s passing or fear what’s changing."
             },
             {
               "text": "Suffering is a signal — inviting us to look deeper and grow in understanding."
             },
             {
-              "text": "Suffering isn't just about what happens to us — it's about how we relate to what happens."
+              "text": "Suffering isn’t just about what happens to us — it’s about how we relate to what happens."
             },
             {
               "text": "Suffering can be a doorway to spiritual transformation."
@@ -209,7 +225,7 @@
         },
         {
           "kind": "link",
-          "text": "Read the full chapter → (Read about different dimensions of suffering in greater details)",
+          "text": "Read the full chapter → (Read about different dimensions of suffering in greater detail)",
           "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
           "to": "what-is-the-essence-of-suffering"
         }
@@ -281,7 +297,7 @@
         },
         {
           "kind": "p",
-          "text": "We don't need to wait for a perfect moment. We need to realise that the path is already unfolding, and what shifts is our ability to notice it."
+          "text": "We don’t need to wait for a perfect moment. We need to realise that the path is already unfolding, and what shifts is our ability to notice it."
         },
         {
           "kind": "p",
@@ -299,7 +315,7 @@
               "text": "[[think]] What gives my life meaning — and am I connected to it in daily experience?"
             },
             {
-              "text": "[[think]] Do I ever feel pulled toward something deeper, even if I can't name it?"
+              "text": "[[think]] Do I ever feel pulled toward something deeper, even if I can’t name it?"
             },
             {
               "text": "[[think]] In what moments do I feel most awake, most connected, most myself?"
@@ -311,7 +327,7 @@
         },
         {
           "kind": "p",
-          "text": "These questions aren't meant to be answered perfectly. They're invitations into something deeper."
+          "text": "These questions aren’t meant to be answered perfectly. They’re invitations into something deeper."
         },
         {
           "kind": "list",
@@ -371,7 +387,7 @@
           "kind": "idea",
           "title": "Key Idea:",
           "text": [
-            "Consciousness is not just a product of the brain — it's the deeper field in which all experience appears. It is both the mystery we live within and the essence of who we truly are."
+            "Consciousness is not just a product of the brain — it’s the deeper field in which all experience appears. It is both the mystery we live within and the essence of who we truly are."
           ]
         },
         {
@@ -381,7 +397,7 @@
         },
         {
           "kind": "p",
-          "text": "Consciousness doesn't need to be created or achieved. It is already here, quietly present behind every experience. What helps us access this presence is the simple act of slowing down, becoming still, and paying attention."
+          "text": "Consciousness doesn’t need to be created or achieved. It is already here, quietly present behind every experience. What helps us access this presence is the simple act of slowing down, becoming still, and paying attention."
         },
         {
           "kind": "p",
@@ -415,7 +431,7 @@
               "text": "[[think]] Can I feel the presence behind my emotions, even as they rise and fall?"
             },
             {
-              "text": "[[think]] What remains when I'm not caught in labels, stories, or roles?"
+              "text": "[[think]] What remains when I’m not caught in labels, stories, or roles?"
             },
             {
               "text": "[[think]] Is there something in me that has always been here — through every age, every change?"
@@ -427,7 +443,7 @@
         },
         {
           "kind": "p",
-          "text": "These questions aren't puzzles to solve. They are reflections that help you recognize your true nature."
+          "text": "These questions aren’t puzzles to solve. They are reflections that help you recognize your true nature."
         },
         {
           "kind": "list",
@@ -438,7 +454,7 @@
               "text": "Consciousness is the awareness, the canvas in which all thoughts, feelings, and sensations appear."
             },
             {
-              "text": "Consciousness is not something we \"have\" — it's what we are at the most essential level."
+              "text": "Consciousness is not something we “have” — it’s what we are at the most essential level."
             },
             {
               "text": "Consciousness is the witnessing presence behind the stream of experience."
@@ -453,7 +469,7 @@
         },
         {
           "kind": "closing",
-          "text": "In the end, consciousness is not something distant or abstract — it's what's most immediate and intimate. As we begin to rest in this space, a quiet shift occurs: life feels more alive, and we begin to experience reality and ourselves more directly, with less chaos and more clarity."
+          "text": "In the end, consciousness is not something distant or abstract — it’s what’s most immediate and intimate. As we begin to rest in this space, a quiet shift occurs: life feels more alive, and we begin to experience reality and ourselves more directly, with less chaos and more clarity."
         },
         {
           "kind": "link",
@@ -485,7 +501,7 @@
         },
         {
           "kind": "p",
-          "text": "This evolution isn't just about gaining knowledge. It's about seeing through illusion — especially the illusion of separation. As consciousness matures, we begin to sense the underlying unity of all things. We recognize that we are not isolated fragments, but living expressions of a greater wholeness."
+          "text": "This evolution isn’t just about gaining knowledge. It’s about seeing through illusion — especially the illusion of separation. As consciousness matures, we begin to sense the underlying unity of all things. We recognize that we are not isolated fragments, but living expressions of a greater wholeness."
         },
         {
           "kind": "p",
@@ -499,7 +515,7 @@
           "kind": "idea",
           "title": "Key Idea:",
           "text": [
-            "The evolution of consciousness is the journey from separation to connection, from confusion to clarity, from illusion to truth. It's both personal and universal — a process of remembering our shared source while becoming fully ourselves."
+            "The evolution of consciousness is the journey from separation to connection, from confusion to clarity, from illusion to truth. It’s both personal and universal — a process of remembering our shared source while becoming fully ourselves."
           ]
         },
         {
@@ -565,7 +581,7 @@
         },
         {
           "kind": "closing",
-          "text": "In the end, the evolution of consciousness is not a destination — it's an invitation. To live more awake. To love more freely. And to remember, again and again, that who you are is not separate from the whole."
+          "text": "In the end, the evolution of consciousness is not a destination — it’s an invitation. To live more awake. To love more freely. And to remember, again and again, that who you are is not separate from the whole."
         },
         {
           "kind": "link",
@@ -585,7 +601,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "The evolution of consciousness isn't a fixed or linear path — but it often unfolds in recognizable patterns."
+          "text": "The evolution of consciousness isn’t a fixed or linear path — but it often unfolds in recognizable patterns."
         },
         {
           "kind": "p",
@@ -593,7 +609,7 @@
         },
         {
           "kind": "p",
-          "text": "In the beginning, we're often caught in fear, material struggle, and egoic patterns. But as awareness deepens, new questions emerge — about meaning, identity, and what's truly real. The path isn't always easy; it asks us to face inner shadows and conditioned beliefs. Yet with each step, space opens for greater truth, freedom, and authenticity."
+          "text": "In the beginning, we’re often caught in fear, material struggle, and egoic patterns. But as awareness deepens, new questions emerge — about meaning, identity, and what’s truly real. The path isn’t always easy; it asks us to face inner shadows and conditioned beliefs. Yet with each step, space opens for greater truth, freedom, and authenticity."
         },
         {
           "kind": "p",
@@ -601,7 +617,7 @@
         },
         {
           "kind": "p",
-          "text": "This unfolding doesn't look the same for everyone. But across traditions and lives, a shared movement appears: we grow from ego to essence, from fragmentation to unity, from isolation to belonging."
+          "text": "This unfolding doesn’t look the same for everyone. But across traditions and lives, a shared movement appears: we grow from ego to essence, from fragmentation to unity, from isolation to belonging."
         },
         {
           "kind": "idea",
@@ -629,7 +645,7 @@
         },
         {
           "kind": "p",
-          "text": "This journey grows brighter as you focus on the step you're living right now. Presence and acceptance create the foundation for authentic growth."
+          "text": "This journey grows brighter as you focus on the step you’re living right now. Presence and acceptance create the foundation for authentic growth."
         },
         {
           "kind": "list",
@@ -649,7 +665,7 @@
               "text": "[[think]] What kind of world might I help shape by growing into higher awareness?"
             },
             {
-              "text": "[[think]] Am I willing to meet myself with honesty and compassion, wherever I am or hold to what's old and bringing suffering?"
+              "text": "[[think]] Am I willing to meet myself with honesty and compassion, wherever I am, or do I hold on to what’s old and brings suffering?"
             }
           ]
         },
@@ -677,7 +693,7 @@
         },
         {
           "kind": "closing",
-          "text": "In the end this model is a simplified introduction. The full richness of this path can be found in deeper explorations from spiritual traditions, psychological frameworks, and wisdom lineages across cultures. Many share a common theme: the movement from fragmentation to wholeness, from ego to essence."
+          "text": "In the end, this model is a simplified introduction. The full richness of this path can be found in deeper explorations from spiritual traditions, psychological frameworks, and wisdom lineages across cultures. Many share a common theme: the movement from fragmentation to wholeness, from ego to essence."
         },
         {
           "kind": "link",
@@ -705,13 +721,13 @@
         },
         {
           "kind": "p",
-          "text": "Yet these moments aren't meant to be chased or clung to. The real transformation comes through integration — learning to unpack and apply the insights into daily life. When honored and reflected on, peak experiences become seeds of awakening."
+          "text": "Yet these moments aren’t meant to be chased or clung to. The real transformation comes through integration — learning to unpack and apply the insights into daily life. When honored and reflected on, peak experiences become seeds of awakening."
         },
         {
           "kind": "idea",
           "title": "Key Idea:",
           "text": [
-            "Peak experiences are not the final goal, but invitations. They reveal what's possible — and can open the door to lasting transformation if we take the time to integrate what they show us."
+            "Peak experiences are not the final goal, but invitations. They reveal what’s possible — and can open the door to lasting transformation if we take the time to integrate what they show us."
           ]
         },
         {
@@ -733,7 +749,7 @@
           "title": "Reflection:",
           "items": [
             {
-              "text": "[[think]] Have I ever had a moment that felt deeply /profoundly alive, peaceful, or connected — even briefly?"
+              "text": "[[think]] Have I ever had a moment that felt deeply/profoundly alive, peaceful, or connected — even briefly?"
             },
             {
               "text": "[[think]] What message or insight did it offer me — and have I honored it in my life?"
@@ -742,7 +758,7 @@
               "text": "[[think]] How might I prepare myself — not to force such moments, but to welcome them?"
             },
             {
-              "text": "[[think]] Am I willing to live from the truth I've glimpsed, even when the feeling fades?"
+              "text": "[[think]] Am I willing to live from the truth I’ve glimpsed, even when the feeling fades?"
             }
           ]
         },
@@ -790,11 +806,11 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "There's one thing we can count on in life: change. Relationships shift, success can fade, health declines, and even our roles and beliefs evolve. When our happiness depends on things that can be lost, suffering often follows."
+          "text": "There’s one thing we can count on in life: change. Relationships shift, success can fade, health declines, and even our roles and beliefs evolve. When our happiness depends on things that can be lost, suffering often follows."
         },
         {
           "kind": "p",
-          "text": "But as we've explored before, beneath all the surface change, something more stable is quietly unfolding — consciousness itself."
+          "text": "But as we’ve explored before, beneath all the surface change, something more stable is quietly unfolding — consciousness itself."
         },
         {
           "kind": "p",
@@ -806,11 +822,11 @@
         },
         {
           "kind": "p",
-          "text": "Even if we don't fully understand what consciousness is — whether we call it awareness, soul, or something deeper — dedicating your focus into it's growth transforms how we live. It opens the possibility of nurturing something beyond the material."
+          "text": "Even if we don’t fully understand what consciousness is — whether we call it awareness, soul, or something deeper — dedicating your focus into its growth transforms how we live. It opens the possibility of nurturing something beyond the material."
         },
         {
           "kind": "p",
-          "text": "And it's not just personal. As each of us evolves, we support a larger shift — toward a more conscious, compassionate world. In uncertain times, the evolution of consciousness gives us something steady to stand on, and a way to serve something greater than ourselves."
+          "text": "And it’s not just personal. As each of us evolves, we support a larger shift — toward a more conscious, compassionate world. In uncertain times, the evolution of consciousness gives us something steady to stand on, and a way to serve something greater than ourselves."
         },
         {
           "kind": "idea",
@@ -826,7 +842,7 @@
         },
         {
           "kind": "p",
-          "text": "Choosing to support the evolution of consciousness doesn't mean abandoning everyday life — it means approaching it with more depth and care. We can still build, love, create, and engage — but now with the awareness that these experiences are temporary expressions, not ultimate sources of self-worth and happiness."
+          "text": "Choosing to support the evolution of consciousness doesn’t mean abandoning everyday life — it means approaching it with more depth and care. We can still build, love, create, and engage — but now with the awareness that these experiences are temporary expressions, not ultimate sources of self-worth and happiness."
         },
         {
           "kind": "p",
@@ -875,7 +891,7 @@
         },
         {
           "kind": "closing",
-          "text": "In the end, placing consciousness at the center of your life doesn't mean losing the world — it means rediscovering it. You stop grasping for permanence in impermanent things and begin living from what has always been here: the quiet clarity of being."
+          "text": "In the end, placing consciousness at the center of your life doesn’t mean losing the world — it means rediscovering it. You stop grasping for permanence in impermanent things and begin living from what has always been here: the quiet clarity of being."
         },
         {
           "kind": "link",
@@ -899,11 +915,11 @@
         },
         {
           "kind": "p",
-          "text": "Often, we pursue these things without thinking too much about it. It's natural to move toward what feels good and away from what hurts. But over time, many of us begin to notice a pattern: even when we get what we want, the feeling doesn't always last. Joy fades. Success becomes routine. Relationships shift. And before long, we find ourselves searching again."
+          "text": "Often, we pursue these things without thinking too much about it. It’s natural to move toward what feels good and away from what hurts. But over time, many of us begin to notice a pattern: even when we get what we want, the feeling doesn’t always last. Joy fades. Success becomes routine. Relationships shift. And before long, we find ourselves searching again."
         },
         {
           "kind": "p",
-          "text": "That's when a deeper kind of happiness begins to matter."
+          "text": "That’s when a deeper kind of happiness begins to matter."
         },
         {
           "kind": "p",
@@ -911,29 +927,29 @@
         },
         {
           "kind": "p",
-          "text": "It's not a peak moment or a perfect life. It's a steady feeling within — a sense of calm, clarity, and presence — that stays, even when life becomes uncertain or difficult."
+          "text": "It’s not a peak moment or a perfect life. It’s a steady feeling within — a sense of calm, clarity, and presence — that stays, even when life becomes uncertain or difficult."
         },
         {
           "kind": "p",
-          "text": "You might feel it when you wake up and there's no rush of anxiety. When you enjoy something simple and don't feel like you need more. When challenges arise, but you're still able to stay grounded. It's a quiet strength — not flashy or dramatic — but deeply real."
+          "text": "You might feel it when you wake up and there’s no rush of anxiety. When you enjoy something simple and don’t feel like you need more. When challenges arise, but you’re still able to stay grounded. It’s a quiet strength — not flashy or dramatic — but deeply real."
         },
         {
           "kind": "p",
-          "text": "This kind of happiness doesn't rely on constant achievements or outside success. It grows from being present, living truthfully, and treating yourself and others with care. Over time, your mind becomes clearer, your body more at ease, and your responses more steady and wise."
+          "text": "This kind of happiness doesn’t rely on constant achievements or outside success. It grows from being present, living truthfully, and treating yourself and others with care. Over time, your mind becomes clearer, your body more at ease, and your responses more steady and wise."
         },
         {
           "kind": "p",
-          "text": "Spiritual traditions speak of this state in many ways — Samādhi, Nirvana, Moksha, Enlightenment — all pointing to a deep, lasting peace. But what truly matters is this: such steady happiness is possible. It's not reserved for a few. It's not something we have to chase. It unfolds naturally when we live more consciously."
+          "text": "Spiritual traditions speak of this state in many ways — Samādhi, Nirvana, Moksha, Enlightenment — all pointing to a deep, lasting peace. But what truly matters is this: such steady happiness is possible. It’s not reserved for a few. It’s not something we have to chase. It unfolds naturally when we live more consciously."
         },
         {
           "kind": "p",
-          "text": "This isn't about escaping the world. It's about meeting life fully — the beauty and the mess — while staying connected to something deeper than the ups and downs."
+          "text": "This isn’t about escaping the world. It’s about meeting life fully — the beauty and the mess — while staying connected to something deeper than the ups and downs."
         },
         {
           "kind": "idea",
           "title": "Key Idea:",
           "text": [
-            "Complete lasting happiness isn't something we get from the outside. It grows from how we live — with presence, care, and inner alignment. The more we live from our truth, the more happiness becomes something steady and real."
+            "Complete lasting happiness isn’t something we get from the outside. It grows from how we live — with presence, care, and inner alignment. The more we live from our truth, the more happiness becomes something steady and real."
           ]
         },
         {
@@ -947,7 +963,7 @@
         },
         {
           "kind": "p",
-          "text": "Happiness doesn't arrive all at once. It unfolds over time as we live with more awareness, respond more honestly, and stop avoiding what's hard. This kind of joy is not separate from real life. It grows through it."
+          "text": "Happiness doesn’t arrive all at once. It unfolds over time as we live with more awareness, respond more honestly, and stop avoiding what’s hard. This kind of joy is not separate from real life. It grows through it."
         },
         {
           "kind": "list",
@@ -964,7 +980,7 @@
               "text": "[[think]] What would it look like to bring more conscious attention to each area of my life?"
             },
             {
-              "text": "[[think]] What does \"true happiness\" mean to me — and how might I live from that meaning today?"
+              "text": "[[think]] What does “true happiness” mean to me — and how might I live from that meaning today?"
             },
             {
               "text": "[[think]] How would my life look if I focused more on inner steadiness than on outside success?"
@@ -989,7 +1005,7 @@
               "text": "The lived expression of inner clarity, compassion, and presence"
             },
             {
-              "text": "A happiness that's not separate from spiritual depth — but lived through daily life"
+              "text": "A happiness that’s not separate from spiritual depth — but lived through daily life"
             },
             {
               "text": "A life where happiness is no longer chased, but naturally arises from wholeness"
@@ -998,11 +1014,11 @@
         },
         {
           "kind": "closing",
-          "text": "In the end the complete happiness is not a peak to reach — it's a way of being. As we live more from who we truly are, happiness stops being something to chase. It becomes the very ground we walk on."
+          "text": "In the end, the complete happiness is not a peak to reach — it’s a way of being. As we live more from who we truly are, happiness stops being something to chase. It becomes the very ground we walk on."
         },
         {
           "kind": "link",
-          "text": "Read the full chapter → (Try exercise which will help you to reflect on satisfaction across 12 areas of life)",
+          "text": "Read the full chapter → (Try an exercise which will help you to reflect on satisfaction across 12 areas of life)",
           "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
           "to": "what-is-the-complete-lasting-life-happiness"
         }
@@ -1063,7 +1079,7 @@
           "kind": "idea",
           "title": "Key Idea:",
           "text": [
-            "Spirituality is not something separate from life — it's how we live each moment.",
+            "Spirituality is not something separate from life — it’s how we live each moment.",
             "Practical spirituality means applying insight with clarity, presence, and integrity in everyday situations."
           ]
         },
@@ -1104,7 +1120,7 @@
         },
         {
           "kind": "closing",
-          "text": "In the end, practical spirituality is the how-to of inner growth. It's the art of walking your talk, of letting awareness touch everything you do, until your whole life becomes the path."
+          "text": "In the end, practical spirituality is the how-to of inner growth. It’s the art of walking your talk, of letting awareness touch everything you do, until your whole life becomes the path."
         },
         {
           "kind": "link",
@@ -1160,11 +1176,11 @@
             },
             {
               "head": "Develop Conscious Healthy Lifestyle:",
-              "text": "Support your spiritual path through healthy way of living, and elimination of negative habits."
+              "text": "Support your spiritual path through a healthy way of living, and elimination of negative habits."
             },
             {
               "head": "Tune Into the Subtle:",
-              "text": "Actively engage in myriad of different approaches, and that can help you to tune more easily into spiritual in daily life."
+              "text": "Actively engage in a myriad of different approaches, and that can help you to tune more easily into the spiritual in daily life."
             }
           ]
         },
@@ -1202,7 +1218,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "Below you can find complete list of Activation Sessions. Each one supports key aspects of the evolutionary journey and fills in potential gaps in the system with dedicated methods."
+          "text": "Below you can find the complete list of Activation Sessions. Each one supports key aspects of the evolutionary journey and fills in potential gaps in the system with dedicated methods."
         },
         {
           "kind": "h",
@@ -1217,6 +1233,15 @@
             {
               "kind": "p",
               "text": "Powerful practice inspired by the complete 8 Limbs of Yoga. It accelerates inner evolution, fosters spontaneous insight, and helps you experience a deeper reference point."
+            },
+            {
+              "kind": "idea",
+              "tone": "warning",
+              "title": "Before you practise strong breathing",
+              "text": [
+                "Fast, deep breathing and holding your breath can make you dizzy, and sometimes people faint. Sit or lie down in a safe place. Never do it in or near water, or while driving.",
+                "If you are pregnant, or if you have heart disease, high blood pressure or epilepsy, or have ever had a stroke or a psychosis, do not practise it unless your doctor agrees. If you feel unwell, stop and let your breath return to normal."
+              ]
             }
           ],
           "links": [
@@ -1271,7 +1296,7 @@
           "blocks": [
             {
               "kind": "p",
-              "text": "Develop no excuses workout. For example like no-equipment home workout, calisthenics, dance or any other type of active movement. Think holistically to develop strength, bone density and cardiovascular health."
+              "text": "Develop a no-excuses workout. For example, a no-equipment home workout, calisthenics, dance or any other type of active movement. Think holistically to develop strength, bone density and cardiovascular health."
             }
           ],
           "links": [
@@ -1290,6 +1315,14 @@
             {
               "kind": "p",
               "text": "Integration of fragmented parts of the self. Ideal for shadow work, trauma processing, and creating a vision of inner wholeness and a beautiful future."
+            },
+            {
+              "kind": "idea",
+              "tone": "warning",
+              "title": "If old pain comes up",
+              "text": [
+                "This session does not replace therapy or medical treatment. If you live with trauma, depression or another mental illness, talk to your doctor or therapist before you begin, and do not stop your medicines on your own. If it becomes too much, stop and ask for help."
+              ]
             }
           ],
           "links": [
@@ -1307,7 +1340,7 @@
           "blocks": [
             {
               "kind": "p",
-              "text": "Learn to feel, transform, and flow with subtle energy. Develop sensitivity to energy fields to invite balance and help you to deepen sacred sense of oneness with life."
+              "text": "Learn to feel, transform, and flow with subtle energy. Develop sensitivity to energy fields to invite balance and help you to deepen a sacred sense of oneness with life."
             }
           ],
           "links": [
@@ -1317,6 +1350,12 @@
               "href": "https://www.youtube.com/watch?v=hNC0Y9-YDG4"
             }
           ]
+        },
+        {
+          "kind": "link",
+          "text": "Read this chapter in the complete guidebook",
+          "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
+          "to": "activation-sessions"
         }
       ],
       "plate": "activation"
@@ -1343,7 +1382,7 @@
         },
         {
           "kind": "p",
-          "text": "Cultivating the Evolutionary Mindset is about active engagement in overriding current mindset automatic responses. Remember the characteristics and ways to practice and apply them actively."
+          "text": "Cultivating the Evolutionary Mindset is about active engagement in overriding your current mindset’s automatic responses. Remember the characteristics and ways to practice and apply them actively."
         },
         {
           "kind": "list",
@@ -1351,7 +1390,7 @@
           "items": [
             {
               "head": "Question your assumptions.",
-              "text": "Ask: \"What if I'm seeing this through a limited lens?\""
+              "text": "Ask: “What if I’m seeing this through a limited lens?”"
             },
             {
               "head": "Stay curious.",
@@ -1447,17 +1486,17 @@
               "text": "[[think]] How often do I pause and reflect before reacting?"
             },
             {
-              "text": "[[think]] What would it mean to stay open and grounded, even when I don't have clear answers?"
+              "text": "[[think]] What would it mean to stay open and grounded, even when I don’t have clear answers?"
             }
           ]
         },
         {
           "kind": "p",
-          "text": "The fact that you're exploring this path already shows something important: you're actively seeking. That alone reflects the mindset of growth and curiosity. You're already on the path of conscious evolution."
+          "text": "The fact that you’re exploring this path already shows something important: you’re actively seeking. That alone reflects the mindset of growth and curiosity. You’re already on the path of conscious evolution."
         },
         {
           "kind": "link",
-          "text": "Read the full chapter → (Learn about each characteristic and ways to develop it in greater details)",
+          "text": "Read the full chapter → (Learn about each characteristic and ways to develop it in greater detail)",
           "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
           "to": "the-evolutionary-mindset"
         }
@@ -1473,15 +1512,15 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "This principle is simple, but deeply transformative. It means showing up with your full attention, care, and effort — no matter the situation. You don't need to be perfect. You just need to be honest with yourself, and give what you can, as fully as you can."
+          "text": "This principle is simple, but deeply transformative. It means showing up with your full attention, care, and effort — no matter the situation. You don’t need to be perfect. You just need to be honest with yourself, and give what you can, as fully as you can."
         },
         {
           "kind": "p",
-          "text": "Over time, this way of living begins to shape who you are. The more often you try your best, the more naturally highly vibrational qualities will begin to appear in the way you speak, act, react, make choices. Moreover, you will create a positive self-improvement loop that helps you make progress in any area where you apply this principle."
+          "text": "Over time, this way of living begins to shape who you are. The more often you try your best, the more naturally highly vibrational qualities will begin to appear in the way you speak, act, react, and make choices. Moreover, you will create a positive self-improvement loop that helps you make progress in any area where you apply this principle."
         },
         {
           "kind": "p",
-          "text": "Your best won't look the same every day — and that's okay. What matters is that you stay in touch with the part of you that wants to grow, that wants to care, that wants to live in a way that feels true."
+          "text": "Your best won’t look the same every day — and that’s okay. What matters is that you stay in touch with the part of you that wants to grow, that wants to care, that wants to live in a way that feels true."
         },
         {
           "kind": "h",
@@ -1493,24 +1532,24 @@
           "role": "plain",
           "items": [
             {
-              "head": "Set daily an intentions.",
-              "text": "Each morning promise to yourself: \"Today I'll give my full presence and will try my very best\""
+              "head": "Set daily intentions.",
+              "text": "Each morning promise yourself: “Today I’ll give my full presence and will try my very best”"
             },
             {
               "head": "Use gentle reminders.",
-              "text": "Be creative and find the ways that can help you pause, connect and remind about your morning intention."
+              "text": "Be creative and find the ways that can help you pause, connect and remind you of your morning intention."
             },
             {
               "head": "Take a breath before reacting.",
-              "text": "A short pause can open up more conscious choices. It's practical to connect it with deep breath, as it impacts your biology."
+              "text": "A short pause can open up more conscious choices. It’s practical to connect it with deep breath, as it impacts your biology."
             },
             {
               "head": "Reflect in the evening.",
               "text": "Ask yourself and journal: Where did I genuinely give my best effort today? What could I have done differently to improve the outcome? How will I remind myself to give my very best, especially in moments when I tend to forget?"
             },
             {
-              "head": "Connect with Accountability Partner.",
-              "text": "Share your commitment and having meaningful conversations with a trusted friend, family member or on social media and schedule regular check-ins."
+              "head": "Connect with an Accountability Partner.",
+              "text": "Share your commitment and have meaningful conversations with a trusted friend, family member or on social media and schedule regular check-ins."
             }
           ]
         },
@@ -1521,7 +1560,7 @@
         },
         {
           "kind": "p",
-          "text": "Trying your best, consistently and sincerely, is one of the most straightforward ways to grow spiritually. When your effort is purposeful, spiritual qualities begin to show up as a by product of how you're living. Deeply spiritual person lives in a way that expresses the spiritual virtues naturally."
+          "text": "Trying your best, consistently and sincerely, is one of the most straightforward ways to grow spiritually. When your effort is purposeful, spiritual qualities begin to show up as a by-product of how you’re living. A deeply spiritual person lives in a way that expresses the spiritual virtues naturally."
         },
         {
           "kind": "h",
@@ -1530,7 +1569,7 @@
         },
         {
           "kind": "p",
-          "text": "There are over 25 spiritual virtues that commonly occur across different schools of thoughts."
+          "text": "There are over 25 spiritual virtues that commonly occur across different schools of thought."
         },
         {
           "kind": "list",
@@ -1654,7 +1693,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "Formal spiritual practice is a dedicated time to connect with something deeper — your true self, the sacred, the Divine, or the evolving flow of consciousness. It's more than a routine. It's a conscious act of remembrance and alignment."
+          "text": "Formal spiritual practice is a dedicated time to connect with something deeper — your true self, the sacred, the Divine, or the evolving flow of consciousness. It’s more than a routine. It’s a conscious act of remembrance and alignment."
         },
         {
           "kind": "p",
@@ -1662,7 +1701,7 @@
         },
         {
           "kind": "p",
-          "text": "Your practice doesn't have to be perfect or long. It just needs to be consistent and feel deeply real. Over time, this rhythm of returning — morning or evening — becomes a quiet foundation that supports your life."
+          "text": "Your practice doesn’t have to be perfect or long. It just needs to be consistent and feel deeply real. Over time, this rhythm of returning — morning or evening — becomes a quiet foundation that supports your life."
         },
         {
           "kind": "h",
@@ -1714,10 +1753,10 @@
           "title": "Morning and Evening:",
           "items": [
             {
-              "text": "Morning is the ideal time to set the energies for the day ahead. Begin with a formal practice while the schedule is still uncluttered, making it less likely to be skipped. You'll start the day more present, aware, and centered."
+              "text": "Morning is the ideal time to set the energies for the day ahead. Begin with a formal practice while the schedule is still uncluttered, making it less likely to be skipped. You’ll start the day more present, aware, and centered."
             },
             {
-              "text": "Evening invites you to gather and harmonize the day's energies before sleep. Turn inward to reflect, release, and restore, preparing body and mind for deeper rest and integration."
+              "text": "Evening invites you to gather and harmonize the day’s energies before sleep. Turn inward to reflect, release, and restore, preparing body and mind for deeper rest and integration."
             }
           ]
         },
@@ -1740,7 +1779,7 @@
           "items": [
             {
               "head": "Dedication to Divinity",
-              "text": "Begin by offering the session to a higher power or truth. Silently affirm, \"I dedicate this time to the Divine; guide me.\""
+              "text": "Begin by offering the session to a higher power or truth. Silently affirm, “I dedicate this time to the Divine; guide me.”"
             },
             {
               "head": "Intention for the Practice",
@@ -1752,7 +1791,8 @@
             },
             {
               "head": "Pranayama (Breathwork)",
-              "text": "Settle into stillness and practice controlled breathing to quiet the mental noise—for example, by doing two rounds of DMT breathing, or simply observing your breath mindfully."
+              "text": "Settle into stillness and practice controlled breathing to quiet the mental noise—for example, by doing two rounds of DMT breathing, or simply observing your breath mindfully.",
+              "note": "Please read the note below this list first."
             },
             {
               "head": "Pratyahara (Sensory Withdrawal)",
@@ -1768,8 +1808,16 @@
             },
             {
               "head": "Samadhi (Unity)",
-              "text": "Possibly experience a sense of oneness where the \"I\" merges with universal consciousness, leaving a lasting imprint of clarity and peace."
+              "text": "Possibly experience a sense of oneness where the “I” merges with universal consciousness, leaving a lasting imprint of clarity and peace."
             }
+          ]
+        },
+        {
+          "kind": "idea",
+          "tone": "warning",
+          "title": "Strong breathing is not for everyone",
+          "text": [
+            "Never practise it in or near water, or while driving. If you are pregnant, or have heart disease, high blood pressure or epilepsy, ask a doctor first. The note in Chapter 11, Activation Sessions, says more."
           ]
         },
         {
@@ -1795,11 +1843,11 @@
             },
             {
               "head": "Gentle Integration",
-              "text": "If a memory or emotion appears, observe it without judgment. Allowing it to be expressed often \"unblocks\" the energy tied to that experience."
+              "text": "If a memory or emotion appears, observe it without judgment. Allowing it to be expressed often “unblocks” the energy tied to that experience."
             },
             {
               "head": "Second Pass & Surrender",
-              "text": "After reaching the crown of your head, release control and let awareness drift wherever it's needed. Many nights this easeful state flows straight into deep sleep."
+              "text": "After reaching the crown of your head, release control and let awareness drift wherever it’s needed. Many nights this easeful state flows straight into deep sleep."
             }
           ]
         },
@@ -1841,7 +1889,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "Micro-awareness means paying attention to what is happening right now, inside and around you. Instead of running on autopilot, you pause long enough to notice small signals—a quick thought like \"I can't do this,\" the first spark of an emotion, tightness in your jaw, the sound of your own voice, or the moment your hand reaches for your phone. By meeting these cues with curiosity, you naturally lift the quality of your whole experience."
+          "text": "Micro-awareness means paying attention to what is happening right now, inside and around you. Instead of running on autopilot, you pause long enough to notice small signals—a quick thought like “I can’t do this,” the first spark of an emotion, tightness in your jaw, the sound of your own voice, or the moment your hand reaches for your phone. By meeting these cues with curiosity, you naturally lift the quality of your whole experience."
         },
         {
           "kind": "p",
@@ -1874,11 +1922,11 @@
         {
           "kind": "h",
           "level": 2,
-          "text": "The \"Holy 5\" — Core Areas of Focus:"
+          "text": "The “Holy 5” — Core Areas of Focus:"
         },
         {
           "kind": "p",
-          "text": "Pick one area at a time for at least a week and run it through the three questions. Here's how that sounds in practice:"
+          "text": "Pick one area at a time for at least a week and run it through the three questions. Here’s how that sounds in practice:"
         },
         {
           "kind": "h",
@@ -1891,15 +1939,15 @@
           "items": [
             {
               "head": "Mindfulness:",
-              "text": "\"What thoughts are present right now?\""
+              "text": "“What thoughts are present right now?”"
             },
             {
               "head": "Self-Awareness:",
-              "text": "\"What might have sparked this way of thinking?\""
+              "text": "“What might have sparked this way of thinking?”"
             },
             {
               "head": "Reflection:",
-              "text": "\"Does it support or drain me? How can I reframe it to support my goals?\""
+              "text": "“Does it support or drain me? How can I reframe it to support my goals?”"
             }
           ]
         },
@@ -1914,15 +1962,15 @@
           "items": [
             {
               "head": "Mindfulness:",
-              "text": "\"Which emotion is here right now?\""
+              "text": "“Which emotion is here right now?”"
             },
             {
               "head": "Self-Awareness:",
-              "text": "\"What triggered or is fuelling this feeling?\""
+              "text": "“What triggered or is fuelling this feeling?”"
             },
             {
               "head": "Reflection:",
-              "text": "\"Is it expanding or constricting me? What response would honour both the feeling and my values?\""
+              "text": "“Is it expanding or constricting me? What response would honour both the feeling and my values?”"
             }
           ]
         },
@@ -1937,15 +1985,15 @@
           "items": [
             {
               "head": "Mindfulness:",
-              "text": "\"What sensations do I notice in my body right now?\""
+              "text": "“What sensations do I notice in my body right now?”"
             },
             {
               "head": "Self-Awareness:",
-              "text": "\"What is this sensation trying to tell me?\""
+              "text": "“What is this sensation trying to tell me?”"
             },
             {
               "head": "Reflection:",
-              "text": "\"Is this sensation grounding or depleting me? What small step could help restore balance?\""
+              "text": "“Is this sensation grounding or depleting me? What small step could help restore balance?”"
             }
           ]
         },
@@ -1960,15 +2008,15 @@
           "items": [
             {
               "head": "Mindfulness:",
-              "text": "\"How and what am I speaking?\""
+              "text": "“How and what am I speaking?”"
             },
             {
               "head": "Self-Awareness:",
-              "text": "\"What emotion, intention, or need is driving these words?\""
+              "text": "“What emotion, intention, or need is driving these words?”"
             },
             {
               "head": "Reflection:",
-              "text": "\"Does my speech uplift, defend, or disconnect? What subtle shift could realign it with who I aspire to be?\""
+              "text": "“Does my speech uplift, defend, or disconnect? What subtle shift could realign it with who I aspire to be?”"
             }
           ]
         },
@@ -1983,21 +2031,21 @@
           "items": [
             {
               "head": "Mindfulness:",
-              "text": "\"What action or impulse am I noticing right now?\""
+              "text": "“What action or impulse am I noticing right now?”"
             },
             {
               "head": "Self-Awareness:",
-              "text": "\"Is it driven by habit, emotion, or conscious choice?\""
+              "text": "“Is it driven by habit, emotion, or conscious choice?”"
             },
             {
               "head": "Reflection:",
-              "text": "\"Does it reflect my values? What tiny adjustment would move it closer?\""
+              "text": "“Does it reflect my values? What tiny adjustment would move it closer?”"
             }
           ]
         },
         {
           "kind": "p",
-          "text": "You don't need to memorise these questions; they're simply examples to illustrate the process. Just pause, notice, seek understanding, and adjust within any of the Holy 5 areas. With practice, the simple act of noticing will reveal each experience more fully, deeper insight will arise, and the impulse to refine your responses will emerge naturally."
+          "text": "You don’t need to memorise these questions; they’re simply examples to illustrate the process. Just pause, notice, seek understanding, and adjust within any of the Holy 5 areas. With practice, the simple act of noticing will reveal each experience more fully, deeper insight will arise, and the impulse to refine your responses will emerge naturally."
         },
         {
           "kind": "list",
@@ -2009,15 +2057,15 @@
             },
             {
               "head": "Mindfulness (Noticing)",
-              "text": "Pause during the day. Observe what's happening in your chosen area."
+              "text": "Pause during the day. Observe what’s happening in your chosen area."
             },
             {
               "head": "Self-Awareness (Understanding)",
-              "text": "Reflect: What's behind it? What does it try to tell me? What pattern does it reveal?"
+              "text": "Reflect: What’s behind it? What does it try to tell me? What pattern does it reveal?"
             },
             {
               "head": "Reflection (Redirecting)",
-              "text": "Think deeply: \"Is this aligned with my values?\" Make a small adjustment if needed."
+              "text": "Think deeply: “Is this aligned with my values?” Make a small adjustment if needed."
             },
             {
               "head": "Journal briefly each day",
@@ -2044,7 +2092,7 @@
             },
             {
               "head": "Be curious, not critical",
-              "text": "You're not judging yourself. You're getting to know yourself better."
+              "text": "You’re not judging yourself. You’re getting to know yourself better."
             },
             {
               "head": "Stay flexible",
@@ -2062,7 +2110,7 @@
         },
         {
           "kind": "p",
-          "text": "Micro-awareness turns the ordinary into the sacred. It's how you catch yourself in the middle of life and gently choose something of higher quality."
+          "text": "Micro-awareness turns the ordinary into the sacred. It’s how you catch yourself in the middle of life and gently choose something of higher quality."
         },
         {
           "kind": "link",
@@ -2082,7 +2130,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "Deep reflection is the practice of slowing down to think deeply and to examine your thoughts, emotions, and experiences with honesty and curiosity. It moves you from surface living to conscious living, by inviting deeper questions, facing uncomfortable truths, and discovering what truly drives you. Reflection is a form of spiritual inquiry, where rather than chasing quick answers, you learn to sit with uncertainty, explore the deeper \"why\" behind your life, and let that insight shape your choices."
+          "text": "Deep reflection is the practice of slowing down to think deeply and to examine your thoughts, emotions, and experiences with honesty and curiosity. It moves you from surface living to conscious living, by inviting deeper questions, facing uncomfortable truths, and discovering what truly drives you. Reflection is a form of spiritual inquiry, where rather than chasing quick answers, you learn to sit with uncertainty, explore the deeper “why” behind your life, and let that insight shape your choices."
         },
         {
           "kind": "p",
@@ -2095,11 +2143,11 @@
           "items": [
             {
               "head": "Start with doubt.",
-              "text": "The willingness to admit \"I don't know\" is often the doorway to real insight."
+              "text": "The willingness to admit “I don’t know” is often the doorway to real insight."
             },
             {
               "head": "Ask meaningful questions.",
-              "text": "\"Why do I believe this?\" \"What am I truly feeling?\" \"Is this action aligned with who I want to be?\""
+              "text": "“Why do I believe this?” “What am I truly feeling?” “Is this action aligned with who I want to be?”"
             },
             {
               "head": "Look inward with honesty.",
@@ -2122,7 +2170,7 @@
           "items": [
             {
               "head": "Journaling.",
-              "text": "A classic method. Write for 10–15 minutes daily. Don't filter. Let your thoughts out and then look back at them with curiosity. Some of your best insights will come after writing, not during."
+              "text": "A classic method. Write for 10–15 minutes daily. Don’t filter. Let your thoughts out and then look back at them with curiosity. Some of your best insights will come after writing, not during."
             },
             {
               "head": "Quiet Wandering.",
@@ -2192,7 +2240,7 @@
         },
         {
           "kind": "p",
-          "text": "You don't have to reflect on all of these. Start with what naturally pulls your attention and trust that one question, followed deeply, can change everything."
+          "text": "You don’t have to reflect on all of these. Start with what naturally pulls your attention and trust that one question, followed deeply, can change everything."
         },
         {
           "kind": "list",
@@ -2219,12 +2267,12 @@
         },
         {
           "kind": "quote",
-          "text": "\"The unexamined life is not worth living.\"",
+          "text": "“The unexamined life is not worth living.”",
           "by": "Socrates"
         },
         {
           "kind": "p",
-          "text": "Through deep reflection, you don't just live. You learn to live well with clarity, depth, and truth."
+          "text": "Through deep reflection, you don’t just live. You learn to live well with clarity, depth, and truth."
         },
         {
           "kind": "link",
@@ -2244,7 +2292,7 @@
       "blocks": [
         {
           "kind": "lead",
-          "text": "Conscious Healthy Lifestyle means doing your best each day to live in a healthy, balanced, and intentional way. By caring holisticaly for mind body and spirit, you create the inner and outer conditions for consciousness to keep evolving. This approach nurtures overall well-being and vitality, lowers disease risk, supports healthy aging, and leads to a longer, more energetic, and fulfilling life."
+          "text": "Conscious Healthy Lifestyle means doing your best each day to live in a healthy, balanced, and intentional way. By caring holistically for mind, body, and spirit, you create the inner and outer conditions for consciousness to keep evolving. This approach nurtures overall well-being and vitality, lowers disease risk, supports healthy aging, and leads to a longer, more energetic, and fulfilling life."
         },
         {
           "kind": "list",
@@ -2253,7 +2301,7 @@
           "items": [
             {
               "head": "Balance over extremes.",
-              "text": "Choose steady, sustainable habits—like regular exercise and a varied whole-food diet—instead of short-lived trends, strict \"lose-weight-fast\" diets, or suddenly over-exercising after long inactivity."
+              "text": "Choose steady, sustainable habits—like regular exercise and a varied whole-food diet—instead of short-lived trends, strict “lose-weight-fast” diets, or suddenly over-exercising after long inactivity."
             },
             {
               "head": "Listen to your body.",
@@ -2269,7 +2317,7 @@
             },
             {
               "head": "Treat it as spiritual practice.",
-              "text": "Caring for your body is part of spiritual path; honour it as a living temple through which consciousness evolves."
+              "text": "Caring for your body is part of the spiritual path; honour it as a living temple through which consciousness evolves."
             }
           ]
         },
@@ -2304,7 +2352,7 @@
             },
             {
               "head": "Reduce Harmful Habits.",
-              "text": "Identify what drains you and makes you addicted with low self control then cut back step by step and swap each one for a healthier option."
+              "text": "Identify what drains you and makes you addicted with low self-control, then cut back step by step and swap each one for a healthier option."
             },
             {
               "head": "Design Your Days with Care.",
@@ -2321,7 +2369,7 @@
               "text": "[[think]] What is the current quality of each of the health pillars?"
             },
             {
-              "text": "[[think]] How can I increase quality of each of the pillars?"
+              "text": "[[think]] How can I increase the quality of each of the pillars?"
             },
             {
               "text": "[[think]] What destructive habits go against my healthy conscious lifestyle?"
@@ -2338,10 +2386,10 @@
           "items": [
             {
               "head": "Start with what feels obvious.",
-              "text": "Often the next right step is the one you've already been thinking about."
+              "text": "Often the next right step is the one you’ve already been thinking about."
             },
             {
-              "head": "Don't wait to be perfect.",
+              "head": "Don’t wait to be perfect.",
               "text": "Begin where you are. Build slowly."
             },
             {
@@ -2350,21 +2398,21 @@
             },
             {
               "head": "Let it be enjoyable.",
-              "text": "Don't push yourself like maniac. You're learning to love your life more deeply."
+              "text": "Don’t push yourself like a maniac. You’re learning to love your life more deeply."
             },
             {
-              "head": "Stay connected to your \"why.\"",
-              "text": "You pursue healthy lifestyle so you can have the energy, clarity, and freedom to live the life you truly want."
+              "head": "Stay connected to your “why.”",
+              "text": "You pursue a healthy lifestyle so you can have the energy, clarity, and freedom to live the life you truly want."
             }
           ]
         },
         {
           "kind": "p",
-          "text": "A conscious lifestyle is a form of self-love. It's not something you do once it's something you practice daily."
+          "text": "A conscious lifestyle is a form of self-love. It’s not something you do once; it’s something you practice daily."
         },
         {
           "kind": "link",
-          "text": "Read the full chapter → (Learn about different way to take care about each pillar)",
+          "text": "Read the full chapter → (Learn about different ways to take care of each pillar)",
           "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
           "to": "develop-conscious-healthy-lifestyle"
         }
@@ -2390,7 +2438,7 @@
         {
           "kind": "list",
           "role": "plain",
-          "title": "There's no single path. There are many doorways. Here are just a few ways to turn toward the subtle:",
+          "title": "There’s no single path. There are many doorways. Here are just a few ways to turn toward the subtle:",
           "items": [
             {
               "head": "Practice Conscious Presence",
@@ -2453,7 +2501,7 @@
               "text": "[[think]] Do I trust my inner signals or dismiss them?"
             },
             {
-              "text": "[[think]] What's one subtle moment I noticed today that I would have missed a year ago?"
+              "text": "[[think]] What’s one subtle moment I noticed today that I would have missed a year ago?"
             },
             {
               "text": "[[think]] Am I able to notice the spiritual in what might seem ordinary?"
@@ -2469,20 +2517,20 @@
               "text": "Follow curiosity, not pressure. Do what draws you in naturally."
             },
             {
-              "text": "Drop the need to \"achieve\" something. Just be present."
+              "text": "Drop the need to “achieve” something. Just be present."
             },
             {
-              "text": "Keep a journal of your spiritual experiences. Over time, it becomes meaningful to revisit them — you may notice patterns, deeper insights, or how much you've transformed."
+              "text": "Keep a journal of your spiritual experiences. Over time, it becomes meaningful to revisit them — you may notice patterns, deeper insights, or how much you’ve transformed."
             }
           ]
         },
         {
           "kind": "p",
-          "text": "As a spiritual seeker, you are invited to explore and through this journey, you'll uncover different aspects of reality and of yourself. Each doorway offers a unique glimpse into another layer of existence. Stay open, stay curious, and let your direct experience be your guide. In time, you may also discover a practice that truly resonates with you—one that helps you connect more deeply with the subtle world."
+          "text": "As a spiritual seeker, you are invited to explore, and through this journey you’ll uncover different aspects of reality and of yourself. Each doorway offers a unique glimpse into another layer of existence. Stay open, stay curious, and let your direct experience be your guide. In time, you may also discover a practice that truly resonates with you—one that helps you connect more deeply with the subtle world."
         },
         {
           "kind": "link",
-          "text": "Read the full chapter → (get the comprehensive list of ways to tap into the subtle layers of reality)",
+          "text": "Read the full chapter → (Get the comprehensive list of ways to tap into the subtle layers of reality)",
           "href": "https://kamiljan.com/books/Simplified-Practical-Spirituality.pdf",
           "to": "cultivate-spiritual-sensitivity"
         }
@@ -2501,7 +2549,7 @@
         },
         {
           "kind": "p",
-          "text": "I envision a community founded on honesty and openness, which is why I leave the choice of how you can support this work entirely up to you. It's important that it must come from the good will, deeply from the heart."
+          "text": "I envision a community founded on honesty and openness, which is why I leave the choice of how you can support this work entirely up to you. It’s important that it comes from good will, deeply from the heart."
         },
         {
           "kind": "list",
@@ -2509,19 +2557,19 @@
           "title": "Below are some ways you can contribute:",
           "items": [
             {
-              "text": "If you're interested in an offering but can't afford it email me at hello@kamiljan.com. Tell me your story, how much you can contribute, and why this offering is important to you — I'll send you a special discount code."
+              "text": "If you’re interested in an offering but can’t afford it, email me at hello@kamiljan.com. Tell me your story, how much you can contribute, and why this offering is important to you — I’ll send you a special discount code."
             },
             {
               "text": "Make a financial contribution — if you would like to tip me, write to me at hello@kamiljan.com and I will tell you how."
             },
             {
-              "text": "Share this guidebook's main page with others: kamiljan.com/#beyond"
+              "text": "Share this guidebook’s main page with others: kamiljan.com/#beyond"
             },
             {
               "text": "Send a testimonial or feedback to me at hello@kamiljan.com."
             },
             {
-              "text": "Share your perspective - email me at hello@kamiljan.com your perspective over practical spirituality, maybe there is something that is missing or could be described better in the introduced approach?"
+              "text": "Share your perspective – email me at hello@kamiljan.com your perspective on practical spirituality, maybe there is something that is missing or could be described better in the introduced approach?"
             }
           ]
         }
@@ -2532,18 +2580,18 @@
       "id": "the-guidebook-s-faq",
       "part": null,
       "number": null,
-      "title": "The GuideBook's FAQ",
+      "title": "The GuideBook’s FAQ",
       "short": "FAQ",
       "blocks": [
         {
           "kind": "faq",
           "q": "Is this a call to join a cult or religious group?",
-          "a": "This guidebook does not promote or encourage affiliation with any cult or religious organization. It is designed for independent seekers of truth, emphasizing personal mastery and self-discovery. The focus is on empowering individuals to develop their own understanding. It also encourages contribute positively to the world and their communities, with respect and appreciation for diverse perspectives."
+          "a": "This guidebook does not promote or encourage affiliation with any cult or religious organization. It is designed for independent seekers of truth, emphasizing personal mastery and self-discovery. The focus is on empowering individuals to develop their own understanding. It also encourages them to contribute positively to the world and their communities, with respect and appreciation for diverse perspectives."
         },
         {
           "kind": "faq",
           "q": "Is this another self-help book with false promises?",
-          "a": "This guidebook does not offer unrealistic promises or quick fixes. It clarifies from the beginning, that it's rather lifelong journey. The journey you decide to consciously embark on is a lifelong marathon rather than a sprint. I encourage you to maintain dedication and focus while finding ease in the journey."
+          "a": "This guidebook does not offer unrealistic promises or quick fixes. It clarifies from the beginning that it’s rather a lifelong journey. The journey you decide to consciously embark on is a lifelong marathon rather than a sprint. I encourage you to maintain dedication and focus while finding ease in the journey."
         },
         {
           "kind": "faq",
@@ -2552,8 +2600,8 @@
         },
         {
           "kind": "faq",
-          "q": "Is this accessible guide for everyone?",
-          "a": "This guidebook is designed to be accessible to everyone, regardless of their background or prior experience. It presents concepts and techniques in a straightforward and understandable manner, making it an ideal resource for those new as well as considered as advanced to personal and spiritual development."
+          "q": "Is this an accessible guide for everyone?",
+          "a": "This guidebook is designed to be accessible to everyone, regardless of their background or prior experience. It presents concepts and techniques in a straightforward and understandable manner, making it an ideal resource for those new to, as well as those considered advanced in, personal and spiritual development."
         },
         {
           "kind": "faq",
@@ -2563,7 +2611,7 @@
         {
           "kind": "faq",
           "q": "Do I need to pay for anything offered?",
-          "a": "No. Both editions of this guidebook are free to download and always will be. If it helped you and you want to give something back, you are welcome to tip me — entirely as you see fit. And if you would like one-to-one assistance, write to me at hello@kamiljan.com and I will send you the prices."
+          "a": "No. Both editions of this guidebook are free to download. If it helped you and you want to give something back, you are welcome to tip me — entirely as you see fit. And if you would like one-to-one assistance, write to me at hello@kamiljan.com and I will send you the prices."
         },
         {
           "kind": "link",
@@ -2576,11 +2624,11 @@
   "back": [
     {
       "kind": "p",
-      "text": "DISCLAIMER. The content provided on this website, including all information, services, resources, live stream videos, images, and materials provided in newsletters, is offered solely for educational and informational purposes. It is not intended as, and should not be considered, medical, psychological, legal, or professional advice. The practices and techniques discussed herein are based on personal experiences and individual interpretations and are not a substitute for professional consultation. You acknowledge and agree that you are solely responsible for your own health, safety, and well-being when applying any information or techniques from this website. The authors, contributors, and affiliated parties shall not be liable for any outcomes, damages, or losses arising from your use of this information."
+      "text": "DISCLAIMER. The content provided in this book, including all information, services, resources, videos, images, and materials, is offered solely for educational and informational purposes. It is not intended as, and should not be considered, medical, psychological, legal, or professional advice. The practices and techniques discussed herein are based on personal experiences and individual interpretations and are not a substitute for professional consultation. You acknowledge and agree that you are solely responsible for your own health, safety, and well-being when applying any information or techniques from this book. The authors, contributors, and affiliated parties shall not be liable for any outcomes, damages, or losses arising from your use of this information."
     },
     {
       "kind": "p",
-      "text": "This website may contain links to external websites that provide additional resources or information. We do not endorse, control, or assume responsibility for the content or practices of any third-party websites. Always consult with a qualified healthcare provider or other appropriate professional before starting any new health regimen or if you have any concerns regarding your physical or mental health. While we strive to ensure that the information provided is accurate and valuable, we make no representations or warranties regarding the effectiveness, suitability, or completeness of any practices or information provided. Individual experiences and results may vary. By using this website and subscribing to our newsletters, you acknowledge and agree to the terms of this disclaimer. If you do not agree with these terms, please refrain from using this website and our services."
+      "text": "This book may contain links to external websites that provide additional resources or information. We do not endorse, control, or assume responsibility for the content or practices of any third-party websites. Always consult with a qualified healthcare provider or other appropriate professional before starting any new health regimen or if you have any concerns regarding your physical or mental health. While we strive to ensure that the information provided is accurate and valuable, we make no representations or warranties regarding the effectiveness, suitability, or completeness of any practices or information provided. Individual experiences and results may vary. By using this book, you acknowledge and agree to the terms of this disclaimer. If you do not agree with these terms, please refrain from using this book and our services."
     }
   ]
 }

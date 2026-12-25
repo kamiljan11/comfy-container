@@ -1,5 +1,5 @@
 import type { BookKey } from "../../lib/reader/pages";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   bookShare,
   minutes,
@@ -16,14 +16,13 @@ import {
   savePrefs,
   type Prefs,
 } from "../../lib/reader/storage";
+import { HAND, useBrowserLayoutEffect } from "./arrival";
 
 /** Blocks carry the ids b1, b2, ...; one whose top is above this line is being read. */
 const READING_LINE = 96;
 const SAVE_EVERY_MS = 600;
 /** A finger wobbles; the bar reacts only to a real move. */
 const BAR_MOVE_PX = 28;
-/** Signs that a person, not the page, moves the text. */
-const HAND = ["wheel", "touchstart", "keydown"] as const;
 
 export function currentBlock(body: HTMLElement): number {
   let n = 0;
@@ -34,8 +33,14 @@ export function currentBlock(body: HTMLElement): number {
   return n;
 }
 
-/** React warns about a layout effect on the server, where there is nothing to lay out. */
-const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** How large the running text really is, 1 = the normal size: the chosen step, less what a narrow screen
+ *  takes back so that a long word still fits (reader.css, container rd-body). */
+export function shownSize(body: HTMLElement, step: number): number {
+  const block = body.querySelector<HTMLElement>(".rd-b");
+  const whole = parseFloat(getComputedStyle(body).fontSize);
+  const real = block ? parseFloat(getComputedStyle(block).fontSize) : whole;
+  return whole > 0 && real > 0 ? (step * real) / whole : step;
+}
 
 /** Look of the text, kept on the device. A change keeps the paragraph being read in its place. */
 export function useLook(root: RefObject<HTMLElement | null>, body?: RefObject<HTMLElement | null>) {
@@ -146,6 +151,8 @@ export function useReading(
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("pagehide", onHide);
+    // a phone on a slow net: he may have scrolled before this code was there to hear it
+    if (window.scrollY > 0) timer ||= window.setTimeout(save, SAVE_EVERY_MS);
     return () => {
       HAND.forEach((e) => window.removeEventListener(e, hand));
       window.removeEventListener("scroll", onScroll);
@@ -156,24 +163,11 @@ export function useReading(
     };
   }, [body, book, page, pages]);
 
-  // Arriving at #b12: the text faces load after the jump and move the paragraph, so once more.
-  useEffect(() => {
-    const target = /^#b\d+$/.test(window.location.hash)
-      ? document.getElementById(window.location.hash.slice(1))
-      : null;
-    if (!target) return;
-    let touched = false;
-    const stop = () => {
-      touched = true;
-    };
-    HAND.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
-    document.fonts.ready
-      .then(() => {
-        if (!touched) target.scrollIntoView({ block: "start", behavior: "instant" });
-      })
-      .catch((err: unknown) => console.warn("[reader] faces did not load", err));
-    return () => HAND.forEach((e) => window.removeEventListener(e, stop));
-  }, [page.id]);
+  /** The paragraph being read. */
+  const current = useCallback((): HTMLElement | undefined => {
+    const el = body.current;
+    return el ? (el.children[Math.max(0, currentBlock(el) - 1)] as HTMLElement) : undefined;
+  }, [body]);
 
-  return { ...state, bars, toggleBars, line };
+  return { ...state, bars, toggleBars, line, current };
 }

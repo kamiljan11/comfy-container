@@ -106,6 +106,33 @@ test("the books page and the title page lead back to the paragraph", async ({ pa
   );
 });
 
+test("whoever scrolls before the script came stays there, and the place is kept", async ({
+  page,
+}) => {
+  for (const [path, y] of [
+    ["/blog", 1500],
+    [CHAPTER, 3500],
+  ] as const) {
+    let release = () => {};
+    const gate = new Promise<void>((go) => (release = go));
+    await page.unrouteAll();
+    await page.route(/\/assets\/.*\.js/, async (r) => {
+      await gate;
+      await r.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    await page.locator("footer, #b20").first().waitFor({ state: "attached" });
+    await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
+    await page.waitForTimeout(300); // its scroll event is over before anything can listen
+    release();
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(y - 300);
+  }
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("kj-reader-place-short")))
+    .toContain('"block":');
+});
+
 test("only looking into a chapter does not lose the place", async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem(
@@ -127,7 +154,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   await sheet.getByRole("searchbox").fill("compassion");
   await page.keyboard.press("Enter");
   await expect(sheet.getByRole("status")).toHaveText(/Znalezione miejsca: \d+/);
-  await sheet.locator(".rd-search li a").nth(1).click();
+  await sheet.locator(".rd-hits li a").nth(1).click();
   await expect(sheet).toBeHidden();
   await expect(page).not.toHaveURL(new RegExp(CHAPTER));
 
@@ -177,6 +204,9 @@ for (const [width, size] of [
       "/ksiazki/short/always-try-your-very-best",
       "/ksiazki/short/activation-sessions",
       "/ksiazki/full/opening",
+      // the panel at the end of a book, and names that stand on their own line
+      "/ksiazki/short/after",
+      "/ksiazki/short/develop-formal-spiritual-practice",
     ]) {
       await page.goto(path);
       const wide = await page.evaluate(() => {
@@ -238,7 +268,17 @@ test("text stands out enough in every theme", async ({ page }) => {
       (t) => localStorage.setItem("kj-reader-look", JSON.stringify({ theme: t })),
       theme,
     );
-    for (const path of [CHAPTER, "/ksiazki/short/activation-sessions", "/ksiazki/short"]) {
+    for (const path of [
+      CHAPTER,
+      "/ksiazki/short/activation-sessions",
+      "/ksiazki/short",
+      // the dark opener of part two has a line of permission under its engraving
+      "/ksiazki/full/the-practical-spiritual-path",
+      // the panel at the end of a book and the small print
+      "/ksiazki/short/after",
+      // the one grey line of the edition, in a list
+      "/ksiazki/short/develop-formal-spiritual-practice",
+    ]) {
       await page.goto(path);
       const weak = await page.evaluate(() => {
         const canvas = document.createElement("canvas");
@@ -282,7 +322,13 @@ test("text stands out enough in every theme", async ({ page }) => {
 });
 
 test("headings go down one level at a time, and pictures are described", async ({ page }) => {
-  for (const path of [CHAPTER, LONGEST, "/ksiazki/full/practice-micro-awareness"]) {
+  for (const path of [
+    CHAPTER,
+    LONGEST,
+    "/ksiazki/full/practice-micro-awareness",
+    "/ksiazki/full/cultivate-spiritual-sensitivity",
+    "/ksiazki/short/develop-formal-spiritual-practice",
+  ]) {
     await page.goto(path);
     const levels = await page
       .locator("main :is(h1, h2, h3)")
@@ -308,9 +354,15 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   });
   // the site's own bundle and faces are not counted: they are the same on every page
   const sizes: Promise<number>[] = [];
+  const answers: number[] = [];
   page.on("response", (r) => {
     const own = /\/ksiazki|\/books\/|_serverFn/.test(r.url());
-    if (own && r.ok()) sizes.push(r.body().then((b) => b.length));
+    if (!own || !r.ok() || r.request().serviceWorker()) return;
+    const size = r.body().then((b) => {
+      if (r.url().includes("_serverFn")) answers.push(b.length);
+      return b.length;
+    });
+    sizes.push(size);
   });
   await page.goto("/ksiazki");
   await page
@@ -318,13 +370,17 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
     .first()
     .click();
   await expect(page.locator(".rd-body")).toBeVisible();
+  // the text itself came with one small answer, not with the whole book
+  expect(answers[0]).toBeLessThan(60_000);
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);
   expect(foreign).toEqual([]);
   // read while the page is still open: on a busy machine a late body used to fail the test after its end
   const bytes = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
   expect(bytes).toBeGreaterThan(0);
-  expect(bytes).toBeLessThan(500_000);
+  // the page and its pictures, and behind them the rest of the short book for reading without the net
+  // (170 KB as data, 27 KB on the wire)
+  expect(bytes).toBeLessThan(750_000);
 });
 
 test("the files are named by what they are for, and they are there", async ({ page, request }) => {

@@ -11,7 +11,8 @@ import { META } from "./meta.mjs";
 import { figureFiles } from "./figures.mjs";
 import { finish } from "./finish.mjs";
 import { judge } from "./judge.mjs";
-import { shownBlocks } from "./plate-words.mjs";
+import { pictureSources } from "../../../src/lib/books/model.ts";
+import { exercises, headings } from "../../../src/lib/books/matter.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "../../..");
@@ -22,7 +23,7 @@ const HYPHENS = "/usr/share/hyphen/hyph_en_US.dic";
 // fonts; the variable files would end up as Type 3 drawings.
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700" +
-  "&family=Literata:ital,opsz,wght@0,10,400;0,10,600;1,10,400;1,10,600";
+  "&family=Literata:ital,opsz,wght@0,10,400;0,10,500;0,10,600;1,10,400;1,10,600";
 const OLD_BROWSER =
   "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/534.57 (KHTML, like Gecko) Version/5.1.7 Safari/534.57.2";
 
@@ -42,19 +43,28 @@ function plateData(book, meta) {
     ...book.chapters.map((c) => c.plate).filter(Boolean),
   ]);
   const plates = {};
-  const unmatched = [];
   for (const id of ids) {
     // One opener for every chapter: where a drawing was made small for a list under it, its
     // twin on the stage of an open plate is taken (PLANSZE.md); the lists stand on a page of their own.
     const files = [`${id}-open.svg`, `${id}.svg`].map((f) => join(ROOT, "public/books/plates", f));
     const svg = files.find((f) => existsSync(f));
     // The words of the old slides belong to the short book; the full book has the title alone.
-    const own = shownBlocks(id, book.key === "short" ? (words[id]?.blocks ?? []) : []);
-    if (book.key === "short") unmatched.push(...own.unmatched);
-    plates[id] = { url: svg ? pathToFileURL(svg).href : null, words: own.shown };
+    // Which of them an opener shows is a rule of the model (src/lib/books/plate-rule.ts).
+    const shown = book.key === "short" ? (words[id]?.blocks ?? []) : [];
+    // Where a plate has both forms, the one that is not the opener can stand as a quiet page.
+    const rest = files.every((f) => existsSync(f)) ? pathToFileURL(files[1]).href : null;
+    plates[id] = { url: svg ? pathToFileURL(svg).href : null, rest, words: shown };
   }
-  return { plates, unmatched };
+  return { plates };
 }
+
+/** Contents, exercises and credits as every form of the book has them (src/lib/books/matter.ts). */
+const matterOf = (book) => ({
+  front: headings(book, "front"),
+  chapters: Object.fromEntries(book.chapters.map((c) => [c.id, headings(book, c)])),
+  exercises: exercises(book),
+  credits: pictureSources(book),
+});
 
 function drawings(folder) {
   const dir = join(ROOT, "public/books/plates", folder);
@@ -80,11 +90,12 @@ async function setBook(browser, key, { white, print }) {
     meta,
     mode,
     plates: drawn.plates,
-    unmatched: drawn.unmatched,
+    matter: matterOf(book),
     signs: drawings("signs"),
     ornaments: drawings("ornaments"),
-    figures: await figureFiles(book, OUT, Object.values(meta.partPictures ?? {})),
+    figures: await figureFiles(book, OUT),
     otherPages: readJson(join(OUT, `${other}.pages.json`), {}),
+    watch: process.env.BOOK_ROWS,
   };
   const page = await browser.newPage();
   await page.route("https://fonts.googleapis.com/**", async (route) => {
@@ -109,8 +120,8 @@ async function setBook(browser, key, { white, print }) {
     await Promise.all(all.map((f) => f.load()));
     return all.filter((f) => f.status === "loaded").length;
   });
-  if (loaded < 10)
-    throw new Error(`Only ${loaded} of 10 font files loaded; without them the pages are wrong`);
+  if (loaded < 11)
+    throw new Error(`Only ${loaded} of 11 font files loaded; without them the pages are wrong`);
   for (const f of ["typeset.js", "compose.js", "pages.js"])
     await page.addScriptTag({ path: join(HERE, f) });
   const result = await page.evaluate(
@@ -133,6 +144,11 @@ async function setBook(browser, key, { white, print }) {
       outline: true,
       pageRanges,
     });
+  if (result.watched)
+    writeFileSync(
+      join(OUT, `${key}.rows.json`),
+      JSON.stringify(result.watched, null, 0).replace(/\},/g, "},\n"),
+    );
   const name = key === book.key ? meta.file : `${key}.pdf`;
   const info = { title: `${book.title}: ${book.edition}`, author: meta.author };
   const count = result.pages.length;

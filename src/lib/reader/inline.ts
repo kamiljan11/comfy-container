@@ -77,8 +77,77 @@ export function parseInline(src: Inline): InlineNode[] {
   return out;
 }
 
+const MAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+/** The address of the books as the author gives it to friends. */
+const BOOKS = /(kamiljan\.com\/#beyond)/;
+
+/** The same tree with every address of one kind in plain text made a link. `address` has one group. */
+function link(
+  list: InlineNode[],
+  split: (text: string) => string[],
+  hrefOf: (found: string) => string,
+): InlineNode[] {
+  return list.flatMap((n): InlineNode[] => {
+    if (n.kind === "em" || n.kind === "strong")
+      return [{ ...n, children: link(n.children, split, hrefOf) }];
+    if (n.kind !== "text") return [n];
+    // text and addresses take turns, as split() with one group gives them
+    return split(n.text)
+      .map((text, i): InlineNode => {
+        const plain: InlineNode = { kind: "text", text };
+        return i % 2 ? { kind: "link", href: hrefOf(text), children: [plain] } : plain;
+      })
+      .filter((x) => x.kind !== "text" || x.text !== "");
+  });
+}
+
+/** Mail addresses as links, for a page where they can be tapped. */
+export const linkMail = (list: InlineNode[]) =>
+  link(
+    list,
+    (s) => s.split(MAIL),
+    (mail) => `mailto:${mail}`,
+  );
+
+/** On the site the address of the books opens them without a way round by the home page. */
+export const linkAddresses = (list: InlineNode[]) =>
+  link(
+    linkMail(list),
+    (s) => s.split(BOOKS),
+    () => "/ksiazki",
+  );
+
 /** A sign that opens the text, and the text without it. */
 export function leadingMark(src: Inline): [MarkName | null, Inline] {
   const m = /^\s*\[\[([a-z]+)\]\]\s*/.exec(src);
   return m && m[1] in MARKS ? [m[1] as MarkName, src.slice(m[0].length)] : [null, src];
 }
+
+/** A short name a chapter uses without saying what it means, and the place of the book that explains it. */
+export interface NameLink {
+  name: string;
+  href: string;
+}
+
+/** Text and one word in turns: the word counts only where it stands alone. */
+function aroundWord(text: string, word: string): string[] {
+  const out = [""];
+  text.split(/([\p{L}\p{N}]+)/u).forEach((part, i) => {
+    if (i % 2 && part === word) out.push(part, "");
+    else out[out.length - 1] += part;
+  });
+  return out;
+}
+
+/** The same tree with these names made links, where they stand as a word of their own. No word
+ *  changes: the name only leads somewhere. A name is letters and digits. */
+export const linkNames = (list: InlineNode[], names: NameLink[]): InlineNode[] =>
+  names.reduce(
+    (out, n) =>
+      link(
+        out,
+        (s) => aroundWord(s, n.name),
+        () => n.href,
+      ),
+    list,
+  );

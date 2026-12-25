@@ -41,6 +41,40 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
   { phrase: /produkcj[^.]{0,80}boty WhatsApp/i, why: "no WhatsApp bot is in production" },
   { phrase: /AI champion/i, why: "no case study describes trained AI champions" },
   { phrase: /nextcar\.is/i, why: "no case study covers it" },
+  // Held against logs, services and repositories on 2026-12-24:
+  {
+    phrase:
+      /(n8n|status calls|automatyczne telefony)[^.]{0,120}(in production|in daily use|na produkcji)|in daily use: n8n/i,
+    why: "n8n is switched off since 2026-12-24; the phone agent was a prototype of May 2026",
+  },
+  {
+    phrase: /running at a client right now|działa dziś u któregoś klienta/i,
+    why: "not true of every kind of work he offers",
+  },
+  {
+    phrase: /audits itself daily|audytuje się codziennie/i,
+    why: "the rules are measured once a week since November 2026",
+  },
+  {
+    phrase: /automatic receptionist|automatyczna sekretarka/i,
+    why: "no call was ever answered by a machine, and the number was given back in June 2026",
+  },
+  {
+    phrase: /before go-live and found 32|przed uruchomieniem: wykrycie 32/i,
+    why: "the audit of the rental's data is dated 2026-07-04, three days after go-live",
+  },
+  {
+    phrase: /tenders daily from Polish and EU|oraz prowadzenie lejka ofert/i,
+    why: "the tender radar got as far as a test site, its daily collection was switched off in December 2026",
+  },
+  {
+    phrase: /skills I use every day|skille, których używam na co dzień/i,
+    why: "of the 19 published skills Claude loaded 12 in the 30 days before 2026-12-24, three of them often",
+  },
+  {
+    phrase: /(AI|model|Claude) never sees|(AI|model|Claude) (go )?nigdy nie widzi/i,
+    why: "a design aim, not a fact anybody can promise",
+  },
 ];
 
 // Every source file the site renders or the bot grounds on — including the

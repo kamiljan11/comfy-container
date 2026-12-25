@@ -6,15 +6,15 @@ import sharp from "sharp";
 
 const HERE = new URL(import.meta.url).pathname;
 const FIGURES = new URL("../../../public/books/figures/", import.meta.url).pathname;
-/** 109 x 132 mm, the largest a picture is set, at 300 dots per inch. Nothing is enlarged. */
-const LARGEST = { width: 1290, height: 1560, fit: "inside", withoutEnlargement: true };
+/** 109 x 140 mm, the largest a picture is set, at 300 dots per inch. Nothing is enlarged. */
+const LARGEST = { width: 1290, height: 1654, fit: "inside", withoutEnlargement: true };
 
 function blocksOf(book) {
   const all = [...book.front, ...book.chapters.flatMap((c) => c.blocks), ...book.back];
   return all.flatMap((b) => (b.kind === "practice" ? [b, ...b.blocks] : [b]));
 }
 
-export async function figureFiles(book, out, extra = []) {
+export async function figureFiles(book, out) {
   const cache = join(out, "figures");
   mkdirSync(cache, { recursive: true });
   const have = existsSync(FIGURES) ? readdirSync(FIGURES) : [];
@@ -22,7 +22,8 @@ export async function figureFiles(book, out, extra = []) {
   const wanted = blocksOf(book)
     .filter((b) => b.kind === "figure")
     .map((b) => b.id);
-  for (const id of [...wanted, ...extra]) {
+  const ofParts = book.parts.flatMap((p) => (p.picture ? [p.picture.id] : []));
+  for (const id of [...wanted, ...ofParts]) {
     const file = have.find((f) => f.replace(/\.\w+$/, "") === id);
     if (!file) continue;
     const from = join(FIGURES, file);

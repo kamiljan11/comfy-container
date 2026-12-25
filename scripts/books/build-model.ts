@@ -3,17 +3,20 @@
 // The source is a capture of a web page, so the structure is put back here: the
 // repeating shapes by rule, the rest from book-tables.ts.
 import { readFileSync, writeFileSync } from "node:fs";
-import { MARKS } from "../../src/lib/books/model.ts";
+import { blockStrings, MARKS } from "../../src/lib/books/model.ts";
 import type {
   Block,
   Book,
   Chapter,
   LinkBlock,
+  ListBlock,
   ListItem,
   ListRole,
   Part,
 } from "../../src/lib/books/model.ts";
+import { setTypographically } from "../../src/lib/books/typography.ts";
 import * as T from "./book-tables.ts";
+import { FULL_NOTES, FULL_SLIPS, SHORT_NOTES, SHORT_SLIPS, READ_NOTE, type Note } from "./slips.ts";
 
 const ROOT = new URL("../../", import.meta.url);
 const FULL_FILES = [1, 2, 3, 4, 5, 6].map((n) => `sps-part-${n}.md`);
@@ -57,19 +60,21 @@ const timesIn = (text: string, part: string) => text.split(part).length - 1;
 
 /** Kamil Jan's decisions of 24.12.2026: each change is made exactly as often as its table says. */
 export function applyChanges(lines: string[], changes: T.Change[]): string[] {
-  let out = lines;
-  for (const change of changes) {
-    const found = out.reduce((sum, l) => sum + timesIn(l, change.before), 0);
-    if (found !== (change.times ?? 1))
-      throw new Error(`change found ${found} times, not ${change.times ?? 1}: ${change.before}`);
-    out = out.map((l) => l.split(change.before).join(change.after).trim()).filter(Boolean);
+  let out = `${lines.join("\n")}\n`;
+  for (const { before, after, times = 1 } of changes) {
+    const found = timesIn(out, before);
+    if (found !== times) throw new Error(`change found ${found} times, not ${times}: ${before}`);
+    out = out.split(before).join(after);
   }
-  return out;
+  return out
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
 }
 
 export const DECISIONS: Record<Book["key"], T.Change[]> = {
-  short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS],
-  full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS],
+  short: [...T.SHORT_SPELLING, ...T.SHORT_CUTS, ...SHORT_SLIPS],
+  full: [...T.FULL_SPELLING, ...T.FULL_CUTS, ...T.FULL_POINTERS, ...FULL_SLIPS],
 };
 
 /** A heading or caption of the tables, spelled as the book now spells it. */
@@ -82,6 +87,8 @@ type Bullet = "dot" | "think" | "num";
 interface Line {
   text: string;
   bullet?: Bullet;
+  /** The number the author gave this step. */
+  step?: number;
   /** The author's signs standing before the text. */
   signs: string;
   hashes: boolean;
@@ -120,7 +127,10 @@ function read(raw: string): { line: Line; numbered?: boolean } {
       line.signs += "[[think]]";
     }
     if (write) line.signs += "[[write]]";
-    if (keycap) line.bullet = "num";
+    if (keycap) {
+      line.bullet = "num";
+      line.step = Number.parseInt(keycap, 10);
+    }
     rest = rest.slice(whole.length);
   }
   const hashes = /^#{1,3}\s+/.exec(rest);
@@ -170,6 +180,7 @@ export function toLines(raw: string[]): Line[] {
     if (!line.text || /^(\[\[(think|write)\]\])+$/.test(line.text)) {
       pending ??= { text: "", signs: "", hashes: false, bold: false, dash: false };
       pending.bullet = line.bullet ?? pending.bullet;
+      pending.step = line.step ?? pending.step;
       pending.signs += line.signs + line.text;
       continue;
     }
@@ -181,12 +192,14 @@ export function toLines(raw: string[]): Line[] {
     if (T.THINK_AS_ICON.includes(line.text)) line.bullet = "dot";
     if (pending) {
       line.bullet ??= pending.bullet;
+      line.step ??= pending.step;
       line.signs = pending.signs + line.signs;
       pending = undefined;
     }
     const numbered = /^(\*\*)?[0-9]+\.\s+/.exec(line.text);
     if (numbered && !T.H2.has(line.text)) {
       line.bullet = "num";
+      line.step = Number.parseInt(numbered[0].replace("**", ""), 10);
       line.text = (numbered[1] ?? "") + line.text.slice(numbered[0].length);
     }
     if (prev && !line.bullet) {
@@ -275,6 +288,8 @@ function readList(
   let heads = false;
   while (i < lines.length && lines[i].bullet === bullet && !headingLevel(lines[i])) {
     const l = lines[i++];
+    if (bullet === "num" && l.step !== (lines[start].step ?? 0) + items.length)
+      throw new Error(`step ${l.step} out of order: ${l.text}`);
     const inline = /^\*\*(.+?)\*\*\s*(?:[-–—]\s*)?(.+)$/.exec(l.text);
     let item: ListItem = inline ? { head: inline[1], text: inline[2] } : { text: l.text };
     const next = lines[i];
@@ -310,6 +325,13 @@ function roleOf(bullet: Bullet, items: ListItem[], title: string): ListRole {
   return short && items.length >= 3 ? "words" : "plain";
 }
 
+/** What every form of the book must know about a list besides its role. */
+function listTraits(first: Line, items: ListItem[]): Pick<ListBlock, "start" | "entries"> {
+  if (first.step && first.step > 1) return { start: first.step };
+  const mean = items.reduce((sum, i) => sum + i.text.length, 0) / items.length;
+  return items.length >= 24 && mean > 140 && items.every((i) => i.head) ? { entries: true } : {};
+}
+
 const link = (l: Line): LinkBlock | undefined => {
   const m = LINK.exec(l.text);
   return m ? { kind: "link", text: m[1], href: m[2] } : undefined;
@@ -322,6 +344,8 @@ function practices(lines: Line[]): Block[] {
   const out: Block[] = [];
   let i = 0;
   const isStart = (l: Line) => l.bullet && /\(Practice [^)]*\)$/.test(l.text);
+  /** What no longer belongs to a session. */
+  const isOutside = (l: Line) => caption(l) || READ_ON.test(l.text);
   while (i < lines.length) {
     const l = lines[i];
     if (!isStart(l)) {
@@ -333,7 +357,7 @@ function practices(lines: Line[]): Block[] {
     }
     const [, title, when] = /^(.*?) \((Practice [^)]*)\)$/.exec(l.text) as RegExpExecArray;
     const blocks: Block[] = [];
-    for (i++; i < lines.length && !isStart(lines[i]) && !caption(lines[i]); i++) {
+    for (i++; i < lines.length && !isStart(lines[i]) && !isOutside(lines[i]); i++) {
       const x = lines[i];
       if (/^Develop your own \w+ session\.$/.test(x.text))
         blocks.push({ kind: "h", level: 3, text: x.text });
@@ -402,16 +426,17 @@ export function blocksOf(lines: Line[]): Block[] {
       out.push({ kind: "h", level, text: shown(l) });
       const picture = T.PICTURES_AFTER[l.text];
       if (picture && next && /^(Begin|Free|Discover)/.test(next.text))
-        out.push({ kind: "figure", ...picture });
+        out.push({ kind: "figure", ...picture, ...credited(picture.id) });
       i++;
     } else if (l.bullet) {
       const { items, end } = readList(lines, i);
-      out.push({ kind: "list", role: roleOf(l.bullet, items, ""), items });
+      const role = roleOf(l.bullet, items, "");
+      out.push({ kind: "list", role, ...listTraits(l, items), items });
       i = end;
     } else if (isListTitle(l, next)) {
       const { items, end } = readList(lines, i + 1);
       const role = roleOf(next.bullet as Bullet, items, l.text);
-      out.push({ kind: "list", role, title: shown(l), items });
+      out.push({ kind: "list", role, title: shown(l), ...listTraits(next, items), items });
       i = end;
     } else if (HOLY.test(l.text)) {
       const items: ListItem[] = [];
@@ -448,12 +473,36 @@ function faq(lines: Line[]): Block[] {
   return out;
 }
 
+/** The warnings go behind the block they belong to; one that finds no place stops the builder. */
+export function withNotes(chapters: Chapter[], notes: Note[]): void {
+  for (const { chapter, after, item, title, text } of notes) {
+    const blocks = chapters.find((c) => c.id === slug(spell(chapter)))?.blocks ?? [];
+    const has = (b: Block) => blockStrings(b).some((s) => s.includes(after));
+    const at = blocks.findIndex(has);
+    const found = blocks[at];
+    const run = found?.kind === "practice" ? found.blocks : blocks;
+    if (at < 0) throw new Error(`no place for the note "${title}": ${after}`);
+    if (item) {
+      const own = found.kind === "list" && found.items.find((i) => i.text.includes(after));
+      if (!own || own.note) throw new Error(`no item for the note "${title}": ${after}`);
+      own.note = READ_NOTE;
+    }
+    run.splice(run.findIndex(has) + 1, 0, { kind: "idea", tone: "warning", title, text });
+  }
+}
+
+/** Commas that ended the lines of a list on the web page. */
+const withoutCommas = (b: Block): Block =>
+  b.kind === "list" && b.role === "words"
+    ? { ...b, items: b.items.map((i) => ({ ...i, text: i.text.replace(/[,.]$/, "") })) }
+    : b;
+
 /** `decided: false` gives the book as it read in August, for the comparison with the old PDF. */
 export function build(key: Book["key"], decided = true): Book {
   const short = key === "short";
   const specs = short ? T.SHORT_CHAPTERS : T.FULL_CHAPTERS;
   const august = applyEdits(sourceLines(key), short ? T.SHORT_EDITS : T.FULL_EDITS);
-  spell = decided ? speller(short ? T.SHORT_SPELLING : T.FULL_SPELLING) : (s) => s;
+  spell = decided ? speller(DECISIONS[key]) : (s) => s;
   credited = (id) => ({
     ...(decided && T.WITH_PERMISSION.includes(id) ? { credit: T.PERMISSION } : {}),
     ...(decided && T.SOURCES[id] ? { source: T.SOURCES[id] } : {}),
@@ -493,7 +542,8 @@ export function build(key: Book["key"], decided = true): Book {
     throw new Error(`${key}: chapter not found: ${specs[raw.length].src}`);
   parts.forEach((p, i) => {
     if (intros[i].length) p.intro = intros[i].join(" ");
-    if (p.intro?.startsWith(T.PART_CAPTION)) Object.assign(p, credited("spiritual-pilgrim"));
+    if (p.intro?.startsWith(T.PART_CAPTION))
+      Object.assign(p, { picture: T.PART_PICTURE }, credited(T.PART_PICTURE.id));
   });
 
   let number = 0;
@@ -522,15 +572,20 @@ export function build(key: Book["key"], decided = true): Book {
     };
   });
 
-  return {
+  const book: Book = {
     key,
     title: short ? "Simplified Practical Spirituality²" : "Simplified Practical Spirituality",
     edition: short ? "The Short Version" : "The Complete Guidebook",
+    ...{ about: T.EDITION[key].about, date: T.EDITION.date, imprint: T.EDITION[key].imprint },
     front: blocksOf(front),
     parts,
     chapters,
     back: blocksOf(back),
   };
+  if (!decided) return book;
+  withNotes(chapters, short ? SHORT_NOTES : FULL_NOTES);
+  for (const c of chapters) c.blocks = c.blocks.map(withoutCommas);
+  return setTypographically(book);
 }
 
 /** The heading of the full book that a short chapter points to, by its id of August. */

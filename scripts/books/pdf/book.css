@@ -63,6 +63,9 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
+code,
 ul,
 ol,
 li,
@@ -119,6 +122,14 @@ a {
 }
 .t-question {
   font: italic 400 13.6px/20px var(--face-text);
+}
+.t-quiet {
+  font: 400 12px/17px var(--face-text);
+  color: var(--ink);
+}
+.t-entry {
+  font: 700 21px/24px var(--face-display);
+  color: var(--night);
 }
 .t-small {
   font: 400 11.4px/16px var(--face-text);
@@ -339,6 +350,14 @@ a {
   border-radius: 50%;
   background: var(--gold-line);
 }
+/* The frame of a warning: the only frame of the book. One rule of 0.9 pt in ink: it holds in
+   grey print, and it does not look like a notice from another book beside the cream panels. */
+.frame {
+  position: absolute;
+  left: 0;
+  width: 109mm;
+  border: 1.2px solid var(--ink);
+}
 .band {
   position: absolute;
   left: -110px;
@@ -376,6 +395,7 @@ a {
 .ln.t-idea,
 .ln.t-quote,
 .ln.t-word,
+.ln.t-entry,
 .ln.t-num,
 .ln.t-num-small,
 .ln.t-index-head,

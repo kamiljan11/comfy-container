@@ -1,12 +1,13 @@
 import { createRouter } from "@tanstack/react-router";
 import { DefaultErrorComponent } from "./components/DefaultErrorComponent";
+import { restoresScroll } from "./lib/earlyScroll";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: {},
-    scrollRestoration: true,
+    scrollRestoration: restoresScroll(),
     // /o-mnie#engage etc. from the header dropdown: without this the router's
     // own scroll restoration wins and the page stays at the top.
     defaultHashScrollIntoView: { block: "start" },

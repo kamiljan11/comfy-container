@@ -4,7 +4,7 @@ import { T, type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
-import { useLang, ssrLangFor } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 
 /**
  * One footer for every route, rendered by __root next to SiteHeader. It used
@@ -63,10 +63,24 @@ const COPY: Record<Lang, Copy> = {
 
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [lang] = useLang(ssrLangFor(pathname));
+  const [lang] = usePageLang();
   const t = COPY[lang];
   // the "About" menu also has #anchors into /o-mnie; the footer lists pages only
   const aboutPages = ABOUT_ITEMS[lang].filter((a) => !a.hash);
+
+  // The page of the books is for readers sent by a friend: after "who wrote it" come a name, a mail
+  // address and the privacy page, not the menu of the business (shelf.css). The header still has it.
+  if (pathname === "/ksiazki") {
+    return (
+      <footer className="sf sf-quiet">
+        <div className="sf-bottom">
+          <span>&copy; {new Date().getFullYear()} Kamil Jan Włodarczyk</span>
+          <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+          <Link to="/polityka-prywatnosci">{t.privacy}</Link>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="sf">

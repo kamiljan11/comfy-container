@@ -2,10 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { BookErrorBoundary } from "../components/BookErrorBoundary";
 import { CoverImage } from "../components/books/CoverImage";
+import { LookInside } from "../components/books/LookInside";
 import shelfCss from "../components/books/shelf.css?url";
 import { GuruCall } from "../components/books/guru/GuruCall";
 import { FlowWaves } from "../components/FlowWaves";
-import { useLang } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
+import { ssrLangFor } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
 import { FILES, READER_COPY } from "../lib/reader/copy";
 import { minutes, type BookKey } from "../lib/reader/pages";
@@ -14,7 +16,7 @@ import { loadPlace, placeHash, type Place } from "../lib/reader/storage";
 import { pageMeta } from "../lib/seo";
 
 /**
- * /ksiazki: the two free books (ADR 0019). "Read" opens the text reader, on a phone and on a computer;
+ * /ksiazki: the two books (ADR 0019). "Read" opens the text reader, on a phone and on a computer;
  * the files are named by what they are for. The page-turning pictures of the printed pages (ADR 0005)
  * stay for wide screens and load only when somebody asks for them.
  */
@@ -44,9 +46,10 @@ const BOOKS: { key: BookKey; title: string }[] = [
 type Copy = {
   eyebrow: string;
   editions: Record<BookKey, string>;
-  chapters: (n: number) => string;
+  /** Which of the two is for whom. */
+  forWhom: Record<BookKey, string>;
   startHere: string;
-  english: string;
+  size: (edition: string, chapters: number, time: string) => string;
   read: string;
   goOn: string;
   contents: string;
@@ -63,15 +66,19 @@ const COPY: Record<Lang, Copy> = {
   pl: {
     eyebrow: "KSIĄŻKI",
     editions: { short: "Wersja skrócona", full: "Pełny przewodnik" },
-    chapters: (n) => `${n} rozdziałów`,
+    forWhom: {
+      short: "Na początek: najważniejsze myśli, praktyki i\u00a0pytania do przemyślenia.",
+      full: "Do powolnej pracy: te same tematy szerzej, z większą liczbą ćwiczeń i\u00a0przykładów.",
+    },
+    size: (edition, n, time) => `${edition} po angielsku: ${n} rozdziałów, ${time}`,
     startHere: "Zacznij od tej",
-    english: "Książki są po angielsku.",
     read: "Czytaj",
     goOn: "Czytaj dalej",
     contents: "Spis treści",
     take: "Do pobrania",
-    flip: "Przejrzyj strony wydania drukowanego",
-    flipLead: "Tak wygląda książka w pliku PDF, strona po stronie.",
+    flip: "Przejrzyj książkę strona po stronie",
+    flipLead:
+      "Tak wygląda książka w pliku PDF. To są obrazy stron; ten sam tekst do czytania otwiera „Czytaj” powyżej.",
     flipHint: "Przewracaj strony kliknięciem albo strzałkami na klawiaturze.",
     flipOpen: { short: "Pokaż wersję skróconą", full: "Pokaż pełny przewodnik" },
     loading: "Wczytuję książkę…",
@@ -80,15 +87,19 @@ const COPY: Record<Lang, Copy> = {
   en: {
     eyebrow: "BOOKS",
     editions: { short: "Short version", full: "Complete guidebook" },
-    chapters: (n) => `${n} chapters`,
+    forWhom: {
+      short: "For a first meeting: the main ideas, the practices and questions to think over.",
+      full: "For working through slowly: the same subjects in depth, with more exercises and examples.",
+    },
+    size: (edition, n, time) => `${edition} in English: ${n} chapters, ${time}`,
     startHere: "Start with this one",
-    english: "The books are in English.",
     read: "Read",
     goOn: "Continue reading",
     contents: "Contents",
     take: "Download",
-    flip: "Leaf through the printed edition",
-    flipLead: "This is how the book looks in the PDF, page by page.",
+    flip: "Leaf through the book page by page",
+    flipLead:
+      "This is how the book looks in the PDF. These are pictures of the pages; “Read” above opens the same text for reading.",
     flipHint: "Turn pages with a click or the arrow keys.",
     flipOpen: { short: "Show the short version", full: "Show the complete guidebook" },
     loading: "Loading the book…",
@@ -96,19 +107,30 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
+/** Title and description follow the language in the address; without one they are Polish, like the page. */
+const META: Record<Lang, { title: string; description: string; locale: "pl_PL" | "en_US" }> = {
+  pl: {
+    title: "Simplified Practical Spirituality: duchowość na co dzień | Kamil Jan",
+    description:
+      "Przewodnik Kamila Jana po duchowości na co dzień, w wersji krótkiej i pełnej, po angielsku. Do czytania od razu, także na telefonie, albo do pobrania jako EPUB i PDF, bezpłatnie i bez zapisu na listę.",
+    locale: "pl_PL",
+  },
+  en: {
+    title: "Simplified Practical Spirituality: books for everyday life | Kamil Jan",
+    description:
+      "A guide by Kamil Jan to spirituality in everyday life, in a short and a full version. Read it right away, also on a phone, or download the EPUB and PDF, free and without signing up.",
+    locale: "en_US",
+  },
+};
+
 export const Route = createFileRoute("/ksiazki")({
   loader: () => getShelf(),
   staleTime: Infinity,
-  head: () => ({
-    meta: [
-      ...pageMeta({
-        title: "Książki | Simplified Practical Spirituality | Kamil Jan",
-        description:
-          "Dwie darmowe książki Kamila Jana: praktyczny przewodnik ponad tradycjami, w wersji skróconej i pełnej. Po angielsku, do czytania na telefonie albo do pobrania jako PDF i EPUB, bez zapisu na listę.",
-        url: "https://kamiljan.com/ksiazki",
-        locale: "pl_PL",
-      }),
-    ],
+  head: ({ match }) => ({
+    meta: pageMeta({
+      ...META[ssrLangFor("/ksiazki", match.search)],
+      url: "https://kamiljan.com/ksiazki",
+    }),
     links: [
       { rel: "stylesheet", href: shelfCss },
       { rel: "canonical", href: "https://kamiljan.com/ksiazki" },
@@ -119,28 +141,35 @@ export const Route = createFileRoute("/ksiazki")({
 
 function BooksPage() {
   const shelf = Route.useLoaderData();
-  const [lang] = useLang("pl");
+  const [lang] = usePageLang();
   const b = T[lang].beyond;
   const c = COPY[lang];
 
   return (
     <div className="svc-page books-page">
       <FlowWaves />
-      <div className="container">
+      <main className="container">
         <header className="svc-head shelf-head">
           <span className="svc-eyebrow">{c.eyebrow}</span>
           <h1 className="svc-h1">{b.title}</h1>
+          <p className="svc-lead shelf-lead">{b.lead}</p>
+          <p className="shelf-facts">{b.facts}</p>
         </header>
         <div className="shelf">
           {BOOKS.map(({ key, title }) => (
             <BookCard key={key} book={key} title={title} size={shelf[key]} lang={lang} />
           ))}
         </div>
-        <p className="svc-lead shelf-lead">{b.body}</p>
-        <p className="shelf-note">{c.english}</p>
+        <LookInside lang={lang} />
         <GuruCall lang={lang} />
         <Flip lang={lang} />
-      </div>
+        <section className="shelf-author" aria-labelledby="shelf-author-h">
+          <h2 className="books-reader-h" id="shelf-author-h">
+            {b.author}
+          </h2>
+          <p className="svc-lead shelf-lead">{b.body}</p>
+        </section>
+      </main>
     </div>
   );
 }
@@ -175,8 +204,9 @@ function BookCard({
         <h2 className="shelf-title">
           <span lang="en">{title}</span>
         </h2>
+        <p className="shelf-for">{c.forWhom[book]}</p>
         <p className="shelf-size">
-          {c.editions[book]}, {c.chapters(size.chapters)}, {t.about(minutes(size.words))}
+          {c.size(c.editions[book], size.chapters, t.about(minutes(size.words)))}
         </p>
       </div>
       <div className="shelf-actions">

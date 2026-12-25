@@ -12,6 +12,7 @@ export const Route = createFileRoute("/cv")({
         description:
           "CV of Kamil Jan Włodarczyk, AI automation & implementation engineer. Reykjavík, Iceland.",
         url: "https://kamiljan.com/cv",
+        image: "https://kamiljan.com/og/cv.jpg",
       }),
     ],
     links: [{ rel: "canonical", href: "https://kamiljan.com/cv" }],
@@ -62,7 +63,7 @@ function CVPage() {
   const cv = CV_CONTENT[lang];
 
   return (
-    <div className="cv-page">
+    <main className="cv-page">
       <div className="read-progress" aria-hidden="true" />
       <div className="cv-bar cv-bar-end">
         <button type="button" className="cv-download" onClick={() => window.print()}>
@@ -194,6 +195,6 @@ function CVPage() {
           </section>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

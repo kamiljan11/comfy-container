@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { T, type Lang } from "../i18n";
 import { SERVICES, pickHomePains } from "../data/services";
+import { langHref } from "../lib/langHref";
 import { PainIcon } from "./PainIcon";
+import { SectionHead } from "./SectionHead";
 
 /**
  * The homepage's offer block, in the order a buyer thinks: first the problem
@@ -14,7 +16,7 @@ import { PainIcon } from "./PainIcon";
  * browser language.
  */
 
-const serviceHref = (slug: string, lang: Lang) => `/uslugi/${slug}?lang=${lang}`;
+const serviceHref = (slug: string, lang: Lang) => langHref(`/uslugi/${slug}`, lang);
 
 export function PainGrid({ lang }: { lang: Lang }) {
   const t = T[lang].pains;
@@ -22,9 +24,7 @@ export function PainGrid({ lang }: { lang: Lang }) {
   return (
     <section className="pains" id="problems">
       <div className="container">
-        <span className="section-label">{t.label}</span>
-        <h2 className="offer-title">{t.title}</h2>
-        <p className="offer-lead">{t.lead}</p>
+        <SectionHead station="problems" {...t} />
         <div className="pains-grid">
           {pains.map((p) => (
             <a key={p.slug} className="pain-card" href={serviceHref(p.slug, lang)}>
@@ -98,9 +98,7 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
   return (
     <section className="solutions" id="solutions">
       <div className="container">
-        <span className="section-label">{t.label}</span>
-        <h2 className="offer-title">{t.title}</h2>
-        <p className="offer-lead">{t.lead}</p>
+        <SectionHead station="solutions" {...t} />
         <div className="sol-wrap">
           <div className="sol-tabs" role="tablist" aria-orientation={orientation} onKeyDown={onKey}>
             {list.map((s, i) => (
@@ -129,10 +127,9 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
             id="sol-panel"
             aria-labelledby={`sol-tab-${current.slug}`}
           >
-            <span className="sol-eyebrow">{current.eyebrow}</span>
             <h3 className="sol-h">{current.h1}</h3>
             <p className="sol-lead">{current.lead}</p>
-            <a className="btn-primary sol-cta" href={serviceHref(current.slug, lang)}>
+            <a className="btn-ghost sol-cta" href={serviceHref(current.slug, lang)}>
               {t.more}
             </a>
           </div>

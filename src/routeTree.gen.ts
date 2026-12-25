@@ -18,6 +18,7 @@ import { Route as KsiazkiRouteImport } from './routes/ksiazki'
 import { Route as KursRouteImport } from './routes/kurs'
 import { Route as OMnieRouteImport } from './routes/o-mnie'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as KursPotwierdzRouteImport } from './routes/kurs_.potwierdz'
@@ -76,6 +77,11 @@ const OMnieRoute = OMnieRouteImport.update({
 const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
   id: '/polityka-prywatnosci',
   path: '/polityka-prywatnosci',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/kurs': typeof KursRoute
   '/o-mnie': typeof OMnieRoute
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/kurs_/potwierdz': typeof KursPotwierdzRoute
   '/obszary/$slug': typeof ObszarySlugRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap.xml'
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap.xml'
     | '/blog/$slug'
     | '/kurs/potwierdz'
     | '/obszary/$slug'
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/kurs'
     | '/o-mnie'
     | '/polityka-prywatnosci'
+    | '/sitemap.xml'
     | '/blog/$slug'
     | '/kurs_/potwierdz'
     | '/obszary/$slug'
@@ -313,6 +325,7 @@ export interface RootRouteChildren {
   KursRoute: typeof KursRoute
   OMnieRoute: typeof OMnieRoute
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   KursPotwierdzRoute: typeof KursPotwierdzRoute
   ObszarySlugRoute: typeof ObszarySlugRoute
@@ -392,6 +405,13 @@ declare module '@tanstack/react-router' {
       path: '/polityka-prywatnosci'
       fullPath: '/polityka-prywatnosci'
       preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -505,6 +525,7 @@ const rootRouteChildren: RootRouteChildren = {
   KursRoute: KursRoute,
   OMnieRoute: OMnieRoute,
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   KursPotwierdzRoute: KursPotwierdzRoute,
   ObszarySlugRoute: ObszarySlugRoute,

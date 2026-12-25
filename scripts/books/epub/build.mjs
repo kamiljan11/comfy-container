@@ -9,7 +9,18 @@ import sharp from "sharp";
 import { MARKS, pictureSources, plainText } from "../../../src/lib/books/model.ts";
 import { CREDITS_TITLE, readerPages } from "../../../src/lib/reader/pages.ts";
 import { META } from "../pdf/meta.mjs";
-import { blocks, chapterPage, esc, inline, page, partPage, sourcesPage } from "./render.ts";
+import {
+  backPage,
+  chapterPage,
+  esc,
+  exercisesPage,
+  frontPage,
+  page,
+  partPage,
+  sections,
+  sourcesPage,
+  titlePage,
+} from "./render.ts";
 import { zip } from "./zip.mjs";
 
 const ROOT = new URL("../../../", import.meta.url).pathname;
@@ -54,7 +65,7 @@ async function build(key) {
   const files = readdirSync(join(BOOKS, "figures"));
   const wanted = JSON.stringify(book).match(/"kind":"figure","id":"[a-z0-9-]+"/g) ?? [];
   const ids = wanted.map((m) => /"id":"([^"]+)"/.exec(m)[1]);
-  if (key === "full") ids.push("spiritual-pilgrim");
+  ids.push(...book.parts.flatMap((p) => (p.picture ? [p.picture.id] : [])));
   const figures = {};
   for (const id of ids) {
     const file = files.find((f) => parse(f).name === id);
@@ -74,8 +85,15 @@ async function build(key) {
 
   const ctx = { book: key, signs, figure: (id) => figures[id] };
   const spine = [];
-  /** Contents: { title, href, children } */
+  /** Contents: { title, href, children, quiet }; a quiet entry stands only in the menu of the device. */
   const toc = [];
+  const inside = (href, p) =>
+    sections(book, p).map((s) => ({
+      title: s.title,
+      href: `${href}#${s.id}`,
+      children: [],
+      quiet: s.entry,
+    }));
   const text = (name, title, body, type, role) => {
     const xhtml = page(title, body, type, role);
     add(
@@ -97,30 +115,27 @@ async function build(key) {
   const cover = text(
     "cover",
     "Cover",
-    `<div class="cover"><img src="../images/cover.jpg" alt="${esc(`${book.title}. ${book.edition}. Kamil Jan`)}"/></div>`,
+    `<div class="cover"><img src="../images/cover.jpg" alt="${esc(coverAlt(book, meta))}"/></div>`,
     "cover",
   );
-  const titlePage = text(
-    "title",
-    book.title,
-    `<div class="title"><h1>${esc(book.title)}</h1><p>${esc(book.edition)}</p><p>${esc(meta.author)}</p></div>
-<div class="imprint">${meta.imprint.map((t) => `<p>${inline(t, ctx)}</p>`).join("\n")}</div>`,
-    "titlepage",
-  );
+  const titleHref = text("title", book.title, titlePage(book, meta.author, ctx), "titlepage");
+  // the disclaimer stands beside the imprint, as in print
+  const last = pages.find((p) => p.kind === "back");
+  if (last) {
+    const href = text("disclaimer", "Disclaimer", backPage(last, ctx), "frontmatter");
+    toc.push({ title: "Disclaimer", href, children: [] });
+  }
   // the contents are a page of the book, too: right after the title, as in print
   spine.push("nav-xhtml");
 
   let body = "";
   let list = toc;
-  for (const p of pages) {
+  for (const p of pages.filter((x) => x !== last)) {
     if (p.opensPart) {
-      const drawing =
-        key === "full" && p.opensPart.number === 2 && figures["spiritual-pilgrim"]
-          ? {
-              src: figures["spiritual-pilgrim"],
-              alt: "Coloured wood engraving: a pilgrim puts his head through the edge of the starry sky",
-            }
-          : svg(`part-${p.opensPart.number}`);
+      const own = p.opensPart.picture;
+      const drawing = own
+        ? { src: figures[own.id], alt: own.alt }
+        : svg(`part-${p.opensPart.number}`);
       const title = plainText(p.opensPart.title);
       const href = text(
         `part-${p.opensPart.number}`,
@@ -139,14 +154,13 @@ async function build(key) {
       body ||= href;
     }
     if (p.part === null) list = toc;
-    const name = { front: "opening", back: "disclaimer" }[p.kind] ?? p.id;
     if (p.kind === "chapter") {
       const drawing =
         p.plate && existsSync(join(BOOKS, `plates/${p.plate.id}-phone.svg`))
           ? svg(p.plate.id)
           : undefined;
       const href = text(
-        name,
+        p.id,
         p.title,
         chapterPage(p, p.title, ctx, drawing),
         "chapter",
@@ -155,15 +169,22 @@ async function build(key) {
       list.push({
         title: p.number === null ? p.title : `${p.number}. ${p.title}`,
         href,
-        children: [],
+        children: inside(href, p),
       });
     } else {
-      const title = p.kind === "front" ? "Opening pages" : "Disclaimer";
-      const type = p.kind === "front" ? "frontmatter" : "backmatter";
-      const href = text(name, title, blocks(p.blocks, ctx), type);
-      list.push({ title, href, children: [] });
+      const title = "Opening pages";
+      const href = text("opening", title, frontPage(title, p, ctx), "frontmatter");
+      list.push({ title, href, children: inside(href, p) });
     }
   }
+
+  const EXERCISES = "Exercises";
+  const tasks = exercisesPage(EXERCISES, book, (id) => `${id}.xhtml`);
+  toc.push({
+    title: EXERCISES,
+    href: text("exercises", EXERCISES, tasks, "backmatter"),
+    children: [],
+  });
 
   const sources = pictureSources(book);
   if (sources.length) {
@@ -175,8 +196,9 @@ async function build(key) {
     });
   }
 
+  // `hidden` keeps a level off the printed page of contents; the menu of the device still has it
   const entries = (nodes) =>
-    `<ol>${nodes
+    `<ol${nodes.every((n) => n.quiet) ? ' hidden="hidden"' : ""}>${nodes
       .map(
         (n) =>
           `<li><a href="${n.href}">${esc(n.title)}</a>${n.children.length ? entries(n.children) : ""}</li>`,
@@ -187,7 +209,7 @@ async function build(key) {
     `<nav epub:type="toc" role="doc-toc" id="toc"><h1>Contents</h1>${entries(toc)}</nav>
 <nav epub:type="landmarks" id="landmarks" hidden="hidden"><h2>Landmarks</h2><ol>
 <li><a epub:type="cover" href="${cover}">Cover</a></li>
-<li><a epub:type="titlepage" href="${titlePage}">Title page</a></li>
+<li><a epub:type="titlepage" href="${titleHref}">Title page</a></li>
 <li><a epub:type="toc" href="nav.xhtml#toc">Contents</a></li>
 <li><a epub:type="bodymatter" href="${body}">Start of the text</a></li>
 </ol></nav>`,
@@ -208,7 +230,12 @@ async function build(key) {
 <dc:creator id="author">${esc(meta.author)}</dc:creator>
 <meta refines="#author" property="role" scheme="marc:relators">aut</meta>
 <dc:language>en</dc:language>
-<dc:rights>${esc(plainText(meta.imprint[1]))}</dc:rights>
+<dc:publisher>${esc(meta.author)}</dc:publisher>
+<dc:date>${book.date}</dc:date>
+<dc:description>${esc(book.about)}</dc:description>
+<dc:subject>Body, Mind &amp; Spirit</dc:subject>
+<dc:subject>Practical spirituality</dc:subject>
+<dc:rights>${esc(plainText(book.imprint[1]))}</dc:rights>
 <meta property="dcterms:modified">${new Date().toISOString().slice(0, 19)}Z</meta>
 <meta property="schema:accessMode">textual</meta>
 <meta property="schema:accessMode">visual</meta>
@@ -219,7 +246,7 @@ async function build(key) {
 <meta property="schema:accessibilityFeature">structuralNavigation</meta>
 <meta property="schema:accessibilityFeature">tableOfContents</meta>
 <meta property="schema:accessibilityHazard">none</meta>
-<meta property="schema:accessibilitySummary">All words are real text, also those that belong to the drawings. Pictures are described. Headings, lists and contents are marked as such.</meta>
+<meta property="schema:accessibilitySummary">All words of the book are real text, also those that stand with the drawings; the words on the cover are in its description. Every picture is described. Chapters, sections and lists are marked as such, and the contents lead to them. The videos the book links to are not part of it and are not described here.</meta>
 <meta name="cover" content="images-cover-jpg"/>
 </metadata>
 <manifest>
@@ -249,9 +276,21 @@ ${spine.map((id) => `<itemref idref="${id}"/>`).join("\n")}
   console.log(`${out}: ${(bytes.length / 1e6).toFixed(1)} MB, ${spine.length} pages in the spine`);
 }
 
+/** The cover is a picture of words: they are its description, and then the drawing. */
+function coverAlt(book, meta) {
+  const drawing = {
+    short: "a golden spiral that winds out from a light",
+    full: "a spiral of stars around a light",
+  };
+  const { goals, from } = meta.coverWords;
+  return `The ${book.title}. ${book.edition}. ${goals.join(". ")}. ${meta.author}. ${from}. Under the title, ${drawing[book.key]}.`;
+}
+
 /** Contents in the old form, for e-readers from before EPUB 3. */
 function ncx(key, title, toc) {
   let order = 0;
+  const depth = (nodes) =>
+    nodes.length ? 1 + Math.max(...nodes.map((n) => depth(n.children))) : 0;
   const points = (nodes) =>
     nodes
       .map((n) => {
@@ -262,7 +301,7 @@ function ncx(key, title, toc) {
   const map = points(toc);
   return `<?xml version="1.0" encoding="utf-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en">
-<head><meta name="dtb:uid" content="urn:uuid:${uuid(`kamiljan.com/ksiazki/${key}`)}"/><meta name="dtb:depth" content="2"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>
+<head><meta name="dtb:uid" content="urn:uuid:${uuid(`kamiljan.com/ksiazki/${key}`)}"/><meta name="dtb:depth" content="${depth(toc)}"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>
 <docTitle><text>${esc(title)}</text></docTitle>
 <navMap>${map}</navMap>
 </ncx>

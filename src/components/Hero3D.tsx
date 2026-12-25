@@ -39,7 +39,13 @@ export default function Hero3D() {
       const camera = new THREE.PerspectiveCamera(52, w / h, 0.1, 1000);
       camera.position.set(0, 0, 30);
 
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      } catch (error) {
+        // a browser without WebGL: the first screen is complete without the faint net behind it
+        console.warn("[hero] no WebGL, the net behind the title is left out", error);
+        return;
+      }
       renderer.setSize(w, h);
       // Lower the pixel ratio on phones — the network is a faint background, so the
       // quality cost is invisible but the fill-rate saving is large.
