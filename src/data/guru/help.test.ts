@@ -9,9 +9,10 @@ describe("help lines", () => {
   });
 
   it("are the same lines in the short row", () => {
-    const row = (lang: "pl" | "en") => shortHelp(lang).map(({ shown, short = shown }) => short);
-    expect(row("pl")).toEqual(["112", "800 70 2222", "findahelpline.com"]);
-    expect(row("en")).toEqual(["112", "1717 (Iceland)", "988 (USA)", "findahelpline.com"]);
+    const row = (lang: "pl" | "en") =>
+      shortHelp(lang).map(({ shown, short }) => short?.[lang] ?? shown);
+    expect(row("pl")).toEqual(["112", "800 70 2222", "inne kraje"]);
+    expect(row("en")).toEqual(["112", "1717 (Iceland)", "988 (USA)", "elsewhere"]);
     const all = HELP.flatMap((c) => c.lines);
     for (const line of [...shortHelp("pl"), ...shortHelp("en")]) expect(all).toContain(line);
   });

@@ -84,18 +84,22 @@ export function HelpRow({ lang }: { lang: Lang }) {
   return (
     <p className="guru-helpline">
       <span>{t.help}:</span>
-      {shortHelp(lang).map(({ tel, shown, short = shown, href }) =>
-        href ? (
+      {shortHelp(lang).map(({ tel, shown, short, href }) => {
+        const label = short?.[lang] ?? shown;
+        return href ? (
           <a key={href} href={href} target="_blank" rel="noreferrer">
-            {short}
-            <span className="guru-hidden"> {t.newTab}</span>
+            {label}
+            <span className="guru-hidden">
+              {" "}
+              {shown} {t.newTab}
+            </span>
           </a>
         ) : (
-          <a key={tel} href={`tel:${tel}`} aria-label={t.callUp(short)}>
-            {short}
+          <a key={tel} href={`tel:${tel}`} aria-label={t.callUp(label)}>
+            {label}
           </a>
-        ),
-      )}
+        );
+      })}
     </p>
   );
 }

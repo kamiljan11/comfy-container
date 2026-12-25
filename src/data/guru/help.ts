@@ -14,7 +14,7 @@ export interface HelpLine {
   tel: string;
   shown: string;
   /** In the short line, where no word stands next to the number. */
-  short?: string;
+  short?: Partial<Record<Lang, string>>;
   href?: string;
   who: Record<Lang, string>;
   source: string;
@@ -91,7 +91,7 @@ export const HELP: HelpCountry[] = [
       {
         tel: "1717",
         shown: "1717",
-        short: "1717 (Iceland)",
+        short: { en: "1717 (Iceland)" },
         who: {
           pl: "telefon i czat Czerwonego Krzyża: całą dobę, bezpłatnie",
           en: "Red Cross line and chat: day and night, free",
@@ -126,13 +126,14 @@ export const HELP: HelpCountry[] = [
       {
         tel: "988",
         shown: "988",
-        short: "988 (USA)",
+        short: { en: "988 (USA)" },
         who: { pl: "USA, kryzys psychiczny", en: "USA, mental crisis" },
         source: "https://988lifeline.org/",
       },
       {
         tel: "",
         shown: "findahelpline.com",
+        short: { pl: "inne kraje", en: "elsewhere" },
         href: "https://findahelpline.com/",
         who: {
           pl: "bezpłatne telefony i czaty w ponad 175 krajach",

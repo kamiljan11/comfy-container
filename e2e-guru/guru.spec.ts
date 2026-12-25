@@ -80,7 +80,7 @@ async function takePassage(page: Page) {
 
 for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full", CHAPTER])
   test(`stands on ${path}, says what it is, and fits a phone`, async ({ page }) => {
-    await openGuru(page, path);
+    await openGuru(page, path, false);
     const dialog = page.getByRole("dialog", { name: "Guru" });
     await expect(dialog).toContainText("Jestem AI, nie Kamilem");
     await expect(dialog).toContainText("Anthropic");
@@ -392,6 +392,16 @@ test.describe("with a mouse and a keyboard", () => {
     await inField();
     await expect(page.locator(".guru-turn")).toHaveCount(0);
   });
+});
+
+test("a small phone keeps room for the talk", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await openGuru(page);
+  await ask(page);
+  await expect(page.locator(".guru-a-answered")).toBeVisible();
+  await helpInSight(page);
+  const box = await page.locator(".rd-sheet-guru .guru").boundingBox();
+  expect(box?.height ?? 0).toBeGreaterThan(250);
 });
 
 test("an English reader sees Iceland first and 1717 in the short row", async ({ page }) => {

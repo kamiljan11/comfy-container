@@ -61,7 +61,8 @@ export function GuruWindow({
     // on a phone the keyboard would cover the window before anybody has read it
     if (!open) return;
     const consent = scroll.current?.querySelector<HTMLElement>(".guru-consent");
-    if (consent) consent.focus(); // it waited there since the last time
+    if (consent)
+      consent.focus(); // it waited there since the last time
     else if (hasFinePointer()) field.current?.focus();
   }, [open]);
   useKeptFocus(open, field, scroll);
@@ -154,7 +155,7 @@ export function GuruWindow({
             </button>
           )
         )}
-        <p className="guru-left">
+        <p className="guru-left" id={hint}>
           {!quota ? t.daily(GURU.visitor.day) : quota.left > 0 && t.left(quota.left, when ?? "")}
         </p>
         <div className="guru-ask">
@@ -182,9 +183,8 @@ export function GuruWindow({
             </button>
           )}
         </div>
-        <p className="guru-privacy" id={hint}>
-          {t.privacy}
-        </p>
+        {/* said again, and more fully, where the consent is asked for; after it the room belongs to the talk */}
+        {!agreed && <p className="guru-privacy">{t.privacy}</p>}
         {sure ? (
           <Sure key={sure} lang={lang} what={sure} onAnswer={onSure} />
         ) : (
