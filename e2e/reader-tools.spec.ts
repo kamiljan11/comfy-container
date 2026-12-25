@@ -102,3 +102,118 @@ test("the search opens with the cursor in its field, and more tools have names",
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Więcej narzędzi" })).toBeFocused();
 });
+
+test.describe("bookmarks", () => {
+  const mark = (page: Page) => page.getByRole("button", { name: "Zakładka przy tym akapicie" });
+  const kept = (page: Page) =>
+    page.locator(".rd-b[data-kept]").evaluateAll((all) => all.map((b) => b.id));
+  const saved = (page: Page) =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("kj-reader-notes-short") ?? "[]"));
+  const list = async (page: Page) => {
+    await page.getByRole("button", { name: "Więcej narzędzi" }).click();
+    await page.getByRole("button", { name: /^Zakładki i notatki/ }).click();
+    return page.getByRole("dialog", { name: "Zakładki i notatki" });
+  };
+
+  test("one tap keeps the paragraph on the screen, the next takes it away", async ({ page }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b6`);
+    await expect(mark(page)).toHaveAttribute("aria-pressed", "false");
+    await mark(page).click();
+    await expect(mark(page)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".rd-notice")).toContainText("Zakładka jest przy tym akapicie.");
+    const [id] = await kept(page);
+    expect(id).toMatch(/^b\d+$/);
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+
+    await page.reload();
+    await expect(page.locator(`#${id}[data-kept]`)).toHaveCount(1);
+    await expect(mark(page)).toHaveAttribute("aria-pressed", "true");
+    await mark(page).click();
+    await expect(mark(page)).toHaveAttribute("aria-pressed", "false");
+    expect(await saved(page)).toEqual([]);
+    await page.locator(".rd-notice").getByRole("button", { name: "Cofnij" }).click();
+    await expect.poll(() => kept(page)).toEqual([id]);
+  });
+
+  test("several in a chapter stand in the list with their words and date, and lead back", async ({
+    page,
+  }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b3`);
+    await mark(page).click();
+    await page.locator("#b16").evaluate((el) => {
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    await expect(mark(page)).toHaveAttribute("aria-pressed", "false");
+    await mark(page).click();
+    await page.goto("/ksiazki/short/activation-sessions?lang=pl");
+    await expect(page.locator(".rd[data-ready]")).toBeVisible();
+    await mark(page).click();
+
+    const sheet = await list(page);
+    await expect(sheet.locator("h3").first()).toHaveText("Rozdział 2. What Is Spirituality?");
+    const rows = sheet.locator(".rd-note-entry");
+    await expect(rows).toHaveCount(3);
+    await expect(rows.first().locator("small")).toHaveText(/^\d+ \p{L}+ 20\d\d$/u);
+    const second = (await saved(page))[1];
+    expect(second.words.length).toBeGreaterThan(10);
+    await expect(rows.nth(1)).toContainText(second.words);
+
+    // removed in the list, and brought back there
+    await rows.nth(1).getByRole("button", { name: "Usuń" }).click();
+    await expect(rows).toHaveCount(2);
+    await sheet.getByRole("button", { name: "Cofnij" }).click();
+    await expect(rows).toHaveCount(3);
+
+    await rows.nth(1).getByRole("link").click();
+    await expect(sheet).toBeHidden();
+    await expect(page).toHaveURL(new RegExp(`${CHAPTER}(\\?lang=pl)?#b${second.block}$`));
+    await expect(page.locator(`#b${second.block}[data-kept]`)).toBeInViewport();
+  });
+
+  test("is found again when the text has changed since", async ({ page }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b9`);
+    await mark(page).click();
+    const [id] = await kept(page);
+    // as if two paragraphs before it were new in today's text
+    await page.evaluate(() => {
+      const all = JSON.parse(localStorage.getItem("kj-reader-notes-short")!);
+      all[0].block -= 2;
+      localStorage.setItem("kj-reader-notes-short", JSON.stringify(all));
+    });
+    await page.reload();
+    await expect.poll(() => kept(page)).toEqual([id]);
+  });
+
+  test("goes to another device in a file, with nothing lost there", async ({ page }) => {
+    await known(page);
+    await start(page, `${CHAPTER}?lang=pl#b6`);
+    await mark(page).click();
+    let sheet = await list(page);
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      sheet.getByRole("button", { name: "Zapisz do pliku" }).click(),
+    ]);
+    expect(file.suggestedFilename()).toMatch(/^ksiazki-kamiljan-\d{4}-\d\d-\d\d\.json$/);
+    const path = await file.path();
+
+    // the other device: it has a bookmark of its own
+    await page.evaluate(() => localStorage.clear());
+    await page.goto("/ksiazki/short/activation-sessions?lang=pl");
+    await expect(page.locator(".rd[data-ready]")).toBeVisible();
+    await mark(page).click();
+    sheet = await list(page);
+    await sheet.locator('input[type="file"]').setInputFiles(path);
+    await expect(sheet.locator(".rd-notice")).toContainText("Nowych pozycji: 1.");
+    await expect(sheet.locator(".rd-note-entry")).toHaveCount(2);
+    await sheet.locator('input[type="file"]').setInputFiles(path);
+    await expect(sheet.locator(".rd-notice")).toContainText("już tu było");
+    await sheet
+      .locator('input[type="file"]')
+      .setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+    await expect(sheet.locator(".rd-notice")).toContainText("To nie jest plik z tej strony");
+    await expect(sheet.locator(".rd-note-entry")).toHaveCount(2);
+  });
+});

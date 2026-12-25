@@ -21,6 +21,7 @@ import { useSteadyLinks } from "./useSteadyLinks";
 import { BarEnd, BarStart } from "./tools/BarTools";
 import { Hint } from "./tools/Hint";
 import { NoticeLine } from "./tools/Notice";
+import { useBookmarks } from "./tools/useBookmarks";
 import { useHint } from "./tools/useHint";
 import { useLoaded } from "./tools/useLoaded";
 import { useNotice } from "./tools/useNotice";
@@ -40,8 +41,10 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     page,
     book.pages,
   );
-  const [sheet, setSheet] = useState<"contents" | "look" | "more" | null>(null);
+  const [sheet, setSheet] = useState<"contents" | "look" | "more" | "notes" | null>(null);
   const closeSheet = () => setSheet(null);
+  /** One panel may open another: the late "closed" of the first must not take the second away. */
+  const closed = (name: typeof sheet) => () => setSheet((s) => (s === name ? null : s));
   const [shown, setShown] = useState<number>();
   useEffect(() => {
     // measured when the panel opens and after every change of size
@@ -55,6 +58,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     setSheet(null);
     say({ text: w.notLoaded });
   };
+  const showNotes = () => setSheet("notes");
+  const { notes, here, toggle } = useBookmarks({
+    root,
+    book: book.key,
+    open,
+    w,
+    say,
+    onList: showNotes,
+  });
+  const list = useLoaded(sheet === "notes", () => import("./tools/NotesPanel"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
   useArrival(root, current);
@@ -150,7 +163,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           </svg>
           <span className="rd-word">{w.contents}</span>
         </Link>
-        <BarStart w={w} onFind={openSearch} />
+        <BarStart w={w} bookmarked={here} onBookmark={toggle} onFind={openSearch} />
         <p className="rd-where">
           <span>{left > 0 ? t.left(left) : next ? t.nextUp(nameInBar(next, t)) : t.endMark}</span>
           <span>{t.ofBook(percent)}</span>
@@ -172,9 +185,14 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         open={sheet === "contents"}
         title={t.contents}
         close={t.close}
-        onClose={closeSheet}
+        onClose={closed("contents")}
       >
         <Search book={book} t={t} onPick={closeSheet}>
+          {notes.length > 0 && (
+            <button type="button" className="rd-to-notes" onClick={showNotes}>
+              {w.notes} <small>{notes.length}</small>
+            </button>
+          )}
           <Contents book={book} t={t} mark={{ id: page.id, label: t.here }} onPick={closeSheet} />
         </Search>
       </Sheet>
@@ -183,7 +201,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         open={sheet === "look"}
         title={t.look}
         close={t.close}
-        onClose={closeSheet}
+        onClose={closed("look")}
       >
         <LookSettings
           t={t}
@@ -198,9 +216,37 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         open={sheet === "more"}
         title={w.more.name}
         close={t.close}
-        onClose={closeSheet}
+        onClose={closed("more")}
       >
-        {more && <more.MorePanel book={book} t={t} w={w} leftBook={t.about(leftBook)} />}
+        {more && (
+          <more.MorePanel
+            book={book}
+            t={t}
+            w={w}
+            leftBook={t.about(leftBook)}
+            notes={notes.length}
+            onNotes={showNotes}
+          />
+        )}
+      </Sheet>
+      <Sheet
+        name="notes"
+        open={sheet === "notes"}
+        title={w.notes}
+        close={t.close}
+        onClose={closed("notes")}
+      >
+        {list && (
+          <list.NotesPanel
+            book={book}
+            open={open}
+            t={t}
+            w={w}
+            lang={lang}
+            onPick={closeSheet}
+            onPrefs={setPrefs}
+          />
+        )}
       </Sheet>
     </div>
   );

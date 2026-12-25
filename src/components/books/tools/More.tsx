@@ -11,17 +11,27 @@ export function MorePanel({
   t,
   w,
   leftBook,
+  notes,
+  onNotes,
 }: {
   book: BookInfo;
   t: ReaderCopy;
   w: ToolsCopy;
   /** Time to the end of the book, in words. */
   leftBook: string;
+  /** How many bookmarks and marked words there are. */
+  notes: number;
+  onNotes: () => void;
 }) {
   return (
     <div className="rd-sheet-scroll rd-more">
       <p className="rd-more-left">{w.leftBook(leftBook)}</p>
       <ul role="list">
+        <li>
+          <button type="button" onClick={onNotes}>
+            {w.notes} {notes > 0 && <small>{notes}</small>}
+          </button>
+        </li>
         <FullScreen w={w} />
         <li>
           <Link to="/ksiazki/$book" params={{ book: book.key }} activeOptions={{ exact: true }}>

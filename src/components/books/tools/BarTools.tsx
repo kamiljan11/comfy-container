@@ -4,17 +4,39 @@ import type { Notice } from "./useNotice";
 import { Sign, Tool } from "./Tool";
 
 /** Tools between the contents and the line that says where one is. */
-export function BarStart({ w, onFind }: { w: ToolsCopy; onFind: () => void }) {
+export function BarStart({
+  w,
+  bookmarked,
+  onBookmark,
+  onFind,
+}: {
+  w: ToolsCopy;
+  /** A bookmark is on the screen now. */
+  bookmarked: boolean;
+  onBookmark: () => void;
+  onFind: () => void;
+}) {
   return (
-    <Tool
-      name={w.find.name}
-      word={w.find.word}
-      className="rd-tool-find"
-      aria-haspopup="dialog"
-      onClick={onFind}
-    >
-      <Sign name="find" />
-    </Tool>
+    <>
+      <Tool
+        name={w.bookmark.name}
+        word={w.bookmark.word}
+        className="rd-tool-bookmark"
+        aria-pressed={bookmarked}
+        onClick={onBookmark}
+      >
+        <Sign name="bookmark" />
+      </Tool>
+      <Tool
+        name={w.find.name}
+        word={w.find.word}
+        className="rd-tool-find"
+        aria-haspopup="dialog"
+        onClick={onFind}
+      >
+        <Sign name="find" />
+      </Tool>
+    </>
   );
 }
 
