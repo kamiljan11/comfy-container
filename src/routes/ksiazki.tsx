@@ -34,6 +34,8 @@ type Copy = {
   read: string;
   contents: string;
   take: string;
+  /** Which file is for which device. */
+  devices: string;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -49,6 +51,8 @@ const COPY: Record<Lang, Copy> = {
     read: "Czytaj",
     contents: "Spis treści",
     take: "Do pobrania",
+    devices:
+      "EPUB otworzysz w telefonie i na czytnikach PocketBook i Kobo, a na Kindle wyślesz go przez Send to Kindle. PDF jest na komputer i do druku.",
   },
   en: {
     eyebrow: "BOOKS",
@@ -62,6 +66,8 @@ const COPY: Record<Lang, Copy> = {
     read: "Read",
     contents: "Contents",
     take: "Download",
+    devices:
+      "The EPUB opens on phones and on PocketBook and Kobo readers; for a Kindle, use Amazon’s Send to Kindle. The PDF is for a computer and for print.",
   },
 };
 
@@ -117,6 +123,7 @@ function BooksPage() {
           {BOOKS.map(({ key, title }) => (
             <BookCard key={key} book={key} title={title} size={shelf[key]} lang={lang} />
           ))}
+          <p className="shelf-size shelf-devices">{c.devices}</p>
         </div>
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">

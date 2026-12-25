@@ -3,7 +3,9 @@
     python3 -I scripts/books/epub/check.py book.epub ...
 
 Covers: the OCF container, the package document, manifest and spine, the navigation document, links and
-fragments, pictures and their alternative texts, and our own rule: no fixed sizes, no colours, no scripts.
+fragments, pictures and their alternative texts, and our own rules: no fixed sizes, no colours, no scripts;
+pictures that also a weak black-and-white reader shows: baseline JPEG or plain PNG, no SVG, no long side
+over 1600, no tall picture without a limit to its width. How they look without colour: grey.mjs.
 Does not cover: the full XHTML and CSS schemas, and how a given e-reader draws the book.
 """
 import posixpath
@@ -19,8 +21,49 @@ X = "{http://www.w3.org/1999/xhtml}"
 OPF = "{http://www.idpf.org/2007/opf}"
 DC = "{http://purl.org/dc/elements/1.1/}"
 EPUB = "{http://www.idpf.org/2007/ops}"
-XML_TYPES = {"application/xhtml+xml", "image/svg+xml", "application/x-dtbncx+xml"}
-CORE = XML_TYPES | {"image/jpeg", "image/png", "text/css"}
+XML_TYPES = {"application/xhtml+xml", "application/x-dtbncx+xml"}
+CORE = {"application/xhtml+xml", "application/x-dtbncx+xml", "image/jpeg", "image/png", "text/css"}
+SVG = "{http://www.w3.org/2000/svg}"
+LONGEST = 1600
+# Width to height of the page of the oldest readers (600x800), and the width style.css leaves a tall picture there.
+PAGE = 800 / 600
+TALL = 0.8
+SIGN = re.compile(r"/sign-[a-z]+\.png$")
+
+
+def jpeg(data):
+    """Size and faults of a JPEG, read from its header."""
+    at = 2
+    while at + 9 < len(data) and data[at] == 0xFF:
+        kind = data[at + 1]
+        if kind == 0xFF:  # filling
+            at += 1
+            continue
+        if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            bits, high, wide, colours = struct.unpack(">BHHB", data[at + 4 : at + 10])
+            bad = [] if kind in (0xC0, 0xC1) else ["JPEG is not baseline (progressive?)"]
+            return wide, high, bad + ([] if bits == 8 and colours in (1, 3) else ["JPEG is not 8-bit RGB or grey"])
+        at += 2 + struct.unpack(">H", data[at + 2 : at + 4])[0]
+    return 0, 0, ["JPEG without a size"]
+
+
+def png(data, sign):
+    """Size and faults of a PNG. Only a sign may be transparent: it stands out on white and on black."""
+    wide, high, bits, colour, _, _, interlace = struct.unpack(">IIBBBBB", data[16:29])
+    bad = [] if bits <= 8 and not interlace else ["PNG is interlaced or has more than 8 bits"]
+    clear = colour in (4, 6) or b"tRNS" in data[: data.index(b"IDAT")]
+    return wide, high, bad + (["PNG is transparent, so its look hangs on the page"] if clear and not sign else [])
+
+
+def picture(name, kind, data):
+    """Size of a picture and what a weak reader would not take."""
+    if kind == "image/jpeg" and data[:3] == b"\xff\xd8\xff":
+        wide, high, bad = jpeg(data)
+    elif kind == "image/png" and data[:8] == b"\x89PNG\r\n\x1a\n":
+        wide, high, bad = png(data, SIGN.search(name))
+    else:
+        return 0, 0, [f"file is not what the manifest says: {kind}"]
+    return wide, high, bad + ([] if max(wide, high) <= LONGEST else [f"{wide}x{high}, over {LONGEST}"])
 
 
 def must(found, what="part of the package"):
@@ -78,6 +121,14 @@ def check(path):
     need(all(i.get("media-type") in CORE for i in items), "not a core media type")
     props = [p for i in items for p in (i.get("properties") or "").split()]
     need(props.count("nav") == 1 and props.count("cover-image") == 1, "nav or cover-image")
+    cover_id = next((i.get("id") for i in items if "cover-image" in (i.get("properties") or "").split()), None)
+    old_cover = md.find(f"{OPF}meta[@name='cover']")
+    need(cover_id and old_cover is not None and old_cover.get("content") == cover_id, "cover not marked for old readers")
+    sizes = {}
+    for p, i in by_path.items():
+        if (i.get("media-type") or "").startswith("image/") and p in names:
+            *sizes[p], faults = picture(p, i.get("media-type"), z.read(p))
+            bad.extend(f"{p}: {f}" for f in faults)
     spine = must(opf.find(f"{OPF}spine"), "spine")
     refs = [r.get("idref") for r in spine]
     need(refs and set(refs) <= set(ids) and len(set(refs)) == len(refs), "spine")
@@ -110,16 +161,23 @@ def check(path):
             continue
         need(t.get("lang") == "en" and t.find(f"{X}head/{X}title").text, f"{p}: lang or title")
         need(t.find(f"{X}body") is not None and len(t) == 2, f"{p}: head and body")
-        has_svg = any(e.tag == "{http://www.w3.org/2000/svg}svg" for e in t.iter())
-        need(has_svg == ("svg" in (by_path[p].get("properties") or "").split()), f"{p}: property svg")
+        need(not any(str(e.tag).startswith(SVG) for e in t.iter()), f"{p}: SVG, which old readers do not draw")
+        limited = {e for d in t.iter(f"{X}div") if d.get("class") == "cover" for e in d.iter(f"{X}img")}
         levels = [int(e.tag[-1]) for e in t.iter() if re.fullmatch(re.escape(X) + "h[1-6]", str(e.tag))]
         need(all(b - a <= 1 for a, b in pairwise(levels)), f"{p}: heading level skipped {levels}")
         for e in t.iter():
             need(not e.get("style") and e.tag != f"{X}script", f"{p}: style attribute or script")
             if e.tag == f"{X}img":
                 pictures += 1
+                file = target(p, e.get("src"))
+                used.add(file)
+                if SIGN.search(file):  # silent where it repeats the words beside it, but never without "alt"
+                    need(e.get("alt") is not None and e.get("width"), f"{p}: sign without alt or width")
+                    continue
                 need(e.get("alt"), f"{p}: picture without alternative text: {e.get('src')}")
-                used.add(target(p, e.get("src")))
+                wide, high = sizes.get(file, (0, 0))
+                share = TALL if e in limited or e.get("class") == "tall" else 1
+                need(high * share <= wide * PAGE, f"{p}: higher than the page of an old reader: {e.get('src')}")
             if e.tag == f"{X}link":
                 used.add(target(p, e.get("href")))
             if e.tag == f"{X}a":
@@ -168,6 +226,8 @@ def check(path):
     need(ncx.find(f"{n}head/{n}meta[@name='dtb:uid']").get("content") == ident.text, "ncx identifier")
 
     css = re.sub(r"/\*.*?\*/", "", z.read(posixpath.join(base, "style.css")).decode(), flags=re.DOTALL)
+    limit = re.search(r"img\.tall,\s*\.cover img\s*\{\s*max-width: (\d+)%", css)
+    need(limit and int(limit[1]) <= TALL * 100, "css: tall pictures without a limit")
     need(not re.search(r"font-size:\s*[\d.]+(px|pt|cm|mm)", css), "fixed font size")
     need(not re.search(r"#[0-9a-f]{3,6}\b|rgb|background|font-family|url\(", css), "colour, face or file in css")
     need(all(v.strip() == "inherit" for v in re.findall(r"[^-]color:([^;]+)", css)), "colour in css")

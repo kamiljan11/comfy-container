@@ -25,10 +25,11 @@ import {
 } from "../books/model";
 import { readerPages, type Plates } from "./pages";
 
-const sign = '<svg xmlns="http://www.w3.org/2000/svg"></svg>';
-const signs = Object.fromEntries(Object.keys(MARKS).map((m) => [m, sign])) as Context["signs"];
-const drawing = { src: "x.svg", alt: "" };
-const ctx = (book: Book): Context => ({ book: book.key, signs, figure: () => "x.jpg" });
+const signs = Object.fromEntries(
+  Object.keys(MARKS).map((m) => [m, `sign-${m}.png`]),
+) as Context["signs"];
+const drawing = { src: "x.png", alt: "" };
+const ctx = (book: Book): Context => ({ book: book.key, signs, figure: () => ({ src: "x.jpg" }) });
 
 /** Words of a page as a reader sees them: tags away, characters back. Our own line under a picture of
  *  somebody else is not the author's and has its own test. */
@@ -93,6 +94,13 @@ describe("pages that hold together at large letters", () => {
     expect(rules("figure")).toContain("break-inside: avoid");
     expect(rules("figcaption")).toContain("break-before: avoid");
   });
+  it("limits a tall picture also for a reader that does not know vh", () => {
+    const tall = { ...ctx(full as Book), figure: () => ({ src: "x.jpg", tall: true }) };
+    const picture: Block = { kind: "figure", id: "x", alt: "A tall one", caption: "Its name" };
+    expect(render([picture], tall)).toContain('<img class="tall" src="x.jpg" alt="A tall one"/>');
+    expect(rules("img.tall")).toMatch(/max-width: 80%/);
+    expect(rules(".cover img")).toMatch(/max-width: 80%/);
+  });
   it("does not cut a heading at the end of a page", () => {
     for (const h of ["h1", "h2", "h3"]) {
       expect(rules(h)).toContain("break-inside: avoid");
@@ -134,19 +142,19 @@ describe("what a screen reader says", () => {
       const lists = chapter(book, id).match(/<section class="questions"[^>]*>[\s\S]*?<\/section>/g);
       expect(lists?.length).toBeGreaterThan(0);
       for (const l of lists ?? []) {
-        expect(l).not.toContain("aria-label");
-        expect(l).toContain('aria-hidden="true"');
+        expect(l).toContain('<img class="sign" src="sign-think.png" alt="" ');
+        expect(l).not.toMatch(/alt="[^"]/);
       }
     }
   });
   it("does not hear a sign that only decorates a name", () => {
     const names = ["One", "[[think]] Two", "Three"].map((text) => ({ text }));
     const list = render([{ kind: "list", role: "words", items: names }], ctx(full as Book));
-    expect(list).toMatch(/<svg class="sign" aria-hidden="true"[^>]*><\/svg> Two/);
+    expect(list).toMatch(/<img class="sign" src="sign-think\.png" alt=""[^>]*\/> Two/);
   });
   it("still names the sign where the author explains it", () => {
     expect(frontPage("Opening pages", pageOf(full, "opening"), ctx(full as Book))).toMatch(
-      /When you see <svg class="sign" role="img" aria-label="Think"/,
+      /When you see <img class="sign" src="sign-think\.png" alt="Think"/,
     );
   });
   it("hears the words of a drawing as text, not as a second set of headings", () => {

@@ -87,6 +87,11 @@ figure img {
   max-width: 100%;
   max-height: 55vh;
 }
+/* Old readers do not know "vh": without this a tall picture would run over the end of their page. */
+img.tall,
+.cover img {
+  max-width: 80%;
+}
 /* The picture of a part stands under its number and title, over a long caption. */
 .opening figure img {
   max-height: 40vh;
@@ -230,7 +235,6 @@ figcaption {
   text-align: center;
 }
 .cover img {
-  max-width: 100%;
   max-height: 100vh;
 }
 .title {

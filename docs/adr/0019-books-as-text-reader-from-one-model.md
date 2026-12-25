@@ -47,6 +47,9 @@ for an easier way to read on small screens, with the author's words untouched.
   makes the shop picture, the art for the first page of the PDF and the places of its letters, `jacket.mjs` the cover
   for print, whose spine follows the page count of the print file.
 - The EPUB is written by `scripts/books/epub/` without new packages and checked by our own `check.py`.
+- Its pictures are made for the weakest reader (`pictures.mjs`): baseline JPEG for photos, opaque PNG on the dark ground
+  for the drawings, so that nothing depends on SVG support, on CSS or on the colour of the page, and a dark page gets no
+  white box. Dark ink on a clear ground was the other way; it is lost on a dark page. `grey.mjs` measures them in 16 greys.
 - The flipbook stayed for windows of 900 px and more until 25.12.2026; the shelf now only leads into the reader and to the files.
 
 ## Alternatives considered

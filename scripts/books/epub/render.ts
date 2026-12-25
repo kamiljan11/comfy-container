@@ -29,17 +29,20 @@ import {
 const SITE = "https://kamiljan.com/ksiazki";
 
 export interface Drawing {
-  /** Where the page finds the file, "../images/peak.svg". */
+  /** Where the page finds the file, "../images/peak.png". */
   src: string;
   alt: string;
+  /** So much higher than wide that it needs a limit to fit on a page (style.css). */
+  tall?: boolean;
 }
 
 export interface Context {
   book: BookKey;
-  /** The author's signs as SVG markup without size, drawn in the colour of the text. */
+  /** Where the page finds the author's signs, "../images/sign-think.png". Files and no SVG in the text:
+   *  old readers and the converter for Kindle do not draw it reliably. */
   signs: Record<MarkName, string>;
   /** Picture of a `figure` id; undefined when there is no file. */
-  figure: (id: string) => string | undefined;
+  figure: (id: string) => Omit<Drawing, "alt"> | undefined;
 }
 
 export const esc = (s: string): string =>
@@ -68,13 +71,9 @@ const linkOwnPage = (list: InlineNode[]): InlineNode[] =>
 
 /** `quiet`: the sign repeats what the words or the label above already say, so nobody hears it. */
 export function inline(src: Inline, ctx: Context, quiet = false): string {
+  // width and height hold the sign small where the style sheet is not read
   const mark = (name: MarkName) =>
-    ctx.signs[name].replace(
-      "<svg ",
-      quiet
-        ? `<svg class="sign" aria-hidden="true" `
-        : `<svg class="sign" role="img" aria-label="${MARK_LABELS[name]}" `,
-    );
+    `<img class="sign" src="${ctx.signs[name]}" alt="${quiet ? "" : MARK_LABELS[name]}" width="20" height="20"/>`;
   const render = (nodes: InlineNode[]): string =>
     nodes
       .map((n) => {
@@ -138,9 +137,12 @@ const credit = (line: Inline | undefined, ctx: Context): string =>
 export const sourcesPage = (title: string, lines: Inline[], ctx: Context): string =>
   `<h1>${esc(title)}</h1>\n<ul class="sources">${lines.map((l) => `<li>${inline(l, ctx)}</li>`).join("\n")}</ul>`;
 
+const image = (d: Drawing) =>
+  `<img${d.tall ? ' class="tall"' : ""} src="${esc(d.src)}" alt="${esc(d.alt)}"/>`;
+
 /** A picture and the words under it are one piece: first its caption, then our line of credit. */
 function figure(d: Drawing | undefined, ctx: Context, caption?: Inline, by?: Inline): string {
-  const img = d ? `<img src="${esc(d.src)}" alt="${esc(d.alt)}"/>` : "";
+  const img = d ? image(d) : "";
   const under = [caption ? inline(caption, ctx) : "", credit(by, ctx)].join("");
   if (!under) return img && `<figure class="bare">${img}</figure>`;
   return `<figure>${img}<figcaption>${under}</figcaption></figure>`;
@@ -177,8 +179,8 @@ export function block(b: Block, ctx: Context, level?: 2 | 3, index?: number): st
     case "link":
       return link(b, ctx);
     case "figure": {
-      const src = ctx.figure(b.id);
-      return figure(src ? { src, alt: b.alt } : undefined, ctx, b.caption, b.credit);
+      const file = ctx.figure(b.id);
+      return figure(file && { ...file, alt: b.alt }, ctx, b.caption, b.credit);
     }
     case "faq":
       return `<section class="faq"><h2>${inline(b.q, ctx)}</h2><p>${inline(b.a, ctx)}</p></section>`;
@@ -266,8 +268,7 @@ ${body}
 `;
 }
 
-const picture = (d: Drawing) =>
-  `<div class="plate"><img src="${esc(d.src)}" alt="${esc(d.alt)}"/></div>`;
+const picture = (d: Drawing) => `<div class="plate">${image(d)}</div>`;
 
 /** Number, title and picture: one piece that no page break may take apart. */
 const opening = (number: string, title: string, below: string) => `<div class="opening">

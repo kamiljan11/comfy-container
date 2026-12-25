@@ -389,6 +389,7 @@ test("the files are named by what they are for, and they are there", async ({ pa
   await page.goto("/ksiazki");
   await expect(page.getByRole("link", { name: "EPUB na telefon albo czytnik" })).toHaveCount(2);
   await expect(page.getByRole("link", { name: "PDF na komputer i do druku" })).toHaveCount(2);
+  await expect(page.getByText("na Kindle wyślesz go przez Send to Kindle")).toHaveCount(1);
   for (const href of await page
     .locator(".shelf-files a")
     .evaluateAll((all) => all.map((a) => a.getAttribute("href")!))) {
