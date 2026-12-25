@@ -6,14 +6,32 @@ const KEEP =
 /** Lists in columns are read column by column, so they are not cut across, unless they are very long. */
 const WHOLE = ".rd-columns ul";
 
+/** Lines of a paragraph that ends with a colon which go with what it announces: two, so that no line of it
+ *  stands alone at the top of the next page. */
+const ANNOUNCES = 2;
+const announces = (p: Element | null | undefined): boolean =>
+  !!p && /:\s*$/.test(p.textContent ?? "");
+
 /** Lines of text and pictures of a chapter, from its top. */
 function unitsOf(chapter: HTMLElement, top: number): Unit[] {
   const units: Unit[] = [];
   const range = document.createRange();
   const walk = document.createTreeWalker(chapter, NodeFilter.SHOW_TEXT);
   let last: Unit | undefined;
+  /** The paragraph being measured and its first line among the units. */
+  let paragraph: Element | null | undefined;
+  let first = 0;
+  const close = () => {
+    if (announces(paragraph))
+      for (const u of units.slice(Math.max(first, units.length - ANNOUNCES))) u.keep = true;
+  };
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
     if (!n.nodeValue?.trim()) continue;
+    const owner = n.parentElement?.closest("p, li");
+    if (owner !== paragraph) {
+      close();
+      [paragraph, first] = [owner, units.length];
+    }
     range.selectNodeContents(n);
     const keep = !!n.parentElement?.closest(KEEP);
     for (const r of range.getClientRects()) {
@@ -26,6 +44,7 @@ function unitsOf(chapter: HTMLElement, top: number): Unit[] {
       } else units.push((last = { top: a, bottom: b, ...(keep ? { keep } : {}) }));
     }
   }
+  close();
   for (const el of chapter.querySelectorAll(`img, ${WHOLE}`)) {
     const r = el.getBoundingClientRect();
     if (r.height === 0) continue;

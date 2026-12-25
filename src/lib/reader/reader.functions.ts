@@ -9,6 +9,7 @@ import {
   type PageInfo,
   type ReaderPage,
 } from "./pages";
+import { forScreen } from "./screen";
 
 export interface BookInfo {
   key: BookKey;
@@ -39,7 +40,7 @@ export function toPageInput(raw: unknown): { book: BookKey; id: string } | null 
 
 async function info(key: BookKey): Promise<{ info: BookInfo; pages: ReaderPage[] }> {
   const book = await loadBook(key);
-  const pages = readerPages(book, await loadPlates());
+  const pages = readerPages(book, await loadPlates()).map(forScreen);
   return {
     info: {
       key,

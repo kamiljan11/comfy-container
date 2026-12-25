@@ -33,6 +33,29 @@ describe("pages of a chapter", () => {
     expect(first.to).toBe(400);
     expect(second.from).toBe(400);
   });
+  it("take a line that ends with a colon along, and the heading under it", () => {
+    const units: Unit[] = [
+      ...lines(10),
+      { top: 400, bottom: 430, keep: true }, // "Core Transformations ...:"
+      { top: 440, bottom: 470, keep: true }, // the heading of the first of them
+      { top: 480, bottom: 800 }, // its picture
+    ];
+    const [first, second] = paginate(units, 1000, 500);
+    expect(first.to).toBe(400);
+    expect(second.from).toBe(400);
+  });
+  it("do not leave one heading alone when all of it together is higher than a page", () => {
+    const units: Unit[] = [
+      { top: 0, bottom: 40, keep: true },
+      { top: 50, bottom: 80, keep: true },
+      { top: 90, bottom: 120, keep: true },
+      { top: 130, bottom: 580 },
+      ...lines(3, 600),
+    ];
+    const [first, second] = paginate(units, 720, 500);
+    expect(first.to).toBe(130);
+    expect(second.from).toBe(130);
+  });
   it("move a picture that does not fit to the next page, with its caption", () => {
     const units: Unit[] = [
       ...lines(5),

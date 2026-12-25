@@ -13,7 +13,7 @@ read, scrolling the second one. He also asked for calm: no curl, no slide.
 
 - **A page is a place of the text that scrolls.** The chapter is measured once (`pages/measure.ts`: every line and picture) and
   cut into pages by a rule without a browser (`src/lib/reader/leaf.ts`): nothing that fits on a page is divided, a heading or the
-  words that lead into a list never stand last, a picture stays with its caption. Turning moves the window there at once; what
+  words that lead into a list never stand last, nor does a line that ends with a colon, a picture stays with its caption. Turning moves the window there at once; what
   belongs to the pages around lies under two covers in the colour of the paper.
 - So everything that knows paragraphs (the kept place, bookmarks, marked words, search, links, the voice, the guru) works in both
   ways without knowing of pages: wherever something moves the text, the page around that place is shown.
